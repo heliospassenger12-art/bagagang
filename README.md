@@ -46,9 +46,9 @@ Escale se charge (20 à 60 secondes la première fois).
 
 ### Étape 7 — Découvrir
 1. Passez l'accueil, choisissez votre prénom.
-2. Touchez **« Charger le voyage d'exemple »** : un week-end à Rome déjà rempli (listes, dépenses, album, planning, billet, chat).
-3. En haut à droite, la pastille **« Je suis… »** permet de devenir Léa, Malik ou Chloé : vous voyez alors ce que
-   chacun voit. Un élément privé (cadenas) disparaît pour les autres ; un élément partagé (personnes) reste visible.
+2. Touchez **« Explorer un voyage de démonstration »** : un week-end à Rome déjà rempli (listes, dépenses, albums, planning, billet, chat).
+3. Sur la page du voyage, le bloc **« Je suis… »** (ou la pastille ronde en haut à droite des écrans) permet de devenir
+   Léa, Malik ou Chloé : vous voyez alors ce que chacun voit. Un élément privé (cadenas) disparaît pour les autres ; un élément partagé (personnes) reste visible.
 
 Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx expo start` dans le même dossier.
 
@@ -60,7 +60,7 @@ Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx exp
 | Expo Go affiche « Project is incompatible with this version of Expo Go » | Expo Go a été mis à jour vers une version plus récente que le projet (qui utilise le **SDK 58**). Dans le dossier, lancez `npx expo install expo@latest --fix`, puis de nouveau `npx expo start`. En cas d'erreur, demandez à Claude Code : « mets le projet à niveau vers le dernier SDK Expo ». |
 | `npm` n'est pas reconnu | Node.js n'est pas installé, ou le terminal a été ouvert avant l'installation : fermez-le et rouvrez-le. |
 | L'écran reste blanc ou une erreur rouge apparaît | Secouez le téléphone → « Reload ». Si l'erreur persiste, faites une capture d'écran : elle indique le fichier en cause. |
-| Vous voulez repartir de zéro | Dans l'app : Réglages → « Tout effacer ». |
+| Vous voulez repartir de zéro | Dans l'app : écran « Mes voyages » → Réglages (roue dentée) → « Réinitialiser l’application ». |
 
 > Les notifications de rappel, l'appareil photo, la photothèque et la feuille de partage demandent une autorisation
 > la première fois : c'est normal, acceptez pour tester.
@@ -196,4 +196,4 @@ npx expo start --web    # version navigateur (pour les tests automatiques)
 ```
 
 Organisation du code, modèle privé / partagé et conventions : voir [`CLAUDE.md`](CLAUDE.md).
-Un écran `/dev/ui` (Réglages → « Galerie des composants ») montre tous les éléments du design system.
+Un écran `/dev/ui` (accessible depuis les Réglages) montre tous les éléments du design system ; aide-mémoire dans `src/ui/README.md`.

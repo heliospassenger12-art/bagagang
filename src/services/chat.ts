@@ -144,10 +144,16 @@ export async function flushPendingMessages(tripId?: ID): Promise<number> {
     .list('messages', (message) => message.status !== 'sent' && (!tripId || message.tripId === tripId))
     .sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
   let sent = 0;
+  const lastByTrip = new Map<ID, ChatMessage>();
   for (const message of pending) {
     const delivered = await deliver(message);
-    if (delivered.status === 'sent') sent += 1;
+    if (delivered.status === 'sent') {
+      sent += 1;
+      lastByTrip.set(delivered.tripId, delivered);
+    }
   }
+  // Les faux voyageurs lisent (et répondent une seule fois) aux messages qui viennent de partir.
+  lastByTrip.forEach((message) => scheduleSimulatedReply(message));
   return sent;
 }
 
@@ -226,12 +232,21 @@ function scheduleSimulatedReply(message: ChatMessage): void {
   if (others.length === 0) return;
   const seed = db.list('messages', (row) => row.tripId === message.tripId).length;
 
-  // 1. Ils lisent le message (accusé de lecture).
+  // 1. Ils lisent le message, et tous ceux déjà partis avant lui (accusés de lecture).
   later(900, () => {
-    const current = db.get('messages', message.id);
-    if (!current) return;
-    const readBy = Array.from(new Set([...current.readBy, ...others]));
-    db.update('messages', message.id, { readBy });
+    const upTo = db.get('messages', message.id);
+    if (!upTo) return;
+    const unread = db.list(
+      'messages',
+      (row) =>
+        row.tripId === message.tripId &&
+        row.status === 'sent' &&
+        row.createdAt <= upTo.createdAt &&
+        others.some((id) => !row.readBy.includes(id)),
+    );
+    for (const row of unread) {
+      db.update('messages', row.id, { readBy: Array.from(new Set([...row.readBy, ...others])) });
+    }
   });
 
   // 2. L'un d'eux répond (ou réagit simplement à une photo).
