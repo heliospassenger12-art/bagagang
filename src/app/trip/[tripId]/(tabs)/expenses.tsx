@@ -1,6 +1,2 @@
-import { FeaturePlaceholder } from '@/features/trip/FeaturePlaceholder';
-
-// Onglet « Dépenses » : écran d'attente, à remplacer par l'écran de la fonctionnalité.
-export default function ExpensesTab() {
-  return <FeaturePlaceholder feature="expenses" />;
-}
+// Onglet « Dépenses » : l'écran vit dans src/features/expenses.
+export { default } from '@/features/expenses/ExpensesScreen';
