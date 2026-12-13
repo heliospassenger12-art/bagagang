@@ -194,6 +194,7 @@ export function useRows<K extends TableName>(
   deps: readonly unknown[],
 ): Tables[K][] {
   const rows = useTable(table);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // La liste de dépendances est fournie par l'appelant (comme pour `useMemo`).
+  // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/use-memo
   return useMemo(() => (Object.values(rows) as Tables[K][]).filter(predicate), [rows, ...deps]);
 }

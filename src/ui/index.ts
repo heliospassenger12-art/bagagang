@@ -1,0 +1,65 @@
+/**
+ * Design system d'Escale : tout s'importe depuis `@/ui`.
+ *
+ *   import { Button, Card, Screen, Text, useTheme } from '@/ui';
+ */
+
+// Thème
+export * from './theme';
+export * from './tones';
+export { motion } from './motion';
+export { AppThemeProvider, navigationTheme, useTheme, type AppThemeProviderProps } from './ThemeProvider';
+export { useSafeInsets } from './useSafeInsets';
+export { a11yState, type A11yStateInput, type A11yStateProps } from './a11y';
+
+// Texte et icônes
+export { Text, type TextProps, type TextVariant, type TextWeight } from './Text';
+export { Icon, type IconName, type IconProps } from './Icon';
+
+// Structure d'écran
+export { Screen, type ScreenEdge, type ScreenProps } from './Screen';
+export { ScreenHeader, type ScreenHeaderProps } from './ScreenHeader';
+export { SectionHeader, type SectionHeaderProps } from './SectionHeader';
+export { Divider, type DividerProps } from './Divider';
+export { Card, type CardPadding, type CardProps } from './Card';
+
+// Boutons
+export { PressableScale, type PressableScaleProps } from './PressableScale';
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
+export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
+export { Fab, type FabProps } from './Fab';
+
+// Saisie et choix
+export { TextField, type TextFieldProps, type TextFieldRef } from './TextField';
+export { DateField, formatDateFieldValue, type DateFieldMode, type DateFieldProps } from './DateField';
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
+export { Chip, type ChipProps } from './Chip';
+export { SwitchRow, type SwitchRowProps } from './SwitchRow';
+export { SelectRow, type SelectRowProps } from './SelectRow';
+export { CheckCircle, type CheckCircleProps } from './CheckCircle';
+
+// Listes et informations
+export { ListRow, type ListRowProps } from './ListRow';
+export { Avatar, type AvatarProps } from './Avatar';
+export { initialsOf } from './initials';
+export { AvatarStack, type AvatarStackProps, type AvatarStackUser } from './AvatarStack';
+export { Badge, type BadgeProps } from './Badge';
+export { SoonBadge, type SoonBadgeProps } from './SoonBadge';
+export { ProgressBar, type ProgressBarProps } from './ProgressBar';
+export { EmptyState, type EmptyStateProps } from './EmptyState';
+
+// Privé / partagé
+export { VisibilityBadge, type VisibilityBadgeProps } from './VisibilityBadge';
+export { VisibilityPicker, type VisibilityPickerProps } from './VisibilityPicker';
+export { VisibilityControl, type VisibilityControlProps } from './VisibilityControl';
+export { VISIBILITY_ORDER, visibilityMeta, type VisibilityMeta } from './visibilityMeta';
+export { resolveShareDraft, sameShare } from './shareDraft';
+
+// Feuilles, menus, messages
+export { Sheet, type SheetProps } from './Sheet';
+export { ActionSheet, type ActionSheetAction, type ActionSheetProps } from './ActionSheet';
+export { ToastProvider, useToast, type ToastApi, type ToastOptions, type ToastProviderProps, type ToastTone } from './Toast';
+export { confirm, type ConfirmOptions } from './confirm';
+
+// Illustrations embarquées
+export * from './covers';

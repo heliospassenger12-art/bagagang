@@ -1,0 +1,140 @@
+import type { ReactNode } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import type { Edge } from 'react-native-safe-area-context';
+
+import { hairline } from './theme';
+import { useTheme } from './ThemeProvider';
+import { useSafeInsets } from './useSafeInsets';
+
+export type ScreenEdge = Edge;
+
+export interface ScreenProps {
+  children?: ReactNode;
+  /** Contenu défilant (par défaut `false`). Laisser `false` si l'écran contient déjà une liste. */
+  scroll?: boolean;
+  /** Marge gauche/droite de 16 pt autour du contenu (par défaut `true`). */
+  padded?: boolean;
+  /**
+   * Bords où l'on évite l'encoche et la barre du bas (par défaut `['top', 'bottom']`).
+   * Dans un écran à onglets, passer `['top']` : la barre d'onglets gère déjà le bas.
+   */
+  edges?: readonly ScreenEdge[];
+  /** Remonte le contenu quand le clavier s'ouvre (écrans avec champs de saisie). */
+  keyboardAvoiding?: boolean;
+  /** En-tête fixe au-dessus du contenu (souvent un `ScreenHeader`), toujours avec marge latérale. */
+  header?: ReactNode;
+  /** Zone collée en bas de l'écran (bouton principal, barre de saisie). */
+  footer?: ReactNode;
+  /**
+   * Éléments flottants posés par-dessus le contenu, en général un `Fab`.
+   * Indispensable avec `scroll` : placé parmi les enfants, le bouton défilerait avec le contenu.
+   */
+  floating?: ReactNode;
+  /** Style de la zone de contenu. */
+  contentContainerStyle?: StyleProp<ViewStyle>;
+  style?: StyleProp<ViewStyle>;
+  testID?: string;
+}
+
+/**
+ * Cadre commun de tous les écrans : fond du thème, marges de sécurité de
+ * l'iPhone, défilement et clavier. Les écrans masquent l'en-tête natif et
+ * placent un `ScreenHeader` dans `header` (fixe) ou en premier enfant (défile).
+ */
+export function Screen({
+  children,
+  scroll = false,
+  padded = true,
+  edges = ['top', 'bottom'],
+  keyboardAvoiding = false,
+  header,
+  footer,
+  floating,
+  contentContainerStyle,
+  style,
+  testID,
+}: ScreenProps) {
+  const theme = useTheme();
+  const insets = useSafeInsets();
+  const { colors, spacing } = theme;
+
+  const top = edges.includes('top') ? insets.top : 0;
+  const bottom = edges.includes('bottom') ? insets.bottom : 0;
+  const left = edges.includes('left') ? insets.left : 0;
+  const right = edges.includes('right') ? insets.right : 0;
+  const horizontal = padded ? spacing.lg : 0;
+
+  // Avec un pied de page, c'est lui qui porte la marge du bas.
+  const contentPadding: ViewStyle = {
+    paddingHorizontal: horizontal,
+    paddingBottom: footer ? spacing.lg : bottom + (scroll ? spacing.xl : 0),
+  };
+
+  const body = scroll ? (
+    <ScrollView
+      style={styles.flex}
+      contentContainerStyle={[styles.scrollContent, contentPadding, contentContainerStyle]}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+      showsVerticalScrollIndicator={false}>
+      {children}
+    </ScrollView>
+  ) : (
+    <View style={[styles.flex, contentPadding, contentContainerStyle]}>{children}</View>
+  );
+
+  const content = (
+    <>
+      {header ? <View style={{ paddingHorizontal: spacing.lg }}>{header}</View> : null}
+      {body}
+      {footer ? (
+        <View
+          style={[
+            styles.footer,
+            {
+              backgroundColor: colors.background,
+              borderTopColor: colors.border,
+              paddingHorizontal: spacing.lg,
+              paddingTop: spacing.md,
+              paddingBottom: Math.max(bottom, spacing.md),
+            },
+          ]}>
+          {footer}
+        </View>
+      ) : null}
+    </>
+  );
+
+  return (
+    <View
+      testID={testID}
+      style={[
+        styles.flex,
+        { backgroundColor: colors.background, paddingTop: top, paddingLeft: left, paddingRight: right },
+        style,
+      ]}>
+      {keyboardAvoiding ? (
+        <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          {content}
+        </KeyboardAvoidingView>
+      ) : (
+        content
+      )}
+      {floating}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  scrollContent: { flexGrow: 1 },
+  footer: { borderTopWidth: hairline },
+});

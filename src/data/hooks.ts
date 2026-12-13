@@ -60,8 +60,9 @@ export interface TripContext {
 
 /**
  * Tout ce dont un écran de voyage a besoin. Renvoie `null` si le voyage
- * n'existe plus ou si aucun utilisateur n'est choisi : l'écran doit alors
- * afficher un état vide (ou revenir en arrière).
+ * n'existe plus, si aucun utilisateur n'est choisi, ou si l'identité affichée
+ * ne participe pas à ce voyage : l'écran doit alors afficher un état vide
+ * (ou revenir en arrière). Aucun écran ne montre donc un voyage à un non-participant.
  */
 export function useTripContext(): TripContext | null {
   const tripId = useTripIdParam();
@@ -70,7 +71,7 @@ export function useTripContext(): TripContext | null {
   const members = useTripMembers(tripId);
   const usersById = useUsersById();
   return useMemo(
-    () => (trip && me ? { tripId, trip, me, members, usersById } : null),
+    () => (trip && me && trip.memberIds.includes(me.id) ? { tripId, trip, me, members, usersById } : null),
     [tripId, trip, me, members, usersById],
   );
 }

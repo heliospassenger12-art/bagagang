@@ -21,6 +21,7 @@ import { collectRemindersFor } from './reminderSync';
 import * as tickets from './tickets';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 jest.mock('./files', () => ({ deleteFile: jest.fn(async () => undefined) }));
