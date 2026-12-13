@@ -7,7 +7,7 @@ import { useTripContext, useTripIdParam } from '@/data/hooks';
 import { canView } from '@/domain/permissions';
 import type { ID } from '@/domain/types';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
-import { t } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { clearShareCache } from '@/services/share';
 import { EmptyState, Screen, ScreenHeader, type IconName } from '@/ui';
 
@@ -49,6 +49,10 @@ export default function ShareComposerScreen() {
 
   const me = ctx?.me;
   const trip = ctx?.trip;
+  // La sélection reçue appartient à la personne qui a ouvert l'écran. Si l'on change d'identité ici
+  // (pastille « Je suis… »), l'autre personne ne doit rien en apprendre, pas même le nombre de médias.
+  const [openedBy] = useState<ID | null>(() => ctx?.me.id ?? null);
+  const sameIdentity = !!me && me.id === openedBy;
 
   // « Tout l'album » n'est accepté que pour un album que l'identité affichée
   // voit : sinon on ne révèle même pas combien de médias il contient.
@@ -58,11 +62,11 @@ export default function ShareComposerScreen() {
   const requestedIds = useMemo(
     () =>
       resolveRequestedIds({
-        mediaIds: parseIdList(mediaIdsParam),
-        albumId: albumVisible ? albumIdParam : null,
+        mediaIds: sameIdentity ? parseIdList(mediaIdsParam) : [],
+        albumId: sameIdentity && albumVisible ? albumIdParam : null,
         media,
       }),
-    [mediaIdsParam, albumVisible, albumIdParam, media],
+    [mediaIdsParam, albumVisible, albumIdParam, media, sameIdentity],
   );
 
   // Toutes les lignes d'albums sont données au contrôle (il en a besoin pour
@@ -99,13 +103,19 @@ export default function ShareComposerScreen() {
 
   // Rien à partager : on explique pourquoi, sans jamais planter.
   let empty: { icon: IconName; title: string; message: string };
-  if (removedIds.size > 0) {
+  if (!sameIdentity) {
+    empty = { icon: 'share-social-outline', title: t('share.empty.noneTitle'), message: t('share.empty.noneMessage') };
+  } else if (removedIds.size > 0) {
     empty = { icon: 'images-outline', title: t('share.empty.clearedTitle'), message: t('share.empty.clearedMessage') };
   } else if (selection.excluded.length > 0) {
     empty = {
       icon: 'lock-closed-outline',
       title: t('share.empty.blockedTitle'),
-      message: excludedLines(summarizeExcluded(selection.excluded)).join(' '),
+      // Le décompte d'abord (« 1 média exclu du partage. »), puis la raison : sans lui la phrase n'a pas de sujet.
+      message: [
+        `${tn('share.excluded.title', selection.excluded.length)}.`,
+        ...excludedLines(summarizeExcluded(selection.excluded)),
+      ].join(' '),
     };
   } else if (albumIdParam && !mediaIdsParam && !albumVisible) {
     empty = { icon: 'lock-closed-outline', title: t('share.empty.albumGoneTitle'), message: t('share.empty.albumGoneMessage') };

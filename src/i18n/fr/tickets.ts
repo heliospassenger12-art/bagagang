@@ -108,6 +108,10 @@ export const tickets = {
     created: 'Billet enregistré',
     createdWithEvent: 'Billet enregistré et ajouté au planning',
     saved: 'Billet modifié',
+    removeDateTitle: 'Retirer aussi du planning ?',
+    removeDateMessage:
+      'Sans date, l’événement du planning lié à ce billet sera supprimé, avec ses notes, son heure d’arrivée et ses rappels.',
+    removeDateConfirm: 'Retirer la date',
     forbidden: 'Seule la personne qui a ajouté ce billet peut le modifier.',
     invalid: 'Vérifiez le titre et la date.',
   },

@@ -239,6 +239,60 @@ describe('voyages', () => {
     expect((await removeMember(trip.id, malik.id, me.id))?.memberIds).toEqual([me.id, lea.id]);
   });
 
+  it('une dépense perso (privée) ne bloque pas le retrait de son auteur', async () => {
+    const me = await createDeviceUser('Camille');
+    const [lea] = await ensureSimulatedTravelers();
+    const trip = await createTrip(tripInput([lea.id]), me.id);
+    db.insert('expenses', {
+      id: 'perso',
+      createdAt: 'x',
+      updatedAt: 'x',
+      tripId: trip.id,
+      kind: 'expense',
+      title: 'Souvenir',
+      amountMinor: 1200,
+      currency: 'EUR',
+      rateToBase: 1,
+      paidBy: lea.id,
+      splitMode: 'equal',
+      shares: [{ userId: lea.id, amountMinor: 1200, weight: 1 }],
+      category: 'other',
+      date: '2027-07-10',
+      note: '',
+      ownerId: lea.id,
+      visibility: 'private',
+      sharedWith: [],
+    });
+    // Elle n'entre pas dans les comptes du groupe : Léa peut partir, et rien ne révèle sa dépense.
+    expect((await removeMember(trip.id, lea.id, me.id))?.memberIds).toEqual([me.id]);
+  });
+
+  it('confie les éléments partagés d’un participant retiré à quelqu’un qui les voyait déjà', async () => {
+    const me = await createDeviceUser('Camille');
+    const [lea, malik] = await ensureSimulatedTravelers();
+    const trip = await createTrip(tripInput([lea.id, malik.id]), me.id);
+    const base = { createdAt: 'x', updatedAt: 'x', tripId: trip.id, kind: 'todo' as const, templateKey: null, ownerId: lea.id };
+    db.insert('checklists', { ...base, id: 'groupe', title: 'Courses', visibility: 'group', sharedWith: [] });
+    db.insert('checklists', { ...base, id: 'duo', title: 'Pour Malik', visibility: 'custom', sharedWith: [malik.id] });
+    db.insert('checklists', { ...base, id: 'secret', title: 'Perso', visibility: 'private', sharedWith: [] });
+    await removeMember(trip.id, lea.id, me.id);
+    // Partagé au groupe : le créateur du voyage en devient responsable (sinon plus personne ne pourrait le supprimer).
+    expect(db.get('checklists', 'groupe')).toMatchObject({ ownerId: me.id, visibility: 'group' });
+    // Partagé avec Malik seulement : il passe à Malik, sans être montré à quelqu'un de nouveau.
+    expect(db.get('checklists', 'duo')).toMatchObject({ ownerId: malik.id, visibility: 'private', sharedWith: [] });
+    expect(canView(db.get('checklists', 'duo')!, me.id, db.get('trips', trip.id)!)).toBe(false);
+    // Privé : reste à Léa, invisible des autres.
+    expect(db.get('checklists', 'secret')).toMatchObject({ ownerId: lea.id, visibility: 'private' });
+  });
+
+  it('prend un prénom de rechange quand le propriétaire porte celui d’un voyageur simulé', async () => {
+    await createDeviceUser('Léa');
+    const travelers = await ensureSimulatedTravelers();
+    expect(travelers.map((user) => user.name)).toEqual(['Nora', 'Malik', 'Chloé']);
+    // Réutilisés tels quels la fois suivante.
+    expect((await ensureSimulatedTravelers()).map((user) => user.id)).toEqual(travelers.map((user) => user.id));
+  });
+
   it('retire un participant parti des partages « à certains »', async () => {
     const me = await createDeviceUser('Camille');
     const [lea, malik] = await ensureSimulatedTravelers();

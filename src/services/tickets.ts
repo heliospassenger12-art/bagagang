@@ -6,6 +6,7 @@
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
+import { utcToZonedParts } from '@/domain/dates';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { ticketTypeToPlanType } from '@/domain/tickets';
 import type {
@@ -157,9 +158,19 @@ export async function updateTicket(
     if (next.startsAt !== undefined && next.startsAt !== ticket.startsAt) {
       eventPatch.startsAt = startsAt;
       // L'heure de fin (arrivée) saisie dans le planning se décale d'autant : la durée est conservée.
+      // Exception : si seul le fuseau a été corrigé (même heure affichée), l'arrivée reste l'instant saisi,
+      // tant qu'elle ne se retrouve pas avant le nouveau départ.
       if (event.endsAt) {
-        const shift = new Date(startsAt).getTime() - new Date(event.startsAt).getTime();
-        eventPatch.endsAt = new Date(new Date(event.endsAt).getTime() + shift).toISOString();
+        const onlyZoneFixed =
+          !!ticket.startsAt &&
+          !!ticket.timezone &&
+          !!next.timezone &&
+          next.timezone !== ticket.timezone &&
+          sameWallTime(ticket.startsAt, ticket.timezone, startsAt, next.timezone);
+        if (!onlyZoneFixed || Date.parse(event.endsAt) < Date.parse(startsAt)) {
+          const shift = new Date(startsAt).getTime() - new Date(event.startsAt).getTime();
+          eventPatch.endsAt = new Date(new Date(event.endsAt).getTime() + shift).toISOString();
+        }
       }
     }
     if (Object.keys(eventPatch).length > 0) await updatePlanEvent(event.id, eventPatch, actorId);
@@ -171,6 +182,13 @@ export async function updateTicket(
   // Plus de date sur le billet : l'événement n'a plus de sens.
   if (event && event.ownerId === actorId && !updated.startsAt) await deletePlanEvent(event.id, actorId);
   return db.get('tickets', ticketId) ?? updated;
+}
+
+/** Vrai si deux instants affichent la même date et la même heure, chacun dans son fuseau. */
+function sameWallTime(isoA: ISODateTime, tzA: TimeZone, isoB: ISODateTime, tzB: TimeZone): boolean {
+  const a = utcToZonedParts(isoA, tzA);
+  const b = utcToZonedParts(isoB, tzB);
+  return a.year === b.year && a.month === b.month && a.day === b.day && a.hour === b.hour && a.minute === b.minute;
 }
 
 /**

@@ -96,7 +96,9 @@ export const albums = {
   share: {
     forbidden: 'Seule la personne qui a créé l’album peut modifier son partage.',
     needsAuthor:
-      'Cet album contient des photos d’autres participants : seul leur auteur peut les montrer à plus de monde. Retirez-les de l’album, ou demandez-leur de les partager.',
+      'Cet album contient des photos d’autres participants : vous ne pouvez pas les montrer à plus de monde à leur place. Retirez-les de l’album, ou créez un album partagé où ils copieront leurs photos.',
+    keepsAuthors:
+      'Cet album contient des photos de participants que vous retirez du partage : ils ne verraient plus leurs propres photos. Gardez-les dans le partage, ou supprimez d’abord leurs photos de l’album.',
   },
   selection: {
     count: { one: '{count} sélectionné', other: '{count} sélectionnés' },

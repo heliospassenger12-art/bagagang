@@ -313,10 +313,46 @@ describe('albums et médias', () => {
     expect(db.get('albums', myPrivate.id)).toMatchObject({ visibility: 'private' });
     // Même chose pour l'album à deux : l'élargir au groupe montrerait la photo de Léa à Malik.
     await expectError(albums.setAlbumShare(duo.id, GROUP, 'me'), 'needs-author');
-    // Réduire le public reste permis, et sans la photo de Léa je partage comme je veux.
-    await expect(albums.setAlbumShare(duo.id, PRIVATE, 'me')).resolves.toMatchObject({ visibility: 'private' });
+    // Rendre l'album à l'auteure elle-même n'élargit rien : accepté.
+    await expect(
+      albums.setAlbumShare(myPrivate.id, { visibility: 'custom', sharedWith: ['lea'] }, 'me'),
+    ).resolves.toMatchObject({ visibility: 'custom', sharedWith: ['lea'] });
+    // Sans la photo de Léa, je partage comme je veux.
     await albums.deleteMedia([copy.id], 'me');
     await expect(albums.setAlbumShare(myPrivate.id, GROUP, 'me')).resolves.toMatchObject({ visibility: 'group' });
+  });
+
+  it('personne ne perd l’accès à ses propres photos quand le partage d’un album se réduit', async () => {
+    const shared = await albums.createAlbum({ tripId: TRIP, name: 'Tous ensemble', share: GROUP }, 'me');
+    const [hers] = await albums.addMediaToAlbum(shared.id, [photo('media/lea.jpg')], 'lea');
+    // Passer en privé cacherait à Léa sa propre photo, sans retour possible : refusé.
+    await expectError(albums.setAlbumShare(shared.id, PRIVATE, 'me'), 'invalid');
+    await expectError(albums.setAlbumShare(shared.id, { visibility: 'custom', sharedWith: ['malik'] }, 'me'), 'invalid');
+    expect(db.get('albums', shared.id)).toMatchObject({ visibility: 'group' });
+    // Réduire en gardant l'auteure reste permis (Malik et Chloé n'ont rien dans l'album)…
+    await expect(
+      albums.setAlbumShare(shared.id, { visibility: 'custom', sharedWith: ['lea'] }, 'me'),
+    ).resolves.toMatchObject({ visibility: 'custom' });
+    // …mais revenir au groupe montrerait de nouveau sa photo à d'autres : c'est à elle de le décider.
+    await expectError(albums.setAlbumShare(shared.id, GROUP, 'me'), 'needs-author');
+    // Une fois sa photo retirée, tout redevient possible.
+    await albums.deleteMedia([hers.id], 'me');
+    await expect(albums.setAlbumShare(shared.id, PRIVATE, 'me')).resolves.toMatchObject({ visibility: 'private' });
+    await expect(albums.setAlbumShare(shared.id, GROUP, 'me')).resolves.toMatchObject({ visibility: 'group' });
+  });
+
+  it('« groupe » est toujours plus large que « certaines personnes », même si ce sont les mêmes aujourd’hui', async () => {
+    // Tous les participants actuels, nommés un par un : un futur participant n'y serait pas.
+    const named = await albums.createAlbum(
+      { tripId: TRIP, name: 'Nommés', share: { visibility: 'custom', sharedWith: ['lea', 'malik'] } },
+      'me',
+    );
+    const everyone = await albums.createAlbum({ tripId: TRIP, name: 'Groupe', share: GROUP }, 'me');
+    const [hers] = await albums.addMediaToAlbum(named.id, [photo('media/lea.jpg')], 'lea');
+    await expectError(albums.setAlbumShare(named.id, GROUP, 'me'), 'needs-author');
+    await expectError(albums.copyMedia([hers.id], everyone.id, 'me'), 'needs-author');
+    // L'auteure, elle, peut la copier dans l'album du groupe.
+    await expect(albums.copyMedia([hers.id], everyone.id, 'lea')).resolves.toHaveLength(1);
   });
 
   it('ne supprime le fichier que lorsque la dernière copie disparaît', async () => {
@@ -426,6 +462,22 @@ describe('chat', () => {
       // La réponse d'un faux voyageur ne déclenche pas elle-même de réponse en chaîne.
       jest.advanceTimersByTime(10000);
       expect(db.list('messages')).toHaveLength(2);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('la personne dont on affiche la vue ne lit ni ne répond « toute seule »', async () => {
+    jest.useFakeTimers();
+    try {
+      // On regarde l'app comme Léa pendant que le message de « me » part (cas de l'envoi différé).
+      session.set({ simulateReplies: true, currentUserId: 'lea' });
+      const message = await chat.sendTextMessage(TRIP, 'me', 'Vous êtes où ?');
+      jest.advanceTimersByTime(10000);
+      // Seul Malik (absent) a lu et peut répondre : Léa n'a pas ouvert le chat.
+      expect(db.get('messages', message.id)?.readBy.sort()).toEqual(['malik', 'me']);
+      const replies = db.list('messages', (row) => row.id !== message.id);
+      expect(replies.every((reply) => reply.senderId === 'malik')).toBe(true);
     } finally {
       jest.useRealTimers();
     }
@@ -622,6 +674,26 @@ describe('billets', () => {
       endsAt: '2027-05-13T10:15:00.000Z',
     });
     expect(db.get('tickets', ticket.id)).toMatchObject({ startsAt: '2027-05-13T08:10:00.000Z', seat: '12A' });
+  });
+
+  it('corriger seulement le fuseau du billet ne décale pas l’arrivée saisie dans le planning', async () => {
+    // Vol affiché à 10:00, d'abord enregistré par erreur dans le fuseau de New York.
+    const ticket = await tickets.createTicket(
+      TRIP,
+      { type: 'flight', title: 'Vol aller', startsAt: '2027-05-12T14:00:00.000Z', timezone: 'America/New_York' },
+      'me',
+      { addToPlanning: true },
+    );
+    const eventId = ticket.planEventId as string;
+    // Dans le planning : arrivée à 12:45, heure de New York.
+    await planning.updatePlanEvent(eventId, { endsAt: '2027-05-12T16:45:00.000Z', endTimezone: 'America/New_York' }, 'me');
+    // Correction du fuseau de départ : toujours 10:00, mais à Paris (08:00 UTC).
+    await tickets.updateTicket(ticket.id, { startsAt: '2027-05-12T08:00:00.000Z', timezone: 'Europe/Paris' }, 'me');
+    expect(db.get('planEvents', eventId)).toMatchObject({
+      startsAt: '2027-05-12T08:00:00.000Z',
+      startTimezone: 'Europe/Paris',
+      endsAt: '2027-05-12T16:45:00.000Z',
+    });
   });
 
   it('un billet sans date ne peut pas aller au planning', async () => {

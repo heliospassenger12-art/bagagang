@@ -41,3 +41,32 @@ export const SIMULATED_TRAVELERS: { name: string; color: string }[] = [
   { name: 'Malik', color: '#6B5BD2' },
   { name: 'Chloé', color: '#1E9E6A' },
 ];
+
+/** Compare deux prénoms sans tenir compte des majuscules, des accents ni des espaces autour. */
+export function sameName(a: string, b: string): boolean {
+  const normalize = (value: string) =>
+    value
+      .trim()
+      .toLocaleLowerCase('fr-FR')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  return normalize(a) === normalize(b);
+}
+
+/** Prénoms de rechange, pris quand un vrai utilisateur porte déjà le prénom d'un voyageur simulé. */
+const SPARE_TRAVELER_NAMES = ['Nora', 'Théo', 'Sarah', 'Yanis'];
+
+/**
+ * Les trois faux voyageurs à utiliser, sans homonyme : si le propriétaire du téléphone s'appelle déjà
+ * « Léa », la voyageuse simulée devient « Nora » (deux « Léa » seraient impossibles à distinguer dans
+ * les comptes et le chat). `realNames` = prénoms des vrais utilisateurs du téléphone.
+ */
+export function simulatedTravelersFor(realNames: readonly string[]): { name: string; color: string }[] {
+  const isTaken = (candidate: string) => realNames.some((name) => sameName(name, candidate));
+  const spares = SPARE_TRAVELER_NAMES.filter((spare) => !isTaken(spare));
+  return SIMULATED_TRAVELERS.map((traveler) => {
+    if (!isTaken(traveler.name)) return traveler;
+    const name = spares.shift();
+    return name ? { name, color: traveler.color } : traveler;
+  });
+}

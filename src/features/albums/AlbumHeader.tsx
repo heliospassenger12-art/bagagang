@@ -64,6 +64,7 @@ export function AlbumHeader({
             errorMessage(error, {
               forbidden: t('albums.share.forbidden'),
               'needs-author': t('albums.share.needsAuthor'),
+              invalid: t('albums.share.keepsAuthors'),
             })
           }
           testID="album-visibility"

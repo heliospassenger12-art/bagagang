@@ -15,7 +15,7 @@ import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
 import type { ID, User } from '@/domain/types';
-import { AVATAR_COLORS, SIMULATED_TRAVELERS, pickAvatarColor } from '@/domain/users';
+import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
 
 import { cancelSimulatedReplies } from './chat';
 import { ServiceError } from './errors';
@@ -90,13 +90,15 @@ export async function renameUser(id: ID, name: string, actorId: ID): Promise<Use
 /**
  * Renvoie Léa, Malik et Chloé (dans cet ordre), en les créant la première
  * fois. On les réutilise ensuite pour que les mêmes personnes apparaissent
- * dans tous les voyages.
+ * dans tous les voyages. Si le propriétaire du téléphone porte l'un de ces
+ * prénoms, un prénom de rechange est pris à la place (`simulatedTravelersFor`).
  */
 export async function ensureSimulatedTravelers(): Promise<User[]> {
   const simulated = db
     .list('users', (user) => user.isSimulated)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
-  return SIMULATED_TRAVELERS.map((traveler) => {
+  const realNames = db.list('users', (user) => !user.isSimulated).map((user) => user.name);
+  return simulatedTravelersFor(realNames).map((traveler) => {
     const existing = simulated.find((user) => user.name === traveler.name);
     if (existing) return existing;
     const user: User = { ...newEntity(), name: traveler.name, color: traveler.color, isSimulated: true };

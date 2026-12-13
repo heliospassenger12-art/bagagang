@@ -63,7 +63,23 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
       if (album) {
         await updateAlbum(album.id, { name, description, coverKey }, me.id);
         const before: ShareSettings = { visibility: album.visibility, sharedWith: album.sharedWith };
-        if (!sameShare(before, share)) await setAlbumShare(album.id, share, me.id);
+        if (!sameShare(before, share)) {
+          try {
+            await setAlbumShare(album.id, share, me.id);
+          } catch (error) {
+            // Le nom est enregistré, mais le partage est refusé : on reste sur l'écran et on dit pourquoi.
+            setSaving(false);
+            toast.show(
+              errorMessage(error, {
+                forbidden: t('albums.share.forbidden'),
+                'needs-author': t('albums.share.needsAuthor'),
+                invalid: t('albums.share.keepsAuthors'),
+              }),
+              { tone: 'danger' },
+            );
+            return;
+          }
+        }
         haptics.success();
         toast.show(t('albums.form.saved'), { tone: 'success' });
         if (router.canGoBack()) router.back();

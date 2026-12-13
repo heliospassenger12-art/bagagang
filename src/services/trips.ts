@@ -10,7 +10,7 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { deviceTimeZone, isValidISODate, isValidTimeZone } from '@/domain/dates';
-import { normalizeShare } from '@/domain/permissions';
+import { audienceOf, normalizeShare } from '@/domain/permissions';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType } from '@/domain/types';
 
 import { cancelSimulatedReplies } from './chat';
@@ -67,13 +67,27 @@ function cleanMembers(memberIds: readonly ID[], firstId: ID): ID[] {
 }
 
 /**
- * Quand un participant quitte le voyage, il disparaît des partages
- * « à certains » ; un élément partagé avec lui seul redevient privé.
+ * Quand un participant quitte le voyage :
+ * - il disparaît des partages « à certains » ; un élément partagé avec lui seul redevient privé ;
+ * - les éléments PARTAGÉS qu'il possédait (liste, album, événement, billet…) passent à une personne qui
+ *   les voyait déjà — le créateur du voyage de préférence — sinon plus personne ne pourrait les modifier
+ *   ni les supprimer. Ses éléments privés restent à lui (invisibles), il les retrouve s'il revient.
+ * `trip` est le voyage APRÈS le retrait.
  */
 function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
   if (removedIds.length === 0) return;
   const removed = new Set(removedIds);
+  const members = new Set(trip.memberIds);
   for (const table of SHAREABLE_TABLES) {
+    const orphans = db.list(
+      table,
+      (row) => row.tripId === trip.id && removed.has(row.ownerId) && row.visibility !== 'private',
+    );
+    for (const row of orphans) {
+      const viewers = audienceOf(row, trip).filter((id) => members.has(id));
+      const heir = viewers.includes(trip.createdBy) ? trip.createdBy : viewers[0];
+      if (heir) db.update(table, row.id, { ownerId: heir, ...normalizeShare(row, heir, trip) });
+    }
     const rows = db.list(
       table,
       (row) => row.tripId === trip.id && row.visibility === 'custom' && row.sharedWith.some((id) => removed.has(id)),
@@ -95,12 +109,14 @@ export function tripHasExpenses(tripId: ID): boolean {
 }
 
 /**
- * Participants cités dans les dépenses du voyage (payeur ou bénéficiaire).
+ * Participants cités dans les dépenses COMMUNES du voyage (payeur ou bénéficiaire).
  * On ne peut pas les retirer : leurs comptes deviendraient impossibles à solder.
+ * Les dépenses perso (privées) n'entrent pas dans les comptes du groupe : elles ne bloquent
+ * personne, et leur existence ne doit pas se deviner depuis l'écran « Modifier le voyage ».
  */
 export function membersWithExpenses(tripId: ID): ID[] {
   const ids = new Set<ID>();
-  for (const expense of db.list('expenses', (row) => row.tripId === tripId)) {
+  for (const expense of db.list('expenses', (row) => row.tripId === tripId && row.visibility === 'group')) {
     ids.add(expense.paidBy);
     expense.shares.forEach((share) => ids.add(share.userId));
   }

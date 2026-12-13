@@ -24,11 +24,13 @@ export function EditTripScreen() {
   // Valeurs de départ figées à l'ouverture : la saisie en cours ne doit pas être écrasée.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const initialValues = useMemo(() => (context ? tripToValues(context.trip, context.members) : null), [tripId]);
-  // Dès qu'une dépense existe, la devise est figée et les personnes citées dans les comptes restent dans le voyage.
+  // Dès qu'une dépense existe, la devise est figée. Les personnes citées dans les comptes du groupe restent
+  // dans le voyage ; une dépense perso (privée) ne bloque personne et ne doit pas se deviner ici.
   const expenses = useRows('expenses', (expense) => expense.tripId === tripId, [tripId]);
   const usersInExpenses = useMemo(() => {
     const ids = new Set<string>();
     for (const expense of expenses) {
+      if (expense.visibility !== 'group') continue;
       ids.add(expense.paidBy);
       expense.shares.forEach((share) => ids.add(share.userId));
     }

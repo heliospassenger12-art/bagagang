@@ -82,20 +82,29 @@ export async function updateAlbum(
 /**
  * Passe l'album (et donc tous ses médias) en privé, partagé au groupe ou à certains.
  *
- * Garde-fou : si l'album contient des photos ou vidéos d'AUTRES personnes, on ne
- * peut pas le montrer à plus de monde qu'aujourd'hui (`needs-author`). Sans cela,
- * il suffirait de copier la photo de quelqu'un dans un album privé puis de
- * partager cet album pour contourner la règle « seul l'auteur élargit le public ».
- * Réduire le public reste toujours possible.
+ * Deux garde-fous quand l'album contient des photos ou vidéos d'AUTRES personnes :
+ * - on ne peut pas les montrer à quelqu'un de nouveau (`needs-author`) : sans cela, il suffirait de copier la
+ *   photo de quelqu'un dans un album privé puis de partager cet album pour contourner la règle « seul l'auteur
+ *   élargit le public ». Passer en « groupe » compte toujours comme un élargissement, car le groupe s'ouvre
+ *   aussi aux participants ajoutés plus tard. Rendre l'album à l'auteur lui-même n'élargit rien ;
+ * - on ne peut pas retirer du partage l'auteur d'une photo présente (`invalid`) : il perdrait l'accès à ses
+ *   propres photos, sans aucun moyen de les récupérer.
  */
 export async function setAlbumShare(albumId: ID, share: ShareSettings, actorId: ID): Promise<Album> {
   const album = requireRow('albums', albumId);
   requireCanManage(album, actorId);
   const trip = requireRow('trips', album.tripId);
+  const next = normalizeShare(share, album.ownerId, trip);
   const before = new Set(audienceOf(album, trip));
-  const after = audienceOf({ ...album, ...normalizeShare(share, album.ownerId, trip) }, trip);
-  const widens = after.some((id) => !before.has(id));
-  if (widens && db.list('media', (media) => media.albumId === albumId && media.authorId !== actorId).length > 0) {
+  const after = new Set(audienceOf({ ...album, ...next }, trip));
+  const othersMedia = db.list('media', (media) => media.albumId === albumId && media.authorId !== actorId);
+
+  if (othersMedia.some((media) => before.has(media.authorId) && !after.has(media.authorId))) {
+    throw new ServiceError('invalid', 'an author would lose access to their own media');
+  }
+  const added = Array.from(after).filter((id) => !before.has(id));
+  const opensToGroup = next.visibility === 'group' && album.visibility !== 'group';
+  if (othersMedia.some((media) => opensToGroup || added.some((id) => id !== media.authorId))) {
     throw new ServiceError('needs-author', 'album contains media of other authors');
   }
   return applyShare('albums', albumId, share, actorId);
@@ -179,8 +188,13 @@ function requireTargetAlbum(targetAlbumId: ID, actorId: ID): { album: Album; tri
   return { album, trip };
 }
 
-/** Vrai si tous ceux qui voient `target` voient déjà `source` (le public ne s'élargit pas). */
+/**
+ * Vrai si tous ceux qui voient `target` voient déjà `source` (le public ne s'élargit pas).
+ * Un album « groupe » est toujours plus large qu'un album qui ne l'est pas : il s'ouvrira aussi
+ * aux participants ajoutés plus tard.
+ */
 function audienceDoesNotGrow(source: Album, target: Album, trip: Trip): boolean {
+  if (target.visibility === 'group' && source.visibility !== 'group') return false;
   const sourceAudience = new Set(audienceOf(source, trip));
   return audienceOf(target, trip).every((userId) => sourceAudience.has(userId));
 }

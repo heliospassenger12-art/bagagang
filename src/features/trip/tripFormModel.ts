@@ -5,7 +5,7 @@
  */
 import { deviceTimeZone } from '@/domain/dates';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType, User } from '@/domain/types';
-import { SIMULATED_TRAVELERS } from '@/domain/users';
+import { sameName, simulatedTravelersFor } from '@/domain/users';
 import type { TKey } from '@/i18n';
 
 /** Un participant dans le formulaire. `userId` vaut `null` tant que la personne n'est pas créée en base. */
@@ -35,16 +35,7 @@ export type TripFormErrors = Partial<Record<TripFormField, TKey>>;
 
 export const TRIP_TYPES: TripType[] = ['beach', 'ski', 'city', 'weekend', 'other'];
 
-/** Compare deux prénoms sans tenir compte des majuscules, des accents ni des espaces autour. */
-export function sameName(a: string, b: string): boolean {
-  const normalize = (value: string) =>
-    value
-      .trim()
-      .toLocaleLowerCase('fr-FR')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-  return normalize(a) === normalize(b);
-}
+export { sameName };
 
 /**
  * Valeurs de départ d'un nouveau voyage : l'identité affichée, le propriétaire
@@ -52,8 +43,12 @@ export function sameName(a: string, b: string): boolean {
  * les trois voyageurs simulés (réutilisés s'ils existent déjà en base).
  */
 export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFormValues {
+  // Les faux voyageurs ne portent jamais le prénom d'un vrai utilisateur (pas de deux « Léa »).
+  const realNames = knownUsers.filter((user) => !user.isSimulated).map((user) => user.name);
+  if (!me.isSimulated) realNames.push(me.name);
   // En mode « Je suis Léa », Léa est déjà là : on ne la propose pas une seconde fois.
-  const simulated = SIMULATED_TRAVELERS.filter((traveler) => !sameName(traveler.name, me.name)).map((traveler) => {
+  const candidates = simulatedTravelersFor(realNames).filter((traveler) => !sameName(traveler.name, me.name));
+  const simulated = candidates.map((traveler) => {
     const existing = knownUsers.find((user) => user.isSimulated && user.name === traveler.name);
     return { key: existing?.id ?? `new:${traveler.name}`, userId: existing?.id ?? null, name: traveler.name };
   });

@@ -178,7 +178,11 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
   // --- Partage de l'album --------------------------------------------------
   // Le service refuse d'élargir le public d'un album qui contient les photos d'un autre : on l'explique.
   const describeShareError = (error: unknown) =>
-    errorMessage(error, { forbidden: t('albums.share.forbidden'), 'needs-author': t('albums.share.needsAuthor') });
+    errorMessage(error, {
+      forbidden: t('albums.share.forbidden'),
+      'needs-author': t('albums.share.needsAuthor'),
+      invalid: t('albums.share.keepsAuthors'),
+    });
   const changeShare = async (next: ShareSettings) => {
     await setAlbumShare(albumId, next, me.id);
   };

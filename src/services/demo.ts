@@ -191,10 +191,10 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     { label: 'Brosse à dents', category: 'toiletries' },
   ]);
   // Liste privée de Léa : visible seulement en choisissant « Je suis Léa ».
-  addChecklist('Surprise pour l’anniversaire de Malik', 'todo', lea.id, 'private', [
+  addChecklist(`Surprise pour l’anniversaire de ${malik.name}`, 'todo', lea.id, 'private', [
     { label: 'Réserver la trattoria du samedi soir', category: 'tasks', doneBy: lea.id },
     { label: 'Commander le gâteau', category: 'tasks' },
-    { label: 'Prévenir Chloé discrètement', category: 'tasks' },
+    { label: `Prévenir ${chloe.name} discrètement`, category: 'tasks' },
   ]);
 
   // --- Dépenses -------------------------------------------------------------
@@ -456,7 +456,7 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
   addMessage(1563, lea.id, 'Oui ! Et une glace chez Giolitti, c’est obligatoire 🍦', {
     reactions: { '😂': [malik.id], '👍': [ownerId] },
   });
-  addMessage(240, malik.id, 'Je viens de rembourser 40 € à Léa pour les vols, c’est noté dans les dépenses.', {
+  addMessage(240, malik.id, `Je viens de rembourser 40 € à ${lea.name} pour les vols, c’est noté dans les dépenses.`, {
     reactions: { '🙏': [lea.id] },
   });
   // Les deux derniers messages ne sont pas encore lus par le propriétaire du téléphone.

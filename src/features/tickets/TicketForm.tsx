@@ -25,6 +25,7 @@ import {
   SwitchRow,
   Text,
   TextField,
+  confirm,
   useTheme,
   useToast,
 } from '@/ui';
@@ -127,6 +128,16 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
     if (!valid) {
       haptics.warning();
       return;
+    }
+    // Sans date, l'événement du planning qui vient de ce billet disparaît : on prévient avant.
+    if (ticket?.planEventId && ticket.startsAt && !startsAt) {
+      const confirmed = await confirm({
+        title: t('tickets.form.removeDateTitle'),
+        message: t('tickets.form.removeDateMessage'),
+        confirmLabel: t('tickets.form.removeDateConfirm'),
+        destructive: true,
+      });
+      if (!confirmed) return;
     }
     setSaving(true);
     const fields = {

@@ -34,6 +34,26 @@ describe('valeurs de départ', () => {
     expect(values.timezone.length).toBeGreaterThan(0);
   });
 
+  it('ne propose jamais un voyageur simulé qui porte le prénom d’un vrai utilisateur', () => {
+    // La propriétaire du téléphone s'appelle Léa : la voyageuse simulée prend un prénom de rechange.
+    const owner = user('owner', 'Léa', false);
+    expect(defaultTripValues(owner, [owner]).participants.map((draft) => draft.name)).toEqual([
+      'Léa',
+      'Nora',
+      'Malik',
+      'Chloé',
+    ]);
+    // Même chose quand elle crée le voyage « en tant que » Malik, et sans accent sur son prénom.
+    const chloe = user('owner', 'chloe', false);
+    const simMalik = user('malik', 'Malik', true);
+    expect(defaultTripValues(simMalik, [chloe, simMalik]).participants.map((draft) => draft.name)).toEqual([
+      'Malik',
+      'chloe',
+      'Léa',
+      'Nora',
+    ]);
+  });
+
   it('reprend un voyage existant', () => {
     const values = tripToValues(
       {

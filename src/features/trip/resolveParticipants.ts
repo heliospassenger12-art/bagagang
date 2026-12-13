@@ -5,7 +5,6 @@
  * l'on annule le formulaire).
  */
 import type { ID, User } from '@/domain/types';
-import { SIMULATED_TRAVELERS } from '@/domain/users';
 import { createSimulatedUser, ensureSimulatedTravelers } from '@/services/users';
 
 import type { ParticipantDraft } from './tripFormModel';
@@ -18,14 +17,13 @@ export async function resolveParticipants(participants: readonly ParticipantDraf
       ids.push(draft.userId);
       continue;
     }
-    // Léa, Malik et Chloé sont partagés entre tous les voyages : on ne les crée qu'une fois.
-    if (SIMULATED_TRAVELERS.some((traveler) => traveler.name === draft.name)) {
-      defaults = defaults ?? (await ensureSimulatedTravelers());
-      const known = defaults.find((user) => user.name === draft.name);
-      if (known) {
-        ids.push(known.id);
-        continue;
-      }
+    // Les voyageurs simulés habituels (Léa, Malik, Chloé ou leur prénom de rechange) sont partagés
+    // entre tous les voyages : on ne les crée qu'une fois.
+    defaults = defaults ?? (await ensureSimulatedTravelers());
+    const known = defaults.find((user) => user.name === draft.name);
+    if (known) {
+      ids.push(known.id);
+      continue;
     }
     const created = await createSimulatedUser(draft.name);
     ids.push(created.id);

@@ -234,7 +234,12 @@ function scheduleSimulatedReply(message: ChatMessage): void {
   if (!session.get().simulateReplies || transport !== localChatTransport) return;
   const trip = db.get('trips', message.tripId);
   if (!trip) return;
-  const others = trip.memberIds.filter((id) => id !== message.senderId && db.get('users', id)?.isSimulated);
+  // Seuls les faux voyageurs « absents » réagissent : ni l'auteur, ni la personne dont on affiche la vue
+  // (sinon elle « lirait » et répondrait sans avoir ouvert le chat).
+  const viewerId = session.get().currentUserId;
+  const others = trip.memberIds.filter(
+    (id) => id !== message.senderId && id !== viewerId && db.get('users', id)?.isSimulated,
+  );
   if (others.length === 0) return;
   const seed = db.list('messages', (row) => row.tripId === message.tripId).length;
 
