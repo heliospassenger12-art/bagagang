@@ -26,6 +26,8 @@ export interface VisibilityControlProps {
   /** Libellé complet sur le badge (« Partagé avec le groupe »). */
   long?: boolean;
   allowCustom?: boolean;
+  /** Phrase à afficher quand l'enregistrement est refusé (par défaut : message d'erreur générique). */
+  describeError?: (error: unknown) => string;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 }
@@ -45,6 +47,7 @@ export function VisibilityControl({
   compact,
   long,
   allowCustom,
+  describeError,
   style,
   testID,
 }: VisibilityControlProps) {
@@ -66,7 +69,7 @@ export function VisibilityControl({
       .catch((error: unknown) => {
         // L'enregistrement a échoué : on le signale au lieu de laisser croire que c'est fait.
         console.warn('[VisibilityControl] changement de partage refusé', error);
-        toast.show(t('common.error'), { tone: 'danger' });
+        toast.show(describeError ? describeError(error) : t('common.error'), { tone: 'danger' });
       });
   };
 

@@ -118,8 +118,8 @@ describe('utilisateurs', () => {
 
   it('renomme un utilisateur', async () => {
     const ines = await createSimulatedUser('Ines');
-    expect((await renameUser(ines.id, 'Inès'))?.name).toBe('Inès');
-    expect(await renameUser('inconnu', 'X')).toBeUndefined();
+    expect((await renameUser(ines.id, 'Inès', ines.id))?.name).toBe('Inès');
+    expect(await renameUser('inconnu', 'X', ines.id)).toBeUndefined();
   });
 
   it('« Je suis… » change l’identité affichée, puis on redevient soi-même', async () => {
@@ -184,7 +184,7 @@ describe('voyages', () => {
     expect(updated).toMatchObject({ name: 'Lisbonne 2027', startDate: '2027-07-10', endDate: '2027-07-20' });
     await expectError(updateTrip(trip.id, { name: 'Pirate' }, malik.id), 'forbidden');
     await expectError(updateTrip(trip.id, { endDate: '2027-01-01' }, me.id), 'invalid');
-    expect(await updateTrip('inconnu', { name: 'X' })).toBeUndefined();
+    expect(await updateTrip('inconnu', { name: 'X' }, me.id)).toBeUndefined();
   });
 
   it('ajoute et retire des participants ; le créateur ne peut pas être retiré', async () => {
@@ -199,6 +199,44 @@ describe('voyages', () => {
     await expectError(addMember(trip.id, 'inconnu', me.id), 'not-found');
     // Via updateTrip, le créateur reste toujours dans le voyage.
     expect((await updateTrip(trip.id, { memberIds: [malik.id] }, me.id))?.memberIds).toEqual([me.id, malik.id]);
+  });
+
+  it('protège les comptes : devise figée et participants conservés dès qu’une dépense existe', async () => {
+    const me = await createDeviceUser('Camille');
+    const [lea, malik] = await ensureSimulatedTravelers();
+    const trip = await createTrip(tripInput([lea.id, malik.id]), me.id);
+    // Sans dépense, tout reste modifiable.
+    expect((await updateTrip(trip.id, { baseCurrency: 'USD' }, me.id))?.baseCurrency).toBe('USD');
+    db.insert('expenses', {
+      id: 'e1',
+      createdAt: 'x',
+      updatedAt: 'x',
+      tripId: trip.id,
+      kind: 'expense',
+      title: 'Taxi',
+      amountMinor: 3000,
+      currency: 'USD',
+      rateToBase: 1,
+      paidBy: lea.id,
+      splitMode: 'equal',
+      shares: [
+        { userId: me.id, amountMinor: 1500, weight: 1 },
+        { userId: lea.id, amountMinor: 1500, weight: 1 },
+      ],
+      category: 'transport',
+      date: '2027-07-10',
+      note: '',
+      ownerId: me.id,
+      visibility: 'group',
+      sharedWith: [],
+    });
+    await expectError(updateTrip(trip.id, { baseCurrency: 'EUR' }, me.id), 'invalid');
+    // Renvoyer la même devise (cas du formulaire) ne pose pas de problème.
+    expect((await updateTrip(trip.id, { baseCurrency: 'USD', name: 'Lisbonne' }, me.id))?.name).toBe('Lisbonne');
+    // Léa a payé : on ne peut pas la retirer. Malik n'apparaît dans aucune dépense : il peut partir.
+    await expectError(removeMember(trip.id, lea.id, me.id), 'invalid');
+    await expectError(updateTrip(trip.id, { memberIds: [me.id, malik.id] }, me.id), 'invalid');
+    expect((await removeMember(trip.id, malik.id, me.id))?.memberIds).toEqual([me.id, lea.id]);
   });
 
   it('retire un participant parti des partages « à certains »', async () => {

@@ -76,8 +76,14 @@ export async function createSimulatedUser(name: string): Promise<User> {
   return db.insert('users', user);
 }
 
-/** Renomme un utilisateur. Renvoie `undefined` s'il n'existe plus. */
-export async function renameUser(id: ID, name: string): Promise<User | undefined> {
+/**
+ * Renomme un utilisateur. Renvoie `undefined` s'il n'existe plus.
+ * `actorId` : on ne renomme que soi-même, ou un voyageur simulé (faux participant).
+ */
+export async function renameUser(id: ID, name: string, actorId: ID): Promise<User | undefined> {
+  const user = db.get('users', id);
+  if (!user) return undefined;
+  if (actorId !== id && !user.isSimulated) throw new ServiceError('forbidden', 'cannot rename someone else');
   return db.update('users', id, { name: cleanName(name) });
 }
 

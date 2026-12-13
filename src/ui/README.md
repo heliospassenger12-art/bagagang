@@ -8,7 +8,8 @@ Règles d'usage à connaître :
 - `useToast()` renvoie `{ show(message, { tone?, icon? }) }`. Les toasts sont dessinés dans la vue racine : sur iPhone
   ils passent **sous** une `Sheet` ouverte ou un écran présenté en « modal ». Afficher le toast après la fermeture de la
   feuille, ou une erreur dans la feuille elle-même ; ne pas utiliser `presentation: 'modal'` pour une route.
-- `Sheet`, `ActionSheet`, `VisibilityPicker` restent **toujours montés** ; on pilote `visible`.
+- `Sheet`, `ActionSheet`, `VisibilityPicker` restent **toujours montés** ; on pilote `visible`. Une `Sheet` qui s'ouvre
+  referme le clavier (sinon il la recouvrirait sur iPhone).
 - `Fab` se passe dans `<Screen floating={...}>` ; dans un onglet : `<Screen edges={['top']}>` et `<Fab safeArea={false} />`.
 - `VisibilityControl` joue déjà le retour haptique et le toast « partagé / repassé en privé ».
 - `CheckCircle` joue déjà le retour haptique.
@@ -131,7 +132,7 @@ export interface VisibilityBadgeProps { visibility: Visibility; sharedWithCount?
 export function VisibilityBadge(props: VisibilityBadgeProps): JSX.Element;
 export interface VisibilityPickerProps { visible: boolean; onClose: () => void; value: ShareSettings; onChange: (next: ShareSettings) => void; members: User[]; ownerId: ID; canEdit: boolean; ownerName?: string; allowCustom?: boolean /* true */; title?: string }
 export function VisibilityPicker(props: VisibilityPickerProps): JSX.Element; // on save: onChange(normalized) then onClose()
-export interface VisibilityControlProps { value: ShareSettings; onChange?: (next: ShareSettings) => void | Promise<void>; members: User[]; ownerId: ID; currentUserId: ID; ownerName?: string; compact?: boolean; long?: boolean; allowCustom?: boolean; style?; testID? }
+export interface VisibilityControlProps { value: ShareSettings; onChange?: (next: ShareSettings) => void | Promise<void>; members: User[]; ownerId: ID; currentUserId: ID; ownerName?: string; compact?: boolean; long?: boolean; allowCustom?: boolean; describeError?: (error: unknown) => string /* texte du toast si onChange échoue */; style?; testID? }
 export function VisibilityControl(props: VisibilityControlProps): JSX.Element; // canEdit = ownerId === currentUserId && !!onChange; light haptic + toast built in; error toast if onChange rejects
 export interface VisibilityMeta { icon: IconName; color: string; soft: string; label: string; shortLabel: string; hint: string }
 export function visibilityMeta(theme: Theme, visibility: Visibility): VisibilityMeta;

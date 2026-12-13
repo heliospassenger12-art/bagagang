@@ -94,6 +94,7 @@ export const trip = {
     },
     currency: 'Devise du voyage',
     currencyHint: 'Les comptes du groupe sont calculés dans cette devise.',
+    currencyLockedHint: 'La devise ne peut plus changer : des dépenses sont déjà enregistrées dans ce voyage.',
     currencyOption: '{code} · {name}',
     timezone: 'Fuseau horaire de la destination',
     timezoneHint: 'Les horaires du planning sont affichés dans ce fuseau.',
@@ -108,6 +109,8 @@ export const trip = {
     addParticipantAction: 'Ajouter',
     removeParticipant: 'Retirer {name} du voyage',
     lockedParticipant: '{name} ne peut pas être retiré du voyage',
+    participantsExpensesHint:
+      'Les personnes citées dans une dépense restent dans le voyage : sans elles, les comptes ne tomberaient plus juste.',
     suggestions: 'Voyageurs déjà connus',
     addKnown: 'Ajouter {name} au voyage',
     create: 'Créer le voyage',
@@ -123,6 +126,8 @@ export const trip = {
       participantEmpty: 'Saisissez un prénom.',
       participantDuplicate: '{name} participe déjà au voyage.',
       summary: 'Il manque des informations : vérifiez les champs signalés.',
+      accounts:
+        'Modification impossible : des dépenses existent déjà (devise figée, participants concernés conservés).',
     },
   },
 } as const;

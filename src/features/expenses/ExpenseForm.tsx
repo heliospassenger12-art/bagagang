@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import type { TripContext } from '@/data/hooks';
@@ -68,6 +68,8 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
           isPrivate: initialPrivate,
         }),
   );
+  // Brouillon tel qu'il était à l'ouverture : sert à savoir si des changements attendent d'être enregistrés.
+  const [openedDraft] = useState(() => JSON.stringify(draft));
   const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
@@ -162,6 +164,12 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
 
   const sendToChat = async () => {
     if (!expense) return;
+    // Le chat montrerait l'ancienne version : on fait d'abord enregistrer les changements en cours.
+    if (JSON.stringify(draft) !== openedDraft) {
+      haptics.warning();
+      toast.show(t('expenses.form.saveBeforeChat'));
+      return;
+    }
     const result = await shareItemToChat({
       tripId,
       me,
@@ -204,6 +212,8 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
       <KeyboardAwareScrollView
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
+        // Faire défiler le formulaire range le clavier (le pavé numérique de l'iPhone n'a pas de touche « OK »).
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         {/* Privé ou partagé : toujours visible en haut, et mis à jour dès qu'on touche l'interrupteur. */}

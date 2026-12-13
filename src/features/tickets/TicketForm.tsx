@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { parseISODate, pickerDateToUtc, utcToPickerDate } from '@/domain/dates';
+import { parseISODate, pickerDateToUtcKeeping, utcToPickerDate } from '@/domain/dates';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ISODateTime, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -93,9 +93,11 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
   /** Instant UTC du billet : le jour et l'heure saisis, lus dans le fuseau du lieu. */
   const startsAt: ISODateTime | null =
     day && time
-      ? pickerDateToUtc(
+      ? pickerDateToUtcKeeping(
           new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes(), 0, 0),
           tz,
+          // Date laissée telle quelle : on garde l'instant enregistré (pas de décalage au ré-enregistrement).
+          { iso: ticket?.startsAt, tz: ticket?.timezone },
         )
       : null;
 

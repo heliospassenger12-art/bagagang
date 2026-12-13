@@ -515,6 +515,20 @@ export function pickerDateToUtc(date: Date, tz: TimeZone): ISODateTime {
   return zonedWallTimeToUtc(dateToZonedParts(date), tz);
 }
 
+/**
+ * Comme `pickerDateToUtc`, mais rend l'instant DÉJÀ ENREGISTRÉ tant que le sélecteur affiche encore exactement
+ * cette valeur dans le même fuseau. Sans cela, rouvrir puis enregistrer un événement pourrait décaler son heure
+ * (heure « inexistante » sur le téléphone le jour du passage à l'heure d'été, secondes perdues).
+ */
+export function pickerDateToUtcKeeping(
+  date: Date,
+  tz: TimeZone,
+  stored: { iso: ISODateTime | null | undefined; tz: TimeZone | null | undefined },
+): ISODateTime {
+  if (stored.iso && stored.tz === tz && utcToPickerDate(stored.iso, tz).getTime() === date.getTime()) return stored.iso;
+  return pickerDateToUtc(date, tz);
+}
+
 /** Raccourci : instant UTC → date à donner au sélecteur pour qu'il affiche l'heure du fuseau de l'événement. */
 export function utcToPickerDate(iso: ISODateTime, tz: TimeZone): Date {
   return zonedPartsToDate(utcToZonedParts(iso, tz));

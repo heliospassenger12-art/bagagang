@@ -22,6 +22,8 @@ export interface ParticipantsEditorProps {
   currentUserId: ID;
   /** Participants qu'on ne peut pas retirer (créateur du voyage, soi-même). */
   lockedUserIds: readonly ID[];
+  /** Phrase d'explication affichée sous les pastilles (ex. participants liés à des dépenses). */
+  hint?: string;
 }
 
 /**
@@ -34,6 +36,7 @@ export function ParticipantsEditor({
   knownUsers,
   currentUserId,
   lockedUserIds,
+  hint,
 }: ParticipantsEditorProps) {
   const theme = useTheme();
   const [name, setName] = useState('');
@@ -85,6 +88,11 @@ export function ParticipantsEditor({
           );
         })}
       </View>
+      {hint ? (
+        <Text variant="footnote" tone="secondary">
+          {hint}
+        </Text>
+      ) : null}
 
       <View style={[styles.addRow, { gap: spacing.sm }]}>
         <TextField

@@ -3,6 +3,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import type { TripContext } from '@/data/hooks';
 import type { ShareSettings } from '@/domain/permissions';
 import type { Album } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { Chip, ProgressBar, Text, useTheme, VisibilityControl } from '@/ui';
 
@@ -59,6 +60,12 @@ export function AlbumHeader({
           currentUserId={me.id}
           ownerName={owner?.name}
           long
+          describeError={(error) =>
+            errorMessage(error, {
+              forbidden: t('albums.share.forbidden'),
+              'needs-author': t('albums.share.needsAuthor'),
+            })
+          }
           testID="album-visibility"
         />
         <Text variant="footnote" tone="secondary" testID="album-owner">

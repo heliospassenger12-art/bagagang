@@ -96,6 +96,7 @@ export const expenses = {
     deleteTitle: 'Supprimer cette dépense ?',
     deleteMessage: 'Elle disparaîtra pour tout le monde et les comptes seront recalculés.',
     deleteMessagePrivate: 'Elle sera retirée de votre budget.',
+    saveBeforeChat: 'Enregistrez d’abord vos modifications, puis envoyez la dépense dans le chat.',
     deleted: 'Dépense supprimée',
   },
   split: {

@@ -29,7 +29,7 @@ function fold(text: string): string {
   return text
     .toLocaleLowerCase('fr-FR')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 /** Feuille de choix unique dans une liste (devise, fuseau horaire…), avec recherche facultative. */

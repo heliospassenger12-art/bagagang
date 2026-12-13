@@ -84,9 +84,33 @@ function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
   }
 }
 
-/** Si l'on sait qui agit, cette personne doit participer au voyage (même règle que le futur serveur). */
-function requireMemberActor(trip: Trip, actorId: ID | undefined): void {
-  if (actorId && !trip.memberIds.includes(actorId)) throw new ServiceError('forbidden', 'not a trip member');
+/** La personne qui agit doit participer au voyage (même règle que le futur serveur). */
+function requireMemberActor(trip: Trip, actorId: ID): void {
+  if (!trip.memberIds.includes(actorId)) throw new ServiceError('forbidden', 'not a trip member');
+}
+
+/** Vrai si le voyage a déjà des dépenses ou des remboursements. */
+export function tripHasExpenses(tripId: ID): boolean {
+  return db.list('expenses', (expense) => expense.tripId === tripId).length > 0;
+}
+
+/**
+ * Participants cités dans les dépenses du voyage (payeur ou bénéficiaire).
+ * On ne peut pas les retirer : leurs comptes deviendraient impossibles à solder.
+ */
+export function membersWithExpenses(tripId: ID): ID[] {
+  const ids = new Set<ID>();
+  for (const expense of db.list('expenses', (row) => row.tripId === tripId)) {
+    ids.add(expense.paidBy);
+    expense.shares.forEach((share) => ids.add(share.userId));
+  }
+  return Array.from(ids);
+}
+
+function requireRemovable(tripId: ID, removedIds: readonly ID[]): void {
+  if (removedIds.length === 0) return;
+  const blocked = new Set(membersWithExpenses(tripId));
+  if (removedIds.some((id) => blocked.has(id))) throw new ServiceError('invalid', 'member has expenses');
 }
 
 export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip> {
@@ -110,10 +134,14 @@ export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip>
 
 /**
  * Modifie un voyage. Seuls les champs fournis changent. Renvoie `undefined`
- * si le voyage n'existe plus. `actorId` (facultatif) : la personne qui
- * modifie ; si elle est fournie, elle doit participer au voyage.
+ * si le voyage n'existe plus. `actorId` : la personne qui modifie ; elle doit
+ * participer au voyage.
+ *
+ * Deux protections liées aux comptes : la devise du voyage ne change plus dès
+ * qu'une dépense existe (les taux enregistrés deviendraient faux), et un
+ * participant cité dans une dépense ne peut pas être retiré.
  */
-export async function updateTrip(tripId: ID, patch: TripPatch, actorId?: ID): Promise<Trip | undefined> {
+export async function updateTrip(tripId: ID, patch: TripPatch, actorId: ID): Promise<Trip | undefined> {
   const current = db.get('trips', tripId);
   if (!current) return undefined;
   requireMemberActor(current, actorId);
@@ -130,9 +158,22 @@ export async function updateTrip(tripId: ID, patch: TripPatch, actorId?: ID): Pr
   }
   if (patch.type !== undefined) next.type = patch.type;
   if (patch.coverKey !== undefined) next.coverKey = patch.coverKey;
-  if (patch.baseCurrency !== undefined) next.baseCurrency = cleanCurrency(patch.baseCurrency);
+  if (patch.baseCurrency !== undefined) {
+    const baseCurrency = cleanCurrency(patch.baseCurrency);
+    if (baseCurrency !== current.baseCurrency) {
+      if (tripHasExpenses(tripId)) throw new ServiceError('invalid', 'currency is locked by expenses');
+      next.baseCurrency = baseCurrency;
+    }
+  }
   if (patch.timezone !== undefined) next.timezone = cleanTimezone(patch.timezone);
-  if (patch.memberIds !== undefined) next.memberIds = cleanMembers(patch.memberIds, current.createdBy);
+  if (patch.memberIds !== undefined) {
+    next.memberIds = cleanMembers(patch.memberIds, current.createdBy);
+    const kept = new Set(next.memberIds);
+    requireRemovable(
+      tripId,
+      current.memberIds.filter((id) => !kept.has(id)),
+    );
+  }
 
   const updated = db.update('trips', tripId, next);
   if (updated && next.memberIds) {
@@ -149,10 +190,10 @@ export async function updateTrip(tripId: ID, patch: TripPatch, actorId?: ID): Pr
 
 /**
  * Ajoute un participant (sans effet s'il y est déjà). Renvoie `undefined` si
- * le voyage n'existe plus. `actorId` (facultatif) : la personne qui ajoute ;
- * si elle est fournie, elle doit participer au voyage.
+ * le voyage n'existe plus. `actorId` : la personne qui ajoute ; elle doit
+ * participer au voyage.
  */
-export async function addMember(tripId: ID, userId: ID, actorId?: ID): Promise<Trip | undefined> {
+export async function addMember(tripId: ID, userId: ID, actorId: ID): Promise<Trip | undefined> {
   const trip = db.get('trips', tripId);
   if (!trip) return undefined;
   requireMemberActor(trip, actorId);
@@ -162,16 +203,18 @@ export async function addMember(tripId: ID, userId: ID, actorId?: ID): Promise<T
 }
 
 /**
- * Retire un participant. Le créateur du voyage ne peut pas être retiré.
- * Ce que la personne a créé reste en place (ses dépenses comptent toujours).
- * `actorId` (facultatif) : la personne qui retire ; elle doit participer au voyage.
+ * Retire un participant. Le créateur du voyage ne peut pas être retiré, ni une
+ * personne citée dans une dépense (payeur ou bénéficiaire). Ses listes, albums
+ * et billets restent en place. `actorId` : la personne qui retire ; elle doit
+ * participer au voyage.
  */
-export async function removeMember(tripId: ID, userId: ID, actorId?: ID): Promise<Trip | undefined> {
+export async function removeMember(tripId: ID, userId: ID, actorId: ID): Promise<Trip | undefined> {
   const trip = db.get('trips', tripId);
   if (!trip) return undefined;
   requireMemberActor(trip, actorId);
   if (userId === trip.createdBy) throw new ServiceError('forbidden', 'cannot remove the creator');
   if (!trip.memberIds.includes(userId)) return trip;
+  requireRemovable(tripId, [userId]);
   const updated = db.update('trips', tripId, { memberIds: trip.memberIds.filter((id) => id !== userId) });
   if (updated) {
     tidySharesAfterRemoval(updated, [userId]);
@@ -192,12 +235,12 @@ function isFileStillUsed(path: string): boolean {
 /**
  * Supprime un voyage et TOUT ce qu'il contient (listes, dépenses, albums,
  * médias, messages, planning, billets) ainsi que les fichiers associés.
- * `actorId` (facultatif) : si fourni, ce doit être le créateur du voyage.
+ * `actorId` : la personne qui supprime ; ce doit être le créateur du voyage.
  */
-export async function deleteTrip(tripId: ID, actorId?: ID): Promise<void> {
+export async function deleteTrip(tripId: ID, actorId: ID): Promise<void> {
   const trip = db.get('trips', tripId);
   if (!trip) return;
-  if (actorId && actorId !== trip.createdBy) throw new ServiceError('forbidden', 'creator only');
+  if (actorId !== trip.createdBy) throw new ServiceError('forbidden', 'creator only');
 
   // Les faux voyageurs ne doivent pas « répondre » dans un voyage supprimé.
   cancelSimulatedReplies();

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 
-import { useTable } from '@/data/db';
+import { useRows, useTable } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
@@ -24,6 +24,16 @@ export function EditTripScreen() {
   // Valeurs de départ figées à l'ouverture : la saisie en cours ne doit pas être écrasée.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const initialValues = useMemo(() => (context ? tripToValues(context.trip, context.members) : null), [tripId]);
+  // Dès qu'une dépense existe, la devise est figée et les personnes citées dans les comptes restent dans le voyage.
+  const expenses = useRows('expenses', (expense) => expense.tripId === tripId, [tripId]);
+  const usersInExpenses = useMemo(() => {
+    const ids = new Set<string>();
+    for (const expense of expenses) {
+      ids.add(expense.paidBy);
+      expense.shares.forEach((share) => ids.add(share.userId));
+    }
+    return Array.from(ids);
+  }, [expenses]);
 
   if (!context || !initialValues) return <TripUnavailable />;
   const { trip, me } = context;
@@ -51,7 +61,7 @@ export function EditTripScreen() {
       if (router.canGoBack()) router.back();
       else router.replace(`/trip/${trip.id}`);
     } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
+      toast.show(errorMessage(error, { invalid: t('trip.form.errors.accounts') }), { tone: 'danger' });
     }
   };
 
@@ -62,7 +72,9 @@ export function EditTripScreen() {
       knownUsers={knownUsers}
       currentUserId={me.id}
       // Le créateur reste toujours dans le voyage, et on ne se retire pas soi-même par erreur.
-      lockedUserIds={[trip.createdBy, me.id]}
+      lockedUserIds={[trip.createdBy, me.id, ...usersInExpenses]}
+      currencyLocked={expenses.length > 0}
+      participantsHint={usersInExpenses.length > 0 ? t('trip.form.participantsExpensesHint') : undefined}
       submitLabel={t('trip.form.save')}
       onSubmit={submit}
     />

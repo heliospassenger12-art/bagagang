@@ -8,7 +8,7 @@ import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
-import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, TimeZone } from '@/domain/types';
+import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, Ticket, TimeZone } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
@@ -116,6 +116,20 @@ export async function updatePlanEvent(
   if (patch.ticketId !== undefined) next.ticketId = patch.ticketId;
   if (patch.reminders !== undefined) next.reminders = buildReminders(patch.reminders, event.reminders);
   const updated = db.update('planEvents', eventId, next) ?? event;
+
+  // Le billet lié suit l'événement (titre, horaire, lieu, référence) : sans cela le billet
+  // afficherait encore l'ancien horaire après une correction faite dans le planning.
+  const ticket = updated.ticketId ? db.get('tickets', updated.ticketId) : undefined;
+  if (ticket && ticket.ownerId === actorId && ticket.planEventId === eventId) {
+    const mirror: Partial<Ticket> = {};
+    if (patch.title !== undefined) mirror.title = updated.title;
+    if (patch.startsAt !== undefined) mirror.startsAt = updated.startsAt;
+    if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
+    if (patch.location !== undefined) mirror.location = updated.location;
+    if (patch.reference !== undefined) mirror.reference = updated.reference;
+    if (Object.keys(mirror).length > 0) db.update('tickets', ticket.id, mirror);
+  }
+
   void syncRemindersForCurrentUser();
   return updated;
 }

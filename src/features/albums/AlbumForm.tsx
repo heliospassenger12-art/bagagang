@@ -77,7 +77,11 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
     } catch (error) {
       setSaving(false);
       toast.show(
-        errorMessage(error, { invalid: t('albums.form.nameRequired'), forbidden: t('albums.form.forbidden') }),
+        errorMessage(error, {
+          invalid: t('albums.form.nameRequired'),
+          forbidden: t('albums.form.forbidden'),
+          'needs-author': t('albums.share.needsAuthor'),
+        }),
         { tone: 'danger' },
       );
     }

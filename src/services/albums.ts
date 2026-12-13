@@ -79,8 +79,25 @@ export async function updateAlbum(
   return db.update('albums', albumId, next) ?? album;
 }
 
-/** Passe l'album (et donc tous ses médias) en privé, partagé au groupe ou à certains. */
+/**
+ * Passe l'album (et donc tous ses médias) en privé, partagé au groupe ou à certains.
+ *
+ * Garde-fou : si l'album contient des photos ou vidéos d'AUTRES personnes, on ne
+ * peut pas le montrer à plus de monde qu'aujourd'hui (`needs-author`). Sans cela,
+ * il suffirait de copier la photo de quelqu'un dans un album privé puis de
+ * partager cet album pour contourner la règle « seul l'auteur élargit le public ».
+ * Réduire le public reste toujours possible.
+ */
 export async function setAlbumShare(albumId: ID, share: ShareSettings, actorId: ID): Promise<Album> {
+  const album = requireRow('albums', albumId);
+  requireCanManage(album, actorId);
+  const trip = requireRow('trips', album.tripId);
+  const before = new Set(audienceOf(album, trip));
+  const after = audienceOf({ ...album, ...normalizeShare(share, album.ownerId, trip) }, trip);
+  const widens = after.some((id) => !before.has(id));
+  if (widens && db.list('media', (media) => media.albumId === albumId && media.authorId !== actorId).length > 0) {
+    throw new ServiceError('needs-author', 'album contains media of other authors');
+  }
   return applyShare('albums', albumId, share, actorId);
 }
 

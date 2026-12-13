@@ -15,6 +15,7 @@ import {
   isValidTimeZone,
   parseISODate,
   pickerDateToUtc,
+  pickerDateToUtcKeeping,
   timeZoneLabel,
   toISODate,
   todayISO,
@@ -210,6 +211,24 @@ describe('fuseaux horaires', () => {
     expect([back.getFullYear(), back.getMonth(), back.getDate(), back.getHours(), back.getMinutes()]).toEqual([
       2027, 4, 12, 8, 30,
     ]);
+  });
+
+  it('garde l’instant enregistré tant que le sélecteur n’a pas été touché', () => {
+    // Un instant avec des secondes : la conversion aller-retour les perdrait.
+    const stored = '2027-05-11T23:30:42.000Z';
+    const shown = utcToPickerDate(stored, 'Asia/Tokyo');
+    expect(pickerDateToUtcKeeping(shown, 'Asia/Tokyo', { iso: stored, tz: 'Asia/Tokyo' })).toBe(stored);
+    // Heure modifiée : on convertit normalement.
+    const moved = new Date(shown.getTime() + 60 * 60 * 1000);
+    expect(pickerDateToUtcKeeping(moved, 'Asia/Tokyo', { iso: stored, tz: 'Asia/Tokyo' })).toBe(
+      pickerDateToUtc(moved, 'Asia/Tokyo'),
+    );
+    // Fuseau modifié : la même heure affichée désigne un autre instant.
+    expect(pickerDateToUtcKeeping(shown, 'Europe/Paris', { iso: stored, tz: 'Asia/Tokyo' })).toBe(
+      pickerDateToUtc(shown, 'Europe/Paris'),
+    );
+    // Création (rien d'enregistré) : conversion normale.
+    expect(pickerDateToUtcKeeping(shown, 'Asia/Tokyo', { iso: null, tz: null })).toBe(pickerDateToUtc(shown, 'Asia/Tokyo'));
   });
 
   it('donne un nom lisible aux fuseaux', () => {

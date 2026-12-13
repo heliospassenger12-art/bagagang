@@ -7,12 +7,33 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import type { ChatAttachment, ChatMessage, ID } from '@/domain/types';
 
+import { ServiceError } from './errors';
+import { requireRow, requireTripMember, type ShareableTable } from './guards';
+
+/** Table où se trouve l'élément désigné par chaque type de pièce jointe. */
+const ATTACHMENT_TABLES: Record<ChatAttachment['type'], ShareableTable> = {
+  expense: 'expenses',
+  ticket: 'tickets',
+  checklist: 'checklists',
+  album: 'albums',
+  planEvent: 'planEvents',
+};
+
 export async function sendAttachmentToChat(
   tripId: ID,
   senderId: ID,
   attachment: ChatAttachment,
   text = '',
 ): Promise<ChatMessage> {
+  // Le chat est lu par tout le groupe : seul un participant y écrit, et seulement
+  // pour un élément de CE voyage déjà partagé avec le groupe.
+  requireTripMember(tripId, senderId);
+  const table = ATTACHMENT_TABLES[attachment.type];
+  if (!table) throw new ServiceError('invalid', 'unknown attachment type');
+  const row = requireRow(table, attachment.refId);
+  if (row.tripId !== tripId) throw new ServiceError('invalid', 'item of another trip');
+  if (row.visibility !== 'group') throw new ServiceError('forbidden', 'item is not shared with the group');
+
   const message: ChatMessage = {
     ...newEntity(),
     tripId,

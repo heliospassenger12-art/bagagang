@@ -39,7 +39,12 @@ export function groupMessagesByDay(
 /** Nombre de messages des autres que cet utilisateur n'a pas encore lus. */
 export function unreadCount(messages: readonly ChatMessage[], userId: ID): number {
   return messages.filter(
-    (message) => message.senderId !== userId && message.kind !== 'system' && !message.readBy.includes(userId),
+    (message) =>
+      message.senderId !== userId &&
+      message.kind !== 'system' &&
+      // Un message « en attente » n'est pas encore parti : il n'est pas « non lu » pour les autres.
+      message.status === 'sent' &&
+      !message.readBy.includes(userId),
   ).length;
 }
 

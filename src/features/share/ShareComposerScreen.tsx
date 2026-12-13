@@ -85,6 +85,8 @@ export default function ShareComposerScreen() {
   if (selection.shareable.length > 0) {
     return (
       <ShareComposer
+        // `key` : changer d'identité remet à zéro l'accord coché, la légende et l'étape en cours.
+        key={ctx.me.id}
         trip={ctx.trip}
         me={ctx.me}
         usersById={ctx.usersById}

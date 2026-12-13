@@ -11,6 +11,7 @@ import type { ID, User } from '@/domain/types';
 
 import * as albums from './albums';
 import * as chat from './chat';
+import { sendAttachmentToChat } from './chatShare';
 import * as checklists from './checklists';
 import { ServiceError } from './errors';
 import * as expenses from './expenses';
@@ -295,6 +296,29 @@ describe('albums et médias', () => {
     await expectError(albums.copyMedia([hers.id], everyone.id, 'malik'), 'forbidden');
   });
 
+  it('copier puis partager l’album ne contourne pas la règle : l’auteur décide', async () => {
+    const duo = await albums.createAlbum(
+      { tripId: TRIP, name: 'Léa et moi', share: { visibility: 'custom', sharedWith: ['lea'] } },
+      'me',
+    );
+    const myPrivate = await albums.createAlbum({ tripId: TRIP, name: 'Perso' }, 'me');
+    const [hers] = await albums.addMediaToAlbum(duo.id, [photo('media/lea.jpg')], 'lea');
+    const [copy] = await albums.copyMedia([hers.id], myPrivate.id, 'me');
+    // Mon album privé contient maintenant une photo de Léa : je ne peux plus l'ouvrir à d'autres.
+    await expectError(albums.setAlbumShare(myPrivate.id, GROUP, 'me'), 'needs-author');
+    await expectError(
+      albums.setAlbumShare(myPrivate.id, { visibility: 'custom', sharedWith: ['malik'] }, 'me'),
+      'needs-author',
+    );
+    expect(db.get('albums', myPrivate.id)).toMatchObject({ visibility: 'private' });
+    // Même chose pour l'album à deux : l'élargir au groupe montrerait la photo de Léa à Malik.
+    await expectError(albums.setAlbumShare(duo.id, GROUP, 'me'), 'needs-author');
+    // Réduire le public reste permis, et sans la photo de Léa je partage comme je veux.
+    await expect(albums.setAlbumShare(duo.id, PRIVATE, 'me')).resolves.toMatchObject({ visibility: 'private' });
+    await albums.deleteMedia([copy.id], 'me');
+    await expect(albums.setAlbumShare(myPrivate.id, GROUP, 'me')).resolves.toMatchObject({ visibility: 'group' });
+  });
+
   it('ne supprime le fichier que lorsque la dernière copie disparaît', async () => {
     const first = await albums.createAlbum({ tripId: TRIP, name: 'A' }, 'me');
     const second = await albums.createAlbum({ tripId: TRIP, name: 'B' }, 'me');
@@ -416,6 +440,22 @@ describe('chat', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+describe('pièces jointes du chat', () => {
+  it('n’accepte qu’un participant, pour un élément du voyage partagé avec le groupe', async () => {
+    const mine = await checklists.createChecklist({ tripId: TRIP, title: 'Perso', kind: 'todo' }, 'me');
+    const shared = await checklists.createChecklist({ tripId: TRIP, title: 'Commune', kind: 'todo', share: GROUP }, 'me');
+    const attachment = (refId: ID) => ({ type: 'checklist' as const, refId });
+    await expectError(sendAttachmentToChat(TRIP, 'intrus', attachment(shared.id)), 'forbidden');
+    await expectError(sendAttachmentToChat(TRIP, 'me', attachment(mine.id)), 'forbidden');
+    await expectError(sendAttachmentToChat(TRIP, 'me', attachment('inconnu')), 'not-found');
+    db.insert('trips', makeTrip({ id: 'trip-2', memberIds: ['me'] }));
+    await expectError(sendAttachmentToChat('trip-2', 'me', attachment(shared.id)), 'invalid');
+    const message = await sendAttachmentToChat(TRIP, 'lea', attachment(shared.id), 'Regardez');
+    expect(message).toMatchObject({ kind: 'attachment', senderId: 'lea', status: 'sent', text: 'Regardez' });
+    await expectError(chat.markTripRead(TRIP, 'intrus'), 'forbidden');
   });
 });
 
@@ -553,6 +593,35 @@ describe('billets', () => {
     const undated = await tickets.updateTicket(ticket.id, { startsAt: null }, 'me');
     expect(undated).toMatchObject({ startsAt: null, timezone: null, planEventId: null });
     expect(db.list('planEvents')).toHaveLength(0);
+  });
+
+  it('billet et événement restent cohérents dans les deux sens', async () => {
+    const ticket = await tickets.createTicket(TRIP, boardingPass, 'me', { addToPlanning: true });
+    const eventId = db.get('tickets', ticket.id)?.planEventId as ID;
+    // Dans le planning : le vol est retardé et on ajoute l'heure d'arrivée.
+    await planning.updatePlanEvent(
+      eventId,
+      { title: 'Vol AF1204 (retardé)', startsAt: '2027-05-12T08:10:00.000Z', endsAt: '2027-05-12T10:15:00.000Z' },
+      'me',
+    );
+    expect(db.get('tickets', ticket.id)).toMatchObject({
+      title: 'Vol AF1204 (retardé)',
+      startsAt: '2027-05-12T08:10:00.000Z',
+    });
+    // Sur le billet : ajouter le siège ne remet pas l'ancien horaire dans le planning.
+    await tickets.updateTicket(ticket.id, { seat: '12A' }, 'me');
+    expect(db.get('planEvents', eventId)).toMatchObject({
+      title: 'Vol AF1204 (retardé)',
+      startsAt: '2027-05-12T08:10:00.000Z',
+      endsAt: '2027-05-12T10:15:00.000Z',
+    });
+    // Sur le billet : le vol passe au lendemain, l'arrivée suit (même durée) au lieu de bloquer l'enregistrement.
+    await tickets.updateTicket(ticket.id, { startsAt: '2027-05-13T08:10:00.000Z' }, 'me');
+    expect(db.get('planEvents', eventId)).toMatchObject({
+      startsAt: '2027-05-13T08:10:00.000Z',
+      endsAt: '2027-05-13T10:15:00.000Z',
+    });
+    expect(db.get('tickets', ticket.id)).toMatchObject({ startsAt: '2027-05-13T08:10:00.000Z', seat: '12A' });
   });
 
   it('un billet sans date ne peut pas aller au planning', async () => {

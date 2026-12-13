@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
@@ -41,6 +41,10 @@ export interface TripFormProps {
   currentUserId: ID;
   /** Participants qu'on ne peut pas retirer (créateur, soi-même). */
   lockedUserIds: readonly ID[];
+  /** Vrai quand des dépenses existent déjà : changer de devise fausserait tous les comptes. */
+  currencyLocked?: boolean;
+  /** Phrase affichée sous les participants (ex. pourquoi certains ne peuvent pas être retirés). */
+  participantsHint?: string;
   submitLabel: string;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
   onSubmit: (values: TripFormValues) => Promise<void>;
@@ -64,6 +68,8 @@ export function TripForm({
   knownUsers,
   currentUserId,
   lockedUserIds,
+  currencyLocked = false,
+  participantsHint,
   submitLabel,
   onSubmit,
 }: TripFormProps) {
@@ -167,6 +173,8 @@ export function TripForm({
       <KeyboardAwareScrollView
         bottomOffset={spacing.xl}
         keyboardShouldPersistTaps="handled"
+        // Faire défiler le formulaire range le clavier (le pavé numérique de l'iPhone n'a pas de touche « OK »).
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <TextField
@@ -246,9 +254,16 @@ export function TripForm({
         <PickerField
           label={t('trip.form.currency')}
           value={t('trip.form.currencyOption', { code: currency.code, name: currency.name })}
-          helper={t('trip.form.currencyHint')}
-          icon="cash-outline"
-          onPress={() => setSheet('currency')}
+          helper={t(currencyLocked ? 'trip.form.currencyLockedHint' : 'trip.form.currencyHint')}
+          icon={currencyLocked ? 'lock-closed-outline' : 'cash-outline'}
+          onPress={() => {
+            if (currencyLocked) {
+              haptics.warning();
+              toast.show(t('trip.form.currencyLockedHint'));
+              return;
+            }
+            setSheet('currency');
+          }}
           testID="trip-currency"
         />
         <PickerField
@@ -266,6 +281,7 @@ export function TripForm({
           knownUsers={knownUsers}
           currentUserId={currentUserId}
           lockedUserIds={lockedUserIds}
+          hint={participantsHint}
         />
       </KeyboardAwareScrollView>
 

@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -157,6 +157,14 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
 
   // --- Barres et feuilles ----------------------------------------------------
   const [barsHidden, setBarsHidden] = useState(false);
+  // Écran recouvert par un autre (partage, album…) : la vidéo en cours ne doit pas continuer à jouer derrière.
+  const [focused, setFocused] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
   const toggleBars = useCallback(() => setBarsHidden((hidden) => !hidden), []);
   const [moreOpen, setMoreOpen] = useState(false);
   const [transfer, setTransfer] = useState<{ open: boolean; mode: TransferMode }>({ open: false, mode: 'copy' });
@@ -257,7 +265,7 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
         media={item}
         width={width}
         height={height}
-        active={item.id === current.id}
+        active={focused && item.id === current.id}
         topInset={insets.top + TOP_BAR}
         bottomInset={insets.bottom + BOTTOM_BAR}
       />
@@ -287,7 +295,7 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
         data={items}
         keyExtractor={(item) => item.id}
         renderItem={renderPage}
-        extraData={`${current.id}-${settledId}`}
+        extraData={`${current.id}-${settledId}-${focused}`}
         horizontal
         pagingEnabled
         initialScrollIndex={index}

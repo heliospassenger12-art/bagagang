@@ -141,30 +141,35 @@ export async function updateTicket(
     next.file = patch.file;
     next.fileKind = patch.file ? (patch.fileKind ?? null) : null;
   }
+  // L'événement lié du planning suit le billet, mais seulement pour ce qui vient de changer :
+  // on ne remet pas par-dessus un horaire corrigé entre-temps dans le planning.
+  // Il est mis à jour AVANT le billet : s'il est refusé, rien n'a changé.
+  const event = ticket.planEventId ? db.get('planEvents', ticket.planEventId) : undefined;
+  if (event && event.ownerId === actorId && startsAt) {
+    const eventPatch: Parameters<typeof updatePlanEvent>[1] = {};
+    if (next.type !== undefined && next.type !== ticket.type) eventPatch.type = ticketTypeToPlanType(next.type);
+    if (next.title !== undefined && next.title !== ticket.title) eventPatch.title = next.title;
+    if (next.location !== undefined && next.location !== ticket.location) eventPatch.location = next.location;
+    if (next.reference !== undefined && next.reference !== ticket.reference) eventPatch.reference = next.reference;
+    if (next.timezone !== undefined && next.timezone !== ticket.timezone) {
+      eventPatch.startTimezone = next.timezone ?? trip.timezone;
+    }
+    if (next.startsAt !== undefined && next.startsAt !== ticket.startsAt) {
+      eventPatch.startsAt = startsAt;
+      // L'heure de fin (arrivée) saisie dans le planning se décale d'autant : la durée est conservée.
+      if (event.endsAt) {
+        const shift = new Date(startsAt).getTime() - new Date(event.startsAt).getTime();
+        eventPatch.endsAt = new Date(new Date(event.endsAt).getTime() + shift).toISOString();
+      }
+    }
+    if (Object.keys(eventPatch).length > 0) await updatePlanEvent(event.id, eventPatch, actorId);
+  }
+
   const updated = db.update('tickets', ticketId, next) ?? ticket;
   if (next.file !== undefined) await deleteFile(ticket.file);
 
-  // L'événement lié du planning suit le billet (titre, horaire, lieu, référence).
-  const event = updated.planEventId ? db.get('planEvents', updated.planEventId) : undefined;
-  if (event && event.ownerId === actorId) {
-    if (updated.startsAt) {
-      await updatePlanEvent(
-        event.id,
-        {
-          type: ticketTypeToPlanType(updated.type),
-          title: updated.title,
-          startsAt: updated.startsAt,
-          startTimezone: updated.timezone ?? trip.timezone,
-          location: updated.location,
-          reference: updated.reference,
-        },
-        actorId,
-      );
-    } else {
-      // Plus de date sur le billet : l'événement n'a plus de sens.
-      await deletePlanEvent(event.id, actorId);
-    }
-  }
+  // Plus de date sur le billet : l'événement n'a plus de sens.
+  if (event && event.ownerId === actorId && !updated.startsAt) await deletePlanEvent(event.id, actorId);
   return db.get('tickets', ticketId) ?? updated;
 }
 

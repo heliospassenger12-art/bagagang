@@ -42,19 +42,24 @@ export function sameName(a: string, b: string): boolean {
       .trim()
       .toLocaleLowerCase('fr-FR')
       .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '');
+      .replace(/[\u0300-\u036f]/g, '');
   return normalize(a) === normalize(b);
 }
 
 /**
- * Valeurs de départ d'un nouveau voyage : l'utilisateur courant plus les trois
- * voyageurs simulés (réutilisés s'ils existent déjà en base).
+ * Valeurs de départ d'un nouveau voyage : l'identité affichée, le propriétaire
+ * du téléphone (si l'on regarde l'app « en tant que » quelqu'un d'autre), puis
+ * les trois voyageurs simulés (réutilisés s'ils existent déjà en base).
  */
 export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFormValues {
-  const simulated = SIMULATED_TRAVELERS.map((traveler) => {
-    const existing = knownUsers.find((user) => user.isSimulated && user.id !== me.id && user.name === traveler.name);
+  // En mode « Je suis Léa », Léa est déjà là : on ne la propose pas une seconde fois.
+  const simulated = SIMULATED_TRAVELERS.filter((traveler) => !sameName(traveler.name, me.name)).map((traveler) => {
+    const existing = knownUsers.find((user) => user.isSimulated && user.name === traveler.name);
     return { key: existing?.id ?? `new:${traveler.name}`, userId: existing?.id ?? null, name: traveler.name };
   });
+  // Le vrai propriétaire du téléphone fait partie du voyage par défaut, même créé « en tant que » un autre.
+  const owner = knownUsers.find((user) => !user.isSimulated && user.id !== me.id);
+  const others = owner ? [{ key: owner.id, userId: owner.id, name: owner.name }, ...simulated] : simulated;
   return {
     name: '',
     destination: '',
@@ -64,7 +69,7 @@ export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFo
     coverKey: 'city',
     baseCurrency: 'EUR',
     timezone: deviceTimeZone(),
-    participants: [{ key: me.id, userId: me.id, name: me.name }, ...simulated.filter((draft) => draft.userId !== me.id)],
+    participants: [{ key: me.id, userId: me.id, name: me.name }, ...others.filter((draft) => draft.userId !== me.id)],
   };
 }
 
@@ -116,7 +121,8 @@ export function addParticipant(
   if (name === '') return { ok: false, reason: 'empty' };
   if (participants.some((draft) => sameName(draft.name, name))) return { ok: false, reason: 'duplicate' };
   const usedIds = new Set(participants.map((draft) => draft.userId));
-  const existing = knownUsers.find((user) => user.isSimulated && !usedIds.has(user.id) && sameName(user.name, name));
+  // Toute personne déjà connue est réutilisée (y compris le propriétaire du téléphone), jamais dupliquée.
+  const existing = knownUsers.find((user) => !usedIds.has(user.id) && sameName(user.name, name));
   const draft: ParticipantDraft = existing
     ? { key: existing.id, userId: existing.id, name: existing.name }
     : { key: `new:${name}`, userId: null, name };
@@ -134,13 +140,12 @@ export function removeParticipant(
   );
 }
 
-/** Voyageurs simulés connus qui ne sont pas (ou plus) dans le voyage : proposés en un geste. */
+/** Personnes déjà connues qui ne sont pas (ou plus) dans le voyage : proposées en un geste. */
 export function suggestedTravelers(participants: readonly ParticipantDraft[], knownUsers: readonly User[]): User[] {
   const usedIds = new Set(participants.map((draft) => draft.userId));
   return knownUsers
     .filter(
-      (user) =>
-        user.isSimulated && !usedIds.has(user.id) && !participants.some((draft) => sameName(draft.name, user.name)),
+      (user) => !usedIds.has(user.id) && !participants.some((draft) => sameName(draft.name, user.name)),
     )
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }

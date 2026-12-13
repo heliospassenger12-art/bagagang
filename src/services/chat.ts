@@ -175,8 +175,14 @@ export async function toggleMessageReaction(messageId: ID, emoji: string, userId
 
 /** Marque comme lus tous les messages du voyage (accusés de lecture). Renvoie le nombre de messages marqués. */
 export async function markTripRead(tripId: ID, userId: ID): Promise<number> {
+  requireTripMember(tripId, userId);
   let count = 0;
-  for (const message of db.list('messages', (row) => row.tripId === tripId && row.senderId !== userId)) {
+  // Seuls les messages réellement partis comptent : un message « en attente » n'est pas encore reçu.
+  const received = db.list(
+    'messages',
+    (row) => row.tripId === tripId && row.senderId !== userId && row.status === 'sent',
+  );
+  for (const message of received) {
     const patch = markReadPatch(message, userId);
     if (patch) {
       db.update('messages', message.id, patch);

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -88,6 +89,9 @@ export function Sheet({
   const wasOpened = useRef(false);
   useEffect(() => {
     if (visible) {
+      // Sur iPhone, le clavier déjà ouvert resterait PAR-DESSUS la feuille et la cacherait :
+      // on le range d'abord. Un champ placé dans la feuille (autoFocus) le rouvrira pour lui.
+      Keyboard.dismiss();
       wasOpened.current = true;
       closedPending.current = false;
       progress.set(withTiming(1, { duration: OPEN_MS, easing: motion.easeSheet }));

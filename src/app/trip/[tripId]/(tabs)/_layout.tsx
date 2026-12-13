@@ -1,10 +1,8 @@
 import { Tabs } from 'expo-router/js-tabs';
 import type { ColorValue } from 'react-native';
 
-import { useRows } from '@/data/db';
 import { useTripIdParam } from '@/data/hooks';
-import { useCurrentUserId } from '@/data/session';
-import { unreadCount } from '@/domain/chat';
+import { useUnreadCount } from '@/features/chat/useUnreadCount';
 import { t } from '@/i18n';
 import { hairline, Icon, useSafeInsets, useTheme, type IconName } from '@/ui';
 
@@ -25,12 +23,10 @@ export default function TripTabsLayout() {
   const theme = useTheme();
   const insets = useSafeInsets();
   const tripId = useTripIdParam();
-  const currentUserId = useCurrentUserId();
   const { colors } = theme;
 
   // Pastille de messages non lus sur l'onglet Chat.
-  const messages = useRows('messages', (message) => message.tripId === tripId, [tripId]);
-  const unread = currentUserId ? unreadCount(messages, currentUserId) : 0;
+  const unread = useUnreadCount(tripId);
 
   return (
     <Tabs

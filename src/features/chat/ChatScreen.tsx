@@ -11,5 +11,6 @@ import { ChatThread } from './ChatThread';
 export default function ChatScreen() {
   const context = useTripContext();
   if (!context) return <TripUnavailable edges={['top']} />;
-  return <ChatThread {...context} />;
+  // `key` : changer d'identité (« Je suis… ») repart d'un écran neuf, sans le brouillon de la personne précédente.
+  return <ChatThread key={context.me.id} {...context} />;
 }

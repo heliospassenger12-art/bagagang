@@ -3,7 +3,15 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { deviceTimeZone, parseISODate, pickerDateToUtc, todayISO, utcToPickerDate, timeZoneLabel } from '@/domain/dates';
+import {
+  deviceTimeZone,
+  parseISODate,
+  pickerDateToUtc,
+  pickerDateToUtcKeeping,
+  todayISO,
+  utcToPickerDate,
+  timeZoneLabel,
+} from '@/domain/dates';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
 import type { PlanEvent, PlanEventType, TimeZone, Trip } from '@/domain/types';
@@ -112,8 +120,13 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
       setStartError(t('planning.form.startRequired'));
       valid = false;
     }
-    const startsAt = start ? pickerDateToUtc(start, startTz) : null;
-    const endsAt = end ? pickerDateToUtc(end, endTz) : null;
+    // Une heure laissée telle quelle garde l'instant enregistré (pas de décalage au ré-enregistrement).
+    const startsAt = start
+      ? pickerDateToUtcKeeping(start, startTz, { iso: event?.startsAt, tz: event?.startTimezone })
+      : null;
+    const endsAt = end
+      ? pickerDateToUtcKeeping(end, endTz, { iso: event?.endsAt, tz: event?.endTimezone ?? event?.startTimezone })
+      : null;
     if (startsAt && endsAt && Date.parse(endsAt) < Date.parse(startsAt)) {
       setEndError(t('planning.form.endBeforeStart'));
       valid = false;

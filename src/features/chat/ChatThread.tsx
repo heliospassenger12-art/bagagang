@@ -74,7 +74,12 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const { width: windowWidth } = useWindowDimensions();
   const offline = useSession((state) => state.simulateOffline);
 
-  const messages = useRows('messages', (message) => message.tripId === tripId, [tripId]);
+  // Un message encore « en attente » n'a pas quitté le téléphone de son auteur : les autres ne le voient pas.
+  const messages = useRows(
+    'messages',
+    (message) => message.tripId === tripId && (message.status === 'sent' || message.senderId === me.id),
+    [tripId, me.id],
+  );
   const byId = useMemo(() => new Map(messages.map((message) => [message.id, message])), [messages]);
   const rows = useMemo(() => buildChatRows(messages), [messages]);
   const unread = useMemo(() => unreadCount(messages, me.id), [messages, me.id]);
