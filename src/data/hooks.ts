@@ -3,7 +3,7 @@
  * voyage affiché, participants.
  */
 import { useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
+import { createContext, createElement, useContext, useMemo, type ReactNode } from 'react';
 
 import type { ID, Trip, User } from '@/domain/types';
 
@@ -42,11 +42,27 @@ export function useTripMembers(tripId: ID | null | undefined): User[] {
   );
 }
 
-/** Paramètre `tripId` de la route courante (`/trip/[tripId]/...`). */
+/** Identifiant du voyage, transmis par les mises en page `trip/[tripId]` à tous leurs écrans. */
+const TripIdContext = createContext<ID | null>(null);
+
+/**
+ * Identifiant du voyage affiché (`/trip/[tripId]/...`).
+ *
+ * Un écran ne reçoit du routeur que les paramètres de SA route : un onglet ouvert en touchant la barre
+ * d'onglets n'a donc pas de `tripId` à lui (seul l'onglet d'arrivée en a un). On complète avec la valeur
+ * fournie par la mise en page du voyage (`TripIdProvider`), qui, elle, le connaît toujours.
+ */
 export function useTripIdParam(): ID {
   const params = useLocalSearchParams<{ tripId?: string | string[] }>();
+  const inherited = useContext(TripIdContext);
   const value = Array.isArray(params.tripId) ? params.tripId[0] : params.tripId;
-  return value ?? '';
+  return value || inherited || '';
+}
+
+/** À placer dans les mises en page de `trip/[tripId]` : donne le voyage courant à tous les écrans enfants. */
+export function TripIdProvider({ children }: { children: ReactNode }) {
+  const tripId = useTripIdParam();
+  return createElement(TripIdContext.Provider, { value: tripId || null }, children);
 }
 
 export interface TripContext {

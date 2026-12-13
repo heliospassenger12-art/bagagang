@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router/stack';
 
+import { TripIdProvider } from '@/data/hooks';
 import { useTheme } from '@/ui';
 
 /**
@@ -11,12 +12,15 @@ import { useTheme } from '@/ui';
 export default function TripLayout() {
   const theme = useTheme();
   return (
-    <Stack
-      screenOptions={{
-        // Les écrans affichent leur propre en-tête (`ScreenHeader`).
-        headerShown: false,
-        contentStyle: { backgroundColor: theme.colors.background },
-      }}
-    />
+    // Tous les écrans du voyage (onglets compris) retrouvent le voyage courant grâce à ce fournisseur.
+    <TripIdProvider>
+      <Stack
+        screenOptions={{
+          // Les écrans affichent leur propre en-tête (`ScreenHeader`).
+          headerShown: false,
+          contentStyle: { backgroundColor: theme.colors.background },
+        }}
+      />
+    </TripIdProvider>
   );
 }
