@@ -27,6 +27,8 @@ export interface SessionState {
   hideDoneByChecklist: Record<ID, boolean>;
   /** Les faux voyageurs répondent dans le chat (démonstration). */
   simulateReplies: boolean;
+  /** Démonstration de l'envoi différé : les messages restent « en attente » tant que c'est activé. */
+  simulateOffline: boolean;
 }
 
 const initialState: SessionState = {
@@ -36,6 +38,7 @@ const initialState: SessionState = {
   themePreference: 'system',
   hideDoneByChecklist: {},
   simulateReplies: true,
+  simulateOffline: false,
 };
 
 export const useSessionStore = create<SessionState>()(
