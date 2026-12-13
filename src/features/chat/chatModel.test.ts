@@ -1,0 +1,153 @@
+import type { ChatMessage } from '@/domain/types';
+
+import {
+  attachmentPath,
+  buildChatRows,
+  formatDuration,
+  mediaBox,
+  quoteSnippet,
+  reactionEntries,
+  readersOf,
+  receiptState,
+} from './chatModel';
+
+function message(patch: Partial<ChatMessage>): ChatMessage {
+  return {
+    id: 'm1',
+    createdAt: '2026-12-13T10:00:00.000Z',
+    updatedAt: '2026-12-13T10:00:00.000Z',
+    tripId: 't1',
+    senderId: 'camille',
+    kind: 'text',
+    text: 'Bonjour',
+    mediaFile: null,
+    mediaThumbnailFile: null,
+    mediaWidth: null,
+    mediaHeight: null,
+    durationMs: null,
+    replyToId: null,
+    reactions: {},
+    readBy: ['camille'],
+    status: 'sent',
+    attachment: null,
+    ...patch,
+  };
+}
+
+describe('buildChatRows', () => {
+  it('rend les lignes de la plus récente à la plus ancienne, le jour après ses messages', () => {
+    const rows = buildChatRows(
+      [
+        message({ id: 'b', createdAt: '2026-12-13T10:02:00.000Z' }),
+        message({ id: 'a', createdAt: '2026-12-12T09:00:00.000Z', senderId: 'lea' }),
+        message({ id: 'c', createdAt: '2026-12-13T10:30:00.000Z' }),
+      ],
+      'Europe/Paris',
+    );
+    expect(rows.map((row) => row.key)).toEqual(['c', 'b', 'day-2026-12-13', 'a', 'day-2026-12-12']);
+  });
+
+  it('regroupe deux messages rapprochés du même auteur, pas au-delà de 5 minutes ni entre deux jours', () => {
+    const rows = buildChatRows(
+      [
+        message({ id: 'a', createdAt: '2026-12-13T10:00:00.000Z' }),
+        message({ id: 'b', createdAt: '2026-12-13T10:02:00.000Z' }),
+        message({ id: 'c', createdAt: '2026-12-13T10:30:00.000Z' }),
+        message({ id: 'd', createdAt: '2026-12-13T10:31:00.000Z', senderId: 'lea' }),
+      ],
+      'Europe/Paris',
+    );
+    const grouped = Object.fromEntries(
+      rows.flatMap((row) => (row.type === 'message' ? [[row.key, row.grouped]] : [])),
+    );
+    expect(grouped).toEqual({ a: false, b: true, c: false, d: false });
+  });
+
+  it('renvoie une liste vide sans message', () => {
+    expect(buildChatRows([], 'Europe/Paris')).toEqual([]);
+  });
+});
+
+describe('receiptState / readersOf', () => {
+  const members = ['camille', 'lea', 'malik'];
+
+  it('reste en attente tant que le message n’est pas parti', () => {
+    expect(receiptState(message({ status: 'pending' }), members)).toBe('pending');
+    expect(receiptState(message({ status: 'failed' }), members)).toBe('pending');
+  });
+
+  it('passe à « lu » seulement quand TOUS les autres participants ont lu', () => {
+    expect(receiptState(message({ readBy: ['camille', 'lea'] }), members)).toBe('sent');
+    expect(receiptState(message({ readBy: ['camille', 'lea', 'malik'] }), members)).toBe('read');
+  });
+
+  it('ne compte pas un ancien participant, et reste « envoyé » si on est seul', () => {
+    expect(receiptState(message({ readBy: ['camille', 'lea', 'malik'] }), ['camille', 'lea', 'malik', 'chloe'])).toBe(
+      'sent',
+    );
+    expect(receiptState(message({}), ['camille'])).toBe('sent');
+  });
+
+  it('liste les lecteurs sans l’auteur, dans l’ordre des participants', () => {
+    expect(readersOf(message({ readBy: ['malik', 'camille', 'lea', 'parti'] }), members)).toEqual(['lea', 'malik']);
+  });
+});
+
+describe('reactionEntries', () => {
+  it('compte, repère mes réactions et garde l’ordre des émojis rapides', () => {
+    const entries = reactionEntries({ '🎉': ['lea'], '❤️': ['camille', 'lea'], '👍': ['malik'], '😢': [] }, 'camille');
+    expect(entries).toEqual([
+      { emoji: '👍', count: 1, mine: false },
+      { emoji: '❤️', count: 2, mine: true },
+      { emoji: '🎉', count: 1, mine: false },
+    ]);
+  });
+});
+
+describe('quoteSnippet', () => {
+  it('donne le texte sans le nom de l’auteur', () => {
+    expect(quoteSnippet(message({ text: ' On se retrouve où ? ' }))).toBe('On se retrouve où ?');
+    expect(quoteSnippet(message({ kind: 'photo', text: 'Le Colisée' }))).toBe('📷 Photo · Le Colisée');
+    expect(quoteSnippet(message({ kind: 'system', text: 'Léa a rejoint le voyage' }))).toBe('Léa a rejoint le voyage');
+  });
+});
+
+describe('mediaBox', () => {
+  it('garde les proportions sans dépasser la largeur ni la hauteur', () => {
+    expect(mediaBox(4000, 3000, 260, 320)).toEqual({ width: 260, height: 195 });
+    expect(mediaBox(3000, 4000, 260, 320)).toEqual({ width: 240, height: 320 });
+  });
+
+  it('affiche un carré quand les dimensions sont inconnues', () => {
+    expect(mediaBox(null, null, 260, 320)).toEqual({ width: 260, height: 260 });
+    expect(mediaBox(0, 100, 260, 320)).toEqual({ width: 260, height: 260 });
+  });
+
+  it('garde une taille touchable pour un panorama ou une image minuscule', () => {
+    expect(mediaBox(4000, 400, 260, 320)).toEqual({ width: 260, height: 120 });
+    expect(mediaBox(40, 40, 260, 320)).toEqual({ width: 260, height: 260 });
+  });
+});
+
+describe('formatDuration', () => {
+  it('formate minutes et secondes', () => {
+    expect(formatDuration(7_400)).toBe('0:07');
+    expect(formatDuration(65_000)).toBe('1:05');
+    expect(formatDuration(3_723_000)).toBe('1:02:03');
+  });
+
+  it('renvoie une chaîne vide si la durée est inconnue', () => {
+    expect(formatDuration(null)).toBe('');
+    expect(formatDuration(Number.NaN)).toBe('');
+  });
+});
+
+describe('attachmentPath', () => {
+  it('mène à l’écran de détail de chaque type d’élément', () => {
+    expect(attachmentPath('t1', { type: 'expense', refId: 'e1' })).toBe('/trip/t1/expense/e1');
+    expect(attachmentPath('t1', { type: 'checklist', refId: 'c1' })).toBe('/trip/t1/list/c1');
+    expect(attachmentPath('t1', { type: 'album', refId: 'a1' })).toBe('/trip/t1/album/a1');
+    expect(attachmentPath('t1', { type: 'ticket', refId: 'k1' })).toBe('/trip/t1/tickets/k1');
+    expect(attachmentPath('t1', { type: 'planEvent', refId: 'p1' })).toBe('/trip/t1/planning/p1');
+  });
+});

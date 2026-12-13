@@ -1,0 +1,192 @@
+import { memo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { messagePreview } from '@/domain/chat';
+import { deviceTimeZone, formatTime } from '@/domain/dates';
+import type { ChatMessage, ID, Trip, User } from '@/domain/types';
+import { t } from '@/i18n';
+import { Avatar, hairline, Icon, Text, useTheme, type IconName } from '@/ui';
+
+import { AttachmentCard } from './AttachmentCard';
+import { quoteSnippet, reactionEntries, type ReceiptState } from './chatModel';
+import { MediaThumbnail } from './MediaThumbnail';
+import { ReactionChips } from './ReactionChips';
+import { ReplyQuote } from './ReplyQuote';
+
+export interface MessageBubbleProps {
+  message: ChatMessage;
+  /** Message de l'identité affichée : à droite, dans la couleur principale. */
+  mine: boolean;
+  /** Message collé au précédent du même auteur : ni nom ni avatar. */
+  grouped: boolean;
+  sender: User | undefined;
+  senderName: string;
+  /** État d'envoi / de lecture, affiché seulement sur mes messages. */
+  receipt: ReceiptState;
+  /** Message cité : `undefined` = pas de citation ; `null` = le message cité a été supprimé. */
+  quoted: ChatMessage | null | undefined;
+  quotedAuthorName: string;
+  currentUserId: ID;
+  trip: Trip;
+  /** Largeur maximale d'une vignette photo/vidéo. */
+  maxMediaWidth: number;
+  onLongPress: (message: ChatMessage) => void;
+  onToggleReaction: (message: ChatMessage, emoji: string) => void;
+  onOpenMedia: (message: ChatMessage) => void;
+}
+
+const RECEIPT_ICON: Record<ReceiptState, IconName> = {
+  pending: 'time-outline',
+  sent: 'checkmark',
+  read: 'checkmark-done',
+};
+
+const AVATAR = 28;
+
+/**
+ * Une bulle du fil : texte, photo/vidéo ou élément partagé, avec la citation
+ * éventuelle, l'heure, l'état d'envoi (mes messages) et les réactions.
+ * Appui long = menu du message (réagir, répondre, copier, supprimer).
+ */
+function MessageBubbleBase({
+  message,
+  mine,
+  grouped,
+  sender,
+  senderName,
+  receipt,
+  quoted,
+  quotedAuthorName,
+  currentUserId,
+  trip,
+  maxMediaWidth,
+  onLongPress,
+  onToggleReaction,
+  onOpenMedia,
+}: MessageBubbleProps) {
+  const { colors, spacing, radius } = useTheme();
+  const isMedia = message.kind === 'photo' || message.kind === 'video';
+  // Photo, vidéo ou carte d'un élément partagé : le contenu va presque jusqu'au bord de la bulle.
+  const framed = isMedia || (message.kind === 'attachment' && !!message.attachment);
+  const text = message.text.trim();
+  const time = formatTime(message.createdAt, deviceTimeZone());
+  const reactions = reactionEntries(message.reactions, currentUserId);
+  const longPress = () => onLongPress(message);
+  const tone = mine ? 'onPrimary' : 'default';
+
+  return (
+    <View
+      testID="chat-message"
+      style={[
+        styles.row,
+        { marginTop: grouped ? 2 : spacing.sm, paddingHorizontal: spacing.md },
+        mine ? styles.rowMine : null,
+      ]}>
+      {/* Colonne de l'avatar : toujours réservée pour que les bulles d'un même auteur restent alignées. */}
+      {mine ? null : (
+        <View style={[styles.avatarColumn, { marginRight: spacing.sm }]}>
+          {grouped ? null : <Avatar name={sender?.name ?? '?'} color={sender?.color ?? colors.textTertiary} size={AVATAR} />}
+        </View>
+      )}
+
+      <View style={[styles.column, mine ? styles.columnMine : null]}>
+        {!mine && !grouped ? (
+          <Text variant="caption" weight="semibold" tone="secondary" style={{ marginBottom: 2, marginLeft: spacing.xs }}>
+            {senderName}
+          </Text>
+        ) : null}
+
+        <Pressable
+          onLongPress={longPress}
+          delayLongPress={350}
+          accessibilityRole="button"
+          accessibilityLabel={`${messagePreview(message, senderName)}, ${time}`}
+          accessibilityHint={t('chat.bubble.hint')}
+          testID={mine ? 'chat-bubble-mine' : 'chat-bubble-other'}
+          style={[
+            styles.bubble,
+            {
+              borderRadius: radius.lg,
+              padding: framed ? spacing.xs : spacing.sm,
+              paddingHorizontal: framed ? spacing.xs : spacing.md,
+              backgroundColor: mine ? colors.primary : colors.surface,
+              borderColor: mine ? colors.primary : colors.border,
+            },
+            // Petit coin « pointu » du côté de l'auteur, comme une bulle de bande dessinée.
+            mine ? { borderBottomRightRadius: radius.sm / 2 } : { borderTopLeftRadius: grouped ? radius.lg : radius.sm / 2 },
+          ]}>
+          {quoted !== undefined ? (
+            <ReplyQuote
+              authorName={quotedAuthorName}
+              snippet={quoted ? quoteSnippet(quoted) : null}
+              onPrimary={mine}
+            />
+          ) : null}
+
+          {isMedia ? (
+            <MediaThumbnail
+              message={message}
+              senderName={senderName}
+              mine={mine}
+              maxWidth={maxMediaWidth}
+              onPress={() => onOpenMedia(message)}
+              onLongPress={longPress}
+            />
+          ) : null}
+
+          {message.kind === 'attachment' && message.attachment ? (
+            <AttachmentCard
+              attachment={message.attachment}
+              trip={trip}
+              currentUserId={currentUserId}
+              width={maxMediaWidth}
+              onPrimary={mine}
+              onLongPress={longPress}
+            />
+          ) : null}
+
+          {text ? (
+            <Text
+              variant="body"
+              tone={tone}
+              style={framed ? { marginTop: spacing.xs, marginHorizontal: spacing.sm } : null}>
+              {text}
+            </Text>
+          ) : null}
+
+          <View style={[styles.meta, { gap: spacing.xs, marginHorizontal: framed ? spacing.sm : 0 }]}>
+            <Text variant="caption" tone={mine ? 'onPrimary' : 'tertiary'} style={mine ? styles.metaMine : null}>
+              {time}
+            </Text>
+            {mine ? (
+              <View testID={`chat-status-${receipt}`}>
+                <Icon
+                  name={RECEIPT_ICON[receipt]}
+                  size={15}
+                  color={colors.onPrimary}
+                  accessibilityLabel={t(`chat.status.${receipt}`)}
+                />
+              </View>
+            ) : null}
+          </View>
+        </Pressable>
+
+        <ReactionChips entries={reactions} alignEnd={mine} onToggle={(emoji) => onToggleReaction(message, emoji)} />
+      </View>
+    </View>
+  );
+}
+
+/** `memo` : pendant qu'on tape un message, les bulles déjà affichées ne sont pas redessinées. */
+export const MessageBubble = memo(MessageBubbleBase);
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'flex-start' },
+  rowMine: { justifyContent: 'flex-end' },
+  avatarColumn: { width: AVATAR, paddingTop: 18 },
+  column: { flexShrink: 1, maxWidth: '82%', alignItems: 'flex-start' },
+  columnMine: { alignItems: 'flex-end' },
+  bubble: { borderWidth: hairline, minWidth: 64 },
+  meta: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', marginTop: 2 },
+  metaMine: { opacity: 0.85 },
+});
