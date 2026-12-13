@@ -1,0 +1,171 @@
+/**
+ * Billets : petites fonctions PURES utilisées par les écrans (tri, lecture de
+ * ce qu'un code-barres ou un nom de fichier nous apprend). Testées dans
+ * ticketModel.test.ts.
+ */
+import { bcbpDate, guessTicketType, parseBCBP, suggestTicketTitle } from '@/domain/tickets';
+import type { ISODate, ISODateTime, Ticket, TicketBarcode, TicketFileKind, TicketType } from '@/domain/types';
+
+/** Ordre des types dans le formulaire. */
+export const TICKET_TYPES: readonly TicketType[] = ['flight', 'train', 'bus', 'boat', 'concert', 'hotel', 'other'];
+
+/** Seuls les QR codes sont redessinés en grand par l'app. */
+export function isQrFormat(format: string): boolean {
+  return /^qr/.test(format.trim().toLowerCase());
+}
+
+/** Nom lisible d'un format de code-barres : `qr` → « QR », `pdf417` → « PDF417 », `aztec` → « Aztec ». */
+export function barcodeFormatLabel(format: string): string {
+  const cleaned = format.trim().toLowerCase();
+  if (isQrFormat(cleaned)) return 'QR';
+  if (cleaned === 'aztec') return 'Aztec';
+  if (cleaned === 'datamatrix') return 'Data Matrix';
+  return cleaned.toUpperCase() || '?';
+}
+
+/**
+ * Billets datés d'abord, du plus proche au plus lointain, puis les billets
+ * sans date (les plus récemment ajoutés en premier).
+ */
+export function sortTickets(tickets: readonly Ticket[]): Ticket[] {
+  return [...tickets].sort((a, b) => {
+    if (a.startsAt && b.startsAt) return Date.parse(a.startsAt) - Date.parse(b.startsAt) || (a.id < b.id ? -1 : 1);
+    if (a.startsAt) return -1;
+    if (b.startsAt) return 1;
+    return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0;
+  });
+}
+
+/** D'où viennent les informations pré-remplies (sert à choisir le message affiché). */
+export type DetectionSource = 'boardingPass' | 'barcode' | 'noBarcode' | 'pkpass' | 'pkpassUnreadable' | 'pdf' | 'manual';
+
+/** Ce que l'import a permis de pré-remplir. Tout reste modifiable dans le formulaire. */
+export interface TicketDetection {
+  source: DetectionSource;
+  type: TicketType;
+  /** `true` si le type vient du nom du fichier (on le dit à l'utilisateur). */
+  typeGuessed: boolean;
+  title: string;
+  /** Jour seul (carte d'embarquement : le code-barres ne contient pas l'heure). */
+  day: ISODate | null;
+  /** Instant complet (carte Wallet). */
+  startsAt: ISODateTime | null;
+  location: string;
+  reference: string;
+  seat: string;
+  passengerName: string;
+  barcode: TicketBarcode | null;
+  /** Vol et trajet d'une carte d'embarquement, pour le résumé (« AC834 », « YUL → FRA »). */
+  flight: string;
+  route: string;
+}
+
+const EMPTY: TicketDetection = {
+  source: 'manual',
+  type: 'other',
+  typeGuessed: false,
+  title: '',
+  day: null,
+  startsAt: null,
+  location: '',
+  reference: '',
+  seat: '',
+  passengerName: '',
+  barcode: null,
+  flight: '',
+  route: '',
+};
+
+export function emptyDetection(): TicketDetection {
+  return { ...EMPTY };
+}
+
+/** « billet_train-paris.lyon.pdf » → « Billet train paris lyon ». */
+export function titleFromFileName(fileName: string): string {
+  const withoutExtension = fileName.replace(/\.[a-z0-9]{2,6}$/i, '');
+  const spaced = withoutExtension.replace(/[_.-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return spaced ? spaced[0].toUpperCase() + spaced.slice(1) : '';
+}
+
+function guessFromName(fileName: string): Pick<TicketDetection, 'type' | 'typeGuessed'> {
+  const type = guessTicketType(fileName);
+  return { type, typeGuessed: type !== 'other' };
+}
+
+/**
+ * Image importée : `barcode` est ce que le lecteur a trouvé dedans (ou `null`).
+ * Une carte d'embarquement (norme BCBP) donne le vol, le passager, le siège,
+ * la référence et le JOUR du vol ; l'heure n'y figure pas.
+ */
+export function detectFromImage(barcode: TicketBarcode | null, fileName: string, now: Date): TicketDetection {
+  const pass = barcode ? parseBCBP(barcode.value) : null;
+  if (barcode && pass) {
+    return {
+      ...EMPTY,
+      source: 'boardingPass',
+      type: 'flight',
+      title: suggestTicketTitle('flight', { from: pass.from, to: pass.to, reference: pass.flightNumber }),
+      day: bcbpDate(pass.dayOfYear, now),
+      location: pass.from,
+      reference: pass.pnr,
+      seat: pass.seat,
+      passengerName: pass.passengerName,
+      barcode,
+      flight: pass.flightNumber,
+      route: `${pass.from} → ${pass.to}`,
+    };
+  }
+  const guess = guessFromName(fileName);
+  return {
+    ...EMPTY,
+    ...guess,
+    source: barcode ? 'barcode' : 'noBarcode',
+    // Un nom d'image (« IMG_0042 ») ne fait pas un titre : on ne propose que le type reconnu.
+    title: guess.typeGuessed ? suggestTicketTitle(guess.type) : '',
+    barcode,
+  };
+}
+
+/** PDF importé : seul le nom du fichier nous renseigne. */
+export function detectFromPdf(fileName: string): TicketDetection {
+  return { ...EMPTY, ...guessFromName(fileName), source: 'pdf', title: titleFromFileName(fileName) };
+}
+
+/** Champs utiles d'une carte Wallet déjà lue (voir `passToTicketDraft` dans services/pkpass). */
+export interface PassDraftLike {
+  type: TicketType;
+  title: string;
+  startsAt: ISODateTime | null;
+  location: string;
+  reference: string;
+  seat: string;
+  passengerName: string;
+}
+
+/** Carte Wallet (.pkpass). `draft` est `null` quand l'archive n'a pas pu être lue. */
+export function detectFromPass(
+  draft: PassDraftLike | null,
+  barcode: TicketBarcode | null,
+  fileName: string,
+): TicketDetection {
+  if (!draft) {
+    return { ...EMPTY, ...guessFromName(fileName), source: 'pkpassUnreadable', title: titleFromFileName(fileName) };
+  }
+  return {
+    ...EMPTY,
+    source: 'pkpass',
+    type: draft.type,
+    title: draft.title || titleFromFileName(fileName),
+    startsAt: draft.startsAt,
+    location: draft.location,
+    reference: draft.reference,
+    seat: draft.seat,
+    passengerName: draft.passengerName,
+    barcode,
+  };
+}
+
+/** Libellé court du fichier joint, pour les pastilles des cartes. */
+export function fileKindOf(ticket: Pick<Ticket, 'file' | 'fileKind'>): TicketFileKind | null {
+  return ticket.file ? ticket.fileKind : null;
+}

@@ -1,0 +1,376 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import type { TripContext } from '@/data/hooks';
+import { parseISODate, pickerDateToUtc, utcToPickerDate } from '@/domain/dates';
+import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import type { ISODateTime, Ticket, TicketType, TimeZone } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
+import { ShareCard } from '@/features/planning/ShareCard';
+import { TimeZoneField } from '@/features/planning/TimeZoneField';
+import { t } from '@/i18n';
+import type { PickedDocument } from '@/services/documents';
+import { haptics } from '@/services/haptics';
+import { createTicket, updateTicket } from '@/services/tickets';
+import {
+  Button,
+  Card,
+  Chip,
+  DateField,
+  Icon,
+  Screen,
+  ScreenHeader,
+  SwitchRow,
+  Text,
+  TextField,
+  useTheme,
+  useToast,
+} from '@/ui';
+
+import { DetectionCard } from './DetectionCard';
+import { TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
+import { emptyDetection, TICKET_TYPES, type TicketDetection } from './ticketModel';
+
+export interface TicketFormProps {
+  ctx: TripContext;
+  /** Billet à modifier ; absent = création. */
+  ticket?: Ticket;
+  /** Création : fichier importé (déjà copié dans l'app), s'il y en a un. */
+  picked?: PickedDocument | null;
+  /** Création : ce que l'import a permis de pré-remplir. */
+  detection?: TicketDetection;
+  /** Création : revient au choix de la source. */
+  onChangeFile?: () => void;
+  /** Création : le billet est enregistré, son fichier ne doit plus être nettoyé. */
+  onSaved?: () => void;
+  /** Modification : rend la main à la fiche (après enregistrement ou abandon). */
+  onDone?: () => void;
+}
+
+/** Jour (minuit, heure du téléphone) et heure à donner aux deux sélecteurs pour un instant vu depuis un fuseau. */
+function splitInstant(iso: ISODateTime, tz: TimeZone): { day: Date; time: Date } {
+  const time = utcToPickerDate(iso, tz);
+  return { day: new Date(time.getFullYear(), time.getMonth(), time.getDate()), time };
+}
+
+/**
+ * Formulaire d'un billet (création et modification). La date est facultative ;
+ * si elle est donnée, l'heure l'est aussi (elle est saisie à l'heure DU LIEU,
+ * puis convertie avec le fuseau choisi). Un nouveau billet est PRIVÉ par défaut.
+ */
+export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile, onSaved, onDone }: TicketFormProps) {
+  const { tripId, trip, me, members } = ctx;
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const editing = !!ticket;
+  const detected = detection ?? emptyDetection();
+
+  const initialTz = ticket?.timezone ?? trip.timezone;
+  const initialInstant = ticket ? ticket.startsAt : detected.startsAt;
+  const initialParts = initialInstant ? splitInstant(initialInstant, initialTz) : null;
+  const detectedDay = !ticket && detected.day ? parseISODate(detected.day) : null;
+
+  const [type, setType] = useState<TicketType>(ticket?.type ?? detected.type);
+  const [title, setTitle] = useState(ticket?.title ?? detected.title);
+  const [titleError, setTitleError] = useState<string | undefined>(undefined);
+  const [day, setDay] = useState<Date | null>(
+    initialParts?.day ?? (detectedDay && !Number.isNaN(detectedDay.getTime()) ? detectedDay : null),
+  );
+  const [time, setTime] = useState<Date | null>(initialParts?.time ?? null);
+  const [timeError, setTimeError] = useState<string | undefined>(undefined);
+  const [tz, setTz] = useState<TimeZone>(initialTz);
+  const [location, setLocation] = useState(ticket?.location ?? detected.location);
+  const [reference, setReference] = useState(ticket?.reference ?? detected.reference);
+  const [seat, setSeat] = useState(ticket?.seat ?? detected.seat);
+  const [passengerName, setPassengerName] = useState(ticket?.passengerName ?? detected.passengerName);
+  const [notes, setNotes] = useState(ticket?.notes ?? '');
+  const [share, setShare] = useState<ShareSettings>(PRIVATE);
+  const [addToPlanning, setAddToPlanning] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  /** Instant UTC du billet : le jour et l'heure saisis, lus dans le fuseau du lieu. */
+  const startsAt: ISODateTime | null =
+    day && time
+      ? pickerDateToUtc(
+          new Date(day.getFullYear(), day.getMonth(), day.getDate(), time.getHours(), time.getMinutes(), 0, 0),
+          tz,
+        )
+      : null;
+
+  const leave = () => {
+    if (onDone) onDone();
+    else goBackOr(ticketsPath(tripId));
+  };
+
+  const clearDate = () => {
+    setDay(null);
+    setTime(null);
+    setTimeError(undefined);
+  };
+
+  const submit = async () => {
+    if (saving) return;
+    let valid = true;
+    if (title.trim().length === 0) {
+      setTitleError(t('tickets.form.titleRequired'));
+      valid = false;
+    }
+    // Un billet daté doit avoir une heure : c'est elle qui place l'événement et ses rappels.
+    if (day && !time) {
+      setTimeError(t('tickets.form.timeRequired'));
+      valid = false;
+    }
+    if (!valid) {
+      haptics.warning();
+      return;
+    }
+    setSaving(true);
+    const fields = {
+      type,
+      title,
+      startsAt,
+      timezone: startsAt ? tz : null,
+      location,
+      reference,
+      seat,
+      passengerName,
+      notes,
+    };
+    try {
+      if (ticket) {
+        await updateTicket(ticket.id, fields, me.id);
+        haptics.success();
+        toast.show(t('tickets.form.saved'), { tone: 'success' });
+        leave();
+      } else {
+        const withEvent = addToPlanning && !!startsAt;
+        const created = await createTicket(
+          tripId,
+          {
+            ...fields,
+            file: picked?.file ?? null,
+            fileKind: picked?.fileKind ?? null,
+            fileName: picked?.fileName ?? '',
+            barcode: detected.barcode,
+            share,
+          },
+          me.id,
+          { addToPlanning: withEvent },
+        );
+        onSaved?.();
+        haptics.success();
+        toast.show(withEvent ? t('tickets.form.createdWithEvent') : t('tickets.form.created'), { tone: 'success' });
+        // `replace` : le bouton retour du billet ramène à la liste, pas à ce formulaire.
+        router.replace(ticketPath(tripId, created.id));
+      }
+    } catch (error) {
+      setSaving(false);
+      toast.show(
+        errorMessage(error, { invalid: t('tickets.form.invalid'), forbidden: t('tickets.form.forbidden') }),
+        { tone: 'danger' },
+      );
+    }
+  };
+
+  return (
+    <Screen
+      scroll
+      keyboardAvoiding
+      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t('tickets.form.createTitle')} back={leave} />}
+      footer={
+        <Button
+          title={editing ? t('tickets.form.save') : t('tickets.form.create')}
+          onPress={submit}
+          loading={saving}
+          fullWidth
+          size="lg"
+          testID="ticket-form-submit"
+        />
+      }
+      testID="ticket-form-screen">
+      <View style={{ gap: spacing.xl, paddingTop: spacing.sm }}>
+        {!editing && picked && onChangeFile ? (
+          <DetectionCard
+            detection={detected}
+            fileName={picked.fileName}
+            timezone={trip.timezone}
+            onChangeFile={onChangeFile}
+          />
+        ) : null}
+
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="subhead" weight="medium" tone="secondary">
+            {t('tickets.form.typeLabel')}
+          </Text>
+          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
+            {TICKET_TYPES.map((option) => (
+              <Chip
+                key={option}
+                label={ticketTypeLabel(option)}
+                icon={TICKET_TYPE_ICONS[option]}
+                selected={option === type}
+                onPress={() => {
+                  haptics.selection();
+                  setType(option);
+                }}
+                testID={`ticket-form-type-${option}`}
+              />
+            ))}
+          </View>
+        </View>
+
+        <TextField
+          label={t('tickets.form.titleLabel')}
+          placeholder={t('tickets.form.titlePlaceholder')}
+          value={title}
+          onChangeText={(text) => {
+            setTitle(text);
+            if (titleError) setTitleError(undefined);
+          }}
+          error={titleError}
+          maxLength={80}
+          returnKeyType="done"
+          testID="ticket-form-title"
+        />
+
+        <View style={{ gap: spacing.md }}>
+          <DateField
+            label={t('tickets.form.dateLabel')}
+            mode="date"
+            value={day}
+            onChange={setDay}
+            placeholder={t('tickets.form.datePlaceholder')}
+            testID="ticket-form-date"
+          />
+          {day ? (
+            <>
+              <DateField
+                label={t('tickets.form.timeLabel')}
+                mode="time"
+                value={time}
+                onChange={(next) => {
+                  setTime(next);
+                  setTimeError(undefined);
+                }}
+                placeholder={t('tickets.form.timePlaceholder')}
+                error={timeError}
+                testID="ticket-form-time"
+              />
+              <TimeZoneField
+                label={t('tickets.form.zoneLabel')}
+                value={tz}
+                onChange={setTz}
+                referenceIso={startsAt ?? undefined}
+                tripTimezone={trip.timezone}
+                testID="ticket-form-zone"
+              />
+              <Button
+                title={t('tickets.form.clearDate')}
+                icon="close"
+                variant="ghost"
+                size="sm"
+                onPress={clearDate}
+                style={styles.start}
+                testID="ticket-form-date-clear"
+              />
+            </>
+          ) : null}
+        </View>
+
+        <TextField
+          label={t('tickets.form.locationLabel')}
+          placeholder={t('tickets.form.locationPlaceholder')}
+          value={location}
+          onChangeText={setLocation}
+          maxLength={120}
+          testID="ticket-form-location"
+        />
+        <TextField
+          label={t('tickets.form.referenceLabel')}
+          placeholder={t('tickets.form.referencePlaceholder')}
+          value={reference}
+          onChangeText={setReference}
+          maxLength={40}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          testID="ticket-form-reference"
+        />
+        <TextField
+          label={t('tickets.form.seatLabel')}
+          placeholder={t('tickets.form.seatPlaceholder')}
+          value={seat}
+          onChangeText={setSeat}
+          maxLength={40}
+          testID="ticket-form-seat"
+        />
+        <TextField
+          label={t('tickets.form.passengerLabel')}
+          placeholder={t('tickets.form.passengerPlaceholder')}
+          value={passengerName}
+          onChangeText={setPassengerName}
+          maxLength={60}
+          autoCapitalize="words"
+          testID="ticket-form-passenger"
+        />
+        <TextField
+          label={t('tickets.form.notesLabel')}
+          placeholder={t('tickets.form.notesPlaceholder')}
+          value={notes}
+          onChangeText={setNotes}
+          maxLength={500}
+          multiline
+          testID="ticket-form-notes"
+        />
+
+        {editing ? (
+          ticket?.planEventId ? (
+            <View style={[styles.note, { gap: spacing.sm }]}>
+              <Icon name="calendar-outline" size={16} tone="secondary" />
+              <Text variant="footnote" tone="secondary" style={styles.flex}>
+                {t('tickets.form.linkedEventFollows')}
+              </Text>
+            </View>
+          ) : null
+        ) : (
+          <>
+            {/* Le partage d'un billet existant se règle sur sa fiche (badge privé / partagé). */}
+            <ShareCard
+              title={t('tickets.form.visibilitySection')}
+              value={share}
+              onChange={setShare}
+              members={members}
+              ownerId={me.id}
+              hints={{
+                private: t('tickets.form.privateHint'),
+                group: t('tickets.form.groupHint'),
+                custom: t('tickets.form.customHint'),
+              }}
+              changeLabel={t('tickets.form.changeVisibility')}
+              testID="ticket-form"
+            />
+            <Card elevated={false} padding="none">
+              <SwitchRow
+                label={t('tickets.form.addToPlanning')}
+                description={startsAt ? t('tickets.form.addToPlanningHint') : t('tickets.form.addToPlanningNeedsDate')}
+                icon="calendar-outline"
+                value={addToPlanning && !!startsAt}
+                onValueChange={setAddToPlanning}
+                disabled={!startsAt}
+                testID="ticket-form-planning"
+              />
+            </Card>
+          </>
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  chips: { flexDirection: 'row', flexWrap: 'wrap' },
+  start: { alignSelf: 'flex-start' },
+  note: { flexDirection: 'row', alignItems: 'flex-start' },
+  flex: { flex: 1 },
+});

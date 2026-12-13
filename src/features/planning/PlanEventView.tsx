@@ -1,0 +1,292 @@
+import { router } from 'expo-router';
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { useRow } from '@/data/db';
+import type { TripContext } from '@/data/hooks';
+import { deviceTimeZone, formatDateTime, tzOffsetMinutes } from '@/domain/dates';
+import { canManage, canView, GROUP } from '@/domain/permissions';
+import { reminderFireDate } from '@/domain/reminders';
+import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { shareItemToChat } from '@/features/common/shareToChat';
+import { t } from '@/i18n';
+import { haptics } from '@/services/haptics';
+import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
+import {
+  Button,
+  Card,
+  confirm,
+  Divider,
+  Icon,
+  IconButton,
+  Screen,
+  ScreenHeader,
+  Text,
+  useTheme,
+  useToast,
+  VisibilityControl,
+} from '@/ui';
+
+import { DetailRow } from './DetailRow';
+import { goBackOr, PLAN_TYPE_ICONS, planningPath, planTypeLabel, ticketPath } from './planDisplay';
+import { dateTimeWithZone, isTransport, reminderLine } from './planModel';
+
+export interface PlanEventViewProps {
+  ctx: TripContext;
+  event: PlanEvent;
+  /** Passe la fiche en mode modification (propriétaire seulement). */
+  onEdit: () => void;
+}
+
+/**
+ * Fiche d'un événement en lecture : horaires à l'heure du lieu, trajet,
+ * rappels, état privé / partagé (modifiable par le propriétaire seulement).
+ */
+export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
+  const { tripId, trip, me, members, usersById } = ctx;
+  const { colors, radius, spacing } = useTheme();
+  const toast = useToast();
+  const deviceTz = useMemo(() => deviceTimeZone(), []);
+  const linkedTicket = useRow('tickets', event.ticketId);
+
+  const mine = canManage(event, me.id);
+  const ownerName = usersById[event.ownerId]?.name ?? '?';
+  const ticketVisible = !!linkedTicket && canView(linkedTicket, me.id, trip);
+  const transport = isTransport(event.type);
+  const back = () => goBackOr(planningPath(tripId));
+
+  /** Quand l'heure du lieu n'est pas celle du téléphone, on donne aussi l'équivalent « ici ». */
+  const phoneHint = (iso: ISODateTime, tz: TimeZone): string | undefined =>
+    tzOffsetMinutes(iso, tz) === tzOffsetMinutes(iso, deviceTz)
+      ? undefined
+      : t('planning.detail.phoneTime', { when: formatDateTime(iso, deviceTz) });
+
+  const sendToChat = async () => {
+    const result = await shareItemToChat({
+      tripId,
+      me,
+      item: event,
+      type: 'planEvent',
+      ownerName,
+      makeGroup: () => setPlanEventShare(event.id, GROUP, me.id),
+    });
+    if (result === 'sent') {
+      haptics.success();
+      toast.show(t('chatShare.sent'), { tone: 'success', icon: 'chatbubbles' });
+    } else if (result === 'failed') {
+      toast.show(t('chatShare.failed'), { tone: 'danger' });
+    }
+  };
+
+  const remove = async () => {
+    const confirmed = await confirm({
+      title: t('planning.detail.deleteTitle', { title: event.title }),
+      message: event.ticketId ? t('planning.detail.deleteMessageTicket') : t('planning.detail.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      destructive: true,
+    });
+    if (!confirmed) return;
+    try {
+      // On quitte d'abord la fiche : elle ne doit pas afficher « indisponible » pendant la suppression.
+      back();
+      await deletePlanEvent(event.id, me.id);
+      haptics.success();
+      toast.show(t('planning.detail.deleted'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error, { forbidden: t('planning.form.forbidden') }), { tone: 'danger' });
+    }
+  };
+
+  const endTz = event.endTimezone ?? event.startTimezone;
+
+  return (
+    <Screen
+      scroll
+      header={
+        <ScreenHeader
+          title={planTypeLabel(event.type)}
+          back={back}
+          right={
+            mine ? (
+              <IconButton
+                icon="create-outline"
+                onPress={onEdit}
+                accessibilityLabel={t('planning.detail.edit')}
+                testID="plan-event-edit"
+              />
+            ) : undefined
+          }
+        />
+      }
+      testID="plan-event-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
+        {/* --- Titre et partage ------------------------------------------- */}
+        <View style={[styles.hero, { gap: spacing.md }]}>
+          <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
+            <Icon name={PLAN_TYPE_ICONS[event.type]} size={28} tone="primary" />
+          </View>
+          <View style={[styles.flex, { gap: spacing.sm }]}>
+            <Text variant="title" accessibilityRole="header" testID="plan-event-title">
+              {event.title}
+            </Text>
+            <View style={[styles.shareRow, { gap: spacing.sm }]}>
+              <VisibilityControl
+                value={{ visibility: event.visibility, sharedWith: event.sharedWith }}
+                onChange={mine ? async (next) => void (await setPlanEventShare(event.id, next, me.id)) : undefined}
+                members={members}
+                ownerId={event.ownerId}
+                currentUserId={me.id}
+                ownerName={ownerName}
+                long
+                testID={`plan-event-visibility-${event.visibility}`}
+              />
+              {mine ? null : (
+                <Text variant="footnote" tone="secondary" testID="plan-event-owner">
+                  {t('planning.detail.ownerLine', { name: ownerName })}
+                </Text>
+              )}
+            </View>
+          </View>
+        </View>
+
+        {/* --- Horaires et lieux ------------------------------------------ */}
+        <Card elevated={false} padding="md">
+          <DetailRow
+            icon="time-outline"
+            label={t('planning.detail.start')}
+            value={dateTimeWithZone(event.startsAt, event.startTimezone, deviceTz)}
+            hint={phoneHint(event.startsAt, event.startTimezone)}
+            testID="plan-event-start"
+          />
+          {event.endsAt ? (
+            <>
+              <Divider />
+              <DetailRow
+                icon="flag-outline"
+                label={t('planning.detail.end')}
+                value={dateTimeWithZone(event.endsAt, endTz, deviceTz)}
+                hint={phoneHint(event.endsAt, endTz)}
+                testID="plan-event-end"
+              />
+            </>
+          ) : null}
+          {event.location ? (
+            <>
+              <Divider />
+              <DetailRow
+                icon="location-outline"
+                label={transport ? t('planning.detail.from') : t('planning.detail.location')}
+                value={event.location}
+              />
+            </>
+          ) : null}
+          {event.endLocation ? (
+            <>
+              <Divider />
+              <DetailRow icon="navigate-outline" label={t('planning.detail.to')} value={event.endLocation} />
+            </>
+          ) : null}
+          {event.reference ? (
+            <>
+              <Divider />
+              <DetailRow icon="pricetag-outline" label={t('planning.detail.reference')} value={event.reference} />
+            </>
+          ) : null}
+          {event.notes ? (
+            <>
+              <Divider />
+              <DetailRow icon="document-text-outline" label={t('planning.detail.notes')} value={event.notes} />
+            </>
+          ) : null}
+        </Card>
+
+        {/* --- Rappels ---------------------------------------------------- */}
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="headline">{t('planning.reminders.section')}</Text>
+          <Card elevated={false} padding="md">
+            {event.reminders.length === 0 ? (
+              <Text variant="subhead" tone="secondary">
+                {t('planning.reminders.empty')}
+              </Text>
+            ) : (
+              event.reminders.map((reminder, index) => (
+                <View key={reminder.id}>
+                  {index > 0 ? <Divider /> : null}
+                  <DetailRow
+                    icon="notifications-outline"
+                    label={t('planning.reminders.fireAt', {
+                      when: formatDateTime(
+                        reminderFireDate(event.startsAt, reminder.offsetMinutes).toISOString(),
+                        event.startTimezone,
+                      ),
+                    })}
+                    value={reminderLine(reminder)}
+                    testID={`plan-event-reminder-${reminder.offsetMinutes}`}
+                  />
+                </View>
+              ))
+            )}
+          </Card>
+          <Text variant="footnote" tone="secondary">
+            {event.visibility === 'private' ? t('planning.reminders.hint') : t('planning.detail.sharedHint')}
+          </Text>
+        </View>
+
+        {/* --- Actions ---------------------------------------------------- */}
+        <View style={{ gap: spacing.sm }}>
+          {event.ticketId && ticketVisible ? (
+            <Button
+              title={t('planning.detail.seeTicket')}
+              icon="ticket-outline"
+              variant="tonal"
+              onPress={() => router.push(ticketPath(tripId, event.ticketId ?? ''))}
+              fullWidth
+              testID="plan-event-ticket"
+            />
+          ) : null}
+          {event.ticketId && !ticketVisible && linkedTicket ? (
+            <Text variant="footnote" tone="secondary">
+              {t('planning.detail.ticketHidden')}
+            </Text>
+          ) : null}
+          <Button
+            title={t('planning.detail.sendToChat')}
+            icon="chatbubbles-outline"
+            variant="secondary"
+            onPress={sendToChat}
+            fullWidth
+            testID="plan-event-chat"
+          />
+          {mine ? (
+            <>
+              <Button
+                title={t('planning.detail.edit')}
+                icon="create-outline"
+                variant="secondary"
+                onPress={onEdit}
+                fullWidth
+                testID="plan-event-edit-button"
+              />
+              <Button
+                title={t('planning.detail.delete')}
+                icon="trash-outline"
+                variant="danger"
+                onPress={remove}
+                fullWidth
+                testID="plan-event-delete"
+              />
+            </>
+          ) : null}
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  hero: { flexDirection: 'row', alignItems: 'flex-start' },
+  bubble: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center' },
+  flex: { flex: 1 },
+  shareRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+});

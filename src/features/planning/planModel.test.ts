@@ -1,0 +1,149 @@
+import type { PlanEvent } from '@/domain/types';
+
+import {
+  buildTimeline,
+  dateTimeWithZone,
+  eventTimeRange,
+  isTransport,
+  reminderLine,
+  removeReminder,
+  routeLabel,
+  timelineRows,
+  timeWithZone,
+  upsertReminder,
+  zoneSuffix,
+} from './planModel';
+
+const PARIS = 'Europe/Paris';
+const ROME = 'Europe/Rome';
+const NEW_YORK = 'America/New_York';
+
+function event(patch: Partial<PlanEvent>): PlanEvent {
+  return {
+    id: 'e1',
+    createdAt: '2026-12-01T10:00:00.000Z',
+    updatedAt: '2026-12-01T10:00:00.000Z',
+    tripId: 't1',
+    type: 'train',
+    title: 'Train',
+    startsAt: '2027-01-08T08:30:00.000Z',
+    startTimezone: PARIS,
+    endsAt: null,
+    endTimezone: null,
+    location: '',
+    endLocation: '',
+    reference: '',
+    notes: '',
+    ticketId: null,
+    reminders: [],
+    ownerId: 'u1',
+    visibility: 'private',
+    sharedWith: [],
+    ...patch,
+  };
+}
+
+describe('horaires avec fuseau', () => {
+  it('n’ajoute rien quand le lieu est dans le fuseau du téléphone', () => {
+    expect(zoneSuffix('2027-01-08T08:30:00.000Z', PARIS, PARIS)).toBe('');
+    expect(timeWithZone('2027-01-08T08:30:00.000Z', PARIS, PARIS)).toBe('09:30');
+  });
+
+  it('précise le lieu et le décalage quand le fuseau diffère', () => {
+    expect(timeWithZone('2027-07-01T06:30:00.000Z', PARIS, NEW_YORK)).toBe('08:30 · Paris (UTC+2)');
+    expect(dateTimeWithZone('2027-01-08T14:00:00.000Z', ROME, PARIS)).toBe('ven. 8 janv. · 15:00 · Rome (UTC+1)');
+  });
+
+  it('affiche début et fin à l’heure de chaque lieu', () => {
+    const flight = event({
+      startsAt: '2027-01-08T06:10:00.000Z',
+      startTimezone: PARIS,
+      endsAt: '2027-01-08T08:15:00.000Z',
+      endTimezone: ROME,
+    });
+    expect(eventTimeRange(flight, PARIS)).toBe('07:10 → 09:15 · Rome (UTC+1)');
+    expect(eventTimeRange(flight, NEW_YORK)).toBe('07:10 · Paris (UTC+1) → 09:15 · Rome (UTC+1)');
+  });
+
+  it('écrit le jour de fin quand il diffère, et le fuseau une seule fois s’il est commun', () => {
+    const lodging = event({
+      startsAt: '2027-01-08T14:00:00.000Z',
+      startTimezone: ROME,
+      endsAt: '2027-01-10T10:00:00.000Z',
+      endTimezone: ROME,
+    });
+    expect(eventTimeRange(lodging, ROME)).toBe('15:00 → dim. 10 janv. · 11:00');
+    expect(eventTimeRange(lodging, PARIS)).toBe('15:00 → dim. 10 janv. · 11:00 · Rome (UTC+1)');
+    expect(eventTimeRange(event({}), PARIS)).toBe('09:30');
+  });
+});
+
+describe('trajet', () => {
+  it('assemble départ et arrivée', () => {
+    expect(routeLabel({ location: 'Paris CDG', endLocation: 'Rome FCO' })).toBe('Paris CDG → Rome FCO');
+    expect(routeLabel({ location: 'Via della Scala 31', endLocation: '' })).toBe('Via della Scala 31');
+    expect(routeLabel({ location: ' ', endLocation: 'Rome' })).toBe('→ Rome');
+    expect(routeLabel({ location: '', endLocation: '' })).toBe('');
+  });
+
+  it('reconnaît les types avec départ et arrivée', () => {
+    expect(isTransport('boat')).toBe(true);
+    expect(isTransport('lodging')).toBe(false);
+  });
+});
+
+describe('frise du planning', () => {
+  const now = new Date('2027-01-09T12:00:00.000Z');
+  const past = event({ id: 'past', startsAt: '2027-01-08T06:10:00.000Z' });
+  const older = event({ id: 'older', startsAt: '2027-01-05T06:10:00.000Z' });
+  // Commencé hier mais pas terminé : reste « à venir » tant que la fin n'est pas passée.
+  const ongoing = event({ id: 'ongoing', startsAt: '2027-01-08T14:00:00.000Z', endsAt: '2027-01-10T10:00:00.000Z' });
+  const later = event({ id: 'later', startsAt: '2027-01-10T18:00:00.000Z' });
+  // 23:30 à New York le 9 = déjà le 10 en UTC : classé au jour du LIEU.
+  const lateNight = event({ id: 'night', startsAt: '2027-01-10T04:30:00.000Z', startTimezone: NEW_YORK });
+
+  it('sépare les événements passés et range les autres par jour du lieu', () => {
+    const timeline = buildTimeline([later, past, ongoing, lateNight, older], now);
+    expect(timeline.pastCount).toBe(2);
+    expect(timeline.past.map((day) => day.day)).toEqual(['2027-01-08', '2027-01-05']);
+    expect(timeline.upcoming.map((day) => [day.day, day.events.map((item) => item.id)])).toEqual([
+      ['2027-01-08', ['ongoing']],
+      ['2027-01-09', ['night']],
+      ['2027-01-10', ['later']],
+    ]);
+  });
+
+  it('replie la section « Passés » tant qu’elle n’est pas ouverte', () => {
+    const timeline = buildTimeline([later, past], now);
+    expect(timelineRows(timeline, false).map((row) => row.kind)).toEqual(['day', 'event', 'pastToggle']);
+    expect(timelineRows(timeline, true).map((row) => row.kind)).toEqual(['day', 'event', 'pastToggle', 'day', 'event']);
+    expect(timelineRows(buildTimeline([later], now), true).some((row) => row.kind === 'pastToggle')).toBe(false);
+  });
+});
+
+describe('rappels en cours de saisie', () => {
+  const list = [
+    { offsetMinutes: 60, label: 'Départ pour la gare' },
+    { offsetMinutes: 20, label: 'Accès au quai' },
+  ];
+
+  it('ajoute en gardant l’ordre du plus lointain au plus proche', () => {
+    expect(upsertReminder(list, { offsetMinutes: 1440, label: ' Valise ' })).toEqual([
+      { offsetMinutes: 1440, label: 'Valise' },
+      ...list,
+    ]);
+  });
+
+  it('remplace le texte au lieu de créer un doublon', () => {
+    expect(upsertReminder(list, { offsetMinutes: 60, label: 'Taxi' })).toEqual([
+      { offsetMinutes: 60, label: 'Taxi' },
+      { offsetMinutes: 20, label: 'Accès au quai' },
+    ]);
+  });
+
+  it('retire et met en forme', () => {
+    expect(removeReminder(list, 20)).toEqual([{ offsetMinutes: 60, label: 'Départ pour la gare' }]);
+    expect(reminderLine({ offsetMinutes: 180, label: 'Départ pour l’aéroport' })).toBe('3 h avant · Départ pour l’aéroport');
+    expect(reminderLine({ offsetMinutes: 0, label: '' })).toBe('À l’heure');
+  });
+});

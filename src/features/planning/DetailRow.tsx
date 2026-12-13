@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { Icon, Text, useTheme, type IconName } from '@/ui';
+
+export interface DetailRowProps {
+  icon: IconName;
+  label: string;
+  value: string;
+  /** Ligne secondaire (ex. l'heure équivalente sur ce téléphone). */
+  hint?: string;
+  children?: ReactNode;
+  testID?: string;
+}
+
+/** Ligne « icône · libellé · valeur » des fiches (événement, billet). Le texte peut être sélectionné pour être copié. */
+export function DetailRow({ icon, label, value, hint, children, testID }: DetailRowProps) {
+  const { spacing } = useTheme();
+  return (
+    <View style={[styles.row, { gap: spacing.md, paddingVertical: spacing.sm + 2 }]} testID={testID}>
+      <Icon name={icon} size={20} tone="secondary" style={styles.icon} />
+      <View style={styles.flex}>
+        <Text variant="footnote" tone="secondary">
+          {label}
+        </Text>
+        <Text variant="body" selectable>
+          {value}
+        </Text>
+        {hint ? (
+          <Text variant="footnote" tone="secondary">
+            {hint}
+          </Text>
+        ) : null}
+        {children}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'flex-start' },
+  icon: { marginTop: 2 },
+  flex: { flex: 1 },
+});
