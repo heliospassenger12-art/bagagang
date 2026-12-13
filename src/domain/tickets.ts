@@ -93,7 +93,7 @@ const TYPE_KEYWORDS: [TicketType, RegExp][] = [
 export function guessTicketType(text: string): TicketType {
   const normalized = text
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[_.]+/g, ' ');
   for (const [type, pattern] of TYPE_KEYWORDS) {

@@ -1,0 +1,273 @@
+/**
+ * Import et ouverture des documents de billets : PDF, images et passes
+ * Wallet (.pkpass). Les fichiers choisis sont copiés dans le dossier
+ * `tickets` de l'app (chemins relatifs, voir `files.ts`).
+ *
+ * Aucune fonction n'affiche d'interface ni ne lève d'erreur pour un cas
+ * prévu (annulation, refus, plateforme non gérée) : l'écran lit `status`.
+ */
+import { scanFromURLAsync, type BarcodeType } from 'expo-camera';
+import * as DocumentPicker from 'expo-document-picker';
+import { File, type FilePreviewOptions } from 'expo-file-system';
+import * as ImagePicker from 'expo-image-picker';
+import * as Sharing from 'expo-sharing';
+import { Platform } from 'react-native';
+
+import type { TicketBarcode, TicketFileKind } from '@/domain/types';
+import { copyToCache, fileSize, importFile, uriFor } from '@/services/files';
+
+import {
+  PDF_MIME,
+  PKPASS_MIME,
+  PKPASS_UTI,
+  detectFileKind,
+  displayFileName,
+  mimeTypeForTicketFile,
+  normalizeBarcodeFormat,
+  shareFileName,
+  ticketFileExtension,
+} from './serviceHelpers';
+
+export { detectFileKind } from './serviceHelpers';
+
+export interface PickedDocument {
+  /** Chemin relatif dans le dossier `tickets`. */
+  file: string;
+  fileKind: TicketFileKind;
+  /** Nom d'origine du fichier, à afficher. */
+  fileName: string;
+  sizeBytes: number | null;
+}
+
+/**
+ * Codes d'erreur de `DocumentResult` (`message`) :
+ * - `unsupported_type` : le fichier choisi n'est ni un PDF, ni une image, ni un .pkpass
+ * - `import_failed`    : la copie dans le dossier de l'app a échoué
+ * - `picker_failed`    : le sélecteur système n'a pas pu s'ouvrir ou a échoué
+ */
+export type DocumentErrorCode = 'unsupported_type' | 'import_failed' | 'picker_failed';
+
+export type DocumentResult =
+  | { status: 'ok'; document: PickedDocument }
+  | { status: 'cancelled' }
+  | { status: 'denied'; canAskAgain: boolean }
+  | { status: 'unavailable' }
+  | { status: 'error'; message: string };
+
+function failure(code: DocumentErrorCode, error?: unknown): DocumentResult {
+  if (error !== undefined) console.warn(`[documents] ${code}`, error);
+  return { status: 'error', message: code };
+}
+
+/**
+ * Types proposés par le sélecteur de fichiers.
+ * Sur iOS et Android on autorise tout (`*\/*`) puis on vérifie l'extension :
+ * un filtre par type MIME grise souvent les .pkpass (annoncés en
+ * `application/octet-stream` par beaucoup de fournisseurs de fichiers).
+ */
+function pickerTypes(): string | string[] {
+  if (Platform.OS === 'web') return [PDF_MIME, 'image/*', PKPASS_MIME, '.pkpass'];
+  return '*/*';
+}
+
+/** Copie temporaire d'un sélecteur système : `…/Caches/DocumentPicker/x.pdf`, `…/cache/ImagePicker/x.jpg`. */
+const PICKER_TEMPORARY_FILE = /\/caches?\/(.*\/)?(DocumentPicker|ImagePicker)\/[^/]+$/i;
+
+/** Supprime la copie temporaire laissée par le sélecteur (le fichier est déjà rangé dans l'app). */
+function discardTemporaryCopy(uri: string): void {
+  if (Platform.OS === 'web' || !PICKER_TEMPORARY_FILE.test(uri)) return;
+  try {
+    const temporary = new File(uri);
+    if (temporary.exists) temporary.delete();
+  } catch {
+    // sans importance : iOS et Android vident le cache eux-mêmes
+  }
+}
+
+interface PickedSource {
+  uri: string;
+  name: string | null | undefined;
+  mimeType: string | null | undefined;
+  size: number | null | undefined;
+  /** Nom de secours quand le système n'en donne pas. */
+  fallbackBase: string;
+}
+
+/** Vérifie le type puis copie le fichier choisi dans le dossier `tickets`. */
+async function storePickedFile(source: PickedSource): Promise<DocumentResult> {
+  const fileKind =
+    detectFileKind(source.name ?? '', source.mimeType) ?? detectFileKind(source.uri, source.mimeType);
+  if (!fileKind) return failure('unsupported_type');
+
+  const extension = ticketFileExtension(fileKind, source.uri, source.name, source.mimeType);
+  let file: string;
+  try {
+    file = await importFile(source.uri, 'tickets', { extension });
+  } catch (error) {
+    return failure('import_failed', error);
+  }
+
+  let sizeBytes: number | null = typeof source.size === 'number' && source.size > 0 ? source.size : null;
+  if (sizeBytes === null) {
+    try {
+      sizeBytes = await fileSize(file);
+    } catch {
+      sizeBytes = null;
+    }
+  }
+  discardTemporaryCopy(source.uri);
+
+  return {
+    status: 'ok',
+    document: {
+      file,
+      fileKind,
+      fileName: displayFileName(source.name, extension, source.fallbackBase),
+      sizeBytes,
+    },
+  };
+}
+
+/** Ouvre le sélecteur de fichiers du téléphone : PDF, image ou pass Wallet (.pkpass). */
+export async function pickTicketDocument(): Promise<DocumentResult> {
+  try {
+    const result = await DocumentPicker.getDocumentAsync({
+      type: pickerTypes(),
+      copyToCacheDirectory: true,
+      multiple: false,
+      base64: false,
+    });
+    const asset = result.canceled ? undefined : result.assets[0];
+    if (!asset) return { status: 'cancelled' };
+    return await storePickedFile({
+      uri: asset.uri,
+      name: asset.name,
+      mimeType: asset.mimeType,
+      size: asset.size,
+      fallbackBase: 'document',
+    });
+  } catch (error) {
+    return failure('picker_failed', error);
+  }
+}
+
+/** Choisit UNE image de billet dans la photothèque ou la prend avec l'appareil photo. */
+export async function pickTicketImage(source: 'library' | 'camera'): Promise<DocumentResult> {
+  // Dans un navigateur, pas de prise de vue fiable : seule la photothèque (fichier) est proposée.
+  if (source === 'camera' && Platform.OS === 'web') return { status: 'unavailable' };
+  try {
+    if (source === 'camera') {
+      let permission = await ImagePicker.getCameraPermissionsAsync();
+      if (!permission.granted && permission.canAskAgain) {
+        permission = await ImagePicker.requestCameraPermissionsAsync();
+      }
+      if (!permission.granted) return { status: 'denied', canAskAgain: permission.canAskAgain };
+    }
+
+    // Qualité 0,9 : image ré-encodée en JPEG (lisible partout), code-barres toujours net.
+    const options: ImagePicker.ImagePickerOptions = {
+      mediaTypes: ['images'],
+      allowsEditing: false,
+      allowsMultipleSelection: false,
+      quality: 0.9,
+      exif: false,
+    };
+    // La photothèque ne demande aucune autorisation (sélecteur système).
+    const result =
+      source === 'camera'
+        ? await ImagePicker.launchCameraAsync(options)
+        : await ImagePicker.launchImageLibraryAsync(options);
+    const asset = result.canceled ? undefined : result.assets[0];
+    if (!asset) return { status: 'cancelled' };
+
+    return await storePickedFile({
+      uri: asset.uri,
+      name: asset.fileName,
+      // Le sélecteur n'accepte que des images : type par défaut si le système n'en donne pas.
+      mimeType: asset.mimeType ?? 'image/jpeg',
+      size: asset.fileSize,
+      fallbackBase: 'image',
+    });
+  } catch (error) {
+    return failure('picker_failed', error);
+  }
+}
+
+/** Formats demandés au lecteur (Android / web). iOS ne lit QUE les QR codes dans une image. */
+const SCAN_TYPES: BarcodeType[] = ['qr', 'aztec', 'pdf417', 'code128', 'datamatrix', 'code39', 'ean13'];
+
+/**
+ * Cherche un code-barres dans une image de billet et renvoie le premier
+ * trouvé, ou `null` (aucun code, fichier non image, plateforme non gérée).
+ * Limite d'iOS : seuls les QR codes sont reconnus dans une image ; pour un
+ * code Aztec ou PDF417, proposer le scan en direct avec la caméra.
+ */
+export async function scanBarcodeFromImage(relativePath: string): Promise<TicketBarcode | null> {
+  try {
+    const kind = detectFileKind(relativePath);
+    if (kind === 'pdf' || kind === 'pkpass') return null;
+    const uri = uriFor(relativePath);
+    if (!uri) return null;
+    const results = await scanFromURLAsync(uri, SCAN_TYPES);
+    const found = results.find((result) => typeof result.data === 'string' && result.data.length > 0);
+    if (!found) return null;
+    return { format: normalizeBarcodeFormat(String(found.type)), value: found.data };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Ouvre l'aperçu système du document (Quick Look sur iOS : PDF, images, et
+ * pass Wallet quand iOS sait l'afficher). Renvoie `false` si l'aperçu n'est
+ * pas possible (web, fichier absent, type non géré) : proposer alors `shareDocument`.
+ * `title` = titre affiché en haut de l'aperçu (sinon le nom technique du fichier).
+ */
+export async function previewDocument(relativePath: string, title?: string): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
+  try {
+    const uri = uriFor(relativePath);
+    if (!uri) return false;
+    const file = new File(uri);
+    if (!file.exists) return false;
+    // Le type MIME ne sert qu'à Android (choix de l'app qui ouvre le fichier).
+    const mimeType = mimeTypeForTicketFile(detectFileKind(relativePath), relativePath);
+    const options: FilePreviewOptions = {};
+    if (mimeType) options.mimeType = mimeType;
+    if (!(await file.canPreview(mimeType ? { mimeType } : undefined))) return false;
+    if (title && title.trim().length > 0) options.title = title.trim();
+    await file.preview(options);
+    return true;
+  } catch (error) {
+    console.warn('[documents] aperçu impossible', error);
+    return false;
+  }
+}
+
+/**
+ * Ouvre la feuille de partage (« Ouvrir avec… ») sur une copie du document
+ * portant un nom lisible. Renvoie `true` quand la feuille a été affichée
+ * (que l'utilisateur ait partagé ou refermé), `false` si le partage est impossible.
+ */
+export async function shareDocument(relativePath: string, fileName: string): Promise<boolean> {
+  // Le web ne sait pas partager un fichier local.
+  if (Platform.OS === 'web') return false;
+  try {
+    if (!(await Sharing.isAvailableAsync())) return false;
+    const uri = await copyToCache(relativePath, shareFileName(fileName, relativePath));
+    const kind = detectFileKind(relativePath);
+    const options: Sharing.SharingOptions = {};
+    if (Platform.OS === 'android') {
+      const mimeType = mimeTypeForTicketFile(kind, relativePath);
+      if (mimeType) options.mimeType = mimeType;
+    } else if (kind === 'pkpass') {
+      // iOS se fie à l'extension ; on précise le type pour que Wallet soit proposé.
+      options.UTI = PKPASS_UTI;
+    }
+    await Sharing.shareAsync(uri, options);
+    return true;
+  } catch (error) {
+    console.warn('[documents] partage impossible', error);
+    return false;
+  }
+}

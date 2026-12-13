@@ -23,7 +23,7 @@ export interface Currency {
 }
 
 /** Espace insécable : évite qu'un montant soit coupé en fin de ligne. */
-export const NBSP = ' ';
+export const NBSP = '\u00A0';
 
 export const CURRENCIES: Record<string, Currency> = {
   EUR: { code: 'EUR', symbol: '€', name: 'Euro', decimals: 2, rateToEUR: 1 },
@@ -96,7 +96,7 @@ export function fromMinor(minor: number, currency: CurrencyCode): number {
  */
 export function parseAmountInput(text: string, currency: CurrencyCode): number | null {
   const { decimals } = getCurrency(currency);
-  let cleaned = text.trim().replace(/[\s  ]/g, '');
+  let cleaned = text.trim().replace(/[\s\u00A0\u202F]/g, '');
   if (cleaned === '') return null;
   // « 1.234,56 » ou « 1,234.56 » : le dernier séparateur est la virgule décimale.
   const lastComma = cleaned.lastIndexOf(',');

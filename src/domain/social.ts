@@ -70,7 +70,7 @@ export function computeCenterCrop(srcWidth: number, srcHeight: number, ratio: nu
 export function hashtagify(text: string): string {
   const words = text
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .split(/[^A-Za-z0-9]+/)
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1));
