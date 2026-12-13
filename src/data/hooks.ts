@@ -1,0 +1,82 @@
+/**
+ * Hooks de lecture partagés par tous les écrans : utilisateur courant,
+ * voyage affiché, participants.
+ */
+import { useLocalSearchParams } from 'expo-router';
+import { useMemo } from 'react';
+
+import type { ID, Trip, User } from '@/domain/types';
+
+import { useRow, useTable } from './db';
+import { useCurrentUserId, useSession } from './session';
+
+export function useUser(id: ID | null | undefined): User | undefined {
+  return useRow('users', id);
+}
+
+/** Identité affichée (celle choisie dans « Je suis… »). */
+export function useCurrentUser(): User | undefined {
+  return useUser(useCurrentUserId());
+}
+
+/** `true` quand on regarde l'app à la place d'un autre participant (simulation). */
+export function useIsImpersonating(): boolean {
+  return useSession((state) => !!state.currentUserId && state.currentUserId !== state.deviceUserId);
+}
+
+export function useUsersById(): Record<ID, User> {
+  return useTable('users');
+}
+
+export function useTrip(tripId: ID | null | undefined): Trip | undefined {
+  return useRow('trips', tripId);
+}
+
+/** Participants du voyage, dans l'ordre de `trip.memberIds`. */
+export function useTripMembers(tripId: ID | null | undefined): User[] {
+  const trip = useTrip(tripId);
+  const users = useUsersById();
+  return useMemo(
+    () => (trip ? trip.memberIds.map((id) => users[id]).filter((user): user is User => !!user) : []),
+    [trip, users],
+  );
+}
+
+/** Paramètre `tripId` de la route courante (`/trip/[tripId]/...`). */
+export function useTripIdParam(): ID {
+  const params = useLocalSearchParams<{ tripId?: string | string[] }>();
+  const value = Array.isArray(params.tripId) ? params.tripId[0] : params.tripId;
+  return value ?? '';
+}
+
+export interface TripContext {
+  tripId: ID;
+  trip: Trip;
+  /** Identité affichée. */
+  me: User;
+  members: User[];
+  usersById: Record<ID, User>;
+}
+
+/**
+ * Tout ce dont un écran de voyage a besoin. Renvoie `null` si le voyage
+ * n'existe plus ou si aucun utilisateur n'est choisi : l'écran doit alors
+ * afficher un état vide (ou revenir en arrière).
+ */
+export function useTripContext(): TripContext | null {
+  const tripId = useTripIdParam();
+  const trip = useTrip(tripId);
+  const me = useCurrentUser();
+  const members = useTripMembers(tripId);
+  const usersById = useUsersById();
+  return useMemo(
+    () => (trip && me ? { tripId, trip, me, members, usersById } : null),
+    [tripId, trip, me, members, usersById],
+  );
+}
+
+/** Nom à afficher pour un utilisateur (« Vous » pour l'identité courante). */
+export function displayName(user: User | undefined, currentUserId: ID | null, youLabel: string): string {
+  if (!user) return '?';
+  return user.id === currentUserId ? youLabel : user.name;
+}

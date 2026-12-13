@@ -1,5 +1,6 @@
 import { albums } from './albums';
 import { chat } from './chat';
+import { chatShare } from './chatShare';
 import { checklists } from './checklists';
 import { common } from './common';
 import { expenses } from './expenses';
@@ -22,6 +23,7 @@ export const fr = {
   albums,
   share,
   chat,
+  chatShare,
   planning,
   tickets,
   settings,
