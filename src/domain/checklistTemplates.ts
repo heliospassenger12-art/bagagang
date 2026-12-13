@@ -1,0 +1,282 @@
+/**
+ * Modèles de listes selon le type de voyage. Ce sont des contenus de départ :
+ * une fois la liste créée, l'utilisateur ajoute, retire et renomme librement.
+ */
+import type { ChecklistCategory, ChecklistKind, TripType } from './types';
+
+export interface TemplateItem {
+  label: string;
+  category: ChecklistCategory;
+  quantity?: number;
+}
+
+export interface ChecklistTemplate {
+  key: string;
+  kind: ChecklistKind;
+  /** `null` = modèle générique, valable pour tous les voyages. */
+  tripType: TripType | null;
+  title: string;
+  description: string;
+  items: TemplateItem[];
+}
+
+/** Ordre d'affichage des catégories dans une liste. */
+export const CATEGORY_ORDER: ChecklistCategory[] = [
+  'documents',
+  'clothes',
+  'toiletries',
+  'health',
+  'electronics',
+  'gear',
+  'tasks',
+  'misc',
+];
+
+function of(category: ChecklistCategory, labels: (string | [string, number])[]): TemplateItem[] {
+  return labels.map((entry) =>
+    typeof entry === 'string' ? { label: entry, category } : { label: entry[0], category, quantity: entry[1] },
+  );
+}
+
+const DOCUMENTS = of('documents', [
+  'Carte d’identité ou passeport',
+  'Billets (avion, train)',
+  'Réservation de l’hébergement',
+  'Carte bancaire',
+  'Carte européenne d’assurance maladie',
+  'Un peu d’espèces',
+]);
+
+const TOILETRIES = of('toiletries', [
+  'Brosse à dents et dentifrice',
+  'Déodorant',
+  'Shampoing et gel douche',
+  'Brosse ou peigne',
+  'Rasoir',
+]);
+
+const ELECTRONICS = of('electronics', [
+  'Téléphone',
+  'Chargeur de téléphone',
+  'Batterie externe',
+  'Écouteurs',
+]);
+
+const HEALTH = of('health', ['Médicaments personnels', 'Pansements', 'Antidouleur']);
+
+export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
+  {
+    key: 'packing-beach',
+    kind: 'packing',
+    tripType: 'beach',
+    title: 'Valise plage',
+    description: 'Soleil, sable et baignade.',
+    items: [
+      ...DOCUMENTS,
+      ...of('clothes', [
+        ['Maillots de bain', 2],
+        ['T-shirts', 5],
+        ['Shorts', 3],
+        'Robe ou tenue légère pour le soir',
+        ['Sous-vêtements', 7],
+        'Pull léger pour le soir',
+        'Tongs ou sandales',
+        'Chaussures confortables',
+        'Chapeau ou casquette',
+        'Paréo',
+      ]),
+      ...TOILETRIES,
+      ...of('toiletries', ['Crème solaire', 'Après-soleil', 'Baume à lèvres']),
+      ...HEALTH,
+      ...of('health', ['Anti-moustiques']),
+      ...ELECTRONICS,
+      ...of('gear', [
+        'Lunettes de soleil',
+        'Serviette de plage',
+        'Sac de plage',
+        'Masque et tuba',
+        'Gourde',
+        'Livre ou liseuse',
+        'Pochette étanche pour le téléphone',
+      ]),
+    ],
+  },
+  {
+    key: 'packing-ski',
+    kind: 'packing',
+    tripType: 'ski',
+    title: 'Valise ski',
+    description: 'Tout pour la neige et les pistes.',
+    items: [
+      ...DOCUMENTS,
+      ...of('documents', ['Forfait de ski ou confirmation', 'Assurance ski (carte ou attestation)']),
+      ...of('clothes', [
+        'Veste de ski',
+        'Pantalon de ski',
+        ['Sous-vêtements thermiques', 2],
+        ['Polaires ou pulls chauds', 2],
+        ['Chaussettes de ski', 4],
+        ['Sous-vêtements', 7],
+        'Bonnet',
+        'Gants ou moufles',
+        'Tour de cou',
+        'Après-ski ou chaussures chaudes',
+        'Tenue confortable pour le chalet',
+        'Maillot de bain (spa)',
+      ]),
+      ...TOILETRIES,
+      ...of('toiletries', ['Crème solaire montagne', 'Stick à lèvres', 'Crème hydratante']),
+      ...HEALTH,
+      ...ELECTRONICS,
+      ...of('gear', [
+        'Masque de ski',
+        'Lunettes de soleil',
+        'Casque',
+        'Skis ou snowboard (ou bon de location)',
+        'Chaussures de ski',
+        'Sac à dos',
+        'Chaufferettes',
+        'Gourde ou thermos',
+      ]),
+    ],
+  },
+  {
+    key: 'packing-city',
+    kind: 'packing',
+    tripType: 'city',
+    title: 'Valise city-trip',
+    description: 'Léger et pratique pour marcher toute la journée.',
+    items: [
+      ...DOCUMENTS,
+      ...of('documents', ['Billets de musées ou de visites réservés']),
+      ...of('clothes', [
+        ['T-shirts ou hauts', 4],
+        ['Pantalons ou jupes', 2],
+        'Tenue pour le restaurant',
+        ['Sous-vêtements', 5],
+        ['Chaussettes', 5],
+        'Veste ou imperméable',
+        'Chaussures de marche confortables',
+        'Pull ou gilet',
+        'Pyjama',
+      ]),
+      ...TOILETRIES,
+      ...HEALTH,
+      ...of('health', ['Pansements anti-ampoules']),
+      ...ELECTRONICS,
+      ...of('electronics', ['Adaptateur de prise']),
+      ...of('gear', [
+        'Sac à dos ou sac bandoulière',
+        'Parapluie pliant',
+        'Gourde',
+        'Lunettes de soleil',
+        'Guide ou plan hors ligne',
+      ]),
+    ],
+  },
+  {
+    key: 'packing-weekend',
+    kind: 'packing',
+    tripType: 'weekend',
+    title: 'Sac week-end',
+    description: 'L’essentiel pour deux ou trois jours.',
+    items: [
+      ...of('documents', ['Carte d’identité', 'Billets (train, avion)', 'Carte bancaire', 'Réservation de l’hébergement']),
+      ...of('clothes', [
+        ['T-shirts ou hauts', 2],
+        'Pantalon',
+        ['Sous-vêtements', 3],
+        ['Chaussettes', 3],
+        'Pull ou veste',
+        'Pyjama',
+        'Chaussures confortables',
+      ]),
+      ...TOILETRIES,
+      ...of('health', ['Médicaments personnels']),
+      ...of('electronics', ['Téléphone', 'Chargeur de téléphone', 'Écouteurs']),
+      ...of('gear', ['Gourde', 'Lunettes de soleil', 'Livre ou liseuse']),
+    ],
+  },
+  {
+    key: 'packing-essentials',
+    kind: 'packing',
+    tripType: null,
+    title: 'Les indispensables',
+    description: 'La base à ne jamais oublier, quel que soit le voyage.',
+    items: [
+      ...DOCUMENTS,
+      ...of('clothes', [
+        ['Hauts', 4],
+        ['Bas', 2],
+        ['Sous-vêtements', 5],
+        ['Chaussettes', 5],
+        'Veste',
+        'Pyjama',
+        'Chaussures confortables',
+      ]),
+      ...TOILETRIES,
+      ...HEALTH,
+      ...ELECTRONICS,
+      ...of('gear', ['Gourde', 'Lunettes de soleil', 'Sac à dos']),
+    ],
+  },
+  {
+    key: 'todo-preparation',
+    kind: 'todo',
+    tripType: null,
+    title: 'Préparatifs avant le départ',
+    description: 'À faire dans les semaines qui précèdent.',
+    items: of('tasks', [
+      'Vérifier la validité du passeport ou de la carte d’identité',
+      'Vérifier si un visa ou une autorisation est nécessaire',
+      'Réserver les transports',
+      'Réserver l’hébergement',
+      'Souscrire ou vérifier l’assurance voyage',
+      'Demander la carte européenne d’assurance maladie',
+      'Prévenir la banque du voyage à l’étranger',
+      'Vérifier le forfait téléphonique à l’étranger',
+      'Réserver le trajet vers l’aéroport ou la gare',
+      'Télécharger les cartes hors ligne',
+      'Télécharger billets et réservations dans l’app',
+      'Faire garder les animaux et arroser les plantes',
+      'Faire l’enregistrement en ligne',
+      'Préparer une copie des papiers importants',
+      'Partager l’itinéraire avec un proche',
+    ]),
+  },
+  {
+    key: 'todo-departure',
+    kind: 'todo',
+    tripType: null,
+    title: 'Jour du départ',
+    description: 'Les derniers gestes avant de fermer la porte.',
+    items: of('tasks', [
+      'Vider le réfrigérateur et sortir les poubelles',
+      'Fermer les fenêtres et les volets',
+      'Débrancher les appareils inutiles',
+      'Régler le chauffage',
+      'Charger le téléphone et la batterie externe',
+      'Vérifier papiers, billets et carte bancaire',
+      'Prendre les clés',
+      'Vérifier l’heure et le quai ou le terminal de départ',
+      'Fermer la porte à clé',
+    ]),
+  },
+];
+
+export function getTemplate(key: string): ChecklistTemplate | undefined {
+  return CHECKLIST_TEMPLATES.find((template) => template.key === key);
+}
+
+/**
+ * Modèles à proposer pour un type de liste : d'abord ceux du type de voyage,
+ * puis les génériques, puis les autres (on peut partir au ski avec la liste plage).
+ */
+export function templatesFor(kind: ChecklistKind, tripType: TripType | null): ChecklistTemplate[] {
+  const rank = (template: ChecklistTemplate): number =>
+    template.tripType !== null && template.tripType === tripType ? 0 : template.tripType === null ? 1 : 2;
+  return CHECKLIST_TEMPLATES.filter((template) => template.kind === kind)
+    .map((template, index) => ({ template, index }))
+    .sort((a, b) => rank(a.template) - rank(b.template) || a.index - b.index)
+    .map((entry) => entry.template);
+}
