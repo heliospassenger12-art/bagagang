@@ -11,6 +11,7 @@ import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { deviceTimeZone, isValidISODate, isValidTimeZone } from '@/domain/dates';
 import { audienceOf, normalizeShare } from '@/domain/permissions';
+import { postcardDesignFiles } from '@/domain/postcards';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType } from '@/domain/types';
 
 import { cancelSimulatedReplies } from './chat';
@@ -35,7 +36,15 @@ export interface TripInput {
 
 export type TripPatch = Partial<TripInput>;
 
-const SHAREABLE_TABLES: ShareableTable[] = ['checklists', 'expenses', 'albums', 'planEvents', 'tickets'];
+const SHAREABLE_TABLES: ShareableTable[] = [
+  'checklists',
+  'expenses',
+  'albums',
+  'planEvents',
+  'tickets',
+  'postcards',
+  'montages',
+];
 
 function requireName(value: string): string {
   const name = value.replace(/\s+/g, ' ').trim();
@@ -244,13 +253,18 @@ function isFileStillUsed(path: string): boolean {
   return (
     db.list('media', (row) => row.file === path || row.thumbnailFile === path).length > 0 ||
     db.list('messages', (row) => row.mediaFile === path || row.mediaThumbnailFile === path).length > 0 ||
-    db.list('tickets', (row) => row.file === path).length > 0
+    db.list('tickets', (row) => row.file === path).length > 0 ||
+    db.list(
+      'postcards',
+      (row) => row.frontFile === path || row.backFile === path || postcardDesignFiles(row.design).includes(path),
+    ).length > 0 ||
+    db.list('montages', (row) => row.resultFile === path || row.resultThumbnailFile === path).length > 0
   );
 }
 
 /**
  * Supprime un voyage et TOUT ce qu'il contient (listes, dépenses, albums,
- * médias, messages, planning, billets) ainsi que les fichiers associés.
+ * médias, messages, planning, billets, cartes postales, montages) ainsi que les fichiers associés.
  * `actorId` : la personne qui supprime ; ce doit être le créateur du voyage.
  */
 export async function deleteTrip(tripId: ID, actorId: ID): Promise<void> {
@@ -267,6 +281,10 @@ export async function deleteTrip(tripId: ID, actorId: ID): Promise<void> {
   db.removeWhere('media', inTrip).forEach((row) => files.push(row.file, row.thumbnailFile));
   db.removeWhere('messages', inTrip).forEach((row) => files.push(row.mediaFile, row.mediaThumbnailFile));
   db.removeWhere('tickets', inTrip).forEach((row) => files.push(row.file));
+  db.removeWhere('postcards', inTrip).forEach((row) =>
+    files.push(row.frontFile, row.backFile, ...postcardDesignFiles(row.design)),
+  );
+  db.removeWhere('montages', inTrip).forEach((row) => files.push(row.resultFile, row.resultThumbnailFile));
   db.removeWhere('albums', inTrip);
   db.removeWhere('planEvents', inTrip);
   db.removeWhere('expenses', inTrip);

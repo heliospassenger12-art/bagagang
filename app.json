@@ -11,10 +11,20 @@
       "supportsTablet": false,
       "bundleIdentifier": "app.escale.mobile",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Escale accède à vos photos et vidéos pour les ajouter aux albums et au chat du voyage.",
-        "NSPhotoLibraryAddUsageDescription": "Escale enregistre les photos et vidéos des albums dans votre photothèque quand vous le demandez.",
+        "NSPhotoLibraryUsageDescription": "Escale accède à vos photos et vidéos pour les ajouter aux albums, au chat, aux cartes postales et aux montages du voyage.",
+        "NSPhotoLibraryAddUsageDescription": "Escale enregistre vos photos, vidéos et cartes postales dans votre photothèque quand vous le demandez.",
         "NSCameraUsageDescription": "Escale utilise l’appareil photo pour prendre des photos et vidéos du voyage et scanner les QR codes de vos billets.",
-        "NSMicrophoneUsageDescription": "Escale utilise le micro pour enregistrer le son de vos vidéos."
+        "NSMicrophoneUsageDescription": "Escale utilise le micro pour enregistrer le son de vos vidéos.",
+        "NSContactsUsageDescription": "Escale ouvre votre répertoire pour choisir à qui envoyer une carte postale ou retrouver le numéro d’un voyageur. Aucun contact n’est copié sans votre choix.",
+        "NSLocationWhenInUseUsageDescription": "Escale utilise votre position pour placer une étape de l’itinéraire à l’endroit où vous êtes et vous situer sur la carte.",
+        "LSApplicationQueriesSchemes": [
+          "capcut",
+          "whatsapp",
+          "facetime",
+          "facetime-audio",
+          "tel",
+          "sms"
+        ]
       }
     },
     "android": {

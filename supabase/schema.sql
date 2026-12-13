@@ -83,6 +83,8 @@ create table users (
   name         text not null check (length(btrim(name)) between 1 and 60),
   color        text not null check (color ~ '^#[0-9A-Fa-f]{6}$'),
   is_simulated boolean not null default false,
+  -- Numéro pour s'appeler entre voyageurs (téléphone, FaceTime, WhatsApp) : « + » puis chiffres, sans espace.
+  phone        text check (phone is null or phone ~ '^\+?[0-9]{6,15}$'),
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
@@ -412,12 +414,20 @@ create table plan_events (
   notes          text not null default '',
   ticket_id      uuid, -- clé étrangère ajoutée après la création de la table tickets
   reminders      jsonb not null default '[]', -- [{ "id": uuid, "offsetMinutes": entier, "label": texte }, …]
+  -- Points GPS de l'itinéraire (degrés décimaux). latitude/longitude : le lieu, ou le DÉPART d'un transport ;
+  -- end_latitude/end_longitude : l'arrivée d'un transport. Vides tant que l'étape n'est pas placée sur la carte.
+  latitude       double precision check (latitude between -90 and 90),
+  longitude      double precision check (longitude between -180 and 180),
+  end_latitude   double precision check (end_latitude between -90 and 90),
+  end_longitude  double precision check (end_longitude between -180 and 180),
   owner_id       uuid not null references users (id),
   visibility     visibility not null default 'private',
   shared_with    uuid[] not null default '{}',
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now(),
   check (ends_at is null or ends_at >= starts_at),
+  check ((latitude is null) = (longitude is null)),
+  check ((end_latitude is null) = (end_longitude is null)),
   check (jsonb_typeof(reminders) = 'array'),
   check (share_is_normalized(owner_id, visibility, shared_with))
 );
@@ -463,6 +473,66 @@ alter table plan_events
   foreign key (ticket_id) references tickets (id) on delete set null;
 
 -- -----------------------------------------------------------------------------
+-- Cartes postales (interface `Postcard`)
+-- -----------------------------------------------------------------------------
+-- `design` décrit toute la carte (recto, verso, photos, textes, autocollants) : voir
+-- `PostcardDesign` dans src/domain/postcards.ts. Les photos de la carte sont des COPIES
+-- rangées dans le dossier `postcards` : la carte reste entière même si l'album change.
+-- `sends` garde la trace des envois SANS numéro de téléphone :
+-- [{ "id": uuid, "recipientName": texte, "channel": "message" | "share" | "print" | "photos", "sentAt": date }, …]
+create table postcards (
+  id          uuid primary key default gen_random_uuid(),
+  trip_id     uuid not null references trips (id) on delete cascade,
+  title       text not null check (length(btrim(title)) > 0),
+  design      jsonb not null,
+  front_file  text, -- image finale du recto (Supabase Storage), vide tant que la carte n'est pas finalisée
+  back_file   text, -- image finale du verso
+  sends       jsonb not null default '[]',
+  owner_id    uuid not null references users (id),
+  visibility  visibility not null default 'private',
+  shared_with uuid[] not null default '{}',
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  check (jsonb_typeof(design) = 'object'),
+  check (jsonb_typeof(sends) = 'array'),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index postcards_trip_idx on postcards (trip_id, created_at);
+create trigger postcards_updated_at before update on postcards
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Mini-montages vidéo (interface `Montage`)
+-- -----------------------------------------------------------------------------
+-- La sélection est préparée dans l'app, le montage se fait dans CapCut, puis la vidéo
+-- terminée est rapportée dans l'app (`result_file`).
+create type montage_status as enum ('draft', 'exported', 'done');
+create type montage_format as enum ('9:16', '1:1', '16:9');
+
+create table montages (
+  id                    uuid primary key default gen_random_uuid(),
+  trip_id               uuid not null references trips (id) on delete cascade,
+  title                 text not null check (length(btrim(title)) > 0),
+  media_ids             uuid[] not null default '{}', -- médias choisis, dans l'ordre du montage
+  format                montage_format not null default '9:16',
+  intro                 text not null default '',
+  status                montage_status not null default 'draft',
+  exported_at           timestamptz,
+  result_file           text, -- vidéo terminée (Supabase Storage)
+  result_thumbnail_file text,
+  result_duration_ms    integer check (result_duration_ms is null or result_duration_ms >= 0),
+  owner_id              uuid not null references users (id),
+  visibility            visibility not null default 'private',
+  shared_with           uuid[] not null default '{}',
+  created_at            timestamptz not null default now(),
+  updated_at            timestamptz not null default now(),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index montages_trip_idx on montages (trip_id, created_at);
+create trigger montages_updated_at before update on montages
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
 -- Départ d'un participant : nettoyage des partages « à certains »
 -- -----------------------------------------------------------------------------
 -- Même comportement que `removeMember` dans src/services/trips.ts : la personne
@@ -473,7 +543,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   t text;
 begin
-  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets'] loop
+  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'postcards', 'montages'] loop
     execute format(
       'update %I
           set shared_with = array_remove(shared_with, $1),
@@ -520,6 +590,8 @@ alter table media           enable row level security;
 alter table messages        enable row level security;
 alter table plan_events     enable row level security;
 alter table tickets         enable row level security;
+alter table postcards       enable row level security;
+alter table montages        enable row level security;
 
 -- --- Utilisateurs --------------------------------------------------------------
 -- On voit son propre profil et celui des personnes avec qui l'on partage un voyage.
@@ -869,11 +941,35 @@ create policy tickets_update on tickets for update
 create policy tickets_delete on tickets for delete
   using (can_manage(owner_id));
 
+-- --- Cartes postales -------------------------------------------------------------
+-- Privées par défaut ; partagées, elles se voient dans le voyage. Seul leur auteur les
+-- modifie, les envoie ou les supprime (l'envoi se fait depuis son téléphone).
+create policy postcards_select on postcards for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy postcards_insert on postcards for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy postcards_update on postcards for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy postcards_delete on postcards for delete
+  using (can_manage(owner_id));
+
+-- --- Mini-montages ---------------------------------------------------------------
+-- L'app vérifie en plus (comme pour la diffusion vers les réseaux sociaux) que chaque
+-- média choisi peut sortir de l'app : `canBroadcastMedia`.
+create policy montages_select on montages for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy montages_insert on montages for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy montages_update on montages for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy montages_delete on montages for delete
+  using (can_manage(owner_id));
+
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
 -- * Supabase Storage : un « bucket » privé `escale`, chemins
---   `<trip_id>/<dossier>/<fichier>` (dossiers : media, thumbnails, tickets, chat),
+--   `<trip_id>/<dossier>/<fichier>` (dossiers : media, thumbnails, tickets, chat, postcards, montages),
 --   avec des règles reprenant can_view de la ligne qui référence le fichier
 --   (album pour un média, billet pour un fichier de billet, participation au
 --   voyage pour une pièce du chat).

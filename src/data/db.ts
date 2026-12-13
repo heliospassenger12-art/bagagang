@@ -31,6 +31,8 @@ const TABLE_NAMES: TableName[] = [
   'messages',
   'planEvents',
   'tickets',
+  'postcards',
+  'montages',
 ];
 
 function emptyTables(): TableState {
@@ -45,6 +47,8 @@ function emptyTables(): TableState {
     messages: {},
     planEvents: {},
     tickets: {},
+    postcards: {},
+    montages: {},
   };
 }
 

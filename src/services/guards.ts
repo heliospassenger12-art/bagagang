@@ -18,7 +18,14 @@ import type { ID, Shareable, TableName, Tables, Trip } from '@/domain/types';
 import { ServiceError } from './errors';
 
 /** Tables dont les lignes portent un réglage privé / partagé. */
-export type ShareableTable = 'checklists' | 'expenses' | 'albums' | 'planEvents' | 'tickets';
+export type ShareableTable =
+  | 'checklists'
+  | 'expenses'
+  | 'albums'
+  | 'planEvents'
+  | 'tickets'
+  | 'postcards'
+  | 'montages';
 
 export function requireRow<K extends TableName>(table: K, id: ID): Tables[K] {
   const row = db.get(table, id);

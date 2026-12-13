@@ -1,12 +1,18 @@
 import { albums } from './albums';
+import { calls } from './calls';
 import { chat } from './chat';
 import { chatShare } from './chatShare';
 import { checklists } from './checklists';
 import { common } from './common';
 import { expenses } from './expenses';
 import { home } from './home';
+import { itinerary } from './itinerary';
+import { memories } from './memories';
+import { montage } from './montage';
+import { offline } from './offline';
 import { onboarding } from './onboarding';
 import { planning } from './planning';
+import { postcards } from './postcards';
 import { settings } from './settings';
 import { share } from './share';
 import { tickets } from './tickets';
@@ -26,5 +32,11 @@ export const fr = {
   chatShare,
   planning,
   tickets,
+  itinerary,
+  postcards,
+  montage,
+  memories,
+  offline,
+  calls,
   settings,
 } as const;

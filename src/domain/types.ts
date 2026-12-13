@@ -14,6 +14,8 @@
  *   de l'app : le chemin absolu change à chaque réinstallation sur iOS.
  */
 
+import type { PostcardDesign } from './postcards';
+
 export type ID = string;
 /** Instant UTC, ex. `2027-05-12T08:30:00.000Z` */
 export type ISODateTime = string;
@@ -59,6 +61,11 @@ export interface User extends BaseEntity {
   color: string;
   /** `true` pour les faux voyageurs de démonstration. */
   isSimulated: boolean;
+  /**
+   * Numéro de téléphone (format international conseillé, ex. `+33612345678`), pour s'appeler entre
+   * voyageurs (téléphone, FaceTime, WhatsApp). Facultatif ; vu des seuls participants de ses voyages.
+   */
+  phone?: string | null;
 }
 
 export type TripType = 'beach' | 'ski' | 'city' | 'weekend' | 'other';
@@ -274,6 +281,15 @@ export interface PlanEvent extends BaseEntity, Shareable {
   /** Billet d'origine si l'événement vient d'un billet. */
   ticketId: ID | null;
   reminders: Reminder[];
+  /**
+   * Point GPS du lieu (du DÉPART pour un transport), en degrés décimaux. Absent ou `null` tant que
+   * l'étape n'a pas été placée sur la carte de l'itinéraire. Les deux valeurs vont toujours ensemble.
+   */
+  latitude?: number | null;
+  longitude?: number | null;
+  /** Point GPS de l'arrivée (transports uniquement). */
+  endLatitude?: number | null;
+  endLongitude?: number | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -310,6 +326,60 @@ export interface Ticket extends BaseEntity, Shareable {
 }
 
 // ---------------------------------------------------------------------------
+// Cartes postales
+// ---------------------------------------------------------------------------
+
+/** Par où la carte est sortie de l'app. */
+export type PostcardSendChannel = 'message' | 'share' | 'print' | 'photos';
+
+/**
+ * Trace d'un envoi. On ne garde PAS le numéro de téléphone du destinataire :
+ * seulement le prénom affiché, le moyen et la date.
+ */
+export interface PostcardSend {
+  id: ID;
+  recipientName: string;
+  channel: PostcardSendChannel;
+  sentAt: ISODateTime;
+}
+
+/** Une carte postale numérique : privée par défaut, comme tout ce que l'on crée. */
+export interface Postcard extends BaseEntity, Shareable {
+  tripId: ID;
+  title: string;
+  /** Description complète et modifiable de la carte (recto et verso), voir `domain/postcards.ts`. */
+  design: PostcardDesign;
+  /** Images finales (recto, verso), chemins relatifs. `null` tant que la carte n'a pas été finalisée. */
+  frontFile: string | null;
+  backFile: string | null;
+  sends: PostcardSend[];
+}
+
+// ---------------------------------------------------------------------------
+// Mini-montages vidéo (préparés dans Escale, montés dans CapCut)
+// ---------------------------------------------------------------------------
+
+/** `draft` : sélection en cours · `exported` : médias envoyés vers Photos pour CapCut · `done` : vidéo finale rapportée. */
+export type MontageStatus = 'draft' | 'exported' | 'done';
+export type MontageFormat = '9:16' | '1:1' | '16:9';
+
+export interface Montage extends BaseEntity, Shareable {
+  tripId: ID;
+  title: string;
+  /** Médias choisis dans les albums, dans l'ordre du montage. */
+  mediaIds: ID[];
+  format: MontageFormat;
+  /** Texte du carton de titre (ex. « Rome · janvier 2027 »). */
+  intro: string;
+  status: MontageStatus;
+  exportedAt: ISODateTime | null;
+  /** Vidéo terminée, rapportée depuis la photothèque (chemins relatifs). */
+  resultFile: string | null;
+  resultThumbnailFile: string | null;
+  resultDurationMs: number | null;
+}
+
+// ---------------------------------------------------------------------------
 // Tables
 // ---------------------------------------------------------------------------
 
@@ -325,6 +395,8 @@ export interface Tables {
   messages: ChatMessage;
   planEvents: PlanEvent;
   tickets: Ticket;
+  postcards: Postcard;
+  montages: Montage;
 }
 
 export type TableName = keyof Tables;

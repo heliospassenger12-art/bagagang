@@ -182,6 +182,42 @@ export function TripOverviewScreen() {
             )}
           </View>
 
+          {/* --- Itinéraire et cartes postales ------------------------------ */}
+          <View style={[styles.row, { gap: spacing.md }]}>
+            {entry(
+              'map-outline',
+              t('trip.overview.itinerary'),
+              t('trip.overview.itineraryHint'),
+              `/trip/${tripId}/itinerary`,
+              'open-itinerary',
+            )}
+            {entry(
+              'mail-outline',
+              t('trip.overview.postcards'),
+              t('trip.overview.postcardsHint'),
+              `/trip/${tripId}/postcards`,
+              'open-postcards',
+            )}
+          </View>
+
+          {/* --- Montage vidéo et hors ligne -------------------------------- */}
+          <View style={[styles.row, { gap: spacing.md }]}>
+            {entry(
+              'film-outline',
+              t('trip.overview.montage'),
+              t('trip.overview.montageHint'),
+              `/trip/${tripId}/montage`,
+              'open-montage',
+            )}
+            {entry(
+              'cloud-done-outline',
+              t('trip.overview.offline'),
+              t('trip.overview.offlineHint'),
+              `/trip/${tripId}/offline`,
+              'open-offline',
+            )}
+          </View>
+
           {/* --- Privé / partagé ------------------------------------------- */}
           <Card>
             <Text variant="title2" accessibilityRole="header">

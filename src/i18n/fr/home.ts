@@ -3,6 +3,7 @@ export const home = {
   title: 'Mes voyages',
   subtitleAs: 'Voyages de {name}',
   settings: 'Réglages',
+  memories: 'Souvenirs',
   newTrip: 'Nouveau voyage',
   pastTrips: 'Voyages terminés',
   openTrip: 'Ouvrir le voyage {name}',

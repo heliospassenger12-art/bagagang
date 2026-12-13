@@ -71,6 +71,12 @@ export function HomeScreen() {
       right={
         <>
           <IconButton
+            icon="heart-outline"
+            onPress={() => router.push('/memories')}
+            accessibilityLabel={t('home.memories')}
+            testID="open-memories"
+          />
+          <IconButton
             icon="settings-outline"
             onPress={() => router.push('/settings')}
             accessibilityLabel={t('home.settings')}
