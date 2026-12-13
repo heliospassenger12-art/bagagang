@@ -1,0 +1,146 @@
+/**
+ * Logique du formulaire de voyage (création et modification), sans interface :
+ * valeurs, vérifications et gestion de la liste des participants.
+ * Séparée de l'écran pour pouvoir être testée facilement.
+ */
+import { deviceTimeZone } from '@/domain/dates';
+import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType, User } from '@/domain/types';
+import { SIMULATED_TRAVELERS } from '@/domain/users';
+import type { TKey } from '@/i18n';
+
+/** Un participant dans le formulaire. `userId` vaut `null` tant que la personne n'est pas créée en base. */
+export interface ParticipantDraft {
+  /** Identifiant stable pour l'affichage (clé React). */
+  key: string;
+  userId: ID | null;
+  name: string;
+}
+
+export interface TripFormValues {
+  name: string;
+  destination: string;
+  startDate: ISODate | null;
+  endDate: ISODate | null;
+  type: TripType;
+  coverKey: CoverKey;
+  baseCurrency: CurrencyCode;
+  timezone: TimeZone;
+  participants: ParticipantDraft[];
+}
+
+export type TripFormField = 'name' | 'destination' | 'startDate' | 'endDate';
+
+/** Erreurs par champ : la valeur est la clé de traduction du message à afficher. */
+export type TripFormErrors = Partial<Record<TripFormField, TKey>>;
+
+export const TRIP_TYPES: TripType[] = ['beach', 'ski', 'city', 'weekend', 'other'];
+
+/** Compare deux prénoms sans tenir compte des majuscules, des accents ni des espaces autour. */
+export function sameName(a: string, b: string): boolean {
+  const normalize = (value: string) =>
+    value
+      .trim()
+      .toLocaleLowerCase('fr-FR')
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '');
+  return normalize(a) === normalize(b);
+}
+
+/**
+ * Valeurs de départ d'un nouveau voyage : l'utilisateur courant plus les trois
+ * voyageurs simulés (réutilisés s'ils existent déjà en base).
+ */
+export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFormValues {
+  const simulated = SIMULATED_TRAVELERS.map((traveler) => {
+    const existing = knownUsers.find((user) => user.isSimulated && user.id !== me.id && user.name === traveler.name);
+    return { key: existing?.id ?? `new:${traveler.name}`, userId: existing?.id ?? null, name: traveler.name };
+  });
+  return {
+    name: '',
+    destination: '',
+    startDate: null,
+    endDate: null,
+    type: 'city',
+    coverKey: 'city',
+    baseCurrency: 'EUR',
+    timezone: deviceTimeZone(),
+    participants: [{ key: me.id, userId: me.id, name: me.name }, ...simulated.filter((draft) => draft.userId !== me.id)],
+  };
+}
+
+/** Valeurs de départ pour modifier un voyage existant. */
+export function tripToValues(trip: Trip, members: readonly User[]): TripFormValues {
+  return {
+    name: trip.name,
+    destination: trip.destination,
+    startDate: trip.startDate,
+    endDate: trip.endDate,
+    type: trip.type,
+    coverKey: trip.coverKey,
+    baseCurrency: trip.baseCurrency,
+    timezone: trip.timezone,
+    participants: members.map((user) => ({ key: user.id, userId: user.id, name: user.name })),
+  };
+}
+
+/** Vérifie le formulaire. Un objet vide signifie « tout est bon ». */
+export function validateTripForm(values: TripFormValues): TripFormErrors {
+  const errors: TripFormErrors = {};
+  if (values.name.trim() === '') errors.name = 'trip.form.errors.name';
+  if (values.destination.trim() === '') errors.destination = 'trip.form.errors.destination';
+  if (!values.startDate) errors.startDate = 'trip.form.errors.startDate';
+  if (!values.endDate) errors.endDate = 'trip.form.errors.endDate';
+  else if (values.startDate && values.endDate < values.startDate) errors.endDate = 'trip.form.errors.endBeforeStart';
+  return errors;
+}
+
+export function hasErrors(errors: TripFormErrors): boolean {
+  return Object.keys(errors).length > 0;
+}
+
+export type AddParticipantResult =
+  | { ok: true; participants: ParticipantDraft[] }
+  | { ok: false; reason: 'empty' | 'duplicate' };
+
+/**
+ * Ajoute un voyageur saisi par son prénom. Si un voyageur simulé du même nom
+ * existe déjà en base (ex. « Léa » retirée puis remise), on le réutilise
+ * plutôt que de créer un homonyme.
+ */
+export function addParticipant(
+  participants: readonly ParticipantDraft[],
+  rawName: string,
+  knownUsers: readonly User[],
+): AddParticipantResult {
+  const name = rawName.replace(/\s+/g, ' ').trim();
+  if (name === '') return { ok: false, reason: 'empty' };
+  if (participants.some((draft) => sameName(draft.name, name))) return { ok: false, reason: 'duplicate' };
+  const usedIds = new Set(participants.map((draft) => draft.userId));
+  const existing = knownUsers.find((user) => user.isSimulated && !usedIds.has(user.id) && sameName(user.name, name));
+  const draft: ParticipantDraft = existing
+    ? { key: existing.id, userId: existing.id, name: existing.name }
+    : { key: `new:${name}`, userId: null, name };
+  return { ok: true, participants: [...participants, draft] };
+}
+
+/** Retire un participant, sauf s'il est verrouillé (créateur du voyage, soi-même). */
+export function removeParticipant(
+  participants: readonly ParticipantDraft[],
+  key: string,
+  lockedUserIds: readonly ID[],
+): ParticipantDraft[] {
+  return participants.filter(
+    (draft) => draft.key !== key || (draft.userId !== null && lockedUserIds.includes(draft.userId)),
+  );
+}
+
+/** Voyageurs simulés connus qui ne sont pas (ou plus) dans le voyage : proposés en un geste. */
+export function suggestedTravelers(participants: readonly ParticipantDraft[], knownUsers: readonly User[]): User[] {
+  const usedIds = new Set(participants.map((draft) => draft.userId));
+  return knownUsers
+    .filter(
+      (user) =>
+        user.isSimulated && !usedIds.has(user.id) && !participants.some((draft) => sameName(draft.name, user.name)),
+    )
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}

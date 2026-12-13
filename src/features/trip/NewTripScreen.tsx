@@ -1,0 +1,81 @@
+import { router } from 'expo-router';
+import { useMemo } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { useTable } from '@/data/db';
+import { useCurrentUser } from '@/data/hooks';
+import { errorMessage } from '@/features/common/errorMessage';
+import { t } from '@/i18n';
+import { haptics } from '@/services/haptics';
+import { createTrip } from '@/services/trips';
+import { IconButton, ScreenHeader, useToast } from '@/ui';
+
+import { resolveParticipants } from './resolveParticipants';
+import { TripForm } from './TripForm';
+import { TripUnavailable } from './TripUnavailable';
+import { defaultTripValues, type TripFormValues } from './tripFormModel';
+
+function close() {
+  // Ouvert directement (lien, navigateur) : il n'y a pas d'écran derrière, on revient à l'accueil.
+  if (router.canGoBack()) router.back();
+  else router.replace('/');
+}
+
+/** Écran « Nouveau voyage », présenté comme une fenêtre qui monte du bas. */
+export function NewTripScreen() {
+  const toast = useToast();
+  const me = useCurrentUser();
+  const usersById = useTable('users');
+  const knownUsers = useMemo(() => Object.values(usersById), [usersById]);
+  // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const initialValues = useMemo(() => (me ? defaultTripValues(me, knownUsers) : null), [me?.id]);
+
+  if (!me || !initialValues) return <TripUnavailable />;
+
+  const submit = async (values: TripFormValues) => {
+    try {
+      const memberIds = await resolveParticipants(values.participants);
+      const trip = await createTrip(
+        {
+          name: values.name,
+          destination: values.destination,
+          startDate: values.startDate ?? '',
+          endDate: values.endDate ?? '',
+          type: values.type,
+          coverKey: values.coverKey,
+          baseCurrency: values.baseCurrency,
+          timezone: values.timezone,
+          memberIds,
+        },
+        me.id,
+      );
+      haptics.success();
+      toast.show(t('trip.form.created'), { tone: 'success' });
+      // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
+      router.replace(`/trip/${trip.id}`);
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  return (
+    // Sur iPhone, cette fenêtre ne couvre pas tout l'écran : elle a besoin de ses propres marges de sécurité.
+    <SafeAreaProvider>
+      <TripForm
+        header={
+          <ScreenHeader
+            title={t('trip.form.newTitle')}
+            right={<IconButton icon="close" onPress={close} accessibilityLabel={t('common.close')} testID="trip-form-close" />}
+          />
+        }
+        initialValues={initialValues}
+        knownUsers={knownUsers}
+        currentUserId={me.id}
+        lockedUserIds={[me.id]}
+        submitLabel={t('trip.form.create')}
+        onSubmit={submit}
+      />
+    </SafeAreaProvider>
+  );
+}

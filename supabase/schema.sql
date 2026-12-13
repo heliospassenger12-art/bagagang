@@ -1,0 +1,884 @@
+-- =============================================================================
+-- Escale — schéma Postgres (Supabase) du futur backend
+-- =============================================================================
+--
+-- CE FICHIER N'EST PAS ENCORE EXÉCUTÉ : c'est la documentation de la prochaine
+-- étape (synchronisation en ligne). Il reprend, table par table, les types de
+-- `src/domain/types.ts` (noms en snake_case) et réécrit en SQL les règles
+-- privé / partagé de `src/domain/permissions.ts` :
+--
+--   canView       -> fonction can_view(...)       (qui VOIT un élément)
+--   canManage     -> fonction can_manage(...)     (qui le renomme, le supprime, change son partage)
+--   canContribute -> fonction can_contribute(...) (qui coche, ajoute des lignes, ajoute ses médias)
+--
+-- Principe de sécurité : l'app n'est jamais la seule barrière. Même si un écran
+-- se trompait, la base refuserait de montrer un élément privé à quelqu'un
+-- d'autre, grâce aux règles « row-level security » (RLS) ci-dessous.
+--
+-- Correspondances utiles :
+--   `ID` (texte UUID)          -> uuid
+--   `ISODateTime`              -> timestamptz
+--   `ISODate`                  -> date
+--   montants `amountMinor`     -> bigint (centimes, jamais de nombre à virgule)
+--   `Trip.memberIds`           -> table trip_members (une ligne par participant)
+--   `sharedWith: ID[]`         -> colonne shared_with uuid[] (choix expliqué plus bas)
+--   objets imbriqués (parts d'une dépense, rappels, réactions) -> jsonb
+--   fichiers (`file`, `thumbnailFile`…) -> chemin dans Supabase Storage
+--
+-- Ne pas ajouter de champ dans `src/domain/types.ts` sans le reporter ici.
+-- =============================================================================
+
+create extension if not exists pgcrypto; -- gen_random_uuid()
+
+-- -----------------------------------------------------------------------------
+-- Types énumérés (mêmes valeurs que les unions TypeScript)
+-- -----------------------------------------------------------------------------
+
+-- Privé / partagé : 'private' = le propriétaire seul (valeur par défaut),
+-- 'group' = tous les participants du voyage, 'custom' = le propriétaire et les
+-- participants listés dans shared_with.
+create type visibility as enum ('private', 'group', 'custom');
+
+create type trip_type as enum ('beach', 'ski', 'city', 'weekend', 'other');
+create type cover_key as enum ('beach', 'city', 'mountain', 'party', 'nature', 'food');
+create type checklist_kind as enum ('packing', 'todo');
+create type checklist_category as enum
+  ('clothes', 'toiletries', 'documents', 'electronics', 'health', 'gear', 'tasks', 'misc');
+create type split_mode as enum ('equal', 'shares', 'amounts');
+create type expense_category as enum
+  ('lodging', 'transport', 'food', 'groceries', 'activities', 'shopping', 'other');
+create type expense_kind as enum ('expense', 'settlement');
+create type media_kind as enum ('photo', 'video');
+create type message_kind as enum ('text', 'photo', 'video', 'attachment', 'system');
+create type message_status as enum ('pending', 'sent', 'failed');
+create type plan_event_type as enum
+  ('flight', 'train', 'bus', 'car', 'boat', 'lodging', 'activity', 'other');
+create type ticket_type as enum ('flight', 'train', 'bus', 'boat', 'concert', 'hotel', 'other');
+create type ticket_file_kind as enum ('pdf', 'image', 'pkpass');
+
+-- -----------------------------------------------------------------------------
+-- Colonnes communes
+-- -----------------------------------------------------------------------------
+
+-- Met à jour updated_at à chaque modification. La synchronisation de l'app
+-- (« le dernier qui écrit gagne », voir db.applyRemote) compare cette date.
+create or replace function set_updated_at() returns trigger
+language plpgsql as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+-- -----------------------------------------------------------------------------
+-- Utilisateurs (interface `User`)
+-- -----------------------------------------------------------------------------
+
+-- Pour un vrai compte, id = auth.uid() (l'identifiant fourni par Supabase Auth).
+-- Les voyageurs simulés de la version locale (is_simulated = true) n'ont pas de
+-- compte : ils ne seront pas envoyés au serveur, la colonne est gardée pour
+-- rester alignée sur le type TypeScript.
+create table users (
+  id           uuid primary key default gen_random_uuid(),
+  name         text not null check (length(btrim(name)) between 1 and 60),
+  color        text not null check (color ~ '^#[0-9A-Fa-f]{6}$'),
+  is_simulated boolean not null default false,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+create trigger users_updated_at before update on users
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Voyages et participants (interface `Trip`)
+-- -----------------------------------------------------------------------------
+
+create table trips (
+  id            uuid primary key default gen_random_uuid(),
+  name          text not null check (length(btrim(name)) > 0),
+  destination   text not null default '',
+  start_date    date not null,
+  end_date      date not null,
+  type          trip_type not null default 'other',
+  cover_key     cover_key not null default 'nature',
+  base_currency char(3) not null default 'EUR' check (base_currency ~ '^[A-Z]{3}$'),
+  timezone      text not null default 'Europe/Paris', -- fuseau IANA de la destination
+  created_by    uuid not null references users (id),
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  check (end_date >= start_date)
+);
+create trigger trips_updated_at before update on trips
+  for each row execute function set_updated_at();
+
+-- `Trip.memberIds` : une ligne par participant. Une vraie table (plutôt qu'un
+-- tableau dans trips) car TOUTES les règles de sécurité posent la question
+-- « cette personne participe-t-elle au voyage ? » : il faut un index et une
+-- clé étrangère solides.
+create table trip_members (
+  trip_id   uuid not null references trips (id) on delete cascade,
+  user_id   uuid not null references users (id) on delete cascade,
+  -- Ordre d'affichage des participants (ordre de `memberIds`).
+  position  integer not null default 0,
+  joined_at timestamptz not null default now(),
+  primary key (trip_id, user_id)
+);
+create index trip_members_user_idx on trip_members (user_id);
+
+-- Le créateur d'un voyage en devient automatiquement le premier participant.
+create or replace function add_creator_as_member() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into trip_members (trip_id, user_id, position)
+  values (new.id, new.created_by, 0)
+  on conflict do nothing;
+  return new;
+end;
+$$;
+create trigger trips_add_creator after insert on trips
+  for each row execute function add_creator_as_member();
+
+-- -----------------------------------------------------------------------------
+-- Fonctions de permission (miroir de src/domain/permissions.ts)
+-- -----------------------------------------------------------------------------
+-- Elles sont « security definer » : elles lisent trip_members sans repasser par
+-- les règles RLS de cette table (sinon une règle s'appellerait elle-même en boucle).
+
+-- isTripMember(trip, userId)
+create or replace function is_trip_member(p_trip_id uuid, p_user_id uuid default auth.uid())
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from trip_members m
+    where m.trip_id = p_trip_id and m.user_id = p_user_id
+  );
+$$;
+
+-- canView(item, userId, trip) :
+--   - le propriétaire voit toujours son élément ;
+--   - sinon il faut participer au voyage ET que l'élément soit partagé au
+--     groupe, ou partagé « à certains » dont cette personne.
+create or replace function can_view(
+  p_owner_id    uuid,
+  p_visibility  visibility,
+  p_shared_with uuid[],
+  p_trip_id     uuid,
+  p_user_id     uuid default auth.uid()
+) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case
+    when p_user_id is null then false
+    when p_owner_id = p_user_id then true
+    when not is_trip_member(p_trip_id, p_user_id) then false
+    when p_visibility = 'group' then true
+    when p_visibility = 'custom' then p_user_id = any (p_shared_with)
+    else false
+  end;
+$$;
+
+-- canManage(item, userId) : seul le propriétaire renomme, supprime ou change le partage.
+create or replace function can_manage(p_owner_id uuid, p_user_id uuid default auth.uid())
+returns boolean
+language sql stable as $$
+  select p_user_id is not null and p_owner_id = p_user_id;
+$$;
+
+-- canContribute(item, userId, trip) : voir = pouvoir contribuer.
+create or replace function can_contribute(
+  p_owner_id    uuid,
+  p_visibility  visibility,
+  p_shared_with uuid[],
+  p_trip_id     uuid,
+  p_user_id     uuid default auth.uid()
+) returns boolean
+language sql stable security definer set search_path = public as $$
+  select can_view(p_owner_id, p_visibility, p_shared_with, p_trip_id, p_user_id);
+$$;
+
+-- -----------------------------------------------------------------------------
+-- Pourquoi shared_with est une colonne uuid[] et non une table item_shares
+-- -----------------------------------------------------------------------------
+-- 1. C'est l'image exacte du type TypeScript (`sharedWith: ID[]`) : une ligne
+--    de l'app = une ligne de la base, sans jointure à reconstruire à la synchro.
+-- 2. Le réglage de partage change en UNE écriture (visibility + shared_with
+--    ensemble) : le temps réel envoie un seul événement, et l'on ne peut pas
+--    se retrouver avec un élément « custom » dont la liste n'est pas encore arrivée.
+-- 3. La règle RLS reste une simple comparaison (`auth.uid() = any(shared_with)`),
+--    sans sous-requête par ligne. Les listes sont courtes (les participants d'un voyage).
+-- Contrepartie : pas de clé étrangère sur chaque identifiant du tableau. Ce
+-- n'est pas un risque, car can_view exige de toute façon d'être participant du
+-- voyage ; et le déclencheur `tidy_shares_after_member_removal` (plus bas)
+-- retire des tableaux une personne qui quitte le voyage, comme le fait
+-- `normalizeShare` dans l'app.
+
+-- Cohérence des réglages de partage (même règle que normalizeShare) :
+--   - shared_with ne sert que pour 'custom', et ne contient jamais le propriétaire ;
+--   - un partage 'custom' sans personne n'existe pas (il redevient 'private').
+create or replace function share_is_normalized(p_owner_id uuid, p_visibility visibility, p_shared_with uuid[])
+returns boolean
+language sql immutable as $$
+  select case
+    when p_visibility = 'custom'
+      then cardinality(p_shared_with) > 0 and not (p_owner_id = any (p_shared_with))
+    else cardinality(p_shared_with) = 0
+  end;
+$$;
+
+-- -----------------------------------------------------------------------------
+-- Listes (interfaces `Checklist` et `ChecklistItem`)
+-- -----------------------------------------------------------------------------
+
+create table checklists (
+  id           uuid primary key default gen_random_uuid(),
+  trip_id      uuid not null references trips (id) on delete cascade,
+  title        text not null check (length(btrim(title)) > 0),
+  kind         checklist_kind not null,
+  template_key text,
+  owner_id     uuid not null references users (id),
+  visibility   visibility not null default 'private',
+  shared_with  uuid[] not null default '{}',
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index checklists_trip_idx on checklists (trip_id);
+create trigger checklists_updated_at before update on checklists
+  for each row execute function set_updated_at();
+
+-- Une ligne de liste n'a pas de visibilité propre : elle suit celle de sa liste.
+create table checklist_items (
+  id           uuid primary key default gen_random_uuid(),
+  checklist_id uuid not null references checklists (id) on delete cascade,
+  trip_id      uuid not null references trips (id) on delete cascade,
+  label        text not null check (length(btrim(label)) > 0),
+  category     checklist_category not null default 'misc',
+  quantity     integer not null default 1 check (quantity >= 1),
+  done         boolean not null default false,
+  done_by      uuid references users (id), -- qui a coché (affiché sur les listes partagées)
+  done_at      timestamptz,
+  added_by     uuid not null references users (id),
+  sort_index   integer not null default 0,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  check ((done and done_by is not null and done_at is not null) or (not done and done_by is null and done_at is null))
+);
+create index checklist_items_checklist_idx on checklist_items (checklist_id, sort_index);
+create trigger checklist_items_updated_at before update on checklist_items
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Dépenses (interface `Expense`, parts `ExpenseShare[]` en jsonb)
+-- -----------------------------------------------------------------------------
+
+-- Vérifie le tableau des parts : [{ "userId": uuid, "amountMinor": entier, "weight": nombre }, …]
+-- et surtout que la somme des parts est EXACTEMENT égale au montant.
+create or replace function expense_shares_valid(p_amount_minor bigint, p_shares jsonb)
+returns boolean
+language sql immutable as $$
+  select jsonb_typeof(p_shares) = 'array'
+    and jsonb_array_length(p_shares) > 0
+    and not exists (
+      select 1 from jsonb_array_elements(p_shares) s
+      where not (s ? 'userId' and s ? 'amountMinor' and s ? 'weight')
+         or jsonb_typeof(s -> 'amountMinor') <> 'number'
+         or (s ->> 'amountMinor')::numeric <> trunc((s ->> 'amountMinor')::numeric)
+    )
+    and (select coalesce(sum((s ->> 'amountMinor')::bigint), 0) from jsonb_array_elements(p_shares) s) = p_amount_minor;
+$$;
+
+-- Une dépense commune a visibility = 'group' (partagée d'office) ; une dépense
+-- perso a visibility = 'private'. Un remboursement ('settlement') est toujours 'group'.
+create table expenses (
+  id           uuid primary key default gen_random_uuid(),
+  trip_id      uuid not null references trips (id) on delete cascade,
+  kind         expense_kind not null default 'expense',
+  title        text not null check (length(btrim(title)) > 0),
+  amount_minor bigint not null check (amount_minor > 0), -- centimes de `currency`
+  currency     char(3) not null check (currency ~ '^[A-Z]{3}$'),
+  rate_to_base numeric(18, 8) not null default 1 check (rate_to_base > 0), -- taux figé à la création
+  paid_by      uuid not null references users (id),
+  split_mode   split_mode not null default 'equal',
+  shares       jsonb not null,
+  category     expense_category not null default 'other',
+  date         date not null,
+  note         text not null default '',
+  owner_id     uuid not null references users (id),
+  visibility   visibility not null default 'group',
+  shared_with  uuid[] not null default '{}',
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  check (expense_shares_valid(amount_minor, shares)),
+  check (share_is_normalized(owner_id, visibility, shared_with)),
+  check (visibility in ('group', 'private')),
+  check (kind <> 'settlement' or visibility = 'group')
+);
+create index expenses_trip_idx on expenses (trip_id, date);
+create trigger expenses_updated_at before update on expenses
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Albums et médias (interfaces `Album` et `MediaItem`)
+-- -----------------------------------------------------------------------------
+
+create table albums (
+  id             uuid primary key default gen_random_uuid(),
+  trip_id        uuid not null references trips (id) on delete cascade,
+  name           text not null check (length(btrim(name)) > 0),
+  description    text not null default '',
+  cover_media_id uuid, -- clé étrangère ajoutée après la création de la table media
+  cover_key      cover_key not null default 'nature',
+  owner_id       uuid not null references users (id),
+  visibility     visibility not null default 'private',
+  shared_with    uuid[] not null default '{}',
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now(),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index albums_trip_idx on albums (trip_id);
+create trigger albums_updated_at before update on albums
+  for each row execute function set_updated_at();
+
+-- Un média n'a PAS de visibilité propre : il hérite de celle de son album
+-- (`canViewMedia`). Les fichiers vivent dans Supabase Storage ; `file` et
+-- `thumbnail_file` sont leurs chemins dans le « bucket ».
+create table media (
+  id             uuid primary key default gen_random_uuid(),
+  trip_id        uuid not null references trips (id) on delete cascade,
+  album_id       uuid not null references albums (id) on delete cascade,
+  kind           media_kind not null,
+  file           text not null,
+  thumbnail_file text,
+  width          integer not null check (width >= 0),
+  height         integer not null check (height >= 0),
+  duration_ms    integer check (duration_ms is null or duration_ms >= 0),
+  size_bytes     bigint check (size_bytes is null or size_bytes >= 0),
+  author_id      uuid not null references users (id),
+  taken_at       timestamptz not null,
+  favorite_by    uuid[] not null default '{}', -- utilisateurs qui ont mis ce média en favori
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now()
+);
+create index media_album_idx on media (album_id, taken_at);
+create trigger media_updated_at before update on media
+  for each row execute function set_updated_at();
+
+alter table albums
+  add constraint albums_cover_media_fk
+  foreign key (cover_media_id) references media (id) on delete set null;
+
+-- -----------------------------------------------------------------------------
+-- Chat de groupe (interface `ChatMessage`) — partagé d'office avec tous les participants
+-- -----------------------------------------------------------------------------
+
+create table messages (
+  id                   uuid primary key default gen_random_uuid(),
+  trip_id              uuid not null references trips (id) on delete cascade,
+  sender_id            uuid not null references users (id),
+  kind                 message_kind not null default 'text',
+  text                 text not null default '',
+  media_file           text,
+  media_thumbnail_file text,
+  media_width          integer,
+  media_height         integer,
+  duration_ms          integer,
+  reply_to_id          uuid references messages (id) on delete set null,
+  reactions            jsonb not null default '{}', -- { "👍": [uuid, …], … }
+  read_by              uuid[] not null default '{}',
+  status               message_status not null default 'sent',
+  attachment           jsonb, -- { "type": "expense" | "ticket" | "checklist" | "album" | "planEvent", "refId": uuid }
+  created_at           timestamptz not null default now(),
+  updated_at           timestamptz not null default now()
+);
+create index messages_trip_idx on messages (trip_id, created_at);
+create trigger messages_updated_at before update on messages
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Planning (interface `PlanEvent`, rappels `Reminder[]` en jsonb)
+-- -----------------------------------------------------------------------------
+
+create table plan_events (
+  id             uuid primary key default gen_random_uuid(),
+  trip_id        uuid not null references trips (id) on delete cascade,
+  type           plan_event_type not null default 'other',
+  title          text not null check (length(btrim(title)) > 0),
+  starts_at      timestamptz not null,
+  start_timezone text not null, -- fuseau IANA dans lequel l'heure de début est affichée
+  ends_at        timestamptz,
+  end_timezone   text,
+  location       text not null default '',
+  end_location   text not null default '',
+  reference      text not null default '', -- n° de vol, de train ou de réservation
+  notes          text not null default '',
+  ticket_id      uuid, -- clé étrangère ajoutée après la création de la table tickets
+  reminders      jsonb not null default '[]', -- [{ "id": uuid, "offsetMinutes": entier, "label": texte }, …]
+  owner_id       uuid not null references users (id),
+  visibility     visibility not null default 'private',
+  shared_with    uuid[] not null default '{}',
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now(),
+  check (ends_at is null or ends_at >= starts_at),
+  check (jsonb_typeof(reminders) = 'array'),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index plan_events_trip_idx on plan_events (trip_id, starts_at);
+create trigger plan_events_updated_at before update on plan_events
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Billets (interface `Ticket`)
+-- -----------------------------------------------------------------------------
+
+create table tickets (
+  id             uuid primary key default gen_random_uuid(),
+  trip_id        uuid not null references trips (id) on delete cascade,
+  type           ticket_type not null default 'other',
+  title          text not null check (length(btrim(title)) > 0),
+  file           text, -- chemin dans Supabase Storage (PDF, image, .pkpass)
+  file_kind      ticket_file_kind,
+  file_name      text not null default '',
+  barcode        jsonb, -- { "format": "qr" | "aztec" | "pdf417" | …, "value": texte }
+  starts_at      timestamptz,
+  timezone       text,
+  location       text not null default '',
+  reference      text not null default '',
+  seat           text not null default '',
+  passenger_name text not null default '',
+  notes          text not null default '',
+  plan_event_id  uuid references plan_events (id) on delete set null,
+  owner_id       uuid not null references users (id),
+  visibility     visibility not null default 'private',
+  shared_with    uuid[] not null default '{}',
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now(),
+  check ((file is null) = (file_kind is null)),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create index tickets_trip_idx on tickets (trip_id);
+create trigger tickets_updated_at before update on tickets
+  for each row execute function set_updated_at();
+
+alter table plan_events
+  add constraint plan_events_ticket_fk
+  foreign key (ticket_id) references tickets (id) on delete set null;
+
+-- -----------------------------------------------------------------------------
+-- Départ d'un participant : nettoyage des partages « à certains »
+-- -----------------------------------------------------------------------------
+-- Même comportement que `removeMember` dans src/services/trips.ts : la personne
+-- est retirée des listes shared_with du voyage ; un élément partagé avec elle
+-- seule redevient privé. Ce qu'elle a créé reste en place.
+create or replace function tidy_shares_after_member_removal() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  t text;
+begin
+  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets'] loop
+    execute format(
+      'update %I
+          set shared_with = array_remove(shared_with, $1),
+              visibility  = case when cardinality(array_remove(shared_with, $1)) = 0
+                                 then ''private''::visibility else visibility end
+        where trip_id = $2 and visibility = ''custom'' and $1 = any (shared_with)', t)
+      using old.user_id, old.trip_id;
+  end loop;
+  return old;
+end;
+$$;
+create trigger trip_members_tidy_shares after delete on trip_members
+  for each row execute function tidy_shares_after_member_removal();
+
+-- Le créateur d'un voyage ne peut pas en être retiré (sauf quand le voyage
+-- entier est supprimé : la ligne du voyage n'existe alors déjà plus).
+create or replace function protect_trip_creator() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from trips t where t.id = old.trip_id and t.created_by = old.user_id) then
+    raise exception 'Le créateur du voyage ne peut pas être retiré.';
+  end if;
+  return old;
+end;
+$$;
+create trigger trip_members_protect_creator before delete on trip_members
+  for each row execute function protect_trip_creator();
+
+-- =============================================================================
+-- Row-level security
+-- =============================================================================
+-- Sans règle, une table protégée par RLS ne laisse RIEN passer : chaque action
+-- autorisée est donc écrite explicitement ci-dessous. `auth.uid()` est
+-- l'identifiant de la personne connectée.
+
+alter table users           enable row level security;
+alter table trips           enable row level security;
+alter table trip_members    enable row level security;
+alter table checklists      enable row level security;
+alter table checklist_items enable row level security;
+alter table expenses        enable row level security;
+alter table albums          enable row level security;
+alter table media           enable row level security;
+alter table messages        enable row level security;
+alter table plan_events     enable row level security;
+alter table tickets         enable row level security;
+
+-- --- Utilisateurs --------------------------------------------------------------
+-- On voit son propre profil et celui des personnes avec qui l'on partage un voyage.
+create or replace function shares_a_trip_with(p_other uuid, p_user_id uuid default auth.uid())
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1
+    from trip_members mine
+    join trip_members theirs on theirs.trip_id = mine.trip_id
+    where mine.user_id = p_user_id and theirs.user_id = p_other
+  );
+$$;
+
+create policy users_select on users for select
+  using (id = auth.uid() or shares_a_trip_with(id));
+create policy users_insert on users for insert
+  with check (id = auth.uid());
+create policy users_update on users for update
+  using (id = auth.uid()) with check (id = auth.uid());
+
+-- --- Voyages -------------------------------------------------------------------
+-- Voir et modifier : tous les participants. Créer : pour soi. Supprimer : le créateur.
+create policy trips_select on trips for select
+  using (created_by = auth.uid() or is_trip_member(id));
+create policy trips_insert on trips for insert
+  with check (created_by = auth.uid());
+create policy trips_update on trips for update
+  using (is_trip_member(id)) with check (is_trip_member(id));
+create policy trips_delete on trips for delete
+  using (created_by = auth.uid());
+
+-- Un voyage ne change jamais de créateur.
+create or replace function keep_trip_creator() returns trigger
+language plpgsql as $$
+begin
+  if new.created_by <> old.created_by then
+    raise exception 'Le créateur d''un voyage ne peut pas être modifié.';
+  end if;
+  return new;
+end;
+$$;
+create trigger trips_keep_creator before update on trips
+  for each row execute function keep_trip_creator();
+
+-- --- Participants ----------------------------------------------------------------
+-- Les participants voient la liste, ajoutent quelqu'un et retirent quelqu'un
+-- (sauf le créateur, protégé par le déclencheur protect_trip_creator).
+create policy trip_members_select on trip_members for select
+  using (is_trip_member(trip_id));
+create policy trip_members_insert on trip_members for insert
+  with check (is_trip_member(trip_id));
+create policy trip_members_update on trip_members for update
+  using (is_trip_member(trip_id)) with check (is_trip_member(trip_id));
+create policy trip_members_delete on trip_members for delete
+  using (is_trip_member(trip_id));
+
+-- --- Listes ----------------------------------------------------------------------
+-- Voir : can_view. Créer : pour soi, dans un voyage auquel on participe.
+-- Renommer, changer le partage, supprimer : can_manage (le propriétaire).
+create policy checklists_select on checklists for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy checklists_insert on checklists for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy checklists_update on checklists for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy checklists_delete on checklists for delete
+  using (can_manage(owner_id));
+
+-- Lignes d'une liste : toute personne qui VOIT la liste peut cocher, ajouter,
+-- modifier ou retirer une ligne (can_contribute).
+create policy checklist_items_select on checklist_items for select
+  using (exists (
+    select 1 from checklists c
+    where c.id = checklist_items.checklist_id
+      and can_view(c.owner_id, c.visibility, c.shared_with, c.trip_id)
+  ));
+create policy checklist_items_insert on checklist_items for insert
+  with check (
+    added_by = auth.uid()
+    and exists (
+      select 1 from checklists c
+      where c.id = checklist_items.checklist_id
+        and c.trip_id = checklist_items.trip_id
+        and can_contribute(c.owner_id, c.visibility, c.shared_with, c.trip_id)
+    )
+  );
+create policy checklist_items_update on checklist_items for update
+  using (exists (
+    select 1 from checklists c
+    where c.id = checklist_items.checklist_id
+      and can_contribute(c.owner_id, c.visibility, c.shared_with, c.trip_id)
+  ))
+  with check (exists (
+    select 1 from checklists c
+    where c.id = checklist_items.checklist_id
+      and c.trip_id = checklist_items.trip_id
+      and can_contribute(c.owner_id, c.visibility, c.shared_with, c.trip_id)
+  ));
+create policy checklist_items_delete on checklist_items for delete
+  using (exists (
+    select 1 from checklists c
+    where c.id = checklist_items.checklist_id
+      and can_contribute(c.owner_id, c.visibility, c.shared_with, c.trip_id)
+  ));
+
+-- --- Dépenses --------------------------------------------------------------------
+-- Réservées aux participants du voyage. Une dépense commune ('group') est vue,
+-- modifiée et supprimée par tous les participants ; une dépense perso
+-- ('private') par son auteur seulement (même règle que src/services/expenses.ts).
+create policy expenses_select on expenses for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy expenses_insert on expenses for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy expenses_update on expenses for update
+  using (is_trip_member(trip_id) and (visibility = 'group' or can_manage(owner_id)))
+  with check (is_trip_member(trip_id) and (visibility = 'group' or can_manage(owner_id)));
+create policy expenses_delete on expenses for delete
+  using (is_trip_member(trip_id) and (visibility = 'group' or can_manage(owner_id)));
+
+-- Passer une dépense de commune à perso (ou l'inverse) change qui la voit :
+-- réservé à son auteur. L'auteur d'une dépense ne change jamais.
+create or replace function protect_expense_privacy() returns trigger
+language plpgsql as $$
+begin
+  if new.owner_id <> old.owner_id then
+    raise exception 'L''auteur d''une dépense ne peut pas être modifié.';
+  end if;
+  if new.visibility <> old.visibility and old.owner_id <> auth.uid() then
+    raise exception 'Seul l''auteur peut rendre une dépense commune ou personnelle.';
+  end if;
+  return new;
+end;
+$$;
+create trigger expenses_protect_privacy before update on expenses
+  for each row execute function protect_expense_privacy();
+
+-- --- Albums ----------------------------------------------------------------------
+create policy albums_select on albums for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy albums_insert on albums for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy albums_update on albums for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy albums_delete on albums for delete
+  using (can_manage(owner_id));
+
+-- --- Médias : la visibilité est celle de l'album -----------------------------------
+-- Voir : si l'on voit l'album (canViewMedia).
+-- Ajouter : ses propres médias, dans un album que l'on voit (can_contribute).
+-- Modifier / retirer : l'auteur du média ou le propriétaire de l'album (canManageMedia).
+create policy media_select on media for select
+  using (exists (
+    select 1 from albums a
+    where a.id = media.album_id
+      and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id)
+  ));
+create policy media_insert on media for insert
+  with check (
+    author_id = auth.uid()
+    and exists (
+      select 1 from albums a
+      where a.id = media.album_id
+        and a.trip_id = media.trip_id
+        and can_contribute(a.owner_id, a.visibility, a.shared_with, a.trip_id)
+    )
+  );
+create policy media_update on media for update
+  using (
+    author_id = auth.uid()
+    or exists (select 1 from albums a where a.id = media.album_id and can_manage(a.owner_id))
+  )
+  -- Après modification (ex. déplacement), le média doit rester dans un album où l'on peut contribuer.
+  with check (exists (
+    select 1 from albums a
+    where a.id = media.album_id
+      and a.trip_id = media.trip_id
+      and can_contribute(a.owner_id, a.visibility, a.shared_with, a.trip_id)
+  ));
+create policy media_delete on media for delete
+  using (
+    author_id = auth.uid()
+    or exists (select 1 from albums a where a.id = media.album_id and can_manage(a.owner_id))
+  );
+
+-- Déplacer un média vers un autre album change qui le voit : réservé à son
+-- auteur (règle `needs-author` de src/services/albums.ts).
+create or replace function protect_media_move() returns trigger
+language plpgsql as $$
+begin
+  if new.author_id <> old.author_id then
+    raise exception 'L''auteur d''un média ne peut pas être modifié.';
+  end if;
+  if new.album_id <> old.album_id and old.author_id <> auth.uid() then
+    raise exception 'Seul l''auteur peut déplacer un média.';
+  end if;
+  return new;
+end;
+$$;
+create trigger media_protect_move before update on media
+  for each row execute function protect_media_move();
+
+-- Favoris : toute personne qui voit le média peut l'ajouter à SES favoris, sans
+-- avoir le droit de modifier le reste de la ligne. On passe donc par une
+-- fonction dédiée plutôt que par un « update » direct.
+create or replace function toggle_media_favorite(p_media_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not exists (
+    select 1 from media m join albums a on a.id = m.album_id
+    where m.id = p_media_id and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
+  ) then
+    raise exception 'Média introuvable.';
+  end if;
+  update media
+     set favorite_by = case when me = any (favorite_by)
+                            then array_remove(favorite_by, me)
+                            else array_append(favorite_by, me) end
+   where id = p_media_id;
+end;
+$$;
+
+-- Personnes qui voient réellement un album, propriétaire inclus (`audienceOf`).
+create or replace function album_audience(p_album_id uuid) returns uuid[]
+language sql stable security definer set search_path = public as $$
+  select array(
+    select a.owner_id from albums a where a.id = p_album_id
+    union
+    select m.user_id
+    from albums a
+    join trip_members m on m.trip_id = a.trip_id
+    where a.id = p_album_id
+      and (a.visibility = 'group' or (a.visibility = 'custom' and m.user_id = any (a.shared_with)))
+  );
+$$;
+
+-- Copier un média vers un autre album du même voyage. La copie garde l'auteur
+-- d'origine : elle ne peut donc pas passer par un « insert » direct (réservé à
+-- ses propres médias). Règle de src/services/albums.ts : on peut copier le
+-- média d'un AUTRE seulement vers un album vu par les mêmes personnes ou moins.
+create or replace function copy_media(p_media_id uuid, p_target_album_id uuid) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  src media%rowtype;
+  source_album albums%rowtype;
+  target_album albums%rowtype;
+  new_id uuid := gen_random_uuid();
+begin
+  select * into src from media where id = p_media_id;
+  select * into source_album from albums where id = src.album_id;
+  select * into target_album from albums where id = p_target_album_id;
+  if me is null or src.id is null or target_album.id is null or src.trip_id <> target_album.trip_id then
+    raise exception 'Copie impossible.';
+  end if;
+  if not can_view(source_album.owner_id, source_album.visibility, source_album.shared_with, source_album.trip_id, me)
+     or not can_contribute(target_album.owner_id, target_album.visibility, target_album.shared_with, target_album.trip_id, me) then
+    raise exception 'Vous n''avez pas le droit de copier ce média.';
+  end if;
+  if src.author_id <> me and not (album_audience(target_album.id) <@ album_audience(source_album.id)) then
+    raise exception 'Seul l''auteur peut montrer ce média à plus de monde.';
+  end if;
+  insert into media (id, trip_id, album_id, kind, file, thumbnail_file, width, height,
+                     duration_ms, size_bytes, author_id, taken_at)
+  values (new_id, src.trip_id, target_album.id, src.kind, src.file, src.thumbnail_file, src.width, src.height,
+          src.duration_ms, src.size_bytes, src.author_id, src.taken_at);
+  return new_id;
+end;
+$$;
+
+-- --- Chat : réservé aux participants du voyage ---------------------------------------
+-- Lire : tous les participants. Écrire : en son nom. Supprimer : son propre message.
+create policy messages_select on messages for select
+  using (is_trip_member(trip_id));
+create policy messages_insert on messages for insert
+  with check (sender_id = auth.uid() and is_trip_member(trip_id));
+create policy messages_update on messages for update
+  using (sender_id = auth.uid() and is_trip_member(trip_id))
+  with check (sender_id = auth.uid() and is_trip_member(trip_id));
+create policy messages_delete on messages for delete
+  using (sender_id = auth.uid());
+
+-- Réactions et accusés de lecture : chaque participant modifie SA réaction ou
+-- SON « lu » sur le message d'un autre, d'où ces deux fonctions dédiées.
+create or replace function toggle_message_reaction(p_message_id uuid, p_emoji text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  current_users jsonb;
+begin
+  if me is null or not exists (
+    select 1 from messages m where m.id = p_message_id and is_trip_member(m.trip_id, me)
+  ) then
+    raise exception 'Message introuvable.';
+  end if;
+  select coalesce(reactions -> p_emoji, '[]'::jsonb) into current_users from messages where id = p_message_id;
+  if current_users @> to_jsonb(me::text) then
+    current_users := (
+      select coalesce(jsonb_agg(u), '[]'::jsonb) from jsonb_array_elements(current_users) u where u <> to_jsonb(me::text)
+    );
+  else
+    current_users := current_users || to_jsonb(me::text);
+  end if;
+  update messages
+     set reactions = case when jsonb_array_length(current_users) = 0
+                          then reactions - p_emoji
+                          else jsonb_set(reactions, array[p_emoji], current_users) end
+   where id = p_message_id;
+end;
+$$;
+
+create or replace function mark_trip_messages_read(p_trip_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not is_trip_member(p_trip_id, me) then
+    raise exception 'Voyage introuvable.';
+  end if;
+  update messages
+     set read_by = array_append(read_by, me)
+   where trip_id = p_trip_id and not (me = any (read_by));
+end;
+$$;
+
+-- --- Planning --------------------------------------------------------------------
+create policy plan_events_select on plan_events for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy plan_events_insert on plan_events for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy plan_events_update on plan_events for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy plan_events_delete on plan_events for delete
+  using (can_manage(owner_id));
+
+-- --- Billets ---------------------------------------------------------------------
+-- Partager un billet partage aussi l'événement de planning créé à partir de lui :
+-- l'app fait les deux écritures (même propriétaire, donc autorisées par can_manage).
+create policy tickets_select on tickets for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy tickets_insert on tickets for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy tickets_update on tickets for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy tickets_delete on tickets for delete
+  using (can_manage(owner_id));
+
+-- =============================================================================
+-- À prévoir au moment du branchement (hors de ce fichier)
+-- =============================================================================
+-- * Supabase Storage : un « bucket » privé `escale`, chemins
+--   `<trip_id>/<dossier>/<fichier>` (dossiers : media, thumbnails, tickets, chat),
+--   avec des règles reprenant can_view de la ligne qui référence le fichier
+--   (album pour un média, billet pour un fichier de billet, participation au
+--   voyage pour une pièce du chat).
+-- * Realtime : publier les tables ci-dessus ; les changements reçus passent par
+--   `db.applyRemote` dans l'app. Realtime applique les règles RLS de lecture :
+--   personne ne reçoit les changements d'un élément qu'il ne voit pas.
+-- * Diffusion vers les réseaux sociaux (`canBroadcastMedia`) : elle se fait
+--   depuis le téléphone, il n'y a donc pas de règle côté base.

@@ -1,0 +1,232 @@
+/**
+ * Voyages : création, modification, participants, suppression.
+ *
+ * Un voyage appartient à tous ses participants : chacun peut le modifier.
+ * Seul son créateur peut le supprimer, et le créateur ne peut pas être retiré.
+ * Demain, ces fonctions deviendront des appels au backend (mêmes règles côté
+ * serveur, voir supabase/schema.sql).
+ */
+import { db } from '@/data/db';
+import { newEntity } from '@/data/ids';
+import { session } from '@/data/session';
+import { deviceTimeZone, isValidISODate, isValidTimeZone } from '@/domain/dates';
+import { normalizeShare } from '@/domain/permissions';
+import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType } from '@/domain/types';
+
+import { cancelSimulatedReplies } from './chat';
+import { ServiceError } from './errors';
+import { deleteFile } from './files';
+import type { ShareableTable } from './guards';
+import { syncRemindersForCurrentUser } from './reminderSync';
+
+export interface TripInput {
+  name: string;
+  destination: string;
+  startDate: ISODate;
+  endDate: ISODate;
+  type: TripType;
+  coverKey: CoverKey;
+  baseCurrency: CurrencyCode;
+  /** Fuseau de la destination (ex. `Europe/Rome`). */
+  timezone: TimeZone;
+  /** Participants. Le créateur est ajouté d'office s'il manque. */
+  memberIds: ID[];
+}
+
+export type TripPatch = Partial<TripInput>;
+
+const SHAREABLE_TABLES: ShareableTable[] = ['checklists', 'expenses', 'albums', 'planEvents', 'tickets'];
+
+function requireName(value: string): string {
+  const name = value.replace(/\s+/g, ' ').trim();
+  if (name === '') throw new ServiceError('invalid', 'name is empty');
+  return name;
+}
+
+function checkDates(startDate: ISODate, endDate: ISODate): void {
+  if (!isValidISODate(startDate)) throw new ServiceError('invalid', 'startDate');
+  if (!isValidISODate(endDate)) throw new ServiceError('invalid', 'endDate');
+  if (endDate < startDate) throw new ServiceError('invalid', 'endDate before startDate');
+}
+
+function cleanCurrency(code: CurrencyCode): CurrencyCode {
+  const cleaned = code.trim().toUpperCase();
+  if (!/^[A-Z]{3}$/.test(cleaned)) throw new ServiceError('invalid', 'baseCurrency');
+  return cleaned;
+}
+
+/** Fuseau inconnu du téléphone : on retombe sur celui de l'appareil plutôt que de planter le planning. */
+function cleanTimezone(timezone: TimeZone): TimeZone {
+  return isValidTimeZone(timezone) ? timezone : deviceTimeZone();
+}
+
+/** Liste de participants sans doublon, limitée aux utilisateurs qui existent, `firstId` en tête. */
+function cleanMembers(memberIds: readonly ID[], firstId: ID): ID[] {
+  const ids = Array.from(new Set([firstId, ...memberIds]));
+  return ids.filter((id) => !!db.get('users', id));
+}
+
+/**
+ * Quand un participant quitte le voyage, il disparaît des partages
+ * « à certains » ; un élément partagé avec lui seul redevient privé.
+ */
+function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
+  if (removedIds.length === 0) return;
+  const removed = new Set(removedIds);
+  for (const table of SHAREABLE_TABLES) {
+    const rows = db.list(
+      table,
+      (row) => row.tripId === trip.id && row.visibility === 'custom' && row.sharedWith.some((id) => removed.has(id)),
+    );
+    for (const row of rows) {
+      db.update(table, row.id, normalizeShare(row, row.ownerId, trip));
+    }
+  }
+}
+
+/** Si l'on sait qui agit, cette personne doit participer au voyage (même règle que le futur serveur). */
+function requireMemberActor(trip: Trip, actorId: ID | undefined): void {
+  if (actorId && !trip.memberIds.includes(actorId)) throw new ServiceError('forbidden', 'not a trip member');
+}
+
+export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip> {
+  if (!db.get('users', createdBy)) throw new ServiceError('not-found', `users/${createdBy}`);
+  checkDates(input.startDate, input.endDate);
+  const trip: Trip = {
+    ...newEntity(),
+    name: requireName(input.name),
+    destination: input.destination.replace(/\s+/g, ' ').trim(),
+    startDate: input.startDate,
+    endDate: input.endDate,
+    type: input.type,
+    coverKey: input.coverKey,
+    baseCurrency: cleanCurrency(input.baseCurrency),
+    timezone: cleanTimezone(input.timezone),
+    memberIds: cleanMembers(input.memberIds, createdBy),
+    createdBy,
+  };
+  return db.insert('trips', trip);
+}
+
+/**
+ * Modifie un voyage. Seuls les champs fournis changent. Renvoie `undefined`
+ * si le voyage n'existe plus. `actorId` (facultatif) : la personne qui
+ * modifie ; si elle est fournie, elle doit participer au voyage.
+ */
+export async function updateTrip(tripId: ID, patch: TripPatch, actorId?: ID): Promise<Trip | undefined> {
+  const current = db.get('trips', tripId);
+  if (!current) return undefined;
+  requireMemberActor(current, actorId);
+
+  const next: Partial<Trip> = {};
+  if (patch.name !== undefined) next.name = requireName(patch.name);
+  if (patch.destination !== undefined) next.destination = patch.destination.replace(/\s+/g, ' ').trim();
+  if (patch.startDate !== undefined || patch.endDate !== undefined) {
+    const startDate = patch.startDate ?? current.startDate;
+    const endDate = patch.endDate ?? current.endDate;
+    checkDates(startDate, endDate);
+    next.startDate = startDate;
+    next.endDate = endDate;
+  }
+  if (patch.type !== undefined) next.type = patch.type;
+  if (patch.coverKey !== undefined) next.coverKey = patch.coverKey;
+  if (patch.baseCurrency !== undefined) next.baseCurrency = cleanCurrency(patch.baseCurrency);
+  if (patch.timezone !== undefined) next.timezone = cleanTimezone(patch.timezone);
+  if (patch.memberIds !== undefined) next.memberIds = cleanMembers(patch.memberIds, current.createdBy);
+
+  const updated = db.update('trips', tripId, next);
+  if (updated && next.memberIds) {
+    const kept = new Set(updated.memberIds);
+    tidySharesAfterRemoval(
+      updated,
+      current.memberIds.filter((id) => !kept.has(id)),
+    );
+  }
+  // Fuseau, dates ou participants modifiés : les rappels programmés peuvent changer.
+  if (updated) await syncRemindersForCurrentUser();
+  return updated;
+}
+
+/**
+ * Ajoute un participant (sans effet s'il y est déjà). Renvoie `undefined` si
+ * le voyage n'existe plus. `actorId` (facultatif) : la personne qui ajoute ;
+ * si elle est fournie, elle doit participer au voyage.
+ */
+export async function addMember(tripId: ID, userId: ID, actorId?: ID): Promise<Trip | undefined> {
+  const trip = db.get('trips', tripId);
+  if (!trip) return undefined;
+  requireMemberActor(trip, actorId);
+  if (!db.get('users', userId)) throw new ServiceError('not-found', `users/${userId}`);
+  if (trip.memberIds.includes(userId)) return trip;
+  return db.update('trips', tripId, { memberIds: [...trip.memberIds, userId] });
+}
+
+/**
+ * Retire un participant. Le créateur du voyage ne peut pas être retiré.
+ * Ce que la personne a créé reste en place (ses dépenses comptent toujours).
+ * `actorId` (facultatif) : la personne qui retire ; elle doit participer au voyage.
+ */
+export async function removeMember(tripId: ID, userId: ID, actorId?: ID): Promise<Trip | undefined> {
+  const trip = db.get('trips', tripId);
+  if (!trip) return undefined;
+  requireMemberActor(trip, actorId);
+  if (userId === trip.createdBy) throw new ServiceError('forbidden', 'cannot remove the creator');
+  if (!trip.memberIds.includes(userId)) return trip;
+  const updated = db.update('trips', tripId, { memberIds: trip.memberIds.filter((id) => id !== userId) });
+  if (updated) {
+    tidySharesAfterRemoval(updated, [userId]);
+    await syncRemindersForCurrentUser();
+  }
+  return updated;
+}
+
+/** Vrai si une ligne restante (d'un autre voyage) utilise encore ce fichier : on ne doit alors pas l'effacer. */
+function isFileStillUsed(path: string): boolean {
+  return (
+    db.list('media', (row) => row.file === path || row.thumbnailFile === path).length > 0 ||
+    db.list('messages', (row) => row.mediaFile === path || row.mediaThumbnailFile === path).length > 0 ||
+    db.list('tickets', (row) => row.file === path).length > 0
+  );
+}
+
+/**
+ * Supprime un voyage et TOUT ce qu'il contient (listes, dépenses, albums,
+ * médias, messages, planning, billets) ainsi que les fichiers associés.
+ * `actorId` (facultatif) : si fourni, ce doit être le créateur du voyage.
+ */
+export async function deleteTrip(tripId: ID, actorId?: ID): Promise<void> {
+  const trip = db.get('trips', tripId);
+  if (!trip) return;
+  if (actorId && actorId !== trip.createdBy) throw new ServiceError('forbidden', 'creator only');
+
+  // Les faux voyageurs ne doivent pas « répondre » dans un voyage supprimé.
+  cancelSimulatedReplies();
+
+  const inTrip = (row: { tripId: ID }) => row.tripId === tripId;
+  const files: (string | null)[] = [];
+
+  db.removeWhere('media', inTrip).forEach((row) => files.push(row.file, row.thumbnailFile));
+  db.removeWhere('messages', inTrip).forEach((row) => files.push(row.mediaFile, row.mediaThumbnailFile));
+  db.removeWhere('tickets', inTrip).forEach((row) => files.push(row.file));
+  db.removeWhere('albums', inTrip);
+  db.removeWhere('planEvents', inTrip);
+  db.removeWhere('expenses', inTrip);
+  db.removeWhere('checklistItems', inTrip);
+  const checklists = db.removeWhere('checklists', inTrip);
+  db.remove('trips', tripId);
+
+  // Préférence « masquer les éléments effectués » des listes supprimées : inutile de la garder.
+  const hideDone = { ...session.get().hideDoneByChecklist };
+  let hideDoneChanged = false;
+  for (const checklist of checklists) {
+    if (checklist.id in hideDone) {
+      delete hideDone[checklist.id];
+      hideDoneChanged = true;
+    }
+  }
+  if (hideDoneChanged) session.set({ hideDoneByChecklist: hideDone });
+
+  const uniqueFiles = Array.from(new Set(files.filter((file): file is string => !!file)));
+  await Promise.all(uniqueFiles.filter((file) => !isFileStillUsed(file)).map((file) => deleteFile(file)));
+  await syncRemindersForCurrentUser();
+}

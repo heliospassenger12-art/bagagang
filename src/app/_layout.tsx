@@ -1,18 +1,83 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { useStoresHydrated } from '@/data/hydration';
+import { useSession } from '@/data/session';
+import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
+import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
 
-SplashScreen.preventAutoHideAsync();
+// L'écran de démarrage reste affiché tant que les données enregistrées ne sont pas relues.
+SplashScreen.preventAutoHideAsync().catch(() => {
+  // Déjà masqué ou indisponible (navigateur) : sans conséquence.
+});
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+/**
+ * Navigation principale, une fois le thème disponible.
+ * Tant que l'accueil n'est pas terminé, toutes les routes de l'app renvoient
+ * vers `/onboarding` ; dès qu'il l'est (ou après une réinitialisation), la
+ * bascule se fait toute seule.
+ */
+function RootNavigator() {
+  const theme = useTheme();
+  const hydrated = useStoresHydrated();
+  const onboardingDone = useSession((state) => state.onboardingDone);
+
+  // Notifications, rappels du planning, messages en attente (ne fait rien avant la relecture des données).
+  useBackgroundTasks();
+
+  useEffect(() => {
+    if (hydrated) SplashScreen.hide();
+  }, [hydrated]);
+
+  // Avant la relecture, on ne sait pas encore si l'accueil a été fait : on n'affiche aucune route.
+  if (!hydrated) return <View style={[styles.root, { backgroundColor: theme.colors.background }]} />;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+    <ThemeProvider value={navigationTheme(theme)}>
+      <ToastProvider>
+        <Stack
+          screenOptions={{
+            // Chaque écran affiche son propre en-tête (`ScreenHeader`).
+            headerShown: false,
+            contentStyle: { backgroundColor: theme.colors.background },
+          }}>
+          <Stack.Protected guard={onboardingDone} redirectTo="onboarding">
+            <Stack.Screen name="index" />
+            <Stack.Screen name="settings" />
+            {/* Pas de présentation « modale » : sur iPhone, les messages (toasts) seraient cachés dessous. */}
+            <Stack.Screen name="trip/new" />
+            <Stack.Screen name="trip/[tripId]" />
+          </Stack.Protected>
+          <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
+          <Stack.Screen name="dev/ui" />
+        </Stack>
+      </ToastProvider>
     </ThemeProvider>
   );
 }
+
+/** Mise en page racine : installe, dans l'ordre, les gestes, les marges de sécurité, le clavier et le thème. */
+export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <KeyboardProvider>
+          {/* `AppThemeProvider` règle aussi la couleur de la barre d'état (heure, batterie). */}
+          <AppThemeProvider>
+            <RootNavigator />
+          </AppThemeProvider>
+        </KeyboardProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});

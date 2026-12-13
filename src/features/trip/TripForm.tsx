@@ -1,0 +1,301 @@
+import { useMemo, useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+
+import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
+import { CURRENCY_CODES, getCurrency } from '@/domain/money';
+import type { CoverKey, ID, TripType, User } from '@/domain/types';
+import { t } from '@/i18n';
+import { haptics } from '@/services/haptics';
+import {
+  Button,
+  Chip,
+  COVER_BY_TRIP_TYPE,
+  DateField,
+  Screen,
+  Text,
+  TextField,
+  useTheme,
+  useToast,
+  type IconName,
+} from '@/ui';
+
+import { CoverPicker } from './CoverPicker';
+import { OptionSheet, type SheetOption } from './OptionSheet';
+import { ParticipantsEditor } from './ParticipantsEditor';
+import { PickerField } from './PickerField';
+import {
+  hasErrors,
+  TRIP_TYPES,
+  validateTripForm,
+  type TripFormErrors,
+  type TripFormValues,
+} from './tripFormModel';
+
+export interface TripFormProps {
+  /** En-tête de l'écran (titre + bouton fermer ou retour). */
+  header: ReactNode;
+  initialValues: TripFormValues;
+  /** Utilisateurs connus de l'app (pour proposer les voyageurs simulés existants). */
+  knownUsers: readonly User[];
+  currentUserId: ID;
+  /** Participants qu'on ne peut pas retirer (créateur, soi-même). */
+  lockedUserIds: readonly ID[];
+  submitLabel: string;
+  /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
+  onSubmit: (values: TripFormValues) => Promise<void>;
+}
+
+const TYPE_ICONS: Record<TripType, IconName> = {
+  beach: 'sunny-outline',
+  ski: 'snow-outline',
+  city: 'business-outline',
+  weekend: 'cafe-outline',
+  other: 'compass-outline',
+};
+
+/**
+ * Formulaire de voyage, commun à la création et à la modification :
+ * nom, destination, dates, type, illustration, devise, fuseau, participants.
+ */
+export function TripForm({
+  header,
+  initialValues,
+  knownUsers,
+  currentUserId,
+  lockedUserIds,
+  submitLabel,
+  onSubmit,
+}: TripFormProps) {
+  const theme = useTheme();
+  const toast = useToast();
+  const { spacing } = theme;
+
+  const [values, setValues] = useState<TripFormValues>(initialValues);
+  const [errors, setErrors] = useState<TripFormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  // Tant que l'utilisateur n'a pas choisi lui-même une illustration, elle suit le type de voyage.
+  const [coverChosen, setCoverChosen] = useState(initialValues.coverKey !== COVER_BY_TRIP_TYPE[initialValues.type]);
+  const [sheet, setSheet] = useState<'currency' | 'timezone' | null>(null);
+
+  const patch = (changes: Partial<TripFormValues>) => setValues((current) => ({ ...current, ...changes }));
+  const clearError = (field: keyof TripFormErrors) =>
+    setErrors((current) => {
+      if (!(field in current)) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+
+  const currencyOptions = useMemo<SheetOption[]>(() => {
+    const codes = CURRENCY_CODES.includes(initialValues.baseCurrency)
+      ? CURRENCY_CODES
+      : [initialValues.baseCurrency, ...CURRENCY_CODES];
+    return codes.map((code) => {
+      const currency = getCurrency(code);
+      return { value: code, label: t('trip.form.currencyOption', { code, name: currency.name }), subtitle: currency.symbol };
+    });
+  }, [initialValues.baseCurrency]);
+
+  const timezoneOptions = useMemo<SheetOption[]>(() => {
+    // Le fuseau du téléphone et celui déjà enregistré sont toujours proposés, même hors de la liste courante.
+    const extra = [deviceTimeZone(), initialValues.timezone].filter(
+      (tz, index, list) => list.indexOf(tz) === index && !COMMON_TIMEZONES.some((zone) => zone.id === tz),
+    );
+    return [
+      ...extra.map((tz) => ({ value: tz, label: timeZoneLabel(tz), subtitle: tz })),
+      ...COMMON_TIMEZONES.map((zone) => ({ value: zone.id, label: zone.label, subtitle: zone.id })),
+    ];
+  }, [initialValues.timezone]);
+
+  const setType = (type: TripType) => {
+    patch(coverChosen ? { type } : { type, coverKey: COVER_BY_TRIP_TYPE[type] });
+  };
+
+  const setCover = (coverKey: CoverKey) => {
+    setCoverChosen(true);
+    patch({ coverKey });
+  };
+
+  const setStartDate = (date: Date) => {
+    const startDate = toISODate(date);
+    // Une fin restée avant le nouveau début n'a pas de sens : on l'aligne sur le début.
+    setValues((current) => ({
+      ...current,
+      startDate,
+      endDate: current.endDate && current.endDate < startDate ? startDate : current.endDate,
+    }));
+    clearError('startDate');
+    clearError('endDate');
+  };
+
+  const submit = async () => {
+    if (submitting) return;
+    const found = validateTripForm(values);
+    setErrors(found);
+    if (hasErrors(found)) {
+      haptics.warning();
+      toast.show(t('trip.form.errors.summary'), { tone: 'danger' });
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await onSubmit(values);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const currency = getCurrency(values.baseCurrency);
+
+  return (
+    <Screen
+      padded={false}
+      header={header}
+      footer={
+        <Button
+          title={submitLabel}
+          onPress={() => void submit()}
+          loading={submitting}
+          size="lg"
+          fullWidth
+          testID="trip-submit"
+        />
+      }
+      testID="trip-form">
+      {/* Ce défilement remonte tout seul le champ en cours de saisie au-dessus du clavier. */}
+      <KeyboardAwareScrollView
+        bottomOffset={spacing.xl}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+        <TextField
+          label={t('trip.form.name')}
+          value={values.name}
+          onChangeText={(name) => {
+            patch({ name });
+            clearError('name');
+          }}
+          placeholder={t('trip.form.namePlaceholder')}
+          error={errors.name ? t(errors.name) : undefined}
+          maxLength={60}
+          autoCapitalize="sentences"
+          returnKeyType="next"
+          testID="trip-name"
+        />
+        <TextField
+          label={t('trip.form.destination')}
+          value={values.destination}
+          onChangeText={(destination) => {
+            patch({ destination });
+            clearError('destination');
+          }}
+          placeholder={t('trip.form.destinationPlaceholder')}
+          error={errors.destination ? t(errors.destination) : undefined}
+          maxLength={80}
+          autoCapitalize="words"
+          returnKeyType="done"
+          testID="trip-destination"
+        />
+
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <DateField
+            label={t('trip.form.startDate')}
+            value={values.startDate ? parseISODate(values.startDate) : null}
+            onChange={setStartDate}
+            placeholder={t('trip.form.datePlaceholder')}
+            error={errors.startDate ? t(errors.startDate) : undefined}
+            style={styles.flex}
+            testID="trip-start"
+          />
+          <DateField
+            label={t('trip.form.endDate')}
+            value={values.endDate ? parseISODate(values.endDate) : null}
+            onChange={(date) => {
+              patch({ endDate: toISODate(date) });
+              clearError('endDate');
+            }}
+            minimumDate={values.startDate ? parseISODate(values.startDate) : undefined}
+            placeholder={t('trip.form.datePlaceholder')}
+            error={errors.endDate ? t(errors.endDate) : undefined}
+            style={styles.flex}
+            testID="trip-end"
+          />
+        </View>
+
+        <View style={{ gap: spacing.xs + 2 }}>
+          <Text variant="subhead" weight="medium" tone="secondary">
+            {t('trip.form.type')}
+          </Text>
+          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
+            {TRIP_TYPES.map((type) => (
+              <Chip
+                key={type}
+                label={t(`trip.form.types.${type}`)}
+                icon={TYPE_ICONS[type]}
+                selected={values.type === type}
+                onPress={() => setType(type)}
+                testID={`trip-type-${type}`}
+              />
+            ))}
+          </View>
+        </View>
+
+        <CoverPicker value={values.coverKey} onChange={setCover} />
+
+        <PickerField
+          label={t('trip.form.currency')}
+          value={t('trip.form.currencyOption', { code: currency.code, name: currency.name })}
+          helper={t('trip.form.currencyHint')}
+          icon="cash-outline"
+          onPress={() => setSheet('currency')}
+          testID="trip-currency"
+        />
+        <PickerField
+          label={t('trip.form.timezone')}
+          value={timeZoneLabel(values.timezone)}
+          helper={t('trip.form.timezoneHint')}
+          icon="time-outline"
+          onPress={() => setSheet('timezone')}
+          testID="trip-timezone"
+        />
+
+        <ParticipantsEditor
+          participants={values.participants}
+          onChange={(participants) => patch({ participants })}
+          knownUsers={knownUsers}
+          currentUserId={currentUserId}
+          lockedUserIds={lockedUserIds}
+        />
+      </KeyboardAwareScrollView>
+
+      {/* Les feuilles restent montées : c'est `visible` qui les ouvre et les ferme (animation de sortie). */}
+      <OptionSheet
+        visible={sheet === 'currency'}
+        onClose={() => setSheet(null)}
+        title={t('trip.form.currency')}
+        options={currencyOptions}
+        value={values.baseCurrency}
+        onSelect={(baseCurrency) => patch({ baseCurrency })}
+        testID="currency-sheet"
+      />
+      <OptionSheet
+        visible={sheet === 'timezone'}
+        onClose={() => setSheet(null)}
+        title={t('trip.form.timezone')}
+        options={timezoneOptions}
+        value={values.timezone}
+        onSelect={(timezone) => patch({ timezone })}
+        searchPlaceholder={t('trip.form.timezoneSearch')}
+        emptyLabel={t('trip.form.timezoneEmpty')}
+        testID="timezone-sheet"
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'flex-start' },
+  flex: { flex: 1 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap' },
+});

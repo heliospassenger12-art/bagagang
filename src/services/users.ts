@@ -1,0 +1,138 @@
+/**
+ * Utilisateurs et identité de l'appareil.
+ *
+ * - L'utilisateur « de l'appareil » est la vraie personne qui tient ce
+ *   téléphone (créée à l'accueil).
+ * - Les voyageurs « simulés » (Léa, Malik, Chloé…) remplacent les vrais
+ *   invités tant que le backend n'existe pas : ils servent à tester les vues
+ *   privées et partagées grâce au sélecteur « Je suis… ».
+ *
+ * Demain, avec le backend : `createDeviceUser` deviendra l'inscription,
+ * `createSimulatedUser` une invitation envoyée à un ami.
+ */
+import { db } from '@/data/db';
+import { newEntity } from '@/data/ids';
+import { session } from '@/data/session';
+import { flushStorage } from '@/data/storage';
+import type { ID, User } from '@/domain/types';
+import { AVATAR_COLORS, SIMULATED_TRAVELERS, pickAvatarColor } from '@/domain/users';
+
+import { cancelSimulatedReplies } from './chat';
+import { ServiceError } from './errors';
+import { deleteAllFiles } from './files';
+import { cancelAllReminders } from './notifications';
+
+/** Longueur maximale d'un prénom : au-delà, les pastilles et avatars débordent. */
+export const MAX_USER_NAME_LENGTH = 30;
+
+/** Prénom nettoyé (espaces en trop retirés) ou refus s'il est vide. */
+function cleanName(name: string): string {
+  const cleaned = name.replace(/\s+/g, ' ').trim().slice(0, MAX_USER_NAME_LENGTH).trim();
+  if (cleaned === '') throw new ServiceError('invalid', 'name is empty');
+  return cleaned;
+}
+
+/** Première couleur d'avatar pas encore utilisée, pour distinguer les participants d'un coup d'œil. */
+function nextAvatarColor(): string {
+  const used = new Set(db.list('users').map((user) => user.color.toLowerCase()));
+  const free = AVATAR_COLORS.find((color) => !used.has(color.toLowerCase()));
+  return free ?? pickAvatarColor(used.size);
+}
+
+/**
+ * Crée le propriétaire de ce téléphone et l'enregistre dans la session
+ * (`deviceUserId` et `currentUserId`). Si l'accueil est rejoué alors qu'il
+ * existe déjà, on le renomme au lieu de créer un doublon.
+ */
+export async function createDeviceUser(name: string): Promise<User> {
+  const cleaned = cleanName(name);
+  const existing = db.get('users', session.get().deviceUserId);
+  if (existing) {
+    const renamed = db.update('users', existing.id, { name: cleaned }) ?? existing;
+    session.set({ deviceUserId: renamed.id, currentUserId: renamed.id });
+    return renamed;
+  }
+  const user: User = { ...newEntity(), name: cleaned, color: AVATAR_COLORS[0], isSimulated: false };
+  db.insert('users', user);
+  session.set({ deviceUserId: user.id, currentUserId: user.id });
+  return user;
+}
+
+/**
+ * Termine l'accueil : crée le propriétaire du téléphone, prépare les trois
+ * voyageurs simulés et marque l'accueil comme fait (l'app s'ouvrira ensuite
+ * directement sur « Mes voyages »).
+ */
+export async function completeOnboarding(name: string): Promise<User> {
+  const user = await createDeviceUser(name);
+  await ensureSimulatedTravelers();
+  session.set({ onboardingDone: true });
+  return user;
+}
+
+/** Crée un faux voyageur (participant simulé). */
+export async function createSimulatedUser(name: string): Promise<User> {
+  const user: User = { ...newEntity(), name: cleanName(name), color: nextAvatarColor(), isSimulated: true };
+  return db.insert('users', user);
+}
+
+/** Renomme un utilisateur. Renvoie `undefined` s'il n'existe plus. */
+export async function renameUser(id: ID, name: string): Promise<User | undefined> {
+  return db.update('users', id, { name: cleanName(name) });
+}
+
+/**
+ * Renvoie Léa, Malik et Chloé (dans cet ordre), en les créant la première
+ * fois. On les réutilise ensuite pour que les mêmes personnes apparaissent
+ * dans tous les voyages.
+ */
+export async function ensureSimulatedTravelers(): Promise<User[]> {
+  const simulated = db
+    .list('users', (user) => user.isSimulated)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  return SIMULATED_TRAVELERS.map((traveler) => {
+    const existing = simulated.find((user) => user.name === traveler.name);
+    if (existing) return existing;
+    const user: User = { ...newEntity(), name: traveler.name, color: traveler.color, isSimulated: true };
+    return db.insert('users', user);
+  });
+}
+
+/**
+ * Sélecteur « Je suis… » : affiche l'app comme la voit ce participant.
+ * Les rappels du téléphone sont recalculés automatiquement à chaque
+ * changement d'identité (voir `useBackgroundTasks`), pour ne garder que ce
+ * que cette identité a le droit de voir.
+ */
+export async function setCurrentUser(userId: ID): Promise<void> {
+  if (!db.get('users', userId)) throw new ServiceError('not-found', `users/${userId}`);
+  if (session.get().currentUserId === userId) return;
+  session.set({ currentUserId: userId });
+}
+
+/** Quitte le mode simulation : on redevient le propriétaire du téléphone. */
+export async function resetToDeviceUser(): Promise<void> {
+  const { deviceUserId, currentUserId } = session.get();
+  if (!deviceUserId || deviceUserId === currentUserId) return;
+  session.set({ currentUserId: deviceUserId });
+}
+
+/**
+ * Réglages > Réinitialiser : efface TOUT (voyages, utilisateurs, préférences,
+ * fichiers, rappels programmés). L'app revient ensuite à l'accueil.
+ * Ne lève pas d'erreur : chaque étape est tentée même si une autre échoue.
+ */
+export async function resetApp(): Promise<void> {
+  // Sans cela, un faux voyageur pourrait « répondre » dans un voyage qui n'existe plus.
+  cancelSimulatedReplies();
+  try {
+    await cancelAllReminders();
+  } catch (error) {
+    console.warn('[réinitialisation] rappels non annulés', error);
+  }
+  db.reset();
+  session.reset();
+  await deleteAllFiles();
+  // Écriture immédiate : si l'app est fermée juste après, les données ne doivent pas réapparaître.
+  await flushStorage();
+}
