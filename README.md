@@ -74,7 +74,7 @@ Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx exp
 | Fonction | Détail |
 | --- | --- |
 | Mes voyages | Création (nom, destination, dates, type, devise, participants), voyage d'exemple, suppression. |
-| Privé / partagé | Tout ce que vous créez est **privé par défaut**. Un badge (cadenas / personnes) est visible partout ; le propriétaire partage avec tout le groupe ou seulement certains, puis peut revenir en privé. |
+| Privé / partagé | Tout ce que vous créez est **privé par défaut**. Un badge (cadenas / personnes) est visible partout ; le propriétaire partage avec tout le groupe ou seulement certains, puis peut revenir en privé (les dépenses, elles, sont soit communes, soit perso). |
 | Valise & to-do | Modèles par type de voyage (plage, ski, city-trip, week-end), catégories, case à cocher animée avec vibration, ligne barrée, annulation, barre « 12/20 effectués », masquer les éléments effectués, « coché par… » sur une liste partagée. |
 | Dépenses | Qui a payé, partage égal / par parts / par montants, plusieurs devises avec taux modifiable, dépense perso privée, soldes, **« qui doit combien à qui » avec le minimum de virements** (algorithme testé), remboursements. |
 | Albums | Plusieurs albums, photos et vidéos depuis la photothèque ou l'appareil photo, compression, grille, visionneuse plein écran avec lecture vidéo, favoris, tri, déplacer / copier, auteur de chaque média, enregistrer dans Photos. |
@@ -95,9 +95,13 @@ Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx exp
 
 ### Marqué « Bientôt » dans l'app (nécessite un compte ou un serveur)
 
-Ajouter à Apple Wallet / Google Wallet · Story Instagram en un geste · vidéo souvenir automatique ·
-publication directe et statistiques · messages vocaux · notifications push · suivi des vols en direct ·
-import de billets par e-mail · itinéraire, carte, documents, sondages. Détail et ordre : [`docs/SUITE.md`](docs/SUITE.md).
+Ajouter à Apple Wallet · Story Instagram en un geste · vidéo souvenir automatique · messages vocaux (le micro du
+chat l'annonce quand on le touche).
+
+### Prévu ensuite, pas encore visible dans l'app
+
+Google Wallet · publication directe et statistiques · notifications push · suivi des vols en direct · import de
+billets par e-mail · itinéraire, carte, documents, sondages. Détail et ordre : [`docs/SUITE.md`](docs/SUITE.md).
 
 ### Limites connues
 
@@ -111,10 +115,18 @@ import de billets par e-mail · itinéraire, carte, documents, sondages. Détail
 
 ### Garde-fous volontaires (ce ne sont pas des pannes)
 
-- **Devise du voyage figée** dès qu'une dépense existe, et **participants cités dans une dépense non retirables** :
-  sinon les comptes ne tomberaient plus juste.
+- **Devise du voyage figée** dès qu'une dépense existe (même perso), et **participants cités dans une dépense
+  commune non retirables** : sinon les comptes ne tomberaient plus juste.
+- **Une dépense est soit commune** (visible de tout le groupe, elle entre dans les comptes), **soit perso** (privée,
+  hors comptes) : pas de partage « à certains », sinon chacun verrait des comptes différents. Pour une dépense à deux,
+  cochez seulement les personnes concernées dans la répartition.
 - **Un album qui contient des photos d'autres participants ne peut pas être montré à plus de monde** par son
-  propriétaire : seul l'auteur d'une photo décide de l'élargir. Même règle quand on copie la photo d'un autre.
+  propriétaire : seul l'auteur d'une photo décide de l'élargir (il peut la copier lui-même dans un album partagé).
+  Même règle quand on copie la photo d'un autre. À l'inverse, **on ne peut pas retirer du partage l'auteur d'une
+  photo présente dans l'album** : il ne verrait plus ses propres photos.
+- **Quand un participant est retiré du voyage**, ce qu'il avait partagé (liste, album, événement, billet) passe à une
+  personne qui le voyait déjà — le créateur du voyage de préférence ; ses éléments privés restent à lui.
+- Si vous portez le prénom d'un faux voyageur (Léa, Malik, Chloé), celui-ci prend un prénom de rechange (Nora…).
 - **Envoyer un élément dans le chat** (dépense, billet, liste, album, événement) demande qu'il soit partagé avec le
   groupe : l'app propose de le partager d'abord.
 - Un message en attente d'envoi (mode hors ligne) n'est visible que de son auteur tant qu'il n'est pas parti.
@@ -125,14 +137,16 @@ import de billets par e-mail · itinéraire, carte, documents, sondages. Détail
 
 Cette version a été construite dans un environnement cloud **sans iPhone ni simulateur**. Ont été réellement exécutés :
 
-- les tests automatiques (`npm test`, 569 tests) — logique des dépenses, des partages privé/partagé, des dates, des
+- les tests automatiques (`npm test`, 577 tests) — logique des dépenses, des partages privé/partagé, des dates, des
   rappels, des billets, existence de tous les textes affichés… ;
 - la vérification TypeScript (`npm run typecheck`) et l'analyse du code (`npm run lint`) ;
 - la construction du paquet iPhone (`npx expo export -p ios`) ;
-- un parcours complet de l'app dans un navigateur (version web), en thème clair et sombre : 36 écrans, y compris la
-  vue d'une autre participante qui ne doit pas voir les éléments privés ;
-- une relecture critique du code (confidentialité, spécificités iPhone, logique des comptes), dont les défauts
-  trouvés ont été corrigés et couverts par des tests.
+- un tour de l'app dans un navigateur (version web), en thème clair et sombre : 34 écrans, y compris la vue d'une
+  autre participante qui ne doit pas voir les éléments privés ;
+- des parcours joués « comme un utilisateur » (tout au toucher : onglets, cartes, formulaires) sur les voyages, les
+  listes, les dépenses, le chat, le planning, les billets, les albums, le partage et les réglages ;
+- deux relectures critiques indépendantes du code (confidentialité, spécificités iPhone, logique des comptes,
+  conformité à la demande), dont les défauts trouvés ont été contre-vérifiés, corrigés et couverts par des tests.
 
 **N'ont pas pu être vérifiés ici** et sont donc à tester sur votre iPhone : vibrations, notifications, appareil photo,
 photothèque, feuille de partage, import de fichiers, comportement du clavier. Si quelque chose cloche, notez l'écran et

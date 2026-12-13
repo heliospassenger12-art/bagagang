@@ -85,18 +85,27 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Le sélecteur « Je suis… » change `currentUserId` pour tester les vues de chaque participant (participants simulés).
 - Médias : **déplacer** = auteur seulement ; **copier** le média d'un autre n'est permis que vers un album vu par les mêmes
   personnes ou moins (sinon `needs-author`). De même, **élargir le partage d'un album** qui contient des médias d'autres
-  auteurs est refusé (`needs-author`) : seul l'auteur d'un média décide de le montrer à plus de monde.
+  auteurs est refusé (`needs-author`) : seul l'auteur d'un média décide de le montrer à plus de monde. « Groupe » compte
+  toujours comme plus large que « certains » (il s'ouvre aux futurs participants) ; rendre l'album à l'auteur lui-même
+  n'élargit rien. À l'inverse, on ne retire pas du partage l'auteur d'un média présent (`invalid`) : il perdrait ses photos.
 - Billet ↔ planning : partager un billet partage aussi son événement ; modifier l'un (titre, date, fuseau, lieu, référence)
   met l'autre à jour, dans les deux sens.
 - Chat : une pièce jointe (dépense, billet, liste, album, événement) doit appartenir au voyage ET être partagée avec le
   groupe (`sendAttachmentToChat`). Un message `pending`/`failed` n'est visible que de son auteur.
 - Changement d'identité (« Je suis… ») : tout état d'écran lié à une personne (brouillon de message, case de consentement
   cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
-- Comptes : la devise d'un voyage ne change plus dès qu'une dépense existe, et un participant cité dans une dépense ne
-  peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`).
+- Comptes : la devise d'un voyage ne change plus dès qu'une dépense existe, et un participant cité dans une dépense
+  COMMUNE ne peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
+  perso (privée) ne bloque personne et ne doit jamais se deviner depuis un écran d'un autre participant.
+- Participant retiré du voyage : ses éléments partagés passent à quelqu'un qui les voyait déjà (créateur du voyage de
+  préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`).
+- Voyageurs simulés : jamais d'homonyme avec un vrai utilisateur (`simulatedTravelersFor` dans `src/domain/users.ts`).
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.
+- Identifiant du voyage : toujours `useTripIdParam()` / `useTripContext()` (`src/data/hooks.ts`), jamais
+  `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
+  de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
 ## Conventions
 
@@ -116,6 +125,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 Pas de simulateur iOS dans le cloud. La vérification se fait en quatre temps :
 `npm run typecheck`, `npm test`, `npx expo export -p ios` (le bundle iPhone se construit),
 puis l'app lancée en version web (`npx expo start --web`) et pilotée avec Playwright.
+Dans ces parcours, **toucher** les onglets, cartes et boutons comme un utilisateur : ouvrir chaque écran par son adresse
+ne suffit pas (un défaut des onglets est passé inaperçu ainsi).
 Ce qui ne se vérifie **que sur un vrai téléphone** : haptique, notifications, appareil photo, photothèque,
 feuille de partage, clavier, zones sûres. Le dire clairement dans tout compte rendu.
 
