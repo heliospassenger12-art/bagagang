@@ -5,9 +5,12 @@
  * ailleurs. Dans un navigateur (tests automatiques), c'est `capture.web.ts` qui est chargé à la place :
  * il renvoie `null`, et les écrans expliquent que la fonction demande un téléphone.
  */
-import type { RefObject } from 'react';
+import type { ComponentRef, RefObject } from 'react';
 import type { View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
+
+/** Référence (`useRef`) vers la `View` à capturer. */
+export type CaptureTarget = RefObject<ComponentRef<typeof View> | null>;
 
 export interface CaptureViewOptions {
   /** Taille de l'image finale en pixels (sinon : la taille de la vue à l'écran). */
@@ -26,7 +29,7 @@ export const canCaptureViews = true;
  * Capture la vue désignée et renvoie l'adresse d'un fichier TEMPORAIRE (à copier ensuite avec
  * `importFile`), ou `null` si la capture a échoué. Ne lève jamais d'erreur.
  */
-export async function captureView(target: RefObject<View | null>, options: CaptureViewOptions = {}): Promise<string | null> {
+export async function captureView(target: CaptureTarget, options: CaptureViewOptions = {}): Promise<string | null> {
   if (!target.current) return null;
   try {
     return await captureRef(target, {
