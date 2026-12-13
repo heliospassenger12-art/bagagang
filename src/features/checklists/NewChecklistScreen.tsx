@@ -1,0 +1,291 @@
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { templatesFor } from '@/domain/checklistTemplates';
+import { PRIVATE, type ShareSettings } from '@/domain/permissions';
+import type { ChecklistKind } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { TripUnavailable } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { createChecklist } from '@/services/checklists';
+import { haptics } from '@/services/haptics';
+import {
+  a11yState,
+  Button,
+  Card,
+  Icon,
+  Screen,
+  ScreenHeader,
+  SegmentedControl,
+  Text,
+  TextField,
+  useTheme,
+  useToast,
+  VisibilityBadge,
+  VisibilityPicker,
+  type IconName,
+} from '@/ui';
+
+/** `null` = « Liste vide » (aucun modèle). */
+type TemplateChoice = string | null;
+
+/** Création d'une liste : type, modèle de départ, nom et partage (privé par défaut). */
+export default function NewChecklistScreen() {
+  const ctx = useTripContext();
+  if (!ctx) return <TripUnavailable />;
+  return <NewChecklistForm ctx={ctx} />;
+}
+
+function defaultBlankTitle(kind: ChecklistKind): string {
+  return kind === 'packing' ? t('checklists.create.defaultPacking') : t('checklists.create.defaultTodo');
+}
+
+function NewChecklistForm({ ctx }: { ctx: TripContext }) {
+  const { tripId, trip, me, members } = ctx;
+  const theme = useTheme();
+  const { colors, spacing } = theme;
+  const toast = useToast();
+
+  const [kind, setKind] = useState<ChecklistKind>('packing');
+  const templates = useMemo(() => templatesFor(kind, trip.type), [kind, trip.type]);
+  // Le premier modèle est celui qui correspond au type de voyage : on le propose d'office.
+  const [templateKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);
+  const [title, setTitle] = useState(() => templatesFor('packing', trip.type)[0]?.title ?? defaultBlankTitle('packing'));
+  // Tant que l'utilisateur n'a pas tapé son propre nom, le nom suit le modèle choisi.
+  const [titleEdited, setTitleEdited] = useState(false);
+  const [titleError, setTitleError] = useState<string | undefined>(undefined);
+  const [share, setShare] = useState<ShareSettings>(PRIVATE);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const titleFor = (nextKind: ChecklistKind, key: TemplateChoice): string =>
+    templatesFor(nextKind, trip.type).find((template) => template.key === key)?.title ?? defaultBlankTitle(nextKind);
+
+  const changeKind = (next: ChecklistKind) => {
+    if (next === kind) return;
+    const first = templatesFor(next, trip.type)[0]?.key ?? null;
+    setKind(next);
+    setTemplateKey(first);
+    if (!titleEdited) setTitle(titleFor(next, first));
+  };
+
+  const chooseTemplate = (key: TemplateChoice) => {
+    haptics.selection();
+    setTemplateKey(key);
+    if (!titleEdited) {
+      setTitle(titleFor(kind, key));
+      setTitleError(undefined);
+    }
+  };
+
+  const submit = async () => {
+    if (saving) return;
+    if (title.trim().length === 0) {
+      setTitleError(t('checklists.create.nameRequired'));
+      haptics.warning();
+      return;
+    }
+    setSaving(true);
+    try {
+      const list = await createChecklist({ tripId, title, kind, templateKey, share }, me.id);
+      haptics.success();
+      // `replace` : le bouton retour de la liste ramène à l'onglet, pas à ce formulaire.
+      router.replace(`/trip/${tripId}/list/${list.id}`);
+    } catch (error) {
+      setSaving(false);
+      toast.show(errorMessage(error, { invalid: t('checklists.create.nameRequired') }), { tone: 'danger' });
+    }
+  };
+
+  const shareHint =
+    share.visibility === 'private'
+      ? t('checklists.create.privateByDefault')
+      : share.visibility === 'group'
+        ? t('checklists.create.sharedGroupHint')
+        : t('checklists.create.sharedCustomHint');
+
+  const renderChoice = (
+    key: TemplateChoice,
+    icon: IconName,
+    choiceTitle: string,
+    description: string,
+    count: number | null,
+    recommended: boolean,
+  ) => {
+    const selected = templateKey === key;
+    const countText = count === null ? '' : tn('checklists.create.itemCount', count);
+    return (
+      <Pressable
+        key={key ?? 'blank'}
+        onPress={() => chooseTemplate(key)}
+        accessibilityRole="radio"
+        accessibilityLabel={
+          count === null ? choiceTitle : t('checklists.create.templateA11y', { title: choiceTitle, count: countText })
+        }
+        {...a11yState({ selected, checked: selected })}
+        testID={`template-${key ?? 'blank'}`}
+        style={[
+          styles.choice,
+          {
+            backgroundColor: selected ? colors.primarySoft : colors.surface,
+            borderColor: selected ? colors.primary : colors.border,
+            borderRadius: theme.radius.lg,
+            padding: spacing.md,
+            gap: spacing.md,
+          },
+        ]}>
+        <View style={[styles.choiceIcon, { backgroundColor: selected ? colors.surface : colors.surfaceAlt }]}>
+          <Icon name={icon} size={20} tone={selected ? 'primary' : 'secondary'} />
+        </View>
+        <View style={[styles.flex, { gap: 2 }]}>
+          <View style={[styles.choiceTitle, { gap: spacing.sm }]}>
+            <Text variant="callout" weight="semibold" style={styles.shrink}>
+              {choiceTitle}
+            </Text>
+            {recommended ? (
+              <Text variant="caption" weight="semibold" tone="primary">
+                {t('checklists.create.recommended')}
+              </Text>
+            ) : null}
+          </View>
+          <Text variant="footnote" tone="secondary">
+            {description}
+          </Text>
+          {count === null ? null : (
+            <Text variant="caption" tone="tertiary">
+              {countText}
+            </Text>
+          )}
+        </View>
+        <Icon
+          name={selected ? 'radio-button-on' : 'radio-button-off'}
+          size={22}
+          color={selected ? colors.primary : colors.textTertiary}
+        />
+      </Pressable>
+    );
+  };
+
+  return (
+    <Screen
+      scroll
+      keyboardAvoiding
+      header={<ScreenHeader title={t('checklists.create.title')} back />}
+      footer={
+        <Button
+          title={t('checklists.create.submit')}
+          onPress={submit}
+          loading={saving}
+          fullWidth
+          size="lg"
+          testID="list-create"
+        />
+      }
+      testID="list-new-screen">
+      <View style={{ gap: spacing.xl, paddingTop: spacing.sm }}>
+        <SegmentedControl
+          options={[
+            { value: 'packing', label: t('checklists.kind.packing'), icon: 'briefcase-outline' },
+            { value: 'todo', label: t('checklists.kind.todo'), icon: 'checkbox-outline' },
+          ]}
+          value={kind}
+          onChange={changeKind}
+          accessibilityLabel={t('checklists.kind.label')}
+          testID="list-kind"
+        />
+
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="headline">{t('checklists.create.templateSection')}</Text>
+          <Text variant="footnote" tone="secondary">
+            {t('checklists.create.templateHint')}
+          </Text>
+          <View accessibilityRole="radiogroup" style={{ gap: spacing.sm, marginTop: spacing.xs }}>
+            {templates.map((template, index) =>
+              renderChoice(
+                template.key,
+                kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
+                template.title,
+                template.description,
+                template.items.length,
+                index === 0 && template.tripType !== null && template.tripType === trip.type,
+              ),
+            )}
+            {renderChoice(
+              null,
+              'add-circle-outline',
+              t('checklists.create.blankTitle'),
+              t('checklists.create.blankDescription'),
+              null,
+              false,
+            )}
+          </View>
+        </View>
+
+        <TextField
+          label={t('checklists.create.nameLabel')}
+          placeholder={t('checklists.create.namePlaceholder')}
+          value={title}
+          onChangeText={(text) => {
+            setTitle(text);
+            setTitleEdited(true);
+            if (titleError) setTitleError(undefined);
+          }}
+          error={titleError}
+          maxLength={60}
+          returnKeyType="done"
+          testID="list-title"
+        />
+
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="headline">{t('checklists.create.visibilitySection')}</Text>
+          <Card elevated={false} padding="md">
+            <View style={[styles.shareRow, { gap: spacing.md }]}>
+              <View style={[styles.flex, { gap: spacing.sm }]}>
+                <VisibilityBadge
+                  visibility={share.visibility}
+                  sharedWithCount={share.sharedWith.length}
+                  long
+                  style={styles.badge}
+                  testID="list-new-badge"
+                />
+                <Text variant="footnote" tone="secondary" testID="list-new-share-hint">
+                  {shareHint}
+                </Text>
+              </View>
+              <Button
+                title={t('checklists.create.changeVisibility')}
+                variant="tonal"
+                size="sm"
+                onPress={() => setShareOpen(true)}
+                testID="list-new-share"
+              />
+            </View>
+          </Card>
+        </View>
+      </View>
+
+      {/* Toujours présent : on pilote `visible` (c'est ce qui permet l'animation de fermeture). */}
+      <VisibilityPicker
+        visible={shareOpen}
+        onClose={() => setShareOpen(false)}
+        value={share}
+        onChange={setShare}
+        members={members}
+        ownerId={me.id}
+        canEdit
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  shrink: { flexShrink: 1 },
+  choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, minHeight: 64 },
+  choiceIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  choiceTitle: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  shareRow: { flexDirection: 'row', alignItems: 'center' },
+  badge: { alignSelf: 'flex-start' },
+});
