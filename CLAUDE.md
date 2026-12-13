@@ -84,7 +84,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   un média privé d'un autre participant n'est jamais diffusable.
 - Le sélecteur « Je suis… » change `currentUserId` pour tester les vues de chaque participant (participants simulés).
 - Médias : **déplacer** = auteur seulement ; **copier** le média d'un autre n'est permis que vers un album vu par les mêmes
-  personnes ou moins (sinon `needs-author`). Partager un billet partage aussi son événement de planning.
+  personnes ou moins (sinon `needs-author`). De même, **élargir le partage d'un album** qui contient des médias d'autres
+  auteurs est refusé (`needs-author`) : seul l'auteur d'un média décide de le montrer à plus de monde.
+- Billet ↔ planning : partager un billet partage aussi son événement ; modifier l'un (titre, date, fuseau, lieu, référence)
+  met l'autre à jour, dans les deux sens.
+- Chat : une pièce jointe (dépense, billet, liste, album, événement) doit appartenir au voyage ET être partagée avec le
+  groupe (`sendAttachmentToChat`). Un message `pending`/`failed` n'est visible que de son auteur.
+- Changement d'identité (« Je suis… ») : tout état d'écran lié à une personne (brouillon de message, case de consentement
+  cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
+- Comptes : la devise d'un voyage ne change plus dès qu'une dépense existe, et un participant cité dans une dépense ne
+  peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`).
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.

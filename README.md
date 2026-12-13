@@ -109,16 +109,30 @@ import de billets par e-mail · itinéraire, carte, documents, sondages. Détail
 - iOS garde au plus 64 notifications programmées par app : Escale programme les 60 plus proches et complète à chaque ouverture.
 - Les données ne sont pas sauvegardées ailleurs que sur le téléphone : supprimer Expo Go les efface.
 
+### Garde-fous volontaires (ce ne sont pas des pannes)
+
+- **Devise du voyage figée** dès qu'une dépense existe, et **participants cités dans une dépense non retirables** :
+  sinon les comptes ne tomberaient plus juste.
+- **Un album qui contient des photos d'autres participants ne peut pas être montré à plus de monde** par son
+  propriétaire : seul l'auteur d'une photo décide de l'élargir. Même règle quand on copie la photo d'un autre.
+- **Envoyer un élément dans le chat** (dépense, billet, liste, album, événement) demande qu'il soit partagé avec le
+  groupe : l'app propose de le partager d'abord.
+- Un message en attente d'envoi (mode hors ligne) n'est visible que de son auteur tant qu'il n'est pas parti.
+
 ---
 
 ## 3. Comment cette version a été vérifiée
 
 Cette version a été construite dans un environnement cloud **sans iPhone ni simulateur**. Ont été réellement exécutés :
 
-- les tests automatiques (`npm test`) — logique des dépenses, des partages privé/partagé, des dates, des rappels, des billets… ;
+- les tests automatiques (`npm test`, 569 tests) — logique des dépenses, des partages privé/partagé, des dates, des
+  rappels, des billets, existence de tous les textes affichés… ;
 - la vérification TypeScript (`npm run typecheck`) et l'analyse du code (`npm run lint`) ;
 - la construction du paquet iPhone (`npx expo export -p ios`) ;
-- un parcours complet de l'app dans un navigateur (version web), en thème clair et sombre.
+- un parcours complet de l'app dans un navigateur (version web), en thème clair et sombre : 36 écrans, y compris la
+  vue d'une autre participante qui ne doit pas voir les éléments privés ;
+- une relecture critique du code (confidentialité, spécificités iPhone, logique des comptes), dont les défauts
+  trouvés ont été corrigés et couverts par des tests.
 
 **N'ont pas pu être vérifiés ici** et sont donc à tester sur votre iPhone : vibrations, notifications, appareil photo,
 photothèque, feuille de partage, import de fichiers, comportement du clavier. Si quelque chose cloche, notez l'écran et
