@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { session, useSession, type ThemePreference } from '@/data/session';
+import { MyPhoneRow } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
@@ -104,6 +105,19 @@ export function SettingsScreen() {
           </Text>
         </View>
       </Card>
+
+      {me ? (
+        <>
+          <SectionHeader title={t('calls.settings.section')} />
+          <Card padding="none">
+            {/* `key` : la feuille repart de zéro quand on change d'identité (« Je suis… »). */}
+            <MyPhoneRow key={me.id} user={me} asOther={impersonating} />
+          </Card>
+          <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.sm, marginHorizontal: spacing.xs }}>
+            {t('calls.settings.hint')}
+          </Text>
+        </>
+      ) : null}
 
       <SectionHeader title={t('settings.demo.section')} />
       <Card padding="none">

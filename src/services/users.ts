@@ -14,6 +14,7 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
+import { checkPhone } from '@/domain/phone';
 import type { ID, User } from '@/domain/types';
 import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
 
@@ -85,6 +86,35 @@ export async function renameUser(id: ID, name: string, actorId: ID): Promise<Use
   if (!user) return undefined;
   if (actorId !== id && !user.isSimulated) throw new ServiceError('forbidden', 'cannot rename someone else');
   return db.update('users', id, { name: cleanName(name) });
+}
+
+/**
+ * Enregistre (ou efface, avec `null`) le numéro de téléphone d'un utilisateur, sous sa forme
+ * normalisée : « + » facultatif puis 6 à 15 chiffres, sans espace (voir `src/domain/phone.ts`).
+ *
+ * Droits : chacun règle SON numéro. Pour un voyageur simulé (un faux participant, qui n'a pas de
+ * téléphone à lui), une personne qui partage un voyage avec lui peut le renseigner : c'est le carnet
+ * d'adresses du propriétaire du téléphone. Tout autre cas est refusé (`forbidden`).
+ * Le numéro n'est jamais écrit dans un journal ni dans un message d'erreur.
+ */
+export async function setUserPhone(userId: ID, phone: string | null, actorId: ID): Promise<User> {
+  const user = db.get('users', userId);
+  if (!user) throw new ServiceError('not-found', `users/${userId}`);
+  if (actorId !== userId) {
+    const sharesTrip =
+      !!db.get('users', actorId) &&
+      db.list('trips', (trip) => trip.memberIds.includes(userId) && trip.memberIds.includes(actorId)).length > 0;
+    if (!user.isSimulated || !sharesTrip) throw new ServiceError('forbidden', 'cannot set the phone of someone else');
+  }
+  let next: string | null = null;
+  if (phone !== null && phone.trim() !== '') {
+    const check = checkPhone(phone);
+    if (!check.ok) throw new ServiceError('invalid', `phone ${check.problem}`);
+    next = check.phone;
+  }
+  const updated = db.update('users', userId, { phone: next });
+  if (!updated) throw new ServiceError('not-found', `users/${userId}`);
+  return updated;
 }
 
 /**

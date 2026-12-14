@@ -1,0 +1,106 @@
+import { t } from '@/i18n';
+import type { BookletLabels } from '@/services/tripBooklet';
+
+/**
+ * Textes du carnet de voyage. Le service qui fabrique le carnet ne connaît pas les traductions :
+ * c'est l'écran qui les lui donne. Les `{nom}` restent tels quels, le carnet les remplit lui-même.
+ */
+export function bookletLabels(): BookletLabels {
+  return {
+    appName: t('common.appName'),
+    documentTitle: t('offline.booklet.labels.documentTitle'),
+    generatedOn: t('offline.booklet.labels.generatedOn'),
+    durationDays: {
+      one: t('offline.booklet.labels.durationDays.one'),
+      other: t('offline.booklet.labels.durationDays.other'),
+    },
+    participants: t('offline.booklet.labels.participants'),
+    scopeMine: t('offline.booklet.labels.scopeMine'),
+    scopeGroup: t('offline.booklet.labels.scopeGroup'),
+    privateTag: t('offline.booklet.labels.privateTag'),
+    customTag: t('offline.booklet.labels.customTag'),
+    program: {
+      title: t('offline.booklet.labels.program.title'),
+      empty: t('offline.booklet.labels.program.empty'),
+      dayNumber: t('offline.booklet.labels.program.dayNumber'),
+      before: t('offline.booklet.labels.program.before'),
+      after: t('offline.booklet.labels.program.after'),
+      freeDay: t('offline.booklet.labels.program.freeDay'),
+      arrival: t('offline.booklet.labels.program.arrival'),
+      until: t('offline.booklet.labels.program.until'),
+      localTime: t('offline.booklet.labels.program.localTime'),
+      gps: t('offline.booklet.labels.program.gps'),
+      reference: t('offline.booklet.labels.program.reference'),
+    },
+    planTypes: {
+      flight: t('planning.types.flight'),
+      train: t('planning.types.train'),
+      bus: t('planning.types.bus'),
+      car: t('planning.types.car'),
+      boat: t('planning.types.boat'),
+      lodging: t('planning.types.lodging'),
+      activity: t('planning.types.activity'),
+      other: t('planning.types.other'),
+    },
+    tickets: {
+      title: t('offline.booklet.labels.tickets.title'),
+      empty: t('offline.booklet.labels.tickets.empty'),
+      note: t('offline.booklet.labels.tickets.note'),
+      date: t('offline.booklet.labels.tickets.date'),
+      place: t('offline.booklet.labels.tickets.place'),
+      reference: t('offline.booklet.labels.tickets.reference'),
+      seat: t('offline.booklet.labels.tickets.seat'),
+      passenger: t('offline.booklet.labels.tickets.passenger'),
+      notes: t('offline.booklet.labels.tickets.notes'),
+    },
+    ticketTypes: {
+      flight: t('tickets.types.flight'),
+      train: t('tickets.types.train'),
+      bus: t('tickets.types.bus'),
+      boat: t('tickets.types.boat'),
+      concert: t('tickets.types.concert'),
+      hotel: t('tickets.types.hotel'),
+      other: t('tickets.types.other'),
+    },
+    lists: {
+      title: t('offline.booklet.labels.lists.title'),
+      empty: t('offline.booklet.labels.lists.empty'),
+      emptyList: t('offline.booklet.labels.lists.emptyList'),
+      progress: t('offline.booklet.labels.lists.progress'),
+      done: t('offline.booklet.labels.lists.done'),
+      todo: t('offline.booklet.labels.lists.todo'),
+    },
+    listKinds: {
+      packing: t('checklists.kind.packing'),
+      todo: t('checklists.kind.todo'),
+    },
+    accounts: {
+      title: t('offline.booklet.labels.accounts.title'),
+      empty: t('offline.booklet.labels.accounts.empty'),
+      groupExpenses: t('offline.booklet.labels.accounts.groupExpenses'),
+      date: t('offline.booklet.labels.accounts.date'),
+      label: t('offline.booklet.labels.accounts.label'),
+      paidBy: t('offline.booklet.labels.accounts.paidBy'),
+      amount: t('offline.booklet.labels.accounts.amount'),
+      total: t('offline.booklet.labels.accounts.total'),
+      perPerson: t('offline.booklet.labels.accounts.perPerson'),
+      person: t('offline.booklet.labels.accounts.person'),
+      paid: t('offline.booklet.labels.accounts.paid'),
+      share: t('offline.booklet.labels.accounts.share'),
+      balance: t('offline.booklet.labels.accounts.balance'),
+      toSettle: t('offline.booklet.labels.accounts.toSettle'),
+      settled: t('offline.booklet.labels.accounts.settled'),
+      owes: t('offline.booklet.labels.accounts.owes'),
+      settlements: t('offline.booklet.labels.accounts.settlements'),
+      settlementLine: t('offline.booklet.labels.accounts.settlementLine'),
+      personal: t('offline.booklet.labels.accounts.personal'),
+      personalTotal: t('offline.booklet.labels.accounts.personalTotal'),
+      unknownUser: t('offline.booklet.labels.accounts.unknownUser'),
+    },
+    contacts: {
+      title: t('offline.booklet.labels.contacts.title'),
+      note: t('offline.booklet.labels.contacts.note'),
+    },
+    footer: t('offline.booklet.labels.footer'),
+  };
+}

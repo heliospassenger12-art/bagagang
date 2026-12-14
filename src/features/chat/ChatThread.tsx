@@ -8,6 +8,7 @@ import { displayName, type TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { unreadCount } from '@/domain/chat';
 import type { ChatMessage, ID } from '@/domain/types';
+import { TripCallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
 import { CurrentUserChip } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -346,6 +347,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
             subtitle={tn('chat.participants', members.length)}
             right={
               <>
+                <TripCallButton viewer={me} members={members} />
                 <IconButton
                   icon="ellipsis-horizontal"
                   onPress={() => setMenuOpen(true)}

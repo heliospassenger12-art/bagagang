@@ -1,0 +1,102 @@
+import { View } from 'react-native';
+
+import { useIsImpersonating, type TripContext } from '@/data/hooks';
+import { goBackOr } from '@/features/planning/planDisplay';
+import { CurrentUserChip, SimulationBanner } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { haptics } from '@/services/haptics';
+import { Card, Divider, Screen, ScreenHeader, SectionHeader, useTheme, useToast } from '@/ui';
+
+import { BookletCard } from './BookletCard';
+import { MissingFilesCard } from './MissingFilesCard';
+import { NeedsNetworkCard } from './NeedsNetworkCard';
+import { NetworkStatusRow } from './NetworkStatusRow';
+import { OfflineCategoryRow } from './OfflineCategoryRow';
+import { OfflineHeroCard } from './OfflineHeroCard';
+import { SyncSoonCard } from './SyncSoonCard';
+import { useOfflineCheck } from './useOfflineCheck';
+
+export interface OfflineContentProps {
+  ctx: TripContext;
+}
+
+/** Durée minimale d'un contrôle demandé à la main : laisse voir l'animation. */
+const MIN_CHECK_MS = 700;
+
+/**
+ * Contenu de l'écran « Hors ligne » pour une identité donnée (l'écran le recrée quand on change
+ * d'identité : le rapport d'une personne ne doit jamais rester affiché pour une autre).
+ */
+export function OfflineContent({ ctx }: OfflineContentProps) {
+  const { tripId, trip, me } = ctx;
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const impersonating = useIsImpersonating();
+  const { check, busy, failed, run } = useOfflineCheck(tripId, me.id);
+
+  const checkNow = async () => {
+    if (busy) return;
+    haptics.light();
+    const report = await run(MIN_CHECK_MS);
+    if (!report) return;
+    if (report.complete) {
+      haptics.success();
+      toast.show(t('offline.check.done'), { tone: 'success', icon: 'cloud-done-outline' });
+    } else {
+      haptics.warning();
+      toast.show(tn('offline.check.doneMissing', report.missing.length), { icon: 'alert-circle-outline' });
+    }
+  };
+
+  return (
+    <Screen
+      scroll
+      header={
+        <ScreenHeader
+          title={t('offline.title')}
+          subtitle={trip.name}
+          back={() => goBackOr(`/trip/${tripId}`)}
+          right={<CurrentUserChip />}
+        />
+      }
+      contentContainerStyle={{ paddingBottom: spacing.xxl }}
+      testID="offline-screen">
+      <View style={{ gap: spacing.md, paddingTop: spacing.sm }}>
+        <SimulationBanner />
+        <NetworkStatusRow />
+        <OfflineHeroCard
+          check={check}
+          busy={busy}
+          failed={failed}
+          viewerNote={impersonating ? t('offline.hero.viewer', { name: me.name }) : t('offline.hero.viewerMe')}
+          onCheck={() => void checkNow()}
+        />
+        {check ? <MissingFilesCard files={check.missing} /> : null}
+      </View>
+
+      {check ? (
+        <>
+          <SectionHeader title={t('offline.categories.title')} />
+          <Card padding="none" testID="offline-categories">
+            {check.categories.map((category, index) => (
+              <View key={category.id}>
+                {index > 0 ? <Divider inset={spacing.lg + 36 + spacing.md} /> : null}
+                <OfflineCategoryRow category={category} />
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      <View style={{ marginTop: spacing.xl }}>
+        <BookletCard tripId={tripId} viewerId={me.id} viewerNameIfOther={impersonating ? me.name : undefined} />
+      </View>
+
+      <SectionHeader title={t('offline.needsNetwork.title')} />
+      <View style={{ gap: spacing.md }}>
+        <NeedsNetworkCard />
+        <SyncSoonCard />
+      </View>
+    </Screen>
+  );
+}

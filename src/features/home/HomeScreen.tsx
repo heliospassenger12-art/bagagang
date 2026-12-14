@@ -7,6 +7,7 @@ import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { OfflineBanner } from '@/features/offline';
 import { CurrentUserChip } from '@/features/trip/CurrentUserChip';
 import { SimulationBanner } from '@/features/trip/SimulationBanner';
 import { t } from '@/i18n';
@@ -87,10 +88,17 @@ export function HomeScreen() {
       }
     />
   );
+  // Bandeau discret « Hors ligne » sous l'en-tête (n'affiche rien tant qu'il y a du réseau).
+  const headerWithBanner = (
+    <>
+      {header}
+      <OfflineBanner style={{ marginBottom: spacing.sm }} />
+    </>
+  );
 
   if (rows.length === 0) {
     return (
-      <Screen header={header} scroll testID="home">
+      <Screen header={headerWithBanner} scroll testID="home">
         <SimulationBanner />
         <View style={styles.empty}>
           <EmptyState
@@ -116,7 +124,7 @@ export function HomeScreen() {
 
   return (
     <Screen
-      header={header}
+      header={headerWithBanner}
       padded={false}
       // Le bas de la liste passe sous la barre de l'iPhone : c'est la marge de fin de liste qui la dégage.
       edges={['top']}
