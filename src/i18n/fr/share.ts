@@ -157,7 +157,8 @@ export const share = {
       'Demande un identifiant d’app développeur Meta et une version de développement de l’app. En attendant : choisissez le format 9:16 et partagez vers Instagram depuis la feuille de partage.',
     storyUseFormat: 'Choisir le format 9:16',
     souvenirTitle: 'Vidéo souvenir automatique',
-    souvenirWhy: 'Le montage automatique de vos photos demande un service en ligne qui n’est pas encore branché.',
+    souvenirWhy:
+      'Fabriquer le film directement dans Escale demande un encodeur vidéo que l’app de test (Expo Go) ne contient pas. En attendant : le raccourci « Montage vidéo » de la page du voyage vous guide avec CapCut.',
   },
 
   empty: {

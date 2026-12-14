@@ -1,6 +1,6 @@
 # Escale — comptes à créer, coûts et feuille de route
 
-Document rédigé le 13 décembre 2026. Les prix sont des **ordres de grandeur relevés à cette date** :
+Document rédigé le 13 décembre 2026, complété le 14 décembre 2026. Les prix sont des **ordres de grandeur relevés à cette date** :
 vérifiez-les sur le site de chaque service avant de vous engager.
 Rien de tout cela n'est nécessaire pour tester la version actuelle : elle fonctionne sans aucun compte.
 
@@ -22,6 +22,8 @@ Rien de tout cela n'est nécessaire pour tester la version actuelle : elle fonct
 | Suivi des vols en direct (retards, portes) | AeroDataBox, FlightAware AeroAPI ou Aviationstack | AeroDataBox : petit quota gratuit puis quelques dollars par mois ; FlightAware AeroAPI : paiement à la requête, ≈ 5 $ offerts par mois ; Aviationstack : 100 requêtes gratuites par mois (usage non commercial), puis ≈ 50 $ / mois | Version 0.6 |
 | Vidéo souvenir automatique | Higgsfield (votre abonnement actuel, en crédits) | Selon votre formule | Version 0.5 |
 | Liens d'invitation « escale.app/rejoindre/… » | Nom de domaine | ≈ 10 à 15 € / an | Version 0.2 |
+| Appel vidéo de groupe **à l'intérieur** d'Escale | Un service d'appels vidéo prêt à l'emploi : **LiveKit Cloud** ou **Daily** (il faut aussi le « development build », car Expo Go ne contient pas le module vidéo nécessaire) | LiveKit : formule gratuite avec un quota mensuel de minutes (≈ 5 000), puis ≈ 50 $ / mois. Daily : 10 000 minutes-participant gratuites par mois, puis ≈ 0,004 $ la minute-participant | Version 0.3 |
+| Carte de l'itinéraire sur **Android** (version installable) | Clé **Google Maps Platform** (Maps SDK for Android) | L'affichage d'une carte dans une app mobile n'est en principe pas facturé, mais un compte Google Cloud avec moyen de paiement est exigé ; à confirmer sur la page des tarifs | Version Android |
 
 **Budget réaliste pour une première vraie version partagée avec des amis :** Apple Developer (≈ 99 € / an) + Supabase Pro
 (≈ 25 $ / mois) ; le reste peut rester gratuit au début.
@@ -32,21 +34,32 @@ dans un fichier `.env` local (jamais dans le dépôt Git).
 ## 2. Feuille de route
 
 **Version 0.1 — cette version : prototype sur un seul téléphone.**
-Tout fonctionne en local, avec de faux voyageurs pour tester les vues privées et partagées.
+Tout fonctionne en local, avec de faux voyageurs pour tester les vues privées et partagées. Depuis le 14 décembre :
+itinéraire jour par jour avec points GPS, cartes postales (envoi par Messages, impression), montages vidéo avec
+CapCut, appels et messages via FaceTime, Téléphone, WhatsApp ou Messages, espace Souvenirs, contrôle hors ligne et
+carnet PDF.
 
 **Version 0.2 — vrais comptes et synchronisation**
 - Créer le projet Supabase, appliquer `supabase/schema.sql` (les règles privé / partagé y sont déjà écrites pour la base).
+  À compléter avant : quand un participant quitte le voyage, l'app donne ses éléments partagés (listes, albums,
+  événements, billets) à quelqu'un qui les voyait déjà ; le déclencheur SQL, lui, le retire seulement des partages.
+  Il faut y ajouter ce transfert pour que la base et l'app se comportent pareil.
 - Connexion (e-mail « lien magique », « Se connecter avec Apple »), invitation des participants par lien.
-- Moteur de synchronisation branché sur `db.subscribe` / `db.applyRemote` ; envoi des photos, vidéos et billets vers le stockage en ligne.
+- Moteur de synchronisation branché sur `db.subscribe` / `db.applyRemote` ; envoi des photos, vidéos, billets, images
+  de cartes postales et vidéos de montage vers le stockage en ligne. Le téléphone garde une copie de tout : le
+  voyage reste consultable sans réseau (c'est déjà le cas aujourd'hui, puisque tout est local).
 - Passage d'Expo Go à un « development build » (EAS) ; distribution aux amis par TestFlight.
 
 **Version 0.3 — chat temps réel et notifications push**
 - Transport temps réel du chat (remplace `localChatTransport`), accusés de lecture synchronisés, file d'envoi hors ligne réelle.
 - Notifications push (nouveau message, dépense ajoutée, liste partagée), messages vocaux.
+- Appel vidéo de groupe dans Escale (LiveKit ou Daily, voir le tableau) : aujourd'hui, Escale passe la main à
+  FaceTime, Téléphone, WhatsApp ou Messages.
 
 **Version 0.4 — billets et Wallet**
 - Génération de cartes Apple Wallet (serveur de signature) et bouton « Ajouter à Wallet » actif ; Google Wallet.
-- Import par transfert d'e-mail, lecture automatique des PDF (horaires, références), scan d'un QR code avec l'appareil photo.
+- Import par transfert d'e-mail, lecture automatique des PDF (horaires, références), scan en direct d'un code-barres dans le viseur de l'appareil
+  photo (codes Aztec, PDF417). Aujourd'hui, Escale lit déjà le QR code d'une photo ou d'une capture d'écran du billet.
 
 **Version 0.5 — réseaux sociaux**
 - Story Instagram en un geste, partage TikTok direct, carrousel multi-photos en un seul partage.
@@ -55,13 +68,23 @@ Tout fonctionne en local, avec de faux voyageurs pour tester les vues privées e
 **Version 0.6 — vols en direct**
 - Suivi des vols (retard, porte, tapis bagages), rappels intelligents recalculés, Live Activities sur l'écran verrouillé.
 
-**Version 0.7 et suivantes** : itinéraire jour par jour, carte, coffre à documents, sondages, mode hors ligne complet.
+**Version 0.7 et suivantes** : coffre à documents, sondages, fonds de carte téléchargés à l'avance (aujourd'hui, sans
+réseau, l'itinéraire s'affiche en schéma), réordonner les médias d'un montage en les faisant glisser.
 
 **Version 1.0 — publication** : politique de confidentialité (RGPD), fiche App Store, revue Apple, version Android sur Google Play.
 
 Android : le code est commun. À chaque étape, prévoir un passage de vérification sur un téléphone Android.
 
-## 3. Vidéo souvenir avec Higgsfield (plus tard)
+## 3. Montage vidéo : CapCut aujourd'hui, vidéo automatique plus tard
+
+CapCut ne propose ni interface de programmation ni moyen officiel de recevoir des fichiers d'une autre app. Le pont
+actuel passe donc par l'app Photos : Escale y crée un album « Escale – titre du montage » avec les médias dans l'ordre
+(si vous lui donnez l'accès complet à Photos ; sinon ils sont simplement ajoutés à Photos), puis ouvre CapCut. Une fois
+le film exporté, vous le rapportez dans Escale en le choisissant dans votre photothèque. Fabriquer la vidéo directement dans Escale demande un encodeur vidéo absent
+d'Expo Go : c'est la « vidéo souvenir automatique », marquée « Bientôt » dans l'app (development build nécessaire),
+ou la piste Higgsfield ci-dessous.
+
+## 4. Vidéo souvenir avec Higgsfield (plus tard)
 
 Les visuels de cette version (icône, illustrations d'accueil, couvertures d'albums) ont été générés avec Higgsfield.
 Pour la vidéo souvenir, Higgsfield propose déjà les briques utiles :

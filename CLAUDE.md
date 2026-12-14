@@ -3,7 +3,8 @@
 @AGENTS.md
 
 Escale organise un voyage à plusieurs : listes (valise, to-do), dépenses partagées, albums photo/vidéo,
-partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe.
+partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe, itinéraire GPS jour par jour,
+cartes postales (envoi par Messages, impression), montages vidéo via CapCut, appels, Souvenirs, hors ligne.
 iPhone d'abord, Android ensuite, avec le même code. Le propriétaire du projet n'est pas développeur
 professionnel : expliquer simplement, écrire les commentaires et les textes d'interface **en français**.
 
@@ -27,6 +28,13 @@ Pièges connus du SDK 58 : `Stack` vient de `expo-router/stack`, `Tabs` de `expo
 (l'export `Tabs` de `expo-router` est déprécié) ; `expo-file-system` s'utilise avec les classes `File`, `Directory`, `Paths` ;
 `expo-sharing` ne partage qu'UN fichier à la fois ; pour installer un paquet hors ligne, prendre la version dans
 `node_modules/expo/bundledNativeModules.json` puis `npm install paquet@version`.
+`expo-contacts` et `expo-media-library` : les anciennes fonctions de l'import principal lèvent une erreur à
+l'exécution ; les importer depuis `expo-contacts/legacy` / `expo-media-library/legacy` (ou utiliser la nouvelle API objet).
+Dans Expo Go, `Linking.canOpenURL('capcut://' | 'whatsapp://' | 'facetime://')` répond `false` même si l'app est
+installée : ne JAMAIS conditionner dessus, tenter `Linking.openURL` dans un `try/catch` avec un repli.
+`react-native-maps` et `react-native-view-shot` ne se chargent pas dans un navigateur : jamais importés dans un fichier
+chargé sur le web ; un fichier jumeau `.web.tsx` / `.web.ts` aux mêmes exports (ex. `ItineraryMap.web.tsx`,
+`src/services/capture.web.ts`). `npx expo export -p web` doit toujours réussir.
 
 ## Commandes
 
@@ -37,16 +45,20 @@ npm test                # tests unitaires
 npm run typecheck       # vérification TypeScript
 npm run lint            # lint
 npx expo export -p ios  # vérifie que le bundle iOS se construit
+npx expo export -p web  # vérifie que la version navigateur se construit (jumeaux .web des cartes et captures)
 ```
 
 Avant de déclarer une tâche terminée : `npm run typecheck` et `npm test` doivent passer.
+Tests de composants (`*.test.tsx`) : `test-renderer` ; Reanimated ne se charge pas sous Jest, on remplace donc `@/ui`
+par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.test.tsx`).
 
 ## Architecture
 
 ```
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
-                 albums, share, chat, planning, tickets, onboarding, settings.
+                 albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage,
+                 offline, calls, memories.
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -66,7 +78,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `ServiceError` (`src/services/errors.ts` : `not-found`, `forbidden`, `invalid`, `needs-author`). L'écran l'attrape et
   affiche `errorMessage(error)` (`src/features/common/errorMessage.ts`) dans un toast. Demain, ces mêmes contrôles
   seront faits par la base (RLS) : ne jamais compter sur l'écran seul pour protéger une donnée privée.
-- `src/services/dataServices.test.ts` décrit les règles privé/partagé de tous les services : le compléter à chaque nouvelle règle.
+- Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
+  et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
+  `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`). Compléter le bon fichier à
+  chaque nouvelle règle.
+- API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
+  `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
+  `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
 - Une table = une interface de `src/domain/types.ts` = une future table Postgres. Ne pas ajouter de champ sans mettre à jour `supabase/schema.sql`.
 - Montants : entiers en centimes (`amountMinor`). Dates : ISO UTC (`ISODateTime`) ou `YYYY-MM-DD` (`ISODate`).
 - Fichiers (photos, vidéos, billets) : chemins **relatifs** via `src/services/files.ts`. Jamais d'URI absolue en base.
@@ -98,8 +116,35 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   COMMUNE ne peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
   perso (privée) ne bloque personne et ne doit jamais se deviner depuis un écran d'un autre participant.
 - Participant retiré du voyage : ses éléments partagés passent à quelqu'un qui les voyait déjà (créateur du voyage de
-  préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`).
+  préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`). Exception : ses cartes postales et
+  montages restent à lui (on retire seulement la personne des partages « à certains »). Attention : le déclencheur SQL
+  `tidy_shares_after_member_removal` (`supabase/schema.sql`) ne fait encore QUE ce retrait, pour toutes les tables ; le
+  transfert des éléments partagés à un autre participant reste à y écrire avant la version 0.2 (voir `docs/SUITE.md`).
 - Voyageurs simulés : jamais d'homonyme avec un vrai utilisateur (`simulatedTravelersFor` dans `src/domain/users.ts`).
+- Itinéraire : les étapes SONT les événements du planning (`PlanEvent` + `latitude`/`longitude`, et `endLatitude`/
+  `endLongitude` pour un transport) ; points toujours par paires, sinon `invalid`. Tout part des seuls événements
+  visibles (`buildItinerary` filtre avec `canView`) : une étape privée d'un autre n'est ni affichée, ni numérotée, ni
+  comptée dans les distances. Une étape est « sur la carte » dès qu'elle a un point de départ OU d'arrivée (`isPlaced`) :
+  même règle pour l'itinéraire et l'écran Hors ligne. Seul le propriétaire d'une étape la place, la déplace ou retire
+  son point (`updatePlanEvent` vérifie `canManage`), même si elle est partagée avec le groupe.
+- Cartes postales : privées par défaut ; seul l'auteur modifie, envoie, imprime, enregistre, duplique, supprime ou
+  partage ; un participant qui voit la carte l'ouvre en lecture seule. Un dessin lu en base passe toujours par
+  `normalizeDesign`. Une photo d'album n'entre sur une carte que si `canBroadcastMedia` l'autorise ; photo d'un autre
+  participant : confirmation explicite à l'écran (`askAlbumPhotoConsent`, `src/features/postcards/albumPhotoConsent.ts`)
+  puis `importPostcardPhotoFromMedia(…, { authorConsent: true })`, sinon `needs-author` et rien n'est copié. La photo est
+  COPIÉE dans le dossier `postcards`. Images finales : jamais enregistrées sans les polices dont la carte a besoin
+  (`postcardRenderFonts`) ; si elles manquent, statut d'échec et nouvelle tentative automatique à leur arrivée. Le numéro d'un destinataire n'est JAMAIS enregistré
+  (`PostcardSend` ne garde que prénom facultatif, moyen et date).
+- Montages : privés par défaut ; seul l'auteur modifie, envoie vers Photos ou supprime un montage. Un média n'y entre
+  que si `canBroadcastMedia` l'autorise (sinon `forbidden`) ; le média d'un autre participant demande
+  `authorConsent: true` (sinon `needs-author`). Dans un montage partagé, chacun ne voit que les médias qu'il a le droit de voir
+  (ni affichés, ni comptés) ; la vidéo finale est vue par tous ceux qui voient le montage ; la sortir du téléphone
+  (partage, Photos) quand elle est d'un autre demande son accord.
+- Numéros de téléphone (`User.phone`) : visibles seulement des personnes qui partagent un voyage avec leur titulaire ;
+  on ne modifie que le sien ou celui d'un voyageur simulé (`setUserPhone`).
+- Hors ligne, carnet PDF et Souvenirs ne comptent et ne montrent que ce que l'identité affichée voit ; le « Carnet du
+  groupe » ne contient que ce qui est partagé avec TOUT le groupe (il liste aussi les numéros des voyageurs). L'écran Hors ligne promet que tout marche sans réseau SAUF la liste `NETWORK_NEEDS`
+  (`src/features/offline/offlineText.ts`) : toute nouvelle action qui a besoin d'Internet s'y ajoute.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.
@@ -114,6 +159,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Styles : `StyleSheet.create` + couleurs/espacements du thème (`useTheme()`). **Aucune couleur en dur** dans les écrans. Clair ET sombre.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
+  Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).
 - API natives (haptique, notifications, caméra, partage…) : toujours via un service, avec `try/catch` et garde `Platform.OS === 'web'`
   pour que l'app démarre aussi dans un navigateur (utile pour les tests automatiques).
 - Fonction non disponible sans compte développeur (Wallet, Story Instagram directe…) : bouton présent mais marqué « Bientôt » (`SoonBadge`).
@@ -122,13 +168,15 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 ## Vérifier sans iPhone branché (environnement cloud)
 
-Pas de simulateur iOS dans le cloud. La vérification se fait en quatre temps :
+Pas de simulateur iOS dans le cloud. La vérification se fait en cinq temps :
 `npm run typecheck`, `npm test`, `npx expo export -p ios` (le bundle iPhone se construit),
-puis l'app lancée en version web (`npx expo start --web`) et pilotée avec Playwright.
+`npx expo export -p web` (la version navigateur se construit), puis l'app lancée en version web (`npx expo start --web`) et pilotée avec Playwright.
 Dans ces parcours, **toucher** les onglets, cartes et boutons comme un utilisateur : ouvrir chaque écran par son adresse
 ne suffit pas (un défaut des onglets est passé inaperçu ainsi).
 Ce qui ne se vérifie **que sur un vrai téléphone** : haptique, notifications, appareil photo, photothèque,
-feuille de partage, clavier, zones sûres. Le dire clairement dans tout compte rendu.
+feuille de partage, clavier, zones sûres, carte (react-native-maps), position et adresses, répertoire, Messages (SMS),
+impression et PDF, capture d'image des cartes postales, ouverture de FaceTime / WhatsApp / CapCut, gestes à deux doigts.
+Le dire clairement dans tout compte rendu.
 
 ## Skills Claude Code
 
