@@ -17,7 +17,8 @@ de tester ce que chacun voit, grâce au sélecteur **« Je suis… »**.
 ## 1. Tester sur votre iPhone (environ 10 minutes)
 
 Vous avez besoin de votre iPhone et d'un ordinateur (Windows ou Mac) **connectés au même Wi-Fi**.
-Aucun compte à créer, rien à payer.
+Rien à payer. Un **compte Expo gratuit** est nécessaire : depuis fin 2026, Expo Go l'exige pour ouvrir un projet
+sur un vrai iPhone (sinon : « You need to be signed in to Expo Go and Expo CLI »).
 
 ### Étape 1 — Sur l'iPhone
 Installez l'application gratuite **Expo Go** depuis l'App Store. C'est elle qui affichera Escale.
@@ -42,6 +43,12 @@ npx expo start
 
 Un grand **QR code** s'affiche dans le terminal.
 Si Windows demande d'autoriser Node.js à traverser le pare-feu : cliquez sur **Autoriser** (réseau privé).
+
+### Étape 5 bis — Se connecter au compte Expo (une seule fois)
+1. Créez un compte gratuit sur <https://expo.dev/signup> (e-mail, nom d'utilisateur, mot de passe).
+2. Dans le terminal, arrêtez Expo (`Ctrl + C`), tapez `npx expo login`, puis votre nom d'utilisateur et votre mot de
+   passe (le mot de passe ne s'affiche pas quand on le tape : c'est normal). Relancez `npx expo start`.
+3. Sur l'iPhone, ouvrez Expo Go, touchez l'icône de compte en haut à droite et connectez-vous avec **le même compte**.
 
 ### Étape 6 — Scanner
 Ouvrez l'**appareil photo** de l'iPhone, visez le QR code, touchez le bandeau « Ouvrir dans Expo Go ».
