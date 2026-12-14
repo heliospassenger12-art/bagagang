@@ -19,10 +19,8 @@ export const PLAN_TYPES: readonly PlanEventType[] = [
   'other',
 ];
 
-/** Types qui ont un lieu de départ ET un lieu d'arrivée. */
-export function isTransport(type: PlanEventType): boolean {
-  return type === 'flight' || type === 'train' || type === 'bus' || type === 'car' || type === 'boat';
-}
+/** Types qui ont un lieu de départ ET un lieu d'arrivée (la règle vit dans le domaine, l'itinéraire s'en sert aussi). */
+export { isTransport } from '@/domain/itinerary';
 
 /** Ville d'un fuseau, sans le pays : « Rome (Italie) » → « Rome ». Court, pour tenir à côté d'une heure. */
 export function zoneCity(tz: TimeZone): string {

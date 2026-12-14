@@ -10,6 +10,7 @@ import { reminderFireDate } from '@/domain/reminders';
 import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { PlacePreview } from '@/features/itinerary/PlacePreview';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
@@ -200,6 +201,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             </>
           ) : null}
         </Card>
+
+        {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
+        <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />
 
         {/* --- Rappels ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

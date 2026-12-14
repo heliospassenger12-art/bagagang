@@ -6,6 +6,7 @@
  */
 import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
+import { isTransport, isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
 import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, Ticket, TimeZone } from '@/domain/types';
@@ -31,9 +32,42 @@ export interface PlanEventInput {
   ticketId?: ID | null;
   /** Rappels (minutes avant + libellé). Absent = rappels conseillés pour ce type d'événement. */
   reminders?: { offsetMinutes: number; label: string }[];
+  /**
+   * Point GPS du lieu (du départ pour un transport), en degrés décimaux. Latitude et longitude vont
+   * TOUJOURS ensemble ; `null` pour les deux = retirer le point. Absent = ne rien changer.
+   */
+  latitude?: number | null;
+  longitude?: number | null;
+  /** Point GPS de l'arrivée. Gardé seulement pour un transport (vol, train, bus, voiture, bateau). */
+  endLatitude?: number | null;
+  endLongitude?: number | null;
   /** Privé par défaut. */
   share?: ShareSettings;
 }
+
+interface StoredPoint {
+  latitude: number | null;
+  longitude: number | null;
+}
+
+/**
+ * Vérifie un point GPS reçu d'un écran : les deux valeurs ensemble, dans les bornes
+ * (latitude -90..90, longitude -180..180). Renvoie `undefined` si le point n'est pas fourni,
+ * un point vide si on demande de le retirer, sinon le point arrondi.
+ */
+function readPoint(
+  latitude: number | null | undefined,
+  longitude: number | null | undefined,
+  field: string,
+): StoredPoint | undefined {
+  if (latitude === undefined && longitude === undefined) return undefined;
+  if (latitude === null && longitude === null) return { latitude: null, longitude: null };
+  // Une seule des deux valeurs, ou une valeur hors bornes : le point n'a pas de sens.
+  if (!isValidLatitude(latitude) || !isValidLongitude(longitude)) throw new ServiceError('invalid', field);
+  return { latitude: roundCoordinate(latitude), longitude: roundCoordinate(longitude) };
+}
+
+const NO_POINT: StoredPoint = { latitude: null, longitude: null };
 
 function validInstant(value: string): boolean {
   return !Number.isNaN(Date.parse(value));
@@ -66,6 +100,10 @@ function checkDates(startsAt: string, endsAt: string | null | undefined): void {
 export async function createPlanEvent(tripId: ID, input: PlanEventInput, actorId: ID): Promise<PlanEvent> {
   const trip = requireTripMember(tripId, actorId);
   checkDates(input.startsAt, input.endsAt);
+  const point = readPoint(input.latitude, input.longitude, 'latitude/longitude') ?? NO_POINT;
+  const endPoint = readPoint(input.endLatitude, input.endLongitude, 'endLatitude/endLongitude') ?? NO_POINT;
+  // Seul un transport a une arrivée distincte du départ.
+  const keptEnd = isTransport(input.type) ? endPoint : NO_POINT;
   const event: PlanEvent = {
     ...newEntity(),
     tripId,
@@ -81,6 +119,10 @@ export async function createPlanEvent(tripId: ID, input: PlanEventInput, actorId
     notes: (input.notes ?? '').trim(),
     ticketId: input.ticketId ?? null,
     reminders: buildReminders(input.reminders ?? defaultReminders(input.type)),
+    latitude: point.latitude,
+    longitude: point.longitude,
+    endLatitude: keptEnd.latitude,
+    endLongitude: keptEnd.longitude,
     ownerId: actorId,
     ...normalizeShare(input.share ?? PRIVATE, actorId, trip),
   };
@@ -99,10 +141,26 @@ export async function updatePlanEvent(
   const startsAt = patch.startsAt ?? event.startsAt;
   const endsAt = patch.endsAt === undefined ? event.endsAt : patch.endsAt;
   checkDates(startsAt, endsAt);
+  const point = readPoint(patch.latitude, patch.longitude, 'latitude/longitude');
+  const endPoint = readPoint(patch.endLatitude, patch.endLongitude, 'endLatitude/endLongitude');
   const next: Partial<PlanEvent> = {
     startsAt: new Date(startsAt).toISOString(),
     endsAt: endsAt ? new Date(endsAt).toISOString() : null,
   };
+  if (point) {
+    next.latitude = point.latitude;
+    next.longitude = point.longitude;
+  }
+  if (!isTransport(patch.type ?? event.type)) {
+    // L'événement n'est pas (ou plus) un transport : il n'a pas de point d'arrivée.
+    if (endPoint || event.endLatitude != null || event.endLongitude != null) {
+      next.endLatitude = null;
+      next.endLongitude = null;
+    }
+  } else if (endPoint) {
+    next.endLatitude = endPoint.latitude;
+    next.endLongitude = endPoint.longitude;
+  }
   if (patch.type !== undefined) next.type = patch.type;
   if (patch.title !== undefined) next.title = requireText(patch.title, 'title');
   if (patch.startTimezone !== undefined) next.startTimezone = patch.startTimezone;
@@ -127,6 +185,7 @@ export async function updatePlanEvent(
     if (patch.startTimezone !== undefined) mirror.timezone = updated.startTimezone;
     if (patch.location !== undefined) mirror.location = updated.location;
     if (patch.reference !== undefined) mirror.reference = updated.reference;
+    // Les points GPS ne concernent que l'événement : un billet n'en porte pas.
     if (Object.keys(mirror).length > 0) db.update('tickets', ticket.id, mirror);
   }
 

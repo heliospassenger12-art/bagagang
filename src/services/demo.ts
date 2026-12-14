@@ -360,6 +360,11 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     notes: 'Rendez-vous à 5 h 30 devant les bornes d’enregistrement.',
     ticketId: null,
     reminders: remindersFor('flight'),
+    // Points GPS : l'aéroport de départ et celui d'arrivée (le trajet se dessine sur l'itinéraire).
+    latitude: 49.0097,
+    longitude: 2.5479,
+    endLatitude: 41.8003,
+    endLongitude: 12.2389,
     ownerId: lea.id,
     visibility: 'group',
     sharedWith: [],
@@ -379,12 +384,96 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     notes: 'Boîte à clés : le code est dans le message de l’hôte. À partager au groupe une fois confirmé.',
     ticketId: null,
     reminders: remindersFor('lodging'),
+    latitude: 41.8896,
+    longitude: 12.47,
     ownerId,
     visibility: 'private',
     sharedWith: [],
   };
   db.insert('planEvents', flight);
   db.insert('planEvents', lodging);
+
+  // Visites placées sur la carte : l'itinéraire de Rome est parlant dès l'ouverture (samedi et dimanche).
+  const saturday = addDays(friday, 1);
+  const visit = (
+    title: string,
+    day: ISODate,
+    from: [number, number],
+    to: [number, number],
+    location: string,
+    point: [number, number],
+    owner: ID,
+    visibility: 'private' | 'group',
+    notes: string,
+  ): PlanEvent => ({
+    ...newEntity(),
+    tripId,
+    type: 'activity',
+    title,
+    startsAt: instant(day, from[0], from[1], ROME),
+    startTimezone: ROME,
+    endsAt: instant(day, to[0], to[1], ROME),
+    endTimezone: ROME,
+    location,
+    endLocation: '',
+    reference: '',
+    notes,
+    ticketId: null,
+    reminders: remindersFor('activity'),
+    latitude: point[0],
+    longitude: point[1],
+    ownerId: owner,
+    visibility,
+    sharedWith: [],
+  });
+  const visits: PlanEvent[] = [
+    visit(
+      'Visite du Colisée',
+      saturday,
+      [10, 0],
+      [12, 0],
+      'Colisée, Piazza del Colosseo',
+      [41.8902, 12.4922],
+      malik.id,
+      'group',
+      'Entrée par la porte « Sperone Valadier ». Prévoir de l’eau.',
+    ),
+    // Privée : seule l'identité propriétaire la voit, et la numérotation des autres n'en garde aucune trace.
+    visit(
+      'Pause au Panthéon',
+      saturday,
+      [15, 0],
+      [15, 45],
+      'Panthéon, Piazza della Rotonda',
+      [41.8986, 12.4769],
+      ownerId,
+      'private',
+      'Idée perso : un café en terrasse sur la place avant de rejoindre les autres.',
+    ),
+    visit(
+      'Fontaine de Trevi',
+      saturday,
+      [17, 30],
+      [18, 15],
+      'Fontaine de Trevi, Piazza di Trevi',
+      [41.9009, 12.4833],
+      chloe.id,
+      'group',
+      'Une pièce par personne, par-dessus l’épaule.',
+    ),
+    visit(
+      'Musées du Vatican',
+      sunday,
+      [9, 0],
+      [12, 0],
+      'Musées du Vatican, Viale Vaticano',
+      [41.9065, 12.4536],
+      malik.id,
+      'group',
+      'Billets coupe-file à l’ouverture, chapelle Sixtine en dernier.',
+    ),
+  ];
+  for (const event of visits) db.insert('planEvents', event);
 
   // --- Billet (sans fichier : seulement les informations et un QR code) -----
   const ticket: Ticket = {

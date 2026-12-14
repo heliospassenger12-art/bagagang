@@ -5,23 +5,30 @@ import { StyleSheet, View } from 'react-native';
 import type { TripContext } from '@/data/hooks';
 import {
   deviceTimeZone,
+  formatDayShort,
   parseISODate,
   pickerDateToUtc,
   pickerDateToUtcKeeping,
   todayISO,
   utcToPickerDate,
   timeZoneLabel,
+  zonedDayOf,
 } from '@/domain/dates';
+import { endPointOf, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
-import type { PlanEvent, PlanEventType, TimeZone, Trip } from '@/domain/types';
+import type { ISODate, PlanEvent, PlanEventType, TimeZone, Trip } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
+import { itineraryPath } from '@/features/itinerary/itineraryPaths';
+import type { PointSource } from '@/features/itinerary/PointChooser';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { Button, Chip, DateField, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
-import { goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
+import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
 import { isTransport, PLAN_TYPES, sortReminders, type ReminderDraft } from './planModel';
 import { RemindersEditor } from './RemindersEditor';
 import { ShareCard } from './ShareCard';
@@ -33,12 +40,27 @@ export interface PlanEventFormProps {
   event?: PlanEvent;
   /** Appelé après l'enregistrement d'une modification (ou son abandon) : l'écran de détail reprend la main. */
   onDone?: () => void;
+  /** Valeurs proposées à la création (étape ajoutée depuis l'itinéraire). */
+  preset?: PlanEventPreset;
+  /** D'où vient la création : `itinerary` adapte les titres et ramène à l'itinéraire une fois l'étape créée. */
+  origin?: 'planning' | 'itinerary';
 }
 
-/** Date proposée à la création : le premier jour du voyage à 9 h (rien si le voyage est terminé). */
-function defaultStart(trip: Trip): Date | null {
-  if (trip.endDate < todayISO()) return null;
-  const date = parseISODate(trip.startDate);
+export interface PlanEventPreset {
+  type?: PlanEventType;
+  /** Jour choisi dans l'itinéraire : l'heure reste à régler. */
+  day?: ISODate | null;
+  /** Point GPS choisi sur la carte (appui long). */
+  point?: GeoPoint | null;
+}
+
+/**
+ * Date proposée à la création : le jour demandé, sinon le premier jour du voyage, à 9 h
+ * (rien si le voyage est terminé et qu'aucun jour n'est demandé).
+ */
+function defaultStart(trip: Trip, day?: ISODate | null): Date | null {
+  if (!day && trip.endDate < todayISO()) return null;
+  const date = parseISODate(day || trip.startDate);
   if (Number.isNaN(date.getTime())) return null;
   date.setHours(9, 0, 0, 0);
   return date;
@@ -52,20 +74,24 @@ function defaultStart(trip: Trip): Date | null {
  * (`pickerDateToUtc`) avec le fuseau choisi juste en dessous.
  * Un nouvel événement est PRIVÉ par défaut.
  */
-export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
+export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' }: PlanEventFormProps) {
   const { tripId, trip, me, members } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
   const editing = !!event;
+  const fromItinerary = origin === 'itinerary' && !editing;
   const phoneTz = useMemo(() => deviceTimeZone(), []);
+  const initialType: PlanEventType = event?.type ?? preset?.type ?? 'flight';
 
-  const [type, setType] = useState<PlanEventType>(event?.type ?? 'flight');
+  const [type, setType] = useState<PlanEventType>(initialType);
   const [title, setTitle] = useState(event?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [startTz, setStartTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
   const [start, setStart] = useState<Date | null>(() =>
-    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip),
+    event ? utcToPickerDate(event.startsAt, event.startTimezone) : defaultStart(trip, preset?.day),
   );
+  // Jour repris de l'itinéraire : on rappelle que l'heure reste à régler, jusqu'à ce qu'elle le soit.
+  const [startTouched, setStartTouched] = useState(false);
   const [startError, setStartError] = useState<string | undefined>(undefined);
   const [endTz, setEndTz] = useState<TimeZone>(event?.endTimezone ?? event?.startTimezone ?? trip.timezone);
   // Tant que le fuseau d'arrivée n'a pas été choisi à la main, il suit celui du départ.
@@ -82,11 +108,14 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
     sortReminders(
       event
         ? event.reminders.map((reminder) => ({ offsetMinutes: reminder.offsetMinutes, label: reminder.label }))
-        : defaultReminders('flight'),
+        : defaultReminders(initialType),
     ),
   );
   // En création, les rappels conseillés suivent le type tant qu'on n'y a pas touché.
   const [remindersTouched, setRemindersTouched] = useState(editing);
+  // Points GPS (facultatifs) : le lieu, ou le départ et l'arrivée d'un transport.
+  const [startPoint, setStartPoint] = useState<GeoPoint | null>(() => (event ? startPointOf(event) : preset?.point ?? null));
+  const [endPoint, setEndPoint] = useState<GeoPoint | null>(() => (event ? endPointOf(event) : null));
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [saving, setSaving] = useState(false);
 
@@ -106,7 +135,23 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
 
   const leave = () => {
     if (onDone) onDone();
-    else goBackOr(planningPath(tripId));
+    else goBackOr(fromItinerary ? itineraryPath(tripId) : planningPath(tripId));
+  };
+
+  /**
+   * Un point vient d'être choisi sur la carte ou par la position : si le champ « Lieu » est vide,
+   * on le complète avec l'adresse que le téléphone connaît (rien dans un navigateur ou hors ligne).
+   */
+  const fillPlace = async (point: GeoPoint | null, source: PointSource, which: 'start' | 'end') => {
+    if (!point || (source !== 'map' && source !== 'position')) return;
+    if ((which === 'start' ? location : endLocation).trim().length > 0) return;
+    const address = await reverseGeocode(point);
+    if (!address) return;
+    // Mise à jour « si toujours vide » : on n'écrase jamais ce qui a été tapé pendant la recherche.
+    const fill = (current: string) => (current.trim().length > 0 ? current : address);
+    if (which === 'start') setLocation(fill);
+    else setEndLocation(fill);
+    toast.show(t('planning.gps.placeFilled'), { icon: 'location-outline' });
   };
 
   const submit = async () => {
@@ -149,6 +194,11 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
       reference,
       notes,
       reminders,
+      latitude: startPoint ? startPoint.latitude : null,
+      longitude: startPoint ? startPoint.longitude : null,
+      // Seul un transport a un point d'arrivée.
+      endLatitude: transport && endPoint ? endPoint.latitude : null,
+      endLongitude: transport && endPoint ? endPoint.longitude : null,
     };
     try {
       if (event) {
@@ -159,9 +209,18 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
       } else {
         const created = await createPlanEvent(tripId, { ...input, share }, me.id);
         haptics.success();
-        toast.show(t('planning.form.created'), { tone: 'success' });
-        // `replace` : le bouton retour de la fiche ramène au planning, pas à ce formulaire.
-        router.replace(planEventPath(tripId, created.id));
+        if (fromItinerary) {
+          // Retour à l'itinéraire : l'étape y apparaît, au jour indiqué par le message.
+          toast.show(
+            t('itinerary.add.createdOn', { date: capitalize(formatDayShort(zonedDayOf(created.startsAt, created.startTimezone))) }),
+            { tone: 'success', icon: 'location' },
+          );
+          leave();
+        } else {
+          toast.show(t('planning.form.created'), { tone: 'success' });
+          // `replace` : le bouton retour de la fiche ramène au planning, pas à ce formulaire.
+          router.replace(planEventPath(tripId, created.id));
+        }
       }
     } catch (error) {
       setSaving(false);
@@ -176,10 +235,21 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('planning.form.editTitle') : t('planning.form.createTitle')} back={leave} />}
+      header={
+        <ScreenHeader
+          title={
+            editing
+              ? t('planning.form.editTitle')
+              : fromItinerary
+                ? t('itinerary.add.formTitle')
+                : t('planning.form.createTitle')
+          }
+          back={leave}
+        />
+      }
       footer={
         <Button
-          title={editing ? t('planning.form.save') : t('planning.form.create')}
+          title={editing ? t('planning.form.save') : fromItinerary ? t('itinerary.add.submit') : t('planning.form.create')}
           onPress={submit}
           loading={saving}
           fullWidth
@@ -228,10 +298,12 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
             value={start}
             onChange={(date) => {
               setStart(date);
+              setStartTouched(true);
               setStartError(undefined);
               setEndError(undefined);
             }}
             error={startError}
+            helper={!editing && preset?.day && !startTouched ? t('planning.form.startPresetHelper') : undefined}
             testID="plan-form-start"
           />
           <TimeZoneField
@@ -308,6 +380,23 @@ export function PlanEventForm({ ctx, event, onDone }: PlanEventFormProps) {
             testID="plan-form-end-location"
           />
         ) : null}
+
+        <GpsPointSection
+          transport={transport}
+          start={startPoint}
+          end={endPoint}
+          onStartChange={(point, source) => {
+            setStartPoint(point);
+            void fillPlace(point, source, 'start');
+          }}
+          onEndChange={(point, source) => {
+            setEndPoint(point);
+            void fillPlace(point, source, 'end');
+          }}
+          location={location}
+          endLocation={endLocation}
+          around={null}
+        />
 
         <TextField
           label={t('planning.form.referenceLabel')}
