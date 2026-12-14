@@ -518,6 +518,7 @@ create table montages (
   intro                 text not null default '',
   status                montage_status not null default 'draft',
   exported_at           timestamptz,
+  export_album_name     text, -- album créé dans l'app Photos au dernier envoi (null : aucun album dédié)
   result_file           text, -- vidéo terminée (Supabase Storage)
   result_thumbnail_file text,
   result_duration_ms    integer check (result_duration_ms is null or result_duration_ms >= 0),

@@ -373,6 +373,11 @@ export interface Montage extends BaseEntity, Shareable {
   intro: string;
   status: MontageStatus;
   exportedAt: ISODateTime | null;
+  /**
+   * Nom de l'album créé dans l'app Photos lors du dernier envoi (« Escale – Souvenirs de Rome »).
+   * Absent ou `null` : pas encore envoyé, ou médias enregistrés dans Photos SANS album dédié.
+   */
+  exportAlbumName?: string | null;
   /** Vidéo terminée, rapportée depuis la photothèque (chemins relatifs). */
   resultFile: string | null;
   resultThumbnailFile: string | null;
