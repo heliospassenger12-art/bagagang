@@ -39,6 +39,7 @@ import type {
 } from '@/domain/types';
 
 import { ServiceError } from './errors';
+import { seedDemoPostcards } from './postcards';
 import { syncRemindersForCurrentUser } from './reminderSync';
 import { ensureSimulatedTravelers } from './users';
 
@@ -553,6 +554,13 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     readBy: othersOnly,
   });
   addMessage(12, lea.id, 'N’oubliez pas vos pièces d’identité 😅', { readBy: othersOnly });
+
+  // Deux cartes postales d'exemple (une privée, une partagée avec le groupe).
+  try {
+    await seedDemoPostcards(trip.id, ownerId);
+  } catch {
+    // Les cartes d'exemple sont un bonus : le voyage de démonstration se charge quand même.
+  }
 
   // Le planning contient des rappels : on met à jour les notifications du téléphone.
   await syncRemindersForCurrentUser();

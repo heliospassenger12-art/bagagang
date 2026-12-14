@@ -13,6 +13,7 @@ export interface CaptureViewOptions {
   height?: number;
   format?: 'jpg' | 'png';
   quality?: number;
+  expectedPixels?: number;
 }
 
 export const canCaptureViews = false;
