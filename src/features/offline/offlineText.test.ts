@@ -3,7 +3,7 @@ import { OFFLINE_CATEGORIES } from '@/domain/offline';
 import { t } from '@/i18n';
 
 import { bookletLabels } from './bookletLabels';
-import { CATEGORY_TEXT, categoryDetail, checkedWhen, missingFileLabel } from './offlineText';
+import { CATEGORY_TEXT, categoryDetail, checkedWhen, missingFileLabel, NETWORK_NEEDS } from './offlineText';
 
 function category(overrides: Partial<OfflineCategoryReport>): OfflineCategoryReport {
   return {
@@ -31,6 +31,27 @@ describe('textes de l’écran Hors ligne', () => {
       expect(categoryDetail(category({ id, count: 1, innerCount: 1, fileCount: 1 }))).not.toContain('offline.');
       expect(categoryDetail(category({ id, count: 3, innerCount: 5, fileCount: 2 }))).not.toContain('offline.');
     }
+  });
+
+  it('« Ce qui demande du réseau » cite aussi Plans / Google Maps et le partage vers une autre app', () => {
+    const ids = NETWORK_NEEDS.map((need) => need.id);
+    expect(ids).toEqual(['map', 'geocoding', 'map-apps', 'postcard', 'share-out', 'calls', 'capcut']);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const need of NETWORK_NEEDS) {
+      expect(need.icon).toBeTruthy();
+      expect(t(need.title)).not.toBe(need.title);
+      expect(t(need.hint)).not.toBe(need.hint);
+    }
+    const byId = (id: string) => NETWORK_NEEDS.find((need) => need.id === id);
+    const mapApps = byId('map-apps');
+    expect(mapApps && t(mapApps.title)).toContain('Plans ou Google Maps');
+    expect(mapApps && t(mapApps.hint)).toContain('« Y aller »');
+    expect(mapApps && t(mapApps.hint)).toContain('téléchargée');
+    const shareOut = byId('share-out');
+    expect(shareOut && t(shareOut.hint)).toContain('WhatsApp, Mail');
+    // Sans réseau, on ne conseille plus de viser un point sur une carte sans fond.
+    expect(t('offline.needsNetwork.geocodingHint')).not.toContain('à la main');
+    expect(t('offline.needsNetwork.geocodingHint')).toContain('Ma position actuelle');
   });
 
   it('détaille une rubrique : éléments, détail, fichiers', () => {

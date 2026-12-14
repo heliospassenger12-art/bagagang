@@ -14,9 +14,12 @@ import {
   isSendChannel,
   needsResize,
   postcardFileBaseName,
+  postcardRenderFonts,
   recipientFirstName,
   sortedSends,
 } from './postcardDelivery';
+import { createBlankDesign, defaultStickerLayer, defaultTextLayer, type PostcardDesign } from './postcards';
+import { buildTemplateDesign, POSTCARD_TEMPLATE_IDS } from './postcardTemplates';
 import type { PostcardSend } from './types';
 
 function send(id: string, sentAt: string, overrides: Partial<PostcardSend> = {}): PostcardSend {
@@ -63,6 +66,78 @@ describe('images finales', () => {
     expect(captureSettleMs(50)).toBe(2400);
     expect(captureSettleMs(Number.NaN)).toBe(600);
     expect(captureSettleMs(-3)).toBe(600);
+  });
+});
+
+describe('polices à attendre avant d’enregistrer les images', () => {
+  /** Carte sans aucun texte : ni message, ni cachet, ni timbre écrit. */
+  function silentDesign(): PostcardDesign {
+    const design = createBlankDesign();
+    design.back.postmark.enabled = false;
+    return design;
+  }
+
+  it('une carte sans texte, ou écrite dans la police du téléphone, n’attend aucune police', () => {
+    expect(postcardRenderFonts(createBlankDesign())).toEqual([]);
+    const design = silentDesign();
+    design.front.layers = [{ ...defaultTextLayer('t1'), text: 'Bons baisers', font: 'system' }];
+    design.back.font = 'system';
+    design.back.message = 'Il fait beau.';
+    expect(postcardRenderFonts(design)).toEqual([]);
+  });
+
+  it('recto : la police de chaque calque texte ÉCRIT, et celle des autocollants à texte', () => {
+    const design = silentDesign();
+    design.front.layers = [
+      { ...defaultTextLayer('t1'), text: 'Roma', font: 'pacifico' },
+      // Calque vide : rien n'est écrit, sa police ne compte pas.
+      { ...defaultTextLayer('t2'), text: '   ', font: 'marker' },
+      { ...defaultStickerLayer('s1'), art: 'seal', text: 'Roma', subtext: '12 mai' },
+      // Un cœur ne porte pas de texte, même si un vieux texte traîne.
+      { ...defaultStickerLayer('s2'), art: 'heart', text: 'oublié' },
+      { ...defaultStickerLayer('s3'), art: 'bubble', text: 'Ciao' },
+    ];
+    expect(postcardRenderFonts(design)).toEqual(['caveat', 'pacifico', 'bebas', 'elite']);
+  });
+
+  it('verso : police du message (dès qu’un texte est écrit) et décors (timbre, cachet, « PAR AVION »)', () => {
+    const design = silentDesign();
+    design.back.font = 'dancing';
+    expect(postcardRenderFonts(design)).toEqual([]);
+    design.back.recipient = { name: '', lines: ['', '12 rue des Lilas'] };
+    expect(postcardRenderFonts(design)).toEqual(['dancing']);
+    design.back.airmail = true;
+    expect(postcardRenderFonts(design)).toEqual(['bebas', 'dancing']);
+
+    const decor = silentDesign();
+    decor.back.stamp = { ...decor.back.stamp, label: 'Roma' };
+    decor.back.postmark = { ...decor.back.postmark, enabled: true, date: '12.05.27' };
+    expect(postcardRenderFonts(decor)).toEqual(['bebas', 'elite']);
+    // Sans timbre ni cachet, leurs textes ne sont pas dessinés.
+    decor.back.stamp = { ...decor.back.stamp, mode: 'none' };
+    decor.back.postmark = { ...decor.back.postmark, enabled: false };
+    expect(postcardRenderFonts(decor)).toEqual([]);
+  });
+
+  it('un message écrit dans la police par défaut du verso (Caveat) l’attend ; chaque modèle attend des polices', () => {
+    const design = createBlankDesign();
+    design.back.message = 'Coucou de Rome !';
+    expect(postcardRenderFonts(design)).toContain('caveat');
+    const ctx = {
+      destination: 'Rome',
+      dateLabel: 'mai 2027',
+      dayLabel: '12.05.2027',
+      name: 'Léa',
+      lead: 'Bons baisers de',
+      greeting: 'Bons baisers de Rome',
+      closing: 'Je vous embrasse,',
+      stampValue: 'Lettre verte',
+    };
+    for (const id of POSTCARD_TEMPLATE_IDS) {
+      const fonts = postcardRenderFonts(buildTemplateDesign(id, ctx));
+      expect(`${id}:${fonts.length > 0}`).toBe(`${id}:true`);
+      expect(fonts).not.toContain('system');
+    }
   });
 });
 

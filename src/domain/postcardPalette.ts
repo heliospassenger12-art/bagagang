@@ -82,6 +82,24 @@ export function hslToHex(hue: number, saturation: number, lightness: number): st
   return toHex({ r: (r + m) * 255, g: (g + m) * 255, b: (b + m) * 255 });
 }
 
+/** L'inverse de `hslToHex` : `#RRGGBB` vers teinte (0–360), saturation et luminosité (0–100). */
+export function hexToHsl(hex: string): { hue: number; saturation: number; lightness: number } {
+  const { r, g, b } = parseHex(hex);
+  const [red, green, blue] = [r / 255, g / 255, b / 255];
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const chroma = max - min;
+  const lightness = (max + min) / 2;
+  const saturation = chroma === 0 ? 0 : chroma / (1 - Math.abs(2 * lightness - 1));
+  let hue = 0;
+  if (chroma > 0) {
+    if (max === red) hue = 60 * (((green - blue) / chroma + 6) % 6);
+    else if (max === green) hue = 60 * ((blue - red) / chroma + 2);
+    else hue = 60 * ((red - green) / chroma + 4);
+  }
+  return { hue, saturation: saturation * 100, lightness: lightness * 100 };
+}
+
 // ---------------------------------------------------------------------------
 // Palettes proposées
 // ---------------------------------------------------------------------------

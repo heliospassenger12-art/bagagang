@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { CARD_WHITE, inkOn } from '@/domain/postcardPalette';
-import { STICKER_META } from '@/domain/postcardStickers';
+import { STICKER_META, stickerTextFont } from '@/domain/postcardStickers';
 import type { CardSize, PostcardStickerLayer } from '@/domain/postcards';
 
 import { StickerArt } from './ArtSvg';
@@ -46,7 +46,8 @@ export const StickerLayerView = memo(function StickerLayerView({ layer, card, fo
   // Le tampon est un trait d'encre sur la photo : son texte prend sa couleur. Ailleurs, le texte
   // doit se lire SUR la couleur de l'autocollant.
   const ink = layer.art === 'seal' ? layer.color : inkOn(layer.color);
-  const font = layer.art === 'seal' ? 'bebas' : layer.art === 'bubble' ? 'caveat' : 'pacifico';
+  // Même règle que `postcardRenderFonts` (les polices à attendre avant d'enregistrer les images).
+  const font = stickerTextFont(layer.art);
 
   let labels = null;
   if (box && (text !== '' || subtext !== '')) {

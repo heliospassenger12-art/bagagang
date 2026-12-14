@@ -24,6 +24,7 @@ import { saveToPhotoLibrary } from './media';
 import * as delivery from './postcardDelivery';
 import * as postcards from './postcards';
 import { shareFile } from './share';
+import { removeMember } from './trips';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -53,6 +54,11 @@ jest.mock('./media', () => ({
   saveToPhotoLibrary: jest.fn(async (paths: string[]) => ({ status: 'ok', saved: paths.length, failed: 0 })),
 }));
 jest.mock('./share', () => ({ shareFile: jest.fn(async () => ({ status: 'shared' })) }));
+// Retirer un participant reprogramme les rappels : pas de vraies notifications dans les tests.
+jest.mock('./notifications', () => ({
+  syncScheduledReminders: jest.fn(async () => ({ permission: 'granted', scheduled: 0, cancelled: 0, skipped: 0 })),
+  cancelAllReminders: jest.fn(async () => undefined),
+}));
 jest.mock('expo-sms', () => ({
   isAvailableAsync: jest.fn(async () => true),
   sendSMSAsync: jest.fn(async () => ({ result: 'sent' })),
@@ -262,6 +268,21 @@ describe('seul l’auteur fait sortir une carte de l’app', () => {
     await expectError(delivery.sharePostcardImage(mine.id, { image: 'front', labels: LABELS }, 'lea'), 'forbidden');
     await expectError(delivery.savePostcardToPhotos(mine.id, 'lea'), 'forbidden');
     expectNothingLeft();
+  });
+
+  it.each(actions)('%s : la carte d’un participant retiré ne passe à personne, rien ne sort', async (_label, run) => {
+    const hers = await card('lea', { share: GROUP });
+    await postcards.recordPostcardSend(hers.id, { recipientName: 'Maman', channel: 'message' }, 'lea');
+    // « me » a créé le voyage : c'est lui qui aurait hérité de la carte.
+    await removeMember(TRIP, 'lea', 'me');
+    const before = db.get('postcards', hers.id);
+    expect(before).toMatchObject({ ownerId: 'lea', visibility: 'group' });
+    jest.clearAllMocks();
+    await expectError(run(hers.id, 'me'), 'forbidden');
+    await expectError(run(hers.id, 'malik'), 'forbidden');
+    expectNothingLeft();
+    expect(importFileMock).not.toHaveBeenCalled();
+    expect(db.get('postcards', hers.id)).toEqual(before);
   });
 });
 

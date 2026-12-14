@@ -82,6 +82,16 @@ export function eventPoints(event: EventPlace): GeoPoint[] {
   return [startPointOf(event), endPointOf(event)].filter((point): point is GeoPoint => point !== null);
 }
 
+/**
+ * L'étape est-elle « sur la carte » ? Oui dès qu'elle a un point : son lieu (ou départ), ou
+ * l'arrivée d'un transport (on peut placer l'arrivée d'un vol avant son départ). Une activité n'a
+ * pas d'arrivée : une ancienne arrivée restée en base ne compte pas. Règle UNIQUE, partagée par
+ * l'itinéraire et l'écran Hors ligne, qui affichent tous deux « {count} sur la carte ».
+ */
+export function isPlaced(event: EventPlace): boolean {
+  return startPointOf(event) !== null || endPointOf(event) !== null;
+}
+
 /** Ce qu'il reste à placer : le lieu, et l'arrivée s'il s'agit d'un transport. */
 export function missingPoints(event: EventPlace): { start: boolean; end: boolean } {
   return { start: startPointOf(event) === null, end: isTransport(event.type) && endPointOf(event) === null };
@@ -199,8 +209,9 @@ export function sequenceSteps(events: readonly PlanEvent[]): StepSequence {
     let previousNumber: number | null = null;
     let legMeters: number | null = null;
 
+    // Compteur « sur la carte » : même règle que l'écran Hors ligne (`isPlaced`).
+    if (isPlaced(event)) placedCount += 1;
     if (entry && exit) {
-      placedCount += 1;
       if (previous) {
         distanceFromPrevious = haversineMeters(previous.point, entry);
         previousNumber = previous.number;

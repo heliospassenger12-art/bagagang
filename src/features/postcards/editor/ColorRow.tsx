@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { colorNameOf } from '@/domain/colorNames';
 import { POSTCARD_COLORS, POSTCARD_SHADES, luminanceOf } from '@/domain/postcardPalette';
 import { t } from '@/i18n';
 import { Icon, Sheet, Text, a11yState, useTheme } from '@/ui';
@@ -16,14 +17,23 @@ export interface ColorRowProps {
 
 const SWATCH = 32;
 
+/** Nom d'une couleur tel que VoiceOver le lit (« bleu foncé »), jamais son code (« #1D3FA6 »). */
+function spokenColor(color: string): string {
+  const { hue, shade } = colorNameOf(color);
+  return t(`postcards.editor.colorNames.shades.${shade}`, { hue: t(`postcards.editor.colorNames.hues.${hue}`) });
+}
+
 /** Pastille de couleur : cercle de 32 pt dans une zone de toucher de 44 pt. */
 function Swatch({
   color,
+  label,
   selected,
   onPress,
   testID,
 }: {
   color: string;
+  /** Texte lu par VoiceOver (nom de la rangée et nom de la couleur). */
+  label: string;
   selected: boolean;
   onPress: () => void;
   testID?: string;
@@ -34,7 +44,7 @@ function Swatch({
       onPress={onPress}
       style={styles.touch}
       accessibilityRole="button"
-      accessibilityLabel={t('postcards.editor.controls.color', { color })}
+      accessibilityLabel={label}
       {...a11yState({ selected })}
       testID={testID}>
       <View style={[styles.ring, { borderColor: selected ? colors.primary : 'transparent' }]}>
@@ -68,11 +78,19 @@ export function ColorRow({ label, value, onChange, colors: palette = POSTCARD_CO
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" testID={testID}>
         {/* Couleur actuelle hors palette (choisie au nuancier) : on la montre en premier. */}
-        {!known ? <Swatch color={current} selected onPress={() => setOpen(true)} /> : null}
+        {!known ? (
+          <Swatch
+            color={current}
+            label={t('postcards.editor.controls.customColor', { label, name: spokenColor(current) })}
+            selected
+            onPress={() => setOpen(true)}
+          />
+        ) : null}
         {palette.map((color) => (
           <Swatch
             key={color}
             color={color}
+            label={t('postcards.editor.controls.color', { label, name: spokenColor(color) })}
             selected={color.toUpperCase() === current}
             onPress={() => onChange(color)}
             testID={testID ? `${testID}-${color.replace('#', '')}` : undefined}
@@ -108,7 +126,7 @@ export function ColorRow({ label, value, onChange, colors: palette = POSTCARD_CO
                       { backgroundColor: color, borderColor: selected ? colors.primary : colors.border, borderWidth: selected ? 3 : StyleSheet.hairlineWidth },
                     ]}
                     accessibilityRole="button"
-                    accessibilityLabel={t('postcards.editor.controls.color', { color })}
+                    accessibilityLabel={t('postcards.editor.controls.color', { label, name: spokenColor(color) })}
                     {...a11yState({ selected })}
                   />
                 );

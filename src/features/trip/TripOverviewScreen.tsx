@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
+import { useRows } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { countdownLabel, formatDateRange, timeZoneLabel, tripDurationDays } from '@/domain/dates';
@@ -36,6 +37,7 @@ import {
 
 import { CurrentUserChip } from './CurrentUserChip';
 import { IdentitySwitcher } from './IdentitySwitcher';
+import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
 const COVER_HEIGHT = 220;
@@ -58,6 +60,11 @@ export function TripOverviewScreen() {
   const context = useTripContext();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const { colors, spacing, radius } = theme;
+  // Cartes postales et montages cités dans la confirmation de suppression : `tripDeleteMessage` ne
+  // compte que ceux que l'identité affichée voit, jamais les éléments privés d'un autre participant.
+  const viewedTripId = context?.tripId ?? null;
+  const tripPostcards = useRows('postcards', (row) => row.tripId === viewedTripId, [viewedTripId]);
+  const tripMontages = useRows('montages', (row) => row.tripId === viewedTripId, [viewedTripId]);
 
   if (!context) return <TripUnavailable edges={['top']} />;
   const { trip, tripId, me, members, usersById } = context;
@@ -72,7 +79,7 @@ export function TripOverviewScreen() {
   const removeTrip = async () => {
     const confirmed = await confirm({
       title: t('trip.overview.deleteConfirmTitle', { name: trip.name }),
-      message: t('trip.overview.deleteConfirmMessage'),
+      message: tripDeleteMessage(trip, me.id, { postcards: tripPostcards, montages: tripMontages }),
       confirmLabel: t('common.delete'),
       destructive: true,
     });

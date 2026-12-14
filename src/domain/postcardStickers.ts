@@ -2,7 +2,7 @@
  * Catalogue des autocollants et des timbres (les dessins eux-mêmes sont dans le rendu), palette
  * d'émojis classée, et lecture d'un émoji saisi au clavier.
  */
-import type { PostcardStampId, PostcardStickerId } from './postcards';
+import type { PostcardFontId, PostcardStampId, PostcardStickerId } from './postcards';
 
 export interface StickerBox {
   /** Zone du texte dans l'autocollant, en fraction de sa largeur et de sa hauteur. */
@@ -80,6 +80,14 @@ export const STICKER_META: Record<PostcardStickerId, StickerMeta> = {
     defaultColor: '#FFFFFF',
   },
 };
+
+/**
+ * Police du texte écrit sur un autocollant : tampon en Bebas, bulle en Caveat, bannière et ruban en
+ * Pacifico. (La seconde ligne du tampon, la date, est en Special Elite.)
+ */
+export function stickerTextFont(art: PostcardStickerId): PostcardFontId {
+  return art === 'seal' ? 'bebas' : art === 'bubble' ? 'caveat' : 'pacifico';
+}
 
 /** Couleur conseillée pour chaque dessin de timbre. */
 export const STAMP_DEFAULT_COLORS: Record<PostcardStampId, string> = {

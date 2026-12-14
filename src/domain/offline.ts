@@ -11,7 +11,7 @@
  * participant ne laisse donc aucune trace : ni dans les nombres, ni dans les tailles, ni dans la
  * liste des fichiers manquants. Le carnet de voyage (PDF) repart du même tri.
  */
-import { startPointOf } from './itinerary';
+import { isPlaced } from './itinerary';
 import { canView, canViewMedia, isTripMember } from './permissions';
 import { postcardDesignFiles } from './postcards';
 import type {
@@ -225,7 +225,8 @@ export function buildOfflineInventory(data: VisibleTripData): OfflineCategoryInv
     planning: {
       id: 'planning',
       count: data.planEvents.length,
-      innerCount: data.planEvents.filter((event) => startPointOf(event) !== null).length,
+      // « Sur la carte » : même règle que l'itinéraire (un transport placé à l'arrivée seulement compte).
+      innerCount: data.planEvents.filter(isPlaced).length,
       dataBytes: rowsBytes(data.planEvents),
       files: [],
     },

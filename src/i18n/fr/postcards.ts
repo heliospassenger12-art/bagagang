@@ -224,6 +224,17 @@ export const postcards = {
     photoRefused: 'Cette photo ne peut pas être utilisée sur une carte.',
   },
 
+  /** Photo d'album d'un autre participant : on confirme avoir son accord avant de la poser sur une carte. */
+  albumConsent: {
+    title: 'Avez-vous l’accord {de}{name} pour utiliser sa photo ?',
+    titleUnknown: 'Avez-vous l’accord de son auteur pour utiliser cette photo ?',
+    message:
+      'Cette photo n’est pas la vôtre. Une carte postale est faite pour être envoyée, partagée ou imprimée : utilisez-la seulement si son auteur est d’accord.',
+    confirm: 'J’ai son accord',
+    declinedTitle: 'Photo non placée',
+    declined: 'Sans l’accord de son auteur, la photo reste dans l’album. Choisissez un modèle : vous pourrez ajouter une autre photo ensuite.',
+  },
+
   /** Éditeur. */
   editor: {
     front: 'Recto',
@@ -282,7 +293,9 @@ export const postcards = {
       increase: 'Augmenter : {label}',
       moreColors: 'Plus de couleurs',
       shadesTitle: 'Nuancier',
-      color: 'Couleur {color}',
+      /** Pastille lue par VoiceOver : nom de la rangée puis nom de la couleur (« Couleur du texte : bleu foncé »). */
+      color: '{label} : {name}',
+      customColor: '{label} : {name} (couleur personnalisée)',
       horizontal: 'Position horizontale',
       vertical: 'Position verticale',
       rotation: 'Rotation',
@@ -293,6 +306,38 @@ export const postcards = {
       degrees: '{value}°',
       percent: '{value} %',
       resetRotation: 'Remettre droit',
+    },
+
+    /** Noms approchés des couleurs (identifiants donnés par `colorNameOf`, src/domain/colorNames.ts). */
+    colorNames: {
+      hues: {
+        white: 'blanc',
+        black: 'noir',
+        gray: 'gris',
+        cream: 'crème',
+        beige: 'beige',
+        brown: 'marron',
+        red: 'rouge',
+        orange: 'orange',
+        gold: 'doré',
+        yellow: 'jaune',
+        lime: 'vert anis',
+        green: 'vert',
+        turquoise: 'turquoise',
+        skyBlue: 'bleu ciel',
+        blue: 'bleu',
+        purple: 'violet',
+        magenta: 'magenta',
+        pink: 'rose',
+      },
+      shades: {
+        veryLight: '{hue} très clair',
+        light: '{hue} clair',
+        normal: '{hue}',
+        vivid: '{hue} vif',
+        dark: '{hue} foncé',
+        veryDark: '{hue} très foncé',
+      },
     },
 
     templates: {
@@ -327,7 +372,7 @@ export const postcards = {
       photoBy: 'Photo de {name}',
       myPhoto: 'Votre photo',
       added: 'Photo ajoutée.',
-      addedConsent: 'Photo de {name} ajoutée : pensez à lui demander son accord.',
+      addedConsent: 'Photo de {name} ajoutée, avec son accord.',
       backToSources: 'Autres sources',
     },
 
@@ -527,6 +572,9 @@ export const postcards = {
     preparing: 'Préparation des images haute définition…',
     ready: 'Images prêtes, qualité impression.',
     failed: 'Les images n’ont pas pu être préparées.',
+    // Polices de la carte pas chargées (ex. Expo Go sans réseau) : aucune image n'est faite sans elles.
+    fontsMissing:
+      'Les écritures de la carte ne sont pas chargées : les images attendent pour ne pas partir dans la mauvaise police. Reconnectez-vous puis touchez « Refaire les images » (elles se refont aussi toutes seules dès que les écritures arrivent).',
     retry: 'Refaire les images',
     wait: 'Un instant : les images de la carte se préparent.',
     notReady: 'Les images de la carte ne sont pas prêtes. Touchez « Refaire les images » sur la fiche.',

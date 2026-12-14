@@ -42,6 +42,39 @@ export const CATEGORY_TEXT: Record<OfflineCategoryId, CategoryText> = {
   montages: { icon: 'film-outline', title: 'offline.categories.montages', count: 'offline.counts.montages' },
 };
 
+export interface NetworkNeed {
+  id: string;
+  icon: IconName;
+  title: TKey;
+  hint: TKey;
+}
+
+/**
+ * Carte « Ce qui demande du réseau » : les SEULES actions de l'app qui ont besoin d'une connexion.
+ * L'écran annonce que « tout le reste marche sans » : toute nouvelle action en ligne s'ajoute ici.
+ */
+export const NETWORK_NEEDS: readonly NetworkNeed[] = [
+  { id: 'map', icon: 'map-outline', title: 'offline.needsNetwork.map', hint: 'offline.needsNetwork.mapHint' },
+  {
+    id: 'geocoding',
+    icon: 'search-outline',
+    title: 'offline.needsNetwork.geocoding',
+    hint: 'offline.needsNetwork.geocodingHint',
+  },
+  // « Y aller », « Ouvrir la journée » : liens vers Plans / Google Maps, qui calculent le trajet en ligne.
+  { id: 'map-apps', icon: 'navigate-outline', title: 'offline.needsNetwork.mapApps', hint: 'offline.needsNetwork.mapAppsHint' },
+  {
+    id: 'postcard',
+    icon: 'paper-plane-outline',
+    title: 'offline.needsNetwork.postcard',
+    hint: 'offline.needsNetwork.postcardHint',
+  },
+  // Feuille de partage du téléphone (photos, cartes postales, montages) vers WhatsApp, Mail, réseaux.
+  { id: 'share-out', icon: 'share-outline', title: 'offline.needsNetwork.shareOut', hint: 'offline.needsNetwork.shareOutHint' },
+  { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },
+  { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
+];
+
 /** « 3 listes · 24 lignes · 2 fichiers », ou « Rien pour l'instant ». */
 export function categoryDetail(category: OfflineCategoryReport): string {
   if (category.count === 0) return t('offline.categories.empty');

@@ -119,6 +119,8 @@ export const itinerary = {
     none: 'Aucun point choisi pour l’instant.',
     chosen: 'Point choisi : {coordinates}',
     confirm: 'Utiliser ce point',
+    offlineNote:
+      'Sans réseau, le fond de carte peut manquer : utilisez votre position ou saisissez les coordonnées. Les rues déjà vues avec du réseau peuvent encore s’afficher.',
     webTitle: 'Carte disponible sur le téléphone',
     webMessage:
       'Dans un navigateur, la carte interactive n’existe pas. Fermez cette fenêtre et utilisez « Saisir des coordonnées » : vous pouvez y coller un lien Plans ou Google Maps.',

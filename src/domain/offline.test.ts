@@ -1,3 +1,4 @@
+import { buildItinerary } from './itinerary';
 import {
   buildOfflineInventory,
   buildOfflineReport,
@@ -297,6 +298,20 @@ describe('buildOfflineInventory', () => {
     expect(inventory).toHaveLength(OFFLINE_CATEGORIES.length);
     expect(inventory.every((entry) => entry.count === 0 && entry.files.length === 0 && entry.dataBytes === 0)).toBe(true);
     expect(inventoryFilePaths(inventory)).toEqual([]);
+  });
+
+  it('« sur la carte » : même compte que l’itinéraire, arrivée seule comprise', () => {
+    const data = emptyTripData();
+    data.planEvents = [
+      // Vol dont seule l'arrivée est placée (Fiumicino) : il est sur la carte.
+      makeEvent({ id: 'ev-arrival-only', type: 'flight', endLatitude: 41.8, endLongitude: 12.25 }),
+      // Activité avec une vieille arrivée restée en base : une activité n'a pas d'arrivée, elle ne compte pas.
+      makeEvent({ id: 'ev-activity', type: 'activity', endLatitude: 41.9, endLongitude: 12.5, startsAt: '2027-05-12T09:00:00.000Z' }),
+      makeEvent({ id: 'ev-start', type: 'activity', latitude: 41.89, longitude: 12.49, startsAt: '2027-05-12T12:00:00.000Z' }),
+    ];
+    const planning = category(buildOfflineInventory(data), 'planning');
+    expect(planning).toMatchObject({ count: 3, innerCount: 2 });
+    expect(planning.innerCount).toBe(buildItinerary(data.planEvents, trip, 'me').all.placedCount);
   });
 
   it('tolère une carte postale au dessin abîmé', () => {

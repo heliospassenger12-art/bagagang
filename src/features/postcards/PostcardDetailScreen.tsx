@@ -303,7 +303,9 @@ function PostcardDetail({ ctx, postcard, onBack }: { ctx: TripContext; postcard:
                     renders.status === 'ready'
                       ? 'postcards.images.ready'
                       : renders.status === 'failed'
-                        ? 'postcards.images.failed'
+                        ? renders.fontsMissing
+                          ? 'postcards.images.fontsMissing'
+                          : 'postcards.images.failed'
                         : 'postcards.images.preparing',
                   )}
                 </Text>

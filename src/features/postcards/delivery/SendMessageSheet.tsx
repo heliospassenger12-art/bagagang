@@ -316,7 +316,12 @@ export function SendMessageSheet({ visible, onClose, onClosed, postcard, trip, a
           ) : null}
           {renders.status === 'failed' ? (
             <View style={{ gap: spacing.sm }}>
-              <Notice icon="warning-outline" tone="warning" lines={[t('postcards.images.failed')]} testID="postcard-send-failed" />
+              <Notice
+                icon="warning-outline"
+                tone="warning"
+                lines={[t(renders.fontsMissing ? 'postcards.images.fontsMissing' : 'postcards.images.failed')]}
+                testID="postcard-send-failed"
+              />
               <Button title={t('postcards.images.retry')} icon="refresh" variant="tonal" onPress={renders.retry} testID="postcard-send-retry" />
             </View>
           ) : null}

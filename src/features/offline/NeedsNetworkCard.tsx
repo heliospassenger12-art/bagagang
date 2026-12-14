@@ -1,35 +1,14 @@
 import { StyleSheet, View } from 'react-native';
 
-import { t, type TKey } from '@/i18n';
-import { Card, Divider, Icon, Text, useTheme, type IconName } from '@/ui';
+import { t } from '@/i18n';
+import { Card, Divider, Icon, Text, useTheme } from '@/ui';
 
-interface NetworkNeed {
-  id: string;
-  icon: IconName;
-  title: TKey;
-  hint: TKey;
-}
+import { NETWORK_NEEDS } from './offlineText';
 
-/** Les seules actions de l'app qui ont besoin d'une connexion. */
-const NEEDS: readonly NetworkNeed[] = [
-  { id: 'map', icon: 'map-outline', title: 'offline.needsNetwork.map', hint: 'offline.needsNetwork.mapHint' },
-  {
-    id: 'geocoding',
-    icon: 'search-outline',
-    title: 'offline.needsNetwork.geocoding',
-    hint: 'offline.needsNetwork.geocodingHint',
-  },
-  {
-    id: 'postcard',
-    icon: 'paper-plane-outline',
-    title: 'offline.needsNetwork.postcard',
-    hint: 'offline.needsNetwork.postcardHint',
-  },
-  { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },
-  { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
-];
-
-/** Carte « Ce qui demande du réseau » : courte liste, pour ne pas avoir de surprise en voyage. */
+/**
+ * Carte « Ce qui demande du réseau » : courte liste, pour ne pas avoir de surprise en voyage.
+ * La liste (les SEULES actions qui ont besoin d'une connexion) est tenue dans `offlineText.ts`.
+ */
 export function NeedsNetworkCard() {
   const { spacing } = useTheme();
   return (
@@ -40,7 +19,7 @@ export function NeedsNetworkCard() {
         style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: spacing.sm }}>
         {t('offline.needsNetwork.intro')}
       </Text>
-      {NEEDS.map((need, index) => (
+      {NETWORK_NEEDS.map((need, index) => (
         <View key={need.id}>
           {index > 0 ? <Divider inset={spacing.lg + 22 + spacing.md} /> : null}
           <View

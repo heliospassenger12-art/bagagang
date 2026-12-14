@@ -201,9 +201,15 @@ export const offline = {
     map: 'Fond de carte de l’itinéraire',
     mapHint: 'Les rues et le relief se chargent en ligne. La vue « Schéma » de l’itinéraire marche sans réseau.',
     geocoding: 'Recherche d’une adresse',
-    geocodingHint: 'Trouver un lieu par son nom. Sans réseau, placez le point à la main ou saisissez ses coordonnées.',
+    geocodingHint:
+      'Trouver un lieu par son nom. Sans réseau, utilisez « Ma position actuelle » ou saisissez ses coordonnées : le fond de carte peut manquer pour viser un lieu.',
+    mapApps: 'Ouvrir un trajet dans Plans ou Google Maps',
+    mapAppsHint:
+      '« Y aller » et « Ouvrir la journée » calculent le trajet en ligne, sauf si la carte de la région est téléchargée dans ces apps.',
     postcard: 'Envoi d’une carte postale par message',
     postcardHint: 'La carte se crée et s’enregistre sans réseau ; seul l’envoi attend la connexion.',
+    shareOut: 'Partager vers une autre app',
+    shareOutHint: 'WhatsApp, Mail, réseaux sociaux : le partage se prépare sans réseau et part au retour de la connexion.',
     calls: 'Appels entre voyageurs',
     callsHint: 'FaceTime et WhatsApp passent par Internet ; un appel téléphonique demande du réseau mobile.',
     capcut: 'Montage dans CapCut',

@@ -14,6 +14,7 @@ import {
   googleMapsPlaceUrl,
   googleMapsRouteUrl,
   haversineMeters,
+  isPlaced,
   isTransport,
   isValidLatitude,
   isValidLongitude,
@@ -112,6 +113,23 @@ describe('points GPS', () => {
     expect(missingPoints(makeEvent({ type: 'lodging' }))).toEqual({ start: true, end: false });
     // Une moitié de point (latitude seule) n'est pas un point.
     expect(startPointOf(makeEvent({ latitude: 41.9, longitude: null }))).toBeNull();
+  });
+
+  it('« sur la carte » : un point suffit, l’arrivée seule d’un transport aussi (règle de l’écran Hors ligne)', () => {
+    expect(isPlaced(makeEvent({ type: 'flight', ...to(FIUMICINO) }))).toBe(true);
+    expect(isPlaced(makeEvent({ type: 'flight', ...at(CDG) }))).toBe(true);
+    expect(isPlaced(makeEvent({ type: 'activity', ...at(COLISEE) }))).toBe(true);
+    // Une activité n'a pas d'arrivée : une vieille arrivée restée en base ne la place pas.
+    expect(isPlaced(makeEvent({ type: 'activity', ...to(TREVI) }))).toBe(false);
+    expect(isPlaced(makeEvent({ type: 'train' }))).toBe(false);
+    // Le compteur de l'itinéraire suit exactement la même règle.
+    const events = [
+      step('2027-05-12', '05:10', { type: 'flight', ...to(FIUMICINO) }),
+      step('2027-05-12', '09:00', { type: 'activity', ...to(TREVI) }),
+      step('2027-05-12', '11:00', at(COLISEE)),
+    ];
+    expect(sequenceSteps(events).placedCount).toBe(events.filter(isPlaced).length);
+    expect(events.filter(isPlaced)).toHaveLength(2);
   });
 
   it('reconnaît les transports', () => {

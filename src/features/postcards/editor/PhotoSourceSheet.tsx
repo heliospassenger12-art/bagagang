@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
@@ -17,6 +17,8 @@ import {
   type PostcardPickResult,
 } from '@/services/postcards';
 import { Button, EmptyState, Icon, ListRow, Sheet, Text, useTheme, useToast } from '@/ui';
+
+import { askAlbumPhotoConsent } from '../albumPhotoConsent';
 
 export interface PhotoSourceSheetProps {
   visible: boolean;
@@ -36,6 +38,12 @@ interface Choice {
   authorName: string | null;
 }
 
+/** Une rangée de la grille : la liste ne crée que les rangées proches de l'écran. */
+interface Row {
+  key: string;
+  items: Choice[];
+}
+
 const COLUMNS = 3;
 const GAP = 4;
 
@@ -44,19 +52,65 @@ function time(value: string): number {
   return Number.isNaN(parsed) ? 0 : parsed;
 }
 
+interface AlbumPhotoTileProps {
+  choice: Choice;
+  size: number;
+  disabled: boolean;
+  onPick: (choice: Choice) => void;
+}
+
+/** Vignette d'une photo d'album ; celle d'un autre participant garde son prénom bien visible. */
+const AlbumPhotoTile = memo(function AlbumPhotoTile({ choice, size, disabled, onPick }: AlbumPhotoTileProps) {
+  const { colors, radius } = useTheme();
+  const uri = uriFor(choice.media.file);
+  const label =
+    choice.authorName !== null
+      ? t('postcards.editor.photos.photoBy', { name: choice.authorName })
+      : t('postcards.editor.photos.myPhoto');
+  return (
+    <Pressable
+      onPress={() => onPick(choice)}
+      disabled={disabled}
+      style={[styles.tile, { width: size, height: size, borderRadius: radius.sm, backgroundColor: colors.surfaceAlt }]}
+      accessibilityRole="button"
+      accessibilityLabel={`${label} · ${choice.album.name}`}
+      testID={`postcard-album-photo-${choice.media.id}`}>
+      {uri ? (
+        <Image
+          source={{ uri }}
+          contentFit="cover"
+          cachePolicy="memory-disk"
+          recyclingKey={choice.media.id}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
+      {choice.authorName !== null ? (
+        // Photo d'un autre participant : son prénom reste affiché sur la vignette.
+        <View style={[styles.author, { backgroundColor: colors.overlay }]}>
+          <Text variant="caption" weight="semibold" numberOfLines={1} style={{ color: colors.onPrimary }}>
+            {choice.authorName}
+          </Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+});
+
 /**
  * D'où vient la photo : un album du voyage, la photothèque du téléphone ou l'appareil photo.
  * Pour les albums, seules les PHOTOS que l'identité affichée voit et peut diffuser sont proposées ;
- * celles d'un autre participant portent son prénom, pour rappeler de lui demander son accord.
- * Le service revérifie ces droits au moment de la copie.
+ * celles d'un autre participant portent son prénom, et la toucher demande d'abord si l'on a son
+ * accord (même modèle que les montages). Le service revérifie ces droits au moment de la copie.
+ * La grille est une liste paresseuse : un voyage de plusieurs centaines de photos s'ouvre sans
+ * créer toutes les vignettes d'un coup.
  */
 export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSourceSheetProps) {
   const { tripId, trip, me, usersById } = ctx;
-  const { colors, spacing, radius } = useTheme();
+  const { spacing } = useTheme();
   const toast = useToast();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const [view, setView] = useState<'sources' | 'albums'>('sources');
   const [busy, setBusy] = useState(false);
-  const [gridWidth, setGridWidth] = useState(0);
   const albums = useRows('albums', (album) => album.tripId === tripId, [tripId]);
   const media = useRows('media', (item) => item.tripId === tripId && item.kind === 'photo', [tripId]);
 
@@ -122,9 +176,19 @@ export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSource
   const fromAlbum = async (choice: Choice) => {
     if (busy) return;
     setBusy(true);
+    // Photo d'un autre participant : on demande d'abord si l'on a son accord. Refus : rien n'est
+    // copié, la liste reste ouverte pour choisir une autre photo.
+    let authorConsent = false;
+    if (choice.authorName !== null) {
+      authorConsent = await askAlbumPhotoConsent(choice.authorName);
+      if (!authorConsent) {
+        setBusy(false);
+        return;
+      }
+    }
     try {
-      // Le service revérifie que cette identité a le droit d'utiliser cette photo.
-      const imported = await importPostcardPhotoFromMedia(tripId, choice.media.id, me.id);
+      // Le service revérifie que cette identité a le droit d'utiliser cette photo (et l'accord déclaré).
+      const imported = await importPostcardPhotoFromMedia(tripId, choice.media.id, me.id, { authorConsent });
       onPhoto(imported.photo, imported.needsAuthorConsent ? (usersById[imported.authorId]?.name ?? '') : null);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
@@ -134,15 +198,45 @@ export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSource
     }
   };
 
-  const tile = gridWidth > 0 ? Math.floor((gridWidth - GAP * (COLUMNS - 1)) / COLUMNS) : 0;
+  // Les vignettes gardent une fonction stable (elles ne se redessinent pas pour rien) qui appelle
+  // toujours la version à jour de `fromAlbum`.
+  const latestFromAlbum = useRef(fromAlbum);
+  useEffect(() => {
+    latestFromAlbum.current = fromAlbum;
+  });
+  const pick = useCallback((choice: Choice) => void latestFromAlbum.current(choice), []);
+
+  const rows = useMemo(() => {
+    const list: Row[] = [];
+    for (let start = 0; start < choices.length; start += COLUMNS) {
+      const items = choices.slice(start, start + COLUMNS);
+      list.push({ key: items.map((choice) => choice.media.id).join('|'), items });
+    }
+    return list;
+  }, [choices]);
+
+  // La feuille occupe toute la largeur de l'écran, moins ses marges : la taille des cases est connue d'avance.
+  const tile = Math.max(0, Math.floor((windowWidth - spacing.lg * 2 - GAP * (COLUMNS - 1)) / COLUMNS));
+  const rowHeight = tile + GAP;
+  // Hauteur fixe : dans une feuille, une liste sans hauteur s'écraserait à zéro. Peu de photos : juste ce qu'il faut.
+  const listHeight = Math.min(Math.round(windowHeight * 0.56), rows.length * rowHeight);
   const hasOthers = choices.some((choice) => choice.authorName !== null);
+
+  const renderRow = ({ item }: { item: Row }) => (
+    <View style={[styles.row, { gap: GAP, marginBottom: GAP }]}>
+      {item.items.map((choice) => (
+        <AlbumPhotoTile key={choice.media.id} choice={choice} size={tile} disabled={busy} onPick={pick} />
+      ))}
+    </View>
+  );
 
   return (
     <Sheet
       visible={visible}
       onClose={close}
       title={view === 'albums' ? t('postcards.editor.photos.albumsTitle') : t('postcards.editor.photos.sourceTitle')}
-      scroll
+      // Vue « albums » : c'est la liste qui défile (une liste paresseuse ne doit pas être dans un ScrollView).
+      scroll={view === 'sources'}
       testID="postcard-photo-sheet">
       {view === 'sources' ? (
         <View style={{ gap: spacing.xs }}>
@@ -186,34 +280,21 @@ export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSource
               <Text variant="footnote" tone="secondary">
                 {hasOthers ? t('postcards.editor.photos.consentNote') : t('postcards.editor.photos.albumsNote')}
               </Text>
-              <View style={[styles.grid, { gap: GAP }]} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>
-                {tile > 0
-                  ? choices.map((choice) => {
-                      const uri = uriFor(choice.media.file);
-                      const label = choice.authorName !== null ? t('postcards.editor.photos.photoBy', { name: choice.authorName }) : t('postcards.editor.photos.myPhoto');
-                      return (
-                        <Pressable
-                          key={choice.media.id}
-                          onPress={() => void fromAlbum(choice)}
-                          disabled={busy}
-                          style={[styles.tile, { width: tile, height: tile, borderRadius: radius.sm, backgroundColor: colors.surfaceAlt }]}
-                          accessibilityRole="button"
-                          accessibilityLabel={`${label} · ${choice.album.name}`}
-                          testID={`postcard-album-photo-${choice.media.id}`}>
-                          {uri ? <Image source={{ uri }} contentFit="cover" recyclingKey={choice.media.id} style={StyleSheet.absoluteFill} /> : null}
-                          {choice.authorName !== null ? (
-                            // Photo d'un autre participant : son prénom reste affiché sur la vignette.
-                            <View style={[styles.author, { backgroundColor: colors.overlay }]}>
-                              <Text variant="caption" weight="semibold" numberOfLines={1} style={{ color: colors.onPrimary }}>
-                                {choice.authorName}
-                              </Text>
-                            </View>
-                          ) : null}
-                        </Pressable>
-                      );
-                    })
-                  : null}
-              </View>
+              <FlatList
+                data={rows}
+                keyExtractor={(row) => row.key}
+                renderItem={renderRow}
+                // `busy` et la taille des cases ne sont pas dans `data` : sans cela, les cases déjà
+                // affichées ne seraient pas redessinées (bouton désactivé pendant la copie).
+                extraData={`${busy}-${tile}`}
+                getItemLayout={(_, index) => ({ length: rowHeight, offset: rowHeight * index, index })}
+                initialNumToRender={6}
+                maxToRenderPerBatch={4}
+                windowSize={5}
+                showsVerticalScrollIndicator={false}
+                style={{ height: listHeight }}
+                testID="postcard-photo-albums-list"
+              />
             </>
           )}
         </View>
@@ -223,7 +304,7 @@ export function PhotoSourceSheet({ visible, onClose, ctx, onPhoto }: PhotoSource
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  row: { flexDirection: 'row' },
   tile: { overflow: 'hidden' },
   author: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 6, paddingVertical: 2 },
 });

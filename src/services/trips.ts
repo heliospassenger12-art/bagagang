@@ -46,6 +46,14 @@ const SHAREABLE_TABLES: ShareableTable[] = [
   'montages',
 ];
 
+/**
+ * Tables dont les éléments partagés RESTENT à leur auteur quand il quitte le voyage (comme le fait
+ * le déclencheur SQL `tidy_shares_after_member_removal`) : une carte postale ou un montage est une
+ * œuvre personnelle. Le texte signé, l'historique des envois et l'accord à demander avant de sortir
+ * la vidéo du téléphone reposent sur `ownerId` : un héritier ne doit pas les récupérer.
+ */
+const AUTHOR_KEPT_TABLES: ReadonlySet<ShareableTable> = new Set<ShareableTable>(['postcards', 'montages']);
+
 function requireName(value: string): string {
   const name = value.replace(/\s+/g, ' ').trim();
   if (name === '') throw new ServiceError('invalid', 'name is empty');
@@ -81,6 +89,8 @@ function cleanMembers(memberIds: readonly ID[], firstId: ID): ID[] {
  * - les éléments PARTAGÉS qu'il possédait (liste, album, événement, billet…) passent à une personne qui
  *   les voyait déjà — le créateur du voyage de préférence — sinon plus personne ne pourrait les modifier
  *   ni les supprimer. Ses éléments privés restent à lui (invisibles), il les retrouve s'il revient.
+ * - exception : ses cartes postales et ses montages restent à lui, même partagés (`AUTHOR_KEPT_TABLES`) ;
+ *   ceux qui les voyaient les gardent en lecture seule.
  * `trip` est le voyage APRÈS le retrait.
  */
 function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
@@ -88,10 +98,9 @@ function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
   const removed = new Set(removedIds);
   const members = new Set(trip.memberIds);
   for (const table of SHAREABLE_TABLES) {
-    const orphans = db.list(
-      table,
-      (row) => row.tripId === trip.id && removed.has(row.ownerId) && row.visibility !== 'private',
-    );
+    const orphans = AUTHOR_KEPT_TABLES.has(table)
+      ? []
+      : db.list(table, (row) => row.tripId === trip.id && removed.has(row.ownerId) && row.visibility !== 'private');
     for (const row of orphans) {
       const viewers = audienceOf(row, trip).filter((id) => members.has(id));
       const heir = viewers.includes(trip.createdBy) ? trip.createdBy : viewers[0];

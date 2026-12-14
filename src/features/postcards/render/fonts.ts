@@ -1,9 +1,10 @@
 /**
  * Polices des cartes postales : la police du téléphone + sept polices embarquées.
  *
- * Les fichiers de police sont chargés à la demande avec `expo-font`. Tant qu'ils ne sont pas prêts
- * (ou si le chargement échoue), le texte s'affiche avec la police du téléphone : une carte reste
- * toujours lisible.
+ * Les fichiers de police sont chargés à la demande avec `expo-font`, une seule fois pour toute l'app.
+ * Tant qu'ils ne sont pas prêts (ou si le chargement échoue), le texte s'affiche à l'écran avec la
+ * police du téléphone : une carte reste toujours lisible. Les images finales, elles, attendent les
+ * polices (voir `usePostcardRenders`).
  */
 import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue/400Regular';
 import { Caveat_700Bold } from '@expo-google-fonts/caveat/700Bold';
@@ -12,7 +13,8 @@ import { Pacifico_400Regular } from '@expo-google-fonts/pacifico/400Regular';
 import { PermanentMarker_400Regular } from '@expo-google-fonts/permanent-marker/400Regular';
 import { PlayfairDisplay_700Bold } from '@expo-google-fonts/playfair-display/700Bold';
 import { SpecialElite_400Regular } from '@expo-google-fonts/special-elite/400Regular';
-import { useFonts } from 'expo-font';
+import { isLoaded, loadAsync } from 'expo-font';
+import { useEffect, useSyncExternalStore } from 'react';
 import type { TextStyle } from 'react-native';
 
 import type { PostcardFontId } from '@/domain/postcards';
@@ -47,13 +49,112 @@ const FONT_FILES: Record<string, number> = {
   EscaleDancing: DancingScript_700Bold,
 };
 
+// ---------------------------------------------------------------------------
+// Chargement, partagé par tout l'écran
+// ---------------------------------------------------------------------------
+
+/**
+ * - `loading` : chargement en cours ;
+ * - `ready` : polices chargées ;
+ * - `failed` : échec, ou chargement trop long (`POSTCARD_FONTS_WAIT_MS`). Dans Expo Go, les polices
+ *   viennent de l'ordinateur : sans réseau à la première ouverture d'une carte, elles n'arrivent pas.
+ *   Si le chargement aboutit plus tard, l'état passe quand même à `ready`.
+ */
+export type PostcardFontsState = 'loading' | 'ready' | 'failed';
+
+/** Au-delà, on dit que les polices manquent (le chargement continue : elles peuvent encore arriver). */
+export const POSTCARD_FONTS_WAIT_MS = 4000;
+
+function allFontsLoaded(): boolean {
+  try {
+    return Object.keys(FONT_FILES).every((family) => isLoaded(family));
+  } catch {
+    return false;
+  }
+}
+
+// Après un rechargement de l'app, les polices peuvent déjà être en mémoire : pas d'attente inutile.
+let fontsState: PostcardFontsState = allFontsLoaded() ? 'ready' : 'loading';
+/** Vrai pendant une tentative dont le délai n'est pas écoulé. */
+let fontsWaiting = false;
+let fontsAttempt = 0;
+const fontsListeners = new Set<() => void>();
+
+function setFontsState(next: PostcardFontsState) {
+  if (fontsState === next) return;
+  fontsState = next;
+  fontsListeners.forEach((listener) => listener());
+}
+
+/** Prévient `listener` à chaque changement d'état. Renvoie la fonction qui arrête l'écoute. */
+export function subscribePostcardFonts(listener: () => void): () => void {
+  fontsListeners.add(listener);
+  return () => {
+    fontsListeners.delete(listener);
+  };
+}
+
+/** État actuel du chargement (hors d'un composant). */
+export function getPostcardFontsState(): PostcardFontsState {
+  return fontsState;
+}
+
+/**
+ * Lance (ou relance après un échec) le chargement des polices. Sans effet si elles sont prêtes ou
+ * si un chargement est déjà en cours. Ne lève jamais d'erreur.
+ */
+export function loadPostcardFonts(): void {
+  if (fontsState === 'ready' || fontsWaiting) return;
+  if (allFontsLoaded()) {
+    setFontsState('ready');
+    return;
+  }
+  fontsAttempt += 1;
+  const attempt = fontsAttempt;
+  fontsWaiting = true;
+  setFontsState('loading');
+  const giveUp = () => {
+    // Une tentative plus récente a pris le relais, ou les polices sont déjà là.
+    if (attempt !== fontsAttempt || fontsState !== 'loading') return;
+    fontsWaiting = false;
+    setFontsState('failed');
+  };
+  const timer = setTimeout(giveUp, POSTCARD_FONTS_WAIT_MS);
+  let loading: Promise<void>;
+  try {
+    loading = loadAsync(FONT_FILES);
+  } catch (error) {
+    loading = Promise.reject(error);
+  }
+  loading.then(
+    () => {
+      clearTimeout(timer);
+      if (attempt === fontsAttempt) fontsWaiting = false;
+      // Arrivées, même en retard : tout l'écran se redessine avec elles.
+      setFontsState('ready');
+    },
+    () => {
+      clearTimeout(timer);
+      giveUp();
+    },
+  );
+}
+
+/** État du chargement des polices (lance le chargement s'il le faut). */
+export function usePostcardFontsState(): PostcardFontsState {
+  const state = useSyncExternalStore(subscribePostcardFonts, getPostcardFontsState, getPostcardFontsState);
+  useEffect(() => {
+    loadPostcardFonts();
+  }, []);
+  return state;
+}
+
 /**
  * Charge les polices des cartes. Renvoie `true` quand elles sont prêtes ; `false` pendant le
  * chargement ou en cas d'échec (le rendu utilise alors la police du téléphone).
  */
 export function usePostcardFonts(): boolean {
-  const [loaded] = useFonts(FONT_FILES);
-  return loaded;
+  return usePostcardFontsState() === 'ready';
 }
 
 /** Style de texte d'une police de carte, à la taille donnée (en points). */

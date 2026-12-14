@@ -14,6 +14,7 @@ import { ServiceError } from './errors';
 import { deleteFile, importFile } from './files';
 import { captureWithCamera, pickFromLibrary } from './media';
 import * as postcards from './postcards';
+import { removeMember } from './trips';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -38,6 +39,11 @@ jest.mock('./files', () => {
 jest.mock('./media', () => ({
   pickFromLibrary: jest.fn(async () => ({ status: 'cancelled' })),
   captureWithCamera: jest.fn(async () => ({ status: 'cancelled' })),
+}));
+// Retirer un participant reprogramme les rappels : pas de vraies notifications dans les tests.
+jest.mock('./notifications', () => ({
+  syncScheduledReminders: jest.fn(async () => ({ permission: 'granted', scheduled: 0, cancelled: 0, skipped: 0 })),
+  cancelAllReminders: jest.fn(async () => undefined),
 }));
 
 const TRIP = 'trip-1';
@@ -260,6 +266,52 @@ describe('partager une carte', () => {
   });
 });
 
+describe('auteur retiré du voyage', () => {
+  it('ses cartes partagées lui restent : personne n’en hérite, les autres gardent la lecture seule', async () => {
+    const forGroup = await postcards.createPostcard(TRIP, { title: 'Pour maman', design: designWith('postcards/lea.jpg'), share: GROUP }, 'lea');
+    await postcards.recordPostcardSend(forGroup.id, { recipientName: 'Maman', channel: 'message' }, 'lea');
+    const forMalik = await postcards.createPostcard(
+      TRIP,
+      { title: 'Pour Malik', design: createBlankDesign(), share: { visibility: 'custom', sharedWith: ['malik'] } },
+      'lea',
+    );
+    const secret = await postcards.createPostcard(TRIP, { title: 'Secret', design: createBlankDesign() }, 'lea');
+    const before = db.get('postcards', forGroup.id);
+
+    // Le créateur du voyage (« me ») retire Léa : avant la correction, il devenait propriétaire de ses cartes.
+    await removeMember(TRIP, 'lea', 'me');
+    const trip = db.get('trips', TRIP);
+
+    expect(db.get('postcards', forGroup.id)).toEqual(before);
+    expect(db.get('postcards', forGroup.id)).toMatchObject({ ownerId: 'lea', visibility: 'group' });
+    expect(db.get('postcards', forGroup.id)?.sends.map((send) => send.recipientName)).toEqual(['Maman']);
+    expect(db.get('postcards', forMalik.id)).toMatchObject({ ownerId: 'lea', visibility: 'custom', sharedWith: ['malik'] });
+    expect(db.get('postcards', secret.id)).toMatchObject({ ownerId: 'lea', visibility: 'private' });
+    // Toujours visibles de ceux qui les voyaient, en lecture seule.
+    expect(canView(db.get('postcards', forGroup.id)!, 'me', trip)).toBe(true);
+    expect(canView(db.get('postcards', forGroup.id)!, 'malik', trip)).toBe(true);
+    expect(canView(db.get('postcards', forMalik.id)!, 'malik', trip)).toBe(true);
+    expect(canView(db.get('postcards', forMalik.id)!, 'me', trip)).toBe(false);
+    expect(canView(db.get('postcards', secret.id)!, 'me', trip)).toBe(false);
+
+    jest.clearAllMocks();
+    for (const other of ['me', 'malik']) {
+      await expectError(postcards.updatePostcard(forGroup.id, { title: 'Réécrite' }, other), 'forbidden');
+      await expectError(postcards.updatePostcard(forGroup.id, { design: createBlankDesign() }, other), 'forbidden');
+      await expectError(postcards.recordPostcardSend(forGroup.id, { recipientName: 'Inconnu', channel: 'message' }, other), 'forbidden');
+      await expectError(postcards.removePostcardSend(forGroup.id, before!.sends[0].id, other), 'forbidden');
+      await expectError(postcards.duplicatePostcard(forGroup.id, other), 'forbidden');
+      await expectError(postcards.setPostcardShare(forGroup.id, { visibility: 'private', sharedWith: [] }, other), 'forbidden');
+      await expectError(postcards.setPostcardRenders(forGroup.id, { frontFile: null }, other), 'forbidden');
+      await expectError(postcards.deletePostcard(forGroup.id, other), 'forbidden');
+      await expectError(postcards.updatePostcard(forMalik.id, { title: 'Réécrite' }, other), 'forbidden');
+    }
+    expect(db.get('postcards', forGroup.id)).toEqual(before);
+    expect(importFileMock).not.toHaveBeenCalled();
+    expect(deleteFileMock).not.toHaveBeenCalled();
+  });
+});
+
 describe('supprimer une carte', () => {
   it('supprime la carte, ses photos et ses images finales', async () => {
     const card = await postcards.createPostcard(TRIP, { title: 'Carte', design: designWith('postcards/a.jpg', 'postcards/b.jpg') }, 'me');
@@ -358,12 +410,26 @@ describe('photo prise dans un album', () => {
   });
 
   it('la photo d’un autre, dans un album partagé, demande son accord', async () => {
-    const result = await postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'me');
+    const result = await postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'me', { authorConsent: true });
     expect(result).toMatchObject({ needsAuthorConsent: true, authorId: 'lea' });
     // L'auteur reste noté sur la photo : le rappel suit la carte.
     expect(result.photo).toEqual({ file: expect.stringMatching(/\.heic$/), width: 900, height: 1200, authorId: 'lea' });
     // Léa, elle, n'a besoin de l'accord de personne pour sa propre photo.
     expect(await postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'lea')).toMatchObject({ needsAuthorConsent: false });
+  });
+
+  it('la photo d’un autre sans accord déclaré : needs-author, et rien n’est copié', async () => {
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'me'), 'needs-author');
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'me', {}), 'needs-author');
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'me', { authorConsent: false }), 'needs-author');
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-lea-malik', 'malik'), 'needs-author');
+    expect(importFileMock).not.toHaveBeenCalled();
+    // Sa propre photo : aucune déclaration à faire.
+    expect(await postcards.importPostcardPhotoFromMedia(TRIP, 'm-mien', 'me')).toMatchObject({ needsAuthorConsent: false });
+    // Un accord déclaré ne déverrouille JAMAIS l'album privé d'un autre.
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-prive-lea', 'me', { authorConsent: true }), 'forbidden');
+    await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-lea-malik', 'me', { authorConsent: true }), 'forbidden');
+    expect(importFileMock).toHaveBeenCalledTimes(1);
   });
 
   it('refuse une photo que l’on ne voit pas (album privé ou partagé à d’autres)', async () => {
@@ -373,7 +439,10 @@ describe('photo prise dans un album', () => {
     await expectError(postcards.importPostcardPhotoFromMedia(TRIP, 'm-commun-lea', 'intrus'), 'forbidden');
     expect(importFileMock).not.toHaveBeenCalled();
     // Malik, lui, voit l'album que Léa partage avec lui.
-    expect(await postcards.importPostcardPhotoFromMedia(TRIP, 'm-lea-malik', 'malik')).toMatchObject({ needsAuthorConsent: true, authorId: 'lea' });
+    expect(await postcards.importPostcardPhotoFromMedia(TRIP, 'm-lea-malik', 'malik', { authorConsent: true })).toMatchObject({
+      needsAuthorConsent: true,
+      authorId: 'lea',
+    });
   });
 
   it('refuse une vidéo, un média inconnu, un média d’un autre voyage ou sans album', async () => {

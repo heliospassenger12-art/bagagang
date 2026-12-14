@@ -6,7 +6,8 @@
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { canView } from '@/domain/permissions';
-import type { TableName } from '@/domain/types';
+import { createBlankDesign } from '@/domain/postcards';
+import type { ID, Montage, Postcard, TableName, Visibility } from '@/domain/types';
 import { createDemoTrip, DEMO_TRIP_NAME } from '@/services/demo';
 import { deleteAllFiles, deleteFile } from '@/services/files';
 import { cancelAllReminders, syncScheduledReminders } from '@/services/notifications';
@@ -21,6 +22,8 @@ import {
   resetToDeviceUser,
   setCurrentUser,
 } from '@/services/users';
+
+import { tripDeleteMessage } from './tripDeleteMessage';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -344,6 +347,99 @@ describe('voyages', () => {
     expect(deleted).toEqual(['chat/photo-mini.jpg', 'chat/photo.jpg', 'media/a.jpg', 'thumbnails/a.jpg', 'tickets/billet.pdf']);
     // Les utilisateurs restent : ils peuvent participer à d'autres voyages.
     expect(db.list('users')).toHaveLength(4);
+  });
+
+  /** Carte postale ou montage minimal, rangé directement dans la base. */
+  function keepsakes(tripId: ID) {
+    const shared = (ownerId: ID, visibility: Visibility, sharedWith: ID[]) => ({ ownerId, visibility, sharedWith });
+    const postcard = (id: ID, ownerId: ID, visibility: Visibility = 'private', sharedWith: ID[] = []): Postcard => ({
+      id,
+      createdAt: 'x',
+      updatedAt: 'x',
+      tripId,
+      title: id,
+      design: createBlankDesign(),
+      frontFile: `postcards/${id}-recto.jpg`,
+      backFile: `postcards/${id}-verso.jpg`,
+      sends: [],
+      ...shared(ownerId, visibility, sharedWith),
+    });
+    const montage = (id: ID, ownerId: ID, visibility: Visibility = 'private', sharedWith: ID[] = []): Montage => ({
+      id,
+      createdAt: 'x',
+      updatedAt: 'x',
+      tripId,
+      title: id,
+      mediaIds: [],
+      format: '9:16',
+      intro: '',
+      status: 'done',
+      exportedAt: null,
+      exportAlbumName: null,
+      resultFile: `montages/${id}.mp4`,
+      resultThumbnailFile: `montages/${id}.jpg`,
+      resultDurationMs: 1000,
+      ...shared(ownerId, visibility, sharedWith),
+    });
+    return { postcard, montage };
+  }
+
+  it('la confirmation de suppression cite cartes postales et montages, comptés pour la seule identité affichée', async () => {
+    const me = await createDeviceUser('Camille');
+    const [lea, malik] = await ensureSimulatedTravelers();
+    const trip = await createTrip(tripInput([lea.id, malik.id]), me.id);
+    const other = await createTrip(tripInput([lea.id]), me.id);
+    const { postcard, montage } = keepsakes(trip.id);
+
+    // Rien à compter : le texte cite quand même les cartes et les montages, et conseille Photos.
+    const plain = tripDeleteMessage(trip, me.id, { postcards: [], montages: [] });
+    expect(plain).toContain('cartes postales et montages vidéo');
+    expect(plain).toContain('Enregistrez d’abord dans Photos ce que vous voulez garder.');
+    expect(plain).not.toContain('notamment');
+
+    const postcards = [
+      postcard('mienne', me.id),
+      postcard('lea-groupe', lea.id, 'group'),
+      postcard('lea-moi', lea.id, 'custom', [me.id]),
+      // Privées ou partagées à d'autres : jamais comptées, même pas devinables.
+      postcard('lea-secret', lea.id),
+      postcard('lea-malik', lea.id, 'custom', [malik.id]),
+      { ...postcard('ailleurs', me.id), tripId: other.id },
+    ];
+    const montages = [montage('mon-film', me.id), montage('film-lea', lea.id), montage('film-malik', malik.id, 'custom', [lea.id])];
+    expect(tripDeleteMessage(trip, me.id, { postcards, montages })).toBe(
+      'Les listes, dépenses, albums, billets, événements, messages, cartes postales et montages vidéo de ce voyage seront ' +
+        'supprimés, avec leurs photos et leurs vidéos. Vous perdrez notamment 3 cartes postales et 1 montage vidéo. ' +
+        'Enregistrez d’abord dans Photos ce que vous voulez garder. Cette action est définitive.',
+    );
+    // Seulement des montages visibles : pas de « 0 carte postale ».
+    expect(tripDeleteMessage(trip, me.id, { postcards: [postcards[3]], montages })).toContain(
+      'Vous perdrez notamment 1 montage vidéo.',
+    );
+  });
+
+  it('supprimer le voyage efface aussi les cartes et montages d’un participant retiré, fichiers compris', async () => {
+    const me = await createDeviceUser('Camille');
+    const [lea, malik] = await ensureSimulatedTravelers();
+    const trip = await createTrip(tripInput([lea.id, malik.id]), me.id);
+    const { postcard, montage } = keepsakes(trip.id);
+    db.insert('postcards', postcard('carte-lea', lea.id, 'group'));
+    db.insert('montages', montage('film-lea', lea.id, 'group'));
+    await removeMember(trip.id, lea.id, me.id);
+    // Ils restent à Léa (personne n'en hérite)…
+    expect(db.get('postcards', 'carte-lea')).toMatchObject({ ownerId: lea.id, visibility: 'group' });
+    expect(db.get('montages', 'film-lea')).toMatchObject({ ownerId: lea.id, visibility: 'group' });
+    // … mais la suppression du voyage les efface quand même, avec leurs fichiers.
+    await deleteTrip(trip.id, me.id);
+    expect(db.list('postcards')).toHaveLength(0);
+    expect(db.list('montages')).toHaveLength(0);
+    const deleted = (deleteFile as jest.Mock).mock.calls.map((call) => call[0]).sort();
+    expect(deleted).toEqual([
+      'montages/film-lea.jpg',
+      'montages/film-lea.mp4',
+      'postcards/carte-lea-recto.jpg',
+      'postcards/carte-lea-verso.jpg',
+    ]);
   });
 });
 

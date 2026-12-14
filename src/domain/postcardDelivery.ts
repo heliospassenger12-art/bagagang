@@ -7,7 +7,8 @@
  *
  * La mise en page pour l'impression est dans `postcardPrint.ts`.
  */
-import { printSize, type PostcardOrientation } from './postcards';
+import { POSTCARD_FONT_IDS, printSize, type PostcardDesign, type PostcardFontId, type PostcardOrientation } from './postcards';
+import { STICKER_META, stickerTextFont } from './postcardStickers';
 import type { ISODateTime, PostcardSend, PostcardSendChannel } from './types';
 
 // ---------------------------------------------------------------------------
@@ -70,6 +71,53 @@ export function needsResize(actual: PixelSize, expected: PixelSize): boolean {
 export function captureSettleMs(photoCount: number): number {
   const count = Number.isFinite(photoCount) ? Math.max(0, Math.floor(photoCount)) : 0;
   return Math.min(2400, 600 + count * 300);
+}
+
+/**
+ * Polices des décors que l'app écrit elle-même. À garder d'accord avec le rendu
+ * (`PostcardBack`, `StampView`, `PostmarkView`, `StickerLayerView`).
+ */
+const DECOR_FONTS = {
+  airmail: 'bebas',
+  stamp: 'bebas',
+  postmarkPlace: 'bebas',
+  postmarkDate: 'elite',
+  stickerSubtext: 'elite',
+} as const satisfies Record<string, PostcardFontId>;
+
+/**
+ * Polices EMBARQUÉES (tout sauf la police du téléphone) dont les images finales ont besoin : celles
+ * des textes réellement écrits sur la carte, recto (calques texte, autocollants à texte) et verso
+ * (message, formule, signature, adresse, timbre, cachet, « PAR AVION »). Les images ne sont pas
+ * enregistrées tant que ces polices ne sont pas chargées : sinon la carte partirait, ou serait
+ * imprimée, avec la police du téléphone. Liste vide : la carte peut être fabriquée tout de suite.
+ */
+export function postcardRenderFonts(design: PostcardDesign): PostcardFontId[] {
+  const used = new Set<PostcardFontId>();
+  const filled = (value: string | null | undefined) => typeof value === 'string' && value.trim() !== '';
+
+  for (const layer of design.front.layers) {
+    if (layer.kind === 'text') {
+      if (filled(layer.text)) used.add(layer.font);
+    } else if (layer.mode === 'art') {
+      const meta = STICKER_META[layer.art];
+      if (!meta?.textBox) continue;
+      if (filled(layer.text)) used.add(stickerTextFont(layer.art));
+      if (meta.hasSubtext && filled(layer.subtext)) used.add(DECOR_FONTS.stickerSubtext);
+    }
+  }
+
+  const { back } = design;
+  const written = [back.message, back.closing, back.signatureText, back.recipient.name, ...back.recipient.lines];
+  if (written.some(filled)) used.add(back.font);
+  if (back.airmail) used.add(DECOR_FONTS.airmail);
+  if (back.stamp.mode !== 'none' && (filled(back.stamp.label) || filled(back.stamp.value))) used.add(DECOR_FONTS.stamp);
+  if (back.postmark.enabled) {
+    if (filled(back.postmark.place)) used.add(DECOR_FONTS.postmarkPlace);
+    if (filled(back.postmark.date)) used.add(DECOR_FONTS.postmarkDate);
+  }
+
+  return POSTCARD_FONT_IDS.filter((font) => font !== 'system' && used.has(font));
 }
 
 // ---------------------------------------------------------------------------

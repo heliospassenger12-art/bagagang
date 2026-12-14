@@ -68,7 +68,19 @@ export const trip = {
     delete: 'Supprimer le voyage',
     deleteConfirmTitle: 'Supprimer « {name} » ?',
     deleteConfirmMessage:
-      'Les listes, dépenses, albums, billets, événements et messages de ce voyage seront supprimés. Cette action est définitive.',
+      'Les listes, dépenses, albums, billets, événements, messages, cartes postales et montages vidéo de ce voyage seront supprimés, avec leurs photos et leurs vidéos.',
+    /** Ce que l'identité affichée voit (jamais les éléments privés d'un autre) : « 3 cartes postales et 1 montage vidéo ». */
+    deleteConfirmVisible: 'Vous perdrez notamment {items}.',
+    deleteConfirmPostcards: {
+      one: '{count} carte postale',
+      other: '{count} cartes postales',
+    },
+    deleteConfirmMontages: {
+      one: '{count} montage vidéo',
+      other: '{count} montages vidéo',
+    },
+    deleteConfirmAnd: ' et ',
+    deleteConfirmSave: 'Enregistrez d’abord dans Photos ce que vous voulez garder. Cette action est définitive.',
     deleted: 'Voyage supprimé',
     onlyCreatorCanDelete: 'Seule la personne qui a créé le voyage ({name}) peut le supprimer.',
   },

@@ -19,6 +19,7 @@ import { copyToCache, deleteFile, importFile } from './files';
 import { saveToPhotoLibrary } from './media';
 import * as montages from './montage';
 import { shareFile } from './share';
+import { removeMember } from './trips';
 
 const mockRequestPermissions = jest.fn();
 const mockAlbumGet = jest.fn();
@@ -52,6 +53,11 @@ jest.mock('./media', () => ({
 }));
 jest.mock('./share', () => ({
   shareFile: jest.fn(async () => ({ status: 'shared' })),
+}));
+// Retirer un participant reprogramme les rappels : pas de vraies notifications dans les tests.
+jest.mock('./notifications', () => ({
+  syncScheduledReminders: jest.fn(async () => ({ permission: 'granted', scheduled: 0, cancelled: 0, skipped: 0 })),
+  cancelAllReminders: jest.fn(async () => undefined),
 }));
 jest.mock('expo-image-picker', () => ({
   launchImageLibraryAsync: jest.fn(),
@@ -505,6 +511,53 @@ describe('vidéo terminée', () => {
       status: 'ok',
     });
     await expectError(montages.shareMontageVideo(created.id, 'intrus', { authorConsent: true }), 'forbidden');
+  });
+
+  it('auteur retiré du voyage : son montage lui reste, sa vidéo ne sort qu’avec son accord', async () => {
+    db.insert('media', media('group-malik', 'a-group', 'malik'));
+    const hers = await montages.createMontage(
+      TRIP,
+      { title: 'Film de Léa', mediaIds: ['group-lea', 'group-malik'], authorConsent: true, share: GROUP },
+      'lea',
+    );
+    await montages.attachResult(hers.id, { file: 'montages/lea.mp4', thumbnailFile: 'montages/lea.jpg' }, 'lea');
+    const forMalik = await montages.createMontage(
+      TRIP,
+      { title: 'Pour Malik', share: { visibility: 'custom', sharedWith: ['malik'] } },
+      'lea',
+    );
+    const before = row(hers.id);
+
+    // « me » a créé le voyage : avant la correction, il héritait du montage et sortait la vidéo sans accord.
+    await removeMember(TRIP, 'lea', 'me');
+    expect(row(hers.id)).toEqual(before);
+    expect(row(hers.id)).toMatchObject({ ownerId: 'lea', visibility: 'group' });
+    expect(row(forMalik.id)).toMatchObject({ ownerId: 'lea', visibility: 'custom', sharedWith: ['malik'] });
+    const trip = db.get('trips', TRIP);
+    expect(canView(row(hers.id), 'me', trip)).toBe(true);
+    expect(canView(row(forMalik.id), 'malik', trip)).toBe(true);
+
+    jest.clearAllMocks();
+    for (const other of ['me', 'malik']) {
+      // Sortir la vidéo de Léa sans accord : refusé, rien ne part.
+      await expectError(montages.shareMontageVideo(hers.id, other), 'needs-author');
+      await expectError(montages.saveMontageVideoToPhotos(hers.id, other), 'needs-author');
+      // Tout ce qui est réservé à l'auteur reste refusé.
+      await expectError(montages.sendMontageToPhotos(hers.id, other), 'forbidden');
+      await expectError(montages.updateMontage(hers.id, { title: 'Repris' }, other), 'forbidden');
+      await expectError(montages.setMontageMedia(hers.id, ['group-lea'], other), 'forbidden');
+      await expectError(montages.setMontageShare(hers.id, { visibility: 'private', sharedWith: [] }, other), 'forbidden');
+      await expectError(montages.attachResult(hers.id, { file: 'montages/autre.mp4' }, other), 'forbidden');
+      await expectError(montages.markExported(hers.id, other), 'forbidden');
+      await expectError(montages.deleteMontage(hers.id, other), 'forbidden');
+    }
+    expect(shareFileMock).not.toHaveBeenCalled();
+    expect(saveMock).not.toHaveBeenCalled();
+    expect(mockAssetCreate).not.toHaveBeenCalled();
+    expect(deleteFileMock).not.toHaveBeenCalled();
+    expect(row(hers.id)).toEqual(before);
+    // Avec l'accord déclaré, comme pour tout montage d'un autre.
+    await expect(montages.shareMontageVideo(hers.id, 'me', { authorConsent: true })).resolves.toEqual({ status: 'shared' });
   });
 });
 

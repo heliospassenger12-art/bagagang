@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import type { GeoPoint } from '@/domain/itinerary';
 import { t } from '@/i18n';
@@ -44,6 +44,10 @@ export interface PointChooserProps {
 export function PointChooser({ visible, onClose, title, value, placeText, around, onChange, onBusyChange }: PointChooserProps) {
   const toast = useToast();
   const [sheet, setSheet] = useState<'picker' | 'coordinates' | null>(null);
+  // Réseau absent quand la carte a été ouverte : le fond de carte peut manquer, la feuille le dit.
+  const [pickerOffline, setPickerOffline] = useState(false);
+  // Suite à donner une fois la carte refermée (iOS n'ouvre pas une feuille pendant qu'une autre se ferme).
+  const afterPicker = useRef<(() => void) | null>(null);
 
   const locate = async () => {
     if (!DEVICE_PLACES_AVAILABLE) {
@@ -106,8 +110,20 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
     }
   };
 
+  /** Hors ligne, la carte s'ouvre quand même (des rues déjà vues peuvent rester en mémoire), avec une note. */
+  const openPicker = async () => {
+    setPickerOffline(await isOfflineNow());
+    setSheet('picker');
+  };
+
+  /** Ferme la carte, puis enchaîne une fois qu'elle a disparu. */
+  const leavePicker = (next: () => void) => {
+    afterPicker.current = next;
+    setSheet(null);
+  };
+
   const actions: ActionSheetAction[] = [
-    { key: 'map', label: t('itinerary.point.onMap'), icon: 'map-outline', onPress: () => setSheet('picker') },
+    { key: 'map', label: t('itinerary.point.onMap'), icon: 'map-outline', onPress: () => void openPicker() },
     { key: 'position', label: t('itinerary.point.myPosition'), icon: 'locate-outline', onPress: () => void locate() },
     { key: 'address', label: t('itinerary.point.searchAddress'), icon: 'search-outline', onPress: () => void search() },
     {
@@ -141,7 +157,14 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
           haptics.success();
           onChange(point, 'map');
         }}
-        onTypeInstead={() => setSheet('coordinates')}
+        onTypeInstead={() => leavePicker(() => setSheet('coordinates'))}
+        offline={pickerOffline}
+        onUseMyPosition={() => leavePicker(() => void locate())}
+        onClosed={() => {
+          const next = afterPicker.current;
+          afterPicker.current = null;
+          next?.();
+        }}
       />
       <CoordinatesSheet
         visible={sheet === 'coordinates'}

@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { setSlotPhoto } from '@/domain/postcardEdit';
 import { POSTCARD_TEMPLATE_IDS, buildBlankDesign, buildTemplateDesign, surpriseDesign } from '@/domain/postcardTemplates';
@@ -11,9 +12,11 @@ import { goBackOr } from '@/features/planning/planDisplay';
 import { Notice } from '@/features/share/Notice';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { discardPostcardFiles, importPostcardPhotoFromMedia } from '@/services/postcards';
+import { serviceErrorCode } from '@/services/errors';
+import { discardPostcardFiles, importPostcardPhotoFromMedia, type AlbumPhotoImport } from '@/services/postcards';
 import { Icon, Screen, ScreenHeader, SegmentedControl, useTheme } from '@/ui';
 
+import { askAlbumPhotoConsent } from './albumPhotoConsent';
 import { PostcardEditor } from './editor/PostcardEditor';
 import { defaultPostcardTitle, postcardsPath, templateContextFor } from './postcardContext';
 import { PostcardFront } from './render/PostcardFront';
@@ -21,7 +24,8 @@ import { TemplateTile } from './TemplateTile';
 
 /**
  * « Nouvelle carte » : on choisit un modèle (ou une carte vierge, ou « Surprends-moi »), puis
- * l'éditeur s'ouvre. Avec `?mediaId=…`, la photo d'album désignée est déjà posée sur la carte.
+ * l'éditeur s'ouvre. Avec `?mediaId=…`, la photo d'album désignée est déjà posée sur la carte ;
+ * si c'est celle d'un autre participant, on demande d'abord si l'on a son accord (sinon rien n'est copié).
  */
 export default function NewPostcardScreen() {
   const ctx = useTripContext();
@@ -34,7 +38,9 @@ type PhotoState =
   | { status: 'none' }
   | { status: 'loading' }
   | { status: 'ready'; photo: PostcardPhoto; consentFrom: string | null }
-  | { status: 'refused'; message: string };
+  | { status: 'refused'; message: string }
+  /** Photo d'un autre participant, sans son accord : rien n'a été copié. */
+  | { status: 'declined' };
 
 const COLUMNS = 2;
 
@@ -48,6 +54,9 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const [photo, setPhoto] = useState<PhotoState>(mediaId ? { status: 'loading' } : { status: 'none' });
   const [gridWidth, setGridWidth] = useState(0);
   const templateCtx = useMemo(() => templateContextFor(trip, me), [trip, me]);
+  // Auteur de la photo demandée : son prénom apparaît dans la question d'accord.
+  const requested = useRow('media', mediaId);
+  const authorName = requested ? (usersById[requested.authorId]?.name ?? '') : '';
 
   // Photo d'album choisie d'avance : le service vérifie les droits puis en fait une copie pour la carte.
   const handedOver = useRef(false);
@@ -59,8 +68,24 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
     if (!mediaId) return;
     let cancelled = false;
     let copied: string | null = null;
-    importPostcardPhotoFromMedia(tripId, mediaId, me.id)
+    const importPhoto = async (): Promise<AlbumPhotoImport | null> => {
+      try {
+        return await importPostcardPhotoFromMedia(tripId, mediaId, me.id);
+      } catch (error) {
+        // Photo d'un autre participant : le service n'a rien copié. On demande si l'on a son accord.
+        if (serviceErrorCode(error) !== 'needs-author' || cancelled) throw error;
+        const agreed = await askAlbumPhotoConsent(authorName);
+        if (cancelled) return null;
+        if (!agreed) {
+          setPhoto({ status: 'declined' });
+          return null;
+        }
+        return importPostcardPhotoFromMedia(tripId, mediaId, me.id, { authorConsent: true });
+      }
+    };
+    importPhoto()
       .then((result) => {
+        if (!result) return;
         copied = result.photo.file;
         if (cancelled) {
           void discardPostcardFiles([copied]);
@@ -150,6 +175,14 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
         ) : null}
         {photo.status === 'refused' ? (
           <Notice icon="alert-circle-outline" tone="danger" title={t('postcards.create.photoRefused')} lines={[photo.message]} testID="new-postcard-photo-refused" />
+        ) : null}
+        {photo.status === 'declined' ? (
+          <Notice
+            icon="hand-left-outline"
+            title={t('postcards.albumConsent.declinedTitle')}
+            lines={[t('postcards.albumConsent.declined')]}
+            testID="new-postcard-photo-declined"
+          />
         ) : null}
 
         <View style={[styles.grid, { gap: spacing.md }]} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>

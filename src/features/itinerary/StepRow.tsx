@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { formatDistance, missingPoints, isTransport, type ItineraryStep } from '@/domain/itinerary';
+import { formatDistance, isPlaced, missingPoints, isTransport, type ItineraryStep } from '@/domain/itinerary';
 import type { TimeZone } from '@/domain/types';
 import { PLAN_TYPE_ICONS, planTypeLabel } from '@/features/planning/planDisplay';
 import { eventTimeRange, routeLabel } from '@/features/planning/planModel';
@@ -41,7 +41,7 @@ export function StepRow({ step, deviceTz, selected, mine, ownerName, last, onPre
   const place = routeLabel(event);
   const missing = missingPoints(event);
   const transport = isTransport(event.type);
-  const placed = step.start !== null || step.end !== null;
+  const placed = isPlaced(event);
   const incomplete = missing.start || missing.end;
 
   return (

@@ -7,7 +7,8 @@
  * - les photos d'une carte sont des COPIES rangées dans le dossier `postcards` : la carte ne dépend
  *   ni de l'album d'origine ni de la photothèque ;
  * - une photo d'album ne peut être prise que si la personne la voit ET peut la diffuser
- *   (`canBroadcastMedia`) ; pour la photo d'un autre, on rappelle de lui demander son accord ;
+ *   (`canBroadcastMedia`) ; pour la photo d'un autre, il faut déclarer avoir son accord
+ *   (`authorConsent`, sinon `needs-author`) ;
  * - dès qu'une photo n'est plus utilisée (dessin remplacé, carte supprimée), son fichier est effacé ;
  * - l'historique des envois (prénom, moyen, date) n'est tenu que par l'auteur ; on n'y garde JAMAIS
  *   de numéro de téléphone (l'envoi lui-même est dans `postcardDelivery.ts`).
@@ -261,8 +262,15 @@ export interface AlbumPhotoImport {
  * Copie une photo d'un album du voyage pour l'utiliser sur une carte.
  * Refusé si ce n'est pas une photo, si elle vient d'un autre voyage, ou si la personne ne la voit
  * pas / ne peut pas la diffuser (album privé d'un autre). L'original n'est jamais touché.
+ * Photo d'un autre participant : il faut déclarer avoir son accord (`authorConsent`), comme pour
+ * les montages ; sinon `needs-author`, et rien n'est copié.
  */
-export async function importPostcardPhotoFromMedia(tripId: ID, mediaId: ID, actorId: ID): Promise<AlbumPhotoImport> {
+export async function importPostcardPhotoFromMedia(
+  tripId: ID,
+  mediaId: ID,
+  actorId: ID,
+  options: { authorConsent?: boolean } = {},
+): Promise<AlbumPhotoImport> {
   const trip = requireTripMember(tripId, actorId);
   const media = requireRow('media', mediaId);
   // Un média d'un autre voyage se comporte comme s'il n'existait pas.
@@ -270,6 +278,10 @@ export async function importPostcardPhotoFromMedia(tripId: ID, mediaId: ID, acto
   const decision = canBroadcastMedia(media, db.get('albums', media.albumId), actorId, trip);
   if (!decision.allowed) throw new ServiceError('forbidden', decision.reason);
   if (media.kind !== 'photo') throw new ServiceError('invalid', 'not a photo');
+  // Vérifié AVANT la copie : un refus ne laisse aucun fichier derrière lui.
+  if (decision.needsAuthorConsent && options.authorConsent !== true) {
+    throw new ServiceError('needs-author', 'author consent required');
+  }
   const source = uriFor(media.file);
   if (!source) throw new ServiceError('not-found', 'media file');
   const file = await importFile(source, FOLDER, { extension: extensionOf(media.file, 'jpg') });

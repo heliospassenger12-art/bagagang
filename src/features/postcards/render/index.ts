@@ -17,5 +17,12 @@ export { FilteredPhoto, type FilteredPhotoProps } from './FilteredPhoto';
 export { StickerArt, type StickerArtProps } from './ArtSvg';
 export { StampView, type StampViewProps } from './StampView';
 export { CardBackground, type CardBackgroundProps } from './CardBackground';
-export { POSTCARD_FONTS, postcardFontStyle, usePostcardFonts } from './fonts';
+export {
+  POSTCARD_FONTS,
+  loadPostcardFonts,
+  postcardFontStyle,
+  usePostcardFonts,
+  usePostcardFontsState,
+  type PostcardFontsState,
+} from './fonts';
 export type { PostcardRenderMode } from './PhotoSlotView';
