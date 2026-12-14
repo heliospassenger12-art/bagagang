@@ -7,6 +7,7 @@ import { canManage, canManageMedia, GROUP, type ShareSettings } from '@/domain/p
 import type { Album, ID, MediaItem } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { newMontagePath } from '@/features/montage/montagePaths';
 import { t, tn } from '@/i18n';
 import { addMediaToAlbum, deleteAlbum, setAlbumShare } from '@/services/albums';
 import { haptics } from '@/services/haptics';
@@ -22,7 +23,6 @@ import {
   IconButton,
   Screen,
   ScreenHeader,
-  SoonBadge,
   Text,
   useTheme,
   useToast,
@@ -202,6 +202,12 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
       });
   };
 
+  // --- Montage vidéo ---------------------------------------------------------
+  // Ouvre la création d'un montage avec tout l'album (ou les médias cochés) déjà dans la sélection.
+  // L'écran du montage ne garde que ce que l'identité affichée a le droit de diffuser.
+  const makeMontage = (mediaIds?: ID[]) =>
+    router.push(newMontagePath(tripId, mediaIds ? { mediaIds } : { albumId }));
+
   // --- Actions du menu -----------------------------------------------------
   const downloadAlbum = async () => {
     if (download) return;
@@ -279,6 +285,13 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
       disabled: counts.total === 0 || !!download,
     },
     {
+      key: 'montage',
+      label: t('albums.menu.montage'),
+      icon: 'film-outline',
+      onPress: () => makeMontage(),
+      disabled: counts.total === 0,
+    },
+    {
       key: 'social',
       label: t('albums.menu.social'),
       icon: 'share-social-outline',
@@ -309,6 +322,12 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
     const ids = selected.map((item) => item.id).join(',');
     exitSelection();
     router.push(`/trip/${tripId}/share?mediaIds=${ids}`);
+  };
+
+  const montageFromSelection = () => {
+    const ids = selected.map((item) => item.id);
+    exitSelection();
+    makeMontage(ids);
   };
 
   const saveSelection = async () => {
@@ -375,23 +394,29 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
       />
     );
 
-  // « Bientôt » : le montage automatique demande un serveur, on l'annonce sans le proposer.
+  // Lien vers les montages : les photos et vidéos de cet album, à assembler puis à monter dans CapCut.
   const souvenir =
-    counts.total > 0 ? (
+    counts.total > 0 && !selecting ? (
       <View style={{ padding: spacing.lg, paddingTop: spacing.xl }}>
-        <Card elevated={false} padding="md" testID="album-souvenir">
-          <View style={[styles.row, { gap: spacing.md }]}>
-            <Icon name="film-outline" size={22} tone="tertiary" />
+        <Card elevated={false} padding="md" testID="album-montage">
+          <View style={[styles.row, styles.top, { gap: spacing.md }]}>
+            <Icon name="film-outline" size={22} tone="primary" />
             <View style={[styles.flex, { gap: spacing.xs }]}>
-              <View style={[styles.row, { gap: spacing.sm }]}>
-                <Text variant="callout" weight="semibold" tone="secondary">
-                  {t('albums.detail.souvenirTitle')}
-                </Text>
-                <SoonBadge />
-              </View>
-              <Text variant="footnote" tone="tertiary">
-                {t('albums.detail.souvenirMessage')}
+              <Text variant="callout" weight="semibold">
+                {t('albums.detail.montageTitle')}
               </Text>
+              <Text variant="footnote" tone="secondary">
+                {t('albums.detail.montageMessage')}
+              </Text>
+              <Button
+                title={t('albums.detail.montageAction')}
+                icon="film-outline"
+                variant="tonal"
+                size="sm"
+                onPress={() => makeMontage()}
+                style={[styles.start, { marginTop: spacing.xs }]}
+                testID="album-make-montage"
+              />
             </View>
           </View>
         </Card>
@@ -438,6 +463,7 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
             canDelete={canDeleteSelection}
             saving={savingSelection}
             onShare={shareSelection}
+            onMontage={montageFromSelection}
             onMove={() => setTransfer({ open: true, mode: 'move' })}
             onCopy={() => setTransfer({ open: true, mode: 'copy' })}
             onSave={() => void saveSelection()}
@@ -523,6 +549,8 @@ export function AlbumDetailContent({ ctx, album, onClosing }: AlbumDetailContent
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
+  top: { alignItems: 'flex-start' },
+  start: { alignSelf: 'flex-start' },
   content: { flexGrow: 1, width: '100%', alignSelf: 'center' },
   empty: { flex: 1, justifyContent: 'center', paddingVertical: 24 },
 });

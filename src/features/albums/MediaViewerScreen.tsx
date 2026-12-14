@@ -16,9 +16,10 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { canManage, canManageMedia, canView } from '@/domain/permissions';
+import { canBroadcastMedia, canManage, canManageMedia, canView } from '@/domain/permissions';
 import type { ID, MediaItem } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { newPostcardPath } from '@/features/postcards/postcardContext';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { toggleFavorite, updateAlbum } from '@/services/albums';
@@ -221,7 +222,21 @@ function ViewerContent({ ctx, mediaId, sort, favoritesOnly }: ViewerContentProps
     }
   };
 
+  // Carte postale : seulement avec une PHOTO que l'on a le droit de diffuser (le service le revérifie
+  // en copiant la photo, et l'éditeur rappelle de demander l'accord de l'auteur si ce n'est pas la mienne).
+  const canMakePostcard = current.kind === 'photo' && canBroadcastMedia(current, album, me.id, trip).allowed;
+
   const moreActions: ActionSheetAction[] = [
+    ...(canMakePostcard
+      ? ([
+          {
+            key: 'postcard',
+            label: t('albums.viewer.makePostcard'),
+            icon: 'mail-outline',
+            onPress: () => router.push(newPostcardPath(tripId, current.id)),
+          },
+        ] satisfies ActionSheetAction[])
+      : []),
     // Réservé au propriétaire de l'album, et aux médias qui ont une image (photo, vidéo avec miniature).
     ...(canManage(album, me.id) && previewFile(current)
       ? ([

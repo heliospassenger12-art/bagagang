@@ -6,7 +6,10 @@ import { useSession } from '@/data/session';
 import { countdownLabel, formatDateRange, timeZoneLabel, tripDurationDays } from '@/domain/dates';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
+import { CallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
+import { TripMemoriesLink } from '@/features/memories';
+import { OfflineBanner } from '@/features/offline';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
@@ -159,6 +162,7 @@ export function TripOverviewScreen() {
         </View>
 
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
+          <OfflineBanner />
           {/* --- Je suis… -------------------------------------------------- */}
           <Card>
             <IdentitySwitcher members={members} />
@@ -218,6 +222,9 @@ export function TripOverviewScreen() {
             )}
           </View>
 
+          {/* --- Souvenirs de ce voyage (cartes postales, vidéos, albums) ----- */}
+          <TripMemoriesLink tripId={tripId} viewerId={me.id} />
+
           {/* --- Privé / partagé ------------------------------------------- */}
           <Card>
             <Text variant="title2" accessibilityRole="header">
@@ -269,7 +276,14 @@ export function TripOverviewScreen() {
                     title={user.id === deviceUserId ? t('trip.identity.meSuffix', { name: user.name }) : user.name}
                     subtitle={role}
                     left={<Avatar name={user.name} color={user.color} size={40} />}
-                    right={user.id === me.id ? <Badge text={t('trip.overview.currentIdentity')} tone="primary" /> : undefined}
+                    right={
+                      user.id === me.id ? (
+                        <Badge text={t('trip.overview.currentIdentity')} tone="primary" />
+                      ) : (
+                        // `key` : la feuille d'appel repart de zéro quand on change d'identité (« Je suis… »).
+                        <CallButton key={me.id} person={user} viewer={me} />
+                      )
+                    }
                   />
                 </View>
               );

@@ -11,6 +11,8 @@ export interface SelectionBarProps {
   /** Enregistrement dans Photos en cours. */
   saving: boolean;
   onShare: () => void;
+  /** Créer un montage vidéo avec les médias choisis. */
+  onMontage: () => void;
   onMove: () => void;
   onCopy: () => void;
   onSave: () => void;
@@ -29,12 +31,19 @@ interface BarAction {
 }
 
 /** Barre d'actions du bas, affichée pendant la sélection de plusieurs médias. */
-export function SelectionBar({ count, canDelete, saving, onShare, onMove, onCopy, onSave, onDelete }: SelectionBarProps) {
+export function SelectionBar({ count, canDelete, saving, onShare, onMontage, onMove, onCopy, onSave, onDelete }: SelectionBarProps) {
   const { colors } = useTheme();
   const none = count === 0;
 
   const actions: BarAction[] = [
     { key: 'share', icon: 'share-outline', label: t('albums.selection.share'), onPress: onShare },
+    {
+      key: 'montage',
+      icon: 'film-outline',
+      label: t('albums.selection.montage'),
+      a11y: t('albums.selection.montageA11y'),
+      onPress: onMontage,
+    },
     { key: 'move', icon: 'arrow-redo-outline', label: t('albums.selection.move'), onPress: onMove },
     { key: 'copy', icon: 'copy-outline', label: t('albums.selection.copy'), onPress: onCopy },
     {
@@ -89,5 +98,17 @@ export function SelectionBar({ count, canDelete, saving, onShare, onMove, onCopy
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'stretch' },
-  action: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 3 },
+  // Six actions sur un iPhone : chaque bouton part de la largeur de son libellé (« Enregistrer » est plus long
+  // que « Copier »), puis la place restante est partagée. Aucun libellé n'est coupé sur 375-390 pt.
+  action: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    minWidth: 44,
+    minHeight: 48,
+    paddingHorizontal: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+  },
 });
