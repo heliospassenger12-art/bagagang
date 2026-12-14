@@ -1,0 +1,179 @@
+/**
+ * « Découvrir » : chacun n'écrit que SES goûts, privés par défaut ; seul leur propriétaire les
+ * partage ; ajouter un lieu au programme crée un événement privé avec son point GPS ; la recherche
+ * OpenStreetMap tolère l'absence de réseau et garde ses résultats sur le téléphone.
+ */
+import { db } from '@/data/db';
+import { session } from '@/data/session';
+import { catalogPlace } from '@/data/catalog';
+import { groupAgreement, interestsOf } from '@/domain/interests';
+import { makeTrip } from '@/domain/testing';
+import type { ID, User } from '@/domain/types';
+
+import * as discover from './discover';
+import { cachedOsmPlaces, clearOsmCache, searchOsmPlaces, type Fetcher } from './discoverOsm';
+import { ServiceError } from './errors';
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+jest.mock('./files', () => ({ deleteFile: jest.fn(async () => undefined) }));
+jest.mock('./notifications', () => ({
+  syncScheduledReminders: jest.fn(async () => ({ permission: 'granted', scheduled: 0, cancelled: 0, skipped: 0 })),
+  cancelAllReminders: jest.fn(async () => undefined),
+}));
+
+const TRIP = 'trip-1';
+const COLISEE = catalogPlace('rome-colosseum')!;
+
+function user(id: ID): User {
+  return { id, createdAt: 'x', updatedAt: 'x', name: id, color: '#000000', isSimulated: false };
+}
+
+async function expectError(promise: Promise<unknown>, code: ServiceError['code']) {
+  await expect(promise).rejects.toMatchObject({ name: 'ServiceError', code });
+}
+
+beforeEach(() => {
+  db.reset();
+  clearOsmCache();
+  for (const id of ['me', 'lea', 'malik', 'stranger']) db.insert('users', user(id));
+  db.insert('trips', makeTrip({ id: TRIP, memberIds: ['me', 'lea', 'malik'] }));
+  session.set({ currentUserId: 'me', deviceUserId: 'me' });
+});
+
+const rows = () => db.list('tripInterests');
+
+describe('goûts et envies', () => {
+  it('naissent privés, une ligne par personne', async () => {
+    await discover.toggleMyTheme(TRIP, 'museums', 'lea');
+    await discover.toggleMyTheme(TRIP, 'monuments', 'lea');
+    const row = interestsOf(rows(), TRIP, 'lea')!;
+    expect(row).toMatchObject({ ownerId: 'lea', visibility: 'private', themes: ['monuments', 'museums'] });
+    await discover.toggleMyTheme(TRIP, 'museums', 'lea');
+    expect(rows()).toHaveLength(1);
+    expect(interestsOf(rows(), TRIP, 'lea')!.themes).toEqual(['monuments']);
+  });
+
+  it('refuse un non-participant', async () => {
+    await expectError(discover.setMyThemes(TRIP, ['art'], 'stranger'), 'forbidden');
+    await expectError(discover.addWish(TRIP, COLISEE, 'stranger'), 'forbidden');
+  });
+
+  it('ajoute une envie une seule fois, refuse un point invalide, la retire', async () => {
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes.map((wish) => wish.placeId)).toEqual(['rome-colosseum']);
+    await expectError(discover.addWish(TRIP, { ...COLISEE, id: 'x', latitude: 120 }, 'lea'), 'invalid');
+    await discover.removeWish(TRIP, 'rome-colosseum', 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toEqual([]);
+  });
+
+  it('seul le propriétaire partage ses goûts ; l’accord ne compte que le partagé', async () => {
+    const row = await discover.setMyThemes(TRIP, ['localFood'], 'malik');
+    await discover.setMyThemes(TRIP, ['monuments'], 'lea');
+    const trip = db.get('trips', TRIP)!;
+    expect(groupAgreement(rows(), trip, 'me').contributors).toEqual([]);
+
+    await expectError(discover.setInterestsShare(row.id, { visibility: 'group', sharedWith: [] }, 'lea'), 'forbidden');
+    await discover.setInterestsShare(row.id, { visibility: 'group', sharedWith: [] }, 'malik');
+    expect(groupAgreement(rows(), trip, 'me').contributors).toEqual(['malik']);
+
+    // « À certains » sans personne valable redevient privé (même règle que partout).
+    await discover.setMyInterestsShare(TRIP, { visibility: 'custom', sharedWith: ['stranger'] }, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.visibility).toBe('private');
+  });
+
+  it('seed de démonstration : Léa et Malik partagés, Chloé privée', () => {
+    discover.seedDemoInterests(TRIP, { lea: 'lea', malik: 'malik', chloe: 'me' });
+    const trip = db.get('trips', TRIP)!;
+    const agreement = groupAgreement(rows(), trip, 'lea');
+    expect(agreement.contributors).toEqual(['lea', 'malik']);
+    expect(agreement.wishes.map((vote) => vote.wish.placeId)).toContain('rome-colosseum');
+    // Recharger la démo n'ajoute pas de doublon.
+    discover.seedDemoInterests(TRIP, { lea: 'lea', malik: 'malik', chloe: 'me' });
+    expect(rows()).toHaveLength(3);
+  });
+});
+
+describe('ajout au programme', () => {
+  it('crée une activité PRIVÉE avec le point GPS, dans le fuseau du voyage', async () => {
+    const event = await discover.addPlaceToProgram(
+      TRIP,
+      COLISEE,
+      { startsAt: '2027-05-13T08:00:00.000Z', durationMin: 120 },
+      'me',
+    );
+    expect(event).toMatchObject({
+      type: 'activity',
+      title: 'Colisée',
+      ownerId: 'me',
+      visibility: 'private',
+      latitude: 41.8902,
+      longitude: 12.4922,
+      startTimezone: 'Europe/Rome',
+      endsAt: '2027-05-13T10:00:00.000Z',
+    });
+  });
+
+  it('peut être partagé au groupe dès l’ajout', async () => {
+    const event = await discover.addPlaceToProgram(
+      TRIP,
+      COLISEE,
+      { startsAt: '2027-05-13T08:00:00.000Z', durationMin: 60, share: { visibility: 'group', sharedWith: [] } },
+      'lea',
+    );
+    expect(event.visibility).toBe('group');
+  });
+
+  it('refuse un non-participant, une durée absurde ou une date illisible', async () => {
+    const input = { startsAt: '2027-05-13T08:00:00.000Z', durationMin: 60 };
+    await expectError(discover.addPlaceToProgram(TRIP, COLISEE, input, 'stranger'), 'forbidden');
+    await expectError(discover.addPlaceToProgram(TRIP, COLISEE, { ...input, durationMin: 0 }, 'me'), 'invalid');
+    await expectError(discover.addPlaceToProgram(TRIP, COLISEE, { ...input, startsAt: 'demain' }, 'me'), 'invalid');
+    expect(db.list('planEvents')).toHaveLength(0);
+  });
+});
+
+describe('rayon', () => {
+  it('garde une valeur raisonnable', async () => {
+    expect(await discover.setDiscoverRadius(5)).toBe(5);
+    expect(session.get().discoverRadiusKm).toBe(5);
+    expect(await discover.setDiscoverRadius(-2)).toBe(3);
+  });
+});
+
+describe('OpenStreetMap (simulé : Overpass n’est pas joignable ici)', () => {
+  const CENTER = { latitude: 45.764, longitude: 4.8357 };
+  const okFetcher: Fetcher = jest.fn(async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      elements: [{ type: 'node', id: 7, lat: 45.76, lon: 4.83, tags: { name: 'Musée des Beaux-Arts', tourism: 'museum' } }],
+    }),
+  }));
+  const offlineFetcher: Fetcher = jest.fn(async () => {
+    throw new TypeError('Network request failed');
+  });
+
+  it('sans réseau et sans cache : statut « offline », aucune erreur levée', async () => {
+    const result = await searchOsmPlaces(CENTER, 3, { fetcher: offlineFetcher });
+    expect(result).toEqual({ status: 'offline', places: [], fetchedAt: null });
+  });
+
+  it('serveur en panne : statut « error »', async () => {
+    const result = await searchOsmPlaces(CENTER, 3, { fetcher: async () => ({ ok: false, status: 504, json: async () => ({}) }) });
+    expect(result.status).toBe('error');
+  });
+
+  it('garde le résultat sur le téléphone et le ressert hors ligne', async () => {
+    const first = await searchOsmPlaces(CENTER, 3, { fetcher: okFetcher });
+    expect(first.status).toBe('ok');
+    expect(first.places[0]).toMatchObject({ name: 'Musée des Beaux-Arts', escaleStars: null });
+    expect(cachedOsmPlaces(CENTER, 3)?.places).toHaveLength(1);
+    const again = await searchOsmPlaces(CENTER, 3, { fetcher: offlineFetcher, force: true });
+    expect(again.status).toBe('cached');
+    expect(again.places).toHaveLength(1);
+  });
+});

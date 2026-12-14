@@ -16,6 +16,7 @@ import {
   saveMontageVideoToPhotos,
   sendMontageToPhotos,
   shareMontageVideo,
+  type SendToPhotosOptions,
   type SendToPhotosOutcome,
 } from '@/services/montage';
 import { copyCaption } from '@/services/share';
@@ -38,7 +39,7 @@ export interface MontageActions {
   sendOutcome: SendToPhotosOutcome | null;
   capcutIssue: CapCutIssue;
   /** Étape a : range la sélection dans l'app Photos. */
-  sendToPhotos: () => void;
+  sendToPhotos: (options?: SendToPhotosOptions) => void;
   /** Étape b : tente d'ouvrir CapCut. */
   openCapCutApp: () => void;
   openStore: () => void;
@@ -65,13 +66,14 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
   const isOwner = montage.ownerId === me.id;
   const forbidden = { forbidden: t('montage.form.forbidden') };
 
-  const sendToPhotos = async () => {
+  /** `options.mediaIds` : sélection libre pour CapCut (sinon celle du montage). */
+  const sendToPhotos = async (options?: SendToPhotosOptions) => {
     if (busy) return;
     setBusy('send');
     setProgress(null);
     setSendOutcome(null);
     try {
-      const outcome = await sendMontageToPhotos(montage.id, me.id, (done, total) => setProgress({ done, total }));
+      const outcome = await sendMontageToPhotos(montage.id, me.id, (done, total) => setProgress({ done, total }), options);
       setSendOutcome(outcome);
       if (outcome.status === 'album') {
         haptics.success();
@@ -84,7 +86,13 @@ export function useMontageActions(ctx: TripContext, montage: Montage): MontageAc
         haptics.warning();
       }
     } catch (error) {
-      toast.show(errorMessage(error, forbidden), { tone: 'danger' });
+      toast.show(
+        errorMessage(error, {
+          forbidden: options?.mediaIds ? t('montage.form.mediaForbidden') : t('montage.form.forbidden'),
+          'needs-author': t('montage.capcut.consentNeeded'),
+        }),
+        { tone: 'danger' },
+      );
     } finally {
       setBusy(null);
       setProgress(null);

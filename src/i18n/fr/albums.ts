@@ -60,7 +60,7 @@ export const albums = {
     showAll: 'Tout afficher',
     contributeHint: 'Album partagé : chacun peut y ajouter ses photos.',
     montageTitle: 'Montage vidéo',
-    montageMessage: 'Rassemblez les photos et vidéos de cet album dans un montage, puis terminez-le dans CapCut.',
+    montageMessage: 'Rassemblez les photos et vidéos de cet album dans un montage, avec musique, transitions et effets.',
     montageAction: 'Créer un montage avec cet album',
   },
   add: {

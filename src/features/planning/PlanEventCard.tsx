@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { formatTime } from '@/domain/dates';
 import type { PlanEvent, TimeZone } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
@@ -15,6 +17,10 @@ export interface PlanEventCardProps {
   ownerName?: string;
   /** Événement terminé : carte atténuée. */
   past?: boolean;
+  /** Ligne « Qui y va ? » (pastille de sous-groupe ou prénoms). */
+  attendees?: ReactNode;
+  /** Version étroite, pour deux activités affichées côte à côte. */
+  compact?: boolean;
   onPress: () => void;
 }
 
@@ -23,11 +29,51 @@ export interface PlanEventCardProps {
  * du lieu, trajet, référence, puis l'état privé / partagé, le nombre de rappels
  * et un petit billet quand l'événement vient d'un billet.
  */
-export function PlanEventCard({ event, deviceTz, ownerName, past = false, onPress }: PlanEventCardProps) {
+export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, onPress }: PlanEventCardProps) {
   const { colors, radius, spacing } = useTheme();
   const when = eventTimeRange(event, deviceTz);
   const route = routeLabel(event);
   const reminderCount = event.reminders.length;
+
+  if (compact) {
+    // Côte à côte : l'essentiel seulement (heure, titre, lieu, qui y va, partage). Les deux activités
+    // ont lieu au même endroit et au même moment : l'heure seule, sans le fuseau, suffit.
+    const endTz = event.endTimezone ?? event.startTimezone;
+    const shortWhen = event.endsAt
+      ? `${formatTime(event.startsAt, event.startTimezone)} → ${formatTime(event.endsAt, endTz)}`
+      : formatTime(event.startsAt, event.startTimezone);
+    return (
+      <Card
+        onPress={onPress}
+        padding="sm"
+        accessibilityLabel={t('planning.list.cardLabel', { type: planTypeLabel(event.type), title: event.title, when })}
+        style={[styles.compact, past ? styles.past : undefined]}
+        testID={`plan-event-card-${event.id}`}>
+        <View style={{ gap: spacing.xs }}>
+          <View style={[styles.metaItem, { gap: spacing.xs }]}>
+            <Icon name={PLAN_TYPE_ICONS[event.type]} size={15} tone="primary" />
+            <Text variant="footnote" weight="semibold" tone="primary" numberOfLines={2} style={styles.owner} testID={`plan-event-time-${event.id}`}>
+              {shortWhen}
+            </Text>
+          </View>
+          <Text variant="subhead" weight="semibold" numberOfLines={3}>
+            {event.title}
+          </Text>
+          {route ? (
+            <Text variant="caption" tone="secondary" numberOfLines={2}>
+              {route}
+            </Text>
+          ) : null}
+          {attendees}
+          <VisibilityBadge
+            visibility={event.visibility}
+            sharedWithCount={event.sharedWith.length}
+            testID={`plan-event-badge-${event.visibility}`}
+          />
+        </View>
+      </Card>
+    );
+  }
 
   return (
     <Card
@@ -56,6 +102,7 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, onPres
               {event.reference}
             </Text>
           ) : null}
+          {attendees ? <View style={{ marginTop: spacing.xs }}>{attendees}</View> : null}
           <View style={[styles.meta, { gap: spacing.sm, marginTop: spacing.sm }]}>
             <VisibilityBadge
               visibility={event.visibility}
@@ -96,4 +143,5 @@ const styles = StyleSheet.create({
   metaItem: { flexDirection: 'row', alignItems: 'center' },
   owner: { flexShrink: 1 },
   past: { opacity: 0.65 },
+  compact: { flex: 1 },
 });

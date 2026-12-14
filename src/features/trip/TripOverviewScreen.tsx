@@ -9,8 +9,10 @@ import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { CallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
+import { DiscoverEntry } from '@/features/discover/DiscoverEntry';
 import { TripMemoriesLink } from '@/features/memories';
 import { OfflineBanner } from '@/features/offline';
+import { TransportShortcut } from '@/features/transport';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
@@ -232,31 +234,11 @@ export function TripOverviewScreen() {
           {/* --- Souvenirs de ce voyage (cartes postales, vidéos, albums) ----- */}
           <TripMemoriesLink tripId={tripId} viewerId={me.id} />
 
-          {/* --- Privé / partagé ------------------------------------------- */}
-          <Card>
-            <Text variant="title2" accessibilityRole="header">
-              {t('trip.overview.privacyTitle')}
-            </Text>
-            <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
-              {t('trip.overview.privacyBody')}
-            </Text>
-            <View style={{ gap: spacing.md, marginTop: spacing.md }}>
-              {VISIBILITY_ORDER.map((visibility) => (
-                <View key={visibility} style={{ gap: spacing.xs }}>
-                  <View style={styles.inline}>
-                    <VisibilityBadge visibility={visibility} sharedWithCount={2} long editable={false} />
-                  </View>
-                  <Text variant="footnote" tone="secondary">
-                    {t(VISIBILITY_HINTS[visibility])}
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <Divider spacing="md" />
-            <Text variant="footnote" tone="secondary">
-              {t('trip.overview.privacyFooter')}
-            </Text>
-          </Card>
+          {/* --- Activités proches de la vôtre (Découvrir) ------------------------ */}
+          <DiscoverEntry tripId={tripId} />
+
+          {/* --- Comment se déplacer ici ? (masqué si « propre véhicule ») ---------- */}
+          <TransportShortcut trip={trip} />
         </View>
 
         {/* --- Participants ------------------------------------------------ */}
@@ -317,6 +299,32 @@ export function TripOverviewScreen() {
               subtitle={timeZoneLabel(trip.timezone)}
               left={<Icon name="time-outline" tone="secondary" />}
             />
+          </Card>
+
+          {/* --- Privé / partagé (rappel, en bas de page) ------------------ */}
+          <Card style={{ marginTop: spacing.lg }}>
+            <Text variant="title2" accessibilityRole="header">
+              {t('trip.overview.privacyTitle')}
+            </Text>
+            <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
+              {t('trip.overview.privacyBody')}
+            </Text>
+            <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+              {VISIBILITY_ORDER.map((visibility) => (
+                <View key={visibility} style={{ gap: spacing.xs }}>
+                  <View style={styles.inline}>
+                    <VisibilityBadge visibility={visibility} sharedWithCount={2} long editable={false} />
+                  </View>
+                  <Text variant="footnote" tone="secondary">
+                    {t(VISIBILITY_HINTS[visibility])}
+                  </Text>
+                </View>
+              ))}
+            </View>
+            <Divider spacing="md" />
+            <Text variant="footnote" tone="secondary">
+              {t('trip.overview.privacyFooter')}
+            </Text>
           </Card>
 
           {/* --- Actions ---------------------------------------------------- */}

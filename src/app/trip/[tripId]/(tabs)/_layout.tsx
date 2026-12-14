@@ -3,7 +3,8 @@ import type { ColorValue } from "react-native";
 
 import { TripIdProvider, useTripIdParam } from "@/data/hooks";
 import { useUnreadCount } from "@/features/chat/useUnreadCount";
-import { t } from "@/i18n";
+import { useListsRemaining } from "@/features/checklists/useListsRemaining";
+import { t, tn } from "@/i18n";
 import { hairline, Icon, useSafeInsets, useTheme, type IconName } from "@/ui";
 
 /** Icône d'onglet : pleine quand l'onglet est actif, en contour sinon (habitude iOS). */
@@ -39,6 +40,8 @@ export default function TripTabsLayout() {
 
   // Pastille de messages non lus sur l'onglet Chat.
   const unread = useUnreadCount(tripId);
+  // Pastille de l'onglet Listes : éléments pas encore cochés (disparaît quand tout est fait).
+  const remaining = useListsRemaining(tripId);
 
   return (
     // Un onglet ouvert depuis la barre ne reçoit pas le `tripId` du routeur : on le lui transmet ici.
@@ -77,6 +80,12 @@ export default function TripTabsLayout() {
           options={{
             title: t("trip.tabs.lists"),
             tabBarIcon: tabIcon("checkbox", "checkbox-outline"),
+            tabBarBadge:
+              remaining > 0 ? (remaining > 99 ? "99+" : remaining) : undefined,
+            tabBarAccessibilityLabel:
+              remaining > 0
+                ? tn("checklists.tabA11y", remaining)
+                : t("trip.tabs.lists"),
           }}
         />
         <Tabs.Screen

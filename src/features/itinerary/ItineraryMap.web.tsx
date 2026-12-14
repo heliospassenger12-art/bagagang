@@ -16,6 +16,8 @@ export function ItineraryMap(props: ItineraryMapProps) {
       height={props.height}
       selectedStepId={props.selectedStepId}
       onSelectStep={props.interactive === false ? undefined : props.onSelectStep}
+      onOpenStep={props.interactive === false ? undefined : props.onOpenStep}
+      title={props.schemaTitle}
       compact={props.compact}
       accessibilityLabel={props.accessibilityLabel}
       testID={props.testID}

@@ -34,7 +34,7 @@ export function MontageCard({ montage, trip, me, ownerName, caption, onPress }: 
   const selection = useMontageMedia(montage, trip, me, rows);
   const duration = clockDuration(montage.resultDurationMs);
   // Vidéo terminée : sa durée réelle ; sinon le résumé de la sélection visible.
-  const summary = montage.resultFile && duration ? duration : selectionSummary(selection.items);
+  const summary = montage.resultFile && duration ? duration : selectionSummary(selection.items, montage);
 
   return (
     <Card

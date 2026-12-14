@@ -23,10 +23,20 @@ export const checklists = {
   },
   progressEmpty: 'Aucun élément pour l’instant',
   progressA11y: 'Avancement de la liste',
+  // Pastille ronde en haut à droite d'une liste, et pastille de l'onglet « Listes ».
+  remaining: {
+    one: '{count} élément restant',
+    other: '{count} éléments restants',
+  },
+  tabA11y: {
+    one: 'Listes, {count} élément restant',
+    other: 'Listes, {count} éléments restants',
+  },
   // {de} vaut « de » ou « d’ » selon le prénom (Liste de Léa, Liste d’Hugo).
   ownerList: 'Liste {de}{name}',
   myList: 'Votre liste',
   cardA11y: '{title}. {visibility}. {progress}.',
+  cardRemainingA11y: '{title}. {visibility}. {progress}. {remaining}.',
   newList: 'Nouvelle liste',
   empty: {
     title: 'Aucune liste pour l’instant',

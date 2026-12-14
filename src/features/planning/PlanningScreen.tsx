@@ -6,6 +6,8 @@ import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatRelativeDay } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
+import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
+import type { PlanEvent } from '@/domain/types';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -25,17 +27,22 @@ import {
   type ActionSheetAction,
 } from '@/ui';
 
+import { AttendeesLine } from './AttendeesLine';
 import { NotificationCard } from './NotificationCard';
 import { capitalize, goBackOr, planEventPath, planningPath } from './planDisplay';
 import { PlanEventCard } from './PlanEventCard';
 import { buildTimeline, timelineRows, type TimelineRow } from './planModel';
+import { ProgramFilterBar } from './ProgramFilterBar';
+import { programLabel, useSubgroups } from './subgroupDisplay';
+import { SubgroupsSheet } from './SubgroupsSheet';
 import { useNotificationPermission } from './useNotificationPermission';
 
 /** Planning du voyage : les événements visibles par l'identité affichée, jour par jour. */
 export default function PlanningScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  return <PlanningContent ctx={ctx} />;
+  // `key` : le filtre « Mon programme » dépend de l'identité affichée.
+  return <PlanningContent key={ctx.me.id} ctx={ctx} />;
 }
 
 function PlanningContent({ ctx }: { ctx: TripContext }) {
@@ -54,7 +61,16 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
   const events = useRows('planEvents', (event) => event.tripId === tripId, [tripId]);
   // Règle privé / partagé : on ne montre que ce que l'identité affichée a le droit de voir.
   const visible = useMemo(() => events.filter((event) => canView(event, me.id, trip)), [events, me.id, trip]);
-  const timeline = useMemo(() => buildTimeline(visible, now), [visible, now]);
+  // Programmes (« Mon programme », « Tout le groupe », un sous-groupe) : un simple filtre sur ce qu'on voit.
+  const subgroups = useSubgroups(tripId);
+  const [program, setProgram] = useState<ProgramFilter>(PROGRAM_ALL);
+  const [groupsOpen, setGroupsOpen] = useState(false);
+  const shown = useMemo(
+    () => filterProgram(visible, program, me.id, trip, subgroups),
+    [visible, program, me.id, trip, subgroups],
+  );
+  const showPrograms = trip.memberIds.length > 1;
+  const timeline = useMemo(() => buildTimeline(shown, now), [shown, now]);
   const rows = useMemo(() => timelineRows(timeline, pastOpen), [timeline, pastOpen]);
 
   const enableReminders = async () => {
@@ -137,18 +153,47 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
         </Pressable>
       );
     }
-    const { event } = item;
-    return (
-      <View style={{ marginBottom: spacing.sm }}>
-        <PlanEventCard
-          event={event}
-          deviceTz={deviceTz}
-          past={item.past}
-          ownerName={event.ownerId === me.id ? undefined : usersById[event.ownerId]?.name}
-          onPress={() => router.push(planEventPath(tripId, event.id))}
-        />
-      </View>
+    const card = (event: PlanEvent, compact: boolean) => (
+      <PlanEventCard
+        key={event.id}
+        event={event}
+        deviceTz={deviceTz}
+        past={item.past}
+        compact={compact}
+        ownerName={event.ownerId === me.id ? undefined : usersById[event.ownerId]?.name}
+        attendees={
+          showPrograms ? (
+            <AttendeesLine
+              event={event}
+              trip={trip}
+              subgroups={subgroups}
+              usersById={usersById}
+              meId={me.id}
+              testID={`plan-event-attendees-${event.id}`}
+            />
+          ) : undefined
+        }
+        onPress={() => router.push(planEventPath(tripId, event.id))}
+      />
     );
+    if (item.kind === 'parallel') {
+      // Deux programmes en même temps : les activités côte à côte, sous un bandeau « En même temps ».
+      return (
+        <View
+          style={[styles.parallel, { marginBottom: spacing.sm, gap: spacing.xs, borderColor: colors.border, borderRadius: spacing.lg, padding: spacing.xs + 2 }]}
+          accessibilityLabel={t('planning.program.sameTimeLabel', { count: item.events.length })}
+          testID={`planning-parallel-${item.events[0].id}`}>
+          <View style={[styles.parallelHead, { gap: spacing.xs, paddingHorizontal: spacing.xs }]}>
+            <Icon name="git-compare-outline" size={15} tone="secondary" />
+            <Text variant="caption" tone="secondary">
+              {t('planning.program.sameTime')}
+            </Text>
+          </View>
+          <View style={[styles.columns, { gap: spacing.xs + 2 }]}>{item.events.map((event) => card(event, true))}</View>
+        </View>
+      );
+    }
+    return <View style={{ marginBottom: spacing.sm }}>{card(item.event, false)}</View>;
   };
 
   const openNew = () => router.push(`${planningPath(tripId)}/new`);
@@ -176,6 +221,15 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
       }
       floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('planning.list.add')} testID="planning-add" />}
       testID="planning-screen">
+      {showPrograms ? (
+        <ProgramFilterBar
+          value={program}
+          onChange={setProgram}
+          subgroups={subgroups}
+          onManage={() => setGroupsOpen(true)}
+          testID="planning-program"
+        />
+      ) : null}
       <FlatList
         data={rows}
         keyExtractor={(row) => row.key}
@@ -192,7 +246,14 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
                 onOpenSettings={openSettings}
               />
             ) : null}
-            {visible.length > 0 && timeline.upcoming.length === 0 ? (
+            {visible.length > 0 && shown.length === 0 ? (
+              <Text variant="subhead" tone="secondary" style={{ marginTop: spacing.lg }} testID="planning-program-empty">
+                {program.kind === 'mine'
+                  ? t('planning.program.emptyMine')
+                  : t('planning.program.emptySubgroup', { name: programLabel(program, subgroups) })}
+              </Text>
+            ) : null}
+            {shown.length > 0 && timeline.upcoming.length === 0 ? (
               <Text variant="subhead" tone="secondary" style={{ marginTop: spacing.lg }}>
                 {t('planning.list.nothingUpcoming')}
               </Text>
@@ -200,6 +261,7 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
           </View>
         }
         ListEmptyComponent={
+          visible.length > 0 ? undefined : (
           <View style={styles.empty}>
             <EmptyState
               icon="calendar-outline"
@@ -210,8 +272,12 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
               testID="planning-empty"
             />
           </View>
+          )
         }
       />
+      {showPrograms ? (
+        <SubgroupsSheet ctx={ctx} subgroups={subgroups} visible={groupsOpen} onClose={() => setGroupsOpen(false)} />
+      ) : null}
       <ActionSheet visible={menuOpen} onClose={() => setMenuOpen(false)} title={t('planning.title')} actions={menuActions} />
     </Screen>
   );
@@ -222,5 +288,8 @@ const styles = StyleSheet.create({
   headerRight: { flexDirection: 'row', alignItems: 'center' },
   listContent: { flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center' },
+  parallel: { borderWidth: StyleSheet.hairlineWidth, borderStyle: 'dashed' },
+  parallelHead: { flexDirection: 'row', alignItems: 'center' },
+  columns: { flexDirection: 'row', alignItems: 'stretch' },
   pastToggle: { flexDirection: 'row', alignItems: 'center', minHeight: 48, borderTopWidth: StyleSheet.hairlineWidth },
 });

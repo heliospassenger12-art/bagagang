@@ -9,6 +9,8 @@ import { t } from '@/i18n';
 import { uriFor } from '@/services/files';
 import { darkColors, Icon, Text } from '@/ui';
 
+import { setPlayerMuted } from './playerControl';
+
 export interface PreviewVideoSlideProps {
   media: MediaItem;
   fit: 'cover' | 'contain';
@@ -22,6 +24,10 @@ export interface PreviewVideoSlideProps {
   progress: SharedValue<number>;
   /** La vidéo est finie (ou illisible) : on passe à la suite. */
   onEnd: () => void;
+  /** Son de la vidéo joué (réglage « Son des vidéos »). */
+  sound?: boolean;
+  /** Voile de couleur qui approche le filtre du film. */
+  veil?: { color: string; opacity: number } | null;
 }
 
 /** Temps d'affichage du message « vidéo introuvable » avant de passer à la suite. */
@@ -45,6 +51,8 @@ function PlayingVideo({
   playing,
   progress,
   onEnd,
+  sound = true,
+  veil = null,
 }: PreviewVideoSlideProps & { uri: string }) {
   const [failed, setFailed] = useState(false);
   // Durée réelle lue dans le fichier (celle de la base peut manquer pour un import depuis un navigateur).
@@ -55,8 +63,11 @@ function PlayingVideo({
     created.loop = false;
     created.timeUpdateEventInterval = 0.2;
     // Un navigateur refuse de lancer tout seul une vidéo avec le son : on la lit en silence.
-    created.muted = Platform.OS === 'web';
+    created.muted = Platform.OS === 'web' || !sound;
   });
+  useEffect(() => {
+    setPlayerMuted(player, Platform.OS === 'web' || !sound);
+  }, [player, sound]);
 
   const run = active && playing && !failed;
   useEffect(() => {
@@ -107,6 +118,7 @@ function PlayingVideo({
         playsInline
         style={StyleSheet.absoluteFill}
       />
+      {veil ? <View style={[StyleSheet.absoluteFill, { backgroundColor: veil.color, opacity: veil.opacity }]} /> : null}
     </View>
   );
 }

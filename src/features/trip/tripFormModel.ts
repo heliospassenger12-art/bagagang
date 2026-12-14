@@ -4,7 +4,8 @@
  * Séparée de l'écran pour pouvoir être testée facilement.
  */
 import { deviceTimeZone } from '@/domain/dates';
-import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType, User } from '@/domain/types';
+import { normalizeMobility } from '@/domain/transport';
+import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripMobility, TripType, User } from '@/domain/types';
 import { sameName, simulatedTravelersFor } from '@/domain/users';
 import type { TKey } from '@/i18n';
 
@@ -26,6 +27,8 @@ export interface TripFormValues {
   baseCurrency: CurrencyCode;
   timezone: TimeZone;
   participants: ParticipantDraft[];
+  /** « Comment vous déplacez-vous ? » (choisi par le créateur du voyage). */
+  mobility: TripMobility;
 }
 
 export type TripFormField = 'name' | 'destination' | 'startDate' | 'endDate';
@@ -65,6 +68,7 @@ export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFo
     baseCurrency: 'EUR',
     timezone: deviceTimeZone(),
     participants: [{ key: me.id, userId: me.id, name: me.name }, ...others.filter((draft) => draft.userId !== me.id)],
+    mobility: 'ideas',
   };
 }
 
@@ -80,6 +84,7 @@ export function tripToValues(trip: Trip, members: readonly User[]): TripFormValu
     baseCurrency: trip.baseCurrency,
     timezone: trip.timezone,
     participants: members.map((user) => ({ key: user.id, userId: user.id, name: user.name })),
+    mobility: normalizeMobility(trip.mobility),
   };
 }
 

@@ -119,6 +119,17 @@ describe('frise du planning', () => {
     expect(timelineRows(timeline, true).map((row) => row.kind)).toEqual(['day', 'event', 'pastToggle', 'day', 'event']);
     expect(timelineRows(buildTimeline([later], now), true).some((row) => row.kind === 'pastToggle')).toBe(false);
   });
+
+  it('met côte à côte deux activités à la même heure (deux programmes), pas l’hébergement', () => {
+    const hotel = event({ id: 'hotel', type: 'lodging', startsAt: '2027-01-09T09:00:00.000Z', endsAt: '2027-01-11T10:00:00.000Z' });
+    const escape = event({ id: 'escape', type: 'activity', startsAt: '2027-01-09T13:00:00.000Z', endsAt: '2027-01-09T14:15:00.000Z' });
+    const market = event({ id: 'market', type: 'activity', startsAt: '2027-01-09T13:00:00.000Z', endsAt: '2027-01-09T14:00:00.000Z' });
+    const trevi = event({ id: 'trevi', type: 'activity', startsAt: '2027-01-09T16:30:00.000Z', endsAt: '2027-01-09T17:15:00.000Z' });
+    const rows = timelineRows(buildTimeline([hotel, escape, market, trevi], now), false);
+    expect(rows.map((row) => row.kind)).toEqual(['day', 'event', 'parallel', 'event']);
+    const parallel = rows[2];
+    expect(parallel.kind === 'parallel' && parallel.events.map((item) => item.id)).toEqual(['escape', 'market']);
+  });
 });
 
 describe('rappels en cours de saisie', () => {

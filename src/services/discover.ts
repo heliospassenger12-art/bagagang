@@ -1,0 +1,210 @@
+/**
+ * « Découvrir » : centres d'intérêt, envies, et ajout d'un lieu au programme. Toutes les écritures.
+ *
+ * Règles (décrites par discover.test.ts) :
+ * - chacun n'écrit QUE sa propre ligne de goûts (`TripInterests.ownerId` = la personne qui agit) ;
+ * - une ligne naît PRIVÉE ; seul son propriétaire la partage ou la repasse en privé ;
+ * - ajouter un lieu au programme crée un événement du planning par le service du planning
+ *   (mêmes contrôles : participant du voyage, privé par défaut, point GPS valide).
+ */
+import { db } from '@/data/db';
+import { newEntity } from '@/data/ids';
+import { session } from '@/data/session';
+import { interestsOf, normalizeThemes } from '@/domain/interests';
+import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
+import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
+import { normalizeRadiusKm, type Place } from '@/domain/places';
+import type { ID, ISODateTime, InterestTheme, PlanEvent, TripInterests, WishPlace } from '@/domain/types';
+
+import { ServiceError } from './errors';
+import { requireTripMember } from './guards';
+import { createPlanEvent } from './planning';
+
+/** Nombre maximal d'envies par personne (une liste courte reste lisible). */
+export const MAX_WISHES = 30;
+
+/** Ligne de goûts de la personne qui agit, créée (privée, vide) si elle n'existe pas encore. */
+function ensureOwnRow(tripId: ID, actorId: ID): TripInterests {
+  requireTripMember(tripId, actorId);
+  const existing = interestsOf(db.list('tripInterests'), tripId, actorId);
+  if (existing) return existing;
+  const row: TripInterests = {
+    ...newEntity(),
+    tripId,
+    themes: [],
+    wishes: [],
+    ownerId: actorId,
+    ...PRIVATE,
+  };
+  return db.insert('tripInterests', row);
+}
+
+function save(row: TripInterests, patch: Partial<TripInterests>): TripInterests {
+  const updated = db.update('tripInterests', row.id, patch);
+  if (!updated) throw new ServiceError('not-found', `tripInterests/${row.id}`);
+  return updated;
+}
+
+/** Remplace les thèmes de la personne qui agit (pour ce voyage). */
+export async function setMyThemes(tripId: ID, themes: readonly InterestTheme[], actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  return save(row, { themes: normalizeThemes(themes) });
+}
+
+/** Ajoute ou retire un thème. */
+export async function toggleMyTheme(tripId: ID, theme: InterestTheme, actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  const next = row.themes.includes(theme) ? row.themes.filter((item) => item !== theme) : [...row.themes, theme];
+  return save(row, { themes: normalizeThemes(next) });
+}
+
+/** Ajoute un lieu à ses envies (« Je veux absolument voir… »). Sans effet s'il y est déjà. */
+export async function addWish(
+  tripId: ID,
+  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
+  actorId: ID,
+): Promise<TripInterests> {
+  if (!place.id || !place.name.trim()) throw new ServiceError('invalid', 'place');
+  if (!isValidLatitude(place.latitude) || !isValidLongitude(place.longitude)) {
+    throw new ServiceError('invalid', 'latitude/longitude');
+  }
+  const row = ensureOwnRow(tripId, actorId);
+  if (row.wishes.some((wish) => wish.placeId === place.id)) return row;
+  if (row.wishes.length >= MAX_WISHES) throw new ServiceError('invalid', 'too many wishes');
+  const wish: WishPlace = {
+    placeId: place.id,
+    name: place.name.trim(),
+    latitude: roundCoordinate(place.latitude),
+    longitude: roundCoordinate(place.longitude),
+    addedAt: new Date().toISOString(),
+  };
+  return save(row, { wishes: [...row.wishes, wish] });
+}
+
+/** Retire un lieu de ses envies. */
+export async function removeWish(tripId: ID, placeId: string, actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  return save(row, { wishes: row.wishes.filter((wish) => wish.placeId !== placeId) });
+}
+
+/**
+ * Partage (ou repasse en privé) SES goûts et envies. Seul le propriétaire de la ligne peut le faire :
+ * la ligne visée est toujours celle de la personne qui agit.
+ */
+export async function setMyInterestsShare(tripId: ID, share: ShareSettings, actorId: ID): Promise<TripInterests> {
+  const trip = requireTripMember(tripId, actorId);
+  const row = ensureOwnRow(tripId, actorId);
+  return save(row, normalizeShare(share, actorId, trip));
+}
+
+/** Change le partage d'une ligne précise : refusé si elle n'est pas à la personne qui agit. */
+export async function setInterestsShare(rowId: ID, share: ShareSettings, actorId: ID): Promise<TripInterests> {
+  const row = db.get('tripInterests', rowId);
+  if (!row) throw new ServiceError('not-found', `tripInterests/${rowId}`);
+  if (row.ownerId !== actorId) throw new ServiceError('forbidden', 'owner only');
+  return setMyInterestsShare(row.tripId, share, actorId);
+}
+
+export interface AddToProgramInput {
+  startsAt: ISODateTime;
+  /** Durée en minutes (15 min à 12 h). */
+  durationMin: number;
+  /** Privé par défaut. */
+  share?: ShareSettings;
+}
+
+/**
+ * Ajoute un lieu au programme : crée un événement « activité » avec son point GPS, à l'heure choisie,
+ * dans le fuseau du voyage. Privé par défaut ; il apparaît ensuite dans le planning et l'itinéraire.
+ */
+export async function addPlaceToProgram(
+  tripId: ID,
+  place: Pick<Place, 'name' | 'latitude' | 'longitude' | 'address' | 'description'>,
+  input: AddToProgramInput,
+  actorId: ID,
+): Promise<PlanEvent> {
+  const trip = requireTripMember(tripId, actorId);
+  const start = Date.parse(input.startsAt);
+  if (Number.isNaN(start)) throw new ServiceError('invalid', 'startsAt');
+  const duration = Math.round(input.durationMin);
+  if (!Number.isFinite(duration) || duration < 15 || duration > 12 * 60) throw new ServiceError('invalid', 'durationMin');
+  return createPlanEvent(
+    tripId,
+    {
+      type: 'activity',
+      title: place.name,
+      startsAt: new Date(start).toISOString(),
+      startTimezone: trip.timezone,
+      endsAt: new Date(start + duration * 60_000).toISOString(),
+      endTimezone: trip.timezone,
+      location: place.address ? `${place.name}, ${place.address}` : place.name,
+      notes: place.description,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      share: input.share ?? PRIVATE,
+    },
+    actorId,
+  );
+}
+
+/** Rayon par défaut des suggestions (Réglages), en km. Préférence de ce téléphone. */
+export async function setDiscoverRadius(km: number): Promise<number> {
+  const value = normalizeRadiusKm(km);
+  session.set({ discoverRadiusKm: value });
+  return value;
+}
+
+/**
+ * Goûts d'exemple du voyage de démonstration (écrits directement, comme le reste de la démo) :
+ * Léa adore visiter (et veut absolument voir le Colisée), Malik veut manger typique, tous deux
+ * partagés avec le groupe ; Chloé garde ses envies privées. Le propriétaire du téléphone n'a rien
+ * choisi : à lui de jouer.
+ */
+export function seedDemoInterests(
+  tripId: ID,
+  people: { lea: ID; malik: ID; chloe: ID },
+): void {
+  const wish = (placeId: string, name: string, latitude: number, longitude: number): WishPlace => ({
+    placeId,
+    name,
+    latitude,
+    longitude,
+    addedAt: new Date().toISOString(),
+  });
+  const rows: Omit<TripInterests, 'id' | 'createdAt' | 'updatedAt'>[] = [
+    {
+      tripId,
+      ownerId: people.lea,
+      visibility: 'group',
+      sharedWith: [],
+      themes: ['monuments', 'museums', 'history', 'viewpoints', 'photo'],
+      wishes: [
+        wish('rome-colosseum', 'Colisée', 41.8902, 12.4922),
+        wish('rome-pantheon', 'Panthéon', 41.8986, 12.4769),
+      ],
+    },
+    {
+      tripId,
+      ownerId: people.malik,
+      visibility: 'group',
+      sharedWith: [],
+      themes: ['localFood', 'streetFood', 'markets', 'monuments'],
+      wishes: [
+        wish('rome-roscioli', 'Roscioli Salumeria con cucina', 41.8941, 12.473),
+        wish('rome-testaccio-market', 'Marché de Testaccio', 41.8768, 12.4761),
+      ],
+    },
+    {
+      tripId,
+      ownerId: people.chloe,
+      visibility: 'private',
+      sharedWith: [],
+      themes: ['art', 'shopping', 'cafes'],
+      wishes: [wish('rome-borghese-gallery', 'Galerie Borghèse', 41.9142, 12.4921)],
+    },
+  ];
+  for (const row of rows) {
+    if (interestsOf(db.list('tripInterests'), tripId, row.ownerId)) continue;
+    db.insert('tripInterests', { ...newEntity(), ...row });
+  }
+}

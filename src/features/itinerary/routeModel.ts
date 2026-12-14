@@ -5,7 +5,9 @@
  * Les étapes reçues sont DÉJÀ celles que l'identité affichée a le droit de voir
  * (`buildItinerary`) : rien d'autre ne peut donc apparaître sur la carte.
  */
+import { formatTime } from '@/domain/dates';
 import {
+  haversineMeters,
   regionForPoints,
   samePoint,
   type GeoPoint,
@@ -25,6 +27,8 @@ export interface RouteMarker {
   role: 'stop' | 'arrival';
   point: GeoPoint;
   title: string;
+  /** Heure du lieu (« 10:00 ») : début pour une étape, arrivée pour le bout d'un transport ; '' si inconnue. */
+  time: string;
 }
 
 export interface RouteSegment {
@@ -36,15 +40,20 @@ export interface RouteSegment {
   to: GeoPoint;
   /** `link` : d'une étape à la suivante ; `transport` : trajet à bord (vol, train…), en pointillés. */
   kind: 'link' | 'transport';
+  /** Longueur à vol d'oiseau, en mètres. */
+  meters: number;
 }
 
 /** Pastilles à dessiner, dans l'ordre du parcours. Une étape sans point GPS n'en a pas. */
 export function routeMarkers(sequence: Pick<StepSequence, 'steps'>): RouteMarker[] {
   const markers: RouteMarker[] = [];
   for (const step of sequence.steps) {
-    const base = { stepId: step.event.id, number: step.number, title: step.event.title };
-    if (step.start) markers.push({ ...base, key: `${step.event.id}-stop`, role: 'stop', point: step.start });
-    if (step.end) markers.push({ ...base, key: `${step.event.id}-arrival`, role: 'arrival', point: step.end });
+    const { event } = step;
+    const base = { stepId: event.id, number: step.number, title: event.title };
+    const startTime = formatTime(event.startsAt, event.startTimezone);
+    const endTime = event.endsAt ? formatTime(event.endsAt, event.endTimezone ?? event.startTimezone) : '';
+    if (step.start) markers.push({ ...base, key: `${event.id}-stop`, role: 'stop', point: step.start, time: startTime });
+    if (step.end) markers.push({ ...base, key: `${event.id}-arrival`, role: 'arrival', point: step.end, time: endTime });
   }
   return markers;
 }
@@ -68,6 +77,7 @@ export function routeSegments(sequence: Pick<StepSequence, 'steps'>): RouteSegme
       from: from.point,
       to: to.point,
       kind,
+      meters: haversineMeters(from.point, to.point),
     });
   }
   return segments;

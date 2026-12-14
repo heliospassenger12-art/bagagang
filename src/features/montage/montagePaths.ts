@@ -30,3 +30,8 @@ export function editMontagePath(tripId: ID, montageId: ID): string {
 export function montagePreviewPath(tripId: ID, montageId: ID): string {
   return `/trip/${tripId}/montage/${montageId}/preview`;
 }
+
+/** Réglages du film (style, musique, transitions, effets, textes). */
+export function montageStudioPath(tripId: ID, montageId: ID): string {
+  return `/trip/${tripId}/montage/${montageId}/studio`;
+}

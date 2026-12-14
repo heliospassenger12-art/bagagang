@@ -1,64 +1,48 @@
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 
+import { clockDuration } from '@/domain/montage';
 import { t } from '@/i18n';
 import { darkColors } from '@/ui';
 
 export interface PreviewProgressProps {
-  /** Nombre de diapositives. */
-  count: number;
-  /** Diapositive affichée (0 = la première). */
-  index: number;
+  /** Début de la diapositive affichée dans le film (ms). */
+  startMs: number;
+  /** Durée de la diapositive affichée (ms). */
+  durationMs: number;
+  /** Durée totale du film (ms). */
+  totalMs: number;
   /** Avancement de la diapositive affichée, de 0 à 1. */
   progress: SharedValue<number>;
-  /** Tout a été vu : toutes les barres sont pleines. */
+  /** Le film est fini : la barre est pleine. */
   ended: boolean;
+  /** Position lue pour les lecteurs d'écran (ms). */
+  positionMs: number;
 }
 
-interface SegmentProps {
-  state: 'done' | 'current' | 'todo';
-  progress: SharedValue<number>;
-}
-
-function Segment({ state, progress }: SegmentProps) {
+/** Barre de progression du film entier, qui avance en continu. */
+export function PreviewProgress({ startMs, durationMs, totalMs, progress, ended, positionMs }: PreviewProgressProps) {
   const fill = useAnimatedStyle(() => {
-    const value = state === 'done' ? 1 : state === 'todo' ? 0 : Math.min(1, Math.max(0, progress.get()));
-    return { width: `${value * 100}%` };
-  }, [state, progress]);
-  return (
-    <View style={[styles.track, { backgroundColor: darkColors.border }]}>
-      <Animated.View style={[styles.fill, { backgroundColor: darkColors.text }, fill]} />
-    </View>
-  );
-}
-
-/** Barre de progression de l'aperçu : un petit trait par diapositive, qui se remplit pendant qu'elle passe. */
-export function PreviewProgress({ count, index, progress, ended }: PreviewProgressProps) {
-  const segments = Array.from({ length: count }, (_, position) => position);
+    if (ended || totalMs <= 0) return { width: '100%' };
+    const value = (startMs + Math.min(1, Math.max(0, progress.get())) * durationMs) / totalMs;
+    return { width: `${Math.min(1, Math.max(0, value)) * 100}%` };
+  }, [startMs, durationMs, totalMs, ended, progress]);
+  const current = clockDuration(ended ? totalMs : positionMs);
+  const total = clockDuration(totalMs);
   return (
     <View
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={t('montage.preview.progressA11y', { index: index + 1, total: count })}
-      accessibilityValue={{ min: 1, max: count, now: index + 1 }}
-      aria-valuemin={1}
-      aria-valuemax={count}
-      aria-valuenow={index + 1}
-      style={styles.row}
+      accessibilityLabel={t('montage.preview.seekA11y', { current, total })}
+      accessibilityValue={{ min: 0, max: Math.round(totalMs / 1000), now: Math.round((ended ? totalMs : positionMs) / 1000) }}
+      style={[styles.track, { backgroundColor: darkColors.border }]}
       testID="montage-preview-progress">
-      {segments.map((position) => (
-        <Segment
-          key={position}
-          state={ended || position < index ? 'done' : position === index ? 'current' : 'todo'}
-          progress={progress}
-        />
-      ))}
+      <Animated.View style={[styles.fill, { backgroundColor: darkColors.primary }, fill]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 3 },
-  track: { flex: 1, height: 3, borderRadius: 1.5, overflow: 'hidden' },
-  fill: { height: 3, borderRadius: 1.5 },
+  track: { height: 4, borderRadius: 2, overflow: 'hidden' },
+  fill: { height: 4, borderRadius: 2 },
 });

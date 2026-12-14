@@ -456,6 +456,43 @@ describe('photo prise dans un album', () => {
   });
 });
 
+describe('photos posées d’office sur une nouvelle carte', () => {
+  beforeEach(() => {
+    db.insert('albums', makeAlbum({ id: 'mien', tripId: TRIP, ownerId: 'me', visibility: 'private' }));
+    db.insert('albums', makeAlbum({ id: 'commun', tripId: TRIP, ownerId: 'lea', visibility: 'group' }));
+    db.insert('albums', makeAlbum({ id: 'prive-lea', tripId: TRIP, ownerId: 'lea', visibility: 'private' }));
+    db.insert('media', media('m-mien', 'mien', 'me', { takenAt: '2027-05-13T10:00:00.000Z' }));
+    db.insert('media', media('m-commun-moi', 'commun', 'me', { takenAt: '2027-05-12T10:00:00.000Z' }));
+    db.insert('media', media('m-commun-lea', 'commun', 'lea', { takenAt: '2027-05-14T10:00:00.000Z' }));
+    db.insert('media', media('m-prive-lea', 'prive-lea', 'lea'));
+  });
+
+  it('copie seulement ses propres photos, sans demander d’accord à personne', async () => {
+    const photos = await postcards.importDefaultPostcardPhotos(TRIP, 'me', 4);
+    expect(photos).toHaveLength(2);
+    expect(photos.every((photo) => /^postcards\//.test(photo.file) && !photo.authorId)).toBe(true);
+    expect(importFileMock.mock.calls.map(([source]) => source)).toEqual([
+      'file:///app/media/m-mien.jpg',
+      'file:///app/media/m-commun-moi.jpg',
+    ]);
+  });
+
+  it('respecte le nombre d’emplacements demandé', async () => {
+    expect(await postcards.importDefaultPostcardPhotos(TRIP, 'me', 1)).toHaveLength(1);
+    expect(await postcards.importDefaultPostcardPhotos(TRIP, 'me', 0)).toEqual([]);
+  });
+
+  it('sans photo à soi : rien n’est copié, la carte reste sans photo', async () => {
+    expect(await postcards.importDefaultPostcardPhotos(TRIP, 'malik', 4)).toEqual([]);
+    expect(importFileMock).not.toHaveBeenCalled();
+  });
+
+  it('refuse une personne hors du voyage', async () => {
+    await expectError(postcards.importDefaultPostcardPhotos(TRIP, 'intrus', 4), 'forbidden');
+    expect(importFileMock).not.toHaveBeenCalled();
+  });
+});
+
 describe('photo venue de la photothèque, de l’appareil photo ou d’un fichier', () => {
   const imported = (file: string, kind: 'photo' | 'video' = 'photo') => ({
     kind,

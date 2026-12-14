@@ -85,7 +85,16 @@ export interface Trip extends BaseEntity {
   timezone: TimeZone;
   memberIds: ID[];
   createdBy: ID;
+  /**
+   * « Comment vous déplacez-vous ? » (choisi par le créateur du voyage) :
+   * - absent ou `ideas` : l'app propose des idées de transport sur place (Uber, métro, trottinettes…) ;
+   * - `own` : le groupe a son propre véhicule, l'app ne propose RIEN (voir src/domain/transport.ts).
+   */
+  mobility?: TripMobility;
 }
+
+/** Façon de se déplacer pendant le voyage. */
+export type TripMobility = 'ideas' | 'own';
 
 // ---------------------------------------------------------------------------
 // Listes (valise, to-do)
@@ -290,6 +299,37 @@ export interface PlanEvent extends BaseEntity, Shareable {
   /** Point GPS de l'arrivée (transports uniquement). */
   endLatitude?: number | null;
   endLongitude?: number | null;
+  /**
+   * « Qui y va ? » (distinct de la visibilité, qui dit qui VOIT l'événement) :
+   * - absent : tous ceux qui voient l'événement (événements créés avant cette option) ;
+   * - `all` : tout le groupe ; `subgroup` : les membres de `attendeeSubgroupId` (avec une copie de
+   *   ses membres dans `attendeeIds`, pour ceux qui voient l'événement mais pas le sous-groupe) ;
+   * - `people` : les personnes de `attendeeIds`.
+   * Quelqu'un qui ne voit pas l'événement n'y « va » jamais (voir `attendeesOf`, src/domain/subgroups.ts).
+   */
+  attendeeMode?: AttendeeMode;
+  attendeeSubgroupId?: ID | null;
+  attendeeIds?: ID[];
+}
+
+export type AttendeeMode = 'all' | 'subgroup' | 'people';
+
+/** Couleur d'un sous-groupe (traduite en couleur du thème par l'écran, en clair comme en sombre). */
+export type SubgroupColor = 'coral' | 'violet' | 'green' | 'amber' | 'blue';
+
+/**
+ * Sous-groupe nommé d'un voyage (« Les garçons », « Équipe marché ») : chacun peut avoir son
+ * propre programme. Visible SEULEMENT de son créateur et de ses membres (`canSeeSubgroup`,
+ * src/domain/subgroups.ts) ; seul son créateur le renomme, change ses membres ou le supprime.
+ * Si le créateur quitte le voyage, le sous-groupe passe à un membre restant.
+ */
+export interface Subgroup extends BaseEntity {
+  tripId: ID;
+  name: string;
+  /** Participants du voyage membres du sous-groupe. */
+  memberIds: ID[];
+  color: SubgroupColor;
+  createdBy: ID;
 }
 
 // ---------------------------------------------------------------------------
@@ -382,6 +422,128 @@ export interface Montage extends BaseEntity, Shareable {
   resultFile: string | null;
   resultThumbnailFile: string | null;
   resultDurationMs: number | null;
+  /**
+   * Réglages du montage JOUÉ DANS ESCALE (style, musique, transitions, effets, textes).
+   * Absent sur un ancien montage : toujours lu avec `normalizeMontageEdit` (src/domain/montageEdit.ts).
+   */
+  edit?: MontageEdit;
+}
+
+/** Passage d'un média au suivant dans le montage joué dans Escale (`mix` : variées, en alternance). */
+export type MontageTransitionId =
+  | 'none'
+  | 'mix'
+  | 'fade'
+  | 'fadeBlack'
+  | 'slideLeft'
+  | 'slideRight'
+  | 'slideUp'
+  | 'zoom'
+  | 'rotate'
+  | 'blur'
+  | 'wipe'
+  | 'curtain'
+  | 'cube';
+/** Filtre de couleur du montage (mêmes matrices que les cartes postales). */
+export type MontageFilterId = 'none' | 'mono' | 'sepia' | 'vintage' | 'warm' | 'cool' | 'vivid';
+/** Styles prêts à l'emploi ; `null` dans `MontageEdit.styleId` = réglages personnalisés. */
+export type MontageStyleId = 'soft' | 'energetic' | 'cinema' | 'retro';
+
+/** Réglages propres à un média du montage (tout est facultatif : sinon, le réglage général). */
+export interface MontageClipEdit {
+  /** Transition pour ARRIVER sur ce média ; `null` = transition générale. */
+  transition: MontageTransitionId | null;
+  /** Légende écrite en bas du média ('' = aucune). */
+  caption: string;
+  /** Temps de passage d'une photo, en millisecondes ; `null` = durée générale. */
+  durationMs: number | null;
+}
+
+export interface MontageEdit {
+  styleId: MontageStyleId | null;
+  /** Temps de passage d'une photo, en millisecondes. */
+  photoDurationMs: number;
+  transition: MontageTransitionId;
+  /** Durée d'une transition, en millisecondes. */
+  transitionMs: number;
+  filter: MontageFilterId;
+  /** Zoom et glissement lents sur les photos (effet « Ken Burns »). */
+  kenBurns: boolean;
+  vignette: boolean;
+  grain: boolean;
+  /** Bandes noires en haut et en bas, façon cinéma. */
+  letterbox: boolean;
+  /** Carton de titre au début (texte : `Montage.intro`, sinon le titre). */
+  titleCard: boolean;
+  /** Légendes des médias affichées. */
+  captions: boolean;
+  /** Générique de fin (titre, participants, dates du voyage). */
+  endCredits: boolean;
+  /** Phrase libre ajoutée au générique ('' = aucune). */
+  endCreditsText: string;
+  /** Morceau du catalogue (`src/domain/montageMusic.ts`) ; `null` = aucune musique. */
+  musicId: string | null;
+  /** Volume de la musique, de 0 à 1. */
+  musicVolume: number;
+  musicFadeIn: boolean;
+  musicFadeOut: boolean;
+  /** Son des vidéos joué (la musique baisse alors pendant les vidéos). */
+  videoSound: boolean;
+  /**
+   * Réglages par média, rangés par identifiant de média. ATTENTION : comme tout `edit`, ce champ est
+   * LISIBLE PAR TOUS CEUX QUI VOIENT LE MONTAGE (une seule ligne partagée). On n'y garde donc que les
+   * médias du montage (`normalizeMontageEdit`), et l'affichage ne lit que ceux que la personne voit
+   * (`buildPlayback`) : jamais la légende d'un média qu'elle n'a pas le droit de voir.
+   * La dernière sélection pour CapCut, elle, n'est PAS ici : elle reste sur le téléphone de
+   * l'auteur (`capcutSelectionByMontage`, src/data/session.ts).
+   */
+  clips: Record<ID, MontageClipEdit>;
+}
+
+// ---------------------------------------------------------------------------
+// Centres d'intérêt et envies (« Découvrir » : activités proches de la vôtre)
+// ---------------------------------------------------------------------------
+
+/** Thème qu'un voyageur aime (musées, plats typiques…). Libellés et icônes : src/domain/interests.ts. */
+export type InterestTheme =
+  | 'museums'
+  | 'monuments'
+  | 'history'
+  | 'art'
+  | 'localFood'
+  | 'streetFood'
+  | 'cafes'
+  | 'nightlife'
+  | 'shopping'
+  | 'markets'
+  | 'nature'
+  | 'beaches'
+  | 'viewpoints'
+  | 'sport'
+  | 'family'
+  | 'wellness'
+  | 'photo'
+  | 'localCulture';
+
+/** Lieu incontournable d'une personne (« Je veux absolument voir le Colisée »). */
+export interface WishPlace {
+  /** Lieu du catalogue Escale (`rome-colosseum`) ou d'OpenStreetMap (`osm:node/123`). */
+  placeId: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  addedAt: ISODateTime;
+}
+
+/**
+ * Centres d'intérêt et envies d'UN participant pour UN voyage (une ligne par personne et par voyage,
+ * `ownerId` = la personne). Privé par défaut : le groupe ne les voit (et ne les compte dans l'accord
+ * du groupe) que si la personne les partage.
+ */
+export interface TripInterests extends BaseEntity, Shareable {
+  tripId: ID;
+  themes: InterestTheme[];
+  wishes: WishPlace[];
 }
 
 // ---------------------------------------------------------------------------
@@ -402,6 +564,8 @@ export interface Tables {
   tickets: Ticket;
   postcards: Postcard;
   montages: Montage;
+  subgroups: Subgroup;
+  tripInterests: TripInterests;
 }
 
 export type TableName = keyof Tables;

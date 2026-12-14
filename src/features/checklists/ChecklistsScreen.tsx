@@ -8,7 +8,7 @@ import { canView } from '@/domain/permissions';
 import type { Checklist } from '@/domain/types';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Chip, EmptyState, Fab, Screen, ScreenHeader, SectionHeader, useTheme } from '@/ui';
+import { Chip, EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, useTheme } from '@/ui';
 
 import { ChecklistCard } from './ChecklistCard';
 import { buildSections, itemsByChecklist, LIST_FILTERS, type ListFilter } from './checklistModel';
@@ -122,7 +122,7 @@ function ChecklistsContent({ ctx }: { ctx: TripContext }) {
         stickySectionHeadersEnabled={false}
         showsVerticalScrollIndicator={false}
         // Place pour le bouton « Nouvelle liste » : la dernière carte ne reste pas cachée dessous.
-        contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingBottom: 96 }]}
+        contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingBottom: FAB_CLEARANCE }]}
       />
     </Screen>
   );

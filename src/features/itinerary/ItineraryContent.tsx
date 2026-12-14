@@ -19,9 +19,16 @@ import {
   type ItineraryStep,
   type MapRegion,
 } from '@/domain/itinerary';
+import { concurrentIds, filterProgram, PROGRAM_MINE, type ProgramFilter } from '@/domain/subgroups';
+import { hintStepOf, transportHintAfterLast, transportHintBefore } from '@/domain/transport';
 import type { ID } from '@/domain/types';
+import { AttendeesLine } from '@/features/planning/AttendeesLine';
 import { goBackOr, planEventPath } from '@/features/planning/planDisplay';
+import { ProgramFilterBar } from '@/features/planning/ProgramFilterBar';
+import { useSubgroups } from '@/features/planning/subgroupDisplay';
+import { SubgroupsSheet } from '@/features/planning/SubgroupsSheet';
 import { CurrentUserChip } from '@/features/trip';
+import { TransportHintLink } from '@/features/transport';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
@@ -76,7 +83,17 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
   const deviceTz = useMemo(() => deviceTimeZone(), []);
 
   const events = useRows('planEvents', (event) => event.tripId === tripId, [tripId]);
-  const itinerary = useMemo(() => buildItinerary(events, trip, me.id), [events, trip, me.id]);
+  // Programme suivi : « Mon programme » par défaut (mon trajet), ou tout le groupe, ou un sous-groupe.
+  // `buildItinerary` refiltre avec `canView` : rien d'invisible ne peut passer.
+  const subgroups = useSubgroups(tripId);
+  const [program, setProgram] = useState<ProgramFilter>(PROGRAM_MINE);
+  const [groupsOpen, setGroupsOpen] = useState(false);
+  const showPrograms = trip.memberIds.length > 1;
+  const programEvents = useMemo(
+    () => filterProgram(events, program, me.id, trip, subgroups),
+    [events, program, me.id, trip, subgroups],
+  );
+  const itinerary = useMemo(() => buildItinerary(programEvents, trip, me.id), [programEvents, trip, me.id]);
 
   // --- Jour affiché ------------------------------------------------------------------------
   const fallbackDay = defaultDaySelection(itinerary, trip, todayISO(new Date(), trip.timezone));
@@ -112,7 +129,11 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
   const [mapFailed, setMapFailed] = useState(false);
   // Hors ligne, le fond de carte ne se charge pas : on propose d'office le schéma (on peut revenir à la carte).
   const mode: MapMode = !NATIVE_MAP || mapFailed ? 'schema' : userMode ?? (offline ? 'schema' : 'map');
-  const mapHeight = Math.round(Math.min(280, Math.max(170, windowHeight * 0.28)));
+  // Le plan simplifié a un en-tête et un bas (étape choisie) : son dessin est un peu moins haut que la carte.
+  const mapHeight =
+    mode === 'schema'
+      ? Math.round(Math.min(250, Math.max(170, windowHeight * 0.26)))
+      : Math.round(Math.min(280, Math.max(170, windowHeight * 0.28)));
   const note = !NATIVE_MAP
     ? t('itinerary.map.webNote')
     : mapFailed
@@ -179,6 +200,10 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
     { value: 'schema', label: t('itinerary.view.schema'), icon: 'git-commit-outline' },
   ];
   const stepsLabel = tn('itinerary.steps', stepCount);
+  // Activités en même temps (deux programmes) : on le signale sur chaque étape.
+  const concurrent = useMemo(() => concurrentIds(sequence.steps.map((step) => step.event)), [sequence]);
+  const numberOf = useMemo(() => new Map(sequence.steps.map((step) => [step.event.id, step.number])), [sequence]);
+  const hasParallel = Array.from(concurrent.values()).some((ids) => ids.length > 0);
   const summary = [stepsLabel, tn('itinerary.placed', sequence.placedCount)];
   if (sequence.totalMeters > 0) summary.push(t('itinerary.summary.distance', { distance: formatDistance(sequence.totalMeters) }));
 
@@ -203,6 +228,18 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
         />
       }
       testID="itinerary-screen">
+      {showPrograms ? (
+        <ProgramFilterBar
+          value={program}
+          onChange={(next) => {
+            setProgram(next);
+            setFocus(null);
+          }}
+          subgroups={subgroups}
+          onManage={() => setGroupsOpen(true)}
+          testID="itinerary-program"
+        />
+      ) : null}
       <DaySelector days={itinerary.days} value={selection} onChange={chooseDay} allCount={itinerary.all.steps.length} />
 
       {/* --- Carte (fixe : elle reste visible pendant qu'on parcourt les étapes) --------------- */}
@@ -225,6 +262,11 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
             mode={mode}
             selectedStepId={selectedStep?.event.id ?? null}
             onSelectStep={pressMarker}
+            onOpenStep={(stepId) => {
+              const step = sequence.steps.find((candidate) => candidate.event.id === stepId);
+              if (step) openStep(step);
+            }}
+            schemaTitle={selection === ALL_DAYS ? t('itinerary.map.schemaTripTitle') : t('itinerary.map.schemaDayTitle')}
             onLongPress={(point) => {
               haptics.medium();
               setHere(point);
@@ -297,6 +339,14 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
             {note}
           </Text>
         ) : null}
+        {hasParallel && program.kind === 'all' ? (
+          <View style={[styles.parallelNote, { gap: spacing.sm, marginTop: spacing.sm }]} testID="itinerary-parallel-note">
+            <Icon name="git-compare-outline" size={18} tone="warning" />
+            <Text variant="footnote" tone="secondary" style={styles.flex}>
+              {t('itinerary.map.parallelNote')}
+            </Text>
+          </View>
+        ) : null}
 
         {stepCount === 0 ? (
           <View style={styles.empty}>
@@ -331,6 +381,13 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
                 <View
                   key={step.event.id}
                   onLayout={(event) => rowOffsets.current.set(step.event.id, event.nativeEvent.layout.y)}>
+                  {/* « Comment se déplacer ? » après une arrivée ou avant une étape éloignée (rien si propre véhicule). */}
+                  <TransportHintLink
+                    tripId={tripId}
+                    hint={previous ? transportHintBefore(hintStepOf(step), hintStepOf(previous), trip) : null}
+                    withRail
+                    testID={`itinerary-transport-hint-${step.number}`}
+                  />
                   {newDay ? (
                     <Text
                       variant="subhead"
@@ -348,6 +405,19 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
                     mine={mine}
                     ownerName={usersById[step.event.ownerId]?.name ?? '?'}
                     last={index === sequence.steps.length - 1}
+                    sameTime={(concurrent.get(step.event.id) ?? []).map((id) => numberOf.get(id) ?? 0).filter((n) => n > 0)}
+                    attendees={
+                      showPrograms ? (
+                        <AttendeesLine
+                          event={step.event}
+                          trip={trip}
+                          subgroups={subgroups}
+                          usersById={usersById}
+                          meId={me.id}
+                          testID={`itinerary-step-attendees-${step.number}`}
+                        />
+                      ) : undefined
+                    }
                     onPress={() => pressRow(step)}
                     onOpen={() => openStep(step)}
                     onGoThere={() => {
@@ -362,10 +432,18 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
                 </View>
               );
             })}
+            <TransportHintLink
+              tripId={tripId}
+              hint={transportHintAfterLast(sequence.steps.length > 0 ? hintStepOf(sequence.steps[sequence.steps.length - 1]) : null, trip)}
+              testID="itinerary-transport-hint-last"
+            />
           </View>
         )}
       </ScrollView>
 
+      {showPrograms ? (
+        <SubgroupsSheet ctx={ctx} subgroups={subgroups} visible={groupsOpen} onClose={() => setGroupsOpen(false)} />
+      ) : null}
       <GoThereSheet visible={goOpen} onClose={() => setGoOpen(false)} targets={goTargets} />
       <OpenRouteSheet
         visible={routeOpen}
@@ -400,5 +478,6 @@ const styles = StyleSheet.create({
   listContent: { flexGrow: 1 },
   start: { alignSelf: 'flex-start' },
   empty: { flex: 1, justifyContent: 'center' },
+  parallelNote: { flexDirection: 'row', alignItems: 'flex-start' },
   noMap: { alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth },
 });

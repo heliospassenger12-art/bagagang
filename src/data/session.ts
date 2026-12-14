@@ -29,6 +29,14 @@ export interface SessionState {
   simulateReplies: boolean;
   /** Démonstration de l'envoi différé : les messages restent « en attente » tant que c'est activé. */
   simulateOffline: boolean;
+  /** « Découvrir » : rayon des suggestions autour d'un lieu, en km (3 par défaut). */
+  discoverRadiusKm: number;
+  /**
+   * Par montage : dernière sélection choisie par son auteur pour l'export vers CapCut. Gardée ici,
+   * sur le téléphone, et non dans le montage : la ligne d'un montage partagé est lue par tous ceux
+   * qui le voient, et cette sélection peut contenir des médias privés de l'auteur.
+   */
+  capcutSelectionByMontage: Record<ID, ID[]>;
 }
 
 const initialState: SessionState = {
@@ -39,6 +47,8 @@ const initialState: SessionState = {
   hideDoneByChecklist: {},
   simulateReplies: true,
   simulateOffline: false,
+  discoverRadiusKm: 3,
+  capcutSelectionByMontage: {},
 };
 
 export const useSessionStore = create<SessionState>()(
@@ -66,6 +76,15 @@ export const session = {
     useSessionStore.setState((state) => ({
       hideDoneByChecklist: { ...state.hideDoneByChecklist, [checklistId]: hide },
     }));
+  },
+  /** Retient (ou oublie, avec `null`) la dernière sélection CapCut d'un montage. */
+  setCapcutSelection(montageId: ID, mediaIds: readonly ID[] | null): void {
+    useSessionStore.setState((state) => {
+      const next = { ...state.capcutSelectionByMontage };
+      if (mediaIds) next[montageId] = [...mediaIds];
+      else delete next[montageId];
+      return { capcutSelectionByMontage: next };
+    });
   },
   reset(): void {
     useSessionStore.setState(initialState, true);

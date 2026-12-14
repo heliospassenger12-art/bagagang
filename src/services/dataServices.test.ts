@@ -18,6 +18,7 @@ import * as expenses from './expenses';
 import { deleteFile } from './files';
 import { syncScheduledReminders } from './notifications';
 import * as planning from './planning';
+import { setPlanEventAttendance } from './planningGroups';
 import { collectRemindersFor } from './reminderSync';
 import * as tickets from './tickets';
 
@@ -534,6 +535,12 @@ describe('planning et rappels', () => {
     expect(collectRemindersFor('me', before)).toHaveLength(3);
     expect(collectRemindersFor('lea', before)).toHaveLength(0);
     await planning.setPlanEventShare(event.id, GROUP, 'me');
+    // Sans « Qui y va ? » explicite, tous ceux qui voient l'événement y vont : Léa reçoit les rappels.
+    expect(collectRemindersFor('lea', before)).toHaveLength(3);
+    // Voir ne suffit pas quand l'auteur a choisi qui y va : seulement ceux qui Y VONT.
+    await setPlanEventAttendance(event.id, { mode: 'people', userIds: ['me'] }, 'me');
+    expect(collectRemindersFor('lea', before)).toHaveLength(0);
+    await setPlanEventAttendance(event.id, { mode: 'all' }, 'me');
     const forLea = collectRemindersFor('lea', before);
     expect(forLea).toHaveLength(3);
     expect(forLea[0]).toMatchObject({ title: 'Enregistrement en ligne', data: { tripId: TRIP, eventId: event.id } });

@@ -1,21 +1,27 @@
-import { Platform, StyleSheet, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { useSession } from '@/data/session';
 import { deviceTimeZone, formatDateTime } from '@/domain/dates';
-import { clockDuration, guideSteps, photosAlbumName, titleCardText } from '@/domain/montage';
-import type { Montage } from '@/domain/types';
+import { clockDuration, guideSteps, photosAlbumName, titleCardText, type MontageCandidateGroup } from '@/domain/montage';
+import { capcutSelection } from '@/domain/montageEdit';
+import type { ID, Montage, User } from '@/domain/types';
 import { Notice } from '@/features/share/Notice';
 import { t, tn } from '@/i18n';
 import type { SendToPhotosOutcome } from '@/services/montage';
-import { Button, Card, Icon, ProgressBar, Text, useTheme, type IconName, type Tone } from '@/ui';
+import { Badge, Button, Card, Icon, ProgressBar, Text, useTheme, type IconName, type Tone } from '@/ui';
 
 import { CapCutPath } from './CapCutPath';
+import { CapCutPickerSheet } from './CapCutPickerSheet';
 import { MontageGuideStep } from './MontageGuideStep';
 import type { MontageActions } from './useMontageActions';
 
 export interface MontageGuideCardProps {
   montage: Montage;
-  /** Nombre de médias de la sélection que l'auteur peut envoyer hors de l'app. */
-  sendable: number;
+  /** Tous les médias que l'auteur peut envoyer hors de l'app, rangés par album. */
+  groups: readonly MontageCandidateGroup[];
+  meId: ID;
+  usersById: Record<ID, User>;
   actions: MontageActions;
 }
 
@@ -65,12 +71,27 @@ function describeOutcome(outcome: SendToPhotosOutcome): OutcomeNotice {
 }
 
 /**
- * « Monter dans CapCut », en trois étapes visibles avec leur état. CapCut ne reçoit rien
- * directement d'une autre app : la sélection passe par un album de l'app Photos, puis la vidéo
- * exportée revient ici. Carte réservée à l'auteur du montage.
+ * « Exporter vers CapCut » (facultatif : le film se joue déjà dans Escale), repliée par défaut.
+ * Ouverte : trois étapes visibles avec leur état. CapCut ne reçoit rien directement d'une autre
+ * app : les médias choisis LIBREMENT passent par un album de l'app Photos, puis la vidéo exportée
+ * revient ici. Carte réservée à l'auteur du montage.
  */
-export function MontageGuideCard({ montage, sendable, actions }: MontageGuideCardProps) {
-  const { spacing } = useTheme();
+export function MontageGuideCard({ montage, groups, meId, usersById, actions }: MontageGuideCardProps) {
+  const { colors, spacing } = useTheme();
+  const [expanded, setExpanded] = useState(montage.status !== 'draft');
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [consent, setConsent] = useState(false);
+  // Seuls les médias encore disponibles pour l'auteur restent dans la sélection proposée.
+  const candidates = useMemo(() => new Set(groups.flatMap((group) => group.items.map((item) => item.id))), [groups]);
+  // Dernière sélection CapCut : gardée sur ce téléphone seulement (jamais dans le montage partagé).
+  const saved = useSession((state) => state.capcutSelectionByMontage[montage.id] ?? null);
+  const [chosen, setChosen] = useState<ID[]>(() => capcutSelection(montage, saved).filter((id) => candidates.has(id)));
+  const selection = useMemo(() => chosen.filter((id) => candidates.has(id)), [chosen, candidates]);
+  const sendable = selection.length;
+  const send = () => {
+    setPickerOpen(false);
+    actions.sendToPhotos({ mediaIds: selection, authorConsent: consent });
+  };
   const steps = guideSteps(montage);
   const { busy, progress, sendOutcome, capcutIssue } = actions;
   const sending = busy === 'send';
@@ -87,18 +108,28 @@ export function MontageGuideCard({ montage, sendable, actions }: MontageGuideCar
   return (
     <Card padding="md" testID="montage-guide">
       <View style={{ gap: spacing.lg }}>
-        <View style={{ gap: spacing.xs }}>
+        <Pressable
+          onPress={() => setExpanded((value) => !value)}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('montage.guide.title')}, ${t('montage.guide.optional')}. ${expanded ? t('montage.guide.close') : t('montage.guide.open')}`}
+          accessibilityState={{ expanded }}
+          aria-expanded={expanded}
+          testID="montage-guide-toggle"
+          style={{ gap: spacing.xs }}>
           <View style={[styles.titleRow, { gap: spacing.sm }]}>
             <Icon name="cut-outline" size={20} tone="primary" />
             <Text variant="headline" accessibilityRole="header" style={styles.flex}>
               {t('montage.guide.title')}
             </Text>
+            <Badge text={t('montage.guide.optional')} />
+            <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textSecondary} />
           </View>
           <Text variant="footnote" tone="secondary">
-            {t('montage.guide.intro')}
+            {expanded ? t('montage.guide.intro') : t('montage.guide.teaser')}
           </Text>
-        </View>
+        </Pressable>
 
+        {expanded ? (
         <View>
           {/* --- a. Envoyer la sélection dans Photos ---------------------------------------- */}
           <MontageGuideStep index={1} title={t('montage.guide.send.title')} state={steps.send} testID="montage-step-send">
@@ -132,17 +163,20 @@ export function MontageGuideCard({ montage, sendable, actions }: MontageGuideCar
                 <ProgressBar value={progress && progress.total > 0 ? progress.done / progress.total : 0} height={6} />
               </View>
             ) : null}
+            <Text variant="footnote" weight="semibold" testID="montage-capcut-chosen">
+              {tn('montage.capcut.chosen', sendable)}
+            </Text>
             <Button
               title={sent ? t('montage.guide.send.again') : t('montage.guide.send.button')}
               icon="images-outline"
               variant={steps.send === 'current' ? 'primary' : 'tonal'}
-              onPress={actions.sendToPhotos}
+              onPress={() => setPickerOpen(true)}
               loading={sending}
-              disabled={sendable === 0 || (busy !== null && !sending)}
+              disabled={candidates.size === 0 || (busy !== null && !sending)}
               fullWidth
               testID="montage-send-photos"
             />
-            {sendable === 0 ? (
+            {candidates.size === 0 ? (
               <Text variant="footnote" tone="secondary" testID="montage-send-empty">
                 {t('montage.guide.send.empty')}
               </Text>
@@ -257,7 +291,22 @@ export function MontageGuideCard({ montage, sendable, actions }: MontageGuideCar
             />
           </MontageGuideStep>
         </View>
+        ) : null}
       </View>
+      <CapCutPickerSheet
+        visible={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        groups={groups}
+        selected={selection}
+        onChange={setChosen}
+        montageIds={montage.mediaIds}
+        meId={meId}
+        usersById={usersById}
+        consent={consent}
+        onConsent={setConsent}
+        onUseMontage={() => setChosen(montage.mediaIds.filter((id) => candidates.has(id)))}
+        onSend={send}
+      />
     </Card>
   );
 }

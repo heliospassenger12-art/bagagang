@@ -1,0 +1,295 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
+
+import { ALL_CATALOG_PLACES } from '@/data/catalog';
+import { useRows } from '@/data/db';
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, haversineMeters } from '@/domain/itinerary';
+import { canView } from '@/domain/permissions';
+import { mealSuggestions, scorePlace, type Place } from '@/domain/places';
+import type { User } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { DetailRow } from '@/features/planning/DetailRow';
+import { TripUnavailable } from '@/features/trip';
+import { t } from '@/i18n';
+import { addWish, removeWish } from '@/services/discover';
+import { haptics } from '@/services/haptics';
+import { openMapLink } from '@/services/places';
+import {
+  AvatarStack,
+  Badge,
+  Button,
+  Card,
+  Chip,
+  Divider,
+  EmptyState,
+  Icon,
+  Screen,
+  ScreenHeader,
+  Text,
+  useTheme,
+  useToast,
+} from '@/ui';
+
+import { AddToProgramSheet } from './AddToProgramSheet';
+import {
+  discoverPath,
+  durationLabel,
+  findPlace,
+  joinNames,
+  KIND_ICONS,
+  kindLabel,
+  placePath,
+  priceLabel,
+  THEME_ICONS,
+  themeLabel,
+} from './discoverDisplay';
+import { EscaleStars } from './EscaleStars';
+import { MealRow } from './MealRow';
+import { useDiscoverData } from './useDiscoverData';
+
+/** Fiche d'un lieu : description, durée, horaires, prix, itinéraire, ajout au programme et aux envies. */
+export function PlaceDetailScreen() {
+  const ctx = useTripContext();
+  const params = useLocalSearchParams<{ placeId?: string | string[]; from?: string | string[] }>();
+  const placeId = decodeURIComponent((Array.isArray(params.placeId) ? params.placeId[0] : params.placeId) ?? '');
+  const from = Array.isArray(params.from) ? params.from[0] : params.from;
+  if (!ctx) return <TripUnavailable />;
+  const place = findPlace(placeId);
+  if (!place) {
+    return (
+      <Screen header={<ScreenHeader title={t('discover.title')} back />} testID="place-unavailable">
+        <EmptyState
+          icon="compass-outline"
+          title={t('discover.place.unavailableTitle')}
+          message={t('discover.place.unavailableMessage')}
+          actionLabel={t('discover.place.back')}
+          onAction={() => router.back()}
+        />
+      </Screen>
+    );
+  }
+  return <PlaceDetail key={`${ctx.me.id}-${place.id}`} ctx={ctx} place={place} from={from} />;
+}
+
+function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; from?: string }) {
+  const { tripId, trip, me, usersById } = ctx;
+  const { colors, radius, spacing } = useTheme();
+  const toast = useToast();
+  const data = useDiscoverData(ctx);
+  const [adding, setAdding] = useState(false);
+  const [justAdded, setJustAdded] = useState(false);
+  const [addedName, setAddedName] = useState<string | null>(null);
+  const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
+
+  const wished = !!data.myRow?.wishes.some((wish) => wish.placeId === place.id);
+  const match = scorePlace(place, data.profiles, null, data.radiusKm);
+  const likers = match.likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
+  const likerNames = likers.map((user) => (user.id === me.id ? t('discover.group.you') : user.name));
+  // Déjà au programme : une étape VISIBLE au même nom et au même endroit (à 100 m près).
+  const inProgram =
+    justAdded ||
+    events.some(
+      (event) =>
+        canView(event, me.id, trip) &&
+        event.title === place.name &&
+        event.latitude != null &&
+        event.longitude != null &&
+        haversineMeters(place, { latitude: event.latitude, longitude: event.longitude }) < 100,
+    );
+
+  // Distance depuis le point « Autour de… » choisi sur l'écran précédent.
+  const fromPlace = from && from !== place.id ? findPlace(from) : undefined;
+  const fromStep = from?.startsWith('event:') ? data.steps.find((step) => `event:${step.event.id}` === from) : undefined;
+  const fromPoint = fromPlace ?? fromStep?.point ?? (from === 'city' ? data.center : null);
+  const fromLabel = fromPlace?.name ?? fromStep?.event.title ?? data.city?.name ?? '';
+
+  const meals = useMemo(
+    () => mealSuggestions(place, ALL_CATALOG_PLACES.filter((item) => item.id !== place.id), data.profiles, 'lunch'),
+    [place, data.profiles],
+  );
+
+  const toggleWish = async () => {
+    try {
+      if (wished) {
+        await removeWish(tripId, place.id, me.id);
+        toast.show(t('discover.place.wishRemoved'), { icon: 'heart-dislike-outline' });
+      } else {
+        await addWish(tripId, place, me.id);
+        haptics.success();
+        toast.show(t('discover.place.wishAdded'), { tone: 'success', icon: 'heart' });
+      }
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  const directions = async () => {
+    const url = Platform.OS === 'ios' ? appleMapsDirectionsUrl(place, 'walking') : googleMapsDirectionsUrl(place, 'walking');
+    if (!(await openMapLink(url))) toast.show(t('discover.place.directionsFailed'), { tone: 'danger' });
+  };
+
+  const infoRows = [
+    place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
+    place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: place.hours } : null,
+    place.price !== null
+      ? { icon: 'pricetag-outline' as const, label: t('discover.place.price'), value: place.priceNote ? `${priceLabel(place.price)} · ${place.priceNote}` : priceLabel(place.price) }
+      : null,
+    place.address ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: place.address } : null,
+    fromPoint
+      ? {
+          icon: 'walk-outline' as const,
+          label: t('discover.place.distanceFrom'),
+          value: t('discover.place.distanceValue', { distance: formatDistance(haversineMeters(fromPoint, place)), from: fromLabel }),
+        }
+      : null,
+  ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
+
+  return (
+    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind)} back />} testID="place-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        {/* --- En-tête ----------------------------------------------------------------- */}
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <View style={[styles.hero, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
+            <Icon name={KIND_ICONS[place.kind]} size={30} tone="primary" />
+          </View>
+          <View style={[styles.flex, { gap: spacing.xs }]}>
+            <Text variant="title" accessibilityRole="header" testID="place-name">
+              {place.name}
+            </Text>
+            <EscaleStars place={place} long />
+          </View>
+        </View>
+
+        <View style={[styles.wrap, { gap: spacing.sm }]}>
+          {place.bookingAdvised ? <Badge text={t('discover.place.booking')} tone="warning" /> : null}
+          {inProgram ? <Badge text={t('discover.place.inProgram')} tone="success" /> : null}
+          {wished ? <Badge text={t('discover.place.wished')} tone="accent" /> : null}
+        </View>
+
+        {place.description ? (
+          <Text variant="body" testID="place-description">
+            {place.description}
+          </Text>
+        ) : null}
+
+        {/* --- Infos pratiques ------------------------------------------------------------ */}
+        {infoRows.length > 0 ? (
+          <Card elevated={false} padding="md">
+            {infoRows.map((row, index) => (
+              <View key={row.label}>
+                {index > 0 ? <Divider /> : null}
+                <DetailRow icon={row.icon} label={row.label} value={row.value} />
+              </View>
+            ))}
+          </Card>
+        ) : null}
+        <Text variant="caption" tone="tertiary">
+          {place.source === 'osm' ? `${t('discover.osm.noRating')} ${t('discover.osm.credit')}` : `${t('discover.place.indicative')} ${t('discover.stars.explain')}`}
+        </Text>
+
+        {/* --- Actions -------------------------------------------------------------------- */}
+        <View style={{ gap: spacing.sm }}>
+          <Button
+            title={t('discover.place.addToProgram')}
+            icon="calendar-outline"
+            onPress={() => setAdding(true)}
+            fullWidth
+            testID="place-add-to-program"
+          />
+          <View style={[styles.row, { gap: spacing.sm }]}>
+            <Button
+              title={wished ? t('discover.place.wished') : t('discover.place.wish')}
+              icon={wished ? 'heart' : 'heart-outline'}
+              variant={wished ? 'tonal' : 'secondary'}
+              onPress={() => void toggleWish()}
+              style={styles.flex}
+              testID="place-wish"
+            />
+            <Button
+              title={t('discover.place.directions')}
+              icon="navigate-outline"
+              variant="secondary"
+              onPress={() => void directions()}
+              style={styles.flex}
+              testID="place-directions"
+            />
+          </View>
+        </View>
+
+        {/* --- Thèmes et goûts du groupe ------------------------------------------------------- */}
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="headline">{t('discover.place.themes')}</Text>
+          <View style={[styles.wrap, { gap: spacing.sm }]}>
+            {place.themes.map((theme) => (
+              <Chip key={theme} label={themeLabel(theme)} icon={THEME_ICONS[theme]} selected={match.matchedThemes.includes(theme)} />
+            ))}
+          </View>
+          <View style={[styles.row, { gap: spacing.sm, marginTop: spacing.xs }]}>
+            {likers.length > 0 ? <AvatarStack users={likers} size={24} ringColor={colors.background} /> : null}
+            <Text variant="footnote" tone="secondary" style={styles.flex}>
+              {likers.length > 0 ? `${t('discover.place.whoLikes')} ${joinNames(likerNames)}` : t('discover.place.nobodyYet')}
+            </Text>
+          </View>
+        </View>
+
+        {/* --- Activités proches ----------------------------------------------------------------- */}
+        <Card
+          onPress={() => router.push(discoverPath(tripId, place.id))}
+          accessibilityLabel={t('discover.place.nearby')}
+          testID="place-nearby">
+          <View style={[styles.row, { gap: spacing.md }]}>
+            <Icon name="compass-outline" size={24} tone="primary" />
+            <View style={styles.flex}>
+              <Text variant="headline">{t('discover.place.nearby')}</Text>
+              <Text variant="footnote" tone="secondary">
+                {t('discover.place.nearbyHint', { km: data.radiusKm })}
+              </Text>
+            </View>
+            <Icon name="chevron-forward" size={18} tone="tertiary" />
+          </View>
+        </Card>
+
+        {/* --- Où manger à côté ? ---------------------------------------------------------------- */}
+        {meals.length > 0 ? (
+          <View style={{ gap: spacing.sm }} testID="place-meals">
+            <Text variant="headline">{t('discover.place.mealsTitle')}</Text>
+            <Card padding="sm">
+              {meals.map((meal, index) => (
+                <View key={meal.place.id}>
+                  {index > 0 ? <Divider /> : null}
+                  <MealRow ranked={meal} onOpen={() => router.push(placePath(tripId, meal.place.id))} />
+                </View>
+              ))}
+            </Card>
+          </View>
+        ) : null}
+      </View>
+
+      <AddToProgramSheet
+        visible={adding}
+        onClose={() => setAdding(false)}
+        ctx={ctx}
+        place={place}
+        onAdded={(event) => {
+          setAdding(false);
+          setJustAdded(true);
+          setAddedName(event.title);
+        }}
+        onClosed={() => {
+          if (!addedName) return;
+          toast.show(t('discover.add.added', { name: addedName }), { tone: 'success', icon: 'calendar' });
+          setAddedName(null);
+        }}
+      />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
+  hero: { width: 64, height: 64, alignItems: 'center', justifyContent: 'center' },
+});

@@ -6,6 +6,7 @@ import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODat
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
 import type { CoverKey, ID, TripType, User } from '@/domain/types';
 import { t } from '@/i18n';
+import { MobilityField } from '@/features/transport';
 import { haptics } from '@/services/haptics';
 import {
   Button,
@@ -45,6 +46,10 @@ export interface TripFormProps {
   currencyLocked?: boolean;
   /** Phrase affichée sous les participants (ex. pourquoi certains ne peuvent pas être retirés). */
   participantsHint?: string;
+  /** « Comment vous déplacez-vous ? » : verrouillé pour qui n'a pas créé le voyage. */
+  mobilityLocked?: boolean;
+  /** Prénom du créateur du voyage (explique le verrou du réglage de déplacement). */
+  creatorName?: string;
   submitLabel: string;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
   onSubmit: (values: TripFormValues) => Promise<void>;
@@ -70,6 +75,8 @@ export function TripForm({
   lockedUserIds,
   currencyLocked = false,
   participantsHint,
+  mobilityLocked = false,
+  creatorName,
   submitLabel,
   onSubmit,
 }: TripFormProps) {
@@ -273,6 +280,13 @@ export function TripForm({
           icon="time-outline"
           onPress={() => setSheet('timezone')}
           testID="trip-timezone"
+        />
+
+        <MobilityField
+          value={values.mobility}
+          onChange={(mobility) => patch({ mobility })}
+          locked={mobilityLocked}
+          creatorName={creatorName}
         />
 
         <ParticipantsEditor

@@ -1,0 +1,196 @@
+import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/catalog';
+
+import type { InterestProfile } from './interests';
+import { haversineMeters } from './itinerary';
+import {
+  balancedPicks,
+  buildOverpassQuery,
+  closestDuration,
+  mealMoment,
+  mealSuggestions,
+  matchCity,
+  nextMealStart,
+  osmCacheKey,
+  placesFromOverpass,
+  rankPlaces,
+  scorePlace,
+  searchPlaces,
+  SLOT_MINUTES,
+  slotInstant,
+  slotLabel,
+  slotOf,
+  tripDayList,
+} from './places';
+
+const COLISEE = { latitude: 41.8902, longitude: 12.4922 };
+const camille: InterestProfile = { userId: 'camille', themes: ['monuments', 'museums', 'history'], wishes: [], shared: true };
+const pierre: InterestProfile = { userId: 'pierre', themes: ['localFood', 'streetFood'], wishes: [], shared: true };
+const rome = catalogPlacesOf('rome');
+
+describe('catalogue', () => {
+  it('Rome est très complet (au moins 60 lieux) et chaque ville en a', () => {
+    expect(rome.length).toBeGreaterThanOrEqual(60);
+    for (const city of CATALOG_CITIES) expect(catalogPlacesOf(city.key).length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('identifiants uniques, coordonnées dans leur ville, étoiles de 1 à 3, thèmes présents', () => {
+    const ids = new Set(ALL_CATALOG_PLACES.map((place) => place.id));
+    expect(ids.size).toBe(ALL_CATALOG_PLACES.length);
+    for (const city of CATALOG_CITIES) {
+      for (const place of catalogPlacesOf(city.key)) {
+        // Ostie (plage et site antique) est la plus lointaine : environ 25 km du centre de Rome.
+        expect(haversineMeters(city.center, place)).toBeLessThan(30_000);
+        expect([1, 2, 3]).toContain(place.escaleStars);
+        expect(place.themes.length).toBeGreaterThan(0);
+        expect(place.description.length).toBeGreaterThan(20);
+      }
+    }
+  });
+});
+
+describe('matchCity / searchPlaces', () => {
+  it('retrouve la ville dans la destination, avec ou sans accents', () => {
+    expect(matchCity('Rome, Italie', CATALOG_CITIES)?.key).toBe('rome');
+    expect(matchCity('Roma', CATALOG_CITIES)?.key).toBe('rome');
+    expect(matchCity('Week-end à Lisboa', CATALOG_CITIES)?.key).toBe('lisbon');
+    expect(matchCity('New York City', CATALOG_CITIES)?.key).toBe('new-york');
+    expect(matchCity('Romainville', CATALOG_CITIES)).toBeNull();
+    expect(matchCity('', CATALOG_CITIES)).toBeNull();
+  });
+
+  it('cherche sans tenir compte des accents', () => {
+    expect(searchPlaces(rome, 'colisee').map((place) => place.id)).toContain('rome-colosseum');
+  });
+});
+
+describe('score et classement', () => {
+  it('un lieu au goût de tout le groupe passe devant', () => {
+    const pantheon = rome.find((place) => place.id === 'rome-pantheon')!;
+    const roscioli = rome.find((place) => place.id === 'rome-roscioli')!;
+    const both = { ...camille, themes: [...camille.themes, 'localFood' as const] };
+    expect(scorePlace(roscioli, [both, pierre], 500).score).toBeGreaterThan(scorePlace(pantheon, [both, pierre], 500).score - 30);
+    const ranked = scorePlace(pantheon, [camille, pierre], 500);
+    expect(ranked.likedBy).toEqual(['camille']);
+    expect(ranked.matchedThemes).toEqual(expect.arrayContaining(['monuments', 'history']));
+  });
+
+  it('filtre par rayon autour du Colisée (3 km) et par thème', () => {
+    const ranked = rankPlaces(rome, { profiles: [camille], anchor: COLISEE, radiusKm: 3, themes: ['museums'] });
+    expect(ranked.length).toBeGreaterThan(3);
+    for (const entry of ranked) {
+      expect(entry.distanceMeters!).toBeLessThanOrEqual(3000);
+      expect(entry.place.themes).toContain('museums');
+    }
+    // Le Vatican est à plus de 3 km du Colisée.
+    expect(ranked.some((entry) => entry.place.id === 'rome-vatican-museums')).toBe(false);
+  });
+
+  it('une envie donne un bonus', () => {
+    const fontaine = rome.find((place) => place.id === 'rome-trevi')!;
+    const wisher = { ...camille, wishes: [{ placeId: 'rome-trevi', name: 'Trevi', latitude: 0, longitude: 0, addedAt: '' }] };
+    expect(scorePlace(fontaine, [wisher], 100).score).toBeGreaterThan(scorePlace(fontaine, [camille], 100).score);
+    expect(scorePlace(fontaine, [wisher], 100).wishedBy).toEqual(['camille']);
+  });
+
+  it('équilibre : un thème partagé par tous ne vole pas la place des goûts propres à chacun', () => {
+    const malik: InterestProfile = { userId: 'malik', themes: ['localFood', 'monuments'], wishes: [], shared: true };
+    const ranked = rankPlaces(rome, { profiles: [camille, malik], anchor: COLISEE, radiusKm: 3 });
+    const [, forMalik] = balancedPicks(ranked, [camille, malik], 2);
+    expect(forMalik.userId).toBe('malik');
+    expect(forMalik.ranked.place.themes).toContain('localFood');
+  });
+
+  it('équilibre : Camille (visites) et Pierre (plats typiques) ont chacun leurs idées', () => {
+    const ranked = rankPlaces(rome, { profiles: [camille, pierre], anchor: COLISEE, radiusKm: 3 });
+    const picks = balancedPicks(ranked, [camille, pierre], 4);
+    expect(picks.map((pick) => pick.userId)).toEqual(['camille', 'pierre', 'camille', 'pierre']);
+    // Pierre reçoit bien des adresses « à manger », Camille des visites.
+    expect(picks[1].ranked.place.themes.some((theme) => pierre.themes.includes(theme))).toBe(true);
+    expect(picks[0].ranked.place.themes.some((theme) => camille.themes.includes(theme))).toBe(true);
+    expect(new Set(picks.map((pick) => pick.ranked.place.id)).size).toBe(4);
+  });
+});
+
+describe('Où manger ensuite ?', () => {
+  it('moment de la journée', () => {
+    expect(mealMoment(12)).toBe('lunch');
+    expect(mealMoment(20)).toBe('dinner');
+    expect(mealMoment(16)).toBe('snack');
+  });
+
+  it('heure du repas : fin de l’activité arrondie au quart d’heure', () => {
+    expect(nextMealStart({ startsAt: '2027-05-13T08:00:00.000Z', endsAt: '2027-05-13T10:05:00.000Z' })).toBe(
+      '2027-05-13T10:15:00.000Z',
+    );
+    expect(nextMealStart({ startsAt: '2027-05-13T08:00:00.000Z', endsAt: null })).toBe('2027-05-13T09:30:00.000Z');
+  });
+
+  it('3 restaurants proches du Colisée, les mieux notés, jamais un musée', () => {
+    const meals = mealSuggestions(COLISEE, rome, [pierre], 'lunch');
+    expect(meals).toHaveLength(3);
+    for (const entry of meals) {
+      expect(['restaurant', 'pizzeria', 'streetFood']).toContain(entry.place.kind);
+      expect(entry.distanceMeters!).toBeLessThanOrEqual(6000);
+    }
+  });
+
+  it('hors des heures de repas : glaces et cafés', () => {
+    const snacks = mealSuggestions({ latitude: 41.8986, longitude: 12.4769 }, rome, [], 'snack');
+    for (const entry of snacks) expect(['gelateria', 'cafe', 'streetFood']).toContain(entry.place.kind);
+  });
+});
+
+describe('OpenStreetMap', () => {
+  it('fabrique une requête bornée autour du point', () => {
+    const query = buildOverpassQuery(COLISEE, 3);
+    expect(query).toContain('around:3000,41.89020,12.49220');
+    expect(query.startsWith('[out:json]')).toBe(true);
+    expect(buildOverpassQuery(COLISEE, 500)).toContain('around:25000');
+  });
+
+  it('lit une réponse : lieux nommés, types reconnus, sans note, sans doublon', () => {
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 1, lat: 45.76, lon: 4.83, tags: { name: 'Musée des Confluences', tourism: 'museum' } },
+        { type: 'way', id: 2, center: { lat: 45.77, lon: 4.84 }, tags: { name: 'Bouchon Lyonnais', amenity: 'restaurant' } },
+        { type: 'node', id: 3, lat: 45.77, lon: 4.84, tags: { amenity: 'restaurant' } },
+        { type: 'node', id: 4, lat: 45.77, lon: 4.84, tags: { name: 'Banque', amenity: 'bank' } },
+        { type: 'node', id: 5, lat: 45.77, lon: 4.84, tags: { name: 'Bouchon Lyonnais', amenity: 'restaurant' } },
+        { type: 'node', id: 6, tags: { name: 'Sans point', tourism: 'museum' } },
+      ],
+    });
+    expect(places.map((place) => place.id)).toEqual(['osm:node/1', 'osm:way/2']);
+    expect(places[0]).toMatchObject({ kind: 'museum', escaleStars: null, source: 'osm', city: null });
+    expect(places[1]).toMatchObject({ kind: 'restaurant', themes: ['localFood'] });
+  });
+
+  it('réponse illisible : aucun lieu', () => {
+    expect(placesFromOverpass(null)).toEqual([]);
+    expect(placesFromOverpass({ elements: 'x' })).toEqual([]);
+  });
+
+  it('clé de cache arrondie', () => {
+    expect(osmCacheKey({ latitude: 45.7641, longitude: 4.8357 }, 3)).toBe('45.76,4.84,3');
+  });
+});
+
+describe('ajouter au programme : jours et heures', () => {
+  it('liste les jours du voyage', () => {
+    expect(tripDayList('2027-05-14', '2027-05-16')).toEqual(['2027-05-14', '2027-05-15', '2027-05-16']);
+    expect(tripDayList('2027-05-16', '2027-05-14')).toEqual([]);
+  });
+
+  it('propose des heures de 8 h à 22 h et la durée la plus proche', () => {
+    expect(SLOT_MINUTES[0]).toBe(480);
+    expect(SLOT_MINUTES[SLOT_MINUTES.length - 1]).toBe(22 * 60);
+    expect(slotLabel(630)).toBe('10:30');
+    expect(closestDuration(75)).toBe(60);
+    expect(closestDuration(null)).toBe(90);
+  });
+
+  it('heure au mur de Rome ↔ instant UTC, aller-retour', () => {
+    const iso = slotInstant('2027-05-15', 10 * 60, 'Europe/Rome');
+    expect(iso).toBe('2027-05-15T08:00:00.000Z');
+    expect(slotOf(iso, 'Europe/Rome')).toEqual({ day: '2027-05-15', minutes: 600 });
+  });
+});

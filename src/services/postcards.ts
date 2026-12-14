@@ -19,6 +19,7 @@ import { Platform } from 'react-native';
 import { db } from '@/data/db';
 import { newEntity, newId } from '@/data/ids';
 import { GROUP, PRIVATE, canBroadcastMedia, normalizeShare, type ShareSettings } from '@/domain/permissions';
+import { defaultPostcardPhotoIds } from '@/domain/postcardDefaults';
 import { appendSend, cleanRecipientName, isSendChannel } from '@/domain/postcardDelivery';
 import { setSlotPhoto, updateBack, updateRecipient, updateStamp } from '@/domain/postcardEdit';
 import { buildTemplateDesign, type PostcardTemplateId, type TemplateContext } from '@/domain/postcardTemplates';
@@ -288,6 +289,36 @@ export async function importPostcardPhotoFromMedia(
   const photo: PostcardPhoto = { file, width: media.width, height: media.height };
   if (decision.needsAuthorConsent) photo.authorId = media.authorId;
   return { photo, needsAuthorConsent: decision.needsAuthorConsent, authorId: media.authorId };
+}
+
+/**
+ * Photos posées d'office sur une NOUVELLE carte (pour qu'elle ne soit pas impersonnelle) : les
+ * propres photos de la personne, dans des albums du voyage qu'elle voit et que `canBroadcastMedia`
+ * autorise sans accord de quiconque (voir `defaultPostcardPhotoIds`). Chacune est COPIÉE comme avec
+ * `importPostcardPhotoFromMedia`, qui revérifie les droits. Au plus `limit` photos ; une photo qui
+ * ne peut pas être copiée est simplement passée. Liste vide : la carte reste sans photo.
+ */
+export async function importDefaultPostcardPhotos(tripId: ID, actorId: ID, limit = 1): Promise<PostcardPhoto[]> {
+  const trip = requireTripMember(tripId, actorId);
+  const count = Math.max(0, Math.min(POSTCARD_LIMITS.photoSlots, Math.floor(limit) || 0));
+  const ids = defaultPostcardPhotoIds(
+    { albums: db.list('albums', (album) => album.tripId === tripId), media: db.list('media', (media) => media.tripId === tripId) },
+    actorId,
+    trip,
+    count,
+  );
+  const photos: PostcardPhoto[] = [];
+  for (const mediaId of ids) {
+    try {
+      const result = await importPostcardPhotoFromMedia(tripId, mediaId, actorId);
+      // Sécurité : jamais la photo d'un autre sans son accord (déjà exclue par le choix).
+      if (result.needsAuthorConsent) await discardPostcardFiles([result.photo.file]);
+      else photos.push(result.photo);
+    } catch {
+      // Photo introuvable sur le téléphone, par exemple : on passe à la suivante.
+    }
+  }
+  return photos;
 }
 
 /**

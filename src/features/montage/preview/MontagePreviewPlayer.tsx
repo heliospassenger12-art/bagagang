@@ -5,18 +5,23 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { cancelAnimation, Easing, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { CROSSFADE_MS, fitFrame, type MontageSlide } from '@/domain/montage';
+import { clockDuration, fitFrame } from '@/domain/montage';
+import type { Playback } from '@/domain/montageEdit';
+import { FILM_BLACK } from '@/domain/montageLook';
 import type { MontageFormat } from '@/domain/types';
 import { t } from '@/i18n';
 import { darkColors, Icon, IconButton, Text, useSafeInsets, useTheme } from '@/ui';
 
+import { captionOf, PreviewCaption } from './PreviewCaption';
 import { PreviewControlButton } from './PreviewControlButton';
 import { PreviewLayer } from './PreviewLayer';
+import { letterboxHeight, PreviewLook } from './PreviewLook';
 import { PreviewProgress } from './PreviewProgress';
+import { useMontageMusic } from './useMontageMusic';
 
 export interface MontagePreviewPlayerProps {
-  /** Diapositives à montrer, dans l'ordre (au moins une). */
-  slides: readonly MontageSlide[];
+  /** La partition du film (au moins une diapositive). */
+  playback: Playback;
   format: MontageFormat;
   /** Titre du montage, rappelé en haut de l'écran. */
   title: string;
@@ -27,26 +32,33 @@ export interface MontagePreviewPlayerProps {
 interface Layer {
   id: number;
   index: number;
+  animateIn: boolean;
 }
 
+/** Marge avant de retirer la couche qui s'en va (sa transition doit être finie). */
+const CLEANUP_MARGIN_MS = 120;
+
 /**
- * Lecteur de l'aperçu animé : les diapositives s'enchaînent en fondu dans un cadre au format du
- * film. Carton de titre et photos ont une durée fixe ; une vidéo est lue en entier. Toucher le
- * cadre met en pause. Rien n'est enregistré : c'est un diaporama, pas un fichier vidéo.
+ * Lecteur plein écran du film : les diapositives s'enchaînent avec leurs transitions, filtres et
+ * effets, la musique suit. Photos, titre et générique ont une durée fixe ; une vidéo est lue en
+ * entier. Toucher le cadre met en pause. Rien n'est enregistré : le film est joué en direct.
  */
-export function MontagePreviewPlayer({ slides, format, title, onClose }: MontagePreviewPlayerProps) {
+export function MontagePreviewPlayer({ playback, format, title, onClose }: MontagePreviewPlayerProps) {
   const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
+  const { slides, totalMs, edit } = playback;
   const count = slides.length;
 
-  // Au plus deux couches : celle qui s'efface et celle qui apparaît (la dernière est l'affichée).
-  const [layers, setLayers] = useState<Layer[]>([{ id: 0, index: 0 }]);
+  // Au plus deux couches : celle qui s'en va et celle qui arrive (la dernière est l'affichée).
+  const [layers, setLayers] = useState<Layer[]>([{ id: 0, index: 0, animateIn: true }]);
   const [playing, setPlaying] = useState(true);
   const [ended, setEnded] = useState(false);
-  // Écran recouvert par un autre, ou quitté : l'aperçu ne doit pas continuer derrière.
+  const [muted, setMuted] = useState(false);
+  // Écran recouvert par un autre, ou quitté : le film ne doit pas continuer derrière.
   const [focused, setFocused] = useState(true);
   const [stage, setStage] = useState({ width: 0, height: 0 });
-  /** Avancement de la diapositive affichée, de 0 à 1 (lu par la barre du haut). */
+  const [positionMs, setPositionMs] = useState(0);
+  /** Avancement de la diapositive affichée, de 0 à 1. */
   const progress = useSharedValue(0);
   /** Temps déjà passé sur la diapositive affichée : c'est ce qui permet de reprendre après une pause. */
   const elapsed = useRef({ id: -1, ms: 0 });
@@ -56,6 +68,12 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
   const slide = slides[index];
   const running = playing && focused && !ended;
 
+  const position = useCallback(
+    () => slide.startMs + Math.min(1, Math.max(0, progress.get())) * slide.durationMs,
+    [slide, progress],
+  );
+  const music = useMontageMusic({ edit, totalMs, running, muted, position, onVideo: slide.kind === 'video' });
+
   useFocusEffect(
     useCallback(() => {
       setFocused(true);
@@ -63,18 +81,27 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
     }, []),
   );
 
+  // Temps écoulé affiché (« 0:12 / 1:05 ») : mis à jour quelques fois par seconde.
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => setPositionMs(position()), 400);
+    return () => clearInterval(timer);
+  }, [running, position]);
+
   const goTo = useCallback(
     (target: number) => {
       const next = Math.max(0, Math.min(count - 1, target));
       cancelAnimation(progress);
       progress.set(0);
       setEnded(false);
+      setPositionMs(slides[next].startMs);
+      music.seek(slides[next].startMs);
       setLayers((previous) => {
         const last = previous[previous.length - 1];
-        return [last, { id: last.id + 1, index: next }];
+        return [last, { id: last.id + 1, index: next, animateIn: true }];
       });
     },
-    [count, progress],
+    [count, progress, music, slides],
   );
 
   const advance = useCallback(() => {
@@ -88,7 +115,7 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
     }
   }, [index, count, goTo, progress]);
 
-  // Carton de titre et photos : durée fixe. (Une vidéo fait avancer la barre elle-même et prévient à la fin.)
+  // Titre, photos et générique : durée fixe. (Une vidéo fait avancer la barre elle-même et prévient à la fin.)
   const timed = slide.kind !== 'video';
   const layerId = current.id;
   const durationMs = slide.durationMs;
@@ -107,19 +134,20 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
     };
   }, [timed, running, layerId, durationMs, advance, progress]);
 
-  // Une fois le fondu terminé, la couche effacée est retirée (elle libère sa photo ou son lecteur vidéo).
+  // Une fois la transition finie, la couche partie est retirée (elle libère sa photo ou son lecteur vidéo).
+  const transitionMs = slide.transitionMs;
   useEffect(() => {
     if (layers.length < 2) return;
-    const timer = setTimeout(() => setLayers((previous) => previous.slice(-1)), CROSSFADE_MS + 80);
+    const timer = setTimeout(() => setLayers((previous) => previous.slice(-1)), transitionMs + CLEANUP_MARGIN_MS);
     return () => clearTimeout(timer);
-  }, [layers]);
+  }, [layers, transitionMs]);
 
-  const replay = () => {
+  const restart = () => {
     goTo(0);
     setPlaying(true);
   };
   const toggle = () => {
-    if (ended) replay();
+    if (ended) restart();
     else setPlaying((value) => !value);
   };
   const previous = () => {
@@ -137,6 +165,7 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
   };
   // Le cadre le plus grand possible, au format du film, dans la place laissée par les barres.
   const frame = fitFrame(format, { width: stage.width - spacing.sm * 2, height: stage.height });
+  const bottomInset = letterboxHeight(frame.height, edit.letterbox);
 
   return (
     <View
@@ -145,33 +174,33 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
         { backgroundColor: darkColors.background, paddingTop: insets.top, paddingBottom: insets.bottom },
       ]}
       testID="montage-preview">
-      {/* Ouverture en fondu sur fond sombre, heure et batterie en blanc tant que l'aperçu est là. */}
+      {/* Ouverture en fondu sur fond sombre, heure et batterie en blanc tant que le film est là. */}
       <Stack.Screen options={{ animation: 'fade', contentStyle: { backgroundColor: darkColors.background } }} />
       <StatusBar style="light" animated />
 
-      {/* --- Progression, fermeture, position ----------------------------------------------- */}
-      <View style={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm, gap: spacing.xs }}>
-        <PreviewProgress count={count} index={index} progress={progress} ended={ended} />
-        <View style={[styles.bar, { gap: spacing.sm }]}>
+      {/* --- Fermeture, titre, son ---------------------------------------------------------- */}
+      <View style={[styles.bar, { gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm }]}>
+        <IconButton
+          icon="close"
+          tone="inverse"
+          filled
+          onPress={onClose}
+          accessibilityLabel={t('montage.preview.close')}
+          testID="montage-preview-close"
+        />
+        <Text variant="headline" numberOfLines={1} style={[styles.flex, { color: darkColors.text }]}>
+          {title}
+        </Text>
+        {music.hasMusic ? (
           <IconButton
-            icon="close"
+            icon={muted ? 'volume-mute' : 'musical-notes'}
             tone="inverse"
             filled
-            onPress={onClose}
-            accessibilityLabel={t('montage.preview.close')}
-            testID="montage-preview-close"
+            onPress={() => setMuted((value) => !value)}
+            accessibilityLabel={muted ? t('montage.preview.soundOn') : t('montage.preview.soundOff')}
+            testID="montage-preview-mute"
           />
-          <Text variant="headline" numberOfLines={1} style={[styles.flex, { color: darkColors.text }]}>
-            {title}
-          </Text>
-          <Text
-            variant="subhead"
-            weight="medium"
-            style={{ color: darkColors.textSecondary }}
-            testID="montage-preview-position">
-            {t('montage.preview.position', { index: index + 1, total: count })}
-          </Text>
-        </View>
+        ) : null}
       </View>
 
       {/* --- Le cadre, au format du film ------------------------------------------------------- */}
@@ -183,24 +212,51 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
             accessibilityLabel={t('montage.preview.frameA11y')}
             style={[
               styles.frame,
-              { width: frame.width, height: frame.height, borderRadius: radius.lg, backgroundColor: darkColors.surface },
+              { width: frame.width, height: frame.height, borderRadius: radius.lg, backgroundColor: FILM_BLACK },
             ]}
             testID="montage-preview-frame">
             {layers.map((layer) => {
               const layerSlide = slides[Math.min(layer.index, count - 1)];
-              const active = layer.id === current.id;
               return (
                 <PreviewLayer
                   key={layer.id}
                   slide={layerSlide}
                   format={format}
-                  montageTitle={title}
-                  width={frame.width}
-                  active={active}
+                  frame={frame}
+                  active={layer.id === current.id}
+                  exitTransition={slide.transition}
+                  exitMs={slide.transitionMs}
+                  animateIn={layer.animateIn}
                   playing={running}
-                  reverse={layer.index % 2 === 1}
                   progress={progress}
+                  edit={edit}
                   onEnd={advance}
+                />
+              );
+            })}
+            <PreviewLook
+              width={frame.width}
+              height={frame.height}
+              vignette={edit.vignette}
+              grain={edit.grain}
+              letterbox={edit.letterbox}
+              playing={running}
+            />
+            {/* Légendes au-dessus du voile (vignette, grain, bandes cinéma) pour rester bien lisibles. */}
+            {layers.map((layer) => {
+              const layerSlide = slides[Math.min(layer.index, count - 1)];
+              const text = captionOf(layerSlide);
+              if (!text) return null;
+              return (
+                <PreviewCaption
+                  key={`caption-${layer.id}`}
+                  text={text}
+                  width={frame.width}
+                  bottomInset={bottomInset}
+                  active={layer.id === current.id}
+                  animateIn={layer.animateIn}
+                  transitionMs={layerSlide.transitionMs}
+                  exitMs={slide.transitionMs}
                 />
               );
             })}
@@ -223,9 +279,33 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
         ) : null}
       </View>
 
-      {/* --- Commandes ---------------------------------------------------------------------------- */}
-      <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.md, gap: spacing.sm }}>
-        <View style={[styles.controls, { gap: spacing.xl }]}>
+      {/* --- Progression et commandes ------------------------------------------------------------- */}
+      <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.md, gap: spacing.md }}>
+        <View style={{ gap: spacing.xs }}>
+          <PreviewProgress
+            startMs={slide.startMs}
+            durationMs={slide.durationMs}
+            totalMs={totalMs}
+            progress={progress}
+            ended={ended}
+            positionMs={positionMs}
+          />
+          <View style={styles.times}>
+            <Text variant="caption" style={{ color: darkColors.textSecondary }} testID="montage-preview-time">
+              {clockDuration(ended ? totalMs : positionMs)}
+            </Text>
+            <Text variant="caption" style={{ color: darkColors.textSecondary }} testID="montage-preview-total">
+              {clockDuration(totalMs)}
+            </Text>
+          </View>
+        </View>
+        <View style={[styles.controls, { gap: spacing.lg }]}>
+          <PreviewControlButton
+            icon="refresh"
+            accessibilityLabel={t('montage.preview.restart')}
+            onPress={restart}
+            testID="montage-preview-restart"
+          />
           <PreviewControlButton
             icon="play-skip-back"
             accessibilityLabel={t('montage.preview.previous')}
@@ -248,6 +328,7 @@ export function MontagePreviewPlayer({ slides, format, title, onClose }: Montage
             disabled={index >= count - 1}
             testID="montage-preview-next"
           />
+          <View style={styles.spacer} />
         </View>
         <Text variant="footnote" align="center" style={{ color: darkColors.textSecondary }} testID="montage-preview-note">
           {t('montage.preview.note')}
@@ -265,5 +346,7 @@ const styles = StyleSheet.create({
   frame: { overflow: 'hidden' },
   center: { alignItems: 'center', justifyContent: 'center' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  times: { flexDirection: 'row', justifyContent: 'space-between' },
   badge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', paddingLeft: 3 },
+  spacer: { width: 48 },
 });

@@ -5,8 +5,10 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTable } from '@/data/db';
 import { useCurrentUser } from '@/data/hooks';
 import { errorMessage } from '@/features/common/errorMessage';
+import { interestsPath } from '@/features/discover/discoverDisplay';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { setTripMobility } from '@/services/transport';
 import { createTrip } from '@/services/trips';
 import { IconButton, ScreenHeader, useToast } from '@/ui';
 
@@ -50,10 +52,13 @@ export function NewTripScreen() {
         },
         me.id,
       );
+      // « Propre véhicule » : réglage à part (seul le créateur le choisit, ici c'est `me`).
+      if (values.mobility !== 'ideas') await setTripMobility(trip.id, values.mobility, me.id);
       haptics.success();
       toast.show(t('trip.form.created'), { tone: 'success' });
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
-      router.replace(`/trip/${trip.id}`);
+      // Étape facultative : centres d'intérêt (« Passer » mène directement au voyage).
+      router.replace(interestsPath(trip.id, true));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }

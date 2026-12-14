@@ -38,12 +38,22 @@ Tout fonctionne en local, avec de faux voyageurs pour tester les vues privées e
 itinéraire jour par jour avec points GPS, cartes postales (envoi par Messages, impression), montages vidéo avec
 CapCut, appels et messages via FaceTime, Téléphone, WhatsApp ou Messages, espace Souvenirs, contrôle hors ligne et
 carnet PDF.
+Version 0.2 du prototype (même principe, toujours sur un seul téléphone) : dépenses en graphiques (Moi / Chacun /
+Voyage), film monté et joué dans l'app avec transitions, effets et musiques libres de droits (CapCut en option),
+« Activités proches de la vôtre » avec centres d'intérêt et « Où manger ensuite ? », programmes par sous-groupe et
+« Qui y va ? », « Comment se déplacer ici ? », plan simplifié de l'itinéraire, Souvenirs en dossiers, pastilles des
+listes.
 
 **Version 0.2 — vrais comptes et synchronisation**
 - Créer le projet Supabase, appliquer `supabase/schema.sql` (les règles privé / partagé y sont déjà écrites pour la base).
   À compléter avant : quand un participant quitte le voyage, l'app donne ses éléments partagés (listes, albums,
   événements, billets) à quelqu'un qui les voyait déjà ; le déclencheur SQL, lui, le retire seulement des partages.
   Il faut y ajouter ce transfert pour que la base et l'app se comportent pareil.
+  Les nouvelles tables (sous-groupes, centres d'intérêt, réglages du film, mobilité du voyage) et leurs règles sont
+  dans le schéma ; il se charge sans erreur dans Postgres 16, et les règles des sous-groupes ont été essayées avec deux
+  personnes simulées. À traiter en branchant la base : la légende qu'un auteur écrit sur un média de son film est
+  gardée dans les réglages du montage, lisibles par tous ceux qui voient le montage, même s'ils ne voient pas ce
+  média (l'app la masque à l'écran ; en base, il faudra la ranger avec la visibilité du média).
 - Connexion (e-mail « lien magique », « Se connecter avec Apple »), invitation des participants par lien.
 - Moteur de synchronisation branché sur `db.subscribe` / `db.applyRemote` ; envoi des photos, vidéos, billets, images
   de cartes postales et vidéos de montage vers le stockage en ligne. Le téléphone garde une copie de tout : le
@@ -75,14 +85,20 @@ réseau, l'itinéraire s'affiche en schéma), réordonner les médias d'un monta
 
 Android : le code est commun. À chaque étape, prévoir un passage de vérification sur un téléphone Android.
 
-## 3. Montage vidéo : CapCut aujourd'hui, vidéo automatique plus tard
+## 3. Montage vidéo : le film dans Escale, CapCut en option
+
+Depuis la version 0.2, le film se règle et se joue **dans Escale** (styles, transitions, effets, légendes, musiques).
+Il ne devient pas un fichier vidéo dans Expo Go, faute d'encodeur vidéo : il faudra un « development build » pour
+l'enregistrer dans Photos. CapCut reste l'option pour obtenir un fichier ou aller plus loin.
+
+Les musiques du film sont libres de droits. Les morceaux définitifs sont générés avec **ACE-Step 1.5** (modèle
+ouvert, licence MIT), sur l'ordinateur de développement ; aucun service payant ni compte n'est utilisé. Pour changer
+une musique, il suffit de déposer un fichier `.m4a` du même nom dans `assets/music/`.
 
 CapCut ne propose ni interface de programmation ni moyen officiel de recevoir des fichiers d'une autre app. Le pont
 actuel passe donc par l'app Photos : Escale y crée un album « Escale – titre du montage » avec les médias dans l'ordre
 (si vous lui donnez l'accès complet à Photos ; sinon ils sont simplement ajoutés à Photos), puis ouvre CapCut. Une fois
-le film exporté, vous le rapportez dans Escale en le choisissant dans votre photothèque. Fabriquer la vidéo directement dans Escale demande un encodeur vidéo absent
-d'Expo Go : c'est la « vidéo souvenir automatique », marquée « Bientôt » dans l'app (development build nécessaire),
-ou la piste Higgsfield ci-dessous.
+le film exporté, vous le rapportez dans Escale en le choisissant dans votre photothèque. Exporter le film d'Escale en fichier est marqué « Bientôt » dans l'app ; la piste Higgsfield ci-dessous reste possible.
 
 ## 4. Vidéo souvenir avec Higgsfield (plus tard)
 

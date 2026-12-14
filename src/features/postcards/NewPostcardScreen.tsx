@@ -1,20 +1,28 @@
 import { useLocalSearchParams } from 'expo-router';
+import { Image } from 'expo-image';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { fillEmptySlots } from '@/domain/postcardDefaults';
 import { setSlotPhoto } from '@/domain/postcardEdit';
 import { POSTCARD_TEMPLATE_IDS, buildBlankDesign, buildTemplateDesign, surpriseDesign } from '@/domain/postcardTemplates';
-import { cardSize, type PostcardDesign, type PostcardOrientation, type PostcardPhoto } from '@/domain/postcards';
+import { cardSize, POSTCARD_LIMITS, type PostcardDesign, type PostcardOrientation, type PostcardPhoto } from '@/domain/postcards';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { Notice } from '@/features/share/Notice';
 import { TripUnavailable } from '@/features/trip';
-import { t } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { serviceErrorCode } from '@/services/errors';
-import { discardPostcardFiles, importPostcardPhotoFromMedia, type AlbumPhotoImport } from '@/services/postcards';
-import { Icon, Screen, ScreenHeader, SegmentedControl, useTheme } from '@/ui';
+import { uriFor } from '@/services/files';
+import {
+  discardPostcardFiles,
+  importDefaultPostcardPhotos,
+  importPostcardPhotoFromMedia,
+  type AlbumPhotoImport,
+} from '@/services/postcards';
+import { Icon, Screen, ScreenHeader, SegmentedControl, Text, useTheme } from '@/ui';
 
 import { askAlbumPhotoConsent } from './albumPhotoConsent';
 import { PostcardEditor } from './editor/PostcardEditor';
@@ -26,6 +34,8 @@ import { TemplateTile } from './TemplateTile';
  * « Nouvelle carte » : on choisit un modèle (ou une carte vierge, ou « Surprends-moi »), puis
  * l'éditeur s'ouvre. Avec `?mediaId=…`, la photo d'album désignée est déjà posée sur la carte ;
  * si c'est celle d'un autre participant, on demande d'abord si l'on a son accord (sinon rien n'est copié).
+ * Sans `mediaId`, les propres photos du voyage de la personne remplissent d'office les emplacements
+ * (« Photos du voyage ajoutées ») ; sans photo à elle, les modèles restent comme avant.
  */
 export default function NewPostcardScreen() {
   const ctx = useTripContext();
@@ -42,7 +52,20 @@ type PhotoState =
   /** Photo d'un autre participant, sans son accord : rien n'a été copié. */
   | { status: 'declined' };
 
+/** Photos du voyage posées d'office (aucune demande d'accord : ce sont les siennes). */
+type DefaultsState = { status: 'loading' } | { status: 'ready'; photos: PostcardPhoto[] };
+
 const COLUMNS = 2;
+
+/** Mélange une copie de la liste (« Surprends-moi » varie aussi l'ordre des photos). */
+function shuffled<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let index = copy.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[other]] = [copy[other], copy[index]];
+  }
+  return copy;
+}
 
 function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
@@ -53,6 +76,9 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const [chosen, setChosen] = useState<PostcardDesign | null>(null);
   const [photo, setPhoto] = useState<PhotoState>(mediaId ? { status: 'loading' } : { status: 'none' });
   const [gridWidth, setGridWidth] = useState(0);
+  const [defaults, setDefaults] = useState<DefaultsState>(mediaId ? { status: 'ready', photos: [] } : { status: 'loading' });
+  // La personne peut retirer les photos posées d'office (« Sans photo ») puis les remettre.
+  const [useDefaults, setUseDefaults] = useState(true);
   const templateCtx = useMemo(() => templateContextFor(trip, me), [trip, me]);
   // Auteur de la photo demandée : son prénom apparaît dans la question d'accord.
   const requested = useRow('media', mediaId);
@@ -109,8 +135,35 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tripId, mediaId, me.id]);
 
+  // Sans photo désignée : on copie d'office ses propres photos du voyage (le service revérifie tout).
+  useEffect(() => {
+    if (mediaId) return;
+    let cancelled = false;
+    let copies: string[] = [];
+    importDefaultPostcardPhotos(tripId, me.id, POSTCARD_LIMITS.photoSlots)
+      .catch(() => [] as PostcardPhoto[])
+      .then((photos) => {
+        copies = photos.map((entry) => entry.file);
+        if (cancelled) {
+          void discardPostcardFiles(copies);
+          return;
+        }
+        setDefaults({ status: 'ready', photos });
+      });
+    return () => {
+      cancelled = true;
+      // Écran quitté sans ouvrir l'éditeur : les copies ne servent à rien.
+      if (copies.length > 0 && !handedOver.current) void discardPostcardFiles(copies);
+    };
+  }, [tripId, mediaId, me.id]);
+
   const ready = photo.status === 'ready' ? photo.photo : null;
-  const withPhoto = (design: PostcardDesign) => (ready ? setSlotPhoto(design, 0, ready) : design);
+  const tripPhotos = defaults.status === 'ready' ? defaults.photos : [];
+  const activeDefaults = useDefaults ? tripPhotos : [];
+  const withPhoto = (design: PostcardDesign, photos: readonly PostcardPhoto[] = activeDefaults) => {
+    if (ready) return setSlotPhoto(design, 0, ready);
+    return photos.length > 0 ? fillEmptySlots(design, photos) : design;
+  };
 
   const choices = useMemo(
     () => POSTCARD_TEMPLATE_IDS.map((id) => ({ id, design: buildTemplateDesign(id, templateCtx, orientation) })),
@@ -127,7 +180,8 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
         postcardId={null}
         initialTitle={defaultPostcardTitle(trip)}
         initialDesign={chosen}
-        initialSessionFiles={ready ? [ready.file] : []}
+        // Toutes les copies (même celles qui ne servent pas) : l'éditeur efface les inutilisées en partant.
+        initialSessionFiles={ready ? [ready.file] : tripPhotos.map((entry) => entry.file)}
         onExit={() => goBackOr(postcardsPath(tripId))}
       />
     );
@@ -140,7 +194,7 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   const thumbHeight = (cardWidth * shape.height) / shape.width;
 
   const previewHeight = thumbHeight + 8;
-  const busy = photo.status === 'loading';
+  const busy = photo.status === 'loading' || defaults.status === 'loading';
 
   return (
     <Screen
@@ -184,6 +238,13 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
             testID="new-postcard-photo-declined"
           />
         ) : null}
+        {tripPhotos.length > 0 ? (
+          <TripPhotosBanner
+            photos={tripPhotos}
+            active={useDefaults}
+            onToggle={() => setUseDefaults((value) => !value)}
+          />
+        ) : null}
 
         <View style={[styles.grid, { gap: spacing.md }]} onLayout={(event) => setGridWidth(event.nativeEvent.layout.width)}>
           {tileWidth > 0 ? (
@@ -193,7 +254,11 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
                 hint={t('postcards.create.surpriseHint')}
                 width={tileWidth}
                 previewHeight={previewHeight}
-                onPress={() => start(surpriseDesign(withPhoto(blank), templateCtx, Math.random))}
+                onPress={() => {
+                  // Les photos sont aussi tirées dans un autre ordre : chaque surprise est différente.
+                  const photos = shuffled(activeDefaults);
+                  start(withPhoto(surpriseDesign(withPhoto(blank, photos), templateCtx, Math.random), photos));
+                }}
                 disabled={busy}
                 testID="new-postcard-surprise">
                 <Icon name="shuffle" size={40} tone="primary" />
@@ -229,6 +294,78 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   );
 }
 
+interface TripPhotosBannerProps {
+  photos: readonly PostcardPhoto[];
+  /** Vrai : les photos sont posées sur les modèles ; faux : modèles sans photo. */
+  active: boolean;
+  onToggle: () => void;
+}
+
+const THUMB = 44;
+
+/**
+ * « Photos du voyage ajoutées — touchez pour changer » : petites vignettes des photos posées
+ * d'office. Toucher le bandeau les retire (modèles sans photo) ou les remet.
+ */
+function TripPhotosBanner({ photos, active, onToggle }: TripPhotosBannerProps) {
+  const { colors, spacing, radius } = useTheme();
+  const shown = photos.slice(0, 3);
+  const title = active ? tn('postcards.create.tripPhotos', photos.length) : t('postcards.create.tripPhotosOff');
+  const hint = active ? t('postcards.create.tripPhotosHint') : t('postcards.create.tripPhotosOffHint');
+  return (
+    <Pressable
+      onPress={onToggle}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${hint}`}
+      testID="new-postcard-trip-photos"
+      style={({ pressed }) => [
+        styles.banner,
+        {
+          backgroundColor: active ? colors.successSoft : colors.surfaceAlt,
+          borderRadius: radius.md,
+          padding: spacing.md,
+          gap: spacing.md,
+        },
+        pressed ? { opacity: 0.8 } : null,
+      ]}>
+      <View style={[styles.thumbs, { width: THUMB + (shown.length - 1) * 14 }]}>
+        {shown.map((entry, index) => (
+          <Image
+            key={entry.file}
+            source={{ uri: uriFor(entry.file) ?? undefined }}
+            contentFit="cover"
+            accessible={false}
+            style={[
+              styles.thumb,
+              {
+                left: index * 14,
+                zIndex: shown.length - index,
+                borderRadius: radius.sm,
+                borderColor: colors.surface,
+                backgroundColor: colors.surfaceAlt,
+                opacity: active ? 1 : 0.45,
+              },
+            ]}
+          />
+        ))}
+      </View>
+      <View style={[styles.bannerTexts, { gap: 2 }]}>
+        <Text variant="subhead" weight="semibold" numberOfLines={2}>
+          {title}
+        </Text>
+        <Text variant="footnote" tone="secondary" numberOfLines={3}>
+          {hint}
+        </Text>
+      </View>
+      <Icon name={active ? 'checkmark-circle' : 'add-circle-outline'} size={24} tone={active ? 'success' : 'primary'} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  banner: { flexDirection: 'row', alignItems: 'center' },
+  bannerTexts: { flex: 1 },
+  thumbs: { height: THUMB },
+  thumb: { position: 'absolute', top: 0, width: THUMB, height: THUMB, borderWidth: 2 },
 });

@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import type { MontageMedia } from '@/domain/montage';
+import type { Montage } from '@/domain/types';
 import { previewFile } from '@/features/albums/albumModel';
 import { Notice } from '@/features/share/Notice';
 import { t, tn } from '@/i18n';
@@ -13,9 +14,12 @@ import { kindsSummary, selectionSummary } from './montageText';
 export interface MontageSelectionCardProps {
   /** Ce que l'identité affichée a le droit de voir de la sélection (jamais plus). */
   selection: MontageMedia;
+  /** Le montage (pour la durée du film, réglages compris). */
+  montage?: Pick<Montage, 'title' | 'intro' | 'mediaIds' | 'edit'>;
   /** L'identité affichée est l'auteur du montage. */
   isOwner: boolean;
-  onPreview: () => void;
+  /** Bouton « Lancer le film » dans la carte (facultatif : la fiche a sa propre carte du film). */
+  onPreview?: () => void;
   /** Ouvre le formulaire (auteur seulement). */
   onEdit: () => void;
 }
@@ -27,7 +31,7 @@ const THUMB = 64;
  * bouton « Aperçu animé ». Pour un montage partagé, chacun n'y voit que les médias des albums
  * partagés avec lui ; rien n'est dit des autres.
  */
-export function MontageSelectionCard({ selection, isOwner, onPreview, onEdit }: MontageSelectionCardProps) {
+export function MontageSelectionCard({ selection, montage, isOwner, onPreview, onEdit }: MontageSelectionCardProps) {
   const { colors, spacing, radius } = useTheme();
   const { items, unavailable } = selection;
   const kinds = kindsSummary(items);
@@ -40,7 +44,7 @@ export function MontageSelectionCard({ selection, isOwner, onPreview, onEdit }: 
             {t('montage.detail.selectionTitle')}
           </Text>
           <Text variant="subhead" tone="secondary" testID="montage-selection-summary">
-            {items.length > 0 && kinds ? `${selectionSummary(items)} · ${kinds}` : selectionSummary(items)}
+            {items.length > 0 && kinds ? `${selectionSummary(items, montage)} · ${kinds}` : selectionSummary(items, montage)}
           </Text>
         </View>
 
@@ -97,7 +101,7 @@ export function MontageSelectionCard({ selection, isOwner, onPreview, onEdit }: 
           />
         ) : null}
 
-        {items.length > 0 ? (
+        {items.length > 0 && onPreview ? (
           <View style={{ gap: spacing.xs + 2 }}>
             <Button
               title={t('montage.detail.preview')}

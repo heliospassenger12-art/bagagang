@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { session, useSession, type ThemePreference } from '@/data/session';
 import { MyPhoneRow } from '@/features/calls';
+import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
@@ -118,6 +119,8 @@ export function SettingsScreen() {
           </Text>
         </>
       ) : null}
+
+      <DiscoverRadiusSetting />
 
       <SectionHeader title={t('settings.demo.section')} />
       <Card padding="none">

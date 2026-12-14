@@ -9,10 +9,12 @@ import { newEntity, newId } from '@/data/ids';
 import { isTransport, isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
+import type { Attendance } from '@/domain/subgroups';
 import type { ID, ISODateTime, PlanEvent, PlanEventType, Reminder, Ticket, TimeZone } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
+import { resolveAttendance } from './planningGroups';
 import { syncRemindersForCurrentUser } from './reminderSync';
 
 export interface PlanEventInput {
@@ -43,6 +45,16 @@ export interface PlanEventInput {
   endLongitude?: number | null;
   /** Privé par défaut. */
   share?: ShareSettings;
+  /**
+   * « Qui y va ? » (création seulement ; ensuite `setPlanEventAttendance`). Absent = rien d'enregistré,
+   * donc tous ceux qui voient l'événement y vont (billet ajouté au planning, Découvrir…).
+   */
+  attendance?: Attendance;
+  /**
+   * `true` : si des personnes choisies dans « Qui y va ? » ne voient pas l'événement, le partage est
+   * élargi pour elles (l'écran l'a annoncé). Sinon la création est refusée (`invalid`).
+   */
+  widenShare?: boolean;
 }
 
 interface StoredPoint {
@@ -104,6 +116,13 @@ export async function createPlanEvent(tripId: ID, input: PlanEventInput, actorId
   const endPoint = readPoint(input.endLatitude, input.endLongitude, 'endLatitude/endLongitude') ?? NO_POINT;
   // Seul un transport a une arrivée distincte du départ.
   const keptEnd = isTransport(input.type) ? endPoint : NO_POINT;
+  const share = normalizeShare(input.share ?? PRIVATE, actorId, trip);
+  // « Qui y va ? » : sans choix explicite, on n'écrit rien (= tous ceux qui voient l'événement, et
+  // cela suit son partage : un billet partagé au groupe sonne chez tout le groupe). Un choix
+  // explicite n'inscrit jamais quelqu'un qui ne verrait pas l'événement.
+  const attendance = input.attendance
+    ? resolveAttendance(trip, { ownerId: actorId, ...share }, input.attendance, input.widenShare === true)
+    : { fields: {}, share: null };
   const event: PlanEvent = {
     ...newEntity(),
     tripId,
@@ -124,7 +143,8 @@ export async function createPlanEvent(tripId: ID, input: PlanEventInput, actorId
     endLatitude: keptEnd.latitude,
     endLongitude: keptEnd.longitude,
     ownerId: actorId,
-    ...normalizeShare(input.share ?? PRIVATE, actorId, trip),
+    ...(attendance.share ?? share),
+    ...attendance.fields,
   };
   db.insert('planEvents', event);
   void syncRemindersForCurrentUser();

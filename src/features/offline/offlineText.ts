@@ -73,6 +73,10 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'share-out', icon: 'share-outline', title: 'offline.needsNetwork.shareOut', hint: 'offline.needsNetwork.shareOutHint' },
   { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },
   { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
+  // « Découvrir » : lieux d'OpenStreetMap hors de la sélection Escale (les résultats gardés restent lisibles).
+  { id: 'places-search', icon: 'compass-outline', title: 'discover.offline.title', hint: 'discover.offline.hint' },
+  // « Comment se déplacer ici ? » : apps et sites de transport (Uber, BlaBlaCar, métro…), réservations et horaires en ligne.
+  { id: 'transport-apps', icon: 'navigate-outline', title: 'transport.network.title', hint: 'transport.network.hint' },
 ];
 
 /** « 3 listes · 24 lignes · 2 fichiers », ou « Rien pour l'instant ». */

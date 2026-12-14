@@ -4,6 +4,7 @@ import { chat } from './chat';
 import { chatShare } from './chatShare';
 import { checklists } from './checklists';
 import { common } from './common';
+import { discover } from './discover';
 import { expenses } from './expenses';
 import { home } from './home';
 import { itinerary } from './itinerary';
@@ -16,6 +17,7 @@ import { postcards } from './postcards';
 import { settings } from './settings';
 import { share } from './share';
 import { tickets } from './tickets';
+import { transport } from './transport';
 import { trip } from './trip';
 
 /** Dictionnaire français : une section par fonctionnalité. */
@@ -39,4 +41,6 @@ export const fr = {
   offline,
   calls,
   settings,
+  discover,
+  transport,
 } as const;

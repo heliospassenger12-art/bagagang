@@ -1,0 +1,120 @@
+/**
+ * Recherche de lieux dans OpenStreetMap (API Overpass : gratuite, sans compte ni clé), appelée
+ * depuis le téléphone. Les résultats sont gardés sur le téléphone : une recherche déjà faite marche
+ * ensuite sans réseau.
+ *
+ * Aucune fonction de ce fichier ne lève d'erreur : l'écran reçoit toujours un statut à expliquer
+ * (`ok`, `cached`, `offline`, `error`). OpenStreetMap ne donne pas d'avis : les lieux trouvés n'ont
+ * pas de note (l'écran le dit).
+ */
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+
+import { debouncedStorage } from '@/data/storage';
+import type { GeoPoint } from '@/domain/itinerary';
+import { buildOverpassQuery, osmCacheKey, OVERPASS_URL, placesFromOverpass, type Place } from '@/domain/places';
+
+/** Au-delà, on arrête d'attendre (réseau faible en voyage). */
+const TIMEOUT_MS = 20_000;
+/** Recherches gardées sur le téléphone (les plus anciennes sont oubliées). */
+const MAX_ENTRIES = 12;
+/** Une recherche de plus de 30 jours est refaite si le réseau est là. */
+const FRESH_MS = 30 * 24 * 3_600_000;
+
+interface CacheEntry {
+  fetchedAt: string;
+  places: Place[];
+}
+
+interface OsmCacheState {
+  entries: Record<string, CacheEntry>;
+}
+
+export const useOsmCache = create<OsmCacheState>()(
+  persist(() => ({ entries: {} }) as OsmCacheState, {
+    name: 'escale.discover-osm.v1',
+    version: 1,
+    storage: createJSONStorage(() => debouncedStorage),
+  }),
+);
+
+export type OsmSearchStatus = 'ok' | 'cached' | 'offline' | 'error';
+
+export interface OsmSearchResult {
+  status: OsmSearchStatus;
+  places: Place[];
+  /** Date de la recherche en ligne dont viennent les lieux (`null` si aucune). */
+  fetchedAt: string | null;
+}
+
+export type Fetcher = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{
+  ok: boolean;
+  status: number;
+  json: () => Promise<unknown>;
+}>;
+
+/** Lieux déjà trouvés pour ce point et ce rayon (sans réseau). */
+export function cachedOsmPlaces(center: GeoPoint, radiusKm: number): CacheEntry | null {
+  return useOsmCache.getState().entries[osmCacheKey(center, radiusKm)] ?? null;
+}
+
+function remember(key: string, places: Place[]): CacheEntry {
+  const entry: CacheEntry = { fetchedAt: new Date().toISOString(), places };
+  useOsmCache.setState((state) => {
+    const kept = Object.entries(state.entries)
+      .filter(([existing]) => existing !== key)
+      .sort((a, b) => b[1].fetchedAt.localeCompare(a[1].fetchedAt))
+      .slice(0, MAX_ENTRIES - 1);
+    return { entries: { ...Object.fromEntries(kept), [key]: entry } };
+  });
+  return entry;
+}
+
+/**
+ * Cherche les lieux autour d'un point. Réponse du cache si elle est récente ; sinon appel en ligne,
+ * et en cas d'échec, l'ancien résultat s'il existe (`cached`) ou rien (`offline` / `error`).
+ */
+export async function searchOsmPlaces(
+  center: GeoPoint,
+  radiusKm: number,
+  options: { force?: boolean; fetcher?: Fetcher } = {},
+): Promise<OsmSearchResult> {
+  const key = osmCacheKey(center, radiusKm);
+  const cached = useOsmCache.getState().entries[key] ?? null;
+  if (cached && !options.force && Date.now() - Date.parse(cached.fetchedAt) < FRESH_MS) {
+    return { status: 'cached', places: cached.places, fetchedAt: cached.fetchedAt };
+  }
+  const fetcher: Fetcher | undefined = options.fetcher ?? (typeof fetch === 'function' ? (fetch as unknown as Fetcher) : undefined);
+  if (!fetcher) return fallback(cached, 'offline');
+
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetcher(OVERPASS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `data=${encodeURIComponent(buildOverpassQuery(center, radiusKm))}`,
+      signal: controller?.signal,
+    });
+    if (!response.ok) return fallback(cached, 'error');
+    const places = placesFromOverpass(await response.json());
+    const entry = remember(key, places);
+    return { status: 'ok', places: entry.places, fetchedAt: entry.fetchedAt };
+  } catch {
+    // Pas de réseau, serveur injoignable ou délai dépassé.
+    return fallback(cached, 'offline');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function fallback(cached: CacheEntry | null, status: 'offline' | 'error'): OsmSearchResult {
+  return cached
+    ? { status: 'cached', places: cached.places, fetchedAt: cached.fetchedAt }
+    : { status, places: [], fetchedAt: null };
+}
+
+/** Oublie les recherches gardées (réinitialisation). */
+export function clearOsmCache(): void {
+  useOsmCache.setState({ entries: {} });
+}

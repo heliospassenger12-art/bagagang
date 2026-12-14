@@ -1,10 +1,11 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { formatDistance, isPlaced, missingPoints, isTransport, type ItineraryStep } from '@/domain/itinerary';
 import type { TimeZone } from '@/domain/types';
 import { PLAN_TYPE_ICONS, planTypeLabel } from '@/features/planning/planDisplay';
 import { eventTimeRange, routeLabel } from '@/features/planning/planModel';
-import { t } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { Button, Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { MapBubble } from './MapBubble';
@@ -24,6 +25,10 @@ export interface StepRowProps {
   onOpen: () => void;
   onGoThere: () => void;
   onPlace: (which: 'start' | 'end') => void;
+  /** Numéros des étapes qui ont lieu en même temps (deux programmes). */
+  sameTime?: number[];
+  /** Ligne « Qui y va ? » (pastille du sous-groupe ou prénoms). */
+  attendees?: ReactNode;
 }
 
 /** En dessous, on ne parle plus de distance : l'étape est au même endroit que la précédente (ex. la gare d'arrivée). */
@@ -34,7 +39,20 @@ const SAME_PLACE_METERS = 25;
  * type, titre, lieu, badge privé / partagé, et la distance depuis l'étape précédente.
  * Une étape sans point GPS est signalée, avec le bouton « Placer sur la carte ».
  */
-export function StepRow({ step, deviceTz, selected, mine, ownerName, last, onPress, onOpen, onGoThere, onPlace }: StepRowProps) {
+export function StepRow({
+  step,
+  deviceTz,
+  selected,
+  mine,
+  ownerName,
+  last,
+  onPress,
+  onOpen,
+  onGoThere,
+  onPlace,
+  sameTime = [],
+  attendees,
+}: StepRowProps) {
   const { colors, spacing } = useTheme();
   const { event } = step;
   const when = eventTimeRange(event, deviceTz);
@@ -115,6 +133,15 @@ export function StepRow({ step, deviceTz, selected, mine, ownerName, last, onPre
                   {t('itinerary.step.leg', { distance: formatDistance(step.legMeters) })}
                 </Text>
               ) : null}
+              {sameTime.length > 0 ? (
+                <View style={[styles.row, styles.center, { gap: spacing.xs }]} testID={`itinerary-step-same-time-${step.number}`}>
+                  <Icon name="git-compare-outline" size={15} tone="warning" />
+                  <Text variant="footnote" tone="secondary" style={styles.shrink}>
+                    {tn('itinerary.step.sameTime', sameTime.length, { numbers: sameTime.join(', ') })}
+                  </Text>
+                </View>
+              ) : null}
+              {attendees ? <View style={{ marginTop: spacing.xs }}>{attendees}</View> : null}
               <View style={[styles.row, styles.center, styles.wrap, { gap: spacing.sm, marginTop: spacing.xs + 2 }]}>
                 <VisibilityBadge
                   visibility={event.visibility}

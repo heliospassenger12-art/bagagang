@@ -47,6 +47,7 @@ const TABLES_WITH_TRIP: TableName[] = [
   'messages',
   'planEvents',
   'tickets',
+  'subgroups',
 ];
 
 function tripInput(memberIds: string[], overrides: Partial<TripInput> = {}): TripInput {
@@ -494,8 +495,8 @@ describe('voyage de démonstration', () => {
     }
 
     const events = db.list('planEvents');
-    expect(events.map((event) => event.type).sort()).toEqual(['activity', 'activity', 'activity', 'activity', 'flight', 'lodging']);
-    expect(events.map((event) => event.visibility).sort()).toEqual(['group', 'group', 'group', 'group', 'private', 'private']);
+    expect(events.map((event) => event.type).sort()).toEqual(['activity', 'activity', 'activity', 'activity', 'activity', 'activity', 'flight', 'lodging']);
+    expect(events.map((event) => event.visibility).sort()).toEqual(['group', 'group', 'group', 'group', 'group', 'group', 'private', 'private']);
     for (const event of events) {
       expect(event.reminders.length).toBeGreaterThan(0);
       expect(new Set(event.reminders.map((reminder) => reminder.id)).size).toBe(event.reminders.length);
@@ -533,8 +534,8 @@ describe('voyage de démonstration', () => {
     expect(visibleCount('expenses', me.id)).toBe(visibleCount('expenses', lea.id) + 1);
     expect(visibleCount('albums', me.id)).toBe(2);
     expect(visibleCount('albums', lea.id)).toBe(1);
-    expect(visibleCount('planEvents', me.id)).toBe(6);
-    expect(visibleCount('planEvents', malik.id)).toBe(4);
+    expect(visibleCount('planEvents', me.id)).toBe(8);
+    expect(visibleCount('planEvents', malik.id)).toBe(6);
     expect(visibleCount('tickets', me.id)).toBe(1);
     expect(visibleCount('tickets', lea.id)).toBe(0);
   });

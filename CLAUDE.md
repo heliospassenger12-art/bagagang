@@ -4,7 +4,8 @@
 
 Escale organise un voyage à plusieurs : listes (valise, to-do), dépenses partagées, albums photo/vidéo,
 partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe, itinéraire GPS jour par jour,
-cartes postales (envoi par Messages, impression), montages vidéo via CapCut, appels, Souvenirs, hors ligne.
+cartes postales (envoi par Messages, impression), films souvenirs montés dans l'app (CapCut en option), appels, Souvenirs,
+hors ligne, activités proches selon les goûts, programmes par sous-groupe, « Comment se déplacer ici ? ».
 iPhone d'abord, Android ensuite, avec le même code. Le propriétaire du projet n'est pas développeur
 professionnel : expliquer simplement, écrire les commentaires et les textes d'interface **en français**.
 
@@ -57,7 +58,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 ```
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
-                 albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage,
+                 albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
                  offline, calls, memories.
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
@@ -80,8 +81,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   seront faits par la base (RLS) : ne jamais compter sur l'écran seul pour protéger une donnée privée.
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
-  `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`). Compléter le bon fichier à
-  chaque nouvelle règle.
+  `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
+  `discover.test.ts`, `transport.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -145,6 +146,19 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Hors ligne, carnet PDF et Souvenirs ne comptent et ne montrent que ce que l'identité affichée voit ; le « Carnet du
   groupe » ne contient que ce qui est partagé avec TOUT le groupe (il liste aussi les numéros des voyageurs). L'écran Hors ligne promet que tout marche sans réseau SAUF la liste `NETWORK_NEEDS`
   (`src/features/offline/offlineText.ts`) : toute nouvelle action qui a besoin d'Internet s'y ajoute.
+- « Qui y va ? » (`attendeeMode`… sur `PlanEvent`, `src/domain/subgroups.ts`) : distinct de la visibilité. Sans choix
+  explicite, rien n'est enregistré et tous ceux qui voient l'événement y vont (billet ajouté au planning, Découvrir,
+  « Où manger ensuite ? ») ; seul le formulaire du planning envoie un choix. On n'y inscrit JAMAIS quelqu'un qui ne voit
+  pas l'événement (`invalid`, sauf `widenShare: true` annoncé à l'écran) ; les rappels ne sonnent que chez ceux qui y vont.
+- Sous-groupes : visibles SEULEMENT de leur créateur et de leurs membres (`canSeeSubgroup`, `useSubgroups`,
+  `subgroupsVisibleTo` ; règle `subgroups_select` en SQL). Un événement qui vise un sous-groupe garde une copie de ses
+  membres (`attendeeIds`) : qui voit l'événement sans voir le sous-groupe voit les prénoms, jamais le nom. Si le
+  créateur part, le sous-groupe passe au créateur du voyage s'il en est membre, sinon au premier membre restant,
+  sinon il est supprimé (`handOverSubgroupsAfterRemoval`).
+- Centres d'intérêt (`TripInterests`) : privés par défaut ; seuls les goûts PARTAGÉS comptent dans l'accord du groupe.
+- Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
+- Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
+  téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.

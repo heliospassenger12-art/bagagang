@@ -27,6 +27,15 @@ export interface FabProps {
   testID?: string;
 }
 
+/** Hauteur minimale du bouton flottant. */
+const FAB_SIZE = 56;
+
+/**
+ * Marge à laisser en bas d'une liste qui défile sous un bouton flottant : sa hauteur, sa distance
+ * au bord et un espace de respiration. Ainsi, en fin de liste, rien n'est jamais caché dessous.
+ */
+export const FAB_CLEARANCE = 16 + FAB_SIZE + 40;
+
 /**
  * Bouton flottant corail, en bas à droite : l'action principale de l'écran
  * (« ajouter »). Un seul par écran. À passer au `Screen` par sa propriété
@@ -82,11 +91,11 @@ export function Fab({
 const styles = StyleSheet.create({
   base: {
     position: 'absolute',
-    minHeight: 56,
+    minHeight: FAB_SIZE,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 10,
   },
-  round: { width: 56 },
+  round: { width: FAB_SIZE },
 });

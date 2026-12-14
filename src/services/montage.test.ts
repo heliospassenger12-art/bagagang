@@ -10,6 +10,7 @@ import { Platform } from 'react-native';
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { MAX_MONTAGE_MEDIA, visibleMontageMedia } from '@/domain/montage';
+import { DEFAULT_MONTAGE_EDIT, applyMontageStyle, setClipEdit } from '@/domain/montageEdit';
 import { canView } from '@/domain/permissions';
 import { makeAlbum, makeTrip } from '@/domain/testing';
 import type { ID, MediaItem, Montage, User } from '@/domain/types';
@@ -823,5 +824,105 @@ describe('rapporter la vidéo', () => {
     const second = row(created.id);
     expect(second.resultFile).not.toBe(first.resultFile);
     expect(deletedFiles()).toEqual([first.resultThumbnailFile, first.resultFile].sort());
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('réglages du montage joué dans Escale', () => {
+  it('un nouveau montage reçoit les réglages par défaut (style « Doux »)', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film' }, 'me');
+    expect(created.edit).toEqual(DEFAULT_MONTAGE_EDIT);
+  });
+
+  it('seul l’auteur enregistre les réglages, même sur un montage partagé', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1'], share: GROUP }, 'me');
+    const wanted = applyMontageStyle(DEFAULT_MONTAGE_EDIT, 'cinema');
+    await expectError(montages.updateMontageEdit(created.id, wanted, 'lea'), 'forbidden');
+    await expectError(montages.updateMontageEdit(created.id, wanted, 'intrus'), 'forbidden');
+    await expectError(montages.updateMontageEdit('inconnu', wanted, 'me'), 'not-found');
+    expect(row(created.id).edit).toEqual(DEFAULT_MONTAGE_EDIT);
+    const saved = await montages.updateMontageEdit(created.id, wanted, 'me');
+    expect(saved.edit).toMatchObject({ styleId: 'cinema', letterbox: true });
+  });
+
+  it('remet d’aplomb ce qui est reçu et oublie les réglages d’un média absent du montage', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1'] }, 'me');
+    const saved = await montages.updateMontageEdit(
+      created.id,
+      {
+        musicVolume: 12,
+        transition: 'feu',
+        clips: { 'mine-1': { caption: ' Colisée ' }, 'lea-private': { caption: 'fuite' } },
+        capcutMediaIds: ['lea-private'],
+      },
+      'me',
+    );
+    expect(saved.edit?.musicVolume).toBe(1);
+    expect(saved.edit?.transition).toBe('fade');
+    expect(saved.edit?.clips).toEqual({ 'mine-1': { caption: 'Colisée', transition: null, durationMs: null } });
+    // Aucune sélection CapCut dans la ligne partagée du montage.
+    expect(saved.edit && 'capcutMediaIds' in saved.edit).toBe(false);
+    expect(session.get().capcutSelectionByMontage[created.id]).toBeUndefined();
+  });
+
+  it('retirer un média de la sélection efface ses réglages', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1', 'group-me'] }, 'me');
+    await montages.updateMontageEdit(created.id, setClipEdit(DEFAULT_MONTAGE_EDIT, 'mine-1', { caption: 'Trevi' }), 'me');
+    const after = await montages.setMontageMedia(created.id, ['group-me'], 'me');
+    expect(after.edit?.clips).toEqual({});
+  });
+});
+
+describe('export libre vers CapCut', () => {
+  it('envoie une sélection libre (au-delà de 30 médias) et la retient', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1'] }, 'me');
+    const many = Array.from({ length: MAX_MONTAGE_MEDIA + 5 }, (_, index) => {
+      db.insert('media', media(`free-${index}`, 'a-mine', 'me'));
+      return `free-${index}`;
+    });
+    const outcome = await montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: many });
+    expect(outcome).toMatchObject({ status: 'album', saved: MAX_MONTAGE_MEDIA + 5 });
+    // Retenue sur le téléphone de l'auteur seulement, jamais dans le montage (lu par tous ceux qui le voient).
+    expect(session.get().capcutSelectionByMontage[created.id]).toEqual(many);
+    expect(JSON.stringify(row(created.id))).not.toContain('free-0');
+    // La sélection du montage joué dans Escale ne change pas.
+    expect(row(created.id).mediaIds).toEqual(['mine-1']);
+  });
+
+  it('demande l’accord pour le média d’un autre et refuse toujours un média privé d’un autre', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['mine-1'] }, 'me');
+    await expectError(montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['group-lea'] }), 'needs-author');
+    await expectError(
+      montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['lea-private'], authorConsent: true }),
+      'forbidden',
+    );
+    await expectError(montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['elsewhere'] }), 'forbidden');
+    expect(mockAlbumCreate).not.toHaveBeenCalled();
+    expect(session.get().capcutSelectionByMontage[created.id]).toBeUndefined();
+    const ok = await montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['group-lea'], authorConsent: true });
+    expect(ok).toMatchObject({ status: 'album', saved: 1 });
+  });
+
+  it('seul l’auteur exporte une sélection libre', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['group-me'], share: GROUP }, 'me');
+    await expectError(montages.sendMontageToPhotos(created.id, 'lea', undefined, { mediaIds: ['group-lea'] }), 'forbidden');
+    expect(session.get().capcutSelectionByMontage[created.id]).toBeUndefined();
+  });
+
+  it('un montage partagé ne laisse lire ni la sélection CapCut ni la légende d’un média caché', async () => {
+    const created = await montages.createMontage(TRIP, { title: 'Film', mediaIds: ['group-me'], share: GROUP }, 'me');
+    await montages.sendMontageToPhotos(created.id, 'me', undefined, { mediaIds: ['mine-1', 'group-me'] });
+    // La ligne partagée (lue par Léa) ne contient pas l'identifiant du média privé choisi pour CapCut.
+    expect(JSON.stringify(row(created.id))).not.toContain('mine-1');
+    // Une légende posée sur un média absent du montage n'est jamais enregistrée.
+    const saved = await montages.updateMontageEdit(
+      created.id,
+      { clips: { 'group-me': { caption: 'Trevi' }, 'mine-1': { caption: 'secret' } } },
+      'me',
+    );
+    expect(JSON.stringify(saved.edit)).not.toContain('secret');
+    // Supprimer le montage oublie aussi la sélection gardée sur le téléphone.
+    await montages.deleteMontage(created.id, 'me');
+    expect(session.get().capcutSelectionByMontage[created.id]).toBeUndefined();
   });
 });

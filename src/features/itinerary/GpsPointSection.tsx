@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { regionForPoints, type GeoPoint } from '@/domain/itinerary';
+import { haversineMeters, regionForPoints, type GeoPoint } from '@/domain/itinerary';
 import { t } from '@/i18n';
 import { useIsOffline } from '@/services/network';
 import { Card, Divider, Text, useTheme } from '@/ui';
@@ -46,9 +46,9 @@ export function GpsPointSection({
 
   const { markers, segments, region } = useMemo(() => {
     const list: RouteMarker[] = [];
-    if (start) list.push({ key: 'draft-stop', stepId: 'draft', number: 1, role: 'stop', point: start, title: location });
+    if (start) list.push({ key: 'draft-stop', stepId: 'draft', number: 1, role: 'stop', point: start, title: location, time: '' });
     if (shownEnd) {
-      list.push({ key: 'draft-arrival', stepId: 'draft', number: 1, role: 'arrival', point: shownEnd, title: endLocation });
+      list.push({ key: 'draft-arrival', stepId: 'draft', number: 1, role: 'arrival', point: shownEnd, title: endLocation, time: '' });
     }
     const lines: RouteSegment[] =
       list.length === 2
@@ -60,6 +60,7 @@ export function GpsPointSection({
               from: list[0].point,
               to: list[1].point,
               kind: 'transport',
+              meters: haversineMeters(list[0].point, list[1].point),
             },
           ]
         : [];

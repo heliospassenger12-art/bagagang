@@ -30,6 +30,7 @@ import { Platform } from 'react-native';
 
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
+import { session } from '@/data/session';
 import {
   DEFAULT_MONTAGE_FORMAT,
   MAX_MONTAGE_MEDIA,
@@ -41,6 +42,7 @@ import {
   photosAlbumName,
   statusAfterSelectionChange,
 } from '@/domain/montage';
+import { DEFAULT_MONTAGE_EDIT, MAX_CAPCUT_MEDIA, normalizeMontageEdit } from '@/domain/montageEdit';
 import { PRIVATE, canBroadcastMedia, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import type { ID, Montage, MontageFormat, Trip } from '@/domain/types';
 
@@ -97,10 +99,10 @@ function checkSelection(
   trip: Trip,
   mediaIds: readonly ID[],
   actorId: ID,
-  options: { alreadyIn?: readonly ID[]; authorConsent?: boolean },
+  options: { alreadyIn?: readonly ID[]; authorConsent?: boolean; max?: number },
 ): ID[] {
   const ids = cleanMediaIds(mediaIds);
-  if (ids.length > MAX_MONTAGE_MEDIA) throw new ServiceError('invalid', 'too many media');
+  if (ids.length > (options.max ?? MAX_MONTAGE_MEDIA)) throw new ServiceError('invalid', 'too many media');
   const known = new Set(options.alreadyIn ?? []);
   let needsAuthor = false;
   for (const id of ids) {
@@ -159,6 +161,7 @@ export async function createMontage(tripId: ID, input: MontageInput, actorId: ID
     resultFile: null,
     resultThumbnailFile: null,
     resultDurationMs: null,
+    edit: DEFAULT_MONTAGE_EDIT,
     ownerId: actorId,
     ...normalizeShare(input.share ?? PRIVATE, actorId, trip),
   };
@@ -200,12 +203,25 @@ export async function setMontageMedia(
     authorConsent: options.authorConsent,
   });
   const status = statusAfterSelectionChange(montage, ids);
-  const patch: Partial<Montage> = { mediaIds: ids, status };
+  // Les réglages propres à un média retiré (légende, durée, transition) sont oubliés.
+  const patch: Partial<Montage> = { mediaIds: ids, status, edit: normalizeMontageEdit(montage.edit, ids) };
   if (status === 'draft' && montage.status === 'exported') {
     patch.exportedAt = null;
     patch.exportAlbumName = null;
   }
   return updateRow(montageId, patch);
+}
+
+/**
+ * Enregistre les réglages du montage joué dans Escale (style, musique, transitions, effets,
+ * textes, réglages par média). Réservé à l'auteur. La valeur est toujours remise d'aplomb
+ * (`normalizeMontageEdit`, qui ne garde que les médias du montage : ce champ est lu par tous ceux
+ * qui voient le montage). La sélection pour CapCut n'est pas ici (`sendMontageToPhotos`).
+ */
+export async function updateMontageEdit(montageId: ID, edit: unknown, actorId: ID): Promise<Montage> {
+  const montage = requireRow('montages', montageId);
+  requireCanManage(montage, actorId);
+  return updateRow(montageId, { edit: normalizeMontageEdit(edit, montage.mediaIds) });
 }
 
 /** Passe le montage en privé, partagé au groupe ou à certains. Réservé à son auteur. */
@@ -294,6 +310,7 @@ export async function deleteMontage(montageId: ID, actorId: ID): Promise<void> {
   const montage = requireRow('montages', montageId);
   requireCanManage(montage, actorId);
   db.remove('montages', montageId);
+  session.setCapcutSelection(montageId, null);
   await deleteFile(montage.resultFile);
   await deleteFile(montage.resultThumbnailFile);
 }
@@ -386,6 +403,17 @@ async function fillPhotosAlbum(
   return { saved, failed };
 }
 
+export interface SendToPhotosOptions {
+  /**
+   * Médias à envoyer pour CapCut, choisis librement parmi tous les albums du voyage (sinon : la
+   * sélection du montage). Retenue comme « dernière sélection CapCut » sur le téléphone de l'auteur
+   * seulement (`session.capcutSelectionByMontage`), jamais dans la ligne partagée du montage.
+   */
+  mediaIds?: readonly ID[];
+  /** « J'ai l'accord des auteurs » : obligatoire pour le média d'un autre qui n'est pas déjà dans le montage. */
+  authorConsent?: boolean;
+}
+
 /**
  * Envoie la sélection du montage dans l'app Photos pour pouvoir la choisir dans CapCut.
  * Réservé à l'auteur. Seuls les médias qu'il voit ET peut diffuser partent ; les autres sont
@@ -398,12 +426,23 @@ export async function sendMontageToPhotos(
   montageId: ID,
   actorId: ID,
   onProgress?: (done: number, total: number) => void,
+  options: SendToPhotosOptions = {},
 ): Promise<SendToPhotosOutcome> {
   const montage = requireRow('montages', montageId);
   requireCanManage(montage, actorId);
   const trip = requireRow('trips', montage.tripId);
+  let mediaIds: readonly ID[] = montage.mediaIds;
+  if (options.mediaIds) {
+    // Sélection libre pour CapCut : mêmes contrôles qu'un montage, sans la limite de 30 médias.
+    mediaIds = checkSelection(trip, options.mediaIds, actorId, {
+      alreadyIn: montage.mediaIds,
+      authorConsent: options.authorConsent,
+      max: MAX_CAPCUT_MEDIA,
+    });
+    session.setCapcutSelection(montageId, mediaIds);
+  }
   const selection = exportableMontageMedia({
-    mediaIds: montage.mediaIds,
+    mediaIds,
     media: db.list('media', (row) => row.tripId === trip.id),
     albums: db.list('albums', (row) => row.tripId === trip.id),
     userId: actorId,

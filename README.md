@@ -3,8 +3,11 @@
 App mobile tout-en-un pour voyager à plusieurs : listes de valise et to-do, dépenses partagées, albums photo/vidéo,
 partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe — et, depuis cette version,
 **itinéraire jour par jour avec points GPS**, **cartes postales** à envoyer par message ou à imprimer,
-**mini-montages vidéo avec CapCut**, **appels entre voyageurs**, espace **Souvenirs** et **tout le voyage disponible
-hors ligne**.
+**films souvenirs montés dans l'app** (transitions, effets, musique ; CapCut en option), **appels entre voyageurs**,
+espace **Souvenirs**, **tout le voyage disponible hors ligne** et, depuis la version 0.2, **« Activités proches de la
+vôtre »** (idées selon les goûts de chacun, « Où manger ensuite ? »), **programmes par sous-groupe** (les garçons à
+l'escape game pendant que les filles vont au marché), **« Comment se déplacer ici ? »** et des **dépenses en
+graphiques**.
 Elle fonctionne **sur un seul téléphone, sans aucun compte** : de faux voyageurs (Léa, Malik, Chloé) permettent
 de tester ce que chacun voit, grâce au sélecteur **« Je suis… »**.
 
@@ -60,7 +63,11 @@ Escale se charge (20 à 60 secondes la première fois).
    albums encore vides, planning avec lieux GPS, billet, chat, deux cartes postales). Pour essayer le montage vidéo
    ou une carte postale avec vos propres photos, ajoutez d'abord quelques photos dans l'onglet **Albums**.
    Sur la page du voyage, les raccourcis **Itinéraire**, **Cartes postales**, **Montage vidéo** et **Hors ligne** mènent
-   aux nouveautés ; le **cœur** en haut de « Mes voyages » ouvre vos **Souvenirs**.
+   aux nouveautés, ainsi que les cartes **« Activités proches de la vôtre »** et **« Comment se déplacer ici ? »** ;
+   le **cœur** en haut de « Mes voyages » ouvre vos **Souvenirs**.
+   À essayer dans la démo : l'onglet **Dépenses** (onglets Moi / Chacun / Voyage), le **samedi** du Planning (escape
+   game de Malik et Léa en même temps que le marché de Testaccio), la fiche **« Visite du Colisée »** puis
+   « Où manger ensuite ? », et un montage avec **« Lancer le film »**.
 3. Sur la page du voyage, le bloc **« Je suis… »** (ou la pastille ronde en haut à droite des écrans) permet de devenir
    Léa, Malik ou Chloé : vous voyez alors ce que chacun voit. Un élément privé (cadenas) disparaît pour les autres ; un élément partagé (personnes) reste visible.
 
@@ -103,19 +110,23 @@ La version installable (plus tard, voir `docs/SUITE.md`) contiendra tout et dém
 | --- | --- |
 | Mes voyages | Création (nom, destination, dates, type, devise, participants), voyage d'exemple, suppression. |
 | Privé / partagé | Tout ce que vous créez est **privé par défaut**. Un badge (cadenas / personnes) est visible partout ; le propriétaire partage avec tout le groupe ou seulement certains, puis peut revenir en privé (les dépenses, elles, sont soit communes, soit perso). |
-| Valise & to-do | Modèles par type de voyage (plage, ski, city-trip, week-end), catégories, case à cocher animée avec vibration, ligne barrée, annulation, barre « 12/20 effectués », masquer les éléments effectués, « coché par… » sur une liste partagée. |
-| Dépenses | Qui a payé, partage égal / par parts / par montants, plusieurs devises avec taux modifiable, dépense perso privée, soldes, **« qui doit combien à qui » avec le minimum de virements** (algorithme testé), remboursements. |
+| Valise & to-do | Modèles par type de voyage (plage, ski, city-trip, week-end), catégories, case à cocher animée avec vibration, ligne barrée, annulation, barre « 12/20 effectués », masquer les éléments effectués, « coché par… » sur une liste partagée. **Pastille** sur l'onglet Listes (nombre d'éléments restant à cocher) et sur chaque liste, en haut à droite ; elle disparaît à 100 %. |
+| Dépenses | Qui a payé, partage égal / par parts / par montants, plusieurs devises avec taux modifiable, dépense perso privée, soldes, **« qui doit combien à qui » avec le minimum de virements** (algorithme testé), remboursements. **Trois onglets en graphiques** : **Moi** (mon solde, barres « on me doit / je dois » avec chacun, « pour être quitte », ce que le voyage me coûte), **Chacun** (ce que chaque personne a payé et sa part, le détail en un toucher), **Voyage** (coût total, par personne et par jour, anneau par catégorie, jour après jour, plus grosse dépense). Les chiffres vus par le groupe ne comptent que les dépenses communes. |
 | Albums | Plusieurs albums, photos et vidéos depuis la photothèque ou l'appareil photo, compression, grille, visionneuse plein écran avec lecture vidéo, favoris, tri, déplacer / copier, auteur de chaque média, enregistrer dans Photos. |
 | Partage réseaux | Bouton Partager → feuille de partage de l'iPhone (Instagram, TikTok, WhatsApp, Snapchat, X, Facebook, AirDrop, Messages, Mail…), recadrage 1:1, 4:5, 9:16, légende pré-remplie et modifiable copiée dans le presse-papiers. Rien ne part sans votre geste ; le média privé d'un autre n'est jamais proposé. |
 | Chat | Messages, photos, vidéos, réactions, réponses, accusés de lecture, envoi différé (mode hors ligne de démonstration), partage d'une dépense / liste / album / billet / événement dans la conversation. |
 | Planning | Horaires saisis à la main, fuseaux horaires, **rappels par notification locale** (ex. vol : la veille, 3 h avant, 45 min avant). |
 | Billets | Import PDF, image (QR code détecté dans l'image) ou carte `.pkpass`, lecture des cartes d'embarquement, privé / partagé, ajout au planning. |
-| Itinéraire | Jour par jour (« Jour 2 · sam. 9 janv. ») ou tout le voyage : étapes numérotées avec leurs heures, carte d'Apple sur l'iPhone, distance entre deux étapes et total du jour. Les étapes sont les événements du Planning : on en ajoute avec « Ajouter une étape » ou par un appui long sur la carte. Un point GPS se place sur la carte, avec « Ma position actuelle », en cherchant l'adresse écrite dans le champ Lieu de l'étape, ou en collant des coordonnées ou un lien complet Plans / Google Maps. « Y aller » et « Ouvrir la journée » passent la main à Plans ou Google Maps (à pied, voiture, transports). Sans réseau, un schéma dessiné par l'app remplace la carte. |
-| Cartes postales | 10 modèles, 13 mises en page (1 à 6 photos), cadres, 10 filtres, textes avec 8 écritures, autocollants dessinés et émojis, fonds, verso avec message, signature au doigt, timbre, cachet et adresse ; on déplace, agrandit et tourne au doigt, avec annuler / rétablir et « Surprends-moi ». Images haute définition (format A6), **envoi par Messages à un simple numéro** tapé ou choisi dans le répertoire, partage, enregistrement dans Photos, **impression** (A6, recto verso, feuille A4 à découper) et PDF, historique des envois. |
-| Montage vidéo | Choix des photos et vidéos dans les albums (30 au plus), ordre, format (9:16, 1:1, 16:9), carton de titre, aperçu animé dans l'app ; puis guide en 3 étapes : Escale range la sélection dans un album de l'app Photos, ouvre CapCut, et vous y rapportez la vidéo finie, qui se lit et se partage depuis Escale. |
-| Hors ligne | Tout est enregistré sur le téléphone : un écran vérifie, rubrique par rubrique, que le voyage est complet (éléments, fichiers, place occupée) et liste les seules actions qui demandent du réseau (fond de carte, recherche d'adresse, trajet dans Plans / Google Maps, envoi par message, partage vers une autre app, appels, CapCut) ; bandeau « Hors ligne — tout reste accessible » quand le réseau manque ; **carnet de voyage en PDF** (programme jour par jour, billets, listes, comptes, contacts) à garder ou imprimer. |
+| Itinéraire | Jour par jour (« Jour 2 · sam. 9 janv. ») ou tout le voyage : étapes numérotées avec leurs heures, carte d'Apple sur l'iPhone, distance entre deux étapes et total du jour. Les étapes sont les événements du Planning : on en ajoute avec « Ajouter une étape » ou par un appui long sur la carte. Un point GPS se place sur la carte, avec « Ma position actuelle », en cherchant l'adresse écrite dans le champ Lieu de l'étape, ou en collant des coordonnées ou un lien complet Plans / Google Maps. « Y aller » et « Ouvrir la journée » passent la main à Plans ou Google Maps (à pied, voiture, transports). **Plan simplifié** dessiné par l'app (sans Internet) : étapes numérotées aux vraies positions GPS, heures et noms, distances, nord et échelle ; un vol depuis Paris ne tasse plus la journée à Rome (le départ est posé dans le coin, avec sa distance). Pastilles « Comment se déplacer en arrivant ? » et « Comment s'y rendre ? ». |
+| Programmes par sous-groupe | Sous-groupes (« Équipe escape game », « Équipe marché ») visibles seulement de leurs membres ; sur chaque événement, **« Qui y va ? »** (moi, tout le groupe, un sous-groupe, certaines personnes). Le Planning montre côte à côte les activités « En même temps » ; filtres « Mon programme » / sous-groupe dans le Planning et l'Itinéraire ; les rappels ne sonnent que chez ceux qui y vont. |
+| Activités proches de la vôtre | Centres d'intérêt de chacun (18 thèmes, privés par défaut, à partager) et « envies » (ex. le Colisée), demandés juste après la création d'un voyage (facultatif). Écran **Découvrir** : idées classées selon les goûts du groupe, « Un peu pour chacun », thèmes, rayon (3 km par défaut, réglable dans les Réglages), liste ou carte, autour d'une étape ou d'une envie. Fiche du lieu, « Ajouter au programme » (premier créneau libre proposé), et **« Où manger ensuite ? »** sur une activité du programme. Catalogue intégré : Rome (environ 88 lieux), Paris, Barcelone, Lisbonne, Londres, Amsterdam, New York ; ailleurs, recherche OpenStreetMap (gratuite, sans compte). |
+| Comment se déplacer ici ? | Pour chaque ville du voyage : métro, bus, tram, pass, taxis, Uber, Bolt, FREENOW, trottinettes, vélos, scooters, marche, location de voiture, autopartage, BlaBlaCar, trains, cars, bateaux… avec prix indicatifs, conseils et lien vers l'app ou le site officiel. Section **« Depuis votre arrivée »** (aéroport, gare) quand le planning contient un vol ou un train. Réglage du voyage **« Nous avons notre propre véhicule »** : alors l'app ne propose plus rien. |
+| Cartes postales | **Vos photos du voyage sont posées d'office** dans les modèles (sinon, modèles sans photo comme avant). 10 modèles, 13 mises en page (1 à 6 photos), cadres, 10 filtres, textes avec 8 écritures, autocollants dessinés et émojis, fonds, verso avec message, signature au doigt, timbre, cachet et adresse ; on déplace, agrandit et tourne au doigt, avec annuler / rétablir et « Surprends-moi ». Images haute définition (format A6), **envoi par Messages à un simple numéro** tapé ou choisi dans le répertoire, partage, enregistrement dans Photos, **impression** (A6, recto verso, feuille A4 à découper) et PDF, historique des envois. |
+| Montage vidéo | Choix des photos et vidéos dans les albums (30 au plus), ordre, format (9:16, 1:1, 16:9). **Le film se règle et se joue dans Escale** : 4 styles en un toucher (Doux, Énergique, Cinéma, Rétro), 12 transitions (fondu, glissement, zoom, flou, volet, rideau, cube…), effets (Ken Burns, noir et blanc, sépia, vintage, vignette, grain, bandes cinéma), légendes, durée par média, titre et générique de fin, **10 musiques originales libres de droits** (douce, joyeuse, épique, lounge, acoustique, rétro, énergique, italienne, estivale, nostalgique), avec volume et fondus. **CapCut est facultatif** : « Exporter vers CapCut » permet de choisir librement tous les médias voulus, que l'app range dans un album de Photos avant d'ouvrir CapCut. |
+| Hors ligne | Tout est enregistré sur le téléphone : un écran vérifie, rubrique par rubrique, que le voyage est complet (éléments, fichiers, place occupée) et liste les seules actions qui demandent du réseau (fond de carte, recherche d'adresse, trajet dans Plans / Google Maps, envoi par message, partage vers une autre app, appels, CapCut, recherche de lieux OpenStreetMap, ouverture d'une app de transport) ; bandeau « Hors ligne — tout reste accessible » quand le réseau manque ; **carnet de voyage en PDF** (programme jour par jour, billets, listes, comptes, contacts) à garder ou imprimer. |
 | Appels | Sur chaque participant (écran du voyage, en-tête du chat) : appel vidéo FaceTime, appel audio FaceTime, téléphone, WhatsApp ou message. Chacun note son numéro dans les Réglages (ou le choisit dans son répertoire). |
-| Souvenirs | Depuis le cœur de « Mes voyages » : toutes vos cartes postales, vidéos et albums, tous voyages confondus (y compris terminés), avec filtres et « À la une » ; tout reste sur le téléphone, même sans réseau. Depuis une photo d'album : « Créer une carte postale » ; depuis un album : « Créer un montage ». |
+| Souvenirs | Depuis le cœur de « Mes voyages » : **chaque voyage est un dossier** (photo de couverture, dates, nombre de cartes, vidéos et photos). On l'ouvre, puis « Ouvrir le voyage » pour le reprendre ; dedans, cartes postales, vidéos et albums avec filtres. Tout reste sur le téléphone, même sans réseau. Depuis une photo d'album : « Créer une carte postale » ; depuis un album : « Créer un montage ». |
+| Page du voyage | L'encadré « Privé ou partagé ? » est désormais en bas, après « Informations ». |
 | Apparence | Thème clair et sombre, tout en français. |
 
 ### Simulé dans cette version
@@ -127,11 +138,13 @@ La version installable (plus tard, voir `docs/SUITE.md`) contiendra tout et dém
   (voir `supabase/schema.sql`), mais aucun serveur n'est utilisé.
 - **Le mode hors ligne du chat** : un interrupteur de démonstration qui retient les messages puis les envoie.
 - **Les taux de change** : valeurs indicatives intégrées, modifiables à la main (pas de taux en direct).
+- **Les étoiles des lieux** (« Coup de cœur Escale ») : une sélection de la rédaction, **pas des avis de clients**.
+  Horaires et prix des lieux et des transports : indicatifs (relevés fin 2026), à vérifier sur le site officiel.
 
 ### Marqué « Bientôt » dans l'app (nécessite un compte, un serveur ou la version installable de l'app)
 
-Ajouter à Apple Wallet · Story Instagram en un geste · vidéo souvenir automatique (fabriquée par Escale sans passer
-par CapCut) · **appel vidéo de groupe à l'intérieur d'Escale** · synchronisation entre téléphones et sauvegarde en
+Ajouter à Apple Wallet · Story Instagram en un geste · **enregistrer le film d'Escale comme fichier vidéo** (Expo Go
+ne sait pas fabriquer de vidéo : le film se joue dans l'app, et CapCut reste le moyen d'obtenir un fichier) · **appel vidéo de groupe à l'intérieur d'Escale** · synchronisation entre téléphones et sauvegarde en
 ligne · messages vocaux (le micro du chat l'annonce quand on le touche).
 
 ### Prévu ensuite, pas encore visible dans l'app
@@ -162,6 +175,15 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
   étapes intermédiaires d'une journée qu'à partir d'iOS 18.4. Les liens raccourcis (maps.app.goo.gl…) ne contiennent
   pas de coordonnées : ouvrez-les et copiez les coordonnées ou le lien complet.
 - Le partage d'une carte postale ou d'une vidéo envoie **une image ou une vidéo à la fois** (limite d'iOS dans Expo Go).
+- **Film dans l'app** : il se regarde dans Escale (et se filme avec l'enregistrement d'écran de l'iPhone si besoin),
+  mais ne devient pas un fichier vidéo tant qu'on utilise Expo Go. Pas encore de coupe du début ou de la fin d'une
+  vidéo, ni de musique importée par vous.
+- **Découvrir** : 7 villes ont un catalogue ; ailleurs, la recherche OpenStreetMap demande du réseau et ses lieux n'ont
+  ni note ni description. Pas de vraies notes Google ou TripAdvisor (il faudrait un compte et une clé).
+- **Transports** : seul Uber s'ouvre directement dans son app ; les autres boutons ouvrent le site officiel, qui
+  propose souvent d'ouvrir l'app. Distances à vol d'oiseau, pas d'horaires de transports en commun.
+- **Plan simplifié** : sans nom de rue ni fond de carte, par principe (c'est ce qui le fait marcher sans réseau). Quand
+  des étapes se touchent, certaines étiquettes sont masquées : touchez le point pour voir l'heure et le nom.
 
 ### Garde-fous volontaires (ce ne sont pas des pannes)
 
@@ -201,6 +223,12 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
 - **Supprimer un voyage** (réservé à son créateur) efface aussi ses cartes postales et montages vidéo, avec leurs
   fichiers : la confirmation donne le nombre de cartes et de montages que vous voyez et conseille de les enregistrer
   d'abord dans Photos.
+- **Un sous-groupe n'est visible que de son créateur et de ses membres** (un « Surprise pour Léa » reste secret pour
+  Léa). Quelqu'un qui voit un événement sans voir son sous-groupe voit seulement les prénoms de ceux qui y vont.
+- **« Qui y va ? »** n'inscrit jamais quelqu'un qui ne voit pas l'événement : l'app prévient puis élargit le partage.
+- **Les goûts** (centres d'intérêt) sont **privés par défaut** ; seuls les goûts partagés comptent pour le groupe.
+- **Le réglage « propre véhicule »** n'est modifiable que par la personne qui a créé le voyage.
+- Une nouvelle carte postale ne prend d'office **que vos propres photos** : jamais celles d'un autre participant.
 - L'écran **Hors ligne**, le **carnet PDF** et les **Souvenirs** ne montrent et ne comptent que ce que la personne
   affichée a le droit de voir ; le « Carnet du groupe » ne contient que ce qui est partagé avec tout le groupe (ni éléments
   privés, ni éléments partagés avec seulement certains).
@@ -211,24 +239,32 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
 
 Cette version a été construite dans un environnement cloud **sans iPhone ni simulateur**. Ont été réellement exécutés :
 
-- les tests automatiques (`npm test`, 1 281 tests répartis dans 57 fichiers) : logique des dépenses, des partages
+- les tests automatiques (`npm test`, 1 493 tests répartis dans 73 fichiers) : logique des dépenses, des partages
   privé/partagé, des dates, des rappels, des billets, de l'itinéraire (distances, ordre des étapes, points GPS), des
   cartes postales (dessin, envoi, impression, accord des auteurs), des montages, du hors-ligne, des appels, des
-  Souvenirs, et l'existence de tous les textes affichés ;
+  Souvenirs, des graphiques de dépenses, des sous-groupes et de « Qui y va ? », des suggestions d'activités, des
+  transports et du plan simplifié, et l'existence de tous les textes affichés ;
 - la vérification TypeScript (`npm run typecheck`) et l'analyse du code (`npm run lint`) ;
 - la construction du paquet iPhone (`npx expo export -p ios`) et de la version web (`npx expo export -p web`) ;
 - un tour de l'app dans un navigateur (version web), en thème clair et sombre : 34 écrans, y compris la vue d'une
   autre participante qui ne doit pas voir les éléments privés ;
-- 14 parcours joués « comme un utilisateur » (tout au toucher : onglets, cartes, formulaires), en clair et en sombre,
+- 15 parcours joués « comme un utilisateur » (tout au toucher : onglets, cartes, formulaires), en clair et en sombre,
   tous réussis, sur les voyages, les listes, les dépenses, le chat, le planning, les billets, les albums, le partage, les réglages,
   et sur les nouveautés : créer un itinéraire jour par jour avec heures et points, composer une carte postale
   (modèles, photos, textes, autocollants, couleurs, dos), la préparer à l'envoi et à l'impression, créer un montage,
-  l'écran Hors ligne, les appels, l'espace Souvenirs ;
+  l'écran Hors ligne, les appels, l'espace Souvenirs ; et un parcours complet de la version 0.2 (52 étapes : dépenses en
+  graphiques, pastilles des listes, plan simplifié, sous-groupes et « Qui y va ? », Découvrir et « Où manger ensuite ? »,
+  transports et « propre véhicule », photos posées sur les cartes, film avec styles, transitions, effets et musique,
+  Souvenirs en dossiers, puis la vue de Léa qui ne doit rien voir de privé) ;
+- le schéma de la future base de données, chargé dans un vrai Postgres 16, avec un essai des règles des sous-groupes
+  (une personne hors d'un sous-groupe ne le voit pas et ne peut pas y inscrire d'événement) ;
 - des relectures critiques indépendantes du code (confidentialité, spécificités iPhone, logique des comptes,
   conformité à la demande), dont les défauts trouvés ont été contre-vérifiés, corrigés et couverts par des tests.
   Pour les nouveautés : neuf défauts confirmés puis corrigés (par exemple, un participant retiré du voyage perdait
   ses cartes postales ; la photo d'un autre participant entrait sur une carte sans qu'on vous demande de confirmer que vous aviez son
-  accord).
+  accord). Pour la version 0.2 : 17 défauts relevés par un relecteur et un testeur, tous corrigés puis contre-vérifiés
+  (par exemple, un vol partagé avec le groupe ne déclenchait plus de rappel chez les autres ; un sous-groupe était
+  visible de tout le voyage ; la légende du film était peu lisible).
 
 **N'ont pas pu être vérifiés ici** et sont donc à tester sur votre iPhone :
 
@@ -240,7 +276,11 @@ Cette version a été construite dans un environnement cloud **sans iPhone ni si
   blanche avec une deuxième méthode, qui ne s'essaie que sur un vrai téléphone ; si une carte sort quand même toute
   blanche, dites-le), les gestes à deux doigts
   (agrandir, tourner un autocollant), les polices décoratives ;
-- **Montages** : l'enregistrement de l'album dans Photos et l'ouverture de CapCut ;
+- **Montages** : le son des musiques (y compris iPhone en mode silencieux), la fluidité des transitions et des effets,
+  l'enregistrement de l'album dans Photos et l'ouverture de CapCut. Les 10 musiques ont été créées et mesurées
+  (volume, durée, pas de silence) mais **personne ne les a encore écoutées** : si l'une contient une voix ou sonne mal,
+  dites-le, elle sera refaite ;
+- **Découvrir et transports** : la vraie carte, la recherche OpenStreetMap et l'ouverture des apps de transport ;
 - **Appels** : l'ouverture de FaceTime, du téléphone, de WhatsApp et de Messages ;
 - **Hors ligne** : l'app en mode avion (après un premier lancement avec réseau, voir plus haut), la fabrication du
   carnet PDF (partage, impression) et l'affichage de la place occupée ;

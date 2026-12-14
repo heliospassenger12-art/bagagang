@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { buildSlides } from '@/domain/montage';
+import { buildPlayback } from '@/domain/montageEdit';
 import type { Montage } from '@/domain/types';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { t } from '@/i18n';
@@ -20,19 +20,27 @@ export interface MontagePreviewProps {
 }
 
 /**
- * Aperçu animé d'un montage. Confidentialité : les diapositives sont construites à partir des
+ * Le film d'un montage, joué dans Escale (réglages de l'auteur : musique, transitions, effets). Confidentialité : les diapositives sont construites à partir des
  * seuls médias que l'identité affichée a le droit de voir (ceux des albums partagés avec elle).
  * Un montage partagé ne montre donc jamais une photo d'un album privé.
  */
 export function MontagePreview({ ctx, montage }: MontagePreviewProps) {
-  const { tripId, trip, me } = ctx;
+  const { tripId, trip, me, members } = ctx;
   const rows = useTripMediaRows(tripId);
   const selection = useMontageMedia(montage, trip, me, rows);
-  const slides = useMemo(() => buildSlides(montage, selection.items), [montage, selection.items]);
+  const playback = useMemo(
+    () =>
+      buildPlayback({
+        montage,
+        items: selection.items,
+        credits: { names: members.map((member) => member.name), startDate: trip.startDate, endDate: trip.endDate },
+      }),
+    [montage, selection.items, members, trip.startDate, trip.endDate],
+  );
   const close = () => goBackOr(montagePath(tripId, montage.id));
 
   // Aucun média visible : un carton de titre tout seul ne ferait pas un aperçu.
-  if (selection.items.length === 0 || slides.length === 0) {
+  if (selection.items.length === 0 || playback.slides.length === 0) {
     return (
       <Screen header={<ScreenHeader title={t('montage.preview.title')} back={close} />} testID="montage-preview-empty">
         <View style={styles.center}>
@@ -48,7 +56,7 @@ export function MontagePreview({ ctx, montage }: MontagePreviewProps) {
     );
   }
 
-  return <MontagePreviewPlayer slides={slides} format={montage.format} title={montage.title} onClose={close} />;
+  return <MontagePreviewPlayer playback={playback} format={montage.format} title={montage.title} onClose={close} />;
 }
 
 const styles = StyleSheet.create({

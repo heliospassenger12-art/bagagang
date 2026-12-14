@@ -194,6 +194,13 @@ export function formatDayShort(iso: ISODate): string {
   return `${weekday} ${dayOfMonthLabel(parts.day)} ${MONTHS_SHORT[parts.month - 1]}`;
 }
 
+/** Mois abrégé d'une date : « 2026-12-04 » → « déc. ». */
+export function formatMonthShort(iso: ISODate): string {
+  const parts = splitISODate(iso);
+  if (!parts) return '';
+  return MONTHS_SHORT[parts.month - 1];
+}
+
 /**
  * Jour « relatif » pour les séparateurs (chat, planning) : « Aujourd’hui »,
  * « Hier », « Demain », sinon « mercredi 12 mai » (avec l'année si ce n'est

@@ -10,10 +10,9 @@ import { PostcardTile, postcardPath } from '@/features/postcards';
 import { t } from '@/i18n';
 import { Text, useTheme } from '@/ui';
 
-import { albumPath, mediaPath, tripOfflinePath, tripPath } from './memoriesPaths';
+import { albumPath, mediaPath } from './memoriesPaths';
 import { MemoryMediaTile } from './MemoryMediaTile';
 import { MemorySubHeader } from './MemorySubHeader';
-import { TripMemoriesHeader } from './TripMemoriesHeader';
 
 export interface TripMemoriesSectionProps {
   /** Souvenirs du voyage, DÉJÀ filtrés (rubriques hors filtre vidées). */
@@ -39,7 +38,7 @@ export interface TripMemoriesSectionProps {
 const PREVIEW = { postcards: 4, montages: 2, videos: 6, albums: 4 } as const;
 const MEDIA_COLUMNS = 3;
 
-/** Les souvenirs d'un voyage : son en-tête, puis cartes postales, vidéos, albums ou favoris. */
+/** Le contenu d'un dossier de voyage, bien rangé en rubriques : cartes postales, vidéos, albums, favoris. */
 export function TripMemoriesSection({
   group,
   counts,
@@ -91,15 +90,7 @@ export function TripMemoriesSection({
     });
 
   return (
-    <View style={{ gap: spacing.md }} testID={`memories-trip-${trip.id}`}>
-      <TripMemoriesHeader
-        trip={trip}
-        finished={group.finished}
-        counts={counts}
-        onOpenTrip={() => router.push(tripPath(trip.id))}
-        onOpenOffline={() => router.push(tripOfflinePath(trip.id))}
-      />
-
+    <View style={{ gap: spacing.xl }} testID={`memories-trip-${trip.id}`}>
       {postcards.length > 0 ? (
         <View style={{ gap: spacing.sm }}>
           <MemorySubHeader

@@ -1,6 +1,7 @@
 /** Phrases des montages construites à partir du dictionnaire (états, formats, compteurs, prénoms). */
 import { clockDuration, countKinds, estimateDurationMs, shortDestination } from '@/domain/montage';
-import type { MediaItem, MontageFormat, MontageStatus, Trip } from '@/domain/types';
+import { filmDurationMs } from '@/domain/montageEdit';
+import type { MediaItem, Montage, MontageFormat, MontageStatus, Trip } from '@/domain/types';
 import { dePrefix } from '@/features/albums/albumModel';
 import { t, tn, type TKey } from '@/i18n';
 import type { IconName, Tone } from '@/ui';
@@ -54,9 +55,13 @@ export function defaultMontageTitle(trip: Pick<Trip, 'destination' | 'name'>): s
 }
 
 /** « 12 médias · environ 0:45 », ou « Aucun média ». */
-export function selectionSummary(items: readonly Pick<MediaItem, 'kind' | 'durationMs'>[]): string {
+export function selectionSummary(
+  items: readonly MediaItem[],
+  montage?: Pick<Montage, 'title' | 'intro' | 'mediaIds'> & { edit?: unknown },
+): string {
   if (items.length === 0) return t('montage.empty');
-  const duration = clockDuration(estimateDurationMs(items));
+  // Avec le montage : la durée du film joué (réglages compris) ; sinon une estimation simple.
+  const duration = clockDuration(montage ? filmDurationMs(montage, items) : estimateDurationMs(items));
   return `${tn('montage.count.media', items.length)} · ${t('montage.duration', { duration })}`;
 }
 

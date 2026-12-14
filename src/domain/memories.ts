@@ -9,7 +9,7 @@
  */
 import { todayISO, tripStatus } from './dates';
 import { canView, canViewMedia, isTripMember } from './permissions';
-import type { Album, ID, ISODate, ISODateTime, MediaItem, Montage, Postcard, Trip } from './types';
+import type { Album, ID, ISODate, MediaItem, Montage, Postcard, Trip } from './types';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -72,14 +72,12 @@ export interface MemoryCounts {
   all: number;
 }
 
-/** Un souvenir mis en avant dans la rangée « À la une ». */
-export type FeaturedMemory =
-  | { kind: 'postcard'; key: string; date: ISODateTime; trip: Trip; postcard: Postcard }
-  | { kind: 'montage'; key: string; date: ISODateTime; trip: Trip; montage: Montage }
-  | { kind: 'video'; key: string; date: ISODateTime; trip: Trip; media: MediaItem };
-
-/** Nombre de souvenirs dans la rangée « À la une ». */
-export const FEATURED_LIMIT = 8;
+/** Image de couverture du dossier d'un voyage : une vraie photo (ou miniature de vidéo) du voyage. */
+export interface TripCover {
+  /** Chemin relatif de l'image (photo, ou miniature d'une vidéo). */
+  file: string;
+  media: MediaItem;
+}
 
 // ---------------------------------------------------------------------------
 // Petits outils de tri
@@ -242,29 +240,23 @@ export function filterMemories(groups: readonly TripMemories[], filter: MemoryFi
 }
 
 // ---------------------------------------------------------------------------
-// « À la une »
+// Dossier d'un voyage
 // ---------------------------------------------------------------------------
 
 /**
- * Les dernières cartes postales et vidéos, tous voyages confondus, les plus récentes d'abord.
- * À construire à partir de `buildMemories` : la confidentialité est donc déjà appliquée.
+ * Couverture du dossier d'un voyage dans « Souvenirs » : la couverture du premier album qui en a
+ * une (albums remplis d'abord), sinon un favori. À construire à partir de `buildMemories` : seuls
+ * les albums que la personne voit comptent, donc jamais l'image d'un album privé d'un autre.
+ * `undefined` : le dossier garde l'illustration du voyage.
  */
-export function featuredMemories(groups: readonly TripMemories[], limit = FEATURED_LIMIT): FeaturedMemory[] {
-  const all: FeaturedMemory[] = [];
-  for (const { trip, postcards, montages, videos } of groups) {
-    for (const postcard of postcards) {
-      all.push({ kind: 'postcard', key: `postcard:${postcard.id}`, date: postcard.createdAt, trip, postcard });
-    }
-    for (const montage of montages) {
-      all.push({ kind: 'montage', key: `montage:${montage.id}`, date: montage.updatedAt, trip, montage });
-    }
-    for (const media of videos) {
-      all.push({ kind: 'video', key: `video:${media.id}`, date: media.createdAt, trip, media });
-    }
+export function tripCover(group: TripMemories): TripCover | undefined {
+  const candidates = [...group.albums.map((entry) => entry.cover), ...group.favorites];
+  for (const media of candidates) {
+    if (!media) continue;
+    const file = media.kind === 'photo' ? media.file : media.thumbnailFile;
+    if (file) return { file, media };
   }
-  return all
-    .sort((a, b) => time(b.date) - time(a.date) || a.key.localeCompare(b.key))
-    .slice(0, Math.max(0, limit));
+  return undefined;
 }
 
 // ---------------------------------------------------------------------------

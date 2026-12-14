@@ -8,12 +8,15 @@
  * d'avoir un rappel « fantôme » pour un événement supprimé.
  *
  * Confidentialité : on ne programme que les rappels des événements que
- * l'identité affichée a le droit de voir.
+ * l'identité affichée a le droit de voir, et seulement si elle Y VA
+ * (« Qui y va ? », voir src/domain/subgroups.ts) : l'escape game des uns ne
+ * sonne pas chez ceux qui font le marché.
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { canView, isTripMember } from '@/domain/permissions';
 import { upcomingReminders } from '@/domain/reminders';
+import { isAttending, visibleSubgroups } from '@/domain/subgroups';
 import type { ID } from '@/domain/types';
 
 import { cancelAllReminders, syncScheduledReminders } from './notifications';
@@ -22,9 +25,19 @@ import type { ReminderToSchedule } from './serviceHelpers';
 /** Tous les rappels à venir visibles par cet utilisateur, tous voyages confondus. */
 export function collectRemindersFor(userId: ID, now: Date = new Date()): ReminderToSchedule[] {
   const trips = new Map(db.list('trips', (trip) => isTripMember(trip, userId)).map((trip) => [trip.id, trip]));
+  // Seulement les sous-groupes que cette personne voit (comme le serveur) : pour les autres,
+  // l'événement garde la copie de leurs membres.
+  const subgroups = visibleSubgroups(
+    db.list('subgroups', (group) => trips.has(group.tripId)),
+    userId,
+  );
   const events = db.list('planEvents', (event) => {
     const trip = trips.get(event.tripId);
-    return !!trip && canView(event, userId, trip);
+    return (
+      !!trip &&
+      canView(event, userId, trip) &&
+      isAttending(event, userId, trip, subgroups.filter((group) => group.tripId === trip.id))
+    );
   });
   const tripByEvent = new Map(events.map((event) => [event.id, event.tripId]));
   return upcomingReminders(events, now).map((reminder) => ({

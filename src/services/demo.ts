@@ -32,12 +32,14 @@ import type {
   PlanEvent,
   PlanEventType,
   Reminder,
+  Subgroup,
   Ticket,
   TimeZone,
   Trip,
   Visibility,
 } from '@/domain/types';
 
+import { seedDemoInterests } from './discover';
 import { ServiceError } from './errors';
 import { seedDemoPostcards } from './postcards';
 import { syncRemindersForCurrentUser } from './reminderSync';
@@ -476,6 +478,60 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
   ];
   for (const event of visits) db.insert('planEvents', event);
 
+  // Sous-groupes : samedi à 14 h, Malik et Léa font un escape game pendant que le propriétaire
+  // du téléphone et Chloé vont au marché de Testaccio (deux programmes en même temps).
+  const escapeTeam: Subgroup = {
+    ...newEntity(),
+    tripId,
+    name: 'Équipe escape game',
+    memberIds: [malik.id, lea.id],
+    color: 'violet',
+    createdBy: malik.id,
+  };
+  const marketTeam: Subgroup = {
+    ...newEntity(),
+    tripId,
+    name: 'Équipe marché',
+    memberIds: [ownerId, chloe.id],
+    color: 'green',
+    createdBy: chloe.id,
+  };
+  db.insert('subgroups', escapeTeam);
+  db.insert('subgroups', marketTeam);
+  db.insert('planEvents', {
+    ...visit(
+      'Escape game',
+      saturday,
+      [14, 0],
+      [15, 0],
+      'Rione Monti, Via Panisperna',
+      [41.8961, 12.4907],
+      malik.id,
+      'group',
+      'Salle réservée pour 2 joueurs. Arriver 10 minutes avant.',
+    ),
+    attendeeMode: 'subgroup',
+    attendeeSubgroupId: escapeTeam.id,
+    // Copie des membres : ceux qui ne voient pas le sous-groupe savent quand même qui y va.
+    attendeeIds: escapeTeam.memberIds,
+  });
+  db.insert('planEvents', {
+    ...visit(
+      'Marché de Testaccio',
+      saturday,
+      [14, 0],
+      [15, 0],
+      'Nuovo Mercato di Testaccio, Via Aldo Manuzio',
+      [41.8768, 12.4761],
+      chloe.id,
+      'group',
+      'Supplì et fromages à goûter ; le marché ferme vers 15 h 30.',
+    ),
+    attendeeMode: 'subgroup',
+    attendeeSubgroupId: marketTeam.id,
+    attendeeIds: marketTeam.memberIds,
+  });
+
   // --- Billet (sans fichier : seulement les informations et un QR code) -----
   const ticket: Ticket = {
     ...newEntity(),
@@ -554,6 +610,9 @@ export async function createDemoTrip(ownerId: ID): Promise<Trip> {
     readBy: othersOnly,
   });
   addMessage(12, lea.id, 'N’oubliez pas vos pièces d’identité 😅', { readBy: othersOnly });
+
+  // Goûts d'exemple pour « Découvrir » (Léa : visites, Malik : plats typiques, Chloé : privés).
+  seedDemoInterests(tripId, { lea: lea.id, malik: malik.id, chloe: chloe.id });
 
   // Deux cartes postales d'exemple (une privée, une partagée avec le groupe).
   try {

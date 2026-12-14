@@ -1,6 +1,7 @@
 /** Logique des listes : progression, regroupement par catégorie, coche. */
 import { CATEGORY_ORDER, type ChecklistTemplate } from './checklistTemplates';
-import type { BaseEntity, ChecklistCategory, ChecklistItem, ID, ISODateTime } from './types';
+import { canView, isTripMember } from './permissions';
+import type { BaseEntity, Checklist, ChecklistCategory, ChecklistItem, ID, ISODateTime, Trip } from './types';
 
 export interface Progress {
   done: number;
@@ -14,6 +15,29 @@ export function computeProgress(items: readonly Pick<ChecklistItem, 'done'>[]): 
   const total = items.length;
   const done = items.filter((item) => item.done).length;
   return { done, total, ratio: total === 0 ? 0 : done / total };
+}
+
+/** Nombre de lignes pas encore cochées (« 3 éléments restants »). */
+export function remainingCount(items: readonly Pick<ChecklistItem, 'done'>[]): number {
+  return items.filter((item) => !item.done).length;
+}
+
+/**
+ * Total des lignes non cochées dans les listes du voyage que la personne VOIT : c'est le chiffre
+ * de la pastille de l'onglet « Listes ». Une liste privée d'un autre participant n'est jamais
+ * comptée (on ne doit pas deviner qu'elle existe), et une personne hors du voyage obtient 0.
+ */
+export function tripRemainingCount(
+  lists: readonly Checklist[],
+  items: readonly Pick<ChecklistItem, 'checklistId' | 'done'>[],
+  viewerId: ID | null | undefined,
+  trip: Pick<Trip, 'id' | 'memberIds'> | null | undefined,
+): number {
+  if (!viewerId || !trip || !isTripMember(trip, viewerId)) return 0;
+  const visible = new Set(
+    lists.filter((list) => list.tripId === trip.id && canView(list, viewerId, trip)).map((list) => list.id),
+  );
+  return items.filter((item) => !item.done && visible.has(item.checklistId)).length;
 }
 
 export interface CategoryGroup {

@@ -8,7 +8,7 @@ import { canViewMedia } from '@/domain/permissions';
 import type { Album, MediaItem } from '@/domain/types';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { EmptyState, Fab, Screen, ScreenHeader, useTheme } from '@/ui';
+import { EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, useTheme } from '@/ui';
 
 import { AlbumCard } from './AlbumCard';
 import { groupByAlbum } from './albumModel';
@@ -98,7 +98,7 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
             maxWidth: MAX_GRID_WIDTH,
             paddingHorizontal: spacing.lg,
             paddingTop: spacing.sm,
-            paddingBottom: 96,
+            paddingBottom: FAB_CLEARANCE,
             gap: spacing.md,
           },
         ]}

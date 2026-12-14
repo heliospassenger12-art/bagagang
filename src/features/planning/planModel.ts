@@ -5,6 +5,7 @@
  */
 import { formatDateTime, formatTime, formatTzOffset, groupByDay, timeZoneLabel, zonedDayOf } from '@/domain/dates';
 import { formatOffset } from '@/domain/reminders';
+import { parallelBlocks } from '@/domain/subgroups';
 import type { ISODate, ISODateTime, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 
 /** Ordre des types dans le formulaire. */
@@ -121,6 +122,8 @@ export function buildTimeline(events: readonly PlanEvent[], now: Date): Timeline
 export type TimelineRow =
   | { kind: 'day'; key: string; day: ISODate; past: boolean }
   | { kind: 'event'; key: string; event: PlanEvent; past: boolean }
+  /** Activités qui ont lieu EN MÊME TEMPS (deux programmes) : affichées côte à côte. */
+  | { kind: 'parallel'; key: string; events: PlanEvent[]; past: boolean }
   | { kind: 'pastToggle'; key: string; count: number; open: boolean };
 
 export function timelineRows(timeline: Timeline, pastOpen: boolean): TimelineRow[] {
@@ -128,7 +131,10 @@ export function timelineRows(timeline: Timeline, pastOpen: boolean): TimelineRow
   const pushDays = (days: TimelineDay[], past: boolean) => {
     for (const { day, events } of days) {
       rows.push({ kind: 'day', key: `${past ? 'past' : 'next'}-${day}`, day, past });
-      for (const event of events) rows.push({ kind: 'event', key: event.id, event, past });
+      for (const block of parallelBlocks(events)) {
+        if (block.length === 1) rows.push({ kind: 'event', key: block[0].id, event: block[0], past });
+        else rows.push({ kind: 'parallel', key: `parallel-${block.map((event) => event.id).join('-')}`, events: block, past });
+      }
     }
   };
   pushDays(timeline.upcoming, false);

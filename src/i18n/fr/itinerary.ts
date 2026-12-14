@@ -20,18 +20,31 @@ export const itinerary = {
   view: {
     label: 'Affichage de l’itinéraire',
     map: 'Carte',
-    schema: 'Schéma',
+    schema: 'Plan simplifié',
   },
   map: {
     label: 'Carte de l’itinéraire, {steps}',
-    schemaLabel: 'Schéma de l’itinéraire, {steps}',
+    schemaLabel: 'Plan simplifié de l’itinéraire, {steps}',
+    schemaDayTitle: 'Plan simplifié du jour, sans Internet',
+    schemaTripTitle: 'Plan simplifié du voyage, sans Internet',
+    schemaSubtitle: 'Nord en haut · distances à vol d’oiseau',
+    schemaTouchHint: 'Touchez un point numéroté pour voir l’étape.',
+    schemaOpen: 'Ouvrir',
+    schemaOpenLabel: 'Ouvrir l’étape {number} : {title}',
+    schemaArrival: 'Arrivée',
+    schemaFarStart: 'Départ, à {distance}',
+    schemaFarArrival: 'Arrivée, à {distance}',
     previewLabel: 'Aperçu du lieu',
     empty: 'Aucune étape placée',
     offlineNote:
-      'Hors ligne : le fond de carte ne peut pas se charger. Le schéma ci-dessous est dessiné par Escale et fonctionne sans réseau.',
-    webNote: 'Dans un navigateur, l’itinéraire s’affiche en schéma. La carte interactive est disponible sur le téléphone.',
-    schemaNote: 'Schéma dessiné par Escale, sans fond de carte : il fonctionne sans réseau.',
-    failedNote: 'La carte n’a pas pu s’afficher sur ce téléphone : voici le schéma à la place.',
+      'Hors ligne : le fond de carte ne peut pas se charger. Le plan simplifié ci-dessus est dessiné par Escale et fonctionne sans réseau.',
+    webNote:
+      'Dans un navigateur, l’itinéraire s’affiche en plan simplifié. La carte interactive (Plans) est disponible sur le téléphone.',
+    schemaNote:
+      'Plan simplifié : vos étapes dans l’ordre, placées selon leurs vraies positions (nord en haut), sans fond de carte. Il marche sans Internet.',
+    failedNote: 'La carte n’a pas pu s’afficher sur ce téléphone : voici le plan simplifié à la place.',
+    parallelNote:
+      'Plusieurs activités ont lieu en même temps : choisissez « Mon programme » ou un sous-groupe pour suivre un seul trajet.',
     longPressHint: 'Appui long sur la carte : ajouter une étape à cet endroit.',
     north: 'N',
     markerStop: 'Étape {number} : {title}',
@@ -53,6 +66,10 @@ export const itinerary = {
     samePlace: 'Même lieu que l’étape {number}',
     leg: 'Trajet de {distance} à vol d’oiseau',
     ownerLine: 'Étape de {name}',
+    sameTime: {
+      one: 'En même temps que l’étape {numbers}',
+      other: 'En même temps que les étapes {numbers}',
+    },
     notPlaced: 'Pas encore sur la carte',
     startNotPlaced: 'Départ pas encore sur la carte',
     endNotPlaced: 'Arrivée pas encore sur la carte',

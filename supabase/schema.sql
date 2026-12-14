@@ -105,6 +105,9 @@ create table trips (
   cover_key     cover_key not null default 'nature',
   base_currency char(3) not null default 'EUR' check (base_currency ~ '^[A-Z]{3}$'),
   timezone      text not null default 'Europe/Paris', -- fuseau IANA de la destination
+  -- « Comment vous déplacez-vous ? » : 'ideas' (idées de transport sur place) ou 'own' (propre
+  -- véhicule : l'app ne propose rien). Seul le créateur le change (déclencheur trips_mobility_by_creator).
+  mobility      text not null default 'ideas' check (mobility in ('ideas', 'own')),
   created_by    uuid not null references users (id),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
@@ -396,6 +399,30 @@ create trigger messages_updated_at before update on messages
   for each row execute function set_updated_at();
 
 -- -----------------------------------------------------------------------------
+-- Sous-groupes d'un voyage (interface `Subgroup`) : « Les garçons », « Équipe marché »…
+-- Visibles SEULEMENT de leur créateur et de leurs membres (`canSeeSubgroup` dans l'app) ;
+-- seul le créateur les modifie ou les supprime. Un événement qui vise un sous-groupe garde une
+-- copie de ses membres dans plan_events.attendee_ids (tenue à jour par `sync_subgroup_attendees`) :
+-- qui voit l'événement sans voir le sous-groupe sait quand même qui y va, sans en lire le nom.
+-- -----------------------------------------------------------------------------
+
+create table subgroups (
+  id          uuid primary key default gen_random_uuid(),
+  trip_id     uuid not null references trips (id) on delete cascade,
+  name        text not null check (length(btrim(name)) between 1 and 40),
+  member_ids  uuid[] not null check (cardinality(member_ids) > 0),
+  color       text not null check (color in ('coral', 'violet', 'green', 'amber', 'blue')),
+  created_by  uuid not null references users (id),
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index subgroups_trip_idx on subgroups (trip_id);
+-- Pas d'unicité du nom sur tout le voyage : le refus trahirait l'existence d'un sous-groupe qu'on
+-- ne voit pas. L'app refuse seulement un doublon parmi les sous-groupes que l'on voit.
+create trigger subgroups_updated_at before update on subgroups
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
 -- Planning (interface `PlanEvent`, rappels `Reminder[]` en jsonb)
 -- -----------------------------------------------------------------------------
 
@@ -420,6 +447,12 @@ create table plan_events (
   longitude      double precision check (longitude between -180 and 180),
   end_latitude   double precision check (end_latitude between -90 and 90),
   end_longitude  double precision check (end_longitude between -180 and 180),
+  -- « Qui y va ? » (distinct de la visibilité). NULL = tous ceux qui voient l'événement (anciens événements) ;
+  -- 'all' = tout le groupe ; 'subgroup' = les membres de attendee_subgroup_id (copie dans attendee_ids, pour qui ne voit pas le sous-groupe) ; 'people' = attendee_ids.
+  -- Une personne qui ne voit pas l'événement n'y « va » jamais : l'app élargit le partage ou refuse.
+  attendee_mode        text check (attendee_mode in ('all', 'subgroup', 'people')),
+  attendee_subgroup_id uuid references subgroups (id) on delete set null,
+  attendee_ids         uuid[] not null default '{}',
   owner_id       uuid not null references users (id),
   visibility     visibility not null default 'private',
   shared_with    uuid[] not null default '{}',
@@ -522,6 +555,9 @@ create table montages (
   result_file           text, -- vidéo terminée (Supabase Storage)
   result_thumbnail_file text,
   result_duration_ms    integer check (result_duration_ms is null or result_duration_ms >= 0),
+  -- Réglages du montage joué dans Escale (interface `MontageEdit` : style, musique, transitions,
+  -- effets, textes, réglages par média). Toujours relu avec `normalizeMontageEdit`.
+  edit                  jsonb not null default '{}'::jsonb check (jsonb_typeof(edit) = 'object'),
   owner_id              uuid not null references users (id),
   visibility            visibility not null default 'private',
   shared_with           uuid[] not null default '{}',
@@ -531,6 +567,29 @@ create table montages (
 );
 create index montages_trip_idx on montages (trip_id, created_at);
 create trigger montages_updated_at before update on montages
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
+-- Centres d'intérêt et envies (interface `TripInterests`, écran « Découvrir »)
+-- -----------------------------------------------------------------------------
+-- Une ligne par participant et par voyage (owner_id = la personne). Privée par défaut :
+-- le groupe ne la voit, et l'accord du groupe ne la compte, que si elle est partagée.
+create table trip_interests (
+  id          uuid primary key default gen_random_uuid(),
+  trip_id     uuid not null references trips (id) on delete cascade,
+  -- Thèmes (`InterestTheme` : museums, monuments, localFood…), sans doublon.
+  themes      text[] not null default '{}',
+  -- Envies (`WishPlace[]` : place_id, name, latitude, longitude, added_at).
+  wishes      jsonb not null default '[]'::jsonb check (jsonb_typeof(wishes) = 'array'),
+  owner_id    uuid not null references users (id),
+  visibility  visibility not null default 'private',
+  shared_with uuid[] not null default '{}',
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  unique (trip_id, owner_id),
+  check (share_is_normalized(owner_id, visibility, shared_with))
+);
+create trigger trip_interests_updated_at before update on trip_interests
   for each row execute function set_updated_at();
 
 -- -----------------------------------------------------------------------------
@@ -544,7 +603,7 @@ language plpgsql security definer set search_path = public as $$
 declare
   t text;
 begin
-  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'postcards', 'montages'] loop
+  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'postcards', 'montages', 'trip_interests'] loop
     execute format(
       'update %I
           set shared_with = array_remove(shared_with, $1),
@@ -558,6 +617,35 @@ end;
 $$;
 create trigger trip_members_tidy_shares after delete on trip_members
   for each row execute function tidy_shares_after_member_removal();
+
+-- Sous-groupes de la personne qui quitte le voyage (même règle que `handOverSubgroupsAfterRemoval`
+-- dans l'app) : ils passent au créateur du voyage s'il en est membre, sinon au premier membre
+-- restant ; sans membre restant, ils sont supprimés (le déclencheur `release_subgroup_events`
+-- passe alors leurs événements à « ces personnes »).
+create or replace function hand_over_subgroups_after_member_removal() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  g record;
+  remaining uuid[];
+  heir uuid;
+begin
+  for g in select * from subgroups where trip_id = old.trip_id and created_by = old.user_id loop
+    select coalesce(array_agg(u order by ord), '{}') into remaining
+      from unnest(g.member_ids) with ordinality as x(u, ord)
+      where is_trip_member(old.trip_id, u);
+    select case when t.created_by = any (remaining) then t.created_by else remaining[1] end
+      into heir from trips t where t.id = old.trip_id;
+    if heir is not null then
+      update subgroups set created_by = heir where id = g.id;
+    else
+      delete from subgroups where id = g.id;
+    end if;
+  end loop;
+  return old;
+end;
+$$;
+create trigger trip_members_hand_over_subgroups after delete on trip_members
+  for each row execute function hand_over_subgroups_after_member_removal();
 
 -- Le créateur d'un voyage ne peut pas en être retiré (sauf quand le voyage
 -- entier est supprimé : la ligne du voyage n'existe alors déjà plus).
@@ -590,9 +678,11 @@ alter table albums          enable row level security;
 alter table media           enable row level security;
 alter table messages        enable row level security;
 alter table plan_events     enable row level security;
+alter table subgroups       enable row level security;
 alter table tickets         enable row level security;
 alter table postcards       enable row level security;
 alter table montages        enable row level security;
+alter table trip_interests  enable row level security;
 
 -- --- Utilisateurs --------------------------------------------------------------
 -- On voit son propre profil et celui des personnes avec qui l'on partage un voyage.
@@ -637,6 +727,20 @@ end;
 $$;
 create trigger trips_keep_creator before update on trips
   for each row execute function keep_trip_creator();
+
+-- « Comment vous déplacez-vous ? » : seul le créateur du voyage change ce réglage
+-- (même règle que `setTripMobility`, src/services/transport.ts).
+create or replace function trip_mobility_by_creator() returns trigger
+language plpgsql as $$
+begin
+  if new.mobility is distinct from old.mobility and old.created_by <> auth.uid() then
+    raise exception 'Seul le créateur du voyage choisit comment le groupe se déplace.';
+  end if;
+  return new;
+end;
+$$;
+create trigger trips_mobility_by_creator before update on trips
+  for each row execute function trip_mobility_by_creator();
 
 -- --- Participants ----------------------------------------------------------------
 -- Les participants voient la liste, ajoutent quelqu'un et retirent quelqu'un
@@ -923,12 +1027,72 @@ $$;
 -- --- Planning --------------------------------------------------------------------
 create policy plan_events_select on plan_events for select
   using (can_view(owner_id, visibility, shared_with, trip_id));
+-- Viser un sous-groupe (« Qui y va ? ») : seulement un sous-groupe du même voyage que l'on voit
+-- (créateur ou membre). Sinon ses membres seraient recopiés dans l'événement par un inconnu.
+create or replace function can_target_subgroup(p_subgroup_id uuid, p_trip_id uuid)
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select p_subgroup_id is null or exists (
+    select 1 from subgroups g
+    where g.id = p_subgroup_id and g.trip_id = p_trip_id
+      and (g.created_by = auth.uid() or auth.uid() = any (g.member_ids))
+  );
+$$;
 create policy plan_events_insert on plan_events for insert
-  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+  with check (owner_id = auth.uid() and is_trip_member(trip_id) and can_target_subgroup(attendee_subgroup_id, trip_id));
 create policy plan_events_update on plan_events for update
-  using (can_manage(owner_id)) with check (can_manage(owner_id));
+  using (can_manage(owner_id)) with check (can_manage(owner_id) and can_target_subgroup(attendee_subgroup_id, trip_id));
 create policy plan_events_delete on plan_events for delete
   using (can_manage(owner_id));
+
+-- --- Sous-groupes ------------------------------------------------------------------
+-- Visible seulement du créateur et des membres ; membres toujours participants du voyage ;
+-- un ancien participant ne modifie ni ne supprime plus rien (même règle que requireTripMember).
+create or replace function all_trip_members(p_trip_id uuid, p_user_ids uuid[])
+returns boolean
+language sql stable security definer set search_path = public as $$
+  select not exists (select 1 from unnest(p_user_ids) as u where not is_trip_member(p_trip_id, u));
+$$;
+create policy subgroups_select on subgroups for select
+  using (is_trip_member(trip_id) and (created_by = auth.uid() or auth.uid() = any (member_ids)));
+create policy subgroups_insert on subgroups for insert
+  with check (created_by = auth.uid() and is_trip_member(trip_id) and all_trip_members(trip_id, member_ids));
+create policy subgroups_update on subgroups for update
+  using (created_by = auth.uid() and is_trip_member(trip_id))
+  with check (created_by = auth.uid() and is_trip_member(trip_id) and all_trip_members(trip_id, member_ids));
+create policy subgroups_delete on subgroups for delete
+  using (created_by = auth.uid() and is_trip_member(trip_id));
+
+-- Les événements d'autres propriétaires qui visent le sous-groupe ne peuvent pas être réécrits
+-- par l'app (plan_events_update = propriétaire seul) : ces deux déclencheurs le font.
+-- 1) Membres modifiés : la copie gardée dans l'événement suit.
+create or replace function sync_subgroup_attendees() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  update plan_events set attendee_ids = new.member_ids
+    where attendee_mode = 'subgroup' and attendee_subgroup_id = new.id;
+  return new;
+end;
+$$;
+create trigger subgroups_sync_attendees after update of member_ids on subgroups
+  for each row execute function sync_subgroup_attendees();
+-- 2) Sous-groupe supprimé : ses événements passent à « ces personnes » (ses membres encore dans
+--    le voyage) ; personne ne perd son programme.
+create or replace function release_subgroup_events() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  update plan_events e
+     set attendee_mode = 'people',
+         attendee_subgroup_id = null,
+         attendee_ids = coalesce(
+           nullif(array(select u from unnest(old.member_ids) as u where is_trip_member(old.trip_id, u)), '{}'),
+           array[e.owner_id])
+   where e.attendee_mode = 'subgroup' and e.attendee_subgroup_id = old.id;
+  return old;
+end;
+$$;
+create trigger subgroups_release_events before delete on subgroups
+  for each row execute function release_subgroup_events();
 
 -- --- Billets ---------------------------------------------------------------------
 -- Partager un billet partage aussi l'événement de planning créé à partir de lui :
@@ -964,6 +1128,17 @@ create policy montages_insert on montages for insert
 create policy montages_update on montages for update
   using (can_manage(owner_id)) with check (can_manage(owner_id));
 create policy montages_delete on montages for delete
+  using (can_manage(owner_id));
+
+-- --- Centres d'intérêt et envies -----------------------------------------------------
+-- Chacun n'écrit que SA ligne ; on la lit si on en est le propriétaire ou si elle est partagée.
+create policy trip_interests_select on trip_interests for select
+  using (can_view(owner_id, visibility, shared_with, trip_id));
+create policy trip_interests_insert on trip_interests for insert
+  with check (owner_id = auth.uid() and is_trip_member(trip_id));
+create policy trip_interests_update on trip_interests for update
+  using (can_manage(owner_id)) with check (can_manage(owner_id));
+create policy trip_interests_delete on trip_interests for delete
   using (can_manage(owner_id));
 
 -- =============================================================================

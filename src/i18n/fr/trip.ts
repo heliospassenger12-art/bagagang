@@ -44,7 +44,7 @@ export const trip = {
     postcards: 'Cartes postales',
     postcardsHint: 'À créer, envoyer par message ou imprimer',
     montage: 'Montage vidéo',
-    montageHint: 'Un film souvenir avec CapCut',
+    montageHint: 'Un film souvenir avec musique et transitions',
     offline: 'Hors ligne',
     offlineHint: 'Tout le voyage reste sur ce téléphone',
     privacyTitle: 'Privé ou partagé ?',

@@ -35,7 +35,7 @@ describe('textes de l’écran Hors ligne', () => {
 
   it('« Ce qui demande du réseau » cite aussi Plans / Google Maps et le partage vers une autre app', () => {
     const ids = NETWORK_NEEDS.map((need) => need.id);
-    expect(ids).toEqual(['map', 'geocoding', 'map-apps', 'postcard', 'share-out', 'calls', 'capcut']);
+    expect(ids).toEqual(['map', 'geocoding', 'map-apps', 'postcard', 'share-out', 'calls', 'capcut', 'places-search', 'transport-apps']);
     expect(new Set(ids).size).toBe(ids.length);
     for (const need of NETWORK_NEEDS) {
       expect(need.icon).toBeTruthy();

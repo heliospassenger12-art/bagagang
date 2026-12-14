@@ -18,6 +18,7 @@ import { cancelSimulatedReplies } from './chat';
 import { ServiceError } from './errors';
 import { deleteFile } from './files';
 import type { ShareableTable } from './guards';
+import { handOverSubgroupsAfterRemoval } from './planningGroups';
 import { syncRemindersForCurrentUser } from './reminderSync';
 
 export interface TripInput {
@@ -91,10 +92,14 @@ function cleanMembers(memberIds: readonly ID[], firstId: ID): ID[] {
  *   ni les supprimer. Ses éléments privés restent à lui (invisibles), il les retrouve s'il revient.
  * - exception : ses cartes postales et ses montages restent à lui, même partagés (`AUTHOR_KEPT_TABLES`) ;
  *   ceux qui les voyaient les gardent en lecture seule.
+ * - ses sous-groupes passent au créateur du voyage s'il en est membre, sinon au premier membre
+ *   restant ; sans membre restant, ils sont supprimés (`handOverSubgroupsAfterRemoval`).
  * `trip` est le voyage APRÈS le retrait.
  */
 function tidySharesAfterRemoval(trip: Trip, removedIds: readonly ID[]): void {
   if (removedIds.length === 0) return;
+  // Ses sous-groupes passent à un membre restant (ou disparaissent s'il n'en reste aucun).
+  handOverSubgroupsAfterRemoval(trip, removedIds);
   const removed = new Set(removedIds);
   const members = new Set(trip.memberIds);
   for (const table of SHAREABLE_TABLES) {
@@ -293,9 +298,15 @@ export async function deleteTrip(tripId: ID, actorId: ID): Promise<void> {
   db.removeWhere('postcards', inTrip).forEach((row) =>
     files.push(row.frontFile, row.backFile, ...postcardDesignFiles(row.design)),
   );
-  db.removeWhere('montages', inTrip).forEach((row) => files.push(row.resultFile, row.resultThumbnailFile));
+  db.removeWhere('montages', inTrip).forEach((row) => {
+    files.push(row.resultFile, row.resultThumbnailFile);
+    // La dernière sélection CapCut (gardée sur le téléphone) disparaît avec son montage.
+    session.setCapcutSelection(row.id, null);
+  });
   db.removeWhere('albums', inTrip);
   db.removeWhere('planEvents', inTrip);
+  db.removeWhere('subgroups', inTrip);
+  db.removeWhere('tripInterests', inTrip);
   db.removeWhere('expenses', inTrip);
   db.removeWhere('checklistItems', inTrip);
   const checklists = db.removeWhere('checklists', inTrip);

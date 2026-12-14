@@ -7,11 +7,13 @@ import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDateTime, tzOffsetMinutes } from '@/domain/dates';
 import { canManage, canView, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
+import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
 import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { NextMealCard } from '@/features/discover/NextMealCard';
 import { PlacePreview } from '@/features/itinerary/PlacePreview';
-import { t } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
 import {
@@ -29,9 +31,11 @@ import {
   VisibilityControl,
 } from '@/ui';
 
+import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
 import { goBackOr, PLAN_TYPE_ICONS, planningPath, planTypeLabel, ticketPath } from './planDisplay';
 import { dateTimeWithZone, isTransport, reminderLine } from './planModel';
+import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
 
 export interface PlanEventViewProps {
   ctx: TripContext;
@@ -56,6 +60,10 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const ticketVisible = !!linkedTicket && canView(linkedTicket, me.id, trip);
   const transport = isTransport(event.type);
   const back = () => goBackOr(planningPath(tripId));
+  const subgroups = useSubgroups(tripId);
+  const going = isAttending(event, me.id, trip, subgroups);
+  // Personnes inscrites qui ne voient pas (plus) l'événement : seul l'auteur l'apprend.
+  const hidden = mine ? hiddenAttendees(attendanceOf(event), event, trip, subgroups) : [];
 
   /** Quand l'heure du lieu n'est pas celle du téléphone, on donne aussi l'équivalent « ici ». */
   const phoneHint = (iso: ISODateTime, tz: TimeZone): string | undefined =>
@@ -202,8 +210,34 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           ) : null}
         </Card>
 
+        {/* --- Qui y va ? ------------------------------------------------------- */}
+        {trip.memberIds.length > 1 ? (
+          <View style={{ gap: spacing.sm }} testID="plan-event-attendees">
+            <Text variant="headline">{t('planning.attendees.section')}</Text>
+            <Card elevated={false} padding="md">
+              <View style={{ gap: spacing.sm }}>
+                <AttendeesLine event={event} trip={trip} subgroups={subgroups} usersById={usersById} meId={me.id} />
+                <View style={[styles.shareRow, { gap: spacing.xs }]}>
+                  <Icon name={going ? 'checkmark-circle' : 'remove-circle-outline'} size={18} tone={going ? 'success' : 'secondary'} />
+                  <Text variant="footnote" tone="secondary" testID={going ? 'plan-event-going' : 'plan-event-not-going'}>
+                    {going ? t('planning.attendees.youGo') : t('planning.attendees.youDontGo')}
+                  </Text>
+                </View>
+                {hidden.length > 0 ? (
+                  <Text variant="footnote" tone="warning" testID="plan-event-attendees-hidden">
+                    {tn('planning.attendees.hiddenNote', hidden.length, { names: joinNames(peopleNames(hidden, usersById, me.id)) })}
+                  </Text>
+                ) : null}
+              </View>
+            </Card>
+          </View>
+        ) : null}
+
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
         <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />
+
+        {/* --- Où manger ensuite ? (activité placée sur la carte) ---------------- */}
+        <NextMealCard key={me.id} ctx={ctx} event={event} />
 
         {/* --- Rappels ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

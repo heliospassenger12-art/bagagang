@@ -403,30 +403,37 @@ export interface SchemaBox {
  * Place des points GPS dans un rectangle, en gardant les proportions du terrain (nord en haut).
  * Un point seul, ou des points confondus, se retrouvent au centre.
  */
-export function projectToSchema(points: readonly GeoPoint[], box: SchemaBox): SchemaPoint[] {
+export function projectToSchema(points: readonly GeoPoint[], box: SchemaBox, frame: readonly GeoPoint[] = points): SchemaPoint[] {
   if (points.length === 0) return [];
   const centerX = box.width / 2;
   const centerY = box.height / 2;
-  const region = regionForPoints(points, { margin: 1, minDelta: 0.0005 });
+  // `frame` : les points qui décident du cadrage (par défaut, tous). Les autres sont placés à la
+  // même échelle et peuvent tomber hors du dessin (le départ d'un vol à 1 000 km du reste).
+  const framing = frame.length > 0 ? frame : points;
+  const region = regionForPoints(framing, { margin: 1, minDelta: 0.0005 });
   if (!region) return points.map(() => ({ x: centerX, y: centerY }));
 
   // Un degré de longitude est plus court qu'un degré de latitude dès qu'on s'éloigne de l'équateur.
   const shrink = Math.max(0.05, Math.cos(toRadians(region.latitude)));
-  const flat = points.map((point) => ({
+  const flatten = (point: GeoPoint) => ({
     x: wrapLongitude(point.longitude - region.longitude) * shrink,
     y: region.latitude - point.latitude,
-  }));
-  const xs = flat.map((point) => point.x);
-  const ys = flat.map((point) => point.y);
+  });
+  const flat = points.map(flatten);
+  const framed = framing.map(flatten);
+  const xs = framed.map((point) => point.x);
+  const ys = framed.map((point) => point.y);
   const spanX = Math.max(...xs) - Math.min(...xs);
   const spanY = Math.max(...ys) - Math.min(...ys);
   const midX = (Math.max(...xs) + Math.min(...xs)) / 2;
   const midY = (Math.max(...ys) + Math.min(...ys)) / 2;
   const usableW = Math.max(1, box.width - 2 * box.padding);
   const usableH = Math.max(1, box.height - 2 * box.padding);
-  if (spanX < 1e-9 && spanY < 1e-9) return points.map(() => ({ x: centerX, y: centerY }));
-
-  const scale = Math.min(spanX > 1e-9 ? usableW / spanX : Infinity, spanY > 1e-9 ? usableH / spanY : Infinity);
+  // Un seul lieu dans le cadre : échelle « de quartier » (environ 2 km de large) pour placer le reste.
+  const scale =
+    spanX < 1e-9 && spanY < 1e-9
+      ? usableW / 0.02
+      : Math.min(spanX > 1e-9 ? usableW / spanX : Infinity, spanY > 1e-9 ? usableH / spanY : Infinity);
   return flat.map((point) => ({ x: centerX + (point.x - midX) * scale, y: centerY + (point.y - midY) * scale }));
 }
 

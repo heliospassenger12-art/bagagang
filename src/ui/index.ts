@@ -27,7 +27,7 @@ export { Card, type CardPadding, type CardProps } from './Card';
 export { PressableScale, type PressableScaleProps } from './PressableScale';
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button';
 export { IconButton, type IconButtonProps, type IconButtonSize } from './IconButton';
-export { Fab, type FabProps } from './Fab';
+export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
 
 // Saisie et choix
 export { TextField, type TextFieldProps, type TextFieldRef } from './TextField';

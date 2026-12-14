@@ -6,6 +6,7 @@ import { useTripContext } from '@/data/hooks';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { setTripMobility } from '@/services/transport';
 import { updateTrip } from '@/services/trips';
 import { ScreenHeader, useToast } from '@/ui';
 
@@ -58,6 +59,10 @@ export function EditTripScreen() {
         },
         me.id,
       );
+      // « Comment vous déplacez-vous ? » : réservé au créateur du voyage (le service le revérifie).
+      if (values.mobility !== (trip.mobility ?? 'ideas') && me.id === trip.createdBy) {
+        await setTripMobility(trip.id, values.mobility, me.id);
+      }
       haptics.success();
       toast.show(t('trip.form.saved'), { tone: 'success' });
       if (router.canGoBack()) router.back();
@@ -77,6 +82,8 @@ export function EditTripScreen() {
       lockedUserIds={[trip.createdBy, me.id, ...usersInExpenses]}
       currencyLocked={expenses.length > 0}
       participantsHint={usersInExpenses.length > 0 ? t('trip.form.participantsExpensesHint') : undefined}
+      mobilityLocked={me.id !== trip.createdBy}
+      creatorName={context.usersById[trip.createdBy]?.name}
       submitLabel={t('trip.form.save')}
       onSubmit={submit}
     />

@@ -222,6 +222,14 @@ export const postcards = {
     preparing: 'Préparation de la photo…',
     photoReady: 'Votre photo est déjà placée sur la carte.',
     photoRefused: 'Cette photo ne peut pas être utilisée sur une carte.',
+    // Photos du voyage posées d'office (les siennes seulement : aucun accord à demander).
+    tripPhotos: {
+      one: 'Photo du voyage ajoutée',
+      other: 'Photos du voyage ajoutées',
+    },
+    tripPhotosHint: 'Touchez pour changer (sans photo). Sur la carte, touchez une photo pour la remplacer.',
+    tripPhotosOff: 'Modèles sans photo',
+    tripPhotosOffHint: 'Touchez pour remettre vos photos du voyage.',
   },
 
   /** Photo d'album d'un autre participant : on confirme avoir son accord avant de la poser sur une carte. */

@@ -3,11 +3,11 @@ import {
   buildMemories,
   countForFilter,
   countMemories,
-  featuredMemories,
   filterMemories,
   isMemoryFilter,
   sortTripsNewestFirst,
   suggestedTrip,
+  tripCover,
   tripMemoryCounts,
   type MemoryRows,
 } from './memories';
@@ -361,31 +361,35 @@ describe('compteurs et filtres', () => {
   });
 });
 
-describe('featuredMemories', () => {
-  it('mêle cartes et vidéos, les plus récentes d’abord, sans dépasser la limite', () => {
+describe('tripCover (couverture du dossier d’un voyage)', () => {
+  it('prend la couverture choisie d’un album visible, sinon une image récente', () => {
     const rows = rowsOf({
-      albums: [makeAlbum({ visibility: 'group' })],
-      postcards: [
-        makePostcard({ id: 'card-a', createdAt: '2027-05-12T09:00:00.000Z' }),
-        makePostcard({ id: 'card-b', createdAt: '2027-05-12T12:00:00.000Z' }),
-      ],
-      montages: [makeMontage({ id: 'film', updatedAt: '2027-05-12T11:00:00.000Z' })],
+      albums: [makeAlbum({ visibility: 'group', coverMediaId: 'choisie' })],
       media: [
-        makeMedia({ id: 'clip', kind: 'video', createdAt: '2027-05-12T10:00:00.000Z' }),
-        makeMedia({ id: 'photo', createdAt: '2027-05-12T13:00:00.000Z' }),
+        makeMedia({ id: 'recente', file: 'media/recente.jpg', takenAt: '2027-05-13T10:00:00.000Z' }),
+        makeMedia({ id: 'choisie', file: 'media/choisie.jpg' }),
       ],
     });
-    const featured = featuredMemories(buildMemories(rows, 'me', TODAY));
-    // Les photos d'album ne sont pas « à la une » : seulement cartes et vidéos.
-    expect(featured.map((item) => item.key)).toEqual(['postcard:card-b', 'montage:film', 'video:clip', 'postcard:card-a']);
-    expect(featured.every((item) => item.trip.id === 'trip-1')).toBe(true);
-    expect(featuredMemories(buildMemories(rows, 'me', TODAY), 2).map((item) => item.key)).toEqual(['postcard:card-b', 'montage:film']);
-    expect(featuredMemories(buildMemories(rows, 'me', TODAY), 0)).toEqual([]);
+    expect(tripCover(buildMemories(rows, 'me', TODAY)[0])?.file).toBe('media/choisie.jpg');
   });
 
-  it('ne met jamais « à la une » le privé d’un autre', () => {
-    const keys = featuredMemories(buildMemories(richRows(), 'me', TODAY), 50).map((item) => item.key).sort();
-    expect(keys).toEqual(['montage:montage-group', 'montage:montage-mine', 'postcard:card-group', 'postcard:card-mine', 'video:g-video']);
+  it('une vidéo donne sa miniature ; sans image, pas de couverture', () => {
+    const video = rowsOf({
+      albums: [makeAlbum({ visibility: 'group' })],
+      media: [makeMedia({ id: 'clip', kind: 'video', file: 'media/clip.mp4', thumbnailFile: 'thumbnails/clip.jpg' })],
+    });
+    expect(tripCover(buildMemories(video, 'me', TODAY)[0])?.file).toBe('thumbnails/clip.jpg');
+    const empty = rowsOf({ albums: [makeAlbum({ visibility: 'group' })] });
+    expect(tripCover(buildMemories(empty, 'me', TODAY)[0])).toBeUndefined();
+  });
+
+  it('ne montre jamais l’image d’un album privé d’un autre', () => {
+    const rows = rowsOf({
+      albums: [makeAlbum({ id: 'prive-lea', ownerId: 'lea', visibility: 'private' })],
+      media: [makeMedia({ id: 'secret', albumId: 'prive-lea', authorId: 'lea', file: 'media/secret.jpg' })],
+    });
+    expect(tripCover(buildMemories(rows, 'me', TODAY)[0])).toBeUndefined();
+    expect(tripCover(buildMemories(rows, 'lea', TODAY)[0])?.file).toBe('media/secret.jpg');
   });
 });
 

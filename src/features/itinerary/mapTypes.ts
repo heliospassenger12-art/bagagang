@@ -19,6 +19,10 @@ export interface ItineraryMapProps {
   mode: MapMode;
   selectedStepId?: ID | null;
   onSelectStep?: (stepId: ID) => void;
+  /** Plan simplifié : « Ouvrir » l'étape choisie (bas du plan ou second toucher sur son point). */
+  onOpenStep?: (stepId: ID) => void;
+  /** Titre du plan simplifié (« Plan simplifié du jour, sans Internet »). */
+  schemaTitle?: string;
   /** Appui long sur la carte du téléphone (« Ajouter une étape ici »). Sans effet sur le schéma. */
   onLongPress?: (point: GeoPoint) => void;
   /** Point provisoire affiché avec une épingle (celui de l'appui long). */

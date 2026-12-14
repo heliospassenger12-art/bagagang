@@ -273,7 +273,9 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
           {items.length > 0 ? (
             <>
               <Text variant="footnote" tone="secondary" testID="montage-form-summary">
-                {kinds ? `${selectionSummary(items)} · ${kinds}` : selectionSummary(items)}
+                {kinds
+                  ? `${selectionSummary(items, { title, intro, mediaIds: itemIds, edit: montage?.edit })} · ${kinds}`
+                  : selectionSummary(items, { title, intro, mediaIds: itemIds, edit: montage?.edit })}
               </Text>
               <MontageMediaList
                 items={items}
