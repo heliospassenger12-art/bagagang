@@ -608,6 +608,13 @@ create table profiles (
   user_id       uuid not null unique references users (id) on delete cascade,
   home_currency text check (home_currency is null or home_currency ~ '^[A-Z]{3}$'),
   themes        text[] not null default '{}',
+  -- « Aller à l'aéroport » : point de départ habituel et voiture (consommation, prix du litre).
+  home_label    text check (home_label is null or length(home_label) <= 120),
+  home_latitude  double precision check (home_latitude between -90 and 90),
+  home_longitude double precision check (home_longitude between -180 and 180),
+  car_consumption_l100 numeric(4, 1) check (car_consumption_l100 is null or car_consumption_l100 between 1 and 40),
+  fuel_price_minor integer check (fuel_price_minor is null or fuel_price_minor between 1 and 10000),
+  check ((home_latitude is null) = (home_longitude is null)),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()
 );

@@ -9,6 +9,7 @@ import { canManage, canView, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
 import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
 import type { ISODateTime, PlanEvent, TimeZone } from '@/domain/types';
+import { AirportAccessCard } from '@/features/airport';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { NextMealCard } from '@/features/discover/NextMealCard';
@@ -232,6 +233,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             </Card>
           </View>
         ) : null}
+
+        {/* --- Vol : comment aller à l'aéroport ---------------------------- */}
+        <AirportAccessCard tripId={tripId} event={event} />
 
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
         <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />

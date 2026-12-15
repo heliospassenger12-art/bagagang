@@ -23,6 +23,7 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
 | Nom de famille, adresse e-mail (facultatifs) | Vous reconnaître dans le groupe ; plus tard, vous connecter à votre compte | Visible seulement des personnes qui partagent un voyage avec vous. L'adresse n'est pas encore vérifiée et n'est envoyée nulle part |
 | Devise habituelle, goûts (facultatifs) | Proposer votre devise et des idées à votre goût dans chaque nouveau voyage | Rien que pour vous : personne d'autre ne les voit. Dans un voyage, vos goûts restent privés tant que vous ne les partagez pas |
+| Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au planning est privé |
 | Identifiant PayPal.Me (facultatif) | Être remboursé par PayPal | Visible seulement des personnes qui partagent un voyage avec vous. BagaGang ne voit ni ne traite aucun paiement : il ouvre PayPal, où le payeur confirme lui-même |
 | Position (seulement si vous l'autorisez) | Placer une étape, trouver des lieux autour de vous | Utilisée sur le moment ; non transmise à des partenaires |
 | Goûts (centres d'intérêt) | Proposer des lieux | Privés par défaut ; partagés avec le groupe seulement si vous le choisissez |

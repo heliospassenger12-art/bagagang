@@ -11,6 +11,7 @@
  */
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
+import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { knownCurrency, profileOf, validateProfile, type ProfileInput } from '@/domain/profile';
 import { normalizeThemes } from '@/domain/interests';
 import type { CurrencyCode, ID, InterestTheme, UserProfile } from '@/domain/types';
@@ -74,4 +75,43 @@ export async function saveMyProfile(userId: ID, input: ProfileInput, actorId: ID
   await setUserPhone(userId, input.phone.trim() === '' ? null : input.phone, actorId);
   await setUserEmail(userId, input.email.trim() === '' ? null : input.email, actorId);
   await setHomeCurrency(userId, input.homeCurrency, actorId);
+}
+
+export interface TravelDefaults {
+  /** Point de départ habituel ; `null` = l'oublier. Absent = ne rien changer. */
+  home?: { label: string; latitude: number; longitude: number } | null;
+  carConsumptionL100?: number | null;
+  fuelPriceMinor?: number | null;
+}
+
+/**
+ * Retient (en privé) le point de départ et la voiture utilisés par « Aller à l'aéroport », pour ne
+ * pas les redemander au prochain vol. Valeurs hors bornes refusées (`invalid`).
+ */
+export async function setTravelDefaults(userId: ID, input: TravelDefaults, actorId: ID): Promise<UserProfile> {
+  const profile = ensureOwnProfile(userId, actorId);
+  const patch: Partial<UserProfile> = {};
+  if (input.home !== undefined) {
+    if (input.home === null) Object.assign(patch, { homeLabel: null, homeLatitude: null, homeLongitude: null });
+    else {
+      const { latitude, longitude } = input.home;
+      if (!isValidLatitude(latitude) || !isValidLongitude(longitude)) throw new ServiceError('invalid', 'home point');
+      Object.assign(patch, {
+        homeLabel: input.home.label.trim().slice(0, 120) || null,
+        homeLatitude: roundCoordinate(latitude),
+        homeLongitude: roundCoordinate(longitude),
+      });
+    }
+  }
+  if (input.carConsumptionL100 !== undefined) {
+    const value = input.carConsumptionL100;
+    if (value !== null && !(value >= 1 && value <= 40)) throw new ServiceError('invalid', 'consumption');
+    patch.carConsumptionL100 = value === null ? null : Math.round(value * 10) / 10;
+  }
+  if (input.fuelPriceMinor !== undefined) {
+    const value = input.fuelPriceMinor;
+    if (value !== null && !(Number.isInteger(value) && value >= 1 && value <= 10000)) throw new ServiceError('invalid', 'fuel price');
+    patch.fuelPriceMinor = value;
+  }
+  return save(profile, patch);
 }

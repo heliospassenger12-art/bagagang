@@ -150,3 +150,17 @@ la devise est proposée pour chaque nouveau voyage.
 Reste à faire avec le serveur (Supabase) : transformer la fiche en vrai compte (connexion par e-mail avec
 un code reçu), vérifier l'adresse, et synchroniser la table `profiles` (déjà décrite dans `supabase/schema.sql`,
 lue par son titulaire seul).
+
+## Aller à l'aéroport (fait, sans compte)
+
+Sur la fiche d'un vol : « Aller à l'aéroport ». L'app reconnaît l'aéroport (code MRS, nom ou point GPS), demande
+d'où l'on part (retenu pour les prochains vols), puis selon le mode (ma voiture, on me dépose, taxi, transports)
+donne l'heure de départ conseillée (marge 1 h 30, 2 h ou 3 h), la distance, et des estimations d'essence, de
+péages, de parking et de taxi. « Ajouter au planning » crée un trajet privé avec ces estimations en notes.
+
+Limites assumées : pas de bouchons, péages et parkings approximatifs (boutons « Calculer les péages » et
+« Comparer les parkings » vers une recherche web). 21 aéroports connus (`src/data/airports.ts`), noms et
+coordonnées seulement.
+
+Étapes suivantes proposées : « Je suis arrivé » (on se débrouille / aide-moi : taxis, VTC, transports, traduction),
+puis les infos officielles de chaque aéroport (à recopier depuis leurs sites, avec votre accord pour l'accès réseau).

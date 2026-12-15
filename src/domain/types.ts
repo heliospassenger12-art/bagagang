@@ -90,6 +90,13 @@ export interface UserProfile extends BaseEntity {
   homeCurrency: CurrencyCode | null;
   /** Goûts par défaut, repris dans chaque voyage tant qu'on ne les y change pas. */
   themes: InterestTheme[];
+  /** Point de départ habituel (« Maison ») pour « Aller à l'aéroport ». Latitude et longitude vont ensemble. */
+  homeLabel?: string | null;
+  homeLatitude?: number | null;
+  homeLongitude?: number | null;
+  /** Voiture : consommation (litres aux 100 km) et dernier prix du litre saisi (centimes). */
+  carConsumptionL100?: number | null;
+  fuelPriceMinor?: number | null;
 }
 
 export type TripType = 'beach' | 'ski' | 'city' | 'weekend' | 'other';

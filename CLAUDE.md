@@ -87,7 +87,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
   `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
-  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
+  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -185,6 +185,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   voyage, tant que la personne n'a rien réglé, ses goûts de fiche comptent en privé (`withProfileThemes`, jamais dans
   l'accord du groupe) ; sa première retouche crée sa ligne `TripInterests` à partir de la fiche. Tests :
   `src/services/profile.test.ts`.
+- « Aller à l'aéroport » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
+  `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.
+  Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;
+  jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms et coordonnées seulement ; liens =
+  Plans / Google Maps ou recherche neutre). Le trajet ajouté au planning est PRIVÉ et ne concerne que la personne
+  (`addAccessTripToPlanning`, sur un vol qu'elle voit, arrivée au plus tard au décollage). Point de départ et voiture
+  sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul). Tests : `src/services/airportAccess.test.ts`.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.
