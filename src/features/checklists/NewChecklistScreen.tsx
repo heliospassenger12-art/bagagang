@@ -198,9 +198,6 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
 
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('checklists.create.templateSection')}</Text>
-          <Text variant="footnote" tone="secondary">
-            {t('checklists.create.templateHint')}
-          </Text>
           <View accessibilityRole="radiogroup" style={{ gap: spacing.sm, marginTop: spacing.xs }}>
             {templates.map((template, index) =>
               renderChoice(

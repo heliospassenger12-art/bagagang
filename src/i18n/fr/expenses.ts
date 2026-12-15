@@ -156,7 +156,7 @@ export const expenses = {
     convertedLabel: 'Soit dans la devise du voyage',
     converted: '≈ {amount}',
     private: 'Dépense perso (privée)',
-    privateHint: 'Visible de vous seul, hors des comptes du groupe.',
+    privateHint: 'Hors des comptes du groupe.',
     privateLocked: 'Seul·e {name} peut rendre cette dépense perso.',
     paidBy: 'Payé par',
     date: 'Date',

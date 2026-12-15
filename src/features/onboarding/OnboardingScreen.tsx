@@ -167,14 +167,9 @@ export function OnboardingScreen() {
   } else if (step === 'name') {
     content = (
       <View style={{ gap: spacing.lg, paddingTop: spacing.lg }}>
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="title" accessibilityRole="header">
-            {t('onboarding.name.title')}
-          </Text>
-          <Text variant="body" tone="secondary">
-            {t('onboarding.name.body')}
-          </Text>
-        </View>
+        <Text variant="title" accessibilityRole="header">
+          {t('onboarding.name.title')}
+        </Text>
         <TextField
           label={t('onboarding.name.label')}
           value={name}
@@ -218,9 +213,6 @@ export function OnboardingScreen() {
             {t('onboarding.ready.body')}
           </Text>
         </View>
-        <Text variant="footnote" tone="tertiary" align="center" style={styles.body}>
-          {t('onboarding.ready.demoHint')}
-        </Text>
       </View>
     );
     footer = (

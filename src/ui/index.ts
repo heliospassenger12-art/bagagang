@@ -1,5 +1,5 @@
 /**
- * Design system d'Escale : tout s'importe depuis `@/ui`.
+ * Design system de BagaGang : tout s'importe depuis `@/ui`.
  *
  *   import { Button, Card, Screen, Text, useTheme } from '@/ui';
  */
@@ -45,6 +45,7 @@ export { initialsOf } from './initials';
 export { AvatarStack, type AvatarStackProps, type AvatarStackUser } from './AvatarStack';
 export { Badge, type BadgeProps } from './Badge';
 export { InfoButton, type InfoButtonProps } from './InfoButton';
+export { MoreOptions, type MoreOptionsProps } from './MoreOptions';
 export { SoonBadge, type SoonBadgeProps } from './SoonBadge';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { EmptyState, type EmptyStateProps } from './EmptyState';

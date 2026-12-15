@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { MAX_USER_NAME_LENGTH } from '@/services/users';
-import { Button, Chip, Icon, Text, TextField, useTheme } from '@/ui';
+import { Button, Chip, InfoButton, Text, TextField, useTheme } from '@/ui';
 
 import {
   addParticipant,
@@ -41,7 +41,7 @@ export function ParticipantsEditor({
   const theme = useTheme();
   const [name, setName] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);
-  const { colors, spacing, radius } = theme;
+  const { spacing } = theme;
   const suggestions = suggestedTravelers(participants, knownUsers);
 
   const add = (rawName: string) => {
@@ -59,9 +59,16 @@ export function ParticipantsEditor({
 
   return (
     <View style={{ gap: spacing.md }}>
-      <Text variant="subhead" weight="medium" tone="secondary">
-        {t('trip.form.participants')}
-      </Text>
+      <View style={styles.titleRow}>
+        <Text variant="subhead" weight="medium" tone="secondary">
+          {t('trip.form.participants')}
+        </Text>
+        <InfoButton
+          title={t('trip.form.participants')}
+          lines={hint ? [t('trip.form.participantsInfo'), hint] : [t('trip.form.participantsInfo')]}
+          testID="participants-info"
+        />
+      </View>
 
       <View style={[styles.chips, { gap: spacing.sm }]}>
         {participants.map((draft) => {
@@ -88,11 +95,6 @@ export function ParticipantsEditor({
           );
         })}
       </View>
-      {hint ? (
-        <Text variant="footnote" tone="secondary">
-          {hint}
-        </Text>
-      ) : null}
 
       <View style={[styles.addRow, { gap: spacing.sm }]}>
         <TextField
@@ -144,12 +146,6 @@ export function ParticipantsEditor({
         </View>
       ) : null}
 
-      <View style={[styles.info, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md, padding: spacing.md, gap: spacing.sm }]}>
-        <Icon name="information-circle-outline" size={18} tone="secondary" />
-        <Text variant="footnote" tone="secondary" style={styles.infoText}>
-          {t('trip.form.participantsInfo')}
-        </Text>
-      </View>
     </View>
   );
 }
@@ -160,6 +156,5 @@ const styles = StyleSheet.create({
   addField: { flex: 1 },
   // Le bouton s'aligne sur le champ (48 pt), sous le libellé (≈ 26 pt).
   addButton: { marginTop: 26, alignSelf: 'flex-start' },
-  info: { flexDirection: 'row', alignItems: 'flex-start' },
-  infoText: { flex: 1 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

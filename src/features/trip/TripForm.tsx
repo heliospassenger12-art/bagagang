@@ -13,6 +13,7 @@ import {
   Chip,
   COVER_BY_TRIP_TYPE,
   DateField,
+  MoreOptions,
   Screen,
   Text,
   TextField,
@@ -65,7 +66,8 @@ const TYPE_ICONS: Record<TripType, IconName> = {
 
 /**
  * Formulaire de voyage, commun à la création et à la modification :
- * nom, destination, dates, type, illustration, devise, fuseau, participants.
+ * nom, destination, dates, type, illustration, participants ; devise, fuseau et déplacement
+ * sont rangés dans « Plus d'options ».
  */
 export function TripForm({
   header,
@@ -160,6 +162,11 @@ export function TripForm({
   };
 
   const currency = getCurrency(values.baseCurrency);
+  const optionsSummary = [
+    currency.code,
+    timeZoneLabel(values.timezone),
+    t(values.mobility === 'own' ? 'trip.form.mobilityOwn' : 'trip.form.mobilityIdeas'),
+  ].join(' · ');
 
   return (
     <Screen
@@ -258,37 +265,6 @@ export function TripForm({
 
         <CoverPicker value={values.coverKey} onChange={setCover} />
 
-        <PickerField
-          label={t('trip.form.currency')}
-          value={t('trip.form.currencyOption', { code: currency.code, name: currency.name })}
-          helper={t(currencyLocked ? 'trip.form.currencyLockedHint' : 'trip.form.currencyHint')}
-          icon={currencyLocked ? 'lock-closed-outline' : 'cash-outline'}
-          onPress={() => {
-            if (currencyLocked) {
-              haptics.warning();
-              toast.show(t('trip.form.currencyLockedHint'));
-              return;
-            }
-            setSheet('currency');
-          }}
-          testID="trip-currency"
-        />
-        <PickerField
-          label={t('trip.form.timezone')}
-          value={timeZoneLabel(values.timezone)}
-          helper={t('trip.form.timezoneHint')}
-          icon="time-outline"
-          onPress={() => setSheet('timezone')}
-          testID="trip-timezone"
-        />
-
-        <MobilityField
-          value={values.mobility}
-          onChange={(mobility) => patch({ mobility })}
-          locked={mobilityLocked}
-          creatorName={creatorName}
-        />
-
         <ParticipantsEditor
           participants={values.participants}
           onChange={(participants) => patch({ participants })}
@@ -297,6 +273,39 @@ export function TripForm({
           lockedUserIds={lockedUserIds}
           hint={participantsHint}
         />
+
+        {/* Devise, fuseau, déplacement : déjà bien réglés d'office, donc rangés. */}
+        <MoreOptions summary={optionsSummary} testID="trip-more">
+          <PickerField
+            label={t('trip.form.currency')}
+            value={t('trip.form.currencyOption', { code: currency.code, name: currency.name })}
+            helper={currencyLocked ? t('trip.form.currencyLockedHint') : undefined}
+            icon={currencyLocked ? 'lock-closed-outline' : 'cash-outline'}
+            onPress={() => {
+              if (currencyLocked) {
+                haptics.warning();
+                toast.show(t('trip.form.currencyLockedHint'));
+                return;
+              }
+              setSheet('currency');
+            }}
+            testID="trip-currency"
+          />
+          <PickerField
+            label={t('trip.form.timezone')}
+            value={timeZoneLabel(values.timezone)}
+            icon="time-outline"
+            onPress={() => setSheet('timezone')}
+            testID="trip-timezone"
+          />
+
+          <MobilityField
+            value={values.mobility}
+            onChange={(mobility) => patch({ mobility })}
+            locked={mobilityLocked}
+            creatorName={creatorName}
+          />
+        </MoreOptions>
       </KeyboardAwareScrollView>
 
       {/* Les feuilles restent montées : c'est `visible` qui les ouvre et les ferme (animation de sortie). */}

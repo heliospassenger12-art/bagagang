@@ -63,6 +63,7 @@ export const planning = {
     endPlaceholder: 'Aucune heure de fin',
     endClear: 'Retirer la fin',
     endZoneLabel: 'Fuseau horaire du lieu d’arrivée',
+    moreSummary: 'Fin, fuseau, carte, notes, rappels ({count})',
     endBeforeStart: 'La fin doit être après le début.',
     zoneHelper: 'L’heure saisie est celle du lieu : {zone}.',
     locationLabel: 'Lieu',

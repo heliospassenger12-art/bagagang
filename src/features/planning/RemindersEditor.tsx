@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { t, type TKey } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { Button, Card, Chip, Divider, Icon, IconButton, Sheet, Text, TextField, useTheme } from '@/ui';
+import { Button, Card, Chip, Divider, Icon, IconButton, InfoButton, Sheet, Text, TextField, useTheme } from '@/ui';
 
 import {
   REMINDER_PRESET_OFFSETS,
@@ -62,10 +62,10 @@ export function RemindersEditor({ value, onChange }: RemindersEditorProps) {
 
   return (
     <View style={{ gap: spacing.sm }}>
-      <Text variant="headline">{t('planning.reminders.section')}</Text>
-      <Text variant="footnote" tone="secondary">
-        {t('planning.reminders.hint')}
-      </Text>
+      <View style={styles.titleRow}>
+        <Text variant="headline">{t('planning.reminders.section')}</Text>
+        <InfoButton title={t('planning.reminders.section')} lines={[t('planning.reminders.hint')]} testID="reminders-info" />
+      </View>
       <Card elevated={false} padding="none">
         {value.length === 0 ? (
           <Text variant="subhead" tone="secondary" style={{ padding: spacing.lg }} testID="reminders-empty">
@@ -151,6 +151,7 @@ export function RemindersEditor({ value, onChange }: RemindersEditorProps) {
 }
 
 const styles = StyleSheet.create({
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   flex: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },

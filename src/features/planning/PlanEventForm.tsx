@@ -29,7 +29,7 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, DateField, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
 import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
@@ -148,6 +148,14 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const [saving, setSaving] = useState(false);
 
   const transport = isTransport(type);
+  // « Plus d'options » s'ouvre d'office si l'événement en a déjà de remplies (ou si un point vient de la carte).
+  const [optionsOpen, setOptionsOpen] = useState(
+    () =>
+      !!preset?.point ||
+      (!!event &&
+        (!!event.endsAt || !!event.reference || !!event.notes || !!startPointOf(event) || event.startTimezone !== trip.timezone)),
+  );
+  const optionsSummary = t('planning.form.moreSummary', { count: reminders.length });
   const startIso = start ? pickerDateToUtc(start, startTz) : undefined;
 
   const chooseType = (next: PlanEventType) => {
@@ -202,6 +210,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       : null;
     if (startsAt && endsAt && Date.parse(endsAt) < Date.parse(startsAt)) {
       setEndError(t('planning.form.endBeforeStart'));
+      // La fin est rangée dans « Plus d'options » : on l'ouvre pour montrer l'erreur.
+      setOptionsOpen(true);
       valid = false;
     }
     if (!valid || !startsAt) {
@@ -323,76 +333,20 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           testID="plan-form-title"
         />
 
-        <View style={{ gap: spacing.md }}>
-          <DateField
-            label={t('planning.form.startLabel')}
-            mode="datetime"
-            value={start}
-            onChange={(date) => {
-              setStart(date);
-              setStartTouched(true);
-              setStartError(undefined);
-              setEndError(undefined);
-            }}
-            error={startError}
-            helper={!editing && preset?.day && !startTouched ? t('planning.form.startPresetHelper') : undefined}
-            testID="plan-form-start"
-          />
-          <TimeZoneField
-            label={t('planning.form.startZoneLabel')}
-            value={startTz}
-            onChange={chooseStartTz}
-            referenceIso={startIso}
-            tripTimezone={trip.timezone}
-            helper={
-              startTz === phoneTz ? undefined : t('planning.form.zoneHelper', { zone: timeZoneLabel(startTz) })
-            }
-            testID="plan-form-start-zone"
-          />
-        </View>
-
-        <View style={{ gap: spacing.md }}>
-          <DateField
-            label={t('planning.form.endLabel')}
-            mode="datetime"
-            value={end}
-            onChange={(date) => {
-              setEnd(date);
-              setEndError(undefined);
-            }}
-            placeholder={t('planning.form.endPlaceholder')}
-            error={endError}
-            testID="plan-form-end"
-          />
-          {end ? (
-            <>
-              <TimeZoneField
-                label={t('planning.form.endZoneLabel')}
-                value={endTz}
-                onChange={(tz) => {
-                  setEndTz(tz);
-                  setEndTzTouched(true);
-                  setEndError(undefined);
-                }}
-                referenceIso={pickerDateToUtc(end, endTz)}
-                tripTimezone={trip.timezone}
-                testID="plan-form-end-zone"
-              />
-              <Button
-                title={t('planning.form.endClear')}
-                icon="close"
-                variant="ghost"
-                size="sm"
-                onPress={() => {
-                  setEnd(null);
-                  setEndError(undefined);
-                }}
-                style={styles.start}
-                testID="plan-form-end-clear"
-              />
-            </>
-          ) : null}
-        </View>
+        <DateField
+          label={t('planning.form.startLabel')}
+          mode="datetime"
+          value={start}
+          onChange={(date) => {
+            setStart(date);
+            setStartTouched(true);
+            setStartError(undefined);
+            setEndError(undefined);
+          }}
+          error={startError}
+          helper={!editing && preset?.day && !startTouched ? t('planning.form.startPresetHelper') : undefined}
+          testID="plan-form-start"
+        />
 
         <TextField
           label={transport ? t('planning.form.fromLabel') : t('planning.form.locationLabel')}
@@ -412,52 +366,6 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
             testID="plan-form-end-location"
           />
         ) : null}
-
-        <GpsPointSection
-          transport={transport}
-          start={startPoint}
-          end={endPoint}
-          onStartChange={(point, source) => {
-            setStartPoint(point);
-            void fillPlace(point, source, 'start');
-          }}
-          onEndChange={(point, source) => {
-            setEndPoint(point);
-            void fillPlace(point, source, 'end');
-          }}
-          location={location}
-          endLocation={endLocation}
-          around={null}
-        />
-
-        <TextField
-          label={t('planning.form.referenceLabel')}
-          placeholder={t('planning.form.referencePlaceholder')}
-          value={reference}
-          onChangeText={setReference}
-          maxLength={40}
-          autoCapitalize="characters"
-          autoCorrect={false}
-          testID="plan-form-reference"
-        />
-
-        <TextField
-          label={t('planning.form.notesLabel')}
-          placeholder={t('planning.form.notesPlaceholder')}
-          value={notes}
-          onChangeText={setNotes}
-          maxLength={500}
-          multiline
-          testID="plan-form-notes"
-        />
-
-        <RemindersEditor
-          value={reminders}
-          onChange={(next) => {
-            setReminders(next);
-            setRemindersTouched(true);
-          }}
-        />
 
         {/* Le partage d'un événement existant se règle sur sa fiche (badge privé / partagé). */}
         {editing ? null : (
@@ -492,6 +400,106 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           share={event ? { visibility: event.visibility, sharedWith: event.sharedWith } : share}
         />
 
+        <MoreOptions open={optionsOpen} onOpenChange={setOptionsOpen} summary={optionsSummary} testID="plan-form-more">
+          <TimeZoneField
+            label={t('planning.form.startZoneLabel')}
+            value={startTz}
+            onChange={chooseStartTz}
+            referenceIso={startIso}
+            tripTimezone={trip.timezone}
+            helper={
+              startTz === phoneTz ? undefined : t('planning.form.zoneHelper', { zone: timeZoneLabel(startTz) })
+            }
+            testID="plan-form-start-zone"
+          />
+          <View style={{ gap: spacing.md }}>
+            <DateField
+              label={t('planning.form.endLabel')}
+              mode="datetime"
+              value={end}
+              onChange={(date) => {
+                setEnd(date);
+                setEndError(undefined);
+              }}
+              placeholder={t('planning.form.endPlaceholder')}
+              error={endError}
+              testID="plan-form-end"
+            />
+            {end ? (
+              <>
+                <TimeZoneField
+                  label={t('planning.form.endZoneLabel')}
+                  value={endTz}
+                  onChange={(tz) => {
+                    setEndTz(tz);
+                    setEndTzTouched(true);
+                    setEndError(undefined);
+                  }}
+                  referenceIso={pickerDateToUtc(end, endTz)}
+                  tripTimezone={trip.timezone}
+                  testID="plan-form-end-zone"
+                />
+                <Button
+                  title={t('planning.form.endClear')}
+                  icon="close"
+                  variant="ghost"
+                  size="sm"
+                  onPress={() => {
+                    setEnd(null);
+                    setEndError(undefined);
+                  }}
+                  style={styles.start}
+                  testID="plan-form-end-clear"
+                />
+              </>
+            ) : null}
+          </View>
+          <GpsPointSection
+            transport={transport}
+            start={startPoint}
+            end={endPoint}
+            onStartChange={(point, source) => {
+              setStartPoint(point);
+              void fillPlace(point, source, 'start');
+            }}
+            onEndChange={(point, source) => {
+              setEndPoint(point);
+              void fillPlace(point, source, 'end');
+            }}
+            location={location}
+            endLocation={endLocation}
+            around={null}
+          />
+
+          <TextField
+            label={t('planning.form.referenceLabel')}
+            placeholder={t('planning.form.referencePlaceholder')}
+            value={reference}
+            onChangeText={setReference}
+            maxLength={40}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            testID="plan-form-reference"
+          />
+
+          <TextField
+            label={t('planning.form.notesLabel')}
+            placeholder={t('planning.form.notesPlaceholder')}
+            value={notes}
+            onChangeText={setNotes}
+            maxLength={500}
+            multiline
+            testID="plan-form-notes"
+          />
+
+          <RemindersEditor
+            value={reminders}
+            onChange={(next) => {
+              setReminders(next);
+              setRemindersTouched(true);
+            }}
+          />
+        </MoreOptions>
       </View>
     </Screen>
   );

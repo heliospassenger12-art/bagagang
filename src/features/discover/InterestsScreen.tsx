@@ -124,9 +124,6 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
               {tn('discover.interests.selectedCount', themes.length)}
             </Text>
           </View>
-          <Text variant="footnote" tone="secondary">
-            {t('discover.interests.themesHint')}
-          </Text>
           <View style={[styles.grid, { gap: spacing.sm }]}>
             {INTEREST_THEMES.map((theme) => (
               <ThemeTile key={theme} theme={theme} selected={themes.includes(theme)} onToggle={() => toggle(theme)} />
@@ -137,9 +134,6 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
         {/* --- Incontournables -------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
           <SectionHeader title={t('discover.interests.wishesTitle')} style={{ marginTop: 0, marginBottom: 0 }} />
-          <Text variant="footnote" tone="secondary">
-            {t('discover.interests.wishesHint')}
-          </Text>
           <Card padding="none">
             {wishes.length === 0 ? (
               <Text tone="secondary" style={{ padding: spacing.lg }}>

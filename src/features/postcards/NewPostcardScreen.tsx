@@ -199,7 +199,7 @@ function NewPostcardContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       padded={false}
-      header={<ScreenHeader title={t('postcards.create.title')} subtitle={t('postcards.create.subtitle')} back={() => goBackOr(postcardsPath(tripId))} />}
+      header={<ScreenHeader title={t('postcards.create.title')} back={() => goBackOr(postcardsPath(tripId))} />}
       testID="new-postcard-screen">
       <ScrollView
         showsVerticalScrollIndicator={false}

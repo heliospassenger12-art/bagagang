@@ -13,6 +13,7 @@ export const common = {
   moreInfo: 'En savoir plus : {title}',
   details: 'Détails',
   lessDetails: 'Moins',
+  moreOptions: 'Plus d’options',
   done: 'Terminé',
   back: 'Retour',
   next: 'Suivant',

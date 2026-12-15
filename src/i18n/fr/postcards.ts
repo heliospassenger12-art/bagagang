@@ -211,7 +211,6 @@ export const postcards = {
   /** Écran « Nouvelle carte ». */
   create: {
     title: 'Nouvelle carte',
-    subtitle: 'Choisissez un modèle, vous pourrez tout changer ensuite.',
     format: 'Format',
     landscape: 'Paysage',
     portrait: 'Portrait',
