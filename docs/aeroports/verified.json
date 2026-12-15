@@ -1,0 +1,1164 @@
+{
+ "AJA": {
+  "code": "AJA",
+  "website": "https://www.ajaccio.aeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "BCN": {
+  "code": "BCN",
+  "website": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html",
+  "sources": [
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/airport-services/car-hire/t1.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/get-to-know-us/contact.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/bus.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/taxi.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/trains.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/underground.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/vehicles-for-hire.html",
+   "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/parking/t1.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day of the year. Customer service telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/parking/t1.html",
+   "fr": "Parkings T1 et T2 (bâtiment, longue durée, express…) ; réservation possible via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Aerobús A1",
+    "operator": "Aerobús",
+    "to": "Barcelone, Plaça Catalunya",
+    "price": null,
+    "duration": null,
+    "url": "https://aerobusbarcelona.es/?lang=en",
+    "fr": "Bus entre le terminal T1 et le centre de Barcelone (Plaça Catalunya) ; arrêt au T1, niveau 0 (arrivées), billets en vente au même niveau.",
+    "file": "pages/bus.txt",
+    "quote": "Airbus A1 Plaça Catalunya - Airport (terminal T1) Connection Bus service between terminal T1 and Barcelona city centre stopping at strategic points in the city."
+   },
+   {
+    "kind": "bus",
+    "name": "Aerobús A2",
+    "operator": "Aerobús",
+    "to": "Barcelone, Plaça Catalunya",
+    "price": null,
+    "duration": null,
+    "url": "https://aerobusbarcelona.es/?lang=en",
+    "fr": "Bus entre le terminal T2 et le centre de Barcelone (Plaça Catalunya) ; arrêt Aerobús A2 au T2B.",
+    "file": "pages/bus.txt",
+    "quote": "Airbus A2 Plaça Catalunya - Airport (terminal T2) Connection Bus service between terminal T2 and Barcelona city centre stopping at strategic points in the city."
+   },
+   {
+    "kind": "metro",
+    "name": "Métro ligne 9",
+    "operator": null,
+    "to": "Barcelone, Zona Universitària",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/underground.html",
+    "fr": "Ligne 9 du métro (Zona Universitària – Aéroport), stations aux terminaux T1 et T2, niveau 0.",
+    "file": "pages/metro.txt",
+    "quote": "Line 9 University zone-Airport General information Go to the Metro Barcelona website Stops 'Aeroport T1' Metro station. Terminal T1. Floor 0"
+   },
+   {
+    "kind": "train",
+    "name": "Rodalies R2 Nord",
+    "operator": "Renfe Cercanías / Rodalies de Catalunya",
+    "to": "Maçanet-Massanes (ligne R2 Nord)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.renfe.com/es/es/cercanias/rodalies-catalunya",
+    "fr": "Train de banlieue R2 Nord (Aéroport – Maçanet-Massanes), gare au terminal T2, niveau 0 ; navette gratuite 24h/24 entre terminaux.",
+    "file": "pages/trains.txt",
+    "quote": "Line R2 North Airport - Maçanet-Massanes Stops Terminal T2. Floor 0"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 46",
+    "operator": "TMB",
+    "to": "Barcelone, Plaça Espanya",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/bus.html",
+    "fr": "Bus urbain entre les terminaux T1/T2 et Plaça Espanya, via El Prat de Llobregat et L'Hospitalet de Llobregat.",
+    "file": "pages/bus.txt",
+    "quote": "Line 46 Plaça Espanya - Airport Connection Bus route between the airport (terminals T1 and T2) and Plaça Espanya in Barcelona, stopping at El Prat de Llobregat and L'Hospitalet de Llobregat."
+   }
+  ],
+  "taxi": {
+   "fr": "Stations de taxis face aux arrivées des terminaux T1 (rez-de-chaussée), de la navette Barcelone-Madrid et T2A, T2B, T2C ; le seul taxi officiel est noir et jaune.",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "There are taxi ranks opposite the arrivals areas of terminal T1, the Barcelona-Madrid shuttle, and terminals T2A, T2B and T2C. ATTENTION: At Terminal T1, the official taxi service is located on the Ground Floor. The only official taxi in Barcelona is black and yellow."
+  },
+  "rideHailing": {
+   "fr": "Uber, Cabify et Bolt : points de prise en charge dédiés dans chaque terminal (Uber : zone de parking exclusive) ; point de rencontre VTC au parking T1, niveau -1.",
+   "file": "pages/vtc.txt",
+   "quote": "Request an Uber upon arrival to the Josep Tarradellas Barcelona-El Prat Airport and go to the exclusive parking area in each terminal to meet your chauffeur."
+  },
+  "carRental": {
+   "fr": "Loueurs (Avis, Enterprise, Europcar, Goldcar, Hertz, Sixt…) au terminal T1, niveau 1, hall des arrivées ; également présents au T2.",
+   "file": "pages/carhire.txt",
+   "quote": "Avis Cargando Aeropuerto Terminal T1. Floor 1. Arrivals hall (+34) 902 402 405"
+  }
+ },
+ "BIA": {
+  "code": "BIA",
+  "website": "https://www.bastia.aeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "BOD": {
+  "code": "BOD",
+  "website": "https://www.bordeaux.aeroport.fr/",
+  "sources": [
+   "https://www.bordeaux.aeroport.fr/acces-transports/bus",
+   "https://www.bordeaux.aeroport.fr/acces-transports/navette-directe-aeroport-gare",
+   "https://www.bordeaux.aeroport.fr/acces-transports/taxis",
+   "https://www.bordeaux.aeroport.fr/acces-transports/tram",
+   "https://www.bordeaux.aeroport.fr/commerces-services/location-voitures",
+   "https://www.bordeaux.aeroport.fr/contactez-laeroport",
+   "https://www.bordeaux.aeroport.fr/parkings"
+  ],
+  "phone": {
+   "value": "0 825 27 12 12",
+   "file": "pages/contact.txt",
+   "quote": "Informations et objets trouvés : 0 825 27 12 12 (0,15 € par minute + prix d'un appel) Standard téléphonique ouvert tous les jours de 9h à 17h."
+  },
+  "parking": {
+   "url": "https://store.bordeaux.aeroport.fr/parking",
+   "fr": "Parkings officiels au plus près des aérogares, ouverts selon les vols programmés ; réservation en ligne à partir de 47 € la semaine.",
+   "file": "pages/parkings.txt",
+   "quote": "Réservez votre parking à partir de 47€ la semaine Tarifs réduits en ligne Place de parking garantie Stationnement au plus proche des aérogares Réservation annulable et modifiable*"
+  },
+  "transfers": [
+   {
+    "kind": "tram",
+    "name": "Tram ligne F",
+    "operator": "TBM",
+    "to": "Bordeaux centre (Hôtel de Ville) et gare Saint-Jean",
+    "price": "1,90 €",
+    "duration": null,
+    "url": "https://www.bordeaux.aeroport.fr/acces-transports/tram",
+    "fr": "Arrêt devant le Parking Express, près du Hall B ; centre-ville (Hôtel de Ville) en 35 minutes, gare Saint-Jean en 45 minutes, toutes les 10 minutes en semaine et le samedi.",
+    "file": "pages/tram.txt",
+    "quote": "Tarifs 1,90 € le ticket à l'unité ou 15,70 € le carnet de 10 voyages."
+   },
+   {
+    "kind": "shuttle",
+    "name": "Navette 30'Direct",
+    "operator": null,
+    "to": "Bordeaux, gare Saint-Jean (Hall 2)",
+    "price": null,
+    "duration": "30 minutes",
+    "url": "https://30direct.com/",
+    "fr": "Navette directe depuis le Hall B (porte 7) vers le Hall 2 de la gare Saint-Jean, tous les jours de l'année ; 10 % de réduction sur l'aller-retour.",
+    "file": "pages/navette-gare.txt",
+    "quote": "Une navette qui relie en 30 minutes l'aéroport de Bordeaux et la gare Saint-Jean. Pour une liaison rapide, directe et confortable ! Du Hall B de l'aéroport de Bordeaux au Hall 2 de la gare de Bordeaux Saint-Jean, la navette 30'Direct"
+   },
+   {
+    "kind": "bus",
+    "name": "Corol 39",
+    "operator": "TBM",
+    "to": "Le Haillan / Pessac (correspondance tram B)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.bordeaux.aeroport.fr/acces-transports/bus",
+    "fr": "Bus depuis le Hall B (porte 7), du lundi au vendredi de 5h50 à 20h30 toutes les 20 minutes, le samedi toutes les 30 minutes, pas le dimanche.",
+    "file": "pages/bus.txt",
+    "quote": "Du lundi au vendredi de 5h50 à 20h30, avec un bus toutes les 20 minutes Circule le samedi de 7h à 20h30, avec un bus toutes les 30 minutes Ne circule par le dimanche"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 33",
+    "operator": "TBM",
+    "to": "Bordeaux Cracovie (correspondances trams A, C, D)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.bordeaux.aeroport.fr/acces-transports/bus",
+    "fr": "Bus entre Bordeaux Cracovie et l'aéroport, du lundi au vendredi de 6h20 à 20h30 (toutes les 20 à 30 minutes), le samedi toutes les 30 minutes, pas le dimanche.",
+    "file": "pages/bus.txt",
+    "quote": "La ligne 33 propose une liaison depuis Bordeaux Cracovie jusqu'à l'aéroport de Bordeaux."
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis se trouvent à l'accès extérieur du Hall A ; vers le centre-ville environ 45 € en journée et 55 € de nuit (indicatif).",
+   "price": "environ 45€ en journée et 55€ de nuit",
+   "phone": null,
+   "file": "pages/taxis.txt",
+   "quote": "A titre d'information, un trajet moyen vers le centre-ville vous coûtera environ 45€ en journée et 55€ de nuit*."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Plusieurs enseignes de location sont présentes à l'aéroport (Avis, Budget, Enterprise, Europcar, Goldcar, Hertz, OK Mobility, Rentscape, Sixt).",
+   "file": "pages/location-voitures.txt",
+   "quote": "Retrouvez la liste des enseignes de location présentes à l'aéroport de Bordeaux."
+  }
+ },
+ "BRU": {
+  "code": "BRU",
+  "website": "https://www.brusselsairport.be/fr",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "BSL": {
+  "code": "BSL",
+  "website": "https://www.euroairport.com/",
+  "sources": [
+   "https://www.euroairport.com/parkings",
+   "https://www.euroairport.com/services-pratiques",
+   "https://www.euroairport.com/transports"
+  ],
+  "phone": {
+   "value": "+33 (0)3 89 90 31 11",
+   "file": "pages/services-pratiques.txt",
+   "quote": "Contact : Depuis la France : +33 (0)3 89 90 31 11 Depuis la Suisse : +41 (0)61 325 31 11"
+  },
+  "parking": {
+   "url": "https://reservation-parking-fr.euroairport.com/fr",
+   "fr": "Parkings côté France et côté Suisse, certains uniquement sur réservation ; réservation, modification et annulation en ligne.",
+   "file": "pages/parkings.txt",
+   "quote": "Réservez votre place de parking (Réservation, modification et annulation en ligne) Parkings Français Parkings Suisse"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne 11",
+    "operator": "Distribus",
+    "to": "Saint-Louis, gare SNCF (trains vers Mulhouse, Colmar, Strasbourg)",
+    "price": "3 € (ticket par SMS)",
+    "duration": "~10-15 minutes",
+    "url": "https://www.distribus.com/se-deplacer/navette-euroairport",
+    "fr": "Départ du parvis Arrivées côté France, toutes les 15 à 30 minutes de 5h à minuit ; ticket par SMS en envoyant « EAP » au 93400.",
+    "file": "pages/transports.txt",
+    "quote": "Bus Ligne 11 (Distribus) – Parvis Arrivées France Navette directe entre l’aéroport et la gare de Saint-Louis SNCF Toutes les 15 à 30 minutes de 5h à minuit Durée du trajet : ~10-15 minutes Ticket par SMS possible : envoyez « EAP » au 93400 (3 €)"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 50",
+    "operator": "BVB",
+    "to": "Bâle, gare CFF (SBB)",
+    "price": null,
+    "duration": "~20 minutes",
+    "url": "https://www.bvb.ch/de/fahrplan/haltestellen-fahrplan/?l=23Linie%2050",
+    "fr": "Bus direct depuis le parvis Arrivées côté Suisse, toutes les 7 à 10 minutes de 4h30 à minuit.",
+    "file": "pages/transports.txt",
+    "quote": "Bus Ligne 50 (BVB) – Parvis Arrivées Suisse Bus direct depuis l’aéroport vers la gare de Bâle CFF (SBB) Toutes les 7 à 10 minutes de 4h30 à minuit Durée du trajet : ~20 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 220",
+    "operator": "FREUND",
+    "to": "Lörrach et Weil-am-Rhein (via Huningue et Saint-Louis)",
+    "price": null,
+    "duration": "~30-45 minutes",
+    "url": "https://www.loerrach-landkreis.de/freund-fr",
+    "fr": "Départ du parvis Arrivée côté France, toutes les 30 minutes de 4h30 à minuit.",
+    "file": "pages/transports.txt",
+    "quote": "Bus Ligne 220 (FREUND) – Parvis Arrivée France Bus depuis l’aéroport vers Lörrach et Weil-am-Rhein , via Huningue et Saint-Louis Toutes les 30 minutes de 4h30 à minuit Durée du trajet : ~30-45 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus Freiburger Reisedienst",
+    "operator": "Freiburger Reisedienst",
+    "to": "Freiburg, gare routière centrale (à côté de la gare ferroviaire)",
+    "price": null,
+    "duration": "~60 minutes",
+    "url": "https://www.freiburger-reisedienst.de/index.php",
+    "fr": "Départ de l'aérogare côté France, toutes les heures.",
+    "file": "pages/transports.txt",
+    "quote": "Bus Freiburger Reisedienst ➝ Départ : Aérogare (secteur France) ➝ Arrivée : Gare routière centrale de Freiburg, à côté de la gare ferroviaire Toutes les heures Durée du trajet : ~60 minutes"
+   }
+  ],
+  "taxi": {
+   "fr": "Plusieurs compagnies de taxis côté France et côté Suisse ; vers la gare de Mulhouse, compter environ 60-65 € de jour et 85-90 € de nuit.",
+   "price": "Mulhouse gare : 60-65€ (jour), 85-90€ (nuit)",
+   "phone": null,
+   "file": "pages/transports.txt",
+   "quote": "Prix approximatifs de L'EuroAirport vers : MULHOUSE Gare : 60-65€ ( jour ) et 85-90€ ( nuit )"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Loueurs côté France au terminal, hall 1, niveau 2 (Avis/Budget, Enterprise, Europcar, Hertz, Sixt, Rentscape) ; côté Suisse au hall 4, niveau 2.",
+   "file": "pages/services-pratiques.txt",
+   "quote": "Location de voitures Colonnes Texte formaté Secteur France - 68304 Saint Louis Terminal, hall 1 niveau 2 Avis / Budget"
+  }
+ },
+ "CDG": {
+  "code": "CDG",
+  "website": "https://www.parisaeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "FCO": {
+  "code": "FCO",
+  "website": "https://www.adr.it/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "GVA": {
+  "code": "GVA",
+  "website": "https://www.gva.ch/fr",
+  "sources": [
+   "https://www.gva.ch/fr/passagers/acces-et-transports/bus-cars-et-navettes/cars-regionaux",
+   "https://www.gva.ch/fr/passagers/acces-et-transports/bus-cars-et-navettes/transports-publics-genevois",
+   "https://www.gva.ch/fr/passagers/acces-et-transports/locations-de-voitures",
+   "https://www.gva.ch/fr/passagers/acces-et-transports/parkings/Tarifs-des-parkings",
+   "https://www.gva.ch/fr/passagers/acces-et-transports/taxis",
+   "https://www.gva.ch/fr/passagers/acces-et-transports/trains/Venir-en-train",
+   "https://www.gva.ch/fr/passagers/preparation-voyage/contacts"
+  ],
+  "phone": {
+   "value": "+41 848 19 20 20",
+   "file": "pages/contacts.txt",
+   "quote": "Téléphone : +41 848 19 20 20 0.08 CHF/min. depuis le réseau fixe suisse"
+  },
+  "parking": {
+   "url": "https://www.gva.ch/fr/passagers/acces-et-transports/parkings/reserver-un-parking",
+   "fr": "Les 10 premières minutes sont gratuites aux parkings P1, P26 et P51 ; réservation en ligne possible.",
+   "file": "pages/tarifs-parkings.txt",
+   "quote": "Les 10 premières minutes sont gratuites au P1, P26 et P51."
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Train Genève Aéroport – Genève-Cornavin",
+    "operator": "CFF",
+    "to": "Genève, gare Cornavin (centre-ville)",
+    "price": "3 CHF (billet unireso zone 10)",
+    "duration": null,
+    "url": "https://www.gva.ch/fr/passagers/acces-et-transports/trains/Venir-en-train",
+    "fr": "La gare est directement sous le terminal ; trains sans changement vers Genève-Cornavin jusqu'à sept fois par heure aux heures de pointe ; billets aux distributeurs CFF ou sur l'appli CFF.",
+    "file": "pages/venir-en-train.txt",
+    "quote": "Tous les trains au départ ou à destination de Genève Aéroport marquent un arrêt à Genève-Cornavin, la gare centrale. Un billet unireso zone 10 (3 CHF) vous permet d'effectuer ce trajet."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus tpg",
+    "operator": "Transports publics genevois (tpg)",
+    "to": "Genève et région (lignes urbaines et régionales)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.tpg.ch/",
+    "fr": "Douze lignes desservent l'aéroport ; arrêts au niveau Enregistrement, devant la gare CFF ; toutes les 8 à 15 minutes en heure de pointe pour les lignes urbaines.",
+    "file": "pages/tpg.txt",
+    "quote": "Douze lignes tpg vous amènent directement à l’aéroport, avec une fréquence de : 8 à 15 minutes aux heures de pointe pour les lignes urbaines 20 à 30 minutes aux heures de pointe pour les lignes régionales"
+   },
+   {
+    "kind": "bus",
+    "name": "tpgAérobus (navette matinale)",
+    "operator": "tpg",
+    "to": "Genève Aéroport depuis Genève ou la France voisine",
+    "price": null,
+    "duration": null,
+    "url": "https://npa.gva.ch/aerobus",
+    "fr": "Lignes A1 à A6 pour arriver à l'aéroport entre 03:30 et 06:00, gratuites pour les passagers sur présentation du billet d'avion.",
+    "file": "pages/tpg.txt",
+    "quote": "Gratuit sur présentation de votre billet d’avion Arrivée à Genève Aéroport entre 03:30 et 06:00 6 lignes (A1 à A6) depuis Genève ou la France voisine"
+   },
+   {
+    "kind": "bus",
+    "name": "Cars régionaux",
+    "operator": null,
+    "to": "Villes d'Auvergne-Rhône-Alpes (Annecy, Chambéry, Grenoble, Lyon…) et stations de ski",
+    "price": null,
+    "duration": null,
+    "url": "https://www.gva.ch/fr/passagers/acces-et-transports/bus-cars-et-navettes/cars-regionaux",
+    "fr": "Départ de la gare routière, à l'extérieur du terminal au niveau Arrivées (suivre « Gare routière »).",
+    "file": "pages/cars-regionaux.txt",
+    "quote": "La gare routière se trouve à l’extérieur du Terminal, au niveau Arrivées . Pour vous y rendre, suivez simplement la signalétique « Gare routière » depuis le hall des arrivées."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis officiels à l'extérieur du niveau Arrivées ; forfaits depuis l'aéroport : 50 CHF vers le centre-ville rive droite, 60 CHF rive gauche.",
+   "price": "50 CHF (centre-ville rive droite), 60 CHF (centre-ville rive gauche)",
+   "phone": null,
+   "file": "pages/taxis.txt",
+   "quote": "Depuis Genève Aéroport, des tarifs forfaitaires sont appliqués selon votre destination : 25 CHF pour la zone contiguë à l’aéroport 35 CHF vers les organisations internationales 50 CHF vers le centre-ville rive droite 60 CHF vers le centre-ville rive gauche"
+  },
+  "rideHailing": {
+   "fr": "Des chauffeurs VTC desservent l'aéroport ; leurs prix sont fixés par leurs plateformes de réservation.",
+   "file": "pages/taxis.txt",
+   "quote": "Puis-je prendre un VTC à l'aéroport ? Des chauffeurs VTC desservent l'aéroport. Leurs prix sont fixés selon leurs diffuseurs de courses"
+  },
+  "carRental": {
+   "fr": "Loueurs côté suisse au niveau Arrivées (Avis, Budget, Enterprise, Europcar, Hertz, Sixt…) et côté France au niveau check-in.",
+   "file": "pages/locations-voitures.txt",
+   "quote": "Société de location de voitures Avis en secteur suisse de Genève Aéroport, niveau arrivée. Site internet www.avis.ch"
+  }
+ },
+ "LIL": {
+  "code": "LIL",
+  "website": "https://www.lille.aeroport.fr/",
+  "sources": [
+   "https://www.lille.aeroport.fr/acceder-a-l-aeroport/navette/",
+   "https://www.lille.aeroport.fr/acceder-a-l-aeroport/taxis/",
+   "https://www.lille.aeroport.fr/acceder-a-l-aeroport/transports-en-commun/",
+   "https://www.lille.aeroport.fr/contact/",
+   "https://www.lille.aeroport.fr/parkings/",
+   "https://www.lille.aeroport.fr/services-a-l-aeroport/loueurs-de-voitures/"
+  ],
+  "phone": {
+   "value": "0 891 67 32 10",
+   "file": "pages/contact.txt",
+   "quote": "CONTACT 0 891 67 32 10 (0.23€ TTC /min) - depuis la France +33 320 496 747 (coût d’un appel international) - depuis la Belgique"
+  },
+  "parking": {
+   "url": "https://www.lille.aeroport.fr/parkings/",
+   "fr": "Parking longue durée (3 jours et plus) sur réservation à partir de 4,95 € par jour ; d'autres parkings (P2 en face de l'aérogare, parkings à l'entrée de l'aérogare) pour les courts séjours.",
+   "file": "pages/parkings.txt",
+   "quote": "Les meilleurs tarifs pour 3 jours ou plus A partir de 4,95€ / jour (exemple de prix pour 21 jours = 104€)"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette Aéroport de Lille – Lille centre",
+    "operator": "Aéroport de Lille (billets sur flibco.com)",
+    "to": "Lille centre, quartier des gares (Lille Flandres / Lille Europe)",
+    "price": "7.99 € l'aller simple sur flibco.com (9.00 € auprès des chauffeurs)",
+    "duration": null,
+    "url": "https://www.lille.aeroport.fr/acceder-a-l-aeroport/navette/",
+    "fr": "Navette directe tous les jours ; à Lille elle stationne devant l'immeuble CIC, face à la place des Buisses, près de la gare Lille Flandres ; à l'aéroport, arrêt sur la dépose-minute, porte B.",
+    "file": "pages/navette.txt",
+    "quote": "Tarifs Aller simple : 7.99 € sur www.flibco.com , app flibco et borne - 9.00 € auprès des chauffeurs Aller / Retour : 13.99 € sur www.flibco.com , app flibco et borne."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 68 Ilévia",
+    "operator": "Ilévia",
+    "to": "Lille, station de métro 4 Cantons Stade Pierre Mauroy",
+    "price": null,
+    "duration": null,
+    "url": "https://www.ilevia.fr/",
+    "fr": "Bus du réseau métropolitain Ilévia entre l'aéroport et la station 4 Cantons Stade Pierre Mauroy ; ticket auprès du chauffeur ou sur ilevia.fr.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Ligne 68 : 4 Cantons Stade Pierre Mauroy > Lesquin Aéroport"
+   },
+   {
+    "kind": "bus",
+    "name": "Lignes 871 et 855 (autocars interurbains)",
+    "operator": "Hauts de France mobilités",
+    "to": "Secteur Pévèle",
+    "price": null,
+    "duration": null,
+    "url": "https://www.hautsdefrance-mobilites.fr/se-deplacer/transports-interurbains/",
+    "fr": "Autocars interurbains vers la Pévèle ; billet auprès du chauffeur.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Ligne 871 Ligne 855 Autocars interurbains Hauts de France mobilités secteur Pévèle Où acheter son billet ? • Auprès du chauffeur"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis officiels stationnés sur l'esplanade de la dépose-minute, sur le parvis de l'aérogare (niveau 2) ; vers Lille centre environ 25 € de jour et 30 € de nuit (tarifs indicatifs).",
+   "price": "Lille Centre Ville : 25 € (jour), 30 € (nuit, de 20h à 6h)",
+   "phone": "03 66 76 96 26",
+   "file": "pages/taxis.txt",
+   "quote": "Numéro unique : 03 66 76 96 26 Les taxis sont stationnés sur l'esplanade de Dépose-Minute sur le parvis de l'aérogare (Niveau 2) Exemple de tarifs (taxi aéroport) Destination Tarif jour Tarif nuit (de 20h à 6h) Lille Centre Ville 25 € 30 €"
+  },
+  "rideHailing": {
+   "fr": "L'aéroport cite un service de chauffeur privé VTC haut de gamme, ByJoway (+33 (0) 359 611 601).",
+   "file": "pages/taxis.txt",
+   "quote": "Service de chauffeur privé : ByJoway Visiter le site BYJOWAY Chauffeur Service VTC Haut de Gamme, Mobilité - +33 (0) 359 611 601"
+  },
+  "carRental": {
+   "fr": "Les comptoirs des loueurs (Avis, Enterprise, Europcar, Hertz, Dollar, Thrifty, Sixt…) sont au niveau 2, près de la zone Arrivées.",
+   "file": "pages/loueurs.txt",
+   "quote": "A l’aéroport de Lille, vous avez le choix entre les nombreux loueurs situés au niveau 2 proche de la zone d’Arrivée : Avis , Enterprise , Europcar , Hertz , Dollar , Thrifty , Sixt …"
+  }
+ },
+ "LIS": {
+  "code": "LIS",
+  "website": "https://www.aeroportolisboa.pt/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "LYS": {
+  "code": "LYS",
+  "website": "https://www.lyonaeroports.com/",
+  "sources": [
+   "https://www.lyonaeroports.com/acces-transports/bus-tcl-aeroport-lyon",
+   "https://www.lyonaeroports.com/acces-transports/gare-tgv-lyon-saint-exupery",
+   "https://www.lyonaeroports.com/informations-pratiques/faq",
+   "https://www.lyonaeroports.com/parkings",
+   "https://www.lyonaeroports.com/services/taxi",
+   "https://www.lyonaeroports.com/transport-aeroport-lyon-centre-ville"
+  ],
+  "phone": {
+   "value": "0 826 800 826",
+   "file": "pages/faq.txt",
+   "quote": "Le numéro pour contacter l'écoute client de l'aéroport est : 0 826 800 826 (0.15€/min)"
+  },
+  "parking": {
+   "url": "https://www.lyonaeroports.com/parkings",
+   "fr": "Plus de 10 parkings officiels à proximité immédiate des terminaux, réservables en ligne, à partir de 50 € la semaine.",
+   "file": "pages/parkings.txt",
+   "quote": "Avec plus de 10 parkings différents à proximité immédiate de nos terminaux, vous trouverez forcément celui qui vous correspond, à partir de 50€ la semaine seulement."
+  },
+  "transfers": [
+   {
+    "kind": "tram",
+    "name": "Rhônexpress",
+    "operator": "Rhônexpress",
+    "to": "Lyon centre (gare Part-Dieu, Vaulx-en-Velin La Soie, Meyzieu ZI)",
+    "price": null,
+    "duration": "30 minutes",
+    "url": "https://store.lyonaeroports.com/acces-transports/rhonexpress",
+    "fr": "Navette tramway/train entre la gare Lyon Saint-Exupéry TGV (à 2 minutes des terminaux 1 et 2) et le centre de Lyon, avec un tram toutes les 15 à 30 minutes.",
+    "file": "pages/transport-centre-ville.txt",
+    "quote": "Rhônexpress, une liaison par tramway en 30 minutes La navette tramway / train Rhônexpress relie le centre-ville de Lyon à la gare de Lyon Saint-Exupéry TGV"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus TCL C200",
+    "operator": "TCL",
+    "to": "Vaulx-en-Velin La Soie / Genas Dormont",
+    "price": "2.10€, ou 2.50€ à bord",
+    "duration": null,
+    "url": "https://www.lyonaeroports.com/acces-transports/bus-tcl-aeroport-lyon",
+    "fr": "Bus TCL déposant à la gare routière de l'aéroport ; en semaine 1 bus sur 3 de la ligne C200 va jusqu'à l'aéroport, 1 sur 2 le week-end, au prix d'un ticket TCL.",
+    "file": "pages/bus-tcl.txt",
+    "quote": "Les lignes TCL permettent de rejoindre facilement Lyon Saint-Exupéry au prix d'un ticket de transport classique (2.10€, ou 2.50€ à bord)"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus TCL 248",
+    "operator": "TCL",
+    "to": "Meyzieu ZI / Maréchal Juin",
+    "price": null,
+    "duration": null,
+    "url": "https://www.lyonaeroports.com/acces-transports/bus-tcl-aeroport-lyon",
+    "fr": "La ligne 248 dessert l'aéroport (gare routière) entre Meyzieu ZI et Maréchal Juin, de 5h30 à 22h en semaine, un bus toutes les 30 minutes aux heures de pointe.",
+    "file": "pages/bus-tcl.txt",
+    "quote": "Ligne 248 de Meyzieu Z.I. à Maréchal Juin La ligne 248 relie Meyzieu ZI à Maréchal Juin en desservant l'aéroport. Du lundi au vendredi : de 5h30 à 22h Week-ends et jours fériés : de 5h20 à 21h25 Un bus toutes les 30 minutes aux heures de pointe"
+   },
+   {
+    "kind": "train",
+    "name": "Gare TGV Lyon-Saint Exupéry",
+    "operator": "SNCF (TGV & OUIGO) et Trenitalia",
+    "to": "30 villes en France et en Italie",
+    "price": null,
+    "duration": null,
+    "url": "https://www.lyonaeroports.com/acces-transports/gare-tgv-lyon-saint-exupery",
+    "fr": "Gare TGV à quelques minutes à pied des terminaux ; pas de comptoir de vente à l'aéroport, billets aux bornes de la gare ou en ligne.",
+    "file": "pages/gare-tgv.txt",
+    "quote": "Grace à des trains SNCF (TGV & OUIGO) et Trenitalia , 30 villes en France et en Italie sont reliées quotidiennement à l'aéroport."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis disponibles 24h/24 à la sortie des terminaux (Terminal 1 et gare TGV) ; vers Lyon Centre environ 70 € le jour et 95 € la nuit (19h-7h, dimanches et fériés).",
+   "price": "Environ 70 €",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Lyon-Part-Dieu Environ 67 € Environ 90 € Lyon Centre Environ 70 € Environ 95 €"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs sont situés hors des terminaux, sur l'aéroport ; une navette loueur gratuite les relie aux terminaux et au parking.",
+   "file": "pages/transport-centre-ville.txt",
+   "quote": "Pour rejoindre les agences de location de voiture, empruntez la navette loueur qui dessert les terminaux, le parking et les agences de location situées sur l’aéroport."
+  }
+ },
+ "MAD": {
+  "code": "MAD",
+  "website": "https://www.aena.es/en/adolfo-suarez-madrid-barajas.html",
+  "sources": [
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/airport-services/car-hire/t4.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/get-to-know-us/contact.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/bus.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/taxi.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/trains.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/vtc.html",
+   "https://www.aena.es/en/adolfo-suarez-madrid-barajas/parking/t4.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day of the year. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/parking/t4.html",
+   "fr": "Parkings aux terminaux T1, T2 et T4 (P4, first class, longue durée) ; réservation via l'app Aena ou parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne 203 Airport Express",
+    "operator": null,
+    "to": "Madrid, gare d'Atocha",
+    "price": "5 € (tarif unique)",
+    "duration": null,
+    "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/bus.html",
+    "fr": "Bus express 24h/24 vers la gare d'Atocha ; arrêts aux arrivées des T1, T2 et T4 (niveau 0).",
+    "file": "pages/bus.txt",
+    "quote": "Telephone number Information: 914 068 810 Fares STANDARD FARE IRRESPECTIVE OF LENGTH OF JOURNEY €5 Maximum change: €20"
+   },
+   {
+    "kind": "metro",
+    "name": "Métro ligne 8",
+    "operator": null,
+    "to": "Madrid, Nuevos Ministerios",
+    "price": "1,50 € à 2 € + supplément aéroport de 3 €",
+    "duration": null,
+    "url": "https://www.metromadrid.es/es/linea/linea-8",
+    "fr": "Ligne 8 (Nuevos Ministerios – Aéroport T4), tous les jours ; stations « Aeropuerto T1-T2-T3 » (T2, niveau 1) et « Aeropuerto T4 » (niveau -1).",
+    "file": "pages/metro.txt",
+    "quote": "Underground zone A and ML1: between €1.50 and €2 (depending on the number of stations) €3 (airport supplement)."
+   },
+   {
+    "kind": "train",
+    "name": "Cercanías C1",
+    "operator": "Renfe Cercanías",
+    "to": "Madrid, Chamartín, Atocha et Príncipe Pío",
+    "price": "1,70 € (zones 1-2)",
+    "duration": null,
+    "url": "https://www.renfe.com/es/es/cercanias/cercanias-madrid/horarios",
+    "fr": "Train de banlieue C1 (Aéroport T4 – Chamartín – Atocha – Príncipe Pío), gare au T4, niveau -1 ; gratuit pour les voyageurs AVE en correspondance avec un vol.",
+    "file": "pages/trains.txt",
+    "quote": "Fares ONE-WAY TICKET 1-2 zones : €1.70 3 zones: € 1.85 4 zones: € 2.60 Valid for one journey in the two hours after it is issued."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 200",
+    "operator": null,
+    "to": "Madrid, Avenida de América",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/bus.html",
+    "fr": "Bus urbain Avenida de América – Aéroport, de 05:50 à 23:30 tous les jours ; arrêts aux T1, T2, T3 et T4.",
+    "file": "pages/bus.txt",
+    "quote": "LINE 200 Avenida de América-Airport: Schedule 05:50 to 23:30 Every day, including public holidays"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 101",
+    "operator": null,
+    "to": "Madrid, pôle d'échanges de Canillejas",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/bus.html",
+    "fr": "Bus urbain Canillejas – Aéroport, de 06:05 à 23:45 tous les jours ; arrêts aux T1, T2 et T3.",
+    "file": "pages/bus.txt",
+    "quote": "LINE 101 Canillejas Intermodal Area-Barajas Airport Schedule 06:05 to 23:45 pm. Every day, including public holidays"
+   }
+  ],
+  "taxi": {
+   "fr": "Stations de taxis signalées devant les arrivées de tous les terminaux ; taxis officiels blancs à bande rouge ; forfait de 33 € entre l'aéroport et l'intérieur du périphérique M-30.",
+   "price": "33 € (forfait)",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "the taximeter will be calculated by the hourly rate until the passenger arrives; the Fixed Rate will then be applied. €33 FARE 3"
+  },
+  "rideHailing": {
+   "fr": "Uber, Bolt et Cabify : prise en charge au parking P1, au parking express arrivées T2 et au parking P4 (module D, niveau 4) ; points de rencontre VTC aux parkings P1, P2 et P4.",
+   "file": "pages/vtc.txt",
+   "quote": "The vehicle for hire (VTC) companies have meeting points for picking up users at car parks P1, P2 and P4 (module B)."
+  },
+  "carRental": {
+   "fr": "Loueurs (Sixt, Avis, Europcar, Hertz, Goldcar, Enterprise, OK Mobility) au terminal T4, niveau -1, et au parking P4 ; également présents au T1.",
+   "file": "pages/carhire.txt",
+   "quote": "Car hire offices in terminal T4 of Adolfo Suárez Madrid-Barajas Airport."
+  }
+ },
+ "MPL": {
+  "code": "MPL",
+  "website": "https://www.montpellier.aeroport.fr/",
+  "sources": [
+   "https://www.montpellier.aeroport.fr/fr/contact",
+   "https://www.montpellier.aeroport.fr/fr/passagers/commerces-services/autour-de-laeroport",
+   "https://www.montpellier.aeroport.fr/fr/passagers/parkings-acces/acces",
+   "https://www.montpellier.aeroport.fr/fr/passagers/parkings-acces/tarifs-reservation"
+  ],
+  "phone": {
+   "value": "0 825 830 003",
+   "file": "pages/contact.txt",
+   "quote": "trouvez toutes les réponses aux questions que vous vous posez. 0 825 830 003 0,12 € TTC/minute + prix d'appel"
+  },
+  "parking": {
+   "url": "https://www.montpellier.aeroport.fr/fr/passagers/parkings-acces/tarifs-reservation",
+   "fr": "Le parking P6 « 100% Eco Web », uniquement sur réservation en ligne (3 à 60 jours), garantit les tarifs les plus bas avec annulation gratuite jusqu'à 6 h avant.",
+   "file": "pages/tarifs-reservation.txt",
+   "quote": "P6 - 100% Eco Web Parking Disponible uniquement sur réservation, jusqu’à 1h avant le début de votre stationnement, ce parc vous offre la garantie des tarifs les plus bas. Couvert partiellement par des ombrières photovoltaïques. Annulation gratuite jusqu’à 6h avant votre stationnement."
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette Aéroport ligne 620",
+    "operator": "Hérault Transport",
+    "to": "Montpellier, gare Sud de France (correspondance tramway ligne 1 vers le centre-ville)",
+    "price": "2 € (3 € avec le tramway)",
+    "duration": "25 min environ",
+    "url": "https://www.montpellier.aeroport.fr/fr/passagers/parkings-acces/acces",
+    "fr": "La navette 620 relie l'aéroport à la gare Montpellier Sud de France, d'où le tram 1 rejoint le centre-ville ; billets en vente à bord.",
+    "file": "pages/acces.txt",
+    "quote": "Durée du trajet : 25 minutes environ Tarif Hérault Transport : Billet unitaire Navette : 2 € (gratuit pour les enfants de moins de 5 ans). Billet unitaire Navette + Tramway : 3 €"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 621",
+    "operator": "Hérault Transport",
+    "to": "Station de tramway Boirargues",
+    "price": null,
+    "duration": null,
+    "url": "https://www.montpellier.aeroport.fr/fr/passagers/parkings-acces/acces",
+    "fr": "Surtout destinée aux salariés et étudiants, la ligne 621 relie l'arrêt CCI de l'aéroport au tram de Boirargues, en semaine de 7 h 30 à 9 h 30 et de 16 h 30 à 19 h 10.",
+    "file": "pages/acces.txt",
+    "quote": "la ligne 621 de Hérault Transport relie l’aéroport (arrêt CCI) à la station de tramway de Boirargues du lundi au vendredi, de 7h30 à 9h30 et de 16h30 à 19h10."
+   }
+  ],
+  "taxi": {
+   "fr": "La station de taxis est devant le hall des arrivées (file devant l'entrée A), du premier au dernier vol ; réservation auprès de l'Association des Taxis Aéroport de Montpellier.",
+   "price": null,
+   "phone": "04 30 96 60 60",
+   "file": "pages/acces.txt",
+   "quote": "La station de taxis est située devant le hall des arrivées. Réservez votre taxi depuis & vers l'Aéroport de Montpellier-Méditerranée Par téléphone : Association des Taxis Aéroport de Montpellier 04 30 96 60 60"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Des loueurs de véhicules sont implantés autour de l'aéroport (liste sur la page « Autour de l'aéroport »).",
+   "file": "pages/autour-de-laeroport.txt",
+   "quote": "Hôtels, restaurants, station-service, loueurs de véhicules, etc. : découvrez tous les services et lieux utiles de l'Aéroport de Montpellier-Méditerranée."
+  }
+ },
+ "MRS": {
+  "code": "MRS",
+  "website": "https://www.marseille-airport.com/",
+  "sources": [
+   "https://www.marseille-airport.com/access-car-parks/access/bus/aix-en-provence",
+   "https://www.marseille-airport.com/access-car-parks/access/bus/marseille-st-charles-station",
+   "https://www.marseille-airport.com/access-car-parks/access/car-rental",
+   "https://www.marseille-airport.com/access-car-parks/access/taxis",
+   "https://www.marseille-airport.com/access-car-parks/access/trains",
+   "https://www.marseille-airport.com/access-car-parks/parks/car-parks-rates"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.marseille-airport.com/access-car-parks/parks/car-parks-rates",
+   "fr": "Parkings à côté des terminaux ; l'offre « Super Eco », réservable uniquement en ligne, démarre à 7 € par jour pour plus de 4 jours.",
+   "file": "pages/car-parks-rates.txt",
+   "quote": "Online booking car parks Super Eco Cheapest fare for more than 4 days. From 7 € per day. Only available online"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette A1 Marseille Saint-Charles",
+    "operator": null,
+    "to": "Marseille, gare Saint-Charles",
+    "price": null,
+    "duration": "30 à 50 min",
+    "url": "https://www.marseille-airport.com/access-car-parks/access/bus/marseille-st-charles-station",
+    "fr": "Ligne A1 directe par l'autoroute vers la gare Saint-Charles : toutes les 10 minutes de 7 h à 20 h, toutes les 20 minutes sinon.",
+    "file": "pages/bus-marseille-st-charles.txt",
+    "quote": "Every 10 minutes from 7:00 a.m. to 8:00 p.m. Every 20 minutes then until 1:40 am. Last departure at 1:50 am (only from may to october) Journey time : Between 30 and 50 minutes in normal traffic conditions"
+   },
+   {
+    "kind": "shuttle",
+    "name": "Navette A2 Aix-en-Provence",
+    "operator": null,
+    "to": "Aix-en-Provence, gare routière (via Aix TGV)",
+    "price": null,
+    "duration": "environ 30 min",
+    "url": "https://www.marseille-airport.com/access-car-parks/access/bus/aix-en-provence",
+    "fr": "Ligne A2 vers Aix TGV et Aix-en-Provence, tous les jours toutes les 25 à 30 minutes, départ du quai 3 de la gare routière de l'aéroport.",
+    "file": "pages/bus-aix-en-provence.txt",
+    "quote": "Aix TGV - Les Milles/La Duranne - Plan d'Aillane - Aix-en-Provence, A2 line Everyday, every 25 to 30 minutes Journey time : about 30 minutes (Aix-Bus Station) in normal traffic conditions"
+   },
+   {
+    "kind": "bus",
+    "name": "Lebus+ L13 vers la gare Vitrolles-Aéroport",
+    "operator": "Les Bus de l'Etang",
+    "to": "Gare TER Vitrolles - Aéroport Marseille Provence",
+    "price": "1,20 €",
+    "duration": "5 min",
+    "url": "https://www.marseille-airport.com/access-car-parks/access/trains",
+    "fr": "Le bus L13 relie la gare routière (quai 5) à la gare TER Vitrolles-Aéroport, 7 jours sur 7 ; ticket à 1,20 €.",
+    "file": "pages/trains.txt",
+    "quote": "Lebus L13 + shuttle access: EUR 1.20 - Etang de Berre bus network unit ticket Lebus L13 - 10 tickets : EUR 9 Lebus L13 + is included in the Metropolitan Pass Estimated journey time *: 5 minutes"
+   },
+   {
+    "kind": "train",
+    "name": "TER depuis la gare Vitrolles - Aéroport Marseille Provence",
+    "operator": "SNCF (TER)",
+    "to": "Gare Vitrolles - Aéroport Marseille Provence (VAMP)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.marseille-airport.com/access-car-parks/access/trains",
+    "fr": "Jusqu'à 73 TER desservent la gare VAMP, de 6 h 24 à 22 h 03 ; horaires sur sncf-connect.com.",
+    "file": "pages/trains.txt",
+    "quote": "TER TRAINS: Up to 73 trains serving the Vitrolles - Aéroport Marseille Provence (VAMP) station from 6:24 a.m. to 10:03 p.m."
+   }
+  ],
+  "taxi": {
+   "fr": "La station de taxis est devant le Terminal 1 ; 86 voitures disponibles 24 h/24, 7 j/7.",
+   "price": null,
+   "phone": "04 42 14 24 44",
+   "file": "pages/taxis.txt",
+   "quote": "Head of station : 04 42 14 24 44 Fax : 04 42 88 04 77 website : www.taxis-aeroport.com Email : taxis@taxis-aeroport.com 86 cars at your disposal 24 hours a day and 7 days a week"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les comptoirs des loueurs sont dans les parkings devant le Terminal 1, ouverts de 7 h (8 h le dimanche) à 23 h 30 environ.",
+   "file": "pages/car-rental.txt",
+   "quote": "Car rental reception desks are located in the car parks in front of terminal 1. View the map Commercial reception from 7:00 a.m. (8:00 a.m. on Sunday) to 11:30 p.m. approximately."
+  }
+ },
+ "NCE": {
+  "code": "NCE",
+  "website": "https://www.nice.aeroport.fr/",
+  "sources": [
+   "https://www.nice.aeroport.fr/acces/taxis",
+   "https://www.nice.aeroport.fr/acces/trains",
+   "https://www.nice.aeroport.fr/acces/transports-en-commun",
+   "https://www.nice.aeroport.fr/contact",
+   "https://www.nice.aeroport.fr/services/location-de-voiture/",
+   "https://www.nice.aeroport.fr/services/parking"
+  ],
+  "phone": {
+   "value": "0 820 423 333",
+   "file": "pages/contact.txt",
+   "quote": "Contactez-nous 0 820 423 333 Service 0,12 € / min + prix appel"
+  },
+  "parking": {
+   "url": "https://www.nice.aeroport.fr/services/parking",
+   "fr": "Parkings réservables en ligne avec place garantie ; les parkings économiques P8 (Terminal 1) et P9 (Terminal 2) offrent le meilleur tarif à partir de 3 jours.",
+   "file": "pages/parking.txt",
+   "quote": "Parkings économiques Pour un stationnement au meilleur tarif à partir de 3 jours Parking P8 - Terminal 1 Parking P9 - Terminal2"
+  },
+  "transfers": [
+   {
+    "kind": "tram",
+    "name": "Tramway ligne 2 Port Lympia / Centre-ville",
+    "operator": "Lignes d'Azur",
+    "to": "Nice centre-ville (station Jean Médecin) et le port (Port Lympia)",
+    "price": null,
+    "duration": "moins de 30 min",
+    "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+    "fr": "Le tram 2 part des Terminaux 1 et 2 vers le centre-ville (Jean Médecin) et le port, environ toutes les 7 à 8 minutes en semaine.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Cette ligne relie le Terminal 1 et Terminal 2 au centre-ville en moins de 30 minutes au niveau de la station \"Jean Médecin\", et le port à la station \"Port Lympia\". Une rame de tramway circule toutes les 7 à 8 minutes environ en semaine"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 12+ Hôpital Pasteur",
+    "operator": "Lignes d'Azur",
+    "to": "Nice, Promenade des Anglais, place Masséna, vieille ville",
+    "price": null,
+    "duration": null,
+    "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+    "fr": "Le bus 12+ s'arrête à « Aéroport / Promenade », à 150 m à pied du Terminal 1, et dessert la Promenade des Anglais, Masséna et la vieille ville ; pas de vente à bord.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Nice en bus 12+ HÔPITAL PASTEUR A 150 mètres à pied du Terminal 1, arrêt \"Aéroport / Promenade\" , Promenade des Anglais (M6098) en face de l’hôtel Sheraton."
+   },
+   {
+    "kind": "train",
+    "name": "TER depuis la gare de Nice Saint-Augustin",
+    "operator": "SNCF (TER)",
+    "to": "Cannes, Nice, Monaco, Menton",
+    "price": null,
+    "duration": null,
+    "url": "https://www.nice.aeroport.fr/acces/trains",
+    "fr": "La gare de Nice Saint-Augustin est à 7 minutes à pied du Terminal 1 (porte A0) ; trains Cannes - Nice - Monaco - Menton toutes les 15 minutes en semaine.",
+    "file": "pages/trains.txt",
+    "quote": "une voie dédiée aux piétons permet de rejoindre la gare en 7 minutes depuis le Terminal 1 (porte de sortie A0)."
+   },
+   {
+    "kind": "bus",
+    "name": "ZOU! Express 80 Monaco > Menton",
+    "operator": "ZOU!",
+    "to": "Monaco et Menton",
+    "price": null,
+    "duration": null,
+    "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+    "fr": "Le bus 80 part de la gare routière du Terminal 2 (niveau arrivées, quai 1) vers Monaco et Menton ; billet à acheter avant de monter.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Gare routière Terminal 2 Niveau arrivées, portes de sorties A1 ou A3. Antibes > Vallauris (82) : quai 3 Cannes (81) : quai 2 Digne (51) : quai 4 Monaco > Menton (80) : quai 1"
+   },
+   {
+    "kind": "bus",
+    "name": "ZOU! Express 81 Cannes",
+    "operator": "ZOU!",
+    "to": "Cannes",
+    "price": null,
+    "duration": null,
+    "url": "https://www.nice.aeroport.fr/acces/transports-en-commun",
+    "fr": "Le bus 81 vers Cannes part de la gare routière du Terminal 2 (niveau arrivées, quai 2) ; billet à acheter avant de monter.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Gare routière Terminal 2 Niveau arrivées, portes de sorties A1 ou A3. Antibes > Vallauris (82) : quai 3 Cannes (81) : quai 2"
+   }
+  ],
+  "taxi": {
+   "fr": "Stations de taxis officiels au niveau arrivées (Terminal 1 porte A1, Terminal 2 porte A3) ; forfait indicatif 2026 vers Nice-Centre : 32 €.",
+   "price": "32,00 € (Nice-Centre)",
+   "phone": null,
+   "file": "pages/taxis.txt",
+   "quote": "Tarifs indicatifs 2026 TTC Courses forfaitaires au départ de l’aéroport Nice-Centre : 32,00 € Cannes : 85,00 € Monaco : 95,00 € Antibes / Juan-les-Pins : 72,00 €"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Comptoirs des loueurs au niveau arrivées jusqu'à 22 h ; retrait et retour des véhicules au Car Rental Center, près du Terminal 2 derrière le parking P5.",
+   "file": "pages/location-de-voiture.txt",
+   "quote": "Le retrait et la restitution des véhicules se fait sur un espace unique situé au Car Rental Center, Terminal 2, derrière le Parking P5. Après 22h00 , nous invitons les passagers à se rendre directement au Car Rental Center ."
+  }
+ },
+ "NTE": {
+  "code": "NTE",
+  "website": "https://www.nantes.aeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "ORY": {
+  "code": "ORY",
+  "website": "https://www.parisaeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "SXB": {
+  "code": "SXB",
+  "website": "https://www.strasbourg.aeroport.fr/",
+  "sources": [
+   "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/louez-une-voiture/",
+   "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/navette-train/",
+   "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/parkings/",
+   "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/transport-a-la-demande/"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/parkings/",
+   "fr": "Cinq parkings ; pour un vol d'au moins 5 jours, le P5 coûte 64 € la semaine ; forfait week-end 35 € sur P2 et 44 € sur P3 ; réservation en ligne possible sur P2 à P5.",
+   "file": "pages/parkings.txt",
+   "quote": "Vous voyagez sur un vol sec pour une durée minimum de 5 jours : utilisez le Parking P5 64 € la semaine Forfait week-end (du vendredi 12h au lundi 12h) : 35 € sur P2 et 44 € sur P3"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Navette train Aéroport – Gare de Strasbourg",
+    "operator": "TER Grand Est",
+    "to": "Strasbourg, gare centrale",
+    "price": "3,20 € l'aller simple (billet TER seul)",
+    "duration": null,
+    "url": "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/navette-train/",
+    "fr": "Train jusqu'à 5 fois par heure depuis la gare de l'aéroport, reliée au terminal par une passerelle piétonne couverte ; billets aux distributeurs de l'aéroport et de la gare (CB acceptée).",
+    "file": "pages/navette-train.txt",
+    "quote": "Prix du billet TER seul de l'Aéroport à la Gare de Strasbourg : 3,20 € l'aller simple. Titres de transport en vente à l'Aéroport et à la Gare (distributeurs), CB acceptées."
+   },
+   {
+    "kind": "shuttle",
+    "name": "Flex'hop (transport à la demande)",
+    "operator": "Eurométropole de Strasbourg",
+    "to": "Arrêts CTS et Fluo Grand Est 67 des communes desservies (correspondance tramway)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.strasbourg.aeroport.fr/passagers/parkings-et-acces/transport-a-la-demande/",
+    "fr": "Navettes électriques sur réservation obligatoire (appli CTS, flexhop.eu ou 0 800 200 120), tous les jours de 5h à minuit, 3 arrêts à l'aéroport dont Gare Entzheim Aéroport.",
+    "file": "pages/transport-a-la-demande.txt",
+    "quote": "Le service est au prix d’un ticket simple de la CTS ou sur présentation de l’abonnement classique."
+   }
+  ],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Loueurs présents : Enterprise, Europcar, Hertz et Sixt ; si l'agence est fermée, les clés peuvent être remises au comptoir information de l'aéroport (service payant, sous conditions).",
+   "file": "pages/louez-voiture.txt",
+   "quote": "vos clés pourront vous être remises au comptoir information de l’Aéroport sous conditions (service payant, plus d’informations auprès de votre loueur) Enterprise Horaires"
+  }
+ },
+ "TLN": {
+  "code": "TLN",
+  "website": "https://www.toulon-hyeres.aeroport.fr/",
+  "sources": [
+   "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/parkings-et-tarifs",
+   "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/taxis-et-vtc",
+   "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/transports-en-commun",
+   "https://www.toulon-hyeres.aeroport.fr/fr/contacts",
+   "https://www.toulon-hyeres.aeroport.fr/fr/services/location-voitures"
+  ],
+  "phone": {
+   "value": "04 94 00 83 83",
+   "file": "pages/contacts.txt",
+   "quote": "Contacts Aéroport Toulon Hyères Boulevard de la Marine 83400 Hyères Tél : 04 94 00 83 83 Email : accueil@toulon-hyeres.aeroport.fr"
+  },
+  "parking": {
+   "url": "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/parkings-et-tarifs",
+   "fr": "Parking P1 courte durée : gratuit de 0 à 10 minutes (tarifs en vigueur au 1er avril 2025).",
+   "file": "pages/parkings-et-tarifs.txt",
+   "quote": "Tarifs Parking P1 au 1er avril 2025 Tarifs détaillés De 0min à 10min Gratuit"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne 102 Réseau Mistral",
+    "operator": "Réseau Mistral",
+    "to": "Toulon, gare SNCF / gare routière",
+    "price": null,
+    "duration": "30 min",
+    "url": "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/transports-en-commun",
+    "fr": "La ligne 102 relie l'aéroport à la gare SNCF / gare routière de Toulon, avec jusqu'à 10 allers-retours par jour en moyenne.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Toulon / 30 minutes de trajet - via Gare SNCF/gare routière de Toulon (ligne n°102) Jusqu'à 10 Aller/Retour par jour assurés en moyenne (un peu plus en été) sur la ligne 102."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 63 Réseau Mistral",
+    "operator": "Réseau Mistral",
+    "to": "Hyères, port et centre-ville",
+    "price": null,
+    "duration": "10 min",
+    "url": "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/transports-en-commun",
+    "fr": "La ligne 63 rejoint Hyères en 10 minutes via le port et le centre-ville.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Hyères / 10 minutes de trajet - via le port et le centre-ville (ligne n°63)"
+   },
+   {
+    "kind": "bus",
+    "name": "ZOU! Toulon - Saint-Tropez",
+    "operator": "ZOU!",
+    "to": "Le Lavandou, Cavalaire, Saint-Tropez",
+    "price": "2,20 €",
+    "duration": null,
+    "url": "https://www.toulon-hyeres.aeroport.fr/fr/acces-parkings/transports-en-commun",
+    "fr": "La ligne départementale ZOU! assure un aller-retour quotidien Toulon - Aéroport - Le Lavandou - Saint-Tropez ; tarif unique 2,20 € le trajet.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Tarif unique: 2,20 € par trajet - 15,40 € pour 10 trajets"
+   }
+  ],
+  "taxi": {
+   "fr": "Station de taxis à l'extérieur de l'aérogare, au niveau du hall arrivée ; réservations auprès des taxis d'Hyères.",
+   "price": null,
+   "phone": "+33 (0) 4 94 00 60 00",
+   "file": "pages/taxis-et-vtc.txt",
+   "quote": "à la station taxis située à l'extérieur de l'aérogare au niveau du Hall Arrivée. Accueil, confort, discrétion et sécurité vous sont garantis. Pas d'inquiétude, tous les véhicules sont climatisés! Réservations et renseignements Tél : +33 (0) 4 94 00 60 00"
+  },
+  "rideHailing": {
+   "fr": "Un service de VTC est proposé via Le Grand Varois Transports, sur réservation (standard 24 h/24).",
+   "file": "pages/taxis-et-vtc.txt",
+   "quote": "Vous disposez également d'un service de VTC Le Grand Varois Transports « portail de réservation de transport de personnes à choix multiples » Informations et réservations : contact@legrandvaroistransports.fr Tel: +33 (0)4 94 31 10 10 (standard 24/24)"
+  },
+  "carRental": {
+   "fr": "Quatre loueurs sont présents à l'aéroport : Sixt, Hertz / Thrifty / Dollar, Europcar et Enterprise.",
+   "file": "pages/location-voitures.txt",
+   "quote": "Lorsque vous voyagez par l’aéroport Toulon Hyères, quatre loueurs de véhicules sont à votre disposition pour satisfaire vos besoins de mobilité durant la durée de votre séjour ."
+  }
+ },
+ "TLS": {
+  "code": "TLS",
+  "website": "https://www.toulouse.aeroport.fr/",
+  "sources": [
+   "https://www.toulouse.aeroport.fr/contact",
+   "https://www.toulouse.aeroport.fr/transports-et-acces/liaisons-bus",
+   "https://www.toulouse.aeroport.fr/transports-et-acces/location-de-voitures",
+   "https://www.toulouse.aeroport.fr/transports-et-acces/parkings",
+   "https://www.toulouse.aeroport.fr/transports-et-acces/taxis",
+   "https://www.toulouse.aeroport.fr/transports-et-acces/transports-en-commun"
+  ],
+  "phone": {
+   "value": "0825 380 000",
+   "file": "pages/contact.txt",
+   "quote": "Localisation : Niveau Arrivées - Hall C Téléphone : 0825 380 000 (0,18€/ min + prix appel)"
+  },
+  "parking": {
+   "url": "https://store.toulouse.aeroport.fr/fr/taxons/catalogue/parking",
+   "fr": "Parkings officiels réservables en ligne : Express gratuit de 0 à 10 min, Eco (navette, 10-15 min) dès 49,50 € les 3 jours, Proxi (2-7 min à pied) dès 48,20 € les 2 jours.",
+   "file": "pages/parkings.txt",
+   "quote": "Express 1-3 min by walk 0 à 10 min: Gratuit Eco 10 -15 min by shuttle 3 jours à partir de : 49,50€ Premium 1 min by walk 2 jours à partir de : 55,30€ Proxi 2 - 7 min by walk 2 jours à partir de : 48,20€"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette Aéroport",
+    "operator": "Tisséo",
+    "to": "Toulouse centre-ville et gare Matabiau",
+    "price": "9€",
+    "duration": null,
+    "url": "https://www.toulouse.aeroport.fr/transports-et-acces/transports-en-commun",
+    "fr": "Arrêt au rez-de-chaussée, porte C2, niveau Arrivées ; un départ toutes les 15 minutes, trajet de moins de 25 minutes selon la circulation, paiement par carte possible à bord.",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Tarifs : 1 déplacement : 9€ (Paiement par carte bancaire possible à bord) Tous les titres navette aéroport permettront également de voyager sur l’ensemble du réseau métro-tram-bus Tisséo."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus ligne 30 (Aéroport - MEETT)",
+    "operator": "Tisséo",
+    "to": "Blagnac, arrêt Odyssud-Ritouret (correspondance tram T1)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.toulouse.aeroport.fr/transports-et-acces/transports-en-commun",
+    "fr": "Pendant la fermeture du tram T2, la ligne 30 relie l'aéroport au tram T1 à l'arrêt Odyssud-Ritouret (Blagnac).",
+    "file": "pages/transports-en-commun.txt",
+    "quote": "Depuis le 5 juin 2023 et durant toute la période de fermeture du tramway T2,le trajet de la ligne de bus 30 est modifié pour se connecter à la ligne de tramway T1 (arrêt Odyssud-Ritouret à Blagnac)"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne Toulouse-Andorre",
+    "operator": "Andbus",
+    "to": "Andorre (Pas de la Case, Soldeu, Encamp, Andorre-la-Vieille)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.toulouse.aeroport.fr/transports-et-acces/liaisons-bus",
+    "fr": "Car longue distance desservant la gare Matabiau, l'aéroport puis l'Andorre.",
+    "file": "pages/liaisons-bus.txt",
+    "quote": "Ligne Toulouse-Andorre Trajet Villes desservies : Gare routière et SNCF Matabiau > Aéroport Toulouse-Blagnac > Pas de la Case > Soldeu > Encamp > Andorre La Vieille"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis au rez-de-chaussée, niveau Arrivées, entre les portes B3 et C1 ; forfaits TTC vers Toulouse de 15 € (zone 1) à 47 € (zone 4) ; réservation possible via la centrale d'appel de l'aéroport.",
+   "price": "Toulouse Zone 1 : 15€",
+   "phone": null,
+   "file": "pages/taxis.txt",
+   "quote": "Tarifs T.T.C pour les courses forfaitisées : Aéroport de Toulouse-Blagnac - Toulouse Zone 1 : 15€ Aéroport de Toulouse-Blagnac - Toulouse Zone 2 : 26€ Aéroport de Toulouse-Blagnac - Toulouse Zone 3 : 37€ Aéroport de Toulouse-Blagnac - Toulouse Zone 4 : 47€"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "6 loueurs sont présents sur la plateforme de l'aéroport.",
+   "file": "pages/location-de-voitures.txt",
+   "quote": "Louez votre véhicule au départ de l'Aéroport Toulouse-Blagnac avec l'un des nos 6 opérateurs présents sur la plateforme."
+  }
+ }
+}

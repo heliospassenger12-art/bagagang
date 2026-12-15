@@ -188,8 +188,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - « Aller à l'aéroport » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
   `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.
   Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;
-  jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms et coordonnées seulement ; liens =
-  Plans / Google Maps ou recherche neutre). Le trajet ajouté au planning est PRIVÉ et ne concerne que la personne
+  jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms, pays et coordonnées ; liens =
+  Plans / Google Maps ou recherche neutre). Les infos OFFICIELLES (navettes, taxis, VTC, loueurs, parkings, téléphone)
+  sont dans `src/data/airportInfo.ts`, GÉNÉRÉ depuis les sites des aéroports avec citation vérifiée mot pour mot
+  (`docs/aeroports/`) : ne jamais l'éditer à la main ni le compléter de mémoire ; `AirportInfoCard` rappelle la date. Le trajet ajouté au planning est PRIVÉ et ne concerne que la personne
   (`addAccessTripToPlanning`, sur un vol qu'elle voit, arrivée au plus tard au décollage). Point de départ et voiture
   sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul), comme « Je connais le trajet »
   (`airportAccessOff` : la carte n'est plus proposée, interrupteur dans « Mon profil » pour la remettre). Tests : `src/services/airportAccess.test.ts`.

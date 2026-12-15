@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { AIRPORT_INFO } from '@/data/airportInfo';
 import { AIRPORTS } from '@/data/airports';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -16,11 +17,13 @@ import {
   phraseLanguageFor,
   type PhraseLanguage,
 } from '@/domain/arrival';
+import { airportInfoOf, hasAccessInfo } from '@/domain/airportInfo';
 import { appleMapsDirectionsUrl, googleMapsDirectionsUrl, type GeoPoint, type TravelMode } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import type { PlanEvent } from '@/domain/types';
 import { ItemUnavailable } from '@/features/planning/ItemUnavailable';
 import { goBackOr, planEventPath, planningPath } from '@/features/planning/planDisplay';
+import { AirportInfoCard } from '@/features/airport/AirportInfoCard';
 import { TripUnavailable } from '@/features/trip';
 import { transportPath } from '@/features/transport';
 import { t } from '@/i18n';
@@ -80,6 +83,7 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
       ? { latitude: lodging.latitude, longitude: lodging.longitude }
       : null;
   const place = airport?.name ?? (event.endLocation || '');
+  const official = airportInfoOf(airport?.code, AIRPORT_INFO);
 
   const openLink = async (url: string) => {
     if (await openMapLink(url)) haptics.light();
@@ -152,6 +156,9 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
             </Text>
           )}
         </View>
+
+        {/* --- Ce que dit le site officiel de l'aéroport d'arrivée ------------ */}
+        {official && hasAccessInfo(official) ? <AirportInfoCard info={official} direction="from" testID="arrival-official" /> : null}
 
         {/* --- Taxis, VTC, trains (écran « Comment se déplacer ici ? ») ---- */}
         <Card padding="sm">

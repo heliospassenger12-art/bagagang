@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { AIRPORT_INFO } from '@/data/airportInfo';
 import { AIRPORTS } from '@/data/airports';
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -18,6 +19,7 @@ import {
   type AccessMode,
   type Airport,
 } from '@/domain/airportAccess';
+import { airportInfoOf, hasAccessInfo } from '@/domain/airportInfo';
 import { formatTime, zonedDayOf } from '@/domain/dates';
 import { appleMapsRouteUrl, googleMapsRouteUrl, type GeoPoint } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
@@ -53,6 +55,7 @@ import {
   useToast,
 } from '@/ui';
 
+import { AirportInfoCard } from './AirportInfoCard';
 import { accessNotes, approxMoney, costLines, decimalText, durationLabel, parseDecimal } from './airportModel';
 
 /** « Aller à l'aéroport » depuis la fiche d'un vol : heure de départ conseillée, essence, péages, parking. */
@@ -197,6 +200,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     value: item.code,
     label: t('airport.airportOption', { code: item.code, name: item.name }),
   }));
+  const official = airportInfoOf(airport?.code, AIRPORT_INFO);
   const fuelText = fuelValue !== null ? formatMoney(Math.round(fuelValue * 100), currency) : '—';
 
   return (
@@ -377,7 +381,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
               fullWidth
               testID="airport-route"
             />
-            {mode === 'car' ? (
+            {mode === 'car' && !official?.parkingUrl ? (
               <Button
                 title={t('airport.parkings')}
                 icon="car-outline"
@@ -408,6 +412,11 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
               testID="airport-add"
             />
           </View>
+        ) : null}
+
+        {/* --- Ce que dit le site officiel de l'aéroport ----------------------- */}
+        {official && (hasAccessInfo(official) || official.parkingUrl) ? (
+          <AirportInfoCard info={official} direction="to" showParking={mode === 'car'} testID="airport-official" />
         ) : null}
       </View>
 

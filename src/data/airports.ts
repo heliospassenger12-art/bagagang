@@ -1,7 +1,7 @@
 /**
  * Aéroports connus de « Aller à l'aéroport » : code IATA, nom et position du terminal (coordonnées
  * publiques, à quelques centaines de mètres près : assez pour une estimation de trajet).
- * Aucun prix, numéro ni lien ici : ils viendront aéroport par aéroport, vérifiés sur le site officiel.
+ * Aucun prix, numéro ni lien ici : les infos officielles vérifiées sont dans `airportInfo.ts`.
  * `country` : code pays ISO à 2 lettres (langue des phrases utiles, numéro d'urgence 112).
  * `aliases` : mots simplifiés (sans accents, minuscules) qui désignent l'aéroport dans un lieu saisi.
  */

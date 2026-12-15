@@ -177,5 +177,12 @@ Sur la fiche d'un vol, d'un train ou d'un bateau : « Aide-moi » ou « On se d�
 Limites : la langue et le 112 ne sont devinés que pour les vols vers un aéroport connu (sinon anglais, pas de 112) ;
 la traduction en direct DANS BagaGang demandera un « development build » (module natif absent d'Expo Go).
 
-Étape suivante proposée : les infos officielles de chaque aéroport (à recopier depuis leurs sites, avec votre accord
-pour l'accès réseau), puis importer un billet depuis Wallet (demande un compte développeur Apple).
+## Infos officielles des aéroports (fait le 15 décembre 2026)
+
+13 aéroports sur 21 ont leurs navettes, trains, bus, taxis (forfaits), VTC, loueurs, parkings officiels et téléphone,
+recopiés depuis leur site et vérifiés (voir `docs/aeroports/README.md`). Visibles dans « Aller à l'aéroport »
+(« Rejoindre l'aéroport ») et « Je suis arrivé » (« Depuis l'aéroport »).
+Manquent (sites protégés ou injoignables) : Paris-CDG, Orly, Bruxelles, Rome, Lisbonne, Nantes, Ajaccio, Bastia.
+À refaire une fois par an : les prix changent.
+
+Étape suivante proposée : importer un billet depuis Wallet (demande un compte développeur Apple).
