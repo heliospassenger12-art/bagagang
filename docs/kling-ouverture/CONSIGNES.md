@@ -20,19 +20,35 @@ demande dans le texte. Ainsi le nom final est net et exact.
 Directive validée : les personnages doivent être **exactement ceux de l'image de départ** (même dessin, mêmes
 vêtements, mêmes sacs), aspirés par la valise corail **dans un tourbillon**. Animation catchy, fun et dynamique.
 
-> Keep the exact same four characters, art style, colors, clothes, backpacks and cream background as the first
-> frame: flat 2D hand-drawn illustration with soft paper grain, no redesign of any character.
-> The coral suitcase on the right suddenly pops open its lid and starts spinning, creating a powerful swirling
-> whirlwind vortex of cream wind and dotted swirl lines. The four travelers are pulled off their feet one after
-> another, laughing, the map flying away, spinning in a fast spiral around the suitcase and getting sucked inside
-> it, shrinking as they go in. The palm tree and the teal suitcase wobble in the wind. The coral suitcase slams shut,
-> bounces once, then blasts off upward like a small airplane, leaving a thick puffy white smoke trail that swirls and
-> gathers into one big fluffy white cloud in the center, matching the last frame exactly.
-> Very dynamic, snappy, joyful cartoon motion, squash and stretch, fast pacing, smooth camera, no extra characters,
-> no text other than the last frame.
+Prompt final, prêt à lancer (à copier tel quel) :
+
+> STYLE LOCK: keep the exact same four characters as the first frame, pixel-faithful: same faces, hair, skin
+> tones, clothes, backpacks, shoes and proportions; same flat 2D hand-drawn illustration style with soft paper grain,
+> same muted teal, coral, sand and navy palette, same warm cream background. Do not redesign, add or remove anyone.
+>
+> 0.0s: the four friends look up from the map, surprised and excited. The coral suitcase on the right pops its lid
+> open with a bouncy squash and starts spinning on its wheels.
+> 0.5s: a playful swirling whirlwind bursts out of it: spiral wind ribbons in cream and teal, dotted swirl lines like
+> the paper plane trail, a few leaves from the palm tree.
+> 0.8s: the travelers are lifted off their feet one after another, laughing, arms up, the map flapping away; they
+> spin in a fast tight spiral around the suitcase, stretching and shrinking, and get sucked inside one by one with a
+> little pop. The palm tree and the teal suitcase wobble in the wind.
+> 1.9s: the coral suitcase slams shut, squashes, hops once, then blasts off upward like a small airplane, leaving a
+> thick puffy white smoke trail.
+> 2.4s: the smoke trail curls and gathers into one big fluffy white cloud in the center, landing exactly on the last
+> frame.
+>
+> Motion: snappy, bouncy, joyful cartoon animation with strong squash and stretch and clear arcs, fast pacing, smooth
+> locked camera, no camera shake, no motion blur smear, no extra text, no logos, no new characters.
 
 Mode de consigne conseillé : `precision` (Kling suit la consigne au plus près). Si le brouillon ne garde pas les
 personnages à l'identique, refaire avec le mode `director`.
+
+## Paramètres exacts au lancement
+
+`model: kling_4_5_preview`, `duration: 3`, `aspect_ratio: 9:16`, `prompt_mode: precision`,
+`medias: depart.png (start_image), arrivee.png (end_image)`, brouillon : `draft: true`, `resolution: 480p`.
+Version finale : `draft_job_id` = le brouillon validé, `resolution: 1080p`.
 
 ## Étapes après la recharge
 

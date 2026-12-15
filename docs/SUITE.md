@@ -114,3 +114,10 @@ Parcours envisagé : l'utilisateur choisit un album → l'app propose une sélec
 vers un petit serveur qui pilote Higgsfield → la vidéo revient dans l'album, **privée par défaut**, et l'utilisateur décide
 ensuite de la partager. Deux règles à garder : seuls les médias que l'utilisateur a le droit de diffuser sont envoyés
 (`canBroadcastMedia`), et l'envoi de photos vers un service extérieur demande un accord explicite.
+
+## Vidéo d'ouverture BagaGang (en attente de crédits Higgsfield)
+
+Tout est prêt dans `docs/kling-ouverture/` (images de départ et d'arrivée, prompt final, paramètres exacts).
+Directive validée : les personnages de l'illustration d'accueil, identiques, aspirés par la valise corail dans un
+tourbillon, la valise décolle, BagaGang apparaît dans le nuage de fumée. Catchy, fun, dynamique, 2 s maximum dans l'app.
+Coût : 3 crédits (brouillon 480p) puis 7,5 crédits (1080p). Dès la recharge : lancer le brouillon et le montrer.
