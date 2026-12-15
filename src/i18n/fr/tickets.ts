@@ -26,9 +26,22 @@ export const tickets = {
     inPlanning: 'Au planning',
     cardLabel: '{type}, {title}, {when}',
   },
+  walletImport: {
+    title: 'Importer depuis Wallet',
+    step1: 'Dans l’app Cartes (Wallet), ouvrez le billet et touchez « ••• ».',
+    step2: 'Touchez « Partager la carte », puis « Enregistrer dans Fichiers ».',
+    step3: 'Revenez ici et choisissez le fichier : BagaGang remplit le billet tout seul.',
+    pick: 'Choisir le fichier',
+    screenshot: 'Importer une capture d’écran',
+    noShare:
+      'Pas de « Partager la carte » ? Certaines compagnies l’empêchent : faites une capture d’écran du billet, BagaGang lit son QR code. Le fichier .pkpass reçu par e-mail marche aussi.',
+    why: 'Pourquoi ce détour ? Apple ne laisse aucune app lire les cartes rangées dans Wallet, sauf celles qu’elle a créées. La carte reste aussi dans Wallet.',
+  },
   source: {
     title: 'Nouveau billet',
     intro: 'D’où vient ce billet ?',
+    wallet: 'Depuis Apple Wallet',
+    walletHint: 'Carte d’embarquement, billet de train ou de concert',
     document: 'Importer un PDF ou une carte .pkpass',
     documentHint: 'Depuis Fichiers, iCloud ou une pièce jointe enregistrée',
     library: 'Choisir une image',

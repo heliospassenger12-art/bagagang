@@ -192,4 +192,13 @@ Les phrases utiles restent en anglais là où la langue n'est pas embarquée (pa
 Macédoine du Nord, Islande). Traductions faites sans locuteur natif : à faire relire si possible.
 À refaire une fois par an : les prix changent.
 
-Étape suivante proposée : importer un billet depuis Wallet (demande un compte développeur Apple).
+## Importer un billet depuis Wallet (fait, sans compte)
+
+« Nouveau billet » → « Depuis Apple Wallet » : un guide en trois étapes (dans Cartes, « ••• » → « Partager la carte » →
+« Enregistrer dans Fichiers »), puis « Choisir le fichier ». BagaGang lit la carte .pkpass sur le téléphone et remplit
+le billet (trajet, date, place, n° de vol, porte, passager, QR code). Le vol ajouté au planning a aussitôt « Aller à
+l'aéroport » et « Je suis arrivé ». Repli si la compagnie interdit le partage : capture d'écran (le QR code est lu).
+
+Limite d'Apple, même AVEC un compte développeur : aucune app ne peut lire les cartes rangées dans Wallet, sauf celles
+qu'elle a créées. Pour aller plus vite plus tard (development build) : recevoir directement la carte via « Partager →
+BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Developer + serveur de signature, voir plus haut).

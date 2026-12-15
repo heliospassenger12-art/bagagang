@@ -3,7 +3,9 @@
  *
  * Ce qui marche déjà, sans ce fichier : un .pkpass REÇU d'une compagnie peut
  * être ouvert avec `previewDocument` / `shareDocument` (documents.ts), et iOS
- * propose alors lui-même de l'ajouter à Wallet.
+ * propose alors lui-même de l'ajouter à Wallet. Dans l'autre sens, une carte
+ * déjà dans Wallet s'importe en fichier (`WalletImportSheet` guide la personne) :
+ * iOS ne laisse aucune app lire directement les cartes de Wallet.
  *
  * Ce qui manque pour créer NOS propres passes à partir d'un billet :
  * 1. Un compte Apple Developer (payant) avec un « Pass Type ID » et son

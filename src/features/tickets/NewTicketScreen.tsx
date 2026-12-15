@@ -18,6 +18,7 @@ import { passToTicketDraft, readPkpass } from '@/services/pkpass';
 import { Card, Divider, Icon, ListRow, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { TicketForm } from './TicketForm';
+import { WalletImportSheet } from './WalletImportSheet';
 import { detectFromImage, detectFromPass, detectFromPdf, emptyDetection, type TicketDetection } from './ticketModel';
 
 type Source = 'document' | 'library' | 'camera';
@@ -51,6 +52,9 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   const [detection, setDetection] = useState<TicketDetection>(emptyDetection);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [walletOpen, setWalletOpen] = useState(false);
+  // Choix fait dans la feuille Wallet : le sélecteur ne s'ouvre qu'une fois la feuille fermée.
+  const afterWallet = useRef<Source | null>(null);
 
   // Fichier importé mais billet jamais enregistré (retour arrière) : on ne laisse pas traîner la copie.
   const pendingFile = useRef<string | null>(null);
@@ -158,6 +162,16 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
         <Text variant="title2">{t('tickets.source.intro')}</Text>
         <Card padding="none">
           <ListRow
+            title={t('tickets.source.wallet')}
+            subtitle={t('tickets.source.walletHint')}
+            left={bubble('wallet-outline')}
+            onPress={() => setWalletOpen(true)}
+            disabled={busy}
+            chevron
+            testID="ticket-source-wallet"
+          />
+          <Divider inset={spacing.lg} />
+          <ListRow
             title={t('tickets.source.document')}
             subtitle={t('tickets.source.documentHint')}
             left={bubble('document-attach-outline')}
@@ -229,6 +243,23 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
           </Text>
         </View>
       </View>
+      <WalletImportSheet
+        visible={walletOpen}
+        onClose={() => setWalletOpen(false)}
+        onPickFile={() => {
+          afterWallet.current = 'document';
+          setWalletOpen(false);
+        }}
+        onPickScreenshot={() => {
+          afterWallet.current = 'library';
+          setWalletOpen(false);
+        }}
+        onClosed={() => {
+          const next = afterWallet.current;
+          afterWallet.current = null;
+          if (next) void pick(next);
+        }}
+      />
     </Screen>
   );
 }
