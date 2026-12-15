@@ -31,7 +31,7 @@ export const partners = {
       'BagaGang est gratuit. Voici, en toute transparence, comment les lieux vous sont proposés et comment l’app pourra gagner de l’argent sans vous faire payer.',
     rankingTitle: 'Le classement',
     ranking:
-      'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 3 étoiles), la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés.',
+      'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 5 étoiles), la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés.',
     starsTitle: 'Les étoiles',
     stars:
       'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles.',

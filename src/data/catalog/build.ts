@@ -15,8 +15,8 @@ export interface PlaceExtras {
   pn?: string;
   /** Horaires indicatifs. */
   h: string;
-  /** Coup de cœur Escale : 1 à 3 étoiles (sélection de la rédaction). */
-  s: 1 | 2 | 3;
+  /** Coup de cœur Escale : 1 à 5 étoiles (sélection de la rédaction). */
+  s: 1 | 2 | 3 | 4 | 5;
   /** Adresse. */
   a: string;
   /** Réservation conseillée. */

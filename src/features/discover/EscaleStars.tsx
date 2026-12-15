@@ -11,7 +11,7 @@ export interface EscaleStarsProps {
 }
 
 /**
- * Note « Coup de cœur Escale » (1 à 3 étoiles, sélection de la rédaction). Un lieu d'OpenStreetMap
+ * Note « Coup de cœur Escale » (1 à 5 étoiles, sélection de la rédaction). Un lieu d'OpenStreetMap
  * n'a pas de note : on l'écrit clairement plutôt que d'afficher des étoiles vides.
  */
 export function EscaleStars({ place, long = false }: EscaleStarsProps) {
@@ -31,7 +31,7 @@ export function EscaleStars({ place, long = false }: EscaleStarsProps) {
       accessibilityRole="text"
       accessibilityLabel={t('discover.stars.a11y', { count })}>
       <View style={styles.row}>
-        {[1, 2, 3].map((index) => (
+        {[1, 2, 3, 4, 5].map((index) => (
           <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" />
         ))}
       </View>

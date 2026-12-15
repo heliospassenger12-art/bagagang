@@ -57,7 +57,7 @@ export interface Place extends GeoPoint {
   description: string;
   address: string;
   /** Coup de cœur Escale (sélection éditoriale), `null` pour OpenStreetMap. */
-  escaleStars: 1 | 2 | 3 | null;
+  escaleStars: 1 | 2 | 3 | 4 | 5 | null;
   /** Réservation conseillée. */
   bookingAdvised: boolean;
   source: PlaceSource;
@@ -173,7 +173,8 @@ export function scorePlace(
 
   const matchPart = people.length > 0 ? likedBy.length / people.length : 0.5;
   // Un lieu d'OpenStreetMap n'a pas de note : on le place « au milieu », jamais devant un coup de cœur.
-  const starPart = place.escaleStars ? place.escaleStars / 3 : 0.3;
+  // 5 étoiles = 1 ; 1 étoile = 0.
+  const starPart = place.escaleStars ? (place.escaleStars - 1) / 4 : 0.3;
   const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 20 * starPart + 15 * distancePart + (wishedBy.length > 0 ? 10 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy };
@@ -302,7 +303,7 @@ export function mealSuggestions(
         const base = scorePlace(place, profiles, distanceMeters, radiusMeters / 1000);
         // Pour un repas, la note Escale compte autant que les goûts : on veut les MEILLEURES adresses.
         const stars = place.escaleStars ?? 0;
-        const score = Math.round(base.score * 0.6 + stars * 12 + (1 - distanceMeters / radiusMeters) * 4);
+        const score = Math.round(base.score * 0.6 + Math.max(0, stars - 1) * 9 + (1 - distanceMeters / radiusMeters) * 4);
         return { place, distanceMeters, ...base, score: Math.min(100, score) };
       })
       .filter((entry) => entry.distanceMeters <= radiusMeters);

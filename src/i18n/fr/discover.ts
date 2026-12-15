@@ -57,7 +57,7 @@ export const discover = {
 
   stars: {
     label: 'Coup de cœur Escale',
-    a11y: 'Coup de cœur Escale : {count} sur 3',
+    a11y: 'Coup de cœur Escale : {count} sur 5',
     explain:
       'Les étoiles « Coup de cœur Escale » sont une sélection de la rédaction d’Escale, pas des avis de clients.',
     osm: 'Lieu OpenStreetMap · sans note',

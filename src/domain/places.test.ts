@@ -40,7 +40,7 @@ describe('catalogue', () => {
       for (const place of catalogPlacesOf(city.key)) {
         // Ostie (plage et site antique) est la plus lointaine : environ 25 km du centre de Rome.
         expect(haversineMeters(city.center, place)).toBeLessThan(30_000);
-        expect([1, 2, 3]).toContain(place.escaleStars);
+        expect([1, 2, 3, 4, 5]).toContain(place.escaleStars);
         expect(place.themes.length).toBeGreaterThan(0);
         expect(place.description.length).toBeGreaterThan(20);
       }
