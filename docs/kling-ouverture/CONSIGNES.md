@@ -17,17 +17,26 @@ demande dans le texte. Ainsi le nom final est net et exact.
 
 ## Consigne (prompt)
 
-> Flat 2D hand-drawn illustration style with soft paper grain, warm cream background, exactly matching the first
-> frame. The four young travelers stop looking at the map, look at each other with excited smiles, then one after
-> another they hop playfully into the big coral suitcase, which shrinks them as they dive in. The coral suitcase
-> zips itself shut, wobbles, then blasts off upward like a small airplane, leaving a thick puffy white smoke trail
-> behind it. The smoke trail swirls and gathers into one big fluffy white cloud in the center of the frame, while the
-> suitcase disappears in the sky. The cloud settles and the wordmark appears inside it, exactly as in the last frame.
-> Smooth, snappy, joyful cartoon motion, fast pacing, no camera shake, no extra characters, no extra text.
+Directive validée : les personnages doivent être **exactement ceux de l'image de départ** (même dessin, mêmes
+vêtements, mêmes sacs), aspirés par la valise corail **dans un tourbillon**. Animation catchy, fun et dynamique.
+
+> Keep the exact same four characters, art style, colors, clothes, backpacks and cream background as the first
+> frame: flat 2D hand-drawn illustration with soft paper grain, no redesign of any character.
+> The coral suitcase on the right suddenly pops open its lid and starts spinning, creating a powerful swirling
+> whirlwind vortex of cream wind and dotted swirl lines. The four travelers are pulled off their feet one after
+> another, laughing, the map flying away, spinning in a fast spiral around the suitcase and getting sucked inside
+> it, shrinking as they go in. The palm tree and the teal suitcase wobble in the wind. The coral suitcase slams shut,
+> bounces once, then blasts off upward like a small airplane, leaving a thick puffy white smoke trail that swirls and
+> gathers into one big fluffy white cloud in the center, matching the last frame exactly.
+> Very dynamic, snappy, joyful cartoon motion, squash and stretch, fast pacing, smooth camera, no extra characters,
+> no text other than the last frame.
+
+Mode de consigne conseillé : `precision` (Kling suit la consigne au plus près). Si le brouillon ne garde pas les
+personnages à l'identique, refaire avec le mode `director`.
 
 ## Étapes après la recharge
 
-1. Un brouillon en 480p (3 crédits) pour valider le mouvement avec vous.
+1. Un brouillon en 480p (3 crédits) pour valider le mouvement et vérifier que les personnages sont identiques.
 2. Si le brouillon vous plaît, sa version finale en 1080p, à partir du même brouillon. Sinon, une nouvelle tentative
    avec la consigne ajustée.
 3. Dans l'app : la vidéo accélérée à 2 s, sans son, jouée par-dessus l'app au premier affichage (`expo-video`, déjà
