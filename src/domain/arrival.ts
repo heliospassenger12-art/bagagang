@@ -2,7 +2,7 @@
  * « Je suis arrivé » : où l'on arrive (aéroport, pays), quelle langue parler, quel logement rejoindre,
  * et si le 112 (urgences) marche là-bas. Logique pure, sans React.
  */
-import { airportNear, foldText, type Airport } from './airportAccess';
+import { airportCodeMatches, airportNear, foldText, type Airport } from './airportAccess';
 import type { GeoPoint } from './itinerary';
 import type { ISODateTime, PlanEvent, PlanEventType } from './types';
 
@@ -32,10 +32,10 @@ export function lastAirportInText(text: string, airports: readonly Airport[]): A
       bestAt = at;
     }
   };
-  for (const match of text.matchAll(/\b[A-Z]{3}\b/g)) {
-    const airport = airports.find((item) => item.code === match[0]);
+  for (const match of airportCodeMatches(text)) {
+    const airport = airports.find((item) => item.code === match.code);
     // Positions ramenées à 0..1 : codes (texte brut) et noms (texte simplifié) restent comparables.
-    if (airport) consider(airport, (match.index ?? 0) / text.length);
+    if (airport) consider(airport, match.index / text.length);
   }
   const folded = ` ${foldText(text)} `;
   for (const airport of airports) {

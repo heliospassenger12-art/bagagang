@@ -57,10 +57,19 @@ export function airportNear(point: GeoPoint | null, airports: readonly Airport[]
  * Aéroport cité dans un texte : son code IATA en MAJUSCULES (« vol MRS → FCO ») ou l'un de ses noms
  * (« Aéroport de Marseille »). Le premier cité l'emporte (c'est le départ). `null` sinon.
  */
+/**
+ * Codes de 3 lettres en majuscules d'un texte. Un texte « crié » (un mot de 4 majuscules ou plus,
+ * ex. « LA VIE EN ROSE ») n'en donne aucun : « VIE », « LUX » y seraient des mots, pas des aéroports.
+ */
+export function airportCodeMatches(text: string): { code: string; index: number }[] {
+  if (/\b[A-Z]{4,}\b/.test(text)) return [];
+  return [...text.matchAll(/\b[A-Z]{3}\b/g)].map((match) => ({ code: match[0], index: match.index ?? 0 }));
+}
+
 export function airportInText(text: string, airports: readonly Airport[]): Airport | null {
   if (!text) return null;
   let best: { airport: Airport; index: number } | null = null;
-  const codes = text.match(/\b[A-Z]{3}\b/g) ?? [];
+  const codes = airportCodeMatches(text).map((match) => match.code);
   for (const code of codes) {
     const airport = airports.find((item) => item.code === code);
     const index = text.indexOf(code);

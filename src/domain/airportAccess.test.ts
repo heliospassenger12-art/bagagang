@@ -36,6 +36,10 @@ describe('trouver l’aéroport de départ', () => {
     expect(airportInText('Paris Orly puis Rome', AIRPORTS)?.code).toBe('ORY');
     // Un mot en minuscules n'est pas un code ; un sigle inconnu non plus.
     expect(airportInText('rendez-vous mrs dupont, SNCF', AIRPORTS)).toBeNull();
+    expect(airportInText('Vol CDG → VIE', AIRPORTS)?.code).toBe('CDG');
+    expect(airportInText('Soirée LA VIE EN ROSE', AIRPORTS)).toBeNull();
+    expect(airportInText('Départ de Varsovie', AIRPORTS)?.code).toBe('WAW');
+    expect(airportInText('Week-end à Nicosie', AIRPORTS)?.code).toBe('LCA');
   });
   it('point, puis lieu, puis titre', () => {
     expect(departureAirportOf({ latitude: null, longitude: null, location: '', title: 'Vol Nice → Rome' }, AIRPORTS)?.code).toBe('NCE');

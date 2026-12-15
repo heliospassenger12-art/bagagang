@@ -1,7 +1,7 @@
 """verified.json -> src/data/airportInfo.ts (seules les infos vérifiées)."""
 import json, re, sys
-ROOT = '/tmp/claude-0/s/436122959025/scratchpad/aero-src'
-COUNTRY = {'GVA': 'CH', 'BRU': 'BE', 'FCO': 'IT', 'LIS': 'PT', 'BCN': 'ES', 'MAD': 'ES'}
+ROOT = '/tmp/claude-0/s/436122959025/scratchpad/aero-src'  # dossier de travail : à adapter
+COUNTRY = {'GVA': 'CH', 'BRU': 'BE', 'FCO': 'IT', 'LIS': 'PT', 'BCN': 'ES', 'MAD': 'ES', 'AMS':'NL','BER':'DE','VIE':'AT','BRN':'CH','LHR':'GB','LGW':'GB','DUB':'IE','CPH':'DK','OSL':'NO','ARN':'SE','HEL':'FI','KEF':'IS','TLL':'EE','RIX':'LV','VNO':'LT','WAW':'PL','PRG':'CZ','BTS':'SK','BUD':'HU','LJU':'SI','ZAG':'HR','SJJ':'BA','BEG':'RS','TGD':'ME','TIA':'AL','SKP':'MK','PRN':'XK','SOF':'BG','OTP':'RO','RMO':'MD','ATH':'GR','MLA':'MT','LCA':'CY','LUX':'LU'}
 data = json.load(open(f'{ROOT}/verified.json', encoding='utf-8'))
 def dial(label, code):
     if not label: return None
@@ -11,6 +11,19 @@ def dial(label, code):
     if s.startswith('00'): return '+' + d[2:]
     if COUNTRY.get(code, 'FR') == 'FR' and re.fullmatch(r'0[1-9]\d{8}', d): return '+33' + d[1:]
     return None
+def frdur(v):
+    """Durée affichée en français ; les chiffres restent ceux de la page officielle."""
+    v = clean(v)
+    v = re.sub(r'^knapp\s+', 'près de ', v)
+    v = re.sub(r'^~\s*', 'environ ', v)
+    v = re.sub(r'(\d)\s*-\s*(\d)', r'\1 à \2', v)
+    v = re.sub(r'\s*(minutes|minute|mins|Minuten|Min\.)$', ' min', v)
+    return v
+def frprice(v):
+    v = clean(v)
+    # « 1,200 » à l'anglaise = mille deux cents : écrit « 1 200 » à la française.
+    v = re.sub(r'(\d),(\d{3})(?!\d)', r'\1 \2', v)
+    return v.replace('Albanian Lek', 'leks')
 def js(v): return json.dumps(v, ensure_ascii=False)
 def clean(s):
     return re.sub(r'\s+', ' ', s).strip() if isinstance(s, str) else s
@@ -27,12 +40,12 @@ for code, r in sorted(data.items()):
         if not t.get('url') or t.get('kind') not in ('train', 'bus', 'shuttle', 'tram', 'metro'): continue
         transfers.append('      {' + ', '.join([
             f"kind: {js(t['kind'])}", f"name: {js(clean(t.get('name')))}", f"operator: {js(clean(t.get('operator')) or None) if t.get('operator') else 'null'}",
-            f"to: {js(clean(t.get('to') or ''))}", f"price: {js(clean(t['price'])) if t.get('price') else 'null'}",
-            f"duration: {js(clean(t['duration'])) if t.get('duration') else 'null'}", f"summary: {js(clean(t.get('fr') or ''))}", f"url: {js(t['url'])}"]) + ' },')
+            f"to: {js(clean(t.get('to') or ''))}", f"price: {js(frprice(t['price'])) if t.get('price') else 'null'}",
+            f"duration: {js(frdur(t['duration'])) if t.get('duration') else 'null'}", f"summary: {js(clean(t.get('fr') or ''))}", f"url: {js(t['url'])}"]) + ' },')
     taxi = 'null'
     if tx:
         tl = clean(tx.get('phone')) if tx.get('phone') else None
-        taxi = '{ ' + f"summary: {js(clean(tx.get('fr') or ''))}, price: {js(clean(tx['price'])) if tx.get('price') else 'null'}, phoneLabel: {js(tl) if tl else 'null'}, phoneDial: {js(dial(tl, code)) if tl and dial(tl, code) else 'null'}" + ' }'
+        taxi = '{ ' + f"summary: {js(clean(tx.get('fr') or ''))}, price: {js(frprice(tx['price'])) if tx.get('price') else 'null'}, phoneLabel: {js(tl) if tl else 'null'}, phoneDial: {js(dial(tl, code)) if tl and dial(tl, code) else 'null'}" + ' }'
     pl = clean(ph.get('value')) if ph else None
     pk = r.get('parking')
     lines += ['  {', f"    code: {js(code)},", f"    website: {js(r['website'])},",

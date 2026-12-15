@@ -3,7 +3,7 @@
 `src/data/airportInfo.ts` est GÉNÉRÉ à partir des sites officiels des aéroports. Rien n'y est écrit de mémoire.
 
 Méthode :
-1. `BRIEF.md` : consignes de lecture (pages Accès, Transports, Taxis, VTC, Loueurs, Parkings, Contact).
+1. `BRIEF.md` (aéroports français et voisins) et `BRIEF2.md` (capitales, sites en langue étrangère) : consignes de lecture (pages Accès, Transports, Taxis, VTC, Loueurs, Parkings, Contact).
 2. Pour chaque info, une citation exacte de la page officielle (`verified.json`, champ `quote`).
 3. `verify.py` vérifie que la citation existe mot pour mot dans la page enregistrée et qu'elle contient bien le
    prix, la durée ou le numéro annoncé ; sinon l'info est retirée.
@@ -13,8 +13,20 @@ Méthode :
 | Aéroport | Résultat |
 |---|---|
 | Marseille, Nice, Toulon-Hyères, Montpellier, Lyon, Bordeaux, Toulouse, Lille, Strasbourg, Bâle-Mulhouse, Genève, Barcelone, Madrid | Infos vérifiées |
-| Paris-CDG, Paris-Orly, Bruxelles, Rome-Fiumicino, Lisbonne, Nantes | Site protégé contre les lecteurs automatiques : rien recopié |
-| Ajaccio, Bastia | Connexion refusée par le site : rien recopié |
+| Capitales : Berlin, Vienne, Berne, Londres-Heathrow, Londres-Gatwick, Dublin, Oslo, Stockholm, Helsinki, Reykjavik (Keflavík), Tallinn, Prague, Budapest, Ljubljana, Sarajevo, Podgorica, Tirana, Bucarest, Malte, Larnaca (Chypre), Luxembourg | Infos vérifiées (parfois partielles : un site ne publie pas tout) |
+| Paris-CDG, Paris-Orly, Bruxelles, Rome-Fiumicino, Lisbonne, Nantes, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
+| Ajaccio, Bastia, Zagreb, Sofia | Connexion refusée ou coupée par le site : rien recopié |
+| Vilnius, Varsovie | Refusés par le réseau de l'environnement cloud : rien recopié |
+| Chișinău | Site officiel en erreur (page introuvable) : rien recopié |
+| Skopje | Le site n'affiche son texte qu'avec JavaScript : rien recopié |
+| Pristina | L'adresse supposée (pristinaairport.com) est un nom de domaine à vendre, pas le site officiel : rien recopié |
+
+Choix faits à la relecture : Stockholm-Arlanda donne deux plafonds taxi différents (800 et 825 SEK) sur la même page,
+le prix a donc été retiré. Les durées sont écrites en français par `gen.py` (« 21 mins » → « 21 min ») et les milliers
+à la française (« 1,200 » → « 1 200 ») ; les chiffres restent ceux du site.
+
+Capitales sans aéroport dans l'app : Kyiv (aéroports fermés), Minsk et Moscou (non proposées), Andorre, Liechtenstein,
+Saint-Marin, Vatican et Monaco (pas d'aéroport ; Monaco est desservi par Nice).
 
 Pour les aéroports manquants : recopier à la main depuis leur site, ou réessayer plus tard. Rome, Paris, Lisbonne et
 Barcelone ont aussi les options du catalogue « Comment se déplacer ici ? ».
