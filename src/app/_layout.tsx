@@ -1,7 +1,7 @@
 import { ThemeProvider } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -10,6 +10,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useStoresHydrated } from '@/data/hydration';
 import { useSession } from '@/data/session';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
+import { LaunchAnimation } from '@/features/launch/LaunchAnimation';
+import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
 
 // L'écran de démarrage reste affiché tant que les données enregistrées ne sont pas relues.
@@ -27,6 +29,8 @@ function RootNavigator() {
   const theme = useTheme();
   const hydrated = useStoresHydrated();
   const onboardingDone = useSession((state) => state.onboardingDone);
+  // Petite animation BagaGang par-dessus l'app, au premier affichage seulement (moins de 2 s).
+  const [launching, setLaunching] = useState(shouldPlayLaunch);
 
   // Notifications, rappels du planning, messages en attente (ne fait rien avant la relecture des données).
   useBackgroundTasks();
@@ -58,6 +62,7 @@ function RootNavigator() {
           <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
           <Stack.Screen name="dev/ui" />
         </Stack>
+        {launching ? <LaunchAnimation onDone={() => setLaunching(false)} /> : null}
       </ToastProvider>
     </ThemeProvider>
   );

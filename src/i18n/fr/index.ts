@@ -8,6 +8,7 @@ import { discover } from './discover';
 import { expenses } from './expenses';
 import { home } from './home';
 import { itinerary } from './itinerary';
+import { launch } from './launch';
 import { memories } from './memories';
 import { montage } from './montage';
 import { offline } from './offline';
@@ -43,4 +44,5 @@ export const fr = {
   settings,
   discover,
   transport,
+  launch,
 } as const;
