@@ -77,16 +77,28 @@ export function arrivalPointOf(
 // Langue des phrases utiles
 // ---------------------------------------------------------------------------
 
-export type PhraseLanguage = 'en' | 'es' | 'it' | 'pt' | 'de' | 'nl';
-export const PHRASE_LANGUAGES: readonly PhraseLanguage[] = ['en', 'es', 'it', 'pt', 'de', 'nl'];
+export type PhraseLanguage =
+  | 'en' | 'es' | 'it' | 'pt' | 'de' | 'nl'
+  | 'pl' | 'cs' | 'hu' | 'ro' | 'hr' | 'el' | 'tr' | 'sv' | 'da' | 'nb' | 'fi';
+export const PHRASE_LANGUAGES: readonly PhraseLanguage[] = [
+  'en', 'es', 'it', 'pt', 'de', 'nl', 'pl', 'cs', 'hu', 'ro', 'hr', 'el', 'tr', 'sv', 'da', 'nb', 'fi',
+];
 
 const LANGUAGE_OF_COUNTRY: Readonly<Record<string, PhraseLanguage>> = {
   GB: 'en', IE: 'en', US: 'en', CA: 'en', AU: 'en', MT: 'en',
   ES: 'es', MX: 'es', AR: 'es',
   IT: 'it', SM: 'it',
   PT: 'pt', BR: 'pt',
-  DE: 'de', AT: 'de',
+  DE: 'de', AT: 'de', LI: 'de',
   NL: 'nl',
+  PL: 'pl',
+  CZ: 'cs', SK: 'cs', // le slovaque et le tchèque se comprennent
+  HU: 'hu',
+  RO: 'ro', MD: 'ro',
+  HR: 'hr', BA: 'hr', ME: 'hr', RS: 'hr', // langues très proches, écrites en alphabet latin
+  GR: 'el', CY: 'el',
+  TR: 'tr',
+  SE: 'sv', DK: 'da', NO: 'nb', FI: 'fi',
 };
 
 /**

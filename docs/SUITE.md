@@ -171,7 +171,10 @@ Sur la fiche d'un vol, d'un train ou d'un bateau : « Aide-moi » ou « On se d�
   grand + « À cette adresse, s'il vous plaît » dans la langue d'ici) ;
 - « Taxis, VTC, trains » : l'écran « Comment se déplacer ici ? », arrivée mise en avant (liens officiels du catalogue) ;
 - « Traduire avec l'appareil photo » : ouvre Google Traduction (le mode caméra est dans l'app) ;
-- 12 phrases utiles en anglais, espagnol, italien, portugais, allemand, néerlandais, SANS réseau ;
+- 12 phrases utiles SANS réseau, en 17 langues : anglais, espagnol, italien, portugais, allemand, néerlandais,
+  polonais, tchèque (aussi pour la Slovaquie), hongrois, roumain (aussi Moldavie), croate (aussi Bosnie, Serbie,
+  Monténégro), grec (aussi Chypre), turc, suédois, danois, norvégien, finnois. L'écran propose la langue d'ici et
+  l'anglais ; les autres sont derrière « Autres langues » ;
 - le 112 dans les pays où il répond.
 
 Limites : la langue et le 112 ne sont devinés que pour les vols vers un aéroport connu (sinon anglais, pas de 112) ;
@@ -185,7 +188,8 @@ recopiés depuis leur site et vérifiés (voir `docs/aeroports/README.md`). Visi
 Manquent (sites protégés ou injoignables) : Paris-CDG, Orly, Bruxelles, Rome, Lisbonne, Nantes, Ajaccio, Bastia,
 Amsterdam, Copenhague, Riga, Vilnius, Varsovie, Bratislava, Zagreb, Belgrade, Skopje, Pristina, Sofia, Athènes, Chișinău,
 Stuttgart, Édimbourg, Birmingham, Milan (Malpensa, Linate), Venise, Porto, Faro, Split, Dubrovnik.
-Les phrases utiles restent en anglais là où la langue n'est pas encore embarquée (polonais, tchèque, grec, langues nordiques…).
+Les phrases utiles restent en anglais là où la langue n'est pas embarquée (pays baltes, Slovénie, Bulgarie, Albanie,
+Macédoine du Nord, Islande). Traductions faites sans locuteur natif : à faire relire si possible.
 À refaire une fois par an : les prix changent.
 
 Étape suivante proposée : importer un billet depuis Wallet (demande un compte développeur Apple).

@@ -75,7 +75,13 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   const toast = useToast();
   const airport = event.type === 'flight' ? arrivalAirportOf(event, AIRPORTS) : null;
   const country = airport?.country ?? null;
-  const [language, setLanguage] = useState<PhraseLanguage>(phraseLanguageFor(country));
+  const localLanguage = phraseLanguageFor(country);
+  const [language, setLanguage] = useState<PhraseLanguage>(localLanguage);
+  const [allLanguages, setAllLanguages] = useState(false);
+  // Peu de choix à l'écran : la langue d'ici et l'anglais ; les autres derrière « Autres langues ».
+  const languageChoices = allLanguages
+    ? PHRASE_LANGUAGES
+    : PHRASE_LANGUAGES.filter((item) => item === localLanguage || item === 'en' || item === language);
   const [big, setBig] = useState<BigText>(null);
   const lodging = lodgingAfter(visible, arrivalTimeOf(event));
   const lodgingPoint: GeoPoint | null =
@@ -200,7 +206,7 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
             {t('arrival.phrases')}
           </Text>
           <View style={styles.chips}>
-            {PHRASE_LANGUAGES.map((item) => (
+            {languageChoices.map((item) => (
               <Chip
                 key={item}
                 label={t(`arrival.languages.${item}`)}
@@ -209,6 +215,15 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
                 testID={`arrival-language-${item}`}
               />
             ))}
+            {allLanguages ? null : (
+              <Chip
+                label={t('arrival.moreLanguages')}
+                selected={false}
+                onPress={() => setAllLanguages(true)}
+                accessibilityLabel={t('arrival.moreLanguagesA11y')}
+                testID="arrival-language-more"
+              />
+            )}
           </View>
           <Text variant="footnote" tone="secondary">
             {t('arrival.phrasesHint')}

@@ -40,6 +40,12 @@ describe('arrivée', () => {
     expect(phraseLanguageFor('IT')).toBe('it');
     expect(phraseLanguageFor('PT')).toBe('pt');
     expect(phraseLanguageFor('FR')).toBe('en');
+    expect(phraseLanguageFor('PL')).toBe('pl');
+    expect(phraseLanguageFor('SK')).toBe('cs');
+    expect(phraseLanguageFor('CY')).toBe('el');
+    expect(phraseLanguageFor('RS')).toBe('hr');
+    expect(phraseLanguageFor('NO')).toBe('nb');
+    expect(phraseLanguageFor('LV')).toBe('en');
     expect(phraseLanguageFor(null)).toBe('en');
     expect(speaksFrench('BE')).toBe(true);
     expect(speaksFrench('ES')).toBe(false);
@@ -48,6 +54,7 @@ describe('arrivée', () => {
   it('chaque phrase existe dans toutes les langues', () => {
     for (const phrase of ARRIVAL_PHRASES) {
       for (const language of PHRASE_LANGUAGES) expect(phrase.translations[language].trim()).not.toBe('');
+      expect(Object.keys(phrase.translations).sort()).toEqual([...PHRASE_LANGUAGES].sort());
     }
   });
 
