@@ -121,3 +121,10 @@ Tout est prêt dans `docs/kling-ouverture/` (images de départ et d'arrivée, pr
 Directive validée : les personnages de l'illustration d'accueil, identiques, aspirés par la valise corail dans un
 tourbillon, la valise décolle, BagaGang apparaît dans le nuage de fumée. Catchy, fun, dynamique, 2 s maximum dans l'app.
 Coût : 3 crédits (brouillon 480p) puis 7,5 crédits (1080p). Dès la recharge : lancer le brouillon et le montrer.
+
+## Partenaires et revenus (prêt, inactif)
+
+Tout est prêt et livré INACTIF : boutons « Réserver » (recherche neutre), mention « Partenaire », encart de lieu
+partenaire, page « Suggestions et partenaires ». Avant le premier euro : micro-entreprise, documents de
+`docs/legal/` complétés et relus, inscription aux programmes d'affiliation, puis ajout des identifiants dans
+`src/data/partners/index.ts`. Guide pas à pas : `docs/legal/MONETISATION-ET-REGLES.md`.

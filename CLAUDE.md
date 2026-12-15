@@ -59,7 +59,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, partners (mention « Partenaire », page de transparence), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -159,6 +159,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.
+- Partenaires et réservations (`src/domain/partners.ts`, `src/data/partners/`) : tout reste GRATUIT pour l'utilisateur.
+  Un lien n'est « partenaire » que si un programme est signé (`tracking` renseigné) ; sinon lien neutre, sans mention.
+  Un partenariat ne change JAMAIS le classement (`rankPlaces` ne connaît pas les partenaires) ni les étoiles ; un lieu
+  partenaire n'apparaît que dans UN encart séparé (`featuredPartnerPlace`), s'il est déjà parmi les suggestions et plaît
+  au groupe. Toute rémunération est signalée JUSTE À CÔTÉ par `PartnerMention` ; la page `/suggestions` explique le
+  classement (art. L111-7 du Code de la consommation). Aucune donnée personnelle dans un lien de réservation. Listes
+  livrées VIDES : n'y ajouter un partenaire qu'à la demande du propriétaire, contrat signé. Voir `docs/legal/`.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.

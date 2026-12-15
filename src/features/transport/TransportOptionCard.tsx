@@ -1,6 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
+import { PARTNER_PROGRAMS } from '@/data/partners';
+import { transportLink } from '@/domain/partners';
 import { CATEGORY_OF_KIND, type TransportOption } from '@/domain/transport';
+import { PartnerMention } from '@/features/partners';
 import { t } from '@/i18n';
 import { Button, Card, Icon, Text, tonePalette, useTheme } from '@/ui';
 
@@ -24,6 +27,8 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
   const palette = tonePalette(theme, CATEGORY_TONES[CATEGORY_OF_KIND[option.kind]]);
   const kindLabel = t(`transport.kinds.${option.kind}`);
   const isWalk = option.kind === 'walk';
+  // Site d'un partenaire signé : mention obligatoire juste sous le bouton.
+  const partner = transportLink(option.url, PARTNER_PROGRAMS).partner;
 
   return (
     <Card
@@ -124,6 +129,11 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
         style={{ marginTop: spacing.md }}
         testID={testID ? `${testID}-open` : undefined}
       />
+      {partner ? (
+        <View style={{ marginTop: spacing.sm }}>
+          <PartnerMention kind="link" name={partner.name} testID={testID ? `${testID}-partner` : undefined} />
+        </View>
+      ) : null}
     </Card>
   );
 }

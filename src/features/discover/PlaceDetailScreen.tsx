@@ -3,16 +3,20 @@ import { useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { ALL_CATALOG_PLACES } from '@/data/catalog';
+import { PARTNER_PROGRAMS } from '@/data/partners';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, haversineMeters } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
+import { bookingCategoryFor, placeBookingLink } from '@/domain/partners';
 import { mealSuggestions, scorePlace, type Place } from '@/domain/places';
 import type { User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { DetailRow } from '@/features/planning/DetailRow';
+import { PartnerMention } from '@/features/partners';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
+import { openBookingLink } from '@/services/booking';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
@@ -130,6 +134,19 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     if (!(await openMapLink(url))) toast.show(t('discover.place.directionsFailed'), { tone: 'danger' });
   };
 
+  // « Réserver » : lien d'un partenaire signé, sinon recherche neutre ; rien pour un lieu gratuit en plein air.
+  const booking = placeBookingLink(place, data.city?.name ?? trip.destination ?? '', PARTNER_PROGRAMS, {
+    activities: t('partners.book.searchActivities'),
+    restaurants: t('partners.book.searchRestaurants'),
+  });
+  const forTable = bookingCategoryFor(place) === 'restaurants';
+  const bookingTitle = forTable ? t('partners.book.restaurants') : t('partners.book.activities');
+  const book = async () => {
+    if (!booking) return;
+    haptics.selection();
+    if (!(await openBookingLink(booking))) toast.show(t('partners.book.failed'), { tone: 'danger' });
+  };
+
   const infoRows = [
     place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
     place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: place.hours } : null,
@@ -216,6 +233,26 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
               testID="place-directions"
             />
           </View>
+          {booking ? (
+            <View style={{ gap: spacing.sm }} testID="place-booking">
+              <Button
+                title={bookingTitle}
+                icon={forTable ? 'restaurant-outline' : 'ticket-outline'}
+                variant="tonal"
+                onPress={() => void book()}
+                fullWidth
+                accessibilityLabel={t('partners.book.a11y', { action: bookingTitle, name: place.name })}
+                testID="place-book"
+              />
+              {booking.partner ? (
+                <PartnerMention kind="link" name={booking.partner.name} testID="place-book-partner" />
+              ) : (
+                <Text variant="caption" tone="tertiary" testID="place-book-neutral">
+                  {t('partners.book.neutralHint')}
+                </Text>
+              )}
+            </View>
+          ) : null}
         </View>
 
         {/* --- Thèmes et goûts du groupe ------------------------------------------------------- */}

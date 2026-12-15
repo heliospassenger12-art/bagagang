@@ -77,6 +77,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'places-search', icon: 'compass-outline', title: 'discover.offline.title', hint: 'discover.offline.hint' },
   // « Comment se déplacer ici ? » : apps et sites de transport (Uber, BlaBlaCar, métro…), réservations et horaires en ligne.
   { id: 'transport-apps', icon: 'navigate-outline', title: 'transport.network.title', hint: 'transport.network.hint' },
+  // « Billets et réservation », « Réserver une table » : site du partenaire ou recherche web.
+  { id: 'booking', icon: 'ticket-outline', title: 'partners.network.title', hint: 'partners.network.hint' },
 ];
 
 /** « 3 listes · 24 lignes · 2 fichiers », ou « Rien pour l'instant ». */

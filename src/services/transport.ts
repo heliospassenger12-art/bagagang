@@ -4,13 +4,16 @@
  * - `setTripMobility` : SEUL le créateur du voyage choisit « Nous avons notre propre véhicule »
  *   (l'app ne propose alors plus rien) ou « Je veux des idées sur place ». Même règle côté base :
  *   déclencheur `trips_mobility_by_creator` (supabase/schema.sql).
- * - `openTransportOption` : tente l'app (`uber://`), puis le site officiel en https. On n'interroge
+ * - `openTransportOption` : tente l'app (`uber://`), puis le site officiel en https (avec le suivi d'un
+ *   partenaire signé, s'il y en a un : `transportLink`). On n'interroge
  *   JAMAIS `canOpenURL` (dans Expo Go il répond « non » même quand l'app est installée).
  */
 import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
 
 import { db } from '@/data/db';
+import { PARTNER_PROGRAMS } from '@/data/partners';
+import { transportLink } from '@/domain/partners';
 import { linkCandidates, TRIP_MOBILITIES, type TransportOption } from '@/domain/transport';
 import type { ID, Trip, TripMobility } from '@/domain/types';
 
@@ -35,8 +38,10 @@ export async function setTripMobility(tripId: ID, mobility: TripMobility, actorI
  * Ouvre l'app du transport si elle est installée, sinon son site officiel. Ne lève jamais d'erreur :
  * renvoie `false` si rien ne s'ouvre (l'écran affiche alors un message).
  */
-export async function openTransportOption(option: Pick<TransportOption, 'url' | 'appUrl'>): Promise<boolean> {
+export async function openTransportOption(input: Pick<TransportOption, 'url' | 'appUrl'>): Promise<boolean> {
   const isWeb = Platform.OS === 'web';
+  // Site d'un partenaire signé : le lien reçoit son suivi (sinon il reste tel quel). Voir src/domain/partners.ts.
+  const option = { ...input, url: transportLink(input.url, PARTNER_PROGRAMS).url };
   // Navigateur : nouvel onglet, pour ne pas quitter Escale (frontière avec l'API du navigateur).
   // Sans « noopener » : avec lui, le navigateur renvoie toujours `null` et l'on ne saurait plus si un
   // bloqueur de fenêtres a agi. On coupe donc le lien avec Escale à la main (`opener = null`).

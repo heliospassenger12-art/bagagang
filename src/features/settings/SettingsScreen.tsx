@@ -181,6 +181,14 @@ export function SettingsScreen() {
         />
         <Divider inset={spacing.lg} />
         <ListRow
+          title={t('partners.rules.title')}
+          left={<Icon name="information-circle-outline" tone="secondary" />}
+          onPress={() => router.push('/suggestions')}
+          chevron
+          testID="settings-suggestions-rules"
+        />
+        <Divider inset={spacing.lg} />
+        <ListRow
           title={t('settings.about.devGallery')}
           subtitle={t('settings.about.devGalleryHint')}
           left={<Icon name="color-palette-outline" tone="secondary" />}

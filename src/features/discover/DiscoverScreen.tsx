@@ -3,10 +3,13 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { formatTime } from '@/domain/dates';
+import { PLACE_PARTNERSHIPS } from '@/data/partners';
+import { formatTime, todayISO } from '@/domain/dates';
+import { featuredPartnerPlace } from '@/domain/partners';
 import { balancedPicks, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
+import { PartnerMention } from '@/features/partners';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { setDiscoverRadius } from '@/services/discover';
@@ -136,6 +139,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     [ranked, profiles, peopleWithThemes, filter, view],
   );
 
+  // Encart « Partenaire » : au plus un lieu, pris PARMI les suggestions ci-dessous (liste inchangée).
+  const featured = useMemo(
+    () => (view === 'list' ? featuredPartnerPlace(ranked, PLACE_PARTNERSHIPS, todayISO(), peopleWithThemes > 0) : null),
+    [ranked, view, peopleWithThemes],
+  );
+
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
   const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
@@ -231,6 +240,22 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </View>
             ) : null}
 
+            {/* --- Partenaire (encart séparé, toujours signalé) ---------------------------- */}
+            {featured ? (
+              <View style={{ gap: spacing.sm }} testID="discover-featured">
+                <PartnerMention kind="featured" name={featured.partnership.partnerName} />
+                <PlaceCard
+                  ranked={featured.ranked}
+                  usersById={usersById}
+                  meId={me.id}
+                  peopleWithThemes={peopleWithThemes}
+                  eyebrow={t('partners.mention.featured')}
+                  onPress={() => open(featured.ranked.place.id)}
+                  testID="discover-featured-place"
+                />
+              </View>
+            ) : null}
+
             {/* --- Suggestions ------------------------------------------------------------ */}
             <View style={{ gap: spacing.sm }}>
               <View style={styles.between}>
@@ -286,6 +311,13 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             <Text variant="caption" tone="tertiary" align="center">
               {t('discover.stars.explain')}
             </Text>
+            <Button
+              title={t('partners.rules.link')}
+              variant="ghost"
+              icon="information-circle-outline"
+              onPress={() => router.push('/suggestions')}
+              testID="discover-rules"
+            />
           </>
         )}
       </View>

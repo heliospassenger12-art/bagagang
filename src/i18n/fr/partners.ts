@@ -1,0 +1,54 @@
+/** Réservations, partenaires et transparence du classement. */
+export const partners = {
+  book: {
+    activities: 'Billets et réservation',
+    restaurants: 'Réserver une table',
+    /** Mots ajoutés à la recherche web neutre. */
+    searchActivities: 'billets réservation',
+    searchRestaurants: 'réserver une table',
+    neutralHint: 'Ouvre une recherche sur le web. BagaGang ne touche rien sur ce lien.',
+    failed: 'Impossible d’ouvrir le lien. Vérifiez la connexion.',
+    a11y: '{action} : {name}',
+  },
+  network: {
+    title: 'Réserver un billet ou une table',
+    hint: 'Le site de réservation ou la recherche web s’ouvre en ligne. Le reste du voyage reste consultable.',
+  },
+  mention: {
+    label: 'Partenaire',
+    link: 'Lien partenaire · {name}',
+    linkHint: 'Si vous réservez par ce lien, {name} peut verser une commission à BagaGang. Votre prix ne change pas.',
+    featured: 'Partenaire · mis en avant',
+    featuredBy: 'Lieu partenaire : {name}',
+    featuredHint:
+      '{name} paie pour apparaître ici. Ce lieu correspond quand même à vos filtres et à vos goûts ; la liste des suggestions, elle, n’est pas modifiée.',
+    more: 'En savoir plus',
+  },
+  rules: {
+    title: 'Suggestions et partenaires',
+    link: 'Comment sont choisies ces suggestions ?',
+    intro:
+      'BagaGang est gratuit. Voici, en toute transparence, comment les lieux vous sont proposés et comment l’app pourra gagner de l’argent sans vous faire payer.',
+    rankingTitle: 'Le classement',
+    ranking:
+      'Les lieux sont classés selon quatre critères, toujours les mêmes : les goûts PARTAGÉS du groupe (la plus grande part), le coup de cœur de la rédaction (1 à 3 étoiles), la distance par rapport au point choisi, et les envies déjà notées par le groupe. Seuls les lieux dans le rayon choisi sont proposés.',
+    starsTitle: 'Les étoiles',
+    stars:
+      'Les étoiles sont un choix de la rédaction BagaGang, pas des avis de clients. Un lieu ne peut pas les acheter. Les lieux trouvés sur OpenStreetMap n’ont pas d’étoiles.',
+    paidTitle: 'Ce qui ne s’achète pas',
+    paid:
+      'Aucun lieu ni aucune entreprise ne peut payer pour être mieux classé dans les suggestions, ni pour obtenir des étoiles.',
+    partnersTitle: 'Les partenaires',
+    partners:
+      'Un lieu partenaire peut payer pour être mis en avant dans UN encart séparé, toujours marqué « Partenaire », et seulement s’il correspond déjà à vos filtres et à vos goûts. Quand vous réservez par un lien partenaire (marqué lui aussi), le site peut verser une commission à BagaGang, sans changer votre prix.',
+    currentTitle: 'Aujourd’hui',
+    currentNone: 'Aucun partenaire pour le moment : tous les liens « Réserver » sont des recherches neutres.',
+    currentSome: 'Partenaires actuels : {names}.',
+    privacyTitle: 'Vos données',
+    privacy:
+      'Aucune donnée personnelle n’est vendue ni transmise aux partenaires. Un lien de réservation ne contient que le nom du lieu et la ville, et rien ne part tant que vous ne l’avez pas touché.',
+    contactTitle: 'Vous êtes un lieu ou une entreprise ?',
+    contact:
+      'Un lieu peut demander à devenir partenaire. La mise en avant se fait par contrat écrit, avec facture, pour une durée définie.',
+  },
+} as const;

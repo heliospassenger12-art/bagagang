@@ -55,6 +55,7 @@ function RootNavigator() {
             <Stack.Screen name="index" />
             <Stack.Screen name="settings" />
             <Stack.Screen name="memories" />
+            <Stack.Screen name="suggestions" />
             {/* Pas de présentation « modale » : sur iPhone, les messages (toasts) seraient cachés dessous. */}
             <Stack.Screen name="trip/new" />
             <Stack.Screen name="trip/[tripId]" />

@@ -1,0 +1,35 @@
+# Mentions légales — BagaGang (MODÈLE À COMPLÉTER)
+
+> Obligatoires pour tout éditeur d'un service en ligne (loi pour la confiance dans l'économie numérique, art. 6).
+> Remplacer chaque [À COMPLÉTER], puis publier sur une page web accessible depuis l'app et la fiche App Store.
+> À faire relire par un professionnel.
+
+## Éditeur de l'application
+
+- Nom et prénom : [À COMPLÉTER]
+- Statut : entrepreneur individuel (micro-entreprise), mention « EI » après le nom
+- Adresse : [À COMPLÉTER — adresse personnelle ou de domiciliation]
+- SIRET : [À COMPLÉTER]
+- Courriel de contact : [À COMPLÉTER — une adresse dédiée, ex. contact@bagagang.com]
+- TVA : TVA non applicable, art. 293 B du CGI (tant que l'entreprise reste en franchise)
+- Directeur de la publication : [À COMPLÉTER — vous-même]
+
+## Hébergement
+
+- Application : distribuée par l'App Store (Apple Distribution International, Irlande) et Google Play
+  (Google Ireland Limited, Irlande).
+- Données des voyages (quand la synchronisation sera active) : [À COMPLÉTER — nom, adresse et pays de
+  l'hébergeur, ex. Supabase, région de l'Union européenne choisie].
+- Page web des documents légaux : [À COMPLÉTER — hébergeur du site].
+
+## Propriété intellectuelle
+
+Le nom BagaGang, le logo, les illustrations et les textes de l'application appartiennent à l'éditeur
+[À COMPLÉTER une fois la marque déposée : « marque déposée à l'INPI sous le n° … »]. Les musiques ont été créées
+pour l'application. Les données cartographiques des lieux hors sélection viennent d'OpenStreetMap
+(© les contributeurs d'OpenStreetMap, licence ODbL).
+
+## Partenaires et classement
+
+Les critères de classement des suggestions et la liste des partenaires sont expliqués dans l'application :
+Réglages › « Suggestions et partenaires ».

@@ -13,6 +13,7 @@ import { memories } from './memories';
 import { montage } from './montage';
 import { offline } from './offline';
 import { onboarding } from './onboarding';
+import { partners } from './partners';
 import { planning } from './planning';
 import { postcards } from './postcards';
 import { settings } from './settings';
@@ -45,4 +46,5 @@ export const fr = {
   discover,
   transport,
   launch,
+  partners,
 } as const;
