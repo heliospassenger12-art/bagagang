@@ -58,16 +58,10 @@ export function WalletImportSheet({ visible, onClose, onPickFile, onPickScreensh
         </View>
       }
       testID="wallet-import-sheet">
-      <View style={{ gap: spacing.lg }}>
+      <View style={{ gap: spacing.lg }} accessible accessibilityLabel={`${t('tickets.walletImport.step1')}. ${t('tickets.walletImport.step2')}. ${t('tickets.walletImport.step3')}. ${t('tickets.walletImport.a11y')}`}>
         {step('wallet-outline', t('tickets.walletImport.step1'), 'wallet-import-step-1')}
         {step('share-outline', t('tickets.walletImport.step2'), 'wallet-import-step-2')}
         {step('folder-outline', t('tickets.walletImport.step3'), 'wallet-import-step-3')}
-        <Text variant="footnote" tone="secondary">
-          {t('tickets.walletImport.noShare')}
-        </Text>
-        <Text variant="footnote" tone="secondary" testID="wallet-import-why">
-          {t('tickets.walletImport.why')}
-        </Text>
       </View>
     </Sheet>
   );
