@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { PARTNER_PROGRAMS } from '@/data/partners';
@@ -5,7 +6,7 @@ import { transportLink } from '@/domain/partners';
 import { CATEGORY_OF_KIND, type TransportOption } from '@/domain/transport';
 import { PartnerMention } from '@/features/partners';
 import { t } from '@/i18n';
-import { Button, Card, Icon, Text, tonePalette, useTheme } from '@/ui';
+import { Button, Card, Icon, IconButton, Text, tonePalette, useTheme } from '@/ui';
 
 import { CATEGORY_TONES, isSearchUrl, KIND_ICONS, openLabel } from './transportDisplay';
 
@@ -18,8 +19,8 @@ export interface TransportOptionCardProps {
 }
 
 /**
- * Une façon de se déplacer : icône, nom, type, résumé, prix indicatif, durée, avantages,
- * mise en garde éventuelle et bouton qui ouvre l'app ou le site officiel.
+ * Une façon de se déplacer : icône, nom, type, prix et durée, bouton qui ouvre l'app ou le site.
+ * Le « i » déplie le résumé, les avantages et la mise en garde éventuelle.
  */
 export function TransportOptionCard({ option, highlighted = false, onOpen, testID }: TransportOptionCardProps) {
   const theme = useTheme();
@@ -29,6 +30,8 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
   const isWalk = option.kind === 'walk';
   // Site d'un partenaire signé : mention obligatoire juste sous le bouton.
   const partner = transportLink(option.url, PARTNER_PROGRAMS).partner;
+  // Résumé, avantages et conseil : repliés par défaut, pour une liste courte à parcourir.
+  const [open, setOpen] = useState(false);
 
   return (
     <Card
@@ -49,49 +52,36 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
         </View>
       </View>
 
-      <Text variant="subhead" style={{ marginTop: spacing.md }}>
-        {option.summary}
-      </Text>
-
       {option.price || option.duration ? (
-        <View style={[styles.facts, { gap: spacing.sm, marginTop: spacing.md }]}>
+        <View style={[styles.facts, { gap: spacing.sm, marginTop: spacing.sm }]}>
           {option.price ? (
             <View
-              style={[styles.fact, { backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, padding: spacing.sm, gap: spacing.sm }]}
+              style={[styles.fact, { backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, gap: spacing.xs }]}
               accessible
               accessibilityLabel={`${t('transport.option.price')} : ${option.price}`}>
-              <Icon name="pricetag-outline" size={16} tone="secondary" />
-              <View style={styles.flex}>
-                <Text variant="caption" tone="secondary">
-                  {t('transport.option.price')}
-                </Text>
-                <Text variant="footnote" weight="semibold">
-                  {option.price}
-                </Text>
-              </View>
+              <Icon name="pricetag-outline" size={14} tone="secondary" />
+              <Text variant="footnote" weight="semibold" numberOfLines={2} style={styles.shrink}>
+                {option.price}
+              </Text>
             </View>
           ) : null}
           {option.duration ? (
             <View
-              style={[styles.fact, { backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, padding: spacing.sm, gap: spacing.sm }]}
+              style={[styles.fact, { backgroundColor: colors.surfaceAlt, borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, gap: spacing.xs }]}
               accessible
               accessibilityLabel={`${t('transport.option.duration')} : ${option.duration}`}>
-              <Icon name="time-outline" size={16} tone="secondary" />
-              <View style={styles.flex}>
-                <Text variant="caption" tone="secondary">
-                  {t('transport.option.duration')}
-                </Text>
-                <Text variant="footnote" weight="semibold">
-                  {option.duration}
-                </Text>
-              </View>
+              <Icon name="time-outline" size={14} tone="secondary" />
+              <Text variant="footnote" weight="semibold" numberOfLines={2} style={styles.shrink}>
+                {option.duration}
+              </Text>
             </View>
           ) : null}
         </View>
       ) : null}
 
-      {option.pros.length > 0 ? (
-        <View style={{ gap: spacing.xs, marginTop: spacing.md }}>
+      {open ? (
+        <View style={{ gap: spacing.sm, marginTop: spacing.md }} testID={testID ? `${testID}-details` : undefined}>
+          <Text variant="subhead">{option.summary}</Text>
           {option.pros.map((pro) => (
             <View key={pro} style={[styles.pro, { gap: spacing.sm }]}>
               <Icon name="checkmark-circle" size={16} tone="success" />
@@ -100,35 +90,41 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
               </Text>
             </View>
           ))}
+          {option.tip ? (
+            <View
+              style={[styles.pro, { gap: spacing.sm, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: colors.warningSoft }]}
+              accessible
+              accessibilityLabel={`${t('transport.option.tip')} : ${option.tip}`}>
+              <Icon name="information-circle" size={18} tone="warning" />
+              <Text variant="footnote" style={styles.flex}>
+                {option.tip}
+              </Text>
+            </View>
+          ) : null}
         </View>
       ) : null}
 
-      {option.tip ? (
-        <View
-          style={[
-            styles.pro,
-            { gap: spacing.sm, marginTop: spacing.md, padding: spacing.sm, borderRadius: radius.sm, backgroundColor: colors.warningSoft },
-          ]}
-          accessible
-          accessibilityLabel={`${t('transport.option.tip')} : ${option.tip}`}>
-          <Icon name="information-circle" size={18} tone="warning" />
-          <Text variant="footnote" style={styles.flex}>
-            {option.tip}
-          </Text>
-        </View>
-      ) : null}
-
+      <View style={[styles.actions, { gap: spacing.sm, marginTop: spacing.md }]}>
       <Button
         title={openLabel(option)}
         onPress={() => onOpen(option)}
         variant="tonal"
         size="md"
         icon={isWalk ? 'navigate-outline' : isSearchUrl(option.url) ? 'search-outline' : 'open-outline'}
-        fullWidth
         accessibilityLabel={t('transport.option.openA11y', { name: option.name })}
-        style={{ marginTop: spacing.md }}
+        style={styles.flex}
         testID={testID ? `${testID}-open` : undefined}
       />
+        <IconButton
+          icon={open ? 'chevron-up' : 'information-circle-outline'}
+          tone="secondary"
+          filled
+          size="lg"
+          onPress={() => setOpen((value) => !value)}
+          accessibilityLabel={open ? t('common.lessDetails') : t('transport.option.detailsA11y', { name: option.name })}
+          testID={testID ? `${testID}-more` : undefined}
+        />
+      </View>
       {partner ? (
         <View style={{ marginTop: spacing.sm }}>
           <PartnerMention kind="link" name={partner.name} testID={testID ? `${testID}-partner` : undefined} />
@@ -142,7 +138,9 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center' },
   icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-  facts: { flexDirection: 'row' },
-  fact: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  facts: { flexDirection: 'row', flexWrap: 'wrap' },
+  fact: { flexShrink: 1, maxWidth: '100%', flexDirection: 'row', alignItems: 'center' },
+  shrink: { flexShrink: 1 },
+  actions: { flexDirection: 'row', alignItems: 'center' },
   pro: { flexDirection: 'row', alignItems: 'flex-start' },
 });

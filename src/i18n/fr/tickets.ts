@@ -18,8 +18,7 @@ export const tickets = {
   list: {
     add: 'Ajouter un billet',
     emptyTitle: 'Tous vos billets au même endroit',
-    emptyMessage:
-      'Importez un PDF, une photo de billet avec son QR code ou une carte Wallet (.pkpass). Un billet est privé tant que vous ne le partagez pas.',
+    emptyMessage: 'PDF, photo avec QR code ou carte Wallet.',
     qr: 'QR',
     barcode: 'Code-barres',
     noDate: 'Sans date',

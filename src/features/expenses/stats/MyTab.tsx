@@ -92,9 +92,6 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
           <Text variant="callout" weight="semibold" testID="expenses-my-balance">
             {phrase}
           </Text>
-          <Text variant="footnote" tone="secondary">
-            {hint}
-          </Text>
         </View>
         <View style={[styles.row, { gap: spacing.sm }]}>
           <StatTile label={t('expenses.me.paid')} value={money(position.paidMinor)} testID="me-paid" />
@@ -146,9 +143,6 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
                   ]}
                 />
               </View>
-              <Text variant="footnote" tone="tertiary">
-                {t('expenses.me.withEachHint')}
-              </Text>
             </>
           )}
         </Card>
@@ -203,11 +197,6 @@ export function MyTab({ position, cost, usersById, meId, currency, onSettle }: M
               );
             })
           )}
-          {position.transfers.length > 0 ? (
-            <Text variant="footnote" tone="tertiary">
-              {t('expenses.me.transfersHint')}
-            </Text>
-          ) : null}
           <Button
             title={t('expenses.me.settle')}
             icon="swap-horizontal"

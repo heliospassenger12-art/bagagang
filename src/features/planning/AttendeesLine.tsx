@@ -14,6 +14,8 @@ export interface AttendeesLineProps {
   subgroups: readonly Subgroup[];
   usersById: Record<ID, User>;
   meId: ID;
+  /** Sur une carte de liste : rien quand tout le groupe y va (c'est le cas courant, inutile de le répéter). */
+  hideWhenEveryone?: boolean;
   testID?: string;
 }
 
@@ -21,7 +23,7 @@ export interface AttendeesLineProps {
  * « Qui y va ? » en une ligne : la pastille de couleur du sous-groupe, « Tout le groupe », ou les
  * avatars et prénoms des personnes. Ne montre que des personnes qui VOIENT l'événement.
  */
-export function AttendeesLine({ event, trip, subgroups, usersById, meId, testID }: AttendeesLineProps) {
+export function AttendeesLine({ event, trip, subgroups, usersById, meId, hideWhenEveryone = false, testID }: AttendeesLineProps) {
   const { spacing } = useTheme();
   const goers = attendeesOf(event, trip, subgroups);
   const names = joinNames(peopleNames(goers, usersById, meId));
@@ -31,6 +33,7 @@ export function AttendeesLine({ event, trip, subgroups, usersById, meId, testID 
     return <SubgroupChip name={group.name} color={group.color} small accessibilityLabel={`${group.name}. ${label}`} testID={testID} />;
   }
   const everyone = trip.memberIds.length > 1 && trip.memberIds.every((id) => goers.includes(id));
+  if (everyone && hideWhenEveryone) return null;
   return (
     <View style={[styles.row, { gap: spacing.xs + 2 }]} accessible accessibilityRole="text" accessibilityLabel={label} testID={testID}>
       {everyone ? (

@@ -1,21 +1,18 @@
 /** Textes de « Comment se déplacer ici ? » et du réglage « Comment vous déplacez-vous ? ». */
 export const transport = {
   title: 'Comment se déplacer ici ?',
-  entryTitle: 'Se déplacer',
-  entryHint: 'Métro, Uber, trottinettes, navettes…',
   entryA11y: 'Comment se déplacer ici ? Toutes les façons de se déplacer sur place',
 
-  intro: 'Toutes les façons de se déplacer à {city}, avec un prix indicatif et le lien vers l’app ou le site officiel.',
   cities: 'Villes du voyage',
   cityChipA11y: 'Voir les transports de {city}',
   filters: 'Filtrer par type de transport',
   filterAll: 'Tout',
-  allWays: 'Toutes les façons de se déplacer',
-  indicative: 'Prix et horaires indicatifs, relevés fin 2026 : vérifiez toujours sur le site officiel avant de partir.',
-  genericNote: '{city} n’est pas encore dans le guide Escale : voici ce qui existe presque partout, avec une recherche de l’opérateur local.',
-  offline: 'Pas de réseau : les apps et sites de transport s’ouvriront dès que vous serez connecté.',
-  openFailed: 'Impossible d’ouvrir ce lien pour le moment. Vérifiez votre connexion.',
-  noCity: 'Ajoutez une destination au voyage pour voir comment s’y déplacer.',
+  allWays: 'Toutes les options',
+  indicative: 'Prix relevés fin 2026 : à vérifier sur le site officiel.',
+  genericNote: 'Pas encore de guide pour {city} : les solutions courantes.',
+  offline: 'Hors ligne : les liens s’ouvriront au retour du réseau.',
+  openFailed: 'Lien impossible à ouvrir. Vérifiez la connexion.',
+  noCity: 'Ajoutez une destination au voyage.',
   editTrip: 'Modifier le voyage',
 
   categories: {
@@ -55,31 +52,32 @@ export const transport = {
     duration: 'Durée',
     operator: 'Par {operator}',
     tip: 'Bon à savoir',
-    openApp: 'Ouvrir l’app {name}',
-    openSite: 'Voir le site officiel',
-    search: 'Rechercher en ligne',
+    openApp: 'Ouvrir {name}',
+    openSite: 'Site officiel',
+    search: 'Rechercher',
     openA11y: 'Ouvrir l’app ou le site de {name}',
+    detailsA11y: 'Détails sur {name}',
     walkOpen: 'Itinéraire à pied',
   },
 
   arrival: {
-    title: 'Depuis votre arrivée',
+    title: 'À l’arrivée',
     fromCity: 'En arrivant à {city}',
-    hint: 'Après « {title} » : voici comment rejoindre le centre ou votre logement.',
-    alsoApps: 'Aussi depuis l’arrivée : taxis, VTC et location',
+    hint: '{title}',
+    alsoApps: 'Aussi : taxis, VTC, location',
   },
 
   leg: {
-    title: 'Trajet entre deux étapes',
+    title: 'Trajet',
     between: 'De « {from} » à « {to} »',
-    distance: '{distance} à vol d’oiseau · environ {minutes} min à pied',
+    distance: '{distance} · ~{minutes} min à pied',
     advice: {
-      walk: 'C’est tout près : y aller à pied est le plus simple. Un vélo ou une trottinette si vous êtes pressés.',
-      short: 'Un peu loin à pied : métro, tram ou bus, ou bien une trottinette ou un vélo.',
-      city: 'Prenez les transports en commun ; un VTC ou un taxi si vous êtes nombreux ou chargés.',
-      long: 'C’est une vraie excursion : train, car, covoiturage ou voiture de location.',
+      walk: 'Tout près : à pied.',
+      short: 'Métro, tram, bus ou trottinette.',
+      city: 'Transports en commun, ou VTC si vous êtes chargés.',
+      long: 'Train, car, covoiturage ou location.',
     },
-    recommended: 'Conseillé pour ce trajet',
+    recommended: 'Conseillé',
   },
 
   hint: {
@@ -90,25 +88,25 @@ export const transport = {
   },
 
   own: {
-    title: 'Vous vous déplacez avec votre propre véhicule',
-    body: 'Le voyage est réglé sur « Nous avons notre propre véhicule » : Escale ne vous propose aucun autre transport.',
+    title: 'Votre propre véhicule',
+    body: 'Aucun autre transport n’est proposé.',
     change: 'Changer ce réglage',
-    creatorOnly: 'Seul·e {name}, qui a créé le voyage, peut changer ce réglage.',
+    creatorOnly: 'Réglage de {name}, qui a créé le voyage.',
   },
 
   network: {
     title: 'Ouvrir une app de transport',
-    hint: 'Uber, BlaBlaCar, métro, trottinettes… : réserver, payer ou voir les horaires se fait en ligne. Le guide des transports, lui, reste lisible sans réseau.',
+    hint: 'Réserver, payer, voir les horaires. Le guide reste lisible hors ligne.',
   },
 
   mobility: {
     label: 'Comment vous déplacez-vous ?',
     ideas: 'Je veux des idées sur place',
-    ideasHint: 'Navettes depuis l’aéroport, métro, Uber, trottinettes, location… proposés ville par ville.',
+    ideasHint: 'Navettes, métro, VTC, trottinettes…',
     own: 'Nous avons notre propre véhicule',
-    ownHint: 'Voiture, camping-car, moto, vélos… Escale ne vous proposera aucun autre transport.',
-    lockedHint: 'Seul·e {name}, qui a créé le voyage, choisit ce réglage.',
-    ownReminder: 'Transports masqués dans tout le voyage. Choisissez « Je veux des idées sur place » pour les retrouver.',
+    ownHint: 'Voiture, camping-car, moto, vélos…',
+    lockedHint: 'Réglage de {name}, qui a créé le voyage.',
+    ownReminder: 'Transports masqués dans le voyage.',
     a11y: '{label} : {value}',
   },
 } as const;

@@ -57,9 +57,8 @@ export const memories = {
   },
   note: {
     title: 'Gardés sur ce téléphone',
-    body: 'Vos albums, vidéos et cartes postales sont enregistrés sur ce téléphone : ils restent disponibles sans réseau et après la fin du voyage.',
-    caveat:
-      'Pas encore de sauvegarde en ligne : ils disparaissent si vous supprimez le voyage ou l’app. Enregistrez vos préférés dans Photos pour en garder une copie.',
+    body: 'Sur ce téléphone, même sans réseau.',
+    caveat: 'Pas encore de sauvegarde en ligne : gardez vos préférés dans Photos.',
     private: 'Chacun ne retrouve ici que ses propres souvenirs et ceux que les autres ont partagés avec lui.',
   },
   empty: {
@@ -97,10 +96,5 @@ export const memories = {
     albumsHint: 'Ajouter des photos et des vidéos',
     trip: 'Ouvrir le voyage',
     tripHint: 'Planning, listes, dépenses, chat',
-  },
-  tripLink: {
-    title: 'Souvenirs de ce voyage',
-    empty: 'Albums, vidéos et cartes postales : tout reste ici après le voyage',
-    a11y: 'Souvenirs de ce voyage. {summary}',
   },
 } as const;

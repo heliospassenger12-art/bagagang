@@ -40,11 +40,9 @@ export const itinerary = {
       'Hors ligne : le fond de carte ne peut pas se charger. Le plan simplifié ci-dessus est dessiné par Escale et fonctionne sans réseau.',
     webNote:
       'Dans un navigateur, l’itinéraire s’affiche en plan simplifié. La carte interactive (Plans) est disponible sur le téléphone.',
-    schemaNote:
-      'Plan simplifié : vos étapes dans l’ordre, placées selon leurs vraies positions (nord en haut), sans fond de carte. Il marche sans Internet.',
+    schemaNote: 'Plan simplifié, sans Internet.',
     failedNote: 'La carte n’a pas pu s’afficher sur ce téléphone : voici le plan simplifié à la place.',
-    parallelNote:
-      'Plusieurs activités ont lieu en même temps : choisissez « Mon programme » ou un sous-groupe pour suivre un seul trajet.',
+    parallelNote: 'Activités en parallèle : choisissez « Mon programme ».',
     longPressHint: 'Appui long sur la carte : ajouter une étape à cet endroit.',
     north: 'N',
     markerStop: 'Étape {number} : {title}',

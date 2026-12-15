@@ -6,7 +6,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setCurrentUser } from '@/services/users';
-import { a11yState, Avatar, PressableScale, Text, hairline, useTheme, useToast } from '@/ui';
+import { a11yState, Avatar, InfoButton, PressableScale, Text, hairline, useTheme, useToast } from '@/ui';
 
 import { SimulationBanner } from './SimulationBanner';
 
@@ -63,16 +63,15 @@ export function IdentitySwitcher({
   };
 
   return (
-    <View style={[{ gap: spacing.md }, style]} testID={testID}>
+    <View style={[{ gap: spacing.sm }, style]} testID={testID}>
       {heading ? (
-        <Text variant="title2" accessibilityRole="header">
-          {heading}
-        </Text>
-      ) : null}
-      {showHint ? (
-        <Text variant="footnote" tone="secondary">
-          {t('trip.identity.hint')}
-        </Text>
+        <View style={styles.headingRow}>
+          <Text variant="headline" accessibilityRole="header" style={styles.chipLabel}>
+            {heading}
+          </Text>
+          {/* L'explication reste à un toucher, derrière le « i ». */}
+          {showHint ? <InfoButton title={heading} lines={[t('trip.identity.hint')]} testID={`${testID}-info`} /> : null}
+        </View>
       ) : null}
       {members.length === 0 ? (
         <Text variant="callout" tone="secondary">
@@ -126,4 +125,5 @@ const styles = StyleSheet.create({
   // Hauteur de 44 pt : zone tactile confortable (recommandation Apple).
   chip: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingLeft: 5, maxWidth: '100%' },
   chipLabel: { flexShrink: 1 },
+  headingRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
 });

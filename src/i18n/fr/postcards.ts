@@ -161,7 +161,7 @@ export const postcards = {
   list: {
     add: 'Nouvelle carte',
     emptyTitle: 'Aucune carte pour l’instant',
-    emptyMessage: 'Composez une carte postale avec vos photos du voyage : modèles, cadres, textes, timbre, signature…',
+    emptyMessage: 'Vos photos, un modèle, un mot : c’est prêt.',
     privateNote: 'Vos cartes sont privées tant que vous ne les partagez pas.',
     mine: 'Mes cartes',
     shared: 'Cartes des autres participants',
@@ -190,7 +190,7 @@ export const postcards = {
     filterMine: 'Les miennes',
     filterShared: 'Partagées avec moi',
     open: 'Ouvrir la fiche',
-    intro: 'Vos cartes restent privées tant que vous ne les partagez pas. Seul l’auteur d’une carte peut l’envoyer ou l’imprimer.',
+    intro: 'Privées tant que vous ne les partagez pas.',
     sentCount: 'Envoyée {count} fois',
     emptyHint: 'Une carte postale à votre image, en trois gestes :',
     emptyStepCompose: 'Composez-la avec vos photos du voyage',
@@ -263,7 +263,7 @@ export const postcards = {
     leaveStay: 'Rester',
     unsaved: 'Modifications non enregistrées',
     canvas: 'Carte en cours de création',
-    gestureHint: 'Touchez un élément pour le choisir. Glissez pour le déplacer, pincez pour l’agrandir, tournez avec deux doigts.',
+    gestureHint: 'Touchez, glissez, pincez, tournez.',
     readOnlyTitle: 'Carte en lecture seule',
     layersFull: 'La carte est pleine : retirez un élément avant d’en ajouter un autre.',
     consent: 'Photo de {names} : demandez-lui son accord avant de partager ou d’envoyer cette carte.',
@@ -605,7 +605,7 @@ export const postcards = {
   /** Envoi par message (fenêtre Messages du téléphone). */
   send: {
     title: 'Envoyer par message',
-    intro: 'Un numéro de téléphone suffit. Messages s’ouvre tout prêt, avec la carte en pièce jointe : c’est vous qui appuyez sur Envoyer.',
+    intro: 'Messages s’ouvre avec la carte jointe : vous n’avez plus qu’à envoyer.',
     recipient: 'Destinataire',
     pickContact: 'Choisir dans mon répertoire',
     typeNumber: 'Saisir un numéro',

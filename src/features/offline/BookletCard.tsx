@@ -11,7 +11,7 @@ import {
   type BookletOutcome,
   type BookletScope,
 } from '@/services/tripBooklet';
-import { Button, Card, Icon, SegmentedControl, Text, useTheme, type SegmentedOption } from '@/ui';
+import { Button, Card, Icon, InfoButton, SegmentedControl, Text, useTheme, type SegmentedOption } from '@/ui';
 
 import { bookletLabels } from './bookletLabels';
 
@@ -102,10 +102,12 @@ export function BookletCard({ tripId, viewerId, viewerNameIfOther }: BookletCard
         <Text variant="title2" accessibilityRole="header" style={styles.flex}>
           {t('offline.booklet.title')}
         </Text>
+        <InfoButton
+          title={t('offline.booklet.title')}
+          lines={[t('offline.booklet.body'), t('offline.booklet.shareHint')]}
+          testID="booklet-info"
+        />
       </View>
-      <Text variant="callout" tone="secondary" style={{ marginTop: spacing.md }}>
-        {t('offline.booklet.body')}
-      </Text>
 
       <SegmentedControl
         options={options}
@@ -144,9 +146,6 @@ export function BookletCard({ tripId, viewerId, viewerNameIfOther }: BookletCard
           testID="booklet-print"
         />
       </View>
-      <Text variant="footnote" tone="tertiary" style={{ marginTop: spacing.sm }}>
-        {t('offline.booklet.shareHint')}
-      </Text>
       {status ? (
         <Text
           variant="footnote"

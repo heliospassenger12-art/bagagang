@@ -171,9 +171,11 @@ export default function TransportScreen() {
           <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
             {city.name}
           </Text>
-          <Text variant="callout" tone="secondary">
-            {city.generic ? t('transport.genericNote', { city: city.name }) : t('transport.intro', { city: city.name })}
-          </Text>
+          {city.generic ? (
+            <Text variant="callout" tone="secondary">
+              {t('transport.genericNote', { city: city.name })}
+            </Text>
+          ) : null}
           {offline ? (
             <View style={[styles.note, { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.warningSoft }]}>
               <Icon name="cloud-offline-outline" size={18} tone="warning" />

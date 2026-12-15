@@ -9,10 +9,11 @@ import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { CallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
-import { DiscoverEntry } from '@/features/discover/DiscoverEntry';
-import { TripMemoriesLink } from '@/features/memories';
+import { discoverPath } from '@/features/discover/discoverDisplay';
+import { memoriesPath } from '@/features/memories';
 import { OfflineBanner } from '@/features/offline';
-import { TransportShortcut } from '@/features/transport';
+import { transportPath } from '@/features/transport';
+import { wantsTransportIdeas } from '@/domain/transport';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
@@ -26,6 +27,7 @@ import {
   Divider,
   Icon,
   IconButton,
+  InfoButton,
   ListRow,
   SectionHeader,
   Text,
@@ -33,7 +35,7 @@ import {
   useTheme,
   useToast,
   VISIBILITY_ORDER,
-  VisibilityBadge,
+  visibilityMeta,
   type IconName,
 } from '@/ui';
 
@@ -51,9 +53,9 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
 };
 
 /**
- * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture, sélecteur
- * « Je suis… », accès au planning et aux billets, rappel du principe
- * privé / partagé, participants et actions (modifier, supprimer).
+ * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture, sélecteur « Je suis… »,
+ * grille de raccourcis (une icône, un mot), participants, infos en une ligne, explication
+ * privé / partagé derrière un « i », suppression (créateur seulement). Modifier = crayon en haut.
  */
 export function TripOverviewScreen() {
   const theme = useTheme();
@@ -69,9 +71,8 @@ export function TripOverviewScreen() {
   const tripMontages = useRows('montages', (row) => row.tripId === viewedTripId, [viewedTripId]);
 
   if (!context) return <TripUnavailable edges={['top']} />;
-  const { trip, tripId, me, members, usersById } = context;
+  const { trip, tripId, me, members } = context;
 
-  const creator = usersById[trip.createdBy];
   const isCreator = me.id === trip.createdBy;
   const currency = getCurrency(trip.baseCurrency);
   const days = tripDurationDays(trip.startDate, trip.endDate);
@@ -97,19 +98,26 @@ export function TripOverviewScreen() {
     }
   };
 
-  const entry = (icon: IconName, title: string, hint: string, href: string, testID: string) => (
-    <Card onPress={() => router.push(href)} accessibilityLabel={`${title}. ${hint}`} style={styles.flex} testID={testID}>
-      <View style={[styles.entryIcon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-        <Icon name={icon} size={24} tone="primary" />
-      </View>
-      <Text variant="headline" style={{ marginTop: spacing.md }}>
-        {title}
-      </Text>
-      <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
-        {hint}
-      </Text>
-    </Card>
-  );
+  // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
+  const tiles: { icon: IconName; title: string; hint: string; href: string; testID: string }[] = [
+    { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
+    { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
+    { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
+    { icon: 'compass-outline', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
+    ...(wantsTransportIdeas(trip)
+      ? [{ icon: 'navigate-outline' as IconName, title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' }]
+      : []),
+    { icon: 'heart-outline', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
+    { icon: 'mail-outline', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
+    { icon: 'film-outline', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
+    { icon: 'cloud-done-outline', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
+  ];
+
+  const privacyLines = [
+    t('trip.overview.privacyBody'),
+    ...VISIBILITY_ORDER.map((visibility) => `${visibilityMeta(theme, visibility).label} : ${t(VISIBILITY_HINTS[visibility])}`),
+    t('trip.overview.privacyFooter'),
+  ];
 
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]} testID="trip-overview">
@@ -173,72 +181,31 @@ export function TripOverviewScreen() {
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
           {/* --- Je suis… -------------------------------------------------- */}
-          <Card>
+          <Card padding="md">
             <IdentitySwitcher members={members} />
           </Card>
 
-          {/* --- Planning et billets --------------------------------------- */}
-          <View style={[styles.row, { gap: spacing.md }]}>
-            {entry(
-              'calendar-outline',
-              t('trip.overview.planning'),
-              t('trip.overview.planningHint'),
-              `/trip/${tripId}/planning`,
-              'open-planning',
-            )}
-            {entry(
-              'ticket-outline',
-              t('trip.overview.tickets'),
-              t('trip.overview.ticketsHint'),
-              `/trip/${tripId}/tickets`,
-              'open-tickets',
-            )}
+          {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
+          <View style={[styles.grid, { gap: spacing.sm }]} testID="trip-shortcuts">
+            {tiles.map((tile) => (
+              <Card
+                key={tile.testID}
+                padding="sm"
+                onPress={() => router.push(tile.href)}
+                accessibilityLabel={`${tile.title}. ${tile.hint}`}
+                style={styles.tile}
+                testID={tile.testID}>
+                <View style={[styles.tileInner, { gap: spacing.xs }]}>
+                  <View style={[styles.entryIcon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
+                    <Icon name={tile.icon} size={24} tone="primary" />
+                  </View>
+                  <Text variant="footnote" weight="semibold" align="center" numberOfLines={1} adjustsFontSizeToFit>
+                    {tile.title}
+                  </Text>
+                </View>
+              </Card>
+            ))}
           </View>
-
-          {/* --- Itinéraire et cartes postales ------------------------------ */}
-          <View style={[styles.row, { gap: spacing.md }]}>
-            {entry(
-              'map-outline',
-              t('trip.overview.itinerary'),
-              t('trip.overview.itineraryHint'),
-              `/trip/${tripId}/itinerary`,
-              'open-itinerary',
-            )}
-            {entry(
-              'mail-outline',
-              t('trip.overview.postcards'),
-              t('trip.overview.postcardsHint'),
-              `/trip/${tripId}/postcards`,
-              'open-postcards',
-            )}
-          </View>
-
-          {/* --- Montage vidéo et hors ligne -------------------------------- */}
-          <View style={[styles.row, { gap: spacing.md }]}>
-            {entry(
-              'film-outline',
-              t('trip.overview.montage'),
-              t('trip.overview.montageHint'),
-              `/trip/${tripId}/montage`,
-              'open-montage',
-            )}
-            {entry(
-              'cloud-done-outline',
-              t('trip.overview.offline'),
-              t('trip.overview.offlineHint'),
-              `/trip/${tripId}/offline`,
-              'open-offline',
-            )}
-          </View>
-
-          {/* --- Souvenirs de ce voyage (cartes postales, vidéos, albums) ----- */}
-          <TripMemoriesLink tripId={tripId} viewerId={me.id} />
-
-          {/* --- Activités proches de la vôtre (Découvrir) ------------------------ */}
-          <DiscoverEntry tripId={tripId} />
-
-          {/* --- Comment se déplacer ici ? (masqué si « propre véhicule ») ---------- */}
-          <TransportShortcut trip={trip} />
         </View>
 
         {/* --- Participants ------------------------------------------------ */}
@@ -279,79 +246,45 @@ export function TripOverviewScreen() {
             })}
           </Card>
 
-          {/* --- Informations ---------------------------------------------- */}
-          <SectionHeader title={t('trip.overview.info')} />
-          <Card padding="none">
-            <ListRow
-              title={t('trip.overview.duration')}
-              left={<Icon name="hourglass-outline" tone="secondary" />}
-              right={<Text tone="secondary">{tn('trip.overview.durationDays', days)}</Text>}
-            />
-            <Divider inset={spacing.lg} />
-            <ListRow
-              title={t('trip.overview.currency')}
-              left={<Icon name="cash-outline" tone="secondary" />}
-              right={<Text tone="secondary">{`${currency.code} (${currency.symbol})`}</Text>}
-            />
-            <Divider inset={spacing.lg} />
-            <ListRow
-              title={t('trip.overview.timezone')}
-              subtitle={timeZoneLabel(trip.timezone)}
-              left={<Icon name="time-outline" tone="secondary" />}
-            />
-          </Card>
-
-          {/* --- Privé / partagé (rappel, en bas de page) ------------------ */}
-          <Card style={{ marginTop: spacing.lg }}>
-            <Text variant="title2" accessibilityRole="header">
-              {t('trip.overview.privacyTitle')}
-            </Text>
-            <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
-              {t('trip.overview.privacyBody')}
-            </Text>
-            <View style={{ gap: spacing.md, marginTop: spacing.md }}>
-              {VISIBILITY_ORDER.map((visibility) => (
-                <View key={visibility} style={{ gap: spacing.xs }}>
-                  <View style={styles.inline}>
-                    <VisibilityBadge visibility={visibility} sharedWithCount={2} long editable={false} />
-                  </View>
-                  <Text variant="footnote" tone="secondary">
-                    {t(VISIBILITY_HINTS[visibility])}
-                  </Text>
-                </View>
-              ))}
-            </View>
-            <Divider spacing="md" />
-            <Text variant="footnote" tone="secondary">
-              {t('trip.overview.privacyFooter')}
-            </Text>
-          </Card>
-
-          {/* --- Actions ---------------------------------------------------- */}
-          <View style={{ gap: spacing.md, marginTop: spacing.xl }}>
-            <Button
-              title={t('trip.overview.edit')}
-              onPress={() => router.push(`/trip/${tripId}/edit`)}
-              variant="secondary"
-              icon="create-outline"
-              fullWidth
-              testID="trip-edit-button"
-            />
-            {isCreator ? (
-              <Button
-                title={t('trip.overview.delete')}
-                onPress={() => void removeTrip()}
-                variant="danger"
-                icon="trash-outline"
-                fullWidth
-                testID="trip-delete"
-              />
-            ) : (
-              <Text variant="footnote" tone="secondary" align="center">
-                {t('trip.overview.onlyCreatorCanDelete', { name: creator?.name ?? '?' })}
+          {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
+          <View style={[styles.facts, { gap: spacing.md, marginTop: spacing.lg }]} testID="trip-facts">
+            <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.duration')} : ${tn('trip.overview.durationDays', days)}`}>
+              <Icon name="hourglass-outline" size={16} tone="secondary" />
+              <Text variant="footnote" tone="secondary">
+                {tn('trip.overview.durationDays', days)}
               </Text>
-            )}
+            </View>
+            <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.currency')} : ${currency.code}`}>
+              <Icon name="cash-outline" size={16} tone="secondary" />
+              <Text variant="footnote" tone="secondary">
+                {`${currency.code} (${currency.symbol})`}
+              </Text>
+            </View>
+            <View style={[styles.inline, styles.flexShrink, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.timezone')} : ${timeZoneLabel(trip.timezone)}`}>
+              <Icon name="time-outline" size={16} tone="secondary" />
+              <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
+                {timeZoneLabel(trip.timezone)}
+              </Text>
+            </View>
           </View>
+
+          {/* --- Privé / partagé : l'explication derrière un « i » ------------- */}
+          <View style={{ marginTop: spacing.md }}>
+            <InfoButton title={t('trip.overview.privacyTitle')} label={t('trip.overview.privacyTitle')} lines={privacyLines} testID="trip-privacy-info" />
+          </View>
+
+          {/* --- Supprimer (le créateur seulement ; modifier = crayon en haut) -- */}
+          {isCreator ? (
+            <Button
+              title={t('trip.overview.delete')}
+              onPress={() => void removeTrip()}
+              variant="ghost"
+              icon="trash-outline"
+              fullWidth
+              style={{ marginTop: spacing.lg }}
+              testID="trip-delete"
+            />
+          ) : null}
         </View>
       </ScrollView>
     </View>
@@ -367,5 +300,10 @@ const styles = StyleSheet.create({
   coverImage: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   coverBar: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   coverText: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  // Trois tuiles par ligne (deux espaces de 8 pt entre elles).
+  tile: { width: '31.5%', flexGrow: 1 },
+  tileInner: { alignItems: 'center' },
+  facts: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
   entryIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

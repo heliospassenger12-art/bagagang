@@ -46,8 +46,7 @@ export const montage = {
   list: {
     add: 'Nouveau montage',
     emptyTitle: 'Vos souvenirs en vidéo',
-    emptyMessage:
-      'Choisissez des photos et des vidéos de vos albums : Escale en fait un film, avec musique, transitions et effets, à regarder directement dans l’app. Un montage est privé tant que vous ne le partagez pas.',
+    emptyMessage: 'Vos photos et vidéos en un film, avec musique et transitions.',
     howTitle: 'Comment ça marche',
     howChoose: 'Choisissez vos photos et vidéos',
     howPhotos: 'Choisissez un style : musique, transitions et effets se règlent d’un toucher',
@@ -56,8 +55,7 @@ export const montage = {
     ownerLine: 'Montage {de}{name}',
     cardLabel: '{title}, {status}, {count}',
     soonTitle: 'Enregistrer le film en fichier vidéo',
-    soonWhy:
-      'Le montage se fait et se regarde dans Escale. L’enregistrer en fichier vidéo viendra avec la version installable de l’app (l’app de test, Expo Go, ne sait pas fabriquer de vidéo). En attendant, l’export vers CapCut donne un vrai fichier.',
+    soonWhy: 'Arrive avec la version installable. En attendant : export vers CapCut.',
   },
   form: {
     createTitle: 'Nouveau montage',
@@ -184,8 +182,7 @@ export const montage = {
     teaser: 'Pour obtenir un vrai fichier vidéo : choisissez librement vos médias, puis montez-les dans CapCut.',
     open: 'Afficher les étapes',
     close: 'Masquer les étapes',
-    intro:
-      'CapCut ne permet pas à une autre app de lui envoyer des photos. Le chemin passe donc par l’app Photos, en trois étapes.',
+    intro: 'Trois étapes, en passant par Photos.',
     state: {
       todo: 'À faire',
       current: 'À faire maintenant',

@@ -14,8 +14,7 @@ export const planning = {
   list: {
     add: 'Ajouter un événement',
     emptyTitle: 'Rien de prévu pour l’instant',
-    emptyMessage:
-      'Ajoutez un vol, un train, un hébergement ou une activité. Escale vous préviendra au bon moment, à l’heure du lieu.',
+    emptyMessage: 'Vols, trains, hébergements, activités : touchez +.',
     past: {
       one: 'Passé ({count})',
       other: 'Passés ({count})',
@@ -90,7 +89,7 @@ export const planning = {
   },
   gps: {
     section: 'Point GPS',
-    hint: 'Facultatif. Avec un point GPS, l’événement apparaît sur la carte de l’itinéraire et « Y aller » ouvre Plans ou Google Maps.',
+    hint: 'Facultatif : pour la carte et « Y aller ».',
     hintTransport:
       'Facultatif. Placez le départ et l’arrivée : le trajet se dessine sur la carte de l’itinéraire.',
     point: 'Point du lieu',
@@ -187,7 +186,7 @@ export const planning = {
   attendees: {
     section: 'Qui y va ?',
     and: 'et',
-    hint: 'Distinct de « Qui peut voir » : seules les personnes qui y vont reçoivent les rappels et le voient dans « Mon programme ».',
+    hint: 'Seuls ceux qui y vont reçoivent les rappels.',
     me: 'Moi',
     all: 'Tout le groupe',
     people: 'Certaines personnes',
@@ -211,7 +210,7 @@ export const planning = {
   subgroups: {
     title: 'Sous-groupes',
     intro:
-      'Faites des sous-groupes (« Les garçons », « Les filles »…) pour que chacun ait son propre programme : par exemple un escape game pour les uns pendant un marché pour les autres. Seuls ses membres (et vous, qui le créez) voient un sous-groupe.',
+      'Un programme à part pour quelques-uns. Visible de ses seuls membres.',
     empty: 'Aucun sous-groupe pour l’instant.',
     create: 'Nouveau sous-groupe',
     edit: 'Modifier',
@@ -221,7 +220,7 @@ export const planning = {
     nameRequired: 'Donnez un nom au sous-groupe.',
     membersLabel: 'Membres',
     membersRequired: 'Choisissez au moins une personne.',
-    privacyNote: 'Seuls les membres verront ce sous-groupe. Les autres voient seulement qui va à une activité qu’ils voient, sans le nom du sous-groupe.',
+    privacyNote: 'Visible des seuls membres.',
     memberLabel: '{name} fait partie du sous-groupe',
     save: 'Enregistrer',
     createSubmit: 'Créer le sous-groupe',

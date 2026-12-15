@@ -179,6 +179,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Composants en fonctions, un composant par fichier, nommage `PascalCase.tsx` ; hooks `useXxx`.
 - Styles : `StyleSheet.create` + couleurs/espacements du thème (`useTheme()`). **Aucune couleur en dur** dans les écrans. Clair ET sombre.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
+- Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
+  longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
+  pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`).
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).
 - API natives (haptique, notifications, caméra, partage…) : toujours via un service, avec `try/catch` et garde `Platform.OS === 'web'`

@@ -153,12 +153,10 @@ export const share = {
     sectionTitle: 'Bientôt',
     a11y: '{title}, bientôt disponible',
     storyTitle: 'Story Instagram en un geste',
-    storyWhy:
-      'Demande un identifiant d’app développeur Meta et une version de développement de l’app. En attendant : choisissez le format 9:16 et partagez vers Instagram depuis la feuille de partage.',
+    storyWhy: 'Bientôt. En attendant : format 9:16, puis partage vers Instagram.',
     storyUseFormat: 'Choisir le format 9:16',
     souvenirTitle: 'Film souvenir en fichier vidéo',
-    souvenirWhy:
-      'Le montage (musique, transitions, effets) se fait déjà dans Escale : raccourci « Montage vidéo » de la page du voyage. L’enregistrer en fichier vidéo à partager viendra avec la version installable de l’app ; en attendant, l’export vers CapCut donne un vrai fichier.',
+    souvenirWhy: 'Le film se fait dans « Montage ». Le fichier vidéo arrive avec la version installable.',
   },
 
   empty: {

@@ -10,6 +10,8 @@ export interface A11yStateInput {
   selected?: boolean;
   disabled?: boolean;
   busy?: boolean;
+  /** Bloc dépliable : ouvert ou fermé. */
+  expanded?: boolean;
 }
 
 export interface A11yStateProps {
@@ -18,6 +20,7 @@ export interface A11yStateProps {
   'aria-selected'?: boolean;
   'aria-disabled'?: boolean;
   'aria-busy'?: boolean;
+  'aria-expanded'?: boolean;
 }
 
 export function a11yState(state: A11yStateInput): A11yStateProps {
@@ -26,5 +29,6 @@ export function a11yState(state: A11yStateInput): A11yStateProps {
   if (state.selected !== undefined) props['aria-selected'] = state.selected;
   if (state.disabled !== undefined) props['aria-disabled'] = state.disabled;
   if (state.busy !== undefined) props['aria-busy'] = state.busy;
+  if (state.expanded !== undefined) props['aria-expanded'] = state.expanded;
   return props;
 }

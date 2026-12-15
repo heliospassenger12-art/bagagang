@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { formatBytes } from '@/domain/offline';
 import { t, tn } from '@/i18n';
 import type { OfflineCheck } from '@/services/offline';
-import { Button, Card, Text, useTheme } from '@/ui';
+import { Button, Card, InfoButton, Text, useTheme } from '@/ui';
 
 import { CheckStatusIcon } from './CheckStatusIcon';
 import { checkedWhen } from './offlineText';
@@ -44,10 +44,17 @@ export function OfflineHeroCard({ check, busy, failed, viewerNote, onCheck }: Of
             {title}
           </Text>
         </View>
+        <InfoButton
+          title={title}
+          lines={[body, viewerNote, ...(check && !check.sizesKnown ? [t('offline.total.sizeUnknownHint')] : [])]}
+          testID="offline-hero-info"
+        />
       </View>
-      <Text variant="callout" tone="secondary" style={{ marginTop: spacing.md }}>
-        {body}
-      </Text>
+      {complete ? null : (
+        <Text variant="callout" tone="secondary" style={{ marginTop: spacing.md }}>
+          {body}
+        </Text>
+      )}
 
       {check ? (
         <View
@@ -88,15 +95,6 @@ export function OfflineHeroCard({ check, busy, failed, viewerNote, onCheck }: Of
         </View>
       ) : null}
 
-      {check && !check.sizesKnown ? (
-        <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.sm }} testID="offline-size-unknown">
-          {t('offline.total.sizeUnknownHint')}
-        </Text>
-      ) : null}
-
-      <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.md }}>
-        {viewerNote}
-      </Text>
 
       <Button
         title={busy ? t('offline.check.busy') : t('offline.check.button')}

@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { t } from '@/i18n';
-import { Card, Divider, Icon, Text, useTheme } from '@/ui';
+import { a11yState, Card, Divider, Icon, PressableScale, Text, useTheme } from '@/ui';
 
 import { NETWORK_NEEDS } from './offlineText';
 
@@ -11,6 +12,8 @@ import { NETWORK_NEEDS } from './offlineText';
  */
 export function NeedsNetworkCard() {
   const { spacing } = useTheme();
+  // Une seule ligne dépliée à la fois : le titre suffit, le détail vient d'un toucher.
+  const [openId, setOpenId] = useState<string | null>(null);
   return (
     <Card padding="none" testID="offline-needs-network">
       <Text
@@ -22,20 +25,26 @@ export function NeedsNetworkCard() {
       {NETWORK_NEEDS.map((need, index) => (
         <View key={need.id}>
           {index > 0 ? <Divider inset={spacing.lg + 22 + spacing.md} /> : null}
-          <View
-            accessible
-            accessibilityRole="text"
+          <PressableScale
+            onPress={() => setOpenId((current) => (current === need.id ? null : need.id))}
+            accessibilityRole="button"
             accessibilityLabel={`${t(need.title)}. ${t(need.hint)}`}
+            {...a11yState({ expanded: openId === need.id })}
             testID={`needs-network-${need.id}`}
             style={[styles.row, { gap: spacing.md, paddingVertical: spacing.md, paddingHorizontal: spacing.lg }]}>
-            <Icon name={need.icon} size={22} tone="secondary" style={styles.icon} />
+            <Icon name={need.icon} size={20} tone="secondary" style={styles.icon} />
             <View style={styles.texts}>
-              <Text variant="headline">{t(need.title)}</Text>
-              <Text variant="footnote" tone="secondary">
-                {t(need.hint)}
+              <Text variant="subhead" weight="semibold">
+                {t(need.title)}
               </Text>
+              {openId === need.id ? (
+                <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
+                  {t(need.hint)}
+                </Text>
+              ) : null}
             </View>
-          </View>
+            <Icon name={openId === need.id ? 'chevron-up' : 'chevron-down'} size={16} tone="tertiary" style={styles.icon} />
+          </PressableScale>
         </View>
       ))}
     </Card>

@@ -33,9 +33,11 @@ export function NetworkStatusRow() {
         <Text variant="subhead" weight="semibold">
           {title}
         </Text>
-        <Text variant="footnote" tone="secondary">
-          {hint}
-        </Text>
+        {offline ? (
+          <Text variant="footnote" tone="secondary">
+            {hint}
+          </Text>
+        ) : null}
       </View>
     </View>
   );

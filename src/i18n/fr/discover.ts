@@ -1,8 +1,6 @@
 /** Textes de « Découvrir » : activités proches de la vôtre, centres d'intérêt, envies du groupe. */
 export const discover = {
   title: 'Découvrir',
-  entryTitle: 'Activités proches de la vôtre',
-  entryHint: 'Idées de visites et de restos selon les goûts du groupe',
   entryA11y: 'Découvrir des activités proches de la vôtre',
   and: 'et',
 
@@ -90,7 +88,7 @@ export const discover = {
     viewList: 'Liste',
     viewMap: 'Carte',
     balancedTitle: 'Un peu pour chacun',
-    balancedHint: 'Une idée pour les goûts de chaque personne, à tour de rôle.',
+    balancedHint: 'Une idée par personne, à tour de rôle.',
     balancedFor: 'Pour {name}',
     suggestions: 'Suggestions',
     suggestionsCount: {
@@ -104,8 +102,7 @@ export const discover = {
     empty: 'Aucun lieu dans ce rayon',
     emptyHint: 'Élargissez le rayon, changez de point de départ ou retirez un filtre.',
     noCityTitle: 'Pas encore de sélection Escale pour cette destination',
-    noCityHint:
-      'Escale a une sélection pour Rome, Paris, Barcelone, Lisbonne, Londres, Amsterdam et New York. Ailleurs, cherchez dans OpenStreetMap autour d’une étape placée sur la carte.',
+    noCityHint: 'Cherchez dans OpenStreetMap autour d’une étape placée sur la carte.',
     noAnchor: 'Placez une étape du programme sur la carte pour chercher autour.',
     matchFor: 'Plaît à {names}',
     matchEveryone: 'Plaît à tout le groupe',
@@ -121,7 +118,7 @@ export const discover = {
 
   osm: {
     title: 'Plus d’idées avec OpenStreetMap',
-    hint: 'Cherche musées, monuments, parcs et restaurants autour du point choisi. Demande Internet ; les résultats restent ensuite sur le téléphone.',
+    hint: 'Musées, parcs, restos autour du point choisi (Internet).',
     search: 'Chercher autour',
     refresh: 'Actualiser',
     searching: 'Recherche en cours…',
@@ -199,8 +196,7 @@ export const discover = {
     title: 'Mes goûts',
     welcomeTitle: 'Vos envies pour ce voyage',
     welcomeStep: 'Étape facultative',
-    welcomeBody:
-      'Choisissez ce que vous aimez : Escale proposera des visites et des restos adaptés. Chacun pourra ensuite ajuster les siens.',
+    welcomeBody: 'Vos goûts, pour des idées sur mesure.',
     themesTitle: 'Ce que j’aime',
     themesHint: 'Touchez les thèmes qui vous ressemblent.',
     themeA11y: '{theme}',
@@ -233,7 +229,7 @@ export const discover = {
 
   group: {
     title: 'Nos envies communes',
-    intro: 'Ce que le groupe a partagé. Ce que chacun garde privé n’apparaît pas ici.',
+    intro: 'Seuls les goûts partagés comptent.',
     common: 'Ça plaît à tout le monde',
     commonNone: 'Pas encore de thème commun à tout le monde.',
     topThemes: 'Les goûts du groupe',

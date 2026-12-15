@@ -169,6 +169,7 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
               subgroups={subgroups}
               usersById={usersById}
               meId={me.id}
+              hideWhenEveryone
               testID={`plan-event-attendees-${event.id}`}
             />
           ) : undefined

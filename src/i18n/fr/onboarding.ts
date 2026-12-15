@@ -5,12 +5,12 @@ export const onboarding = {
   stepLabel: 'Étape {current} sur {total}',
   slide1: {
     title: 'Voyagez à plusieurs, sans prise de tête',
-    body: 'Listes, dépenses, albums, planning, billets et discussion de groupe : tout le voyage tient dans une seule app.',
+    body: 'Listes, dépenses, photos, planning, billets, chat : tout le voyage, une seule app.',
     imageLabel: 'Des amis préparent un voyage ensemble',
   },
   slide2: {
     title: 'Privé par défaut, partagé quand vous le décidez',
-    body: 'Tout ce que vous créez reste visible par vous seul. Un geste suffit pour le partager avec tout le groupe ou seulement certaines personnes, et vous pouvez revenir en arrière à tout moment.',
+    body: 'Privé par défaut. Un geste pour partager, avec tous ou quelques-uns.',
     imageLabel: 'Un cadenas et un groupe de voyageurs',
   },
   name: {
