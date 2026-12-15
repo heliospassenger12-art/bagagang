@@ -18,6 +18,7 @@ import {
   startFaceTimeAudio,
   startFaceTimeVideo,
   startPhoneCall,
+  callEmergency112,
   visiblePhoneOf,
 } from './calls';
 import { ServiceError } from './errors';
@@ -178,6 +179,11 @@ describe('ouverture des apps d’appel', () => {
       'sms:+33612345678',
     ]);
     expect(canOpenURL).not.toHaveBeenCalled();
+  });
+
+  it('« Je suis arrivé » : le 112 s’appelle tel quel (sans indicatif)', async () => {
+    await expect(callEmergency112()).resolves.toBe('opened');
+    expect(openURL).toHaveBeenCalledWith('tel:112');
   });
 
   it('répond « indisponible » si le téléphone refuse le lien, sans lever d’erreur', async () => {

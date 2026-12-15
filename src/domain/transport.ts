@@ -323,16 +323,39 @@ export function isArrivalTransport(type: PlanEventType): boolean {
   return ARRIVAL_TYPES.has(type);
 }
 
-/** Lieu d'arrivée reconnu dans une ville : par son nom (« FCO ») puis par son point GPS. */
+/**
+ * Lieu d'arrivée cité EN DERNIER dans un titre (« Vol CDG → FCO » → Fiumicino), parmi les lieux des
+ * villes données. Sert quand le lieu d'arrivée n'est pas rempli. `null` si aucun n'est cité.
+ */
+export function lastHubInTitle(
+  title: string,
+  cities: readonly TransportCity[],
+): { city: TransportCity; hub: TransportHub } | null {
+  const padded = ` ${normalizeTransportText(title)} `;
+  let best: { city: TransportCity; hub: TransportHub; at: number } | null = null;
+  for (const city of cities) {
+    for (const hub of city.hubs) {
+      for (const alias of hub.aliases) {
+        const needle = normalizeTransportText(alias);
+        if (!needle) continue;
+        const at = padded.lastIndexOf(` ${needle} `);
+        if (at >= 0 && (!best || at > best.at)) best = { city, hub, at };
+      }
+    }
+  }
+  return best ? { city: best.city, hub: best.hub } : null;
+}
+
+/** Lieu d'arrivée reconnu dans une ville : par son nom (« FCO »), son point GPS, puis le titre. */
 export function hubForArrival(
-  event: Pick<PlanEvent, 'endLocation' | 'endLatitude' | 'endLongitude' | 'latitude' | 'longitude'>,
+  event: Pick<PlanEvent, 'endLocation' | 'endLatitude' | 'endLongitude' | 'latitude' | 'longitude'> & { title?: string },
   city: TransportCity,
 ): TransportHub | null {
   const normalized = normalizeTransportText(event.endLocation);
   const byName = city.hubs.find((hub) => hub.aliases.some((alias) => containsWords(normalized, alias)));
   if (byName) return byName;
   const point = endOf(event);
-  if (!point) return null;
+  if (!point) return event.title ? (lastHubInTitle(event.title, [city])?.hub ?? null) : null;
   let best: { hub: TransportHub; meters: number } | null = null;
   for (const hub of city.hubs) {
     const meters = distanceMeters(point, hub.point);
@@ -372,7 +395,9 @@ function arrivalCity(event: ArrivalEvent, cities: readonly TransportCity[]): Tra
   const byText = cityFromText(event.endLocation, cities);
   if (byText) return byText;
   const point = endOf(event);
-  return point ? cityNearPoint(point, cities) : null;
+  if (point) return cityNearPoint(point, cities);
+  // Lieu d'arrivée vide : « Vol MRS → FCO » suffit (dernier aéroport / gare cité dans le titre).
+  return lastHubInTitle(event.title, cities)?.city ?? null;
 }
 
 /**

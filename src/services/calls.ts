@@ -94,6 +94,11 @@ export async function openWhatsAppChat(phone: string): Promise<CallResult> {
   return open(whatsAppUrl(phone));
 }
 
+/** Appelle le 112, numéro d'urgence européen (l'écran ne le propose que là où il répond : `has112`). */
+export async function callEmergency112(): Promise<CallResult> {
+  return open('tel:112');
+}
+
 /** Ouvre un nouveau message (SMS ou iMessage) pour ce numéro. */
 export async function openTextMessage(phone: string): Promise<CallResult> {
   return open(smsUrl(phone));

@@ -1,0 +1,145 @@
+/**
+ * « Je suis arrivé » : où l'on arrive (aéroport, pays), quelle langue parler, quel logement rejoindre,
+ * et si le 112 (urgences) marche là-bas. Logique pure, sans React.
+ */
+import { airportNear, foldText, type Airport } from './airportAccess';
+import type { GeoPoint } from './itinerary';
+import type { ISODateTime, PlanEvent, PlanEventType } from './types';
+
+/** Types d'événement après lesquels on propose « Je suis arrivé ». */
+const ARRIVAL_HELP_TYPES: ReadonlySet<PlanEventType> = new Set<PlanEventType>(['flight', 'train', 'boat']);
+
+export function offersArrivalHelp(type: PlanEventType): boolean {
+  return ARRIVAL_HELP_TYPES.has(type);
+}
+
+/** Heure d'arrivée d'un transport (son départ si l'arrivée n'est pas connue). */
+export function arrivalTimeOf(event: Pick<PlanEvent, 'startsAt' | 'endsAt'>): ISODateTime {
+  return event.endsAt ?? event.startsAt;
+}
+
+/**
+ * Aéroport cité EN DERNIER dans un texte (« Vol MRS → FCO » → Rome) : c'est l'arrivée.
+ * Code IATA en majuscules ou nom connu ; `null` sinon.
+ */
+export function lastAirportInText(text: string, airports: readonly Airport[]): Airport | null {
+  if (!text) return null;
+  let bestAirport: Airport | null = null;
+  let bestAt = -1;
+  const consider = (airport: Airport, at: number) => {
+    if (at > bestAt) {
+      bestAirport = airport;
+      bestAt = at;
+    }
+  };
+  for (const match of text.matchAll(/\b[A-Z]{3}\b/g)) {
+    const airport = airports.find((item) => item.code === match[0]);
+    // Positions ramenées à 0..1 : codes (texte brut) et noms (texte simplifié) restent comparables.
+    if (airport) consider(airport, (match.index ?? 0) / text.length);
+  }
+  const folded = ` ${foldText(text)} `;
+  for (const airport of airports) {
+    for (const alias of airport.aliases) {
+      const at = folded.lastIndexOf(` ${alias} `);
+      if (at >= 0) consider(airport, at / folded.length);
+    }
+  }
+  return bestAirport;
+}
+
+/** Aéroport d'arrivée d'un vol : point GPS d'arrivée, puis lieu d'arrivée, puis titre. */
+export function arrivalAirportOf(
+  event: Pick<PlanEvent, 'endLatitude' | 'endLongitude' | 'endLocation' | 'title'>,
+  airports: readonly Airport[],
+): Airport | null {
+  const point =
+    typeof event.endLatitude === 'number' && typeof event.endLongitude === 'number'
+      ? { latitude: event.endLatitude, longitude: event.endLongitude }
+      : null;
+  return airportNear(point, airports) ?? lastAirportInText(event.endLocation ?? '', airports) ?? lastAirportInText(event.title, airports);
+}
+
+/** Point d'arrivée d'un transport : son point GPS d'arrivée, sinon l'aéroport reconnu. */
+export function arrivalPointOf(
+  event: Pick<PlanEvent, 'endLatitude' | 'endLongitude'>,
+  airport: Airport | null,
+): GeoPoint | null {
+  if (typeof event.endLatitude === 'number' && typeof event.endLongitude === 'number') {
+    return { latitude: event.endLatitude, longitude: event.endLongitude };
+  }
+  return airport?.point ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// Langue des phrases utiles
+// ---------------------------------------------------------------------------
+
+export type PhraseLanguage = 'en' | 'es' | 'it' | 'pt' | 'de' | 'nl';
+export const PHRASE_LANGUAGES: readonly PhraseLanguage[] = ['en', 'es', 'it', 'pt', 'de', 'nl'];
+
+const LANGUAGE_OF_COUNTRY: Readonly<Record<string, PhraseLanguage>> = {
+  GB: 'en', IE: 'en', US: 'en', CA: 'en', AU: 'en', MT: 'en',
+  ES: 'es', MX: 'es', AR: 'es',
+  IT: 'it', SM: 'it',
+  PT: 'pt', BR: 'pt',
+  DE: 'de', AT: 'de',
+  NL: 'nl',
+};
+
+/**
+ * Langue des phrases à proposer dans un pays. Pays où l'on parle français (France, Belgique, Suisse
+ * romande…) ou pays inconnu : l'anglais, la langue la plus utile en voyage.
+ */
+export function phraseLanguageFor(country: string | null | undefined): PhraseLanguage {
+  return (country && LANGUAGE_OF_COUNTRY[country.toUpperCase()]) || 'en';
+}
+
+/** Vrai si l'on parle français sur place : les phrases sont alors facultatives. */
+export function speaksFrench(country: string | null | undefined): boolean {
+  return ['FR', 'BE', 'CH', 'LU', 'MC'].includes((country ?? '').toUpperCase());
+}
+
+// ---------------------------------------------------------------------------
+// Urgences
+// ---------------------------------------------------------------------------
+
+/**
+ * Pays où le 112 répond (numéro d'urgence européen : Union européenne, plus Royaume-Uni, Suisse,
+ * Norvège, Islande, Liechtenstein, Monaco, Saint-Marin). Ailleurs, on ne propose pas de numéro.
+ */
+const EMERGENCY_112: ReadonlySet<string> = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
+  'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH', 'NO', 'IS', 'LI', 'MC', 'SM',
+]);
+
+export function has112(country: string | null | undefined): boolean {
+  return EMERGENCY_112.has((country ?? '').toUpperCase());
+}
+
+// ---------------------------------------------------------------------------
+// Logement à rejoindre
+// ---------------------------------------------------------------------------
+
+type LodgingEvent = Pick<PlanEvent, 'id' | 'type' | 'title' | 'location' | 'startsAt' | 'endsAt' | 'latitude' | 'longitude'>;
+
+/**
+ * Logement à rejoindre en arrivant : parmi les logements PLACÉS sur la carte, celui où l'on dort au
+ * moment de l'arrivée, sinon le prochain à commencer. `events` : seulement ceux que l'on voit.
+ */
+export function lodgingAfter<T extends LodgingEvent>(events: readonly T[], arrivalAt: ISODateTime): T | null {
+  const arrival = Date.parse(arrivalAt);
+  const placed = events
+    .filter((event) => event.type === 'lodging' && typeof event.latitude === 'number' && typeof event.longitude === 'number')
+    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  // Arrivée le jour J : un logement qui commence le même jour (avant ou après l'atterrissage) compte.
+  const sameDayMs = 24 * 60 * 60 * 1000;
+  return (
+    placed.find((event) => {
+      const start = Date.parse(event.startsAt);
+      const end = Date.parse(event.endsAt ?? event.startsAt);
+      return start - sameDayMs <= arrival && arrival <= Math.max(end, start + sameDayMs);
+    }) ??
+    placed.find((event) => Date.parse(event.startsAt) >= arrival) ??
+    null
+  );
+}

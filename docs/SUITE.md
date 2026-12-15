@@ -162,5 +162,20 @@ Limites assumées : pas de bouchons, péages et parkings approximatifs (boutons 
 « Comparer les parkings » vers une recherche web). 21 aéroports connus (`src/data/airports.ts`), noms et
 coordonnées seulement.
 
-Étapes suivantes proposées : « Je suis arrivé » (on se débrouille / aide-moi : taxis, VTC, transports, traduction),
-puis les infos officielles de chaque aéroport (à recopier depuis leurs sites, avec votre accord pour l'accès réseau).
+« Je connais le trajet » masque la carte sur tous les vols (à réactiver dans « Mon profil »).
+
+## Je suis arrivé (fait, sans compte)
+
+Sur la fiche d'un vol, d'un train ou d'un bateau : « Aide-moi » ou « On se débrouille ». L'aide donne :
+- l'itinéraire jusqu'au logement (en transports, en voiture / taxi, à pied) et « Montrer au chauffeur » (adresse en
+  grand + « À cette adresse, s'il vous plaît » dans la langue d'ici) ;
+- « Taxis, VTC, trains » : l'écran « Comment se déplacer ici ? », arrivée mise en avant (liens officiels du catalogue) ;
+- « Traduire avec l'appareil photo » : ouvre Google Traduction (le mode caméra est dans l'app) ;
+- 12 phrases utiles en anglais, espagnol, italien, portugais, allemand, néerlandais, SANS réseau ;
+- le 112 dans les pays où il répond.
+
+Limites : la langue et le 112 ne sont devinés que pour les vols vers un aéroport connu (sinon anglais, pas de 112) ;
+la traduction en direct DANS BagaGang demandera un « development build » (module natif absent d'Expo Go).
+
+Étape suivante proposée : les infos officielles de chaque aéroport (à recopier depuis leurs sites, avec votre accord
+pour l'accès réseau), puis importer un billet depuis Wallet (demande un compte développeur Apple).

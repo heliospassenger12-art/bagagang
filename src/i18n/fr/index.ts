@@ -1,5 +1,6 @@
 import { airport } from './airport';
 import { albums } from './albums';
+import { arrival } from './arrival';
 import { calls } from './calls';
 import { chat } from './chat';
 import { chatShare } from './chatShare';
@@ -53,4 +54,5 @@ export const fr = {
   payments,
   profile,
   airport,
+  arrival,
 } as const;

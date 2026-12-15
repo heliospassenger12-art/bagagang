@@ -71,6 +71,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   },
   // Feuille de partage du téléphone (photos, cartes postales, montages) vers WhatsApp, Mail, réseaux.
   { id: 'share-out', icon: 'share-outline', title: 'offline.needsNetwork.shareOut', hint: 'offline.needsNetwork.shareOutHint' },
+  // « Je suis arrivé » : traduction en direct dans Google Traduction (sauf langues téléchargées dans l'app).
+  { id: 'translate', icon: 'language-outline', title: 'offline.needsNetwork.translate', hint: 'offline.needsNetwork.translateHint' },
   { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },
   { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
   // « Découvrir » : lieux d'OpenStreetMap hors de la sélection Escale (les résultats gardés restent lisibles).

@@ -147,6 +147,11 @@ describe('arrivées', () => {
 
   it('ignore les arrivées hors des villes données', () => {
     expect(tripArrivals([flightToRome], [PARIS])).toEqual([]);
+    // Lieu d'arrivée vide : le DERNIER aéroport cité dans le titre fait l'arrivée.
+    const titleOnly = { ...flightToRome, title: 'Vol CDG → FCO', endLocation: '', endLatitude: null, endLongitude: null };
+    const [byTitle] = tripArrivals([titleOnly], [PARIS, ROME]);
+    expect(byTitle?.city.key).toBe('rome');
+    expect(byTitle?.hub?.id).toBe('rome-fco');
   });
 
   it('depuis Fiumicino : Leonardo Express, navettes, taxi forfaitaire en tête ; VTC à part', () => {

@@ -196,6 +196,8 @@ export const offline = {
     },
   },
   needsNetwork: {
+    translate: 'Traduire avec l’appareil photo',
+    translateHint: 'Ouvre Google Traduction. Les phrases utiles de « Je suis arrivé » marchent sans réseau.',
     title: 'Ce qui demande du réseau',
     intro: 'Tout le reste marche sans réseau.',
     map: 'Fond de carte de l’itinéraire',

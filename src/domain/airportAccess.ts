@@ -24,6 +24,8 @@ export interface Airport {
   name: string;
   /** Mots qui le désignent dans un lieu saisi (sans accents, en minuscules). */
   aliases: string[];
+  /** Pays, code ISO à 2 lettres (« FR », « IT »). */
+  country: string;
   point: GeoPoint;
 }
 
