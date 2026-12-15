@@ -29,7 +29,7 @@ export const calls = {
     noNumber: 'Aucun numéro enregistré pour cette personne.',
   },
   group: {
-    title: 'Appel vidéo de groupe dans Escale',
+    title: 'Appel vidéo de groupe dans BagaGang',
     body: 'Un appel audio ou vidéo directement dans l’app demande un service en ligne et un compte : il arrivera avec eux. En attendant, FaceTime et WhatsApp font le travail.',
   },
   number: {

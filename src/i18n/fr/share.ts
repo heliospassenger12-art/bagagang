@@ -12,7 +12,7 @@ export const share = {
   source: {
     album: 'Album « {name} »',
     ownedBy: 'Album de {name}',
-    privateHint: 'Album privé dans Escale : ce que vous publiez ici sort de l’app.',
+    privateHint: 'Album privé dans BagaGang : ce que vous publiez ici sort de l’app.',
   },
 
   selection: {
@@ -133,7 +133,7 @@ export const share = {
   save: {
     ok: { one: '{count} média enregistré dans Photos', other: '{count} médias enregistrés dans Photos' },
     partial: 'Enregistrés dans Photos : {saved}. En échec : {failed}.',
-    denied: 'Escale n’a pas le droit d’ajouter à Photos. Autorisez-le dans Réglages › Escale › Photos.',
+    denied: 'BagaGang n’a pas le droit d’ajouter à Photos. Autorisez-le dans Réglages › BagaGang › Photos.',
     unavailable: 'L’enregistrement dans Photos n’est pas disponible ici (navigateur ou appareil non compatible).',
   },
 

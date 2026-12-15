@@ -588,10 +588,10 @@ export const postcards = {
     notReady: 'Les images de la carte ne sont pas prêtes. Touchez « Refaire les images » sur la fiche.',
     // Versions courtes pour les bandeaux (trois lignes au plus).
     notReadyShort: 'Images pas encore prêtes : touchez « Refaire les images ».',
-    unsupportedShort: 'Impossible dans un navigateur : ouvrez Escale sur votre téléphone.',
+    unsupportedShort: 'Impossible dans un navigateur : ouvrez BagaGang sur votre téléphone.',
     unsupportedTitle: 'Envoi et impression : sur le téléphone',
     unsupported:
-      'Dans un navigateur, Escale ne peut pas fabriquer l’image de la carte. Ouvrez l’app sur votre téléphone pour l’envoyer, l’imprimer ou l’enregistrer.',
+      'Dans un navigateur, BagaGang ne peut pas fabriquer l’image de la carte. Ouvrez l’app sur votre téléphone pour l’envoyer, l’imprimer ou l’enregistrer.',
   },
 
   /** Noms des fichiers qui sortent de l'app (« Carte postale - Rome - recto.jpg »). */
@@ -632,7 +632,7 @@ export const postcards = {
     changeRecipient: 'Changer',
     changeRecipientLabel: 'Changer de destinataire',
     contactNoPhone: '{name} n’a pas de numéro de téléphone dans votre répertoire. Saisissez-le ici.',
-    contactDenied: 'Escale n’a pas accès au répertoire. Vous pouvez saisir le numéro à la main.',
+    contactDenied: 'BagaGang n’a pas accès au répertoire. Vous pouvez saisir le numéro à la main.',
     contactUnavailable: 'Le répertoire n’est pas disponible sur cet appareil. Saisissez le numéro à la main.',
     sentTitle: 'Carte envoyée',
     sentTo: 'Votre carte est partie pour {name}. L’envoi est noté dans l’historique, sans le numéro.',
@@ -641,7 +641,7 @@ export const postcards = {
     done: 'Terminé',
     cancelled: 'Rien n’est parti : Messages a été refermé sans envoyer.',
     unknownTitle: 'Le message est-il parti ?',
-    unknown: 'Ce téléphone ne dit pas à Escale si vous avez appuyé sur Envoyer.',
+    unknown: 'Ce téléphone ne dit pas à BagaGang si vous avez appuyé sur Envoyer.',
     unknownYes: 'Oui, c’est envoyé',
     unknownNo: 'Non, pas envoyé',
     unavailableTitle: 'Pas de messages sur cet appareil',
@@ -666,7 +666,7 @@ export const postcards = {
   photosOut: {
     saved: 'Carte enregistrée dans Photos : recto et verso.',
     partly: 'Une seule des deux images a pu être enregistrée dans Photos.',
-    denied: 'Accès à Photos refusé. Autorisez l’ajout de photos dans Réglages › Escale.',
+    denied: 'Accès à Photos refusé. Autorisez l’ajout de photos dans Réglages › BagaGang.',
     unavailable: 'L’enregistrement dans Photos n’est pas disponible sur cet appareil.',
     error: 'L’enregistrement dans Photos a échoué.',
   },
@@ -689,7 +689,7 @@ export const postcards = {
     caption: 'Découpez en suivant les traits. Carte postale 10,5 × 14,8 cm.',
     printed: 'Impression lancée. Elle est notée dans l’historique.',
     openedTitle: 'Fenêtre d’impression ouverte',
-    opened: 'Ce téléphone ne dit pas à Escale si la carte a été imprimée.',
+    opened: 'Ce téléphone ne dit pas à BagaGang si la carte a été imprimée.',
     logPrint: 'Noter l’impression',
     logged: 'Impression notée dans l’historique.',
     cancelled: 'Rien n’a été imprimé : la fenêtre a été refermée.',

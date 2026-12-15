@@ -22,8 +22,8 @@ export const memories = {
     none: 'Aucun souvenir pour l’instant',
   },
   summary: {
-    intro: 'Tout ce que vous gardez dans Escale, voyage après voyage.',
-    introAs: 'Tout ce que {name} garde dans Escale, voyage après voyage.',
+    intro: 'Tout ce que vous gardez dans BagaGang, voyage après voyage.',
+    introAs: 'Tout ce que {name} garde dans BagaGang, voyage après voyage.',
   },
   folder: {
     empty: 'Rien pour l’instant',
@@ -79,7 +79,7 @@ export const memories = {
     postcardsTitle: 'Aucune carte postale',
     postcardsMessage: 'Composez une carte avec vos photos, puis envoyez-la par message ou imprimez-la. Elle sera gardée ici.',
     videosTitle: 'Aucune vidéo',
-    videosMessage: 'Filmez dans un album, ou montez un film souvenir dans Escale : vos vidéos seront gardées ici.',
+    videosMessage: 'Filmez dans un album, ou montez un film souvenir dans BagaGang : vos vidéos seront gardées ici.',
     albumsTitle: 'Aucun album',
     albumsMessage: 'Créez un album pour ranger les photos et vidéos d’un voyage. Il reste privé tant que vous ne le partagez pas.',
     favoritesTitle: 'Aucun favori',

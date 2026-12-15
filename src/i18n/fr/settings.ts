@@ -33,7 +33,7 @@ export const settings = {
     section: 'À propos',
     version: 'Version',
     versionUnknown: 'inconnue',
-    tagline: 'Escale, pour organiser vos voyages à plusieurs.',
+    tagline: 'BagaGang, pour organiser vos voyages à plusieurs.',
     devGallery: 'Composants (dev)',
     devGalleryHint: 'Galerie de contrôle visuel du design system.',
   },

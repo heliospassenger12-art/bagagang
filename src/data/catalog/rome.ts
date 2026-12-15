@@ -288,7 +288,7 @@ export const ROME_PLACES: Place[] = [
     "Bar culte derrière la place Navona, sous un figuier. Aperitivo et joueurs d'échecs en terrasse."),
   place('rome-night-walk', 'Balade du soir : Trevi, Panthéon, Navona', 'experience', ['photo', 'monuments', 'nightlife'], 41.9009, 12.4833,
     { d: 75, p: 0, h: 'Après 21 h, quand les monuments sont illuminés', s: 5, a: 'Départ : Piazza di Trevi' },
-    "Une suggestion Escale : relier à pied les trois places les plus célèbres une fois la foule partie. Une glace en chemin."),
+    "Une suggestion BagaGang : relier à pied les trois places les plus célèbres une fois la foule partie. Une glace en chemin."),
 
   // --- Quartiers et expériences -----------------------------------------------------------------
   place('rome-trastevere', 'Quartier du Trastevere', 'neighborhood', ['localCulture', 'photo', 'nightlife', 'localFood'], 41.8897, 12.4697,

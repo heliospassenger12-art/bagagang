@@ -1,4 +1,4 @@
-# Escale — organiser un voyage à plusieurs
+# BagaGang — organiser un voyage à plusieurs (anciennement Escale)
 
 App mobile tout-en-un pour voyager à plusieurs : listes de valise et to-do, dépenses partagées, albums photo/vidéo,
 partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe — et, depuis cette version,
@@ -24,7 +24,7 @@ Rien à payer. Un **compte Expo gratuit** est nécessaire : depuis fin 2026, Exp
 sur un vrai iPhone (sinon : « You need to be signed in to Expo Go and Expo CLI »).
 
 ### Étape 1 — Sur l'iPhone
-Installez l'application gratuite **Expo Go** depuis l'App Store. C'est elle qui affichera Escale.
+Installez l'application gratuite **Expo Go** depuis l'App Store. C'est elle qui affichera BagaGang.
 
 ### Étape 2 — Sur l'ordinateur : installer Node.js (une seule fois)
 Allez sur <https://nodejs.org>, téléchargez la version **LTS** (22 ou 24) et installez-la en laissant les choix par défaut.
@@ -55,7 +55,7 @@ Si Windows demande d'autoriser Node.js à traverser le pare-feu : cliquez sur **
 
 ### Étape 6 — Scanner
 Ouvrez l'**appareil photo** de l'iPhone, visez le QR code, touchez le bandeau « Ouvrir dans Expo Go ».
-Escale se charge (20 à 60 secondes la première fois).
+BagaGang se charge (20 à 60 secondes la première fois).
 
 ### Étape 7 — Découvrir
 1. Passez l'accueil, choisissez votre prénom.
@@ -78,7 +78,7 @@ Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx exp
 Dans Expo Go, l'app est envoyée par votre ordinateur. Pour vérifier que « tout reste accessible sans réseau » :
 1. avec le réseau, ouvrez une première fois chaque écran à tester (dont une carte postale, pour charger ses écritures) ;
 2. passez l'iPhone en mode avion **sans fermer Expo Go** ;
-   (si les écritures d'une carte postale n'ont pas eu le temps de se charger, Escale ne fabrique pas ses images avec
+   (si les écritures d'une carte postale n'ont pas eu le temps de se charger, BagaGang ne fabrique pas ses images avec
    une mauvaise écriture : la fiche le dit, et les refait d'elle-même au retour du réseau) ;
 3. naviguez : voyage, listes, dépenses, albums, itinéraire (en schéma), cartes postales, Souvenirs, carnet PDF.
 
@@ -97,7 +97,7 @@ La version installable (plus tard, voir `docs/SUITE.md`) contiendra tout et dém
 
 > Les notifications de rappel, l'appareil photo, la photothèque et la position demandent une autorisation la
 > première fois : c'est normal, acceptez pour tester. Pour choisir un contact, l'iPhone ouvre sa propre fenêtre :
-> aucune autorisation n'est demandée, Escale ne reçoit que le contact que vous touchez, et ne garde jamais le numéro
+> aucune autorisation n'est demandée, BagaGang ne reçoit que le contact que vous touchez, et ne garde jamais le numéro
 > d'un destinataire de carte postale.
 
 ---
@@ -122,7 +122,7 @@ La version installable (plus tard, voir `docs/SUITE.md`) contiendra tout et dém
 | Activités proches de la vôtre | Centres d'intérêt de chacun (18 thèmes, privés par défaut, à partager) et « envies » (ex. le Colisée), demandés juste après la création d'un voyage (facultatif). Écran **Découvrir** : idées classées selon les goûts du groupe, « Un peu pour chacun », thèmes, rayon (3 km par défaut, réglable dans les Réglages), liste ou carte, autour d'une étape ou d'une envie. Fiche du lieu, « Ajouter au programme » (premier créneau libre proposé), et **« Où manger ensuite ? »** sur une activité du programme. Catalogue intégré : Rome (environ 88 lieux), Paris, Barcelone, Lisbonne, Londres, Amsterdam, New York ; ailleurs, recherche OpenStreetMap (gratuite, sans compte). |
 | Comment se déplacer ici ? | Pour chaque ville du voyage : métro, bus, tram, pass, taxis, Uber, Bolt, FREENOW, trottinettes, vélos, scooters, marche, location de voiture, autopartage, BlaBlaCar, trains, cars, bateaux… avec prix indicatifs, conseils et lien vers l'app ou le site officiel. Section **« Depuis votre arrivée »** (aéroport, gare) quand le planning contient un vol ou un train. Réglage du voyage **« Nous avons notre propre véhicule »** : alors l'app ne propose plus rien. |
 | Cartes postales | **Vos photos du voyage sont posées d'office** dans les modèles (sinon, modèles sans photo comme avant). 10 modèles, 13 mises en page (1 à 6 photos), cadres, 10 filtres, textes avec 8 écritures, autocollants dessinés et émojis, fonds, verso avec message, signature au doigt, timbre, cachet et adresse ; on déplace, agrandit et tourne au doigt, avec annuler / rétablir et « Surprends-moi ». Images haute définition (format A6), **envoi par Messages à un simple numéro** tapé ou choisi dans le répertoire, partage, enregistrement dans Photos, **impression** (A6, recto verso, feuille A4 à découper) et PDF, historique des envois. |
-| Montage vidéo | Choix des photos et vidéos dans les albums (30 au plus), ordre, format (9:16, 1:1, 16:9). **Le film se règle et se joue dans Escale** : 4 styles en un toucher (Doux, Énergique, Cinéma, Rétro), 12 transitions (fondu, glissement, zoom, flou, volet, rideau, cube…), effets (Ken Burns, noir et blanc, sépia, vintage, vignette, grain, bandes cinéma), légendes, durée par média, titre et générique de fin, **10 musiques originales libres de droits** (douce, joyeuse, épique, lounge, acoustique, rétro, énergique, italienne, estivale, nostalgique), avec volume et fondus. **CapCut est facultatif** : « Exporter vers CapCut » permet de choisir librement tous les médias voulus, que l'app range dans un album de Photos avant d'ouvrir CapCut. |
+| Montage vidéo | Choix des photos et vidéos dans les albums (30 au plus), ordre, format (9:16, 1:1, 16:9). **Le film se règle et se joue dans BagaGang** : 4 styles en un toucher (Doux, Énergique, Cinéma, Rétro), 12 transitions (fondu, glissement, zoom, flou, volet, rideau, cube…), effets (Ken Burns, noir et blanc, sépia, vintage, vignette, grain, bandes cinéma), légendes, durée par média, titre et générique de fin, **10 musiques originales libres de droits** (douce, joyeuse, épique, lounge, acoustique, rétro, énergique, italienne, estivale, nostalgique), avec volume et fondus. **CapCut est facultatif** : « Exporter vers CapCut » permet de choisir librement tous les médias voulus, que l'app range dans un album de Photos avant d'ouvrir CapCut. |
 | Hors ligne | Tout est enregistré sur le téléphone : un écran vérifie, rubrique par rubrique, que le voyage est complet (éléments, fichiers, place occupée) et liste les seules actions qui demandent du réseau (fond de carte, recherche d'adresse, trajet dans Plans / Google Maps, envoi par message, partage vers une autre app, appels, CapCut, recherche de lieux OpenStreetMap, ouverture d'une app de transport) ; bandeau « Hors ligne — tout reste accessible » quand le réseau manque ; **carnet de voyage en PDF** (programme jour par jour, billets, listes, comptes, contacts) à garder ou imprimer. |
 | Appels | Sur chaque participant (écran du voyage, en-tête du chat) : appel vidéo FaceTime, appel audio FaceTime, téléphone, WhatsApp ou message. Chacun note son numéro dans les Réglages (ou le choisit dans son répertoire). |
 | Souvenirs | Depuis le cœur de « Mes voyages » : **chaque voyage est un dossier** (photo de couverture, dates, nombre de cartes, vidéos et photos). On l'ouvre, puis « Ouvrir le voyage » pour le reprendre ; dedans, cartes postales, vidéos et albums avec filtres. Tout reste sur le téléphone, même sans réseau. Depuis une photo d'album : « Créer une carte postale » ; depuis un album : « Créer un montage ». |
@@ -138,13 +138,13 @@ La version installable (plus tard, voir `docs/SUITE.md`) contiendra tout et dém
   (voir `supabase/schema.sql`), mais aucun serveur n'est utilisé.
 - **Le mode hors ligne du chat** : un interrupteur de démonstration qui retient les messages puis les envoie.
 - **Les taux de change** : valeurs indicatives intégrées, modifiables à la main (pas de taux en direct).
-- **Les étoiles des lieux** (« Coup de cœur Escale ») : une sélection de la rédaction, **pas des avis de clients**.
+- **Les étoiles des lieux** (« Coup de cœur BagaGang ») : une sélection de la rédaction, **pas des avis de clients**.
   Horaires et prix des lieux et des transports : indicatifs (relevés fin 2026), à vérifier sur le site officiel.
 
 ### Marqué « Bientôt » dans l'app (nécessite un compte, un serveur ou la version installable de l'app)
 
-Ajouter à Apple Wallet · Story Instagram en un geste · **enregistrer le film d'Escale comme fichier vidéo** (Expo Go
-ne sait pas fabriquer de vidéo : le film se joue dans l'app, et CapCut reste le moyen d'obtenir un fichier) · **appel vidéo de groupe à l'intérieur d'Escale** · synchronisation entre téléphones et sauvegarde en
+Ajouter à Apple Wallet · Story Instagram en un geste · **enregistrer le film de BagaGang comme fichier vidéo** (Expo Go
+ne sait pas fabriquer de vidéo : le film se joue dans l'app, et CapCut reste le moyen d'obtenir un fichier) · **appel vidéo de groupe à l'intérieur de BagaGang** · synchronisation entre téléphones et sauvegarde en
 ligne · messages vocaux (le micro du chat l'annonce quand on le touche).
 
 ### Prévu ensuite, pas encore visible dans l'app
@@ -155,17 +155,17 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
 ### Limites connues
 
 - Avec la feuille de partage d'iOS, une app ne peut envoyer qu'**un fichier à la fois** depuis Expo Go : pour un
-  carrousel, Escale enregistre les images recadrées dans Photos et vous guide (ouvrir Instagram, choisir les photos,
+  carrousel, BagaGang enregistre les images recadrées dans Photos et vous guide (ouvrir Instagram, choisir les photos,
   coller la légende).
 - Sur iPhone, la détection dans une image ne reconnaît que les **QR codes** (pas les codes-barres allongés ni Aztec) ;
   le fichier d'origine reste consultable pour être scanné.
-- iOS garde au plus 64 notifications programmées par app : Escale programme les 60 plus proches et complète à chaque ouverture.
+- iOS garde au plus 64 notifications programmées par app : BagaGang programme les 60 plus proches et complète à chaque ouverture.
 - Les données ne sont pas sauvegardées ailleurs que sur le téléphone : supprimer Expo Go les efface.
-- **CapCut** n'offre aucun moyen officiel de recevoir des photos d'une autre app : Escale les range dans un album de
-  l'app Photos (« Escale – titre du montage »), vous les choisissez dans CapCut, puis vous rapportez la vidéo finie
-  en la choisissant dans votre photothèque. Si l'iPhone ne donne à Escale qu'un accès limité aux photos, l'album ne
+- **CapCut** n'offre aucun moyen officiel de recevoir des photos d'une autre app : BagaGang les range dans un album de
+  l'app Photos (« BagaGang – titre du montage »), vous les choisissez dans CapCut, puis vous rapportez la vidéo finie
+  en la choisissant dans votre photothèque. Si l'iPhone ne donne à BagaGang qu'un accès limité aux photos, l'album ne
   peut pas être créé : les médias arrivent simplement dans « Récents ».
-- **Appels** : Escale ouvre FaceTime, Téléphone, WhatsApp ou Messages ; l'appel lui-même se passe dans ces apps.
+- **Appels** : BagaGang ouvre FaceTime, Téléphone, WhatsApp ou Messages ; l'appel lui-même se passe dans ces apps.
   WhatsApp s'ouvre sur la conversation (il n'existe pas de lien pour lancer directement l'appel) et demande un numéro
   avec indicatif de pays (+33…).
 - **Cartes postales par message** : la carte part comme une image, depuis l'app Messages ; c'est vous qui appuyez sur
@@ -175,7 +175,7 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
   étapes intermédiaires d'une journée qu'à partir d'iOS 18.4. Les liens raccourcis (maps.app.goo.gl…) ne contiennent
   pas de coordonnées : ouvrez-les et copiez les coordonnées ou le lien complet.
 - Le partage d'une carte postale ou d'une vidéo envoie **une image ou une vidéo à la fois** (limite d'iOS dans Expo Go).
-- **Film dans l'app** : il se regarde dans Escale (et se filme avec l'enregistrement d'écran de l'iPhone si besoin),
+- **Film dans l'app** : il se regarde dans BagaGang (et se filme avec l'enregistrement d'écran de l'iPhone si besoin),
   mais ne devient pas un fichier vidéo tant qu'on utilise Expo Go. Pas encore de coupe du début ou de la fin d'une
   vidéo, ni de musique importée par vous.
 - **Découvrir** : 7 villes ont un catalogue ; ailleurs, la recherche OpenStreetMap demande du réseau et ses lieux n'ont
@@ -211,7 +211,7 @@ billets par e-mail · coffre à documents, sondages. Détail et ordre : [`docs/S
 - **Seule la personne qui a créé une étape** de l'itinéraire peut la placer ou la déplacer sur la carte (comme pour
   modifier un événement du planning) : dans le voyage de démonstration, plusieurs étapes sont celles de Malik ou de
   Chloé.
-- **Photo d'un autre participant** sur une carte ou dans un montage : seulement s'il l'a partagée, et Escale vous
+- **Photo d'un autre participant** sur une carte ou dans un montage : seulement s'il l'a partagée, et BagaGang vous
   demande de confirmer que vous avez son accord. Dans un montage partagé, chacun ne voit que les photos des albums
   qu'on lui a partagés.
 - **Le numéro d'un destinataire de carte postale n'est jamais enregistré** : l'historique garde seulement le prénom
@@ -272,7 +272,7 @@ Cette version a été construite dans un environnement cloud **sans iPhone ni si
 - **Itinéraire** : la vraie carte (Plans d'Apple), le bouton « Ma position actuelle », la recherche d'adresse, l'ouverture
   de Plans / Google Maps pour le trajet ;
 - **Cartes postales** : le choix d'un contact dans le répertoire, l'ouverture de Messages avec l'image jointe,
-  l'impression et le PDF, la fabrication de l'image de la carte (sur iPhone, Escale refait seule une image restée
+  l'impression et le PDF, la fabrication de l'image de la carte (sur iPhone, BagaGang refait seule une image restée
   blanche avec une deuxième méthode, qui ne s'essaie que sur un vrai téléphone ; si une carte sort quand même toute
   blanche, dites-le), les gestes à deux doigts
   (agrandir, tourner un autocollant), les polices décoratives ;

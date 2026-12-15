@@ -1,13 +1,18 @@
-# Escale — app mobile de voyage à plusieurs
+# BagaGang — app mobile de voyage à plusieurs
 
 @AGENTS.md
 
-Escale organise un voyage à plusieurs : listes (valise, to-do), dépenses partagées, albums photo/vidéo,
+BagaGang (toujours écrit ainsi, B et G majuscules ; ancien nom : Escale) organise un voyage à plusieurs : listes (valise, to-do), dépenses partagées, albums photo/vidéo,
 partage vers les réseaux sociaux, billets, planning avec rappels, chat de groupe, itinéraire GPS jour par jour,
 cartes postales (envoi par Messages, impression), films souvenirs montés dans l'app (CapCut en option), appels, Souvenirs,
 hors ligne, activités proches selon les goûts, programmes par sous-groupe, « Comment se déplacer ici ? ».
 iPhone d'abord, Android ensuite, avec le même code. Le propriétaire du projet n'est pas développeur
 professionnel : expliquer simplement, écrire les commentaires et les textes d'interface **en français**.
+
+Nom : tout ce que l'utilisateur voit dit « BagaGang » (textes, nom et icône de l'app, permissions iOS, hashtag).
+Les noms INTERNES gardent « escale » et ne doivent pas changer : clés de stockage (`escale.db.v1`, `escale.session.v1`),
+dossier des fichiers (`escale`), dossier du projet, polices `Escale…`, composant `EscaleStars`. Les renommer ferait
+perdre les voyages déjà enregistrés sur le téléphone.
 
 ## Stack
 

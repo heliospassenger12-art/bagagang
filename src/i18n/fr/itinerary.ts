@@ -37,7 +37,7 @@ export const itinerary = {
     previewLabel: 'Aperçu du lieu',
     empty: 'Aucune étape placée',
     offlineNote:
-      'Hors ligne : le fond de carte ne peut pas se charger. Le plan simplifié ci-dessus est dessiné par Escale et fonctionne sans réseau.',
+      'Hors ligne : le fond de carte ne peut pas se charger. Le plan simplifié ci-dessus est dessiné par BagaGang et fonctionne sans réseau.',
     webNote:
       'Dans un navigateur, l’itinéraire s’affiche en plan simplifié. La carte interactive (Plans) est disponible sur le téléphone.',
     schemaNote: 'Plan simplifié, sans Internet.',
@@ -168,7 +168,7 @@ export const itinerary = {
     removed: 'Point retiré',
     deniedTitle: 'Position non autorisée',
     deniedMessage:
-      'Escale n’a pas accès à votre position. Pour l’autoriser : Réglages de l’iPhone → Confidentialité et sécurité → Service de localisation → Expo Go (ou Escale) → « Lorsque l’app est active ».',
+      'BagaGang n’a pas accès à votre position. Pour l’autoriser : Réglages de l’iPhone → Confidentialité et sécurité → Service de localisation → Expo Go (ou BagaGang) → « Lorsque l’app est active ».',
     deniedSoft:
       'Accès à la position refusé. Vous pouvez placer le point sur la carte ou saisir des coordonnées.',
     openSettings: 'Ouvrir les Réglages',

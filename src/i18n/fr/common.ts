@@ -1,6 +1,6 @@
 /** Textes communs à toute l'app. */
 export const common = {
-  appName: 'Escale',
+  appName: 'BagaGang',
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

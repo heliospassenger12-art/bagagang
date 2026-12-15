@@ -35,17 +35,17 @@ export const planning = {
   notif: {
     askTitle: 'Recevoir les rappels',
     askMessage:
-      'Escale peut vous prévenir avant chaque départ (« 3 h avant · Départ pour l’aéroport »). Les rappels restent sur ce téléphone.',
+      'BagaGang peut vous prévenir avant chaque départ (« 3 h avant · Départ pour l’aéroport »). Les rappels restent sur ce téléphone.',
     enable: 'Activer les rappels',
     enabled: 'Rappels activés',
     deniedTitle: 'Rappels désactivés',
     deniedMessage:
-      'Les notifications sont refusées pour cette app. Pour les activer : Réglages de l’iPhone → Notifications → Escale (ou Expo Go) → Autoriser les notifications.',
+      'Les notifications sont refusées pour cette app. Pour les activer : Réglages de l’iPhone → Notifications → BagaGang (ou Expo Go) → Autoriser les notifications.',
     stillDenied: 'Notifications refusées : activez-les dans les Réglages de l’iPhone.',
     webNote: 'Les rappels sont des notifications : ils ne fonctionnent que sur téléphone, pas dans un navigateur.',
     testScheduled: 'Notification de test dans 5 secondes. Vous pouvez verrouiller l’écran.',
     testFailed: 'Impossible de programmer la notification de test.',
-    testTitle: 'Escale',
+    testTitle: 'BagaGang',
     testBody: 'Tout fonctionne : vos rappels de voyage arriveront ici.',
   },
   form: {

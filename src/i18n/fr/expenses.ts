@@ -121,7 +121,7 @@ export const expenses = {
   },
   empty: {
     groupTitle: 'Aucune dépense commune',
-    groupMessage: 'Ajoutez la première dépense : Escale calcule ensuite qui doit combien à qui.',
+    groupMessage: 'Ajoutez la première dépense : BagaGang calcule ensuite qui doit combien à qui.',
     budgetMessage: 'Une dépense perso n’est visible que de vous et n’entre pas dans les comptes du groupe.',
   },
   categories: {

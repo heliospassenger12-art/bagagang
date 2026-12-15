@@ -175,7 +175,7 @@ export function SettingsScreen() {
         <ListRow
           title={t('common.appName')}
           subtitle={t('settings.about.tagline')}
-          left={<Icon name="airplane-outline" tone="primary" />}
+          left={<Icon name="briefcase-outline" tone="primary" />}
           right={
             <Text tone="secondary" testID="app-version">
               {`${t('settings.about.version')} ${version}`}

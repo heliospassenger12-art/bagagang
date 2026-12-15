@@ -39,7 +39,7 @@ type NotificationsModule = typeof ExpoNotifications;
 /** Canal Android des rappels (sans effet sur iOS). */
 const CHANNEL_ID = 'escale-reminders';
 /** Nom du canal par défaut ; l'écran peut fournir un nom traduit. */
-const DEFAULT_CHANNEL_NAME = 'Escale';
+const DEFAULT_CHANNEL_NAME = 'BagaGang';
 /** Marqueur de la notification de test dans `content.data`. */
 export const TEST_NOTIFICATION_FIELD = 'escaleTest';
 
@@ -305,7 +305,7 @@ export async function scheduleTestNotification(
     if (Platform.OS === 'android') trigger.channelId = CHANNEL_ID;
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: content?.title ?? 'Escale',
+        title: content?.title ?? 'BagaGang',
         body: content?.body ?? 'Test',
         sound: true,
         data: { [TEST_NOTIFICATION_FIELD]: '1' },

@@ -1,22 +1,22 @@
 {
   "expo": {
-    "name": "Escale",
-    "slug": "escale",
+    "name": "BagaGang",
+    "slug": "bagagang",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "escale",
+    "scheme": "bagagang",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "app.escale.mobile",
+      "bundleIdentifier": "app.bagagang.mobile",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "Escale accède à vos photos et vidéos pour les ajouter aux albums, au chat, aux cartes postales et aux montages du voyage.",
-        "NSPhotoLibraryAddUsageDescription": "Escale enregistre vos photos, vidéos et cartes postales dans votre photothèque quand vous le demandez.",
-        "NSCameraUsageDescription": "Escale utilise l’appareil photo pour prendre des photos et vidéos du voyage et scanner les QR codes de vos billets.",
-        "NSMicrophoneUsageDescription": "Escale utilise le micro pour enregistrer le son de vos vidéos.",
-        "NSContactsUsageDescription": "Escale ouvre votre répertoire pour choisir à qui envoyer une carte postale ou retrouver le numéro d’un voyageur. Aucun contact n’est copié sans votre choix.",
-        "NSLocationWhenInUseUsageDescription": "Escale utilise votre position pour placer une étape de l’itinéraire à l’endroit où vous êtes et vous situer sur la carte.",
+        "NSPhotoLibraryUsageDescription": "BagaGang accède à vos photos et vidéos pour les ajouter aux albums, au chat, aux cartes postales et aux montages du voyage.",
+        "NSPhotoLibraryAddUsageDescription": "BagaGang enregistre vos photos, vidéos et cartes postales dans votre photothèque quand vous le demandez.",
+        "NSCameraUsageDescription": "BagaGang utilise l’appareil photo pour prendre des photos et vidéos du voyage et scanner les QR codes de vos billets.",
+        "NSMicrophoneUsageDescription": "BagaGang utilise le micro pour enregistrer le son de vos vidéos.",
+        "NSContactsUsageDescription": "BagaGang ouvre votre répertoire pour choisir à qui envoyer une carte postale ou retrouver le numéro d’un voyageur. Aucun contact n’est copié sans votre choix.",
+        "NSLocationWhenInUseUsageDescription": "BagaGang utilise votre position pour placer une étape de l’itinéraire à l’endroit où vous êtes et vous situer sur la carte.",
         "LSApplicationQueriesSchemes": [
           "capcut",
           "whatsapp",
@@ -35,7 +35,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "app.escale.mobile"
+      "package": "app.bagagang.mobile"
     },
     "web": {
       "output": "single",

@@ -92,7 +92,7 @@ export function buildHashtags(trip: Pick<Trip, 'destination' | 'type'>, albumNam
   if (albumName && !/\d/.test(albumName) && albumName.trim().split(/\s+/).length <= 2) {
     tags.push(hashtagify(albumName));
   }
-  tags.push(TYPE_HASHTAG[trip.type], '#Voyage', '#Escale');
+  tags.push(TYPE_HASHTAG[trip.type], '#Voyage', '#BagaGang');
   return Array.from(new Set(tags.filter(Boolean)));
 }
 

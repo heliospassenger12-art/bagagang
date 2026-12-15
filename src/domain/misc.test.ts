@@ -257,17 +257,17 @@ describe('partage social', () => {
 
   it('propose des hashtags sans doublon', () => {
     const trip = makeTrip({ destination: 'Rome', type: 'city' });
-    expect(buildHashtags(trip)).toEqual(['#Rome', '#CityTrip', '#Voyage', '#Escale']);
-    expect(buildHashtags(trip, 'Rome')).toEqual(['#Rome', '#CityTrip', '#Voyage', '#Escale']);
-    expect(buildHashtags(trip, 'Colisée')).toEqual(['#Rome', '#Colisee', '#CityTrip', '#Voyage', '#Escale']);
-    expect(buildHashtags(trip, 'Jour 1')).toEqual(['#Rome', '#CityTrip', '#Voyage', '#Escale']);
-    expect(buildHashtags(makeTrip({ destination: 'Lisbonne', type: 'other' }))).toEqual(['#Lisbonne', '#Voyage', '#Escale']);
+    expect(buildHashtags(trip)).toEqual(['#Rome', '#CityTrip', '#Voyage', '#BagaGang']);
+    expect(buildHashtags(trip, 'Rome')).toEqual(['#Rome', '#CityTrip', '#Voyage', '#BagaGang']);
+    expect(buildHashtags(trip, 'Colisée')).toEqual(['#Rome', '#Colisee', '#CityTrip', '#Voyage', '#BagaGang']);
+    expect(buildHashtags(trip, 'Jour 1')).toEqual(['#Rome', '#CityTrip', '#Voyage', '#BagaGang']);
+    expect(buildHashtags(makeTrip({ destination: 'Lisbonne', type: 'other' }))).toEqual(['#Lisbonne', '#Voyage', '#BagaGang']);
   });
 
   it('pré-remplit une légende avec lieu, dates, album et hashtags', () => {
     const caption = buildCaption({ trip: makeTrip(), albumName: 'Colisée' });
-    expect(caption).toBe('📍 Rome · 12–15 mai 2027\nColisée\n\n#Rome #Colisee #CityTrip #Voyage #Escale');
-    expect(buildCaption({ trip: makeTrip() })).toBe('📍 Rome · 12–15 mai 2027\n\n#Rome #CityTrip #Voyage #Escale');
+    expect(caption).toBe('📍 Rome · 12–15 mai 2027\nColisée\n\n#Rome #Colisee #CityTrip #Voyage #BagaGang');
+    expect(buildCaption({ trip: makeTrip() })).toBe('📍 Rome · 12–15 mai 2027\n\n#Rome #CityTrip #Voyage #BagaGang');
   });
 });
 

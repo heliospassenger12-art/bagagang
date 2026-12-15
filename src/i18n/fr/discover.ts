@@ -56,15 +56,15 @@ export const discover = {
   },
 
   stars: {
-    label: 'Coup de cœur Escale',
-    a11y: 'Coup de cœur Escale : {count} sur 5',
+    label: 'Coup de cœur BagaGang',
+    a11y: 'Coup de cœur BagaGang : {count} sur 5',
     explain:
-      'Les étoiles « Coup de cœur Escale » sont une sélection de la rédaction d’Escale, pas des avis de clients.',
+      'Les étoiles « Coup de cœur BagaGang » sont une sélection de la rédaction de BagaGang, pas des avis de clients.',
     osm: 'Lieu OpenStreetMap · sans note',
   },
 
   screen: {
-    subtitleCity: '{city} · sélection Escale',
+    subtitleCity: '{city} · sélection BagaGang',
     subtitleNoCity: 'Autour de vos étapes',
     groupCardTitle: 'Nos envies communes',
     groupCardEmpty: 'Personne n’a encore partagé ses goûts.',
@@ -101,7 +101,7 @@ export const discover = {
     },
     empty: 'Aucun lieu dans ce rayon',
     emptyHint: 'Élargissez le rayon, changez de point de départ ou retirez un filtre.',
-    noCityTitle: 'Pas encore de sélection Escale pour cette destination',
+    noCityTitle: 'Pas encore de sélection BagaGang pour cette destination',
     noCityHint: 'Cherchez dans OpenStreetMap autour d’une étape placée sur la carte.',
     noAnchor: 'Placez une étape du programme sur la carte pour chercher autour.',
     matchFor: 'Plaît à {names}',
@@ -181,7 +181,7 @@ export const discover = {
   meal: {
     title: 'Où manger ensuite ?',
     titleSnack: 'Une pause gourmande ensuite ?',
-    hint: 'Les 3 meilleures adresses Escale près de « {place} », à vos goûts.',
+    hint: 'Les 3 meilleures adresses BagaGang près de « {place} », à vos goûts.',
     lunch: 'Déjeuner à {time}',
     dinner: 'Dîner à {time}',
     snack: 'Pause à {time}',
@@ -189,7 +189,7 @@ export const discover = {
     addA11y: 'Ajouter {name} au programme à {time}',
     added: '« {name} » ajouté à {time}',
     walk: '{distance} à pied',
-    none: 'Pas d’adresse Escale à proximité.',
+    none: 'Pas d’adresse BagaGang à proximité.',
   },
 
   interests: {
@@ -258,6 +258,6 @@ export const discover = {
 
   offline: {
     title: 'Recherche de lieux (OpenStreetMap)',
-    hint: 'Dans « Découvrir », chercher des lieux hors de la sélection Escale. Les résultats déjà trouvés restent consultables.',
+    hint: 'Dans « Découvrir », chercher des lieux hors de la sélection BagaGang. Les résultats déjà trouvés restent consultables.',
   },
 } as const;

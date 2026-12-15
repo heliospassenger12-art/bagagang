@@ -40,7 +40,7 @@ export const tickets = {
     privacy: 'Le fichier reste sur ce téléphone. Le billet est privé tant que vous ne le partagez pas.',
     analysing: 'Lecture du billet…',
     cameraDenied:
-      'L’appareil photo est refusé pour cette app. Pour l’autoriser : Réglages de l’iPhone → Escale (ou Expo Go) → Appareil photo.',
+      'L’appareil photo est refusé pour cette app. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Appareil photo.',
     cameraUnavailable: 'L’appareil photo n’est disponible que sur téléphone.',
     unsupported: 'Ce fichier n’est ni un PDF, ni une image, ni une carte .pkpass.',
     importFailed: 'Le fichier n’a pas pu être copié dans l’app.',
@@ -54,7 +54,7 @@ export const tickets = {
     noBarcode: 'Aucun code-barres lu dans l’image. Le billet reste utilisable : l’image s’ouvrira en plein écran.',
     pkpass: 'Carte Wallet lue : les informations ci-dessous viennent de la carte.',
     pkpassUnreadable: 'Carte Wallet importée, mais son contenu n’a pas pu être lu. Complétez les informations à la main.',
-    pdf: 'PDF importé. Escale ne lit pas le contenu d’un PDF : complétez les informations à la main.',
+    pdf: 'PDF importé. BagaGang ne lit pas le contenu d’un PDF : complétez les informations à la main.',
     guessedType: 'Type proposé d’après le nom du fichier : {type}.',
     fields: {
       flight: 'Vol',
@@ -119,8 +119,8 @@ export const tickets = {
     scanHint: 'Présentez ce code au contrôle.',
     rawCodeTitle: 'Code du billet ({format})',
     rawCodeHint:
-      'Escale n’affiche en grand que les QR codes. Pour ce format, ouvrez le fichier d’origine : c’est lui qui contient le code à scanner.',
-    rawCodeNoFile: 'Escale n’affiche en grand que les QR codes. Gardez le billet d’origine pour le contrôle.',
+      'BagaGang n’affiche en grand que les QR codes. Pour ce format, ouvrez le fichier d’origine : c’est lui qui contient le code à scanner.',
+    rawCodeNoFile: 'BagaGang n’affiche en grand que les QR codes. Gardez le billet d’origine pour le contrôle.',
     qrTooLong: 'Ce code est trop long pour être redessiné : ouvrez le fichier d’origine pour le faire scanner.',
     brightness: 'Luminosité maximale',
     brightnessHint: 'Facilite la lecture du code. Le réglage d’origine revient quand vous quittez l’écran.',

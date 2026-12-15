@@ -3,16 +3,16 @@ export const offline = {
   title: 'Hors ligne',
   // Bandeau discret de l'accueil et de l'écran du voyage, affiché seulement sans réseau.
   banner: 'Hors ligne — tout reste accessible',
-  bannerA11y: 'Pas de réseau. Tout ce qui est dans Escale reste accessible.',
+  bannerA11y: 'Pas de réseau. Tout ce qui est dans BagaGang reste accessible.',
   network: {
     online: 'Réseau disponible',
     offline: 'Pas de réseau',
-    onlineHint: 'Escale n’en a pas besoin pour afficher ce voyage.',
+    onlineHint: 'BagaGang n’en a pas besoin pour afficher ce voyage.',
     offlineHint: 'Aucun souci : tout ce voyage est déjà sur ce téléphone.',
   },
   hero: {
     title: 'Tout ce voyage est sur ce téléphone',
-    body: 'Utilisable en avion, à l’étranger, sans réseau. Rien n’est à télécharger : Escale enregistre tout ici au fur et à mesure.',
+    body: 'Utilisable en avion, à l’étranger, sans réseau. Rien n’est à télécharger : BagaGang enregistre tout ici au fur et à mesure.',
     titleMissing: 'Presque tout est sur ce téléphone',
     bodyMissing: 'Le voyage reste utilisable sans réseau, mais certains fichiers sont introuvables. Le détail est plus bas.',
     checking: 'Contrôle en cours…',
@@ -129,7 +129,7 @@ export const offline = {
       generatedOn: 'Carnet créé le {date}',
       durationDays: { one: '{count} jour', other: '{count} jours' },
       participants: 'Voyageurs',
-      scopeMine: 'Carnet de {name} : tout ce que {name} voit dans Escale, y compris ses éléments privés (marqués « Privé »). À relire avant de le transmettre.',
+      scopeMine: 'Carnet de {name} : tout ce que {name} voit dans BagaGang, y compris ses éléments privés (marqués « Privé »). À relire avant de le transmettre.',
       scopeGroup: 'Carnet du groupe : uniquement ce qui est partagé avec tous les voyageurs. Les éléments privés de chacun n’y figurent pas.',
       privateTag: 'Privé',
       customTag: 'Partagé avec certains',
@@ -149,7 +149,7 @@ export const offline = {
       tickets: {
         title: 'Billets',
         empty: 'Aucun billet pour l’instant.',
-        note: 'Les QR codes et les fichiers des billets restent dans l’app Escale, consultables sans réseau.',
+        note: 'Les QR codes et les fichiers des billets restent dans l’app BagaGang, consultables sans réseau.',
         date: 'Date',
         place: 'Lieu',
         reference: 'Réf.',
@@ -190,9 +190,9 @@ export const offline = {
       },
       contacts: {
         title: 'Contacts des voyageurs',
-        note: 'Numéros enregistrés dans Escale par les voyageurs de ce voyage.',
+        note: 'Numéros enregistrés dans BagaGang par les voyageurs de ce voyage.',
       },
-      footer: 'Carnet créé avec Escale',
+      footer: 'Carnet créé avec BagaGang',
     },
   },
   needsNetwork: {
@@ -213,7 +213,7 @@ export const offline = {
     calls: 'Appels entre voyageurs',
     callsHint: 'FaceTime et WhatsApp passent par Internet ; un appel téléphonique demande du réseau mobile.',
     capcut: 'Montage dans CapCut',
-    capcutHint: 'Vos photos et vidéos restent dans Escale ; CapCut peut demander une connexion pour ses modèles et sa musique.',
+    capcutHint: 'Vos photos et vidéos restent dans BagaGang ; CapCut peut demander une connexion pour ses modèles et sa musique.',
   },
   sync: {
     title: 'Synchronisation entre téléphones et sauvegarde en ligne',

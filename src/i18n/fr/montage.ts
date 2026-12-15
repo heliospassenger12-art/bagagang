@@ -1,4 +1,4 @@
-/** Textes des montages vidéo (montage joué dans Escale ; CapCut en option pour un vrai fichier). */
+/** Textes des montages vidéo (montage joué dans BagaGang ; CapCut en option pour un vrai fichier). */
 export const montage = {
   title: 'Montages vidéo',
   status: {
@@ -50,7 +50,7 @@ export const montage = {
     howTitle: 'Comment ça marche',
     howChoose: 'Choisissez vos photos et vidéos',
     howPhotos: 'Choisissez un style : musique, transitions et effets se règlent d’un toucher',
-    howCapcut: 'Regardez votre film en plein écran, dans Escale',
+    howCapcut: 'Regardez votre film en plein écran, dans BagaGang',
     howBack: 'En option : exportez vers CapCut pour obtenir un fichier vidéo',
     ownerLine: 'Montage {de}{name}',
     cardLabel: '{title}, {status}, {count}',
@@ -157,7 +157,7 @@ export const montage = {
     editSelection: 'Modifier la sélection',
     preview: 'Lancer le film',
     previewNote:
-      'Le film se joue dans Escale, avec sa musique et ses effets. L’enregistrer en fichier vidéo viendra avec la version installable de l’app.',
+      'Le film se joue dans BagaGang, avec sa musique et ses effets. L’enregistrer en fichier vidéo viendra avec la version installable de l’app.',
     waitingTitle: 'Vidéo en préparation',
     waitingMessage: '{name} n’a pas encore rapporté la vidéo terminée. Elle apparaîtra ici.',
     videoTitle: 'La vidéo terminée',
@@ -169,7 +169,7 @@ export const montage = {
     shareUnavailable: 'Le partage n’est pas disponible sur cet appareil.',
     saved: 'Vidéo enregistrée dans Photos',
     saveDenied:
-      'L’accès à Photos est refusé. Pour l’autoriser : Réglages de l’iPhone → Escale (ou Expo Go) → Photos.',
+      'L’accès à Photos est refusé. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Photos.',
     saveFailed: 'La vidéo n’a pas pu être enregistrée dans Photos.',
     consentTitle: 'Vidéo {de}{name}',
     consentMessage: 'Ce montage n’est pas le vôtre. Demandez l’accord de son auteur avant de le sortir de l’app.',
@@ -192,7 +192,7 @@ export const montage = {
     send: {
       title: 'Envoyer la sélection dans Photos',
       explain:
-        'Escale crée l’album « {album} » dans l’app Photos et y range vos médias dans l’ordre du montage.',
+        'BagaGang crée l’album « {album} » dans l’app Photos et y range vos médias dans l’ordre du montage.',
       permissionHint:
         'Quand l’iPhone le demande, choisissez « Autoriser l’accès complet » : sans cela, l’album ne peut pas être créé et les médias iront simplement dans Photos.',
       button: 'Envoyer dans Photos',
@@ -212,7 +212,7 @@ export const montage = {
           'L’album n’a pas pu être créé (accès aux photos limité ou refusé par le téléphone) : {count} médias ont été enregistrés dans Photos, vous les trouverez dans « Récents ».',
       },
       denied:
-        'L’accès à Photos est refusé : rien n’a été envoyé. Pour l’autoriser : Réglages de l’iPhone → Escale (ou Expo Go) → Photos → Accès complet.',
+        'L’accès à Photos est refusé : rien n’a été envoyé. Pour l’autoriser : Réglages de l’iPhone → BagaGang (ou Expo Go) → Photos → Accès complet.',
       unavailable: 'L’envoi vers Photos se fait sur le téléphone : il n’existe pas dans un navigateur.',
       unavailableDevice: 'La photothèque n’est pas accessible sur cet appareil.',
       empty: 'Aucun média disponible à envoyer : choisissez d’abord des photos ou des vidéos.',
@@ -264,13 +264,13 @@ export const montage = {
     previous: 'Précédent',
     next: 'Suivant',
     position: '{index} / {total}',
-    note: 'Joué dans Escale : l’enregistrement en fichier vidéo viendra avec la version installable.',
+    note: 'Joué dans BagaGang : l’enregistrement en fichier vidéo viendra avec la version installable.',
     time: '{current} / {total}',
     restart: 'Recommencer',
     soundOn: 'Activer la musique',
     soundOff: 'Couper la musique',
     creditsWith: 'Avec',
-    creditsMadeWith: 'Monté avec Escale',
+    creditsMadeWith: 'Monté avec BagaGang',
     seekA11y: 'Avancement du film : {current} sur {total}',
     emptyTitle: 'Rien à montrer',
     emptyMessage: 'Ce montage ne contient aucun média que vous pouvez voir.',
@@ -336,7 +336,7 @@ export const montage = {
       fadeOutHint: 'La musique s’éteint doucement à la fin.',
       videoSound: 'Son des vidéos',
       videoSoundHint: 'On entend vos vidéos ; la musique baisse pendant ce temps.',
-      provisional: 'Musiques originales libres de droits, créées pour Escale avec ACE-Step.',
+      provisional: 'Musiques originales libres de droits, créées pour BagaGang avec ACE-Step.',
       moods: {
         soft: 'Douce',
         happy: 'Joyeuse',
