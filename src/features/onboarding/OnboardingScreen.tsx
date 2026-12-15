@@ -5,11 +5,16 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { useUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
+import { extrasHaveErrors, knownCurrency, validateProfile, type ProfileInput } from '@/domain/profile';
+import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { FavoriteThemesGrid, ProfileFields, profileErrorTexts, type ProfileErrorTexts } from '@/features/profile';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
+import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
-import { completeOnboarding, MAX_USER_NAME_LENGTH } from '@/services/users';
+import { saveMyProfile, setFavoriteThemes } from '@/services/profile';
+import { completeOnboarding } from '@/services/users';
 import {
   Avatar,
   Button,
@@ -17,21 +22,21 @@ import {
   ONBOARDING_IMAGES,
   Screen,
   Text,
-  TextField,
   useTheme,
   useToast,
   VISIBILITY_ORDER,
   VisibilityBadge,
 } from '@/ui';
 
-/** Étapes de l'accueil : deux écrans d'explication, le prénom, puis le choix de départ. */
-type Step = 'slide1' | 'slide2' | 'name' | 'ready';
+/** Étapes de l'accueil : deux écrans d'explication, la fiche, les goûts, puis le choix de départ. */
+type Step = 'slide1' | 'slide2' | 'name' | 'tastes' | 'ready';
 
-const ORDER: Step[] = ['slide1', 'slide2', 'name'];
+const ORDER: Step[] = ['slide1', 'slide2', 'name', 'tastes'];
 
 /**
  * Accueil du premier lancement : explique l'app et le principe privé / partagé,
- * demande le prénom, puis propose de créer un voyage ou d'explorer la démonstration.
+ * remplit la fiche personnelle (prénom obligatoire ; nom, devise, téléphone, e-mail et goûts
+ * facultatifs), puis propose de créer un voyage ou d'explorer la démonstration.
  */
 export function OnboardingScreen() {
   const theme = useTheme();
@@ -41,9 +46,18 @@ export function OnboardingScreen() {
   const deviceUser = useUser(useSession((state) => state.deviceUserId));
   // Accueil déjà fait (app fermée avant de choisir) : on reprend directement au choix de départ.
   const [step, setStep] = useState<Step>(onboardingDone && deviceUser ? 'ready' : 'slide1');
-  const [name, setName] = useState('');
-  const [nameError, setNameError] = useState<string | undefined>(undefined);
-  const [busy, setBusy] = useState<'name' | 'demo' | null>(null);
+  const [values, setValues] = useState<ProfileInput>(() => ({
+    name: '',
+    lastName: '',
+    // Devise devinée d'après le réglage du pays du téléphone (modifiable dans « Plus d'options »).
+    homeCurrency: knownCurrency(deviceCurrency()),
+    phone: '',
+    email: '',
+  }));
+  const [errors, setErrors] = useState<ProfileErrorTexts>({});
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [themes, setThemes] = useState<InterestTheme[]>([]);
+  const [busy, setBusy] = useState<'name' | 'tastes' | 'demo' | null>(null);
   const { colors, spacing, radius } = theme;
 
   const index = ORDER.indexOf(step);
@@ -52,18 +66,40 @@ export function OnboardingScreen() {
 
   const submitName = async () => {
     if (busy) return;
-    if (name.trim() === '') {
-      setNameError(t('onboarding.name.errorRequired'));
+    const found = validateProfile(values);
+    setErrors(profileErrorTexts(found));
+    if (Object.keys(found).length > 0) {
+      if (extrasHaveErrors(found)) setOptionsOpen(true);
       haptics.warning();
       return;
     }
     setBusy('name');
     try {
-      await completeOnboarding(name);
+      const user = await completeOnboarding(values.name);
+      await saveMyProfile(user.id, values, user.id);
       haptics.success();
-      setStep('ready');
+      setStep('tastes');
     } catch (error) {
       toast.show(errorMessage(error, { invalid: t('onboarding.name.errorRequired') }), { tone: 'danger' });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const toggleTheme = (theme: InterestTheme) => {
+    haptics.selection();
+    setThemes((list) => (list.includes(theme) ? list.filter((item) => item !== theme) : [...list, theme]));
+  };
+
+  const submitTastes = async () => {
+    if (busy || !deviceUser) return;
+    setBusy('tastes');
+    try {
+      await setFavoriteThemes(deviceUser.id, themes, deviceUser.id);
+      if (themes.length > 0) haptics.success();
+      setStep('ready');
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
       setBusy(null);
     }
@@ -109,10 +145,10 @@ export function OnboardingScreen() {
 
   const topBar = (
     <View style={styles.topBar}>
-      {step === 'slide2' || step === 'name' ? (
+      {step === 'slide2' || step === 'name' || step === 'tastes' ? (
         <IconButton
           icon="chevron-back"
-          onPress={() => setStep(step === 'name' ? 'slide2' : 'slide1')}
+          onPress={() => setStep(step === 'tastes' ? 'name' : step === 'name' ? 'slide2' : 'slide1')}
           accessibilityLabel={t('common.back')}
           size="lg"
           style={styles.back}
@@ -121,6 +157,9 @@ export function OnboardingScreen() {
       <View style={styles.flex} />
       {step === 'slide1' || step === 'slide2' ? (
         <Button title={t('onboarding.skip')} onPress={() => setStep('name')} variant="ghost" size="sm" testID="onboarding-skip" />
+      ) : null}
+      {step === 'tastes' ? (
+        <Button title={t('onboarding.skip')} onPress={() => setStep('ready')} variant="ghost" size="sm" testID="onboarding-tastes-skip" />
       ) : null}
     </View>
   );
@@ -170,24 +209,18 @@ export function OnboardingScreen() {
         <Text variant="title" accessibilityRole="header">
           {t('onboarding.name.title')}
         </Text>
-        <TextField
-          label={t('onboarding.name.label')}
-          value={name}
-          onChangeText={(text) => {
-            setName(text);
-            if (nameError) setNameError(undefined);
+        <ProfileFields
+          value={values}
+          onChange={(next) => {
+            setValues(next);
+            if (errors.name || errors.phone || errors.email) setErrors({});
           }}
-          placeholder={t('onboarding.name.placeholder')}
-          error={nameError}
-          maxLength={MAX_USER_NAME_LENGTH}
+          errors={errors}
+          optionsOpen={optionsOpen}
+          onOptionsOpenChange={setOptionsOpen}
+          onSubmitName={() => void submitName()}
           autoFocus
-          autoCapitalize="words"
-          autoCorrect={false}
-          autoComplete="given-name"
-          textContentType="givenName"
-          returnKeyType="done"
-          onSubmitEditing={() => void submitName()}
-          testID="onboarding-name"
+          testIDPrefix="onboarding"
         />
       </View>
     );
@@ -199,6 +232,30 @@ export function OnboardingScreen() {
         size="lg"
         fullWidth
         testID="onboarding-submit"
+      />
+    );
+  } else if (step === 'tastes') {
+    content = (
+      <View style={{ gap: spacing.lg, paddingTop: spacing.lg }}>
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="title" accessibilityRole="header">
+            {t('onboarding.tastes.title')}
+          </Text>
+          <Text variant="body" tone="secondary">
+            {t('onboarding.tastes.body')}
+          </Text>
+        </View>
+        <FavoriteThemesGrid selected={themes} onToggle={toggleTheme} />
+      </View>
+    );
+    footer = (
+      <Button
+        title={themes.length > 0 ? t('onboarding.tastes.submit') : t('onboarding.tastes.later')}
+        onPress={() => void submitTastes()}
+        loading={busy === 'tastes'}
+        size="lg"
+        fullWidth
+        testID="onboarding-tastes-submit"
       />
     );
   } else {

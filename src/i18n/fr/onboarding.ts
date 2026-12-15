@@ -15,10 +15,14 @@ export const onboarding = {
   },
   name: {
     title: 'Comment vous appelez-vous ?',
-    label: 'Votre prénom',
-    placeholder: 'Ex. Camille',
     errorRequired: 'Indiquez votre prénom pour continuer.',
     submit: 'Commencer',
+  },
+  tastes: {
+    title: 'Vos goûts',
+    body: 'Repris dans chaque voyage, à ajuster sur place.',
+    submit: 'Continuer',
+    later: 'Plus tard',
   },
   ready: {
     title: 'Bienvenue, {name} !',

@@ -35,6 +35,7 @@ const TABLE_NAMES: TableName[] = [
   'montages',
   'subgroups',
   'tripInterests',
+  'profiles',
 ];
 
 function emptyTables(): TableState {
@@ -53,6 +54,7 @@ function emptyTables(): TableState {
     montages: {},
     subgroups: {},
     tripInterests: {},
+    profiles: {},
   };
 }
 

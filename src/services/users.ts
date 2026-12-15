@@ -16,6 +16,7 @@ import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
 import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
+import { checkEmail, cleanLastName } from '@/domain/profile';
 import type { ID, User } from '@/domain/types';
 import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
 
@@ -90,6 +91,25 @@ export async function renameUser(id: ID, name: string, actorId: ID): Promise<Use
 }
 
 /**
+ * Droits sur les coordonnées d'une personne (numéro, PayPal, nom de famille, e-mail) : chacun règle
+ * les siennes. Pour un voyageur simulé (un faux participant, sans téléphone à lui), une personne qui
+ * partage un voyage avec lui peut les renseigner : c'est le carnet d'adresses du propriétaire du
+ * téléphone. Tout autre cas est refusé (`forbidden`). Les valeurs ne sont jamais écrites dans un
+ * journal ni dans un message d'erreur.
+ */
+function requireContactEditor(userId: ID, actorId: ID): User {
+  const user = db.get('users', userId);
+  if (!user) throw new ServiceError('not-found', `users/${userId}`);
+  if (actorId !== userId) {
+    const sharesTrip =
+      !!db.get('users', actorId) &&
+      db.list('trips', (trip) => trip.memberIds.includes(userId) && trip.memberIds.includes(actorId)).length > 0;
+    if (!user.isSimulated || !sharesTrip) throw new ServiceError('forbidden', 'cannot edit the contact of someone else');
+  }
+  return user;
+}
+
+/**
  * Enregistre (ou efface, avec `null`) le numéro de téléphone d'un utilisateur, sous sa forme
  * normalisée : « + » facultatif puis 6 à 15 chiffres, sans espace (voir `src/domain/phone.ts`).
  *
@@ -99,14 +119,7 @@ export async function renameUser(id: ID, name: string, actorId: ID): Promise<Use
  * Le numéro n'est jamais écrit dans un journal ni dans un message d'erreur.
  */
 export async function setUserPhone(userId: ID, phone: string | null, actorId: ID): Promise<User> {
-  const user = db.get('users', userId);
-  if (!user) throw new ServiceError('not-found', `users/${userId}`);
-  if (actorId !== userId) {
-    const sharesTrip =
-      !!db.get('users', actorId) &&
-      db.list('trips', (trip) => trip.memberIds.includes(userId) && trip.memberIds.includes(actorId)).length > 0;
-    if (!user.isSimulated || !sharesTrip) throw new ServiceError('forbidden', 'cannot set the phone of someone else');
-  }
+  requireContactEditor(userId, actorId);
   let next: string | null = null;
   if (phone !== null && phone.trim() !== '') {
     const check = checkPhone(phone);
@@ -123,14 +136,7 @@ export async function setUserPhone(userId: ID, phone: string | null, actorId: ID
  * numéro : chacun règle le sien ; pour un voyageur simulé, une personne qui partage un voyage avec lui.
  */
 export async function setUserPaypalMe(userId: ID, input: string | null, actorId: ID): Promise<User> {
-  const user = db.get('users', userId);
-  if (!user) throw new ServiceError('not-found', `users/${userId}`);
-  if (actorId !== userId) {
-    const sharesTrip =
-      !!db.get('users', actorId) &&
-      db.list('trips', (trip) => trip.memberIds.includes(userId) && trip.memberIds.includes(actorId)).length > 0;
-    if (!user.isSimulated || !sharesTrip) throw new ServiceError('forbidden', 'cannot set the PayPal of someone else');
-  }
+  requireContactEditor(userId, actorId);
   let next: string | null = null;
   if (input !== null && input.trim() !== '') {
     const check = checkPaypalMe(input);
@@ -138,6 +144,31 @@ export async function setUserPaypalMe(userId: ID, input: string | null, actorId:
     next = check.handle;
   }
   const updated = db.update('users', userId, { paypalMe: next });
+  if (!updated) throw new ServiceError('not-found', `users/${userId}`);
+  return updated;
+}
+
+/** Enregistre (ou efface avec `null` ou une chaîne vide) le nom de famille. Mêmes droits que le numéro. */
+export async function setUserLastName(userId: ID, lastName: string | null, actorId: ID): Promise<User> {
+  requireContactEditor(userId, actorId);
+  const updated = db.update('users', userId, { lastName: cleanLastName(lastName) });
+  if (!updated) throw new ServiceError('not-found', `users/${userId}`);
+  return updated;
+}
+
+/**
+ * Enregistre (ou efface avec `null` ou une chaîne vide) l'adresse e-mail, en minuscules et sans
+ * espace. Mêmes droits que le numéro. Une adresse mal écrite est refusée (`invalid`).
+ */
+export async function setUserEmail(userId: ID, input: string | null, actorId: ID): Promise<User> {
+  requireContactEditor(userId, actorId);
+  let next: string | null = null;
+  if (input !== null && input.trim() !== '') {
+    const check = checkEmail(input);
+    if (!check.ok) throw new ServiceError('invalid', `email ${check.problem}`);
+    next = check.email;
+  }
+  const updated = db.update('users', userId, { email: next });
   if (!updated) throw new ServiceError('not-found', `users/${userId}`);
   return updated;
 }

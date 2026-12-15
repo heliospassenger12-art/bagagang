@@ -1,6 +1,7 @@
 /** Textes de l'écran « Réglages ». */
 export const settings = {
   title: 'Réglages',
+  profileHint: 'Nom, devise, goûts, téléphone…',
   appearance: 'Apparence',
   theme: {
     label: 'Thème de l’app',

@@ -7,8 +7,10 @@ import { useSession } from '@/data/session';
 import { groupAgreement, interestsOf, profilesForViewer } from '@/domain/interests';
 import { sortByStart, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
+import { withProfileThemes } from '@/domain/profile';
 import { centerOf, normalizeRadiusKm } from '@/domain/places';
 import type { PlanEvent } from '@/domain/types';
+import { useMyProfile } from '@/features/profile/useMyProfile';
 
 export interface PlacedStep {
   event: PlanEvent;
@@ -23,10 +25,13 @@ export interface PlacedStep {
 export function useDiscoverData(ctx: TripContext) {
   const { tripId, trip, me } = ctx;
   const radiusKm = normalizeRadiusKm(useSession((state) => state.discoverRadiusKm));
-  const rows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  const storedRows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  const profile = useMyProfile(me.id);
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
 
   return useMemo(() => {
+    // Sans goûts réglés pour ce voyage, ceux de la fiche personnelle comptent (en privé).
+    const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
     const city = catalogCityFor(trip.destination);
     const places = catalogPlacesOf(city?.key);
     const profiles = profilesForViewer(rows, trip, me.id);
@@ -38,7 +43,7 @@ export function useDiscoverData(ctx: TripContext) {
       .filter((step): step is PlacedStep => step.point !== null && step.event.type !== 'flight');
     const center = city?.center ?? centerOf(steps.map((step) => step.point));
     return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows };
-  }, [rows, events, trip, tripId, me.id, radiusKm]);
+  }, [storedRows, profile, events, trip, tripId, me.id, radiusKm]);
 }
 
 export type DiscoverData = ReturnType<typeof useDiscoverData>;

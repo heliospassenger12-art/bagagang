@@ -11,6 +11,7 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { interestsOf, normalizeThemes } from '@/domain/interests';
+import { profileOf, profileThemes } from '@/domain/profile';
 import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { normalizeRadiusKm, type Place } from '@/domain/places';
@@ -23,15 +24,19 @@ import { createPlanEvent } from './planning';
 /** Nombre maximal d'envies par personne (une liste courte reste lisible). */
 export const MAX_WISHES = 30;
 
-/** Ligne de goûts de la personne qui agit, créée (privée, vide) si elle n'existe pas encore. */
+/**
+ * Ligne de goûts de la personne qui agit, créée (privée, avec les goûts de sa fiche) si elle
+ * n'existe pas encore.
+ */
 function ensureOwnRow(tripId: ID, actorId: ID): TripInterests {
   requireTripMember(tripId, actorId);
   const existing = interestsOf(db.list('tripInterests'), tripId, actorId);
   if (existing) return existing;
+  // Point de départ : les goûts de la fiche personnelle (privée) de la personne, s'il y en a.
   const row: TripInterests = {
     ...newEntity(),
     tripId,
-    themes: [],
+    themes: profileThemes(profileOf(db.list('profiles'), actorId)),
     wishes: [],
     ownerId: actorId,
     ...PRIVATE,

@@ -4,9 +4,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useTable } from '@/data/db';
 import { useCurrentUser } from '@/data/hooks';
+import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
 import { interestsPath } from '@/features/discover/discoverDisplay';
+import { useMyProfile } from '@/features/profile/useMyProfile';
 import { t } from '@/i18n';
+import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
 import { createTrip } from '@/services/trips';
@@ -30,8 +33,12 @@ export function NewTripScreen() {
   const usersById = useTable('users');
   const knownUsers = useMemo(() => Object.values(usersById), [usersById]);
   // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const initialValues = useMemo(() => (me ? defaultTripValues(me, knownUsers) : null), [me?.id]);
+  const profile = useMyProfile(me?.id);
+  const initialValues = useMemo(
+    () => (me ? defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency())) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [me?.id],
+  );
 
   if (!me || !initialValues) return <TripUnavailable />;
 

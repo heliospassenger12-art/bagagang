@@ -54,6 +54,7 @@ function RootNavigator() {
           <Stack.Protected guard={onboardingDone} redirectTo="onboarding">
             <Stack.Screen name="index" />
             <Stack.Screen name="settings" />
+            <Stack.Screen name="profile" />
             <Stack.Screen name="memories" />
             <Stack.Screen name="suggestions" />
             {/* Pas de présentation « modale » : sur iPhone, les messages (toasts) seraient cachés dessous. */}

@@ -64,7 +64,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, partners (mention « Partenaire », page de transparence), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), partners (mention « Partenaire », page de transparence), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -87,7 +87,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
   `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
-  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
+  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -178,6 +178,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   payé » appelle `recordSettlement`. Seul celui qui DOIT l'argent voit « Rembourser » (`forbidden` sinon).
   `User.paypalMe` suit les règles de `User.phone` : vu des seuls compagnons de voyage, réglé par soi ou pour un
   voyageur simulé (`setUserPaypalMe`). Tests : `src/services/payments.test.ts`.
+- Fiche personnelle (`src/domain/profile.ts`, `src/services/profile.ts`, `src/features/profile/`) : `User.lastName` et
+  `User.email` suivent les règles de `User.phone` (`setUserLastName`, `setUserEmail`). La devise habituelle et les goûts
+  par défaut sont dans `UserProfile` (table `profiles`), PRIVÉE : lue et écrite par son titulaire seul (`forbidden`
+  sinon, même pour un voyageur simulé) ; ne la lire qu'avec l'identité affichée (`useMyProfile(me.id)`). Dans un
+  voyage, tant que la personne n'a rien réglé, ses goûts de fiche comptent en privé (`withProfileThemes`, jamais dans
+  l'accord du groupe) ; sa première retouche crée sa ligne `TripInterests` à partir de la fiche. Tests :
+  `src/services/profile.test.ts`.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.

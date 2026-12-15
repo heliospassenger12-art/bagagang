@@ -139,3 +139,14 @@ partenaire, page « Suggestions et partenaires ». Avant le premier euro : micro
 - Plus tard, si Wero publie un lien de paiement entre particuliers, le brancher dans `src/domain/payments.ts`.
 - À vérifier sur iPhone : le lien PayPal.Me ouvre bien l'app PayPal avec le montant (certains utilisateurs
   signalent un montant vide dans l'app quand la devise est dans le lien ; repli : retirer « EUR » du lien).
+
+## Fiche personnelle (fait, sans compte)
+
+À l'accueil : prénom (obligatoire), nom, puis « Plus d'options » (devise habituelle devinée d'après le
+téléphone, téléphone, e-mail), puis « Vos goûts ». Tout se modifie dans Réglages → « Mon profil ».
+Les goûts de la fiche sont repris dans chaque nouveau voyage (en privé) et s'ajustent voyage par voyage ;
+la devise est proposée pour chaque nouveau voyage.
+
+Reste à faire avec le serveur (Supabase) : transformer la fiche en vrai compte (connexion par e-mail avec
+un code reçu), vérifier l'adresse, et synchroniser la table `profiles` (déjà décrite dans `supabase/schema.sql`,
+lue par son titulaire seul).

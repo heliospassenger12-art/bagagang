@@ -200,6 +200,7 @@ export const discover = {
     themesTitle: 'Ce que j’aime',
     themeA11y: '{theme}',
     wishesTitle: 'Mes incontournables',
+    fromProfile: 'Repris de votre profil : à ajuster pour ce voyage.',
     wishesEmpty: 'Aucun pour l’instant.',
     searchLabel: 'Ajouter un lieu',
     searchPlaceholder: 'Colisée, Panthéon…',

@@ -71,6 +71,25 @@ export interface User extends BaseEntity {
    * que le numéro : vu des seuls participants de ses voyages, modifié par soi (ou pour un voyageur simulé).
    */
   paypalMe?: string | null;
+  /** Nom de famille (facultatif). Mêmes règles que le numéro : vu des seuls compagnons de voyage. */
+  lastName?: string | null;
+  /**
+   * Adresse e-mail (facultative, en minuscules). Mêmes règles que le numéro. Pas encore vérifiée :
+   * elle servira à se connecter quand les comptes arriveront.
+   */
+  email?: string | null;
+}
+
+/**
+ * Fiche personnelle PRIVÉE (lue par la personne seule) : ce qu'elle règle une fois pour tous ses
+ * voyages. Une ligne par personne au plus. Voir `src/domain/profile.ts`.
+ */
+export interface UserProfile extends BaseEntity {
+  userId: ID;
+  /** Devise habituelle, proposée pour chaque nouveau voyage. */
+  homeCurrency: CurrencyCode | null;
+  /** Goûts par défaut, repris dans chaque voyage tant qu'on ne les y change pas. */
+  themes: InterestTheme[];
 }
 
 export type TripType = 'beach' | 'ski' | 'city' | 'weekend' | 'other';
@@ -558,6 +577,7 @@ export interface TripInterests extends BaseEntity, Shareable {
 /** Toutes les tables synchronisables de l'app. */
 export interface Tables {
   users: User;
+  profiles: UserProfile;
   trips: Trip;
   checklists: Checklist;
   checklistItems: ChecklistItem;

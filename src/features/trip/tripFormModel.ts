@@ -43,9 +43,14 @@ export { sameName };
 /**
  * Valeurs de départ d'un nouveau voyage : l'identité affichée, le propriétaire
  * du téléphone (si l'on regarde l'app « en tant que » quelqu'un d'autre), puis
- * les trois voyageurs simulés (réutilisés s'ils existent déjà en base).
+ * les trois voyageurs simulés (réutilisés s'ils existent déjà en base). La devise proposée est
+ * celle de la fiche personnelle (voir `defaultTripCurrency`), l'euro sinon.
  */
-export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFormValues {
+export function defaultTripValues(
+  me: User,
+  knownUsers: readonly User[],
+  baseCurrency: CurrencyCode = 'EUR',
+): TripFormValues {
   // Les faux voyageurs ne portent jamais le prénom d'un vrai utilisateur (pas de deux « Léa »).
   const realNames = knownUsers.filter((user) => !user.isSimulated).map((user) => user.name);
   if (!me.isSimulated) realNames.push(me.name);
@@ -65,7 +70,7 @@ export function defaultTripValues(me: User, knownUsers: readonly User[]): TripFo
     endDate: null,
     type: 'city',
     coverKey: 'city',
-    baseCurrency: 'EUR',
+    baseCurrency,
     timezone: deviceTimeZone(),
     participants: [{ key: me.id, userId: me.id, name: me.name }, ...others.filter((draft) => draft.userId !== me.id)],
     mobility: 'ideas',

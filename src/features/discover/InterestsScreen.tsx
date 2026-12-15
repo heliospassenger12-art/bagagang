@@ -6,6 +6,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { GROUP, PRIVATE } from '@/domain/permissions';
 import { searchPlaces } from '@/domain/places';
+import { isFromProfile } from '@/domain/profile';
 import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { TripUnavailable } from '@/features/trip';
@@ -124,6 +125,11 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
               {tn('discover.interests.selectedCount', themes.length)}
             </Text>
           </View>
+          {isFromProfile(myRow) ? (
+            <Text variant="footnote" tone="secondary" testID="interests-from-profile">
+              {t('discover.interests.fromProfile')}
+            </Text>
+          ) : null}
           <View style={[styles.grid, { gap: spacing.sm }]}>
             {INTEREST_THEMES.map((theme) => (
               <ThemeTile key={theme} theme={theme} selected={themes.includes(theme)} onToggle={() => toggle(theme)} />

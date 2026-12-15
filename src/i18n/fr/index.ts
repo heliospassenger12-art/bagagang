@@ -17,6 +17,7 @@ import { partners } from './partners';
 import { payments } from './payments';
 import { planning } from './planning';
 import { postcards } from './postcards';
+import { profile } from './profile';
 import { settings } from './settings';
 import { share } from './share';
 import { tickets } from './tickets';
@@ -49,4 +50,5 @@ export const fr = {
   launch,
   partners,
   payments,
+  profile,
 } as const;

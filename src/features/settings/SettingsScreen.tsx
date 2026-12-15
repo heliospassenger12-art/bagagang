@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
+import { fullNameOf } from '@/domain/profile';
 import { session, useSession, type ThemePreference } from '@/data/session';
-import { MyPhoneRow } from '@/features/calls';
 import { MyPaypalRow } from '@/features/payments';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -14,6 +14,7 @@ import { createDemoTrip } from '@/services/demo';
 import { haptics } from '@/services/haptics';
 import { resetApp, resetToDeviceUser } from '@/services/users';
 import {
+  Avatar,
   Card,
   confirm,
   Divider,
@@ -110,16 +111,21 @@ export function SettingsScreen() {
 
       {me ? (
         <>
-          <SectionHeader title={t('calls.settings.section')} />
+          <SectionHeader title={t('profile.title')} />
           <Card padding="none">
-            {/* `key` : la feuille repart de zéro quand on change d'identité (« Je suis… »). */}
-            <MyPhoneRow key={me.id} user={me} asOther={impersonating} />
+            <ListRow
+              title={fullNameOf(me)}
+              subtitle={me.email ?? t('settings.profileHint')}
+              left={<Avatar name={me.name} color={me.color} size={36} />}
+              onPress={() => router.push('/profile')}
+              accessibilityLabel={t('profile.rowA11y', { name: fullNameOf(me) })}
+              chevron
+              testID="settings-profile"
+            />
             <Divider inset={56} />
+            {/* `key` : la feuille repart de zéro quand on change d'identité (« Je suis… »). */}
             <MyPaypalRow key={`paypal-${me.id}`} user={me} asOther={impersonating} />
           </Card>
-          <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.sm, marginHorizontal: spacing.xs }}>
-            {t('calls.settings.hint')}
-          </Text>
         </>
       ) : null}
 

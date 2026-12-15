@@ -7,9 +7,11 @@ import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { formatTime } from '@/domain/dates';
 import { profilesForViewer } from '@/domain/interests';
+import { withProfileThemes } from '@/domain/profile';
 import { DEFAULT_DURATION_BY_KIND, isMealAnchor, localHour, mealMoment, mealSuggestions, nextMealStart } from '@/domain/places';
 import type { PlanEvent } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useMyProfile } from '@/features/profile/useMyProfile';
 import { t } from '@/i18n';
 import { addPlaceToProgram } from '@/services/discover';
 import { haptics } from '@/services/haptics';
@@ -33,7 +35,9 @@ export function NextMealCard({ ctx, event }: NextMealCardProps) {
   const { spacing } = useTheme();
   const toast = useToast();
   const [added, setAdded] = useState<string[]>([]);
-  const rows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  const storedRows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  const profile = useMyProfile(me.id);
+  const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
 
   const start = nextMealStart(event);
   const tz = event.endTimezone ?? event.startTimezone;

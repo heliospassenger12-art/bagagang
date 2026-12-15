@@ -87,6 +87,10 @@ create table users (
   phone        text check (phone is null or phone ~ '^\+?[0-9]{6,15}$'),
   -- Identifiant PayPal.Me (sans « paypal.me/ ») pour être remboursé ; mêmes règles de lecture que `phone`.
   paypal_me    text check (paypal_me is null or paypal_me ~ '^[A-Za-z0-9._-]{1,30}$'),
+  -- Fiche personnelle (src/domain/profile.ts) : nom de famille et e-mail, mêmes règles de lecture que `phone`.
+  last_name    text check (last_name is null or length(btrim(last_name)) between 1 and 40),
+  -- E-mail en minuscules, pas encore vérifié (il servira à se connecter avec les comptes).
+  email        text check (email is null or (length(email) <= 254 and email = lower(email) and email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]{2,}$')),
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
@@ -595,6 +599,22 @@ create trigger trip_interests_updated_at before update on trip_interests
   for each row execute function set_updated_at();
 
 -- -----------------------------------------------------------------------------
+-- Fiche personnelle PRIVÉE (interface `UserProfile`)
+-- -----------------------------------------------------------------------------
+-- Une ligne par personne, lue et écrite par elle SEULE : devise habituelle et goûts par
+-- défaut (repris dans chaque voyage tant qu'elle ne les y change pas).
+create table profiles (
+  id            uuid primary key default gen_random_uuid(),
+  user_id       uuid not null unique references users (id) on delete cascade,
+  home_currency text check (home_currency is null or home_currency ~ '^[A-Z]{3}$'),
+  themes        text[] not null default '{}',
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now()
+);
+create trigger profiles_updated_at before update on profiles
+  for each row execute function set_updated_at();
+
+-- -----------------------------------------------------------------------------
 -- Départ d'un participant : nettoyage des partages « à certains »
 -- -----------------------------------------------------------------------------
 -- Même comportement que `removeMember` dans src/services/trips.ts : la personne
@@ -685,6 +705,7 @@ alter table tickets         enable row level security;
 alter table postcards       enable row level security;
 alter table montages        enable row level security;
 alter table trip_interests  enable row level security;
+alter table profiles        enable row level security;
 
 -- --- Utilisateurs --------------------------------------------------------------
 -- On voit son propre profil et celui des personnes avec qui l'on partage un voyage.
@@ -1142,6 +1163,17 @@ create policy trip_interests_update on trip_interests for update
   using (can_manage(owner_id)) with check (can_manage(owner_id));
 create policy trip_interests_delete on trip_interests for delete
   using (can_manage(owner_id));
+
+-- --- Fiche personnelle -----------------------------------------------------------------
+-- Privée : personne d'autre ne la lit, pas même les compagnons de voyage.
+create policy profiles_select on profiles for select
+  using (user_id = auth.uid());
+create policy profiles_insert on profiles for insert
+  with check (user_id = auth.uid());
+create policy profiles_update on profiles for update
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy profiles_delete on profiles for delete
+  using (user_id = auth.uid());
 
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
