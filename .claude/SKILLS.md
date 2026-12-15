@@ -28,6 +28,7 @@ En cas de contradiction, **`CLAUDE.md` l'emporte** sur un skill (ex. : le projet
 | react-native-best-practices | github.com/callstackincubator/agent-skills | 59e9d17446 | MIT |
 | react-native-testing | github.com/callstack/react-native-testing-library | e2d987e3a7 | MIT |
 | supabase-postgres-best-practices | github.com/supabase/agent-skills | c9be0e931b | MIT |
+| choreograph (ajouté le 15 décembre 2026) | github.com/emilkowalski/skills | 8660acef23 | MIT |
 | supabase-rls-policies | github.com/github/awesome-copilot | 661f6a79af | MIT |
 | gdpr-compliant | github.com/github/awesome-copilot | 661f6a79af | MIT |
 | expo-security-permissions | github.com/itsoltech/agents | d1832b5b35 | MIT |

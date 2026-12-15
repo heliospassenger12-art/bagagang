@@ -19,6 +19,20 @@ export const brand = {
     sable: '#F7F4EF',
     nuit: '#0B1418',
   },
+  /** Couleurs des voyageurs dessinés (mêmes teintes que l'illustration d'accueil). */
+  people: {
+    skinLight: '#F2B48C',
+    skinMedium: '#E7A579',
+    skinDark: '#8A5136',
+    hair: '#1B2A33',
+    straw: '#F2D3A6',
+    khaki: '#E9CFA6',
+    navy: '#1F3B57',
+    teal: '#2E7F86',
+    tealDark: '#1E5F66',
+    orange: '#E8693F',
+    cream: '#FBF3E6',
+  },
   /** Police du logo (chargée par `useBrandFont`). */
   fontFamily: 'BagaGangFredoka',
 } as const;

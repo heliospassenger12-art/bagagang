@@ -2,9 +2,10 @@ import { Fredoka_700Bold } from '@expo-google-fonts/fredoka/700Bold';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
+  ReduceMotion,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
@@ -19,39 +20,106 @@ import { t } from '@/i18n';
 import { brand } from '@/ui/brand';
 
 import { Suitcase } from './Suitcase';
+import { Traveler, TRAVELER_HEIGHT, TRAVELER_WIDTH, type TravelerId } from './Traveler';
 
 /**
- * Petite animation d'ouverture BagaGang (1,8 s en tout, jamais plus de 2 s).
+ * Animation d'ouverture BagaGang : 1,84 s en tout, jamais plus de 2 s.
  *
- *   0,00 s  trois valises arrivent du bas, l'une après l'autre, avec un petit rebond ;
- *   0,52 s  le nom « BagaGang » apparaît ;
- *   0,70 s  les trois valises font un saut ensemble ;
- *   0,85 s  la phrase d'accroche apparaît ;
- *   1,50 s  tout s'efface en douceur sur l'app.
+ * La bande de voyageurs de l'écran d'accueil saute dans la valise, la valise décolle comme un
+ * avion en laissant une traînée de fumée blanche, et la fumée se rassemble en un nuage où
+ * apparaît « BagaGang ». Puis tout s'efface sur l'app.
  *
- * Un toucher la fait passer tout de suite. Avec « Réduire les animations », le logo
- * s'affiche sans mouvement puis s'efface. Tout tourne sur le fil d'animation (Reanimated),
- * l'app continue de se charger derrière.
+ *   Élément        Rôle         Début    Durée   Mouvement                         Lien
+ *   Voyageurs      principal    0,12 s   360 ms  saut en arc vers la valise        décalés 0/60/110/150 ms
+ *   Valise         principal    0,52 s   —       se tasse à l'arrivée du gang      à l'arrivée des sauts
+ *   Valise         principal    0,60 s   600 ms  décolle en courbe, sort en haut   enchaîne après le tassement
+ *   Fumée          soutien      —        —       bouffées posées sur la trajectoire suit la valise
+ *   Nuage          soutien      1,08 s   320 ms  les bouffées se rassemblent       avant la sortie de la valise
+ *   Nom            principal    1,18 s   400 ms  apparaît dans le nuage            quand le nuage est formé
+ *   Rideau         —            1,56 s   260 ms  fondu vers l'app                  —
+ *
+ * Tout tourne sur le fil d'animation (Reanimated). Un toucher passe l'animation. Avec
+ * « Réduire les animations », le nuage et le nom s'affichent sans mouvement puis s'effacent.
  */
 
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
-const DROP = 160;
-const STAGGER = 90;
-const WORDMARK_AT = 520;
-const HOP_AT = 700;
-const TAGLINE_AT = 850;
-const EXIT_AT = 1500;
-const EXIT_MS = 300;
+// --- Scène : tout est placé sur une scène de 360 × 480, agrandie pour l'écran. ---
+const STAGE_W = 360;
+const STAGE_H = 480;
+const GROUND = 410;
+const TRAVELER_W = 60;
+const TRAVELER_H = (TRAVELER_W / TRAVELER_WIDTH) * TRAVELER_HEIGHT;
+const BAG = { x: 180, w: 100, h: 126 };
+const BAG_Y = GROUND - BAG.h / 2;
+/** Point du haut de la valise où plongent les voyageurs. */
+const MOUTH = { x: BAG.x, y: GROUND - BAG.h + 10 };
+
+const CAST: readonly { id: TravelerId; x: number; delay: number }[] = [
+  { id: 'curly', x: 100, delay: 0 },
+  { id: 'hat', x: 38, delay: 110 },
+  { id: 'beard', x: 260, delay: 60 },
+  { id: 'bun', x: 322, delay: 150 },
+];
+
+/** Trajectoire de la valise : une courbe qui monte vers la gauche puis part en haut à droite. */
+const P0 = { x: BAG.x, y: BAG_Y };
+const P1 = { x: 30, y: 250 };
+const P2 = { x: 600, y: -300 };
+
+/** Nuage final : centre et bouffées (décalage, rayon). */
+const CLOUD = { x: 180, y: 190 };
+const PUFFS: readonly { t: number; dx: number; dy: number; r: number }[] = [
+  { t: 0.06, dx: -120, dy: 16, r: 30 },
+  { t: 0.11, dx: -96, dy: -14, r: 34 },
+  { t: 0.16, dx: -70, dy: 30, r: 36 },
+  { t: 0.21, dx: -58, dy: -30, r: 40 },
+  { t: 0.26, dx: -26, dy: 32, r: 40 },
+  { t: 0.31, dx: -16, dy: -40, r: 44 },
+  { t: 0.36, dx: 14, dy: 34, r: 40 },
+  { t: 0.41, dx: 26, dy: -36, r: 44 },
+  { t: 0.46, dx: 52, dy: 30, r: 38 },
+  { t: 0.51, dx: 66, dy: -26, r: 40 },
+  { t: 0.56, dx: 94, dy: 20, r: 36 },
+  { t: 0.61, dx: 104, dy: -8, r: 34 },
+  { t: 0.66, dx: 126, dy: 14, r: 28 },
+];
+/** Rayon d'une bouffée juste après le passage de la valise. */
+const TRAIL_R = 17;
+
+// --- Temps (ms) ---
+const FADE_IN = 150;
+const JUMP_AT = 120;
+const JUMP_MS = 360;
+const SQUASH_AT = 520;
+const TAKEOFF_AT = 600;
+const FLIGHT_MS = 600;
+const GATHER_AT = 1080;
+const GATHER_MS = 320;
+const WORDMARK_AT = 1180;
+const EXIT_AT = 1560;
+const EXIT_MS = 260;
 const REDUCED_HOLD = 700;
 const REDUCED_EXIT_MS = 200;
 const SKIP_MS = 160;
 
-/** Les trois valises de la bande : taille, couleur, autocollant. */
-const BAND = [
-  { width: 78, height: 94, body: brand.colors.soleil, sticker: brand.colors.corail },
-  { width: 102, height: 130, body: brand.colors.corail, sticker: brand.colors.soleil },
-  { width: 84, height: 108, body: brand.colors.sable, sticker: brand.colors.lagon },
-] as const;
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+/** Décollage : démarre doucement puis prend de la vitesse, comme un avion. */
+const EASE_TAKEOFF = Easing.bezier(0.4, 0, 0.7, 0.6);
+
+/** Point et direction (en degrés) sur la trajectoire, pour `t` de 0 à 1. */
+function flightPoint(t: number) {
+  'worklet';
+  const u = 1 - t;
+  const x = u * u * P0.x + 2 * u * t * P1.x + t * t * P2.x;
+  const y = u * u * P0.y + 2 * u * t * P1.y + t * t * P2.y;
+  const dx = 2 * u * (P1.x - P0.x) + 2 * t * (P2.x - P1.x);
+  const dy = 2 * u * (P1.y - P0.y) + 2 * t * (P2.y - P1.y);
+  return { x, y, angle: (Math.atan2(dy, dx) * 180) / Math.PI };
+}
+
+function clamp01(value: number) {
+  'worklet';
+  return Math.min(1, Math.max(0, value));
+}
 
 export interface LaunchAnimationProps {
   /** Appelée une fois l'animation terminée (ou passée) : on peut alors la retirer. */
@@ -60,15 +128,18 @@ export interface LaunchAnimationProps {
 
 export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
   const reduced = useReducedMotion();
+  const { width, height } = useWindowDimensions();
+  const scale = Math.min(width / STAGE_W, height / STAGE_H, 1.3);
   const [fontsLoaded, fontError] = useFonts({ [brand.fontFamily]: Fredoka_700Bold });
   const ready = fontsLoaded || fontError != null;
 
   const curtain = useSharedValue(1);
-  const zoom = useSharedValue(1);
-  const hop = useSharedValue(0);
-  const drops = [useSharedValue(reduced ? 0 : DROP), useSharedValue(reduced ? 0 : DROP), useSharedValue(reduced ? 0 : DROP)];
+  const appear = useSharedValue(reduced ? 1 : 0);
+  const jumps = [useSharedValue(0), useSharedValue(0), useSharedValue(0), useSharedValue(0)];
+  const squash = useSharedValue(1);
+  const flight = useSharedValue(0);
+  const gather = useSharedValue(reduced ? 1 : 0);
   const wordmark = useSharedValue(reduced ? 1 : 0);
-  const tagline = useSharedValue(reduced ? 1 : 0);
 
   const [leaving, setLeaving] = useState(false);
   const doneTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -90,25 +161,36 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
   useEffect(() => {
     if (!ready) return;
     if (reduced) {
-      curtain.set(withDelay(REDUCED_HOLD, withTiming(0, { duration: REDUCED_EXIT_MS })));
+      // Reanimated saute d'office les animations quand le réglage est actif : on garde ici
+      // l'attente et le fondu (aucun mouvement), sinon le logo disparaîtrait aussitôt.
+      curtain.set(
+        withDelay(
+          REDUCED_HOLD,
+          withTiming(0, { duration: REDUCED_EXIT_MS, reduceMotion: ReduceMotion.Never }),
+          ReduceMotion.Never,
+        ),
+      );
       finish(REDUCED_HOLD + REDUCED_EXIT_MS + 20);
     } else {
-      drops.forEach((drop, index) => {
-        drop.set(withDelay(index * STAGGER, withSpring(0, { duration: 520, dampingRatio: 0.55 })));
+      appear.set(withTiming(1, { duration: FADE_IN, easing: EASE_OUT }));
+      CAST.forEach((member, index) => {
+        jumps[index].set(
+          withDelay(JUMP_AT + member.delay, withTiming(1, { duration: JUMP_MS, easing: Easing.inOut(Easing.quad) })),
+        );
       });
-      hop.set(
+      squash.set(
         withDelay(
-          HOP_AT,
+          SQUASH_AT,
           withSequence(
-            withTiming(-16, { duration: 140, easing: EASE_OUT }),
-            withSpring(0, { duration: 360, dampingRatio: 0.5 }),
+            withTiming(0.88, { duration: 90, easing: EASE_OUT }),
+            withSpring(1, { duration: 300, dampingRatio: 0.45 }),
           ),
         ),
       );
-      wordmark.set(withDelay(WORDMARK_AT, withSpring(1, { duration: 420, dampingRatio: 0.65 })));
-      tagline.set(withDelay(TAGLINE_AT, withTiming(1, { duration: 220, easing: EASE_OUT })));
+      flight.set(withDelay(TAKEOFF_AT, withTiming(1, { duration: FLIGHT_MS, easing: EASE_TAKEOFF })));
+      gather.set(withDelay(GATHER_AT, withTiming(1, { duration: GATHER_MS, easing: EASE_OUT })));
+      wordmark.set(withDelay(WORDMARK_AT, withSpring(1, { duration: 400, dampingRatio: 0.62 })));
       curtain.set(withDelay(EXIT_AT, withTiming(0, { duration: EXIT_MS, easing: EASE_OUT })));
-      zoom.set(withDelay(EXIT_AT, withTiming(1.06, { duration: EXIT_MS, easing: EASE_OUT })));
       finish(EXIT_AT + EXIT_MS + 20);
     }
     return () => {
@@ -126,14 +208,31 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
   };
 
   const curtainStyle = useAnimatedStyle(() => ({ opacity: curtain.get() }));
-  const stageStyle = useAnimatedStyle(() => ({ transform: [{ scale: zoom.get() }] }));
-  const wordmarkStyle = useAnimatedStyle(() => ({
-    opacity: Math.min(1, wordmark.get() * 1.4),
-    transform: [{ translateY: (1 - wordmark.get()) * 12 }, { scale: 0.9 + wordmark.get() * 0.1 }],
+  const groundStyle = useAnimatedStyle(() => ({
+    opacity: reduced ? 0 : appear.get() * (1 - flight.get()),
+    transform: [{ translateY: (1 - appear.get()) * 8 }],
   }));
-  const taglineStyle = useAnimatedStyle(() => ({ opacity: tagline.get() }));
-
-  const fontFamily = fontsLoaded ? brand.fontFamily : undefined;
+  const bagStyle = useAnimatedStyle(() => {
+    const f = flight.get();
+    const point = flightPoint(f);
+    // Au sol la valise est droite ; en vol elle s'incline dans le sens de la course.
+    const lean = (point.angle + 90) * clamp01(f * 5);
+    const s = squash.get();
+    return {
+      opacity: reduced ? 0 : appear.get() * (1 - clamp01((f - 0.85) / 0.15)),
+      transform: [
+        { translateX: point.x - BAG.w / 2 },
+        { translateY: point.y - BAG.h / 2 + (1 - s) * BAG.h * 0.5 + (1 - appear.get()) * 8 },
+        { rotate: `${lean}deg` },
+        { scaleX: (2 - s) * (1 - f * 0.45) },
+        { scaleY: s * (1 - f * 0.45) },
+      ],
+    };
+  });
+  const wordmarkStyle = useAnimatedStyle(() => ({
+    opacity: clamp01(wordmark.get() * 1.4),
+    transform: [{ scale: 0.88 + wordmark.get() * 0.12 }],
+  }));
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.curtain, curtainStyle]}>
@@ -145,60 +244,124 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
         accessibilityLabel={brand.name}
         accessibilityHint={t('launch.skipHint')}>
         {ready ? (
-          <Animated.View style={[styles.stage, stageStyle]}>
-            <View style={styles.band}>
-              {BAND.map((bag, index) => (
-                <BandSuitcase key={bag.body} drop={drops[index]} hop={hop} hopDelayShare={index}>
-                  <Suitcase
-                    width={bag.width}
-                    height={bag.height}
-                    body={bag.body}
-                    ink={brand.colors.nuit}
-                    sticker={bag.sticker}
-                  />
-                </BandSuitcase>
-              ))}
-            </View>
-            <Animated.View style={wordmarkStyle}>
-              <Text style={[styles.wordmark, fontFamily ? { fontFamily } : styles.wordmarkFallback]}>
+          <View style={[styles.stage, { transform: [{ scale }] }]}>
+            <Animated.View style={[styles.ground, groundStyle]} />
+            {PUFFS.map((puff) => (
+              <Puff key={puff.t} puff={puff} flight={flight} gather={gather} reduced={reduced} />
+            ))}
+            <Animated.View style={[styles.abs, { width: BAG.w, height: BAG.h }, bagStyle]}>
+              <Suitcase
+                width={BAG.w}
+                height={BAG.h}
+                body={brand.colors.corail}
+                ink={brand.colors.nuit}
+                sticker={brand.colors.soleil}
+              />
+            </Animated.View>
+            {reduced
+              ? null
+              : CAST.map((member, index) => (
+                  <Jumper key={member.id} id={member.id} x={member.x} jump={jumps[index]} appear={appear} />
+                ))}
+            <Animated.View style={[styles.wordmarkBox, wordmarkStyle]} pointerEvents="none">
+              <Text style={[styles.wordmark, fontsLoaded ? { fontFamily: brand.fontFamily } : styles.wordmarkFallback]}>
                 {brand.wordmark[0]}
                 <Text style={styles.gang}>{brand.wordmark[1]}</Text>
               </Text>
             </Animated.View>
-            <Animated.Text style={[styles.tagline, taglineStyle]}>{t('launch.tagline')}</Animated.Text>
-          </Animated.View>
+          </View>
         ) : null}
       </Pressable>
     </Animated.View>
   );
 }
 
-interface BandSuitcaseProps {
-  drop: SharedValue<number>;
-  hop: SharedValue<number>;
-  /** Rang de la valise : celle du milieu saute un peu plus haut. */
-  hopDelayShare: number;
-  children: React.ReactNode;
+interface JumperProps {
+  id: TravelerId;
+  x: number;
+  jump: SharedValue<number>;
+  appear: SharedValue<number>;
 }
 
-/** Une valise qui tombe en place puis saute avec les autres. */
-function BandSuitcase({ drop, hop, hopDelayShare, children }: BandSuitcaseProps) {
-  const lift = hopDelayShare === 1 ? 1.25 : 1;
-  const style = useAnimatedStyle(() => ({
-    opacity: drop.get() > DROP * 0.85 ? 0 : 1,
-    transform: [{ translateY: drop.get() + hop.get() * lift }],
-  }));
-  return <Animated.View style={style}>{children}</Animated.View>;
+/** Un voyageur qui saute en arc dans la valise, en rapetissant. */
+function Jumper({ id, x, jump, appear }: JumperProps) {
+  const startY = GROUND - TRAVELER_H / 2;
+  // Plus le voyageur est loin de la valise, plus il saute haut.
+  const arc = 70 + Math.abs(x - MOUTH.x) * 0.35;
+  const style = useAnimatedStyle(() => {
+    const p = jump.get();
+    const cx = x + (MOUTH.x - x) * p;
+    const cy = startY + (MOUTH.y - startY) * p - arc * Math.sin(Math.PI * p);
+    const s = 1 - 0.7 * p * p;
+    return {
+      opacity: appear.get() * (1 - clamp01((p - 0.8) / 0.2)),
+      transform: [
+        { translateX: cx - TRAVELER_W / 2 },
+        { translateY: cy - TRAVELER_H / 2 + (1 - appear.get()) * 8 },
+        // Petite vrille vers la valise pendant le saut.
+        { rotate: `${(MOUTH.x > x ? 1 : -1) * 25 * Math.sin(Math.PI * p)}deg` },
+        { scale: s },
+      ],
+    };
+  });
+  return (
+    <Animated.View style={[styles.abs, { width: TRAVELER_W, height: TRAVELER_H }, style]}>
+      <Traveler id={id} width={TRAVELER_W} />
+    </Animated.View>
+  );
+}
+
+interface PuffProps {
+  puff: (typeof PUFFS)[number];
+  flight: SharedValue<number>;
+  gather: SharedValue<number>;
+  reduced: boolean;
+}
+
+/** Une bouffée de fumée : posée derrière la valise à son passage, puis rassemblée dans le nuage. */
+function Puff({ puff, flight, gather, reduced }: PuffProps) {
+  const size = puff.r * 2;
+  const style = useAnimatedStyle(() => {
+    const g = gather.get();
+    const born = reduced ? 1 : clamp01((flight.get() - puff.t) * 10);
+    const trail = flightPoint(puff.t);
+    const x = trail.x + (CLOUD.x + puff.dx - trail.x) * g;
+    const y = trail.y + (CLOUD.y + puff.dy - trail.y) * g;
+    const r = (TRAIL_R + (puff.r - TRAIL_R) * g) * (0.4 + 0.6 * born);
+    return {
+      opacity: born,
+      transform: [{ translateX: x - puff.r }, { translateY: y - puff.r }, { scale: r / puff.r }],
+    };
+  });
+  return <Animated.View style={[styles.abs, styles.puff, { width: size, height: size, borderRadius: puff.r }, style]} />;
 }
 
 const styles = StyleSheet.create({
   // Couleurs de marque fixes (voir `src/ui/brand.ts`) : l'ouverture est la même en clair et en sombre.
   curtain: { backgroundColor: brand.colors.lagon, zIndex: 1000 },
   fill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  stage: { alignItems: 'center' },
-  band: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, marginBottom: 22 },
-  wordmark: { fontSize: 56, lineHeight: 66, color: brand.colors.sable, letterSpacing: 0.5 },
+  stage: { width: STAGE_W, height: STAGE_H },
+  abs: { position: 'absolute', left: 0, top: 0 },
+  ground: {
+    position: 'absolute',
+    left: 20,
+    width: STAGE_W - 40,
+    top: GROUND - 4,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: brand.colors.lagonDeep,
+  },
+  puff: { backgroundColor: brand.colors.sable },
+  wordmarkBox: {
+    position: 'absolute',
+    left: 0,
+    width: STAGE_W,
+    top: CLOUD.y - 36,
+    height: 72,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  wordmark: { fontSize: 50, lineHeight: 62, color: brand.colors.lagon, letterSpacing: 0.5 },
   wordmarkFallback: { fontWeight: '800' },
-  gang: { color: brand.colors.soleil },
-  tagline: { marginTop: 6, fontSize: 17, color: brand.colors.sable, fontWeight: '600' },
+  gang: { color: brand.colors.corail },
 });

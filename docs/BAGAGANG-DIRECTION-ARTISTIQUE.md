@@ -62,16 +62,19 @@ La version définitive du symbole sera redessinée en vectoriel par Higgsfield (
 
 ## 6. Animation d'ouverture (faite, sans crédit)
 
-1,8 seconde au total, dessinée en code (fluide, légère, marche hors ligne) :
+1,84 seconde au total, dessinée en code (fluide, légère, marche hors ligne) :
 
-1. 0,0 s — les trois valises arrivent du bas, l'une après l'autre, avec un petit rebond ;
-2. 0,5 s — « BagaGang » apparaît ;
-3. 0,7 s — les valises font un saut ensemble ;
-4. 0,85 s — l'accroche apparaît ;
-5. 1,5 s — tout s'efface sur l'app.
+1. 0,0 s — les quatre voyageurs de l'écran d'accueil sont debout autour d'une valise corail ;
+2. 0,1 s — ils sautent dans la valise l'un après l'autre (en arc, en rapetissant) ; la valise se tasse sous le poids ;
+3. 0,6 s — la valise décolle comme un avion et part en haut à droite, en laissant une traînée de fumée blanche ;
+4. 1,1 s — la fumée se rassemble en un nuage ;
+5. 1,2 s — « BagaGang » apparaît dans le nuage (Baga en Lagon, Gang en Corail) ;
+6. 1,56 s — tout s'efface sur l'app.
 
-Un toucher la passe. Avec « Réduire les animations » (réglage de l'iPhone), le logo s'affiche sans bouger.
-Elle ne se joue qu'à l'ouverture de l'app, pas quand on y revient.
+Un toucher la passe. Avec « Réduire les animations » (réglage de l'iPhone), seul le nuage avec le nom s'affiche,
+sans mouvement, puis s'efface. Elle ne se joue qu'à l'ouverture de l'app, pas quand on y revient.
+Les voyageurs sont redessinés en vectoriel d'après l'illustration d'accueil (`src/features/launch/Traveler.tsx`) ;
+leurs couleurs sont dans `src/ui/brand.ts` (`people`).
 
 ## 7. Visuels à générer avec Higgsfield (en attente de la recharge)
 
