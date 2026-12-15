@@ -26,6 +26,9 @@ describe('arrivée', () => {
     expect(lastAirportInText('Vol MRS → FCO', AIRPORTS)?.code).toBe('FCO');
     expect(lastAirportInText('Marseille - Lisbonne', AIRPORTS)?.code).toBe('LIS');
     expect(lastAirportInText('Vol du matin', AIRPORTS)).toBeNull();
+    expect(lastAirportInText('Vol Nice → Milan Linate', AIRPORTS)?.code).toBe('LIN');
+    expect(lastAirportInText('Vol Nice → Bruxelles-Charleroi', AIRPORTS)?.code).toBe('CRL');
+    expect(lastAirportInText('Porto → Porto-Vecchio en bateau', AIRPORTS)?.code).toBe('OPO');
     expect(arrivalAirportOf({ title: 'Vol', endLocation: 'Aéroport de Barcelone', endLatitude: null, endLongitude: null }, AIRPORTS)?.code).toBe('BCN');
     expect(arrivalAirportOf({ title: 'Vol', endLocation: '', endLatitude: 41.8, endLongitude: 12.24 }, AIRPORTS)?.code).toBe('FCO');
     const fco = AIRPORTS.find((item) => item.code === 'FCO')!;

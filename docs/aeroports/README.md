@@ -14,12 +14,20 @@ Méthode :
 |---|---|
 | Marseille, Nice, Toulon-Hyères, Montpellier, Lyon, Bordeaux, Toulouse, Lille, Strasbourg, Bâle-Mulhouse, Genève, Barcelone, Madrid | Infos vérifiées |
 | Capitales : Berlin, Vienne, Berne, Londres-Heathrow, Londres-Gatwick, Dublin, Oslo, Stockholm, Helsinki, Reykjavik (Keflavík), Tallinn, Prague, Budapest, Ljubljana, Sarajevo, Podgorica, Tirana, Bucarest, Malte, Larnaca (Chypre), Luxembourg | Infos vérifiées (parfois partielles : un site ne publie pas tout) |
+| Grandes villes : Francfort, Munich, Hambourg, Düsseldorf, Cologne-Bonn, Göteborg, Manchester, Zurich, Bruxelles-Charleroi, Eindhoven, Cracovie, Bologne, Florence, Pise, Catane, Naples (partiel), Malaga, Palma, Valence, Séville, Alicante, Bilbao, Thessalonique, Istanbul | Infos vérifiées (parfois partielles) |
+| Stuttgart, Édimbourg, Birmingham, Milan-Malpensa, Milan-Linate, Venise, Porto, Faro | Site protégé contre les lecteurs automatiques : rien recopié |
+| Split, Dubrovnik | Site injoignable (certificat ou connexion coupée) : rien recopié |
 | Paris-CDG, Paris-Orly, Bruxelles, Rome-Fiumicino, Lisbonne, Nantes, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
 | Ajaccio, Bastia, Zagreb, Sofia | Connexion refusée ou coupée par le site : rien recopié |
 | Vilnius, Varsovie | Refusés par le réseau de l'environnement cloud : rien recopié |
 | Chișinău | Site officiel en erreur (page introuvable) : rien recopié |
 | Skopje | Le site n'affiche son texte qu'avec JavaScript : rien recopié |
 | Pristina | L'adresse supposée (pristinaairport.com) est un nom de domaine à vendre, pas le site officiel : rien recopié |
+
+Florence et Pise : leurs sites affichent un contenu chargé depuis toscana-aeroporti.com (données publiques du site,
+lues comme le fait le navigateur). Eindhoven : le site annonce une fermeture du 1er février au 19 juillet 2027 (travaux
+de piste), information non reprise dans l'app. Bilbao : le tableau des taxis donne les destinations puis les prix dans
+le même ordre (Bilbao = premier = 27 € / 30 €). Numéros italiens : le 0 reste après +39 (c'est la règle italienne).
 
 Choix faits à la relecture : Stockholm-Arlanda donne deux plafonds taxi différents (800 et 825 SEK) sur la même page,
 le prix a donc été retiré. Les durées sont écrites en français par `gen.py` (« 21 mins » → « 21 min ») et les milliers

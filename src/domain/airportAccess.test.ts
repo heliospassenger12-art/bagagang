@@ -40,6 +40,10 @@ describe('trouver l’aéroport de départ', () => {
     expect(airportInText('Soirée LA VIE EN ROSE', AIRPORTS)).toBeNull();
     expect(airportInText('Départ de Varsovie', AIRPORTS)?.code).toBe('WAW');
     expect(airportInText('Week-end à Nicosie', AIRPORTS)?.code).toBe('LCA');
+    expect(airportInText('Vol Milan Linate → Nice', AIRPORTS)?.code).toBe('LIN');
+    expect(airportInText('Vol Milan → Nice', AIRPORTS)?.code).toBe('MXP');
+    expect(airportInText('Bruxelles-Charleroi puis Porto', AIRPORTS)?.code).toBe('CRL');
+    expect(airportInText('Plage de Porto-Vecchio', AIRPORTS)).toBeNull();
   });
   it('point, puis lieu, puis titre', () => {
     expect(departureAirportOf({ latitude: null, longitude: null, location: '', title: 'Vol Nice → Rome' }, AIRPORTS)?.code).toBe('NCE');

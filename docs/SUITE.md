@@ -159,7 +159,7 @@ donne l'heure de départ conseillée (marge 1 h 30, 2 h ou 3 h), la distance, et
 péages, de parking et de taxi. « Ajouter au planning » crée un trajet privé avec ces estimations en notes.
 
 Limites assumées : pas de bouchons, péages et parkings approximatifs (boutons « Calculer les péages » et
-« Comparer les parkings » vers une recherche web). 55 aéroports connus (`src/data/airports.ts`) : France, voisins et capitales d'Europe ;
+« Comparer les parkings » vers une recherche web). 89 aéroports connus (`src/data/airports.ts`) : France, voisins, capitales et grandes villes d'Europe ;
 noms, pays et coordonnées seulement.
 
 « Je connais le trajet » masque la carte sur tous les vols (à réactiver dans « Mon profil »).
@@ -179,11 +179,12 @@ la traduction en direct DANS BagaGang demandera un « development build » (modu
 
 ## Infos officielles des aéroports (fait le 15 décembre 2026)
 
-34 aéroports sur 55 (dont 21 capitales d'Europe) ont leurs navettes, trains, bus, taxis (forfaits), VTC, loueurs, parkings officiels et téléphone,
+58 aéroports sur 89 (dont 21 capitales et 24 grandes villes d'Europe) ont leurs navettes, trains, bus, taxis (forfaits), VTC, loueurs, parkings officiels et téléphone,
 recopiés depuis leur site et vérifiés (voir `docs/aeroports/README.md`). Visibles dans « Aller à l'aéroport »
 (« Rejoindre l'aéroport ») et « Je suis arrivé » (« Depuis l'aéroport »).
 Manquent (sites protégés ou injoignables) : Paris-CDG, Orly, Bruxelles, Rome, Lisbonne, Nantes, Ajaccio, Bastia,
-Amsterdam, Copenhague, Riga, Vilnius, Varsovie, Bratislava, Zagreb, Belgrade, Skopje, Pristina, Sofia, Athènes, Chișinău.
+Amsterdam, Copenhague, Riga, Vilnius, Varsovie, Bratislava, Zagreb, Belgrade, Skopje, Pristina, Sofia, Athènes, Chișinău,
+Stuttgart, Édimbourg, Birmingham, Milan (Malpensa, Linate), Venise, Porto, Faro, Split, Dubrovnik.
 Les phrases utiles restent en anglais là où la langue n'est pas encore embarquée (polonais, tchèque, grec, langues nordiques…).
 À refaire une fois par an : les prix changent.
 

@@ -66,21 +66,36 @@ export function airportCodeMatches(text: string): { code: string; index: number 
   return [...text.matchAll(/\b[A-Z]{3}\b/g)].map((match) => ({ code: match[0], index: match.index ?? 0 }));
 }
 
+/**
+ * Lieux qui commencent comme une ville d'aéroport sans en être une (« Porto-Vecchio » n'est pas Porto).
+ * Retirés du texte simplifié avant la recherche des noms.
+ */
+const HOMONYM_PLACES = ['porto vecchio', 'porto venere', 'porto pollo'];
+
+/** Texte simplifié, encadré d'espaces, sans les lieux homonymes : prêt pour chercher ` alias `. */
+export function foldedForAliases(text: string): string {
+  let folded = ` ${foldText(text)} `;
+  for (const place of HOMONYM_PLACES) folded = folded.split(` ${place} `).join(` ${'_'.repeat(place.length)} `);
+  return folded;
+}
+
 export function airportInText(text: string, airports: readonly Airport[]): Airport | null {
   if (!text) return null;
-  let best: { airport: Airport; index: number } | null = null;
+  let best: { airport: Airport; index: number; length?: number } | null = null;
   const codes = airportCodeMatches(text).map((match) => match.code);
   for (const code of codes) {
     const airport = airports.find((item) => item.code === code);
     const index = text.indexOf(code);
     if (airport && (!best || index < best.index)) best = { airport, index };
   }
-  const folded = ` ${foldText(text)} `;
+  const folded = foldedForAliases(text);
   for (const airport of airports) {
     for (const alias of airport.aliases) {
       const index = folded.indexOf(` ${alias} `);
       // Les noms comptent après les codes : on compare sur le texte simplifié, de longueur proche.
-      if (index >= 0 && (!best || index < best.index)) best = { airport, index };
+      // Au même endroit, le nom le plus long gagne (« Milan Linate » : Linate, pas Malpensa).
+      const longer = !!best && index === best.index && best.length !== undefined && alias.length > best.length;
+      if (index >= 0 && (!best || index < best.index || longer)) best = { airport, index, length: alias.length };
     }
   }
   return best?.airport ?? null;

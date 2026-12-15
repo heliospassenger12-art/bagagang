@@ -1,4 +1,107 @@
 {
+ "AGP": {
+  "code": "AGP",
+  "website": "https://www.aena.es/en/malaga-costa-del-sol.html",
+  "sources": [
+   "https://www.aena.es/en/malaga-costa-del-sol/airport-services/car-hire.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/get-to-know-us/contact.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/getting-there/taxi.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/getting-there/vtc.html",
+   "https://www.aena.es/en/malaga-costa-del-sol/parking/airport-parking.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day of the year. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/malaga-costa-del-sol/parking/airport-parking.html",
+   "fr": "Parkings longue durée, express et arrivées ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Cercanías C1",
+    "operator": "Renfe",
+    "to": "Málaga Centro Alameda / Fuengirola",
+    "price": null,
+    "duration": "12 minutes",
+    "url": "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html",
+    "fr": "Train de banlieue C1 (Málaga Centro Alameda – Fuengirola) avec gare à l'aéroport : environ 12 min jusqu'au centre de Málaga, 8 min jusqu'à María Zambrano (AVE), 34 min jusqu'à Fuengirola.",
+    "file": "pages/trains.txt",
+    "quote": "Approximate transfer times Fuengirola: 34 minutes. Benalmádena: 18 minutes. Málaga María Zambrano (connection with Renfe’s AVE high-speed trains) : 8 minutes. Málaga centre : 12 minutes."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne Express Aéroport – Málaga centro",
+    "operator": "EMT Málaga",
+    "to": "Málaga centre",
+    "price": "4 €",
+    "duration": null,
+    "url": "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+    "fr": "Bus express vers le centre de Málaga, arrêt au niveau 0 (arrivées) ; billet simple à 4 €, bagages gratuits, paiement par carte ou en espèces à bord.",
+    "file": "pages/bus.txt",
+    "quote": "EXPRESS LINE Airport-Málaga centro Schedule See times and frequency Stops at the airport Floor 0. Arrivals Cargando Aeropuerto Telephone number Information: (+34) 952 367 200. Fares A single ticket costs €4."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne Marbella – Aéroport",
+    "operator": "Avanzabús",
+    "to": "Marbella, gare routière",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+    "fr": "Car Avanzabús entre l'aéroport et la gare routière de Marbella, arrêt au niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "Marbella-Airport line Connecting flights The company Avanzabús connects the airport with the bus station in Marbella. Stops at the airport Floor 0. Arrivals"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne Estepona – Aéroport",
+    "operator": "Avanzabús",
+    "to": "Estepona",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+    "fr": "Car Avanzabús entre l'aéroport et Estepona, arrêt au niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "Estepona-Airport line Connecting flights The company Avanzabús connects the airport to the town of Estepona. Stops at the airport Floor 0. Arrivals"
+   },
+   {
+    "kind": "bus",
+    "name": "Cars Alsa",
+    "operator": "Alsa",
+    "to": "Motril, Séville et Grenade",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+    "fr": "Cars Alsa depuis l'aéroport vers Motril, Séville et Grenade, arrêt au niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "Alsa Connecting flights The company Alsa offers bus connections from the Málaga airport to Motril, Seville and Granada . Stops at the airport Floor 0. Arrivals"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis aux arrivées ; au départ de l'aéroport, tarif 4 (jours ouvrés 06:00-22:00) avec course minimum de 17,37 €, tarifs 5 et 9 plus élevés le soir, la nuit et le week-end.",
+   "price": "17,37 € minimum (tarif 4)",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "FARE 4 Originating from the airport. Services from Monday to Friday, on working days, from 06:00 to 22:00. Minimum fare €17.37"
+  },
+  "rideHailing": {
+   "fr": "Uber : zone de stationnement réservée (parking prioritaire T3, niveau 0) ; Bolt : parking des arrivées, niveau 0.",
+   "file": "pages/vtc.txt",
+   "quote": "Request an Uber upon arrival to the Málaga-Costa del Sol Airport and go to the exclusive parking area in each terminal to meet your chauffeur. Stops at the airport Priority park T3. Floor 0."
+  },
+  "carRental": {
+   "fr": "Loueurs (Avis, Europcar, Goldcar, Hertz, Record Go, Sixt…) au sous-sol du terminal 2.",
+   "file": "pages/carhire.txt",
+   "quote": "Car hire Avis Cargando Aeropuerto Basement. Terminal 2 (+34) 902 180 854 (Avis)"
+  }
+ },
  "AJA": {
   "code": "AJA",
   "website": "https://www.ajaccio.aeroport.fr/",
@@ -9,6 +112,96 @@
   "taxi": null,
   "rideHailing": null,
   "carRental": null
+ },
+ "ALC": {
+  "code": "ALC",
+  "website": "https://www.aena.es/en/alicante-elche-miguel-hernandez.html",
+  "sources": [
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/about-us/contact.html",
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/airport-services/car-hire.html",
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html",
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/taxi.html",
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/vtc.html",
+   "https://www.aena.es/en/alicante-elche-miguel-hernandez/parking/airport-parkings.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day of the year. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/alicante-elche-miguel-hernandez/parking/airport-parkings.html",
+   "fr": "Parking général P1, première classe et longue durée PL ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne C6 Alicante – Aéroport",
+    "operator": "Vectalia (Alicante Aerobus)",
+    "to": "Alicante centre (gare ferroviaire, Luceros)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html",
+    "fr": "Bus C6 tous les jours entre le terminal et le centre d'Alicante (gare, correspondance tram à Alfonso X El Sabio et Luceros) ; arrêt sur la voie des départs.",
+    "file": "pages/bus.txt",
+    "quote": "Bus route C-6 runs between the Terminal and the centre of Alicante every day of the year, stopping at the railway station and other key points in the city."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne R11 Elche – Aéroport",
+    "operator": "Avanza",
+    "to": "Elche",
+    "price": null,
+    "duration": null,
+    "url": "https://elche.avanzagrupo.com/lineas-y-horarios/todas-las-lineas/linea-r11",
+    "fr": "Bus R11 vers Elche (via le parc d'affaires et Torrellano) ; arrêt sur la voie des départs.",
+    "file": "pages/bus.txt",
+    "quote": "The R11 line connects the city of Elche with Alicante-Elche Miguel Hernández Airport. With stops at the airport, the business park, Torrellano and strategic points in the municipality of Elche."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne R10 Elche – Aéroport – Arenales del Sol",
+    "operator": "Avanza",
+    "to": "Elche / Los Arenales del Sol",
+    "price": null,
+    "duration": null,
+    "url": "https://elche.avanzagrupo.com/lineas-y-horarios/todas-las-lineas/linea-r10",
+    "fr": "Bus R10 vers Elche et Los Arenales del Sol (via Torrellano et L'Altet) ; arrêt sur la voie des départs.",
+    "file": "pages/bus.txt",
+    "quote": "The R10 line connects the city of Elche and Los Arenales del Sol with Alicante-Elche Miguel Hernández Airport. With stops in Elche, Torrellano, the airport, L'Altet and Los Arenales del Sol."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 2 Aéroport – Almoradí",
+    "operator": "Bus Sigüenza",
+    "to": "Almoradí, Guardamar",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html",
+    "fr": "Liaison quotidienne Almoradí – Guardamar – aéroport opérée par Bus Sigüenza ; arrêt sur la voie des départs.",
+    "file": "pages/bus.txt",
+    "quote": "The Almoradí – Guardamar – Alicante-Elche Airport line, operated by Bus Sigüenza, provides a daily service with scheduled departures connecting Almoradí and other municipalities"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis officiels (Radio Taxi Elche, Servitaxi Elche ; bande verte et blason d'Elche) sur la voie des arrivées ; supplément aéroport de 4,25 €.",
+   "price": "supplément aéroport 4,25 €",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "In addition, Radio Taxi Elche has an information point in the Arrivals hall at the airport, open from 9:00 a.m. to 1:00 a.m. Airport fares include a supplement of 4.25 euros."
+  },
+  "rideHailing": {
+   "fr": "Uber, Cabify et Bolt : prise en charge au terminal, niveau 0 (Bolt dispose d'un point de prise en charge exclusif).",
+   "file": "pages/vtc.txt",
+   "quote": "At Alicante-Elche Airport, Bolt has an exclusive pick-up point where travellers can book a ride-hailing vehicle directly via the app"
+  },
+  "carRental": {
+   "fr": "Loueurs (Avis, Centauro, Europcar, Goldcar-InterRent, Hertz-Firefly, Ok Mobility, Record Go, Sixt) au niveau 0, arrivées.",
+   "file": "pages/carhire.txt",
+   "quote": "List of car hire offices Avis Cargando Aeropuerto Floor 0. Arrivals (+34) 902 180 854"
+  }
  },
  "AMS": {
   "code": "AMS",
@@ -317,6 +510,17 @@
    "quote": "Where are the car hire service counters located? The counters of all car hire companies are located in Terminal 1 , near Arrivals 2 , on level E0. Where do I pick up my rented car? After receiving your car hire key at the service counter, your vehicle will be ready for you in car park P2"
   }
  },
+ "BHX": {
+  "code": "BHX",
+  "website": "https://www.birminghamairport.co.uk/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
  "BIA": {
   "code": "BIA",
   "website": "https://www.bastia.aeroport.fr/",
@@ -327,6 +531,187 @@
   "taxi": null,
   "rideHailing": null,
   "carRental": null
+ },
+ "BIO": {
+  "code": "BIO",
+  "website": "https://www.aena.es/en/bilbao.html",
+  "sources": [
+   "https://www.aena.es/en/bilbao/airport-services/car-hire.html",
+   "https://www.aena.es/en/bilbao/get-to-know-us/contact.html",
+   "https://www.aena.es/en/bilbao/getting-there/bus.html",
+   "https://www.aena.es/en/bilbao/getting-there/taxi.html",
+   "https://www.aena.es/en/bilbao/getting-there/vtc.html",
+   "https://www.aena.es/en/bilbao/parking/airport-parking.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Opening times: From 04:30 to 00:00 every day. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/bilbao/parking/airport-parking.html",
+   "fr": "Parking P1, longue durée P2 et express départs ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Bizkaibus A3247 Bilbao – Aéroport",
+    "operator": "Bizkaibus",
+    "to": "Bilbao, Termibus (via Gran Vía, Plaza Moyua, Alameda Recalde)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/bilbao/getting-there/bus.html",
+    "fr": "Bus vers la gare routière Termibus de Bilbao, départ niveau arrivées toutes les 15 min de 6h10 à 23h40 ; guichet Bizkaibus au niveau arrivées.",
+    "file": "pages/bus.txt",
+    "quote": "AIRPORT-BILBAO From 6:10 to 23:40 +00:00 Every 15 minutes (at :10, at :25, :40 and at :55)"
+   },
+   {
+    "kind": "bus",
+    "name": "Lurraldebus DO04 Donostia – (Zarautz) – Aéroport de Bilbao",
+    "operator": "Pesa Lurraldebus",
+    "to": "Saint-Sébastien (Donostia), via Zarautz",
+    "price": null,
+    "duration": null,
+    "url": "https://lurraldebus.eus/",
+    "fr": "Car vers Saint-Sébastien (arrêt possible à Zarautz), départ au niveau arrivées.",
+    "file": "pages/bus.txt",
+    "quote": "Line DO04 stop leaving from the airport towards Donostia/San Sebastián. Arrivals level."
+   },
+   {
+    "kind": "bus",
+    "name": "La Unión A3720 Aéroport de Bilbao – Vitoria-Gasteiz",
+    "operator": "Autobuses La Unión",
+    "to": "Vitoria-Gasteiz, centre",
+    "price": null,
+    "duration": null,
+    "url": "https://www.autobuseslaunion.com/A3700/en/",
+    "fr": "Ligne de car vers le centre de Vitoria-Gasteiz, départ au niveau arrivées.",
+    "file": "pages/bus.txt",
+    "quote": "Stop line A3720 departure from the airport towards Vitoria-Gasteiz. Arrivals level."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis (Asociación Auto Taxis Femade) au niveau arrivées ; vers Bilbao : 27 € en semaine, 30 € les jours fériés.",
+   "price": "Bilbao : 27 € (jours ouvrés) / 30 € (jours fériés)",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Destination of the vehicle journey: Bilbao: Burgos: Durango: Gernika: Getxo: Logroño: Mondragón: Pamplona: San Sebastián: Santander: Termibús (bus station): Vitoria: Working days / public holidays: €27 / €30"
+  },
+  "rideHailing": {
+   "fr": "Uber, Bolt et Cabify : point de rencontre temporaire au parking express, arrivées 2.",
+   "file": "pages/vtc.txt",
+   "quote": "NOTICE: Temporary change of location for Uber Bolt and Cabify PHV services. New meeting point: express car park, arrivals 2."
+  },
+  "carRental": {
+   "fr": "Loueurs (Avis, Enterprise/National, Europcar, Gobycar, Hertz, OK Mobility, Sixt) au parking général, niveau 0.",
+   "file": "pages/carhire.txt",
+   "quote": "List of vehicle hire companies Avis Cargando Aeropuerto General car park. Floor 0 (+34) 902 180 854"
+  }
+ },
+ "BLQ": {
+  "code": "BLQ",
+  "website": "https://www.bologna-airport.it/en/",
+  "sources": [
+   "https://www.bologna-airport.it/en/from-and-to-the-airport/car-and-private-transport/car-rental-with-driver/?idC=62464",
+   "https://www.bologna-airport.it/en/from-and-to-the-airport/car-and-private-transport/car-rental/?idC=62441",
+   "https://www.bologna-airport.it/en/from-and-to-the-airport/transfer-from-and-to-the-airport/bus-to-and-from-the-airport/?idC=62443",
+   "https://www.bologna-airport.it/en/from-and-to-the-airport/transfer-from-and-to-the-airport/taxi/?idC=62439",
+   "https://www.bologna-airport.it/en/from-and-to-the-airport/transfer-from-and-to-the-airport/train-to-the-city-centre/?idC=62594",
+   "https://www.bologna-airport.it/en/parking/park-up-and-set-off-on-your-journey/rates-and-conventions/?idC=62263",
+   "https://www.bologna-airport.it/en/welcome-to-bologna-airport/?idC=62175"
+  ],
+  "phone": {
+   "value": "+39 051 6479615",
+   "file": "pages/home.txt",
+   "quote": "For real-time updates on your flight and information about our services, you can contact us via Whatsapp , at +39 0516479615 , or through Messenger chat."
+  },
+  "parking": {
+   "url": "https://www.bologna-airport.it/en/parking/park-up-and-set-off-on-your-journey/rates-and-conventions/?idC=62263",
+   "fr": "Parkings de l'aéroport réservables en ligne (P1 Terminal face au terminal, à 1 minute à pied) ; tarifs selon les dates choisies.",
+   "file": "pages/parking-rates.txt",
+   "quote": "Find a car park P1 TERMINAL Buy now Coverage P1 60% covered, P2 covered Distance from the terminal In front of the terminal Minutes' walk 1 minute walk"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Marconi Express",
+    "operator": "Marconi Express",
+    "to": "Bologne, gare centrale (Bologna Centrale)",
+    "price": null,
+    "duration": "7 min",
+    "url": "https://www.marconiexpress.it/",
+    "fr": "Monorail vers la gare centrale de Bologne, un train toutes les 7 à 15 minutes, de 5h40 à minuit ; accès par la passerelle du 1er étage du terminal.",
+    "file": "pages/train-city.txt",
+    "quote": "QUICK: 7-minute rides between airport and city centre. FREQUENT: a train every 7 /15 minutes."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus ligne Q",
+    "operator": null,
+    "to": "Bologne, Ospedale Maggiore (jour) / gare, Piazzale Medaglie d'Oro (nuit)",
+    "price": null,
+    "duration": "30 min",
+    "url": "https://www.tper.it/bo-q",
+    "fr": "Navette de jour aéroport - Ospedale Maggiore et navette de nuit aéroport - gare ferroviaire (Piazzale Medaglie d'Oro).",
+    "file": "pages/bus.txt",
+    "quote": "Bus Line Q Daytime shuttle: Airport - Ospedale Maggiore Night shuttle: Airport - Railway Station (Piazzale Medaglie d'Oro) Telephone: 051 290290 Travel time: 30 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus Bologne Aéroport - Florence",
+    "operator": "Ricci Autonoleggi",
+    "to": "Florence",
+    "price": null,
+    "duration": "90 min",
+    "url": "https://www.bologna-airport.it/en/from-and-to-the-airport/transfer-from-and-to-the-airport/bus-to-and-from-the-airport/?idC=62443",
+    "fr": "Liaison en bus vers Florence assurée par Ricci Autonoleggi (tél. +39 055 5001302).",
+    "file": "pages/bus.txt",
+    "quote": "Firenze Company: Ricci Autonoleggi Telephone: +39 055 5001302 Travel time: 90 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus Bologne Aéroport - Modène",
+    "operator": "ATCM - Gruppo Saca",
+    "to": "Modène",
+    "price": null,
+    "duration": "50 min",
+    "url": "https://booking.sacaonline.it/en/lines/modena-bologna-aeroporto-marconi/?idC=61691&idO=11420&utm_campaign=boairbus013&utm_medium=banner&utm_source=bolognaairport",
+    "fr": "Liaison en bus vers Modène assurée par ATCM - Gruppo Saca.",
+    "file": "pages/bus.txt",
+    "quote": "Modena Company: ATCM - Gruppo Saca Telephone: +39 059 7107080 Travel time: 50 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus Bologne Aéroport - Ferrare",
+    "operator": "Ferrara al Volo",
+    "to": "Ferrare",
+    "price": null,
+    "duration": "60 min",
+    "url": "https://www.ferrarabusandfly.com/en/",
+    "fr": "Liaison en bus vers Ferrare assurée par Ferrara al Volo.",
+    "file": "pages/bus.txt",
+    "quote": "Ferrara Company: Ferrara al Volo Telephone: +39 333 2005157 Travel time: 60 minutes"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis : compagnies Cotabo (051 372727) et CAT (051 4590).",
+   "price": null,
+   "phone": "051 372727",
+   "file": "pages/taxi.txt",
+   "quote": "Trains from and to Bologna Cotabo 051 372727 Visita il sito → Cat 051 4590 Visita il sito →"
+  },
+  "rideHailing": {
+   "fr": "Voitures avec chauffeur (NCC) : Amne, Cosepuri et Saca, à contacter par téléphone.",
+   "file": "pages/car-with-driver.txt",
+   "quote": "Car rental with driver Amne 059 333526 Visit the web site Cosepuri 051 519090 Visit the web site Saca 051 6349444 Visit the web site"
+  },
+  "carRental": {
+   "fr": "Les loueurs sont au rez-de-chaussée du terminal ; leurs places de parking sont au niveau 0 du parking P3 Comfort.",
+   "file": "pages/car-rental.txt",
+   "quote": "Car rental companies are located at the Terminal on the ground floor . Parking reserved for car hire companies are located on Car rental parking (Located on Level 0 of P3 Comfort )."
+  }
  },
  "BOD": {
   "code": "BOD",
@@ -682,9 +1067,233 @@
   "rideHailing": null,
   "carRental": null
  },
+ "CGN": {
+  "code": "CGN",
+  "website": "https://www.cologne-bonn-airport.com/en/",
+  "sources": [
+   "https://www.cologne-bonn-airport.com/en/passengers/parking/parking-rates.html",
+   "https://www.cologne-bonn-airport.com/en/passengers/transport/car-rental.html",
+   "https://www.cologne-bonn-airport.com/en/passengers/transport/long-distance-bus.html",
+   "https://www.cologne-bonn-airport.com/en/passengers/transport/train-bus.html",
+   "https://www.cologne-bonn-airport.com/en/passengers/transport/transport-services.html"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.cologne-bonn-airport.com/en/passengers/parking/parking-rates.html",
+   "fr": "Parking P3 : 4,00 € l'heure, 36,00 € par jour du 1er au 3e jour, 109,00 € pour 4 à 7 jours ; tarif en ligne à partir de 39,00 € la semaine.",
+   "file": "pages/parkrates.txt",
+   "quote": "Car Park P3 per hour or part thereof 4.00 € 1st to 3rd day: per day 36.00 € 4 - 7 days 109.00 € 14 days 165.00 € each additional day 5.00 € Online rate per week from 39.00 €"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Gare ICE, S-Bahn et trains régionaux",
+    "operator": null,
+    "to": "Cologne, Bonn, Bergisch Gladbach et la région",
+    "price": null,
+    "duration": null,
+    "url": "https://www.cologne-bonn-airport.com/en/passengers/transport/train-bus.html",
+    "fr": "L'aéroport a sa propre gare ICE à proximité immédiate des deux terminaux, desservie 24 h/24 par des lignes S-Bahn, régionales et de bus depuis Cologne, Bonn et Bergisch Gladbach.",
+    "file": "pages/trainbus.txt",
+    "quote": "It has its own ICE railway station, which is located in the immediate vicinity of both terminals. In addition, it is served around the clock by various S-Bahn, regional and bus lines from Cologne, Bonn, Bergisch Gladbach and the region."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus express vers Bonn",
+    "operator": null,
+    "to": "Bonn, gare centrale (Hauptbahnhof)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.cologne-bonn-airport.com/en/passengers/transport/train-bus.html",
+    "fr": "Un bus express relie l'aéroport à la gare centrale de Bonn.",
+    "file": "pages/trainbus.txt",
+    "quote": "An express bus connects the airport with Bonn Central Station. Tickets and information The team at the go.Center at Cologne Bonn Airport advises travellers"
+   },
+   {
+    "kind": "bus",
+    "name": "Autocars longue distance (FlixBus, BlaBlaCar Bus, RegioJet…)",
+    "operator": null,
+    "to": "Destinations dans toute l'Europe",
+    "price": null,
+    "duration": null,
+    "url": "https://www.cologne-bonn-airport.com/en/passengers/transport/long-distance-bus.html",
+    "fr": "La gare routière longue distance de l'aéroport se trouve juste à côté du Terminal 2.",
+    "file": "pages/longbus.txt",
+    "quote": "Cologne Bonn Airport has its own long-distance bus station. This is located directly next to Terminal 2 and is easy to reach by public transport and car . Long-distance coaches from various providers connect the airport with destinations throughout Europe."
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis de Taxiruf Köln attendent dans les voies taxis devant les terminaux ; un calculateur permet d'estimer la course.",
+   "price": null,
+   "phone": null,
+   "file": "pages/services.txt",
+   "quote": "Taxiruf Köln’s vehicles wait for passengers in the taxi lanes in front of the terminals. You can use the taxi fare calculator to work out the fare."
+  },
+  "rideHailing": {
+   "fr": "Uber se réserve via l'application ; prise en charge sur la voie Uber entre les deux terminaux.",
+   "file": "pages/services.txt",
+   "quote": "Uber journeys are booked via the company’s app. Passengers are picked up at the Uber lane between the two terminals."
+  },
+  "carRental": {
+   "fr": "Les clés et documents des voitures de location se retirent au niveau des loueurs du Terminal 2 (Avis, Buchbinder, Budget, Enterprise, Europcar, Sixt…).",
+   "file": "pages/carrental.txt",
+   "quote": "You will receive the key and documents for your rented vehicle centrally on the car hire level in Terminal 2. Follow the signs in the terminal. All the providers mentioned here are represented there."
+  }
+ },
  "CPH": {
   "code": "CPH",
   "website": "https://www.cph.dk/en",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "CRL": {
+  "code": "CRL",
+  "website": "https://www.brussels-charleroi-airport.com/",
+  "sources": [
+   "https://www.brussels-charleroi-airport.com/fr/boarding/accedez-laeroport-etape-2"
+  ],
+  "phone": {
+   "value": "+32 78 15 27 22",
+   "file": "pages/acces.txt",
+   "quote": "Call center : +32 (0)902 02 490 depuis la Belgique (1 €/min), ou +32 78 15 27 22 (coût selon votre opérateur et votre pays)."
+  },
+  "parking": {
+   "url": "https://eparking.charleroi-airport.com/booking/cpcategorysearch.aspx",
+   "fr": "Plusieurs parkings (Express, P1 à P4, Lock Park) ; le parking Express, à 2 minutes du terminal, coûte 2 € la demi-heure ; réservation en ligne via eParking.",
+   "file": "pages/acces.txt",
+   "quote": "Parking Express , en plein air, idéal pour déposer ou venir chercher un passager, à 2 minutes du terminal. La demi-heure est au prix de 2 euros."
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette Flibco",
+    "operator": "Flibco",
+    "to": "Bruxelles, gare de Bruxelles-Midi",
+    "price": "dès 14,99 €",
+    "duration": "55 min",
+    "url": "https://www.flibco.com/fr",
+    "fr": "Navettes Flibco depuis Bruxelles-Midi (et d'autres villes), horaires calés sur les vols ; billets dès 14,99 € sur flibco.com, environ 55 min depuis Bruxelles.",
+    "file": "pages/acces.txt",
+    "quote": "Les tickets sont disponibles à partir de 14,99 euros sur le site de flibco.com. Durée du trajet en bus direct jusqu'à l'aéroport : 45 min : Mons 55 min : Bruxelles"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus TEC ligne A1",
+    "operator": "TEC",
+    "to": "Charleroi, gare de Charleroi-Sud",
+    "price": null,
+    "duration": "20 min",
+    "url": "https://www.infotec.be/fr-be/medeplacer.aspx",
+    "fr": "Depuis la gare de Charleroi-Sud (trains SNCB), le bus direct A1 rejoint l'aéroport en 20 minutes ; billet combiné train + bus sur le site de la SNCB.",
+    "file": "pages/acces.txt",
+    "quote": "Votre aéroport se situe à seulement 20 minutes de la gare de Charleroi-Sud. Une fois sur place, un bus direct ( ligne A1 ) vous emmène à l'aéroport."
+   }
+  ],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "CTA": {
+  "code": "CTA",
+  "website": "https://www.aeroporto.catania.it/",
+  "sources": [
+   "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-bus",
+   "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-taxi",
+   "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-train",
+   "https://www.aeroporto.catania.it/en/parking-at-the-airport",
+   "https://www.aeroporto.catania.it/en/rent-a-car"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.aeroporto.catania.it/en/parking-at-the-airport",
+   "fr": "Parkings gérés par la SAC, ouverts 24h/24 tous les jours, accessibles en suivant la signalisation depuis l'entrée Arrivées ; paiement aux caisses automatiques.",
+   "file": "pages/parking.txt",
+   "quote": "The parking areas are open 24/7, including holidays."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Alibus AMTS",
+    "operator": "AMTS",
+    "to": "Catane, gare centrale",
+    "price": "4,00 €",
+    "duration": null,
+    "url": "https://www.amts.ct.it/",
+    "fr": "Bus Alibus vers la gare centrale de Catane, départ toutes les 25 minutes ; billets à bord ou chez les revendeurs AMTS.",
+    "file": "pages/by-train.txt",
+    "quote": "Catania Central Station, on the other hand, is connected to the airport by the AMTS “Alibus”, with departures every 25 minutes; the ticket costs €4.00."
+   },
+   {
+    "kind": "shuttle",
+    "name": "Navette AMTS gare Fontanarossa",
+    "operator": "AMTS",
+    "to": "Gare ferroviaire Catania Fontanarossa (trains régionaux vers Syracuse, Taormine, Messine)",
+    "price": "1,00 €",
+    "duration": null,
+    "url": "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-train",
+    "fr": "Navette toutes les 10 minutes de 4h30 à 22h40 vers la halte ferroviaire de Fontanarossa (aussi accessible à pied, environ 600 m) ; billet combiné train + navette chez Trenitalia.",
+    "file": "pages/by-train.txt",
+    "quote": "The Fontanarossa railway stop is connected to the airport by an AMTS shuttle bus. The shuttle runs every 10 minutes, from 4:30 a.m. to 10:40 p.m.; the ticket costs €1.00."
+   },
+   {
+    "kind": "bus",
+    "name": "Etna Trasporti",
+    "operator": "Etna Trasporti",
+    "to": "Taormine, Giardini Naxos, Raguse et autres villes",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-bus",
+    "fr": "Bus interurbains vers notamment Taormine, Giardini Naxos, Gela et Raguse.",
+    "file": "pages/by-bus.txt",
+    "quote": "ETNA TRASPORTI Connecting the airport to Aidone, Fiumefreddo, Gela, Giardini Naxos, Recanati, Licata, Piazza Armerina, Ragusa, Marina di Ragusa, S Croce di Camerina, Taormina, Valguarnera, and Vizzini."
+   },
+   {
+    "kind": "bus",
+    "name": "SAIS Autolinee",
+    "operator": "SAIS Autolinee",
+    "to": "Palerme, Messine, Enna",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-bus",
+    "fr": "Bus vers Palerme, Termini Imerese, Messine et Enna.",
+    "file": "pages/by-bus.txt",
+    "quote": "SAIS AUTOLINEE Connecting the airport to Palermo, Termini Imerese, Messina, Enna, Sicilia Outlet Village, Alimena, Villarosa and Villapriolo."
+   },
+   {
+    "kind": "bus",
+    "name": "Interbus",
+    "operator": "Interbus",
+    "to": "Syracuse, Noto et autres villes",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-bus",
+    "fr": "Bus vers notamment Syracuse, Noto, Avola et Pachino.",
+    "file": "pages/by-bus.txt",
+    "quote": "INTERBUS Connecting the airport to Agira, Avola, Catenanuova, Leonforte, Nicosia, Nissoria, Noto, Pachino, Portopalo, Priolo, Regalbuto, and Siracusa."
+   }
+  ],
+  "taxi": {
+   "fr": "Stations de taxis à la sortie du niveau Arrivées ; taxis blancs de la commune de Catane avec enseigne « TAXI » ; Radiotaxi +39 095 330966.",
+   "price": null,
+   "phone": "+39 095 330966",
+   "file": "pages/by-taxi.txt",
+   "quote": "Taxi Service Radiotaxi : +39 095 330966"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Plusieurs loueurs (Hertz, Locauto/Enterprise, Noleggiare, Sixt…) sont présents au niveau Arrivées.",
+   "file": "pages/rent-a-car.txt",
+   "quote": "Book and rent your ideal car for your stay. Several car rental companies are available at the Arrivals level."
+  }
+ },
+ "DBV": {
+  "code": "DBV",
+  "website": "https://www.airport-dubrovnik.hr/",
   "sources": [],
   "phone": null,
   "parking": null,
@@ -766,6 +1375,186 @@
    "quote": "Rent a car from one of our car rental desks in the Arrivals Halls of Terminal 1 and Terminal 2 or save time by booking a car online with Europcar."
   }
  },
+ "DUS": {
+  "code": "DUS",
+  "website": "https://www.dus.com/en/",
+  "sources": [
+   "https://www.dus.com/en/help-and-contact",
+   "https://www.dus.com/en/parking/parkspecials",
+   "https://www.dus.com/en/to-and-from/bus-and-train",
+   "https://www.dus.com/en/to-and-from/car-rentals",
+   "https://www.dus.com/en/to-and-from/taxi"
+  ],
+  "phone": {
+   "value": "+49 211 421-0",
+   "file": "pages/contact.txt",
+   "quote": "General contact Flughafen Düsseldorf GmbH P.O.Box 30 03 63, D-40403 Düsseldorf Company Headquarter: Flughafenstraße 105, D-40474 Düsseldorf Phone: +49 211 421-0 customerservice@dus.com"
+  },
+  "parking": {
+   "url": "https://www.dus.com/en/parking/parkspecials",
+   "fr": "Offres de stationnement réservables en ligne, par exemple l'offre week-end P8/P25 (jusqu'à 3 jours, à 2 minutes à pied) à partir de 75,00 € TTC.",
+   "file": "pages/parkspecials.txt",
+   "quote": "P8/P25 Weekend Special Parking for up to 3 days Discounted parking all weekend long P8 or P25 2 minutes walkway Savings offer from 75, 00 € incl. VAT"
+  },
+  "transfers": [
+   {
+    "kind": "tram",
+    "name": "Métro léger U80",
+    "operator": "Rheinbahn",
+    "to": "Düsseldorf, gare centrale (Hauptbahnhof) et vieille ville (Heinrich-Heine-Allee)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.dus.com/en/to-and-from/bus-and-train",
+    "fr": "La U80 relie directement, sans changement, la gare centrale de Düsseldorf à la station « Airport Terminal » au Terminal C.",
+    "file": "pages/bustrain.txt",
+    "quote": "The U80 connects Düsseldorf Central Station to the airport terminal daily without requiring a transfer. To reach the Old Town, take the Heinrich-Heine-Allee line; to reach Königsallee, use the Steinstraße/Königsallee stop."
+   },
+   {
+    "kind": "train",
+    "name": "S-Bahn S11",
+    "operator": null,
+    "to": "Düsseldorf, gare centrale, et Bergisch Gladbach",
+    "price": null,
+    "duration": null,
+    "url": "https://www.dus.com/en/to-and-from/bus-and-train",
+    "fr": "La S11 circule de Bergisch Gladbach via la gare centrale de Düsseldorf jusqu'à la gare « Düsseldorf Airport Terminal », au sous-sol du terminal.",
+    "file": "pages/bustrain.txt",
+    "quote": "The S11 runs from Bergisch Gladbach via Düsseldorf Central Station to the “Düsseldorf Airport Terminal” station. You’ll get off right in the basement of the terminal building."
+   },
+   {
+    "kind": "train",
+    "name": "Trains régionaux et grandes lignes + SkyTrain",
+    "operator": null,
+    "to": "Gare « Düsseldorf Flughafen »",
+    "price": null,
+    "duration": null,
+    "url": "https://www.dus.com/en/to-and-from/bus-and-train",
+    "fr": "Les trains régionaux et grandes lignes s'arrêtent à la gare « Düsseldorf Flughafen », à l'est du site ; le SkyTrain rejoint les terminaux A/B et C.",
+    "file": "pages/bustrain.txt",
+    "quote": "Regional and long-distance trains stop at the “Düsseldorf Flughafen” station at the eastern end of the airport grounds. From there, the SkyTrain takes you to Terminal Areas A/B and C."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 721",
+    "operator": null,
+    "to": "Tannenhof/Gothaer Weg via la gare centrale de Düsseldorf",
+    "price": null,
+    "duration": null,
+    "url": "https://www.dus.com/en/to-and-from/bus-and-train",
+    "fr": "Gare routière devant le hall principal des arrivées ; la ligne 721 passe par la gare centrale de Düsseldorf.",
+    "file": "pages/bustrain.txt",
+    "quote": "Bus station in front of the main Arrivals hall Scheduled buses: 721 to/from Tannenhof/Gothaer Weg via Düsseldorf main railway station"
+   },
+   {
+    "kind": "bus",
+    "name": "FlixBus",
+    "operator": "FlixBus",
+    "to": "Paris, Amsterdam, Bruxelles, Berlin, etc.",
+    "price": null,
+    "duration": null,
+    "url": "https://www.dus.com/en/to-and-from/bus-and-train",
+    "fr": "Les FlixBus partent de la gare routière (quai 14) devant le hall central des arrivées, notamment la ligne N79 vers Paris.",
+    "file": "pages/bustrain.txt",
+    "quote": "Bus station (platform 14) before central arrival The following lines stop here: Line N79 (Dortmund - Düsseldorf Airport - Paris, including stops in Liège and Brussels)"
+   }
+  ],
+  "taxi": {
+   "fr": "Tarif indicatif en taxi vers le centre de Düsseldorf : environ 32,00 € (environ 15 minutes). Commande possible notamment auprès de Rein ins Taxi.",
+   "price": "approx. 32.00 Euro",
+   "phone": "+49 (0) 211-727272",
+   "file": "pages/taxi.txt",
+   "quote": "Rein ins Taxi Phone: +49 (0) 211-727272 Rates These rates are guidelines* Driving route Price Driving Time Düsseldorf City approx. 32.00 Euro approx. 15 minutes"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les comptoirs des loueurs sont au niveau des arrivées du terminal ; les voitures se prennent et se rendent au parking des voitures de location.",
+   "file": "pages/carrental.txt",
+   "quote": "The car rental operators at Düsseldorf Airport are situated in the Arrivals area of the terminal. Here you can order the car to suit you and pick up your car keys – cars are collected and returned at the car park for rental cars."
+  }
+ },
+ "EDI": {
+  "code": "EDI",
+  "website": "https://www.edinburghairport.com/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "EIN": {
+  "code": "EIN",
+  "website": "https://www.eindhovenairport.nl/en",
+  "sources": [
+   "https://www.eindhovenairport.nl/en/by-taxi",
+   "https://www.eindhovenairport.nl/en/car-rental",
+   "https://www.eindhovenairport.nl/en/contact-us",
+   "https://www.eindhovenairport.nl/en/parking-facilities",
+   "https://www.eindhovenairport.nl/en/public-transport"
+  ],
+  "phone": {
+   "value": "0900 9505",
+   "file": "pages/contact-us.txt",
+   "quote": "By phone Calling from abroad +35 227 000 767. Calling form the Netherlands 0900 9505."
+  },
+  "parking": {
+   "url": "https://shop.eindhovenairport.nl/book/EIN/Parking?parkingCmd=collectParkingDetails&lang=en-gb",
+   "fr": "Parkings officiels à distance de marche du terminal (P1, P3, P4, P5), réservables et payables en ligne.",
+   "file": "pages/parking.txt",
+   "quote": "At Eindhoven Airport you can park your car safely, cheaply and within walking distance of the airport, if available or reserved online."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Bus 400 et 401",
+    "operator": "Hermes",
+    "to": "Eindhoven, gare centrale (Eindhoven Centraal)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.hermes.nl/en/",
+    "fr": "Les bus 400 et 401 relient la gare centrale d'Eindhoven à l'aéroport plusieurs fois par heure ; arrêt à côté du terminal (dans le P1).",
+    "file": "pages/public-transport.txt",
+    "quote": "Eindhoven Airport can be reached from Eindhoven Central Station by bus 400 and 401. From NS station Best you can take bus line 20 to Eindhoven Airport. Lines 400 and 401 each run several times an hour to Eindhoven Airport."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 20",
+    "operator": null,
+    "to": "Best, gare NS",
+    "price": null,
+    "duration": null,
+    "url": "https://www.eindhovenairport.nl/en/public-transport",
+    "fr": "Depuis la gare NS de Best, la ligne de bus 20 dessert l'aéroport.",
+    "file": "pages/public-transport.txt",
+    "quote": "From NS station Best you can take bus line 20 to Eindhoven Airport."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis à la file d'attente devant le terminal ; environ 15 à 20 minutes jusqu'au centre d'Eindhoven. Utiliser uniquement les taxis de la file officielle.",
+   "price": null,
+   "phone": null,
+   "file": "pages/by-taxi.txt",
+   "quote": "Taxis are available in the taxi lane next to the Eindhoven Airport terminal. Travel time to Eindhoven center is approximately 15 to 20 minutes."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les comptoirs des loueurs (Avis, Enterprise, Europcar, Hertz, Sixt) sont dans le terminal, avec un parking dédié aux voitures de location.",
+   "file": "pages/car-rental.txt",
+   "quote": "The car rental desks of the various car rental companies are located in the terminal at Luchthavenweg 25. There is a separate parking space for the rental cars."
+  }
+ },
+ "FAO": {
+  "code": "FAO",
+  "website": "https://www.aeroportofaro.pt/en",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
  "FCO": {
   "code": "FCO",
   "website": "https://www.adr.it/",
@@ -776,6 +1565,237 @@
   "taxi": null,
   "rideHailing": null,
   "carRental": null
+ },
+ "FLR": {
+  "code": "FLR",
+  "website": "https://www.firenze-airport.it/en/",
+  "sources": [
+   "https://www.firenze-airport.it/en/passeggeri/contacts",
+   "https://www.firenze-airport.it/en/passengers/car-park",
+   "https://www.firenze-airport.it/en/passengers/transports/car-rentals",
+   "https://www.firenze-airport.it/en/passengers/transports/taxi",
+   "https://www.firenze-airport.it/en/passengers/transports/tramway"
+  ],
+  "phone": {
+   "value": "+39 055 30615",
+   "file": "pages/contacts.txt",
+   "quote": "Centralino\n+39 055 30615 [tel:+3905530615]"
+  },
+  "parking": {
+   "url": "https://www.firenze-airport.it/en/passengers/car-park",
+   "fr": "Parkings ouverts 24 h/24, tous les jours : P1 courte durée et P2 longue durée en plein air.",
+   "file": "pages/parking.txt",
+   "quote": "The car parks at Florence Airport are open 24 hours a day, every day, and are divided into two areas: a short-stay car park (P1) and an open-air long-stay car park (P2)."
+  },
+  "transfers": [
+   {
+    "kind": "tram",
+    "name": "Tramway Aéroport – centre de Florence",
+    "operator": "GEST",
+    "to": "Florence, Piazza San Marco",
+    "price": null,
+    "duration": "35 min",
+    "url": "https://www.firenze-airport.it/en/passengers/transports/tramway",
+    "fr": "Tramway GEST depuis l'arrêt Peretola Aeroporto vers le centre de Florence (terminus Piazza San Marco) en 35 min environ ; billets sur l'app TABNET, aux distributeurs ou à bord par carte.",
+    "file": "pages/tramway.txt",
+    "quote": "To Florence Centre\nGEST Transit time 35 mins from Peretola Aeroporto"
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis stationnent devant le terminal ou s'appellent par radiotaxi ; tarif fixe de 28 €, 30 € les jours fériés en journée, 32 € la nuit.",
+   "price": "28 € (tarif fixe)",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Taxis are stationed in front of the terminal or can be called by radiotaxi.\nFares\nTaxi\nfixed rate: 28\ndaytime holiday rate: 30\nnight rate: 32"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs sont au « Palagio degli Spini », relié à l'aéroport par une navette gratuite toutes les 20 minutes, depuis l'abri bus de la Via del Termine, près de la caisse du parking.",
+   "file": "pages/car-rental.txt",
+   "quote": "Car Rentals are located at “Palagio degli Spini”, connected to the airport by a free shuttle bus that runs every 20 minutes. The shuttle stops at the bus shelter on Via del Termine, near the parking ticket office."
+  }
+ },
+ "FRA": {
+  "code": "FRA",
+  "website": "https://www.frankfurt-airport.com/en.html",
+  "sources": [
+   "https://www.frankfurt-airport.com/en/transport-and-parking/car-rental.html",
+   "https://www.frankfurt-airport.com/en/transport-and-parking/parking-offers.html",
+   "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html",
+   "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-ride-hailing-and-car-sharing.html",
+   "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.frankfurt-airport.com/en/transport-and-parking/parking-offers.html",
+   "fr": "Parkings des terminaux 1 et 3 (entrées P2/P3 et P11) : 4,00 € jusqu'à 30 minutes, 7,50 € jusqu'à 60 minutes, 43,00 € maximum par jour.",
+   "file": "pages/parking.txt",
+   "quote": "Terminal Parking - Terminal 1 (Entrance P2/P3) / Terminal 3 (Entrance P11) Up to 30 minutes: €4.00 Up to 60 minutes: €7.50 Per day: max. €43.00"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "S-Bahn S8 / S9 et trains régionaux",
+    "operator": null,
+    "to": "Francfort, gare centrale (Hauptbahnhof)",
+    "price": null,
+    "duration": "about 12 minutes",
+    "url": "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html",
+    "fr": "Trains toutes les 10 minutes entre la gare centrale de Francfort et la gare régionale de l'aéroport (sous-sol du Terminal 1, niveau 0).",
+    "file": "pages/train.txt",
+    "quote": "Trains run every 10 minutes from Frankfurt Central Station directly to the airport’s regional station; the trip takes about 12 minutes"
+   },
+   {
+    "kind": "train",
+    "name": "Trains grandes lignes ICE / IC",
+    "operator": "Deutsche Bahn",
+    "to": "Allemagne et pays européens voisins",
+    "price": null,
+    "duration": null,
+    "url": "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html",
+    "fr": "La gare grandes lignes de l'aéroport offre des liaisons IC et ICE directes ; le Terminal 1 est à environ 5 minutes à pied.",
+    "file": "pages/train.txt",
+    "quote": "The Frankfurt Airport Long-Distance Station offers direct connections via IC and ICE trains from all over Germany and other European countries. Timetables, tickets, and fares are available on the Deutsche Bahn website."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 61 et 62",
+    "operator": null,
+    "to": "Francfort, Südbahnhof (61) / Schwanheim (62)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html",
+    "fr": "Arrêts devant les terminaux 1 et 3, au niveau des arrivées ; les lignes 61 et 62 desservent les deux terminaux.",
+    "file": "pages/bus.txt",
+    "quote": "The bus stops are located in front of Terminal 1 and Terminal 3 on the arrivals level. Please note that the following buses stop at both terminals: Bus Route 61 (toward Frankfurt Südbahnhof) Bus Route 62 (toward Schwanheim)"
+   },
+   {
+    "kind": "bus",
+    "name": "AirLiner",
+    "operator": null,
+    "to": "Darmstadt",
+    "price": null,
+    "duration": null,
+    "url": "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html",
+    "fr": "Liaison directe en bus entre Darmstadt et l'aéroport de Francfort.",
+    "file": "pages/bus.txt",
+    "quote": "AirLiner (Frankfurt Airport – Darmstadt): Direct service from Darmstadt to Frankfurt Airport"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus longue distance (FlixBus, BOHR/Flibco, BlaBlaBus)",
+    "operator": null,
+    "to": "Destinations régionales et européennes",
+    "price": null,
+    "duration": null,
+    "url": "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html",
+    "fr": "Les autocars longue distance partent du parking P36 au Terminal 1, à environ 5 minutes à pied du terminal.",
+    "file": "pages/bus.txt",
+    "quote": "The bus stops are located at our P36 long-distance bus parking lot at Terminal 1. For details on the routes and schedules of these providers, please refer to the following links: FlixBus BOHR / Flibco BlaBlaBus"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis disponibles 24 h/24 aux deux terminaux et à la gare grandes lignes.",
+   "price": null,
+   "phone": null,
+   "file": "pages/ridehailing.txt",
+   "quote": "Taxis are available 24 hours a day at both terminals and at the long-distance train station. A taxi will take you directly to the terminal’s drop-off area."
+  },
+  "rideHailing": {
+   "fr": "Uber : prise en charge et dépose au parking courte durée P31 (niveau départs) au Terminal 1 ; au Terminal 3, prise en charge voie P62 et dépose niveau départs P63.",
+   "file": "pages/ridehailing.txt",
+   "quote": "Terminal 1 Pickup and drop-off: Short-term parking lot P31 (departure level) Terminal 3 Pickup: Charter bus lane P62 Drop-off: Departures level P63"
+  },
+  "carRental": {
+   "fr": "Loueurs au Terminal 1 (hall A, zone Airport City Mall, un niveau au-dessus de la gare régionale) et au Terminal 3 (niveau arrivées) ; le centre du Terminal 2 est fermé.",
+   "file": "pages/carrental.txt",
+   "quote": "Terminal 1: The Car Rental Center is located in Hall A in the Airport City Mall area, one level above the regional train station. Terminal 3: The Car Rental Center is located on the arrivals level."
+  }
+ },
+ "GOT": {
+  "code": "GOT",
+  "website": "https://www.swedavia.com/landvetter/",
+  "sources": [
+   "https://www.swedavia.com/landvetter/",
+   "https://www.swedavia.com/landvetter/bus/",
+   "https://www.swedavia.com/landvetter/carrental/",
+   "https://www.swedavia.com/landvetter/contact/",
+   "https://www.swedavia.com/landvetter/taxi2/"
+  ],
+  "phone": {
+   "value": "+46 (0) 10 109 31 00",
+   "file": "pages/contact.txt",
+   "quote": "Contact Center Monday - Friday: 08.00-18.00 Saturday - Sunday: 09.00-18.00 Telephone: +46 (0) 10 109 31 00 Email: info@landvetterairport.se"
+  },
+  "parking": {
+   "url": "https://www.swedavia.com/landvetter/parking/",
+   "fr": "Stationnement réservable à l'avance ; offre de Noël et du Nouvel An à partir de 119 SEK par jour.",
+   "file": "pages/home.txt",
+   "quote": "Welcome to Göteborg Landvetter Airport Arrivals Departures Parking Pre-book Christmas & New Year parking from SEK 119/day"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Vy Flygbussarna",
+    "operator": "Vy Flygbussarna",
+    "to": "Göteborg, Korsvägen et gare centrale (Nils Ericson Terminalen)",
+    "price": null,
+    "duration": "20 minutes",
+    "url": "https://www.flygbussarna.se/en",
+    "fr": "Bus aéroport vers Korsvägen et la gare centrale de Göteborg (20 minutes) ; billet à acheter de préférence à l'avance en ligne.",
+    "file": "pages/bus.txt",
+    "quote": "Landvetter Airport - Korsvägen - Göteborg C (Nils Ericson Terminalen) See all bus stops How long does it take to travel between the airport and Gothenburg city centre? The airport bus journey between the airport and central of Gothenburg takes 20 minutes."
+   },
+   {
+    "kind": "bus",
+    "name": "Västtrafik ligne 612",
+    "operator": "Västtrafik",
+    "to": "Landvetter, centre (Landvetter resecentrum)",
+    "price": null,
+    "duration": "14 minutes",
+    "url": "https://www.vasttrafik.se/en/",
+    "fr": "Bus régional 612 entre l'aéroport et le centre de Landvetter (14 minutes).",
+    "file": "pages/bus.txt",
+    "quote": "Bus 612 takes 14 minutes to travel between the airport and Landvetter travel centre."
+   },
+   {
+    "kind": "bus",
+    "name": "FlixBus ligne 691",
+    "operator": "FlixBus",
+    "to": "Göteborg, gare centrale (Nils Ericson Terminal)",
+    "price": null,
+    "duration": null,
+    "url": "https://global.flixbus.com/",
+    "fr": "FlixBus part de l'arrêt 5 ; la ligne 691 dessert Korsvägen, Kungsportsplatsen et la gare centrale de Göteborg.",
+    "file": "pages/bus.txt",
+    "quote": "FlixBus route 691 operates the following stops: Landvetter Airport – Landvetter Hotel – Hangarvägen – Korsvägen – Berzelligatan – Kungsportsplatsen – Gothenburg Central Station (Nils Ericson Terminal)."
+   },
+   {
+    "kind": "bus",
+    "name": "Vy Bus4You",
+    "operator": "Vy Bus4You",
+    "to": "Borås, Jönköping, Linköping, Norrköping, Stockholm",
+    "price": null,
+    "duration": null,
+    "url": "https://www.vybuss.com/#!/",
+    "fr": "Autocar quotidien depuis l'arrêt 3 vers Borås, Jönköping et jusqu'à Stockholm.",
+    "file": "pages/bus.txt",
+    "quote": "Where can I travel with Vy Bus4You from the airport? Landvetter Airport - Borås - Jönköping - Linköping - Norrköping - Stockholm"
+   }
+  ],
+  "taxi": {
+   "fr": "Choisir un taxi agréé par l'aéroport (suivre « Taxi, Approved Taxi ») : prix maximum dans la zone définie de 725 SEK (1 à 4 passagers) et 1 045 SEK (5 à 8 passagers) vers une adresse.",
+   "price": "SEK 725",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "The maximum price within the marked zone is SEK 725 (1-4 passengers) and SEK 1,045 (5-8 passengers) to one address. Always ask the driver before you start your trip about what price is in effect."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs (Avis, Budget, Enterprise, Europcar, Hertz, Mabi, Sixt) sont situés près des parkings à étages.",
+   "file": "pages/carrental.txt",
+   "quote": "All the rental car companies are located by the multi-storey car parks. Pick-up and drop-off of your rental car takes place at the respective car rental office, unless another arrangement has been agreed upon."
+  }
  },
  "GVA": {
   "code": "GVA",
@@ -868,6 +1888,89 @@
    "quote": "Société de location de voitures Avis en secteur suisse de Genève Aéroport, niveau arrivée. Site internet www.avis.ch"
   }
  },
+ "HAM": {
+  "code": "HAM",
+  "website": "https://www.hamburg-airport.de/en/",
+  "sources": [
+   "https://www.hamburg-airport.de/en/arrival-and-departure-to-the-airport-36990",
+   "https://www.hamburg-airport.de/en/transport-parking/car-rental-car-sharing",
+   "https://www.hamburg-airport.de/en/transport-parking/parking/overview"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://parking.hamburg-airport.de/iPCP/reservation/create?nocid=true&loc=en_GB&etcc_cmp=Parkbuchung-en&etcc_med=hamburg-airport",
+   "fr": "Stationnement courte durée à partir de 4 € directement aux terminaux ; réservation en ligne conseillée pour les parkings.",
+   "file": "pages/parking.txt",
+   "quote": "Short-term parkers can park at Hamburg Airport for as little as €4 directly at the terminals in the parking spaces or in the multi-storey car parks."
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "S-Bahn S1",
+    "operator": "hvv",
+    "to": "Hambourg, gare centrale (Hauptbahnhof)",
+    "price": null,
+    "duration": "25 minutes",
+    "url": "https://www.hamburg-airport.de/en/arrival-and-departure-to-the-airport-36990",
+    "fr": "La S1 relie la gare centrale de Hambourg à l'aéroport toutes les 10 minutes ; gare accessible directement depuis les terminaux 1 et 2 (arrivées).",
+    "file": "pages/access.txt",
+    "quote": "S-Bahn line S1 takes you from Hamburg Central Station to the airport and back every 10 minutes with a journey time of only 25 minutes each way."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 274",
+    "operator": null,
+    "to": "Ohlsdorf (U/S-Bahn)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.hamburg-airport.de/en/arrival-and-departure-to-the-airport-36990",
+    "fr": "Arrêts de bus devant le Terminal 1, niveau 0 (arrivées) ; la ligne 274 dessert la station Ohlsdorf.",
+    "file": "pages/access.txt",
+    "quote": "If you would like to use the bus for your onward journey, you will find the stops directly in front of Terminal 1 on Level 0 (arrival). The following bus lines go to and from Hamburg Airport: Public bus / Departure Area Route Line 274 / Area: A U S Ohlsdorf (Im Grünen Grunde)"
+   },
+   {
+    "kind": "bus",
+    "name": "Kielius bus shuttle",
+    "operator": "Kielius",
+    "to": "Hors de Hambourg",
+    "price": null,
+    "duration": null,
+    "url": "https://kielius-onlinebuchung.de/",
+    "fr": "Autocar longue distance Kielius pour rejoindre l'aéroport depuis l'extérieur de Hambourg.",
+    "file": "pages/access.txt",
+    "quote": "Getting to the airport by long-distance bus Kielius bus shuttle From outside Hamburg you can easily reach Hamburg Airport with the travel company Kielius bus shuttle."
+   },
+   {
+    "kind": "shuttle",
+    "name": "Hamburg Transfer - Shuttle Service",
+    "operator": "Hamburg Transfer",
+    "to": "Hambourg",
+    "price": null,
+    "duration": null,
+    "url": "https://www.hamburg-airport.de/en/arrival-and-departure-to-the-airport-36990",
+    "fr": "Service de navette Hamburg Transfer, joignable par téléphone au +49 (0)40 80007500.",
+    "file": "pages/access.txt",
+    "quote": "By shuttle service Hamburg Transfer - Shuttle Service Telefon: +49 (0)40 80007500"
+   }
+  ],
+  "taxi": {
+   "fr": "Réservation de taxi recommandée auprès des compagnies partenaires : Hansa-Taxi, Taxiruf-Hamburg, Taxi Hamburg (téléphone ou application).",
+   "price": null,
+   "phone": "+49 (0)40 211 1799",
+   "file": "pages/access.txt",
+   "quote": "We recommend reserving a taxi. You can find our cooperating taxi companies here: Hansa-Taxi Telefon: +49 (0)40 211 1799 or via app Taxiruf-Hamburg Telefon: +49 (0)40 441 011 or via app Taxi Hamburg Telefon: +49 (0)40 666 666 or via app FreeNow via app only"
+  },
+  "rideHailing": {
+   "fr": "FreeNow est disponible, uniquement via son application.",
+   "file": "pages/access.txt",
+   "quote": "Taxi Hamburg Telefon: +49 (0)40 666 666 or via app FreeNow via app only"
+  },
+  "carRental": {
+   "fr": "Les loueurs de voitures sont au niveau des arrivées du Terminal 2 ; réservation sur place ou en ligne.",
+   "file": "pages/carrental.txt",
+   "quote": "You will find our rental car providers on the arrivals level in Terminal 2. Book directly on-site or in advance online with the rental car provider."
+  }
+ },
  "HEL": {
   "code": "HEL",
   "website": "https://www.finavia.fi/en/airports/helsinki-airport",
@@ -930,6 +2033,92 @@
   "rideHailing": null,
   "carRental": null
  },
+ "IST": {
+  "code": "IST",
+  "website": "https://www.istairport.com/en",
+  "sources": [
+   "https://www.istairport.com/en/airport/airport-transportation",
+   "https://www.istairport.com/en/airport/airport-transportation/airport-carpark",
+   "https://www.istairport.com/en/airport/airport-transportation/car-rental",
+   "https://www.istairport.com/en/airport/airport-transportation/urban-transportation/other",
+   "https://www.istairport.com/en/airport/airport-transportation/urban-transportation/public-transportation",
+   "https://www.istairport.com/en/contact"
+  ],
+  "phone": {
+   "value": "444 1 442",
+   "file": "pages/contact.txt",
+   "quote": "Contact Istanbul Airport Contact Call Center 444 1 442 WhatsApp number +90 444 1 442"
+  },
+  "parking": {
+   "url": "https://www.istairport.com/en/airport/airport-transportation/airport-carpark",
+   "fr": "Parking couvert à plusieurs niveaux (blocs Bleu, Rouge, Violet, Turquoise et Jaune) avec calculateur de tarif en ligne ; 10 % de réduction en payant via l'application mobile de l'aéroport (hors abonnements 15 et 30 jours).",
+   "file": "pages/parking.txt",
+   "quote": "A 10% discount is offered for parking payments made through our Istanbul Airport mobile application. (excluding 15-day and 30-day subscriptions)"
+  },
+  "transfers": [
+   {
+    "kind": "metro",
+    "name": "Métro M11 Gayrettepe – Istanbul Airport",
+    "operator": null,
+    "to": "Gayrettepe (et Halkalı)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.istairport.com/en/airport/airport-transportation/urban-transportation/public-transportation",
+    "fr": "La ligne de métro M11 relie l'aéroport à Gayrettepe via Kağıthane, et depuis le 20 juin 2026 à Halkalı via Arnavutköy.",
+    "file": "pages/urban.txt",
+    "quote": "The Halkalı – Arnavutköy section, which constitutes the continuation of the (M11) Gayrettepe – Istanbul Airport Metro Line, was opened on 20 June 2026."
+   },
+   {
+    "kind": "bus",
+    "name": "Havaist",
+    "operator": "Havaist",
+    "to": "Centre d'Istanbul (11 lignes, dont Taksim et Beşiktaş)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.istairport.com/en/airport/airport-transportation",
+    "fr": "Les bus Havaist proposent 11 lignes entre l'aéroport et le centre-ville ; départ au niveau transports -2.",
+    "file": "pages/transport.txt",
+    "quote": "Havaist offers 11 different routes between the airport and the city center."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus İETT",
+    "operator": "İETT",
+    "to": "Centre d'Istanbul",
+    "price": null,
+    "duration": null,
+    "url": "https://www.istairport.com/en/airport/airport-transportation",
+    "fr": "Les bus İETT (accessibles en fauteuil roulant) proposent 5 lignes entre l'aéroport et le centre-ville ; départ au niveau transports -2.",
+    "file": "pages/transport.txt",
+    "quote": "İETT offers 5 different routes between the airport and the city center. İETT buses available at the airport are wheelchair accessible."
+   },
+   {
+    "kind": "bus",
+    "name": "İstanbul Seyahat",
+    "operator": "İstanbul Seyahat",
+    "to": "Bursa, Tekirdağ, Edirne, Kocaeli, Sakarya",
+    "price": null,
+    "duration": null,
+    "url": "https://www.istairport.com/en/airport/airport-transportation/intercity-transportation/public-transportation",
+    "fr": "Cars interurbains İstanbul Seyahat vers Bursa, Tekirdağ, Edirne, Kocaeli et Sakarya, au niveau transports -2, quai 18.",
+    "file": "pages/transport.txt",
+    "quote": "Boarding Point Transportation floor -2 Platform 18 Map Descent Point Entrance Gates 1-2 for Departures Map Istanbul Seyahat offers intercity passenger transportation services on the Bursa, Tekirdağ, Edirne, Kocaeli and Sakarya routes"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis 24 h/24 (orange, turquoise ou noir) aux arrivées, portes de sortie 9 et 13, et à l'étage des départs ; tarif au compteur réglementé par l'UKOME (coopérative des taxis de l'aéroport).",
+   "price": null,
+   "phone": "+90 850 780 7734",
+   "file": "pages/urban_other.txt",
+   "quote": "Taxis affiliated with the Istanbul Airport Cab Drivers Cooperative adhere to the taximeter tariff regulated by UKOME. Contact Information Email: taxi@havalimanitaksi.com.tr ​​Switchboard: +90 850 780 7734"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs (21 sociétés) sont côté ville des arrivées domestiques, ouverts 24 h/24.",
+   "file": "pages/carrental.txt",
+   "quote": "Car rental companies at the airport can be found on the landside of domestic arrivals and offer service 24/7.​ 21 Car rental companies."
+  }
+ },
  "KEF": {
   "code": "KEF",
   "website": "https://www.kefairport.is/",
@@ -990,6 +2179,81 @@
    "fr": "Avis, Europcar, Hertz et Sixt ont leur comptoir dans le hall des arrivées, voitures juste devant le terminal.",
    "file": "pages/bilaleiga.txt",
    "quote": "Veldu á milli fjögurra opinberra bílaleigusamstarfsaðila á Keflavíkurflugvelli: Avis, Europcar, Hertz og SIXT. Þjónustuborð þeirra eru í komusalnum"
+  }
+ },
+ "KRK": {
+  "code": "KRK",
+  "website": "https://krakowairport.pl/en",
+  "sources": [
+   "https://krakowairport.pl/en/passenger/important-phone-numbers/information-contact",
+   "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/krakow-airport-taxi-service-en",
+   "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/parking-information",
+   "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/private-transport-en",
+   "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/public-buses-en",
+   "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+   "https://krakowairport.pl/en/passenger/transport-en/rent-a-car"
+  ],
+  "phone": {
+   "value": "+48 12 295 58 00",
+   "file": "pages/contact.txt",
+   "quote": "Airport Information 24h: +48 12 295 58 00 0 801 055 000 (only landline)"
+  },
+  "parking": {
+   "url": "https://mplservices.pl/parking-lotnisko-balice/",
+   "fr": "Pour un stationnement prolongé, utiliser le parking à étages P1 ou les parkings extérieurs P2/P3 près du terminal, avec tarifs et réservation sur le site MPL Services.",
+   "file": "pages/parking.txt",
+   "quote": "Long-term parking Multi-storey car park (P1) and open-air car parks (P2/P3) the car parks are located in the vicinity of the passenger terminal pay at ticket machines in the car parks"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Train SKA1",
+    "operator": "Koleje Małopolskie",
+    "to": "Cracovie, gare centrale (Kraków Główny)",
+    "price": "PLN 20,00",
+    "duration": null,
+    "url": "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/train-en",
+    "fr": "La gare Kraków Airport est juste à côté du terminal, derrière le parking à étages, reliée par une passerelle couverte ; billets au distributeur dans le train, auprès du contrôleur ou en ligne.",
+    "file": "pages/train.txt",
+    "quote": "Tickets and fares: Kraków Airport - Kraków Main Train Station: PLN 20,00"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 209, 300 et bus de nuit 902",
+    "operator": "MPK S.A. Kraków",
+    "to": "Cracovie (lignes d'agglomération)",
+    "price": null,
+    "duration": null,
+    "url": "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/public-buses-en",
+    "fr": "Trois lignes de bus d'agglomération (209, 300 et la ligne de nuit 902) desservent l'aéroport ; billets aux distributeurs du hall des arrivées (niveau 0) ou à l'arrêt, à valider en montant.",
+    "file": "pages/bus.txt",
+    "quote": "Krakow Airport is served by three regular bus lines: 209 and 300 and one night line: 902. These are AGGLOMERATION BUS LINES."
+   },
+   {
+    "kind": "bus",
+    "name": "FlixBus ligne 1392",
+    "operator": "FlixBus",
+    "to": "Zakopane (via Kraków MDA)",
+    "price": null,
+    "duration": null,
+    "url": "https://krakowairport.pl/en/passenger/transport-en/directions/from-to-krakow-airport/private-transport-en",
+    "fr": "Les autocars privés partent de l'abri central n° 2, près de la passerelle du terminal ; la ligne FlixBus 1392 relie l'aéroport à Kraków MDA et Zakopane.",
+    "file": "pages/private-transport.txt",
+    "quote": "Linia 1392: Kraków Airport -Kraków MDA - Zakopane"
+   }
+  ],
+  "taxi": {
+   "fr": "Kraków Airport Taxi est le seul service de taxi officiel de l'aéroport (réservation en ligne ou par téléphone, centrale ouverte de 6 h à 22 h) ; tarifs forfaitaires par zone, 49,00 PLN pour la zone 1 (jusqu'à 2,9 km).",
+   "price": "49,00 PLN (zone 1, jusqu'à 2,9 km)",
+   "phone": "+48 12 258 0 258",
+   "file": "pages/taxi.txt",
+   "quote": "Krakow Airport Taxi is the only official taxi service at the airport Online booking (opens in a new window) Phone booking: +48 12 258 0 258 +48 668 307 307 Call center is open daily from 6:00 to 22:00 Distance from Kraków Airport Single fare in PLN Zone 1 - to 2,9 km 49,00"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les comptoirs des loueurs (Avis, Budget, Europcar, Hertz, Sixt…) sont dans le terminal passagers, au niveau +1.",
+   "file": "pages/rent-a-car.txt",
+   "quote": "RENT-A CAR companies with offices at the airport (all stands - passenger terminal, level +1)."
   }
  },
  "LCA": {
@@ -1299,6 +2563,17 @@
    "file": "pages/loueurs.txt",
    "quote": "A l’aéroport de Lille, vous avez le choix entre les nombreux loueurs situés au niveau 2 proche de la zone d’Arrivée : Avis , Enterprise , Europcar , Hertz , Dollar , Thrifty , Sixt …"
   }
+ },
+ "LIN": {
+  "code": "LIN",
+  "website": "https://www.milanolinate-airport.com/en/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
  },
  "LIS": {
   "code": "LIS",
@@ -1685,6 +2960,80 @@
    "quote": "Car hire offices in terminal T4 of Adolfo Suárez Madrid-Barajas Airport."
   }
  },
+ "MAN": {
+  "code": "MAN",
+  "website": "https://www.manchesterairport.co.uk/",
+  "sources": [
+   "https://www.manchesterairport.co.uk/at-the-airport/car-rental/",
+   "https://www.manchesterairport.co.uk/getting-to-and-from/by-bus/",
+   "https://www.manchesterairport.co.uk/getting-to-and-from/by-taxi/",
+   "https://www.manchesterairport.co.uk/getting-to-and-from/by-train/",
+   "https://www.manchesterairport.co.uk/getting-to-and-from/by-tram/",
+   "https://www.manchesterairport.co.uk/parking/"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.manchesterairport.co.uk/parking/",
+   "fr": "Parkings officiels de l'aéroport à partir de 5,75 £ par jour (Drop & Go, sur la base d'un séjour de 15 jours) ; réservation en ligne recommandée.",
+   "file": "pages/parking.txt",
+   "quote": "Parking prices start from £5.75 per day (Drop & Go based on 15 day stay) at Manchester Airport - there's an option for every trip and budget."
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Train vers Manchester Piccadilly",
+    "operator": "TransPennine Express / Northern Rail",
+    "to": "Manchester, gare de Piccadilly (centre-ville)",
+    "price": null,
+    "duration": "environ 20 min",
+    "url": "https://www.manchesterairport.co.uk/getting-to-and-from/by-train/",
+    "fr": "Trains toutes les 10 minutes, 7 jours sur 7, depuis la gare de l'aéroport vers Manchester Piccadilly en 20 minutes environ.",
+    "file": "pages/train.txt",
+    "quote": "Trains from Manchester Airport to Manchester Piccadilly station in the city centre take around 20 minutes. They run every 10 minutes, 7 days a week, through train operators TransPennine Express and Northern Rail."
+   },
+   {
+    "kind": "tram",
+    "name": "Tram Metrolink",
+    "operator": "Metrolink",
+    "to": "Manchester, gare Victoria (centre-ville)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.manchesterairport.co.uk/getting-to-and-from/by-tram/",
+    "fr": "Le tram Metrolink part de la gare de l'aéroport (The Station) et va directement jusqu'à la gare Victoria, au centre de Manchester.",
+    "file": "pages/tram.txt",
+    "quote": "Trams run direct from Manchester Airport to Victoria Station, in Manchester City Centre."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus Bee Network (24 h/24)",
+    "operator": "Bee Network",
+    "to": "Manchester, centre-ville",
+    "price": null,
+    "duration": null,
+    "url": "https://www.manchesterairport.co.uk/getting-to-and-from/by-bus/",
+    "fr": "Les bus Bee Network (lignes 43, 103, 130, 199, 248, 288, 313 et 368) relient l'aéroport au centre-ville 24 h/24 depuis la gare routière de The Station.",
+    "file": "pages/bus.txt",
+    "quote": "Manchester Airport is linked to the city centre by the 24-hour Bee Network bus service. Book Bee Network tickets online today. The Bee Network buses operating to and from Manchester Airport are 43, 103, 130, 199, 248, 288, 313, and 368."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis noirs (« black cabs ») agréés et accessibles en fauteuil roulant, aux stations devant les deux terminaux et à The Station, sans réservation.",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "A wheelchair-accessible fleet of licensed “black cab” taxis operates from Manchester Airport. Taxi ranks are located just outside both terminals and at The Station."
+  },
+  "rideHailing": {
+   "fr": "Les VTC (dont Uber) prennent en charge leurs clients aux zones communes : suivre « Express Pick Up » au T2 et au T3.",
+   "file": "pages/taxi.txt",
+   "quote": "All private hire operators pick up from the common pick up areas. Follow signs for \"Express Pick Up\" at T2 and \"Express Pick Up\" at T3."
+  },
+  "carRental": {
+   "fr": "Les loueurs sont regroupés au Car Rental Village (Ringway Road), desservi par une navette gratuite depuis chaque terminal toutes les 10 minutes.",
+   "file": "pages/carrental.txt",
+   "quote": "You can reach the Car Rental Village via a free bus transfer that departs from each terminal every 10 minutes. Address: The Car Rental Village, Ringway Road, Manchester Airport, M22 5WH"
+  }
+ },
  "MLA": {
   "code": "MLA",
   "website": "https://maltairport.com/",
@@ -1923,6 +3272,140 @@
    "quote": "Car rental reception desks are located in the car parks in front of terminal 1. View the map Commercial reception from 7:00 a.m. (8:00 a.m. on Sunday) to 11:30 p.m. approximately."
   }
  },
+ "MUC": {
+  "code": "MUC",
+  "website": "https://www.munich-airport.com/",
+  "sources": [
+   "https://www.munich-airport.com/important-telephone-numbers-828764",
+   "https://www.munich-airport.com/parking-260363",
+   "https://www.munich-airport.com/public-transport-260822",
+   "https://www.munich-airport.com/rental-cars-4174482",
+   "https://www.munich-airport.com/taxi-service-point-807041"
+  ],
+  "phone": {
+   "value": "+49 89 975 00",
+   "file": "pages/phones.txt",
+   "quote": "Point of contact / topic Contact Airport Munich Information / Flight information +49 89 975 00 Fire department"
+  },
+  "parking": {
+   "url": "https://www.munich-airport.com/parking-260363",
+   "fr": "Réservation de place de parking en ligne à partir de 19,00 €.",
+   "file": "pages/parking.txt",
+   "quote": "Parking | Online bookings starting at €19.00 - Munich Airport"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "S-Bahn S1 / S8",
+    "operator": "MVV",
+    "to": "Munich, gare centrale (Hauptbahnhof)",
+    "price": null,
+    "duration": "approx. 40 minutes",
+    "url": "https://www.munich-airport.com/public-transport-260822",
+    "fr": "Les S1 (par l'ouest) et S8 (par l'est) alternent, soit un train toutes les 10 minutes vers le centre de Munich ; gare « Flughafen München » entre les terminaux 1 et 2.",
+    "file": "pages/public.txt",
+    "quote": "The trip to the main railway station at the city center takes approx. 40 minutes . Since the S1 and S8 run alternately, there is a 10-minute interval between the airport and the city center."
+   },
+   {
+    "kind": "bus",
+    "name": "Lufthansa Express Bus",
+    "operator": "Lufthansa Express Bus",
+    "to": "Munich, gare centrale (via Munich Nord/Schwabing)",
+    "price": null,
+    "duration": "45 minutes",
+    "url": "https://www.munich-airport.com/public-transport-260822",
+    "fr": "Bus direct toutes les 20 minutes entre la gare centrale de Munich, Munich Nord (Schwabing) et l'aéroport, 365 jours par an.",
+    "file": "pages/public.txt",
+    "quote": "Every 20 minutes Journey time Central Station ↔ Airport: 45 minutes Journey time Munich North (Schwabing) ↔ Airport: 25 minutes"
+   },
+   {
+    "kind": "train",
+    "name": "Airport Express ÜFEX",
+    "operator": null,
+    "to": "Freising, Moosburg, Landshut, Ratisbonne, Nuremberg",
+    "price": null,
+    "duration": null,
+    "url": "https://www.munich-airport.com/public-transport-260822",
+    "fr": "Train express régional au terminus « Flughafen München » (entre les terminaux 1 et 2), reliant directement plusieurs villes de Bavière.",
+    "file": "pages/public.txt",
+    "quote": "The Airport express ÜFEX stops at the final train station \"Flughafen München\" (between Terminal 1 and Terminal 2) and directly connects the following cities with Munich Airport: Freising Moosburg Landshut Regensburg Nürnberg"
+   },
+   {
+    "kind": "bus",
+    "name": "Flixbus",
+    "operator": "Flixbus",
+    "to": "Villes d'Allemagne et d'Europe",
+    "price": null,
+    "duration": null,
+    "url": "https://www.munich-airport.com/public-transport-260822",
+    "fr": "Arrêts des autocars longue distance à quelques pas du Terminal 2 (arrêts 21 et 22).",
+    "file": "pages/public.txt",
+    "quote": "The bus stops for long-distance buses at Munich Airport are just a few steps from Terminal 2 at bus stops 21 and 22 ."
+   }
+  ],
+  "taxi": {
+   "fr": "Stations de taxis aux niveaux départs et arrivées des terminaux 1 et 2 ; point service taxi au niveau 03 du Terminal 2.",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "You can find taxi ranks in the departure and arrival areas of Terminal 1 and 2. Our taxi service point is located on level 03 in Terminal 2."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs (Sixt, Avis Budget, Europcar, Enterprise, Hertz) sont au Munich Airport Center, niveau 03.",
+   "file": "pages/carrental.txt",
+   "quote": "The rental car providers are located in Munich Airport Center, level 03. To return your rental car, please follow the signs for \"Rental Car Return\"."
+  }
+ },
+ "MXP": {
+  "code": "MXP",
+  "website": "https://www.milanomalpensa-airport.com/en/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "NAP": {
+  "code": "NAP",
+  "website": "https://www.aeroportodinapoli.it/en/",
+  "sources": [
+   "https://www.aeroportodinapoli.it/en/",
+   "https://www.aeroportodinapoli.it/en/by-taxi"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.aeroportodinapoli.it/en/buy-parking",
+   "fr": "Parkings de l'aéroport : zones disponibles, durées et meilleures offres, achat en ligne.",
+   "file": "pages/home.txt",
+   "quote": "Info Parking Available areas, parking times and the best offers"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Taxi collectif (Taxi Collettivo)",
+    "operator": null,
+    "to": "Naples, gare centrale et port (Molo Beverello)",
+    "price": "6 € par passager",
+    "duration": null,
+    "url": "https://www.aeroportodinapoli.it/en/by-taxi",
+    "fr": "Taxi partagé au parking « Pick-up » à environ 100 m des Arrivées, vers la gare centrale et le port ; départ 15 minutes après l'arrivée des 3 premiers passagers.",
+    "file": "pages/by-taxi.txt",
+    "quote": "The service connects the Airport, the Central Station and the Port(Molo Beverello) The sign \"TAXI COLLETTIVO\" is exposed on the front windshield, along with Naples City Council logo, the route and price per person. Cost for each passenger is € 6 euros including luggage."
+   }
+  ],
+  "taxi": {
+   "fr": "File de taxis devant les Arrivées ; tarifs forfaitaires vers le centre, Molo Beverello, Mergellina, Pompéi, Caserte, etc. (péage et appel radio-taxi non inclus).",
+   "price": null,
+   "phone": null,
+   "file": "pages/by-taxi.txt",
+   "quote": "The taxi lane is located in front of the arrivals. Flat rates are available for both urban and suburban routes (City Center, Molo Beverello, Mergellina, Pompei, Caserta etc)."
+  },
+  "rideHailing": null,
+  "carRental": null
+ },
  "NCE": {
   "code": "NCE",
   "website": "https://www.nice.aeroport.fr/",
@@ -2024,6 +3507,17 @@
  "NTE": {
   "code": "NTE",
   "website": "https://www.nantes.aeroport.fr/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "OPO": {
+  "code": "OPO",
+  "website": "https://www.aeroportoporto.pt/en",
   "sources": [],
   "phone": null,
   "parking": null,
@@ -2201,6 +3695,108 @@
    "quote": "Ghișeele rent-a-car se află în culoarul de legătură dintre Terminalul Sosiri și Terminalul Plecări"
   }
  },
+ "PMI": {
+  "code": "PMI",
+  "website": "https://www.aena.es/en/palma-de-mallorca.html",
+  "sources": [
+   "https://www.aena.es/en/palma-de-mallorca/airport-services/car-hire.html",
+   "https://www.aena.es/en/palma-de-mallorca/get-to-know-us/contact.html",
+   "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
+   "https://www.aena.es/en/palma-de-mallorca/getting-there/taxi.html",
+   "https://www.aena.es/en/palma-de-mallorca/getting-there/vehicles-for-hire.html",
+   "https://www.aena.es/en/palma-de-mallorca/parking/airport-parking.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day of the year. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/palma-de-mallorca/parking/airport-parking.html",
+   "fr": "Parking général, longue durée et VIP ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne A1 Aéroport – Palma centre",
+    "operator": "EMT Palma",
+    "to": "Palma, centre",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
+    "fr": "Bus EMT A1 vers le centre de Palma ; arrêts au terminal, niveau 0 (arrivées) et niveau 2 (départs).",
+    "file": "pages/bus.txt",
+    "quote": "ROUTE A1 Airport-Palma centre Route A1 Diagram route A1 Schedule Stops at the airport Terminal. Planta 0. Arrivals Cargando Aeropuerto Terminal. Floor 2. Departures"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne A2 Aéroport – S'Arenal",
+    "operator": "EMT Palma",
+    "to": "S'Arenal",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
+    "fr": "Bus EMT A2 vers S'Arenal ; arrêts au terminal, niveau 0 (arrivées) et niveau 2 (départs).",
+    "file": "pages/bus.txt",
+    "quote": "ROUTE A2 Airport-S'Arenal Route A2 Diagram route A2 Schedule Stops at the airport Terminal. Planta 0. Arrivals"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne A11 Camp de Mar – Aéroport",
+    "operator": "TIB (Aerotib)",
+    "to": "Camp de Mar",
+    "price": null,
+    "duration": null,
+    "url": "https://www.tib.org/es/web/ctm/autobus/aerotib",
+    "fr": "Bus interurbain Aerotib A11 vers Camp de Mar, arrêt au terminal, niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "ROUTE A11 Camp de Mar-Airport Stops at the airport Terminal. Planta 0. Arrivals Cargando Aeropuerto Telephone number Information (+34) 971 177 777 Links of interest Aerotib: Airport routes"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne A32 Can Picafort – Aéroport",
+    "operator": "TIB (Aerotib)",
+    "to": "Can Picafort",
+    "price": null,
+    "duration": null,
+    "url": "https://www.tib.org/es/web/ctm/autobus/aerotib",
+    "fr": "Bus interurbain Aerotib A32 vers Can Picafort, arrêt au terminal, niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "ROUTE A32 Can Picafort-Airport Stops at the airport Terminal. Planta 0. Arrivals"
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne A42 Cala Bona – Aéroport",
+    "operator": "TIB (Aerotib)",
+    "to": "Cala Bona",
+    "price": null,
+    "duration": null,
+    "url": "https://www.tib.org/es/web/ctm/autobus/aerotib",
+    "fr": "Bus interurbain Aerotib A42 vers Cala Bona, arrêt au terminal, niveau 0 (arrivées).",
+    "file": "pages/bus.txt",
+    "quote": "ROUTE A42 Cala Bona-Airport Stops at the airport Terminal. Planta 0. Arrivals"
+   }
+  ],
+  "taxi": {
+   "fr": "Station de taxis au terminal, niveau 0 (arrivées) ; la page conseille de ne prendre un taxi qu'à la station signalée ; Radio Taxi : +34 971 764 545.",
+   "price": null,
+   "phone": "+34 971 764 545",
+   "file": "pages/taxi.txt",
+   "quote": "Stops at the airport Terminal. Floor 0. Arrivals Cargando Aeropuerto Fares link Fares Telephone numbers NTaxi: (+34) 871 719 133 Taxi for people with reduced mobility: (+34) 971 703 529 Taxi teléfono: (+34) 971 743 737 / (+34) 971 744 050 Radio Taxi: (+34) 971 764 545"
+  },
+  "rideHailing": {
+   "fr": "Uber (et autres services avec chauffeur : Raicars, Salty Driver…) : prise en charge au niveau 0, à l'extérieur du terminal, côté arrivées.",
+   "file": "pages/vtc.txt",
+   "quote": "How to get to Palma de Mallorca Airport by vehicles for hire Uber Stops at the airport Floor 0. Outside the Terminal Building. Arrivals"
+  },
+  "carRental": {
+   "fr": "Loueurs (Avis-Budget, Europcar, Goldcar, Hertz, OK Mobility, Record Go, Sixt) dans le hall des arrivées, niveau 0, avec véhicules au parking.",
+   "file": "pages/carhire.txt",
+   "quote": "Car hire Avis-Budget Cargando Aeropuerto Floor 0. Arrivals hall (+34) 902 180 854"
+  }
+ },
  "PRG": {
   "code": "PRG",
   "website": "https://www.prg.aero/en",
@@ -2308,6 +3904,68 @@
   "rideHailing": null,
   "carRental": null
  },
+ "PSA": {
+  "code": "PSA",
+  "website": "https://www.pisa-airport.it/en/",
+  "sources": [
+   "https://www.pisa-airport.it/en/passeggeri/contacts",
+   "https://www.pisa-airport.it/en/passeggeri/trasporti/car-rentals",
+   "https://www.pisa-airport.it/en/passeggeri/trasporti/pisa-mover",
+   "https://www.pisa-airport.it/en/passeggeri/trasporti/taxi",
+   "https://www.pisa-airport.it/en/passengers/car-park",
+   "https://www.pisa-airport.it/en/passengers/transports/bus"
+  ],
+  "phone": {
+   "value": "+39 050 849111",
+   "file": "pages/contacts.txt",
+   "quote": "Centralino\n+39 050 849111 [tel:+39050849111]"
+  },
+  "parking": {
+   "url": "https://www.pisa-airport.it/en/passengers/car-park",
+   "fr": "Le P4, parking « Low-Cost » de l'aéroport, est à 900 m du terminal et desservi par une navette gratuite.",
+   "file": "pages/parking.txt",
+   "quote": "4 is the Pisa Airport’s Low-Cost parking area. It is located 900 metres from the terminal and is served by a free-of-charge shuttle bus from 4:30 AM until the time of arrival/departure of the last flight of the day."
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Pisa Mover",
+    "operator": null,
+    "to": "Pisa, gare de Pisa Centrale",
+    "price": null,
+    "duration": null,
+    "url": "https://pisa-mover.com/en/shuttle-service/",
+    "fr": "Navette automatique (People Mover) à moins de 40 m du terminal, liaison directe avec la gare de Pisa Centrale, tous les jours de 6 h à minuit.",
+    "file": "pages/pisa-mover.txt",
+    "quote": "At less than 40 metres from the Passenger Terminal at the Pisa Airport, you can find the new, high-speed, fully automatic People Mover service for direct connections between the Pisa Centrale railway station and the airport. The service is available every day from 6:00 AM to 00:00 AM ."
+   },
+   {
+    "kind": "bus",
+    "name": "Sky Bus Caronna",
+    "operator": "Caronna",
+    "to": "Florence, Viale XI Agosto (arrêt de tram T2 Guidoni)",
+    "price": null,
+    "duration": "environ 1 h",
+    "url": "https://bus.caronnatour.com/",
+    "fr": "Bus vers le centre de Florence depuis la zone bus P6, juste à la sortie des arrivées ; billets sur le site de la compagnie ou au guichet Caronna dans l'aéroport.",
+    "file": "pages/bus.txt",
+    "quote": "To Florence Centre\nSky Bus Linea Caronna\nTransit time about 1h"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis 24 h/24 (coopérative CO.TA.PI.), station devant l'aéroport côté arrivées ; radiotaxi au +39 050 541600, tarif au taximètre.",
+   "price": null,
+   "phone": "+39 050 541600",
+   "file": "pages/taxi.txt",
+   "quote": "The Radio Taxi service can be contacted at +39 050 541600 [tel:+39050541600], the rates are variable and taxi drivers are required to activate the taximeter for each ride."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Le terminal des loueurs est à 500 m du terminal passagers, accessible à pied (environ 5 minutes) ou en navette.",
+   "file": "pages/car-rental.txt",
+   "quote": "The Terminal dedicated to car rental companies is only 500 meters from the passenger terminal and can be easily reached on foot (about 5 minutes) or using shuttle bus."
+  }
+ },
  "RIX": {
   "code": "RIX",
   "website": "https://www.riga-airport.com/en",
@@ -2378,6 +4036,86 @@
    "quote": "SIXT Rent-a-car Sarajevo International Airport Kurta Schorka 36 +387 33 460 099"
   }
  },
+ "SKG": {
+  "code": "SKG",
+  "website": "https://www.skg-airport.gr/en/",
+  "sources": [
+   "https://www.skg-airport.gr/en/category-detailed/ctg_id-34/nd_id-424",
+   "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+   "https://www.skg-airport.gr/en/category-detailed/ctg_id-38/nd_id-425",
+   "https://www.skg-airport.gr/en/category-detailed/ctg_id-53/nd_id-419"
+  ],
+  "phone": null,
+  "parking": {
+   "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-34/nd_id-424",
+   "fr": "Parkings ouverts 24 h/24 sans réservation ; au P3 (longue durée), 20 premières minutes gratuites, 7,00 € jusqu'à 1 h, 13,00 € de 1 à 4 h, 15,00 € de 4 à 24 h.",
+   "file": "pages/parking.txt",
+   "quote": "Pricelist P3 Duration Price --> 0 - 20 minutes Free --> --> 21'- 1 hour 7.00 € --> --> 1 - 4 hours 13.00 € --> 4 - 24 hours 15.00 €"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne 1X / 1N",
+    "operator": null,
+    "to": "Thessalonique centre, nouvelle gare ferroviaire et gare routière KTEL Makedonia",
+    "price": null,
+    "duration": null,
+    "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+    "fr": "Bus 1X / 1N vers le centre de Thessalonique, la nouvelle gare et la gare routière KTEL ; arrêt aux Arrivées devant la sortie 4 du Terminal 1, billets au guichet ou aux distributeurs OSETH.",
+    "file": "pages/bus.txt",
+    "quote": "Line 1X / 1N: Connects the airport with Thessaloniki city center, the new railway station, and KTEL Makedonia (main bus terminal)."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 2X",
+    "operator": null,
+    "to": "Station de métro Nea Elvetia",
+    "price": null,
+    "duration": null,
+    "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+    "fr": "Bus 2X vers la station de correspondance du métro à Nea Elvetia.",
+    "file": "pages/bus.txt",
+    "quote": "Line 2X: Connects the airport with the metro transfer station at Nea Elvetia."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 3X",
+    "operator": null,
+    "to": "Station de métro Mikra",
+    "price": null,
+    "duration": null,
+    "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+    "fr": "Bus 3X vers la station de correspondance du métro de Mikra.",
+    "file": "pages/bus.txt",
+    "quote": "Line 3X: Connects the airport with the Mikra Metro interchange station."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 79",
+    "operator": null,
+    "to": "Station de correspondance Est (IKEA)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+    "fr": "Bus 79 vers la station de correspondance de bus Est (IKEA).",
+    "file": "pages/bus.txt",
+    "quote": "Line 79: Connects the airport with the Eastern Bus Transfer Station (IKEA)."
+   }
+  ],
+  "taxi": {
+   "fr": "Station de taxis dans la zone des Arrivées, entre T1 et T2 (entre les sorties 3 et 4).",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "TAXI stand is located at the arrivals area between T1 and T2 (between exit 3 and 4)."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs (Avance, Avis Budget, Enterprise, Hertz Thrifty, Sixt) sont aux Arrivées, au rez-de-chaussée.",
+   "file": "pages/carrental.txt",
+   "quote": "Avance Arrivals, Ground Level +30 2310 489296"
+  }
+ },
  "SKP": {
   "code": "SKP",
   "website": "https://airports.com.mk/",
@@ -2399,6 +4137,77 @@
   "taxi": null,
   "rideHailing": null,
   "carRental": null
+ },
+ "SPU": {
+  "code": "SPU",
+  "website": "https://www.split-airport.hr/en/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "STR": {
+  "code": "STR",
+  "website": "https://www.stuttgart-airport.com/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
+ "SVQ": {
+  "code": "SVQ",
+  "website": "https://www.aena.es/en/sevilla.html",
+  "sources": [
+   "https://www.aena.es/en/sevilla/airport-services/vehicle-hire.html",
+   "https://www.aena.es/en/sevilla/get-to-know-us/contact.html",
+   "https://www.aena.es/en/sevilla/getting-there/bus.html",
+   "https://www.aena.es/en/sevilla/getting-there/taxi.html",
+   "https://www.aena.es/en/sevilla/parking/airport-parking.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Passenger Terminal Hours: From 4:30 to 1:30 (some days it opens at 3:30 on Ryanair request). Operational times: From 6:30 to 1:00 (+2h PPR). Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/sevilla/parking/airport-parking.html",
+   "fr": "Parking courte et moyenne durée P1, longue durée P2 et VIP ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Ligne EA Aéroport Spécial",
+    "operator": "Tussam",
+    "to": "Séville centre",
+    "price": "6 € (aller simple)",
+    "duration": null,
+    "url": "https://www.aena.es/en/sevilla/getting-there/bus.html",
+    "fr": "Bus urbain EA entre l'aéroport et Séville ; billet Univiaje à 6 € acheté à bord ou au guichet de l'arrêt, paiement par carte bancaire possible.",
+    "file": "pages/bus.txt",
+    "quote": "It is valid for a single journey. The Multiviaje Card is also valid. Once the ticket has been purchased, it will not be refunded under any circumstances, not even if it is lost or stolen. €6"
+   }
+  ],
+  "taxi": {
+   "fr": "Station de taxis à l'aéroport ; tarif forfaitaire aéroport–ville de Séville : 26 € (tarif 4, jours ouvrés 7h-21h) ou 29 € (tarif 5, nuit, week-end et fêtes), sans supplément bagages.",
+   "price": "26 € (tarif 4) / 29 € (tarif 5)",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Fare 4 : €26 Fare 5 applies from Monday to Friday, from 0:00 to 7:00 and from 21:00 to 24:00; Saturdays, Sundays and public holidays, from 0:00 to 24:00; 24th and 31st December, from 0:00 to 24:00; Holy week, from 7:00 to 21:00; Feria de Abril, from 7:00 to 20:00. Fare 5 : €29"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Loueurs (Avis, Enterprise, Europcar, Goldcar-InterRent, Hertz, OK Mobility, Sixt) au terminal, niveau 0.",
+   "file": "pages/carhire.txt",
+   "quote": "Car hire Avis Cargando Aeropuerto Terminal. Floor 0 Teléfono: (+34) 902 110 264"
+  }
  },
  "SXB": {
   "code": "SXB",
@@ -2839,6 +4648,17 @@
    "quote": "Louez votre véhicule au départ de l'Aéroport Toulouse-Blagnac avec l'un des nos 6 opérateurs présents sur la plateforme."
   }
  },
+ "VCE": {
+  "code": "VCE",
+  "website": "https://www.veniceairport.it/en/",
+  "sources": [],
+  "phone": null,
+  "parking": null,
+  "transfers": [],
+  "taxi": null,
+  "rideHailing": null,
+  "carRental": null
+ },
  "VIE": {
   "code": "VIE",
   "website": "https://viennaairport.com/en/",
@@ -2938,6 +4758,80 @@
    "quote": "You will find the following car rental companies in the Car Rental Center in Car Park 4 (P4) on Level 0, which can be reached quickly and protected from the weather via an underground connecting passageway"
   }
  },
+ "VLC": {
+  "code": "VLC",
+  "website": "https://www.aena.es/en/valencia.html",
+  "sources": [
+   "https://www.aena.es/en/valencia/airports-services/car-hire.html",
+   "https://www.aena.es/en/valencia/arriving/bus.html",
+   "https://www.aena.es/en/valencia/como-llegar/taxi.html",
+   "https://www.aena.es/en/valencia/como-llegar/underground.html",
+   "https://www.aena.es/en/valencia/get-to-know-us/contact.html",
+   "https://www.aena.es/en/valencia/parking/airport-parking.html"
+  ],
+  "phone": {
+   "value": "+34 913 211 000",
+   "file": "pages/contact.txt",
+   "quote": "Open 24 hours a day, every day. Telephone attention: (+34) 913 211 000"
+  },
+  "parking": {
+   "url": "https://www.aena.es/en/valencia/parking/airport-parking.html",
+   "fr": "Parkings de l'aéroport ; réservation via l'app Aena ou le site parking.aena.es, avec réductions pour les membres Aena Club.",
+   "file": "pages/parking.txt",
+   "quote": "Book your stay through the app or the parking.aena.es website. If you are an Aena Club member or if you book through the Aena App, you will enjoy discounts on your bookings."
+  },
+  "transfers": [
+   {
+    "kind": "metro",
+    "name": "Metrovalencia ligne 3 (Aéroport – Rafelbunyol)",
+    "operator": "Metrovalencia",
+    "to": "Valence centre, quartier universitaire, nord de l'agglomération",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/valencia/como-llegar/underground.html",
+    "fr": "Métro ligne 3 vers le centre de Valence, le quartier universitaire et le nord de l'agglomération ; station au rez-de-chaussée du terminal des vols régionaux.",
+    "file": "pages/metro.txt",
+    "quote": "Line 3 Airport-Rafelbunyol Metrovalencia line 3 runs links the airport to the city centre, the university area and the northern part of the metropolitan area. The station is on the ground floor of the regional flights terminal ."
+   },
+   {
+    "kind": "metro",
+    "name": "Metrovalencia ligne 5 (Marítim Serrería – Aéroport)",
+    "operator": "Metrovalencia",
+    "to": "Valence centre et port",
+    "price": null,
+    "duration": null,
+    "url": "https://www.aena.es/en/valencia/como-llegar/underground.html",
+    "fr": "Métro ligne 5 directe vers le centre de Valence et le port ; station au rez-de-chaussée du terminal régional.",
+    "file": "pages/metro.txt",
+    "quote": "Line 5 Marítim Serrería-Airport Metrovalencia line 5 links the airport directly to Valencia’s city centre and port. The station is on the ground floor of the regional flights terminal ."
+   },
+   {
+    "kind": "bus",
+    "name": "Ligne 150 Valence – Aéroport (Metrobus)",
+    "operator": null,
+    "to": "Valence centre (via Mislata, Quart de Poblet, Manises)",
+    "price": "4,80 € (aller simple Valence-aéroport)",
+    "duration": null,
+    "url": "https://www.aena.es/en/valencia/arriving/bus.html",
+    "fr": "Bus métropolitain 150 vers le centre de Valence avec arrêts à Mislata, Quart de Poblet et Manises ; billet en vente à bord, 4,80 € l'aller simple Valence-aéroport.",
+    "file": "pages/bus.txt",
+    "quote": "VALENCIA-AIRPORT One-way ticket: €4.80 ."
+   }
+  ],
+  "taxi": {
+   "fr": "Station de taxis à l'aéroport ; Radio Taxi Valencia : +34 963 703 333.",
+   "price": null,
+   "phone": "+34 963 703 333",
+   "file": "pages/taxi.txt",
+   "quote": "Stop Taxi rank Cargando Aeropuerto Contact information Radio Taxi Manises: (+34) 961 521 155 Radio Taxi Valencia: (+34) 963 703 333"
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Loueurs (Avis, Enterprise, Europcar, Goldcar-InterRent, Hertz, Ok Mobility, Sixt…) au niveau 0, véhicules au parking P1.",
+   "file": "pages/carhire.txt",
+   "quote": "Avis Cargando Aeropuerto Floor 0 (+34) 647 116 041 Cargando Aeropuerto Parking P1"
+  }
+ },
  "VNO": {
   "code": "VNO",
   "website": "https://www.vilnius-airport.lt/en",
@@ -2970,5 +4864,54 @@
   "taxi": null,
   "rideHailing": null,
   "carRental": null
+ },
+ "ZRH": {
+  "code": "ZRH",
+  "website": "https://www.flughafen-zuerich.ch/en/passengers",
+  "sources": [
+   "https://www.flughafen-zuerich.ch/en/passengers/general/terms/contact",
+   "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/car-hire",
+   "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/parking-for-passengers",
+   "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/taxi-und-limousinen",
+   "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus"
+  ],
+  "phone": {
+   "value": "+41 43 816 22 11",
+   "file": "pages/contact.txt",
+   "quote": "We are also happy to provide you with information by telephone on +41 43 816 22 11 daily from 06:00 to 23:00."
+  },
+  "parking": {
+   "url": "https://shop.flughafen-zuerich.ch/en-GB/parking",
+   "fr": "Parkings officiels réservables en ligne, à partir de 94 CHF la semaine, avec entrée sans contact (QR code ou lecture de plaque).",
+   "file": "pages/parking.txt",
+   "quote": "Book online to secure your parking spot Exclusive online offers Contactless entry via QR code or license plate recognition Booking can be amended online Starting from CHF 94.– per week"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Train CFF/SBB vers Zurich HB",
+    "operator": "SBB",
+    "to": "Zurich, gare centrale (Hauptbahnhof)",
+    "price": null,
+    "duration": "15 min",
+    "url": "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus",
+    "fr": "Trains CFF (SBB) toutes les 10 minutes vers la gare centrale de Zurich, trajet de 15 minutes.",
+    "file": "pages/train-tram-and-bus.txt",
+    "quote": "SBB trains depart for Zurich’s main station every 10 minutes, and the journey takes 15 minutes."
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis officiels « Airport Taxi » attendent le long des voies intérieures des halls d'arrivée 1 et 2 ; environ 65 CHF jusqu'au centre de Zurich.",
+   "price": "environ 65 CHF jusqu'au centre-ville",
+   "phone": null,
+   "file": "pages/taxi-und-limousinen.txt",
+   "quote": "Airport taxis will transport you from Zurich Airport to Zurich city centre for around CHF 65. You will find the taxis along the inner curbside lanes of Arrival 1 and 2."
+  },
+  "rideHailing": null,
+  "carRental": {
+   "fr": "Les loueurs (Avis, Europcar, Hertz, Sixt…) sont au centre de location du 1er étage de l'Airport Shopping.",
+   "file": "pages/car-hire.txt",
+   "quote": "If you have already reserved your rental car, you can collect it from the car rental centre on the 1st floor of the Airport Shopping."
+  }
  }
 }

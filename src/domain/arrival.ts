@@ -2,7 +2,7 @@
  * « Je suis arrivé » : où l'on arrive (aéroport, pays), quelle langue parler, quel logement rejoindre,
  * et si le 112 (urgences) marche là-bas. Logique pure, sans React.
  */
-import { airportCodeMatches, airportNear, foldText, type Airport } from './airportAccess';
+import { airportCodeMatches, airportNear, foldedForAliases, type Airport } from './airportAccess';
 import type { GeoPoint } from './itinerary';
 import type { ISODateTime, PlanEvent, PlanEventType } from './types';
 
@@ -26,10 +26,13 @@ export function lastAirportInText(text: string, airports: readonly Airport[]): A
   if (!text) return null;
   let bestAirport: Airport | null = null;
   let bestAt = -1;
-  const consider = (airport: Airport, at: number) => {
-    if (at > bestAt) {
+  let bestLength = 0;
+  // Au même endroit, le nom le plus long gagne (« Milan Linate » : Linate, pas Malpensa).
+  const consider = (airport: Airport, at: number, length = 0) => {
+    if (at > bestAt || (at === bestAt && length > bestLength)) {
       bestAirport = airport;
       bestAt = at;
+      bestLength = length;
     }
   };
   for (const match of airportCodeMatches(text)) {
@@ -37,11 +40,11 @@ export function lastAirportInText(text: string, airports: readonly Airport[]): A
     // Positions ramenées à 0..1 : codes (texte brut) et noms (texte simplifié) restent comparables.
     if (airport) consider(airport, match.index / text.length);
   }
-  const folded = ` ${foldText(text)} `;
+  const folded = foldedForAliases(text);
   for (const airport of airports) {
     for (const alias of airport.aliases) {
       const at = folded.lastIndexOf(` ${alias} `);
-      if (at >= 0) consider(airport, at / folded.length);
+      if (at >= 0) consider(airport, at / folded.length, alias.length);
     }
   }
   return bestAirport;

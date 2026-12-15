@@ -1,7 +1,7 @@
 """verified.json -> src/data/airportInfo.ts (seules les infos vérifiées)."""
 import json, re, sys
 ROOT = '/tmp/claude-0/s/436122959025/scratchpad/aero-src'  # dossier de travail : à adapter
-COUNTRY = {'GVA': 'CH', 'BRU': 'BE', 'FCO': 'IT', 'LIS': 'PT', 'BCN': 'ES', 'MAD': 'ES', 'AMS':'NL','BER':'DE','VIE':'AT','BRN':'CH','LHR':'GB','LGW':'GB','DUB':'IE','CPH':'DK','OSL':'NO','ARN':'SE','HEL':'FI','KEF':'IS','TLL':'EE','RIX':'LV','VNO':'LT','WAW':'PL','PRG':'CZ','BTS':'SK','BUD':'HU','LJU':'SI','ZAG':'HR','SJJ':'BA','BEG':'RS','TGD':'ME','TIA':'AL','SKP':'MK','PRN':'XK','SOF':'BG','OTP':'RO','RMO':'MD','ATH':'GR','MLA':'MT','LCA':'CY','LUX':'LU'}
+COUNTRY = {'GVA': 'CH', 'BRU': 'BE', 'FCO': 'IT', 'LIS': 'PT', 'BCN': 'ES', 'MAD': 'ES', 'AMS':'NL','BER':'DE','VIE':'AT','BRN':'CH','LHR':'GB','LGW':'GB','DUB':'IE','CPH':'DK','OSL':'NO','ARN':'SE','HEL':'FI','KEF':'IS','TLL':'EE','RIX':'LV','VNO':'LT','WAW':'PL','PRG':'CZ','BTS':'SK','BUD':'HU','LJU':'SI','ZAG':'HR','SJJ':'BA','BEG':'RS','TGD':'ME','TIA':'AL','SKP':'MK','PRN':'XK','SOF':'BG','OTP':'RO','RMO':'MD','ATH':'GR','MLA':'MT','LCA':'CY','LUX':'LU','FRA':'DE','MUC':'DE','HAM':'DE','DUS':'DE','CGN':'DE','STR':'DE','MAN':'GB','EDI':'GB','BHX':'GB','MXP':'IT','LIN':'IT','VCE':'IT','NAP':'IT','BLQ':'IT','FLR':'IT','PSA':'IT','CTA':'IT','AGP':'ES','PMI':'ES','VLC':'ES','SVQ':'ES','ALC':'ES','BIO':'ES','OPO':'PT','FAO':'PT','ZRH':'CH','KRK':'PL','SKG':'GR','SPU':'HR','DBV':'HR','IST':'TR','GOT':'SE','CRL':'BE','EIN':'NL'}
 data = json.load(open(f'{ROOT}/verified.json', encoding='utf-8'))
 def dial(label, code):
     if not label: return None

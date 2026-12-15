@@ -19,7 +19,8 @@ describe('infos officielles des aéroports', () => {
         if (dial === null) continue;
         expect(isStoredPhone(dial)).toBe(true);
         // Jamais de « 0 » après l'indicatif (« +33 (0)3… » se compose +333…).
-        expect(dial).not.toMatch(/^\+(33|41|34|32|39|351)0/);
+        // Sauf l'Italie (+39) : ses numéros fixes gardent le 0 (+39 051…).
+        expect(dial).not.toMatch(/^\+(33|41|34|32|351|49|44|43|31|30|48|46)0/);
       }
       expect(info.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(info.sources.length).toBeGreaterThan(0);
