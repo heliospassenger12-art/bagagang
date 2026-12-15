@@ -70,6 +70,9 @@ BagaGang se charge (20 à 60 secondes la première fois).
    « Où manger ensuite ? », et un montage avec **« Lancer le film »**.
 3. Sur la page du voyage, le bloc **« Je suis… »** (ou la pastille ronde en haut à droite des écrans) permet de devenir
    Léa, Malik ou Chloé : vous voyez alors ce que chacun voit. Un élément privé (cadenas) disparaît pour les autres ; un élément partagé (personnes) reste visible.
+4. Nouveautés à essayer : dans **Planning**, ajoutez un vol (ex. « Vol MRS → FCO ») puis ouvrez-le : cartes
+   **« Aller à l'aéroport »** et **« Je suis arrivé »** (transports officiels, phrases utiles sans réseau). Dans
+   **Billets** → **+** → **« Depuis Apple Wallet »** : importez une carte d'embarquement de l'app Cartes.
 
 Pour arrêter : dans le terminal, `Ctrl + C`. Pour relancer plus tard : `npx expo start` dans le même dossier.
 
