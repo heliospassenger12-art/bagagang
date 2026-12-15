@@ -82,6 +82,8 @@ export interface TravelDefaults {
   home?: { label: string; latitude: number; longitude: number } | null;
   carConsumptionL100?: number | null;
   fuelPriceMinor?: number | null;
+  /** `true` = ne plus proposer « Aller à l'aéroport » (on connaît le trajet). */
+  airportAccessOff?: boolean;
 }
 
 /**
@@ -113,5 +115,6 @@ export async function setTravelDefaults(userId: ID, input: TravelDefaults, actor
     if (value !== null && !(Number.isInteger(value) && value >= 1 && value <= 10000)) throw new ServiceError('invalid', 'fuel price');
     patch.fuelPriceMinor = value;
   }
+  if (input.airportAccessOff !== undefined) patch.airportAccessOff = input.airportAccessOff;
   return save(profile, patch);
 }

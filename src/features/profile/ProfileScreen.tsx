@@ -15,8 +15,8 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { MyPaypalRow } from '@/features/payments';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { saveMyProfile, toggleFavoriteTheme } from '@/services/profile';
-import { Button, Card, EmptyState, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { saveMyProfile, setTravelDefaults, toggleFavoriteTheme } from '@/services/profile';
+import { Button, Card, EmptyState, Screen, ScreenHeader, SwitchRow, Text, useTheme, useToast } from '@/ui';
 
 import { FavoriteThemesGrid } from './FavoriteThemesGrid';
 import { ProfileFields } from './ProfileFields';
@@ -77,6 +77,15 @@ function ProfileContent({ me }: { me: User }) {
     }
   };
 
+  const setAirportAccess = async (on: boolean) => {
+    haptics.selection();
+    try {
+      await setTravelDefaults(me.id, { airportAccessOff: !on }, me.id);
+    } catch (error) {
+      toast.show(errorMessage(error, { forbidden: t('profile.errors.forbidden') }), { tone: 'danger' });
+    }
+  };
+
   const toggle = async (theme: InterestTheme) => {
     haptics.selection();
     try {
@@ -104,6 +113,17 @@ function ProfileContent({ me }: { me: User }) {
 
         <Card padding="none">
           <MyPaypalRow user={me} asOther={false} />
+        </Card>
+
+        <Card padding="none">
+          <SwitchRow
+            label={t('airport.settingLabel')}
+            description={t('airport.settingHint')}
+            icon="car-outline"
+            value={!profile?.airportAccessOff}
+            onValueChange={(on) => void setAirportAccess(on)}
+            testID="profile-airport-access"
+          />
         </Card>
 
         <View style={{ gap: spacing.sm }}>

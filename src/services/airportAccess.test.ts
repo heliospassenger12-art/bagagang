@@ -88,6 +88,13 @@ describe('setTravelDefaults (fiche privée)', () => {
     await setTravelDefaults('me', { home: null }, 'me');
     expect(db.list('profiles')[0]).toMatchObject({ homeLabel: null, homeLatitude: null, carConsumptionL100: 6.5 });
   });
+  it('« Je connais le trajet » : réglage privé, réversible, réservé au titulaire', async () => {
+    await setTravelDefaults('me', { airportAccessOff: true }, 'me');
+    expect(db.list('profiles')[0]).toMatchObject({ userId: 'me', airportAccessOff: true });
+    await setTravelDefaults('me', { airportAccessOff: false }, 'me');
+    expect(db.list('profiles')[0]).toMatchObject({ airportAccessOff: false });
+    await expectError(setTravelDefaults('lea', { airportAccessOff: true }, 'me'), 'forbidden');
+  });
   it('jamais pour quelqu’un d’autre ; valeurs absurdes refusées', async () => {
     await expectError(setTravelDefaults('lea', { carConsumptionL100: 6 }, 'me'), 'forbidden');
     await expectError(setTravelDefaults('me', { carConsumptionL100: 0 }, 'me'), 'invalid');

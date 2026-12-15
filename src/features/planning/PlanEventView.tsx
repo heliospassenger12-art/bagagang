@@ -235,7 +235,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         ) : null}
 
         {/* --- Vol : comment aller à l'aéroport ---------------------------- */}
-        <AirportAccessCard tripId={tripId} event={event} />
+        <AirportAccessCard tripId={tripId} event={event} meId={me.id} />
 
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
         <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />

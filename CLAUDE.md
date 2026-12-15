@@ -191,7 +191,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms et coordonnées seulement ; liens =
   Plans / Google Maps ou recherche neutre). Le trajet ajouté au planning est PRIVÉ et ne concerne que la personne
   (`addAccessTripToPlanning`, sur un vol qu'elle voit, arrivée au plus tard au décollage). Point de départ et voiture
-  sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul). Tests : `src/services/airportAccess.test.ts`.
+  sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul), comme « Je connais le trajet »
+  (`airportAccessOff` : la carte n'est plus proposée, interrupteur dans « Mon profil » pour la remettre). Tests : `src/services/airportAccess.test.ts`.
 - Rappels : seuls les événements visibles par l'identité affichée sont programmés (`src/services/reminderSync.ts`,
   relancé par `useBackgroundTasks` au démarrage, au retour dans l'app et au changement d'identité).
 - `useTripContext()` renvoie `null` si l'identité affichée ne participe pas au voyage : l'écran affiche alors un état vide.

@@ -614,6 +614,8 @@ create table profiles (
   home_longitude double precision check (home_longitude between -180 and 180),
   car_consumption_l100 numeric(4, 1) check (car_consumption_l100 is null or car_consumption_l100 between 1 and 40),
   fuel_price_minor integer check (fuel_price_minor is null or fuel_price_minor between 1 and 10000),
+  -- « Je connais le trajet » : la carte « Aller à l'aéroport » n'est plus proposée.
+  airport_access_off boolean not null default false,
   check ((home_latitude is null) = (home_longitude is null)),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()

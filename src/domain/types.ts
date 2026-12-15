@@ -97,6 +97,8 @@ export interface UserProfile extends BaseEntity {
   /** Voiture : consommation (litres aux 100 km) et dernier prix du litre saisi (centimes). */
   carConsumptionL100?: number | null;
   fuelPriceMinor?: number | null;
+  /** « Je connais le trajet » : ne plus proposer « Aller à l'aéroport » sur les vols. */
+  airportAccessOff?: boolean | null;
 }
 
 export type TripType = 'beach' | 'ski' | 'city' | 'weekend' | 'other';
