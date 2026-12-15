@@ -7,8 +7,11 @@
  */
 export const brand = {
   name: 'BagaGang',
-  /** Le nom en deux morceaux : « Gang » prend la couleur Soleil. */
-  wordmark: ['Baga', 'Gang'],
+  /**
+   * Le nom en trois morceaux : « Bag », le deuxième « a », « Gang ».
+   * Sur fond clair : Lagon (ou Nuit), Soleil, Corail. Sur fond Lagon ou Nuit : Sable, Corail, Soleil.
+   */
+  wordmark: ['Bag', 'a', 'Gang'],
   colors: {
     /** Fond de l'écran de démarrage et de l'icône. */
     lagon: '#0A7E8C',

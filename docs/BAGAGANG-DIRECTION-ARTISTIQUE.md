@@ -43,8 +43,10 @@ Proportions conseillées sur un visuel : 60 % Lagon ou Sable, 25 % Corail, 10 % 
 - **Logo et titres de marque** : **Fredoka Bold** (Google Fonts, licence libre OFL). Ronde, épaisse, sympathique.
   Déjà ajoutée à l'app (`@expo-google-fonts/fredoka`).
 - **Textes de l'app** : la police du téléphone (San Francisco sur iPhone), inchangée : lisible et native.
-- **Écriture du nom** : toujours **BagaGang** (B et G majuscules, en un mot). « Baga » en Sable ou Nuit, « Gang » en Soleil
-  (sur fond Lagon) ou en Corail (sur fond clair).
+- **Écriture du nom** : toujours **BagaGang** (B et G majuscules, en un mot), en trois couleurs :
+  - sur fond clair (Sable, blanc, nuage) : « Bag » en Lagon (ou Nuit), le deuxième « a » en **Soleil**, « Gang » en Corail ;
+  - sur fond Lagon ou Nuit : « Bag » en Sable, le deuxième « a » en **Corail**, « Gang » en Soleil.
+  Le deuxième « a » prend toujours la couleur de la charte qui n'est pas déjà dans « Gang ».
 
 ## 5. Logo
 
@@ -68,7 +70,7 @@ La version définitive du symbole sera redessinée en vectoriel par Higgsfield (
 2. 0,1 s — ils sautent dans la valise l'un après l'autre (en arc, en rapetissant) ; la valise se tasse sous le poids ;
 3. 0,6 s — la valise décolle comme un avion et part en haut à droite, en laissant une traînée de fumée blanche ;
 4. 1,1 s — la fumée se rassemble en un nuage ;
-5. 1,2 s — « BagaGang » apparaît dans le nuage (Baga en Lagon, Gang en Corail) ;
+5. 1,2 s — « BagaGang » apparaît dans le nuage (Bag en Lagon, le deuxième « a » en Soleil, Gang en Corail) ;
 6. 1,56 s — tout s'efface sur l'app.
 
 Un toucher la passe. Avec « Réduire les animations » (réglage de l'iPhone), seul le nuage avec le nom s'affiche,

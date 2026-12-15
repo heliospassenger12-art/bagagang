@@ -266,7 +266,8 @@ export function LaunchAnimation({ onDone }: LaunchAnimationProps) {
             <Animated.View style={[styles.wordmarkBox, wordmarkStyle]} pointerEvents="none">
               <Text style={[styles.wordmark, fontsLoaded ? { fontFamily: brand.fontFamily } : styles.wordmarkFallback]}>
                 {brand.wordmark[0]}
-                <Text style={styles.gang}>{brand.wordmark[1]}</Text>
+                <Text style={styles.secondA}>{brand.wordmark[1]}</Text>
+                <Text style={styles.gang}>{brand.wordmark[2]}</Text>
               </Text>
             </Animated.View>
           </View>
@@ -363,5 +364,6 @@ const styles = StyleSheet.create({
   },
   wordmark: { fontSize: 50, lineHeight: 62, color: brand.colors.lagon, letterSpacing: 0.5 },
   wordmarkFallback: { fontWeight: '800' },
+  secondA: { color: brand.colors.soleil },
   gang: { color: brand.colors.corail },
 });
