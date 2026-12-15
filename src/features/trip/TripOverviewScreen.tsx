@@ -40,7 +40,7 @@ import {
 } from '@/ui';
 
 import { CurrentUserChip } from './CurrentUserChip';
-import { IdentitySwitcher } from './IdentitySwitcher';
+import { SimulationBanner } from './SimulationBanner';
 import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
@@ -53,7 +53,7 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
 };
 
 /**
- * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture, sélecteur « Je suis… »,
+ * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture, « Salut {prénom} ! »,
  * grille de raccourcis (une icône, un mot), participants, infos en une ligne, explication
  * privé / partagé derrière un « i », suppression (créateur seulement). Modifier = crayon en haut.
  */
@@ -180,10 +180,13 @@ export function TripOverviewScreen() {
 
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
-          {/* --- Je suis… -------------------------------------------------- */}
-          <Card padding="md">
-            <IdentitySwitcher members={members} />
-          </Card>
+          {/* --- Salut ! (changer d'identité pour tester : pastille en haut à droite) -- */}
+          <View style={{ gap: spacing.sm }}>
+            <Text variant="title" accessibilityRole="header" testID="trip-hello">
+              {t('trip.overview.hello', { name: me.name })}
+            </Text>
+            <SimulationBanner />
+          </View>
 
           {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
           <View style={[styles.grid, { gap: spacing.sm }]} testID="trip-shortcuts">

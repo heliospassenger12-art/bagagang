@@ -33,6 +33,7 @@ export const trip = {
   },
   overview: {
     back: 'Retour à mes voyages',
+    hello: 'Salut {name} !',
     edit: 'Modifier le voyage',
     coverLabel: 'Illustration du voyage',
     planning: 'Planning',
