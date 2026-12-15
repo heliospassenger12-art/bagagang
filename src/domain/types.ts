@@ -66,6 +66,11 @@ export interface User extends BaseEntity {
    * voyageurs (téléphone, FaceTime, WhatsApp). Facultatif ; vu des seuls participants de ses voyages.
    */
   phone?: string | null;
+  /**
+   * Identifiant PayPal.Me (ex. `camille`), pour être remboursé en un toucher. Facultatif ; mêmes règles
+   * que le numéro : vu des seuls participants de ses voyages, modifié par soi (ou pour un voyageur simulé).
+   */
+  paypalMe?: string | null;
 }
 
 export type TripType = 'beach' | 'ski' | 'city' | 'weekend' | 'other';

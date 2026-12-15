@@ -14,12 +14,14 @@ export interface TransferCardProps {
   currency: CurrencyCode;
   /** Appelé au toucher de « Marquer comme remboursé » (la confirmation est gérée par l'écran). */
   onMarkPaid: () => void;
+  /** Donné quand l'identité affichée est celle qui paie : « Rembourser » (PayPal, Wero) remplace « Marquer comme remboursé ». */
+  onPay?: () => void;
   loading?: boolean;
   testID?: string;
 }
 
 /** Un virement conseillé : « Malik → Léa · 110,16 € » et le bouton pour l'enregistrer une fois fait. */
-export function TransferCard({ transfer, usersById, currency, onMarkPaid, loading, testID }: TransferCardProps) {
+export function TransferCard({ transfer, usersById, currency, onMarkPaid, onPay, loading, testID }: TransferCardProps) {
   const { colors, spacing } = useTheme();
   const from = usersById[transfer.from];
   const to = usersById[transfer.to];
@@ -47,15 +49,27 @@ export function TransferCard({ transfer, usersById, currency, onMarkPaid, loadin
           {amount}
         </Text>
       </View>
-      <Button
-        title={t('expenses.balances.markPaid')}
-        icon="checkmark-circle-outline"
-        variant="tonal"
-        onPress={onMarkPaid}
-        loading={loading}
-        fullWidth
-        testID={testID ? `${testID}-settle` : undefined}
-      />
+      {onPay ? (
+        <Button
+          title={t('payments.pay')}
+          icon="card-outline"
+          onPress={onPay}
+          loading={loading}
+          fullWidth
+          accessibilityLabel={t('payments.payA11y', { name: toName, amount })}
+          testID={testID ? `${testID}-pay` : undefined}
+        />
+      ) : (
+        <Button
+          title={t('expenses.balances.markPaid')}
+          icon="checkmark-circle-outline"
+          variant="tonal"
+          onPress={onMarkPaid}
+          loading={loading}
+          fullWidth
+          testID={testID ? `${testID}-settle` : undefined}
+        />
+      )}
     </Card>
   );
 }

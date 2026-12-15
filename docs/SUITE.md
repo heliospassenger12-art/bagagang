@@ -128,3 +128,14 @@ Tout est prêt et livré INACTIF : boutons « Réserver » (recherche neutre), m
 partenaire, page « Suggestions et partenaires ». Avant le premier euro : micro-entreprise, documents de
 `docs/legal/` complétés et relus, inscription aux programmes d'affiliation, puis ajout des identifiants dans
 `src/data/partners/index.ts`. Guide pas à pas : `docs/legal/MONETISATION-ET-REGLES.md`.
+
+## Remboursements PayPal et Wero (fait, sans compte)
+
+- « Rembourser » (écran des soldes, pour celui qui doit l'argent) ouvre PayPal avec le montant déjà rempli
+  (lien PayPal.Me), ou affiche le numéro et le montant à coller dans Wero. Puis « C'est payé » met les comptes à jour.
+- Chacun ajoute son PayPal dans Réglages → « Mon PayPal » ; Wero utilise le numéro (« Mon numéro »).
+- Pas de virement automatique : cela demanderait un statut d'établissement de paiement (ou d'agent) et des
+  contrats avec PayPal / Wero, et la loi européenne (DSP2) impose que le payeur confirme lui-même.
+- Plus tard, si Wero publie un lien de paiement entre particuliers, le brancher dans `src/domain/payments.ts`.
+- À vérifier sur iPhone : le lien PayPal.Me ouvre bien l'app PayPal avec le montant (certains utilisateurs
+  signalent un montant vide dans l'app quand la devise est dans le lien ; repli : retirer « EUR » du lien).

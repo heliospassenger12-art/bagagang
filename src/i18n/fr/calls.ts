@@ -76,10 +76,10 @@ export const calls = {
   },
   // Réglages : « Mon numéro »
   settings: {
-    section: 'Appels entre voyageurs',
+    section: 'Me joindre, me rembourser',
     rowA11y: 'Mon numéro : {phone}. Toucher pour modifier.',
     rowA11yNone: 'Mon numéro : pas encore renseigné. Toucher pour l’ajouter.',
-    hint: 'Pour que vos compagnons de voyage puissent vous appeler (téléphone, FaceTime, WhatsApp).',
+    hint: 'Vu seulement par vos compagnons de voyage : pour vous appeler et vous rembourser (Wero utilise le numéro).',
   },
   // Choix du participant (bouton d'appel du chat)
   picker: {

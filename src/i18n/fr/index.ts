@@ -14,6 +14,7 @@ import { montage } from './montage';
 import { offline } from './offline';
 import { onboarding } from './onboarding';
 import { partners } from './partners';
+import { payments } from './payments';
 import { planning } from './planning';
 import { postcards } from './postcards';
 import { settings } from './settings';
@@ -47,4 +48,5 @@ export const fr = {
   transport,
   launch,
   partners,
+  payments,
 } as const;

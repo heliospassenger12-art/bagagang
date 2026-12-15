@@ -14,6 +14,7 @@ import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
+import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
 import type { ID, User } from '@/domain/types';
 import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
@@ -113,6 +114,30 @@ export async function setUserPhone(userId: ID, phone: string | null, actorId: ID
     next = check.phone;
   }
   const updated = db.update('users', userId, { phone: next });
+  if (!updated) throw new ServiceError('not-found', `users/${userId}`);
+  return updated;
+}
+
+/**
+ * Enregistre (ou efface avec `null`) l'identifiant PayPal.Me d'une personne. Mêmes droits que le
+ * numéro : chacun règle le sien ; pour un voyageur simulé, une personne qui partage un voyage avec lui.
+ */
+export async function setUserPaypalMe(userId: ID, input: string | null, actorId: ID): Promise<User> {
+  const user = db.get('users', userId);
+  if (!user) throw new ServiceError('not-found', `users/${userId}`);
+  if (actorId !== userId) {
+    const sharesTrip =
+      !!db.get('users', actorId) &&
+      db.list('trips', (trip) => trip.memberIds.includes(userId) && trip.memberIds.includes(actorId)).length > 0;
+    if (!user.isSimulated || !sharesTrip) throw new ServiceError('forbidden', 'cannot set the PayPal of someone else');
+  }
+  let next: string | null = null;
+  if (input !== null && input.trim() !== '') {
+    const check = checkPaypalMe(input);
+    if (!check.ok) throw new ServiceError('invalid', 'paypalMe');
+    next = check.handle;
+  }
+  const updated = db.update('users', userId, { paypalMe: next });
   if (!updated) throw new ServiceError('not-found', `users/${userId}`);
   return updated;
 }

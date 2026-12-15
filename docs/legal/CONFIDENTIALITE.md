@@ -20,7 +20,8 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 | Prénom, participants d'un voyage | Organiser le voyage à plusieurs | Sur votre téléphone ; [plus tard : serveur, pour les partager avec le groupe] |
 | Listes, dépenses, planning, messages, billets, cartes postales, montages | Les fonctions de l'app | Idem |
 | Photos et vidéos que vous ajoutez | Albums, cartes postales, films souvenirs | Idem |
-| Numéro de téléphone (facultatif) | Appeler un participant | Visible seulement des personnes qui partagent un voyage avec vous |
+| Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
+| Identifiant PayPal.Me (facultatif) | Être remboursé par PayPal | Visible seulement des personnes qui partagent un voyage avec vous. BagaGang ne voit ni ne traite aucun paiement : il ouvre PayPal, où le payeur confirme lui-même |
 | Position (seulement si vous l'autorisez) | Placer une étape, trouver des lieux autour de vous | Utilisée sur le moment ; non transmise à des partenaires |
 | Goûts (centres d'intérêt) | Proposer des lieux | Privés par défaut ; partagés avec le groupe seulement si vous le choisissez |
 

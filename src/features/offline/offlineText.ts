@@ -79,6 +79,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'transport-apps', icon: 'navigate-outline', title: 'transport.network.title', hint: 'transport.network.hint' },
   // « Billets et réservation », « Réserver une table » : site du partenaire ou recherche web.
   { id: 'booking', icon: 'ticket-outline', title: 'partners.network.title', hint: 'partners.network.hint' },
+  // « Rembourser » : PayPal et Wero paient en ligne ; « C'est payé » s'enregistre, lui, sans réseau.
+  { id: 'payments', icon: 'card-outline', title: 'payments.networkTitle', hint: 'payments.networkHint' },
 ];
 
 /** « 3 listes · 24 lignes · 2 fichiers », ou « Rien pour l'instant ». */

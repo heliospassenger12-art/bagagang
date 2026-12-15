@@ -30,6 +30,7 @@ import { BalanceRow } from './BalanceRow';
 import { dayLabel, leaveToExpenses, nameOf, SETTLEMENT_ICON, settlementLabel } from './expenseDisplay';
 import { balanceBarPercent, groupExpensesByDay } from './expenseModel';
 import { TransferCard } from './TransferCard';
+import { PaySheet } from '@/features/payments';
 import { useTripExpenses } from './useTripExpenses';
 
 /** « Équilibrer les comptes » : soldes de chacun, virements conseillés, remboursements déjà faits. */
@@ -47,6 +48,10 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
   const { group } = useTripExpenses(ctx);
   // Virement en cours d'enregistrement (évite un double toucher).
   const [busyKey, setBusyKey] = useState<string | null>(null);
+  // Remboursement ouvert dans la feuille PayPal / Wero (seulement ceux que JE dois).
+  // La feuille garde le dernier remboursement pendant qu'elle se referme (animation).
+  const [paying, setPaying] = useState<Transfer | null>(null);
+  const [payOpen, setPayOpen] = useState(false);
 
   const balances = useMemo(
     () => computeBalances(group, trip.memberIds, trip.baseCurrency),
@@ -76,6 +81,23 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
   const successPalette = tonePalette(theme, 'success');
 
   const leave = () => leaveToExpenses(tripId);
+
+  // « C'est payé » dans la feuille : le geste est explicite, pas de seconde confirmation.
+  const recordPaid = async (transfer: Transfer) => {
+    const key = `${transfer.from}>${transfer.to}`;
+    setBusyKey(key);
+    try {
+      await recordSettlement(tripId, transfer, me.id);
+      haptics.success();
+      setPayOpen(false);
+      toast.show(t('expenses.balances.recorded'), { tone: 'success' });
+    } catch (error) {
+      haptics.error();
+      toast.show(errorMessage(error), { tone: 'danger' });
+    } finally {
+      setBusyKey(null);
+    }
+  };
 
   const markPaid = async (transfer: Transfer, key: string) => {
     const accepted = await confirm({
@@ -163,6 +185,14 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
                 usersById={usersById}
                 currency={trip.baseCurrency}
                 onMarkPaid={() => void markPaid(transfer, key)}
+                onPay={
+                  transfer.from === me.id
+                    ? () => {
+                        setPaying(transfer);
+                        setPayOpen(true);
+                      }
+                    : undefined
+                }
                 loading={busyKey === key}
                 testID={`transfer-${index}`}
               />
@@ -222,6 +252,21 @@ function BalancesContent({ ctx }: { ctx: TripContext }) {
           );
         }}
       />
+      {paying && usersById[paying.to] ? (
+        <PaySheet
+          // `key` : la feuille repart de zéro pour chaque personne à rembourser et à chaque changement d'identité.
+          key={`${me.id}-${paying.to}`}
+          visible={payOpen}
+          onClose={() => setPayOpen(false)}
+          tripId={tripId}
+          currency={trip.baseCurrency}
+          transfer={paying}
+          me={me}
+          recipient={usersById[paying.to]}
+          onPaid={() => void recordPaid(paying)}
+          paying={busyKey === `${paying.from}>${paying.to}`}
+        />
+      ) : null}
     </Screen>
   );
 }

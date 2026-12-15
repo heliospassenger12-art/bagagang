@@ -85,6 +85,8 @@ create table users (
   is_simulated boolean not null default false,
   -- Numéro pour s'appeler entre voyageurs (téléphone, FaceTime, WhatsApp) : « + » puis chiffres, sans espace.
   phone        text check (phone is null or phone ~ '^\+?[0-9]{6,15}$'),
+  -- Identifiant PayPal.Me (sans « paypal.me/ ») pour être remboursé ; mêmes règles de lecture que `phone`.
+  paypal_me    text check (paypal_me is null or paypal_me ~ '^[A-Za-z0-9._-]{1,30}$'),
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );

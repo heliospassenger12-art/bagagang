@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { session, useSession, type ThemePreference } from '@/data/session';
 import { MyPhoneRow } from '@/features/calls';
+import { MyPaypalRow } from '@/features/payments';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
@@ -113,6 +114,8 @@ export function SettingsScreen() {
           <Card padding="none">
             {/* `key` : la feuille repart de zéro quand on change d'identité (« Je suis… »). */}
             <MyPhoneRow key={me.id} user={me} asOther={impersonating} />
+            <Divider inset={56} />
+            <MyPaypalRow key={`paypal-${me.id}`} user={me} asOther={impersonating} />
           </Card>
           <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.sm, marginHorizontal: spacing.xs }}>
             {t('calls.settings.hint')}
