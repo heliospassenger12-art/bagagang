@@ -67,10 +67,11 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
 
   const title = t(`trip.nextStep.${step}.title`);
   return (
-    <Card testID={`next-step-${step}`}>
+    // Couleur d'accent (corail) : la suggestion se distingue des raccourcis, en clair comme en sombre.
+    <Card testID={`next-step-${step}`} style={{ backgroundColor: colors.accentSoft, borderColor: colors.accent, borderWidth: 1.5 }}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name={STEP_ICONS[step]} size={22} tone="primary" />
+        <View style={[styles.icon, { backgroundColor: colors.accent, borderRadius: radius.md }]}>
+          <Icon name={STEP_ICONS[step]} size={22} color={colors.onAccent} />
         </View>
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="caption" tone="secondary" weight="semibold">
@@ -91,7 +92,7 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
       </View>
       <Button
         title={t(`trip.nextStep.${step}.action`)}
-        variant="tonal"
+        variant="primary"
         size="sm"
         onPress={() => router.push(stepHref(step, tripId))}
         accessibilityLabel={`${title}. ${t(`trip.nextStep.${step}.body`)}`}

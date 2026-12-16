@@ -1,5 +1,4 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
@@ -15,7 +14,7 @@ import { memoriesPath } from '@/features/memories';
 import { OfflineBanner } from '@/features/offline';
 import { transportPath } from '@/features/transport';
 import { wantsTransportIdeas } from '@/domain/transport';
-import { MAIN_TILE_COUNT, orderedTripTiles, type TripTile } from '@/domain/tripTiles';
+import { orderedTripTiles, type TripTile } from '@/domain/tripTiles';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
@@ -72,7 +71,6 @@ export function TripOverviewScreen() {
   const viewedTripId = context?.tripId ?? null;
   const tripPostcards = useRows('postcards', (row) => row.tripId === viewedTripId, [viewedTripId]);
   const tripMontages = useRows('montages', (row) => row.tripId === viewedTripId, [viewedTripId]);
-  const [showAllTiles, setShowAllTiles] = useState(false);
 
   if (!context) return <TripUnavailable edges={['top']} />;
   const { trip, tripId, me, members } = context;
@@ -103,7 +101,7 @@ export function TripOverviewScreen() {
   };
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
-  type Tile = { icon: IconName; title: string; hint: string; href: string | null; testID: string };
+  type Tile = { icon: IconName; title: string; hint: string; href: string; testID: string };
   const TILES: Record<TripTile, Tile> = {
     planning: { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
     wishes: { icon: 'bulb-outline', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
@@ -118,14 +116,8 @@ export function TripOverviewScreen() {
   };
   // Avant, pendant, après le voyage : ce qui sert maintenant passe devant (src/domain/tripTiles.ts).
   const status = tripStatus(trip, todayISO(new Date(), trip.timezone));
-  const allTiles: Tile[] = orderedTripTiles(status, wantsTransportIdeas(trip)).map((key) => TILES[key]);
-  // Moins de choses à l'écran : l'essentiel d'abord, le reste derrière « Plus ».
-  const tiles = showAllTiles
-    ? [...allTiles, { icon: 'chevron-up' as IconName, title: t('trip.overview.less'), hint: t('trip.overview.lessHint'), href: null, testID: 'tiles-less' }]
-    : [
-        ...allTiles.slice(0, MAIN_TILE_COUNT),
-        { icon: 'ellipsis-horizontal' as IconName, title: t('trip.overview.more'), hint: t('trip.overview.moreHint'), href: null, testID: 'tiles-more' },
-      ];
+  // Toutes les icônes sont visibles (pas de « Plus ») ; l'ordre suit le moment du voyage.
+  const tiles: Tile[] = orderedTripTiles(status, wantsTransportIdeas(trip)).map((key) => TILES[key]);
 
   const privacyLines = [
     t('trip.overview.privacyBody'),
@@ -211,7 +203,7 @@ export function TripOverviewScreen() {
               <Card
                 key={tile.testID}
                 padding="sm"
-                onPress={() => (tile.href ? router.push(tile.href) : setShowAllTiles(!showAllTiles))}
+                onPress={() => router.push(tile.href)}
                 accessibilityLabel={`${tile.title}. ${tile.hint}`}
                 style={styles.tile}
                 testID={tile.testID}>

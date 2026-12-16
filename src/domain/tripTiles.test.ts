@@ -1,16 +1,16 @@
-import { MAIN_TILE_COUNT, orderedTripTiles, type TripTile } from './tripTiles';
+import { orderedTripTiles, type TripTile } from './tripTiles';
 
 const ALL: TripTile[] = ['planning', 'wishes', 'tickets', 'itinerary', 'discover', 'transport', 'memories', 'postcards', 'montage', 'offline'];
 
 describe('raccourcis du voyage selon le moment', () => {
   it('avant le départ : préparer', () => {
-    expect(orderedTripTiles('upcoming', true).slice(0, MAIN_TILE_COUNT)).toEqual(['planning', 'wishes', 'tickets', 'itinerary', 'offline']);
+    expect(orderedTripTiles('upcoming', true).slice(0, 5)).toEqual(['planning', 'wishes', 'tickets', 'itinerary', 'offline']);
   });
 
   it('pendant : la journée et les alentours', () => {
-    expect(orderedTripTiles('ongoing', true).slice(0, MAIN_TILE_COUNT)).toEqual(['planning', 'itinerary', 'discover', 'transport', 'tickets']);
+    expect(orderedTripTiles('ongoing', true).slice(0, 5)).toEqual(['planning', 'itinerary', 'discover', 'transport', 'tickets']);
     // Sans « Se déplacer », le suivant remonte.
-    expect(orderedTripTiles('ongoing', false).slice(0, MAIN_TILE_COUNT)).toEqual(['planning', 'itinerary', 'discover', 'tickets', 'wishes']);
+    expect(orderedTripTiles('ongoing', false).slice(0, 5)).toEqual(['planning', 'itinerary', 'discover', 'tickets', 'wishes']);
   });
 
   it('après : les souvenirs d’abord', () => {
