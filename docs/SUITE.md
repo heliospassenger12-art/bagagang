@@ -215,7 +215,8 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 
 1. Supabase : créer le projet `bagagang` (région Europe).
 2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run**.
-3. Authentication > Emails > « Magic Link » : ajouter `{{ .Token }}` dans le texte (c'est le code à 6 chiffres).
+3. Authentication > Emails : dans les modèles « Confirm signup » ET « Magic Link », ajouter `{{ .Token }}` dans le texte
+   (c'est le code à 6 chiffres ; le premier sert à la toute première connexion, le second aux suivantes).
    Sans cela, l'e-mail ne contient qu'un lien et l'app ne peut pas se connecter.
 4. Project Settings > API : copier l'adresse du projet et la clé **publishable** (ou « anon »).
 5. Sur l'ordinateur : copier `.env.example` en `.env` et y coller ces deux valeurs.
