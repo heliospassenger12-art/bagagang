@@ -59,12 +59,13 @@ function RootNavigator() {
             <Stack.Screen name="suggestions" />
             <Stack.Screen name="account" />
             <Stack.Screen name="join" />
-            <Stack.Screen name="rejoindre/[code]" />
             {/* Pas de présentation « modale » : sur iPhone, les messages (toasts) seraient cachés dessous. */}
             <Stack.Screen name="trip/new" />
             <Stack.Screen name="trip/[tripId]" />
           </Stack.Protected>
           <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
+          {/* Lien d'invitation : ouvert même avant l'accueil, pour garder le code. */}
+          <Stack.Screen name="rejoindre/[code]" />
           <Stack.Screen name="dev/ui" />
         </Stack>
         {launching ? <LaunchAnimation onDone={() => setLaunching(false)} /> : null}

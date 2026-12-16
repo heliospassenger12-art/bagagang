@@ -226,3 +226,18 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 a créé une invitation partent en ligne. Un voyage avec des voyageurs de démonstration ne peut pas partir en ligne.
 En cas de modification au même moment, la plus récente gagne. Les règles de la base (RLS) décident de qui voit quoi :
 une dépense perso ne quitte jamais son auteur.
+
+## Version web pour les amis (prête, à publier par vous)
+
+Le lien d'invitation ouvre la version web : vos amis rejoignent le voyage depuis leur navigateur, iPhone ou Android,
+sans rien installer. La publication se fait sur GitHub Pages (gratuit), par vous :
+
+1. Créer un dépôt GitHub (par exemple `bagagang`) et y envoyer le projet.
+2. Dans le dépôt : Settings > Pages > Source : « GitHub Actions ».
+3. Settings > Secrets and variables > Actions > onglet « Variables » : ajouter `EXPO_PUBLIC_SUPABASE_URL` et
+   `EXPO_PUBLIC_SUPABASE_KEY` (la clé publishable, jamais la clé secret).
+4. Chaque envoi sur `master` republie le site : `https://<votre-compte>.github.io/bagagang`.
+5. Dans votre `.env` : `EXPO_PUBLIC_WEB_URL=https://<votre-compte>.github.io/bagagang` (les invitations envoyées
+   depuis l'iPhone utiliseront ce lien).
+
+Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affichent pas encore : seulement dans l'app.

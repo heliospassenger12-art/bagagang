@@ -76,7 +76,10 @@ export async function importFile(
  */
 export function uriFor(relativePath: string | null | undefined): string | null {
   if (!relativePath) return null;
-  if (isWeb || isAbsoluteUri(relativePath)) return relativePath;
+  if (isAbsoluteUri(relativePath)) return relativePath;
+  // Navigateur : ses propres fichiers sont des adresses complètes (blob:) ; un chemin relatif est
+  // le fichier d'un autre participant, resté sur son téléphone.
+  if (isWeb) return null;
   try {
     const file = fileFor(relativePath);
     return file.exists ? file.uri : null;

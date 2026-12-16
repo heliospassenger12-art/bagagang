@@ -11,6 +11,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { FavoriteThemesGrid, ProfileFields, profileErrorTexts, type ProfileErrorTexts } from '@/features/profile';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
+import { useSyncState } from '@/data/syncState';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { saveMyProfile, setFavoriteThemes } from '@/services/profile';
@@ -58,6 +59,7 @@ export function OnboardingScreen() {
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [themes, setThemes] = useState<InterestTheme[]>([]);
   const [busy, setBusy] = useState<'name' | 'tastes' | 'demo' | null>(null);
+  const invited = useSyncState((state) => state.pendingInviteCode !== null);
   const { colors, spacing, radius } = theme;
 
   const index = ORDER.indexOf(step);
@@ -274,11 +276,27 @@ export function OnboardingScreen() {
     );
     footer = (
       <View style={{ gap: spacing.sm }}>
+        {invited ? (
+          // Arrivé par un lien d'invitation : rejoindre le voyage de son ami passe en premier.
+          <Button
+            title={t('account.join.entry')}
+            onPress={() => {
+              goHome();
+              router.push('/join');
+            }}
+            icon="enter-outline"
+            size="lg"
+            fullWidth
+            accessibilityLabel={t('account.join.entryA11y')}
+            testID="onboarding-join-invited"
+          />
+        ) : null}
         <Button
           title={t('onboarding.ready.createTrip')}
           onPress={startTrip}
           icon="add"
           size="lg"
+          variant={invited ? 'secondary' : 'primary'}
           fullWidth
           disabled={busy === 'demo'}
           testID="onboarding-create-trip"
@@ -293,6 +311,7 @@ export function OnboardingScreen() {
           loading={busy === 'demo'}
           testID="onboarding-demo"
         />
+        {invited ? null : (
         <Button
           title={t('account.join.entry')}
           icon="enter-outline"
@@ -305,6 +324,7 @@ export function OnboardingScreen() {
           accessibilityLabel={t('account.join.entryA11y')}
           testID="onboarding-join"
         />
+        )}
         <Button title={t('onboarding.ready.later')} onPress={goHome} variant="ghost" fullWidth testID="onboarding-later" />
       </View>
     );

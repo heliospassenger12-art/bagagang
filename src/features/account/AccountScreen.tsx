@@ -1,8 +1,9 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useSession } from '@/data/session';
-import { useSyncState } from '@/data/syncState';
+import { syncState, useSyncState } from '@/data/syncState';
 import { t } from '@/i18n';
 import { isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
@@ -77,6 +78,8 @@ function SignIn() {
     try {
       await verifyLoginCode(email, code);
       toast.show(t('account.signedInToast'), { tone: 'success' });
+      // Arrivé par un lien d'invitation : on continue vers le voyage à rejoindre.
+      if (syncState.get().pendingInviteCode) router.replace('/join');
     } catch (failure) {
       setError(loginErrorMessage(failure, 'code'));
     } finally {

@@ -13,7 +13,7 @@ import { Share } from 'react-native';
 
 import { db } from '@/data/db';
 import { syncState } from '@/data/syncState';
-import { canPushRow, makeInviteCode, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
+import { canPushRow, inviteAppLink, makeInviteCode, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
@@ -104,6 +104,15 @@ export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
   } catch (error) {
     throw fromRemote(error);
   }
+}
+
+/**
+ * Lien d'invitation à envoyer : la version web quand elle est en ligne (il marche pour tout le
+ * monde, iPhone ou Android, app installée ou non), sinon le lien qui ouvre l'app BagaGang.
+ */
+export function inviteLink(code: string): string {
+  const web = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
+  return web && /^https:\/\//.test(web) ? `${web}/rejoindre/${code}` : inviteAppLink(code);
 }
 
 /** Voyage proposé par un code (nom, destination, dates, nombre de participants). */

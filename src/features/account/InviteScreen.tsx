@@ -4,10 +4,10 @@ import { View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
 import { useIsTripOnline, useSyncState } from '@/data/syncState';
-import { formatInviteCode, inviteAppLink } from '@/domain/sync';
+import { formatInviteCode } from '@/domain/sync';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { copyInviteCode, createInvite, shareInviteMessage, simulatedMembersOf } from '@/services/onlineTrips';
+import { copyInviteCode, createInvite, inviteLink, shareInviteMessage, simulatedMembersOf } from '@/services/onlineTrips';
 import { Button, Card, EmptyState, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { SyncStatusLine } from './SyncStatusLine';
@@ -72,7 +72,7 @@ export default function InviteScreen() {
     if (!code) return;
     const message = t('account.invite.shareMessage', {
       name: trip.name,
-      link: inviteAppLink(code),
+      link: inviteLink(code),
       code: formatInviteCode(code),
     });
     if (!(await shareInviteMessage(message))) await copy();

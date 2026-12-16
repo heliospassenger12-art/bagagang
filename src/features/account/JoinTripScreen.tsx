@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useSession } from '@/data/session';
-import { useSyncState } from '@/data/syncState';
+import { syncState, useSyncState } from '@/data/syncState';
 import { formatDateRange } from '@/domain/dates';
 import type { ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -19,7 +19,10 @@ export function JoinTripScreen() {
   const toast = useToast();
   const accountUserId = useSyncState((state) => state.accountUserId);
   const deviceUserId = useSession((state) => state.deviceUserId);
-  const [input, setInput] = useState(typeof params.code === 'string' ? params.code : '');
+  const pendingCode = useSyncState((state) => state.pendingInviteCode);
+  const [input, setInput] = useState(
+    typeof params.code === 'string' && params.code ? params.code : (pendingCode ?? ''),
+  );
   const [preview, setPreview] = useState<InvitePreview | null>(null);
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
@@ -62,6 +65,7 @@ export function JoinTripScreen() {
     setBusy(true);
     try {
       const tripId = await joinTripWithCode(input, me);
+      syncState.set({ pendingInviteCode: null });
       toast.show(t('account.join.joined'), { tone: 'success' });
       router.replace(`/trip/${tripId}`);
     } catch (failure) {

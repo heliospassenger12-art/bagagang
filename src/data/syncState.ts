@@ -32,6 +32,8 @@ export interface SyncState {
   uploadedFiles: string[];
   /** Augmente à chaque fichier reçu d'un autre téléphone (les images se rechargent). */
   filesVersion: number;
+  /** Code d'invitation reçu par lien, gardé pendant l'accueil et la connexion. */
+  pendingInviteCode: string | null;
   /** Changements locaux pas encore envoyés (gardés si l'app se ferme sans réseau). */
   outbox: OutboxEntry[];
   /** Par table de la base : heure serveur de la dernière ligne lue. */
@@ -54,6 +56,7 @@ const initialState: SyncState = {
   knownMembers: {},
   uploadedFiles: [],
   filesVersion: 0,
+  pendingInviteCode: null,
   outbox: [],
   cursors: {},
   deletionsCursor: null,
