@@ -194,7 +194,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
 - Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
-  min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage ; même partage que les goûts (privé par
+  min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
+  (`RangeSlider` de `@/ui`, crans ronds de `budgetScale` : cran 0 = pas de minimum, dernier cran = sans limite) ; même partage que les goûts (privé par
   défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
   maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau

@@ -49,6 +49,7 @@ export { InfoButton, type InfoButtonProps } from './InfoButton';
 export { MoreOptions, type MoreOptionsProps } from './MoreOptions';
 export { SoonBadge, type SoonBadgeProps } from './SoonBadge';
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
+export { RangeSlider, type RangeSliderProps } from './RangeSlider';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 
 // Privé / partagé

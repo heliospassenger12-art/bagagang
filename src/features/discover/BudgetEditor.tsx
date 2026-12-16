@@ -2,52 +2,48 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { budgetGuide } from '@/domain/budget';
-import { formatMoney, getCurrency, parseAmountInput, toMinor } from '@/domain/money';
+import { budgetGuide, budgetScale, budgetToSlider, sliderToBudget } from '@/domain/budget';
+import { formatMoney } from '@/domain/money';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { setMyBudget } from '@/services/discover';
 import { haptics } from '@/services/haptics';
-import { Button, Card, InfoButton, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Card, InfoButton, RangeSlider, Text, useTheme, useToast } from '@/ui';
 
 import { levelLabel, useTripBudget } from './useTripBudget';
 
-/** Texte d'un montant enregistré, pour pré-remplir un champ (« 450 » ou « 450,50 »). */
-function amountText(minor: number | null, currency: string): string {
-  if (minor === null) return '';
-  const { decimals } = getCurrency(currency);
-  const value = minor / 10 ** decimals;
-  return Number.isInteger(value) ? String(value) : value.toFixed(decimals).replace('.', ',');
-}
-
-/** « Mon budget » : minimum et maximum pour tout le séjour sur place, et les repères qui en découlent. */
+/** « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent. */
 export function BudgetEditor({ ctx }: { ctx: TripContext }) {
   const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
   const { mine, currency, days } = useTripBudget(ctx);
-  const [minText, setMinText] = useState(() => amountText(mine?.minMinor ?? null, currency));
-  const [maxText, setMaxText] = useState(() => amountText(mine?.maxMinor ?? null, currency));
-  const [error, setError] = useState<string | undefined>();
-  const symbol = getCurrency(currency).symbol;
+  // Échelle fixée à l'ouverture : elle ne bouge pas sous le doigt.
+  const [scale] = useState(() => budgetScale(currency, days, mine));
+  const [range, setRange] = useState(() => budgetToSlider(mine, scale));
 
-  const minMinor = parseAmountInput(minText, currency);
-  const maxMinor = parseAmountInput(maxText, currency);
+  const budget = sliderToBudget(range.low, range.high, scale);
+  const { minMinor, maxMinor } = budget;
   const guide = maxMinor !== null && maxMinor > 0 ? budgetGuide(maxMinor, currency, days) : null;
   const money = (minor: number) => formatMoney(minor, currency, { compact: true });
+  const rangeText =
+    minMinor !== null && maxMinor !== null
+      ? t('budget.range.both', { min: money(minMinor), max: money(maxMinor) })
+      : maxMinor !== null
+        ? t('budget.range.max', { max: money(maxMinor) })
+        : minMinor !== null
+          ? t('budget.range.min', { min: money(minMinor) })
+          : t('budget.range.none');
+
+  const describe = (step: number) => {
+    if (step <= 0) return t('budget.range.noMin');
+    if (step >= scale.steps) return t('budget.range.noLimit');
+    return money(scale.values[step]);
+  };
 
   const save = async () => {
-    if ((minText.trim() && minMinor === null) || (maxText.trim() && maxMinor === null)) {
-      setError(t('budget.unreadable'));
-      return;
-    }
-    if (minMinor !== null && maxMinor !== null && minMinor > maxMinor) {
-      setError(t('budget.invalid'));
-      return;
-    }
-    setError(undefined);
     try {
-      await setMyBudget(tripId, { minMinor, maxMinor }, me.id);
+      await setMyBudget(tripId, budget, me.id);
       haptics.success();
       toast.show(minMinor === null && maxMinor === null ? t('budget.cleared') : t('budget.saved'), { tone: 'success' });
     } catch (failure) {
@@ -67,33 +63,27 @@ export function BudgetEditor({ ctx }: { ctx: TripContext }) {
         <Text variant="footnote" tone="secondary">
           {t('budget.hint')}
         </Text>
-        <View style={[styles.row, { gap: spacing.sm }]}>
-          <TextField
-            label={t('budget.min')}
-            value={minText}
-            onChangeText={setMinText}
-            placeholder={t('budget.placeholder', { amount: money(toMinor(300, currency)) })}
-            keyboardType="decimal-pad"
-            right={<Text tone="secondary">{symbol}</Text>}
-            containerStyle={styles.flex}
-            testID="budget-min"
-          />
-          <TextField
-            label={t('budget.max')}
-            value={maxText}
-            onChangeText={setMaxText}
-            placeholder={t('budget.placeholder', { amount: money(toMinor(600, currency)) })}
-            keyboardType="decimal-pad"
-            right={<Text tone="secondary">{symbol}</Text>}
-            containerStyle={styles.flex}
-            testID="budget-max"
-          />
-        </View>
-        {error ? (
-          <Text variant="footnote" tone="danger" testID="budget-error">
-            {error}
+        <Text variant="title" weight="bold" testID="budget-range">
+          {rangeText}
+        </Text>
+        <RangeSlider
+          steps={scale.steps}
+          low={range.low}
+          high={range.high}
+          onChange={(low, high) => setRange({ low, high })}
+          describe={describe}
+          lowLabel={t('budget.min')}
+          highLabel={t('budget.max')}
+          testID="budget-slider"
+        />
+        <View style={styles.between}>
+          <Text variant="caption" tone="tertiary">
+            {money(0)}
           </Text>
-        ) : null}
+          <Text variant="caption" tone="tertiary">
+            {t('budget.range.noLimit')}
+          </Text>
+        </View>
         {guide ? (
           <Text variant="footnote" tone="secondary" testID="budget-guide">
             {t('budget.guide', {
@@ -115,6 +105,4 @@ export function BudgetEditor({ ctx }: { ctx: TripContext }) {
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  row: { flexDirection: 'row' },
-  flex: { flex: 1 },
 });

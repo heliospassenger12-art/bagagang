@@ -77,6 +77,8 @@ export const common = {
   },
   // Textes des composants réutilisables (src/ui).
   ui: {
+    increase: 'Augmenter',
+    decrease: 'Diminuer',
     confirm: 'Valider',
     chooseDate: 'Choisir une date',
     chooseTime: 'Choisir une heure',
