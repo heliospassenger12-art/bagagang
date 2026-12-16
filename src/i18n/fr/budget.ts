@@ -11,6 +11,7 @@ export const budget = {
     none: 'Pas de budget fixé',
     noMin: 'pas de minimum',
     noLimit: 'sans limite',
+    holdHint: 'Plus haut ? Gardez le doigt sur la poignée, tout à droite.',
   },
   save: 'Enregistrer',
   clear: 'Effacer',

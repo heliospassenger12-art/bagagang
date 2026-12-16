@@ -211,12 +211,15 @@ export function applyBudget<T extends { place: Pick<Place, 'price' | 'kind'> }>(
   return { list: [...fits, ...below, ...(showAll ? above : [])], hidden: showAll ? 0 : above.length };
 }
 
-/** Haut du curseur : 30 000 € par personne (au taux indicatif de l'app), puis un dernier cran « sans limite ». */
-const SLIDER_TOP_EUR = 30_000;
-/** Plus petit écart entre deux crans : 5 € (au taux indicatif). */
-const SLIDER_MIN_STEP_EUR = 5;
-/** Nombre de crans visés (assez fin, sans être pénible au doigt). */
-const SLIDER_STEPS = 100;
+/**
+ * Paliers du curseur, en euros (convertis au taux indicatif) : de 10 en 10 jusqu'à 1 000 €, puis de
+ * 50 en 50 jusqu'à 5 000 €, puis de 100 en 100 jusqu'à 30 000 €. Au-delà : « sans limite ».
+ */
+const SLIDER_TIERS_EUR = [
+  { step: 10, upTo: 1_000 },
+  { step: 50, upTo: 5_000 },
+  { step: 100, upTo: 30_000 },
+] as const;
 
 export interface BudgetScale {
   /**
@@ -226,40 +229,51 @@ export interface BudgetScale {
   values: number[];
   /** Nombre de crans (dernier indice de `values`). */
   steps: number;
+  /** Cran du haut du curseur au départ : 1 000 € (garder le doigt à droite fait monter plus haut). */
+  defaultWindow: number;
 }
 
-/** Arrondi « rond » vers le haut : 1, 2, 5 × 10ⁿ. */
-function niceStep(value: number): number {
+/** Montant « rond » le plus proche : 1, 2, 5 × 10ⁿ. */
+function roundNice(value: number): number {
   const power = 10 ** Math.floor(Math.log10(Math.max(value, 1e-9)));
   const unit = value / power;
-  return (unit <= 1 ? 1 : unit <= 2 ? 2 : unit <= 5 ? 5 : 10) * power;
+  return (unit < 1.5 ? 1 : unit < 3.5 ? 2 : unit < 7.5 ? 5 : 10) * power;
 }
 
 /**
- * Échelle du curseur de budget : de 0 à 30 000 € (converti dans la devise du voyage), puis « sans
- * limite ». Les crans sont serrés en bas (5 €, 10 €, 15 €…) et plus larges en haut (1 000 € puis
- * 5 000 €…), toujours sur des montants ronds : on règle finement un petit budget. L'échelle garde
- * un budget déjà enregistré qui ne tombe pas sur un cran.
+ * Échelle du curseur de budget, dans la devise du voyage : paliers de 10 €, 50 € puis 100 € (montants
+ * ronds), jusqu'à 30 000 €, puis « sans limite ». Un budget déjà enregistré qui ne tombe pas sur un
+ * cran devient un cran.
  */
 export function budgetScale(currency: CurrencyCode, budget?: TripBudget | null): BudgetScale {
   const { rateToEUR, decimals } = getCurrency(currency);
   const factor = 10 ** decimals;
-  const topMajor = SLIDER_TOP_EUR / rateToEUR;
-  const minStep = Math.max(1, niceStep(SLIDER_MIN_STEP_EUR / rateToEUR));
   const values: number[] = [0];
-  for (let i = 1; i <= SLIDER_STEPS; i++) {
-    const raw = topMajor * (i / SLIDER_STEPS) ** 3;
-    const step = Math.max(minStep, niceStep(raw / 12));
-    const minor = Math.round(Math.round(raw / step) * step * factor);
-    if (minor > values[values.length - 1]) values.push(minor);
+  let defaultWindow = 0;
+  for (const tier of SLIDER_TIERS_EUR) {
+    const step = Math.max(1, roundNice(tier.step / rateToEUR));
+    const upTo = Math.max(step, Math.round(tier.upTo / rateToEUR / step) * step);
+    let major = (Math.floor(values[values.length - 1] / factor / step) + 1) * step;
+    for (; major <= upTo; major += step) values.push(Math.round(major * factor));
+    if (tier.upTo === SLIDER_TIERS_EUR[0].upTo) defaultWindow = values.length - 1;
   }
+  const firstTierTop = values[defaultWindow];
   for (const stored of [budget?.minMinor, budget?.maxMinor]) {
     if (typeof stored === 'number' && stored > 0 && !values.includes(stored)) values.push(stored);
   }
   values.sort((a, b) => a - b);
+  defaultWindow = values.indexOf(firstTierTop);
   // Dernier cran : « sans limite ».
   values.push(values[values.length - 1] + 1);
-  return { values, steps: values.length - 1 };
+  return { values, steps: values.length - 1, defaultWindow };
+}
+
+/**
+ * Haut VISIBLE du curseur (son dernier cran affiché) : 1 000 € par défaut, ou assez pour montrer la
+ * fourchette réglée. Tout au bout de l'échelle, c'est « sans limite ».
+ */
+export function budgetWindow(scale: BudgetScale, range: { low: number; high: number }): number {
+  return Math.min(scale.steps, Math.max(scale.defaultWindow, range.high));
 }
 
 function nearestStep(minor: number, scale: BudgetScale): number {

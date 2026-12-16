@@ -195,8 +195,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
 - Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
   min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
-  (`RangeSlider` de `@/ui`, crans ronds de `budgetScale` de 0 à 30 000 € convertis dans la devise du voyage, fins en bas :
-  cran 0 = pas de minimum, dernier cran = sans limite) ; même partage que les goûts (privé par
+  (`RangeSlider` de `@/ui`, crans de `budgetScale` dans la devise du voyage : de 10 en 10 € jusqu'à 1 000 €, de 50 en 50
+  jusqu'à 5 000 €, de 100 en 100 jusqu'à 30 000 €, puis « sans limite » ; cran 0 = pas de minimum). Le curseur ne montre
+  d'abord que 0 – 1 000 € (`budgetWindow`) ; tenir la poignée de droite au bout (`onEdgeHold`) le fait monter doucement, puis
+  plus vite ; revenu sous 1 000 €, il reprend sa taille. Sans budget enregistré, rien n'est fixé avant d'y toucher ; même partage que les goûts (privé par
   défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
   maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
