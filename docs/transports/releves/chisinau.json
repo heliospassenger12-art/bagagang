@@ -1,0 +1,37 @@
+{
+  "city": "Chișinău",
+  "aliases": [
+    "chisinau",
+    "kichinev",
+    "kishinev"
+  ],
+  "networks": [
+    {
+      "name": "RTEC",
+      "operator": "Regia Transport Electric Chișinău (RTEC)",
+      "modes": [
+        "trolleybus"
+      ],
+      "url": "https://rtec.md/",
+      "fr": "La RTEC exploite le réseau de trolleybus de Chișinău, y compris la ligne 30 vers l'aéroport international.",
+      "source": "https://rtec.md/",
+      "apps": []
+    },
+    {
+      "name": "Parcul Urban de Autobuze (Autourban)",
+      "operator": "Întreprinderea Municipală Parcul Urban de Autobuze",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://autourban.md/en/despre-noi",
+      "fr": "L'entreprise municipale Parcul Urban de Autobuze exploite les lignes de bus urbaines et suburbaines de Chișinău.",
+      "source": "https://autourban.md/en/despre-noi",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Tranzy : désignée par la mairie (chisinau.md) comme plateforme de mobilité urbaine, pas par RTEC directement",
+    "Aucune app de billetterie officielle confirmée (eBilet Chisinau de Modeshift Inc. non confirmée par un site officiel)",
+    "Tranzy écartée à la relecture : app d’un agrégateur privé, pas de l’exploitant"
+  ]
+}

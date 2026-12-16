@@ -1,0 +1,31 @@
+{
+  "city": "Eindhoven",
+  "aliases": [
+    "eindhoven"
+  ],
+  "networks": [
+    {
+      "name": "Hermes (Bravo)",
+      "operator": "Hermes (Transdev), sous la marque Bravo de la province du Brabant",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.hermes.nl/nl/nieuws/hermes-rijdt-door-in-zuidoost-brabant-tot-de-zomer-van-2029",
+      "fr": "Hermes exploite les bus urbains d'Eindhoven (lignes 2 à 10, 12 et 14 à 17) et les bus régionaux du sud-est du Brabant sous la marque Bravo.",
+      "source": "https://www.hermes.nl/nl/vervoerbewijzen/aanbiedingen/buurtkadoos-een-warm-welkom-in-het-ov!",
+      "apps": [
+        {
+          "name": "Hermes OV",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/hermes-ov/id623491684",
+          "android": "https://play.google.com/store/apps/details?hl=en&id=com.equatior.hermes",
+          "developer": "Connexxion Nederland B.V. (App Store) / Connexxion Nederland N.V. (Google Play)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Page d'accueil hermes.nl non obtenue dans les résultats (page d'actualité retenue)",
+    "Hermes OV : dernière mise à jour visible de 2020 sur l'App Store, app possiblement peu maintenue ; aucune app Bravo dédiée trouvée"
+  ]
+}

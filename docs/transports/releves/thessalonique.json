@@ -1,0 +1,33 @@
+{
+  "city": "Thessalonique",
+  "aliases": ["thessalonique", "thessaloniki", "salonique"],
+  "networks": [
+    {
+      "name": "OASTH",
+      "operator": "OASTH (Organization of Urban Transportation of Thessaloniki), autorité : OSETH (Transport Authority of Thessaloniki S.A.)",
+      "modes": ["bus"],
+      "url": "https://www.oasth.gr/en/",
+      "fr": "L'OASTH exploite les lignes de bus urbaines et suburbaines de Thessalonique, dont les liaisons vers l'aéroport et le port.",
+      "source": "https://www.oasth.gr/en/service-lines/",
+      "apps": [
+        {
+          "name": "OSETH Bus",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/gr/app/oseth-bus/id6748433667",
+          "android": "https://play.google.com/store/apps/details?id=com.amco.city.thessaloniki",
+          "developer": "Transport Authority of Thessaloniki S.A."
+        }
+      ]
+    },
+    {
+      "name": "Métro de Thessalonique",
+      "operator": null,
+      "modes": ["metro"],
+      "url": "https://www.thessmetro.gr/en/?p=416",
+      "fr": "Le métro de Thessalonique compte 18 stations souterraines : 13 sur la ligne 1 et 5 sur l'extension vers Kalamaria.",
+      "source": "https://www.thessmetro.gr/en/?p=416",
+      "apps": []
+    }
+  ],
+  "failures": ["Exploitant du métro non confirmé par un résultat officiel", "Pas d'app officielle du métro trouvée", "L'ancienne app OASTH (iOS) est en fin de vie au profit d'OSETH Bus"]
+}

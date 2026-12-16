@@ -8,6 +8,27 @@ import type { CityTransit } from '@/domain/transport';
 
 export const CITY_TRANSIT: readonly CityTransit[] = [
   {
+    "key": "ajaccio",
+    "city": "Ajaccio",
+    "aliases": [
+      "aiacciu",
+      "ajaccio"
+    ],
+    "networks": [
+      {
+        "name": "CAPAMOVE (bus Muvistrada)",
+        "operator": "Communauté d'Agglomération du Pays Ajaccien (CAPA), exploité par Muvitarra (SPL)",
+        "modes": [
+          "bus",
+          "ferry"
+        ],
+        "url": "https://www.capamove.corsica/",
+        "summary": "Réseau du Pays Ajaccien : bus urbains Muvistrada, lignes des villages, navettes, transport à la demande, navette maritime Muvimare et téléphérique urbain Angelo.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "alicante",
     "city": "Alicante",
     "aliases": [
@@ -53,6 +74,53 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "athenes",
+    "city": "Athènes",
+    "aliases": [
+      "athenes",
+      "athens",
+      "athina"
+    ],
+    "networks": [
+      {
+        "name": "OASA",
+        "operator": "OASA (Athens Urban Transport Organization) ; bus et trolleybus exploités par OSY S.A., métro et tram par STASY S.A.",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.oasa.gr/en/",
+        "summary": "L'OASA organise le réseau urbain d'Athènes : métro, tramway, bus et trolleybus.",
+        "apps": [
+          {
+            "name": "OASA Telematics",
+            "role": "planner",
+            "ios": "https://apps.apple.com/us/app/oasa-telematics/id1104863353",
+            "android": "https://play.google.com/store/apps/details?id=com.att.android.tfa"
+          },
+          {
+            "name": "ATH.ENA GO",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/cy/app/ath-ena-go/id6736513161",
+            "android": "https://play.google.com/store/apps/details?id=gr.oasa.athenago.user"
+          }
+        ]
+      },
+      {
+        "name": "STASY",
+        "operator": "STASY S.A. (Urban Rail Transport S.A.)",
+        "modes": [
+          "metro",
+          "tram"
+        ],
+        "url": "https://www.stasy.gr/en/",
+        "summary": "STASY exploite les trois lignes de métro d'Athènes et les lignes de tramway T6 et T7.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "bale-mulhouse",
     "city": "Bâle-Mulhouse",
     "aliases": [
@@ -91,6 +159,59 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         ],
         "url": "https://www.solea.info/se-deplacer/nos-moyens-de-transport",
         "summary": "Le réseau Soléa de Mulhouse Alsace Agglomération : 3 lignes de tramway, 1 ligne de tram-train vers Thann et 25 lignes de bus et cars.",
+        "apps": [
+          {
+            "name": "Soléa",
+            "role": "planner",
+            "ios": "https://apps.apple.com/fr/app/sol%C3%A9a/id557849277",
+            "android": "https://play.google.com/store/apps/details?id=fr.nartex.solea"
+          },
+          {
+            "name": "m2A Mobilités",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/fr/app/m2a-mobilit%C3%A9s/id6796633237",
+            "android": "https://play.google.com/store/apps/details?id=m2a.mobilites"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bastia",
+    "city": "Bastia",
+    "aliases": [
+      "bastia"
+    ],
+    "networks": [
+      {
+        "name": "ViaBastia",
+        "operator": "Communauté d'Agglomération de Bastia (CAB)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://bastia-agglomeration.corsica/viabastia-cab",
+        "summary": "Réseau de bus de la Communauté d'Agglomération de Bastia : lignes régulières, ligne de nuit et navettes, avec horaires par arrêt et par ligne et carte en temps réel.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "belgrade",
+    "city": "Belgrade",
+    "aliases": [
+      "belgrade",
+      "beograd"
+    ],
+    "networks": [
+      {
+        "name": "GSP Beograd",
+        "operator": "JKP GSP Beograd (Sekretarijat za javni prevoz, Ville de Belgrade)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.gsp.rs/dnevne_linije.aspx",
+        "summary": "Le réseau urbain de Belgrade : lignes de tramway, de trolleybus et de bus de jour, plus des bus de nuit.",
         "apps": []
       }
     ]
@@ -125,6 +246,34 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/bvg-tickets-train-bus-tram/id1232772818",
             "android": "https://play.google.com/store/apps/details?id=de.bvg.ticket"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "berne",
+    "city": "Berne",
+    "aliases": [
+      "bern",
+      "berne"
+    ],
+    "networks": [
+      {
+        "name": "BERNMOBIL",
+        "operator": "BERNMOBIL AG",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.bernmobil.ch/de/fahrplan-netz/fahrplan-nach-linien",
+        "summary": "Le réseau BERNMOBIL : trams, trolleybus et bus sur 34 lignes et 336 arrêts dans la ville de Berne et son agglomération.",
+        "apps": [
+          {
+            "name": "öV Plus",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/ch/app/%C3%B6v-plus/id342335298",
+            "android": "https://play.google.com/store/apps/details?id=ch.glue.android.mezi"
           }
         ]
       }
@@ -195,6 +344,33 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "bologne",
+    "city": "Bologne",
+    "aliases": [
+      "bologna",
+      "bologne"
+    ],
+    "networks": [
+      {
+        "name": "TPER",
+        "operator": "TPER - Trasporto Passeggeri Emilia-Romagna S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.tper.it/",
+        "summary": "Réseau de bus urbains de Bologne (aussi Ferrare et Imola), avec calcul d'itinéraire, horaires et arrivées en temps réel (Hellobus).",
+        "apps": [
+          {
+            "name": "Roger",
+            "role": "both",
+            "ios": "https://apps.apple.com/it/app/roger-emilia-romagna/id1444734244",
+            "android": "https://play.google.com/store/apps/details?id=net.pluservice.roger"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "bordeaux",
     "city": "Bordeaux",
     "aliases": [
@@ -252,6 +428,81 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "bruxelles",
+    "city": "Bruxelles",
+    "aliases": [
+      "brussel",
+      "brussels",
+      "bruxelles"
+    ],
+    "networks": [
+      {
+        "name": "STIB-MIVB",
+        "operator": "Société des Transports Intercommunaux de Bruxelles (STIB-MIVB)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.stib-mivb.be/home",
+        "summary": "Le réseau de la STIB à Bruxelles : 4 lignes de métro, 18 lignes de tram et 53 lignes de bus, avec un seul titre de transport pour tous les modes.",
+        "apps": [
+          {
+            "name": "STIB-MIVB",
+            "role": "both",
+            "ios": "https://apps.apple.com/us/app/stib-mivb/id1325048789",
+            "android": "https://play.google.com/store/apps/details?id=be.stib.mivb.mobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bucarest",
+    "city": "Bucarest",
+    "aliases": [
+      "bucarest",
+      "bucharest",
+      "bucuresti"
+    ],
+    "networks": [
+      {
+        "name": "STB",
+        "operator": "Societatea de Transport Bucuresti STB SA",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://www.stbsa.ro/eng/unitati_exploatare_eng",
+        "summary": "La STB exploite le réseau de surface de Bucarest : bus, tramways et trolleybus.",
+        "apps": [
+          {
+            "name": "Info Transport București",
+            "role": "planner",
+            "ios": "https://apps.apple.com/ro/app/info-transport-bucharest/id1454773234",
+            "android": "https://play.google.com/store/apps/details?id=ro.stbsa"
+          },
+          {
+            "name": "Bilet TB",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/ro/app/bilet-tb/id1642922884",
+            "android": "https://play.google.com/store/apps/details?id=ro.stbsa.ticketing"
+          }
+        ]
+      },
+      {
+        "name": "Metrorex",
+        "operator": "Metrorex",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.metrorex.ro/",
+        "summary": "Metrorex exploite le métro de Bucarest et ses magistrales.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "budapest",
     "city": "Budapest",
     "aliases": [
@@ -276,6 +527,108 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "android": "https://play.google.com/store/apps/details?id=hu.webvalto.bkkfutar"
           }
         ]
+      }
+    ]
+  },
+  {
+    "key": "catane",
+    "city": "Catane",
+    "aliases": [
+      "catane",
+      "catania"
+    ],
+    "networks": [
+      {
+        "name": "AMTS Catania",
+        "operator": "AMTS - Azienda Metropolitana Trasporti e Sosta Catania",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.amts.ct.it/percorsi-e-orari",
+        "summary": "Réseau de bus urbain de Catane et de quelques communes voisines, avec la navette aéroport Alibus et le bus AMTS Metro Shuttle.",
+        "apps": [
+          {
+            "name": "AMTS Smart Ticketing",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/it/app/amts-smart-ticketing/id6474297769",
+            "android": "https://play.google.com/store/apps/details?id=it.amts.mobile.customer"
+          }
+        ]
+      },
+      {
+        "name": "Metropolitana di Catania (FCE)",
+        "operator": "Ferrovia Circumetnea (FCE)",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.circumetnea.it/le-nostre-linee/",
+        "summary": "Le métro de Catane, exploité par la Ferrovia Circumetnea, qui gère aussi des lignes extra-urbaines.",
+        "apps": [
+          {
+            "name": "FCE Catania",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/us/app/fce-catania/id1640516969",
+            "android": "https://play.google.com/store/apps/details?id=it.fce.mobile.customer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "charleroi",
+    "city": "Charleroi",
+    "aliases": [
+      "charleroi"
+    ],
+    "networks": [
+      {
+        "name": "TEC Charleroi",
+        "operator": "Opérateur de Transport de Wallonie (TEC)",
+        "modes": [
+          "metro",
+          "bus"
+        ],
+        "url": "https://www.letec.be/View/Plans_du_reseau/1068",
+        "summary": "Le réseau TEC de Charleroi : lignes de métro léger M1 à M4 et lignes de bus urbaines, dont les navettes Aérobus vers l'aéroport.",
+        "apps": [
+          {
+            "name": "TEC",
+            "role": "both",
+            "ios": "https://apps.apple.com/us/app/tec/id1438618535",
+            "android": "https://play.google.com/store/apps/details?id=be.otw.tecmobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "chisinau",
+    "city": "Chișinău",
+    "aliases": [
+      "chisinau",
+      "kichinev",
+      "kishinev"
+    ],
+    "networks": [
+      {
+        "name": "RTEC",
+        "operator": "Regia Transport Electric Chișinău (RTEC)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://rtec.md/",
+        "summary": "La RTEC exploite le réseau de trolleybus de Chișinău, y compris la ligne 30 vers l'aéroport international.",
+        "apps": []
+      },
+      {
+        "name": "Parcul Urban de Autobuze (Autourban)",
+        "operator": "Întreprinderea Municipală Parcul Urban de Autobuze",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://autourban.md/en/despre-noi",
+        "summary": "L'entreprise municipale Parcul Urban de Autobuze exploite les lignes de bus urbaines et suburbaines de Chișinău.",
+        "apps": []
       }
     ]
   },
@@ -523,6 +876,32 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "eindhoven",
+    "city": "Eindhoven",
+    "aliases": [
+      "eindhoven"
+    ],
+    "networks": [
+      {
+        "name": "Hermes (Bravo)",
+        "operator": "Hermes (Transdev), sous la marque Bravo de la province du Brabant",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.hermes.nl/nl/nieuws/hermes-rijdt-door-in-zuidoost-brabant-tot-de-zomer-van-2029",
+        "summary": "Hermes exploite les bus urbains d'Eindhoven (lignes 2 à 10, 12 et 14 à 17) et les bus régionaux du sud-est du Brabant sous la marque Bravo.",
+        "apps": [
+          {
+            "name": "Hermes OV",
+            "role": "planner",
+            "ios": "https://apps.apple.com/us/app/hermes-ov/id623491684",
+            "android": "https://play.google.com/store/apps/details?id=com.equatior.hermes"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "faro",
     "city": "Faro",
     "aliases": [
@@ -536,6 +915,43 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
         ],
         "url": "https://www.proximo.pt/pt/schedule/circuito-2/",
         "summary": "Les bus urbains de Faro, avec horaires par ligne et informations en temps réel sur le site.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "florence",
+    "city": "Florence",
+    "aliases": [
+      "firenze",
+      "florence"
+    ],
+    "networks": [
+      {
+        "name": "Autolinee Toscane (at bus)",
+        "operator": "Autolinee Toscane S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.at-bus.it/it/linee-e-orari/firenze",
+        "summary": "Bus urbains de Florence ; le même billet Autolinee Toscane est valable dans les bus et le tramway.",
+        "apps": [
+          {
+            "name": "at bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/it/app/at-bus/id1636455849",
+            "android": "https://play.google.com/store/apps/details?id=com.ratp.toscane"
+          }
+        ]
+      },
+      {
+        "name": "Tramvia di Firenze",
+        "operator": "GEST S.p.A.",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://en.gestramvia.com/orari",
+        "summary": "Tramway de Florence : ligne T1 (Villa Costanza à Scandicci – Careggi Ospedale) et ligne T2 (aéroport de Peretola – San Marco Università).",
         "apps": []
       }
     ]
@@ -565,6 +981,41 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/us/app/rmvgo/id1621720603",
             "android": "https://play.google.com/store/apps/details?id=com.cubic.rmvgo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "geneve",
+    "city": "Genève",
+    "aliases": [
+      "geneve",
+      "genf",
+      "ginevra"
+    ],
+    "networks": [
+      {
+        "name": "tpg",
+        "operator": "Transports publics genevois",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.tpg.ch/de",
+        "summary": "Le réseau des Transports publics genevois : 74 lignes, dont 5 de tram, 6 de trolleybus et 63 de bus, plus le réseau de nuit Noctambus et des lignes transfrontalières vers la France.",
+        "apps": [
+          {
+            "name": "tpg+",
+            "role": "both",
+            "ios": "https://apps.apple.com/fr/app/tpg/id1449846800",
+            "android": "https://play.google.com/store/apps/details?id=ch.tpg.boldor"
+          },
+          {
+            "name": "tpg",
+            "role": "both",
+            "ios": "https://apps.apple.com/fr/app/tpg/id421132153",
+            "android": "https://play.google.com/store/apps/details?id=ch.tpg.android"
           }
         ]
       }
@@ -660,6 +1111,90 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "istanbul",
+    "city": "Istanbul",
+    "aliases": [
+      "istanbul"
+    ],
+    "networks": [
+      {
+        "name": "Metro İstanbul",
+        "operator": "Metro İstanbul San. ve Tic. A.Ş.",
+        "modes": [
+          "metro",
+          "tram",
+          "funicular"
+        ],
+        "url": "https://www.metro.istanbul/",
+        "summary": "Metro İstanbul exploite les lignes de métro (M1 à M9), de tramway, les funiculaires et les téléphériques d'Istanbul.",
+        "apps": [
+          {
+            "name": "Metro İstanbul",
+            "role": "planner",
+            "ios": "https://apps.apple.com/tr/app/metro-i-stanbul/id570644574",
+            "android": "https://play.google.com/store/apps/details?id=com.spexco.flexcoder.ulasim.activities"
+          },
+          {
+            "name": "İstanbulkart - Dijital Hesabım (İstanbulkart Mobil)",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/tr/app/i-stanbulkart-dijital-hesab%C4%B1m/id1352307391",
+            "android": "https://play.google.com/store/apps/details?id=com.belbim.istanbulkart"
+          }
+        ]
+      },
+      {
+        "name": "İETT",
+        "operator": "İETT (İstanbul Elektrik Tramvay ve Tünel İşletmeleri Genel Müdürlüğü)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://iett.istanbul/icerik/Metrobus-Lines",
+        "summary": "L'İETT exploite les bus et le Metrobüs d'Istanbul.",
+        "apps": [
+          {
+            "name": "Otobüsüm Nerede",
+            "role": "planner",
+            "ios": "https://apps.apple.com/us/app/otob%C3%BCs%C3%BCm-nerede/id1600651996",
+            "android": "https://play.google.com/store/apps/details?id=com.iett.otobusumnerede"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "larnaca",
+    "city": "Larnaca",
+    "aliases": [
+      "larnaca",
+      "larnaka"
+    ],
+    "networks": [
+      {
+        "name": "Cyprus Public Transport (CPT)",
+        "operator": "Cyprus Public Transport Services and Operations Ltd",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://publictransport.com.cy/whoweare/page/who-we-are",
+        "summary": "Cyprus Public Transport exploite depuis 2020 le réseau de bus de Nicosie et de Larnaca.",
+        "apps": [
+          {
+            "name": "Pame App",
+            "role": "both",
+            "ios": "https://apps.apple.com/cy/app/pame-app/id1517815656",
+            "android": "https://play.google.com/store/apps/details?id=app.meep.cyprus.pame"
+          },
+          {
+            "name": "Cyprus Bus",
+            "role": "planner",
+            "ios": "https://apps.apple.com/cy/app/cyprus-bus/id1384885081",
+            "android": "https://play.google.com/store/apps/details?id=com.gmv.cyprusbus2"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "lille",
     "city": "Lille",
     "aliases": [
@@ -710,6 +1245,51 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/si/app/urbana/id1608543324",
             "android": "https://play.google.com/store/apps/details?id=com.margento.urbanaplus"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "luxembourg",
+    "city": "Luxembourg",
+    "aliases": [
+      "letzebuerg",
+      "luxembourg",
+      "luxemburg"
+    ],
+    "networks": [
+      {
+        "name": "AVL",
+        "operator": "Ville de Luxembourg (Autobus de la Ville de Luxembourg)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.vdl.lu/en/getting-around/bus/routes-and-maps/luxembourg-city-buses",
+        "summary": "Le réseau de bus de la Ville de Luxembourg : 30 lignes régulières, dont 21 exploitées directement par les AVL, plus des lignes de nuit, reliant chaque quartier à la Gare ou à la Ville-Haute.",
+        "apps": [
+          {
+            "name": "Mobilitéit (ex-mobiliteit.lu)",
+            "role": "planner",
+            "ios": "https://apps.apple.com/lu/app/mobiliteit-lu/id434829995",
+            "android": "https://play.google.com/store/apps/details?id=de.hafas.android.cdt"
+          }
+        ]
+      },
+      {
+        "name": "Luxtram",
+        "operator": "Luxtram",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://www.luxtram.lu/a-propos-de-luxtram/",
+        "summary": "Une ligne de tramway de 16 km et 24 stations, de Luxexpo au centre-ville jusqu'à l'aéroport du Findel.",
+        "apps": [
+          {
+            "name": "Mobilitéit (ex-mobiliteit.lu)",
+            "role": "planner",
+            "ios": "https://apps.apple.com/lu/app/mobiliteit-lu/id434829995",
+            "android": "https://play.google.com/store/apps/details?id=de.hafas.android.cdt"
           }
         ]
       }
@@ -837,6 +1417,33 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/es/app/metro-de-m%C3%A1laga-oficial/id1016412900",
             "android": "https://play.google.com/store/apps/details?id=com.metromalaga"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "malte",
+    "city": "Malte",
+    "aliases": [
+      "malta",
+      "malte"
+    ],
+    "networks": [
+      {
+        "name": "Malta Public Transport",
+        "operator": "Malta Public Transport Services (Operations) Limited",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.publictransport.com.mt/",
+        "summary": "Le réseau national de bus qui dessert toute l'île de Malte et Gozo.",
+        "apps": [
+          {
+            "name": "Tallinja",
+            "role": "both",
+            "ios": "https://apps.apple.com/mu/app/tallinja-plan-your-bus-trip/id1074287322",
+            "android": "https://play.google.com/store/apps/details?id=com.mpt.tallinjaapp"
           }
         ]
       }
@@ -1024,6 +1631,36 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "naples",
+    "city": "Naples",
+    "aliases": [
+      "naples",
+      "napoli"
+    ],
+    "networks": [
+      {
+        "name": "ANM",
+        "operator": "ANM - Azienda Napoletana Mobilità S.p.A.",
+        "modes": [
+          "metro",
+          "funicular",
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.anm.it/",
+        "summary": "Réseau urbain de Naples : métro lignes 1 et 6, quatre funiculaires, tramways, bus et trolleybus.",
+        "apps": [
+          {
+            "name": "ANM GO",
+            "role": "both",
+            "ios": "https://apps.apple.com/it/app/anm-go/id6450173718",
+            "android": "https://play.google.com/store/apps/details?id=it.anm.anm"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "nice",
     "city": "Nice",
     "aliases": [
@@ -1115,6 +1752,62 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "pise",
+    "city": "Pise",
+    "aliases": [
+      "pisa",
+      "pise"
+    ],
+    "networks": [
+      {
+        "name": "Autolinee Toscane (at bus)",
+        "operator": "Autolinee Toscane S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.at-bus.it/it/linee-e-orari/pisa",
+        "summary": "Bus urbains et suburbains de Pise, dont la ligne vers le littoral (Tirrenia, Calambrone).",
+        "apps": [
+          {
+            "name": "at bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/it/app/at-bus/id1636455849",
+            "android": "https://play.google.com/store/apps/details?id=com.ratp.toscane"
+          }
+        ]
+      },
+      {
+        "name": "Pisamover",
+        "operator": "Pisamover S.p.A.",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://m.pisa-mover.com/en/about-us/",
+        "summary": "Navette automatique (people mover) entre l'aéroport Galileo Galilei et la gare centrale de Pise.",
+        "apps": []
+      }
+    ]
+  },
+  {
+    "key": "podgorica",
+    "city": "Podgorica",
+    "aliases": [
+      "podgorica"
+    ],
+    "networks": [
+      {
+        "name": "Gradski saobraćaj Podgorica",
+        "operator": "RJ Linijski prevoz Glavnog grada (Glavni grad Podgorica)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://podgorica.me/stranice/gradski-saobracaj",
+        "summary": "Lignes de bus urbaines et suburbaines exploitées par la ville de Podgorica.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "porto",
     "city": "Porto",
     "aliases": [
@@ -1185,6 +1878,27 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "pristina",
+    "city": "Pristina",
+    "aliases": [
+      "prishtina",
+      "prishtine",
+      "pristina"
+    ],
+    "networks": [
+      {
+        "name": "Trafiku Urban",
+        "operator": "Trafiku Urban (Municipalité de Pristina)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://trafikurban-pr.com/2022/",
+        "summary": "La compagnie municipale Trafiku Urban exploite les lignes de bus de Pristina, dont la ligne 1A vers l'aéroport.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "reykjavik",
     "city": "Reykjavik",
     "aliases": [
@@ -1238,6 +1952,32 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "sarajevo",
+    "city": "Sarajevo",
+    "aliases": [
+      "sarajevo"
+    ],
+    "networks": [
+      {
+        "name": "GRAS",
+        "operator": "KJKP GRAS Sarajevo",
+        "modes": [
+          "tram"
+        ],
+        "url": "https://gras.ba/sektori/",
+        "summary": "La compagnie municipale GRAS exploite les lignes de tramway et de trolleybus de Sarajevo.",
+        "apps": [
+          {
+            "name": "Javni Prevoz KS",
+            "role": "tickets",
+            "ios": "https://apps.apple.com/ba/app/javni-prevoz-ks/id1642530373",
+            "android": "https://play.google.com/store/apps/details?id=org.msks.ticketsMobileApp"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "seville",
     "city": "Séville",
     "aliases": [
@@ -1277,6 +2017,62 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "both",
             "ios": "https://apps.apple.com/es/app/metro-de-sevilla/id1524252691",
             "android": "https://play.google.com/store/apps/details?id=com.opinno.metrosevilla"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "skopje",
+    "city": "Skopje",
+    "aliases": [
+      "skopje",
+      "skoplje"
+    ],
+    "networks": [
+      {
+        "name": "JSP Skopje",
+        "operator": "JSP Skopje (Javno soobraḱajno pretprijatie Skopje)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://skopjebus.mk/en/linii/",
+        "summary": "L'entreprise publique JSP exploite les lignes de bus urbaines, suburbaines et de nuit de Skopje.",
+        "apps": [
+          {
+            "name": "Skopska",
+            "role": "both",
+            "ios": "https://apps.apple.com/mk/app/skopska/id1616849096",
+            "android": "https://play.google.com/store/apps/details?id=com.margento.jsp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "sofia",
+    "city": "Sofia",
+    "aliases": [
+      "sofia",
+      "sofiya"
+    ],
+    "networks": [
+      {
+        "name": "Sofia Traffic (Centre de mobilité urbaine)",
+        "operator": "Centre de mobilité urbaine (Център за градска мобилност / Sofia Urban Mobility Centre)",
+        "modes": [
+          "metro",
+          "tram",
+          "bus"
+        ],
+        "url": "https://sofiatraffic.bg/en/common",
+        "summary": "Le Centre de mobilité urbaine gère le transport public de Sofia : métro, tramways, trolleybus et bus, avec horaires sur sofiatraffic.bg.",
+        "apps": [
+          {
+            "name": "Sofia2Go",
+            "role": "both",
+            "ios": "https://apps.apple.com/bg/app/sofia2go/id6747072901",
+            "android": "https://play.google.com/store/apps/details?id=com.sofiatraffic.sofiago"
           }
         ]
       }
@@ -1422,6 +2218,43 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "thessalonique",
+    "city": "Thessalonique",
+    "aliases": [
+      "salonique",
+      "thessaloniki",
+      "thessalonique"
+    ],
+    "networks": [
+      {
+        "name": "OASTH",
+        "operator": "OASTH (Organization of Urban Transportation of Thessaloniki), autorité : OSETH (Transport Authority of Thessaloniki S.A.)",
+        "modes": [
+          "bus"
+        ],
+        "url": "https://www.oasth.gr/en/",
+        "summary": "L'OASTH exploite les lignes de bus urbaines et suburbaines de Thessalonique, dont les liaisons vers l'aéroport et le port.",
+        "apps": [
+          {
+            "name": "OSETH Bus",
+            "role": "both",
+            "ios": "https://apps.apple.com/gr/app/oseth-bus/id6748433667",
+            "android": "https://play.google.com/store/apps/details?id=com.amco.city.thessaloniki"
+          }
+        ]
+      },
+      {
+        "name": "Métro de Thessalonique",
+        "modes": [
+          "metro"
+        ],
+        "url": "https://www.thessmetro.gr/en/?p=416",
+        "summary": "Le métro de Thessalonique compte 18 stations souterraines : 13 sur la ligne 1 et 5 sur l'extension vers Kalamaria.",
+        "apps": []
+      }
+    ]
+  },
+  {
     "key": "toulon",
     "city": "Toulon",
     "aliases": [
@@ -1554,6 +2387,35 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
     ]
   },
   {
+    "key": "venise",
+    "city": "Venise",
+    "aliases": [
+      "venezia",
+      "venice",
+      "venise"
+    ],
+    "networks": [
+      {
+        "name": "ACTV",
+        "operator": "ACTV (groupe AVM, Azienda Veneziana della Mobilità S.p.A.)",
+        "modes": [
+          "bus",
+          "tram"
+        ],
+        "url": "https://actv.avmspa.it/it/content/home-actv",
+        "summary": "Réseau de Venise : bateaux (vaporetti) vers le centre historique et les îles de la lagune, bus urbains (Mestre, Lido, Pellestrina, Aerobus), trams T1 et T2 entre Mestre, Venise et Marghera.",
+        "apps": [
+          {
+            "name": "AVM Venezia Official App",
+            "role": "both",
+            "ios": "https://apps.apple.com/us/app/avm-venezia-official-app/id1051672947",
+            "android": "https://play.google.com/store/apps/details?id=net.pluservice.Actv"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "key": "vienne",
     "city": "Vienne",
     "aliases": [
@@ -1634,6 +2496,35 @@ export const CITY_TRANSIT: readonly CityTransit[] = [
             "role": "tickets",
             "ios": "https://apps.apple.com/us/app/moj-zet/id6447687095",
             "android": "https://play.google.com/store/apps/details?id=com.zetmobile"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "zurich",
+    "city": "Zurich",
+    "aliases": [
+      "zuerich",
+      "zuri",
+      "zurich"
+    ],
+    "networks": [
+      {
+        "name": "VBZ (ZVV)",
+        "operator": "Verkehrsbetriebe Zürich (VBZ), au sein du Zürcher Verkehrsverbund (ZVV)",
+        "modes": [
+          "tram",
+          "bus"
+        ],
+        "url": "https://www.stadt-zuerich.ch/vbz/de.html",
+        "summary": "Le réseau des VBZ à Zurich : lignes de tram, de trolleybus, de bus urbains et de bus de quartier, en correspondance avec les bus régionaux, les CarPostal et le S-Bahn.",
+        "apps": [
+          {
+            "name": "ZVV",
+            "role": "both",
+            "ios": "https://apps.apple.com/ch/app/zvv/id1446767437",
+            "android": "https://play.google.com/store/apps/details?id=ch.mnc.zvv.oneapp"
           }
         ]
       }

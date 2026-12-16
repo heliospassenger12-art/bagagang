@@ -1,0 +1,36 @@
+{
+  "city": "Florence",
+  "aliases": ["florence", "firenze"],
+  "networks": [
+    {
+      "name": "Autolinee Toscane (at bus)",
+      "operator": "Autolinee Toscane S.p.A.",
+      "modes": ["bus"],
+      "url": "https://www.at-bus.it/it/linee-e-orari/firenze",
+      "fr": "Bus urbains de Florence ; le même billet Autolinee Toscane est valable dans les bus et le tramway.",
+      "source": "https://www.at-bus.it/it/linee-e-orari/firenze",
+      "apps": [
+        {
+          "name": "at bus",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/it/app/at-bus/id1636455849",
+          "android": "https://play.google.com/store/apps/details?id=com.ratp.toscane&hl=en_US",
+          "developer": "Autolinee Toscane S.p.A."
+        }
+      ]
+    },
+    {
+      "name": "Tramvia di Firenze",
+      "operator": "GEST S.p.A.",
+      "modes": ["tram"],
+      "url": "https://en.gestramvia.com/orari",
+      "fr": "Tramway de Florence : ligne T1 (Villa Costanza à Scandicci – Careggi Ospedale) et ligne T2 (aéroport de Peretola – San Marco Università).",
+      "source": "https://en.gestramvia.com/linea-t1",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Tramvia : le site GEST renvoie vers l'app Nugo pour les billets, mais aucune fiche store avec développeur n'a été vérifiée ; non retenue.",
+    "Ligne T2 : terminus confirmés seulement via https://www.at-bus.it/it/linee-e-orari/firenze-urbano-t2, pas sur gestramvia.com."
+  ]
+}

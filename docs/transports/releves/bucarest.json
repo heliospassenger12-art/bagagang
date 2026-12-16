@@ -1,0 +1,40 @@
+{
+  "city": "Bucarest",
+  "aliases": ["bucarest", "bucuresti", "bucharest"],
+  "networks": [
+    {
+      "name": "STB",
+      "operator": "Societatea de Transport Bucuresti STB SA",
+      "modes": ["bus", "tram", "trolleybus"],
+      "url": "https://www.stbsa.ro/eng/unitati_exploatare_eng",
+      "fr": "La STB exploite le réseau de surface de Bucarest : bus, tramways et trolleybus.",
+      "source": "https://www.stbsa.ro/eng/statistici_eng",
+      "apps": [
+        {
+          "name": "Info Transport București",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ro/app/info-transport-bucharest/id1454773234",
+          "android": "https://play.google.com/store/apps/details?id=ro.stbsa&hl=en_US",
+          "developer": "Societatea de Transport Bucuresti STB SA"
+        },
+        {
+          "name": "Bilet TB",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ro/app/bilet-tb/id1642922884?l=ro",
+          "android": "https://play.google.com/store/apps/details?id=ro.stbsa.ticketing&hl=en_US",
+          "developer": "Societatea de Transport Bucuresti STB SA"
+        }
+      ]
+    },
+    {
+      "name": "Metrorex",
+      "operator": "Metrorex",
+      "modes": ["metro"],
+      "url": "https://www.metrorex.ro/",
+      "fr": "Metrorex exploite le métro de Bucarest et ses magistrales.",
+      "source": "https://www.metrorex.ro/despre-metrorex",
+      "apps": []
+    }
+  ],
+  "failures": ["Aucune app officielle Metrorex trouvée (seulement des apps tierces)"]
+}

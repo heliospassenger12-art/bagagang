@@ -1,0 +1,34 @@
+{
+  "city": "Bruxelles",
+  "aliases": [
+    "bruxelles",
+    "brussel",
+    "brussels"
+  ],
+  "networks": [
+    {
+      "name": "STIB-MIVB",
+      "operator": "Société des Transports Intercommunaux de Bruxelles (STIB-MIVB)",
+      "modes": [
+        "metro",
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.stib-mivb.be/home",
+      "fr": "Le réseau de la STIB à Bruxelles : 4 lignes de métro, 18 lignes de tram et 53 lignes de bus, avec un seul titre de transport pour tous les modes.",
+      "source": "https://www.stib-mivb.be/about-stib-mivb/discover-our-network-and-vehicles",
+      "apps": [
+        {
+          "name": "STIB-MIVB",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/stib-mivb/id1325048789",
+          "android": "https://play.google.com/store/apps/details?id=be.stib.mivb.mobile",
+          "developer": "STIB-MIVB"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Floya (brussels.stib_mivb.floya) non retenue : développeur non confirmé dans les résultats"
+  ]
+}

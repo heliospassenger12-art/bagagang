@@ -1,0 +1,24 @@
+{
+  "city": "Pristina",
+  "aliases": [
+    "pristina",
+    "prishtina",
+    "prishtine"
+  ],
+  "networks": [
+    {
+      "name": "Trafiku Urban",
+      "operator": "Trafiku Urban (Municipalité de Pristina)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://trafikurban-pr.com/2022/",
+      "fr": "La compagnie municipale Trafiku Urban exploite les lignes de bus de Pristina, dont la ligne 1A vers l'aéroport.",
+      "source": "https://trafikurban-pr.com/2022/orari-dhe-linjat/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "App 'Trafiku Urban' (https://apps.apple.com/us/app/trafiku-urban/id1192711894, https://play.google.com/store/apps/details?id=es.appbit.prishtinabuses) non retenue : le site officiel (https://trafikurban-pr.com/2022/ebus/) évoque une app de localisation des bus sans en donner le nom ni le développeur (Appbites / Sigma Technology SEE)."
+  ]
+}

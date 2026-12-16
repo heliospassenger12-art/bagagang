@@ -1,0 +1,34 @@
+{
+  "city": "Berne",
+  "aliases": [
+    "berne",
+    "bern"
+  ],
+  "networks": [
+    {
+      "name": "BERNMOBIL",
+      "operator": "BERNMOBIL AG",
+      "modes": [
+        "tram",
+        "trolleybus",
+        "bus"
+      ],
+      "url": "https://www.bernmobil.ch/de/fahrplan-netz/fahrplan-nach-linien",
+      "fr": "Le réseau BERNMOBIL : trams, trolleybus et bus sur 34 lignes et 336 arrêts dans la ville de Berne et son agglomération.",
+      "source": "https://www.bernmobil.ch/de/fahrzeugpark",
+      "apps": [
+        {
+          "name": "öV Plus",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ch/app/%C3%B6v-plus/id342335298",
+          "android": "https://play.google.com/store/apps/details?id=ch.glue.android.mezi&hl=en_US",
+          "developer": "BERNMOBIL AG"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Page d'accueil de bernmobil.ch non obtenue dans les résultats (page des lignes retenue)",
+    "Rôle de öV Plus (billets) d'après l'extrait Google Play ; fonctions d'itinéraire non décrites"
+  ]
+}

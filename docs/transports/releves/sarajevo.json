@@ -1,0 +1,24 @@
+{
+  "city": "Sarajevo",
+  "aliases": ["sarajevo"],
+  "networks": [
+    {
+      "name": "GRAS",
+      "operator": "KJKP GRAS Sarajevo",
+      "modes": ["tram", "trolleybus"],
+      "url": "https://gras.ba/sektori/",
+      "fr": "La compagnie municipale GRAS exploite les lignes de tramway et de trolleybus de Sarajevo.",
+      "source": "https://gras.ba/sektori/",
+      "apps": [
+        {
+          "name": "Javni Prevoz KS",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ba/app/javni-prevoz-ks/id1642530373",
+          "android": "https://play.google.com/store/apps/details?id=org.msks.ticketsMobileApp",
+          "developer": "Ministry of Transport of Sarajevo Canton (Ministarstvo saobraćaja KS)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Lignes de bus GRAS non confirmées par un résultat gras.ba (mode bus omis).", "Aucune app publiée par GRAS lui-même ; l'app retenue est celle du ministère des Transports du canton de Sarajevo (autorité)."]
+}

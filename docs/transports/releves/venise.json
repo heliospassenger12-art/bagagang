@@ -1,0 +1,24 @@
+{
+  "city": "Venise",
+  "aliases": ["venise", "venezia", "venice"],
+  "networks": [
+    {
+      "name": "ACTV",
+      "operator": "ACTV (groupe AVM, Azienda Veneziana della Mobilità S.p.A.)",
+      "modes": ["vaporetto", "bus", "tram"],
+      "url": "https://actv.avmspa.it/it/content/home-actv",
+      "fr": "Réseau de Venise : bateaux (vaporetti) vers le centre historique et les îles de la lagune, bus urbains (Mestre, Lido, Pellestrina, Aerobus), trams T1 et T2 entre Mestre, Venise et Marghera.",
+      "source": "https://actv.avmspa.it/it/content/urbano-venezia-0",
+      "apps": [
+        {
+          "name": "AVM Venezia Official App",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/avm-venezia-official-app/id1051672947",
+          "android": "https://play.google.com/store/apps/details?id=net.pluservice.Actv",
+          "developer": "Azienda Veneziana della Mobilità S.p.A. (Google Play) / AVM Spa (App Store)"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,35 @@
+{
+  "city": "Pise",
+  "aliases": ["pise", "pisa"],
+  "networks": [
+    {
+      "name": "Autolinee Toscane (at bus)",
+      "operator": "Autolinee Toscane S.p.A.",
+      "modes": ["bus"],
+      "url": "https://www.at-bus.it/it/linee-e-orari/pisa",
+      "fr": "Bus urbains et suburbains de Pise, dont la ligne vers le littoral (Tirrenia, Calambrone).",
+      "source": "https://www.at-bus.it/it/linee-e-orari/pisa",
+      "apps": [
+        {
+          "name": "at bus",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/it/app/at-bus/id1636455849",
+          "android": "https://play.google.com/store/apps/details?id=com.ratp.toscane&hl=en_US",
+          "developer": "Autolinee Toscane S.p.A."
+        }
+      ]
+    },
+    {
+      "name": "Pisamover",
+      "operator": "Pisamover S.p.A.",
+      "modes": ["people_mover"],
+      "url": "https://m.pisa-mover.com/en/about-us/",
+      "fr": "Navette automatique (people mover) entre l'aéroport Galileo Galilei et la gare centrale de Pise.",
+      "source": "https://m.pisa-mover.com/en/about-us/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Pisamover : aucune application officielle trouvée sur les stores."
+  ]
+}

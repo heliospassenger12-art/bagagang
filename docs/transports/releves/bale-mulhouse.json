@@ -1,11 +1,21 @@
 {
   "city": "Bâle-Mulhouse",
-  "aliases": ["bale", "basel", "mulhouse", "mulhausen", "bale-mulhouse", "euroairport"],
+  "aliases": [
+    "bale",
+    "basel",
+    "mulhouse",
+    "mulhausen",
+    "bale-mulhouse",
+    "euroairport"
+  ],
   "networks": [
     {
       "name": "BVB",
       "operator": "Basler Verkehrs-Betriebe",
-      "modes": ["tram", "bus"],
+      "modes": [
+        "tram",
+        "bus"
+      ],
       "url": "https://www.bvb.ch/de/",
       "fr": "Le réseau des Basler Verkehrs-Betriebe : plus de 188 km de lignes de tram et de bus à Bâle-Ville et dans les environs.",
       "source": "https://www.bvb.ch/de/unternehmen/portraet/",
@@ -22,7 +32,11 @@
     {
       "name": "Soléa",
       "operator": "Mulhouse Alsace Agglomération (m2A)",
-      "modes": ["tram", "tram_train", "bus"],
+      "modes": [
+        "tram",
+        "tram_train",
+        "bus"
+      ],
       "url": "https://www.solea.info/se-deplacer/nos-moyens-de-transport",
       "fr": "Le réseau Soléa de Mulhouse Alsace Agglomération : 3 lignes de tramway, 1 ligne de tram-train vers Thann et 25 lignes de bus et cars.",
       "source": "https://www.solea.info/se-deplacer/nos-moyens-de-transport",
@@ -30,15 +44,21 @@
         {
           "name": "Soléa",
           "role": "itineraires",
-          "ios": null,
-          "android": null,
-          "developer": null
+          "ios": "https://apps.apple.com/fr/app/sol%C3%A9a/id557849277",
+          "android": "https://play.google.com/store/apps/details?id=fr.nartex.solea",
+          "developer": "Les Transports de l'Agglomération Mulhousienne (App Store) / SOLEA (Google Play)"
+        },
+        {
+          "name": "m2A Mobilités",
+          "role": "billets",
+          "ios": "https://apps.apple.com/fr/app/m2a-mobilit%C3%A9s/id6796633237",
+          "android": "https://play.google.com/store/apps/details?id=m2a.mobilites",
+          "developer": "m2A et Ville de Mulhouse"
         }
       ]
     }
   ],
   "failures": [
-    "Soléa : liens App Store / Google Play non vérifiés (quota de recherche épuisé) ; page officielle de l'app : https://www.solea.info/application-solea",
     "Turigo - BVB (billets) non retenue : développeur non confirmé comme officiel"
   ]
 }

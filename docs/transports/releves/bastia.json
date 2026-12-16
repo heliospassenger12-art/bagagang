@@ -1,0 +1,19 @@
+{
+  "city": "Bastia",
+  "aliases": ["bastia"],
+  "networks": [
+    {
+      "name": "ViaBastia",
+      "operator": "Communauté d'Agglomération de Bastia (CAB)",
+      "modes": ["bus"],
+      "url": "https://bastia-agglomeration.corsica/viabastia-cab",
+      "fr": "Réseau de bus de la Communauté d'Agglomération de Bastia : lignes régulières, ligne de nuit et navettes, avec horaires par arrêt et par ligne et carte en temps réel.",
+      "source": "https://www.bastia-agglomeration.corsica/transports-mobilite/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Aucune application officielle ViaBastia trouvée sur l'App Store ni sur Google Play.",
+    "Horaires consultables sur le portail https://viabastia.monbus.mobi/2clock/lignes?n=2 (prestataire monbus, non retenu comme url principale)."
+  ]
+}

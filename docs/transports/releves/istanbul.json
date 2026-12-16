@@ -1,0 +1,48 @@
+{
+  "city": "Istanbul",
+  "aliases": ["istanbul"],
+  "networks": [
+    {
+      "name": "Metro İstanbul",
+      "operator": "Metro İstanbul San. ve Tic. A.Ş.",
+      "modes": ["metro", "tram", "funicular", "cable_car"],
+      "url": "https://www.metro.istanbul/",
+      "fr": "Metro İstanbul exploite les lignes de métro (M1 à M9), de tramway, les funiculaires et les téléphériques d'Istanbul.",
+      "source": "https://www.metro.istanbul/Hatlarimiz/TumHatlarimiz",
+      "apps": [
+        {
+          "name": "Metro İstanbul",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/tr/app/metro-i-stanbul/id570644574",
+          "android": "https://play.google.com/store/apps/details?id=com.spexco.flexcoder.ulasim.activities",
+          "developer": "Metro İstanbul San. ve Tic. A.Ş."
+        },
+        {
+          "name": "İstanbulkart - Dijital Hesabım (İstanbulkart Mobil)",
+          "role": "billets",
+          "ios": "https://apps.apple.com/tr/app/i-stanbulkart-dijital-hesab%C4%B1m/id1352307391",
+          "android": "https://play.google.com/store/apps/details?id=com.belbim.istanbulkart&hl=en_US",
+          "developer": "BELBİM A.Ş."
+        }
+      ]
+    },
+    {
+      "name": "İETT",
+      "operator": "İETT (İstanbul Elektrik Tramvay ve Tünel İşletmeleri Genel Müdürlüğü)",
+      "modes": ["bus", "brt"],
+      "url": "https://iett.istanbul/icerik/Metrobus-Lines",
+      "fr": "L'İETT exploite les bus et le Metrobüs d'Istanbul.",
+      "source": "https://iett.istanbul/icerik/Metrobus-Lines",
+      "apps": [
+        {
+          "name": "Otobüsüm Nerede",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/otob%C3%BCs%C3%BCm-nerede/id1600651996",
+          "android": "https://play.google.com/store/apps/details?id=com.iett.otobusumnerede&hl=en_US",
+          "developer": "İstanbul Büyükşehir Belediyesi İETT İşletmeleri Genel Müdürlüğü"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

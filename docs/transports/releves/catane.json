@@ -1,0 +1,41 @@
+{
+  "city": "Catane",
+  "aliases": ["catane", "catania"],
+  "networks": [
+    {
+      "name": "AMTS Catania",
+      "operator": "AMTS - Azienda Metropolitana Trasporti e Sosta Catania",
+      "modes": ["bus"],
+      "url": "https://www.amts.ct.it/percorsi-e-orari",
+      "fr": "Réseau de bus urbain de Catane et de quelques communes voisines, avec la navette aéroport Alibus et le bus AMTS Metro Shuttle.",
+      "source": "https://www.amts.ct.it/percorsi-e-orari",
+      "apps": [
+        {
+          "name": "AMTS Smart Ticketing",
+          "role": "billets",
+          "ios": "https://apps.apple.com/it/app/amts-smart-ticketing/id6474297769",
+          "android": "https://play.google.com/store/apps/details?id=it.amts.mobile.customer&hl=en_US",
+          "developer": "AZIENDA METROPOLITANA TRASPORTI E SOSTA CATANIA SPA (iOS) ; AMTS-Catania (Google Play)"
+        }
+      ]
+    },
+    {
+      "name": "Metropolitana di Catania (FCE)",
+      "operator": "Ferrovia Circumetnea (FCE)",
+      "modes": ["metro"],
+      "url": "https://www.circumetnea.it/le-nostre-linee/",
+      "fr": "Le métro de Catane, exploité par la Ferrovia Circumetnea, qui gère aussi des lignes extra-urbaines.",
+      "source": "https://www.circumetnea.it/le-nostre-linee/",
+      "apps": [
+        {
+          "name": "FCE Catania",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/fce-catania/id1640516969",
+          "android": "https://play.google.com/store/apps/details?id=it.fce.mobile.customer&hl=en_US",
+          "developer": "Ferrovia Circumetnea"
+        }
+      ]
+    }
+  ],
+  "failures": ["Aucune app officielle d'horaires/itinéraires AMTS confirmée (l'app 'AMTS Catania' est publiée par myCicero, non retenue)."]
+}

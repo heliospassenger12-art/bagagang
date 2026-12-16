@@ -1,0 +1,24 @@
+{
+  "city": "Sofia",
+  "aliases": ["sofia", "sofiya"],
+  "networks": [
+    {
+      "name": "Sofia Traffic (Centre de mobilité urbaine)",
+      "operator": "Centre de mobilité urbaine (Център за градска мобилност / Sofia Urban Mobility Centre)",
+      "modes": ["metro", "tram", "trolleybus", "bus"],
+      "url": "https://sofiatraffic.bg/en/common",
+      "fr": "Le Centre de mobilité urbaine gère le transport public de Sofia : métro, tramways, trolleybus et bus, avec horaires sur sofiatraffic.bg.",
+      "source": "https://schedules.sofiatraffic.bg/",
+      "apps": [
+        {
+          "name": "Sofia2Go",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/bg/app/sofia2go/id6747072901",
+          "android": "https://play.google.com/store/apps/details?id=com.sofiatraffic.sofiago",
+          "developer": "Sofia Urban Mobility Centre"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

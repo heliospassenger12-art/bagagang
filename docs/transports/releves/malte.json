@@ -1,0 +1,24 @@
+{
+  "city": "Malte",
+  "aliases": ["malte", "malta"],
+  "networks": [
+    {
+      "name": "Malta Public Transport",
+      "operator": "Malta Public Transport Services (Operations) Limited",
+      "modes": ["bus"],
+      "url": "https://www.publictransport.com.mt/",
+      "fr": "Le réseau national de bus qui dessert toute l'île de Malte et Gozo.",
+      "source": "https://www.publictransport.com.mt/en/general-bus-service-information",
+      "apps": [
+        {
+          "name": "Tallinja",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/mu/app/tallinja-plan-your-bus-trip/id1074287322",
+          "android": "https://play.google.com/store/apps/details?id=com.mpt.tallinjaapp",
+          "developer": "Malta Public Transport Services (Operations) Limited"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

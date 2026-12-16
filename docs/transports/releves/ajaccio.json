@@ -1,0 +1,26 @@
+{
+  "city": "Ajaccio",
+  "aliases": ["ajaccio", "aiacciu"],
+  "networks": [
+    {
+      "name": "CAPAMOVE (bus Muvistrada)",
+      "operator": "Communauté d'Agglomération du Pays Ajaccien (CAPA), exploité par Muvitarra (SPL)",
+      "modes": ["bus", "ferry", "cable_car"],
+      "url": "https://www.capamove.corsica/",
+      "fr": "Réseau du Pays Ajaccien : bus urbains Muvistrada, lignes des villages, navettes, transport à la demande, navette maritime Muvimare et téléphérique urbain Angelo.",
+      "source": "https://www.capamove.corsica/bus-et-navettes/",
+      "apps": [
+        {
+          "name": "CAPAMOVE",
+          "role": "les deux",
+          "ios": null,
+          "android": null,
+          "developer": null
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App CAPAMOVE confirmée par le site officiel (https://www.ca-ajaccien.corsica/application-capa-move/), mais le développeur lu sur les stores est viaDigital (copyright viaTransit), prestataire non désigné par le site officiel dans les résultats ; liens non retenus : iOS https://apps.apple.com/fr/app/capa-move/id1124070586 ; Android https://play.google.com/store/apps/details?id=com.goodbarber.smarttrafic&hl=en_US (une variante de cette fiche est attribuée à la CAPA et décrite comme trafic routier : incohérent)."
+  ]
+}

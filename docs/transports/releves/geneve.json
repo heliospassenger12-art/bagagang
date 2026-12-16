@@ -1,0 +1,42 @@
+{
+  "city": "Genève",
+  "aliases": [
+    "geneve",
+    "genf",
+    "ginevra"
+  ],
+  "networks": [
+    {
+      "name": "tpg",
+      "operator": "Transports publics genevois",
+      "modes": [
+        "tram",
+        "trolleybus",
+        "bus"
+      ],
+      "url": "https://www.tpg.ch/de",
+      "fr": "Le réseau des Transports publics genevois : 74 lignes, dont 5 de tram, 6 de trolleybus et 63 de bus, plus le réseau de nuit Noctambus et des lignes transfrontalières vers la France.",
+      "source": "https://www.tpg.ch/de",
+      "apps": [
+        {
+          "name": "tpg+",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/tpg/id1449846800",
+          "android": "https://play.google.com/store/apps/details?id=ch.tpg.boldor&hl=en_US",
+          "developer": "Transports publics genevois"
+        },
+        {
+          "name": "tpg",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/tpg/id421132153",
+          "android": "https://play.google.com/store/apps/details?id=ch.tpg.android&hl=en_US",
+          "developer": "Transports publics genevois"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Développeur des apps tpg/tpg+ confirmé explicitement sur Google Play (Transports publics genevois) ; sur l'App Store, l'extrait les présente comme apps officielles tpg sans nommer le développeur",
+    "Page d'accueil française de tpg.ch non obtenue dans les résultats (URL /de retenue)"
+  ]
+}

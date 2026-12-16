@@ -1,0 +1,24 @@
+{
+  "city": "Podgorica",
+  "aliases": [
+    "podgorica"
+  ],
+  "networks": [
+    {
+      "name": "Gradski saobraćaj Podgorica",
+      "operator": "RJ Linijski prevoz Glavnog grada (Glavni grad Podgorica)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://podgorica.me/stranice/gradski-saobracaj",
+      "fr": "Lignes de bus urbaines et suburbaines exploitées par la ville de Podgorica.",
+      "source": "https://podgorica.me/od-1-jula-ljetnji-red-voznje-rj-linijski-prevoza-glavnog-grada/",
+      "apps": []
+    }
+  ],
+  "failures": [
+    "Lien Google Play de Klik Bus introuvable dans les résultats.",
+    "Klik Bus est présentée sur l'ancien site de la ville (https://starisajt.podgorica.me/en/mobile-applications) ; fiche App Store ancienne, maintenance actuelle non confirmée (la ville propose aussi le suivi des bus sur le portail ePodgorica).",
+    "Klik Bus écartée à la relecture : développeur Studio Lasso, fiche ancienne, iOS seulement"
+  ]
+}

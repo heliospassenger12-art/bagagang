@@ -1,0 +1,24 @@
+{
+  "city": "Naples",
+  "aliases": ["naples", "napoli"],
+  "networks": [
+    {
+      "name": "ANM",
+      "operator": "ANM - Azienda Napoletana Mobilità S.p.A.",
+      "modes": ["metro", "funicular", "tram", "bus", "trolleybus"],
+      "url": "https://www.anm.it/",
+      "fr": "Réseau urbain de Naples : métro lignes 1 et 6, quatre funiculaires, tramways, bus et trolleybus.",
+      "source": "https://www.anm.it/index.php?option=com_content&task=view&id=71",
+      "apps": [
+        {
+          "name": "ANM GO",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/it/app/anm-go/id6450173718",
+          "android": "https://play.google.com/store/apps/details?id=it.anm.anm&hl=en_US",
+          "developer": "Azienda Napoletana Mobilità S.p.A."
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

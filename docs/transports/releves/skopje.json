@@ -1,0 +1,31 @@
+{
+  "city": "Skopje",
+  "aliases": [
+    "skopje",
+    "skoplje"
+  ],
+  "networks": [
+    {
+      "name": "JSP Skopje",
+      "operator": "JSP Skopje (Javno soobraḱajno pretprijatie Skopje)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://skopjebus.mk/en/linii/",
+      "fr": "L'entreprise publique JSP exploite les lignes de bus urbaines, suburbaines et de nuit de Skopje.",
+      "source": "https://skopjebus.mk/en/linii/",
+      "apps": [
+        {
+          "name": "Skopska",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/mk/app/skopska/id1616849096",
+          "android": "https://play.google.com/store/apps/details?id=com.margento.jsp&hl=bg&gl=US",
+          "developer": "SKOPJE J.S.P. C.O. (iOS) ; JSP Skopje (Google Play)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Fiche App Store de Skopska ancienne (dernière mise à jour il y a ~1700 jours)."
+  ]
+}

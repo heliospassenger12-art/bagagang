@@ -1,0 +1,40 @@
+{
+  "city": "Athènes",
+  "aliases": ["athenes", "athina", "athens"],
+  "networks": [
+    {
+      "name": "OASA",
+      "operator": "OASA (Athens Urban Transport Organization) ; bus et trolleybus exploités par OSY S.A., métro et tram par STASY S.A.",
+      "modes": ["metro", "tram", "bus", "trolleybus"],
+      "url": "https://www.oasa.gr/en/",
+      "fr": "L'OASA organise le réseau urbain d'Athènes : métro, tramway, bus et trolleybus.",
+      "source": "https://www.oasa.gr/en/corporate-profile/the-urban-transport-of-athens-over-time/",
+      "apps": [
+        {
+          "name": "OASA Telematics",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/oasa-telematics/id1104863353",
+          "android": "https://play.google.com/store/apps/details?id=com.att.android.tfa",
+          "developer": "Advanced Transport Telematics S.A."
+        },
+        {
+          "name": "ATH.ENA GO",
+          "role": "billets",
+          "ios": "https://apps.apple.com/cy/app/ath-ena-go/id6736513161",
+          "android": "https://play.google.com/store/apps/details?id=gr.oasa.athenago.user",
+          "developer": "LG CNS CO. LTD YPOKATASTIMA ELLADAS"
+        }
+      ]
+    },
+    {
+      "name": "STASY",
+      "operator": "STASY S.A. (Urban Rail Transport S.A.)",
+      "modes": ["metro", "tram"],
+      "url": "https://www.stasy.gr/en/",
+      "fr": "STASY exploite les trois lignes de métro d'Athènes et les lignes de tramway T6 et T7.",
+      "source": "https://www.stasy.gr/en/timetables/tram/",
+      "apps": []
+    }
+  ],
+  "failures": ["Développeur Google Play d'ATH.ENA GO affiché comme un particulier (Corée du Sud) ; l'app est désignée par oasa.gr"]
+}

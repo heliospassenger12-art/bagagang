@@ -1,0 +1,51 @@
+{
+  "city": "Luxembourg",
+  "aliases": [
+    "luxembourg",
+    "luxemburg",
+    "letzebuerg"
+  ],
+  "networks": [
+    {
+      "name": "AVL",
+      "operator": "Ville de Luxembourg (Autobus de la Ville de Luxembourg)",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.vdl.lu/en/getting-around/bus/routes-and-maps/luxembourg-city-buses",
+      "fr": "Le réseau de bus de la Ville de Luxembourg : 30 lignes régulières, dont 21 exploitées directement par les AVL, plus des lignes de nuit, reliant chaque quartier à la Gare ou à la Ville-Haute.",
+      "source": "https://www.vdl.lu/fr/se-deplacer/en-bus/lavl-celebre-ses-100-ans/le-service-autobus-de-la-ville-de-luxembourg-avl",
+      "apps": [
+        {
+          "name": "Mobilitéit (ex-mobiliteit.lu)",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/lu/app/mobiliteit-lu/id434829995",
+          "android": "https://play.google.com/store/apps/details?id=de.hafas.android.cdt&hl=en",
+          "developer": "Administration des transports publics"
+        }
+      ]
+    },
+    {
+      "name": "Luxtram",
+      "operator": "Luxtram",
+      "modes": [
+        "tram"
+      ],
+      "url": "https://www.luxtram.lu/a-propos-de-luxtram/",
+      "fr": "Une ligne de tramway de 16 km et 24 stations, de Luxexpo au centre-ville jusqu'à l'aéroport du Findel.",
+      "source": "https://www.luxtram.lu/fr/la-ligne/mise-en-service-du-premier-troncon/",
+      "apps": [
+        {
+          "name": "Mobilitéit (ex-mobiliteit.lu)",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/lu/app/mobiliteit-lu/id434829995",
+          "android": "https://play.google.com/store/apps/details?id=de.hafas.android.cdt&hl=en",
+          "developer": "Administration des transports publics"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Pas d'app propre à AVL ou Luxtram trouvée ; app nationale Mobilitéit (autorité) retenue pour les deux"
+  ]
+}

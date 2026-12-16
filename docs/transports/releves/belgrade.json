@@ -1,0 +1,16 @@
+{
+  "city": "Belgrade",
+  "aliases": ["belgrade", "beograd"],
+  "networks": [
+    {
+      "name": "GSP Beograd",
+      "operator": "JKP GSP Beograd (Sekretarijat za javni prevoz, Ville de Belgrade)",
+      "modes": ["tram", "trolleybus", "bus"],
+      "url": "https://www.gsp.rs/dnevne_linije.aspx",
+      "fr": "Le réseau urbain de Belgrade : lignes de tramway, de trolleybus et de bus de jour, plus des bus de nuit.",
+      "source": "https://www.gsp.rs/dnevne_linije.aspx",
+      "apps": []
+    }
+  ],
+  "failures": ["App 'Beograd Plus' (développeur BusLogic) non retenue : aucun résultat officiel ne désigne BusLogic comme prestataire du Sekretarijat za javni prevoz.", "Site de l'autorité bgprevoz.rs vu seulement via des pages de lignes (ex. https://www.bgprevoz.rs/linije/red-voznje/smer-a/600)."]
+}

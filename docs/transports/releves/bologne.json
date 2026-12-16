@@ -1,0 +1,24 @@
+{
+  "city": "Bologne",
+  "aliases": ["bologne", "bologna"],
+  "networks": [
+    {
+      "name": "TPER",
+      "operator": "TPER - Trasporto Passeggeri Emilia-Romagna S.p.A.",
+      "modes": ["bus"],
+      "url": "https://www.tper.it/",
+      "fr": "Réseau de bus urbains de Bologne (aussi Ferrare et Imola), avec calcul d'itinéraire, horaires et arrivées en temps réel (Hellobus).",
+      "source": "https://www.tper.it/",
+      "apps": [
+        {
+          "name": "Roger",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/it/app/roger-emilia-romagna/id1444734244",
+          "android": "https://play.google.com/store/apps/details?id=net.pluservice.roger&hl=en_US",
+          "developer": "TPER - Trasporto Passeggeri Emilia Romagna"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

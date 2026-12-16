@@ -1,0 +1,31 @@
+{
+  "city": "Larnaca",
+  "aliases": ["larnaca", "larnaka"],
+  "networks": [
+    {
+      "name": "Cyprus Public Transport (CPT)",
+      "operator": "Cyprus Public Transport Services and Operations Ltd",
+      "modes": ["bus"],
+      "url": "https://publictransport.com.cy/whoweare/page/who-we-are",
+      "fr": "Cyprus Public Transport exploite depuis 2020 le réseau de bus de Nicosie et de Larnaca.",
+      "source": "https://publictransport.com.cy/whoweare/page/who-we-are",
+      "apps": [
+        {
+          "name": "Pame App",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/cy/app/pame-app/id1517815656?l=el&platform=ipad",
+          "android": "https://play.google.com/store/apps/details?id=app.meep.cyprus.pame",
+          "developer": "Cyprus Public Transport Services and Operations Ltd"
+        },
+        {
+          "name": "Cyprus Bus",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/cy/app/cyprus-bus/id1384885081",
+          "android": "https://play.google.com/store/apps/details?id=com.gmv.cyprusbus2&hl=en",
+          "developer": "Ministry of Transport, Communications and Works"
+        }
+      ]
+    }
+  ],
+  "failures": ["Développeur Google Play de Pame App non lu dans les résultats (nom de l'app identique à iOS)", "Une source tierce cite aussi Zinonas comme exploitant à Larnaca, non confirmé"]
+}

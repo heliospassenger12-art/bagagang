@@ -1,0 +1,34 @@
+{
+  "city": "Zurich",
+  "aliases": [
+    "zurich",
+    "zuerich",
+    "zuri"
+  ],
+  "networks": [
+    {
+      "name": "VBZ (ZVV)",
+      "operator": "Verkehrsbetriebe Zürich (VBZ), au sein du Zürcher Verkehrsverbund (ZVV)",
+      "modes": [
+        "tram",
+        "trolleybus",
+        "bus"
+      ],
+      "url": "https://www.stadt-zuerich.ch/vbz/de.html",
+      "fr": "Le réseau des VBZ à Zurich : lignes de tram, de trolleybus, de bus urbains et de bus de quartier, en correspondance avec les bus régionaux, les CarPostal et le S-Bahn.",
+      "source": "https://www.stadt-zuerich.ch/vbz/de/fahrplan/liniennetzplaene.html",
+      "apps": [
+        {
+          "name": "ZVV",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/ch/app/zvv/id1446767437",
+          "android": "https://play.google.com/store/apps/details?id=ch.mnc.zvv.oneapp&hl=en_US",
+          "developer": "ZVV Zürcher Verkehrsverbund"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Développeur de l'app ZVV nommé via la page développeur Google Play ; l'extrait App Store la décrit comme app officielle du ZVV sans nommer le développeur"
+  ]
+}
