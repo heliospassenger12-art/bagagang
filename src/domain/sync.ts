@@ -25,6 +25,8 @@ export const SYNCED_TABLES = [
   'checklistItems',
   'tickets',
   'planEvents',
+  'albums',
+  'media',
   'messages',
 ] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
@@ -35,10 +37,31 @@ export const TRIP_TABLES = SYNCED_TABLES.filter(
   (table): table is TripTable => table !== 'users' && table !== 'trips',
 );
 
+/** Tables où l'on pose des marques personnelles sur la ligne d'un autre (`op: 'mine'`). */
+export const MARK_TABLES: readonly SyncedTable[] = ['media', 'messages'];
+
+/** Émojis sur lesquels `me` a réagi. */
+export function myReactions(reactions: Record<string, readonly ID[]> | null | undefined, me: ID): string[] {
+  return Object.entries(reactions ?? {})
+    .filter(([, users]) => users.includes(me))
+    .map(([emoji]) => emoji)
+    .sort();
+}
+
 /** Champs qui citent un fichier du téléphone (chemin relatif), à copier vers les autres téléphones. */
 export const FILE_FIELDS: Partial<Record<SyncedTable, readonly string[]>> = {
   tickets: ['file'],
+  media: ['file', 'thumbnailFile'],
   messages: ['mediaFile', 'mediaThumbnailFile'],
+};
+
+/**
+ * Liens « en boucle » : un billet cite son événement qui cite le billet ; un album cite sa photo de
+ * couverture qui est dans l'album. La ligne envoyée en premier part sans ce lien, puis avec.
+ */
+export const DEFERRED_LINKS: Partial<Record<SyncedTable, { field: string; target: SyncedTable }>> = {
+  tickets: { field: 'planEventId', target: 'planEvents' },
+  albums: { field: 'coverMediaId', target: 'media' },
 };
 
 /** Fichiers (chemins relatifs) cités par une ligne de l'app ; les adresses complètes sont ignorées. */
@@ -80,14 +103,25 @@ export function mimeTypeOf(relativePath: string): string {
  * - listes, billets, planning : leur propriétaire ;
  * - lignes de liste, dépenses : tout participant qui les voit (le serveur tranche) ;
  * - sous-groupes : leur créateur ;
+ * - albums : leur propriétaire ; photos et vidéos : leur auteur ou le propriétaire de l'album ;
  * - messages : leur auteur, une fois le message parti (un message en attente reste sur le téléphone).
  */
-export function canPushRow(table: TripTable, row: Record<string, unknown>, me: ID): boolean {
+export function canPushRow(
+  table: TripTable,
+  row: Record<string, unknown>,
+  me: ID,
+  albumOwnerId?: ID | null,
+): boolean {
   switch (table) {
     case 'checklists':
     case 'tickets':
     case 'planEvents':
+    case 'albums':
       return row.ownerId === me;
+    case 'media':
+      // Son auteur, ou le propriétaire de l'album (il peut retirer une photo). Un favori mis sur la
+      // photo d'un autre reste sur le téléphone.
+      return row.authorId === me || (!!albumOwnerId && albumOwnerId === me);
     case 'subgroups':
       return row.createdBy === me;
     case 'messages':
@@ -126,6 +160,7 @@ const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
 /** Colonnes numériques que la base peut renvoyer en texte (grands entiers, décimaux). */
 const NUMERIC_FIELDS: Partial<Record<TableName, readonly string[]>> = {
   expenses: ['amountMinor', 'rateToBase'],
+  media: ['sizeBytes'],
 };
 
 export type RemoteRow = Record<string, unknown>;
@@ -197,13 +232,17 @@ export function cursorWithMargin(cursor: string | null | undefined, marginMs = 6
 export interface OutboxEntry {
   table: SyncedTable;
   id: ID;
-  op: 'upsert' | 'delete';
+  /**
+   * `upsert` / `delete` : la ligne elle-même. `mine` : MES marques sur la ligne d'un autre (favori
+   * sur sa photo, réaction et « lu » sur son message), envoyées par une fonction dédiée de la base.
+   */
+  op: 'upsert' | 'delete' | 'mine';
   /** Numéro d'ordre : distingue deux modifications successives d'une même ligne. */
   seq?: number;
 }
 
-export function outboxKey(entry: Pick<OutboxEntry, 'table' | 'id'>): string {
-  return `${entry.table}:${entry.id}`;
+export function outboxKey(entry: Pick<OutboxEntry, 'table' | 'id'> & { op?: OutboxEntry['op'] }): string {
+  return entry.op === 'mine' ? `${entry.table}:${entry.id}:mine` : `${entry.table}:${entry.id}`;
 }
 
 /** Ajoute un changement ; le dernier changement d'une même ligne remplace le précédent. */
@@ -214,13 +253,15 @@ export function enqueue(outbox: readonly OutboxEntry[], entry: OutboxEntry): Out
 
 /**
  * Ordre d'envoi : d'abord les créations et modifications, des tables « parentes » vers les tables
- * « enfants » (personne → voyage → dépense), puis les suppressions dans l'ordre inverse.
+ * « enfants » (personne → voyage → dépense), puis mes marques (favoris, réactions, « lu »), puis les
+ * suppressions dans l'ordre inverse.
  */
 export function orderOutbox(outbox: readonly OutboxEntry[]): OutboxEntry[] {
   const rank = (table: SyncedTable) => SYNCED_TABLES.indexOf(table);
   const upserts = outbox.filter((entry) => entry.op === 'upsert').sort((a, b) => rank(a.table) - rank(b.table));
+  const marks = outbox.filter((entry) => entry.op === 'mine');
   const deletes = outbox.filter((entry) => entry.op === 'delete').sort((a, b) => rank(b.table) - rank(a.table));
-  return [...upserts, ...deletes];
+  return [...upserts, ...marks, ...deletes];
 }
 
 /**

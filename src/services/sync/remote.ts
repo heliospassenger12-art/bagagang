@@ -62,6 +62,10 @@ export interface Remote {
   invitePreview(code: string): Promise<InvitePreview | null>;
   /** Rejoint le voyage d'une invitation ; renvoie l'identifiant du voyage. */
   joinTrip(code: string): Promise<string>;
+  /** Met (ou retire) la photo d'un autre dans MES favoris. */
+  setMediaFavorite(mediaId: string, on: boolean): Promise<void>;
+  /** Mes réactions (liste complète) et mon « lu » sur le message d'un autre. */
+  setMessageMarks(messageId: string, emojis: string[], read: boolean): Promise<void>;
   /** Dépose un fichier du téléphone dans le stockage en ligne. `false` s'il n'est pas sur le téléphone. */
   uploadFile(storagePath: string, relativePath: string, mimeType: string): Promise<boolean>;
   /** Copie un fichier du stockage en ligne sur le téléphone ; `false` s'il y était déjà. */
@@ -95,6 +99,8 @@ const REALTIME_TABLES = [
   'checklist_items',
   'tickets',
   'plan_events',
+  'albums',
+  'media',
   'messages',
   'sync_deletions',
 ];
@@ -167,6 +173,18 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       const { data, error, status } = await client.rpc('join_trip', { p_code: code });
       fail(error, status);
       return data as string;
+    },
+    async setMediaFavorite(mediaId, on) {
+      const { error, status } = await client.rpc('set_media_favorite', { p_media_id: mediaId, p_on: on });
+      fail(error, status);
+    },
+    async setMessageMarks(messageId, emojis, read) {
+      const { error, status } = await client.rpc('set_my_message_marks', {
+        p_message_id: messageId,
+        p_emojis: emojis,
+        p_read: read,
+      });
+      fail(error, status);
     },
     async uploadFile(storagePath, relativePath, mimeType) {
       const file = localFileAt(relativePath);

@@ -953,6 +953,27 @@ begin
 end;
 $$;
 
+-- Même chose, mais en disant l'état voulu (« en favori » ou non) : envoyer deux fois ne change rien.
+-- C'est la fonction qu'utilise la synchronisation entre téléphones.
+create or replace function set_media_favorite(p_media_id uuid, p_on boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null or not exists (
+    select 1 from media m join albums a on a.id = m.album_id
+    where m.id = p_media_id and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
+  ) then
+    raise exception 'Média introuvable.';
+  end if;
+  update media
+     set favorite_by = case when p_on then array_append(array_remove(favorite_by, me), me)
+                            else array_remove(favorite_by, me) end
+   where id = p_media_id and (me = any (favorite_by)) is distinct from p_on;
+end;
+$$;
+grant execute on function set_media_favorite(uuid, boolean) to authenticated;
+
 -- Personnes qui voient réellement un album, propriétaire inclus (`audienceOf`).
 create or replace function album_audience(p_album_id uuid) returns uuid[]
 language sql stable security definer set search_path = public as $$
@@ -1055,6 +1076,41 @@ begin
    where trip_id = p_trip_id and not (me = any (read_by));
 end;
 $$;
+
+-- Synchronisation : MES réactions (liste complète d'émojis) et MON « lu » sur un message,
+-- quel qu'en soit l'auteur. Dire l'état voulu (et non « basculer ») : envoyer deux fois ne change rien.
+create or replace function set_my_message_marks(p_message_id uuid, p_emojis text[], p_read boolean) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  current_reactions jsonb;
+  next_reactions jsonb := '{}'::jsonb;
+  emoji text;
+  users jsonb;
+begin
+  if me is null or not exists (
+    select 1 from messages m where m.id = p_message_id and is_trip_member(m.trip_id, me)
+  ) then
+    raise exception 'Message introuvable.';
+  end if;
+  select reactions into current_reactions from messages where id = p_message_id;
+  -- On retire « moi » de toutes les réactions, puis on me remet sur celles demandées.
+  for emoji, users in select key, value from jsonb_each(coalesce(current_reactions, '{}'::jsonb)) loop
+    users := (select coalesce(jsonb_agg(u), '[]'::jsonb) from jsonb_array_elements(users) u where u <> to_jsonb(me::text));
+    if jsonb_array_length(users) > 0 then next_reactions := next_reactions || jsonb_build_object(emoji, users); end if;
+  end loop;
+  foreach emoji in array coalesce(p_emojis, '{}') loop
+    next_reactions := jsonb_set(next_reactions, array[emoji],
+      coalesce(next_reactions -> emoji, '[]'::jsonb) || to_jsonb(me::text));
+  end loop;
+  update messages
+     set reactions = next_reactions,
+         read_by = case when p_read and not (me = any (read_by)) then array_append(read_by, me) else read_by end
+   where id = p_message_id
+     and (reactions is distinct from next_reactions or (p_read and not (me = any (read_by))));
+end;
+$$;
+grant execute on function set_my_message_marks(uuid, text[], boolean) to authenticated;
 
 -- --- Planning --------------------------------------------------------------------
 create policy plan_events_select on plan_events for select
@@ -1334,7 +1390,7 @@ do $$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table
-      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, messages, sync_deletions;
+      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, albums, media, messages, sync_deletions;
   end if;
 end;
 $$;
@@ -1342,7 +1398,7 @@ $$;
 -- --- Fichiers partagés (Supabase Storage) ------------------------------------------
 -- Bucket privé `escale`, chemins `<trip_id>/<chemin relatif de l'app>` (ex. `…/tickets/abc.pdf`).
 -- Déposer : participant du voyage. Lire : seulement si l'on VOIT une ligne qui cite ce fichier
--- (billet, pièce du chat) ; la fonction est « security invoker » : les règles RLS de ces tables
+-- (billet, pièce du chat, photo d'album) ; la fonction est « security invoker » : les règles RLS de ces tables
 -- s'appliquent, un billet privé d'un autre reste donc illisible.
 create or replace function trip_of_file(p_name text) returns uuid
 language plpgsql immutable as $$
@@ -1361,6 +1417,9 @@ language sql stable security invoker set search_path = public as $$
   ) or exists (
     select 1 from messages m
     where m.trip_id = trip_of_file(p_name) and substr(p_name, 38) in (m.media_file, m.media_thumbnail_file)
+  ) or exists (
+    select 1 from media x
+    where x.trip_id = trip_of_file(p_name) and substr(p_name, 38) in (x.file, x.thumbnail_file)
   );
 $$;
 
@@ -1382,7 +1441,7 @@ $$;
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
--- * Supabase Storage : photos d'albums, cartes postales et montages (pour l'instant, seuls les
---   fichiers des billets et du chat sont partagés, voir « Fichiers partagés » plus haut).
+-- * Supabase Storage : cartes postales et montages (pour l'instant, seuls les fichiers des
+--   billets, du chat et des albums sont partagés, voir « Fichiers partagés » plus haut).
 -- * Diffusion vers les réseaux sociaux (`canBroadcastMedia`) : elle se fait
 --   depuis le téléphone, il n'y a donc pas de règle côté base.

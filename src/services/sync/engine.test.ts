@@ -6,8 +6,8 @@
 import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
-import { makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
-import type { Checklist, Expense, ID, Ticket, User } from '@/domain/types';
+import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
+import type { Checklist, Expense, ID, MediaItem, Ticket, User } from '@/domain/types';
 import { linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
@@ -315,7 +315,9 @@ describe('deux téléphones', () => {
     // Bruno coche la crème solaire et répond.
     db.update('checklistItems', ITEM, { done: true, doneBy: BRUNO, doneAt: '2026-12-16T12:00:00.000Z' });
     db.insert('messages', makeMessage({ id: '55555555-0000-4000-8000-000000000003', tripId: TRIP, senderId: BRUNO, text: 'Top' }));
-    // Le titre de l'événement d'Alice n'est pas à lui : il ne part pas.
+    // Il réagit au message d'Alice et l'a lu : ces marques partent, le texte d'Alice ne change pas.
+    db.update('messages', '55555555-0000-4000-8000-000000000001', { reactions: { '👍': [BRUNO] }, readBy: [ALICE, BRUNO] });
+        // Le titre de l'événement d'Alice n'est pas à lui : il ne part pas.
     db.update('planEvents', EVENT, { title: 'Bidouillé' });
     await settle();
     expect(server.tables.plan_events.get(EVENT)?.title).toBe('Vol Paris → Rome');
@@ -330,6 +332,12 @@ describe('deux téléphones', () => {
         .sort(),
     ).toEqual(['On part !', 'Top', 'brouillon']);
     expect(db.get('planEvents', EVENT)?.title).toBe('Vol Paris → Rome');
+    expect(db.get('messages', '55555555-0000-4000-8000-000000000001')).toMatchObject({
+      text: 'On part !',
+      reactions: { '👍': [BRUNO] },
+      readBy: expect.arrayContaining([BRUNO]),
+    });
+    expect(syncState.get().rejectedCount).toBe(0);
   });
 
   it('les fichiers (billet, photo du chat) suivent ; le billet privé ne quitte pas sa propriétaire', async () => {
@@ -387,6 +395,75 @@ describe('deux téléphones', () => {
     await joinTripWithCode(code, BRUNO);
     await settle();
     expect([...(server.phoneFiles[BRUNO] ?? [])].sort()).toEqual(['chat/photo.jpg', 'tickets/commun.pdf']);
+  });
+
+  it('albums : la couverture et les photos suivent, l’album privé reste chez Alice', async () => {
+    const AT = '2026-12-16T10:00:00.000Z';
+    const GROUP_ALBUM = '66666666-0000-4000-8000-000000000001';
+    const PRIVATE_ALBUM = '66666666-0000-4000-8000-000000000002';
+    const PHOTO = '77777777-0000-4000-8000-000000000001';
+    const photo = (id: ID, albumId: ID, authorId: ID, file: string): MediaItem => ({
+      id,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      albumId,
+      kind: 'photo',
+      file,
+      thumbnailFile: null,
+      width: 100,
+      height: 80,
+      durationMs: null,
+      sizeBytes: 1234,
+      authorId,
+      takenAt: AT,
+      favoriteBy: [],
+    });
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    server.phoneFiles[ALICE] = new Set(['media/plage.jpg', 'media/secret.jpg']);
+    db.insert('albums', makeAlbum({ id: GROUP_ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group', coverMediaId: PHOTO }));
+    db.insert('albums', makeAlbum({ id: PRIVATE_ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'private', name: 'Perso' }));
+    db.insert('media', photo(PHOTO, GROUP_ALBUM, ALICE, 'media/plage.jpg'));
+    db.insert('media', photo('77777777-0000-4000-8000-000000000002', PRIVATE_ALBUM, ALICE, 'media/secret.jpg'));
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    await settle();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().rejectedCount).toBe(0);
+    expect(server.tables.albums.get(GROUP_ALBUM)?.cover_media_id).toBe(PHOTO);
+    const code = await createInvite(TRIP, ALICE);
+    const alice = snapshot();
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    server.phoneFiles[BRUNO] = new Set(['media/bruno.jpg']);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    expect(db.list('albums').map((row) => row.id)).toEqual([GROUP_ALBUM]);
+    expect(db.list('media').map((row) => row.file)).toEqual(['media/plage.jpg']);
+    expect(server.phoneFiles[BRUNO].has('media/plage.jpg')).toBe(true);
+    expect(server.phoneFiles[BRUNO].has('media/secret.jpg')).toBe(false);
+
+    // Bruno ajoute sa photo, et met celle d'Alice en favori (par la fonction dédiée de la base).
+    db.insert('media', photo('77777777-0000-4000-8000-000000000003', GROUP_ALBUM, BRUNO, 'media/bruno.jpg'));
+    db.update('media', PHOTO, { favoriteBy: [BRUNO] });
+    await settle();
+    expect(syncState.get().rejectedCount).toBe(0);
+    expect(server.tables.media.get(PHOTO)?.favorite_by).toEqual([BRUNO]);
+    expect(db.get('media', PHOTO)?.favoriteBy).toEqual([BRUNO]);
+
+    restore(alice);
+    server.phoneFiles[ALICE].delete('media/bruno.jpg');
+    await settle();
+    expect(
+      db
+        .list('media', (row) => row.albumId === GROUP_ALBUM)
+        .map((row) => row.file)
+        .sort(),
+    ).toEqual(['media/bruno.jpg', 'media/plage.jpg']);
+    expect(server.phoneFiles[ALICE].has('media/bruno.jpg')).toBe(true);
   });
 
   it('Alice renomme le voyage sans réseau pendant que Bruno le rejoint : Bruno reste dedans', async () => {

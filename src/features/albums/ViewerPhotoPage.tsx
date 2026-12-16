@@ -4,7 +4,7 @@ import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 
 import type { MediaItem } from '@/domain/types';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { Icon, Text } from '@/ui';
 
 export interface ViewerPhotoPageProps {
@@ -25,7 +25,7 @@ export const ViewerPhotoPage = memo(function ViewerPhotoPage({
   settled,
   onToggleBars,
 }: ViewerPhotoPageProps) {
-  const uri = uriFor(media.file);
+  const uri = useLocalFileUri(media.file);
   const size = { width, height };
 
   // Quand on a quitté cette photo (elle n'est plus à l'écran), on change `zoomKey` : la zone de zoom

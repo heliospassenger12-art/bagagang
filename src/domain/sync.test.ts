@@ -23,7 +23,7 @@ import {
   toRemoteRow,
   type OutboxEntry,
 } from './sync';
-import { makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from './testing';
+import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from './testing';
 import type { Tables, User } from './types';
 
 const AT = '2026-12-16T10:00:00.000Z';
@@ -109,6 +109,24 @@ describe('colonnes de la base', () => {
       attendeeSubgroupId: null,
       attendeeIds: [],
     }),
+    albums: makeAlbum(),
+    media: {
+      id: 'm1',
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: 't1',
+      albumId: 'album-1',
+      kind: 'photo',
+      file: 'media/m1.jpg',
+      thumbnailFile: null,
+      width: 100,
+      height: 80,
+      durationMs: null,
+      sizeBytes: 1234,
+      authorId: 'u1',
+      takenAt: AT,
+      favoriteBy: [],
+    },
     messages: makeMessage(),
   } satisfies { [K in (typeof SYNCED_TABLES)[number]]: Tables[K] };
 

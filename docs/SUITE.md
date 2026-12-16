@@ -205,9 +205,11 @@ BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Dev
 
 ## Partage entre téléphones (en cours, décembre 2026)
 
-Prêt dans le code : compte par code reçu par e-mail, voyages, participants et dépenses partagés entre
-téléphones (même hors ligne : les changements partent au retour du réseau), invitation par code ou lien.
-Le reste (billets, listes, planning, chat, photos) suit.
+Prêt dans le code : compte par code reçu par e-mail, invitation par code ou lien, et partage entre téléphones
+des voyages, participants, dépenses, listes, planning, billets (avec leur PDF), chat (photos comprises) et albums
+photo. Hors ligne, les changements attendent et partent au retour du réseau.
+Pas encore partagés : cartes postales, montages vidéo, goûts du voyage, fiche personnelle (ils restent sur le téléphone).
+Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une longue vidéo ne partira pas).
 
 **À faire par vous, une seule fois :**
 

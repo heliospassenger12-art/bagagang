@@ -57,7 +57,7 @@ export const account = {
     copied: 'Code copié',
     shareMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}\nOu tape le code {code} dans « Rejoindre un voyage ».',
     online: 'En ligne',
-    onlineHint: 'Dépenses, listes, planning, billets et chat se mettent à jour chez tous.',
+    onlineHint: 'Dépenses, listes, planning, billets, photos et chat se mettent à jour chez tous.',
   },
 
   join: {

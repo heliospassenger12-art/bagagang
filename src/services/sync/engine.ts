@@ -18,7 +18,11 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
 import {
+  MARK_TABLES,
+  myReactions,
+  camelToSnake,
   canPushRow,
+  DEFERRED_LINKS,
   FILE_FIELDS,
   filesOf,
   mimeTypeOf,
@@ -84,7 +88,11 @@ export function shouldSend(table: SyncedTable, row: Record<string, unknown> | un
     case 'trips':
       return syncState.isTripOnline(id);
     default:
-      return !!row && syncState.isTripOnline(row.tripId as ID | undefined) && canPushRow(table, row, me);
+      return (
+        !!row &&
+        syncState.isTripOnline(row.tripId as ID | undefined) &&
+        canPushRow(table, row, me, table === 'media' ? db.get('albums', row.albumId as ID)?.ownerId : null)
+      );
   }
 }
 
@@ -93,8 +101,14 @@ function onLocalChange(change: Change): void {
   const me = syncState.get().accountUserId;
   if (!me) return;
   const row = (change.row ?? change.before) as unknown as Record<string, unknown> | undefined;
-  if (!shouldSend(change.table, row, change.id, me)) return;
-  noteChange({ table: change.table, id: change.id, op: change.op });
+  if (shouldSend(change.table, row, change.id, me)) {
+    noteChange({ table: change.table, id: change.id, op: change.op });
+    return;
+  }
+  // Favori, réaction ou « lu » posé sur la photo ou le message d'un autre.
+  if (change.op === 'upsert' && MARK_TABLES.includes(change.table) && row && syncState.isTripOnline(row.tripId as ID)) {
+    noteChange({ table: change.table, id: change.id, op: 'mine' });
+  }
 }
 
 let seq = 0;
@@ -139,7 +153,7 @@ function setKnownMembers(tripId: ID, memberIds: ID[]): void {
 
 /** Vrai si une ligne attend encore son premier envoi (création dans la file). */
 function waitingInOutbox(table: SyncedTable, id: ID | null | undefined): boolean {
-  return !!id && syncState.get().outbox.some((entry) => entry.table === table && entry.id === id && entry.op === 'upsert');
+  return !!id && syncState.get().outbox.some((entry) => entry.table === table && entry.id === id && entry.op !== 'delete');
 }
 
 /**
@@ -149,6 +163,18 @@ function waitingInOutbox(table: SyncedTable, id: ID | null | undefined): boolean
  */
 async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   const remoteTable = remoteTableName(entry.table);
+  if (entry.op === 'mine') {
+    const me = syncState.get().accountUserId;
+    if (!me) return true;
+    if (entry.table === 'media') {
+      const media = db.get('media', entry.id);
+      if (media) await remote.setMediaFavorite(entry.id, media.favoriteBy.includes(me));
+    } else if (entry.table === 'messages') {
+      const message = db.get('messages', entry.id);
+      if (message) await remote.setMessageMarks(entry.id, myReactions(message.reactions, me), message.readBy.includes(me));
+    }
+    return true;
+  }
   if (entry.op === 'delete') {
     await remote.deleteByIds(remoteTable, [entry.id]);
     if (entry.table === 'trips') syncState.removeOnlineTrip(entry.id);
@@ -159,9 +185,13 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   await uploadFilesOf(remote, entry.table, row as unknown as Record<string, unknown>);
   const remoteRow = toRemoteRow(entry.table, row as Tables[SyncedTable]);
   let complete = true;
-  if (entry.table === 'tickets' && waitingInOutbox('planEvents', remoteRow.plan_event_id as ID | null)) {
-    remoteRow.plan_event_id = null;
-    complete = false;
+  const link = DEFERRED_LINKS[entry.table];
+  if (link) {
+    const column = camelToSnake(link.field);
+    if (waitingInOutbox(link.target, remoteRow[column] as ID | null)) {
+      remoteRow[column] = null;
+      complete = false;
+    }
   }
   await remote.save(remoteTable, remoteRow);
   if (entry.table === 'trips') await pushMembers(remote, row as Trip);
@@ -183,8 +213,13 @@ async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<str
         syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
       }
     } catch (error) {
-      if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
+      const failure = error instanceof RemoteFailure ? error : null;
+      // Fichier trop lourd (413), mal formé (400)… : il ne passera jamais, la ligne part sans lui.
+      const refused =
+        !!failure?.status && failure.status >= 400 && failure.status < 500 && failure.status !== 408 && failure.status !== 429;
+      if (!refused && remoteErrorAction(failure) === 'retry') throw error;
       console.warn('[sync] fichier refusé', path, error);
+      syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
     }
   }
 }

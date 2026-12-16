@@ -69,12 +69,17 @@ export async function importFile(
   return `${folder}/${name}`;
 }
 
-/** Adresse complète utilisable par une image, une vidéo ou le partage. `null` s'il n'y a pas de fichier. */
+/**
+ * Adresse complète utilisable par une image, une vidéo ou le partage. `null` s'il n'y a pas de
+ * fichier, ou s'il n'est pas (encore) sur ce téléphone : photo d'un autre participant en cours de
+ * réception. L'écran montre alors son icône habituelle plutôt qu'une image vide.
+ */
 export function uriFor(relativePath: string | null | undefined): string | null {
   if (!relativePath) return null;
   if (isWeb || isAbsoluteUri(relativePath)) return relativePath;
   try {
-    return fileFor(relativePath).uri;
+    const file = fileFor(relativePath);
+    return file.exists ? file.uri : null;
   } catch {
     return null;
   }

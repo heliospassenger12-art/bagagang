@@ -4,7 +4,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import type { MediaItem } from '@/domain/types';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { Icon, Text } from '@/ui';
 
 export interface ViewerVideoPageProps {
@@ -27,7 +27,7 @@ export const ViewerVideoPage = memo(function ViewerVideoPage({
   topInset,
   bottomInset,
 }: ViewerVideoPageProps) {
-  const uri = uriFor(media.file);
+  const uri = useLocalFileUri(media.file);
   return (
     <View style={{ width, height, paddingTop: topInset, paddingBottom: bottomInset }}>
       {uri ? (

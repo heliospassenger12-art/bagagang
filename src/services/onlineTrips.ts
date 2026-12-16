@@ -61,7 +61,10 @@ export async function shareTripOnline(tripId: ID, actorId: ID): Promise<void> {
   // Tout ce que la personne peut écrire dans ce voyage part avec lui (le reste appartient à d'autres).
   TRIP_TABLES.forEach((table) => {
     db.list(table, (row) => row.tripId === tripId).forEach((row) => {
-      if (canPushRow(table, row as unknown as Record<string, unknown>, me)) noteChange({ table, id: row.id, op: 'upsert' });
+      const albumOwner = table === 'media' ? db.get('albums', (row as { albumId?: ID }).albumId)?.ownerId : null;
+      if (canPushRow(table, row as unknown as Record<string, unknown>, me, albumOwner)) {
+        noteChange({ table, id: row.id, op: 'upsert' });
+      }
     });
   });
   await syncNow();

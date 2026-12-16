@@ -4,7 +4,7 @@ import { Image as NativeImage, StyleSheet, View } from 'react-native';
 
 import type { Album, MediaItem, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { Avatar, Card, COVERS, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
 
 import { countMedia, coverMediaOf, previewFile } from './albumModel';
@@ -31,7 +31,7 @@ export function AlbumCard({ album, media, owner, mine, width, onPress }: AlbumCa
   const { colors, spacing, radius } = theme;
   const counts = countsText(countMedia(media));
   const cover = coverMediaOf(album, media);
-  const coverUri = cover ? uriFor(previewFile(cover)) : null;
+  const coverUri = useLocalFileUri(cover ? previewFile(cover) : null);
   // Fichier illisible (supprimé du téléphone, page web rechargée) : on retombe sur l'illustration.
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const showPhoto = !!coverUri && coverUri !== failedUri;

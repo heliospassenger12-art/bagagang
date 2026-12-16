@@ -100,6 +100,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
   en ligne qu'en son nom (`forbidden` avec « Je suis… »). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
   renvoyé). Compte : `src/services/account.ts` (code par e-mail) ; réglages Supabase dans `.env` (clé publishable seulement).
+  Ne part que ce que la base accepterait (`canPushRow`, copie des règles RLS) ; favori, réaction et « lu » sur l'élément
+  d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
+  bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite ;
+  `uriFor` renvoie `null` tant qu'un fichier n'est pas arrivé (l'écran montre son icône). Liens en boucle (billet ↔
+  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, goûts, fiche privée.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
 ## Modèle privé / partagé (principe transversal, à respecter partout)

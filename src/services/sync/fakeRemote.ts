@@ -21,7 +21,7 @@ interface Deletion extends RemoteDeletion {
 }
 
 export interface FakeServer {
-  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'messages', Map<string, RemoteRow>>;
+  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages', Map<string, RemoteRow>>;
   members: Member[];
   invites: { code: string; trip_id: string; created_by: string }[];
   deletions: Deletion[];
@@ -50,6 +50,8 @@ export function createFakeServer(): FakeServer {
       checklist_items: new Map(),
       tickets: new Map(),
       plan_events: new Map(),
+      albums: new Map(),
+      media: new Map(),
       messages: new Map(),
     },
     members: [],
@@ -76,7 +78,12 @@ export function createFakeServer(): FakeServer {
       case 'checklists':
       case 'tickets':
       case 'plan_events':
+      case 'albums':
         return sharedWithMe(row, me);
+      case 'media': {
+        const album = server.tables.albums.get(row.album_id as string);
+        return !!album && sharedWithMe(album, me);
+      }
       case 'checklist_items': {
         const list = server.tables.checklists.get(row.checklist_id as string);
         return !!list && sharedWithMe(list, me);
@@ -102,14 +109,19 @@ export function createFakeServer(): FakeServer {
     const missing =
       (table === 'tickets' && row.plan_event_id && !server.tables.plan_events.has(row.plan_event_id as string)) ||
       (table === 'plan_events' && row.ticket_id && !server.tables.tickets.has(row.ticket_id as string)) ||
-      (table === 'checklist_items' && !server.tables.checklists.has(row.checklist_id as string));
+      (table === 'checklist_items' && !server.tables.checklists.has(row.checklist_id as string)) ||
+      (table === 'media' && !server.tables.albums.has(row.album_id as string)) ||
+      (table === 'albums' && row.cover_media_id && !server.tables.media.has(row.cover_media_id as string));
     if (missing) throw new RemoteFailure('violates foreign key constraint', '23503', 409);
   }
 
   function canInsert(table: string, row: RemoteRow, me: string): boolean {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return row.created_by === me;
-    if (['expenses', 'checklists', 'tickets', 'plan_events'].includes(table)) return row.owner_id === me && isMember(row.trip_id, me);
+    if (['expenses', 'checklists', 'tickets', 'plan_events', 'albums'].includes(table)) {
+      return row.owner_id === me && isMember(row.trip_id, me);
+    }
+    if (table === 'media') return row.author_id === me && canSee(table, row, me);
     if (table === 'checklist_items') return row.added_by === me && canSee(table, row, me);
     if (table === 'messages') return row.sender_id === me && isMember(row.trip_id, me);
     if (table === 'subgroups') return row.created_by === me && isMember(row.trip_id, me);
@@ -120,7 +132,10 @@ export function createFakeServer(): FakeServer {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return isMember(row.id, me);
     if (table === 'expenses') return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
-    if (['checklists', 'tickets', 'plan_events'].includes(table)) return row.owner_id === me;
+    if (['checklists', 'tickets', 'plan_events', 'albums'].includes(table)) return row.owner_id === me;
+    if (table === 'media') {
+      return row.author_id === me || server.tables.albums.get(row.album_id as string)?.owner_id === me;
+    }
     if (table === 'checklist_items') return canSee(table, row, me);
     if (table === 'messages') return row.sender_id === me;
     if (table === 'subgroups') return row.created_by === me;
@@ -185,6 +200,11 @@ export function createFakeServer(): FakeServer {
           if (name === 'checklists') {
             for (const [itemId, item] of server.tables.checklist_items) {
               if (item.checklist_id === id) server.tables.checklist_items.delete(itemId);
+            }
+          }
+          if (name === 'albums') {
+            for (const [mediaId, item] of server.tables.media) {
+              if (item.album_id === id) server.tables.media.delete(mediaId);
             }
           }
           if (name === 'tickets' || name === 'plan_events') {
@@ -278,6 +298,33 @@ export function createFakeServer(): FakeServer {
         }
         return invite.trip_id;
       },
+      async setMediaFavorite(mediaId, on) {
+        guard();
+        const row = server.tables.media.get(mediaId);
+        if (!row || !canSee('media', row, me)) throw new RemoteFailure('Média introuvable.', 'P0001', 400);
+        const others = (row.favorite_by as string[]).filter((id) => id !== me);
+        server.tables.media.set(mediaId, { ...row, favorite_by: on ? [...others, me] : others, synced_at: now() });
+      },
+      async setMessageMarks(messageId, emojis, read) {
+        guard();
+        const row = server.tables.messages.get(messageId);
+        if (!row || !canSee('messages', row, me)) throw new RemoteFailure('Message introuvable.', 'P0001', 400);
+        const reactions: Record<string, string[]> = {};
+        for (const [emoji, users] of Object.entries(row.reactions as Record<string, string[]>)) {
+          const rest = users.filter((id) => id !== me);
+          if (rest.length > 0) reactions[emoji] = rest;
+        }
+        emojis.forEach((emoji) => {
+          reactions[emoji] = [...(reactions[emoji] ?? []), me];
+        });
+        const readBy = row.read_by as string[];
+        server.tables.messages.set(messageId, {
+          ...row,
+          reactions,
+          read_by: read && !readBy.includes(me) ? [...readBy, me] : readBy,
+          synced_at: now(),
+        });
+      },
       async uploadFile(storagePath, relativePath) {
         guard();
         if (!server.phoneFiles[me]?.has(relativePath)) return false;
@@ -291,12 +338,12 @@ export function createFakeServer(): FakeServer {
         if (phone.has(relativePath)) return false;
         const [tripId] = storagePath.split('/');
         // Règle « can_read_trip_file » : une ligne VISIBLE du même voyage cite ce fichier.
-        const cited = (['tickets', 'messages'] as const).some((name) =>
+        const cited = (['tickets', 'messages', 'media'] as const).some((name) =>
           [...server.tables[name].values()].some(
             (row) =>
               row.trip_id === tripId &&
               canSee(name, row, me) &&
-              [row.file, row.media_file, row.media_thumbnail_file].includes(relativePath),
+              [row.file, row.thumbnail_file, row.media_file, row.media_thumbnail_file].includes(relativePath),
           ),
         );
         if (!cited) throw new RemoteFailure('Object not found', null, 400);

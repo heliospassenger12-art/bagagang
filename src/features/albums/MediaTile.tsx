@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { MediaItem, User } from '@/domain/types';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { a11yState, Avatar, Icon, Text, useTheme } from '@/ui';
 
 import { formatDuration, previewFile } from './albumModel';
@@ -38,7 +38,7 @@ export const MediaTile = memo(function MediaTile({
   onLongPress,
 }: MediaTileProps) {
   const { colors, spacing } = useTheme();
-  const uri = uriFor(previewFile(media));
+  const uri = useLocalFileUri(previewFile(media));
   const duration = media.kind === 'video' ? formatDuration(media.durationMs) : '';
 
   return (

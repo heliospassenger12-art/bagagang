@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { Album, MediaItem } from '@/domain/types';
 import { formatDuration, previewFile } from '@/features/albums/albumModel';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { Icon, Text, useTheme, VisibilityBadge, visibilityMeta } from '@/ui';
 
 export interface MemoryMediaTileProps {
@@ -26,7 +26,7 @@ export interface MemoryMediaTileProps {
 export const MemoryMediaTile = memo(function MemoryMediaTile({ media, album, size, favorite, onPress }: MemoryMediaTileProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
-  const uri = uriFor(previewFile(media));
+  const uri = useLocalFileUri(previewFile(media));
   // Fichier illisible (supprimé du téléphone, page web rechargée) : on retombe sur la tuile neutre.
   const [failedUri, setFailedUri] = useState<string | null>(null);
   const showImage = !!uri && uri !== failedUri;
