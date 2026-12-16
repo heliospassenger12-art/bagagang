@@ -92,7 +92,9 @@ ${body}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = process.argv[2] ?? 'dist';
   const markdown = readFileSync(SOURCE, 'utf8');
-  if (markdown.includes('À COMPLÉTER')) {
+  // Les notes internes (lignes « > ») ne comptent pas : elles ne sont pas publiées.
+  const published = markdown.split('\n').filter((line) => !line.startsWith('>')).join('\n');
+  if (published.includes('À COMPLÉTER')) {
     console.warn(`[legal-page] ${SOURCE} contient encore « À COMPLÉTER » : page non publiée.`);
   } else {
     mkdirSync(outDir, { recursive: true });

@@ -1,4 +1,4 @@
-# Politique de confidentialité — BagaGang (MODÈLE À COMPLÉTER)
+# Politique de confidentialité — BagaGang
 
 > Exigée par le RGPD et par l'App Store / Google Play. Elle doit décrire ce que l'app fait VRAIMENT : à mettre à
 > jour à chaque nouvelle fonction. À faire relire par un professionnel.
@@ -7,7 +7,8 @@
 
 ## Qui est responsable de vos données ?
 
-[À COMPLÉTER : nom, « EI », adresse, courriel de contact], éditeur de BagaGang.
+L'équipe BagaGang, éditrice de l'application (projet personnel, sans activité commerciale à ce jour).
+Contact : helios.passenger12@gmail.com
 
 ## Le principe
 
@@ -44,7 +45,7 @@ l'iPhone).
   le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. Sur un lien marqué « Partenaire »,
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
-- **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés [À COMPLÉTER : région choisie à la création du projet, ex. Union européenne]. Il agit pour notre compte et ne se sert pas de vos données.
+- **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés dans l'Union européenne. Il agit pour notre compte et ne se sert pas de vos données.
 - Les rappels du planning sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
 
 ## Combien de temps
@@ -56,7 +57,7 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 
 ## Vos droits
 
-Accès, rectification, effacement, portabilité, opposition : écrivez à [À COMPLÉTER courriel]. Réponse sous un
+Accès, rectification, effacement, portabilité, opposition : écrivez à helios.passenger12@gmail.com. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
-Dernière mise à jour : [À COMPLÉTER date]
+Dernière mise à jour : 16 décembre 2026

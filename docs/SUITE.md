@@ -248,7 +248,9 @@ Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affic
 - **Supprimer mon compte** (Réglages > Compte) : exigé par Apple. Vos photos, éléments privés, coordonnées et
   compte sont effacés du serveur ; les dépenses et messages communs restent au groupe sous « Compte supprimé ».
   Si vous aviez déjà collé `supabase/schema.sql`, le recoller (SQL Editor > Run) pour ajouter cette fonction.
-- **Politique de confidentialité** : compléter les 6 « À COMPLÉTER » de `docs/legal/CONFIDENTIALITE.md`
-  (votre nom, contact, région Supabase, date). Au prochain envoi sur GitHub, la page apparaît à
-  `https://<votre-compte>.github.io/bagagang/confidentialite.html` (tant qu'il reste un « À COMPLÉTER », elle n'est
-  pas publiée). C'est ce lien à donner à Apple ; il s'ouvre aussi depuis Réglages > Confidentialité.
+- **Politique de confidentialité** : complétée le 16 décembre 2026 (« l'équipe BagaGang », contact
+  helios.passenger12@gmail.com, serveurs dans l'Union européenne : choisir une région Europe en créant le projet
+  Supabase). Au premier envoi sur GitHub, elle apparaît à
+  `https://<votre-compte>.github.io/bagagang/confidentialite.html`. C'est ce lien à donner à Apple ; il s'ouvre
+  aussi depuis Réglages > Confidentialité. Avant l'App Store : Apple affiche le nom légal du développeur ; décider
+  alors de garder « l'équipe BagaGang » ou d'y mettre ce nom.
