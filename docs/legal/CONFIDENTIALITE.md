@@ -1,8 +1,9 @@
 # Politique de confidentialité — BagaGang (MODÈLE À COMPLÉTER)
 
 > Exigée par le RGPD et par l'App Store / Google Play. Elle doit décrire ce que l'app fait VRAIMENT : à mettre à
-> jour à chaque nouvelle fonction (en particulier quand la synchronisation Supabase sera branchée).
-> À faire relire par un professionnel.
+> jour à chaque nouvelle fonction. À faire relire par un professionnel.
+> Mise en ligne : `node scripts/legal-page.mjs` (lancé par la version web) en fait `confidentialite.html`, mais
+> SEULEMENT quand plus aucun « À COMPLÉTER » ne reste. Les lignes commençant par « > » ne sont pas publiées.
 
 ## Qui est responsable de vos données ?
 
@@ -17,11 +18,14 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 
 | Données | Pourquoi | Où elles sont |
 | --- | --- | --- |
-| Prénom, participants d'un voyage | Organiser le voyage à plusieurs | Sur votre téléphone ; [plus tard : serveur, pour les partager avec le groupe] |
-| Listes, dépenses, planning, messages, billets, cartes postales, montages | Les fonctions de l'app | Idem |
-| Photos et vidéos que vous ajoutez | Albums, cartes postales, films souvenirs | Idem |
+| Prénom, participants d'un voyage | Organiser le voyage à plusieurs | Sur votre téléphone. Si vous créez un compte et partagez un voyage : aussi sur notre serveur, visible des seuls participants |
+| Listes, dépenses, planning, messages, billets | Les fonctions de l'app | Idem, selon ce que vous partagez (un élément privé n'est lu que par vous) |
+| Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone seulement |
+| Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, lisibles des seules personnes qui voient l'album ou le message |
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
-| Nom de famille, adresse e-mail (facultatifs) | Vous reconnaître dans le groupe ; plus tard, vous connecter à votre compte | Visible seulement des personnes qui partagent un voyage avec vous. L'adresse n'est pas encore vérifiée et n'est envoyée nulle part |
+| Nom de famille (facultatif) | Vous reconnaître dans le groupe | Visible seulement des personnes qui partagent un voyage avec vous |
+| Adresse e-mail du compte (si vous en créez un) | Vous envoyer le code de connexion | Chez notre hébergeur ; jamais montrée aux autres, jamais utilisée pour de la publicité |
+| Avis envoyés par « Donner mon avis » | Améliorer l'app | Anonymes : ni nom, ni e-mail, ni identifiant ; seulement le texte, l'humeur, la version de l'app et le type d'appareil |
 | Devise habituelle, goûts (facultatifs) | Proposer votre devise et des idées à votre goût dans chaque nouveau voyage | Rien que pour vous : personne d'autre ne les voit. Dans un voyage, vos goûts restent privés tant que vous ne les partagez pas |
 | Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au planning est privé |
 | Identifiant PayPal.Me (facultatif) | Être remboursé par PayPal | Visible seulement des personnes qui partagent un voyage avec vous. BagaGang ne voit ni ne traite aucun paiement : il ouvre PayPal, où le payeur confirme lui-même |
@@ -40,12 +44,15 @@ l'iPhone).
   le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. Sur un lien marqué « Partenaire »,
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
-- [À COMPLÉTER plus tard : hébergeur des données synchronisées, service d'envoi des notifications.]
+- **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés [À COMPLÉTER : région choisie à la création du projet, ex. Union européenne]. Il agit pour notre compte et ne se sert pas de vos données.
+- Les rappels du planning sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
 
 ## Combien de temps
 
 Tant que vous gardez l'app ou le voyage. « Réinitialiser » dans les Réglages efface tout ce qui est sur le
-téléphone. [Plus tard : suppression du compte et des données du serveur sous 30 jours.]
+téléphone. « Supprimer mon compte » (Réglages > Compte) efface aussitôt du serveur votre compte, votre adresse,
+vos photos et vidéos, vos éléments privés et les voyages où vous étiez seul. Les dépenses et messages d'un voyage
+partagé restent pour les autres participants (leurs comptes en dépendent), sous le nom « Compte supprimé ».
 
 ## Vos droits
 

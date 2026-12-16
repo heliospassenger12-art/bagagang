@@ -41,6 +41,8 @@ jobs:
         run: npx expo export -p web
       # Une adresse comme /rejoindre/ABCD2345 doit ouvrir l'app, pas une page « introuvable ».
       - run: cp dist/index.html dist/404.html
+      # Politique de confidentialité (lien demandé par Apple) : publiée seulement une fois complétée.
+      - run: node scripts/legal-page.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

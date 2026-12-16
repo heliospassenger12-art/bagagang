@@ -208,7 +208,7 @@ BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Dev
 Prêt dans le code : compte par code reçu par e-mail, invitation par code ou lien, et partage entre téléphones
 des voyages, participants, dépenses, listes, planning, billets (avec leur PDF), chat (photos comprises) et albums
 photo. Hors ligne, les changements attendent et partent au retour du réseau.
-Pas encore partagés : cartes postales, montages vidéo, goûts du voyage, fiche personnelle (ils restent sur le téléphone).
+Pas encore partagés : cartes postales, montages vidéo, goûts du voyage, fiche personnelle (ils restent sur le téléphone, un bandeau le dit dans un voyage en ligne). Une fois connecté, un nouveau voyage ne contient plus de voyageurs de démonstration.
 Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une longue vidéo ne partira pas).
 
 **À faire par vous, une seule fois :**
@@ -242,3 +242,13 @@ sans rien installer. La publication se fait sur GitHub Pages (gratuit), par vous
    depuis l'iPhone utiliseront ce lien).
 
 Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affichent pas encore : seulement dans l'app.
+
+## Avant l'App Store : compte et confidentialité (prêt dans le code)
+
+- **Supprimer mon compte** (Réglages > Compte) : exigé par Apple. Vos photos, éléments privés, coordonnées et
+  compte sont effacés du serveur ; les dépenses et messages communs restent au groupe sous « Compte supprimé ».
+  Si vous aviez déjà collé `supabase/schema.sql`, le recoller (SQL Editor > Run) pour ajouter cette fonction.
+- **Politique de confidentialité** : compléter les 6 « À COMPLÉTER » de `docs/legal/CONFIDENTIALITE.md`
+  (votre nom, contact, région Supabase, date). Au prochain envoi sur GitHub, la page apparaît à
+  `https://<votre-compte>.github.io/bagagang/confidentialite.html` (tant qu'il reste un « À COMPLÉTER », elle n'est
+  pas publiée). C'est ce lien à donner à Apple ; il s'ouvre aussi depuis Réglages > Confidentialité.

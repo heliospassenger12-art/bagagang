@@ -19,6 +19,8 @@ export const account = {
   signedInToast: 'Connecté !',
   signOut: 'Se déconnecter',
   signOutConfirmTitle: 'Se déconnecter ?',
+  privacy: 'Confidentialité',
+  privacyA11y: 'Lire la politique de confidentialité, dans le navigateur',
   deleteAccount: 'Supprimer mon compte',
   deleteConfirmTitle: 'Supprimer le compte ?',
   deleteConfirmMessage:
