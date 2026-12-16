@@ -6,6 +6,7 @@ import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { canView } from '@/domain/permissions';
 import type { ID, Postcard } from '@/domain/types';
+import { LocalOnlyNote } from '@/features/account/LocalOnlyNote';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
@@ -124,6 +125,7 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: 112, gap: spacing.md }]}>
+        <LocalOnlyNote tripId={tripId} />
         {visible.length === 0 ? (
           // Aucune carte : on donne envie d'en faire une, en disant ce qu'on pourra en faire.
           <View style={[styles.empty, { gap: spacing.lg }]}>

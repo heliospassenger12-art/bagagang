@@ -104,7 +104,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
   bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite ;
   `uriFor` renvoie `null` tant qu'un fichier n'est pas arrivé (l'écran montre son icône). Liens en boucle (billet ↔
-  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, goûts, fiche privée.
+  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, goûts, fiche privée (bandeau `LocalOnlyNote` dans un voyage en ligne). Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
 ## Modèle privé / partagé (principe transversal, à respecter partout)

@@ -34,6 +34,11 @@ describe('valeurs de départ', () => {
     expect(values.timezone.length).toBeGreaterThan(0);
   });
 
+  it('connecté à un compte : aucun voyageur simulé, le voyage reste partageable', () => {
+    const values = defaultTripValues(me, [me, lea], 'EUR', false);
+    expect(values.participants.map((draft) => draft.name)).toEqual(['Camille']);
+  });
+
   it('ne propose jamais un voyageur simulé qui porte le prénom d’un vrai utilisateur', () => {
     // La propriétaire du téléphone s'appelle Léa : la voyageuse simulée prend un prénom de rechange.
     const owner = user('owner', 'Léa', false);

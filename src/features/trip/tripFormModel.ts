@@ -50,12 +50,14 @@ export function defaultTripValues(
   me: User,
   knownUsers: readonly User[],
   baseCurrency: CurrencyCode = 'EUR',
+  withSimulated = true,
 ): TripFormValues {
+  // Connecté à un compte, le voyage est fait pour être partagé : pas de faux voyageurs (ils bloqueraient l'invitation).
   // Les faux voyageurs ne portent jamais le prénom d'un vrai utilisateur (pas de deux « Léa »).
   const realNames = knownUsers.filter((user) => !user.isSimulated).map((user) => user.name);
   if (!me.isSimulated) realNames.push(me.name);
   // En mode « Je suis Léa », Léa est déjà là : on ne la propose pas une seconde fois.
-  const candidates = simulatedTravelersFor(realNames).filter((traveler) => !sameName(traveler.name, me.name));
+  const candidates = (withSimulated ? simulatedTravelersFor(realNames) : []).filter((traveler) => !sameName(traveler.name, me.name));
   const simulated = candidates.map((traveler) => {
     const existing = knownUsers.find((user) => user.isSimulated && user.name === traveler.name);
     return { key: existing?.id ?? `new:${traveler.name}`, userId: existing?.id ?? null, name: traveler.name };

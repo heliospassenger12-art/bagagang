@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useTable } from '@/data/db';
+import { useSyncState } from '@/data/syncState';
 import { useCurrentUser } from '@/data/hooks';
 import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -34,8 +35,9 @@ export function NewTripScreen() {
   const knownUsers = useMemo(() => Object.values(usersById), [usersById]);
   // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
   const profile = useMyProfile(me?.id);
+  const signedIn = useSyncState((state) => state.accountUserId !== null);
   const initialValues = useMemo(
-    () => (me ? defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency())) : null),
+    () => (me ? defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), !signedIn) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [me?.id],
   );
