@@ -1527,6 +1527,17 @@ $$;
 revoke all on function delete_my_account() from public;
 grant execute on function delete_my_account() to authenticated;
 
+-- --- Accès de l'app aux tables -----------------------------------------------------------
+-- Écrit ici plutôt que laissé à l'option « Grant API access to new tables automatically » de Supabase
+-- (parfois décochée à la création du projet). Ce n'est qu'une porte d'entrée : les règles RLS ci-dessus
+-- décident toujours de qui voit et modifie quoi. `feedback` reste en dépôt seul (voir plus haut).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on
+  users, trips, trip_members, checklists, checklist_items, expenses, albums, media, messages,
+  subgroups, plan_events, tickets, postcards, montages, trip_interests, profiles,
+  sync_deletions, trip_invites
+to authenticated;
+
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
