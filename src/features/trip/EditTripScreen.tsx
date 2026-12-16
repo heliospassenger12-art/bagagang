@@ -79,9 +79,18 @@ export function EditTripScreen() {
       knownUsers={knownUsers}
       currentUserId={me.id}
       // Le créateur reste toujours dans le voyage, et on ne se retire pas soi-même par erreur.
-      lockedUserIds={[trip.createdBy, me.id, ...usersInExpenses]}
+      // Seul le créateur retire quelqu'un : pour les autres, les participants actuels sont figés (on peut en ajouter).
+      lockedUserIds={
+        me.id === trip.createdBy ? [trip.createdBy, me.id, ...usersInExpenses] : context.members.map((user) => user.id)
+      }
       currencyLocked={expenses.length > 0}
-      participantsHint={usersInExpenses.length > 0 ? t('trip.form.participantsExpensesHint') : undefined}
+      participantsHint={
+        me.id !== trip.createdBy
+          ? t('trip.form.participantsCreatorHint')
+          : usersInExpenses.length > 0
+            ? t('trip.form.participantsExpensesHint')
+            : undefined
+      }
       mobilityLocked={me.id !== trip.createdBy}
       creatorName={context.usersById[trip.createdBy]?.name}
       submitLabel={t('trip.form.save')}

@@ -137,6 +137,7 @@ export const trip = {
     addParticipantAction: 'Ajouter',
     removeParticipant: 'Retirer {name} du voyage',
     lockedParticipant: '{name} ne peut pas être retiré du voyage',
+    participantsCreatorHint: 'Seul l’organisateur peut retirer quelqu’un du voyage.',
     participantsExpensesHint:
       'Les personnes citées dans une dépense restent dans le voyage : sans elles, les comptes ne tomberaient plus juste.',
     suggestions: 'Voyageurs déjà connus',

@@ -60,6 +60,7 @@ export const wishes = {
     leftOverHint: 'Journées trop pleines : à caser à la main.',
     forGroup: 'Pour tout le groupe',
     forGroupHint: 'Sinon, les événements restent privés.',
+    forGroupNarrow: 'Certaines envies cochées ne sont pas partagées avec tout le groupe.',
     addToPlanning: {
       one: 'Ajouter {count} créneau au planning',
       other: 'Ajouter {count} créneaux au planning',

@@ -84,18 +84,36 @@ type TmEvent = {
   id?: unknown;
   name?: unknown;
   url?: unknown;
-  dates?: { start?: { localDate?: unknown; localTime?: unknown }; status?: { code?: unknown } };
+  dates?: {
+    start?: {
+      localDate?: unknown;
+      localTime?: unknown;
+      /** Instant UTC (heure du lieu déjà convertie par Ticketmaster). */
+      dateTime?: unknown;
+      dateTBD?: unknown;
+      dateTBA?: unknown;
+      timeTBA?: unknown;
+      noSpecificTime?: unknown;
+    };
+    status?: { code?: unknown };
+  };
   classifications?: Array<{ segment?: { name?: unknown } }>;
   _embedded?: { venues?: Array<{ name?: unknown; location?: { latitude?: unknown; longitude?: unknown } }> };
 };
 
 /** Un événement Ticketmaster → la forme attendue par l'app (ou `null` s'il manque l'essentiel). */
 function simplify(event: TmEvent) {
+  // Annulé, reporté ou date pas encore fixée : la date affichée ne vaut plus, on ne propose pas.
   const status = event.dates?.status?.code;
-  if (status === 'cancelled' || status === 'canceled') return null;
-  const day = event.dates?.start?.localDate;
+  if (status === 'cancelled' || status === 'canceled' || status === 'postponed' || status === 'rescheduled') return null;
+  const start = event.dates?.start;
+  if (start?.dateTBD === true || start?.dateTBA === true) return null;
+  const day = start?.localDate;
   if (typeof event.id !== 'string' || typeof event.name !== 'string' || typeof event.url !== 'string' || typeof day !== 'string') return null;
-  const localTime = event.dates?.start?.localTime;
+  // Heure pas encore annoncée : l'heure fournie n'est qu'un bouche-trou, l'app ne placera pas l'événement.
+  const noTime = start?.timeTBA === true || start?.noSpecificTime === true;
+  const localTime = noTime ? null : start?.localTime;
+  const dateTime = noTime ? null : start?.dateTime;
   const segment = event.classifications?.[0]?.segment?.name;
   const venue = event._embedded?.venues?.[0];
   return {
@@ -103,6 +121,8 @@ function simplify(event: TmEvent) {
     title: event.name,
     day,
     time: typeof localTime === 'string' ? localTime.slice(0, 5) : null,
+    // Instant exact (le fuseau du lieu peut différer de celui du voyage).
+    startsAt: typeof dateTime === 'string' ? dateTime : null,
     venue: typeof venue?.name === 'string' ? venue.name : '',
     latitude: venue?.location?.latitude ?? null,
     longitude: venue?.location?.longitude ?? null,
@@ -148,7 +168,7 @@ Deno.serve(async (request: Request) => {
     startDateTime: `${start}T00:00:00Z`,
     endDateTime: `${end}T00:00:00Z`,
     sort: 'date,asc',
-    size: '100',
+    size: '200', // le maximum permis par Ticketmaster ; l'app en garde quelques-uns par jour
   });
 
   try {

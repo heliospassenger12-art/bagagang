@@ -181,3 +181,35 @@ describe('jours à organiser', () => {
     expect(draftDays('2027-05-10', '2027-05-12', '2027-05-12')).toEqual([]);
   });
 });
+
+describe('arrivée et départ le même jour', () => {
+  const tz = 'Europe/Paris';
+  const wishes: DraftWish[] = [{ key: 'idea:musee', title: 'Musée', votes: 1, outdoor: false, durationMin: 90, point: null }];
+  it('voyage d’un jour : aller à 7 h, retour à 20 h, la journée reste organisable', () => {
+    const draft = draftProgram({
+      days: ['2027-05-10'],
+      timezone: tz,
+      events: [
+        { id: 'v1', type: 'flight', startsAt: '2027-05-10T05:00:00.000Z', endsAt: '2027-05-10T07:00:00.000Z' },
+        { id: 'v2', type: 'flight', startsAt: '2027-05-10T18:00:00.000Z', endsAt: '2027-05-10T20:00:00.000Z' },
+      ],
+      weather: [],
+      wishes,
+      tripStart: '2027-05-10',
+    });
+    expect(draft.days[0].slots.length).toBeGreaterThan(0);
+  });
+  it('dernier jour pendant le voyage : le vol retour borne la fin, pas le début', () => {
+    const draft = draftProgram({
+      days: ['2027-05-17'],
+      timezone: tz,
+      events: [{ id: 'v2', type: 'flight', startsAt: '2027-05-17T18:00:00.000Z', endsAt: '2027-05-17T20:00:00.000Z' }],
+      weather: [],
+      wishes,
+      tripStart: '2027-05-14',
+    });
+    const slots = draft.days[0].slots;
+    expect(slots.length).toBeGreaterThan(0);
+    expect(slots.every((slot) => Date.parse(slot.endsAt) <= Date.parse('2027-05-17T16:00:00.000Z'))).toBe(true);
+  });
+});

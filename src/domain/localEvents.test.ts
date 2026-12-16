@@ -23,6 +23,7 @@ function event(extra: Partial<LocalEvent> = {}): LocalEvent {
     title: 'Coldplay – Music of the Spheres',
     day: DAYS[1],
     time: '20:00',
+    startsAt: null,
     venue: 'Stadio Olimpico',
     point: { latitude: 41.93, longitude: 12.45 },
     url: 'https://www.ticketmaster.it/event/123',
@@ -64,6 +65,40 @@ describe('événements locaux : rien d’inventé', () => {
     expect(officialEventUrl('javascript:alert(1)')).toBeNull();
     expect(officialEventUrl('https://user:pw@www.ticketmaster.fr/x')).toBeNull();
     expect(officialEventUrl(42)).toBeNull();
+    // Domaines qui ressemblent sans être officiels.
+    expect(officialEventUrl('https://ticketmaster.xyz/x')).toBeNull();
+    expect(officialEventUrl('https://www.ticketmaster.com.ru/x')).toBeNull();
+    expect(officialEventUrl('https://livenation.top/x')).toBeNull();
+  });
+
+  it('l’heure exacte de la source prime sur le fuseau du voyage (concert à New York, voyage réglé sur Paris)', () => {
+    const [kept] = sanitizeEvents(
+      { events: [{ id: 'ny', title: 'Jazz', day: '2027-05-11', time: '20:00', startsAt: '2027-05-12T00:00:00Z', url: 'https://www.ticketmaster.com/e', category: 'music' }] },
+      DAYS,
+    );
+    expect(kept.startsAt).toBe('2027-05-12T00:00:00.000Z');
+    expect(toFixedEvent(kept, 'Europe/Paris', null)?.startsAt).toBe('2027-05-12T00:00:00.000Z');
+    // Sans heure annoncée, l'instant est ignoré : rien n'est placé.
+    const [noTime] = sanitizeEvents(
+      { events: [{ id: 'x', title: 'Jazz', day: '2027-05-11', time: null, startsAt: '2027-05-12T00:00:00Z', url: 'https://www.ticketmaster.com/e', category: 'music' }] },
+      DAYS,
+    );
+    expect(noTime.startsAt).toBeNull();
+    expect(toFixedEvent(noTime, 'Europe/Paris', null)).toBeNull();
+  });
+
+  it('quelques événements par jour, pour couvrir tout le séjour', () => {
+    const many = Array.from({ length: 80 }, (_, index) => ({
+      id: `a${index}`,
+      title: `Concert ${index}`,
+      day: index < 70 ? DAYS[0] : DAYS[2],
+      time: '20:00',
+      url: 'https://www.ticketmaster.it/e',
+      category: 'music',
+    }));
+    const kept = sanitizeEvents({ events: many }, DAYS);
+    expect(kept.filter((item) => item.day === DAYS[0])).toHaveLength(20);
+    expect(kept.filter((item) => item.day === DAYS[2])).toHaveLength(10);
   });
 
   it('garde les événements complets du séjour, sans doublon, triés', () => {

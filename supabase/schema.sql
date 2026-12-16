@@ -827,8 +827,9 @@ create trigger trips_mobility_by_creator before update on trips
   for each row execute function trip_mobility_by_creator();
 
 -- --- Participants ----------------------------------------------------------------
--- Les participants voient la liste, ajoutent quelqu'un et retirent quelqu'un
--- (sauf le créateur, protégé par le déclencheur protect_trip_creator).
+-- Les participants voient la liste et ajoutent quelqu'un. Retirer quelqu'un : le créateur du voyage
+-- seulement ; chacun peut partir de lui-même (le créateur reste protégé par protect_trip_creator).
+-- Sans cette règle, un participant pourrait en retirer un autre pour récupérer ses éléments partagés.
 create policy trip_members_select on trip_members for select
   using (is_trip_member(trip_id));
 create policy trip_members_insert on trip_members for insert
@@ -836,7 +837,10 @@ create policy trip_members_insert on trip_members for insert
 create policy trip_members_update on trip_members for update
   using (is_trip_member(trip_id)) with check (is_trip_member(trip_id));
 create policy trip_members_delete on trip_members for delete
-  using (is_trip_member(trip_id));
+  using (
+    user_id = auth.uid()
+    or exists (select 1 from trips where trips.id = trip_members.trip_id and trips.created_by = auth.uid())
+  );
 
 -- --- Listes ----------------------------------------------------------------------
 -- Voir : can_view. Créer : pour soi, dans un voyage auquel on participe.

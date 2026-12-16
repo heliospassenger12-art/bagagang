@@ -128,6 +128,16 @@ function requireMemberActor(trip: Trip, actorId: ID): void {
   if (!trip.memberIds.includes(actorId)) throw new ServiceError('forbidden', 'not a trip member');
 }
 
+/**
+ * Seul le créateur du voyage retire quelqu'un ; chacun peut partir de lui-même. Sinon, n'importe qui
+ * pourrait retirer un participant pour récupérer ses éléments partagés (même règle en SQL :
+ * `trip_members_delete`).
+ */
+function requireRemovalRight(trip: Trip, removedIds: readonly ID[], actorId: ID): void {
+  if (actorId === trip.createdBy) return;
+  if (removedIds.some((id) => id !== actorId)) throw new ServiceError('forbidden', 'only the creator removes someone');
+}
+
 /** Vrai si le voyage a déjà des dépenses ou des remboursements. */
 export function tripHasExpenses(tripId: ID): boolean {
   return db.list('expenses', (expense) => expense.tripId === tripId).length > 0;
@@ -210,10 +220,9 @@ export async function updateTrip(tripId: ID, patch: TripPatch, actorId: ID): Pro
   if (patch.memberIds !== undefined) {
     next.memberIds = cleanMembers(patch.memberIds, current.createdBy);
     const kept = new Set(next.memberIds);
-    requireRemovable(
-      tripId,
-      current.memberIds.filter((id) => !kept.has(id)),
-    );
+    const removedIds = current.memberIds.filter((id) => !kept.has(id));
+    requireRemovalRight(current, removedIds, actorId);
+    requireRemovable(tripId, removedIds);
   }
 
   const updated = db.update('trips', tripId, next);
@@ -247,7 +256,7 @@ export async function addMember(tripId: ID, userId: ID, actorId: ID): Promise<Tr
  * Retire un participant. Le créateur du voyage ne peut pas être retiré, ni une
  * personne citée dans une dépense (payeur ou bénéficiaire). Ses listes, albums
  * et billets restent en place. `actorId` : la personne qui retire ; elle doit
- * participer au voyage.
+ * participer au voyage, et être le créateur sauf si elle se retire elle-même.
  */
 export async function removeMember(tripId: ID, userId: ID, actorId: ID): Promise<Trip | undefined> {
   const trip = db.get('trips', tripId);
@@ -255,6 +264,7 @@ export async function removeMember(tripId: ID, userId: ID, actorId: ID): Promise
   requireMemberActor(trip, actorId);
   if (userId === trip.createdBy) throw new ServiceError('forbidden', 'cannot remove the creator');
   if (!trip.memberIds.includes(userId)) return trip;
+  requireRemovalRight(trip, [userId], actorId);
   requireRemovable(tripId, [userId]);
   const updated = db.update('trips', tripId, { memberIds: trip.memberIds.filter((id) => id !== userId) });
   if (updated) {

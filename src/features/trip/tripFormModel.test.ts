@@ -59,6 +59,11 @@ describe('valeurs de départ', () => {
     ]);
   });
 
+  it('un ami connu par un autre voyage n’est jamais ajouté en silence', () => {
+    const bob = user('bob', 'Bob', false);
+    expect(defaultTripValues(me, [me, bob], 'EUR', false).participants.map((draft) => draft.userId)).toEqual(['me']);
+  });
+
   it('reprend un voyage existant', () => {
     const values = tripToValues(
       {

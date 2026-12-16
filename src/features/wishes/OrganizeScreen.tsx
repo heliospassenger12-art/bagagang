@@ -9,6 +9,7 @@ import { applyHints, type WishHint } from '@/domain/aiHints';
 import { formatDayLong, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
+import { profilesForViewer } from '@/domain/interests';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
 import { collectDraftWishes, draftDays, draftProgram, type DraftSlot, type DraftWish, type FixedEvent } from '@/domain/programDraft';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
@@ -95,6 +96,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       (placeId) => byId.get(placeId) ?? null,
     );
   }, [profiles, places, events]);
+
+  // Envies que TOUT le groupe voit déjà : seules celles-là peuvent aller au planning « pour le groupe »
+  // sans élargir le partage choisi par leur auteur.
+  const interestRows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  const groupWishKeys = useMemo(() => {
+    const byId = new Map(places.map((place) => [place.id, place]));
+    const groupRows = interestRows.filter((row) => row.visibility === 'group');
+    const shared = collectDraftWishes(profilesForViewer(groupRows, trip, me.id), [], (placeId) => byId.get(placeId) ?? null);
+    return new Set(shared.map((wish) => wish.key));
+  }, [interestRows, places, trip, me.id]);
 
   // Coup de main de l'IA : seulement connecté, voyage en ligne, en son nom (voir src/services/aiHelp.ts).
   const aiAvailable = useSyncState(
@@ -189,19 +200,23 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const draft = useMemo(
     () =>
       weather
-        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed })
+        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed, tripStart: trip.startDate })
         : null,
-    [weather, days, trip.timezone, events, wishes, fixed],
+    [weather, days, trip.timezone, trip.startDate, events, wishes, fixed],
   );
 
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
-  const [forGroup, setForGroup] = useState(true);
+  // `null` : pas encore touché ; « pour le groupe » d'office seulement si tout ce qui est coché l'est déjà.
+  const [forGroupChoice, setForGroupChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
 
   const checkedSlots = useMemo(
     () => (draft ? draft.days.flatMap((day) => day.slots).filter((slot) => !unchecked.has(slotId(slot))) : []),
     [draft, unchecked],
   );
+
+  const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && !groupWishKeys.has(slot.wish.key));
+  const forGroup = forGroupChoice ?? !narrowSources;
 
   const toggle = (slot: DraftSlot, next: boolean) => {
     const copy = new Set(unchecked);
@@ -381,10 +396,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             <Card padding="none">
               <SwitchRow
                 label={t('wishes.organizeScreen.forGroup')}
-                description={t('wishes.organizeScreen.forGroupHint')}
+                description={narrowSources ? t('wishes.organizeScreen.forGroupNarrow') : t('wishes.organizeScreen.forGroupHint')}
                 icon="people-outline"
                 value={forGroup}
-                onValueChange={setForGroup}
+                onValueChange={setForGroupChoice}
                 testID="organize-for-group"
               />
             </Card>

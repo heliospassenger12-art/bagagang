@@ -82,6 +82,17 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
     members.map((user) => ({ key: user.id, userId: user.id, name: user.name })),
   );
   const [saving, setSaving] = useState(false);
+  // Comme « Modifier le voyage » : une personne citée dans une dépense COMMUNE reste dans le voyage.
+  const expenses = useRows('expenses', (expense) => expense.tripId === tripId, [tripId]);
+  const locked = useMemo(() => {
+    const ids = new Set<string>([me.id, trip.createdBy]);
+    for (const expense of expenses) {
+      if (expense.visibility !== 'group') continue;
+      ids.add(expense.paidBy);
+      expense.shares.forEach((share) => ids.add(share.userId));
+    }
+    return Array.from(ids);
+  }, [expenses, me.id, trip.createdBy]);
 
   const next = () => router.replace(tripStartPath(tripId, 3));
 
@@ -98,7 +109,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
       next();
     } catch (error) {
       setSaving(false);
-      toast.show(errorMessage(error), { tone: 'danger' });
+      toast.show(errorMessage(error, { invalid: t('trip.form.errors.accounts') }), { tone: 'danger' });
     }
   };
 
@@ -118,7 +129,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
             onChange={setParticipants}
             knownUsers={knownUsers}
             currentUserId={me.id}
-            lockedUserIds={[me.id, trip.createdBy]}
+            lockedUserIds={locked}
           />
           <Text variant="footnote" tone="secondary" testID="trip-start-local">
             {t('trip.start.whoLocal')}

@@ -22,6 +22,8 @@ export interface LocalEvent {
   day: ISODate;
   /** Heure locale « HH:MM », `null` si elle n'est pas encore annoncée. */
   time: string | null;
+  /** Instant exact (UTC) donné par la source : prime sur `time` (le lieu peut être dans un autre fuseau). */
+  startsAt: ISODateTime | null;
   venue: string;
   point: GeoPoint | null;
   /** Page officielle de l'événement (billets). */
@@ -38,7 +40,7 @@ export interface EventsRequest {
   endDate: ISODate;
 }
 
-/** Au plus 60 événements affichés. */
+/** Au plus 60 événements affichés, répartis sur les jours (pas tous le premier jour). */
 export const MAX_EVENTS = 60;
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
@@ -62,8 +64,17 @@ export function eventsCacheKey(request: EventsRequest): string {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-// Pages officielles seulement (Ticketmaster et ses sites), jamais un lien quelconque.
-const OFFICIAL_HOST = /(^|\.)(ticketmaster|livenation)\.[a-z]{2,3}(\.[a-z]{2})?$|(^|\.)universe\.com$/;
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+// Pages officielles seulement (Ticketmaster, Live Nation, Universe), domaines exacts et leurs sous-domaines.
+const OFFICIAL_SUFFIXES = [
+  'com', 'ca', 'com.mx', 'com.br', 'co.uk', 'ie', 'fr', 'de', 'nl', 'be', 'es', 'it', 'pt', 'at', 'ch',
+  'dk', 'se', 'no', 'fi', 'pl', 'cz', 'com.au', 'co.nz', 'co.za', 'ae',
+];
+const OFFICIAL_DOMAINS = [
+  ...['ticketmaster', 'livenation'].flatMap((name) => OFFICIAL_SUFFIXES.map((suffix) => `${name}.${suffix}`)),
+  'universe.com',
+];
+const isOfficialHost = (host: string) => OFFICIAL_DOMAINS.some((domain) => host === domain || host.endsWith(`.${domain}`));
 
 /** Lien officiel, toujours en https ; `null` sinon. */
 export function officialEventUrl(value: unknown): string | null {
@@ -75,7 +86,7 @@ export function officialEventUrl(value: unknown): string | null {
     return null;
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-  if (url.username || url.password || !OFFICIAL_HOST.test(url.hostname.toLowerCase())) return null;
+  if (url.username || url.password || !isOfficialHost(url.hostname.toLowerCase())) return null;
   url.protocol = 'https:';
   return url.toString();
 }
@@ -114,6 +125,8 @@ export function sanitizeEvents(data: unknown, days: readonly ISODate[]): LocalEv
     const url = officialEventUrl(item.url);
     if (!id || !title || !day || !url || !allowedDays.has(day)) continue;
     const time = typeof item.time === 'string' && TIME.test(item.time) ? item.time : null;
+    const exact = time && typeof item.startsAt === 'string' && ISO_INSTANT.test(item.startsAt) ? item.startsAt : null;
+    const startsAt = exact && !Number.isNaN(Date.parse(exact)) ? new Date(Date.parse(exact)).toISOString() : null;
     const category = EVENT_CATEGORIES.includes(item.category as EventCategory) ? (item.category as EventCategory) : 'other';
     const dedupe = `${ideaKey(title)}|${day}|${time ?? ''}`;
     if (seen.has(dedupe)) continue;
@@ -123,14 +136,23 @@ export function sanitizeEvents(data: unknown, days: readonly ISODate[]): LocalEv
       title,
       day,
       time,
+      startsAt,
       venue: text(item.venue, 120) ?? '',
       point: pointOf(item.latitude, item.longitude),
       url,
       category,
     });
   }
+  // Quelques-uns par jour, pour que tout le séjour soit couvert (pas 60 événements le premier soir).
+  const perDay = Math.max(2, Math.floor(MAX_EVENTS / Math.max(1, allowedDays.size)));
+  const countByDay = new Map<string, number>();
   return result
     .sort((a, b) => a.day.localeCompare(b.day) || (a.time ?? '99').localeCompare(b.time ?? '99') || a.title.localeCompare(b.title, 'fr'))
+    .filter((event) => {
+      const count = countByDay.get(event.day) ?? 0;
+      countByDay.set(event.day, count + 1);
+      return count < perDay;
+    })
     .slice(0, MAX_EVENTS);
 }
 
@@ -164,9 +186,13 @@ export function matchingWish(event: LocalEvent, wishes: readonly DraftWish[]): D
 /** Durée prévue au programme selon la famille (l'heure de fin n'est pas connue). */
 const DURATION_MIN: Record<EventCategory, number> = { music: 150, arts: 120, sports: 150, family: 120, other: 120 };
 
-/** Instant de début, à l'heure du voyage ; `null` sans heure annoncée. */
+/**
+ * Instant de début ; `null` sans heure annoncée. L'instant exact de la source d'abord ; à défaut,
+ * l'heure locale lue dans le fuseau du voyage.
+ */
 export function eventStartsAt(event: LocalEvent, timezone: TimeZone): ISODateTime | null {
   if (!event.time) return null;
+  if (event.startsAt) return event.startsAt;
   const [hours, minutes] = event.time.split(':').map(Number);
   return slotInstant(event.day, hours * 60 + minutes, timezone);
 }

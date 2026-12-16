@@ -104,6 +104,12 @@ export interface DraftInput {
   meals?: boolean;
   /** Événements locaux choisis, à heure fixe. */
   fixed?: readonly FixedEvent[];
+  /**
+   * Vrai premier jour du voyage. L'heure d'arrivée ne compte que si `days[0]` est ce jour-là
+   * (pendant le voyage, on organise à partir de demain : plus d'arrivée à attendre).
+   * Absent : `days[0]`.
+   */
+  tripStart?: ISODate;
 }
 
 export type DraftReason = 'niceWeather' | 'shelter' | 'nearby' | null;
@@ -211,13 +217,37 @@ export function draftProgram(input: DraftInput): ProgramDraft {
   if (days.length === 0) return { days: [], leftOver: [...input.wishes], clashes: [...(input.fixed ?? [])] };
   const weatherOf = new Map(input.weather.map((item) => [item.day, item]));
   const busy = events.map(busyOf).filter((item): item is Busy => !!item);
-  const arrival = arrivalInstant({ startDate: days[0], endDate: days[days.length - 1], timezone: tz }, events);
+  const first = days[0];
+  const last = days[days.length - 1];
+  const isStart = first === (input.tripStart ?? first);
+  // Un seul jour à organiser : le même jour peut avoir l'aller ET le retour. Le premier transport est
+  // l'arrivée (si c'est le début du voyage), le dernier le départ ; sinon le premier est le départ.
+  let departureLeg: number | null = null;
+  if (first === last) {
+    const legs = events
+      .filter((event) => isTransport(event.type) && slotOf(event.startsAt, tz).day === first)
+      .map((event) => Date.parse(event.startsAt))
+      .filter((start) => !Number.isNaN(start))
+      .sort((a, b) => a - b);
+    if (isStart ? legs.length >= 2 : legs.length >= 1) departureLeg = isStart ? legs[legs.length - 1] : legs[0];
+  }
+  const arrivalEvents =
+    departureLeg === null
+      ? events
+      : events.filter((event) => !(isTransport(event.type) && Date.parse(event.startsAt) >= (departureLeg as number)));
+  const arrival = isStart ? arrivalInstant({ startDate: first, endDate: last, timezone: tz }, arrivalEvents) : null;
+  const lastLimit =
+    first === last
+      ? departureLeg === null
+        ? null
+        : departureLeg - DEPARTURE_MARGIN_MINUTES * MINUTE
+      : departureLimit(last, last, tz, events);
   const states: DayState[] = days.map((day, index) => ({
     day,
     weather: weatherOf.get(day) ?? null,
     busy: [...busy],
     notBefore: index === 0 ? arrival : null,
-    notAfter: departureLimit(day, days[days.length - 1], tz, events),
+    notAfter: day === last ? lastLimit : null,
     slots: [],
     points: [],
   }));

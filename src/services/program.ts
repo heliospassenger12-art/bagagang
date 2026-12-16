@@ -22,8 +22,11 @@ export interface DraftPlanItem {
   notes?: string;
 }
 
-/** Au plus 60 créneaux d'un coup (un long voyage bien rempli). */
-export const MAX_DRAFT_ITEMS = 60;
+/**
+ * Au plus 300 créneaux d'un coup : 60 jours avec déjeuner et dîner (120), plus les envies et les
+ * événements choisis. Une simple barrière contre un envoi absurde, jamais atteinte en usage normal.
+ */
+export const MAX_DRAFT_ITEMS = 300;
 
 /**
  * Ajoute les créneaux validés au planning, avec le partage choisi à l'écran (le groupe, en général :

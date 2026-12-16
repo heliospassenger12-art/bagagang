@@ -129,6 +129,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   groupe (`sendAttachmentToChat`). Un message `pending`/`failed` n'est visible que de son auteur.
 - Changement d'identité (« Je suis… ») : tout état d'écran lié à une personne (brouillon de message, case de consentement
   cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
+- Retirer quelqu'un du voyage : le créateur seul (on peut toujours partir soi-même) ; `requireRemovalRight` dans
+  `src/services/trips.ts`, règle `trip_members_delete` en SQL.
 - Comptes : la devise d'un voyage ne change plus dès qu'une dépense existe, et un participant cité dans une dépense
   COMMUNE ne peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
   perso (privée) ne bloque personne et ne doit jamais se deviner depuis un écran d'un autre participant.
@@ -175,7 +177,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran
   `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
   d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
-  BROUILLON : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Repas réservés « à choisir » :
+  BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; « pour le groupe » coché d'office sauf
+  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
   « Affiner avec l'IA » (`src/services/aiHelp.ts`, `src/domain/aiHints.ts`, fonction serveur
@@ -186,6 +189,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   clé Ticketmaster en SECRET) : mêmes conditions que l'IA ; n'envoie que le point arrondi (≈ 1 km) et les dates ; tout
   passe par `sanitizeEvents` (lien officiel Ticketmaster/Live Nation obligatoire, jamais d'événement inventé) ; un
   événement coché devient un créneau fixe du brouillon (`fixed`, `clashes`), sans heure annoncée il n'est pas placé.
+  Heure : `startsAt` (instant UTC Ticketmaster) prioritaire ; reportés et dates à confirmer écartés ; au plus
+  `max(2, 60/jours)` événements par jour ; domaines officiels exacts seulement (pas de sosie).
   Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).

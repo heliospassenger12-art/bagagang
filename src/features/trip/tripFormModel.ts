@@ -62,8 +62,9 @@ export function defaultTripValues(
     const existing = knownUsers.find((user) => user.isSimulated && user.name === traveler.name);
     return { key: existing?.id ?? `new:${traveler.name}`, userId: existing?.id ?? null, name: traveler.name };
   });
-  // Le vrai propriétaire du téléphone fait partie du voyage par défaut, même créé « en tant que » un autre.
-  const owner = knownUsers.find((user) => !user.isSimulated && user.id !== me.id);
+  // En mode « Je suis Léa » (identité simulée), le vrai propriétaire du téléphone fait partie du voyage.
+  // Jamais quand c'est soi-même : un ami d'un autre voyage (connu par la synchro) n'est pas ajouté en silence.
+  const owner = me.isSimulated ? knownUsers.find((user) => !user.isSimulated && user.id !== me.id) : undefined;
   const others = owner ? [{ key: owner.id, userId: owner.id, name: owner.name }, ...simulated] : simulated;
   return {
     name: '',
