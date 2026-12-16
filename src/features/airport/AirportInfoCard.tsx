@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import type { AirportInfo, AirportTransfer, AirportTransferKind } from '@/domain/airportInfo';
@@ -140,9 +141,20 @@ export function AirportInfoCard({ info, direction, showParking = false, testID =
         ) : null}
         <Button title={t('airport.info.website')} icon="globe-outline" variant="secondary" size="sm" onPress={() => void open(info.website)} testID={`${testID}-website`} />
       </View>
-      <Text variant="caption" tone="tertiary" testID={`${testID}-checked`}>
-        {t('airport.info.checked', { date })}
-      </Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
+        <Text variant="caption" tone="tertiary" style={{ flex: 1 }} testID={`${testID}-checked`}>
+          {t('airport.info.checked', { date })}
+        </Text>
+        <Button
+          title={t('airport.info.report')}
+          icon="flag-outline"
+          variant="ghost"
+          size="sm"
+          onPress={() => router.push({ pathname: '/feedback', params: { about: t('airport.info.reportAbout', { code: info.code, date }) } })}
+          accessibilityLabel={t('airport.info.reportA11y')}
+          testID={`${testID}-report`}
+        />
+      </View>
     </View>
   );
 }

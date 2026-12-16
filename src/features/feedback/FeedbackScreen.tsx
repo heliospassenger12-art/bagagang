@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -22,6 +22,9 @@ export function FeedbackScreen() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  // Sujet facultatif passé par l'écran d'origine (ex. « Aéroport CDG, infos du 15 décembre ») : joint au message.
+  const params = useLocalSearchParams<{ about?: string }>();
+  const about = typeof params.about === 'string' ? params.about.trim().slice(0, 80) : '';
   const header = <ScreenHeader title={t('feedback.title')} back />;
 
   if (!isFeedbackAvailable()) {
@@ -40,7 +43,7 @@ export function FeedbackScreen() {
     }
     setBusy(true);
     try {
-      const result = await sendFeedback({ mood, message });
+      const result = await sendFeedback({ mood, message: about ? `[${about}] ${message.trim()}` : message });
       haptics.success();
       toast.show(t(result === 'sent' ? 'feedback.sent' : 'feedback.queued'), { tone: 'success' });
       router.back();
@@ -55,8 +58,13 @@ export function FeedbackScreen() {
     <Screen scroll keyboardAvoiding header={header} testID="feedback">
       <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
         <Text variant="headline" accessibilityRole="header">
-          {t('feedback.question')}
+          {about ? t('feedback.reportTitle') : t('feedback.question')}
         </Text>
+        {about ? (
+          <Text variant="footnote" tone="secondary" testID="feedback-about">
+            {t('feedback.about', { about })}
+          </Text>
+        ) : null}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {MOODS.map((item) => (
             <Chip

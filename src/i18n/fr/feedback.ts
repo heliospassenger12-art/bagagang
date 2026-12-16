@@ -4,6 +4,8 @@ export const feedback = {
   entry: 'Donner mon avis',
   entryA11y: 'Donner mon avis sur BagaGang, de façon anonyme',
   question: 'Ça vous plaît ?',
+  reportTitle: 'Qu’est-ce qui est faux ?',
+  about: 'À propos : {about}',
   moods: {
     good: 'J’adore',
     ok: 'Bof',
