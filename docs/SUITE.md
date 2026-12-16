@@ -213,7 +213,7 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 **À faire par vous, une seule fois :**
 
 1. Supabase : créer le projet `bagagang` (région Europe).
-2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run**.
+2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run** (déjà collé ? d'abord `supabase/reinitialiser.sql`).
 3. Authentication > Emails : dans les modèles « Confirm signup » ET « Magic Link », ajouter `{{ .Token }}` dans le texte
    (c'est le code à 6 chiffres ; le premier sert à la toute première connexion, le second aux suivantes).
    Sans cela, l'e-mail ne contient qu'un lien et l'app ne peut pas se connecter.
@@ -247,7 +247,7 @@ Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affic
 
 - **Supprimer mon compte** (Réglages > Compte) : exigé par Apple. Vos photos, éléments privés, coordonnées et
   compte sont effacés du serveur ; les dépenses et messages communs restent au groupe sous « Compte supprimé ».
-  Si vous aviez déjà collé `supabase/schema.sql`, le recoller (SQL Editor > Run) pour ajouter cette fonction.
+  Si `supabase/schema.sql` a déjà été collé : suivre `docs/JOURNEE-ORDI.md`, partie 1 (remise à zéro puis schéma).
 - **Politique de confidentialité** : complétée le 16 décembre 2026 (« l'équipe BagaGang », contact
   helios.passenger12@gmail.com, serveurs dans l'Union européenne : choisir une région Europe en créant le projet
   Supabase). Au premier envoi sur GitHub, elle apparaît à
@@ -264,8 +264,8 @@ qui ne va pas, puis « Ajouter au planning ». Les envies passent d'un télépho
 
 - Météo : Open-Meteo, gratuit **pour un usage non commercial**. BagaGang reste gratuite ; mais dès qu'un partenaire
   rémunère l'app (commission), relire leurs conditions et, si besoin, prendre leur abonnement avant de signer.
-- Base Supabase : la colonne `ideas` a été ajoutée à `trip_interests`. Si le schéma a déjà été collé, recoller
-  `schema.sql` sur une base vide (rien d'important n'y est encore) ou demander la commande d'ajout.
+- Base Supabase : la colonne `ideas` a été ajoutée à `trip_interests`. Si le schéma a déjà été collé :
+  `docs/JOURNEE-ORDI.md`, partie 1 (remise à zéro avec `supabase/reinitialiser.sql`, puis `schema.sql`).
 - Étape 2 : « Affiner avec l'IA », voir la section suivante.
 
 ## « Affiner avec l'IA » (étape 2) : à brancher depuis l'ordinateur
