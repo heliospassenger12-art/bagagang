@@ -254,6 +254,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'appel de groupe reste dans le chat).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
+  Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,
+  `src/data/destinations.ts`, recherche dans `src/domain/destinations.ts`) ; une ville reconnue règle fuseau et devise
+  (jamais une devise que l'app ne gère pas) ; une ville INCONNUE ne bloque jamais la création.
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
   `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`
   « Une première envie ? » (`TripStartScreen`) ; chaque étape se passe. Ensuite, UNE suggestion à la fois sur la page

@@ -2,7 +2,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
+import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
+import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
 import type { CoverKey, ID, TripType, User } from '@/domain/types';
 import { t } from '@/i18n';
@@ -23,6 +25,7 @@ import {
 } from '@/ui';
 
 import { CoverPicker } from './CoverPicker';
+import { DestinationField } from './DestinationField';
 import { OptionSheet, type SheetOption } from './OptionSheet';
 import { ParticipantsEditor } from './ParticipantsEditor';
 import { PickerField } from './PickerField';
@@ -241,19 +244,21 @@ export function TripForm({
           returnKeyType="next"
           testID="trip-name"
         />
-        <TextField
-          label={t('trip.form.destination')}
+        <DestinationField
           value={values.destination}
           onChangeText={(destination) => {
             patch({ destination });
             clearError('destination');
           }}
-          placeholder={t('trip.form.destinationPlaceholder')}
+          // Ville reconnue : fuseau et devise réglés d'office (on peut les changer dans « Plus d'options »).
+          onRecognized={(destination) => {
+            const { timezone, currency } = destinationDefaults(destination, DESTINATION_COUNTRIES);
+            patch({
+              ...(timezone ? { timezone } : {}),
+              ...(currency && !currencyLocked ? { baseCurrency: currency } : {}),
+            });
+          }}
           error={errors.destination ? t(errors.destination) : undefined}
-          maxLength={80}
-          autoCapitalize="words"
-          returnKeyType="done"
-          testID="trip-destination"
         />
 
         <View style={[styles.row, { gap: spacing.md }]}>

@@ -1,0 +1,120 @@
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { AIRPORTS } from '@/data/airports';
+import { catalogCityFor } from '@/data/catalog';
+import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
+import { TRANSPORT_CITIES } from '@/data/transport';
+import { cityTransitFor } from '@/data/transport/generic';
+import { airportInText } from '@/domain/airportAccess';
+import { destinationLabel, findDestination, searchDestinations, type Destination } from '@/domain/destinations';
+import { cityFromText } from '@/domain/transport';
+import { t } from '@/i18n';
+import { Icon, PressableScale, Text, TextField, useTheme } from '@/ui';
+
+export interface DestinationFieldProps {
+  value: string;
+  error?: string;
+  /** Texte tapé (ville connue ou non : rien n'est bloqué). */
+  onChangeText: (text: string) => void;
+  /** Ville de la liste choisie dans les propositions, ou reconnue telle quelle. */
+  onRecognized: (destination: Destination) => void;
+}
+
+/** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
+function readyItems(name: string): string[] {
+  const items: string[] = [];
+  if (cityFromText(name, TRANSPORT_CITIES) || cityTransitFor(name)) items.push(t('trip.form.destinationReady.transport'));
+  if (airportInText(name, AIRPORTS)) items.push(t('trip.form.destinationReady.airport'));
+  if (catalogCityFor(name)) items.push(t('trip.form.destinationReady.activities'));
+  return items;
+}
+
+/**
+ * « Où allez-vous ? » : pendant la saisie, l'app propose les villes qu'elle connaît. Une ville
+ * reconnue affiche une coche (fuseau et devise réglés, données prêtes) ; une ville inconnue
+ * passe telle quelle, sans message d'erreur.
+ */
+export function DestinationField({ value, error, onChangeText, onRecognized }: DestinationFieldProps) {
+  const { colors, spacing, radius } = useTheme();
+  const recognized = useMemo(() => findDestination(value, DESTINATIONS), [value]);
+  const suggestions = useMemo(() => searchDestinations(value, DESTINATIONS), [value]);
+  const ready = useMemo(() => (recognized ? readyItems(recognized.name) : []), [recognized]);
+
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <TextField
+        label={t('trip.form.destination')}
+        value={value}
+        onChangeText={(text) => {
+          onChangeText(text);
+          const exact = findDestination(text, DESTINATIONS);
+          if (exact) onRecognized(exact);
+        }}
+        placeholder={t('trip.form.destinationPlaceholder')}
+        error={error}
+        maxLength={80}
+        autoCapitalize="words"
+        autoCorrect={false}
+        returnKeyType="done"
+        testID="trip-destination"
+      />
+
+      {suggestions.length > 0 ? (
+        <View
+          style={[styles.list, { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.md }]}
+          testID="destination-suggestions">
+          {suggestions.map((destination, index) => (
+            <PressableScale
+              key={destination.key}
+              onPress={() => {
+                onChangeText(destination.name);
+                onRecognized(destination);
+              }}
+              haptic="selection"
+              accessibilityRole="button"
+              accessibilityLabel={destinationLabel(destination, DESTINATION_COUNTRIES)}
+              testID={`destination-${destination.key}`}
+              style={[
+                styles.row,
+                { gap: spacing.sm, paddingHorizontal: spacing.md },
+                index > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border } : null,
+              ]}>
+              <Icon name="location-outline" size={18} tone="primary" />
+              <Text variant="body" weight="semibold">
+                {destination.name}
+              </Text>
+              <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
+                {DESTINATION_COUNTRIES[destination.country]?.name ?? ''}
+              </Text>
+            </PressableScale>
+          ))}
+        </View>
+      ) : null}
+
+      {recognized ? (
+        <View
+          style={[styles.recognized, { gap: spacing.xs }]}
+          accessible
+          accessibilityLiveRegion="polite"
+          accessibilityLabel={[
+            t('trip.form.destinationRecognized', { place: destinationLabel(recognized, DESTINATION_COUNTRIES) }),
+            ...ready,
+          ].join(', ')}
+          testID="destination-recognized">
+          <Icon name="checkmark-circle" size={16} tone="success" />
+          <Text variant="footnote" tone="secondary" style={styles.flexShrink}>
+            {[destinationLabel(recognized, DESTINATION_COUNTRIES), ...ready].join(' · ')}
+          </Text>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  recognized: { flexDirection: 'row', alignItems: 'center' },
+  flexShrink: { flexShrink: 1 },
+});
