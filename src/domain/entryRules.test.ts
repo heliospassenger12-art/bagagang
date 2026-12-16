@@ -1,0 +1,47 @@
+import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
+import { ENTRY_RULES, ENTRY_RULES_CHECKED_ON } from '@/data/entryRules';
+
+import { entryInfoFor, needsAuthorization } from './entryRules';
+
+const OFFICIAL = [
+  'https://www.diplomatie.gouv.fr/',
+  'https://www.service-public.gouv.fr/',
+  'https://www.gov.uk/',
+  'https://esta.cbp.dhs.gov/',
+  'https://www.canada.ca/',
+  'https://tdac.immigration.go.th/',
+];
+
+describe('papiers d’entrée', () => {
+  it('trouve les papiers du pays de la ville tapée', () => {
+    const london = entryInfoFor('Londres', DESTINATIONS, ENTRY_RULES);
+    expect(london?.country).toBe('GB');
+    expect(london?.rule.document).toBe('passport');
+    expect(london?.rule.authorization?.url).toBe('https://www.gov.uk/eta');
+    expect(needsAuthorization(london)).toBe(true);
+
+    const rome = entryInfoFor('Rome', DESTINATIONS, ENTRY_RULES);
+    expect(rome?.rule.document).toBe('id-or-passport');
+    expect(needsAuthorization(rome)).toBe(false);
+  });
+
+  it('ne montre rien pour une ville inconnue ou la France', () => {
+    expect(entryInfoFor('Trifouilly-les-Oies', DESTINATIONS, ENTRY_RULES)).toBeNull();
+    expect(entryInfoFor('Paris', DESTINATIONS, ENTRY_RULES)).toBeNull();
+    expect(needsAuthorization(null)).toBe(false);
+  });
+
+  it('couvre chaque pays connu hors France, avec des liens officiels', () => {
+    for (const code of Object.keys(DESTINATION_COUNTRIES)) {
+      if (code === 'FR') expect(ENTRY_RULES[code]).toBeUndefined();
+      else expect(ENTRY_RULES[code]).toBeDefined();
+    }
+    for (const [code, rule] of Object.entries(ENTRY_RULES)) {
+      expect(DESTINATION_COUNTRIES[code]).toBeDefined();
+      for (const url of [rule.source, rule.authorization?.url].filter((u): u is string => Boolean(u))) {
+        expect(OFFICIAL.some((prefix) => url.startsWith(prefix))).toBe(true);
+      }
+    }
+    expect(ENTRY_RULES_CHECKED_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});

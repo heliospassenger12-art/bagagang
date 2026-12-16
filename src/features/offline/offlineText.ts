@@ -75,6 +75,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'weather', icon: 'partly-sunny-outline', title: 'offline.needsNetwork.weather', hint: 'offline.needsNetwork.weatherHint' },
   // « Je suis arrivé » : traduction en direct dans Google Traduction (sauf langues téléchargées dans l'app).
   { id: 'translate', icon: 'language-outline', title: 'offline.needsNetwork.translate', hint: 'offline.needsNetwork.translateHint' },
+  // « Papiers d'entrée » : la demande (ETA, ESTA…) et la source se font sur les sites officiels.
+  { id: 'entry-docs', icon: 'id-card-outline', title: 'offline.needsNetwork.entryDocs', hint: 'offline.needsNetwork.entryDocsHint' },
   { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },
   { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
   // « Découvrir » : lieux d'OpenStreetMap hors de la sélection Escale (les résultats gardés restent lisibles).

@@ -67,7 +67,7 @@ export function NewTripScreen() {
       haptics.success();
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
       // Premier voyage guidé : étape 2 « Qui vient ? », puis 3 « Une première envie ? » (chacune se passe).
-      router.replace(tripStartPath(trip.id, 2));
+      router.replace(tripStartPath(trip.id, 2, { papers: true }));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }

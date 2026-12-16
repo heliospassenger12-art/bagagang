@@ -8,6 +8,7 @@ import { deviceTimeZone } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
 import type { Ticket } from '@/domain/types';
 import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
+import { EntryDocsCard } from '@/features/entry';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { EmptyState, Fab, Screen, ScreenHeader, useTheme } from '@/ui';
@@ -69,6 +70,11 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           styles.listContent,
           { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: 96 },
         ]}
+        ListHeaderComponent={
+          <View style={{ marginBottom: spacing.md }}>
+            <EntryDocsCard destination={trip.destination} />
+          </View>
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <EmptyState

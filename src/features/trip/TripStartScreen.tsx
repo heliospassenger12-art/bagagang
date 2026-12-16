@@ -7,6 +7,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { useSyncState } from '@/data/syncState';
 import { InvitePanel } from '@/features/account/InvitePanel';
 import { errorMessage } from '@/features/common/errorMessage';
+import { EntryDocsSheet, useEntryInfo } from '@/features/entry';
 import { t } from '@/i18n';
 import { addIdeas } from '@/services/discover';
 import { haptics } from '@/services/haptics';
@@ -27,11 +28,26 @@ import type { ParticipantDraft } from './tripFormModel';
  */
 export function TripStartScreen() {
   const ctx = useTripContext();
-  const params = useLocalSearchParams<{ step?: string | string[] }>();
+  const params = useLocalSearchParams<{ step?: string | string[]; papers?: string | string[] }>();
   const raw = Array.isArray(params.step) ? params.step[0] : params.step;
+  const papers = (Array.isArray(params.papers) ? params.papers[0] : params.papers) === '1';
   if (!ctx) return <TripUnavailable />;
   // `key` : changer d'identité (« Je suis… ») repart d'un écran vierge.
-  return raw === '3' ? <WishStep key={ctx.me.id} ctx={ctx} /> : <WhoStep key={ctx.me.id} ctx={ctx} />;
+  if (raw === '3') return <WishStep key={ctx.me.id} ctx={ctx} />;
+  return (
+    <>
+      <WhoStep key={ctx.me.id} ctx={ctx} />
+      {papers ? <EntryDocsPopup destination={ctx.trip.destination} /> : null}
+    </>
+  );
+}
+
+/** Destination validée : les papiers d'entrée du pays s'affichent une fois (rien si le pays n'est pas connu). */
+function EntryDocsPopup({ destination }: { destination: string }) {
+  const info = useEntryInfo(destination);
+  const [visible, setVisible] = useState(true);
+  if (!info) return null;
+  return <EntryDocsSheet visible={visible} onClose={() => setVisible(false)} info={info} showWhereLater />;
 }
 
 function goToTrip(tripId: string) {

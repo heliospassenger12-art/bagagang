@@ -8,6 +8,7 @@ import { chatShare } from './chatShare';
 import { checklists } from './checklists';
 import { common } from './common';
 import { discover } from './discover';
+import { entry } from './entry';
 import { expenses } from './expenses';
 import { feedback } from './feedback';
 import { home } from './home';
@@ -61,4 +62,5 @@ export const fr = {
   account,
   wishes,
   feedback,
+  entry,
 } as const;
