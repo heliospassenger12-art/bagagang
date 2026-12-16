@@ -1,0 +1,24 @@
+{
+  "city": "Varsovie",
+  "aliases": ["varsovie", "warszawa", "warsaw"],
+  "networks": [
+    {
+      "name": "Warszawski Transport Publiczny (WTP) – ZTM Warszawa",
+      "operator": "Zarząd Transportu Miejskiego (ZTM) ; exploitants : Metro Warszawskie, Tramwaje Warszawskie, MZA, SKM",
+      "modes": ["metro", "tram", "bus", "train"],
+      "url": "https://www.ztm.waw.pl/",
+      "fr": "Un seul billet ZTM vaut pour les bus, tramways, le métro (lignes M1 et M2) et les trains urbains SKM de Varsovie.",
+      "source": "https://ztm.waw.pl/wp-content/uploads/2016/12/169_2._organizacja_komunikacji_miejskiej.pdf",
+      "apps": [
+        {
+          "name": "mobiWAWA",
+          "role": "billets",
+          "ios": "https://apps.apple.com/pl/app/mobiwawa/id1556439538",
+          "android": "https://play.google.com/store/apps/details?id=pl.xentivo.ummobiwawa&hl=en_US",
+          "developer": "City of Warsaw / Warsaw City Hall (propriétaire et administrateur selon la fiche)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Pas d'app ZTM d'itinéraires officielle trouvée ; mobiWAWA ne gère que les abonnements longue durée et la carte de résident"]
+}

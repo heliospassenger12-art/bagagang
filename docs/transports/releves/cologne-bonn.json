@@ -1,0 +1,64 @@
+{
+  "city": "Cologne-Bonn",
+  "aliases": [
+    "cologne",
+    "koln",
+    "koeln",
+    "bonn",
+    "cologne-bonn"
+  ],
+  "networks": [
+    {
+      "name": "KVB",
+      "operator": "Kölner Verkehrs-Betriebe AG",
+      "modes": [
+        "tram",
+        "metro",
+        "bus"
+      ],
+      "url": "https://www.kvb.koeln/unternehmen/die_kvb/index.html",
+      "fr": "La KVB exploite le métro léger (Stadtbahn, dont une partie souterraine) et les bus de Cologne, avec des lignes vers Bonn et Frechen.",
+      "source": "https://www.kvb.koeln/unternehmen/die_kvb/index.html",
+      "apps": [
+        {
+          "name": "KVB-App",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/de/app/kvb-app/id1441639226",
+          "android": "https://play.google.com/store/apps/details?id=koeln.kvb.ticket.app&hl=en_US",
+          "developer": "Kölner Verkehrs-Betriebe AG"
+        }
+      ]
+    },
+    {
+      "name": "SWB Bus und Bahn",
+      "operator": "Stadtwerke Bonn (SWB Bus und Bahn)",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.swb-busundbahn.de/index.php",
+      "fr": "SWB Bus und Bahn exploite les bus, le métro léger (Stadtbahn) et le tramway de Bonn.",
+      "source": "https://www.swb-busundbahn.de/index.php",
+      "apps": [
+        {
+          "name": "SWB easy.GO",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/swb-easy-go/id498927125?l=vi",
+          "android": "https://play.google.com/store/apps/details?id=de.easygo.swb&hl=en_US",
+          "developer": "TAF mobile GmbH (app désignée par swb-busundbahn.de)"
+        },
+        {
+          "name": "BONNmobil",
+          "role": "itineraires",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=de.baumgardt.bonnmobil&hl=en_US",
+          "developer": "non lu sur la fiche ; app présentée par SWB Bus und Bahn"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "BONNmobil : lien App Store non trouvé et nom du développeur non lu.",
+    "Stadtbahn Bonn : flotte partiellement immobilisée en 2026 (bus de remplacement)."
+  ]
+}

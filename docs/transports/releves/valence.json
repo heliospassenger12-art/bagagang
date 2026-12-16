@@ -1,0 +1,41 @@
+{
+  "city": "Valence",
+  "aliases": ["valence", "valencia", "valencia espagne"],
+  "networks": [
+    {
+      "name": "EMT València",
+      "operator": "Empresa Municipal de Transportes de València",
+      "modes": ["bus"],
+      "url": "https://www.emtvalencia.es/wp/en/breaking-news/",
+      "fr": "Les bus urbains de la ville de Valence.",
+      "source": "https://www.emtvalencia.es/ciudadano/index.php?option=com_content&view=article&id=621&Itemid=66&lang=es",
+      "apps": [
+        {
+          "name": "EMT Valencia",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/qa/app/emt-valencia/id563794473",
+          "android": "https://play.google.com/store/apps/details?id=es.emtvalencia.emt&hl=en_US",
+          "developer": "EMT Valencia"
+        }
+      ]
+    },
+    {
+      "name": "Metrovalencia",
+      "operator": "Ferrocarrils de la Generalitat Valenciana (FGV)",
+      "modes": ["metro", "tram"],
+      "url": "https://www.metrovalencia.es/es/consulta-mapas/",
+      "fr": "Le métro et le tramway de Valence (quatre lignes de tram), avec correspondances entre métro et tram, notamment à Marítim.",
+      "source": "https://www.metrovalencia.es/es/metrovalencia-puso-en-servicio-523-905-metros-y-tranvias-durante-2025/",
+      "apps": [
+        {
+          "name": "Metrovalencia oficial",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/es/app/metrovalencia-oficial/id1321451717",
+          "android": "https://play.google.com/store/apps/details?id=com.fgv.metrovalencia",
+          "developer": "Ferrocarrils de la Generalitat Valenciana"
+        }
+      ]
+    }
+  ],
+  "failures": ["Page d'accueil emtvalencia.es non retournée", "App billets EMTicket écartée : développeur non confirmé"]
+}

@@ -1,0 +1,34 @@
+{
+  "city": "Francfort",
+  "aliases": [
+    "francfort",
+    "frankfurt",
+    "frankfurt am main"
+  ],
+  "networks": [
+    {
+      "name": "traffiQ / RMV",
+      "operator": "traffiQ (U-Bahn et tram exploités par VGF), dans le Rhein-Main-Verkehrsverbund (RMV)",
+      "modes": [
+        "metro",
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.traffiq.de/index.html",
+      "fr": "traffiQ organise l'ensemble des bus et trains urbains de Francfort ; le métro (U-Bahn) et le tramway sont exploités par la VGF.",
+      "source": "https://www.traffiq.de/index.html",
+      "apps": [
+        {
+          "name": "RMVgo",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/rmvgo/id1621720603",
+          "android": "https://play.google.com/store/apps/details?id=com.cubic.rmvgo&hl=en_US",
+          "developer": "Rhein-Main-Verkehrsverbund GmbH"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Site rmv.de non confirmé par un résultat de recherche."
+  ]
+}

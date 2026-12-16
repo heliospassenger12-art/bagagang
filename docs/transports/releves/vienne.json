@@ -1,0 +1,32 @@
+{
+  "city": "Vienne",
+  "aliases": [
+    "vienne",
+    "wien",
+    "vienna"
+  ],
+  "networks": [
+    {
+      "name": "Wiener Linien",
+      "operator": "Wiener Linien (filiale des Wiener Stadtwerke)",
+      "modes": [
+        "metro",
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.wienerlinien.at/die-wiener-oeffis-in-zahlen",
+      "fr": "Les Wiener Linien exploitent le métro (U-Bahn), l'un des plus grands réseaux de tramway au monde et les bus de Vienne.",
+      "source": "https://www.wienerlinien.at/die-wiener-oeffis-in-zahlen",
+      "apps": [
+        {
+          "name": "WienMobil",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/wienmobil/id1107918142",
+          "android": "https://play.google.com/store/apps/details?id=at.wienerlinien.wienmobillab&hl=en_US",
+          "developer": "WIENER LINIEN GmbH & Co KG"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

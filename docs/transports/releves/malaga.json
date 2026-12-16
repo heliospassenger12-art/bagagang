@@ -1,0 +1,41 @@
+{
+  "city": "Malaga",
+  "aliases": ["malaga"],
+  "networks": [
+    {
+      "name": "EMT Málaga",
+      "operator": "Empresa Malagueña de Transportes, S.A.M.",
+      "modes": ["bus"],
+      "url": "https://www.emtmalaga.es/emt-mobile/lineas.html",
+      "fr": "Les bus urbains de Málaga : lignes numérotées, circulaires, nocturnes et ligne express A vers l'aéroport.",
+      "source": "https://www.emtmalaga.es/emt-mobile/lineas.html",
+      "apps": [
+        {
+          "name": "EMT Málaga",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/emt-m%C3%A1laga/id742179220",
+          "android": "https://play.google.com/store/apps/details?id=es.ingenia.emt&hl=en_US",
+          "developer": "Empresa Malagueña de Transportes"
+        }
+      ]
+    },
+    {
+      "name": "Metro de Málaga",
+      "operator": "Metro de Málaga, S.A. (concessionnaire de la Junta de Andalucía)",
+      "modes": ["metro"],
+      "url": "https://metromalaga.es/en/lines-maps/",
+      "fr": "Deux lignes de métro léger (L1 Andalucía Tech–Atarazanas, L2 Palacio de los Deportes–Guadalmedina) qui se croisent à El Perchel, correspondance avec la gare.",
+      "source": "https://metromalaga.es/en/lines-maps/",
+      "apps": [
+        {
+          "name": "Metro de Málaga Oficial",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/es/app/metro-de-m%C3%A1laga-oficial/id1016412900",
+          "android": "https://play.google.com/store/apps/details?id=com.metromalaga&hl=en_US",
+          "developer": "METRO DE MALAGA SA"
+        }
+      ]
+    }
+  ],
+  "failures": ["Un avis utilisateur signale l'app Metro de Málaga hors service depuis le 27/01/2026 (non confirmé)"]
+}

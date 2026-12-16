@@ -1,0 +1,54 @@
+{
+  "city": "Copenhague",
+  "aliases": [
+    "copenhague",
+    "kobenhavn",
+    "copenhagen"
+  ],
+  "networks": [
+    {
+      "name": "Metro de Copenhague",
+      "operator": "Metroselskabet",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://m.dk/en/?direct=1",
+      "fr": "Le métro de Copenhague compte 4 lignes (M1 à M4), dont la M2 vers l'aéroport.",
+      "source": "https://m.dk/en/routes-and-timetables/vanloese-vestamager/",
+      "apps": []
+    },
+    {
+      "name": "DOT – Din Offentlige Transport",
+      "operator": "DOT (partenariat DSB, Metro et Movia)",
+      "modes": [
+        "bus",
+        "train",
+        "metro"
+      ],
+      "url": "https://dinoffentligetransport.dk/en/changeapp",
+      "fr": "DOT réunit les bus, trains et métro de Copenhague et du Seeland ; l'app DOT Billetter a fermé fin 2025 au profit de Rejsebillet.",
+      "source": "https://dinoffentligetransport.dk/en/changeapp",
+      "apps": [
+        {
+          "name": "Rejsebillet",
+          "role": "billets",
+          "ios": "https://apps.apple.com/dk/app/rejsebillet/id1664432486",
+          "android": "https://play.google.com/store/apps/details?id=dk.rejsekort.rejsebillet&hl=en_US",
+          "developer": "Rejsekort A/S"
+        },
+        {
+          "name": "rejsekort",
+          "role": "billets",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=dk.rejsekort.digitalrejsekort&hl=en_US",
+          "developer": "Rejsekort & Rejseplan A/S"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "App DOT Billetter fermée (non retenue).",
+    "App rejsekort : lien App Store non trouvé.",
+    "App Rejseplan (itinéraires) : développeur non confirmé."
+  ]
+}

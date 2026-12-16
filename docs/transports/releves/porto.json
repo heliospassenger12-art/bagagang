@@ -1,0 +1,50 @@
+{
+  "city": "Porto",
+  "aliases": [
+    "porto",
+    "oporto"
+  ],
+  "networks": [
+    {
+      "name": "Metro do Porto",
+      "operator": "Metro do Porto",
+      "modes": [
+        "metro"
+      ],
+      "url": "https://www.metrodoporto.pt/pages/285",
+      "fr": "Le métro de Porto : 6 lignes (A Azul, B Vermelha, C Verde, D Amarela, E Violeta, F Laranja), environ 70 km sur 7 communes.",
+      "source": "https://www.metrodoporto.pt/pages/307",
+      "apps": [
+        {
+          "name": "Anda",
+          "role": "billets",
+          "ios": "https://apps.apple.com/gb/app/anda/id6480051027",
+          "android": "https://play.google.com/store/apps/details?id=pt.opt.anda",
+          "developer": "TIP (Transportes Intermodais do Porto) sur iOS ; TMP sur Google Play — titres Andante, sans horaires"
+        }
+      ]
+    },
+    {
+      "name": "STCP",
+      "operator": "STCP",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://stcp.pt/",
+      "fr": "Les bus urbains de Porto (réseaux de jour et de nuit).",
+      "source": "https://stcp.pt/en/lines",
+      "apps": [
+        {
+          "name": "Anda",
+          "role": "billets",
+          "ios": "https://apps.apple.com/gb/app/anda/id6480051027",
+          "android": "https://play.google.com/store/apps/details?id=pt.opt.anda",
+          "developer": "TIP (Transportes Intermodais do Porto) sur iOS ; TMP sur Google Play — titres Andante, sans horaires"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Aucune app officielle d'horaires Metro do Porto ni STCP trouvée (seulement des apps tierces)"
+  ]
+}

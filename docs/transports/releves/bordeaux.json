@@ -1,0 +1,24 @@
+{
+  "city": "Bordeaux",
+  "aliases": ["bordeaux", "bordèu"],
+  "networks": [
+    {
+      "name": "TBM",
+      "operator": "Bordeaux Métropole (exploité par Keolis Bordeaux Métropole Mobilités)",
+      "modes": ["tram", "bus", "ferry"],
+      "url": "https://www.infotbm.com/en/visit/tickets-and-fares-visitors.html",
+      "fr": "Le réseau TBM de Bordeaux Métropole : tramway, bus et navette fluviale (Bat³) dans les 28 communes de la métropole.",
+      "source": "https://boutique.infotbm.com/products/1",
+      "apps": [
+        {
+          "name": "TBM mobilités",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/tbm-mobilit%C3%A9s/id1492096341",
+          "android": "https://play.google.com/store/apps/details?id=com.infotbm.tbm",
+          "developer": "Keolis Bordeaux Métropole Mobilités"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

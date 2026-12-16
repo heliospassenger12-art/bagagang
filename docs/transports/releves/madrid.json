@@ -1,0 +1,48 @@
+{
+  "city": "Madrid",
+  "aliases": ["madrid"],
+  "networks": [
+    {
+      "name": "Metro de Madrid",
+      "operator": "Metro de Madrid, S.A.",
+      "modes": ["metro", "tram"],
+      "url": "https://www.metromadrid.es/en",
+      "fr": "Le métro de Madrid : lignes 1 à 12 et Ramal Ópera–Príncipe Pío, plus les lignes de Metro Ligero ML1 à ML3 ; la ligne 8 dessert l'aéroport (T4).",
+      "source": "https://www.metromadrid.es/en",
+      "apps": [
+        {
+          "name": "Metro de Madrid Oficial",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/fr/app/officielle-metro-de-madrid/id481638277",
+          "android": "https://play.google.com/store/apps/details?id=es.metromadrid.metroandroid&hl=en_US",
+          "developer": "Metro de Madrid, S.A."
+        }
+      ]
+    },
+    {
+      "name": "EMT Madrid",
+      "operator": "Empresa Municipal de Transportes de Madrid, S.A.",
+      "modes": ["bus"],
+      "url": "https://www.emtmadrid.es/Home.aspx?lang=eng",
+      "fr": "Les bus urbains de la ville de Madrid (plus de 200 lignes), dont la ligne Exprés Aeropuerto.",
+      "source": "https://www.emtmadrid.es/ViajarenBus/Titulosytarifas",
+      "apps": [
+        {
+          "name": "EMT Madrid",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/co/app/emt-madrid/id332237215",
+          "android": "https://play.google.com/store/apps/details?id=com.emtmadrid.emt&hl=en_US",
+          "developer": "EMT Madrid"
+        },
+        {
+          "name": "Madrid Mobility 360",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/es/app/madrid-mobility-360/id1540600891",
+          "android": "https://play.google.com/store/apps/details?id=es.emtmadrid.mobility360",
+          "developer": "EMT Madrid"
+        }
+      ]
+    }
+  ],
+  "failures": ["Page d'accueil crtm.es (Consorcio Regional, Cercanías) non retournée par la recherche : non incluse"]
+}

@@ -1,0 +1,24 @@
+{
+  "city": "Prague",
+  "aliases": ["prague", "praha", "prag"],
+  "networks": [
+    {
+      "name": "PID – Pražská integrovaná doprava",
+      "operator": "ROPID (organisateur, ville de Prague) ; métro, tramways, trolleybus, la plupart des bus et funiculaire de Petřín exploités par DPP",
+      "modes": ["metro", "tram", "bus", "trolleybus", "train", "funicular", "ferry"],
+      "url": "https://pid.cz/en/",
+      "fr": "Réseau intégré de Prague et de la Bohême centrale : métro, tramways, bus, trains, funiculaire et bacs avec un même titre de transport.",
+      "source": "https://pid.cz/en/tickets-and-fare/fare-zones/",
+      "apps": [
+        {
+          "name": "PID Lítačka",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/pid-l%C3%ADta%C4%8Dka/id983071129",
+          "android": "https://play.google.com/store/apps/details?id=cz.dpp.praguepublictransport&hl=en_US",
+          "developer": "Hlavni mesto Praha (fiche App Store)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Développeur de la fiche Google Play non lu (package cz.dpp, présenté comme fiche officielle)", "Funiculaire de Petřín annoncé fermé jusqu'en 2026 : statut à vérifier"]
+}

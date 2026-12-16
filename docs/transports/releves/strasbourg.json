@@ -1,0 +1,24 @@
+{
+  "city": "Strasbourg",
+  "aliases": ["strasbourg", "strassburg"],
+  "networks": [
+    {
+      "name": "CTS",
+      "operator": "Compagnie des Transports Strasbourgeois",
+      "modes": ["tram", "bus"],
+      "url": "https://www.cts-strasbourg.eu/en/home/index.html",
+      "fr": "Le réseau CTS de l'Eurométropole de Strasbourg : 6 lignes de tram, 2 lignes de BHNS et 35 lignes de bus.",
+      "source": "https://www.cts-strasbourg.eu/en/know-us/our-network/tram-and-bus/index.html",
+      "apps": [
+        {
+          "name": "CTS Transports Strasbourg",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/cts-transports-strasbourg/id1241895758",
+          "android": "https://play.google.com/store/apps/details?id=fr.cts.strasbourg.ugo",
+          "developer": "Compagnie des Transports Strasbourgeois (CTS Strasbourg)"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

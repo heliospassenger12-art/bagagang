@@ -1,0 +1,33 @@
+{
+  "city": "Oslo",
+  "aliases": [
+    "oslo"
+  ],
+  "networks": [
+    {
+      "name": "Ruter",
+      "operator": "Ruter",
+      "modes": [
+        "metro",
+        "tram",
+        "bus",
+        "ferry"
+      ],
+      "url": "https://ruter.no/en/about-our-tickets/tourist-ticket",
+      "fr": "Ruter organise le métro (T-bane), le tramway, les bus et les bateaux d'Oslo et de l'Akershus.",
+      "source": "https://reise.ruter.no/?mapMode=true",
+      "apps": [
+        {
+          "name": "Ruter",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/no/app/ruter/id993620197",
+          "android": "https://play.google.com/store/apps/details?id=no.ruter.reise&hl=en_US",
+          "developer": "Ruter (app officielle selon la fiche)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Nom exact du développeur sur les stores non lu (présentée comme l'app officielle Ruter)."
+  ]
+}

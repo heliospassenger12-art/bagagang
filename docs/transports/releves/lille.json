@@ -1,0 +1,24 @@
+{
+  "city": "Lille",
+  "aliases": ["lille", "rijsel"],
+  "networks": [
+    {
+      "name": "ilévia",
+      "operator": "Métropole Européenne de Lille (exploité par Keolis Lille Métropole)",
+      "modes": ["metro", "tram", "bus"],
+      "url": "https://www.ilevia.fr/?noredirection=true",
+      "fr": "Le réseau ilévia de la Métropole Européenne de Lille : 2 lignes de métro, 2 lignes de tramway (R et T) vers Roubaix et Tourcoing, et des lignes de bus.",
+      "source": "https://www.ilevia.fr/cms/institutionnel/metro-et-tramway",
+      "apps": [
+        {
+          "name": "ilévia",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/il%C3%A9via/id429143032",
+          "android": "https://play.google.com/store/apps/details?id=com.transpole.mobi",
+          "developer": "KEOLIS LILLE METROPOLE"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,16 @@
+{
+  "city": "Faro",
+  "aliases": ["faro"],
+  "networks": [
+    {
+      "name": "Próximo – Transportes Urbanos de Faro",
+      "operator": null,
+      "modes": ["bus"],
+      "url": "https://www.proximo.pt/pt/schedule/circuito-2/",
+      "fr": "Les bus urbains de Faro, avec horaires par ligne et informations en temps réel sur le site.",
+      "source": "https://www.proximo.pt/pt/schedule/circuito-2/",
+      "apps": []
+    }
+  ],
+  "failures": ["Aucune app officielle Próximo trouvée", "Exploitant et liste des lignes non confirmés sur le site officiel", "Ligne 16 vers l'aéroport citée seulement par des sources secondaires"]
+}

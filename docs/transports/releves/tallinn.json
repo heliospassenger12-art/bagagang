@@ -1,0 +1,32 @@
+{
+  "city": "Tallinn",
+  "aliases": [
+    "tallinn"
+  ],
+  "networks": [
+    {
+      "name": "Tallinna Linnatransport (TLT)",
+      "operator": "Aktsiaselts Tallinna Linnatransport (TLT), lignes organisées par la Ville de Tallinn",
+      "modes": [
+        "bus",
+        "tram",
+        "trolleybus"
+      ],
+      "url": "https://tlt.ee/en/",
+      "fr": "TLT exploite les bus, tramways et trolleybus de Tallinn.",
+      "source": "https://tallinn.ee/en/public-transport-service-buses-trams-and-trollybuses",
+      "apps": [
+        {
+          "name": "Pilet.ee",
+          "role": "billets",
+          "ios": "https://apps.apple.com/ee/app/pilet-ee/id1518803712",
+          "android": "https://play.google.com/store/apps/details?id=com.pilet.ee.live",
+          "developer": "Ridango AS (app désignée par tallinn.ee)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Aucune app officielle d'itinéraires trouvée (Tallinna Transport, Rada : non officielles)."
+  ]
+}

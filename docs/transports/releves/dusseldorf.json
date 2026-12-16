@@ -1,0 +1,31 @@
+{
+  "city": "Düsseldorf",
+  "aliases": [
+    "dusseldorf",
+    "duesseldorf"
+  ],
+  "networks": [
+    {
+      "name": "Rheinbahn",
+      "operator": "Rheinbahn AG",
+      "modes": [
+        "metro",
+        "tram",
+        "bus"
+      ],
+      "url": "https://www.rheinbahn.de/fahren/verbindungen/netzplaene",
+      "fr": "La Rheinbahn exploite le métro léger (Stadtbahn/U-Bahn), le tramway et les bus de Düsseldorf ; la ligne U80 relie la gare centrale à l'aéroport.",
+      "source": "https://www.rheinbahn.de/U80",
+      "apps": [
+        {
+          "name": "Rheinbahn App & eezy.nrw",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/de/app/rheinbahn-app-eezy-nrw/id1583017950",
+          "android": "https://play.google.com/store/apps/details?id=mentz.net.rheinbahn_journey_planner&hl=en_US",
+          "developer": "Rheinbahn AG"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

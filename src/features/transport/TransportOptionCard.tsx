@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { PARTNER_PROGRAMS } from '@/data/partners';
 import { transportLink } from '@/domain/partners';
-import { CATEGORY_OF_KIND, type TransportOption } from '@/domain/transport';
+import { CATEGORY_OF_KIND, storeLinkFor, type TransportOption } from '@/domain/transport';
 import { PartnerMention } from '@/features/partners';
 import { t } from '@/i18n';
 import { Button, Card, Icon, IconButton, Text, tonePalette, useTheme } from '@/ui';
@@ -32,6 +32,8 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
   const partner = transportLink(option.url, PARTNER_PROGRAMS).partner;
   // Résumé, avantages et conseil : repliés par défaut, pour une liste courte à parcourir.
   const [open, setOpen] = useState(false);
+  // App officielle du réseau : fiche App Store (iPhone) ou Google Play (Android).
+  const storeUrl = storeLinkFor(option.stores, Platform.OS);
 
   return (
     <Card
@@ -115,6 +117,17 @@ export function TransportOptionCard({ option, highlighted = false, onOpen, testI
         style={styles.flex}
         testID={testID ? `${testID}-open` : undefined}
       />
+        {storeUrl ? (
+          <Button
+            title={t('transport.option.getApp')}
+            onPress={() => onOpen({ ...option, url: storeUrl, appUrl: undefined })}
+            variant="secondary"
+            size="md"
+            icon="download-outline"
+            accessibilityLabel={t('transport.option.getAppA11y', { name: option.name })}
+            testID={testID ? `${testID}-app` : undefined}
+          />
+        ) : null}
         <IconButton
           icon={open ? 'chevron-up' : 'information-circle-outline'}
           tone="secondary"

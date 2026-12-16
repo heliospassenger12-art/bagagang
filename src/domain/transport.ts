@@ -133,10 +133,44 @@ export interface TransportOption {
   url: string;
   /** Adresse qui ouvre directement l'app si elle est installée (tentée avant le site). */
   appUrl?: string;
+  /** Fiche de l'app officielle dans l'App Store / Google Play (bouton « L'app »). */
+  stores?: AppStoreLinks;
   /** Lieux d'arrivée où cette option part (aéroport, gare). Absent : option de la ville. */
   hubs?: string[];
   /** Avec `hubs` : la montrer AUSSI dans la ville (ex. Uber, taxis). Par défaut faux. */
   alsoInCity?: boolean;
+}
+
+/** Liens vers la fiche d'une app dans les magasins d'applications. */
+export interface AppStoreLinks {
+  ios?: string;
+  android?: string;
+}
+
+/** Réseau de transport en commun d'une ville hors guide détaillé (`src/data/transport/cityTransit.ts`). */
+export interface CityTransitNetwork {
+  name: string;
+  operator?: string;
+  modes: ('metro' | 'tram' | 'bus' | 'train' | 'ferry' | 'funicular')[];
+  /** Site officiel (https). */
+  url: string;
+  summary: string;
+  apps: (AppStoreLinks & { name: string; role: 'planner' | 'tickets' | 'both' })[];
+}
+
+export interface CityTransit {
+  key: string;
+  city: string;
+  /** Noms simplifiés (minuscules, sans accents). */
+  aliases: string[];
+  networks: CityTransitNetwork[];
+}
+
+/** Lien de magasin à ouvrir sur ce téléphone : App Store sur iPhone, Google Play sur Android, sinon le premier connu. */
+export function storeLinkFor(stores: AppStoreLinks | undefined, os: string): string | null {
+  if (!stores) return null;
+  if (os === 'android') return stores.android ?? stores.ios ?? null;
+  return stores.ios ?? stores.android ?? null;
 }
 
 /** Une ville du catalogue des transports. */

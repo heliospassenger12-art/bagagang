@@ -1,0 +1,24 @@
+{
+  "city": "Ljubljana",
+  "aliases": ["ljubljana", "laibach"],
+  "networks": [
+    {
+      "name": "LPP – Ljubljanski potniški promet",
+      "operator": "LPP d.o.o. (Javni holding Ljubljana)",
+      "modes": ["bus"],
+      "url": "https://ljubljana.si/en/ljubljana-for-you/transport-in-ljubljana/ljubljana-public-transport",
+      "fr": "Bus urbains de Ljubljana et de ses environs ; paiement par carte sans contact Urbana ou via l'app Urbana, correspondances dans les 90 minutes.",
+      "source": "https://ljubljana.si/en/ljubljana-for-you/transport-in-ljubljana/ljubljana-public-transport",
+      "apps": [
+        {
+          "name": "Urbana",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/si/app/urbana/id1608543324",
+          "android": "https://play.google.com/store/apps/details?id=com.margento.urbanaplus",
+          "developer": "LPP (selon la fiche store)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Site lpp.si non apparu dans les résultats : lien vers la page transports de la ville de Ljubljana"]
+}

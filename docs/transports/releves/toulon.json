@@ -1,0 +1,24 @@
+{
+  "city": "Toulon",
+  "aliases": ["toulon"],
+  "networks": [
+    {
+      "name": "Réseau Mistral",
+      "operator": "Métropole Toulon Provence Méditerranée (exploité par RD TPM, filiale RATP Dev)",
+      "modes": ["bus", "ferry"],
+      "url": "https://www.reseaumistral.com/",
+      "fr": "Le réseau de bus et de bateaux-bus de la Métropole Toulon Provence Méditerranée, avec des lignes maritimes vers La Seyne-sur-Mer, Les Sablettes et Saint-Mandrier.",
+      "source": "https://www.reseaumistral.com/mistral-vous/propos",
+      "apps": [
+        {
+          "name": "réseau Mistral",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/r%C3%A9seau-mistral/id429896529",
+          "android": "https://play.google.com/store/apps/details?id=fr.cityway.android.rmtt",
+          "developer": "RD TPM (Régie mixte des transports toulonnais)"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,24 @@
+{
+  "city": "Palma de Majorque",
+  "aliases": ["palma", "palma de majorque", "palma de mallorca"],
+  "networks": [
+    {
+      "name": "EMT Palma",
+      "operator": "Empresa Municipal de Transports Urbans de Palma, S.A.",
+      "modes": ["bus"],
+      "url": "https://www.emtpalma.cat/",
+      "fr": "Les bus urbains de Palma et des communes voisines (Marratxí, Calvià, Llucmajor), avec les lignes A1 et A2 vers l'aéroport et des lignes de nuit.",
+      "source": "https://www.emtpalma.cat/es/lineas/",
+      "apps": [
+        {
+          "name": "EMT Palma App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/es/app/emt-palma-app/id6739418294?l=ca&platform=watch",
+          "android": "https://play.google.com/store/apps/details?id=es.emtpalma.app&hl=en_US",
+          "developer": "Empresa Municipal de Transports Urbans de Palma de Mallorca"
+        }
+      ]
+    }
+  ],
+  "failures": ["Réseau interurbain TIB et métro SFM non recherchés", "Développeur Android non lu explicitement (même nom d'app, id es.emtpalma.app)"]
+}

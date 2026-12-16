@@ -1,0 +1,24 @@
+{
+  "city": "Vilnius",
+  "aliases": ["vilnius", "vilna"],
+  "networks": [
+    {
+      "name": "Vilniaus viešasis transportas (JUDU)",
+      "operator": "UAB Vilniaus viešasis transportas ; organisation et billettique : SĮ Susisiekimo paslaugos (JUDU)",
+      "modes": ["bus", "trolleybus"],
+      "url": "https://judu.lt/en/?p=5443",
+      "fr": "Réseau de bus et de trolleybus de Vilnius ; billets et itinéraires dans l'app JUDU, paiement sans contact par carte bancaire à bord.",
+      "source": "https://vilniausviesasistransportas.lt/news/109/216/About-us/",
+      "apps": [
+        {
+          "name": "JUDU",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/judu/id6477285112",
+          "android": "https://play.google.com/store/apps/details?id=com.judu&hl=en_US",
+          "developer": "SUSISIEKIMO PASLAUGOS SI"
+        }
+      ]
+    }
+  ],
+  "failures": ["Trafi (INTELLIGENT COMMUNICATIONS UAB) revend les billets de Vilnius mais n'est pas confirmé comme app désignée par le site officiel : non retenue"]
+}

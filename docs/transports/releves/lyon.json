@@ -1,0 +1,31 @@
+{
+  "city": "Lyon",
+  "aliases": ["lyon", "lion"],
+  "networks": [
+    {
+      "name": "TCL",
+      "operator": "SYTRAL Mobilités",
+      "modes": ["metro", "tram", "bus", "funicular"],
+      "url": "https://www.tcl.fr/lignes",
+      "fr": "Le réseau TCL de Lyon : 4 lignes de métro (A à D), 2 funiculaires (F1, F2), des lignes de tramway, de trambus et de bus.",
+      "source": "https://www.tcl.fr/en/discover/exploring-lyon-public-transportation",
+      "apps": [
+        {
+          "name": "TCL",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/tcl/id579379606?l=fr-FR&ls=1",
+          "android": "https://play.google.com/store/apps/details?id=com.micropole.android.tcl_mobile",
+          "developer": "SM TRANSPORT AGGLOMERATION LYONNAISE / SYTRAL Mobilités (TCL SYTRAL)"
+        },
+        {
+          "name": "TCL E-Ticket",
+          "role": "billets",
+          "ios": null,
+          "android": "https://play.google.com/store/apps/details?id=com.tcl.eticket",
+          "developer": "TCL SYTRAL"
+        }
+      ]
+    }
+  ],
+  "failures": ["TCL Live non retenue (développeur Android non confirmé)", "TCL E-Ticket : pas de lien iOS trouvé"]
+}

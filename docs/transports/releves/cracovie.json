@@ -1,0 +1,24 @@
+{
+  "city": "Cracovie",
+  "aliases": ["cracovie", "krakow", "cracow"],
+  "networks": [
+    {
+      "name": "KMK – Komunikacja Miejska w Krakowie (MPK Kraków)",
+      "operator": "Zarząd Transportu Publicznego (ZTP) Kraków ; exploité par MPK S.A. w Krakowie (et Mobilis pour une partie des bus)",
+      "modes": ["tram", "bus"],
+      "url": "https://mpk.krakow.pl/rozklady-jazdy",
+      "fr": "Tramways et bus de Cracovie : horaires, planificateur d'itinéraire et positions des véhicules en direct sur le site de MPK.",
+      "source": "https://mpk.krakow.pl/rozklady-jazdy",
+      "apps": [
+        {
+          "name": "mobilna KKM",
+          "role": "billets",
+          "ios": "https://apps.apple.com/pl/app/mobilna-kkm/id1549872541",
+          "android": "https://play.google.com/store/apps/details?id=pl.krakow.kkm.m&hl=en_US",
+          "developer": "Miejskie Przedsiębiorstwo Komunikacyjne S.A. w Krakowie (MPK Kraków)"
+        }
+      ]
+    }
+  ],
+  "failures": ["mobilna KKM ne vend que des abonnements nominatifs (carte de Cracovie mobile), pas de ticket unitaire confirmé", "App d'horaires MPK Kraków Rozkład Jazdy (iOS) ancienne (2012), non retenue", "mKraków (recommandée par la ville) : développeur non confirmé"]
+}

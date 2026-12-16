@@ -1,0 +1,24 @@
+{
+  "city": "Bratislava",
+  "aliases": ["bratislava", "presbourg", "pressburg"],
+  "networks": [
+    {
+      "name": "MHD Bratislava (DPB) – IDS BK",
+      "operator": "Dopravný podnik Bratislava, a.s. (DPB, ville de Bratislava) ; intégration tarifaire : Bratislavská integrovaná doprava, a.s. (IDS BK)",
+      "modes": ["tram", "trolleybus", "bus"],
+      "url": "https://dpb.sk/",
+      "fr": "Tramways, trolleybus et bus urbains de Bratislava, intégrés au réseau régional IDS BK (un billet pour trains, bus et trams de la région).",
+      "source": "https://www.idsbk.sk/cestovne-poriadky/mhd-bratislava/",
+      "apps": [
+        {
+          "name": "IDS BK Cestujeme jednoduchšie",
+          "role": "billets",
+          "ios": "https://apps.apple.com/sk/app/ids-bk-cestujeme-jednoduch%C5%A1ie/id1360894243?l=sk",
+          "android": "https://play.google.com/store/apps/details?id=com.casperise.urbi.online.bid&hl=en_US",
+          "developer": "Bratislavská integrovaná doprava, a.s."
+        }
+      ]
+    }
+  ],
+  "failures": ["Hopin (citée par DPB) est une app de taxi/mobilité dont le développeur n est pas confirmé : non retenue", "IDS PLUS : rapport avec IDS BK non confirmé"]
+}

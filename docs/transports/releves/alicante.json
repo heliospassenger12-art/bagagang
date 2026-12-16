@@ -1,0 +1,41 @@
+{
+  "city": "Alicante",
+  "aliases": ["alicante", "alacant"],
+  "networks": [
+    {
+      "name": "Bus urbain d'Alicante (TAM / Vectalia)",
+      "operator": "UTE MIA (Vectalia, Subús, Masatusa)",
+      "modes": ["bus"],
+      "url": "https://alicante.vectalia.es/linea/linea-01-san-gabriel-ciudad-elegida/",
+      "fr": "Les bus urbains d'Alicante, exploités depuis 2023 par l'UTE MIA (Vectalia, Subús, Masatusa), avec des lignes de jour et de nuit.",
+      "source": "https://alicante.vectalia.es/alicante-arranca-la-nueva-red-de-transporte-en-autobus-mia-con-nuevas-lineas-y-mas-frecuencias/",
+      "apps": [
+        {
+          "name": "Alicante Bus - App Oficial",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/gb/app/alicante-bus/id1040157627",
+          "android": "https://play.google.com/store/apps/details?id=com.cuatroochenta.subusalicante&hl=en_US",
+          "developer": "Corporación Empresarial Vectalia SA (Android) ; Marco y Sánchez Transportes Urbanos (iOS)"
+        }
+      ]
+    },
+    {
+      "name": "TRAM d'Alacant",
+      "operator": "Ferrocarrils de la Generalitat Valenciana (FGV)",
+      "modes": ["tram", "train"],
+      "url": "https://www.tramalacant.es/es/",
+      "fr": "Le tramway d'Alicante (lignes 2 à 5 vers Sant Vicent, El Campello, Playa de San Juan) et le tren-tram L1 vers Benidorm, plus la ligne 9 Benidorm–Dénia.",
+      "source": "https://www.tramalacant.es/es/",
+      "apps": [
+        {
+          "name": "TRAM d'Alacant",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/es/app/tram-dalacant/id1323984276",
+          "android": "https://play.google.com/store/apps/details?id=com.fgv.tram",
+          "developer": "Ferrocarrils de la Generalitat Valenciana"
+        }
+      ]
+    }
+  ],
+  "failures": ["Pas de page d'accueil générale du bus urbain retournée (URL = page de ligne officielle)"]
+}

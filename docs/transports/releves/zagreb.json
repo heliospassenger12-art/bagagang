@@ -1,0 +1,24 @@
+{
+  "city": "Zagreb",
+  "aliases": ["zagreb", "zagrab"],
+  "networks": [
+    {
+      "name": "ZET – Zagrebački električni tramvaj",
+      "operator": "ZET d.o.o. (100 % Ville de Zagreb)",
+      "modes": ["tram", "bus", "funicular", "cable_car"],
+      "url": "https://www.zet.hr/home/581",
+      "fr": "Tramways, bus, funiculaire et télécabine de Zagreb ; horaires de chaque arrêt en ligne sur zet.hr.",
+      "source": "https://infozagreb.hr/en/travel-plan/traveling-in-town/public-transport-and-parking/zagreb-municipal-transit-system-zet",
+      "apps": [
+        {
+          "name": "Moj ZET",
+          "role": "billets",
+          "ios": "https://apps.apple.com/us/app/moj-zet/id6447687095",
+          "android": "https://play.google.com/store/apps/details?id=com.zetmobile&hl=en",
+          "developer": "ZET d.o.o. / ZAGREBACKI ELEKTRICNI TRAMVAJ d.o.o."
+        }
+      ]
+    }
+  ],
+  "failures": ["Source de confirmation : office du tourisme de Zagreb (infozagreb.hr) + rapport annuel ZET sur zet.hr ; page d'accueil zet.hr non décrite dans les résultats"]
+}

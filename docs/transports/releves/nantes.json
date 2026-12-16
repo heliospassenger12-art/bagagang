@@ -1,0 +1,24 @@
+{
+  "city": "Nantes",
+  "aliases": ["nantes", "naoned"],
+  "networks": [
+    {
+      "name": "Naolib",
+      "operator": "Nantes Métropole (exploité par Semitan)",
+      "modes": ["tram", "bus", "ferry"],
+      "url": "https://naolib.fr/fr/transports-en-commun",
+      "fr": "Le réseau Naolib de Nantes : 3 lignes de tramway, 2 lignes de busway, des bus et 3 lignes de navibus sur la Loire et l'Erdre.",
+      "source": "https://naolib.fr/fr/transports-en-commun",
+      "apps": [
+        {
+          "name": "Naolib",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/naolib/id502653639",
+          "android": "https://play.google.com/store/apps/details?id=com.semitan.tan",
+          "developer": "Semitan"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

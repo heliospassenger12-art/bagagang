@@ -1,0 +1,30 @@
+{
+  "city": "Édimbourg",
+  "aliases": [
+    "edimbourg",
+    "edinburgh"
+  ],
+  "networks": [
+    {
+      "name": "Lothian Buses / Edinburgh Trams",
+      "operator": "Lothian Buses et Edinburgh Trams",
+      "modes": [
+        "bus",
+        "tram"
+      ],
+      "url": "https://www.lothianbuses.com/about-us/",
+      "fr": "Lothian Buses et Edinburgh Trams assurent les bus et le tramway d'Édimbourg (dont la desserte de l'aéroport).",
+      "source": "https://www.lothianbuses.com/app/",
+      "apps": [
+        {
+          "name": "Bus & Tram",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/gb/app/bus-tram/id6468092588",
+          "android": "https://play.google.com/store/apps/details?id=travel.ticketless.app.lothian&hl=en_US",
+          "developer": "Lothian Buses plc / Lothian Buses Ltd"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

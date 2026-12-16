@@ -1,0 +1,28 @@
+{
+  "city": "Reykjavik",
+  "aliases": [
+    "reykjavik"
+  ],
+  "networks": [
+    {
+      "name": "Strætó",
+      "operator": "Strætó bs.",
+      "modes": [
+        "bus"
+      ],
+      "url": "https://www.straeto.is/en/fares/buy-tickets-and-passes",
+      "fr": "Strætó exploite les bus de la région de Reykjavik ; les billets se paient via l'app Klappið (plus d'espèces à bord).",
+      "source": "https://www.straeto.is/en/user-information/ticketing-information",
+      "apps": [
+        {
+          "name": "Klappið",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/klappi%C3%B0/id1522675092",
+          "android": "https://play.google.com/store/apps/details?id=is.klappid&hl=en&gl=US",
+          "developer": "Strætó bs."
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

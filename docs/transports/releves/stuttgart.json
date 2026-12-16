@@ -1,0 +1,33 @@
+{
+  "city": "Stuttgart",
+  "aliases": [
+    "stuttgart"
+  ],
+  "networks": [
+    {
+      "name": "SSB",
+      "operator": "Stuttgarter Straßenbahnen AG (SSB)",
+      "modes": [
+        "tram",
+        "bus",
+        "rack_railway"
+      ],
+      "url": "https://www.ssb-ag.de/unternehmen/die-ssb/",
+      "fr": "La SSB exploite le métro léger (Stadtbahn, 16 lignes), les bus et le train à crémaillère (Zacke) de Stuttgart.",
+      "source": "https://www.ssb-ag.de/unternehmen/die-ssb/",
+      "apps": [
+        {
+          "name": "polygo",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/polygo-mobility/id302190083",
+          "android": "https://play.google.com/store/apps/details?id=at.upstream.stuttgartmobil&hl=en_US",
+          "developer": "Stuttgarter Straßenbahnen AG (SSB)"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Deux fiches Google Play portent le nom polygo (at.upstream.stuttgartmobil et de.eos.uptrade.android.fahrinfo.stuttgart) ; la première est retenue (présentée comme l'app SSB).",
+    "Mode 'rack_railway' = Zahnradbahn (crémaillère)."
+  ]
+}

@@ -54,6 +54,8 @@ export const transport = {
     tip: 'Bon à savoir',
     openApp: 'Ouvrir {name}',
     openSite: 'Site officiel',
+    getApp: 'L’app',
+    getAppA11y: 'Ouvrir l’app officielle de {name} dans le magasin d’applications',
     search: 'Rechercher',
     openA11y: 'Ouvrir l’app ou le site de {name}',
     detailsA11y: 'Détails sur {name}',

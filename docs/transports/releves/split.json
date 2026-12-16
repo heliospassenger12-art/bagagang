@@ -1,0 +1,24 @@
+{
+  "city": "Split",
+  "aliases": ["split", "spalato"],
+  "networks": [
+    {
+      "name": "Promet Split",
+      "operator": "Promet Split d.o.o.",
+      "modes": ["bus"],
+      "url": "https://promet-split.hr/en/about-us",
+      "fr": "Bus urbains et suburbains de Split (jusqu'à Trogir, Omiš et l'île de Šolta) ; billets et horaires via le portail et l'app Moj Promet / Promet Split.",
+      "source": "https://visitsplit.com/en/5759/public-bus-transport",
+      "apps": [
+        {
+          "name": "Promet Split",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/promet-split/id1609058919",
+          "android": "https://play.google.com/store/apps/details?id=hr.prometsplit.mobile",
+          "developer": "Promet Split (app officielle selon la fiche ; nom exact du développeur non lu)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Nom exact du développeur des fiches store non lu", "Confirmation des modes via l'office de tourisme visitsplit.com"]
+}

@@ -1,0 +1,24 @@
+{
+  "city": "Milan",
+  "aliases": ["milan", "milano"],
+  "networks": [
+    {
+      "name": "ATM Milano",
+      "operator": "Azienda Trasporti Milanesi S.p.A.",
+      "modes": ["metro", "tram", "bus", "trolleybus"],
+      "url": "https://www.atm.it/",
+      "fr": "Le réseau de Milan : 5 lignes de métro (M1 à M5, la M4 reliant le centre à l'aéroport de Linate), trams, bus, trolleybus et bus de nuit.",
+      "source": "https://www.atm.it/it/AtmNews/AtmInforma/Pagine/SpostarsiaMilanoconimezzipubblici.aspx",
+      "apps": [
+        {
+          "name": "ATM Milano Official App",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/it/app/atm-milano-official-app/id415637297",
+          "android": "https://play.google.com/store/apps/details?id=it.atm.appmobile&hl=en_US",
+          "developer": "Azienda Trasporti Milanesi S.p.A."
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

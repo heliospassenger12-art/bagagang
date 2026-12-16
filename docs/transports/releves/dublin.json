@@ -1,0 +1,34 @@
+{
+  "city": "Dublin",
+  "aliases": [
+    "dublin",
+    "baile atha cliath"
+  ],
+  "networks": [
+    {
+      "name": "Transport for Ireland (Dublin Bus, Luas, DART)",
+      "operator": "National Transport Authority (TFI)",
+      "modes": [
+        "bus",
+        "tram",
+        "train"
+      ],
+      "url": "https://www.transportforireland.ie/plan-a-journey/network-maps/dublin-area-train-tram-services/",
+      "fr": "Transport for Ireland regroupe à Dublin les bus (Dublin Bus, Go-Ahead Ireland), le tramway Luas et le train DART, avec la carte Leap.",
+      "source": "https://www.transportforireland.ie/plan-a-journey/network-maps/dublin-area-train-tram-services/",
+      "apps": [
+        {
+          "name": "TFI Live",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ie/app/tfi-live/id1581820088",
+          "android": "https://play.google.com/store/apps/details?id=com.trapezegroup.TFILive.nta&hl=en_US",
+          "developer": "National Transport Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "TFI Go (billets) non retenue : couverture Dublin Bus / Luas non confirmée.",
+    "App Luas : développeur non confirmé."
+  ]
+}

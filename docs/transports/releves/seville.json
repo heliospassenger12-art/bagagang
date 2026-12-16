@@ -1,0 +1,41 @@
+{
+  "city": "Séville",
+  "aliases": ["seville", "sevilla"],
+  "networks": [
+    {
+      "name": "TUSSAM",
+      "operator": "Transportes Urbanos de Sevilla, SAM",
+      "modes": ["bus", "tram"],
+      "url": "https://www.tussam.es/en",
+      "fr": "Les bus urbains de Séville (lignes de jour, circulaires, de nuit, express) et le tram, dont la navette EA vers l'aéroport.",
+      "source": "https://reddelineas.tussam.es/?lang=en&linea=14",
+      "apps": [
+        {
+          "name": "AppTUSSAM",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/es/app/apptussam/id570963740",
+          "android": "https://play.google.com/store/apps/details?id=com.geoactio.tussam&hl=en_US",
+          "developer": "GeoActio (app officielle présentée sur tussam.es/en/descarga-app)"
+        }
+      ]
+    },
+    {
+      "name": "Metro de Sevilla",
+      "operator": "Metro de Sevilla Sociedad Concesionaria de la Junta de Andalucía S.A.",
+      "modes": ["metro"],
+      "url": "https://www.metro-sevilla.es/horarios-y-tarifas?section=titulosMetro",
+      "fr": "La ligne 1 du métro (Ciudad Expo – Olivar de Quintos), qui relie Mairena del Aljarafe, San Juan de Aznalfarache, Séville et Dos Hermanas.",
+      "source": "https://www.metro-sevilla.es/quienes_somos",
+      "apps": [
+        {
+          "name": "Metro de Sevilla",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/es/app/metro-de-sevilla/id1524252691",
+          "android": "https://play.google.com/store/apps/details?id=com.opinno.metrosevilla&hl=en_US",
+          "developer": "Metro de Sevilla Sociedad Concesionaria de la Junta de Andalucía S.A."
+        }
+      ]
+    }
+  ],
+  "failures": ["Deux fiches Android « Metro de Sevilla » existent (com.opinno.metrosevilla et es.metrosevilla.metrosvqapp) : à vérifier"]
+}

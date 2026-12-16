@@ -1,0 +1,44 @@
+{
+  "city": "Bâle-Mulhouse",
+  "aliases": ["bale", "basel", "mulhouse", "mulhausen", "bale-mulhouse", "euroairport"],
+  "networks": [
+    {
+      "name": "BVB",
+      "operator": "Basler Verkehrs-Betriebe",
+      "modes": ["tram", "bus"],
+      "url": "https://www.bvb.ch/de/",
+      "fr": "Le réseau des Basler Verkehrs-Betriebe : plus de 188 km de lignes de tram et de bus à Bâle-Ville et dans les environs.",
+      "source": "https://www.bvb.ch/de/unternehmen/portraet/",
+      "apps": [
+        {
+          "name": "Basel & Regio",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ch/app/basel-regio/id509514142",
+          "android": "https://play.google.com/store/apps/details?id=com.mdv.BVBCompanion",
+          "developer": "Basler Verkehrs-Betriebe"
+        }
+      ]
+    },
+    {
+      "name": "Soléa",
+      "operator": "Mulhouse Alsace Agglomération (m2A)",
+      "modes": ["tram", "tram_train", "bus"],
+      "url": "https://www.solea.info/se-deplacer/nos-moyens-de-transport",
+      "fr": "Le réseau Soléa de Mulhouse Alsace Agglomération : 3 lignes de tramway, 1 ligne de tram-train vers Thann et 25 lignes de bus et cars.",
+      "source": "https://www.solea.info/se-deplacer/nos-moyens-de-transport",
+      "apps": [
+        {
+          "name": "Soléa",
+          "role": "itineraires",
+          "ios": null,
+          "android": null,
+          "developer": null
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Soléa : liens App Store / Google Play non vérifiés (quota de recherche épuisé) ; page officielle de l'app : https://www.solea.info/application-solea",
+    "Turigo - BVB (billets) non retenue : développeur non confirmé comme officiel"
+  ]
+}

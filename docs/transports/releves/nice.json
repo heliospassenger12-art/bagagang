@@ -1,0 +1,31 @@
+{
+  "city": "Nice",
+  "aliases": ["nice", "nizza"],
+  "networks": [
+    {
+      "name": "Lignes d'Azur",
+      "operator": "Régie Ligne d'Azur (Métropole Nice Côte d'Azur)",
+      "modes": ["tram", "bus"],
+      "url": "https://www.lignesdazur.com/en/",
+      "fr": "Le réseau de bus et de tramway de Nice et de la Métropole Nice Côte d'Azur : 4 lignes de tram (1, 2, 3 et B) et plus de 130 lignes de bus.",
+      "source": "https://www.lignesdazur.com/en/le-reseau-lignes-dazur/lignes-urbaines/",
+      "apps": [
+        {
+          "name": "Lignes d'Azur Mobile",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/fr/app/lignes-dazur-mobile/id423316741",
+          "android": "https://play.google.com/store/apps/details?id=fr.cityway.android.st2n",
+          "developer": "Régie Ligne D'Azur"
+        },
+        {
+          "name": "Lignes d'Azur Tickets",
+          "role": "billets",
+          "ios": "https://apps.apple.com/fr/app/lignes-dazur-tickets/id6447002359",
+          "android": "https://play.google.com/store/apps/details?id=eu.mobeepass.nfcniceticket",
+          "developer": "Digimobee (app désignée sur lignesdazur.com/fr/sur-le-telephone)"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,31 @@
+{
+  "city": "Marseille",
+  "aliases": ["marseille"],
+  "networks": [
+    {
+      "name": "RTM",
+      "operator": "Régie des Transports Métropolitains",
+      "modes": ["metro", "tram", "bus"],
+      "url": "https://www.rtm.fr/",
+      "fr": "Le réseau RTM de Marseille : 2 lignes de métro (M1, M2), des lignes de tramway et environ 90 lignes de bus.",
+      "source": "https://www.rtm.fr/sites/default/files/docs/RTM_en_chiffres_2025.pdf",
+      "apps": [
+        {
+          "name": "RTM",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/fr/app/rtm/id734548463",
+          "android": "https://play.google.com/store/apps/details?id=com.c4mprod.rtm",
+          "developer": "Régie des Transports de Marseille / Régie des Transports Métropolitains"
+        },
+        {
+          "name": "La Métropole Mobilité",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/la-m%C3%A9tropole-mobilite/id1516283411",
+          "android": "https://play.google.com/store/apps/details?id=fr.cityway.maas.leticket",
+          "developer": "Métropole d'Aix-Marseille-Provence"
+        }
+      ]
+    }
+  ],
+  "failures": ["Nombre exact de lignes de tramway non confirmé par une source officielle"]
+}

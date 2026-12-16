@@ -1,0 +1,30 @@
+{
+  "city": "Riga",
+  "aliases": [
+    "riga"
+  ],
+  "networks": [
+    {
+      "name": "Rīgas satiksme",
+      "operator": "RP SIA Rīgas satiksme",
+      "modes": [
+        "tram",
+        "trolleybus",
+        "bus"
+      ],
+      "url": "https://www.rigassatiksme.lv/en/for-riga-guests/public-transport-riga/",
+      "fr": "Rīgas satiksme exploite le réseau unifié de tramways, trolleybus et bus de Riga.",
+      "source": "https://www.rigassatiksme.lv/lv/par-mums/",
+      "apps": [
+        {
+          "name": "Rīgas satiksmes koda biļete",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/r%C4%ABgas-satiksmes-koda-bi%C4%BCete/id1584070455",
+          "android": "https://play.google.com/store/apps/details?id=com.flutter.rspassenger&hl=en_US",
+          "developer": "RP SIA Rīgas satiksme"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

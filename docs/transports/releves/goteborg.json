@@ -1,0 +1,32 @@
+{
+  "city": "Göteborg",
+  "aliases": [
+    "goteborg",
+    "gothenburg"
+  ],
+  "networks": [
+    {
+      "name": "Västtrafik",
+      "operator": "Västtrafik AB",
+      "modes": [
+        "tram",
+        "bus",
+        "ferry",
+        "train"
+      ],
+      "url": "https://www.vasttrafik.se/",
+      "fr": "Västtrafik gère les tramways, bus, bateaux et trains de Göteborg et de la région Västra Götaland.",
+      "source": "https://www.vasttrafik.se/",
+      "apps": [
+        {
+          "name": "Västtrafik To Go",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/se/app/v%C3%A4sttrafik-to-go/id424903083",
+          "android": "https://play.google.com/store/apps/details?id=com.vaesttrafik.vaesttrafik&hl=en_US",
+          "developer": "Västtrafik AB"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

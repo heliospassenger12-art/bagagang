@@ -2,16 +2,80 @@
  * Ville hors catalogue : options génériques. Pour le réseau local (métro, bus, taxis officiels,
  * navettes de l'aéroport), on ouvre une recherche web : l'app ne connaît pas l'opérateur.
  */
-import { normalizeTransportText, type TransportCity } from '@/domain/transport';
+import {
+  normalizeTransportText,
+  type CityTransit,
+  type CityTransitNetwork,
+  type TransportCity,
+  type TransportKind,
+  type TransportOption,
+} from '@/domain/transport';
 
 import { optionFactory, webSearchUrl } from './build';
+import { CITY_TRANSIT } from './cityTransit';
 import { sharedOptions } from './shared';
 
+/** Réseau officiel connu pour la ville saisie (nom exact ou un de ses alias), sinon `undefined`. */
+export function cityTransitFor(name: string, list: readonly CityTransit[] = CITY_TRANSIT): CityTransit | undefined {
+  const needle = normalizeTransportText(name);
+  if (!needle) return undefined;
+  return list.find((city) => city.aliases.some((alias) => normalizeTransportText(alias) === needle));
+}
+
+const MODE_KIND: Record<CityTransitNetwork['modes'][number], TransportKind> = {
+  metro: 'metro',
+  tram: 'tram',
+  bus: 'bus',
+  train: 'train',
+  ferry: 'ferry',
+  funicular: 'tram',
+};
+
+/** Un réseau officiel = une option (site + app d'itinéraires) ; une app de billets à part = une seconde option. */
+function networkOptions(key: string, network: CityTransitNetwork, index: number): TransportOption[] {
+  const opt = optionFactory(key);
+  const kind = MODE_KIND[(['metro', 'tram', 'bus', 'train', 'ferry', 'funicular'] as const).find((m) => network.modes.includes(m)) ?? 'bus'];
+  const planner = network.apps.find((app) => app.role !== 'tickets');
+  const tickets = network.apps.find((app) => app.role === 'tickets');
+  const storesOf = (app: CityTransitNetwork['apps'][number] | undefined) =>
+    app ? { ...(app.ios ? { ios: app.ios } : {}), ...(app.android ? { android: app.android } : {}) } : undefined;
+  const options: TransportOption[] = [
+    opt(`network-${index}`, kind, network.name, {
+      ...(network.operator ? { operator: network.operator } : {}),
+      summary: network.summary || 'Réseau officiel de transports en commun.',
+      pros: ['Réseau officiel'],
+      url: network.url,
+      ...(planner ? { stores: storesOf(planner) } : {}),
+    }),
+  ];
+  if (tickets) {
+    options.push(
+      opt(`network-${index}-tickets`, 'transitPass', tickets.name, {
+        summary: `Application officielle de billets de ${network.name}.`,
+        pros: ['Billets sur le téléphone'],
+        url: network.url,
+        stores: storesOf(tickets),
+      }),
+    );
+  }
+  return options;
+}
+
 /** Options valables (presque) partout, pour la ville `name` saisie dans la destination. */
-export function genericTransportCity(name: string): TransportCity {
+export function genericTransportCity(name: string, transitList: readonly CityTransit[] = CITY_TRANSIT): TransportCity {
   const key = `generic-${normalizeTransportText(name).replace(/ /g, '-') || 'ville'}`;
   const opt = optionFactory(key);
   const shared = sharedOptions(key);
+  const known = cityTransitFor(name, transitList);
+  const transit: TransportOption[] = known
+    ? known.networks.flatMap((network, index) => networkOptions(key, network, index))
+    : [
+        opt('transit', 'metro', `Transports en commun de ${name}`, {
+          summary: 'Métro, bus ou tram : trouvez l’opérateur officiel, ses tarifs et ses pass touristiques.',
+          pros: ['Économique', 'Pass à la journée fréquents'],
+          url: webSearchUrl(`transports en commun ${name} site officiel billets`),
+        }),
+      ];
   return {
     key,
     name,
@@ -27,11 +91,7 @@ export function genericTransportCity(name: string): TransportCity {
         url: webSearchUrl(`navette aéroport centre ${name}`),
         hubs: [`${key}-arrival`],
       }),
-      opt('transit', 'metro', `Transports en commun de ${name}`, {
-        summary: 'Métro, bus ou tram : trouvez l’opérateur officiel, ses tarifs et ses pass touristiques.',
-        pros: ['Économique', 'Pass à la journée fréquents'],
-        url: webSearchUrl(`transports en commun ${name} site officiel billets`),
-      }),
+      ...transit,
       shared.citymapper({
         name: 'Citymapper ou Moovit',
         summary: 'Calculent votre trajet en transports en commun dans la plupart des grandes villes du monde.',

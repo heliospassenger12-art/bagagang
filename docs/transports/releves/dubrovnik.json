@@ -1,0 +1,24 @@
+{
+  "city": "Dubrovnik",
+  "aliases": ["dubrovnik", "raguse", "ragusa"],
+  "networks": [
+    {
+      "name": "Libertas Dubrovnik",
+      "operator": "Libertas-Dubrovnik d.o.o.",
+      "modes": ["bus"],
+      "url": "https://www.libertasdubrovnik.hr/en/bus-transport",
+      "fr": "Bus urbains et suburbains de Dubrovnik et des communes voisines (Župa dubrovačka, Konavle/Cavtat, Dubrovačko primorje, Ston).",
+      "source": "https://libertasdubrovnik.hr/en/bus-transport",
+      "apps": [
+        {
+          "name": "Libertas App",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/us/app/libertas-app/id6460891309",
+          "android": "https://play.google.com/store/apps/details?id=com.enumsoftware.libertasapp&hl=en",
+          "developer": "Enum Software (app présentée sur libertasdubrovnik.hr comme l'app mobile Libertas)"
+        }
+      ]
+    }
+  ],
+  "failures": ["Pas d'achat de billet dans l'app : billets auprès du chauffeur ou aux kiosques Libertas/Tisak"]
+}

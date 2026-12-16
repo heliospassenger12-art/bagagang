@@ -1,0 +1,31 @@
+{
+  "city": "Montpellier",
+  "aliases": ["montpellier", "montpelhier"],
+  "networks": [
+    {
+      "name": "TaM",
+      "operator": "Transports de Montpellier Méditerranée Métropole",
+      "modes": ["tram", "bus"],
+      "url": "https://www.tam-voyages.com/en",
+      "fr": "Le réseau TaM de Montpellier Méditerranée Métropole : tramway et bus, avec vélos en libre-service, autopartage et parkings.",
+      "source": "https://www.tam-voyages.com/en",
+      "apps": [
+        {
+          "name": "TaM - Transports de Montpellier",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/ml/app/tam-transports-de-montpellier/id1109993682",
+          "android": "https://play.google.com/store/apps/details?id=com.micropole.android.tam",
+          "developer": "Transports de Montpellier Méditerranée Métropole"
+        },
+        {
+          "name": "M'Ticket - Ticket mobile TaM",
+          "role": "billets",
+          "ios": "https://apps.apple.com/fr/app/tam/id1454637089",
+          "android": "https://play.google.com/store/apps/details?id=com.tam_way.mobiletickets",
+          "developer": "Transports de Montpellier Méditerranée Métropole"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

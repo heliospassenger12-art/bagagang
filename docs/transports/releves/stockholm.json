@@ -1,0 +1,32 @@
+{
+  "city": "Stockholm",
+  "aliases": [
+    "stockholm"
+  ],
+  "networks": [
+    {
+      "name": "SL",
+      "operator": "AB Storstockholms Lokaltrafik (SL)",
+      "modes": [
+        "metro",
+        "train",
+        "tram",
+        "bus",
+        "ferry"
+      ],
+      "url": "https://sl.se/",
+      "fr": "SL gère le métro (tunnelbana), les trains de banlieue (pendeltåg), les tramways, les bus et les bateaux de Stockholm.",
+      "source": "https://sl.se/",
+      "apps": [
+        {
+          "name": "SL",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/se/app/sl-reseplanerare-och-biljetter/id918418291",
+          "android": "https://play.google.com/store/apps/details?id=com.sl.SLBiljetter&hl=en_US",
+          "developer": "AB Storstockholms Lokaltrafik"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

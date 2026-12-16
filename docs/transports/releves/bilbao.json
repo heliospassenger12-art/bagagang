@@ -1,0 +1,33 @@
+{
+  "city": "Bilbao",
+  "aliases": ["bilbao", "bilbo"],
+  "networks": [
+    {
+      "name": "Metro Bilbao",
+      "operator": "Metro Bilbao",
+      "modes": ["metro"],
+      "url": "https://www.metrobilbao.eus/en/home",
+      "fr": "Le métro de Bilbao : ligne 1 (Plentzia–Etxebarri) et ligne 2 (Kabiezes–Basauri), 42 stations.",
+      "source": "https://www.metrobilbao.eus/es/mapa-y-estado-de-la-red",
+      "apps": []
+    },
+    {
+      "name": "Bilbobus",
+      "operator": "Ayuntamiento de Bilbao (exploité par Biobide)",
+      "modes": ["bus"],
+      "url": "https://www.bilbao.eus/cs/Satellite/bilbobus/es/que-es-bilbobus",
+      "fr": "Les bus municipaux de Bilbao : lignes classiques, Auzolineas et lignes de nuit Gautxori.",
+      "source": "https://www.bilbao.eus/cs/Satellite/bilbobus/es/lineas-bilbobus/mapa-de-lineas",
+      "apps": [
+        {
+          "name": "Bilbobus",
+          "role": "itineraires",
+          "ios": "https://apps.apple.com/es/app/bilbobus/id454427933",
+          "android": "https://play.google.com/store/apps/details?id=net.bilbao.bilbobusapp&hl=en_US",
+          "developer": "Ayuntamiento de Bilbao - Bilboko Udala"
+        }
+      ]
+    }
+  ],
+  "failures": ["Aucune app officielle Metro Bilbao d'horaires trouvée (seulement des apps tierces)", "Ligne 3 (Euskotren) et tram non recherchés"]
+}

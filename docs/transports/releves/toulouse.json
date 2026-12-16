@@ -1,0 +1,24 @@
+{
+  "city": "Toulouse",
+  "aliases": ["toulouse", "tolosa"],
+  "networks": [
+    {
+      "name": "Tisséo",
+      "operator": "Tisséo Collectivités (exploité par Tisséo Voyageurs)",
+      "modes": ["metro", "tram", "bus", "cable_car"],
+      "url": "https://www.tisseo.fr/?profil=Particulier",
+      "fr": "Le réseau Tisséo de Toulouse : 2 lignes de métro, 1 ligne de tram, le téléphérique Téléo, 13 Linéos et plus de 100 lignes de bus.",
+      "source": "https://tisseo.fr/je-suis/nouvel-habitant?amp=&amp=",
+      "apps": [
+        {
+          "name": "Tisséo : Métro, Tram, Bus",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/fr/app/tiss%C3%A9o-m%C3%A9tro-tram-bus/id818553522",
+          "android": "https://play.google.com/store/apps/details?id=fr.tisseo.android",
+          "developer": "Tisséo Voyageurs"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

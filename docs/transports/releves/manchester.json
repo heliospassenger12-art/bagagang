@@ -1,0 +1,29 @@
+{
+  "city": "Manchester",
+  "aliases": [
+    "manchester"
+  ],
+  "networks": [
+    {
+      "name": "Bee Network (Metrolink + bus)",
+      "operator": "Transport for Greater Manchester (TfGM)",
+      "modes": [
+        "tram",
+        "bus"
+      ],
+      "url": "https://tfgm.com/",
+      "fr": "Le Bee Network de TfGM réunit le tramway Metrolink (8 lignes, 99 arrêts) et les bus de l'agglomération de Manchester.",
+      "source": "https://tfgm.com/public-transport/tram/about-metrolink",
+      "apps": [
+        {
+          "name": "Bee Network",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/gb/app/bee-network/id1669705230",
+          "android": "https://play.google.com/store/apps/details?id=com.tfgm.beenetwork&hl=en_US",
+          "developer": "Transport for Greater Manchester"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

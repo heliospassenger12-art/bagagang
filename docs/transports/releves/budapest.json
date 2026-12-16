@@ -1,0 +1,24 @@
+{
+  "city": "Budapest",
+  "aliases": ["budapest"],
+  "networks": [
+    {
+      "name": "BKK – Budapesti Közlekedési Központ",
+      "operator": "BKK (Municipalité de Budapest) ; exploitants : BKV Zrt., ArrivaBus Kft., VOLÁNBUSZ Zrt.",
+      "modes": ["metro", "tram", "trolleybus", "bus"],
+      "url": "https://bkk.hu/en/",
+      "fr": "Quatre lignes de métro, tramways, trolleybus et bus (bus de nuit numérotés en 9xx) dans toute la ville ; billets numériques via l'app BudapestGO.",
+      "source": "https://bkk.hu/en/travel-information/travel-options-in-budapest/",
+      "apps": [
+        {
+          "name": "BudapestGO",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/budapestgo/id916193835",
+          "android": "https://play.google.com/store/apps/details?id=hu.webvalto.bkkfutar&hl=en",
+          "developer": "BKK Budapesti Közlekedési Központ"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,32 @@
+{
+  "city": "Birmingham",
+  "aliases": [
+    "birmingham"
+  ],
+  "networks": [
+    {
+      "name": "TfWM (Swift)",
+      "operator": "Transport for West Midlands (West Midlands Combined Authority)",
+      "modes": [
+        "bus",
+        "tram"
+      ],
+      "url": "https://www.tfwm.org.uk/swift-and-tickets/",
+      "fr": "Transport for West Midlands coordonne les bus et le tramway (West Midlands Metro) de Birmingham et des West Midlands, avec la carte Swift.",
+      "source": "https://www.tfwm.org.uk/swift-and-tickets/swift-go/",
+      "apps": [
+        {
+          "name": "TfWM - Information & Tickets",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/gb/app/tfwm-information-tickets/id6738204545",
+          "android": "https://play.google.com/store/apps/details?id=com.wmca.tfwmapp&hl=en_GB",
+          "developer": "West Midlands Combined Authority"
+        }
+      ]
+    }
+  ],
+  "failures": [
+    "Site westmidlandsmetro.com non confirmé.",
+    "Selon la fiche Google Play, l'achat de billets dans la nouvelle app était encore « à venir »."
+  ]
+}

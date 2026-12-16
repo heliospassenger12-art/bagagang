@@ -1,0 +1,33 @@
+{
+  "city": "Helsinki",
+  "aliases": [
+    "helsinki",
+    "helsingfors"
+  ],
+  "networks": [
+    {
+      "name": "HSL",
+      "operator": "Helsingin seudun liikenne (HSL)",
+      "modes": [
+        "bus",
+        "tram",
+        "metro",
+        "train",
+        "ferry"
+      ],
+      "url": "https://www.hsl.fi/en/travelling/visitors",
+      "fr": "HSL gère les bus, tramways, métro, trains de banlieue et ferries (dont Suomenlinna) de la région d'Helsinki, avec un billet unique.",
+      "source": "https://www.hsl.fi/en/travelling/visitors",
+      "apps": [
+        {
+          "name": "HSL",
+          "role": "les deux",
+          "ios": "https://apps.apple.com/us/app/hsl/id1340229182",
+          "android": "https://play.google.com/store/apps/details?id=fi.hsl.app&hl=en_US",
+          "developer": "Helsingin seudun liikenne"
+        }
+      ]
+    }
+  ],
+  "failures": []
+}
