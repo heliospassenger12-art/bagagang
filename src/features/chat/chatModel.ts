@@ -149,3 +149,26 @@ const ATTACHMENT_SEGMENT: Record<ChatAttachment['type'], string> = {
 export function attachmentPath(tripId: ID, attachment: ChatAttachment): string {
   return `/trip/${tripId}/${ATTACHMENT_SEGMENT[attachment.type]}/${attachment.refId}`;
 }
+
+// ---------------------------------------------------------------------------
+// Double tap = cœur
+// ---------------------------------------------------------------------------
+
+/** Emoji posé par un double tap sur un message. */
+export const DOUBLE_TAP_EMOJI = '❤️';
+/** Délai maximal entre les deux touches d'un double tap (ms). */
+export const DOUBLE_TAP_MS = 300;
+
+/** Deux touches assez rapprochées pour faire un double tap. */
+export function isDoubleTap(previousTapAt: number | null, now: number, delay = DOUBLE_TAP_MS): boolean {
+  return previousTapAt !== null && now - previousTapAt >= 0 && now - previousTapAt <= delay;
+}
+
+/**
+ * Le double tap AJOUTE un cœur, il ne l'enlève jamais (un double tap répété par mégarde ne doit pas
+ * retirer le cœur ; on l'enlève en touchant la pastille). Rien sur un message pas encore envoyé.
+ */
+export function shouldAddHeart(message: Pick<ChatMessage, 'reactions' | 'status'>, userId: ID): boolean {
+  if (message.status !== 'sent') return false;
+  return !(message.reactions[DOUBLE_TAP_EMOJI] ?? []).includes(userId);
+}

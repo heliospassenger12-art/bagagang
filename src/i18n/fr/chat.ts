@@ -43,7 +43,8 @@ export const chat = {
     sendFailed: 'Le média n’a pas pu être envoyé.',
   },
   bubble: {
-    hint: 'Appui long pour réagir, répondre ou copier',
+    hint: 'Double tap pour un cœur, appui long pour réagir, répondre ou copier',
+    likeAction: 'Mettre un cœur',
     photo: 'Photo',
     video: 'Vidéo',
     photoFrom: 'Photo de {name}, toucher pour agrandir',

@@ -1,6 +1,9 @@
 import type { ChatMessage } from '@/domain/types';
 
 import {
+  DOUBLE_TAP_EMOJI,
+  isDoubleTap,
+  shouldAddHeart,
   attachmentPath,
   buildChatRows,
   formatDuration,
@@ -149,5 +152,23 @@ describe('attachmentPath', () => {
     expect(attachmentPath('t1', { type: 'album', refId: 'a1' })).toBe('/trip/t1/album/a1');
     expect(attachmentPath('t1', { type: 'ticket', refId: 'k1' })).toBe('/trip/t1/tickets/k1');
     expect(attachmentPath('t1', { type: 'planEvent', refId: 'p1' })).toBe('/trip/t1/planning/p1');
+  });
+});
+
+describe('double tap = cœur', () => {
+  const base = { reactions: {} as Record<string, string[]>, status: 'sent' as const };
+
+  it('deux touches à moins de 300 ms font un double tap, pas plus lentes ni la première seule', () => {
+    expect(isDoubleTap(null, 1000)).toBe(false);
+    expect(isDoubleTap(1000, 1250)).toBe(true);
+    expect(isDoubleTap(1000, 1400)).toBe(false);
+  });
+
+  it('ajoute un cœur, ne le retire jamais, rien sur un message pas encore envoyé', () => {
+    expect(shouldAddHeart(base, 'me')).toBe(true);
+    expect(shouldAddHeart({ ...base, reactions: { [DOUBLE_TAP_EMOJI]: ['other'] } }, 'me')).toBe(true);
+    expect(shouldAddHeart({ ...base, reactions: { [DOUBLE_TAP_EMOJI]: ['me'] } }, 'me')).toBe(false);
+    expect(shouldAddHeart({ ...base, status: 'pending' }, 'me')).toBe(false);
+    expect(shouldAddHeart({ ...base, status: 'failed' }, 'me')).toBe(false);
   });
 });

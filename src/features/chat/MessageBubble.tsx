@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { messagePreview } from '@/domain/chat';
@@ -8,7 +8,7 @@ import { t } from '@/i18n';
 import { Avatar, hairline, Icon, Text, useTheme, type IconName } from '@/ui';
 
 import { AttachmentCard } from './AttachmentCard';
-import { quoteSnippet, reactionEntries, type ReceiptState } from './chatModel';
+import { DOUBLE_TAP_EMOJI, isDoubleTap, quoteSnippet, reactionEntries, shouldAddHeart, type ReceiptState } from './chatModel';
 import { MediaThumbnail } from './MediaThumbnail';
 import { ReactionChips } from './ReactionChips';
 import { ReplyQuote } from './ReplyQuote';
@@ -72,6 +72,20 @@ function MessageBubbleBase({
   const time = formatTime(message.createdAt, deviceTimeZone());
   const reactions = reactionEntries(message.reactions, currentUserId);
   const longPress = () => onLongPress(message);
+  // Double tap sur la bulle : un cœur (jamais retiré par un double tap, voir `shouldAddHeart`).
+  const lastTapAt = useRef<number | null>(null);
+  const addHeart = () => {
+    if (shouldAddHeart(message, currentUserId)) onToggleReaction(message, DOUBLE_TAP_EMOJI);
+  };
+  const press = () => {
+    const now = Date.now();
+    if (isDoubleTap(lastTapAt.current, now)) {
+      lastTapAt.current = null;
+      addHeart();
+    } else {
+      lastTapAt.current = now;
+    }
+  };
   const tone = mine ? 'onPrimary' : 'default';
 
   return (
@@ -97,8 +111,13 @@ function MessageBubbleBase({
         ) : null}
 
         <Pressable
+          onPress={press}
           onLongPress={longPress}
           delayLongPress={350}
+          accessibilityActions={[{ name: 'like', label: t('chat.bubble.likeAction') }]}
+          onAccessibilityAction={(event) => {
+            if (event.nativeEvent.actionName === 'like') addHeart();
+          }}
           accessibilityRole="button"
           accessibilityLabel={`${messagePreview(message, senderName)}, ${time}`}
           accessibilityHint={t('chat.bubble.hint')}
