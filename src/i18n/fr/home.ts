@@ -1,6 +1,8 @@
 /** Textes de l'écran « Mes voyages ». */
 export const home = {
   title: 'Mes voyages',
+  /** Phrase d'accroche (choisie par le propriétaire du projet). */
+  pitch: 'Dépenses, planning, photos : tout le groupe au même endroit.',
   subtitleAs: 'Voyages de {name}',
   settings: 'Réglages',
   memories: 'Souvenirs',

@@ -67,7 +67,7 @@ export function HomeScreen() {
   const header = (
     <ScreenHeader
       title={t('home.title')}
-      subtitle={impersonating && me ? t('home.subtitleAs', { name: me.name }) : undefined}
+      subtitle={impersonating && me ? t('home.subtitleAs', { name: me.name }) : t('home.pitch')}
       large
       right={
         <>

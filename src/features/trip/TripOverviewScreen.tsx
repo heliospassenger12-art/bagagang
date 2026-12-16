@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
@@ -69,6 +70,7 @@ export function TripOverviewScreen() {
   const viewedTripId = context?.tripId ?? null;
   const tripPostcards = useRows('postcards', (row) => row.tripId === viewedTripId, [viewedTripId]);
   const tripMontages = useRows('montages', (row) => row.tripId === viewedTripId, [viewedTripId]);
+  const [showAllTiles, setShowAllTiles] = useState(false);
 
   if (!context) return <TripUnavailable edges={['top']} />;
   const { trip, tripId, me, members } = context;
@@ -99,7 +101,7 @@ export function TripOverviewScreen() {
   };
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
-  const tiles: { icon: IconName; title: string; hint: string; href: string; testID: string }[] = [
+  const allTiles: { icon: IconName; title: string; hint: string; href: string | null; testID: string }[] = [
     { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
     { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
     { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
@@ -112,6 +114,13 @@ export function TripOverviewScreen() {
     { icon: 'film-outline', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
     { icon: 'cloud-done-outline', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
   ];
+  // Moins de choses à l'écran : l'essentiel d'abord, le reste derrière « Plus ».
+  const tiles = showAllTiles
+    ? [...allTiles, { icon: 'chevron-up' as IconName, title: t('trip.overview.less'), hint: t('trip.overview.lessHint'), href: null, testID: 'tiles-less' }]
+    : [
+        ...allTiles.slice(0, MAIN_TILES),
+        { icon: 'ellipsis-horizontal' as IconName, title: t('trip.overview.more'), hint: t('trip.overview.moreHint'), href: null, testID: 'tiles-more' },
+      ];
 
   const privacyLines = [
     t('trip.overview.privacyBody'),
@@ -194,7 +203,7 @@ export function TripOverviewScreen() {
               <Card
                 key={tile.testID}
                 padding="sm"
-                onPress={() => router.push(tile.href)}
+                onPress={() => (tile.href ? router.push(tile.href) : setShowAllTiles(!showAllTiles))}
                 accessibilityLabel={`${tile.title}. ${tile.hint}`}
                 style={styles.tile}
                 testID={tile.testID}>
@@ -306,6 +315,9 @@ export function TripOverviewScreen() {
     </View>
   );
 }
+
+/** Raccourcis visibles d'entrée (le sixième est « Plus »). */
+const MAIN_TILES = 5;
 
 const styles = StyleSheet.create({
   inviteIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
