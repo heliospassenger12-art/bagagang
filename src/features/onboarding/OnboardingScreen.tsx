@@ -6,38 +6,36 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { useUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { extrasHaveErrors, knownCurrency, validateProfile, type ProfileInput } from '@/domain/profile';
-import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { FavoriteThemesGrid, ProfileFields, profileErrorTexts, type ProfileErrorTexts } from '@/features/profile';
+import { ProfileFields, profileErrorTexts, type ProfileErrorTexts } from '@/features/profile';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
 import { useSyncState } from '@/data/syncState';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
-import { saveMyProfile, setFavoriteThemes } from '@/services/profile';
+import { saveMyProfile } from '@/services/profile';
 import { completeOnboarding } from '@/services/users';
 import {
   Avatar,
   Button,
+  Icon,
   IconButton,
   ONBOARDING_IMAGES,
   Screen,
   Text,
   useTheme,
   useToast,
-  VISIBILITY_ORDER,
-  VisibilityBadge,
 } from '@/ui';
 
-/** Étapes de l'accueil : deux écrans d'explication, la fiche, les goûts, puis le choix de départ. */
-type Step = 'slide1' | 'slide2' | 'name' | 'tastes' | 'ready';
+/** Étapes de l'accueil : une page d'explication, le prénom, puis le choix de départ. */
+type Step = 'welcome' | 'name' | 'ready';
 
-const ORDER: Step[] = ['slide1', 'slide2', 'name', 'tastes'];
+const ORDER: Step[] = ['welcome', 'name'];
 
 /**
- * Accueil du premier lancement : explique l'app et le principe privé / partagé,
- * remplit la fiche personnelle (prénom obligatoire ; nom, devise, téléphone, e-mail et goûts
- * facultatifs), puis propose de créer un voyage ou d'explorer la démonstration.
+ * Accueil du premier lancement, court : une page qui dit ce qu'est l'app (et que tout est privé
+ * d'abord), le prénom (nom, devise, téléphone, e-mail facultatifs, rangés), puis le choix de départ :
+ * créer un voyage, voir l'exemple ou rejoindre un ami. Les goûts se règlent plus tard dans « Mon profil ».
  */
 export function OnboardingScreen() {
   const theme = useTheme();
@@ -46,7 +44,7 @@ export function OnboardingScreen() {
   const onboardingDone = useSession((state) => state.onboardingDone);
   const deviceUser = useUser(useSession((state) => state.deviceUserId));
   // Accueil déjà fait (app fermée avant de choisir) : on reprend directement au choix de départ.
-  const [step, setStep] = useState<Step>(onboardingDone && deviceUser ? 'ready' : 'slide1');
+  const [step, setStep] = useState<Step>(onboardingDone && deviceUser ? 'ready' : 'welcome');
   const [values, setValues] = useState<ProfileInput>(() => ({
     name: '',
     lastName: '',
@@ -57,8 +55,7 @@ export function OnboardingScreen() {
   }));
   const [errors, setErrors] = useState<ProfileErrorTexts>({});
   const [optionsOpen, setOptionsOpen] = useState(false);
-  const [themes, setThemes] = useState<InterestTheme[]>([]);
-  const [busy, setBusy] = useState<'name' | 'tastes' | 'demo' | null>(null);
+  const [busy, setBusy] = useState<'name' | 'demo' | null>(null);
   const invited = useSyncState((state) => state.pendingInviteCode !== null);
   const { colors, spacing, radius } = theme;
 
@@ -80,28 +77,9 @@ export function OnboardingScreen() {
       const user = await completeOnboarding(values.name);
       await saveMyProfile(user.id, values, user.id);
       haptics.success();
-      setStep('tastes');
-    } catch (error) {
-      toast.show(errorMessage(error, { invalid: t('onboarding.name.errorRequired') }), { tone: 'danger' });
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const toggleTheme = (theme: InterestTheme) => {
-    haptics.selection();
-    setThemes((list) => (list.includes(theme) ? list.filter((item) => item !== theme) : [...list, theme]));
-  };
-
-  const submitTastes = async () => {
-    if (busy || !deviceUser) return;
-    setBusy('tastes');
-    try {
-      await setFavoriteThemes(deviceUser.id, themes, deviceUser.id);
-      if (themes.length > 0) haptics.success();
       setStep('ready');
     } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
+      toast.show(errorMessage(error, { invalid: t('onboarding.name.errorRequired') }), { tone: 'danger' });
     } finally {
       setBusy(null);
     }
@@ -147,21 +125,14 @@ export function OnboardingScreen() {
 
   const topBar = (
     <View style={styles.topBar}>
-      {step === 'slide2' || step === 'name' || step === 'tastes' ? (
+      {step === 'name' ? (
         <IconButton
           icon="chevron-back"
-          onPress={() => setStep(step === 'tastes' ? 'name' : step === 'name' ? 'slide2' : 'slide1')}
+          onPress={() => setStep('welcome')}
           accessibilityLabel={t('common.back')}
           size="lg"
           style={styles.back}
         />
-      ) : null}
-      <View style={styles.flex} />
-      {step === 'slide1' || step === 'slide2' ? (
-        <Button title={t('onboarding.skip')} onPress={() => setStep('name')} variant="ghost" size="sm" testID="onboarding-skip" />
-      ) : null}
-      {step === 'tastes' ? (
-        <Button title={t('onboarding.skip')} onPress={() => setStep('ready')} variant="ghost" size="sm" testID="onboarding-tastes-skip" />
       ) : null}
     </View>
   );
@@ -189,22 +160,21 @@ export function OnboardingScreen() {
   let content: ReactNode;
   let footer: ReactNode;
 
-  if (step === 'slide1') {
-    content = slide(0, t('onboarding.slide1.title'), t('onboarding.slide1.body'), t('onboarding.slide1.imageLabel'));
-    footer = <Button title={t('onboarding.next')} onPress={() => setStep('slide2')} size="lg" fullWidth testID="onboarding-next" />;
-  } else if (step === 'slide2') {
+  if (step === 'welcome') {
     content = slide(
-      1,
-      t('onboarding.slide2.title'),
-      t('onboarding.slide2.body'),
-      t('onboarding.slide2.imageLabel'),
-      <View style={[styles.badges, { gap: spacing.sm }]}>
-        {VISIBILITY_ORDER.map((visibility) => (
-          <VisibilityBadge key={visibility} visibility={visibility} sharedWithCount={2} editable={false} />
-        ))}
+      0,
+      t('onboarding.slide1.title'),
+      t('onboarding.slide1.body'),
+      t('onboarding.slide1.imageLabel'),
+      // Le principe privé / partagé, en une ligne (le détail est derrière chaque badge, plus tard).
+      <View style={[styles.privacy, { gap: spacing.xs }]} testID="onboarding-privacy">
+        <Icon name="lock-closed-outline" size={16} tone="secondary" />
+        <Text variant="footnote" tone="secondary">
+          {t('onboarding.privacyLine')}
+        </Text>
       </View>,
     );
-    footer = <Button title={t('onboarding.next')} onPress={() => setStep('name')} size="lg" fullWidth testID="onboarding-next" />;
+    footer = <Button title={t('onboarding.start')} onPress={() => setStep('name')} size="lg" fullWidth testID="onboarding-next" />;
   } else if (step === 'name') {
     content = (
       <View style={{ gap: spacing.lg, paddingTop: spacing.lg }}>
@@ -234,30 +204,6 @@ export function OnboardingScreen() {
         size="lg"
         fullWidth
         testID="onboarding-submit"
-      />
-    );
-  } else if (step === 'tastes') {
-    content = (
-      <View style={{ gap: spacing.lg, paddingTop: spacing.lg }}>
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="title" accessibilityRole="header">
-            {t('onboarding.tastes.title')}
-          </Text>
-          <Text variant="body" tone="secondary">
-            {t('onboarding.tastes.body')}
-          </Text>
-        </View>
-        <FavoriteThemesGrid selected={themes} onToggle={toggleTheme} />
-      </View>
-    );
-    footer = (
-      <Button
-        title={themes.length > 0 ? t('onboarding.tastes.submit') : t('onboarding.tastes.later')}
-        onPress={() => void submitTastes()}
-        loading={busy === 'tastes'}
-        size="lg"
-        fullWidth
-        testID="onboarding-tastes-submit"
       />
     );
   } else {
@@ -325,7 +271,6 @@ export function OnboardingScreen() {
           testID="onboarding-join"
         />
         )}
-        <Button title={t('onboarding.ready.later')} onPress={goHome} variant="ghost" fullWidth testID="onboarding-later" />
       </View>
     );
   }
@@ -361,5 +306,5 @@ const styles = StyleSheet.create({
   back: { marginLeft: -12 },
   dots: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
   dot: { height: 8, borderRadius: 4 },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  privacy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
 });
