@@ -118,6 +118,49 @@ export async function signOut(): Promise<void> {
 }
 
 /**
+ * Supprime le compte en ligne (exigé par Apple) : fonction `delete_my_account` de `supabase/schema.sql`.
+ * Les voyages restent sur CE téléphone, comme après une déconnexion, mais ne sont plus reliés à rien :
+ * un autre compte pourra être créé ensuite.
+ */
+export async function deleteAccount(): Promise<void> {
+  const client = requireClient();
+  if (!syncState.get().accountUserId) throw new ServiceError('forbidden', 'not signed in');
+  const { error } = await client.rpc('delete_my_account');
+  if (error) {
+    // Sans réponse du serveur : pas de réseau, rien n'a été supprimé.
+    if (!('code' in error) || !error.code) throw new ServiceError('network', error.message);
+    throw new ServiceError('invalid', error.message);
+  }
+  forgetAccountLocally();
+  try {
+    await client.auth.signOut({ scope: 'local' });
+  } catch (error) {
+    console.warn('[account] fin de session impossible', error);
+  }
+}
+
+/** Partie locale de la suppression (testée sans réseau). */
+export function forgetAccountLocally(): void {
+  stopSync();
+  syncState.set({
+    accountUserId: null,
+    accountEmail: null,
+    linkedUserId: null,
+    onlineTripIds: [],
+    knownMembers: {},
+    uploadedFiles: [],
+    outbox: [],
+    cursors: {},
+    deletionsCursor: null,
+    status: 'off',
+    lastSyncAt: null,
+    lastError: null,
+    rejectedCount: 0,
+  });
+  startSync();
+}
+
+/**
  * Au démarrage : si la session du compte a disparu (déconnecté ailleurs, expirée), l'app repasse
  * en mode « ce téléphone seulement » sans rien effacer.
  */

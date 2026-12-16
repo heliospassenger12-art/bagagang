@@ -751,7 +751,9 @@ create policy trips_delete on trips for delete
 create or replace function keep_trip_creator() returns trigger
 language plpgsql as $$
 begin
-  if new.created_by <> old.created_by then
+  -- Seule exception : `delete_my_account` passe le voyage au participant suivant.
+  if new.created_by <> old.created_by
+     and current_setting('bagagang.handover', true) is distinct from old.id::text then
     raise exception 'Le créateur d''un voyage ne peut pas être modifié.';
   end if;
   return new;
@@ -1453,6 +1455,77 @@ create table feedback (
 alter table feedback enable row level security;
 create policy feedback_insert on feedback for insert to anon, authenticated with check (true);
 grant insert on feedback to anon, authenticated;
+
+-- --- Supprimer mon compte (exigé par Apple) ------------------------------------------
+-- Appelé depuis « Mon compte ». Ce qui est à la personne disparaît ; ce que le groupe partage reste
+-- au groupe :
+-- * supprimés : sa fiche privée, ses éléments privés, ses cartes postales, montages et goûts,
+--   ses photos et vidéos, ses invitations, et les voyages où elle était seule ;
+-- * ses listes, albums, événements et billets partagés passent à quelqu'un qui les voyait déjà
+--   (créateur du voyage de préférence) ; ses voyages créés passent au participant suivant ;
+-- * ses dépenses communes et messages restent (les comptes des autres en dépendent), sous le nom
+--   « Compte supprimé », sans téléphone, PayPal, nom ni e-mail ;
+-- * enfin son compte de connexion est effacé.
+create or replace function delete_my_account() returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  tr record;
+  heir uuid;
+  t text;
+begin
+  if me is null then
+    raise exception 'not-signed-in';
+  end if;
+  delete from postcards where owner_id = me;
+  delete from montages where owner_id = me;
+  delete from trip_interests where owner_id = me;
+  delete from media where author_id = me;
+  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'expenses'] loop
+    execute format('delete from %I where owner_id = $1 and visibility = ''private''', t) using me;
+  end loop;
+  delete from trip_invites where created_by = me;
+
+  for tr in select v.* from trips v join trip_members m on m.trip_id = v.id where m.user_id = me loop
+    select user_id into heir from trip_members
+      where trip_id = tr.id and user_id <> me order by position limit 1;
+    if heir is null then
+      delete from trips where id = tr.id;
+      continue;
+    end if;
+    if tr.created_by = me then
+      perform set_config('bagagang.handover', tr.id::text, true);
+      update trips set created_by = heir where id = tr.id;
+      perform set_config('bagagang.handover', '', true);
+    else
+      heir := tr.created_by;
+    end if;
+    foreach t in array array['checklists', 'albums', 'plan_events', 'tickets'] loop
+      execute format(
+        'update %1$I x
+            set owner_id    = h.heir,
+                shared_with = array_remove(x.shared_with, h.heir),
+                visibility  = case when x.visibility = ''custom''
+                                    and cardinality(array_remove(x.shared_with, h.heir)) = 0
+                                   then ''private''::visibility else x.visibility end
+           from (select id, case when visibility = ''custom'' and not ($2 = any (shared_with))
+                                 then shared_with[1] else $2 end as heir
+                   from %1$I where trip_id = $3 and owner_id = $1) h
+          where x.id = h.id', t)
+        using me, heir, tr.id;
+    end loop;
+    delete from trip_members where trip_id = tr.id and user_id = me;
+  end loop;
+
+  delete from profiles where user_id = me;
+  update users
+     set name = 'Compte supprimé', phone = null, paypal_me = null, last_name = null, email = null
+   where id = me;
+  delete from auth.users where id = me;
+end;
+$$;
+revoke all on function delete_my_account() from public;
+grant execute on function delete_my_account() to authenticated;
 
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)

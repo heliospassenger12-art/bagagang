@@ -8,7 +8,7 @@ import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
 import type { Checklist, Expense, ID, MediaItem, Ticket, User } from '@/domain/types';
-import { linkAccount } from '@/services/account';
+import { forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 
@@ -147,6 +147,19 @@ describe('compte', () => {
     syncState.set({ accountUserId: null });
     await expectError(linkAccount(BRUNO, 'b@example.com'), 'forbidden');
     expect(session.get().deviceUserId).toBe(ALICE);
+  });
+
+  it('après suppression du compte, les voyages restent sur le téléphone et un autre compte peut être relié', async () => {
+    await aliceSharesTrip();
+    forgetAccountLocally();
+    const state = syncState.get();
+    expect(state.accountUserId).toBeNull();
+    expect(state.linkedUserId).toBeNull();
+    expect(state.onlineTripIds).toEqual([]);
+    expect(state.outbox).toEqual([]);
+    expect(db.get('trips', TRIP)?.name).toBe('Lisbonne');
+    await signIn(BRUNO);
+    expect(session.get().deviceUserId).toBe(BRUNO);
   });
 });
 

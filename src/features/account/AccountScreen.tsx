@@ -4,8 +4,9 @@ import { View } from 'react-native';
 
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
+import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
+import { deleteAccount, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
 import {
   Button,
@@ -172,6 +173,7 @@ function SignIn() {
 
 function SignedIn({ email }: { email: string }) {
   const { spacing } = useTheme();
+  const toast = useToast();
   const status = useSyncState((state) => state.status);
 
   const leave = async () => {
@@ -182,6 +184,23 @@ function SignedIn({ email }: { email: string }) {
       destructive: true,
     });
     if (ok) await signOut();
+  };
+
+  // Suppression du compte (exigée par Apple) : deux confirmations, car c'est définitif.
+  const remove = async () => {
+    const ok = await confirm({
+      title: t('account.deleteConfirmTitle'),
+      message: t('account.deleteConfirmMessage'),
+      confirmLabel: t('account.deleteAccount'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await deleteAccount();
+      toast.show(t('account.deleted'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
   };
 
   return (
@@ -208,6 +227,7 @@ function SignedIn({ email }: { email: string }) {
         testID="account-sync-now"
       />
       <Button title={t('account.signOut')} variant="ghost" onPress={() => void leave()} testID="account-sign-out" />
+      <Button title={t('account.deleteAccount')} variant="ghost" onPress={() => void remove()} testID="account-delete" />
     </View>
   );
 }

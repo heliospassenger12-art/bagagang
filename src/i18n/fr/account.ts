@@ -19,6 +19,11 @@ export const account = {
   signedInToast: 'Connecté !',
   signOut: 'Se déconnecter',
   signOutConfirmTitle: 'Se déconnecter ?',
+  deleteAccount: 'Supprimer mon compte',
+  deleteConfirmTitle: 'Supprimer le compte ?',
+  deleteConfirmMessage:
+    'Définitif. Vos photos, éléments privés et coordonnées sont effacés. Les dépenses et listes communes restent au groupe. Vos voyages restent sur ce téléphone.',
+  deleted: 'Compte supprimé.',
   signOutConfirmMessage: 'Vos voyages restent sur ce téléphone. Ils ne se mettront plus à jour.',
   syncNow: 'Synchroniser',
   status: {
