@@ -195,7 +195,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
 - Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
   min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
-  (`RangeSlider` de `@/ui`, crans ronds de `budgetScale` : cran 0 = pas de minimum, dernier cran = sans limite) ; même partage que les goûts (privé par
+  (`RangeSlider` de `@/ui`, crans ronds de `budgetScale` de 0 à 30 000 € convertis dans la devise du voyage, fins en bas :
+  cran 0 = pas de minimum, dernier cran = sans limite) ; même partage que les goûts (privé par
   défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
   maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
@@ -256,7 +257,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
-  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`, « Documents légaux » toujours en premier), icône pleine
+  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
   colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`. Participants : pastilles sur la photo, sous
   les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
   l'appel de groupe reste dans le chat).
@@ -269,8 +270,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
   Fenêtre ouverte juste après « Créer le voyage » (`?papers=1`) ; page « Documents légaux » (`/trip/<id>/documents`,
-  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la tuile rose fluo
-  (`tileColors.flash`) TOUJOURS en tête de la grille, et par une carte en tête de Billets. Pays sans relevé ou ville
+  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par le bouton rose vif
+  « Documents légaux » (`DocumentsButton`, `tileColors.flash`) À CÔTÉ DE LA DESTINATION sur la photo du voyage (plus
+  de tuile dans la grille), et par une carte en tête de Billets. « Mes papiers » (`src/domain/papers.ts`,
+  `src/services/papers.ts`, `PapersCard`) : photo ou PDF de la carte d'identité, du passeport et de l'autorisation
+  demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais
+  synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Pastille rouge « ! »
+  (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
   `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`

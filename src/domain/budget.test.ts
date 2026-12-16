@@ -107,25 +107,25 @@ describe('suggestions orientées par le budget', () => {
 });
 
 describe('curseur de budget', () => {
-  it('va de 0 à ≈ 250 € par jour, en montants ronds, plus fin en bas', () => {
-    const scale = budgetScale('EUR', 5);
+  it('va de 0 à 30 000 €, puis « sans limite », en montants ronds, plus fin en bas', () => {
+    const scale = budgetScale('EUR');
     expect(scale.values[0]).toBe(0);
-    expect(scale.values[scale.steps]).toBeGreaterThanOrEqual(125000);
-    expect(scale.values[scale.steps]).toBeLessThan(140000);
+    expect(scale.values[scale.steps - 1]).toBe(3_000_000);
     expect(scale.values).toEqual([...scale.values].sort((a, b) => a - b));
-    expect(scale.values.every((v) => v % 100 === 0)).toBe(true);
-    // 100 € et 200 € sont des crans, dans la première moitié du curseur.
+    expect(scale.values.slice(0, -1).every((v) => v % 500 === 0)).toBe(true);
+    expect(scale.values[1]).toBe(500);
+    // 100 € et 200 € sont des crans, dans le premier tiers du curseur.
     expect(scale.values.indexOf(10000)).toBeGreaterThan(0);
-    expect(scale.values.indexOf(20000)).toBeLessThan(scale.steps / 2);
-    expect(scale.values[1]).toBeLessThan(1000);
-    const yen = budgetScale('JPY', 5);
-    expect(yen.steps).toBeGreaterThan(30);
+    expect(scale.values.indexOf(20000)).toBeLessThan(scale.steps / 3);
+    const yen = budgetScale('JPY');
+    expect(yen.steps).toBeGreaterThan(40);
   });
 
   it('les bouts du curseur veulent dire « pas de minimum » et « sans limite »', () => {
-    const scale = budgetScale('EUR', 5);
+    const scale = budgetScale('EUR');
     expect(sliderToBudget(0, scale.steps, scale)).toEqual({ minMinor: null, maxMinor: null });
     expect(budgetToSlider(null, scale)).toEqual({ low: 0, high: scale.steps });
+    expect(sliderToBudget(0, scale.steps - 1, scale)).toEqual({ minMinor: null, maxMinor: 3_000_000 });
     const { low, high } = budgetToSlider({ minMinor: 10000, maxMinor: 20000 }, scale);
     expect(sliderToBudget(low, high, scale)).toEqual({ minMinor: 10000, maxMinor: 20000 });
   });
@@ -133,10 +133,10 @@ describe('curseur de budget', () => {
   it('garde un budget enregistré, même hors des crans ou au-dessus du curseur', () => {
     for (const budget of [
       { minMinor: 12345, maxMinor: null },
-      { minMinor: null, maxMinor: 500000 },
-      { minMinor: null, maxMinor: 125000 },
+      { minMinor: null, maxMinor: 5_000_000 },
+      { minMinor: 10000, maxMinor: 3_000_000 },
     ]) {
-      const scale = budgetScale('EUR', 5, budget);
+      const scale = budgetScale('EUR', budget);
       const { low, high } = budgetToSlider(budget, scale);
       expect(sliderToBudget(low, high, scale)).toEqual(budget);
     }

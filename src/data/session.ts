@@ -6,6 +6,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { TravelPaper } from '@/domain/papers';
 import type { ID } from '@/domain/types';
 
 import { debouncedStorage } from './storage';
@@ -39,6 +40,12 @@ export interface SessionState {
   capcutSelectionByMontage: Record<ID, ID[]>;
   /** Par voyage : suggestions « Prochaine étape » fermées (elles ne reviennent pas). */
   dismissedStepsByTrip: Record<ID, string[]>;
+  /**
+   * Par personne : ses papiers (carte d'identité, passeport, autorisation), rangés pour les montrer au
+   * guichet. Gardés ICI, sur ce téléphone seulement : jamais synchronisés ni partagés. Écrits par
+   * `src/services/papers.ts` uniquement.
+   */
+  papersByUser: Record<ID, TravelPaper[]>;
 }
 
 const initialState: SessionState = {
@@ -52,6 +59,7 @@ const initialState: SessionState = {
   discoverRadiusKm: 3,
   capcutSelectionByMontage: {},
   dismissedStepsByTrip: {},
+  papersByUser: {},
 };
 
 export const useSessionStore = create<SessionState>()(

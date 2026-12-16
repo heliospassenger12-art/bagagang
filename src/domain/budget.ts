@@ -211,15 +211,17 @@ export function applyBudget<T extends { place: Pick<Place, 'price' | 'kind'> }>(
   return { list: [...fits, ...below, ...(showAll ? above : [])], hidden: showAll ? 0 : above.length };
 }
 
-/** Repère du haut du curseur : 250 € par personne et par jour (au taux indicatif de l'app). */
-const SLIDER_EUR_PER_DAY = 250;
-/** Nombre de crans du curseur (assez fin, sans être pénible au doigt). */
-const SLIDER_STEPS = 60;
+/** Haut du curseur : 30 000 € par personne (au taux indicatif de l'app), puis un dernier cran « sans limite ». */
+const SLIDER_TOP_EUR = 30_000;
+/** Plus petit écart entre deux crans : 5 € (au taux indicatif). */
+const SLIDER_MIN_STEP_EUR = 5;
+/** Nombre de crans visés (assez fin, sans être pénible au doigt). */
+const SLIDER_STEPS = 100;
 
 export interface BudgetScale {
   /**
    * Montant de chaque cran, en centimes de la devise du voyage, du plus petit au plus grand (montants ronds).
-   * Cran 0 = « pas de minimum », dernier cran = « sans limite ».
+   * Cran 0 = « pas de minimum », dernier cran = « sans limite » (sa valeur ne sert pas).
    */
   values: number[];
   /** Nombre de crans (dernier indice de `values`). */
@@ -234,31 +236,29 @@ function niceStep(value: number): number {
 }
 
 /**
- * Échelle du curseur de budget : de 0 à ≈ 250 € par jour (converti dans la devise du voyage).
- * Les crans sont serrés en bas et plus larges en haut (on règle finement les petits budgets),
- * toujours sur des montants ronds. L'échelle s'allonge pour garder un budget déjà enregistré plus haut.
+ * Échelle du curseur de budget : de 0 à 30 000 € (converti dans la devise du voyage), puis « sans
+ * limite ». Les crans sont serrés en bas (5 €, 10 €, 15 €…) et plus larges en haut (1 000 € puis
+ * 5 000 €…), toujours sur des montants ronds : on règle finement un petit budget. L'échelle garde
+ * un budget déjà enregistré qui ne tombe pas sur un cran.
  */
-export function budgetScale(currency: CurrencyCode, days: number, budget?: TripBudget | null): BudgetScale {
+export function budgetScale(currency: CurrencyCode, budget?: TripBudget | null): BudgetScale {
   const { rateToEUR, decimals } = getCurrency(currency);
   const factor = 10 ** decimals;
-  const ceilingMajor = (SLIDER_EUR_PER_DAY * Math.max(1, days)) / rateToEUR;
+  const topMajor = SLIDER_TOP_EUR / rateToEUR;
+  const minStep = Math.max(1, niceStep(SLIDER_MIN_STEP_EUR / rateToEUR));
   const values: number[] = [0];
   for (let i = 1; i <= SLIDER_STEPS; i++) {
-    const raw = ceilingMajor * (i / SLIDER_STEPS) ** 2;
-    const step = Math.max(1, niceStep(ceilingMajor / 250), niceStep(raw / 15));
+    const raw = topMajor * (i / SLIDER_STEPS) ** 3;
+    const step = Math.max(minStep, niceStep(raw / 12));
     const minor = Math.round(Math.round(raw / step) * step * factor);
     if (minor > values[values.length - 1]) values.push(minor);
   }
-  const stored = Math.max(budget?.minMinor ?? 0, budget?.maxMinor ?? 0);
-  const top = values[values.length - 1];
-  if (stored >= top) {
-    // Le budget enregistré devient un cran, et un cran de plus reste « sans limite ».
-    values[values.length - 1] = Math.max(stored, values[values.length - 2] + 1);
-    values.push(stored + top);
-  } else if (stored > 0 && !values.includes(stored)) {
-    values.push(stored);
-    values.sort((a, b) => a - b);
+  for (const stored of [budget?.minMinor, budget?.maxMinor]) {
+    if (typeof stored === 'number' && stored > 0 && !values.includes(stored)) values.push(stored);
   }
+  values.sort((a, b) => a - b);
+  // Dernier cran : « sans limite ».
+  values.push(values[values.length - 1] + 1);
   return { values, steps: values.length - 1 };
 }
 

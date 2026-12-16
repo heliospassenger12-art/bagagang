@@ -1,0 +1,188 @@
+import { Image } from 'expo-image';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import type { EntryRule } from '@/domain/entryRules';
+import { missingPapers, paperFor, paperSlots, type PaperSlot, type TravelPaper } from '@/domain/papers';
+import type { ID } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { t } from '@/i18n';
+import { pickTicketDocument, pickTicketImage, previewDocument, type DocumentResult } from '@/services/documents';
+import { deleteFile, uriFor } from '@/services/files';
+import { haptics } from '@/services/haptics';
+import { addPaper, removePaper } from '@/services/papers';
+import { ActionSheet, Button, Card, Icon, IconButton, PressableScale, Sheet, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
+
+import { AlertDot } from './AlertDot';
+import { useMyPapers } from './useMyPapers';
+
+const ICONS: Record<PaperSlot['kind'], IconName> = { 'id-card': 'id-card', passport: 'book', authorization: 'document-text' };
+
+function slotLabel(slot: PaperSlot): string {
+  return t(`entry.papers.kind.${slot.kind}`, { name: slot.name ?? '' });
+}
+
+/**
+ * « Mes papiers » : photo ou PDF de sa carte d'identité, de son passeport et de l'autorisation
+ * demandée (ESTA…), pour les montrer au guichet. Gardés sur ce téléphone seulement.
+ */
+export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: ID }) {
+  const { colors, spacing, radius } = useTheme();
+  const toast = useToast();
+  const papers = useMyPapers(userId);
+  const missing = missingPapers(rule, papers);
+  const [adding, setAdding] = useState<PaperSlot | null>(null);
+  const [viewing, setViewing] = useState<TravelPaper | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const store = async (slot: PaperSlot, pick: () => Promise<DocumentResult>) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const result = await pick();
+      if (result.status === 'cancelled') return;
+      if (result.status === 'denied') return void toast.show(t('entry.papers.cameraDenied'), { tone: 'danger' });
+      if (result.status === 'unavailable') return void toast.show(t('entry.papers.unavailable'), { tone: 'danger' });
+      if (result.status === 'error') {
+        const unsupported = result.message === 'unsupported_type';
+        return void toast.show(t(unsupported ? 'entry.papers.unsupported' : 'entry.papers.failed'), { tone: 'danger' });
+      }
+      if (result.document.fileKind === 'pkpass') {
+        await deleteFile(result.document.file);
+        return void toast.show(t('entry.papers.unsupported'), { tone: 'danger' });
+      }
+      await addPaper(userId, { kind: slot.kind, name: slot.name, file: result.document.file, fileKind: result.document.fileKind }, userId);
+      haptics.success();
+      toast.show(t('entry.papers.added'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const view = async (paper: TravelPaper, label: string) => {
+    // Aperçu du téléphone (plein écran, zoom) ; sinon l'image dans une feuille.
+    if (await previewDocument(paper.file, label)) return;
+    if (paper.fileKind === 'image' && uriFor(paper.file)) setViewing(paper);
+    else toast.show(t('entry.papers.previewFailed'), { tone: 'danger' });
+  };
+
+  const remove = async (paper: TravelPaper, label: string) => {
+    const ok = await confirm({
+      title: t('entry.papers.removeConfirm', { label }),
+      message: t('entry.papers.removeMessage'),
+      confirmLabel: t('entry.papers.remove'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await removePaper(userId, paper.id, userId);
+      toast.show(t('entry.papers.removed'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  return (
+    <Card testID="papers-card">
+      <View style={{ gap: spacing.md }}>
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <Icon name="lock-closed" size={18} tone="secondary" />
+          <Text variant="title2" accessibilityRole="header" style={styles.flex}>
+            {t('entry.papers.title')}
+          </Text>
+        </View>
+        {paperSlots(rule).map((slot) => {
+          const label = slotLabel(slot);
+          const paper = paperFor(slot, papers);
+          const alert =
+            !paper && (slot.kind === 'authorization' ? missing.includes('authorization') : missing.includes('identity'));
+          const key = slot.name ? `${slot.kind}-${slot.name}` : slot.kind;
+          const uri = paper?.fileKind === 'image' ? uriFor(paper.file) : null;
+          return (
+            <View key={key} style={[styles.row, { gap: spacing.md }]} testID={`paper-${key}`}>
+              <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
+                <Icon name={ICONS[slot.kind]} size={22} tone="primary" />
+                {alert ? <AlertDot size={18} style={styles.iconDot} testID={`paper-${key}-alert`} /> : null}
+              </View>
+              <View style={styles.flex}>
+                <Text variant="headline">{label}</Text>
+                {alert ? (
+                  <Text variant="footnote" tone="danger" weight="semibold" accessibilityLabel={t('entry.papers.missingA11y', { label })}>
+                    {t('entry.papers.missing')}
+                  </Text>
+                ) : null}
+              </View>
+              {paper ? (
+                <>
+                  <PressableScale
+                    onPress={() => void view(paper, label)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('entry.papers.viewA11y', { label })}
+                    style={[styles.thumb, { borderRadius: radius.sm, backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
+                    testID={`paper-${key}-view`}>
+                    {uri ? (
+                      <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
+                    ) : (
+                      <Icon name="document" size={22} tone="secondary" />
+                    )}
+                  </PressableScale>
+                  <IconButton
+                    icon="trash-outline"
+                    tone="secondary"
+                    onPress={() => void remove(paper, label)}
+                    accessibilityLabel={t('entry.papers.removeA11y', { label })}
+                    testID={`paper-${key}-remove`}
+                  />
+                </>
+              ) : (
+                <Button
+                  title={t('entry.papers.add')}
+                  icon="add"
+                  size="sm"
+                  variant={alert ? 'primary' : 'secondary'}
+                  onPress={() => setAdding(slot)}
+                  accessibilityLabel={t('entry.papers.addA11y', { label })}
+                  testID={`paper-${key}-add`}
+                />
+              )}
+            </View>
+          );
+        })}
+        <Text variant="caption" tone="tertiary">
+          {t('entry.papers.note')}
+        </Text>
+      </View>
+
+      <ActionSheet
+        visible={adding !== null}
+        onClose={() => setAdding(null)}
+        title={adding ? t('entry.papers.addTitle', { label: slotLabel(adding) }) : undefined}
+        actions={
+          adding
+            ? [
+                { key: 'camera', label: t('entry.papers.camera'), icon: 'camera-outline', onPress: () => void store(adding, () => pickTicketImage('camera', 'papers')) },
+                { key: 'library', label: t('entry.papers.library'), icon: 'image-outline', onPress: () => void store(adding, () => pickTicketImage('library', 'papers')) },
+                { key: 'file', label: t('entry.papers.file'), icon: 'document-outline', onPress: () => void store(adding, () => pickTicketDocument('papers')) },
+              ]
+            : []
+        }
+      />
+      <Sheet visible={viewing !== null} onClose={() => setViewing(null)} title={t('entry.papers.title')} testID="paper-viewer">
+        {viewing && uriFor(viewing.file) ? (
+          <Image source={{ uri: uriFor(viewing.file) ?? undefined }} style={styles.full} contentFit="contain" />
+        ) : null}
+      </Sheet>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+  icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  iconDot: { position: 'absolute', top: -6, right: -6 },
+  thumb: { width: 56, height: 44, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  full: { width: '100%', height: 420 },
+});

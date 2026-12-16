@@ -12,6 +12,7 @@ import { t } from '@/i18n';
 import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 import { EntryDocsContent } from './EntryDocsContent';
+import { PapersCard } from './PapersCard';
 
 /** « Documents légaux » : les papiers à montrer pour entrer dans le pays du voyage (ou un autre pays). */
 export default function EntryDocsScreen() {
@@ -23,7 +24,7 @@ export default function EntryDocsScreen() {
 const FRANCE = 'FR';
 
 function EntryDocsBody({ ctx }: { ctx: TripContext }) {
-  const { trip, tripId } = ctx;
+  const { trip, tripId, me } = ctx;
   const { spacing } = useTheme();
   const tripCountry = useMemo(() => destinationCountry(trip.destination, DESTINATIONS), [trip.destination]);
   // Pays affiché : celui du voyage, ou celui choisi à la main pour vérifier une autre destination.
@@ -74,6 +75,9 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
             {t('entry.pickHint')}
           </Text>
         )}
+
+        {/* Papiers de la personne affichée, gardés sur ce téléphone. */}
+        <PapersCard key={me.id} rule={info?.rule ?? null} userId={me.id} />
 
         <Button
           title={t('entry.otherCountry')}

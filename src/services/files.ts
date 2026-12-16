@@ -17,7 +17,7 @@ import { Platform } from 'react-native';
 
 import { newId } from '@/data/ids';
 
-export type FileFolder = 'media' | 'thumbnails' | 'tickets' | 'chat' | 'exports' | 'postcards' | 'montages';
+export type FileFolder = 'media' | 'thumbnails' | 'tickets' | 'chat' | 'exports' | 'postcards' | 'montages' | 'papers';
 
 const ROOT = 'escale';
 const SHARE_CACHE = 'escale-partage';

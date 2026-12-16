@@ -84,6 +84,9 @@ function discardTemporaryCopy(uri: string): void {
   }
 }
 
+/** Dossier où ranger le fichier choisi : billets, ou papiers d'identité (gardés sur le téléphone). */
+export type DocumentFolder = 'tickets' | 'papers';
+
 interface PickedSource {
   uri: string;
   name: string | null | undefined;
@@ -93,8 +96,8 @@ interface PickedSource {
   fallbackBase: string;
 }
 
-/** Vérifie le type puis copie le fichier choisi dans le dossier `tickets`. */
-async function storePickedFile(source: PickedSource): Promise<DocumentResult> {
+/** Vérifie le type puis copie le fichier choisi dans le dossier `tickets` (ou `papers` : papiers d'identité). */
+async function storePickedFile(source: PickedSource, folder: DocumentFolder): Promise<DocumentResult> {
   const fileKind =
     detectFileKind(source.name ?? '', source.mimeType) ?? detectFileKind(source.uri, source.mimeType);
   if (!fileKind) return failure('unsupported_type');
@@ -102,7 +105,7 @@ async function storePickedFile(source: PickedSource): Promise<DocumentResult> {
   const extension = ticketFileExtension(fileKind, source.uri, source.name, source.mimeType);
   let file: string;
   try {
-    file = await importFile(source.uri, 'tickets', { extension });
+    file = await importFile(source.uri, folder, { extension });
   } catch (error) {
     return failure('import_failed', error);
   }
@@ -129,7 +132,7 @@ async function storePickedFile(source: PickedSource): Promise<DocumentResult> {
 }
 
 /** Ouvre le sélecteur de fichiers du téléphone : PDF, image ou pass Wallet (.pkpass). */
-export async function pickTicketDocument(): Promise<DocumentResult> {
+export async function pickTicketDocument(folder: DocumentFolder = 'tickets'): Promise<DocumentResult> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
       type: pickerTypes(),
@@ -145,14 +148,17 @@ export async function pickTicketDocument(): Promise<DocumentResult> {
       mimeType: asset.mimeType,
       size: asset.size,
       fallbackBase: 'document',
-    });
+    }, folder);
   } catch (error) {
     return failure('picker_failed', error);
   }
 }
 
 /** Choisit UNE image de billet dans la photothèque ou la prend avec l'appareil photo. */
-export async function pickTicketImage(source: 'library' | 'camera'): Promise<DocumentResult> {
+export async function pickTicketImage(
+  source: 'library' | 'camera',
+  folder: DocumentFolder = 'tickets',
+): Promise<DocumentResult> {
   // Dans un navigateur, pas de prise de vue fiable : seule la photothèque (fichier) est proposée.
   if (source === 'camera' && Platform.OS === 'web') return { status: 'unavailable' };
   try {
@@ -187,7 +193,7 @@ export async function pickTicketImage(source: 'library' | 'camera'): Promise<Doc
       mimeType: asset.mimeType ?? 'image/jpeg',
       size: asset.fileSize,
       fallbackBase: 'image',
-    });
+    }, folder);
   } catch (error) {
     return failure('picker_failed', error);
   }

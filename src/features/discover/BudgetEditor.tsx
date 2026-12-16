@@ -19,7 +19,7 @@ export function BudgetEditor({ ctx }: { ctx: TripContext }) {
   const toast = useToast();
   const { mine, currency, days } = useTripBudget(ctx);
   // Échelle fixée à l'ouverture : elle ne bouge pas sous le doigt.
-  const [scale] = useState(() => budgetScale(currency, days, mine));
+  const [scale] = useState(() => budgetScale(currency, mine));
   const [range, setRange] = useState(() => budgetToSlider(mine, scale));
 
   const budget = sliderToBudget(range.low, range.high, scale);
