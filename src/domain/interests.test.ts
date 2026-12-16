@@ -52,6 +52,21 @@ describe('profilesForViewer', () => {
 });
 
 describe('groupAgreement', () => {
+
+  it('les envies écrites comptent par clé : même envie écrite deux fois = deux voix ; une ligne privée ne compte pas', () => {
+    const kayak = (title: string) => ({ key: 'kayak', title, outdoor: true, addedAt: AT });
+    const rows = [
+      row('lea', [], 'group', { ideas: [kayak('Kayak')] }),
+      row('malik', [], 'group', { ideas: [kayak('kayak !'), { key: 'concert', title: 'Concert', outdoor: false, addedAt: AT }] }),
+      row('chloe', [], 'private', { ideas: [kayak('Kayak')] }),
+    ];
+    const agreement = groupAgreement(rows, trip, 'me');
+    expect(agreement.ideas.map((vote) => [vote.idea.key, vote.userIds])).toEqual([
+      ['kayak', ['lea', 'malik']],
+      ['concert', ['malik']],
+    ]);
+    expect(agreement.contributors).toEqual(['lea', 'malik']);
+  });
   it('ne compte que ce qui est partagé (même sa propre ligne privée n’y figure pas)', () => {
     const rows = [
       row('me', ['monuments'], 'private'),

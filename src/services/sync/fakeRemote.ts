@@ -21,7 +21,7 @@ interface Deletion extends RemoteDeletion {
 }
 
 export interface FakeServer {
-  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages', Map<string, RemoteRow>>;
+  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages' | 'trip_interests', Map<string, RemoteRow>>;
   members: Member[];
   invites: { code: string; trip_id: string; created_by: string }[];
   deletions: Deletion[];
@@ -53,6 +53,7 @@ export function createFakeServer(): FakeServer {
       albums: new Map(),
       media: new Map(),
       messages: new Map(),
+      trip_interests: new Map(),
     },
     members: [],
     invites: [],
@@ -79,6 +80,7 @@ export function createFakeServer(): FakeServer {
       case 'tickets':
       case 'plan_events':
       case 'albums':
+      case 'trip_interests':
         return sharedWithMe(row, me);
       case 'media': {
         const album = server.tables.albums.get(row.album_id as string);
@@ -118,7 +120,7 @@ export function createFakeServer(): FakeServer {
   function canInsert(table: string, row: RemoteRow, me: string): boolean {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return row.created_by === me;
-    if (['expenses', 'checklists', 'tickets', 'plan_events', 'albums'].includes(table)) {
+    if (['expenses', 'checklists', 'tickets', 'plan_events', 'albums', 'trip_interests'].includes(table)) {
       return row.owner_id === me && isMember(row.trip_id, me);
     }
     if (table === 'media') return row.author_id === me && canSee(table, row, me);
@@ -132,7 +134,7 @@ export function createFakeServer(): FakeServer {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return isMember(row.id, me);
     if (table === 'expenses') return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
-    if (['checklists', 'tickets', 'plan_events', 'albums'].includes(table)) return row.owner_id === me;
+    if (['checklists', 'tickets', 'plan_events', 'albums', 'trip_interests'].includes(table)) return row.owner_id === me;
     if (table === 'media') {
       return row.author_id === me || server.tables.albums.get(row.album_id as string)?.owner_id === me;
     }

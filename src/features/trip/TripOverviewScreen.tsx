@@ -103,6 +103,7 @@ export function TripOverviewScreen() {
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
   const allTiles: { icon: IconName; title: string; hint: string; href: string | null; testID: string }[] = [
     { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
+    { icon: 'bulb-outline', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
     { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
     { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
     { icon: 'compass-outline', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },

@@ -12,7 +12,7 @@
  *   ce qu'une personne garde pour elle n'y laisse aucune trace, pas même un compteur.
  */
 import { canView } from './permissions';
-import type { ID, InterestTheme, Trip, TripInterests, WishPlace } from './types';
+import type { ID, InterestTheme, Trip, TripInterests, WishIdea, WishPlace } from './types';
 
 /** Tous les thèmes, dans l'ordre d'affichage (du plus courant au plus particulier). */
 export const INTEREST_THEMES: readonly InterestTheme[] = [
@@ -54,6 +54,8 @@ export interface InterestProfile {
   userId: ID;
   themes: InterestTheme[];
   wishes: WishPlace[];
+  /** Envies écrites en vrac. */
+  ideas?: WishIdea[];
   /** `true` si la ligne est partagée (au groupe ou à certains), `false` si privée. */
   shared: boolean;
 }
@@ -63,6 +65,7 @@ function toProfile(row: TripInterests): InterestProfile {
     userId: row.ownerId,
     themes: normalizeThemes(row.themes),
     wishes: row.wishes,
+    ideas: row.ideas ?? [],
     shared: row.visibility !== 'private',
   };
 }
@@ -109,6 +112,11 @@ export interface WishVote {
   userIds: ID[];
 }
 
+export interface IdeaVote {
+  idea: WishIdea;
+  userIds: ID[];
+}
+
 export interface GroupAgreement {
   /** Personnes dont les goûts sont partagés et visibles (elles seules comptent). */
   contributors: ID[];
@@ -118,6 +126,8 @@ export interface GroupAgreement {
   commonThemes: InterestTheme[];
   /** Envies partagées, les plus demandées d'abord. */
   wishes: WishVote[];
+  /** Envies écrites en vrac et partagées, les plus demandées d'abord. */
+  ideas: IdeaVote[];
 }
 
 /**
@@ -134,11 +144,12 @@ export function groupAgreement(
     (row) => row.visibility !== 'private' && canView(row, viewerId, trip),
   );
   const contributors = shared
-    .filter((row) => row.themes.length > 0 || row.wishes.length > 0)
+    .filter((row) => row.themes.length > 0 || row.wishes.length > 0 || (row.ideas ?? []).length > 0)
     .map((row) => row.ownerId);
 
   const themeVotes = new Map<InterestTheme, ID[]>();
   const wishVotes = new Map<string, WishVote>();
+  const ideaVotes = new Map<string, IdeaVote>();
   for (const row of shared) {
     for (const theme of normalizeThemes(row.themes)) {
       themeVotes.set(theme, [...(themeVotes.get(theme) ?? []), row.ownerId]);
@@ -149,6 +160,14 @@ export function groupAgreement(
         if (!vote.userIds.includes(row.ownerId)) vote.userIds.push(row.ownerId);
       } else {
         wishVotes.set(wish.placeId, { wish, userIds: [row.ownerId] });
+      }
+    }
+    for (const idea of row.ideas ?? []) {
+      const vote = ideaVotes.get(idea.key);
+      if (vote) {
+        if (!vote.userIds.includes(row.ownerId)) vote.userIds.push(row.ownerId);
+      } else {
+        ideaVotes.set(idea.key, { idea, userIds: [row.ownerId] });
       }
     }
   }
@@ -163,5 +182,8 @@ export function groupAgreement(
   const wishes = Array.from(wishVotes.values()).sort(
     (a, b) => b.userIds.length - a.userIds.length || a.wish.name.localeCompare(b.wish.name, 'fr'),
   );
-  return { contributors, themes, commonThemes, wishes };
+  const ideas = Array.from(ideaVotes.values()).sort(
+    (a, b) => b.userIds.length - a.userIds.length || a.idea.title.localeCompare(b.idea.title, 'fr'),
+  );
+  return { contributors, themes, commonThemes, wishes, ideas };
 }

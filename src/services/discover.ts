@@ -15,7 +15,8 @@ import { profileOf, profileThemes } from '@/domain/profile';
 import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { normalizeRadiusKm, type Place } from '@/domain/places';
-import type { ID, ISODateTime, InterestTheme, PlanEvent, TripInterests, WishPlace } from '@/domain/types';
+import type { ID, ISODateTime, InterestTheme, PlanEvent, TripInterests, WishIdea, WishPlace } from '@/domain/types';
+import { MAX_IDEAS, makeIdea, parseIdeas } from '@/domain/wishes';
 
 import { ServiceError } from './errors';
 import { requireTripMember } from './guards';
@@ -90,6 +91,48 @@ export async function addWish(
 export async function removeWish(tripId: ID, placeId: string, actorId: ID): Promise<TripInterests> {
   const row = ensureOwnRow(tripId, actorId);
   return save(row, { wishes: row.wishes.filter((wish) => wish.placeId !== placeId) });
+}
+
+/**
+ * Ajoute des envies écrites en vrac (une par ligne) à SA liste. Les doublons (même envie déjà dans sa
+ * liste) sont ignorés. Renvoie le nombre d'envies ajoutées. `invalid` si le texte est vide ou si la
+ * liste dépasse `MAX_IDEAS`.
+ */
+export async function addIdeas(tripId: ID, text: string, actorId: ID): Promise<number> {
+  const titles = parseIdeas(text);
+  if (titles.length === 0) throw new ServiceError('invalid', 'ideas');
+  const row = ensureOwnRow(tripId, actorId);
+  const current = row.ideas ?? [];
+  const known = new Set(current.map((idea) => idea.key));
+  const now = new Date().toISOString();
+  const added = titles.map((title) => makeIdea(title, now)).filter((idea) => !known.has(idea.key));
+  if (current.length + added.length > MAX_IDEAS) throw new ServiceError('invalid', 'too many ideas');
+  if (added.length > 0) save(row, { ideas: [...current, ...added] });
+  return added.length;
+}
+
+/** « Moi aussi » : copie dans SA liste l'envie d'un autre (même clé), sans effet si elle y est déjà. */
+export async function joinIdea(tripId: ID, idea: Pick<WishIdea, 'title' | 'outdoor'>, actorId: ID): Promise<void> {
+  const row = ensureOwnRow(tripId, actorId);
+  const current = row.ideas ?? [];
+  const copy = { ...makeIdea(idea.title, new Date().toISOString()), outdoor: idea.outdoor };
+  if (!copy.key || current.some((item) => item.key === copy.key)) return;
+  if (current.length >= MAX_IDEAS) throw new ServiceError('invalid', 'too many ideas');
+  save(row, { ideas: [...current, copy] });
+}
+
+/** Retire une envie de SA liste (les autres gardent la leur). */
+export async function removeIdea(tripId: ID, key: string, actorId: ID): Promise<void> {
+  const row = ensureOwnRow(tripId, actorId);
+  save(row, { ideas: (row.ideas ?? []).filter((idea) => idea.key !== key) });
+}
+
+/** Corrige « dehors / à l'abri » d'une envie de SA liste. */
+export async function setIdeaOutdoor(tripId: ID, key: string, outdoor: boolean | null, actorId: ID): Promise<void> {
+  const row = ensureOwnRow(tripId, actorId);
+  const ideas = row.ideas ?? [];
+  if (!ideas.some((idea) => idea.key === key)) throw new ServiceError('not-found', `idea/${key}`);
+  save(row, { ideas: ideas.map((idea) => (idea.key === key ? { ...idea, outdoor } : idea)) });
 }
 
 /**

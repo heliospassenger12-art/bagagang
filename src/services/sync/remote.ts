@@ -102,6 +102,7 @@ const REALTIME_TABLES = [
   'albums',
   'media',
   'messages',
+  'trip_interests',
   'sync_deletions',
 ];
 

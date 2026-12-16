@@ -97,6 +97,51 @@ describe('goûts et envies', () => {
   });
 });
 
+describe('envies écrites en vrac', () => {
+  it('chacun ajoute dans SA liste privée ; doublons ignorés ; un non-participant est refusé', async () => {
+    expect(await discover.addIdeas(TRIP, 'Kayak\nmusée du Vatican\nkayak !', 'lea')).toBe(2);
+    expect(await discover.addIdeas(TRIP, 'Kayak', 'lea')).toBe(0);
+    const row = interestsOf(rows(), TRIP, 'lea')!;
+    expect(row.visibility).toBe('private');
+    expect(row.ideas?.map((idea) => [idea.title, idea.outdoor])).toEqual([
+      ['Kayak', true],
+      ['Musée du Vatican', false],
+    ]);
+    await expectError(discover.addIdeas(TRIP, 'Plage', 'stranger'), 'forbidden');
+    await expectError(discover.addIdeas(TRIP, '  \n ', 'lea'), 'invalid');
+  });
+
+  it('« Moi aussi » copie l’envie dans sa propre liste : deux voix dans l’accord du groupe une fois partagées', async () => {
+    await discover.addIdeas(TRIP, 'Kayak', 'lea');
+    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'lea');
+    const kayak = interestsOf(rows(), TRIP, 'lea')!.ideas![0];
+    await discover.joinIdea(TRIP, kayak, 'malik');
+    await discover.joinIdea(TRIP, kayak, 'malik');
+    expect(interestsOf(rows(), TRIP, 'malik')!.ideas).toHaveLength(1);
+    // Malik garde sa liste privée : elle ne compte pas encore.
+    const trip = db.get('trips', TRIP)!;
+    expect(groupAgreement(rows(), trip, 'me').ideas.map((vote) => vote.userIds)).toEqual([['lea']]);
+    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'malik');
+    expect(groupAgreement(rows(), trip, 'me').ideas.map((vote) => vote.userIds)).toEqual([['lea', 'malik']]);
+  });
+
+  it('retirer ou corriger « dehors » ne touche que sa propre liste', async () => {
+    await discover.addIdeas(TRIP, 'Pique-nique', 'lea');
+    await discover.joinIdea(TRIP, { title: 'Pique-nique', outdoor: true }, 'malik');
+    await discover.setIdeaOutdoor(TRIP, 'pique nique', false, 'lea');
+    await discover.removeIdea(TRIP, 'pique nique', 'malik');
+    expect(interestsOf(rows(), TRIP, 'lea')!.ideas?.[0].outdoor).toBe(false);
+    expect(interestsOf(rows(), TRIP, 'malik')!.ideas).toEqual([]);
+    await expectError(discover.setIdeaOutdoor(TRIP, 'inconnue', true, 'lea'), 'not-found');
+  });
+
+  it('au plus 40 envies par personne', async () => {
+    const many = Array.from({ length: 40 }, (_, index) => `Envie ${index}`).join('\n');
+    expect(await discover.addIdeas(TRIP, many, 'lea')).toBe(40);
+    await expectError(discover.addIdeas(TRIP, 'Une de trop', 'lea'), 'invalid');
+  });
+});
+
 describe('ajout au programme', () => {
   it('crée une activité PRIVÉE avec le point GPS, dans le fuseau du voyage', async () => {
     const event = await discover.addPlaceToProgram(

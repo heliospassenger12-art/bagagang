@@ -1,0 +1,68 @@
+import { clearWeatherCache, findPlace, tripWeather, type WeatherFetcher } from './weather';
+
+const ROME = { latitude: 41.89193, longitude: 12.51133 };
+
+function fakeFetcher(answers: Record<string, unknown>, calls: string[]): WeatherFetcher {
+  return async (url) => {
+    calls.push(url);
+    const host = new URL(url).host;
+    if (!(host in answers)) throw new Error('Network request failed');
+    return { ok: true, json: async () => answers[host] };
+  };
+}
+
+const forecast = {
+  daily: { time: ['2026-12-18'], weather_code: [0], temperature_2m_max: [16], temperature_2m_min: [9], precipitation_probability_max: [5] },
+};
+const archive = {
+  daily: { time: ['2026-01-02'], weather_code: [61], temperature_2m_max: [12], temperature_2m_min: [6], precipitation_sum: [4.2] },
+};
+
+beforeEach(() => clearWeatherCache());
+
+describe('météo du voyage', () => {
+  it('prévisions pour les jours proches, l’an dernier au-delà ; seuls le point et les dates partent', async () => {
+    const calls: string[] = [];
+    const fetcher = fakeFetcher({ 'api.open-meteo.com': forecast, 'archive-api.open-meteo.com': archive }, calls);
+    const result = await tripWeather(ROME, ['2026-12-18', '2027-01-02'], 'Europe/Rome', '2026-12-16', { fetcher });
+    expect(result.status).toBe('ok');
+    expect(result.days.map((day) => [day.day, day.source, day.kind])).toEqual([
+      ['2026-12-18', 'forecast', 'sun'],
+      ['2027-01-02', 'lastYear', 'rain'],
+    ]);
+    expect(calls).toEqual([
+      'https://api.open-meteo.com/v1/forecast?latitude=41.89193&longitude=12.51133&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&start_date=2026-12-18&end_date=2026-12-18',
+      'https://archive-api.open-meteo.com/v1/archive?latitude=41.89193&longitude=12.51133&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FRome&start_date=2026-01-02&end_date=2026-01-02',
+    ]);
+  });
+
+  it('sans réseau : rien ne plante, on garde ce qui était déjà reçu', async () => {
+    const calls: string[] = [];
+    const online = fakeFetcher({ 'api.open-meteo.com': forecast }, calls);
+    await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher: online, now: 0 });
+    const offline = fakeFetcher({}, calls);
+    const later = await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher: offline, now: 4 * 3_600_000 });
+    expect(later.status).toBe('offline');
+    expect(later.days).toHaveLength(1);
+    clearWeatherCache();
+    expect((await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher: offline })).status).toBe('unavailable');
+  });
+
+  it('dans les 3 heures, la même demande ne repart pas', async () => {
+    const calls: string[] = [];
+    const fetcher = fakeFetcher({ 'api.open-meteo.com': forecast }, calls);
+    await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher, now: 0 });
+    await tripWeather(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher, now: 3_600_000 });
+    expect(calls).toHaveLength(1);
+  });
+
+  it('trouve une ville par son nom (premier résultat), null sinon ou sans réseau', async () => {
+    const calls: string[] = [];
+    const fetcher = fakeFetcher({ 'geocoding-api.open-meteo.com': { results: [{ name: 'Rome', ...ROME }] } }, calls);
+    expect(await findPlace('Rome, Italie', fetcher)).toEqual(ROME);
+    expect(calls[0]).toBe('https://geocoding-api.open-meteo.com/v1/search?name=Rome&count=1&language=fr&format=json');
+    expect(await findPlace('Rome', fetcher)).toEqual(ROME);
+    expect(calls).toHaveLength(1);
+    expect(await findPlace('Nulle part', fakeFetcher({}, []))).toBeNull();
+  });
+});

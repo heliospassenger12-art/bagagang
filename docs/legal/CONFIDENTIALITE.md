@@ -31,7 +31,7 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 | Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au planning est privé |
 | Identifiant PayPal.Me (facultatif) | Être remboursé par PayPal | Visible seulement des personnes qui partagent un voyage avec vous. BagaGang ne voit ni ne traite aucun paiement : il ouvre PayPal, où le payeur confirme lui-même |
 | Position (seulement si vous l'autorisez) | Placer une étape, trouver des lieux autour de vous | Utilisée sur le moment ; non transmise à des partenaires |
-| Goûts (centres d'intérêt) | Proposer des lieux | Privés par défaut ; partagés avec le groupe seulement si vous le choisissez |
+| Goûts et envies (centres d'intérêt, idées d'activités) | Proposer des lieux et un programme | Privés par défaut ; partagés avec le groupe seulement si vous le choisissez |
 
 Base légale : l'exécution du service que vous demandez (organiser un voyage) et, pour la position, les contacts,
 les photos et les notifications, votre accord donné au téléphone (vous pouvez le retirer dans les Réglages de
@@ -41,6 +41,7 @@ l'iPhone).
 
 - **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point. Seuls le point et le rayon sont envoyés.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
+- **Open-Meteo** (météo) : quand vous ouvrez « Organiser ». Seuls le point de la destination (arrondi), son nom et les dates du voyage sont envoyés, jamais votre nom ni votre position.
 - **Liens « Réserver » et sites de transport** : ils ne s'ouvrent que si vous les touchez. Le lien ne contient que
   le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. Sur un lien marqué « Partenaire »,
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son

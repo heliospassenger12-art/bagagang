@@ -569,6 +569,19 @@ export interface WishPlace {
 }
 
 /**
+ * Envie écrite en vrac, sans lieu précis (« Manger des fruits de mer », « Voir un concert »).
+ * Deux personnes qui écrivent la même envie (même `key`) comptent pour une envie à deux voix.
+ */
+export interface WishIdea {
+  /** Texte en minuscules, sans accents ni ponctuation (`ideaKey`, src/domain/wishes.ts). */
+  key: string;
+  title: string;
+  /** `true` : se fait dehors (mieux par beau temps) ; `false` : à l'abri ; `null` : on ne sait pas. */
+  outdoor: boolean | null;
+  addedAt: ISODateTime;
+}
+
+/**
  * Centres d'intérêt et envies d'UN participant pour UN voyage (une ligne par personne et par voyage,
  * `ownerId` = la personne). Privé par défaut : le groupe ne les voit (et ne les compte dans l'accord
  * du groupe) que si la personne les partage.
@@ -577,6 +590,8 @@ export interface TripInterests extends BaseEntity, Shareable {
   tripId: ID;
   themes: InterestTheme[];
   wishes: WishPlace[];
+  /** Envies écrites en vrac (absent sur les lignes d'avant cette fonction : lire avec `?? []`). */
+  ideas?: WishIdea[];
 }
 
 // ---------------------------------------------------------------------------

@@ -38,6 +38,8 @@ export const trip = {
     coverLabel: 'Illustration du voyage',
     planning: 'Planning',
     planningHint: 'Vols, hébergements, activités et rappels',
+    wishes: 'Envies',
+    wishesHint: 'Les envies de chacun, puis un programme proposé jour par jour',
     tickets: 'Billets',
     ticketsHint: 'QR codes et réservations',
     itinerary: 'Itinéraire',

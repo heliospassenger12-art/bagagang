@@ -11,6 +11,7 @@ import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } fr
 import type { Checklist, Expense, ID, MediaItem, Ticket, User } from '@/domain/types';
 import { forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
+import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 
 import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
@@ -22,8 +23,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('expo-crypto', () => ({
   getRandomBytes: (count: number) => Uint8Array.from({ length: count }, (_, i) => (i * 37 + 11) % 256),
-  randomUUID: () => '00000000-0000-4000-8000-000000000000',
+  // Un seul identifiant, sauf quand un test demande des identifiants tous différents (repli aléatoire).
+  randomUUID: () => (mockIds.distinct ? '' : '00000000-0000-4000-8000-000000000000'),
 }));
+const mockIds = { distinct: false };
 
 const LOCAL_A = 'a0000000-0000-4000-8000-00000000000a';
 const ALICE = 'a1111111-1111-4111-8111-111111111111';
@@ -352,6 +355,57 @@ describe('deux téléphones', () => {
       readBy: expect.arrayContaining([BRUNO]),
     });
     expect(syncState.get().rejectedCount).toBe(0);
+  });
+
+  it('envies : la liste privée reste chez son autrice, la liste partagée arrive chez les autres', async () => {
+    // Identifiants vraiment différents pour chaque ligne (le faux module en donne un seul).
+    mockIds.distinct = true;
+    try {
+      const alice = await aliceSharesTrip();
+      const code = await createInvite(TRIP, ALICE);
+      newPhone(LOCAL_B, 'Bruno');
+      await signIn(BRUNO);
+      await joinTripWithCode(code, BRUNO);
+      const brunoJoined = snapshot();
+
+      restore(alice);
+      await addIdeas(TRIP, 'Concert\nFruits de mer', ALICE);
+      await settle();
+      const alicePrivate = snapshot();
+
+      restore(brunoJoined);
+      await settle();
+      expect(db.list('tripInterests')).toEqual([]);
+      const brunoBefore = snapshot();
+
+      restore(alicePrivate);
+      await setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, ALICE);
+      await settle();
+      const aliceShared = snapshot();
+
+      restore(brunoBefore);
+      await settle();
+      const rows = db.list('tripInterests');
+      expect(rows).toHaveLength(1);
+      expect(rows[0]).toMatchObject({ ownerId: ALICE, visibility: 'group' });
+      expect(rows[0].ideas?.map((idea) => idea.title)).toEqual(['Concert', 'Fruits de mer']);
+      // « Moi aussi » : Bruno copie l'envie dans SA ligne, partagée à son tour.
+      await joinIdea(TRIP, { title: 'Concert', outdoor: null }, BRUNO);
+      await setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, BRUNO);
+      await settle();
+      // Bruno ne peut pas réécrire la ligne d'Alice : rien ne part.
+      db.update('tripInterests', rows[0].id, { ideas: [] });
+      await settle();
+
+      restore(aliceShared);
+      await settle();
+      const mine = db.list('tripInterests').find((row) => row.ownerId === ALICE);
+      const his = db.list('tripInterests').find((row) => row.ownerId === BRUNO);
+      expect(mine?.ideas).toHaveLength(2);
+      expect(his?.ideas?.map((idea) => idea.title)).toEqual(['Concert']);
+    } finally {
+      mockIds.distinct = false;
+    }
   });
 
   it('les fichiers (billet, photo du chat) suivent ; le billet privé ne quitte pas sa propriétaire', async () => {

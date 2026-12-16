@@ -128,6 +128,18 @@ describe('colonnes de la base', () => {
       favoriteBy: [],
     },
     messages: makeMessage(),
+    tripInterests: {
+      id: 'i1',
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: 't1',
+      themes: ['museums'],
+      wishes: [],
+      ideas: [{ key: 'concert', title: 'Concert', outdoor: null, addedAt: AT }],
+      ownerId: 'u1',
+      visibility: 'private',
+      sharedWith: [],
+    },
   } satisfies { [K in (typeof SYNCED_TABLES)[number]]: Tables[K] };
 
   it.each(SYNCED_TABLES)('%s : chaque champ a sa colonne, et chaque colonne est remplie', (table) => {
@@ -140,6 +152,14 @@ describe('colonnes de la base', () => {
     const row = toRemoteRow('trips', makeTrip({ mobility: undefined }));
     expect(row.mobility).toBe('ideas');
     expect(row).not.toHaveProperty('member_ids');
+  });
+
+  it('des goûts sans envies en vrac partent avec une liste vide (la colonne refuse le vide)', () => {
+    const row = toRemoteRow('tripInterests', {
+      id: 'i1', createdAt: AT, updatedAt: AT, tripId: 't1', themes: [], wishes: [],
+      ownerId: 'u1', visibility: 'private', sharedWith: [],
+    });
+    expect(row.ideas).toEqual([]);
   });
 
   it('un champ facultatif absent est envoyé vide (null), pour effacer la valeur du serveur', () => {

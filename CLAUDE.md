@@ -104,7 +104,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
   bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite ;
   `uriFor` renvoie `null` tant qu'un fichier n'est pas arrivé (l'écran montre son icône). Liens en boucle (billet ↔
-  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, goûts, fiche privée (bandeau `LocalOnlyNote` dans un voyage en ligne). Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
+  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, fiche privée (bandeau `LocalOnlyNote` dans un voyage en ligne). Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
 ## Modèle privé / partagé (principe transversal, à respecter partout)
@@ -172,6 +172,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   créateur part, le sous-groupe passe au créateur du voyage s'il en est membre, sinon au premier membre restant,
   sinon il est supprimé (`handOverSubgroupsAfterRemoval`).
 - Centres d'intérêt (`TripInterests`) : privés par défaut ; seuls les goûts PARTAGÉS comptent dans l'accord du groupe.
+  Synchronisés (`tripInterests`, chacun n'écrit que SA ligne). Envies en vrac (`ideas`, `src/domain/wishes.ts`, écran
+  `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
+  d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
+  BROUILLON : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Repas réservés « à choisir » :
+  jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
+  15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

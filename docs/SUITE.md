@@ -208,7 +208,7 @@ BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Dev
 Prêt dans le code : compte par code reçu par e-mail, invitation par code ou lien, et partage entre téléphones
 des voyages, participants, dépenses, listes, planning, billets (avec leur PDF), chat (photos comprises) et albums
 photo. Hors ligne, les changements attendent et partent au retour du réseau.
-Pas encore partagés : cartes postales, montages vidéo, goûts du voyage, fiche personnelle (ils restent sur le téléphone, un bandeau le dit dans un voyage en ligne). Une fois connecté, un nouveau voyage ne contient plus de voyageurs de démonstration.
+Pas encore partagés : cartes postales, montages vidéo, fiche personnelle (ils restent sur le téléphone, un bandeau le dit dans un voyage en ligne). Une fois connecté, un nouveau voyage ne contient plus de voyageurs de démonstration.
 Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une longue vidéo ne partira pas).
 
 **À faire par vous, une seule fois :**
@@ -255,3 +255,17 @@ Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affic
   `https://<votre-compte>.github.io/bagagang/confidentialite.html`. C'est ce lien à donner à Apple ; il s'ouvre
   aussi depuis Réglages > Confidentialité. Avant l'App Store : Apple affiche le nom légal du développeur ; décider
   alors de garder « l'équipe BagaGang » ou d'y mettre ce nom.
+
+## Envies et « Organiser le séjour » (étape 1)
+
+Dans un voyage, tuile « Envies » : chacun écrit ses envies en vrac (une par ligne), touche « Moi aussi » sur
+celles des autres, puis « Organiser le séjour » propose un programme jour par jour (envies les plus demandées
+d'abord, dehors les jours de beau temps, déjeuner et dîner réservés sans inventer de restaurant). On décoche ce
+qui ne va pas, puis « Ajouter au planning ». Les envies passent d'un téléphone à l'autre (si elles sont partagées).
+
+- Météo : Open-Meteo, gratuit **pour un usage non commercial**. Si BagaGang devient payant ou affiche de la
+  publicité, prendre leur abonnement (ou changer de service) avant la sortie.
+- Base Supabase : la colonne `ideas` a été ajoutée à `trip_interests`. Si le schéma a déjà été collé, recoller
+  `schema.sql` sur une base vide (rien d'important n'y est encore) ou demander la commande d'ajout.
+- Étape 2 (plus tard) : une IA pour affiner le programme (compte et clé à vous, payant à l'usage).
+- Étape 3 (plus tard) : événements locaux (concerts, expos) depuis des sources fiables, jamais inventés.

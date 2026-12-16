@@ -1,0 +1,131 @@
+/**
+ * Météo du voyage par Open-Meteo (gratuit, sans compte ni clé). Seuls partent : le point GPS de la
+ * destination (arrondi) et les dates, ou le nom de la ville pour la trouver. Rien sur la personne.
+ *
+ * Aucune fonction ne lève d'erreur : sans réseau, on renvoie ce qu'on a déjà (statut `offline`).
+ * Les réponses sont gardées en mémoire 3 heures.
+ */
+import { roundCoordinate, type GeoPoint } from '@/domain/itinerary';
+import { destinationCityName } from '@/domain/transport';
+import { parseDailyWeather, weatherRequests, type DayWeather, type WeatherRequest } from '@/domain/weather';
+import type { ISODate, TimeZone } from '@/domain/types';
+
+export type WeatherFetcher = (url: string, init: { signal?: AbortSignal }) => Promise<{ ok: boolean; json(): Promise<unknown> }>;
+
+export type WeatherStatus = 'ok' | 'offline' | 'unavailable';
+
+export interface TripWeather {
+  days: DayWeather[];
+  status: WeatherStatus;
+}
+
+const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const ARCHIVE_URL = 'https://archive-api.open-meteo.com/v1/archive';
+const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+const TIMEOUT_MS = 12_000;
+const CACHE_MS = 3 * 3_600_000;
+
+const weatherCache = new Map<string, { at: number; days: DayWeather[] }>();
+const placeCache = new Map<string, GeoPoint | null>();
+
+/** Vide les caches (tests). */
+export function clearWeatherCache(): void {
+  weatherCache.clear();
+  placeCache.clear();
+}
+
+function defaultFetcher(): WeatherFetcher | undefined {
+  return typeof fetch === 'function' ? (fetch as unknown as WeatherFetcher) : undefined;
+}
+
+async function getJson(url: string, fetcher: WeatherFetcher): Promise<unknown> {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetcher(url, { signal: controller?.signal });
+    if (!response.ok) throw new Error('weather-http');
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Point GPS d'une ville d'après son nom (premier résultat d'Open-Meteo), `null` si introuvable. */
+export async function findPlace(destination: string, fetcher: WeatherFetcher | undefined = defaultFetcher()): Promise<GeoPoint | null> {
+  const name = destinationCityName(destination);
+  if (!name || !fetcher) return null;
+  const cacheKey = name.toLowerCase();
+  if (placeCache.has(cacheKey)) return placeCache.get(cacheKey) ?? null;
+  try {
+    const json = (await getJson(`${GEOCODING_URL}?name=${encodeURIComponent(name)}&count=1&language=fr&format=json`, fetcher)) as {
+      results?: { latitude?: unknown; longitude?: unknown }[];
+    };
+    const first = json?.results?.[0];
+    const point =
+      first && typeof first.latitude === 'number' && typeof first.longitude === 'number'
+        ? { latitude: first.latitude, longitude: first.longitude }
+        : null;
+    placeCache.set(cacheKey, point);
+    return point;
+  } catch {
+    return null;
+  }
+}
+
+function urlOf(request: WeatherRequest, point: GeoPoint, timezone: TimeZone): string {
+  const base = request.source === 'forecast' ? FORECAST_URL : ARCHIVE_URL;
+  const daily =
+    request.source === 'forecast'
+      ? 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      : 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum';
+  const params = [
+    `latitude=${roundCoordinate(point.latitude)}`,
+    `longitude=${roundCoordinate(point.longitude)}`,
+    `daily=${daily}`,
+    `timezone=${encodeURIComponent(timezone)}`,
+    `start_date=${request.start}`,
+    `end_date=${request.end}`,
+  ];
+  return `${base}?${params.join('&')}`;
+}
+
+/**
+ * Météo des jours du voyage encore à venir : prévisions jusqu'à 15 jours, sinon l'an dernier aux
+ * mêmes dates. `today` : date du jour à l'heure du voyage.
+ */
+export async function tripWeather(
+  point: GeoPoint,
+  days: readonly ISODate[],
+  timezone: TimeZone,
+  today: ISODate,
+  options: { fetcher?: WeatherFetcher; now?: number } = {},
+): Promise<TripWeather> {
+  const fetcher = options.fetcher ?? defaultFetcher();
+  const now = options.now ?? Date.now();
+  const requests = weatherRequests(days, today);
+  if (requests.length === 0) return { days: [], status: 'ok' };
+  const results: DayWeather[] = [];
+  let failed = false;
+  for (const request of requests) {
+    const url = urlOf(request, point, timezone);
+    const cached = weatherCache.get(url);
+    if (cached && now - cached.at < CACHE_MS) {
+      results.push(...cached.days);
+      continue;
+    }
+    if (!fetcher) {
+      failed = true;
+      continue;
+    }
+    try {
+      const parsed = parseDailyWeather(await getJson(url, fetcher), request);
+      weatherCache.set(url, { at: now, days: parsed });
+      results.push(...parsed);
+    } catch {
+      failed = true;
+      if (cached) results.push(...cached.days);
+    }
+  }
+  const status: WeatherStatus = !failed ? 'ok' : results.length > 0 ? 'offline' : 'unavailable';
+  return { days: results.sort((a, b) => a.day.localeCompare(b.day)), status };
+}

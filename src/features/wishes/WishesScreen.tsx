@@ -1,0 +1,268 @@
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { GROUP } from '@/domain/permissions';
+import type { ID, WishIdea } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { useDiscoverData } from '@/features/discover/useDiscoverData';
+import { TripUnavailable } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { addIdeas, joinIdea, removeIdea, setIdeaOutdoor, setMyInterestsShare } from '@/services/discover';
+import { haptics } from '@/services/haptics';
+import { ServiceError } from '@/services/errors';
+import {
+  Button,
+  Card,
+  Chip,
+  Divider,
+  Icon,
+  IconButton,
+  InfoButton,
+  ListRow,
+  Screen,
+  ScreenHeader,
+  Text,
+  TextField,
+  useTheme,
+  useToast,
+} from '@/ui';
+
+interface Row {
+  key: string;
+  title: string;
+  userIds: ID[];
+  /** Mon envie (je peux la retirer, dire dedans/dehors). */
+  mine: WishIdea | null;
+  /** Envie d'un autre, à reprendre avec « Moi aussi ». */
+  other: WishIdea | null;
+  isPlace: boolean;
+}
+
+/**
+ * « Envies » : chacun écrit ses envies en vrac, vote pour celles des autres (« Moi aussi »), puis
+ * « Organiser le séjour ». Mes envies suivent le partage de mes goûts (privé par défaut).
+ */
+export function WishesScreen() {
+  const ctx = useTripContext();
+  if (!ctx) return <TripUnavailable />;
+  return <WishesContent key={ctx.me.id} ctx={ctx} />;
+}
+
+const OUTDOOR_NEXT = (value: boolean | null): boolean | null => (value === null ? true : value ? false : null);
+
+function WishesContent({ ctx }: { ctx: TripContext }) {
+  const { tripId, me } = ctx;
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const { myRow, agreement } = useDiscoverData(ctx);
+  const [draft, setDraft] = useState('');
+
+  const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
+  const isPrivate = (myRow?.visibility ?? 'private') === 'private';
+
+  const rows = useMemo<Row[]>(() => {
+    const byKey = new Map<string, Row>();
+    for (const vote of agreement.ideas) {
+      byKey.set(`idea:${vote.idea.key}`, {
+        key: `idea:${vote.idea.key}`,
+        title: vote.idea.title,
+        userIds: [...vote.userIds],
+        mine: null,
+        other: vote.idea,
+        isPlace: false,
+      });
+    }
+    // Mes envies, même privées (je les vois toujours).
+    for (const idea of myIdeas) {
+      const key = `idea:${idea.key}`;
+      const row = byKey.get(key);
+      if (row) {
+        row.mine = idea;
+        if (!row.userIds.includes(me.id)) row.userIds.push(me.id);
+      } else {
+        byKey.set(key, { key, title: idea.title, userIds: [me.id], mine: idea, other: null, isPlace: false });
+      }
+    }
+    for (const vote of agreement.wishes) {
+      const key = `place:${vote.wish.placeId}`;
+      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true });
+    }
+    return Array.from(byKey.values()).sort(
+      (a, b) => b.userIds.length - a.userIds.length || a.title.localeCompare(b.title, 'fr'),
+    );
+  }, [agreement, myIdeas, me.id]);
+
+  const run = async (action: () => Promise<unknown>) => {
+    try {
+      await action();
+    } catch (error) {
+      const tooMany = error instanceof ServiceError && error.code === 'invalid' && error.message.includes('too many');
+      toast.show(tooMany ? t('wishes.tooMany') : errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  const add = () =>
+    run(async () => {
+      if (draft.trim() === '') return;
+      const count = await addIdeas(tripId, draft, me.id);
+      setDraft('');
+      haptics.success();
+      toast.show(count > 0 ? tn('wishes.added', count) : t('wishes.nothingNew'), { tone: count > 0 ? 'success' : undefined });
+    });
+
+  const share = () =>
+    run(async () => {
+      await setMyInterestsShare(tripId, GROUP, me.id);
+      haptics.light();
+      toast.show(t('wishes.shared'), { icon: 'people' });
+    });
+
+  return (
+    <Screen
+      scroll
+      header={
+        <ScreenHeader
+          title={t('wishes.title')}
+          back
+          right={<InfoButton title={t('wishes.title')} lines={[t('wishes.info')]} testID="wishes-info" />}
+        />
+      }
+      testID="wishes-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <View style={{ gap: spacing.sm }}>
+          <TextField
+            label={t('wishes.addLabel')}
+            placeholder={t('wishes.addPlaceholder')}
+            value={draft}
+            onChangeText={setDraft}
+            multiline
+            numberOfLines={3}
+            testID="wishes-input"
+          />
+          <Button title={t('wishes.add')} icon="add" onPress={() => void add()} disabled={draft.trim() === ''} testID="wishes-add" />
+        </View>
+
+        {isPrivate && myIdeas.length > 0 ? (
+          <Card testID="wishes-private">
+            <View style={[styles.row, { gap: spacing.sm }]}>
+              <Icon name="lock-closed-outline" tone="secondary" />
+              <Text variant="headline" style={styles.flex}>
+                {t('wishes.privateTitle')}
+              </Text>
+            </View>
+            <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
+              {t('wishes.privateHint')}
+            </Text>
+            <Button
+              title={t('wishes.share')}
+              icon="people-outline"
+              variant="secondary"
+              size="sm"
+              onPress={() => void share()}
+              style={{ marginTop: spacing.sm, alignSelf: 'flex-start' }}
+              testID="wishes-share"
+            />
+          </Card>
+        ) : null}
+
+        <View style={{ gap: spacing.sm }}>
+          <Text variant="title2" accessibilityRole="header">
+            {t('wishes.listTitle')}
+          </Text>
+          <Card padding="none" testID="wishes-list">
+            {rows.length === 0 ? (
+              <Text tone="secondary" style={{ padding: spacing.lg }}>
+                {t('wishes.empty')}
+              </Text>
+            ) : (
+              rows.map((row, index) => (
+                <View key={row.key}>
+                  {index > 0 ? <Divider inset={spacing.lg} /> : null}
+                  <ListRow
+                    title={row.title}
+                    subtitle={row.isPlace ? `${t('wishes.place')} · ${tn('wishes.votes', row.userIds.length)}` : tn('wishes.votes', row.userIds.length)}
+                    accessibilityLabel={t('wishes.votesA11y', { title: row.title, votes: tn('wishes.votes', row.userIds.length) })}
+                    left={<Icon name={row.isPlace ? 'location-outline' : 'bulb-outline'} tone="accent" />}
+                    right={<RowActions row={row} tripId={tripId} me={me.id} run={run} />}
+                    testID={`wish-row-${row.key}`}
+                  />
+                </View>
+              ))
+            )}
+          </Card>
+        </View>
+
+        <Button
+          title={t('wishes.organize')}
+          icon="calendar-outline"
+          accessibilityLabel={t('wishes.organizeA11y')}
+          onPress={() => router.push(`/trip/${tripId}/wishes/organize`)}
+          fullWidth
+          testID="wishes-organize"
+        />
+      </View>
+    </Screen>
+  );
+}
+
+function RowActions({
+  row,
+  tripId,
+  me,
+  run,
+}: {
+  row: Row;
+  tripId: ID;
+  me: ID;
+  run: (action: () => Promise<unknown>) => Promise<void>;
+}) {
+  const { spacing } = useTheme();
+  const toast = useToast();
+  if (row.mine) {
+    const idea = row.mine;
+    const outdoorIcon = idea.outdoor === null ? 'help-circle-outline' : idea.outdoor ? 'sunny-outline' : 'umbrella-outline';
+    const outdoorLabel = idea.outdoor === null ? t('wishes.outdoor.unknown') : idea.outdoor ? t('wishes.outdoor.yes') : t('wishes.outdoor.no');
+    return (
+      <View style={[styles.row, { gap: spacing.xs }]}>
+        <IconButton
+          icon={outdoorIcon}
+          onPress={() => void run(() => setIdeaOutdoor(tripId, idea.key, OUTDOOR_NEXT(idea.outdoor), me))}
+          accessibilityLabel={`${idea.title} : ${outdoorLabel}`}
+          testID={`wish-outdoor-${idea.key}`}
+        />
+        <IconButton
+          icon="close-circle-outline"
+          onPress={() => void run(() => removeIdea(tripId, idea.key, me))}
+          accessibilityLabel={t('wishes.remove', { title: idea.title })}
+          testID={`wish-remove-${idea.key}`}
+        />
+      </View>
+    );
+  }
+  if (row.other) {
+    const idea = row.other;
+    return (
+      <Chip
+        label={t('wishes.meToo')}
+        icon="add"
+        onPress={() =>
+          void run(async () => {
+            await joinIdea(tripId, { title: idea.title, outdoor: idea.outdoor }, me);
+            haptics.success();
+            toast.show(t('wishes.meTooDone'), { tone: 'success' });
+          })
+        }
+        accessibilityLabel={t('wishes.meTooA11y', { title: idea.title })}
+        testID={`wish-metoo-${idea.key}`}
+      />
+    );
+  }
+  return null;
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+});

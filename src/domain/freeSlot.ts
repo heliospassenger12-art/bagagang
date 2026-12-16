@@ -27,7 +27,7 @@ export const SLOT_STEP_MINUTES = 30;
 const DEFAULT_EVENT_MINUTES = 60;
 const MINUTE = 60_000;
 
-type SlotEvent = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'>;
+export type SlotEvent = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'>;
 
 export interface FreeSlotInput {
   trip: Pick<Trip, 'startDate' | 'endDate' | 'timezone'>;
@@ -45,12 +45,13 @@ export interface FreeSlot {
   minutes: number;
 }
 
-interface Busy {
+export interface Busy {
   start: number;
   end: number;
 }
 
-function busyOf(event: SlotEvent): Busy | null {
+/** Plage occupée par un événement (battement compris après un transport), `null` s'il ne bloque rien. */
+export function busyOf(event: SlotEvent): Busy | null {
   const start = Date.parse(event.startsAt);
   if (Number.isNaN(start)) return null;
   const parsedEnd = event.endsAt ? Date.parse(event.endsAt) : Number.NaN;

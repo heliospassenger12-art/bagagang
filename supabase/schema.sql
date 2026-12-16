@@ -587,6 +587,9 @@ create table trip_interests (
   themes      text[] not null default '{}',
   -- Envies (`WishPlace[]` : place_id, name, latitude, longitude, added_at).
   wishes      jsonb not null default '[]'::jsonb check (jsonb_typeof(wishes) = 'array'),
+  -- Envies écrites en vrac (`WishIdea[]` : key, title, outdoor, added_at), 40 au plus.
+  ideas       jsonb not null default '[]'::jsonb
+              check (jsonb_typeof(ideas) = 'array' and jsonb_array_length(ideas) <= 40),
   owner_id    uuid not null references users (id),
   visibility  visibility not null default 'private',
   shared_with uuid[] not null default '{}',
@@ -1392,7 +1395,7 @@ do $$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table
-      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, albums, media, messages, sync_deletions;
+      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, albums, media, messages, trip_interests, sync_deletions;
   end if;
 end;
 $$;

@@ -71,6 +71,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   },
   // Feuille de partage du téléphone (photos, cartes postales, montages) vers WhatsApp, Mail, réseaux.
   { id: 'share-out', icon: 'share-outline', title: 'offline.needsNetwork.shareOut', hint: 'offline.needsNetwork.shareOutHint' },
+  // « Organiser le séjour » : météo d'Open-Meteo (le brouillon se fait sans elle hors ligne).
+  { id: 'weather', icon: 'partly-sunny-outline', title: 'offline.needsNetwork.weather', hint: 'offline.needsNetwork.weatherHint' },
   // « Je suis arrivé » : traduction en direct dans Google Traduction (sauf langues téléchargées dans l'app).
   { id: 'translate', icon: 'language-outline', title: 'offline.needsNetwork.translate', hint: 'offline.needsNetwork.translateHint' },
   { id: 'calls', icon: 'call-outline', title: 'offline.needsNetwork.calls', hint: 'offline.needsNetwork.callsHint' },

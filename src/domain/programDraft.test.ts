@@ -1,0 +1,183 @@
+import {
+  draftDays, collectDraftWishes, draftProgram, isEveningWish, type DraftWish } from './programDraft';
+import { slotOf } from './places';
+import type { DayWeather } from './weather';
+
+const TZ = 'Europe/Rome';
+const DAYS = ['2027-05-10', '2027-05-11', '2027-05-12'];
+
+function wish(key: string, extra: Partial<DraftWish> = {}): DraftWish {
+  return { key, title: key, votes: 1, outdoor: null, durationMin: 120, point: null, ...extra };
+}
+
+function weather(day: string, kind: DayWeather['kind'], rainChance: number): DayWeather {
+  return { day, source: 'forecast', kind, code: 0, tMax: 20, tMin: 10, rainChance, rainMm: null };
+}
+
+/** « jour hh:mm » à l'heure du voyage. */
+function at(iso: string): string {
+  const { day, minutes } = slotOf(iso, TZ);
+  return `${day} ${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+function placed(draft: ReturnType<typeof draftProgram>) {
+  return draft.days.flatMap((day) =>
+    day.slots.flatMap((slot) => (slot.kind === 'wish' ? [{ key: slot.wish.key, start: at(slot.startsAt), reason: slot.reason }] : [])),
+  );
+}
+
+describe('brouillon de programme', () => {
+  it('dehors le jour de beau temps, à l’abri le jour de pluie', () => {
+    const draft = draftProgram({
+      days: DAYS,
+      timezone: TZ,
+      events: [],
+      weather: [weather(DAYS[0], 'rain', 90), weather(DAYS[1], 'sun', 0), weather(DAYS[2], 'rain', 80)],
+      wishes: [wish('Kayak', { outdoor: true }), wish('Musée', { outdoor: false })],
+    });
+    expect(placed(draft)).toEqual([
+      { key: 'Musée', start: '2027-05-10 09:30', reason: 'shelter' },
+      { key: 'Kayak', start: '2027-05-11 09:30', reason: 'niceWeather' },
+    ]);
+  });
+
+  it('les plus demandées d’abord ; repas réservés sans restaurant inventé', () => {
+    const draft = draftProgram({
+      days: [DAYS[0]],
+      timezone: TZ,
+      events: [],
+      weather: [],
+      wishes: [wish('B'), wish('A', { votes: 3 }), wish('C'), wish('D')],
+    });
+    // Une journée : matin (3 h) → 1 envie de 2 h ; après-midi (4 h 30) → 2, avec 30 min de trajet ; la 4e attend.
+    expect(placed(draft).map((item) => [item.key, item.start])).toEqual([
+      ['A', '2027-05-10 09:30'],
+      ['B', '2027-05-10 14:00'],
+      ['C', '2027-05-10 16:30'],
+    ]);
+    expect(draft.leftOver.map((item) => item.key)).toEqual(['D']);
+    const meals = draft.days[0].slots.filter((slot) => slot.kind === 'meal').map((slot) => [slot.kind === 'meal' ? slot.meal : '', at(slot.startsAt)]);
+    expect(meals).toEqual([
+      ['lunch', '2027-05-10 12:30'],
+      ['dinner', '2027-05-10 19:30'],
+    ]);
+  });
+
+  it('regroupe les lieux proches le même jour', () => {
+    const near = { latitude: 41.8902, longitude: 12.4922 };
+    const nearToo = { latitude: 41.8925, longitude: 12.4853 };
+    const far = { latitude: 41.9029, longitude: 12.4534 };
+    const draft = draftProgram({
+      days: DAYS.slice(0, 2),
+      timezone: TZ,
+      events: [],
+      weather: [],
+      wishes: [wish('Colisée', { votes: 3, point: near }), wish('Vatican', { votes: 2, point: far }), wish('Forum', { point: nearToo })],
+    });
+    const dayOf = (key: string) => placed(draft).find((item) => item.key === key)?.start.slice(0, 10);
+    expect(dayOf('Forum')).toBe(dayOf('Colisée'));
+    expect(dayOf('Vatican')).not.toBe(dayOf('Colisée'));
+    expect(placed(draft).find((item) => item.key === 'Forum')?.reason).toBe('nearby');
+  });
+
+  it('respecte le programme existant, l’arrivée et le départ', () => {
+    const draft = draftProgram({
+      days: DAYS,
+      timezone: TZ,
+      events: [
+        // Arrivée le premier jour à 15 h (+1 h de battement) ; visite déjà prévue le 2e matin ; départ le 3e à 13 h.
+        { id: 'v1', type: 'flight', startsAt: '2027-05-10T11:00:00.000Z', endsAt: '2027-05-10T13:00:00.000Z' },
+        { id: 'e1', type: 'activity', startsAt: '2027-05-11T07:00:00.000Z', endsAt: '2027-05-11T10:00:00.000Z' },
+        { id: 'v2', type: 'flight', startsAt: '2027-05-12T11:00:00.000Z', endsAt: '2027-05-12T13:00:00.000Z' },
+      ],
+      weather: [],
+      wishes: [wish('A', { votes: 4 }), wish('B', { votes: 3 }), wish('C', { votes: 2 }), wish('D')],
+    });
+    const starts = placed(draft).map((item) => item.start).sort();
+    // Rien avant 16 h le 1er jour, rien sur la visite (9 h–12 h) le 2e ; le 3e, il faut finir à 11 h
+    // (départ 13 h - 2 h) : 9 h 30 + 2 h ne tient pas.
+    expect(starts).toEqual(['2027-05-10 16:00', '2027-05-11 14:00', '2027-05-11 16:30']);
+    expect(draft.leftOver.map((item) => item.key)).toEqual(['D']);
+  });
+
+  it('concerts et bars le soir', () => {
+    expect(isEveningWish('Voir un concert')).toBe(true);
+    expect(isEveningWish('Bar à cocktails')).toBe(true);
+    expect(isEveningWish('Barbecue')).toBe(false);
+    const draft = draftProgram({ days: [DAYS[0]], timezone: TZ, events: [], weather: [], wishes: [wish('Concert de jazz')] });
+    expect(placed(draft)[0].start).toBe('2027-05-10 21:00');
+  });
+
+  it('une envie « à table » remplit un repas (le dîner d’abord), sans prendre la place d’une visite', () => {
+    const draft = draftProgram({
+      days: DAYS.slice(0, 2),
+      timezone: TZ,
+      events: [],
+      weather: [],
+      wishes: [wish('Fruits de mer', { meal: true, votes: 2 }), wish('Pizza', { meal: true }), wish('Visite')],
+    });
+    expect(placed(draft).map((item) => item.key)).toEqual(['Visite']);
+    const tables = draft.days.flatMap((day) =>
+      day.slots.flatMap((slot) => (slot.kind === 'meal' && slot.wish ? [[slot.wish.key, slot.meal, at(slot.startsAt)]] : [])),
+    );
+    // Un repas « choisi » par jour au plus, avant d'en mettre deux le même jour.
+    expect(tables).toEqual([
+      ['Fruits de mer', 'dinner', '2027-05-10 19:30'],
+      ['Pizza', 'dinner', '2027-05-11 19:30'],
+    ]);
+    expect(draft.days[0].slots.find((slot) => slot.kind === 'meal' && slot.meal === 'lunch')).toMatchObject({ wish: null });
+  });
+
+  it('plus d’envies « à table » que de repas : les autres attendent', () => {
+    const draft = draftProgram({
+      days: [DAYS[0]],
+      timezone: TZ,
+      events: [],
+      weather: [],
+      wishes: [wish('A', { meal: true }), wish('B', { meal: true }), wish('C', { meal: true })],
+    });
+    expect(draft.leftOver.map((item) => item.key)).toEqual(['C']);
+  });
+
+  it('un restaurant du catalogue ou « Manger une pizza » sont des envies à table', () => {
+    const wishes = collectDraftWishes(
+      [{ userId: 'me', themes: [], wishes: [{ placeId: 'r1', name: 'Roscioli', latitude: 41.89, longitude: 12.47, addedAt: '2027-01-01T00:00:00.000Z' }], ideas: [{ key: 'manger une pizza', title: 'Manger une pizza', outdoor: null, addedAt: '2027-01-01T00:00:00.000Z' }], shared: false }],
+      [],
+      () => ({ durationMin: 90, themes: ['localFood'], kind: 'restaurant' }),
+    );
+    expect(wishes.map((item) => item.meal)).toEqual([true, true]);
+  });
+
+  it('sans jour de voyage, toutes les envies restent à placer', () => {
+    expect(draftProgram({ days: [], timezone: TZ, events: [], weather: [], wishes: [wish('A')] }).leftOver).toHaveLength(1);
+  });
+});
+
+describe('envies à placer', () => {
+  const AT = '2027-01-01T00:00:00.000Z';
+  const colisee = { placeId: 'rome-colosseum', name: 'Colisée', latitude: 41.89, longitude: 12.49, addedAt: AT };
+  const kayak = { key: 'kayak', title: 'Kayak', outdoor: true, addedAt: AT };
+
+  it('une voix par personne ; durée et « dehors » tirés du catalogue ; déjà au programme = pas reproposé', () => {
+    const wishes = collectDraftWishes(
+      [
+        { userId: 'me', themes: [], wishes: [colisee], ideas: [kayak, { key: 'concert', title: 'Concert', outdoor: false, addedAt: AT }], shared: false },
+        { userId: 'lea', themes: [], wishes: [colisee], ideas: [kayak], shared: true },
+      ],
+      ['concert'],
+      (id) => (id === 'rome-colosseum' ? { durationMin: 150, themes: ['monuments', 'history'] } : null),
+    );
+    expect(wishes).toEqual([
+      { key: 'place:rome-colosseum', title: 'Colisée', votes: 2, outdoor: null, durationMin: 150, point: { latitude: 41.89, longitude: 12.49 }, meal: false },
+      { key: 'idea:kayak', title: 'Kayak', votes: 2, outdoor: true, durationMin: null, point: null, meal: false },
+    ]);
+  });
+});
+
+describe('jours à organiser', () => {
+  it('tout le voyage avant le départ, à partir de demain pendant, rien après', () => {
+    expect(draftDays('2027-05-10', '2027-05-12', '2027-04-01')).toEqual(['2027-05-10', '2027-05-11', '2027-05-12']);
+    expect(draftDays('2027-05-10', '2027-05-12', '2027-05-10')).toEqual(['2027-05-11', '2027-05-12']);
+    expect(draftDays('2027-05-10', '2027-05-12', '2027-05-12')).toEqual([]);
+  });
+});

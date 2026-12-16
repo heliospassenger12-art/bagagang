@@ -28,6 +28,7 @@ export const SYNCED_TABLES = [
   'albums',
   'media',
   'messages',
+  'tripInterests',
 ] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
 
@@ -104,6 +105,7 @@ export function mimeTypeOf(relativePath: string): string {
  * - lignes de liste, dépenses : tout participant qui les voit (le serveur tranche) ;
  * - sous-groupes : leur créateur ;
  * - albums : leur propriétaire ; photos et vidéos : leur auteur ou le propriétaire de l'album ;
+ * - goûts et envies du voyage : leur propriétaire ;
  * - messages : leur auteur, une fois le message parti (un message en attente reste sur le téléphone).
  */
 export function canPushRow(
@@ -124,6 +126,9 @@ export function canPushRow(
       return row.authorId === me || (!!albumOwnerId && albumOwnerId === me);
     case 'subgroups':
       return row.createdBy === me;
+    case 'tripInterests':
+      // Goûts et envies : chacun n'écrit que SA ligne.
+      return row.ownerId === me;
     case 'messages':
       return row.senderId === me && row.status === 'sent';
     case 'checklistItems':
@@ -174,6 +179,8 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
     out[camelToSnake(key)] = value === undefined ? null : value;
   }
   if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
+  // Les lignes d'avant la « boîte à envies » n'ont pas d'envies en vrac : la colonne n'accepte pas le vide.
+  if (table === 'tripInterests' && out.ideas == null) out.ideas = [];
   return out;
 }
 

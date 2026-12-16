@@ -1,0 +1,352 @@
+import { router } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+
+import { useRows } from '@/data/db';
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { formatDayLong, formatTime, todayISO } from '@/domain/dates';
+import type { GeoPoint } from '@/domain/itinerary';
+import { canView, GROUP, PRIVATE } from '@/domain/permissions';
+import { collectDraftWishes, draftDays, draftProgram, type DraftSlot } from '@/domain/programDraft';
+import type { DayWeather, WeatherKind } from '@/domain/weather';
+import { errorMessage } from '@/features/common/errorMessage';
+import { discoverPath } from '@/features/discover/discoverDisplay';
+import { useDiscoverData } from '@/features/discover/useDiscoverData';
+import { TripUnavailable } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { haptics } from '@/services/haptics';
+import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
+import { findPlace, tripWeather, type TripWeather } from '@/services/weather';
+import {
+  Badge,
+  Button,
+  Card,
+  CheckCircle,
+  Divider,
+  EmptyState,
+  Icon,
+  InfoButton,
+  Screen,
+  ScreenHeader,
+  SwitchRow,
+  Text,
+  useTheme,
+  useToast,
+  type IconName,
+} from '@/ui';
+
+const WEATHER_ICONS: Record<WeatherKind, IconName> = {
+  sun: 'sunny-outline',
+  cloud: 'partly-sunny-outline',
+  fog: 'cloud-outline',
+  drizzle: 'rainy-outline',
+  rain: 'rainy-outline',
+  snow: 'snow-outline',
+  storm: 'thunderstorm-outline',
+};
+
+const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slot.kind === 'wish' ? slot.wish.key : slot.meal}`;
+
+/** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
+function slotTitle(slot: DraftSlot): string {
+  if (slot.kind === 'wish') return slot.wish.title;
+  const meal = t(`wishes.organizeScreen.${slot.meal}`);
+  return slot.wish ? `${meal} : ${slot.wish.title}` : meal;
+}
+
+/**
+ * « Organiser » : brouillon de programme fait à partir des envies que la personne voit (les siennes
+ * et celles partagées), de la météo et du planning. Rien n'est écrit tant qu'on ne touche pas
+ * « Ajouter au planning ».
+ */
+export function OrganizeScreen() {
+  const ctx = useTripContext();
+  if (!ctx) return <TripUnavailable />;
+  return <OrganizeContent key={ctx.me.id} ctx={ctx} />;
+}
+
+function OrganizeContent({ ctx }: { ctx: TripContext }) {
+  const { tripId, trip, me } = ctx;
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const { profiles, places, center } = useDiscoverData(ctx);
+  const allEvents = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
+  const events = useMemo(() => allEvents.filter((event) => canView(event, me.id, trip)), [allEvents, me.id, trip]);
+
+  const today = todayISO(new Date(), trip.timezone);
+  const days = useMemo(() => draftDays(trip.startDate, trip.endDate, today), [trip.startDate, trip.endDate, today]);
+  const daysKey = days.join(',');
+
+  const wishes = useMemo(() => {
+    const byId = new Map(places.map((place) => [place.id, place]));
+    return collectDraftWishes(
+      profiles,
+      events.map((event) => event.title),
+      (placeId) => byId.get(placeId) ?? null,
+    );
+  }, [profiles, places, events]);
+
+  // Météo : centre de la ville du catalogue ou des étapes placées, sinon la destination cherchée par son nom.
+  const [weather, setWeather] = useState<TripWeather | null>(null);
+  const centerKey = center ? `${center.latitude},${center.longitude}` : '';
+  useEffect(() => {
+    let alive = true;
+    if (days.length === 0) return;
+    void (async () => {
+      const point: GeoPoint | null = center ?? (await findPlace(trip.destination));
+      const result: TripWeather = point
+        ? await tripWeather(point, days, trip.timezone, today)
+        : { days: [], status: 'unavailable' };
+      if (alive) setWeather(result);
+    })();
+    return () => {
+      alive = false;
+    };
+    // `days` et `center` sont suivis par leurs clés (mêmes valeurs = pas de nouvel appel).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [daysKey, centerKey, trip.destination, trip.timezone, today]);
+
+  const draft = useMemo(
+    () =>
+      weather
+        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes })
+        : null,
+    [weather, days, trip.timezone, events, wishes],
+  );
+
+  const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
+  const [forGroup, setForGroup] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const checkedSlots = useMemo(
+    () => (draft ? draft.days.flatMap((day) => day.slots).filter((slot) => !unchecked.has(slotId(slot))) : []),
+    [draft, unchecked],
+  );
+
+  const toggle = (slot: DraftSlot, next: boolean) => {
+    const copy = new Set(unchecked);
+    if (next) copy.delete(slotId(slot));
+    else copy.add(slotId(slot));
+    setUnchecked(copy);
+  };
+
+  const save = async () => {
+    if (checkedSlots.length === 0) {
+      toast.show(t('wishes.organizeScreen.nothingChecked'));
+      return;
+    }
+    const items: DraftPlanItem[] = checkedSlots.map((slot) =>
+      slot.kind === 'wish'
+        ? { title: slot.wish.title, startsAt: slot.startsAt, endsAt: slot.endsAt, point: slot.wish.point }
+        : {
+            title: slotTitle(slot),
+            startsAt: slot.startsAt,
+            endsAt: slot.endsAt,
+            point: slot.wish?.point ?? null,
+            notes: slot.wish ? '' : t('wishes.organizeScreen.mealNote'),
+          },
+    );
+    setSaving(true);
+    try {
+      await addDraftToPlanning(tripId, items, forGroup ? GROUP : PRIVATE, me.id);
+      haptics.success();
+      toast.show(tn('wishes.organizeScreen.addedToast', items.length), { tone: 'success' });
+      router.replace(`/trip/${tripId}/planning`);
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const header = (
+    <ScreenHeader
+      title={t('wishes.organizeScreen.title')}
+      back
+      right={
+        <InfoButton title={t('wishes.organizeScreen.title')} lines={[t('wishes.organizeScreen.info')]} testID="organize-info" />
+      }
+    />
+  );
+
+  if (days.length === 0 || wishes.length === 0) {
+    return (
+      <Screen header={header} testID="organize-screen">
+        {days.length === 0 ? (
+          <EmptyState icon="calendar-outline" title={t('wishes.organizeScreen.noDays')} testID="organize-no-days" />
+        ) : (
+          <EmptyState
+            icon="bulb-outline"
+            title={t('wishes.organizeScreen.noWishes')}
+            actionLabel={t('wishes.organizeScreen.openWishes')}
+            onAction={() => router.back()}
+            testID="organize-no-wishes"
+          />
+        )}
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen scroll header={header} testID="organize-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        {!draft ? (
+          <View style={[styles.row, { gap: spacing.sm, padding: spacing.lg }]} testID="organize-loading">
+            <ActivityIndicator />
+            <Text tone="secondary">{t('wishes.organizeScreen.loading')}</Text>
+          </View>
+        ) : (
+          <>
+            {weather && weather.status !== 'ok' ? (
+              <Text variant="footnote" tone="secondary" testID="organize-weather-note">
+                {weather.status === 'unavailable' ? t('wishes.organizeScreen.noWeather') : t('wishes.organizeScreen.offlineWeather')}
+              </Text>
+            ) : null}
+
+            {draft.days.map((day) => (
+              <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
+                <View style={[styles.row, styles.between]}>
+                  <Text variant="headline" accessibilityRole="header" style={styles.flex}>
+                    {formatDayLong(day.day)}
+                  </Text>
+                  {day.weather ? <WeatherPill weather={day.weather} /> : null}
+                </View>
+                <Card padding="none">
+                  {day.slots.length === 0 ? (
+                    <Text tone="secondary" style={{ padding: spacing.lg }}>
+                      —
+                    </Text>
+                  ) : (
+                    day.slots.map((slot, index) => (
+                      <View key={slotId(slot)}>
+                        {index > 0 ? <Divider inset={spacing.lg} /> : null}
+                        <SlotRow
+                          slot={slot}
+                          timezone={trip.timezone}
+                          checked={!unchecked.has(slotId(slot))}
+                          onToggle={(next) => toggle(slot, next)}
+                          onFindFood={() => router.push(discoverPath(tripId))}
+                        />
+                      </View>
+                    ))
+                  )}
+                </Card>
+              </View>
+            ))}
+
+            {draft.leftOver.length > 0 ? (
+              <Card testID="organize-leftover">
+                <Text variant="headline">{t('wishes.organizeScreen.leftOverTitle')}</Text>
+                <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
+                  {t('wishes.organizeScreen.leftOverHint')}
+                </Text>
+                <Text style={{ marginTop: spacing.sm }}>{draft.leftOver.map((wish) => wish.title).join(' · ')}</Text>
+              </Card>
+            ) : null}
+
+            <Card padding="none">
+              <SwitchRow
+                label={t('wishes.organizeScreen.forGroup')}
+                description={t('wishes.organizeScreen.forGroupHint')}
+                icon="people-outline"
+                value={forGroup}
+                onValueChange={setForGroup}
+                testID="organize-for-group"
+              />
+            </Card>
+
+            <Button
+              title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
+              icon="calendar"
+              onPress={() => void save()}
+              disabled={saving || checkedSlots.length === 0}
+              fullWidth
+              testID="organize-add"
+            />
+          </>
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+function WeatherPill({ weather }: { weather: DayWeather }) {
+  const { spacing } = useTheme();
+  const source = weather.source === 'forecast' ? t('wishes.organizeScreen.weatherForecast') : t('wishes.organizeScreen.weatherLastYear');
+  const max = weather.tMax === null ? '–' : Math.round(weather.tMax);
+  const min = weather.tMin === null ? '–' : Math.round(weather.tMin);
+  return (
+    <View
+      style={[styles.row, { gap: spacing.xs }]}
+      accessible
+      accessibilityLabel={t('wishes.organizeScreen.weatherA11y', {
+        day: formatDayLong(weather.day),
+        kind: t(`wishes.kind.${weather.kind}`),
+        max,
+        min,
+        source,
+      })}
+      testID={`organize-weather-${weather.day}`}>
+      <Icon name={WEATHER_ICONS[weather.kind]} size={18} tone="secondary" />
+      <Text variant="footnote">{`${max}° / ${min}°`}</Text>
+      <Text variant="caption" tone="tertiary">
+        {source}
+      </Text>
+    </View>
+  );
+}
+
+function SlotRow({
+  slot,
+  timezone,
+  checked,
+  onToggle,
+  onFindFood,
+}: {
+  slot: DraftSlot;
+  timezone: string;
+  checked: boolean;
+  onToggle: (next: boolean) => void;
+  onFindFood: () => void;
+}) {
+  const { spacing } = useTheme();
+  const time = `${formatTime(slot.startsAt, timezone)} – ${formatTime(slot.endsAt, timezone)}`;
+  const title = slotTitle(slot);
+  const toChoose = slot.kind === 'meal' && !slot.wish;
+  return (
+    <View style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}>
+      <CheckCircle
+        checked={checked}
+        onToggle={onToggle}
+        accessibilityLabel={t('wishes.organizeScreen.slotA11y', { time, title })}
+        testID={`organize-slot-${slot.kind === 'wish' ? slot.wish.key : `${slot.day}-${slot.meal}`}`}
+      />
+      <View style={[styles.flex, { gap: 2 }]}>
+        <Text variant="footnote" tone="secondary">
+          {time}
+        </Text>
+        <Text variant="body" weight={toChoose ? 'regular' : 'semibold'}>
+          {title}
+        </Text>
+        {toChoose ? (
+          <Text variant="footnote" tone="secondary">
+            {t('wishes.organizeScreen.mealNote')}
+          </Text>
+        ) : slot.kind === 'wish' && slot.reason ? (
+          <View style={styles.row}>
+            <Badge text={t(`wishes.organizeScreen.reason.${slot.reason}`)} tone={slot.reason === 'shelter' ? 'neutral' : 'success'} />
+          </View>
+        ) : null}
+      </View>
+      {toChoose ? (
+        <Button title={t('wishes.organizeScreen.findPlace')} variant="ghost" size="sm" onPress={onFindFood} testID={`organize-food-${slot.day}-${slot.meal}`} />
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
+  between: { justifyContent: 'space-between' },
+  flex: { flex: 1 },
+});

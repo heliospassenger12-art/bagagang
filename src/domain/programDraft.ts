@@ -1,0 +1,344 @@
+/**
+ * Brouillon de programme : à partir des envies du groupe, de la météo et de ce qui est déjà au
+ * planning, l'app propose qui fait quoi, quel jour, à quelle heure. Logique PURE, testée dans
+ * programDraft.test.ts. Rien n'entre au planning sans que quelqu'un le valide (`src/services/program.ts`).
+ *
+ * Règles :
+ * - les envies les plus demandées passent en premier ;
+ * - une envie « dehors » va le jour au meilleur temps, une envie « à l'abri » plutôt un jour de pluie ;
+ * - les lieux proches sont regroupés le même jour (moins de trajets) ;
+ * - matin 9 h 30 – 12 h 30, après-midi 14 h – 18 h 30, soirée 21 h – 23 h 30 (concerts, bars, spectacles) ;
+ * - jamais sur un événement déjà prévu, jamais avant l'arrivée ni dans les 2 h avant le départ ;
+ * - 30 min de battement entre deux activités ; les jours bien remplis sont évités (équilibre) ;
+ * - déjeuner et dîner sont réservés (créneaux libres « à choisir ») : l'app n'invente aucun restaurant ;
+ *   une envie « à table » (restaurant aimé, « Fruits de mer ») remplit un de ces repas, de préférence le
+ *   dîner, un jour où l'on est déjà dans le quartier ;
+ * - une envie qui ne trouve pas de place est rendue dans `leftOver`, jamais oubliée en silence.
+ */
+import { arrivalInstant, busyOf, type Busy, type SlotEvent } from './freeSlot';
+import { haversineMeters, isTransport, type GeoPoint } from './itinerary';
+import { slotInstant, slotOf } from './places';
+import type { InterestProfile } from './interests';
+import { ideaKey, isMealIdea } from './wishes';
+import { addDays, diffDays } from './dates';
+import { outdoorScore, type DayWeather } from './weather';
+import type { ISODate, InterestTheme, TimeZone } from './types';
+
+const MINUTE = 60_000;
+/** Battement entre deux activités (trajet), en minutes. */
+export const GAP_MINUTES = 30;
+/** Pas d'activité dans les 2 h qui précèdent un transport de départ (le dernier jour). */
+export const DEPARTURE_MARGIN_MINUTES = 120;
+/** Durée par défaut d'une envie sans durée connue. */
+export const DEFAULT_WISH_MINUTES = 120;
+
+type Window = 'morning' | 'afternoon' | 'evening';
+const WINDOWS: Record<Window, { start: number; end: number }> = {
+  morning: { start: 9 * 60 + 30, end: 12 * 60 + 30 },
+  afternoon: { start: 14 * 60, end: 18 * 60 + 30 },
+  evening: { start: 21 * 60, end: 23 * 60 + 30 },
+};
+const MEALS = {
+  lunch: { start: 12 * 60 + 30, end: 14 * 60 },
+  dinner: { start: 19 * 60 + 30, end: 21 * 60 },
+} as const;
+export type MealKind = keyof typeof MEALS;
+
+// Envies qui se font le soir (comparées sur `ideaKey`, mots entiers).
+const EVENING_WORDS = ['concert', 'spectacle', 'cabaret', 'opera', 'theatre', 'bar', 'bars', 'cocktail', 'cocktails', 'boite', 'club', 'soiree', 'karaoke', 'casino', 'nuit'];
+
+/** Envie à faire en soirée (concert, bar, spectacle…). */
+export function isEveningWish(title: string): boolean {
+  const key = ` ${ideaKey(title)} `;
+  return EVENING_WORDS.some((word) => key.includes(` ${word} `));
+}
+
+export interface DraftWish {
+  /** `place:<id>` ou `idea:<clé>`. */
+  key: string;
+  title: string;
+  /** Nombre de personnes qui la veulent. */
+  votes: number;
+  outdoor: boolean | null;
+  durationMin: number | null;
+  point: GeoPoint | null;
+  /** Se fait à table : remplit un déjeuner ou un dîner. */
+  meal?: boolean;
+}
+
+export interface DraftInput {
+  days: readonly ISODate[];
+  timezone: TimeZone;
+  /** Événements déjà au programme (ceux que la personne voit). */
+  events: readonly SlotEvent[];
+  weather: readonly DayWeather[];
+  wishes: readonly DraftWish[];
+  /** Réserver déjeuner et dîner (par défaut oui). */
+  meals?: boolean;
+}
+
+export type DraftReason = 'niceWeather' | 'shelter' | 'nearby' | null;
+
+export type DraftSlot =
+  | { kind: 'wish'; day: ISODate; startsAt: string; endsAt: string; wish: DraftWish; reason: DraftReason }
+  /** `wish` : l'envie « à table » qui remplit ce repas ; `null` : restaurant à choisir. */
+  | { kind: 'meal'; day: ISODate; startsAt: string; endsAt: string; meal: MealKind; wish: DraftWish | null };
+
+export interface DraftDay {
+  day: ISODate;
+  weather: DayWeather | null;
+  slots: DraftSlot[];
+}
+
+export interface ProgramDraft {
+  days: DraftDay[];
+  /** Envies sans place (voyage trop court, journées déjà pleines). */
+  leftOver: DraftWish[];
+}
+
+interface DayState {
+  day: ISODate;
+  weather: DayWeather | null;
+  busy: Busy[];
+  notBefore: number | null;
+  notAfter: number | null;
+  slots: DraftSlot[];
+  points: GeoPoint[];
+}
+
+function departureLimit(day: ISODate, lastDay: ISODate, tz: TimeZone, events: readonly SlotEvent[]): number | null {
+  if (day !== lastDay) return null;
+  let earliest: number | null = null;
+  for (const event of events) {
+    if (!isTransport(event.type) || slotOf(event.startsAt, tz).day !== day) continue;
+    const start = Date.parse(event.startsAt);
+    if (!Number.isNaN(start) && (earliest === null || start < earliest)) earliest = start;
+  }
+  return earliest === null ? null : earliest - DEPARTURE_MARGIN_MINUTES * MINUTE;
+}
+
+function isFree(state: DayState, start: number, end: number): boolean {
+  if (state.notBefore !== null && start < state.notBefore) return false;
+  if (state.notAfter !== null && end > state.notAfter) return false;
+  return !state.busy.some((item) => start < item.end && item.start < end);
+}
+
+/** Premier début libre dans la plage `window` pour `minutes` minutes, ou `null`. */
+function findStart(state: DayState, range: { start: number; end: number }, minutes: number, tz: TimeZone): number | null {
+  for (let at = range.start; at + minutes <= range.end; at += 30) {
+    const start = Date.parse(slotInstant(state.day, at, tz));
+    if (Number.isNaN(start)) return null;
+    if (isFree(state, start, start + minutes * MINUTE)) return start;
+  }
+  return null;
+}
+
+function centroid(points: readonly GeoPoint[]): GeoPoint | null {
+  if (points.length === 0) return null;
+  return {
+    latitude: points.reduce((sum, point) => sum + point.latitude, 0) / points.length,
+    longitude: points.reduce((sum, point) => sum + point.longitude, 0) / points.length,
+  };
+}
+
+function dayScore(state: DayState, wish: DraftWish, index: number): number {
+  let score = -state.slots.filter((slot) => slot.kind === 'wish').length * 1.5 - index * 0.01;
+  const weather = outdoorScore(state.weather);
+  if (wish.outdoor === true) score += weather * 4;
+  if (wish.outdoor === false) score += (3 - weather) * 1.5;
+  const center = centroid(state.points);
+  if (wish.point && center) {
+    const km = haversineMeters(wish.point, center) / 1000;
+    score += km <= 2 ? 4 : -Math.min(km, 10) * 0.4;
+  }
+  return score;
+}
+
+function reasonOf(state: DayState, wish: DraftWish): DraftReason {
+  const weather = outdoorScore(state.weather);
+  if (wish.outdoor === true && state.weather && weather >= 1.5) return 'niceWeather';
+  if (wish.outdoor === false && state.weather && weather < 1.5) return 'shelter';
+  const center = centroid(state.points);
+  if (wish.point && center && haversineMeters(wish.point, center) <= 2000) return 'nearby';
+  return null;
+}
+
+/**
+ * Jours à organiser : tout le voyage s'il n'a pas commencé ; pendant le voyage, à partir de
+ * demain (la journée en cours est déjà entamée). Vide si le voyage est fini.
+ */
+export function draftDays(startDate: ISODate, endDate: ISODate, today: ISODate): ISODate[] {
+  const first = today < startDate ? startDate : addDays(today, 1);
+  const count = diffDays(first, endDate) + 1;
+  return count > 0 ? Array.from({ length: Math.min(count, 60) }, (_, index) => addDays(first, index)) : [];
+}
+
+/** Brouillon de programme (voir les règles en tête du fichier). */
+export function draftProgram(input: DraftInput): ProgramDraft {
+  const { days, timezone: tz, events } = input;
+  if (days.length === 0) return { days: [], leftOver: [...input.wishes] };
+  const weatherOf = new Map(input.weather.map((item) => [item.day, item]));
+  const busy = events.map(busyOf).filter((item): item is Busy => !!item);
+  const arrival = arrivalInstant({ startDate: days[0], endDate: days[days.length - 1], timezone: tz }, events);
+  const states: DayState[] = days.map((day, index) => ({
+    day,
+    weather: weatherOf.get(day) ?? null,
+    busy: [...busy],
+    notBefore: index === 0 ? arrival : null,
+    notAfter: departureLimit(day, days[days.length - 1], tz, events),
+    slots: [],
+    points: [],
+  }));
+
+  const occupy = (state: DayState, start: number, end: number, gap: boolean) => {
+    const extra = gap ? GAP_MINUTES * MINUTE : 0;
+    state.busy.push({ start: start - extra, end: end + extra });
+  };
+
+  // Repas d'abord : ils réservent leur créneau (s'il est libre).
+  if (input.meals !== false) {
+    for (const state of states) {
+      for (const meal of Object.keys(MEALS) as MealKind[]) {
+        const range = MEALS[meal];
+        const start = Date.parse(slotInstant(state.day, range.start, tz));
+        const end = Date.parse(slotInstant(state.day, range.end, tz));
+        if (Number.isNaN(start) || Number.isNaN(end) || !isFree(state, start, end)) continue;
+        state.slots.push({ kind: 'meal', day: state.day, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString(), meal, wish: null });
+        occupy(state, start, end, false);
+      }
+    }
+  }
+
+  const ordered = [...input.wishes].sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title, 'fr'));
+  const leftOver: DraftWish[] = [];
+  for (const wish of ordered) {
+    if (wish.meal) continue;
+    const minutes = Math.min(Math.max(wish.durationMin ?? DEFAULT_WISH_MINUTES, 30), WINDOWS.afternoon.end - WINDOWS.afternoon.start);
+    const windows: Window[] = isEveningWish(wish.title) ? ['evening', 'afternoon'] : ['morning', 'afternoon'];
+    let best: { state: DayState; start: number; score: number } | null = null;
+    states.forEach((state, index) => {
+      for (const window of windows) {
+        const start = findStart(state, WINDOWS[window], minutes, tz);
+        if (start === null) continue;
+        const score = dayScore(state, wish, index);
+        if (!best || score > best.score) best = { state, start, score };
+        break;
+      }
+    });
+    if (!best) {
+      leftOver.push(wish);
+      continue;
+    }
+    const { state, start } = best as { state: DayState; start: number };
+    const end = start + minutes * MINUTE;
+    state.slots.push({
+      kind: 'wish',
+      day: state.day,
+      startsAt: new Date(start).toISOString(),
+      endsAt: new Date(end).toISOString(),
+      wish,
+      reason: reasonOf(state, wish),
+    });
+    occupy(state, start, end, true);
+    if (wish.point) state.points.push(wish.point);
+  }
+
+  // Envies « à table » ensuite : un repas encore libre, le jour où l'on est dans le quartier, plutôt le soir.
+  for (const wish of ordered) {
+    if (!wish.meal) continue;
+    let best: { slot: Extract<DraftSlot, { kind: 'meal' }>; score: number } | null = null;
+    states.forEach((state, index) => {
+      const center = centroid(state.points);
+      const tableCount = state.slots.filter((slot) => slot.kind === 'meal' && slot.wish).length;
+      for (const slot of state.slots) {
+        if (slot.kind !== 'meal' || slot.wish) continue;
+        let score = -tableCount * 2 - index * 0.01 + (slot.meal === 'dinner' ? 0.5 : 0);
+        if (wish.point && center) score += haversineMeters(wish.point, center) <= 2000 ? 4 : 0;
+        if (!best || score > best.score) best = { slot, score };
+      }
+    });
+    if (!best) {
+      leftOver.push(wish);
+      continue;
+    }
+    (best as { slot: Extract<DraftSlot, { kind: 'meal' }> }).slot.wish = wish;
+  }
+
+  return {
+    days: states.map((state) => ({
+      day: state.day,
+      weather: state.weather,
+      slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+    })),
+    leftOver,
+  };
+}
+
+const OUTDOOR_THEMES: readonly InterestTheme[] = ['nature', 'beaches', 'viewpoints', 'sport'];
+const INDOOR_THEMES: readonly InterestTheme[] = ['museums', 'art', 'wellness', 'shopping'];
+
+/** Ce que le catalogue sait d'un lieu (durée conseillée, thèmes), `null` pour un lieu inconnu. */
+export type PlaceInfo = (
+  placeId: string,
+) => { durationMin: number | null; themes: readonly InterestTheme[]; kind?: string } | null;
+
+/** Lieux où l'on va pour un repas (le marché ou le glacier restent des visites). */
+const MEAL_PLACE_KINDS: readonly string[] = ['restaurant', 'pizzeria'];
+
+/**
+ * Envies à placer, vues par une personne : les siennes (même privées) et celles que les autres ont
+ * partagées avec elle (`profilesForViewer`). Une envie compte autant de voix que de personnes qui
+ * l'ont. Une envie dont le titre est déjà au programme (événement visible) n'est pas reproposée.
+ */
+export function collectDraftWishes(
+  profiles: readonly InterestProfile[],
+  plannedTitles: readonly string[],
+  placeInfo: PlaceInfo,
+): DraftWish[] {
+  const planned = new Set(plannedTitles.map(ideaKey));
+  const byKey = new Map<string, { wish: DraftWish; voters: Set<string> }>();
+  const add = (wish: DraftWish, userId: string) => {
+    if (planned.has(ideaKey(wish.title))) return;
+    const entry = byKey.get(wish.key) ?? { wish, voters: new Set<string>() };
+    entry.voters.add(userId);
+    byKey.set(wish.key, entry);
+  };
+  for (const profile of profiles) {
+    for (const place of profile.wishes) {
+      const info = placeInfo(place.placeId);
+      const themes = info?.themes ?? [];
+      const outdoor = themes.some((theme) => OUTDOOR_THEMES.includes(theme))
+        ? true
+        : themes.some((theme) => INDOOR_THEMES.includes(theme))
+          ? false
+          : null;
+      add(
+        {
+          key: `place:${place.placeId}`,
+          title: place.name,
+          votes: 0,
+          outdoor,
+          durationMin: info?.durationMin ?? null,
+          point: { latitude: place.latitude, longitude: place.longitude },
+          meal: MEAL_PLACE_KINDS.includes(info?.kind ?? ''),
+        },
+        profile.userId,
+      );
+    }
+    for (const idea of profile.ideas ?? []) {
+      add(
+        {
+          key: `idea:${idea.key}`,
+          title: idea.title,
+          votes: 0,
+          outdoor: idea.outdoor,
+          durationMin: null,
+          point: null,
+          meal: isMealIdea(idea.title),
+        },
+        profile.userId,
+      );
+    }
+  }
+  return Array.from(byKey.values()).map(({ wish, voters }) => ({ ...wish, votes: voters.size }));
+}
