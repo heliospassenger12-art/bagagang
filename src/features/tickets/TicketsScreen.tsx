@@ -72,7 +72,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
         ]}
         ListHeaderComponent={
           <View style={{ marginBottom: spacing.md }}>
-            <EntryDocsCard destination={trip.destination} />
+            <EntryDocsCard tripId={tripId} destination={trip.destination} />
           </View>
         }
         ListEmptyComponent={

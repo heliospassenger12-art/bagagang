@@ -50,6 +50,17 @@ export function entryInfoFor(
   return rule ? { country: destination.country, rule } : null;
 }
 
+/** Papiers pour un pays choisi à la main (code « GB »), ou `null` s'il n'a pas de relevé. */
+export function entryInfoForCountry(country: string, rules: Readonly<Record<string, EntryRule>>): EntryInfo | null {
+  const rule = rules[country];
+  return rule ? { country, rule } : null;
+}
+
+/** Code pays de la destination tapée, si la ville est connue (« Londres » → « GB »). */
+export function destinationCountry(destinationText: string, destinations: readonly Destination[]): string | null {
+  return findDestination(destinationText, destinations)?.country ?? null;
+}
+
 /** Une démarche en ligne est-elle à faire avant le départ ? */
 export function needsAuthorization(info: EntryInfo | null): boolean {
   return Boolean(info?.rule.authorization);

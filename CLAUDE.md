@@ -248,7 +248,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
-  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
+  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`, « Documents légaux » toujours en premier), icône pleine
   colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`. Participants : pastilles sur la photo, sous
   les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
   l'appel de groupe reste dans le chat).
@@ -260,8 +260,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Papiers d'entrée (`src/domain/entryRules.ts`, `src/data/entryRules.ts`, `src/features/entry/`) : pour un voyageur
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
-  Fenêtre ouverte juste après « Créer le voyage » (`?papers=1`), carte permanente en tête de Billets. Pays sans
-  relevé, France ou ville inconnue : rien n'est affiché. Ne jamais compléter de mémoire.
+  Fenêtre ouverte juste après « Créer le voyage » (`?papers=1`) ; page « Documents légaux » (`/trip/<id>/documents`,
+  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la tuile rose fluo
+  (`tileColors.flash`) TOUJOURS en tête de la grille, et par une carte en tête de Billets. Pays sans relevé ou ville
+  inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
   `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`
   « Une première envie ? » (`TripStartScreen`) ; chaque étape se passe. Ensuite, UNE suggestion à la fois sur la page

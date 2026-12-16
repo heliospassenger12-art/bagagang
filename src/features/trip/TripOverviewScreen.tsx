@@ -45,7 +45,7 @@ import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
 /** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
-type TileIcon = 'calendar' | 'bulb' | 'ticket' | 'map' | 'compass' | 'navigate' | 'heart' | 'mail' | 'film' | 'cloud-done';
+type TileIcon = 'document-text' | 'calendar' | 'bulb' | 'ticket' | 'map' | 'compass' | 'navigate' | 'heart' | 'mail' | 'film' | 'cloud-done';
 
 const COVER_HEIGHT = 264;
 
@@ -103,8 +103,10 @@ export function TripOverviewScreen() {
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
   // `fill` : couleur de l'intérieur de l'icône (null = couleur principale, ex. la flèche des transports).
-  type Tile = { icon: TileIcon; fill: TileColor | null; title: string; hint: string; href: string; testID: string };
+  // `flash` : tuile entière en couleur vive (« Documents légaux », à retrouver d'un coup d'œil).
+  type Tile = { icon: TileIcon; fill: TileColor | null; title: string; hint: string; href: string; testID: string; flash?: boolean };
   const TILES: Record<TripTile, Tile> = {
+    documents: { icon: 'document-text', fill: 'flash', flash: true, title: t('entry.screenTitle'), hint: t('entry.tileHint'), href: `/trip/${tripId}/documents`, testID: 'open-documents' },
     planning: { icon: 'calendar', fill: 'white', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
     wishes: { icon: 'bulb', fill: 'yellow', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
     tickets: { icon: 'ticket', fill: 'orange', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
@@ -211,17 +213,31 @@ export function TripOverviewScreen() {
                 padding="sm"
                 onPress={() => router.push(tile.href)}
                 accessibilityLabel={`${tile.title}. ${tile.hint}`}
-                style={styles.tile}
+                style={[styles.tile, tile.flash ? { backgroundColor: tileColors.flash } : null]}
                 testID={tile.testID}>
                 <View style={[styles.tileInner, { gap: spacing.xs }]}>
-                  <View style={[styles.entryIcon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-                    {/* Icône pleine colorée, puis son contour par-dessus dans la couleur principale. */}
-                    <View style={styles.tileGlyph}>
-                      <Icon name={tile.icon} size={24} color={tile.fill ? tileColors[tile.fill] : colors.primary} />
-                      <Icon name={`${tile.icon}-outline`} size={24} tone="primary" style={StyleSheet.absoluteFill} />
-                    </View>
+                  <View
+                    style={[
+                      styles.entryIcon,
+                      { backgroundColor: tile.flash ? tileColors.white : colors.primarySoft, borderRadius: radius.md },
+                    ]}>
+                    {tile.flash ? (
+                      <Icon name={tile.icon} size={24} color={tileColors.flash} />
+                    ) : (
+                      // Icône pleine colorée, puis son contour par-dessus dans la couleur principale.
+                      <View style={styles.tileGlyph}>
+                        <Icon name={tile.icon} size={24} color={tile.fill ? tileColors[tile.fill] : colors.primary} />
+                        <Icon name={`${tile.icon}-outline`} size={24} tone="primary" style={StyleSheet.absoluteFill} />
+                      </View>
+                    )}
                   </View>
-                  <Text variant="footnote" weight="semibold" align="center" numberOfLines={1} adjustsFontSizeToFit>
+                  <Text
+                    variant="footnote"
+                    weight={tile.flash ? 'bold' : 'semibold'}
+                    align="center"
+                    numberOfLines={tile.flash ? 2 : 1}
+                    adjustsFontSizeToFit={!tile.flash}
+                    style={tile.flash ? { color: tileColors.white } : null}>
                     {tile.title}
                   </Text>
                 </View>

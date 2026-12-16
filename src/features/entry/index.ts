@@ -2,3 +2,4 @@
 export { EntryDocsCard } from './EntryDocsCard';
 export { EntryDocsSheet, type EntryDocsSheetProps } from './EntryDocsSheet';
 export { useEntryInfo } from './useEntryInfo';
+export { EntryDocsContent } from './EntryDocsContent';

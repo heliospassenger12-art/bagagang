@@ -1,7 +1,7 @@
 import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
 import { ENTRY_RULES, ENTRY_RULES_CHECKED_ON } from '@/data/entryRules';
 
-import { entryInfoFor, needsAuthorization } from './entryRules';
+import { destinationCountry, entryInfoFor, entryInfoForCountry, needsAuthorization } from './entryRules';
 
 const OFFICIAL = [
   'https://www.diplomatie.gouv.fr/',
@@ -43,5 +43,12 @@ describe('papiers d’entrée', () => {
       }
     }
     expect(ENTRY_RULES_CHECKED_ON).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('choix d’un autre pays à la main', () => {
+    expect(destinationCountry('Lisbonne', DESTINATIONS)).toBe('PT');
+    expect(destinationCountry('Trifouilly', DESTINATIONS)).toBeNull();
+    expect(entryInfoForCountry('TH', ENTRY_RULES)?.rule.authorization?.name).toBe('TDAC');
+    expect(entryInfoForCountry('FR', ENTRY_RULES)).toBeNull();
   });
 });
