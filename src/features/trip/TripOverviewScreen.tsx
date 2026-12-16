@@ -5,7 +5,7 @@ import { Image, ScrollView, StyleSheet, View } from 'react-native';
 import { useRows } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
-import { countdownLabel, formatDateRange, timeZoneLabel, tripDurationDays } from '@/domain/dates';
+import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationDays, tripStatus } from '@/domain/dates';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { CallButton } from '@/features/calls';
@@ -15,6 +15,7 @@ import { memoriesPath } from '@/features/memories';
 import { OfflineBanner } from '@/features/offline';
 import { transportPath } from '@/features/transport';
 import { wantsTransportIdeas } from '@/domain/transport';
+import { MAIN_TILE_COUNT, orderedTripTiles, type TripTile } from '@/domain/tripTiles';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
@@ -101,25 +102,27 @@ export function TripOverviewScreen() {
   };
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
-  const allTiles: { icon: IconName; title: string; hint: string; href: string | null; testID: string }[] = [
-    { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
-    { icon: 'bulb-outline', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
-    { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
-    { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
-    { icon: 'compass-outline', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
-    ...(wantsTransportIdeas(trip)
-      ? [{ icon: 'navigate-outline' as IconName, title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' }]
-      : []),
-    { icon: 'heart-outline', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
-    { icon: 'mail-outline', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
-    { icon: 'film-outline', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
-    { icon: 'cloud-done-outline', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
-  ];
+  type Tile = { icon: IconName; title: string; hint: string; href: string | null; testID: string };
+  const TILES: Record<TripTile, Tile> = {
+    planning: { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
+    wishes: { icon: 'bulb-outline', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
+    tickets: { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
+    itinerary: { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
+    discover: { icon: 'compass-outline', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
+    transport: { icon: 'navigate-outline', title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' },
+    memories: { icon: 'heart-outline', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
+    postcards: { icon: 'mail-outline', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
+    montage: { icon: 'film-outline', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
+    offline: { icon: 'cloud-done-outline', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
+  };
+  // Avant, pendant, après le voyage : ce qui sert maintenant passe devant (src/domain/tripTiles.ts).
+  const status = tripStatus(trip, todayISO(new Date(), trip.timezone));
+  const allTiles: Tile[] = orderedTripTiles(status, wantsTransportIdeas(trip)).map((key) => TILES[key]);
   // Moins de choses à l'écran : l'essentiel d'abord, le reste derrière « Plus ».
   const tiles = showAllTiles
     ? [...allTiles, { icon: 'chevron-up' as IconName, title: t('trip.overview.less'), hint: t('trip.overview.lessHint'), href: null, testID: 'tiles-less' }]
     : [
-        ...allTiles.slice(0, MAIN_TILES),
+        ...allTiles.slice(0, MAIN_TILE_COUNT),
         { icon: 'ellipsis-horizontal' as IconName, title: t('trip.overview.more'), hint: t('trip.overview.moreHint'), href: null, testID: 'tiles-more' },
       ];
 
@@ -316,9 +319,6 @@ export function TripOverviewScreen() {
     </View>
   );
 }
-
-/** Raccourcis visibles d'entrée (le sixième est « Plus »). */
-const MAIN_TILES = 5;
 
 const styles = StyleSheet.create({
   inviteIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
