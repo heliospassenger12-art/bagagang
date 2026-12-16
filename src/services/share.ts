@@ -321,3 +321,12 @@ export async function clearShareCache(): Promise<void> {
     // le cache est de toute façon nettoyé par le système
   }
 }
+
+/** Texte copié par la personne (mail de réservation…), ou '' si rien ou si le téléphone refuse. */
+export async function readClipboardText(): Promise<string> {
+  try {
+    return (await Clipboard.getStringAsync()) ?? '';
+  } catch {
+    return '';
+  }
+}

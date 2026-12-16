@@ -5,36 +5,17 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { goBackOr, ticketsPath } from '@/features/planning/planDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import {
-  pickTicketDocument,
-  pickTicketImage,
-  scanBarcodeFromImage,
-  type DocumentResult,
-  type PickedDocument,
-} from '@/services/documents';
+import { pickTicketDocument, pickTicketImage, type DocumentResult, type PickedDocument } from '@/services/documents';
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
-import { passToTicketDraft, readPkpass } from '@/services/pkpass';
 import { Card, Divider, Icon, ListRow, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { TicketForm } from './TicketForm';
 import { WalletImportSheet } from './WalletImportSheet';
-import { detectFromImage, detectFromPass, detectFromPdf, emptyDetection, type TicketDetection } from './ticketModel';
+import { analyseTicket } from './analyseTicket';
+import { emptyDetection, type TicketDetection } from './ticketModel';
 
 type Source = 'document' | 'library' | 'camera';
-
-/** Regarde ce que le fichier importé nous apprend (code-barres, carte Wallet, nom du fichier). */
-async function analyse(document: PickedDocument): Promise<TicketDetection> {
-  if (document.fileKind === 'image') {
-    const barcode = await scanBarcodeFromImage(document.file);
-    return detectFromImage(barcode, document.fileName, new Date());
-  }
-  if (document.fileKind === 'pkpass') {
-    const pass = await readPkpass(document.file);
-    return detectFromPass(pass ? passToTicketDraft(pass) : null, pass?.barcode ?? null, document.fileName);
-  }
-  return detectFromPdf(document.fileName);
-}
 
 /** Ajout d'un billet : on choisit d'abord d'où il vient, puis on vérifie ce qui a été reconnu. */
 export default function NewTicketScreen() {
@@ -93,7 +74,7 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
       case 'ok': {
         dropPending();
         pendingFile.current = result.document.file;
-        const detected = await analyse(result.document);
+        const detected = await analyseTicket(result.document);
         setPicked(result.document);
         setDetection(detected);
         setStep('form');

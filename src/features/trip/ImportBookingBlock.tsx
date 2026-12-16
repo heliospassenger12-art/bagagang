@@ -1,0 +1,46 @@
+import { useState } from 'react';
+
+import { ImportBookingCard } from './ImportBookingCard';
+import { ImportBookingSheet } from './ImportBookingSheet';
+import { formPatchFrom, type PendingImport } from './importBookingModel';
+import type { TripFormValues } from './tripFormModel';
+
+export interface ImportBookingBlockProps {
+  values: TripFormValues;
+  fill: (changes: Partial<TripFormValues>) => void;
+  pending: PendingImport | null;
+  onChange: (pending: PendingImport | null) => void;
+}
+
+/** « Déjà réservé ? Importer » dans « Nouveau voyage » : le bouton (ou le résumé) et sa fenêtre. */
+export function ImportBookingBlock({ values, fill, pending, onChange }: ImportBookingBlockProps) {
+  const [open, setOpen] = useState(false);
+  // Nouvelle `key` à chaque ouverture : la fenêtre repart de l'import déjà validé.
+  const [opening, setOpening] = useState(0);
+  const show = () => {
+    setOpening((count) => count + 1);
+    setOpen(true);
+  };
+  return (
+    <>
+      <ImportBookingCard
+        pending={pending}
+        tripCurrency={values.baseCurrency}
+        onOpen={show}
+        onRemove={() => onChange(null)}
+      />
+      <ImportBookingSheet
+        key={opening}
+        visible={open}
+        initial={pending}
+        tripCurrency={values.baseCurrency}
+        onClose={() => setOpen(false)}
+        onUse={(next) => {
+          fill(formPatchFrom(next, values));
+          onChange(next);
+          setOpen(false);
+        }}
+      />
+    </>
+  );
+}

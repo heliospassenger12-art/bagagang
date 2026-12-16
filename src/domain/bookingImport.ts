@@ -1,0 +1,464 @@
+/**
+ * « Importer une réservation » : lit le texte d'un mail de confirmation collé par la personne
+ * (Airbnb, Booking, hôtel, vol, train…) et en tire ce qui y est ÉCRIT : dates, heures, prix,
+ * adresse, référence. Rien n'est deviné ni inventé : un champ introuvable reste vide, et tout
+ * est montré, modifiable, avant d'être enregistré.
+ *
+ * Logique pure (aucun import React/Expo), testée dans `bookingImport.test.ts`.
+ */
+import { isValidISODate, zonedWallTimeToUtc } from './dates';
+import { normalizeDestination, type Destination } from './destinations';
+import { getCurrency, toMinor } from './money';
+import type { CurrencyCode, ISODate } from './types';
+
+export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'other';
+
+export interface BookingDraft {
+  kind: BookingKind;
+  /** Nom du site ou de la compagnie, s'il est cité (« Airbnb »). */
+  provider: string;
+  startDate: ISODate | null;
+  endDate: ISODate | null;
+  /** Heure d'arrivée / de départ (« 15:00 »), seulement si elle est écrite. */
+  startTime: string | null;
+  endTime: string | null;
+  /** Prix total en unité mineure de `currency`. */
+  amountMinor: number | null;
+  currency: CurrencyCode | null;
+  address: string;
+  reference: string;
+}
+
+export function emptyBooking(): BookingDraft {
+  return {
+    kind: 'other',
+    provider: '',
+    startDate: null,
+    endDate: null,
+    startTime: null,
+    endTime: null,
+    amountMinor: null,
+    currency: null,
+    address: '',
+    reference: '',
+  };
+}
+
+/** Vrai quand le texte n'a rien donné d'utile. */
+export function isEmptyBooking(draft: BookingDraft): boolean {
+  return !draft.startDate && draft.amountMinor === null && !draft.address && !draft.reference;
+}
+
+// ---------------------------------------------------------------------------
+// Sorte de réservation et site
+// ---------------------------------------------------------------------------
+
+const PROVIDERS: readonly { name: string; pattern: RegExp; kind: BookingKind }[] = [
+  { name: 'Airbnb', pattern: /\bairbnb\b/i, kind: 'lodging' },
+  { name: 'Booking.com', pattern: /\bbooking\.com\b/i, kind: 'lodging' },
+  { name: 'Abritel', pattern: /\babritel\b/i, kind: 'lodging' },
+  { name: 'Vrbo', pattern: /\bvrbo\b/i, kind: 'lodging' },
+  { name: 'Expedia', pattern: /\bexpedia\b/i, kind: 'other' },
+  { name: 'Hotels.com', pattern: /\bhotels\.com\b/i, kind: 'lodging' },
+  { name: 'SNCF', pattern: /\bsncf\b/i, kind: 'train' },
+  { name: 'Trainline', pattern: /\btrainline\b/i, kind: 'train' },
+  { name: 'Ouigo', pattern: /\bouigo\b/i, kind: 'train' },
+  { name: 'Eurostar', pattern: /\beurostar\b/i, kind: 'train' },
+  { name: 'FlixBus', pattern: /\bflixbus\b/i, kind: 'bus' },
+  { name: 'BlaBlaCar', pattern: /\bblablacar\b/i, kind: 'car' },
+  { name: 'Air France', pattern: /\bair\s?france\b/i, kind: 'flight' },
+  { name: 'easyJet', pattern: /\beasyjet\b/i, kind: 'flight' },
+  { name: 'Ryanair', pattern: /\bryanair\b/i, kind: 'flight' },
+  { name: 'Transavia', pattern: /\btransavia\b/i, kind: 'flight' },
+  { name: 'Vueling', pattern: /\bvueling\b/i, kind: 'flight' },
+];
+
+const KIND_WORDS: readonly [BookingKind, RegExp][] = [
+  ['lodging', /\b(logement|h[ôo]tel|hotel|appartement|check[- ]?in|check[- ]?out|nuit(?:s|ée|ées)?|nights?|h[ôo]te|host|chambre|room|g[îi]te)\b/i],
+  ['flight', /\b(vol|flight|embarquement|boarding|a[ée]roport|airport|terminal)\b/i],
+  ['train', /\b(train|tgv|voiture \d+|coach \d+|gare)\b/i],
+  ['boat', /\b(ferry|bateau|travers[ée]e)\b/i],
+  ['bus', /\b(bus|autocar)\b/i],
+  ['car', /\b(location de voiture|car rental|v[ée]hicule)\b/i],
+];
+
+function detectKind(text: string): { kind: BookingKind; provider: string } {
+  const provider = PROVIDERS.find((entry) => entry.pattern.test(text));
+  if (provider && provider.kind !== 'other') return { kind: provider.kind, provider: provider.name };
+  const kind = KIND_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other';
+  return { kind, provider: provider?.name ?? '' };
+}
+
+// ---------------------------------------------------------------------------
+// Dates
+// ---------------------------------------------------------------------------
+
+const MONTHS: Record<string, number> = {
+  janvier: 1, janv: 1, jan: 1, january: 1,
+  fevrier: 2, fevr: 2, fev: 2, feb: 2, february: 2,
+  mars: 3, mar: 3, march: 3,
+  avril: 4, avr: 4, apr: 4, april: 4,
+  mai: 5, may: 5,
+  juin: 6, jun: 6, june: 6,
+  juillet: 7, juil: 7, jul: 7, july: 7,
+  aout: 8, aou: 8, aug: 8, august: 8,
+  septembre: 9, sept: 9, sep: 9, september: 9,
+  octobre: 10, oct: 10, october: 10,
+  novembre: 11, nov: 11, november: 11,
+  decembre: 12, dec: 12, december: 12,
+};
+const MONTH_NAMES = Object.keys(MONTHS).sort((a, b) => b.length - a.length).join('|');
+
+/** Lignes où une date n'est PAS celle du séjour (date de réservation, d'annulation, de paiement…). */
+const IGNORED_LINE =
+  /(r[ée]serv[ée]e? le|booked on|date de (la )?r[ée]servation|booking date|[ée]mis le|issued|envoy[ée]|sent on|annul|cancel|rembours|refund|paiement|payment|pay[ée]|paid|factur|invoice|n[ée]e? le|date of birth|expire)/i;
+const START_LINE = /(arriv[ée]e|check[- ]?in|du\b|from\b|aller|outbound|d[ée]part le|departure)/i;
+
+interface FoundDate {
+  date: ISODate;
+  line: number;
+}
+
+function pad(value: number): string {
+  return String(value).padStart(2, '0');
+}
+
+function makeDate(year: number, month: number, day: number): ISODate | null {
+  const iso = `${year}-${pad(month)}-${pad(day)}`;
+  return isValidISODate(iso) ? iso : null;
+}
+
+/** Année absente : la prochaine fois que ce jour arrive (aujourd'hui compris). */
+function withYear(month: number, day: number, year: number | null, today: ISODate): ISODate | null {
+  if (year !== null) return makeDate(year < 100 ? 2000 + year : year, month, day);
+  const thisYear = Number(today.slice(0, 4));
+  const candidate = makeDate(thisYear, month, day);
+  if (candidate && candidate >= today) return candidate;
+  return makeDate(thisYear + 1, month, day);
+}
+
+function plain(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function datesInLine(raw: string, today: ISODate): ISODate[] {
+  const line = plain(raw);
+  const found: { index: number; date: ISODate }[] = [];
+  const push = (index: number, date: ISODate | null) => {
+    if (date) found.push({ index, date });
+  };
+  const year = (text: string | undefined) => (text ? Number(text) : null);
+
+  // 2027-03-12
+  for (const m of line.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) {
+    push(m.index, makeDate(Number(m[1]), Number(m[2]), Number(m[3])));
+  }
+  // 12/03/2027, 12.03.27 (jour d'abord ; mois d'abord seulement si le jour ne peut pas être un mois)
+  for (const m of line.matchAll(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d{2})\b/g)) {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    const [day, month] = b > 12 && a <= 12 ? [b, a] : [a, b];
+    push(m.index, withYear(month, day, year(m[3]), today));
+  }
+  // 12 – 19 mars 2027, du 12 au 19 mars
+  const range = new RegExp(
+    `\\b(\\d{1,2})(?:er)?\\s*(?:-|–|—|au|to|a)\\s*(\\d{1,2})(?:er)?\\s+(${MONTH_NAMES})\\.?(?:\\s+(\\d{4}))?`,
+    'g',
+  );
+  const rangeSpans: [number, number][] = [];
+  for (const m of line.matchAll(range)) {
+    const month = MONTHS[m[3]];
+    push(m.index, withYear(month, Number(m[1]), year(m[4]), today));
+    push(m.index + 1, withYear(month, Number(m[2]), year(m[4]), today));
+    rangeSpans.push([m.index, m.index + m[0].length]);
+  }
+  const inRange = (index: number) => rangeSpans.some(([from, to]) => index >= from && index < to);
+  // 12 mars 2027, 12 march
+  const dayMonth = new RegExp(`\\b(\\d{1,2})(?:er|st|nd|rd|th)?\\s+(${MONTH_NAMES})\\b\\.?(?:\\s+(\\d{4}))?`, 'g');
+  for (const m of line.matchAll(dayMonth)) {
+    if (inRange(m.index)) continue;
+    push(m.index, withYear(MONTHS[m[2]], Number(m[1]), year(m[3]), today));
+  }
+  // March 12, 2027 / Mar 12
+  const monthDay = new RegExp(`\\b(${MONTH_NAMES})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4}))?`, 'g');
+  for (const m of line.matchAll(monthDay)) {
+    if (inRange(m.index)) continue;
+    push(m.index, withYear(MONTHS[m[1]], Number(m[2]), year(m[3]), today));
+  }
+  return found.sort((a, b) => a.index - b.index).map((entry) => entry.date);
+}
+
+function timeInLine(raw: string): string | null {
+  const line = plain(raw);
+  const m = /\b(\d{1,2})\s*(?::|h)\s*(\d{2})?\s*(am|pm)?\b/.exec(line) ?? /\b(\d{1,2})\s*(am|pm)\b/.exec(line);
+  if (!m) return null;
+  let hour = Number(m[1]);
+  const minute = m[2] && /^\d{2}$/.test(m[2]) ? Number(m[2]) : 0;
+  const suffix = m[3] ?? (m[2] === 'am' || m[2] === 'pm' ? m[2] : undefined);
+  if (suffix === 'pm' && hour < 12) hour += 12;
+  if (suffix === 'am' && hour === 12) hour = 0;
+  if (hour > 23 || minute > 59) return null;
+  return `${pad(hour)}:${pad(minute)}`;
+}
+
+/** Plus de 3 mois entre deux dates : ce n'est plus un même séjour. */
+const MAX_SPAN_DAYS = 92;
+
+function spanDays(from: ISODate, to: ISODate): number {
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
+}
+
+function detectDates(lines: readonly string[], today: ISODate) {
+  const all: FoundDate[] = [];
+  let start: FoundDate | null = null;
+  let end: FoundDate | null = null;
+  let startTime: string | null = null;
+  let endTime: string | null = null;
+
+  // Libellé seul (« Date de réservation ») : la date ignorée est sur la ligne suivante.
+  const ignored = new Set<number>();
+  lines.forEach((line, index) => {
+    if (IGNORED_LINE.test(line)) {
+      ignored.add(index);
+      if (!/\d/.test(line)) ignored.add(index + 1);
+    }
+  });
+
+  lines.forEach((line, index) => {
+    if (ignored.has(index)) return;
+    const dates = datesInLine(line, today);
+    const next = ignored.has(index + 1) ? '' : (lines[index + 1] ?? '');
+    for (const date of dates) all.push({ date, line: index });
+    // Libellé seul sur sa ligne (« Arrivée ») et date juste en dessous : cas fréquent des mails.
+    const labelled = dates.length ? dates : datesInLine(next, today);
+    // Heure sur la même ligne que la date, ou seule sur la ligne d'après (« 15:00 »).
+    const after = lines[index + (dates.length ? 1 : 2)] ?? '';
+    const timeSource = `${dates.length ? line : next} ${after.length <= 24 && !datesInLine(after, today).length ? after : ''}`;
+    if (!labelled.length) return;
+    if (!start && /(arriv[ée]e|check[- ]?in)/i.test(line)) {
+      start = { date: labelled[0], line: index };
+      startTime = timeInLine(timeSource.replace(/\d{1,2}[/.]\d{1,2}[/.]\d{2,4}/g, ''));
+    } else if (!end && /(d[ée]part|check[- ]?out)/i.test(line) && start) {
+      end = { date: labelled[0], line: index };
+      endTime = timeInLine(timeSource.replace(/\d{1,2}[/.]\d{1,2}[/.]\d{2,4}/g, ''));
+    }
+  });
+
+  // Les libellés « Arrivée » / « Départ » ont donné les deux dates.
+  const s = start as FoundDate | null;
+  const e = end as FoundDate | null;
+  if (s && e && e.date >= s.date && spanDays(s.date, e.date) <= MAX_SPAN_DAYS) {
+    return { startDate: s.date, endDate: e.date, startTime, endTime };
+  }
+
+  // Sinon : la première date du séjour, et la plus lointaine qui reste dans un même séjour.
+  if (!all.length) return { startDate: s?.date ?? null, endDate: null, startTime, endTime: null };
+  const first = s?.date ?? [...all].sort((a, b) => (a.date < b.date ? -1 : 1))[0].date;
+  const later = all.map((entry) => entry.date).filter((date) => date >= first && spanDays(first, date) <= MAX_SPAN_DAYS);
+  const last = later.sort().at(-1) ?? first;
+  const startLine = all.find((entry) => entry.date === first)?.line;
+  return {
+    startDate: first,
+    endDate: last !== first ? last : null,
+    startTime: startTime ?? (startLine !== undefined && START_LINE.test(lines[startLine]) ? timeInLine(lines[startLine]) : null),
+    endTime: null,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Prix
+// ---------------------------------------------------------------------------
+
+const SYMBOLS: readonly [RegExp, CurrencyCode][] = [
+  [/€|\beur\b|\beuros?\b/i, 'EUR'],
+  [/£|\bgbp\b/i, 'GBP'],
+  [/\bchf\b/i, 'CHF'],
+  [/\$\s?ca\b|\bcad\b|ca\$/i, 'CAD'],
+  [/\$\s?au\b|\baud\b|a\$/i, 'AUD'],
+  [/\busd\b|us\$|\$/i, 'USD'],
+  [/¥|\bjpy\b|\byen\b/i, 'JPY'],
+  [/\bmad\b|\bdh\b/i, 'MAD'],
+  [/\bczk\b|kč/i, 'CZK'],
+  [/\bpln\b|zł/i, 'PLN'],
+  [/\bdkk\b/i, 'DKK'],
+  [/\bnok\b/i, 'NOK'],
+  [/\bsek\b/i, 'SEK'],
+  [/\bhuf\b|\bft\b/i, 'HUF'],
+];
+
+const CURRENCY_TOKEN = String.raw`(?:€|£|¥|\$\s?ca|\$\s?au|ca\$|a\$|us\$|\$|eur(?:os?)?|gbp|chf|cad|aud|usd|jpy|yen|mad|dh|czk|kč|pln|zł|dkk|nok|sek|huf|ft)`;
+const NUMBER = String.raw`(\d{1,3}(?:[ \u00A0\u202F.,’']\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)`;
+const AMOUNT_AFTER = new RegExp(`${NUMBER}\\s*(${CURRENCY_TOKEN})(?![a-z])`, 'gi');
+const AMOUNT_BEFORE = new RegExp(`(${CURRENCY_TOKEN})\\s*${NUMBER}`, 'gi');
+const TOTAL_LINE = /(total|montant|prix|price|amount|pay[ée]|paid|tarif|à payer|due)/i;
+const NOT_TOTAL_LINE = /(par nuit|\/ ?nuit|per night|\/ ?night|x \d+ nuits?|caution|deposit|frais de m[ée]nage|cleaning|taxe|tax|r[ée]duction|discount|remise|annul|cancel)/i;
+
+function currencyOf(token: string): CurrencyCode | null {
+  return SYMBOLS.find(([pattern]) => pattern.test(token))?.[1] ?? null;
+}
+
+/** « 1 234,56 », « 1,234.56 », « 1.234 » → nombre (séparateur de milliers ou décimal selon la forme). */
+function readNumber(text: string): number | null {
+  const compact = text.replace(/[ \u00A0\u202F’']/g, '');
+  const lastComma = compact.lastIndexOf(',');
+  const lastDot = compact.lastIndexOf('.');
+  let normalized = compact;
+  if (lastComma !== -1 && lastDot !== -1) {
+    const decimal = lastComma > lastDot ? ',' : '.';
+    normalized = compact.split(decimal === ',' ? '.' : ',').join('').replace(',', '.');
+  } else if (lastComma !== -1 || lastDot !== -1) {
+    const separator = lastComma !== -1 ? ',' : '.';
+    const parts = compact.split(separator);
+    // Un seul séparateur suivi de 3 chiffres (« 1.234 », « 1,234 ») : ce sont des milliers.
+    normalized = parts.length > 2 || parts.at(-1)!.length === 3 ? parts.join('') : parts.join('.');
+  }
+  const value = Number(normalized);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+interface FoundAmount {
+  value: number;
+  currency: CurrencyCode;
+  total: boolean;
+}
+
+function detectAmount(lines: readonly string[]): { amountMinor: number | null; currency: CurrencyCode | null } {
+  const found: FoundAmount[] = [];
+  lines.forEach((line, index) => {
+    if (NOT_TOTAL_LINE.test(line)) return;
+    const previous = lines[index - 1] ?? '';
+    const total = TOTAL_LINE.test(line) || (TOTAL_LINE.test(previous) && !/\d/.test(previous));
+    const read = (numberText: string, token: string) => {
+      const value = readNumber(numberText);
+      const currency = currencyOf(token);
+      if (value !== null && currency) found.push({ value, currency, total });
+    };
+    for (const m of line.matchAll(AMOUNT_AFTER)) read(m[1], m[2]);
+    for (const m of line.matchAll(AMOUNT_BEFORE)) read(m[2], m[1]);
+  });
+  if (!found.length) return { amountMinor: null, currency: null };
+  // Le montant d'une ligne « Total » ; sinon le plus élevé (le total dépasse chaque ligne de détail).
+  const pool = found.some((entry) => entry.total) ? found.filter((entry) => entry.total) : found;
+  const best = pool.reduce((a, b) => (b.value > a.value ? b : a));
+  const { decimals } = getCurrency(best.currency);
+  const amountMinor = toMinor(Number(best.value.toFixed(decimals)), best.currency);
+  return amountMinor > 0 ? { amountMinor, currency: best.currency } : { amountMinor: null, currency: null };
+}
+
+// ---------------------------------------------------------------------------
+// Adresse et référence
+// ---------------------------------------------------------------------------
+
+const ADDRESS_LABEL = /^\s*(adresse|address|lieu|location|o[uù] (?:se trouve|loger)|emplacement)\s*[:：]?\s*(.*)$/i;
+const STREET =
+  /\b\d{1,4}\s?(bis|ter)?,?\s+(rue|avenue|av\.|boulevard|bd|place|chemin|all[ée]e|impasse|quai|route|cours|street|st\.?|road|rd\.?|lane|ave|via|viale|piazza|calle|carrer|avenida|rua|strasse|straße|str\.|gasse|plein|straat|ulica)\b/i;
+const STREET_FIRST = /\b(via|viale|piazza|calle|carrer|avenida|rua|rue)\s+[^\d,]{2,40}\s*,?\s*\d{1,4}\b/i;
+
+function cleanLine(line: string): string {
+  return line.replace(/\s+/g, ' ').replace(/^[\s\-–•·:]+|[\s\-–•·:]+$/g, '').trim();
+}
+
+function detectAddress(lines: readonly string[]): string {
+  for (let index = 0; index < lines.length; index += 1) {
+    const m = ADDRESS_LABEL.exec(lines[index]);
+    if (!m) continue;
+    const same = cleanLine(m[2]);
+    if (same.length >= 6) return same.slice(0, 160);
+    // Libellé seul : l'adresse est sur une ou deux lignes en dessous.
+    const below = [lines[index + 1], lines[index + 2]].map((line) => cleanLine(line ?? '')).filter(Boolean);
+    const first = below[0] ?? '';
+    if (first.length >= 6) {
+      const second = below[1] ?? '';
+      // Rue sur une ligne, code postal et ville sur la suivante.
+      const join = !first.includes(',') && /\b\d{4,5}\b/.test(second) && second.length < 60;
+      return (join ? `${first}, ${second}` : first).slice(0, 160);
+    }
+  }
+  const line = lines.find((entry) => STREET.test(entry) || STREET_FIRST.test(entry));
+  return line ? cleanLine(line).slice(0, 160) : '';
+}
+
+const REFERENCE =
+  /(code de confirmation|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9-]{3,19})\b/i;
+
+function detectReference(lines: readonly string[]): string {
+  for (let index = 0; index < lines.length; index += 1) {
+    const m = REFERENCE.exec(lines[index]);
+    if (m && /\d|^[A-Z]{5,8}$/.test(m[2])) return m[2].toUpperCase();
+    // Libellé seul, code sur la ligne suivante.
+    if (/(code de confirmation|confirmation code|r[ée]f[ée]rence|booking number|n° de r[ée]servation)\s*[:：]?\s*$/i.test(lines[index])) {
+      const next = cleanLine(lines[index + 1] ?? '');
+      if (/^[A-Z0-9][A-Z0-9-]{3,19}$/i.test(next) && /\d|^[A-Z]{5,8}$/.test(next)) return next.toUpperCase();
+    }
+  }
+  return '';
+}
+
+// ---------------------------------------------------------------------------
+// Ensemble
+// ---------------------------------------------------------------------------
+
+/** Lit un mail de réservation collé. `today` sert à compléter une date écrite sans année. */
+export function parseBooking(text: string, today: ISODate): BookingDraft {
+  const lines = text
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  if (!lines.length) return emptyBooking();
+  const joined = lines.join('\n');
+  return {
+    ...detectKind(joined),
+    ...detectDates(lines, today),
+    ...detectAmount(lines),
+    address: detectAddress(lines),
+    reference: detectReference(lines),
+  };
+}
+
+/**
+ * Ville connue citée dans l'adresse (d'abord) ou dans le texte (nom écrit avec une majuscule,
+ * en mot entier). `null` si aucune : la personne tape la destination elle-même.
+ */
+export function destinationIn(
+  address: string,
+  text: string,
+  list: readonly Destination[],
+): Destination | null {
+  const inAddress = normalizeDestination(address.replace(/[,;]/g, ' '));
+  const words = ` ${inAddress} `;
+  const byLength = [...list].sort((a, b) => b.name.length - a.name.length);
+  for (const destination of byLength) {
+    const names = [destination.name, ...(destination.aliases ?? [])].map(normalizeDestination);
+    if (names.some((name) => name.length >= 3 && words.includes(` ${name} `))) return destination;
+  }
+  for (const destination of byLength) {
+    const names = [destination.name, ...(destination.aliases ?? [])];
+    const found = names.some((name) => {
+      if (name.length < 4) return false;
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'u').test(text);
+    });
+    if (found) return destination;
+  }
+  return null;
+}
+
+/**
+ * Début et fin de l'événement du planning, dans le fuseau du voyage. Sans heure écrite dans le
+ * mail, le jour commence à 0 h et `timed` vaut `false` (pas de rappel à une heure inventée).
+ */
+export function bookingInstants(
+  draft: Pick<BookingDraft, 'startDate' | 'endDate' | 'startTime' | 'endTime'>,
+  timezone: string,
+): { startsAt: string; endsAt: string | null; timed: boolean } | null {
+  if (!draft.startDate) return null;
+  const at = (date: ISODate, time: string | null) => {
+    const [year, month, day] = date.split('-').map(Number);
+    const [hour, minute] = (time ?? '00:00').split(':').map(Number);
+    return zonedWallTimeToUtc({ year, month, day, hour, minute }, timezone);
+  };
+  const startsAt = at(draft.startDate, draft.startTime);
+  const endsAt = draft.endDate && draft.endDate >= draft.startDate ? at(draft.endDate, draft.endTime) : null;
+  return { startsAt, endsAt: endsAt && endsAt > startsAt ? endsAt : null, timed: draft.startTime !== null };
+}

@@ -62,6 +62,8 @@ export interface TripFormProps {
   compact?: boolean;
   /** Affiché en haut du formulaire (ex. : « Étape 1 sur 3 »). */
   intro?: ReactNode;
+  /** Sous l'intro : bloc qui peut lire et remplir le formulaire (« Importer une réservation »). */
+  top?: (form: { values: TripFormValues; fill: (changes: Partial<TripFormValues>) => void }) => ReactNode;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
   onSubmit: (values: TripFormValues) => Promise<void>;
 }
@@ -92,6 +94,7 @@ export function TripForm({
   submitLabel,
   compact = false,
   intro,
+  top,
   onSubmit,
 }: TripFormProps) {
   const theme = useTheme();
@@ -134,6 +137,14 @@ export function TripForm({
       ...COMMON_TIMEZONES.map((zone) => ({ value: zone.id, label: zone.label, subtitle: zone.id })),
     ];
   }, [initialValues.timezone]);
+
+  // Remplissage venu d'ailleurs (import) : les champs remplis ne sont plus en erreur.
+  const fill = (changes: Partial<TripFormValues>) => {
+    patch(changes);
+    for (const field of ['name', 'destination', 'startDate', 'endDate'] as const) {
+      if (field in changes) clearError(field);
+    }
+  };
 
   const setType = (type: TripType) => {
     patch(coverChosen ? { type } : { type, coverKey: COVER_BY_TRIP_TYPE[type] });
@@ -230,6 +241,7 @@ export function TripForm({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         {intro}
+        {top?.({ values, fill })}
         <TextField
           label={t('trip.form.name')}
           value={values.name}

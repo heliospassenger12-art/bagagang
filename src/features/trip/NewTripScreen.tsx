@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useTable } from '@/data/db';
@@ -12,9 +12,13 @@ import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
+import { importBooking } from '@/services/bookingImport';
+import { deleteFile } from '@/services/files';
 import { createTrip } from '@/services/trips';
 import { IconButton, ScreenHeader, useToast } from '@/ui';
 
+import { ImportBookingBlock } from './ImportBookingBlock';
+import { toImportInput, type PendingImport } from './importBookingModel';
 import { resolveParticipants } from './resolveParticipants';
 import { StartStepIntro } from './StartStepIntro';
 import { TripForm } from './TripForm';
@@ -43,6 +47,26 @@ export function NewTripScreen() {
     [me?.id],
   );
 
+  // « Déjà réservé ? Importer » : enregistré seulement avec le voyage.
+  const [pending, setPendingState] = useState<PendingImport | null>(null);
+  const pendingRef = useRef<PendingImport | null>(null);
+  const setPending = (next: PendingImport | null) => {
+    // Import retiré : ses billets copiés ne servent plus.
+    const kept = new Set(next?.tickets.map((ticket) => ticket.document.file) ?? []);
+    for (const ticket of pendingRef.current?.tickets ?? []) {
+      if (!kept.has(ticket.document.file)) void deleteFile(ticket.document.file);
+    }
+    pendingRef.current = next;
+    setPendingState(next);
+  };
+  // Fenêtre fermée sans créer le voyage : on ne laisse pas traîner les copies des billets.
+  useEffect(
+    () => () => {
+      for (const ticket of pendingRef.current?.tickets ?? []) void deleteFile(ticket.document.file);
+    },
+    [],
+  );
+
   if (!me || !initialValues) return <TripUnavailable />;
 
   const submit = async (values: TripFormValues) => {
@@ -64,6 +88,17 @@ export function NewTripScreen() {
       );
       // « Propre véhicule » : réglage à part (seul le créateur le choisit, ici c'est `me`).
       if (values.mobility !== 'ideas') await setTripMobility(trip.id, values.mobility, me.id);
+      const imported = pendingRef.current;
+      if (imported) {
+        // Les billets appartiennent désormais au voyage : plus rien à effacer en partant.
+        pendingRef.current = null;
+        try {
+          await importBooking(trip.id, toImportInput(imported, trip.baseCurrency), me.id);
+        } catch (error) {
+          console.warn('[import] réservation non ajoutée', error);
+          toast.show(t('trip.import.failed'), { tone: 'danger' });
+        }
+      }
       haptics.success();
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
       // Premier voyage guidé : étape 2 « Qui vient ? », puis 3 « Une première envie ? » (chacune se passe).
@@ -89,6 +124,7 @@ export function NewTripScreen() {
         lockedUserIds={[me.id]}
         compact
         intro={<StartStepIntro step={1} title={t('trip.start.whereTitle')} />}
+        top={({ values, fill }) => <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} />}
         submitLabel={t('trip.form.create')}
         onSubmit={submit}
       />
