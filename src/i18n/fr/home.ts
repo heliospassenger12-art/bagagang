@@ -2,7 +2,7 @@
 export const home = {
   title: 'Mes voyages',
   /** Phrase d'accroche (choisie par le propriétaire du projet). */
-  pitch: 'Dépenses, planning, photos : tout le groupe au même endroit.',
+  pitch: 'Le voyage entre potes, sans prise de tête.',
   subtitleAs: 'Voyages de {name}',
   settings: 'Réglages',
   memories: 'Souvenirs',
