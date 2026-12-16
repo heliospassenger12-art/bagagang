@@ -247,6 +247,19 @@ export function TripOverviewScreen() {
                 </View>
               );
             })}
+            <Divider inset={spacing.lg + 40 + spacing.md} />
+            <ListRow
+              title={t('account.invite.entry')}
+              left={
+                <View style={[styles.inviteIcon, { backgroundColor: colors.primarySoft }]}>
+                  <Icon name="person-add-outline" size={20} tone="primary" />
+                </View>
+              }
+              onPress={() => router.push(`/trip/${tripId}/invite`)}
+              accessibilityLabel={t('account.invite.entryA11y')}
+              chevron
+              testID="trip-invite"
+            />
           </Card>
 
           {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
@@ -295,6 +308,7 @@ export function TripOverviewScreen() {
 }
 
 const styles = StyleSheet.create({
+  inviteIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   flexShrink: { flexShrink: 1 },
   row: { flexDirection: 'row', alignItems: 'stretch' },

@@ -293,6 +293,18 @@ export function OnboardingScreen() {
           loading={busy === 'demo'}
           testID="onboarding-demo"
         />
+        <Button
+          title={t('account.join.entry')}
+          icon="enter-outline"
+          onPress={() => {
+            goHome();
+            router.push('/join');
+          }}
+          variant="ghost"
+          fullWidth
+          accessibilityLabel={t('account.join.entryA11y')}
+          testID="onboarding-join"
+        />
         <Button title={t('onboarding.ready.later')} onPress={goHome} variant="ghost" fullWidth testID="onboarding-later" />
       </View>
     );

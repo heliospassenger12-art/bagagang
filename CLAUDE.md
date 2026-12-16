@@ -94,7 +94,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Une table = une interface de `src/domain/types.ts` = une future table Postgres. Ne pas ajouter de champ sans mettre à jour `supabase/schema.sql`.
 - Montants : entiers en centimes (`amountMinor`). Dates : ISO UTC (`ISODateTime`) ou `YYYY-MM-DD` (`ISODate`).
 - Fichiers (photos, vidéos, billets) : chemins **relatifs** via `src/services/files.ts`. Jamais d'URI absolue en base.
-- `db.subscribe` / `db.applyRemote` sont les points de branchement du futur temps réel.
+- Synchro entre téléphones (`src/services/sync/`, `src/domain/sync.ts`, `src/data/syncState.ts`) : copie complète sur le
+  téléphone, file d'envoi (outbox) gardée hors ligne, lecture par `synced_at`, la modification la plus récente gagne.
+  Tables synchronisées : `SYNCED_TABLES` ; en ajouter une = mêmes colonnes dans `schema.sql` (test de parité dans
+  `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
+  en ligne qu'en son nom (`forbidden` avec « Je suis… »). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
+  renvoyé). Compte : `src/services/account.ts` (code par e-mail) ; réglages Supabase dans `.env` (clé publishable seulement).
+  Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
 ## Modèle privé / partagé (principe transversal, à respecter partout)
 

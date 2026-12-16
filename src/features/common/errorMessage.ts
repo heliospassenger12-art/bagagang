@@ -21,6 +21,10 @@ export function errorMessage(error: unknown, overrides: ErrorMessages = {}): str
       return t('common.errors.needsAuthor');
     case 'invalid':
       return t('common.errors.invalid');
+    case 'needs-account':
+      return t('common.errors.needsAccount');
+    case 'network':
+      return t('common.errors.network');
     default:
       return t('common.error');
   }

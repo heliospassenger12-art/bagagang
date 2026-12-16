@@ -2,8 +2,8 @@
 -- Escale — schéma Postgres (Supabase) du futur backend
 -- =============================================================================
 --
--- CE FICHIER N'EST PAS ENCORE EXÉCUTÉ : c'est la documentation de la prochaine
--- étape (synchronisation en ligne). Il reprend, table par table, les types de
+-- À COLLER UNE FOIS, EN ENTIER, dans « SQL Editor » de Supabase, puis « Run »
+-- (projet neuf). Il reprend, table par table, les types de
 -- `src/domain/types.ts` (noms en snake_case) et réécrit en SQL les règles
 -- privé / partagé de `src/domain/permissions.ts` :
 --
@@ -1185,6 +1185,161 @@ create policy profiles_delete on profiles for delete
   using (user_id = auth.uid());
 
 -- =============================================================================
+-- Synchronisation entre téléphones (version 0.2)
+-- =============================================================================
+-- L'app garde une copie complète sur le téléphone (elle marche sans réseau) et
+-- échange avec la base ce qui a changé (src/services/sync/).
+--
+-- 1. `synced_at` : l'heure, prise par le SERVEUR, de la dernière écriture d'une
+--    ligne. L'app demande « tout ce qui a changé depuis ma dernière visite »
+--    avec cette colonne (l'heure du téléphone peut être fausse). `updated_at`
+--    reste la date utilisée pour « le dernier qui écrit gagne ».
+-- 2. `sync_deletions` : une ligne supprimée ne peut plus être lue ; on garde
+--    donc une trace (table, identifiant, voyage) que les participants
+--    concernés lisent pour l'effacer chez eux.
+
+create or replace function set_synced_at() returns trigger
+language plpgsql as $$
+begin
+  new.synced_at := clock_timestamp();
+  return new;
+end;
+$$;
+
+create table sync_deletions (
+  id         bigint generated always as identity primary key,
+  table_name text not null,
+  -- Identifiant de la ligne supprimée (pour trip_members : la personne retirée).
+  row_id     uuid not null,
+  trip_id    uuid,
+  -- Qui a le droit de lire cette trace : les participants du voyage au moment
+  -- de la suppression (et la personne retirée, pour trip_members).
+  audience   uuid[] not null default '{}',
+  deleted_at timestamptz not null default clock_timestamp()
+);
+create index sync_deletions_at_idx on sync_deletions (deleted_at);
+alter table sync_deletions enable row level security;
+create policy sync_deletions_select on sync_deletions for select
+  using (auth.uid() = any (audience));
+
+create or replace function record_deletion() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  v_old jsonb := to_jsonb(old);
+  v_trip uuid;
+  v_row uuid;
+  v_audience uuid[];
+begin
+  v_trip := case tg_table_name when 'trips' then (v_old ->> 'id')::uuid else (v_old ->> 'trip_id')::uuid end;
+  v_row := case tg_table_name when 'trip_members' then (v_old ->> 'user_id')::uuid else (v_old ->> 'id')::uuid end;
+  if v_trip is not null then
+    v_audience := array(select user_id from trip_members where trip_id = v_trip);
+  elsif tg_table_name = 'users' then
+    v_audience := array(
+      select distinct theirs.user_id from trip_members mine
+      join trip_members theirs on theirs.trip_id = mine.trip_id
+      where mine.user_id = v_row);
+  else
+    v_audience := '{}';
+  end if;
+  -- La personne concernée est toujours prévenue (propriétaire, titulaire, personne retirée).
+  v_audience := v_audience || array_remove(array[
+    (v_old ->> 'owner_id')::uuid, (v_old ->> 'user_id')::uuid,
+    case tg_table_name when 'users' then v_row end], null);
+  insert into sync_deletions (table_name, row_id, trip_id, audience)
+  values (tg_table_name, v_row, v_trip, v_audience);
+  return old;
+end;
+$$;
+
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'users', 'trips', 'trip_members', 'checklists', 'checklist_items', 'expenses', 'albums', 'media',
+    'messages', 'subgroups', 'plan_events', 'tickets', 'postcards', 'montages', 'trip_interests', 'profiles'
+  ] loop
+    execute format('alter table %I add column synced_at timestamptz not null default clock_timestamp()', t);
+    execute format('create index %I on %I (synced_at)', t || '_synced_idx', t);
+    execute format('create trigger %I before insert or update on %I for each row execute function set_synced_at()',
+                   t || '_synced_at', t);
+    execute format('create trigger %I before delete on %I for each row execute function record_deletion()',
+                   t || '_record_deletion', t);
+  end loop;
+end;
+$$;
+
+-- --- Invitations -----------------------------------------------------------------
+-- Un participant crée un code (8 lettres et chiffres, sans 0/O ni 1/I) ; un ami
+-- connecté le saisit ou ouvre le lien, et rejoint le voyage.
+create table trip_invites (
+  code       text primary key check (code ~ '^[A-HJ-NP-Z2-9]{8}$'),
+  trip_id    uuid not null references trips (id) on delete cascade,
+  created_by uuid not null references users (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index trip_invites_trip_idx on trip_invites (trip_id);
+alter table trip_invites enable row level security;
+create policy trip_invites_select on trip_invites for select
+  using (is_trip_member(trip_id));
+create policy trip_invites_insert on trip_invites for insert
+  with check (created_by = auth.uid() and is_trip_member(trip_id));
+create policy trip_invites_delete on trip_invites for delete
+  using (is_trip_member(trip_id));
+
+-- Aperçu avant de rejoindre : nom, destination, dates et nombre de participants.
+-- Rien d'autre (ni prénoms, ni contenu) tant qu'on n'a pas rejoint.
+create or replace function invite_preview(p_code text)
+returns table (trip_id uuid, name text, destination text, start_date date, end_date date, member_count integer)
+language sql stable security definer set search_path = public as $$
+  select t.id, t.name, t.destination, t.start_date, t.end_date,
+         (select count(*)::integer from trip_members m where m.trip_id = t.id)
+  from trip_invites i join trips t on t.id = i.trip_id
+  where auth.uid() is not null and i.code = upper(btrim(p_code));
+$$;
+
+-- Rejoindre : ajoute la personne connectée aux participants (sans effet si elle y est déjà).
+create or replace function join_trip(p_code text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare
+  v_trip uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'not-signed-in';
+  end if;
+  select i.trip_id into v_trip from trip_invites i where i.code = upper(btrim(p_code));
+  if v_trip is null then
+    raise exception 'invite-not-found';
+  end if;
+  if not exists (select 1 from users where id = auth.uid()) then
+    raise exception 'no-user';
+  end if;
+  insert into trip_members (trip_id, user_id, position)
+  values (v_trip, auth.uid(), coalesce((select max(position) + 1 from trip_members where trip_id = v_trip), 0))
+  on conflict do nothing;
+  return v_trip;
+end;
+$$;
+
+revoke all on function invite_preview(text) from public;
+revoke all on function join_trip(text) from public;
+grant execute on function invite_preview(text) to authenticated;
+grant execute on function join_trip(text) to authenticated;
+
+-- Temps réel : la base prévient l'app dès qu'une ligne change (l'app va alors
+-- chercher les nouveautés). Les règles RLS s'appliquent : on n'est prévenu que
+-- pour ce que l'on voit. (La « publication » n'existe que chez Supabase.)
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    alter publication supabase_realtime add table
+      trips, trip_members, expenses, checklists, checklist_items, plan_events, tickets, messages, sync_deletions;
+  end if;
+end;
+$$;
+
+-- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
 -- * Supabase Storage : un « bucket » privé `escale`, chemins
@@ -1192,8 +1347,5 @@ create policy profiles_delete on profiles for delete
 --   avec des règles reprenant can_view de la ligne qui référence le fichier
 --   (album pour un média, billet pour un fichier de billet, participation au
 --   voyage pour une pièce du chat).
--- * Realtime : publier les tables ci-dessus ; les changements reçus passent par
---   `db.applyRemote` dans l'app. Realtime applique les règles RLS de lecture :
---   personne ne reçoit les changements d'un élément qu'il ne voit pas.
 -- * Diffusion vers les réseaux sociaux (`canBroadcastMedia`) : elle se fait
 --   depuis le téléphone, il n'y a donc pas de règle côté base.

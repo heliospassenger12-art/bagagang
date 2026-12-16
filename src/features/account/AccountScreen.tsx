@@ -1,0 +1,210 @@
+import { useState } from 'react';
+import { View } from 'react-native';
+
+import { useSession } from '@/data/session';
+import { useSyncState } from '@/data/syncState';
+import { t } from '@/i18n';
+import { isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
+import { syncNow } from '@/services/sync/engine';
+import {
+  Button,
+  Card,
+  confirm,
+  EmptyState,
+  Icon,
+  Screen,
+  ScreenHeader,
+  Text,
+  TextField,
+  useTheme,
+  useToast,
+} from '@/ui';
+
+import { loginErrorMessage } from './accountErrors';
+import { SyncStatusLine } from './SyncStatusLine';
+
+/**
+ * « Mon compte » : connexion par e-mail avec un code (pas de mot de passe),
+ * puis état de la synchronisation et déconnexion.
+ */
+export function AccountScreen() {
+  const accountEmail = useSyncState((state) => state.accountEmail);
+  const accountUserId = useSyncState((state) => state.accountUserId);
+  const available = isAccountAvailable();
+
+  return (
+    <Screen scroll keyboardAvoiding header={<ScreenHeader title={t('account.title')} back />} testID="account">
+      {!available ? (
+        <EmptyState icon="cloud-outline" title={t('account.soonTitle')} message={t('account.soonMessage')} />
+      ) : accountUserId ? (
+        <SignedIn email={accountEmail ?? ''} />
+      ) : (
+        <SignIn />
+      )}
+    </Screen>
+  );
+}
+
+function SignIn() {
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const deviceUserId = useSession((state) => state.deviceUserId);
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [error, setError] = useState<string | undefined>();
+  const [busy, setBusy] = useState(false);
+
+  const send = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      await sendLoginCode(email);
+      setStep('code');
+      setCode('');
+    } catch (failure) {
+      setError(loginErrorMessage(failure, 'email'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const verify = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(undefined);
+    try {
+      await verifyLoginCode(email, code);
+      toast.show(t('account.signedInToast'), { tone: 'success' });
+    } catch (failure) {
+      setError(loginErrorMessage(failure, 'code'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!deviceUserId) return null;
+
+  return (
+    <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
+      <View style={{ gap: spacing.xs }}>
+        <Text variant="title2" accessibilityRole="header">
+          {t('account.signedOutTitle')}
+        </Text>
+        <Text tone="secondary">{t('account.signedOutHint')}</Text>
+      </View>
+
+      {step === 'email' ? (
+        <>
+          <TextField
+            label={t('account.emailLabel')}
+            value={email}
+            onChangeText={setEmail}
+            placeholder={t('account.emailPlaceholder')}
+            error={error}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="send"
+            onSubmitEditing={() => void send()}
+            testID="account-email"
+          />
+          <Button
+            title={t('account.sendCode')}
+            icon="mail-outline"
+            onPress={() => void send()}
+            loading={busy}
+            disabled={email.trim().length === 0}
+            fullWidth
+            testID="account-send-code"
+          />
+        </>
+      ) : (
+        <>
+          <Text tone="secondary">{t('account.codeSent', { email: email.trim() })}</Text>
+          <TextField
+            label={t('account.codeLabel')}
+            value={code}
+            onChangeText={setCode}
+            placeholder="123456"
+            error={error}
+            keyboardType="number-pad"
+            autoComplete="one-time-code"
+            textContentType="oneTimeCode"
+            maxLength={10}
+            returnKeyType="done"
+            onSubmitEditing={() => void verify()}
+            testID="account-code"
+          />
+          <Button
+            title={t('account.verify')}
+            icon="checkmark"
+            onPress={() => void verify()}
+            loading={busy}
+            disabled={code.trim().length < 6}
+            fullWidth
+            testID="account-verify"
+          />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+            <Button title={t('account.resend')} variant="ghost" onPress={() => void send()} disabled={busy} testID="account-resend" />
+            <Button
+              title={t('account.otherEmail')}
+              variant="ghost"
+              onPress={() => {
+                setStep('email');
+                setError(undefined);
+              }}
+              disabled={busy}
+              testID="account-other-email"
+            />
+          </View>
+        </>
+      )}
+    </View>
+  );
+}
+
+function SignedIn({ email }: { email: string }) {
+  const { spacing } = useTheme();
+  const status = useSyncState((state) => state.status);
+
+  const leave = async () => {
+    const ok = await confirm({
+      title: t('account.signOutConfirmTitle'),
+      message: t('account.signOutConfirmMessage'),
+      confirmLabel: t('account.signOut'),
+      destructive: true,
+    });
+    if (ok) await signOut();
+  };
+
+  return (
+    <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
+      <Card>
+        <View style={{ gap: spacing.sm }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+            <Icon name="checkmark-circle" tone="success" />
+            <Text variant="headline">{t('account.signedIn')}</Text>
+          </View>
+          <Text tone="secondary" selectable testID="account-signed-in-email">
+            {email}
+          </Text>
+          <SyncStatusLine />
+        </View>
+      </Card>
+      <Button
+        title={t('account.syncNow')}
+        icon="sync-outline"
+        variant="secondary"
+        onPress={() => void syncNow()}
+        loading={status === 'syncing'}
+        fullWidth
+        testID="account-sync-now"
+      />
+      <Button title={t('account.signOut')} variant="ghost" onPress={() => void leave()} testID="account-sign-out" />
+    </View>
+  );
+}

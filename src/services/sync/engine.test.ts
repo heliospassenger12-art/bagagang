@@ -1,0 +1,311 @@
+/**
+ * Synchronisation entre deux téléphones, avec un faux serveur qui applique les mêmes règles que
+ * la base (`fakeRemote.ts`). Un seul programme joue les deux téléphones : on enregistre l'état de
+ * l'un (données, session, synchro) avant de passer à l'autre.
+ */
+import { db, useDbStore, type TableState } from '@/data/db';
+import { session, type SessionState } from '@/data/session';
+import { syncState, type SyncState } from '@/data/syncState';
+import { makeExpense, makeTrip } from '@/domain/testing';
+import type { Expense, ID, User } from '@/domain/types';
+import { linkAccount } from '@/services/account';
+import { ServiceError } from '@/services/errors';
+import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+
+import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
+import { createFakeServer, type FakeServer } from './fakeRemote';
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+jest.mock('expo-crypto', () => ({
+  getRandomBytes: (count: number) => Uint8Array.from({ length: count }, (_, i) => (i * 37 + 11) % 256),
+  randomUUID: () => '00000000-0000-4000-8000-000000000000',
+}));
+
+const LOCAL_A = 'a0000000-0000-4000-8000-00000000000a';
+const ALICE = 'a1111111-1111-4111-8111-111111111111';
+const LOCAL_B = 'b0000000-0000-4000-8000-00000000000b';
+const BRUNO = 'b2222222-2222-4222-8222-222222222222';
+const LEA = 'c3333333-3333-4333-8333-333333333333';
+const TRIP = 'd4444444-4444-4444-8444-444444444444';
+
+interface Device {
+  tables: TableState;
+  session: SessionState;
+  sync: SyncState;
+}
+
+function snapshot(): Device {
+  const state = useDbStore.getState();
+  const tables = {} as TableState;
+  db.tableNames().forEach((name) => {
+    (tables as Record<string, unknown>)[name] = state[name];
+  });
+  return { tables: structuredClone(tables), session: { ...session.get() }, sync: structuredClone(syncState.get()) };
+}
+
+function restore(device: Device): void {
+  db.replaceAll(structuredClone(device.tables));
+  session.reset();
+  session.set(device.session);
+  syncState.reset();
+  syncState.set(structuredClone(device.sync));
+  setRemoteForTests(device.sync.accountUserId ? server.as(device.sync.accountUserId) : null);
+}
+
+function person(id: ID, name: string, isSimulated = false): User {
+  const at = '2026-12-16T10:00:00.000Z';
+  return { id, createdAt: at, updatedAt: at, name, color: '#F2603F', isSimulated };
+}
+
+/** Un téléphone neuf dont la personne a fait l'accueil. */
+function newPhone(localId: ID, name: string): void {
+  db.reset();
+  session.reset();
+  syncState.reset();
+  db.insert('users', person(localId, name));
+  session.set({ deviceUserId: localId, currentUserId: localId, onboardingDone: true });
+}
+
+/** Connexion : le faux serveur « reconnaît » le compte, puis l'app relie le téléphone. */
+async function signIn(accountId: ID): Promise<void> {
+  setRemoteForTests(server.as(accountId));
+  await linkAccount(accountId, `${accountId.slice(0, 4)}@example.com`);
+  await settle();
+}
+
+async function settle(): Promise<void> {
+  await settleForTests();
+  await syncNow();
+  await settleForTests();
+}
+
+async function expectError(promise: Promise<unknown>, code: ServiceError['code']) {
+  await expect(promise).rejects.toMatchObject({ name: 'ServiceError', code });
+}
+
+function groupExpense(paidBy: ID, members: ID[], overrides: Partial<Expense> = {}): Expense {
+  const shares: Record<ID, number> = {};
+  members.forEach((id) => {
+    shares[id] = 3000 / members.length;
+  });
+  return makeExpense(paidBy, 3000, shares, { tripId: TRIP, ownerId: paidBy, visibility: 'group', ...overrides });
+}
+
+let server: FakeServer;
+
+beforeEach(() => {
+  server = createFakeServer();
+  setRemoteForTests(null);
+});
+
+afterEach(() => {
+  stopSync();
+  setRemoteForTests(undefined);
+});
+
+/** Alice crée un voyage sur son téléphone, se connecte et le met en ligne. */
+async function aliceSharesTrip(): Promise<Device> {
+  newPhone(LOCAL_A, 'Alice');
+  db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+  db.insert('expenses', groupExpense(LOCAL_A, [LOCAL_A], { id: 'e1000000-0000-4000-8000-000000000001', title: 'Dîner' }));
+  db.insert(
+    'expenses',
+    makeExpense(LOCAL_A, 500, { [LOCAL_A]: 500 }, {
+      id: 'e2000000-0000-4000-8000-000000000002',
+      tripId: TRIP,
+      ownerId: LOCAL_A,
+      visibility: 'private',
+      title: 'Souvenir perso',
+    }),
+  );
+  await signIn(ALICE);
+  await shareTripOnline(TRIP, ALICE);
+  await settle();
+  return snapshot();
+}
+
+describe('compte', () => {
+  it('relier le téléphone remplace l’identifiant local par celui du compte, partout', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    expect(session.get()).toMatchObject({ deviceUserId: ALICE, currentUserId: ALICE });
+    expect(db.get('users', LOCAL_A)).toBeUndefined();
+    expect(db.get('users', ALICE)?.name).toBe('Alice');
+    expect(db.get('trips', TRIP)).toMatchObject({ memberIds: [ALICE], createdBy: ALICE });
+    // Sa fiche est partie au serveur ; le voyage, lui, reste sur le téléphone tant qu'il n'est pas partagé.
+    expect(server.tables.users.get(ALICE)?.name).toBe('Alice');
+    expect(server.tables.trips.size).toBe(0);
+  });
+
+  it('refuse un autre compte que celui déjà relié', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    await signIn(ALICE);
+    syncState.set({ accountUserId: null });
+    await expectError(linkAccount(BRUNO, 'b@example.com'), 'forbidden');
+    expect(session.get().deviceUserId).toBe(ALICE);
+  });
+});
+
+describe('mettre un voyage en ligne', () => {
+  it('il faut être connecté, et agir en son nom', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await expectError(shareTripOnline(TRIP, LOCAL_A), 'needs-account');
+    await signIn(ALICE);
+    db.insert('users', person(LEA, 'Léa', true));
+    await expectError(shareTripOnline(TRIP, LEA), 'forbidden');
+  });
+
+  it('refuse un voyage avec des voyageurs de démonstration', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('users', person(LEA, 'Léa', true));
+    db.insert('trips', makeTrip({ id: TRIP, memberIds: [LOCAL_A, LEA], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    await expectError(shareTripOnline(TRIP, ALICE), 'invalid');
+    expect(syncState.isTripOnline(TRIP)).toBe(false);
+    expect(server.tables.trips.size).toBe(0);
+  });
+
+  it('envoie le voyage, son créateur et ses dépenses (la perso reste à son auteur)', async () => {
+    await aliceSharesTrip();
+    expect(server.tables.trips.get(TRIP)).toMatchObject({ name: 'Lisbonne', created_by: ALICE });
+    expect(server.members).toEqual([expect.objectContaining({ trip_id: TRIP, user_id: ALICE })]);
+    expect(server.tables.expenses.size).toBe(2);
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().status).toBe('idle');
+  });
+
+  it('les voyages non partagés ne partent jamais', async () => {
+    await aliceSharesTrip();
+    db.insert('trips', makeTrip({ id: 'f5555555-5555-4555-8555-555555555555', memberIds: [ALICE], createdBy: ALICE }));
+    await settle();
+    expect(server.tables.trips.size).toBe(1);
+  });
+});
+
+describe('deux téléphones', () => {
+  it('Bruno rejoint avec le code, voit le voyage et la dépense commune, pas la perso d’Alice', async () => {
+    const alice = await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    expect(code).toMatch(/^[A-HJ-NP-Z2-9]{8}$/);
+    expect(await createInvite(TRIP, ALICE)).toBe(code); // même code pour tout le monde
+
+    newPhone(LOCAL_B, 'Bruno');
+    await expectError(previewInvite(code, LOCAL_B), 'needs-account');
+    await signIn(BRUNO);
+    await expectError(previewInvite('ZZZZ2345', BRUNO), 'not-found');
+    expect(await previewInvite(code.toLowerCase(), BRUNO)).toMatchObject({ name: 'Lisbonne', member_count: 1 });
+
+    expect(await joinTripWithCode(`bagagang://rejoindre/${code}`, BRUNO)).toBe(TRIP);
+    expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
+    expect(db.get('users', ALICE)?.name).toBe('Alice');
+    const titles = db.list('expenses').map((row) => row.title);
+    expect(titles).toEqual(['Dîner']);
+    expect(syncState.isTripOnline(TRIP)).toBe(true);
+    // Ce que Bruno vient de recevoir ne repart pas au serveur.
+    expect(syncState.get().outbox).toEqual([]);
+
+    // Bruno ajoute une dépense, Alice la reçoit et voit Bruno parmi les participants.
+    db.insert('expenses', groupExpense(BRUNO, [ALICE, BRUNO], { id: 'e3000000-0000-4000-8000-000000000003', title: 'Taxi' }));
+    await settle();
+    const bruno = snapshot();
+
+    restore(alice);
+    await settle();
+    expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
+    expect(db.get('users', BRUNO)?.name).toBe('Bruno');
+    expect(
+      db
+        .list('expenses')
+        .map((row) => row.title)
+        .sort(),
+    ).toEqual(['Dîner', 'Souvenir perso', 'Taxi']);
+
+    // Alice corrige la dépense de Bruno (commune : tout participant peut), puis supprime le dîner.
+    const taxi = db.get('expenses', 'e3000000-0000-4000-8000-000000000003') as Expense;
+    db.update('expenses', taxi.id, { title: 'Taxi aéroport' });
+    db.remove('expenses', 'e1000000-0000-4000-8000-000000000001');
+    await settle();
+
+    restore(bruno);
+    await settle();
+    expect(db.list('expenses').map((row) => row.title)).toEqual(['Taxi aéroport']);
+  });
+
+  it('sans réseau, les changements attendent puis partent au retour du réseau', async () => {
+    await aliceSharesTrip();
+    server.offline = true;
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e4000000-0000-4000-8000-000000000004', title: 'Café' }));
+    await settle();
+    expect(syncState.get().outbox).toHaveLength(1);
+    expect(syncState.get().status).toBe('error');
+    expect(server.tables.expenses.has('e4000000-0000-4000-8000-000000000004')).toBe(false);
+
+    server.offline = false;
+    await settle();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().status).toBe('idle');
+    expect(server.tables.expenses.get('e4000000-0000-4000-8000-000000000004')?.title).toBe('Café');
+  });
+
+  it('un participant retiré perd le voyage sur son téléphone ; un voyage supprimé disparaît chez tous', async () => {
+    const alice = await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    const bruno = snapshot();
+
+    restore(alice);
+    await settle();
+    db.update('trips', TRIP, { memberIds: [ALICE] });
+    await settle();
+    expect(server.members.map((m) => m.user_id)).toEqual([ALICE]);
+
+    restore(bruno);
+    await settle();
+    expect(db.get('trips', TRIP)).toBeUndefined();
+    expect(db.list('expenses')).toEqual([]);
+    expect(syncState.isTripOnline(TRIP)).toBe(false);
+
+    restore(alice);
+    await settle();
+    db.list('expenses', (row) => row.tripId === TRIP).forEach((row) => db.remove('expenses', row.id));
+    db.remove('trips', TRIP);
+    await settle();
+    expect(server.tables.trips.size).toBe(0);
+    expect(syncState.get().onlineTripIds).toEqual([]);
+  });
+
+  it('un changement refusé par le serveur ne bloque pas les suivants', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await aliceSharesTrip();
+    // Montant incohérent forcé : le serveur le refuse (contrainte), on l'abandonne.
+    server.as = ((original) => (me: string) => {
+      const remote = original(me);
+      return {
+        ...remote,
+        async save(table, row) {
+          if (row.title === 'Refusée') {
+            const { RemoteFailure } = jest.requireActual<typeof import('./remote')>('./remote');
+            throw new RemoteFailure('check constraint', '23514', 400);
+          }
+          return remote.save(table, row);
+        },
+      };
+    })(server.as);
+    setRemoteForTests(server.as(ALICE));
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e5000000-0000-4000-8000-000000000005', title: 'Refusée' }));
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e6000000-0000-4000-8000-000000000006', title: 'Acceptée' }));
+    await settle();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().rejectedCount).toBe(1);
+    expect(server.tables.expenses.get('e6000000-0000-4000-8000-000000000006')?.title).toBe('Acceptée');
+    expect(warn).toHaveBeenCalledWith('[sync] changement refusé', expect.anything(), expect.anything());
+    warn.mockRestore();
+  });
+});

@@ -1,0 +1,130 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { View } from 'react-native';
+
+import { useSession } from '@/data/session';
+import { useSyncState } from '@/data/syncState';
+import { formatDateRange } from '@/domain/dates';
+import type { ISODate } from '@/domain/types';
+import { errorMessage } from '@/features/common/errorMessage';
+import { t, tn } from '@/i18n';
+import { joinTripWithCode, previewInvite } from '@/services/onlineTrips';
+import type { InvitePreview } from '@/services/sync/remote';
+import { Button, Card, EmptyState, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+
+/** « Rejoindre un voyage » : on tape (ou on reçoit par lien) le code d'un ami. */
+export function JoinTripScreen() {
+  const params = useLocalSearchParams<{ code?: string }>();
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const accountUserId = useSyncState((state) => state.accountUserId);
+  const deviceUserId = useSession((state) => state.deviceUserId);
+  const [input, setInput] = useState(typeof params.code === 'string' ? params.code : '');
+  const [preview, setPreview] = useState<InvitePreview | null>(null);
+  const [error, setError] = useState<string | undefined>();
+  const [busy, setBusy] = useState(false);
+
+  const header = <ScreenHeader title={t('account.join.title')} back />;
+
+  if (!accountUserId || accountUserId !== deviceUserId) {
+    return (
+      <Screen header={header} testID="join">
+        <EmptyState
+          icon="person-circle-outline"
+          title={t('account.join.entry')}
+          message={t('common.errors.needsAccount')}
+          actionLabel={t('account.invite.signIn')}
+          onAction={() => router.push('/account')}
+        />
+      </Screen>
+    );
+  }
+  const me = accountUserId;
+
+  const messages = { invalid: t('account.join.invalidCode'), 'not-found': t('account.join.notFound') };
+
+  const check = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(undefined);
+    setPreview(null);
+    try {
+      setPreview(await previewInvite(input, me));
+    } catch (failure) {
+      setError(errorMessage(failure, messages));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const join = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const tripId = await joinTripWithCode(input, me);
+      toast.show(t('account.join.joined'), { tone: 'success' });
+      router.replace(`/trip/${tripId}`);
+    } catch (failure) {
+      toast.show(errorMessage(failure, messages), { tone: 'danger' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Screen scroll keyboardAvoiding header={header} testID="join">
+      <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
+        <TextField
+          label={t('account.join.codeLabel')}
+          value={input}
+          onChangeText={(text) => {
+            setInput(text);
+            setPreview(null);
+          }}
+          placeholder={t('account.join.codePlaceholder')}
+          error={error}
+          autoCapitalize="characters"
+          autoCorrect={false}
+          returnKeyType="search"
+          onSubmitEditing={() => void check()}
+          testID="join-code"
+        />
+        {preview ? (
+          <>
+            <Card testID="join-preview">
+              <View style={{ gap: spacing.xs }}>
+                <Text variant="headline">
+                  {preview.name}
+                </Text>
+                {preview.destination ? <Text tone="secondary">{preview.destination}</Text> : null}
+                <Text variant="footnote" tone="secondary">
+                  {formatDateRange(preview.start_date as ISODate, preview.end_date as ISODate)}
+                  {' · '}
+                  {tn('account.join.participants', preview.member_count)}
+                </Text>
+              </View>
+            </Card>
+            <Button
+              title={t('account.join.join')}
+              icon="enter-outline"
+              onPress={() => void join()}
+              loading={busy}
+              fullWidth
+              testID="join-confirm"
+            />
+          </>
+        ) : (
+          <Button
+            title={t('account.join.check')}
+            icon="search-outline"
+            onPress={() => void check()}
+            loading={busy}
+            disabled={input.trim().length === 0}
+            fullWidth
+            testID="join-check"
+          />
+        )}
+      </View>
+    </Screen>
+  );
+}

@@ -45,6 +45,8 @@ export const common = {
     forbidden: 'Vous n’avez pas le droit de faire cela.',
     invalid: 'Vérifiez les informations saisies.',
     needsAuthor: 'Seul l’auteur peut faire cela.',
+    needsAccount: 'Connectez-vous d’abord à votre compte.',
+    network: 'Pas de réseau. Réessayez dans un instant.',
   },
   visibility: {
     private: 'Privé',

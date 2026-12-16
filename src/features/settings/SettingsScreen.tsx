@@ -7,6 +7,7 @@ import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { fullNameOf } from '@/domain/profile';
 import { session, useSession, type ThemePreference } from '@/data/session';
 import { MyPaypalRow } from '@/features/payments';
+import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
@@ -128,6 +129,8 @@ export function SettingsScreen() {
           </Card>
         </>
       ) : null}
+
+      <AccountRow />
 
       <DiscoverRadiusSetting />
 

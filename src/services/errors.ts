@@ -6,8 +6,10 @@
  * - `forbidden`    : l'utilisateur n'a pas le droit de faire cette action
  * - `invalid`      : données incohérentes (montant nul, titre vide…)
  * - `needs-author` : seul l'auteur d'un média peut le rendre visible par plus de monde
+ * - `needs-account`: il faut être connecté à son compte (partage en ligne)
+ * - `network`      : le serveur n'a pas répondu (pas de réseau) ; réessayer plus tard
  */
-export type ServiceErrorCode = 'not-found' | 'forbidden' | 'invalid' | 'needs-author';
+export type ServiceErrorCode = 'not-found' | 'forbidden' | 'invalid' | 'needs-author' | 'needs-account' | 'network';
 
 export class ServiceError extends Error {
   readonly code: ServiceErrorCode;

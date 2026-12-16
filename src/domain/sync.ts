@@ -1,0 +1,206 @@
+/**
+ * Synchronisation entre téléphones : la partie PURE (sans réseau), testée.
+ *
+ * - Conversion d'une ligne de l'app (camelCase) en ligne de la base Supabase
+ *   (snake_case) et retour.
+ * - Ordre d'envoi des changements en attente (un voyage avant ses dépenses…).
+ * - Remplacement de l'identifiant local de la personne par celui de son compte.
+ * - Codes d'invitation.
+ *
+ * Le moteur qui parle au serveur est dans `src/services/sync/`.
+ */
+import type { ID, TableName, Tables } from './types';
+
+/** Tables de l'app envoyées au serveur, dans l'ordre où il faut les créer. */
+export const SYNCED_TABLES = ['users', 'trips', 'expenses'] as const;
+export type SyncedTable = (typeof SYNCED_TABLES)[number];
+
+export function isSyncedTable(table: TableName): table is SyncedTable {
+  return (SYNCED_TABLES as readonly TableName[]).includes(table);
+}
+
+/** Nom de la table dans la base (`checklistItems` → `checklist_items`). */
+export function remoteTableName(table: TableName): string {
+  return camelToSnake(table);
+}
+
+export function camelToSnake(key: string): string {
+  return key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+}
+
+export function snakeToCamel(key: string): string {
+  return key.replace(/_([a-z0-9])/g, (_match, letter: string) => letter.toUpperCase());
+}
+
+/** Champs de l'app qui n'existent pas comme colonne (gardés ailleurs dans la base). */
+const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
+  // `Trip.memberIds` vit dans la table trip_members.
+  trips: ['memberIds'],
+};
+
+/** Colonnes numériques que la base peut renvoyer en texte (grands entiers, décimaux). */
+const NUMERIC_FIELDS: Partial<Record<TableName, readonly string[]>> = {
+  expenses: ['amountMinor', 'rateToBase'],
+};
+
+export type RemoteRow = Record<string, unknown>;
+
+/** Ligne de l'app → ligne de la base. `undefined` devient `null` (colonne vidée). */
+export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): RemoteRow {
+  const skip: readonly string[] = LOCAL_ONLY_FIELDS[table] ?? [];
+  const out: RemoteRow = {};
+  for (const [key, value] of Object.entries(row)) {
+    if (skip.includes(key)) continue;
+    out[camelToSnake(key)] = value === undefined ? null : value;
+  }
+  if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
+  return out;
+}
+
+/** Date et heure de la base (`…+00:00`) → format de l'app (`…Z`), pour comparer les dates entre elles. */
+export function normalizeTimestamp(value: unknown): unknown {
+  if (typeof value !== 'string') return value;
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? value : new Date(time).toISOString();
+}
+
+/**
+ * Ligne de la base → ligne de l'app. `synced_at` (propre à la synchro) est retiré. Pour un voyage,
+ * `memberIds` n'est pas dans la ligne : l'appelant le fournit (liste des participants).
+ */
+export function fromRemoteRow<K extends SyncedTable>(table: K, raw: RemoteRow, extra?: Partial<Tables[K]>): Tables[K] {
+  const numeric: readonly string[] = NUMERIC_FIELDS[table] ?? [];
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (key === 'synced_at') continue;
+    const camel = snakeToCamel(key);
+    if (key.endsWith('_at')) out[camel] = normalizeTimestamp(value);
+    else if (numeric.includes(camel) && value !== null) out[camel] = Number(value);
+    else out[camel] = value;
+  }
+  return { ...out, ...extra } as Tables[K];
+}
+
+/** Heure de dernière écriture côté serveur d'une ligne reçue (pour avancer le curseur). */
+export function syncedAtOf(raw: RemoteRow): string | null {
+  const value = normalizeTimestamp(raw.synced_at);
+  return typeof value === 'string' ? value : null;
+}
+
+/** Le plus récent de deux horodatages ISO (ou celui qui existe). */
+export function laterOf(a: string | null | undefined, b: string | null | undefined): string | null {
+  if (!a) return b ?? null;
+  if (!b) return a;
+  return a > b ? a : b;
+}
+
+/**
+ * Curseur de lecture avec une marge : une écriture commencée juste avant la dernière lecture peut
+ * n'apparaître qu'après. On relit donc la dernière minute (sans danger : appliquer deux fois la
+ * même ligne ne change rien).
+ */
+export function cursorWithMargin(cursor: string | null | undefined, marginMs = 60_000): string | null {
+  if (!cursor) return null;
+  const time = Date.parse(cursor);
+  return Number.isNaN(time) ? null : new Date(time - marginMs).toISOString();
+}
+
+// ---------------------------------------------------------------------------
+// Changements en attente d'envoi
+// ---------------------------------------------------------------------------
+
+export interface OutboxEntry {
+  table: SyncedTable;
+  id: ID;
+  op: 'upsert' | 'delete';
+  /** Numéro d'ordre : distingue deux modifications successives d'une même ligne. */
+  seq?: number;
+}
+
+export function outboxKey(entry: Pick<OutboxEntry, 'table' | 'id'>): string {
+  return `${entry.table}:${entry.id}`;
+}
+
+/** Ajoute un changement ; le dernier changement d'une même ligne remplace le précédent. */
+export function enqueue(outbox: readonly OutboxEntry[], entry: OutboxEntry): OutboxEntry[] {
+  const key = outboxKey(entry);
+  return [...outbox.filter((item) => outboxKey(item) !== key), entry];
+}
+
+/**
+ * Ordre d'envoi : d'abord les créations et modifications, des tables « parentes » vers les tables
+ * « enfants » (personne → voyage → dépense), puis les suppressions dans l'ordre inverse.
+ */
+export function orderOutbox(outbox: readonly OutboxEntry[]): OutboxEntry[] {
+  const rank = (table: SyncedTable) => SYNCED_TABLES.indexOf(table);
+  const upserts = outbox.filter((entry) => entry.op === 'upsert').sort((a, b) => rank(a.table) - rank(b.table));
+  const deletes = outbox.filter((entry) => entry.op === 'delete').sort((a, b) => rank(b.table) - rank(a.table));
+  return [...upserts, ...deletes];
+}
+
+/**
+ * Erreur du serveur : faut-il réessayer plus tard (réseau coupé, serveur indisponible) ou
+ * abandonner ce changement (refusé par les règles de la base : il ne passera jamais) ?
+ */
+export function remoteErrorAction(error: { code?: string | null; status?: number | null } | null): 'retry' | 'reject' {
+  if (!error) return 'retry';
+  const code = error.code ?? '';
+  // Codes Postgres : 42501 = droit refusé, 23xxx = contrainte, 22xxx = donnée invalide, P0001 = refus d'un déclencheur.
+  if (/^(42501|23\d{3}|22\d{3}|P0001)$/.test(code)) return 'reject';
+  const status = error.status ?? 0;
+  if (status === 401 || status === 403 || status === 409 || status === 422) return 'reject';
+  return 'retry';
+}
+
+// ---------------------------------------------------------------------------
+// Identifiant de compte
+// ---------------------------------------------------------------------------
+
+/**
+ * Remplace partout un identifiant par un autre (l'identifiant local de la personne devient celui de
+ * son compte). Les identifiants sont des UUID : une simple recherche-remplacement dans le texte est
+ * sûre (deux UUID différents ne se confondent jamais).
+ */
+export function replaceIdEverywhere<T>(data: T, oldId: ID, newId: ID): T {
+  if (oldId === newId) return data;
+  return JSON.parse(JSON.stringify(data).split(oldId).join(newId)) as T;
+}
+
+// ---------------------------------------------------------------------------
+// Invitations
+// ---------------------------------------------------------------------------
+
+/** Lettres et chiffres sans ambiguïté (ni 0/O, ni 1/I). */
+export const INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const INVITE_CODE_LENGTH = 8;
+
+/** Fabrique un code à partir d'octets aléatoires (au moins 8). */
+export function makeInviteCode(randomBytes: ArrayLike<number>): string {
+  let code = '';
+  for (let i = 0; i < INVITE_CODE_LENGTH; i += 1) {
+    code += INVITE_ALPHABET[(randomBytes[i] ?? 0) % INVITE_ALPHABET.length];
+  }
+  return code;
+}
+
+/**
+ * Code saisi ou collé → code propre, ou `null`. Accepte un lien complet (`…/rejoindre/ABCD2345`),
+ * les minuscules, les espaces et tirets. Un caractère hors de l'alphabet (0, O, 1, I) est refusé.
+ */
+export function parseInviteCode(input: string): string | null {
+  const fromLink = /rejoindre[/=]([A-Za-z0-9 -]+)/.exec(input);
+  const raw = (fromLink ? fromLink[1] : input).toUpperCase().replace(/[\s-]/g, '');
+  if (raw.length !== INVITE_CODE_LENGTH) return null;
+  for (const char of raw) if (!INVITE_ALPHABET.includes(char)) return null;
+  return raw;
+}
+
+/** Code affiché en deux groupes pour être dicté facilement : `ABCD-2345`. */
+export function formatInviteCode(code: string): string {
+  return `${code.slice(0, 4)}-${code.slice(4)}`;
+}
+
+/** Lien d'invitation qui ouvre l'app (schéma `bagagang`). */
+export function inviteAppLink(code: string): string {
+  return `bagagang://rejoindre/${code}`;
+}

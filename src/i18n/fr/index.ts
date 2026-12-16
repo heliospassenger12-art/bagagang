@@ -1,3 +1,4 @@
+import { account } from './account';
 import { airport } from './airport';
 import { albums } from './albums';
 import { arrival } from './arrival';
@@ -55,4 +56,5 @@ export const fr = {
   profile,
   airport,
   arrival,
+  account,
 } as const;

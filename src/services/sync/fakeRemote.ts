@@ -1,0 +1,226 @@
+/**
+ * Faux serveur en mémoire pour les tests : il imite Supabase et ses règles RLS essentielles
+ * (`supabase/schema.sql`) pour les tables synchronisées. `server.as(userId)` donne la vue d'une
+ * personne connectée ; `server.offline = true` simule une coupure de réseau.
+ *
+ * Ce fichier ne sert qu'aux tests (jamais importé par l'app).
+ */
+import type { RemoteRow } from '@/domain/sync';
+
+import { RemoteFailure, type InvitePreview, type Remote, type RemoteDeletion } from './remote';
+
+interface Member {
+  trip_id: string;
+  user_id: string;
+  position: number;
+  synced_at: string;
+}
+
+interface Deletion extends RemoteDeletion {
+  audience: string[];
+}
+
+export interface FakeServer {
+  tables: Record<'users' | 'trips' | 'expenses', Map<string, RemoteRow>>;
+  members: Member[];
+  invites: { code: string; trip_id: string; created_by: string }[];
+  deletions: Deletion[];
+  offline: boolean;
+  as(userId: string): Remote;
+}
+
+export function createFakeServer(): FakeServer {
+  let clock = Date.parse('2030-01-01T00:00:00.000Z');
+  const now = () => {
+    clock += 1;
+    return new Date(clock).toISOString();
+  };
+
+  const server: FakeServer = {
+    tables: { users: new Map(), trips: new Map(), expenses: new Map() },
+    members: [],
+    invites: [],
+    deletions: [],
+    offline: false,
+    as: (me) => remoteFor(me),
+  };
+
+  const isMember = (tripId: unknown, userId: string) =>
+    server.members.some((m) => m.trip_id === tripId && m.user_id === userId);
+  const membersOf = (tripId: string) => server.members.filter((m) => m.trip_id === tripId).map((m) => m.user_id);
+
+  function canSee(table: string, row: RemoteRow, me: string): boolean {
+    switch (table) {
+      case 'users':
+        return row.id === me || server.members.some((mine) => mine.user_id === me && isMember(mine.trip_id, row.id as string));
+      case 'trips':
+        return row.created_by === me || isMember(row.id, me);
+      case 'expenses':
+        return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
+      default:
+        return false;
+    }
+  }
+
+  function canInsert(table: string, row: RemoteRow, me: string): boolean {
+    if (table === 'users') return row.id === me;
+    if (table === 'trips') return row.created_by === me;
+    if (table === 'expenses') return row.owner_id === me && isMember(row.trip_id, me);
+    return false;
+  }
+
+  function canUpdate(table: string, row: RemoteRow, me: string): boolean {
+    if (table === 'users') return row.id === me;
+    if (table === 'trips') return isMember(row.id, me);
+    if (table === 'expenses') return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
+    return false;
+  }
+
+  function record(table_name: string, row_id: string, trip_id: string | null, extra: string[] = []) {
+    const audience = [...(trip_id ? membersOf(trip_id) : []), ...extra];
+    server.deletions.push({ table_name, row_id, trip_id, audience, deleted_at: now() });
+  }
+
+  function guard() {
+    if (server.offline) throw new RemoteFailure('Network request failed');
+  }
+
+  function tableOf(name: string): Map<string, RemoteRow> {
+    const table = server.tables[name as keyof FakeServer['tables']];
+    if (!table) throw new RemoteFailure(`table inconnue ${name}`, '42P01', 404);
+    return table;
+  }
+
+  const denied = () => new RemoteFailure('new row violates row-level security policy', '42501', 403);
+
+  function remoteFor(me: string): Remote {
+    return {
+      async save(name, row) {
+        guard();
+        const table = tableOf(name);
+        const id = row.id as string;
+        const current = table.get(id);
+        if (current) {
+          // Ligne invisible ou non modifiable : 0 ligne modifiée, puis la création est refusée (comme Supabase).
+          if (!canUpdate(name, current, me) || !canUpdate(name, { ...current, ...row }, me)) throw denied();
+          table.set(id, { ...current, ...row, updated_at: now(), synced_at: now() });
+          return;
+        }
+        if (!canInsert(name, row, me)) throw denied();
+        table.set(id, { ...row, synced_at: now() });
+        if (name === 'trips') server.members.push({ trip_id: id, user_id: me, position: 0, synced_at: now() });
+      },
+      async deleteByIds(name, ids) {
+        guard();
+        const table = tableOf(name);
+        for (const id of ids) {
+          const row = table.get(id);
+          if (!row) continue;
+          if (name === 'trips') {
+            if (row.created_by !== me) continue;
+            record('trips', id, id);
+            for (const [expenseId, expense] of server.tables.expenses) {
+              if (expense.trip_id === id) server.tables.expenses.delete(expenseId);
+            }
+            server.members = server.members.filter((m) => m.trip_id !== id);
+            server.invites = server.invites.filter((invite) => invite.trip_id !== id);
+          } else {
+            if (!canUpdate(name, row, me)) continue;
+            record(name, id, (row.trip_id as string | undefined) ?? null, [row.owner_id as string].filter(Boolean));
+          }
+          table.delete(id);
+        }
+      },
+      async selectSince(name, since, limit) {
+        guard();
+        const rows =
+          name === 'trip_members'
+            ? server.members.filter((m) => isMember(m.trip_id, me)).map((m) => ({ ...m }) as RemoteRow)
+            : [...tableOf(name).values()].filter((row) => canSee(name, row, me));
+        return rows
+          .filter((row) => !since || (row.synced_at as string) > since)
+          .sort((a, b) => ((a.synced_at as string) < (b.synced_at as string) ? -1 : 1))
+          .slice(0, limit);
+      },
+      async selectWhere(name, column, values) {
+        guard();
+        if (name === 'trip_members') {
+          return server.members
+            .filter((m) => isMember(m.trip_id, me) && values.includes(String(m[column as keyof Member])))
+            .map((m) => ({ ...m }) as RemoteRow);
+        }
+        if (name === 'trip_invites') {
+          return server.invites
+            .filter((invite) => isMember(invite.trip_id, me) && values.includes(String(invite[column as 'trip_id'])))
+            .map((invite) => ({ ...invite }) as RemoteRow);
+        }
+        return [...tableOf(name).values()].filter(
+          (row) => canSee(name, row, me) && values.includes(String(row[column])),
+        );
+      },
+      async insertMembers(rows) {
+        guard();
+        for (const row of rows) {
+          if (!isMember(row.trip_id, me)) throw denied();
+          if (!isMember(row.trip_id, row.user_id)) server.members.push({ ...row, synced_at: now() });
+        }
+      },
+      async deleteMember(tripId, userId) {
+        guard();
+        if (!isMember(tripId, me)) return;
+        const trip = server.tables.trips.get(tripId);
+        if (trip?.created_by === userId) throw new RemoteFailure('creator', 'P0001', 400);
+        if (!isMember(tripId, userId)) return;
+        record('trip_members', userId, tripId, [userId]);
+        server.members = server.members.filter((m) => !(m.trip_id === tripId && m.user_id === userId));
+      },
+      async deletionsSince(since, limit) {
+        guard();
+        return server.deletions
+          .filter((d) => d.audience.includes(me) && (!since || d.deleted_at > since))
+          .slice(0, limit)
+          .map(({ table_name, row_id, trip_id, deleted_at }) => ({ table_name, row_id, trip_id, deleted_at }));
+      },
+      async insertInvite(row) {
+        guard();
+        if (row.created_by !== me || !isMember(row.trip_id, me)) throw denied();
+        if (server.invites.some((invite) => invite.code === row.code)) throw new RemoteFailure('duplicate', '23505', 409);
+        server.invites.push(row);
+      },
+      async invitePreview(code): Promise<InvitePreview | null> {
+        guard();
+        const invite = server.invites.find((item) => item.code === code);
+        const trip = invite && server.tables.trips.get(invite.trip_id);
+        if (!trip) return null;
+        return {
+          trip_id: trip.id as string,
+          name: trip.name as string,
+          destination: trip.destination as string,
+          start_date: trip.start_date as string,
+          end_date: trip.end_date as string,
+          member_count: membersOf(trip.id as string).length,
+        };
+      },
+      async joinTrip(code) {
+        guard();
+        const invite = server.invites.find((item) => item.code === code);
+        if (!invite) throw new RemoteFailure('invite-not-found', 'P0001', 400);
+        if (!server.tables.users.has(me)) throw new RemoteFailure('no-user', 'P0001', 400);
+        if (!isMember(invite.trip_id, me)) {
+          server.members.push({
+            trip_id: invite.trip_id,
+            user_id: me,
+            position: membersOf(invite.trip_id).length,
+            synced_at: now(),
+          });
+        }
+        return invite.trip_id;
+      },
+      watch() {
+        return () => undefined;
+      },
+    };
+  }
+
+  return server;
+}

@@ -117,6 +117,14 @@ export function HomeScreen() {
             loading={loadingDemo}
             testID="load-demo"
           />
+          <Button
+            title={t('account.join.entry')}
+            onPress={() => router.push('/join')}
+            variant="ghost"
+            icon="enter-outline"
+            accessibilityLabel={t('account.join.entryA11y')}
+            testID="open-join"
+          />
         </View>
       </Screen>
     );
@@ -139,6 +147,16 @@ export function HomeScreen() {
         // Marge du bas : la dernière carte ne doit pas rester cachée sous le bouton flottant.
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: 120, gap: spacing.lg }}
         ListHeaderComponent={impersonating ? <SimulationBanner /> : undefined}
+        ListFooterComponent={
+          <Button
+            title={t('account.join.entry')}
+            onPress={() => router.push('/join')}
+            variant="ghost"
+            icon="enter-outline"
+            accessibilityLabel={t('account.join.entryA11y')}
+            testID="open-join"
+          />
+        }
         renderItem={({ item }) =>
           item.kind === 'header' ? (
             <SectionHeader title={item.title} style={styles.sectionHeader} />

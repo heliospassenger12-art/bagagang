@@ -5,7 +5,8 @@
  * - garde les rappels du téléphone alignés sur le planning de l'identité
  *   affichée (au démarrage, au retour dans l'app, au changement « Je suis… ») ;
  * - renvoie les messages du chat restés en attente ;
- * - ouvre le bon événement quand on touche une notification de rappel.
+ * - ouvre le bon événement quand on touche une notification de rappel ;
+ * - lance la synchronisation entre téléphones (si un compte est connecté).
  */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
@@ -14,9 +15,11 @@ import { AppState } from 'react-native';
 import { useStoresHydrated } from '@/data/hydration';
 import { useCurrentUserId } from '@/data/session';
 import { t } from '@/i18n';
+import { checkAccountSession } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
+import { startSync, stopSync } from '@/services/sync/engine';
 
 export function useBackgroundTasks(): void {
   const hydrated = useStoresHydrated();
@@ -52,5 +55,18 @@ export function useBackgroundTasks(): void {
       }
     });
     return () => subscription.remove();
+  }, [hydrated]);
+
+  // Synchronisation entre téléphones : vérifie la session du compte puis démarre.
+  useEffect(() => {
+    if (!hydrated) return undefined;
+    let stopped = false;
+    void checkAccountSession().then(() => {
+      if (!stopped) startSync();
+    });
+    return () => {
+      stopped = true;
+      stopSync();
+    };
   }, [hydrated]);
 }

@@ -202,3 +202,25 @@ l'aéroport » et « Je suis arrivé ». Repli si la compagnie interdit le parta
 Limite d'Apple, même AVEC un compte développeur : aucune app ne peut lire les cartes rangées dans Wallet, sauf celles
 qu'elle a créées. Pour aller plus vite plus tard (development build) : recevoir directement la carte via « Partager →
 BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Developer + serveur de signature, voir plus haut).
+
+## Partage entre téléphones (en cours, décembre 2026)
+
+Prêt dans le code : compte par code reçu par e-mail, voyages, participants et dépenses partagés entre
+téléphones (même hors ligne : les changements partent au retour du réseau), invitation par code ou lien.
+Le reste (billets, listes, planning, chat, photos) suit.
+
+**À faire par vous, une seule fois :**
+
+1. Supabase : créer le projet `bagagang` (région Europe).
+2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run**.
+3. Authentication > Emails > « Magic Link » : ajouter `{{ .Token }}` dans le texte (c'est le code à 6 chiffres).
+   Sans cela, l'e-mail ne contient qu'un lien et l'app ne peut pas se connecter.
+4. Project Settings > API : copier l'adresse du projet et la clé **publishable** (ou « anon »).
+5. Sur l'ordinateur : copier `.env.example` en `.env` et y coller ces deux valeurs.
+   Jamais la clé « secret » / « service_role », jamais le mot de passe de la base.
+6. Relancer `npx expo start`. Réglages > Compte : se connecter.
+
+**Comment ça marche (pour mémoire) :** chaque téléphone garde tout son voyage ; seuls les voyages pour lesquels on
+a créé une invitation partent en ligne. Un voyage avec des voyageurs de démonstration ne peut pas partir en ligne.
+En cas de modification au même moment, la plus récente gagne. Les règles de la base (RLS) décident de qui voit quoi :
+une dépense perso ne quitte jamais son auteur.

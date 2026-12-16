@@ -64,6 +64,8 @@ export interface Change<K extends TableName = TableName> {
   op: 'upsert' | 'delete';
   id: ID;
   row: Tables[K] | null;
+  /** Pour une suppression : la ligne telle qu'elle était (le moteur de synchro a besoin de son voyage). */
+  before?: Tables[K];
   at: ISODateTime;
   origin: 'local' | 'remote';
 }
@@ -137,9 +139,10 @@ export const db = {
   },
 
   remove<K extends TableName>(table: K, id: ID): void {
-    if (!db.get(table, id)) return;
+    const before = db.get(table, id);
+    if (!before) return;
     deleteRow(table, id);
-    emit({ table, op: 'delete', id, row: null, at: nowIso(), origin: 'local' });
+    emit({ table, op: 'delete', id, row: null, before, at: nowIso(), origin: 'local' });
   },
 
   /** Supprime toutes les lignes correspondant au filtre. Renvoie les lignes supprimées. */
@@ -157,9 +160,10 @@ export const db = {
     };
   },
 
-  /** Applique un changement venu du serveur (temps réel). Pas encore utilisé : prêt pour le backend. */
+  /** Applique un changement venu du serveur (moteur de synchro, `src/services/sync/`). Jamais renvoyé au serveur. */
   applyRemote<K extends TableName>(change: Omit<Change<K>, 'origin'>): void {
     if (change.op === 'delete') {
+      if (!db.get(change.table, change.id)) return;
       deleteRow(change.table, change.id);
     } else if (change.row) {
       const current = db.get(change.table, change.id) as BaseEntity | undefined;
@@ -168,6 +172,14 @@ export const db = {
       writeRow(change.table, change.row);
     }
     emit({ ...change, origin: 'remote' } as Change);
+  },
+
+  /**
+   * Remplace l'état complet des tables, sans prévenir les abonnés (utilisé une seule fois : quand le
+   * téléphone se relie à un compte, l'identifiant local de la personne devient celui du compte).
+   */
+  replaceAll(tables: TableState): void {
+    useDbStore.setState(tables, true);
   },
 
   /** Efface toutes les données (réglages > réinitialiser). */
