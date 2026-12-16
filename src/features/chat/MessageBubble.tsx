@@ -31,7 +31,8 @@ export interface MessageBubbleProps {
   /** Largeur maximale d'une vignette photo/vidéo. */
   maxMediaWidth: number;
   onLongPress: (message: ChatMessage) => void;
-  onToggleReaction: (message: ChatMessage, emoji: string) => void;
+  /** `liked` : cœur posé par un double tap (petite vibration « J'aime »). */
+  onToggleReaction: (message: ChatMessage, emoji: string, options?: { liked?: boolean }) => void;
   onOpenMedia: (message: ChatMessage) => void;
 }
 
@@ -75,7 +76,7 @@ function MessageBubbleBase({
   // Double tap sur la bulle : un cœur (jamais retiré par un double tap, voir `shouldAddHeart`).
   const lastTapAt = useRef<number | null>(null);
   const addHeart = () => {
-    if (shouldAddHeart(message, currentUserId)) onToggleReaction(message, DOUBLE_TAP_EMOJI);
+    if (shouldAddHeart(message, currentUserId)) onToggleReaction(message, DOUBLE_TAP_EMOJI, { liked: true });
   };
   const press = () => {
     const now = Date.now();

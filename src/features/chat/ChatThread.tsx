@@ -219,8 +219,10 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   };
 
   const toggleReaction = useCallback(
-    (message: ChatMessage, emoji: string) => {
-      haptics.selection();
+    (message: ChatMessage, emoji: string, options?: { liked?: boolean }) => {
+      // Double tap « J'aime » : vibration légère, bien sentie ; pastille touchée : simple clic.
+      if (options?.liked) haptics.light();
+      else haptics.selection();
       toggleMessageReaction(message.id, emoji, me.id).catch((error: unknown) => {
         toast.show(errorMessage(error, { forbidden: t('chat.errors.notMember') }), { tone: 'danger' });
       });
