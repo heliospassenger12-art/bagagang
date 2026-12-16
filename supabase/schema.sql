@@ -1431,6 +1431,37 @@ $$;
 revoke all on function use_ai_credit(uuid) from public, anon;
 grant execute on function use_ai_credit(uuid) to authenticated;
 
+-- --- Événements locaux (« Organiser le séjour ») ---------------------------------------
+-- La fonction serveur `evenements` (supabase/functions/evenements) interroge Ticketmaster avec la
+-- clé du propriétaire du projet (5 000 appels par jour pour toute l'app). 30 recherches par personne
+-- et par jour au plus, et seulement pour un voyage dont on est participant. Même principe que
+-- `ai_requests` : aucune règle de lecture, seule la fonction ci-dessous y touche.
+create table events_requests (
+  user_id uuid not null references users (id) on delete cascade,
+  day     date not null default current_date,
+  count   integer not null default 0 check (count >= 0),
+  primary key (user_id, day)
+);
+alter table events_requests enable row level security;
+
+create or replace function use_events_credit(p_trip_id uuid) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  used integer;
+begin
+  if me is null or not is_trip_member(p_trip_id, me) then
+    return false;
+  end if;
+  insert into events_requests (user_id, day, count) values (me, current_date, 1)
+  on conflict (user_id, day) do update set count = events_requests.count + 1
+  returning count into used;
+  return used <= 30;
+end;
+$$;
+revoke all on function use_events_credit(uuid) from public, anon;
+grant execute on function use_events_credit(uuid) to authenticated;
+
 -- --- Fichiers partagés (Supabase Storage) ------------------------------------------
 -- Bucket privé `escale`, chemins `<trip_id>/<chemin relatif de l'app>` (ex. `…/tickets/abc.pdf`).
 -- Déposer : participant du voyage. Lire : seulement si l'on VOIT une ligne qui cite ce fichier
@@ -1515,6 +1546,7 @@ begin
   delete from montages where owner_id = me;
   delete from trip_interests where owner_id = me;
   delete from ai_requests where user_id = me;
+  delete from events_requests where user_id = me;
   delete from media where author_id = me;
   foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'expenses'] loop
     execute format('delete from %I where owner_id = $1 and visibility = ''private''', t) using me;

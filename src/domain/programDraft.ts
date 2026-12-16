@@ -13,7 +13,10 @@
  * - déjeuner et dîner sont réservés (créneaux libres « à choisir ») : l'app n'invente aucun restaurant ;
  *   une envie « à table » (restaurant aimé, « Fruits de mer ») remplit un de ces repas, de préférence le
  *   dîner, un jour où l'on est déjà dans le quartier ;
- * - une envie qui ne trouve pas de place est rendue dans `leftOver`, jamais oubliée en silence.
+ * - une envie qui ne trouve pas de place est rendue dans `leftOver`, jamais oubliée en silence ;
+ * - les événements locaux choisis (concert, match…, `fixed`) ont une heure imposée : ils passent
+ *   avant tout le reste ; l'envie qu'ils réalisent n'est plus placée ailleurs ; s'ils tombent sur un
+ *   événement déjà prévu, ils sont rendus dans `clashes`.
  */
 import { arrivalInstant, busyOf, type Busy, type SlotEvent } from './freeSlot';
 import { haversineMeters, isTransport, type GeoPoint } from './itinerary';
@@ -76,6 +79,20 @@ const WINDOW_ORDER: Record<WishMoment, Window[]> = {
   evening: ['evening', 'afternoon'],
 };
 
+/** Événement local choisi (heure imposée, page officielle), voir src/domain/localEvents.ts. */
+export interface FixedEvent {
+  /** `event:<id>`. */
+  key: string;
+  title: string;
+  startsAt: string;
+  endsAt: string;
+  venue: string;
+  point: GeoPoint | null;
+  url: string;
+  /** L'envie qu'il réalise (elle n'est plus placée ailleurs), ou `null`. */
+  wishKey: string | null;
+}
+
 export interface DraftInput {
   days: readonly ISODate[];
   timezone: TimeZone;
@@ -85,6 +102,8 @@ export interface DraftInput {
   wishes: readonly DraftWish[];
   /** Réserver déjeuner et dîner (par défaut oui). */
   meals?: boolean;
+  /** Événements locaux choisis, à heure fixe. */
+  fixed?: readonly FixedEvent[];
 }
 
 export type DraftReason = 'niceWeather' | 'shelter' | 'nearby' | null;
@@ -92,7 +111,8 @@ export type DraftReason = 'niceWeather' | 'shelter' | 'nearby' | null;
 export type DraftSlot =
   | { kind: 'wish'; day: ISODate; startsAt: string; endsAt: string; wish: DraftWish; reason: DraftReason }
   /** `wish` : l'envie « à table » qui remplit ce repas ; `null` : restaurant à choisir. */
-  | { kind: 'meal'; day: ISODate; startsAt: string; endsAt: string; meal: MealKind; wish: DraftWish | null };
+  | { kind: 'meal'; day: ISODate; startsAt: string; endsAt: string; meal: MealKind; wish: DraftWish | null }
+  | { kind: 'event'; day: ISODate; startsAt: string; endsAt: string; event: FixedEvent };
 
 export interface DraftDay {
   day: ISODate;
@@ -104,6 +124,8 @@ export interface ProgramDraft {
   days: DraftDay[];
   /** Envies sans place (voyage trop court, journées déjà pleines). */
   leftOver: DraftWish[];
+  /** Événements choisis qui tombent sur un événement déjà prévu (ou hors des jours organisés). */
+  clashes: FixedEvent[];
 }
 
 interface DayState {
@@ -152,7 +174,7 @@ function centroid(points: readonly GeoPoint[]): GeoPoint | null {
 }
 
 function dayScore(state: DayState, wish: DraftWish, index: number): number {
-  let score = -state.slots.filter((slot) => slot.kind === 'wish').length * 1.5 - index * 0.01;
+  let score = -state.slots.filter((slot) => slot.kind !== 'meal').length * 1.5 - index * 0.01;
   const weather = outdoorScore(state.weather);
   if (wish.outdoor === true) score += weather * 4;
   if (wish.outdoor === false) score += (3 - weather) * 1.5;
@@ -186,7 +208,7 @@ export function draftDays(startDate: ISODate, endDate: ISODate, today: ISODate):
 /** Brouillon de programme (voir les règles en tête du fichier). */
 export function draftProgram(input: DraftInput): ProgramDraft {
   const { days, timezone: tz, events } = input;
-  if (days.length === 0) return { days: [], leftOver: [...input.wishes] };
+  if (days.length === 0) return { days: [], leftOver: [...input.wishes], clashes: [...(input.fixed ?? [])] };
   const weatherOf = new Map(input.weather.map((item) => [item.day, item]));
   const busy = events.map(busyOf).filter((item): item is Busy => !!item);
   const arrival = arrivalInstant({ startDate: days[0], endDate: days[days.length - 1], timezone: tz }, events);
@@ -205,7 +227,25 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     state.busy.push({ start: start - extra, end: end + extra });
   };
 
-  // Repas d'abord : ils réservent leur créneau (s'il est libre).
+  // Événements choisis d'abord : leur heure ne se discute pas.
+  const clashes: FixedEvent[] = [];
+  const done = new Set<string>();
+  const sortedFixed = [...(input.fixed ?? [])].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  for (const event of sortedFixed) {
+    const start = Date.parse(event.startsAt);
+    const end = Date.parse(event.endsAt);
+    const state = Number.isNaN(start) ? undefined : states.find((item) => item.day === slotOf(event.startsAt, tz).day);
+    if (!state || Number.isNaN(end) || end <= start || !isFree({ ...state, notBefore: null, notAfter: null }, start, end)) {
+      clashes.push(event);
+      continue;
+    }
+    state.slots.push({ kind: 'event', day: state.day, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString(), event });
+    occupy(state, start, end, true);
+    if (event.point) state.points.push(event.point);
+    if (event.wishKey) done.add(event.wishKey);
+  }
+
+  // Repas ensuite : ils réservent leur créneau (s'il est libre).
   if (input.meals !== false) {
     for (const state of states) {
       for (const meal of Object.keys(MEALS) as MealKind[]) {
@@ -219,7 +259,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     }
   }
 
-  const ordered = [...input.wishes].sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title, 'fr'));
+  const ordered = [...input.wishes].filter((wish) => !done.has(wish.key)).sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title, 'fr'));
   const leftOver: DraftWish[] = [];
   for (const wish of ordered) {
     if (wish.meal) continue;
@@ -281,6 +321,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
     })),
     leftOver,
+    clashes,
   };
 }
 

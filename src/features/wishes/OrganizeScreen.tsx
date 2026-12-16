@@ -6,10 +6,11 @@ import { useRows } from '@/data/db';
 import { useSyncState } from '@/data/syncState';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { applyHints, type WishHint } from '@/domain/aiHints';
-import { formatDayLong, formatTime, todayISO } from '@/domain/dates';
+import { formatDayLong, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
+import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
-import { collectDraftWishes, draftDays, draftProgram, type DraftSlot } from '@/domain/programDraft';
+import { collectDraftWishes, draftDays, draftProgram, type DraftSlot, type DraftWish, type FixedEvent } from '@/domain/programDraft';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
@@ -18,6 +19,7 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
 import { haptics } from '@/services/haptics';
+import { eventsSearchUrl, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { isBackendConfigured } from '@/services/sync/client';
 import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
 import { findPlace, tripWeather, type TripWeather } from '@/services/weather';
@@ -39,6 +41,8 @@ import {
   type IconName,
 } from '@/ui';
 
+import { LocalEventsSection } from './LocalEventsSection';
+
 const WEATHER_ICONS: Record<WeatherKind, IconName> = {
   sun: 'sunny-outline',
   cloud: 'partly-sunny-outline',
@@ -49,11 +53,13 @@ const WEATHER_ICONS: Record<WeatherKind, IconName> = {
   storm: 'thunderstorm-outline',
 };
 
-const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slot.kind === 'wish' ? slot.wish.key : slot.meal}`;
+const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slot.kind === 'event' ? slot.event.key : slot.meal);
+const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slotKey(slot)}`;
 
 /** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
 function slotTitle(slot: DraftSlot): string {
   if (slot.kind === 'wish') return slot.wish.title;
+  if (slot.kind === 'event') return slot.event.title;
   const meal = t(`wishes.organizeScreen.${slot.meal}`);
   return slot.wish ? `${meal} : ${slot.wish.title}` : meal;
 }
@@ -115,14 +121,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
 
   // Météo : centre de la ville du catalogue ou des étapes placées, sinon la destination cherchée par son nom.
   const [weather, setWeather] = useState<TripWeather | null>(null);
+  const [point, setPoint] = useState<GeoPoint | null>(null);
   const centerKey = center ? `${center.latitude},${center.longitude}` : '';
   useEffect(() => {
     let alive = true;
     if (days.length === 0) return;
     void (async () => {
-      const point: GeoPoint | null = center ?? (await findPlace(trip.destination));
-      const result: TripWeather = point
-        ? await tripWeather(point, days, trip.timezone, today)
+      const found: GeoPoint | null = center ?? (await findPlace(trip.destination));
+      if (alive) setPoint(found);
+      const result: TripWeather = found
+        ? await tripWeather(found, days, trip.timezone, today)
         : { days: [], status: 'unavailable' };
       if (alive) setWeather(result);
     })();
@@ -133,12 +141,57 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [daysKey, centerKey, trip.destination, trip.timezone, today]);
 
+  // Événements locaux (concerts, spectacles…) : mêmes conditions que l'IA (src/services/localEvents.ts).
+  const [localEvents, setLocalEvents] = useState<LocalEvent[] | null>(null);
+  const [eventsBusy, setEventsBusy] = useState(false);
+  const [chosenEvents, setChosenEvents] = useState<Set<string>>(new Set());
+  const eventMatches = useMemo(() => {
+    const result = new Map<string, DraftWish>();
+    for (const event of localEvents ?? []) {
+      const wish = matchingWish(event, wishes);
+      if (wish) result.set(event.id, wish);
+    }
+    return result;
+  }, [localEvents, wishes]);
+  const fixed = useMemo(
+    () =>
+      (localEvents ?? [])
+        .filter((event) => chosenEvents.has(event.id))
+        .map((event) => toFixedEvent(event, trip.timezone, eventMatches.get(event.id)?.key ?? null))
+        .filter((event): event is FixedEvent => event !== null),
+    [localEvents, chosenEvents, trip.timezone, eventMatches],
+  );
+
+  const findEvents = async () => {
+    setEventsBusy(true);
+    try {
+      const found = await findLocalEvents(tripId, point, days, me.id);
+      setLocalEvents(found);
+    } catch (error) {
+      const message = error instanceof LocalEventsError ? t(`wishes.events.problem.${error.problem}`) : errorMessage(error);
+      toast.show(message, { tone: 'danger' });
+    } finally {
+      setEventsBusy(false);
+    }
+  };
+
+  const toggleEvent = (event: LocalEvent, next: boolean) => {
+    const copy = new Set(chosenEvents);
+    if (next) copy.add(event.id);
+    else copy.delete(event.id);
+    setChosenEvents(copy);
+  };
+
+  const openLink = async (url: string) => {
+    if (!(await openEventLink(url))) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
+  };
+
   const draft = useMemo(
     () =>
       weather
-        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes })
+        ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed })
         : null,
-    [weather, days, trip.timezone, events, wishes],
+    [weather, days, trip.timezone, events, wishes, fixed],
   );
 
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
@@ -165,7 +218,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     const items: DraftPlanItem[] = checkedSlots.map((slot) =>
       slot.kind === 'wish'
         ? { title: slot.wish.title, startsAt: slot.startsAt, endsAt: slot.endsAt, point: slot.wish.point }
-        : {
+        : slot.kind === 'event'
+          ? {
+              title: slot.event.title,
+              startsAt: slot.startsAt,
+              endsAt: slot.endsAt,
+              point: slot.event.point,
+              location: slot.event.venue,
+              notes: t('wishes.events.planNote', { url: slot.event.url }),
+            }
+          : {
             title: slotTitle(slot),
             startsAt: slot.startsAt,
             endsAt: slot.endsAt,
@@ -252,6 +314,28 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               </View>
             ) : null}
 
+            <LocalEventsSection
+              available={aiAvailable}
+              events={localEvents}
+              busy={eventsBusy}
+              chosen={chosenEvents}
+              matches={eventMatches}
+              onFind={() => void findEvents()}
+              onToggle={toggleEvent}
+              onOpen={(event) => void openLink(event.url)}
+              onSearchWeb={() => void openLink(eventsSearchUrl(trip.destination, formatMonthYear(days[0])))}
+            />
+
+            {draft.clashes.length > 0 ? (
+              <Card testID="organize-clashes">
+                <Text variant="headline">{t('wishes.events.clashTitle')}</Text>
+                <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
+                  {t('wishes.events.clashHint')}
+                </Text>
+                <Text style={{ marginTop: spacing.sm }}>{draft.clashes.map((event) => event.title).join(' · ')}</Text>
+              </Card>
+            ) : null}
+
             {draft.days.map((day) => (
               <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
                 <View style={[styles.row, styles.between]}>
@@ -275,6 +359,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                           checked={!unchecked.has(slotId(slot))}
                           onToggle={(next) => toggle(slot, next)}
                           onFindFood={() => router.push(discoverPath(tripId))}
+                          onOpenEvent={(url) => void openLink(url)}
                         />
                       </View>
                     ))
@@ -351,12 +436,14 @@ function SlotRow({
   checked,
   onToggle,
   onFindFood,
+  onOpenEvent,
 }: {
   slot: DraftSlot;
   timezone: string;
   checked: boolean;
   onToggle: (next: boolean) => void;
   onFindFood: () => void;
+  onOpenEvent: (url: string) => void;
 }) {
   const { spacing } = useTheme();
   const time = `${formatTime(slot.startsAt, timezone)} – ${formatTime(slot.endsAt, timezone)}`;
@@ -368,7 +455,7 @@ function SlotRow({
         checked={checked}
         onToggle={onToggle}
         accessibilityLabel={t('wishes.organizeScreen.slotA11y', { time, title })}
-        testID={`organize-slot-${slot.kind === 'wish' ? slot.wish.key : `${slot.day}-${slot.meal}`}`}
+        testID={`organize-slot-${slot.kind === 'meal' ? `${slot.day}-${slot.meal}` : slotKey(slot)}`}
       />
       <View style={[styles.flex, { gap: 2 }]}>
         <Text variant="footnote" tone="secondary">
@@ -381,12 +468,26 @@ function SlotRow({
           <Text variant="footnote" tone="secondary">
             {t('wishes.organizeScreen.mealNote')}
           </Text>
+        ) : slot.kind === 'event' ? (
+          <View style={styles.row}>
+            <Badge text={t('wishes.events.badge')} tone="primary" />
+          </View>
         ) : slot.kind === 'wish' && slot.reason ? (
           <View style={styles.row}>
             <Badge text={t(`wishes.organizeScreen.reason.${slot.reason}`)} tone={slot.reason === 'shelter' ? 'neutral' : 'success'} />
           </View>
         ) : null}
       </View>
+      {slot.kind === 'event' ? (
+        <Button
+          title={t('wishes.events.open')}
+          variant="ghost"
+          size="sm"
+          accessibilityLabel={t('wishes.events.openA11y', { title })}
+          onPress={() => onOpenEvent(slot.event.url)}
+          testID={`organize-slot-open-${slot.event.key}`}
+        />
+      ) : null}
       {toChoose ? (
         <Button title={t('wishes.organizeScreen.findPlace')} variant="ghost" size="sm" onPress={onFindFood} testID={`organize-food-${slot.day}-${slot.meal}`} />
       ) : null}

@@ -182,7 +182,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `supabase/functions/organiser`, clé Claude en SECRET Supabase, jamais dans l'app) : connecté, voyage en ligne, en son
   nom ; n'envoie que ville, mois et titres d'envies ; l'IA ne fait que CLASSER (durée, moment, dehors), ne place ni
   n'invente rien, et tout ce qui revient passe par `sanitizeHints`. Limite `use_ai_credit` : 20 demandes/personne/jour.
-  La fonction serveur (Deno) est hors de `tsconfig.json` et du lint.
+  Événements locaux (`src/domain/localEvents.ts`, `src/services/localEvents.ts`, fonction `supabase/functions/evenements`,
+  clé Ticketmaster en SECRET) : mêmes conditions que l'IA ; n'envoie que le point arrondi (≈ 1 km) et les dates ; tout
+  passe par `sanitizeEvents` (lien officiel Ticketmaster/Live Nation obligatoire, jamais d'événement inventé) ; un
+  événement coché devient un créneau fixe du brouillon (`fixed`, `clashes`), sans heure annoncée il n'est pas placé.
+  Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
+  Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

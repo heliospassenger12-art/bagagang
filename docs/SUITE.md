@@ -286,4 +286,32 @@ l'IA ne fait que classer les envies écrites par le groupe, l'app revérifie tou
 Coût indicatif : quelques centimes par demande avec le modèle par défaut (`claude-opus-5-5`). Pour payer encore moins,
 ajouter le secret `AI_MODEL` = `claude-haiku-5-5` (moins fin, nettement moins cher). Une même liste d'envies n'est
 demandée qu'une fois par séance.
-- Étape 3 (plus tard) : événements locaux (concerts, expos) depuis des sources fiables, jamais inventés.
+
+## Événements locaux (étape 3) : à brancher depuis l'ordinateur
+
+Dans « Organiser », section « Pendant votre séjour » : « Trouver des événements » liste les concerts, spectacles et
+matchs proches pendant le séjour, trouvés sur **Ticketmaster** (rien n'est inventé ; « Voir » ouvre la page
+officielle avec billets et prix). Cocher un événement le met au brouillon à son heure ; s'il correspond à une envie
+(« Concert », « Match de foot »…), elle n'est plus placée ailleurs. Le bouton n'apparaît que connecté, dans un voyage
+en ligne. Pour tout le monde, « Chercher sur le web » ouvre une recherche neutre (ville + mois), utile pour les
+expositions temporaires, peu présentes sur Ticketmaster.
+
+À faire par vous (je ne crée aucun compte et ne saisis aucune clé) :
+1. Créer un compte développeur gratuit sur developer.ticketmaster.com, créer une « app », copier sa
+   **Consumer Key**. Ne jamais l'envoyer dans le chat.
+2. Supabase → Edge Functions → « Deploy a new function » → « Via Editor », nom `evenements`, coller le contenu de
+   `supabase/functions/evenements/index.ts`, puis Deploy.
+3. Supabase → Edge Functions → Secrets : ajouter `TICKETMASTER_API_KEY` avec la clé.
+4. Recoller `schema.sql` (il contient la limite de 30 recherches par personne et par jour).
+
+À savoir :
+- Quota gratuit : 5 000 appels par jour pour toute l'app (au-delà, Ticketmaster demande de respecter ses conditions et
+  sa charte graphique pour l'augmenter). Une même recherche n'est faite qu'une fois par séance.
+- Conditions Ticketmaster (relues sur leur documentation publique, copie de 2018 : à relire sur leur site avant
+  d'ouvrir l'app au public) : citer la source (fait : « Source : Ticketmaster »), ne garder les événements que le temps
+  utile (fait : rien n'est enregistré, sauf ce que vous ajoutez au planning), retirer sous 24 h un événement à la
+  demande de son organisateur, et **ne pas tirer de revenus de leur API** sans accord : avant tout partenaire payant,
+  leur demander.
+- Aucun appel réel n'a pu être testé ici (pas de clé, site injoignable depuis le cloud) : premier essai à faire
+  avec Expo Go une fois la clé posée.
+

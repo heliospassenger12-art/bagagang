@@ -194,6 +194,13 @@ export function formatDayShort(iso: ISODate): string {
   return `${weekday} ${dayOfMonthLabel(parts.day)} ${MONTHS_SHORT[parts.month - 1]}`;
 }
 
+/** Mois et année d'une date : « 2027-01-10 » → « janvier 2027 ». */
+export function formatMonthYear(iso: ISODate): string {
+  const parts = splitISODate(iso);
+  if (!parts) return '';
+  return `${MONTHS_LONG[parts.month - 1]} ${parts.year}`;
+}
+
 /** Mois abrégé d'une date : « 2026-12-04 » → « déc. ». */
 export function formatMonthShort(iso: ISODate): string {
   const parts = splitISODate(iso);
