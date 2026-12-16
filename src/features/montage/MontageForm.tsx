@@ -30,6 +30,7 @@ import {
   Button,
   Card,
   Icon,
+  MoreOptions,
   Screen,
   ScreenHeader,
   Text,
@@ -232,16 +233,22 @@ export function MontageForm({ ctx, montage, preselection }: MontageFormProps) {
           <MontageFormatPicker value={format} onChange={setFormat} disabled={saving} />
         </View>
 
-        <TextField
-          label={t('montage.form.introLabel')}
-          placeholder={t('montage.form.introPlaceholder')}
-          helper={t('montage.form.introHelper')}
-          value={intro}
-          onChangeText={setIntro}
-          maxLength={MONTAGE_INTRO_MAX}
-          returnKeyType="done"
-          testID="montage-form-intro"
-        />
+        <MoreOptions
+          // L'intro est facultative : rangée, sauf si le montage modifié en a une.
+          defaultOpen={!!montage?.intro.trim()}
+          summary={t('montage.form.moreSummary')}
+          testID="montage-form-more">
+          <TextField
+            label={t('montage.form.introLabel')}
+            placeholder={t('montage.form.introPlaceholder')}
+            helper={t('montage.form.introHelper')}
+            value={intro}
+            onChangeText={setIntro}
+            maxLength={MONTAGE_INTRO_MAX}
+            returnKeyType="done"
+            testID="montage-form-intro"
+          />
+        </MoreOptions>
 
         <View style={{ gap: spacing.sm }}>
           <View style={[styles.sectionRow, { gap: spacing.sm }]}>

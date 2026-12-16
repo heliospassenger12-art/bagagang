@@ -3,14 +3,14 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import type { TripContext } from '@/data/hooks';
-import { parseISODate, toISODate, todayISO } from '@/domain/dates';
+import { formatRelativeDay, parseISODate, toISODate, todayISO } from '@/domain/dates';
 import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
 import type { Expense } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { OptionSheet } from '@/features/trip/OptionSheet';
 import { PickerField } from '@/features/trip/PickerField';
-import { t } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { createExpense, deleteExpense, updateExpense } from '@/services/expenses';
 import { haptics } from '@/services/haptics';
 import {
@@ -18,6 +18,7 @@ import {
   Card,
   Chip,
   DateField,
+  MoreOptions,
   Screen,
   ScreenHeader,
   SwitchRow,
@@ -73,6 +74,12 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
   const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  // Date, catégorie, répartition et note sont rangées : ouvertes d'office si la dépense en a de particulières.
+  const [optionsOpen, setOptionsOpen] = useState(
+    () =>
+      !!expense &&
+      (draft.note.trim() !== '' || draft.splitMode !== 'equal' || draft.included.length !== trip.memberIds.length),
+  );
 
   const patch = (changes: Partial<ExpenseDraft>) => setDraft((current) => ({ ...current, ...changes }));
 
@@ -114,6 +121,8 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
     if (!input) {
       // On montre toutes les erreurs d'un coup plutôt que de griser le bouton sans explication.
       setShowErrors(true);
+      // Une erreur de répartition est rangée dans « Plus d'options » : on la montre.
+      if (evaluation.splitError) setOptionsOpen(true);
       haptics.warning();
       toast.show(t('expenses.form.fixErrors'), { tone: 'danger' });
       return;
@@ -186,6 +195,18 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
       toast.show(t('chatShare.failed'), { tone: 'danger' });
     }
   };
+
+  const optionsSummary = [
+    formatRelativeDay(draft.date, todayISO()),
+    t(`expenses.categories.${draft.category}`),
+    draft.isPrivate
+      ? null
+      : draft.splitMode === 'equal' && draft.included.length === trip.memberIds.length
+        ? t('expenses.form.splitAll')
+        : tn('expenses.form.splitSome', evaluation.participantIds.length),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const label = (text: string) => (
     <Text variant="subhead" weight="medium" tone="secondary">
@@ -332,50 +353,52 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
           </View>
         )}
 
-        <DateField
-          label={t('expenses.form.date')}
-          value={parseISODate(draft.date)}
-          onChange={(date) => patch({ date: toISODate(date) })}
-          testID="expense-date"
-        />
-
-        <View style={{ gap: spacing.xs + 2 }}>
-          {label(t('expenses.form.category'))}
-          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {EXPENSE_CATEGORIES.map((category) => (
-              <Chip
-                key={category}
-                label={t(`expenses.categories.${category}`)}
-                icon={CATEGORY_ICONS[category]}
-                selected={draft.category === category}
-                onPress={() => patch({ category })}
-                testID={`expense-category-${category}`}
-              />
-            ))}
-          </View>
-        </View>
-
-        {draft.isPrivate ? null : (
-          <SplitEditor
-            draft={draft}
-            evaluation={evaluation}
-            members={members}
-            usersById={usersById}
-            meId={me.id}
-            onChange={patch}
-            showErrors={showErrors}
+        <MoreOptions open={optionsOpen} onOpenChange={setOptionsOpen} summary={optionsSummary} testID="expense-more">
+          <DateField
+            label={t('expenses.form.date')}
+            value={parseISODate(draft.date)}
+            onChange={(date) => patch({ date: toISODate(date) })}
+            testID="expense-date"
           />
-        )}
 
-        <TextField
-          label={t('expenses.form.note')}
-          value={draft.note}
-          onChangeText={(note) => patch({ note })}
-          placeholder={t('expenses.form.notePlaceholder')}
-          multiline
-          maxLength={500}
-          testID="expense-note"
-        />
+          <View style={{ gap: spacing.xs + 2 }}>
+            {label(t('expenses.form.category'))}
+            <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
+              {EXPENSE_CATEGORIES.map((category) => (
+                <Chip
+                  key={category}
+                  label={t(`expenses.categories.${category}`)}
+                  icon={CATEGORY_ICONS[category]}
+                  selected={draft.category === category}
+                  onPress={() => patch({ category })}
+                  testID={`expense-category-${category}`}
+                />
+              ))}
+            </View>
+          </View>
+
+          {draft.isPrivate ? null : (
+            <SplitEditor
+              draft={draft}
+              evaluation={evaluation}
+              members={members}
+              usersById={usersById}
+              meId={me.id}
+              onChange={patch}
+              showErrors={showErrors}
+            />
+          )}
+
+          <TextField
+            label={t('expenses.form.note')}
+            value={draft.note}
+            onChangeText={(note) => patch({ note })}
+            placeholder={t('expenses.form.notePlaceholder')}
+            multiline
+            maxLength={500}
+            testID="expense-note"
+          />
+        </MoreOptions>
 
         {expense ? (
           <View style={{ gap: spacing.sm }}>

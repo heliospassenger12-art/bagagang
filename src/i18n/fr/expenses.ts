@@ -162,6 +162,11 @@ export const expenses = {
     date: 'Date',
     category: 'Catégorie',
     note: 'Note',
+    splitAll: 'Entre tous',
+    splitSome: {
+      one: 'Pour {count} personne',
+      other: 'Entre {count} personnes',
+    },
     notePlaceholder: 'Facultatif',
     save: 'Enregistrer',
     create: 'Ajouter la dépense',

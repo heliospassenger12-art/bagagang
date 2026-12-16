@@ -58,6 +58,7 @@ export const montage = {
     soonWhy: 'Arrive avec la version installable. En attendant : export vers CapCut.',
   },
   form: {
+    moreSummary: 'Texte d’ouverture',
     createTitle: 'Nouveau montage',
     editTitle: 'Modifier le montage',
     defaultTitle: 'Souvenirs {de}{place}',

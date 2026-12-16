@@ -14,6 +14,7 @@ import {
   Button,
   Card,
   Icon,
+  MoreOptions,
   sameShare,
   Screen,
   ScreenHeader,
@@ -142,22 +143,28 @@ export function AlbumForm({ ctx, album }: AlbumFormProps) {
           testID="album-form-name"
         />
 
-        <TextField
-          label={t('albums.form.descriptionLabel')}
-          placeholder={t('albums.form.descriptionPlaceholder')}
-          value={description}
-          onChangeText={setDescription}
-          maxLength={200}
-          multiline
-          testID="album-form-description"
-        />
+        <MoreOptions
+          // Facultatif : rangé, sauf si l'album modifié a déjà une description.
+          defaultOpen={!!album?.description?.trim()}
+          summary={t('albums.form.moreSummary')}
+          testID="album-form-more">
+          <TextField
+            label={t('albums.form.descriptionLabel')}
+            placeholder={t('albums.form.descriptionPlaceholder')}
+            value={description}
+            onChangeText={setDescription}
+            maxLength={200}
+            multiline
+            testID="album-form-description"
+          />
 
-        <View style={{ gap: spacing.xs }}>
-          <CoverPicker value={coverKey} onChange={setCoverKey} />
-          <Text variant="footnote" tone="secondary">
-            {t('albums.form.coverHint')}
-          </Text>
-        </View>
+          <View style={{ gap: spacing.xs }}>
+            <CoverPicker value={coverKey} onChange={setCoverKey} />
+            <Text variant="footnote" tone="secondary">
+              {t('albums.form.coverHint')}
+            </Text>
+          </View>
+        </MoreOptions>
 
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('albums.form.visibilitySection')}</Text>

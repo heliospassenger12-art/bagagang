@@ -20,6 +20,7 @@ import {
   Chip,
   DateField,
   Icon,
+  MoreOptions,
   Screen,
   ScreenHeader,
   SwitchRow,
@@ -90,6 +91,12 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [addToPlanning, setAddToPlanning] = useState(true);
   const [saving, setSaving] = useState(false);
+  // Champs facultatifs rangés ; ouverts d'office s'ils sont déjà remplis (billet lu ou modifié).
+  const [optionsOpen, setOptionsOpen] = useState(
+    () =>
+      initialTz !== trip.timezone ||
+      [location, reference, seat, passengerName, notes].some((value) => value.trim() !== ''),
+  );
 
   /** Instant UTC du billet : le jour et l'heure saisis, lus dans le fuseau du lieu. */
   const startsAt: ISODateTime | null =
@@ -271,14 +278,6 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
                 error={timeError}
                 testID="ticket-form-time"
               />
-              <TimeZoneField
-                label={t('tickets.form.zoneLabel')}
-                value={tz}
-                onChange={setTz}
-                referenceIso={startsAt ?? undefined}
-                tripTimezone={trip.timezone}
-                testID="ticket-form-zone"
-              />
               <Button
                 title={t('tickets.form.clearDate')}
                 icon="close"
@@ -292,50 +291,66 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
           ) : null}
         </View>
 
-        <TextField
-          label={t('tickets.form.locationLabel')}
-          placeholder={t('tickets.form.locationPlaceholder')}
-          value={location}
-          onChangeText={setLocation}
-          maxLength={120}
-          testID="ticket-form-location"
-        />
-        <TextField
-          label={t('tickets.form.referenceLabel')}
-          placeholder={t('tickets.form.referencePlaceholder')}
-          value={reference}
-          onChangeText={setReference}
-          maxLength={40}
-          autoCapitalize="characters"
-          autoCorrect={false}
-          testID="ticket-form-reference"
-        />
-        <TextField
-          label={t('tickets.form.seatLabel')}
-          placeholder={t('tickets.form.seatPlaceholder')}
-          value={seat}
-          onChangeText={setSeat}
-          maxLength={40}
-          testID="ticket-form-seat"
-        />
-        <TextField
-          label={t('tickets.form.passengerLabel')}
-          placeholder={t('tickets.form.passengerPlaceholder')}
-          value={passengerName}
-          onChangeText={setPassengerName}
-          maxLength={60}
-          autoCapitalize="words"
-          testID="ticket-form-passenger"
-        />
-        <TextField
-          label={t('tickets.form.notesLabel')}
-          placeholder={t('tickets.form.notesPlaceholder')}
-          value={notes}
-          onChangeText={setNotes}
-          maxLength={500}
-          multiline
-          testID="ticket-form-notes"
-        />
+        <MoreOptions
+          open={optionsOpen}
+          onOpenChange={setOptionsOpen}
+          summary={t('tickets.form.moreSummary')}
+          testID="ticket-form-more">
+          <TextField
+            label={t('tickets.form.locationLabel')}
+            placeholder={t('tickets.form.locationPlaceholder')}
+            value={location}
+            onChangeText={setLocation}
+            maxLength={120}
+            testID="ticket-form-location"
+          />
+          <TextField
+            label={t('tickets.form.referenceLabel')}
+            placeholder={t('tickets.form.referencePlaceholder')}
+            value={reference}
+            onChangeText={setReference}
+            maxLength={40}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            testID="ticket-form-reference"
+          />
+          <TextField
+            label={t('tickets.form.seatLabel')}
+            placeholder={t('tickets.form.seatPlaceholder')}
+            value={seat}
+            onChangeText={setSeat}
+            maxLength={40}
+            testID="ticket-form-seat"
+          />
+          <TextField
+            label={t('tickets.form.passengerLabel')}
+            placeholder={t('tickets.form.passengerPlaceholder')}
+            value={passengerName}
+            onChangeText={setPassengerName}
+            maxLength={60}
+            autoCapitalize="words"
+            testID="ticket-form-passenger"
+          />
+          <TextField
+            label={t('tickets.form.notesLabel')}
+            placeholder={t('tickets.form.notesPlaceholder')}
+            value={notes}
+            onChangeText={setNotes}
+            maxLength={500}
+            multiline
+            testID="ticket-form-notes"
+          />
+          {day ? (
+            <TimeZoneField
+              label={t('tickets.form.zoneLabel')}
+              value={tz}
+              onChange={setTz}
+              referenceIso={startsAt ?? undefined}
+              tripTimezone={trip.timezone}
+              testID="ticket-form-zone"
+            />
+          ) : null}
+        </MoreOptions>
 
         {editing ? (
           ticket?.planEventId ? (

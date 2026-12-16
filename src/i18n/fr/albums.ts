@@ -16,6 +16,7 @@ export const albums = {
     action: 'Créer un album',
   },
   form: {
+    moreSummary: 'Description, illustration',
     createTitle: 'Nouvel album',
     editTitle: 'Modifier l’album',
     nameLabel: 'Nom de l’album',

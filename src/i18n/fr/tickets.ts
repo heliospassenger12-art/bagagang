@@ -82,6 +82,7 @@ export const tickets = {
     changeFile: 'Changer de fichier',
   },
   form: {
+    moreSummary: 'Lieu, référence, place, passager, notes',
     createTitle: 'Nouveau billet',
     editTitle: 'Modifier le billet',
     typeLabel: 'Type de billet',
