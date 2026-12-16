@@ -7,7 +7,6 @@ import { useSession } from '@/data/session';
 import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationDays, tripStatus } from '@/domain/dates';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
-import { CallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
 import { memoriesPath } from '@/features/memories';
@@ -19,34 +18,36 @@ import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deleteTrip } from '@/services/trips';
 import {
-  Avatar,
   Badge,
   Button,
   Card,
   confirm,
   COVERS,
-  Divider,
   Icon,
   IconButton,
   InfoButton,
-  ListRow,
-  SectionHeader,
   Text,
   useSafeInsets,
   useTheme,
   useToast,
   VISIBILITY_ORDER,
   visibilityMeta,
-  type IconName,
+  tileColors,
+  type TileColor,
 } from '@/ui';
 
+
+import { CoverParticipants } from './CoverParticipants';
 import { CurrentUserChip } from './CurrentUserChip';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
 import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
-const COVER_HEIGHT = 220;
+/** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
+type TileIcon = 'calendar' | 'bulb' | 'ticket' | 'map' | 'compass' | 'navigate' | 'heart' | 'mail' | 'film' | 'cloud-done';
+
+const COVER_HEIGHT = 264;
 
 const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'common.visibility.groupHint' | 'common.visibility.customHint'> = {
   private: 'common.visibility.privateHint',
@@ -56,7 +57,7 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
 
 /**
  * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture, « Salut {prénom} ! »,
- * grille de raccourcis (une icône, un mot), participants, infos en une ligne, explication
+ * participants sur la photo (sous les dates), grille de raccourcis (une icône colorée, un mot), infos en une ligne, explication
  * privé / partagé derrière un « i », suppression (créateur seulement). Modifier = crayon en haut.
  */
 export function TripOverviewScreen() {
@@ -101,18 +102,19 @@ export function TripOverviewScreen() {
   };
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
-  type Tile = { icon: IconName; title: string; hint: string; href: string; testID: string };
+  // `fill` : couleur de l'intérieur de l'icône (null = couleur principale, ex. la flèche des transports).
+  type Tile = { icon: TileIcon; fill: TileColor | null; title: string; hint: string; href: string; testID: string };
   const TILES: Record<TripTile, Tile> = {
-    planning: { icon: 'calendar-outline', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
-    wishes: { icon: 'bulb-outline', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
-    tickets: { icon: 'ticket-outline', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
-    itinerary: { icon: 'map-outline', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
-    discover: { icon: 'compass-outline', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
-    transport: { icon: 'navigate-outline', title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' },
-    memories: { icon: 'heart-outline', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
-    postcards: { icon: 'mail-outline', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
-    montage: { icon: 'film-outline', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
-    offline: { icon: 'cloud-done-outline', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
+    planning: { icon: 'calendar', fill: 'white', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
+    wishes: { icon: 'bulb', fill: 'yellow', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
+    tickets: { icon: 'ticket', fill: 'orange', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
+    itinerary: { icon: 'map', fill: 'beige', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
+    discover: { icon: 'compass', fill: 'offWhite', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
+    transport: { icon: 'navigate', fill: null, title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' },
+    memories: { icon: 'heart', fill: 'red', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
+    postcards: { icon: 'mail', fill: 'paleYellow', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
+    montage: { icon: 'film', fill: 'white', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
+    offline: { icon: 'cloud-done', fill: 'lightGray', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
   };
   // Avant, pendant, après le voyage : ce qui sert maintenant passe devant (src/domain/tripTiles.ts).
   const status = tripStatus(trip, todayISO(new Date(), trip.timezone));
@@ -181,6 +183,10 @@ export function TripOverviewScreen() {
               </Text>
               <Badge text={countdownLabel(trip)} tone="accent" />
             </View>
+            {/* --- Participants, sur la photo sous les dates -------------------- */}
+            <View style={{ marginTop: spacing.sm }}>
+              <CoverParticipants trip={trip} members={members} me={me} deviceUserId={deviceUserId} />
+            </View>
           </View>
         </View>
 
@@ -209,7 +215,11 @@ export function TripOverviewScreen() {
                 testID={tile.testID}>
                 <View style={[styles.tileInner, { gap: spacing.xs }]}>
                   <View style={[styles.entryIcon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-                    <Icon name={tile.icon} size={24} tone="primary" />
+                    {/* Icône pleine colorée, puis son contour par-dessus dans la couleur principale. */}
+                    <View style={styles.tileGlyph}>
+                      <Icon name={tile.icon} size={24} color={tile.fill ? tileColors[tile.fill] : colors.primary} />
+                      <Icon name={`${tile.icon}-outline`} size={24} tone="primary" style={StyleSheet.absoluteFill} />
+                    </View>
                   </View>
                   <Text variant="footnote" weight="semibold" align="center" numberOfLines={1} adjustsFontSizeToFit>
                     {tile.title}
@@ -220,57 +230,7 @@ export function TripOverviewScreen() {
           </View>
         </View>
 
-        {/* --- Participants ------------------------------------------------ */}
         <View style={{ paddingHorizontal: spacing.lg }}>
-          <SectionHeader
-            title={`${t('trip.overview.participants')} · ${members.length}`}
-            actionLabel={t('trip.overview.manageParticipants')}
-            onAction={() => router.push(`/trip/${tripId}/edit`)}
-          />
-          <Card padding="none">
-            {members.map((user, index) => {
-              const role =
-                user.id === trip.createdBy
-                  ? t('trip.overview.roleCreator')
-                  : user.id === deviceUserId
-                    ? t('trip.overview.roleDevice')
-                    : user.isSimulated
-                      ? t('trip.overview.roleSimulated')
-                      : undefined;
-              return (
-                <View key={user.id}>
-                  {index > 0 ? <Divider inset={spacing.lg + 40 + spacing.md} /> : null}
-                  <ListRow
-                    title={user.id === deviceUserId ? t('trip.identity.meSuffix', { name: user.name }) : user.name}
-                    subtitle={role}
-                    left={<Avatar name={user.name} color={user.color} size={40} />}
-                    right={
-                      user.id === me.id ? (
-                        <Badge text={t('trip.overview.currentIdentity')} tone="primary" />
-                      ) : (
-                        // `key` : la feuille d'appel repart de zéro quand on change d'identité (« Je suis… »).
-                        <CallButton key={me.id} person={user} viewer={me} />
-                      )
-                    }
-                  />
-                </View>
-              );
-            })}
-            <Divider inset={spacing.lg + 40 + spacing.md} />
-            <ListRow
-              title={t('account.invite.entry')}
-              left={
-                <View style={[styles.inviteIcon, { backgroundColor: colors.primarySoft }]}>
-                  <Icon name="person-add-outline" size={20} tone="primary" />
-                </View>
-              }
-              onPress={() => router.push(`/trip/${tripId}/invite`)}
-              accessibilityLabel={t('account.invite.entryA11y')}
-              chevron
-              testID="trip-invite"
-            />
-          </Card>
-
           {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
           <View style={[styles.facts, { gap: spacing.md, marginTop: spacing.lg }]} testID="trip-facts">
             <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.duration')} : ${tn('trip.overview.durationDays', days)}`}>
@@ -317,7 +277,6 @@ export function TripOverviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  inviteIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   flexShrink: { flexShrink: 1 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
@@ -331,5 +290,6 @@ const styles = StyleSheet.create({
   tile: { width: '31.5%', flexGrow: 1 },
   tileInner: { alignItems: 'center' },
   facts: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
+  tileGlyph: { width: 24, height: 24 },
   entryIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

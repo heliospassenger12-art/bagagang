@@ -248,7 +248,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
-  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`).
+  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
+  colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`. Participants : pastilles sur la photo, sous
+  les dates (`CoverParticipants` ; toucher = appeler, « + » = inviter).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
