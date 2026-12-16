@@ -3,9 +3,12 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
 import type { Trip, User } from '@/domain/types';
-import { CallSheet } from '@/features/calls';
+import { callFailedMessage } from '@/features/calls';
+import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { Avatar, Icon, PressableScale, Text, useTheme } from '@/ui';
+import { callTraveler, quickCallMethods, type CallMethod } from '@/services/calls';
+import { haptics } from '@/services/haptics';
+import { ActionSheet, Avatar, Icon, PressableScale, Text, useTheme, useToast } from '@/ui';
 
 export interface CoverParticipantsProps {
   trip: Trip;
@@ -18,12 +21,14 @@ export interface CoverParticipantsProps {
 
 /**
  * Participants posés sur la photo du voyage, sous les dates : une pastille par personne
- * (avatar + prénom), puis « + » pour inviter. Toucher quelqu'un d'autre ouvre « Appeler <prénom> ».
+ * (avatar + prénom), puis « + » pour inviter. Toucher quelqu'un d'autre propose deux choix, et c'est
+ * tout : « Appel vocal » ou « Appel vidéo ». L'appel de groupe reste dans le chat.
  * Gérer la liste (retirer, renommer) se fait avec le crayon en haut.
  */
 export function CoverParticipants({ trip, members, me, deviceUserId }: CoverParticipantsProps) {
   const { colors, spacing, radius } = useTheme();
-  // La personne reste en mémoire pendant que la feuille se ferme (animation de sortie).
+  const toast = useToast();
+  // La personne reste en mémoire pendant que le menu se ferme (animation de sortie).
   const [calling, setCalling] = useState<User | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -35,6 +40,25 @@ export function CoverParticipants({ trip, members, me, deviceUserId }: CoverPart
         : user.isSimulated
           ? t('trip.overview.roleSimulated')
           : undefined;
+
+  // iPhone : FaceTime audio / vidéo. Android : téléphone / WhatsApp (`quickCallMethods`).
+  const quick = quickCallMethods();
+  const call = async (method: CallMethod) => {
+    if (!calling) return;
+    try {
+      const result = await callTraveler(calling.id, method, me.id);
+      if (result === 'opened') haptics.light();
+      else toast.show(callFailedMessage(method), { tone: 'danger' });
+    } catch (failure) {
+      toast.show(
+        errorMessage(failure, {
+          forbidden: t('calls.failed.forbidden'),
+          invalid: t('calls.number.noneFor', { name: calling.name }),
+        }),
+        { tone: 'danger' },
+      );
+    }
+  };
 
   const chip = { backgroundColor: colors.scrim, borderRadius: radius.pill, paddingVertical: 4, paddingLeft: 4, paddingRight: spacing.sm, gap: spacing.xs };
 
@@ -83,10 +107,14 @@ export function CoverParticipants({ trip, members, me, deviceUserId }: CoverPart
           <Icon name="person-add" size={18} tone="inverse" />
         </PressableScale>
       </ScrollView>
-      {calling ? (
-        // `key` : la feuille repart de zéro pour chaque personne et chaque identité.
-        <CallSheet key={`${me.id}-${calling.id}`} visible={open} onClose={() => setOpen(false)} viewer={me} person={calling} />
-      ) : null}
+      <ActionSheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        actions={[
+          { key: 'voice', label: t('calls.quick.voiceCall'), icon: 'call', onPress: () => void call(quick.voice) },
+          { key: 'video', label: t('calls.quick.videoCall'), icon: 'videocam', onPress: () => void call(quick.video) },
+        ]}
+      />
     </>
   );
 }

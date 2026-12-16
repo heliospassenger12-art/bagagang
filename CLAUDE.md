@@ -250,7 +250,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
   ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
   colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`. Participants : pastilles sur la photo, sous
-  les dates (`CoverParticipants` ; toucher = appeler, « + » = inviter).
+  les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
+  l'appel de groupe reste dans le chat).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis

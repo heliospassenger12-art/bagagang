@@ -13,6 +13,8 @@ export const calls = {
     videoA11y: 'Appel vidéo avec {name}',
     videoWhatsAppA11y: 'Appel vidéo avec {name} : ouvre WhatsApp, lancez-y la vidéo',
     others: 'Autres moyens',
+    voiceCall: 'Appel vocal',
+    videoCall: 'Appel vidéo',
   },
   methods: {
     facetimeVideo: 'Appel vidéo FaceTime',
