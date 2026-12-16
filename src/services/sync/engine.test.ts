@@ -6,6 +6,7 @@
 import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
+import { computeBalances } from '@/domain/balances';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
 import type { Checklist, Expense, ID, MediaItem, Ticket, User } from '@/domain/types';
 import { forgetAccountLocally, linkAccount } from '@/services/account';
@@ -570,5 +571,156 @@ describe('deux téléphones', () => {
     expect(server.tables.expenses.get('e6000000-0000-4000-8000-000000000006')?.title).toBe('Acceptée');
     expect(warn).toHaveBeenCalledWith('[sync] changement refusé', expect.anything(), expect.anything());
     warn.mockRestore();
+  });
+});
+
+describe('argent : modifications en même temps', () => {
+  const DINER = 'e1000000-0000-4000-8000-000000000001';
+
+  /** Alice et Bruno ont tous deux le voyage et le « Dîner » (30 €, payé par Alice). */
+  async function twoPhones(): Promise<{ alice: Device; bruno: Device }> {
+    await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    const aliceBefore = snapshot();
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    const bruno = snapshot();
+    restore(aliceBefore);
+    await settle();
+    return { alice: snapshot(), bruno };
+  }
+
+  /** Nouveau montant du dîner (une seule part : celle d'Alice). */
+  function resized(amountMinor: number): Partial<Expense> {
+    const shares = db.get('expenses', DINER)!.shares;
+    return { amountMinor, shares: [{ ...shares[0], amountMinor }] };
+  }
+
+  /** Ce que chaque téléphone affiche des comptes communs. */
+  function commonAccounts() {
+    const common = db.list('expenses').filter((row) => row.visibility === 'group');
+    return {
+      expenses: common
+        .map((row) => ({ id: row.id, title: row.title, amountMinor: row.amountMinor, paidBy: row.paidBy }))
+        .sort((a, b) => a.id.localeCompare(b.id)),
+      balances: computeBalances(common, [ALICE, BRUNO], 'EUR'),
+    };
+  }
+
+  it('la même dépense changée hors ligne des deux côtés : les deux téléphones finissent avec les mêmes comptes', async () => {
+    let { alice, bruno } = await twoPhones();
+
+    restore(alice);
+    server.offline = true;
+    db.update('expenses', DINER, resized(4000));
+    await settle();
+    alice = snapshot();
+
+    restore(bruno);
+    db.update('expenses', DINER, { title: 'Resto' });
+    await settle(); // toujours sans réseau
+    bruno = snapshot();
+
+    // Le réseau revient : Alice envoie d'abord, Bruno ensuite. La dernière version arrivée gagne.
+    server.offline = false;
+    restore(alice);
+    await settle();
+    alice = snapshot();
+    restore(bruno);
+    await settle();
+    const brunoView = commonAccounts();
+    restore(alice);
+    await settle();
+    expect(commonAccounts()).toEqual(brunoView);
+    expect(brunoView.expenses.find((row) => row.id === DINER)?.title).toBe('Resto');
+    expect(syncState.get().outbox).toEqual([]);
+  });
+
+  it('un téléphone à l’heure fausse (en avance) reçoit quand même les corrections des autres', async () => {
+    let { alice, bruno } = await twoPhones();
+
+    // Bruno corrige le titre ; son téléphone a une heure d'avance sur tout le monde (ici : très en avance).
+    restore(bruno);
+    db.update('expenses', DINER, { title: 'Dîner (Bruno)' });
+    await settle();
+    bruno = snapshot();
+    (bruno.tables.expenses as Record<ID, Expense>)[DINER] = {
+      ...(bruno.tables.expenses as Record<ID, Expense>)[DINER],
+      updatedAt: '2099-01-01T00:00:00.000Z',
+    };
+
+    // Alice corrige ensuite le montant.
+    restore(alice);
+    await settle();
+    db.update('expenses', DINER, resized(4500));
+    await settle();
+    alice = snapshot();
+
+    restore(bruno);
+    await settle();
+    expect(db.get('expenses', DINER)?.amountMinor).toBe(4500);
+    const brunoView = commonAccounts();
+    restore(alice);
+    expect(commonAccounts()).toEqual(brunoView);
+  });
+
+  it('une dépense supprimée d’un côté et corrigée de l’autre : les deux téléphones finissent pareil', async () => {
+    let { alice, bruno } = await twoPhones();
+
+    restore(alice);
+    server.offline = true;
+    db.remove('expenses', DINER);
+    await settle();
+    alice = snapshot();
+
+    restore(bruno);
+    db.update('expenses', DINER, { title: 'Dîner corrigé' });
+    await settle();
+    bruno = snapshot();
+
+    server.offline = false;
+    restore(alice);
+    await settle();
+    alice = snapshot();
+    restore(bruno);
+    await settle();
+    bruno = snapshot();
+    restore(alice);
+    await settle();
+    const aliceView = commonAccounts();
+    restore(bruno);
+    await settle();
+    expect(commonAccounts()).toEqual(aliceView);
+  });
+
+  it('deux dépenses ajoutées en même temps hors ligne : aucune ne se perd, mêmes soldes partout', async () => {
+    let { alice, bruno } = await twoPhones();
+    server.offline = true;
+
+    restore(alice);
+    db.insert('expenses', groupExpense(ALICE, [ALICE, BRUNO], { id: 'e5000000-0000-4000-8000-000000000005', title: 'Essence' }));
+    await settle();
+    alice = snapshot();
+
+    restore(bruno);
+    db.insert('expenses', groupExpense(BRUNO, [ALICE, BRUNO], { id: 'e6000000-0000-4000-8000-000000000006', title: 'Péage' }));
+    await settle();
+    bruno = snapshot();
+
+    server.offline = false;
+    restore(alice);
+    await settle();
+    alice = snapshot();
+    restore(bruno);
+    await settle();
+    const brunoView = commonAccounts();
+    restore(alice);
+    await settle();
+    expect(commonAccounts()).toEqual(brunoView);
+    expect(brunoView.expenses.map((row) => row.title).sort()).toEqual(['Dîner', 'Essence', 'Péage']);
+    // Dîner 30 € payé par Alice pour elle seule ; Essence 30 € par Alice et Péage 30 € par Bruno, partagés : quittes.
+    expect(brunoView.balances).toEqual({ [ALICE]: 0, [BRUNO]: 0 });
   });
 });

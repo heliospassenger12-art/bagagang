@@ -160,15 +160,20 @@ export const db = {
     };
   },
 
-  /** Applique un changement venu du serveur (moteur de synchro, `src/services/sync/`). Jamais renvoyé au serveur. */
-  applyRemote<K extends TableName>(change: Omit<Change<K>, 'origin'>): void {
+  /**
+   * Applique un changement venu du serveur (moteur de synchro, `src/services/sync/`). Jamais renvoyé au serveur.
+   * `serverWins` : la version lue sur le serveur fait foi, même si l'heure du téléphone la dit plus ancienne
+   * (un téléphone à l'heure fausse ne doit pas ignorer les corrections des autres). Le moteur ne l'utilise que
+   * quand aucun changement local n'attend d'être envoyé.
+   */
+  applyRemote<K extends TableName>(change: Omit<Change<K>, 'origin'>, options: { serverWins?: boolean } = {}): void {
     if (change.op === 'delete') {
       if (!db.get(change.table, change.id)) return;
       deleteRow(change.table, change.id);
     } else if (change.row) {
       const current = db.get(change.table, change.id) as BaseEntity | undefined;
       // « Le dernier qui écrit gagne » : on ignore une version plus ancienne que la nôtre.
-      if (current && current.updatedAt > (change.row as BaseEntity).updatedAt) return;
+      if (!options.serverWins && current && current.updatedAt > (change.row as BaseEntity).updatedAt) return;
       writeRow(change.table, change.row);
     }
     emit({ ...change, origin: 'remote' } as Change);

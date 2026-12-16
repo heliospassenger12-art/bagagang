@@ -225,7 +225,7 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 
 **Comment ça marche (pour mémoire) :** chaque téléphone garde tout son voyage ; seuls les voyages pour lesquels on
 a créé une invitation partent en ligne. Un voyage avec des voyageurs de démonstration ne peut pas partir en ligne.
-En cas de modification au même moment, la plus récente gagne. Les règles de la base (RLS) décident de qui voit quoi :
+En cas de modification au même moment, la dernière arrivée au serveur gagne, et tous les téléphones finissent avec les mêmes comptes (testé, même avec un téléphone à l'heure fausse). Les règles de la base (RLS) décident de qui voit quoi :
 une dépense perso ne quitte jamais son auteur.
 
 ## Version web pour les amis (prête, à publier par vous)

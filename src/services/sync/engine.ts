@@ -311,7 +311,8 @@ async function readSince(remote: Remote, table: string): Promise<RemoteRow[]> {
 function applyRow<K extends SyncedTable>(table: K, row: Tables[K]): void {
   // Un changement fait sur ce téléphone et pas encore envoyé passe avant la version du serveur.
   if (waitingInOutbox(table, row.id)) return;
-  db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt });
+  // Sinon, le serveur fait foi : il date lui-même chaque écriture (l'heure du téléphone peut être fausse).
+  db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt }, { serverWins: true });
 }
 
 /** Efface du téléphone un voyage et tout ce qu'il contient (supprimé, ou la personne en a été retirée). */

@@ -95,7 +95,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Montants : entiers en centimes (`amountMinor`). Dates : ISO UTC (`ISODateTime`) ou `YYYY-MM-DD` (`ISODate`).
 - Fichiers (photos, vidéos, billets) : chemins **relatifs** via `src/services/files.ts`. Jamais d'URI absolue en base.
 - Synchro entre téléphones (`src/services/sync/`, `src/domain/sync.ts`, `src/data/syncState.ts`) : copie complète sur le
-  téléphone, file d'envoi (outbox) gardée hors ligne, lecture par `synced_at`, la modification la plus récente gagne.
+  téléphone, file d'envoi (outbox) gardée hors ligne, lecture par `synced_at` ; la dernière version arrivée au SERVEUR gagne (il date lui-même les écritures, l'heure du téléphone peut être fausse : `applyRemote(…, { serverWins: true })`), sauf changement local pas encore envoyé. Conflits d'argent testés dans `engine.test.ts` (« argent : modifications en même temps »).
   Tables synchronisées : `SYNCED_TABLES` ; en ajouter une = mêmes colonnes dans `schema.sql` (test de parité dans
   `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
   en ligne qu'en son nom (`forbidden` avec « Je suis… »). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
