@@ -627,16 +627,63 @@ create trigger profiles_updated_at before update on profiles
   for each row execute function set_updated_at();
 
 -- -----------------------------------------------------------------------------
--- Départ d'un participant : nettoyage des partages « à certains »
+-- Départ d'un participant : héritage et nettoyage des partages
 -- -----------------------------------------------------------------------------
--- Même comportement que `removeMember` dans src/services/trips.ts : la personne
--- est retirée des listes shared_with du voyage ; un élément partagé avec elle
--- seule redevient privé. Ce qu'elle a créé reste en place.
+-- Même comportement que `tidySharesAfterRemoval` dans src/services/trips.ts :
+-- 1. ses éléments PARTAGÉS (listes, albums, événements, billets) passent à une
+--    personne qui les voyait déjà, le créateur du voyage de préférence ; sinon
+--    plus personne ne pourrait les modifier ni les supprimer. Ses éléments privés
+--    restent à lui (invisibles), il les retrouve s'il revient. Cartes postales,
+--    montages et dépenses gardent leur auteur (œuvre personnelle ; une dépense
+--    commune reste modifiable par tout le groupe).
+-- 2. il est retiré des listes shared_with du voyage ; un élément partagé avec
+--    lui seul redevient privé.
 create or replace function tidy_shares_after_member_removal() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
   t text;
+  creator uuid;
 begin
+  select created_by into creator from trips where id = old.trip_id;
+  -- Voyage en cours de suppression : tout part avec lui, rien à transmettre.
+  if creator is null then
+    return old;
+  end if;
+
+  foreach t in array array['checklists', 'albums', 'plan_events', 'tickets'] loop
+    -- Héritier : le créateur du voyage s'il voyait l'élément, sinon le premier
+    -- participant restant qui le voyait (ordre des participants pour « groupe »,
+    -- ordre de la liste pour « certains »). Le partage est ensuite normalisé
+    -- (l'héritier sort de shared_with ; liste vide → privé).
+    execute format(
+      'with heirs as (
+         select x.id,
+                coalesce(
+                  case when $3 in (select m.user_id from trip_members m where m.trip_id = $2)
+                        and (x.visibility = ''group'' or $3 = any (x.shared_with)) then $3 end,
+                  case when x.visibility = ''group'' then
+                    (select m.user_id from trip_members m where m.trip_id = $2
+                      order by m.position, m.joined_at limit 1)
+                  else
+                    (select s.uid from unnest(x.shared_with) with ordinality as s(uid, n)
+                      join trip_members m on m.trip_id = $2 and m.user_id = s.uid
+                      order by s.n limit 1)
+                  end) as heir
+           from %1$I x
+          where x.trip_id = $2 and x.owner_id = $1 and x.visibility <> ''private''
+       )
+       update %1$I x
+          set owner_id    = h.heir,
+              shared_with = case when x.visibility = ''custom''
+                                 then array_remove(array_remove(x.shared_with, h.heir), $1) else x.shared_with end,
+              visibility  = case when x.visibility = ''custom''
+                                  and cardinality(array_remove(array_remove(x.shared_with, h.heir), $1)) = 0
+                                 then ''private''::visibility else x.visibility end
+         from heirs h
+        where x.id = h.id and h.heir is not null', t)
+      using old.user_id, old.trip_id, creator;
+  end loop;
+
   foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'postcards', 'montages', 'trip_interests'] loop
     execute format(
       'update %I

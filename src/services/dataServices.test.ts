@@ -21,6 +21,7 @@ import * as planning from './planning';
 import { setPlanEventAttendance } from './planningGroups';
 import { collectRemindersFor } from './reminderSync';
 import * as tickets from './tickets';
+import * as trips from './trips';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -164,6 +165,14 @@ describe('dépenses', () => {
     const expense = await expenses.createExpense(TRIP, dinner, 'me');
     expect(expense).toMatchObject({ visibility: 'group', ownerId: 'me', rateToBase: 1, kind: 'expense' });
     expect(computeBalances(db.list('expenses'), ['me', 'lea', 'malik'], 'EUR')).toEqual({ me: 6000, lea: -3000, malik: -3000 });
+  });
+
+  it('le départ de son auteur ne change pas l’auteur d’une dépense commune (comme la base)', async () => {
+    const expense = await expenses.createExpense(TRIP, { ...dinner, shares: splitEqually(9000, ['me', 'lea']) }, 'malik');
+    await trips.removeMember(TRIP, 'malik', 'me');
+    expect(db.get('expenses', expense.id)).toMatchObject({ ownerId: 'malik', visibility: 'group' });
+    // Elle reste modifiable par le groupe.
+    await expect(expenses.updateExpense(expense.id, { ...dinner, title: 'Dîner', shares: splitEqually(9000, ['me', 'lea']) }, 'lea')).resolves.toMatchObject({ title: 'Dîner' });
   });
 
   it('refuse les saisies incohérentes', async () => {

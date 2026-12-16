@@ -46,9 +46,8 @@ listes.
 
 **Version 0.2 — vrais comptes et synchronisation**
 - Créer le projet Supabase, appliquer `supabase/schema.sql` (les règles privé / partagé y sont déjà écrites pour la base).
-  À compléter avant : quand un participant quitte le voyage, l'app donne ses éléments partagés (listes, albums,
-  événements, billets) à quelqu'un qui les voyait déjà ; le déclencheur SQL, lui, le retire seulement des partages.
-  Il faut y ajouter ce transfert pour que la base et l'app se comportent pareil.
+  Fait le 16 décembre 2026 : quand un participant quitte le voyage, la base donne, comme l'app, ses éléments partagés
+  (listes, albums, événements, billets) à quelqu'un qui les voyait déjà, le créateur du voyage de préférence.
   Les nouvelles tables (sous-groupes, centres d'intérêt, réglages du film, mobilité du voyage) et leurs règles sont
   dans le schéma ; il se charge sans erreur dans Postgres 16, et les règles des sous-groupes ont été essayées avec deux
   personnes simulées. À traiter en branchant la base : la légende qu'un auteur écrit sur un média de son film est

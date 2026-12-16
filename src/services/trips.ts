@@ -52,8 +52,10 @@ const SHAREABLE_TABLES: ShareableTable[] = [
  * le déclencheur SQL `tidy_shares_after_member_removal`) : une carte postale ou un montage est une
  * œuvre personnelle. Le texte signé, l'historique des envois et l'accord à demander avant de sortir
  * la vidéo du téléphone reposent sur `ownerId` : un héritier ne doit pas les récupérer.
+ * Une dépense garde aussi son auteur (la base refuse de le changer) : une dépense commune reste
+ * modifiable par tout le groupe, elle n'a pas besoin d'héritier.
  */
-const AUTHOR_KEPT_TABLES: ReadonlySet<ShareableTable> = new Set<ShareableTable>(['postcards', 'montages']);
+const AUTHOR_KEPT_TABLES: ReadonlySet<ShareableTable> = new Set<ShareableTable>(['postcards', 'montages', 'expenses']);
 
 function requireName(value: string): string {
   const name = value.replace(/\s+/g, ' ').trim();

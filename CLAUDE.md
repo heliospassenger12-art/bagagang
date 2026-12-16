@@ -133,10 +133,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   COMMUNE ne peut pas être retiré (`tripHasExpenses`, `membersWithExpenses` dans `src/services/trips.ts`). Une dépense
   perso (privée) ne bloque personne et ne doit jamais se deviner depuis un écran d'un autre participant.
 - Participant retiré du voyage : ses éléments partagés passent à quelqu'un qui les voyait déjà (créateur du voyage de
-  préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`). Exception : ses cartes postales et
-  montages restent à lui (on retire seulement la personne des partages « à certains »). Attention : le déclencheur SQL
-  `tidy_shares_after_member_removal` (`supabase/schema.sql`) ne fait encore QUE ce retrait, pour toutes les tables ; le
-  transfert des éléments partagés à un autre participant reste à y écrire avant la version 0.2 (voir `docs/SUITE.md`).
+  préférence), ses éléments privés restent à lui (`tidySharesAfterRemoval`). Exception : ses cartes postales, montages
+  et dépenses restent à lui (on retire seulement la personne des partages « à certains » ; une dépense commune reste
+  modifiable par tous et la base refuse d'en changer l'auteur). Le déclencheur SQL `tidy_shares_after_member_removal`
+  fait la même chose (testé sur Postgres 16 avec trois personnes).
 - Voyageurs simulés : jamais d'homonyme avec un vrai utilisateur (`simulatedTravelersFor` dans `src/domain/users.ts`).
 - Itinéraire : les étapes SONT les événements du planning (`PlanEvent` + `latitude`/`longitude`, et `endLatitude`/
   `endLongitude` pour un transport) ; points toujours par paires, sinon `invalid`. Tout part des seuls événements
