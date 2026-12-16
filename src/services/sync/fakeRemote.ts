@@ -21,11 +21,15 @@ interface Deletion extends RemoteDeletion {
 }
 
 export interface FakeServer {
-  tables: Record<'users' | 'trips' | 'expenses', Map<string, RemoteRow>>;
+  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'messages', Map<string, RemoteRow>>;
   members: Member[];
   invites: { code: string; trip_id: string; created_by: string }[];
   deletions: Deletion[];
   offline: boolean;
+  /** Stockage en ligne : chemin → auteur du dépôt. */
+  files: Map<string, string>;
+  /** Fichiers présents sur le téléphone de chaque compte (chemins relatifs). */
+  phoneFiles: Record<string, Set<string>>;
   as(userId: string): Remote;
 }
 
@@ -37,11 +41,23 @@ export function createFakeServer(): FakeServer {
   };
 
   const server: FakeServer = {
-    tables: { users: new Map(), trips: new Map(), expenses: new Map() },
+    tables: {
+      users: new Map(),
+      trips: new Map(),
+      expenses: new Map(),
+      subgroups: new Map(),
+      checklists: new Map(),
+      checklist_items: new Map(),
+      tickets: new Map(),
+      plan_events: new Map(),
+      messages: new Map(),
+    },
     members: [],
     invites: [],
     deletions: [],
     offline: false,
+    files: new Map(),
+    phoneFiles: {},
     as: (me) => remoteFor(me),
   };
 
@@ -57,15 +73,46 @@ export function createFakeServer(): FakeServer {
         return row.created_by === me || isMember(row.id, me);
       case 'expenses':
         return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
+      case 'checklists':
+      case 'tickets':
+      case 'plan_events':
+        return sharedWithMe(row, me);
+      case 'checklist_items': {
+        const list = server.tables.checklists.get(row.checklist_id as string);
+        return !!list && sharedWithMe(list, me);
+      }
+      case 'messages':
+        return isMember(row.trip_id, me);
+      case 'subgroups':
+        return isMember(row.trip_id, me) && (row.created_by === me || (row.member_ids as string[]).includes(me));
       default:
         return false;
     }
   }
 
+  /** can_view : participant, et propriétaire, partagé au groupe ou à soi. */
+  function sharedWithMe(row: RemoteRow, me: string): boolean {
+    if (!isMember(row.trip_id, me)) return false;
+    if (row.owner_id === me || row.visibility === 'group') return true;
+    return row.visibility === 'custom' && (row.shared_with as string[]).includes(me);
+  }
+
+  /** Clés étrangères entre billets et planning (erreur 23503 comme Postgres). */
+  function checkForeignKeys(table: string, row: RemoteRow): void {
+    const missing =
+      (table === 'tickets' && row.plan_event_id && !server.tables.plan_events.has(row.plan_event_id as string)) ||
+      (table === 'plan_events' && row.ticket_id && !server.tables.tickets.has(row.ticket_id as string)) ||
+      (table === 'checklist_items' && !server.tables.checklists.has(row.checklist_id as string));
+    if (missing) throw new RemoteFailure('violates foreign key constraint', '23503', 409);
+  }
+
   function canInsert(table: string, row: RemoteRow, me: string): boolean {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return row.created_by === me;
-    if (table === 'expenses') return row.owner_id === me && isMember(row.trip_id, me);
+    if (['expenses', 'checklists', 'tickets', 'plan_events'].includes(table)) return row.owner_id === me && isMember(row.trip_id, me);
+    if (table === 'checklist_items') return row.added_by === me && canSee(table, row, me);
+    if (table === 'messages') return row.sender_id === me && isMember(row.trip_id, me);
+    if (table === 'subgroups') return row.created_by === me && isMember(row.trip_id, me);
     return false;
   }
 
@@ -73,6 +120,10 @@ export function createFakeServer(): FakeServer {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return isMember(row.id, me);
     if (table === 'expenses') return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
+    if (['checklists', 'tickets', 'plan_events'].includes(table)) return row.owner_id === me;
+    if (table === 'checklist_items') return canSee(table, row, me);
+    if (table === 'messages') return row.sender_id === me;
+    if (table === 'subgroups') return row.created_by === me;
     return false;
   }
 
@@ -100,6 +151,7 @@ export function createFakeServer(): FakeServer {
         const table = tableOf(name);
         const id = row.id as string;
         const current = table.get(id);
+        checkForeignKeys(name, { ...current, ...row });
         if (current) {
           // Ligne invisible ou non modifiable : 0 ligne modifiée, puis la création est refusée (comme Supabase).
           if (!canUpdate(name, current, me) || !canUpdate(name, { ...current, ...row }, me)) throw denied();
@@ -119,8 +171,9 @@ export function createFakeServer(): FakeServer {
           if (name === 'trips') {
             if (row.created_by !== me) continue;
             record('trips', id, id);
-            for (const [expenseId, expense] of server.tables.expenses) {
-              if (expense.trip_id === id) server.tables.expenses.delete(expenseId);
+            for (const [tableName, rows] of Object.entries(server.tables)) {
+              if (tableName === 'users' || tableName === 'trips') continue;
+              for (const [rowId, child] of rows) if (child.trip_id === id) rows.delete(rowId);
             }
             server.members = server.members.filter((m) => m.trip_id !== id);
             server.invites = server.invites.filter((invite) => invite.trip_id !== id);
@@ -129,6 +182,15 @@ export function createFakeServer(): FakeServer {
             record(name, id, (row.trip_id as string | undefined) ?? null, [row.owner_id as string].filter(Boolean));
           }
           table.delete(id);
+          if (name === 'checklists') {
+            for (const [itemId, item] of server.tables.checklist_items) {
+              if (item.checklist_id === id) server.tables.checklist_items.delete(itemId);
+            }
+          }
+          if (name === 'tickets' || name === 'plan_events') {
+            const [other, column] = name === 'tickets' ? (['plan_events', 'ticket_id'] as const) : (['tickets', 'plan_event_id'] as const);
+            for (const linked of server.tables[other].values()) if (linked[column] === id) linked[column] = null;
+          }
         }
       },
       async selectSince(name, since, limit) {
@@ -215,6 +277,32 @@ export function createFakeServer(): FakeServer {
           });
         }
         return invite.trip_id;
+      },
+      async uploadFile(storagePath, relativePath) {
+        guard();
+        if (!server.phoneFiles[me]?.has(relativePath)) return false;
+        if (!isMember(storagePath.split('/')[0], me)) throw denied();
+        server.files.set(storagePath, me);
+        return true;
+      },
+      async downloadFile(storagePath, relativePath) {
+        guard();
+        const phone = (server.phoneFiles[me] ??= new Set());
+        if (phone.has(relativePath)) return false;
+        const [tripId] = storagePath.split('/');
+        // Règle « can_read_trip_file » : une ligne VISIBLE du même voyage cite ce fichier.
+        const cited = (['tickets', 'messages'] as const).some((name) =>
+          [...server.tables[name].values()].some(
+            (row) =>
+              row.trip_id === tripId &&
+              canSee(name, row, me) &&
+              [row.file, row.media_file, row.media_thumbnail_file].includes(relativePath),
+          ),
+        );
+        if (!cited) throw new RemoteFailure('Object not found', null, 400);
+        if (!server.files.has(storagePath)) throw new RemoteFailure('Object not found', null, 404);
+        phone.add(relativePath);
+        return true;
       },
       watch() {
         return () => undefined;

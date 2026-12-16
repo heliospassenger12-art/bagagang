@@ -147,6 +147,7 @@ export const tickets = {
     previewLabel: 'Image du billet',
     open: 'Ouvrir le billet',
     openFailed: 'Impossible d’ouvrir ce fichier sur cet appareil.',
+    fileComing: 'Fichier en cours de réception. Réessayez dans un instant.',
     shareFile: 'Partager le fichier',
     shareFailed: 'Impossible de partager ce fichier sur cet appareil.',
     fileOnPhoneOnly: 'L’ouverture et le partage du fichier se font sur téléphone.',

@@ -3,8 +3,10 @@
  * Supabase par un faux serveur en mémoire dans les tests (`fakeRemote.ts`).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { File, UploadType } from 'expo-file-system';
 
 import type { RemoteRow } from '@/domain/sync';
+import { localFileAt } from '@/services/files';
 
 /** Échec d'un appel au serveur, avec le code Postgres ou HTTP quand il existe. */
 export class RemoteFailure extends Error {
@@ -60,6 +62,10 @@ export interface Remote {
   invitePreview(code: string): Promise<InvitePreview | null>;
   /** Rejoint le voyage d'une invitation ; renvoie l'identifiant du voyage. */
   joinTrip(code: string): Promise<string>;
+  /** Dépose un fichier du téléphone dans le stockage en ligne. `false` s'il n'est pas sur le téléphone. */
+  uploadFile(storagePath: string, relativePath: string, mimeType: string): Promise<boolean>;
+  /** Copie un fichier du stockage en ligne sur le téléphone ; `false` s'il y était déjà. */
+  downloadFile(storagePath: string, relativePath: string): Promise<boolean>;
   /** Être prévenu dès qu'une ligne change (temps réel) ; renvoie de quoi arrêter. */
   watch(onChange: () => void): () => void;
 }
@@ -69,11 +75,32 @@ interface PostgrestLikeError {
   code?: string;
 }
 
+/** Code HTTP d'une erreur du stockage, quand il est connu. */
+function statusOf(error: unknown): number | null {
+  const status = (error as { statusCode?: unknown; status?: unknown }).statusCode ?? (error as { status?: unknown }).status;
+  const value = Number(status);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
 function fail(error: PostgrestLikeError | null, status?: number): void {
   if (error) throw new RemoteFailure(error.message, error.code ?? null, status ?? null);
 }
 
-const REALTIME_TABLES = ['trips', 'trip_members', 'expenses', 'sync_deletions'];
+const REALTIME_TABLES = [
+  'trips',
+  'trip_members',
+  'expenses',
+  'subgroups',
+  'checklists',
+  'checklist_items',
+  'tickets',
+  'plan_events',
+  'messages',
+  'sync_deletions',
+];
+
+/** Bucket privé du stockage en ligne (`supabase/schema.sql`, « Fichiers partagés »). */
+const BUCKET = 'escale';
 
 /** Le vrai serveur : Supabase (PostgREST + Realtime). */
 export function supabaseRemote(client: SupabaseClient): Remote {
@@ -140,6 +167,36 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       const { data, error, status } = await client.rpc('join_trip', { p_code: code });
       fail(error, status);
       return data as string;
+    },
+    async uploadFile(storagePath, relativePath, mimeType) {
+      const file = localFileAt(relativePath);
+      if (!file?.exists) return false;
+      const { data, error } = await client.storage.from(BUCKET).createSignedUploadUrl(storagePath, { upsert: true });
+      if (error) throw new RemoteFailure(error.message, null, statusOf(error));
+      let result;
+      try {
+        result = await file.upload(data.signedUrl, {
+          httpMethod: 'PUT',
+          uploadType: UploadType.BINARY_CONTENT,
+          headers: { 'content-type': mimeType, 'x-upsert': 'true' },
+        });
+      } catch (failure) {
+        throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
+      }
+      if (result.status >= 300) throw new RemoteFailure(`upload ${result.status}`, null, result.status);
+      return true;
+    },
+    async downloadFile(storagePath, relativePath) {
+      const file = localFileAt(relativePath);
+      if (!file || file.exists) return false;
+      const { data, error } = await client.storage.from(BUCKET).createSignedUrl(storagePath, 300);
+      if (error) throw new RemoteFailure(error.message, null, statusOf(error));
+      try {
+        await File.downloadFileAsync(data.signedUrl, file);
+      } catch (failure) {
+        throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
+      }
+      return true;
     },
     watch(onChange) {
       const channel = client.channel('bagagang-sync');

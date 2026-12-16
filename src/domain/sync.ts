@@ -12,8 +12,93 @@
 import type { ID, TableName, Tables } from './types';
 
 /** Tables de l'app envoyées au serveur, dans l'ordre où il faut les créer. */
-export const SYNCED_TABLES = ['users', 'trips', 'expenses'] as const;
+/**
+ * Tables partagées entre téléphones, dans l'ordre d'envoi (une table avant celles qui la citent :
+ * le voyage avant ses listes, la liste avant ses lignes, le billet avant son événement).
+ */
+export const SYNCED_TABLES = [
+  'users',
+  'trips',
+  'expenses',
+  'subgroups',
+  'checklists',
+  'checklistItems',
+  'tickets',
+  'planEvents',
+  'messages',
+] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
+
+/** Tables rangées dans un voyage (colonne `trip_id`). */
+export type TripTable = Exclude<SyncedTable, 'users' | 'trips'>;
+export const TRIP_TABLES = SYNCED_TABLES.filter(
+  (table): table is TripTable => table !== 'users' && table !== 'trips',
+);
+
+/** Champs qui citent un fichier du téléphone (chemin relatif), à copier vers les autres téléphones. */
+export const FILE_FIELDS: Partial<Record<SyncedTable, readonly string[]>> = {
+  tickets: ['file'],
+  messages: ['mediaFile', 'mediaThumbnailFile'],
+};
+
+/** Fichiers (chemins relatifs) cités par une ligne de l'app ; les adresses complètes sont ignorées. */
+export function filesOf(table: SyncedTable, row: Record<string, unknown>): string[] {
+  return (FILE_FIELDS[table] ?? [])
+    .map((field) => row[field])
+    .filter((value): value is string => typeof value === 'string' && /^[a-z]+\/[^/]+$/.test(value));
+}
+
+/** Chemin du fichier dans le stockage en ligne : `<voyage>/<chemin relatif>`. */
+export function storagePathOf(tripId: ID, relativePath: string): string {
+  return `${tripId}/${relativePath}`;
+}
+
+/** Type d'un fichier d'après son extension (pour le stockage en ligne). */
+export function mimeTypeOf(relativePath: string): string {
+  const extension = relativePath.split('.').pop()?.toLowerCase() ?? '';
+  const types: Record<string, string> = {
+    pdf: 'application/pdf',
+    pkpass: 'application/vnd.apple.pkpass',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    heic: 'image/heic',
+    webp: 'image/webp',
+    gif: 'image/gif',
+    m4a: 'audio/mp4',
+    aac: 'audio/aac',
+    mp3: 'audio/mpeg',
+    mp4: 'video/mp4',
+    mov: 'video/quicktime',
+  };
+  return types[extension] ?? 'application/octet-stream';
+}
+
+/**
+ * Ce téléphone peut-il écrire cette ligne sur le serveur ? Copie des règles RLS de `schema.sql`,
+ * pour ne pas envoyer ce que le serveur refuserait (le serveur revérifie de toute façon).
+ * - listes, billets, planning : leur propriétaire ;
+ * - lignes de liste, dépenses : tout participant qui les voit (le serveur tranche) ;
+ * - sous-groupes : leur créateur ;
+ * - messages : leur auteur, une fois le message parti (un message en attente reste sur le téléphone).
+ */
+export function canPushRow(table: TripTable, row: Record<string, unknown>, me: ID): boolean {
+  switch (table) {
+    case 'checklists':
+    case 'tickets':
+    case 'planEvents':
+      return row.ownerId === me;
+    case 'subgroups':
+      return row.createdBy === me;
+    case 'messages':
+      return row.senderId === me && row.status === 'sent';
+    case 'checklistItems':
+    case 'expenses':
+      return true;
+    default:
+      return false;
+  }
+}
 
 export function isSyncedTable(table: TableName): table is SyncedTable {
   return (SYNCED_TABLES as readonly TableName[]).includes(table);

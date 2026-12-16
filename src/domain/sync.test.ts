@@ -23,8 +23,10 @@ import {
   toRemoteRow,
   type OutboxEntry,
 } from './sync';
-import { makeExpense, makeTrip } from './testing';
-import type { User } from './types';
+import { makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from './testing';
+import type { Tables, User } from './types';
+
+const AT = '2026-12-16T10:00:00.000Z';
 
 /** Colonnes de chaque table, lues dans le schéma SQL. */
 function schemaColumns(): Record<string, string[]> {
@@ -61,7 +63,54 @@ describe('colonnes de la base', () => {
     users: fullUser,
     trips: makeTrip({ mobility: 'own' }),
     expenses: makeExpense('u1', 1000, { u1: 1000 }),
-  };
+    subgroups: { id: 'g1', createdAt: AT, updatedAt: AT, tripId: 't1', name: 'Plage', memberIds: ['u1'], color: 'coral', createdBy: 'u1' },
+    checklists: {
+      id: 'l1',
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: 't1',
+      title: 'Valise',
+      kind: 'packing',
+      templateKey: null,
+      ownerId: 'u1',
+      visibility: 'group',
+      sharedWith: [],
+    },
+    checklistItems: makeItem(),
+    tickets: {
+      id: 'k1',
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: 't1',
+      type: 'flight',
+      title: 'Vol',
+      file: null,
+      fileKind: null,
+      fileName: '',
+      barcode: null,
+      startsAt: null,
+      timezone: null,
+      location: '',
+      reference: '',
+      seat: '',
+      passengerName: '',
+      notes: '',
+      planEventId: null,
+      ownerId: 'u1',
+      visibility: 'private',
+      sharedWith: [],
+    },
+    planEvents: makeEvent({
+      latitude: 1,
+      longitude: 2,
+      endLatitude: 3,
+      endLongitude: 4,
+      attendeeMode: 'all',
+      attendeeSubgroupId: null,
+      attendeeIds: [],
+    }),
+    messages: makeMessage(),
+  } satisfies { [K in (typeof SYNCED_TABLES)[number]]: Tables[K] };
 
   it.each(SYNCED_TABLES)('%s : chaque champ a sa colonne, et chaque colonne est remplie', (table) => {
     const row = toRemoteRow(table, samples[table] as never);

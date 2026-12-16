@@ -13,7 +13,7 @@ import { Share } from 'react-native';
 
 import { db } from '@/data/db';
 import { syncState } from '@/data/syncState';
-import { makeInviteCode, parseInviteCode } from '@/domain/sync';
+import { canPushRow, makeInviteCode, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
@@ -58,8 +58,11 @@ export async function shareTripOnline(tripId: ID, actorId: ID): Promise<void> {
   syncState.addOnlineTrip(tripId);
   noteChange({ table: 'users', id: me, op: 'upsert' });
   noteChange({ table: 'trips', id: tripId, op: 'upsert' });
-  db.list('expenses', (row) => row.tripId === tripId).forEach((row) => {
-    noteChange({ table: 'expenses', id: row.id, op: 'upsert' });
+  // Tout ce que la personne peut écrire dans ce voyage part avec lui (le reste appartient à d'autres).
+  TRIP_TABLES.forEach((table) => {
+    db.list(table, (row) => row.tripId === tripId).forEach((row) => {
+      if (canPushRow(table, row as unknown as Record<string, unknown>, me)) noteChange({ table, id: row.id, op: 'upsert' });
+    });
   });
   await syncNow();
 }

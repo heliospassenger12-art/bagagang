@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { ChatMessage } from '@/domain/types';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { Icon, Text, useTheme } from '@/ui';
 
 import { formatDuration, mediaBox } from './chatModel';
@@ -30,7 +30,7 @@ export function MediaThumbnail({ message, senderName, mine, maxWidth, onPress, o
   const isVideo = message.kind === 'video';
   const box = mediaBox(message.mediaWidth, message.mediaHeight, maxWidth, MAX_HEIGHT);
   // Photo : le fichier lui-même. Vidéo : son image d'aperçu (absente dans un navigateur).
-  const uri = uriFor(isVideo ? message.mediaThumbnailFile : message.mediaFile);
+  const uri = useLocalFileUri(isVideo ? message.mediaThumbnailFile : message.mediaFile);
   const duration = formatDuration(message.durationMs);
 
   return (

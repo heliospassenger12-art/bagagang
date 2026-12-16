@@ -1334,7 +1334,47 @@ do $$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table
-      trips, trip_members, expenses, checklists, checklist_items, plan_events, tickets, messages, sync_deletions;
+      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, messages, sync_deletions;
+  end if;
+end;
+$$;
+
+-- --- Fichiers partagés (Supabase Storage) ------------------------------------------
+-- Bucket privé `escale`, chemins `<trip_id>/<chemin relatif de l'app>` (ex. `…/tickets/abc.pdf`).
+-- Déposer : participant du voyage. Lire : seulement si l'on VOIT une ligne qui cite ce fichier
+-- (billet, pièce du chat) ; la fonction est « security invoker » : les règles RLS de ces tables
+-- s'appliquent, un billet privé d'un autre reste donc illisible.
+create or replace function trip_of_file(p_name text) returns uuid
+language plpgsql immutable as $$
+begin
+  return split_part(p_name, '/', 1)::uuid;
+exception when others then
+  return null;
+end;
+$$;
+
+create or replace function can_read_trip_file(p_name text) returns boolean
+language sql stable security invoker set search_path = public as $$
+  select exists (
+    select 1 from tickets t
+    where t.trip_id = trip_of_file(p_name) and t.file = substr(p_name, 38)
+  ) or exists (
+    select 1 from messages m
+    where m.trip_id = trip_of_file(p_name) and substr(p_name, 38) in (m.media_file, m.media_thumbnail_file)
+  );
+$$;
+
+do $$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'storage') then
+    insert into storage.buckets (id, name, public) values ('escale', 'escale', false) on conflict (id) do nothing;
+    execute $p$create policy escale_files_insert on storage.objects for insert to authenticated
+      with check (bucket_id = 'escale' and is_trip_member(trip_of_file(name)))$p$;
+    execute $p$create policy escale_files_update on storage.objects for update to authenticated
+      using (bucket_id = 'escale' and is_trip_member(trip_of_file(name)))
+      with check (bucket_id = 'escale' and is_trip_member(trip_of_file(name)))$p$;
+    execute $p$create policy escale_files_select on storage.objects for select to authenticated
+      using (bucket_id = 'escale' and can_read_trip_file(name))$p$;
   end if;
 end;
 $$;
@@ -1342,10 +1382,7 @@ $$;
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
--- * Supabase Storage : un « bucket » privé `escale`, chemins
---   `<trip_id>/<dossier>/<fichier>` (dossiers : media, thumbnails, tickets, chat, postcards, montages),
---   avec des règles reprenant can_view de la ligne qui référence le fichier
---   (album pour un média, billet pour un fichier de billet, participation au
---   voyage pour une pièce du chat).
+-- * Supabase Storage : photos d'albums, cartes postales et montages (pour l'instant, seuls les
+--   fichiers des billets et du chat sont partagés, voir « Fichiers partagés » plus haut).
 -- * Diffusion vers les réseaux sociaux (`canBroadcastMedia`) : elle se fait
 --   depuis le téléphone, il n'y a donc pas de règle côté base.

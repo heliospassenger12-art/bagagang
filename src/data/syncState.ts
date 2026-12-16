@@ -26,6 +26,12 @@ export interface SyncState {
   linkedUserId: ID | null;
   /** Voyages partagés en ligne (les autres restent sur ce téléphone seulement). */
   onlineTripIds: ID[];
+  /** Participants de chaque voyage tels que le serveur les connaissait au dernier passage. */
+  knownMembers: Record<ID, ID[]>;
+  /** Fichiers déjà déposés dans le stockage en ligne (chemins `<voyage>/<dossier>/<fichier>`). */
+  uploadedFiles: string[];
+  /** Augmente à chaque fichier reçu d'un autre téléphone (les images se rechargent). */
+  filesVersion: number;
   /** Changements locaux pas encore envoyés (gardés si l'app se ferme sans réseau). */
   outbox: OutboxEntry[];
   /** Par table de la base : heure serveur de la dernière ligne lue. */
@@ -45,6 +51,9 @@ const initialState: SyncState = {
   accountEmail: null,
   linkedUserId: null,
   onlineTripIds: [],
+  knownMembers: {},
+  uploadedFiles: [],
+  filesVersion: 0,
   outbox: [],
   cursors: {},
   deletionsCursor: null,
@@ -80,7 +89,11 @@ export const syncState = {
     );
   },
   removeOnlineTrip(tripId: ID): void {
-    useSyncStore.setState((state) => ({ onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId) }));
+    useSyncStore.setState((state) => {
+      const knownMembers = { ...state.knownMembers };
+      delete knownMembers[tripId];
+      return { onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId), knownMembers };
+    });
   },
   reset(): void {
     useSyncStore.setState(initialState, true);

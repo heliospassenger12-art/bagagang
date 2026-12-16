@@ -18,6 +18,11 @@ import { AppState, type AppStateStatus } from 'react-native';
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
 import {
+  canPushRow,
+  FILE_FIELDS,
+  filesOf,
+  mimeTypeOf,
+  storagePathOf,
   cursorWithMargin,
   enqueue,
   fromRemoteRow,
@@ -34,6 +39,7 @@ import {
   type OutboxEntry,
   type RemoteRow,
   type SyncedTable,
+  TRIP_TABLES,
 } from '@/domain/sync';
 import type { ID, TableName, Tables, Trip } from '@/domain/types';
 
@@ -77,10 +83,8 @@ export function shouldSend(table: SyncedTable, row: Record<string, unknown> | un
       return id === me && row?.isSimulated !== true;
     case 'trips':
       return syncState.isTripOnline(id);
-    case 'expenses':
-      return syncState.isTripOnline(row?.tripId as ID | undefined);
     default:
-      return false;
+      return !!row && syncState.isTripOnline(row.tripId as ID | undefined) && canPushRow(table, row, me);
   }
 }
 
@@ -111,34 +115,122 @@ async function pushMembers(remote: Remote, trip: Trip): Promise<void> {
   const rows = await remote.selectWhere('trip_members', 'trip_id', [trip.id]);
   const onServer = new Set(rows.map((row) => row.user_id as ID));
   const wanted = new Set(trip.memberIds);
+  // On ne retire que les personnes que CE téléphone a vues puis retirées : quelqu'un qui vient de
+  // rejoindre (et que le téléphone ne connaît pas encore) reste.
+  const known = new Set(syncState.get().knownMembers[trip.id] ?? []);
   await remote.insertMembers(
     trip.memberIds
       .map((userId, position) => ({ trip_id: trip.id, user_id: userId, position }))
       .filter((row) => !onServer.has(row.user_id)),
   );
+  const result = new Set([...onServer, ...trip.memberIds]);
   for (const userId of onServer) {
-    if (!wanted.has(userId) && userId !== trip.createdBy) await remote.deleteMember(trip.id, userId);
+    if (!wanted.has(userId) && known.has(userId) && userId !== trip.createdBy) {
+      await remote.deleteMember(trip.id, userId);
+      result.delete(userId);
+    }
   }
+  setKnownMembers(trip.id, [...result]);
 }
 
-async function sendOne(remote: Remote, entry: OutboxEntry): Promise<void> {
+function setKnownMembers(tripId: ID, memberIds: ID[]): void {
+  syncState.set({ knownMembers: { ...syncState.get().knownMembers, [tripId]: memberIds } });
+}
+
+/** Vrai si une ligne attend encore son premier envoi (création dans la file). */
+function waitingInOutbox(table: SyncedTable, id: ID | null | undefined): boolean {
+  return !!id && syncState.get().outbox.some((entry) => entry.table === table && entry.id === id && entry.op === 'upsert');
+}
+
+/**
+ * Envoie un changement. Renvoie `false` s'il faudra le renvoyer encore une fois : un billet et son
+ * événement se citent l'un l'autre ; le billet part d'abord sans le lien, puis avec, une fois
+ * l'événement arrivé sur le serveur.
+ */
+async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   const remoteTable = remoteTableName(entry.table);
   if (entry.op === 'delete') {
     await remote.deleteByIds(remoteTable, [entry.id]);
     if (entry.table === 'trips') syncState.removeOnlineTrip(entry.id);
-    return;
+    return true;
   }
   const row = db.get(entry.table, entry.id);
-  if (!row) return; // supprimée entre-temps : sa suppression est (ou sera) dans la file
-  await remote.save(remoteTable, toRemoteRow(entry.table, row as Tables[SyncedTable]));
+  if (!row) return true; // supprimée entre-temps : sa suppression est (ou sera) dans la file
+  await uploadFilesOf(remote, entry.table, row as unknown as Record<string, unknown>);
+  const remoteRow = toRemoteRow(entry.table, row as Tables[SyncedTable]);
+  let complete = true;
+  if (entry.table === 'tickets' && waitingInOutbox('planEvents', remoteRow.plan_event_id as ID | null)) {
+    remoteRow.plan_event_id = null;
+    complete = false;
+  }
+  await remote.save(remoteTable, remoteRow);
   if (entry.table === 'trips') await pushMembers(remote, row as Trip);
+  return complete;
+}
+
+/**
+ * Dépose les fichiers cités par une ligne (PDF d'un billet, photo du chat) avant la ligne elle-même.
+ * Un fichier refusé par le serveur n'empêche pas l'envoi de la ligne ; une coupure de réseau, si.
+ */
+async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<string, unknown>): Promise<void> {
+  const tripId = row.tripId as ID | undefined;
+  if (!tripId) return;
+  for (const relativePath of filesOf(table, row)) {
+    const path = storagePathOf(tripId, relativePath);
+    if (syncState.get().uploadedFiles.includes(path)) continue;
+    try {
+      if (await remote.uploadFile(path, relativePath, mimeTypeOf(relativePath))) {
+        syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
+      }
+    } catch (error) {
+      if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
+      console.warn('[sync] fichier refusé', path, error);
+    }
+  }
+}
+
+/**
+ * Fichiers qu'on n'a pas pu recevoir, et quand. Supabase répond « introuvable » aussi bien pour un
+ * fichier pas encore déposé par son auteur que pour un fichier refusé : on réessaie 10 min plus tard.
+ */
+const failedDownloads = new Map<string, number>();
+const DOWNLOAD_RETRY_MS = 10 * 60_000;
+
+/** Copie sur le téléphone les fichiers des billets et du chat reçus des autres. */
+async function downloadMissingFiles(remote: Remote): Promise<void> {
+  for (const table of TRIP_TABLES) {
+    if (!FILE_FIELDS[table]) continue;
+    const rows = db.list(table, (row) => syncState.isTripOnline(row.tripId)) as unknown as Record<string, unknown>[];
+    for (const row of rows) {
+      for (const relativePath of filesOf(table, row)) {
+        const path = storagePathOf(row.tripId as ID, relativePath);
+        const failedAt = failedDownloads.get(path);
+        if (failedAt !== undefined && Date.now() - failedAt < DOWNLOAD_RETRY_MS) continue;
+        try {
+          if (await remote.downloadFile(path, relativePath)) {
+            syncState.set({ filesVersion: syncState.get().filesVersion + 1 });
+          }
+          failedDownloads.delete(path);
+        } catch (error) {
+          const failure = error instanceof RemoteFailure ? error : null;
+          // Pas de réseau : on s'arrête là, tout sera retenté au prochain passage.
+          if (!failure || (!failure.code && !failure.status)) return;
+          failedDownloads.set(path, Date.now());
+        }
+      }
+    }
+  }
 }
 
 /** Envoie la file d'attente. Renvoie `false` si le serveur ne répond pas (on réessaiera). */
 async function push(remote: Remote): Promise<boolean> {
+  let resend = false;
   for (const entry of orderOutbox(syncState.get().outbox)) {
     try {
-      await sendOne(remote, entry);
+      if (!(await sendOne(remote, entry))) {
+        resend = true;
+        continue;
+      }
     } catch (error) {
       const failure = error instanceof RemoteFailure ? error : null;
       if (remoteErrorAction(failure) === 'retry') {
@@ -155,6 +247,7 @@ async function push(remote: Remote): Promise<boolean> {
       outbox: syncState.get().outbox.filter((item) => outboxKey(item) !== key || item.seq !== entry.seq),
     });
   }
+  if (resend) schedule(PUSH_DELAY_MS);
   return true;
 }
 
@@ -181,6 +274,8 @@ async function readSince(remote: Remote, table: string): Promise<RemoteRow[]> {
 }
 
 function applyRow<K extends SyncedTable>(table: K, row: Tables[K]): void {
+  // Un changement fait sur ce téléphone et pas encore envoyé passe avant la version du serveur.
+  if (waitingInOutbox(table, row.id)) return;
   db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt });
 }
 
@@ -195,6 +290,13 @@ export function removeTripLocally(tripId: ID): void {
   db.applyRemote({ table: 'trips', op: 'delete', id: tripId, row: null, at: new Date().toISOString() });
   syncState.removeOnlineTrip(tripId);
   syncState.set({ outbox: syncState.get().outbox.filter((entry) => entry.id !== tripId) });
+}
+
+/** Personnes citées par une ligne reçue (pour afficher leur prénom). */
+function authorsOf(raw: RemoteRow): ID[] {
+  return ['paid_by', 'owner_id', 'sender_id', 'added_by', 'created_by']
+    .map((column) => raw[column])
+    .filter((value): value is ID => typeof value === 'string');
 }
 
 /** Récupère les fiches des personnes que l'on ne connaît pas encore. */
@@ -218,9 +320,18 @@ async function refreshMembers(remote: Remote, tripId: ID, me: ID): Promise<boole
   }
   await fetchMissingUsers(remote, memberIds);
   const trip = db.get('trips', tripId);
-  if (trip && trip.memberIds.join() !== memberIds.join()) {
-    // Même `updatedAt` : seule la liste des participants change.
-    applyRow('trips', { ...trip, memberIds });
+  const known = syncState.get().knownMembers[tripId];
+  let merged = memberIds;
+  if (trip && known && waitingInOutbox('trips', tripId)) {
+    // Changement des participants pas encore envoyé : on garde les ajouts et retraits faits ici.
+    const removedHere = known.filter((id) => !trip.memberIds.includes(id));
+    const addedHere = trip.memberIds.filter((id) => !known.includes(id) && !memberIds.includes(id));
+    merged = [...memberIds.filter((id) => !removedHere.includes(id) || id === trip.createdBy), ...addedHere];
+  }
+  setKnownMembers(tripId, memberIds);
+  if (trip && trip.memberIds.join() !== merged.join()) {
+    // Même `updatedAt` : seule la liste des participants change (sans passer par la file d'envoi).
+    db.applyRemote({ table: 'trips', op: 'upsert', id: tripId, row: { ...trip, memberIds: merged }, at: trip.updatedAt });
   }
   return true;
 }
@@ -233,12 +344,16 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
   applyRow('trips', fromRemoteRow('trips', raw, { memberIds: current?.memberIds ?? [raw.created_by as ID] }));
   syncState.addOnlineTrip(tripId);
   if (!(await refreshMembers(remote, tripId, me))) return false;
-  const expenses = await remote.selectWhere('expenses', 'trip_id', [tripId]);
-  expenses.forEach((row) => applyRow('expenses', fromRemoteRow('expenses', row)));
-  await fetchMissingUsers(
-    remote,
-    expenses.flatMap((row) => [row.paid_by as ID, row.owner_id as ID]),
-  );
+  const authors: ID[] = [];
+  for (const table of TRIP_TABLES) {
+    const rows = await remote.selectWhere(remoteTableName(table), 'trip_id', [tripId]);
+    rows.forEach((raw) => {
+      applyRow(table, fromRemoteRow(table, raw));
+      authors.push(...authorsOf(raw));
+    });
+  }
+  // Anciens participants cités (payeur d'une vieille dépense, auteur d'un message…).
+  await fetchMissingUsers(remote, authors);
   return true;
 }
 
@@ -291,11 +406,19 @@ async function pull(remote: Remote, me: ID): Promise<void> {
   for (const raw of await readSince(remote, 'users')) {
     applyRow('users', fromRemoteRow('users', raw));
   }
-  for (const raw of await readSince(remote, 'expenses')) {
-    const tripId = raw.trip_id as ID;
-    if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) applyRow('expenses', fromRemoteRow('expenses', raw));
-    else newTrips.add(tripId);
+  const authors: ID[] = [];
+  for (const table of TRIP_TABLES) {
+    for (const raw of await readSince(remote, remoteTableName(table))) {
+      const tripId = raw.trip_id as ID;
+      if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) {
+        applyRow(table, fromRemoteRow(table, raw));
+        authors.push(...authorsOf(raw));
+      } else {
+        newTrips.add(tripId);
+      }
+    }
   }
+  await fetchMissingUsers(remote, authors);
 
   for (const tripId of newTrips) await fetchTripFully(remote, tripId, me);
   for (const tripId of touchedTrips) if (!newTrips.has(tripId)) await refreshMembers(remote, tripId, me);
@@ -342,7 +465,10 @@ export async function syncNow(): Promise<void> {
       try {
         const pushed = await push(remote);
         // Le serveur ne répond pas : inutile d'essayer de lire, on réessaiera plus tard.
-        if (pushed) await pull(remote, me);
+        if (pushed) {
+          await pull(remote, me);
+          await downloadMissingFiles(remote);
+        }
         syncState.set({
           status: pushed ? 'idle' : 'error',
           lastSyncAt: new Date().toISOString(),
@@ -398,6 +524,7 @@ export function stopSync(): void {
 
 /** Tests : attend la fin de la synchro en cours et annule les envois programmés. */
 export async function settleForTests(): Promise<void> {
+  failedDownloads.clear();
   if (timer) clearTimeout(timer);
   timer = null;
   if (running) await running;

@@ -6,8 +6,8 @@
 import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
-import { makeExpense, makeTrip } from '@/domain/testing';
-import type { Expense, ID, User } from '@/domain/types';
+import { makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
+import type { Checklist, Expense, ID, Ticket, User } from '@/domain/types';
 import { linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
@@ -234,6 +234,179 @@ describe('deux téléphones', () => {
     restore(bruno);
     await settle();
     expect(db.list('expenses').map((row) => row.title)).toEqual(['Taxi aéroport']);
+  });
+
+  it('listes, planning, billets et chat passent d’un téléphone à l’autre ; le privé reste chez son auteur', async () => {
+    const AT = '2026-12-16T10:00:00.000Z';
+    const list = (id: ID, title: string, visibility: Checklist['visibility']): Checklist => ({
+      id,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      title,
+      kind: 'packing',
+      templateKey: null,
+      ownerId: ALICE,
+      visibility,
+      sharedWith: [],
+    });
+    const GROUP_LIST = '11111111-0000-4000-8000-000000000001';
+    const PRIVATE_LIST = '11111111-0000-4000-8000-000000000002';
+    const ITEM = '22222222-0000-4000-8000-000000000001';
+    const TICKET = '33333333-0000-4000-8000-000000000001';
+    const EVENT = '44444444-0000-4000-8000-000000000001';
+    const ticket: Ticket = {
+      id: TICKET,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      type: 'flight',
+      title: 'Vol aller',
+      file: null,
+      fileKind: null,
+      fileName: '',
+      barcode: null,
+      startsAt: '2027-05-12T06:30:00.000Z',
+      timezone: 'Europe/Paris',
+      location: 'Paris CDG',
+      reference: 'AF1204',
+      seat: '',
+      passengerName: '',
+      notes: '',
+      planEventId: EVENT,
+      ownerId: ALICE,
+      visibility: 'group',
+      sharedWith: [],
+    };
+
+    // Alice prépare tout AVANT de mettre le voyage en ligne : tout part d'un coup.
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    db.insert('checklists', list(GROUP_LIST, 'Valise commune', 'group'));
+    db.insert('checklists', list(PRIVATE_LIST, 'Mes affaires', 'private'));
+    db.insert('checklistItems', makeItem({ id: ITEM, checklistId: GROUP_LIST, tripId: TRIP, addedBy: ALICE, label: 'Crème solaire' }));
+    // Le billet et son événement se citent l'un l'autre.
+    db.insert('tickets', ticket);
+    db.insert('planEvents', makeEvent({ id: EVENT, tripId: TRIP, ownerId: ALICE, visibility: 'group', ticketId: TICKET }));
+    db.insert('messages', makeMessage({ id: '55555555-0000-4000-8000-000000000001', tripId: TRIP, senderId: ALICE, text: 'On part !' }));
+    db.insert('messages', makeMessage({ id: '55555555-0000-4000-8000-000000000002', tripId: TRIP, senderId: ALICE, text: 'brouillon', status: 'pending' }));
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    await settle();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().rejectedCount).toBe(0);
+    expect(server.tables.tickets.get(TICKET)?.plan_event_id).toBe(EVENT);
+    expect(server.tables.plan_events.get(EVENT)?.ticket_id).toBe(TICKET);
+    // Un message pas encore parti reste sur le téléphone.
+    expect(server.tables.messages.size).toBe(1);
+    const code = await createInvite(TRIP, ALICE);
+    const alice = snapshot();
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    expect(db.list('checklists').map((row) => row.title)).toEqual(['Valise commune']);
+    expect(db.get('tickets', TICKET)).toMatchObject({ title: 'Vol aller', planEventId: EVENT, startsAt: ticket.startsAt });
+    expect(db.get('planEvents', EVENT)).toMatchObject({ ticketId: TICKET, startsAt: '2027-05-12T06:30:00.000Z' });
+    expect(db.list('messages').map((row) => row.text)).toEqual(['On part !']);
+    expect(syncState.get().outbox).toEqual([]);
+
+    // Bruno coche la crème solaire et répond.
+    db.update('checklistItems', ITEM, { done: true, doneBy: BRUNO, doneAt: '2026-12-16T12:00:00.000Z' });
+    db.insert('messages', makeMessage({ id: '55555555-0000-4000-8000-000000000003', tripId: TRIP, senderId: BRUNO, text: 'Top' }));
+    // Le titre de l'événement d'Alice n'est pas à lui : il ne part pas.
+    db.update('planEvents', EVENT, { title: 'Bidouillé' });
+    await settle();
+    expect(server.tables.plan_events.get(EVENT)?.title).toBe('Vol Paris → Rome');
+
+    restore(alice);
+    await settle();
+    expect(db.get('checklistItems', ITEM)).toMatchObject({ done: true, doneBy: BRUNO });
+    expect(
+      db
+        .list('messages')
+        .map((row) => row.text)
+        .sort(),
+    ).toEqual(['On part !', 'Top', 'brouillon']);
+    expect(db.get('planEvents', EVENT)?.title).toBe('Vol Paris → Rome');
+  });
+
+  it('les fichiers (billet, photo du chat) suivent ; le billet privé ne quitte pas sa propriétaire', async () => {
+    const AT = '2026-12-16T10:00:00.000Z';
+    const ticket = (id: ID, file: string, visibility: Ticket['visibility']): Ticket => ({
+      id,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      type: 'train',
+      title: file,
+      file,
+      fileKind: 'pdf',
+      fileName: 'billet.pdf',
+      barcode: null,
+      startsAt: null,
+      timezone: null,
+      location: '',
+      reference: '',
+      seat: '',
+      passengerName: '',
+      notes: '',
+      planEventId: null,
+      ownerId: ALICE,
+      visibility,
+      sharedWith: [],
+    });
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    server.phoneFiles[ALICE] = new Set(['tickets/commun.pdf', 'tickets/prive.pdf', 'chat/photo.jpg']);
+    db.insert('tickets', ticket('33333333-0000-4000-8000-0000000000a1', 'tickets/commun.pdf', 'group'));
+    db.insert('tickets', ticket('33333333-0000-4000-8000-0000000000a2', 'tickets/prive.pdf', 'private'));
+    db.insert(
+      'messages',
+      makeMessage({ id: '55555555-0000-4000-8000-0000000000a1', tripId: TRIP, senderId: ALICE, kind: 'photo', mediaFile: 'chat/photo.jpg' }),
+    );
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    expect([...server.files.keys()].sort()).toEqual(
+      [`${TRIP}/chat/photo.jpg`, `${TRIP}/tickets/commun.pdf`, `${TRIP}/tickets/prive.pdf`].sort(),
+    );
+    // Déjà déposés : pas de second envoi à la modification suivante.
+    server.files.clear();
+    db.update('tickets', '33333333-0000-4000-8000-0000000000a1', { title: 'Train' });
+    await settle();
+    expect(server.files.size).toBe(0);
+    server.files.set(`${TRIP}/chat/photo.jpg`, ALICE);
+    server.files.set(`${TRIP}/tickets/commun.pdf`, ALICE);
+    server.files.set(`${TRIP}/tickets/prive.pdf`, ALICE);
+    const code = await createInvite(TRIP, ALICE);
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    expect([...(server.phoneFiles[BRUNO] ?? [])].sort()).toEqual(['chat/photo.jpg', 'tickets/commun.pdf']);
+  });
+
+  it('Alice renomme le voyage sans réseau pendant que Bruno le rejoint : Bruno reste dedans', async () => {
+    await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    const alice = snapshot();
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+
+    restore(alice);
+    server.offline = true;
+    db.update('trips', TRIP, { name: 'Lisbonne 2027' });
+    await settle();
+    server.offline = false;
+    await settle();
+    expect(server.tables.trips.get(TRIP)?.name).toBe('Lisbonne 2027');
+    expect(server.members.map((m) => m.user_id).sort()).toEqual([ALICE, BRUNO].sort());
+    expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
   });
 
   it('sans réseau, les changements attendent puis partent au retour du réseau', async () => {

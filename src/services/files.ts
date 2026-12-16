@@ -80,6 +80,27 @@ export function uriFor(relativePath: string | null | undefined): string | null {
   }
 }
 
+/** Vrai si le fichier est bien sur ce téléphone. */
+export function hasLocalFile(relativePath: string): boolean {
+  if (isWeb || isAbsoluteUri(relativePath)) return false;
+  try {
+    return fileFor(relativePath).exists;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Le fichier de l'app à ce chemin relatif, son dossier créé (pour y recevoir une copie venue
+ * d'un autre téléphone). `null` dans un navigateur.
+ */
+export function localFileAt(relativePath: string): File | null {
+  if (isWeb || isAbsoluteUri(relativePath)) return null;
+  const [folder] = relativePath.split('/');
+  ensureDirectory(new Directory(Paths.document, ROOT, folder));
+  return fileFor(relativePath);
+}
+
 /** Supprime un fichier de l'app. Ne lève jamais d'erreur (fichier déjà absent, navigateur…). */
 export async function deleteFile(relativePath: string | null | undefined): Promise<void> {
   if (!relativePath || isWeb || isAbsoluteUri(relativePath)) return;

@@ -4,7 +4,7 @@ import { Modal, StyleSheet, View } from 'react-native';
 import { deviceTimeZone, formatTime } from '@/domain/dates';
 import type { ChatMessage } from '@/domain/types';
 import { t } from '@/i18n';
-import { uriFor } from '@/services/files';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { darkColors, IconButton, Text, useSafeInsets, useTheme } from '@/ui';
 
 import { VideoPane } from './VideoPane';
@@ -27,7 +27,7 @@ export interface MediaViewerProps {
 export function MediaViewer({ message, senderName, mine, onClose }: MediaViewerProps) {
   const { spacing } = useTheme();
   const insets = useSafeInsets();
-  const uri = message ? uriFor(message.mediaFile) : null;
+  const uri = useLocalFileUri(message?.mediaFile);
   const isVideo = message?.kind === 'video';
   const caption = message ? message.text.trim() : '';
 

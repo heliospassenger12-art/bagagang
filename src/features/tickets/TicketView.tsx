@@ -14,8 +14,8 @@ import { DetailRow } from '@/features/planning/DetailRow';
 import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
 import { dateTimeWithZone } from '@/features/planning/planModel';
 import { t } from '@/i18n';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { previewDocument, shareDocument } from '@/services/documents';
-import { uriFor } from '@/services/files';
 import { haptics } from '@/services/haptics';
 import { addTicketToPlanning, deleteTicket, setTicketShare } from '@/services/tickets';
 import {
@@ -62,11 +62,16 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
   const ownerName = usersById[ticket.ownerId]?.name ?? '?';
   const eventVisible = !!linkedEvent && canView(linkedEvent, me.id, trip);
   const kind = fileKindOf(ticket);
-  const imageUri = kind === 'image' ? uriFor(ticket.file) : null;
+  const fileUri = useLocalFileUri(ticket.file);
+  const imageUri = kind === 'image' ? fileUri : null;
   const back = () => goBackOr(ticketsPath(tripId));
 
   const openFile = async () => {
     if (!ticket.file) return;
+    if (!fileUri) {
+      toast.show(t('tickets.detail.fileComing'));
+      return;
+    }
     const opened = await previewDocument(ticket.file, ticket.title);
     if (!opened) {
       toast.show(Platform.OS === 'web' ? t('tickets.detail.fileOnPhoneOnly') : t('tickets.detail.openFailed'), {
@@ -77,6 +82,10 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
 
   const shareFile = async () => {
     if (!ticket.file) return;
+    if (!fileUri) {
+      toast.show(t('tickets.detail.fileComing'));
+      return;
+    }
     const shared = await shareDocument(ticket.file, ticket.fileName || ticket.title);
     if (!shared) {
       toast.show(Platform.OS === 'web' ? t('tickets.detail.fileOnPhoneOnly') : t('tickets.detail.shareFailed'), {
