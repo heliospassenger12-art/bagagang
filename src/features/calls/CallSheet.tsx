@@ -6,9 +6,9 @@ import { formatPhone, isInternationalPhone } from '@/domain/phone';
 import type { ID, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { callTraveler, offeredCallMethods, type CallMethod } from '@/services/calls';
+import { callTraveler, offeredCallMethods, quickCallMethods, type CallMethod } from '@/services/calls';
 import { haptics } from '@/services/haptics';
-import { Avatar, Button, Icon, IconButton, Sheet, Text, useTheme } from '@/ui';
+import { Avatar, Button, Icon, IconButton, MoreOptions, Sheet, Text, useTheme } from '@/ui';
 
 import { CallMethodRow } from './CallMethodRow';
 import { CallPersonRow } from './CallPersonRow';
@@ -36,7 +36,8 @@ interface Feedback {
 }
 
 /**
- * Feuille « Appeler <prénom> » : numéro, moyens d'appel (FaceTime, téléphone, WhatsApp, message),
+ * Feuille « Appeler <prénom> » : numéro, deux gros boutons « Vocal » et « Vidéo », puis les autres
+ * moyens rangés (téléphone, WhatsApp, message),
  * ajout ou modification du numéro. Une seule feuille pour les trois étapes : iOS n'aime pas
  * qu'on en ouvre une pendant qu'une autre se ferme. Les messages s'affichent DANS la feuille
  * (un toast passerait dessous).
@@ -166,7 +167,11 @@ export function CallSheet({ visible, onClose, viewer, person, people = [] }: Cal
       </View>
     );
   } else {
-    const methods = offeredCallMethods();
+    const quick = quickCallMethods();
+    // Les autres moyens, sans répéter les deux gros boutons.
+    const others = offeredCallMethods().filter((method) => method !== quick.voice && method !== quick.video);
+    // Sur Android, la vidéo passe par WhatsApp, qui demande l'indicatif du pays.
+    const videoBlocked = !!phone && quick.video === 'whatsapp' && !isInternationalPhone(phone);
     content = (
       <View style={{ gap: spacing.md }}>
         <View style={[styles.identity, { gap: spacing.md }]}>
@@ -205,8 +210,39 @@ export function CallSheet({ visible, onClose, viewer, person, people = [] }: Cal
 
         {phone ? (
           <>
-            <View style={{ gap: spacing.sm }}>
-              {methods.map((method) => (
+            {/* Les deux gestes les plus courants, en gros : appel vocal ou vidéo. */}
+            <View style={[styles.quick, { gap: spacing.sm }]}>
+              <Button
+                title={t('calls.quick.voice')}
+                icon="call"
+                size="lg"
+                loading={busyMethod === quick.voice}
+                onPress={() => void call(quick.voice)}
+                accessibilityLabel={t('calls.quick.voiceA11y', { name: target.name })}
+                style={styles.flex}
+                testID="call-quick-voice"
+              />
+              <Button
+                title={t('calls.quick.video')}
+                icon="videocam"
+                size="lg"
+                loading={busyMethod === quick.video}
+                disabled={videoBlocked}
+                onPress={() => void call(quick.video)}
+                accessibilityLabel={t(quick.video === 'whatsapp' ? 'calls.quick.videoWhatsAppA11y' : 'calls.quick.videoA11y', { name: target.name })}
+                style={styles.flex}
+                testID="call-quick-video"
+              />
+            </View>
+            {videoBlocked ? (
+              <Text variant="footnote" tone="secondary">
+                {t('calls.methods.whatsappNeedsCode')}
+              </Text>
+            ) : null}
+            {/* Téléphone, WhatsApp, message… rangés : un toucher les déplie. */}
+            <MoreOptions title={t('calls.quick.others')} testID="call-others">
+              <View style={{ gap: spacing.sm }}>
+              {others.map((method) => (
                 <CallMethodRow
                   key={method}
                   method={method}
@@ -219,7 +255,8 @@ export function CallSheet({ visible, onClose, viewer, person, people = [] }: Cal
                   onPress={() => void call(method)}
                 />
               ))}
-            </View>
+              </View>
+            </MoreOptions>
             <Text variant="footnote" tone="secondary">
               {t('calls.number.privacy', { name: target.name })}
             </Text>
@@ -273,5 +310,6 @@ export function CallSheet({ visible, onClose, viewer, person, people = [] }: Cal
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   identity: { flexDirection: 'row', alignItems: 'center' },
+  quick: { flexDirection: 'row' },
   feedback: { flexDirection: 'row', alignItems: 'center' },
 });

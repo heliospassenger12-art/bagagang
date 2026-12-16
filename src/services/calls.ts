@@ -57,6 +57,16 @@ export function offeredCallMethods(): CallMethod[] {
   return CALL_METHODS.filter((method) => method !== 'facetime-video' && method !== 'facetime-audio');
 }
 
+/**
+ * Les deux gros boutons « Vocal » et « Vidéo » de la feuille d'appel.
+ * iPhone (et navigateur) : FaceTime audio / FaceTime vidéo. Android : téléphone / WhatsApp
+ * (la conversation s'ouvre, l'appel vidéo se lance d'un geste ; impossible sans indicatif de pays).
+ */
+export function quickCallMethods(): { voice: CallMethod; video: CallMethod } {
+  if (Platform.OS === 'android') return { voice: 'phone', video: 'whatsapp' };
+  return { voice: 'facetime-audio', video: 'facetime-video' };
+}
+
 /** Tente d'ouvrir un lien dans une autre app. Ne lève jamais d'erreur. */
 async function open(url: string | null): Promise<CallResult> {
   if (!url || Platform.OS === 'web') return 'unavailable';

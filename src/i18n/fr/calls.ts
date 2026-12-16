@@ -6,6 +6,14 @@ export const calls = {
   open: 'Appeler {name}',
   openNoNumber: 'Ajouter le numéro de {name}',
   simulatedNote: 'Voyageur simulé : son numéro est celui que vous notez ici, comme dans un carnet d’adresses.',
+  quick: {
+    voice: 'Vocal',
+    video: 'Vidéo',
+    voiceA11y: 'Appel vocal avec {name}',
+    videoA11y: 'Appel vidéo avec {name}',
+    videoWhatsAppA11y: 'Appel vidéo avec {name} : ouvre WhatsApp, lancez-y la vidéo',
+    others: 'Autres moyens',
+  },
   methods: {
     facetimeVideo: 'Appel vidéo FaceTime',
     facetimeVideoHint: 'Vidéo, entre appareils Apple',

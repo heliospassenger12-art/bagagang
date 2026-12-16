@@ -13,6 +13,7 @@ import {
   callTraveler,
   isFaceTimeAvailable,
   offeredCallMethods,
+  quickCallMethods,
   openTextMessage,
   openWhatsAppChat,
   startFaceTimeAudio,
@@ -203,6 +204,14 @@ describe('ouverture des apps d’appel', () => {
     await expect(startFaceTimeAudio(PHONE)).resolves.toBe('unavailable');
     await expect(startPhoneCall(PHONE)).resolves.toBe('opened');
     expect(openURL).toHaveBeenCalledTimes(1);
+  });
+
+  it('« Vocal » et « Vidéo » : FaceTime sur iPhone, téléphone et WhatsApp sur Android', () => {
+    expect(quickCallMethods()).toEqual({ voice: 'facetime-audio', video: 'facetime-video' });
+    setPlatform('android');
+    expect(quickCallMethods()).toEqual({ voice: 'phone', video: 'whatsapp' });
+    // Les deux boutons font toujours partie des moyens proposés sur l'appareil.
+    expect(offeredCallMethods()).toEqual(expect.arrayContaining(Object.values(quickCallMethods())));
   });
 
   it('dans un navigateur, rien ne s’ouvre', async () => {
