@@ -246,6 +246,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   d'entrée, choisis selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), le reste derrière « Plus ».
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
+  Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
+  `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`
+  « Une première envie ? » (`TripStartScreen`) ; chaque étape se passe. Ensuite, UNE suggestion à la fois sur la page
+  du voyage (`NextStepCard`, règle `nextTripStep` dans `src/domain/nextStep.ts`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).
 - API natives (haptique, notifications, caméra, partage…) : toujours via un service, avec `try/catch` et garde `Platform.OS === 'web'`

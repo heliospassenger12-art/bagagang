@@ -52,6 +52,13 @@ export interface TripFormProps {
   /** Prénom du créateur du voyage (explique le verrou du réglage de déplacement). */
   creatorName?: string;
   submitLabel: string;
+  /**
+   * Création guidée (étape 1 sur 3) : seulement nom, destination et dates ; le type et l'illustration
+   * rejoignent « Plus d'options », les participants viennent à l'étape suivante.
+   */
+  compact?: boolean;
+  /** Affiché en haut du formulaire (ex. : « Étape 1 sur 3 »). */
+  intro?: ReactNode;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
   onSubmit: (values: TripFormValues) => Promise<void>;
 }
@@ -80,6 +87,8 @@ export function TripForm({
   mobilityLocked = false,
   creatorName,
   submitLabel,
+  compact = false,
+  intro,
   onSubmit,
 }: TripFormProps) {
   const theme = useTheme();
@@ -163,10 +172,36 @@ export function TripForm({
 
   const currency = getCurrency(values.baseCurrency);
   const optionsSummary = [
+    ...(compact ? [t(`trip.form.types.${values.type}`)] : []),
     currency.code,
     timeZoneLabel(values.timezone),
     t(values.mobility === 'own' ? 'trip.form.mobilityOwn' : 'trip.form.mobilityIdeas'),
   ].join(' · ');
+
+  // Type et illustration : dans le formulaire, ou rangés dans « Plus d'options » en création guidée.
+  const typeAndCover = (
+    <>
+      <View style={{ gap: spacing.xs + 2 }}>
+        <Text variant="subhead" weight="medium" tone="secondary">
+          {t('trip.form.type')}
+        </Text>
+        <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
+          {TRIP_TYPES.map((type) => (
+            <Chip
+              key={type}
+              label={t(`trip.form.types.${type}`)}
+              icon={TYPE_ICONS[type]}
+              selected={values.type === type}
+              onPress={() => setType(type)}
+              testID={`trip-type-${type}`}
+            />
+          ))}
+        </View>
+      </View>
+
+      <CoverPicker value={values.coverKey} onChange={setCover} />
+    </>
+  );
 
   return (
     <Screen
@@ -191,6 +226,7 @@ export function TripForm({
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+        {intro}
         <TextField
           label={t('trip.form.name')}
           value={values.name}
@@ -245,37 +281,22 @@ export function TripForm({
           />
         </View>
 
-        <View style={{ gap: spacing.xs + 2 }}>
-          <Text variant="subhead" weight="medium" tone="secondary">
-            {t('trip.form.type')}
-          </Text>
-          <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {TRIP_TYPES.map((type) => (
-              <Chip
-                key={type}
-                label={t(`trip.form.types.${type}`)}
-                icon={TYPE_ICONS[type]}
-                selected={values.type === type}
-                onPress={() => setType(type)}
-                testID={`trip-type-${type}`}
-              />
-            ))}
-          </View>
-        </View>
+        {compact ? null : typeAndCover}
 
-        <CoverPicker value={values.coverKey} onChange={setCover} />
-
-        <ParticipantsEditor
-          participants={values.participants}
-          onChange={(participants) => patch({ participants })}
-          knownUsers={knownUsers}
-          currentUserId={currentUserId}
-          lockedUserIds={lockedUserIds}
-          hint={participantsHint}
-        />
+        {compact ? null : (
+          <ParticipantsEditor
+            participants={values.participants}
+            onChange={(participants) => patch({ participants })}
+            knownUsers={knownUsers}
+            currentUserId={currentUserId}
+            lockedUserIds={lockedUserIds}
+            hint={participantsHint}
+          />
+        )}
 
         {/* Devise, fuseau, déplacement : déjà bien réglés d'office, donc rangés. */}
         <MoreOptions summary={optionsSummary} testID="trip-more">
+          {compact ? typeAndCover : null}
           <PickerField
             label={t('trip.form.currency')}
             value={t('trip.form.currencyOption', { code: currency.code, name: currency.name })}

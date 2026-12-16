@@ -143,7 +143,6 @@ export const trip = {
     addKnown: 'Ajouter {name} au voyage',
     create: 'Créer le voyage',
     save: 'Enregistrer',
-    created: 'Voyage créé',
     saved: 'Voyage modifié',
     errors: {
       name: 'Donnez un nom au voyage.',
@@ -157,5 +156,36 @@ export const trip = {
       accounts:
         'Modification impossible : des dépenses existent déjà (devise figée, participants concernés conservés).',
     },
+  },
+  /** Premier voyage guidé : 3 étapes courtes après « Nouveau voyage ». */
+  start: {
+    step: 'Étape {n} sur 3',
+    whereTitle: 'Où et quand ?',
+    whoTitle: 'Qui vient ?',
+    whoBody: 'Envoyez le lien : vos amis rejoignent le voyage.',
+    whoLocal: 'Des prénoms pour essayer. Pour inviter vos amis, il faudra un compte.',
+    wishTitle: 'Une première envie ?',
+    wishBody: 'Une idée, un lieu, une activité. Le groupe ajoutera les siennes.',
+    wishLabel: 'Mon envie',
+    wishPlaceholder: 'Ex. Voir le coucher de soleil',
+    wishPrivate: 'Privée pour l’instant : vous la partagerez quand vous voudrez.',
+    wishShared: 'Visible du groupe, comme vos goûts.',
+    /** Idées d'exemple, séparées par des virgules. */
+    examples: 'Plage, Musée, Bon resto, Randonnée, Marché, Concert',
+    exampleA11y: 'Ajouter « {name} » à mon envie',
+    next: 'Continuer',
+    skip: 'Passer',
+    finish: 'Voir mon voyage',
+    wishAdded: 'Envie notée',
+  },
+  /** « Prochaine étape » : une seule suggestion sur la page du voyage. */
+  nextStep: {
+    label: 'Prochaine étape',
+    close: 'Masquer cette suggestion',
+    invite: { title: 'Invitez vos amis', body: 'Le voyage se prépare mieux à plusieurs.', action: 'Inviter' },
+    wish: { title: 'Notez une envie', body: 'Chacun écrit les siennes, on organise ensuite.', action: 'Ajouter' },
+    organize: { title: 'Organisez le séjour', body: 'Un programme jour par jour, à partir des envies.', action: 'Organiser' },
+    expense: { title: 'Une dépense ?', body: 'Notez-la : les comptes se font tout seuls.', action: 'Ajouter' },
+    memories: { title: 'Vos souvenirs', body: 'Photos, cartes et films du voyage, au même endroit.', action: 'Voir' },
   },
 } as const;

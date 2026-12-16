@@ -7,7 +7,6 @@ import { useSyncState } from '@/data/syncState';
 import { useCurrentUser } from '@/data/hooks';
 import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
-import { interestsPath } from '@/features/discover/discoverDisplay';
 import { useMyProfile } from '@/features/profile/useMyProfile';
 import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
@@ -17,7 +16,9 @@ import { createTrip } from '@/services/trips';
 import { IconButton, ScreenHeader, useToast } from '@/ui';
 
 import { resolveParticipants } from './resolveParticipants';
+import { StartStepIntro } from './StartStepIntro';
 import { TripForm } from './TripForm';
+import { tripStartPath } from './tripStartPath';
 import { TripUnavailable } from './TripUnavailable';
 import { defaultTripValues, type TripFormValues } from './tripFormModel';
 
@@ -64,10 +65,9 @@ export function NewTripScreen() {
       // « Propre véhicule » : réglage à part (seul le créateur le choisit, ici c'est `me`).
       if (values.mobility !== 'ideas') await setTripMobility(trip.id, values.mobility, me.id);
       haptics.success();
-      toast.show(t('trip.form.created'), { tone: 'success' });
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
-      // Étape facultative : centres d'intérêt (« Passer » mène directement au voyage).
-      router.replace(interestsPath(trip.id, true));
+      // Premier voyage guidé : étape 2 « Qui vient ? », puis 3 « Une première envie ? » (chacune se passe).
+      router.replace(tripStartPath(trip.id, 2));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }
@@ -87,6 +87,8 @@ export function NewTripScreen() {
         knownUsers={knownUsers}
         currentUserId={me.id}
         lockedUserIds={[me.id]}
+        compact
+        intro={<StartStepIntro step={1} title={t('trip.start.whereTitle')} />}
         submitLabel={t('trip.form.create')}
         onSubmit={submit}
       />

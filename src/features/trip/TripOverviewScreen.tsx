@@ -42,6 +42,7 @@ import {
 } from '@/ui';
 
 import { CurrentUserChip } from './CurrentUserChip';
+import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
 import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
@@ -200,6 +201,9 @@ export function TripOverviewScreen() {
             </Text>
             <SimulationBanner />
           </View>
+
+          {/* --- Une seule suggestion, au bon moment (inviter, une envie, organiser…) -- */}
+          <NextStepCard key={me.id} ctx={context} />
 
           {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
           <View style={[styles.grid, { gap: spacing.sm }]} testID="trip-shortcuts">

@@ -37,6 +37,8 @@ export interface SessionState {
    * qui le voient, et cette sélection peut contenir des médias privés de l'auteur.
    */
   capcutSelectionByMontage: Record<ID, ID[]>;
+  /** Par voyage : suggestions « Prochaine étape » fermées (elles ne reviennent pas). */
+  dismissedStepsByTrip: Record<ID, string[]>;
 }
 
 const initialState: SessionState = {
@@ -49,6 +51,7 @@ const initialState: SessionState = {
   simulateOffline: false,
   discoverRadiusKm: 3,
   capcutSelectionByMontage: {},
+  dismissedStepsByTrip: {},
 };
 
 export const useSessionStore = create<SessionState>()(
@@ -84,6 +87,14 @@ export const session = {
       if (mediaIds) next[montageId] = [...mediaIds];
       else delete next[montageId];
       return { capcutSelectionByMontage: next };
+    });
+  },
+  /** Ferme une suggestion « Prochaine étape » pour ce voyage. */
+  dismissStep(tripId: ID, key: string): void {
+    useSessionStore.setState((state) => {
+      const done = state.dismissedStepsByTrip?.[tripId] ?? [];
+      if (done.includes(key)) return state;
+      return { dismissedStepsByTrip: { ...state.dismissedStepsByTrip, [tripId]: [...done, key] } };
     });
   },
   reset(): void {
