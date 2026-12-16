@@ -2566,12 +2566,77 @@
  },
  "LIN": {
   "code": "LIN",
-  "website": "https://www.milanolinate-airport.com/en/",
-  "sources": [],
+  "website": "https://www.milanolinate-airport.com/en",
+  "sources": [
+   "https://www.milanolinate-airport.com/en/from-to/by-bus",
+   "https://www.milanolinate-airport.com/en/from-to/by-taxi",
+   "https://www.milanolinate-airport.com/en/from-to/by-train",
+   "https://www.milanolinate-airport.com/en/parking/parking-at-linate"
+  ],
   "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "parking": {
+   "url": "https://www.milanairports-shop.com/en/parking/linate-parking",
+   "fr": "Parkings P1 (accès direct à l'enregistrement) à P4 (navette gratuite), réservables en ligne avec réductions ; tarifs non affichés sur la page.",
+   "file": "pages/parking.txt",
+   "quote": "Réservation : « book now to take advantage of unbeatable discounts » -> https://www.milanairports-shop.com/en/parking/linate-parking"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Linate Shuttle",
+    "operator": "Air Pullman",
+    "to": "Milano Centrale (via Dateo)",
+    "price": null,
+    "duration": "about 25 minutes",
+    "url": "https://www.airpullman.com/",
+    "fr": "Navette par car entre Linate et la gare Milano Centrale en 25 minutes environ.",
+    "file": "pages/bus.txt",
+    "quote": "Travel Time: about 25 minutes between Milan Central Station and Linate"
+   },
+   {
+    "kind": "bus",
+    "name": "Airport Bus Express",
+    "operator": "Autostradale",
+    "to": "Milano Centrale (via Lambrate)",
+    "price": null,
+    "duration": "25 minutes",
+    "url": "https://www.airportbusexpress.it/",
+    "fr": "Car vers Milano Centrale (25 min) avec arrêt à Lambrate (10 min).",
+    "file": "pages/bus.txt",
+    "quote": "Travel Time: 25 minutes between Milan Central Station and Linate, and 10 minutes between Lambrate and Linate."
+   },
+   {
+    "kind": "train",
+    "name": "Trains suburbains S5 / S6 / S9 (gare MI Forlanini)",
+    "operator": null,
+    "to": "Pioltello, Treviglio, Albairate",
+    "price": null,
+    "duration": null,
+    "url": "https://www.milanolinate-airport.com/en/from-to/by-train",
+    "fr": "Trains suburbains depuis la gare de Milano Forlanini, toutes les demi-heures de 5h40 à 23h40 sur la S5.",
+    "file": "pages/train.txt",
+    "quote": "S5 line trains leave every half hour from 5:40 a.m. to 11:40 p.m."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 973",
+    "operator": null,
+    "to": "Milan (via Morosini) / San Felicino",
+    "price": null,
+    "duration": null,
+    "url": "https://www.milanolinate-airport.com/en/from-to/by-bus",
+    "fr": "Bus urbain 973 vers Milan, arrêt à la zone Arrivées, porte 8 du terminal.",
+    "file": "pages/bus.txt",
+    "quote": "(at Linate, the stop will be at the Arrivals area, Gate 8 of the terminal)."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis adaptés aux fauteuils roulants réservables par radiotaxi (+39 02 4040 ou +39 02 8585) ; la page n'indique pas de tarif.",
+   "price": null,
+   "phone": "+39 02 4040",
+   "file": "pages/taxi.txt",
+   "quote": "by calling +39 02 4040 or +39 02 8585"
+  },
   "rideHailing": null,
   "carRental": null
  },
@@ -3359,14 +3424,59 @@
  },
  "MXP": {
   "code": "MXP",
-  "website": "https://www.milanomalpensa-airport.com/en/",
-  "sources": [],
+  "website": "https://www.milanomalpensa-airport.com/en",
+  "sources": [
+   "https://www.milanomalpensa-airport.com/en/from-to/by-taxi",
+   "https://www.milanomalpensa-airport.com/en/from-to/by-train",
+   "https://www.milanomalpensa-airport.com/en/from-to/car-hire",
+   "https://www.milanomalpensa-airport.com/en/parking"
+  ],
   "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "parking": {
+   "url": "https://www.milanairports-shop.com/en/parking/malpensa-parking",
+   "fr": "Parkings officiels P1 à P6 dans l'enceinte de l'aéroport, réservables en ligne sur la boutique Milan Airports (tarifs non affichés sur la page).",
+   "file": "pages/parking.txt",
+   "quote": "« Discover exclusive parking promotions at Milan Airports, the only parking areas inside the airport »"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Malpensa Express",
+    "operator": "Malpensa Express",
+    "to": "Milano Centrale (via Porta Garibaldi, Bovisa, Saronno)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.malpensaexpress.it/en",
+    "fr": "Train direct depuis les gares de T1-T2 vers Milano Centrale, de 5h09 à 22h09, toutes les 30 minutes ; paiement par carte bancaire possible directement.",
+    "file": "pages/train.txt",
+    "quote": "From MXP T1-T2 to Milano Centrale, the Malpensa Express runs from 5:09 AM to 10:09 PM every 30 minutes"
+   },
+   {
+    "kind": "train",
+    "name": "TILO S50 vers la Suisse",
+    "operator": "TILO",
+    "to": "Varese, Mendrisio, Lugano, Bellinzona",
+    "price": null,
+    "duration": null,
+    "url": "https://www.milanomalpensa-airport.com/en/from-to/by-train",
+    "fr": "Train TILO S50 vers le Tessin suisse, un train par heure de 6h13 à 23h13.",
+    "file": "pages/train.txt",
+    "quote": "From Malpensa T1-T2 to Switzerland, the service runs from 6:13 am to 11:13 pm with one train every hour"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis accessibles aux personnes à mobilité réduite réservables par radiotaxi (+39 02 4040 ou +39 02 8585) ; la page n'indique pas de tarif.",
+   "price": null,
+   "phone": "+39 02 4040",
+   "file": "pages/taxi.txt",
+   "quote": "calling +39 02 4040 or +39 02 8585"
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Les loueurs (Avis, Europcar, Hertz, Sixt, Locauto…) sont au niveau -1, près de la gare ferroviaire, dans les deux terminaux.",
+   "file": "pages/location.txt",
+   "quote": "you will find the following car rental companies on the -1 floor, near the train station of both Terminals."
+  }
  },
  "NAP": {
   "code": "NAP",
@@ -3895,7 +4005,7 @@
  },
  "PRN": {
   "code": "PRN",
-  "website": "https://www.pristinaairport.com/",
+  "website": null,
   "sources": [],
   "phone": null,
   "parking": null,
@@ -4141,13 +4251,62 @@
  "SPU": {
   "code": "SPU",
   "website": "https://www.split-airport.hr/en/",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "sources": [
+   "https://www.split-airport.hr/contacts/",
+   "https://www.split-airport.hr/parking/",
+   "https://www.split-airport.hr/rent-a-car/",
+   "https://www.split-airport.hr/to-from-the-airport/"
+  ],
+  "phone": {
+   "value": "+385 21 203 589",
+   "file": "pages/contact.txt",
+   "quote": "Information : « Tel.: +385 21 203 589 » « Mon – Sun / 06:00 – 22:00 h »"
+  },
+  "parking": {
+   "url": "https://www.split-airport.hr/parking/",
+   "fr": "Parking Sud : 2 € la 1re heure, 8 € jusqu'à 4 h puis 0,50 € par heure supplémentaire ; pas de réservation possible.",
+   "file": "pages/parking.txt",
+   "quote": "South Parking, voiture : « Up to 1 hour » : €2,00 ; « Up to 2 hours » : €4,00 ; « Up to 3 hours » : €6,00 ; « Up to 4 hours » : €8,00 ; « Every following hour » : €0,50"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette aéroport – Split",
+    "operator": "Platanus",
+    "to": "Split, gare routière principale",
+    "price": null,
+    "duration": null,
+    "url": "https://platanus.hr/shuttle-bus-split/",
+    "fr": "Navette toute la journée entre l'aéroport (parking Nord, entrée) et la gare routière principale de Split ; billets et horaires sur le site de l'opérateur.",
+    "file": "pages/transports.txt",
+    "quote": "Airport shuttle bus between the airport and Split is available throughout the day."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus publics Promet Split",
+    "operator": "Promet Split",
+    "to": "Split et Trogir",
+    "price": null,
+    "duration": null,
+    "url": "https://www.promet-split.hr/",
+    "fr": "Lignes de bus publiques vers Split et Trogir avec arrêt à l'aéroport ; billets via l'appli Promet Split ou dans le bus.",
+    "file": "pages/transports.txt",
+    "quote": "There are public bus lines to Split and to Trogir that have Split Airport as a stop."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis disponibles près du terminal principal pendant les heures d'ouverture ; tarif non indiqué.",
+   "price": null,
+   "phone": null,
+   "file": "pages/transports.txt",
+   "quote": "Taxi services are available near main terminal building during Split Airport operating hours."
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Nombreux loueurs à l'aéroport (Avis, Hertz, Europcar, Sixt, Enterprise…), tous prestataires externes.",
+   "file": "pages/location.txt",
+   "quote": "« There are several Rent-a-Car companies available at Split Airport. » « all rental companies are external vendors. »"
+  }
  },
  "STR": {
   "code": "STR",

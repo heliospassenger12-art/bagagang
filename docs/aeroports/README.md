@@ -15,8 +15,9 @@ Méthode :
 | Marseille, Nice, Toulon-Hyères, Montpellier, Lyon, Bordeaux, Toulouse, Lille, Strasbourg, Bâle-Mulhouse, Genève, Barcelone, Madrid | Infos vérifiées |
 | Capitales : Berlin, Vienne, Berne, Londres-Heathrow, Londres-Gatwick, Dublin, Oslo, Stockholm, Helsinki, Reykjavik (Keflavík), Tallinn, Prague, Budapest, Ljubljana, Sarajevo, Podgorica, Tirana, Bucarest, Malte, Larnaca (Chypre), Luxembourg | Infos vérifiées (parfois partielles : un site ne publie pas tout) |
 | Grandes villes : Francfort, Munich, Hambourg, Düsseldorf, Cologne-Bonn, Göteborg, Manchester, Zurich, Bruxelles-Charleroi, Eindhoven, Cracovie, Bologne, Florence, Pise, Catane, Naples (partiel), Malaga, Palma, Valence, Séville, Alicante, Bilbao, Thessalonique, Istanbul | Infos vérifiées (parfois partielles) |
-| Stuttgart, Édimbourg, Birmingham, Milan-Malpensa, Milan-Linate, Venise, Porto, Faro | Site protégé contre les lecteurs automatiques : rien recopié |
-| Split, Dubrovnik | Site injoignable (certificat ou connexion coupée) : rien recopié |
+| Milan-Malpensa, Milan-Linate, Split (16 décembre, lecteur web : citations exactes en anglais vérifiées) | Infos vérifiées (partielles)|
+| Stuttgart, Édimbourg, Birmingham, Venise, Porto, Faro | Site protégé contre les lecteurs automatiques : rien recopié |
+| Dubrovnik | Site injoignable (certificat ou connexion coupée) : rien recopié |
 | Paris-CDG, Paris-Orly, Bruxelles, Rome-Fiumicino, Lisbonne, Nantes, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
 | Ajaccio, Bastia, Zagreb, Sofia | Connexion refusée ou coupée par le site : rien recopié |
 | Vilnius, Varsovie | Refusés par le réseau de l'environnement cloud : rien recopié |
