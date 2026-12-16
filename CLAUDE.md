@@ -193,6 +193,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `max(2, 60/jours)` événements par jour ; domaines officiels exacts seulement (pas de sosie).
   Limite `use_events_credit` : 30 recherches/personne/jour. Sans compte : recherche web neutre (ville + mois).
   Les fonctions serveur (Deno) sont hors de `tsconfig.json` et du lint.
+- Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
+  min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage ; même partage que les goûts (privé par
+  défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
+  maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
+  niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
+  des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
+  non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

@@ -6,6 +6,7 @@
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { catalogPlace } from '@/data/catalog';
+import { groupBudget } from '@/domain/budget';
 import { groupAgreement, interestsOf } from '@/domain/interests';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
@@ -94,6 +95,26 @@ describe('goûts et envies', () => {
     // Recharger la démo n'ajoute pas de doublon.
     discover.seedDemoInterests(TRIP, { lea: 'lea', malik: 'malik', chloe: 'me' });
     expect(rows()).toHaveLength(3);
+  });
+});
+
+describe('budget du séjour', () => {
+  it('chacun règle SON budget, privé par défaut ; il ne compte pour le groupe qu’une fois partagé', async () => {
+    await discover.setMyBudget(TRIP, { minMinor: 30000, maxMinor: 60000 }, 'lea');
+    const lea = interestsOf(rows(), TRIP, 'lea')!;
+    expect(lea).toMatchObject({ ownerId: 'lea', visibility: 'private', budget: { minMinor: 30000, maxMinor: 60000 } });
+    const trip = db.get('trips', TRIP)!;
+    expect(groupBudget(rows(), trip, 'me').contributors).toEqual([]);
+    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'lea');
+    expect(groupBudget(rows(), trip, 'me').commonMaxMinor).toBe(60000);
+  });
+
+  it('refuse un minimum au-dessus du maximum, un non-participant ; deux bornes vides effacent', async () => {
+    await expectError(discover.setMyBudget(TRIP, { minMinor: 90000, maxMinor: 10000 }, 'me'), 'invalid');
+    await expectError(discover.setMyBudget(TRIP, { minMinor: null, maxMinor: 10000 }, 'stranger'), 'forbidden');
+    await discover.setMyBudget(TRIP, { minMinor: null, maxMinor: 10000 }, 'me');
+    await discover.setMyBudget(TRIP, { minMinor: null, maxMinor: null }, 'me');
+    expect(interestsOf(rows(), TRIP, 'me')!.budget).toBeNull();
   });
 });
 

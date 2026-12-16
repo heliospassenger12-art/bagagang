@@ -1,0 +1,33 @@
+import { useMemo } from 'react';
+
+import { useRows } from '@/data/db';
+import type { TripContext } from '@/data/hooks';
+import { budgetLevels, effectiveBudget, groupBudget } from '@/domain/budget';
+import { tripDurationDays } from '@/domain/dates';
+import { interestsOf } from '@/domain/interests';
+import type { PriceLevel } from '@/domain/places';
+import { t, type TKey } from '@/i18n';
+
+/**
+ * Budget vu par l'identité affichée : le sien, celui du groupe (budgets PARTAGÉS seulement), la fourchette
+ * qui oriente ses suggestions, et les repères de prix qui en découlent.
+ */
+export function useTripBudget(ctx: TripContext) {
+  const { tripId, trip, me } = ctx;
+  const rows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  return useMemo(() => {
+    const mine = interestsOf(rows, tripId, me.id)?.budget ?? null;
+    const group = groupBudget(rows, trip, me.id);
+    const effective = effectiveBudget(mine, group);
+    const days = tripDurationDays(trip.startDate, trip.endDate) || 1;
+    const levels = budgetLevels(effective, trip.baseCurrency, days);
+    return { mine, group, effective, days, levels, currency: trip.baseCurrency };
+  }, [rows, trip, tripId, me.id]);
+}
+
+export type TripBudgetView = ReturnType<typeof useTripBudget>;
+
+/** « € », « €€ », « gratuites »… */
+export function levelLabel(level: PriceLevel): string {
+  return t(`budget.level${level}` as TKey);
+}

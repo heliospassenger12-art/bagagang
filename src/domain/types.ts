@@ -592,6 +592,17 @@ export interface TripInterests extends BaseEntity, Shareable {
   wishes: WishPlace[];
   /** Envies écrites en vrac (absent sur les lignes d'avant cette fonction : lire avec `?? []`). */
   ideas?: WishIdea[];
+  /** Budget de la personne pour le séjour sur place (absent ou `null` : pas de budget). Même partage que les goûts. */
+  budget?: TripBudget | null;
+}
+
+/**
+ * Budget d'UNE personne pour tout le séjour sur place (logement, repas, activités, sorties ; pas le trajet
+ * aller-retour), dans la devise du voyage, en centimes. Chaque borne est facultative.
+ */
+export interface TripBudget {
+  minMinor: number | null;
+  maxMinor: number | null;
 }
 
 // ---------------------------------------------------------------------------

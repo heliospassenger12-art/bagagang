@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { PLACE_PARTNERSHIPS } from '@/data/partners';
 import { formatTime, todayISO } from '@/domain/dates';
+import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
 import { balancedPicks, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
 import type { InterestTheme } from '@/domain/types';
@@ -34,6 +35,7 @@ import { OsmCard } from './OsmCard';
 import { PlaceCard } from './PlaceCard';
 import { RadiusPicker } from './RadiusPicker';
 import { useDiscoverData } from './useDiscoverData';
+import { levelLabel, useTripBudget } from './useTripBudget';
 
 type ViewMode = 'list' | 'map';
 type ThemeFilter = 'all' | 'group' | InterestTheme;
@@ -116,7 +118,10 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   }, [places, osmPlaces]);
 
   const themes: InterestTheme[] = filter === 'all' ? [] : filter === 'group' ? groupThemes : [filter];
-  const ranked = useMemo(
+  // Budget : ce qui dépasse est mis de côté (même repère pour tous les lieux, partenaires compris).
+  const budget = useTripBudget(ctx);
+  const [showAllPrices, setShowAllPrices] = useState(false);
+  const rankedByTaste = useMemo(
     () =>
       rankPlaces(candidates, {
         profiles,
@@ -132,6 +137,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [candidates, profiles, anchor, radiusKm, filter, groupThemes],
   );
+  const budgeted = useMemo(
+    () => applyBudget(rankedByTaste, budget.levels, showAllPrices),
+    [rankedByTaste, budget.levels, showAllPrices],
+  );
+  const ranked = budgeted.list;
+  const budgetMax = budget.levels.max;
   // « Un peu pour chacun » mélange les goûts de tout le groupe : seulement avec « Goûts du groupe »,
   // jamais quand un thème précis est choisi (on n'y proposerait pas que des musées, par exemple).
   const picks = useMemo(
@@ -214,6 +225,24 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 ))}
               </ChipScroller>
             </View>
+
+            {/* --- Budget : ce qui oriente les suggestions ------------------------------------ */}
+            {budgetMax ? (
+              <View style={[styles.budgetRow, { gap: spacing.sm }]} testID="discover-budget">
+                <Text variant="footnote" tone="secondary" style={styles.flex}>
+                  {t('budget.discover.line', { meal: levelLabel(budgetMax.mealLevel), activities: levelLabel(budgetMax.activityLevel) })}
+                  {budgeted.hidden > 0 ? ` · ${t('budget.discover.hidden', { count: budgeted.hidden })}` : ''}
+                </Text>
+                {budgeted.hidden > 0 || showAllPrices ? (
+                  <Chip
+                    label={showAllPrices ? t('budget.discover.showLess') : t('budget.discover.showAll')}
+                    selected={showAllPrices}
+                    onPress={() => setShowAllPrices(!showAllPrices)}
+                    testID="discover-budget-toggle"
+                  />
+                ) : null}
+              </View>
+            ) : null}
 
             <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={setView} accessibilityLabel={t('discover.screen.viewMap')} testID="discover-view" />
 
@@ -326,5 +355,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 }
 
 const styles = StyleSheet.create({
+  budgetRow: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
   between: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
 });

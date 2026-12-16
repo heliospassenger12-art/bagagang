@@ -136,6 +136,7 @@ describe('colonnes de la base', () => {
       themes: ['museums'],
       wishes: [],
       ideas: [{ key: 'concert', title: 'Concert', outdoor: null, addedAt: AT }],
+      budget: { minMinor: 30000, maxMinor: 60000 },
       ownerId: 'u1',
       visibility: 'private',
       sharedWith: [],

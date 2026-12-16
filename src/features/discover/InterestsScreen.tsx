@@ -32,6 +32,7 @@ import {
   VisibilityBadge,
 } from '@/ui';
 
+import { BudgetEditor } from './BudgetEditor';
 import { KIND_ICONS, kindLabel, placePath } from './discoverDisplay';
 import { ThemeTile } from './ThemeTile';
 import { useDiscoverData } from './useDiscoverData';
@@ -136,6 +137,9 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
             ))}
           </View>
         </View>
+
+        {/* --- Budget (même partage que les goûts) --------------------------------------- */}
+        <BudgetEditor ctx={ctx} />
 
         {/* --- Incontournables -------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

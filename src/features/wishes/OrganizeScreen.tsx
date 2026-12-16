@@ -16,6 +16,7 @@ import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
+import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
@@ -81,6 +82,11 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const { spacing } = useTheme();
   const toast = useToast();
   const { profiles, places, center } = useDiscoverData(ctx);
+  // Budget : les repas « à choisir » rappellent le niveau de prix qui tient dans l'enveloppe (repère).
+  const budgetMax = useTripBudget(ctx).levels.max;
+  const mealNote = budgetMax
+    ? t('budget.mealNote', { level: levelLabel(budgetMax.mealLevel) })
+    : t('wishes.organizeScreen.mealNote');
   const allEvents = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const events = useMemo(() => allEvents.filter((event) => canView(event, me.id, trip)), [allEvents, me.id, trip]);
 
@@ -247,7 +253,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             startsAt: slot.startsAt,
             endsAt: slot.endsAt,
             point: slot.wish?.point ?? null,
-            notes: slot.wish ? '' : t('wishes.organizeScreen.mealNote'),
+            notes: slot.wish ? '' : mealNote,
           },
     );
     setSaving(true);
@@ -369,6 +375,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                       <View key={slotId(slot)}>
                         {index > 0 ? <Divider inset={spacing.lg} /> : null}
                         <SlotRow
+                          mealNote={mealNote}
                           slot={slot}
                           timezone={trip.timezone}
                           checked={!unchecked.has(slotId(slot))}
@@ -452,6 +459,7 @@ function SlotRow({
   onToggle,
   onFindFood,
   onOpenEvent,
+  mealNote,
 }: {
   slot: DraftSlot;
   timezone: string;
@@ -459,6 +467,8 @@ function SlotRow({
   onToggle: (next: boolean) => void;
   onFindFood: () => void;
   onOpenEvent: (url: string) => void;
+  /** Texte « Restaurant à choisir ensemble », avec le niveau de prix du budget s'il y en a un. */
+  mealNote: string;
 }) {
   const { spacing } = useTheme();
   const time = `${formatTime(slot.startsAt, timezone)} – ${formatTime(slot.endsAt, timezone)}`;
@@ -481,7 +491,7 @@ function SlotRow({
         </Text>
         {toChoose ? (
           <Text variant="footnote" tone="secondary">
-            {t('wishes.organizeScreen.mealNote')}
+            {mealNote}
           </Text>
         ) : slot.kind === 'event' ? (
           <View style={styles.row}>

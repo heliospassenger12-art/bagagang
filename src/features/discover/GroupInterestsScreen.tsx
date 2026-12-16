@@ -27,6 +27,7 @@ import {
 } from '@/ui';
 
 import { discoverPath, interestsPath, placePath, THEME_ICONS, themeLabel } from './discoverDisplay';
+import { GroupBudgetCard } from './GroupBudgetCard';
 import { PlaceCard } from './PlaceCard';
 import { useDiscoverData } from './useDiscoverData';
 
@@ -62,6 +63,8 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
         <Text variant="callout" tone="secondary">
           {t('discover.group.intro')}
         </Text>
+
+        <GroupBudgetCard ctx={ctx} />
 
         {myRow?.visibility === 'private' || !myRow ? (
           <Card style={{ backgroundColor: colors.privateSoft }} elevated={false} testID="group-you-private">

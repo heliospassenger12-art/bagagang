@@ -10,12 +10,13 @@
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
+import { isEmptyBudget, normalizeBudget } from '@/domain/budget';
 import { interestsOf, normalizeThemes } from '@/domain/interests';
 import { profileOf, profileThemes } from '@/domain/profile';
 import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/itinerary';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { normalizeRadiusKm, type Place } from '@/domain/places';
-import type { ID, ISODateTime, InterestTheme, PlanEvent, TripInterests, WishIdea, WishPlace } from '@/domain/types';
+import type { ID, ISODateTime, InterestTheme, PlanEvent, TripBudget, TripInterests, WishIdea, WishPlace } from '@/domain/types';
 import { MAX_IDEAS, makeIdea, parseIdeas } from '@/domain/wishes';
 
 import { ServiceError } from './errors';
@@ -55,6 +56,19 @@ function save(row: TripInterests, patch: Partial<TripInterests>): TripInterests 
 export async function setMyThemes(tripId: ID, themes: readonly InterestTheme[], actorId: ID): Promise<TripInterests> {
   const row = ensureOwnRow(tripId, actorId);
   return save(row, { themes: normalizeThemes(themes) });
+}
+
+/**
+ * Règle (ou efface, avec deux bornes vides) le budget de la personne qui agit pour ce voyage, dans la devise
+ * du voyage. Même partage que ses goûts. `invalid` si le minimum dépasse le maximum ou si un montant est absurde.
+ */
+export async function setMyBudget(tripId: ID, budget: TripBudget, actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  const trip = db.get('trips', tripId);
+  if (!trip) throw new ServiceError('not-found', `trips/${tripId}`);
+  const clean = normalizeBudget(budget, trip.baseCurrency);
+  if (!clean) throw new ServiceError('invalid', 'budget');
+  return save(row, { budget: isEmptyBudget(clean) ? null : clean });
 }
 
 /** Ajoute ou retire un thème. */

@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { ALL_CATALOG_PLACES } from '@/data/catalog';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
+import { applyBudget } from '@/domain/budget';
 import { formatTime } from '@/domain/dates';
 import { profilesForViewer } from '@/domain/interests';
 import { withProfileThemes } from '@/domain/profile';
@@ -19,6 +20,7 @@ import { Card, Divider, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { placePath } from './discoverDisplay';
 import { MealRow } from './MealRow';
+import { useTripBudget } from './useTripBudget';
 
 export interface NextMealCardProps {
   ctx: TripContext;
@@ -47,10 +49,15 @@ export function NextMealCard({ ctx, event }: NextMealCardProps) {
   const latitude = event.latitude ?? null;
   const longitude = event.longitude ?? null;
   // Calcul léger (quelques dizaines de lieux) : refait à chaque affichage, sans mémoïsation manuelle.
-  const meals =
+  const budgetLevelsForMe = useTripBudget(ctx).levels;
+  // Budget : une adresse plus chère que le repère du budget n'est pas proposée ici.
+  const meals = applyBudget(
     anchored && latitude !== null && longitude !== null
-      ? mealSuggestions({ latitude, longitude }, ALL_CATALOG_PLACES, profilesForViewer(rows, trip, me.id), moment)
-      : [];
+      ? mealSuggestions({ latitude, longitude }, ALL_CATALOG_PLACES, profilesForViewer(rows, trip, me.id), moment, 8)
+      : [],
+    budgetLevelsForMe,
+    false,
+  ).list.slice(0, 3);
 
   if (meals.length === 0) return null;
 

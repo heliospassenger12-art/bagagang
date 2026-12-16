@@ -590,6 +590,9 @@ create table trip_interests (
   -- Envies écrites en vrac (`WishIdea[]` : key, title, outdoor, added_at), 40 au plus.
   ideas       jsonb not null default '[]'::jsonb
               check (jsonb_typeof(ideas) = 'array' and jsonb_array_length(ideas) <= 40),
+  -- Budget de la personne pour le séjour sur place (`TripBudget` : min_minor, max_minor en centimes de
+  -- la devise du voyage, chacun facultatif). Même partage que les goûts : privé tant qu'elle ne le partage pas.
+  budget      jsonb check (budget is null or jsonb_typeof(budget) = 'object'),
   owner_id    uuid not null references users (id),
   visibility  visibility not null default 'private',
   shared_with uuid[] not null default '{}',
