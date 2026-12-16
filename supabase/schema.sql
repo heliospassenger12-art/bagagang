@@ -1438,6 +1438,22 @@ begin
 end;
 $$;
 
+-- --- Avis des testeurs (« Donner mon avis ») ------------------------------------------
+-- Anonymes : ni nom, ni e-mail, ni identifiant. Tout le monde peut en déposer (même sans compte),
+-- personne ne peut les relire depuis l'app : on les lit dans le tableau de bord Supabase
+-- (Table Editor > feedback).
+create table feedback (
+  id          uuid primary key default gen_random_uuid(),
+  mood        text check (mood in ('good', 'ok', 'bad')),
+  message     text not null check (length(btrim(message)) between 1 and 2000),
+  app_version text not null default '' check (length(app_version) <= 40),
+  platform    text not null default '' check (length(platform) <= 20),
+  created_at  timestamptz not null default now()
+);
+alter table feedback enable row level security;
+create policy feedback_insert on feedback for insert to anon, authenticated with check (true);
+grant insert on feedback to anon, authenticated;
+
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================

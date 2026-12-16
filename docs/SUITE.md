@@ -221,6 +221,7 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 5. Sur l'ordinateur : copier `.env.example` en `.env` et y coller ces deux valeurs.
    Jamais la clé « secret » / « service_role », jamais le mot de passe de la base.
 6. Relancer `npx expo start`. Réglages > Compte : se connecter.
+7. Les avis « Donner mon avis » (anonymes) se lisent dans Supabase : Table Editor > `feedback`.
 
 **Comment ça marche (pour mémoire) :** chaque téléphone garde tout son voyage ; seuls les voyages pour lesquels on
 a créé une invitation partent en ligne. Un voyage avec des voyageurs de démonstration ne peut pas partir en ligne.

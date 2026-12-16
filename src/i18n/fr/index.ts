@@ -9,6 +9,7 @@ import { checklists } from './checklists';
 import { common } from './common';
 import { discover } from './discover';
 import { expenses } from './expenses';
+import { feedback } from './feedback';
 import { home } from './home';
 import { itinerary } from './itinerary';
 import { launch } from './launch';
@@ -57,4 +58,5 @@ export const fr = {
   airport,
   arrival,
   account,
+  feedback,
 } as const;

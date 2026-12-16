@@ -148,14 +148,24 @@ export function HomeScreen() {
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: 120, gap: spacing.lg }}
         ListHeaderComponent={impersonating ? <SimulationBanner /> : undefined}
         ListFooterComponent={
-          <Button
-            title={t('account.join.entry')}
-            onPress={() => router.push('/join')}
-            variant="ghost"
-            icon="enter-outline"
-            accessibilityLabel={t('account.join.entryA11y')}
-            testID="open-join"
-          />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Button
+              title={t('account.join.entry')}
+              onPress={() => router.push('/join')}
+              variant="ghost"
+              icon="enter-outline"
+              accessibilityLabel={t('account.join.entryA11y')}
+              testID="open-join"
+            />
+            <Button
+              title={t('feedback.entry')}
+              onPress={() => router.push('/feedback')}
+              variant="ghost"
+              icon="chatbubble-ellipses-outline"
+              accessibilityLabel={t('feedback.entryA11y')}
+              testID="open-feedback"
+            />
+          </View>
         }
         renderItem={({ item }) =>
           item.kind === 'header' ? (

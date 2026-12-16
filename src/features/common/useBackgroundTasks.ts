@@ -6,7 +6,8 @@
  *   affichée (au démarrage, au retour dans l'app, au changement « Je suis… ») ;
  * - renvoie les messages du chat restés en attente ;
  * - ouvre le bon événement quand on touche une notification de rappel ;
- * - lance la synchronisation entre téléphones (si un compte est connecté).
+ * - lance la synchronisation entre téléphones (si un compte est connecté) ;
+ * - envoie les avis (« Donner mon avis ») écrits sans réseau.
  */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
@@ -17,6 +18,7 @@ import { useCurrentUserId } from '@/data/session';
 import { t } from '@/i18n';
 import { checkAccountSession } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
+import { flushFeedback } from '@/services/feedback';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
@@ -52,6 +54,7 @@ export function useBackgroundTasks(): void {
       if (state === 'active') {
         void syncRemindersForCurrentUser();
         void flushPendingMessages();
+        void flushFeedback();
       }
     });
     return () => subscription.remove();
@@ -64,6 +67,7 @@ export function useBackgroundTasks(): void {
     void checkAccountSession().then(() => {
       if (!stopped) startSync();
     });
+    void flushFeedback();
     return () => {
       stopped = true;
       stopSync();

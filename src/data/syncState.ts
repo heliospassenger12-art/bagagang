@@ -34,6 +34,8 @@ export interface SyncState {
   filesVersion: number;
   /** Code d'invitation reçu par lien, gardé pendant l'accueil et la connexion. */
   pendingInviteCode: string | null;
+  /** Avis écrits sans réseau, envoyés dès que possible. */
+  pendingFeedback: FeedbackDraft[];
   /** Changements locaux pas encore envoyés (gardés si l'app se ferme sans réseau). */
   outbox: OutboxEntry[];
   /** Par table de la base : heure serveur de la dernière ligne lue. */
@@ -48,6 +50,15 @@ export interface SyncState {
   rejectedCount: number;
 }
 
+/** Un avis de testeur, anonyme (`src/services/feedback.ts`). */
+export interface FeedbackDraft {
+  id: ID;
+  mood: 'good' | 'ok' | 'bad' | null;
+  message: string;
+  appVersion: string;
+  platform: string;
+}
+
 const initialState: SyncState = {
   accountUserId: null,
   accountEmail: null,
@@ -57,6 +68,7 @@ const initialState: SyncState = {
   uploadedFiles: [],
   filesVersion: 0,
   pendingInviteCode: null,
+  pendingFeedback: [],
   outbox: [],
   cursors: {},
   deletionsCursor: null,
