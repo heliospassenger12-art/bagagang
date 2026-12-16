@@ -1400,6 +1400,37 @@ begin
 end;
 $$;
 
+-- --- Coup de main de l'IA (« Organiser le séjour ») ------------------------------------
+-- La fonction serveur `organiser` (supabase/functions/organiser) appelle l'IA avec la clé du
+-- propriétaire du projet. Pour protéger sa facture : 20 demandes par personne et par jour au plus,
+-- et seulement pour un voyage dont on est participant. Table sans règle de lecture : personne ne la
+-- lit ni ne l'écrit directement, seule la fonction ci-dessous y touche.
+create table ai_requests (
+  user_id uuid not null references users (id) on delete cascade,
+  day     date not null default current_date,
+  count   integer not null default 0 check (count >= 0),
+  primary key (user_id, day)
+);
+alter table ai_requests enable row level security;
+
+create or replace function use_ai_credit(p_trip_id uuid) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare
+  me uuid := auth.uid();
+  used integer;
+begin
+  if me is null or not is_trip_member(p_trip_id, me) then
+    return false;
+  end if;
+  insert into ai_requests (user_id, day, count) values (me, current_date, 1)
+  on conflict (user_id, day) do update set count = ai_requests.count + 1
+  returning count into used;
+  return used <= 20;
+end;
+$$;
+revoke all on function use_ai_credit(uuid) from public, anon;
+grant execute on function use_ai_credit(uuid) to authenticated;
+
 -- --- Fichiers partagés (Supabase Storage) ------------------------------------------
 -- Bucket privé `escale`, chemins `<trip_id>/<chemin relatif de l'app>` (ex. `…/tickets/abc.pdf`).
 -- Déposer : participant du voyage. Lire : seulement si l'on VOIT une ligne qui cite ce fichier
@@ -1483,6 +1514,7 @@ begin
   delete from postcards where owner_id = me;
   delete from montages where owner_id = me;
   delete from trip_interests where owner_id = me;
+  delete from ai_requests where user_id = me;
   delete from media where author_id = me;
   foreach t in array array['checklists', 'albums', 'plan_events', 'tickets', 'expenses'] loop
     execute format('delete from %I where owner_id = $1 and visibility = ''private''', t) using me;

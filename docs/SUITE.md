@@ -263,9 +263,27 @@ celles des autres, puis « Organiser le séjour » propose un programme jour par
 d'abord, dehors les jours de beau temps, déjeuner et dîner réservés sans inventer de restaurant). On décoche ce
 qui ne va pas, puis « Ajouter au planning ». Les envies passent d'un téléphone à l'autre (si elles sont partagées).
 
-- Météo : Open-Meteo, gratuit **pour un usage non commercial**. Si BagaGang devient payant ou affiche de la
-  publicité, prendre leur abonnement (ou changer de service) avant la sortie.
+- Météo : Open-Meteo, gratuit **pour un usage non commercial**. BagaGang reste gratuite ; mais dès qu'un partenaire
+  rémunère l'app (commission), relire leurs conditions et, si besoin, prendre leur abonnement avant de signer.
 - Base Supabase : la colonne `ideas` a été ajoutée à `trip_interests`. Si le schéma a déjà été collé, recoller
   `schema.sql` sur une base vide (rien d'important n'y est encore) ou demander la commande d'ajout.
-- Étape 2 (plus tard) : une IA pour affiner le programme (compte et clé à vous, payant à l'usage).
+- Étape 2 : « Affiner avec l'IA », voir la section suivante.
+
+## « Affiner avec l'IA » (étape 2) : à brancher depuis l'ordinateur
+
+Dans « Organiser », le bouton « Affiner avec l'IA » demande à Claude, pour chaque envie, la durée, le meilleur moment
+de la journée et si cela se fait dehors. Il n'apparaît que connecté, dans un voyage en ligne. Rien n'est inventé :
+l'IA ne fait que classer les envies écrites par le groupe, l'app revérifie tout.
+
+À faire par vous (je ne crée aucun compte et ne saisis aucune clé) :
+1. Créer un compte sur la console Claude (platform.claude.com), ajouter un peu de crédit, **fixer une limite de
+   dépense mensuelle**, puis créer une clé API. Ne jamais l'envoyer dans le chat.
+2. Supabase → Edge Functions → « Deploy a new function » → « Via Editor », nom `organiser`, coller le contenu de
+   `supabase/functions/organiser/index.ts`, puis Deploy.
+3. Supabase → Edge Functions → Secrets : ajouter `ANTHROPIC_API_KEY` avec la clé.
+4. Recoller `schema.sql` (il contient la limite de 20 demandes par personne et par jour).
+
+Coût indicatif : quelques centimes par demande avec le modèle par défaut (`claude-opus-5-5`). Pour payer encore moins,
+ajouter le secret `AI_MODEL` = `claude-haiku-5-5` (moins fin, nettement moins cher). Une même liste d'envies n'est
+demandée qu'une fois par séance.
 - Étape 3 (plus tard) : événements locaux (concerts, expos) depuis des sources fiables, jamais inventés.

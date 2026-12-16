@@ -41,6 +41,10 @@ l'iPhone).
 
 - **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point. Seuls le point et le rayon sont envoyés.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
+- **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
+  destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les
+  serveurs d'Anthropic peuvent se trouver hors de l'Union européenne (États-Unis) ; ce transfert est encadré par les
+  clauses contractuelles types de la Commission européenne. Évitez d'écrire des informations personnelles dans une envie.
 - **Open-Meteo** (météo) : quand vous ouvrez « Organiser ». Seuls le point de la destination (arrondi), son nom et les dates du voyage sont envoyés, jamais votre nom ni votre position.
 - **Liens « Réserver » et sites de transport** : ils ne s'ouvrent que si vous les touchez. Le lien ne contient que
   le nom du lieu et la ville, jamais votre nom, votre numéro ou votre position. Sur un lien marqué « Partenaire »,

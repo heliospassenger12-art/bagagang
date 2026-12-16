@@ -178,6 +178,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   BROUILLON : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
+  « Affiner avec l'IA » (`src/services/aiHelp.ts`, `src/domain/aiHints.ts`, fonction serveur
+  `supabase/functions/organiser`, clé Claude en SECRET Supabase, jamais dans l'app) : connecté, voyage en ligne, en son
+  nom ; n'envoie que ville, mois et titres d'envies ; l'IA ne fait que CLASSER (durée, moment, dehors), ne place ni
+  n'invente rien, et tout ce qui revient passe par `sanitizeHints`. Limite `use_ai_credit` : 20 demandes/personne/jour.
+  La fonction serveur (Deno) est hors de `tsconfig.json` et du lint.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

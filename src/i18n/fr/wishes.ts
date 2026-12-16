@@ -69,6 +69,18 @@ export const wishes = {
       other: '{count} créneaux ajoutés au planning',
     },
     nothingChecked: 'Cochez au moins un créneau.',
+    ai: 'Affiner avec l’IA',
+    aiA11y: 'Affiner le programme avec l’IA : durées et moments de la journée',
+    aiBusy: 'L’IA réfléchit…',
+    aiDone: 'Affiné par l’IA',
+    aiInfoTitle: 'L’IA',
+    aiInfo: 'L’IA estime, pour chaque envie, le temps sur place, le meilleur moment de la journée et si cela se fait dehors. Elle ne place rien elle-même et n’invente ni lieu, ni restaurant, ni événement. Seuls partent la ville, le mois et le titre des envies : jamais de prénom, de numéro ni de position. 20 demandes par personne et par jour.',
+    aiProblem: {
+      'needs-account': 'Connectez-vous et mettez le voyage en ligne pour utiliser l’IA.',
+      limit: 'Limite du jour atteinte. Réessayez demain.',
+      unavailable: 'L’IA n’est pas disponible pour le moment.',
+      network: 'Pas de réseau : l’IA n’a pas pu répondre.',
+    },
   },
   kind: {
     sun: 'soleil',

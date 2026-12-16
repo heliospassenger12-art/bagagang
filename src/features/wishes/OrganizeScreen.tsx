@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
+import { useSyncState } from '@/data/syncState';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { applyHints, type WishHint } from '@/domain/aiHints';
 import { formatDayLong, formatTime, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
@@ -14,7 +16,9 @@ import { discoverPath } from '@/features/discover/discoverDisplay';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
+import { AiHelpError, askWishHints } from '@/services/aiHelp';
 import { haptics } from '@/services/haptics';
+import { isBackendConfigured } from '@/services/sync/client';
 import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
 import { findPlace, tripWeather, type TripWeather } from '@/services/weather';
 import {
@@ -77,7 +81,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const days = useMemo(() => draftDays(trip.startDate, trip.endDate, today), [trip.startDate, trip.endDate, today]);
   const daysKey = days.join(',');
 
-  const wishes = useMemo(() => {
+  const baseWishes = useMemo(() => {
     const byId = new Map(places.map((place) => [place.id, place]));
     return collectDraftWishes(
       profiles,
@@ -85,6 +89,29 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       (placeId) => byId.get(placeId) ?? null,
     );
   }, [profiles, places, events]);
+
+  // Coup de main de l'IA : seulement connecté, voyage en ligne, en son nom (voir src/services/aiHelp.ts).
+  const aiAvailable = useSyncState(
+    (state) => isBackendConfigured() && state.accountUserId === me.id && state.onlineTripIds.includes(tripId),
+  );
+  const [hints, setHints] = useState<WishHint[] | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const wishes = useMemo(() => (hints ? applyHints(baseWishes, hints) : baseWishes), [baseWishes, hints]);
+
+  const askAi = async () => {
+    setAiBusy(true);
+    try {
+      const result = await askWishHints(tripId, baseWishes, me.id);
+      setHints(result);
+      setUnchecked(new Set());
+      haptics.success();
+    } catch (error) {
+      const message = error instanceof AiHelpError ? t(`wishes.organizeScreen.aiProblem.${error.problem}`) : errorMessage(error);
+      toast.show(message, { tone: 'danger' });
+    } finally {
+      setAiBusy(false);
+    }
+  };
 
   // Météo : centre de la ville du catalogue ou des étapes placées, sinon la destination cherchée par son nom.
   const [weather, setWeather] = useState<TripWeather | null>(null);
@@ -201,6 +228,28 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               <Text variant="footnote" tone="secondary" testID="organize-weather-note">
                 {weather.status === 'unavailable' ? t('wishes.organizeScreen.noWeather') : t('wishes.organizeScreen.offlineWeather')}
               </Text>
+            ) : null}
+
+            {aiAvailable ? (
+              <View style={[styles.row, { gap: spacing.sm }]}>
+                {hints ? (
+                  <View testID="organize-ai-done">
+                    <Badge text={t('wishes.organizeScreen.aiDone')} tone="primary" />
+                  </View>
+                ) : (
+                  <Button
+                    title={aiBusy ? t('wishes.organizeScreen.aiBusy') : t('wishes.organizeScreen.ai')}
+                    icon="sparkles-outline"
+                    variant="secondary"
+                    size="sm"
+                    accessibilityLabel={t('wishes.organizeScreen.aiA11y')}
+                    onPress={() => void askAi()}
+                    disabled={aiBusy}
+                    testID="organize-ai"
+                  />
+                )}
+                <InfoButton title={t('wishes.organizeScreen.aiInfoTitle')} lines={[t('wishes.organizeScreen.aiInfo')]} testID="organize-ai-info" />
+              </View>
             ) : null}
 
             {draft.days.map((day) => (

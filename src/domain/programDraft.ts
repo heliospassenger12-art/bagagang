@@ -64,7 +64,17 @@ export interface DraftWish {
   point: GeoPoint | null;
   /** Se fait à table : remplit un déjeuner ou un dîner. */
   meal?: boolean;
+  /** Moment conseillé (indication de l'IA) ; sinon deviné d'après le titre. */
+  moment?: WishMoment;
 }
+
+export type WishMoment = 'morning' | 'afternoon' | 'evening';
+
+const WINDOW_ORDER: Record<WishMoment, Window[]> = {
+  morning: ['morning', 'afternoon'],
+  afternoon: ['afternoon', 'morning'],
+  evening: ['evening', 'afternoon'],
+};
 
 export interface DraftInput {
   days: readonly ISODate[];
@@ -214,7 +224,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
   for (const wish of ordered) {
     if (wish.meal) continue;
     const minutes = Math.min(Math.max(wish.durationMin ?? DEFAULT_WISH_MINUTES, 30), WINDOWS.afternoon.end - WINDOWS.afternoon.start);
-    const windows: Window[] = isEveningWish(wish.title) ? ['evening', 'afternoon'] : ['morning', 'afternoon'];
+    const windows: Window[] = WINDOW_ORDER[wish.moment ?? (isEveningWish(wish.title) ? 'evening' : 'morning')];
     let best: { state: DayState; start: number; score: number } | null = null;
     states.forEach((state, index) => {
       for (const window of windows) {

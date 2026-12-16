@@ -196,8 +196,8 @@ export const offline = {
     },
   },
   needsNetwork: {
-    weather: 'Météo et « Organiser »',
-    weatherHint: 'La météo vient d’Internet. Sans réseau, le programme est proposé sans elle.',
+    weather: 'Météo et IA d’« Organiser »',
+    weatherHint: 'La météo et l’IA passent par Internet. Sans réseau, le programme est proposé sans elles.',
     translate: 'Traduire avec l’appareil photo',
     translateHint: 'Ouvre Google Traduction. Les phrases utiles de « Je suis arrivé » marchent sans réseau.',
     title: 'Ce qui demande du réseau',
