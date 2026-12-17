@@ -228,6 +228,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   voyage, tant que la personne n'a rien réglé, ses goûts de fiche comptent en privé (`withProfileThemes`, jamais dans
   l'accord du groupe) ; sa première retouche crée sa ligne `TripInterests` à partir de la fiche. Tests :
   `src/services/profile.test.ts`.
+- « Mon compte » : toucher son avatar en haut à droite (`CurrentUserChip` → `AccountMenu`, `src/features/trip/`) ouvre
+  tout ce qu'on a donné à l'app : « Mon profil » (`/profile`), « Mes goûts » (ceux du voyage affiché, sinon `/tastes`,
+  goûts de la fiche), « Mes papiers » (`/papers`, `PapersScreen` ; sans pays, les autorisations déjà rangées s'affichent
+  aussi), Réglages, puis « Je suis… ». Le menu ne lit que les données de l'identité affichée.
 - « Aller à l'aéroport » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
   `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.
   Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;

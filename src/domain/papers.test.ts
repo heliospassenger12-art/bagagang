@@ -23,6 +23,17 @@ describe('mes papiers', () => {
     expect(paperSlots(null).map((s) => s.kind)).toEqual(['id-card', 'passport']);
   });
 
+  it('sans pays (« Mes papiers » du compte), montre aussi les autorisations déjà rangées, une fois chacune', () => {
+    const stored = [paper('authorization', 'ESTA'), paper('authorization', 'ESTA', '2026-12-02T10:00:00.000Z'), paper('id-card')];
+    expect(paperSlots(null, stored)).toEqual([
+      { kind: 'id-card', name: null },
+      { kind: 'passport', name: null },
+      { kind: 'authorization', name: 'ESTA' },
+    ]);
+    // Avec un pays, on s'en tient à ce que ce pays demande.
+    expect(paperSlots(EU, stored).map((s) => s.kind)).toEqual(['id-card', 'passport']);
+  });
+
   it('alerte tant qu’un papier demandé manque', () => {
     expect(missingPapers(EU, [])).toEqual(['identity']);
     // En Europe, la carte d'identité suffit.

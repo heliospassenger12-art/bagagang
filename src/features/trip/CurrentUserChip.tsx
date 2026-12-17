@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { router, type Href } from 'expo-router';
+import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTable } from '@/data/db';
@@ -7,7 +8,7 @@ import type { User } from '@/domain/types';
 import { t } from '@/i18n';
 import { Avatar, Icon, PressableScale, Sheet, useTheme } from '@/ui';
 
-import { IdentitySwitcher } from './IdentitySwitcher';
+import { AccountMenu } from './AccountMenu';
 
 export interface CurrentUserChipProps {
   /**
@@ -21,16 +22,18 @@ export interface CurrentUserChipProps {
 }
 
 /**
- * Version compacte du sélecteur « Je suis… », à placer à droite d'un
- * `ScreenHeader` : l'avatar de l'identité affichée ; le toucher ouvre le
- * sélecteur dans une feuille. Un petit œil signale le mode simulation.
+ * Avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
+ * « Mon compte » (infos, goûts, papiers, réglages, puis le sélecteur « Je suis… »). Un petit œil signale le mode simulation.
  */
 export function CurrentUserChip({ members, size = 36, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const current = useCurrentUser();
   const impersonating = useIsImpersonating();
-  const tripMembers = useTripMembers(useTripIdParam());
+  const tripId = useTripIdParam();
+  const tripMembers = useTripMembers(tripId);
+  // Page demandée dans le menu : ouverte une fois la feuille fermée.
+  const pending = useRef<Href | null>(null);
   const allUsers = useTable('users');
   const { colors } = theme;
 
@@ -65,8 +68,26 @@ export function CurrentUserChip({ members, size = 36, testID = 'current-user-chi
         ) : null}
       </PressableScale>
       {/* La feuille reste montée et on pilote `visible` : c'est ce qui permet son animation de fermeture. */}
-      <Sheet visible={open} onClose={() => setOpen(false)} title={t('trip.identity.title')} scroll>
-        <IdentitySwitcher members={choices} title={null} onChanged={() => setOpen(false)} testID="identity-switcher-sheet" />
+      <Sheet
+        visible={open}
+        onClose={() => setOpen(false)}
+        title={t('trip.account.title')}
+        scroll
+        onClosed={() => {
+          const href = pending.current;
+          pending.current = null;
+          if (href) router.push(href);
+        }}>
+        <AccountMenu
+          me={current}
+          tripId={tripId}
+          members={choices}
+          onOpen={(href) => {
+            pending.current = href;
+            setOpen(false);
+          }}
+          onChanged={() => setOpen(false)}
+        />
       </Sheet>
     </>
   );

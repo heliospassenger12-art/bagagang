@@ -8,3 +8,5 @@ export { ProfileFields, type ProfileFieldsProps } from './ProfileFields';
 export { profileErrorTexts, type ProfileErrorTexts } from './profileErrors';
 export { ProfileScreen } from './ProfileScreen';
 export { useMyProfile } from './useMyProfile';
+export { ProfileTastes } from './ProfileTastes';
+export { TastesScreen } from './TastesScreen';

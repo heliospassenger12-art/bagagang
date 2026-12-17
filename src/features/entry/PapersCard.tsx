@@ -93,7 +93,7 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
             {t('entry.papers.title')}
           </Text>
         </View>
-        {paperSlots(rule).map((slot) => {
+        {paperSlots(rule, papers).map((slot) => {
           const label = slotLabel(slot);
           const paper = paperFor(slot, papers);
           const alert =

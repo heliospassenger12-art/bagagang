@@ -1,31 +1,31 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useCurrentUser } from '@/data/hooks';
 import {
   extrasHaveErrors,
   hasProfileExtras,
   profileInputOf,
-  profileThemes,
   validateProfile,
   type ProfileInput,
 } from '@/domain/profile';
-import type { InterestTheme, User } from '@/domain/types';
+import type { User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { MyPaypalRow } from '@/features/payments';
-import { t, tn } from '@/i18n';
+import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { saveMyProfile, setTravelDefaults, toggleFavoriteTheme } from '@/services/profile';
-import { Button, Card, EmptyState, Screen, ScreenHeader, SwitchRow, Text, useTheme, useToast } from '@/ui';
+import { saveMyProfile, setTravelDefaults } from '@/services/profile';
+import { Button, Card, EmptyState, Icon, ListRow, Screen, ScreenHeader, SwitchRow, useTheme, useToast } from '@/ui';
 
-import { FavoriteThemesGrid } from './FavoriteThemesGrid';
 import { ProfileFields } from './ProfileFields';
+import { ProfileTastes } from './ProfileTastes';
 import { profileErrorTexts, type ProfileErrorTexts } from './profileErrors';
 import { useMyProfile } from './useMyProfile';
 
 /**
  * « Mon profil » (Réglages) : la fiche de l'identité affichée. Prénom, nom, devise, téléphone,
- * e-mail s'enregistrent avec le bouton ; les goûts s'enregistrent à chaque toucher.
+ * e-mail s'enregistrent avec le bouton ; lien vers « Mes papiers » ; les goûts s'enregistrent à chaque toucher.
  */
 export function ProfileScreen() {
   const me = useCurrentUser();
@@ -48,7 +48,6 @@ function ProfileContent({ me }: { me: User }) {
   const [errors, setErrors] = useState<ProfileErrorTexts>({});
   const [optionsOpen, setOptionsOpen] = useState(() => hasProfileExtras(values));
   const [saving, setSaving] = useState(false);
-  const themes = profileThemes(profile);
 
   const change = (next: ProfileInput) => {
     setValues(next);
@@ -86,15 +85,6 @@ function ProfileContent({ me }: { me: User }) {
     }
   };
 
-  const toggle = async (theme: InterestTheme) => {
-    haptics.selection();
-    try {
-      await toggleFavoriteTheme(me.id, theme, me.id);
-    } catch (error) {
-      toast.show(errorMessage(error, { forbidden: t('profile.errors.forbidden') }), { tone: 'danger' });
-    }
-  };
-
   return (
     <Screen
       scroll
@@ -126,25 +116,19 @@ function ProfileContent({ me }: { me: User }) {
           />
         </Card>
 
-        <View style={{ gap: spacing.sm }}>
-          <View style={styles.titleRow}>
-            <Text variant="title2" accessibilityRole="header">
-              {t('profile.tastes')}
-            </Text>
-            <Text variant="footnote" tone="secondary" testID="profile-themes-count">
-              {tn('profile.tastesCount', themes.length)}
-            </Text>
-          </View>
-          <Text variant="footnote" tone="secondary">
-            {t('profile.tastesHint')}
-          </Text>
-          <FavoriteThemesGrid selected={themes} onToggle={(theme) => void toggle(theme)} />
-        </View>
+        <Card padding="none">
+          <ListRow
+            title={t('profile.papers')}
+            subtitle={t('profile.papersHint')}
+            left={<Icon name="id-card" tone="primary" />}
+            onPress={() => router.push('/papers')}
+            chevron
+            testID="profile-papers"
+          />
+        </Card>
+
+        <ProfileTastes me={me} />
       </View>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-});

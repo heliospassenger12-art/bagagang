@@ -20,6 +20,8 @@ export const profile = {
   save: 'Enregistrer',
   saved: 'Profil enregistré',
   tastes: 'Mes goûts',
+  papers: 'Mes papiers',
+  papersHint: 'Carte d’identité, passeport, ESTA…',
   tastesHint: 'Repris dans chaque voyage, à ajuster sur place.',
   tastesCount: { one: '{count} thème choisi', other: '{count} thèmes choisis' },
   rowA11y: 'Mon profil : {name}. Toucher pour modifier.',

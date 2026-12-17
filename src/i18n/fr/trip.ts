@@ -19,6 +19,18 @@ export const trip = {
     messageNotMember: '{name} ne participe pas à ce voyage.',
     back: 'Retour à mes voyages',
   },
+  account: {
+    title: 'Mon compte',
+    info: 'Mes infos',
+    infoHint: 'Nom, téléphone, e-mail',
+    tastes: 'Mes goûts',
+    tastesTrip: 'Pour ce voyage',
+    tastesAll: 'Pour tous mes voyages',
+    papers: 'Mes papiers',
+    papersNone: 'Carte d’identité, passeport',
+    papersCount: { one: '{count} papier rangé', other: '{count} papiers rangés' },
+    settings: 'Réglages',
+  },
   identity: {
     title: 'Je suis…',
     hint: 'Touchez un participant pour voir l’app avec ses yeux : ses éléments privés et ce que les autres ont partagé avec lui.',
@@ -28,7 +40,7 @@ export const trip = {
     backToMeToast: 'Vous êtes de nouveau vous-même',
     banner: 'Mode simulation : vous voyez l’app comme {name}',
     backToMe: 'Revenir à moi',
-    openSwitcher: 'Identité affichée : {name}. Touchez pour changer.',
+    openSwitcher: 'Mon compte ({name}) : mes infos, mes goûts, mes papiers.',
     empty: 'Aucun participant à afficher.',
   },
   overview: {

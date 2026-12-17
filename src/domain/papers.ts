@@ -31,8 +31,9 @@ export interface PaperSlot {
   name: string | null;
 }
 
-/** Emplacements proposés : identité (carte et/ou passeport selon le pays), puis l'autorisation demandée. */
-export function paperSlots(rule: EntryRule | null): PaperSlot[] {
+/** Emplacements proposés : identité (carte et/ou passeport selon le pays), puis l'autorisation demandée
+ * (sans pays : celles déjà rangées). */
+export function paperSlots(rule: EntryRule | null, papers: readonly TravelPaper[] = []): PaperSlot[] {
   const slots: PaperSlot[] =
     rule?.document === 'passport'
       ? [{ kind: 'passport', name: null }]
@@ -41,6 +42,15 @@ export function paperSlots(rule: EntryRule | null): PaperSlot[] {
           { kind: 'passport', name: null },
         ];
   if (rule?.authorization) slots.push({ kind: 'authorization', name: rule.authorization.name });
+  // Sans pays précis (« Mes papiers » du compte) : on montre aussi les autorisations déjà rangées.
+  if (!rule) {
+    for (const paper of papers) {
+      if (paper.kind !== 'authorization') continue;
+      if (!slots.some((slot) => slot.kind === 'authorization' && slot.name === paper.name)) {
+        slots.push({ kind: 'authorization', name: paper.name });
+      }
+    }
+  }
   return slots;
 }
 
