@@ -16,7 +16,7 @@ export const profile = {
   info: 'Qui voit quoi ?',
   info1: 'Prénom, nom, téléphone et e-mail : vus seulement des personnes avec qui vous voyagez.',
   info2: 'Devise et goûts : rien que pour vous. Ils servent de point de départ à chaque nouveau voyage.',
-  info3: 'Tout reste sur ce téléphone tant que les comptes BagaGang n’existent pas.',
+  info3: 'Connecté à votre compte, ils vous suivent sur vos autres téléphones. Personne d’autre ne les voit.',
   save: 'Enregistrer',
   saved: 'Profil enregistré',
   tastes: 'Mes goûts',

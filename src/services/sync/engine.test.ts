@@ -8,7 +8,9 @@ import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { computeBalances } from '@/domain/balances';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
-import type { Checklist, Expense, ID, MediaItem, Ticket, User } from '@/domain/types';
+import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
+import { createBlankDesign } from '@/domain/postcards';
+import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User, UserProfile } from '@/domain/types';
 import { forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
@@ -776,5 +778,221 @@ describe('argent : modifications en même temps', () => {
     expect(brunoView.expenses.map((row) => row.title).sort()).toEqual(['Dîner', 'Essence', 'Péage']);
     // Dîner 30 € payé par Alice pour elle seule ; Essence 30 € par Alice et Péage 30 € par Bruno, partagés : quittes.
     expect(brunoView.balances).toEqual({ [ALICE]: 0, [BRUNO]: 0 });
+  });
+});
+
+describe('cartes postales, films souvenirs et fiche privée', () => {
+  const AT = '2026-12-16T10:00:00.000Z';
+  const GROUP_ALBUM = '66666666-0000-4000-8000-000000000011';
+  const PRIVATE_ALBUM = '66666666-0000-4000-8000-000000000012';
+  const BEACH = '77777777-0000-4000-8000-000000000011';
+  const SECRET = '77777777-0000-4000-8000-000000000012';
+  const CARD = '88888888-0000-4000-8000-000000000001';
+  const PRIVATE_CARD = '88888888-0000-4000-8000-000000000002';
+  const FILM = '99999999-0000-4000-8000-000000000001';
+  const PRIVATE_FILM = '99999999-0000-4000-8000-000000000002';
+
+  const photo = (id: ID, albumId: ID, file: string): MediaItem => ({
+    id,
+    createdAt: AT,
+    updatedAt: AT,
+    tripId: TRIP,
+    albumId,
+    kind: 'photo',
+    file,
+    thumbnailFile: null,
+    width: 100,
+    height: 80,
+    durationMs: null,
+    sizeBytes: 1234,
+    authorId: ALICE,
+    takenAt: AT,
+    favoriteBy: [],
+  });
+
+  function card(id: ID, visibility: Postcard['visibility'], copy: string, front: string): Postcard {
+    const design = createBlankDesign();
+    const [first, ...rest] = design.front.photos;
+    return {
+      id,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      title: id === CARD ? 'Bises de Lisbonne' : 'Pour moi',
+      design: { ...design, front: { ...design.front, photos: [{ ...first, photo: { file: copy, width: 100, height: 80 } }, ...rest] } },
+      frontFile: front,
+      backFile: null,
+      sends: [],
+      ownerId: ALICE,
+      visibility,
+      sharedWith: [],
+    };
+  }
+
+  function film(id: ID, visibility: Montage['visibility'], resultFile: string | null): Montage {
+    return {
+      id,
+      createdAt: AT,
+      updatedAt: AT,
+      tripId: TRIP,
+      title: id === FILM ? 'Notre semaine' : 'Brouillon perso',
+      mediaIds: [BEACH, SECRET],
+      format: '9:16',
+      intro: '',
+      status: resultFile ? 'done' : 'draft',
+      exportedAt: null,
+      exportAlbumName: null,
+      resultFile,
+      resultThumbnailFile: null,
+      resultDurationMs: resultFile ? 15000 : null,
+      edit: {
+        ...DEFAULT_MONTAGE_EDIT,
+        clips: {
+          [BEACH]: { transition: 'fade', caption: 'Plage', durationMs: 3000 },
+          [SECRET]: { transition: null, caption: 'Chez le médecin', durationMs: null },
+        },
+      },
+      ownerId: ALICE,
+      visibility,
+      sharedWith: [],
+    };
+  }
+
+  it('la carte et le film partagés arrivent chez Bruno avec leurs fichiers ; le privé et la légende d’une photo privée restent chez Alice', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    server.phoneFiles[ALICE] = new Set([
+      'media/plage.jpg',
+      'media/secret.jpg',
+      'postcards/copie.jpg',
+      'postcards/recto.jpg',
+      'postcards/prive.jpg',
+      'postcards/prive-recto.jpg',
+      'montages/film.mp4',
+      'montages/perso.mp4',
+    ]);
+    db.insert('albums', makeAlbum({ id: GROUP_ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    db.insert('albums', makeAlbum({ id: PRIVATE_ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'private', name: 'Perso' }));
+    db.insert('media', photo(BEACH, GROUP_ALBUM, 'media/plage.jpg'));
+    db.insert('media', photo(SECRET, PRIVATE_ALBUM, 'media/secret.jpg'));
+    db.insert('postcards', card(CARD, 'group', 'postcards/copie.jpg', 'postcards/recto.jpg'));
+    db.insert('postcards', card(PRIVATE_CARD, 'private', 'postcards/prive.jpg', 'postcards/prive-recto.jpg'));
+    db.insert('montages', film(FILM, 'group', 'montages/film.mp4'));
+    db.insert('montages', film(PRIVATE_FILM, 'private', 'montages/perso.mp4'));
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    await settle();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(syncState.get().rejectedCount).toBe(0);
+    // En ligne, le film n'emporte pas ses légendes : elles sont à part, une ligne par média.
+    expect(server.tables.montages.get(FILM)?.edit).not.toHaveProperty('clips');
+    expect(server.tables.montage_clips.size).toBe(4);
+    const code = await createInvite(TRIP, ALICE);
+    const alice = snapshot();
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    expect(db.list('postcards').map((row) => row.id)).toEqual([CARD]);
+    expect(db.get('postcards', CARD)?.design.front.photos[0].photo?.file).toBe('postcards/copie.jpg');
+    expect(db.list('montages').map((row) => row.id)).toEqual([FILM]);
+    const received = db.get('montages', FILM) as Montage;
+    expect(received.mediaIds).toEqual([BEACH, SECRET]);
+    // La légende de la photo privée d'Alice ne quitte jamais son téléphone.
+    expect(received.edit?.clips).toEqual({ [BEACH]: { transition: 'fade', caption: 'Plage', durationMs: 3000 } });
+    expect([...(server.phoneFiles[BRUNO] ?? [])].sort()).toEqual([
+      'media/plage.jpg',
+      'montages/film.mp4',
+      'postcards/copie.jpg',
+      'postcards/recto.jpg',
+    ]);
+    // Le téléphone de Bruno ne renvoie rien de ce qu'il a reçu.
+    expect(syncState.get().outbox).toEqual([]);
+    const bruno = snapshot();
+
+    // Alice change la légende et retire la photo privée du film, puis supprime la carte.
+    restore(alice);
+    const mine = db.get('montages', FILM) as Montage;
+    db.update('montages', FILM, {
+      mediaIds: [BEACH],
+      edit: { ...mine.edit!, clips: { [BEACH]: { transition: 'fade', caption: 'Plage du Guincho', durationMs: 3000 } } },
+    });
+    db.remove('postcards', CARD);
+    await settle();
+    expect(syncState.get().rejectedCount).toBe(0);
+    expect([...server.tables.montage_clips.keys()].filter((key) => key.startsWith(FILM))).toEqual([`${FILM}/${BEACH}`]);
+
+    restore(bruno);
+    await settle();
+    expect(db.list('postcards')).toEqual([]);
+    expect(db.get('montages', FILM)?.edit?.clips?.[BEACH]?.caption).toBe('Plage du Guincho');
+  });
+
+  it('Bruno ne peut ni modifier le film d’Alice ni y écrire une légende', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [LOCAL_A], createdBy: LOCAL_A }));
+    await signIn(ALICE);
+    db.insert('albums', makeAlbum({ id: GROUP_ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    db.insert('media', photo(BEACH, GROUP_ALBUM, 'media/plage.jpg'));
+    db.insert('montages', { ...film(FILM, 'group', null), mediaIds: [BEACH] });
+    await shareTripOnline(TRIP, ALICE);
+    await settle();
+    const code = await createInvite(TRIP, ALICE);
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    const remote = server.as(BRUNO);
+    await expect(remote.save('montages', { ...server.tables.montages.get(FILM)!, title: 'Piraté' })).rejects.toMatchObject({ code: '42501' });
+    await expect(
+      remote.replaceMontageClips(FILM, [
+        { montage_id: FILM, media_id: BEACH, trip_id: TRIP, owner_id: BRUNO, transition: null, caption: 'Moqueur', duration_ms: null },
+      ]),
+    ).rejects.toMatchObject({ code: '42501' });
+    expect(server.tables.montage_clips.get(`${FILM}/${BEACH}`)?.caption).toBe('Plage');
+  });
+
+  it('la fiche privée suit la personne sur son 2e téléphone et reste invisible pour les autres', async () => {
+    const profile = (id: ID, userId: ID, updatedAt: string, homeLabel: string): UserProfile => ({
+      id,
+      createdAt: updatedAt,
+      updatedAt,
+      userId,
+      homeCurrency: 'EUR',
+      themes: ['museums'],
+      homeLabel,
+      homeLatitude: 48.85,
+      homeLongitude: 2.35,
+      carConsumptionL100: 6.5,
+      fuelPriceMinor: 189,
+      airportAccessOff: false,
+    });
+    const FIRST = 'aaaa0000-0000-4000-8000-000000000001';
+    const SECOND = 'aaaa0000-0000-4000-8000-000000000002';
+
+    // Téléphone 1 : fiche remplie AVANT la connexion, elle part quand même.
+    newPhone(LOCAL_A, 'Alice');
+    db.insert('profiles', profile(FIRST, LOCAL_A, '2026-12-16T10:00:00.000Z', 'Maison'));
+    await signIn(ALICE);
+    expect(server.tables.profiles.get(FIRST)).toMatchObject({ user_id: ALICE, home_label: 'Maison' });
+
+    // Téléphone 2 : une autre fiche, plus récente, d'un autre identifiant. Le serveur n'en garde qu'une.
+    newPhone('a0000000-0000-4000-8000-0000000000aa', 'Alice');
+    db.insert('profiles', profile(SECOND, 'a0000000-0000-4000-8000-0000000000aa', '2026-12-16T12:00:00.000Z', 'Bureau'));
+    await signIn(ALICE);
+    await settle();
+    expect(server.tables.profiles.size).toBe(1);
+    expect(server.tables.profiles.get(FIRST)).toMatchObject({ home_label: 'Bureau' });
+    expect(db.list('profiles').map((row) => [row.id, row.userId, row.homeLabel])).toEqual([[FIRST, ALICE, 'Bureau']]);
+    expect(syncState.get().outbox).toEqual([]);
+
+    // Bruno, connecté, ne lit pas la fiche d'Alice.
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    expect(db.list('profiles')).toEqual([]);
+    expect(await server.as(BRUNO).selectWhere('profiles', 'user_id', [ALICE])).toEqual([]);
   });
 });

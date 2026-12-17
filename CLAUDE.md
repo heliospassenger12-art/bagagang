@@ -102,9 +102,15 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   renvoyé). Compte : `src/services/account.ts` (code par e-mail) ; réglages Supabase dans `.env` (clé publishable seulement).
   Ne part que ce que la base accepterait (`canPushRow`, copie des règles RLS) ; favori, réaction et « lu » sur l'élément
   d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
-  bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite ;
+  bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite
+  (cartes postales : images finales ET photos du recto, `postcardDesignFiles` ; films : vidéo finale) ;
   `uriFor` renvoie `null` tant qu'un fichier n'est pas arrivé (l'écran montre son icône). Liens en boucle (billet ↔
-  événement, album ↔ couverture) : `DEFERRED_LINKS`. Pas encore partagés : cartes postales, montages, fiche privée (bandeau `LocalOnlyNote` dans un voyage en ligne). Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
+  événement, album ↔ couverture) : `DEFERRED_LINKS`. Cartes postales et films souvenirs : modifiés par leur auteur seul.
+  Réglages par média d'un film (légendes…) : JAMAIS dans `montages.edit` en ligne, mais dans `montage_clips`
+  (`montageClipRows` / `withMontageClips`), lus seulement par qui voit AUSSI le média. Fiche privée (`profiles`) :
+  une par personne, lue par elle seule ; deux téléphones du même compte gardent la plus récente (`sendProfile`).
+  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-17.sql`.
+  Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
 ## Modèle privé / partagé (principe transversal, à respecter partout)

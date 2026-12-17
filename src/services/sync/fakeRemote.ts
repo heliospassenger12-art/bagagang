@@ -21,7 +21,7 @@ interface Deletion extends RemoteDeletion {
 }
 
 export interface FakeServer {
-  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages' | 'trip_interests', Map<string, RemoteRow>>;
+  tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages' | 'trip_interests' | 'postcards' | 'montages' | 'montage_clips' | 'profiles', Map<string, RemoteRow>>;
   members: Member[];
   invites: { code: string; trip_id: string; created_by: string }[];
   deletions: Deletion[];
@@ -54,6 +54,11 @@ export function createFakeServer(): FakeServer {
       media: new Map(),
       messages: new Map(),
       trip_interests: new Map(),
+      postcards: new Map(),
+      montages: new Map(),
+      /** Clé `<montage_id>/<media_id>` (clé primaire double, comme en base). */
+      montage_clips: new Map(),
+      profiles: new Map(),
     },
     members: [],
     invites: [],
@@ -81,7 +86,17 @@ export function createFakeServer(): FakeServer {
       case 'plan_events':
       case 'albums':
       case 'trip_interests':
+      case 'postcards':
+      case 'montages':
         return sharedWithMe(row, me);
+      case 'montage_clips': {
+        // Lu si l'on voit le film ET le média (une légende peut décrire le média).
+        const montage = server.tables.montages.get(row.montage_id as string);
+        const media = server.tables.media.get(row.media_id as string);
+        return !!montage && sharedWithMe(montage, me) && !!media && canSee('media', media, me);
+      }
+      case 'profiles':
+        return row.user_id === me;
       case 'media': {
         const album = server.tables.albums.get(row.album_id as string);
         return !!album && sharedWithMe(album, me);
@@ -120,9 +135,11 @@ export function createFakeServer(): FakeServer {
   function canInsert(table: string, row: RemoteRow, me: string): boolean {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return row.created_by === me;
-    if (['expenses', 'checklists', 'tickets', 'plan_events', 'albums', 'trip_interests'].includes(table)) {
+    if (['expenses', 'checklists', 'tickets', 'plan_events', 'albums', 'trip_interests', 'postcards', 'montages'].includes(table)) {
       return row.owner_id === me && isMember(row.trip_id, me);
     }
+    if (table === 'profiles') return row.user_id === me;
+    if (table === 'montage_clips') return clipWritable(row, me);
     if (table === 'media') return row.author_id === me && canSee(table, row, me);
     if (table === 'checklist_items') return row.added_by === me && canSee(table, row, me);
     if (table === 'messages') return row.sender_id === me && isMember(row.trip_id, me);
@@ -134,7 +151,10 @@ export function createFakeServer(): FakeServer {
     if (table === 'users') return row.id === me;
     if (table === 'trips') return isMember(row.id, me);
     if (table === 'expenses') return isMember(row.trip_id, me) && (row.visibility === 'group' || row.owner_id === me);
-    if (['checklists', 'tickets', 'plan_events', 'albums', 'trip_interests'].includes(table)) return row.owner_id === me;
+    if (['checklists', 'tickets', 'plan_events', 'albums', 'trip_interests', 'postcards', 'montages'].includes(table)) {
+      return row.owner_id === me;
+    }
+    if (table === 'profiles') return row.user_id === me;
     if (table === 'media') {
       return row.author_id === me || server.tables.albums.get(row.album_id as string)?.owner_id === me;
     }
@@ -142,6 +162,22 @@ export function createFakeServer(): FakeServer {
     if (table === 'messages') return row.sender_id === me;
     if (table === 'subgroups') return row.created_by === me;
     return false;
+  }
+
+  /** Réglage par média : écrit par l'auteur du film, pour un média de ce film et de ce voyage. */
+  function clipWritable(row: RemoteRow, me: string): boolean {
+    const montage = server.tables.montages.get(row.montage_id as string);
+    return (
+      row.owner_id === me &&
+      !!montage &&
+      montage.owner_id === me &&
+      montage.trip_id === row.trip_id &&
+      (montage.media_ids as string[]).includes(row.media_id as string)
+    );
+  }
+
+  function dropClips(test: (clip: RemoteRow) => boolean): void {
+    for (const [key, clip] of server.tables.montage_clips) if (test(clip)) server.tables.montage_clips.delete(key);
   }
 
   function record(table_name: string, row_id: string, trip_id: string | null, extra: string[] = []) {
@@ -157,6 +193,23 @@ export function createFakeServer(): FakeServer {
     const table = server.tables[name as keyof FakeServer['tables']];
     if (!table) throw new RemoteFailure(`table inconnue ${name}`, '42P01', 404);
     return table;
+  }
+
+  /** Fichiers qu'une ligne cite (mêmes colonnes que `can_read_trip_file`, photos du recto comprises). */
+  function filesCitedBy(row: RemoteRow): unknown[] {
+    const front = (row.design as { front?: { photos?: unknown } } | undefined)?.front;
+    const photos = Array.isArray(front?.photos) ? (front.photos as { photo?: { file?: unknown } | null }[]) : [];
+    return [
+      row.file,
+      row.thumbnail_file,
+      row.media_file,
+      row.media_thumbnail_file,
+      row.front_file,
+      row.back_file,
+      row.result_file,
+      row.result_thumbnail_file,
+      ...photos.map((slot) => slot?.photo?.file),
+    ].filter((file) => typeof file === 'string');
   }
 
   const denied = () => new RemoteFailure('new row violates row-level security policy', '42501', 403);
@@ -196,7 +249,8 @@ export function createFakeServer(): FakeServer {
             server.invites = server.invites.filter((invite) => invite.trip_id !== id);
           } else {
             if (!canUpdate(name, row, me)) continue;
-            record(name, id, (row.trip_id as string | undefined) ?? null, [row.owner_id as string].filter(Boolean));
+            const owner = (name === 'profiles' ? row.user_id : row.owner_id) as string | undefined;
+            record(name, id, (row.trip_id as string | undefined) ?? null, [owner].filter((who): who is string => !!who));
           }
           table.delete(id);
           if (name === 'checklists') {
@@ -206,9 +260,14 @@ export function createFakeServer(): FakeServer {
           }
           if (name === 'albums') {
             for (const [mediaId, item] of server.tables.media) {
-              if (item.album_id === id) server.tables.media.delete(mediaId);
+              if (item.album_id === id) {
+                server.tables.media.delete(mediaId);
+                dropClips((clip) => clip.media_id === mediaId);
+              }
             }
           }
+          if (name === 'media') dropClips((clip) => clip.media_id === id);
+          if (name === 'montages') dropClips((clip) => clip.montage_id === id);
           if (name === 'tickets' || name === 'plan_events') {
             const [other, column] = name === 'tickets' ? (['plan_events', 'ticket_id'] as const) : (['tickets', 'plan_event_id'] as const);
             for (const linked of server.tables[other].values()) if (linked[column] === id) linked[column] = null;
@@ -300,6 +359,18 @@ export function createFakeServer(): FakeServer {
         }
         return invite.trip_id;
       },
+      async replaceMontageClips(montageId, rows) {
+        guard();
+        const keep = new Set(rows.map((row) => row.media_id as string));
+        dropClips((clip) => clip.montage_id === montageId && clip.owner_id === me && !keep.has(clip.media_id as string));
+        for (const row of rows) {
+          const key = `${row.montage_id as string}/${row.media_id as string}`;
+          const current = server.tables.montage_clips.get(key);
+          if (current && current.owner_id !== me) throw denied();
+          if (!clipWritable(row, me)) throw denied();
+          server.tables.montage_clips.set(key, { ...row });
+        }
+      },
       async setMediaFavorite(mediaId, on) {
         guard();
         const row = server.tables.media.get(mediaId);
@@ -340,12 +411,12 @@ export function createFakeServer(): FakeServer {
         if (phone.has(relativePath)) return false;
         const [tripId] = storagePath.split('/');
         // Règle « can_read_trip_file » : une ligne VISIBLE du même voyage cite ce fichier.
-        const cited = (['tickets', 'messages', 'media'] as const).some((name) =>
+        const cited = (['tickets', 'messages', 'media', 'postcards', 'montages'] as const).some((name) =>
           [...server.tables[name].values()].some(
             (row) =>
               row.trip_id === tripId &&
               canSee(name, row, me) &&
-              [row.file, row.thumbnail_file, row.media_file, row.media_thumbnail_file].includes(relativePath),
+              filesCitedBy(row).includes(relativePath),
           ),
         );
         if (!cited) throw new RemoteFailure('Object not found', null, 400);

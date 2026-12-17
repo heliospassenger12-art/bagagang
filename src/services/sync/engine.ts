@@ -11,7 +11,9 @@
  *   les renvoie jamais au serveur.
  * - Conflit : « le dernier qui écrit gagne » (comparaison de `updatedAt`).
  *
- * Tables synchronisées aujourd'hui : personnes, voyages (et participants), dépenses.
+ * Tables synchronisées : `SYNCED_TABLES` (src/domain/sync.ts). Cas particuliers : la fiche privée
+ * (`profiles`, une seule ligne par personne, lue par elle seule) et les réglages par média d'un film
+ * (légendes), envoyés à part dans `montage_clips` pour ne les montrer qu'à qui voit aussi le média.
  */
 import { AppState, type AppStateStatus } from 'react-native';
 
@@ -32,6 +34,7 @@ import {
   fromRemoteRow,
   isSyncedTable,
   laterOf,
+  montageClipRows,
   normalizeTimestamp,
   orderOutbox,
   outboxKey,
@@ -44,8 +47,9 @@ import {
   type RemoteRow,
   type SyncedTable,
   TRIP_TABLES,
+  withMontageClips,
 } from '@/domain/sync';
-import type { ID, TableName, Tables, Trip } from '@/domain/types';
+import type { ID, Montage, TableName, Tables, Trip, UserProfile } from '@/domain/types';
 
 import { supabaseClient } from './client';
 import { RemoteFailure, supabaseRemote, type Remote } from './remote';
@@ -87,6 +91,9 @@ export function shouldSend(table: SyncedTable, row: Record<string, unknown> | un
       return id === me && row?.isSimulated !== true;
     case 'trips':
       return syncState.isTripOnline(id);
+    case 'profiles':
+      // Fiche privée : seulement la sienne, dès qu'on est connecté (elle sert dans tous les voyages).
+      return !!row && row.userId === me;
     default:
       return (
         !!row &&
@@ -182,8 +189,9 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   }
   const row = db.get(entry.table, entry.id);
   if (!row) return true; // supprimée entre-temps : sa suppression est (ou sera) dans la file
+  if (entry.table === 'profiles') return sendProfile(remote, row as UserProfile);
   await uploadFilesOf(remote, entry.table, row as unknown as Record<string, unknown>);
-  const remoteRow = toRemoteRow(entry.table, row as Tables[SyncedTable]);
+  const remoteRow = toRemoteRow<SyncedTable>(entry.table, row as Tables[SyncedTable]);
   let complete = true;
   const link = DEFERRED_LINKS[entry.table];
   if (link) {
@@ -195,7 +203,42 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   }
   await remote.save(remoteTable, remoteRow);
   if (entry.table === 'trips') await pushMembers(remote, row as Trip);
+  if (entry.table === 'montages') await remote.replaceMontageClips(entry.id, montageClipRows(row as Montage));
   return complete;
+}
+
+/**
+ * Fiche privée : une seule par personne sur le serveur. Si un autre téléphone en a déjà envoyé une
+ * (autre identifiant), on garde la plus récente des deux, sous l'identifiant du serveur.
+ */
+async function sendProfile(remote: Remote, profile: UserProfile): Promise<boolean> {
+  const [existing] = await remote.selectWhere('profiles', 'user_id', [profile.userId]);
+  if (!existing || existing.id === profile.id) {
+    await remote.save('profiles', toRemoteRow('profiles', profile));
+    return true;
+  }
+  const server = fromRemoteRow('profiles', existing);
+  const merged = profile.updatedAt > server.updatedAt ? { ...profile, id: server.id, createdAt: server.createdAt } : server;
+  if (merged !== server) await remote.save('profiles', toRemoteRow('profiles', merged));
+  adoptProfile(merged);
+  return true;
+}
+
+/** Range la fiche du serveur sur le téléphone, à la place d'une copie locale d'un autre identifiant. */
+function adoptProfile(profile: UserProfile): void {
+  db.list('profiles', (row) => row.userId === profile.userId && row.id !== profile.id).forEach((old) => {
+    db.applyRemote({ table: 'profiles', op: 'delete', id: old.id, row: null, at: profile.updatedAt });
+    syncState.set({ outbox: syncState.get().outbox.filter((entry) => !(entry.table === 'profiles' && entry.id === old.id)) });
+  });
+  db.applyRemote({ table: 'profiles', op: 'upsert', id: profile.id, row: profile, at: profile.updatedAt }, { serverWins: true });
+}
+
+/** Films reçus : on y remet les réglages par média (légendes) que le serveur accepte de nous montrer. */
+async function withVisibleClips(remote: Remote, raws: RemoteRow[]): Promise<Montage[]> {
+  const montages = raws.map((raw) => fromRemoteRow('montages', raw));
+  if (montages.length === 0) return [];
+  const clips = await remote.selectWhere('montage_clips', 'montage_id', montages.map((montage) => montage.id));
+  return montages.map((montage) => withMontageClips(montage, clips));
 }
 
 /**
@@ -383,10 +426,9 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
   const authors: ID[] = [];
   for (const table of TRIP_TABLES) {
     const rows = await remote.selectWhere(remoteTableName(table), 'trip_id', [tripId]);
-    rows.forEach((raw) => {
-      applyRow(table, fromRemoteRow(table, raw));
-      authors.push(...authorsOf(raw));
-    });
+    if (table === 'montages') (await withVisibleClips(remote, rows)).forEach((montage) => applyRow('montages', montage));
+    else rows.forEach((raw) => applyRow(table, fromRemoteRow(table, raw)));
+    rows.forEach((raw) => authors.push(...authorsOf(raw)));
   }
   // Anciens participants cités (payeur d'une vieille dépense, auteur d'un message…).
   await fetchMissingUsers(remote, authors);
@@ -442,17 +484,27 @@ async function pull(remote: Remote, me: ID): Promise<void> {
   for (const raw of await readSince(remote, 'users')) {
     applyRow('users', fromRemoteRow('users', raw));
   }
+  // Ma fiche privée (le serveur ne renvoie que la sienne). Si une fiche locale attend l'envoi, même
+  // sous un autre identifiant (2e téléphone), c'est l'envoi qui choisira la plus récente des deux.
+  const profileWaiting = syncState.get().outbox.some((entry) => entry.table === 'profiles');
+  for (const raw of await readSince(remote, 'profiles')) {
+    const profile = fromRemoteRow('profiles', raw);
+    if (profile.userId === me && !profileWaiting) adoptProfile(profile);
+  }
   const authors: ID[] = [];
   for (const table of TRIP_TABLES) {
+    const known: RemoteRow[] = [];
     for (const raw of await readSince(remote, remoteTableName(table))) {
       const tripId = raw.trip_id as ID;
       if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) {
-        applyRow(table, fromRemoteRow(table, raw));
+        known.push(raw);
         authors.push(...authorsOf(raw));
       } else {
         newTrips.add(tripId);
       }
     }
+    if (table === 'montages') (await withVisibleClips(remote, known)).forEach((montage) => applyRow('montages', montage));
+    else known.forEach((raw) => applyRow(table, fromRemoteRow(table, raw)));
   }
   await fetchMissingUsers(remote, authors);
 

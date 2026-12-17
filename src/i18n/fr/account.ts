@@ -83,8 +83,4 @@ export const account = {
     notFound: 'Ce code ne correspond à aucun voyage.',
     invalidCode: 'Le code a 8 lettres et chiffres.',
   },
-  localOnly: {
-    text: 'Reste sur ce téléphone pour l’instant : les autres ne le voient pas.',
-    soon: 'Partage bientôt.',
-  },
 } as const;

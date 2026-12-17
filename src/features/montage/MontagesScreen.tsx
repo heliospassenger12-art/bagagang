@@ -3,7 +3,6 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import type { Montage } from '@/domain/types';
-import { LocalOnlyNote } from '@/features/account/LocalOnlyNote';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { SoonRow } from '@/features/share/SoonRow';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
@@ -97,11 +96,6 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
         renderItem={renderMontage}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: 104 }}
-        ListHeaderComponent={
-          <View style={{ marginBottom: spacing.md }}>
-            <LocalOnlyNote tripId={tripId} />
-          </View>
-        }
         ListEmptyComponent={
           <EmptyState
             icon="film-outline"

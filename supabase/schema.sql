@@ -563,7 +563,10 @@ create table montages (
   result_duration_ms    integer check (result_duration_ms is null or result_duration_ms >= 0),
   -- Réglages du montage joué dans Escale (interface `MontageEdit` : style, musique, transitions,
   -- effets, textes, réglages par média). Toujours relu avec `normalizeMontageEdit`.
-  edit                  jsonb not null default '{}'::jsonb check (jsonb_typeof(edit) = 'object'),
+  -- Les réglages PAR MÉDIA (légende, transition, durée) n'y sont JAMAIS : ils sont dans
+  -- `montage_clips`, lisibles seulement par qui voit AUSSI le média (une légende peut le décrire).
+  edit                  jsonb not null default '{}'::jsonb
+                        check (jsonb_typeof(edit) = 'object' and not (edit ? 'clips')),
   owner_id              uuid not null references users (id),
   visibility            visibility not null default 'private',
   shared_with           uuid[] not null default '{}',
@@ -574,6 +577,21 @@ create table montages (
 create index montages_trip_idx on montages (trip_id, created_at);
 create trigger montages_updated_at before update on montages
   for each row execute function set_updated_at();
+
+-- Réglages d'un média dans un montage (interface `MontageClipEdit`, rangés dans
+-- `Montage.edit.clips` sur le téléphone). Séparés du montage : une légende est lue seulement
+-- par qui voit le montage ET le média. Remplacés en bloc par l'auteur à chaque envoi du montage.
+create table montage_clips (
+  montage_id  uuid not null references montages (id) on delete cascade,
+  media_id    uuid not null references media (id) on delete cascade,
+  trip_id     uuid not null references trips (id) on delete cascade,
+  owner_id    uuid not null references users (id),
+  transition  text,
+  caption     text not null default '' check (length(caption) <= 200),
+  duration_ms integer check (duration_ms is null or duration_ms between 0 and 600000),
+  primary key (montage_id, media_id)
+);
+create index montage_clips_media_idx on montage_clips (media_id);
 
 -- -----------------------------------------------------------------------------
 -- Centres d'intérêt et envies (interface `TripInterests`, écran « Découvrir »)
@@ -766,6 +784,7 @@ alter table subgroups       enable row level security;
 alter table tickets         enable row level security;
 alter table postcards       enable row level security;
 alter table montages        enable row level security;
+alter table montage_clips   enable row level security;
 alter table trip_interests  enable row level security;
 alter table profiles        enable row level security;
 
@@ -1277,6 +1296,43 @@ create policy montages_update on montages for update
 create policy montages_delete on montages for delete
   using (can_manage(owner_id));
 
+-- Réglages par média : lus si l'on voit le montage ET le média (sa légende peut le décrire) ;
+-- écrits par l'auteur du montage seul, pour un média de ce montage et de ce voyage.
+create policy montage_clips_select on montage_clips for select
+  using (
+    exists (
+      select 1 from montages m
+      where m.id = montage_clips.montage_id
+        and can_view(m.owner_id, m.visibility, m.shared_with, m.trip_id)
+    )
+    and exists (
+      select 1 from media x join albums a on a.id = x.album_id
+      where x.id = montage_clips.media_id
+        and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id)
+    )
+  );
+create policy montage_clips_insert on montage_clips for insert
+  with check (
+    owner_id = auth.uid()
+    and exists (
+      select 1 from montages m
+      where m.id = montage_clips.montage_id and m.owner_id = auth.uid()
+        and m.trip_id = montage_clips.trip_id and montage_clips.media_id = any (m.media_ids)
+    )
+  );
+create policy montage_clips_update on montage_clips for update
+  using (owner_id = auth.uid())
+  with check (
+    owner_id = auth.uid()
+    and exists (
+      select 1 from montages m
+      where m.id = montage_clips.montage_id and m.owner_id = auth.uid()
+        and m.trip_id = montage_clips.trip_id and montage_clips.media_id = any (m.media_ids)
+    )
+  );
+create policy montage_clips_delete on montage_clips for delete
+  using (owner_id = auth.uid());
+
 -- --- Centres d'intérêt et envies -----------------------------------------------------
 -- Chacun n'écrit que SA ligne ; on la lit si on en est le propriétaire ou si elle est partagée.
 create policy trip_interests_select on trip_interests for select
@@ -1449,7 +1505,8 @@ do $$
 begin
   if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
     alter publication supabase_realtime add table
-      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, albums, media, messages, trip_interests, sync_deletions;
+      trips, trip_members, expenses, subgroups, checklists, checklist_items, plan_events, tickets, albums, media, messages,
+      postcards, montages, trip_interests, profiles, sync_deletions;
   end if;
 end;
 $$;
@@ -1519,7 +1576,7 @@ grant execute on function use_events_credit(uuid) to authenticated;
 -- --- Fichiers partagés (Supabase Storage) ------------------------------------------
 -- Bucket privé `escale`, chemins `<trip_id>/<chemin relatif de l'app>` (ex. `…/tickets/abc.pdf`).
 -- Déposer : participant du voyage. Lire : seulement si l'on VOIT une ligne qui cite ce fichier
--- (billet, pièce du chat, photo d'album) ; la fonction est « security invoker » : les règles RLS de ces tables
+-- (billet, pièce du chat, photo d'album, carte postale, montage) ; la fonction est « security invoker » : les règles RLS de ces tables
 -- s'appliquent, un billet privé d'un autre reste donc illisible.
 create or replace function trip_of_file(p_name text) returns uuid
 language plpgsql immutable as $$
@@ -1541,6 +1598,21 @@ language sql stable security invoker set search_path = public as $$
   ) or exists (
     select 1 from media x
     where x.trip_id = trip_of_file(p_name) and substr(p_name, 38) in (x.file, x.thumbnail_file)
+  ) or exists (
+    -- Carte postale : images finales et photos (copies) posées sur le recto.
+    select 1 from postcards c
+    where c.trip_id = trip_of_file(p_name)
+      and (substr(p_name, 38) in (c.front_file, c.back_file)
+           or exists (
+             select 1 from jsonb_array_elements(
+               case when jsonb_typeof(c.design #> '{front,photos}') = 'array' then c.design #> '{front,photos}' else '[]'::jsonb end
+             ) slot
+             where slot #>> '{photo,file}' = substr(p_name, 38)
+           ))
+  ) or exists (
+    -- Montage : la vidéo finale, vue par tous ceux qui voient le montage.
+    select 1 from montages v
+    where v.trip_id = trip_of_file(p_name) and substr(p_name, 38) in (v.result_file, v.result_thumbnail_file)
   );
 $$;
 
@@ -1655,14 +1727,12 @@ grant execute on function delete_my_account() to authenticated;
 grant usage on schema public to anon, authenticated;
 grant select, insert, update, delete on
   users, trips, trip_members, checklists, checklist_items, expenses, albums, media, messages,
-  subgroups, plan_events, tickets, postcards, montages, trip_interests, profiles,
+  subgroups, plan_events, tickets, postcards, montages, montage_clips, trip_interests, profiles,
   sync_deletions, trip_invites
 to authenticated;
 
 -- =============================================================================
 -- À prévoir au moment du branchement (hors de ce fichier)
 -- =============================================================================
--- * Supabase Storage : cartes postales et montages (pour l'instant, seuls les fichiers des
---   billets, du chat et des albums sont partagés, voir « Fichiers partagés » plus haut).
 -- * Diffusion vers les réseaux sociaux (`canBroadcastMedia`) : elle se fait
 --   depuis le téléphone, il n'y a donc pas de règle côté base.

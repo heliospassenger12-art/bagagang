@@ -71,7 +71,7 @@ export async function verifyLoginCode(email: string, code: string): Promise<ID> 
  * Relie ce téléphone au compte `userId` (partie locale, testée sans réseau).
  * - Refuse un AUTRE compte que celui déjà relié une fois (ses voyages en ligne sont sur le téléphone).
  * - L'identifiant local de la personne devient `userId` dans toutes les données.
- * - La fiche de la personne part au serveur, puis la synchro démarre.
+ * - La fiche de la personne (et sa fiche privée) part au serveur, puis la synchro démarre.
  */
 export async function linkAccount(userId: ID, email: string): Promise<void> {
   const state = syncState.get();
@@ -90,6 +90,10 @@ export async function linkAccount(userId: ID, email: string): Promise<void> {
   await flushStorage();
   startSync();
   noteChange({ table: 'users', id: userId, op: 'upsert' });
+  // La fiche privée remplie avant la connexion part aussi (le serveur garde la plus récente).
+  db.list('profiles', (profile) => profile.userId === userId).forEach((profile) => {
+    noteChange({ table: 'profiles', id: profile.id, op: 'upsert' });
+  });
 }
 
 /** Les tables seules (sans les fonctions du magasin). */

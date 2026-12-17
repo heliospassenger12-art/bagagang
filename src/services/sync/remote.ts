@@ -70,6 +70,11 @@ export interface Remote {
   uploadFile(storagePath: string, relativePath: string, mimeType: string): Promise<boolean>;
   /** Copie un fichier du stockage en ligne sur le téléphone ; `false` s'il y était déjà. */
   downloadFile(storagePath: string, relativePath: string): Promise<boolean>;
+  /**
+   * Remplace les réglages par média (légendes…) d'un film par ceux donnés : table `montage_clips`,
+   * lisible seulement par qui voit aussi le média. Réservé à l'auteur du film.
+   */
+  replaceMontageClips(montageId: string, rows: RemoteRow[]): Promise<void>;
   /** Être prévenu dès qu'une ligne change (temps réel) ; renvoie de quoi arrêter. */
   watch(onChange: () => void): () => void;
 }
@@ -102,7 +107,10 @@ const REALTIME_TABLES = [
   'albums',
   'media',
   'messages',
+  'postcards',
+  'montages',
   'trip_interests',
+  'profiles',
   'sync_deletions',
 ];
 
@@ -216,6 +224,16 @@ export function supabaseRemote(client: SupabaseClient): Remote {
         throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
       }
       return true;
+    },
+    async replaceMontageClips(montageId, rows) {
+      const keep = rows.map((row) => row.media_id as string);
+      let removal = client.from('montage_clips').delete().eq('montage_id', montageId);
+      if (keep.length > 0) removal = removal.not('media_id', 'in', `(${keep.join(',')})`);
+      const removed = await removal;
+      fail(removed.error, removed.status);
+      if (rows.length === 0) return;
+      const saved = await client.from('montage_clips').upsert(rows, { onConflict: 'montage_id,media_id' });
+      fail(saved.error, saved.status);
     },
     watch(onChange) {
       const channel = client.channel('bagagang-sync');

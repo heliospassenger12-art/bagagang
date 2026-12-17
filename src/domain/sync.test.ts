@@ -7,12 +7,15 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 import {
+  canPushRow,
   cursorWithMargin,
   enqueue,
+  filesOf,
   formatInviteCode,
   fromRemoteRow,
   INVITE_ALPHABET,
   makeInviteCode,
+  montageClipRows,
   normalizeTimestamp,
   orderOutbox,
   parseInviteCode,
@@ -21,10 +24,14 @@ import {
   replaceIdEverywhere,
   SYNCED_TABLES,
   toRemoteRow,
+  TRIP_TABLES,
+  withMontageClips,
   type OutboxEntry,
 } from './sync';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from './testing';
-import type { Tables, User } from './types';
+import { DEFAULT_MONTAGE_EDIT } from './montageEdit';
+import { createBlankDesign } from './postcards';
+import type { Montage, Postcard, Tables, User, UserProfile } from './types';
 
 const AT = '2026-12-16T10:00:00.000Z';
 
@@ -55,6 +62,70 @@ const fullUser: User = {
   paypalMe: 'camille',
   lastName: 'Martin',
   email: 'camille@example.com',
+};
+
+const SAMPLE_PROFILE: UserProfile = {
+  id: 'p1',
+  createdAt: AT,
+  updatedAt: AT,
+  userId: 'u1',
+  homeCurrency: 'EUR',
+  themes: ['museums'],
+  homeLabel: 'Maison',
+  homeLatitude: 48.85,
+  homeLongitude: 2.35,
+  carConsumptionL100: 6.5,
+  fuelPriceMinor: 189,
+  airportAccessOff: false,
+};
+
+const SAMPLE_POSTCARD: Postcard = (() => {
+  const design = createBlankDesign();
+  const [first, ...rest] = design.front.photos;
+  return {
+    id: 'pc1',
+    createdAt: AT,
+    updatedAt: AT,
+    tripId: 't1',
+    title: 'Bises de Rome',
+    design: {
+      ...design,
+      front: { ...design.front, photos: [{ ...first, photo: { ...(first.photo ?? {}), file: 'postcards/photo.jpg' } as never }, ...rest] },
+    },
+    frontFile: 'postcards/front.jpg',
+    backFile: null,
+    sends: [],
+    ownerId: 'u1',
+    visibility: 'group',
+    sharedWith: [],
+  };
+})();
+
+const SAMPLE_MONTAGE: Montage = {
+  id: 'v1',
+  createdAt: AT,
+  updatedAt: AT,
+  tripId: 't1',
+  title: 'Film',
+  mediaIds: ['m1', 'm2'],
+  format: '9:16',
+  intro: '',
+  status: 'draft',
+  exportedAt: null,
+  exportAlbumName: null,
+  resultFile: 'montages/film.mp4',
+  resultThumbnailFile: null,
+  resultDurationMs: 12000,
+  edit: {
+    ...DEFAULT_MONTAGE_EDIT,
+    clips: {
+      m1: { transition: 'fade', caption: 'La plage', durationMs: 3000 },
+      gone: { transition: null, caption: 'Plus dans le film', durationMs: null },
+    },
+  },
+  ownerId: 'u1',
+  visibility: 'group',
+  sharedWith: [],
 };
 
 describe('colonnes de la base', () => {
@@ -141,6 +212,9 @@ describe('colonnes de la base', () => {
       visibility: 'private',
       sharedWith: [],
     },
+    profiles: SAMPLE_PROFILE,
+    postcards: SAMPLE_POSTCARD,
+    montages: SAMPLE_MONTAGE,
   } satisfies { [K in (typeof SYNCED_TABLES)[number]]: Tables[K] };
 
   it.each(SYNCED_TABLES)('%s : chaque champ a sa colonne, et chaque colonne est remplie', (table) => {
@@ -166,6 +240,44 @@ describe('colonnes de la base', () => {
   it('un champ facultatif absent est envoyé vide (null), pour effacer la valeur du serveur', () => {
     const row = toRemoteRow('users', { ...fullUser, phone: undefined });
     expect(row.phone).toBeNull();
+  });
+});
+
+describe('cartes postales, films et fiche privée', () => {
+  it('un film part SANS ses légendes : elles vont dans montage_clips, médias du film seulement', () => {
+    const row = toRemoteRow('montages', SAMPLE_MONTAGE);
+    expect(row.edit).not.toHaveProperty('clips');
+    expect((row.edit as Record<string, unknown>).musicVolume).toBe(DEFAULT_MONTAGE_EDIT.musicVolume);
+    expect(montageClipRows(SAMPLE_MONTAGE)).toEqual([
+      { montage_id: 'v1', media_id: 'm1', trip_id: 't1', owner_id: 'u1', transition: 'fade', caption: 'La plage', duration_ms: 3000 },
+    ]);
+    expect(toRemoteRow('montages', { ...SAMPLE_MONTAGE, edit: undefined }).edit).toEqual({});
+  });
+
+  it('un film reçu reprend seulement les légendes que le serveur montre', () => {
+    const received = fromRemoteRow('montages', toRemoteRow('montages', SAMPLE_MONTAGE));
+    const merged = withMontageClips(received, [
+      { montage_id: 'v1', media_id: 'm1', transition: 'fade', caption: 'La plage', duration_ms: '3000' },
+      { montage_id: 'autre', media_id: 'm2', transition: null, caption: 'Pas ce film', duration_ms: null },
+    ]);
+    expect(merged.edit?.clips).toEqual({ m1: { transition: 'fade', caption: 'La plage', durationMs: 3000 } });
+  });
+
+  it('fichiers à partager : images de la carte et ses photos, vidéo du film', () => {
+    expect(filesOf('postcards', SAMPLE_POSTCARD as never).sort()).toEqual(['postcards/front.jpg', 'postcards/photo.jpg']);
+    expect(filesOf('montages', SAMPLE_MONTAGE as never)).toEqual(['montages/film.mp4']);
+  });
+
+  it('seul l’auteur envoie sa carte ou son film ; la fiche n’est pas une table de voyage', () => {
+    expect(canPushRow('postcards', SAMPLE_POSTCARD as never, 'u1')).toBe(true);
+    expect(canPushRow('postcards', SAMPLE_POSTCARD as never, 'u2')).toBe(false);
+    expect(canPushRow('montages', SAMPLE_MONTAGE as never, 'u2')).toBe(false);
+    expect(TRIP_TABLES).not.toContain('profiles');
+  });
+
+  it('une fiche sans « Je connais le trajet » part avec false (la colonne refuse le vide)', () => {
+    expect(toRemoteRow('profiles', { ...SAMPLE_PROFILE, airportAccessOff: undefined }).airport_access_off).toBe(false);
+    expect(fromRemoteRow('profiles', { ...toRemoteRow('profiles', SAMPLE_PROFILE), car_consumption_l100: '6.5' }).carConsumptionL100).toBe(6.5);
   });
 });
 

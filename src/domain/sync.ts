@@ -9,7 +9,8 @@
  *
  * Le moteur qui parle au serveur est dans `src/services/sync/`.
  */
-import type { ID, TableName, Tables } from './types';
+import { postcardDesignFiles, type PostcardDesign } from './postcards';
+import type { ID, Montage, MontageClipEdit, MontageEdit, TableName, Tables } from './types';
 
 /** Tables de l'app envoyées au serveur, dans l'ordre où il faut les créer. */
 /**
@@ -18,6 +19,7 @@ import type { ID, TableName, Tables } from './types';
  */
 export const SYNCED_TABLES = [
   'users',
+  'profiles',
   'trips',
   'expenses',
   'subgroups',
@@ -28,14 +30,16 @@ export const SYNCED_TABLES = [
   'albums',
   'media',
   'messages',
+  'postcards',
+  'montages',
   'tripInterests',
 ] as const;
 export type SyncedTable = (typeof SYNCED_TABLES)[number];
 
-/** Tables rangées dans un voyage (colonne `trip_id`). */
-export type TripTable = Exclude<SyncedTable, 'users' | 'trips'>;
+/** Tables rangées dans un voyage (colonne `trip_id`). La fiche privée (`profiles`) suit la personne. */
+export type TripTable = Exclude<SyncedTable, 'users' | 'profiles' | 'trips'>;
 export const TRIP_TABLES = SYNCED_TABLES.filter(
-  (table): table is TripTable => table !== 'users' && table !== 'trips',
+  (table): table is TripTable => table !== 'users' && table !== 'profiles' && table !== 'trips',
 );
 
 /** Tables où l'on pose des marques personnelles sur la ligne d'un autre (`op: 'mine'`). */
@@ -54,6 +58,9 @@ export const FILE_FIELDS: Partial<Record<SyncedTable, readonly string[]>> = {
   tickets: ['file'],
   media: ['file', 'thumbnailFile'],
   messages: ['mediaFile', 'mediaThumbnailFile'],
+  // Carte postale : images finales ; ses photos (copies) sont dans le dessin, voir `filesOf`.
+  postcards: ['frontFile', 'backFile'],
+  montages: ['resultFile', 'resultThumbnailFile'],
 };
 
 /**
@@ -67,9 +74,11 @@ export const DEFERRED_LINKS: Partial<Record<SyncedTable, { field: string; target
 
 /** Fichiers (chemins relatifs) cités par une ligne de l'app ; les adresses complètes sont ignorées. */
 export function filesOf(table: SyncedTable, row: Record<string, unknown>): string[] {
-  return (FILE_FIELDS[table] ?? [])
-    .map((field) => row[field])
-    .filter((value): value is string => typeof value === 'string' && /^[a-z]+\/[^/]+$/.test(value));
+  const named = (FILE_FIELDS[table] ?? []).map((field) => row[field]);
+  const drawn = table === 'postcards' ? postcardDesignFiles(row.design as PostcardDesign | undefined) : [];
+  return [...new Set([...named, ...drawn])].filter(
+    (value): value is string => typeof value === 'string' && /^[a-z]+\/[^/]+$/.test(value),
+  );
 }
 
 /** Chemin du fichier dans le stockage en ligne : `<voyage>/<chemin relatif>`. */
@@ -105,6 +114,7 @@ export function mimeTypeOf(relativePath: string): string {
  * - lignes de liste, dépenses : tout participant qui les voit (le serveur tranche) ;
  * - sous-groupes : leur créateur ;
  * - albums : leur propriétaire ; photos et vidéos : leur auteur ou le propriétaire de l'album ;
+ * - cartes postales et films : leur auteur ;
  * - goûts et envies du voyage : leur propriétaire ;
  * - messages : leur auteur, une fois le message parti (un message en attente reste sur le téléphone).
  */
@@ -119,6 +129,8 @@ export function canPushRow(
     case 'tickets':
     case 'planEvents':
     case 'albums':
+    case 'postcards':
+    case 'montages':
       return row.ownerId === me;
     case 'media':
       // Son auteur, ou le propriétaire de l'album (il peut retirer une photo). Un favori mis sur la
@@ -166,6 +178,8 @@ const LOCAL_ONLY_FIELDS: Partial<Record<TableName, readonly string[]>> = {
 const NUMERIC_FIELDS: Partial<Record<TableName, readonly string[]>> = {
   expenses: ['amountMinor', 'rateToBase'],
   media: ['sizeBytes'],
+  profiles: ['carConsumptionL100', 'fuelPriceMinor', 'homeLatitude', 'homeLongitude'],
+  montages: ['resultDurationMs'],
 };
 
 export type RemoteRow = Record<string, unknown>;
@@ -181,7 +195,52 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
   if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
   // Les lignes d'avant la « boîte à envies » n'ont pas d'envies en vrac : la colonne n'accepte pas le vide.
   if (table === 'tripInterests' && out.ideas == null) out.ideas = [];
+  if (table === 'profiles') {
+    if (out.airport_access_off == null) out.airport_access_off = false;
+    if (out.themes == null) out.themes = [];
+  }
+  if (table === 'montages') {
+    // Les réglages par média (légendes…) partent à part, dans `montage_clips` (voir `montageClipRows`).
+    const { clips: _clips, ...edit } = (out.edit ?? {}) as Record<string, unknown>;
+    out.edit = edit;
+  }
   return out;
+}
+
+/**
+ * Réglages par média d'un film → lignes de `montage_clips` (seulement les médias encore dans le
+ * film). Le serveur ne les montre qu'à qui voit AUSSI le média : une légende peut le décrire.
+ */
+export function montageClipRows(montage: Montage): RemoteRow[] {
+  const clips = montage.edit?.clips ?? {};
+  return montage.mediaIds
+    .filter((mediaId) => clips[mediaId] !== undefined)
+    .map((mediaId) => {
+      const clip = clips[mediaId] as MontageClipEdit;
+      return {
+        montage_id: montage.id,
+        media_id: mediaId,
+        trip_id: montage.tripId,
+        owner_id: montage.ownerId,
+        transition: clip.transition ?? null,
+        caption: clip.caption ?? '',
+        duration_ms: clip.durationMs ?? null,
+      };
+    });
+}
+
+/** Remet dans le film reçu les réglages par média que le serveur a bien voulu montrer. */
+export function withMontageClips(montage: Montage, rows: readonly RemoteRow[]): Montage {
+  const clips: Record<ID, MontageClipEdit> = {};
+  for (const row of rows) {
+    if (row.montage_id !== montage.id || typeof row.media_id !== 'string') continue;
+    clips[row.media_id] = {
+      transition: (row.transition as MontageClipEdit['transition']) ?? null,
+      caption: typeof row.caption === 'string' ? row.caption : '',
+      durationMs: row.duration_ms == null ? null : Number(row.duration_ms),
+    };
+  }
+  return { ...montage, edit: { ...(montage.edit as MontageEdit), clips } };
 }
 
 /** Date et heure de la base (`…+00:00`) → format de l'app (`…Z`), pour comparer les dates entre elles. */

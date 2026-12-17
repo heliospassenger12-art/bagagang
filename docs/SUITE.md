@@ -205,15 +205,19 @@ BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Dev
 ## Partage entre téléphones (en cours, décembre 2026)
 
 Prêt dans le code : compte par code reçu par e-mail, invitation par code ou lien, et partage entre téléphones
-des voyages, participants, dépenses, listes, planning, billets (avec leur PDF), chat (photos comprises) et albums
-photo. Hors ligne, les changements attendent et partent au retour du réseau.
-Pas encore partagés : cartes postales, montages vidéo, fiche personnelle (ils restent sur le téléphone, un bandeau le dit dans un voyage en ligne). Une fois connecté, un nouveau voyage ne contient plus de voyageurs de démonstration.
+des voyages, participants, dépenses, listes, planning, billets (avec leur PDF), chat (photos comprises), albums
+photo, cartes postales, films souvenirs et fiche personnelle (sur vos autres téléphones seulement, personne d'autre ne la lit).
+La légende d'une photo dans un film ne se voit que par ceux qui voient aussi cette photo.
+Hors ligne, les changements attendent et partent au retour du réseau.
+Restent sur le téléphone : « Mes papiers » et la dernière sélection pour CapCut. Une fois connecté, un nouveau voyage ne contient plus de voyageurs de démonstration.
 Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une longue vidéo ne partira pas).
 
 **À faire par vous, une seule fois :**
 
 1. Supabase : créer le projet `bagagang` (région Europe).
 2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run** (déjà collé ? d'abord `supabase/reinitialiser.sql`).
+   Base déjà installée AVANT le 17 décembre 2026 et que vous voulez garder : coller plutôt
+   `supabase/mise-a-jour-2026-12-17.sql`, puis **Run** (sans risque si on le relance).
 3. Authentication > Emails : dans les modèles « Confirm signup » ET « Magic Link », ajouter `{{ .Token }}` dans le texte
    (c'est le code à 6 chiffres ; le premier sert à la toute première connexion, le second aux suivantes).
    Sans cela, l'e-mail ne contient qu'un lien et l'app ne peut pas se connecter.
