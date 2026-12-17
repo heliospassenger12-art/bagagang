@@ -178,8 +178,16 @@ describe('pickTicketDocument', () => {
     const result = await pickTicketDocument();
     expect(result.status).toBe('ok');
     const options = documentPicker.getDocumentAsync.mock.calls[0]?.[0];
-    expect(options?.type).toEqual(['application/pdf', 'image/*', 'application/vnd.apple.pkpass', '.pkpass']);
+    // Pas d'images : l'iPhone ouvre alors directement Fichiers.
+    expect(options?.type).toEqual(['application/pdf', '.pdf', 'application/vnd.apple.pkpass', '.pkpass']);
     expect(mockFs.deleted).toEqual([]);
+  });
+
+  it('sur le web, les papiers d’identité ne proposent que des PDF', async () => {
+    setPlatform('web');
+    documentPicker.getDocumentAsync.mockResolvedValue({ canceled: true, assets: null });
+    await pickTicketDocument('papers');
+    expect(documentPicker.getDocumentAsync.mock.calls[0]?.[0]?.type).toEqual(['application/pdf', '.pdf']);
   });
 });
 

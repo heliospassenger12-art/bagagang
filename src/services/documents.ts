@@ -65,8 +65,10 @@ function failure(code: DocumentErrorCode, error?: unknown): DocumentResult {
  * un filtre par type MIME grise souvent les .pkpass (annoncés en
  * `application/octet-stream` par beaucoup de fournisseurs de fichiers).
  */
-function pickerTypes(): string | string[] {
-  if (Platform.OS === 'web') return [PDF_MIME, 'image/*', PKPASS_MIME, '.pkpass'];
+// Navigateur : pas d'images ici (elles ont leur bouton « photo »). Sans type image, l'iPhone ouvre
+// directement Fichiers au lieu de son menu « Photothèque / Prendre une photo / Choisir le fichier ».
+function pickerTypes(pdfOnly: boolean): string | string[] {
+  if (Platform.OS === 'web') return pdfOnly ? [PDF_MIME, '.pdf'] : [PDF_MIME, '.pdf', PKPASS_MIME, '.pkpass'];
   return '*/*';
 }
 
@@ -131,11 +133,12 @@ async function storePickedFile(source: PickedSource, folder: DocumentFolder): Pr
   };
 }
 
-/** Ouvre le sélecteur de fichiers du téléphone : PDF, image ou pass Wallet (.pkpass). */
+/** Ouvre le sélecteur de fichiers du téléphone : PDF ou pass Wallet (.pkpass), et images hors navigateur. */
 export async function pickTicketDocument(folder: DocumentFolder = 'tickets'): Promise<DocumentResult> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
-      type: pickerTypes(),
+      // Papiers d'identité : PDF seulement (les photos passent par « Choisir une photo »).
+      type: pickerTypes(folder === 'papers'),
       copyToCacheDirectory: true,
       multiple: false,
       base64: false,
