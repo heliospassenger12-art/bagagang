@@ -7,16 +7,17 @@
  * - renvoie les messages du chat restés en attente ;
  * - ouvre le bon événement quand on touche une notification de rappel ;
  * - lance la synchronisation entre téléphones (si un compte est connecté) ;
- * - envoie les avis (« Donner mon avis ») écrits sans réseau.
+ * - envoie les avis (« Donner mon avis ») écrits sans réseau ;
+ * - version web : termine la connexion quand on arrive par le lien de l'e-mail.
  */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { useStoresHydrated } from '@/data/hydration';
-import { useCurrentUserId } from '@/data/session';
+import { useCurrentUserId, useSession } from '@/data/session';
 import { t } from '@/i18n';
-import { checkAccountSession } from '@/services/account';
+import { checkAccountSession, completeLinkSignIn } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
 import { flushFeedback } from '@/services/feedback';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
@@ -26,6 +27,7 @@ import { startSync, stopSync } from '@/services/sync/engine';
 export function useBackgroundTasks(): void {
   const hydrated = useStoresHydrated();
   const currentUserId = useCurrentUserId();
+  const deviceUserId = useSession((state) => state.deviceUserId);
 
   // Préparation des notifications + ouverture de l'événement au toucher d'un rappel.
   useEffect(() => {
@@ -73,4 +75,13 @@ export function useBackgroundTasks(): void {
       stopSync();
     };
   }, [hydrated]);
+
+  // Arrivée par le lien de connexion (version web) : relie ce téléphone au compte, une fois l'accueil fait.
+  useEffect(() => {
+    if (!hydrated || !deviceUserId) return;
+    void completeLinkSignIn().then((result) => {
+      if (result === 'linked') router.push('/account');
+      else if (result === 'expired' || result === 'failed') router.push({ pathname: '/account', params: { link: result } });
+    });
+  }, [hydrated, deviceUserId]);
 }

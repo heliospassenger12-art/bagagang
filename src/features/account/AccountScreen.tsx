@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
@@ -51,6 +51,9 @@ function SignIn() {
   const { spacing } = useTheme();
   const toast = useToast();
   const deviceUserId = useSession((state) => state.deviceUserId);
+  const { link } = useLocalSearchParams<{ link?: string }>();
+  const linkProblem =
+    link === 'expired' ? t('account.linkExpired') : link === 'failed' ? t('account.linkFailed') : undefined;
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');
@@ -106,7 +109,7 @@ function SignIn() {
             value={email}
             onChangeText={setEmail}
             placeholder={t('account.emailPlaceholder')}
-            error={error}
+            error={error ?? linkProblem}
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
@@ -128,7 +131,9 @@ function SignIn() {
         </>
       ) : (
         <>
-          <Text tone="secondary">{t('account.codeSent', { email: email.trim() })}</Text>
+          <Text tone="secondary">
+            {t(Platform.OS === 'web' ? 'account.linkSent' : 'account.codeSent', { email: email.trim() })}
+          </Text>
           <TextField
             label={t('account.codeLabel')}
             value={code}

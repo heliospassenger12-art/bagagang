@@ -99,7 +99,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Tables synchronisées : `SYNCED_TABLES` ; en ajouter une = mêmes colonnes dans `schema.sql` (test de parité dans
   `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
   en ligne qu'en son nom (`forbidden` avec « Je suis… »). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
-  renvoyé). Compte : `src/services/account.ts` (code par e-mail) ; réglages Supabase dans `.env` (clé publishable seulement).
+  renvoyé). Compte : `src/services/account.ts` (code par e-mail ; sur le web, lien de l’e-mail lu par `sync/linkSignIn.ts`) ; réglages Supabase dans `.env` (clé publishable seulement).
   Ne part que ce que la base accepterait (`canPushRow`, copie des règles RLS) ; favori, réaction et « lu » sur l'élément
   d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
   bucket privé `escale`, chemin `<voyage>/<chemin relatif>`, lisibles seulement par qui voit la ligne qui les cite

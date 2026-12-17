@@ -11,13 +11,15 @@ import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } fr
 import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
 import { createBlankDesign } from '@/domain/postcards';
 import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User, UserProfile } from '@/domain/types';
-import { forgetAccountLocally, linkAccount } from '@/services/account';
+import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 
 import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
+import * as clientModule from './client';
 import { createFakeServer, type FakeServer } from './fakeRemote';
+import { setPendingLinkForTests } from './linkSignIn';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -994,5 +996,57 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
     await signIn(BRUNO);
     expect(db.list('profiles')).toEqual([]);
     expect(await server.as(BRUNO).selectWhere('profiles', 'user_id', [ALICE])).toEqual([]);
+  });
+});
+
+describe('connexion par le lien de l’e-mail (version web)', () => {
+  afterEach(() => {
+    setPendingLinkForTests(null);
+    jest.restoreAllMocks();
+  });
+
+  function fakeAuth(result: { user?: { id: string; email: string }; status?: number }) {
+    const setSession = jest.fn(async () => ({
+      data: { user: result.user ?? null, session: null },
+      error: result.status ? { status: result.status, message: 'bad' } : null,
+    }));
+    jest
+      .spyOn(clientModule, 'supabaseClient')
+      .mockReturnValue({ auth: { setSession } } as unknown as ReturnType<typeof clientModule.supabaseClient>);
+    return setSession;
+  }
+
+  it('relie le téléphone au compte, une fois l’accueil fait', async () => {
+    const setSession = fakeAuth({ user: { id: ALICE, email: 'Alice@Example.com' } });
+    db.reset();
+    session.reset();
+    syncState.reset();
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    // Pas encore d'accueil : on attend, le lien reste en attente.
+    expect(await completeLinkSignIn()).toBe('waiting');
+    expect(setSession).not.toHaveBeenCalled();
+
+    newPhone(LOCAL_A, 'Alice');
+    setRemoteForTests(server.as(ALICE));
+    expect(await completeLinkSignIn()).toBe('linked');
+    expect(setSession).toHaveBeenCalledWith({ access_token: 'a', refresh_token: 'r' });
+    expect(syncState.get().accountUserId).toBe(ALICE);
+    expect(syncState.get().accountEmail).toBe('alice@example.com');
+    expect(session.get().deviceUserId).toBe(ALICE);
+    // Traité une seule fois.
+    expect(await completeLinkSignIn()).toBe('none');
+    await settle();
+  });
+
+  it('signale un lien trop vieux sans rien changer', async () => {
+    const setSession = fakeAuth({ status: 403 });
+    newPhone(LOCAL_A, 'Alice');
+    setPendingLinkForTests({ kind: 'error', code: 'otp_expired' });
+    expect(await completeLinkSignIn()).toBe('expired');
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    expect(await completeLinkSignIn()).toBe('expired');
+    expect(setSession).toHaveBeenCalledTimes(1);
+    expect(syncState.get().accountUserId).toBeNull();
+    expect(session.get().deviceUserId).toBe(LOCAL_A);
   });
 });

@@ -19,6 +19,7 @@ import type { ID } from '@/domain/types';
 import { ServiceError } from './errors';
 import { isBackendConfigured, supabaseClient } from './sync/client';
 import { noteChange, startSync, stopSync } from './sync/engine';
+import { clearPendingLink, linkRedirectUrl, pendingLink } from './sync/linkSignIn';
 
 /** Vrai si l'app peut se connecter à un compte (réglages Supabase présents). */
 export function isAccountAvailable(): boolean {
@@ -49,8 +50,45 @@ function authError(error: { status?: number; message?: string }): ServiceError {
 /** Envoie le code de connexion par e-mail (crée le compte s'il n'existe pas). */
 export async function sendLoginCode(email: string): Promise<void> {
   const client = requireClient();
-  const { error } = await client.auth.signInWithOtp({ email: cleanEmail(email), options: { shouldCreateUser: true } });
+  const emailRedirectTo = linkRedirectUrl();
+  const { error } = await client.auth.signInWithOtp({
+    email: cleanEmail(email),
+    options: { shouldCreateUser: true, ...(emailRedirectTo ? { emailRedirectTo } : {}) },
+  });
   if (error) throw authError(error);
+}
+
+/**
+ * Version web : la personne a touché le lien de l'e-mail. Relie ce téléphone au compte.
+ * - `none` : pas de lien à traiter ; `waiting` : l'accueil n'est pas encore fait (on réessaiera) ;
+ * - `linked` : connecté ; `expired` : lien trop vieux ou déjà utilisé ; `failed` : autre souci.
+ */
+export async function completeLinkSignIn(): Promise<'none' | 'waiting' | 'linked' | 'expired' | 'failed'> {
+  const link = pendingLink();
+  if (!link) return 'none';
+  if (link.kind === 'error') {
+    clearPendingLink();
+    return 'expired';
+  }
+  const deviceUserId = session.get().deviceUserId;
+  if (!deviceUserId || !db.get('users', deviceUserId)) return 'waiting';
+  clearPendingLink();
+  const client = supabaseClient();
+  if (!client) return 'failed';
+  try {
+    const { data, error } = await client.auth.setSession({
+      access_token: link.accessToken,
+      refresh_token: link.refreshToken,
+    });
+    const user = data.user ?? data.session?.user;
+    if (error || !user) return error?.status ? 'expired' : 'failed';
+    if (syncState.get().accountUserId === user.id) return 'linked';
+    await linkAccount(user.id, (user.email ?? '').toLowerCase());
+    return 'linked';
+  } catch (failure) {
+    console.warn('[account] connexion par lien impossible', failure);
+    return 'failed';
+  }
 }
 
 /** Vérifie le code reçu, puis relie ce téléphone au compte. */
