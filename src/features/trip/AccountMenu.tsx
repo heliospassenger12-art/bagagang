@@ -2,8 +2,10 @@ import type { Href } from 'expo-router';
 import { View } from 'react-native';
 
 import { useSession } from '@/data/session';
+import { useSyncState } from '@/data/syncState';
 import type { User } from '@/domain/types';
 import { t, tn } from '@/i18n';
+import { isAccountAvailable } from '@/services/account';
 import { Avatar, Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 
 import { IdentitySwitcher } from './IdentitySwitcher';
@@ -28,10 +30,26 @@ export function AccountMenu({ me, tripId, members, onOpen, onChanged }: AccountM
   const { spacing } = useTheme();
   const paperCount = useSession((state) => state.papersByUser?.[me.id]?.length ?? 0);
   const fullName = [me.name, me.lastName].filter(Boolean).join(' ');
+  const signedInEmail = useSyncState((state) => (state.accountUserId ? state.accountEmail : null));
+  const online = isAccountAvailable();
 
   return (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.md }} testID="account-menu">
       <Card padding="none">
+        {online ? (
+          <>
+            {/* Connexion (code reçu par e-mail) : pour partager ses voyages entre téléphones. */}
+            <ListRow
+              title={signedInEmail ? t('trip.account.online') : t('trip.account.signIn')}
+              subtitle={signedInEmail ?? t('trip.account.signInHint')}
+              left={<Icon name={signedInEmail ? 'cloud-done-outline' : 'cloud-outline'} tone="primary" />}
+              onPress={() => onOpen('/account')}
+              chevron
+              testID="account-sign-in"
+            />
+            <Divider inset={56} />
+          </>
+        ) : null}
         <ListRow
           title={fullName}
           subtitle={t('trip.account.infoHint')}
