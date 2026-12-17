@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { emptyBooking, isEmptyBooking, parseBooking, type BookingDraft } from '@/domain/bookingImport';
-import { formatDateRange, todayISO } from '@/domain/dates';
+import { formatDateRange, formatDayShort, todayISO } from '@/domain/dates';
 import type { CurrencyCode } from '@/domain/types';
 import { analyseTicket } from '@/features/tickets/analyseTicket';
 import { t } from '@/i18n';
@@ -125,14 +125,16 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
     onUse(pending);
   };
 
-  const dates = booking.startDate
-    ? [
-        formatDateRange(booking.startDate, booking.endDate ?? booking.startDate),
-        booking.startTime ? t('trip.import.at', { time: booking.startTime }) : '',
-      ]
-        .filter(Boolean)
-        .join(' ')
-    : '';
+  const at = (time: string | null) => (time ? ` ${t('trip.import.at', { time })}` : '');
+  const roundTrip = booking.kind !== 'lodging' && booking.kind !== 'other' && booking.endDate && booking.endDate !== booking.startDate;
+  const dates = !booking.startDate
+    ? ''
+    : roundTrip
+      ? t('trip.import.roundTrip', {
+          out: `${formatDayShort(booking.startDate)}${at(booking.startTime)}`,
+          back: `${formatDayShort(booking.endDate!)}${at(booking.endTime)}`,
+        })
+      : `${formatDateRange(booking.startDate, booking.endDate ?? booking.startDate)}${at(booking.startTime)}`;
 
   return (
     <Sheet

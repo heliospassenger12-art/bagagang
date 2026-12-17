@@ -112,7 +112,6 @@ const MONTH_NAMES = Object.keys(MONTHS).sort((a, b) => b.length - a.length).join
 /** Lignes où une date n'est PAS celle du séjour (date de réservation, d'annulation, de paiement…). */
 const IGNORED_LINE =
   /(r[ée]serv[ée]e? le|booked on|date de (la )?r[ée]servation|booking date|[ée]mis le|issued|envoy[ée]|sent on|annul|cancel|rembours|refund|paiement|payment|pay[ée]|paid|factur|invoice|n[ée]e? le|date of birth|expire)/i;
-const START_LINE = /(arriv[ée]e|check[- ]?in|du\b|from\b|aller|outbound|d[ée]part le|departure)/i;
 
 interface FoundDate {
   date: ISODate;
@@ -201,6 +200,11 @@ function timeInLine(raw: string): string | null {
   return `${pad(hour)}:${pad(minute)}`;
 }
 
+/** Heure d'une ligne qui contient aussi une date (les chiffres de la date ne comptent pas). */
+function timeOnLine(line: string): string | null {
+  return timeInLine(line.replace(/\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}/g, ' ').replace(/\b\d{4}\b/g, ' '));
+}
+
 /** Plus de 3 mois entre deux dates : ce n'est plus un même séjour. */
 const MAX_SPAN_DAYS = 92;
 
@@ -235,12 +239,12 @@ function detectDates(lines: readonly string[], today: ISODate) {
     const after = lines[index + (dates.length ? 1 : 2)] ?? '';
     const timeSource = `${dates.length ? line : next} ${after.length <= 24 && !datesInLine(after, today).length ? after : ''}`;
     if (!labelled.length) return;
-    if (!start && /(arriv[ée]e|check[- ]?in)/i.test(line)) {
+    if (!start && /(arriv[ée]e|arrival|check[- ]?in)/i.test(line)) {
       start = { date: labelled[0], line: index };
-      startTime = timeInLine(timeSource.replace(/\d{1,2}[/.]\d{1,2}[/.]\d{2,4}/g, ''));
-    } else if (!end && /(d[ée]part|check[- ]?out)/i.test(line) && start) {
+      startTime = timeOnLine(timeSource);
+    } else if (!end && /(d[ée]part|departure|check[- ]?out)/i.test(line) && start) {
       end = { date: labelled[0], line: index };
-      endTime = timeInLine(timeSource.replace(/\d{1,2}[/.]\d{1,2}[/.]\d{2,4}/g, ''));
+      endTime = timeOnLine(timeSource);
     }
   });
 
@@ -256,12 +260,15 @@ function detectDates(lines: readonly string[], today: ISODate) {
   const first = s?.date ?? [...all].sort((a, b) => (a.date < b.date ? -1 : 1))[0].date;
   const later = all.map((entry) => entry.date).filter((date) => date >= first && spanDays(first, date) <= MAX_SPAN_DAYS);
   const last = later.sort().at(-1) ?? first;
-  const startLine = all.find((entry) => entry.date === first)?.line;
+  // Heure écrite sur la ligne de la date (« Le 12/06/2027 à 07h52 »), sinon aucune.
+  const lineOf = (date: ISODate) => all.find((entry) => entry.date === date)?.line;
+  const startLine = lineOf(first);
+  const endLine = last !== first ? lineOf(last) : undefined;
   return {
     startDate: first,
     endDate: last !== first ? last : null,
-    startTime: startTime ?? (startLine !== undefined && START_LINE.test(lines[startLine]) ? timeInLine(lines[startLine]) : null),
-    endTime: null,
+    startTime: startTime ?? (startLine !== undefined ? timeOnLine(lines[startLine]) : null),
+    endTime: endLine !== undefined ? timeOnLine(lines[endLine]) : null,
   };
 }
 
@@ -349,7 +356,9 @@ function detectAmount(lines: readonly string[]): { amountMinor: number | null; c
 // Adresse et référence
 // ---------------------------------------------------------------------------
 
-const ADDRESS_LABEL = /^\s*(adresse|address|lieu|location|o[uù] (?:se trouve|loger)|emplacement)\s*[:：]?\s*(.*)$/i;
+// « Adresse », « Adresse de l'établissement : … », « Hotel address: … », « Lieu ».
+const ADDRESS_LABEL =
+  /^\s*(?:[\p{L}’' ]{0,20}\s)?(?:adresse|address|lieu|location|emplacement)(?:\s[^:：\d]{0,30})?\s*[:：]\s*(.*)$|^\s*(?:adresse|address|lieu|location|emplacement)(?:\s[^:：\d]{0,30})?\s*()$/iu;
 const STREET =
   /\b\d{1,4}\s?(bis|ter)?,?\s+(rue|avenue|av\.|boulevard|bd|place|chemin|all[ée]e|impasse|quai|route|cours|street|st\.?|road|rd\.?|lane|ave|via|viale|piazza|calle|carrer|avenida|rua|strasse|straße|str\.|gasse|plein|straat|ulica)\b/i;
 const STREET_FIRST = /\b(via|viale|piazza|calle|carrer|avenida|rua|rue)\s+[^\d,]{2,40}\s*,?\s*\d{1,4}\b/i;
@@ -361,8 +370,9 @@ function cleanLine(line: string): string {
 function detectAddress(lines: readonly string[]): string {
   for (let index = 0; index < lines.length; index += 1) {
     const m = ADDRESS_LABEL.exec(lines[index]);
-    if (!m) continue;
-    const same = cleanLine(m[2]);
+    // « Votre adresse e-mail : … » n'est pas l'adresse du logement.
+    if (!m || /@|https?:|e-?mail/i.test(lines[index])) continue;
+    const same = cleanLine(m[1] ?? m[2] ?? '');
     if (same.length >= 6) return same.slice(0, 160);
     // Libellé seul : l'adresse est sur une ou deux lignes en dessous.
     const below = [lines[index + 1], lines[index + 2]].map((line) => cleanLine(line ?? '')).filter(Boolean);
@@ -379,7 +389,7 @@ function detectAddress(lines: readonly string[]): string {
 }
 
 const REFERENCE =
-  /(code de confirmation|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9-]{3,19})\b/i;
+  /(code de confirmation|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9.-]{3,19}[A-Z0-9])/i;
 
 function detectReference(lines: readonly string[]): string {
   for (let index = 0; index < lines.length; index += 1) {
@@ -388,7 +398,7 @@ function detectReference(lines: readonly string[]): string {
     // Libellé seul, code sur la ligne suivante.
     if (/(code de confirmation|confirmation code|r[ée]f[ée]rence|booking number|n° de r[ée]servation)\s*[:：]?\s*$/i.test(lines[index])) {
       const next = cleanLine(lines[index + 1] ?? '');
-      if (/^[A-Z0-9][A-Z0-9-]{3,19}$/i.test(next) && /\d|^[A-Z]{5,8}$/.test(next)) return next.toUpperCase();
+      if (/^[A-Z0-9][A-Z0-9.-]{3,19}$/i.test(next) && /\d|^[A-Z]{5,8}$/.test(next)) return next.toUpperCase();
     }
   }
   return '';

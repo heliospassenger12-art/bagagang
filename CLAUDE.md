@@ -285,7 +285,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   on ajoute des billets (PDF, photo, Wallet, même lecture que « Nouveau billet », `analyseTicket`). Seul ce qui est
   ÉCRIT dans le mail est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé, tout reste
   modifiable. L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
-  il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel), une dépense PERSO et les billets.
+  il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
+  « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
+  n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre
+  l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
+  l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
+  « Importer une réservation » en tête de Billets (`saveImport`).
   Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
   `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`
   « Une première envie ? » (`TripStartScreen`) ; chaque étape se passe. Ensuite, UNE suggestion à la fois sur la page

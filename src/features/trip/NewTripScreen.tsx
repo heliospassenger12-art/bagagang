@@ -12,14 +12,14 @@ import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
-import { importBooking } from '@/services/bookingImport';
 import { deleteFile } from '@/services/files';
 import { createTrip } from '@/services/trips';
 import { IconButton, ScreenHeader, useToast } from '@/ui';
 
 import { ImportBookingBlock } from './ImportBookingBlock';
-import { toImportInput, type PendingImport } from './importBookingModel';
+import { type PendingImport } from './importBookingModel';
 import { resolveParticipants } from './resolveParticipants';
+import { saveImport } from './saveImport';
 import { StartStepIntro } from './StartStepIntro';
 import { TripForm } from './TripForm';
 import { tripStartPath } from './tripStartPath';
@@ -93,7 +93,8 @@ export function NewTripScreen() {
         // Les billets appartiennent désormais au voyage : plus rien à effacer en partant.
         pendingRef.current = null;
         try {
-          await importBooking(trip.id, toImportInput(imported, trip.baseCurrency), me.id);
+          const { failed } = await saveImport(trip.id, imported, trip.baseCurrency, me.id);
+          if (failed) toast.show(t('trip.import.failed'), { tone: 'danger' });
         } catch (error) {
           console.warn('[import] réservation non ajoutée', error);
           toast.show(t('trip.import.failed'), { tone: 'danger' });

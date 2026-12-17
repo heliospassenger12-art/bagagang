@@ -192,8 +192,11 @@ export const trip = {
     summaryA11y: 'Réservation importée : {details}',
     edit: 'Modifier la réservation importée',
     remove: 'Retirer la réservation importée',
-    failed: 'Voyage créé, mais la réservation n’a pas pu être ajoutée.',
+    failed: 'Une partie de la réservation n’a pas pu être ajoutée.',
+    openInTrip: 'Importer une réservation',
+    added: 'Ajouté au voyage (en privé)',
     at: 'à {time}',
+    roundTrip: 'Aller {out} · Retour {back}',
     kind: {
       lodging: 'Logement',
       flight: 'Vol',
@@ -204,6 +207,8 @@ export const trip = {
       other: 'Réservation',
     },
     eventTitle: '{kind} · {provider}',
+    outbound: '{title} (aller)',
+    return: '{title} (retour)',
   },
   /** Premier voyage guidé : 3 étapes courtes après « Nouveau voyage ». */
   start: {

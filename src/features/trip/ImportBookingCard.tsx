@@ -11,13 +11,15 @@ export interface ImportBookingCardProps {
   tripCurrency: CurrencyCode;
   onOpen: () => void;
   onRemove: () => void;
+  /** Libellé du bouton (par défaut « Déjà réservé ? Importer »). */
+  label?: string;
 }
 
 /**
  * En haut de « Nouveau voyage » : « Déjà réservé ? Importer », puis, une fois importé,
  * le résumé de ce qui sera ajouté au voyage (en privé) avec « modifier » et « retirer ».
  */
-export function ImportBookingCard({ pending, tripCurrency, onOpen, onRemove }: ImportBookingCardProps) {
+export function ImportBookingCard({ pending, tripCurrency, onOpen, onRemove, label }: ImportBookingCardProps) {
   const { colors, radius, spacing } = useTheme();
 
   if (!pending) {
@@ -30,7 +32,7 @@ export function ImportBookingCard({ pending, tripCurrency, onOpen, onRemove }: I
         testID="import-open">
         <Icon name="download-outline" size={22} color={colors.primary} />
         <Text weight="semibold" tone="primary" style={styles.flex}>
-          {t('trip.import.open')}
+          {label ?? t('trip.import.open')}
         </Text>
         <Icon name="chevron-forward" size={18} color={colors.primary} />
       </PressableScale>

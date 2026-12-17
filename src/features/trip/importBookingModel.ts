@@ -120,6 +120,11 @@ export function ticketInput({ document, detection }: PendingTicket): TicketInput
   };
 }
 
+/** Trajet avec deux dates : un aller et un retour (un logement, lui, couvre tout le séjour). */
+function isRoundTrip(booking: BookingDraft): boolean {
+  return booking.kind !== 'lodging' && booking.kind !== 'other' && Boolean(booking.endDate && booking.endDate !== booking.startDate);
+}
+
 /** Ce qu'on demande au service d'enregistrer une fois le voyage créé. */
 export function toImportInput(pending: PendingImport, tripCurrency: CurrencyCode): BookingImportInput {
   const { booking } = pending;
@@ -136,6 +141,9 @@ export function toImportInput(pending: PendingImport, tripCurrency: CurrencyCode
           endTime: booking.endTime,
           address: booking.address.trim(),
           reference: booking.reference.trim(),
+          ...(isRoundTrip(booking)
+            ? { title: t('trip.import.outbound', { title }), returnTitle: t('trip.import.return', { title }) }
+            : {}),
         }
       : null,
     expense:

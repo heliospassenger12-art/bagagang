@@ -96,6 +96,81 @@ Total price € 1,234.50`;
   });
 });
 
+describe('parseBooking : autres formats réels', () => {
+  it('Booking.com en français (libellés longs, référence avec des points)', () => {
+    const draft = parseBooking(
+      `Booking.com
+Votre réservation à l'Hôtel du Port est confirmée.
+Votre adresse e-mail : camille@example.com
+Arrivée jeu. 11 mars 2027 (à partir de 15:00)
+Départ dim. 14 mars 2027 (jusqu'à 11:00)
+Adresse de l'établissement : 3 Quai du Port, 13002 Marseille, France
+Numéro de confirmation : 4123.456.789
+Prix  € 342,60`,
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      provider: 'Booking.com',
+      startDate: '2027-03-11',
+      endDate: '2027-03-14',
+      startTime: '15:00',
+      endTime: '11:00',
+      amountMinor: 34260,
+      address: '3 Quai du Port, 13002 Marseille, France',
+      reference: '4123.456.789',
+    });
+  });
+
+  it('Airbnb en anglais (date sans année, heure AM/PM)', () => {
+    const draft = parseBooking(
+      'Check-in\nFri, Mar 12\n3:00 PM\nCheckout\nMon, Mar 15\n11:00 AM\nAddress\nCarrer de Mallorca 245, 08008 Barcelona\nConfirmation code\nHM4X9Q2ZKD\nTotal (EUR) €612.40',
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'lodging',
+      startDate: '2027-03-12',
+      endDate: '2027-03-15',
+      startTime: '15:00',
+      endTime: '11:00',
+      amountMinor: 61240,
+      address: 'Carrer de Mallorca 245, 08008 Barcelona',
+      reference: 'HM4X9Q2ZKD',
+    });
+  });
+
+  it('train aller-retour : heures écrites sur la ligne de la date', () => {
+    const draft = parseBooking(
+      'SNCF Connect\nAller : Paris Gare de Lyon → Marseille Saint-Charles\nLe samedi 12/06/2027 à 07h52\nRetour : Marseille → Paris\nLe mardi 15/06/2027 à 18h04\nRéférence de dossier : QZXKPL\nMontant total payé : 156,00 €',
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'train',
+      provider: 'SNCF',
+      startDate: '2027-06-12',
+      endDate: '2027-06-15',
+      startTime: '07:52',
+      endTime: '18:04',
+      amountMinor: 15600,
+      reference: 'QZXKPL',
+    });
+  });
+
+  it('hôtel en anglais (« Hotel address: », « Arrival date: »)', () => {
+    const draft = parseBooking(
+      'Arrival date: 20 April 2027\nDeparture date: 23 April 2027\nHotel address: 25 Via del Corso, 00186 Roma\nReservation number: 88213\nTotal amount: EUR 480.00',
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'lodging',
+      startDate: '2027-04-20',
+      endDate: '2027-04-23',
+      address: '25 Via del Corso, 00186 Roma',
+      reference: '88213',
+      amountMinor: 48000,
+    });
+  });
+});
+
 describe('destinationIn', () => {
   it("trouve la ville dans l'adresse, puis dans le texte", () => {
     expect(destinationIn('Rua da Rosa 45, 1200-385 Lisboa, Portugal', '', DESTINATIONS)?.name).toBe('Lisbonne');

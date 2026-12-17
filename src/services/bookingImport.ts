@@ -8,7 +8,9 @@ import type { CurrencyCode, ExpenseCategory, ID, ISODate, PlanEventType } from '
 
 import { requireTripMember } from './guards';
 import { createExpense } from './expenses';
-import { createPlanEvent } from './planning';
+import { deleteFile } from './files';
+import { geocodeAddress } from './places';
+import { createPlanEvent, updatePlanEvent } from './planning';
 import { createTicket, type TicketInput } from './tickets';
 
 export interface BookingImportInput {
@@ -22,6 +24,11 @@ export interface BookingImportInput {
     endTime: string | null;
     address: string;
     reference: string;
+    /**
+     * Trajet aller-retour (vol, train, bus, bateau, voiture avec deux dates) : titre du retour.
+     * Il devient alors DEUX événements (aller à la date de début, retour à la date de fin).
+     */
+    returnTitle?: string;
   } | null;
   /** Prix payé : dépense perso (privée), hors comptes du groupe tant qu'on ne la partage pas. */
   expense: { title: string; amountMinor: number; currency: CurrencyCode; date: ISODate } | null;
@@ -31,8 +38,12 @@ export interface BookingImportInput {
 
 export interface BookingImportResult {
   eventId: ID | null;
+  /** Événement du retour, pour un trajet aller-retour. */
+  returnEventId: ID | null;
   expenseId: ID | null;
   ticketIds: ID[];
+  /** Nombre d'éléments qui n'ont pas pu être ajoutés (le reste l'a été). */
+  failed: number;
 }
 
 const EVENT_TYPE: Record<BookingKind, PlanEventType> = {
@@ -51,53 +62,104 @@ function categoryOf(kind: BookingKind): ExpenseCategory {
   return 'transport';
 }
 
+/**
+ * Chaque élément est ajouté indépendamment : si l'un échoue, les autres sont gardés et `failed` le compte.
+ * Le fichier d'un billet qui n'a pas pu être créé est effacé (il ne servirait plus à rien).
+ */
 export async function importBooking(tripId: ID, input: BookingImportInput, actorId: ID): Promise<BookingImportResult> {
   const trip = requireTripMember(tripId, actorId);
-  const result: BookingImportResult = { eventId: null, expenseId: null, ticketIds: [] };
+  const result: BookingImportResult = { eventId: null, returnEventId: null, expenseId: null, ticketIds: [], failed: 0 };
+  const attempt = async <T>(step: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await step();
+    } catch (error) {
+      console.warn('[import] élément non ajouté', error);
+      result.failed += 1;
+      return null;
+    }
+  };
 
-  const instants = input.event ? bookingInstants(input.event, trip.timezone) : null;
-  if (input.event && instants) {
-    const event = await createPlanEvent(
-      tripId,
-      {
-        type: EVENT_TYPE[input.event.kind],
-        title: input.event.title,
-        startsAt: instants.startsAt,
-        startTimezone: trip.timezone,
-        endsAt: instants.endsAt,
-        endTimezone: instants.endsAt ? trip.timezone : null,
-        location: input.event.address,
-        reference: input.event.reference,
-        // Sans heure écrite dans le mail : pas de rappel à une heure qu'on aurait inventée.
-        ...(instants.timed ? {} : { reminders: [] }),
-      },
-      actorId,
+  const event = input.event;
+  const roundTrip = Boolean(event && event.returnTitle && event.kind !== 'lodging' && event.kind !== 'other' && event.endDate);
+  const addEvent = async (title: string, when: Parameters<typeof bookingInstants>[0]): Promise<ID | null> => {
+    const instants = event ? bookingInstants(when, trip.timezone) : null;
+    if (!event || !instants) return null;
+    const created = await attempt(() =>
+      createPlanEvent(
+        tripId,
+        {
+          type: EVENT_TYPE[event.kind],
+          title,
+          startsAt: instants.startsAt,
+          startTimezone: trip.timezone,
+          endsAt: instants.endsAt,
+          endTimezone: instants.endsAt ? trip.timezone : null,
+          location: event.address,
+          reference: event.reference,
+          // Sans heure écrite dans le mail : pas de rappel à une heure qu'on aurait inventée.
+          ...(instants.timed ? {} : { reminders: [] }),
+        },
+        actorId,
+      ),
     );
-    result.eventId = event.id;
+    return created?.id ?? null;
+  };
+  if (event && roundTrip) {
+    result.eventId = await addEvent(event.title, { startDate: event.startDate, endDate: null, startTime: event.startTime, endTime: null });
+    result.returnEventId = await addEvent(event.returnTitle!, {
+      startDate: event.endDate,
+      endDate: null,
+      startTime: event.endTime,
+      endTime: null,
+    });
+  } else if (event) {
+    result.eventId = await addEvent(event.title, event);
   }
 
-  if (input.expense) {
-    const expense = await createExpense(
-      tripId,
-      {
-        title: input.expense.title,
-        amountMinor: input.expense.amountMinor,
-        currency: input.expense.currency,
-        paidBy: actorId,
-        splitMode: 'equal',
-        shares: [],
-        category: categoryOf(input.event?.kind ?? 'other'),
-        date: input.expense.date,
-        isPrivate: true,
-      },
-      actorId,
+  const expense = input.expense;
+  if (expense) {
+    const created = await attempt(() =>
+      createExpense(
+        tripId,
+        {
+          title: expense.title,
+          amountMinor: expense.amountMinor,
+          currency: expense.currency,
+          paidBy: actorId,
+          splitMode: 'equal',
+          shares: [],
+          category: categoryOf(event?.kind ?? 'other'),
+          date: expense.date,
+          isPrivate: true,
+        },
+        actorId,
+      ),
     );
-    result.expenseId = expense.id;
+    result.expenseId = created?.id ?? null;
   }
 
   for (const ticket of input.tickets) {
-    const created = await createTicket(tripId, ticket, actorId, { addToPlanning: Boolean(ticket.startsAt) });
-    result.ticketIds.push(created.id);
+    const created = await attempt(() => createTicket(tripId, ticket, actorId, { addToPlanning: Boolean(ticket.startsAt) }));
+    if (created) result.ticketIds.push(created.id);
+    else if (ticket.file) await deleteFile(ticket.file);
   }
   return result;
+}
+
+/**
+ * Place l'événement importé sur la carte d'après son adresse (même recherche que « Placer sur la carte »,
+ * faite par le téléphone). Sans réseau ou sans résultat : rien ne change, on placera à la main.
+ * Renvoie `true` si l'étape a été placée.
+ */
+export async function placeImportedEvent(eventId: ID, address: string, actorId: ID): Promise<boolean> {
+  if (!address.trim()) return false;
+  const point = await geocodeAddress(address);
+  if (!point) return false;
+  try {
+    await updatePlanEvent(eventId, { latitude: point.latitude, longitude: point.longitude }, actorId);
+    return true;
+  } catch (error) {
+    console.warn('[import] étape non placée', error);
+    return false;
+  }
 }
