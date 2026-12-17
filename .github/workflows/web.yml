@@ -2,9 +2,8 @@
 #
 # Une seule fois, sur github.com, dans le dépôt :
 #   1. Settings > Pages > Source : « GitHub Actions ».
-#   2. Settings > Secrets and variables > Actions > onglet « Variables » :
-#        EXPO_PUBLIC_SUPABASE_URL  = l'adresse du projet Supabase
-#        EXPO_PUBLIC_SUPABASE_KEY  = la clé « publishable » (jamais la clé secret / service_role)
+#   2. (Facultatif) Settings > Secrets and variables > Actions > onglet « Variables » pour changer
+#        EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_KEY (clé « publishable » seulement, jamais secret).
 # Ensuite, chaque envoi sur la branche master republie le site (ou bouton « Run workflow »).
 name: Version web
 
@@ -35,8 +34,10 @@ jobs:
       - name: Construire la version web
         env:
           EXPO_BASE_URL: /${{ github.event.repository.name }}
-          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
-          EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY }}
+          # Valeurs publiques (adresse du projet, clé « publishable » faite pour être dans l'app) ;
+          # les variables du dépôt, si elles existent, passent devant.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://rbwqwkvjhlbuampsxosh.supabase.co' }}
+          EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_Dh_T36QHkheN3RzExRBkVg_R9XCfgKz' }}
           EXPO_PUBLIC_WEB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: npx expo export -p web
       # Une adresse comme /rejoindre/ABCD2345 doit ouvrir l'app, pas une page « introuvable ».
