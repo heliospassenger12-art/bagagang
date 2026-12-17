@@ -202,6 +202,25 @@ Limite d'Apple, même AVEC un compte développeur : aucune app ne peut lire les 
 qu'elle a créées. Pour aller plus vite plus tard (development build) : recevoir directement la carte via « Partager →
 BagaGang » (extension de partage) et créer NOS cartes Wallet (compte Apple Developer + serveur de signature, voir plus haut).
 
+## À reprendre plus tard : test à deux (en attente d'un ami disponible)
+
+État au 17 décembre 2026 : Supabase est branché, la version web
+(https://heliospassenger12-art.github.io/bagagang) est en ligne, et la connexion par le lien de
+l'e-mail marche sur l'iPhone (compte créé, fiche arrivée sur le serveur). Le test à deux personnes
+reste à faire, quand quelqu'un pourra essayer.
+
+1. Inviter l'ami dans l'équipe Supabase (sinon il ne reçoit pas l'e-mail de connexion) :
+   https://supabase.com/dashboard/org/_/team → Invite, rôle le plus limité.
+2. Créer un voyage, le partager en ligne, envoyer le lien d'invitation.
+3. L'ami ouvre le lien dans Safari, se connecte avec son e-mail, rejoint le voyage.
+4. Vérifier : dépenses, messages, photos partagées visibles des deux côtés ; rien de privé ne passe.
+
+Limites : 2 e-mails de connexion par heure pour tout le projet ; e-mail en anglais, lien seulement
+(pas de code) tant qu'aucun service d'envoi d'e-mails n'est branché.
+
+Après les tests (sécurité) : révoquer le jeton Supabase donné à Claude (Account → Access Tokens →
+Revoke) et supprimer l'entrée api.supabase.com des « Secrets réseau » de l'environnement Claude.
+
 ## Partage entre téléphones (en cours, décembre 2026)
 
 Prêt dans le code : compte par code reçu par e-mail, invitation par code ou lien, et partage entre téléphones
