@@ -159,10 +159,10 @@ export async function pickTicketImage(
   source: 'library' | 'camera',
   folder: DocumentFolder = 'tickets',
 ): Promise<DocumentResult> {
-  // Dans un navigateur, pas de prise de vue fiable : seule la photothèque (fichier) est proposée.
-  if (source === 'camera' && Platform.OS === 'web') return { status: 'unavailable' };
   try {
-    if (source === 'camera') {
+    // Navigateur : aucun `await` avant d'ouvrir la fenêtre (sinon elle est bloquée) ;
+    // la prise de vue passe par le champ fichier, qui ouvre l'appareil photo sur un téléphone.
+    if (source === 'camera' && Platform.OS !== 'web') {
       let permission = await ImagePicker.getCameraPermissionsAsync();
       if (!permission.granted && permission.canAskAgain) {
         permission = await ImagePicker.requestCameraPermissionsAsync();

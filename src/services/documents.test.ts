@@ -227,10 +227,12 @@ describe('pickTicketImage', () => {
     expect(await pickTicketImage('library')).toEqual({ status: 'error', message: 'picker_failed' });
   });
 
-  it('n’a pas d’appareil photo sur le web', async () => {
+  it('sur le web, ouvre la prise de vue tout de suite (sans demande d’autorisation)', async () => {
     setPlatform('web');
-    expect(await pickTicketImage('camera')).toEqual({ status: 'unavailable' });
-    expect(imagePicker.launchCameraAsync).not.toHaveBeenCalled();
+    imagePicker.launchCameraAsync.mockResolvedValue({ canceled: true, assets: null });
+    expect(await pickTicketImage('camera')).toEqual({ status: 'cancelled' });
+    expect(imagePicker.getCameraPermissionsAsync).not.toHaveBeenCalled();
+    expect(imagePicker.launchCameraAsync).toHaveBeenCalled();
   });
 });
 

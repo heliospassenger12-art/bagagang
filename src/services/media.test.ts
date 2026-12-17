@@ -412,18 +412,23 @@ describe('captureWithCamera', () => {
     );
   });
 
-  it('est indisponible sur le simulateur iOS et dans un navigateur', async () => {
+  it('est indisponible sur le simulateur iOS', async () => {
     mockDevice.isDevice = false;
     await expect(captureWithCamera()).resolves.toEqual({ status: 'unavailable' });
     mockDevice.isDevice = true;
+    expect(requestCamera).not.toHaveBeenCalled();
+  });
 
+  it('dans un navigateur, ouvre la prise de vue tout de suite (sans demande d’autorisation)', async () => {
+    launchCamera.mockResolvedValue({ canceled: true, assets: null });
     const platform = jest.replaceProperty(Platform, 'OS', 'web');
     try {
-      await expect(captureWithCamera()).resolves.toEqual({ status: 'unavailable' });
+      await expect(captureWithCamera()).resolves.toEqual({ status: 'cancelled' });
     } finally {
       platform.restore();
     }
     expect(requestCamera).not.toHaveBeenCalled();
+    expect(launchCamera).toHaveBeenCalled();
   });
 
   it('renvoie « error » si l’appareil photo échoue', async () => {

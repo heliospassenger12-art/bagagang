@@ -427,7 +427,7 @@ export async function pickFromLibrary(options?: {
 /**
  * Ouvre l'appareil photo du système (photo par défaut, ou vidéo) et copie le
  * résultat dans l'app. Demande la permission « Appareil photo » si besoin.
- * Indisponible dans un navigateur et sur le simulateur iOS (pas de caméra).
+ * Sur le simulateur iOS : indisponible (pas de caméra). Dans un navigateur : champ fichier « appareil photo ».
  */
 export async function captureWithCamera(options?: {
   mode?: 'photo' | 'video';
@@ -436,14 +436,17 @@ export async function captureWithCamera(options?: {
   const mode = options?.mode ?? 'photo';
   const folder = options?.folder ?? 'media';
 
-  if (Platform.OS === 'web') return { status: 'unavailable' };
   // Ouvrir la caméra sur le simulateur iOS fait planter l'app.
   if (Platform.OS === 'ios' && !Device.isDevice) return { status: 'unavailable' };
 
   try {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      return { status: 'denied', canAskAgain: permission.canAskAgain };
+    // Navigateur : pas d'`await` avant d'ouvrir (sinon bloqué) ; le champ fichier
+    // ouvre l'appareil photo sur un téléphone.
+    if (Platform.OS !== 'web') {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        return { status: 'denied', canAskAgain: permission.canAskAgain };
+      }
     }
     const result = await ImagePicker.launchCameraAsync({
       mediaTypes: mode === 'video' ? ['videos'] : ['images'],

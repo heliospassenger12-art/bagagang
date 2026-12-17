@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { Icon, type IconName } from './Icon';
 import { ListRow } from './ListRow';
@@ -39,6 +39,14 @@ export function ActionSheet({ visible, onClose, title, actions }: ActionSheetPro
   const pending = useRef<(() => void) | null>(null);
 
   const choose = (action: ActionSheetAction) => {
+    // Navigateur : l'action part TOUT DE SUITE, pendant le toucher. Sinon le
+    // navigateur (Safari surtout) refuse d'ouvrir la fenêtre de choix de
+    // fichiers ou l'appareil photo, et le bouton semble ne rien faire.
+    if (Platform.OS === 'web') {
+      onClose();
+      action.onPress();
+      return;
+    }
     pending.current = action.onPress;
     onClose();
   };
