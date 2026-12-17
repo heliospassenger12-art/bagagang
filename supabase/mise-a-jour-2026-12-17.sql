@@ -2,13 +2,14 @@
 -- BagaGang — mise à jour du 17 décembre 2026 (cartes postales, films, fiche partagés)
 -- =============================================================================
 --
--- SEULEMENT si schema.sql a déjà été collé AVANT le 17 décembre 2026 et qu'on veut garder les
+-- SEULEMENT si schema.sql a déjà été collé avant cette version et qu'on veut garder les
 -- données. Pour une base neuve : coller schema.sql, il contient déjà tout ceci.
 -- Mode d'emploi : SQL Editor > New query > coller ce fichier > Run. On peut le relancer sans risque.
 --
 -- 1. Les réglages par média d'un film (légendes…) quittent `montages.edit` pour `montage_clips` :
 --    une légende n'est lue que par qui voit AUSSI le média.
 -- 2. Les fichiers des cartes postales et des films deviennent lisibles par qui voit la carte / le film.
+-- 3. Nouveau type de voyage « Bateau » (`boat`).
 -- =============================================================================
 
 update montages set edit = edit - 'clips' where edit ? 'clips';
@@ -110,3 +111,6 @@ begin
   end if;
 end;
 $$;
+
+-- 3. Type de voyage « Bateau ».
+alter type trip_type add value if not exists 'boat' before 'ski';

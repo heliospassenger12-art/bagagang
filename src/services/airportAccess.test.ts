@@ -55,9 +55,16 @@ beforeEach(() => {
   db.insert('planEvents', flight('vol-groupe'));
   db.insert('planEvents', flight('vol-prive-me', { visibility: 'private' }));
   db.insert('planEvents', flight('hotel', { type: 'lodging' }));
+  db.insert('planEvents', flight('ferry', { type: 'boat', title: 'Ferry Toulon → Ajaccio', location: 'Port de Toulon' }));
 });
 
 describe('addAccessTripToPlanning', () => {
+  it('prépare aussi le trajet jusqu’au port d’un bateau (privé, pour soi seul)', async () => {
+    const created = await addAccessTripToPlanning('ferry', { ...input, title: 'Route vers le port', airportLabel: 'Port de Toulon' }, 'lea');
+    expect(created).toMatchObject({ visibility: 'private', ownerId: 'lea', endLocation: 'Port de Toulon' });
+    expect(Date.parse(created.endsAt ?? '')).toBeLessThanOrEqual(Date.parse('2027-05-01T08:00:00.000Z'));
+  });
+
   it('ajoute un trajet PRIVÉ pour soi seul, de chez soi à l’aéroport', async () => {
     const created = await addAccessTripToPlanning('vol-groupe', input, 'lea');
     expect(created).toMatchObject({

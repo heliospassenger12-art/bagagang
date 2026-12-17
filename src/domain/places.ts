@@ -33,7 +33,10 @@ export type PlaceKind =
   | 'neighborhood'
   | 'experience'
   | 'shopping'
-  | 'beach';
+  | 'beach'
+  | 'waterSport'
+  | 'swimming'
+  | 'harbor';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -331,6 +334,24 @@ export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 /** Au plus 25 km autour du point : au-delà, la réponse serait énorme. */
 const MAX_OSM_RADIUS_M = 25_000;
 
+/** Sports nautiques reconnus dans OpenStreetMap (étiquette `sport`). */
+const WATER_SPORTS = [
+  'scuba_diving',
+  'diving',
+  'free_diving',
+  'canoe',
+  'kayak',
+  'sailing',
+  'surfing',
+  'windsurfing',
+  'kitesurfing',
+  'paddle_sports',
+  'rowing',
+  'water_ski',
+  'wakeboarding',
+  'swimming',
+];
+
 /** Requête Overpass : lieux nommés utiles à un voyageur autour d'un point. */
 export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 120): string {
   const r = Math.round(Math.min(MAX_OSM_RADIUS_M, Math.max(200, radiusKm * 1000)));
@@ -338,9 +359,13 @@ export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 1
   const filters = [
     '["tourism"~"^(museum|attraction|viewpoint|gallery|zoo|theme_park|aquarium)$"]',
     '["historic"~"^(monument|castle|ruins|archaeological_site|memorial|city_gate|fort)$"]',
-    '["amenity"~"^(restaurant|cafe|bar|pub|ice_cream|fast_food|marketplace|place_of_worship|theatre)$"]',
-    '["leisure"~"^(park|garden|beach_resort|water_park)$"]',
+    '["amenity"~"^(restaurant|cafe|bar|pub|ice_cream|fast_food|marketplace|place_of_worship|theatre|boat_rental|dive_centre)$"]',
+    '["leisure"~"^(park|garden|beach_resort|water_park|swimming_area|marina)$"]',
     '["natural"="beach"]',
+    // Eau : lacs nommés, clubs et loueurs (kayak, paddle, voile, plongée, surf…).
+    '["natural"="water"]["water"~"^(lake|reservoir)$"]',
+    `["sport"~"^(${WATER_SPORTS.join('|')})$"]`,
+    '["shop"~"^(scuba_diving|water_sports)$"]',
   ];
   const parts = filters.flatMap((filter) => [`node${filter}["name"]${around};`, `way${filter}["name"]${around};`]);
   return `[out:json][timeout:25];(${parts.join('')});out center ${limit};`;
@@ -357,7 +382,7 @@ export interface OverpassElement {
 }
 
 function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: InterestTheme[] } | null {
-  const { tourism, historic, amenity, leisure, natural, cuisine } = tags;
+  const { tourism, historic, amenity, leisure, natural, cuisine, sport, shop, water } = tags;
   if (amenity === 'restaurant') {
     return cuisine && /pizza/.test(cuisine)
       ? { kind: 'pizzeria', themes: ['localFood'] }
@@ -369,15 +394,27 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   if (amenity === 'bar' || amenity === 'pub') return { kind: 'bar', themes: ['nightlife'] };
   if (amenity === 'marketplace') return { kind: 'market', themes: ['markets', 'localCulture'] };
   if (amenity === 'place_of_worship') return { kind: 'church', themes: ['monuments', 'history', 'art'] };
+  // Eau : loueurs de bateaux, clubs de plongée, de voile, de kayak… avant les autres catégories de loisirs.
+  if (amenity === 'boat_rental' || amenity === 'dive_centre' || shop === 'scuba_diving' || shop === 'water_sports') {
+    return { kind: 'waterSport', themes: ['water', 'sport'] };
+  }
+  if (leisure === 'swimming_area') return { kind: 'swimming', themes: ['water', 'nature'] };
+  if (leisure === 'marina') return { kind: 'harbor', themes: ['water', 'viewpoints', 'photo'] };
+  if (sport && sport.split(';').some((one) => WATER_SPORTS.includes(one.trim()))) {
+    // Une piscine (sport=swimming sans plan d'eau) n'est pas une baignade de vacances : ignorée.
+    if (sport === 'swimming' && leisure !== 'swimming_area' && natural !== 'water' && natural !== 'beach') return null;
+    if (natural !== 'beach') return { kind: 'waterSport', themes: ['water', 'sport'] };
+  }
+  if (natural === 'water' && (water === 'lake' || water === 'reservoir')) return { kind: 'swimming', themes: ['water', 'nature'] };
   if (amenity === 'theatre') return { kind: 'experience', themes: ['localCulture', 'art'] };
   if (tourism === 'museum' || tourism === 'gallery') return { kind: 'museum', themes: ['museums', 'art', 'history'] };
   if (tourism === 'viewpoint') return { kind: 'viewpoint', themes: ['viewpoints', 'photo'] };
   if (tourism === 'zoo' || tourism === 'theme_park' || tourism === 'aquarium' || leisure === 'water_park') {
-    return { kind: 'experience', themes: ['family'] };
+    return { kind: 'experience', themes: leisure === 'water_park' ? ['family', 'water'] : ['family'] };
   }
   if (tourism === 'attraction') return { kind: 'monument', themes: ['monuments', 'photo'] };
   if (historic) return { kind: 'monument', themes: ['monuments', 'history'] };
-  if (natural === 'beach' || leisure === 'beach_resort') return { kind: 'beach', themes: ['beaches', 'nature'] };
+  if (natural === 'beach' || leisure === 'beach_resort') return { kind: 'beach', themes: ['beaches', 'water', 'nature'] };
   if (leisure === 'park' || leisure === 'garden') return { kind: 'park', themes: ['nature', 'family'] };
   return null;
 }
@@ -400,6 +437,9 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   experience: 120,
   shopping: 90,
   beach: 180,
+  waterSport: 150,
+  swimming: 120,
+  harbor: 45,
 };
 
 /** Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste. */

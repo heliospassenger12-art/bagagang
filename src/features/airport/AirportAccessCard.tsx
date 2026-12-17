@@ -23,15 +23,16 @@ export function airportAccessPath(tripId: ID, eventId: ID): string {
 }
 
 /**
- * Sur la fiche d'un vol : entrée vers « Aller à l'aéroport ». « Je connais le trajet » la masque sur
- * tous les vols (réglage privé de la fiche, à réactiver dans « Mon profil »).
+ * Sur la fiche d'un vol : entrée vers « Aller à l'aéroport » ; sur celle d'un bateau : « Aller au port ».
+ * « Je connais le trajet » la masque sur tous les vols et bateaux (réglage privé de la fiche, à réactiver dans « Mon profil »).
  */
 export function AirportAccessCard({ tripId, event, meId }: AirportAccessCardProps) {
   const { spacing } = useTheme();
   const toast = useToast();
   const profile = useMyProfile(meId);
-  if (event.type !== 'flight' || profile?.airportAccessOff) return null;
-  const airport = departureAirportOf(event, AIRPORTS);
+  if ((event.type !== 'flight' && event.type !== 'boat') || profile?.airportAccessOff) return null;
+  const isPort = event.type === 'boat';
+  const airport = isPort ? null : departureAirportOf(event, AIRPORTS);
   const name = airport?.name ?? event.location ?? '';
 
   const skip = async () => {
@@ -47,12 +48,12 @@ export function AirportAccessCard({ tripId, event, meId }: AirportAccessCardProp
   return (
     <Card padding="sm" testID="airport-access">
       <ListRow
-        title={t('airport.cardTitle')}
-        subtitle={t('airport.cardHint')}
+        title={isPort ? t('airport.port.cardTitle') : t('airport.cardTitle')}
+        subtitle={isPort ? t('airport.port.cardHint') : t('airport.cardHint')}
         left={<Icon name="car-outline" size={22} tone="primary" />}
         onPress={() => router.push(airportAccessPath(tripId, event.id))}
         chevron
-        accessibilityLabel={t('airport.cardA11y', { airport: name })}
+        accessibilityLabel={t(isPort ? 'airport.port.cardA11y' : 'airport.cardA11y', { airport: name })}
         testID="airport-access-card"
       />
       <Divider />

@@ -79,6 +79,7 @@ export function hashtagify(text: string): string {
 
 const TYPE_HASHTAG: Record<TripType, string> = {
   beach: '#Plage',
+  boat: '#Bateau',
   ski: '#Ski',
   city: '#CityTrip',
   weekend: '#WeekEnd',

@@ -181,7 +181,7 @@ la traduction en direct DANS BagaGang demandera un « development build » (modu
 
 ## Infos officielles des aéroports (fait le 15 décembre 2026)
 
-65 aéroports sur 89 (dont Bruxelles, Rome, Zagreb et Nantes, ajoutés le 17 décembre) ont leurs navettes, trains, bus, taxis (forfaits), VTC, loueurs, parkings officiels et téléphone,
+68 aéroports sur 89 (dont Bruxelles, Rome, Zagreb, Nantes, Ajaccio, Bastia et Varsovie, ajoutés le 17 décembre) ont leurs navettes, trains, bus, taxis (forfaits), VTC, loueurs, parkings officiels et téléphone,
 recopiés depuis leur site et vérifiés (voir `docs/aeroports/README.md`). Visibles dans « Aller à l'aéroport »
 (« Rejoindre l'aéroport ») et « Je suis arrivé » (« Depuis l'aéroport »).
 Manquent (sites protégés ou injoignables) : Paris-CDG, Orly, Bruxelles, Rome, Lisbonne, Nantes, Ajaccio, Bastia,

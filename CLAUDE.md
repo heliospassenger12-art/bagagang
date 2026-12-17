@@ -187,6 +187,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
+  La mer (`src/domain/sea.ts`, `tripSea`, Open-Meteo Marine) : eau et vagues, 8 jours de prévisions puis l'an dernier,
+  seulement pour un voyage « Plage » ou « Bateau » (`wantsSea`).
   « Affiner avec l'IA » (`src/services/aiHelp.ts`, `src/domain/aiHints.ts`, fonction serveur
   `supabase/functions/organiser`, clé Claude en SECRET Supabase, jamais dans l'app) : connecté, voyage en ligne, en son
   nom ; n'envoie que ville, mois et titres d'envies ; l'IA ne fait que CLASSER (durée, moment, dehors), ne place ni
@@ -238,7 +240,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   tout ce qu'on a donné à l'app : « Mon profil » (`/profile`), « Mes goûts » (ceux du voyage affiché, sinon `/tastes`,
   goûts de la fiche), « Mes papiers » (`/papers`, `PapersScreen` ; sans pays, les autorisations déjà rangées s'affichent
   aussi), Réglages, puis « Je suis… ». Le menu ne lit que les données de l'identité affichée.
-- « Aller à l'aéroport » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
+- « Aller à l'aéroport » / « Aller au port » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
   `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.
   Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;
   jamais de prix, numéro ou lien inventé pour un aéroport (`AIRPORTS` = noms, pays et coordonnées ; liens =
@@ -248,6 +250,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`addAccessTripToPlanning`, sur un vol qu'elle voit, arrivée au plus tard au décollage). Point de départ et voiture
   sont retenus dans la fiche PRIVÉE (`setTravelDefaults`, titulaire seul), comme « Je connais le trajet »
   (`airportAccessOff` : la carte n'est plus proposée, interrupteur dans « Mon profil » pour la remettre). Tests : `src/services/airportAccess.test.ts`.
+  Bateau : même écran ; le port = point de départ de l'événement (ou placé à l'écran, pour le calcul seulement, sans
+  modifier l'événement) ; aucune info officielle de port (`PORT_BUFFERS`, rappeler l'heure limite du billet).
 - « Je suis arrivé » (`src/domain/arrival.ts`, `src/data/phrases.ts`, `src/features/arrival/`, carte sur la fiche d'un
   vol, train ou bateau) : « On se débrouille » range la carte (rien n'est enregistré), « Aide-moi » ouvre l'aide :
   itinéraire vers le logement (logement PLACÉ et visible, `lodgingAfter`), « Montrer au chauffeur », options de

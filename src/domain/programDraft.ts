@@ -355,7 +355,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
   };
 }
 
-const OUTDOOR_THEMES: readonly InterestTheme[] = ['nature', 'beaches', 'viewpoints', 'sport'];
+const OUTDOOR_THEMES: readonly InterestTheme[] = ['nature', 'beaches', 'water', 'viewpoints', 'sport'];
 const INDOOR_THEMES: readonly InterestTheme[] = ['museums', 'art', 'wellness', 'shopping'];
 
 /** Ce que le catalogue sait d'un lieu (durée conseillée, thèmes), `null` pour un lieu inconnu. */

@@ -76,8 +76,12 @@ export interface WeatherRequest {
  * Ce qu'il faut demander pour les jours du voyage, vu `today` : une demande de prévisions et/ou une
  * demande « l'an dernier ». Les jours passés sont ignorés.
  */
-export function weatherRequests(days: readonly ISODate[], today: ISODate): WeatherRequest[] {
-  const lastForecastDay = addDays(today, FORECAST_DAYS - 1);
+export function weatherRequests(
+  days: readonly ISODate[],
+  today: ISODate,
+  forecastDays: number = FORECAST_DAYS,
+): WeatherRequest[] {
+  const lastForecastDay = addDays(today, forecastDays - 1);
   const future = days.filter((day) => day >= today);
   const forecast = future.filter((day) => day <= lastForecastDay);
   const later = future.filter((day) => day > lastForecastDay);

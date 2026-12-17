@@ -17,6 +17,7 @@ Méthode :
 | Grandes villes : Francfort, Munich, Hambourg, Düsseldorf, Cologne-Bonn, Göteborg, Manchester, Zurich, Bruxelles-Charleroi, Eindhoven, Cracovie, Bologne, Florence, Pise, Catane, Naples (partiel), Malaga, Palma, Valence, Séville, Alicante, Bilbao, Thessalonique, Istanbul | Infos vérifiées (parfois partielles) |
 | Milan-Malpensa, Milan-Linate, Split (16 décembre, lecteur web : citations exactes en anglais vérifiées) | Infos vérifiées (partielles)|
 | Bruxelles, Rome-Fiumicino, Zagreb (partiel), Nantes (parkings seulement, brochure PDF officielle) — 17 décembre, lecteur web | Infos vérifiées |
+| Ajaccio (sans la navette : horaires et prix seulement en image), Bastia, Varsovie — 17 décembre, sites autorisés dans l'environnement cloud | Infos vérifiées |
 | Stuttgart, Édimbourg, Birmingham, Venise, Porto, Faro | Site protégé contre les lecteurs automatiques : rien recopié |
 | Dubrovnik | Site injoignable (certificat ou connexion coupée) : rien recopié |
 | Paris-CDG, Paris-Orly, Lisbonne, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
@@ -42,7 +43,10 @@ Pour les aéroports manquants : recopier à la main depuis leur site, ou réessa
 Barcelone ont aussi les options du catalogue « Comment se déplacer ici ? ».
 Mettre à jour une fois par an (les tarifs changent) : relancer la lecture, `verify.py`, `gen.py`, et la date `checkedAt`.
 
-Nouvel essai le 17 décembre 2026 (lecteur web) sur les 28 aéroports sans infos : 4 réussis (ci-dessus). Les 24 autres
+Nouvel essai le 17 décembre 2026 (lecteur web, puis sites autorisés) sur les 28 aéroports sans infos : 7 réussis
+(ci-dessus). Restent sans infos : Paris (CDG, Orly), Amsterdam, Lisbonne, Porto, Faro, Venise, Stuttgart, Édimbourg,
+Birmingham, Copenhague, Riga, Bratislava, Athènes, Belgrade, Skopje (anti-robots ou page vide), Vilnius (anti-robot),
+Sofia et Dubrovnik (site injoignable), Pristina (exploitant non confirmé), Chișinău (site en erreur). Détail de l'essai précédent : Les 24 autres
 refusent toujours les lecteurs automatiques (Paris, Amsterdam, Lisbonne, Porto, Faro, Venise, Stuttgart, Édimbourg,
 Birmingham, Copenhague, Riga, Bratislava, Athènes, Belgrade, Skopje), ou leur site n'est pas joignable depuis
 l'environnement cloud (Ajaccio et Bastia : ajaccio-aeroport.cci.corsica, bastia-aeroport.cci.corsica ; Vilnius,

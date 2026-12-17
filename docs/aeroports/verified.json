@@ -105,13 +105,37 @@
  "AJA": {
   "code": "AJA",
   "website": "https://ajaccio-aeroport.cci.corsica/",
-  "sources": [],
-  "phone": null,
-  "parking": null,
+  "sources": [
+   "https://ajaccio-aeroport.cci.corsica/contacter-laeroport/",
+   "https://ajaccio-aeroport.cci.corsica/parkings/",
+   "https://ajaccio-aeroport.cci.corsica/taxis/",
+   "https://ajaccio-aeroport.cci.corsica/vehicules-de-location/"
+  ],
+  "phone": {
+   "value": "+33 4 95 23 56 56",
+   "file": "pages/contacter-laeroport.txt",
+   "quote": "Route de Campo dell'Oro - 20090 Ajaccio 04 95 23 56 56"
+  },
+  "parking": {
+   "url": "https://ajaccio-aeroport.cci.corsica/parkings/",
+   "fr": "5 parkings publics (près de 1 500 places) : P1 Proximité à 12,00 € les 12 à 24 h puis 10,00 € par jour, P2 Longue durée à 6,00 € par jour supplémentaire (5,00 € au-delà de 7 jours) ; paiement aux caisses automatiques ou par CB aux bornes de sortie.",
+   "file": "pages/parkings.txt",
+   "quote": "De 12 heures à 24 heures 12,00€ Par jour supplémentaire 6,00€ Jusqu'à 7 jours Par jour supplémentaire 5,00€ Au delà de 7 jours"
+  },
   "transfers": [],
-  "taxi": null,
+  "taxi": {
+   "fr": "Les taxis attendent à l'extérieur de l'aérogare, du premier au dernier vol arrivé.",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxis.txt",
+   "quote": "Les taxis sont stationnés à l'extérieur de l'aérogare du premier au dernier vol arrivé"
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Les loueurs (Drivalia, Avis, Budget, Enterprise, Europcar, Hertz, Rent A Car, Sixt) sont à l'extérieur de l'aérogare.",
+   "file": "pages/vehicules-de-location.txt",
+   "quote": "Retrouvez les différents loueurs de véhicules à l’extérieur de l’aérogare DRIVALIA"
+  }
  },
  "ALC": {
   "code": "ALC",
@@ -524,13 +548,63 @@
  "BIA": {
   "code": "BIA",
   "website": "https://bastia-aeroport.cci.corsica/",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "sources": [
+   "https://bastia-aeroport.cci.corsica/contacter-laeroport/",
+   "https://bastia-aeroport.cci.corsica/navettes/",
+   "https://bastia-aeroport.cci.corsica/parkings/",
+   "https://bastia-aeroport.cci.corsica/taxis/",
+   "https://bastia-aeroport.cci.corsica/vehicules-de-location/"
+  ],
+  "phone": {
+   "value": "+33 4 95 54 44 44",
+   "file": "pages/contacter-laeroport.txt",
+   "quote": "1 Rue Adolphe Landry - 20293 Bastia 04 95 54 44 44"
+  },
+  "parking": {
+   "url": "https://bastia-aeroport.cci.corsica/parkings/",
+   "fr": "5 parkings et une dépose-minute ; P2 Longue durée : 12,80 € de 12 à 24 h, puis 6.00 € par jour supplémentaire au-delà de 96 h ; paiement aux caisses automatiques ou par CB aux bornes de sortie.",
+   "file": "pages/parkings.txt",
+   "quote": "> 12h et < 24h 12,80€ > 24h et < 48h 18,00€ > 48h et < 72h 24.00€ > 72h et < 96h 30.00€ Au-delà et par jour supplémentaire 6.00€"
+  },
+  "transfers": [
+   {
+    "kind": "shuttle",
+    "name": "Navette Aéroport / Bastia Gare",
+    "operator": null,
+    "to": "Bastia, gare (centre-ville)",
+    "price": "10€ (à titre indicatif)",
+    "duration": "environ 25 minutes",
+    "url": "https://bastia-aeroport.cci.corsica/navettes/",
+    "fr": "Navette entre l'aérogare et le centre-ville (terminus Bastia gare), dans les deux sens ; renseignements au +33 (0)4 95 31 06 65.",
+    "file": "pages/navettes.txt",
+    "quote": "Départ de l’aérogare pour le centre-ville (Terminus Bastia gare) Départ du centre-ville (Terminus Bastia gare) pour l’aérogare Durée du trajet : environ 25 minutes Tarif à titre indicatif : 10€"
+   },
+   {
+    "kind": "bus",
+    "name": "Les Rapides Bleus Bastia – Porto-Vecchio",
+    "operator": "Les Rapides Bleus",
+    "to": "Porto-Vecchio",
+    "price": null,
+    "duration": null,
+    "url": "https://bastia-aeroport.cci.corsica/navettes/",
+    "fr": "La ligne Bastia–Porto-Vecchio s'arrête à l'aéroport à l'aller et au retour, du 1er juin au 31 octobre ; billet en ligne, en agence ou auprès du chauffeur.",
+    "file": "pages/navettes.txt",
+    "quote": "La ligne “Les Rapides Bleus” effectuant Bastia-Porto-Vecchio propose un arrêt à l’aller & au retour à l’aéroport de Bastia Poretta : Du 1er juin au 31 octobre"
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis sont devant la zone des arrivées, du premier au dernier vol arrivé ; réservation : Corsica Taxis, +33 (0)4 95 36 04 65.",
+   "price": null,
+   "phone": "+33 (0)4 95 36 04 65",
+   "file": "pages/taxis.txt",
+   "quote": "Pour plus de renseignements et/ou réservation : CORSICA TAXIS +33 (0)4 95 36 04 65"
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Les loueurs (Avis, Drivalia, Enterprise, Europcar, Hertz, Sixt) sont à l'aérogare.",
+   "file": "pages/vehicules-de-location.txt",
+   "quote": "Retrouvez les différents loueurs de véhicules à l’aérogare AVIS"
+  }
  },
  "BIO": {
   "code": "BIO",
@@ -5142,13 +5216,90 @@
  "WAW": {
   "code": "WAW",
   "website": "https://www.lotnisko-chopina.pl/en/",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
-  "rideHailing": null,
-  "carRental": null
+  "sources": [
+   "https://www.lotnisko-chopina.pl/en/contact/",
+   "https://www.lotnisko-chopina.pl/en/parking/parking-price-lists-and-regulations/",
+   "https://www.lotnisko-chopina.pl/en/service-points/rent-a-car/",
+   "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/"
+  ],
+  "phone": {
+   "value": "+48 22 650 42 20",
+   "file": "pages/contact.txt",
+   "quote": "Information airport 24/7 + 48 22 650 42 20"
+  },
+  "parking": {
+   "url": "https://www.lotnisko-chopina.pl/en/parking/parking-price-lists-and-regulations/",
+   "fr": "Parking Express couvert juste devant le terminal : 15 PLN jusqu'à 30 min, 45 PLN jusqu'à 1 h, 350 PLN les 24 h.",
+   "file": "pages/parking_parking-price-lists-and-regulations.txt",
+   "quote": "Express Duration Price including VAT up to 30 minutes PLN 15 up to 45 minutes PLN 30 up to 1 hour PLN 45 Each additional hour or part thereof PLN 30 24 hours PLN 350"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Trains SKM S2 / S3 et Koleje Mazowieckie RL",
+    "operator": "Szybka Kolej Miejska, Koleje Mazowieckie",
+    "to": "Varsovie (Sulejówek Miłosna, Legionowo, Modlin)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/",
+    "fr": "La gare souterraine de l'aéroport, tout près du terminal, est desservie par les lignes S2, S3 et RL ; correspondances vers toute la Pologne à Warszawa-Centralna, Wschodnia, Zachodnia et Śródmieście.",
+    "file": "pages/to-and-from-the-airport.txt",
+    "quote": "In close proximity to the terminal, there is an underground Warsaw Chopin Airport railway station, from which following trains depart: S2"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus 175",
+    "operator": "Warsaw Public Transport (WTP)",
+    "to": "Varsovie, Pl. Piłsudskiego",
+    "price": null,
+    "duration": "approx. 30 minutes",
+    "url": "https://www.wtp.waw.pl/en/public-transport-step-by-step/airports-transport/",
+    "fr": "Bus et trains SKM des transports publics de Varsovie : environ 30 min jusqu'à l'arrêt CENTRUM ; prendre au moins un billet de 75 minutes. Le bus 175 circule tous les jours.",
+    "file": "pages/to-and-from-the-airport.txt",
+    "quote": "Travel time to the CENTRUM stop: approx. 30 minutes. Buy at least a 75-minute ticket."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus de nuit N32",
+    "operator": "Warsaw Public Transport (WTP)",
+    "to": "Varsovie, Centrum",
+    "price": null,
+    "duration": null,
+    "url": "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/",
+    "fr": "Ligne de nuit N32 vers Centrum, tous les jours.",
+    "file": "pages/to-and-from-the-airport.txt",
+    "quote": "N32 See schedule Direction: Warsaw Chopin Airport Direction: Centrum Operates daily, night line"
+   },
+   {
+    "kind": "bus",
+    "name": "Gare routière (autocars régionaux et internationaux)",
+    "operator": null,
+    "to": "Régions de Pologne et international (Flixbus, Ecolines…)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/",
+    "fr": "Une gare routière de 21 quais se trouve devant la jetée sud, niveau arrivées, près de la sortie de la gare ferroviaire.",
+    "file": "pages/to-and-from-the-airport.txt",
+    "quote": "It is located in front of the south pier (on the arrivals level), close to the exit from railway station"
+   }
+  ],
+  "taxi": {
+   "fr": "Utiliser les taxis licenciés de l'aéroport (tarifs affichés sur la vitre) ; course vers le centre-ville d'environ 50 PLN. iTaxi : 737 737 737.",
+   "price": "approx. 50 PLN",
+   "phone": "737 737 737",
+   "file": "pages/to-and-from-the-airport.txt",
+   "quote": "iTaxi Visit website 737 737 737 The taxi fare from the airport to the city centre is approx. 50 PLN."
+  },
+  "rideHailing": {
+   "fr": "Bornes Uber « Tap to Ride » dans la salle de livraison des bagages et le hall des arrivées ; Bolt via l'application.",
+   "file": "pages/to-and-from-the-airport.txt",
+   "quote": "Uber self-service kiosks for ordering rides (so-called Tap to Ride) are located in the baggage reclaim hall and the arrivals hall of Chopin Airport."
+  },
+  "carRental": {
+   "fr": "Comptoirs des loueurs (Avis, Budget, Europcar, Hertz, Sixt…) dans le hall public des arrivées et en mezzanine ; parking des loueurs déplacé au P34, navette gratuite toutes les 15 min.",
+   "file": "pages/service-points_rent-a-car.txt",
+   "quote": "Service points are located in the public arrivals hall and on the mezzanine."
+  }
  },
  "ZAG": {
   "code": "ZAG",

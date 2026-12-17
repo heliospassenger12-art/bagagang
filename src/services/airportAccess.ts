@@ -1,5 +1,6 @@
 /**
- * « Aller à l'aéroport » : ajoute au planning le trajet jusqu'à l'aéroport d'un vol.
+ * « Aller à l'aéroport » / « Aller au port » : ajoute au planning le trajet jusqu'à l'aéroport d'un vol
+ * ou jusqu'au port d'un bateau.
  *
  * Règles (décrites par airportAccess.test.ts) :
  * - on ne prépare le trajet que d'un vol que l'on VOIT (`forbidden` sinon) ;
@@ -33,7 +34,8 @@ export async function addAccessTripToPlanning(flightId: ID, input: AccessTripInp
   const flight = db.get('planEvents', flightId);
   if (!flight) throw new ServiceError('not-found', `planEvents/${flightId}`);
   requireCanView(flight, actorId);
-  if (flight.type !== 'flight') throw new ServiceError('invalid', 'not a flight');
+  // Un vol (aéroport) ou un bateau (port).
+  if (flight.type !== 'flight' && flight.type !== 'boat') throw new ServiceError('invalid', 'not a flight or boat');
   const leave = Date.parse(input.leaveAt);
   const arrive = Date.parse(input.arriveAt);
   if (!Number.isFinite(leave) || !Number.isFinite(arrive) || arrive < leave || arrive > Date.parse(flight.startsAt)) {

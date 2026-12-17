@@ -164,6 +164,32 @@ describe('OpenStreetMap', () => {
     expect(places[1]).toMatchObject({ kind: 'restaurant', themes: ['localFood'] });
   });
 
+  it('reconnaît l’eau : baignade, sports nautiques, ports, lacs ; pas les piscines', () => {
+    expect(buildOverpassQuery(COLISEE, 3)).toContain('kayak');
+    const at = { lat: 42.5, lon: 8.7 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 1, ...at, tags: { name: 'Club de plongée', amenity: 'dive_centre' } },
+        { type: 'node', id: 2, ...at, tags: { name: 'Location de kayaks', amenity: 'boat_rental' } },
+        { type: 'node', id: 3, ...at, tags: { name: 'École de voile', sport: 'sailing', leisure: 'sports_centre' } },
+        { type: 'way', id: 4, center: at, tags: { name: 'Coin baignade', leisure: 'swimming_area' } },
+        { type: 'way', id: 5, center: at, tags: { name: 'Lac de Tolla', natural: 'water', water: 'lake' } },
+        { type: 'way', id: 6, center: at, tags: { name: 'Port de plaisance', leisure: 'marina' } },
+        { type: 'way', id: 7, center: at, tags: { name: 'Piscine municipale', sport: 'swimming', leisure: 'sports_centre' } },
+        { type: 'way', id: 8, center: at, tags: { name: 'Spot de surf', natural: 'beach', sport: 'surfing' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Club de plongée']).toMatchObject({ kind: 'waterSport', themes: ['water', 'sport'] });
+    expect(byName['Location de kayaks'].kind).toBe('waterSport');
+    expect(byName['École de voile'].kind).toBe('waterSport');
+    expect(byName['Coin baignade']).toMatchObject({ kind: 'swimming', themes: ['water', 'nature'] });
+    expect(byName['Lac de Tolla'].kind).toBe('swimming');
+    expect(byName['Port de plaisance'].kind).toBe('harbor');
+    expect(byName['Piscine municipale']).toBeUndefined();
+    expect(byName['Spot de surf']).toMatchObject({ kind: 'beach', themes: ['beaches', 'water', 'nature'] });
+  });
+
   it('réponse illisible : aucun lieu', () => {
     expect(placesFromOverpass(null)).toEqual([]);
     expect(placesFromOverpass({ elements: 'x' })).toEqual([]);

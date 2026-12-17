@@ -78,7 +78,7 @@ describe('modèles de listes', () => {
     const forSki = templatesFor('packing', 'ski').map((template) => template.key);
     expect(forSki[0]).toBe('packing-ski');
     expect(forSki[1]).toBe('packing-essentials');
-    expect(forSki).toHaveLength(5);
+    expect(forSki).toHaveLength(6);
     expect(templatesFor('packing', 'other')[0].key).toBe('packing-essentials');
     expect(templatesFor('todo', 'beach').map((template) => template.key)).toEqual(['todo-preparation', 'todo-departure']);
   });

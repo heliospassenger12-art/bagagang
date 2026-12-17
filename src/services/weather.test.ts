@@ -1,4 +1,4 @@
-import { clearWeatherCache, findPlace, tripWeather, type WeatherFetcher } from './weather';
+import { clearWeatherCache, findPlace, tripSea, tripWeather, type WeatherFetcher } from './weather';
 
 const ROME = { latitude: 41.89193, longitude: 12.51133 };
 
@@ -64,5 +64,24 @@ describe('météo du voyage', () => {
     expect(await findPlace('Rome', fetcher)).toEqual(ROME);
     expect(calls).toHaveLength(1);
     expect(await findPlace('Nulle part', fakeFetcher({}, []))).toBeNull();
+  });
+});
+
+describe('la mer du voyage', () => {
+  it('eau et vagues : seuls le point arrondi et les dates partent ; sans réseau, rien ne plante', async () => {
+    const calls: string[] = [];
+    const marine = {
+      hourly: { time: ['2026-12-18T00:00', '2026-12-18T12:00'], sea_surface_temperature: [15, 16] },
+      daily: { time: ['2026-12-18'], wave_height_max: [1.6] },
+    };
+    const fetcher = fakeFetcher({ 'marine-api.open-meteo.com': marine }, calls);
+    const result = await tripSea(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher });
+    expect(result).toEqual({ status: 'ok', days: [{ day: '2026-12-18', source: 'forecast', waterTemp: 15.5, waveMax: 1.6 }] });
+    expect(calls).toEqual([
+      'https://marine-api.open-meteo.com/v1/marine?latitude=41.89193&longitude=12.51133&hourly=sea_surface_temperature&daily=wave_height_max&timezone=Europe%2FRome&start_date=2026-12-18&end_date=2026-12-18&cell_selection=sea',
+    ]);
+    clearWeatherCache();
+    const offline = await tripSea(ROME, ['2026-12-18'], 'Europe/Rome', '2026-12-16', { fetcher: fakeFetcher({}, []) });
+    expect(offline).toEqual({ status: 'unavailable', days: [] });
   });
 });

@@ -1,6 +1,6 @@
 /**
  * Infos OFFICIELLES des aéroports, recopiées depuis leurs sites du 15 au 17 décembre 2026
- * (Milan-Malpensa, Milan-Linate et Split le 16, Rome-Fiumicino, Zagreb, Bruxelles et Nantes le 17 :
+ * (Milan-Malpensa, Milan-Linate et Split le 16, Rome-Fiumicino, Zagreb, Bruxelles, Nantes, Ajaccio, Bastia et Varsovie le 17 :
  * pages lues par le lecteur web, citations exactes vérifiées).
  * Fichier GÉNÉRÉ : chaque prix, durée ou numéro a été retrouvé mot pour mot sur la page source
  * (`sources`). Ne rien ajouter de mémoire : relire le site officiel et mettre à jour `checkedAt`.
@@ -27,6 +27,21 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     carRental: "Loueurs (Avis, Europcar, Goldcar, Hertz, Record Go, Sixt…) au sous-sol du terminal 2.",
     checkedAt: '2026-12-15',
     sources: ["https://www.aena.es/en/malaga-costa-del-sol/airport-services/car-hire.html", "https://www.aena.es/en/malaga-costa-del-sol/get-to-know-us/contact.html", "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html", "https://www.aena.es/en/malaga-costa-del-sol/getting-there/taxi.html", "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html", "https://www.aena.es/en/malaga-costa-del-sol/getting-there/vtc.html", "https://www.aena.es/en/malaga-costa-del-sol/parking/airport-parking.html"],
+  },
+  {
+    code: "AJA",
+    website: "https://ajaccio-aeroport.cci.corsica/",
+    phoneLabel: "+33 4 95 23 56 56",
+    phoneDial: "+33495235656",
+    parkingUrl: "https://ajaccio-aeroport.cci.corsica/parkings/",
+    parkingNote: "5 parkings publics (près de 1 500 places) : P1 Proximité à 12,00 € les 12 à 24 h puis 10,00 € par jour, P2 Longue durée à 6,00 € par jour supplémentaire (5,00 € au-delà de 7 jours) ; paiement aux caisses automatiques ou par CB aux bornes de sortie.",
+    transfers: [
+    ],
+    taxi: { summary: "Les taxis attendent à l'extérieur de l'aérogare, du premier au dernier vol arrivé.", price: null, phoneLabel: null, phoneDial: null },
+    rideHailing: null,
+    carRental: "Les loueurs (Drivalia, Avis, Budget, Enterprise, Europcar, Hertz, Rent A Car, Sixt) sont à l'extérieur de l'aérogare.",
+    checkedAt: '2026-12-17',
+    sources: ["https://ajaccio-aeroport.cci.corsica/contacter-laeroport/", "https://ajaccio-aeroport.cci.corsica/parkings/", "https://ajaccio-aeroport.cci.corsica/taxis/", "https://ajaccio-aeroport.cci.corsica/vehicules-de-location/"],
   },
   {
     code: "ALC",
@@ -104,6 +119,23 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     carRental: "Comptoirs des loueurs au Terminal 1, près de Arrivals 2, niveau E0 ; les voitures sont à récupérer au parking P2.",
     checkedAt: '2026-12-15',
     sources: ["https://ber.berlin-airport.de/en/getting-here/car-hire.html", "https://ber.berlin-airport.de/en/getting-here/public-transport.html", "https://ber.berlin-airport.de/en/getting-here/taxi.html", "https://ber.berlin-airport.de/en/parking/preise.html"],
+  },
+  {
+    code: "BIA",
+    website: "https://bastia-aeroport.cci.corsica/",
+    phoneLabel: "+33 4 95 54 44 44",
+    phoneDial: "+33495544444",
+    parkingUrl: "https://bastia-aeroport.cci.corsica/parkings/",
+    parkingNote: "5 parkings et une dépose-minute ; P2 Longue durée : 12,80 € de 12 à 24 h, puis 6.00 € par jour supplémentaire au-delà de 96 h ; paiement aux caisses automatiques ou par CB aux bornes de sortie.",
+    transfers: [
+      {kind: "shuttle", name: "Navette Aéroport / Bastia Gare", operator: null, to: "Bastia, gare (centre-ville)", price: "10€ (à titre indicatif)", duration: "environ 25 min", summary: "Navette entre l'aérogare et le centre-ville (terminus Bastia gare), dans les deux sens ; renseignements au +33 (0)4 95 31 06 65.", url: "https://bastia-aeroport.cci.corsica/navettes/" },
+      {kind: "bus", name: "Les Rapides Bleus Bastia – Porto-Vecchio", operator: "Les Rapides Bleus", to: "Porto-Vecchio", price: null, duration: null, summary: "La ligne Bastia–Porto-Vecchio s'arrête à l'aéroport à l'aller et au retour, du 1er juin au 31 octobre ; billet en ligne, en agence ou auprès du chauffeur.", url: "https://bastia-aeroport.cci.corsica/navettes/" },
+    ],
+    taxi: { summary: "Les taxis sont devant la zone des arrivées, du premier au dernier vol arrivé ; réservation : Corsica Taxis, +33 (0)4 95 36 04 65.", price: null, phoneLabel: "+33 (0)4 95 36 04 65", phoneDial: "+33495360465" },
+    rideHailing: null,
+    carRental: "Les loueurs (Avis, Drivalia, Enterprise, Europcar, Hertz, Sixt) sont à l'aérogare.",
+    checkedAt: '2026-12-17',
+    sources: ["https://bastia-aeroport.cci.corsica/contacter-laeroport/", "https://bastia-aeroport.cci.corsica/navettes/", "https://bastia-aeroport.cci.corsica/parkings/", "https://bastia-aeroport.cci.corsica/taxis/", "https://bastia-aeroport.cci.corsica/vehicules-de-location/"],
   },
   {
     code: "BIO",
@@ -322,7 +354,7 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
       {kind: "bus", name: "Bus 721", operator: null, to: "Tannenhof/Gothaer Weg via la gare centrale de Düsseldorf", price: null, duration: null, summary: "Gare routière devant le hall principal des arrivées ; la ligne 721 passe par la gare centrale de Düsseldorf.", url: "https://www.dus.com/en/to-and-from/bus-and-train" },
       {kind: "bus", name: "FlixBus", operator: "FlixBus", to: "Paris, Amsterdam, Bruxelles, Berlin, etc.", price: null, duration: null, summary: "Les FlixBus partent de la gare routière (quai 14) devant le hall central des arrivées, notamment la ligne N79 vers Paris.", url: "https://www.dus.com/en/to-and-from/bus-and-train" },
     ],
-    taxi: { summary: "Tarif indicatif en taxi vers le centre de Düsseldorf : environ 32,00 € (environ 15 minutes). Commande possible notamment auprès de Rein ins Taxi.", price: "approx. 32.00 Euro", phoneLabel: "+49 (0) 211-727272", phoneDial: "+49211727272" },
+    taxi: { summary: "Tarif indicatif en taxi vers le centre de Düsseldorf : environ 32,00 € (environ 15 minutes). Commande possible notamment auprès de Rein ins Taxi.", price: "environ 32.00 Euro", phoneLabel: "+49 (0) 211-727272", phoneDial: "+49211727272" },
     rideHailing: null,
     carRental: "Les comptoirs des loueurs sont au niveau des arrivées du terminal ; les voitures se prennent et se rendent au parking des voitures de location.",
     checkedAt: '2026-12-15',
@@ -387,7 +419,7 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     parkingUrl: "https://www.frankfurt-airport.com/en/transport-and-parking/parking-offers.html",
     parkingNote: "Parkings des terminaux 1 et 3 (entrées P2/P3 et P11) : 4,00 € jusqu'à 30 minutes, 7,50 € jusqu'à 60 minutes, 43,00 € maximum par jour.",
     transfers: [
-      {kind: "train", name: "S-Bahn S8 / S9 et trains régionaux", operator: null, to: "Francfort, gare centrale (Hauptbahnhof)", price: null, duration: "about 12 min", summary: "Trains toutes les 10 minutes entre la gare centrale de Francfort et la gare régionale de l'aéroport (sous-sol du Terminal 1, niveau 0).", url: "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html" },
+      {kind: "train", name: "S-Bahn S8 / S9 et trains régionaux", operator: null, to: "Francfort, gare centrale (Hauptbahnhof)", price: null, duration: "environ 12 min", summary: "Trains toutes les 10 minutes entre la gare centrale de Francfort et la gare régionale de l'aéroport (sous-sol du Terminal 1, niveau 0).", url: "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html" },
       {kind: "train", name: "Trains grandes lignes ICE / IC", operator: "Deutsche Bahn", to: "Allemagne et pays européens voisins", price: null, duration: null, summary: "La gare grandes lignes de l'aéroport offre des liaisons IC et ICE directes ; le Terminal 1 est à environ 5 minutes à pied.", url: "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html" },
       {kind: "bus", name: "Bus 61 et 62", operator: null, to: "Francfort, Südbahnhof (61) / Schwanheim (62)", price: null, duration: null, summary: "Arrêts devant les terminaux 1 et 3, au niveau des arrivées ; les lignes 61 et 62 desservent les deux terminaux.", url: "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html" },
       {kind: "bus", name: "AirLiner", operator: null, to: "Darmstadt", price: null, duration: null, summary: "Liaison directe en bus entre Darmstadt et l'aéroport de Francfort.", url: "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-bus.html" },
@@ -609,7 +641,7 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     parkingUrl: "https://www.milanairports-shop.com/en/parking/linate-parking",
     parkingNote: "Parkings P1 (accès direct à l'enregistrement) à P4 (navette gratuite), réservables en ligne avec réductions ; tarifs non affichés sur la page.",
     transfers: [
-      {kind: "bus", name: "Linate Shuttle", operator: "Air Pullman", to: "Milano Centrale (via Dateo)", price: null, duration: "about 25 min", summary: "Navette par car entre Linate et la gare Milano Centrale en 25 minutes environ.", url: "https://www.airpullman.com/" },
+      {kind: "bus", name: "Linate Shuttle", operator: "Air Pullman", to: "Milano Centrale (via Dateo)", price: null, duration: "environ 25 min", summary: "Navette par car entre Linate et la gare Milano Centrale en 25 minutes environ.", url: "https://www.airpullman.com/" },
       {kind: "bus", name: "Airport Bus Express", operator: "Autostradale", to: "Milano Centrale (via Lambrate)", price: null, duration: "25 min", summary: "Car vers Milano Centrale (25 min) avec arrêt à Lambrate (10 min).", url: "https://www.airportbusexpress.it/" },
       {kind: "train", name: "Trains suburbains S5 / S6 / S9 (gare MI Forlanini)", operator: null, to: "Pioltello, Treviglio, Albairate", price: null, duration: null, summary: "Trains suburbains depuis la gare de Milano Forlanini, toutes les demi-heures de 5h40 à 23h40 sur la S5.", url: "https://www.milanolinate-airport.com/en/from-to/by-train" },
       {kind: "bus", name: "Bus 973", operator: null, to: "Milan (via Morosini) / San Felicino", price: null, duration: null, summary: "Bus urbain 973 vers Milan, arrêt à la zone Arrivées, porte 8 du terminal.", url: "https://www.milanolinate-airport.com/en/from-to/by-bus" },
@@ -780,7 +812,7 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     parkingUrl: "https://www.munich-airport.com/parking-260363",
     parkingNote: "Réservation de place de parking en ligne à partir de 19,00 €.",
     transfers: [
-      {kind: "train", name: "S-Bahn S1 / S8", operator: "MVV", to: "Munich, gare centrale (Hauptbahnhof)", price: null, duration: "approx. 40 min", summary: "Les S1 (par l'ouest) et S8 (par l'est) alternent, soit un train toutes les 10 minutes vers le centre de Munich ; gare « Flughafen München » entre les terminaux 1 et 2.", url: "https://www.munich-airport.com/public-transport-260822" },
+      {kind: "train", name: "S-Bahn S1 / S8", operator: "MVV", to: "Munich, gare centrale (Hauptbahnhof)", price: null, duration: "environ 40 min", summary: "Les S1 (par l'ouest) et S8 (par l'est) alternent, soit un train toutes les 10 minutes vers le centre de Munich ; gare « Flughafen München » entre les terminaux 1 et 2.", url: "https://www.munich-airport.com/public-transport-260822" },
       {kind: "bus", name: "Lufthansa Express Bus", operator: "Lufthansa Express Bus", to: "Munich, gare centrale (via Munich Nord/Schwabing)", price: null, duration: "45 min", summary: "Bus direct toutes les 20 minutes entre la gare centrale de Munich, Munich Nord (Schwabing) et l'aéroport, 365 jours par an.", url: "https://www.munich-airport.com/public-transport-260822" },
       {kind: "train", name: "Airport Express ÜFEX", operator: null, to: "Freising, Moosburg, Landshut, Ratisbonne, Nuremberg", price: null, duration: null, summary: "Train express régional au terminus « Flughafen München » (entre les terminaux 1 et 2), reliant directement plusieurs villes de Bavière.", url: "https://www.munich-airport.com/public-transport-260822" },
       {kind: "bus", name: "Flixbus", operator: "Flixbus", to: "Villes d'Allemagne et d'Europe", price: null, duration: null, summary: "Arrêts des autocars longue distance à quelques pas du Terminal 2 (arrêts 21 et 22).", url: "https://www.munich-airport.com/public-transport-260822" },
@@ -1167,6 +1199,25 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     carRental: "Loueurs (Avis, Enterprise, Europcar, Goldcar-InterRent, Hertz, Ok Mobility, Sixt…) au niveau 0, véhicules au parking P1.",
     checkedAt: '2026-12-15',
     sources: ["https://www.aena.es/en/valencia/airports-services/car-hire.html", "https://www.aena.es/en/valencia/arriving/bus.html", "https://www.aena.es/en/valencia/como-llegar/taxi.html", "https://www.aena.es/en/valencia/como-llegar/underground.html", "https://www.aena.es/en/valencia/get-to-know-us/contact.html", "https://www.aena.es/en/valencia/parking/airport-parking.html"],
+  },
+  {
+    code: "WAW",
+    website: "https://www.lotnisko-chopina.pl/en/",
+    phoneLabel: "+48 22 650 42 20",
+    phoneDial: "+48226504220",
+    parkingUrl: "https://www.lotnisko-chopina.pl/en/parking/parking-price-lists-and-regulations/",
+    parkingNote: "Parking Express couvert juste devant le terminal : 15 PLN jusqu'à 30 min, 45 PLN jusqu'à 1 h, 350 PLN les 24 h.",
+    transfers: [
+      {kind: "train", name: "Trains SKM S2 / S3 et Koleje Mazowieckie RL", operator: "Szybka Kolej Miejska, Koleje Mazowieckie", to: "Varsovie (Sulejówek Miłosna, Legionowo, Modlin)", price: null, duration: null, summary: "La gare souterraine de l'aéroport, tout près du terminal, est desservie par les lignes S2, S3 et RL ; correspondances vers toute la Pologne à Warszawa-Centralna, Wschodnia, Zachodnia et Śródmieście.", url: "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/" },
+      {kind: "bus", name: "Bus 175", operator: "Warsaw Public Transport (WTP)", to: "Varsovie, Pl. Piłsudskiego", price: null, duration: "environ 30 min", summary: "Bus et trains SKM des transports publics de Varsovie : environ 30 min jusqu'à l'arrêt CENTRUM ; prendre au moins un billet de 75 minutes. Le bus 175 circule tous les jours.", url: "https://www.wtp.waw.pl/en/public-transport-step-by-step/airports-transport/" },
+      {kind: "bus", name: "Bus de nuit N32", operator: "Warsaw Public Transport (WTP)", to: "Varsovie, Centrum", price: null, duration: null, summary: "Ligne de nuit N32 vers Centrum, tous les jours.", url: "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/" },
+      {kind: "bus", name: "Gare routière (autocars régionaux et internationaux)", operator: null, to: "Régions de Pologne et international (Flixbus, Ecolines…)", price: null, duration: null, summary: "Une gare routière de 21 quais se trouve devant la jetée sud, niveau arrivées, près de la sortie de la gare ferroviaire.", url: "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/" },
+    ],
+    taxi: { summary: "Utiliser les taxis licenciés de l'aéroport (tarifs affichés sur la vitre) ; course vers le centre-ville d'environ 50 PLN. iTaxi : 737 737 737.", price: "environ 50 PLN", phoneLabel: "737 737 737", phoneDial: null },
+    rideHailing: "Bornes Uber « Tap to Ride » dans la salle de livraison des bagages et le hall des arrivées ; Bolt via l'application.",
+    carRental: "Comptoirs des loueurs (Avis, Budget, Europcar, Hertz, Sixt…) dans le hall public des arrivées et en mezzanine ; parking des loueurs déplacé au P34, navette gratuite toutes les 15 min.",
+    checkedAt: '2026-12-17',
+    sources: ["https://www.lotnisko-chopina.pl/en/contact/", "https://www.lotnisko-chopina.pl/en/parking/parking-price-lists-and-regulations/", "https://www.lotnisko-chopina.pl/en/service-points/rent-a-car/", "https://www.lotnisko-chopina.pl/en/to-and-from-the-airport/"],
   },
   {
     code: "ZAG",

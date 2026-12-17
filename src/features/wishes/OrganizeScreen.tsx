@@ -12,6 +12,7 @@ import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvent
 import { profilesForViewer } from '@/domain/interests';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
 import { collectDraftWishes, draftDays, draftProgram, type DraftSlot, type DraftWish, type FixedEvent } from '@/domain/programDraft';
+import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
@@ -24,7 +25,7 @@ import { haptics } from '@/services/haptics';
 import { eventsSearchUrl, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { isBackendConfigured } from '@/services/sync/client';
 import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
-import { findPlace, tripWeather, type TripWeather } from '@/services/weather';
+import { findPlace, tripSea, tripWeather, type TripWeather } from '@/services/weather';
 import {
   Badge,
   Button,
@@ -139,6 +140,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   // Météo : centre de la ville du catalogue ou des étapes placées, sinon la destination cherchée par son nom.
   const [weather, setWeather] = useState<TripWeather | null>(null);
   const [point, setPoint] = useState<GeoPoint | null>(null);
+  // La mer (eau, vagues) : seulement pour un voyage « Plage » ou « Bateau ».
+  const [seaDays, setSeaDays] = useState<Map<string, DaySea>>(new Map());
+  const withSea = wantsSea(trip.type);
   const centerKey = center ? `${center.latitude},${center.longitude}` : '';
   useEffect(() => {
     let alive = true;
@@ -150,13 +154,17 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
         ? await tripWeather(found, days, trip.timezone, today)
         : { days: [], status: 'unavailable' };
       if (alive) setWeather(result);
+      if (found && withSea) {
+        const sea = await tripSea(found, days, trip.timezone, today);
+        if (alive) setSeaDays(new Map(sea.days.map((item) => [item.day, item])));
+      }
     })();
     return () => {
       alive = false;
     };
     // `days` et `center` sont suivis par leurs clés (mêmes valeurs = pas de nouvel appel).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daysKey, centerKey, trip.destination, trip.timezone, today]);
+  }, [daysKey, centerKey, trip.destination, trip.timezone, today, withSea]);
 
   // Événements locaux (concerts, spectacles…) : mêmes conditions que l'IA (src/services/localEvents.ts).
   const [localEvents, setLocalEvents] = useState<LocalEvent[] | null>(null);
@@ -365,6 +373,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                   </Text>
                   {day.weather ? <WeatherPill weather={day.weather} /> : null}
                 </View>
+                {seaDays.get(day.day) ? <SeaPill sea={seaDays.get(day.day) as DaySea} /> : null}
                 <Card padding="none">
                   {day.slots.length === 0 ? (
                     <Text tone="secondary" style={{ padding: spacing.lg }}>
@@ -445,6 +454,29 @@ function WeatherPill({ weather }: { weather: DayWeather }) {
       testID={`organize-weather-${weather.day}`}>
       <Icon name={WEATHER_ICONS[weather.kind]} size={18} tone="secondary" />
       <Text variant="footnote">{`${max}° / ${min}°`}</Text>
+      <Text variant="caption" tone="tertiary">
+        {source}
+      </Text>
+    </View>
+  );
+}
+
+function SeaPill({ sea }: { sea: DaySea }) {
+  const { spacing } = useTheme();
+  const source = sea.source === 'forecast' ? t('wishes.organizeScreen.weatherForecast') : t('wishes.organizeScreen.weatherLastYear');
+  const level = seaLevelOf(sea.waveMax);
+  const parts = [
+    sea.waterTemp !== null ? t('wishes.organizeScreen.seaWater', { temp: Math.round(sea.waterTemp) }) : null,
+    level ? t(`wishes.organizeScreen.seaLevel.${level}`) : null,
+  ].filter((part): part is string => !!part);
+  return (
+    <View
+      style={[styles.row, { gap: spacing.xs }]}
+      accessible
+      accessibilityLabel={t('wishes.organizeScreen.seaA11y', { text: parts.join(', '), source })}
+      testID={`organize-sea-${sea.day}`}>
+      <Icon name="water-outline" size={18} tone="secondary" />
+      <Text variant="footnote">{parts.join(' · ')}</Text>
       <Text variant="caption" tone="tertiary">
         {source}
       </Text>

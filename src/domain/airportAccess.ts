@@ -138,6 +138,9 @@ export const DEFAULT_PARKING_DAY_MINOR = 1500;
 /** Arriver à l'aéroport ce temps avant le décollage (choix proposés, en minutes). */
 export const AIRPORT_BUFFERS = [90, 120, 180] as const;
 export const DEFAULT_AIRPORT_BUFFER = 120;
+/** Avance au port avant un bateau (ferry avec voiture : l'embarquement ferme souvent plus tôt, voir le billet). */
+export const PORT_BUFFERS = [30, 60, 90] as const;
+export const DEFAULT_PORT_BUFFER = 60;
 /** Du parking au terminal (navette, marche) : on prévoit ce temps en plus en voiture. */
 export const PARKING_TRANSFER_MIN = 15;
 
@@ -217,13 +220,18 @@ export interface AccessPlan {
 }
 
 /**
- * Plan complet pour rejoindre l'aéroport avant `takeoffAt`.
+ * Plan complet pour rejoindre l'aéroport (ou le port d'un bateau) avant `takeoffAt`.
  * - voiture : aller + retour (on revient chercher la voiture), péages dans les deux sens, parking ;
  * - « on me dépose » : la personne qui conduit fait l'aller-retour deux fois (dépose et retour) ;
  * - taxi : un trajet ;
  * - transports : durée par la route + 30 minutes de marge (attentes, correspondances), coût à voir.
  */
-export function planAccess(from: GeoPoint, airport: Airport, takeoffAt: ISODateTime, settings: AccessSettings): AccessPlan {
+export function planAccess(
+  from: GeoPoint,
+  airport: Pick<Airport, 'point'>,
+  takeoffAt: ISODateTime,
+  settings: AccessSettings,
+): AccessPlan {
   const road = estimateRoad(from, airport.point);
   const travel =
     settings.mode === 'car'

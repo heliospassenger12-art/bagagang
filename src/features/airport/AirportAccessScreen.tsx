@@ -13,7 +13,9 @@ import {
   DEFAULT_CONSUMPTION_L100,
   DEFAULT_FUEL_PRICE_MINOR,
   DEFAULT_PARKING_DAY_MINOR,
+  DEFAULT_PORT_BUFFER,
   departureAirportOf,
+  PORT_BUFFERS,
   parkingDays,
   planAccess,
   type AccessMode,
@@ -21,7 +23,7 @@ import {
 } from '@/domain/airportAccess';
 import { airportInfoOf, hasAccessInfo } from '@/domain/airportInfo';
 import { formatTime, zonedDayOf } from '@/domain/dates';
-import { appleMapsRouteUrl, googleMapsRouteUrl, type GeoPoint } from '@/domain/itinerary';
+import { appleMapsRouteUrl, googleMapsRouteUrl, isValidLatitude, isValidLongitude, type GeoPoint } from '@/domain/itinerary';
 import { formatMoney } from '@/domain/money';
 import { neutralSearchUrl } from '@/domain/partners';
 import { canView } from '@/domain/permissions';
@@ -33,7 +35,7 @@ import { goBackOr, planEventPath, planningPath } from '@/features/planning/planD
 import { useMyProfile } from '@/features/profile/useMyProfile';
 import { TripUnavailable } from '@/features/trip';
 import { OptionSheet } from '@/features/trip/OptionSheet';
-import { t } from '@/i18n';
+import { t, type TKey } from '@/i18n';
 import { addAccessTripToPlanning } from '@/services/airportAccess';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
@@ -58,7 +60,11 @@ import {
 import { AirportInfoCard } from './AirportInfoCard';
 import { accessNotes, approxMoney, costLines, decimalText, durationLabel, parseDecimal } from './airportModel';
 
-/** « Aller à l'aéroport » depuis la fiche d'un vol : heure de départ conseillée, essence, péages, parking. */
+/**
+ * « Aller à l'aéroport » depuis la fiche d'un vol, « Aller au port » depuis celle d'un bateau : heure de départ
+ * conseillée, essence, péages, parking. Pour un bateau, le port est le point de départ de l'événement (ou un point
+ * placé ici, seulement pour le calcul) : aucune info officielle de port n'est connue de l'app.
+ */
 export default function AirportAccessScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
@@ -71,7 +77,8 @@ function AirportAccess({ ctx }: { ctx: TripContext }) {
   const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
   const flight = useRow('planEvents', eventId);
 
-  if (!flight || flight.tripId !== tripId || flight.type !== 'flight' || !canView(flight, me.id, trip)) {
+  const kindOk = flight?.type === 'flight' || flight?.type === 'boat';
+  if (!flight || flight.tripId !== tripId || !kindOk || !canView(flight, me.id, trip)) {
     return (
       <ItemUnavailable
         headerTitle={t('airport.title')}
@@ -93,8 +100,23 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
   const profile = useMyProfile(me.id);
   const currency = trip.baseCurrency;
   const tz = flight.startTimezone;
+  const isPort = flight.type === 'boat';
+  const tx = (key: string) => (isPort ? `airport.port.${key}` : `airport.${key}`) as TKey;
 
-  const [airport, setAirport] = useState<Airport | null>(() => departureAirportOf(flight, AIRPORTS));
+  const [airport, setAirport] = useState<Airport | null>(() => (isPort ? null : departureAirportOf(flight, AIRPORTS)));
+  // Bateau : le port = point de départ de l'événement, sinon placé ici (pour le calcul seulement).
+  const [portPoint, setPortPoint] = useState<GeoPoint | null>(() =>
+    isValidLatitude(flight.latitude) && isValidLongitude(flight.longitude)
+      ? { latitude: flight.latitude as number, longitude: flight.longitude as number }
+      : null,
+  );
+  const [portChooser, setPortChooser] = useState(false);
+  const portName = flight.location?.trim() || flight.title;
+  const target: Pick<Airport, 'point' | 'name'> | null = isPort
+    ? portPoint
+      ? { point: portPoint, name: portName }
+      : null
+    : airport;
   const [airportSheet, setAirportSheet] = useState(false);
   const [fromLabel, setFromLabel] = useState(profile?.homeLabel ?? '');
   const [from, setFrom] = useState<GeoPoint | null>(() =>
@@ -104,7 +126,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
   );
   const [chooser, setChooser] = useState(false);
   const [mode, setMode] = useState<AccessMode>('car');
-  const [buffer, setBuffer] = useState<number>(DEFAULT_AIRPORT_BUFFER);
+  const [buffer, setBuffer] = useState<number>(isPort ? DEFAULT_PORT_BUFFER : DEFAULT_AIRPORT_BUFFER);
   const [consumption, setConsumption] = useState(decimalText(profile?.carConsumptionL100 ?? DEFAULT_CONSUMPTION_L100));
   const [fuelPrice, setFuelPrice] = useState(decimalText((profile?.fuelPriceMinor ?? DEFAULT_FUEL_PRICE_MINOR) / 100));
   const [days, setDays] = useState(String(parkingDays(zonedDayOf(flight.startsAt, tz), trip.endDate)));
@@ -127,8 +149,8 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     parkingValue !== null;
 
   const plan = useMemo(() => {
-    if (!airport || !from || !settingsValid) return null;
-    return planAccess(from, airport, flight.startsAt, {
+    if (!target || !from || !settingsValid) return null;
+    return planAccess(from, target, flight.startsAt, {
       mode,
       bufferMinutes: buffer,
       consumptionL100: consumptionValue,
@@ -136,12 +158,12 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
       parkingDays: Math.max(1, daysValue),
       parkingDayMinor: Math.round(parkingValue * 100),
     });
-  }, [airport, from, settingsValid, flight.startsAt, mode, buffer, consumptionValue, fuelValue, daysValue, parkingValue]);
+  }, [target, from, settingsValid, flight.startsAt, mode, buffer, consumptionValue, fuelValue, daysValue, parkingValue]);
 
   const lines = plan ? costLines(plan, mode, Math.max(1, daysValue ?? 1), currency) : [];
   const totalText = plan?.totalMinor != null ? approxMoney(plan.totalMinor, currency) : null;
   const fromText = fromLabel.trim() || t('airport.fromHome');
-  const path = airport && from ? [from, airport.point] : [];
+  const path = target && from ? [from, target.point] : [];
   const travel = mode === 'transit' ? 'transit' : 'driving';
   const routeUrl = Platform.OS === 'ios' ? appleMapsRouteUrl(path, travel) : googleMapsRouteUrl(path, travel);
 
@@ -161,20 +183,20 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
   };
 
   const add = async () => {
-    if (!plan || !airport || !from) return;
+    if (!plan || !target || !from) return;
     setSaving(true);
     try {
       const created = await addAccessTripToPlanning(
         flight.id,
         {
           type: mode === 'transit' ? 'bus' : 'car',
-          title: t('airport.eventTitle', { code: airport.code }),
+          title: isPort ? t('airport.port.eventTitle') : t('airport.eventTitle', { code: airport?.code ?? '' }),
           leaveAt: plan.leaveAt,
           arriveAt: plan.arriveAt,
           from,
           fromLabel: fromText,
-          airport: airport.point,
-          airportLabel: airport.name,
+          airport: target.point,
+          airportLabel: target.name,
           notes: accessNotes(plan, mode, lines, totalText),
         },
         me.id,
@@ -200,14 +222,14 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
     value: item.code,
     label: t('airport.airportOption', { code: item.code, name: item.name }),
   }));
-  const official = airportInfoOf(airport?.code, AIRPORT_INFO);
+  const official = isPort ? null : airportInfoOf(airport?.code, AIRPORT_INFO);
   const fuelText = fuelValue !== null ? formatMoney(Math.round(fuelValue * 100), currency) : '—';
 
   return (
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={t('airport.title')} back={() => goBackOr(planEventPath(tripId, flight.id))} />}
+      header={<ScreenHeader title={t(tx('title'))} back={() => goBackOr(planEventPath(tripId, flight.id))} />}
       testID="airport-screen"
     >
       <View style={{ gap: spacing.lg, paddingBottom: spacing.xl }}>
@@ -216,6 +238,19 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
         </Text>
 
         {/* --- Aéroport et point de départ ------------------------------- */}
+        {isPort ? (
+          <Card padding="sm">
+            <ListRow
+              title={portName}
+              subtitle={portPoint ? t('airport.port.placed') : t('airport.port.place')}
+              left={<Icon name="boat-outline" size={22} tone="primary" />}
+              onPress={() => setPortChooser(true)}
+              chevron
+              accessibilityLabel={`${t('airport.port.port')} : ${portName}`}
+              testID="airport-port"
+            />
+          </Card>
+        ) : (
         <Card padding="sm">
           <ListRow
             title={airport ? airport.name : t('airport.airportUnknown')}
@@ -227,6 +262,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
             testID="airport-airport"
           />
         </Card>
+        )}
         <View style={{ gap: spacing.sm }}>
           <TextField
             label={t('airport.from')}
@@ -260,10 +296,10 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
             ))}
           </View>
           <Text variant="footnote" tone="secondary">
-            {t('airport.buffer')}
+            {t(tx('buffer'))}
           </Text>
           <View style={styles.chips}>
-            {AIRPORT_BUFFERS.map((minutes) => (
+            {(isPort ? PORT_BUFFERS : AIRPORT_BUFFERS).map((minutes) => (
               <Chip
                 key={minutes}
                 label={t('airport.bufferOption', { label: durationLabel(minutes) })}
@@ -321,7 +357,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
         ) : null}
 
         {/* --- Résultat --------------------------------------------------- */}
-        {plan && airport ? (
+        {plan && target ? (
           <View style={{ gap: spacing.sm }} testID="airport-result">
             <View style={styles.titleRow}>
               <Text variant="headline">{t('airport.result')}</Text>
@@ -337,7 +373,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
                   {t('airport.leaveAt', { time: formatTime(plan.leaveAt, tz) })}
                 </Text>
                 <Text variant="footnote" tone="secondary">
-                  {t('airport.arriveAt', { time: formatTime(plan.arriveAt, tz), takeoff: formatTime(flight.startsAt, tz) })}
+                  {t(tx('arriveAt'), { time: formatTime(plan.arriveAt, tz), takeoff: formatTime(flight.startsAt, tz) })}
                 </Text>
                 <Text variant="footnote" tone="secondary" testID="airport-road">
                   {t('airport.road', { km: plan.road.km, duration: durationLabel(plan.road.minutes) })}
@@ -386,7 +422,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
                 title={t('airport.parkings')}
                 icon="car-outline"
                 variant="secondary"
-                onPress={() => void openLink(neutralSearchUrl(t('airport.parkingsQuery', { airport: airport.name })))}
+                onPress={() => void openLink(neutralSearchUrl(t(tx('parkingsQuery'), { airport: target.name })))}
                 fullWidth
                 testID="airport-parkings"
               />
@@ -397,7 +433,7 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
                 icon="cash-outline"
                 variant="secondary"
                 onPress={() =>
-                  void openLink(neutralSearchUrl(t('airport.tollsQuery', { from: fromLabel.trim(), airport: airport.name })))
+                  void openLink(neutralSearchUrl(t(tx('tollsQuery'), { from: fromLabel.trim(), airport: target.name })))
                 }
                 fullWidth
                 testID="airport-tolls-calc"
@@ -437,9 +473,20 @@ function AirportAccessForm({ ctx, flight }: { ctx: TripContext; flight: PlanEven
         title={t('airport.fromChooser')}
         value={from}
         placeText={fromLabel}
-        around={airport?.point ?? null}
+        around={target?.point ?? null}
         onChange={(point) => void chooseFrom(point)}
       />
+      {isPort ? (
+        <PointChooser
+          visible={portChooser}
+          onClose={() => setPortChooser(false)}
+          title={t('airport.port.chooser')}
+          value={portPoint}
+          placeText={portName}
+          around={from}
+          onChange={setPortPoint}
+        />
+      ) : null}
     </Screen>
   );
 }

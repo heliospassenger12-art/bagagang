@@ -127,6 +127,7 @@ export const trip = {
     type: 'Type de voyage',
     types: {
       beach: 'Plage',
+      boat: 'Bateau',
       ski: 'Ski',
       city: 'Ville',
       weekend: 'Week-end',

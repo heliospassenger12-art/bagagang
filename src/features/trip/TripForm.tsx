@@ -70,6 +70,7 @@ export interface TripFormProps {
 
 const TYPE_ICONS: Record<TripType, IconName> = {
   beach: 'sunny-outline',
+  boat: 'boat-outline',
   ski: 'snow-outline',
   city: 'business-outline',
   weekend: 'cafe-outline',

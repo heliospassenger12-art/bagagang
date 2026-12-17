@@ -17,6 +17,7 @@ export const discover = {
     markets: 'Marchés',
     nature: 'Nature & parcs',
     beaches: 'Plages',
+    water: 'Activités nautiques',
     viewpoints: 'Points de vue',
     sport: 'Sport & aventure',
     family: 'Famille',
@@ -42,6 +43,9 @@ export const discover = {
     experience: 'Expérience',
     shopping: 'Shopping',
     beach: 'Plage',
+    waterSport: 'Sport nautique',
+    swimming: 'Baignade',
+    harbor: 'Port',
   },
 
   price: {

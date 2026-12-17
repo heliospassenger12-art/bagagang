@@ -7,6 +7,7 @@
  */
 import { roundCoordinate, type GeoPoint } from '@/domain/itinerary';
 import { destinationCityName } from '@/domain/transport';
+import { parseSea, seaRequests, type DaySea } from '@/domain/sea';
 import { parseDailyWeather, weatherRequests, type DayWeather, type WeatherRequest } from '@/domain/weather';
 import type { ISODate, TimeZone } from '@/domain/types';
 
@@ -22,15 +23,18 @@ export interface TripWeather {
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const ARCHIVE_URL = 'https://archive-api.open-meteo.com/v1/archive';
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+const MARINE_URL = 'https://marine-api.open-meteo.com/v1/marine';
 const TIMEOUT_MS = 12_000;
 const CACHE_MS = 3 * 3_600_000;
 
 const weatherCache = new Map<string, { at: number; days: DayWeather[] }>();
+const seaCache = new Map<string, { at: number; days: DaySea[] }>();
 const placeCache = new Map<string, GeoPoint | null>();
 
 /** Vide les caches (tests). */
 export function clearWeatherCache(): void {
   weatherCache.clear();
+  seaCache.clear();
   placeCache.clear();
 }
 
@@ -120,6 +124,65 @@ export async function tripWeather(
     try {
       const parsed = parseDailyWeather(await getJson(url, fetcher), request);
       weatherCache.set(url, { at: now, days: parsed });
+      results.push(...parsed);
+    } catch {
+      failed = true;
+      if (cached) results.push(...cached.days);
+    }
+  }
+  const status: WeatherStatus = !failed ? 'ok' : results.length > 0 ? 'offline' : 'unavailable';
+  return { days: results.sort((a, b) => a.day.localeCompare(b.day)), status };
+}
+
+export interface TripSea {
+  days: DaySea[];
+  status: WeatherStatus;
+}
+
+function seaUrlOf(request: WeatherRequest, point: GeoPoint, timezone: TimeZone): string {
+  const params = [
+    `latitude=${roundCoordinate(point.latitude)}`,
+    `longitude=${roundCoordinate(point.longitude)}`,
+    'hourly=sea_surface_temperature',
+    'daily=wave_height_max',
+    `timezone=${encodeURIComponent(timezone)}`,
+    `start_date=${request.start}`,
+    `end_date=${request.end}`,
+    'cell_selection=sea',
+  ];
+  return `${MARINE_URL}?${params.join('&')}`;
+}
+
+/**
+ * La mer des jours du voyage encore à venir (température de l'eau, vagues) : prévisions sur 8 jours,
+ * sinon l'an dernier aux mêmes dates. Même envoi que la météo : point arrondi et dates seulement.
+ */
+export async function tripSea(
+  point: GeoPoint,
+  days: readonly ISODate[],
+  timezone: TimeZone,
+  today: ISODate,
+  options: { fetcher?: WeatherFetcher; now?: number } = {},
+): Promise<TripSea> {
+  const fetcher = options.fetcher ?? defaultFetcher();
+  const now = options.now ?? Date.now();
+  const requests = seaRequests(days, today);
+  const results: DaySea[] = [];
+  let failed = false;
+  for (const request of requests) {
+    const url = seaUrlOf(request, point, timezone);
+    const cached = seaCache.get(url);
+    if (cached && now - cached.at < CACHE_MS) {
+      results.push(...cached.days);
+      continue;
+    }
+    if (!fetcher) {
+      failed = true;
+      continue;
+    }
+    try {
+      const parsed = parseSea(await getJson(url, fetcher), request);
+      seaCache.set(url, { at: now, days: parsed });
       results.push(...parsed);
     } catch {
       failed = true;

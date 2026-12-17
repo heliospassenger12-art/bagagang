@@ -19,6 +19,7 @@ export const THEME_ICONS: Record<InterestTheme, IconName> = {
   markets: 'basket-outline',
   nature: 'leaf-outline',
   beaches: 'umbrella-outline',
+  water: 'boat-outline',
   viewpoints: 'telescope-outline',
   sport: 'bicycle-outline',
   family: 'happy-outline',
@@ -44,6 +45,9 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   experience: 'sparkles-outline',
   shopping: 'bag-handle-outline',
   beach: 'umbrella-outline',
+  waterSport: 'boat-outline',
+  swimming: 'water-outline',
+  harbor: 'boat-outline',
 };
 
 export function themeLabel(theme: InterestTheme): string {
