@@ -39,7 +39,7 @@ create extension if not exists pgcrypto; -- gen_random_uuid()
 -- participants listés dans shared_with.
 create type visibility as enum ('private', 'group', 'custom');
 
-create type trip_type as enum ('beach', 'boat', 'ski', 'city', 'weekend', 'other');
+create type trip_type as enum ('beach', 'boat', 'ski', 'trek', 'city', 'weekend', 'other');
 create type cover_key as enum ('beach', 'city', 'mountain', 'party', 'nature', 'food');
 create type checklist_kind as enum ('packing', 'todo');
 create type checklist_category as enum

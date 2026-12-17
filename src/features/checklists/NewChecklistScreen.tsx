@@ -4,7 +4,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { templatesFor } from '@/domain/checklistTemplates';
-import { adaptPackingItems, type PackingContext } from '@/domain/packingPlan';
+import { activitiesUsedBy, adaptTemplateItems, type PackingContext } from '@/domain/packingPlan';
+import type { ChecklistTemplate } from '@/domain/checklistTemplates';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -46,11 +47,18 @@ function defaultBlankTitle(kind: ChecklistKind): string {
 }
 
 /** « 5 nuits · hiver · randonnée, plage » : ce qui a servi à adapter la valise. */
-function packingReasons(context: PackingContext): string {
+function packingReasons(context: PackingContext, template: ChecklistTemplate): string {
+  const activities = activitiesUsedBy(template, context)
+    .map((activity) => t(`checklists.create.activities.${activity}`))
+    .join(', ');
+  const people = context.people > 1 ? tn('checklists.create.people', context.people) : '';
+  if (template.kind === 'todo' || template.audience === 'group') {
+    return [people, activities].filter((part) => part.length > 0).join(' · ');
+  }
   const parts = [
     context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights),
     context.seasons.map((season) => t(`checklists.create.seasons.${season}`)).join(' / '),
-    context.activities.map((activity) => t(`checklists.create.activities.${activity}`)).join(', '),
+    activities,
   ];
   return parts.filter((part) => part.length > 0).join(' · ');
 }
@@ -112,6 +120,13 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
       toast.show(errorMessage(error, { invalid: t('checklists.create.nameRequired') }), { tone: 'danger' });
     }
   };
+
+  // Ce qui a servi à adapter la liste choisie (vide : rien d'adapté, la ligne ne s'affiche pas).
+  const selectedTemplate = templates.find((template) => template.key === templateKey);
+  const reasons =
+    packing && selectedTemplate && (kind === 'packing' || selectedTemplate.key === 'todo-preparation')
+      ? packingReasons(packing, selectedTemplate)
+      : '';
 
   const shareHint =
     share.visibility === 'private'
@@ -219,7 +234,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
                 kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
                 template.title,
                 template.description,
-                kind === 'packing' ? adaptPackingItems(template.items, packing).length : template.items.length,
+                adaptTemplateItems(template, packing).length,
                 index === 0 && template.tripType !== null && template.tripType === trip.type,
               ),
             )}
@@ -232,10 +247,10 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
               false,
             )}
           </View>
-          {kind === 'packing' && templateKey !== null && packing ? (
+          {reasons.length > 0 ? (
             <View
               accessible
-              accessibilityLabel={t('checklists.create.adaptedA11y', { reasons: packingReasons(packing) })}
+              accessibilityLabel={t('checklists.create.adaptedA11y', { reasons })}
               style={[styles.adapted, { gap: spacing.sm, marginTop: spacing.xs }]}
               testID="list-adapted">
               <Icon name="sparkles-outline" size={18} tone="primary" />
@@ -244,7 +259,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
                   {t('checklists.create.adapted')}
                 </Text>
                 <Text variant="footnote" tone="secondary">
-                  {packingReasons(packing)}
+                  {reasons}
                 </Text>
               </View>
             </View>

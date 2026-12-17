@@ -15,6 +15,8 @@ export interface TemplateItem {
    */
   per?: number;
   max?: number;
+  /** Matériel commun : une pièce pour `perPeople` personnes du voyage. */
+  perPeople?: number;
 }
 
 export interface ChecklistTemplate {
@@ -24,6 +26,8 @@ export interface ChecklistTemplate {
   tripType: TripType | null;
   title: string;
   description: string;
+  /** `group` : matériel commun à répartir (quantités selon le nombre de personnes). Absent : liste perso. */
+  audience?: 'group';
   items: TemplateItem[];
 }
 
@@ -189,6 +193,68 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     ],
   },
   {
+    key: 'packing-trek',
+    kind: 'packing',
+    tripType: 'trek',
+    title: 'Sac rando-bivouac',
+    description: 'Marcher plusieurs jours et dormir dehors, léger.',
+    items: [
+      ...of('documents', [
+        'Carte d’identité',
+        'Carte bancaire',
+        'Un peu d’espèces',
+        'Carte européenne d’assurance maladie',
+        'Carte papier ou carte hors ligne téléchargée',
+      ]),
+      ...of('clothes', [
+        ['T-shirts respirants', 2, 2, 3],
+        'Pantalon de randonnée',
+        'Short',
+        'Polaire',
+        'Veste imperméable',
+        'Doudoune légère pour le soir',
+        ['Sous-vêtements', 4, 1, 6],
+        ['Chaussettes de randonnée', 3, 2, 4],
+        'Bonnet et gants légers',
+        'Chaussures de randonnée déjà portées',
+        'Sandales légères pour le camp',
+        'Casquette',
+      ]),
+      ...of('toiletries', [
+        'Brosse à dents et dentifrice',
+        'Savon biodégradable',
+        'Crème solaire',
+        'Baume à lèvres',
+        'Papier toilette et sachets',
+        'Petite serviette microfibre',
+      ]),
+      ...of('health', [
+        'Trousse de secours (pansements, désinfectant)',
+        'Pansements anti-ampoules',
+        'Médicaments personnels',
+        'Couverture de survie',
+      ]),
+      ...of('electronics', ['Téléphone', 'Batterie externe', 'Câble de charge']),
+      ...of('gear', [
+        'Sac à dos de randonnée',
+        'Tente (ou une place dans celle d’un autre)',
+        'Sac de couchage',
+        'Matelas de sol',
+        'Lampe frontale et piles',
+        'Gourdes ou poche à eau',
+        'Pastilles ou filtre à eau',
+        'Couteau multifonction',
+        'Briquet',
+        'Gamelle et couverts',
+        'Repas et en-cas pour la marche',
+        'Bâtons de marche',
+        'Housse de pluie pour le sac',
+        'Sacs poubelle',
+        'Sifflet',
+      ]),
+    ],
+  },
+  {
     key: 'packing-city',
     kind: 'packing',
     tripType: 'city',
@@ -266,6 +332,22 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...HEALTH,
       ...ELECTRONICS,
       ...of('gear', ['Gourde', 'Lunettes de soleil', 'Sac à dos']),
+    ],
+  },
+  {
+    key: 'packing-group',
+    kind: 'packing',
+    tripType: null,
+    audience: 'group',
+    title: 'Matériel commun',
+    description: 'À partager dans le groupe : qui apporte quoi ?',
+    items: [
+      { label: 'Trousse de secours du groupe', category: 'health', perPeople: 6 },
+      { label: 'Multiprises', category: 'electronics', perPeople: 4 },
+      { label: 'Enceinte', category: 'electronics', quantity: 1 },
+      { label: 'Jeux de cartes ou jeux de société', category: 'misc', quantity: 1 },
+      { label: 'Sacs poubelle', category: 'misc', quantity: 1 },
+      { label: 'Torchons et liquide vaisselle', category: 'misc', quantity: 1 },
     ],
   },
   {

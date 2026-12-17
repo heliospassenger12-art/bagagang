@@ -129,6 +129,7 @@ export const trip = {
       beach: 'Plage',
       boat: 'Bateau',
       ski: 'Ski',
+      trek: 'Rando',
       city: 'Ville',
       weekend: 'Week-end',
       other: 'Autre',

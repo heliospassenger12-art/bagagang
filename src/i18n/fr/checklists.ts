@@ -65,6 +65,10 @@ export const checklists = {
       other: '{count} nuits',
     },
     dayTrip: 'Une journée',
+    people: {
+      one: '{count} personne',
+      other: '{count} personnes',
+    },
     seasons: {
       winter: 'hiver',
       spring: 'printemps',
@@ -73,6 +77,9 @@ export const checklists = {
     },
     activities: {
       nature: 'randonnée',
+      camping: 'bivouac',
+      festival: 'concerts',
+      culture: 'visites',
       beach: 'plage',
       water: 'activités nautiques',
       ski: 'ski',

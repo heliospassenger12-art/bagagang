@@ -7,18 +7,21 @@
  * Rien n'est inventé sur la destination : la saison vient seulement des dates (et d'une courte
  * liste de pays où il fait chaud toute l'année). Tout reste modifiable une fois la liste créée.
  */
-import type { TemplateItem } from './checklistTemplates';
+import type { ChecklistTemplate, TemplateItem } from './checklistTemplates';
 import { diffDays, isValidISODate } from './dates';
-import type { ChecklistCategory, InterestTheme, ISODate, PlanEventType } from './types';
+import type { ChecklistCategory, InterestTheme, ISODate, PlanEventType, TripType } from './types';
 
 export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
 
 export type PackingActivity =
   | 'nature'
+  | 'camping'
   | 'beach'
   | 'water'
   | 'ski'
   | 'sport'
+  | 'festival'
+  | 'culture'
   | 'nightlife'
   | 'wellness'
   | 'family'
@@ -27,10 +30,13 @@ export type PackingActivity =
 
 export const PACKING_ACTIVITIES: readonly PackingActivity[] = [
   'nature',
+  'camping',
   'beach',
   'water',
   'ski',
   'sport',
+  'festival',
+  'culture',
   'nightlife',
   'wellness',
   'family',
@@ -42,6 +48,8 @@ export interface PackingContext {
   /** Nombre de jours du voyage (arrivée et départ compris), au moins 1. */
   days: number;
   nights: number;
+  /** Nombre de participants du voyage (au moins 1) : sert au matériel commun et aux grands groupes. */
+  people: number;
   /** Saisons couvertes par le voyage (une, parfois deux), dans l'ordre. */
   seasons: Season[];
   activities: PackingActivity[];
@@ -72,6 +80,11 @@ const THEME_ACTIVITY: Partial<Record<InterestTheme, PackingActivity>> = {
   water: 'water',
   sport: 'sport',
   nightlife: 'nightlife',
+  museums: 'culture',
+  monuments: 'culture',
+  history: 'culture',
+  art: 'culture',
+  localCulture: 'culture',
   wellness: 'wellness',
   family: 'family',
   photo: 'photo',
@@ -79,12 +92,15 @@ const THEME_ACTIVITY: Partial<Record<InterestTheme, PackingActivity>> = {
 
 /** Mots du titre d'une étape du planning → activité (titres normalisés, sans accents). */
 const EVENT_WORDS: [RegExp, PackingActivity][] = [
-  [/\b(randonnee|rando|trek|trekking|balade en montagne|via ferrata|escalade)\b/, 'nature'],
+  [/\b(randonnee|rando|trek|trekking|balade en montagne|via ferrata|escalade|gr ?\d+)\b/, 'nature'],
+  [/\b(bivouac|camping|camper|tente|refuge|nuit a la belle etoile)\b/, 'camping'],
+  [/\b(festival|concert|open air|spectacle)\b/, 'festival'],
+  [/\b(visite|musee|cathedrale|palais|chateau|eglise|basilique|monastere|forteresse|remparts|vieille ville|ruines|archeologique|historique|histoire)\b/, 'culture'],
   [/\b(plongee|snorkeling|kayak|canoe|paddle|surf|voile|voilier|catamaran|jet ski|rafting)\b/, 'water'],
   [/\b(plage|baignade|crique)\b/, 'beach'],
   [/\b(ski|snowboard|raquettes)\b/, 'ski'],
   [/\b(spa|hammam|thermes|sauna|piscine)\b/, 'wellness'],
-  [/\b(concert|soiree|boite|club|festival|discotheque)\b/, 'nightlife'],
+  [/\b(soiree|boite|club|discotheque|bar)\b/, 'nightlife'],
   [/\b(velo|vtt|tennis|golf|yoga|fitness|footing|running|match)\b/, 'sport'],
 ];
 
@@ -98,12 +114,20 @@ function normalize(text: string): string {
     .trim();
 }
 
-/** Activités devinées depuis une étape du planning (titre et type). */
-export function activitiesOfEvent(event: { type: PlanEventType; title: string }): PackingActivity[] {
-  const found: PackingActivity[] = event.type === 'boat' ? ['boatTrip'] : [];
+/** Étape du planning vue par la valise. `show` : billet de spectacle ou événement Ticketmaster. */
+export interface PackingEvent {
+  type: PlanEventType;
+  title: string;
+  show?: boolean;
+}
+
+/** Activités devinées depuis une étape du planning (titre, type, billet de spectacle). */
+export function activitiesOfEvent(event: PackingEvent): PackingActivity[] {
+  const found = new Set<PackingActivity>(event.type === 'boat' ? ['boatTrip'] : []);
+  if (event.show) found.add('festival');
   const title = normalize(event.title);
-  for (const [words, activity] of EVENT_WORDS) if (words.test(title)) found.push(activity);
-  return found;
+  for (const [words, activity] of EVENT_WORDS) if (words.test(title)) found.add(activity);
+  return PACKING_ACTIVITIES.filter((activity) => found.has(activity));
 }
 
 /**
@@ -115,8 +139,10 @@ export function packingContext(input: {
   startDate: ISODate;
   endDate: ISODate;
   countryCode?: string | null;
+  tripType?: TripType | null;
+  people?: number;
   themes?: readonly InterestTheme[];
-  events?: readonly { type: PlanEventType; title: string }[];
+  events?: readonly PackingEvent[];
 }): PackingContext | null {
   const { startDate, endDate } = input;
   if (!isValidISODate(startDate) || !isValidISODate(endDate)) return null;
@@ -126,13 +152,25 @@ export function packingContext(input: {
     input.countryCode && WARM_ALL_YEAR.has(input.countryCode)
       ? ['summer']
       : [...new Set([seasonOfMonth(monthOf(startDate)), seasonOfMonth(monthOf(endDate))])];
-  const found = new Set<PackingActivity>();
+  const found = new Set<PackingActivity>(input.tripType === 'trek' ? ['nature', 'camping'] : []);
   for (const theme of input.themes ?? []) {
     const activity = THEME_ACTIVITY[theme];
     if (activity) found.add(activity);
   }
   for (const event of input.events ?? []) for (const activity of activitiesOfEvent(event)) found.add(activity);
-  return { days, nights, seasons, activities: PACKING_ACTIVITIES.filter((activity) => found.has(activity)) };
+  return {
+    days,
+    nights,
+    people: clampPeople(input.people),
+    seasons,
+    activities: PACKING_ACTIVITIES.filter((activity) => found.has(activity)),
+  };
+}
+
+const MAX_PEOPLE = 50;
+
+function clampPeople(people: number | undefined): number {
+  return people !== undefined && Number.isFinite(people) ? Math.max(1, Math.min(MAX_PEOPLE, Math.floor(people))) : 1;
 }
 
 /** Remet un contexte reçu dans des bornes sûres (il vient de l'écran). */
@@ -143,6 +181,7 @@ export function sanitizePackingContext(context: PackingContext | null | undefine
   return {
     nights,
     days: nights + 1,
+    people: clampPeople(context.people),
     seasons: allSeasons.filter((season) => context.seasons?.includes(season)),
     activities: PACKING_ACTIVITIES.filter((activity) => context.activities?.includes(activity)),
   };
@@ -153,9 +192,18 @@ interface Extra {
   label: string;
   category: ChecklistCategory;
   match?: string[];
+  /** Une pour `perPeople` personnes (matériel commun). */
+  perPeople?: number;
 }
 
 const x = (category: ChecklistCategory, label: string, ...match: string[]): Extra => ({ label, category, match });
+/** Matériel commun : une pièce pour `perPeople` personnes. */
+const shared = (category: ChecklistCategory, label: string, perPeople: number, ...match: string[]): Extra => ({
+  label,
+  category,
+  match,
+  perPeople,
+});
 
 const SEASON_EXTRAS: Record<Season, Extra[]> = {
   winter: [
@@ -192,6 +240,25 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
     x('gear', 'Petit sac à dos pour la journée', 'sac a dos'),
     x('health', 'Anti-moustiques', 'moustique'),
     x('gear', 'Gourde', 'gourde'),
+  ],
+  camping: [
+    x('gear', 'Sac de couchage', 'sac de couchage'),
+    x('gear', 'Matelas de sol', 'matelas'),
+    x('gear', 'Lampe frontale', 'frontale'),
+    x('gear', 'Pastilles ou filtre à eau', 'filtre', 'pastilles'),
+    x('toiletries', 'Papier toilette et sachets', 'papier toilette'),
+  ],
+  festival: [
+    x('documents', 'Billets ou bracelet du festival', 'festival', 'concert'),
+    x('health', 'Bouchons d’oreilles', 'bouchons'),
+    x('clothes', 'Poncho de pluie', 'poncho'),
+    x('electronics', 'Batterie externe', 'batterie'),
+    x('gear', 'Sac banane ou petit sac', 'banane'),
+  ],
+  culture: [
+    x('clothes', 'Chaussures confortables', 'chaussures confortables', 'chaussures de marche'),
+    x('clothes', 'Tenue couvrant épaules et genoux (lieux religieux)', 'epaules'),
+    x('documents', 'Billets de visite réservés', 'billets de musees', 'visite'),
   ],
   beach: [
     x('clothes', 'Maillots de bain', 'maillot'),
@@ -235,33 +302,107 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
   boatTrip: [x('health', 'Contre le mal de mer (demander conseil au pharmacien)', 'mal de mer')],
 };
 
+/** Matériel commun du groupe selon les activités (liste « Matériel commun »). */
+const GROUP_EXTRAS: Partial<Record<PackingActivity, Extra[]>> = {
+  camping: [
+    shared('gear', 'Tentes', 2, 'tente'),
+    shared('gear', 'Réchauds', 4, 'rechaud'),
+    shared('gear', 'Cartouches de gaz', 2, 'cartouche'),
+    shared('gear', 'Popotes (casseroles, couverts)', 4, 'popote'),
+    shared('gear', 'Filtres à eau', 4, 'filtre'),
+    x('gear', 'Bâche et cordelette', 'bache'),
+  ],
+  beach: [shared('gear', 'Parasols', 4, 'parasol'), shared('gear', 'Glacières', 6, 'glaciere')],
+  water: [shared('gear', 'Sacs étanches', 4, 'sacs etanches')],
+  festival: [x('misc', 'Drapeau ou repère pour se retrouver', 'drapeau')],
+};
+
+/** To-do « Préparatifs » : ce qu'il faut prévoir avant de partir, selon les activités. */
+const TODO_EXTRAS: Partial<Record<PackingActivity, Extra[]>> = {
+  camping: [
+    x('tasks', 'Vérifier où le bivouac et le feu sont autorisés', 'bivouac'),
+    x('tasks', 'Regarder la météo en montagne la veille', 'meteo'),
+    x('tasks', 'Laisser son itinéraire à un proche', 'itineraire'),
+  ],
+  nature: [x('tasks', 'Télécharger les cartes et traces de randonnée', 'traces')],
+  festival: [
+    x('tasks', 'Acheter les billets ou pass des concerts', 'pass'),
+    x('tasks', 'Convenir d’un point de rendez-vous si on se perd', 'point de rendez vous'),
+  ],
+  culture: [x('tasks', 'Réserver les visites (jours et heures d’ouverture)', 'reserver les visites')],
+};
+
+/** À partir de 8 personnes : ce qui se prévoit plus tôt. */
+const BIG_GROUP_FROM = 8;
+const BIG_GROUP_TODO: Extra[] = [
+  x('tasks', 'Réserver les restaurants à l’avance (grand groupe)', 'restaurants'),
+  x('tasks', 'Répartir le matériel commun : qui apporte quoi ?', 'materiel commun'),
+  x('tasks', 'Prévoir les trajets de tout le groupe (voitures, transferts)', 'trajets de tout'),
+];
+
 /** À partir de 8 nuits, on prévoit une lessive plutôt que 15 t-shirts. */
 const LAUNDRY_FROM_NIGHTS = 8;
 const LAUNDRY = x('toiletries', 'Lessive de voyage', 'lessive');
 
 /** Quantité d'une ligne pour `days` jours. */
-export function quantityFor(item: TemplateItem, days: number): number {
+export function quantityFor(item: TemplateItem, days: number, people = 1): number {
+  if (item.perPeople && item.perPeople > 0) return Math.max(1, Math.ceil(people / item.perPeople));
   if (!item.per || item.per <= 0) return item.quantity ?? 1;
   const wanted = Math.ceil(days / item.per);
   return Math.max(1, Math.min(item.max ?? wanted, wanted));
 }
 
 /**
- * Lignes du modèle adaptées au voyage : quantités selon la durée, puis ajouts de saison et
- * d'activités qui ne sont pas déjà dans la liste (jamais de doublon).
+ * Lignes d'un modèle adaptées au voyage :
+ * - valise perso : quantités selon la durée, puis saison et activités ;
+ * - « Matériel commun » (`audience: 'group'`) : quantités selon le nombre de personnes et matériel des activités ;
+ * - to-do « Préparatifs » : démarches des activités et des grands groupes.
+ * Jamais de doublon : une ligne déjà présente (mêmes mots) n'est pas ajoutée.
  */
-export function adaptPackingItems(items: readonly TemplateItem[], context: PackingContext | null): TemplateItem[] {
-  if (!context) return items.map((item) => ({ ...item }));
-  const adapted: TemplateItem[] = items.map((item) => ({ label: item.label, category: item.category, quantity: quantityFor(item, context.days) }));
+export function adaptTemplateItems(
+  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience'> & { items: readonly TemplateItem[] },
+  context: PackingContext | null,
+): TemplateItem[] {
+  if (!context) return template.items.map((item) => ({ ...item }));
+  const adapted: TemplateItem[] = template.items.map((item) => ({
+    label: item.label,
+    category: item.category,
+    quantity: quantityFor(item, context.days, context.people),
+  }));
   const present = adapted.map((item) => normalize(item.label));
   const add = (extra: Extra) => {
     const words = (extra.match?.length ? extra.match : [extra.label]).map(normalize);
     if (present.some((label) => words.some((word) => label.includes(word)))) return;
-    adapted.push({ label: extra.label, category: extra.category, quantity: 1 });
+    adapted.push({ label: extra.label, category: extra.category, quantity: quantityFor(extra, context.days, context.people) });
     present.push(normalize(extra.label));
   };
+  if (template.kind === 'todo') {
+    if (template.key !== 'todo-preparation') return adapted;
+    for (const activity of context.activities) TODO_EXTRAS[activity]?.forEach(add);
+    if (context.people >= BIG_GROUP_FROM) BIG_GROUP_TODO.forEach(add);
+    return adapted;
+  }
+  if (template.audience === 'group') {
+    for (const activity of context.activities) GROUP_EXTRAS[activity]?.forEach(add);
+    return adapted;
+  }
   for (const season of context.seasons) SEASON_EXTRAS[season].forEach(add);
   for (const activity of context.activities) ACTIVITY_EXTRAS[activity].forEach(add);
   if (context.nights >= LAUNDRY_FROM_NIGHTS) add(LAUNDRY);
   return adapted;
+}
+
+/** Activités qui changent vraiment cette liste (pour expliquer l'adaptation à l'écran). */
+export function activitiesUsedBy(
+  template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience'>,
+  context: PackingContext,
+): PackingActivity[] {
+  if (template.kind === 'todo') return context.activities.filter((activity) => TODO_EXTRAS[activity]);
+  if (template.audience === 'group') return context.activities.filter((activity) => GROUP_EXTRAS[activity]);
+  return context.activities;
+}
+
+/** Valise perso (raccourci des tests et de l'écran). */
+export function adaptPackingItems(items: readonly TemplateItem[], context: PackingContext | null): TemplateItem[] {
+  return adaptTemplateItems({ key: '', kind: 'packing', items }, context);
 }

@@ -18,6 +18,7 @@ export const COVER_KEYS: CoverKey[] = ['beach', 'city', 'mountain', 'party', 'na
 export const COVER_BY_TRIP_TYPE: Record<TripType, CoverKey> = {
   beach: 'beach',
   boat: 'beach',
+  trek: 'nature',
   ski: 'mountain',
   city: 'city',
   weekend: 'nature',

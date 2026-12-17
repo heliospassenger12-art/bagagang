@@ -71,7 +71,7 @@ describe('listes', () => {
   });
 
   it('valise sur mesure : quantités selon la durée, saison et activités ; jamais pour une to-do', async () => {
-    const packing = { days: 3, nights: 2, seasons: ['winter' as const], activities: ['nightlife' as const] };
+    const packing = { days: 3, nights: 2, people: 2, seasons: ['winter' as const], activities: ['nightlife' as const] };
     const list = await checklists.createChecklist({ ...input, packing }, 'me');
     const items = db.list('checklistItems', (item) => item.checklistId === list.id);
     expect(items.find((item) => item.label === 'T-shirts')?.quantity).toBe(3);

@@ -9,7 +9,7 @@
 -- 1. Les réglages par média d'un film (légendes…) quittent `montages.edit` pour `montage_clips` :
 --    une légende n'est lue que par qui voit AUSSI le média.
 -- 2. Les fichiers des cartes postales et des films deviennent lisibles par qui voit la carte / le film.
--- 3. Nouveau type de voyage « Bateau » (`boat`).
+-- 3. Nouveaux types de voyage « Bateau » (`boat`) et « Rando » (`trek`).
 -- =============================================================================
 
 update montages set edit = edit - 'clips' where edit ? 'clips';
@@ -114,3 +114,4 @@ $$;
 
 -- 3. Type de voyage « Bateau ».
 alter type trip_type add value if not exists 'boat' before 'ski';
+alter type trip_type add value if not exists 'trek' before 'city';

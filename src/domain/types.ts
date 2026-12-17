@@ -101,7 +101,7 @@ export interface UserProfile extends BaseEntity {
   airportAccessOff?: boolean | null;
 }
 
-export type TripType = 'beach' | 'boat' | 'ski' | 'city' | 'weekend' | 'other';
+export type TripType = 'beach' | 'boat' | 'ski' | 'trek' | 'city' | 'weekend' | 'other';
 
 /** Clés des illustrations embarquées (assets/images/covers). */
 export type CoverKey = 'beach' | 'city' | 'mountain' | 'party' | 'nature' | 'food';

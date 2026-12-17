@@ -36,7 +36,7 @@ export type TripFormField = 'name' | 'destination' | 'startDate' | 'endDate';
 /** Erreurs par champ : la valeur est la clé de traduction du message à afficher. */
 export type TripFormErrors = Partial<Record<TripFormField, TKey>>;
 
-export const TRIP_TYPES: TripType[] = ['beach', 'boat', 'ski', 'city', 'weekend', 'other'];
+export const TRIP_TYPES: TripType[] = ['beach', 'boat', 'ski', 'trek', 'city', 'weekend', 'other'];
 
 export { sameName };
 

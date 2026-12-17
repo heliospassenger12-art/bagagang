@@ -8,7 +8,7 @@ import { db, nowIso } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { getTemplate } from '@/domain/checklistTemplates';
 import { buildItemsFromTemplate, nextSortIndex, toggleItemPatch } from '@/domain/checklists';
-import { adaptPackingItems, sanitizePackingContext, type PackingContext } from '@/domain/packingPlan';
+import { adaptTemplateItems, sanitizePackingContext, type PackingContext } from '@/domain/packingPlan';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import type { Checklist, ChecklistCategory, ChecklistItem, ChecklistKind, ID } from '@/domain/types';
 
@@ -29,8 +29,8 @@ export interface ChecklistInput {
   /** Modèle à utiliser pour pré-remplir la liste (ex. `packing-beach`). */
   templateKey?: string | null;
   /**
-   * Valise sur mesure (durée, saison, activités ; `packingContext`) : seulement pour un modèle
-   * de valise. Absent : le modèle tel quel.
+   * Liste sur mesure (durée, saison, activités, nombre de personnes ; `packingContext`) : valise perso,
+   * matériel commun ou to-do « Préparatifs ». Absent : le modèle tel quel.
    */
   packing?: PackingContext | null;
   /** Privé par défaut. */
@@ -52,9 +52,8 @@ export async function createChecklist(input: ChecklistInput, actorId: ID): Promi
   };
   db.insert('checklists', checklist);
   if (template) {
-    const packing = template.kind === 'packing' ? sanitizePackingContext(input.packing) : null;
     const items = buildItemsFromTemplate(
-      { ...template, items: adaptPackingItems(template.items, packing) },
+      { ...template, items: adaptTemplateItems(template, sanitizePackingContext(input.packing)) },
       { checklistId: checklist.id, tripId: checklist.tripId, addedBy: actorId },
       newEntity,
     );

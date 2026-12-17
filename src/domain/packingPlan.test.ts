@@ -2,6 +2,7 @@ import { getTemplate, type TemplateItem } from './checklistTemplates';
 import {
   activitiesOfEvent,
   adaptPackingItems,
+  adaptTemplateItems,
   packingContext,
   quantityFor,
   sanitizePackingContext,
@@ -15,7 +16,7 @@ const beach = getTemplate('packing-beach')!;
 const city = getTemplate('packing-city')!;
 
 function ctx(partial: Partial<PackingContext>): PackingContext {
-  return { days: 7, nights: 6, seasons: ['summer'], activities: [], ...partial };
+  return { days: 7, nights: 6, people: 1, seasons: ['summer'], activities: [], ...partial };
 }
 
 describe('valise sur mesure', () => {
@@ -35,14 +36,18 @@ describe('valise sur mesure', () => {
     expect(activitiesOfEvent({ type: 'activity', title: 'Randonnée au Mont Ventoux' })).toEqual(['nature']);
     expect(activitiesOfEvent({ type: 'activity', title: 'Plongée et snorkeling' })).toEqual(['water']);
     expect(activitiesOfEvent({ type: 'boat', title: 'Ferry pour Bastia' })).toEqual(['boatTrip']);
-    expect(activitiesOfEvent({ type: 'activity', title: 'Musée du Louvre' })).toEqual([]);
+    expect(activitiesOfEvent({ type: 'activity', title: 'Musée du Louvre' })).toEqual(['culture']);
+    expect(activitiesOfEvent({ type: 'activity', title: 'Déjeuner au port' })).toEqual([]);
+    expect(activitiesOfEvent({ type: 'activity', title: 'Bivouac au lac' })).toEqual(['camping']);
+    expect(activitiesOfEvent({ type: 'activity', title: 'Ultra Europe', show: true })).toEqual(['festival']);
+    expect(activitiesOfEvent({ type: 'activity', title: 'Visite du palais de Dioclétien' })).toEqual(['culture']);
     const context = packingContext({
       startDate: '2027-07-10',
       endDate: '2027-07-14',
       themes: ['museums', 'nightlife', 'nature'],
       events: [{ type: 'activity', title: 'Soirée au spa' }],
     })!;
-    expect(context.activities).toEqual(['nature', 'nightlife', 'wellness']);
+    expect(context.activities).toEqual(['nature', 'culture', 'nightlife', 'wellness']);
   });
 
   it('les quantités suivent le nombre de jours, avec un plafond (lessive)', () => {
@@ -84,8 +89,47 @@ describe('valise sur mesure', () => {
 
   it('sans contexte, le modèle reste tel quel ; un contexte reçu est borné', () => {
     expect(adaptPackingItems(beach.items, null).map((item) => item.label)).toEqual(beach.items.map((item) => item.label));
-    const safe = sanitizePackingContext({ days: 999, nights: 999, seasons: ['winter', 'x' as never], activities: ['ski', 'y' as never] })!;
-    expect(safe).toEqual({ nights: 60, days: 61, seasons: ['winter'], activities: ['ski'] });
+    const safe = sanitizePackingContext({ days: 999, nights: 999, people: 1, seasons: ['winter', 'x' as never], activities: ['ski', 'y' as never] })!;
+    expect(safe).toEqual({ nights: 60, days: 61, people: 1, seasons: ['winter'], activities: ['ski'] });
     expect(sanitizePackingContext(null)).toBeNull();
+  });
+
+  it('rando-bivouac : le type du voyage suffit, et le matériel commun suit le nombre de personnes', () => {
+    const context = packingContext({ startDate: '2027-07-01', endDate: '2027-07-05', tripType: 'trek', people: 6 })!;
+    expect(context.activities).toEqual(['nature', 'camping']);
+    const trek = adaptTemplateItems(getTemplate('packing-trek')!, context);
+    expect(has(trek, 'Sac de couchage')).toBe(true);
+    expect(trek.filter((item) => /sac de couchage/i.test(item.label))).toHaveLength(1);
+    const group = adaptTemplateItems(getTemplate('packing-group')!, context);
+    expect([qty(group, 'Tentes'), qty(group, 'Réchauds'), qty(group, 'Trousse de secours du groupe')]).toEqual([3, 2, 1]);
+    // Le matériel commun ne reçoit ni la saison ni les affaires perso.
+    expect(has(group, 'Crème solaire')).toBe(false);
+    const todo = adaptTemplateItems(getTemplate('todo-preparation')!, context);
+    expect(has(todo, 'Vérifier où le bivouac et le feu sont autorisés')).toBe(true);
+  });
+
+  it('12 amis à Split, concerts et visites : valise et préparatifs adaptés', () => {
+    const context = packingContext({
+      startDate: '2027-07-08',
+      endDate: '2027-07-14',
+      countryCode: 'HR',
+      tripType: 'city',
+      people: 12,
+      themes: ['history'],
+      events: [{ type: 'activity', title: 'Ultra Europe', show: true }],
+    })!;
+    expect(context.activities).toEqual(['festival', 'culture']);
+    const bag = adaptTemplateItems(city, context);
+    for (const label of ['Bouchons d’oreilles', 'Poncho de pluie', 'Billets ou bracelet du festival', 'Tenue couvrant épaules et genoux (lieux religieux)'])
+      expect(has(bag, label)).toBe(true);
+    expect(bag.filter((item) => /batterie/i.test(item.label))).toHaveLength(1);
+    const todo = adaptTemplateItems(getTemplate('todo-preparation')!, context);
+    expect(has(todo, 'Réserver les restaurants à l’avance (grand groupe)')).toBe(true);
+    expect(has(todo, 'Convenir d’un point de rendez-vous si on se perd')).toBe(true);
+    // « Jour du départ » ne change pas.
+    const departure = getTemplate('todo-departure')!;
+    expect(adaptTemplateItems(departure, context)).toHaveLength(departure.items.length);
+    const group = adaptTemplateItems(getTemplate('packing-group')!, context);
+    expect(qty(group, 'Multiprises')).toBe(3);
   });
 });
