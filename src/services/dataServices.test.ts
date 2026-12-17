@@ -70,6 +70,20 @@ describe('listes', () => {
     expect(items.every((item) => !item.done && item.addedBy === 'me')).toBe(true);
   });
 
+  it('valise sur mesure : quantités selon la durée, saison et activités ; jamais pour une to-do', async () => {
+    const packing = { days: 3, nights: 2, seasons: ['winter' as const], activities: ['nightlife' as const] };
+    const list = await checklists.createChecklist({ ...input, packing }, 'me');
+    const items = db.list('checklistItems', (item) => item.checklistId === list.id);
+    expect(items.find((item) => item.label === 'T-shirts')?.quantity).toBe(3);
+    expect(items.some((item) => item.label === 'Bonnet')).toBe(true);
+    expect(items.some((item) => item.label === 'Bouchons d’oreilles')).toBe(true);
+    const todo = await checklists.createChecklist(
+      { ...input, kind: 'todo', templateKey: 'todo-departure', packing },
+      'me',
+    );
+    expect(db.list('checklistItems', (item) => item.checklistId === todo.id).some((item) => item.label === 'Bonnet')).toBe(false);
+  });
+
   it('refuse une personne extérieure au voyage et un titre vide', async () => {
     await expectError(checklists.createChecklist(input, 'intrus'), 'forbidden');
     await expectError(checklists.createChecklist({ ...input, title: '   ' }, 'me'), 'invalid');

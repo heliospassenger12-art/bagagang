@@ -212,6 +212,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
   des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
   non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
+- Valise sur mesure (`src/domain/packingPlan.ts`, `usePackingContext`, `createChecklist({ packing })`) : le modèle
+  du type de voyage est proposé d'abord ; ses quantités suivent le nombre de jours (`per`/`max` des modèles, lessive au-delà
+  d'une semaine), puis on ajoute saison (mois des dates ; pays chauds toute l'année) et activités (goûts de la personne
+  et étapes du planning qu'elle voit ET où elle va), sans doublon. Les raisons sont affichées avant de créer la liste.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

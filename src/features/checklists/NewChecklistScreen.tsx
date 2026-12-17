@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { templatesFor } from '@/domain/checklistTemplates';
+import { adaptPackingItems, type PackingContext } from '@/domain/packingPlan';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -11,6 +12,8 @@ import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { createChecklist } from '@/services/checklists';
 import { haptics } from '@/services/haptics';
+
+import { usePackingContext } from './usePackingContext';
 import {
   a11yState,
   Button,
@@ -42,11 +45,22 @@ function defaultBlankTitle(kind: ChecklistKind): string {
   return kind === 'packing' ? t('checklists.create.defaultPacking') : t('checklists.create.defaultTodo');
 }
 
+/** « 5 nuits · hiver · randonnée, plage » : ce qui a servi à adapter la valise. */
+function packingReasons(context: PackingContext): string {
+  const parts = [
+    context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights),
+    context.seasons.map((season) => t(`checklists.create.seasons.${season}`)).join(' / '),
+    context.activities.map((activity) => t(`checklists.create.activities.${activity}`)).join(', '),
+  ];
+  return parts.filter((part) => part.length > 0).join(' · ');
+}
+
 function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, members } = ctx;
   const theme = useTheme();
   const { colors, spacing } = theme;
   const toast = useToast();
+  const packing = usePackingContext(ctx);
 
   const [kind, setKind] = useState<ChecklistKind>('packing');
   const templates = useMemo(() => templatesFor(kind, trip.type), [kind, trip.type]);
@@ -89,7 +103,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     }
     setSaving(true);
     try {
-      const list = await createChecklist({ tripId, title, kind, templateKey, share }, me.id);
+      const list = await createChecklist({ tripId, title, kind, templateKey, share, packing }, me.id);
       haptics.success();
       // `replace` : le bouton retour de la liste ramène à l'onglet, pas à ce formulaire.
       router.replace(`/trip/${tripId}/list/${list.id}`);
@@ -205,7 +219,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
                 kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
                 template.title,
                 template.description,
-                template.items.length,
+                kind === 'packing' ? adaptPackingItems(template.items, packing).length : template.items.length,
                 index === 0 && template.tripType !== null && template.tripType === trip.type,
               ),
             )}
@@ -218,6 +232,23 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
               false,
             )}
           </View>
+          {kind === 'packing' && templateKey !== null && packing ? (
+            <View
+              accessible
+              accessibilityLabel={t('checklists.create.adaptedA11y', { reasons: packingReasons(packing) })}
+              style={[styles.adapted, { gap: spacing.sm, marginTop: spacing.xs }]}
+              testID="list-adapted">
+              <Icon name="sparkles-outline" size={18} tone="primary" />
+              <View style={styles.flex}>
+                <Text variant="footnote" weight="semibold" tone="primary">
+                  {t('checklists.create.adapted')}
+                </Text>
+                <Text variant="footnote" tone="secondary">
+                  {packingReasons(packing)}
+                </Text>
+              </View>
+            </View>
+          ) : null}
         </View>
 
         <TextField
@@ -278,6 +309,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
 }
 
 const styles = StyleSheet.create({
+  adapted: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
   shrink: { flexShrink: 1 },
   choice: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, minHeight: 64 },

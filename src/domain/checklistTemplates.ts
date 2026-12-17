@@ -7,7 +7,14 @@ import type { ChecklistCategory, ChecklistKind, TripType } from './types';
 export interface TemplateItem {
   label: string;
   category: ChecklistCategory;
+  /** Quantité par défaut (voyage d'environ une semaine, ou dates inconnues). */
   quantity?: number;
+  /**
+   * Quantité qui suit la durée du voyage : une pièce tous les `per` jours, jamais plus de `max`
+   * (au-delà, on compte sur une lessive). Voir `adaptPackingItems` (src/domain/packingPlan.ts).
+   */
+  per?: number;
+  max?: number;
 }
 
 export interface ChecklistTemplate {
@@ -32,10 +39,15 @@ export const CATEGORY_ORDER: ChecklistCategory[] = [
   'misc',
 ];
 
-function of(category: ChecklistCategory, labels: (string | [string, number])[]): TemplateItem[] {
-  return labels.map((entry) =>
-    typeof entry === 'string' ? { label: entry, category } : { label: entry[0], category, quantity: entry[1] },
-  );
+/** Une ligne : texte seul, [texte, quantité], ou [texte, quantité, une tous les N jours, maximum]. */
+type Entry = string | [string, number] | [string, number, number, number];
+
+function of(category: ChecklistCategory, labels: Entry[]): TemplateItem[] {
+  return labels.map((entry) => {
+    if (typeof entry === 'string') return { label: entry, category };
+    const [label, quantity, per, max] = entry;
+    return per === undefined ? { label, category, quantity } : { label, category, quantity, per, max };
+  });
 }
 
 const DOCUMENTS = of('documents', [
@@ -74,11 +86,11 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     items: [
       ...DOCUMENTS,
       ...of('clothes', [
-        ['Maillots de bain', 2],
-        ['T-shirts', 5],
-        ['Shorts', 3],
+        ['Maillots de bain', 2, 3, 3],
+        ['T-shirts', 5, 1, 7],
+        ['Shorts', 3, 3, 3],
         'Robe ou tenue légère pour le soir',
-        ['Sous-vêtements', 7],
+        ['Sous-vêtements', 7, 1, 8],
         'Pull léger pour le soir',
         'Tongs ou sandales',
         'Chaussures confortables',
@@ -110,10 +122,10 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     items: [
       ...DOCUMENTS,
       ...of('clothes', [
-        ['Maillots de bain', 2],
-        ['T-shirts', 5],
-        ['Shorts', 3],
-        ['Sous-vêtements', 7],
+        ['Maillots de bain', 2, 3, 3],
+        ['T-shirts', 5, 1, 7],
+        ['Shorts', 3, 3, 3],
+        ['Sous-vêtements', 7, 1, 8],
         'Coupe-vent imperméable',
         'Pull chaud pour le soir',
         'Chaussures de pont (semelle claire, qui ne glisse pas)',
@@ -149,10 +161,10 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...of('clothes', [
         'Veste de ski',
         'Pantalon de ski',
-        ['Sous-vêtements thermiques', 2],
-        ['Polaires ou pulls chauds', 2],
-        ['Chaussettes de ski', 4],
-        ['Sous-vêtements', 7],
+        ['Sous-vêtements thermiques', 2, 3, 3],
+        ['Polaires ou pulls chauds', 2, 3, 3],
+        ['Chaussettes de ski', 4, 2, 4],
+        ['Sous-vêtements', 7, 1, 8],
         'Bonnet',
         'Gants ou moufles',
         'Tour de cou',
@@ -186,11 +198,11 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...DOCUMENTS,
       ...of('documents', ['Billets de musées ou de visites réservés']),
       ...of('clothes', [
-        ['T-shirts ou hauts', 4],
-        ['Pantalons ou jupes', 2],
+        ['T-shirts ou hauts', 4, 1, 7],
+        ['Pantalons ou jupes', 2, 3, 3],
         'Tenue pour le restaurant',
-        ['Sous-vêtements', 5],
-        ['Chaussettes', 5],
+        ['Sous-vêtements', 5, 1, 8],
+        ['Chaussettes', 5, 1, 8],
         'Veste ou imperméable',
         'Chaussures de marche confortables',
         'Pull ou gilet',
@@ -219,10 +231,10 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     items: [
       ...of('documents', ['Carte d’identité', 'Billets (train, avion)', 'Carte bancaire', 'Réservation de l’hébergement']),
       ...of('clothes', [
-        ['T-shirts ou hauts', 2],
+        ['T-shirts ou hauts', 2, 1, 7],
         'Pantalon',
-        ['Sous-vêtements', 3],
-        ['Chaussettes', 3],
+        ['Sous-vêtements', 3, 1, 8],
+        ['Chaussettes', 3, 1, 8],
         'Pull ou veste',
         'Pyjama',
         'Chaussures confortables',
@@ -242,10 +254,10 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     items: [
       ...DOCUMENTS,
       ...of('clothes', [
-        ['Hauts', 4],
-        ['Bas', 2],
-        ['Sous-vêtements', 5],
-        ['Chaussettes', 5],
+        ['Hauts', 4, 1, 7],
+        ['Bas', 2, 3, 3],
+        ['Sous-vêtements', 5, 1, 8],
+        ['Chaussettes', 5, 1, 8],
         'Veste',
         'Pyjama',
         'Chaussures confortables',
