@@ -104,7 +104,7 @@
  },
  "AJA": {
   "code": "AJA",
-  "website": "https://www.ajaccio.aeroport.fr/",
+  "website": "https://ajaccio-aeroport.cci.corsica/",
   "sources": [],
   "phone": null,
   "parking": null,
@@ -523,7 +523,7 @@
  },
  "BIA": {
   "code": "BIA",
-  "website": "https://www.bastia.aeroport.fr/",
+  "website": "https://bastia-aeroport.cci.corsica/",
   "sources": [],
   "phone": null,
   "parking": null,
@@ -862,13 +862,76 @@
  "BRU": {
   "code": "BRU",
   "website": "https://www.brusselsairport.be/fr",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "sources": [
+   "https://www.brusselsairport.be/fr/passengers/access-parking/bus",
+   "https://www.brusselsairport.be/fr/passengers/access-parking/drive-or-rent-a-car",
+   "https://www.brusselsairport.be/fr/passengers/access-parking/rental-cars/rental-cars",
+   "https://www.brusselsairport.be/fr/passengers/access-parking/taxi-and-limousine-services",
+   "https://www.brusselsairport.be/fr/passengers/access-parking/train",
+   "https://www.brusselsairport.be/fr/passengers/contact"
+  ],
+  "phone": {
+   "value": "+32 2 620 91 40",
+   "file": "pages/contact.txt",
+   "quote": "Nous vous y accueillons tous les jours de 6h00 à 21h00. Formulaire de contact +3226209140"
+  },
+  "parking": {
+   "url": "https://www.brusselsairport.be/fr/passengers/access-parking/drive-or-rent-a-car/parking",
+   "fr": "Les parkings P1, P2 et P3 sont à quelques minutes à pied des halls, à partir de 5 € de l'heure, sans réservation.",
+   "file": "pages/parking.txt",
+   "quote": "Les parkings P1, P2 et P3 se trouvent à seulement quelques minutes à pied des halls des arrivées et des départs. Les tarifs commencent à seulement 5 € de l'heure"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Train SNCB vers le centre de Bruxelles",
+    "operator": "SNCB",
+    "to": "Bruxelles-Central",
+    "price": null,
+    "duration": "environ 18 minutes",
+    "url": "https://www.brusselsairport.be/fr/passengers/access-parking/train",
+    "fr": "La gare est sous le terminal (niveau -1) ; six trains directs par heure vers Bruxelles-Nord, Central et Midi.",
+    "file": "pages/train.txt",
+    "quote": "Des trains directs et fréquents (six par heure) relient Brussels Airport à Bruxelles-Central, -Nord et -Midi. Le trajet vers Bruxelles-Central dure environ 18 minutes."
+   },
+   {
+    "kind": "bus",
+    "name": "Airport Line (bus 12)",
+    "operator": "STIB/MIVB",
+    "to": "Bruxelles, quartier européen (Schuman, Luxembourg)",
+    "price": null,
+    "duration": null,
+    "url": "https://www.brusselsairport.be/fr/passengers/access-parking/bus",
+    "fr": "Le bus 12 part de la gare routière (niveau 0, à 100 m du hall des arrivées) et va directement au quartier européen.",
+    "file": "pages/bus.txt",
+    "quote": "Prenez l’Airport Line (bus 12) de la STIB/MIVB. Elle vous conduit directement au quartier européen, avec des arrêts tels que Schuman, Maalbeek et Luxembourg."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus de nuit N62",
+    "operator": "De Lijn",
+    "to": "Schaerbeek, Evere, Diegem, Zaventem",
+    "price": null,
+    "duration": null,
+    "url": "https://www.brusselsairport.be/fr/passengers/access-parking/bus",
+    "fr": "La nuit, la ligne N62 de De Lijn circule environ toutes les 30 minutes entre 00h55 et 04h45.",
+    "file": "pages/bus.txt",
+    "quote": "Le bus de nuit de De Lijn ( ligne N62 ) circule entre 00h55 et 04h45, environ toutes les 30 minutes. Il dessert notamment Schaerbeek, Evere, Diegem et le centre de Zaventem."
+   }
+  ],
+  "taxi": {
+   "fr": "Les taxis officiels attendent à la sortie du hall des arrivées, sans réservation ; ils ont une plaque avec un « T ».",
+   "price": null,
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Nos taxis officiels vous attendent à la sortie du hall des arrivées. Pas besoin de réserver à l'avance."
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Tous les loueurs (Avis, Europcar, Hertz, Sixt…) sont dans le bâtiment Car Rental, à quelques pas du terminal : suivre les panneaux « Car Rental ».",
+   "file": "pages/location.txt",
+   "quote": "Toutes les sociétés se situent dans le bâtiment Car Rental, à quelques pas du terminal."
+  }
  },
  "BSL": {
   "code": "BSL",
@@ -1558,13 +1621,80 @@
  "FCO": {
   "code": "FCO",
   "website": "https://www.adr.it/",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
-  "rideHailing": null,
-  "carRental": null
+  "sources": [
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/car-rental",
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-bus",
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-parking",
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-to-and-from",
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train",
+   "https://www.adr.it/en/web/aeroporti-di-roma-en/taxi"
+  ],
+  "phone": {
+   "value": "+39 06 65951",
+   "file": "pages/to-and-from.txt",
+   "quote": "Le seul numéro présent est le numéro de la société, +39 06 65951."
+  },
+  "parking": {
+   "url": "https://easyparking.adr.it",
+   "fr": "Plus de 19 000 places, parkings toujours ouverts ; réservation en ligne sur easy Parking (moins cher qu'au guichet).",
+   "file": "pages/parking.txt",
+   "quote": "easy Parking has a wide range of services, tailored for any request, with over 19,000 car parking spaces"
+  },
+  "transfers": [
+   {
+    "kind": "train",
+    "name": "Leonardo Express",
+    "operator": "Trenitalia",
+    "to": "Rome, gare Termini",
+    "price": "14 €",
+    "duration": "32 min",
+    "url": "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train",
+    "fr": "Train direct sans arrêt vers Roma Termini, un départ toutes les 15 minutes ; billets sur le site Trenitalia ou aux bornes de la gare.",
+    "file": "pages/train.txt",
+    "quote": "The journey takes 32 minutes, with departures every 15 minutes.\"\n- \"The service runs from Roma Termini from 04:50 to 23:05 and from Fiumicino Airport from 05:38 to 23:27.\"\n- Price: \"The Leonardo Express ticket price indicated by Trenitalia is €14."
+   },
+   {
+    "kind": "train",
+    "name": "Train régional FL1",
+    "operator": "Trenitalia",
+    "to": "Rome, gares Tiburtina et Ostiense",
+    "price": null,
+    "duration": null,
+    "url": "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train",
+    "fr": "Train régional FL1 : toutes les 15 minutes en semaine, toutes les 30 minutes le week-end et les jours fériés.",
+    "file": "pages/train.txt",
+    "quote": "Departures are scheduled every 15 minutes on working days and every 30 minutes on weekends and holidays."
+   },
+   {
+    "kind": "bus",
+    "name": "Bus vers Roma Termini (SIT, T.A.M., Terravision…)",
+    "operator": "COTRAL, Rome Airport Bus – Schiaffini, SIT Bus Shuttle, T.A.M. Bus, Terravision",
+    "to": "Rome, gare Termini",
+    "price": null,
+    "duration": null,
+    "url": "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-bus",
+    "fr": "Plusieurs compagnies de bus vont à Roma Termini : SIT Bus Shuttle quai 16, T.A.M. Bus quai 17, Terravision quai 18 ; tarifs sur le site de chaque compagnie.",
+    "file": "pages/bus.txt",
+    "quote": "SIT Bus Shuttle from stand 16, T.A.M. Bus from stand 17 and Terravision from stand 18."
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis au niveau Arrivées des terminaux 1 et 3 ; forfait de 55 € pour le centre de Rome (dans les murs Auréliens), suppléments inclus.",
+   "price": "55 €",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "Rome city centre, within the Aurelian Walls: €55.00"
+  },
+  "rideHailing": {
+   "fr": "Les VTC (NCC) doivent être réservés à l'avance ; seuls les taxis prennent des clients à la station.",
+   "file": "pages/taxi.txt",
+   "quote": "The NCC service must be requested in advance\" \"and is not an alternative to the taxi service, which remains the only service accessible directly from the taxi rank."
+  },
+  "carRental": {
+   "fr": "Comptoirs des loueurs dans l'Office Tower 2, relié aux terminaux par des tunnels piétons ; voitures à prendre au parking à étages.",
+   "file": "pages/car-rental.txt",
+   "quote": "The car rental desks at Fiumicino Airport are located in Office Tower 2."
+  }
  },
  "FLR": {
   "code": "FLR",
@@ -3617,9 +3747,16 @@
  "NTE": {
   "code": "NTE",
   "website": "https://www.nantes.aeroport.fr/",
-  "sources": [],
+  "sources": [
+   "https://www.nantes.aeroport.fr/sites/default/files/2026-01/Brochure%20tarifs%20parkings%202026.pdf"
+  ],
   "phone": null,
-  "parking": null,
+  "parking": {
+   "url": "https://www.nantes.aeroport.fr/fr/parking-acces/reserver-parking",
+   "fr": "Parkings P1 couvert (accès direct à l'aérogare), P3 et P2-P4-P5-P6 de proximité, P7-P8-P9 éco pour les longues durées ; ex. 45 min au P2 = 7,10 €.",
+   "file": "pages/parking-tarifs-2026.txt",
+   "quote": "Par exemple, pour 45 min sur le parking P2 PROXIMITE, le coût de stationnement sera de 7,10€ soit les 10 premières minutes à 4,70 €"
+  },
   "transfers": [],
   "taxi": null,
   "rideHailing": null,
@@ -5016,13 +5153,63 @@
  "ZAG": {
   "code": "ZAG",
   "website": "https://www.zagreb-airport.hr/en",
-  "sources": [],
-  "phone": null,
-  "parking": null,
-  "transfers": [],
-  "taxi": null,
+  "sources": [
+   "https://www.zagreb-airport.hr/en/passengers/need-help/important-contacts-121/121",
+   "https://www.zagreb-airport.hr/en/passengers/parking-36/public-car-park/93",
+   "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-bus/89",
+   "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-taxi/90",
+   "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/rent-a-car-936/936"
+  ],
+  "phone": {
+   "value": "+385 1 4562 170",
+   "file": "pages/contacts.txt",
+   "quote": "Airport Information\nTel: +385 1 4562 170"
+  },
+  "parking": {
+   "url": "https://www.zagreb-airport.hr/en/passengers/parking-36/public-car-park/93",
+   "fr": "Parking public de plus de 800 places devant le terminal : 3,80 € jusqu'à 1 h, 24,00 € de 12 à 24 h, puis 13,00 € par jour supplémentaire.",
+   "file": "pages/parking.txt",
+   "quote": "Up to 1 hour | 3,80 € | 3,80 €\nFrom 12 to 24 hours | 24,00 € | 24,00 €\nFrom 1st day each additional day | 13,00 € | 13,00 €"
+  },
+  "transfers": [
+   {
+    "kind": "bus",
+    "name": "Navette Pleso Prijevoz",
+    "operator": "Pleso Prijevoz",
+    "to": "Zagreb, gare routière centrale (Zagreb Central Bus Station)",
+    "price": null,
+    "duration": "35-40 min",
+    "url": "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-bus/89",
+    "fr": "Navette régulière entre l'aéroport et la gare routière centrale de Zagreb (35 à 40 min) ; Pleso Prijevoz relie aussi l'aéroport à Rijeka.",
+    "file": "pages/bus.txt",
+    "quote": "Pleso Prijevoz also operates regular shuttle bus service between Zagreb Airport and Rijeka.\nThe ride duration: 35-40 minutes"
+   },
+   {
+    "kind": "bus",
+    "name": "Bus ZET ligne 290",
+    "operator": "ZET",
+    "to": "Zagreb, place Kvaternik (Kvaternik Square)",
+    "price": null,
+    "duration": "45-50 min",
+    "url": "https://www.zet.hr/UserDocsImages/Autobusne%20linije%20-%20rasporedi/290.pdf?vel=48922",
+    "fr": "Bus urbain 290 entre la place Kvaternik et Velika Gorica, avec arrêt à l'aéroport dans les deux sens (45 à 50 min).",
+    "file": "pages/bus.txt",
+    "quote": "Bus line 290 operates between Kvaternik Square and Velika Gorica, with a stop at Zagreb Airport in each direction.\nThe ride duration: 45-50 minutes"
+   }
+  ],
+  "taxi": {
+   "fr": "Taxis (Taxi Gorica, sous contrat avec l'aéroport) au rez-de-chaussée, près de la zone Meet & Greet des arrivées ; forfait maximum 35,00 € pour le centre de Zagreb.",
+   "price": "35,00 €",
+   "phone": null,
+   "file": "pages/taxi.txt",
+   "quote": "ZAG - CENTAR 16 km 35,00 € 35,00 €"
+  },
   "rideHailing": null,
-  "carRental": null
+  "carRental": {
+   "fr": "Loueurs en emplacements premium (Sixt, OK Mobility, Alamo/National/Enterprise, Avis/Budget/Payless) et aux comptoirs (Hertz, Europcar, etc.).",
+   "file": "pages/rent-a-car.txt",
+   "quote": "Rent-a-car service is available for all passengers.\nPremium location East - SIXT rent a car / FLIZZR"
+  }
  },
  "ZRH": {
   "code": "ZRH",

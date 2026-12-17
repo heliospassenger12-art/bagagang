@@ -16,10 +16,11 @@ Méthode :
 | Capitales : Berlin, Vienne, Berne, Londres-Heathrow, Londres-Gatwick, Dublin, Oslo, Stockholm, Helsinki, Reykjavik (Keflavík), Tallinn, Prague, Budapest, Ljubljana, Sarajevo, Podgorica, Tirana, Bucarest, Malte, Larnaca (Chypre), Luxembourg | Infos vérifiées (parfois partielles : un site ne publie pas tout) |
 | Grandes villes : Francfort, Munich, Hambourg, Düsseldorf, Cologne-Bonn, Göteborg, Manchester, Zurich, Bruxelles-Charleroi, Eindhoven, Cracovie, Bologne, Florence, Pise, Catane, Naples (partiel), Malaga, Palma, Valence, Séville, Alicante, Bilbao, Thessalonique, Istanbul | Infos vérifiées (parfois partielles) |
 | Milan-Malpensa, Milan-Linate, Split (16 décembre, lecteur web : citations exactes en anglais vérifiées) | Infos vérifiées (partielles)|
+| Bruxelles, Rome-Fiumicino, Zagreb (partiel), Nantes (parkings seulement, brochure PDF officielle) — 17 décembre, lecteur web | Infos vérifiées |
 | Stuttgart, Édimbourg, Birmingham, Venise, Porto, Faro | Site protégé contre les lecteurs automatiques : rien recopié |
 | Dubrovnik | Site injoignable (certificat ou connexion coupée) : rien recopié |
-| Paris-CDG, Paris-Orly, Bruxelles, Rome-Fiumicino, Lisbonne, Nantes, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
-| Ajaccio, Bastia, Zagreb, Sofia | Connexion refusée ou coupée par le site : rien recopié |
+| Paris-CDG, Paris-Orly, Lisbonne, Amsterdam, Copenhague, Riga, Bratislava, Belgrade, Athènes | Site protégé contre les lecteurs automatiques : rien recopié |
+| Ajaccio, Bastia, Sofia | Connexion refusée ou coupée par le site : rien recopié |
 | Vilnius, Varsovie | Refusés par le réseau de l'environnement cloud : rien recopié |
 | Chișinău | Site officiel en erreur (page introuvable) : rien recopié |
 | Skopje | Le site n'affiche son texte qu'avec JavaScript : rien recopié |
@@ -40,3 +41,10 @@ Saint-Marin, Vatican et Monaco (pas d'aéroport ; Monaco est desservi par Nice).
 Pour les aéroports manquants : recopier à la main depuis leur site, ou réessayer plus tard. Rome, Paris, Lisbonne et
 Barcelone ont aussi les options du catalogue « Comment se déplacer ici ? ».
 Mettre à jour une fois par an (les tarifs changent) : relancer la lecture, `verify.py`, `gen.py`, et la date `checkedAt`.
+
+Nouvel essai le 17 décembre 2026 (lecteur web) sur les 28 aéroports sans infos : 4 réussis (ci-dessus). Les 24 autres
+refusent toujours les lecteurs automatiques (Paris, Amsterdam, Lisbonne, Porto, Faro, Venise, Stuttgart, Édimbourg,
+Birmingham, Copenhague, Riga, Bratislava, Athènes, Belgrade, Skopje), ou leur site n'est pas joignable depuis
+l'environnement cloud (Ajaccio et Bastia : ajaccio-aeroport.cci.corsica, bastia-aeroport.cci.corsica ; Vilnius,
+Varsovie, Dubrovnik : dbv.hr ; Sofia : sof-connect.com ; Pristina : exploitant non confirmé), ou le site est en erreur
+(Chișinău). Ces aéroports gardent l'estimation de trajet et les liens de recherche, sans infos officielles.

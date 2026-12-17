@@ -1,6 +1,7 @@
 /**
- * Infos OFFICIELLES des aéroports, recopiées depuis leurs sites les 15 et 16 décembre 2026
- * (Milan-Malpensa, Milan-Linate et Split : pages lues par le lecteur web, citations exactes vérifiées).
+ * Infos OFFICIELLES des aéroports, recopiées depuis leurs sites du 15 au 17 décembre 2026
+ * (Milan-Malpensa, Milan-Linate et Split le 16, Rome-Fiumicino, Zagreb, Bruxelles et Nantes le 17 :
+ * pages lues par le lecteur web, citations exactes vérifiées).
  * Fichier GÉNÉRÉ : chaque prix, durée ou numéro a été retrouvé mot pour mot sur la page source
  * (`sources`). Ne rien ajouter de mémoire : relire le site officiel et mettre à jour `checkedAt`.
  */
@@ -179,6 +180,24 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     sources: ["https://www.bernairport.ch/fr/besuchen/parkieren-transport/oeffentlicher-verkehr", "https://www.bernairport.ch/fr/besuchen/parkieren-transport/parking", "https://www.bernairport.ch/fr/reisen/alles-rund-um-den-flug/services"],
   },
   {
+    code: "BRU",
+    website: "https://www.brusselsairport.be/fr",
+    phoneLabel: "+32 2 620 91 40",
+    phoneDial: "+3226209140",
+    parkingUrl: "https://www.brusselsairport.be/fr/passengers/access-parking/drive-or-rent-a-car/parking",
+    parkingNote: "Les parkings P1, P2 et P3 sont à quelques minutes à pied des halls, à partir de 5 € de l'heure, sans réservation.",
+    transfers: [
+      {kind: "train", name: "Train SNCB vers le centre de Bruxelles", operator: "SNCB", to: "Bruxelles-Central", price: null, duration: "environ 18 min", summary: "La gare est sous le terminal (niveau -1) ; six trains directs par heure vers Bruxelles-Nord, Central et Midi.", url: "https://www.brusselsairport.be/fr/passengers/access-parking/train" },
+      {kind: "bus", name: "Airport Line (bus 12)", operator: "STIB/MIVB", to: "Bruxelles, quartier européen (Schuman, Luxembourg)", price: null, duration: null, summary: "Le bus 12 part de la gare routière (niveau 0, à 100 m du hall des arrivées) et va directement au quartier européen.", url: "https://www.brusselsairport.be/fr/passengers/access-parking/bus" },
+      {kind: "bus", name: "Bus de nuit N62", operator: "De Lijn", to: "Schaerbeek, Evere, Diegem, Zaventem", price: null, duration: null, summary: "La nuit, la ligne N62 de De Lijn circule environ toutes les 30 minutes entre 00h55 et 04h45.", url: "https://www.brusselsairport.be/fr/passengers/access-parking/bus" },
+    ],
+    taxi: { summary: "Les taxis officiels attendent à la sortie du hall des arrivées, sans réservation ; ils ont une plaque avec un « T ».", price: null, phoneLabel: null, phoneDial: null },
+    rideHailing: null,
+    carRental: "Tous les loueurs (Avis, Europcar, Hertz, Sixt…) sont dans le bâtiment Car Rental, à quelques pas du terminal : suivre les panneaux « Car Rental ».",
+    checkedAt: '2026-12-17',
+    sources: ["https://www.brusselsairport.be/fr/passengers/access-parking/bus", "https://www.brusselsairport.be/fr/passengers/access-parking/drive-or-rent-a-car", "https://www.brusselsairport.be/fr/passengers/access-parking/rental-cars/rental-cars", "https://www.brusselsairport.be/fr/passengers/access-parking/taxi-and-limousine-services", "https://www.brusselsairport.be/fr/passengers/access-parking/train", "https://www.brusselsairport.be/fr/passengers/contact"],
+  },
+  {
     code: "BSL",
     website: "https://www.euroairport.com/",
     phoneLabel: "+33 (0)3 89 90 31 11",
@@ -325,6 +344,24 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     carRental: "Les comptoirs des loueurs (Avis, Enterprise, Europcar, Hertz, Sixt) sont dans le terminal, avec un parking dédié aux voitures de location.",
     checkedAt: '2026-12-15',
     sources: ["https://www.eindhovenairport.nl/en/by-taxi", "https://www.eindhovenairport.nl/en/car-rental", "https://www.eindhovenairport.nl/en/contact-us", "https://www.eindhovenairport.nl/en/parking-facilities", "https://www.eindhovenairport.nl/en/public-transport"],
+  },
+  {
+    code: "FCO",
+    website: "https://www.adr.it/",
+    phoneLabel: "+39 06 65951",
+    phoneDial: "+390665951",
+    parkingUrl: "https://easyparking.adr.it",
+    parkingNote: "Plus de 19 000 places, parkings toujours ouverts ; réservation en ligne sur easy Parking (moins cher qu'au guichet).",
+    transfers: [
+      {kind: "train", name: "Leonardo Express", operator: "Trenitalia", to: "Rome, gare Termini", price: "14 €", duration: "32 min", summary: "Train direct sans arrêt vers Roma Termini, un départ toutes les 15 minutes ; billets sur le site Trenitalia ou aux bornes de la gare.", url: "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train" },
+      {kind: "train", name: "Train régional FL1", operator: "Trenitalia", to: "Rome, gares Tiburtina et Ostiense", price: null, duration: null, summary: "Train régional FL1 : toutes les 15 minutes en semaine, toutes les 30 minutes le week-end et les jours fériés.", url: "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train" },
+      {kind: "bus", name: "Bus vers Roma Termini (SIT, T.A.M., Terravision…)", operator: "COTRAL, Rome Airport Bus – Schiaffini, SIT Bus Shuttle, T.A.M. Bus, Terravision", to: "Rome, gare Termini", price: null, duration: null, summary: "Plusieurs compagnies de bus vont à Roma Termini : SIT Bus Shuttle quai 16, T.A.M. Bus quai 17, Terravision quai 18 ; tarifs sur le site de chaque compagnie.", url: "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-bus" },
+    ],
+    taxi: { summary: "Taxis au niveau Arrivées des terminaux 1 et 3 ; forfait de 55 € pour le centre de Rome (dans les murs Auréliens), suppléments inclus.", price: "55 €", phoneLabel: null, phoneDial: null },
+    rideHailing: "Les VTC (NCC) doivent être réservés à l'avance ; seuls les taxis prennent des clients à la station.",
+    carRental: "Comptoirs des loueurs dans l'Office Tower 2, relié aux terminaux par des tunnels piétons ; voitures à prendre au parking à étages.",
+    checkedAt: '2026-12-17',
+    sources: ["https://www.adr.it/en/web/aeroporti-di-roma-en/car-rental", "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-bus", "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-parking", "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-to-and-from", "https://www.adr.it/en/web/aeroporti-di-roma-en/pax-fco-train", "https://www.adr.it/en/web/aeroporti-di-roma-en/taxi"],
   },
   {
     code: "FLR",
@@ -808,6 +845,21 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     sources: ["https://www.nice.aeroport.fr/acces/taxis", "https://www.nice.aeroport.fr/acces/trains", "https://www.nice.aeroport.fr/acces/transports-en-commun", "https://www.nice.aeroport.fr/contact", "https://www.nice.aeroport.fr/services/location-de-voiture/", "https://www.nice.aeroport.fr/services/parking"],
   },
   {
+    code: "NTE",
+    website: "https://www.nantes.aeroport.fr/",
+    phoneLabel: null,
+    phoneDial: null,
+    parkingUrl: "https://www.nantes.aeroport.fr/fr/parking-acces/reserver-parking",
+    parkingNote: "Parkings P1 couvert (accès direct à l'aérogare), P3 et P2-P4-P5-P6 de proximité, P7-P8-P9 éco pour les longues durées ; ex. 45 min au P2 = 7,10 €.",
+    transfers: [
+    ],
+    taxi: null,
+    rideHailing: null,
+    carRental: null,
+    checkedAt: '2026-12-17',
+    sources: ["https://www.nantes.aeroport.fr/sites/default/files/2026-01/Brochure%20tarifs%20parkings%202026.pdf"],
+  },
+  {
     code: "OSL",
     website: "https://www.avinor.no/en/airport/oslo/",
     phoneLabel: null,
@@ -1115,6 +1167,23 @@ export const AIRPORT_INFO: readonly AirportInfo[] = [
     carRental: "Loueurs (Avis, Enterprise, Europcar, Goldcar-InterRent, Hertz, Ok Mobility, Sixt…) au niveau 0, véhicules au parking P1.",
     checkedAt: '2026-12-15',
     sources: ["https://www.aena.es/en/valencia/airports-services/car-hire.html", "https://www.aena.es/en/valencia/arriving/bus.html", "https://www.aena.es/en/valencia/como-llegar/taxi.html", "https://www.aena.es/en/valencia/como-llegar/underground.html", "https://www.aena.es/en/valencia/get-to-know-us/contact.html", "https://www.aena.es/en/valencia/parking/airport-parking.html"],
+  },
+  {
+    code: "ZAG",
+    website: "https://www.zagreb-airport.hr/en",
+    phoneLabel: "+385 1 4562 170",
+    phoneDial: "+38514562170",
+    parkingUrl: "https://www.zagreb-airport.hr/en/passengers/parking-36/public-car-park/93",
+    parkingNote: "Parking public de plus de 800 places devant le terminal : 3,80 € jusqu'à 1 h, 24,00 € de 12 à 24 h, puis 13,00 € par jour supplémentaire.",
+    transfers: [
+      {kind: "bus", name: "Navette Pleso Prijevoz", operator: "Pleso Prijevoz", to: "Zagreb, gare routière centrale (Zagreb Central Bus Station)", price: null, duration: "35 à 40 min", summary: "Navette régulière entre l'aéroport et la gare routière centrale de Zagreb (35 à 40 min) ; Pleso Prijevoz relie aussi l'aéroport à Rijeka.", url: "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-bus/89" },
+      {kind: "bus", name: "Bus ZET ligne 290", operator: "ZET", to: "Zagreb, place Kvaternik (Kvaternik Square)", price: null, duration: "45 à 50 min", summary: "Bus urbain 290 entre la place Kvaternik et Velika Gorica, avec arrêt à l'aéroport dans les deux sens (45 à 50 min).", url: "https://www.zet.hr/UserDocsImages/Autobusne%20linije%20-%20rasporedi/290.pdf?vel=48922" },
+    ],
+    taxi: { summary: "Taxis (Taxi Gorica, sous contrat avec l'aéroport) au rez-de-chaussée, près de la zone Meet & Greet des arrivées ; forfait maximum 35,00 € pour le centre de Zagreb.", price: "35,00 €", phoneLabel: null, phoneDial: null },
+    rideHailing: null,
+    carRental: "Loueurs en emplacements premium (Sixt, OK Mobility, Alamo/National/Enterprise, Avis/Budget/Payless) et aux comptoirs (Hertz, Europcar, etc.).",
+    checkedAt: '2026-12-17',
+    sources: ["https://www.zagreb-airport.hr/en/passengers/need-help/important-contacts-121/121", "https://www.zagreb-airport.hr/en/passengers/parking-36/public-car-park/93", "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-bus/89", "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-taxi/90", "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/rent-a-car-936/936"],
   },
   {
     code: "ZRH",

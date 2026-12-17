@@ -27,7 +27,7 @@ def frprice(v):
 def js(v): return json.dumps(v, ensure_ascii=False)
 def clean(s):
     return re.sub(r'\s+', ' ', s).strip() if isinstance(s, str) else s
-lines = ['/**', ' * Infos OFFICIELLES des aéroports, recopiées depuis leurs sites les 15 et 16 décembre 2026\n * (Milan-Malpensa, Milan-Linate et Split : pages lues par le lecteur web, citations exactes vérifiées).',
+lines = ['/**', ' * Infos OFFICIELLES des aéroports, recopiées depuis leurs sites du 15 au 17 décembre 2026\n * (Milan-Malpensa, Milan-Linate et Split le 16, Rome-Fiumicino, Zagreb, Bruxelles et Nantes le 17 :\n * pages lues par le lecteur web, citations exactes vérifiées).',
          ' * Fichier GÉNÉRÉ : chaque prix, durée ou numéro a été retrouvé mot pour mot sur la page source',
          ' * (`sources`). Ne rien ajouter de mémoire : relire le site officiel et mettre à jour `checkedAt`.', ' */',
          "import type { AirportInfo } from '@/domain/airportInfo';", '', 'export const AIRPORT_INFO: readonly AirportInfo[] = [']
@@ -54,7 +54,7 @@ for code, r in sorted(data.items()):
               '    transfers: [', *transfers, '    ],', f'    taxi: {taxi},',
               f"    rideHailing: {js(clean(r['rideHailing'].get('fr'))) if r.get('rideHailing') else 'null'},",
               f"    carRental: {js(clean(r['carRental'].get('fr'))) if r.get('carRental') else 'null'},",
-              f"    checkedAt: '{'2026-12-16' if r['code'] in ('MXP', 'LIN', 'SPU') else '2026-12-15'}',", f"    sources: {js([s for s in r.get('sources') or [] if s.startswith('https://')])},", '  },']
+              f"    checkedAt: '{'2026-12-17' if r['code'] in ('FCO', 'ZAG', 'BRU', 'NTE') else '2026-12-16' if r['code'] in ('MXP', 'LIN', 'SPU') else '2026-12-15'}',", f"    sources: {js([s for s in r.get('sources') or [] if s.startswith('https://')])},", '  },']
 lines.append('];')
 open('/home/user/escale/src/data/airportInfo.ts', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 print('ok', len(data))
