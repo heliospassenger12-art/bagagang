@@ -46,7 +46,7 @@ import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
 /** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
-type TileIcon = 'calendar' | 'bulb' | 'ticket' | 'map' | 'compass' | 'navigate' | 'heart' | 'mail' | 'film' | 'cloud-done';
+type TileIcon = 'calendar' | 'ticket' | 'compass' | 'navigate' | 'heart';
 
 const COVER_HEIGHT = 264;
 
@@ -107,15 +107,10 @@ export function TripOverviewScreen() {
   type Tile = { icon: TileIcon; fill: TileColor | null; title: string; hint: string; href: string; testID: string };
   const TILES: Record<TripTile, Tile> = {
     planning: { icon: 'calendar', fill: 'white', title: t('trip.overview.planning'), hint: t('trip.overview.planningHint'), href: `/trip/${tripId}/planning`, testID: 'open-planning' },
-    wishes: { icon: 'bulb', fill: 'yellow', title: t('trip.overview.wishes'), hint: t('trip.overview.wishesHint'), href: `/trip/${tripId}/wishes`, testID: 'open-wishes' },
     tickets: { icon: 'ticket', fill: 'orange', title: t('trip.overview.tickets'), hint: t('trip.overview.ticketsHint'), href: `/trip/${tripId}/tickets`, testID: 'open-tickets' },
-    itinerary: { icon: 'map', fill: 'beige', title: t('trip.overview.itinerary'), hint: t('trip.overview.itineraryHint'), href: `/trip/${tripId}/itinerary`, testID: 'open-itinerary' },
     discover: { icon: 'compass', fill: 'offWhite', title: t('trip.overview.discover'), hint: t('discover.entryA11y'), href: discoverPath(tripId), testID: 'open-discover' },
     transport: { icon: 'navigate', fill: null, title: t('trip.overview.transport'), hint: t('transport.entryA11y'), href: transportPath(tripId), testID: 'open-transport' },
     memories: { icon: 'heart', fill: 'red', title: t('trip.overview.memories'), hint: t('trip.overview.memoriesHint'), href: memoriesPath({ tripId }), testID: 'open-trip-memories' },
-    postcards: { icon: 'mail', fill: 'paleYellow', title: t('trip.overview.postcards'), hint: t('trip.overview.postcardsHint'), href: `/trip/${tripId}/postcards`, testID: 'open-postcards' },
-    montage: { icon: 'film', fill: 'white', title: t('trip.overview.montage'), hint: t('trip.overview.montageHint'), href: `/trip/${tripId}/montage`, testID: 'open-montage' },
-    offline: { icon: 'cloud-done', fill: 'lightGray', title: t('trip.overview.offline'), hint: t('trip.overview.offlineHint'), href: `/trip/${tripId}/offline`, testID: 'open-offline' },
   };
   // Avant, pendant, après le voyage : ce qui sert maintenant passe devant (src/domain/tripTiles.ts).
   const status = tripStatus(trip, todayISO(new Date(), trip.timezone));
@@ -236,6 +231,26 @@ export function TripOverviewScreen() {
         </View>
 
         <View style={{ paddingHorizontal: spacing.lg }}>
+          {/* --- Hors ligne : un encadré seul, en bas (tout le voyage reste sur le téléphone) -- */}
+          <Card
+            onPress={() => router.push(`/trip/${tripId}/offline`)}
+            accessibilityLabel={`${t('trip.overview.offline')}. ${t('trip.overview.offlineHint')}`}
+            style={{ marginTop: spacing.xl }}
+            testID="open-offline">
+            <View style={[styles.inline, { gap: spacing.md }]}>
+              <View style={[styles.entryIcon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
+                <Icon name="cloud-done-outline" size={24} tone="primary" />
+              </View>
+              <View style={styles.flex}>
+                <Text variant="headline">{t('trip.overview.offline')}</Text>
+                <Text variant="footnote" tone="secondary">
+                  {t('trip.overview.offlineHint')}
+                </Text>
+              </View>
+              <Icon name="chevron-forward" size={18} tone="tertiary" />
+            </View>
+          </Card>
+
           {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
           <View style={[styles.facts, { gap: spacing.md, marginTop: spacing.lg }]} testID="trip-facts">
             <View style={[styles.inline, { gap: spacing.xs }]} accessible accessibilityLabel={`${t('trip.overview.duration')} : ${tn('trip.overview.durationDays', days)}`}>

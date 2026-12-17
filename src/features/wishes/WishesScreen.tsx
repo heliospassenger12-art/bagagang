@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -23,6 +23,7 @@ import {
   ListRow,
   Screen,
   ScreenHeader,
+  SegmentedControl,
   Text,
   TextField,
   useTheme,
@@ -58,6 +59,10 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const toast = useToast();
   const { myRow, agreement } = useDiscoverData(ctx);
   const [draft, setDraft] = useState('');
+  // « Mes envies » ou « Le groupe » : choisi depuis Activités (`?show=mine|group`), modifiable ici.
+  const params = useLocalSearchParams<{ show?: string | string[] }>();
+  const asked = Array.isArray(params.show) ? params.show[0] : params.show;
+  const [show, setShow] = useState<'mine' | 'group'>(asked === 'mine' ? 'mine' : 'group');
 
   const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
   const isPrivate = (myRow?.visibility ?? 'private') === 'private';
@@ -93,6 +98,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       (a, b) => b.userIds.length - a.userIds.length || a.title.localeCompare(b.title, 'fr'),
     );
   }, [agreement, myIdeas, me.id]);
+
+  const shownRows = show === 'mine' ? rows.filter((row) => row.mine !== null) : rows;
 
   const run = async (action: () => Promise<unknown>) => {
     try {
@@ -168,16 +175,23 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
         ) : null}
 
         <View style={{ gap: spacing.sm }}>
-          <Text variant="title2" accessibilityRole="header">
-            {t('wishes.listTitle')}
-          </Text>
+          <SegmentedControl
+            options={[
+              { value: 'mine', label: t('wishes.mineTitle'), icon: 'person-outline' },
+              { value: 'group', label: t('wishes.listTitle'), icon: 'people-outline' },
+            ]}
+            value={show}
+            onChange={setShow}
+            accessibilityLabel={t('wishes.show')}
+            testID="wishes-show"
+          />
           <Card padding="none" testID="wishes-list">
-            {rows.length === 0 ? (
+            {shownRows.length === 0 ? (
               <Text tone="secondary" style={{ padding: spacing.lg }}>
-                {t('wishes.empty')}
+                {show === 'mine' ? t('wishes.mineEmpty') : t('wishes.empty')}
               </Text>
             ) : (
-              rows.map((row, index) => (
+              shownRows.map((row, index) => (
                 <View key={row.key}>
                   {index > 0 ? <Divider inset={spacing.lg} /> : null}
                   <ListRow

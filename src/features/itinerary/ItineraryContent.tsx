@@ -27,7 +27,7 @@ import { goBackOr, planEventPath } from '@/features/planning/planDisplay';
 import { ProgramFilterBar } from '@/features/planning/ProgramFilterBar';
 import { useSubgroups } from '@/features/planning/subgroupDisplay';
 import { SubgroupsSheet } from '@/features/planning/SubgroupsSheet';
-import { CurrentUserChip } from '@/features/trip';
+import { CurrentUserChip, ProgramSwitch } from '@/features/trip';
 import { TransportHintLink } from '@/features/transport';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -212,7 +212,7 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
       padded={false}
       header={
         <ScreenHeader
-          title={t('itinerary.title')}
+          title={t('trip.sections.programTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
           right={<CurrentUserChip />}
@@ -228,6 +228,7 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
         />
       }
       testID="itinerary-screen">
+      <ProgramSwitch tripId={tripId} value="map" />
       {showPrograms ? (
         <ProgramFilterBar
           value={program}

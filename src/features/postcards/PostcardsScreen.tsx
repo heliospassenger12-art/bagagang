@@ -8,7 +8,7 @@ import { canView } from '@/domain/permissions';
 import type { ID, Postcard } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr } from '@/features/planning/planDisplay';
-import { CurrentUserChip, TripUnavailable } from '@/features/trip';
+import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
 import { t, type TKey } from '@/i18n';
 import { deletePostcard, duplicatePostcard } from '@/services/postcards';
 import { ActionSheet, Chip, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
@@ -113,7 +113,7 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
       padded={false}
       header={
         <ScreenHeader
-          title={t('postcards.title')}
+          title={t('trip.sections.memoriesTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
           right={<CurrentUserChip />}
@@ -121,6 +121,7 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
       }
       floating={<Fab icon="add" label={t('postcards.list.add')} onPress={openNew} accessibilityLabel={t('postcards.list.add')} testID="postcards-add" />}
       testID="postcards-screen">
+      <MemoriesSwitch tripId={tripId} value="postcards" />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: 112, gap: spacing.md }]}>

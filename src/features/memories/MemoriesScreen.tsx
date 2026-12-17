@@ -15,7 +15,7 @@ import {
 } from '@/domain/memories';
 import type { Album, ID, User } from '@/domain/types';
 import { firstParam } from '@/features/albums/albumModel';
-import { CurrentUserChip, SimulationBanner } from '@/features/trip';
+import { CurrentUserChip, MemoriesSwitch, SimulationBanner } from '@/features/trip';
 import { t, tn, type TKey } from '@/i18n';
 import { Button, EmptyState, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
 
@@ -209,8 +209,8 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
   }, [group]);
   const header = useHeader(
     me,
-    group?.trip.name ?? t('memories.title'),
-    impersonating ? t('memories.subtitleAs', { name: me.name }) : t('memories.title'),
+    group ? t('trip.sections.memoriesTitle') : t('memories.title'),
+    impersonating ? t('memories.subtitleAs', { name: me.name }) : group?.trip.name,
   );
 
   if (!group || !counts || !shown) {
@@ -268,6 +268,7 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
 
   return (
     <Screen header={header} padded={false} edges={['top']} testID="memories">
+      <MemoriesSwitch tripId={trip.id} value="memories" />
       <ScrollView
         ref={scrollRef}
         showsVerticalScrollIndicator={false}

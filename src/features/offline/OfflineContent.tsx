@@ -5,7 +5,7 @@ import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, SimulationBanner } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { Card, Divider, Screen, ScreenHeader, SectionHeader, useTheme, useToast } from '@/ui';
+import { Card, Divider, MoreOptions, Screen, ScreenHeader, SectionHeader, useTheme, useToast } from '@/ui';
 
 import { BookletCard } from './BookletCard';
 import { MissingFilesCard } from './MissingFilesCard';
@@ -92,10 +92,14 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
         <BookletCard tripId={tripId} viewerId={me.id} viewerNameIfOther={impersonating ? me.name : undefined} />
       </View>
 
-      <SectionHeader title={t('offline.needsNetwork.title')} />
-      <View style={{ gap: spacing.md }}>
-        <NeedsNetworkCard />
-        <SyncSoonCard />
+      {/* Ce qui demande du réseau : rangé, ouvert seulement si on veut en savoir plus. */}
+      <View style={{ marginTop: spacing.xl }}>
+        <MoreOptions title={t('offline.needsNetwork.more')} summary={t('offline.needsNetwork.title')} testID="offline-more-info">
+          <View style={{ gap: spacing.md }}>
+            <NeedsNetworkCard />
+            <SyncSoonCard />
+          </View>
+        </MoreOptions>
       </View>
     </Screen>
   );

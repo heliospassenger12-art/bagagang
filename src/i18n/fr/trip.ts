@@ -1,5 +1,16 @@
 /** Textes du voyage : onglets, aperçu, sélecteur « Je suis… », formulaire de création et de modification. */
 export const trip = {
+  sections: {
+    programTitle: 'Programme',
+    programLabel: 'Affichage du programme',
+    days: 'Jour par jour',
+    map: 'Carte',
+    memoriesTitle: 'Souvenirs',
+    memoriesLabel: 'Souvenirs du voyage',
+    photos: 'Photos',
+    films: 'Films',
+    postcards: 'Cartes',
+  },
   tabs: {
     overview: 'Voyage',
     lists: 'Listes',
@@ -51,8 +62,8 @@ export const trip = {
     hello: 'Salut {name} !',
     edit: 'Modifier le voyage',
     coverLabel: 'Illustration du voyage',
-    planning: 'Planning',
-    planningHint: 'Vols, hébergements, activités et rappels',
+    planning: 'Programme',
+    planningHint: 'Jour par jour ou sur la carte : vols, hébergements, activités et rappels',
     wishes: 'Envies',
     wishesHint: 'Les envies de chacun, puis un programme proposé jour par jour',
     tickets: 'Billets',
@@ -65,7 +76,7 @@ export const trip = {
     discover: 'Activités',
     transport: 'Transports',
     memories: 'Souvenirs',
-    memoriesHint: 'Cartes postales, vidéos et albums du voyage',
+    memoriesHint: 'Photos, films souvenirs et cartes postales du voyage',
     montageHint: 'Un film souvenir avec musique et transitions',
     offline: 'Hors ligne',
     offlineHint: 'Tout le voyage reste sur ce téléphone',

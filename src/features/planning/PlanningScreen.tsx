@@ -8,7 +8,7 @@ import { deviceTimeZone, formatRelativeDay } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
-import { CurrentUserChip, TripUnavailable } from '@/features/trip';
+import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
@@ -204,7 +204,7 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
       padded={false}
       header={
         <ScreenHeader
-          title={t('planning.title')}
+          title={t('trip.sections.programTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
           right={
@@ -222,6 +222,7 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
       }
       floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('planning.list.add')} testID="planning-add" />}
       testID="planning-screen">
+      <ProgramSwitch tripId={tripId} value="days" />
       {showPrograms ? (
         <ProgramFilterBar
           value={program}

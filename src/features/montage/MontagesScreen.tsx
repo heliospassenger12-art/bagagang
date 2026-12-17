@@ -5,7 +5,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import type { Montage } from '@/domain/types';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { SoonRow } from '@/features/share/SoonRow';
-import { CurrentUserChip, TripUnavailable } from '@/features/trip';
+import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { Card, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
 
@@ -82,7 +82,7 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
       padded={false}
       header={
         <ScreenHeader
-          title={t('montage.title')}
+          title={t('trip.sections.memoriesTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
           right={<CurrentUserChip />}
@@ -90,6 +90,7 @@ function MontagesContent({ ctx }: { ctx: TripContext }) {
       }
       floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('montage.list.add')} testID="montage-add" />}
       testID="montages-screen">
+      <MemoriesSwitch tripId={tripId} value="films" />
       <FlatList
         data={montages}
         keyExtractor={(montage) => montage.id}

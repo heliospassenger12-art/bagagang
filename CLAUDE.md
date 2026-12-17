@@ -288,7 +288,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
   ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
-  colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`. Participants : pastilles sur la photo, sous
+  colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`.
+  Cinq raccourcis seulement (Programme, Billets, Activités, Transports, Souvenirs) : « Programme » = planning ET
+  itinéraire (bascule « Jour par jour » / « Carte », `ProgramSwitch`) ; « Souvenirs » = photos, films et cartes
+  postales (bascule `MemoriesSwitch`) ; bascules par `router.replace` (pas d'écran empilé). Les envies sont en tête
+  d'Activités (`WishesEntryCard` : « Mes envies », « Les envies du groupe », `?show=mine|group`). « Hors ligne » est
+  un encadré en bas de la page du voyage ; sa liste « Ce qui demande du réseau » est rangée sous « Plus d'infos ». Participants : pastilles sur la photo, sous
   les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
   l'appel de groupe reste dans le chat).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),

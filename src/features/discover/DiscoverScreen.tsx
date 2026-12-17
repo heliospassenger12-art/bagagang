@@ -12,6 +12,7 @@ import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { PartnerMention } from '@/features/partners';
 import { TripUnavailable } from '@/features/trip';
+import { WishesEntryCard } from '@/features/wishes/WishesEntryCard';
 import { t, tn } from '@/i18n';
 import { setDiscoverRadius } from '@/services/discover';
 import { useOsmCache } from '@/services/discoverOsm';
@@ -163,6 +164,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen scroll header={<ScreenHeader title={t('discover.title')} subtitle={subtitle} back />} testID="discover-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <WishesEntryCard tripId={tripId} agreement={agreement} myRow={myRow} />
         <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={usersById} />
 
         {!anchor ? (

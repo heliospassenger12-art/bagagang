@@ -12,6 +12,13 @@ export const wishes = {
   nothingNew: 'Déjà dans la liste',
   tooMany: '40 envies au plus',
   listTitle: 'Le groupe',
+  mineTitle: 'Mes envies',
+  mineEmpty: 'Vous n’avez pas encore d’envie.',
+  show: 'Afficher les envies',
+  entry: {
+    mine: 'Mes envies · {count}',
+    group: 'Les envies du groupe · {count}',
+  },
   empty: 'Aucune envie pour l’instant.',
   votes: {
     one: '{count} personne',

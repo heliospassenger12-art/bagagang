@@ -10,3 +10,5 @@ export { TripUnavailable, type TripUnavailableProps } from './TripUnavailable';
 export { ImportBookingCard, type ImportBookingCardProps } from './ImportBookingCard';
 export { ImportBookingSheet, type ImportBookingSheetProps } from './ImportBookingSheet';
 export { saveImport } from './saveImport';
+export { MemoriesSwitch, type MemoriesView } from './MemoriesSwitch';
+export { ProgramSwitch, type ProgramView } from './ProgramSwitch';
