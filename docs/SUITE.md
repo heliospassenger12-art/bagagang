@@ -214,6 +214,11 @@ Limite de l'offre gratuite Supabase : 1 Go de fichiers et 50 Mo par fichier (une
 
 **À faire par vous, une seule fois :**
 
+> **Sans ordinateur :** suivre le guide « Brancher BagaGang depuis l'iPhone » (page créée dans la conversation le
+> 17 décembre 2026) : Supabase dans Safari, puis version web sur GitHub Pages. La version test dans Claude ne peut
+> joindre aucun site extérieur : elle ne se connectera jamais à Supabase.
+
+
 1. Supabase : créer le projet `bagagang` (région Europe).
 2. SQL Editor : coller tout `supabase/schema.sql`, puis **Run** (déjà collé ? d'abord `supabase/reinitialiser.sql`).
    Base déjà installée AVANT le 17 décembre 2026 et que vous voulez garder : coller plutôt
