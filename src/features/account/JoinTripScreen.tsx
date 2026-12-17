@@ -10,7 +10,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
 import { joinTripWithCode, previewInvite } from '@/services/onlineTrips';
 import type { InvitePreview } from '@/services/sync/remote';
-import { Button, Card, EmptyState, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Card, Chip, EmptyState, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 /** « Rejoindre un voyage » : on tape (ou on reçoit par lien) le code d'un ami. */
 export function JoinTripScreen() {
@@ -26,6 +26,8 @@ export function JoinTripScreen() {
   const [preview, setPreview] = useState<InvitePreview | null>(null);
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  // « C'est moi » parmi les personnes prévues (`null` : pas dans la liste).
+  const [guestId, setGuestId] = useState<string | null>(null);
 
   const header = <ScreenHeader title={t('account.join.title')} back />;
 
@@ -51,6 +53,7 @@ export function JoinTripScreen() {
     setBusy(true);
     setError(undefined);
     setPreview(null);
+    setGuestId(null);
     try {
       setPreview(await previewInvite(input, me));
     } catch (failure) {
@@ -64,7 +67,7 @@ export function JoinTripScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      const tripId = await joinTripWithCode(input, me);
+      const tripId = await joinTripWithCode(input, me, guestId);
       syncState.set({ pendingInviteCode: null });
       toast.show(t('account.join.joined'), { tone: 'success' });
       router.replace(`/trip/${tripId}`);
@@ -108,6 +111,31 @@ export function JoinTripScreen() {
                 </Text>
               </View>
             </Card>
+            {(preview.planned_guests ?? []).length > 0 ? (
+              <View style={{ gap: spacing.sm }} testID="join-who">
+                <Text variant="headline">{t('account.join.whoTitle')}</Text>
+                <Text variant="footnote" tone="secondary">
+                  {t('account.join.whoHint')}
+                </Text>
+                <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                  {(preview.planned_guests ?? []).map((guest) => (
+                    <Chip
+                      key={guest.id}
+                      label={guest.name}
+                      selected={guestId === guest.id}
+                      onPress={() => setGuestId(guestId === guest.id ? null : guest.id)}
+                      testID={`join-guest-${guest.name}`}
+                    />
+                  ))}
+                  <Chip
+                    label={t('account.join.notListed')}
+                    selected={guestId === null}
+                    onPress={() => setGuestId(null)}
+                    testID="join-guest-none"
+                  />
+                </View>
+              </View>
+            ) : null}
             <Button
               title={t('account.join.join')}
               icon="enter-outline"

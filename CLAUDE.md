@@ -212,6 +212,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
   des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
   non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
+- Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
+  écran Inviter et étape « Qui vient ? ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
+  déclencheur `trip_planned_guests_by_creator` qui garde l'ancienne liste). En rejoignant, on peut dire « C'est moi »
+  (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte. Nombre de personnes du
+  voyage = participants + personnes prévues (`tripHeadcount`), utilisé par la valise et le budget du groupe.
+  Budget estimé du voyage (`teamEstimate`, `TeamEstimateCard`, Dépenses › « Voyage » et « Mes goûts ») : budgets
+  PARTAGÉS (plus le sien, même privé, vu par soi seul) ; les autres comptent à la moyenne ; sur place, hors trajet, « ≈ ».
 - Valise sur mesure (`src/domain/packingPlan.ts`, `usePackingContext`, `createChecklist({ packing })`) : le modèle
   du type de voyage est proposé d'abord ; ses quantités suivent le nombre de jours (`per`/`max` des modèles, lessive au-delà
   d'une semaine), puis on ajoute saison (mois des dates ; pays chauds toute l'année) et activités (goûts de la personne

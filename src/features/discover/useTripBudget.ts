@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { budgetLevels, effectiveBudget, groupBudget } from '@/domain/budget';
+import { budgetLevels, effectiveBudget, groupBudget, teamEstimate } from '@/domain/budget';
+import { tripHeadcount } from '@/domain/plannedGuests';
 import { tripDurationDays } from '@/domain/dates';
 import { interestsOf } from '@/domain/interests';
 import type { PriceLevel } from '@/domain/places';
@@ -21,7 +22,9 @@ export function useTripBudget(ctx: TripContext) {
     const effective = effectiveBudget(mine, group);
     const days = tripDurationDays(trip.startDate, trip.endDate) || 1;
     const levels = budgetLevels(effective, trip.baseCurrency, days);
-    return { mine, group, effective, days, levels, currency: trip.baseCurrency };
+    const headcount = tripHeadcount(trip);
+    const team = teamEstimate(rows, trip, me.id, headcount);
+    return { mine, group, effective, days, levels, headcount, team, currency: trip.baseCurrency };
   }, [rows, trip, tripId, me.id]);
 }
 

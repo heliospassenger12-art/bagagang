@@ -757,3 +757,15 @@ describe('billets', () => {
     expect(deleteFile).toHaveBeenCalledWith('tickets/af1204.pdf');
   });
 });
+
+describe('personnes prévues', () => {
+  it('le créateur seul les donne ; noms nettoyés, sans doublon, identifiants gardés', async () => {
+    await expectError(trips.setPlannedGuests(TRIP, ['Zoé'], 'lea'), 'forbidden');
+    const first = await trips.setPlannedGuests(TRIP, ['  Zoé ', 'zoé', 'Hugo', ''], 'me');
+    expect(first.plannedGuests?.map((guest) => guest.name)).toEqual(['Zoé', 'Hugo']);
+    const zoe = first.plannedGuests?.[0]?.id;
+    const second = await trips.setPlannedGuests(TRIP, ['Hugo', 'Zoé', 'Inès'], 'me');
+    expect(second.plannedGuests?.find((guest) => guest.name === 'Zoé')?.id).toBe(zoe);
+    expect(second.plannedGuests).toHaveLength(3);
+  });
+});

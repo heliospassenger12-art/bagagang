@@ -33,6 +33,7 @@ import {
 } from '@/ui';
 
 import { BudgetEditor } from './BudgetEditor';
+import { TeamEstimateCard } from './TeamEstimateCard';
 import { KIND_ICONS, kindLabel, placePath } from './discoverDisplay';
 import { ThemeTile } from './ThemeTile';
 import { useDiscoverData } from './useDiscoverData';
@@ -140,6 +141,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
 
         {/* --- Budget (même partage que les goûts) --------------------------------------- */}
         <BudgetEditor ctx={ctx} />
+        <TeamEstimateCard ctx={ctx} budgetLink={false} />
 
         {/* --- Incontournables -------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

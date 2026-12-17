@@ -38,6 +38,25 @@ export const budget = {
     none: 'Personne n’a encore partagé de budget.',
     info: 'Seuls les budgets PARTAGÉS comptent. La fourchette commune prend le plus haut des minimums et le plus bas des maximums : ce qui va à tout le monde. Un budget privé ne sert qu’à son titulaire.',
   },
+  team: {
+    title: 'Budget estimé du voyage',
+    total: '≈ {range}',
+    forPeople: {
+      one: 'pour {count} personne · sur place, hors trajet',
+      other: 'pour {count} personnes · sur place, hors trajet',
+    },
+    perPerson: '≈ {range} par personne',
+    atLeast: 'au moins {min}',
+    basis: {
+      one: 'D’après {count} budget : les autres comptent pareil.',
+      other: 'D’après {count} budgets : les autres comptent pour la moyenne.',
+    },
+    none: 'Indiquez votre budget pour estimer celui de tout le groupe.',
+    setBudget: 'Mon budget',
+    addPeople: 'Ajouter des personnes prévues',
+    info:
+      'Estimation BagaGang, pas un devis. Chaque budget connu compte tel quel (ceux partagés avec vous, et le vôtre). Les autres participants et les personnes prévues comptent pour la moyenne de ces budgets. Le budget de chacun couvre le séjour sur place (logement, repas, activités), sans le trajet aller-retour. Un budget « sans limite » rend le total ouvert.',
+  },
   discover: {
     line: 'Budget : repas {meal} · activités {activities}',
     hidden: '{count} plus chers mis de côté',

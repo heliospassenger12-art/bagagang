@@ -5,6 +5,7 @@ import { FlatList, StyleSheet, View } from 'react-native';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { memberStats, myCost, myPosition, tripCost } from '@/domain/expenseStats';
 import type { Expense, ISODate } from '@/domain/types';
+import { TeamEstimateCard } from '@/features/discover/TeamEstimateCard';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { Button, Card, EmptyState, Fab, FAB_CLEARANCE, Icon, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
@@ -91,6 +92,7 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         accessibilityLabel={t('expenses.tabs.label')}
         testID="expenses-tabs"
       />
+      {tab === 'trip' ? <TeamEstimateCard ctx={ctx} /> : null}
       {isEmpty ? (
         <EmptyState
           icon="wallet-outline"

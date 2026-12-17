@@ -130,15 +130,18 @@ export async function previewInvite(input: string, actorId: ID): Promise<InviteP
   return preview;
 }
 
-/** Rejoint le voyage d'un code et le télécharge. Renvoie l'identifiant du voyage. */
-export async function joinTripWithCode(input: string, actorId: ID): Promise<ID> {
+/**
+ * Rejoint le voyage d'un code et le télécharge. `guestId` : « C'est moi » parmi les personnes prévues
+ * (sa place disparaît ; on garde son propre prénom ou surnom). Renvoie l'identifiant du voyage.
+ */
+export async function joinTripWithCode(input: string, actorId: ID, guestId?: string | null): Promise<ID> {
   const { me, remote } = requireAccount(actorId);
   const code = parseInviteCode(input);
   if (!code) throw new ServiceError('invalid', 'code');
   // Ma fiche doit être sur le serveur avant de rejoindre (les autres participants la verront).
   if (syncState.get().outbox.some((entry) => entry.table === 'users' && entry.id === me)) await syncNow();
   try {
-    const tripId = await remote.joinTrip(code);
+    const tripId = await remote.joinTrip(code, guestId ?? null);
     if (!(await fetchTripFully(remote, tripId, me))) throw new ServiceError('not-found', 'trip');
     return tripId;
   } catch (error) {

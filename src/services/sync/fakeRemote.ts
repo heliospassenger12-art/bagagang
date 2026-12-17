@@ -225,7 +225,9 @@ export function createFakeServer(): FakeServer {
         if (current) {
           // Ligne invisible ou non modifiable : 0 ligne modifiée, puis la création est refusée (comme Supabase).
           if (!canUpdate(name, current, me) || !canUpdate(name, { ...current, ...row }, me)) throw denied();
-          table.set(id, { ...current, ...row, updated_at: now(), synced_at: now() });
+          // Déclencheur trips_planned_guests_by_creator : la liste d'un autre que le créateur est ignorée.
+          const kept = name === 'trips' && current.created_by !== me ? { planned_guests: current.planned_guests } : {};
+          table.set(id, { ...current, ...row, ...kept, updated_at: now(), synced_at: now() });
           return;
         }
         if (!canInsert(name, row, me)) throw denied();
@@ -342,9 +344,10 @@ export function createFakeServer(): FakeServer {
           start_date: trip.start_date as string,
           end_date: trip.end_date as string,
           member_count: membersOf(trip.id as string).length,
+          planned_guests: (trip.planned_guests as InvitePreview['planned_guests'] | undefined) ?? [],
         };
       },
-      async joinTrip(code) {
+      async joinTrip(code, guestId) {
         guard();
         const invite = server.invites.find((item) => item.code === code);
         if (!invite) throw new RemoteFailure('invite-not-found', 'P0001', 400);
@@ -356,6 +359,12 @@ export function createFakeServer(): FakeServer {
             position: membersOf(invite.trip_id).length,
             synced_at: now(),
           });
+        }
+        const trip = server.tables.trips.get(invite.trip_id);
+        if (guestId && trip) {
+          const guests = (trip.planned_guests as { id: string }[] | undefined) ?? [];
+          trip.planned_guests = guests.filter((guest) => guest.id !== guestId);
+          trip.synced_at = now();
         }
         return invite.trip_id;
       },

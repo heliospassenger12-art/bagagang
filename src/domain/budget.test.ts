@@ -12,6 +12,7 @@ import {
   isEmptyBudget,
   normalizeBudget,
   sliderToBudget,
+  teamEstimate,
 } from './budget';
 import type { TripBudget, TripInterests } from './types';
 
@@ -148,5 +149,29 @@ describe('curseur de budget', () => {
       expect(sliderToBudget(low, high, scale)).toEqual(budget);
       expect(scale.values[scale.defaultWindow]).toBe(100000);
     }
+  });
+
+  it('budget estimé de l’équipe : budgets connus + moyenne pour les autres et les personnes prévues', () => {
+    const rows = [
+      row('a', { minMinor: 40000, maxMinor: 60000 }),
+      row('b', { minMinor: 60000, maxMinor: 100000 }),
+      row('c', { minMinor: 0, maxMinor: 10000 }, 'private'), // privé d'un autre : jamais lu
+    ];
+    // 3 participants + 9 personnes prévues = 12 ; moyenne 500 – 800 € pour les 10 sans budget connu.
+    const team = teamEstimate(rows, trip, 'a', 12)!;
+    expect(team).toEqual({
+      people: 12,
+      known: 2,
+      totalMinMinor: 600000,
+      totalMaxMinor: 960000,
+      perPersonMinMinor: 50000,
+      perPersonMaxMinor: 80000,
+    });
+    // Son propre budget compte même s'il est privé (l'estimation ne s'affiche que chez soi).
+    expect(teamEstimate([row('c', { minMinor: 30000, maxMinor: 30000 }, 'private')], trip, 'c', 4)?.totalMaxMinor).toBe(120000);
+    // … mais pas chez les autres.
+    expect(teamEstimate([row('c', { minMinor: 30000, maxMinor: 30000 }, 'private')], trip, 'a', 4)).toBeNull();
+    // Un budget « sans limite » rend le total ouvert.
+    expect(teamEstimate([row('a', { minMinor: 50000, maxMinor: null })], trip, 'a', 3)).toMatchObject({ totalMinMinor: 150000, totalMaxMinor: null });
   });
 });

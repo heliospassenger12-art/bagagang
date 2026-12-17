@@ -15,6 +15,7 @@ import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/service
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+import { setPlannedGuests } from '@/services/trips';
 
 import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
 import * as clientModule from './client';
@@ -255,6 +256,35 @@ describe('deux téléphones', () => {
     restore(bruno);
     await settle();
     expect(db.list('expenses').map((row) => row.title)).toEqual(['Taxi aéroport']);
+  });
+
+  it('personnes prévues : Bruno se reconnaît en rejoignant, seul le créateur change la liste', async () => {
+    const alice = await aliceSharesTrip();
+    mockIds.distinct = true;
+    await setPlannedGuests(TRIP, ['Bruno B.', 'Zoé'], ALICE);
+    mockIds.distinct = false;
+    await settle();
+    expect((server.tables.trips.get(TRIP)?.planned_guests as unknown[]).length).toBe(2);
+    const code = await createInvite(TRIP, ALICE);
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    const preview = await previewInvite(code, BRUNO);
+    const guest = preview?.planned_guests?.find((row) => row.name === 'Bruno B.');
+    expect(guest).toBeDefined();
+    expect(await joinTripWithCode(code, BRUNO, guest?.id)).toBe(TRIP);
+    expect(db.get('trips', TRIP)?.plannedGuests?.map((row) => row.name)).toEqual(['Zoé']);
+    await expectError(setPlannedGuests(TRIP, [], BRUNO), 'forbidden');
+
+    // Même en passant outre l'app, la base garde la liste du créateur.
+    db.update('trips', TRIP, { plannedGuests: [], name: 'Lisbonne 2027' });
+    await settle();
+    expect(server.tables.trips.get(TRIP)).toMatchObject({ name: 'Lisbonne 2027' });
+    expect((server.tables.trips.get(TRIP)?.planned_guests as unknown[]).length).toBe(1);
+
+    restore(alice);
+    await settle();
+    expect(db.get('trips', TRIP)?.plannedGuests?.map((row) => row.name)).toEqual(['Zoé']);
   });
 
   it('listes, planning, billets et chat passent d’un téléphone à l’autre ; le privé reste chez son auteur', async () => {

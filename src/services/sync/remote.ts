@@ -35,6 +35,8 @@ export interface InvitePreview {
   start_date: string;
   end_date: string;
   member_count: number;
+  /** Personnes prévues par le créateur, pour dire « C'est moi » en rejoignant. */
+  planned_guests: { id: string; name: string }[] | null;
 }
 
 export interface Remote {
@@ -60,8 +62,8 @@ export interface Remote {
   insertInvite(row: { code: string; trip_id: string; created_by: string }): Promise<void>;
   /** Aperçu d'une invitation, ou `null` si le code n'existe pas. */
   invitePreview(code: string): Promise<InvitePreview | null>;
-  /** Rejoint le voyage d'une invitation ; renvoie l'identifiant du voyage. */
-  joinTrip(code: string): Promise<string>;
+  /** Rejoint le voyage d'une invitation (`guestId` : « C'est moi » parmi les personnes prévues). */
+  joinTrip(code: string, guestId?: string | null): Promise<string>;
   /** Met (ou retire) la photo d'un autre dans MES favoris. */
   setMediaFavorite(mediaId: string, on: boolean): Promise<void>;
   /** Mes réactions (liste complète) et mon « lu » sur le message d'un autre. */
@@ -178,8 +180,8 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       const rows = (data ?? []) as InvitePreview[];
       return rows[0] ?? null;
     },
-    async joinTrip(code) {
-      const { data, error, status } = await client.rpc('join_trip', { p_code: code });
+    async joinTrip(code, guestId) {
+      const { data, error, status } = await client.rpc('join_trip', { p_code: code, p_guest_id: guestId ?? null });
       fail(error, status);
       return data as string;
     },

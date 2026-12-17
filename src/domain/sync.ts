@@ -193,6 +193,7 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
     out[camelToSnake(key)] = value === undefined ? null : value;
   }
   if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
+  if (table === 'trips' && out.planned_guests == null) out.planned_guests = [];
   // Les lignes d'avant la « boîte à envies » n'ont pas d'envies en vrac : la colonne n'accepte pas le vide.
   if (table === 'tripInterests' && out.ideas == null) out.ideas = [];
   if (table === 'profiles') {

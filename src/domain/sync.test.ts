@@ -316,6 +316,7 @@ describe('retour depuis la base', () => {
     expect(fromRemoteRow('trips', toRemoteRow('trips', trip), { memberIds: trip.memberIds })).toEqual({
       ...trip,
       mobility: 'ideas',
+      plannedGuests: [],
     });
   });
 

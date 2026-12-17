@@ -114,6 +114,10 @@ create table trips (
   -- « Comment vous déplacez-vous ? » : 'ideas' (idées de transport sur place) ou 'own' (propre
   -- véhicule : l'app ne propose rien). Seul le créateur le change (déclencheur trips_mobility_by_creator).
   mobility      text not null default 'ideas' check (mobility in ('ideas', 'own')),
+  -- « Personnes prévues » (pas encore inscrites) : [{ "id", "name" }], données par le créateur
+  -- (déclencheur trips_planned_guests_by_creator) ; « C'est moi » en rejoignant retire la place (join_trip).
+  planned_guests jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(planned_guests) = 'array' and jsonb_array_length(planned_guests) <= 100),
   created_by    uuid not null references users (id),
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
@@ -848,6 +852,23 @@ $$;
 create trigger trips_mobility_by_creator before update on trips
   for each row execute function trip_mobility_by_creator();
 
+-- Personnes prévues : seul le créateur les change (`setPlannedGuests`). La copie d'un autre participant
+-- est ignorée sans erreur (son téléphone peut renvoyer une liste ancienne avec un autre changement).
+-- Exception : `join_trip` retire la place de celui qui dit « C'est moi ».
+create or replace function trip_planned_guests_by_creator() returns trigger
+language plpgsql as $$
+begin
+  if new.planned_guests is distinct from old.planned_guests
+     and old.created_by is distinct from auth.uid()
+     and coalesce(current_setting('escale.claiming_guest', true), '') <> 'on' then
+    new.planned_guests := old.planned_guests;
+  end if;
+  return new;
+end;
+$$;
+create trigger trips_planned_guests_by_creator before update on trips
+  for each row execute function trip_planned_guests_by_creator();
+
 -- --- Participants ----------------------------------------------------------------
 -- Les participants voient la liste et ajoutent quelqu'un. Retirer quelqu'un : le créateur du voyage
 -- seulement ; chacun peut partir de lui-même (le créateur reste protégé par protect_trip_creator).
@@ -1462,16 +1483,19 @@ create policy trip_invites_delete on trip_invites for delete
 -- Aperçu avant de rejoindre : nom, destination, dates et nombre de participants.
 -- Rien d'autre (ni prénoms, ni contenu) tant qu'on n'a pas rejoint.
 create or replace function invite_preview(p_code text)
-returns table (trip_id uuid, name text, destination text, start_date date, end_date date, member_count integer)
+returns table (trip_id uuid, name text, destination text, start_date date, end_date date, member_count integer,
+               planned_guests jsonb)
 language sql stable security definer set search_path = public as $$
   select t.id, t.name, t.destination, t.start_date, t.end_date,
-         (select count(*)::integer from trip_members m where m.trip_id = t.id)
+         (select count(*)::integer from trip_members m where m.trip_id = t.id),
+         t.planned_guests
   from trip_invites i join trips t on t.id = i.trip_id
   where auth.uid() is not null and i.code = upper(btrim(p_code));
 $$;
 
 -- Rejoindre : ajoute la personne connectée aux participants (sans effet si elle y est déjà).
-create or replace function join_trip(p_code text) returns uuid
+-- `p_guest_id` : « C'est moi » parmi les personnes prévues, dont la place est alors retirée.
+create or replace function join_trip(p_code text, p_guest_id text default null) returns uuid
 language plpgsql security definer set search_path = public as $$
 declare
   v_trip uuid;
@@ -1489,14 +1513,23 @@ begin
   insert into trip_members (trip_id, user_id, position)
   values (v_trip, auth.uid(), coalesce((select max(position) + 1 from trip_members where trip_id = v_trip), 0))
   on conflict do nothing;
+  if p_guest_id is not null then
+    perform set_config('escale.claiming_guest', 'on', true);
+    update trips
+       set planned_guests = coalesce(
+         (select jsonb_agg(g) from jsonb_array_elements(planned_guests) g where g->>'id' is distinct from p_guest_id),
+         '[]'::jsonb)
+     where id = v_trip;
+    perform set_config('escale.claiming_guest', 'off', true);
+  end if;
   return v_trip;
 end;
 $$;
 
 revoke all on function invite_preview(text) from public;
-revoke all on function join_trip(text) from public;
+revoke all on function join_trip(text, text) from public;
 grant execute on function invite_preview(text) to authenticated;
-grant execute on function join_trip(text) to authenticated;
+grant execute on function join_trip(text, text) to authenticated;
 
 -- Temps réel : la base prévient l'app dès qu'une ligne change (l'app va alors
 -- chercher les nouveautés). Les règles RLS s'appliquent : on n'est prévenu que

@@ -7,6 +7,8 @@ import { t } from '@/i18n';
 import { simulatedMembersOf } from '@/services/onlineTrips';
 import { Card, EmptyState, Icon, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
+import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
+
 import { InvitePanel } from './InvitePanel';
 import { SyncStatusLine } from './SyncStatusLine';
 
@@ -23,7 +25,7 @@ export default function InviteScreen() {
 
   if (!accountUserId || accountUserId !== me.id) {
     return (
-      <Screen header={header} testID="invite">
+      <Screen scroll header={header} testID="invite">
         <EmptyState
           icon="person-circle-outline"
           title={t('account.invite.title')}
@@ -31,6 +33,7 @@ export default function InviteScreen() {
           actionLabel={t('account.invite.signIn')}
           onAction={() => router.push('/account')}
         />
+        <PlannedGuestsCard ctx={ctx} />
       </Screen>
     );
   }
@@ -39,7 +42,7 @@ export default function InviteScreen() {
   if (demo.length > 0) {
     const names = demo.map((id) => ctx.usersById[id]?.name ?? '?').join(', ');
     return (
-      <Screen header={header} testID="invite">
+      <Screen scroll header={header} testID="invite">
         <EmptyState
           icon="people-outline"
           title={t('account.invite.demoTitle')}
@@ -47,6 +50,7 @@ export default function InviteScreen() {
           actionLabel={t('account.invite.editTrip')}
           onAction={() => router.push(`/trip/${tripId}/edit`)}
         />
+        <PlannedGuestsCard ctx={ctx} />
       </Screen>
     );
   }
@@ -70,6 +74,7 @@ export default function InviteScreen() {
         ) : null}
 
         <InvitePanel ctx={ctx} />
+        <PlannedGuestsCard ctx={ctx} />
       </View>
     </Screen>
   );

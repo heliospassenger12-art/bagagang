@@ -10,6 +10,7 @@
 --    une légende n'est lue que par qui voit AUSSI le média.
 -- 2. Les fichiers des cartes postales et des films deviennent lisibles par qui voit la carte / le film.
 -- 3. Nouveaux types de voyage « Bateau » (`boat`) et « Rando » (`trek`).
+-- 4. « Personnes prévues » d'un voyage et « C'est moi » en rejoignant.
 -- =============================================================================
 
 update montages set edit = edit - 'clips' where edit ? 'clips';
@@ -115,3 +116,69 @@ $$;
 -- 3. Type de voyage « Bateau ».
 alter type trip_type add value if not exists 'boat' before 'ski';
 alter type trip_type add value if not exists 'trek' before 'city';
+
+-- 4. Personnes prévues (`trips.planned_guests`) et « C'est moi » en rejoignant.
+alter table trips add column if not exists planned_guests jsonb not null default '[]'::jsonb;
+alter table trips drop constraint if exists trips_planned_guests_check;
+alter table trips add constraint trips_planned_guests_check
+  check (jsonb_typeof(planned_guests) = 'array' and jsonb_array_length(planned_guests) <= 100);
+create or replace function trip_planned_guests_by_creator() returns trigger
+language plpgsql as $$
+begin
+  if new.planned_guests is distinct from old.planned_guests
+     and old.created_by is distinct from auth.uid()
+     and coalesce(current_setting('escale.claiming_guest', true), '') <> 'on' then
+    new.planned_guests := old.planned_guests;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trips_planned_guests_by_creator on trips;
+create trigger trips_planned_guests_by_creator before update on trips
+  for each row execute function trip_planned_guests_by_creator();
+drop function if exists invite_preview(text);
+create or replace function invite_preview(p_code text)
+returns table (trip_id uuid, name text, destination text, start_date date, end_date date, member_count integer,
+               planned_guests jsonb)
+language sql stable security definer set search_path = public as $$
+  select t.id, t.name, t.destination, t.start_date, t.end_date,
+         (select count(*)::integer from trip_members m where m.trip_id = t.id),
+         t.planned_guests
+  from trip_invites i join trips t on t.id = i.trip_id
+  where auth.uid() is not null and i.code = upper(btrim(p_code));
+$$;
+drop function if exists join_trip(text);
+create or replace function join_trip(p_code text, p_guest_id text default null) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare
+  v_trip uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'not-signed-in';
+  end if;
+  select i.trip_id into v_trip from trip_invites i where i.code = upper(btrim(p_code));
+  if v_trip is null then
+    raise exception 'invite-not-found';
+  end if;
+  if not exists (select 1 from users where id = auth.uid()) then
+    raise exception 'no-user';
+  end if;
+  insert into trip_members (trip_id, user_id, position)
+  values (v_trip, auth.uid(), coalesce((select max(position) + 1 from trip_members where trip_id = v_trip), 0))
+  on conflict do nothing;
+  if p_guest_id is not null then
+    perform set_config('escale.claiming_guest', 'on', true);
+    update trips
+       set planned_guests = coalesce(
+         (select jsonb_agg(g) from jsonb_array_elements(planned_guests) g where g->>'id' is distinct from p_guest_id),
+         '[]'::jsonb)
+     where id = v_trip;
+    perform set_config('escale.claiming_guest', 'off', true);
+  end if;
+  return v_trip;
+end;
+$$;
+revoke all on function invite_preview(text) from public;
+revoke all on function join_trip(text, text) from public;
+grant execute on function invite_preview(text) to authenticated;
+grant execute on function join_trip(text, text) to authenticated;

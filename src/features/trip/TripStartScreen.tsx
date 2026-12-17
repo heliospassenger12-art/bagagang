@@ -6,6 +6,7 @@ import { useRows, useTable } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { useSyncState } from '@/data/syncState';
 import { InvitePanel } from '@/features/account/InvitePanel';
+import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 import { errorMessage } from '@/features/common/errorMessage';
 import { EntryDocsSheet, useEntryInfo } from '@/features/entry';
 import { t } from '@/i18n';
@@ -137,7 +138,10 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
       footer={<Button title={t('trip.start.next')} onPress={() => void save()} loading={saving} size="lg" fullWidth testID="trip-start-next" />}>
       <StartStepIntro step={2} title={t('trip.start.whoTitle')} body={canInvite ? t('trip.start.whoBody') : undefined} />
       {canInvite ? (
-        <InvitePanel ctx={ctx} />
+        <>
+          <InvitePanel ctx={ctx} />
+          <PlannedGuestsCard ctx={ctx} />
+        </>
       ) : (
         <View style={{ gap: spacing.sm }}>
           <ParticipantsEditor

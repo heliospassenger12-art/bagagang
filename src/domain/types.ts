@@ -124,6 +124,18 @@ export interface Trip extends BaseEntity {
    * - `own` : le groupe a son propre véhicule, l'app ne propose RIEN (voir src/domain/transport.ts).
    */
   mobility?: TripMobility;
+  /**
+   * « Personnes prévues » : prénoms (ou surnoms) que le créateur donne pour ceux qui n'ont pas encore
+   * rejoint le voyage. Ils comptent dans le nombre de personnes (budget estimé, matériel commun) ;
+   * en rejoignant avec le lien, on peut dire « C'est moi » et la place disparaît. Seul le créateur
+   * modifie la liste (`setPlannedGuests`). Absent : aucune.
+   */
+  plannedGuests?: PlannedGuest[];
+}
+
+export interface PlannedGuest {
+  id: ID;
+  name: string;
 }
 
 /** Façon de se déplacer pendant le voyage. */

@@ -96,6 +96,62 @@ export function groupBudget(
 }
 
 /**
+ * Budget ESTIMÉ de toute l'équipe (sur place, hors trajet aller-retour), vu par `viewerId` :
+ * - chaque budget connu compte tel quel : ceux PARTAGÉS et visibles, plus celui de la personne
+ *   elle-même (même privé : l'estimation ne s'affiche que chez elle) ;
+ * - les autres (participants sans budget partagé, personnes prévues) comptent pour la MOYENNE
+ *   des budgets connus. Une borne « sans limite » rend le total ouvert (« au moins … »).
+ * `headcount` : participants + personnes prévues (`tripHeadcount`). `null` sans aucun budget connu.
+ */
+export interface TeamEstimate {
+  people: number;
+  /** Personnes dont le budget est connu. */
+  known: number;
+  perPersonMinMinor: number;
+  /** `null` : au moins un budget sans maximum. */
+  perPersonMaxMinor: number | null;
+  totalMinMinor: number;
+  totalMaxMinor: number | null;
+}
+
+export function teamEstimate(
+  rows: readonly TripInterests[],
+  trip: Pick<Trip, 'id' | 'memberIds'>,
+  viewerId: ID,
+  headcount: number,
+): TeamEstimate | null {
+  const members = new Set(trip.memberIds);
+  const known = rows.filter(
+    (row) =>
+      row.tripId === trip.id &&
+      members.has(row.ownerId) &&
+      !isEmptyBudget(row.budget) &&
+      (row.ownerId === viewerId || (row.visibility !== 'private' && canView(row, viewerId, trip))),
+  );
+  if (known.length === 0) return null;
+  const people = Math.max(known.length, Math.floor(headcount));
+  const mins = known.map((row) => row.budget?.minMinor ?? 0);
+  const maxs = known.map((row) => row.budget?.maxMinor ?? null);
+  // Une fourchette « au moins X » sans maximum : on compte X comme repère haut, mais le total reste ouvert.
+  const open = maxs.some((value) => value === null);
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  const others = people - known.length;
+  const avgMin = sum(mins) / known.length;
+  const totalMinMinor = Math.round(sum(mins) + others * avgMin);
+  const totalMaxMinor = open
+    ? null
+    : Math.round(sum(maxs as number[]) + (others * sum(maxs as number[])) / known.length);
+  return {
+    people,
+    known: known.length,
+    perPersonMinMinor: Math.round(totalMinMinor / people),
+    perPersonMaxMinor: totalMaxMinor === null ? null : Math.round(totalMaxMinor / people),
+    totalMinMinor,
+    totalMaxMinor,
+  };
+}
+
+/**
  * Fourchette qui oriente les suggestions de la personne : son budget, resserré par la fourchette
  * commune du groupe (on propose ce qui va à tout le monde). Les bornes qui se croisent sont ignorées.
  */

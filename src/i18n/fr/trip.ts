@@ -228,6 +228,21 @@ export const trip = {
     return: '{title} (retour)',
   },
   /** Premier voyage guidé : 3 étapes courtes après « Nouveau voyage ». */
+  planned: {
+    title: 'Personnes prévues',
+    hint: 'Pas encore dans l’app ? Ajoutez leur prénom ou surnom.',
+    readOnly: 'Prévues par l’organisateur, pas encore dans l’app.',
+    info:
+      'Elles comptent dans le nombre de personnes du voyage : budget estimé du groupe et matériel commun. En rejoignant avec le lien, chacun dit « C’est moi » et garde le nom qu’il veut. Seul l’organisateur change cette liste.',
+    addLabel: 'Prénom ou surnom',
+    placeholder: 'Ex. Léa, Malik, Zoé',
+    add: 'Ajouter',
+    removeA11y: 'Retirer {name} des personnes prévues',
+    total: {
+      one: '{count} personne en tout',
+      other: '{count} personnes en tout',
+    },
+  },
   start: {
     step: 'Étape {n} sur 3',
     whereTitle: 'Où et quand ?',

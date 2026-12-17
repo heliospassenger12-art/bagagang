@@ -6,6 +6,7 @@ import type { TripContext } from '@/data/hooks';
 import { findDestination } from '@/domain/destinations';
 import { interestsOf } from '@/domain/interests';
 import { packingContext, type PackingContext } from '@/domain/packingPlan';
+import { tripHeadcount } from '@/domain/plannedGuests';
 import { withProfileThemes } from '@/domain/profile';
 import { useMyProgram } from '@/features/planning/useMyProgram';
 import { useMyProfile } from '@/features/profile/useMyProfile';
@@ -30,7 +31,7 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
       countryCode: findDestination(trip.destination, DESTINATIONS)?.country ?? null,
       themes: interestsOf(rows, tripId, me.id)?.themes ?? [],
       tripType: trip.type,
-      people: trip.memberIds.length,
+      people: tripHeadcount(trip),
       // Spectacle : billet « concert » ou événement Ticketmaster / Live Nation ajouté par « Organiser ».
       events: events.map((event) => ({
         type: event.type,

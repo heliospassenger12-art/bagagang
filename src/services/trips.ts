@@ -7,10 +7,11 @@
  * serveur, voir supabase/schema.sql).
  */
 import { db } from '@/data/db';
-import { newEntity } from '@/data/ids';
+import { newEntity, newId } from '@/data/ids';
 import { session } from '@/data/session';
 import { deviceTimeZone, isValidISODate, isValidTimeZone } from '@/domain/dates';
 import { audienceOf, normalizeShare } from '@/domain/permissions';
+import { normalizePlannedGuests, plannedGuestsOf } from '@/domain/plannedGuests';
 import { postcardDesignFiles } from '@/domain/postcards';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripType } from '@/domain/types';
 
@@ -192,6 +193,20 @@ export async function createTrip(input: TripInput, createdBy: ID): Promise<Trip>
  * qu'une dépense existe (les taux enregistrés deviendraient faux), et un
  * participant cité dans une dépense ne peut pas être retiré.
  */
+/**
+ * « Personnes prévues » : prénoms de ceux qui viendront sans être encore dans l'app. Seul le créateur
+ * du voyage les donne (`forbidden` sinon, comme sur le serveur). Les noms déjà là gardent leur place.
+ */
+export async function setPlannedGuests(tripId: ID, names: readonly string[], actorId: ID): Promise<Trip> {
+  const trip = db.get('trips', tripId);
+  if (!trip) throw new ServiceError('not-found', `trips/${tripId}`);
+  if (trip.createdBy !== actorId) throw new ServiceError('forbidden', 'only the trip creator sets planned guests');
+  const plannedGuests = normalizePlannedGuests(names, plannedGuestsOf(trip), newId);
+  const updated = db.update('trips', tripId, { plannedGuests });
+  if (!updated) throw new ServiceError('not-found', `trips/${tripId}`);
+  return updated;
+}
+
 export async function updateTrip(tripId: ID, patch: TripPatch, actorId: ID): Promise<Trip | undefined> {
   const current = db.get('trips', tripId);
   if (!current) return undefined;
