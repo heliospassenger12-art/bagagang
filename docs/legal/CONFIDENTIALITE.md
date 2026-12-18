@@ -8,7 +8,7 @@
 ## Qui est responsable de vos données ?
 
 L'équipe BagaGang, éditrice de l'application (projet personnel, sans activité commerciale à ce jour).
-Contact : helios.passenger12@gmail.com
+Contact : bagagang@proton.me
 
 ## Le principe
 
@@ -69,7 +69,7 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 
 ## Vos droits
 
-Accès, rectification, effacement, portabilité, opposition : écrivez à helios.passenger12@gmail.com. Réponse sous un
+Accès, rectification, effacement, portabilité, opposition : écrivez à bagagang@proton.me. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
 Dernière mise à jour : 16 décembre 2026

@@ -68,8 +68,8 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
    d'envoi d'e-mails dédié.
 5. ✅ GitHub → Settings → Code security : **alertes Dependabot** activées (18/12/2026). Reste à
    protéger `master` (Settings → Branches).
-6. Remplacer l'adresse Gmail personnelle par une **adresse de contact dédiée** dans
-   `docs/legal/CONFIDENTIALITE.md` et `docs/SUITE.md` (le dépôt est public).
+6. ✅ **Adresse de contact dédiée** `bagagang@proton.me` à la place de l'adresse personnelle
+   (18/12/2026, double validation à activer dessus). Plus tard : contact@bagagang.com.
 7. Avec le nom de domaine `bagagang.com` : y installer la version web. Aujourd'hui elle partage son
    adresse avec tout autre site du même compte GitHub.
 
