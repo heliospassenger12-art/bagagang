@@ -58,7 +58,8 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 
 ## À faire par le propriétaire (personne d'autre ne peut le faire)
 
-1. ✅ **Double authentification** sur Supabase, GitHub et la boîte e-mail (faite le 18/12/2026).
+1. ✅ **Double authentification** sur Supabase, GitHub, Gmail, Proton (contact) et OVH (nom de domaine),
+   faite le 18/12/2026.
 2. **Révoquer le jeton Supabase** donné à l'assistant dès la fin des tests (Account → Access Tokens →
    Revoke) et retirer l'entrée `api.supabase.com` des « Secrets réseau ». Tant qu'il existe, c'est le
    plus gros risque : il donne tous les droits sur le projet.
@@ -70,7 +71,7 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
    protéger `master` (Settings → Branches).
 6. ✅ **Adresse de contact dédiée** `bagagang@proton.me` à la place de l'adresse personnelle
    (18/12/2026, double validation activée). Plus tard : contact@bagagang.com.
-7. Avec le nom de domaine `bagagang.com` : y installer la version web. Aujourd'hui elle partage son
+7. Nom de domaine `bagagang.com` acheté chez OVH le 18/12/2026. Reste à y installer la version web. Aujourd'hui elle partage son
    adresse avec tout autre site du même compte GitHub.
 
 ## Pour qui modifie le code
