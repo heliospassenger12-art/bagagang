@@ -60,12 +60,42 @@ REJECTED_FILES = {
 }
 
 # Vraie photo du lieu trouvée dans sa catégorie Commons (relue à la main).
+# Vraie photo du lieu choisie dans sa catégorie Commons ou sur sa page Wikipédia, REGARDÉE avant d'être gardée
+# (18 décembre 2026) : l'article trouvé automatiquement n'avait qu'un logo, un plan, ou un autre nom.
 MANUAL_FILES = {
     'rome-sant-eustachio': "Roma - Caffè Sant'Eustachio.jpg",
+    'rome-vittoriano': 'Vittoriano Altare della Patria 2013-09-16.jpg',
+    'rome-circus-maximus': 'CircusMaximusSO.jpg',
+    'rome-bocca-verita': 'Bocca-della-Verita(js).jpg',
+    'rome-appia': 'Appian Way, Rome (6681676803).jpg',
+    'rome-appia-bike': 'Bike ride along the Appian Way (6061490679).jpg',
+    'rome-catacombs-callixtus': 'Rom, Calixtus-Katakombe, Eingangstor zum Park der Katakombe.jpg',
+    'rome-vatican-museums': 'Musei Vaticani Cortile della Pinacoteca Roma.jpg',
+    'rome-maxxi': 'MAXXI - inaugurazione nel novembre 2009.jpg',
+    'rome-ara-pacis': 'Ara Pacis (SW).jpg',
+    'rome-san-paolo': 'StPaul.jpg',
+    'rome-pincio': 'Terrazza del Pincio (46397854832).jpg',
+    'rome-bioparco': 'Laghetto bioparco con fenicotteri.JPG',
+    'rome-gianicolo': 'Janiculum.jpg',
+    'rome-via-del-corso': 'Via del Corso (52501354470).jpg',
+    'rome-ostia-beach': 'Ostia.jpg',
+    'lis-castelo': 'Castelo de S. Jorge - panoramio.jpg',
+    'lis-oceanario': '2025-03-26 11-28-46 PT Lisbon JHe So (55120771046).jpg',
+    'lon-sky-garden': 'The Sky Garden.jpg',
+    'lon-natural-history': 'Natural History Museum London South Facade 2020 01.jpg',
+    'ams-van-gogh': 'Amsterdam - Van Gogh Museum 03.jpg',
+    'ams-anne-frank': 'Amsterdam (NL), Anne-Frank-Huis -- 2015 -- 7185.jpg',
+    'ams-canals': 'Tour boat on the Herengracht.jpg',
+    'ams-albert-cuyp': 'Albert Cuypmarkt.jpg',
+    'ny-moma': 'MoMa NY USA 1.jpg',
+    'ny-top-rock': 'Top of the Rock (Unsplash).jpg',
+    'ny-brooklyn-bridge': 'Brooklyn Bridge Postdlf.jpg',
+    'ny-911': '911 Memorial plaza in New York City December 2012.jpg',
 }
 
 # Restaurants, cafés, bars SANS photo d'eux : ILLUSTRATION de ce qu'on y sert, annoncée comme telle dans l'app.
-# Chaque photo a été regardée (bon plat, bonne qualité). Jamais pour un monument ou un marché.
+# Chaque photo a été regardée (bon plat, bonne qualité). Jamais pour un monument ; un marché sans photo de lui
+# montre les étals d'un autre marché de la ville, toujours annoncé « Illustration ».
 DISHES = {
     'cacio e pepe': 'Cacio e pepe at trattoria in Rome.jpg',
     'pizza': 'Margherita Originale.JPG',
@@ -80,6 +110,7 @@ DISHES = {
     'viennoiserie': 'Pain aux raisins 02.jpg',
     'tarte aux pommes': 'Appeltaart Amsterdam.jpg',
     'pizza new-yorkaise': 'Slices of thin-crust New York style pizza.jpg',
+    'marché romain': 'Roma-marcatocampodeifiori.jpg',
 }
 ILLUSTRATED = {
     **{pid: 'cacio e pepe' for pid in (
@@ -92,6 +123,7 @@ ILLUSTRATED = {
     'rome-freni-frizioni': 'spritz', 'rome-bar-del-fico': 'spritz',
     'bcn-cal-pep': 'tapas', 'paris-du-pain': 'viennoiserie', 'ams-winkel43': 'tarte aux pommes',
     'ny-joes-pizza': 'pizza new-yorkaise',
+    'rome-testaccio-market': 'marché romain', 'rome-trionfale': 'marché romain',
 }
 
 PLACE_RE = re.compile(r"^\s*[a-z]+\('([a-z0-9-]+)',\s*'((?:[^'\\]|\\.)*)',\s*'[a-zA-Z]+',\s*\[[^\]]*\],\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?),", re.M)

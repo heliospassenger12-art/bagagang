@@ -120,7 +120,18 @@
   },
   {
    "id": "rome-vittoriano",
-   "name": "Autel de la Patrie (Vittoriano)"
+   "name": "Autel de la Patrie (Vittoriano)",
+   "commonsFile": "Vittoriano Altare della Patria 2013-09-16.jpg",
+   "reviewed": true,
+   "file": "Vittoriano Altare della Patria 2013-09-16.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vittoriano_Altare_della_Patria_2013-09-16.jpg/960px-Vittoriano_Altare_della_Patria_2013-09-16.jpg",
+    "width": 640,
+    "height": 360,
+    "author": "Max_Ryazanov",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Vittoriano_Altare_della_Patria_2013-09-16.jpg"
+   }
   },
   {
    "id": "rome-campidoglio",
@@ -139,7 +150,18 @@
   },
   {
    "id": "rome-circus-maximus",
-   "name": "Cirque Maxime"
+   "name": "Cirque Maxime",
+   "commonsFile": "CircusMaximusSO.jpg",
+   "reviewed": true,
+   "file": "CircusMaximusSO.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/CircusMaximusSO.jpg/960px-CircusMaximusSO.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Rabax63",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:CircusMaximusSO.jpg"
+   }
   },
   {
    "id": "rome-caracalla",
@@ -160,7 +182,18 @@
   },
   {
    "id": "rome-bocca-verita",
-   "name": "Bouche de la Vérité"
+   "name": "Bouche de la Vérité",
+   "commonsFile": "Bocca-della-Verita(js).jpg",
+   "reviewed": true,
+   "file": "Bocca-della-Verita(js).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Bocca-della-Verita%28js%29.jpg",
+    "width": 640,
+    "height": 842,
+    "author": "Jerzy Strzelecki",
+    "license": "CC BY 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Bocca-della-Verita(js).jpg"
+   }
   },
   {
    "id": "rome-largo-argentina",
@@ -247,11 +280,33 @@
   },
   {
    "id": "rome-appia",
-   "name": "Via Appia Antica"
+   "name": "Via Appia Antica",
+   "commonsFile": "Appian Way, Rome (6681676803).jpg",
+   "reviewed": true,
+   "file": "Appian Way, Rome (6681676803).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Appian_Way%2C_Rome_%286681676803%29.jpg/960px-Appian_Way%2C_Rome_%286681676803%29.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Larry from Charlottetown, PEI, Canada",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Appian_Way,_Rome_(6681676803).jpg"
+   }
   },
   {
    "id": "rome-catacombs-callixtus",
-   "name": "Catacombes de Saint-Calixte"
+   "name": "Catacombes de Saint-Calixte",
+   "commonsFile": "Rom, Calixtus-Katakombe, Eingangstor zum Park der Katakombe.jpg",
+   "reviewed": true,
+   "file": "Rom, Calixtus-Katakombe, Eingangstor zum Park der Katakombe.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Rom%2C_Calixtus-Katakombe%2C_Eingangstor_zum_Park_der_Katakombe.jpg/960px-Rom%2C_Calixtus-Katakombe%2C_Eingangstor_zum_Park_der_Katakombe.jpg",
+    "width": 640,
+    "height": 473,
+    "author": "Dnalor 01",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rom,_Calixtus-Katakombe,_Eingangstor_zum_Park_der_Katakombe.jpg"
+   }
   },
   {
    "id": "rome-ostia-antica",
@@ -273,7 +328,18 @@
   {
    "id": "rome-vatican-museums",
    "name": "Musées du Vatican et chapelle Sixtine",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Musei Vaticani Cortile della Pinacoteca Roma.jpg",
+   "reviewed": true,
+   "file": "Musei Vaticani Cortile della Pinacoteca Roma.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Musei_Vaticani_Cortile_della_Pinacoteca_Roma.jpg/960px-Musei_Vaticani_Cortile_della_Pinacoteca_Roma.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "This Photo was taken by Wolfgang Moroder . Feel free to use my photos, but plea…",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Musei_Vaticani_Cortile_della_Pinacoteca_Roma.jpg"
+   }
   },
   {
    "id": "rome-capitoline",
@@ -379,11 +445,17 @@
   {
    "id": "rome-maxxi",
    "name": "MAXXI (art contemporain)",
-   "article": "en:MAXXI",
-   "score": 3,
-   "distanceM": 51,
-   "wikidata": "Q1881229",
-   "file": "MAXXI (27483747665).jpg"
+   "commonsFile": "MAXXI - inaugurazione nel novembre 2009.jpg",
+   "reviewed": true,
+   "file": "MAXXI - inaugurazione nel novembre 2009.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/MAXXI_-_inaugurazione_nel_novembre_2009.jpg/960px-MAXXI_-_inaugurazione_nel_novembre_2009.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Gina De Bellis",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MAXXI_-_inaugurazione_nel_novembre_2009.jpg"
+   }
   },
   {
    "id": "rome-montemartini",
@@ -421,7 +493,18 @@
   },
   {
    "id": "rome-ara-pacis",
-   "name": "Musée de l’Ara Pacis"
+   "name": "Musée de l’Ara Pacis",
+   "commonsFile": "Ara Pacis (SW).jpg",
+   "reviewed": true,
+   "file": "Ara Pacis (SW).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ara_Pacis_%28SW%29.jpg/960px-Ara_Pacis_%28SW%29.jpg",
+    "width": 640,
+    "height": 408,
+    "author": "Rabax63",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Ara_Pacis_(SW).jpg"
+   }
   },
   {
    "id": "rome-explora",
@@ -593,16 +676,33 @@
   },
   {
    "id": "rome-san-paolo",
-   "name": "Saint-Paul-hors-les-Murs"
+   "name": "Saint-Paul-hors-les-Murs",
+   "commonsFile": "StPaul.jpg",
+   "reviewed": true,
+   "file": "StPaul.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/StPaul.jpg/960px-StPaul.jpg",
+    "width": 640,
+    "height": 422,
+    "author": "StPaul.jpg",
+    "license": "CC BY 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:StPaul.jpg"
+   }
   },
   {
    "id": "rome-pincio",
    "name": "Terrasse du Pincio (Villa Borghèse)",
-   "article": "fr:Pincio",
-   "score": 1,
-   "distanceM": 56,
-   "wikidata": "Q550215",
-   "file": "Piazza del popolo.jpg"
+   "commonsFile": "Terrazza del Pincio (46397854832).jpg",
+   "reviewed": true,
+   "file": "Terrazza del Pincio (46397854832).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Terrazza_del_Pincio_%2846397854832%29.jpg/960px-Terrazza_del_Pincio_%2846397854832%29.jpg",
+    "width": 640,
+    "height": 408,
+    "author": "Sonse",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Terrazza_del_Pincio_(46397854832).jpg"
+   }
   },
   {
    "id": "rome-villa-borghese",
@@ -641,11 +741,17 @@
   {
    "id": "rome-bioparco",
    "name": "Bioparco (zoo de Rome)",
-   "article": "fr:Bioparco",
-   "score": 3,
-   "distanceM": 137,
-   "wikidata": "Q864639",
-   "file": "Bioparco-logo.jpg"
+   "commonsFile": "Laghetto bioparco con fenicotteri.JPG",
+   "reviewed": true,
+   "file": "Laghetto bioparco con fenicotteri.JPG",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Laghetto_bioparco_con_fenicotteri.JPG/960px-Laghetto_bioparco_con_fenicotteri.JPG",
+    "width": 640,
+    "height": 480,
+    "author": "Alinti",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Laghetto_bioparco_con_fenicotteri.JPG"
+   }
   },
   {
    "id": "rome-orange-garden",
@@ -671,7 +777,10 @@
   {
    "id": "rome-gianicolo",
    "name": "Belvédère du Janicule",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Janiculum.jpg",
+   "reviewed": true,
+   "file": "Janiculum.jpg"
   },
   {
    "id": "rome-doria-pamphilj-park",
@@ -727,7 +836,16 @@
   {
    "id": "rome-testaccio-market",
    "name": "Marché de Testaccio",
-   "rejected": "photo de la pyramide Cestius, pas du marché"
+   "rejected": "photo de la pyramide Cestius, pas du marché",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Roma-marcatocampodeifiori.jpg/960px-Roma-marcatocampodeifiori.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "antmoose",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Roma-marcatocampodeifiori.jpg",
+    "illustration": "marché romain"
+   }
   },
   {
    "id": "rome-campo-fiori",
@@ -765,7 +883,16 @@
   },
   {
    "id": "rome-trionfale",
-   "name": "Marché Trionfale"
+   "name": "Marché Trionfale",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Roma-marcatocampodeifiori.jpg/960px-Roma-marcatocampodeifiori.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "antmoose",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Roma-marcatocampodeifiori.jpg",
+    "illustration": "marché romain"
+   }
   },
   {
    "id": "rome-mercato-centrale",
@@ -1221,7 +1348,18 @@
   },
   {
    "id": "rome-appia-bike",
-   "name": "Vélo sur la Via Appia (location)"
+   "name": "Vélo sur la Via Appia (location)",
+   "commonsFile": "Bike ride along the Appian Way (6061490679).jpg",
+   "reviewed": true,
+   "file": "Bike ride along the Appian Way (6061490679).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Bike_ride_along_the_Appian_Way_%286061490679%29.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Larry from Charlottetown, PEI, Canada",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Bike_ride_along_the_Appian_Way_(6061490679).jpg"
+   }
   },
   {
    "id": "rome-coronari",
@@ -1242,11 +1380,33 @@
   },
   {
    "id": "rome-via-del-corso",
-   "name": "Via del Corso et Via dei Condotti"
+   "name": "Via del Corso et Via dei Condotti",
+   "commonsFile": "Via del Corso (52501354470).jpg",
+   "reviewed": true,
+   "file": "Via del Corso (52501354470).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Via_del_Corso_%2852501354470%29.jpg/960px-Via_del_Corso_%2852501354470%29.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Adam Lusch",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Via_del_Corso_(52501354470).jpg"
+   }
   },
   {
    "id": "rome-ostia-beach",
-   "name": "Plage d’Ostie"
+   "name": "Plage d’Ostie",
+   "commonsFile": "Ostia.jpg",
+   "reviewed": true,
+   "file": "Ostia.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Ostia.jpg/960px-Ostia.jpg",
+    "width": 640,
+    "height": 350,
+    "author": "Gilberto Gaudio from Rome, Italy",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Ostia.jpg"
+   }
   },
   {
    "id": "paris-eiffel",
@@ -1762,11 +1922,17 @@
   {
    "id": "lis-castelo",
    "name": "Château Saint-Georges",
-   "article": "fr:Château Saint-Georges (Lisbonne)",
-   "score": 3,
-   "distanceM": 9,
-   "wikidata": "Q636780",
-   "file": "Castelo Sao Jorge Lisboa 1.JPG"
+   "commonsFile": "Castelo de S. Jorge - panoramio.jpg",
+   "reviewed": true,
+   "file": "Castelo de S. Jorge - panoramio.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Castelo_de_S._Jorge_-_panoramio.jpg/960px-Castelo_de_S._Jorge_-_panoramio.jpg",
+    "width": 640,
+    "height": 426,
+    "author": "Mister No",
+    "license": "CC BY 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Castelo_de_S._Jorge_-_panoramio.jpg"
+   }
   },
   {
    "id": "lis-senhora-monte",
@@ -1848,7 +2014,18 @@
   },
   {
    "id": "lis-oceanario",
-   "name": "Océanorium de Lisbonne"
+   "name": "Océanorium de Lisbonne",
+   "commonsFile": "2025-03-26 11-28-46 PT Lisbon JHe So (55120771046).jpg",
+   "reviewed": true,
+   "file": "2025-03-26 11-28-46 PT Lisbon JHe So (55120771046).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/2025-03-26_11-28-46_PT_Lisbon_JHe_So_%2855120771046%29.jpg/960px-2025-03-26_11-28-46_PT_Lisbon_JHe_So_%2855120771046%29.jpg",
+    "width": 640,
+    "height": 426,
+    "author": "Jan Helebrant",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:2025-03-26_11-28-46_PT_Lisbon_JHe_So_(55120771046).jpg"
+   }
   },
   {
    "id": "lis-manteigaria",
@@ -2019,11 +2196,33 @@
   },
   {
    "id": "lon-sky-garden",
-   "name": "Sky Garden"
+   "name": "Sky Garden",
+   "commonsFile": "The Sky Garden.jpg",
+   "reviewed": true,
+   "file": "The Sky Garden.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/The_Sky_Garden.jpg/960px-The_Sky_Garden.jpg",
+    "width": 640,
+    "height": 428,
+    "author": "Colin",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Sky_Garden.jpg"
+   }
   },
   {
    "id": "lon-natural-history",
-   "name": "Muséum d’histoire naturelle"
+   "name": "Muséum d’histoire naturelle",
+   "commonsFile": "Natural History Museum London South Facade 2020 01.jpg",
+   "reviewed": true,
+   "file": "Natural History Museum London South Facade 2020 01.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Natural_History_Museum_London_South_Facade_2020_01.jpg/960px-Natural_History_Museum_London_South_Facade_2020_01.jpg",
+    "width": 640,
+    "height": 640,
+    "author": "Julian Herzog ( Website )",
+    "license": "CC BY 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_London_South_Facade_2020_01.jpg"
+   }
   },
   {
    "id": "lon-dishoom",
@@ -2076,11 +2275,33 @@
   {
    "id": "ams-van-gogh",
    "name": "Musée Van Gogh",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Amsterdam - Van Gogh Museum 03.jpg",
+   "reviewed": true,
+   "file": "Amsterdam - Van Gogh Museum 03.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Amsterdam_-_Van_Gogh_Museum_03.jpg/960px-Amsterdam_-_Van_Gogh_Museum_03.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Gargarapalvin",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Van_Gogh_Museum_03.jpg"
+   }
   },
   {
    "id": "ams-anne-frank",
-   "name": "Maison d’Anne Frank"
+   "name": "Maison d’Anne Frank",
+   "commonsFile": "Amsterdam (NL), Anne-Frank-Huis -- 2015 -- 7185.jpg",
+   "reviewed": true,
+   "file": "Amsterdam (NL), Anne-Frank-Huis -- 2015 -- 7185.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg/960px-Amsterdam_%28NL%29%2C_Anne-Frank-Huis_--_2015_--_7185.jpg",
+    "width": 640,
+    "height": 499,
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Anne-Frank-Huis_--_2015_--_7185.jpg"
+   }
   },
   {
    "id": "ams-vondelpark",
@@ -2118,11 +2339,33 @@
   },
   {
    "id": "ams-canals",
-   "name": "Croisière sur les canaux"
+   "name": "Croisière sur les canaux",
+   "commonsFile": "Tour boat on the Herengracht.jpg",
+   "reviewed": true,
+   "file": "Tour boat on the Herengracht.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tour_boat_on_the_Herengracht.jpg/960px-Tour_boat_on_the_Herengracht.jpg",
+    "width": 640,
+    "height": 445,
+    "author": "APK",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Tour_boat_on_the_Herengracht.jpg"
+   }
   },
   {
    "id": "ams-albert-cuyp",
-   "name": "Marché Albert Cuyp"
+   "name": "Marché Albert Cuyp",
+   "commonsFile": "Albert Cuypmarkt.jpg",
+   "reviewed": true,
+   "file": "Albert Cuypmarkt.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Albert_Cuypmarkt.jpg/960px-Albert_Cuypmarkt.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Michiel1972 at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Albert_Cuypmarkt.jpg"
+   }
   },
   {
    "id": "ams-begijnhof",
@@ -2225,11 +2468,33 @@
   },
   {
    "id": "ny-moma",
-   "name": "MoMA"
+   "name": "MoMA",
+   "commonsFile": "MoMa NY USA 1.jpg",
+   "reviewed": true,
+   "file": "MoMa NY USA 1.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/MoMa_NY_USA_1.jpg/960px-MoMa_NY_USA_1.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "hibino",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:MoMa_NY_USA_1.jpg"
+   }
   },
   {
    "id": "ny-top-rock",
-   "name": "Top of the Rock"
+   "name": "Top of the Rock",
+   "commonsFile": "Top of the Rock (Unsplash).jpg",
+   "reviewed": true,
+   "file": "Top of the Rock (Unsplash).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Top_of_the_Rock_%28Unsplash%29.jpg/960px-Top_of_the_Rock_%28Unsplash%29.jpg",
+    "width": 640,
+    "height": 960,
+    "author": "Zach Miles zachmiles",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Top_of_the_Rock_(Unsplash).jpg"
+   }
   },
   {
    "id": "ny-empire-state",
@@ -2284,7 +2549,18 @@
   },
   {
    "id": "ny-brooklyn-bridge",
-   "name": "Pont de Brooklyn"
+   "name": "Pont de Brooklyn",
+   "commonsFile": "Brooklyn Bridge Postdlf.jpg",
+   "reviewed": true,
+   "file": "Brooklyn Bridge Postdlf.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Brooklyn_Bridge_Postdlf.jpg/960px-Brooklyn_Bridge_Postdlf.jpg",
+    "width": 640,
+    "height": 518,
+    "author": "User:Postdlf",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_Postdlf.jpg"
+   }
   },
   {
    "id": "ny-dumbo",
@@ -2306,7 +2582,18 @@
   {
    "id": "ny-911",
    "name": "Mémorial du 11-Septembre",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "911 Memorial plaza in New York City December 2012.jpg",
+   "reviewed": true,
+   "file": "911 Memorial plaza in New York City December 2012.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/911_Memorial_plaza_in_New_York_City_December_2012.jpg/960px-911_Memorial_plaza_in_New_York_City_December_2012.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Tomwsulcer",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:911_Memorial_plaza_in_New_York_City_December_2012.jpg"
+   }
   },
   {
    "id": "ny-katz",
