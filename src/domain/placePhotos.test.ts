@@ -26,6 +26,12 @@ describe('photos des lieux (Wikimedia Commons)', () => {
     expect(photoCredit({ author: 'Jean Dupont', license: 'CC BY-SA 4.0' })).toBe('Jean Dupont · CC BY-SA 4.0 · Wikimedia Commons');
   });
 
+  it('garde la mention « illustration » (texte simple, court)', () => {
+    expect(sanitizePlacePhoto({ ...GOOD, illustration: '<b>cacio e pepe</b>' })?.illustration).toBe('cacio e pepe');
+    expect(sanitizePlacePhoto({ ...GOOD, illustration: 'x'.repeat(90) })?.illustration).toHaveLength(40);
+    expect(sanitizePlacePhoto({ ...GOOD, illustration: 12 })).not.toHaveProperty('illustration');
+  });
+
   it('refuse une image hors Wikimedia, sans auteur, sans licence libre ou de taille absurde', () => {
     expect(sanitizePlacePhoto({ ...GOOD, url: 'https://exemple.com/a.jpg' })).toBeNull();
     expect(sanitizePlacePhoto({ ...GOOD, url: 'http://upload.wikimedia.org/a.jpg' })).toBeNull();

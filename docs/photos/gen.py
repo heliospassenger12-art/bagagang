@@ -10,7 +10,9 @@ Règles (aucune photo « à peu près ») :
   4. Auteur et licence sont relevés sur Commons ; licence libre obligatoire (CC, domaine public…).
   5. Sinon (petits commerces, restaurants…) : photo de Commons PRISE SUR PLACE (position GPS à moins de 150 m)
      dont le nom de fichier contient tous les mots propres au lieu (« Roscioli », pas « trattoria » ni « Rome »).
-Tout est relu à la main (REJECTED, REJECTED_FILES). Un lieu sans correspondance sûre garde son icône dans l'app.
+  6. Restaurant, café ou bar toujours sans photo : ILLUSTRATION de ce qu'on y sert (DISHES, ILLUSTRATED),
+     marquée `illustration` et annoncée comme telle dans l'app.
+Tout est relu à la main (REJECTED, REJECTED_FILES, MANUAL_FILES). Un lieu sans correspondance sûre garde son icône dans l'app.
 
 Usage : python3 -I docs/photos/gen.py        (depuis la racine du projet ; demande Internet)
 Wikipédia limite les demandes : le script attend entre deux (et plus longtemps si on le lui demande).
@@ -55,6 +57,41 @@ REJECTED = {
 REJECTED_FILES = {
     'rome-forno-campo': 'fontaine de la place, pas la boulangerie',
     'rome-trionfale': 'rue voisine, pas le marché',
+}
+
+# Vraie photo du lieu trouvée dans sa catégorie Commons (relue à la main).
+MANUAL_FILES = {
+    'rome-sant-eustachio': "Roma - Caffè Sant'Eustachio.jpg",
+}
+
+# Restaurants, cafés, bars SANS photo d'eux : ILLUSTRATION de ce qu'on y sert, annoncée comme telle dans l'app.
+# Chaque photo a été regardée (bon plat, bonne qualité). Jamais pour un monument ou un marché.
+DISHES = {
+    'cacio e pepe': 'Cacio e pepe at trattoria in Rome.jpg',
+    'pizza': 'Margherita Originale.JPG',
+    'pizza al taglio': 'Pizzarium pizza slices.jpg',
+    'supplì': 'Supplì in Rome.jpg',
+    'trapizzino': 'Trapizzino - Pollo alla Cacciatora.jpg',
+    'glace italienne': 'Baci and mandarin gelato, Bergamo.jpg',
+    'café expresso': 'Espresso Coffee 01.jpg',
+    'maritozzo': 'Freshly baked Roman maritozzo.jpg',
+    'spritz': 'Spritz in La Spezia.jpg',
+    'tapas': 'Albóndigas (Tapas).jpg',
+    'viennoiserie': 'Pain aux raisins 02.jpg',
+    'tarte aux pommes': 'Appeltaart Amsterdam.jpg',
+    'pizza new-yorkaise': 'Slices of thin-crust New York style pizza.jpg',
+}
+ILLUSTRATED = {
+    **{pid: 'cacio e pepe' for pid in (
+        'rome-roscioli', 'rome-armando', 'rome-da-enzo', 'rome-felice', 'rome-flavio', 'rome-trattoria-monti',
+        'rome-da-teo', 'rome-fortunata', 'rome-da-cesare')},
+    'rome-da-remo': 'pizza', 'rome-ai-marmi': 'pizza',
+    'rome-pizzarium': 'pizza al taglio', 'rome-forno-roscioli': 'pizza al taglio', 'rome-forno-campo': 'pizza al taglio',
+    'rome-supplizio': 'supplì', 'rome-trapizzino': 'trapizzino', 'rome-fatamorgana': 'glace italienne',
+    'rome-tazza-oro': 'café expresso', 'rome-regoli': 'maritozzo',
+    'rome-freni-frizioni': 'spritz', 'rome-bar-del-fico': 'spritz',
+    'bcn-cal-pep': 'tapas', 'paris-du-pain': 'viennoiserie', 'ams-winkel43': 'tarte aux pommes',
+    'ny-joes-pizza': 'pizza new-yorkaise',
 }
 
 PLACE_RE = re.compile(r"^\s*[a-z]+\('([a-z0-9-]+)',\s*'((?:[^'\\]|\\.)*)',\s*'[a-zA-Z]+',\s*\[[^\]]*\],\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?),", re.M)
@@ -250,12 +287,16 @@ def main():
         if best and pid in REJECTED:
             entry['rejected'] = REJECTED[pid]
             best = None
+        if pid in MANUAL_FILES:
+            best = None
+            entry.update({'commonsFile': MANUAL_FILES[pid], 'reviewed': True, 'file': MANUAL_FILES[pid]})
+            wanted[pid] = entry['file']
         if best:
             score, lang, hit = best
             entry.update({'article': f"{lang}:{hit['title']}", 'score': score, 'distanceM': round(hit['dist']),
                           'wikidata': hit['wikidata'], 'file': hit['image'].replace('_', ' ')})
             wanted[pid] = entry['file']
-        elif pid not in REJECTED_FILES:
+        elif pid not in REJECTED_FILES and pid not in MANUAL_FILES:
             shot = shop_file(name, commons_nearby(lat, lon))
             if shot:
                 entry.update({'commonsFile': shot[0], 'distanceM': round(shot[1]), 'file': shot[0].replace('_', ' ')})
@@ -263,12 +304,18 @@ def main():
         report.append(entry)
         print(f"{pid:32} {entry.get('article') or entry.get('commonsFile', '--')}  [{entry.get('score', '')}]", file=sys.stderr)
 
-    photos = commons_batch(sorted(set(wanted.values())))
+    photos = commons_batch(sorted(set(wanted.values()) | set(DISHES.values())))
     for entry in report:
         photo = photos.get(entry.get('file', ''))
         if photo:
             found[entry['id']] = photo
             entry['photo'] = photo
+        elif entry['id'] in ILLUSTRATED:
+            dish = ILLUSTRATED[entry['id']]
+            photo = photos.get(DISHES[dish])
+            if photo:
+                found[entry['id']] = {**photo, 'illustration': dish}
+                entry['illustration'] = found[entry['id']]
 
     OUT_JSON.write_text(json.dumps({'date': time.strftime('%Y-%m-%d'), 'places': report}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     lines = [

@@ -773,71 +773,215 @@
   },
   {
    "id": "rome-roscioli",
-   "name": "Roscioli Salumeria con cucina"
+   "name": "Roscioli Salumeria con cucina",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-armando",
    "name": "Armando al Pantheon",
-   "rejected": "photo du Panthéon, pas du restaurant"
+   "rejected": "photo du Panthéon, pas du restaurant",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-da-enzo",
-   "name": "Da Enzo al 29"
+   "name": "Da Enzo al 29",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-felice",
    "name": "Felice a Testaccio",
-   "rejected": "photo du quartier, pas du restaurant"
+   "rejected": "photo du quartier, pas du restaurant",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-flavio",
-   "name": "Flavio al Velavevodetto"
+   "name": "Flavio al Velavevodetto",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-trattoria-monti",
-   "name": "Trattoria Monti"
+   "name": "Trattoria Monti",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-da-teo",
-   "name": "Da Teo"
+   "name": "Da Teo",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-fortunata",
-   "name": "Osteria da Fortunata"
+   "name": "Osteria da Fortunata",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-da-cesare",
-   "name": "Da Cesare al Casaletto"
+   "name": "Da Cesare al Casaletto",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cacio_e_pepe_at_trattoria_in_Rome.jpg/960px-Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "width": 640,
+    "height": 855,
+    "author": "Schellack",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe_at_trattoria_in_Rome.jpg",
+    "illustration": "cacio e pepe"
+   }
   },
   {
    "id": "rome-da-remo",
-   "name": "Pizzeria da Remo"
+   "name": "Pizzeria da Remo",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG",
+    "width": 640,
+    "height": 480,
+    "author": "Mario56",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+    "illustration": "pizza"
+   }
   },
   {
    "id": "rome-ai-marmi",
-   "name": "Pizzeria Ai Marmi"
+   "name": "Pizzeria Ai Marmi",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG",
+    "width": 640,
+    "height": 480,
+    "author": "Mario56",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG",
+    "illustration": "pizza"
+   }
   },
   {
    "id": "rome-pizzarium",
-   "name": "Pizzarium (Bonci)"
+   "name": "Pizzarium (Bonci)",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Pizzarium_pizza_slices.jpg/960px-Pizzarium_pizza_slices.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pizzarium_pizza_slices.jpg",
+    "illustration": "pizza al taglio"
+   }
   },
   {
    "id": "rome-supplizio",
-   "name": "Supplizio"
+   "name": "Supplizio",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Suppl%C3%AC_in_Rome.jpg/960px-Suppl%C3%AC_in_Rome.jpg",
+    "width": 640,
+    "height": 725,
+    "author": "Superchilum",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Suppl%C3%AC_in_Rome.jpg",
+    "illustration": "supplì"
+   }
   },
   {
    "id": "rome-trapizzino",
    "name": "Trapizzino Testaccio",
-   "rejected": "photo de la pyramide Cestius, pas de la boutique"
+   "rejected": "photo de la pyramide Cestius, pas de la boutique",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Trapizzino_-_Pollo_alla_Cacciatora.jpg/960px-Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+    "width": 640,
+    "height": 640,
+    "author": "Diego Zitelli",
+    "license": "CC BY 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Trapizzino_-_Pollo_alla_Cacciatora.jpg",
+    "illustration": "trapizzino"
+   }
   },
   {
    "id": "rome-forno-roscioli",
-   "name": "Antico Forno Roscioli"
+   "name": "Antico Forno Roscioli",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Pizzarium_pizza_slices.jpg/960px-Pizzarium_pizza_slices.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pizzarium_pizza_slices.jpg",
+    "illustration": "pizza al taglio"
+   }
   },
   {
    "id": "rome-forno-campo",
    "name": "Forno Campo de’ Fiori",
-   "rejected": "photo de la place, pas de la boulangerie"
+   "rejected": "photo de la place, pas de la boulangerie",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Pizzarium_pizza_slices.jpg/960px-Pizzarium_pizza_slices.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pizzarium_pizza_slices.jpg",
+    "illustration": "pizza al taglio"
+   }
   },
   {
    "id": "rome-giolitti",
@@ -874,15 +1018,44 @@
   {
    "id": "rome-fatamorgana",
    "name": "Fatamorgana Trastevere",
-   "rejected": "photo du quartier, pas du glacier"
+   "rejected": "photo du quartier, pas du glacier",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Baci_and_mandarin_gelato%2C_Bergamo.jpg/960px-Baci_and_mandarin_gelato%2C_Bergamo.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "philip.mallis",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Baci_and_mandarin_gelato,_Bergamo.jpg",
+    "illustration": "glace italienne"
+   }
   },
   {
    "id": "rome-sant-eustachio",
-   "name": "Sant’Eustachio Il Caffè"
+   "name": "Sant’Eustachio Il Caffè",
+   "commonsFile": "Roma - Caffè Sant'Eustachio.jpg",
+   "reviewed": true,
+   "file": "Roma - Caffè Sant'Eustachio.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg/960px-Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Blackcat",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Roma_-_Caff%C3%A8_Sant%27Eustachio.jpg"
+   }
   },
   {
    "id": "rome-tazza-oro",
-   "name": "Tazza d’Oro"
+   "name": "Tazza d’Oro",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Espresso_Coffee_01.jpg/960px-Espresso_Coffee_01.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Jubair1985",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg",
+    "illustration": "café expresso"
+   }
   },
   {
    "id": "rome-caffe-greco",
@@ -903,15 +1076,42 @@
   },
   {
    "id": "rome-regoli",
-   "name": "Pasticceria Regoli"
+   "name": "Pasticceria Regoli",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Freshly_baked_Roman_maritozzo.jpg/960px-Freshly_baked_Roman_maritozzo.jpg",
+    "width": 640,
+    "height": 845,
+    "author": "Gerjantd",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Freshly_baked_Roman_maritozzo.jpg",
+    "illustration": "maritozzo"
+   }
   },
   {
    "id": "rome-freni-frizioni",
-   "name": "Freni e Frizioni"
+   "name": "Freni e Frizioni",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Spritz_in_La_Spezia.jpg/960px-Spritz_in_La_Spezia.jpg",
+    "width": 640,
+    "height": 360,
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Spritz_in_La_Spezia.jpg",
+    "illustration": "spritz"
+   }
   },
   {
    "id": "rome-bar-del-fico",
-   "name": "Bar del Fico"
+   "name": "Bar del Fico",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Spritz_in_La_Spezia.jpg/960px-Spritz_in_La_Spezia.jpg",
+    "width": 640,
+    "height": 360,
+    "author": "Tangopaso",
+    "license": "Public domain",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Spritz_in_La_Spezia.jpg",
+    "illustration": "spritz"
+   }
   },
   {
    "id": "rome-night-walk",
@@ -1284,7 +1484,16 @@
   },
   {
    "id": "paris-du-pain",
-   "name": "Du Pain et des Idées"
+   "name": "Du Pain et des Idées",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Pain_aux_raisins_02.jpg/960px-Pain_aux_raisins_02.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Arnaud 25",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Pain_aux_raisins_02.jpg",
+    "illustration": "viennoiserie"
+   }
   },
   {
    "id": "bcn-sagrada",
@@ -1472,7 +1681,16 @@
   },
   {
    "id": "bcn-cal-pep",
-   "name": "Cal Pep"
+   "name": "Cal Pep",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Alb%C3%B3ndigas_%28Tapas%29.jpg/960px-Alb%C3%B3ndigas_%28Tapas%29.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Tamorlan",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Alb%C3%B3ndigas_(Tapas).jpg",
+    "illustration": "tapas"
+   }
   },
   {
    "id": "lis-belem-tower",
@@ -1929,7 +2147,16 @@
   },
   {
    "id": "ams-winkel43",
-   "name": "Winkel 43"
+   "name": "Winkel 43",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Appeltaart_Amsterdam.jpg/960px-Appeltaart_Amsterdam.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Rémih",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Appeltaart_Amsterdam.jpg",
+    "illustration": "tarte aux pommes"
+   }
   },
   {
    "id": "ams-foodhallen",
@@ -2098,7 +2325,16 @@
   },
   {
    "id": "ny-joes-pizza",
-   "name": "Joe’s Pizza"
+   "name": "Joe’s Pizza",
+   "illustration": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Slices_of_thin-crust_New_York_style_pizza.jpg/960px-Slices_of_thin-crust_New_York_style_pizza.jpg",
+    "width": 640,
+    "height": 486,
+    "author": "Wikiuser100",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Slices_of_thin-crust_New_York_style_pizza.jpg",
+    "illustration": "pizza new-yorkaise"
+   }
   }
  ]
 }

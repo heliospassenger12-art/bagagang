@@ -4,7 +4,8 @@
  *
  * - Lieux du catalogue : photo choisie à l'avance par `docs/photos/gen.py` (image de l'article Wikipédia
  *   du lieu, ou photo prise sur place dont le nom cite le lieu ; relue à la main), rangée dans
- *   `src/data/placePhotos.ts` (fichier GÉNÉRÉ, ne pas l'éditer à la main).
+ *   `src/data/placePhotos.ts` (fichier GÉNÉRÉ, ne pas l'éditer à la main). Restaurant ou café sans photo
+ *   de lui : ILLUSTRATION de ce qu'on y sert (`illustration` rempli), toujours annoncée à l'écran.
  * - Lieux d'OpenStreetMap : seulement si OpenStreetMap donne la photo du lieu sur Commons
  *   (`wikimedia_commons=File:…`, ou `image=` vers Commons) ou son lien Wikidata (`wikidata=Q…`) ;
  *   la photo est alors lue sur le téléphone. Jamais de recherche « au nom » : pas de photo d'un autre lieu.
@@ -25,6 +26,11 @@ export interface PlacePhoto {
   license: string;
   /** Page de la photo sur Commons (auteur, licence complète). */
   pageUrl: string;
+  /**
+   * Rempli quand ce n'est PAS une photo du lieu mais une illustration de ce qu'on y mange ou boit
+   * (« cacio e pepe », « glace italienne »…) : l'écran l'annonce toujours (« Illustration »).
+   */
+  illustration?: string;
 }
 
 const IMAGE_HOST = 'https://upload.wikimedia.org/';
@@ -97,7 +103,10 @@ export function sanitizePlacePhoto(raw: unknown): PlacePhoto | null {
   if (!pageUrl.startsWith(PAGE_HOST) || /\s/.test(pageUrl) || pageUrl.length > 600) return null;
   if (width < 50 || height < 50 || width > 4000 || height > 4000) return null;
   if (!author || !license || !isFreeLicense(license)) return null;
-  return { url, width, height, author, license, pageUrl };
+  const illustration = typeof value.illustration === 'string' ? plainText(value.illustration).slice(0, 40).trim() : '';
+  return illustration
+    ? { url, width, height, author, license, pageUrl, illustration }
+    : { url, width, height, author, license, pageUrl };
 }
 
 /** Identifiant Wikidata (« Q12345 ») lu dans les étiquettes OpenStreetMap, sinon `null`. */

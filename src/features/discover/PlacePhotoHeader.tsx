@@ -12,7 +12,8 @@ import { usePlacePhoto } from './usePlacePhoto';
 /**
  * Grande photo en tête de la fiche d'un lieu, avec l'auteur et la licence JUSTE EN DESSOUS
  * (obligatoire pour les photos de Wikimedia Commons). Toucher le crédit ouvre la page de la photo.
- * Rien n'est affiché s'il n'y a pas de photo ou si elle ne charge pas.
+ * Rien n'est affiché s'il n'y a pas de photo ou si elle ne charge pas. Une ILLUSTRATION (plat typique)
+ * est annoncée sur l'image et en toutes lettres : « ce n'est pas une photo du lieu ».
  */
 export function PlacePhotoHeader({ place }: { place: Place }) {
   const { colors, radius, spacing } = useTheme();
@@ -27,9 +28,29 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
         style={[styles.image, { aspectRatio: Math.max(1.2, photo.width / photo.height), borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
         resizeMode="cover"
         onError={() => setFailedUrl(photo.url)}
-        accessibilityLabel={t('discover.place.photoA11y', { name: place.name })}
+        accessibilityLabel={
+          photo.illustration
+            ? t('discover.place.illustrationA11y', { dish: photo.illustration })
+            : t('discover.place.photoA11y', { name: place.name })
+        }
         accessibilityIgnoresInvertColors
       />
+      {photo.illustration ? (
+        <View
+          style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+          testID="place-photo-illustration">
+          <Text variant="footnote" weight="semibold" tone="inverse" numberOfLines={1}>
+            {t('discover.place.illustrationOf', { dish: photo.illustration })}
+          </Text>
+        </View>
+      ) : null}
+      {photo.illustration ? (
+        <Text variant="footnote" tone="secondary">
+          {t('discover.place.illustrationHint')}
+        </Text>
+      ) : null}
       <PressableScale
         onPress={() => void openOfficialLink(photo.pageUrl)}
         accessibilityRole="link"
@@ -47,4 +68,5 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
 const styles = StyleSheet.create({
   image: { width: '100%', maxHeight: 240 },
   credit: { minHeight: 44, justifyContent: 'center' },
+  badge: { position: 'absolute', top: 8, left: 8, paddingVertical: 4, opacity: 0.9 },
 });

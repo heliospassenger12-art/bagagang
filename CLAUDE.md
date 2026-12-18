@@ -233,7 +233,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   moins de 150 m dont le nom de fichier contient le nom du lieu ; relu à la main) : ne jamais l'éditer à la main.
   Lieux OpenStreetMap : photo seulement par leurs étiquettes `wikimedia_commons` / `image` (fichier Commons) ou
   `wikidata`, jamais deviner par le nom. Sans photo sûre :
-  l'icône reste. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
+  l'icône reste. Restaurant, café ou bar sans photo de lui : ILLUSTRATION de ce qu'on y sert (`illustration`,
+  `DISHES`/`ILLUSTRATED` de `gen.py`, chaque photo regardée), toujours marquée « Illustration » sur la vignette et
+  « ce n'est pas une photo du lieu » sur la fiche ; jamais pour un monument ou un marché. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
   `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le

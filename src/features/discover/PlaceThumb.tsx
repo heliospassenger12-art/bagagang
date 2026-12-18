@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import type { Place } from '@/domain/places';
-import { Icon, useTheme } from '@/ui';
+import { t } from '@/i18n';
+import { Icon, Text, useTheme } from '@/ui';
 
 import { KIND_ICONS } from './discoverDisplay';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -10,6 +11,7 @@ import { usePlacePhoto } from './usePlacePhoto';
 /**
  * Miniature d'un lieu : sa photo Wikimedia Commons si elle existe (crédit sur la fiche du lieu),
  * sinon l'icône de son type. Image qui ne charge pas (pas de réseau) : l'icône revient.
+ * Une ILLUSTRATION (plat typique, pas le lieu lui-même) porte toujours la mention « Illustration ».
  */
 export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }) {
   const { colors, radius } = useTheme();
@@ -31,10 +33,23 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
       ) : (
         <Icon name={KIND_ICONS[place.kind]} size={Math.round(size / 2)} tone="primary" />
       )}
+      {showPhoto && photo.illustration ? (
+        <View
+          style={[styles.band, { backgroundColor: colors.inverseSurface }]}
+          accessible
+          accessibilityLabel={t('discover.place.illustrationA11y', { dish: photo.illustration })}
+          testID="place-thumb-illustration">
+          <Text variant="caption" tone="inverse" style={styles.bandText} numberOfLines={1} adjustsFontSizeToFit>
+            {t('discover.place.illustration')}
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  band: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 1, alignItems: 'center', opacity: 0.85 },
+  bandText: { fontSize: 9, lineHeight: 12 },
 });
