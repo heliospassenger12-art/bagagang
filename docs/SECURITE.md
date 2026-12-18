@@ -69,8 +69,8 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
    d'envoi d'e-mails dédié.
 5. ✅ GitHub → Settings → Code security : **alertes Dependabot** activées (18/12/2026). Reste à
    protéger `master` (Settings → Branches).
-6. ✅ **Adresse de contact dédiée** `bagagang@proton.me` à la place de l'adresse personnelle
-   (18/12/2026, double validation activée). Plus tard : contact@bagagang.com.
+6. ✅ **Adresse de contact publique** `contact@bagagang.com` (boîte OVH, testée le 18/12/2026).
+   `bagagang@proton.me` (double validation) reste l'adresse de secours des comptes, jamais publiée.
 7. Nom de domaine `bagagang.com` acheté chez OVH le 18/12/2026. Reste à y installer la version web. Aujourd'hui elle partage son
    adresse avec tout autre site du même compte GitHub.
 

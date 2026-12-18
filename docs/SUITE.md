@@ -281,7 +281,7 @@ Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affic
   compte sont effacés du serveur ; les dépenses et messages communs restent au groupe sous « Compte supprimé ».
   Si `supabase/schema.sql` a déjà été collé : suivre `docs/JOURNEE-ORDI.md`, partie 1 (remise à zéro puis schéma).
 - **Politique de confidentialité** : complétée le 16 décembre 2026 (« l'équipe BagaGang », contact
-  bagagang@proton.me, serveurs dans l'Union européenne : choisir une région Europe en créant le projet
+  contact@bagagang.com, serveurs dans l'Union européenne : choisir une région Europe en créant le projet
   Supabase). Au premier envoi sur GitHub, elle apparaît à
   `https://<votre-compte>.github.io/bagagang/confidentialite.html`. C'est ce lien à donner à Apple ; il s'ouvre
   aussi depuis Réglages > Confidentialité. Avant l'App Store : Apple affiche le nom légal du développeur ; décider
