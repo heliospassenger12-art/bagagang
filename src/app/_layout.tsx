@@ -14,6 +14,9 @@ import { LaunchAnimation } from '@/features/launch/LaunchAnimation';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
 
+// Écran de secours si un écran plante : jamais de page blanche, les données restent en place.
+export { AppErrorScreen as ErrorBoundary } from '@/features/common/AppErrorScreen';
+
 // L'écran de démarrage reste affiché tant que les données enregistrées ne sont pas relues.
 SplashScreen.preventAutoHideAsync().catch(() => {
   // Déjà masqué ou indisponible (navigateur) : sans conséquence.

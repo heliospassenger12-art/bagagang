@@ -41,6 +41,11 @@ export interface InvitePreview {
 
 export interface Remote {
   /**
+   * La session gardée sur l'appareil est-elle bien celle de ce compte ? `gone` : plus de session, ou
+   * celle d'un AUTRE compte (elle est alors effacée) ; `unknown` : le serveur ne répond pas.
+   */
+  checkSession(expectedUserId: string): Promise<'ok' | 'gone' | 'unknown'>;
+  /**
    * Enregistre une ligne : la modifie si elle existe, sinon la crée. (Pas d'« upsert » : la base
    * vérifie la règle de CRÉATION même quand la ligne existe, ce qui refuserait à un participant de
    * modifier la dépense commune d'un autre.)
@@ -52,18 +57,23 @@ export interface Remote {
   selectSince(table: string, since: string | null, limit: number): Promise<RemoteRow[]>;
   /** Lignes dont la colonne vaut l'une des valeurs (ex. toutes les dépenses d'un voyage). */
   selectWhere(table: string, column: string, values: string[]): Promise<RemoteRow[]>;
-  /** Ajoute des participants (sans erreur s'ils y sont déjà). */
-  insertMembers(rows: { trip_id: string; user_id: string; position: number }[]): Promise<void>;
-  /** Retire un participant. */
+  /** Retire un participant. (On n'AJOUTE jamais quelqu'un : on n'entre dans un voyage que par invitation.) */
   deleteMember(tripId: string, userId: string): Promise<void>;
   /** Suppressions enregistrées après `since`, visibles par la personne connectée. */
   deletionsSince(since: string | null, limit: number): Promise<RemoteDeletion[]>;
-  /** Crée un code d'invitation. */
-  insertInvite(row: { code: string; trip_id: string; created_by: string }): Promise<void>;
-  /** Aperçu d'une invitation, ou `null` si le code n'existe pas. */
+  /**
+   * Code d'invitation du voyage, fabriqué PAR LE SERVEUR (le même tant qu'il reste valable plus de
+   * 3 jours, sinon un nouveau ; il expire au bout de 30 jours). Réservé aux participants.
+   */
+  createInvite(tripId: string): Promise<string>;
+  /** Aperçu d'une invitation, ou `null` si le code n'existe pas ou a expiré. */
   invitePreview(code: string): Promise<InvitePreview | null>;
-  /** Rejoint le voyage d'une invitation (`guestId` : « C'est moi » parmi les personnes prévues). */
-  joinTrip(code: string, guestId?: string | null): Promise<string>;
+  /**
+   * Rejoint le voyage d'une invitation (`guestId` : « C'est moi » parmi les personnes prévues).
+   * `null` si le code n'existe pas ou a expiré. Après 10 mauvais codes en une heure, le serveur
+   * refuse (`too-many`).
+   */
+  joinTrip(code: string, guestId?: string | null): Promise<string | null>;
   /** Met (ou retire) la photo d'un autre dans MES favoris. */
   setMediaFavorite(mediaId: string, on: boolean): Promise<void>;
   /** Mes réactions (liste complète) et mon « lu » sur le message d'un autre. */
@@ -72,6 +82,12 @@ export interface Remote {
   uploadFile(storagePath: string, relativePath: string, mimeType: string): Promise<boolean>;
   /** Copie un fichier du stockage en ligne sur le téléphone ; `false` s'il y était déjà. */
   downloadFile(storagePath: string, relativePath: string): Promise<boolean>;
+  /** Chemins (dans le stockage en ligne) de tous les fichiers que J'AI déposés. */
+  myFiles(): Promise<string[]>;
+  /** Parmi mes fichiers, ceux que plus aucune ligne ne cite depuis au moins un jour. */
+  myOrphanFiles(): Promise<string[]>;
+  /** Efface des fichiers du stockage en ligne (seuls ceux que j'ai déposés partent vraiment). */
+  removeFiles(storagePaths: string[]): Promise<void>;
   /**
    * Remplace les réglages par média (légendes…) d'un film par ceux donnés : table `montage_clips`,
    * lisible seulement par qui voit aussi le média. Réservé à l'auteur du film.
@@ -118,10 +134,21 @@ const REALTIME_TABLES = [
 
 /** Bucket privé du stockage en ligne (`supabase/schema.sql`, « Fichiers partagés »). */
 const BUCKET = 'escale';
+const REMOVE_BATCH = 100;
 
 /** Le vrai serveur : Supabase (PostgREST + Realtime). */
 export function supabaseRemote(client: SupabaseClient): Remote {
   return {
+    async checkSession(expectedUserId) {
+      const { data, error } = await client.auth.getSession();
+      if (data.session?.user.id === expectedUserId) return 'ok';
+      if (data.session) {
+        // Session d'un autre compte : elle ne doit pas servir à envoyer les données de celui-ci.
+        await client.auth.signOut({ scope: 'local' });
+        return 'gone';
+      }
+      return error && (!error.status || error.name === 'AuthRetryableFetchError') ? 'unknown' : 'gone';
+    },
     async save(table, row) {
       const { id, ...rest } = row;
       const updated = await client.from(table).update(rest).eq('id', id as string).select('id');
@@ -148,13 +175,6 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       fail(error, status);
       return (data ?? []) as RemoteRow[];
     },
-    async insertMembers(rows) {
-      if (rows.length === 0) return;
-      const { error, status } = await client
-        .from('trip_members')
-        .upsert(rows, { onConflict: 'trip_id,user_id', ignoreDuplicates: true });
-      fail(error, status);
-    },
     async deleteMember(tripId, userId) {
       const { error, status } = await client.from('trip_members').delete().eq('trip_id', tripId).eq('user_id', userId);
       fail(error, status);
@@ -170,9 +190,11 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       fail(error, status);
       return (data ?? []) as RemoteDeletion[];
     },
-    async insertInvite(row) {
-      const { error, status } = await client.from('trip_invites').insert(row);
+    async createInvite(tripId) {
+      const { data, error, status } = await client.rpc('create_invite', { p_trip_id: tripId });
       fail(error, status);
+      if (typeof data !== 'string' || data === '') throw new RemoteFailure('no invite code', null, status);
+      return data;
     },
     async invitePreview(code) {
       const { data, error, status } = await client.rpc('invite_preview', { p_code: code });
@@ -183,7 +205,7 @@ export function supabaseRemote(client: SupabaseClient): Remote {
     async joinTrip(code, guestId) {
       const { data, error, status } = await client.rpc('join_trip', { p_code: code, p_guest_id: guestId ?? null });
       fail(error, status);
-      return data as string;
+      return typeof data === 'string' && data !== '' ? data : null;
     },
     async setMediaFavorite(mediaId, on) {
       const { error, status } = await client.rpc('set_media_favorite', { p_media_id: mediaId, p_on: on });
@@ -226,6 +248,23 @@ export function supabaseRemote(client: SupabaseClient): Remote {
         throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
       }
       return true;
+    },
+    async myFiles() {
+      const { data, error, status } = await client.rpc('my_files');
+      fail(error, status);
+      return ((data ?? []) as unknown[]).filter((name): name is string => typeof name === 'string');
+    },
+    async myOrphanFiles() {
+      const { data, error, status } = await client.rpc('my_orphan_files');
+      fail(error, status);
+      return ((data ?? []) as unknown[]).filter((name): name is string => typeof name === 'string');
+    },
+    async removeFiles(storagePaths) {
+      // Par paquets : une seule demande trop longue serait refusée.
+      for (let start = 0; start < storagePaths.length; start += REMOVE_BATCH) {
+        const { error } = await client.storage.from(BUCKET).remove(storagePaths.slice(start, start + REMOVE_BATCH));
+        if (error) throw new RemoteFailure(error.message, null, statusOf(error));
+      }
     },
     async replaceMontageClips(montageId, rows) {
       const keep = rows.map((row) => row.media_id as string);

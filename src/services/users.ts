@@ -20,10 +20,13 @@ import { checkEmail, cleanLastName } from '@/domain/profile';
 import type { ID, User } from '@/domain/types';
 import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
 
+import { forgetAccountOnReset } from './account';
 import { cancelSimulatedReplies } from './chat';
+import { clearOsmCache } from './discoverOsm';
 import { ServiceError } from './errors';
 import { deleteAllFiles } from './files';
 import { cancelAllReminders } from './notifications';
+import { clearPlacePhotoCache } from './placePhotos';
 
 /** Longueur maximale d'un prénom : au-delà, les pastilles et avatars débordent. */
 export const MAX_USER_NAME_LENGTH = 30;
@@ -219,6 +222,13 @@ export async function resetToDeviceUser(): Promise<void> {
 export async function resetApp(): Promise<void> {
   // Sans cela, un faux voyageur pourrait « répondre » dans un voyage qui n'existe plus.
   cancelSimulatedReplies();
+  // Le compte d'abord : sans cela, le téléphone « remis à zéro » resterait connecté et retéléchargerait
+  // les voyages de l'ancien compte (grave si le téléphone change de mains).
+  try {
+    await forgetAccountOnReset();
+  } catch (error) {
+    console.warn('[réinitialisation] compte non oublié', error);
+  }
   try {
     await cancelAllReminders();
   } catch (error) {
@@ -226,6 +236,9 @@ export async function resetApp(): Promise<void> {
   }
   db.reset();
   session.reset();
+  // Recherches gardées en mémoire (lieux proches, photos) : elles disent où la personne est allée.
+  clearOsmCache();
+  clearPlacePhotoCache();
   await deleteAllFiles();
   // Écriture immédiate : si l'app est fermée juste après, les données ne doivent pas réapparaître.
   await flushStorage();

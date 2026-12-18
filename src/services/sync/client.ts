@@ -11,8 +11,9 @@
  *
  * Sans ces réglages, l'app marche comme avant, sur ce téléphone seulement.
  */
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+
+import { sessionStorage } from './sessionStore';
 
 export interface BackendConfig {
   url: string;
@@ -41,7 +42,8 @@ export function supabaseClient(): SupabaseClient | null {
   if (!config) return null;
   client = createClient(config.url, config.key, {
     auth: {
-      storage: AsyncStorage,
+      // Coffre du téléphone (Trousseau iOS / Keystore Android) ; stockage du site dans un navigateur.
+      storage: sessionStorage(),
       autoRefreshToken: true,
       persistSession: true,
       detectSessionInUrl: false,

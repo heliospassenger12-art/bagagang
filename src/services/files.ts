@@ -21,11 +21,36 @@ export type FileFolder = 'media' | 'thumbnails' | 'tickets' | 'chat' | 'exports'
 
 const ROOT = 'escale';
 const SHARE_CACHE = 'escale-partage';
+/** Carnets PDF préparés pour le partage (`tripBooklet.ts`). */
+const BOOKLET_CACHE = 'escale-carnets';
 const isWeb = Platform.OS === 'web';
 
 /** Vrai pour une adresse complète (et non un chemin relatif de l'app). */
 function isAbsoluteUri(value: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/i.test(value) || value.startsWith('/');
+}
+
+const FOLDERS: readonly string[] = ['media', 'thumbnails', 'tickets', 'chat', 'exports', 'postcards', 'montages', 'papers'];
+
+/**
+ * Chemin relatif bien formé : `<dossier de l'app>/<nom>`, sans « .. » ni sous-dossier. Un chemin
+ * peut venir d'une ligne écrite par un autre participant : il ne doit jamais sortir de ces dossiers.
+ */
+export function isSafeRelativePath(value: string): boolean {
+  const parts = value.split('/');
+  if (parts.length !== 2) return false;
+  const [folder, name] = parts;
+  return FOLDERS.includes(folder) && name !== '' && name !== '.' && name !== '..' && !/[\\\u0000-\u001f]/.test(name);
+}
+
+/**
+ * Adresse complète que l'app accepte d'afficher : seulement un fichier DÉJÀ sur l'appareil (aperçu
+ * d'une photo choisie, `blob:` du navigateur). Jamais une adresse Internet : glissée dans une ligne
+ * par un autre participant, elle ferait appeler son serveur par chaque téléphone qui l'affiche.
+ */
+function isOnDeviceUri(value: string): boolean {
+  if (isWeb) return /^(blob:|data:image\/)/i.test(value);
+  return /^(file:|content:|ph:|assets-library:)/i.test(value) || (value.startsWith('/') && !value.startsWith('//'));
 }
 
 function rootDirectory(): Directory {
@@ -38,6 +63,7 @@ function ensureDirectory(directory: Directory): Directory {
 }
 
 function fileFor(relativePath: string): File {
+  if (!isSafeRelativePath(relativePath)) throw new Error('chemin de fichier refusé');
   return new File(Paths.document, ROOT, relativePath);
 }
 
@@ -76,7 +102,7 @@ export async function importFile(
  */
 export function uriFor(relativePath: string | null | undefined): string | null {
   if (!relativePath) return null;
-  if (isAbsoluteUri(relativePath)) return relativePath;
+  if (isAbsoluteUri(relativePath)) return isOnDeviceUri(relativePath) ? relativePath : null;
   // Navigateur : ses propres fichiers sont des adresses complètes (blob:) ; un chemin relatif est
   // le fichier d'un autre participant, resté sur son téléphone.
   if (isWeb) return null;
@@ -103,7 +129,7 @@ export function hasLocalFile(relativePath: string): boolean {
  * d'un autre téléphone). `null` dans un navigateur.
  */
 export function localFileAt(relativePath: string): File | null {
-  if (isWeb || isAbsoluteUri(relativePath)) return null;
+  if (isWeb || isAbsoluteUri(relativePath) || !isSafeRelativePath(relativePath)) return null;
   const [folder] = relativePath.split('/');
   ensureDirectory(new Directory(Paths.document, ROOT, folder));
   return fileFor(relativePath);
@@ -157,7 +183,8 @@ export async function copyToCache(relativePath: string, fileName: string): Promi
 /** Supprime tous les fichiers de l'app (réinitialisation). Ne lève jamais d'erreur. */
 export async function deleteAllFiles(): Promise<void> {
   if (isWeb) return;
-  for (const directory of [rootDirectory(), new Directory(Paths.cache, SHARE_CACHE)]) {
+  const folders = [rootDirectory(), new Directory(Paths.cache, SHARE_CACHE), new Directory(Paths.cache, BOOKLET_CACHE)];
+  for (const directory of folders) {
     try {
       if (directory.exists) directory.delete();
     } catch {

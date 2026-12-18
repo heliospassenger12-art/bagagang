@@ -1,6 +1,12 @@
 /** Textes communs à toute l'app. */
 export const common = {
   appName: 'BagaGang',
+  crash: {
+    title: 'Oups',
+    help: 'Cet écran a rencontré un problème. Vos données sont toujours là.',
+    retry: 'Réessayer',
+    home: 'Revenir à l’accueil',
+  },
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

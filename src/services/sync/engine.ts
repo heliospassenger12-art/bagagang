@@ -25,6 +25,7 @@ import {
   camelToSnake,
   canPushRow,
   DEFERRED_LINKS,
+  FILE_AUTHOR_FIELD,
   FILE_FIELDS,
   filesOf,
   mimeTypeOf,
@@ -50,6 +51,7 @@ import {
   withMontageClips,
 } from '@/domain/sync';
 import type { ID, Montage, TableName, Tables, Trip, UserProfile } from '@/domain/types';
+import { deleteFile } from '@/services/files';
 
 import { supabaseClient } from './client';
 import { RemoteFailure, supabaseRemote, type Remote } from './remote';
@@ -131,7 +133,10 @@ export function noteChange(entry: OutboxEntry): void {
 // Envoi
 // ---------------------------------------------------------------------------
 
-/** Aligne les participants du serveur sur ceux du téléphone. */
+/**
+ * Retire du serveur les participants retirés sur ce téléphone. On n'y AJOUTE jamais personne : on
+ * n'entre dans un voyage que par son invitation (`join_trip`), le créateur y est mis par la base.
+ */
 async function pushMembers(remote: Remote, trip: Trip): Promise<void> {
   const rows = await remote.selectWhere('trip_members', 'trip_id', [trip.id]);
   const onServer = new Set(rows.map((row) => row.user_id as ID));
@@ -139,12 +144,7 @@ async function pushMembers(remote: Remote, trip: Trip): Promise<void> {
   // On ne retire que les personnes que CE téléphone a vues puis retirées : quelqu'un qui vient de
   // rejoindre (et que le téléphone ne connaît pas encore) reste.
   const known = new Set(syncState.get().knownMembers[trip.id] ?? []);
-  await remote.insertMembers(
-    trip.memberIds
-      .map((userId, position) => ({ trip_id: trip.id, user_id: userId, position }))
-      .filter((row) => !onServer.has(row.user_id)),
-  );
-  const result = new Set([...onServer, ...trip.memberIds]);
+  const result = new Set(onServer);
   for (const userId of onServer) {
     if (!wanted.has(userId) && known.has(userId) && userId !== trip.createdBy) {
       await remote.deleteMember(trip.id, userId);
@@ -248,6 +248,9 @@ async function withVisibleClips(remote: Remote, raws: RemoteRow[]): Promise<Mont
 async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<string, unknown>): Promise<void> {
   const tripId = row.tripId as ID | undefined;
   if (!tripId) return;
+  // Seul l'auteur d'une ligne dépose ses fichiers : le serveur refuse qu'on écrase celui d'un autre.
+  const authorField = FILE_AUTHOR_FIELD[table];
+  if (!authorField || row[authorField] !== syncState.get().accountUserId) return;
   for (const relativePath of filesOf(table, row)) {
     const path = storagePathOf(tripId, relativePath);
     if (syncState.get().uploadedFiles.includes(path)) continue;
@@ -300,6 +303,16 @@ async function downloadMissingFiles(remote: Remote): Promise<void> {
   }
 }
 
+/** Échecs dus à l'app (et non au serveur), par changement en attente. Remis à zéro au redémarrage. */
+const localFailures = new Map<string, number>();
+const MAX_LOCAL_FAILURES = 3;
+
+function noteLocalFailure(key: string): number {
+  const count = (localFailures.get(key) ?? 0) + 1;
+  localFailures.set(key, count);
+  return count;
+}
+
 /** Envoie la file d'attente. Renvoie `false` si le serveur ne répond pas (on réessaiera). */
 async function push(remote: Remote): Promise<boolean> {
   let resend = false;
@@ -311,7 +324,10 @@ async function push(remote: Remote): Promise<boolean> {
       }
     } catch (error) {
       const failure = error instanceof RemoteFailure ? error : null;
-      if (remoteErrorAction(failure) === 'retry') {
+      // Erreur de l'app elle-même (ligne illisible…) : 3 essais, puis on retire ce changement pour
+      // qu'il ne bloque pas tous les suivants.
+      const giveUp = !failure && noteLocalFailure(outboxKey(entry)) >= MAX_LOCAL_FAILURES;
+      if (!giveUp && remoteErrorAction(failure) === 'retry') {
         syncState.set({ lastError: describe(error) });
         return false;
       }
@@ -320,6 +336,7 @@ async function push(remote: Remote): Promise<boolean> {
       syncState.set({ rejectedCount: syncState.get().rejectedCount + 1, lastError: describe(error) });
     }
     const key = outboxKey(entry);
+    localFailures.delete(key);
     // Retire l'entrée envoyée, sauf si une modification plus récente l'a remplacée pendant l'envoi.
     syncState.set({
       outbox: syncState.get().outbox.filter((item) => outboxKey(item) !== key || item.seq !== entry.seq),
@@ -358,17 +375,44 @@ function applyRow<K extends SyncedTable>(table: K, row: Tables[K]): void {
   db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt }, { serverWins: true });
 }
 
+/** Fichiers (chemins relatifs) cités par une ligne du téléphone. */
+function localFilesOf(table: TableName, row: unknown): string[] {
+  if (!row || !isSyncedTable(table) || !FILE_FIELDS[table]) return [];
+  return filesOf(table, row as Record<string, unknown>);
+}
+
+/**
+ * Efface du téléphone les copies de fichiers que plus aucune ligne ne cite (la ligne a été supprimée,
+ * ou on ne nous la montre plus) : une photo retirée du partage ne doit pas rester sur les téléphones.
+ */
+function dropUnusedLocalFiles(paths: string[]): void {
+  const candidates = [...new Set(paths)];
+  if (candidates.length === 0) return;
+  const cited = new Set<string>();
+  for (const table of TRIP_TABLES) {
+    if (!FILE_FIELDS[table]) continue;
+    db.list(table).forEach((row) => localFilesOf(table, row).forEach((path) => cited.add(path)));
+  }
+  candidates.filter((path) => !cited.has(path)).forEach((path) => void deleteFile(path));
+}
+
 /** Efface du téléphone un voyage et tout ce qu'il contient (supprimé, ou la personne en a été retirée). */
 export function removeTripLocally(tripId: ID): void {
+  const files: string[] = [];
   db.tableNames().forEach((table: TableName) => {
     if (table === 'trips') return;
     db.list(table, (row) => (row as { tripId?: ID }).tripId === tripId).forEach((row) => {
+      files.push(...localFilesOf(table, row));
       db.applyRemote({ table, op: 'delete', id: row.id, row: null, at: new Date().toISOString() });
     });
   });
   db.applyRemote({ table: 'trips', op: 'delete', id: tripId, row: null, at: new Date().toISOString() });
+  dropUnusedLocalFiles(files);
   syncState.removeOnlineTrip(tripId);
-  syncState.set({ outbox: syncState.get().outbox.filter((entry) => entry.id !== tripId) });
+  syncState.set({
+    outbox: syncState.get().outbox.filter((entry) => entry.id !== tripId),
+    uploadedFiles: syncState.get().uploadedFiles.filter((path) => !path.startsWith(`${tripId}/`)),
+  });
 }
 
 /** Personnes citées par une ligne reçue (pour afficher leur prénom). */
@@ -435,13 +479,29 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
   return true;
 }
 
+/** Au plus ce nombre de traces retenues comme « déjà appliquées » (elles ne couvrent qu'une minute). */
+const MAX_APPLIED_TRACES = 2000;
+
+/**
+ * Applique les suppressions enregistrées par le serveur : ligne supprimée, ou ligne qu'on ne nous
+ * montre plus (partage retiré). Les dernières traces sont RELUES à chaque passage (marge d'une
+ * minute, pour ne pas en manquer une écrite en même temps) mais chacune n'est appliquée qu'UNE fois :
+ * sinon un album retiré du partage puis repartagé disparaîtrait de nouveau au passage suivant.
+ */
 async function applyDeletions(remote: Remote, me: ID, touchedTrips: Set<ID>): Promise<void> {
   let since = cursorWithMargin(syncState.get().deletionsCursor);
   let cursor = syncState.get().deletionsCursor;
+  const applied = new Set(syncState.get().appliedDeletions);
+  const seen: { key: string; at: string }[] = [];
+  const files: string[] = [];
   for (;;) {
     const page = await remote.deletionsSince(since, PAGE_SIZE);
     for (const deletion of page) {
-      cursor = laterOf(cursor, normalizeTimestamp(deletion.deleted_at) as string);
+      const at = normalizeTimestamp(deletion.deleted_at) as string;
+      cursor = laterOf(cursor, at);
+      const key = `${deletion.table_name}/${deletion.row_id}/${at}`;
+      seen.push({ key, at });
+      if (applied.has(key)) continue;
       if (deletion.table_name === 'trips') {
         removeTripLocally(deletion.row_id);
       } else if (deletion.table_name === 'trip_members') {
@@ -451,6 +511,7 @@ async function applyDeletions(remote: Remote, me: ID, touchedTrips: Set<ID>): Pr
       } else {
         const table = snakeToCamel(deletion.table_name) as TableName;
         if (db.tableNames().includes(table)) {
+          files.push(...localFilesOf(table, db.get(table, deletion.row_id)));
           db.applyRemote({ table, op: 'delete', id: deletion.row_id, row: null, at: deletion.deleted_at });
         }
       }
@@ -458,7 +519,42 @@ async function applyDeletions(remote: Remote, me: ID, touchedTrips: Set<ID>): Pr
     if (page.length < PAGE_SIZE) break;
     since = normalizeTimestamp(page[page.length - 1].deleted_at) as string;
   }
-  if (cursor) syncState.set({ deletionsCursor: cursor });
+  dropUnusedLocalFiles(files);
+  if (!cursor) return;
+  // On ne retient que les traces qui seront relues au prochain passage.
+  const floor = cursorWithMargin(cursor);
+  syncState.set({
+    deletionsCursor: cursor,
+    appliedDeletions: seen
+      .filter((trace) => !floor || trace.at > floor)
+      .map((trace) => trace.key)
+      .slice(-MAX_APPLIED_TRACES),
+  });
+}
+
+/** Au plus un ménage par jour des fichiers en ligne que plus rien ne cite. */
+const FILE_SWEEP_PERIOD_MS = 24 * 60 * 60_000;
+
+/**
+ * Efface du stockage en ligne MES fichiers que plus aucune ligne ne cite (billet supprimé, photo
+ * remplacée, voyage supprimé) : sans cela ils resteraient sur le serveur pour toujours. Jamais
+ * bloquant : au moindre échec, on réessaiera un autre jour.
+ */
+async function sweepOrphanFiles(remote: Remote): Promise<void> {
+  const last = syncState.get().lastFileSweepAt;
+  if (syncState.get().outbox.length > 0) return;
+  if (last && Date.now() - Date.parse(last) < FILE_SWEEP_PERIOD_MS) return;
+  try {
+    const orphans = await remote.myOrphanFiles();
+    if (orphans.length > 0) {
+      await remote.removeFiles(orphans);
+      const gone = new Set(orphans);
+      syncState.set({ uploadedFiles: syncState.get().uploadedFiles.filter((path) => !gone.has(path)) });
+    }
+    syncState.set({ lastFileSweepAt: new Date().toISOString() });
+  } catch (error) {
+    console.warn('[sync] ménage des fichiers reporté', error);
+  }
 }
 
 async function pull(remote: Remote, me: ID): Promise<void> {
@@ -534,6 +630,14 @@ function schedule(delayMs: number): void {
   }, delayMs);
 }
 
+async function sessionState(remote: Remote, me: ID): Promise<'ok' | 'gone' | 'unknown'> {
+  try {
+    return await remote.checkSession(me);
+  } catch {
+    return 'unknown';
+  }
+}
+
 /** Envoie puis reçoit les changements. Sans effet si l'on n'est pas connecté. */
 export async function syncNow(): Promise<void> {
   if (running) {
@@ -549,6 +653,12 @@ export async function syncNow(): Promise<void> {
         syncState.set({ status: 'off' });
         return;
       }
+      if ((await sessionState(remote, me)) === 'gone') {
+        // Plus de session, ou celle d'un autre compte : rien ne part, rien n'arrive. L'app repasse
+        // en « ce téléphone seulement » ; les changements en attente partiront à la reconnexion.
+        syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
+        return;
+      }
       syncState.set({ status: 'syncing' });
       try {
         const pushed = await push(remote);
@@ -556,6 +666,7 @@ export async function syncNow(): Promise<void> {
         if (pushed) {
           await pull(remote, me);
           await downloadMissingFiles(remote);
+          await sweepOrphanFiles(remote);
         }
         syncState.set({
           status: pushed ? 'idle' : 'error',
@@ -613,6 +724,7 @@ export function stopSync(): void {
 /** Tests : attend la fin de la synchro en cours et annule les envois programmés. */
 export async function settleForTests(): Promise<void> {
   failedDownloads.clear();
+  localFailures.clear();
   if (timer) clearTimeout(timer);
   timer = null;
   if (running) await running;

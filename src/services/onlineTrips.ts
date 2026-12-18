@@ -8,12 +8,11 @@
  * - `previewInvite` / `joinTripWithCode` : l'ami connecté voit le voyage puis le rejoint.
  */
 import * as Clipboard from 'expo-clipboard';
-import * as Crypto from 'expo-crypto';
 import { Share } from 'react-native';
 
 import { db } from '@/data/db';
 import { syncState } from '@/data/syncState';
-import { canPushRow, inviteAppLink, makeInviteCode, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
+import { canPushRow, inviteAppLink, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
@@ -34,6 +33,8 @@ function fromRemote(error: unknown): ServiceError {
   if (error instanceof ServiceError) return error;
   if (error instanceof RemoteFailure) {
     if (/invite-not-found/.test(error.message)) return new ServiceError('not-found', 'invite');
+    // Trop de mauvais codes en une heure : le serveur fait patienter (contre les essais en série).
+    if (/too-many/.test(error.message)) return new ServiceError('forbidden', 'too-many');
     if (error.code || error.status) return new ServiceError('forbidden', error.message);
   }
   return new ServiceError('network', error instanceof Error ? error.message : String(error));
@@ -75,7 +76,11 @@ function tripIsOnServer(tripId: ID): boolean {
   return !syncState.get().outbox.some((entry) => entry.table === 'trips' && entry.id === tripId);
 }
 
-/** Code d'invitation du voyage (le même pour tout le monde, créé au premier besoin). */
+/**
+ * Code d'invitation du voyage. C'est le SERVEUR qui le fabrique (jamais le téléphone) : le même pour
+ * tous les participants tant qu'il est valable, renouvelé avant ses 30 jours, annulé dès que
+ * quelqu'un est retiré du voyage.
+ */
 export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
   const { me, remote } = requireAccount(actorId);
   const trip = db.get('trips', tripId);
@@ -87,20 +92,7 @@ export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
     if (!tripIsOnServer(tripId)) throw new ServiceError('network', 'trip not pushed');
   }
   try {
-    const existing = await remote.selectWhere('trip_invites', 'trip_id', [tripId]);
-    const known = existing.find((row) => typeof row.code === 'string');
-    if (known) return known.code as string;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      const code = makeInviteCode(Crypto.getRandomBytes(8));
-      try {
-        await remote.insertInvite({ code, trip_id: tripId, created_by: me });
-        return code;
-      } catch (error) {
-        // Code déjà pris (très rare) : on en tire un autre.
-        if (!(error instanceof RemoteFailure && error.code === '23505')) throw error;
-      }
-    }
-    throw new ServiceError('network', 'no free code');
+    return await remote.createInvite(tripId);
   } catch (error) {
     throw fromRemote(error);
   }
@@ -142,6 +134,8 @@ export async function joinTripWithCode(input: string, actorId: ID, guestId?: str
   if (syncState.get().outbox.some((entry) => entry.table === 'users' && entry.id === me)) await syncNow();
   try {
     const tripId = await remote.joinTrip(code, guestId ?? null);
+    // Code inconnu, expiré ou annulé : le serveur répond « rien » (sans dire lequel des trois).
+    if (!tripId) throw new ServiceError('not-found', 'invite');
     if (!(await fetchTripFully(remote, tripId, me))) throw new ServiceError('not-found', 'trip');
     return tripId;
   } catch (error) {

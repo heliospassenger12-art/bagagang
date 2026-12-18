@@ -47,6 +47,11 @@ export function JoinTripScreen() {
   const me = accountUserId;
 
   const messages = { invalid: t('account.join.invalidCode'), 'not-found': t('account.join.notFound') };
+  /** Trop de mauvais codes : le serveur fait patienter, on le dit clairement. */
+  const explain = (failure: unknown) =>
+    failure instanceof Error && failure.message.includes('too-many')
+      ? t('account.errors.tooMany')
+      : errorMessage(failure, messages);
 
   const check = async () => {
     if (busy) return;
@@ -57,7 +62,7 @@ export function JoinTripScreen() {
     try {
       setPreview(await previewInvite(input, me));
     } catch (failure) {
-      setError(errorMessage(failure, messages));
+      setError(explain(failure));
     } finally {
       setBusy(false);
     }
@@ -72,7 +77,7 @@ export function JoinTripScreen() {
       toast.show(t('account.join.joined'), { tone: 'success' });
       router.replace(`/trip/${tripId}`);
     } catch (failure) {
-      toast.show(errorMessage(failure, messages), { tone: 'danger' });
+      toast.show(explain(failure), { tone: 'danger' });
     } finally {
       setBusy(false);
     }

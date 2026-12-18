@@ -5,7 +5,7 @@
  *
  * Ce fichier ne sert qu'aux tests (jamais importé par l'app).
  */
-import type { RemoteRow } from '@/domain/sync';
+import { isSharedFilePath, makeInviteCode, type RemoteRow } from '@/domain/sync';
 
 import { RemoteFailure, type InvitePreview, type Remote, type RemoteDeletion } from './remote';
 
@@ -23,11 +23,15 @@ interface Deletion extends RemoteDeletion {
 export interface FakeServer {
   tables: Record<'users' | 'trips' | 'expenses' | 'subgroups' | 'checklists' | 'checklist_items' | 'tickets' | 'plan_events' | 'albums' | 'media' | 'messages' | 'trip_interests' | 'postcards' | 'montages' | 'montage_clips' | 'profiles', Map<string, RemoteRow>>;
   members: Member[];
-  invites: { code: string; trip_id: string; created_by: string }[];
+  invites: { code: string; trip_id: string; created_by: string; expired?: boolean }[];
+  /** Mauvais codes essayés par chaque compte (au 10e, le serveur fait patienter). */
+  inviteMisses: Record<string, number>;
   deletions: Deletion[];
   offline: boolean;
   /** Stockage en ligne : chemin → auteur du dépôt. */
   files: Map<string, string>;
+  /** Fichiers effacés du stockage en ligne (pour les tests). */
+  removedFiles: string[];
   /** Fichiers présents sur le téléphone de chaque compte (chemins relatifs). */
   phoneFiles: Record<string, Set<string>>;
   as(userId: string): Remote;
@@ -62,9 +66,11 @@ export function createFakeServer(): FakeServer {
     },
     members: [],
     invites: [],
+    inviteMisses: {},
     deletions: [],
     offline: false,
     files: new Map(),
+    removedFiles: [],
     phoneFiles: {},
     as: (me) => remoteFor(me),
   };
@@ -185,6 +191,79 @@ export function createFakeServer(): FakeServer {
     server.deletions.push({ table_name, row_id, trip_id, audience, deleted_at: now() });
   }
 
+  /** Tables dont le partage se règle ligne par ligne, et leurs « enfants » qui en héritent. */
+  const SHARED_TABLES = ['checklists', 'albums', 'plan_events', 'tickets', 'postcards', 'montages', 'trip_interests', 'expenses'];
+  const CHILDREN: Record<string, { table: 'media' | 'checklist_items'; column: string }> = {
+    albums: { table: 'media', column: 'album_id' },
+    checklists: { table: 'checklist_items', column: 'checklist_id' },
+  };
+
+  /**
+   * Déclencheur `share_changed` : qui ne voit plus la ligne reçoit une trace de suppression (pour
+   * elle et ses enfants) ; si quelqu'un la voit en plus, ses enfants sont re-datés pour lui arriver.
+   */
+  function shareChanged(table: string, before: RemoteRow, after: RemoteRow): void {
+    if (!SHARED_TABLES.includes(table)) return;
+    const tripId = after.trip_id as string;
+    const members = membersOf(tripId);
+    const lost = members.filter((who) => canSee(table, before, who) && !canSee(table, after, who));
+    const gained = members.some((who) => !canSee(table, before, who) && canSee(table, after, who));
+    const child = CHILDREN[table];
+    const children = child ? [...server.tables[child.table].values()].filter((row) => row[child.column] === after.id) : [];
+    if (lost.length > 0) {
+      const at = now();
+      server.deletions.push({ table_name: table, row_id: after.id as string, trip_id: tripId, audience: lost, deleted_at: at });
+      children.forEach((row) =>
+        server.deletions.push({ table_name: child.table, row_id: row.id as string, trip_id: tripId, audience: lost, deleted_at: at }),
+      );
+    }
+    if (gained) {
+      children.forEach((row) => {
+        row.updated_at = now();
+        row.synced_at = now();
+      });
+    }
+  }
+
+  /** Tables dont les lignes citent des fichiers (déclencheur `protect_file_citation`). */
+  const FILE_TABLES = ['tickets', 'messages', 'media', 'postcards', 'montages'] as const;
+
+  /** Vrai si une ligne (visible ou non) cite encore ce fichier. */
+  function isCited(storagePath: string): boolean {
+    const [tripId, ...rest] = storagePath.split('/');
+    const relativePath = rest.join('/');
+    return FILE_TABLES.some((name) =>
+      [...server.tables[name].values()].some((row) => row.trip_id === tripId && filesCitedBy(row).includes(relativePath)),
+    );
+  }
+
+  /**
+   * Une ligne ne cite un fichier déjà déposé que si celui qui écrit (ou, à la création, son auteur)
+   * l'a déposé lui-même : personne ne « récupère » le fichier d'un autre en citant son chemin.
+   */
+  function checkCitations(table: string, before: RemoteRow | undefined, after: RemoteRow, me: string): void {
+    if (!(FILE_TABLES as readonly string[]).includes(table)) return;
+    const already = before ? filesCitedBy(before) : [];
+    const author = (after.author_id ?? after.owner_id ?? after.sender_id) as string | undefined;
+    for (const file of filesCitedBy(after)) {
+      if (already.includes(file)) continue;
+      const uploader = server.files.get(`${after.trip_id as string}/${file as string}`);
+      if (uploader && uploader !== me && !(before === undefined && uploader === author)) {
+        throw new RemoteFailure('Ce fichier a été déposé par quelqu’un d’autre.', '42501', 403);
+      }
+    }
+  }
+
+  /** Mauvais code : compté ; au 10e en une heure, le serveur refuse tout essai (`invite_guard`). */
+  function inviteGuard(me: string): void {
+    if ((server.inviteMisses[me] ?? 0) >= 10) throw new RemoteFailure('too-many', '42501', 403);
+  }
+  function inviteMiss(me: string): void {
+    server.inviteMisses[me] = (server.inviteMisses[me] ?? 0) + 1;
+  }
+  const validInvite = (code: string) => server.invites.find((item) => item.code === code && !item.expired);
+  let inviteSeed = 0;
+
   function guard() {
     if (server.offline) throw new RemoteFailure('Network request failed');
   }
@@ -216,6 +295,9 @@ export function createFakeServer(): FakeServer {
 
   function remoteFor(me: string): Remote {
     return {
+      async checkSession(expectedUserId) {
+        return expectedUserId === me ? 'ok' : 'gone';
+      },
       async save(name, row) {
         guard();
         const table = tableOf(name);
@@ -225,12 +307,16 @@ export function createFakeServer(): FakeServer {
         if (current) {
           // Ligne invisible ou non modifiable : 0 ligne modifiée, puis la création est refusée (comme Supabase).
           if (!canUpdate(name, current, me) || !canUpdate(name, { ...current, ...row }, me)) throw denied();
+          checkCitations(name, current, { ...current, ...row }, me);
           // Déclencheur trips_planned_guests_by_creator : la liste d'un autre que le créateur est ignorée.
           const kept = name === 'trips' && current.created_by !== me ? { planned_guests: current.planned_guests } : {};
-          table.set(id, { ...current, ...row, ...kept, updated_at: now(), synced_at: now() });
+          const next = { ...current, ...row, ...kept, updated_at: now(), synced_at: now() };
+          table.set(id, next);
+          shareChanged(name, current, next);
           return;
         }
         if (!canInsert(name, row, me)) throw denied();
+        checkCitations(name, undefined, row, me);
         table.set(id, { ...row, synced_at: now() });
         if (name === 'trips') server.members.push({ trip_id: id, user_id: me, position: 0, synced_at: now() });
       },
@@ -303,13 +389,6 @@ export function createFakeServer(): FakeServer {
           (row) => canSee(name, row, me) && values.includes(String(row[column])),
         );
       },
-      async insertMembers(rows) {
-        guard();
-        for (const row of rows) {
-          if (!isMember(row.trip_id, me)) throw denied();
-          if (!isMember(row.trip_id, row.user_id)) server.members.push({ ...row, synced_at: now() });
-        }
-      },
       async deleteMember(tripId, userId) {
         guard();
         if (!isMember(tripId, me)) return;
@@ -318,6 +397,8 @@ export function createFakeServer(): FakeServer {
         if (!isMember(tripId, userId)) return;
         record('trip_members', userId, tripId, [userId]);
         server.members = server.members.filter((m) => !(m.trip_id === tripId && m.user_id === userId));
+        // Quelqu'un est retiré par un autre : les invitations en cours sont annulées (il a pu les lire).
+        if (userId !== me) server.invites = server.invites.filter((invite) => invite.trip_id !== tripId);
       },
       async deletionsSince(since, limit) {
         guard();
@@ -326,17 +407,25 @@ export function createFakeServer(): FakeServer {
           .slice(0, limit)
           .map(({ table_name, row_id, trip_id, deleted_at }) => ({ table_name, row_id, trip_id, deleted_at }));
       },
-      async insertInvite(row) {
+      async createInvite(tripId) {
         guard();
-        if (row.created_by !== me || !isMember(row.trip_id, me)) throw denied();
-        if (server.invites.some((invite) => invite.code === row.code)) throw new RemoteFailure('duplicate', '23505', 409);
-        server.invites.push(row);
+        if (!isMember(tripId, me)) throw new RemoteFailure('forbidden', '42501', 403);
+        const known = server.invites.find((invite) => invite.trip_id === tripId && !invite.expired);
+        if (known) return known.code;
+        inviteSeed += 1;
+        const code = makeInviteCode(Array.from({ length: 8 }, (_, i) => (inviteSeed * 53 + i * 37 + 11) % 256));
+        server.invites.push({ code, trip_id: tripId, created_by: me });
+        return code;
       },
       async invitePreview(code): Promise<InvitePreview | null> {
         guard();
-        const invite = server.invites.find((item) => item.code === code);
+        inviteGuard(me);
+        const invite = validInvite(code);
         const trip = invite && server.tables.trips.get(invite.trip_id);
-        if (!trip) return null;
+        if (!trip) {
+          inviteMiss(me);
+          return null;
+        }
         return {
           trip_id: trip.id as string,
           name: trip.name as string,
@@ -349,8 +438,13 @@ export function createFakeServer(): FakeServer {
       },
       async joinTrip(code, guestId) {
         guard();
-        const invite = server.invites.find((item) => item.code === code);
-        if (!invite) throw new RemoteFailure('invite-not-found', 'P0001', 400);
+        inviteGuard(me);
+        const invite = validInvite(code);
+        if (!invite) {
+          // Code inconnu, expiré ou annulé : la base ne dit pas lequel, elle répond « rien ».
+          inviteMiss(me);
+          return null;
+        }
         if (!server.tables.users.has(me)) throw new RemoteFailure('no-user', 'P0001', 400);
         if (!isMember(invite.trip_id, me)) {
           server.members.push({
@@ -410,25 +504,47 @@ export function createFakeServer(): FakeServer {
       async uploadFile(storagePath, relativePath) {
         guard();
         if (!server.phoneFiles[me]?.has(relativePath)) return false;
-        if (!isMember(storagePath.split('/')[0], me)) throw denied();
+        // Participant du voyage, dossier et nom autorisés, et jamais par-dessus le fichier d'un autre.
+        const [tripId, ...rest] = storagePath.split('/');
+        const uploader = server.files.get(storagePath);
+        if (!isMember(tripId, me) || !isSharedFilePath(rest.join('/')) || (uploader && uploader !== me)) {
+          throw new RemoteFailure('new row violates row-level security policy', null, 403);
+        }
         server.files.set(storagePath, me);
         return true;
+      },
+      async myFiles() {
+        guard();
+        return [...server.files].filter(([, uploader]) => uploader === me).map(([path]) => path);
+      },
+      async myOrphanFiles() {
+        guard();
+        return [...server.files].filter(([path, uploader]) => uploader === me && !isCited(path)).map(([path]) => path);
+      },
+      async removeFiles(storagePaths) {
+        guard();
+        for (const path of storagePaths) {
+          // Seul le déposant efface son fichier ; le reste est ignoré sans erreur (comme Supabase).
+          if (server.files.get(path) !== me) continue;
+          server.files.delete(path);
+          server.removedFiles.push(path);
+        }
       },
       async downloadFile(storagePath, relativePath) {
         guard();
         const phone = (server.phoneFiles[me] ??= new Set());
         if (phone.has(relativePath)) return false;
         const [tripId] = storagePath.split('/');
-        // Règle « can_read_trip_file » : une ligne VISIBLE du même voyage cite ce fichier.
-        const cited = (['tickets', 'messages', 'media', 'postcards', 'montages'] as const).some((name) =>
-          [...server.tables[name].values()].some(
-            (row) =>
-              row.trip_id === tripId &&
-              canSee(name, row, me) &&
-              filesCitedBy(row).includes(relativePath),
-          ),
-        );
-        if (!cited) throw new RemoteFailure('Object not found', null, 400);
+        // Règle « can_read_trip_file » : une ligne VISIBLE du même voyage cite ce fichier (et il faut
+        // encore participer au voyage). Le déposant, lui, relit toujours son propre fichier.
+        const cited =
+          isMember(tripId, me) &&
+          FILE_TABLES.some((name) =>
+            [...server.tables[name].values()].some(
+              (row) => row.trip_id === tripId && canSee(name, row, me) && filesCitedBy(row).includes(relativePath),
+            ),
+          );
+        if (!cited && server.files.get(storagePath) !== me) throw new RemoteFailure('Object not found', null, 400);
         if (!server.files.has(storagePath)) throw new RemoteFailure('Object not found', null, 404);
         phone.add(relativePath);
         return true;

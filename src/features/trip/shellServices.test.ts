@@ -5,10 +5,12 @@
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
+import { syncState } from '@/data/syncState';
 import { canView } from '@/domain/permissions';
 import { createBlankDesign } from '@/domain/postcards';
 import type { ID, Montage, Postcard, TableName, Visibility } from '@/domain/types';
 import { createDemoTrip, DEMO_TRIP_NAME } from '@/services/demo';
+import { useOsmCache } from '@/services/discoverOsm';
 import { deleteAllFiles, deleteFile } from '@/services/files';
 import { cancelAllReminders, syncScheduledReminders } from '@/services/notifications';
 import { addMember, createTrip, deleteTrip, removeMember, updateTrip, type TripInput } from '@/services/trips';
@@ -140,7 +142,27 @@ describe('utilisateurs', () => {
     const me = await completeOnboarding('Camille');
     await createDemoTrip(me.id);
     session.set({ themePreference: 'dark' });
+    // Un compte était relié, avec un voyage en ligne et un changement en attente.
+    syncState.set({
+      accountUserId: me.id,
+      accountEmail: 'camille@example.com',
+      linkedUserId: me.id,
+      onlineTripIds: ['trip-en-ligne'],
+      outbox: [{ table: 'trips', id: 'trip-en-ligne', op: 'upsert' }],
+      cursors: { trips: '2026-12-01T00:00:00.000Z' },
+    });
+    useOsmCache.setState({ entries: { ici: { fetchedAt: '2026-12-01T00:00:00.000Z', places: [] } } });
     await resetApp();
+    // Le téléphone ne connaît plus le compte : rien ne sera retéléchargé ni envoyé ensuite.
+    expect(syncState.get()).toMatchObject({
+      accountUserId: null,
+      accountEmail: null,
+      linkedUserId: null,
+      onlineTripIds: [],
+      outbox: [],
+      cursors: {},
+    });
+    expect(useOsmCache.getState().entries).toEqual({});
     expect(db.list('users')).toHaveLength(0);
     expect(db.list('trips')).toHaveLength(0);
     expect(session.get()).toMatchObject({ deviceUserId: null, onboardingDone: false, themePreference: 'system' });

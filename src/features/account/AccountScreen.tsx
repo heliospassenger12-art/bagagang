@@ -54,8 +54,13 @@ function SignIn() {
   const toast = useToast();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const { link } = useLocalSearchParams<{ link?: string }>();
-  const linkProblem =
-    link === 'expired' ? t('account.linkExpired') : link === 'failed' ? t('account.linkFailed') : undefined;
+  const linkProblems: Record<string, string> = {
+    expired: t('account.linkExpired'),
+    failed: t('account.linkFailed'),
+    refused: t('account.linkRefused'),
+    other: t('account.errors.otherAccount'),
+  };
+  const linkProblem = link ? linkProblems[link] : undefined;
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');

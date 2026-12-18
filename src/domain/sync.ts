@@ -10,6 +10,7 @@
  * Le moteur qui parle au serveur est dans `src/services/sync/`.
  */
 import { postcardDesignFiles, type PostcardDesign } from './postcards';
+import { isSharedFilePath, sanitizeRemoteRow } from './remoteShape';
 import type { ID, Montage, MontageClipEdit, MontageEdit, TableName, Tables } from './types';
 
 /** Tables de l'app envoyées au serveur, dans l'ordre où il faut les créer. */
@@ -64,6 +65,20 @@ export const FILE_FIELDS: Partial<Record<SyncedTable, readonly string[]>> = {
 };
 
 /**
+ * Qui a créé les fichiers d'une ligne : lui seul les dépose dans le stockage en ligne (la base
+ * refuse qu'une ligne cite le fichier déposé par quelqu'un d'autre, `protect_file_citation`).
+ */
+export const FILE_AUTHOR_FIELD: Partial<Record<SyncedTable, string>> = {
+  tickets: 'ownerId',
+  media: 'authorId',
+  messages: 'senderId',
+  postcards: 'ownerId',
+  montages: 'ownerId',
+};
+
+export { SHARED_FILE_PATH, isSharedFilePath } from './remoteShape';
+
+/**
  * Liens « en boucle » : un billet cite son événement qui cite le billet ; un album cite sa photo de
  * couverture qui est dans l'album. La ligne envoyée en premier part sans ce lien, puis avec.
  */
@@ -76,9 +91,7 @@ export const DEFERRED_LINKS: Partial<Record<SyncedTable, { field: string; target
 export function filesOf(table: SyncedTable, row: Record<string, unknown>): string[] {
   const named = (FILE_FIELDS[table] ?? []).map((field) => row[field]);
   const drawn = table === 'postcards' ? postcardDesignFiles(row.design as PostcardDesign | undefined) : [];
-  return [...new Set([...named, ...drawn])].filter(
-    (value): value is string => typeof value === 'string' && /^[a-z]+\/[^/]+$/.test(value),
-  );
+  return [...new Set([...named, ...drawn])].filter(isSharedFilePath);
 }
 
 /** Chemin du fichier dans le stockage en ligne : `<voyage>/<chemin relatif>`. */
@@ -253,7 +266,8 @@ export function normalizeTimestamp(value: unknown): unknown {
 
 /**
  * Ligne de la base → ligne de l'app. `synced_at` (propre à la synchro) est retiré. Pour un voyage,
- * `memberIds` n'est pas dans la ligne : l'appelant le fournit (liste des participants).
+ * `memberIds` n'est pas dans la ligne : l'appelant le fournit (liste des participants). Les champs
+ * libres (JSON) et les chemins de fichiers passent par `sanitizeRemoteRow`.
  */
 export function fromRemoteRow<K extends SyncedTable>(table: K, raw: RemoteRow, extra?: Partial<Tables[K]>): Tables[K] {
   const numeric: readonly string[] = NUMERIC_FIELDS[table] ?? [];
@@ -265,7 +279,8 @@ export function fromRemoteRow<K extends SyncedTable>(table: K, raw: RemoteRow, e
     else if (numeric.includes(camel) && value !== null) out[camel] = Number(value);
     else out[camel] = value;
   }
-  return { ...out, ...extra } as Tables[K];
+  // Champs libres et chemins de fichiers remis en forme : la ligne a pu être écrite hors de l'app.
+  return { ...sanitizeRemoteRow(table, out), ...extra } as Tables[K];
 }
 
 /** Heure de dernière écriture côté serveur d'une ligne reçue (pour avancer le curseur). */
@@ -367,7 +382,10 @@ export function replaceIdEverywhere<T>(data: T, oldId: ID, newId: ID): T {
 export const INVITE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const INVITE_CODE_LENGTH = 8;
 
-/** Fabrique un code à partir d'octets aléatoires (au moins 8). */
+/**
+ * Fabrique un code à partir d'octets aléatoires (au moins 8). En ligne, c'est la BASE qui fabrique
+ * les codes (`create_invite`), jamais le téléphone ; cette fonction sert au faux serveur des tests.
+ */
 export function makeInviteCode(randomBytes: ArrayLike<number>): string {
   let code = '';
   for (let i = 0; i < INVITE_CODE_LENGTH; i += 1) {

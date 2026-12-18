@@ -109,7 +109,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Réglages par média d'un film (légendes…) : JAMAIS dans `montages.edit` en ligne, mais dans `montage_clips`
   (`montageClipRows` / `withMontageClips`), lus seulement par qui voit AUSSI le média. Fiche privée (`profiles`) :
   une par personne, lue par elle seule ; deux téléphones du même compte gardent la plus récente (`sendProfile`).
-  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-18.sql`.
+  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-18.sql`
+  puis `supabase/mise-a-jour-2026-12-19.sql` (durcissement, voir « Sécurité »).
   Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
@@ -294,6 +295,32 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Identifiant du voyage : toujours `useTripIdParam()` / `useTripContext()` (`src/data/hooks.ts`), jamais
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
+
+## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
+
+- **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que
+  `supabase/mise-a-jour-2026-12-19.sql` (déjà appliqué en ligne). Toute NOUVELLE table : `grant` explicite à
+  `authenticated`, RLS, règles restrictives `_members_only` et `_keep_trip`, limite `_row_size`. Toute NOUVELLE
+  fonction SQL est fermée par défaut : `grant execute … to authenticated` explicite. Fonctions internes dans le
+  schéma `private`.
+- **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 10 essais ratés par heure → `too-many`),
+  lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
+  ni d'invitation elle-même.
+- **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
+  (`isSharedFilePath`, `src/domain/remoteShape.ts`) ; seul l'auteur d'une ligne dépose ses fichiers
+  (`FILE_AUTHOR_FIELD`) ; une ligne ne peut citer que le fichier déposé par son auteur (`protect_file_citation`) ;
+  fichiers orphelins effacés une fois par jour (`my_orphan_files`) ; supprimer son compte efface d'abord ses fichiers.
+- **Ce qui arrive du serveur** passe par `sanitizeRemoteRow` (dans `fromRemoteRow`) : champs JSON remis en forme,
+  chemins de fichiers inattendus vidés. Tout nouveau champ JSON ou fichier synchronisé s'y ajoute.
+  `uriFor` n'ouvre jamais une adresse Internet ni un chemin hors des dossiers de l'app (`isSafeRelativePath`).
+- **Session** : rangée dans le coffre du téléphone (`src/services/sync/sessionStore.ts`, `expo-secure-store`) ;
+  stockage du site sur le web. Lien de connexion (web) : vérifié avant d'être accepté, confirmation si ce
+  navigateur ne l'a pas demandé (`completeLinkSignIn`). « Réinitialiser » oublie aussi le compte et la session.
+- **Version web** : `scripts/web-security.mjs` ajoute la liste blanche des sites contactés (CSP) à la mise en
+  ligne. Tout NOUVEL hôte réseau de l'app s'y ajoute, sinon le navigateur le bloque. Outils GitHub du workflow
+  épinglés par commit.
+- Un écran qui plante affiche `AppErrorScreen` (jamais de page blanche).
+- Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).
 
 ## Conventions
 

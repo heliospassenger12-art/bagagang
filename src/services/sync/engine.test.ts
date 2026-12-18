@@ -15,6 +15,7 @@ import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/service
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
 import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+import * as filesModule from '@/services/files';
 import { setPlannedGuests } from '@/services/trips';
 
 import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
@@ -1029,25 +1030,270 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
   });
 });
 
+describe('sécurité : invitations, partage retiré, fichiers', () => {
+  const AT = '2026-12-16T10:00:00.000Z';
+  const ALBUM = '66666666-0000-4000-8000-0000000000b1';
+  const PHOTO = '77777777-0000-4000-8000-0000000000b1';
+  const TICKET = '33333333-0000-4000-8000-0000000000b1';
+  const photo = (id: ID, authorId: ID, file: string): MediaItem => ({
+    id,
+    createdAt: AT,
+    updatedAt: AT,
+    tripId: TRIP,
+    albumId: ALBUM,
+    kind: 'photo',
+    file,
+    thumbnailFile: null,
+    width: 100,
+    height: 80,
+    durationMs: null,
+    sizeBytes: 1234,
+    authorId,
+    takenAt: AT,
+    favoriteBy: [],
+  });
+  const ticket = (id: ID, ownerId: ID, file: string): Ticket => ({
+    id,
+    createdAt: AT,
+    updatedAt: AT,
+    tripId: TRIP,
+    type: 'train',
+    title: file,
+    file,
+    fileKind: 'pdf',
+    fileName: 'billet.pdf',
+    barcode: null,
+    startsAt: null,
+    timezone: null,
+    location: '',
+    reference: '',
+    seat: '',
+    passengerName: '',
+    notes: '',
+    planEventId: null,
+    ownerId,
+    visibility: 'group',
+    sharedWith: [],
+  });
+
+  /** Alice partage le voyage, Bruno le rejoint : un état par téléphone. */
+  async function twoPhones(): Promise<{ alice: Device; bruno: Device; code: string }> {
+    await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    const alice = snapshot();
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    return { alice, bruno: snapshot(), code };
+  }
+
+  it('le code vient du serveur ; un mauvais code ne dit rien, dix de suite font patienter', async () => {
+    await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    expect(server.invites).toEqual([expect.objectContaining({ code, trip_id: TRIP, created_by: ALICE })]);
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await expectError(joinTripWithCode('ZZZZ2345', BRUNO), 'not-found');
+    // Un code expiré répond exactement comme un code inconnu.
+    server.invites[0].expired = true;
+    await expectError(previewInvite(code, BRUNO), 'not-found');
+    await expectError(joinTripWithCode(code, BRUNO), 'not-found');
+    server.invites[0].expired = false;
+    for (let attempt = 0; attempt < 7; attempt += 1) await expectError(previewInvite('ZZZZ2345', BRUNO), 'not-found');
+    // 10 mauvais codes : même le bon est refusé pendant une heure.
+    await expect(previewInvite(code, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
+    await expect(joinTripWithCode(code, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
+    expect(server.members.map((m) => m.user_id)).toEqual([ALICE]);
+  });
+
+  it('personne n’entre sans invitation ; retirer quelqu’un annule le code', async () => {
+    const { alice, bruno, code } = await twoPhones();
+
+    // Alice ajoute Léa « à la main » sur son téléphone : le serveur n'en sait rien, Léa n'entre pas.
+    restore(alice);
+    await settle();
+    db.insert('users', person(LEA, 'Léa'));
+    db.update('trips', TRIP, { memberIds: [ALICE, BRUNO, LEA] });
+    await settle();
+    expect(server.members.map((m) => m.user_id).sort()).toEqual([ALICE, BRUNO].sort());
+
+    // Alice retire Bruno : l'ancien code (qu'il connaît) ne marche plus, un nouveau est fabriqué.
+    db.update('trips', TRIP, { memberIds: [ALICE] });
+    await settle();
+    expect(server.invites).toEqual([]);
+    const fresh = await createInvite(TRIP, ALICE);
+    expect(fresh).not.toBe(code);
+
+    restore(bruno);
+    await settle();
+    expect(db.get('trips', TRIP)).toBeUndefined();
+    await expectError(joinTripWithCode(code, BRUNO), 'not-found');
+    await expectError(createInvite(TRIP, BRUNO), 'not-found');
+  });
+
+  it('un album retiré du partage disparaît chez Bruno avec ses photos ; repartagé, il revient et reste', async () => {
+    const { alice, bruno } = await twoPhones();
+    const dropped = jest.spyOn(filesModule, 'deleteFile').mockResolvedValue(undefined);
+
+    restore(alice);
+    await settle();
+    server.phoneFiles[ALICE] = new Set(['media/plage.jpg']);
+    db.insert('albums', makeAlbum({ id: ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    db.insert('media', photo(PHOTO, ALICE, 'media/plage.jpg'));
+    await settle();
+    const aliceWithAlbum = snapshot();
+
+    restore(bruno);
+    await settle();
+    expect(db.get('albums', ALBUM)).toBeDefined();
+    expect(db.get('media', PHOTO)).toBeDefined();
+    expect(server.phoneFiles[BRUNO]?.has('media/plage.jpg')).toBe(true);
+    const brunoWithAlbum = snapshot();
+
+    restore(aliceWithAlbum);
+    db.update('albums', ALBUM, { visibility: 'private' });
+    await settle();
+    const alicePrivate = snapshot();
+
+    // Bruno : l'album, la photo ET la copie du fichier sur son téléphone s'en vont.
+    restore(brunoWithAlbum);
+    await settle();
+    expect(db.get('albums', ALBUM)).toBeUndefined();
+    expect(db.get('media', PHOTO)).toBeUndefined();
+    expect(dropped).toHaveBeenCalledWith('media/plage.jpg');
+    const brunoWithout = snapshot();
+
+    restore(alicePrivate);
+    db.update('albums', ALBUM, { visibility: 'group' });
+    await settle();
+
+    // Repartagé : tout revient, et reste là aux passages suivants (la trace n'est pas rejouée).
+    restore(brunoWithout);
+    await settle();
+    expect(db.get('albums', ALBUM)).toBeDefined();
+    expect(db.get('media', PHOTO)).toBeDefined();
+    await settle();
+    await settle();
+    expect(db.get('albums', ALBUM)).toBeDefined();
+    expect(db.get('media', PHOTO)).toBeDefined();
+    dropped.mockRestore();
+  });
+
+  it('Bruno ne peut ni écraser le fichier d’Alice, ni le citer dans une de ses lignes', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { alice, bruno } = await twoPhones();
+    restore(alice);
+    await settle();
+    server.phoneFiles[ALICE] = new Set(['tickets/alice.pdf']);
+    db.insert('tickets', ticket(TICKET, ALICE, 'tickets/alice.pdf'));
+    await settle();
+    expect(server.files.get(`${TRIP}/tickets/alice.pdf`)).toBe(ALICE);
+
+    restore(bruno);
+    await settle();
+    // Dépôt direct par-dessus : refusé. Dossier interdit (« Mes papiers ») : refusé aussi.
+    const remote = server.as(BRUNO);
+    await expect(remote.uploadFile(`${TRIP}/tickets/alice.pdf`, 'tickets/alice.pdf', 'application/pdf')).rejects.toMatchObject({ status: 403 });
+    server.phoneFiles[BRUNO]?.add('papers/passeport.jpg');
+    await expect(remote.uploadFile(`${TRIP}/papers/passeport.jpg`, 'papers/passeport.jpg', 'image/jpeg')).rejects.toMatchObject({ status: 403 });
+    expect(server.files.get(`${TRIP}/tickets/alice.pdf`)).toBe(ALICE);
+
+    // Un billet de Bruno qui cite le fichier d'Alice : la ligne est refusée, le fichier reste à Alice.
+    db.insert('tickets', ticket('33333333-0000-4000-8000-0000000000b2', BRUNO, 'tickets/alice.pdf'));
+    await settle();
+    expect(server.tables.tickets.has('33333333-0000-4000-8000-0000000000b2')).toBe(false);
+    expect(syncState.get().rejectedCount).toBe(1);
+    expect(server.files.get(`${TRIP}/tickets/alice.pdf`)).toBe(ALICE);
+    warn.mockRestore();
+  });
+
+  it('seul l’auteur dépose son fichier : une photo « de Bruno » ne part pas du téléphone d’Alice', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const { alice } = await twoPhones();
+    restore(alice);
+    await settle();
+    server.phoneFiles[ALICE] = new Set(['media/plage.jpg']);
+    db.insert('albums', makeAlbum({ id: ALBUM, tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+    db.insert('media', photo(PHOTO, BRUNO, 'media/plage.jpg'));
+    await settle();
+    // La photo est « de Bruno » : le téléphone d'Alice ne dépose pas son fichier à sa place.
+    expect(server.files.has(`${TRIP}/media/plage.jpg`)).toBe(false);
+    warn.mockRestore();
+  });
+
+  it('un fichier que plus rien ne cite est effacé du serveur au ménage quotidien', async () => {
+    await aliceSharesTrip();
+    server.phoneFiles[ALICE] = new Set(['tickets/billet.pdf', 'tickets/garde.pdf']);
+    db.insert('tickets', ticket(TICKET, ALICE, 'tickets/billet.pdf'));
+    db.insert('tickets', ticket('33333333-0000-4000-8000-0000000000b3', ALICE, 'tickets/garde.pdf'));
+    await settle();
+    expect(server.files.size).toBe(2);
+
+    db.remove('tickets', TICKET);
+    await settle();
+    // Le ménage a déjà eu lieu aujourd'hui : le fichier attend.
+    expect(server.files.size).toBe(2);
+    syncState.set({ lastFileSweepAt: '2026-01-01T00:00:00.000Z' });
+    await settle();
+    expect([...server.files.keys()]).toEqual([`${TRIP}/tickets/garde.pdf`]);
+    expect(server.removedFiles).toEqual([`${TRIP}/tickets/billet.pdf`]);
+    expect(syncState.get().uploadedFiles).toEqual([`${TRIP}/tickets/garde.pdf`]);
+  });
+
+  it('une erreur de l’app sur un changement ne bloque pas la file pour toujours', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await aliceSharesTrip();
+    server.as = ((original) => (me: string) => {
+      const remote = original(me);
+      return {
+        ...remote,
+        async save(table, row) {
+          if (row.title === 'Cassée') throw new TypeError('ligne illisible');
+          return remote.save(table, row);
+        },
+      };
+    })(server.as);
+    setRemoteForTests(server.as(ALICE));
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e7000000-0000-4000-8000-000000000007', title: 'Cassée' }));
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e8000000-0000-4000-8000-000000000008', title: 'Suivante' }));
+    await syncNow();
+    await syncNow();
+    expect(syncState.get().outbox.length).toBeGreaterThan(0);
+    await syncNow();
+    await syncNow();
+    expect(syncState.get().outbox).toEqual([]);
+    expect(server.tables.expenses.get('e8000000-0000-4000-8000-000000000008')?.title).toBe('Suivante');
+    warn.mockRestore();
+  });
+});
+
 describe('connexion par le lien de l’e-mail (version web)', () => {
   afterEach(() => {
     setPendingLinkForTests(null);
     jest.restoreAllMocks();
   });
 
+  /** Faux service de connexion : `getUser` dit à qui est le lien, `setSession` l'adopte. */
   function fakeAuth(result: { user?: { id: string; email: string }; status?: number }) {
-    const setSession = jest.fn(async () => ({
+    const answer = async () => ({
       data: { user: result.user ?? null, session: null },
       error: result.status ? { status: result.status, message: 'bad' } : null,
-    }));
+    });
+    const getUser = jest.fn(answer);
+    const setSession = jest.fn(answer);
+    const signOut = jest.fn(async () => ({ error: null }));
     jest
       .spyOn(clientModule, 'supabaseClient')
-      .mockReturnValue({ auth: { setSession } } as unknown as ReturnType<typeof clientModule.supabaseClient>);
-    return setSession;
+      .mockReturnValue({ auth: { getUser, setSession, signOut } } as unknown as ReturnType<typeof clientModule.supabaseClient>);
+    return { getUser, setSession, signOut };
   }
 
+  const askedHere = (email: string) => syncState.set({ pendingLogin: { email, at: new Date().toISOString() } });
+
   it('relie le téléphone au compte, une fois l’accueil fait', async () => {
-    const setSession = fakeAuth({ user: { id: ALICE, email: 'Alice@Example.com' } });
+    const { setSession } = fakeAuth({ user: { id: ALICE, email: 'Alice@Example.com' } });
     db.reset();
     session.reset();
     syncState.reset();
@@ -1057,11 +1303,13 @@ describe('connexion par le lien de l’e-mail (version web)', () => {
     expect(setSession).not.toHaveBeenCalled();
 
     newPhone(LOCAL_A, 'Alice');
+    askedHere('alice@example.com');
     setRemoteForTests(server.as(ALICE));
     expect(await completeLinkSignIn()).toBe('linked');
     expect(setSession).toHaveBeenCalledWith({ access_token: 'a', refresh_token: 'r' });
     expect(syncState.get().accountUserId).toBe(ALICE);
     expect(syncState.get().accountEmail).toBe('alice@example.com');
+    expect(syncState.get().pendingLogin).toBeNull();
     expect(session.get().deviceUserId).toBe(ALICE);
     // Traité une seule fois.
     expect(await completeLinkSignIn()).toBe('none');
@@ -1069,14 +1317,70 @@ describe('connexion par le lien de l’e-mail (version web)', () => {
   });
 
   it('signale un lien trop vieux sans rien changer', async () => {
-    const setSession = fakeAuth({ status: 403 });
+    const { getUser, setSession } = fakeAuth({ status: 403 });
     newPhone(LOCAL_A, 'Alice');
     setPendingLinkForTests({ kind: 'error', code: 'otp_expired' });
     expect(await completeLinkSignIn()).toBe('expired');
     setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
     expect(await completeLinkSignIn()).toBe('expired');
-    expect(setSession).toHaveBeenCalledTimes(1);
+    expect(getUser).toHaveBeenCalledTimes(1);
+    expect(setSession).not.toHaveBeenCalled();
     expect(syncState.get().accountUserId).toBeNull();
     expect(session.get().deviceUserId).toBe(LOCAL_A);
+  });
+
+  it('un lien que ce navigateur n’a pas demandé (compte d’un autre) n’est jamais adopté sans accord', async () => {
+    const { setSession } = fakeAuth({ user: { id: BRUNO, email: 'pirate@example.com' } });
+    newPhone(LOCAL_A, 'Alice');
+    // Alice a demandé un e-mail pour SON adresse ; le lien reçu connecte à un autre compte.
+    askedHere('alice@example.com');
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    expect(await completeLinkSignIn()).toBe('refused');
+    expect(setSession).not.toHaveBeenCalled();
+    expect(syncState.get().accountUserId).toBeNull();
+    expect(session.get().deviceUserId).toBe(LOCAL_A);
+
+    // On lui montre l'adresse : elle refuse.
+    const ask = jest.fn(() => false);
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    expect(await completeLinkSignIn(ask)).toBe('refused');
+    expect(ask).toHaveBeenCalledWith('pirate@example.com');
+    expect(setSession).not.toHaveBeenCalled();
+  });
+
+  it('avec l’accord de la personne, un lien ouvert dans un autre navigateur connecte quand même', async () => {
+    const { setSession } = fakeAuth({ user: { id: ALICE, email: 'alice@example.com' } });
+    newPhone(LOCAL_A, 'Alice');
+    setRemoteForTests(server.as(ALICE));
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    expect(await completeLinkSignIn(() => true)).toBe('linked');
+    expect(setSession).toHaveBeenCalledTimes(1);
+    expect(syncState.get().accountUserId).toBe(ALICE);
+    await settle();
+  });
+
+  it('un téléphone déjà relié à un compte n’adopte jamais la session d’un autre', async () => {
+    await aliceSharesTrip();
+    const { setSession } = fakeAuth({ user: { id: BRUNO, email: 'bruno@example.com' } });
+    askedHere('bruno@example.com');
+    setPendingLinkForTests({ kind: 'session', accessToken: 'a', refreshToken: 'r' });
+    expect(await completeLinkSignIn(() => true)).toBe('other');
+    expect(setSession).not.toHaveBeenCalled();
+    expect(syncState.get().accountUserId).toBe(ALICE);
+  });
+});
+
+describe('session du compte', () => {
+  it('si la session n’est plus celle du compte relié, rien ne part et l’app repasse hors compte', async () => {
+    await aliceSharesTrip();
+    // La session enregistrée est devenue celle de Bruno (ou a disparu) : Alice ne synchronise plus.
+    setRemoteForTests(server.as(BRUNO));
+    db.insert('expenses', groupExpense(ALICE, [ALICE], { id: 'e9000000-0000-4000-8000-000000000009', title: 'Après' }));
+    await settle();
+    expect(server.tables.expenses.has('e9000000-0000-4000-8000-000000000009')).toBe(false);
+    expect(syncState.get().accountUserId).toBeNull();
+    expect(syncState.get().status).toBe('off');
+    // Le changement attend : il partira quand Alice se reconnectera.
+    expect(syncState.get().outbox.length).toBe(1);
   });
 });

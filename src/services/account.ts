@@ -8,6 +8,8 @@
  * compte, partout dans les données du téléphone. Ses voyages restent sur le téléphone ; seuls ceux
  * qu'elle partage en ligne partent au serveur.
  */
+import { Platform } from 'react-native';
+
 import { db, useDbStore } from '@/data/db';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
@@ -18,8 +20,9 @@ import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { isBackendConfigured, supabaseClient } from './sync/client';
-import { noteChange, startSync, stopSync } from './sync/engine';
+import { currentRemote, noteChange, startSync, stopSync } from './sync/engine';
 import { clearPendingLink, linkRedirectUrl, pendingLink } from './sync/linkSignIn';
+import { RemoteFailure } from './sync/remote';
 
 /** Vrai si l'app peut se connecter à un compte (réglages Supabase présents). */
 export function isAccountAvailable(): boolean {
@@ -51,19 +54,43 @@ function authError(error: { status?: number; message?: string }): ServiceError {
 export async function sendLoginCode(email: string): Promise<void> {
   const client = requireClient();
   const emailRedirectTo = linkRedirectUrl();
+  const cleaned = cleanEmail(email);
   const { error } = await client.auth.signInWithOtp({
-    email: cleanEmail(email),
+    email: cleaned,
     options: { shouldCreateUser: true, ...(emailRedirectTo ? { emailRedirectTo } : {}) },
   });
   if (error) throw authError(error);
+  // On retient l'adresse demandée ICI : un lien de connexion pour une autre adresse sera suspect.
+  syncState.set({ pendingLogin: { email: cleaned, at: new Date().toISOString() } });
 }
+
+/** Un lien de connexion demandé depuis cet appareil est accepté sans question pendant un jour. */
+const LINK_REQUEST_TTL_MS = 24 * 60 * 60_000;
+
+/** Vrai si cet appareil a lui-même demandé à se connecter avec cette adresse, récemment. */
+function requestedHere(email: string): boolean {
+  const pending = syncState.get().pendingLogin;
+  if (!pending || pending.email !== email) return false;
+  const age = Date.now() - Date.parse(pending.at);
+  return age >= 0 && age < LINK_REQUEST_TTL_MS;
+}
+
+export type LinkSignInResult = 'none' | 'waiting' | 'linked' | 'expired' | 'failed' | 'refused' | 'other';
 
 /**
  * Version web : la personne a touché le lien de l'e-mail. Relie ce téléphone au compte.
  * - `none` : pas de lien à traiter ; `waiting` : l'accueil n'est pas encore fait (on réessaiera) ;
- * - `linked` : connecté ; `expired` : lien trop vieux ou déjà utilisé ; `failed` : autre souci.
+ * - `linked` : connecté ; `expired` : lien trop vieux ou déjà utilisé ; `failed` : autre souci ;
+ * - `other` : cet appareil est déjà relié à un autre compte ; `refused` : la personne a dit non.
+ *
+ * Sécurité : un lien peut être fabriqué par quelqu'un d'autre pour nous connecter à SON compte (nos
+ * voyages partiraient alors chez lui). On demande donc d'abord au serveur à qui est la session, et
+ * on ne l'adopte sans question que si cet appareil a demandé un e-mail pour cette adresse. Sinon,
+ * `confirmUnexpected` montre l'adresse et demande l'accord (par défaut : refus).
  */
-export async function completeLinkSignIn(): Promise<'none' | 'waiting' | 'linked' | 'expired' | 'failed'> {
+export async function completeLinkSignIn(
+  confirmUnexpected: (email: string) => boolean | Promise<boolean> = () => false,
+): Promise<LinkSignInResult> {
   const link = pendingLink();
   if (!link) return 'none';
   if (link.kind === 'error') {
@@ -76,18 +103,43 @@ export async function completeLinkSignIn(): Promise<'none' | 'waiting' | 'linked
   const client = supabaseClient();
   if (!client) return 'failed';
   try {
+    // 1. À qui est cette session ? Le serveur répond, sans que rien ne soit enregistré ici.
+    const who = await client.auth.getUser(link.accessToken);
+    const candidate = who.data.user;
+    if (who.error || !candidate) return who.error?.status ? 'expired' : 'failed';
+    const email = (candidate.email ?? '').toLowerCase();
+    const state = syncState.get();
+    // 2. Appareil déjà relié à un autre compte : on ne touche à rien.
+    if (state.linkedUserId && state.linkedUserId !== candidate.id) return 'other';
+    // 3. Lien que cet appareil n'a pas demandé : accord explicite, adresse affichée.
+    if (state.linkedUserId !== candidate.id && !requestedHere(email) && !(await confirmUnexpected(email))) return 'refused';
+
     const { data, error } = await client.auth.setSession({
       access_token: link.accessToken,
       refresh_token: link.refreshToken,
     });
     const user = data.user ?? data.session?.user;
     if (error || !user) return error?.status ? 'expired' : 'failed';
+    if (user.id !== candidate.id) {
+      await dropLocalSession();
+      return 'failed';
+    }
+    syncState.set({ pendingLogin: null });
     if (syncState.get().accountUserId === user.id) return 'linked';
-    await linkAccount(user.id, (user.email ?? '').toLowerCase());
+    await linkAccount(user.id, email);
     return 'linked';
   } catch (failure) {
     console.warn('[account] connexion par lien impossible', failure);
     return 'failed';
+  }
+}
+
+/** Efface la session gardée sur cet appareil (sans dépendre du réseau). */
+async function dropLocalSession(): Promise<void> {
+  try {
+    await supabaseClient()?.auth.signOut({ scope: 'local' });
+  } catch (error) {
+    console.warn('[account] fin de session impossible', error);
   }
 }
 
@@ -101,7 +153,14 @@ export async function verifyLoginCode(email: string, code: string): Promise<ID> 
   if (error) throw authError(error);
   const userId = data.user?.id;
   if (!userId) throw new ServiceError('invalid', 'no user');
-  await linkAccount(userId, cleaned);
+  try {
+    await linkAccount(userId, cleaned);
+  } catch (failure) {
+    // Refusé (appareil déjà relié à un autre compte) : la session de ce compte ne doit pas rester.
+    await dropLocalSession();
+    throw failure;
+  }
+  syncState.set({ pendingLogin: null });
   return userId;
 }
 
@@ -144,17 +203,24 @@ function pickTables() {
   return tables;
 }
 
-/** Se déconnecter : les données restent sur le téléphone, la synchro s'arrête. */
+/**
+ * Se déconnecter : les données restent sur le téléphone, la synchro s'arrête. Le serveur ferme la
+ * session sur TOUS les appareils ; s'il ne répond pas (pas de réseau), la session de CET appareil
+ * est quand même effacée (sinon elle resterait utilisable par qui trouverait le téléphone).
+ */
 export async function signOut(): Promise<void> {
   const client = supabaseClient();
   if (client) {
+    let closed = false;
     try {
-      await client.auth.signOut();
+      const { error } = await client.auth.signOut();
+      closed = !error;
     } catch (error) {
       console.warn('[account] déconnexion du serveur impossible', error);
     }
+    if (!closed) await dropLocalSession();
   }
-  syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
+  syncState.set({ accountUserId: null, accountEmail: null, pendingLogin: null, status: 'off' });
   stopSync();
   startSync();
 }
@@ -167,6 +233,9 @@ export async function signOut(): Promise<void> {
 export async function deleteAccount(): Promise<void> {
   const client = requireClient();
   if (!syncState.get().accountUserId) throw new ServiceError('forbidden', 'not signed in');
+  // D'abord mes fichiers (billets, photos…) : une fois le compte supprimé, plus personne ne
+  // pourrait les effacer du stockage en ligne.
+  await eraseMyFiles();
   const { error } = await client.rpc('delete_my_account');
   if (error) {
     // Sans réponse du serveur : pas de réseau, rien n'a été supprimé.
@@ -174,11 +243,40 @@ export async function deleteAccount(): Promise<void> {
     throw new ServiceError('invalid', error.message);
   }
   forgetAccountLocally();
+  await dropLocalSession();
+}
+
+/**
+ * Efface du stockage en ligne tous les fichiers que j'ai déposés. Sans réseau : erreur `network`
+ * (rien n'est supprimé, on réessaiera). Un refus du serveur n'empêche pas de supprimer le compte.
+ */
+async function eraseMyFiles(): Promise<void> {
+  const remote = currentRemote();
+  if (!remote) return;
   try {
-    await client.auth.signOut({ scope: 'local' });
+    // Par lots (le serveur en liste 5 000 au plus à la fois) ; on s'arrête si plus rien ne part.
+    for (let round = 0; round < 20; round += 1) {
+      const files = await remote.myFiles();
+      if (files.length === 0) return;
+      await remote.removeFiles(files);
+      const left = await remote.myFiles();
+      if (left.length >= files.length) return;
+    }
   } catch (error) {
-    console.warn('[account] fin de session impossible', error);
+    if (error instanceof RemoteFailure && !error.code && !error.status) throw new ServiceError('network', error.message);
+    console.warn('[account] fichiers en ligne non effacés', error);
   }
+}
+
+/**
+ * Réglages > Réinitialiser : ce téléphone oublie le compte. La session est effacée d'ici (et fermée
+ * sur le serveur si le réseau répond), la file d'envoi et les repères de synchro aussi. Le compte en
+ * ligne, lui, n'est pas supprimé.
+ */
+export async function forgetAccountOnReset(): Promise<void> {
+  stopSync();
+  await dropLocalSession();
+  syncState.reset();
 }
 
 /** Partie locale de la suppression (testée sans réseau). */
@@ -194,6 +292,9 @@ export function forgetAccountLocally(): void {
     outbox: [],
     cursors: {},
     deletionsCursor: null,
+    appliedDeletions: [],
+    lastFileSweepAt: null,
+    pendingLogin: null,
     status: 'off',
     lastSyncAt: null,
     lastError: null,
@@ -208,10 +309,23 @@ export function forgetAccountLocally(): void {
  */
 export async function checkAccountSession(): Promise<void> {
   const client = supabaseClient();
-  if (!client || !syncState.get().accountUserId) return;
+  const expected = syncState.get().accountUserId;
+  if (!client) return;
+  if (!expected) {
+    // Aucun compte relié mais une session traîne (le Trousseau de l'iPhone survit à la
+    // désinstallation de l'app) : elle ne doit pas rester. Pas sur le web, où le lien de l'e-mail
+    // pose sa session juste avant de relier le compte.
+    if (Platform.OS !== 'web') await dropLocalSession();
+    return;
+  }
   try {
-    const { data } = await client.auth.getSession();
-    if (!data.session) syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
+    const { data, error } = await client.auth.getSession();
+    // Le serveur n'a pas répondu (hors ligne) : on ne sait pas, on garde le compte.
+    if (!data.session && error && (!error.status || error.name === 'AuthRetryableFetchError')) return;
+    if (data.session?.user.id === expected) return;
+    // Session d'un AUTRE compte que celui relié à ce téléphone : elle ne doit jamais servir.
+    if (data.session) await dropLocalSession();
+    syncState.set({ accountUserId: null, accountEmail: null, status: 'off' });
   } catch (error) {
     console.warn('[account] session illisible', error);
   }

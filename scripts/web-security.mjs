@@ -1,0 +1,106 @@
+/**
+ * Protections de la version web (GitHub Pages), ajoutées à la page après `expo export -p web` :
+ *
+ *   node scripts/web-security.mjs [dossier de sortie, par défaut dist]
+ *
+ * 1. Liste blanche (« Content-Security-Policy ») : la page ne peut charger des scripts que depuis
+ *    elle-même, et ne peut parler qu'aux services dont l'app a besoin (base Supabase, météo,
+ *    carte, photos Wikimedia). Un script glissé dans la page ne pourrait ni s'exécuter ni
+ *    envoyer vos données ailleurs.
+ * 2. Aucun « Referer » : un site ouvert depuis l'app ne reçoit jamais l'adresse d'où l'on vient
+ *    (elle peut contenir un code d'invitation).
+ * 3. La page refuse de s'afficher dans le cadre d'un autre site (piège du clic détourné).
+ *
+ * Tout hôte ajouté à l'app (nouveau service réseau) doit être ajouté ici, sinon le navigateur
+ * le bloquera. Aucune dépendance.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const out = process.argv[2] ?? 'dist';
+const page = join(out, 'index.html');
+if (!existsSync(page)) {
+  console.error(`web-security : ${page} introuvable`);
+  process.exit(1);
+}
+
+/** Hôte de la base (lu dans le même réglage que l'app). */
+function backendHost() {
+  const url = (process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').trim();
+  const match = /^https:\/\/([a-z0-9.-]+)\/?$/i.exec(url);
+  return match ? match[1].toLowerCase() : null;
+}
+
+const backend = backendHost();
+const connect = [
+  "'self'",
+  'blob:',
+  'data:',
+  ...(backend ? [`https://${backend}`, `wss://${backend}`] : []),
+  // Météo et mer (Open-Meteo)
+  'https://api.open-meteo.com',
+  'https://archive-api.open-meteo.com',
+  'https://marine-api.open-meteo.com',
+  'https://geocoding-api.open-meteo.com',
+  // Lieux proches (OpenStreetMap)
+  'https://overpass-api.de',
+  // Photos des lieux (Wikimedia)
+  'https://commons.wikimedia.org',
+  'https://www.wikidata.org',
+];
+
+export const POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  // Les styles de l'app sont posés par le code de la page elle-même.
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://upload.wikimedia.org",
+  "media-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src ${connect.join(' ')}`,
+  "worker-src 'self' blob:",
+  "frame-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+const html = readFileSync(page, 'utf8');
+if (html.includes('Content-Security-Policy')) {
+  console.log('web-security : déjà en place');
+  process.exit(0);
+}
+if (/<script(?![^>]*\ssrc=)[^>]*>/i.test(html)) {
+  // Un script écrit dans la page serait bloqué par la liste blanche : mieux vaut s'arrêter ici.
+  console.error('web-security : la page contient un script en ligne, la liste blanche le bloquerait');
+  process.exit(1);
+}
+
+// Chemin de base du site (« /bagagang »), lu sur un script déjà présent dans la page.
+const base = /<script src="([^"]*?)\/_expo\//.exec(html)?.[1] ?? '';
+
+writeFileSync(
+  join(out, 'frame-guard.js'),
+  [
+    '// Refuse de s’afficher dans le cadre d’un autre site (clic détourné).',
+    'if (window.top !== window.self) {',
+    "  document.documentElement.style.display = 'none';",
+    '  try { window.top.location = window.self.location.href; } catch (e) {}',
+    '}',
+    '',
+  ].join('\n'),
+);
+
+const tags = [
+  `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`,
+  '<meta name="referrer" content="no-referrer" />',
+  `<script src="${base}/frame-guard.js"></script>`,
+].join('\n    ');
+
+const marker = '<meta charset="utf-8" />';
+if (!html.includes(marker)) {
+  console.error('web-security : en-tête de page inattendu');
+  process.exit(1);
+}
+writeFileSync(page, html.replace(marker, `${marker}\n    ${tags}`));
+console.log(`web-security : protections ajoutées (${backend ?? 'sans base en ligne'})`);

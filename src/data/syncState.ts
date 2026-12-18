@@ -32,6 +32,11 @@ export interface SyncState {
   uploadedFiles: string[];
   /** Augmente à chaque fichier reçu d'un autre téléphone (les images se rechargent). */
   filesVersion: number;
+  /**
+   * Adresse pour laquelle CET appareil a demandé un e-mail de connexion, et quand. Un lien de
+   * connexion pour une autre adresse (fabriqué par quelqu'un d'autre) demande une confirmation.
+   */
+  pendingLogin: { email: string; at: ISODateTime } | null;
   /** Code d'invitation reçu par lien, gardé pendant l'accueil et la connexion. */
   pendingInviteCode: string | null;
   /** Avis écrits sans réseau, envoyés dès que possible. */
@@ -44,6 +49,10 @@ export interface SyncState {
   cursors: Record<string, ISODateTime>;
   /** Heure serveur de la dernière suppression lue. */
   deletionsCursor: ISODateTime | null;
+  /** Suppressions récentes déjà appliquées (elles sont relues à chaque passage, jamais rejouées). */
+  appliedDeletions: string[];
+  /** Dernier ménage des fichiers en ligne que plus rien ne cite (au plus un par jour). */
+  lastFileSweepAt: ISODateTime | null;
   status: SyncStatus;
   lastSyncAt: ISODateTime | null;
   /** Dernière erreur (texte technique, pour l'aide) ; `null` si tout va bien. */
@@ -75,12 +84,15 @@ const initialState: SyncState = {
   knownMembers: {},
   uploadedFiles: [],
   filesVersion: 0,
+  pendingLogin: null,
   pendingInviteCode: null,
   pendingFeedback: [],
   pendingReports: [],
   outbox: [],
   cursors: {},
   deletionsCursor: null,
+  appliedDeletions: [],
+  lastFileSweepAt: null,
   status: 'off',
   lastSyncAt: null,
   lastError: null,

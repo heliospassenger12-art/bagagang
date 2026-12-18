@@ -25,6 +25,15 @@ import { addNotificationResponseListener, configureNotifications } from '@/servi
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
 
+/**
+ * Lien de connexion que ce navigateur n'a pas demandé : on montre l'adresse du compte et on demande
+ * l'accord (quelqu'un pourrait envoyer un lien vers SON compte pour y recevoir nos voyages).
+ */
+function confirmUnexpectedLink(email: string): boolean {
+  if (typeof window === 'undefined' || typeof window.confirm !== 'function') return false;
+  return window.confirm(t('account.linkConfirm', { email }));
+}
+
 export function useBackgroundTasks(): void {
   const hydrated = useStoresHydrated();
   const currentUserId = useCurrentUserId();
@@ -82,9 +91,9 @@ export function useBackgroundTasks(): void {
   // Arrivée par le lien de connexion (version web) : relie ce téléphone au compte, une fois l'accueil fait.
   useEffect(() => {
     if (!hydrated || !deviceUserId) return;
-    void completeLinkSignIn().then((result) => {
+    void completeLinkSignIn(confirmUnexpectedLink).then((result) => {
       if (result === 'linked') router.push('/account');
-      else if (result === 'expired' || result === 'failed') router.push({ pathname: '/account', params: { link: result } });
+      else if (result !== 'none' && result !== 'waiting') router.push({ pathname: '/account', params: { link: result } });
     });
   }, [hydrated, deviceUserId]);
 }
