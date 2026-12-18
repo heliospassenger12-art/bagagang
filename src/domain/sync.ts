@@ -109,6 +109,7 @@ export function mimeTypeOf(relativePath: string): string {
     jpeg: 'image/jpeg',
     png: 'image/png',
     heic: 'image/heic',
+    heif: 'image/heif',
     webp: 'image/webp',
     gif: 'image/gif',
     m4a: 'audio/mp4',
