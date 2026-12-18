@@ -26,6 +26,8 @@ export interface MessageBubbleProps {
   /** Message cité : `undefined` = pas de citation ; `null` = le message cité a été supprimé. */
   quoted: ChatMessage | null | undefined;
   quotedAuthorName: string;
+  /** Le message cité vient d'une personne bloquée : son texte n'est pas montré. */
+  quotedHidden?: boolean;
   currentUserId: ID;
   trip: Trip;
   /** Largeur maximale d'une vignette photo/vidéo. */
@@ -58,6 +60,7 @@ function MessageBubbleBase({
   receipt,
   quoted,
   quotedAuthorName,
+  quotedHidden = false,
   currentUserId,
   trip,
   maxMediaWidth,
@@ -138,7 +141,7 @@ function MessageBubbleBase({
           {quoted !== undefined ? (
             <ReplyQuote
               authorName={quotedAuthorName}
-              snippet={quoted ? quoteSnippet(quoted) : null}
+              snippet={quoted ? (quotedHidden ? t('chat.moderation.hiddenQuote') : quoteSnippet(quoted)) : null}
               onPrimary={mine}
             />
           ) : null}

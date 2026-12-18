@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
@@ -9,8 +9,10 @@ import { t } from '@/i18n';
 import { deleteAccount, isAccountAvailable, sendLoginCode, signOut, verifyLoginCode } from '@/services/account';
 import { syncNow } from '@/services/sync/engine';
 import {
+  a11yState,
   Button,
   Card,
+  CheckCircle,
   confirm,
   EmptyState,
   Icon,
@@ -59,9 +61,11 @@ function SignIn() {
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  // Âge minimum (16 ans, le plus strict en Europe) : on coche, on ne demande pas la date de naissance.
+  const [oldEnough, setOldEnough] = useState(false);
 
   const send = async () => {
-    if (busy) return;
+    if (busy || !oldEnough) return;
     setBusy(true);
     setError(undefined);
     try {
@@ -119,12 +123,22 @@ function SignIn() {
             onSubmitEditing={() => void send()}
             testID="account-email"
           />
+          <Pressable
+            onPress={() => setOldEnough((value) => !value)}
+            accessibilityRole="checkbox"
+            {...a11yState({ checked: oldEnough })}
+            accessibilityLabel={t('account.ageCheck')}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44 }}
+            testID="account-age-check">
+            <CheckCircle checked={oldEnough} size={24} accessibilityLabel={t('account.ageCheck')} />
+            <Text style={{ flex: 1 }}>{t('account.ageCheck')}</Text>
+          </Pressable>
           <Button
             title={t('account.sendCode')}
             icon="mail-outline"
             onPress={() => void send()}
             loading={busy}
-            disabled={email.trim().length === 0}
+            disabled={email.trim().length === 0 || !oldEnough}
             fullWidth
             testID="account-send-code"
           />

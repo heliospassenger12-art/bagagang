@@ -26,6 +26,8 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
 | Nom de famille (facultatif) | Vous reconnaître dans le groupe | Visible seulement des personnes qui partagent un voyage avec vous |
 | Adresse e-mail du compte (si vous en créez un) | Vous envoyer le code de connexion | Chez notre hébergeur ; jamais montrée aux autres, jamais utilisée pour de la publicité |
+| Message signalé (seulement si vous touchez « Signaler ») | Vérifier un message insultant, illégal ou abusif | Sur notre serveur : une copie du message signalé (texte, photo ou vidéo jointe), son auteur, le voyage, la raison choisie et qui a signalé. Lu par la seule équipe BagaGang, jamais par l'auteur du message. Gardé 12 mois au plus ; qui a signalé est effacé si son compte est supprimé |
+| Personnes bloquées dans le chat | Masquer leurs messages chez vous | Sur votre téléphone seulement ; la personne n'est pas prévenue |
 | Avis envoyés par « Donner mon avis » | Améliorer l'app | Anonymes : ni nom, ni e-mail, ni identifiant ; seulement le texte, l'humeur, la version de l'app et le type d'appareil |
 | Devise habituelle, goûts (facultatifs) | Proposer votre devise et des idées à votre goût dans chaque nouveau voyage | Rien que pour vous : personne d'autre ne les voit. Dans un voyage, vos goûts restent privés tant que vous ne les partagez pas |
 | Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au planning est privé |

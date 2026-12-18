@@ -36,6 +36,8 @@ export interface SyncState {
   pendingInviteCode: string | null;
   /** Avis écrits sans réseau, envoyés dès que possible. */
   pendingFeedback: FeedbackDraft[];
+  /** Signalements de messages faits sans réseau, envoyés dès que possible. */
+  pendingReports: ReportDraft[];
   /** Changements locaux pas encore envoyés (gardés si l'app se ferme sans réseau). */
   outbox: OutboxEntry[];
   /** Par table de la base : heure serveur de la dernière ligne lue. */
@@ -59,6 +61,12 @@ export interface FeedbackDraft {
   platform: string;
 }
 
+/** Un message du chat signalé à l'équipe BagaGang (`src/services/moderation.ts`). */
+export interface ReportDraft {
+  messageId: ID;
+  reason: 'abuse' | 'illegal' | 'spam' | 'other';
+}
+
 const initialState: SyncState = {
   accountUserId: null,
   accountEmail: null,
@@ -69,6 +77,7 @@ const initialState: SyncState = {
   filesVersion: 0,
   pendingInviteCode: null,
   pendingFeedback: [],
+  pendingReports: [],
   outbox: [],
   cursors: {},
   deletionsCursor: null,

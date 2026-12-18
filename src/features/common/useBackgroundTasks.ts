@@ -20,6 +20,7 @@ import { t } from '@/i18n';
 import { checkAccountSession, completeLinkSignIn } from '@/services/account';
 import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
 import { flushFeedback } from '@/services/feedback';
+import { flushReports } from '@/services/moderation';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
@@ -57,6 +58,7 @@ export function useBackgroundTasks(): void {
         void syncRemindersForCurrentUser();
         void flushPendingMessages();
         void flushFeedback();
+        void flushReports();
       }
     });
     return () => subscription.remove();
@@ -70,6 +72,7 @@ export function useBackgroundTasks(): void {
       if (!stopped) startSync();
     });
     void flushFeedback();
+    void flushReports();
     return () => {
       stopped = true;
       stopSync();

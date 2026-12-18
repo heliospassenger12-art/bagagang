@@ -109,7 +109,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Réglages par média d'un film (légendes…) : JAMAIS dans `montages.edit` en ligne, mais dans `montage_clips`
   (`montageClipRows` / `withMontageClips`), lus seulement par qui voit AUSSI le média. Fiche privée (`profiles`) :
   une par personne, lue par elle seule ; deux téléphones du même compte gardent la plus récente (`sendProfile`).
-  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-17.sql`.
+  Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-18.sql`.
   Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
@@ -133,6 +133,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   met l'autre à jour, dans les deux sens.
 - Chat : une pièce jointe (dépense, billet, liste, album, événement) doit appartenir au voyage ET être partagée avec le
   groupe (`sendAttachmentToChat`). Un message `pending`/`failed` n'est visible que de son auteur.
+  Sécurité du chat (`src/services/moderation.ts`, exigée par Apple) : appui long sur le message d'un AUTRE →
+  « Signaler » (voyage en ligne, compte connecté, en son nom : `canReportInTrip` ; fonction SQL `report_message`, copie
+  dans `message_reports`, illisible depuis l'app, lue dans le tableau de bord Supabase ; sans réseau : `pendingReports`)
+  et « Bloquer » (`session.blockedByUser`, sur le téléphone seulement : messages remplacés par `BlockedMessage`,
+  toucher = débloquer ; citation masquée). Âge minimum 16 ans : case « J'ai 16 ans ou plus » avant l'e-mail de
+  connexion (aucune date de naissance demandée).
 - Changement d'identité (« Je suis… ») : tout état d'écran lié à une personne (brouillon de message, case de consentement
   cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
 - Retirer quelqu'un du voyage : le créateur seul (on peut toujours partir soi-même) ; `requireRemovalRight` dans

@@ -46,6 +46,11 @@ export interface SessionState {
    * `src/services/papers.ts` uniquement.
    */
   papersByUser: Record<ID, TravelPaper[]>;
+  /**
+   * Par personne : les participants qu'elle a bloqués dans le chat (leurs messages sont masqués chez
+   * elle). Gardé sur ce téléphone seulement ; écrit par `src/services/moderation.ts`.
+   */
+  blockedByUser: Record<ID, ID[]>;
 }
 
 const initialState: SessionState = {
@@ -60,6 +65,7 @@ const initialState: SessionState = {
   capcutSelectionByMontage: {},
   dismissedStepsByTrip: {},
   papersByUser: {},
+  blockedByUser: {},
 };
 
 export const useSessionStore = create<SessionState>()(

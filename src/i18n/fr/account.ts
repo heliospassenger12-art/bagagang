@@ -9,6 +9,7 @@ export const account = {
   signedOutHint: 'Vous recevez un e-mail pour vous connecter. Pas de mot de passe.',
   emailLabel: 'E-mail',
   emailPlaceholder: 'vous@exemple.fr',
+  ageCheck: 'J’ai 16 ans ou plus',
   sendCode: 'Recevoir l’e-mail',
   codeSent: 'Code envoyé à {email}',
   linkSent: 'E-mail envoyé à {email}. Ouvrez-le et touchez le lien : vous serez connecté. S’il contient un code, tapez-le ici.',

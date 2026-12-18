@@ -22,6 +22,7 @@ import {
   toggleMessageReaction,
 } from '@/services/chat';
 import { haptics } from '@/services/haptics';
+import { blockUser, canReportInTrip, REPORT_REASONS, reportMessage, unblockUser, type ReportReason } from '@/services/moderation';
 import { captureWithCamera, deleteImportedMedia, pickFromLibrary } from '@/services/media';
 import {
   ActionSheet,
@@ -42,6 +43,7 @@ import {
   type TextFieldRef,
 } from '@/ui';
 
+import { BlockedMessage } from './BlockedMessage';
 import { buildChatRows, quoteSnippet, readersOf, receiptState, type ChatRow, type ReceiptState } from './chatModel';
 import { Composer } from './Composer';
 import { copyText } from './copyText';
@@ -74,6 +76,10 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const insets = useSafeInsets();
   const { width: windowWidth } = useWindowDimensions();
   const offline = useSession((state) => state.simulateOffline);
+  // Personnes que l'identité affichée a bloquées : leurs messages sont masqués (sur ce téléphone).
+  const blockedIds = useSession((state) => state.blockedByUser[me.id]);
+  const blocked = useMemo(() => new Set(blockedIds ?? []), [blockedIds]);
+  const canReport = canReportInTrip(tripId, me.id);
 
   // Un message encore « en attente » n'a pas quitté le téléphone de son auteur : les autres ne le voient pas.
   const messages = useRows(
@@ -93,6 +99,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const [actionsOpen, setActionsOpen] = useState(false);
   const [actionsId, setActionsId] = useState<ID | null>(null);
   const [viewerId, setViewerId] = useState<ID | null>(null);
+  const [reportId, setReportId] = useState<ID | null>(null);
 
   const listRef = useRef<FlatList<ChatRow>>(null);
   const inputRef = useRef<TextFieldRef>(null);
@@ -264,6 +271,54 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
     }
   };
 
+  // --- Signaler, bloquer -----------------------------------------------------
+
+  const block = async (message: ChatMessage) => {
+    const name = nameOf(message.senderId);
+    const ok = await confirm({
+      title: t('chat.moderation.blockTitle', { name }),
+      message: t('chat.moderation.blockMessage', { name }),
+      confirmLabel: t('chat.moderation.blockConfirm'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await blockUser(me.id, message.senderId);
+      toast.show(t('chat.moderation.blocked', { name }));
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
+  const unblock = useCallback(
+    async (message: ChatMessage) => {
+      const name = nameOf(message.senderId);
+      const ok = await confirm({
+        title: t('chat.moderation.unblockTitle', { name }),
+        message: t('chat.moderation.unblockMessage'),
+        confirmLabel: t('chat.moderation.unblockConfirm'),
+      });
+      if (!ok) return;
+      await unblockUser(me.id, message.senderId);
+      toast.show(t('chat.moderation.unblocked', { name }));
+    },
+    [me.id, nameOf, toast],
+  );
+
+  const report = async (messageId: ID, reason: ReportReason) => {
+    const message = byId.get(messageId);
+    if (!message) return;
+    try {
+      const result = await reportMessage(messageId, me.id, reason);
+      toast.show(t(result === 'sent' ? 'chat.moderation.reported' : 'chat.moderation.reportQueued'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error, { forbidden: t('chat.moderation.reportForbidden') }), { tone: 'danger' });
+      return;
+    }
+    // Après un signalement, on propose aussi de ne plus voir ses messages.
+    if (!blocked.has(message.senderId)) await block(message);
+  };
+
   const toggleOffline = async (value: boolean) => {
     haptics.selection();
     try {
@@ -292,6 +347,9 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
       if (item.type === 'day') return <DaySeparator day={item.day} />;
       const { message } = item;
       if (message.kind === 'system') return <SystemMessage text={message.text} />;
+      if (blocked.has(message.senderId)) {
+        return <BlockedMessage message={message} senderName={nameOf(message.senderId)} onPress={(m) => void unblock(m)} />;
+      }
       const quoted = message.replyToId ? (byId.get(message.replyToId) ?? null) : undefined;
       return (
         <MessageBubble
@@ -303,6 +361,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
           receipt={receiptState(message, trip.memberIds)}
           quoted={quoted}
           quotedAuthorName={quoted ? nameOf(quoted.senderId) : ''}
+          quotedHidden={!!quoted && blocked.has(quoted.senderId)}
           currentUserId={me.id}
           trip={trip}
           maxMediaWidth={maxMediaWidth}
@@ -312,7 +371,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         />
       );
     },
-    [byId, me.id, usersById, nameOf, trip, maxMediaWidth, openActions, toggleReaction, openMedia],
+    [byId, me.id, usersById, nameOf, trip, maxMediaWidth, openActions, toggleReaction, openMedia, blocked, unblock],
   );
 
   // Ligne « Lu par… » du menu d'un de mes messages.
@@ -454,6 +513,24 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         onReply={startReply}
         onCopy={(message) => void copy(message)}
         onDelete={(message) => void remove(message)}
+        canReport={canReport}
+        authorName={actionsMessage ? nameOf(actionsMessage.senderId) : ''}
+        onReport={(message) => setReportId(message.id)}
+        onBlock={(message) => void block(message)}
+      />
+
+      <ActionSheet
+        visible={reportId !== null}
+        onClose={() => setReportId(null)}
+        title={t('chat.moderation.reportTitle')}
+        actions={REPORT_REASONS.map((reason) => ({
+          key: reason,
+          label: t(`chat.moderation.reasons.${reason}`),
+          icon: 'flag-outline' as const,
+          onPress: () => {
+            if (reportId) void report(reportId, reason);
+          },
+        }))}
       />
 
       <MediaViewer

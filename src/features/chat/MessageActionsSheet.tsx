@@ -21,11 +21,17 @@ export interface MessageActionsSheetProps {
   onReply: (message: ChatMessage) => void;
   onCopy: (message: ChatMessage) => void;
   onDelete: (message: ChatMessage) => void;
+  /** Message d'un autre : « Signaler » (voyage en ligne seulement) et « Bloquer ». */
+  canReport: boolean;
+  /** Prénom de l'auteur, pour « Bloquer Léa ». */
+  authorName: string;
+  onReport: (message: ChatMessage) => void;
+  onBlock: (message: ChatMessage) => void;
 }
 
 /**
  * Menu d'un message (appui long) : réactions rapides, puis Répondre, Copier,
- * Supprimer. L'action choisie n'est lancée qu'une fois la feuille fermée :
+ * Supprimer (le sien) ou Signaler et Bloquer (celui d'un autre). L'action choisie n'est lancée qu'une fois la feuille fermée :
  * sur iPhone, un toast ou une alerte affichés pendant qu'elle est ouverte
  * resteraient cachés dessous.
  */
@@ -41,6 +47,10 @@ export function MessageActionsSheet({
   onReply,
   onCopy,
   onDelete,
+  canReport,
+  authorName,
+  onReport,
+  onBlock,
 }: MessageActionsSheetProps) {
   const { colors, spacing } = useTheme();
   const pending = useRef<(() => void) | null>(null);
@@ -117,6 +127,24 @@ export function MessageActionsSheet({
               left={<Icon name="trash-outline" size={22} tone="danger" />}
               onPress={() => choose(() => onDelete(message))}
               testID="chat-action-delete"
+            />
+          ) : null}
+          {!mine && canReport ? (
+            <ListRow
+              title={t('chat.actions.report')}
+              destructive
+              left={<Icon name="flag-outline" size={22} tone="danger" />}
+              onPress={() => choose(() => onReport(message))}
+              testID="chat-action-report"
+            />
+          ) : null}
+          {!mine ? (
+            <ListRow
+              title={t('chat.actions.block', { name: authorName })}
+              destructive
+              left={<Icon name="hand-left-outline" size={22} tone="danger" />}
+              onPress={() => choose(() => onBlock(message))}
+              testID="chat-action-block"
             />
           ) : null}
         </View>
