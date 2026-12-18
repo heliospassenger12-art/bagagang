@@ -58,16 +58,16 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 
 ## À faire par le propriétaire (personne d'autre ne peut le faire)
 
-1. **Double authentification** sur Supabase, GitHub et la boîte e-mail (c'est elle qui ouvre tout).
+1. ✅ **Double authentification** sur Supabase, GitHub et la boîte e-mail (faite le 18/12/2026).
 2. **Révoquer le jeton Supabase** donné à l'assistant dès la fin des tests (Account → Access Tokens →
    Revoke) et retirer l'entrée `api.supabase.com` des « Secrets réseau ». Tant qu'il existe, c'est le
    plus gros risque : il donne tous les droits sur le projet.
-3. Supabase → Authentication : durée de validité du code / lien de connexion à **10 minutes**
-   (aujourd'hui 1 heure).
+3. ✅ Supabase → Authentication : durée de validité du code / lien de connexion à **10 minutes**
+   (faite le 18/12/2026, vérifiée : 600 secondes).
 4. Supabase → Database → Settings : **imposer SSL** ; plus tard, CAPTCHA à la connexion et service
    d'envoi d'e-mails dédié.
-5. GitHub → Settings → Code security : activer **Dependabot** ; Settings → Branches : protéger
-   `master`.
+5. ✅ GitHub → Settings → Code security : **alertes Dependabot** activées (18/12/2026). Reste à
+   protéger `master` (Settings → Branches).
 6. Remplacer l'adresse Gmail personnelle par une **adresse de contact dédiée** dans
    `docs/legal/CONFIDENTIALITE.md` et `docs/SUITE.md` (le dépôt est public).
 7. Avec le nom de domaine `bagagang.com` : y installer la version web. Aujourd'hui elle partage son
