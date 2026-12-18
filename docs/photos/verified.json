@@ -21,12 +21,34 @@
   {
    "id": "rome-forum",
    "name": "Forum romain",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Italie Rome Forum Romain Arc Titus - panoramio.jpg",
+   "distanceM": 9,
+   "file": "Italie Rome Forum Romain Arc Titus - panoramio.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Italie_Rome_Forum_Romain_Arc_Titus_-_panoramio.jpg/960px-Italie_Rome_Forum_Romain_Arc_Titus_-_panoramio.jpg",
+    "width": 640,
+    "height": 996,
+    "author": "rene boulay",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Italie_Rome_Forum_Romain_Arc_Titus_-_panoramio.jpg"
+   }
   },
   {
    "id": "rome-palatine",
    "name": "Mont Palatin",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Mont Palatin (Rome) (26).jpg",
+   "distanceM": 121,
+   "file": "Mont Palatin (Rome) (26).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Mont_Palatin_%28Rome%29_%2826%29.jpg/960px-Mont_Palatin_%28Rome%29_%2826%29.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Gzen92",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mont_Palatin_(Rome)_(26).jpg"
+   }
   },
   {
    "id": "rome-pantheon",
@@ -102,7 +124,18 @@
   },
   {
    "id": "rome-campidoglio",
-   "name": "Place du Capitole"
+   "name": "Place du Capitole",
+   "commonsFile": "La Place du Capitole (Rome) (5980555286).jpg",
+   "distanceM": 15,
+   "file": "La Place du Capitole (Rome) (5980555286).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/La_Place_du_Capitole_%28Rome%29_%285980555286%29.jpg",
+    "width": 640,
+    "height": 960,
+    "author": "Jean-Pierre Dalbéra from Paris, France",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:La_Place_du_Capitole_(Rome)_(5980555286).jpg"
+   }
   },
   {
    "id": "rome-circus-maximus",
@@ -199,7 +232,18 @@
   },
   {
    "id": "rome-pyramid",
-   "name": "Pyramide de Cestius"
+   "name": "Pyramide de Cestius",
+   "commonsFile": "Cestius-pyramide.jpg",
+   "distanceM": 33,
+   "file": "Cestius-pyramide.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Cestius-pyramide.jpg/960px-Cestius-pyramide.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Kaethe17",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Cestius-pyramide.jpg"
+   }
   },
   {
    "id": "rome-appia",
@@ -251,7 +295,18 @@
   {
    "id": "rome-borghese-gallery",
    "name": "Galerie Borghèse",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "La Galerie Borghèse (Rome) (5966661571).jpg",
+   "distanceM": 12,
+   "file": "La Galerie Borghèse (Rome) (5966661571).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/La_Galerie_Borgh%C3%A8se_%28Rome%29_%285966661571%29.jpg",
+    "width": 640,
+    "height": 960,
+    "author": "Jean-Pierre Dalbéra from Paris, France",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:La_Galerie_Borgh%C3%A8se_(Rome)_(5966661571).jpg"
+   }
   },
   {
    "id": "rome-palazzo-massimo",
@@ -391,7 +446,18 @@
   },
   {
    "id": "rome-st-peter-dome",
-   "name": "Coupole de Saint-Pierre"
+   "name": "Coupole de Saint-Pierre",
+   "commonsFile": "0 Coupole - Basilique St-Pierre - Vatican (2).JPG",
+   "distanceM": 17,
+   "file": "0 Coupole - Basilique St-Pierre - Vatican (2).JPG",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/0_Coupole_-_Basilique_St-Pierre_-_Vatican_%282%29.JPG/960px-0_Coupole_-_Basilique_St-Pierre_-_Vatican_%282%29.JPG",
+    "width": 640,
+    "height": 960,
+    "author": "Jean-Pol GRANDMONT",
+    "license": "CC BY-SA 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:0_Coupole_-_Basilique_St-Pierre_-_Vatican_(2).JPG"
+   }
   },
   {
    "id": "rome-lateran",
@@ -463,7 +529,18 @@
   },
   {
    "id": "rome-san-luigi",
-   "name": "Saint-Louis-des-Français (Caravage)"
+   "name": "Saint-Louis-des-Français (Caravage)",
+   "commonsFile": "Rome St Louis des Français chapelle St Louis 2.jpg",
+   "distanceM": 13,
+   "file": "Rome St Louis des Français chapelle St Louis 2.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Rome_St_Louis_des_Fran%C3%A7ais_chapelle_St_Louis_2.jpg/960px-Rome_St_Louis_des_Fran%C3%A7ais_chapelle_St_Louis_2.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Marc Baronnet",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rome_St_Louis_des_Fran%C3%A7ais_chapelle_St_Louis_2.jpg"
+   }
   },
   {
    "id": "rome-san-clemente",
@@ -501,7 +578,18 @@
   },
   {
    "id": "rome-sant-ignazio",
-   "name": "Sant’Ignazio (le faux dôme)"
+   "name": "Sant’Ignazio (le faux dôme)",
+   "commonsFile": "Rom, die Kirche Sant’Ignazio di Loyola in Campo Marzio, innenansicht.JPG",
+   "distanceM": 9,
+   "file": "Rom, die Kirche Sant’Ignazio di Loyola in Campo Marzio, innenansicht.JPG",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rom%2C_die_Kirche_Sant%E2%80%99Ignazio_di_Loyola_in_Campo_Marzio%2C_innenansicht.JPG/960px-Rom%2C_die_Kirche_Sant%E2%80%99Ignazio_di_Loyola_in_Campo_Marzio%2C_innenansicht.JPG",
+    "width": 640,
+    "height": 427,
+    "author": "Dguendel",
+    "license": "CC BY 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Rom,_die_Kirche_Sant%E2%80%99Ignazio_di_Loyola_in_Campo_Marzio,_innenansicht.JPG"
+   }
   },
   {
    "id": "rome-san-paolo",
@@ -770,7 +858,18 @@
   },
   {
    "id": "rome-gelateria-teatro",
-   "name": "Gelateria del Teatro"
+   "name": "Gelateria del Teatro",
+   "commonsFile": "Gelateria del Teatro - panoramio.jpg",
+   "distanceM": 98,
+   "file": "Gelateria del Teatro - panoramio.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Gelateria_del_Teatro_-_panoramio.jpg/960px-Gelateria_del_Teatro_-_panoramio.jpg",
+    "width": 640,
+    "height": 960,
+    "author": "Vadim Zhivotovsky",
+    "license": "CC BY 3.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Gelateria_del_Teatro_-_panoramio.jpg"
+   }
   },
   {
    "id": "rome-fatamorgana",
@@ -985,7 +1084,18 @@
   },
   {
    "id": "paris-orsay",
-   "name": "Musée d’Orsay"
+   "name": "Musée d’Orsay",
+   "commonsFile": "Musée d”Orsay 09 12 24 947000.jpeg",
+   "distanceM": 2,
+   "file": "Musée d”Orsay 09 12 24 947000.jpeg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Mus%C3%A9e_d%E2%80%9DOrsay_09_12_24_947000.jpeg/960px-Mus%C3%A9e_d%E2%80%9DOrsay_09_12_24_947000.jpeg",
+    "width": 640,
+    "height": 360,
+    "author": "Cnbrb",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%E2%80%9DOrsay_09_12_24_947000.jpeg"
+   }
   },
   {
    "id": "paris-notre-dame",
@@ -1108,7 +1218,18 @@
   },
   {
    "id": "paris-canal-saint-martin",
-   "name": "Canal Saint-Martin"
+   "name": "Canal Saint-Martin",
+   "commonsFile": "Passerelle Alibert, Canal Saint-Martin, Paris 6 July 2016.jpg",
+   "distanceM": 16,
+   "file": "Passerelle Alibert, Canal Saint-Martin, Paris 6 July 2016.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Passerelle_Alibert%2C_Canal_Saint-Martin%2C_Paris_6_July_2016.jpg/960px-Passerelle_Alibert%2C_Canal_Saint-Martin%2C_Paris_6_July_2016.jpg",
+    "width": 640,
+    "height": 427,
+    "author": "Steve from Austin, TX, USA",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Passerelle_Alibert,_Canal_Saint-Martin,_Paris_6_July_2016.jpg"
+   }
   },
   {
    "id": "paris-chartier",
@@ -1304,7 +1425,18 @@
   {
    "id": "bcn-bunkers",
    "name": "Bunkers del Carmel",
-   "rejected": "photo d’une autre colline"
+   "rejected": "photo d’une autre colline",
+   "commonsFile": "Barcelona, View from Bunkers del Carmel.jpg",
+   "distanceM": 12,
+   "file": "Barcelona, View from Bunkers del Carmel.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Barcelona%2C_View_from_Bunkers_del_Carmel.jpg/960px-Barcelona%2C_View_from_Bunkers_del_Carmel.jpg",
+    "width": 640,
+    "height": 426,
+    "author": "Alexey Komarov",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barcelona,_View_from_Bunkers_del_Carmel.jpg"
+   }
   },
   {
    "id": "bcn-montjuic",
@@ -1325,7 +1457,18 @@
   },
   {
    "id": "bcn-xampanyet",
-   "name": "El Xampanyet"
+   "name": "El Xampanyet",
+   "commonsFile": "Barcelona - El Xampanyet.jpg",
+   "distanceM": 22,
+   "file": "Barcelona - El Xampanyet.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Barcelona_-_El_Xampanyet.jpg/960px-Barcelona_-_El_Xampanyet.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Herodotptlomeu",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Barcelona_-_El_Xampanyet.jpg"
+   }
   },
   {
    "id": "bcn-cal-pep",
@@ -1368,7 +1511,18 @@
   {
    "id": "lis-pasteis-belem",
    "name": "Pastéis de Belém",
-   "rejected": "photo de la tour de Belém, pas de la pâtisserie"
+   "rejected": "photo de la tour de Belém, pas de la pâtisserie",
+   "commonsFile": "Pastéis de Belém - 20140911.jpg",
+   "distanceM": 2,
+   "file": "Pastéis de Belém - 20140911.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Past%C3%A9is_de_Bel%C3%A9m_-_20140911.jpg",
+    "width": 640,
+    "height": 640,
+    "author": "Ze Caetano .",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Past%C3%A9is_de_Bel%C3%A9m_-_20140911.jpg"
+   }
   },
   {
    "id": "lis-alfama",
@@ -1398,11 +1552,33 @@
   },
   {
    "id": "lis-senhora-monte",
-   "name": "Miradouro da Senhora do Monte"
+   "name": "Miradouro da Senhora do Monte",
+   "commonsFile": "Miradouro da Senhora do Monte - Lisboa - Portugal (10730214253).jpg",
+   "distanceM": 24,
+   "file": "Miradouro da Senhora do Monte - Lisboa - Portugal (10730214253).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Miradouro_da_Senhora_do_Monte_-_Lisboa_-_Portugal_%2810730214253%29.jpg/960px-Miradouro_da_Senhora_do_Monte_-_Lisboa_-_Portugal_%2810730214253%29.jpg",
+    "width": 640,
+    "height": 413,
+    "author": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Miradouro_da_Senhora_do_Monte_-_Lisboa_-_Portugal_(10730214253).jpg"
+   }
   },
   {
    "id": "lis-santa-luzia",
-   "name": "Miradouro de Santa Luzia"
+   "name": "Miradouro de Santa Luzia",
+   "commonsFile": "View of cruise ship AIDA Stella from a viewpoint near Miradouro de Santa Luzia - Lisbon, Portugal (54558442653).jpg",
+   "distanceM": 16,
+   "file": "View of cruise ship AIDA Stella from a viewpoint near Miradouro de Santa Luzia - Lisbon, Portugal (54558442653).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/View_of_cruise_ship_AIDA_Stella_from_a_viewpoint_near_Miradouro_de_Santa_Luzia_-_Lisbon%2C_Portugal_%2854558442653%29.jpg/960px-View_of_cruise_ship_AIDA_Stella_from_a_viewpoint_near_Miradouro_de_Santa_Luzia_-_Lisbon%2C_Portugal_%2854558442653%29.jpg",
+    "width": 640,
+    "height": 400,
+    "author": "bvi4092",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:View_of_cruise_ship_AIDA_Stella_from_a_viewpoint_near_Miradouro_de_Santa_Luzia_-_Lisbon,_Portugal_(54558442653).jpg"
+   }
   },
   {
    "id": "lis-time-out",
@@ -1423,12 +1599,34 @@
   },
   {
    "id": "lis-lx-factory",
-   "name": "LX Factory"
+   "name": "LX Factory",
+   "commonsFile": "LX Factory (22379332901).jpg",
+   "distanceM": 31,
+   "file": "LX Factory (22379332901).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/LX_Factory_%2822379332901%29.jpg/960px-LX_Factory_%2822379332901%29.jpg",
+    "width": 640,
+    "height": 640,
+    "author": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:LX_Factory_(22379332901).jpg"
+   }
   },
   {
    "id": "lis-gulbenkian",
    "name": "Musée Calouste-Gulbenkian",
-   "rejected": "logo du musée, pas une photo"
+   "rejected": "logo du musée, pas une photo",
+   "commonsFile": "Interior of Edifício-sede da Fundação Calouste Gulbenkian, Lisbon 01.jpg",
+   "distanceM": 16,
+   "file": "Interior of Edifício-sede da Fundação Calouste Gulbenkian, Lisbon 01.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Interior_of_Edif%C3%ADcio-sede_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian%2C_Lisbon_01.jpg/960px-Interior_of_Edif%C3%ADcio-sede_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian%2C_Lisbon_01.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "GualdimG",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Edif%C3%ADcio-sede_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon_01.jpg"
+   }
   },
   {
    "id": "lis-oceanario",
@@ -1436,7 +1634,18 @@
   },
   {
    "id": "lis-manteigaria",
-   "name": "Manteigaria"
+   "name": "Manteigaria",
+   "commonsFile": "Pastéis de Nata from Manteigaria (22342423936).jpg",
+   "distanceM": 50,
+   "file": "Pastéis de Nata from Manteigaria (22342423936).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Past%C3%A9is_de_Nata_from_Manteigaria_%2822342423936%29.jpg/960px-Past%C3%A9is_de_Nata_from_Manteigaria_%2822342423936%29.jpg",
+    "width": 640,
+    "height": 640,
+    "author": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Past%C3%A9is_de_Nata_from_Manteigaria_(22342423936).jpg"
+   }
   },
   {
    "id": "lon-british-museum",
@@ -1475,7 +1684,18 @@
   {
    "id": "lon-westminster",
    "name": "Westminster et Big Ben",
-   "rejected": "photo de la station de métro"
+   "rejected": "photo de la station de métro",
+   "commonsFile": "London , Westminster - Big Ben Clock Tower - geograph.org.uk - 1785081.jpg",
+   "distanceM": 19,
+   "file": "London , Westminster - Big Ben Clock Tower - geograph.org.uk - 1785081.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/London_%2C_Westminster_-_Big_Ben_Clock_Tower_-_geograph.org.uk_-_1785081.jpg/960px-London_%2C_Westminster_-_Big_Ben_Clock_Tower_-_geograph.org.uk_-_1785081.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Lewis Clarke",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:London_,_Westminster_-_Big_Ben_Clock_Tower_-_geograph.org.uk_-_1785081.jpg"
+   }
   },
   {
    "id": "lon-national-gallery",
@@ -1590,11 +1810,33 @@
   {
    "id": "lon-dishoom",
    "name": "Dishoom Covent Garden",
-   "rejected": "photo d’un autre restaurant de la chaîne"
+   "rejected": "photo d’un autre restaurant de la chaîne",
+   "commonsFile": "Colourful bicycles, Dishoom Indian Cafe, Upper St Martin's Lane WC2 - geograph.org.uk - 2836709.jpg",
+   "distanceM": 17,
+   "file": "Colourful bicycles, Dishoom Indian Cafe, Upper St Martin's Lane WC2 - geograph.org.uk - 2836709.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Colourful_bicycles%2C_Dishoom_Indian_Cafe%2C_Upper_St_Martin%27s_Lane_WC2_-_geograph.org.uk_-_2836709.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Robin Sones",
+    "license": "CC BY-SA 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Colourful_bicycles,_Dishoom_Indian_Cafe,_Upper_St_Martin%27s_Lane_WC2_-_geograph.org.uk_-_2836709.jpg"
+   }
   },
   {
    "id": "lon-padella",
-   "name": "Padella"
+   "name": "Padella",
+   "commonsFile": "Padella reopens for takeout pasta (50007016677).jpg",
+   "distanceM": 64,
+   "file": "Padella reopens for takeout pasta (50007016677).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Padella_reopens_for_takeout_pasta_%2850007016677%29.jpg/960px-Padella_reopens_for_takeout_pasta_%2850007016677%29.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Padella_reopens_for_takeout_pasta_(50007016677).jpg"
+   }
   },
   {
    "id": "ams-rijksmuseum",
@@ -1691,7 +1933,18 @@
   },
   {
    "id": "ams-foodhallen",
-   "name": "Foodhallen"
+   "name": "Foodhallen",
+   "commonsFile": "Foodhallen in Oud-West (Amsterdam, The Netherlands 2017) (34335242516).jpg",
+   "distanceM": 90,
+   "file": "Foodhallen in Oud-West (Amsterdam, The Netherlands 2017) (34335242516).jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Foodhallen_in_Oud-West_%28Amsterdam%2C_The_Netherlands_2017%29_%2834335242516%29.jpg/960px-Foodhallen_in_Oud-West_%28Amsterdam%2C_The_Netherlands_2017%29_%2834335242516%29.jpg",
+    "width": 640,
+    "height": 480,
+    "author": "Paul Arps from The Netherlands",
+    "license": "CC BY 2.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Foodhallen_in_Oud-West_(Amsterdam,_The_Netherlands_2017)_(34335242516).jpg"
+   }
   },
   {
    "id": "ny-liberty",
@@ -1730,7 +1983,18 @@
   {
    "id": "ny-met",
    "name": "Metropolitan Museum of Art",
-   "rejected": "pas une photo (logo, blason ou plan)"
+   "rejected": "pas une photo (logo, blason ou plan)",
+   "commonsFile": "Metropolitan Museum of Art Jan 2026 17.jpg",
+   "distanceM": 3,
+   "file": "Metropolitan Museum of Art Jan 2026 17.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Metropolitan_Museum_of_Art_Jan_2026_17.jpg/960px-Metropolitan_Museum_of_Art_Jan_2026_17.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Epicgenius",
+    "license": "CC BY-SA 4.0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Metropolitan_Museum_of_Art_Jan_2026_17.jpg"
+   }
   },
   {
    "id": "ny-moma",
@@ -1819,7 +2083,18 @@
   },
   {
    "id": "ny-katz",
-   "name": "Katz’s Delicatessen"
+   "name": "Katz’s Delicatessen",
+   "commonsFile": "Katz’s Delicatessen Sign, NYC.jpg",
+   "distanceM": 15,
+   "file": "Katz’s Delicatessen Sign, NYC.jpg",
+   "photo": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Katz%E2%80%99s_Delicatessen_Sign%2C_NYC.jpg/960px-Katz%E2%80%99s_Delicatessen_Sign%2C_NYC.jpg",
+    "width": 640,
+    "height": 853,
+    "author": "Northern-Virginia-Photographer",
+    "license": "CC0",
+    "pageUrl": "https://commons.wikimedia.org/wiki/File:Katz%E2%80%99s_Delicatessen_Sign,_NYC.jpg"
+   }
   },
   {
    "id": "ny-joes-pizza",

@@ -50,6 +50,15 @@ describe('photos des lieux', () => {
     expect(knownPlacePhoto(OSM)).toEqual(photo);
   });
 
+  it('lieu OpenStreetMap avec sa photo Commons : lue directement (sans Wikidata)', async () => {
+    const { fetcher, urls } = fakeFetcher();
+    const shop = { id: 'osm:node/3', source: 'osm' as const, wikidata: null, commonsFile: 'Roscioli Roma.jpg' };
+    expect(await loadPlacePhoto(shop, { fetcher })).toMatchObject({ author: 'Jean' });
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain('commons.wikimedia.org');
+    expect(knownPlacePhoto(shop)).toMatchObject({ author: 'Jean' });
+  });
+
   it('sans lien Wikidata : aucune recherche (jamais « au nom »)', async () => {
     const { fetcher, urls } = fakeFetcher();
     expect(await loadPlacePhoto({ id: 'osm:node/2', source: 'osm', wikidata: null }, { fetcher })).toBeNull();

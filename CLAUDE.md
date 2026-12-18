@@ -229,8 +229,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Photos des lieux (`src/domain/placePhotos.ts`, `src/services/placePhotos.ts`, `PlaceThumb`, `PlacePhotoHeader`) :
   Wikimedia Commons SEULEMENT (licence libre, auteur et licence obligatoires, `sanitizePlacePhoto`), crédit affiché
   sous la photo sur la fiche du lieu (lien vers la page Commons). Lieux du catalogue : `src/data/placePhotos.ts`,
-  GÉNÉRÉ par `docs/photos/gen.py` (article Wikipédia proche ET au nom correspondant) : ne jamais l'éditer à la main.
-  Lieux OpenStreetMap : photo seulement par leur étiquette `wikidata`, jamais deviner par le nom. Sans photo sûre :
+  GÉNÉRÉ par `docs/photos/gen.py` (article Wikipédia proche ET au nom correspondant, sinon photo Commons prise à
+  moins de 150 m dont le nom de fichier contient le nom du lieu ; relu à la main) : ne jamais l'éditer à la main.
+  Lieux OpenStreetMap : photo seulement par leurs étiquettes `wikimedia_commons` / `image` (fichier Commons) ou
+  `wikidata`, jamais deviner par le nom. Sans photo sûre :
   l'icône reste. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
   `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).

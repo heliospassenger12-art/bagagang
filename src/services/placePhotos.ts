@@ -61,11 +61,18 @@ export function catalogPhoto(placeId: string): PlacePhoto | null {
 }
 
 /** Ce que le téléphone sait déjà pour un lieu, sans réseau (`undefined` : jamais demandé). */
-export function knownPlacePhoto(place: Pick<Place, 'id' | 'source' | 'wikidata'>): PlacePhoto | null | undefined {
+export function knownPlacePhoto(place: Pick<Place, 'id' | 'source' | 'wikidata' | 'commonsFile'>): PlacePhoto | null | undefined {
   if (place.source === 'catalog') return catalogPhoto(place.id);
-  if (!place.wikidata) return null;
-  const entry = usePlacePhotoCache.getState().entries[place.wikidata];
+  const key = photoKey(place);
+  if (!key) return null;
+  const entry = usePlacePhotoCache.getState().entries[key];
   return entry ? entry.photo : undefined;
+}
+
+/** Clé du cache : la photo Commons donnée par OpenStreetMap d'abord, sinon la fiche Wikidata. */
+function photoKey(place: Pick<Place, 'wikidata' | 'commonsFile'>): string | null {
+  if (place.commonsFile) return `file:${place.commonsFile}`;
+  return place.wikidata ?? null;
 }
 
 function isFresh(entry: Entry): boolean {
@@ -87,16 +94,17 @@ function remember(key: string, photo: PlacePhoto | null): void {
 const pending = new Map<string, Promise<PlacePhoto | null>>();
 
 /**
- * Photo d'un lieu : catalogue, cache, puis (lieu OpenStreetMap avec lien Wikidata) Wikidata et
- * Commons. `null` s'il n'y en a pas ou si le réseau manque.
+ * Photo d'un lieu : catalogue, cache, puis (lieu OpenStreetMap) la photo Commons qu'il indique, ou
+ * l'image de sa fiche Wikidata. `null` s'il n'y en a pas ou si le réseau manque.
  */
 export async function loadPlacePhoto(
-  place: Pick<Place, 'id' | 'source' | 'wikidata'>,
+  place: Pick<Place, 'id' | 'source' | 'wikidata' | 'commonsFile'>,
   options: { fetcher?: PhotoFetcher } = {},
 ): Promise<PlacePhoto | null> {
   if (place.source === 'catalog') return catalogPhoto(place.id);
-  const key = place.wikidata;
+  const key = photoKey(place);
   if (!key) return null;
+  const directFile = place.commonsFile ?? null;
   const cached = usePlacePhotoCache.getState().entries[key];
   if (cached && isFresh(cached)) return cached.photo;
   const fetcher: PhotoFetcher | undefined =
@@ -109,9 +117,12 @@ export async function loadPlacePhoto(
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
     try {
-      const claims = await fetcher(wikidataImageUrl(key), { signal: controller?.signal });
-      if (!claims.ok) return cached?.photo ?? null;
-      const file = imageFileFromWikidata(await claims.json());
+      let file = directFile;
+      if (!file) {
+        const claims = await fetcher(wikidataImageUrl(key), { signal: controller?.signal });
+        if (!claims.ok) return cached?.photo ?? null;
+        file = imageFileFromWikidata(await claims.json());
+      }
       if (!file) {
         remember(key, null);
         return null;

@@ -2,10 +2,11 @@
  * Photos des lieux, venues de Wikimedia Commons (la photothèque libre de Wikipédia) : gratuites,
  * sans compte ni clé, mais l'auteur et la licence DOIVENT être cités à côté de la photo.
  *
- * - Lieux du catalogue : photo choisie à l'avance par `docs/photos/gen.py` (image officielle de la
- *   fiche Wikidata du lieu, vérifiée : article à moins d'1 km, nom qui correspond), rangée dans
+ * - Lieux du catalogue : photo choisie à l'avance par `docs/photos/gen.py` (image de l'article Wikipédia
+ *   du lieu, ou photo prise sur place dont le nom cite le lieu ; relue à la main), rangée dans
  *   `src/data/placePhotos.ts` (fichier GÉNÉRÉ, ne pas l'éditer à la main).
- * - Lieux d'OpenStreetMap : seulement si OpenStreetMap donne le lien Wikidata du lieu (`wikidata=Q…`) ;
+ * - Lieux d'OpenStreetMap : seulement si OpenStreetMap donne la photo du lieu sur Commons
+ *   (`wikimedia_commons=File:…`, ou `image=` vers Commons) ou son lien Wikidata (`wikidata=Q…`) ;
  *   la photo est alors lue sur le téléphone. Jamais de recherche « au nom » : pas de photo d'un autre lieu.
  *
  * Tout ce qui arrive du réseau passe par `sanitizePlacePhoto` : adresse d'image Wikimedia en https
@@ -103,6 +104,33 @@ export function sanitizePlacePhoto(raw: unknown): PlacePhoto | null {
 export function wikidataIdOf(tags: Record<string, string> | undefined): string | null {
   const value = (tags?.wikidata ?? '').trim();
   return /^Q\d{1,12}$/.test(value) ? value : null;
+}
+
+function commonsFileName(value: string): string | null {
+  let text = value.trim();
+  const fromUrl = /^https:\/\/commons\.wikimedia\.org\/wiki\/(.+)$/.exec(text);
+  if (fromUrl) {
+    try {
+      text = decodeURIComponent(fromUrl[1]).replace(/_/g, ' ');
+    } catch {
+      return null;
+    }
+  }
+  const file = /^(?:File|Fichier):(.+\.(?:jpe?g|png|webp))$/i.exec(text)?.[1]?.trim();
+  if (!file || file.length > 240 || /[<>{}|#\[\]]/.test(file)) return null;
+  return file;
+}
+
+/**
+ * Photo du lieu sur Commons donnée par OpenStreetMap (`wikimedia_commons=File:…`, ou `image=` vers une page
+ * Commons), sinon `null`. Une catégorie (`Category:…`) ou une autre adresse ne compte pas.
+ */
+export function commonsFileOf(tags: Record<string, string> | undefined): string | null {
+  for (const value of [tags?.wikimedia_commons, tags?.image]) {
+    const file = value ? commonsFileName(value) : null;
+    if (file) return file;
+  }
+  return null;
 }
 
 /** Adresse : image officielle (P18) d'un élément Wikidata. */

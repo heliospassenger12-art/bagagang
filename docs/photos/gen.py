@@ -8,7 +8,9 @@ Règles (aucune photo « à peu près ») :
   2. On garde seulement un article dont le titre correspond au nom du lieu (mêmes mots importants).
   3. La photo est l'image principale de cet article (libre seulement), lue sur Wikipédia.
   4. Auteur et licence sont relevés sur Commons ; licence libre obligatoire (CC, domaine public…).
-Un lieu sans correspondance sûre garde son icône dans l'app.
+  5. Sinon (petits commerces, restaurants…) : photo de Commons PRISE SUR PLACE (position GPS à moins de 150 m)
+     dont le nom de fichier contient tous les mots propres au lieu (« Roscioli », pas « trattoria » ni « Rome »).
+Tout est relu à la main (REJECTED, REJECTED_FILES). Un lieu sans correspondance sûre garde son icône dans l'app.
 
 Usage : python3 -I docs/photos/gen.py        (depuis la racine du projet ; demande Internet)
 Wikipédia limite les demandes : le script attend entre deux (et plus longtemps si on le lui demande).
@@ -33,6 +35,7 @@ OUT_JSON = ROOT / 'docs/photos/verified.json'
 UA = 'BagaGang-catalog-photos/1.0 (offline build script)'
 WIDTH = 640
 RADIUS_M = 800
+SHOP_RADIUS_M = 150  # 2e essai (petits commerces, restaurants) : photo prise sur place
 # Relu à la main (18 décembre 2026) : l'article trouvé parle d'AUTRE CHOSE que le lieu (photo trompeuse).
 REJECTED = {
     'rome-testaccio-market': 'photo de la pyramide Cestius, pas du marché',
@@ -46,6 +49,12 @@ REJECTED = {
     'lon-dishoom': 'photo d’un autre restaurant de la chaîne',
     'bcn-bunkers': 'photo d’une autre colline',
     'lis-gulbenkian': 'logo du musée, pas une photo',
+}
+
+# 2e essai, relu à la main : la photo montre autre chose que le lieu.
+REJECTED_FILES = {
+    'rome-forno-campo': 'fontaine de la place, pas la boulangerie',
+    'rome-trionfale': 'rue voisine, pas le marché',
 }
 
 PLACE_RE = re.compile(r"^\s*[a-z]+\('([a-z0-9-]+)',\s*'((?:[^'\\]|\\.)*)',\s*'[a-zA-Z]+',\s*\[[^\]]*\],\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?),", re.M)
@@ -139,6 +148,37 @@ def nearby(lang, lat, lon):
     return hits
 
 
+GENERIC = {
+    'antico', 'antica', 'forno', 'trattoria', 'pizzeria', 'pizza', 'bar', 'cafe', 'caffe', 'market', 'mercato', 'mercat',
+    'restaurant', 'ristorante', 'gelateria', 'osteria', 'pasticceria', 'bakery', 'marche', 'mercado', 'shop', 'boutique',
+    'quartier', 'parc', 'park', 'jardin', 'garden', 'rome', 'roma', 'paris', 'barcelona', 'lisboa', 'london', 'amsterdam',
+    'york', 'new', 'brooklyn', 'manhattan', 'trastevere', 'testaccio', 'monti', 'covent', 'balade', 'soir', 'casa',
+}
+
+
+def commons_nearby(lat, lon):
+    """Photos de Commons prises à moins de SHOP_RADIUS_M du lieu (position GPS de la photo)."""
+    data = get('https://commons.wikimedia.org/w/api.php', {
+        'action': 'query', 'list': 'geosearch', 'gscoord': f'{lat}|{lon}', 'gsradius': SHOP_RADIUS_M,
+        'gsnamespace': 6, 'gslimit': 500,
+    })
+    return [(hit['title'].split(':', 1)[1], hit.get('dist', 10**6)) for hit in data.get('query', {}).get('geosearch', [])]
+
+
+def shop_file(name, files):
+    """Fichier dont le nom contient TOUS les mots propres au lieu (pas « trattoria », « Rome »…) ; le plus proche."""
+    own = {w for w in words(name) if w not in GENERIC}
+    if not own or max(len(w) for w in own) < 5:
+        return None
+    best = None
+    for title, dist in files:
+        if not title.lower().endswith(('.jpg', '.jpeg')):
+            continue
+        if own <= words(title.rsplit('.', 1)[0]) and (best is None or dist < best[1]):
+            best = (title, dist)
+    return best
+
+
 def plain(html):
     text = re.sub(r'<[^>]*>', ' ', html or '')
     text = text.replace('&nbsp;', ' ').replace('&amp;', '&').replace('&quot;', '"')
@@ -215,8 +255,13 @@ def main():
             entry.update({'article': f"{lang}:{hit['title']}", 'score': score, 'distanceM': round(hit['dist']),
                           'wikidata': hit['wikidata'], 'file': hit['image'].replace('_', ' ')})
             wanted[pid] = entry['file']
+        elif pid not in REJECTED_FILES:
+            shot = shop_file(name, commons_nearby(lat, lon))
+            if shot:
+                entry.update({'commonsFile': shot[0], 'distanceM': round(shot[1]), 'file': shot[0].replace('_', ' ')})
+                wanted[pid] = entry['file']
         report.append(entry)
-        print(f"{pid:32} {entry.get('article', '--')}  [{entry.get('score', '')}]", file=sys.stderr)
+        print(f"{pid:32} {entry.get('article') or entry.get('commonsFile', '--')}  [{entry.get('score', '')}]", file=sys.stderr)
 
     photos = commons_batch(sorted(set(wanted.values())))
     for entry in report:
@@ -229,7 +274,7 @@ def main():
     lines = [
         '/**',
         ' * FICHIER GÉNÉRÉ par `docs/photos/gen.py` — ne pas l\'éditer à la main.',
-        ' * Photos des lieux du catalogue (Wikimedia Commons : image principale de l\'article Wikipédia du lieu,',
+        ' * Photos des lieux du catalogue (Wikimedia Commons : image de l\'article Wikipédia du lieu ou photo prise sur place,',
         ' * auteur et licence relevés sur Commons). Un lieu absent garde son icône.',
         ' */',
         "import type { PlacePhoto } from '@/domain/placePhotos';",

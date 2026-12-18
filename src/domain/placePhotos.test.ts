@@ -1,4 +1,5 @@
 import {
+  commonsFileOf,
   commonsInfoUrl,
   normalizeImageUrl,
   imageFileFromWikidata,
@@ -55,6 +56,15 @@ describe('photos des lieux (Wikimedia Commons)', () => {
     expect(wikidataIdOf({ wikipedia: 'fr:Louvre' })).toBeNull();
     expect(wikidataIdOf(undefined)).toBeNull();
     expect(wikidataImageUrl('Q1234')).toContain('entity=Q1234');
+  });
+
+  it('lit la photo Commons donnée par OpenStreetMap, jamais une catégorie ni un autre site', () => {
+    expect(commonsFileOf({ wikimedia_commons: 'File:Roscioli Roma.jpg' })).toBe('Roscioli Roma.jpg');
+    expect(commonsFileOf({ image: 'https://commons.wikimedia.org/wiki/File:Bar_del_Fico.JPG' })).toBe('Bar del Fico.JPG');
+    expect(commonsFileOf({ wikimedia_commons: 'Category:Roscioli' })).toBeNull();
+    expect(commonsFileOf({ image: 'https://example.com/photo.jpg' })).toBeNull();
+    expect(commonsFileOf({ wikimedia_commons: 'File:plan.pdf' })).toBeNull();
+    expect(commonsFileOf(undefined)).toBeNull();
   });
 
   it('lit l’image officielle (P18) d’une réponse Wikidata, sauf une image dépréciée', () => {
