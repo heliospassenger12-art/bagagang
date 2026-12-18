@@ -214,6 +214,10 @@ reste à faire, quand quelqu'un pourra essayer.
 2. Créer un voyage, le partager en ligne, envoyer le lien d'invitation.
 3. L'ami ouvre le lien dans Safari, se connecte avec son e-mail, rejoint le voyage.
 4. Vérifier : dépenses, messages, photos partagées visibles des deux côtés ; rien de privé ne passe.
+5. Depuis le durcissement du 18 décembre (voir `docs/SECURITE.md`), vérifier aussi : le lien d'invitation
+   (créé par le serveur), l'envoi puis l'arrivée d'une vraie photo et d'un billet, retirer un partage
+   (l'élément disparaît chez l'autre), « Signaler » dans le chat, et sur le web la question de
+   confirmation quand on ouvre un lien de connexion demandé depuis un autre appareil.
 
 Limites : 2 e-mails de connexion par heure pour tout le projet ; e-mail en anglais, lien seulement
 (pas de code) tant qu'aucun service d'envoi d'e-mails n'est branché.
