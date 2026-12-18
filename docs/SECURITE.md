@@ -24,6 +24,7 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 | Données reçues | Tout ce qui arrive du serveur est remis en forme avant d'être utilisé : une ligne trafiquée ne peut ni ouvrir un fichier du téléphone ni faire planter l'app des autres. |
 | Version web | Liste blanche : la page ne charge de scripts que d'elle-même et ne parle qu'aux services prévus (base, météo, carte, photos Wikimedia). Elle refuse de s'afficher dans le cadre d'un autre site. |
 | Abus | Tailles et nombres limités (lignes, fichiers de 50 Mo au plus, types de fichiers autorisés), demandes d'IA et d'événements plafonnées par jour. |
+| Statistiques d'usage | Des totaux seulement (comptes, voyages, groupes, activité), jamais un contenu. Lisibles par la propriétaire dans Supabase > SQL Editor : `select * from private.usage_stats();`. Fermées à l'app et aux visiteurs (vérifié). Aucun outil de mesure extérieur. |
 | Chat | Signaler et bloquer un message. Les signalements ne sont lisibles que depuis le tableau de bord. |
 | Mise en ligne (GitHub) | La construction du site n'a aucun droit de publier ; seuls des outils GitHub figés (par empreinte) publient. Aucune clé secrète dans le dépôt : seule la clé « publishable », faite pour être publique. |
 

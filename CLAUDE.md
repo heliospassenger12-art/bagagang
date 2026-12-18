@@ -303,6 +303,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `authenticated`, RLS, règles restrictives `_members_only` et `_keep_trip`, limite `_row_size`. Toute NOUVELLE
   fonction SQL est fermée par défaut : `grant execute … to authenticated` explicite. Fonctions internes dans le
   schéma `private`.
+- **Compteur discret** : `private.usage_stats()` (totaux seulement : comptes, voyages, groupes, activité ; aucun
+  contenu). Lu par la propriétaire dans Supabase > SQL Editor ; fermé à l'app. Pas d'outil de mesure externe.
+  Base déjà installée : `supabase/mise-a-jour-2026-12-20.sql` (appliqué en ligne).
 - **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 10 essais ratés par heure → `too-many`),
   lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
   ni d'invitation elle-même.
