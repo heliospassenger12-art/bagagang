@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import { wikidataIdOf } from './placePhotos';
 import { addDays, utcToZonedParts, zonedWallTimeToUtc } from './dates';
 import type { InterestProfile } from './interests';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
@@ -64,6 +65,8 @@ export interface Place extends GeoPoint {
   /** Réservation conseillée. */
   bookingAdvised: boolean;
   source: PlaceSource;
+  /** Fiche Wikidata du lieu (« Q12345 », donnée par OpenStreetMap) : sert à trouver sa photo. */
+  wikidata?: string | null;
 }
 
 /** Ville du catalogue. */
@@ -480,6 +483,7 @@ export function placesFromOverpass(json: unknown): Place[] {
       escaleStars: null,
       bookingAdvised: false,
       source: 'osm',
+      wikidata: wikidataIdOf(tags),
     });
   }
   return places;

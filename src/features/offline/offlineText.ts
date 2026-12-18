@@ -81,6 +81,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'capcut', icon: 'cut-outline', title: 'offline.needsNetwork.capcut', hint: 'offline.needsNetwork.capcutHint' },
   // « Découvrir » : lieux d'OpenStreetMap hors de la sélection Escale (les résultats gardés restent lisibles).
   { id: 'places-search', icon: 'compass-outline', title: 'discover.offline.title', hint: 'discover.offline.hint' },
+  // Photos des lieux (Wikimedia Commons) : chargées en ligne ; sans réseau, l'icône du lieu reste.
+  { id: 'place-photos', icon: 'image-outline', title: 'discover.offline.photosTitle', hint: 'discover.offline.photosHint' },
   // « Comment se déplacer ici ? » : apps et sites de transport (Uber, BlaBlaCar, métro…), réservations et horaires en ligne.
   { id: 'transport-apps', icon: 'navigate-outline', title: 'transport.network.title', hint: 'transport.network.hint' },
   // « Billets et réservation », « Réserver une table » : site du partenaire ou recherche web.

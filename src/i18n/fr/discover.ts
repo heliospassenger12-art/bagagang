@@ -138,6 +138,9 @@ export const discover = {
   },
 
   place: {
+    photoA11y: 'Photo : {name}',
+    photoCredit: 'Photo : {credit}',
+    photoCreditA11y: 'Photo : {credit}. Ouvrir la page de la photo',
     unavailableTitle: 'Lieu introuvable',
     unavailableMessage: 'Ce lieu n’est plus dans la sélection. Revenez à « Découvrir » pour en choisir un autre.',
     back: 'Retour',
@@ -260,6 +263,8 @@ export const discover = {
   },
 
   offline: {
+    photosTitle: 'Photos des lieux (Wikipédia)',
+    photosHint: 'Les photos s’affichent avec du réseau. Sans réseau, chaque lieu garde son icône.',
     title: 'Recherche de lieux (OpenStreetMap)',
     hint: 'Dans « Découvrir », chercher des lieux hors de la sélection BagaGang. Les résultats déjà trouvés restent consultables.',
   },

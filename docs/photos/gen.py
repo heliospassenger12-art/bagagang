@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""
+Choisit la photo de chaque lieu du catalogue BagaGang sur Wikimedia Commons et écrit
+src/data/placePhotos.ts (fichier GÉNÉRÉ) et docs/photos/verified.json (le relevé, pour relecture).
+
+Règles (aucune photo « à peu près ») :
+  1. On cherche les articles Wikipédia (fr puis en) à moins de 800 m des coordonnées du lieu.
+  2. On garde seulement un article dont le titre correspond au nom du lieu (mêmes mots importants).
+  3. La photo est l'image principale de cet article (libre seulement), lue sur Wikipédia.
+  4. Auteur et licence sont relevés sur Commons ; licence libre obligatoire (CC, domaine public…).
+Un lieu sans correspondance sûre garde son icône dans l'app.
+
+Usage : python3 -I docs/photos/gen.py        (depuis la racine du projet ; demande Internet)
+Wikipédia limite les demandes : le script attend entre deux (et plus longtemps si on le lui demande).
+PHOTOS_CACHE=<dossier> garde les réponses pour reprendre après un arrêt.
+"""
+import hashlib
+import json
+import os
+import math
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG = [ROOT / 'src/data/catalog/rome.ts', ROOT / 'src/data/catalog/cities.ts']
+OUT_TS = ROOT / 'src/data/placePhotos.ts'
+OUT_JSON = ROOT / 'docs/photos/verified.json'
+UA = 'BagaGang-catalog-photos/1.0 (offline build script)'
+WIDTH = 640
+RADIUS_M = 800
+# Relu à la main (18 décembre 2026) : l'article trouvé parle d'AUTRE CHOSE que le lieu (photo trompeuse).
+REJECTED = {
+    'rome-testaccio-market': 'photo de la pyramide Cestius, pas du marché',
+    'rome-armando': 'photo du Panthéon, pas du restaurant',
+    'rome-felice': 'photo du quartier, pas du restaurant',
+    'rome-trapizzino': 'photo de la pyramide Cestius, pas de la boutique',
+    'rome-forno-campo': 'photo de la place, pas de la boulangerie',
+    'rome-fatamorgana': 'photo du quartier, pas du glacier',
+    'lis-pasteis-belem': 'photo de la tour de Belém, pas de la pâtisserie',
+    'lon-westminster': 'photo de la station de métro',
+    'lon-dishoom': 'photo d’un autre restaurant de la chaîne',
+    'bcn-bunkers': 'photo d’une autre colline',
+    'lis-gulbenkian': 'logo du musée, pas une photo',
+}
+
+PLACE_RE = re.compile(r"^\s*[a-z]+\('([a-z0-9-]+)',\s*'((?:[^'\\]|\\.)*)',\s*'[a-zA-Z]+',\s*\[[^\]]*\],\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?),", re.M)
+
+STOP = {
+    'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'the', 'of', 'and', 'et', 'a', 'à', 'en', 'el', 'il', 'di', 'del', 'della',
+    'do', 'da', 'dos', 'das', 'de', 'van', 'het', 'museum', 'musee', 'museo', 'museu', 'museo', 'st', 'saint', 'sainte',
+}
+FREE = ('cc by', 'cc-by', 'cc0', 'public domain', 'pd', 'gfdl', 'fal', 'attribution')
+
+
+def norm(text):
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    text = re.sub(r"[’'`]", ' ', text)
+    text = re.sub(r'\([^)]*\)', ' ', text)
+    return re.sub(r'[^a-z0-9]+', ' ', text).strip()
+
+
+def words(text):
+    return {w for w in norm(text).split() if w not in STOP and len(w) >= 3}
+
+
+def matches(name, title):
+    a, b = norm(name), norm(title)
+    if a == b:
+        return 3
+    wa, wb = words(name), words(title)
+    if not wa or not wb:
+        return 0
+    if wa == wb:
+        return 2
+    # Tous les mots importants du plus court se retrouvent dans l'autre (« Panthéon » / « Panthéon de Rome »).
+    small, big = (wa, wb) if len(wa) <= len(wb) else (wb, wa)
+    if small <= big and max(len(w) for w in small) >= 5:
+        return 1
+    return 0
+
+
+LAST = [0.0]
+PAUSE_S = 6
+CACHE = Path(os.environ['PHOTOS_CACHE']) if os.environ.get('PHOTOS_CACHE') else None  # reprise après arrêt
+
+
+def get(url, params):
+    """Requête lente et polie : une toutes les 6 s ; « trop de demandes » (429) = longue pause."""
+    query = urllib.parse.urlencode({**params, 'format': 'json', 'formatversion': '2'})
+    request = urllib.request.Request(f'{url}?{query}', headers={'User-Agent': UA})
+    kept = CACHE / (hashlib.sha256(f'{url}?{query}'.encode()).hexdigest() + '.json') if CACHE else None
+    if kept and kept.exists():
+        return json.loads(kept.read_text())
+    for attempt in range(20):
+        wait = LAST[0] + PAUSE_S - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        LAST[0] = time.time()
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                data = json.load(response)
+            if kept:
+                kept.write_text(json.dumps(data))
+            return data
+        except urllib.error.HTTPError as error:
+            if error.code != 429 or attempt == 19:
+                raise
+            pause = error.headers.get('retry-after', '')
+            print(f'  (pause : trop de demandes, {pause or 60} s)', file=sys.stderr)
+            time.sleep(min(int(pause) + 1, 120) if pause.isdigit() else 60)
+        except Exception:
+            if attempt == 19:
+                raise
+            time.sleep(5)
+    return {}
+
+
+def nearby(lang, lat, lon):
+    """Articles à moins de RADIUS_M, avec leur distance et le nom de leur image libre (une seule requête)."""
+    data = get(f'https://{lang}.wikipedia.org/w/api.php', {
+        'action': 'query', 'generator': 'geosearch', 'ggscoord': f'{lat}|{lon}', 'ggsradius': RADIUS_M, 'ggslimit': 50,
+        'prop': 'pageimages|coordinates|pageprops', 'piprop': 'name', 'pilicense': 'free', 'pilimit': 50,
+        'codistancefrompoint': f'{lat}|{lon}', 'colimit': 50, 'ppprop': 'wikibase_item',
+    })
+    hits = []
+    for page in data.get('query', {}).get('pages', []):
+        coords = page.get('coordinates') or []
+        if not coords:
+            continue
+        hits.append({
+            'title': page['title'], 'dist': coords[0].get('dist', 10**6), 'image': page.get('pageimage'),
+            'wikidata': (page.get('pageprops') or {}).get('wikibase_item'),
+        })
+    return hits
+
+
+def plain(html):
+    text = re.sub(r'<[^>]*>', ' ', html or '')
+    text = text.replace('&nbsp;', ' ').replace('&amp;', '&').replace('&quot;', '"')
+    text = re.sub(r'&#\d+;|&[a-z]+;', ' ', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def normalize_url(url):
+    bare = re.split(r'[?#]', url)[0]
+    return 'https://upload.wikimedia.org/' + bare[len('https://thumb.wikimedia.org/'):] if bare.startswith('https://thumb.wikimedia.org/') else bare
+
+
+def commons_batch(files):
+    """Image réduite, auteur et licence de plusieurs fichiers Commons (40 par requête)."""
+    out = {}
+    for i in range(0, len(files), 40):
+        chunk = files[i:i + 40]
+        data = get('https://commons.wikimedia.org/w/api.php', {
+            'action': 'query', 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': WIDTH,
+            'titles': '|'.join(f'File:{f}' for f in chunk),
+        })
+        query = data.get('query', {})
+        names = {n['to']: n['from'] for n in query.get('normalized', [])}
+        for page in query.get('pages', []):
+            if page.get('missing') or not page.get('imageinfo'):
+                continue
+            info = page['imageinfo'][0]
+            meta = info.get('extmetadata', {})
+            author = plain(meta.get('Artist', {}).get('value', '')) or plain(meta.get('Credit', {}).get('value', ''))
+            license_ = plain(meta.get('LicenseShortName', {}).get('value', '')) or plain(meta.get('UsageTerms', {}).get('value', ''))
+            low = license_.lower()
+            if not author or not license_ or not (low.startswith(FREE) or 'public domain' in low):
+                continue
+            url, page_url = normalize_url(info.get('thumburl', '')), info.get('descriptionurl', '')
+            if not url.startswith('https://upload.wikimedia.org/') or not page_url.startswith('https://commons.wikimedia.org/'):
+                continue
+            shorten = lambda t: t if len(t) <= 80 else t[:79].rstrip() + '…'
+            title = names.get(page['title'], page['title'])
+            key = title.split(':', 1)[1].replace('_', ' ')
+            out[key] = {
+                'url': url, 'width': info.get('thumbwidth'), 'height': info.get('thumbheight'),
+                'author': shorten(author), 'license': shorten(license_), 'pageUrl': page_url,
+            }
+    return out
+
+
+def main():
+    places = []
+    for path in CATALOG:
+        for match in PLACE_RE.finditer(path.read_text(encoding='utf-8')):
+            pid, name, lat, lon = match.group(1), match.group(2).replace("\\'", "'"), float(match.group(3)), float(match.group(4))
+            places.append((pid, name, lat, lon))
+    print(f'{len(places)} lieux dans le catalogue', file=sys.stderr)
+
+    found, report, wanted = {}, [], {}
+    for pid, name, lat, lon in places:
+        best = None
+        for lang in ('fr', 'en'):
+            for hit in nearby(lang, lat, lon):
+                score = matches(name, hit['title'])
+                if score and hit['image'] and (best is None or (score, -hit['dist']) > (best[0], -best[2]['dist'])):
+                    best = (score, lang, hit)
+            if best and best[0] >= 2:
+                break
+        entry = {'id': pid, 'name': name}
+        if best and not best[2]['image'].lower().endswith(('.jpg', '.jpeg')):
+            entry['rejected'] = 'pas une photo (logo, blason ou plan)'
+            best = None
+        if best and pid in REJECTED:
+            entry['rejected'] = REJECTED[pid]
+            best = None
+        if best:
+            score, lang, hit = best
+            entry.update({'article': f"{lang}:{hit['title']}", 'score': score, 'distanceM': round(hit['dist']),
+                          'wikidata': hit['wikidata'], 'file': hit['image'].replace('_', ' ')})
+            wanted[pid] = entry['file']
+        report.append(entry)
+        print(f"{pid:32} {entry.get('article', '--')}  [{entry.get('score', '')}]", file=sys.stderr)
+
+    photos = commons_batch(sorted(set(wanted.values())))
+    for entry in report:
+        photo = photos.get(entry.get('file', ''))
+        if photo:
+            found[entry['id']] = photo
+            entry['photo'] = photo
+
+    OUT_JSON.write_text(json.dumps({'date': time.strftime('%Y-%m-%d'), 'places': report}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    lines = [
+        '/**',
+        ' * FICHIER GÉNÉRÉ par `docs/photos/gen.py` — ne pas l\'éditer à la main.',
+        ' * Photos des lieux du catalogue (Wikimedia Commons : image principale de l\'article Wikipédia du lieu,',
+        ' * auteur et licence relevés sur Commons). Un lieu absent garde son icône.',
+        ' */',
+        "import type { PlacePhoto } from '@/domain/placePhotos';",
+        '',
+        f"export const PLACE_PHOTOS_DATE = '{time.strftime('%Y-%m-%d')}';",
+        '',
+        'export const PLACE_PHOTOS: Readonly<Record<string, PlacePhoto>> = {',
+    ]
+    for pid in sorted(found):
+        lines.append(f'  {json.dumps(pid)}: {json.dumps(found[pid], ensure_ascii=False)},')
+    lines.append('};')
+    OUT_TS.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(f'{len(found)}/{len(places)} lieux avec photo', file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()

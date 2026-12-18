@@ -51,6 +51,7 @@ import {
 } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { MealRow } from './MealRow';
+import { PlacePhotoHeader } from './PlacePhotoHeader';
 import { useDiscoverData } from './useDiscoverData';
 
 /** Fiche d'un lieu : description, durée, horaires, prix, itinéraire, ajout au programme et aux envies. */
@@ -166,6 +167,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   return (
     <Screen scroll header={<ScreenHeader title={kindLabel(place.kind)} back />} testID="place-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <PlacePhotoHeader place={place} />
         {/* --- En-tête ----------------------------------------------------------------- */}
         <View style={[styles.row, { gap: spacing.md }]}>
           <View style={[styles.hero, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>

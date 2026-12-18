@@ -226,6 +226,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Type « Rando » (`trek`) = randonnée + bivouac. « Matériel commun » (`audience: 'group'`, `perPeople`) : quantités
   selon le nombre de participants (tentes, réchauds…). To-do « Préparatifs » : démarches des activités et, dès
   8 personnes, celles d'un grand groupe. Les raisons sont affichées avant de créer la liste.
+- Photos des lieux (`src/domain/placePhotos.ts`, `src/services/placePhotos.ts`, `PlaceThumb`, `PlacePhotoHeader`) :
+  Wikimedia Commons SEULEMENT (licence libre, auteur et licence obligatoires, `sanitizePlacePhoto`), crédit affiché
+  sous la photo sur la fiche du lieu (lien vers la page Commons). Lieux du catalogue : `src/data/placePhotos.ts`,
+  GÉNÉRÉ par `docs/photos/gen.py` (article Wikipédia proche ET au nom correspondant) : ne jamais l'éditer à la main.
+  Lieux OpenStreetMap : photo seulement par leur étiquette `wikidata`, jamais deviner par le nom. Sans photo sûre :
+  l'icône reste. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
+  `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.

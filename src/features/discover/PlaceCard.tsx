@@ -6,8 +6,9 @@ import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { AvatarStack, Card, Icon, Text, useTheme } from '@/ui';
 
-import { durationLabel, joinNames, KIND_ICONS, kindLabel, priceLabel, themeLabel } from './discoverDisplay';
+import { durationLabel, joinNames, kindLabel, priceLabel, themeLabel } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
+import { PlaceThumb } from './PlaceThumb';
 
 export interface PlaceCardProps {
   ranked: RankedPlace;
@@ -23,7 +24,7 @@ export interface PlaceCardProps {
 
 /** Carte d'un lieu suggéré : type, nom, distance, durée, prix, note Escale, qui ça peut plaire. */
 export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, onPress, testID }: PlaceCardProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const { place, distanceMeters, likedBy, wishedBy, matchedThemes } = ranked;
   const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
@@ -46,9 +47,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   return (
     <Card onPress={onPress} accessibilityLabel={`${place.name}. ${facts.join(', ')}. ${reason ?? ''}`} testID={testID}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name={KIND_ICONS[place.kind]} size={24} tone="primary" />
-        </View>
+        <PlaceThumb place={place} size={56} />
         <View style={[styles.flex, { gap: 2 }]}>
           {eyebrow ? (
             <Text variant="caption" tone="accent" weight="semibold">
@@ -94,6 +93,5 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   reason: { borderTopWidth: StyleSheet.hairlineWidth },
 });

@@ -40,6 +40,7 @@ l'iPhone).
 ## Services externes utilisés
 
 - **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point. Seuls le point et le rayon sont envoyés.
+- **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

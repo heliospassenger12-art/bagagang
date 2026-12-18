@@ -27,7 +27,8 @@
 Le nom BagaGang, le logo, les illustrations et les textes de l'application appartiennent à l'éditeur
 [À COMPLÉTER une fois la marque déposée : « marque déposée à l'INPI sous le n° … »]. Les musiques ont été créées
 pour l'application. Les données cartographiques des lieux hors sélection viennent d'OpenStreetMap
-(© les contributeurs d'OpenStreetMap, licence ODbL).
+(© les contributeurs d'OpenStreetMap, licence ODbL). Les photos des lieux viennent de Wikimedia Commons ;
+leur auteur et leur licence (Creative Commons ou domaine public) sont affichés sous chaque photo, sur la fiche du lieu.
 
 ## Partenaires et classement
 
