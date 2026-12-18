@@ -354,7 +354,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de tuile dans la grille), et par une carte en tête de Billets. « Mes papiers » (`src/domain/papers.ts`,
   `src/services/papers.ts`, `PapersCard`) : photo ou PDF de la carte d'identité, du passeport et de l'autorisation
   demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais
-  synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Pastille rouge « ! »
+  synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Photos cachées derrière Face ID
+  ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan. Pastille rouge « ! »
   (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   « Déjà réservé ? Importer » (en haut de l'étape 1 ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,

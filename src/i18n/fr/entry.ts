@@ -54,6 +54,10 @@ export const entry = {
     failed: 'Impossible d’ajouter ce fichier.',
     unsupported: 'Choisissez une photo ou un PDF.',
     previewFailed: 'Impossible d’ouvrir ce fichier ici.',
+    unlockPrompt: 'Ouvrir Mes papiers',
+    unlockCancel: 'Annuler',
+    unlockFailed: 'Non reconnu. Réessayez.',
+    lockedA11y: 'Voir {label}, verrouillé : Face ID ou code du téléphone demandé',
   },
   card: {
     openA11y: 'Papiers d’entrée pour {country} : {summary}. Touchez pour le détail.',

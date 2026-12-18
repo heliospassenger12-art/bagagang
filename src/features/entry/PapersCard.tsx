@@ -15,6 +15,7 @@ import { ActionSheet, Button, Card, Icon, IconButton, PressableScale, Sheet, Tex
 
 import { AlertDot } from './AlertDot';
 import { useMyPapers } from './useMyPapers';
+import { usePapersLock } from './usePapersLock';
 
 const ICONS: Record<PaperSlot['kind'], IconName> = { 'id-card': 'id-card', passport: 'book', authorization: 'document-text' };
 
@@ -34,6 +35,15 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   const [adding, setAdding] = useState<PaperSlot | null>(null);
   const [viewing, setViewing] = useState<TravelPaper | null>(null);
   const [busy, setBusy] = useState(false);
+  // Photos des papiers cachées tant que Face ID (ou le code) n'a pas été donné.
+  const lock = usePapersLock();
+
+  /** Face ID avant de montrer ou retirer un papier ; vrai si l'on peut continuer. */
+  const unlock = async (): Promise<boolean> => {
+    const result = await lock.ensureUnlocked();
+    if (result === 'failed') toast.show(t('entry.papers.unlockFailed'), { tone: 'danger' });
+    return result === 'ok';
+  };
 
   const store = async (slot: PaperSlot, pick: () => Promise<DocumentResult>) => {
     if (busy) return;
@@ -62,6 +72,7 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   };
 
   const view = async (paper: TravelPaper, label: string) => {
+    if (!(await unlock())) return;
     // Aperçu du téléphone (plein écran, zoom) ; sinon l'image dans une feuille.
     if (await previewDocument(paper.file, label)) return;
     if (paper.fileKind === 'image' && uriFor(paper.file)) setViewing(paper);
@@ -69,6 +80,7 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   };
 
   const remove = async (paper: TravelPaper, label: string) => {
+    if (!(await unlock())) return;
     const ok = await confirm({
       title: t('entry.papers.removeConfirm', { label }),
       message: t('entry.papers.removeMessage'),
@@ -119,10 +131,12 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
                   <PressableScale
                     onPress={() => void view(paper, label)}
                     accessibilityRole="button"
-                    accessibilityLabel={t('entry.papers.viewA11y', { label })}
+                    accessibilityLabel={t(lock.unlocked ? 'entry.papers.viewA11y' : 'entry.papers.lockedA11y', { label })}
                     style={[styles.thumb, { borderRadius: radius.sm, backgroundColor: colors.surfaceAlt, borderColor: colors.border }]}
                     testID={`paper-${key}-view`}>
-                    {uri ? (
+                    {!lock.unlocked ? (
+                      <Icon name="lock-closed" size={20} tone="secondary" />
+                    ) : uri ? (
                       <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
                     ) : (
                       <Icon name="document" size={22} tone="secondary" />

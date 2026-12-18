@@ -51,6 +51,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "BagaGang utilise Face ID pour protéger vos papiers d’identité."
+        }
       ]
     ],
     "experiments": {
