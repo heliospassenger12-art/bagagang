@@ -10,7 +10,7 @@
 - Statut : entrepreneur individuel (micro-entreprise), mention « EI » après le nom
 - Adresse : [À COMPLÉTER — adresse personnelle ou de domiciliation]
 - SIRET : [À COMPLÉTER]
-- Courriel de contact : [À COMPLÉTER — une adresse dédiée, ex. contact@bagagang.com]
+- Courriel de contact : contact@bagagang.com
 - TVA : TVA non applicable, art. 293 B du CGI (tant que l'entreprise reste en franchise)
 - Directeur de la publication : [À COMPLÉTER — vous-même]
 
