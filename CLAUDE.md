@@ -305,6 +305,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. « Mes envies » liste aussi ses lieux.
+  La photo prend tout l'écran ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
+- **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
+  faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités).
 
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 

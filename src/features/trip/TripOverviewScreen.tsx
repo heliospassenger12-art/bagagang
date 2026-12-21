@@ -9,6 +9,7 @@ import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
+import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
 import { DocumentsButton } from '@/features/entry';
 import { memoriesPath } from '@/features/memories';
 import { OfflineBanner } from '@/features/offline';
@@ -229,6 +230,9 @@ export function TripOverviewScreen() {
             ))}
           </View>
         </View>
+
+        {/* --- À ne pas manquer : quelques lieux en photos (avant et pendant le voyage) -- */}
+        {status !== 'past' ? <MustSeeStrip key={me.id} ctx={context} /> : null}
 
         <View style={{ paddingHorizontal: spacing.lg }}>
           {/* --- Hors ligne : un encadré seul, en bas (tout le voyage reste sur le téléphone) -- */}

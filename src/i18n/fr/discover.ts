@@ -121,6 +121,10 @@ export const discover = {
     mapCenter: 'Point de départ',
   },
 
+  mustSee: {
+    title: 'À ne pas manquer',
+    all: 'Tout voir',
+  },
   swipe: {
     title: 'Ça vous tente ?',
     entryTitle: 'Ça vous tente ?',

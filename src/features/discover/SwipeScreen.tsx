@@ -12,7 +12,7 @@ import { t, tn } from '@/i18n';
 import { addWish, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { knownPlacePhoto } from '@/services/placePhotos';
-import { Button, Card, EmptyState, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { durationLabel, joinNames, kindLabel, placePath, priceLabel } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
@@ -38,7 +38,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me, usersById } = ctx;
   const { colors, spacing, radius } = useTheme();
   const toast = useToast();
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const data = useDiscoverData(ctx);
   const skipped = useSession((state) => state.skippedPlacesByKey?.[swipeKey(tripId, me.id)]);
 
@@ -134,6 +134,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       title={t('discover.swipe.title')}
       subtitle={current ? t('discover.swipe.progress', { current: index + 1, total: deck.length }) : undefined}
       back
+      right={<InfoButton title={t('discover.swipe.title')} lines={[t('discover.swipe.privacy')]} testID="swipe-info" />}
     />
   );
 
@@ -205,7 +206,6 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
           ? t('discover.screen.matchEveryone')
           : t('discover.screen.matchFor', { names: joinNames(likedBy.map(nameOf)) })
         : null;
-  const photoHeight = Math.round(Math.min((width - spacing.lg * 2) * 1.05, height * 0.44));
   const rotate = pan.x.interpolate({ inputRange: [-width, 0, width], outputRange: ['-10deg', '0deg', '10deg'] });
   const likeOpacity = pan.x.interpolate({ inputRange: [0, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
   const skipOpacity = pan.x.interpolate({ inputRange: [-SWIPE_THRESHOLD, 0], outputRange: [1, 0], extrapolate: 'clamp' });
@@ -226,77 +226,77 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
         />
         <RoundButton icon="heart" label={t('discover.swipe.like')} background={colors.accent} color={colors.onAccent} onPress={() => decide('like')} testID="swipe-like" />
       </View>
-      <Text variant="caption" tone="tertiary" align="center">
-        {t('discover.swipe.privacy')}
-      </Text>
     </View>
   );
 
   return (
-    <Screen header={header} footer={footer} testID="swipe-screen">
+    <Screen header={header} footer={footer} padded={false} testID="swipe-screen">
+      {/* La photo prend tout l'écran ; le nom et les infos sont posés dessus, en bas. */}
       <Animated.View
         {...responder.panHandlers}
-        style={[styles.card, { transform: [{ translateX: pan.x }, { translateY: pan.y }, { rotate }], marginTop: spacing.sm }]}
+        style={[
+          styles.card,
+          { transform: [{ translateX: pan.x }, { translateY: pan.y }, { rotate }], margin: spacing.sm, borderRadius: radius.lg, backgroundColor: colors.surfaceAlt },
+        ]}
         testID={`swipe-card-${place.id}`}>
-        <Card padding="sm">
-          <View style={[styles.photo, { height: photoHeight, borderRadius: radius.md, backgroundColor: colors.surfaceAlt }]}>
-            {photo ? (
-              <Image
-                source={{ uri: photo.url }}
-                style={StyleSheet.absoluteFill}
-                resizeMode="cover"
-                accessibilityLabel={photo.illustration ? t('discover.place.illustrationA11y', { dish: photo.illustration }) : t('discover.place.photoA11y', { name: place.name })}
-                accessibilityIgnoresInvertColors
-              />
-            ) : null}
-            {photo?.illustration ? (
-              <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
-                <Text variant="caption" weight="semibold" tone="inverse">
-                  {t('discover.place.illustration')}
-                </Text>
-              </View>
-            ) : null}
-            <Animated.View style={[styles.stamp, styles.stampLike, { opacity: likeOpacity, borderColor: colors.accent, backgroundColor: colors.surface, borderRadius: radius.md }]}>
-              <Text variant="headline" tone="accent">
-                {t('discover.swipe.likeStamp')}
-              </Text>
-            </Animated.View>
-            <Animated.View style={[styles.stamp, styles.stampSkip, { opacity: skipOpacity, borderColor: colors.textSecondary, backgroundColor: colors.surface, borderRadius: radius.md }]}>
-              <Text variant="headline" tone="secondary">
-                {t('discover.swipe.skipStamp')}
-              </Text>
-            </Animated.View>
-          </View>
-          <View style={{ gap: 2, marginTop: spacing.md }}>
-            {reason ? (
-              <Text variant="caption" tone="accent" weight="semibold" numberOfLines={1}>
-                {reason}
-              </Text>
-            ) : null}
-            <Text variant="title2" numberOfLines={2}>
-              {place.name}
+        {photo ? (
+          <Image
+            source={{ uri: photo.url }}
+            style={StyleSheet.absoluteFill}
+            resizeMode="cover"
+            accessibilityLabel={photo.illustration ? t('discover.place.illustrationA11y', { dish: photo.illustration }) : t('discover.place.photoA11y', { name: place.name })}
+            accessibilityIgnoresInvertColors
+          />
+        ) : null}
+        {photo?.illustration ? (
+          <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
+            <Text variant="caption" weight="semibold" tone="inverse">
+              {t('discover.place.illustration')}
             </Text>
-            <Text variant="footnote" tone="secondary" numberOfLines={1}>
-              {facts.join(' · ')}
-            </Text>
-            <View style={[styles.row, styles.between, { marginTop: spacing.xs }]}>
-              <EscaleStars place={place} />
-              <Button
-                title={t('discover.swipe.details')}
-                variant="ghost"
-                size="sm"
-                iconRight="chevron-forward"
-                onPress={() => router.push(placePath(tripId, place.id))}
-                testID="swipe-details"
-              />
-            </View>
-            {photo ? (
-              <Text variant="caption" tone="tertiary" numberOfLines={1}>
-                {t('discover.place.photoCredit', { credit: photoCredit(photo) })}
-              </Text>
-            ) : null}
           </View>
-        </Card>
+        ) : null}
+        <Animated.View style={[styles.stamp, styles.stampLike, { opacity: likeOpacity, borderColor: colors.accent, backgroundColor: colors.surface, borderRadius: radius.md }]}>
+          <Text variant="headline" tone="accent">
+            {t('discover.swipe.likeStamp')}
+          </Text>
+        </Animated.View>
+        <Animated.View style={[styles.stamp, styles.stampSkip, { opacity: skipOpacity, borderColor: colors.textSecondary, backgroundColor: colors.surface, borderRadius: radius.md }]}>
+          <Text variant="headline" tone="secondary">
+            {t('discover.swipe.skipStamp')}
+          </Text>
+        </Animated.View>
+        <View style={[styles.caption, { backgroundColor: colors.overlay, padding: spacing.lg, gap: 2 }]}>
+          {reason ? (
+            <Text variant="caption" weight="semibold" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {reason}
+            </Text>
+          ) : null}
+          <Text variant="title" numberOfLines={2} style={{ color: colors.onMedia }}>
+            {place.name}
+          </Text>
+          <Text variant="subhead" numberOfLines={1} style={{ color: colors.onMedia }}>
+            {facts.join(' · ')}
+          </Text>
+          <View style={[styles.row, styles.between, { marginTop: spacing.xs }]}>
+            <EscaleStars place={place} />
+            <PressableScale
+              onPress={() => router.push(placePath(tripId, place.id))}
+              accessibilityRole="button"
+              accessibilityLabel={t('discover.swipe.details')}
+              style={[styles.row, styles.details, { gap: spacing.xs }]}
+              testID="swipe-details">
+              <Text variant="callout" weight="semibold" style={{ color: colors.onMedia }}>
+                {t('discover.swipe.details')}
+              </Text>
+              <Icon name="chevron-forward" size={16} color={colors.onMedia} />
+            </PressableScale>
+          </View>
+          {photo ? (
+            <Text variant="caption" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {t('discover.place.photoCredit', { credit: photoCredit(photo) })}
+            </Text>
+          ) : null}
+        </View>
       </Animated.View>
     </Screen>
   );
@@ -340,8 +340,9 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
   between: { justifyContent: 'space-between' },
-  card: { width: '100%' },
-  photo: { width: '100%', overflow: 'hidden' },
+  card: { flex: 1, overflow: 'hidden' },
+  caption: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  details: { minHeight: 44 },
   badge: { position: 'absolute', top: 8, left: 8, paddingVertical: 3, opacity: 0.9 },
   stamp: { position: 'absolute', top: 16, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 6 },
   stampLike: { left: 16, transform: [{ rotate: '-8deg' }] },
