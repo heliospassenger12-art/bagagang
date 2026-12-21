@@ -18,7 +18,7 @@ export interface WishesEntryCardProps {
  */
 export function WishesEntryCard({ tripId, agreement, myRow }: WishesEntryCardProps) {
   const { spacing } = useTheme();
-  const mine = myRow?.ideas?.length ?? 0;
+  const mine = (myRow?.ideas?.length ?? 0) + (myRow?.wishes.length ?? 0);
   const group = agreement.ideas.length + agreement.wishes.length;
   const open = (show: 'mine' | 'group') => router.push(`/trip/${tripId}/wishes?show=${show}`);
   return (

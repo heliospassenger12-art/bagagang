@@ -51,6 +51,11 @@ export interface SessionState {
    * elle). Gardé sur ce téléphone seulement ; écrit par `src/services/moderation.ts`.
    */
   blockedByUser: Record<ID, ID[]>;
+  /**
+   * « Ça vous tente ? » : par voyage et par personne (`swipeKey`), les lieux PASSÉS. Gardé sur ce
+   * téléphone seulement, jamais synchronisé : personne ne voit ce qu'un autre a refusé.
+   */
+  skippedPlacesByKey: Record<string, string[]>;
 }
 
 const initialState: SessionState = {
@@ -66,6 +71,7 @@ const initialState: SessionState = {
   dismissedStepsByTrip: {},
   papersByUser: {},
   blockedByUser: {},
+  skippedPlacesByKey: {},
 };
 
 export const useSessionStore = create<SessionState>()(

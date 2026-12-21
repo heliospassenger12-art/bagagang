@@ -210,6 +210,33 @@ describe('rayon', () => {
   });
 });
 
+describe('« Ça vous tente ? » : lieux passés', () => {
+  const skippedOf = (userId: ID) => session.get().skippedPlacesByKey[`${TRIP}:${userId}`] ?? [];
+
+  it('garde les lieux passés par personne, sur le téléphone seulement', async () => {
+    await discover.skipPlace(TRIP, 'rome-a', 'me');
+    await discover.skipPlace(TRIP, 'rome-b', 'me');
+    await discover.skipPlace(TRIP, 'rome-a', 'me');
+    expect(skippedOf('me')).toEqual(['rome-b', 'rome-a']);
+    expect(skippedOf('lea')).toEqual([]);
+    // Rien n'est écrit dans les goûts (synchronisés) : un refus ne quitte pas le téléphone.
+    expect(JSON.stringify(db.list('tripInterests'))).not.toContain('rome-a');
+  });
+
+  it('annule un lieu passé, ou tous', async () => {
+    await discover.skipPlace(TRIP, 'rome-a', 'me');
+    await discover.skipPlace(TRIP, 'rome-b', 'me');
+    await discover.unskipPlace(TRIP, 'me', 'rome-a');
+    expect(skippedOf('me')).toEqual(['rome-b']);
+    await discover.unskipPlace(TRIP, 'me');
+    expect(skippedOf('me')).toEqual([]);
+  });
+
+  it('refuse un non-participant', async () => {
+    await expectError(discover.skipPlace(TRIP, 'rome-a', 'stranger'), 'forbidden');
+  });
+});
+
 describe('OpenStreetMap (simulé : Overpass n’est pas joignable ici)', () => {
   const CENTER = { latitude: 45.764, longitude: 4.8357 };
   const okFetcher: Fetcher = jest.fn(async () => ({

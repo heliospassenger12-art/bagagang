@@ -9,7 +9,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { addIdeas, joinIdea, removeIdea, setIdeaOutdoor, setMyInterestsShare } from '@/services/discover';
+import { addIdeas, joinIdea, removeIdea, removeWish, setIdeaOutdoor, setMyInterestsShare } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
 import {
@@ -39,6 +39,8 @@ interface Row {
   /** Envie d'un autre, à reprendre avec « Moi aussi ». */
   other: WishIdea | null;
   isPlace: boolean;
+  /** Lieu de MES envies (même privées) : je peux le retirer. */
+  myPlaceId?: string;
 }
 
 /**
@@ -65,6 +67,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const [show, setShow] = useState<'mine' | 'group'>(asked === 'mine' ? 'mine' : 'group');
 
   const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
+  const myPlaces = useMemo(() => myRow?.wishes ?? [], [myRow]);
   const isPrivate = (myRow?.visibility ?? 'private') === 'private';
 
   const rows = useMemo<Row[]>(() => {
@@ -94,12 +97,23 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       const key = `place:${vote.wish.placeId}`;
       byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true });
     }
+    // Mes lieux (« J'aime » de « Ça vous tente ? », cœur d'une fiche), même privés.
+    for (const wish of myPlaces) {
+      const key = `place:${wish.placeId}`;
+      const row = byKey.get(key);
+      if (row) {
+        row.myPlaceId = wish.placeId;
+        if (!row.userIds.includes(me.id)) row.userIds.push(me.id);
+      } else {
+        byKey.set(key, { key, title: wish.name, userIds: [me.id], mine: null, other: null, isPlace: true, myPlaceId: wish.placeId });
+      }
+    }
     return Array.from(byKey.values()).sort(
       (a, b) => b.userIds.length - a.userIds.length || a.title.localeCompare(b.title, 'fr'),
     );
-  }, [agreement, myIdeas, me.id]);
+  }, [agreement, myIdeas, myPlaces, me.id]);
 
-  const shownRows = show === 'mine' ? rows.filter((row) => row.mine !== null) : rows;
+  const shownRows = show === 'mine' ? rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined) : rows;
 
   const run = async (action: () => Promise<unknown>) => {
     try {
@@ -253,6 +267,17 @@ function RowActions({
           testID={`wish-remove-${idea.key}`}
         />
       </View>
+    );
+  }
+  if (row.myPlaceId) {
+    const placeId = row.myPlaceId;
+    return (
+      <IconButton
+        icon="close-circle-outline"
+        onPress={() => void run(() => removeWish(tripId, placeId, me))}
+        accessibilityLabel={t('wishes.remove', { title: row.title })}
+        testID={`wish-remove-${row.key}`}
+      />
     );
   }
   if (row.other) {

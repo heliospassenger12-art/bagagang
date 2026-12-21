@@ -5,3 +5,4 @@ export { GroupInterestsScreen } from './GroupInterestsScreen';
 export { InterestsScreen } from './InterestsScreen';
 export { NextMealCard } from './NextMealCard';
 export { PlaceDetailScreen } from './PlaceDetailScreen';
+export { SwipeScreen } from './SwipeScreen';

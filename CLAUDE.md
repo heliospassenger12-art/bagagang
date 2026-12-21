@@ -300,6 +300,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (petite vignette sans photo ou en `compact`, sous la carte). « Autour de », rayon, thèmes et budget sont rangés dans
   « Filtres » (`MoreOptions`, résumé visible). « Envies » et « Nos envies communes » viennent APRÈS le premier bloc d'idées.
 
+- **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
+  grand (paquet de 20 lieux AVEC photo, tiré une fois à l'ouverture). « J'aime » (glisser à droite ou cœur) = `addWish`
+  (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
+  jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
+  accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. « Mes envies » liste aussi ses lieux.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

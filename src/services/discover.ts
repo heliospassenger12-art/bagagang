@@ -17,6 +17,7 @@ import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/iti
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { normalizeRadiusKm, type Place } from '@/domain/places';
 import type { ID, ISODateTime, InterestTheme, PlanEvent, TripBudget, TripInterests, WishIdea, WishPlace } from '@/domain/types';
+import { swipeKey } from '@/domain/swipe';
 import { MAX_IDEAS, makeIdea, parseIdeas } from '@/domain/wishes';
 
 import { ServiceError } from './errors';
@@ -207,6 +208,26 @@ export async function addPlaceToProgram(
     },
     actorId,
   );
+}
+
+/** Nombre maximal de lieux passés gardés par voyage et par personne (les plus anciens s'effacent). */
+const MAX_SKIPPED = 300;
+
+/** « Ça vous tente ? » : passer un lieu. Gardé sur ce téléphone seulement (jamais envoyé au groupe). */
+export async function skipPlace(tripId: ID, placeId: string, actorId: ID): Promise<void> {
+  if (!placeId) throw new ServiceError('invalid', 'place');
+  requireTripMember(tripId, actorId);
+  const key = swipeKey(tripId, actorId);
+  const all = session.get().skippedPlacesByKey ?? {};
+  const mine = (all[key] ?? []).filter((id) => id !== placeId);
+  session.set({ skippedPlacesByKey: { ...all, [key]: [...mine, placeId].slice(-MAX_SKIPPED) } });
+}
+
+/** Annule un « Passer » (bouton « Revenir »), ou tous ceux du voyage sans `placeId` (« Revoir les idées passées »). */
+export async function unskipPlace(tripId: ID, actorId: ID, placeId?: string): Promise<void> {
+  const key = swipeKey(tripId, actorId);
+  const all = session.get().skippedPlacesByKey ?? {};
+  session.set({ skippedPlacesByKey: { ...all, [key]: placeId ? (all[key] ?? []).filter((id) => id !== placeId) : [] } });
 }
 
 /** Rayon par défaut des suggestions (Réglages), en km. Préférence de ce téléphone. */

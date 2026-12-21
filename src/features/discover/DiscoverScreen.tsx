@@ -18,8 +18,10 @@ import { setDiscoverRadius } from '@/services/discover';
 import { useOsmCache } from '@/services/discoverOsm';
 import {
   Button,
+  Card,
   Chip,
   EmptyState,
+  Icon,
   MoreOptions,
   Screen,
   ScreenHeader,
@@ -204,6 +206,22 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
           </>
         ) : (
           <>
+            {/* --- « Ça vous tente ? » : les idées une par une ------------------------------ */}
+            {places.length > 0 ? (
+              <Card onPress={() => router.push(`/trip/${tripId}/discover/swipe`)} accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`} testID="discover-swipe">
+                <View style={[styles.budgetRow, { gap: spacing.md }]}>
+                  <Icon name="heart" tone="accent" size={28} />
+                  <View style={styles.flex}>
+                    <Text variant="headline">{t('discover.swipe.entryTitle')}</Text>
+                    <Text variant="footnote" tone="secondary">
+                      {t('discover.swipe.entryHint')}
+                    </Text>
+                  </View>
+                  <Icon name="chevron-forward" size={18} tone="tertiary" />
+                </View>
+              </Card>
+            ) : null}
+
             {/* --- Filtres rangés : les idées passent d'abord ------------------------------ */}
             <MoreOptions title={t('discover.screen.filters')} summary={filterSummary} testID="discover-filters">
               <View style={{ gap: spacing.lg }}>
