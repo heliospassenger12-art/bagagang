@@ -1,0 +1,1079 @@
+{
+ "key": "vienna",
+ "name": "Vienne",
+ "aliases": [
+  "vienne",
+  "wien",
+  "vienna"
+ ],
+ "tz": "Europe/Vienna",
+ "center": [
+  48.2083,
+  16.3725
+ ],
+ "wikidata": "Q1741",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q131330",
+   "name": "Château de Schönbrunn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.18479,
+   "lon": 16.31227,
+   "langs": 65,
+   "stars": 4,
+   "type": "château | site touristique | musée | palais royal",
+   "wikidataDescription": "château à Vienne, Autriche",
+   "frwiki": "Château de Schönbrunn",
+   "image": "Wien - Schloss Schönbrunn.JPG",
+   "description": "Le château de Schönbrunn est un élément significatif de la culture autrichienne. Depuis les années 1960, c'est l'un des sites touristiques les plus visités de Vienne. Le château de Schönbrunn est classé au patrimoine mondial de l'Unesco depuis 1996.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q211818",
+   "name": "Palais du Belvédère",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.1934,
+   "lon": 16.38052,
+   "langs": 61,
+   "stars": 4,
+   "type": "palais",
+   "wikidataDescription": "palais situé à Vienne, Autriche",
+   "frwiki": "Palais du Belvédère (Vienne)",
+   "image": "Wien - Schloss Belvedere, oberes (2).JPG",
+   "description": "Le palais du Belvédère (en allemand Schloss Belvedere) est l'un des plus grands palais baroques de Vienne, situé dans le troisième arrondissement (Landstrasse) de la ville. Son architecture est du style baroque. Il a été construit par Lukas von Hildebrandt.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5943",
+   "name": "Cathédrale Saint-Étienne de Vienne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.20843,
+   "lon": 16.37326,
+   "langs": 59,
+   "stars": 4,
+   "type": "cathédrale catholique | église paroissiale catholique | dôme | site touristique | église | cathédrale",
+   "wikidataDescription": "cathédrale de Vienne",
+   "frwiki": "Cathédrale Saint-Étienne de Vienne",
+   "image": "Wien - Stephansdom (1).JPG",
+   "description": "La cathédrale Saint-Étienne (Stephansdom en allemand) ou officiellement cathédrale et église Saint-Étienne-et-de-Tous-les-Saints (Dom- und Metropolitankirche zu St. Stephan und allen Heiligen), est la cathédrale de Vienne, en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q46242",
+   "name": "Hofburg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.20639,
+   "lon": 16.36528,
+   "langs": 54,
+   "stars": 3,
+   "type": "château fort | château | palais | résidence officielle | destination touristique | musée",
+   "wikidataDescription": "palais, musée et résidence officielle du président fédéral autrichien",
+   "frwiki": "Hofburg",
+   "image": "Wien - Neue Hofburg.JPG",
+   "description": "La Hofburg est le plus grand palais de Vienne, situé dans le 1er arrondissement de la capitale autrichienne. Il est construit progressivement depuis le XIIIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q209937",
+   "name": "Opéra d'État de Vienne",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.20333,
+   "lon": 16.36917,
+   "langs": 53,
+   "stars": 3,
+   "type": "opéra",
+   "wikidataDescription": "salle d'opéra et compagnie d'opéra à Vienne, Autriche",
+   "frwiki": "Opéra d'État de Vienne",
+   "image": "Staatsoper Wien DSC 5273w.jpg",
+   "description": "L'opéra d'État de Vienne (en allemand : Wiener Staatsoper) est une compagnie publique d’opéra et de ballet située à Vienne. C'est l’un des plus prestigieux opéras du monde, et l’une des toutes premières institutions culturelles de la capitale autrichienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q95569",
+   "name": "Musée d'Histoire de l'art de Vienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.20388,
+   "lon": 16.3616,
+   "langs": 51,
+   "stars": 3,
+   "type": "musée d'art | institution culturelle | musée",
+   "wikidataDescription": "musée d'art considéré comme l'un des premiers musées d'art ancien du monde, Vienne, Autriche",
+   "frwiki": "Musée d'Histoire de l'art de Vienne",
+   "image": "Wien Kunsthistorisches Museum.jpg",
+   "description": "Le musée d'Histoire de l'art (en allemand : Kunsthistorisches Museum, abrégé KHM), est un musée d'art situé à Vienne, en Autriche. Inauguré en 1891, il est considéré comme l'un des premiers musées d'art ancien du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q185741",
+   "name": "Stade Ernst-Happel",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 48.20722,
+   "lon": 16.42083,
+   "langs": 51,
+   "stars": 3,
+   "type": "stade de football | stade",
+   "wikidataDescription": "stade de football situé à Vienne, en Autriche",
+   "frwiki": "Stade Ernst-Happel",
+   "image": "Euro 2008 ernst happel stadium vienna 2.jpg",
+   "description": "Le stade Ernst-Happel (; anciennement stade du Prater), situé à Vienne dans le parc du Prater, est le plus grand stade autrichien. C'est dans ce stade que se sont joués plusieurs matchs de la phase finale de l'Euro 2008, notamment la finale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q371908",
+   "name": "Albertina",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.20472,
+   "lon": 16.36833,
+   "langs": 46,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée d'art, à Vienne en Autriche",
+   "frwiki": "Albertina (musée)",
+   "image": "Wien - Albertina (b).JPG",
+   "description": "Le palais Albertina à Vienne est situé dans le premier arrondissement, près du palais de la Hofburg. Aménagé en 1801 pour abriter les dessins, estampes et aquarelles réunis par le duc Albert de Saxe-Teschen, gendre de Marie-Thérèse, c'est aujourd'hui un musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q304037",
+   "name": "Bibliothèque nationale autrichienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.20538,
+   "lon": 16.36528,
+   "langs": 44,
+   "stars": 3,
+   "type": "bibliothèque nationale | musée | institution culturelle",
+   "wikidataDescription": "bibliothèque",
+   "frwiki": "Bibliothèque nationale autrichienne",
+   "image": "State Hall of the Austrian National Library NightFall404 1.jpg",
+   "description": "La Bibliothèque nationale autrichienne (en allemand : Österreichische Nationalbibliothek, ÖNB) est la bibliothèque nationale de la république d'Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q308720",
+   "name": "Burgtheater",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.21028,
+   "lon": 16.36139,
+   "langs": 42,
+   "stars": 3,
+   "type": "compagnie de théâtre | théâtre",
+   "wikidataDescription": "théâtre national autrichien situé à Vienne",
+   "frwiki": "Burgtheater",
+   "image": "Wien - Burgtheater.JPG",
+   "description": "Le Burgtheater est un théâtre de Vienne fondé en 1741. Théâtre le plus important d'Autriche, il est considéré comme l'une des scènes les plus importantes d'Europe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q408847",
+   "name": "Église Saint-Charles-Borromée",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.19828,
+   "lon": 16.37188,
+   "langs": 38,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "église autrichienne de Vienne",
+   "frwiki": "Église Saint-Charles-Borromée de Vienne",
+   "image": "Wien - Karlskirche (1).JPG",
+   "description": "L'église Saint-Charles-Borromée (en allemand : Karlskirche) est une église catholique située sur la Karlsplatz dans le 4e arrondissement de Vienne, Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q698140",
+   "name": "Wiener Stadthalle",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.20231,
+   "lon": 16.33244,
+   "langs": 37,
+   "stars": 3,
+   "type": "salle de spectacles polyvalente",
+   "wikidataDescription": "",
+   "frwiki": "Wiener Stadthalle",
+   "image": "Stadthalle Wien ca 1972.jpg",
+   "description": "La Wiener Stadthalle, située à Vienne (Autriche), est un complexe omnisports conçu par l'architecte autrichien Roland Rainer, situé à Vienne (Autriche).Le complexe est construit entre 1953 et 1958 et agrandi en 1974 pour l'aménagement d'une nouvelle piscine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q752283",
+   "name": "Jardin zoologique de Schönbrunn",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 48.18222,
+   "lon": 16.3025,
+   "langs": 36,
+   "stars": 3,
+   "type": "parc zoologique",
+   "wikidataDescription": "parc zoologique autrichien",
+   "frwiki": "Jardin zoologique de Schönbrunn",
+   "image": "Tiergarten Schoenbrunn Koala 1.jpg",
+   "description": "Le jardin zoologique de Schönbrunn est un parc zoologique autrichien situé dans la capitale, Vienne, sur les terrains du château de Schönbrunn. Il fut fondé en 1752 et est resté en activité depuis, ce qui en fait le plus ancien zoo du monde encore en activité.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q686468",
+   "name": "Rathaus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.2108,
+   "lon": 16.3574,
+   "langs": 36,
+   "stars": 3,
+   "type": "rathaus",
+   "wikidataDescription": "hôtel de ville de Vienne, Autriche",
+   "frwiki": "Rathaus (Vienne)",
+   "image": "Wien Rathaus hochauflösend.jpg",
+   "description": "La Rathaus (l'hôtel de ville) est un bâtiment officiel de la ville de Vienne qui sert de siège à la fois au conseil municipal et au Landtag de l'État de Vienne, État fédéré de la République d'Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q493126",
+   "name": "Hundertwasserhaus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.2075,
+   "lon": 16.3939,
+   "langs": 35,
+   "stars": 3,
+   "type": "habitat collectif | gemeindebau",
+   "wikidataDescription": "bâtiment de Vienne",
+   "frwiki": "Hundertwasserhaus",
+   "image": "Wien - Hundertwasserhaus (03).JPG",
+   "description": "La Hundertwasserhaus est un immeuble viennois de conception inhabituelle. Il est situé au 34-38 de la Kegelgasse, dans le 3e arrondissement (Landstraße) de Vienne. Il a été construit entre 1983 et 1985 par la commune de Vienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q264752",
+   "name": "Prater de Vienne",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.21611,
+   "lon": 16.39556,
+   "langs": 34,
+   "stars": 3,
+   "type": "parc | zone récréative",
+   "wikidataDescription": "",
+   "frwiki": "Prater de Vienne",
+   "image": "13-05-24-wien-RalfR-200.jpg",
+   "description": "Le Prater est une grande étendue verte au sein de la ville de Vienne, située entre le Danube et le canal du Danube.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q686720",
+   "name": "Musikverein",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.20049,
+   "lon": 16.37274,
+   "langs": 33,
+   "stars": 3,
+   "type": "bâtiment de salle de concert",
+   "wikidataDescription": "salle de concert à Vienne en Autriche",
+   "frwiki": "Musikverein (Vienne)",
+   "image": "Wien - Haus des Wiener Musikvereins (1).JPG",
+   "description": "Le Musikverein — de son nom original en allemand Haus des Wiener Musikvereins (« Maison de l’Union musicale de Vienne ») – inauguré le 6 janvier 1870, est une salle de concert réputée pour son acoustique et considérée comme l'une des trois plus belles…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q374336",
+   "name": "Theater an der Wien",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.19968,
+   "lon": 16.36393,
+   "langs": 32,
+   "stars": 3,
+   "type": "théâtre",
+   "wikidataDescription": "théatre situé à Vienne, Autriche",
+   "frwiki": "Theater an der Wien",
+   "image": "TheateranDerWienJakobAlt.jpg",
+   "description": "Le Theater an der Wien est un théâtre historique de Vienne construit au début du XIXe siècle dans le style Empire sous l'impulsion de l'impresario Emanuel Schikaneder.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q254476",
+   "name": "Église votive",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.21545,
+   "lon": 16.3591,
+   "langs": 32,
+   "stars": 3,
+   "type": "église catholique | chapelle votive | église paroissiale catholique",
+   "wikidataDescription": "église autrichienne de Vienne",
+   "frwiki": "Église votive (Vienne)",
+   "image": "Wien - Votivkirche (a).JPG",
+   "description": "L'église votive (en allemand : Votivkirche) de Vienne est une église catholique de style néogothique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q80495",
+   "name": "Millennium Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.24,
+   "lon": 16.38694,
+   "langs": 28,
+   "stars": 2,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte-ciel de 202 m à Vienne, en Autriche",
+   "frwiki": "Millennium Tower (Vienne)",
+   "image": "Wien - Millennium Tower (1).JPG",
+   "description": "La Millennium Tower de Vienne est un gratte-ciel de Vienne, en Autriche. D’une hauteur de 202 mètres, les bureaux occupent sa surface jusqu’à 171 mètres de hauteur. Une partie de la tour est occupée par un centre commercial, des restaurants et un cinéma.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q700751",
+   "name": "Musée d'histoire militaire de Vienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.18536,
+   "lon": 16.38739,
+   "langs": 28,
+   "stars": 2,
+   "type": "military history museum | musée de l'automobile",
+   "wikidataDescription": "musée militaire en Autriche",
+   "frwiki": "Musée d'Histoire militaire de Vienne",
+   "image": "Arsenal Heeresgeschichtliches Museum Mittelbau-DSC 8010w.jpg",
+   "description": "Le musée d'Histoire militaire (en allemand : Heeresgeschichtliches Museum, HGM) de Vienne est le musée de référence de la Bundesheer autrichienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q701695",
+   "name": "Canal du Danube",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.2586,
+   "lon": 16.3693,
+   "langs": 27,
+   "stars": 2,
+   "type": "fleuve ou rivière",
+   "wikidataDescription": "bras du Danube à Vienne",
+   "frwiki": "Canal du Danube",
+   "image": "Donaukanal vom Ringturm sued.jpg",
+   "description": "Le canal du Danube, en allemand Donaukanal, est un ancien bras du Danube qui fut aménagé dans les années 1890, avec la construction d'une série de canaux et d'écluses, pour protéger la ville de Vienne des inondations.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q265129",
+   "name": "Palais de la Sécession",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.2004,
+   "lon": 16.36593,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | bâtiment de musée",
+   "wikidataDescription": "musée à Vienne en Autriche, salle d'exposition pour la Sécession viennoise",
+   "frwiki": "Palais de la Sécession",
+   "image": "Wien - Secessionsgebäude.JPG",
+   "description": "Le palais de la Sécession a été construit à Vienne, en Autriche, par Joseph Maria Olbrich en 1897.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q686544",
+   "name": "Tour du Danube",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 48.24023,
+   "lon": 16.41003,
+   "langs": 27,
+   "stars": 2,
+   "type": "tour d'observation | restaurant tournant | émetteur de télévision",
+   "wikidataDescription": "",
+   "frwiki": "Tour du Danube",
+   "image": "Donauturm 20120714.JPG",
+   "description": "La Tour du Danube (Donauturm en allemand) est une tour destinée aux radio-télécommunications de 252 mètres de haut située à Vienne, près du parc du Danube (Donaupark en allemand).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q697527",
+   "name": "Gazomètres de Vienne",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.18489,
+   "lon": 16.41997,
+   "langs": 26,
+   "stars": 2,
+   "type": "centre commercial | îlot urbain | gazomètre | destination touristique | centre culturel | bâtiment de salle de concert",
+   "wikidataDescription": "établissement humain en Autriche",
+   "frwiki": "Gazomètres de Vienne",
+   "image": "Simmering (Wien) - Gasometer (2).JPG",
+   "description": "Les Gazomètres de Vienne sont quatre anciens réservoirs à gaz, situés à Simmering, 11e district de Vienne en Autriche. Ils avaient à l'origine chacun une capacité de stockage de 90 000 m3 et faisaient partie de l'usine à gaz de Vienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q478455",
+   "name": "MAK – Musée autrichien d’arts appliqués / art contemporain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.20767,
+   "lon": 16.38137,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée d'arts décoratifs | bâtiment de musée | musée d'art",
+   "wikidataDescription": "musée d'art à Vienne en Autriche",
+   "frwiki": "Musée des arts appliqués (Vienne)",
+   "image": "M.A.K. Vienna June 2006 017.jpg",
+   "description": "Le MAK – Musée autrichien d’arts appliqués / art contemporain est un musée d’arts décoratifs sur le Stubenring 1 dans le centre-ville de Vienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q699943",
+   "name": "Museumsquartier",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.20333,
+   "lon": 16.35889,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée d'art | centre culturel | musée | ensemble architectural",
+   "wikidataDescription": "complexe muséal à Vienne, en Autriche",
+   "frwiki": "Museumsquartier",
+   "image": "MuseumsQuartier Wien Sept 2020 1.jpg",
+   "description": "Le MuseumsQuartier Wien (MQ) est, à Vienne en Autriche, un complexe culturel, installé dans les anciennes écuries impériales. Il s'étend sur 9, ce qui en fait l'un des plus grands complexes culturels au monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q59435",
+   "name": "Musée Leopold",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.20265,
+   "lon": 16.35914,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée d'art",
+   "wikidataDescription": "musée à Vienne, en Autriche",
+   "frwiki": "Musée Leopold",
+   "image": "Wien 07 Leopold Museum a.jpg",
+   "description": "Le musée Leopold (en allemand : Leopold Museum) est un musée de Vienne en Autriche, ouvert en 2001. Le musée abrite la plus grande collection mondiale de tableaux d'Egon Schiele.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q253663",
+   "name": "Stadttempel",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.21165,
+   "lon": 16.37483,
+   "langs": 25,
+   "stars": 2,
+   "type": "synagogue",
+   "wikidataDescription": "synagogue à Vienne",
+   "frwiki": "Stadttempel",
+   "image": "Stadttempel Vienna September 2006 010.jpg",
+   "description": "Le Stadttempel (« Temple de la ville » en allemand) est la synagogue principale de Vienne. Il se trouve au 4 Seitenstettengasse dans le premier arrondissement viennois, l'Innere Stadt, d'où le nom qu'on lui donne parfois de \"Seitenstettentempel\".",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q372676",
+   "name": "Musée des techniques de Vienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.19093,
+   "lon": 16.31803,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée des technologies | musée de l'automobile",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Musée des Techniques de Vienne",
+   "image": "Wien - Technisches Museum (2).JPG",
+   "description": "Le musée des Techniques de Vienne (Technisches Museum Wien en allemand, abrégé en TMW) est un musée consacré à l’histoire des techniques avec un intérêt particulier pour le développement technologique des pays alpins.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q7795",
+   "name": "Organisation des pays exportateurs de pétrole",
+   "langs": 139,
+   "why": "type non retenu (organisation internationale | groupe de défense d'intérêts |)"
+  },
+  {
+   "qid": "Q41984",
+   "name": "Agence internationale de l'énergie atomique",
+   "langs": 104,
+   "why": "type non retenu (organisation établie par les nations unies)"
+  },
+  {
+   "qid": "Q46362",
+   "name": "congrès de Vienne",
+   "langs": 94,
+   "why": "type non retenu (conférence de paix)"
+  },
+  {
+   "qid": "Q165980",
+   "name": "université de Vienne",
+   "langs": 87,
+   "why": "type non retenu (université | éditeur en accès libre)"
+  },
+  {
+   "qid": "Q15215081",
+   "name": "Concours Eurovision de la chanson 2015",
+   "langs": 65,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
+   "qid": "Q200855",
+   "name": "bataille de Vienne",
+   "langs": 63,
+   "why": "type non retenu (bataille | relief)"
+  },
+  {
+   "qid": "Q131209",
+   "name": "FK Austria Vienne",
+   "langs": 58,
+   "why": "type non retenu (club de football)"
+  },
+  {
+   "qid": "Q209400",
+   "name": "métro de Vienne",
+   "langs": 48,
+   "why": "type non retenu (métro)"
+  },
+  {
+   "qid": "Q208208",
+   "name": "Sécession viennoise",
+   "langs": 48,
+   "why": "type non retenu (groupe artistique | style architectural | mouvement artistiq)"
+  },
+  {
+   "qid": "Q207576",
+   "name": "siège de Vienne",
+   "langs": 47,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q636107",
+   "name": "Office des Nations unies contre les drogues et le crime",
+   "langs": 45,
+   "why": "type non retenu (organisation établie par les nations unies)"
+  },
+  {
+   "qid": "Q267329",
+   "name": "Innere Stadt",
+   "langs": 44,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q46232",
+   "name": "Ring",
+   "langs": 44,
+   "why": "type non retenu (rue | ceinture périphérique)"
+  },
+  {
+   "qid": "Q339152",
+   "name": "Concert du nouvel an à Vienne",
+   "langs": 42,
+   "why": "type non retenu (événement annuel)"
+  },
+  {
+   "qid": "Q688704",
+   "name": "Muséum d'histoire naturelle de Vienne",
+   "langs": 41,
+   "why": "doublon de Musée d'Histoire de l'art de Vienne"
+  },
+  {
+   "qid": "Q259120",
+   "name": "Leopoldstadt",
+   "langs": 37,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q101095813",
+   "name": "attentat du 2 novembre 2020 à Vienne",
+   "langs": 36,
+   "why": "type non retenu (attaque terroriste)"
+  },
+  {
+   "qid": "Q257780",
+   "name": "Alsergrund",
+   "langs": 35,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q697300",
+   "name": "Vienne-centrale",
+   "langs": 35,
+   "why": "type non retenu (gare centrale | gare ou arrêt de transport en commun en surf)"
+  },
+  {
+   "qid": "Q670723",
+   "name": "Banque nationale d'Autriche",
+   "langs": 34,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q519552",
+   "name": "Landstrasse",
+   "langs": 34,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q48790",
+   "name": "Agence des droits fondamentaux de l'Union européenne",
+   "langs": 34,
+   "why": "type non retenu (agence décentralisée de l'union européenne)"
+  },
+  {
+   "qid": "Q279028",
+   "name": "Simmering",
+   "langs": 34,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q654812",
+   "name": "Mariahilf",
+   "langs": 34,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q299015",
+   "name": "Académie autrichienne des sciences",
+   "langs": 33,
+   "why": "type non retenu (académie des sciences | académie nationale | collection)"
+  },
+  {
+   "qid": "Q268001",
+   "name": "Wieden",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q697548",
+   "name": "Favoriten",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q664835",
+   "name": "Neubau",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q256778",
+   "name": "Josefstadt",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q697557",
+   "name": "Meidling",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q662652",
+   "name": "crypte des Capucins",
+   "langs": 32,
+   "why": "type non retenu (crypte | caveau)"
+  },
+  {
+   "qid": "Q871525",
+   "name": "Vindobona",
+   "langs": 32,
+   "why": "type non retenu (ville antique | site archéologique)"
+  },
+  {
+   "qid": "Q23249",
+   "name": "Donauinsel",
+   "langs": 32,
+   "why": "type non retenu (île artificielle | île)"
+  },
+  {
+   "qid": "Q690417",
+   "name": "Währing",
+   "langs": 31,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q252731",
+   "name": "Margareten",
+   "langs": 31,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q265945",
+   "name": "Ottakring",
+   "langs": 31,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q650236",
+   "name": "championnat d'Autriche de football de deuxième division",
+   "langs": 30,
+   "why": "type non retenu (championnat de football | événement sportif récurrent)"
+  },
+  {
+   "qid": "Q303139",
+   "name": "Österreichische Galerie Belvedere",
+   "langs": 30,
+   "why": "doublon de Palais du Belvédère"
+  },
+  {
+   "qid": "Q686826",
+   "name": "First Vienna FC 1894",
+   "langs": 29,
+   "why": "type non retenu (club de football)"
+  },
+  {
+   "qid": "Q269273",
+   "name": "école espagnole d'équitation",
+   "langs": 29,
+   "why": "type non retenu (école d’équitation)"
+  },
+  {
+   "qid": "Q653289",
+   "name": "Rudolfsheim-Fünfhaus",
+   "langs": 29,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q690335",
+   "name": "Penzing",
+   "langs": 29,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q871508",
+   "name": "Exposition universelle de 1873",
+   "langs": 28,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q129612",
+   "name": "tramway de Vienne",
+   "langs": 28,
+   "why": "type non retenu (réseau de tramway)"
+  },
+  {
+   "qid": "Q698535",
+   "name": "bourse de Vienne",
+   "langs": 28,
+   "why": "type non retenu (bourse des valeurs | entreprise)"
+  },
+  {
+   "qid": "Q265655",
+   "name": "Brigittenau",
+   "langs": 28,
+   "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q279260",
+   "name": "Hôtel Sacher Wien",
+   "langs": 25,
+   "why": "type non retenu (hôtel | culture des cafés viennois)"
+  },
+  {
+   "qid": "Q877579",
+   "name": "Kugelmugel",
+   "langs": 24,
+   "why": "type non retenu (micronation)"
+  },
+  {
+   "qid": "Q694757",
+   "name": "café Central",
+   "langs": 24,
+   "why": "type non retenu (culture des cafés viennois)"
+  },
+  {
+   "qid": "Q695599",
+   "name": "gouvernement fédéral autrichien",
+   "langs": 21,
+   "why": "type non retenu (gouvernement | pouvoir exécutif)"
+  },
+  {
+   "qid": "Q335894",
+   "name": "Karlsplatz",
+   "langs": 21,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q698145",
+   "name": "Vienne-Ouest",
+   "langs": 21,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | gare ou )"
+  },
+  {
+   "qid": "Q697208",
+   "name": "Salière de Cellini",
+   "langs": 21,
+   "why": "type non retenu (sculpture | salière)"
+  },
+  {
+   "qid": "Q697578",
+   "name": "Grande Roue de Vienne",
+   "langs": 21,
+   "why": "doublon de Prater de Vienne"
+  },
+  {
+   "qid": "Q165636",
+   "name": "Theater am Kärntnertor",
+   "langs": 19,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q609508",
+   "name": "Festival international du film de Vienne",
+   "langs": 18,
+   "why": "type non retenu (festival de cinéma)"
+  },
+  {
+   "qid": "Q873868",
+   "name": "Cour constitutionnelle d'Autriche",
+   "langs": 18,
+   "why": "type non retenu (cour constitutionnelle | cour suprême)"
+  },
+  {
+   "qid": "Q637440",
+   "name": "Lazard",
+   "langs": 16,
+   "why": "type non retenu (entreprise | établissement de crédit | société anonyme avec )"
+  },
+  {
+   "qid": "Q38956584",
+   "name": "Gürtel",
+   "langs": 16,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q23541586",
+   "name": "Moon Studios",
+   "langs": 16,
+   "why": "type non retenu (développeur de jeux vidéo | entreprise)"
+  },
+  {
+   "qid": "Q114609814",
+   "name": "tournoi de tennis de Vienne (ATP 2022)",
+   "langs": 15,
+   "why": "type non retenu (édition d'un tournoi de tennis | open de vienne)"
+  },
+  {
+   "qid": "Q694257",
+   "name": "Vienna Insurance Group",
+   "langs": 15,
+   "why": "type non retenu (holding | société anonyme avec appel public à l'épargne)"
+  },
+  {
+   "qid": "Q569779",
+   "name": "Universal Edition",
+   "langs": 14,
+   "why": "type non retenu (label discographique | maison d'édition de livres | éditeur )"
+  },
+  {
+   "qid": "Q2465739",
+   "name": "Margaretengürtel",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2465770",
+   "name": "Schönbrunn",
+   "langs": 14,
+   "why": "type non retenu (station de métro | station/gare dans une tranchée)"
+  },
+  {
+   "qid": "Q2465730",
+   "name": "Kettenbrückengasse",
+   "langs": 14,
+   "why": "type non retenu (station de métro | station/gare dans une tranchée)"
+  },
+  {
+   "qid": "Q254425",
+   "name": "Demel",
+   "langs": 14,
+   "why": "type non retenu (culture des cafés viennois | confiserie)"
+  },
+  {
+   "qid": "Q108887956",
+   "name": "tournoi de tennis de Vienne (ATP 2021)",
+   "langs": 13,
+   "why": "type non retenu (open de vienne | édition d'un tournoi de tennis)"
+  },
+  {
+   "qid": "Q57397333",
+   "name": "tournoi de tennis de Vienne (ATP 2018)",
+   "langs": 13,
+   "why": "type non retenu (édition d'un tournoi de tennis)"
+  },
+  {
+   "qid": "Q100605811",
+   "name": "tournoi de tennis de Vienne (ATP 2020)",
+   "langs": 13,
+   "why": "type non retenu (édition d'un tournoi de tennis)"
+  },
+  {
+   "qid": "Q335891",
+   "name": "Stephansplatz",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q873079",
+   "name": "Pilgramgasse",
+   "langs": 13,
+   "why": "type non retenu (station de métro | station/gare dans une tranchée)"
+  },
+  {
+   "qid": "Q2465701",
+   "name": "Friedensbrücke",
+   "langs": 13,
+   "why": "type non retenu (station de métro | station/gare dans une tranchée)"
+  },
+  {
+   "qid": "Q2465746",
+   "name": "Neubaugasse",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1490933",
+   "name": "Reumannplatz",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1573137",
+   "name": "Keplerplatz",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2465786",
+   "name": "Taubstummengasse",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2465749",
+   "name": "Nestroyplatz",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1278671",
+   "name": "Vorgartenstraße",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q518606",
+   "name": "Donauinsel",
+   "langs": 13,
+   "why": "type non retenu (station de métro | station surélevée)"
+  }
+ ]
+}

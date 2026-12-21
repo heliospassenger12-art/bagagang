@@ -325,6 +325,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
   de SES photos (jamais celle d'un autre). Capture par `captureView` : téléphone seulement.
 
+- **Destinations générées** (`docs/destinations/`, `src/data/catalog/generated.ts` GÉNÉRÉ par `gen.py`, liste dans
+  `top100.json`, lots de 10) : lieux connus lus sur Wikidata et Wikipédia. Étoiles = notoriété (nombre de langues de
+  Wikipédia), libellé « Lieu célèbre » ; texte = début de l'article Wikipédia fr, crédité sur la fiche (CC BY-SA 4.0) ;
+  photo = fichier Commons de la fiche Wikidata, lue en ligne avec son crédit. JAMAIS de prix, d'horaires, d'adresse
+  ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
+  d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

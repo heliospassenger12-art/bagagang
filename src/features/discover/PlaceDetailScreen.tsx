@@ -205,7 +205,11 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
           </Card>
         ) : null}
         <Text variant="caption" tone="tertiary">
-          {place.source === 'osm' ? `${t('discover.osm.noRating')} ${t('discover.osm.credit')}` : `${t('discover.place.indicative')} ${t('discover.stars.explain')}`}
+          {place.source === 'osm'
+            ? `${t('discover.osm.noRating')} ${t('discover.osm.credit')}`
+            : place.wikidata
+              ? `${place.wikipedia ? `${t('discover.place.wikipediaText', { title: place.wikipedia })} ` : ''}${t('discover.stars.explainFame')}`
+              : `${t('discover.place.indicative')} ${t('discover.stars.explain')}`}
         </Text>
 
         {/* --- Actions -------------------------------------------------------------------- */}

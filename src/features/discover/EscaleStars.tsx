@@ -5,7 +5,7 @@ import { t } from '@/i18n';
 import { Icon, Text, useTheme } from '@/ui';
 
 export interface EscaleStarsProps {
-  place: Pick<Place, 'escaleStars' | 'source'>;
+  place: Pick<Place, 'escaleStars' | 'source' | 'wikidata'>;
   /** Affiche aussi le libellé « Coup de cœur Escale ». */
   long?: boolean;
 }
@@ -29,7 +29,7 @@ export function EscaleStars({ place, long = false }: EscaleStarsProps) {
       style={[styles.row, { gap: spacing.xs }]}
       accessible
       accessibilityRole="text"
-      accessibilityLabel={t('discover.stars.a11y', { count })}>
+      accessibilityLabel={t(place.wikidata ? 'discover.stars.fameA11y' : 'discover.stars.a11y', { count })}>
       <View style={styles.row}>
         {[1, 2, 3, 4, 5].map((index) => (
           <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" />
@@ -37,7 +37,7 @@ export function EscaleStars({ place, long = false }: EscaleStarsProps) {
       </View>
       {long ? (
         <Text variant="caption" tone="secondary" weight="medium">
-          {t('discover.stars.label')}
+          {t(place.wikidata ? 'discover.stars.fame' : 'discover.stars.label')}
         </Text>
       ) : null}
     </View>

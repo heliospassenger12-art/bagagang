@@ -1,0 +1,1007 @@
+{
+ "key": "barcelona",
+ "name": "Barcelone",
+ "aliases": [
+  "barcelone",
+  "barcelona"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  41.3825,
+  2.1769
+ ],
+ "wikidata": "Q1492",
+ "radiusKm": 7,
+ "handWritten": 12,
+ "places": [
+  {
+   "qid": "Q159848",
+   "name": "Camp Nou",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 41.38083,
+   "lon": 2.12278,
+   "langs": 88,
+   "stars": 4,
+   "type": "stade de football",
+   "wikidataDescription": "stade de football à Barcelone",
+   "frwiki": "Camp Nou",
+   "image": "Camp Nou aerial (cropped).jpg",
+   "description": "Le Camp Nou ([ˈkam ˈnɔw], « nouveau terrain » en catalan), également appelé Spotify Camp Nou par contrat de nommage depuis 2022, est un stade de football, situé à Barcelone dans le district des Corts, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q336246",
+   "name": "Tour Glòries",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.40349,
+   "lon": 2.18952,
+   "langs": 40,
+   "stars": 3,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte-ciel à Barcelone, en Espagne",
+   "frwiki": "Tour Glòries",
+   "image": "Torre Agbar - Barcelona, Spain - Jan 2007.jpg",
+   "description": "La tour Glòries /ˈɡɫɔɾiəs/, anciennement tour Agbar /əɡˈbaɾ/, est un gratte-ciel de Barcelone en Espagne, datant du début du XXIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q850593",
+   "name": "La Rambla",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.38139,
+   "lon": 2.17306,
+   "langs": 37,
+   "stars": 3,
+   "type": "rue | ensemble urbain | rambla",
+   "wikidataDescription": "voie de Barcelone, Espagne",
+   "frwiki": "La Rambla",
+   "image": "15-10-27-Vista des de l'estàtua de Colom a Barcelona-WMA 2791.jpg",
+   "description": "La Rambla, les Ramblas ou les Rambles (prononcé en catalan : [lə(s) ˈram.bɫə(s)]) est une avenue emblématique de Barcelone qui relie la place de Catalogne, centre névralgique de la ville, au Port Vell où se dresse la colonne Christophe Colomb.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q822881",
+   "name": "Place de Catalogne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.38703,
+   "lon": 2.17008,
+   "langs": 35,
+   "stars": 3,
+   "type": "place | plate-forme de correspondance",
+   "wikidataDescription": "place de Barcelone, Espagne",
+   "frwiki": "Place de Catalogne (Barcelone)",
+   "image": "14-08-06-barcelona-RalfR-304.jpg",
+   "description": "La place de Catalogne (en catalan : Plaça de Catalunya) est une des principales places de Barcelone, en Espagne. D'une superficie d'environ 5 hectares, elle relie la Vieille-ville de Barcelone et l'Eixample.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q746333",
+   "name": "Casa Vicens",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.40349,
+   "lon": 2.15064,
+   "langs": 32,
+   "stars": 3,
+   "type": "maison-musée",
+   "wikidataDescription": "bâtiment situé à Barcelone, en Espagne",
+   "frwiki": "Casa Vicens",
+   "image": "Gaudí - Casa Vicens.JPG",
+   "description": "La Casa Vicens est un édifice moderniste situé à Barcelone, dans le district de Gràcia. Construit par Antoni Gaudí, c’est le premier projet majeur de l’architecte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q597051",
+   "name": "Palais Güell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.37882,
+   "lon": 2.17439,
+   "langs": 31,
+   "stars": 3,
+   "type": "palais",
+   "wikidataDescription": "Résidence de la famille Güell, à Barcelone, créée par Antoni Gaudi",
+   "frwiki": "Palais Güell",
+   "image": "Palau Güell, Antoni Gaudi, Barcelona 2.jpg",
+   "description": "Le palais Güell (en catalan : Palau Güell) est l'une des réalisations de l'architecte Antoni Gaudí à Barcelone qui sont inscrites depuis 1984 sur la liste du patrimoine mondial de l'Unesco sous la dénomination « Œuvres d’Antoni Gaudí ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q630630",
+   "name": "Palau Sant Jordi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.36339,
+   "lon": 2.15256,
+   "langs": 31,
+   "stars": 3,
+   "type": "aréna",
+   "wikidataDescription": "",
+   "frwiki": "Palau Sant Jordi",
+   "image": "Palau Sant Jordi Barcelona Catalonia.jpg",
+   "description": "Le Palau Sant Jordi (littéralement « Palais Saint-Georges ») est une enceinte sportive et multifonctionnelle située dans le quartier de Montjuïc, à Barcelone, construit à l'occasion des Jeux olympiques de 1992.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q867072",
+   "name": "Fondation Joan-Miró",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.36861,
+   "lon": 2.16,
+   "langs": 30,
+   "stars": 3,
+   "type": "musée d'art | fondation d'art | label discographique",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Fondation Joan-Miró",
+   "image": "Fundació Miró.JPG",
+   "description": "La fondation Joan-Miró, initialement baptisée Centre d'études d'art contemporain de Barcelone, est une institution privée qui a pour principale activité la conservation et l'exposition d'œuvres de Joan Miró.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q941385",
+   "name": "Vieille ville de Barcelone",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 41.38083,
+   "lon": 2.17306,
+   "langs": 30,
+   "stars": 3,
+   "type": "district de barcelone | centre historique",
+   "wikidataDescription": "quartier ancien de Barcelone",
+   "frwiki": "Vieille ville de Barcelone",
+   "image": "Barcellona ramblas 2004 09.jpg",
+   "description": "La Vieille ville (en catalan : Ciutat Vella) est l'un des dix districts (district n° I) de la ville de Barcelone (Catalogne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q908802",
+   "name": "Église Sainte-Marie-de-la-Mer de Barcelone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.38361,
+   "lon": 2.18194,
+   "langs": 29,
+   "stars": 2,
+   "type": "église paroissiale catholique | basilique mineure",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Basilique Sainte-Marie-de-la-Mer de Barcelone",
+   "image": "Santa Maria del Mar, Barcelona 05.jpg",
+   "description": "La basilique Sainte-Marie-de-la-Mer (en catalan : Basílica Santa Maria del Mar, en espagnol : Basílica de Santa María del Mar) est une église de Barcelone en Catalogne, située dans le quartier de la Ribera.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q631075",
+   "name": "Arc de triomphe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.39111,
+   "lon": 2.18056,
+   "langs": 27,
+   "stars": 2,
+   "type": "arc de triomphe",
+   "wikidataDescription": "bâtiment de la province de Barcelone, Espagne",
+   "frwiki": "Arc de triomphe (Barcelone)",
+   "image": "Arc de Triomf Barcelona.jpg",
+   "description": "L'Arc de triomphe de Barcelone (Arc de Triomf de Barcelona en catalan) a été construit par l'architecte Josep Vilaseca i Casanovas (1848-1910), en tant que porte principale de l'Exposition universelle de 1888 situé dans le parc de la Ciutadella.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q616238",
+   "name": "Musée du FC Barcelone",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.38039,
+   "lon": 2.12064,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée du sport | musée",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée du FC Barcelone",
+   "image": "Barcelona 274.JPG",
+   "description": "Le musée FCBarcelona Président Nuñez est le musée du FC Barcelone. Il se trouve au Camp Nou et a été inauguré le 24 septembre 1984, sous la présidence de Josep Lluís Núñez.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1067140",
+   "name": "Musée d'art contemporain de Barcelone",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.38311,
+   "lon": 2.16679,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée d'art | institution de formation | résidence créative",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée d'Art contemporain de Barcelone",
+   "image": "Barcelona - Museu d'Art Contemporani de Barcelona (MACBA).jpg",
+   "description": "Le musée d'Art contemporain de Barcelone (Museu d'Art Contemporani de Barcelona), ou MACBA, est un musée consacré principalement à l'exposition d'œuvres réalisées pendant la seconde moitié du XXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220013",
+   "name": "Jardin zoologique de Barcelone",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 41.38788,
+   "lon": 2.19119,
+   "langs": 24,
+   "stars": 2,
+   "type": "parc zoologique",
+   "wikidataDescription": "parc zoologique espagnol",
+   "frwiki": "Parc zoologique de Barcelone",
+   "image": "Zoo de Barcelona.JPG",
+   "description": "Le parc zoologique de Barcelone est un parc zoologique espagnol de Catalogne géré et administrée par la mairie de Barcelone, à travers la société anonyme Barcelona de Serveis Municipals) (B:SM).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q301135",
+   "name": "Parc de la Ciutadella",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 41.38811,
+   "lon": 2.18752,
+   "langs": 24,
+   "stars": 2,
+   "type": "jardin public | jardin historique (espagne)",
+   "wikidataDescription": "parc à Barcelone",
+   "frwiki": "Parc de la Ciutadella",
+   "image": "Vista aèria Ciutadella 1960.jpg",
+   "description": "Le parc de la Ciutadella est un parc situé dans le centre de Barcelone. Il fut construit sur les terrains laissés par une citadelle détruite en 1868 et qui lui donnent son nom pour l'Exposition universelle de 1888.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2288815",
+   "name": "Colonne Christophe Colomb de Barcelone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.3758,
+   "lon": 2.17776,
+   "langs": 23,
+   "stars": 2,
+   "type": "monument | groupe sculpté",
+   "wikidataDescription": "monument à Barcelone, Espagne",
+   "frwiki": "Colonne Christophe Colomb",
+   "image": "Monument a Colom 2.jpg",
+   "description": "La colonne Christophe Colomb est une colonne commémorative de Barcelone conçue par l'architecte Gaietà Buïgas, élevée en 1888 en l’honneur de Christophe Colomb, sur la Rambla.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1373728",
+   "name": "Observatoire Fabra",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.41841,
+   "lon": 2.12405,
+   "langs": 22,
+   "stars": 2,
+   "type": "observatoire astronomique | double telescope",
+   "wikidataDescription": "Observatoire astronomique à Barcelone, Espagne.",
+   "frwiki": "Observatoire Fabra",
+   "image": "Observatori Fabra - Vista des del Tibidabo - 1.jpg",
+   "description": "L'Observatoire Fabra (catalan : Observatori Fabra) est un observatoire astronomique de Barcelone, en Catalogne, Espagne, situé à 415 mètres d'altitude. Fondé en 1904, il est le quatrième plus ancien observatoire en activité dans le monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2013874",
+   "name": "Place d'Espagne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.37504,
+   "lon": 2.14911,
+   "langs": 22,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Barcelone, Espagne",
+   "frwiki": "Place d'Espagne (Barcelone)",
+   "image": "Plaça d'Espanya (Barcelona) 03.jpg",
+   "description": "La place d'Espagne (en catalan : Plaça d'Espanya) est une place publique du centre de Barcelone, située à la frontière des arrondissements de l'Eixample et de Sants-Montjuïc. Elle est la porte d'entrée, urbanistique et touristique, de la colline de Montjuïc.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1333395",
+   "name": "Els Quatre Gats",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.38578,
+   "lon": 2.17367,
+   "langs": 21,
+   "stars": 2,
+   "type": "restaurant | brasserie",
+   "wikidataDescription": "cabaret de Barcelone",
+   "frwiki": "Els Quatre Gats",
+   "image": "15-10-27-Els Quatre Gats-RalfR-WMA 2729.jpg",
+   "description": "Els Quatre Gats (en français : Les Quatre Chats), est un célèbre ancien cabaret de Barcelone, en Catalogne, fondé en 1897 par Pere Romeu dans le quartier gothique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1200948",
+   "name": "Aquarium de Barcelone",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "water"
+   ],
+   "lat": 41.37667,
+   "lon": 2.18417,
+   "langs": 20,
+   "stars": 2,
+   "type": "aquarium public",
+   "wikidataDescription": "aquarium public espagnol",
+   "frwiki": "Aquarium de Barcelone",
+   "image": "Queen Angelfish 14-05-2009 15-24-48.JPG",
+   "description": "L'aquarium de Barcelone (en catalan : Aquàrium de Barcelona), situé dans le port Vell de Barcelone, est le principal et unique grand aquarium de la ville et de la Catalogne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q791045",
+   "name": "Avinguda Diagonal",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 41.39639,
+   "lon": 2.15806,
+   "langs": 20,
+   "stars": 2,
+   "type": "avenue",
+   "wikidataDescription": "voie de Barcelone, Espagne",
+   "frwiki": "Avenue Diagonale",
+   "image": "AvingudaDiagonal.jpg",
+   "description": "L’avenue Diagonale (nom officiel en catalan : avinguda Diagonal) est une avenue et l'une des principales artères de Barcelone, Catalogne, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q593202",
+   "name": "Dona i ocell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.37781,
+   "lon": 2.14697,
+   "langs": 20,
+   "stars": 2,
+   "type": "sculpture",
+   "wikidataDescription": "sculpture de Joan Miró",
+   "frwiki": "Femme et Oiseau",
+   "image": "Dona i Ocell.JPG",
+   "description": "La sculpture Femme et oiseau (en catalan : dona i ocell [ˈdɔ.nə j uˈseʎ]) est une œuvre de Joan Miró de 22 mètres de haut située dans le parc Joan-Miró de Barcelone. Réalisée en 1983, C'est la dernière œuvre de grande dimension du maître.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1425790",
+   "name": "Hôtel Arts",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.38667,
+   "lon": 2.19611,
+   "langs": 20,
+   "stars": 2,
+   "type": "gratte-ciel | bâtiment d'hôtel",
+   "wikidataDescription": "Gratte-ciel à Barcelone",
+   "frwiki": "Hôtel Arts",
+   "image": "Hotel Arts.jpg",
+   "description": "L'Hôtel Arts, qui signifie hôtel des arts en français (Hôtel de las Artes en espagnol), est un gratte-ciel de Barcelone dans la communauté autonome de Catalogne en Espagne, situé dans le port olympique de Barcelone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1046405",
+   "name": "Casa Calvet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.39083,
+   "lon": 2.17306,
+   "langs": 19,
+   "stars": 2,
+   "type": "bâtiment d'habitation",
+   "wikidataDescription": "bâtiment de la province de Barcelone, Espagne",
+   "frwiki": "Casa Calvet",
+   "image": "Gaudí Calvet edited.jpg",
+   "description": "La casa Calvet est un bâtiment construit à Barcelone par l'architecte catalan Antoni Gaudí.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1321526",
+   "name": "Monastère de Pedralbes",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.39556,
+   "lon": 2.11222,
+   "langs": 16,
+   "stars": 2,
+   "type": "monastère",
+   "wikidataDescription": "monastère de Barcelone (Espagne)",
+   "frwiki": "Monastère de Pedralbes",
+   "image": "Monestir de Pedralbes. Aèria.jpg",
+   "description": "Le monastère royal de Sainte Marie de Pedralbes est un ensemble de bâtiments gothiques de Barcelone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1048705",
+   "name": "Château des trois dragons",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.38807,
+   "lon": 2.18339,
+   "langs": 15,
+   "stars": 2,
+   "type": "bâtiment de musée",
+   "wikidataDescription": "",
+   "frwiki": "Château des Trois Dragons",
+   "image": "Tres Dragons 2022.jpg",
+   "description": "Le Château des Trois Dragons (en catalan, Castell dels Tres Dragons) est le nom populaire du bâtiment moderniste construit par Lluís Domènech i Montaner en 1887-1888 pour accueillir un café-restaurant pour l'Exposition universelle de 1888.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q48435",
+   "name": "Sagrada Família",
+   "langs": 104,
+   "why": "déjà dans le catalogue écrit à la main (Sagrada Família)"
+  },
+  {
+   "qid": "Q8488",
+   "name": "Jeux olympiques d'été de 1992",
+   "langs": 89,
+   "why": "type non retenu (édition des jeux olympiques d'été | événement sportif intern)"
+  },
+  {
+   "qid": "Q15470",
+   "name": "L'Hospitalet de Llobregat",
+   "langs": 86,
+   "why": "type non retenu (municipalité de catalogne | grande ville)"
+  },
+  {
+   "qid": "Q8022",
+   "name": "Généralité de Catalogne",
+   "langs": 53,
+   "why": "type non retenu (institution sociale | gouvernement autonomique | agence publ)"
+  },
+  {
+   "qid": "Q212867",
+   "name": "parc Güell",
+   "langs": 52,
+   "why": "déjà dans le catalogue écrit à la main (Parc Güell)"
+  },
+  {
+   "qid": "Q207870",
+   "name": "Casa Milà",
+   "langs": 49,
+   "why": "déjà dans le catalogue écrit à la main (La Pedrera (Casa Milà))"
+  },
+  {
+   "qid": "Q461371",
+   "name": "Casa Batlló",
+   "langs": 49,
+   "why": "déjà dans le catalogue écrit à la main (Casa Batlló)"
+  },
+  {
+   "qid": "Q15471",
+   "name": "Sant Adrià de Besòs",
+   "langs": 48,
+   "why": "type non retenu (municipalité de catalogne | ville)"
+  },
+  {
+   "qid": "Q17155",
+   "name": "cathédrale Sainte-Eulalie de Barcelone",
+   "langs": 42,
+   "why": "déjà dans le catalogue écrit à la main (Quartier gothique et cathédrale)"
+  },
+  {
+   "qid": "Q932739",
+   "name": "La Masia",
+   "langs": 41,
+   "why": "type non retenu (centre d'entraînement de football)"
+  },
+  {
+   "qid": "Q15348",
+   "name": "Barcelonès",
+   "langs": 39,
+   "why": "type non retenu (comarque de catalogne)"
+  },
+  {
+   "qid": "Q507282",
+   "name": "hôpital de Sant Pau",
+   "langs": 37,
+   "why": "type non retenu (ancien hôpital | bâtiment d'hôpital)"
+  },
+  {
+   "qid": "Q855684",
+   "name": "Jeux paralympiques d'été de 1992",
+   "langs": 32,
+   "why": "type non retenu (jeux paralympiques d'été | édition d'un événement sportif ré)"
+  },
+  {
+   "qid": "Q64124",
+   "name": "Eixample",
+   "langs": 31,
+   "why": "type non retenu (district de barcelone | ensanche)"
+  },
+  {
+   "qid": "Q861252",
+   "name": "musée national d'Art de Catalogne",
+   "langs": 31,
+   "why": "déjà dans le catalogue écrit à la main (Montjuïc et MNAC)"
+  },
+  {
+   "qid": "Q725581",
+   "name": "Mini Estadi",
+   "langs": 31,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q658271",
+   "name": "Tibidabo",
+   "langs": 31,
+   "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q1050032",
+   "name": "musée Picasso",
+   "langs": 30,
+   "why": "déjà dans le catalogue écrit à la main (Musée Picasso)"
+  },
+  {
+   "qid": "Q1200925",
+   "name": "bibliothèque de Catalogne",
+   "langs": 30,
+   "why": "type non retenu (bibliothèque nationale | éditeur en accès libre | bibliothèq)"
+  },
+  {
+   "qid": "Q918580",
+   "name": "stade des Cort",
+   "langs": 29,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q1122701",
+   "name": "Montjuïc",
+   "langs": 29,
+   "why": "type non retenu (montagne | quartier administratif de barcelone)"
+  },
+  {
+   "qid": "Q17154",
+   "name": "quartier gothique",
+   "langs": 29,
+   "why": "type non retenu (quartier administratif de barcelone | quartier | destination)"
+  },
+  {
+   "qid": "Q807915",
+   "name": "pavillon allemand de Barcelone",
+   "langs": 29,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q753075",
+   "name": "district de Sants-Montjuïc",
+   "langs": 28,
+   "why": "type non retenu (quartier | district de barcelone)"
+  },
+  {
+   "qid": "Q800453",
+   "name": "Barcelona Sants",
+   "langs": 27,
+   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1325234",
+   "name": "stade de Sarrià",
+   "langs": 27,
+   "why": "type non retenu (installation sportive)"
+  },
+  {
+   "qid": "Q852697",
+   "name": "district de Gràcia",
+   "langs": 27,
+   "why": "type non retenu (district de barcelone | catalan historical locality)"
+  },
+  {
+   "qid": "Q930832",
+   "name": "Palau Blaugrana",
+   "langs": 26,
+   "why": "type non retenu (aréna intérieur)"
+  },
+  {
+   "qid": "Q1349796",
+   "name": "port de Barcelone",
+   "langs": 26,
+   "why": "type non retenu (port maritime | autorité portuaire)"
+  },
+  {
+   "qid": "Q959944",
+   "name": "Les Corts",
+   "langs": 26,
+   "why": "type non retenu (district de barcelone)"
+  },
+  {
+   "qid": "Q1765582",
+   "name": "Sarrià-Sant Gervasi",
+   "langs": 26,
+   "why": "type non retenu (district de barcelone | district)"
+  },
+  {
+   "qid": "Q1650230",
+   "name": "Sant Andreu",
+   "langs": 25,
+   "why": "type non retenu (district de barcelone | district)"
+  },
+  {
+   "qid": "Q1334899",
+   "name": "La Boqueria",
+   "langs": 25,
+   "why": "déjà dans le catalogue écrit à la main (Marché de la Boqueria)"
+  },
+  {
+   "qid": "Q1641049",
+   "name": "Nou Barris",
+   "langs": 24,
+   "why": "type non retenu (district de barcelone)"
+  },
+  {
+   "qid": "Q1771488",
+   "name": "Horta-Guinardó",
+   "langs": 24,
+   "why": "type non retenu (district de barcelone | district)"
+  },
+  {
+   "qid": "Q1414600",
+   "name": "fontaine magique de Montjuïc",
+   "langs": 24,
+   "why": "déjà dans le catalogue écrit à la main (Montjuïc et MNAC)"
+  },
+  {
+   "qid": "Q1348946",
+   "name": "ligne L1",
+   "langs": 23,
+   "why": "type non retenu (ligne de métro)"
+  },
+  {
+   "qid": "Q172892",
+   "name": "circuit de Montjuïc",
+   "langs": 23,
+   "why": "type non retenu (circuit automobile temporaire)"
+  },
+  {
+   "qid": "Q172898",
+   "name": "Circuit Pedralbes",
+   "langs": 23,
+   "why": "type non retenu (circuit automobile temporaire)"
+  },
+  {
+   "qid": "Q250935",
+   "name": "Sant Martí",
+   "langs": 23,
+   "why": "type non retenu (district de barcelone)"
+  },
+  {
+   "qid": "Q1758503",
+   "name": "El Raval",
+   "langs": 23,
+   "why": "type non retenu (quartier administratif de barcelone | quartier)"
+  },
+  {
+   "qid": "Q1640731",
+   "name": "Université polytechnique de Catalogne",
+   "langs": 22,
+   "why": "type non retenu (université | école polytechnique | éditeur en accès libre)"
+  },
+  {
+   "qid": "Q283454",
+   "name": "Exposition internationale de 1929",
+   "langs": 22,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q377070",
+   "name": "La Barceloneta",
+   "langs": 22,
+   "why": "déjà dans le catalogue écrit à la main (Plage de la Barceloneta)"
+  },
+  {
+   "qid": "Q1147977",
+   "name": "Torre de Collserola",
+   "langs": 22,
+   "why": "type non retenu (tour de télévision)"
+  },
+  {
+   "qid": "Q1384735",
+   "name": "Exposition universelle de 1888",
+   "langs": 21,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q1885246",
+   "name": "journées de mai à Barcelone",
+   "langs": 21,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q923883",
+   "name": "voile aux Jeux olympiques d'été de 1992",
+   "langs": 20,
+   "why": "type non retenu (discipline sportive olympique)"
+  },
+  {
+   "qid": "Q385168",
+   "name": "ligne L3",
+   "langs": 20,
+   "why": "type non retenu (ligne de métro)"
+  },
+  {
+   "qid": "Q1348939",
+   "name": "ligne L5",
+   "langs": 20,
+   "why": "type non retenu (ligne de métro)"
+  },
+  {
+   "qid": "Q1364117",
+   "name": "archidiocèse de Barcelone",
+   "langs": 20,
+   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+  },
+  {
+   "qid": "Q3571337",
+   "name": "Museu Historia de Barcelone",
+   "langs": 20,
+   "why": "doublon de Église Sainte-Marie-de-la-Mer de Barcelone"
+  },
+  {
+   "qid": "Q688436",
+   "name": "siège de Barcelone",
+   "langs": 19,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q800449",
+   "name": "Barcelona-França",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q1419892",
+   "name": "passeig de Gràcia",
+   "langs": 19,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q1355516",
+   "name": "Olympiades populaires de Barcelone (1936)",
+   "langs": 19,
+   "why": "type non retenu (compétition sportive | événement sportif annulé)"
+  },
+  {
+   "qid": "Q202530",
+   "name": "tour de télécommunications de Montjuïc",
+   "langs": 19,
+   "why": "type non retenu (tour de télévision)"
+  },
+  {
+   "qid": "Q790341",
+   "name": "Open de Barcelone",
+   "langs": 18,
+   "why": "type non retenu (tournoi de tennis)"
+  },
+  {
+   "qid": "Q1030045",
+   "name": "camp del Carrer Indústria",
+   "langs": 18,
+   "why": "type non retenu (installation sportive)"
+  },
+  {
+   "qid": "Q800447",
+   "name": "Catalunya",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ferroviaire | gare ou arrêt de trans)"
+  },
+  {
+   "qid": "Q3410623",
+   "name": "Puig",
+   "langs": 17,
+   "why": "type non retenu (entreprise multinationale)"
+  },
+  {
+   "qid": "Q2439480",
+   "name": "Primavera Sound Festival",
+   "langs": 17,
+   "why": "type non retenu (festival de musique | entreprise)"
+  },
+  {
+   "qid": "Q1404773",
+   "name": "Poblenou",
+   "langs": 17,
+   "why": "type non retenu (quartier administratif de barcelone | quartier)"
+  },
+  {
+   "qid": "Q678668",
+   "name": "Universitat",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q263293",
+   "name": "Gran Via de les Corts Catalanes",
+   "langs": 17,
+   "why": "type non retenu (rue | allée)"
+  },
+  {
+   "qid": "Q669990",
+   "name": "Plaça d'Espanya",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2974854",
+   "name": "Cités et Gouvernements locaux unis",
+   "langs": 16,
+   "why": "type non retenu (organisation | organisation non gouvernementale)"
+  },
+  {
+   "qid": "Q2072583",
+   "name": "Zona Universitària",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q618596",
+   "name": "Barcelone-Sagrera TAV",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2181335",
+   "name": "Collblanc",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2518479",
+   "name": "Vall d'Hebron",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2548808",
+   "name": "Sagrada Família",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q979398",
+   "name": "Lesseps",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q568353",
+   "name": "Tour Mapfre",
+   "langs": 16,
+   "why": "type non retenu (immeuble de grande hauteur)"
+  },
+  {
+   "qid": "Q2330791",
+   "name": "Casa Lleó Morera",
+   "langs": 16,
+   "why": "déjà dans le catalogue écrit à la main (Casa Batlló)"
+  },
+  {
+   "qid": "Q111539646",
+   "name": "tournoi de tennis de Barcelone (ATP 2022)",
+   "langs": 15,
+   "why": "type non retenu (édition d'un tournoi de tennis)"
+  },
+  {
+   "qid": "Q1664751",
+   "name": "Institut Raymond-Lulle",
+   "langs": 15,
+   "why": "type non retenu (institution culturelle)"
+  },
+  {
+   "qid": "Q2109006",
+   "name": "Urquinaona",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2021847",
+   "name": "Hostafrancs",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1427150",
+   "name": "La Pau",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  }
+ ]
+}

@@ -1,0 +1,1082 @@
+{
+ "key": "paris",
+ "name": "Paris",
+ "aliases": [
+  "paris"
+ ],
+ "tz": "Europe/Paris",
+ "center": [
+  48.8566,
+  2.3518
+ ],
+ "wikidata": "Q90",
+ "radiusKm": 8,
+ "handWritten": 15,
+ "places": [
+  {
+   "qid": "Q550",
+   "name": "Avenue des Champs-Élysées",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 48.86967,
+   "lon": 2.30786,
+   "langs": 89,
+   "stars": 4,
+   "type": "avenue | boulevard",
+   "wikidataDescription": "avenue de Paris (France)",
+   "frwiki": "Avenue des Champs-Élysées",
+   "image": "Avenue des Champs-Élysées, Paris 3 October 2010.jpg",
+   "description": "L’avenue des Champs-Élysées (souvent abrégé les Champs-Élysées, parfois les Champs) est une voie de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q64436",
+   "name": "Arc de triomphe de l'Étoile",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.87378,
+   "lon": 2.29504,
+   "langs": 85,
+   "stars": 4,
+   "type": "arc de triomphe | site touristique | musée",
+   "wikidataDescription": "arc de triomphe à la jonction des 8e, 16e et 17e arrondissements de Paris",
+   "frwiki": "Arc de triomphe de l'Étoile",
+   "image": "Arc de Triomphe - Août 2026.jpg",
+   "description": "L'arc de triomphe de l'Étoile, le plus souvent appelé simplement l'Arc de Triomphe, est un monument de type tétrapyle situé à Paris, en un point haut à la jonction des territoires des 8e, 16e et 17e arrondissements, notamment au sommet de l'avenue des…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q13205",
+   "name": "Stade de France",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 48.92444,
+   "lon": 2.36,
+   "langs": 70,
+   "stars": 4,
+   "type": "stade de football | stade de rugby à xv | stade olympique | stade national | stade",
+   "wikidataDescription": "stade situé à Saint-Denis, en Île-de-France",
+   "frwiki": "Stade de France",
+   "image": "StadeFranceNationsLeague2018.jpg",
+   "description": "Le Stade de France est un stade multifonction situé à Saint-Denis, dans la proche banlieue nord de Paris, dans la région Île-de-France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q311",
+   "name": "Cimetière du Père-Lachaise",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.86111,
+   "lon": 2.39417,
+   "langs": 67,
+   "stars": 4,
+   "type": "cimetière",
+   "wikidataDescription": "plus grand cimetière parisien intra muros",
+   "frwiki": "Cimetière du Père-Lachaise",
+   "image": "Main gate of the Père-Lachaise Cemetery, Paris 13 June 2014.jpg",
+   "description": "Le cimetière du Père-Lachaise est le plus grand cimetière parisien intra muros et l'un des plus célèbres dans le monde. Situé dans le 20e arrondissement, accueillant 70 000 sépultures, de nombreuses personnes célèbres y sont enterrées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q188190",
+   "name": "Palais de l'Élysée",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.87028,
+   "lon": 2.31639,
+   "langs": 64,
+   "stars": 4,
+   "type": "palais urbain | résidence officielle",
+   "wikidataDescription": "siège de la présidence de la République française",
+   "frwiki": "Palais de l'Élysée",
+   "image": "Secretary Pompeo Arrives to Meet with French Foreign Minister Le Drian in Paris (50610423656) (cropped).jpg",
+   "description": "Le palais de l'Élysée, dit l'Élysée et anciennement l'Élysée-Bourbon, est un ancien hôtel particulier parisien, situé au no 55 de la rue du Faubourg-Saint-Honoré, dans le 8e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q178065",
+   "name": "Centre national d'art et de culture Georges-Pompidou",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.86064,
+   "lon": 2.35224,
+   "langs": 62,
+   "stars": 4,
+   "type": "centre culturel",
+   "wikidataDescription": "centre national d'art contemporain de Paris, en France (utiliser le Q125769482 pour désigner l'établissement public gestionnaire du centre)",
+   "frwiki": "Centre national d'art et de culture Georges-Pompidou",
+   "image": "Paris Montmartre Blick aufs Centre Georges-Pompidou.jpg",
+   "description": "Le centre national d'art et de culture Georges-Pompidou (CNAC) — communément appelé « centre Pompidou », ou plus familièrement « Beaubourg » — est une institution parisienne qui regroupe le même bâtiment futuriste de huit étages, en lieu et place de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q188856",
+   "name": "Panthéon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.8462,
+   "lon": 2.34611,
+   "langs": 60,
+   "stars": 4,
+   "type": "mausolée | église",
+   "wikidataDescription": "monument historique français",
+   "frwiki": "Panthéon (Paris)",
+   "image": "Panthéon, Paris 25 March 2012.jpg",
+   "description": "Le Panthéon de Paris est un monument situé dans le 5e arrondissement, servant de nécropole nationale où sont inhumées des personnalités ayant marqué l’histoire de la France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q189503",
+   "name": "Place de la Concorde",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.86563,
+   "lon": 2.32124,
+   "langs": 60,
+   "stars": 4,
+   "type": "place",
+   "wikidataDescription": "place de Paris, en France",
+   "frwiki": "Place de la Concorde",
+   "image": "Place de la Concorde from the Eiffel Tower, Paris April 2011.jpg",
+   "description": "La place de la Concorde, initialement appelée place Louis XV puis place de la Révolution de 1792 à 1795, qui s’étend sur 7,56 hectares, est la plus grande place de Paris. Elle est située dans le 8e arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q217925",
+   "name": "Champ-de-Mars",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.85613,
+   "lon": 2.29803,
+   "langs": 56,
+   "stars": 4,
+   "type": "place | jardin public | champ de manœuvre | parc",
+   "wikidataDescription": "espace vert de Paris (France)",
+   "frwiki": "Champ-de-Mars (Paris)",
+   "image": "MG-Paris-Champ de Mars.jpg",
+   "description": "Le Champ-de-Mars est un vaste jardin public entièrement ouvert, situé à Paris dans le quartier du Gros-Caillou du 7e arrondissement, entre la tour Eiffel au nord-ouest et l'École militaire au sud-est.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q188977",
+   "name": "Hôtel des Invalides",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.855,
+   "lon": 2.3125,
+   "langs": 56,
+   "stars": 4,
+   "type": "complexe immobilier | site touristique | hôpital | hospice des invalides",
+   "wikidataDescription": "monument du XVIIe siècle situé dans le 7e arrondissement de Paris",
+   "frwiki": "Hôtel des Invalides",
+   "image": "Hôtel des Invalides - 20150801 16h09 (10630).jpg",
+   "description": "L'hôtel des Invalides est un monument parisien, situé dans le 7e arrondissement, dont la construction est ordonnée par Louis XIV par l'édit royal du 24 février 1670, pour accueillir les invalides de ses armées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1538826",
+   "name": "Musée des Arts et Métiers",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.86611,
+   "lon": 2.35528,
+   "langs": 53,
+   "stars": 3,
+   "type": "musée scientifique | musée des technologies | musée de l'automobile | musée universitaire",
+   "wikidataDescription": "musée des sciences et des technologies situé à Paris, en France",
+   "frwiki": "Musée des Arts et Métiers",
+   "image": "Musée des Arts et Métiers 337.jpg",
+   "description": "Le musée des Arts et Métiers, ou MuAM, est un musée des sciences et des technologies, du Conservatoire national des arts et métiers, dans le 3e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q209626",
+   "name": "Bois de Boulogne",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.86472,
+   "lon": 2.25083,
+   "langs": 49,
+   "stars": 3,
+   "type": "jardin public | forêt",
+   "wikidataDescription": "grand parc public boisé situé à Paris",
+   "frwiki": "Bois de Boulogne",
+   "image": "La Défense and Bois de Boulogne from the Eiffel Tower, 11 June 2017 001.jpg",
+   "description": "Le bois de Boulogne est une étendue boisée, située dans le 16e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q818517",
+   "name": "Jardin des Tuileries",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.86389,
+   "lon": 2.32611,
+   "langs": 47,
+   "stars": 3,
+   "type": "jardin | jardin public | espace événementiel",
+   "wikidataDescription": "jardins de Paris",
+   "frwiki": "Jardin des Tuileries",
+   "image": "Grande Roue de Paris - Louvre et Jardins des Tuileries.jpg",
+   "description": "Le jardin des Tuileries, parfois appelé jardins des Tuileries au pluriel, est un parc grillagé parisien du 1er arrondissement créé au XVIe siècle, à l'emplacement d'anciennes tuileries qui lui ont donné son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q329948",
+   "name": "Palais-Royal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.86333,
+   "lon": 2.33694,
+   "langs": 47,
+   "stars": 3,
+   "type": "palais royal",
+   "wikidataDescription": "palais dans le 1er arrondissement de Paris",
+   "frwiki": "Palais-Royal",
+   "image": "Conseil d'Etat Paris WA.jpg",
+   "description": "Le Palais-Royal, ensemble monumental (palais, jardin, galeries, théâtre) au nord du palais du Louvre dans le 1er arrondissement de Paris, est un haut lieu de l’histoire de France et de la vie parisienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q820892",
+   "name": "Petit Palais",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.86603,
+   "lon": 2.31456,
+   "langs": 47,
+   "stars": 3,
+   "type": "bâtiment de musée | espace événementiel | musée d'art",
+   "wikidataDescription": "bâtiment accueillant le musée des Beaux-Arts de la ville de Paris",
+   "frwiki": "Petit Palais",
+   "image": "Petit Palais Paris 2.jpg",
+   "description": "Le Petit Palais, construit à l'occasion de l'Exposition universelle de 1900 par l'architecte Charles Girault, abrite le musée des Beaux-Arts de la ville de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q271639",
+   "name": "Bois de Vincennes",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.82806,
+   "lon": 2.43306,
+   "langs": 46,
+   "stars": 3,
+   "type": "jardin public | forêt",
+   "wikidataDescription": "parc de Paris, France",
+   "frwiki": "Bois de Vincennes",
+   "image": "Bois de Vincennes DSC03761.JPG",
+   "description": "Le bois de Vincennes est un bois situé dans le 12e arrondissement de Paris. Avec une superficie de 995 hectares, dont plus de la moitié boisée, c'est le premier espace vert parisien, devant le bois de Boulogne à l'ouest de la capitale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q28924",
+   "name": "Catacombes de Paris",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.83397,
+   "lon": 2.33245,
+   "langs": 46,
+   "stars": 3,
+   "type": "musée | catacombes",
+   "wikidataDescription": "ossuaire souterrain à Paris, France",
+   "frwiki": "Catacombes de Paris",
+   "image": "Catacumbas, París, Francia, 2022-11-01, DD 117-119 HDR.jpg",
+   "description": "Les catacombes de Paris, terme utilisé pour nommer l'ossuaire municipal, sont à l'origine une partie des anciennes carrières souterraines situées dans le 14e arrondissement de Paris, reliées entre elles par des galeries d'inspection.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q330564",
+   "name": "Église de la Madeleine",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.87,
+   "lon": 2.32444,
+   "langs": 46,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "édifice religieux catholique à Paris",
+   "frwiki": "Église de la Madeleine",
+   "image": "Eglise de la Madeleine 2024.jpg",
+   "description": "L’église de la Madeleine est une église paroissiale catholique située sur la place de la Madeleine, dans le 8e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q270273",
+   "name": "Lutèce",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.85472,
+   "lon": 2.3475,
+   "langs": 44,
+   "stars": 3,
+   "type": "site archéologique romain | cité romaine",
+   "wikidataDescription": "cité gallo-romaine, actuelle Paris",
+   "frwiki": "Lutèce",
+   "image": "Plan de Paris Lutece2 BNF07710745.png",
+   "description": "Lutèce est la forme francisée du nom employé par les Romains Lutetia ou Lutetia Parisiorum pour désigner la ville gallo-romaine connue aujourd'hui sous le nom de Paris ainsi que son oppidum.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q335277",
+   "name": "Pont Neuf",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.8575,
+   "lon": 2.34167,
+   "langs": 43,
+   "stars": 3,
+   "type": "pont en maçonnerie | pont en arc",
+   "wikidataDescription": "pont de Paris construit au XVIe siècle",
+   "frwiki": "Pont Neuf",
+   "image": "The western sides of the Île de la Cité and the Pont Neuf, 14 July 2008.jpg",
+   "description": "Le pont Neuf ou Pont-Neuf est, malgré son nom, actuellement le pont le plus ancien existant à Paris. Il traverse la Seine à la pointe ouest de l'île de la Cité.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q936633",
+   "name": "Palais Bourbon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.86207,
+   "lon": 2.31868,
+   "langs": 42,
+   "stars": 3,
+   "type": "palais | bâtiment parlementaire",
+   "wikidataDescription": "palais abritant à partir de 1796 à Paris le Conseil des Cinq-Cents, le Corps législatif, la Chambre des députés puis l'Assemblée nationale",
+   "frwiki": "Palais Bourbon",
+   "image": "Concorde Assemblée Nationale.jpg",
+   "description": "Le palais Bourbon est le bâtiment qui abrite depuis 1879 l'Assemblée nationale française, situé sur le quai d'Orsay dans le 7e arrondissement de Paris, dans l’enfilade du pont de la Concorde et de la place de la Concorde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q643520",
+   "name": "Place Vendôme",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.8675,
+   "lon": 2.32944,
+   "langs": 41,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Paris, en France",
+   "frwiki": "Place Vendôme",
+   "image": "The Place Vendôme Column-Paris.jpg",
+   "description": "La place Vendôme (ainsi nommée depuis 1799, après avoir porté successivement les noms de place des Conquêtes, de place Louis-le-Grand à partir de 1699 puis de place des Piques à partir de 1792) est une place de Paris, située dans le 1er arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q857276",
+   "name": "Musée d'Art moderne de Paris",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.8643,
+   "lon": 2.2978,
+   "langs": 40,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée de Paris, France",
+   "frwiki": "Musée d'Art moderne de Paris",
+   "image": "Musée d'Art moderne de la Ville de Paris.jpg",
+   "description": "Le musée d'Art moderne de Paris (anciennement : musée d'Art moderne de la Ville de Paris, MAMVP), ou MAM Paris, situé au 11, avenue du Président-Wilson dans le 16e arrondissement de Paris, est un musée d'art français.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q334186",
+   "name": "Abbaye Royale de Saint-Germain-des-Prés",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.85389,
+   "lon": 2.33444,
+   "langs": 38,
+   "stars": 3,
+   "type": "abbaye royale",
+   "wikidataDescription": "abbaye située à Paris, en France",
+   "frwiki": "Abbaye de Saint-Germain-des-Prés",
+   "image": "Paris St-Germain-des-Prés.jpg",
+   "description": "L'abbaye Saint-Germain-des-Prés (Sancti Germani de pratis), qui comprend l'actuelle église Saint-Germain-des-Prés, est une ancienne abbaye bénédictine de Paris (France), située 3 place Saint-Germain-des-Prés dans l'actuel 6e arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1094338",
+   "name": "Cité des sciences et de l'industrie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.89556,
+   "lon": 2.38806,
+   "langs": 38,
+   "stars": 3,
+   "type": "musée des technologies",
+   "wikidataDescription": "musée français des sciences et de la technique, fondé en 1986",
+   "frwiki": "Cité des sciences et de l'industrie",
+   "image": "Radio telescope de la Villette.jpg",
+   "description": "La Cité des sciences et de l'industrie (CSI) est un établissement français spécialisé dans la diffusion de la culture scientifique et technique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q743206",
+   "name": "Musée Picasso",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.85973,
+   "lon": 2.36244,
+   "langs": 38,
+   "stars": 3,
+   "type": "musée d'art | musée national | organisation",
+   "wikidataDescription": "musée à Paris, en France",
+   "frwiki": "Musée Picasso (Paris)",
+   "image": "Paris 3e Hôtel Salé 640.jpg",
+   "description": "Le musée Picasso est le musée national français consacré à la vie et à l'œuvre de Pablo Picasso ainsi qu'aux artistes qui lui furent liés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q838691",
+   "name": "Muséum national d'histoire naturelle",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.84222,
+   "lon": 2.35611,
+   "langs": 38,
+   "stars": 3,
+   "type": "musée national | musée d'histoire naturelle | jardin botanique",
+   "wikidataDescription": "institution de recherche et musées français dont le siège est dans le 5ᵉ arrondissement de Paris",
+   "frwiki": "Muséum national d'histoire naturelle",
+   "image": "Grande galerie de l'évolution, Paris 10 April 2014.jpg",
+   "description": "Le Muséum national d'histoire naturelle (MNHN) est un établissement français d'enseignement supérieur, de recherche et de diffusion de la culture scientifique naturaliste (sciences de la vie, sciences de la Terre, anthropologie et disciplines dérivées),…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q167863",
+   "name": "Musée du quai Branly - Jacques-Chirac",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.86083,
+   "lon": 2.2975,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée d'art | musée national | musée ethnographique",
+   "wikidataDescription": "musée de Paris, France",
+   "frwiki": "Musée du Quai Branly - Jacques-Chirac",
+   "image": "Musée du quai Branly - 20150801 16h07 (10629).jpg",
+   "description": "Le musée du Quai Branly - Jacques-Chirac, plus communément appelé musée du Quai Branly, anciennement musée des Arts et Civilisations d'Afrique, d'Asie, d'Océanie et des Amériques avant 2016, est un musée ethnographique situé dans le 7e arrondissement de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q295844",
+   "name": "Église Saint-Sulpice de Paris",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.851,
+   "lon": 2.33492,
+   "langs": 36,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "église située à Paris, en France",
+   "frwiki": "Église Saint-Sulpice de Paris",
+   "image": "Paris Saint-Sulpice Fassade 4-5 A.jpg",
+   "description": "L'église Saint-Sulpice est une église paroissiale catholique située dans le quartier de l'Odéon, dans le 6e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q730948",
+   "name": "Jardin des plantes de Paris",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.84389,
+   "lon": 2.35972,
+   "langs": 35,
+   "stars": 3,
+   "type": "jardin botanique | jardin public",
+   "wikidataDescription": "jardin botanique de Paris, en France",
+   "frwiki": "Jardin des plantes de Paris",
+   "image": "Paris 75005 Grande Galerie de l'Evolution 20070804.jpg",
+   "description": "Le jardin des plantes de Paris, ou simplement Jardin des plantes, est un parc botanique, écologique et zoologique situé dans le 5e arrondissement de Paris.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q243",
+   "name": "tour Eiffel",
+   "langs": 178,
+   "why": "déjà dans le catalogue écrit à la main (Tour Eiffel)"
+  },
+  {
+   "qid": "Q19675",
+   "name": "Musée du Louvre",
+   "langs": 159,
+   "why": "déjà dans le catalogue écrit à la main (Musée du Louvre)"
+  },
+  {
+   "qid": "Q13917",
+   "name": "Île-de-France",
+   "langs": 123,
+   "why": "type non retenu (région de france)"
+  },
+  {
+   "qid": "Q23402",
+   "name": "musée d'Orsay",
+   "langs": 120,
+   "why": "déjà dans le catalogue écrit à la main (Musée d’Orsay)"
+  },
+  {
+   "qid": "Q2981",
+   "name": "cathédrale Notre-Dame de Paris",
+   "langs": 116,
+   "why": "déjà dans le catalogue écrit à la main (Cathédrale Notre-Dame)"
+  },
+  {
+   "qid": "Q995653",
+   "name": "Jeux olympiques d'été de 2024",
+   "langs": 110,
+   "why": "type non retenu (édition des jeux olympiques d'été | événement sportif intern)"
+  },
+  {
+   "qid": "Q42262",
+   "name": "Agence spatiale européenne",
+   "langs": 105,
+   "why": "type non retenu (organisation intergouvernementale | agence spatiale | organi)"
+  },
+  {
+   "qid": "Q41550",
+   "name": "Organisation de coopération et de développement économiques",
+   "langs": 97,
+   "why": "type non retenu (organisation internationale | organisation intergouvernement)"
+  },
+  {
+   "qid": "Q193563",
+   "name": "Bibliothèque nationale de France",
+   "langs": 89,
+   "why": "type non retenu (bibliothèque nationale | maison d'édition | organisation | c)"
+  },
+  {
+   "qid": "Q48958",
+   "name": "Neuilly-sur-Seine",
+   "langs": 87,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q1865480",
+   "name": "Bastille",
+   "langs": 84,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q43605",
+   "name": "Internationaux de France de tennis",
+   "langs": 83,
+   "why": "type non retenu (tournoi de tennis récurrent)"
+  },
+  {
+   "qid": "Q199820",
+   "name": "conférence de paix de Paris",
+   "langs": 77,
+   "why": "type non retenu (conférence de paix)"
+  },
+  {
+   "qid": "Q58296",
+   "name": "Première République française",
+   "langs": 72,
+   "why": "type non retenu (état historique | état souverain | régime républicain en fra)"
+  },
+  {
+   "qid": "Q191415",
+   "name": "Asnières-sur-Seine",
+   "langs": 71,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q134102",
+   "name": "Organisation internationale de la francophonie",
+   "langs": 71,
+   "why": "type non retenu (organisation intergouvernementale | language-based geopoliti)"
+  },
+  {
+   "qid": "Q193370",
+   "name": "Montreuil",
+   "langs": 70,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q205632",
+   "name": "Aubervilliers",
+   "langs": 70,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q163891",
+   "name": "massacre de la Saint-Barthélemy",
+   "langs": 70,
+   "why": "type non retenu (massacre | génocide)"
+  },
+  {
+   "qid": "Q191485",
+   "name": "Louis Vuitton",
+   "langs": 70,
+   "why": "type non retenu (maison de haute couture | marque de parfum)"
+  },
+  {
+   "qid": "Q18718876",
+   "name": "attentat contre Charlie Hebdo",
+   "langs": 69,
+   "why": "type non retenu (fusillade de masse | attaque terroriste)"
+  },
+  {
+   "qid": "Q201982",
+   "name": "Clichy",
+   "langs": 68,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q193819",
+   "name": "Vincennes",
+   "langs": 67,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q166640",
+   "name": "Levallois-Perret",
+   "langs": 67,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q135265",
+   "name": "Issy-les-Moulineaux",
+   "langs": 66,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q241021",
+   "name": "Montrouge",
+   "langs": 66,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q179412",
+   "name": "Fédération internationale de l'automobile",
+   "langs": 62,
+   "why": "type non retenu (fédération sportive internationale)"
+  },
+  {
+   "qid": "Q188771",
+   "name": "Académie des sciences",
+   "langs": 62,
+   "why": "type non retenu (académie des sciences | académie nationale | archives)"
+  },
+  {
+   "qid": "Q193877",
+   "name": "Ivry-sur-Seine",
+   "langs": 62,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q128466",
+   "name": "Villejuif",
+   "langs": 62,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q186115",
+   "name": "Montmartre",
+   "langs": 61,
+   "why": "type non retenu (district | colline | quartier)"
+  },
+  {
+   "qid": "Q161884",
+   "name": "Bagneux",
+   "langs": 61,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q6539",
+   "name": "prise de la Bastille",
+   "langs": 60,
+   "why": "type non retenu (événement historique | entrée en force)"
+  },
+  {
+   "qid": "Q253721",
+   "name": "Malakoff",
+   "langs": 60,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q234728",
+   "name": "Vanves",
+   "langs": 59,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q28785",
+   "name": "basilique du Sacré-Cœur de Montmartre",
+   "langs": 59,
+   "why": "déjà dans le catalogue écrit à la main (Sacré-Cœur et Montmartre)"
+  },
+  {
+   "qid": "Q214654",
+   "name": "Sorbonne",
+   "langs": 58,
+   "why": "type non retenu (bâtiment scolaire | haute école)"
+  },
+  {
+   "qid": "Q212793",
+   "name": "Charenton-le-Pont",
+   "langs": 58,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q190063",
+   "name": "île de la Cité",
+   "langs": 58,
+   "why": "type non retenu (île fluviale)"
+  },
+  {
+   "qid": "Q208943",
+   "name": "Bagnolet",
+   "langs": 58,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q209005",
+   "name": "Cachan",
+   "langs": 58,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q193193",
+   "name": "Sainte-Chapelle",
+   "langs": 57,
+   "why": "déjà dans le catalogue écrit à la main (Sainte-Chapelle)"
+  },
+  {
+   "qid": "Q234364",
+   "name": "palais des Tuileries",
+   "langs": 56,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q208889",
+   "name": "Saint-Ouen-sur-Seine",
+   "langs": 56,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q209086",
+   "name": "Pantin",
+   "langs": 56,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q18102",
+   "name": "Saint-Mandé",
+   "langs": 56,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q212947",
+   "name": "Châtillon",
+   "langs": 56,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q135104",
+   "name": "Le Kremlin-Bicêtre",
+   "langs": 54,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q161741",
+   "name": "1er arrondissement de Paris",
+   "langs": 53,
+   "why": "type non retenu (arrondissement municipal en france | arrondissement)"
+  },
+  {
+   "qid": "Q329852",
+   "name": "palais du Luxembourg",
+   "langs": 52,
+   "why": "déjà dans le catalogue écrit à la main (Jardin du Luxembourg)"
+  },
+  {
+   "qid": "Q467132",
+   "name": "Arcueil",
+   "langs": 52,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q244750",
+   "name": "Fédération française de football",
+   "langs": 51,
+   "why": "type non retenu (fédération de football | fédération sportive nationale | féd)"
+  },
+  {
+   "qid": "Q372111",
+   "name": "Romainville",
+   "langs": 51,
+   "why": "type non retenu (commune française)"
+  },
+  {
+   "qid": "Q457318",
+   "name": "Grand Palais",
+   "langs": 50,
+   "why": "type non retenu (espace événementiel | palais des congrès)"
+  },
+  {
+   "qid": "Q309458",
+   "name": "jardin du Luxembourg",
+   "langs": 50,
+   "why": "déjà dans le catalogue écrit à la main (Jardin du Luxembourg)"
+  },
+  {
+   "qid": "Q620965",
+   "name": "coup d'État du 18 Brumaire an VIII",
+   "langs": 49,
+   "why": "type non retenu (coup d'état)"
+  },
+  {
+   "qid": "Q166180",
+   "name": "France 24",
+   "langs": 48,
+   "why": "type non retenu (station de télévision | chaîne de télévision thématique | mé)"
+  },
+  {
+   "qid": "Q377066",
+   "name": "Institut de France",
+   "langs": 47,
+   "why": "type non retenu (société savante)"
+  },
+  {
+   "qid": "Q259463",
+   "name": "7e arrondissement de Paris",
+   "langs": 47,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q275118",
+   "name": "9e arrondissement de Paris",
+   "langs": 47,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q696835",
+   "name": "libération de Paris",
+   "langs": 47,
+   "why": "type non retenu (bataille | libération)"
+  },
+  {
+   "qid": "Q209549",
+   "name": "2e arrondissement de Paris",
+   "langs": 47,
+   "why": "type non retenu (arrondissement municipal en france | arrondissement)"
+  },
+  {
+   "qid": "Q223140",
+   "name": "3e arrondissement de Paris",
+   "langs": 47,
+   "why": "type non retenu (arrondissement municipal en france | arrondissement)"
+  },
+  {
+   "qid": "Q826700",
+   "name": "Agence internationale de l'énergie",
+   "langs": 47,
+   "why": "type non retenu (organisation intergouvernementale)"
+  },
+  {
+   "qid": "Q214683",
+   "name": "TF1",
+   "langs": 46,
+   "why": "type non retenu (station de télévision)"
+  },
+  {
+   "qid": "Q270230",
+   "name": "8e arrondissement de Paris",
+   "langs": 46,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q238723",
+   "name": "5e arrondissement de Paris",
+   "langs": 46,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q230127",
+   "name": "4e arrondissement de Paris",
+   "langs": 46,
+   "why": "type non retenu (arrondissement municipal en france | arrondissement)"
+  },
+  {
+   "qid": "Q745942",
+   "name": "Paris-Nord",
+   "langs": 46,
+   "why": "type non retenu (gare ferroviaire en cul-de-sac | gare ou arrêt de transport )"
+  },
+  {
+   "qid": "Q211604",
+   "name": "Montparnasse",
+   "langs": 46,
+   "why": "type non retenu (quartier administratif de paris)"
+  },
+  {
+   "qid": "Q245546",
+   "name": "6e arrondissement de Paris",
+   "langs": 45,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q171689",
+   "name": "12e arrondissement de Paris",
+   "langs": 45,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q163948",
+   "name": "10ᵉ arrondissement de Paris",
+   "langs": 45,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q48756",
+   "name": "Centre national d'études spatiales",
+   "langs": 45,
+   "why": "type non retenu (agence spatiale | institut de recherche | organisation)"
+  },
+  {
+   "qid": "Q169293",
+   "name": "11e arrondissement de Paris",
+   "langs": 45,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q175129",
+   "name": "13e arrondissement de Paris",
+   "langs": 44,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q210720",
+   "name": "20e arrondissement de Paris",
+   "langs": 44,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q197297",
+   "name": "17e arrondissement de Paris",
+   "langs": 44,
+   "why": "type non retenu (arrondissement municipal en france)"
+  },
+  {
+   "qid": "Q191066",
+   "name": "15e arrondissement de Paris",
+   "langs": 44,
+   "why": "type non retenu (arrondissement municipal en france | circonscription élector)"
+  },
+  {
+   "qid": "Q187153",
+   "name": "14e arrondissement de Paris",
+   "langs": 44,
+   "why": "type non retenu (arrondissement municipal en france)"
+  }
+ ]
+}

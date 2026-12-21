@@ -1,0 +1,1081 @@
+{
+ "key": "berlin",
+ "name": "Berlin",
+ "aliases": [
+  "berlin"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  52.5167,
+  13.3833
+ ],
+ "wikidata": "Q64",
+ "radiusKm": 9,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q82425",
+   "name": "Porte de Brandebourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51627,
+   "lon": 13.37772,
+   "langs": 84,
+   "stars": 4,
+   "type": "arc de triomphe | lieu d'intérêt | poste frontière | symbole national | porte de ville",
+   "wikidataDescription": "monument allemand situé à Berlin",
+   "frwiki": "Porte de Brandebourg",
+   "image": "Brandenburger Tor morgens.jpg",
+   "description": "La porte de Brandebourg, qui se situe à l'entrée de l'ancien Berlin, est un symbole de la ville, mais fut pendant presque trois décennies le symbole de la division de la ville : le monument faisait partie intégrante du mur de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q151897",
+   "name": "Palais du Reichstag",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51861,
+   "lon": 13.37611,
+   "langs": 72,
+   "stars": 4,
+   "type": "bâtiment gouvernemental | bâtiment parlementaire",
+   "wikidataDescription": "édifice législatif situé à Berlin en Allemagne",
+   "frwiki": "Palais du Reichstag",
+   "image": "Reichstagsgebäude von Westen.jpg",
+   "description": "Le palais du Reichstag est un bâtiment de Berlin en Allemagne, construit pour abriter le Reichstag (Diète du Reich) à partir de 1894 et jusqu'à son incendie dans la nuit du 27 au 28 février 1933.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q157298",
+   "name": "Musée de Pergame",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.521,
+   "lon": 13.396,
+   "langs": 59,
+   "stars": 4,
+   "type": "musée d'art | musée",
+   "wikidataDescription": "musée archéologique allemand",
+   "frwiki": "Musée de Pergame",
+   "image": "Pergamonmuseum Front.jpg",
+   "description": "Le musée de Pergame (ou Pergamonmuseum en allemand) est un musée archéologique de Berlin, situé sur l’île aux Musées. Le musée propose une collection d‘antiquités, un département du Proche-Orient et un musée de l’Art islamique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q151356",
+   "name": "Fernsehturm de Berlin",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 52.52083,
+   "lon": 13.40944,
+   "langs": 56,
+   "stars": 4,
+   "type": "tour de télévision | tour d'observation | site historique",
+   "wikidataDescription": "tour à Berlin",
+   "frwiki": "Fernsehturm de Berlin",
+   "image": "Tv-turm - panoramio.jpg",
+   "description": "La Fernsehturm de Berlin (en allemand : Berliner Fernsehturm [beːɐˈliːnɐ ˈfɛrnzeːˌtʊrm] ) est un émetteur de télévision situé au centre-ville de Berlin en Allemagne. Actuellement, elle héberge des émetteurs FM, DAB+ et TV-TNT.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q154563",
+   "name": "Berliner Dom",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.51917,
+   "lon": 13.40111,
+   "langs": 50,
+   "stars": 3,
+   "type": "église luthérienne | court church | cathédrale luthérienne",
+   "wikidataDescription": "église de Berlin",
+   "frwiki": "Cathédrale de Berlin",
+   "image": "Berliner Dom von Humboldt-Box.jpg",
+   "description": "La cathédrale de Berlin (en allemand : Berliner Dom, ou officiellement : Oberpfarr- und Domkirche « Église paroissiale supérieure et collégiale ») est l'église principale protestante historique de Berlin située sur l'île aux Musées à Berlin-Mitte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q154828",
+   "name": "Jardin zoologique de Berlin",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 52.50833,
+   "lon": 13.3375,
+   "langs": 49,
+   "stars": 3,
+   "type": "parc zoologique | organisation à but non lucratif | destination touristique",
+   "wikidataDescription": "parc zoologique allemand",
+   "frwiki": "Jardin zoologique de Berlin",
+   "image": "Giraffe-berlin-zoo.jpg",
+   "description": "Le jardin zoologique de Berlin (en allemand : Zoologischer Garten Berlin) est un zoo allemand, situé dans l'arrondissement de Mitte, au sein du quartier de Tiergarten.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q152252",
+   "name": "Potsdamer Platz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.50894,
+   "lon": 13.37633,
+   "langs": 48,
+   "stars": 3,
+   "type": "place | ensemble architectural",
+   "wikidataDescription": "place de Berlin, Allemagne",
+   "frwiki": "Potsdamer Platz",
+   "image": "PotsdamerPlatz Vogelperspektive 2004 1.jpg",
+   "description": "La Potsdamer Platz (« place de Potsdam ») est une place du centre de Berlin, en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q160899",
+   "name": "Unter den Linden",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 52.51658,
+   "lon": 13.381,
+   "langs": 48,
+   "stars": 3,
+   "type": "boulevard",
+   "wikidataDescription": "avenue de la ville de Berlin, Allemagne",
+   "frwiki": "Unter den Linden",
+   "image": "Unter den Linden von oben.jpg",
+   "description": "Unter den Linden (« sous les tilleuls ») est une célèbre avenue de la ville de Berlin en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q152783",
+   "name": "Alexanderplatz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.52167,
+   "lon": 13.41361,
+   "langs": 47,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Berlin, Allemagne",
+   "frwiki": "Alexanderplatz",
+   "image": "Berlin - Alexanderplatz1.jpg",
+   "description": "L'Alexanderplatz [ʔalɛkˈsandɐˌplat͡s] est une place de Berlin. Située dans le quartier Mitte (Centre), dans la partie est de la ville, l'Alex, comme la surnomment les Berlinois, est un des principaux centres d'activité de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q154996",
+   "name": "Château de Charlottenbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.52111,
+   "lon": 13.29583,
+   "langs": 47,
+   "stars": 3,
+   "type": "château | résidence d'été | musée",
+   "wikidataDescription": "ancienne résidence d'été des rois de Prusse à Berlin, Allemagne",
+   "frwiki": "Château de Charlottenbourg",
+   "image": "Schloss Charlottenburg 2025.jpg",
+   "description": "Le château de Charlottenbourg (en allemand : Schloss Charlottenburg [ ʃlɔs ʃaʁˈlɔtn̩bʊʁk]), est un château situé dans le quartier de Charlottenbourg à Berlin. C'est la plus ancienne résidence des Hohenzollern et le plus grand palais de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q157316",
+   "name": "Neues Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.5202,
+   "lon": 13.3976,
+   "langs": 46,
+   "stars": 3,
+   "type": "musée | bâtiment de musée",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Neues Museum",
+   "image": "Neues Museum - Joy of Museums.jpg",
+   "description": "Le Neues Museum (« Nouveau musée ») est l'un des musées nationaux de Berlin, dans l'île aux Musées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q154987",
+   "name": "Colonne de la Victoire",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51451,
+   "lon": 13.35011,
+   "langs": 44,
+   "stars": 3,
+   "type": "colonne de la victoire | monument aux morts | sculpture",
+   "wikidataDescription": "monument allemand situé centre du Großer Tiergarten, à Berlin. Commémorant la Prusse et l'Empire allemand. Symbole de cosmopolitisme",
+   "frwiki": "Colonne de la Victoire (Berlin)",
+   "image": "Siegessaeule Berlin09072023.png",
+   "description": "La colonne de la Victoire (Siegessäule [ˈziːɡəsˌzɔɪlə] en allemand) est une colonne monumentale qui s'élève au centre du Großer Tiergarten, à Berlin, en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q156722",
+   "name": "Altes Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.51944,
+   "lon": 13.39889,
+   "langs": 43,
+   "stars": 3,
+   "type": "musée historique | musée d'art",
+   "wikidataDescription": "ancien « musée royal » et premier musée public de Berlin, en Allemagne",
+   "frwiki": "Altes Museum",
+   "image": "Berlín Staré muzeum 4.jpg",
+   "description": "L’Altes Museum (soit « Vieux Musée » en allemand) est un des nombreux musées de l'île aux Musées à Berlin. Depuis sa restauration en 1966, il abrite la collection d'œuvres antiques (Antikensammlung) des Musées Nationaux de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q157825",
+   "name": "Bode-Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.52194,
+   "lon": 13.39472,
+   "langs": 43,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée d'arts à Berlin",
+   "frwiki": "Bode-Museum",
+   "image": "Berlin Museumsinsel Fernsehturm.jpg",
+   "description": "Le Bode-Museum est un des musées de la ville de Berlin. Il se dresse à la pointe nord de l'île aux Musées, au bord de la Sprée, en plein centre de Berlin, à proximité du musée de Pergame. On y accède par le pont Monbijou (Monbijoubrücke en allemand).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q160700",
+   "name": "Mémorial aux Juifs assassinés d'Europe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51389,
+   "lon": 13.37889,
+   "langs": 41,
+   "stars": 3,
+   "type": "mémorial de la shoah",
+   "wikidataDescription": "monument situé à Berlin, Allemagne",
+   "frwiki": "Mémorial aux Juifs assassinés d'Europe",
+   "image": "Berlin Holocaust-Mahnmal in Mitte 1.jpg",
+   "description": "Le Mémorial aux Juifs assassinés d'Europe (allemand : Denkmal für die ermordeten Juden Europas), également appelé Mémorial de l'Holocauste (allemand : Holocaust-Mahnmal), est un monument situé au centre de Berlin, entre la porte de Brandebourg et la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q165631",
+   "name": "Gemäldegalerie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.50861,
+   "lon": 13.36472,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée d'art à Berlin",
+   "frwiki": "Gemäldegalerie (Berlin)",
+   "image": "Kulturforum.Berlin.Portal.jpg",
+   "description": "La Gemäldegalerie ou Galerie de peintures (Pinacothèque) est l'un des musées d'État de Berlin, situés dans le complexe muséal du Kulturforum ouvert en 1998.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q155210",
+   "name": "Rotes Rathaus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51861,
+   "lon": 13.40833,
+   "langs": 39,
+   "stars": 3,
+   "type": "rathaus",
+   "wikidataDescription": "bâtiment de l'arrondissement de Mitte, Berlin, Allemagne",
+   "frwiki": "Rotes Rathaus",
+   "image": "Ayuntamiento Rojo, Berlín, Alemania, 2026-05-02, DD 46.jpg",
+   "description": "Le Rotes Rathaus [ˈʀoːtəs ˈʀaːtˌhaʊ̯s] est l'hôtel de ville de Berlin, siège du bourgmestre-gouverneur et de la chancellerie de son gouvernement, le Sénat de Berlin. Il est situé près de l'Alexanderplatz, dans le quartier central de Mitte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q162111",
+   "name": "Alte Nationalgalerie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.52081,
+   "lon": 13.39835,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée d'art à Berlin",
+   "frwiki": "Alte Nationalgalerie",
+   "image": "AlteNationalgalerie 1a.jpg",
+   "description": "La Alte Nationalgalerie (anciennement Nationalgalerie — Galerie nationale) est un musée situé sur l'île aux musées à Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19094",
+   "name": "Cités du modernisme de Berlin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.44833,
+   "lon": 13.45,
+   "langs": 37,
+   "stars": 3,
+   "type": "ensemble architectural | site patrimonial",
+   "wikidataDescription": "ensemble de six ensembles de logements sociaux construits entre 1913 et 1934 dans les quartiers périphériques de Berlin",
+   "frwiki": "Cités du modernisme de Berlin",
+   "image": "Berlin Hufeisensiedlung UAV 04-2017.jpg",
+   "description": "Les Cités du modernisme de Berlin sont un ensemble de six cités de logements sociaux construits entre 1913 et 1934 dans les quartiers périphériques de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q157003",
+   "name": "Musée juif de Berlin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.50231,
+   "lon": 13.39545,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée juif | ensemble architectural",
+   "wikidataDescription": "musée à Berlin",
+   "frwiki": "Musée juif de Berlin",
+   "image": "Berlin Jüdisches Museum und der Libeskind-Bau (cropped).jpg",
+   "description": "Le Musée juif de Berlin (en allemand : Jüdisches Museum Berlin) est un musée situé dans le quartier de Kreuzberg, à Berlin. Avec une surface d’exposition de 3 017,42 m2, il est le plus grand musée juif d'Europe par sa superficie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q317091",
+   "name": "Château de Bellevue",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.5175,
+   "lon": 13.35333,
+   "langs": 36,
+   "stars": 3,
+   "type": "château | palais | résidence officielle",
+   "wikidataDescription": "résidence officielle du président fédéral d'Allemagne",
+   "frwiki": "Château de Bellevue (Berlin)",
+   "image": "Berlin - Schloss Bellevue2.jpg",
+   "description": "Le château de Bellevue (Schloss Bellevue en allemand) est la résidence officielle du président fédéral d'Allemagne, située au nord-ouest du parc de Großer Tiergarten sur le bord de la Spree, à proximité du palais du Reichstag, de la colonne de la Victoire…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q170123",
+   "name": "Cathédrale Sainte-Edwige de Berlin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.51583,
+   "lon": 13.39472,
+   "langs": 35,
+   "stars": 3,
+   "type": "cathédrale catholique | église paroissiale | basilique mineure",
+   "wikidataDescription": "église allemande de Berlin",
+   "frwiki": "Cathédrale Sainte-Edwige de Berlin",
+   "image": "Berlin Bebelplatz asv2018-05 img1.jpg",
+   "description": "La cathédrale Sainte-Edwige (en allemand : Sankt Hedwigskathedrale) est une cathédrale catholique située sur la Bebelplatz à Berlin en Allemagne. C'est la plus ancienne église catholique de Berlin encore ouverte au culte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q694020",
+   "name": "Großer Tiergarten",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 52.51667,
+   "lon": 13.36667,
+   "langs": 35,
+   "stars": 3,
+   "type": "parc",
+   "wikidataDescription": "parc à Berlin, en Allemagne",
+   "frwiki": "Großer Tiergarten",
+   "image": "Bln Tiergtn8.jpg",
+   "description": "Le großer Tiergarten [ˈɡʀoːsɐ ˈtiːɐ̯ˌɡaʁtn̩] (littéralement « grand jardin aux animaux ») est un parc du centre de Berlin (à l'ouest de la porte de Brandebourg), situé dans le quartier auquel il a donné son nom Berlin-Tiergarten dans l’arrondissement de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q156716",
+   "name": "Pariser Platz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51639,
+   "lon": 13.37889,
+   "langs": 33,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Berlin, Allemagne",
+   "frwiki": "Pariser Platz",
+   "image": "Pariser Platz (Berlin-Mitte) msu-1602-.jpg",
+   "description": "La Pariser Platz (« place de Paris ») est un espace public situé en plein centre de Berlin, dans le quartier de Mitte. Elle se trouve à l'extrémité ouest de l'avenue Unter den Linden, précédant ainsi la porte de Brandebourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q233098",
+   "name": "Musée d'histoire naturelle de Berlin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.5302,
+   "lon": 13.3792,
+   "langs": 31,
+   "stars": 3,
+   "type": "musée d'histoire naturelle | musée universitaire | institut de recherche",
+   "wikidataDescription": "musée d'histoire naturelle allemand",
+   "frwiki": "Musée d'histoire naturelle de Berlin",
+   "image": "Berlin, Mitte, Invalidenstrasse 43, Museum für Naturkunde.jpg",
+   "description": "Le musée d'histoire naturelle de Berlin est le principal musée d'histoire naturelle de la ville de Berlin, capitale de l'Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q160272",
+   "name": "Kurfürstendamm",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 52.50083,
+   "lon": 13.31278,
+   "langs": 30,
+   "stars": 3,
+   "type": "rue | boulevard",
+   "wikidataDescription": "voie de Berlin, Allemagne",
+   "frwiki": "Kurfürstendamm",
+   "image": "Kurfürstendamm 2003.JPG",
+   "description": "Le Kurfürstendamm [ˌkuːɐ̯fʏʁstn̩ˈdam] (appelé aussi Ku'damm [ˈkuːˌdam] par bérolinisme) est une avenue de Berlin en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q170103",
+   "name": "Gendarmenmarkt",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.51361,
+   "lon": 13.39278,
+   "langs": 29,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Berlin, Allemagne",
+   "frwiki": "Gendarmenmarkt",
+   "image": "Gendarmenmarkt 2010 11 01.jpg",
+   "description": "Le Gendarmenmarkt (en français : « Place du Marché des Gendarmes ») est une place située au centre de Berlin, dans l'arrondissement de Mitte et le quartier historique de Friedrichstadt.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q688335",
+   "name": "Musée historique allemand",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.51806,
+   "lon": 13.39694,
+   "langs": 28,
+   "stars": 2,
+   "type": "musée historique | musée | organisation à but non lucratif",
+   "wikidataDescription": "musée à Berlin",
+   "frwiki": "Musée historique allemand",
+   "image": "Berlin, Mitte, Unter den Linden, Zeughaus 09.jpg",
+   "description": "Le Musée historique allemand (Deutsches Historisches Museum, DHM) est un musée créé en 1987 à Berlin-Ouest par la République fédérale d’Allemagne et consacré à l’histoire de l’Allemagne. C’est l’un des musées les plus visités de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637834",
+   "name": "Deutsche Oper Berlin",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 52.51278,
+   "lon": 13.30833,
+   "langs": 27,
+   "stars": 2,
+   "type": "opéra",
+   "wikidataDescription": "bâtiment de l'arrondissement de Charlottenburg-Wilmersdorf, Berlin, Allemagne",
+   "frwiki": "Opéra allemand de Berlin",
+   "image": "Berlin DeutscheOper asv2021-03 img1.jpg",
+   "description": "L'Opéra allemand de Berlin (en allemand : Deutsche Oper Berlin) est une salle d'opéra située dans le quartier de Berlin-Charlottenbourg de la capitale allemande. Cette salle de 1865 places est l'un des plus grands théâtres de l’État.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q315694",
+   "name": "Französischer Dom",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.51444,
+   "lon": 13.39222,
+   "langs": 27,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église allemande de Berlin",
+   "frwiki": "Cathédrale française de Berlin",
+   "image": "Berlin, Französischer Dom -- 2013 -- 4581.jpg",
+   "description": "Le Dôme français ou la Cathédrale française (Französischer Dom), ou le Temple français de la Friedrichstadt (Französische Friedrichstadtkirche), est un temple protestant sur le Gendarmenmarkt à Berlin-Mitte.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q7318",
+   "name": "Troisième Reich",
+   "langs": 171,
+   "why": "type non retenu (période historique | état historique | état souverain | dict)"
+  },
+  {
+   "qid": "Q5086",
+   "name": "Mur de Berlin",
+   "langs": 124,
+   "why": "type non retenu (fortification frontalière | bâtiment ou structure détruit | )"
+  },
+  {
+   "qid": "Q41304",
+   "name": "république de Weimar",
+   "langs": 109,
+   "why": "type non retenu (période historique | état historique | état séculier | const)"
+  },
+  {
+   "qid": "Q43250",
+   "name": "Gestapo",
+   "langs": 93,
+   "why": "type non retenu (police secrète | police politique)"
+  },
+  {
+   "qid": "Q154797",
+   "name": "Bundestag",
+   "langs": 89,
+   "why": "type non retenu (chambre basse | assemblée législative | assemblée représenta)"
+  },
+  {
+   "qid": "Q154182",
+   "name": "bataille de Berlin",
+   "langs": 72,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q13582",
+   "name": "conférence de Berlin",
+   "langs": 69,
+   "why": "type non retenu (conférence internationale)"
+  },
+  {
+   "qid": "Q151349",
+   "name": "blocus de Berlin",
+   "langs": 60,
+   "why": "type non retenu (blocus)"
+  },
+  {
+   "qid": "Q329618",
+   "name": "empire colonial allemand",
+   "langs": 60,
+   "why": "type non retenu (empire colonial | état historique)"
+  },
+  {
+   "qid": "Q151423",
+   "name": "Congrès de Berlin",
+   "langs": 59,
+   "why": "type non retenu (sommet)"
+  },
+  {
+   "qid": "Q151963",
+   "name": "Île aux Musées",
+   "langs": 56,
+   "why": "doublon de Musée de Pergame"
+  },
+  {
+   "qid": "Q146138",
+   "name": "Bundesrat",
+   "langs": 55,
+   "why": "type non retenu (chambre haute | institution constitutionnelle)"
+  },
+  {
+   "qid": "Q9688",
+   "name": "aéroport de Berlin-Tegel",
+   "langs": 53,
+   "why": "type non retenu (aéroport international | aérodrome recevant du trafic commer)"
+  },
+  {
+   "qid": "Q28036573",
+   "name": "attentat du 19 décembre 2016 à Berlin",
+   "langs": 51,
+   "why": "type non retenu (attentat au véhicule-bélier | tuerie de masse | massacre)"
+  },
+  {
+   "qid": "Q68689",
+   "name": "Checkpoint Charlie",
+   "langs": 49,
+   "why": "type non retenu (postes-frontières de berlin)"
+  },
+  {
+   "qid": "Q153559",
+   "name": "Sicherheitsdienst",
+   "langs": 49,
+   "why": "type non retenu (service de renseignement | arme)"
+  },
+  {
+   "qid": "Q153491",
+   "name": "Führerbunker",
+   "langs": 48,
+   "why": "type non retenu (système d'infrastructure souterraine | abri anti-aérien | bu)"
+  },
+  {
+   "qid": "Q161036",
+   "name": "État libre de Prusse",
+   "langs": 47,
+   "why": "type non retenu (état fédéré | état historique)"
+  },
+  {
+   "qid": "Q152698",
+   "name": "Reichssicherheitshauptamt",
+   "langs": 44,
+   "why": "type non retenu (service de renseignement | service de la sûreté | police mil)"
+  },
+  {
+   "qid": "Q170119",
+   "name": "château de Berlin",
+   "langs": 44,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q1097",
+   "name": "gare centrale de Berlin",
+   "langs": 44,
+   "why": "type non retenu (gare à niveaux | gare centrale | gare souterraine | station )"
+  },
+  {
+   "qid": "Q329464",
+   "name": "Académie royale des sciences de Prusse",
+   "langs": 42,
+   "why": "type non retenu (académie des sciences)"
+  },
+  {
+   "qid": "Q157367",
+   "name": "Brandebourg-Prusse",
+   "langs": 42,
+   "why": "type non retenu (état historique | union personnelle | état du saint-empire)"
+  },
+  {
+   "qid": "Q153951",
+   "name": "église du Souvenir de Berlin",
+   "langs": 42,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q443",
+   "name": "Ich bin ein Berliner",
+   "langs": 41,
+   "why": "type non retenu (slogan politique | discours)"
+  },
+  {
+   "qid": "Q329609",
+   "name": "Lichtenberg",
+   "langs": 40,
+   "why": "type non retenu (arrondissement de berlin)"
+  },
+  {
+   "qid": "Q254156",
+   "name": "Musée égyptien de Berlin",
+   "langs": 40,
+   "why": "doublon de Neues Museum"
+  },
+  {
+   "qid": "Q162049",
+   "name": "Charlottenbourg",
+   "langs": 38,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q162684",
+   "name": "hôpital universitaire de la Charité de Berlin",
+   "langs": 38,
+   "why": "type non retenu (centre hospitalier universitaire | école de médecine | hôpit)"
+  },
+  {
+   "qid": "Q156908",
+   "name": "Welthauptstadt Germania",
+   "langs": 37,
+   "why": "type non retenu (capitale nationale planifiée | projet d'urbanisme | ordonnan)"
+  },
+  {
+   "qid": "Q9686",
+   "name": "aéroport de Berlin-Tempelhof",
+   "langs": 37,
+   "why": "type non retenu (aéroport international | aéroport désaffecté)"
+  },
+  {
+   "qid": "Q158689",
+   "name": "ministère du Reich à l'Éducation du peuple et à la Propagande",
+   "langs": 36,
+   "why": "type non retenu (ministère de la propagande)"
+  },
+  {
+   "qid": "Q153998",
+   "name": "Love Parade",
+   "langs": 36,
+   "why": "type non retenu (festival de musique | technoparade)"
+  },
+  {
+   "qid": "Q308928",
+   "name": "Berlin-Kreuzberg",
+   "langs": 35,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q313189",
+   "name": "Berlin-Schöneberg",
+   "langs": 35,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q170109",
+   "name": "bibliothèque d'État de Berlin",
+   "langs": 35,
+   "why": "type non retenu (bibliothèque d'état | universal library | bibliothèque dépos)"
+  },
+  {
+   "qid": "Q160552",
+   "name": "Ordnungspolizei",
+   "langs": 34,
+   "why": "type non retenu (police | arme)"
+  },
+  {
+   "qid": "Q2013767",
+   "name": "Berlin-Mitte",
+   "langs": 33,
+   "why": "type non retenu (quartier de berlin | arrondissement municipal)"
+  },
+  {
+   "qid": "Q328672",
+   "name": "Tiergarten",
+   "langs": 32,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q684065",
+   "name": "Sipo-SD",
+   "langs": 31,
+   "why": "type non retenu (organisation | police)"
+  },
+  {
+   "qid": "Q708321",
+   "name": "crise de Berlin",
+   "langs": 31,
+   "why": "type non retenu (crise politique | conflit)"
+  },
+  {
+   "qid": "Q291031",
+   "name": "Allgemeine SS",
+   "langs": 31,
+   "why": "type non retenu (organisation paramilitaire)"
+  },
+  {
+   "qid": "Q265463",
+   "name": "Uber Arena",
+   "langs": 31,
+   "why": "type non retenu (aréna | salle de spectacles polyvalente)"
+  },
+  {
+   "qid": "Q157754",
+   "name": "Unterhaltungssoftware Selbstkontrolle",
+   "langs": 30,
+   "why": "type non retenu (société à but non lucratif | système d'évaluation des jeux v)"
+  },
+  {
+   "qid": "Q698208",
+   "name": "chancellerie du Reich",
+   "langs": 30,
+   "why": "type non retenu (agence publique | résidence officielle)"
+  },
+  {
+   "qid": "Q56034",
+   "name": "ministère fédéral des Affaires étrangères",
+   "langs": 29,
+   "why": "type non retenu (ministère fédéral allemand | ministère des affaires étrangèr)"
+  },
+  {
+   "qid": "Q688893",
+   "name": "ALSTOM Transportation Germany",
+   "langs": 29,
+   "why": "type non retenu (constructeur ferroviaire | entreprise | organisation)"
+  },
+  {
+   "qid": "Q317056",
+   "name": "Berlin-Friedrichshain",
+   "langs": 28,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q639560",
+   "name": "Tennis Borussia Berlin",
+   "langs": 28,
+   "why": "type non retenu (club de football | club sportif)"
+  },
+  {
+   "qid": "Q317027",
+   "name": "Chancellerie fédérale d'Allemagne",
+   "langs": 28,
+   "why": "type non retenu (oberste bundesbehörde)"
+  },
+  {
+   "qid": "Q161156",
+   "name": "palais de la République",
+   "langs": 28,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q675187",
+   "name": "Wedding",
+   "langs": 27,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q681785",
+   "name": "Berlin Zoologischer Garten",
+   "langs": 27,
+   "why": "type non retenu (gare de passage | station surélevée)"
+  },
+  {
+   "qid": "Q313186",
+   "name": "Berlin-Prenzlauer Berg",
+   "langs": 26,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q534914",
+   "name": "Berliner Ensemble",
+   "langs": 26,
+   "why": "type non retenu (troupe théâtrale)"
+  },
+  {
+   "qid": "Q363830",
+   "name": "Tempelhof",
+   "langs": 26,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q264971",
+   "name": "archidiocèse de Berlin",
+   "langs": 26,
+   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+  },
+  {
+   "qid": "Q56041",
+   "name": "Grand Berlin",
+   "langs": 26,
+   "why": "type non retenu (entité territoriale administrative | loi)"
+  },
+  {
+   "qid": "Q340202",
+   "name": "Place au soleil",
+   "langs": 26,
+   "why": "type non retenu (stratégie | politique)"
+  },
+  {
+   "qid": "Q695795",
+   "name": "Internationale Funkausstellung Berlin",
+   "langs": 26,
+   "why": "type non retenu (salon)"
+  },
+  {
+   "qid": "Q502698",
+   "name": "ministère fédéral de l'Intérieur",
+   "langs": 25,
+   "why": "type non retenu (ministère fédéral allemand | ministère de l'intérieur | mini)"
+  },
+  {
+   "qid": "Q683239",
+   "name": "Berlin Est",
+   "langs": 25,
+   "why": "type non retenu (gare de passage | fernbahnhof | gare ou arrêt de transport e)"
+  },
+  {
+   "qid": "Q679041",
+   "name": "Institut Robert-Koch",
+   "langs": 25,
+   "why": "type non retenu (bundesoberbehörde | recherche de l'administration fédérale |)"
+  },
+  {
+   "qid": "Q499118",
+   "name": "ministère fédéral des Finances",
+   "langs": 24,
+   "why": "type non retenu (ministère fédéral allemand | ministère des finances | oberst)"
+  },
+  {
+   "qid": "Q695302",
+   "name": "Institut archéologique allemand",
+   "langs": 24,
+   "why": "type non retenu (institut de recherche | administration fédérale allemande)"
+  },
+  {
+   "qid": "Q699800",
+   "name": "Moabit",
+   "langs": 24,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q700216",
+   "name": "musées d'État de Berlin",
+   "langs": 24,
+   "why": "type non retenu (organisation faîtière | musée)"
+  },
+  {
+   "qid": "Q693628",
+   "name": "Berlin-Wilmersdorf",
+   "langs": 23,
+   "why": "type non retenu (quartier de berlin)"
+  },
+  {
+   "qid": "Q702402",
+   "name": "Berlin Friedrichstraße",
+   "langs": 23,
+   "why": "type non retenu (gare ferroviaire | gare frontière ou poste frontière ferrovi)"
+  },
+  {
+   "qid": "Q698497",
+   "name": "Berlin Alexanderplatz",
+   "langs": 23,
+   "why": "type non retenu (gare de passage | station surélevée)"
+  },
+  {
+   "qid": "Q316893",
+   "name": "Friedrichstraße",
+   "langs": 23,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q19899",
+   "name": "Rundfunk Berlin-Brandenburg",
+   "langs": 22,
+   "why": "type non retenu (german public state broadcaster)"
+  },
+  {
+   "qid": "Q683226",
+   "name": "Karl-Marx Allee",
+   "langs": 22,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q697040",
+   "name": "Grand Dôme",
+   "langs": 22,
+   "why": "type non retenu (unbuilt building or structure)"
+  },
+  {
+   "qid": "Q693653",
+   "name": "prison de Plötzensee",
+   "langs": 21,
+   "why": "type non retenu (prison pour hommes | lieu d'exécution | prison musée)"
+  },
+  {
+   "qid": "Q700211",
+   "name": "Berlin-Steglitz",
+   "langs": 21,
+   "why": "type non retenu (quartier de berlin | municipalité rurale)"
+  },
+  {
+   "qid": "Q705353",
+   "name": "Max Schmeling-Halle",
+   "langs": 21,
+   "why": "type non retenu (salle de spectacles polyvalente | piste d'athlétisme)"
+  },
+  {
+   "qid": "Q99633",
+   "name": "Berliner Verkehrsbetriebe",
+   "langs": 20,
+   "why": "type non retenu (entreprise de transport | entreprise)"
+  },
+  {
+   "qid": "Q658078",
+   "name": "Chambre des seigneurs",
+   "langs": 20,
+   "why": "type non retenu (assemblée nobiliaire)"
+  },
+  {
+   "qid": "Q9169094",
+   "name": "Lichtenberg (Quartier de Berlin)",
+   "langs": 20,
+   "why": "type non retenu (quartier de berlin)"
+  }
+ ]
+}

@@ -62,7 +62,10 @@ export function catalogPhoto(placeId: string): PlacePhoto | null {
 
 /** Ce que le téléphone sait déjà pour un lieu, sans réseau (`undefined` : jamais demandé). */
 export function knownPlacePhoto(place: Pick<Place, 'id' | 'source' | 'wikidata' | 'commonsFile'>): PlacePhoto | null | undefined {
-  if (place.source === 'catalog') return catalogPhoto(place.id);
+  if (place.source === 'catalog') {
+    const checked = catalogPhoto(place.id);
+    if (checked || !photoKey(place)) return checked;
+  }
   const key = photoKey(place);
   if (!key) return null;
   const entry = usePlacePhotoCache.getState().entries[key];
@@ -101,7 +104,10 @@ export async function loadPlacePhoto(
   place: Pick<Place, 'id' | 'source' | 'wikidata' | 'commonsFile'>,
   options: { fetcher?: PhotoFetcher } = {},
 ): Promise<PlacePhoto | null> {
-  if (place.source === 'catalog') return catalogPhoto(place.id);
+  if (place.source === 'catalog') {
+    const checked = catalogPhoto(place.id);
+    if (checked || !photoKey(place)) return checked;
+  }
   const key = photoKey(place);
   if (!key) return null;
   const directFile = place.commonsFile ?? null;

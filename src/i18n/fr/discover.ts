@@ -64,6 +64,9 @@ export const discover = {
     a11y: 'Coup de cœur BagaGang : {count} sur 5',
     explain:
       'Les étoiles « Coup de cœur BagaGang » sont une sélection de la rédaction de BagaGang, pas des avis de clients.',
+    fame: 'Lieu célèbre',
+    fameA11y: 'Notoriété : {count} sur 5',
+    explainFame: 'Étoiles : notoriété du lieu dans le monde (source Wikidata), pas des avis de clients.',
     osm: 'Lieu OpenStreetMap · sans note',
   },
 
@@ -204,6 +207,7 @@ export const discover = {
     distanceValue: '{distance} de « {from} »',
     booking: 'Réservation conseillée',
     indicative: 'Horaires et prix indicatifs : vérifiez avant d’y aller.',
+    wikipediaText: 'Texte : Wikipédia, article « {title} » (CC BY-SA 4.0).',
     themes: 'Thèmes',
     whoLikes: 'Dans les goûts de',
     nobodyYet: 'Ne correspond encore aux goûts de personne.',

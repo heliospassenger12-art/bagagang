@@ -1,0 +1,1063 @@
+{
+ "key": "rome",
+ "name": "Rome",
+ "aliases": [
+  "rome",
+  "roma"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  41.8887,
+  12.4866
+ ],
+ "wikidata": "Q220",
+ "radiusKm": 7,
+ "handWritten": 94,
+ "places": [
+  {
+   "qid": "Q159884",
+   "name": "Stade olympique de Rome",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 41.93389,
+   "lon": 12.45472,
+   "langs": 73,
+   "stars": 4,
+   "type": "stade olympique | stade de football | stade de rugby à xv",
+   "wikidataDescription": "stade italien",
+   "frwiki": "Stade olympique de Rome",
+   "image": "Stadio Olimpico (Roma, ITA).jpg",
+   "description": "Le stade olympique de Rome (en italien : stadio olimpico di Roma) est un stade construit en 1953 au cœur du Foro Italico au Nord de Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q192784",
+   "name": "Colonne Trajane",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.89583,
+   "lon": 12.48417,
+   "langs": 54,
+   "stars": 3,
+   "type": "colonne de la victoire | site archéologique",
+   "wikidataDescription": "colonne célébrant les victoires romaines",
+   "frwiki": "Colonne Trajane",
+   "image": "Trajan column (Rome) September 2015-2.jpg",
+   "description": "La colonne Trajane (en latin : Columna Traiani) est une colonne triomphale romaine située sur le forum de Trajan à Rome. Elle mesure 40 mètres de hauteur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q223079",
+   "name": "Palais du Quirinal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.9,
+   "lon": 12.4875,
+   "langs": 51,
+   "stars": 3,
+   "type": "palazzo | palais urbain | palais présidentiel | palais royal",
+   "wikidataDescription": "résidence officielle du président de l'Italie",
+   "frwiki": "Palais du Quirinal",
+   "image": "Quirinale palazzo e obelisco con dioscuri Roma.jpg",
+   "description": "Le palais du Quirinal (en italien : Palazzo del Quirinale) est un palais romain, qui se trouve sur la colline du Quirinal et qui fait face à la place du même nom, à Rome. Il est situé à l'intérieur du complexe de rues connu sous le nom de Trident.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q211233",
+   "name": "Esquilin",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 41.89556,
+   "lon": 12.49667,
+   "langs": 50,
+   "stars": 3,
+   "type": "colline",
+   "wikidataDescription": "une des sept collines de Rome",
+   "frwiki": "Esquilin",
+   "image": "Esquilino - tempio di Minerva medica - Horti liciniani 2059.JPG",
+   "description": "L'Esquilin (en latin : Esquilinus ou Exquilinus) est l'une des sept collines de Rome, située à l'est du centre historique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5786",
+   "name": "Arc de Constantin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.88983,
+   "lon": 12.49061,
+   "langs": 48,
+   "stars": 3,
+   "type": "site archéologique | bien immobilier | arc de triomphe",
+   "wikidataDescription": "arc de triomphe à Rome",
+   "frwiki": "Arc de Constantin",
+   "image": "Arch of Constantine (Rome) - South side, from Via triumphalis.jpg",
+   "description": "L’arc de Constantin est un arc de triomphe à Rome, situé entre le Colisée et le Palatin. Il se trouve de nos jours dans le rione du Celio, l'ancienne route des triomphes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q625149",
+   "name": "Mur d'Aurélien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.87329,
+   "lon": 12.49896,
+   "langs": 46,
+   "stars": 3,
+   "type": "muraille | site archéologique | bien immobilier | rempart de ville",
+   "wikidataDescription": "enceinte fortifiée antique protégeant la ville de Rome",
+   "frwiki": "Mur d'Aurélien",
+   "image": "Celio - le mura tra porta san Sebastiano e porta Ardeatina 1974.JPG",
+   "description": "Le mur d'Aurélien (en latin : Muri Aureliani, littéralement « les murs d'Aurélien ») est une enceinte fortifiée construite de 271 à 282 afin de protéger la ville de Rome, capitale de l'Empire romain, à une époque où l'insécurité a mis fin à la période de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q216104",
+   "name": "Cælius",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 41.88359,
+   "lon": 12.49499,
+   "langs": 44,
+   "stars": 3,
+   "type": "colline",
+   "wikidataDescription": "une des sept collines de Rome",
+   "frwiki": "Cælius",
+   "image": "Caelian Hill.jpg",
+   "description": "Le Cælius (en latin : Caelianus ou Caelius Mons ; en italien : Celio) est une des sept collines de Rome et se situe au sud-est du centre historique de Rome, dans l'actuel rione de Celio.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q719794",
+   "name": "Église du Gesù",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.89583,
+   "lon": 12.47972,
+   "langs": 41,
+   "stars": 3,
+   "type": "église jésuite | église catholique | église",
+   "wikidataDescription": "église à Rome en Italie, église mère de la Compagnie de Jésus (Jésuites), chef d’œuvre de la Contre-Réforme ayant servi de modèle à tous les édifices des Jésuites de par le monde",
+   "frwiki": "Église du Gesù de Rome",
+   "image": "Jesus Church.jpg",
+   "description": "L'église du Gesù (en italien, chiesa del Gesù) ou église de Jésus, église du Saint-Nom-de-Jésus, est un édifice religieux catholique de Rome, situé près de la piazza Venezia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q770847",
+   "name": "Mausolée d'Auguste",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.90611,
+   "lon": 12.47639,
+   "langs": 38,
+   "stars": 3,
+   "type": "site archéologique | mausolée romain",
+   "wikidataDescription": "mausolée situé à Campo Marzio en Italie",
+   "frwiki": "Mausolée d'Auguste",
+   "image": "Photographs of the Mausoleum of Augustus 14 (cropped).jpg",
+   "description": "Le mausolée d'Auguste est un monument funéraire construit à partir de 28 av. J.-C. par Auguste — alors appelé Imperator Caesar Divi Filius Octavianus — pour lui-même et les membres de la famille impériale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15124814",
+   "name": "Piazza di Spagna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.90595,
+   "lon": 12.48206,
+   "langs": 38,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Rome, Italie",
+   "frwiki": "Piazza di Spagna",
+   "image": "Scalinata della Trinità dei Monti.jpg",
+   "description": "La place d'Espagne (piazza di Spagna, en italien) est l'une des principales places piétonnes touristiques du centre historique de Rome en Italie, située dans le quartier des boutiques de luxe de Rome, avec les via Condotti, via del Corso, via Borgognona,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q753791",
+   "name": "Temple de Vesta",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.89171,
+   "lon": 12.48621,
+   "langs": 38,
+   "stars": 3,
+   "type": "temple romain | site archéologique | structure archéologique romaine | temple",
+   "wikidataDescription": "temple de Rome, Italie",
+   "frwiki": "Temple de Vesta (Rome)",
+   "image": "Temple of Vesta 3D.jpg",
+   "description": "Le temple de Vesta (en latin : Aedes Vestae) est un temple romain dédié à Vesta situé sur le Forum romain. Ce très ancien petit temple rond aurait été édifié, à Rome, sous le règne de Numa Pompilius, au VIIe siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q281330",
+   "name": "Muraille Servienne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.90167,
+   "lon": 12.50167,
+   "langs": 37,
+   "stars": 3,
+   "type": "muraille | site archéologique",
+   "wikidataDescription": "mur de défense de Rome",
+   "frwiki": "Muraille Servienne",
+   "image": "Servian Wall.JPG",
+   "description": "La muraille Servienne ou mur Servien (en latin Murus Servii Tullii, « mur de Servius Tullius ») ou encore muraille républicaine est une enceinte défensive élevée à partir du VIe siècle av. J.-C. autour des sept collines de Rome et protégeant la ville antique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q738214",
+   "name": "Basilique Saint-Laurent-hors-les-Murs",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.90253,
+   "lon": 12.52055,
+   "langs": 36,
+   "stars": 3,
+   "type": "basilique mineure | église paroissiale | basilique patriarcale",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Basilique Saint-Laurent-hors-les-Murs",
+   "image": "Basilica of Saint Lawrence outside the Walls.jpg",
+   "description": "La basilique Saint-Laurent-hors-les-Murs (basilica di San Lorenzo fuori le mura en italien) est une basilique mineure de Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q848386",
+   "name": "Palais Farnèse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.89469,
+   "lon": 12.47081,
+   "langs": 36,
+   "stars": 3,
+   "type": "palazzo | palais | palais urbain",
+   "wikidataDescription": "palais romain",
+   "frwiki": "Palais Farnèse",
+   "image": "Palais Farnese.jpg",
+   "description": "Le palais Farnèse est un palais de la Haute Renaissance à Rome, situé à Regole, sur la place Farnèse. Il est l'un des édifices les plus importants de la Renaissance italienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q318660",
+   "name": "Basilique Santa Maria in Aracoeli",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.89389,
+   "lon": 12.48333,
+   "langs": 35,
+   "stars": 3,
+   "type": "basilique mineure | église",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Basilique Santa Maria in Aracoeli",
+   "image": "Santa Maria in Aracoeli (Rome) - Facade.jpg",
+   "description": "La basilique Santa Maria in Aracoeli (en français : basilique Sainte-Marie d'Aracœli soit « Sainte Marie de l'autel du ciel ») est une basilique de Rome, située au sommet du Capitole, derrière le monument à Victor-Emmanuel II.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q746102",
+   "name": "Cloaca Maxima",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.88889,
+   "lon": 12.48028,
+   "langs": 35,
+   "stars": 3,
+   "type": "égout | site archéologique | drain",
+   "wikidataDescription": "égout de la Rome antique",
+   "frwiki": "Cloaca Maxima",
+   "image": "040227 tevere16CloacaMaxima.jpg",
+   "description": "La Cloaca Maxima est un long canal, principal égout collecteur de la Rome antique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q622438",
+   "name": "Domus aurea",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.89139,
+   "lon": 12.49528,
+   "langs": 35,
+   "stars": 3,
+   "type": "site archéologique | structure archéologique romaine | palais | villa rustica | objet du musée d'archéologie | musée nat",
+   "wikidataDescription": "palais impérial de la Rome antique",
+   "frwiki": "Domus aurea",
+   "image": "EingangDomusAurea.jpg",
+   "description": "La Domus aurea ou Maison dorée est un immense palais impérial de la Rome antique, construit pour Néron, qui couvrait une partie importante de Rome intra muros sur plusieurs dizaines d'hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1127325",
+   "name": "Pont Milvius",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.93556,
+   "lon": 12.46694,
+   "langs": 35,
+   "stars": 3,
+   "type": "pont en arc par-dessous | pont routier | pont en maçonnerie | pont romain | structure archéologique romaine",
+   "wikidataDescription": "pont romain sur le Tibre",
+   "frwiki": "Pont Milvius",
+   "image": "Ponte Milvio HD.jpg",
+   "description": "Le pont Milvius (en italien ponte Milvio, dans l'usage familier des Romains ponte Mollo ou ponte Molle — littéralement « pont mou » — aussi, en latin : pons Mulvius ou pons Milvius) est un pont romain en arc fortifié-porte de ville du IIe siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q944814",
+   "name": "Théâtre de Pompée",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 41.89528,
+   "lon": 12.47361,
+   "langs": 34,
+   "stars": 3,
+   "type": "site archéologique romain | théâtre romain | bâtiment ou structure détruit",
+   "wikidataDescription": "théâtre antique à Rome",
+   "frwiki": "Théâtre de Pompée",
+   "image": "Theatre of Pompey 3D cut out.png",
+   "description": "Le théâtre de Pompée est un théâtre romain situé au Champ de Mars, à Rome, dans l'actuel rione du Parione, construit par le consul Pompée, « un des grands conquérants de Rome » entre 61 et 55 av. J.-C.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q685940",
+   "name": "Basilique Sainte-Croix-de-Jérusalem",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.88778,
+   "lon": 12.51639,
+   "langs": 33,
+   "stars": 3,
+   "type": "basilique mineure | église",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Basilique Sainte-Croix-de-Jérusalem",
+   "image": "Santa croce di gerusalemme at Night.jpg",
+   "description": "La basilique Sainte-Croix-de-Jérusalem (en latin : Basilica Sanctae Crucis in Hierusalem, en italien : Basilica di Santa Croce in Gerusalemme) est une basilique catholique de Rome. C'est l'une des sept églises de pèlerinage de Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q569253",
+   "name": "Basilique Santa Maria degli Angeli e dei Martiri",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.90306,
+   "lon": 12.49694,
+   "langs": 32,
+   "stars": 3,
+   "type": "église paroissiale | basilique mineure",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Basilique Santa Maria degli Angeli e dei Martiri",
+   "image": "Basilica di Santa Maria degli Angeli e dei Martiri - 22-11-2019.jpg",
+   "description": "La basilique Sainte-Marie-des-Anges-et-des-Martyrs (en italien : basilica Santa Maria degli Angeli e dei Martiri) est une basilique religieuse catholique de Rome, située place de la République, non loin de la gare de Roma Termini.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1229008",
+   "name": "Église et couvent de la Trinité-des-Monts de Rome",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.90625,
+   "lon": 12.48358,
+   "langs": 30,
+   "stars": 3,
+   "type": "église | couvent | église nationale",
+   "wikidataDescription": "église italienne de Rome (IVe arrondissement)",
+   "frwiki": "Église et couvent de la Trinité-des-Monts",
+   "image": "Trinità dei Monti (Rome) - esterno.jpg",
+   "description": "L'église de la Sainte-Trinité-des-Monts (en italien : chiesa della Santissima Trinità dei Monti) de Rome, lieu de culte catholique, est l'une des églises nationales françaises de Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2266081",
+   "name": "Galerie nationale d'art ancien",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.90278,
+   "lon": 12.48953,
+   "langs": 28,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée national italien | istituto museale ad autonomia speciale | musée du ministère ital",
+   "wikidataDescription": "musée d'art in Palazzo Barberini et Palazzo Corsini à Rome, Italie",
+   "frwiki": "Galerie nationale d'Art ancien",
+   "image": "PalaisBarberini-Facade avant du palais.JPG",
+   "description": "La galerie nationale d’Art ancien (en italien : Gallerie nazionali d'Arte antica) est une galerie de peintures fondée en 1895 à Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1492387",
+   "name": "Galerie Nationale d'Art Moderne et Contemporain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.91705,
+   "lon": 12.47998,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée d'art moderne | musée | musée national italien | galerie d'art | istituto museale a",
+   "wikidataDescription": "musée à Rome, Italie",
+   "frwiki": "Galerie nationale d'Art moderne et contemporain",
+   "image": "Galleria nazionale d'arte moderna - Rome, Italy - DSC05142.jpg",
+   "description": "La galerie nationale d'Art moderne et contemporain (en italien : Galleria nazionale d'arte moderna e contemporanea) ou GNAM, est un musée national italien situé dans la villa Borghèse à Rome et ouvert en 1883.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q338523",
+   "name": "Accademia di San Luca",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.90166,
+   "lon": 12.48359,
+   "langs": 22,
+   "stars": 2,
+   "type": "académie | collection d'art | collectif d'artistes | académie nationale | archives | musée d'art | musée d'art moderne |",
+   "wikidataDescription": "société d'artistes en Italie",
+   "frwiki": "Accademia di San Luca",
+   "image": "Acc.San Luca Rop.jpg",
+   "description": "L'académie de Saint-Luc (en italien : Accademia di San Luca) est une institution artistique italienne fondée à Rome en 1577.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15055388",
+   "name": "Musée national étrusque de la villa Giulia",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.91864,
+   "lon": 12.47626,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée national | musée archéologique | musée d'art | musée national italien | istituto museale ad autonomia speciale | m",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Musée national étrusque de la villa Giulia",
+   "image": "Villa Giulia modified.jpg",
+   "description": "Le Musée national étrusque de la villa Giulia (en italien, Museo Nazionale Etrusco di Villa Giulia) est un musée de Rome consacré aux civilisations étrusque et falisque. C'est le plus grand musée étrusque du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1275123",
+   "name": "Musée de la Civilisation romaine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.83152,
+   "lon": 12.47774,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée archéologique",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée de la Civilisation romaine",
+   "image": "Roma EUR Colonnato MCR BW.jpg",
+   "description": "Le musée de la Civilisation romaine (italien : Museo della civiltà romana) est situé à Rome, dans le quartier de l'EUR.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q967948",
+   "name": "Velia",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 41.8911,
+   "lon": 12.4892,
+   "langs": 17,
+   "stars": 2,
+   "type": "colline",
+   "wikidataDescription": "",
+   "frwiki": "Velia (Rome antique)",
+   "image": "Colosseo e Velia - 1880.jpg",
+   "description": "La Velia ou Mons Velia est une petite colline de Rome située entre le Mont Palatin, l'Esquilin et le Forum Romain, vers lequel descend la Via Sacra. La Velia est listée parmi les « sept collines » primitives associées à la fête du Septimontium.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2669644",
+   "name": "Musée d'Art contemporain de Rome",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.91282,
+   "lon": 12.50222,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée d'art | musée d'art moderne",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée d'Art contemporain de Rome",
+   "image": "Macro Rome2.jpg",
+   "description": "Le musée d'Art contemporain de Rome, ou MACRo (Museo di Arte contemporanea di Roma), est un musée municipal d'art contemporain situé près de porta Pia dans le quartier Salario à Rome.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q237",
+   "name": "Vatican",
+   "langs": 277,
+   "why": "déjà dans le catalogue écrit à la main (Musées du Vatican et chapelle Sixtine)"
+  },
+  {
+   "qid": "Q1747689",
+   "name": "Rome antique",
+   "langs": 150,
+   "why": "type non retenu (état historique | civilisation antique | entité temporelle)"
+  },
+  {
+   "qid": "Q10285",
+   "name": "Colisée",
+   "langs": 143,
+   "why": "déjà dans le catalogue écrit à la main (Colisée)"
+  },
+  {
+   "qid": "Q12512",
+   "name": "basilique Saint-Pierre",
+   "langs": 131,
+   "why": "déjà dans le catalogue écrit à la main (Basilique Saint-Pierre)"
+  },
+  {
+   "qid": "Q82151",
+   "name": "Organisation des Nations unies pour l'alimentation et l'agriculture",
+   "langs": 97,
+   "why": "type non retenu (institution spécialisée des nations unies | organisation int)"
+  },
+  {
+   "qid": "Q159583",
+   "name": "Saint-Siège",
+   "langs": 91,
+   "why": "type non retenu (sujet de droit international | siège apostolique | administr)"
+  },
+  {
+   "qid": "Q2943",
+   "name": "chapelle Sixtine",
+   "langs": 87,
+   "why": "déjà dans le catalogue écrit à la main (Musées du Vatican et chapelle Sixtine)"
+  },
+  {
+   "qid": "Q8415",
+   "name": "Jeux olympiques d'été de 1960",
+   "langs": 82,
+   "why": "type non retenu (édition des jeux olympiques d'été | événement sportif intern)"
+  },
+  {
+   "qid": "Q99309",
+   "name": "Panthéon",
+   "langs": 79,
+   "why": "déjà dans le catalogue écrit à la main (Panthéon)"
+  },
+  {
+   "qid": "Q213678",
+   "name": "bibliothèque apostolique vaticane",
+   "langs": 72,
+   "why": "type non retenu (bibliothèque nationale | departments of the roman curia | bu)"
+  },
+  {
+   "qid": "Q180212",
+   "name": "Forum Romain",
+   "langs": 68,
+   "why": "déjà dans le catalogue écrit à la main (Forum romain)"
+  },
+  {
+   "qid": "Q34925",
+   "name": "Capitole",
+   "langs": 67,
+   "why": "déjà dans le catalogue écrit à la main (Place du Capitole)"
+  },
+  {
+   "qid": "Q15119",
+   "name": "province de Rome",
+   "langs": 67,
+   "why": "type non retenu (province de l'italie | ancienne province d'italie)"
+  },
+  {
+   "qid": "Q185382",
+   "name": "fontaine de Trevi",
+   "langs": 66,
+   "why": "déjà dans le catalogue écrit à la main (Fontaine de Trevi)"
+  },
+  {
+   "qid": "Q182955",
+   "name": "musées du Vatican",
+   "langs": 64,
+   "why": "déjà dans le catalogue écrit à la main (Musées du Vatican et chapelle Sixtine)"
+  },
+  {
+   "qid": "Q83425",
+   "name": "place Saint-Pierre",
+   "langs": 63,
+   "why": "déjà dans le catalogue écrit à la main (Basilique Saint-Pierre)"
+  },
+  {
+   "qid": "Q214195",
+   "name": "Istituto nazionale di statistica",
+   "langs": 62,
+   "why": "type non retenu (institut officiel de statistique | entité publique de recher)"
+  },
+  {
+   "qid": "Q200642",
+   "name": "mont Palatin",
+   "langs": 61,
+   "why": "déjà dans le catalogue écrit à la main (Mont Palatin)"
+  },
+  {
+   "qid": "Q84090",
+   "name": "basilique Saint-Jean-de-Latran",
+   "langs": 61,
+   "why": "déjà dans le catalogue écrit à la main (Saint-Jean-de-Latran)"
+  },
+  {
+   "qid": "Q500242",
+   "name": "La Création d'Adam",
+   "langs": 60,
+   "why": "type non retenu (fresque)"
+  },
+  {
+   "qid": "Q160918",
+   "name": "Opus Dei",
+   "langs": 59,
+   "why": "type non retenu (prélature | prélature personnelle)"
+  },
+  {
+   "qid": "Q19616",
+   "name": "Rai",
+   "langs": 59,
+   "why": "type non retenu (télédiffuseur | société de production)"
+  },
+  {
+   "qid": "Q145093",
+   "name": "palais du Vatican",
+   "langs": 59,
+   "why": "déjà dans le catalogue écrit à la main (Musées du Vatican et chapelle Sixtine)"
+  },
+  {
+   "qid": "Q486382",
+   "name": "château Saint-Ange",
+   "langs": 56,
+   "why": "déjà dans le catalogue écrit à la main (Château Saint-Ange)"
+  },
+  {
+   "qid": "Q235242",
+   "name": "La Pietà",
+   "langs": 56,
+   "why": "type non retenu (sculpture | bien culturel)"
+  },
+  {
+   "qid": "Q215231",
+   "name": "Grand incendie de Rome",
+   "langs": 56,
+   "why": "type non retenu (incendie urbain)"
+  },
+  {
+   "qid": "Q231699",
+   "name": "basilique Saint-Paul-hors-les-Murs",
+   "langs": 55,
+   "why": "déjà dans le catalogue écrit à la main (Saint-Paul-hors-les-Murs)"
+  },
+  {
+   "qid": "Q186282",
+   "name": "basilique Sainte-Marie-Majeure de Rome",
+   "langs": 54,
+   "why": "déjà dans le catalogue écrit à la main (Sainte-Marie-Majeure)"
+  },
+  {
+   "qid": "Q194103",
+   "name": "Aventin",
+   "langs": 51,
+   "why": "déjà dans le catalogue écrit à la main (Jardin des Orangers (Aventin))"
+  },
+  {
+   "qid": "Q207808",
+   "name": "Circus Maximus",
+   "langs": 51,
+   "why": "déjà dans le catalogue écrit à la main (Cirque Maxime)"
+  },
+  {
+   "qid": "Q207896",
+   "name": "Quirinal",
+   "langs": 50,
+   "why": "doublon de Palais du Quirinal"
+  },
+  {
+   "qid": "Q567861",
+   "name": "Le Jugement dernier",
+   "langs": 49,
+   "why": "type non retenu (fresque)"
+  },
+  {
+   "qid": "Q18288160",
+   "name": "ville métropolitaine de Rome Capitale",
+   "langs": 46,
+   "why": "type non retenu (ville métropolitaine | province de l'italie)"
+  },
+  {
+   "qid": "Q841506",
+   "name": "Galerie Borghèse",
+   "langs": 45,
+   "why": "déjà dans le catalogue écrit à la main (Galerie Borghèse)"
+  },
+  {
+   "qid": "Q333906",
+   "name": "musées du Capitole",
+   "langs": 45,
+   "why": "déjà dans le catalogue écrit à la main (Place du Capitole)"
+  },
+  {
+   "qid": "Q463400",
+   "name": "piazza Navona",
+   "langs": 45,
+   "why": "déjà dans le catalogue écrit à la main (Piazza Navona)"
+  },
+  {
+   "qid": "Q642949",
+   "name": "Comités olympiques européens",
+   "langs": 44,
+   "why": "type non retenu (organisation | fédération sportive internationale)"
+  },
+  {
+   "qid": "Q211295",
+   "name": "Forum de Trajan",
+   "langs": 44,
+   "why": "déjà dans le catalogue écrit à la main (Forum romain)"
+  },
+  {
+   "qid": "Q465762",
+   "name": "Groupe du Laocoon",
+   "langs": 44,
+   "why": "type non retenu (sculpture | groupe sculpté)"
+  },
+  {
+   "qid": "Q242839",
+   "name": "champ de Mars",
+   "langs": 43,
+   "why": "type non retenu (terrain)"
+  },
+  {
+   "qid": "Q680634",
+   "name": "Radio Vatican",
+   "langs": 43,
+   "why": "type non retenu (station de radio | radiodiffusion internationale | organisat)"
+  },
+  {
+   "qid": "Q273894",
+   "name": "ordre des frères des écoles pies",
+   "langs": 42,
+   "why": "type non retenu (ordre religieux catholique)"
+  },
+  {
+   "qid": "Q665037",
+   "name": "diocèse de Rome",
+   "langs": 42,
+   "why": "type non retenu (diocèse catholique | archidiocèse métropolitain catholique r)"
+  },
+  {
+   "qid": "Q506234",
+   "name": "monument à Victor-Emmanuel II",
+   "langs": 42,
+   "why": "déjà dans le catalogue écrit à la main (Autel de la Patrie (Vittoriano))"
+  },
+  {
+   "qid": "Q723887",
+   "name": "Arc de Titus",
+   "langs": 42,
+   "why": "doublon de Arc de Constantin"
+  },
+  {
+   "qid": "Q502098",
+   "name": "thermes de Caracalla",
+   "langs": 41,
+   "why": "déjà dans le catalogue écrit à la main (Thermes de Caracalla)"
+  },
+  {
+   "qid": "Q542070",
+   "name": "basilique Saint-Pierre-aux-Liens",
+   "langs": 41,
+   "why": "déjà dans le catalogue écrit à la main (Saint-Pierre-aux-Liens (le Moïse))"
+  },
+  {
+   "qid": "Q339332",
+   "name": "Prémontrés",
+   "langs": 40,
+   "why": "type non retenu (ordre de chanoines réguliers | organisation)"
+  },
+  {
+   "qid": "Q623612",
+   "name": "autel de la paix d'Auguste",
+   "langs": 39,
+   "why": "déjà dans le catalogue écrit à la main (Musée de l’Ara Pacis)"
+  },
+  {
+   "qid": "Q1463845",
+   "name": "sac de Rome",
+   "langs": 38,
+   "why": "type non retenu (sac | pillage)"
+  },
+  {
+   "qid": "Q570431",
+   "name": "Jeux paralympiques d'été de 1960",
+   "langs": 38,
+   "why": "type non retenu (jeux paralympiques d'été | édition d'un événement sportif ré)"
+  },
+  {
+   "qid": "Q848394",
+   "name": "palais de Latran",
+   "langs": 38,
+   "why": "déjà dans le catalogue écrit à la main (Saint-Jean-de-Latran)"
+  },
+  {
+   "qid": "Q162353",
+   "name": "arc de Septime Sévère",
+   "langs": 37,
+   "why": "déjà dans le catalogue écrit à la main (Forum romain)"
+  },
+  {
+   "qid": "Q754485",
+   "name": "Roma Termini",
+   "langs": 37,
+   "why": "type non retenu (gare centrale | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q746112",
+   "name": "L'Osservatore Romano",
+   "langs": 36,
+   "why": "type non retenu (journal)"
+  },
+  {
+   "qid": "Q465627",
+   "name": "sac de Rome",
+   "langs": 36,
+   "why": "type non retenu (siège militaire | sac)"
+  },
+  {
+   "qid": "Q870476",
+   "name": "pont Saint-Ange",
+   "langs": 36,
+   "why": "déjà dans le catalogue écrit à la main (Château Saint-Ange)"
+  },
+  {
+   "qid": "Q319496",
+   "name": "Masters de Rome et Internationaux d'Italie",
+   "langs": 35,
+   "why": "type non retenu (tournoi de tennis récurrent)"
+  },
+  {
+   "qid": "Q1135392",
+   "name": "Musée national romain",
+   "langs": 35,
+   "why": "déjà dans le catalogue écrit à la main (Palais Massimo (musée national romain))"
+  },
+  {
+   "qid": "Q655172",
+   "name": "voie Sacrée",
+   "langs": 35,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q746721",
+   "name": "Temple de Saturne",
+   "langs": 35,
+   "why": "doublon de Temple de Vesta"
+  },
+  {
+   "qid": "Q914255",
+   "name": "Trastevere",
+   "langs": 34,
+   "why": "type non retenu (rioni de rome | quartier)"
+  },
+  {
+   "qid": "Q823685",
+   "name": "basilique de la Minerve",
+   "langs": 34,
+   "why": "déjà dans le catalogue écrit à la main (Santa Maria sopra Minerva)"
+  },
+  {
+   "qid": "Q659138",
+   "name": "théâtre de Marcellus",
+   "langs": 34,
+   "why": "déjà dans le catalogue écrit à la main (Théâtre de Marcellus)"
+  },
+  {
+   "qid": "Q678313",
+   "name": "villa Borghèse",
+   "langs": 34,
+   "why": "déjà dans le catalogue écrit à la main (Parc de la Villa Borghèse)"
+  },
+  {
+   "qid": "Q725404",
+   "name": "pyramide de Cestius",
+   "langs": 34,
+   "why": "déjà dans le catalogue écrit à la main (Pyramide de Cestius)"
+  },
+  {
+   "qid": "Q869513",
+   "name": "église Santa Maria del Popolo",
+   "langs": 34,
+   "why": "déjà dans le catalogue écrit à la main (Piazza del Popolo)"
+  },
+  {
+   "qid": "Q380530",
+   "name": "Temple des Dioscures",
+   "langs": 34,
+   "why": "doublon de Temple de Vesta"
+  },
+  {
+   "qid": "Q806176",
+   "name": "Banque d'Italie",
+   "langs": 33,
+   "why": "type non retenu (banque centrale | banque | entreprise)"
+  },
+  {
+   "qid": "Q592244",
+   "name": "église Sainte-Sabine de Rome",
+   "langs": 33,
+   "why": "déjà dans le catalogue écrit à la main (Roseraie de Rome)"
+  },
+  {
+   "qid": "Q638283",
+   "name": "église Saint-Louis-des-Français",
+   "langs": 33,
+   "why": "déjà dans le catalogue écrit à la main (Saint-Louis-des-Français (Caravage))"
+  },
+  {
+   "qid": "Q938622",
+   "name": "Académie pontificale des sciences",
+   "langs": 33,
+   "why": "type non retenu (académie des sciences | académie pontificale | académie nati)"
+  },
+  {
+   "qid": "Q1136614",
+   "name": "palais Barberini",
+   "langs": 33,
+   "why": "déjà dans le catalogue écrit à la main (Palais Barberini (galeries nationales))"
+  },
+  {
+   "qid": "Q533143",
+   "name": "Caritas Internationalis",
+   "langs": 33,
+   "why": "type non retenu (association caritative | association internationale de fidèl)"
+  },
+  {
+   "qid": "Q844675",
+   "name": "plafond de la chapelle Sixtine",
+   "langs": 33,
+   "why": "type non retenu (plafond peint | cycle de fresques)"
+  },
+  {
+   "qid": "Q545404",
+   "name": "île Tibérine",
+   "langs": 33,
+   "why": "type non retenu (île fluviale)"
+  },
+  {
+   "qid": "Q642958",
+   "name": "Stade National",
+   "langs": 33,
+   "why": "type non retenu (équipement sportif détruit | bâtiment ou structure détruit)"
+  },
+  {
+   "qid": "Q1989744",
+   "name": "Moïse",
+   "langs": 33,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q770797",
+   "name": "Forum d'Auguste",
+   "langs": 32,
+   "why": "déjà dans le catalogue écrit à la main (Forum romain)"
+  },
+  {
+   "qid": "Q1137391",
+   "name": "basilique Sainte-Marie-du-Trastevere",
+   "langs": 32,
+   "why": "déjà dans le catalogue écrit à la main (Santa Maria in Trastevere)"
+  }
+ ]
+}

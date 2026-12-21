@@ -1,0 +1,1082 @@
+{
+ "key": "istanbul",
+ "name": "Istanbul",
+ "aliases": [
+  "istanbul"
+ ],
+ "tz": "Europe/Istanbul",
+ "center": [
+  41.0122,
+  28.976
+ ],
+ "wikidata": "Q406",
+ "radiusKm": 12,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q80541",
+   "name": "Mosquée bleue",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.00539,
+   "lon": 28.97682,
+   "langs": 87,
+   "stars": 4,
+   "type": "mosquée | bâtiment historique",
+   "wikidataDescription": "mosquée d'Istanbul",
+   "frwiki": "Mosquée bleue",
+   "image": "Exterior of Sultan Ahmed I Mosque in Istanbul, Turkey 002.jpg",
+   "description": "La Mosquée bleue ou la mosquée du sultan Ahmet (en turc : Sultan Ahmet Camii ou Sultanahmet Camii) est l'une des mosquées historiques d'Istanbul.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q170495",
+   "name": "Palais de Topkapı",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.013,
+   "lon": 28.984,
+   "langs": 78,
+   "stars": 4,
+   "type": "palais | en construction | musée",
+   "wikidataDescription": "palais d'Istanbul, résidence officielle du sultan ottoman de 1465 à 1853, Turquie",
+   "frwiki": "Palais de Topkapı",
+   "image": "Topkapi Palace Seen From Harem.JPG",
+   "description": "Le palais de Topkapı ou Topkapi (en turc : Topkapı Sarayı [top.kɑ.'pɯ sɑ.ɾɑ.'jɯ], en turc ottoman : طوپقپو سرايى) est un palais d'Istanbul, en Turquie. De 1465 à 1853, il est la résidence de ville, principale et officielle, du sultan ottoman.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q81492",
+   "name": "Nouveau complexe sportif Ali-Sami-Yen",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 41.10339,
+   "lon": 28.991,
+   "langs": 70,
+   "stars": 4,
+   "type": "stade de football",
+   "wikidataDescription": "stade de football situé à Istanbul, Turquie",
+   "frwiki": "Nouveau complexe sportif Ali-Sami-Yen",
+   "image": "Galatasaray Arena North-West Corner.jpg",
+   "description": "Le Rams Park est un stade de football situé dans le district de Sarıyer à Istanbul, en Turquie. L'édifice est le domicile du Galatasaray SK en remplacement de son ancien stade Ali Sami Yen, qui était jugé trop petit pour un club de cette envergure.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q178643",
+   "name": "Mosquée Süleymaniye",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.01611,
+   "lon": 28.96389,
+   "langs": 67,
+   "stars": 4,
+   "type": "mosquée | bâtiment historique",
+   "wikidataDescription": "mosquée ottomane d'Istanbul, Turquie",
+   "frwiki": "Mosquée de Soliman",
+   "image": "SüleymaniyeMosqueIstanbul (cropped).jpg",
+   "description": "La mosquée Süleymaniye ou mosquée de Soliman (en turc Süleymaniye Camii) est une mosquée impériale ottomane d'Istanbul, conçue par l'architecte Sinan pour le sultan Soliman le Magnifique et construite de 1550 à 1557.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4484",
+   "name": "Pont du Bosphore",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.04556,
+   "lon": 29.03403,
+   "langs": 57,
+   "stars": 4,
+   "type": "pont routier | pont suspendu | pont en acier | pont à péage | pont franchissant un bras de mer",
+   "wikidataDescription": "pont à Istanbul",
+   "frwiki": "Pont des Martyrs du 15-Juillet",
+   "image": "Bosphorus Bridge1.JPG",
+   "description": "Le pont du Bosphore (en turc Boğaziçi Köprüsü), aussi appelé premier pont du Bosphore, et depuis le 25 juillet 2016 pont des Martyrs du 15-Juillet (en turc 15. Temmuz Şehitler Köprüsü), est l'un des trois ponts suspendus d'Istanbul, en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q91274",
+   "name": "Tour de Galata",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.02563,
+   "lon": 28.97415,
+   "langs": 57,
+   "stars": 4,
+   "type": "tour | musée",
+   "wikidataDescription": "tour à Istanbul, en Turquie",
+   "frwiki": "Tour de Galata",
+   "image": "Istanbul asv2020-02 img48 Galata Tower.jpg",
+   "description": "La tour de Galata (en turc : Galata Kulesi) est une construction médiévale située à Istanbul dans le quartier de Galata en Turquie. La tour donne ainsi une vue sur Istanbul et comporte également un musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q274141",
+   "name": "Palais de Dolmabahçe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.03944,
+   "lon": 29.00167,
+   "langs": 53,
+   "stars": 3,
+   "type": "palais",
+   "wikidataDescription": "palais à Istanbul, Turquie",
+   "frwiki": "Palais de Dolmabahçe",
+   "image": "Palacio de Dolmabahçe, Estambul, Turquía, 2024-09-29, DD 24.jpg",
+   "description": "Le palais de Dolmabahçe situé à Istanbul, en Turquie, sur le côté européen du Bosphore, a été la résidence du sultan de 1853 à 1922, à l'exception d’une vingtaine d’années, entre 1889 et 1909, où fut utilisé le palais de Yıldız.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q736072",
+   "name": "Place Taksim",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.03694,
+   "lon": 28.98583,
+   "langs": 49,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place à Istanbul, Turquie",
+   "frwiki": "Place Taksim",
+   "image": "Istanbul Taksim.png",
+   "description": "La place Taksim (en turc : Taksim Meydanı) est une vaste place publique d'Istanbul en Turquie. Par extension, Taksim désigne le quartier moderne qui s'étend aux alentours, sur la rive occidentale (européenne) de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q505954",
+   "name": "Grand bazar d'Istanbul",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 41.01058,
+   "lon": 28.96793,
+   "langs": 46,
+   "stars": 3,
+   "type": "bazar | halle",
+   "wikidataDescription": "Bazar à Istanbul, Turquie",
+   "frwiki": "Grand bazar d'Istanbul",
+   "image": "Ворота Beyazıt .jpg",
+   "description": "Le Grand bazar d'Istanbul (en turc : Kapalıçarşı, littéralement « marché couvert ») est un marché couvert situé dans le quartier d'Eminönü dans le district de Fatih à Istanbul. Il est l'un des plus grands et des plus anciens marchés du monde, ouvert en 1455.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q849489",
+   "name": "Saint-Sauveur-in-Chora",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.03111,
+   "lon": 28.93917,
+   "langs": 44,
+   "stars": 3,
+   "type": "église | mosquée | musée | mosquée",
+   "wikidataDescription": "église byzantine d'Istanbul, transformée en mosquée",
+   "frwiki": "Saint-Sauveur-in-Chora",
+   "image": "Chora Church 2024.jpg",
+   "description": "Saint-Sauveur-in-Chora (turc : Kariye Müzesi, Kariye Kilisesi ou Kariye Camii soit « musée de la Chora », « église de la Chora » ou « mosquée de la Chora ») est un des plus beaux exemples d'église byzantine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q848397",
+   "name": "Tour de Léandre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.02111,
+   "lon": 29.00417,
+   "langs": 43,
+   "stars": 3,
+   "type": "phare | lieu d'intérêt | restaurant | monument",
+   "wikidataDescription": "petite île du détroit du Bosphore, au large du district d'Üsküdar à Istanbul",
+   "frwiki": "Tour de Léandre",
+   "image": "Istanbul asv2020-02 img53 Maiden's Tower.jpg",
+   "description": "La tour de Léandre (Leandros) ou tour de la jeune fille (en turc Kız Kulesi), est bâtie sur une petite île du détroit du Bosphore, au large du quartier d'Üsküdar, à Istanbul.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q644677",
+   "name": "Mosquée Şehzade Mehmet",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.01379,
+   "lon": 28.95717,
+   "langs": 42,
+   "stars": 3,
+   "type": "lieu d'intérêt | mosquée du vendredi",
+   "wikidataDescription": "mosquée d'Istanbul",
+   "frwiki": "Mosquée Şehzade Mehmet",
+   "image": "Princova mešita.jpg",
+   "description": "La mosquée Şehzade (Şehzade Camii, en turc) ou mosquée du prince Mehmet est une mosquée impériale ottomane, située dans le quartier Şehzadebaşı (entre Beyazıt et Zeyrek, municipalité de Fatih) sur la troisième colline d'Istanbul en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q369967",
+   "name": "Pont Fatih Sultan Mehmet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.09111,
+   "lon": 29.06139,
+   "langs": 42,
+   "stars": 3,
+   "type": "pont routier | pont suspendu | pont à péage | pont franchissant un bras de mer",
+   "wikidataDescription": "",
+   "frwiki": "Pont Fatih Sultan Mehmet",
+   "image": "Fatih Sultan Mehmet Bridge1.JPG",
+   "description": "Le pont Fatih Sultan Mehmet, aussi appelé second pont du Bosphore (turc : Fatih Sultan Mehmet Köprüsü ou FSM Köprüsü ou 2. Boğaziçi Köprüsü), est un pont suspendu qui relie les continents européen et asiatique sur le détroit du Bosphore à Istanbul, en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q911720",
+   "name": "Mosquée neuve",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.01687,
+   "lon": 28.97214,
+   "langs": 40,
+   "stars": 3,
+   "type": "mosquée | bâtiment historique | külliye",
+   "wikidataDescription": "mosquée dans le quartier d'Eminönü à Istanbul",
+   "frwiki": "Mosquée neuve",
+   "image": "Mezquita Nueva, Estambul, Turquía, 2024-09-29, DD 39-41 HDR.jpg",
+   "description": "La mosquée neuve ou mosquée Nouvelle (turc : Yeni Cami ou Valide Sultan Camii) est une mosquée impériale ottomane située dans le quartier d'Eminönü à Istanbul, en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q216511",
+   "name": "Citerne Basilique",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.0084,
+   "lon": 28.97792,
+   "langs": 39,
+   "stars": 3,
+   "type": "palais | citerne romaine",
+   "wikidataDescription": "ouvrage hydraulique byzantin du VIe siècle",
+   "frwiki": "Citerne Basilique (Yerebatan Sarnıcı)",
+   "image": "Cisterna Basílica, Estambul, Turquía, 2024-09-28, DD 58-60 HDR.jpg",
+   "description": "La Citerne Basilique, aussi connue sous le nom turc Yerebatan Sarnıcı (« la citerne enfouie sous terre »), est une gigantesque citerne souterraine de Constantinople, la capitale de l'Empire byzantin, dont elle est l'un des monuments les plus spectaculaires…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q756189",
+   "name": "Mosquée Fatih",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.01972,
+   "lon": 28.94972,
+   "langs": 39,
+   "stars": 3,
+   "type": "mosquée | bâtiment historique",
+   "wikidataDescription": "mosquée turque",
+   "frwiki": "Mosquée Fatih",
+   "image": "FatihMosque.jpg",
+   "description": "La Mosquée Fatih (en turc : Fatih Camii) ou Mosquée du Conquérant est une mosquée impériale ottomane située dans le district de Fatih (district) en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q81523",
+   "name": "Pont de Galata",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.02,
+   "lon": 28.97306,
+   "langs": 38,
+   "stars": 3,
+   "type": "pont basculant | pont routier",
+   "wikidataDescription": "pont à bascule sur la Corne d'Or à Istanbul, Turquie",
+   "frwiki": "Pont de Galata",
+   "image": "Galata Bridge From Tower.JPG",
+   "description": "Le pont de Galata (en turc : Galata Köprüsü) est un pont d'Istanbul en Turquie. Il enjambe la Corne d'Or.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q636978",
+   "name": "Musée archéologique d'Istanbul",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.01167,
+   "lon": 28.98139,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée archéologique | musée national",
+   "wikidataDescription": "musée d'archéologie à Instanbul, Turquie",
+   "frwiki": "Musée archéologique d'Istanbul",
+   "image": "Istanbularcheology.jpg",
+   "description": "Le musée archéologique d'Istanbul (en turc, İstanbul Arkeoloji Müzesi) est un musée archéologique situé dans le district d'Eminönü à Istanbul, en Turquie, près du parc Gülhane, dans la première cour du palais de Topkapı.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q911734",
+   "name": "Palais de Yıldız",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.0494,
+   "lon": 29.0111,
+   "langs": 34,
+   "stars": 3,
+   "type": "palais",
+   "wikidataDescription": "palais à Istanbul, Turquie",
+   "frwiki": "Palais de Yıldız",
+   "image": "İstanbul 5716.jpg",
+   "description": "Le palais de Yıldız est un ensemble de constructions d'époque ottomane, notamment des pavillons et autres villas, situé à Istanbul en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q90801",
+   "name": "Rumeli Hisarı",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.08472,
+   "lon": 29.05611,
+   "langs": 34,
+   "stars": 3,
+   "type": "château fort | musée",
+   "wikidataDescription": "forteresse ottomane à Istanbul (15e siècle)",
+   "frwiki": "Rumeli Hisarı",
+   "image": "Twierdza Rumeli Istambuł RB1.jpg",
+   "description": "Rumeli Hisarı est une forteresse située au nord du quartier de Bebek à Istanbul, en Turquie. Elle a donné le nom au quartier qui l'entoure sur une colline de la partie rouméliote du Bosphore.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q952924",
+   "name": "Aqueduc de Valens",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.01603,
+   "lon": 28.95548,
+   "langs": 33,
+   "stars": 3,
+   "type": "aqueduc romain | patrimoine conservé",
+   "wikidataDescription": "",
+   "frwiki": "Aqueduc de Valens",
+   "image": "Unkapanı -İstanbul - panoramio.jpg",
+   "description": "L’aqueduc de Valens est un aqueduc romain, principale source d’approvisionnement en eau de Constantinople (aujourd’hui Istanbul en Turquie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q668641",
+   "name": "Bazar aux épices",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 41.01639,
+   "lon": 28.97056,
+   "langs": 33,
+   "stars": 3,
+   "type": "bazar",
+   "wikidataDescription": "marché couvert situé dans le quartier d'Eminönü, district de Fatih, Istanbul",
+   "frwiki": "Bazar aux épices",
+   "image": "Spice Bazaar Istanbul Feb 2020, img 2.jpg",
+   "description": "Le Bazar aux épices ou Marché aux épices, appelé également Marché égyptien (en turc : Mısır Çarşısı) est un marché couvert situé dans le quartier d'Eminönü dans le district de Fatih à Istanbul. Après le Grand Bazar, c'est le deuxième marché couvert d'Istanbul.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q794349",
+   "name": "Palais de Beylerbeyi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.0426,
+   "lon": 29.0399,
+   "langs": 33,
+   "stars": 3,
+   "type": "palais | site historique",
+   "wikidataDescription": "palais situé dans le quartier de Beylerbeyi, Istanbul",
+   "frwiki": "Palais de Beylerbeyi",
+   "image": "Bosfor B17-35.jpg",
+   "description": "Le palais de Beylerbeyi (en turc : Beylerbeyi Sarayı) est un palais situé dans le quartier de Beylerbeyi, au nord du pont du Bosphore, sur la rive asiatique d'Istanbul en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q81650",
+   "name": "Anadolu Hisarı",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.08214,
+   "lon": 29.06703,
+   "langs": 32,
+   "stars": 3,
+   "type": "fortification | musée",
+   "wikidataDescription": "forteresse ottomane à Istanbul (14e siècle)",
+   "frwiki": "Anadolu Hisarı",
+   "image": "Anadolu Hisarı in 2024 (cropped).jpg",
+   "description": "Anadolu Hisarı (Château de l'Anatolie) est une forteresse située à Istanbul, Turquie sur le côté asiatique du Bosphore, qui donne son nom au quartier autour de lui.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q525939",
+   "name": "Musée des Arts turcs et islamiques",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.00628,
+   "lon": 28.97456,
+   "langs": 28,
+   "stars": 2,
+   "type": "bâtiment de musée | musée national | musée",
+   "wikidataDescription": "",
+   "frwiki": "Musée des Arts turcs et islamiques",
+   "image": "Turkish and Islamic Arts Museum 01.jpg",
+   "description": "Le Musée des Arts turcs et islamiques (en turc : Türk ve İslam Eserleri Müzesi) est un musée situé sur la place Sultanahmet dans le district de Fatih d'Istanbul, en Turquie. Fondé en 1914, il a été le premier musée d'art islamique de l'Empire ottoman.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15961492",
+   "name": "Musée de l'innocence",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.03093,
+   "lon": 28.97982,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée | musée privé",
+   "wikidataDescription": "musée situé dans le quartier Çukurcuma, district de Beyoğlu, Istanbul, Turquie",
+   "frwiki": "Musée de l'innocence (musée)",
+   "image": "The Museum of Innocence.jpg",
+   "description": "Le Musée de l'Innocence (en turc : Masumiyet Müzesi) est un musée situé dans le quartier Çukurcuma du quartier de Beyoğlu à Istanbul, en Turquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1560106",
+   "name": "Parc Gülhane",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 41.01222,
+   "lon": 28.98,
+   "langs": 26,
+   "stars": 2,
+   "type": "jardin public",
+   "wikidataDescription": "parc urbain situé à Istanbul, en Turquie",
+   "frwiki": "Parc Gülhane",
+   "image": "Topkapi2.JPG",
+   "description": "Le parc Gülhane (en turc : Gülhane parkı, « parc de la roseraie » en français) est un parc urbain historique du district d'Eminönü d'Istanbul, en Turquie. Il est situé sur les terres et en lisière du palais de Topkapı.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1662392",
+   "name": "Musée Pera",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.03181,
+   "lon": 28.97519,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée d'art | musée privé",
+   "wikidataDescription": "galerie d'art et musée privé d’Istanbul",
+   "frwiki": "Musée Pera",
+   "image": "Istanbul Beyoglu Pera museum.jpg",
+   "description": "Le musée Pera (en turc : Pera Müzesi) est une galerie d'art et un musée privé d’Istanbul, fondé en 2005 par la « Fondation Suna et İnan Kıraç », Suna Kıraç étant la benjamine des enfants du magnat de l'automobile, Vehbi Koç (İnan Kıraç est son époux).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1463961",
+   "name": "Musée d'art moderne d'Istanbul",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.026,
+   "lon": 28.98294,
+   "langs": 23,
+   "stars": 2,
+   "type": "musée d'art | galerie d'art",
+   "wikidataDescription": "musée en Turquie",
+   "frwiki": "Musée d'Art moderne d'Istanbul",
+   "image": "Outside view of the Istanbul Modern, 2022.jpg",
+   "description": "Le musée d'art moderne d'Istanbul (Istanbul Modern) (en turc : İstanbul Modern Sanat Müzesi) est un musée d'art contemporain situé à Istanbul en Turquie. Inauguré le 11 décembre 2004, le musée met principalement en valeur les œuvres d'artistes turcs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6048634",
+   "name": "Parc Gezi",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 41.03833,
+   "lon": 28.98694,
+   "langs": 23,
+   "stars": 2,
+   "type": "jardin public",
+   "wikidataDescription": "",
+   "frwiki": "Parc Gezi",
+   "image": "İstanbul - Taksim Gezi Parkı - Mart 2013 - r7.JPG",
+   "description": "Le parc Gezi (en turc, Gezi signifie « promenade ») est un parc urbain d'Istanbul situé dans le quartier de Taksim. Sa suppression est envisagée par le projet de piétonnisation de la place Taksim et engendre un mouvement protestataire.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q12506",
+   "name": "Sainte-Sophie",
+   "langs": 141,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q16869",
+   "name": "Constantinople",
+   "langs": 124,
+   "why": "type non retenu (ville | entité territoriale administrative | ville antique)"
+  },
+  {
+   "qid": "Q6601875",
+   "name": "Fenerbahçe Istanbul",
+   "langs": 88,
+   "why": "type non retenu (club de football)"
+  },
+  {
+   "qid": "Q160077",
+   "name": "chute de Constantinople",
+   "langs": 80,
+   "why": "type non retenu (siège militaire | bataille | conquête militaire)"
+  },
+  {
+   "qid": "Q23725",
+   "name": "Byzance",
+   "langs": 77,
+   "why": "type non retenu (ville antique | polis)"
+  },
+  {
+   "qid": "Q25906338",
+   "name": "tentative de coup d'État de 2016 en Turquie",
+   "langs": 70,
+   "why": "type non retenu (tentative de coup d'état)"
+  },
+  {
+   "qid": "Q211004",
+   "name": "patriarcat œcuménique de Constantinople",
+   "langs": 67,
+   "why": "type non retenu (patriarcat orthodoxe)"
+  },
+  {
+   "qid": "Q192964",
+   "name": "Université d'Istanbul",
+   "langs": 60,
+   "why": "type non retenu (université publique | éditeur en accès libre)"
+  },
+  {
+   "qid": "Q179839",
+   "name": "Corne d'Or",
+   "langs": 59,
+   "why": "type non retenu (ria | district | quartier)"
+  },
+  {
+   "qid": "Q932886",
+   "name": "Kadıköy",
+   "langs": 56,
+   "why": "type non retenu (municipalité | petite ville | district de turquie | ville)"
+  },
+  {
+   "qid": "Q10150",
+   "name": "Concours Eurovision de la chanson 2004",
+   "langs": 55,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
+   "qid": "Q732923",
+   "name": "Fatih",
+   "langs": 55,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q326339",
+   "name": "Üsküdar",
+   "langs": 54,
+   "why": "type non retenu (municipalité | petite ville | ville)"
+  },
+  {
+   "qid": "Q459495",
+   "name": "Beşiktaş",
+   "langs": 54,
+   "why": "type non retenu (municipalité | petite ville | district de turquie | ville)"
+  },
+  {
+   "qid": "Q596850",
+   "name": "Organisation des États turciques",
+   "langs": 54,
+   "why": "type non retenu (organisation internationale | état proposé | organisation in)"
+  },
+  {
+   "qid": "Q217411",
+   "name": "Beyoğlu",
+   "langs": 52,
+   "why": "type non retenu (district de turquie | quartier)"
+  },
+  {
+   "qid": "Q387548",
+   "name": "hippodrome de Constantinople",
+   "langs": 47,
+   "why": "type non retenu (hippodrome antique)"
+  },
+  {
+   "qid": "Q28094271",
+   "name": "attentat du 1er janvier 2017 à Istanbul",
+   "langs": 47,
+   "why": "type non retenu (fusillade de masse | attaque terroriste | massacre)"
+  },
+  {
+   "qid": "Q27900",
+   "name": "siège de Constantinople",
+   "langs": 45,
+   "why": "type non retenu (siège militaire | bataille)"
+  },
+  {
+   "qid": "Q337381",
+   "name": "Chalcédoine",
+   "langs": 44,
+   "why": "type non retenu (ville antique | polis)"
+  },
+  {
+   "qid": "Q497844",
+   "name": "Marmaray",
+   "langs": 44,
+   "why": "type non retenu (service de transport ferroviaire | réseau de trains de banli)"
+  },
+  {
+   "qid": "Q791567",
+   "name": "Bayrampaşa",
+   "langs": 41,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q89917",
+   "name": "murailles de Constantinople",
+   "langs": 40,
+   "why": "type non retenu (muraille | rempart de ville)"
+  },
+  {
+   "qid": "Q752528",
+   "name": "Bakırköy",
+   "langs": 40,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q390637",
+   "name": "Şişli",
+   "langs": 40,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q501817",
+   "name": "Galata",
+   "langs": 40,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q934470",
+   "name": "pogrom d'Istanbul",
+   "langs": 39,
+   "why": "type non retenu (pogrom)"
+  },
+  {
+   "qid": "Q399482",
+   "name": "siège de Constantinople",
+   "langs": 37,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q1750892",
+   "name": "siège de Constantinople",
+   "langs": 37,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q570826",
+   "name": "Gaziosmanpaşa",
+   "langs": 37,
+   "why": "type non retenu (municipalité | petite ville)"
+  },
+  {
+   "qid": "Q334924",
+   "name": "Ümraniye",
+   "langs": 36,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q197095",
+   "name": "Zeytinburnu",
+   "langs": 36,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q344348",
+   "name": "avenue Istiklal",
+   "langs": 36,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q932166",
+   "name": "Güngören",
+   "langs": 35,
+   "why": "type non retenu (municipalité | municipalité | petite ville | district de tur)"
+  },
+  {
+   "qid": "Q284489",
+   "name": "Kâğıthane",
+   "langs": 35,
+   "why": "type non retenu (municipalité | petite ville | district de turquie)"
+  },
+  {
+   "qid": "Q312268",
+   "name": "siège de Constantinople",
+   "langs": 33,
+   "why": "type non retenu (siège militaire | bataille)"
+  },
+  {
+   "qid": "Q1767191",
+   "name": "Eminönü",
+   "langs": 33,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q673073",
+   "name": "Eyüp",
+   "langs": 32,
+   "why": "type non retenu (municipalité | petite ville)"
+  },
+  {
+   "qid": "Q22039066",
+   "name": "attentat du 12 janvier 2016 à Istanbul",
+   "langs": 31,
+   "why": "type non retenu (attentat-suicide à la bombe | tuerie de masse)"
+  },
+  {
+   "qid": "Q115193912",
+   "name": "attentat d'Istanbul de 2022",
+   "langs": 31,
+   "why": "type non retenu (attentat à la bombe | attaque terroriste)"
+  },
+  {
+   "qid": "Q5411040",
+   "name": "tunnel Eurasia",
+   "langs": 31,
+   "why": "type non retenu (tunnel routier | tunnel sous-marin)"
+  },
+  {
+   "qid": "Q2249546",
+   "name": "Ortaköy",
+   "langs": 30,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q586568",
+   "name": "église des Saints-Apôtres",
+   "langs": 29,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q387264",
+   "name": "Tünel",
+   "langs": 29,
+   "why": "type non retenu (ligne de funiculaire | gare ferroviaire | bâtiment historiqu)"
+  },
+  {
+   "qid": "Q1346546",
+   "name": "église Saint-Georges d'Istanbul",
+   "langs": 29,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q253182",
+   "name": "Sancaktepe",
+   "langs": 28,
+   "why": "type non retenu (municipalité | district de turquie)"
+  },
+  {
+   "qid": "Q308162",
+   "name": "Abdi İpekçi Arena",
+   "langs": 27,
+   "why": "type non retenu (salle de spectacles polyvalente)"
+  },
+  {
+   "qid": "Q800973",
+   "name": "Haydarpasa",
+   "langs": 27,
+   "why": "type non retenu (gare centrale | gare ferroviaire | gare ou arrêt de transpor)"
+  },
+  {
+   "qid": "Q751820",
+   "name": "stade BJK İnönü",
+   "langs": 26,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q545383",
+   "name": "Patriarcat arménien de Constantinople",
+   "langs": 26,
+   "why": "type non retenu (patriarcat | bâtiment historique)"
+  },
+  {
+   "qid": "Q700886",
+   "name": "siège de Constantinople",
+   "langs": 26,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q27988528",
+   "name": "attentat d'Istanbul du 10 décembre 2016",
+   "langs": 26,
+   "why": "type non retenu (attentat à la voiture piégée | attentat-suicide à la bombe)"
+  },
+  {
+   "qid": "Q1306571",
+   "name": "Koç Holding",
+   "langs": 25,
+   "why": "type non retenu (entreprise | entreprise | société anonyme avec appel public )"
+  },
+  {
+   "qid": "Q48898",
+   "name": "Levent",
+   "langs": 25,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q815167",
+   "name": "guerre entre Rus' et Byzantins",
+   "langs": 25,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q1140926",
+   "name": "Sinan Erdem Dome",
+   "langs": 25,
+   "why": "type non retenu (installation sportive)"
+  },
+  {
+   "qid": "Q985842",
+   "name": "Phanar",
+   "langs": 24,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q800974",
+   "name": "Sirkeci",
+   "langs": 24,
+   "why": "type non retenu (gare centrale | gare ferroviaire | gare ou arrêt de transpor)"
+  },
+  {
+   "qid": "Q23288674",
+   "name": "attentat d'Istanbul de mars 2016",
+   "langs": 23,
+   "why": "type non retenu (attentat-suicide à la bombe)"
+  },
+  {
+   "qid": "Q1264908",
+   "name": "bataille de Chrysopolis",
+   "langs": 23,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q767844",
+   "name": "siège de Constantinople",
+   "langs": 22,
+   "why": "type non retenu (siège militaire | bataille)"
+  },
+  {
+   "qid": "Q2704902",
+   "name": "bibliothèque impériale de Constantinople",
+   "langs": 22,
+   "why": "type non retenu (libraries in the ancient world | bibliothèque)"
+  },
+  {
+   "qid": "Q48796",
+   "name": "Balat",
+   "langs": 22,
+   "why": "type non retenu (mahalle | quartier)"
+  },
+  {
+   "qid": "Q2706262",
+   "name": "Karaköy",
+   "langs": 21,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q595289",
+   "name": "Çiçek Pasajı",
+   "langs": 21,
+   "why": "type non retenu (galleria)"
+  },
+  {
+   "qid": "Q1187329",
+   "name": "Milion",
+   "langs": 20,
+   "why": "type non retenu (système géodésique | borne routière | ruine | tétrapyle)"
+  },
+  {
+   "qid": "Q1050148",
+   "name": "Maslak",
+   "langs": 20,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q924603",
+   "name": "hôtel Pera Palace",
+   "langs": 20,
+   "why": "type non retenu (hôtel)"
+  },
+  {
+   "qid": "Q334778",
+   "name": "Ülker Sports Arena",
+   "langs": 20,
+   "why": "type non retenu (installation sportive)"
+  },
+  {
+   "qid": "Q123751",
+   "name": "Aksaray",
+   "langs": 20,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q1755906",
+   "name": "palais de Küçüksu",
+   "langs": 20,
+   "why": "type non retenu (bâtiment)"
+  },
+  {
+   "qid": "Q813531",
+   "name": "Bebek",
+   "langs": 19,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q251601",
+   "name": "Nişantaşı",
+   "langs": 19,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q1070800",
+   "name": "stade Ali-Sami-Yen",
+   "langs": 18,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q1095321",
+   "name": "Arnavutköy",
+   "langs": 18,
+   "why": "type non retenu (mahalle)"
+  },
+  {
+   "qid": "Q3663028",
+   "name": "Palais Feriye",
+   "langs": 18,
+   "why": "type non retenu (structure architecturale)"
+  },
+  {
+   "qid": "Q1749015",
+   "name": "quartier des Blachernes",
+   "langs": 17,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q2742323",
+   "name": "siège de Constantinople",
+   "langs": 17,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q24391822",
+   "name": "attentat d'Istanbul du 7 juin 2016",
+   "langs": 17,
+   "why": "type non retenu (attentat-suicide à la bombe)"
+  },
+  {
+   "qid": "Q726288",
+   "name": "Fenerbahçe",
+   "langs": 16,
+   "why": "type non retenu (mahalle)"
+  }
+ ]
+}

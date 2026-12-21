@@ -1,0 +1,1082 @@
+{
+ "key": "madrid",
+ "name": "Madrid",
+ "aliases": [
+  "madrid"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  40.4333,
+  -3.6833
+ ],
+ "wikidata": "Q2807",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q164027",
+   "name": "Bernabéu",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 40.45306,
+   "lon": -3.68835,
+   "langs": 79,
+   "stars": 4,
+   "type": "stade multifonction | stade",
+   "wikidataDescription": "stade de football situé à Madrid",
+   "frwiki": "Bernabéu",
+   "image": "Estadio Santiago Bernabéu Madrid.jpg",
+   "description": "Le stade Bernabéu (anciennement Stade Santiago Bernabéu) est un stade de football situé à Madrid, en Espagne. Inauguré le 14 décembre 1947 et propriété du Real Madrid, sa capacité est depuis 2024 de 83 186 places.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q160112",
+   "name": "Musée du Prado",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.41389,
+   "lon": -3.69222,
+   "langs": 78,
+   "stars": 4,
+   "type": "musée d'art | musée national | organisation | destination touristique",
+   "wikidataDescription": "musée d'art à Madrid (Espagne)",
+   "frwiki": "Musée du Prado",
+   "image": "Museo del Prado 2016 (25185969599).jpg",
+   "description": "Le musée du Prado (en espagnol : Museo Nacional del Prado) à Madrid (Espagne) est l'une des plus grandes et des plus importantes pinacothèques du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q460889",
+   "name": "Musée national centre d'art Reina Sofía",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.40857,
+   "lon": -3.694,
+   "langs": 46,
+   "stars": 3,
+   "type": "musée d'art | musée national | monument | ancien hôpital | centre des arts",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée national centre d'art Reina Sofía",
+   "image": "MNCARS 05.jpg",
+   "description": "Le musée national centre d'art Reina Sofía (en espagnol, Museo Nacional Centro de Arte Reina Sofía, abrégé en MNCARS), appelé simplement le « Reina Sofia » est un musée national espagnol d’art moderne et contemporain situé à Madrid, qui couvre la période…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q171517",
+   "name": "Palais royal de Madrid",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.41795,
+   "lon": -3.71431,
+   "langs": 44,
+   "stars": 3,
+   "type": "palais royal | monument | palais | résidence officielle | musée | palais urbain",
+   "wikidataDescription": "résidence officielle du roi d'Espagne",
+   "frwiki": "Palais royal de Madrid",
+   "image": "Palacio Real de Madrid Julio 2016 (cropped).jpg",
+   "description": "Le palais royal de Madrid (Palacio Real de Madrid) est la résidence officielle du roi d'Espagne. Les rois actuels n'y résident pas, demeurant plutôt au palais de la Zarzuela. Le palais royal est utilisé pour des fonctions protocolaires.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q849711",
+   "name": "Cathédrale de l'Almudena",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.41556,
+   "lon": -3.71444,
+   "langs": 43,
+   "stars": 3,
+   "type": "cathédrale catholique",
+   "wikidataDescription": "cathédrale catholique romaine à Madrid, Espagne",
+   "frwiki": "Cathédrale de l'Almudena",
+   "image": "Almudena 2022 - overview.jpg",
+   "description": "La cathédrale Sainte-Marie-Royale de l'Almudena (en espagnol : catedral de Santa María la Real de la Almudena) est la toute récente cathédrale de Madrid, capitale du royaume d'Espagne, construite face au palais royal au cours du XXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11993457",
+   "name": "Académie royale espagnole",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.41502,
+   "lon": -3.69091,
+   "langs": 42,
+   "stars": 3,
+   "type": "régulateur de langue | académie nationale | académie des sciences | collection | musée",
+   "wikidataDescription": "autorité normative de la langue espagnole",
+   "frwiki": "Académie royale espagnole",
+   "image": "Fachada de la Real Academia Española.jpg",
+   "description": "L'Académie royale espagnole (en espagnol : Real Academia Española, RAE) est une institution dont la tâche consiste à normaliser la langue espagnole.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q176251",
+   "name": "Musée Thyssen-Bornemisza",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.41604,
+   "lon": -3.69493,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée d'art | musée",
+   "wikidataDescription": "musée d'art près du Prado, à Madrid",
+   "frwiki": "Musée Thyssen-Bornemisza",
+   "image": "Site of the Retiro and the Prado in Madrid 49 (29684554308).jpg",
+   "description": "Le musée national Thyssen-Bornemisza est un musée d'art ancien, moderne et contemporain situé à Madrid (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1123493",
+   "name": "Plaza Mayor de Madrid",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.41546,
+   "lon": -3.70738,
+   "langs": 37,
+   "stars": 3,
+   "type": "destination touristique | place entourée de bâtiments",
+   "wikidataDescription": "place principale de Madrid, Espagne",
+   "frwiki": "Plaza Mayor de Madrid",
+   "image": "Madrid, Plaza Mayor, 2016, (02).jpg",
+   "description": "La Plaza Mayor (en français, équivalent de « grand-place ») est une place de la ville de Madrid, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1131807",
+   "name": "Parc du Retiro",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 40.415,
+   "lon": -3.68389,
+   "langs": 33,
+   "stars": 3,
+   "type": "jardin public | destination touristique | jardin historique (espagne) | centre culturel",
+   "wikidataDescription": "grand parc de Madrid, Espagne",
+   "frwiki": "Parc du Retiro",
+   "image": "June Parc Retiro Madrid - Mythos Spain Photography 2014 - panoramio (8).jpg",
+   "description": "Le parc du Retiro est un grand parc de 125 hectares et plus de 15 000 arbres situé à Madrid. Il fut créé entre 1630 et 1640.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q427163",
+   "name": "Puerta del Sol",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.41694,
+   "lon": -3.70361,
+   "langs": 33,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Madrid, Espagne",
+   "frwiki": "Puerta del Sol (Madrid)",
+   "image": "Puerta del Sol (Madrid) 10.jpg",
+   "description": "La Puerta del Sol (littéralement « porte du Soleil » en espagnol) est l'une des places les plus connues et les plus animées de Madrid, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1352282",
+   "name": "Musée archéologique national de Madrid",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.42365,
+   "lon": -3.68942,
+   "langs": 32,
+   "stars": 3,
+   "type": "musée national | musée archéologique | monument",
+   "wikidataDescription": "musée à Madrid, Espagne",
+   "frwiki": "Musée archéologique national de Madrid",
+   "image": "Museo Arqueológico Nacional (35039235760).jpg",
+   "description": "Le musée archéologique national (museo arqueológico nacional) d'Espagne est situé à Madrid, dans le palais de la bibliothèque et des musées nationaux, à côté de la place Colomb, partageant ses locaux avec la Bibliothèque nationale d'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1367970",
+   "name": "Palais de la Moncloa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.44361,
+   "lon": -3.73694,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais",
+   "wikidataDescription": "palais espagnol",
+   "frwiki": "Palais de la Moncloa",
+   "image": "Fachada Moncloa.png",
+   "description": "Le palais de la Moncloa (en espagnol : Palacio de la Moncloa) est une résidence d'État située à Madrid, en Espagne. Il constitue la résidence officielle du président du gouvernement depuis 1977.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1140249",
+   "name": "Temple d'Amon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.42405,
+   "lon": -3.71778,
+   "langs": 29,
+   "stars": 2,
+   "type": "temple de l'égypte antique | musée | bâtiment déplacé",
+   "wikidataDescription": "temple égyptien à Madrid, Espagne",
+   "frwiki": "Temple d'Amon (Debod)",
+   "image": "Templo de Debod Madrid.JPG",
+   "description": "Le temple d'Amon, situé à l'origine à Debod, aussi connu comme le temple de Debod, est un temple nubien de l'Égypte antique, datant du IIe siècle avant notre ère, dédié au dieu égyptien Amon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q756621",
+   "name": "Las Ventas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.43208,
+   "lon": -3.66328,
+   "langs": 28,
+   "stars": 2,
+   "type": "arène | monument | arènes de première catégorie",
+   "wikidataDescription": "arènes principales de la ville de Madrid, Espagne",
+   "frwiki": "Las Ventas",
+   "image": "Plaza de Toros de Las Ventas (Madrid) 04.jpg",
+   "description": "Les arènes de las Ventas (Plaza de toros Monumental de Las Ventas, en espagnol, souvent abrégé en Las Ventas ou La Monumental) sont les arènes principales de la ville de Madrid en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1322403",
+   "name": "Académie royale des beaux-arts Saint-Ferdinand",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.4178,
+   "lon": -3.7007,
+   "langs": 27,
+   "stars": 2,
+   "type": "académie des arts | musée | académie nationale | musée d'art",
+   "wikidataDescription": "académie des beaux-arts à Madrid",
+   "frwiki": "Académie royale des beaux-arts Saint-Ferdinand",
+   "image": "Palacio de Goyeneche - Real Academia de Bellas Artes de San Fernando.jpg",
+   "description": "L'Académie royale des beaux-arts Saint-Ferdinand ou Académie royale des beaux-arts de San Fernando (en espagnol : Real Academia de Bellas Artes de San Fernando) est un organisme culturel, membre de l'Institut d'Espagne, dont le siège se situe à Madrid.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1326261",
+   "name": "Place d'Espagne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.42339,
+   "lon": -3.71223,
+   "langs": 27,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Madrid, Espagne",
+   "frwiki": "Place d'Espagne (Madrid)",
+   "image": "Plaza de España de Madrid - 02.jpg",
+   "description": "La place d'Espagne (en espagnol : Plaza de España) est une place située dans le centre de Madrid, en Espagne, entre la Gran Vía et la rue de la Princesse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1141262",
+   "name": "Puerta de Europa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.46639,
+   "lon": -3.68778,
+   "langs": 25,
+   "stars": 2,
+   "type": "tours jumelles | gratte-ciel",
+   "wikidataDescription": "",
+   "frwiki": "Porte de l'Europe (Madrid)",
+   "image": "Castellana300308.JPG",
+   "description": "La porte de l'Europe (en espagnol : Puerta de Europa), également connue sous le nom de « tours KIO », est un ensemble de deux immeubles de bureaux situés à Madrid, capitale de l'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1537446",
+   "name": "Place de Cibeles",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.41917,
+   "lon": -3.69306,
+   "langs": 24,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Madrid, Espagne",
+   "frwiki": "Place de Cybèle",
+   "image": "Cibeles desde el Ayuntamiento (Madrid) (14203354114).jpg",
+   "description": "La place de Cybèle (en espagnol : plaza de Cibeles) est une place publique de Madrid, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1140634",
+   "name": "Porte de Alcalá",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.42002,
+   "lon": -3.68873,
+   "langs": 24,
+   "stars": 2,
+   "type": "arc de triomphe | porte de ville",
+   "wikidataDescription": "monument à Madrid",
+   "frwiki": "Porte d'Alcalá",
+   "image": "2026. La Puerta de Alcalá (Madrid). España. Spain.jpg",
+   "description": "La porte d'Alcalá (en espagnol : Puerta de Alcalá) est un des monuments de la ville de Madrid, en Espagne. Elle est l'une des cinq anciennes portes qui donnaient accès à la ville,",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1592523",
+   "name": "Musée Sorolla",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.4354,
+   "lon": -3.69254,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée d'art | maison-musée | musée",
+   "wikidataDescription": "musée de Madrid",
+   "frwiki": "Musée Sorolla",
+   "image": "Museo Sorolla (Madrid) 07.jpg",
+   "description": "Le musée Sorolla est un musée espagnol, situé à Madrid, dans la dernière maison habitée par le peintre Joaquín Sorolla. Il a été fondé par Clotilde García del Castillo, épouse de l'artiste, et abrite une collection des tableaux de ce dernier.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1046524",
+   "name": "Casa de Campo",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 40.42291,
+   "lon": -3.75595,
+   "langs": 20,
+   "stars": 2,
+   "type": "parc | site historique",
+   "wikidataDescription": "",
+   "frwiki": "Casa de Campo",
+   "image": "Casa de Campo Lago y vista.jpg",
+   "description": "La Casa de Campo est un jardin historique et le principal parc public de Madrid, en Espagne. Ancienne réserve de chasse pour la royauté, il s'étend sur 1 722 hectares dans l'ouest de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q970525",
+   "name": "Place Colomb",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.42493,
+   "lon": -3.68944,
+   "langs": 20,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Madrid, Espagne",
+   "frwiki": "Place Colomb (Madrid)",
+   "image": "Plaza de Colón (Madrid) 06.jpg",
+   "description": "La place Colomb (en espagnol : Plaza de Colón) est l'une des places centrales de Madrid, en Espagne. Elle porte le nom de Christophe Colomb.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2568412",
+   "name": "Musée de l'Amérique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.43813,
+   "lon": -3.72207,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée de l'Amérique",
+   "image": "Museo de América de Madrid - 01.jpg",
+   "description": "Le musée de l'Amérique (Museo de América en espagnol) est un musée national situé à Madrid, en Espagne, et dépendant du ministère de la Culture.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1473674",
+   "name": "Boulevard Castellana",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 40.44389,
+   "lon": -3.69139,
+   "langs": 18,
+   "stars": 2,
+   "type": "voie de communication | rue | promenade",
+   "wikidataDescription": "une des plus grandes artères de Madrid, Espagne",
+   "frwiki": "Paseo de la Castellana",
+   "image": "Vista de Madrid - Salamanca 01.jpg",
+   "description": "Le Paseo de la Castellana est l'une des plus grandes et célèbres artères de Madrid.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q427318",
+   "name": "Académie royale des sciences exactes, physiques et naturelles",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.42194,
+   "lon": -3.71278,
+   "langs": 16,
+   "stars": 2,
+   "type": "académie des sciences | académie nationale | musée | collection d'art",
+   "wikidataDescription": "académie des sciences espagnole",
+   "frwiki": "Académie royale des sciences exactes, physiques et naturelles",
+   "image": "Real Academia de Ciencias (España) 01.jpg",
+   "description": "L’Académie royale des sciences exactes, physiques et naturelles (en espagnol, Real Academia de Ciencias Exactas, Físicas y Naturales) est une institution espagnole de caractère public consacrée à la recherche et l'étude des mathématiques, de la physique,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2268271",
+   "name": "Monastère des Déchaussées royales",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.41827,
+   "lon": -3.70619,
+   "langs": 16,
+   "stars": 2,
+   "type": "monastère | monument | musée",
+   "wikidataDescription": "monument historique d'Espagne",
+   "frwiki": "Monastère des Déchaussées royales",
+   "image": "Monasterio de las Descalzas Reales (Madrid) 07.jpg",
+   "description": "Le monastère des Déchaussées royales (en espagnol monasterio de las Descalzas Reales) est un monument de Madrid.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9054619",
+   "name": "Palais des Cortes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.4164,
+   "lon": -3.69654,
+   "langs": 16,
+   "stars": 2,
+   "type": "palais | bâtiment parlementaire",
+   "wikidataDescription": "édifice législatif situé à Madrid en Espagne",
+   "frwiki": "Palais des Cortès",
+   "image": "Congreso de los Diputados (España) 17.jpg",
+   "description": "Le palais des Cortès (en espagnol : Palacio de las Cortes) est le nom du bâtiment qui abrite le Congrès des députés (Congreso de los Diputados), l'une des deux chambres des Cortes Generales, le parlement espagnol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2473884",
+   "name": "Basilique Saint-François-le-Grand",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.41048,
+   "lon": -3.71439,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique mineure | monument | église paroissiale catholique | église abbatiale | musée",
+   "wikidataDescription": "basilique catholique de Madrid",
+   "frwiki": "Basilique Saint-François-le-Grand de Madrid",
+   "image": "Madrid Real Basílica de San Francisco el Grande 16-03-2010 16-35-14.JPG",
+   "description": "La basilique royale Saint-François-le-Grand (en espagnol : Real Basílica de San Francisco el Grande) est une basilique catholique située à Madrid, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2193218",
+   "name": "Place de l'Orient",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.41806,
+   "lon": -3.71222,
+   "langs": 15,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Madrid, Espagne",
+   "frwiki": "Place de l'Orient",
+   "image": "Madrid - Royal Palace of Madrid - 20171027160239.jpg",
+   "description": "La place de l'Orient (en espagnol : plaza de Oriente) est une place publique de Madrid, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2369398",
+   "name": "Parc de l'Ouest",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 40.42833,
+   "lon": -3.72417,
+   "langs": 14,
+   "stars": 2,
+   "type": "jardin public",
+   "wikidataDescription": "",
+   "frwiki": "Parc de l'Ouest (Madrid)",
+   "image": "Madrid - parque del Oeste.jpg",
+   "description": "Le parc de l'Ouest est un parc de Madrid (Espagne) situé entre la route de La Corogne, la Cité universitaire et le quartier de Moncloa.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q5756",
+   "name": "communauté de Madrid",
+   "langs": 108,
+   "why": "type non retenu (communauté autonome d'espagne | organisation | premier nivea)"
+  },
+  {
+   "qid": "Q750403",
+   "name": "bibliothèque nationale d'Espagne",
+   "langs": 66,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque publique | bibliothèqu)"
+  },
+  {
+   "qid": "Q213531",
+   "name": "attentats du 11 mars 2004 à Madrid",
+   "langs": 48,
+   "why": "type non retenu (tuerie de masse | attaque terroriste)"
+  },
+  {
+   "qid": "Q207626",
+   "name": "Stade Vicente-Calderón",
+   "langs": 47,
+   "why": "type non retenu (bâtiment ou structure détruit)"
+  },
+  {
+   "qid": "Q539149",
+   "name": "Congrès des députés",
+   "langs": 38,
+   "why": "type non retenu (chambre des députés)"
+  },
+  {
+   "qid": "Q855343",
+   "name": "Sénat",
+   "langs": 38,
+   "why": "type non retenu (sénat)"
+  },
+  {
+   "qid": "Q789966",
+   "name": "banque d'Espagne",
+   "langs": 35,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q215337",
+   "name": "tentative de coup d'État de 1981 en Espagne",
+   "langs": 32,
+   "why": "type non retenu (tentative de coup d'état)"
+  },
+  {
+   "qid": "Q23093",
+   "name": "Madrid-Atocha",
+   "langs": 31,
+   "why": "type non retenu (gare ferroviaire en cul-de-sac | gare ou arrêt de transport )"
+  },
+  {
+   "qid": "Q181146",
+   "name": "soulèvement du Dos de Mayo",
+   "langs": 30,
+   "why": "type non retenu (rébellion)"
+  },
+  {
+   "qid": "Q1194749",
+   "name": "gouvernement de l'Espagne",
+   "langs": 28,
+   "why": "type non retenu (pouvoir exécutif)"
+  },
+  {
+   "qid": "Q1324163",
+   "name": "Gran Vía",
+   "langs": 27,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q23081",
+   "name": "Madrid-Chamartín-Clara Campoamor",
+   "langs": 26,
+   "why": "type non retenu (gare ferroviaire)"
+  },
+  {
+   "qid": "Q685062",
+   "name": "siège de Madrid",
+   "langs": 25,
+   "why": "type non retenu (siège militaire | bataille)"
+  },
+  {
+   "qid": "Q539019",
+   "name": "palais des sports de la communauté de Madrid",
+   "langs": 25,
+   "why": "type non retenu (aréna intérieur)"
+  },
+  {
+   "qid": "Q1766348",
+   "name": "Chamartín",
+   "langs": 25,
+   "why": "type non retenu (district de madrid | établissement humain)"
+  },
+  {
+   "qid": "Q1001991",
+   "name": "Carabanchel",
+   "langs": 24,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1773521",
+   "name": "Salamanca",
+   "langs": 24,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1763694",
+   "name": "Ciudad Lineal",
+   "langs": 24,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1763376",
+   "name": "Centro",
+   "langs": 23,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1763370",
+   "name": "Chamberí",
+   "langs": 23,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q2002296",
+   "name": "Retiro",
+   "langs": 23,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1566394",
+   "name": "tribunal constitutionnel",
+   "langs": 22,
+   "why": "type non retenu (cour constitutionnelle)"
+  },
+  {
+   "qid": "Q19746",
+   "name": "tribunal suprême",
+   "langs": 22,
+   "why": "type non retenu (cour suprême)"
+  },
+  {
+   "qid": "Q474690",
+   "name": "Naturgy",
+   "langs": 22,
+   "why": "type non retenu (entreprise | entreprise | société anonyme avec appel public )"
+  },
+  {
+   "qid": "Q1794858",
+   "name": "Jardin botanique royal de Madrid",
+   "langs": 22,
+   "why": "type non retenu (organisation | herbier | centre de recherche | jardin botani)"
+  },
+  {
+   "qid": "Q1773540",
+   "name": "Tetuán",
+   "langs": 22,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q2000929",
+   "name": "Arganzuela",
+   "langs": 22,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q1928529",
+   "name": "Hortaleza",
+   "langs": 22,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q2720582",
+   "name": "Académie royale d’histoire",
+   "langs": 21,
+   "why": "type non retenu (académie des sciences | maison d'édition | archives | collec)"
+  },
+  {
+   "qid": "Q261490",
+   "name": "archidiocèse de Madrid",
+   "langs": 21,
+   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+  },
+  {
+   "qid": "Q794954",
+   "name": "Latina",
+   "langs": 21,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q2017682",
+   "name": "Moncloa-Aravaca",
+   "langs": 21,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q284642",
+   "name": "Chueca",
+   "langs": 21,
+   "why": "type non retenu (quartier | quartier gay)"
+  },
+  {
+   "qid": "Q656196",
+   "name": "Fuencarral-El Pardo",
+   "langs": 21,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q2001937",
+   "name": "San Blas-Canillejas",
+   "langs": 21,
+   "why": "type non retenu (district de madrid)"
+  },
+  {
+   "qid": "Q247282",
+   "name": "La Forge de Vulcain",
+   "langs": 20,
+   "why": "type non retenu (peinture)"
+  },
+  {
+   "qid": "Q1550888",
+   "name": "Actividades de construcción y servicios",
+   "langs": 19,
+   "why": "type non retenu (entreprise de construction | entreprise)"
+  },
+  {
+   "qid": "Q1408037",
+   "name": "Ferrovial",
+   "langs": 19,
+   "why": "type non retenu (entreprise | entreprise | société anonyme avec appel public )"
+  },
+  {
+   "qid": "Q2832241",
+   "name": "alcazar royal de Madrid",
+   "langs": 19,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q1024362",
+   "name": "Conseil supérieur de la recherche scientifique",
+   "langs": 18,
+   "why": "type non retenu (organisme public de recherche | agence gouvernementale | res)"
+  },
+  {
+   "qid": "Q60651434",
+   "name": "Conférence de Madrid de 2019 sur les changements climatiques",
+   "langs": 18,
+   "why": "type non retenu (conférences des nations unies sur le changement climatique)"
+  },
+  {
+   "qid": "Q2424746",
+   "name": "rue d'Alcalá",
+   "langs": 17,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q2420839",
+   "name": "Cuatro Caminos",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1766008",
+   "name": "Sol",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2729745",
+   "name": "Gran Vía",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2479769",
+   "name": "Pacífico",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q886485",
+   "name": "massacre d'Atocha de 1977",
+   "langs": 16,
+   "why": "type non retenu (fusillade de masse | meurtre)"
+  },
+  {
+   "qid": "Q733486",
+   "name": "Fabrique nationale de la monnaie et du timbre",
+   "langs": 16,
+   "why": "type non retenu (atelier monétaire)"
+  },
+  {
+   "qid": "Q2705508",
+   "name": "Nuevos Ministerios",
+   "langs": 16,
+   "why": "type non retenu (station de métro | pôle d'échanges ferroviaire | gare ou arr)"
+  },
+  {
+   "qid": "Q2736048",
+   "name": "Ópera",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2736564",
+   "name": "Fontaine de Cibeles",
+   "langs": 16,
+   "why": "doublon de Place de Cibeles"
+  },
+  {
+   "qid": "Q1849031",
+   "name": "Palais des Cibeles",
+   "langs": 16,
+   "why": "doublon de Place de Cibeles"
+  },
+  {
+   "qid": "Q3113889",
+   "name": "ministère de l'Intérieur",
+   "langs": 15,
+   "why": "type non retenu (ministère de l'intérieur | ministère espagnol)"
+  },
+  {
+   "qid": "Q3181026",
+   "name": "ministère de la Défense d'Espagne",
+   "langs": 15,
+   "why": "type non retenu (ministère de la défense | ministère espagnol)"
+  },
+  {
+   "qid": "Q730768",
+   "name": "Avenida de América",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2463399",
+   "name": "Plaza de Castilla",
+   "langs": 15,
+   "why": "type non retenu (station de métro | pôle d'échanges ferroviaire | gare ou arr)"
+  },
+  {
+   "qid": "Q1890537",
+   "name": "Argüelles",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1419453",
+   "name": "Acerinox",
+   "langs": 15,
+   "why": "type non retenu (entreprise | entreprise)"
+  },
+  {
+   "qid": "Q525955",
+   "name": "Sacyr",
+   "langs": 15,
+   "why": "type non retenu (entreprise)"
+  },
+  {
+   "qid": "Q2479784",
+   "name": "Bilbao",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2527066",
+   "name": "Príncipe Pío",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2344241",
+   "name": "Quinta del Sordo",
+   "langs": 15,
+   "why": "type non retenu (quinta | bâtiment ou structure détruit)"
+  },
+  {
+   "qid": "Q2479844",
+   "name": "Tribunal",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2479349",
+   "name": "Ríos Rosas",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2474438",
+   "name": "Tirso de Molina",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2473940",
+   "name": "Antón Martín",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2479001",
+   "name": "Menéndez Pelayo",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2663099",
+   "name": "Les Treize Roses",
+   "langs": 15,
+   "why": "type non retenu (groupe d'humains | exécution par fusillade | tuerie de masse)"
+  },
+  {
+   "qid": "Q2462831",
+   "name": "Colombia",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1113361",
+   "name": "Iglesia",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2482378",
+   "name": "Ciudad Universitaria",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q6017179",
+   "name": "Ministère des Affaires étrangères (Espagne)",
+   "langs": 14,
+   "why": "type non retenu (ministère espagnol)"
+  },
+  {
+   "qid": "Q139971",
+   "name": "Assemblée de Madrid",
+   "langs": 14,
+   "why": "type non retenu (organe législatif d'une communauté autonome d'espagne)"
+  },
+  {
+   "qid": "Q1664711",
+   "name": "Institution libre d'enseignement",
+   "langs": 14,
+   "why": "type non retenu (institution de formation)"
+  },
+  {
+   "qid": "Q2055658",
+   "name": "Diego de León",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q921800",
+   "name": "Pinar de Chamartín",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q294510",
+   "name": "ALSA",
+   "langs": 14,
+   "why": "type non retenu (entreprise de transport)"
+  },
+  {
+   "qid": "Q2479455",
+   "name": "Canal",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2055072",
+   "name": "Callao",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  }
+ ]
+}

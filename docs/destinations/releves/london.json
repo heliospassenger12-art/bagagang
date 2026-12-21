@@ -1,0 +1,1080 @@
+{
+ "key": "london",
+ "name": "Londres",
+ "aliases": [
+  "londres",
+  "london"
+ ],
+ "tz": "Europe/London",
+ "center": [
+  51.5072,
+  -0.1275
+ ],
+ "wikidata": "Q84",
+ "radiusKm": 10,
+ "handWritten": 13,
+ "places": [
+  {
+   "qid": "Q42182",
+   "name": "Palais de Buckingham",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.501,
+   "lon": -0.142,
+   "langs": 93,
+   "stars": 5,
+   "type": "palais royal | maison-musée | collection d'art | maison de campagne | résidence de la famille royale britannique",
+   "wikidataDescription": "résidence officielle des souverains britanniques à Londres",
+   "frwiki": "Palais de Buckingham",
+   "image": "Buckingham Palace, London - April 2009.jpg",
+   "description": "Le palais de Buckingham (en anglais : Buckingham Palace) est la résidence officielle des souverains britanniques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q83125",
+   "name": "Tower Bridge",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50556,
+   "lon": -0.07528,
+   "langs": 85,
+   "stars": 4,
+   "type": "pont basculant | pont en acier | pont routier | pont suspendu | gothic revival bridge",
+   "wikidataDescription": "pont londonien",
+   "frwiki": "Tower Bridge",
+   "image": "London - London Tower Bridge - 140806 171049.jpg",
+   "description": "Le Tower Bridge (en français : « pont de la Tour ») est un pont basculant britannique situé à Londres et permettant notamment le passage de la Tamise aux véhicules motorisés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q160659",
+   "name": "London Eye",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 51.50333,
+   "lon": -0.11972,
+   "langs": 77,
+   "stars": 4,
+   "type": "grande roue | site touristique",
+   "wikidataDescription": "grande roue à Londres",
+   "frwiki": "London Eye",
+   "image": "London Eye seen from the north bank of the Thames, London.jpg",
+   "description": "London Eye (« l'œil de Londres »), également surnommé Millennium Wheel (« la roue du millénaire »), est une grande roue mise en place à Londres pour les festivités de l'an 2000, au même moment que le Dôme du Millénaire de Greenwich.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q130206",
+   "name": "Pont de Londres",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50806,
+   "lon": -0.08778,
+   "langs": 77,
+   "stars": 4,
+   "type": "pont routier | pont en béton précontraint | pont en arc | pont en poutre-caisson",
+   "wikidataDescription": "pont routier sur la Tamise à Londres",
+   "frwiki": "Pont de Londres",
+   "image": "London Bridge from South bank.jpg",
+   "description": "Le pont de Londres (en anglais : London Bridge) est un pont britannique enjambant la Tamise au niveau de la Cité de Londres — étant l'un des quatre ponts gérés par les services du lord-maire — pour rejoindre les quartiers de Southwark et de Newington dans…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q163995",
+   "name": "Emirates Stadium",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 51.555,
+   "lon": -0.10833,
+   "langs": 75,
+   "stars": 4,
+   "type": "stade de football",
+   "wikidataDescription": "stade de football situé à Londres",
+   "frwiki": "Emirates Stadium",
+   "image": "London Emirates Stadium arsenal.jpg",
+   "description": "L'Emirates Stadium, référencé sous le nom d'Arsenal Stadium pour les compétitions de l'UEFA, est un stade de football situé dans le nord de Londres, à Highbury dans le borough londonien d'Islington.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q173882",
+   "name": "Cathédrale Saint-Paul de Londres",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.51378,
+   "lon": -0.09831,
+   "langs": 72,
+   "stars": 4,
+   "type": "cathédrale anglicane ou épiscopalienne | bibliothèque de cathédrale",
+   "wikidataDescription": "cathédrale à Londres",
+   "frwiki": "Cathédrale Saint-Paul de Londres",
+   "image": "St Pauls aerial (cropped).jpg",
+   "description": "La cathédrale Saint-Paul de Londres est la cathédrale du diocèse de Londres de l'Église d'Angleterre. Elle a été construite après la destruction de l'ancien édifice lors du grand incendie de Londres de 1666.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q129143",
+   "name": "Trafalgar Square",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50806,
+   "lon": -0.12806,
+   "langs": 72,
+   "stars": 4,
+   "type": "place",
+   "wikidataDescription": "place de Westminster à Londres, au Royaume-Uni",
+   "frwiki": "Trafalgar Square",
+   "image": "Trafalgar Square, London 2 - Jun 2009.jpg",
+   "description": "La place de Trafalgar (en anglais : Trafalgar Square) est une place de Westminster à Londres, au Royaume-Uni.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q186309",
+   "name": "Madame Tussauds",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.52279,
+   "lon": -0.15517,
+   "langs": 67,
+   "stars": 4,
+   "type": "musée de cire",
+   "wikidataDescription": "musées de cire dans plusieurs villes du monde",
+   "frwiki": "Madame Tussauds",
+   "image": "MadameTussaudMuseumLondon.JPG",
+   "description": "Le musée de Madame Tussaud, ou Madame Tussauds (sans l'apostrophe), est un musée de cire fondé en 1835 à Londres par l'artiste française Marie Tussaud.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q169101",
+   "name": "10 Downing Street",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50333,
+   "lon": -0.12778,
+   "langs": 65,
+   "stars": 4,
+   "type": "maison mitoyenne | siège du gouvernement",
+   "wikidataDescription": "résidence officielle du Premier ministre du Royaume-Uni",
+   "frwiki": "10 Downing Street",
+   "image": "10 Downing Street. MOD 45155532 (cropped).jpg",
+   "description": "Le 10 Downing Street est la résidence officielle et le lieu de travail du Premier ministre du Royaume-Uni de Grande-Bretagne et d'Irlande du Nord, situé sur Downing Street dans la Cité de Westminster, près des chambres du Parlement, au cœur de Londres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q192988",
+   "name": "Observatoire royal de Greenwich",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.47783,
+   "lon": -0.00139,
+   "langs": 60,
+   "stars": 4,
+   "type": "observatoire astronomique | musée",
+   "wikidataDescription": "observatoire astronomique britannique",
+   "frwiki": "Observatoire royal de Greenwich",
+   "image": "Royal observatory greenwich.jpg",
+   "description": "L'Observatoire royal de Greenwich (en anglais Royal Observatory, Greenwich abrégé par le sigle ROG ; anciennement Royal Greenwich Observatory ou RGO) est un observatoire astronomique britannique situé dans Greenwich Park, dans la banlieue est de Londres,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q213322",
+   "name": "Victoria and Albert Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.49685,
+   "lon": -0.17162,
+   "langs": 60,
+   "stars": 4,
+   "type": "musée du design | musée d'art | musée du théâtre | musée national",
+   "wikidataDescription": "musée national d'art situé à Londres",
+   "frwiki": "Victoria and Albert Museum",
+   "image": "Victoria & Albert Museum Entrance, London, UK - Diliff.jpg",
+   "description": "Le Victoria and Albert Museum, souvent abrégé « V&A », est un musée national d'art situé à Londres, dans le quartier de South Kensington.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q207385",
+   "name": "Palais de Kensington",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50528,
+   "lon": -0.18833,
+   "langs": 53,
+   "stars": 3,
+   "type": "palais | maison-musée | musée indépendant | résidence de la famille royale britannique",
+   "wikidataDescription": "résidence royale à Londres, Royaume-Uni",
+   "frwiki": "Palais de Kensington",
+   "image": "Kensington Palace.jpg",
+   "description": "Le palais de Kensington (en anglais : Kensington Palace) est une résidence royale de Londres, capitale du Royaume-Uni.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q272162",
+   "name": "Palais Saint James",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.50472,
+   "lon": -0.13778,
+   "langs": 50,
+   "stars": 3,
+   "type": "palais royal | bâtiment historique",
+   "wikidataDescription": "résidence administrative de la Couronne britannique",
+   "frwiki": "Palais Saint James",
+   "image": "St James's Palace, London - geograph.org.uk - 7963883.jpg",
+   "description": "Le palais Saint James (en anglais : St. James’s Palace) est l’un des plus vieux palais de Londres. Il est situé entre Pall Mall et The Mall, juste au nord de St James’s Park.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q674773",
+   "name": "Science Museum de Londres",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.4975,
+   "lon": -0.17472,
+   "langs": 47,
+   "stars": 3,
+   "type": "musée scientifique | musée des technologies | éditeur en accès libre | musée national | musée",
+   "wikidataDescription": "musée scientifique gratuit à Londres qui expose une collection de plus de 300 000 objets, instruments ou machines",
+   "frwiki": "Science Museum de Londres",
+   "image": "Science Museum, Exhibition Road (cropped).jpg",
+   "description": "Le Science Museum (en français : « Musée de la science ») est un musée scientifique gratuit situé dans le quartier de Kensington à Londres et qui expose une collection de plus de 300 000 objets, instruments ou machines témoins de la science de leur temps.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q332474",
+   "name": "Harrods",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 51.49959,
+   "lon": -0.16352,
+   "langs": 46,
+   "stars": 3,
+   "type": "grand magasin | brick and mortar | centre commercial",
+   "wikidataDescription": "magasin de luxe britannique",
+   "frwiki": "Harrods",
+   "image": "HarrodsDay.jpg",
+   "description": "Harrods est un grand magasin de luxe, situé sur Brompton Road dans le quartier de Knightsbridge, à Londres. La société a été membre de l'Association Internationale des Grands Magasins de 1928 à 1935.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q739364",
+   "name": "Cathédrale de Westminster",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.49583,
+   "lon": -0.13947,
+   "langs": 45,
+   "stars": 3,
+   "type": "cathédrale catholique | bâtiment inachevé",
+   "wikidataDescription": "cathédrale à Londres",
+   "frwiki": "Cathédrale de Westminster",
+   "image": "Westminster Cathedral London, 4th May 2024 - 53708806889.jpg",
+   "description": "La cathédrale métropolitaine du Très-Précieux-Sang, communément dénommée cathédrale de Westminster, est la cathédrale catholique de l'archidiocèse catholique de Westminster, siège primatial et métropolitain de l'Église catholique en Angleterre et Pays de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q216185",
+   "name": "Charing Cross",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.5073,
+   "lon": -0.12755,
+   "langs": 44,
+   "stars": 3,
+   "type": "monument | district de londres",
+   "wikidataDescription": "établissement humain au Royaume-Uni",
+   "frwiki": "Charing Cross",
+   "image": "Charing Cross station Eleanor cross.jpg",
+   "description": "Charing Cross est une intersection de six rues importantes de Londres : The Mall (passant sous l'Admiralty Arch), Whitehall, The Strand, Pall Mall, Cockspur Street, et Northumberland Avenue.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q270263",
+   "name": "Zoo de Londres",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 51.53556,
+   "lon": -0.15583,
+   "langs": 44,
+   "stars": 3,
+   "type": "parc zoologique",
+   "wikidataDescription": "parc zoologique anglais",
+   "frwiki": "Zoo de Londres",
+   "image": "Snowdon Aviary at London Zoo, England-16Aug2009.jpg",
+   "description": "Le zoo de Londres est un parc zoologique anglais, situé dans le district de la Cité de Westminster de la capitale, Londres. Il a ouvert ses portes le 27 avril 1828, ce qui en fait le plus ancien zoo scientifique du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q171255",
+   "name": "Cutty Sark",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.48278,
+   "lon": -0.00972,
+   "langs": 42,
+   "stars": 3,
+   "type": "clipper | navire musée | navire préservé | bateau à voiles",
+   "wikidataDescription": "clipper britannique",
+   "frwiki": "Cutty Sark",
+   "image": "Cutty Sark (16719233476).jpg",
+   "description": "Le Cutty Sark est un voilier clipper trois-mâts carré britannique, mis à l'eau en 1869.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q460735",
+   "name": "West End",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 51.51333,
+   "lon": -0.12861,
+   "langs": 42,
+   "stars": 3,
+   "type": "quartier commerçant | district de londres",
+   "wikidataDescription": "quartier de Londres",
+   "frwiki": "West End",
+   "image": "Open Happiness Piccadilly Circus Blue-Pink Hour 120917-1126-jikatu.jpg",
+   "description": "Le terme West End est communément utilisé pour faire référence au West End of London, une aire urbaine de Londres largement incluse dans la cité de Westminster, mais aussi partiellement dans le borough londonien de Camden.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q739341",
+   "name": "Regent's Park",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.53222,
+   "lon": -0.15667,
+   "langs": 41,
+   "stars": 3,
+   "type": "parc",
+   "wikidataDescription": "parc britannique",
+   "frwiki": "Regent's Park",
+   "image": "Regent's Park London.jpg",
+   "description": "Regent's Park (officiellement The Regent's Park) est l'un des parcs royaux de Londres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q270920",
+   "name": "Royal Academy",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.50917,
+   "lon": -0.13944,
+   "langs": 41,
+   "stars": 3,
+   "type": "académie nationale | collection | musée d'art | musée indépendant",
+   "wikidataDescription": "institution britannique dédiée aux arts",
+   "frwiki": "Royal Academy of Arts",
+   "image": "Royal Academy Simon Fieldhouse.jpg",
+   "description": "La Royal Academy of Arts est une institution britannique dont l'objectif est la promotion des arts visuels (peinture, gravure, sculpture, architecture…) par des expositions et l'organisation d'un enseignement et de débats.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q749808",
+   "name": "Imperial War Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.49583,
+   "lon": -0.10861,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée militaire | musée national | organisation à but non lucratif",
+   "wikidataDescription": "Organisme gérant plusieurs musées militaires du même nom en Grande Bretagne",
+   "frwiki": "Imperial War Museum",
+   "image": "Imperial War Museum. London, UK.jpg",
+   "description": "L’Imperial War Museum (Musée Impérial de la Guerre) est un organisme national de musées militaires britannique créé en 1917 et aujourd'hui composé de cinq sites, dont trois à Londres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1335201",
+   "name": "St Martin-in-the-Fields",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.50889,
+   "lon": -0.12694,
+   "langs": 36,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "église britannique",
+   "frwiki": "St Martin-in-the-Fields (Londres)",
+   "image": "St martin in the fields exterior.jpg",
+   "description": "L'église St Martin-in-the-Fields (littéralement, Saint-Martin-des-Champs) est une église anglicane située au coin nord-est de Trafalgar Square dans la Cité de Westminster, Londres. Elle est dédiée à saint Martin de Tours.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q533697",
+   "name": "Cimetière de Highgate",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.567,
+   "lon": -0.147,
+   "langs": 35,
+   "stars": 3,
+   "type": "cimetière | burial gallery",
+   "wikidataDescription": "cimetière du nord de Londres, au Royaume-Uni",
+   "frwiki": "Cimetière de Highgate",
+   "image": "Highgate Cemetery East.JPG",
+   "description": "Le cimetière de Highgate est un cimetière situé à Highgate, un quartier du nord de Londres (Royaume-Uni).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q822607",
+   "name": "Kensington Gardens",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.50722,
+   "lon": -0.18028,
+   "langs": 35,
+   "stars": 3,
+   "type": "jardin public | parc",
+   "wikidataDescription": "parc à Londres",
+   "frwiki": "Kensington Gardens",
+   "image": "Hyde Park Albert Memorial Jan 2006.jpg",
+   "description": "Les Kensington Gardens, autrefois les jardins privés du palais de Kensington, sont l'un des parcs royaux de Londres et se trouvent immédiatement à l'ouest de Hyde Park.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q195436",
+   "name": "Tate Britain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.49111,
+   "lon": -0.1275,
+   "langs": 35,
+   "stars": 3,
+   "type": "musée d'art | musée national",
+   "wikidataDescription": "musée d'art à Londres",
+   "frwiki": "Tate Britain",
+   "image": "Tate Britain, Millbank - panoramio (1).jpg",
+   "description": "La Tate Britain, connue de 1897 à 1932 sous le nom de National Gallery of British Art, puis de Tate Gallery de 1932 à 2000, est un musée d'art situé dans le quartier de Millbank, dans la Cité de Westminster, à Londres, en Angleterre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1199924",
+   "name": "National Maritime Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.4811,
+   "lon": -0.00556,
+   "langs": 34,
+   "stars": 3,
+   "type": "musée maritime | musée militaire | musée national",
+   "wikidataDescription": "musée maritime britannique",
+   "frwiki": "National Maritime Museum",
+   "image": "EH1211481 National Maritime Museum 10 (cropped).JPG",
+   "description": "Le National Maritime Museum de Londres est le plus important musée maritime britannique et l'un des plus importants au monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q757178",
+   "name": "HMS Belfast",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.50667,
+   "lon": -0.08139,
+   "langs": 33,
+   "stars": 3,
+   "type": "croiseur léger | musée national | navire musée | navire préservé",
+   "wikidataDescription": "navire de guerre",
+   "frwiki": "HMS Belfast",
+   "image": "HMS Belfast (C35) (9899954683).jpg",
+   "description": "Le HMS Belfast (C35) est un croiseur léger de classe Town de la Royal Navy. C'est l'un des seuls navires de la Seconde Guerre mondiale conservé par les Britanniques, il est aujourd'hui dans le port de Londres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1344889",
+   "name": "Somerset House",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.51111,
+   "lon": -0.11778,
+   "langs": 33,
+   "stars": 3,
+   "type": "bâtiment",
+   "wikidataDescription": "ancien bâtiment de la Couronne à Londres",
+   "frwiki": "Somerset House",
+   "image": "Somerset House, Strand.jpg",
+   "description": "La Somerset House est un grand bâtiment néo-classique situé directement au nord du Waterloo Bridge, sur la rive gauche de la Tamise, dans le centre de Londres. Il donne directement sur le Strand, l'une des plus célèbres avenues de la capitale britannique.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q7785",
+   "name": "Commonwealth",
+   "langs": 152,
+   "why": "type non retenu (language-based geopolitical organization | commonwealth)"
+  },
+  {
+   "qid": "Q9531",
+   "name": "BBC",
+   "langs": 133,
+   "why": "type non retenu (télédiffuseur de service public | online newspaper without p)"
+  },
+  {
+   "qid": "Q8577",
+   "name": "Jeux olympiques d'été de 2012",
+   "langs": 112,
+   "why": "type non retenu (édition des jeux olympiques d'été | événement sportif intern)"
+  },
+  {
+   "qid": "Q6373",
+   "name": "British Museum",
+   "langs": 107,
+   "why": "déjà dans le catalogue écrit à la main (British Museum)"
+  },
+  {
+   "qid": "Q23306",
+   "name": "Grand Londres",
+   "langs": 94,
+   "why": "type non retenu (comté cérémoniel d'angleterre | agglomération)"
+  },
+  {
+   "qid": "Q123885",
+   "name": "Royal Society",
+   "langs": 88,
+   "why": "type non retenu (académie des sciences | maison d'édition | éditeur en accès )"
+  },
+  {
+   "qid": "Q41225",
+   "name": "Big Ben",
+   "langs": 87,
+   "why": "déjà dans le catalogue écrit à la main (Westminster et Big Ben)"
+  },
+  {
+   "qid": "Q5933",
+   "name": "abbaye de Westminster",
+   "langs": 86,
+   "why": "déjà dans le catalogue écrit à la main (Westminster et Big Ben)"
+  },
+  {
+   "qid": "Q62378",
+   "name": "tour de Londres",
+   "langs": 86,
+   "why": "déjà dans le catalogue écrit à la main (Tour de Londres)"
+  },
+  {
+   "qid": "Q179351",
+   "name": "cité de Westminster",
+   "langs": 84,
+   "why": "type non retenu (borough londonien | district avec statut de cité | ville | z)"
+  },
+  {
+   "qid": "Q62408",
+   "name": "palais de Westminster",
+   "langs": 84,
+   "why": "déjà dans le catalogue écrit à la main (Westminster et Big Ben)"
+  },
+  {
+   "qid": "Q23311",
+   "name": "cité de Londres",
+   "langs": 84,
+   "why": "type non retenu (city of the united kingdom | comté cérémoniel d'angleterre |)"
+  },
+  {
+   "qid": "Q23308",
+   "name": "British Library",
+   "langs": 76,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque de référence | bibliot)"
+  },
+  {
+   "qid": "Q183231",
+   "name": "banque d'Angleterre",
+   "langs": 73,
+   "why": "type non retenu (banque centrale | entreprise | imprimerie)"
+  },
+  {
+   "qid": "Q171240",
+   "name": "bourse de Londres",
+   "langs": 71,
+   "why": "type non retenu (bourse des valeurs)"
+  },
+  {
+   "qid": "Q180788",
+   "name": "National Gallery",
+   "langs": 70,
+   "why": "déjà dans le catalogue écrit à la main (National Gallery)"
+  },
+  {
+   "qid": "Q179385",
+   "name": "Greenwich",
+   "langs": 70,
+   "why": "type non retenu (district | petite ville | district de londres)"
+  },
+  {
+   "qid": "Q184560",
+   "name": "Secret Intelligence Service",
+   "langs": 69,
+   "why": "type non retenu (service de renseignement)"
+  },
+  {
+   "qid": "Q201054",
+   "name": "Organisation maritime internationale",
+   "langs": 65,
+   "why": "type non retenu (institution spécialisée des nations unies | service en ligne)"
+  },
+  {
+   "qid": "Q189960",
+   "name": "Westminster",
+   "langs": 64,
+   "why": "type non retenu (district de londres | ville de marché)"
+  },
+  {
+   "qid": "Q123738",
+   "name": "Hyde Park",
+   "langs": 61,
+   "why": "déjà dans le catalogue écrit à la main (Hyde Park)"
+  },
+  {
+   "qid": "Q188801",
+   "name": "borough royal de Kensington et Chelsea",
+   "langs": 60,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q193375",
+   "name": "Tate Modern",
+   "langs": 59,
+   "why": "déjà dans le catalogue écrit à la main (Tate Modern)"
+  },
+  {
+   "qid": "Q202088",
+   "name": "borough londonien de Camden",
+   "langs": 58,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q190678",
+   "name": "comté de Fermanagh",
+   "langs": 55,
+   "why": "type non retenu (comté d'irlande du nord | comté traditionnel du royaume-uni)"
+  },
+  {
+   "qid": "Q184619",
+   "name": "New Scotland Yard",
+   "langs": 54,
+   "why": "type non retenu (commissariat de police)"
+  },
+  {
+   "qid": "Q309388",
+   "name": "musée d'histoire naturelle de Londres",
+   "langs": 54,
+   "why": "déjà dans le catalogue écrit à la main (Muséum d’histoire naturelle)"
+  },
+  {
+   "qid": "Q208152",
+   "name": "borough londonien de Tower Hamlets",
+   "langs": 54,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q182798",
+   "name": "Jeux paralympiques d'été de 2012",
+   "langs": 53,
+   "why": "type non retenu (jeux paralympiques d'été | compétition multisports | édition)"
+  },
+  {
+   "qid": "Q205679",
+   "name": "borough londonien de Hackney",
+   "langs": 53,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q488048",
+   "name": "PricewaterhouseCoopers",
+   "langs": 53,
+   "why": "type non retenu (réseau de services professionnels | entreprise |  | entrepri)"
+  },
+  {
+   "qid": "Q40478",
+   "name": "borough londonien de Hammersmith et Fulham",
+   "langs": 53,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q215255",
+   "name": "Piccadilly Circus",
+   "langs": 53,
+   "why": "type non retenu (carrefour)"
+  },
+  {
+   "qid": "Q55019",
+   "name": "Covent Garden",
+   "langs": 50,
+   "why": "déjà dans le catalogue écrit à la main (Dishoom Covent Garden)"
+  },
+  {
+   "qid": "Q205817",
+   "name": "borough londonien d’Islington",
+   "langs": 50,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q743535",
+   "name": "Chelsea",
+   "langs": 49,
+   "why": "type non retenu (district de londres | paroisse civile)"
+  },
+  {
+   "qid": "Q210175",
+   "name": "Security Service",
+   "langs": 49,
+   "why": "type non retenu (service de la sûreté)"
+  },
+  {
+   "qid": "Q273095",
+   "name": "Exposition universelle de 1851",
+   "langs": 49,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q730706",
+   "name": "borough londonien de Southwark",
+   "langs": 49,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q124377",
+   "name": "Canary Wharf",
+   "langs": 49,
+   "why": "type non retenu (quartier d'affaires | district de londres | privately owned )"
+  },
+  {
+   "qid": "Q124184",
+   "name": "Mayfair",
+   "langs": 48,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q210563",
+   "name": "Borough londonien de Wandsworth",
+   "langs": 48,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q456960",
+   "name": "pont de Westminster",
+   "langs": 48,
+   "why": "déjà dans le catalogue écrit à la main (Westminster et Big Ben)"
+  },
+  {
+   "qid": "Q238587",
+   "name": "National Portrait Gallery",
+   "langs": 47,
+   "why": "déjà dans le catalogue écrit à la main (National Gallery)"
+  },
+  {
+   "qid": "Q40608",
+   "name": "Borough londonien de Waltham Forest",
+   "langs": 47,
+   "why": "type non retenu (borough londonien | zone sans paroisse)"
+  },
+  {
+   "qid": "Q682520",
+   "name": "TfL",
+   "langs": 46,
+   "why": "type non retenu (organisation | autorité organisatrice des transports | passe)"
+  },
+  {
+   "qid": "Q489097",
+   "name": "Ernst & Young",
+   "langs": 46,
+   "why": "type non retenu (réseau de services professionnels | organisation)"
+  },
+  {
+   "qid": "Q606662",
+   "name": "marbres Elgin",
+   "langs": 46,
+   "why": "type non retenu (collection d'art | groupe sculpté)"
+  },
+  {
+   "qid": "Q219867",
+   "name": "Londres-King's Cross",
+   "langs": 46,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | gare ou )"
+  },
+  {
+   "qid": "Q6900329",
+   "name": "Blitz",
+   "langs": 45,
+   "why": "type non retenu (bombardement aérien d'une ville)"
+  },
+  {
+   "qid": "Q260528",
+   "name": "British Film Institute",
+   "langs": 45,
+   "why": "type non retenu (association caritative)"
+  },
+  {
+   "qid": "Q214820",
+   "name": "Whitehall",
+   "langs": 45,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q215354",
+   "name": "Notting Hill",
+   "langs": 45,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q288781",
+   "name": "Kensington",
+   "langs": 44,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q124010",
+   "name": "Soho",
+   "langs": 44,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q205309",
+   "name": "Arsenal Stadium",
+   "langs": 44,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q209714",
+   "name": "Oxford Street",
+   "langs": 44,
+   "why": "type non retenu (rue commerçante | route)"
+  },
+  {
+   "qid": "Q391620",
+   "name": "palais de Whitehall",
+   "langs": 44,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q214788",
+   "name": "London Paddington",
+   "langs": 44,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | terminus)"
+  },
+  {
+   "qid": "Q861670",
+   "name": "British Board of Film Classification",
+   "langs": 43,
+   "why": "type non retenu (organisation non gouvernementale | système d'information)"
+  },
+  {
+   "qid": "Q503176",
+   "name": "Christie's",
+   "langs": 42,
+   "why": "type non retenu (organisation | salle de vente | institution de formation)"
+  },
+  {
+   "qid": "Q331613",
+   "name": "Lord's Cricket Ground",
+   "langs": 42,
+   "why": "type non retenu (terrain de cricket)"
+  },
+  {
+   "qid": "Q486814",
+   "name": "mariage du prince William et de Catherine Middleton",
+   "langs": 42,
+   "why": "type non retenu (mariage royal)"
+  },
+  {
+   "qid": "Q691152",
+   "name": "Royal Geographical Society",
+   "langs": 41,
+   "why": "type non retenu (association caritative | société scientifique | académie nat)"
+  },
+  {
+   "qid": "Q150120",
+   "name": "Bloomsbury",
+   "langs": 41,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q720102",
+   "name": "St Pancras International",
+   "langs": 41,
+   "why": "type non retenu (gare ferroviaire | plate-forme de correspondance | gare ferr)"
+  },
+  {
+   "qid": "Q146690",
+   "name": "Brixton",
+   "langs": 41,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q215934",
+   "name": "Save the Children",
+   "langs": 41,
+   "why": "type non retenu (organisation non gouvernementale | organisation non gouverne)"
+  },
+  {
+   "qid": "Q1122261",
+   "name": "Cour suprême du Royaume-Uni",
+   "langs": 41,
+   "why": "type non retenu (département non ministériel | cour suprême)"
+  },
+  {
+   "qid": "Q212712",
+   "name": "Internationale libérale",
+   "langs": 40,
+   "why": "type non retenu (internationale | organisation non gouvernementale)"
+  },
+  {
+   "qid": "Q823412",
+   "name": "église Sainte-Marguerite de Westminster",
+   "langs": 40,
+   "why": "déjà dans le catalogue écrit à la main (Westminster et Big Ben)"
+  },
+  {
+   "qid": "Q124539",
+   "name": "Whitechapel",
+   "langs": 39,
+   "why": "type non retenu (petite ville | district de londres)"
+  },
+  {
+   "qid": "Q1124023",
+   "name": "Piccadilly",
+   "langs": 39,
+   "why": "type non retenu (route)"
+  },
+  {
+   "qid": "Q25610",
+   "name": "Hampstead",
+   "langs": 38,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q3367868",
+   "name": "Fulham",
+   "langs": 38,
+   "why": "type non retenu (petite ville | district de londres)"
+  },
+  {
+   "qid": "Q795691",
+   "name": "Londres-Waterloo",
+   "langs": 38,
+   "why": "type non retenu (gare centrale | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q209651",
+   "name": "Studios Abbey Road",
+   "langs": 37,
+   "why": "type non retenu (studio d'enregistrement | studio de mixage | mastering studi)"
+  },
+  {
+   "qid": "Q123024",
+   "name": "Belgravia",
+   "langs": 37,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q124230",
+   "name": "Paddington",
+   "langs": 36,
+   "why": "type non retenu (district de londres)"
+  },
+  {
+   "qid": "Q739700",
+   "name": "East End",
+   "langs": 36,
+   "why": "type non retenu (quartier)"
+  }
+ ]
+}

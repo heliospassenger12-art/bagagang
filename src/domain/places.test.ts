@@ -39,12 +39,49 @@ describe('catalogue', () => {
     for (const city of CATALOG_CITIES) {
       for (const place of catalogPlacesOf(city.key)) {
         // Ostie (plage et site antique) est la plus lointaine : environ 25 km du centre de Rome.
-        expect(haversineMeters(city.center, place)).toBeLessThan(30_000);
+        // Une île ou une région générée (Crète, Toscane…) est bien plus large qu'une ville.
+        expect(haversineMeters(city.center, place)).toBeLessThan(place.wikidata ? 170_000 : 30_000);
         expect([1, 2, 3, 4, 5]).toContain(place.escaleStars);
         expect(place.themes.length).toBeGreaterThan(0);
         expect(place.description.length).toBeGreaterThan(20);
       }
     }
+  });
+});
+
+describe('destinations générées (Wikidata + Wikipédia)', () => {
+  const generated = ALL_CATALOG_PLACES.filter((place) => place.wikidata);
+
+  it('les 10 villes du lot 1 ont des lieux', () => {
+    for (const key of ['paris', 'london', 'rome', 'barcelona', 'madrid', 'amsterdam', 'istanbul', 'milan', 'berlin', 'vienna']) {
+      expect(catalogPlacesOf(key).length).toBeGreaterThanOrEqual(20);
+    }
+    // Chaque destination générée a au moins quelques lieux, et un nom reconnu dans la destination du voyage.
+    for (const city of CATALOG_CITIES) {
+      expect(catalogPlacesOf(city.key).length).toBeGreaterThanOrEqual(3);
+      expect(matchCity(city.name, CATALOG_CITIES)).not.toBeNull();
+    }
+    expect(matchCity('Madrid, Espagne', CATALOG_CITIES)?.key).toBe('madrid');
+    expect(matchCity('Wien', CATALOG_CITIES)?.key).toBe('vienna');
+  });
+
+  it('rien d’inventé : ni prix, ni horaires, ni adresse, ni durée ; fiche Wikidata et texte présents', () => {
+    expect(generated.length).toBeGreaterThan(100);
+    for (const place of generated) {
+      expect(place.wikidata).toMatch(/^Q\d+$/);
+      expect(place.id).toBe(`${place.city}-${place.wikidata!.toLowerCase()}`);
+      expect(place.price).toBeNull();
+      expect(place.hours).toBe('');
+      expect(place.address).toBe('');
+      expect(place.durationMin).toBeNull();
+      expect(place.bookingAdvised).toBe(false);
+    }
+  });
+
+  it('les lieux écrits à la main passent d’abord et ne sont pas doublés', () => {
+    const paris = catalogPlacesOf('paris');
+    expect(paris[0].wikidata).toBeUndefined();
+    expect(paris.filter((place) => /tour eiffel/i.test(place.name)).length).toBe(1);
   });
 });
 

@@ -69,6 +69,8 @@ export interface Place extends GeoPoint {
   wikidata?: string | null;
   /** Photo du lieu sur Wikimedia Commons donnée par OpenStreetMap (nom de fichier), sinon rien. */
   commonsFile?: string | null;
+  /** Article Wikipédia (fr) d'où vient la description (CC BY-SA 4.0) : crédité sur la fiche du lieu. */
+  wikipedia?: string | null;
 }
 
 /** Ville du catalogue. */

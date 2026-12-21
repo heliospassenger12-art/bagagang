@@ -1,0 +1,842 @@
+{
+ "key": "amsterdam",
+ "name": "Amsterdam",
+ "aliases": [
+  "amsterdam"
+ ],
+ "tz": "Europe/Amsterdam",
+ "center": [
+  52.3667,
+  4.8833
+ ],
+ "wikidata": "Q727",
+ "radiusKm": 6,
+ "handWritten": 11,
+ "places": [
+  {
+   "qid": "Q924335",
+   "name": "Stedelijk Museum Amsterdam",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.35778,
+   "lon": 4.87972,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée municipal d'art moderne néerlandais",
+   "frwiki": "Stedelijk Museum Amsterdam",
+   "image": "De nieuwe vleugel van het Stedelijk Museum Amsterdam.jpg",
+   "description": "Le Stedelijk Museum Amsterdam (ou Het Stedelijk) est une fondation d'art moderne et d'art contemporain de la capitale néerlandaise Amsterdam. Il est situé près du Rijksmuseum, du musée Van Gogh et du Concertgebouw, dans le quartier d'Amsterdam Oud-Zuid.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q855003",
+   "name": "Ligne de défense d'Amsterdam",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.37444,
+   "lon": 4.89306,
+   "langs": 38,
+   "stars": 3,
+   "type": "lignes d'eau | fortification | nationaal landschap",
+   "wikidataDescription": "dispositif militaire de protection",
+   "frwiki": "Ligne de défense d'Amsterdam",
+   "image": "Fort bij Spijkerboor bovenzijde geschutskoepel.JPG",
+   "description": "La ligne de défense d'Amsterdam (en néerlandais : Stelling van Amsterdam) est une ceinture de fortifications édifiées autour de la ville d'Amsterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q503319",
+   "name": "Stade Olympique",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 52.34342,
+   "lon": 4.85419,
+   "langs": 37,
+   "stars": 3,
+   "type": "stade olympique | stade",
+   "wikidataDescription": "stade olympique à Amsterdam, Pays-Bas",
+   "frwiki": "Stade olympique d'Amsterdam",
+   "image": "OS-Amsterdam.JPG",
+   "description": "Le stade olympique d'Amsterdam (en néerlandais : Olympisch Stadion Amsterdam) est un stade olympique d'Amsterdam construit par l'architecte Jan Wils à l'occasion des Jeux olympiques de 1928.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q839050",
+   "name": "Place du Dam",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.37306,
+   "lon": 4.89278,
+   "langs": 32,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place principale d'Amsterdam",
+   "frwiki": "Place du Dam",
+   "image": "Amsterdam - Dak van de Stad (14).jpg",
+   "description": "La place du Dam, en abrégé le Dam (De Dam en néerlandais), est la principale place de la capitale néerlandaise Amsterdam. Ses remarquables bâtiments en font l'un des endroits les plus connus et importants de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q713124",
+   "name": "Artis",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "water"
+   ],
+   "lat": 52.36611,
+   "lon": 4.91667,
+   "langs": 29,
+   "stars": 2,
+   "type": "parc zoologique | musée | aquarium public | organisation",
+   "wikidataDescription": "parc zoologique néerlandais",
+   "frwiki": "Artis",
+   "image": "NL-Artis-ingang.jpg",
+   "description": "Artis, abréviation de Natura Artis Magistra (du latin signifiant « la nature nous enseigne les arts »), est le plus vieux zoo des Pays-Bas. Il abrite 700 espèces et possède un aquarium important.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1131589",
+   "name": "Wereldmuseum Amsterdam",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.3625,
+   "lon": 4.92111,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Wereldmuseum Amsterdam",
+   "image": "Wereldmuseum Amsterdam (2025).jpg",
+   "description": "Le Wereldmuseum Amsterdam en français : « Musée du Monde Amsterdam » est un musée ethnographique situé dans l'arrondissement d'Amsterdam-Oost, à Amsterdam aux Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q277316",
+   "name": "Musée de la maison de Rembrandt",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.36944,
+   "lon": 4.90139,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée historique | musée d'art | maison-musée",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Musée de la maison de Rembrandt",
+   "image": "Rembrandshuis.jpg",
+   "description": "Le musée de la maison de Rembrandt (Museum het Rembrandthuis) est une maison située sur la Jodenbreestraat, à Amsterdam, dans laquelle vécut Rembrandt de 1639 à 1656.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1130722",
+   "name": "Westerkerk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.3745,
+   "lon": 4.8839,
+   "langs": 27,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église néerlandaise",
+   "frwiki": "Westerkerk (Amsterdam)",
+   "image": "Amsterdam (NL), Westerkerk -- 2015 -- 7186.jpg",
+   "description": "La Westerkerk (en néerlandais : « église de l'Ouest ») est une église protestante néerlandaise située à Amsterdam, dans le district de Centrum. Bâtie entre le Prinsengracht et Keizersgracht, elle est l'un des points de repère les plus connus du Grachtengordel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1419675",
+   "name": "Nieuwe Kerk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.37389,
+   "lon": 4.89194,
+   "langs": 24,
+   "stars": 2,
+   "type": "église | musée",
+   "wikidataDescription": "église d'Amsterdam",
+   "frwiki": "Nieuwe Kerk d'Amsterdam",
+   "image": "Iglesia Nueva, Ámsterdam, Países Bajos, 2016-05-30, DD 10-12 HDR.jpg",
+   "description": "La Nouvelle église d'Amsterdam (en néerlandais : Nieuwe Kerk van Amsterdam) est une église d'Amsterdam de style gothique dont la construction commence en 1408.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1422000",
+   "name": "NEMO",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.37411,
+   "lon": 4.91239,
+   "langs": 23,
+   "stars": 2,
+   "type": "musée scientifique | musée",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "NEMO (Amsterdam)",
+   "image": "NEMO (Amsterdam).jpg",
+   "description": "NEMO est depuis l'année 2000 le nom du musée scientifique d'Amsterdam. Visité par environ 545 000 personnes en 2013, il est construit sur les fondations du IJ-tunnel et situé sur le Oosterdok (en français, le dock de l'est).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q639321",
+   "name": "Place du Musée",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.35761,
+   "lon": 4.88162,
+   "langs": 22,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place d'Amsterdam sud",
+   "frwiki": "Museumplein",
+   "image": "Dsc 0200 1 Jpg (151469793).jpeg",
+   "description": "La Museumplein, en français la place du Musée, est l'une des principales places de la ville d'Amsterdam, capitale des Pays-Bas. Elle est située dans le Museumkwartier qui fait partie de l'arrondissement Zuid, au sud de la limite avec le centre-ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1344400",
+   "name": "Magere Brug",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.36359,
+   "lon": 4.90236,
+   "langs": 21,
+   "stars": 2,
+   "type": "pont basculant | pont en bois",
+   "wikidataDescription": "pont à Amsterdam",
+   "frwiki": "Magere Brug",
+   "image": "Magere Brug.jpg",
+   "description": "Le Magere Brug (Pont Maigre en Français) est un pont sur l'Amstel au centre d'Amsterdam aux Pays-Bas. Il relie les deux rives de la rivière à hauteur de la Kerkstraat, entre le Keizersgracht et le Prinsengracht.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1350009",
+   "name": "H'Art Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.365,
+   "lon": 4.9025,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée d'art",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Musée H'ART",
+   "image": "Hermitage Amsterdam - Ingang.JPG",
+   "description": "L’Hermitage Amsterdam est une dépendance du musée de l'Ermitage de Saint-Pétersbourg à Amsterdam. La dépendance est située à l'Amstelhof. Le musée a été ouvert partiellement en 2004 et complètement le 19 juin 2009.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1820897",
+   "name": "Musée d'Amsterdam",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.37028,
+   "lon": 4.89083,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Musée d'Amsterdam",
+   "image": "Amsterdams Historisch Museum.jpg",
+   "description": "Le musée d'Amsterdam (en néerlandais : Amsterdam Museum, appelé jusqu'en 2011 Amsterdams Historisch Museum, « musée historique d'Amsterdam ») est le musée historique de la ville néerlandaise d'Amsterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1853707",
+   "name": "Synagogue portugaise d'Amsterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.3675,
+   "lon": 4.90528,
+   "langs": 18,
+   "stars": 2,
+   "type": "synagogue | musée",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue portugaise d'Amsterdam",
+   "image": "EsnogaAmsterdam.jpg",
+   "description": "La Synagogue portugaise, également connue sous les noms d'Esnoga (en judéo-espagnol אסנוגה) ou de Snoge, est une synagogue séfarade du XVIIe siècle, située à Amsterdam aux Pays-Bas. Elle est située sur le Mr.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q702726",
+   "name": "Musée historique juif",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.3673,
+   "lon": 4.90384,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Musée historique juif",
+   "image": "Mikwe1.jpg",
+   "description": "Le musée historique juif (Joods Historisch Museum en néerlandais) est un musée de la ville d'Amsterdam consacré à l'histoire, la culture et la religion du peuple juif à la fois aux Pays-Bas et dans le reste du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1616123",
+   "name": "Nederlands Scheepvaartmuseum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.37139,
+   "lon": 4.91472,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée maritime | musée militaire | musée national",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Nederlands Scheepvaartmuseum",
+   "image": "Nederlands Scheepvaartmuseum 2024.jpg",
+   "description": "Le Scheepvaartmuseum ou Nederlands Scheepvaartmuseum Amsterdam (en français, musée maritime des Pays-Bas) est le plus grand musée au monde consacré à la navigation.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1568693",
+   "name": "Nieuwmarkt",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.37257,
+   "lon": 4.9005,
+   "langs": 15,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place d'Amsterdam, Pays-Bas",
+   "frwiki": "Nieuwmarkt",
+   "image": "Amsterdam(iget) (15872111880).jpg",
+   "description": "Le Nieuwmarkt (« Nouveau Marché » en néerlandais) est une place principale de la ville d'Amsterdam située dans l'arrondissement dit Centrum.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1579642",
+   "name": "Place Rembrandt",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.36602,
+   "lon": 4.89664,
+   "langs": 15,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place à Amsterdam",
+   "frwiki": "Rembrandtplein",
+   "image": "NieuwRembrandtplein.JPG",
+   "description": "La Rembrandtplein, également connue en français en tant que place Rembrandt, est une place de la capitale néerlandaise Amsterdam, située dans l'arrondissement Centrum, dans le prolongement de la Reguliersbreestraat et de l'Amstelstraat (menant au…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1350750",
+   "name": "Église Saint-Nicolas d'Amsterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.37653,
+   "lon": 4.90111,
+   "langs": 15,
+   "stars": 2,
+   "type": "église | basilique mineure",
+   "wikidataDescription": "église néerlandaise",
+   "frwiki": "Basilique Saint-Nicolas d'Amsterdam",
+   "image": "Amsterdam St Nicolaaskerk 1900.jpg",
+   "description": "La basilique Saint-Nicolas (en néerlandais : Basiliek van de Heilige Nicolaas) est une basilique mineure catholique du centre-ville d'Amsterdam aux Pays-Bas, située en vis-à-vis de la gare centrale d'Amsterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2385069",
+   "name": "Duivendrecht",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.33333,
+   "lon": 4.93333,
+   "langs": 14,
+   "stars": 2,
+   "type": "village | ville ou village des pays-bas",
+   "wikidataDescription": "localité des Pays-Bas",
+   "frwiki": "Duivendrecht",
+   "image": "Rijksstraatweg Duivendrecht.JPG",
+   "description": "Duivendrecht est un village de la commune néerlandaise d'Ouder-Amstel, dans la province de la Hollande-Septentrionale. En 2009, le village comptait environ 5 000 habitants.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329876",
+   "name": "Musée de l'érotisme",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.37658,
+   "lon": 4.89728,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée de l'érotisme",
+   "wikidataDescription": "",
+   "frwiki": "Musée de l'érotisme (Amsterdam)",
+   "image": "Sexmuseum Amsterdam 01.jpg",
+   "description": "Amsterdam est la seule ville au monde à avoir deux musées de l'érotisme, le plus grand étant celui sur le Damrak, l'autre se trouvant dans le Red light district.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q493160",
+   "name": "Ons' Lieve Heer op Solder",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.37508,
+   "lon": 4.89936,
+   "langs": 14,
+   "stars": 2,
+   "type": "église | musée",
+   "wikidataDescription": "église néerlandaise",
+   "frwiki": "Ons' Lieve Heer op Solder",
+   "image": "Amsterdam - Museum Ons' Lieve Heer op Solder - hidden church.JPG",
+   "description": "Ons' Lieve Heer op Solder (en français : Notre-Seigneur au grenier) est une église située dans des maisons particulières du XVIIe siècle situées au centre d'Amsterdam, sur Oudezijds Voorburgwal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1409805",
+   "name": "Leidseplein",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.36413,
+   "lon": 4.88297,
+   "langs": 13,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place à Amsterdam",
+   "frwiki": "Leidseplein",
+   "image": "Leidseplein Amsterdam3.jpg",
+   "description": "La Leidseplein (« Place de Leyde » en néerlandais) est l'une des places principales de la capitale néerlandaise Amsterdam, située au sud-ouest du centre-ville et au nord-ouest du Rijksmuseum, dans l'arrondissement Centre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q683180",
+   "name": "Muntplein",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.36694,
+   "lon": 4.89333,
+   "langs": 13,
+   "stars": 2,
+   "type": "place | pont",
+   "wikidataDescription": "place à Amsterdam",
+   "frwiki": "Muntplein (Amsterdam)",
+   "image": "Munttoren (Amsterdam).JPG",
+   "description": "La Muntplein, également connue en français en tant que place de la Monnaie, est une métonymie désignant le pont enjambant le Singel, à l'endroit où il prend naissance comme prolongement de l'Amstel, en tant que place, dans la capitale néerlandaise Amsterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q613854",
+   "name": "Noorderkerk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.37968,
+   "lon": 4.88646,
+   "langs": 13,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église protestante à Amsterdam",
+   "frwiki": "Noorderkerk",
+   "image": "Noorderkerk.jpg",
+   "description": "La Noorderkerk (signifiant Église du nord en néerlandais) est une église située dans le quartier du Jordaan à Amsterdam. Elle est rattachée à l'Église protestante aux Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2301532",
+   "name": "Waterlooplein",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.36833,
+   "lon": 4.90167,
+   "langs": 12,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place à Amsterdam",
+   "frwiki": "Waterlooplein",
+   "image": "Amsterdam - Waterlooplein - Waterlooplein Market.jpg",
+   "description": "La Waterlooplein (« Place Waterloo » en néerlandais) est l'une des places principales de la capitale néerlandaise Amsterdam, située dans l'arrondissement Centre, non loin des quais de la rive droite de l'Amstel et du Blauwbrug, vers lesquels elle mène…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q6911",
+   "name": "Le Journal d'Anne Frank",
+   "langs": 73,
+   "why": "type non retenu (œuvre posthume | œuvre littéraire)"
+  },
+  {
+   "qid": "Q190804",
+   "name": "Rijksmuseum",
+   "langs": 68,
+   "why": "déjà dans le catalogue écrit à la main (Rijksmuseum)"
+  },
+  {
+   "qid": "Q224124",
+   "name": "musée Van-Gogh",
+   "langs": 61,
+   "why": "déjà dans le catalogue écrit à la main (Musée Van Gogh)"
+  },
+  {
+   "qid": "Q806",
+   "name": "Randstad",
+   "langs": 56,
+   "why": "type non retenu (conurbation | aire urbaine | polycentric metropolitan area)"
+  },
+  {
+   "qid": "Q842108",
+   "name": "Euronext",
+   "langs": 47,
+   "why": "type non retenu (entreprise | société anonyme avec appel public à l'épargne)"
+  },
+  {
+   "qid": "Q130146",
+   "name": "Agence européenne des médicaments",
+   "langs": 44,
+   "why": "type non retenu (agence décentralisée de l'union européenne | organisme de ré)"
+  },
+  {
+   "qid": "Q165366",
+   "name": "maison Anne Frank",
+   "langs": 37,
+   "why": "déjà dans le catalogue écrit à la main (Maison d’Anne Frank)"
+  },
+  {
+   "qid": "Q1056152",
+   "name": "Palais royal d'Amsterdam",
+   "langs": 36,
+   "why": "doublon de Ligne de défense d'Amsterdam"
+  },
+  {
+   "qid": "Q50719",
+   "name": "Amsterdam-centrale",
+   "langs": 35,
+   "why": "type non retenu (gare ferroviaire | bâtiment voyageurs | gare frontière ou po)"
+  },
+  {
+   "qid": "Q340013",
+   "name": "Canaux d'Amsterdam",
+   "langs": 35,
+   "why": "type non retenu (groupe)"
+  },
+  {
+   "qid": "Q447664",
+   "name": "De Wallen",
+   "langs": 35,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q338137",
+   "name": "IJ",
+   "langs": 33,
+   "why": "type non retenu (bras de mer poldérisé | chenal)"
+  },
+  {
+   "qid": "Q253439",
+   "name": "Académie royale néerlandaise des arts et des sciences",
+   "langs": 30,
+   "why": "type non retenu (académie des sciences | zelfstandig bestuursorgaan | académi)"
+  },
+  {
+   "qid": "Q1180205",
+   "name": "Banque des Pays-Bas",
+   "langs": 29,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q498831",
+   "name": "Pléistocène supérieur",
+   "langs": 29,
+   "why": "type non retenu (âge | étage géologique)"
+  },
+  {
+   "qid": "Q1375828",
+   "name": "route européenne 19",
+   "langs": 26,
+   "why": "type non retenu (route)"
+  },
+  {
+   "qid": "Q50912",
+   "name": "AkzoNobel",
+   "langs": 26,
+   "why": "type non retenu (entreprise | entreprise | société anonyme avec appel public )"
+  },
+  {
+   "qid": "Q551947",
+   "name": "World Press Photo",
+   "langs": 26,
+   "why": "type non retenu (association à but non lucratif | fondation)"
+  },
+  {
+   "qid": "Q51411",
+   "name": "Homomonument",
+   "langs": 23,
+   "why": "doublon de Westerkerk"
+  },
+  {
+   "qid": "Q1667757",
+   "name": "Institut international d'histoire sociale",
+   "langs": 22,
+   "why": "type non retenu (institut de recherche | archives)"
+  },
+  {
+   "qid": "Q401123",
+   "name": "championnat d'Europe féminin de handball 1998",
+   "langs": 21,
+   "why": "type non retenu (saison sportive)"
+  },
+  {
+   "qid": "Q623558",
+   "name": "Vieille église d'Amsterdam",
+   "langs": 21,
+   "why": "doublon de Ligne de défense d'Amsterdam"
+  },
+  {
+   "qid": "Q2060132",
+   "name": "tramway d'Amsterdam",
+   "langs": 20,
+   "why": "type non retenu (réseau de tramway)"
+  },
+  {
+   "qid": "Q757711",
+   "name": "Atradius",
+   "langs": 20,
+   "why": "type non retenu (entreprise | entreprise)"
+  },
+  {
+   "qid": "Q49057",
+   "name": "Arbre d'Anne Frank",
+   "langs": 20,
+   "why": "type non retenu (heritage tree | arbre remarquable)"
+  },
+  {
+   "qid": "Q1429748",
+   "name": "Munttoren",
+   "langs": 18,
+   "why": "type non retenu (porte de ville | tour)"
+  },
+  {
+   "qid": "Q1576733",
+   "name": "Jardin botanique d'Amsterdam",
+   "langs": 17,
+   "why": "doublon de Synagogue portugaise d'Amsterdam"
+  },
+  {
+   "qid": "Q4271952",
+   "name": "niveau normal d'Amsterdam",
+   "langs": 16,
+   "why": "type non retenu (niveau de la mer | limnimètre | référent altimétrique)"
+  },
+  {
+   "qid": "Q478607",
+   "name": "Amsterdam-Noord",
+   "langs": 16,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q1112724",
+   "name": "Stadion De Meer",
+   "langs": 16,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q2984693",
+   "name": "Zuidas",
+   "langs": 16,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q50721",
+   "name": "Amsterdam Sloterdijk",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire | gare à niveaux | gare routière | geocode )"
+  },
+  {
+   "qid": "Q478282",
+   "name": "Amsterdam-Centrum",
+   "langs": 15,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q893046",
+   "name": "Singel",
+   "langs": 15,
+   "why": "type non retenu (gracht | rue)"
+  },
+  {
+   "qid": "Q1401387",
+   "name": "Jordaan",
+   "langs": 15,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q478636",
+   "name": "Amsterdam-Zuid",
+   "langs": 14,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q478621",
+   "name": "Amsterdam-West",
+   "langs": 14,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q901461",
+   "name": "Damrak",
+   "langs": 14,
+   "why": "type non retenu (rue)"
+  },
+  {
+   "qid": "Q50720",
+   "name": "Amsterdam Amstel",
+   "langs": 14,
+   "why": "type non retenu (bâtiment voyageurs | station de métro | gare ferroviaire | s)"
+  },
+  {
+   "qid": "Q49872",
+   "name": "Amsterdam Zuid",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire | gare routière)"
+  },
+  {
+   "qid": "Q883126",
+   "name": "Blauwbrug",
+   "langs": 14,
+   "why": "type non retenu (pont routier)"
+  },
+  {
+   "qid": "Q1054410",
+   "name": "Centrum voor Wiskunde en Informatica",
+   "langs": 13,
+   "why": "type non retenu (institut de recherche)"
+  },
+  {
+   "qid": "Q478608",
+   "name": "Amsterdam-Oost",
+   "langs": 13,
+   "why": "type non retenu (arrondissement d'amsterdam | deelgemeente)"
+  },
+  {
+   "qid": "Q474823",
+   "name": "Institut néerlandais d'études militaires",
+   "langs": 13,
+   "why": "type non retenu (institut de recherche | agence publique | archives)"
+  },
+  {
+   "qid": "Q2342892",
+   "name": "Albert Cuypmarkt",
+   "langs": 13,
+   "why": "déjà dans le catalogue écrit à la main (Marché Albert Cuyp)"
+  },
+  {
+   "qid": "Q473851",
+   "name": "Monument national sur la place du Dam",
+   "langs": 13,
+   "why": "doublon de Place du Dam"
+  },
+  {
+   "qid": "Q478593",
+   "name": "Amsterdam Nieuw-West",
+   "langs": 12,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q175120",
+   "name": "Westpoort",
+   "langs": 12,
+   "why": "type non retenu (arrondissement d'amsterdam)"
+  },
+  {
+   "qid": "Q2466999",
+   "name": "Waag",
+   "langs": 12,
+   "why": "type non retenu (porte de ville | poids public | théâtre anatomique)"
+  },
+  {
+   "qid": "Q50722",
+   "name": "Amsterdam-Lelylaan",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire | station de métro | station surélevée | st)"
+  }
+ ]
+}

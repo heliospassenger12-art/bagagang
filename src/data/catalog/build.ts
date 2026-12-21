@@ -53,3 +53,42 @@ export function placeFactory(city: string) {
     source: 'catalog',
   });
 }
+
+/**
+ * Fabrique des lieux GÉNÉRÉS (docs/destinations/gen.py) : fiche Wikidata, étoiles = notoriété,
+ * texte de Wikipédia. Ni prix, ni horaires, ni adresse, ni durée : les sources ne les donnent pas.
+ */
+export function wikiPlaceFactory(city: string) {
+  return (
+    wikidata: string,
+    name: string,
+    kind: PlaceKind,
+    themes: InterestTheme[],
+    latitude: number,
+    longitude: number,
+    stars: 1 | 2 | 3 | 4 | 5,
+    description: string,
+    commonsFile: string | null,
+    wikipedia: string | null,
+  ): Place => ({
+    id: `${city}-${wikidata.toLowerCase()}`,
+    city,
+    name,
+    kind,
+    themes,
+    latitude,
+    longitude,
+    durationMin: null,
+    price: null,
+    priceNote: '',
+    hours: '',
+    description,
+    address: '',
+    escaleStars: stars,
+    bookingAdvised: false,
+    source: 'catalog',
+    wikidata,
+    commonsFile,
+    wikipedia,
+  });
+}

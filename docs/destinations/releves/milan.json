@@ -1,0 +1,781 @@
+{
+ "key": "milan",
+ "name": "Milan",
+ "aliases": [
+  "milan",
+  "milano"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  45.4666,
+  9.1666
+ ],
+ "wikidata": "Q490",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q133566",
+   "name": "Stade Giuseppe-Meazza",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 45.47806,
+   "lon": 9.12389,
+   "langs": 79,
+   "stars": 4,
+   "type": "stade multifonction | stade olympique",
+   "wikidataDescription": "stade à Milan, Italie",
+   "frwiki": "Stade San Siro",
+   "image": "Stadio Meazza 2021 3.jpg",
+   "description": "Le stade Giuseppe-Meazza, aussi appelé le stade San Siro, est un stade de football situé dans la ville italienne de Milan (Lombardie). L’enceinte est le lieu de résidence des deux clubs de la ville : l'AC Milan et l'Inter.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18068",
+   "name": "Dôme de Milan",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.46397,
+   "lon": 9.19058,
+   "langs": 75,
+   "stars": 4,
+   "type": "cathédrale catholique | destination touristique | église | ensemble architectural | dôme",
+   "wikidataDescription": "cathédrale de Milan, \"Duomo\", Italie",
+   "frwiki": "Dôme de Milan",
+   "image": "20110724 Milan Cathedral 5260.jpg",
+   "description": "La cathédrale de Milan (en italien : Duomo di Milano; en lombard : Domm de Milan), officiellement la cathédrale métropolitaine de la Nativité-de-la-Sainte-Vierge-Marie (cattedrale metropolitana della Natività della Beata Vergine Maria), souvent abrégée en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q244952",
+   "name": "Église Santa Maria delle Grazie de Milan",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.46583,
+   "lon": 9.17111,
+   "langs": 54,
+   "stars": 3,
+   "type": "basilique mineure | église | église abbatiale",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église Santa Maria delle Grazie (Milan)",
+   "image": "3048 - Milano - S. Maria delle Grazie - Facciata - Foto Giovanni Dall'Orto - 6-Mar-2008.jpg",
+   "description": "Santa Maria delle Grazie est une église et un monastère dominicain de Milan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q23354",
+   "name": "Château des Sforza",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.471,
+   "lon": 9.17969,
+   "langs": 43,
+   "stars": 3,
+   "type": "château fort",
+   "wikidataDescription": "château milanais aujourd'hui transformé en musée; Italie",
+   "frwiki": "Château des Sforza",
+   "image": "20110725 Castello Sforzesco Milan 5557.jpg",
+   "description": "Le château des Sforza (Castello Sforzesco en italien, Castell Sforzesch en lombard), situé dans le centre-ville de Milan en Italie, est une forteresse construite au XVe siècle par Francesco Sforza, duc de Milan, sur les ruines d'une citadelle édifiée au…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51112",
+   "name": "Galeries Victor-Emmanuel II",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.46564,
+   "lon": 9.19,
+   "langs": 40,
+   "stars": 3,
+   "type": "galleria | ensemble architectural",
+   "wikidataDescription": "galerie commerçante historique de Milan",
+   "frwiki": "Galleria Vittorio Emanuele II",
+   "image": "Veduta della Galleria Vittorio Emanuele II da piazza del Duomo, Milano.jpg",
+   "description": "La Galleria Vittorio Emanuele II est une galerie commerçante historique de prestige de style néo-classique à tendance baroque du XIXe siècle du centre de Milan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q150066",
+   "name": "Pinacothèque de Brera",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.47194,
+   "lon": 9.18768,
+   "langs": 35,
+   "stars": 3,
+   "type": "musée d'art | institution de formation | galerie d'art | musée d'art moderne | musée national italien | istituto museale",
+   "wikidataDescription": "musée d'art ancien et moderne de Milan, Italie",
+   "frwiki": "Pinacothèque de Brera",
+   "image": "Milan - Pinacothèque de Brera - Cour intérieure.jpg",
+   "description": "La pinacothèque de Brera est un musée d'art ancien et moderne de Milan (Italie), qui se trouve au 28 Via Brera, dans le quartier du même nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1071570",
+   "name": "Basilique Saint-Ambroise",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.4625,
+   "lon": 9.17583,
+   "langs": 25,
+   "stars": 2,
+   "type": "basilique mineure | ensemble architectural",
+   "wikidataDescription": "cathédrale à Milan",
+   "frwiki": "Basilique Saint-Ambroise de Milan",
+   "image": "Milan Sant'Ambrogio 016 4923.jpg",
+   "description": "La basilique Saint-Ambroise (en italien : Basilica di Sant'Ambrogio, en dialecte milanais : basilega de Sant Ambroeus, ou encore basilique Martyrum) est l'une des plus anciennes églises de Milan, en Lombardie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q525297",
+   "name": "Piazzale Loreto",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.48623,
+   "lon": 9.21677,
+   "langs": 25,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "",
+   "frwiki": "Piazzale Loreto",
+   "image": "Milano - piazzale Loreto.jpg",
+   "description": "Le Piazzale Loreto est une place-carrefour de Milan, situé à l'extrémité du corso Buenos Aires, dans la zone 2, aux limites de la zone 3) et à l'origine de viale Monza et de via Padova.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q920809",
+   "name": "Tour Pirelli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.48479,
+   "lon": 9.20122,
+   "langs": 25,
+   "stars": 2,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte-ciel à Milan, Italie",
+   "frwiki": "Tour Pirelli",
+   "image": "Mi-Milano-1959-Grattacielo-Pirelli.jpg",
+   "description": "La tour Pirelli (italien : Grattacielo Pirelli), également appelée « Pirellone » (littéralement « grand Pirelli »), est un gratte-ciel de Milan, en Italie. Construit entre 1956 et 1960 sur demande d'Alberto Pirelli, le bâtiment mesure 127,1 mètres de hauteur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1190657",
+   "name": "Musée Poldi-Pezzoli",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.46866,
+   "lon": 9.19158,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée d'art | palazzo | maison-musée | musée privé",
+   "wikidataDescription": "musée italien à Milan",
+   "frwiki": "Musée Poldi-Pezzoli",
+   "image": "Il palazzo che ospita il Museo Poldi-Pezzoli in via Manzoni, Milano.jpg",
+   "description": "Le musée Poldi Pezzoli (Museo Poldi Pezzoli) est une casa museo (« maison-musée ») située au 12 via Manzoni, au centre de la ville de Milan, près du Teatro alla Scala, inauguré officiellement le 25 avril 1881.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q963111",
+   "name": "Tour Unicredit",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.48384,
+   "lon": 9.18988,
+   "langs": 21,
+   "stars": 2,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte-ciel à Milan (Italie)",
+   "frwiki": "Tour UniCredit",
+   "image": "Milan skyline with Unicredit Tower and Bosco Verticale.jpg",
+   "description": "La tour UniCredit (en italien : Torre UniCredit) est un gratte-ciel de Milan en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810080",
+   "name": "Basilique Saint-Laurent de Milan",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.45806,
+   "lon": 9.18212,
+   "langs": 20,
+   "stars": 2,
+   "type": "basilique paléochrétienne | église paroissiale | église | ensemble architectural",
+   "wikidataDescription": "église à Milan en Italie",
+   "frwiki": "Basilique Saint-Laurent de Milan",
+   "image": "Milano - Basilica san Lorenzo a porta Ticinese.jpg",
+   "description": "La basilique Saint-Laurent de Milan (en italien, Chiesa di San Lorenzo Maggiore) est une église construite entre 364 et 402 et remaniée au XVIIIe siècle, dédiée à Laurent de Rome, située dans la ville de Milan en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1533416",
+   "name": "Museo Civico di Storia Naturale de Milan",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.47278,
+   "lon": 9.20246,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée d'histoire naturelle | organisation | palazzo | musée ethnographique | musée d'un organisme public",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Museo Civico di Storia Naturale di Milano",
+   "image": "Veduta del Museo civico di storia naturale di Milano.jpg",
+   "description": "Le Museo Civico di Storia Naturale di Milano (« Musée public d’Histoire naturelle de Milan ») a été fondé en 1838.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q261233",
+   "name": "Museo del Novecento",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.46341,
+   "lon": 9.19026,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée d'art moderne | musée d'un organisme public",
+   "wikidataDescription": "musée italien Milan",
+   "frwiki": "Museo del Novecento",
+   "image": "Arengario da Piazzetta Reale.jpg",
+   "description": "Le Museo del Novecento (en français : « musée du vingtième siècle ») est un musée d'art moderne situé à Milan, en Italie, consacré à l'art italien du XXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2705493",
+   "name": "Triennale de Milan",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.47181,
+   "lon": 9.17371,
+   "langs": 17,
+   "stars": 2,
+   "type": "institution culturelle | musée privé | musée d'art | musée spécialisé",
+   "wikidataDescription": "musée et institution culturelle italienne",
+   "frwiki": "Triennale de Milan",
+   "image": "Parco Sempione (Milan), Wikimania 2016, MP 003.jpg",
+   "description": "La Triennale de Milan (en italien : Triennale Milano) est une institution culturelle et muséale italienne dont le siège se trouve au Palazzo dell'Arte, situé dans le parc Sempione à Milan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q589462",
+   "name": "Église Santa Maria presso San Satiro",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.46261,
+   "lon": 9.18803,
+   "langs": 17,
+   "stars": 2,
+   "type": "église paroissiale | église | ensemble architectural",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église Santa Maria presso San Satiro",
+   "image": "Milan Santa Maria presso San Satiro 016 4771.jpg",
+   "description": "L'église Santa Maria presso San Satiro est une église paroissiale de Milan, dans la région Italienne de Lombardie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q133963",
+   "name": "Parco Sempione",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.47333,
+   "lon": 9.17528,
+   "langs": 16,
+   "stars": 2,
+   "type": "jardin public",
+   "wikidataDescription": "parc public",
+   "frwiki": "Parco Sempione",
+   "image": "Parco Sempione Milano.jpg",
+   "description": "Le Parco Sempione est un espace vert d'une superficie de 386 000 m2 situé à Milan près du château des Sforza. Construit à la fin du XIXe siècle, le parc est complètement enclos et vidéosurveillé.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1255904",
+   "name": "Basilique Saint-Nazaire de Brolo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.45879,
+   "lon": 9.19289,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique | église | ensemble architectural",
+   "wikidataDescription": "basilique située à Milan en Italie",
+   "frwiki": "Basilique Saint-Nazaire de Brolo",
+   "image": "La Basilica di San Nazaro in Brolo, Milano, veduta della Cappella Trivulzio.jpg",
+   "description": "La basilique Saint-Nazaire de Brolo (en italien basilica San Nazaro in Brolo) est une église située dans le quartier Niguarda de Milan, en Italie, et consacrée à Nazaire de Milan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q608405",
+   "name": "Cimetière monumental de Milan",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.48577,
+   "lon": 9.17907,
+   "langs": 15,
+   "stars": 2,
+   "type": "cimetière | monumental cemetery | collection",
+   "wikidataDescription": "cimetière de Milan en Italie",
+   "frwiki": "Cimetière monumental de Milan",
+   "image": "Cimitero Monumentale di Milano nella sua vista esterna frontale.jpg",
+   "description": "Le cimetière monumental de Milan (en italien, Cimitero monumentale di Milano) est un des cimetières de Milan en Italie, célèbre par son art funéraire.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1156274",
+   "name": "Tour Velasca",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.46,
+   "lon": 9.19056,
+   "langs": 15,
+   "stars": 2,
+   "type": "gratte-ciel | immeuble de bureaux | habitat collectif | tour",
+   "wikidataDescription": "gratte-ciel milanais",
+   "frwiki": "Tour Velasca",
+   "image": "Torre Velasca 01.jpg",
+   "description": "La tour Velasca (en italien Torre Velasca), avec ses 26 étages et 106 mètres de hauteur est l'un des gratte-ciel les plus élevés de Milan. Elle est située au numéro 5 de la place homonyme, dans le centre de la capitale lombarde et au sud du Dôme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3995200",
+   "name": "Allianz Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.47761,
+   "lon": 9.15729,
+   "langs": 14,
+   "stars": 2,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte-ciel situé à Milan en Italie",
+   "frwiki": "Tour Allianz",
+   "image": "Torre Isozaki Milano.jpg",
+   "description": "La tour Allianz ou tour Isozaki ou encore Il Dritto est un gratte-ciel de 209 mètres construit en 2015 à Milan en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2054135",
+   "name": "Gallerie di Piazza Scala",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.46735,
+   "lon": 9.19004,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'art | musée d'art moderne | musée privé | musée",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Gallerie di Piazza Scala",
+   "image": "Veduta del Palazzo della Banca Commerciale Italiana, piazza della Scala, Milano, tre quarti da sinistra.jpg",
+   "description": "Le Gallerie di Piazza Scala est un musée d'art moderne et contemporain situé sur la Piazza della Scala de Milan, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q616863",
+   "name": "Palazzo Lombardia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.4866,
+   "lon": 9.1961,
+   "langs": 14,
+   "stars": 2,
+   "type": "gratte-ciel",
+   "wikidataDescription": "gratte ciel Milanais",
+   "frwiki": "Palazzo Lombardia",
+   "image": "Palazzo Lombardia (17165328959).jpg",
+   "description": "Le Palazzo Lombardia (au cours de la phase de chantier, Nouveau siège de la Région Lombardie) est un complexe de bâtiments, dont une tour de 161 mètres, inauguré le 21 mars 2011, construit à Milan par l'architecte sino-américain Ieoh Ming Pei qui s'inscrit…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q604908",
+   "name": "Musée archéologique de Milan",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.46562,
+   "lon": 9.17872,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée archéologique | musée d'un organisme public",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée archéologique de Milan",
+   "image": "Civico museo archeologico di Milano a01.jpg",
+   "description": "Le musée archéologique de Milan (en italien, Civico Museo Archeologico di Milano) est un musée d'archéologie situé à Milan en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q838986",
+   "name": "Musée Bagatti Valsecchi",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.46963,
+   "lon": 9.19527,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée d'art | palazzo | maison-musée | archives | musée privé",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée Bagatti Valsecchi",
+   "image": "20161101 Palazzo Bagatti Valsecchi, Facciata via Santo Spirito.jpg",
+   "description": "Le musée Bagatti Valsecchi, une demeure historique du XIXe siècle, est situé au cœur de la ville de Milan (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q947082",
+   "name": "Musée des sciences et des techniques Léonard de Vinci",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.46302,
+   "lon": 9.17124,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée des technologies | musée | musée de l'industrie | musée privé",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée des sciences et des techniques Léonard de Vinci",
+   "image": "Chiostri del Museo Nazionale Scienza e Tecnologia Leonardo da Vinci.jpg",
+   "description": "Le musée des sciences et des techniques Léonard de Vinci (Museo Nazionale della Scienza e della Tecnica « Leonardo da Vinci ») de Milan en Lombardie en Italie, est l'un des plus grands et importants musées technico-scientifiques du monde.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q4630399",
+   "name": "Jeux olympiques d'hiver de 2026",
+   "langs": 86,
+   "why": "type non retenu (édition des jeux olympiques d'hiver | événement sportif inte)"
+  },
+  {
+   "qid": "Q128910",
+   "name": "La Cène",
+   "langs": 85,
+   "why": "type non retenu (peinture murale | fresque | œuvre d’art)"
+  },
+  {
+   "qid": "Q15121",
+   "name": "province de Milan",
+   "langs": 68,
+   "why": "type non retenu (ancienne province d'italie)"
+  },
+  {
+   "qid": "Q42423",
+   "name": "Corsico",
+   "langs": 59,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q42971",
+   "name": "Buccinasco",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q42974",
+   "name": "Cesano Boscone",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q18288155",
+   "name": "ville métropolitaine de Milan",
+   "langs": 50,
+   "why": "type non retenu (ville métropolitaine | province de l'italie)"
+  },
+  {
+   "qid": "Q64823101",
+   "name": "Jeux paralympiques d'hiver de 2026",
+   "langs": 43,
+   "why": "type non retenu (jeux paralympiques d'hiver | édition d'un événement sportif )"
+  },
+  {
+   "qid": "Q213353",
+   "name": "République cisalpine",
+   "langs": 41,
+   "why": "type non retenu (état historique | république sœur | pays)"
+  },
+  {
+   "qid": "Q815611",
+   "name": "bibliothèque Ambrosienne",
+   "langs": 39,
+   "why": "type non retenu (bibliothèque de conservation | archives | bibliothèque privé)"
+  },
+  {
+   "qid": "Q894874",
+   "name": "Bottega Veneta",
+   "langs": 38,
+   "why": "type non retenu (entreprise | maison de haute couture)"
+  },
+  {
+   "qid": "Q723118",
+   "name": "République italienne",
+   "langs": 38,
+   "why": "type non retenu (état vassal | république sœur)"
+  },
+  {
+   "qid": "Q801193",
+   "name": "Milan-centrale",
+   "langs": 35,
+   "why": "type non retenu (gare ou arrêt de transport en commun de surface | gare ferro)"
+  },
+  {
+   "qid": "Q936563",
+   "name": "Bourse d'Italie",
+   "langs": 35,
+   "why": "pas de coordonnées"
+  },
+  {
+   "qid": "Q623164",
+   "name": "cinq journées de Milan",
+   "langs": 35,
+   "why": "type non retenu (rébellion)"
+  },
+  {
+   "qid": "Q729481",
+   "name": "République transpadane",
+   "langs": 34,
+   "why": "type non retenu (état historique | république sœur)"
+  },
+  {
+   "qid": "Q1231328",
+   "name": "archidiocèse de Milan",
+   "langs": 31,
+   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+  },
+  {
+   "qid": "Q1686544",
+   "name": "Loro Piana",
+   "langs": 30,
+   "why": "type non retenu (entreprise | brick and mortar)"
+  },
+  {
+   "qid": "Q2030685",
+   "name": "Le Mariage de la Vierge",
+   "langs": 28,
+   "why": "type non retenu (peinture)"
+  },
+  {
+   "qid": "Q27325",
+   "name": "Carrozzeria Bertone",
+   "langs": 25,
+   "why": "type non retenu (entreprise de design | carrossier | constructeur automobile)"
+  },
+  {
+   "qid": "Q729978",
+   "name": "Mediolanum",
+   "langs": 24,
+   "why": "type non retenu (ville | site archéologique | cité romaine | ville antique | )"
+  },
+  {
+   "qid": "Q338472",
+   "name": "Académie des beaux-arts de Brera",
+   "langs": 23,
+   "why": "type non retenu (académie des beaux-arts)"
+  },
+  {
+   "qid": "Q1548951",
+   "name": "Moncler",
+   "langs": 23,
+   "why": "type non retenu (entreprise | lifestyle brand | entreprise | société anonyme )"
+  },
+  {
+   "qid": "Q2501413",
+   "name": "giardino verticale",
+   "langs": 23,
+   "why": "type non retenu (complexe immobilier)"
+  },
+  {
+   "qid": "Q51108",
+   "name": "Piazza del Duomo",
+   "langs": 23,
+   "why": "doublon de Dôme de Milan"
+  },
+  {
+   "qid": "Q51105",
+   "name": "Palais royal de Milan",
+   "langs": 21,
+   "why": "doublon de Dôme de Milan"
+  },
+  {
+   "qid": "Q683341",
+   "name": "bataille de la Bicoque",
+   "langs": 20,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q891865",
+   "name": "attentat de la piazza Fontana",
+   "langs": 20,
+   "why": "type non retenu (attaque terroriste | tuerie de masse | attentat à la bombe)"
+  },
+  {
+   "qid": "Q1073674",
+   "name": "Université de Milan-Bicocca",
+   "langs": 20,
+   "why": "type non retenu (université | éditeur de taille moyenne)"
+  },
+  {
+   "qid": "Q1878666",
+   "name": "Pietà Rondanini",
+   "langs": 19,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q2045972",
+   "name": "Conservatoire Giuseppe-Verdi",
+   "langs": 18,
+   "why": "type non retenu (école supérieure de musique | institution universitaire | ar)"
+  },
+  {
+   "qid": "Q2300366",
+   "name": "Exposition universelle de 1906",
+   "langs": 17,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q1580885",
+   "name": "Observatoire astronomique de Brera",
+   "langs": 17,
+   "why": "doublon de Pinacothèque de Brera"
+  },
+  {
+   "qid": "Q1334925",
+   "name": "Cheval de Léonard",
+   "langs": 16,
+   "why": "type non retenu (proposed sculpture)"
+  },
+  {
+   "qid": "Q801187",
+   "name": "Milan-Porta Garibaldi",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | gare ou )"
+  },
+  {
+   "qid": "Q801185",
+   "name": "Milan Cadorna",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q771894",
+   "name": "Biblioteca nazionale Braidense",
+   "langs": 13,
+   "why": "type non retenu (bibliothèque publique d'état | bibliothèque nationale | bibl)"
+  },
+  {
+   "qid": "Q2362714",
+   "name": "via Monte Napoleone",
+   "langs": 13,
+   "why": "type non retenu (rue commerçante)"
+  },
+  {
+   "qid": "Q2258101",
+   "name": "Cadorna FN",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3910087",
+   "name": "Saint Marc prêchant à Alexandrie",
+   "langs": 13,
+   "why": "type non retenu (peinture)"
+  },
+  {
+   "qid": "Q3757721",
+   "name": "Galerie d'art moderne de Milan",
+   "langs": 13,
+   "why": "doublon de Museo Civico di Storia Naturale de Milan"
+  },
+  {
+   "qid": "Q3905124",
+   "name": "Pinacothèque du château des Sforza",
+   "langs": 13,
+   "why": "doublon de Château des Sforza"
+  },
+  {
+   "qid": "Q2519375",
+   "name": "Duomo",
+   "langs": 12,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  }
+ ]
+}

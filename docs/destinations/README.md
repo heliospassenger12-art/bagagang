@@ -1,0 +1,38 @@
+# Les 100 destinations d'Europe de BagaGang
+
+`top100.json` : la liste, par lots de 10. `gen.py` : le programme qui remplit le catalogue de l'app.
+`releves/<ville>.json` : ce qui a été trouvé pour chaque ville (lieux gardés ET lieux écartés, avec la raison), pour relecture.
+`src/data/catalog/generated.ts` est GÉNÉRÉ : ne jamais le modifier à la main.
+
+## Comment la liste a été faite
+
+Aucune source publique ne classe 100 destinations d'Europe. La liste croise :
+- le « Top 100 City Destinations Index 2025 » d'Euromonitor (Paris 1re, Madrid 2e, Rome 4e, Milan 5e, Amsterdam 7e, Barcelone 8e) ;
+- les nuitées par ville et par région d'Eurostat (Paris, Rome, Berlin en tête des villes ; Canaries, côte croate,
+  Baléares en tête des régions ; îles grecques pour l'intensité touristique).
+Au-delà des 30 premières, l'ordre est un choix de la rédaction (notoriété, équilibre entre pays, îles et côtes).
+
+## D'où viennent les lieux (rien n'est inventé)
+
+1. Wikipédia (fr, en) : articles situés autour du centre de la ville, les plus cités d'abord.
+2. Wikidata (licence CC0) : nature du lieu, coordonnées, photo, nombre de langues de Wikipédia qui en parlent.
+   Ce nombre mesure la NOTORIÉTÉ : il trie les lieux et donne les étoiles (90 langues et plus : 5 ; 55 : 4 ; 30 : 3 ; sinon 2).
+3. Texte : début de l'article Wikipédia en français (CC BY-SA 4.0), crédité sur la fiche du lieu dans l'app.
+4. Photo : fichier Wikimedia Commons de la fiche Wikidata ; l'app lit elle-même l'auteur et la licence.
+
+Ni prix, ni horaires, ni adresse, ni durée de visite : ces sources ne les donnent pas, ils restent vides.
+Pas de restaurants ni de bars non plus (aucune source libre ne dit lesquels sont bons) : l'app les propose en direct
+avec OpenStreetMap. Les événements restent cherchés en direct (Ticketmaster), jamais stockés.
+Les lieux écrits à la main (Rome, Paris, Barcelone, Lisbonne, Londres, Amsterdam) sont gardés et passent en premier ;
+le programme n'ajoute jamais un lieu qui y figure déjà.
+
+## Faire un lot
+
+1. Compléter les 10 lignes du lot dans `top100.json` (`wiki` = titre de l'article Wikipédia fr, `key`, `aliases`, `tz`, `radiusKm`).
+2. `DEST_CACHE=<dossier> python3 -I docs/destinations/gen.py <numéro du lot>` (Wikipédia limite le débit : environ 5 minutes par ville).
+3. Relire `releves/<ville>.json` (surtout `rejected` : un lieu célèbre écarté à tort ?), corriger les mots de `gen.py` si besoin.
+4. `npm run typecheck` et `npm test`, vérifier transports (`docs/transports`) et aéroports (`docs/aeroports`) des 10 villes.
+
+## Avancement
+
+- Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
