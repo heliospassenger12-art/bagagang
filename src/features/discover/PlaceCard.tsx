@@ -36,7 +36,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   const photo = usePlacePhoto(ranked.place);
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const bigPhoto = !compact && photo !== null && failedUrl !== photo.url ? photo : null;
-  const { place, distanceMeters, likedBy, wishedBy, matchedThemes } = ranked;
+  const { place, distanceMeters, likedBy, wishedBy, mustBy, matchedThemes } = ranked;
   const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
   const facts = [
@@ -47,7 +47,9 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   ].filter((part): part is string => !!part);
 
   const reason =
-    wishedBy.length > 0
+    mustBy.length > 0
+      ? t('discover.screen.mustOf', { names: joinNames(mustBy.map(name)) })
+      : wishedBy.length > 0
       ? t('discover.screen.wishOf', { names: joinNames(wishedBy.map(name)) })
       : likedBy.length > 0
         ? likedBy.length === peopleWithThemes && peopleWithThemes > 1

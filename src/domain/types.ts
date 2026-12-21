@@ -579,6 +579,8 @@ export interface WishPlace {
   latitude: number;
   longitude: number;
   addedAt: ISODateTime;
+  /** « Incontournable » : la personne y tient absolument. Limité à un par jour de voyage (`mustQuota`). */
+  must?: boolean;
 }
 
 /**
@@ -605,6 +607,11 @@ export interface TripInterests extends BaseEntity, Shareable {
   wishes: WishPlace[];
   /** Envies écrites en vrac (absent sur les lignes d'avant cette fonction : lire avec `?? []`). */
   ideas?: WishIdea[];
+  /**
+   * « Pourquoi pas » : lieux que la personne n'aurait pas choisis mais qu'elle veut bien faire pour le groupe.
+   * Ce ne sont PAS des envies (absent sur les anciennes lignes : lire avec `?? []`). Même partage que les goûts.
+   */
+  maybes?: WishPlace[];
   /** Budget de la personne pour le séjour sur place (absent ou `null` : pas de budget). Même partage que les goûts. */
   budget?: TripBudget | null;
 }

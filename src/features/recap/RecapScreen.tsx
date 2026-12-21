@@ -1,0 +1,192 @@
+import { Image } from 'expo-image';
+import { useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { Image as RNImage, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+
+import { useRows } from '@/data/db';
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { formatDateRange } from '@/domain/dates';
+import { recapPhotoChoices, tripRecap } from '@/domain/recap';
+import type { MediaItem } from '@/domain/types';
+import { useLocalFileUri } from '@/features/common/useLocalFileUri';
+import { TripUnavailable } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { canCaptureViews, captureView } from '@/services/capture';
+import { haptics } from '@/services/haptics';
+import { shareFile } from '@/services/share';
+import { Button, COVERS, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+
+/** Format de l'image : portrait 4:5, celui qui passe le mieux dans Messages et sur les réseaux. */
+const RATIO = 5 / 4;
+
+/**
+ * « Résumé du voyage » : UNE image à partager (nom, dates, quelques chiffres). Elle ne contient aucun
+ * prénom, aucun montant et jamais la photo d'un autre : le fond est l'illustration du voyage ou une de
+ * MES photos. Rien ne part sans « Partager ».
+ */
+export function RecapScreen() {
+  const ctx = useTripContext();
+  if (!ctx) return <TripUnavailable />;
+  return <RecapContent key={ctx.me.id} ctx={ctx} />;
+}
+
+function RecapContent({ ctx }: { ctx: TripContext }) {
+  const { trip, tripId, me } = ctx;
+  const { colors, spacing, radius } = useTheme();
+  const toast = useToast();
+  const { width } = useWindowDimensions();
+  const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
+  const media = useRows('media', (row) => row.tripId === tripId, [tripId]);
+  const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
+  const recap = useMemo(() => tripRecap({ trip, viewerId: me.id, events, media, albums }), [trip, me.id, events, media, albums]);
+  const choices = useMemo(() => recapPhotoChoices(media, albums, trip, me.id), [media, albums, trip, me.id]);
+  const [photoId, setPhotoId] = useState<string | null>(null);
+  const photo = choices.find((item) => item.id === photoId) ?? null;
+  const photoUri = useLocalFileUri(photo?.file);
+  const [busy, setBusy] = useState(false);
+  const cardRef = useRef<ComponentRef<typeof View>>(null);
+
+  const cardWidth = Math.min(width - spacing.lg * 2, 420);
+  const cardHeight = Math.round(cardWidth * RATIO);
+  const stats: { value: number; label: string }[] = [
+    { value: recap.days, label: tn('recap.days', recap.days) },
+    { value: recap.travellers, label: tn('recap.travellers', recap.travellers) },
+    { value: recap.steps, label: tn('recap.steps', recap.steps) },
+    { value: recap.photos, label: tn('recap.photos', recap.photos) },
+  ].filter((stat) => stat.value > 0);
+
+  const share = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const uri = await captureView(cardRef, { format: 'jpg', quality: 0.95 });
+      if (!uri) {
+        toast.show(t('recap.failed'), { tone: 'danger' });
+        return;
+      }
+      haptics.success();
+      const outcome = await shareFile({ uri, mimeType: 'image/jpeg', fileName: 'bagagang-voyage.jpg' }, { dialogTitle: t('recap.title') });
+      if (outcome.status === 'error' || outcome.status === 'unavailable') toast.show(t('recap.failed'), { tone: 'danger' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Screen
+      scroll
+      header={<ScreenHeader title={t('recap.title')} subtitle={trip.name} back />}
+      footer={
+        canCaptureViews ? (
+          <Button title={t('recap.share')} icon="share-outline" onPress={() => void share()} loading={busy} fullWidth testID="recap-share" />
+        ) : (
+          <Text variant="footnote" tone="secondary" align="center" testID="recap-phone-only">
+            {t('recap.phoneOnly')}
+          </Text>
+        )
+      }
+      testID="recap-screen">
+      <View style={{ gap: spacing.lg, alignItems: 'center', paddingVertical: spacing.md }}>
+        {/* `collapsable={false}` : la vue doit exister pour de bon côté natif pour être capturée. */}
+        <View
+          ref={cardRef}
+          collapsable={false}
+          style={[styles.card, { width: cardWidth, height: cardHeight, borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel={t('recap.a11y', { trip: trip.name, stats: stats.map((stat) => `${stat.value} ${stat.label}`).join(', ') })}
+          testID="recap-card">
+          {photoUri ? (
+            <Image source={{ uri: photoUri }} style={StyleSheet.absoluteFill} contentFit="cover" />
+          ) : (
+            <RNImage source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.fill} />
+          )}
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]} />
+          <View style={[styles.brand, { padding: spacing.lg }]}>
+            <Text variant="headline" style={{ color: colors.onMedia }}>
+              BagaGang
+            </Text>
+          </View>
+          <View style={[styles.bottom, { padding: spacing.lg, gap: spacing.sm, backgroundColor: colors.overlay }]}>
+            <Text variant="largeTitle" numberOfLines={2} style={{ color: colors.onMedia }}>
+              {trip.name}
+            </Text>
+            <Text variant="callout" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {[trip.destination, formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ')}
+            </Text>
+            <View style={[styles.stats, { marginTop: spacing.sm }]}>
+              {stats.map((stat) => (
+                <View key={stat.label} style={styles.stat}>
+                  <Text variant="title" style={{ color: colors.onMedia }}>
+                    {stat.value}
+                  </Text>
+                  <Text variant="caption" numberOfLines={1} style={{ color: colors.onMedia }}>
+                    {stat.label}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        </View>
+
+        {choices.length > 0 ? (
+          <View style={{ gap: spacing.sm, alignSelf: 'stretch' }}>
+            <Text variant="footnote" weight="semibold" tone="secondary">
+              {t('recap.background')}
+            </Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+              <Choice selected={photo === null} label={t('recap.illustration')} onPress={() => setPhotoId(null)} testID="recap-bg-cover">
+                <RNImage source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.fill} />
+              </Choice>
+              {choices.map((item) => (
+                <PhotoChoice key={item.id} media={item} selected={photo?.id === item.id} onPress={() => setPhotoId(item.id)} />
+              ))}
+            </ScrollView>
+          </View>
+        ) : null}
+
+        <View style={[styles.note, { gap: spacing.sm }]}>
+          <Icon name="lock-closed-outline" size={16} tone="secondary" />
+          <Text variant="footnote" tone="secondary" style={styles.flex}>
+            {t('recap.privacy')}
+          </Text>
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+function Choice({ selected, label, onPress, testID, children }: { selected: boolean; label: string; onPress: () => void; testID: string; children: ReactNode }) {
+  const { colors, radius } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      accessibilityLabel={label}
+      style={[styles.choice, { borderRadius: radius.md, borderColor: selected ? colors.primary : 'transparent', backgroundColor: colors.surfaceAlt }]}
+      testID={testID}>
+      {children}
+    </PressableScale>
+  );
+}
+
+function PhotoChoice({ media, selected, onPress }: { media: MediaItem; selected: boolean; onPress: () => void }) {
+  const uri = useLocalFileUri(media.file);
+  return (
+    <Choice selected={selected} label={t('recap.myPhoto')} onPress={onPress} testID={`recap-bg-${media.id}`}>
+      {uri ? <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+    </Choice>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  card: { overflow: 'hidden' },
+  fill: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+  brand: { position: 'absolute', top: 0, left: 0 },
+  bottom: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  stats: { flexDirection: 'row', justifyContent: 'space-between' },
+  stat: { alignItems: 'flex-start', flexShrink: 1 },
+  choice: { width: 64, height: 80, overflow: 'hidden', borderWidth: 3 },
+  note: { flexDirection: 'row', alignItems: 'flex-start', alignSelf: 'stretch' },
+});

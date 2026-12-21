@@ -71,6 +71,42 @@ describe('goûts et envies', () => {
     expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toEqual([]);
   });
 
+  it('incontournable : un par jour de voyage, pas plus ; change de niveau sans doublon', async () => {
+    const trip = db.get('trips', TRIP)!;
+    db.update('trips', TRIP, { endDate: trip.startDate }); // voyage d'un jour : un seul incontournable
+    await discover.addWish(TRIP, COLISEE, 'lea', { must: true });
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toMatchObject([{ placeId: 'rome-colosseum', must: true }]);
+    const other = { ...COLISEE, id: 'autre-lieu', name: 'Autre lieu' };
+    await expectError(discover.addWish(TRIP, other, 'lea', { must: true }), 'invalid');
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes).toHaveLength(1);
+    // Le même lieu peut redevenir une envie simple, ce qui libère l'incontournable.
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes[0]).not.toHaveProperty('must');
+    await discover.addWish(TRIP, other, 'lea', { must: true });
+    expect(interestsOf(rows(), TRIP, 'lea')!.wishes.filter((wish) => wish.must).map((wish) => wish.placeId)).toEqual(['autre-lieu']);
+  });
+
+  it('« pourquoi pas » : ce n’est pas une envie, et ça ne compte que si quelqu’un d’autre le veut', async () => {
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    await discover.addMaybe(TRIP, COLISEE, 'lea');
+    await discover.addMaybe(TRIP, COLISEE, 'lea');
+    const lea = interestsOf(rows(), TRIP, 'lea')!;
+    expect(lea.wishes).toEqual([]);
+    expect(lea.maybes!.map((item) => item.placeId)).toEqual(['rome-colosseum']);
+    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'lea');
+    const trip = db.get('trips', TRIP)!;
+    expect(groupAgreement(rows(), trip, 'me').wishes).toEqual([]);
+
+    await discover.addWish(TRIP, COLISEE, 'malik', { must: true });
+    await discover.setMyInterestsShare(TRIP, { visibility: 'group', sharedWith: [] }, 'malik');
+    expect(groupAgreement(rows(), trip, 'me').wishes).toMatchObject([{ userIds: ['malik'], mustIds: ['malik'], maybeIds: ['lea'] }]);
+
+    // Aimer ensuite le lieu le sort des « pourquoi pas ».
+    await discover.addWish(TRIP, COLISEE, 'lea');
+    expect(interestsOf(rows(), TRIP, 'lea')!.maybes).toEqual([]);
+    await expectError(discover.addMaybe(TRIP, COLISEE, 'stranger'), 'forbidden');
+  });
+
   it('seul le propriétaire partage ses goûts ; l’accord ne compte que le partagé', async () => {
     const row = await discover.setMyThemes(TRIP, ['localFood'], 'malik');
     await discover.setMyThemes(TRIP, ['monuments'], 'lea');

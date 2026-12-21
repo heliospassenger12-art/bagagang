@@ -210,6 +210,7 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
   if (table === 'trips' && out.planned_guests == null) out.planned_guests = [];
   // Les lignes d'avant la « boîte à envies » n'ont pas d'envies en vrac : la colonne n'accepte pas le vide.
   if (table === 'tripInterests' && out.ideas == null) out.ideas = [];
+  if (table === 'tripInterests' && out.maybes == null) out.maybes = [];
   if (table === 'profiles') {
     if (out.airport_access_off == null) out.airport_access_off = false;
     if (out.themes == null) out.themes = [];

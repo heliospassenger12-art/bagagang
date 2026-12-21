@@ -57,6 +57,8 @@ export interface InterestProfile {
   wishes: WishPlace[];
   /** Envies écrites en vrac. */
   ideas?: WishIdea[];
+  /** « Pourquoi pas » : pas des envies, mais la personne suivrait le groupe. */
+  maybes?: WishPlace[];
   /** `true` si la ligne est partagée (au groupe ou à certains), `false` si privée. */
   shared: boolean;
 }
@@ -67,6 +69,7 @@ function toProfile(row: TripInterests): InterestProfile {
     themes: normalizeThemes(row.themes),
     wishes: row.wishes,
     ideas: row.ideas ?? [],
+    maybes: row.maybes ?? [],
     shared: row.visibility !== 'private',
   };
 }
@@ -111,6 +114,10 @@ export interface ThemeVote {
 export interface WishVote {
   wish: WishPlace;
   userIds: ID[];
+  /** Parmi `userIds`, ceux pour qui c'est un incontournable. */
+  mustIds: ID[];
+  /** Personnes qui ont répondu « Pourquoi pas » (elles ne comptent pas dans `userIds`). */
+  maybeIds: ID[];
 }
 
 export interface IdeaVote {
@@ -156,12 +163,13 @@ export function groupAgreement(
       themeVotes.set(theme, [...(themeVotes.get(theme) ?? []), row.ownerId]);
     }
     for (const wish of row.wishes) {
-      const vote = wishVotes.get(wish.placeId);
-      if (vote) {
-        if (!vote.userIds.includes(row.ownerId)) vote.userIds.push(row.ownerId);
-      } else {
-        wishVotes.set(wish.placeId, { wish, userIds: [row.ownerId] });
+      let vote = wishVotes.get(wish.placeId);
+      if (!vote) {
+        vote = { wish, userIds: [], mustIds: [], maybeIds: [] };
+        wishVotes.set(wish.placeId, vote);
       }
+      if (!vote.userIds.includes(row.ownerId)) vote.userIds.push(row.ownerId);
+      if (wish.must && !vote.mustIds.includes(row.ownerId)) vote.mustIds.push(row.ownerId);
     }
     for (const idea of row.ideas ?? []) {
       const vote = ideaVotes.get(idea.key);
@@ -180,8 +188,20 @@ export function groupAgreement(
   const withThemes = shared.filter((row) => row.themes.length > 0).length;
   const commonThemes =
     withThemes >= 2 ? themes.filter((vote) => vote.userIds.length === withThemes).map((vote) => vote.theme) : [];
+  // « Pourquoi pas » : compté seulement pour un lieu que quelqu'un veut vraiment.
+  for (const row of shared) {
+    for (const maybe of row.maybes ?? []) {
+      const vote = wishVotes.get(maybe.placeId);
+      if (vote && !vote.userIds.includes(row.ownerId) && !vote.maybeIds.includes(row.ownerId)) vote.maybeIds.push(row.ownerId);
+    }
+  }
+  // Les incontournables d'abord, puis les plus demandées ; à égalité, celles qui ont le plus de « pourquoi pas ».
   const wishes = Array.from(wishVotes.values()).sort(
-    (a, b) => b.userIds.length - a.userIds.length || a.wish.name.localeCompare(b.wish.name, 'fr'),
+    (a, b) =>
+      b.mustIds.length - a.mustIds.length ||
+      b.userIds.length - a.userIds.length ||
+      b.maybeIds.length - a.maybeIds.length ||
+      a.wish.name.localeCompare(b.wish.name, 'fr'),
   );
   const ideas = Array.from(ideaVotes.values()).sort(
     (a, b) => b.userIds.length - a.userIds.length || a.idea.title.localeCompare(b.idea.title, 'fr'),

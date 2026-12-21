@@ -34,3 +34,19 @@ export function swipeDeck(ranked: readonly RankedPlace[], options: SwipeDeckOpti
 export function swipeKey(tripId: string, userId: string): string {
   return `${tripId}:${userId}`;
 }
+
+/** Les quatre réponses possibles à une carte. */
+export type SwipeAction = 'like' | 'must' | 'maybe' | 'skip';
+
+/**
+ * Nombre d'incontournables permis par personne : un par jour de voyage (6 jours = 6). Ils peuvent tomber
+ * le même jour dans le programme : la limite sert seulement à ce qu'un incontournable reste rare.
+ */
+export function mustQuota(tripDays: number): number {
+  return Math.max(1, Math.floor(tripDays) || 1);
+}
+
+/** Incontournables encore disponibles pour cette personne. */
+export function mustsLeft(wishes: readonly { must?: boolean }[], tripDays: number): number {
+  return Math.max(0, mustQuota(tripDays) - wishes.filter((wish) => wish.must).length);
+}

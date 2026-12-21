@@ -206,6 +206,7 @@ describe('colonnes de la base', () => {
       tripId: 't1',
       themes: ['museums'],
       wishes: [],
+      maybes: [],
       ideas: [{ key: 'concert', title: 'Concert', outdoor: null, addedAt: AT }],
       budget: { minMinor: 30000, maxMinor: 60000 },
       ownerId: 'u1',

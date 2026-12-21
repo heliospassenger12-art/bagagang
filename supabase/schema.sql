@@ -654,8 +654,11 @@ create table trip_interests (
   trip_id     uuid not null references trips (id) on delete cascade,
   -- Thèmes (`InterestTheme` : museums, monuments, localFood…), sans doublon.
   themes      text[] not null default '{}',
-  -- Envies (`WishPlace[]` : place_id, name, latitude, longitude, added_at).
+  -- Envies (`WishPlace[]` : place_id, name, latitude, longitude, added_at, must = incontournable).
   wishes      jsonb not null default '[]'::jsonb check (jsonb_typeof(wishes) = 'array'),
+  -- « Pourquoi pas » (`WishPlace[]`) : pas des envies, la personne suivrait le groupe. 60 au plus.
+  maybes      jsonb not null default '[]'::jsonb
+              check (jsonb_typeof(maybes) = 'array' and jsonb_array_length(maybes) <= 60),
   -- Envies écrites en vrac (`WishIdea[]` : key, title, outdoor, added_at), 40 au plus.
   ideas       jsonb not null default '[]'::jsonb
               check (jsonb_typeof(ideas) = 'array' and jsonb_array_length(ideas) <= 40),

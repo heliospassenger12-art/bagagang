@@ -200,6 +200,23 @@ export function TripOverviewScreen() {
 
         {/* --- À ne pas manquer : quelques lieux en photos (avant et pendant le voyage) -- */}
         {status !== 'past' ? <MustSeeStrip key={me.id} ctx={context} /> : null}
+        {/* --- Voyage terminé : son résumé en une image à partager -------------------- */}
+        {status === 'past' ? (
+          <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.lg }}>
+            <Card onPress={() => router.push(`/trip/${tripId}/recap`)} accessibilityLabel={`${t('recap.entry')}. ${t('recap.entryHint')}`} testID="trip-recap">
+              <View style={[styles.inline, { gap: spacing.md }]}>
+                <Icon name="sparkles-outline" size={22} tone="primary" />
+                <View style={styles.flex}>
+                  <Text variant="headline">{t('recap.entry')}</Text>
+                  <Text variant="footnote" tone="secondary">
+                    {t('recap.entryHint')}
+                  </Text>
+                </View>
+                <Icon name="chevron-forward" size={18} tone="tertiary" />
+              </View>
+            </Card>
+          </View>
+        ) : null}
 
         <View style={{ paddingHorizontal: spacing.lg }}>
           {/* --- Hors ligne : un encadré seul, en bas (tout le voyage reste sur le téléphone) -- */}

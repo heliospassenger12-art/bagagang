@@ -103,7 +103,7 @@ function safeWishes(value: unknown): Row[] {
       isFiniteNumber(item.latitude) &&
       isFiniteNumber(item.longitude) &&
       typeof item.addedAt === 'string',
-  );
+  ).map(({ must, ...rest }) => (must === true ? { ...rest, must: true } : rest));
 }
 
 function safeIdeas(value: unknown): Row[] {
@@ -149,7 +149,7 @@ const JSON_COLUMNS: Record<string, Record<string, (value: unknown) => unknown>> 
   tickets: { barcode: safeBarcode },
   postcards: { design: safeDesign, sends: safeSends },
   montages: { edit: (value) => (isRecord(value) ? value : {}) },
-  tripInterests: { wishes: safeWishes, ideas: safeIdeas, budget: safeBudget },
+  tripInterests: { wishes: safeWishes, maybes: safeWishes, ideas: safeIdeas, budget: safeBudget },
 };
 
 /**

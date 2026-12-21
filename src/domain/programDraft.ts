@@ -62,6 +62,10 @@ export interface DraftWish {
   title: string;
   /** Nombre de personnes qui la veulent. */
   votes: number;
+  /** Parmi elles, combien y tiennent absolument (incontournable). Placé en premier. */
+  musts?: number;
+  /** Personnes qui ont répondu « Pourquoi pas » : départage deux envies à égalité. */
+  maybes?: number;
   outdoor: boolean | null;
   durationMin: number | null;
   point: GeoPoint | null;
@@ -289,7 +293,10 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     }
   }
 
-  const ordered = [...input.wishes].filter((wish) => !done.has(wish.key)).sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title, 'fr'));
+  const ordered = [...input.wishes].filter((wish) => !done.has(wish.key)).sort(
+    (a, b) =>
+      (b.musts ?? 0) - (a.musts ?? 0) || b.votes - a.votes || (b.maybes ?? 0) - (a.maybes ?? 0) || a.title.localeCompare(b.title, 'fr'),
+  );
   const leftOver: DraftWish[] = [];
   for (const wish of ordered) {
     if (wish.meal) continue;
@@ -377,12 +384,13 @@ export function collectDraftWishes(
   placeInfo: PlaceInfo,
 ): DraftWish[] {
   const planned = new Set(plannedTitles.map(ideaKey));
-  const byKey = new Map<string, { wish: DraftWish; voters: Set<string> }>();
+  const byKey = new Map<string, { wish: DraftWish; voters: Set<string>; musts: Set<string>; maybes: Set<string> }>();
   const add = (wish: DraftWish, userId: string) => {
-    if (planned.has(ideaKey(wish.title))) return;
-    const entry = byKey.get(wish.key) ?? { wish, voters: new Set<string>() };
+    if (planned.has(ideaKey(wish.title))) return null;
+    const entry = byKey.get(wish.key) ?? { wish, voters: new Set<string>(), musts: new Set<string>(), maybes: new Set<string>() };
     entry.voters.add(userId);
     byKey.set(wish.key, entry);
+    return entry;
   };
   for (const profile of profiles) {
     for (const place of profile.wishes) {
@@ -405,6 +413,7 @@ export function collectDraftWishes(
         },
         profile.userId,
       );
+      if (place.must) byKey.get(`place:${place.placeId}`)?.musts.add(profile.userId);
     }
     for (const idea of profile.ideas ?? []) {
       add(
@@ -421,5 +430,12 @@ export function collectDraftWishes(
       );
     }
   }
-  return Array.from(byKey.values()).map(({ wish, voters }) => ({ ...wish, votes: voters.size }));
+  // « Pourquoi pas » : ne crée jamais une envie, départage seulement celles que quelqu'un veut.
+  for (const profile of profiles) {
+    for (const maybe of profile.maybes ?? []) {
+      const entry = byKey.get(`place:${maybe.placeId}`);
+      if (entry && !entry.voters.has(profile.userId)) entry.maybes.add(profile.userId);
+    }
+  }
+  return Array.from(byKey.values()).map(({ wish, voters, musts, maybes }) => ({ ...wish, votes: voters.size, musts: musts.size, maybes: maybes.size }));
 }

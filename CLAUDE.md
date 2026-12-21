@@ -313,6 +313,18 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push.
 
+- **Incontournable et « Pourquoi pas »** (dans « Ça vous tente ? », `src/domain/swipe.ts`, `addWish(…, { must })`, `addMaybe`) :
+  glisser vers le HAUT (ou l'étoile) = incontournable (`WishPlace.must`), UN PAR JOUR DE VOYAGE au plus par personne
+  (`mustQuota`, refus `invalid` « no must left » ; la limite garde le signal rare, elle n'impose rien au programme).
+  Glisser vers le BAS = « Pourquoi pas » (`TripInterests.maybes`, colonne `maybes`) : ce n'est PAS une envie, ça ne
+  compte que pour un lieu que quelqu'un d'autre veut (départage dans `groupAgreement` et `collectDraftWishes`).
+  Ordre partout : incontournables, puis voix, puis « pourquoi pas ». Même partage que les goûts. Ne jamais écrire
+  « super like ». Quatre gestes = toujours quatre boutons légendés. Base déjà installée : `supabase/mise-a-jour-2026-12-21.sql`.
+- **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
+  la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
+  comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
+  de SES photos (jamais celle d'un autre). Capture par `captureView` : téléphone seulement.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

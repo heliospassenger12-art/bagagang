@@ -168,8 +168,8 @@ describe('envies à placer', () => {
       (id) => (id === 'rome-colosseum' ? { durationMin: 150, themes: ['monuments', 'history'] } : null),
     );
     expect(wishes).toEqual([
-      { key: 'place:rome-colosseum', title: 'Colisée', votes: 2, outdoor: null, durationMin: 150, point: { latitude: 41.89, longitude: 12.49 }, meal: false },
-      { key: 'idea:kayak', title: 'Kayak', votes: 2, outdoor: true, durationMin: null, point: null, meal: false },
+      { key: 'place:rome-colosseum', title: 'Colisée', votes: 2, musts: 0, maybes: 0, outdoor: null, durationMin: 150, point: { latitude: 41.89, longitude: 12.49 }, meal: false },
+      { key: 'idea:kayak', title: 'Kayak', votes: 2, musts: 0, maybes: 0, outdoor: true, durationMin: null, point: null, meal: false },
     ]);
   });
 });
@@ -211,5 +211,28 @@ describe('arrivée et départ le même jour', () => {
     const slots = draft.days[0].slots;
     expect(slots.length).toBeGreaterThan(0);
     expect(slots.every((slot) => Date.parse(slot.endsAt) <= Date.parse('2027-05-17T16:00:00.000Z'))).toBe(true);
+  });
+});
+
+describe('incontournables et « pourquoi pas »', () => {
+  const colisee = { placeId: 'c', name: 'Colisée', latitude: 41.89, longitude: 12.49, addedAt: '2026-01-01T00:00:00.000Z' };
+  const forum = { ...colisee, placeId: 'f', name: 'Forum' };
+  const profile = (userId: string, wishes: (typeof colisee & { must?: boolean })[], maybes: (typeof colisee)[] = []) => ({ userId, themes: [], wishes, maybes, shared: true });
+
+  it('un « pourquoi pas » seul ne crée pas d’envie ; il s’ajoute à une envie voulue par un autre', () => {
+    expect(collectDraftWishes([profile('lea', [], [colisee])], [], () => null)).toEqual([]);
+    const wishes = collectDraftWishes([profile('lea', [], [colisee]), profile('malik', [{ ...colisee, must: true }])], [], () => null);
+    expect(wishes).toMatchObject([{ key: 'place:c', votes: 1, musts: 1, maybes: 1 }]);
+  });
+
+  it('un incontournable passe avant une envie plus demandée', () => {
+    const wishes = collectDraftWishes(
+      [profile('lea', [forum, { ...colisee, must: true }]), profile('malik', [forum]), profile('me', [forum])],
+      [],
+      () => null,
+    );
+    const draft = draftProgram({ days: [DAYS[0]], timezone: TZ, events: [], weather: [], wishes });
+    const placed = draft.days[0].slots.filter((slot) => slot.kind === 'wish').map((slot) => (slot.kind === 'wish' ? slot.wish.title : ''));
+    expect(placed[0]).toBe('Colisée');
   });
 });

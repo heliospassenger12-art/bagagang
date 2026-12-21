@@ -6,10 +6,11 @@ import { useSession } from '@/data/session';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { photoCredit } from '@/domain/placePhotos';
 import { rankPlaces, type RankedPlace } from '@/domain/places';
-import { swipeDeck, swipeKey } from '@/domain/swipe';
+import { tripDurationDays } from '@/domain/dates';
+import { mustQuota, mustsLeft, swipeDeck, swipeKey, type SwipeAction } from '@/domain/swipe';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { addWish, removeWish, skipPlace, unskipPlace } from '@/services/discover';
+import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { knownPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
@@ -18,15 +19,16 @@ import { durationLabel, joinNames, kindLabel, placePath, priceLabel } from './di
 import { EscaleStars } from './EscaleStars';
 import { useDiscoverData } from './useDiscoverData';
 
-type Action = 'like' | 'skip';
+type Action = SwipeAction;
 
 /** Distance (en points) au-delà de laquelle un glissement vaut « J'aime » ou « Passer ». */
 const SWIPE_THRESHOLD = 90;
 
 /**
- * « Ça vous tente ? » : les idées une par une, en grand. Glisser à droite (ou le cœur) ajoute le lieu
- * à SES envies ; glisser à gauche (ou la croix) le passe. Un « Passer » reste sur le téléphone :
- * personne ne voit ce qu'un autre a refusé. À la fin : ce qui tente aussi les autres.
+ * « Ça vous tente ? » : les idées une par une, en grand. Quatre réponses, chacune avec son geste ET son bouton :
+ * droite (cœur) = envie ; haut (étoile) = INCONTOURNABLE, un par jour de voyage au plus ; bas = « Pourquoi pas »
+ * (pas mon choix, mais je suis) ; gauche (croix) = passer. Un « Passer » reste sur le téléphone : personne ne
+ * voit ce qu'un autre a refusé. À la fin : ce qui tente aussi les autres.
  */
 export function SwipeScreen() {
   const ctx = useTripContext();
@@ -35,11 +37,13 @@ export function SwipeScreen() {
 }
 
 function SwipeContent({ ctx }: { ctx: TripContext }) {
-  const { tripId, me, usersById } = ctx;
+  const { trip, tripId, me, usersById } = ctx;
   const { colors, spacing, radius } = useTheme();
   const toast = useToast();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const tripDays = tripDurationDays(trip.startDate, trip.endDate);
   const data = useDiscoverData(ctx);
+  const mustLeft = mustsLeft(data.myRow?.wishes ?? [], tripDays);
   const skipped = useSession((state) => state.skippedPlacesByKey?.[swipeKey(tripId, me.id)]);
 
   // Le paquet est tiré UNE fois à l'ouverture (et quand on demande à revoir les idées passées) :
@@ -48,7 +52,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const deck = useMemo(
     () =>
       swipeDeck(rankPlaces(data.places, { profiles: data.profiles }), {
-        wishedIds: (data.myRow?.wishes ?? []).map((wish) => wish.placeId),
+        wishedIds: [...(data.myRow?.wishes ?? []), ...(data.myRow?.maybes ?? [])].map((wish) => wish.placeId),
         skippedIds: skipped ?? [],
         hasPhoto: (entry) => !!knownPlacePhoto(entry.place),
       }),
@@ -74,6 +78,8 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     if (!current) return;
     try {
       if (action === 'like') await addWish(tripId, current.place, me.id);
+      else if (action === 'must') await addWish(tripId, current.place, me.id, { must: true });
+      else if (action === 'maybe') await addMaybe(tripId, current.place, me.id);
       else await skipPlace(tripId, current.place.id, me.id);
     } catch {
       toast.show(t('discover.swipe.full'), { icon: 'heart-dislike-outline' });
@@ -85,10 +91,19 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
 
   const decide = (action: Action) => {
     if (!current || busy) return;
+    if (action === 'must' && mustLeft <= 0) {
+      // Plus d'incontournable disponible : la carte revient, rien n'est enregistré.
+      toast.show(tn('discover.swipe.mustNone', mustQuota(tripDays)), { icon: 'star-outline' });
+      Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
+      return;
+    }
     setBusy(true);
-    if (action === 'like') haptics.light();
+    if (action === 'must') haptics.success();
+    else if (action === 'like') haptics.light();
     else haptics.selection();
-    Animated.timing(pan, { toValue: { x: (action === 'like' ? 1 : -1) * width * 1.3, y: 0 }, duration: 180, useNativeDriver: false }).start(() => {
+    const exit =
+      action === 'like' ? { x: width * 1.3, y: 0 } : action === 'skip' ? { x: -width * 1.3, y: 0 } : action === 'must' ? { x: 0, y: -height } : { x: 0, y: height };
+    Animated.timing(pan, { toValue: exit, duration: 180, useNativeDriver: false }).start(() => {
       void commit(action).finally(() => {
         pan.setValue({ x: 0, y: 0 });
         setBusy(false);
@@ -99,23 +114,28 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const responder = useMemo(
     () =>
     PanResponder.create({
-      onMoveShouldSetPanResponder: (_event, gesture) => Math.abs(gesture.dx) > 8 && Math.abs(gesture.dx) > Math.abs(gesture.dy),
-      onPanResponderMove: (_event, gesture) => pan.setValue({ x: gesture.dx, y: gesture.dy * 0.2 }),
+      onMoveShouldSetPanResponder: (_event, gesture) => Math.abs(gesture.dx) > 8 || Math.abs(gesture.dy) > 8,
+      onPanResponderMove: (_event, gesture) => pan.setValue({ x: gesture.dx, y: gesture.dy }),
       onPanResponderRelease: (_event, gesture) => {
-        if (gesture.dx > SWIPE_THRESHOLD) decide('like');
-        else if (gesture.dx < -SWIPE_THRESHOLD) decide('skip');
+        // Le sens dominant du geste décide : côté = envie / passer, haut = incontournable, bas = pourquoi pas.
+        const sideways = Math.abs(gesture.dx) >= Math.abs(gesture.dy);
+        if (sideways && gesture.dx > SWIPE_THRESHOLD) decide('like');
+        else if (sideways && gesture.dx < -SWIPE_THRESHOLD) decide('skip');
+        else if (!sideways && gesture.dy < -SWIPE_THRESHOLD) decide('must');
+        else if (!sideways && gesture.dy > SWIPE_THRESHOLD) decide('maybe');
         else Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
       },
       onPanResponderTerminate: () => Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start(),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [current, busy],
+    [current, busy, mustLeft],
   );
 
   const undo = async () => {
     const last = history[history.length - 1];
     if (!last || busy) return;
-    if (last.action === 'like') await removeWish(tripId, last.placeId, me.id);
+    if (last.action === 'like' || last.action === 'must') await removeWish(tripId, last.placeId, me.id);
+    else if (last.action === 'maybe') await removeMaybe(tripId, last.placeId, me.id);
     else await unskipPlace(tripId, me.id, last.placeId);
     setHistory((list) => list.slice(0, -1));
     setIndex((value) => Math.max(0, value - 1));
@@ -128,13 +148,21 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     setRound((value) => value + 1);
   };
 
-  const likedIds = history.filter((item) => item.action === 'like').map((item) => item.placeId);
+  const likedIds = history.filter((item) => item.action === 'like' || item.action === 'must').map((item) => item.placeId);
+  const mustCount = history.filter((item) => item.action === 'must').length;
+  const maybeCount = history.filter((item) => item.action === 'maybe').length;
   const header = (
     <ScreenHeader
       title={t('discover.swipe.title')}
       subtitle={current ? t('discover.swipe.progress', { current: index + 1, total: deck.length }) : undefined}
       back
-      right={<InfoButton title={t('discover.swipe.title')} lines={[t('discover.swipe.privacy')]} testID="swipe-info" />}
+      right={
+        <InfoButton
+          title={t('discover.swipe.title')}
+          lines={[t('discover.swipe.helpLike'), tn('discover.swipe.helpMust', mustQuota(tripDays)), t('discover.swipe.helpMaybe'), t('discover.swipe.helpSkip'), t('discover.swipe.privacy')]}
+          testID="swipe-info"
+        />
+      }
     />
   );
 
@@ -157,6 +185,11 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             message={deck.length === 0 ? t('discover.swipe.emptyHint') : likedIds.length === 0 ? t('discover.swipe.doneNone') : tn('discover.swipe.doneLiked', likedIds.length)}
             testID="swipe-done"
           />
+          {mustCount + maybeCount > 0 ? (
+            <Text variant="callout" tone="secondary" align="center" testID="swipe-summary">
+              {[mustCount > 0 ? tn('discover.swipe.doneMust', mustCount) : null, maybeCount > 0 ? tn('discover.swipe.doneMaybe', maybeCount) : null].filter(Boolean).join(' · ')}
+            </Text>
+          ) : null}
           {shared.length > 0 ? (
             <Card testID="swipe-shared">
               <Text variant="headline" accessibilityRole="header">
@@ -191,7 +224,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   }
 
   // --- Carte en cours ------------------------------------------------------------------------
-  const { place, likedBy, wishedBy } = current;
+  const { place, likedBy, wishedBy, mustBy } = current;
   const photo = knownPlacePhoto(place);
   const facts = [kindLabel(place.kind), durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
     (part): part is string => !!part,
@@ -199,7 +232,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const peopleWithThemes = data.profiles.filter((profile) => profile.themes.length > 0).length;
   const reason =
-    wishedBy.length > 0
+    mustBy.length > 0
+      ? t('discover.screen.mustOf', { names: joinNames(mustBy.map(nameOf)) })
+      : wishedBy.length > 0
       ? t('discover.screen.wishOf', { names: joinNames(wishedBy.map(nameOf)) })
       : likedBy.length > 0
         ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
@@ -209,22 +244,36 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const rotate = pan.x.interpolate({ inputRange: [-width, 0, width], outputRange: ['-10deg', '0deg', '10deg'] });
   const likeOpacity = pan.x.interpolate({ inputRange: [0, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
   const skipOpacity = pan.x.interpolate({ inputRange: [-SWIPE_THRESHOLD, 0], outputRange: [1, 0], extrapolate: 'clamp' });
+  const mustOpacity = pan.y.interpolate({ inputRange: [-SWIPE_THRESHOLD, -20], outputRange: [1, 0], extrapolate: 'clamp' });
+  const maybeOpacity = pan.y.interpolate({ inputRange: [20, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
 
   const footer = (
-    <View style={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
-      <View style={[styles.actions, { gap: spacing.xl }]}>
-        <RoundButton icon="close" label={t('discover.swipe.skip')} background={colors.surface} color={colors.textSecondary} border={colors.border} onPress={() => decide('skip')} testID="swipe-skip" />
+    <View style={{ gap: spacing.xs, paddingBottom: spacing.sm }}>
+      <View style={[styles.actions, { gap: spacing.md }]}>
+        <RoundButton icon="close" label={t('discover.swipe.skip')} caption={t('discover.swipe.skipShort')} size={56} background={colors.surface} color={colors.textSecondary} border={colors.border} onPress={() => decide('skip')} testID="swipe-skip" />
+        <RoundButton icon="thumbs-up-outline" label={t('discover.swipe.maybe')} caption={t('discover.swipe.maybeShort')} size={48} background={colors.surface} color={colors.primary} border={colors.border} onPress={() => decide('maybe')} testID="swipe-maybe" />
         <RoundButton
           icon="arrow-undo"
           label={t('discover.swipe.undo')}
-          size={44}
+          caption={t('discover.swipe.undoShort')}
+          size={40}
           background={colors.surfaceAlt}
           color={history.length > 0 ? colors.textSecondary : colors.border}
           disabled={history.length === 0}
           onPress={() => void undo()}
           testID="swipe-undo"
         />
-        <RoundButton icon="heart" label={t('discover.swipe.like')} background={colors.accent} color={colors.onAccent} onPress={() => decide('like')} testID="swipe-like" />
+        <RoundButton
+          icon="star"
+          label={tn('discover.swipe.mustA11y', mustLeft)}
+          caption={t('discover.swipe.mustShort', { count: mustLeft })}
+          size={48}
+          background={mustLeft > 0 ? colors.primary : colors.surfaceAlt}
+          color={mustLeft > 0 ? colors.onPrimary : colors.border}
+          onPress={() => decide('must')}
+          testID="swipe-must"
+        />
+        <RoundButton icon="heart" label={t('discover.swipe.like')} caption={t('discover.swipe.likeShort')} size={56} background={colors.accent} color={colors.onAccent} onPress={() => decide('like')} testID="swipe-like" />
       </View>
     </View>
   );
@@ -263,6 +312,16 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
         <Animated.View style={[styles.stamp, styles.stampSkip, { opacity: skipOpacity, borderColor: colors.textSecondary, backgroundColor: colors.surface, borderRadius: radius.md }]}>
           <Text variant="headline" tone="secondary">
             {t('discover.swipe.skipStamp')}
+          </Text>
+        </Animated.View>
+        <Animated.View style={[styles.stamp, styles.stampMust, { opacity: mustOpacity, borderColor: colors.primary, backgroundColor: colors.surface, borderRadius: radius.md }]}>
+          <Text variant="headline" tone="primary">
+            {t('discover.swipe.mustStamp')}
+          </Text>
+        </Animated.View>
+        <Animated.View style={[styles.stamp, styles.stampMaybe, { opacity: maybeOpacity, borderColor: colors.primary, backgroundColor: colors.surface, borderRadius: radius.md }]}>
+          <Text variant="headline" tone="primary">
+            {t('discover.swipe.maybeStamp')}
           </Text>
         </Animated.View>
         <View style={[styles.caption, { backgroundColor: colors.overlay, padding: spacing.lg, gap: 2 }]}>
@@ -305,6 +364,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
 function RoundButton({
   icon,
   label,
+  caption,
   background,
   color,
   border,
@@ -313,8 +373,10 @@ function RoundButton({
   onPress,
   testID,
 }: {
-  icon: 'close' | 'heart' | 'arrow-undo';
+  icon: 'close' | 'heart' | 'arrow-undo' | 'star' | 'thumbs-up-outline';
   label: string;
+  /** Un ou deux mots sous le bouton : on n'a pas à deviner les gestes. */
+  caption: string;
   background: string;
   color: string;
   border?: string;
@@ -324,14 +386,13 @@ function RoundButton({
   testID: string;
 }) {
   return (
-    <PressableScale
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={[styles.round, { width: size, height: size, borderRadius: size / 2, backgroundColor: background, borderColor: border ?? 'transparent', borderWidth: border ? 1 : 0 }]}
-      testID={testID}>
-      <Icon name={icon} size={Math.round(size * 0.45)} color={color} />
+    <PressableScale onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} style={styles.roundWrap} testID={testID}>
+      <View style={[styles.round, { width: size, height: size, borderRadius: size / 2, backgroundColor: background, borderColor: border ?? 'transparent', borderWidth: border ? 1 : 0 }]}>
+        <Icon name={icon} size={Math.round(size * 0.45)} color={color} />
+      </View>
+      <Text variant="caption" tone="secondary" numberOfLines={1}>
+        {caption}
+      </Text>
     </PressableScale>
   );
 }
@@ -347,6 +408,9 @@ const styles = StyleSheet.create({
   stamp: { position: 'absolute', top: 16, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 6 },
   stampLike: { left: 16, transform: [{ rotate: '-8deg' }] },
   stampSkip: { right: 16, transform: [{ rotate: '8deg' }] },
-  actions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  stampMust: { top: '40%', alignSelf: 'center' },
+  stampMaybe: { top: 64, alignSelf: 'center' },
+  actions: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
+  roundWrap: { alignItems: 'center', gap: 2, minWidth: 56, minHeight: 44 },
   round: { alignItems: 'center', justifyContent: 'center' },
 });

@@ -9,7 +9,8 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { addIdeas, joinIdea, removeIdea, removeWish, setIdeaOutdoor, setMyInterestsShare } from '@/services/discover';
+import { joinNames } from '@/features/discover/discoverDisplay';
+import { addIdeas, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
 import {
@@ -41,6 +42,12 @@ interface Row {
   isPlace: boolean;
   /** Lieu de MES envies (même privées) : je peux le retirer. */
   myPlaceId?: string;
+  /** Personnes pour qui c'est un incontournable (moi compris). */
+  mustIds: ID[];
+  /** Personnes qui ont répondu « Pourquoi pas ». */
+  maybeIds: ID[];
+  /** Lieu de MES « pourquoi pas » : je peux le retirer. */
+  myMaybeId?: string;
 }
 
 /**
@@ -68,6 +75,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
 
   const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
   const myPlaces = useMemo(() => myRow?.wishes ?? [], [myRow]);
+  const myMaybes = useMemo(() => myRow?.maybes ?? [], [myRow]);
   const isPrivate = (myRow?.visibility ?? 'private') === 'private';
 
   const rows = useMemo<Row[]>(() => {
@@ -80,6 +88,8 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
         mine: null,
         other: vote.idea,
         isPlace: false,
+        mustIds: [],
+        maybeIds: [],
       });
     }
     // Mes envies, même privées (je les vois toujours).
@@ -90,12 +100,12 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
         row.mine = idea;
         if (!row.userIds.includes(me.id)) row.userIds.push(me.id);
       } else {
-        byKey.set(key, { key, title: idea.title, userIds: [me.id], mine: idea, other: null, isPlace: false });
+        byKey.set(key, { key, title: idea.title, userIds: [me.id], mine: idea, other: null, isPlace: false, mustIds: [], maybeIds: [] });
       }
     }
     for (const vote of agreement.wishes) {
       const key = `place:${vote.wish.placeId}`;
-      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true });
+      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true, mustIds: [...vote.mustIds], maybeIds: [...vote.maybeIds] });
     }
     // Mes lieux (« J'aime » de « Ça vous tente ? », cœur d'une fiche), même privés.
     for (const wish of myPlaces) {
@@ -104,16 +114,46 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       if (row) {
         row.myPlaceId = wish.placeId;
         if (!row.userIds.includes(me.id)) row.userIds.push(me.id);
+        if (wish.must && !row.mustIds.includes(me.id)) row.mustIds.push(me.id);
       } else {
-        byKey.set(key, { key, title: wish.name, userIds: [me.id], mine: null, other: null, isPlace: true, myPlaceId: wish.placeId });
+        byKey.set(key, { key, title: wish.name, userIds: [me.id], mine: null, other: null, isPlace: true, myPlaceId: wish.placeId, mustIds: wish.must ? [me.id] : [], maybeIds: [] });
       }
     }
+    // Mes « pourquoi pas », même privés : pas des envies (aucune voix), visibles dans « Mes envies » seulement
+    // tant que personne d'autre ne veut le lieu.
+    for (const maybe of myMaybes) {
+      const key = `place:${maybe.placeId}`;
+      const row = byKey.get(key);
+      if (row) {
+        row.myMaybeId = maybe.placeId;
+        if (!row.maybeIds.includes(me.id)) row.maybeIds.push(me.id);
+      } else {
+        byKey.set(key, { key, title: maybe.name, userIds: [], mine: null, other: null, isPlace: true, mustIds: [], maybeIds: [me.id], myMaybeId: maybe.placeId });
+      }
+    }
+    // Les incontournables d'abord, puis les plus demandées.
     return Array.from(byKey.values()).sort(
-      (a, b) => b.userIds.length - a.userIds.length || a.title.localeCompare(b.title, 'fr'),
+      (a, b) =>
+        b.mustIds.length - a.mustIds.length ||
+        b.userIds.length - a.userIds.length ||
+        b.maybeIds.length - a.maybeIds.length ||
+        a.title.localeCompare(b.title, 'fr'),
     );
-  }, [agreement, myIdeas, myPlaces, me.id]);
+  }, [agreement, myIdeas, myPlaces, myMaybes, me.id]);
 
-  const shownRows = show === 'mine' ? rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined) : rows;
+  const shownRows =
+    show === 'mine'
+      ? rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined || row.myMaybeId !== undefined)
+      : rows.filter((row) => row.userIds.length > 0);
+  const nameOf = (id: ID) => (id === me.id ? t('discover.group.you') : (ctx.usersById[id]?.name ?? '?'));
+  const subtitleOf = (row: Row) =>
+    [
+      row.mustIds.length > 0 ? t('wishes.mustOf', { names: joinNames(row.mustIds.map(nameOf)) }) : row.isPlace ? t('wishes.place') : null,
+      row.userIds.length > 0 ? tn('wishes.votes', row.userIds.length) : null,
+      row.maybeIds.length > 0 ? tn('wishes.maybes', row.maybeIds.length) : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   const run = async (action: () => Promise<unknown>) => {
     try {
@@ -210,9 +250,9 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
                   {index > 0 ? <Divider inset={spacing.lg} /> : null}
                   <ListRow
                     title={row.title}
-                    subtitle={row.isPlace ? `${t('wishes.place')} · ${tn('wishes.votes', row.userIds.length)}` : tn('wishes.votes', row.userIds.length)}
-                    accessibilityLabel={t('wishes.votesA11y', { title: row.title, votes: tn('wishes.votes', row.userIds.length) })}
-                    left={<Icon name={row.isPlace ? 'location-outline' : 'bulb-outline'} tone="accent" />}
+                    subtitle={subtitleOf(row)}
+                    accessibilityLabel={t('wishes.votesA11y', { title: row.title, votes: subtitleOf(row) })}
+                    left={<Icon name={row.mustIds.length > 0 ? 'star' : row.userIds.length === 0 ? 'thumbs-up-outline' : row.isPlace ? 'location-outline' : 'bulb-outline'} tone={row.mustIds.length > 0 ? 'primary' : 'accent'} />}
                     right={<RowActions row={row} tripId={tripId} me={me.id} run={run} />}
                     testID={`wish-row-${row.key}`}
                   />
@@ -271,10 +311,39 @@ function RowActions({
   }
   if (row.myPlaceId) {
     const placeId = row.myPlaceId;
+    const must = row.mustIds.includes(me);
+    return (
+      <View style={[styles.row, { gap: spacing.xs }]}>
+        <IconButton
+          icon={must ? 'star' : 'star-outline'}
+          onPress={() =>
+            void (async () => {
+              try {
+                await setWishMust(tripId, placeId, !must, me);
+                haptics.selection();
+              } catch {
+                toast.show(t('wishes.mustNone'), { icon: 'star-outline' });
+              }
+            })()
+          }
+          accessibilityLabel={t(must ? 'wishes.mustOff' : 'wishes.mustOn', { title: row.title })}
+          testID={`wish-must-${row.key}`}
+        />
+        <IconButton
+          icon="close-circle-outline"
+          onPress={() => void run(() => removeWish(tripId, placeId, me))}
+          accessibilityLabel={t('wishes.remove', { title: row.title })}
+          testID={`wish-remove-${row.key}`}
+        />
+      </View>
+    );
+  }
+  if (row.myMaybeId) {
+    const placeId = row.myMaybeId;
     return (
       <IconButton
         icon="close-circle-outline"
-        onPress={() => void run(() => removeWish(tripId, placeId, me))}
+        onPress={() => void run(() => removeMaybe(tripId, placeId, me))}
         accessibilityLabel={t('wishes.remove', { title: row.title })}
         testID={`wish-remove-${row.key}`}
       />

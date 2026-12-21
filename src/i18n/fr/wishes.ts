@@ -30,6 +30,11 @@ export const wishes = {
   meTooDone: 'Ajoutée à vos envies',
   remove: 'Retirer « {title} »',
   place: 'Lieu',
+  mustOf: 'Incontournable de {names}',
+  maybes: { one: '{count} pourquoi pas', other: '{count} pourquoi pas' },
+  mustOn: 'Faire de {title} un incontournable',
+  mustOff: '{title} : ne plus en faire un incontournable',
+  mustNone: 'Vos incontournables sont tous choisis (un par jour de voyage).',
   outdoor: {
     unknown: 'Dedans ou dehors ? Touchez pour choisir',
     yes: 'Dehors (beau temps de préférence). Touchez pour changer',

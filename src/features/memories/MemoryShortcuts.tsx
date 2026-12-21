@@ -17,7 +17,7 @@ export interface MemoryShortcutsProps {
   filter: MemoryFilter;
 }
 
-type ShortcutId = 'postcard' | 'montage' | 'albums' | 'trip';
+type ShortcutId = 'recap' | 'postcard' | 'montage' | 'albums' | 'trip';
 
 interface Shortcut {
   id: ShortcutId;
@@ -28,6 +28,13 @@ interface Shortcut {
 }
 
 const SHORTCUTS: Record<ShortcutId, Shortcut> = {
+  recap: {
+    id: 'recap',
+    icon: 'sparkles-outline',
+    title: 'recap.entry',
+    hint: 'recap.entryHint',
+    href: (tripId) => `/trip/${tripId}/recap`,
+  },
   postcard: {
     id: 'postcard',
     icon: 'mail-outline',
@@ -60,7 +67,7 @@ const SHORTCUTS: Record<ShortcutId, Shortcut> = {
 
 /** Raccourcis proposés selon le filtre vide : ce qui permet de créer CE type de souvenir d'abord. */
 const ORDER: Record<MemoryFilter, readonly ShortcutId[]> = {
-  all: ['albums', 'postcard', 'montage', 'trip'],
+  all: ['recap', 'albums', 'postcard', 'montage', 'trip'],
   postcards: ['postcard', 'albums'],
   videos: ['montage', 'albums'],
   albums: ['albums', 'trip'],

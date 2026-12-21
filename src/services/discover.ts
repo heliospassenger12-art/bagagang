@@ -17,7 +17,8 @@ import { isValidLatitude, isValidLongitude, roundCoordinate } from '@/domain/iti
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { normalizeRadiusKm, type Place } from '@/domain/places';
 import type { ID, ISODateTime, InterestTheme, PlanEvent, TripBudget, TripInterests, WishIdea, WishPlace } from '@/domain/types';
-import { swipeKey } from '@/domain/swipe';
+import { tripDurationDays } from '@/domain/dates';
+import { mustsLeft, swipeKey } from '@/domain/swipe';
 import { MAX_IDEAS, makeIdea, parseIdeas } from '@/domain/wishes';
 
 import { ServiceError } from './errors';
@@ -26,6 +27,8 @@ import { createPlanEvent } from './planning';
 
 /** Nombre maximal d'envies par personne (une liste courte reste lisible). */
 export const MAX_WISHES = 30;
+/** Nombre maximal de « Pourquoi pas » gardés par personne et par voyage. */
+export const MAX_MAYBES = 60;
 
 /**
  * Ligne de goûts de la personne qui agit, créée (privée, avec les goûts de sa fiche) si elle
@@ -79,33 +82,91 @@ export async function toggleMyTheme(tripId: ID, theme: InterestTheme, actorId: I
   return save(row, { themes: normalizeThemes(next) });
 }
 
-/** Ajoute un lieu à ses envies (« Je veux absolument voir… »). Sans effet s'il y est déjà. */
-export async function addWish(
-  tripId: ID,
-  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
-  actorId: ID,
-): Promise<TripInterests> {
+function wishFrom(place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>): WishPlace {
   if (!place.id || !place.name.trim()) throw new ServiceError('invalid', 'place');
   if (!isValidLatitude(place.latitude) || !isValidLongitude(place.longitude)) {
     throw new ServiceError('invalid', 'latitude/longitude');
   }
-  const row = ensureOwnRow(tripId, actorId);
-  if (row.wishes.some((wish) => wish.placeId === place.id)) return row;
-  if (row.wishes.length >= MAX_WISHES) throw new ServiceError('invalid', 'too many wishes');
-  const wish: WishPlace = {
+  return {
     placeId: place.id,
     name: place.name.trim(),
     latitude: roundCoordinate(place.latitude),
     longitude: roundCoordinate(place.longitude),
     addedAt: new Date().toISOString(),
   };
-  return save(row, { wishes: [...row.wishes, wish] });
+}
+
+/** Incontournables encore disponibles pour cette personne dans ce voyage (un par jour de voyage). */
+function mustsLeftFor(row: TripInterests, exceptPlaceId?: string): number {
+  const trip = db.get('trips', row.tripId);
+  if (!trip) throw new ServiceError('not-found', `trips/${row.tripId}`);
+  return mustsLeft(row.wishes.filter((wish) => wish.placeId !== exceptPlaceId), tripDurationDays(trip.startDate, trip.endDate));
+}
+
+/**
+ * Ajoute un lieu à ses envies. `must: true` en fait un INCONTOURNABLE : un par jour de voyage au plus
+ * (`invalid` « no must left » au-delà). Un lieu déjà dans ses envies change simplement de niveau ; un lieu
+ * rangé dans « Pourquoi pas » en sort.
+ */
+export async function addWish(
+  tripId: ID,
+  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
+  actorId: ID,
+  options: { must?: boolean } = {},
+): Promise<TripInterests> {
+  const wish = wishFrom(place);
+  const must = options.must === true;
+  const row = ensureOwnRow(tripId, actorId);
+  if (must && mustsLeftFor(row, place.id) <= 0) throw new ServiceError('invalid', 'no must left');
+  const maybes = (row.maybes ?? []).filter((item) => item.placeId !== place.id);
+  const existing = row.wishes.find((item) => item.placeId === place.id);
+  if (existing) {
+    if (!!existing.must === must && maybes.length === (row.maybes ?? []).length) return row;
+    const { must: _old, ...plain } = existing;
+    return save(row, { maybes, wishes: row.wishes.map((item) => (item.placeId === place.id ? (must ? { ...plain, must: true } : plain) : item)) });
+  }
+  if (row.wishes.length >= MAX_WISHES) throw new ServiceError('invalid', 'too many wishes');
+  return save(row, { maybes, wishes: [...row.wishes, must ? { ...wish, must: true } : wish] });
+}
+
+/** Fait d'un lieu de SES envies un incontournable, ou l'inverse. `invalid` « no must left » si la limite est atteinte. */
+export async function setWishMust(tripId: ID, placeId: string, must: boolean, actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  const wish = row.wishes.find((item) => item.placeId === placeId);
+  if (!wish) throw new ServiceError('not-found', `wish/${placeId}`);
+  return addWish(tripId, { id: wish.placeId, name: wish.name, latitude: wish.latitude, longitude: wish.longitude }, actorId, { must });
 }
 
 /** Retire un lieu de ses envies. */
 export async function removeWish(tripId: ID, placeId: string, actorId: ID): Promise<TripInterests> {
   const row = ensureOwnRow(tripId, actorId);
   return save(row, { wishes: row.wishes.filter((wish) => wish.placeId !== placeId) });
+}
+
+/**
+ * « Pourquoi pas » : je ne l'aurais pas choisi, mais je veux bien le faire pour le groupe. Ce n'est pas une
+ * envie : le lieu sort de mes envies s'il y était. Même partage que mes goûts.
+ */
+export async function addMaybe(
+  tripId: ID,
+  place: Pick<Place, 'id' | 'name' | 'latitude' | 'longitude'>,
+  actorId: ID,
+): Promise<TripInterests> {
+  const maybe = wishFrom(place);
+  const row = ensureOwnRow(tripId, actorId);
+  const current = row.maybes ?? [];
+  const wishes = row.wishes.filter((wish) => wish.placeId !== place.id);
+  if (current.some((item) => item.placeId === place.id)) {
+    return wishes.length === row.wishes.length ? row : save(row, { wishes });
+  }
+  // Au-delà de la limite, les plus anciens « pourquoi pas » laissent la place.
+  return save(row, { wishes, maybes: [...current, maybe].slice(-MAX_MAYBES) });
+}
+
+/** Retire un lieu de ses « Pourquoi pas ». */
+export async function removeMaybe(tripId: ID, placeId: string, actorId: ID): Promise<TripInterests> {
+  const row = ensureOwnRow(tripId, actorId);
+  return save(row, { maybes: (row.maybes ?? []).filter((item) => item.placeId !== placeId) });
 }
 
 /**

@@ -78,7 +78,7 @@ describe('groupAgreement', () => {
     expect(agreement.contributors).toEqual(['lea', 'malik']);
     expect(agreement.themes[0]).toEqual({ theme: 'monuments', userIds: ['lea', 'malik'] });
     expect(agreement.commonThemes).toEqual(['monuments']);
-    expect(agreement.wishes).toEqual([{ wish: colisee, userIds: ['lea', 'malik'] }]);
+    expect(agreement.wishes).toEqual([{ wish: colisee, userIds: ['lea', 'malik'], mustIds: [], maybeIds: [] }]);
   });
 
   it('un partage « à certains » ne compte que pour les personnes concernées', () => {

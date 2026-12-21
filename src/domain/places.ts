@@ -159,6 +159,10 @@ export interface RankedPlace {
   matchedThemes: InterestTheme[];
   /** Personnes qui ont mis ce lieu dans leurs envies. */
   wishedBy: ID[];
+  /** Parmi elles, celles pour qui c'est un incontournable. */
+  mustBy: ID[];
+  /** Personnes qui ont répondu « Pourquoi pas ». */
+  maybeBy: ID[];
 }
 
 /** Note d'adéquation d'un lieu (0 à 100) : goûts du groupe, coup de cœur Escale, proximité, envies. */
@@ -178,14 +182,20 @@ export function scorePlace(
   const wishedBy = profiles
     .filter((profile) => profile.wishes.some((wish) => wish.placeId === place.id))
     .map((profile) => profile.userId);
+  const mustBy = profiles
+    .filter((profile) => profile.wishes.some((wish) => wish.placeId === place.id && wish.must))
+    .map((profile) => profile.userId);
+  const maybeBy = profiles
+    .filter((profile) => (profile.maybes ?? []).some((wish) => wish.placeId === place.id))
+    .map((profile) => profile.userId);
 
   const matchPart = people.length > 0 ? likedBy.length / people.length : 0.5;
   // Un lieu d'OpenStreetMap n'a pas de note : on le place « au milieu », jamais devant un coup de cœur.
   // 5 étoiles = 1 ; 1 étoile = 0.
   const starPart = place.escaleStars ? (place.escaleStars - 1) / 4 : 0.3;
   const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
-  const score = Math.round(55 * matchPart + 20 * starPart + 15 * distancePart + (wishedBy.length > 0 ? 10 : 0));
-  return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy };
+  const score = Math.round(55 * matchPart + 20 * starPart + 15 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
+  return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };
 }
 
 /** Lieux filtrés (rayon, thèmes, types) et classés du plus adapté au moins adapté. */

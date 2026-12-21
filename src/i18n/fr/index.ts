@@ -29,6 +29,7 @@ import { share } from './share';
 import { tickets } from './tickets';
 import { transport } from './transport';
 import { trip } from './trip';
+import { recap } from './recap';
 import { wishes } from './wishes';
 
 /** Dictionnaire français : une section par fonctionnalité. */
@@ -61,6 +62,7 @@ export const fr = {
   airport,
   arrival,
   account,
+  recap,
   wishes,
   feedback,
   entry,
