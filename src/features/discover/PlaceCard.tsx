@@ -1,4 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { formatDistance } from '@/domain/itinerary';
 import type { RankedPlace } from '@/domain/places';
@@ -9,6 +10,7 @@ import { AvatarStack, Card, Icon, Text, useTheme } from '@/ui';
 import { durationLabel, joinNames, kindLabel, priceLabel, themeLabel } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { PlaceThumb } from './PlaceThumb';
+import { usePlacePhoto } from './usePlacePhoto';
 
 export interface PlaceCardProps {
   ranked: RankedPlace;
@@ -18,13 +20,22 @@ export interface PlaceCardProps {
   peopleWithThemes: number;
   /** Ligne d'en-tête facultative (« Pour Malik »). */
   eyebrow?: string;
+  /** Carte serrée (sous la carte de la ville) : petite vignette au lieu de la grande photo. */
+  compact?: boolean;
   onPress: () => void;
   testID?: string;
 }
 
-/** Carte d'un lieu suggéré : type, nom, distance, durée, prix, note Escale, qui ça peut plaire. */
-export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, onPress, testID }: PlaceCardProps) {
-  const { colors, spacing } = useTheme();
+/**
+ * Carte d'un lieu suggéré : type, nom, distance, durée, prix, note Escale, qui ça peut plaire.
+ * Avec une photo (Wikimedia Commons, crédit sur la fiche du lieu), elle s'affiche EN GRAND en tête
+ * de carte : c'est elle qui donne envie. Sans photo, ou en version `compact`, une petite vignette.
+ */
+export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, compact = false, onPress, testID }: PlaceCardProps) {
+  const { colors, spacing, radius } = useTheme();
+  const photo = usePlacePhoto(ranked.place);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const bigPhoto = !compact && photo !== null && failedUrl !== photo.url ? photo : null;
   const { place, distanceMeters, likedBy, wishedBy, matchedThemes } = ranked;
   const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
@@ -46,8 +57,30 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
 
   return (
     <Card onPress={onPress} accessibilityLabel={`${place.name}. ${facts.join(', ')}. ${reason ?? ''}`} testID={testID}>
+      {bigPhoto ? (
+        <View style={[styles.photo, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt, marginBottom: spacing.md }]} testID="place-card-photo">
+          <Image
+            source={{ uri: bigPhoto.url }}
+            style={StyleSheet.absoluteFill}
+            resizeMode="cover"
+            onError={() => setFailedUrl(bigPhoto.url)}
+            accessibilityIgnoresInvertColors
+          />
+          {bigPhoto.illustration ? (
+            <View
+              style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}
+              accessible
+              accessibilityLabel={t('discover.place.illustrationA11y', { dish: bigPhoto.illustration })}
+              testID="place-card-illustration">
+              <Text variant="caption" weight="semibold" tone="inverse" numberOfLines={1}>
+                {t('discover.place.illustration')}
+              </Text>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
       <View style={[styles.row, { gap: spacing.md }]}>
-        <PlaceThumb place={place} size={56} />
+        {bigPhoto ? null : <PlaceThumb place={place} size={56} />}
         <View style={[styles.flex, { gap: 2 }]}>
           {eyebrow ? (
             <Text variant="caption" tone="accent" weight="semibold">
@@ -94,4 +127,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
   reason: { borderTopWidth: StyleSheet.hairlineWidth },
+  photo: { width: '100%', aspectRatio: 16 / 9, overflow: 'hidden' },
+  badge: { position: 'absolute', top: 8, left: 8, paddingVertical: 3, opacity: 0.9 },
 });

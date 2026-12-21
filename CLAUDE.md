@@ -296,6 +296,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
+- **Découvrir : les idées d'abord.** Les lieux s'ouvrent en haut de l'écran, avec leur photo EN GRAND dans `PlaceCard`
+  (petite vignette sans photo ou en `compact`, sous la carte). « Autour de », rayon, thèmes et budget sont rangés dans
+  « Filtres » (`MoreOptions`, résumé visible). « Envies » et « Nos envies communes » viennent APRÈS le premier bloc d'idées.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

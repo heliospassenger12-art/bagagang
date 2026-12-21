@@ -87,6 +87,7 @@ export const discover = {
     radiusValue: '{km} km',
     radiusA11y: 'Rayon de {km} kilomètres',
     themesFilter: 'Thèmes',
+    filters: 'Filtres',
     allThemes: 'Tous',
     groupThemes: 'Goûts du groupe',
     viewList: 'Liste',

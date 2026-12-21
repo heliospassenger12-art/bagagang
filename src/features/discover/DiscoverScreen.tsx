@@ -20,6 +20,7 @@ import {
   Button,
   Chip,
   EmptyState,
+  MoreOptions,
   Screen,
   ScreenHeader,
   SegmentedControl,
@@ -161,90 +162,122 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
 
+  // Les idées d'abord : « Envies » et « Nos envies communes » viennent après le premier bloc d'idées
+  // (« Un peu pour chacun », sinon les 3 premières suggestions).
+  const groupCards = (
+    <>
+      <WishesEntryCard tripId={tripId} agreement={agreement} myRow={myRow} />
+      <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={usersById} />
+    </>
+  );
+  const headCount = view === 'list' && picks.length === 0 ? 3 : 0;
+  const shown = ranked.slice(0, view === 'map' ? 20 : limit);
+  const filterSummary = anchor
+    ? [anchor.label, `${radiusKm} km`, filter === 'all' ? t('discover.screen.allThemes') : filter === 'group' ? t('discover.screen.groupThemes') : themeLabel(filter)].join(' · ')
+    : undefined;
+  const placeCard = (entry: (typeof ranked)[number], index: number) => (
+    <PlaceCard
+      key={entry.place.id}
+      ranked={entry}
+      usersById={usersById}
+      meId={me.id}
+      peopleWithThemes={peopleWithThemes}
+      eyebrow={view === 'map' ? `${index + 1}` : undefined}
+      compact={view === 'map'}
+      onPress={() => open(entry.place.id)}
+      testID={`discover-place-${entry.place.id}`}
+    />
+  );
+
   return (
     <Screen scroll header={<ScreenHeader title={t('discover.title')} subtitle={subtitle} back />} testID="discover-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        <WishesEntryCard tripId={tripId} agreement={agreement} myRow={myRow} />
-        <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={usersById} />
-
         {!anchor ? (
+          <>
+            {groupCards}
           <EmptyState
             icon="compass-outline"
             title={t('discover.screen.noCityTitle')}
             message={`${t('discover.screen.noCityHint')}\n\n${t('discover.screen.noAnchor')}`}
             testID="discover-no-anchor"
           />
+          </>
         ) : (
           <>
-            {/* --- Autour de… et rayon ------------------------------------------------ */}
-            <View style={{ gap: spacing.sm }}>
-              <Text variant="subhead" weight="semibold" tone="secondary">
-                {t('discover.screen.around')}
-              </Text>
-              <ChipScroller accessibilityLabel={t('discover.screen.around')} testID="discover-anchors">
-                {anchors.map((item) => (
-                  <Chip
-                    key={item.key}
-                    label={item.label}
-                    icon={item.key === 'city' ? 'navigate-outline' : item.key.startsWith('event:') ? 'calendar-outline' : 'heart-outline'}
-                    selected={item.key === anchor.key}
-                    onPress={() => {
-                      setAnchorKey(item.key);
-                      setLimit(PAGE);
-                    }}
-                    testID={`discover-anchor-${item.key}`}
-                  />
-                ))}
-              </ChipScroller>
-              <RadiusPicker value={radiusKm} onChange={(km) => void setDiscoverRadius(km)} testID="discover-radius" />
-            </View>
-
-            {/* --- Thèmes -------------------------------------------------------------- */}
-            <View style={{ gap: spacing.sm }}>
-              <Text variant="subhead" weight="semibold" tone="secondary">
-                {t('discover.screen.themesFilter')}
-              </Text>
-              <ChipScroller accessibilityLabel={t('discover.screen.themesFilter')} testID="discover-themes">
-                {groupThemes.length > 0 ? (
-                  <Chip
-                    label={t('discover.screen.groupThemes')}
-                    icon="people-outline"
-                    selected={filter === 'group'}
-                    onPress={() => setFilter('group')}
-                    testID="discover-theme-group"
-                  />
-                ) : null}
-                <Chip label={t('discover.screen.allThemes')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="discover-theme-all" />
-                {INTEREST_THEMES.map((theme) => (
-                  <Chip
-                    key={theme}
-                    label={themeLabel(theme)}
-                    icon={THEME_ICONS[theme]}
-                    selected={filter === theme}
-                    onPress={() => setFilter(theme)}
-                    testID={`discover-theme-${theme}`}
-                  />
-                ))}
-              </ChipScroller>
-            </View>
-
-            {/* --- Budget : ce qui oriente les suggestions ------------------------------------ */}
-            {budgetMax ? (
-              <View style={[styles.budgetRow, { gap: spacing.sm }]} testID="discover-budget">
-                <Text variant="footnote" tone="secondary" style={styles.flex}>
-                  {t('budget.discover.line', { meal: levelLabel(budgetMax.mealLevel), activities: levelLabel(budgetMax.activityLevel) })}
-                  {budgeted.hidden > 0 ? ` · ${t('budget.discover.hidden', { count: budgeted.hidden })}` : ''}
+            {/* --- Filtres rangés : les idées passent d'abord ------------------------------ */}
+            <MoreOptions title={t('discover.screen.filters')} summary={filterSummary} testID="discover-filters">
+              <View style={{ gap: spacing.lg }}>
+                {/* --- Autour de… et rayon ------------------------------------------------ */}
+              <View style={{ gap: spacing.sm }}>
+                <Text variant="subhead" weight="semibold" tone="secondary">
+                  {t('discover.screen.around')}
                 </Text>
-                {budgeted.hidden > 0 || showAllPrices ? (
-                  <Chip
-                    label={showAllPrices ? t('budget.discover.showLess') : t('budget.discover.showAll')}
-                    selected={showAllPrices}
-                    onPress={() => setShowAllPrices(!showAllPrices)}
-                    testID="discover-budget-toggle"
-                  />
-                ) : null}
+                <ChipScroller accessibilityLabel={t('discover.screen.around')} testID="discover-anchors">
+                  {anchors.map((item) => (
+                    <Chip
+                      key={item.key}
+                      label={item.label}
+                      icon={item.key === 'city' ? 'navigate-outline' : item.key.startsWith('event:') ? 'calendar-outline' : 'heart-outline'}
+                      selected={item.key === anchor.key}
+                      onPress={() => {
+                        setAnchorKey(item.key);
+                        setLimit(PAGE);
+                      }}
+                      testID={`discover-anchor-${item.key}`}
+                    />
+                  ))}
+                </ChipScroller>
+                <RadiusPicker value={radiusKm} onChange={(km) => void setDiscoverRadius(km)} testID="discover-radius" />
               </View>
-            ) : null}
+
+              {/* --- Thèmes -------------------------------------------------------------- */}
+              <View style={{ gap: spacing.sm }}>
+                <Text variant="subhead" weight="semibold" tone="secondary">
+                  {t('discover.screen.themesFilter')}
+                </Text>
+                <ChipScroller accessibilityLabel={t('discover.screen.themesFilter')} testID="discover-themes">
+                  {groupThemes.length > 0 ? (
+                    <Chip
+                      label={t('discover.screen.groupThemes')}
+                      icon="people-outline"
+                      selected={filter === 'group'}
+                      onPress={() => setFilter('group')}
+                      testID="discover-theme-group"
+                    />
+                  ) : null}
+                  <Chip label={t('discover.screen.allThemes')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="discover-theme-all" />
+                  {INTEREST_THEMES.map((theme) => (
+                    <Chip
+                      key={theme}
+                      label={themeLabel(theme)}
+                      icon={THEME_ICONS[theme]}
+                      selected={filter === theme}
+                      onPress={() => setFilter(theme)}
+                      testID={`discover-theme-${theme}`}
+                    />
+                  ))}
+                </ChipScroller>
+              </View>
+
+              {/* --- Budget : ce qui oriente les suggestions ------------------------------------ */}
+              {budgetMax ? (
+                <View style={[styles.budgetRow, { gap: spacing.sm }]} testID="discover-budget">
+                  <Text variant="footnote" tone="secondary" style={styles.flex}>
+                    {t('budget.discover.line', { meal: levelLabel(budgetMax.mealLevel), activities: levelLabel(budgetMax.activityLevel) })}
+                    {budgeted.hidden > 0 ? ` · ${t('budget.discover.hidden', { count: budgeted.hidden })}` : ''}
+                  </Text>
+                  {budgeted.hidden > 0 || showAllPrices ? (
+                    <Chip
+                      label={showAllPrices ? t('budget.discover.showLess') : t('budget.discover.showAll')}
+                      selected={showAllPrices}
+                      onPress={() => setShowAllPrices(!showAllPrices)}
+                      testID="discover-budget-toggle"
+                    />
+                  ) : null}
+                </View>
+              ) : null}
+              </View>
+            </MoreOptions>
 
             <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={setView} accessibilityLabel={t('discover.screen.viewMap')} testID="discover-view" />
 
@@ -270,6 +303,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 ))}
               </View>
             ) : null}
+
+            {picks.length > 0 ? groupCards : null}
 
             {/* --- Partenaire (encart séparé, toujours signalé) ---------------------------- */}
             {featured ? (
@@ -315,18 +350,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   testID="discover-map"
                 />
               ) : null}
-              {ranked.slice(0, view === 'map' ? 20 : limit).map((entry, index) => (
-                <PlaceCard
-                  key={entry.place.id}
-                  ranked={entry}
-                  usersById={usersById}
-                  meId={me.id}
-                  peopleWithThemes={peopleWithThemes}
-                  eyebrow={view === 'map' ? `${index + 1}` : undefined}
-                  onPress={() => open(entry.place.id)}
-                  testID={`discover-place-${entry.place.id}`}
-                />
-              ))}
+              {shown.slice(0, headCount).map(placeCard)}
+              {headCount > 0 ? groupCards : null}
+              {shown.slice(headCount).map((entry, index) => placeCard(entry, index + headCount))}
               {view === 'list' && ranked.length > limit ? (
                 <Button
                   title={tn('discover.screen.moreCount', ranked.length - limit)}
