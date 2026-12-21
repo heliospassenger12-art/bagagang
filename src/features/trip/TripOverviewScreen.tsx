@@ -1,13 +1,11 @@
 import { router } from 'expo-router';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
-import { useRows } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationDays, tripStatus } from '@/domain/dates';
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
-import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
 import { DocumentsButton } from '@/features/entry';
@@ -17,13 +15,9 @@ import { transportPath } from '@/features/transport';
 import { wantsTransportIdeas } from '@/domain/transport';
 import { orderedTripTiles, type TripTile } from '@/domain/tripTiles';
 import { t, tn } from '@/i18n';
-import { haptics } from '@/services/haptics';
-import { deleteTrip } from '@/services/trips';
 import {
   Badge,
-  Button,
   Card,
-  confirm,
   COVERS,
   Icon,
   IconButton,
@@ -31,7 +25,6 @@ import {
   Text,
   useSafeInsets,
   useTheme,
-  useToast,
   VISIBILITY_ORDER,
   visibilityMeta,
   tileColors,
@@ -43,7 +36,6 @@ import { CoverParticipants } from './CoverParticipants';
 import { CurrentUserChip } from './CurrentUserChip';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
-import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 
 /** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
@@ -64,44 +56,17 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
  */
 export function TripOverviewScreen() {
   const theme = useTheme();
-  const toast = useToast();
   const insets = useSafeInsets();
   const context = useTripContext();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const { colors, spacing, radius } = theme;
-  // Cartes postales et montages cités dans la confirmation de suppression : `tripDeleteMessage` ne
-  // compte que ceux que l'identité affichée voit, jamais les éléments privés d'un autre participant.
-  const viewedTripId = context?.tripId ?? null;
-  const tripPostcards = useRows('postcards', (row) => row.tripId === viewedTripId, [viewedTripId]);
-  const tripMontages = useRows('montages', (row) => row.tripId === viewedTripId, [viewedTripId]);
-
   if (!context) return <TripUnavailable edges={['top']} />;
   const { trip, tripId, me, members } = context;
 
-  const isCreator = me.id === trip.createdBy;
   const currency = getCurrency(trip.baseCurrency);
   const days = tripDurationDays(trip.startDate, trip.endDate);
 
   const backHome = () => router.dismissTo('/');
-
-  const removeTrip = async () => {
-    const confirmed = await confirm({
-      title: t('trip.overview.deleteConfirmTitle', { name: trip.name }),
-      message: tripDeleteMessage(trip, me.id, { postcards: tripPostcards, montages: tripMontages }),
-      confirmLabel: t('common.delete'),
-      destructive: true,
-    });
-    if (!confirmed) return;
-    try {
-      // On quitte d'abord l'écran : il ne doit pas afficher « voyage introuvable » pendant la suppression.
-      backHome();
-      await deleteTrip(tripId, me.id);
-      haptics.success();
-      toast.show(t('trip.overview.deleted'), { tone: 'success' });
-    } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
-    }
-  };
 
   // Raccourcis : une icône et un mot. L'explication reste dans l'annonce VoiceOver.
   // `fill` : couleur de l'intérieur de l'icône (null = couleur principale, ex. la flèche des transports).
@@ -282,18 +247,6 @@ export function TripOverviewScreen() {
             <InfoButton title={t('trip.overview.privacyTitle')} label={t('trip.overview.privacyTitle')} lines={privacyLines} testID="trip-privacy-info" />
           </View>
 
-          {/* --- Supprimer (le créateur seulement ; modifier = crayon en haut) -- */}
-          {isCreator ? (
-            <Button
-              title={t('trip.overview.delete')}
-              onPress={() => void removeTrip()}
-              variant="ghost"
-              icon="trash-outline"
-              fullWidth
-              style={{ marginTop: spacing.lg }}
-              testID="trip-delete"
-            />
-          ) : null}
         </View>
       </ScrollView>
     </View>

@@ -309,6 +309,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
   faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités).
 
+- **Supprimer un voyage** : le bouton est en bas de « Modifier le voyage » (créateur seulement), plus sur la page du voyage. `TripForm` accepte une prop `bottom` pour ça.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

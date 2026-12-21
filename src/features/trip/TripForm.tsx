@@ -64,6 +64,8 @@ export interface TripFormProps {
   intro?: ReactNode;
   /** Sous l'intro : bloc qui peut lire et remplir le formulaire (« Importer une réservation »). */
   top?: (form: { values: TripFormValues; fill: (changes: Partial<TripFormValues>) => void }) => ReactNode;
+  /** Tout en bas du formulaire, après « Plus d'options » (ex. : « Supprimer le voyage »). */
+  bottom?: ReactNode;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
   onSubmit: (values: TripFormValues) => Promise<void>;
 }
@@ -97,6 +99,7 @@ export function TripForm({
   compact = false,
   intro,
   top,
+  bottom,
   onSubmit,
 }: TripFormProps) {
   const theme = useTheme();
@@ -346,6 +349,7 @@ export function TripForm({
             creatorName={creatorName}
           />
         </MoreOptions>
+        {bottom}
       </KeyboardAwareScrollView>
 
       {/* Les feuilles restent montées : c'est `visible` qui les ouvre et les ferme (animation de sortie). */}

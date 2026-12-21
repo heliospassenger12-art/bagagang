@@ -7,11 +7,12 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
-import { updateTrip } from '@/services/trips';
-import { ScreenHeader, useToast } from '@/ui';
+import { deleteTrip, updateTrip } from '@/services/trips';
+import { Button, ScreenHeader, confirm, useToast } from '@/ui';
 
 import { resolveParticipants } from './resolveParticipants';
 import { TripForm } from './TripForm';
+import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 import { tripToValues, type TripFormValues } from './tripFormModel';
 
@@ -37,6 +38,10 @@ export function EditTripScreen() {
     }
     return Array.from(ids);
   }, [expenses]);
+
+  // Cartes postales et montages cités dans la confirmation de suppression.
+  const tripPostcards = useRows('postcards', (row) => row.tripId === tripId, [tripId]);
+  const tripMontages = useRows('montages', (row) => row.tripId === tripId, [tripId]);
 
   if (!context || !initialValues) return <TripUnavailable />;
   const { trip, me } = context;
@@ -72,6 +77,26 @@ export function EditTripScreen() {
     }
   };
 
+  // Supprimer : rangé ici, tout en bas, loin des gestes de tous les jours (créateur seulement).
+  const removeTrip = async () => {
+    const confirmed = await confirm({
+      title: t('trip.overview.deleteConfirmTitle', { name: trip.name }),
+      message: tripDeleteMessage(trip, me.id, { postcards: tripPostcards, montages: tripMontages }),
+      confirmLabel: t('common.delete'),
+      destructive: true,
+    });
+    if (!confirmed) return;
+    try {
+      // On quitte d'abord les écrans du voyage : ils ne doivent pas afficher « voyage introuvable ».
+      router.dismissTo('/');
+      await deleteTrip(trip.id, me.id);
+      haptics.success();
+      toast.show(t('trip.overview.deleted'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    }
+  };
+
   return (
     <TripForm
       header={<ScreenHeader title={t('trip.form.editTitle')} subtitle={trip.name} back />}
@@ -93,6 +118,11 @@ export function EditTripScreen() {
       }
       mobilityLocked={me.id !== trip.createdBy}
       creatorName={context.usersById[trip.createdBy]?.name}
+      bottom={
+        me.id === trip.createdBy ? (
+          <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
+        ) : undefined
+      }
       submitLabel={t('trip.form.save')}
       onSubmit={submit}
     />

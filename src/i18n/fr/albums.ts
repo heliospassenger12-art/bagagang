@@ -8,7 +8,7 @@ export const albums = {
   counts: {
     photos: { one: '{count} photo', other: '{count} photos' },
     videos: { one: '{count} vidéo', other: '{count} vidéos' },
-    empty: 'Aucune photo',
+    empty: 'À remplir',
   },
   empty: {
     title: 'Aucun album pour l’instant',
