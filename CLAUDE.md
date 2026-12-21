@@ -311,6 +311,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **Supprimer un voyage** : le bouton est en bas de « Modifier le voyage » (créateur seulement), plus sur la page du voyage. `TripForm` accepte une prop `bottom` pour ça.
 
+- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

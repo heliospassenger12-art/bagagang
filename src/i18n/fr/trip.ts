@@ -275,6 +275,16 @@ export const trip = {
     wishAdded: 'Envie notée',
   },
   /** « Prochaine étape » : une seule suggestion sur la page du voyage. */
+  news: {
+    title: 'Quoi de neuf',
+    seen: 'Vu',
+    seenA11y: 'Marquer les nouveautés comme vues',
+    wish: { one: '{name} a ajouté une envie', other: '{name} a ajouté {count} envies' },
+    event: { one: '{name} a ajouté au programme', other: '{name} a ajouté {count} étapes au programme' },
+    expense: { one: '{name} a noté une dépense', other: '{name} a noté {count} dépenses' },
+    photo: { one: '{name} a ajouté une photo', other: '{name} a ajouté {count} photos' },
+    ticket: { one: '{name} a ajouté un billet', other: '{name} a ajouté {count} billets' },
+  },
   nextStep: {
     label: 'Prochaine étape',
     close: 'Masquer cette suggestion',

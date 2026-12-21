@@ -56,6 +56,10 @@ export interface SessionState {
    * téléphone seulement, jamais synchronisé : personne ne voit ce qu'un autre a refusé.
    */
   skippedPlacesByKey: Record<string, string[]>;
+  /**
+   * « Quoi de neuf » : date de ma dernière lecture, par clé `voyage:personne`. Sur ce téléphone seulement.
+   */
+  newsSeenByKey: Record<string, string>;
 }
 
 const initialState: SessionState = {
@@ -72,6 +76,7 @@ const initialState: SessionState = {
   papersByUser: {},
   blockedByUser: {},
   skippedPlacesByKey: {},
+  newsSeenByKey: {},
 };
 
 export const useSessionStore = create<SessionState>()(
@@ -116,6 +121,10 @@ export const session = {
       if (done.includes(key)) return state;
       return { dismissedStepsByTrip: { ...state.dismissedStepsByTrip, [tripId]: [...done, key] } };
     });
+  },
+  /** « Quoi de neuf » lu : on ne remontrera que ce qui arrive après. */
+  markNewsSeen(tripId: ID, userId: ID, at: string): void {
+    useSessionStore.setState((state) => ({ newsSeenByKey: { ...state.newsSeenByKey, [`${tripId}:${userId}`]: at } }));
   },
   reset(): void {
     useSessionStore.setState(initialState, true);

@@ -34,6 +34,7 @@ import {
 
 import { CoverParticipants } from './CoverParticipants';
 import { CurrentUserChip } from './CurrentUserChip';
+import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
 import { TripUnavailable } from './TripUnavailable';
@@ -167,6 +168,7 @@ export function TripOverviewScreen() {
           </View>
 
           {/* --- Une seule suggestion, au bon moment (inviter, une envie, organiser…) -- */}
+          <NewsCard key={`news-${me.id}`} ctx={context} />
           <NextStepCard key={me.id} ctx={context} />
 
           {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
