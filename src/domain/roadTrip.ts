@@ -7,7 +7,7 @@
  * Tout ce qui cherche UNE ville (fuseau, papiers, météo, activités) prend l'étape du moment (`focusStopName`).
  * Distances : à vol d'oiseau, toujours annoncées comme telles ; la vraie route s'ouvre dans Plans.
  */
-import { addDays, diffDays } from './dates';
+import { addDays, diffDays, isValidISODate } from './dates';
 import { haversineMeters, type GeoPoint } from './itinerary';
 import type { ISODate } from './types';
 
@@ -148,6 +148,24 @@ export function focusStopName(destination: string, startDate: ISODate | null, to
   if (stops.length === 0) return mainDestination(destination);
   if (chosen && stops.some((stop) => stop.name === chosen)) return chosen;
   return stopOnDay(datedStops(stops, startDate), today)?.name ?? (stops[0] as RouteStop).name;
+}
+
+/**
+ * Les jours passés dans une ville : ceux de l'étape quand le road trip les donne (arrivée → départ),
+ * sinon tout le voyage. `null` sans dates de voyage lisibles.
+ */
+export function stayAt(
+  destination: string,
+  startDate: ISODate | null,
+  endDate: ISODate | null,
+  stopName: string,
+): { start: ISODate; end: ISODate } | null {
+  if (!startDate || !endDate || !isValidISODate(startDate) || !isValidISODate(endDate) || endDate < startDate) return null;
+  const stop = datedStops(parseRoute(destination), startDate).find((item) => item.name === stopName);
+  if (stop?.arrival && stop.departure && stop.arrival <= endDate) {
+    return { start: stop.arrival, end: stop.departure > endDate ? endDate : stop.departure };
+  }
+  return { start: startDate, end: endDate };
 }
 
 // ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@ import { PLACE_PARTNERSHIPS } from '@/data/partners';
 import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
-import { balancedPicks, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
+import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { PartnerMention } from '@/features/partners';
@@ -35,9 +35,11 @@ import { ChipScroller } from './ChipScroller';
 import { findPlace, placePath, THEME_ICONS, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
+import { LiveSearchCard } from './LiveSearchCard';
 import { OsmCard } from './OsmCard';
 import { PlaceCard } from './PlaceCard';
 import { RadiusPicker } from './RadiusPicker';
+import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -75,7 +77,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const params = useLocalSearchParams<{ around?: string | string[] }>();
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
-  const { city, places, profiles, agreement, myRow, steps, center, radiusKm } = data;
+  const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName } = data;
 
   const peopleWithThemes = profiles.filter((profile) => profile.themes.length > 0).length;
   const groupThemes = useMemo(
@@ -83,6 +85,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     [profiles],
   );
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
+  // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
+  const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
   const [limit, setLimit] = useState(PAGE);
 
@@ -146,7 +150,16 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     () => applyBudget(rankedByTaste, budget.levels, showAllPrices),
     [rankedByTaste, budget.levels, showAllPrices],
   );
-  const ranked = budgeted.list;
+  // Enseignes des lieux montrés ; le tri n'est proposé que pour un thème précis qui en compte plusieurs.
+  const brands = useMemo(
+    () => (filter === 'all' || filter === 'group' ? [] : brandsOf(budgeted.list.map((entry) => entry.place))),
+    [budgeted.list, filter],
+  );
+  const activeBrand = brand && brands.some((item) => item.brand === brand) ? brand : null;
+  const ranked = useMemo(
+    () => (activeBrand ? budgeted.list.filter((entry) => hasBrand(entry.place, activeBrand)) : budgeted.list),
+    [budgeted.list, activeBrand],
+  );
   const budgetMax = budget.levels.max;
   // « Un peu pour chacun » mélange les goûts de tout le groupe : seulement avec « Goûts du groupe »,
   // jamais quand un thème précis est choisi (on n'y proposerait pas que des musées, par exemple).
@@ -174,9 +187,13 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     </>
   );
   const headCount = view === 'list' && picks.length === 0 ? 3 : 0;
+  // Des rendez-vous éphémères sont montrés au-dessus : les lieux deviennent « Toute l'année ».
+  const showsSeasonal = view === 'list' && seasonal.during.length > 0;
   const shown = ranked.slice(0, view === 'map' ? 20 : limit);
   const filterSummary = anchor
-    ? [anchor.label, `${radiusKm} km`, filter === 'all' ? t('discover.screen.allThemes') : filter === 'group' ? t('discover.screen.groupThemes') : themeLabel(filter)].join(' · ')
+    ? [anchor.label, `${radiusKm} km`, filter === 'all' ? t('discover.screen.allThemes') : filter === 'group' ? t('discover.screen.groupThemes') : themeLabel(filter), activeBrand]
+        .filter(Boolean)
+        .join(' · ')
     : undefined;
   const placeCard = (entry: (typeof ranked)[number], index: number) => (
     <PlaceCard
@@ -279,6 +296,28 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 </ChipScroller>
               </View>
 
+              {/* --- Enseigne (salles de sport, boutiques…) : seulement s'il y en a plusieurs --- */}
+              {brands.length > 1 ? (
+                <View style={{ gap: spacing.sm }}>
+                  <Text variant="subhead" weight="semibold" tone="secondary">
+                    {t('discover.screen.brandsFilter')}
+                  </Text>
+                  <ChipScroller accessibilityLabel={t('discover.screen.brandsFilter')} testID="discover-brands">
+                    <Chip label={t('discover.screen.allBrands')} selected={!activeBrand} onPress={() => setBrand(null)} testID="discover-brand-all" />
+                    {brands.slice(0, 12).map((item) => (
+                      <Chip
+                        key={item.brand}
+                        label={`${item.brand} (${item.count})`}
+                        accessibilityLabel={t('discover.screen.brandA11y', { brand: item.brand, count: item.count })}
+                        selected={activeBrand === item.brand}
+                        onPress={() => setBrand(item.brand)}
+                        testID={`discover-brand-${normalizeSearch(item.brand).replace(/ /g, '-')}`}
+                      />
+                    ))}
+                  </ChipScroller>
+                </View>
+              ) : null}
+
               {/* --- Budget : ce qui oriente les suggestions ------------------------------------ */}
               {budgetMax ? (
                 <View style={[styles.budgetRow, { gap: spacing.sm }]} testID="discover-budget">
@@ -300,6 +339,11 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             </MoreOptions>
 
             <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={setView} accessibilityLabel={t('discover.screen.viewMap')} testID="discover-view" />
+
+            {/* --- Éphémère : fêtes et festivals qui tombent pendant le séjour ------------------ */}
+            {view === 'list' && city ? (
+              <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} />
+            ) : null}
 
             {/* --- Un peu pour chacun ----------------------------------------------------- */}
             {picks.length > 0 ? (
@@ -345,8 +389,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             {/* --- Suggestions ------------------------------------------------------------ */}
             <View style={{ gap: spacing.sm }}>
               <View style={styles.between}>
-                <Text variant="title2" accessibilityRole="header">
-                  {t('discover.screen.suggestions')}
+                <Text variant="title2" accessibilityRole="header" testID="discover-suggestions-title">
+                  {t(showsSeasonal ? 'discover.seasonal.allYear' : 'discover.screen.suggestions')}
                 </Text>
                 <Text variant="footnote" tone="secondary" testID="discover-count">
                   {tn('discover.screen.suggestionsCount', ranked.length)}
@@ -383,6 +427,14 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 />
               ) : null}
             </View>
+
+            {/* --- Éphémère : les autres rendez-vous de l'année, rangés --------------------- */}
+            {view === 'list' && city ? (
+              <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} />
+            ) : null}
+
+            {/* --- Ce qui change chaque semaine : une recherche web, rien d'inventé -------- */}
+            {view === 'list' && stay && placeName ? <LiveSearchCard placeName={placeName} stayStart={stay.start} /> : null}
 
             <OsmCard center={anchor} radiusKm={radiusKm} />
             <Text variant="caption" tone="tertiary" align="center">

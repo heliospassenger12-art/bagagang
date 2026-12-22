@@ -576,6 +576,14 @@ export const FAMILY_OF_KIND: Record<PlaceKind, PlaceFamily> = {
   market: 'food',
   bar: 'out',
   shopping: 'out',
+  bowling: 'out',
+  miniGolf: 'out',
+  escapeGame: 'out',
+  arcade: 'out',
+  golf: 'nature',
+  spa: 'out',
+  themedShop: 'out',
+  gym: 'out',
 };
 
 /** Une épingle du globe : une destination, une idée de voyage ou un lieu. */

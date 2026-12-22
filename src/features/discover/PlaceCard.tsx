@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { formatDistance } from '@/domain/itinerary';
-import type { RankedPlace } from '@/domain/places';
+import { normalizeSearch, type RankedPlace } from '@/domain/places';
 import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { AvatarStack, Card, Icon, Text, useTheme } from '@/ui';
@@ -39,8 +39,11 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   const { place, distanceMeters, likedBy, wishedBy, mustBy, matchedThemes } = ranked;
   const name = (id: ID) => (id === meId ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const likers = likedBy.map((id) => usersById[id]).filter((user): user is User => !!user);
+  // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
+  const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
   const facts = [
     kindLabel(place.kind),
+    brand,
     distanceMeters !== null ? formatDistance(distanceMeters) : null,
     durationLabel(place.durationMin) || null,
     place.price !== null ? priceLabel(place.price) : null,

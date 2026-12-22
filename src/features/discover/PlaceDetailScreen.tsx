@@ -149,6 +149,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   };
 
   const infoRows = [
+    place.brand ? { icon: 'storefront-outline' as const, label: t('discover.place.brand'), value: place.brand } : null,
     place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
     place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: place.hours } : null,
     place.price !== null

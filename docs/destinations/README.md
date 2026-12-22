@@ -22,9 +22,30 @@ Au-delà des 30 premières, l'ordre est un choix de la rédaction (notoriété, 
 
 Ni prix, ni horaires, ni adresse, ni durée de visite : ces sources ne les donnent pas, ils restent vides.
 Pas de restaurants ni de bars non plus (aucune source libre ne dit lesquels sont bons) : l'app les propose en direct
-avec OpenStreetMap. Les événements restent cherchés en direct (Ticketmaster), jamais stockés.
+avec OpenStreetMap. Concerts et spectacles datés restent cherchés en direct (Ticketmaster), jamais stockés ;
+les grands rendez-vous qui reviennent chaque année ont leur propre relevé (voir « Rendez-vous éphémères »).
 Les lieux écrits à la main (Rome, Paris, Barcelone, Lisbonne, Londres, Amsterdam) sont gardés et passent en premier ;
 le programme n'ajoute jamais un lieu qui y figure déjà.
+
+## Rendez-vous éphémères (fêtes, festivals, marchés de Noël, compétitions)
+
+`events.json` (une ligne par rendez-vous) → `events.py` → `src/data/catalog/seasonalEvents.ts` (GÉNÉRÉ).
+Dans l'app, ils sont rangés à part des lieux, avec l'étiquette « Éphémère ».
+
+- Chaque ligne cite MOT POUR MOT la phrase de l'article Wikipédia (fr) qui donne la période (`quote` ou `quotes`).
+  `events.py` relit l'article et REFUSE la ligne si la phrase n'y est pas. Rien n'est écrit de mémoire.
+- La période (`window`) est une RÈGLE, pas une date d'édition : jours fixes, jours comptés depuis Pâques,
+  « dernier lundi d'août », ou période habituelle sans jour (« fin septembre »). L'app affiche toujours
+  « à vérifier » et propose une recherche web.
+- L'article ne donne pas clairement la période, ou se contredit : pas de ligne. On peut écrire moins précis que
+  l'article (« juin »), jamais plus précis.
+- Outils : `events.py find "mots"` (titre exact d'un article), `events.py scout "Titre"` (phrases qui parlent de
+  dates), `events.py grep "Titre" "mot"`, puis `events.py` seul pour vérifier et écrire le fichier.
+- Limite connue : seulement les grands rendez-vous qui ont un article Wikipédia en français. Les petites fêtes
+  locales demandent un agenda (DATAtourisme, OpenAgenda), donc un compte et une clé que seule la propriétaire
+  peut créer. Boutiques éphémères, matchs de championnat : aucune source libre, l'app ouvre une recherche web.
+
+Les programmes s'annoncent à Wikipédia sous un nom générique (`catalog-builder/1.0`), sans nom ni adresse.
 
 ## Faire un lot
 

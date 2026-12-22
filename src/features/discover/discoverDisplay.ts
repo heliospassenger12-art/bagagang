@@ -24,6 +24,8 @@ export const THEME_ICONS: Record<InterestTheme, IconName> = {
   sport: 'bicycle-outline',
   family: 'happy-outline',
   funParks: 'balloon-outline',
+  games: 'dice-outline',
+  fitness: 'barbell-outline',
   wellness: 'flower-outline',
   photo: 'camera-outline',
   localCulture: 'people-outline',
@@ -53,6 +55,14 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   waterPark: 'water-outline',
   zoo: 'paw-outline',
   aquarium: 'fish-outline',
+  bowling: 'bowling-ball-outline',
+  miniGolf: 'golf-outline',
+  escapeGame: 'extension-puzzle-outline',
+  arcade: 'game-controller-outline',
+  golf: 'golf-outline',
+  spa: 'rose-outline',
+  themedShop: 'storefront-outline',
+  gym: 'barbell-outline',
 };
 
 export function themeLabel(theme: InterestTheme): string {

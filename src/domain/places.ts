@@ -42,7 +42,15 @@ export type PlaceKind =
   | 'themePark'
   | 'waterPark'
   | 'zoo'
-  | 'aquarium';
+  | 'aquarium'
+  | 'bowling'
+  | 'miniGolf'
+  | 'escapeGame'
+  | 'arcade'
+  | 'golf'
+  | 'spa'
+  | 'themedShop'
+  | 'gym';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -65,6 +73,8 @@ export interface Place extends GeoPoint {
   hours: string;
   description: string;
   address: string;
+  /** Enseigne (« Basic-Fit »), telle qu'OpenStreetMap la donne (étiquette `brand`) ; rien si inconnue. */
+  brand?: string | null;
   /** Coup de cœur Escale (sélection éditoriale), `null` pour OpenStreetMap. */
   escaleStars: 1 | 2 | 3 | 4 | 5 | null;
   /** Réservation conseillée. */
@@ -375,10 +385,67 @@ const WATER_SPORTS = [
   'swimming',
 ];
 
+/**
+ * Loisirs du quotidien (bowling, mini-golf, escape game, salle d'arcade, golf, spa et hammam, boutique à
+ * thème, salle de sport) : leurs thèmes. Ils viennent d'OpenStreetMap, par une recherche À PART
+ * (`buildLeisureQuery`) pour ne pas prendre la place des monuments et des restaurants.
+ */
+export const LEISURE_THEMES = {
+  bowling: ['games', 'family'],
+  miniGolf: ['games', 'family'],
+  escapeGame: ['games'],
+  arcade: ['games', 'family'],
+  golf: ['sport', 'nature'],
+  spa: ['wellness'],
+  themedShop: ['shopping'],
+  gym: ['fitness'],
+} as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
+
+export type LeisureKind = keyof typeof LEISURE_THEMES;
+export const LEISURE_KINDS = Object.keys(LEISURE_THEMES) as LeisureKind[];
+
+/** Étiquette `leisure` d'OpenStreetMap → genre de loisir. */
+const LEISURE_TAGS: Readonly<Record<string, LeisureKind>> = {
+  bowling_alley: 'bowling',
+  miniature_golf: 'miniGolf',
+  escape_game: 'escapeGame',
+  amusement_arcade: 'arcade',
+  golf_course: 'golf',
+  fitness_centre: 'gym',
+  spa: 'spa',
+  sauna: 'spa',
+};
+/** Bains publics, hammams et thermes (étiquette `amenity`). */
+const BATH_AMENITIES = ['public_bath', 'spa', 'sauna'];
+/** Boutiques de passionnés (étiquette `shop`) : mangas, objets de collection, BD, jeux, jeux vidéo, maquettes. */
+const FAN_SHOPS = ['anime', 'collector', 'comics', 'games', 'video_games', 'model'];
+/**
+ * Enseignes « à thème » (tout un univers : briques, dessins animés, films, jeux vidéo…), écrites comme
+ * `normalizeSearch` les rend. Une boutique d'une autre sorte n'est gardée que si son enseigne ou son nom
+ * en cite une. La liste ne sert qu'à TRIER ce que donne OpenStreetMap : elle n'ajoute aucun lieu.
+ */
+const THEMED_BRANDS = [
+  'lego', 'pokemon', 'nintendo', 'disney', 'm m s', 'harry potter', 'ghibli', 'sanrio', 'hello kitty',
+  'hamleys', 'warhammer', 'funko', 'build a bear', 'playmobil', 'star wars', 'marvel',
+];
+/** Les mêmes enseignes pour la requête (le « . » remplace une lettre accentuée ou un signe). */
+const THEMED_BRANDS_QUERY =
+  'LEGO|Pok.{1,2}mon|Nintendo|Disney|M&M|Harry Potter|Ghibli|Sanrio|Hello Kitty|Hamleys|Warhammer|Funko|Build-A-Bear|Playmobil|Star Wars|Marvel';
+
+/** « (around:3000,41.89021,12.49223) » : le cercle de recherche, 25 km au plus. */
+function aroundClause(center: GeoPoint, radiusKm: number): string {
+  const r = Math.round(Math.min(MAX_OSM_RADIUS_M, Math.max(200, radiusKm * 1000)));
+  return `(around:${r},${center.latitude.toFixed(5)},${center.longitude.toFixed(5)})`;
+}
+
+/** Requête complète : chaque filtre pour les points et pour les contours, nommés seulement. */
+function overpassQuery(filters: readonly string[], around: string, limit: number): string {
+  const parts = filters.flatMap((filter) => [`node${filter}["name"]${around};`, `way${filter}["name"]${around};`]);
+  return `[out:json][timeout:25];(${parts.join('')});out center ${limit};`;
+}
+
 /** Requête Overpass : lieux nommés utiles à un voyageur autour d'un point. */
 export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 120): string {
-  const r = Math.round(Math.min(MAX_OSM_RADIUS_M, Math.max(200, radiusKm * 1000)));
-  const around = `(around:${r},${center.latitude.toFixed(5)},${center.longitude.toFixed(5)})`;
   const filters = [
     '["tourism"~"^(museum|attraction|viewpoint|gallery|zoo|theme_park|aquarium)$"]',
     '["historic"~"^(monument|castle|ruins|archaeological_site|memorial|city_gate|fort)$"]',
@@ -390,8 +457,38 @@ export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 1
     `["sport"~"^(${WATER_SPORTS.join('|')})$"]`,
     '["shop"~"^(scuba_diving|water_sports)$"]',
   ];
-  const parts = filters.flatMap((filter) => [`node${filter}["name"]${around};`, `way${filter}["name"]${around};`]);
-  return `[out:json][timeout:25];(${parts.join('')});out center ${limit};`;
+  return overpassQuery(filters, aroundClause(center, radiusKm), limit);
+}
+
+/**
+ * Seconde requête, À PART : bowlings, mini-golfs, escape games, salles d'arcade, golfs, spas et
+ * hammams, boutiques à thème, salles de sport. Séparée de la première pour que ces lieux ne prennent
+ * pas la place des monuments et des restaurants (la réponse est limitée), et pour qu'un souci ici ne
+ * casse jamais la recherche principale.
+ */
+export function buildLeisureQuery(center: GeoPoint, radiusKm: number, limit = 120): string {
+  const filters = [
+    `["leisure"~"^(${Object.keys(LEISURE_TAGS).join('|')})$"]`,
+    `["amenity"~"^(${BATH_AMENITIES.join('|')})$"]`,
+    `["shop"~"^(${FAN_SHOPS.join('|')})$"]`,
+    `["shop"]["brand"~"${THEMED_BRANDS_QUERY}",i]`,
+    `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
+  ];
+  return overpassQuery(filters, aroundClause(center, radiusKm), limit);
+}
+
+/** Lieux de deux recherches réunis : sans doublon d'identifiant ni de « nom + genre ». */
+export function mergePlaces(first: readonly Place[], second: readonly Place[]): Place[] {
+  const seen = new Set<string>();
+  const merged: Place[] = [];
+  for (const place of [...first, ...second]) {
+    const same = `${normalizeSearch(place.name)}|${place.kind}`;
+    if (seen.has(place.id) || seen.has(same)) continue;
+    seen.add(place.id);
+    seen.add(same);
+    merged.push(place);
+  }
+  return merged;
 }
 
 /** Élément d'une réponse Overpass (seuls les champs utilisés). */
@@ -415,8 +512,47 @@ export const FUN_PARK_THEMES = {
 /** Genres « parc de loisirs ». */
 export const FUN_PARK_KINDS: readonly PlaceKind[] = ['themePark', 'waterPark', 'zoo', 'aquarium'];
 
+/** Genre de loisir d'un élément OpenStreetMap, ou `null`. */
+function leisureKind(tags: Record<string, string>): LeisureKind | null {
+  const { leisure, amenity, shop } = tags;
+  if (leisure && Object.prototype.hasOwnProperty.call(LEISURE_TAGS, leisure)) return LEISURE_TAGS[leisure];
+  if (amenity && BATH_AMENITIES.includes(amenity)) return 'spa';
+  if (!shop) return null;
+  if (FAN_SHOPS.includes(shop)) return 'themedShop';
+  const label = ` ${normalizeSearch(`${tags.brand ?? ''} ${tags['name:fr'] ?? ''} ${tags.name ?? ''}`)} `;
+  return THEMED_BRANDS.some((brand) => label.includes(` ${brand} `)) ? 'themedShop' : null;
+}
+
+/** Enseigne d'un élément OpenStreetMap (« Basic-Fit »), ou `null`. Jamais devinée depuis le nom. */
+function brandOf(tags: Record<string, string>): string | null {
+  const brand = (tags.brand ?? '').trim();
+  return brand && brand.length <= 40 ? brand : null;
+}
+
+/** Enseignes des lieux donnés, de la plus fréquente à la plus rare (« Basic-Fit », 3 salles). */
+export function brandsOf(places: readonly Pick<Place, 'brand'>[]): { brand: string; count: number }[] {
+  const counts = new Map<string, { brand: string; count: number }>();
+  for (const place of places) {
+    if (!place.brand) continue;
+    const key = normalizeSearch(place.brand);
+    if (!key) continue;
+    const entry = counts.get(key) ?? { brand: place.brand, count: 0 };
+    entry.count += 1;
+    counts.set(key, entry);
+  }
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand, 'fr'));
+}
+
+/** `true` si le lieu porte cette enseigne (comparaison sans accents ni majuscules). */
+export function hasBrand(place: Pick<Place, 'brand'>, brand: string): boolean {
+  return !!place.brand && normalizeSearch(place.brand) === normalizeSearch(brand);
+}
+
 function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: InterestTheme[] } | null {
   const { tourism, historic, amenity, leisure, natural, cuisine, sport, shop, water } = tags;
+  // Loisirs d'abord : un bowling qui sert à boire reste un bowling.
+  const fun = leisureKind(tags);
+  if (fun) return { kind: fun, themes: [...LEISURE_THEMES[fun]] };
   if (amenity === 'restaurant') {
     return cuisine && /pizza/.test(cuisine)
       ? { kind: 'pizzeria', themes: ['localFood'] }
@@ -480,6 +616,14 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   waterPark: 240,
   zoo: 180,
   aquarium: 90,
+  bowling: 90,
+  miniGolf: 60,
+  escapeGame: 90,
+  arcade: 60,
+  golf: 240,
+  spa: 120,
+  themedShop: 45,
+  gym: 75,
 };
 
 /** Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste. */
@@ -517,6 +661,7 @@ export function placesFromOverpass(json: unknown): Place[] {
       hours: (tags.opening_hours ?? '').slice(0, 120),
       description: '',
       address: street,
+      brand: brandOf(tags),
       escaleStars: null,
       bookingAdvised: false,
       source: 'osm',

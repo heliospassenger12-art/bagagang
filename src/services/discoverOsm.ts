@@ -12,7 +12,16 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { debouncedStorage } from '@/data/storage';
 import type { GeoPoint } from '@/domain/itinerary';
-import { buildOverpassQuery, osmCacheKey, OVERPASS_URL, placesFromOverpass, type Place } from '@/domain/places';
+import {
+  buildLeisureQuery,
+  buildOverpassQuery,
+  LEISURE_KINDS,
+  mergePlaces,
+  osmCacheKey,
+  OVERPASS_URL,
+  placesFromOverpass,
+  type Place,
+} from '@/domain/places';
 
 /** Au-delà, on arrête d'attendre (réseau faible en voyage). */
 const TIMEOUT_MS = 20_000;
@@ -70,9 +79,36 @@ function remember(key: string, places: Place[]): CacheEntry {
   return entry;
 }
 
+/** Une demande à Overpass : les lieux lus, ou la raison de l'échec. Ne lève jamais d'erreur. */
+async function ask(fetcher: Fetcher, query: string): Promise<Place[] | 'offline' | 'error'> {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
+  try {
+    const response = await fetcher(OVERPASS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `data=${encodeURIComponent(query)}`,
+      signal: controller?.signal,
+    });
+    if (!response.ok) return 'error';
+    return placesFromOverpass(await response.json());
+  } catch {
+    // Pas de réseau, serveur injoignable ou délai dépassé.
+    return 'offline';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const isLeisure = (place: Place) => (LEISURE_KINDS as readonly string[]).includes(place.kind);
+
 /**
  * Cherche les lieux autour d'un point. Réponse du cache si elle est récente ; sinon appel en ligne,
  * et en cas d'échec, l'ancien résultat s'il existe (`cached`) ou rien (`offline` / `error`).
+ *
+ * Deux demandes à la suite : les lieux à visiter et les restaurants d'abord (gardés et affichés tout
+ * de suite), puis les loisirs (bowling, spa, salle de sport…). Si la seconde échoue, la première
+ * reste entière et les loisirs déjà connus sont gardés.
  */
 export async function searchOsmPlaces(
   center: GeoPoint,
@@ -87,25 +123,14 @@ export async function searchOsmPlaces(
   const fetcher: Fetcher | undefined = options.fetcher ?? (typeof fetch === 'function' ? (fetch as unknown as Fetcher) : undefined);
   if (!fetcher) return fallback(cached, 'offline');
 
-  const controller = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
-  try {
-    const response = await fetcher(OVERPASS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: `data=${encodeURIComponent(buildOverpassQuery(center, radiusKm))}`,
-      signal: controller?.signal,
-    });
-    if (!response.ok) return fallback(cached, 'error');
-    const places = placesFromOverpass(await response.json());
-    const entry = remember(key, places);
-    return { status: 'ok', places: entry.places, fetchedAt: entry.fetchedAt };
-  } catch {
-    // Pas de réseau, serveur injoignable ou délai dépassé.
-    return fallback(cached, 'offline');
-  } finally {
-    clearTimeout(timer);
-  }
+  const main = await ask(fetcher, buildOverpassQuery(center, radiusKm));
+  if (typeof main === 'string') return fallback(cached, main);
+  const known = (cached?.places ?? []).filter(isLeisure);
+  // Affichés sans attendre la seconde demande (l'écran relit ce qui est gardé).
+  remember(key, mergePlaces(main, known));
+  const leisure = await ask(fetcher, buildLeisureQuery(center, radiusKm));
+  const entry = remember(key, mergePlaces(main, typeof leisure === 'string' ? known : leisure));
+  return { status: 'ok', places: entry.places, fetchedAt: entry.fetchedAt };
 }
 
 function fallback(cached: CacheEntry | null, status: 'offline' | 'error'): OsmSearchResult {

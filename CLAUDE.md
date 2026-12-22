@@ -344,6 +344,29 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`osmKind`) et pour le catalogue généré (`KINDS`, `park_kind` de `gen.py` reclasse les anciens relevés sans
   réseau ; `KIND_FIXES` pour un genre relu à la main). Dehors ou à l'abri : `OUTDOOR_KINDS` / `INDOOR_KINDS`.
 
+- **Loisirs** (`LEISURE_KINDS`, `LEISURE_THEMES` dans `src/domain/places.ts`) : genres `bowling`, `miniGolf`,
+  `escapeGame`, `arcade` (goût `games`, « Jeux entre amis »), `golf`, `spa` (spas, hammams, saunas), `themedShop`
+  (boutique à thème) et `gym` (goût `fitness`, « Salle de sport »). Ils ne viennent QUE d'OpenStreetMap, par une
+  SECONDE demande (`buildLeisureQuery`) : elle ne prend pas la place des musées et restos, et son échec ne casse
+  pas la recherche (`searchOsmPlaces` garde le reste). L'enseigne (`Place.brand`) = étiquette `brand`
+  d'OpenStreetMap, JAMAIS devinée d'après le nom ; filtre « Enseigne » dans Filtres dès qu'un thème précis en
+  montre plusieurs (`brandsOf`, `hasBrand`). Boutique à thème = boutique de fans (`FAN_SHOPS`) ou enseigne d'un
+  univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
+  Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
+
+- **Rendez-vous éphémères** (`src/domain/seasonalEvents.ts`, `SeasonalEventsBlock`, `SeasonalEventCard`) : fêtes,
+  festivals, marchés de Noël, compétitions… rangés À PART des lieux « Toute l'année », avec l'étiquette
+  « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates, en haut d'Activités) et « Dans l'année »
+  (bloc rangé). `src/data/catalog/seasonalEvents.ts` est GÉNÉRÉ par `docs/destinations/events.py` depuis
+  `events.json` : chaque ligne cite MOT POUR MOT la phrase de l'article Wikipédia (fr) qui donne la période, et
+  le programme refuse la ligne si la phrase n'y est pas. Ne jamais l'éditer à la main ni écrire une période de
+  mémoire (article flou = pas de ligne ; on peut être moins précis que l'article, jamais plus). L'app ne connaît
+  que la RÈGLE (jours fixes, Pâques, « 3e dimanche de juillet », ou « D'habitude : fin septembre » sans jour
+  inventé) : elle dit toujours « à vérifier » et « Vérifier les dates » ouvre une recherche web neutre.
+  Compétition où le public peut s'inscrire : `join` (« À regarder ou à faire »). Ce qui change chaque semaine
+  (boutiques éphémères, matchs, courses) n'a pas de source libre : carte « Sur le moment » (`LiveSearchCard`) =
+  recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
+
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

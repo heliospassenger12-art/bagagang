@@ -296,6 +296,36 @@ describe('OpenStreetMap (simulé : Overpass n’est pas joignable ici)', () => {
     expect(result.status).toBe('error');
   });
 
+  it('cherche aussi les loisirs, dans une seconde demande ; si elle échoue, la première reste entière', async () => {
+    const answer = (elements: unknown[]) => ({ ok: true, status: 200, json: async () => ({ elements }) });
+    const museum = { type: 'node', id: 7, lat: 45.76, lon: 4.83, tags: { name: 'Musée Exemple', tourism: 'museum' } };
+    const gym = { type: 'node', id: 8, lat: 45.76, lon: 4.83, tags: { name: 'Salle Exemple', leisure: 'fitness_centre', brand: 'Basic-Fit' } };
+    const bodies: string[] = [];
+    const both: Fetcher = async (_url, init) => {
+      bodies.push(decodeURIComponent(init.body));
+      return answer(init.body.includes('fitness_centre') ? [gym] : [museum]);
+    };
+    const first = await searchOsmPlaces(CENTER, 3, { fetcher: both });
+    expect(first.status).toBe('ok');
+    expect(first.places.map((place) => place.kind)).toEqual(['museum', 'gym']);
+    expect(first.places[1]).toMatchObject({ brand: 'Basic-Fit', themes: ['fitness'] });
+    // Deux demandes distinctes : les visites, puis les loisirs.
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0]).not.toContain('fitness_centre');
+    expect(bodies[1]).toContain('bowling_alley');
+
+    // Seconde demande en panne : les visites sont rafraîchies, la salle déjà connue est gardée.
+    const park = { type: 'node', id: 9, lat: 45.76, lon: 4.83, tags: { name: 'Parc Exemple', leisure: 'park' } };
+    const mainOnly: Fetcher = async (_url, init) => {
+      if (init.body.includes('fitness_centre')) throw new TypeError('Network request failed');
+      return answer([museum, park]);
+    };
+    const second = await searchOsmPlaces(CENTER, 3, { fetcher: mainOnly, force: true });
+    expect(second.status).toBe('ok');
+    expect(second.places.map((place) => place.name)).toEqual(['Musée Exemple', 'Parc Exemple', 'Salle Exemple']);
+    expect(cachedOsmPlaces(CENTER, 3)?.places).toHaveLength(3);
+  });
+
   it('garde le résultat sur le téléphone et le ressert hors ligne', async () => {
     const first = await searchOsmPlaces(CENTER, 3, { fetcher: okFetcher });
     expect(first.status).toBe('ok');

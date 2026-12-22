@@ -81,6 +81,7 @@ const THEME_ACTIVITY: Partial<Record<InterestTheme, PackingActivity>> = {
   beaches: 'beach',
   water: 'water',
   sport: 'sport',
+  fitness: 'sport',
   nightlife: 'nightlife',
   museums: 'culture',
   monuments: 'culture',

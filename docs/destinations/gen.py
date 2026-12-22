@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 OUT_TS = ROOT / 'src/data/catalog/generated.ts'
 RELEVES = HERE / 'releves'
 HAND = [ROOT / 'src/data/catalog/rome.ts', ROOT / 'src/data/catalog/cities.ts']
-UA = 'BagaGang-catalog-places/1.0 (offline build script)'
+UA = 'catalog-builder/1.0'
 CACHE = Path(os.environ['DEST_CACHE']) if os.environ.get('DEST_CACHE') else None
 
 PER_CITY = 30  # lieux gardés par ville (les plus connus)

@@ -4,8 +4,13 @@ import type { InterestProfile } from './interests';
 import { haversineMeters } from './itinerary';
 import {
   balancedPicks,
+  brandsOf,
+  buildLeisureQuery,
   buildOverpassQuery,
   closestDuration,
+  hasBrand,
+  LEISURE_KINDS,
+  mergePlaces,
   mealMoment,
   mealSuggestions,
   matchCity,
@@ -248,6 +253,92 @@ describe('OpenStreetMap', () => {
     expect(byName['Port de plaisance'].kind).toBe('harbor');
     expect(byName['Piscine municipale']).toBeUndefined();
     expect(byName['Spot de surf']).toMatchObject({ kind: 'beach', themes: ['beaches', 'water', 'nature'] });
+  });
+
+  it('reconnaît les loisirs : bowling, mini-golf, escape game, arcade, golf, spa, boutique à thème, salle de sport', () => {
+    const at = { lat: 48.85, lon: 2.35 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 1, ...at, tags: { name: 'Bowling du Centre', leisure: 'bowling_alley', amenity: 'bar' } },
+        { type: 'way', id: 2, center: at, tags: { name: 'Mini-golf du Lac', leisure: 'miniature_golf' } },
+        { type: 'node', id: 3, ...at, tags: { name: 'La Chambre Close', leisure: 'escape_game' } },
+        { type: 'node', id: 4, ...at, tags: { name: 'Salle des Bornes', leisure: 'amusement_arcade' } },
+        { type: 'way', id: 5, center: at, tags: { name: 'Golf des Collines', leisure: 'golf_course' } },
+        { type: 'node', id: 6, ...at, tags: { name: 'Hammam de la Médina', amenity: 'public_bath', 'bath:type': 'hammam' } },
+        { type: 'node', id: 7, ...at, tags: { name: 'Sauna du Port', leisure: 'sauna' } },
+        { type: 'node', id: 8, ...at, tags: { name: 'Figurines & Cie', shop: 'collector' } },
+        { type: 'node', id: 9, ...at, tags: { name: 'Boutique des Briques', shop: 'toys', brand: 'LEGO' } },
+        { type: 'node', id: 10, ...at, tags: { name: 'Pokémon Center Exemple', shop: 'gift' } },
+        { type: 'node', id: 11, ...at, tags: { name: 'Jouets du Coin', shop: 'toys' } },
+        { type: 'node', id: 12, ...at, tags: { name: 'Allegoria', shop: 'clothes' } },
+        { type: 'node', id: 13, ...at, tags: { name: 'Salle de la Gare', leisure: 'fitness_centre', brand: 'Basic-Fit' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    // Un bowling qui sert à boire reste un bowling.
+    expect(byName['Bowling du Centre']).toMatchObject({ kind: 'bowling', themes: ['games', 'family'] });
+    expect(byName['Mini-golf du Lac'].kind).toBe('miniGolf');
+    expect(byName['La Chambre Close']).toMatchObject({ kind: 'escapeGame', themes: ['games'] });
+    expect(byName['Salle des Bornes'].kind).toBe('arcade');
+    expect(byName['Golf des Collines']).toMatchObject({ kind: 'golf', themes: ['sport', 'nature'] });
+    expect(byName['Hammam de la Médina']).toMatchObject({ kind: 'spa', themes: ['wellness'] });
+    expect(byName['Sauna du Port'].kind).toBe('spa');
+    expect(byName['Figurines & Cie']).toMatchObject({ kind: 'themedShop', themes: ['shopping'] });
+    // Une boutique ordinaire n'est gardée que si son enseigne ou son nom cite un univers connu.
+    expect(byName['Boutique des Briques']).toMatchObject({ kind: 'themedShop', brand: 'LEGO' });
+    expect(byName['Pokémon Center Exemple'].kind).toBe('themedShop');
+    expect(byName['Jouets du Coin']).toBeUndefined();
+    // « Allegoria » contient « lego » sans être l'enseigne : mot entier exigé.
+    expect(byName['Allegoria']).toBeUndefined();
+    // La salle de sport garde son enseigne, pour retrouver la sienne à l'étranger.
+    expect(byName['Salle de la Gare']).toMatchObject({ kind: 'gym', themes: ['fitness'], brand: 'Basic-Fit' });
+    expect(byName['Bowling du Centre'].brand).toBeNull();
+    for (const place of places) expect(LEISURE_KINDS).toContain(place.kind);
+  });
+
+  it('cherche les loisirs dans une requête À PART de celle des visites', () => {
+    const leisure = buildLeisureQuery(COLISEE, 3);
+    expect(leisure.startsWith('[out:json]')).toBe(true);
+    expect(leisure).toContain('around:3000,41.89020,12.49220');
+    for (const tag of ['bowling_alley', 'miniature_golf', 'escape_game', 'amusement_arcade', 'golf_course', 'fitness_centre', 'public_bath', 'video_games']) {
+      expect(leisure).toContain(tag);
+    }
+    expect(leisure).toContain('["shop"]["brand"~"LEGO|');
+    expect(leisure.endsWith('out center 120;')).toBe(true);
+    // La requête des visites ne change pas : les loisirs n'y prennent aucune place.
+    expect(buildOverpassQuery(COLISEE, 3)).not.toContain('bowling_alley');
+    expect(buildOverpassQuery(COLISEE, 3)).not.toContain('fitness_centre');
+  });
+
+  it('enseignes : comptées sans accents ni majuscules, la plus fréquente d’abord', () => {
+    const gyms = [{ brand: 'Basic-Fit' }, { brand: 'Salle Exemple' }, { brand: 'basic fit' }, { brand: null }, {}];
+    expect(brandsOf(gyms)).toEqual([
+      { brand: 'Basic-Fit', count: 2 },
+      { brand: 'Salle Exemple', count: 1 },
+    ]);
+    expect(hasBrand({ brand: 'BASIC-FIT' }, 'Basic-Fit')).toBe(true);
+    expect(hasBrand({ brand: null }, 'Basic-Fit')).toBe(false);
+    expect(hasBrand({}, 'Basic-Fit')).toBe(false);
+  });
+
+  it('réunit deux recherches sans doublon', () => {
+    const [museum, restaurant] = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 1, lat: 45.76, lon: 4.83, tags: { name: 'Musée Exemple', tourism: 'museum' } },
+        { type: 'node', id: 2, lat: 45.76, lon: 4.83, tags: { name: 'Table Exemple', amenity: 'restaurant' } },
+      ],
+    });
+    const [bowling, sameMuseum] = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 3, lat: 45.76, lon: 4.83, tags: { name: 'Bowling Exemple', leisure: 'bowling_alley' } },
+        { type: 'way', id: 9, center: { lat: 45.76, lon: 4.83 }, tags: { name: 'Musée Exemple', tourism: 'museum' } },
+      ],
+    });
+    expect(mergePlaces([museum, restaurant], [bowling, sameMuseum, museum]).map((place) => place.id)).toEqual([
+      'osm:node/1',
+      'osm:node/2',
+      'osm:node/3',
+    ]);
   });
 
   it('réponse illisible : aucun lieu', () => {

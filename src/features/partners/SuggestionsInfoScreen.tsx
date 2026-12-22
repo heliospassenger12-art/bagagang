@@ -9,7 +9,7 @@ import { openOfficialLink } from '@/services/officialLinks';
 import { Card, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 /** Clés des sections, dans l'ordre d'affichage. */
-const SECTIONS = ['ranking', 'stars', 'paid', 'partners', 'photos', 'privacy', 'contact'] as const;
+const SECTIONS = ['ranking', 'stars', 'paid', 'partners', 'seasonal', 'brands', 'photos', 'privacy', 'contact'] as const;
 
 /**
  * Page « Comment sont choisies les suggestions ? » : critères de classement, rôle des partenaires,

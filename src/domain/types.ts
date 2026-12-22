@@ -568,6 +568,8 @@ export type InterestTheme =
   | 'sport'
   | 'family'
   | 'funParks'
+  | 'games'
+  | 'fitness'
   | 'wellness'
   | 'photo'
   | 'localCulture';

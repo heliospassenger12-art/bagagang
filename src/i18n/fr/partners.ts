@@ -44,6 +44,12 @@ export const partners = {
     photosTitle: 'Les photos',
     photos:
       'Les photos viennent de Wikimedia Commons (licences libres), avec le nom de leur auteur. Un photographe peut aussi prêter ses photos par contrat écrit : son nom est alors écrit sur la photo, avec « photographe partenaire ». Une photo ne change jamais le classement.',
+    seasonalTitle: 'Fêtes, festivals, compétitions',
+    seasonal:
+      'Les rendez-vous « Éphémère » viennent de Wikipédia. Ils sont rangés par date, à part des lieux. Personne ne paie pour y figurer. Les périodes suivent la règle habituelle : vérifiez toujours les dates.',
+    brandsTitle: 'Les enseignes',
+    brands:
+      'Bowlings, spas, salles de sport ou boutiques à thème viennent d’OpenStreetMap, avec leur enseigne quand elle y est écrite. Aucune enseigne ne paie pour apparaître, ni pour passer devant une autre.',
     photographers: 'Photographes partenaires :',
     photographerA11y: 'Ouvrir la page de {name}',
     currentTitle: 'Aujourd’hui',

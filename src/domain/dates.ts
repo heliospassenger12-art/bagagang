@@ -201,6 +201,11 @@ export function formatMonthYear(iso: ISODate): string {
   return `${MONTHS_LONG[parts.month - 1]} ${parts.year}`;
 }
 
+/** Nom d'un mois (1 à 12) : 9 → « septembre » ; '' hors de 1 à 12. */
+export function monthName(month: number): string {
+  return MONTHS_LONG[month - 1] ?? '';
+}
+
 /** Mois abrégé d'une date : « 2026-12-04 » → « déc. ». */
 export function formatMonthShort(iso: ISODate): string {
   const parts = splitISODate(iso);

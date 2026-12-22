@@ -3,6 +3,7 @@ import {
   cleanStopName,
   datedStops,
   focusStopName,
+  stayAt,
   formatRoute,
   isRoadTrip,
   mainDestination,
@@ -130,6 +131,17 @@ describe('distances et formulaire', () => {
     expect(routeTotal(legs).complete).toBe(false);
     expect(routeTotal(routeLegs([lisbon, porto])).complete).toBe(true);
     expect(routeTotal([]).complete).toBe(false);
+  });
+
+  it('donne les jours passés dans une étape, sinon tout le voyage', () => {
+    // ROUTE : Lisbonne (2 nuits) puis Porto… à partir du 10 juillet.
+    expect(stayAt(ROUTE, '2027-07-10', '2027-07-20', 'Lisbonne')).toEqual({ start: '2027-07-10', end: '2027-07-12' });
+    expect(stayAt('Rome', '2027-07-10', '2027-07-20', 'Rome')).toEqual({ start: '2027-07-10', end: '2027-07-20' });
+    expect(stayAt(ROUTE, '2027-07-10', '2027-07-20', 'Ville absente')).toEqual({ start: '2027-07-10', end: '2027-07-20' });
+    // Une étape qui déborde du voyage s'arrête au dernier jour ; sans dates lisibles, rien.
+    expect(stayAt('A (5 nuits) → B', '2027-07-10', '2027-07-12', 'A')).toEqual({ start: '2027-07-10', end: '2027-07-12' });
+    expect(stayAt(ROUTE, '', '2027-07-20', 'Lisbonne')).toBeNull();
+    expect(stayAt(ROUTE, '2027-07-20', '2027-07-10', 'Lisbonne')).toBeNull();
   });
 
   it('déplace une étape et règle ses nuits', () => {
