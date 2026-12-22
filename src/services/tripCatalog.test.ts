@@ -81,7 +81,7 @@ describe('catalogue du séjour : téléchargement', () => {
     const server = fakeServer();
     expect(await run(server.fetcher)).toBe('idle');
     // Restaurants : à pied, le quartier, puis plus loin (il y en a peu). Commerces : 2, 5 puis 15 km.
-    expect(server.jobs()).toEqual(['visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'daily', 'daily', 'daily']);
+    expect(server.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'daily', 'daily', 'daily']);
     expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 5, done: 5 });
 
     const area = catalog().areas[KEY];
@@ -112,8 +112,9 @@ describe('catalogue du séjour : téléchargement', () => {
     const down = fakeServer({ fail: { visit: 'offline' } });
     expect(await run(down.fetcher)).toBe('offline');
     expect(useCatalogRun.getState().status).toBe('offline');
-    // On s'arrête au premier échec : le réseau manque sûrement aussi pour la suite.
-    expect(down.queries).toHaveLength(1);
+    // Les trois serveurs sont essayés, puis on s'arrête : le réseau manque sûrement aussi pour la suite.
+    expect(down.queries).toHaveLength(3);
+    expect(new Set(down.queries).size).toBe(1);
     expect(catalogProgress(catalog(), [TARGET]).done).toBe(0);
 
     // Tentative automatique trop tôt : aucune demande.
@@ -129,14 +130,16 @@ describe('catalogue du séjour : téléchargement', () => {
   it('échec en route : ce qui est arrivé reste, le reste est repris plus tard', async () => {
     const flaky = fakeServer({ fail: { fun: 'error' } });
     expect(await run(flaky.fetcher)).toBe('error');
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 5, done: 2 });
+    // Un refus sur une partie ne prive pas des suivantes (stades, commerces).
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 5, done: 4 });
     expect(areaPlaces(catalog().areas[KEY]).map((place) => place.name)).toEqual(['Château d’Annecy', 'Jardins de l’Europe', 'Chez Lise']);
+    expect(catalog().daily[DAILY_KEY].rows).toHaveLength(2);
 
     // Plus tard (délai passé) : seules les parties manquantes sont demandées.
     clock += 60_000;
     const up = fakeServer();
     expect(await run(up.fetcher)).toBe('idle');
-    expect(up.jobs()).toEqual(['fun', 'sport', 'daily', 'daily', 'daily']);
+    expect(up.jobs()).toEqual(['fun']);
     expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 5, done: 5 });
   });
 
@@ -166,13 +169,13 @@ describe('catalogue du séjour : téléchargement', () => {
     await run(fakeServer().fetcher);
     const forced = fakeServer();
     expect(await run(forced.fetcher, { force: true, manual: true })).toBe('idle');
-    expect(forced.jobs()).toEqual(['visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'daily', 'daily', 'daily']);
+    expect(forced.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'daily', 'daily', 'daily']);
 
     // 31 jours plus tard, sans réseau : l'ancien catalogue reste, et l'écran ne signale rien.
     clock += 31 * 86_400_000;
     const down = fakeServer({ fail: { visit: 'offline' } });
     expect(await run(down.fetcher)).toBe('idle');
-    expect(down.queries).toHaveLength(1);
+    expect(down.queries).toHaveLength(3);
     expect(areaPlaces(catalog().areas[KEY])).toHaveLength(4);
     // Rafraîchissement dont seul le premier cercle répond : la version complète d'avant est gardée.
     clock += 86_400_000;
@@ -187,7 +190,7 @@ describe('catalogue du séjour : téléchargement', () => {
     const first = run(server.fetcher);
     expect(await run(server.fetcher)).toBe('running');
     expect(await first).toBe('idle');
-    expect(server.queries).toHaveLength(9);
+    expect(server.queries).toHaveLength(12);
   });
 
   it('aucune étape : rien à faire ; réinitialisation : tout est oublié', async () => {

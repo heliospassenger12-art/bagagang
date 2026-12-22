@@ -4,6 +4,8 @@ import { formatDayShort } from '@/domain/dates';
 import { t, tn } from '@/i18n';
 import { Button, Card, Icon, IconButton, InfoButton, ProgressBar, Text, useTheme } from '@/ui';
 
+import { lastOverpassIssue } from '@/services/discoverOsm';
+
 import type { StayCatalog } from './useStayCatalog';
 
 export interface CatalogStatusProps {
@@ -94,6 +96,11 @@ export function CatalogStatus({ stay, when, style }: CatalogStatusProps) {
             {t('stay.catalog.later')}
           </Text>
         )}
+        {failed && lastOverpassIssue() ? (
+          <Text variant="caption" tone="tertiary" testID="stay-catalog-detail">
+            {t('stay.catalog.detail', { detail: lastOverpassIssue() ?? '' })}
+          </Text>
+        ) : null}
         {off || failed ? (
           <Button
             title={off ? t('stay.catalog.start') : t('stay.catalog.retry')}

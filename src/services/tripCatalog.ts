@@ -224,6 +224,7 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
   const pauseMs = options.pauseMs ?? PAUSE_MS;
   const done = new Set<string>();
   let status: CatalogRunStatus = 'idle';
+  let failed = 0;
   try {
     await whenHydrated();
     // Ces étapes servent : elles seront oubliées en dernier si la place vient à manquer.
@@ -240,12 +241,19 @@ export async function downloadTripCatalog(targets: readonly CatalogTarget[], opt
       const result = await runTask(task, fetcher, pauseMs);
       if (result.places) save(task, result.places, result.partial, keysOf(current.targets), now());
       if (result.failure) {
-        failures += 1;
-        retryAt = now() + RETRY_MS[Math.min(failures, RETRY_MS.length) - 1];
         // Un rafraîchissement raté ne manque à personne : la version d'avant est toujours là.
-        status = task.refresh ? 'idle' : result.failure;
-        break;
+        if (!task.refresh) status = result.failure;
+        failed += 1;
+        // Sans aucune réponse (pas de réseau), inutile d'insister ; sinon les autres parties sont tentées
+        // (une demande lourde refusée ne doit pas priver des commerces ou des restos).
+        if (result.failure === 'offline' || failed >= 3) break;
+        continue;
       }
+    }
+    if (failed > 0) {
+      failures += 1;
+      retryAt = now() + RETRY_MS[Math.min(failures, RETRY_MS.length) - 1];
+    } else {
       failures = 0;
       retryAt = 0;
     }

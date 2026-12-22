@@ -66,16 +66,17 @@ export interface CatalogOptions {
 export function catalogBlocks(job: CatalogJob, round: number, found: readonly Place[], options: CatalogOptions = {}): OverpassBlock[] | null {
   if (round < 0) return null;
   switch (job) {
-    case 'visit':
-      return round > 0
-        ? null
-        : [
-            { filters: CATALOG_FILTERS.sights, radiusKm: 6, limit: 220 },
-            { filters: CATALOG_FILTERS.gardens, radiusKm: 4, limit: 80 },
-            { filters: CATALOG_FILTERS.water, radiusKm: 15, limit: 100 },
-            // On fait volontiers de la route pour un parc d'attractions ou un zoo.
-            { filters: CATALOG_FILTERS.funParks, radiusKm: 25, limit: 60 },
-          ];
+    case 'visit': {
+      // Quatre demandes légères plutôt qu'une lourde : le serveur gratuit refuse les grosses demandes.
+      const rounds: OverpassBlock[][] = [
+        [{ filters: CATALOG_FILTERS.sights, radiusKm: 6, limit: 220 }],
+        [{ filters: CATALOG_FILTERS.gardens, radiusKm: 4, limit: 80 }],
+        // On fait volontiers de la route pour un parc d'attractions ou un zoo.
+        [{ filters: CATALOG_FILTERS.funParks, radiusKm: 25, limit: 60 }],
+        [{ filters: CATALOG_FILTERS.water, radiusKm: 15, limit: 100 }],
+      ];
+      return rounds[round] ?? null;
+    }
     case 'eat':
       if (round >= EAT_RINGS_KM.length || (round >= 2 && found.length >= EAT_ENOUGH)) return null;
       return [{ filters: CATALOG_FILTERS.food, radiusKm: EAT_RINGS_KM[round], limit: round === 0 ? 120 : 200 }];

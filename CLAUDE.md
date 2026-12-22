@@ -384,7 +384,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   rafraîchi) : Activités s'en sert sans réseau. Tant qu'il en manque, la carte dit « Revenez plus tard pour avoir
   l'ensemble du catalogue de votre séjour ! » (`CatalogStatus`, page du voyage et Activités). Le serveur Overpass
   est gratuit et partagé : UNE demande à la fois, une pause entre deux, attente après un échec (30 s, 2 min,
-  10 min), jamais de boucle (`downloadTripCatalog`) ; une réponse coupée (`remark`) n'est jamais gardée. Ne part du
+  10 min), jamais de boucle (`downloadTripCatalog`) ; trois serveurs publics essayés dans l'ordre (`OVERPASS_URLS`,
+  aussi dans `scripts/web-security.mjs`), demandes légères (« visites » en quatre), une partie refusée ne bloque
+  pas les suivantes, raison du refus affichée sous la carte (`lastOverpassIssue`) ; une réponse coupée (`remark`) n'est jamais gardée. Ne part du
   téléphone que le centre de l'étape et, pour les commerces, le logement ARRONDI à ~1 km (`dailySearchPoint`) : le
   point exact reste sur le téléphone, et seuls les événements que la personne VOIT servent à trouver son logement.
   Réglages › « Catalogue du séjour » coupe le téléchargement automatique (`session.catalogAutoOff` ; un bouton

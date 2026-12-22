@@ -18,7 +18,7 @@ import {
   LEISURE_KINDS,
   mergePlaces,
   osmCacheKey,
-  OVERPASS_URL,
+  OVERPASS_URLS,
   placesFromOverpass,
   type OsmMode,
   type Place,
@@ -95,24 +95,52 @@ export async function askOverpass(
   mode: OsmMode = 'places',
   timeoutMs: number = TIMEOUT_MS,
 ): Promise<Place[] | 'offline' | 'error'> {
+  // Le premier serveur est souvent saturé : on essaie les suivants avant de renoncer.
+  let worst: 'offline' | 'error' = 'offline';
+  for (const url of OVERPASS_URLS) {
+    const answer = await askOneServer(fetcher, url, query, mode, timeoutMs);
+    if (typeof answer !== 'string') {
+      lastIssue = null;
+      return answer;
+    }
+    if (answer === 'error') worst = 'error';
+  }
+  return worst;
+}
+
+let lastIssue: string | null = null;
+/** Dernier refus d'un serveur (« overpass-api.de : 429 »), pour l'afficher derrière le « i ». `null` : tout va bien. */
+export function lastOverpassIssue(): string | null {
+  return lastIssue;
+}
+
+async function askOneServer(fetcher: Fetcher, url: string, query: string, mode: OsmMode, timeoutMs: number): Promise<Place[] | 'offline' | 'error'> {
+  const host = url.split('/')[2] ?? url;
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = setTimeout(() => controller?.abort(), timeoutMs);
   try {
-    const response = await fetcher(OVERPASS_URL, {
+    const response = await fetcher(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: `data=${encodeURIComponent(query)}`,
       signal: controller?.signal,
     });
-    if (!response.ok) return 'error';
+    if (!response.ok) {
+      lastIssue = `${host} : ${response.status}`;
+      return 'error';
+    }
     const json = await response.json();
     // Le serveur répond « 200 » même quand il s'arrête en route (délai, mémoire) : il le dit dans
     // `remark`. Une réponse coupée n'est pas une réponse : on ne la garde pas.
     const remark = (json as { remark?: unknown } | null)?.remark;
-    if (typeof remark === 'string' && /error|timed out/i.test(remark)) return 'error';
+    if (typeof remark === 'string' && /error|timed out/i.test(remark)) {
+      lastIssue = `${host} : ${remark.slice(0, 80)}`;
+      return 'error';
+    }
     return placesFromOverpass(json, mode);
   } catch {
     // Pas de réseau, serveur injoignable ou délai dépassé.
+    lastIssue = `${host} : pas de réponse`;
     return 'offline';
   } finally {
     clearTimeout(timer);

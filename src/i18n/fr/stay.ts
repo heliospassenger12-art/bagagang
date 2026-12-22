@@ -16,6 +16,7 @@ export const stay = {
     offline: 'Pas de réseau : la suite arrivera à la prochaine connexion.',
     error: 'Le serveur est occupé : la suite arrivera un peu plus tard.',
     off: 'Téléchargement automatique coupé.',
+    detail: 'Détail technique : {detail}',
     searching: 'Recherche du lieu…',
     start: 'Télécharger',
     retry: 'Réessayer',

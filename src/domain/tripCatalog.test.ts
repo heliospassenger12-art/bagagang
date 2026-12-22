@@ -65,9 +65,9 @@ function fill(state: CatalogState, tasks: readonly CatalogTask[], places: (task:
 }
 
 describe('catalogue du séjour : ce qu’on demande', () => {
-  it('visites, loisirs, stades : une seule demande ; restaurants et commerces : par cercles', () => {
-    expect(catalogBlocks('visit', 0, [])).toHaveLength(4);
-    expect(catalogBlocks('visit', 1, [])).toBeNull();
+  it('visites : quatre demandes légères ; loisirs, stades : une seule ; restaurants et commerces : par cercles', () => {
+    expect([0, 1, 2, 3].map((round) => catalogBlocks('visit', round, [])?.length)).toEqual([1, 1, 1, 1]);
+    expect(catalogBlocks('visit', 4, [])).toBeNull();
     expect(catalogBlocks('sport', 0, [])).toHaveLength(2);
     expect(catalogBlocks('sport', 1, [])).toBeNull();
     expect(catalogBlocks('fun', 1, [])).toBeNull();
