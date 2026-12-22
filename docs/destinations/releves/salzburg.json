@@ -1,0 +1,435 @@
+{
+ "key": "salzburg",
+ "name": "Salzbourg",
+ "aliases": [
+  "salzbourg",
+  "salzburg"
+ ],
+ "tz": "Europe/Vienna",
+ "center": [
+  47.8025,
+  13.0458
+ ],
+ "wikidata": "Q34713",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q206135",
+   "name": "Red Bull Arena",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 47.8168,
+   "lon": 12.9993,
+   "langs": 40,
+   "stars": 3,
+   "type": "stade de football | red bull arena",
+   "wikidataDescription": "stade de football situé à Wals-Siezenheim près de Salzbourg, Autriche",
+   "frwiki": "Red Bull Arena (Salzbourg)",
+   "image": "Logo Red Bull Arena (New York).svg",
+   "description": "La Red Bull Arena (EM-Stadion ) est un stade de football situé dans le quartier de Wals-Siezenheim, en bordure de Salzbourg, en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q679292",
+   "name": "Forteresse de Hohensalzburg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.79497,
+   "lon": 13.04726,
+   "langs": 39,
+   "stars": 3,
+   "type": "forteresse médiévale | forteresse de hohensalzburg",
+   "wikidataDescription": "forteresse médiévale en Autriche",
+   "frwiki": "Forteresse de Hohensalzburg",
+   "image": "Salzburg Festung Hohensalzburg vom Mönchsberg.jpg",
+   "description": "La forteresse de Hohensalzburg (en allemand : Festung Hohensalzburg, littéralement haute forteresse de Salzbourg) est une forteresse médiévale autrichienne située à Salzbourg au sommet de la montagne Festungsberg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q258908",
+   "name": "Cathédrale Saint-Rupert de Salzbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.7979,
+   "lon": 13.0466,
+   "langs": 35,
+   "stars": 3,
+   "type": "cathédrale | cathédrale saint-rupert de salzbourg",
+   "wikidataDescription": "cathédrale en Autriche",
+   "frwiki": "Cathédrale Saint-Rupert de Salzbourg",
+   "image": "Salzburg cathedral frontview01.jpg",
+   "description": "La cathédrale Saint-Rupert de Salzbourg (en allemand : Salzburger Dom) est une cathédrale baroque du XVIIe siècle située dans la ville de Salzbourg en Autriche. Elle est dédiée à saint Rupert de Salzbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q688546",
+   "name": "Château Mirabell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.8056,
+   "lon": 13.04194,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais | château mirabell",
+   "wikidataDescription": "palais situé à Salzbourg (Autriche)",
+   "frwiki": "Château Mirabell",
+   "image": "Salzburg - Mirabellgarten 02 - 2018-08-20.jpg",
+   "description": "Le château Mirabell (en allemand : Schloss Mirabell) est un palais de style baroque situé dans la ville de Salzbourg, en Autriche. Situé dans la vieille ville, le bâtiment est classé au patrimoine mondial de l'Unesco.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q115593",
+   "name": "Château de Hellbrunn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.7622,
+   "lon": 13.0608,
+   "langs": 19,
+   "stars": 2,
+   "type": "château autrichien | château de hellbrunn",
+   "wikidataDescription": "château autrichien",
+   "frwiki": "Château de Hellbrunn",
+   "image": "Hellbrunn Palace-Schloss Hellbrunn. Salzburg, Austria.jpg",
+   "description": "Le château de Hellbrunn (en allemand : Schloss Hellbrunn) est un château et un monument historique qui se situe au sud de Salzbourg, en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3327039",
+   "name": "Maison natale de Mozart",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.8,
+   "lon": 13.04333,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | maison natale de mozart",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Maison natale de Mozart",
+   "image": "Salzburg, Getreidegasse 9, Mozarts Geburtshaus.jpg",
+   "description": "La maison natale de Mozart (Mozarts Geburtshaus ou Hagenauerhaus, en allemand) est une maison-musée natale de Wolfgang Amadeus Mozart (1756-1791) du centre historique de Salzbourg en Autriche. Mozart y vécut jusqu'à l'age de 17 ans (en 1773).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q872639",
+   "name": "Château de Klessheim",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.81833,
+   "lon": 12.99583,
+   "langs": 13,
+   "stars": 2,
+   "type": "château autrichien | château de klessheim",
+   "wikidataDescription": "château autrichien",
+   "frwiki": "Château de Klessheim",
+   "image": "Schloss Klessheim.jpg",
+   "description": "Le château de Klessheim (en allemand : Schloss Kleßheim) est un château baroque situé dans la banlieue ouest de Salzbourg en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q875584",
+   "name": "Église de la Trinité de Salzbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.8031,
+   "lon": 13.0447,
+   "langs": 12,
+   "stars": 2,
+   "type": "église | église de la trinité de salzbourg",
+   "wikidataDescription": "église située à Salzbourg",
+   "frwiki": "Église de la Trinité de Salzbourg",
+   "image": "Salzburg Dreifaltigkeitskirche vom Mönchsberg.jpg",
+   "description": "L'église de la Trinité (Dreifaltigkeitskirche) est l'église la plus grande de la vieille ville de Salzbourg sur la rive droite de la Salzach, datant de l'époque des princes-évêques. Elle fut construite par Johann Bernhard Fischer von Erlach.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q693876",
+   "name": "Abbaye de Nonnberg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.7961,
+   "lon": 13.0517,
+   "langs": 10,
+   "stars": 2,
+   "type": "abbaye de nonnberg",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye de Nonnberg",
+   "image": "Aerial image of Nonnberg Abbey (view from the south).jpg",
+   "description": "L'abbaye de Nonnberg (littéralement « Mont-des-Nonnes ») est une abbaye de religieuses bénédictines à Salzbourg, en Autriche. Elle a été fondée vers 712 par saint Rupert de Salzbourg et sa nièce, sainte Érentrude, en fut la première abbesse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14523328",
+   "name": "Château de Leopoldskron",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.78833,
+   "lon": 13.03861,
+   "langs": 9,
+   "stars": 2,
+   "type": "château autrichien | château de leopoldskron",
+   "wikidataDescription": "château autrichien",
+   "frwiki": "Château de Leopoldskron",
+   "image": "SchlossLeopoldskronWeier (cropped).jpg",
+   "description": "Le château de Leopoldskron est un palais à Salzbourg. Avec son vaste parc du château et le paysage environnant semblable à un parc, il se situe dans l'espace vert du quartier de Riedenburg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220080",
+   "name": "Zoo de Salzbourg",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 47.75682,
+   "lon": 13.06408,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc zoologique autrichien | zoo de salzbourg",
+   "wikidataDescription": "parc zoologique autrichien",
+   "frwiki": "Zoo de Salzbourg",
+   "image": "Katta (Lemur catta) Breitmaulnashorn (Ceratotherium simum) Zoo Salzburg 2014 b.jpg",
+   "description": "Le zoo de Salzbourg (anciennement : Tiergarten Hellbrunn) est un parc zoologique situé dans le sud de la ville de Salzbourg. Aménagé comme un « géozoo », il abrite des espèces de l'Eurasie, de l'Amérique du Sud, de l'Australie et de l'Afrique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1775271",
+   "name": "Museum der Moderne Salzburg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.80077,
+   "lon": 13.0383,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | museum der moderne salzburg",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Museum der Moderne Salzburg",
+   "image": "Museum Mönchsberg 2.jpg",
+   "description": "Le musée d'Art moderne de Salzbourg (en allemand : Museum der Moderne Salzburg), situé à la ville de Salzbourg, en Autriche, est un musée d'art séparé en deux lieux : le siège principal qui a ouvert ses portes en 1983 dans le Rupertinum, un immeuble…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27342",
+   "name": "Hangar-7",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.7937,
+   "lon": 13.0073,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | hangar-7",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Hangar-7",
+   "image": "Aussenansicht red bull hangar-7 nacht.jpg",
+   "description": "Le Hangar-7 ou Red Bull Hangar-7 est un musée de l'aéronautique et de l'automobile Red Bull, inauguré en 2003, sur l'aéroport de Salzbourg-W.-A.-Mozart de Salzbourg en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1248553",
+   "name": "Residenzgalerie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.7983,
+   "lon": 13.0458,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | residenzgalerie",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Residenzgalerie",
+   "image": "2046 - Salzburg - Residenzplatz - Residenz.JPG",
+   "description": "La Residenzgalerie est un musée d'art située dans la Résidence de Salzbourg, à Salzbourg en Autriche. Sa collection comprend notamment des œuvres de Rembrandt, Carel Fabritius, Carlo Saraceni et Hieronymous II Francken.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q251538",
+   "name": "Aéroport de Salzbourg-W.-A.-Mozart",
+   "langs": 38,
+   "why": "type non retenu (aéroport desservant salzbourg | aéroport de salzbourg-w.-a.-)"
+  },
+  {
+   "qid": "Q261125",
+   "name": "Bergheim",
+   "langs": 31,
+   "why": "type non retenu (commune autrichienne | bergheim)"
+  },
+  {
+   "qid": "Q866910",
+   "name": "Union internationale de biathlon",
+   "langs": 30,
+   "why": "type non retenu (organisation internationale régissant la discipline sportive)"
+  },
+  {
+   "qid": "Q252161",
+   "name": "Elsbethen",
+   "langs": 29,
+   "why": "type non retenu (commune autrichienne | elsbethen)"
+  },
+  {
+   "qid": "Q264843",
+   "name": "Hallwang",
+   "langs": 29,
+   "why": "type non retenu (commune autrichienne | hallwang)"
+  },
+  {
+   "qid": "Q46703",
+   "name": "Académie européenne des sciences et des arts",
+   "langs": 28,
+   "why": "type non retenu (société savante internationale siégeant | académie européenn)"
+  },
+  {
+   "qid": "Q1621046",
+   "name": "Centre historique de la ville de Salzbourg",
+   "langs": 20,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q2215920",
+   "name": "Musée de Salzbourg",
+   "langs": 18,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q675735",
+   "name": "Archi-abbaye Saint-Pierre de Salzbourg",
+   "langs": 17,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q694694",
+   "name": "Gare centrale de Salzbourg",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire autrichienne | gare centrale de salzbourg)"
+  },
+  {
+   "qid": "Q688441",
+   "name": "Gaisberg",
+   "langs": 13,
+   "why": "type non retenu (montagne autrichienne | gaisberg)"
+  },
+  {
+   "qid": "Q688477",
+   "name": "Getreidegasse",
+   "langs": 13,
+   "why": "type non retenu (rue de salzbourg | getreidegasse)"
+  },
+  {
+   "qid": "Q647462",
+   "name": "Radiofabrik",
+   "langs": 12,
+   "why": "type non retenu (radio libre de salzbourg | radiofabrik)"
+  },
+  {
+   "qid": "Q1450274",
+   "name": "Église franciscaine de Salzbourg",
+   "langs": 12,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q877651",
+   "name": "Stiftskeller St. Peter",
+   "langs": 11,
+   "why": "type non retenu (stiftskeller st. peter)"
+  },
+  {
+   "qid": "Q873917",
+   "name": "Kapuzinerberg",
+   "langs": 11,
+   "why": "type non retenu (montagne autrichienne | kapuzinerberg)"
+  },
+  {
+   "qid": "Q1329815",
+   "name": "Mönchsberg",
+   "langs": 10,
+   "why": "type non retenu (montagne autrichienne | mönchsberg)"
+  },
+  {
+   "qid": "Q875360",
+   "name": "Residenzplatz",
+   "langs": 9,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q1651678",
+   "name": "Rainberg",
+   "langs": 8,
+   "why": "type non retenu (montagne autrichienne | rainberg)"
+  },
+  {
+   "qid": "Q875404",
+   "name": "Alte Residenz de Salzbourg",
+   "langs": 8,
+   "why": "doublon de Cathédrale Saint-Rupert de Salzbourg"
+  },
+  {
+   "qid": "Q669783",
+   "name": "Manège des rochers",
+   "langs": 7,
+   "why": "type non retenu (manège des rochers)"
+  },
+  {
+   "qid": "Q697752",
+   "name": "MACO",
+   "langs": 7,
+   "why": "type non retenu (maco)"
+  },
+  {
+   "qid": "Q671828",
+   "name": "Eisarena Salzbourg",
+   "langs": 7,
+   "why": "type non retenu (eisarena salzbourg)"
+  },
+  {
+   "qid": "Q1691028",
+   "name": "Théâtre d'État de Salzbourg",
+   "langs": 7,
+   "why": "doublon de Église de la Trinité de Salzbourg"
+  }
+ ]
+}

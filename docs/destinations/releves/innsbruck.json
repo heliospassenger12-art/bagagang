@@ -1,0 +1,466 @@
+{
+ "key": "innsbruck",
+ "name": "Innsbruck",
+ "aliases": [
+  "innsbruck"
+ ],
+ "tz": "Europe/Vienna",
+ "center": [
+  47.2667,
+  11.3833
+ ],
+ "wikidata": "Q1735",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q700764",
+   "name": "Château d'Ambras",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.25611,
+   "lon": 11.43444,
+   "langs": 34,
+   "stars": 3,
+   "type": "château | château d'ambras",
+   "wikidataDescription": "château à Innsbruck, Autriche",
+   "frwiki": "Château d'Ambras",
+   "image": "Chateau ambras.jpg",
+   "description": "Le château d'Ambras (en allemand : Schloss Ambras) constitue un ensemble en style Renaissance et se situe au sud d'Innsbruck en Autriche. L'histoire du château d'Ambras est liée à celle de l'archiduc d'Autriche Ferdinand II.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q700208",
+   "name": "Petit toit d'or",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.2686,
+   "lon": 11.3933,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | petit toit d'or",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Petit toit d'or",
+   "image": "2640 - Innsbruck - Goldenes Dachl.JPG",
+   "description": "Le Petit toit d'or (en allemand das Goldene Dachl) est un balcon de style gothique symbole de la ville d'Innsbruck, capitale du Tyrol autrichien. Son nom vient de son toit composé de 2657 bardeaux de cuivre dorés à l'or fin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q258578",
+   "name": "Cathédrale Saint-Jacques d'Innsbruck",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.2649,
+   "lon": 11.3942,
+   "langs": 19,
+   "stars": 2,
+   "type": "église autrichienne | cathédrale saint-jacques d'innsbruck",
+   "wikidataDescription": "église autrichienne",
+   "frwiki": "Cathédrale Saint-Jacques d'Innsbruck",
+   "image": "Cathedral of St. James Facade 1.jpg",
+   "description": "La cathédrale Saint-Jacques (en allemand : Dom zu St. Jakob) est une cathédrale catholique romaine située dans la ville d'Innsbruck en Autriche. Sa construction du XVIIIe siècle est de style baroque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q356289",
+   "name": "Hofburg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.26889,
+   "lon": 11.39444,
+   "langs": 18,
+   "stars": 2,
+   "type": "château autrichien | hofburg",
+   "wikidataDescription": "château autrichien",
+   "frwiki": "Hofburg (Innsbruck)",
+   "image": "Innsbruck royal palace.jpg",
+   "description": "La Hofburg est une ancienne résidence impériale et royale de l'Autriche-Hongrie, située dans la ville d'Innsbruck au Tyrol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1319073",
+   "name": "Alpenzoo Innsbruck",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 47.28111,
+   "lon": 11.39806,
+   "langs": 15,
+   "stars": 2,
+   "type": "parc zoologique autrichien | alpenzoo innsbruck",
+   "wikidataDescription": "parc zoologique autrichien",
+   "frwiki": "Alpenzoo Innsbruck",
+   "image": "Innsbruck-Alpenzoo-Haupteingang.JPG",
+   "description": "L'Alpenzoo Innsbruck (« zoo des Alpes » en français) est un parc zoologique autrichien situé à Innsbruck ne présentant que les animaux indigènes aux Alpes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q262306",
+   "name": "Hofkirche",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.26839,
+   "lon": 11.39525,
+   "langs": 12,
+   "stars": 2,
+   "type": "église autrichienne | hofkirche",
+   "wikidataDescription": "église autrichienne",
+   "frwiki": "Hofkirche (Innsbruck)",
+   "image": "Hofkirche Innsbruck 1.jpg",
+   "description": "La Hofkirche est une église gothique située dans la ville d'Innsbruck en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q564625",
+   "name": "Colonne Sainte Anne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.26577,
+   "lon": 11.39419,
+   "langs": 9,
+   "stars": 2,
+   "type": "colonne commémorative | colonne sainte anne",
+   "wikidataDescription": "colonne commémorative en Autriche",
+   "frwiki": "Colonne Sainte Anne",
+   "image": "Innsbruck Annasäule from c.N.jpg",
+   "description": "La colonne Sainte Anne, en allemand Annasäule, est une colonne commémorative de la ville d'Innsbruck, dans le Tyrol, en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q387643",
+   "name": "Église des Jésuites d'Innsbruck",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.2687,
+   "lon": 11.3981,
+   "langs": 9,
+   "stars": 2,
+   "type": "église autrichienne | église des jésuites d'innsbruck",
+   "wikidataDescription": "église autrichienne",
+   "frwiki": "Église des Jésuites d'Innsbruck",
+   "image": "Innsbruck Jesuitenkirche.jpg",
+   "description": "L'église de la Trinité, mieux connue sous le nom de Jesuitenkirche (église des Jésuites) est un édifice religieux catholique de style baroque sis au centre de la ville d'Innsbruck dans le Tyrol en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q874698",
+   "name": "Observatoire d'Innsbruck",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.26817,
+   "lon": 11.38083,
+   "langs": 8,
+   "stars": 2,
+   "type": "observatoire d'innsbruck",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire d'Innsbruck",
+   "image": "Hoetting-Sternwartestr15-Sternwarte.jpg",
+   "description": "L'observatoire d'Innsbruck (Universitäts-Sternwarte Innsbruck) est un observatoire astronomique qui appartient aux instituts d'astrophysique de l'université d'Innsbruck et qui en assure le fonctionnement. Il est situé à Innsbruck, en Autriche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q109658974",
+   "name": "Tiroler Landesmuseum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.26733,
+   "lon": 11.39773,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | tiroler landesmuseum",
+   "wikidataDescription": "musée à Innsbruck, en Autriche",
+   "frwiki": "Tiroler Landesmuseum",
+   "image": "IA TirolerLandesmuseum A.jpg",
+   "description": "Le Tiroler Landesmuseum, aussi appelé Ferdinandeum en l'honneur du comte Ferdinand de Tyrol, est un musée de situé à Innsbruck, en Autriche. Il a été fondé en 1823 par la Verein Tiroler Landesmuseum Ferdinandeum.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q873095",
+   "name": "Abbaye de Wilten",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.2537,
+   "lon": 11.4005,
+   "langs": 7,
+   "stars": 2,
+   "type": "église autrichienne | abbaye de wilten",
+   "wikidataDescription": "église autrichienne",
+   "frwiki": "Abbaye de Wilten",
+   "image": "Stift-Wilten.01.vm.jpg",
+   "description": "L'abbaye de Wilten est une abbaye de prémontrés située en Autriche au sud de la ville d'Innsbruck dans le quartier de Wilten.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q42880",
+   "name": "Tyrol",
+   "langs": 108,
+   "why": "type non retenu (état d'autriche | tyrol)"
+  },
+  {
+   "qid": "Q9636",
+   "name": "Jeux olympiques d'hiver de 1964",
+   "langs": 74,
+   "why": "type non retenu (édition des jo d'hiver | jeux olympiques d'hiver de 1964)"
+  },
+  {
+   "qid": "Q694434",
+   "name": "Aéroport d'Innsbruck",
+   "langs": 37,
+   "why": "type non retenu (aéroport desservant innsbruck | aéroport d'innsbruck)"
+  },
+  {
+   "qid": "Q278250",
+   "name": "Völs",
+   "langs": 33,
+   "why": "type non retenu (commune autrichienne | völs)"
+  },
+  {
+   "qid": "Q668078",
+   "name": "Rum",
+   "langs": 32,
+   "why": "type non retenu (commune autrichienne | rum)"
+  },
+  {
+   "qid": "Q670188",
+   "name": "Aldrans",
+   "langs": 32,
+   "why": "type non retenu (commune autrichienne | aldrans)"
+  },
+  {
+   "qid": "Q667639",
+   "name": "Götzens",
+   "langs": 32,
+   "why": "type non retenu (commune autrichienne | götzens)"
+  },
+  {
+   "qid": "Q474426",
+   "name": "Ampass",
+   "langs": 31,
+   "why": "type non retenu (commune autrichienne | ampass)"
+  },
+  {
+   "qid": "Q681935",
+   "name": "Natters",
+   "langs": 30,
+   "why": "type non retenu (commune autrichienne | natters)"
+  },
+  {
+   "qid": "Q525877",
+   "name": "Mutters",
+   "langs": 30,
+   "why": "type non retenu (commune autrichienne | mutters)"
+  },
+  {
+   "qid": "Q546918",
+   "name": "Sistrans",
+   "langs": 30,
+   "why": "type non retenu (commune autrichienne | sistrans)"
+  },
+  {
+   "qid": "Q672304",
+   "name": "Kolsassberg",
+   "langs": 29,
+   "why": "type non retenu (commune autrichienne | kolsassberg)"
+  },
+  {
+   "qid": "Q688344",
+   "name": "Lans",
+   "langs": 28,
+   "why": "type non retenu (commune autrichienne | lans)"
+  },
+  {
+   "qid": "Q699649",
+   "name": "Jeux paralympiques d'hiver de 1984",
+   "langs": 26,
+   "why": "type non retenu (jeux paralympiques d'hiver de 1984)"
+  },
+  {
+   "qid": "Q699653",
+   "name": "Jeux paralympiques d'hiver de 1988",
+   "langs": 24,
+   "why": "type non retenu (jeux paralympiques d'hiver de 1988)"
+  },
+  {
+   "qid": "Q672833",
+   "name": "Tremplin de Bergisel",
+   "langs": 22,
+   "why": "type non retenu (tremplin de saut | tremplin de bergisel)"
+  },
+  {
+   "qid": "Q683996",
+   "name": "Bergisel",
+   "langs": 19,
+   "why": "type non retenu (montagne des alpes | bergisel)"
+  },
+  {
+   "qid": "Q278471",
+   "name": "Diocèse d'Innsbruck",
+   "langs": 18,
+   "why": "type non retenu (diocèse catholique | diocèse d'innsbruck)"
+  },
+  {
+   "qid": "Q15264046",
+   "name": "Olympiahalle",
+   "langs": 16,
+   "why": "type non retenu (olympiahalle)"
+  },
+  {
+   "qid": "Q668727",
+   "name": "Gare centrale d'Innsbruck",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire autrichienne | gare centrale d'innsbruck)"
+  },
+  {
+   "qid": "Q875071",
+   "name": "Hafelekarspitze",
+   "langs": 12,
+   "why": "type non retenu (montagne des alpes | hafelekarspitze)"
+  },
+  {
+   "qid": "Q871994",
+   "name": "Vordere Brandjochspitze",
+   "langs": 11,
+   "why": "type non retenu (montagne du tyrol | vordere brandjochspitze)"
+  },
+  {
+   "qid": "Q1370993",
+   "name": "Hungerburgbahn",
+   "langs": 11,
+   "why": "type non retenu (hungerburgbahn)"
+  },
+  {
+   "qid": "Q684739",
+   "name": "Raiders du Tyrol",
+   "langs": 10,
+   "why": "type non retenu (raiders du tyrol)"
+  },
+  {
+   "qid": "Q877602",
+   "name": "Frau Hitt",
+   "langs": 10,
+   "why": "type non retenu (montagne des alpes | frau hitt)"
+  },
+  {
+   "qid": "Q873196",
+   "name": "Grosser Solstein",
+   "langs": 10,
+   "why": "type non retenu (montagne du tyrol | grosser solstein)"
+  },
+  {
+   "qid": "Q874662",
+   "name": "Hofgarten",
+   "langs": 10,
+   "why": "type non retenu (hofgarten)"
+  },
+  {
+   "qid": "Q1746692",
+   "name": "Kleiner Solstein",
+   "langs": 9,
+   "why": "type non retenu (montagne des alpes | kleiner solstein)"
+  },
+  {
+   "qid": "Q1619661",
+   "name": "Hintere Brandjochspitze",
+   "langs": 9,
+   "why": "type non retenu (montagne des alpes | hintere brandjochspitze)"
+  },
+  {
+   "qid": "Q1552044",
+   "name": "Hohe Warte",
+   "langs": 8,
+   "why": "type non retenu (montagne du tyrol | hohe warte)"
+  },
+  {
+   "qid": "Q695845",
+   "name": "OlympiaWorld Innsbruck",
+   "langs": 6,
+   "why": "type non retenu (complexe sportif | olympiaworld innsbruck)"
+  },
+  {
+   "qid": "Q786507",
+   "name": "Triumphpforte",
+   "langs": 6,
+   "why": "type non retenu (triumphpforte)"
+  },
+  {
+   "qid": "Q1592886",
+   "name": "Hechenberg",
+   "langs": 6,
+   "why": "type non retenu (montagne des alpes | hechenberg)"
+  },
+  {
+   "qid": "Q1390365",
+   "name": "Rumer Spitze",
+   "langs": 6,
+   "why": "type non retenu (montagne autrichienne | rumer spitze)"
+  },
+  {
+   "qid": "Q1530467",
+   "name": "Gleirschspitze",
+   "langs": 6,
+   "why": "type non retenu (montagne des alpes | gleirschspitze)"
+  },
+  {
+   "qid": "Q872489",
+   "name": "Igls",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | igls)"
+  },
+  {
+   "qid": "Q872847",
+   "name": "Piste de bobsleigh, luge et skeleton d'Igls",
+   "langs": 5,
+   "why": "type non retenu (piste de bobsleigh, luge et skeleton d'igls)"
+  },
+  {
+   "qid": "Q2055415",
+   "name": "Paschberg",
+   "langs": 5,
+   "why": "type non retenu (paschberg)"
+  },
+  {
+   "qid": "Q3162418",
+   "name": "Jardin botanique de l'université d'Innsbruck",
+   "langs": 5,
+   "why": "doublon de Observatoire d'Innsbruck"
+  }
+ ]
+}

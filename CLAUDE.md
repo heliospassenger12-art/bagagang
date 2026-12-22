@@ -346,6 +346,15 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   UN seul bouton « Créer un voyage » en haut, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
   une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).
 
+- **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : une Terre dessinée
+  (SVG, même code sur iPhone et sur le web) qu'on tourne du doigt ; villes du catalogue et idées de « Où partir ? » de
+  loin, lieux par famille de près (`FAMILY_OF_KIND`, pastilles de tri `GLOBE_FILTERS`). Contours : Natural Earth
+  (domaine public), `src/data/globe/world.ts` GÉNÉRÉ par `docs/globe/gen.py` : ne pas l'éditer à la main. Ni rues ni
+  satellite, et le dire (`globe.helpSource`) ; de très près, les côtes s'effacent (pas assez justes) et des cercles
+  donnent la distance au centre de la ville (`distanceRings`). Couleurs d'illustration dans `src/ui/globeColors.ts`.
+  Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
+  Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

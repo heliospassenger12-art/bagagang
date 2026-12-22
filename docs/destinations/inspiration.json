@@ -24,7 +24,8 @@
      "name": "Gand",
      "country": "BE",
      "wiki": "Gand",
-     "pitch": "Canaux, beffroi et château en pleine ville."
+     "pitch": "Canaux, beffroi et château en pleine ville.",
+     "file": "Graslei Ghent.jpg"
     },
     {
      "id": "cesky-krumlov",
@@ -51,8 +52,9 @@
      "id": "obidos",
      "name": "Óbidos",
      "country": "PT",
-     "wiki": "Óbidos (Portugal)",
-     "pitch": "Village blanc entouré de remparts."
+     "wiki": "Óbidos",
+     "pitch": "Village blanc entouré de remparts.",
+     "file": "Óbidos view592.jpg"
     },
     {
      "id": "ronda",
@@ -87,7 +89,8 @@
      "name": "Ksamil et la Riviera albanaise",
      "country": "AL",
      "wiki": "Ksamil",
-     "pitch": "Eau turquoise, encore peu fréquentée."
+     "pitch": "Eau turquoise, encore peu fréquentée.",
+     "file": "Ksamil - Flickr - ImogenX (2).jpg"
     },
     {
      "id": "vis",
@@ -114,8 +117,9 @@
      "id": "iles-cies",
      "name": "Îles Cíes",
      "country": "ES",
-     "wiki": "Îles Cíes",
-     "pitch": "Îles protégées de Galice, plages de sable blanc."
+     "wiki": "Îles Cies",
+     "pitch": "Îles protégées de Galice, plages de sable blanc.",
+     "file": "Las Islas Cíes.jpg"
     },
     {
      "id": "milos",
@@ -409,21 +413,24 @@
      "name": "Hvar",
      "country": "HR",
      "wiki": "Hvar",
-     "pitch": "Port animé, criques et champs de lavande."
+     "pitch": "Port animé, criques et champs de lavande.",
+     "file": "Aerial image of Hvar (view from the south).jpg"
     },
     {
      "id": "korcula",
      "name": "Korčula",
      "country": "HR",
      "wiki": "Korčula",
-     "pitch": "Vieille ville fortifiée sur la mer."
+     "pitch": "Vieille ville fortifiée sur la mer.",
+     "file": "Korčula Old Town, Croatia (2024).jpg"
     },
     {
      "id": "ile-de-skye",
      "name": "Île de Skye",
      "country": "GB",
      "wiki": "Île de Skye",
-     "pitch": "Paysages sauvages d’Écosse."
+     "pitch": "Paysages sauvages d’Écosse.",
+     "file": "The Old Man of Storr - geograph.org.uk - 88057.jpg"
     },
     {
      "id": "belle-ile-en-mer",
@@ -436,8 +443,9 @@
      "id": "la-palma",
      "name": "La Palma",
      "country": "ES",
-     "wiki": "La Palma",
-     "pitch": "Île verte des Canaries, randonnée et ciel étoilé."
+     "wiki": "La Palma (îles Canaries)",
+     "pitch": "Île verte des Canaries, randonnée et ciel étoilé.",
+     "file": "Caldera de Taburiente MichaD.jpg"
     },
     {
      "id": "gotland",
@@ -472,7 +480,8 @@
      "name": "Matera",
      "country": "IT",
      "wiki": "Matera",
-     "pitch": "Ville troglodyte."
+     "pitch": "Ville troglodyte.",
+     "file": "Matera boenisch nov 2005.jpg"
     },
     {
      "id": "meteores",
@@ -563,14 +572,16 @@
      "name": "Anneau du Kerry",
      "country": "IE",
      "wiki": "Anneau du Kerry",
-     "pitch": "Route côtière du sud-ouest."
+     "pitch": "Route côtière du sud-ouest.",
+     "file": "Ladies View in Summer Kerry Ireland.jpg"
     },
     {
      "id": "chaussee-des-geants",
      "name": "Chaussée des Géants",
      "country": "GB",
      "wiki": "Chaussée des Géants",
-     "pitch": "Colonnes de basalte en Irlande du Nord."
+     "pitch": "Colonnes de basalte en Irlande du Nord.",
+     "file": "Giant's Causeway (36834542085).jpg"
     },
     {
      "id": "snowdonia",
@@ -611,8 +622,10 @@
      "id": "soca",
      "name": "Vallée de la Soča",
      "country": "SI",
-     "wiki": "Soča",
-     "pitch": "Rivière émeraude, sports d’eau vive."
+     "wiki": "Isonzo",
+     "pitch": "Rivière émeraude, sports d’eau vive.",
+     "pointFrom": "Bovec",
+     "file": "Bovec Bavški Grintavec Obere Soča 17072018 3957.jpg"
     }
    ]
   },
@@ -647,7 +660,9 @@
      "name": "Vallée du Douro",
      "country": "PT",
      "wiki": "Région viticole du Haut-Douro",
-     "pitch": "Vignes en terrasses au-dessus du fleuve."
+     "pitch": "Vignes en terrasses au-dessus du fleuve.",
+     "file": "Douro river at Pinhão 74.jpg",
+     "pointFrom": "Peso da Régua"
     },
     {
      "id": "langhe",
@@ -660,8 +675,9 @@
      "id": "assise",
      "name": "Ombrie : Assise et Pérouse",
      "country": "IT",
-     "wiki": "Assise",
-     "pitch": "Collines et villes médiévales."
+     "wiki": "Assise (Italie)",
+     "pitch": "Collines et villes médiévales.",
+     "file": "Assisi panorama.jpg"
     },
     {
      "id": "alberobello",

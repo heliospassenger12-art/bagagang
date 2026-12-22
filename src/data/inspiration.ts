@@ -30,6 +30,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "--sinava-- from Berlin",
      "license": "CC BY 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:View_of_%C3%89glise_Saint-Martin_(43833049001).jpg"
+    },
+    "point": {
+     "latitude": 48.081,
+     "longitude": 7.355
     }
    },
    {
@@ -44,6 +48,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Yves LC",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Annecy-palais2.jpg"
+    },
+    "point": {
+     "latitude": 45.899,
+     "longitude": 6.129
     }
    },
    {
@@ -51,7 +59,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Gand",
     "country": "Belgique",
     "pitch": "Canaux, beffroi et château en pleine ville.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Graslei_Ghent.jpg/960px-Graslei_Ghent.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Martinvl",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Graslei_Ghent.jpg"
+    },
+    "point": {
+     "latitude": 51.054,
+     "longitude": 3.725
+    }
    },
    {
     "id": "cesky-krumlov",
@@ -65,6 +84,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Xth-Floor",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov,_historick%C3%A9_j%C3%A1dro.jpg"
+    },
+    "point": {
+     "latitude": 48.811,
+     "longitude": 14.315
     }
    },
    {
@@ -79,6 +102,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "C.Stadler/Bwag",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG"
+    },
+    "point": {
+     "latitude": 47.556,
+     "longitude": 13.647
     }
    },
    {
@@ -93,6 +120,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Kent Wang",
      "license": "CC BY 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Nacional_de_Sintra_from_above_74.jpg"
+    },
+    "point": {
+     "latitude": 38.797,
+     "longitude": -9.39
     }
    },
    {
@@ -100,7 +131,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Óbidos",
     "country": "Portugal",
     "pitch": "Village blanc entouré de remparts.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%C3%93bidos_view592.jpg/960px-%C3%93bidos_view592.jpg",
+     "width": 960,
+     "height": 640,
+     "author": "Lacobrigo",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:%C3%93bidos_view592.jpg"
+    },
+    "point": {
+     "latitude": 39.362,
+     "longitude": -9.157
+    }
    },
    {
     "id": "ronda",
@@ -114,6 +156,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "kallerna",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Ronda_aerial.jpg"
+    },
+    "point": {
+     "latitude": 36.737,
+     "longitude": -5.165
     }
    },
    {
@@ -128,6 +174,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Berthold Werner",
      "license": "Public domain",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rothenburg_BW_4.JPG"
+    },
+    "point": {
+     "latitude": 49.377,
+     "longitude": 10.179
     }
    },
    {
@@ -142,6 +192,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Bert Knot",
      "license": "CC BY-SA 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Giethoorn_Netherlands_flckr03.jpg"
+    },
+    "point": {
+     "latitude": 52.74,
+     "longitude": 6.077
     }
    }
   ]
@@ -151,12 +205,12 @@ export const INSPIRATION: readonly InspirationTheme[] = [
   "title": "Mer et plages moins connues",
   "icon": "sunny-outline",
   "cover": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Aerial_image_of_Vis_%28view_from_the_southwest%29.jpg/960px-Aerial_image_of_Vis_%28view_from_the_southwest%29.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ksamil_-_Flickr_-_ImogenX_%282%29.jpg/960px-Ksamil_-_Flickr_-_ImogenX_%282%29.jpg",
    "width": 960,
-   "height": 438,
-   "author": "Carsten Steger",
-   "license": "CC BY-SA 4.0",
-   "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Vis_(view_from_the_southwest).jpg"
+   "height": 720,
+   "author": "ImogenX",
+   "license": "CC BY 2.0",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Ksamil_-_Flickr_-_ImogenX_(2).jpg"
   },
   "destinations": [
    {
@@ -164,7 +218,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Ksamil et la Riviera albanaise",
     "country": "Albanie",
     "pitch": "Eau turquoise, encore peu fréquentée.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ksamil_-_Flickr_-_ImogenX_%282%29.jpg/960px-Ksamil_-_Flickr_-_ImogenX_%282%29.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "ImogenX",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ksamil_-_Flickr_-_ImogenX_(2).jpg"
+    },
+    "point": {
+     "latitude": 39.77,
+     "longitude": 20.004
+    }
    },
    {
     "id": "vis",
@@ -178,6 +243,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Carsten Steger",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Vis_(view_from_the_southwest).jpg"
+    },
+    "point": {
+     "latitude": 43.042,
+     "longitude": 16.152
     }
    },
    {
@@ -192,6 +261,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "CorreiaPM",
      "license": "Public domain",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Carrasqueira.JPG"
+    },
+    "point": {
+     "latitude": 38.379,
+     "longitude": -8.785
     }
    },
    {
@@ -206,6 +279,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Anthiro 57",
      "license": "CC BY-SA 3.0 es",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Cadaques_Pueblo_Marinero.JPG"
+    },
+    "point": {
+     "latitude": 42.289,
+     "longitude": 3.278
     }
    },
    {
@@ -213,7 +290,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Îles Cíes",
     "country": "Espagne",
     "pitch": "Îles protégées de Galice, plages de sable blanc.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Las_Islas_C%C3%ADes.jpg/960px-Las_Islas_C%C3%ADes.jpg",
+     "width": 960,
+     "height": 636,
+     "author": "Luis Cayola",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Las_Islas_C%C3%ADes.jpg"
+    },
+    "point": {
+     "latitude": 42.233,
+     "longitude": -8.9
+    }
    },
    {
     "id": "milos",
@@ -227,6 +315,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Oliwan",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Milos-4.jpg"
+    },
+    "point": {
+     "latitude": 36.688,
+     "longitude": 24.433
     }
    },
    {
@@ -241,6 +333,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Rol1000",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Naxos-port.JPG"
+    },
+    "point": {
+     "latitude": 37.083,
+     "longitude": 25.467
     }
    },
    {
@@ -255,6 +351,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "ParisTaras",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Polignano_a_mare_-Lama_Monachile.jpg"
+    },
+    "point": {
+     "latitude": 40.996,
+     "longitude": 17.22
     }
    },
    {
@@ -269,6 +369,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Carsten Steger",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Bonifacio_(view_from_the_southwest).jpg"
+    },
+    "point": {
+     "latitude": 41.388,
+     "longitude": 9.161
     }
    },
    {
@@ -283,6 +387,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Fabian Hurst",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Formentera_es_Mirador.jpg"
+    },
+    "point": {
+     "latitude": 38.7,
+     "longitude": 1.45
     }
    }
   ]
@@ -312,6 +420,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Chensiyuan",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:1_dolomites_santa_magdalena_2024_val_di_funes.jpg"
+    },
+    "point": {
+     "latitude": 46.613,
+     "longitude": 12.163
     }
    },
    {
@@ -326,6 +438,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Tiia Monto",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Chamonix_-_Arve_river.jpg"
+    },
+    "point": {
+     "latitude": 45.922,
+     "longitude": 6.869
     }
    },
    {
@@ -340,6 +456,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "chensiyuan",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:1_zermatt_night_2012.jpg"
+    },
+    "point": {
+     "latitude": 46.019,
+     "longitude": 7.746
     }
    },
    {
@@ -354,6 +474,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Paebi",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Interlaken01.JPG"
+    },
+    "point": {
+     "latitude": 46.687,
+     "longitude": 7.865
     }
    },
    {
@@ -368,6 +492,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Carsten Steger",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Lake_Bled_(view_from_the_southwest).jpg"
+    },
+    "point": {
+     "latitude": 46.364,
+     "longitude": 14.095
     }
    },
    {
@@ -382,6 +510,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Maksym Kozlenko",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:2018-07-03_Zakopane_from_air_05.jpg"
+    },
+    "point": {
+     "latitude": 49.299,
+     "longitude": 19.952
     }
    },
    {
@@ -396,6 +528,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "No machine-readable author provided. Jlgolis~commonswiki assumed (based on copy…",
      "license": "CC BY-SA 2.5",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Lamedo.jpg"
+    },
+    "point": {
+     "latitude": 43.2,
+     "longitude": -4.8
     }
    },
    {
@@ -410,6 +546,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Michael Tyler",
      "license": "CC BY-SA 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Durmitor_national_park_montenegro.jpg"
+    },
+    "point": {
+     "latitude": 43.133,
+     "longitude": 19.017
     }
    },
    {
@@ -424,6 +564,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Pablo BM from London, England",
      "license": "CC BY 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Plitvice_Lakes_National_Park_(2).jpg"
+    },
+    "point": {
+     "latitude": 44.88,
+     "longitude": 15.616
     }
    },
    {
@@ -438,6 +582,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Mænsard vokser",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Como_Lake_(Lago_di_Como),_seen_from_the_mountain_Monte_Grona_-_Plesio_(Como)_2015-10-25.JPG"
+    },
+    "point": {
+     "latitude": 46,
+     "longitude": 9.267
     }
    }
   ]
@@ -467,6 +615,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Svein-Magne Tunli - tunliweb.no",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Tromso_Troms%C3%B8_Norway_tunliweb_02.jpg"
+    },
+    "point": {
+     "latitude": 69.65,
+     "longitude": 18.957
     }
    },
    {
@@ -481,6 +633,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Lukas Beck",
      "license": "CC BY 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg"
+    },
+    "point": {
+     "latitude": 68.333,
+     "longitude": 14.666
     }
    },
    {
@@ -495,6 +651,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "MattiKSinisalo at Finnish Wikipedia",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rovaniemi_06101999_rescanned.jpg"
+    },
+    "point": {
+     "latitude": 66.503,
+     "longitude": 25.728
     }
    },
    {
@@ -509,6 +669,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Copernicus Sentinel-2, ESA",
      "license": "CC BY-SA 3.0 igo",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Faroe_Islands_by_Sentinel-2.jpg"
+    },
+    "point": {
+     "latitude": 61.97,
+     "longitude": -6.844
     }
    },
    {
@@ -523,6 +687,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Vista_de_%C3%85lesund_desde_Aksla,_Noruega,_2019-09-01,_DD_16.jpg"
+    },
+    "point": {
+     "latitude": 62.471,
+     "longitude": 6.154
     }
    },
    {
@@ -537,6 +705,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Diego Delso",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Fiordo_de_Geiranger_desde_Flydalsjuvet,_Noruega,_2019-09-07,_DD_61.jpg"
+    },
+    "point": {
+     "latitude": 62.094,
+     "longitude": 7.081
     }
    },
    {
@@ -551,6 +723,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Stefan Krause, Germany",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Preikestolen_Norge.jpg"
+    },
+    "point": {
+     "latitude": 58.987,
+     "longitude": 6.187
     }
    },
    {
@@ -565,6 +741,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "q8",
      "license": "CC BY-SA 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Abiskoj%C3%A5kka.jpg"
+    },
+    "point": {
+     "latitude": 68.324,
+     "longitude": 18.681
     }
    },
    {
@@ -579,6 +759,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Gerd Eichmann",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Akureyri-08-Panorama-2018-gje.jpg"
+    },
+    "point": {
+     "latitude": 65.684,
+     "longitude": -18.088
     }
    },
    {
@@ -593,6 +777,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Per Harald Olsen – User Perhols on no.wikipedia",
      "license": "CC BY 2.5",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Prins-karls-forrland_pho.jpg"
+    },
+    "point": {
+     "latitude": 78.157,
+     "longitude": 15.864
     }
    }
   ]
@@ -622,6 +810,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Tuxyso",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Innenstadt_Leipzig_mit_Thomaskirche_von_Panorama_Tower_2013.jpg"
+    },
+    "point": {
+     "latitude": 51.341,
+     "longitude": 12.375
     }
    },
    {
@@ -636,6 +828,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Hrs Poland",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rynek_Starego_Miasta_We_Wroclawiu_(152991773).jpeg"
+    },
+    "point": {
+     "latitude": 51.11,
+     "longitude": 17.032
     }
    },
    {
@@ -650,6 +846,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Harold",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0t%C3%BD%C5%99ice,_Pra%C5%BE%C3%A1kova,_v%C3%BDhled_z_AZ_Toweru_(2013-05-22;_28).jpg"
+    },
+    "point": {
+     "latitude": 49.195,
+     "longitude": 16.608
     }
    },
    {
@@ -664,6 +864,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Ilia Markov from Sofia, Bulgaria",
      "license": "CC BY-SA 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Plovdiv_view.jpg"
+    },
+    "point": {
+     "latitude": 42.142,
+     "longitude": 24.741
     }
    },
    {
@@ -678,6 +882,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Aisano",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Hermannstadt,_Gro%C3%9Fer_Ring_2011a.jpeg"
+    },
+    "point": {
+     "latitude": 45.8,
+     "longitude": 24.15
     }
    },
    {
@@ -692,6 +900,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Constantin Barbu",
      "license": "CC BY 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Brasov,_Piata_Sfatului.jpg"
+    },
+    "point": {
+     "latitude": 45.652,
+     "longitude": 25.611
     }
    },
    {
@@ -706,6 +918,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "A.Savin",
      "license": "FAL",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg"
+    },
+    "point": {
+     "latitude": 58.38,
+     "longitude": 26.723
     }
    },
    {
@@ -720,6 +936,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Ralf Roletschek",
      "license": "CC BY-SA 3.0 at",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg"
+    },
+    "point": {
+     "latitude": 47.071,
+     "longitude": 15.439
     }
    },
    {
@@ -734,6 +954,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Nick Savchenko from Kiev, Ukraine",
      "license": "CC BY-SA 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Trieste_(28766391880).jpg"
+    },
+    "point": {
+     "latitude": 45.65,
+     "longitude": 13.77
     }
    },
    {
@@ -748,6 +972,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Julian Nyča",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG"
+    },
+    "point": {
+     "latitude": 43.856,
+     "longitude": 18.413
     }
    }
   ]
@@ -777,6 +1005,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Lacobrigo",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Lagoa_das_Sete_Cidades3.jpg"
+    },
+    "point": {
+     "latitude": 37.8,
+     "longitude": -25.5
     }
    },
    {
@@ -791,6 +1023,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "This image was taken by the NASA Expedition 17 crew.",
      "license": "Public domain",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Aeolian_Islands.jpg"
+    },
+    "point": {
+     "latitude": 38.497,
+     "longitude": 14.936
     }
    },
    {
@@ -798,21 +1034,54 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Hvar",
     "country": "Croatie",
     "pitch": "Port animé, criques et champs de lavande.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Aerial_image_of_Hvar_%28view_from_the_south%29.jpg/960px-Aerial_image_of_Hvar_%28view_from_the_south%29.jpg",
+     "width": 960,
+     "height": 587,
+     "author": "Carsten Steger",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Hvar_(view_from_the_south).jpg"
+    },
+    "point": {
+     "latitude": 43.15,
+     "longitude": 16.75
+    }
    },
    {
     "id": "korcula",
     "name": "Korčula",
     "country": "Croatie",
     "pitch": "Vieille ville fortifiée sur la mer.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kor%C4%8Dula_Old_Town%2C_Croatia_%282024%29.jpg/960px-Kor%C4%8Dula_Old_Town%2C_Croatia_%282024%29.jpg",
+     "width": 960,
+     "height": 740,
+     "author": "Quintin Soloviev",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Kor%C4%8Dula_Old_Town,_Croatia_(2024).jpg"
+    },
+    "point": {
+     "latitude": 42.95,
+     "longitude": 16.9
+    }
    },
    {
     "id": "ile-de-skye",
     "name": "Île de Skye",
     "country": "Royaume-Uni",
     "pitch": "Paysages sauvages d’Écosse.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/The_Old_Man_of_Storr_-_geograph.org.uk_-_88057.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Nigel Homer",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:The_Old_Man_of_Storr_-_geograph.org.uk_-_88057.jpg"
+    },
+    "point": {
+     "latitude": 57.35,
+     "longitude": -6.3
+    }
    },
    {
     "id": "belle-ile-en-mer",
@@ -826,6 +1095,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Adam Cli",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:ArGerveur.jpg"
+    },
+    "point": {
+     "latitude": 47.333,
+     "longitude": -3.187
     }
    },
    {
@@ -833,7 +1106,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "La Palma",
     "country": "Espagne",
     "pitch": "Île verte des Canaries, randonnée et ciel étoilé.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Caldera_de_Taburiente_MichaD.jpg/960px-Caldera_de_Taburiente_MichaD.jpg",
+     "width": 960,
+     "height": 402,
+     "author": "Michael Apel",
+     "license": "CC BY-SA 3.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Caldera_de_Taburiente_MichaD.jpg"
+    },
+    "point": {
+     "latitude": 28.66,
+     "longitude": -17.86
+    }
    },
    {
     "id": "gotland",
@@ -847,6 +1131,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Schorle",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Helgumannen_(2)_hq.JPG"
+    },
+    "point": {
+     "latitude": 57.5,
+     "longitude": 18.55
     }
    },
    {
@@ -861,6 +1149,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Kent Madsen",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Wybrze%C5%BCe_Bornholmu_Cropped.jpg"
+    },
+    "point": {
+     "latitude": 55.125,
+     "longitude": 14.917
     }
    },
    {
@@ -875,6 +1167,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Jamiethearcher at English Wikipedia",
      "license": "Public domain",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Procida1.jpg"
+    },
+    "point": {
+     "latitude": 40.761,
+     "longitude": 14.019
     }
    }
   ]
@@ -884,12 +1180,12 @@ export const INSPIRATION: readonly InspirationTheme[] = [
   "title": "Voyages dans l’histoire",
   "icon": "library-outline",
   "cover": {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mystic_land_METEORA.jpg/960px-Mystic_land_METEORA.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Matera_boenisch_nov_2005.jpg/960px-Matera_boenisch_nov_2005.jpg",
    "width": 960,
-   "height": 640,
-   "author": "Ioannis Ioannidis",
-   "license": "CC BY-SA 4.0",
-   "pageUrl": "https://commons.wikimedia.org/wiki/File:Mystic_land_METEORA.jpg"
+   "height": 720,
+   "author": "Bönisch",
+   "license": "CC BY-SA 2.0 de",
+   "pageUrl": "https://commons.wikimedia.org/wiki/File:Matera_boenisch_nov_2005.jpg"
   },
   "destinations": [
    {
@@ -897,7 +1193,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Matera",
     "country": "Italie",
     "pitch": "Ville troglodyte.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Matera_boenisch_nov_2005.jpg/960px-Matera_boenisch_nov_2005.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Bönisch",
+     "license": "CC BY-SA 2.0 de",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Matera_boenisch_nov_2005.jpg"
+    },
+    "point": {
+     "latitude": 40.667,
+     "longitude": 16.6
+    }
    },
    {
     "id": "meteores",
@@ -911,6 +1218,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Ioannis Ioannidis",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Mystic_land_METEORA.jpg"
+    },
+    "point": {
+     "latitude": 39.712,
+     "longitude": 21.627
     }
    },
    {
@@ -925,6 +1236,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Helen Simonsson",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Delfi_Apollons_tempel.jpg"
+    },
+    "point": {
+     "latitude": 38.483,
+     "longitude": 22.5
     }
    },
    {
@@ -939,6 +1254,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Jondu11",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Cit%C3%A9_de_Carcassonne.jpg"
+    },
+    "point": {
+     "latitude": 43.206,
+     "longitude": 2.364
     }
    },
    {
@@ -953,6 +1272,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Diliff",
      "license": "Public domain",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Mont_St_Michel_3,_Brittany,_France_-_July_2011.jpg"
+    },
+    "point": {
+     "latitude": 48.636,
+     "longitude": -1.51
     }
    },
    {
@@ -967,6 +1290,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Dmitry Dzhus from London",
      "license": "CC BY 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Toledo_(37737041515).jpg"
+    },
+    "point": {
+     "latitude": 39.867,
+     "longitude": -4.033
     }
    },
    {
@@ -981,6 +1308,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Carlos Delgado",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Segovia_-_02_edited.jpg"
+    },
+    "point": {
+     "latitude": 40.948,
+     "longitude": -4.118
     }
    },
    {
@@ -995,6 +1326,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Kent Wang",
      "license": "CC BY 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Templo_Romano_de_%C3%89vora_from_the_northwest_80.jpg"
+    },
+    "point": {
+     "latitude": 38.572,
+     "longitude": -7.907
     }
    },
    {
@@ -1009,6 +1344,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Raboe001",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Bath_Somerset_2023_-City-_by-RaBoe_055.jpg"
+    },
+    "point": {
+     "latitude": 51.381,
+     "longitude": -2.36
     }
    },
    {
@@ -1023,6 +1362,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Etrusko25",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Mangalem.jpg"
+    },
+    "point": {
+     "latitude": 40.705,
+     "longitude": 19.95
     }
    }
   ]
@@ -1052,6 +1395,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Original uploader was StaraBlazkova at cs.wikipedia",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Pohled_na_Highlands.jpg"
+    },
+    "point": {
+     "latitude": 57.12,
+     "longitude": -4.71
     }
    },
    {
@@ -1066,6 +1413,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Calum Hutchinson",
      "license": "CC BY-SA 2.5",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Conamara,_Ireland.jpg"
+    },
+    "point": {
+     "latitude": 53.5,
+     "longitude": -9.75
     }
    },
    {
@@ -1073,14 +1424,36 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Anneau du Kerry",
     "country": "Irlande",
     "pitch": "Route côtière du sud-ouest.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ladies_View_in_Summer_Kerry_Ireland.jpg",
+     "width": 960,
+     "height": 960,
+     "author": "Irish Fireside",
+     "license": "CC BY-SA 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Ladies_View_in_Summer_Kerry_Ireland.jpg"
+    },
+    "point": {
+     "latitude": 51.949,
+     "longitude": -9.918
+    }
    },
    {
     "id": "chaussee-des-geants",
     "name": "Chaussée des Géants",
     "country": "Royaume-Uni",
     "pitch": "Colonnes de basalte en Irlande du Nord.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Giant%27s_Causeway_%2836834542085%29.jpg/960px-Giant%27s_Causeway_%2836834542085%29.jpg",
+     "width": 960,
+     "height": 648,
+     "author": "Lindy Buckley from Nanjing, China",
+     "license": "CC BY 2.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_(36834542085).jpg"
+    },
+    "point": {
+     "latitude": 55.241,
+     "longitude": -6.512
+    }
    },
    {
     "id": "snowdonia",
@@ -1094,6 +1467,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Mazaruni",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Gaeaf_yr_Wyddfa.jpg"
+    },
+    "point": {
+     "latitude": 52.9,
+     "longitude": -3.85
     }
    },
    {
@@ -1108,6 +1485,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Tom Corser",
      "license": "CC BY-SA 2.0 uk",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Lands_End,_Cape_Cornwall,_Brisons_-_aerial_photo.jpg"
+    },
+    "point": {
+     "latitude": 50.3,
+     "longitude": -4.9
     }
    },
    {
@@ -1122,6 +1503,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Stefan Karl",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Blick_ins_Renchtal.JPG"
+    },
+    "point": {
+     "latitude": 48.3,
+     "longitude": 8.15
     }
    },
    {
@@ -1136,6 +1521,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "T. Ermer",
      "license": "CC BY-SA 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Falkenstein.jpg"
+    },
+    "point": {
+     "latitude": 50.92,
+     "longitude": 14.143
     }
    },
    {
@@ -1150,6 +1539,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "kallerna",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Verdon_Gorge_1.jpg"
+    },
+    "point": {
+     "latitude": 43.738,
+     "longitude": 6.364
     }
    },
    {
@@ -1157,7 +1550,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Vallée de la Soča",
     "country": "Slovénie",
     "pitch": "Rivière émeraude, sports d’eau vive.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Bovec_Bav%C5%A1ki_Grintavec_Obere_So%C4%8Da_17072018_3957.jpg/960px-Bovec_Bav%C5%A1ki_Grintavec_Obere_So%C4%8Da_17072018_3957.jpg",
+     "width": 960,
+     "height": 641,
+     "author": "Johann Jaritz",
+     "license": "CC BY-SA 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Bovec_Bav%C5%A1ki_Grintavec_Obere_So%C4%8Da_17072018_3957.jpg"
+    },
+    "point": {
+     "latitude": 46.338,
+     "longitude": 13.552
+    }
    }
   ]
  },
@@ -1186,6 +1590,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Stefan Bauer, http://www.ferras.at",
      "license": "CC BY-SA 2.5",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Hostel_Dieu_Beaune.jpg"
+    },
+    "point": {
+     "latitude": 47.024,
+     "longitude": 4.839
     }
    },
    {
@@ -1200,6 +1608,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Didier Descouens",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Panorama_de_Saint_Emilion_De_la_tour_du_roi_2_-_Gironde.jpg"
+    },
+    "point": {
+     "latitude": 44.894,
+     "longitude": -0.156
     }
    },
    {
@@ -1214,6 +1626,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Paris91 (compilation); for proper author attribution, see source images.",
      "license": "CC0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Collage_Reims.jpg"
+    },
+    "point": {
+     "latitude": 49.265,
+     "longitude": 4.029
     }
    },
    {
@@ -1221,7 +1637,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Vallée du Douro",
     "country": "Portugal",
     "pitch": "Vignes en terrasses au-dessus du fleuve.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Douro_river_at_Pinh%C3%A3o_74.jpg/960px-Douro_river_at_Pinh%C3%A3o_74.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Kent Wang",
+     "license": "CC BY 4.0",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Douro_river_at_Pinh%C3%A3o_74.jpg"
+    },
+    "point": {
+     "latitude": 41.163,
+     "longitude": -7.789
+    }
    },
    {
     "id": "langhe",
@@ -1235,6 +1662,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Phalaenopsis Aphrodite from Italy",
      "license": "CC BY 2.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Langhe.jpg"
+    },
+    "point": {
+     "latitude": 44.609,
+     "longitude": 7.964
     }
    },
    {
@@ -1242,7 +1673,18 @@ export const INSPIRATION: readonly InspirationTheme[] = [
     "name": "Ombrie : Assise et Pérouse",
     "country": "Italie",
     "pitch": "Collines et villes médiévales.",
-    "photo": null
+    "photo": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Assisi_panorama.jpg/960px-Assisi_panorama.jpg",
+     "width": 960,
+     "height": 720,
+     "author": "Gunnar Bach Pedersen",
+     "license": "Public domain",
+     "pageUrl": "https://commons.wikimedia.org/wiki/File:Assisi_panorama.jpg"
+    },
+    "point": {
+     "latitude": 43.071,
+     "longitude": 12.615
+    }
    },
    {
     "id": "alberobello",
@@ -1256,6 +1698,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "ParisTaras",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Alberobello_con_il_drone.jpg"
+    },
+    "point": {
+     "latitude": 40.784,
+     "longitude": 17.237
     }
    },
    {
@@ -1270,6 +1716,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Gurrea",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Balsa_de_Medrano.jpg"
+    },
+    "point": {
+     "latitude": 42.25,
+     "longitude": -2.5
     }
    },
    {
@@ -1284,6 +1734,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Gilbert Bochenek",
      "license": "CC BY 3.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Sarlat-la-Can%C3%A9da-Place.jpg"
+    },
+    "point": {
+     "latitude": 44.89,
+     "longitude": 1.217
     }
    },
    {
@@ -1298,6 +1752,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "C.Stadler/Bwag",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Wachau_(2).JPG"
+    },
+    "point": {
+     "latitude": 48.364,
+     "longitude": 15.434
     }
    }
   ]
@@ -1327,6 +1785,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Ramirez",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+    },
+    "point": {
+     "latitude": 43.344,
+     "longitude": 17.808
     }
    },
    {
@@ -1341,6 +1803,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "kallerna",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Ohrid_from_Samuel%27s_Fortress_2.jpg"
+    },
+    "point": {
+     "latitude": 41.117,
+     "longitude": 20.802
     }
    },
    {
@@ -1355,6 +1821,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Liridon",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Kisha_e_Thethit_-_2018_(8).jpg"
+    },
+    "point": {
+     "latitude": 42.396,
+     "longitude": 19.774
     }
    },
    {
@@ -1369,6 +1839,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Marcin Konsek",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:2011_Prizren,_Meczet_Sinana_Paszy_04.JPG"
+    },
+    "point": {
+     "latitude": 42.23,
+     "longitude": 20.74
     }
    },
    {
@@ -1383,6 +1857,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Isiwal",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Piran_old_town.jpg"
+    },
+    "point": {
+     "latitude": 45.527,
+     "longitude": 13.569
     }
    },
    {
@@ -1397,6 +1875,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Florian Hirzinger - http://www.fh-ap.com",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Rovinj,_Croatia.jpg"
+    },
+    "point": {
+     "latitude": 45.083,
+     "longitude": 13.633
     }
    },
    {
@@ -1411,6 +1893,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "A.Savin",
      "license": "FAL",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Curonian_Spit_NP_05-2017_img15_Epha_Dune.jpg"
+    },
+    "point": {
+     "latitude": 55.274,
+     "longitude": 20.971
     }
    },
    {
@@ -1425,6 +1911,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "European Space Agency",
      "license": "Attribution",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Danube_Delta_ESA23450088.jpeg"
+    },
+    "point": {
+     "latitude": 45.2,
+     "longitude": 29.5
     }
    },
    {
@@ -1439,6 +1929,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "User:New2022",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:Civita_(Bagnoregio)_-_Panorama.jpg"
+    },
+    "point": {
+     "latitude": 42.628,
+     "longitude": 12.114
     }
    },
    {
@@ -1453,6 +1947,10 @@ export const INSPIRATION: readonly InspirationTheme[] = [
      "author": "Commonists",
      "license": "CC BY-SA 4.0",
      "pageUrl": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Titano_-_San_Marino.jpg"
+    },
+    "point": {
+     "latitude": 43.933,
+     "longitude": 12.467
     }
    }
   ]

@@ -14,6 +14,8 @@ export interface InspirationDestination {
   pitch: string;
   /** Photo libre (Wikimedia Commons, créditée) ; `null` = icône. */
   photo: PlacePhoto | null;
+  /** Où c'est (fiche Wikidata), pour le globe ; `null` ou absent = pas d'épingle. */
+  point?: { latitude: number; longitude: number } | null;
 }
 
 export interface InspirationTheme {

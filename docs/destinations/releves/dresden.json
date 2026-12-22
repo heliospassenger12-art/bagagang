@@ -1,0 +1,574 @@
+{
+ "key": "dresden",
+ "name": "Dresde",
+ "aliases": [
+  "dresde",
+  "dresden"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  51.05,
+  13.7333
+ ],
+ "wikidata": "Q1731",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q157229",
+   "name": "Église Notre-Dame de Dresde",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.05188,
+   "lon": 13.74153,
+   "langs": 46,
+   "stars": 3,
+   "type": "église allemande | église notre-dame de dresde",
+   "wikidataDescription": "église allemande située à Dresde",
+   "frwiki": "Église Notre-Dame de Dresde",
+   "image": "Dresden Germany Exterior-of-Frauenkirche-05.jpg",
+   "description": "L'église Notre-Dame de Dresde (Dresdner Frauenkirche en allemand) est une église luthérienne de Dresde, œuvre de l'architecte George Bähr, commencée en 1726 et achevée en 1743. On l'a considérée comme une des plus belles églises luthériennes d'Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q155107",
+   "name": "Zwinger",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.0531,
+   "lon": 13.7339,
+   "langs": 41,
+   "stars": 3,
+   "type": "palais allemand | zwinger",
+   "wikidataDescription": "Palais allemand",
+   "frwiki": "Zwinger",
+   "image": "2006-07-30 Zwinger dresden2 (cropped sky).jpg",
+   "description": "Le Zwinger est un palais baroque situé à Dresde, en Allemagne. Monument architectural parmi les plus importants de la ville, il est aujourd'hui devenu un musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4890",
+   "name": "Gemäldegalerie Alte Meister",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.05338,
+   "lon": 13.73466,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée d'art | gemäldegalerie alte meister",
+   "wikidataDescription": "musée d'art à Dresde",
+   "frwiki": "Gemäldegalerie Alte Meister",
+   "image": "Dresden-Zwinger-Courtyard.11.JPG",
+   "description": "La Gemäldegalerie Alte Meister (Galerie de Peinture des Vieux Maîtres) est un musée d'art des Collections nationales de Dresde situé dans le Semperbau du palais Zwinger, à Dresde, en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q707407",
+   "name": "Grünes Gewölbe",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.0528,
+   "lon": 13.7361,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée | grünes gewölbe",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Grünes Gewölbe",
+   "image": "Mohr mit Smaragdstufe Grünes Gewölbe Dresden.jpg",
+   "description": "Grünes Gewölbe (« la Voûte verte ») est le nom allemand du musée renfermant la plus importante collection de trésors en Europe, fondée en 1723 par le prince-électeur de Saxe Frédéric Auguste II, dit Auguste le Fort.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q643881",
+   "name": "Pont de Waldschlösschen",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.06389,
+   "lon": 13.77694,
+   "langs": 20,
+   "stars": 2,
+   "type": "pont allemand | pont de waldschlösschen",
+   "wikidataDescription": "pont allemand",
+   "frwiki": "Pont de Waldschlösschen",
+   "image": "Dresden 2014, Lingnerschloss Stadtblick 02.JPG",
+   "description": "Le pont de Waldschlösschen (allemand : Waldschlösschenbrücke) est un pont sur l'Elbe à Dresde. Il est inauguré le 24 août 2013. Le pont est construit afin de remédier aux problèmes de circulation dans le centre-ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q699780",
+   "name": "Albertinum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.0519,
+   "lon": 13.7444,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée d'art de dresde | albertinum",
+   "wikidataDescription": "musée d'art de Dresde",
+   "frwiki": "Albertinum",
+   "image": "The Albertinum with Frauenkirche behind.jpg",
+   "description": "L'Albertinum est un bâtiment situé à Dresde en Allemagne, à proximité de la Terrasse Brühl (Brühlsche Terrasse) et du hall d'exposition Lipsiusbau.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q450445",
+   "name": "Pont Auguste",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.05528,
+   "lon": 13.73944,
+   "langs": 15,
+   "stars": 2,
+   "type": "pont allemand | pont auguste",
+   "wikidataDescription": "pont allemand",
+   "frwiki": "Pont Auguste",
+   "image": "Dresden-canalettoblick-gp.jpg",
+   "description": "Le pont Auguste est un pont routier franchissant l'Elbe à Dresde, en Saxe (Allemagne). Ce pont, reconstruit pour la dernière fois entre 1907 et 1910, relie l’Innere Neustadt, au nord (rive droite) au quartier historique de la ville, au sud (rive gauche).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q567518",
+   "name": "Blaues Wunder",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.05361,
+   "lon": 13.81083,
+   "langs": 14,
+   "stars": 2,
+   "type": "pont traversant l'elbe | blaues wunder",
+   "wikidataDescription": "pont traversant l'Elbe, Allemagne",
+   "frwiki": "Blaues Wunder",
+   "image": "Blaues Wunder.jpg",
+   "description": "Blaues Wunder ou das blaue Wunder (en français : le « Miracle bleu » ou la « Merveille bleue ») est le nom populaire du pont de Loschwitz (Loschwitzer Brücke), à Dresde, Saxe, Allemagne, ouvert en 1893.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q571593",
+   "name": "Église russe de Dresde",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.0335,
+   "lon": 13.73129,
+   "langs": 14,
+   "stars": 2,
+   "type": "édifice religieux allemand | église russe de dresde",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Église russe de Dresde",
+   "image": "Russisch Orthodoxe Kirche Dresden.JPG",
+   "description": "L’église russe Saint-Siméon (en allemand : Russische-Orthodoxe Kirche des heiligen Simeon vom wunderbaren Berge,en russe : церковь преподобного Симеона Дивногорца) est une église orthodoxe sous la juridiction du diocèse (éparchie dans la religion…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q459416",
+   "name": "Musée d'histoire militaire de Dresde",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.07844,
+   "lon": 13.75998,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée d'histoire militaire de dresde",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée d'histoire militaire de Dresde",
+   "image": "Militärhistorisches Museum in Dresden 7.jpg",
+   "description": "Le musée d'histoire militaire de Dresde (Militärhistorisches Museum der Bundeswehr) est le musée le plus important des forces militaires allemandes avec le Luftwaffenmuseum der Bundeswehr de Berlin-Gatow.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q446470",
+   "name": "Grand Jardin de Dresde",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.04423,
+   "lon": 13.7596,
+   "langs": 10,
+   "stars": 2,
+   "type": "parc qui entoure le palais du jardin de dresde | grand jardin de dresde",
+   "wikidataDescription": "parc qui entoure le palais du Jardin de Dresde, Allemagne",
+   "frwiki": "Grand Jardin de Dresde",
+   "image": "Luftbildaufnahme des Großen Gartens in Dresden.jpg",
+   "description": "Le Grand Jardin de Dresde (Großer Garten) est un parc qui entoure le palais du Jardin de Dresde (Saxe) et qui a été dessiné pour le prince Jean-Georges III de Saxe à partir de 1676, dans le style baroque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q874373",
+   "name": "Musée allemand de l'hygiène",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.04425,
+   "lon": 13.74664,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée allemand de l'hygiène",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée allemand de l'hygiène",
+   "image": "Deutsches Hygienemuseum, mit Plastik Ballwerfer von Richard Daniel Fabricius-9716.jpg",
+   "description": "Le musée allemand de l'Hygiène (Deutsche Hygiene-Museum) a été fondé en 1912 à Dresde. Il s'oriente aujourd'hui autour des thèmes Science, Culture et Société.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q468137",
+   "name": "Palais Japonais",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.05972,
+   "lon": 13.7375,
+   "langs": 10,
+   "stars": 2,
+   "type": "palais japonais",
+   "wikidataDescription": "",
+   "frwiki": "Palais Japonais",
+   "image": "20080629015DR Dresden-Neustadt Japanische Palais Palaisplatz.jpg",
+   "description": "Le palais Japonais (Japanisches Palais) est un palais situé à Dresde, en Allemagne, sur la rive de l’Elbe opposée au Zwinger.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1257935",
+   "name": "Dreikönigskirche",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.06103,
+   "lon": 13.74297,
+   "langs": 9,
+   "stars": 2,
+   "type": "église allemande | dreikönigskirche",
+   "wikidataDescription": "église allemande",
+   "frwiki": "Dreikönigskirche (Dresde)",
+   "image": "Dresden-Dreikoenigskirche.jpg",
+   "description": "La Dreikönigskirche est une église protestante de Dresde, dans l'Innere Neustadt.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1044279",
+   "name": "Pont Carola",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.05456,
+   "lon": 13.74703,
+   "langs": 9,
+   "stars": 2,
+   "type": "pont | pont carola",
+   "wikidataDescription": "pont sur l'Elbe à Dresde, Saxe, Allemagne",
+   "frwiki": "Pont Carola",
+   "image": "Dresden Altstadt elbaufwärts Brücken.jpg",
+   "description": "Le pont Carola – en allemand Carolabrücke – est un pont routier et ferroviaire allemand franchissant l'Elbe à Dresde, en Saxe. Le côté qui permet le passage du tramway de Dresde s'est effondré dans le fleuve dans la nuit du 10 au 11 septembre 2024.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q473848",
+   "name": "Porzellansammlung",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.05222,
+   "lon": 13.73472,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | porzellansammlung",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Porzellansammlung",
+   "image": "Dresden-Porzellansammlung.JPG",
+   "description": "La Porzellansammlung (littéralement la « Collection de porcelaines ») est un musée situé dans le palais du Zwinger, à Dresde, Allemagne. Elle fait partie du complexe des Collections nationales de Dresde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220024",
+   "name": "Zoo de Dresde",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 51.0369,
+   "lon": 13.7539,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc zoologique allemand | zoo de dresde",
+   "wikidataDescription": "parc zoologique allemand",
+   "frwiki": "Zoo de Dresde",
+   "image": "ZOO Dresden.JPG",
+   "description": "Le zoo de Dresde est un parc zoologique situé en Allemagne, à Dresde, à côté du Grand Jardin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q317663",
+   "name": "Ancien cimetière catholique de Dresde",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.06033,
+   "lon": 13.71929,
+   "langs": 8,
+   "stars": 2,
+   "type": "cimetière allemand | ancien cimetière catholique de dresde",
+   "wikidataDescription": "cimetière allemand",
+   "frwiki": "Ancien cimetière catholique de Dresde",
+   "image": "Kapelle 1 Alter Katholischer Friedhof.JPG",
+   "description": "L'ancien cimetière catholique (en allemand : Alter Katholischer Friedhof) est l'un des cimetières les plus anciens de Dresde, en Saxe. Il se situe dans le quartier de Friedrichstadt, sur la rive gauche de l'Elbe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q321088",
+   "name": "Mathematisch-Physikalischer Salon",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.0532,
+   "lon": 13.7328,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | mathematisch-physikalischer salon",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Mathematisch-Physikalischer Salon",
+   "image": "Dresden Mathematisch-Physikalischer Salon 04.JPG",
+   "description": "Le Mathematisch-Physikalischer Salon (Salon de mathématiques et de physique) est un musée situé dans le palais Zwinger, à Dresde, Allemagne. Il fait partie du complexe des Collections nationales de Dresde.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q153015",
+   "name": "Royaume de Saxe",
+   "langs": 55,
+   "why": "type non retenu (ancien royaume | royaume de saxe)"
+  },
+  {
+   "qid": "Q8762",
+   "name": "Radebeul",
+   "langs": 51,
+   "why": "type non retenu (ville d'allemagne | radebeul)"
+  },
+  {
+   "qid": "Q5870",
+   "name": "Freital",
+   "langs": 50,
+   "why": "type non retenu (commune allemande | freital)"
+  },
+  {
+   "qid": "Q152142",
+   "name": "Bombardement de Dresde",
+   "langs": 45,
+   "why": "type non retenu (bombardement | bombardement de dresde)"
+  },
+  {
+   "qid": "Q127097",
+   "name": "Semperoper",
+   "langs": 39,
+   "why": "type non retenu (bâtiment de dresde | semperoper)"
+  },
+  {
+   "qid": "Q666935",
+   "name": "Cathédrale de la Sainte-Trinité de Dresde",
+   "langs": 34,
+   "why": "doublon de Église Notre-Dame de Dresde"
+  },
+  {
+   "qid": "Q6448",
+   "name": "Bannewitz",
+   "langs": 33,
+   "why": "type non retenu (commune allemande | bannewitz)"
+  },
+  {
+   "qid": "Q167314",
+   "name": "Château de la Résidence de Dresde",
+   "langs": 31,
+   "why": "doublon de Église Notre-Dame de Dresde"
+  },
+  {
+   "qid": "Q17594",
+   "name": "Bataille de Dresde",
+   "langs": 29,
+   "why": "type non retenu (dernière victoire majeure de napoléon | bataille de dresde)"
+  },
+  {
+   "qid": "Q663836",
+   "name": "Vallée de l'Elbe à Dresde",
+   "langs": 25,
+   "why": "type non retenu (vallée de l'elbe à dresde)"
+  },
+  {
+   "qid": "Q704354",
+   "name": "Gare centrale de Dresde",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire allemande | gare centrale de dresde)"
+  },
+  {
+   "qid": "Q513214",
+   "name": "Fürstenzug",
+   "langs": 19,
+   "why": "type non retenu (fürstenzug)"
+  },
+  {
+   "qid": "Q301607",
+   "name": "Église Sainte-Croix de Dresde",
+   "langs": 18,
+   "why": "doublon de Église Notre-Dame de Dresde"
+  },
+  {
+   "qid": "Q512953",
+   "name": "Yenidze",
+   "langs": 17,
+   "why": "type non retenu (ancienne usine | yenidze)"
+  },
+  {
+   "qid": "Q653002",
+   "name": "Collections nationales de Dresde",
+   "langs": 16,
+   "why": "doublon de Église Notre-Dame de Dresde"
+  },
+  {
+   "qid": "Q472706",
+   "name": "Galerie Neue Meister",
+   "langs": 16,
+   "why": "doublon de Albertinum"
+  },
+  {
+   "qid": "Q323270",
+   "name": "Bibliothèque d'État et universitaire de Saxe à Dresde",
+   "langs": 12,
+   "why": "type non retenu (bibliothèque | bibliothèque d'état et universitaire de saxe )"
+  },
+  {
+   "qid": "Q516226",
+   "name": "Fabrique de verre",
+   "langs": 12,
+   "why": "type non retenu (usine automobile | fabrique de verre)"
+  },
+  {
+   "qid": "Q655507",
+   "name": "Deutsche Fotothek",
+   "langs": 11,
+   "why": "type non retenu (bibliothèque | deutsche fotothek)"
+  },
+  {
+   "qid": "Q8939",
+   "name": "Loschwitz",
+   "langs": 11,
+   "why": "type non retenu (quartier de dresde | loschwitz)"
+  },
+  {
+   "qid": "Q563329",
+   "name": "Pentacon",
+   "langs": 11,
+   "why": "type non retenu (fabricant autrefois important d'appareils photographiques ét)"
+  },
+  {
+   "qid": "Q471314",
+   "name": "Theaterplatz",
+   "langs": 10,
+   "why": "type non retenu (theaterplatz)"
+  },
+  {
+   "qid": "Q570620",
+   "name": "Kupferstich-Kabinett",
+   "langs": 10,
+   "why": "doublon de Grünes Gewölbe"
+  },
+  {
+   "qid": "Q8897",
+   "name": "Blasewitz",
+   "langs": 9,
+   "why": "type non retenu (quartier et arrondissement | blasewitz)"
+  },
+  {
+   "qid": "Q267390",
+   "name": "Hôtel Taschenbergpalais",
+   "langs": 9,
+   "why": "type non retenu (hôtel taschenbergpalais)"
+  },
+  {
+   "qid": "Q571773",
+   "name": "Rüstkammer",
+   "langs": 9,
+   "why": "doublon de Gemäldegalerie Alte Meister"
+  },
+  {
+   "qid": "Q318109",
+   "name": "Société de mathématiques appliquées et de mécanique",
+   "langs": 8,
+   "why": "type non retenu (société de mathématiques appliquées et de mécanique)"
+  },
+  {
+   "qid": "Q475708",
+   "name": "Ufa-Kristallpalast",
+   "langs": 8,
+   "why": "type non retenu (ufa-kristallpalast)"
+  },
+  {
+   "qid": "Q317361",
+   "name": "Institut Max-Planck de biologie cellulaire moléculaire et de génétique",
+   "langs": 8,
+   "why": "type non retenu (institut de recherche | institut max-planck de biologie cell)"
+  },
+  {
+   "qid": "Q324263",
+   "name": "Münzkabinett",
+   "langs": 8,
+   "why": "doublon de Grünes Gewölbe"
+  },
+  {
+   "qid": "Q896899",
+   "name": "Église Sainte-Sophie de Dresde",
+   "langs": 8,
+   "why": "doublon de Porzellansammlung"
+  }
+ ]
+}

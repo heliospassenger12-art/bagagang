@@ -1,0 +1,183 @@
+import { Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+
+import { catalogPlacesOf } from '@/data/catalog';
+import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
+import { kindLabel } from '@/features/discover/discoverDisplay';
+import { EscaleStars } from '@/features/discover/EscaleStars';
+import { PlaceThumb } from '@/features/discover/PlaceThumb';
+import { t, tn } from '@/i18n';
+import { Button, Chip, Icon, IconButton, Text, useTheme } from '@/ui';
+
+import { cityOfPlace, familyCounts, FILTER_ICONS, type GlobeFilter, type GlobeMarker } from './globeData';
+
+interface GlobeCardProps {
+  marker: GlobeMarker | null;
+  /** Texte de la fiche quand rien n'est choisi. */
+  summary: string;
+  filter: GlobeFilter;
+  liked: boolean;
+  onClose: () => void;
+  onSeePlaces: (marker: GlobeMarker) => void;
+  onCreateTrip: (destination: string) => void;
+  onToggleLike: (marker: GlobeMarker) => void;
+  onPickFamily: (family: PlaceFamily) => void;
+  onLayout: (event: LayoutChangeEvent) => void;
+}
+
+/** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
+export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLayout }: GlobeCardProps) {
+  const { colors, spacing, radius } = useTheme();
+  const frame = [
+    styles.card,
+    { backgroundColor: colors.surface, borderRadius: radius.lg, borderColor: colors.border, padding: spacing.md, gap: spacing.sm, shadowColor: colors.text },
+  ];
+
+  if (!marker) {
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-empty">
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <Icon name="hand-left-outline" size={18} color={colors.primary} />
+          <Text variant="subhead" style={styles.flex}>
+            {t('globe.hint')}
+          </Text>
+          <Text variant="footnote" tone="secondary" testID="globe-summary">
+            {summary}
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
+  const close = <IconButton icon="close" size="sm" onPress={onClose} accessibilityLabel={t('globe.close')} testID="globe-card-close" />;
+
+  if (marker.kind === 'city' && marker.city) {
+    const city = marker.city;
+    const counts = familyCounts(city.key);
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-city">
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <View style={styles.flex}>
+            <Text variant="title2" numberOfLines={1}>
+              {city.name}
+            </Text>
+            <Text variant="footnote" tone="secondary">
+              {tn('globe.cityPlaces', catalogPlacesOf(city.key).length)}
+            </Text>
+          </View>
+          {close}
+        </View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
+          {PLACE_FAMILIES.filter((family) => counts[family] > 0).map((family) => (
+            <Chip
+              key={family}
+              label={`${t(`globe.filters.${family}`)} ${counts[family]}`}
+              icon={FILTER_ICONS[family]}
+              selected={filter === family}
+              onPress={() => onPickFamily(family)}
+              accessibilityLabel={t('globe.familyCount', { name: t(`globe.filters.${family}`), count: counts[family] })}
+              testID={`globe-family-${family}`}
+            />
+          ))}
+        </ScrollView>
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <Button title={t('globe.seePlaces')} size="sm" onPress={() => onSeePlaces(marker)} style={styles.flex} testID="globe-see-places" />
+          <Button
+            title={t('globe.createTrip')}
+            size="sm"
+            variant="secondary"
+            onPress={() => onCreateTrip(city.name)}
+            style={styles.flex}
+            testID="globe-create-trip"
+          />
+        </View>
+      </View>
+    );
+  }
+
+  if (marker.kind === 'idea' && marker.idea) {
+    const idea = marker.idea;
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-idea">
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <View style={[styles.thumb, { borderRadius: radius.md, backgroundColor: colors.primarySoft }]}>
+            {/* L'icône reste dessous : elle se voit si la photo n'arrive pas. */}
+            <Icon name="heart" size={24} color={colors.primary} />
+            {idea.photo ? (
+              <Image source={{ uri: idea.photo.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+            ) : null}
+          </View>
+          <View style={styles.flex}>
+            <Text variant="caption" tone="secondary">
+              {t('globe.idea')} · {idea.country}
+            </Text>
+            <Text variant="headline" numberOfLines={2}>
+              {idea.name}
+            </Text>
+            <Text variant="footnote" tone="secondary" numberOfLines={2}>
+              {idea.pitch}
+            </Text>
+          </View>
+          {close}
+        </View>
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <Button
+            title={liked ? t('globe.liked') : t('globe.like')}
+            size="sm"
+            icon={liked ? 'heart' : 'heart-outline'}
+            variant={liked ? 'tonal' : 'secondary'}
+            onPress={() => onToggleLike(marker)}
+            style={styles.flex}
+            testID="globe-like"
+          />
+          <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(idea.name)} style={styles.flex} testID="globe-create-trip" />
+        </View>
+      </View>
+    );
+  }
+
+  if (marker.kind === 'place' && marker.place) {
+    const place = marker.place;
+    const city = cityOfPlace(place);
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-place">
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <PlaceThumb place={place} size={64} />
+          <View style={styles.flex}>
+            <Text variant="caption" tone="secondary" numberOfLines={1}>
+              {kindLabel(place.kind)}
+              {city ? ` · ${city.name}` : ''}
+            </Text>
+            <Text variant="headline" numberOfLines={2}>
+              {place.name}
+            </Text>
+            <EscaleStars place={place} />
+          </View>
+          {close}
+        </View>
+        {place.description ? (
+          <Text variant="footnote" tone="secondary" numberOfLines={3}>
+            {place.description}
+          </Text>
+        ) : null}
+        {city ? (
+          <Button title={t('globe.createTrip')} size="sm" variant="secondary" onPress={() => onCreateTrip(city.name)} testID="globe-create-trip" />
+        ) : null}
+      </View>
+    );
+  }
+
+  return null;
+}
+
+const styles = StyleSheet.create({
+  card: {
+    borderWidth: StyleSheet.hairlineWidth,
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 4,
+  },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+  thumb: { width: 64, height: 64, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+});

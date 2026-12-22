@@ -1,0 +1,145 @@
+import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/catalog';
+import { INSPIRATION } from '@/data/inspiration';
+import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from '@/domain/globe';
+import type { InspirationDestination } from '@/domain/inspiration';
+import type { CatalogCity, Place } from '@/domain/places';
+import type { GlobePinColor, IconName } from '@/ui';
+
+/** Ce que le globe montre : tout, les idées de voyage, ou une seule famille de lieux. */
+export type GlobeFilter = 'all' | 'ideas' | PlaceFamily;
+
+export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', ...PLACE_FAMILIES];
+
+export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
+  all: 'earth',
+  ideas: 'heart',
+  sights: 'business',
+  museums: 'library',
+  nature: 'leaf',
+  water: 'umbrella',
+  fun: 'balloon',
+  food: 'restaurant',
+  out: 'wine',
+};
+
+/** Une épingle prête à dessiner. */
+export interface GlobeMarker extends GlobePin {
+  kind: 'city' | 'idea' | 'place';
+  label: string;
+  icon: IconName;
+  color: GlobePinColor;
+  /** Nombre affiché sur l'épingle d'une ville (lieux de la famille choisie). */
+  count: number | null;
+  city: CatalogCity | null;
+  idea: InspirationDestination | null;
+  place: Place | null;
+}
+
+export type FamilyCounts = Record<PlaceFamily, number>;
+
+function emptyCounts(): FamilyCounts {
+  return { sights: 0, museums: 0, nature: 0, water: 0, fun: 0, food: 0, out: 0 };
+}
+
+let countsByCity: Map<string, FamilyCounts> | null = null;
+
+/** Nombre de lieux de chaque famille dans une ville du catalogue (compté une fois). */
+export function familyCounts(cityKey: string): FamilyCounts {
+  if (!countsByCity) {
+    countsByCity = new Map();
+    for (const city of CATALOG_CITIES) {
+      const counts = emptyCounts();
+      for (const place of catalogPlacesOf(city.key)) counts[FAMILY_OF_KIND[place.kind]] += 1;
+      countsByCity.set(city.key, counts);
+    }
+  }
+  return countsByCity.get(cityKey) ?? emptyCounts();
+}
+
+/** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? ». */
+export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
+  const out: GlobeMarker[] = [];
+  if (filter !== 'ideas') {
+    for (const city of CATALOG_CITIES) {
+      const total = catalogPlacesOf(city.key).length;
+      const count = filter === 'all' ? total : familyCounts(city.key)[filter];
+      if (count === 0) continue;
+      out.push({
+        id: `city:${city.key}`,
+        lon: city.center.longitude,
+        lat: city.center.latitude,
+        // Une ville pèse toujours plus qu'une idée : c'est elle qui donne son nom à un groupe.
+        weight: 1000 + count,
+        kind: 'city',
+        label: city.name,
+        icon: filter === 'all' ? 'business' : FILTER_ICONS[filter],
+        color: filter === 'all' ? 'city' : filter,
+        count: filter === 'all' ? null : count,
+        city,
+        idea: null,
+        place: null,
+      });
+    }
+  }
+  if (filter === 'all' || filter === 'ideas') {
+    for (const theme of INSPIRATION) {
+      for (const idea of theme.destinations) {
+        if (!idea.point) continue;
+        out.push({
+          id: `idea:${idea.id}`,
+          lon: idea.point.longitude,
+          lat: idea.point.latitude,
+          weight: idea.photo ? 2 : 1,
+          kind: 'idea',
+          label: idea.name,
+          icon: 'heart',
+          color: 'idea',
+          count: null,
+          city: null,
+          idea,
+          place: null,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+const PLACE_ICONS: Record<PlaceFamily, IconName> = {
+  sights: 'business',
+  museums: 'library',
+  nature: 'leaf',
+  water: 'umbrella',
+  fun: 'balloon',
+  food: 'restaurant',
+  out: 'wine',
+};
+
+/** Épingles vues de près : les lieux du catalogue (d'une famille, ou tous). */
+export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
+  if (filter === 'ideas') return [];
+  const out: GlobeMarker[] = [];
+  for (const place of ALL_CATALOG_PLACES) {
+    const family = FAMILY_OF_KIND[place.kind];
+    if (filter !== 'all' && family !== filter) continue;
+    out.push({
+      id: `place:${place.id}`,
+      lon: place.longitude,
+      lat: place.latitude,
+      weight: place.escaleStars ?? 1,
+      kind: 'place',
+      label: place.name,
+      icon: PLACE_ICONS[family],
+      color: family,
+      count: null,
+      city: null,
+      idea: null,
+      place,
+    });
+  }
+  return out;
+}
+
+export function cityOfPlace(place: Place): CatalogCity | null {
+  return CATALOG_CITIES.find((city) => city.key === place.city) ?? null;
+}

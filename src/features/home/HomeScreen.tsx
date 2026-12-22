@@ -7,6 +7,7 @@ import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { GlobeEntryCard } from '@/features/globe/GlobeEntryCard';
 import { InspirationEntryCard } from '@/features/inspiration/InspirationEntryCard';
 import { OfflineBanner } from '@/features/offline';
 import { CurrentUserChip } from '@/features/trip/CurrentUserChip';
@@ -102,6 +103,8 @@ export function HomeScreen() {
       <Screen header={headerWithBanner} scroll testID="home">
         <SimulationBanner />
         <InspirationEntryCard />
+        <View style={{ height: spacing.md }} />
+        <GlobeEntryCard />
         <View style={styles.empty}>
           <EmptyState
             icon="airplane-outline"
@@ -152,6 +155,7 @@ export function HomeScreen() {
         ListFooterComponent={
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm }}>
             <InspirationEntryCard />
+            <GlobeEntryCard />
             <Button
               title={t('account.join.entry')}
               onPress={() => router.push('/join')}

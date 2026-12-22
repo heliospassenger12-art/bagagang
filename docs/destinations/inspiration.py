@@ -3,7 +3,9 @@
 
 Pour chaque destination, la photo est la photo de la fiche Wikidata de son article Wikipédia en français (ou le
 fichier Commons donné à la main dans `file`, après relecture), avec auteur et licence lus sur Commons.
-Sans photo libre et créditée : pas de photo (l'écran montre une icône). Rien d'autre n'est lu ni inventé.
+Sans photo libre et créditée : pas de photo (l'écran montre une icône). Le point (latitude, longitude) vient de la
+même fiche Wikidata, ou de celle de l'article nommé dans `pointFrom` ; sans point : pas d'épingle sur le globe.
+Rien d'autre n'est lu ni inventé.
 
     PHOTOS_CACHE=<dossier> python3 -I docs/destinations/inspiration.py   (depuis la racine du projet)
 """
@@ -22,8 +24,8 @@ photos.UA = 'catalog-builder/1.0'
 photos.WIDTH = 960  # photo affichée en plein écran
 
 
-def lead_images(titles):
-    """Photo de la fiche Wikidata (propriété P18) de chaque article Wikipédia fr (50 titres par requête)."""
+def wikidata_facts(titles):
+    """Photo (P18) et coordonnées (P625) de la fiche Wikidata de chaque article Wikipédia fr (50 titres par requête)."""
     found = {}
     for i in range(0, len(titles), 50):
         data = photos.get('https://www.wikidata.org/w/api.php', {
@@ -32,10 +34,17 @@ def lead_images(titles):
         })
         for entity in data.get('entities', {}).values():
             title = entity.get('sitelinks', {}).get('frwiki', {}).get('title')
-            claims = entity.get('claims', {}).get('P18', [])
-            value = claims[0].get('mainsnak', {}).get('datavalue', {}).get('value') if claims else None
-            if title and isinstance(value, str):
-                found[title] = value.replace('_', ' ')
+            if not title:
+                continue
+            claims = entity.get('claims', {})
+            image = claims.get('P18', [{}])[0].get('mainsnak', {}).get('datavalue', {}).get('value')
+            where = claims.get('P625', [{}])[0].get('mainsnak', {}).get('datavalue', {}).get('value')
+            found[title] = {
+                'image': image.replace('_', ' ') if isinstance(image, str) else None,
+                # Arrondi à 0,001° (≈ 100 m) : bien assez pour une épingle sur le globe.
+                'point': {'latitude': round(where['latitude'], 3), 'longitude': round(where['longitude'], 3)}
+                if isinstance(where, dict) and 'latitude' in where else None,
+            }
     return found
 
 
@@ -51,8 +60,11 @@ COUNTRIES = {
 def main():
     config = json.loads((HERE / 'inspiration.json').read_text())
     all_dest = [d for theme in config['themes'] for d in theme['destinations']]
-    leads = lead_images([d['wiki'] for d in all_dest if not d.get('file')])
-    wanted = {d['id']: d.get('file') or leads.get(d['wiki']) for d in all_dest}
+    facts = wikidata_facts([d['wiki'] for d in all_dest])
+    # `pointFrom` : article dont on prend le point quand celui de la destination ne convient pas (une rivière, une région).
+    elsewhere = wikidata_facts(sorted({d['pointFrom'] for d in all_dest if d.get('pointFrom')}))
+    wanted = {d['id']: d.get('file') or facts.get(d['wiki'], {}).get('image') for d in all_dest}
+    points = {d['id']: (elsewhere if d.get('pointFrom') else facts).get(d.get('pointFrom') or d['wiki'], {}).get('point') for d in all_dest}
     covers = [theme['cover'] for theme in config['themes'] if theme.get('cover')]
     credits = photos.commons_batch(sorted({f for f in list(wanted.values()) + covers if f}))
     missing = []
@@ -63,7 +75,8 @@ def main():
             photo = credits.get(wanted[d['id']]) if wanted[d['id']] else None
             if not photo:
                 missing.append(d['name'])
-            rows.append({'id': d['id'], 'name': d['name'], 'country': COUNTRIES[d['country']], 'pitch': d['pitch'], 'photo': photo})
+            rows.append({'id': d['id'], 'name': d['name'], 'country': COUNTRIES[d['country']], 'pitch': d['pitch'], 'photo': photo,
+                         'point': points[d['id']]})
         cover = credits.get(theme.get('cover', '')) or next((r['photo'] for r in rows if r['photo']), None)
         themes.append({'key': theme['key'], 'title': theme['title'], 'icon': theme['icon'], 'cover': cover, 'destinations': rows})
     body = json.dumps(themes, ensure_ascii=False, indent=1)
@@ -75,6 +88,9 @@ def main():
     print(f"{len(all_dest)} destinations, {len(all_dest) - len(missing)} avec photo")
     if missing:
         print('Sans photo : ' + ', '.join(missing))
+    nowhere = [d['name'] for d in all_dest if not points[d['id']]]
+    if nowhere:
+        print('Sans point (pas d\'épingle sur le globe) : ' + ', '.join(nowhere))
     (HERE / 'inspiration-photos.json').write_text(json.dumps(wanted, ensure_ascii=False, indent=1) + '\n')
 
 

@@ -8,6 +8,7 @@
 export * from './theme';
 export * from './tones';
 export * from './tileColors';
+export * from './globeColors';
 export { motion } from './motion';
 export { AppThemeProvider, navigationTheme, useTheme, type AppThemeProviderProps } from './ThemeProvider';
 export { useSafeInsets } from './useSafeInsets';
