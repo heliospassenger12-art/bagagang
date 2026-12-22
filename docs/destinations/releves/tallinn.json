@@ -1,0 +1,1080 @@
+{
+ "key": "tallinn",
+ "name": "Tallinn",
+ "aliases": [
+  "tallinn"
+ ],
+ "tz": "Europe/Tallinn",
+ "center": [
+  59.4333,
+  24.7306
+ ],
+ "wikidata": "Q1770",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q859010",
+   "name": "Château de Toompea",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43556,
+   "lon": 24.73722,
+   "langs": 42,
+   "stars": 3,
+   "type": "château | château de toompea",
+   "wikidataDescription": "château en Estonie",
+   "frwiki": "Château de Toompea",
+   "image": "Toompea castle, June 2010.jpg",
+   "description": "Le château de Toompea (en estonien : Toompea loss) ou le château danois (en latin : Castrum Danorum) est un édifice historique situé sur la colline de calcaire de Toompea, dans le centre de Tallinn, capitale de l'Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q568214",
+   "name": "Cathédrale Alexandre-Nevski de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.43583,
+   "lon": 24.73936,
+   "langs": 40,
+   "stars": 3,
+   "type": "cathédrale orthodoxe | cathédrale alexandre-nevski de tallinn",
+   "wikidataDescription": "cathédrale orthodoxe à Tallinn",
+   "frwiki": "Cathédrale Alexandre-Nevski de Tallinn",
+   "image": "Catedral de Alejandro Nevsky, Tallin, Estonia, 2012-08-11, DD 45.JPG",
+   "description": "La cathédrale Alexandre-Nevski est la cathédrale orthodoxe de Tallinn. Elle dépend de l'Église orthodoxe d'Estonie (patriarcat de Moscou).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q613788",
+   "name": "Église Saint-Nicolas de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.43592,
+   "lon": 24.74276,
+   "langs": 36,
+   "stars": 3,
+   "type": "édifice religieux | église saint-nicolas de tallinn",
+   "wikidataDescription": "édifice religieux à Tallinn (Estonie)",
+   "frwiki": "Église Saint-Nicolas de Tallinn",
+   "image": "Iglesia de San Nicolás, Tallinn, Estonia, 2012-08-05, DD 06.JPG",
+   "description": "L'église Saint-Nicolas (en estonien : Niguliste kirik) est une église catholique puis luthérienne de la ville basse de Tallinn. Elle est devenue en 1984 un musée et une salle de concert dont l'acoustique est excellente. Son clocher mesure 105 m.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q834511",
+   "name": "Église Saint-Olaf de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.44142,
+   "lon": 24.74781,
+   "langs": 34,
+   "stars": 3,
+   "type": "église de tallinn | église saint-olaf de tallinn",
+   "wikidataDescription": "église de Tallinn, Estonie",
+   "frwiki": "Église Saint-Olaf de Tallinn",
+   "image": "St Olaf's church, Tallinn, July 2008.jpg",
+   "description": "L'église Saint-Olaf (Oleviste kirik en estonien) est une église baptiste de Tallinn en Estonie, affiliée à l'Union des Églises évangéliques libres et baptistes d'Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q937320",
+   "name": "Cathédrale Sainte-Marie de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.43694,
+   "lon": 24.73917,
+   "langs": 32,
+   "stars": 3,
+   "type": "cathédrale estonienne | cathédrale sainte-marie de tallinn",
+   "wikidataDescription": "cathédrale estonienne",
+   "frwiki": "Cathédrale Sainte-Marie de Tallinn",
+   "image": "Catedral de Santa María (Toomkirik), Tallin, Estonia, 2012-08-05, DD 09.JPG",
+   "description": "La cathédrale Sainte-Marie de Tallinn, de son nom complet cathédrale épiscopale de la Vierge Marie de Tallinn ou plus brièvement église du Dôme, est la cathédrale marquant le siège de l'archevêché de Tallinn.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7722735",
+   "name": "Château de Kadriorg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43844,
+   "lon": 24.79189,
+   "langs": 31,
+   "stars": 3,
+   "type": "château | château de kadriorg",
+   "wikidataDescription": "château en Estonie",
+   "frwiki": "Château de Kadriorg",
+   "image": "Tallinn asv2022-04 img18 Kadriorg Palace.jpg",
+   "description": "Le château de Kadriorg (estonien : Kadrioru loss), anciennement château de Catharinenthal, est un château situé à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q919611",
+   "name": "Kumu",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.43631,
+   "lon": 24.79633,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée | kumu",
+   "wikidataDescription": "musée en Estonie",
+   "frwiki": "Kumu",
+   "image": "Õhuvaade Kumule ja Kadrioru pargile (cropped).png",
+   "description": "Le Kumu (contraction de Kunstimuuseum, « musée d'art » en estonien) est le nouveau musée d'art de Tallinn en Estonie qui a ouvert en 2006 après trois ans de travaux. L'architecte du bâtiment est le Finlandais Pekka Vapaavuori.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2072409",
+   "name": "Place de la Liberté de Tallinn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43376,
+   "lon": 24.74413,
+   "langs": 28,
+   "stars": 2,
+   "type": "place | place de la liberté de tallinn",
+   "wikidataDescription": "place à Tallinn, Estonie",
+   "frwiki": "Place de la Liberté de Tallinn",
+   "image": "Freedom Square (Tallinn 2014).JPG",
+   "description": "La place de la Liberté (en estonien : Vabaduse väljak) est une place publique située dans la vieille ville de Tallinn en Estonie. Pendant la période soviétique, elle s’appelait place de la Victoire (estonien : Võidu väljak).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q914562",
+   "name": "Kiek in de Kök",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43475,
+   "lon": 24.74125,
+   "langs": 25,
+   "stars": 2,
+   "type": "tallin | kiek in de kök",
+   "wikidataDescription": "Tallin",
+   "frwiki": "Kiek in de Kök (Tallinn)",
+   "image": "Kiek in de Kök2.jpg",
+   "description": "Kiek in de Kök (allemand : Jette un coup d'œil dans la cuisine) est une tour d'artillerie située dans l'Arrondissement de Kesklinn à Tallinn en Estonie. Elle fait partie des remparts de Tallinn .",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1810907",
+   "name": "Linnahall",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 59.44667,
+   "lon": 24.7528,
+   "langs": 24,
+   "stars": 2,
+   "type": "salle de concert et de sports | linnahall",
+   "wikidataDescription": "salle de concert et de sports située à Tallinn, en Estonie",
+   "frwiki": "Linnahall",
+   "image": "Linnahall Tallinn 2018.jpg",
+   "description": "Linnahall est une salle de concert et de sports située à Tallinn, en Estonie. Elle se trouve sur les quais à côté du port, au-delà des murs de la vieille ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q223373",
+   "name": "Musée maritime estonien",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.44259,
+   "lon": 24.74964,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée | musée maritime estonien",
+   "wikidataDescription": "musée à Tallinn, en Estonie",
+   "frwiki": "Musée maritime estonien",
+   "image": "Estonian Maritime Museum logo.svg",
+   "description": "Le musée maritime estonien (estonien : Eesti Meremuuseum) est un musée situé à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q621853",
+   "name": "Lac Harku",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.41667,
+   "lon": 24.61667,
+   "langs": 23,
+   "stars": 2,
+   "type": "lac d’estonie | lac harku",
+   "wikidataDescription": "lac d’Estonie",
+   "frwiki": "Lac Harku",
+   "image": "Harku järv 2012.jpg",
+   "description": "Le lac Harku (estonien : Harku järv, anciennement Haabersti järv, Loodjärv, Argo järv) est un lac se situant dans l'arrondissement de Haabersti, dans la ville de Tallinn, capitale de l'Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2322737",
+   "name": "Cathédrale Saint-Pierre-et-Saint-Paul de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.43806,
+   "lon": 24.74861,
+   "langs": 22,
+   "stars": 2,
+   "type": "cathédrale saint-pierre-et-saint-paul de tallinn",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Pierre-et-Saint-Paul de Tallinn",
+   "image": "Tallinn St Peter and St Paul's Cathedral - facade.jpg",
+   "description": "La cathédrale Saint-Pierre-et-Saint-Paul de Tallinn est une église catholique située à Tallinn, capitale de l'Estonie. Elle est la cathédrale du diocèse de Tallinn.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2089605",
+   "name": "Fortifications de Tallinn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43694,
+   "lon": 24.74,
+   "langs": 22,
+   "stars": 2,
+   "type": "ensemble de murs | fortifications de tallinn",
+   "wikidataDescription": "ensemble de murs, tours, portes et bastions en Estonie",
+   "frwiki": "Fortifications de Tallinn",
+   "image": "Tornide väljak 2014.jpg",
+   "description": "Les fortifications de Tallinn (estonien : Tallinna linnamüür) sont un ensemble de murs, tours, portes et bastions construits autour de la vieille ville de Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220094",
+   "name": "Zoo de Tallinn",
+   "kind": "zoo",
+   "themes": [
+    "funParks",
+    "family",
+    "nature"
+   ],
+   "lat": 59.42072,
+   "lon": 24.65804,
+   "langs": 22,
+   "stars": 2,
+   "type": "parc zoologique estonien | zoo de tallinn",
+   "wikidataDescription": "parc zoologique estonien",
+   "frwiki": "Zoo de Tallinn",
+   "image": "Loomaaed.jpg",
+   "description": "Le zoo de Tallinn (estonien : Tallinna Loomaaed) est un parc zoologique situé dans le quartier de Veskimetsa à Tallinn en Estonie. Fondé en 1939, c'est le seul zoo d'Estonie et le plus visité des pays Baltes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2304576",
+   "name": "Synagogue de Tallinn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.43861,
+   "lon": 24.76667,
+   "langs": 21,
+   "stars": 2,
+   "type": "édifice religieux | synagogue de tallinn",
+   "wikidataDescription": "édifice religieux situé en Estonie",
+   "frwiki": "Synagogue de Tallinn",
+   "image": "2-Estonie-Tallin- synagogue- Extérieur.JPG",
+   "description": "La synagogue de Tallinn (en estonien : Tallinna sünagoog), aussi connue sous le nom de synagogue Beit Bella, est un édifice religieux situé à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2034107",
+   "name": "Théâtre dramatique d'Estonie",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 59.4347,
+   "lon": 24.7489,
+   "langs": 21,
+   "stars": 2,
+   "type": "théâtre | théâtre dramatique d'estonie",
+   "wikidataDescription": "théâtre à Tallinn, Estonie",
+   "frwiki": "Théâtre dramatique d'Estonie",
+   "image": "Teatro Dramático de Estonia, Tallinn, Estonia, 2012-08-05, DD 01.JPG",
+   "description": "Le Théâtre dramatique d'Estonie (en estonien : Eesti Draamateater) est un théâtre situé dans le quartier Kesklinn à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11883539",
+   "name": "Maison des Têtes Noires de Tallinn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43881,
+   "lon": 24.74671,
+   "langs": 20,
+   "stars": 2,
+   "type": "maison de la confrérie des têtes noires | maison des têtes noires de tallinn",
+   "wikidataDescription": "maison de la confrérie des Têtes Noires à Tallinn",
+   "frwiki": "Maison des Têtes Noires de Tallinn",
+   "image": "House of the Brotherhood of Blackheads in Tallinn3.JPG",
+   "description": "La maison de la confrérie des Têtes Noires (estonien : mustpeade vennaskonna hoone) ou maison des Têtes Noires (estonien : Mustpeade maja) est un bâtiment de Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1070298",
+   "name": "Place de l'Hôtel-de-Ville",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.43722,
+   "lon": 24.74528,
+   "langs": 19,
+   "stars": 2,
+   "type": "place | place de l'hôtel-de-ville",
+   "wikidataDescription": "place à Tallinn, Estonie",
+   "frwiki": "Place de l'Hôtel-de-Ville (Tallinn)",
+   "image": "Tallinn Raekoja plats (1).JPG",
+   "description": "La place de l'Hôtel-de-Ville (estonien : Raekoja plats) est la place de l'hôtel de ville de Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1253709",
+   "name": "Place de la chanson de Tallinn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.44504,
+   "lon": 24.80627,
+   "langs": 18,
+   "stars": 2,
+   "type": "scène musicale extérieure | place de la chanson de tallinn",
+   "wikidataDescription": "scène musicale extérieure en Estonie",
+   "frwiki": "Place de la chanson de Tallinn",
+   "image": "Estonia - Flickr - Jarvis-4.jpg",
+   "description": "Le place de la chanson de Tallinn (en estonien : Tallinna lauluväljak) est une scène musicale en plein air située à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q646974",
+   "name": "Hydroaéroport de Tallinn",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.45517,
+   "lon": 24.737,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée | hydroaéroport de tallinn",
+   "wikidataDescription": "musée dans l'ancien hydroaéroport de Tallinn",
+   "frwiki": "Hydroaéroport de Tallinn",
+   "image": "Lennuadam Sea Plane Museum.jpg",
+   "description": "L'hydro-aéroport (estonien : Lennusadam) est un Musée maritime situé à Tallinn en Estonie. Il est une des composantes du musée maritime estonien.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16409050",
+   "name": "Musée de l'architecture estonienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.44037,
+   "lon": 24.75648,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée de l'architecture estonienne",
+   "wikidataDescription": "",
+   "frwiki": "Musée de l'architecture estonienne",
+   "image": "Tallinn asv2022-04 img47 Architecture Museum.jpg",
+   "description": "Le musée de l'architecture estonienne (estonien : Eesti Arhitektuurimuuseum) est un musée situé dans le quartier de Rotermann de Kesklinn à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2064821",
+   "name": "Musée de l'histoire estonienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.4525,
+   "lon": 24.8104,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée de l'histoire estonienne",
+   "wikidataDescription": "",
+   "frwiki": "Musée de l'histoire estonienne",
+   "image": "Museo Estonio de Historia, Tallin, Estonia, 2012-08-05, DD 05.JPG",
+   "description": "Le musée de l'histoire estonienne (estonien : Eesti Ajaloomuuseum) est un musée situé dans le quartier Vanalinn à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q625590",
+   "name": "Musée des Occupations",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.43265,
+   "lon": 24.73943,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée | musée des occupations",
+   "wikidataDescription": "musée en Estonie",
+   "frwiki": "Musée des Occupations",
+   "image": null,
+   "description": "Le musée des Occupations (estonien : Okupatsioonide muuseum) est un musée de Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3743127",
+   "name": "Château de Glehn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.3878,
+   "lon": 24.6536,
+   "langs": 13,
+   "stars": 2,
+   "type": "château de glehn",
+   "wikidataDescription": "",
+   "frwiki": "Château de Glehn",
+   "image": "Glehni loss.jpg",
+   "description": "Le château de Glehn (estonien : Glehni loss) ou manoir de Mustamäe est un édifice construit dans la seconde moitié du XIXe siècle dans le quartier Hiiu du district de Nõmme au sud de la ville de Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11704264",
+   "name": "Théâtre Estonia",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 59.43472,
+   "lon": 24.75083,
+   "langs": 12,
+   "stars": 2,
+   "type": "bâtiment | théâtre estonia",
+   "wikidataDescription": "bâtiment à Tallinn",
+   "frwiki": "Théâtre Estonia",
+   "image": null,
+   "description": "Le théâtre Estonia (en estonien : Estonia teatrihoone) est un bâtiment proche du parc Tammsaare dans le quartier Kesklinn à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15528754",
+   "name": "Musée estonien des sapeurs-pompiers",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.43511,
+   "lon": 24.76387,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée estonien des sapeurs-pompiers",
+   "wikidataDescription": "musée à Tallinn",
+   "frwiki": "Musée estonien des sapeurs-pompiers",
+   "image": "Raua tn tuletõrjehoone.jpg",
+   "description": "Le musée estonien des sapeurs-pompiers est un musée consacré à la présentation du l'histoire et du patrimoine liés à la lutte contre les incendies en Estonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12104147",
+   "name": "Théâtre de marionnettes et musée NUKU",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.43824,
+   "lon": 24.74326,
+   "langs": 10,
+   "stars": 2,
+   "type": "théâtre de marionnettes et musée nuku",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre de marionnettes et musée NUKU",
+   "image": "Tallinn Lai tn 1 1095-3.jpg",
+   "description": "L'Eesti Noorsooteater auparavant ENSV Riiklik Nukuteater , Eesti Nukuteater , Eesti Nuku- ja Noorsooteater , NUKU teater est un théâtre de marionnettes situé à Tallinn.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4404493",
+   "name": "Jardin du roi du Danemark",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 59.43554,
+   "lon": 24.74087,
+   "langs": 9,
+   "stars": 2,
+   "type": "jardin du roi du danemark",
+   "wikidataDescription": "",
+   "frwiki": "Jardin du roi du Danemark",
+   "image": "Taani kuninga aiad Neitsitorni poole.jpg",
+   "description": "Le Jardin du roi du Danemark (estonien : Taani kuninga aed) est un espace vert à Toompea, la vieille ville de Tallinn.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16413289",
+   "name": "Musée estonien du Théâtre et de la Musique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.43481,
+   "lon": 24.74522,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | musée estonien du théâtre et de la musique",
+   "wikidataDescription": "musée à Tallin en Estonie",
+   "frwiki": "Musée estonien du Théâtre et de la Musique",
+   "image": "Assauwe torn Myyrivahe tänaval, vaade Harju tänava poolt, 8. august 2011.jpg",
+   "description": "Le musée estonien du Théâtre et de la Musique (estonien : Eesti Teatri- ja Muusikamuuseum) est un musée situé à Kesklinn à Tallinn en Estonie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q630524",
+   "name": "Aéroport international de Tallinn",
+   "langs": 49,
+   "why": "type non retenu (aéroport desservant tallinn | aéroport international de tall)"
+  },
+  {
+   "qid": "Q334761",
+   "name": "Lac Ülemiste",
+   "langs": 46,
+   "why": "relu à la main : réserve d’eau potable, fermée au public"
+  },
+  {
+   "qid": "Q278923",
+   "name": "A. Le Coq Arena",
+   "langs": 41,
+   "why": "relu à la main : stade"
+  },
+  {
+   "qid": "Q366960",
+   "name": "Banque d'Estonie",
+   "langs": 37,
+   "why": "type non retenu (banque centrale | banque d'estonie)"
+  },
+  {
+   "qid": "Q16835712",
+   "name": "Duché d'Estonie",
+   "langs": 34,
+   "why": "type non retenu (duché d'estonie)"
+  },
+  {
+   "qid": "Q171196",
+   "name": "Toompea",
+   "langs": 33,
+   "why": "doublon de Château de Toompea"
+  },
+  {
+   "qid": "Q609471",
+   "name": "Bibliothèque nationale d'Estonie",
+   "langs": 32,
+   "why": "type non retenu (bibliothèque nationale de la république d'estonie | biblioth)"
+  },
+  {
+   "qid": "Q1536909",
+   "name": "Tallink",
+   "langs": 30,
+   "why": "type non retenu (tallink)"
+  },
+  {
+   "qid": "Q633506",
+   "name": "Festival estonien de la Chanson",
+   "langs": 29,
+   "why": "type non retenu (festival estonien de la chanson)"
+  },
+  {
+   "qid": "Q904057",
+   "name": "Hôtel de ville de Tallinn",
+   "langs": 28,
+   "why": "type non retenu (édifice médiéval d'estonie | hôtel de ville de tallinn)"
+  },
+  {
+   "qid": "Q2045993",
+   "name": "Maison Stenbock",
+   "langs": 28,
+   "why": "type non retenu (maison stenbock)"
+  },
+  {
+   "qid": "Q1420569",
+   "name": "Pikk Hermann",
+   "langs": 28,
+   "why": "doublon de Château de Toompea"
+  },
+  {
+   "qid": "Q928267",
+   "name": "Soldat de bronze",
+   "langs": 26,
+   "why": "type non retenu (statut d'un soldat soviétique de la seconde guerre mondiale )"
+  },
+  {
+   "qid": "Q805683",
+   "name": "Gare de Tallinn-Baltique",
+   "langs": 26,
+   "why": "type non retenu (gare ferroviaire estonienne | gare de tallinn-baltique)"
+  },
+  {
+   "qid": "Q33172",
+   "name": "Saku Suurhall",
+   "langs": 24,
+   "why": "type non retenu (salle de sport | saku suurhall)"
+  },
+  {
+   "qid": "Q1341824",
+   "name": "Bataille de Lyndanisse",
+   "langs": 24,
+   "why": "type non retenu (bataille de lyndanisse)"
+  },
+  {
+   "qid": "Q836124",
+   "name": "Évacuation soviétique de Tallinn",
+   "langs": 23,
+   "why": "type non retenu (évacuation soviétique de tallinn)"
+  },
+  {
+   "qid": "Q2529281",
+   "name": "Colonne de la victoire de la guerre d'indépendance",
+   "langs": 23,
+   "why": "doublon de Place de la Liberté de Tallinn"
+  },
+  {
+   "qid": "Q282994",
+   "name": "Tour Grosse Marguerite",
+   "langs": 21,
+   "why": "doublon de Musée maritime estonien"
+  },
+  {
+   "qid": "Q911259",
+   "name": "Voile aux Jeux olympiques d'été de 1980",
+   "langs": 20,
+   "why": "type non retenu (voile aux jeux olympiques d'été de 1980)"
+  },
+  {
+   "qid": "Q1433248",
+   "name": "Nasdaq Tallinn",
+   "langs": 20,
+   "why": "type non retenu (nasdaq tallinn)"
+  },
+  {
+   "qid": "Q1841234",
+   "name": "Pharmacie de l'Hôtel-de-Ville de Tallinn",
+   "langs": 18,
+   "why": "type non retenu (pharmacie de l'hôtel-de-ville de tallinn)"
+  },
+  {
+   "qid": "Q2067240",
+   "name": "Peetri",
+   "langs": 18,
+   "why": "type non retenu (petit bourg estonien | peetri)"
+  },
+  {
+   "qid": "Q11133776",
+   "name": "Port de passagers de Tallinn",
+   "langs": 18,
+   "why": "type non retenu (port | port de passagers de tallinn)"
+  },
+  {
+   "qid": "Q4440501",
+   "name": "Agence européenne pour la gestion opérationnelle des systèmes d'information à grande échelle au sein de l'espace de liberté, de sécurité et de justice",
+   "langs": 18,
+   "why": "type non retenu (agence de l'union européenne | agence européenne pour la ges)"
+  },
+  {
+   "qid": "Q2166171",
+   "name": "Vanalinn",
+   "langs": 17,
+   "why": "type non retenu (quartier de tallinn | vanalinn)"
+  },
+  {
+   "qid": "Q2390567",
+   "name": "Théâtre de la ville de Tallinn",
+   "langs": 16,
+   "why": "type non retenu (théâtre de la ville de tallinn)"
+  },
+  {
+   "qid": "Q1302999",
+   "name": "Sokos Hotel Viru",
+   "langs": 16,
+   "why": "type non retenu (sokos hotel viru)"
+  },
+  {
+   "qid": "Q620000",
+   "name": "Diocèse de Tallinn",
+   "langs": 15,
+   "why": "type non retenu (diocèse catholique | diocèse de tallinn)"
+  },
+  {
+   "qid": "Q481578",
+   "name": "Offensive de Tallinn",
+   "langs": 15,
+   "why": "type non retenu (offensive de tallinn)"
+  },
+  {
+   "qid": "Q18128607",
+   "name": "Patinoire de Tondiraba",
+   "langs": 14,
+   "why": "type non retenu (patinoire de tondiraba)"
+  },
+  {
+   "qid": "Q2113694",
+   "name": "Järveküla",
+   "langs": 14,
+   "why": "type non retenu (village estonien | järveküla)"
+  },
+  {
+   "qid": "Q12361299",
+   "name": "Musée estonien d'Histoire naturelle",
+   "langs": 14,
+   "why": "doublon de Musée maritime estonien"
+  },
+  {
+   "qid": "Q957373",
+   "name": "Grand Prix de Tallinn-Tartu",
+   "langs": 13,
+   "why": "type non retenu (compétition de cyclisme | grand prix de tallinn-tartu)"
+  },
+  {
+   "qid": "Q676923",
+   "name": "Kopli",
+   "langs": 13,
+   "why": "type non retenu (quartier de tallinn | kopli)"
+  },
+  {
+   "qid": "Q2047926",
+   "name": "Centre d'excellence pour la cyberdéfense en coopération",
+   "langs": 13,
+   "why": "type non retenu (centre d'excellence pour la cyberdéfense en coopération)"
+  },
+  {
+   "qid": "Q2705653",
+   "name": "Vieux Thomas",
+   "langs": 13,
+   "why": "type non retenu (symbole de tallinn | vieux thomas)"
+  },
+  {
+   "qid": "Q113841301",
+   "name": "Tournoi de tennis de Tallinn",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de tallinn)"
+  },
+  {
+   "qid": "Q2067529",
+   "name": "Château de Maarjamäe",
+   "langs": 12,
+   "why": "doublon de Musée de l'histoire estonienne"
+  },
+  {
+   "qid": "Q1362100",
+   "name": "Académie maritime estonienne",
+   "langs": 11,
+   "why": "type non retenu (école supérieure estonienne | académie maritime estonienne)"
+  },
+  {
+   "qid": "Q4294315",
+   "name": "Ministère de l'Intérieur",
+   "langs": 11,
+   "why": "type non retenu (ministère de l'intérieur)"
+  },
+  {
+   "qid": "Q1721811",
+   "name": "Kaitsepolitseiamet",
+   "langs": 11,
+   "why": "type non retenu (kaitsepolitseiamet)"
+  },
+  {
+   "qid": "Q2446976",
+   "name": "Maison de la chevalerie estonienne",
+   "langs": 10,
+   "why": "type non retenu (maison de la chevalerie estonienne)"
+  },
+  {
+   "qid": "Q3664917",
+   "name": "Centre sportif olympique de voile de Tallinn",
+   "langs": 10,
+   "why": "type non retenu (centre sportif olympique de voile de tallinn)"
+  },
+  {
+   "qid": "Q746642",
+   "name": "Astangu",
+   "langs": 10,
+   "why": "type non retenu (quartier de tallinn | astangu)"
+  },
+  {
+   "qid": "Q720876",
+   "name": "Suur Tõll",
+   "langs": 10,
+   "why": "type non retenu (suur tõll)"
+  },
+  {
+   "qid": "Q414674",
+   "name": "Bibliothèque académique de l'Université de Tallinn",
+   "langs": 10,
+   "why": "type non retenu (bibliothèque académique de l'université de tallinn)"
+  },
+  {
+   "qid": "Q282457",
+   "name": "Omniva",
+   "langs": 10,
+   "why": "type non retenu (omniva)"
+  },
+  {
+   "qid": "Q12365996",
+   "name": "Parc de Kadriorg",
+   "langs": 10,
+   "why": "doublon de Château de Kadriorg"
+  },
+  {
+   "qid": "Q18623936",
+   "name": "Grande Guilde",
+   "langs": 9,
+   "why": "type non retenu (grande guilde)"
+  },
+  {
+   "qid": "Q10932366",
+   "name": "Académie estonienne des affaires intérieures",
+   "langs": 9,
+   "why": "type non retenu (académie estonienne des affaires intérieures)"
+  },
+  {
+   "qid": "Q1008450",
+   "name": "Kelmiküla",
+   "langs": 9,
+   "why": "type non retenu (quartier de tallinn | kelmiküla)"
+  },
+  {
+   "qid": "Q3741208",
+   "name": "École de commerce estonienne",
+   "langs": 9,
+   "why": "type non retenu (école de commerce estonienne)"
+  },
+  {
+   "qid": "Q5369909",
+   "name": "Ambassade d'Ukraine en Estonie",
+   "langs": 9,
+   "why": "type non retenu (ambassade d'ukraine en estonie)"
+  },
+  {
+   "qid": "Q7209550",
+   "name": "Politsei- ja Piirivalveamet",
+   "langs": 9,
+   "why": "type non retenu (politsei- ja piirivalveamet)"
+  },
+  {
+   "qid": "Q6867006",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 9,
+   "why": "type non retenu (ministère des affaires étrangères)"
+  },
+  {
+   "qid": "Q1533091",
+   "name": "Cimetière de Kopli",
+   "langs": 9,
+   "why": "relu à la main : ancien cimetière, disparu"
+  },
+  {
+   "qid": "Q2495510",
+   "name": "Bataille de Reval",
+   "langs": 8,
+   "why": "type non retenu (bataille de reval)"
+  },
+  {
+   "qid": "Q5494715",
+   "name": "Ambassade de Finlande en Estonie",
+   "langs": 8,
+   "why": "type non retenu (mission diplomatique finlandaise | ambassade de finlande en )"
+  },
+  {
+   "qid": "Q11901740",
+   "name": "Viru Keskus",
+   "langs": 8,
+   "why": "type non retenu (centre commercial | viru keskus)"
+  },
+  {
+   "qid": "Q1352978",
+   "name": "Radisson Collection Tallinn",
+   "langs": 8,
+   "why": "type non retenu (radisson collection tallinn)"
+  },
+  {
+   "qid": "Q12367721",
+   "name": "Ministère de la Culture",
+   "langs": 8,
+   "why": "type non retenu (ministère estonien | ministère de la culture)"
+  },
+  {
+   "qid": "Q1279937",
+   "name": "Pikk tänav",
+   "langs": 8,
+   "why": "type non retenu (pikk tänav)"
+  },
+  {
+   "qid": "Q1630504",
+   "name": "Swissôtel Tallinn",
+   "langs": 8,
+   "why": "type non retenu (swissôtel tallinn)"
+  },
+  {
+   "qid": "Q5401903",
+   "name": "Prison de Patarei",
+   "langs": 8,
+   "why": "type non retenu (prison estonienne | prison de patarei)"
+  },
+  {
+   "qid": "Q17513931",
+   "name": "Port de Paljassaare",
+   "langs": 7,
+   "why": "type non retenu (port de paljassaare)"
+  },
+  {
+   "qid": "Q3743981",
+   "name": "Port de Bekker",
+   "langs": 7,
+   "why": "type non retenu (port | port de bekker)"
+  },
+  {
+   "qid": "Q12367717",
+   "name": "Kultuurikatel",
+   "langs": 7,
+   "why": "type non retenu (kultuurikatel)"
+  },
+  {
+   "qid": "Q3897209",
+   "name": "Passage Sainte-Catherine",
+   "langs": 7,
+   "why": "type non retenu (ruelle de tallinn | passage sainte-catherine)"
+  },
+  {
+   "qid": "Q4449392",
+   "name": "Auberge de Kolu",
+   "langs": 7,
+   "why": "type non retenu (auberge de kolu)"
+  },
+  {
+   "qid": "Q12376116",
+   "name": "Gare de Tallinn-Väikse",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire estonienne | gare de tallinn-väikse)"
+  },
+  {
+   "qid": "Q1120129",
+   "name": "Olümpia hotell",
+   "langs": 7,
+   "why": "type non retenu (olümpia hotell)"
+  },
+  {
+   "qid": "Q16412053",
+   "name": "Tremplins de saut à ski de Mustamäe",
+   "langs": 7,
+   "why": "type non retenu (tremplins de saut à ski de mustamäe)"
+  },
+  {
+   "qid": "Q8079449",
+   "name": "Centre commercial d'Ülemiste",
+   "langs": 7,
+   "why": "type non retenu (c'est un centre commercial | centre commercial d'ülemiste)"
+  },
+  {
+   "qid": "Q4462890",
+   "name": "Trois Sœurs",
+   "langs": 7,
+   "why": "type non retenu (trois sœurs)"
+  },
+  {
+   "qid": "Q14631375",
+   "name": "Hippodrome de Tallinn",
+   "langs": 6,
+   "why": "type non retenu (piste de courses de trot | hippodrome de tallinn)"
+  },
+  {
+   "qid": "Q6352233",
+   "name": "Salle de sport de Kalev",
+   "langs": 6,
+   "why": "type non retenu (salle de sport de kalev)"
+  },
+  {
+   "qid": "Q12373050",
+   "name": "Pärnu maantee",
+   "langs": 6,
+   "why": "type non retenu (rue de tallinn | pärnu maantee)"
+  },
+  {
+   "qid": "Q12367428",
+   "name": "Péninsule de Kopli",
+   "langs": 6,
+   "why": "type non retenu (péninsule de tallinn | péninsule de kopli)"
+  },
+  {
+   "qid": "Q2066745",
+   "name": "Härjapea",
+   "langs": 6,
+   "why": "type non retenu (härjapea)"
+  }
+ ]
+}

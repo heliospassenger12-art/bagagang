@@ -136,7 +136,32 @@ REJECTED_NAMES = {
     'Pont de Brienenoord': 'pont d’autoroute',
     "Abbaye d'Altmünster": 'abbaye disparue',
     'Villa Louvigny': 'bâtiment administratif, pas un lieu à visiter',
+    'Palais présidentiel de Zagreb': 'bâtiment officiel, pas un lieu à visiter',
+    'Palais présidentiel de Ljubljana': 'bâtiment officiel, pas un lieu à visiter',
+    'Q5191303': 'Palais de Cristal de Ljubljana : tour de bureaux, pas un lieu à visiter',
+    'Pont Lafranconi': 'pont d’autoroute',
+    'Lac Ülemiste': 'réserve d’eau potable, fermée au public',
+    'Cimetière de Kopli': 'ancien cimetière, disparu',
+    'Observatoire de Tallinn': 'petit observatoire, pas un lieu à visiter',
+    'Monument aux libérateurs de Riga et de la Lettonie soviétique des envahisseurs fascistes': 'démoli en 2022',
+    'Statue de Pouchkine à Riga': 'retirée en 2023',
+    'Zunda Towers': 'tours d’habitation et de bureaux, pas un lieu à visiter',
+    'Iļģuciems': 'quartier d’habitation, pas un lieu à visiter',
+    'Pont Salu': 'pont routier, pas un lieu à visiter',
+    'Q4534162': 'Pont du Sud de Riga : pont de voie rapide',
+    'Palais du Seimas': 'parlement, pas un lieu à visiter',
+    'Pont de Valakupiai': 'pont routier, pas un lieu à visiter',
+    "Pont d'Askøy": 'pont routier hors de la ville',
+    'Nordåsvatnet': 'bras de mer en banlieue, pas un lieu à visiter',
+    'Stade Maksimir': 'stade',
+    'A. Le Coq Arena': 'stade',
+    'Synagogue de Zagreb': 'détruite en 1941',
 }
+
+
+def rejected_by_hand(row):
+    """Raison du rejet à la main, par nom ou par fiche Wikidata (pour un nom que d'autres villes portent), sinon None."""
+    return REJECTED_NAMES.get(row['name']) or REJECTED_NAMES.get(row.get('qid') or '')
 
 THEMES = {
     'museum': ['museums', 'history'], 'church': ['monuments', 'history'], 'park': ['nature', 'family'],
@@ -150,9 +175,61 @@ PARK_KINDS = ('waterPark', 'themePark', 'aquarium', 'zoo')
 # Relu à la main : le genre trouvé par le programme n'est pas le bon.
 KIND_FIXES = {'Skansen': 'museum'}  # musée de plein air d'abord, avec un zoo
 
+# Relu à la main : lieu célèbre que le programme écartait parce que son type ne dit rien (« bâtiment de
+# Bergen », « montagne norvégienne », un simple nom…). On ne donne ici que le GENRE, par fiche Wikidata :
+# le nom, le point, la notoriété et le texte viennent toujours de Wikipédia, et les autres règles
+# (rayon, notoriété minimale, doublons) s'appliquent comme pour les autres.
+FORCED_KINDS = {
+    'Q1258998': 'monument',  # Salone (Split) : ruines de la ville romaine
+    'Q1789113': 'park',  # Marjan (Split) : colline boisée
+    'Q153430': 'neighborhood',  # Bryggen (Bergen) : quai de la Hanse
+    'Q1420616': 'viewpoint',  # Fløyen (Bergen)
+    'Q386192': 'viewpoint',  # Ulriken (Bergen)
+    'Q2722290': 'monument',  # Gamlehaugen (Bergen)
+    'Q571683': 'church',  # Mariakirken (Bergen)
+    'Q1783706': 'monument',  # Harpa (Reykjavik)
+    'Q1367886': 'viewpoint',  # Perlan (Reykjavik)
+    'Q1067075': 'monument',  # Höfði (Reykjavik)
+    'Q1141052': 'monument',  # Le Voyageur du Soleil (Reykjavik)
+    'Q116492': 'park',  # Viðey (Reykjavik)
+    'Q151294': 'neighborhood',  # Laugavegur (Reykjavik)
+    'Q7319496': 'museum',  # Reykjavík 871±2 (Reykjavik)
+    'Q676315': 'monument',  # Tromostovje, le Triple pont (Ljubljana)
+    'Q1520466': 'monument',  # Bibliothèque nationale et universitaire de Slovénie (Ljubljana)
+    'Q2428528': 'park',  # Tivoli (Ljubljana)
+    'Q6438656': 'monument',  # Križanke (Ljubljana)
+    'Q1013127': 'monument',  # Medvedgrad (Zagreb)
+    'Q1278569': 'neighborhood',  # Gradec (Zagreb)
+    'Q949401': 'neighborhood',  # Ilica (Zagreb)
+    'Q914562': 'monument',  # Kiek in de Kök (Tallinn)
+    'Q2089605': 'monument',  # Fortifications de Tallinn
+    'Q11883539': 'monument',  # Maison des Têtes Noires de Tallinn
+    'Q18523881': 'neighborhood',  # Rotermann (Tallinn)
+    'Q74736': 'monument',  # Maison des Têtes noires de Riga
+    'Q282196': 'monument',  # Trois Frères (Riga)
+    'Q2533242': 'monument',  # Maison du Chat (Riga)
+    'Q1133733': 'monument',  # Bibliothèque nationale de Lettonie (Riga)
+    'Q2662784': 'monument',  # Grande Guilde de Riga
+    'Q2568596': 'monument',  # Petite Guilde de Riga
+    'Q1988894': 'neighborhood',  # Rue Pilies (Vilnius)
+    'Q5915642': 'museum',  # Maison des Signataires (Vilnius)
+    'Q388667': 'museum',  # Universeum (Göteborg)
+    'Q1538271': 'neighborhood',  # Haga (Göteborg)
+    'Q1559698': 'monument',  # Götaplatsen (Göteborg)
+    'Q2905032': 'neighborhood',  # Kungsportsavenyn (Göteborg)
+    'Q3288521': 'park',  # Slottsskogen (Göteborg)
+    'Q3141469': 'park',  # Trädgårdsföreningen (Göteborg)
+    'Q1570303': 'monument',  # Fortin à la couronne (Göteborg)
+}
+
 STOP = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'the', 'of', 'and', 'et', 'a', 'en', 'el', 'il', 'di', 'del', 'della',
         'musee', 'museum', 'museo', 'saint', 'sainte', 'st', 'eglise', 'place', 'palais', 'parc', 'tour', 'pont', 'basilique',
-        'cathedrale', 'marche'}
+        'cathedrale', 'marche',
+        # Mots de tous les jours : « Maison du Chat » et « Maison des Têtes noires » ne sont pas le même lieu.
+        'maison', 'chateau', 'theatre', 'synagogue', 'porte', 'fontaine', 'statue', 'monument', 'jardin', 'jardins',
+        'rue', 'grand', 'grande', 'petit', 'petite', 'vieux', 'vieille', 'national', 'nationale', 'royal', 'royale',
+        'galerie', 'opera', 'cimetiere', 'chapelle', 'couvent', 'monastere', 'abbaye', 'mosquee', 'forteresse',
+        'hotel', 'musees', 'notre', 'dame', 'art', 'arts', 'histoire', 'ville'}
 
 
 def norm(text):
@@ -170,6 +247,8 @@ def get(url, params):
     cache_file = CACHE / (hashlib.sha1(full.encode()).hexdigest() + '.json') if CACHE else None
     if cache_file and cache_file.exists():
         return json.loads(cache_file.read_text())
+    if os.environ.get('DEST_OFFLINE'):
+        raise SystemExit('pas en mémoire (DEST_OFFLINE) : ville laissée telle quelle')
     for attempt in range(12):
         try:
             request = urllib.request.Request(full, headers={'User-Agent': UA})
@@ -293,6 +372,7 @@ def build_city_fr(dest):
         # La description d'abord (« musée d'art ») ; si elle ne dit rien (« édifice »), le nom (« Palais Sándor »).
         labels = ([head_of(description)] if description else []) + [name]
         kind, type_text = classify(labels)
+        kind = FORCED_KINDS.get(qid, kind)
         coords = (page.get('coordinates') or [None])[0]
         reason = None
         if not kind:
@@ -308,7 +388,7 @@ def build_city_fr(dest):
             elif not inside(dest.get('bounds'), point):
                 reason = 'hors de la zone (île ou pays voisin)'
             else:
-                twin = duplicate(name, point, hand)
+                twin = duplicate(name, point, hand, city_words(dest))
                 if twin:
                     reason = f'déjà dans le catalogue écrit à la main ({twin})'
         if reason:
@@ -437,11 +517,23 @@ def hand_written(city_key):
     return out
 
 
-def duplicate(name, point, others):
-    mine = words(name)
+def city_words(dest):
+    """Mots du nom de la ville : « … de Riga » ne suffit pas à dire que deux lieux de Riga sont le même."""
+    return frozenset().union(*(words(text) for text in [dest['name'], dest['wiki'], *dest['aliases']]))
+
+
+# Relu à la main : deux lieux bien distincts à moins de 60 m l'un de l'autre (fiche Wikidata de celui à garder).
+DISTINCT = {
+    'Q1586390',  # Musée de l'occupation de la Lettonie, à côté de la maison des Têtes noires (Riga)
+    'Q2089605',  # Fortifications de Tallinn (le point de l'article tombe près de la cathédrale Sainte-Marie)
+}
+
+
+def duplicate(name, point, others, ignore=frozenset()):
+    mine = words(name) - ignore
     for other_name, lat, lon in others:
         distance = meters(point, (lat, lon))
-        theirs = words(other_name)
+        theirs = words(other_name) - ignore
         if norm(name) == norm(other_name) or (distance < 400 and mine & theirs) or distance < 60:
             return other_name
     return None
@@ -488,6 +580,7 @@ def build_city_wikidata(dest):
         langs = sum(1 for site in entity.get('sitelinks', {}) if site.endswith('wiki') and site not in ('commonswiki', 'specieswiki'))
         labels = [label for tid in claim_ids(entity, 'P31') for label in type_label.get(tid, [])]
         kind, type_text = classify(labels, protected=bool(claim_value(entity, 'P1435')))
+        kind = FORCED_KINDS.get(qid, kind)
         coords = claim_value(entity, 'P625')
         reason = None
         if not name:
@@ -505,7 +598,7 @@ def build_city_wikidata(dest):
             if meters(center, point) > dest['radiusKm'] * 1000:
                 reason = 'hors du rayon'
             else:
-                twin = duplicate(name, point, hand)
+                twin = duplicate(name, point, hand, city_words(dest))
                 if twin:
                     reason = f'déjà dans le catalogue écrit à la main ({twin})'
         if reason:
@@ -530,8 +623,8 @@ def finish_city(dest, center, city_qid, hand, rows, rejected):
     for row in rows:
         if len(kept) >= dest.get('perCity', PER_CITY):
             break
-        if row['name'] in REJECTED_NAMES:
-            rejected.append({'qid': row['qid'], 'name': row['name'], 'langs': row['langs'], 'why': f"relu à la main : {REJECTED_NAMES[row['name']]}"})
+        if rejected_by_hand(row):
+            rejected.append({'qid': row['qid'], 'name': row['name'], 'langs': row['langs'], 'why': f"relu à la main : {rejected_by_hand(row)}"})
             continue
         if counts.get(row['kind'], 0) >= CAPS[row['kind']]:
             continue
@@ -540,7 +633,8 @@ def finish_city(dest, center, city_qid, hand, rows, rejected):
             continue
         if sub == 'stade' and row['langs'] < STADIUM_MIN_LANGS:
             continue
-        twin = duplicate(row['name'], (row['lat'], row['lon']), [(k['name'], k['lat'], k['lon']) for k in kept])
+        twin = None if row['qid'] in DISTINCT else duplicate(
+            row['name'], (row['lat'], row['lon']), [(k['name'], k['lat'], k['lon']) for k in kept], city_words(dest))
         if twin:
             rejected.append({'qid': row['qid'], 'name': row['name'], 'langs': row['langs'], 'why': f'doublon de {twin}'})
             continue
@@ -610,7 +704,7 @@ def write_ts(cities):
         lines.append('      },')
         lines.append('      places: [')
         for row in city['places']:
-            if row['name'] in REJECTED_NAMES:
+            if rejected_by_hand(row):
                 continue
             kind, row_themes = park_kind(row)
             if kind != row['kind']:
@@ -651,8 +745,10 @@ def main():
                 continue
             releve.write_text(json.dumps(city, ensure_ascii=False, indent=1) + '\n')
             print(f"  {len(city['places'])} lieux (+ {city['handWritten']} écrits à la main)", flush=True)
+    # DEST_MAX_BATCH=9 : n'écrit que les lots déjà relus (le suivant peut être en cours de relevé).
+    last = float(os.environ.get('DEST_MAX_BATCH') or 'inf')
     cities = [json.loads((RELEVES / f"{d['key']}.json").read_text()) for d in destinations
-              if 'key' in d and (RELEVES / f"{d['key']}.json").exists()]
+              if 'key' in d and d['batch'] <= last and (RELEVES / f"{d['key']}.json").exists()]
     # Une ville avec moins de 3 lieux sûrs n'est pas publiée (jamais de remplissage) : son relevé reste.
     thin = [c['name'] for c in cities if len(c['places']) + c.get('handWritten', 0) < 3]
     if thin:

@@ -4009,6 +4009,548 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('split');
+    return {
+      city: {
+        key: 'split',
+        name: 'Split',
+        aliases: ['split'],
+        center: { latitude: 43.51, longitude: 16.44 },
+        timezone: 'Europe/Zagreb',
+      },
+      places: [
+        // prettier-ignore
+        p('Q322287', 'Palais de Dioclétien', 'monument', ['monuments', 'history', 'photo'], 43.50806, 16.43972, 3, 'Le palais de Dioclétien (en croate : Dioklecijanova palača) est la résidence impériale fortifiée construite par l\'empereur romain Dioclétien sur la côte dalmate pour s\'y retirer après son abdication volontaire en 305.', 'View of Diocletian\'s Palace, Split 01.jpg', 'Palais de Dioclétien'),
+        // prettier-ignore
+        p('Q1258998', 'Salone', 'monument', ['monuments', 'history', 'photo'], 43.53944, 16.48306, 3, 'Salone (grec ancien : Σάλωνα) est une ancienne cité romaine, autrefois capitale de la Dalmatie, aujourd\'hui champ de ruines situé dans la municipalité de Solin (Croatie), à environ 5 km de Split.', 'Episcopal Center (Salona) 03.jpg', 'Salone'),
+        // prettier-ignore
+        p('Q1268475', 'Cathédrale Saint-Domnion de Split', 'church', ['monuments', 'history'], 43.50809, 16.44049, 2, 'La cathédrale Saint-Domnion (en croate : Katedrala svetog Dujma) est une cathédrale catholique dédiée à Domnion de Salone, située à l\'intérieur du palais de Dioclétien dans la ville de Split du comitat de Split-Dalmatie en Croatie.', 'Croatia-01187 - Diocletian\'s Mausoleum (9551299006).jpg', 'Cathédrale Saint-Domnion de Split'),
+        // prettier-ignore
+        p('Q1291166', 'Théâtre national croate de Split', 'monument', ['localCulture', 'monuments'], 43.51111, 16.43694, 2, 'Le Théâtre national croate de Split (en croate : Hrvatsko Narodno Kazalište - HNK u Splitu) est situé dans la ville de Split en Croatie. Il a été fondé en 1893. Le théâtre est situé sur la place Gaje Bulat à Split.', 'Split - Hrvatsko narodno kazalište Split (49019241531).jpg', 'Théâtre national croate de Split'),
+        // prettier-ignore
+        p('Q1789113', 'Marjan', 'park', ['nature', 'family'], 43.5083, 16.41917, 2, 'Marjan est une colline dominant la ville de Split, située dans le comitat de Split-Dalmatie. Elle est recouverte d\'une dense forêt méditerranéenne et entièrement entourée par la mer.', 'Marjan hill, Split.jpg', 'Marjan (Split)'),
+        // prettier-ignore
+        p('Q1259993', 'Aqueduc de Dioclétien', 'monument', ['monuments', 'history', 'photo'], 43.52412, 16.4895, 2, 'L\'aqueduc de Dioclétien (en croate : Dioklecijanov akvadukt) est un ancien aqueduc romain situé près de Split (en latin : Spalatum), en Croatie.', 'Bridge of the Diocletian aqueduct in Split.jpg', 'Aqueduc de Dioclétien'),
+        // prettier-ignore
+        p('Q12629316', 'Église de la Sainte-Trinité de Split', 'church', ['monuments', 'history'], 43.5209, 16.4358, 2, 'L\'Église de la Sainte-Trinité (en croate : Crkva sv. Trojstva) est une église catholique pré-romane située à Split, en Croatie.', 'Crkva sv. trojice.jpg', 'Église de la Sainte-Trinité de Split'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('zagreb');
+    return {
+      city: {
+        key: 'zagreb',
+        name: 'Zagreb',
+        aliases: ['zagreb'],
+        center: { latitude: 45.8131, longitude: 15.9773 },
+        timezone: 'Europe/Zagreb',
+      },
+      places: [
+        // prettier-ignore
+        p('Q312220', 'Cathédrale de Zagreb', 'church', ['monuments', 'history'], 45.8145, 15.98005, 3, 'La cathédrale Notre-Dame-de-l\'Assomption, Saint-Étienne et Saint-Ladislas est la cathédrale catholique de la ville de Zagreb en Croatie. Elle est située dans la ville haute, au cœur du quartier de Kaptol.', 'Zagreb Cathedral 01.jpg', 'Cathédrale de Zagreb'),
+        // prettier-ignore
+        p('Q268151', 'Théâtre national croate', 'monument', ['localCulture', 'monuments'], 45.80944, 15.97, 3, 'Le Théâtre national croate (en croate, Hrvatsko narodno kazalište, HNK) de Zagreb est un théâtre fondé en 1840. La compagnie d\'opéra a été fondée en 1870. Sa capacité actuelle est de 671 places.', 'Teatro Nacional, Zagreb, Croacia, 2014-04-13, DD 03.JPG', 'Théâtre national croate (Zagreb)'),
+        // prettier-ignore
+        p('Q1637186', 'Église Saint-Marc de Zagreb', 'church', ['monuments', 'history'], 45.81646, 15.97353, 2, 'L\'église Saint-Marc est une église paroissiale de Gradec (une partie de la Ville Haute Zagreb) en Croatie. Elle est située place Saint-Marc, dans la ville haute (Gorni Grad en croate).', 'St Marks Church Zagreb.jpg', 'Église Saint-Marc de Zagreb'),
+        // prettier-ignore
+        p('Q1954595', 'Musée des relations rompues', 'museum', ['museums', 'history'], 45.81517, 15.97358, 2, 'Le musée des relations rompues, musée des cœurs brisés, musée des séparations ou musée des séparations amoureuses (croate : muzej prekinutih veza) est un musée situé à Zagreb, capitale de la Croatie, plus précisément au numéro 2 de la rue Ćirila i Metoda.', 'Museum of Broken Relationships logo.svg', 'Musée des relations rompues'),
+        // prettier-ignore
+        p('Q1262136', 'Cimetière de Mirogoj', 'monument', ['monuments', 'history', 'photo'], 45.83569, 15.98444, 2, 'Le cimetière de Mirogoj ([mîrɔɡɔːj]) est un cimetière situé à Zagreb, la capitale de la Croatie.', 'Mirogoj Cemetery Front.jpg', 'Cimetière de Mirogoj'),
+        // prettier-ignore
+        p('Q377002', 'Place Ban-Jelačić', 'monument', ['monuments', 'history', 'photo'], 45.81306, 15.97722, 2, 'La place Ban-Jelačić (en croate, Trg Bana Jelačića) est la place centrale de Zagreb, la capitale de la Croatie. Elle est nommée en l\'honneur du Ban Josip Jelačić.', 'Zagreb (29255640143).jpg', 'Place Ban-Jelačić'),
+        // prettier-ignore
+        p('Q220113', 'Parc zoologique de Zagreb', 'zoo', ['funParks', 'family', 'nature'], 45.82278, 16.02194, 2, 'Le parc zoologique de Zagreb (Zoološki vrt grada Zagreba) est un parc zoologique croate situé au sein du parc Maksimir de Zagreb. Il est l\'un des trois zoos de Croatie.', 'Maksimir zoo entrance.jpg', 'Parc zoologique de Zagreb'),
+        // prettier-ignore
+        p('Q1013127', 'Medvedgrad', 'monument', ['monuments', 'history', 'photo'], 45.8694, 15.94056, 2, 'Le château de Medvedgrad (en hongrois: Medvevár) est un ancien château fort en ruine situé à 10 km au nord de Zagreb, en Croatie, au sein du massif montagneux de Medvednica.', 'Stari grad Medvedgrad - Zagreb 02.jpg', 'Medvedgrad'),
+        // prettier-ignore
+        p('Q1936046', 'Musée Mimara', 'museum', ['museums', 'art'], 45.80833, 15.96694, 2, 'L\'institution publique de la collection d\'art d\'Ante et Wiltrud Topić Mimara, plus connue sous le nom de musée Mimara (en croate : Muzej Mimara), ouvert en 1987, est un musée d’art situé dans la ville de Zagreb en Croatie, abritant la collection de Wiltrud…', 'Museo Mimara, Zagreb, Croacia, 2014-04-20, DD 01.JPG', 'Musée Mimara'),
+        // prettier-ignore
+        p('Q18889320', 'Basilique du Sacré-Cœur de Zagreb', 'church', ['monuments', 'history'], 45.80889, 15.98241, 2, 'La basilique du Sacré-Cœur (en croate : Bazilika Srca Isusova) est un édifice religieux catholique sis à Zagreb, la capitale de Croatie.', 'Bazilika Srca Isusovog, Zagreb.jpg', 'Basilique du Sacré-Cœur de Zagreb'),
+        // prettier-ignore
+        p('Q1275381', 'Cathédrale de la Transfiguration de Zagreb', 'church', ['monuments', 'history'], 45.81265, 15.9739, 2, 'La cathédrale de la Transfiguration de Zagreb, la capitale de la Croatie, est le siège de la métropole de Zagreb et de Ljubljana de l\'Église orthodoxe serbe.', 'Záhřeb, pravoslavný chrám 4.jpg', 'Cathédrale de la Transfiguration de Zagreb'),
+        // prettier-ignore
+        p('Q3503103', 'Musée d\'art contemporain de Zagreb', 'museum', ['museums', 'art'], 45.77881, 15.98186, 2, 'Le Musée d\'art contemporain (en croate : Muzej suvremene umjetnosti, souvent abrégé en MSU) est un musée d\'art contemporain situé sur l\'avenue Dubrovnik à Zagreb en Croatie. C\'est le musée le plus grand et le plus moderne du pays.', 'Msu-museum-contemporary-art-zagreb-2.jpg', 'Musée d\'art contemporain de Zagreb'),
+        // prettier-ignore
+        p('Q391613', 'Pavillon des arts de Zagreb', 'museum', ['museums', 'art'], 45.80722, 15.97861, 2, 'Le pavillon des arts de Zagreb (en croate : Umjetnički paviljon u Zagrebu) est une galerie d\'art située à Zagreb, en Croatie, sur la place Tomislav Ier. Le projet a été lancé en 1895 par le peintre croate Vlaho Bukovac.', 'Pabellón del Arte, Zagreb, Croacia, 2014-04-20, DD 05.JPG', 'Pavillon des arts de Zagreb'),
+        // prettier-ignore
+        p('Q8366704', 'Musée d\'histoire naturelle de Croatie', 'museum', ['museums', 'history'], 45.81712, 15.97231, 2, 'Le musée d\'histoire naturelle de Croatie (en croate : Hrvatski prirodoslovni muzej) est le plus ancien et le plus grand musée d\'histoire naturelle du pays, ainsi que l\'institution principale pour la recherche, la préservation et la collection en histoire…', 'Hrvatski prirodoslovni muzej.jpg', 'Musée d\'histoire naturelle de Croatie'),
+        // prettier-ignore
+        p('Q2986837', 'Tour Lotrščak', 'monument', ['monuments', 'history', 'photo'], 45.81457, 15.97331, 2, 'La Tour Lotrščak (croate : Kula Lotrščak) est une tour fortifiée située à Zagreb en Croatie, dans une partie ancienne de la ville appelée Gradec ou Gornji Grad (Ville Haute).', 'Kula Lotrscak 0707.JPG', 'Tour Lotrščak'),
+        // prettier-ignore
+        p('Q949401', 'Ilica', 'neighborhood', ['photo', 'shopping'], 45.81449, 15.93728, 2, 'Ilica est une des rues les plus anciennes et les plus longues de Zagreb, capitale croate.', 'Straße Ilica in Zagreb.jpg', 'Ilica (Zagreb)'),
+        // prettier-ignore
+        p('Q612619', 'Place Nikola Šubić Zrinski', 'monument', ['monuments', 'history', 'photo'], 45.81028, 15.97806, 2, 'La place Nikola Šubić Zrinski est une place arborée de Zagreb, en Croatie. Portail de l’architecture et de l’urbanisme Portail de la Croatie', 'Zagreb areal view (5).jpg', 'Place Nikola Šubić Zrinski'),
+        // prettier-ignore
+        p('Q348076', 'Parc Maksimir', 'park', ['nature', 'family'], 45.82964, 16.02047, 2, 'Le parc Maksmir est le plus ancien parc public de la capitale de la Croatie, Zagreb, dans l\'arrondissement du même nom. D\'une superficie de 316 ha, le parc est fondé en 1787 et ouvert au public en 1794.', 'Zagreb - Maksimirsko jezero u travnju.JPG', 'Parc Maksimir'),
+        // prettier-ignore
+        p('Q1258421', 'Galerie Strossmayer des maîtres anciens', 'museum', ['museums', 'art'], 45.80912, 15.97851, 2, 'La galerie Strossmayer des maîtres anciens (croate : Strossmayerova galerija starih majstora) est un musée des beaux-arts de Zagreb, en Croatie ; il rassemble la collection léguée à la ville en 1884 par l\'évêque Josip Juraj Strossmayer.', 'Croatian Academy of Science and Arts.JPG', 'Galerie Strossmayer des maîtres anciens'),
+        // prettier-ignore
+        p('Q603560', 'Porte de pierre', 'monument', ['monuments', 'history', 'photo'], 45.8158, 15.9753, 2, 'La Porte de pierre (en croate : Kamenita vrata) est un point de repère de la ville haute de Zagreb en Croatie. Elle a été construite entre 1242 et 1266 et a pris son aspect actuel au XVIIIe siècle.', 'Stone Gate (Kamenita Vrata).jpg', 'Porte de pierre (Zagreb)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('ljubljana');
+    return {
+      city: {
+        key: 'ljubljana',
+        name: 'Ljubljana',
+        aliases: ['ljubljana'],
+        center: { latitude: 46.0514, longitude: 14.506 },
+        timezone: 'Europe/Ljubljana',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2075156', 'Château de Ljubljana', 'monument', ['monuments', 'history', 'photo'], 46.04889, 14.5083, 3, 'Le château de Ljubljana (en slovène : Ljubljanski grad) est un château situé au sommet de la colline du centre-ville de Ljubljana en Slovénie.', 'Ljubljanski grad-dvorisce.JPG', 'Château de Ljubljana'),
+        // prettier-ignore
+        p('Q1236564', 'Cathédrale Saint-Nicolas de Ljubljana', 'church', ['monuments', 'history'], 46.05071, 14.50824, 2, 'La cathédrale Saint-Nicolas (en slovène : Stolnica svetega Nikolaja) est une cathédrale située à Ljubljana, capitale de la Slovénie.', 'StNicholas-Ljubljana.JPG', 'Cathédrale Saint-Nicolas de Ljubljana'),
+        // prettier-ignore
+        p('Q1520466', 'Bibliothèque nationale et universitaire de Slovénie', 'monument', ['monuments', 'history', 'photo'], 46.04694, 14.50389, 2, 'La Bibliothèque nationale et universitaire de Slovénie (en slovène, Narodna in univerzitetna knjižnica), à Ljubljana, est la bibliothèque la plus importante de Slovénie.', null, 'Bibliothèque nationale et universitaire de Slovénie'),
+        // prettier-ignore
+        p('Q660029', 'Pont des Dragons', 'monument', ['monuments', 'history', 'photo'], 46.0519, 14.5102, 2, 'Le pont des Dragons (slovène : Zmajski most) est un pont routier traversant la rivière Ljubljanica dans la ville de Ljubljana en Slovénie. Le pont est situé au nord-est de la place Vodnik, au pied du château de Ljubljana.', 'Ljubljana Drachenbrücke 03.jpg', 'Pont des Dragons'),
+        // prettier-ignore
+        p('Q676315', 'Tromostovje', 'monument', ['monuments', 'history', 'photo'], 46.05108, 14.5062, 2, 'Tromostovje (« trois ponts » en slovène) est un ensemble de trois ponts enjambant la Ljubljanica à Ljubljana, la capitale de la Slovénie.', 'COVID-19 pandemic in Slovenia (Ljubljana downtown, center).jpg', 'Tromostovje'),
+        // prettier-ignore
+        p('Q338245', 'Žale', 'monument', ['monuments', 'history', 'photo'], 46.07078, 14.53186, 2, 'Žale (slovène : Centralno pokopališče Žale) est le plus grand cimetière de Ljubljana et de Slovénie. Il est situé dans le quartier de Bežigrad. Il a été conçu par Jože Plečnik entre 1937 et 1940.', 'Žale - panoramio (6).jpg', 'Žale'),
+        // prettier-ignore
+        p('Q1953536', 'Galerie nationale de Slovénie', 'museum', ['museums', 'art'], 46.05361, 14.5, 2, 'La galerie nationale de Slovénie, en slovène : Narodna galerija, est un musée d\'art situé à Ljubljana en Slovénie. Il présente des œuvres du Moyen Âge au début du XXe siècle.', 'NationalGallery-Ljubljana.JPG', 'Galerie nationale de Slovénie'),
+        // prettier-ignore
+        p('Q12034073', 'Marché central de Ljubljana', 'market', ['markets', 'localFood'], 46.05143, 14.50857, 2, 'Le marché central de Ljubljana (en slovène : Osrednja ljubljanska tržnica) est un marché couvert situé à Ljubljana, en Slovénie.', 'Ljubljana - Central Market.jpg', 'Marché central de Ljubljana'),
+        // prettier-ignore
+        p('Q3436372', 'Zoo de Ljubljana', 'zoo', ['funParks', 'family', 'nature'], 46.05261, 14.47187, 2, 'Le zoo de Ljubljana (en slovène : Živalski vrt Ljubljana), est un parc zoologique située à Ljubljana, en Slovénie. Il est considéré comme le zoo national et est ouvert toute l\'année.', 'Ljubljana zoo - exit.jpg', 'Zoo de Ljubljana'),
+        // prettier-ignore
+        p('Q1785618', 'Église de l\'Annonciation de Ljubljana', 'church', ['monuments', 'history'], 46.05184, 14.506, 2, 'L\'église de l\'Annonciation (en slovène : Frančiškanska cerkev Marijinega oznanjenja) est une église franciscaine située sur la place Prešeren à Ljubljana en Slovénie.', 'Ljubljana BW 2014-10-09 12-18-49.jpg', 'Église de l\'Annonciation de Ljubljana'),
+        // prettier-ignore
+        p('Q2428528', 'Tivoli', 'park', ['nature', 'family'], 46.05389, 14.49667, 2, 'Le parc Tivoli est le principal parc public de la capitale de la Slovénie, Ljubljana. Il est situé dans le district central, entre les districts de Šiška et Rožnik.', 'Grad Tivoli-Ljubljana.JPG', 'Tivoli (Ljubljana)'),
+        // prettier-ignore
+        p('Q4178650', 'Nebotičnik', 'monument', ['monuments', 'history', 'photo'], 46.05319, 14.50361, 2, 'Nebotičnik (en français : le gratte-ciel) est un gratte-ciel situé dans le centre de Ljubljana, en Slovénie, et l\'un des points de repère les plus reconnaissables de la ville. Il se trouve à l\'angle de l\'avenue de Slovénie et de la rue Štefanova.', 'Neboticnik Tower 2.jpg', 'Nebotičnik'),
+        // prettier-ignore
+        p('Q5160826', 'Place du Congrès', 'monument', ['monuments', 'history', 'photo'], 46.05007, 14.50369, 2, 'La place du Congrès (Kongresni trg, en slovène) est l\'une des places principales de Ljubljana, capitale de la Slovénie.', 'Congress Square - view from the castle (8554806919).jpg', 'Place du Congrès (Ljubljana)'),
+        // prettier-ignore
+        p('Q7541826', 'Opéra de Ljubljana', 'monument', ['localCulture', 'monuments'], 46.05259, 14.50065, 2, 'L\'Opéra de Ljubljana (en slovène : Opera ou ljubljanska operna hiša) est un opéra de Ljubljana, la capitale de la Slovénie. Il héberge l\'Opéra national et le Ballet national slovène.', 'Slovensko narodno gledališče Opera in balet Ljubljana (Ljubljana Opera and Ballet, Slovenia).jpg', 'Opéra de Ljubljana'),
+        // prettier-ignore
+        p('Q7314417', 'Place de la République', 'monument', ['monuments', 'history', 'photo'], 46.05025, 14.50011, 2, 'La place de la République (en slovène : Trg republike), d\'abord appelée place de la Révolution, est la plus grande place de Ljubljana, la capitale de la Slovénie. Elle a été dessinée après la Seconde Guerre mondiale par Edvard Ravnikar.', 'Trg republike v gradnji.JPG', 'Place de la République (Ljubljana)'),
+        // prettier-ignore
+        p('Q3701603', 'Fontaine Robba', 'monument', ['monuments', 'history', 'photo'], 46.05004, 14.50699, 2, 'La fontaine Robba (slovène : Robbov vodnjak), également connue depuis la première moitié du XXe siècle sous le nom de Fontaine des Trois Fleuves de la Carniole (Vodnjak treh kranjskih rek), est une fontaine située devant la mairie de Ljubljana, capitale de…', 'Robbafountain.jpg', 'Fontaine Robba'),
+        // prettier-ignore
+        p('Q3666739', 'Musée slovène d\'histoire naturelle', 'museum', ['museums', 'history'], 46.05222, 14.49944, 2, 'Le Musée slovène d\'histoire naturelle est un musée d\'histoire naturelle situé à Ljubljana.', 'Mammuth skeleton.jpg', 'Musée slovène d\'histoire naturelle'),
+        // prettier-ignore
+        p('Q5138810', 'Pont des Cordonniers', 'monument', ['monuments', 'history', 'photo'], 46.04839, 14.50557, 2, 'Le pont des Cordonniers (en slovène : Čevljarski most ou Šuštarski most) est un pont piétonnier traversant la rivière Ljubljanica à Ljubljana, la capitale de la Slovénie. Il relie deux grands quartiers de la Ljubljana médiévale.', 'Ljubljanica near Cobblers\' Bridge.JPG', 'Pont des Cordonniers'),
+        // prettier-ignore
+        p('Q6660933', 'Funiculaire du château de Ljubljana', 'monument', ['monuments', 'history', 'photo'], 46.05012, 14.50972, 2, 'Le funiculaire du château de Ljubljana est un funiculaire à Ljubljana, la capitale de la Slovénie. Il va de la place Krek près du marché central de Ljubljana au château de Ljubljana.', 'Funicular Ljubljana.jpg', 'Funiculaire du château de Ljubljana'),
+        // prettier-ignore
+        p('Q6438656', 'Križanke', 'monument', ['monuments', 'history', 'photo'], 46.0465, 14.50328, 2, 'Križanke est un ancien monastère situé à Ljubljana (Slovénie).', 'VajaKrizankeSORS.JPG', 'Križanke'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('bratislava');
+    return {
+      city: {
+        key: 'bratislava',
+        name: 'Bratislava',
+        aliases: ['bratislava'],
+        center: { latitude: 48.1447, longitude: 17.1128 },
+        timezone: 'Europe/Bratislava',
+      },
+      places: [
+        // prettier-ignore
+        p('Q593311', 'Château de Bratislava', 'monument', ['monuments', 'history', 'photo'], 48.14222, 17.1, 3, 'Le château de Bratislava (slovaque : Bratislavský hrad : ; allemand : Pressburger Schloss ; hongrois : Pozsonyi Vár) se situe dans le centre historique de la ville de Bratislava, la capitale de la Slovaquie.', 'Bratislava - Burg (b).JPG', 'Château de Bratislava'),
+        // prettier-ignore
+        p('Q837291', 'Pont du Soulèvement-national-slovaque', 'monument', ['monuments', 'history', 'photo'], 48.13833, 17.10444, 3, 'Le pont du Soulèvement-national-slovaque (slovaque : Most Slovenského národného povstania), généralement désigné sous le nom de Most SNP, et appelé Nový Most (« pont Neuf ») de 1993 à 2012, est un pont routier sur le Danube à Bratislava, la capitale de la…', 'Most SNP, Bratislava (by Pudelek).JPG', 'Pont du Soulèvement-national-slovaque'),
+        // prettier-ignore
+        p('Q239560', 'Cathédrale Saint-Martin de Bratislava', 'church', ['monuments', 'history'], 48.14214, 17.10478, 3, 'La cathédrale Saint-Martin est une cathédrale catholique construite aux XIVe et XVe siècles a Bratislava, la capitale de la Slovaquie. Elle est située à la frontière ouest du centre historique de la ville, au-dessous du château de Bratislava.', 'Bratislava St. Martin-03.jpg', 'Cathédrale Saint-Martin de Bratislava'),
+        // prettier-ignore
+        p('Q1093925', 'Musée national slovaque', 'museum', ['museums', 'history'], 48.1402, 17.1129, 3, 'Le Musée national slovaque (en slovaque : Slovenské národné múzeum, abrégé en SNM) est la plus importante institution d\'activité muséologique en Slovaquie. Elle se concentrant sur la recherche scientifique et l\'éducation culturelle.', 'Logo SNM.svg', 'Musée national slovaque'),
+        // prettier-ignore
+        p('Q1898406', 'Vieille ville', 'neighborhood', ['photo', 'shopping'], 48.14333, 17.1075, 2, 'Staré Mesto (allemand : Altstadt, hongrois : Óváros) est un quartier de la ville de Bratislava.', 'Stare Mesto-bratislava i-flag.svg', 'Vieille ville (Bratislava)'),
+        // prettier-ignore
+        p('Q568640', 'Palais Grassalkovitch', 'monument', ['monuments', 'history', 'photo'], 48.14944, 17.10778, 2, 'Le palais Grassalkovitch (en slovaque : Grasalkovičov palác), également appelé palais présidentiel (en slovaque : Prezidentský palác), est un bâtiment public de Bratislava, capitale de la Slovaquie.', 'Palacio Grassalkovich, Bratislava, Eslovaquia, 2020-02-01, DD 21.jpg', 'Palais Grassalkovitch'),
+        // prettier-ignore
+        p('Q579043', 'Église Sainte-Élisabeth de Bratislava', 'church', ['monuments', 'history'], 48.14341, 17.11687, 2, 'L\'église Sainte-Élizabeth de Bratislava, également connue comme « église bleue », est un sanctuaire catholique de la ville de Bratislava, capitale de la Slovaquie.', 'Blaue Kirche Bratislava.JPG', 'Église Sainte-Élisabeth de Bratislava'),
+        // prettier-ignore
+        p('Q618937', 'Pont Apollo', 'monument', ['monuments', 'history', 'photo'], 48.13722, 17.12806, 2, 'Le pont Apollo (en slovaque : Most Apollo) est un pont enjambant le Danube dans la capitale de la Slovaquie, Bratislava.', 'Most Apollo Bratislava.jpg', 'Pont Apollo'),
+        // prettier-ignore
+        p('Q1717975', 'Porte Michel', 'monument', ['monuments', 'history', 'photo'], 48.14515, 17.10684, 2, 'La Porte Michel (slovaque : Michalská brána) est la seule des quatre portes des remparts de la ville de Bratislava, en Slovaquie, ayant été conservée. Son nom dérive de celui d\'un faubourg et d\'une église consacrée à saint Michel, situés en dehors des murs.', 'Ba-michalská brána.jpg', 'Porte Michel'),
+        // prettier-ignore
+        p('Q220232', 'Zoo de Bratislava', 'zoo', ['funParks', 'family', 'nature'], 48.15778, 17.07528, 2, 'Le zoo de Bratislava (slovaque : Bratislavská zoologická záhrada) a été créé le 9 mai 1960. Actuellement, le zoo a une superficie de 96 ha, dont seulement 35 sont exploités, avec 147 espèces et 617 individus.', 'Bratislava ZOO - Entrance.jpg', 'Zoo de Bratislava'),
+        // prettier-ignore
+        p('Q938516', 'Palais primatial de Bratislava', 'monument', ['monuments', 'history', 'photo'], 48.14396, 17.10867, 2, 'Le Palais primatial ou Palais du Primat (en slovaque : Primaciálny palác) est un palais néoclassique situé dans la vieille ville de Bratislava, capitale de la Slovaquie. Il a été construit de 1778 à 1781 pour l\'archevêque József Batthyány.', 'Palacio primacial, Bratislava, Eslovaquia, 2020-02-01, DD 30.jpg', 'Palais primatial de Bratislava'),
+        // prettier-ignore
+        p('Q435423', 'Vieux pont', 'monument', ['monuments', 'history', 'photo'], 48.13836, 17.11728, 2, 'Le Vieux pont (en slovaque Starý most) aussi Červenej armády [Pont de l\'Armée rouge]) est le plus vieux pont encore en fonction sur le Danube à Bratislava en Slovaquie.', 'Stary most.jpg', 'Vieux pont (Bratislava)'),
+        // prettier-ignore
+        p('Q1736151', 'Cathédrale Saint-Sébastien de Bratislava', 'church', ['monuments', 'history'], 48.19576, 17.14304, 2, 'La cathédrale Saint-Sébastien (en slovaque : Katedrála svätého Šebastiána) est une cathédrale située à Bratislava en Slovaquie. C\'est la cathédrale de l\'ordinariat militaire slovaque. La construction commença en 2007 et fut sanctifié le 13 juin 2009.', 'Katedrála svätého Šebastiána 01.jpg', 'Cathédrale Saint-Sébastien de Bratislava'),
+        // prettier-ignore
+        p('Q2397640', 'Cathédrale de l\'Exaltation-de-la-Sainte-Croix de Bratislava', 'church', ['monuments', 'history'], 48.1478, 17.1213, 2, 'La cathédrale de l\'Exaltation-de-la-Sainte-Croix (slovaque : Chrám Povýšenia vznešeného a životodarného kríža) est une cathédrale de l\'Église grecque-catholique slovaque située à Bratislava, en Slovaquie.', 'Kostol povysenia sv. kriza.jpg', 'Cathédrale de l\'Exaltation-de-la-Sainte-Croix de Bratislava'),
+        // prettier-ignore
+        p('Q4178866', 'Fontaine de Roland', 'monument', ['monuments', 'history', 'photo'], 48.14333, 17.10833, 2, 'La Fontaine de Roland (parfois appelée Fontaine de Maximilien; en slovaque : Rolandova fontána ou Maximiliánova fontána) est la plus célèbre fontaine de Bratislava, en Slovaquie. Elle est située dans la Vieille Ville, sur la Place Principale.', 'Bratislava 079.jpg', 'Fontaine de Roland'),
+        // prettier-ignore
+        p('Q4180493', 'Mémorial de Hatam Sofer', 'monument', ['monuments', 'history', 'photo'], 48.14189, 17.09188, 2, 'Le mémorial de Hatam Sofer, anciennement vieux cimetière juif, est le lieu de sépulture et le mémorial de Hatam Sofer, un éminent rabbin orthodoxe du XIXe siècle, construit sur le site d\'un cimetière juif du XVIIe siècle à Bratislava, en Slovaquie.', 'Mauzóleum Chatama Sófera 4.jpg', 'Mémorial de Hatam Sofer'),
+        // prettier-ignore
+        p('Q7104511', 'Synagogue de la rue Heydukova', 'church', ['monuments', 'history'], 48.1469, 17.1123, 2, 'La synagogue de la rue Heydukova (slovaque : Synagóga na Heydukovej ulici), aussi appelée la synagogue orthodoxe de Bratislava (Ortodoxná synagóga v Bratislave), est la seule synagogue encore en activité à Bratislava, capitale de la Slovaquie.', 'Orthodox Synagogue, Heydukova street, Bratislava.jpg', 'Synagogue de la rue Heydukova'),
+        // prettier-ignore
+        p('Q1509153', 'Parc Janko Kráľ', 'park', ['nature', 'family'], 48.134, 17.1098, 2, 'Le parc Janko Kráľ (en slovaque : Sad Janka Kráľa) est un parc urbain situé à Bratislava, en Slovaquie. Ouvert en 1774-1776, il s\'agit du plus vieux parc public d\'Europe centrale et de l\'un des plus anciens parcs municipaux d\'Europe.', 'Sad Janka Krala, Bratislava, Slovakia.JPG', 'Parc Janko Kráľ'),
+        // prettier-ignore
+        p('Q3360956', 'Palais d\'Aspremont', 'monument', ['monuments', 'history', 'photo'], 48.15049, 17.11795, 2, 'Le palais d\'Aspremont est un palais d\'été de style rococo, situé dans le jardin médical de Bratislava au 24, rue Spitalska. Il possède l\'un des plus beaux jardins des palais de Bratislava.', 'Aspremont palace 03.jpg', 'Palais d\'Aspremont (Bratislava)'),
+        // prettier-ignore
+        p('Q4177964', 'Église Saint-Nicolas', 'church', ['monuments', 'history'], 48.14306, 17.10333, 2, 'L\'église Saint-Nicolas est une église orthodoxe de la vieille ville de Bratislava, la capitale de la Slovaquie. Elle a été construite en 1661, en dehors des murailles de la ville, ainsi elle préfigurait la future extension de Bratislava', 'St. Nicholas\' Orthodox Church, Mikulášska street, Bratislava 05.jpg', 'Église Saint-Nicolas (vieille ville de Bratislava)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('tallinn');
+    return {
+      city: {
+        key: 'tallinn',
+        name: 'Tallinn',
+        aliases: ['tallinn'],
+        center: { latitude: 59.4333, longitude: 24.7306 },
+        timezone: 'Europe/Tallinn',
+      },
+      places: [
+        // prettier-ignore
+        p('Q859010', 'Château de Toompea', 'monument', ['monuments', 'history', 'photo'], 59.43556, 24.73722, 3, 'Le château de Toompea (en estonien : Toompea loss) ou le château danois (en latin : Castrum Danorum) est un édifice historique situé sur la colline de calcaire de Toompea, dans le centre de Tallinn, capitale de l\'Estonie.', 'Toompea castle, June 2010.jpg', 'Château de Toompea'),
+        // prettier-ignore
+        p('Q568214', 'Cathédrale Alexandre-Nevski de Tallinn', 'church', ['monuments', 'history'], 59.43583, 24.73936, 3, 'La cathédrale Alexandre-Nevski est la cathédrale orthodoxe de Tallinn. Elle dépend de l\'Église orthodoxe d\'Estonie (patriarcat de Moscou).', 'Catedral de Alejandro Nevsky, Tallin, Estonia, 2012-08-11, DD 45.JPG', 'Cathédrale Alexandre-Nevski de Tallinn'),
+        // prettier-ignore
+        p('Q613788', 'Église Saint-Nicolas de Tallinn', 'church', ['monuments', 'history'], 59.43592, 24.74276, 3, 'L\'église Saint-Nicolas (en estonien : Niguliste kirik) est une église catholique puis luthérienne de la ville basse de Tallinn. Elle est devenue en 1984 un musée et une salle de concert dont l\'acoustique est excellente. Son clocher mesure 105 m.', 'Iglesia de San Nicolás, Tallinn, Estonia, 2012-08-05, DD 06.JPG', 'Église Saint-Nicolas de Tallinn'),
+        // prettier-ignore
+        p('Q834511', 'Église Saint-Olaf de Tallinn', 'church', ['monuments', 'history'], 59.44142, 24.74781, 3, 'L\'église Saint-Olaf (Oleviste kirik en estonien) est une église baptiste de Tallinn en Estonie, affiliée à l\'Union des Églises évangéliques libres et baptistes d\'Estonie.', 'St Olaf\'s church, Tallinn, July 2008.jpg', 'Église Saint-Olaf de Tallinn'),
+        // prettier-ignore
+        p('Q937320', 'Cathédrale Sainte-Marie de Tallinn', 'church', ['monuments', 'history'], 59.43694, 24.73917, 3, 'La cathédrale Sainte-Marie de Tallinn, de son nom complet cathédrale épiscopale de la Vierge Marie de Tallinn ou plus brièvement église du Dôme, est la cathédrale marquant le siège de l\'archevêché de Tallinn.', 'Catedral de Santa María (Toomkirik), Tallin, Estonia, 2012-08-05, DD 09.JPG', 'Cathédrale Sainte-Marie de Tallinn'),
+        // prettier-ignore
+        p('Q7722735', 'Château de Kadriorg', 'monument', ['monuments', 'history', 'photo'], 59.43844, 24.79189, 3, 'Le château de Kadriorg (estonien : Kadrioru loss), anciennement château de Catharinenthal, est un château situé à Tallinn en Estonie.', 'Tallinn asv2022-04 img18 Kadriorg Palace.jpg', 'Château de Kadriorg'),
+        // prettier-ignore
+        p('Q919611', 'Kumu', 'museum', ['museums', 'history'], 59.43631, 24.79633, 2, 'Le Kumu (contraction de Kunstimuuseum, « musée d\'art » en estonien) est le nouveau musée d\'art de Tallinn en Estonie qui a ouvert en 2006 après trois ans de travaux. L\'architecte du bâtiment est le Finlandais Pekka Vapaavuori.', 'Õhuvaade Kumule ja Kadrioru pargile (cropped).png', 'Kumu'),
+        // prettier-ignore
+        p('Q2072409', 'Place de la Liberté de Tallinn', 'monument', ['monuments', 'history', 'photo'], 59.43376, 24.74413, 2, 'La place de la Liberté (en estonien : Vabaduse väljak) est une place publique située dans la vieille ville de Tallinn en Estonie. Pendant la période soviétique, elle s’appelait place de la Victoire (estonien : Võidu väljak).', 'Freedom Square (Tallinn 2014).JPG', 'Place de la Liberté de Tallinn'),
+        // prettier-ignore
+        p('Q914562', 'Kiek in de Kök', 'monument', ['monuments', 'history', 'photo'], 59.43475, 24.74125, 2, 'Kiek in de Kök (allemand : Jette un coup d\'œil dans la cuisine) est une tour d\'artillerie située dans l\'Arrondissement de Kesklinn à Tallinn en Estonie. Elle fait partie des remparts de Tallinn .', 'Kiek in de Kök2.jpg', 'Kiek in de Kök (Tallinn)'),
+        // prettier-ignore
+        p('Q1810907', 'Linnahall', 'monument', ['localCulture', 'monuments'], 59.44667, 24.7528, 2, 'Linnahall est une salle de concert et de sports située à Tallinn, en Estonie. Elle se trouve sur les quais à côté du port, au-delà des murs de la vieille ville.', 'Linnahall Tallinn 2018.jpg', 'Linnahall'),
+        // prettier-ignore
+        p('Q223373', 'Musée maritime estonien', 'museum', ['museums', 'history'], 59.44259, 24.74964, 2, 'Le musée maritime estonien (estonien : Eesti Meremuuseum) est un musée situé à Tallinn en Estonie.', 'Estonian Maritime Museum logo.svg', 'Musée maritime estonien'),
+        // prettier-ignore
+        p('Q621853', 'Lac Harku', 'monument', ['monuments', 'history', 'photo'], 59.41667, 24.61667, 2, 'Le lac Harku (estonien : Harku järv, anciennement Haabersti järv, Loodjärv, Argo järv) est un lac se situant dans l\'arrondissement de Haabersti, dans la ville de Tallinn, capitale de l\'Estonie.', 'Harku järv 2012.jpg', 'Lac Harku'),
+        // prettier-ignore
+        p('Q2322737', 'Cathédrale Saint-Pierre-et-Saint-Paul de Tallinn', 'church', ['monuments', 'history'], 59.43806, 24.74861, 2, 'La cathédrale Saint-Pierre-et-Saint-Paul de Tallinn est une église catholique située à Tallinn, capitale de l\'Estonie. Elle est la cathédrale du diocèse de Tallinn.', 'Tallinn St Peter and St Paul\'s Cathedral - facade.jpg', 'Cathédrale Saint-Pierre-et-Saint-Paul de Tallinn'),
+        // prettier-ignore
+        p('Q2089605', 'Fortifications de Tallinn', 'monument', ['monuments', 'history', 'photo'], 59.43694, 24.74, 2, 'Les fortifications de Tallinn (estonien : Tallinna linnamüür) sont un ensemble de murs, tours, portes et bastions construits autour de la vieille ville de Tallinn en Estonie.', 'Tornide väljak 2014.jpg', 'Fortifications de Tallinn'),
+        // prettier-ignore
+        p('Q220094', 'Zoo de Tallinn', 'zoo', ['funParks', 'family', 'nature'], 59.42072, 24.65804, 2, 'Le zoo de Tallinn (estonien : Tallinna Loomaaed) est un parc zoologique situé dans le quartier de Veskimetsa à Tallinn en Estonie. Fondé en 1939, c\'est le seul zoo d\'Estonie et le plus visité des pays Baltes.', 'Loomaaed.jpg', 'Zoo de Tallinn'),
+        // prettier-ignore
+        p('Q2304576', 'Synagogue de Tallinn', 'church', ['monuments', 'history'], 59.43861, 24.76667, 2, 'La synagogue de Tallinn (en estonien : Tallinna sünagoog), aussi connue sous le nom de synagogue Beit Bella, est un édifice religieux situé à Tallinn en Estonie.', '2-Estonie-Tallin- synagogue- Extérieur.JPG', 'Synagogue de Tallinn'),
+        // prettier-ignore
+        p('Q2034107', 'Théâtre dramatique d\'Estonie', 'monument', ['localCulture', 'monuments'], 59.4347, 24.7489, 2, 'Le Théâtre dramatique d\'Estonie (en estonien : Eesti Draamateater) est un théâtre situé dans le quartier Kesklinn à Tallinn en Estonie.', 'Teatro Dramático de Estonia, Tallinn, Estonia, 2012-08-05, DD 01.JPG', 'Théâtre dramatique d\'Estonie'),
+        // prettier-ignore
+        p('Q11883539', 'Maison des Têtes Noires de Tallinn', 'monument', ['monuments', 'history', 'photo'], 59.43881, 24.74671, 2, 'La maison de la confrérie des Têtes Noires (estonien : mustpeade vennaskonna hoone) ou maison des Têtes Noires (estonien : Mustpeade maja) est un bâtiment de Tallinn en Estonie.', 'House of the Brotherhood of Blackheads in Tallinn3.JPG', 'Maison des Têtes Noires de Tallinn'),
+        // prettier-ignore
+        p('Q1070298', 'Place de l\'Hôtel-de-Ville', 'monument', ['monuments', 'history', 'photo'], 59.43722, 24.74528, 2, 'La place de l\'Hôtel-de-Ville (estonien : Raekoja plats) est la place de l\'hôtel de ville de Tallinn en Estonie.', 'Tallinn Raekoja plats (1).JPG', 'Place de l\'Hôtel-de-Ville (Tallinn)'),
+        // prettier-ignore
+        p('Q1253709', 'Place de la chanson de Tallinn', 'monument', ['monuments', 'history', 'photo'], 59.44504, 24.80627, 2, 'Le place de la chanson de Tallinn (en estonien : Tallinna lauluväljak) est une scène musicale en plein air située à Tallinn en Estonie.', 'Estonia - Flickr - Jarvis-4.jpg', 'Place de la chanson de Tallinn'),
+        // prettier-ignore
+        p('Q646974', 'Hydroaéroport de Tallinn', 'museum', ['museums', 'history'], 59.45517, 24.737, 2, 'L\'hydro-aéroport (estonien : Lennusadam) est un Musée maritime situé à Tallinn en Estonie. Il est une des composantes du musée maritime estonien.', 'Lennuadam Sea Plane Museum.jpg', 'Hydroaéroport de Tallinn'),
+        // prettier-ignore
+        p('Q16409050', 'Musée de l\'architecture estonienne', 'museum', ['museums', 'history'], 59.44037, 24.75648, 2, 'Le musée de l\'architecture estonienne (estonien : Eesti Arhitektuurimuuseum) est un musée situé dans le quartier de Rotermann de Kesklinn à Tallinn en Estonie.', 'Tallinn asv2022-04 img47 Architecture Museum.jpg', 'Musée de l\'architecture estonienne'),
+        // prettier-ignore
+        p('Q2064821', 'Musée de l\'histoire estonienne', 'museum', ['museums', 'history'], 59.4525, 24.8104, 2, 'Le musée de l\'histoire estonienne (estonien : Eesti Ajaloomuuseum) est un musée situé dans le quartier Vanalinn à Tallinn en Estonie.', 'Museo Estonio de Historia, Tallin, Estonia, 2012-08-05, DD 05.JPG', 'Musée de l\'histoire estonienne'),
+        // prettier-ignore
+        p('Q625590', 'Musée des Occupations', 'museum', ['museums', 'history'], 59.43265, 24.73943, 2, 'Le musée des Occupations (estonien : Okupatsioonide muuseum) est un musée de Tallinn en Estonie.', null, 'Musée des Occupations'),
+        // prettier-ignore
+        p('Q3743127', 'Château de Glehn', 'monument', ['monuments', 'history', 'photo'], 59.3878, 24.6536, 2, 'Le château de Glehn (estonien : Glehni loss) ou manoir de Mustamäe est un édifice construit dans la seconde moitié du XIXe siècle dans le quartier Hiiu du district de Nõmme au sud de la ville de Tallinn en Estonie.', 'Glehni loss.jpg', 'Château de Glehn'),
+        // prettier-ignore
+        p('Q11704264', 'Théâtre Estonia', 'monument', ['localCulture', 'monuments'], 59.43472, 24.75083, 2, 'Le théâtre Estonia (en estonien : Estonia teatrihoone) est un bâtiment proche du parc Tammsaare dans le quartier Kesklinn à Tallinn en Estonie.', null, 'Théâtre Estonia'),
+        // prettier-ignore
+        p('Q15528754', 'Musée estonien des sapeurs-pompiers', 'museum', ['museums', 'history'], 59.43511, 24.76387, 2, 'Le musée estonien des sapeurs-pompiers est un musée consacré à la présentation du l\'histoire et du patrimoine liés à la lutte contre les incendies en Estonie.', 'Raua tn tuletõrjehoone.jpg', 'Musée estonien des sapeurs-pompiers'),
+        // prettier-ignore
+        p('Q12104147', 'Théâtre de marionnettes et musée NUKU', 'museum', ['museums', 'history'], 59.43824, 24.74326, 2, 'L\'Eesti Noorsooteater auparavant ENSV Riiklik Nukuteater , Eesti Nukuteater , Eesti Nuku- ja Noorsooteater , NUKU teater est un théâtre de marionnettes situé à Tallinn.', 'Tallinn Lai tn 1 1095-3.jpg', 'Théâtre de marionnettes et musée NUKU'),
+        // prettier-ignore
+        p('Q4404493', 'Jardin du roi du Danemark', 'park', ['nature', 'family'], 59.43554, 24.74087, 2, 'Le Jardin du roi du Danemark (estonien : Taani kuninga aed) est un espace vert à Toompea, la vieille ville de Tallinn.', 'Taani kuninga aiad Neitsitorni poole.jpg', 'Jardin du roi du Danemark'),
+        // prettier-ignore
+        p('Q16413289', 'Musée estonien du Théâtre et de la Musique', 'museum', ['museums', 'history'], 59.43481, 24.74522, 2, 'Le musée estonien du Théâtre et de la Musique (estonien : Eesti Teatri- ja Muusikamuuseum) est un musée situé à Kesklinn à Tallinn en Estonie.', 'Assauwe torn Myyrivahe tänaval, vaade Harju tänava poolt, 8. august 2011.jpg', 'Musée estonien du Théâtre et de la Musique'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('riga');
+    return {
+      city: {
+        key: 'riga',
+        name: 'Riga',
+        aliases: ['riga'],
+        center: { latitude: 56.9489, longitude: 24.1064 },
+        timezone: 'Europe/Riga',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1133059', 'Cathédrale protestante de Riga', 'church', ['monuments', 'history'], 56.94917, 24.10444, 3, 'La cathédrale de Riga ou cathédrale du Dôme de Riga est la cathédrale protestante de Riga, en Lettonie. Elle est construite à proximité de la Daugava, et est considérée comme la plus grande des églises médiévales des pays baltes.', 'Riga Dom-Düna.jpg', 'Cathédrale protestante de Riga'),
+        // prettier-ignore
+        p('Q337179', 'Monument de la Liberté', 'monument', ['monuments', 'history', 'photo'], 56.95156, 24.11322, 3, 'Le Monument de la Liberté (letton : Brīvības piemineklis), situé à Riga en Lettonie, est un mémorial érigé en l\'honneur des soldats morts au combat durant la guerre d\'indépendance lettone (1918-1920).', '0873 LVA Riga freedom monument SE.jpg', 'Monument de la Liberté'),
+        // prettier-ignore
+        p('Q1133733', 'Bibliothèque nationale de Lettonie', 'monument', ['monuments', 'history', 'photo'], 56.94103, 24.09653, 3, 'La Bibliothèque nationale de Lettonie (en letton : Latvijas Nacionālā bibliotēka, LNB), est la principale bibliothèque de Lettonie qui détient le dépôt légal dans le pays. Elle possède 4,5 millions de livres et documents associés dans 50 langues différentes.', 'National Bibliothek Lettlands 1.jpg', 'Bibliothèque nationale de Lettonie'),
+        // prettier-ignore
+        p('Q322183', 'Château de Riga', 'monument', ['monuments', 'history', 'photo'], 56.95095, 24.10064, 3, 'Le château de Riga, situé à Riga, capitale de la Lettonie, au bord de la Daugava, est une forteresse qui fait office de résidence officielle et de lieu de travail du président de la République lettone, depuis 1995.', 'Riga Castle seen across the river Daugava .jpg', 'Château de Riga'),
+        // prettier-ignore
+        p('Q727809', 'Église Saint-Pierre', 'church', ['monuments', 'history'], 56.9475, 24.10944, 3, 'L\'église Saint-Pierre est une église évangélique luthérienne de Riga, la capitale de Lettonie, dont elle est l\'un des symboles les plus connus. Les premiers documents en faisant mention datent de 1209. Sa tour mesure 123,5 m, dont 64,5 m pour la flèche.', 'St. Peter\'s Church.JPG', 'Église Saint-Pierre (Riga)'),
+        // prettier-ignore
+        p('Q74736', 'Maison des Têtes noires de Riga', 'monument', ['monuments', 'history', 'photo'], 56.9471, 24.1069, 3, 'La maison des Têtes noires (Melngalvju nams en letton, Schwarzhäupterhaus en allemand) est une célèbre maison médiévale située à Riga, capitale de la Lettonie.', 'House of Blackheads and St. Peter\'s Church Tower, Riga, Latvia - Diliff.jpg', 'Maison des Têtes noires de Riga'),
+        // prettier-ignore
+        p('Q830319', 'Tour TV Riga', 'monument', ['monuments', 'history', 'photo'], 56.92396, 24.13703, 3, 'La tour TV et radio de Riga (Rīgas radio un televīzijas tornis) à Riga, Lettonie, est la plus grande structure des pays baltes et même de l’Union européenne. Elle a été construite entre 1979 et 1986. La tour commença à émettre en 1986.', 'Skylines of Riga by Nasta Faley.jpg', 'Tour TV Riga'),
+        // prettier-ignore
+        p('Q1370465', 'Musée national des arts de Lettonie', 'museum', ['museums', 'art'], 56.95578, 24.11312, 2, 'Le musée national des arts de Lettonie (en letton : Latvijas Nacionālais mākslas muzejs) présente la plus riche collection d\'art national de Lettonie.', 'Buildings in riga 04.jpg', 'Musée national des arts de Lettonie'),
+        // prettier-ignore
+        p('Q654904', 'Cathédrale Saint-Jacques de Riga', 'church', ['monuments', 'history'], 56.95083, 24.10472, 2, 'La cathédrale Saint-Jacques (en letton : Rīgas Svētā Jēkaba katedrāle) est la cathédrale catholique de l\'archidiocèse de Riga construite dans le quartier du Vieux Riga à Riga en Lettonie.', 'Riga - Sv. Jēkaba Katedrāles - panoramio.jpg', 'Cathédrale Saint-Jacques de Riga'),
+        // prettier-ignore
+        p('Q1586390', 'Musée de l\'occupation de la Lettonie', 'museum', ['museums', 'history'], 56.94709, 24.10636, 2, 'Le Musée de l\'occupation de la Lettonie (letton : Latvijas Okupācijas muzejs) est un musée et un établissement d\'enseignement historique situé à Riga, en Lettonie.', 'Latvijas Okupācijas muzejs.png', 'Musée de l\'occupation de la Lettonie'),
+        // prettier-ignore
+        p('Q282196', 'Trois Frères', 'monument', ['monuments', 'history', 'photo'], 56.95033, 24.10428, 2, 'Les Trois Frères (Trīs brāļi en letton) sont trois immeubles de Riga, en Lettonie. Il s\'agit du complexe d\'habitation le plus ancien de la ville.', 'TrzechBraci.jpg', 'Trois Frères (Riga)'),
+        // prettier-ignore
+        p('Q1550015', 'Cathédrale de la Nativité de Riga', 'church', ['monuments', 'history'], 56.95391, 24.11554, 2, 'La cathédrale de la Nativité (en letton : Rīgas Kristus Piedzimšanas pareizticīgo katedrāle) à Riga en Lettonie est la cathédrale orthodoxe du diocèse (ou éparchie). Elle est vouée à la Nativité du Seigneur. Elle se trouve au bord du parc de l\'Esplanade.', 'Catedral de la Natividad de Cristo, Riga, Letonia, 2012-08-07, DD 03.JPG', 'Cathédrale de la Nativité de Riga'),
+        // prettier-ignore
+        p('Q190670', 'Marché central de Riga', 'market', ['markets', 'localFood'], 56.94371, 24.1149, 2, 'Le marché central de Riga (en letton : Rīgas Centrāltirgus) est situé à Riga en Lettonie.', 'Riga Central Market Hall.jpg', 'Marché central de Riga'),
+        // prettier-ignore
+        p('Q317508', 'Pont Vanšu', 'monument', ['monuments', 'history', 'photo'], 56.95111, 24.09528, 2, 'Le pont Vanšu (en letton : Vanšu tilts) anciennement pont Gorki (en letton : Gorkija tilts) est un pont qui traverse la rivière Daugava à Riga, capitale de la Lettonie.', 'Рига (Латвия) Вантовый мост - panoramio (2).jpg', 'Pont Vanšu (Rīga)'),
+        // prettier-ignore
+        p('Q186097', 'Tour Poudrière de Riga', 'monument', ['monuments', 'history', 'photo'], 56.95125, 24.10867, 2, 'La Tour Poudrière (en letton : Pulvertornis) de Riga, en Lettonie, est située dans le centre historique de la ville. Elle faisait à l\'origine partie du système défensif de la ville.', 'Torre del Polvorín, Riga, Letonia, 2012-08-07, DD 01.JPG', 'Tour Poudrière de Riga'),
+        // prettier-ignore
+        p('Q1846214', 'Synagogue de Riga', 'church', ['monuments', 'history'], 56.94583, 24.11056, 2, 'La synagogue de Riga ou synagogue Peitav (en letton: Peitavas iela), située 6-8 rue Peitavas à Riga, en Lettonie, est la seule synagogue de Riga ayant échappé à la destruction pendant les périodes d\'occupation nazie puis soviétiques.', '5-Riga Syna-DSC04895.JPG', 'Synagogue de Riga'),
+        // prettier-ignore
+        p('Q2533242', 'Maison du Chat', 'monument', ['monuments', 'history', 'photo'], 56.95018, 24.10885, 2, 'La maison du Chat (en letton : Kaķu nams) est un immeuble réalisé à Riga en Lettonie en 1909 par l\'architecte Friedrich Scheffel comprenant des éléments du style Art nouveau.', 'Building in Riga 4.JPG', 'Maison du Chat'),
+        // prettier-ignore
+        p('Q2568547', 'Église Saint-Jean de Riga', 'church', ['monuments', 'history'], 56.94752, 24.11081, 2, 'L\'église Saint-Jean (en letton : Svētā Jāņa baznīca; en allemand : Johanneskirche) est une église évangélique-luthérienne de Riga, capitale de la Lettonie.', 'St John\'s, Riga.jpg', 'Église Saint-Jean de Riga'),
+        // prettier-ignore
+        p('Q2564167', 'Cimetière boisé de Riga', 'monument', ['monuments', 'history', 'photo'], 56.98722, 24.14944, 2, 'Le cimetière boisé de Riga (en letton : Rīgas Meža kapi) est un cimetière boisé au nord de Riga, capitale de Lettonie. Il se situe entre les voisinages de Mežaparks et Čiekurkalns. Son territoire est divisé en deux sections et mesure 85 hectares.', 'J. Chakstes piemineklis.JPG', 'Cimetière boisé de Riga'),
+        // prettier-ignore
+        p('Q1954623', 'Musée des arts étrangers', 'museum', ['museums', 'art'], 56.94995, 24.10509, 2, 'Le musée de la bourse de Riga (en letton : Mākslas muzejs Rīgas Birža, en anglais : Art Museum Riga Bourse) abrite les collections d\'art étranger. Entre 1920 (date de son ouverture) jusqu\'en 2011, il est situé dans l\'aile sud du château de Riga.', 'Rīgas birža.jpg', 'Musée des arts étrangers'),
+        // prettier-ignore
+        p('Q4394568', 'Théâtre russe de Riga', 'monument', ['localCulture', 'monuments'], 56.94895, 24.10966, 2, 'Le théâtre russe de Riga ou théâtre russe Michael Tchekhov (en letton : Mihaila Čehova Rīgas Krievu teātris) est un théâtre à Riga en Lettonie.', 'Russisches Theater in Riga 2018.jpg', 'Théâtre russe de Riga'),
+        // prettier-ignore
+        p('Q458599', 'Palais de la Culture et de la Science', 'monument', ['monuments', 'history', 'photo'], 56.94306, 24.12194, 2, 'Le Palais de la Culture et de la Science est un gratte-ciel de 107,6 mètres édifié à Riga entre 1951 et 1958 qui abrite l\'Académie des sciences de Lettonie.', 'Вид на академию - panoramio.jpg', 'Palais de la Culture et de la Science (Riga)'),
+        // prettier-ignore
+        p('Q1854781', 'Jardin de Wöhrmann', 'park', ['nature', 'family'], 56.95172, 24.11859, 2, 'Le jardin de Wöhrmann (en letton : Vērmanes dārzs, en allemand : Wöhrmanns Garten ou Wöhrmmanscher Park) est le jardin public le plus ancien de Riga en Lettonie. Le jardin est délimité par les rues Tērbatas, Elizabetes, Krišjāņa Barona et Merķeļa.', 'Vērmanes dārzs ziemā, skats no augšas.jpg', 'Jardin de Wöhrmann'),
+        // prettier-ignore
+        p('Q2041341', 'Pont de pierre', 'monument', ['monuments', 'history', 'photo'], 56.94472, 24.10139, 2, 'Le pont de pierre (en letton : Akmens tilts) est un pont qui traverse le fleuve Daugava à Riga, capitale de la Lettonie.', 'Riga akmens tilts stone bridge.jpg', 'Pont de pierre (Riga)'),
+        // prettier-ignore
+        p('Q2041385', 'Pont ferroviaire de Riga', 'monument', ['monuments', 'history', 'photo'], 56.94222, 24.10667, 2, 'Le pont ferroviaire (en letton : Dzelzceļa tilts) est un pont qui traverse la rivière Daugava à Riga, capitale de la Lettonie.', 'Riga-Blick von Petrikirche03.jpg', 'Pont ferroviaire de Riga'),
+        // prettier-ignore
+        p('Q2917011', 'Jardin botanique de l\'Université de Lettonie', 'park', ['nature', 'family'], 56.95118, 24.05989, 2, 'Le Jardin botanique de l\'Université de Lettonie (letton : Latvijas Universitātes botāniskais dārzs) est un jardin botanique établi au sein de l\'Université de Lettonie. Il est situé sur la rive gauche de la Daugava à Riga en Lettonie.', 'Botāniskais dārzs - panoramio.jpg', 'Jardin botanique de l\'Université de Lettonie'),
+        // prettier-ignore
+        p('Q4306301', 'Musée de l\'histoire ferroviaire letton', 'museum', ['museums', 'history'], 56.9409, 24.0945, 2, 'Le musée de l\'histoire du chemin de fer letton (letton : Latvijas dzelzceļa vēstures muzejs) est une institution se trouvant à Riga des chemins de fer lettons.', 'Rail Museum, Riga, Latvia.jpg', 'Musée de l\'histoire ferroviaire letton'),
+        // prettier-ignore
+        p('Q4345252', 'Parc de la Victoire', 'park', ['nature', 'family'], 56.93944, 24.08528, 2, 'Le Parc de la Victoire (en letton : Uzvaras parks) est un parc de Riga, capitale de la Lettonie. Il se trouve sur la rive gauche du fleuve Daugava, le long du boulevard Aleksandra Grīna bulvāris dans le voisinage d\'Āgenskalns.', 'Pavasaris uzvaras parka - panoramio.jpg', 'Parc de la Victoire (Riga)'),
+        // prettier-ignore
+        p('Q4345233', 'Parc Kronvald', 'park', ['nature', 'family'], 56.95694, 24.105, 2, 'Le parc Kronvald (letton : Kronvalda parks) est un parc public du centre de Riga en Lettonie.', 'Centrs, Centra rajons, Rīga, Latvia - panoramio (199).jpg', 'Parc Kronvald'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('vilnius');
+    return {
+      city: {
+        key: 'vilnius',
+        name: 'Vilnius',
+        aliases: ['vilnius'],
+        center: { latitude: 54.683, longitude: 25.267 },
+        timezone: 'Europe/Vilnius',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1281237', 'Cathédrale de Vilnius', 'church', ['monuments', 'history'], 54.68583, 25.28778, 3, 'La cathédrale de Vilnius (lituanien : Vilniaus katedra) ou basilique archicathédrale Saint-Stanislas-et-Saint-Ladislas de Vilnius (Vilniaus Šv. Stanislovo ir Šv.', 'Vilnius, la Cathédrale (1).JPG', 'Cathédrale de Vilnius'),
+        // prettier-ignore
+        p('Q1497616', 'Tour de Ghédimin', 'monument', ['monuments', 'history', 'photo'], 54.68667, 25.29083, 3, 'La tour de Ghédimin, ou de Gediminas, est la seule partie restante du château de Vilnius, en Lituanie. Elle est située sur la colline du même nom, ou colline du château.', 'Vilnius Gediminas tower.jpg', 'Tour de Ghédimin'),
+        // prettier-ignore
+        p('Q937212', 'Porte de l\'Aurore', 'monument', ['monuments', 'history', 'photo'], 54.67389, 25.2889, 2, 'La porte de l\'Aurore (en lituanien : Aušros vartai, en polonais : Ostra Brama, soit la Porte aigüe ou étroite) est un lieu de pèlerinage catholique situé dans le centre historique de Vilnius.', 'Ausros vartai.jpg', 'Porte de l\'Aurore'),
+        // prettier-ignore
+        p('Q1577652', 'Palais présidentiel de Vilnius', 'monument', ['monuments', 'history', 'photo'], 54.683, 25.286, 2, 'Le palais présidentiel (lituanien : Prezidentūra), situé dans la vieille ville de Vilnius, est la résidence officielle du président de la Lituanie.', 'President Palace courtyard (7932238026).jpg', 'Palais présidentiel de Vilnius'),
+        // prettier-ignore
+        p('Q937290', 'Église Sainte-Anne de Vilnius', 'church', ['monuments', 'history'], 54.68318, 25.29328, 2, 'L\'église Sainte-Anne est une église catholique, située dans la vieille ville de Vilnius, rue Mairono. De style gothique tardif, elle constitue l\'un des monuments les plus représentatifs du centre historique.', 'St. Anne\'s Church Exterior 1, Vilnius, Lithuania - Diliff.jpg', 'Église Sainte-Anne de Vilnius'),
+        // prettier-ignore
+        p('Q1407353', 'Tour de Vilnius', 'monument', ['monuments', 'history', 'photo'], 54.68711, 25.21461, 2, 'La tour de télévision de Vilnius (en lituanien : Vilniaus televizijos bokštas) est une tour de radiodiffusion haute de 326,5 m, située à Vilnius, la capitale de la Lituanie.', 'Lazdynai - panoramio.jpg', 'Tour de Vilnius'),
+        // prettier-ignore
+        p('Q1790447', 'Musée national de Lituanie', 'museum', ['museums', 'history'], 54.68722, 25.28917, 2, 'Le musée national de Lituanie (lituanien : Lietuvos nacionalinis muziejus), créé en 1952, est un musée historique parrainé par l\'État lituanien qui comprend plusieurs structures importantes ainsi qu’une vaste collection de documents écrits et d\'artéfacts.', null, 'Musée national de Lituanie'),
+        // prettier-ignore
+        p('Q83238', 'Trois Croix', 'monument', ['monuments', 'history', 'photo'], 54.68674, 25.29755, 2, 'Les Trois Croix sont un monument de Vilnius, situé en haut du mont des Trois Croix, sur la rive droite de la Vilnia.', 'The Hill of Three Crosses, Vilnius (55176284797).jpg', 'Trois Croix'),
+        // prettier-ignore
+        p('Q2657645', 'Pont Mindaugas', 'monument', ['monuments', 'history', 'photo'], 54.68889, 25.28833, 2, 'Le pont Mindaugas (en lituanien : Mindaugo tiltas) est un pont routier en arc qui franchit le Néris, et relie la seniūnija de Žirmūnai à la vieille ville de Vilnius, la capitale de la Lituanie.', 'Mindaugo tiltas by Augustas Didzgalvis.jpg', 'Pont Mindaugas'),
+        // prettier-ignore
+        p('Q1736161', 'Cathédrale orthodoxe de l\'Assomption de Vilnius', 'church', ['monuments', 'history'], 54.681, 25.292, 2, 'La cathédrale de l\'Assomption (Кафедральный собор во имя Успения Пречистой Божией Матери) est la cathédrale orthodoxe de Vilnius.', 'Vilnius HMG Orthodox church.jpg', 'Cathédrale orthodoxe de l\'Assomption de Vilnius'),
+        // prettier-ignore
+        p('Q2029084', 'Pont Vert', 'monument', ['monuments', 'history', 'photo'], 54.69139, 25.28, 2, 'Le Pont Vert de Vilnius (en lituanien Vilniaus žaliasis tiltas) est un Pont-routier traversant le Néris, dans le centre de la capitale lituanienne Vilnius. Il a été construit en 1952 pour relier le Quartier de Šnipiškės avec le centre de Vilnius.', 'Zalias tiltas by Augustas Didzgalvis.jpg', 'Pont Vert (Vilnius)'),
+        // prettier-ignore
+        p('Q1076328', 'Synagogue chorale de Vilnius', 'church', ['monuments', 'history'], 54.67611, 25.28139, 2, 'La synagogue chorale de Vilnius (en lituanien: Vilniaus choralinė sinagoga et en polonais: Synagoga Chóralna w Wilnie), également connue sous le nom de synagogue Tohorat Hakodesh (Purification du sacré) est une synagogue située à Vilnius en Lituanie.', 'Vilniaus sinagoga.jpg', 'Synagogue chorale de Vilnius'),
+        // prettier-ignore
+        p('Q323860', 'Musée des occupations et des luttes pour la liberté', 'museum', ['museums', 'history'], 54.68806, 25.27111, 2, 'Le Musée des occupations et des luttes pour la liberté (Lituanien : Okupacijų ir laisvės kovų muziejus) à Vilnius, est consacré à la présentation d\'objets et de documents datant des 50 années d\'occupation soviétique de la Lituanie.', 'Okupacijų ir laisvės kovų muziejaus logo.svg', 'Musée des occupations et des luttes pour la liberté'),
+        // prettier-ignore
+        p('Q1988894', 'Rue Pilies', 'neighborhood', ['photo', 'shopping'], 54.68472, 25.28944, 2, 'La rue Pilies (littéralement « rue du château » ; en lituanien : Pilies gatvė) est l\'une des rues principales de la vieille ville de Vilnius, capitale de la Lituanie. C\'est une rue assez courte, qui va de la place de la Cathédrale à la place de la Mairie.', '“OPEN” (53814353900).jpg', 'Rue Pilies'),
+        // prettier-ignore
+        p('Q5915642', 'Maison des Signataires', 'museum', ['museums', 'history'], 54.68222, 25.28944, 2, 'La maison des Signataires (en lituanien : Signatarų namai, anciennement connue sous le nom de Maison de Sztral) est un monument historique lituanien situé rue Pilies, dans le centre historique de Vilnius, en Lituanie.', 'House of Signatories.jpg', 'Maison des Signataires'),
+        // prettier-ignore
+        p('Q1539380', 'Église Saint-Casimir de Vilnius', 'church', ['monuments', 'history'], 54.67765, 25.28854, 2, 'L’église Saint-Casimir est un édifice religieux catholique qui est la plus ancienne église baroque de Vilnius (Lituanie).', 'Church of St. Casimir in Vilnius (Wilno).JPG', 'Église Saint-Casimir de Vilnius'),
+        // prettier-ignore
+        p('Q3581823', 'Église Saint-Ignace de Loyola', 'church', ['monuments', 'history'], 54.6827, 25.28215, 2, 'L\'église Saint-Ignace de Loyola est un édifice religieux catholique sis dans la vieille ville de Vilnius, en Lituanie.', 'Church of St Ignatius in Vilnius2.jpg', 'Église Saint-Ignace de Loyola (Vilnius)'),
+        // prettier-ignore
+        p('Q1457300', 'Cimetière d\'Antakalnis', 'monument', ['monuments', 'history', 'photo'], 54.69861, 25.32333, 2, 'Le cimetière d\'Antakalnis (en Lituanien : Antakalnio kapinės) est un cimetière boisé situé dans le seniūnija d\'Antakalnis à Vilnius. Son territoire mesure 15,60 hectares.', 'Cimetière d\'Antakalnis (7).JPG', 'Cimetière d\'Antakalnis'),
+        // prettier-ignore
+        p('Q3013998', 'Musée Juif Gaon de Vilnius', 'museum', ['museums', 'history'], 54.67389, 25.27833, 2, 'Le musée juif d\'État Gaon de Vilnius, en lituanien Valstybinis Vilniaus Gaono Žydų Muziejus (VVGŽM), en yiddish דער ווילנער גאון מלוכהשער יידישער מוזיי) est une institution consacrée à la culture et aux traditions des Juifs lituaniens (Yiddish Litwaks).', 'Žydų muziejus logo.svg', 'Musée Juif Gaon de Vilnius'),
+        // prettier-ignore
+        p('Q3504070', 'Palais Slushko', 'monument', ['monuments', 'history', 'photo'], 54.69111, 25.29722, 2, 'Le Palais Slushko (en lituanien : Sluškų rūmai, en polonais : Pałac Słuszków) à Vilnius, en Lituanie, est un palais baroque situé sur la rive gauche de la rivière Neris dans l\'ancienne banlieue d\'Antakalnis.', 'Slushko Palace.jpg', 'Palais Slushko'),
+        // prettier-ignore
+        p('Q2428485', 'Palais Vileišis', 'monument', ['monuments', 'history', 'photo'], 54.69516, 25.30544, 2, 'Le palais de Vileišis est édifice néo-baroque de Vilnius, en Lituanie, construit pour Petras Vileišis. Vileišis était un éminent ingénieur lituanien, militant politique, éditeur et philanthrope qui a commandé le palais en 1904 et supervisé sa construction.', 'Vileishis Palace1.jpg', 'Palais Vileišis'),
+        // prettier-ignore
+        p('Q12670672', 'Palais Raduškevičius', 'monument', ['monuments', 'history', 'photo'], 54.6925, 25.2814, 2, 'Le palais Raduškevičius est un bâtiment à Vilnius, en Lituanie. C\'est actuellement le siège de l\'Union des architectes lituaniens.', 'Raduszkiewicz House in Vilnius2.jpg', 'Palais Raduškevičius'),
+        // prettier-ignore
+        p('Q15123440', 'Palais Tiškevičiai', 'monument', ['monuments', 'history', 'photo'], 54.6797, 25.2783, 2, 'Le palais Tiškevičiai est un ancien palais de la vieille ville de Vilnius, près de l\'intersection des rues Trakų et Pylimo.', 'Vilnius streets 34.JPG', 'Palais Tiškevičiai'),
+        // prettier-ignore
+        p('Q3113788', 'Palais Sapieha', 'monument', ['monuments', 'history', 'photo'], 54.69861, 25.31389, 2, 'Le palais Sapieha est un palais baroque situé dans le quartier d\'Antokol (ou Antakalnis en lituanien) de Vilnius. C\'est le seul des nombreux palais de la famille princière des Sapieha qui subsistent encore à Vilnius.', 'Main façade of the Sapiegos Palace in Antakalnis eldership in Vilnius, Lithuania in 2024.jpg', 'Palais Sapieha (Vilnius)'),
+        // prettier-ignore
+        p('Q5415359', 'Palais Bžostovskiai', 'monument', ['monuments', 'history', 'photo'], 54.6817, 25.2861, 2, 'Le palais Brzostowski est un bâtiment de la vieille ville de Vilnius. En 1667, le bâtiment fut acheté par Cyprian Paweł Brzostowski, Voïvode de Trakai.', 'BrzostowskiPalace.jpg', 'Palais Bžostovskiai'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('reykjavik');
+    return {
+      city: {
+        key: 'reykjavik',
+        name: 'Reykjavik',
+        aliases: ['reykjavik'],
+        center: { latitude: 64.1475, longitude: -21.935 },
+        timezone: 'Atlantic/Reykjavik',
+      },
+      places: [
+        // prettier-ignore
+        p('Q271466', 'Hallgrímskirkja', 'church', ['monuments', 'history'], 64.14183, -21.92679, 3, 'La Hallgrímskirkja est une église luthérienne (Église évangélique-luthérienne d\'Islande) située dans le sud-est du centre-ville de Reykjavik, en Islande.', 'Hallgrímskirkja (16282067598).jpg', 'Hallgrímskirkja'),
+        // prettier-ignore
+        p('Q177174', 'Musée phallologique islandais', 'museum', ['museums', 'history'], 64.14862, -21.93583, 3, 'Le musée phallologique islandais (en islandais : Hið íslenzka reðasafn ; en anglais : The Icelandic Phallological Museum) est un musée privé d\'Islande situé à Reykjavik, la capitale du pays.', 'Icelandic Phallological Museum, Reykjavík.JPG', 'Musée phallologique islandais'),
+        // prettier-ignore
+        p('Q945753', 'Tjörnin', 'monument', ['monuments', 'history', 'photo'], 64.1438, -21.9423, 3, 'Le Tjörnin, toponyme islandais signifiant littéralement en français « l\'étang », est un petit lac urbain d\'Islande situé au milieu de la capitale Reykjavik. On trouve sur sa rive la mairie ainsi que le Musée national des Arts (Listasafn Íslands).', 'Tjörnin, Reykjavik.jpg', 'Tjörnin'),
+        // prettier-ignore
+        p('Q116492', 'Viðey', 'park', ['nature', 'family'], 64.16609, -21.85378, 2, 'Viðey est une petite île côtière d\'Islande située à quelques centaines de mètres au nord-est du centre-ville de la capitale Reykjavik dont elle dépend administrativement.', 'Videy 085.jpg', 'Viðey'),
+        // prettier-ignore
+        p('Q626963', 'Musée national d\'Islande', 'museum', ['museums', 'history'], 64.1419, -21.94811, 2, 'Le musée national d\'Islande (en islandais : Þjóðminjasafn Íslands) est un musée situé à Reykjavik qui retrace l\'histoire du pays depuis les colonies de Vikings.', 'Nationalmuseum 20120919 2.jpg', 'Musée national d\'Islande'),
+        // prettier-ignore
+        p('Q116484', 'Tour Imagine Peace', 'monument', ['monuments', 'history', 'photo'], 64.16324, -21.85947, 2, 'La tour Imagine Peace, en islandais Friðarsúlan et en anglais Imagine Peace Tower, est un monument inauguré en 2007 sur l\'île de Viðey à Reykjavik (Islande) par Yoko Ono en hommage à son mari John Lennon.', 'Imagine Peace Tower 19.jpg', 'Tour Imagine Peace'),
+        // prettier-ignore
+        p('Q1783706', 'Harpa', 'monument', ['localCulture', 'monuments'], 64.15028, -21.9325, 2, 'Harpa est une salle de concert et un centre des congrès situé à Reykjavik, capitale de l\'Islande. Le concert inaugural a eu lieu le 4 mai 2011.', '*Das Opern- und Konzerthaus in Reykjavik. 04.jpg', 'Harpa (Reykjavik)'),
+        // prettier-ignore
+        p('Q1067075', 'Höfði', 'monument', ['monuments', 'history', 'photo'], 64.14653, -21.90637, 2, 'Höfði est une maison située à Reykjavik, en Islande, construite en 1909 et surtout connue pour avoir accueilli le sommet de Reykjavik en 1986 entre le président américain Ronald Reagan et le secrétaire général soviétique Mikhaïl Gorbatchev.', 'Höfði.jpg', 'Höfði'),
+        // prettier-ignore
+        p('Q794242', 'Cathédrale-basilique du Christ-Roi de Reykjavik', 'church', ['monuments', 'history'], 64.1475, -21.94833, 2, 'La cathédrale-basilique du Christ-Roi de Reykjavik (Basilika Krists konungs en islandais), appelée couramment « église de Landakot » (Landakotskirkja en islandais), est l’unique cathédrale catholique islandaise siège du diocèse catholique.', 'Landakotskirkja - panoramio (3).jpg', 'Cathédrale-basilique du Christ-Roi de Reykjavik'),
+        // prettier-ignore
+        p('Q1367886', 'Perlan', 'viewpoint', ['viewpoints', 'photo'], 64.12917, -21.91917, 2, 'Le Perlan, toponyme islandais signifiant littéralement en français « la perle », est un bâtiment d\'Islande situé à Reykjavik, la capitale du pays, sur la colline d\'Öskjuhlíð. Il mesure 25,7 m de haut.', 'View From Perlan Viewing Deck.jpg', 'Perlan'),
+        // prettier-ignore
+        p('Q1270853', 'Cathédrale luthérienne de Reykjavik', 'church', ['monuments', 'history'], 64.14664, -21.9394, 2, 'La cathédrale luthérienne de Reykjavik (ou simplement cathédrale de Reykjavik, en islandais : Dómkirkjan í Reykjavík), est l’unique cathédrale luthérienne islandaise siège de l\'Église d\'Islande.', 'Domkirkjan-Reykjavík-Iceland-20030526.jpg', 'Cathédrale luthérienne de Reykjavik'),
+        // prettier-ignore
+        p('Q3358410', 'Musée d\'Art de Reykjavik', 'museum', ['museums', 'art'], 64.149, -21.9406, 2, 'Le musée d\'art de Reykjavik (en islandais : Listasafn Reykjavíkur) est le plus grand musée des arts visuels créé en 1973, situé à Reykjavik, capitale de l\'Islande. Il s\'agit du plus grand musée du pays.', 'ListasafnReykjavikur.JPG', 'Musée d\'Art de Reykjavik'),
+        // prettier-ignore
+        p('Q894659', 'Jardin botanique de Reykjavik', 'park', ['nature', 'family'], 64.14083, -21.86944, 2, 'Le jardin botanique de Reykjavik (latin : Hortus Botanicus Reykjavikensis, islandais : Grasagarður Reykjavíkur) est un jardin botanique situé dans le quartier de Laugardalur à Reykjavik, en Islande.', 'Grasagarður Reykjavíkur pond.jpg', 'Jardin botanique de Reykjavik'),
+        // prettier-ignore
+        p('Q1636222', 'Kópavogskirkja', 'church', ['monuments', 'history'], 64.11222, -21.91333, 2, 'Kópavogskirkja est une église islandaise située dans la ville de Kópavogur. C\'est la plus ancienne église de la ville et l\'un de ses principaux monuments. Bâtie sur la colline de Borgarholt, elle surplombe Kópavogur, Reykjavik et la région environnante.', 'Kópavogur 09.jpg', 'Kópavogskirkja'),
+        // prettier-ignore
+        p('Q3481984', 'Musée de la ferme d\'Árbær', 'museum', ['museums', 'history'], 64.118, -21.818, 2, 'Le musée de la ferme d\'Árbær, en islandais Árbæjarsafn, est un musée en plein air d\'Islande situé à Reykjavik.', 'IMG bathhouse2.JPG', 'Musée de la ferme d\'Árbær'),
+        // prettier-ignore
+        p('Q1141052', 'Le Voyageur du Soleil', 'monument', ['monuments', 'history', 'photo'], 64.1476, -21.92231, 2, 'Le Voyageur du Soleil, en islandais : Sólfar, est une sculpture située à Reykjavik, sur le bord de l\'ancien port de la ville. Elle est réalisée en 1990 par Jón Gunnar Árnason.', 'Rocks on the coast in Reykjavík.JPG', 'Le Voyageur du Soleil'),
+        // prettier-ignore
+        p('Q356308', 'Musée d\'Art vivant', 'museum', ['museums', 'art'], 64.1456, -21.9195, 2, 'Le musée d\'art vivant (en islandais : Nýlistasafnið, abrégé en Nýló, en anglais : Living Art Museum, abrégé en LAM) est un musée d\'art contemporain situé à Reykjavik en Islande. Il a été fondé en 1978.', 'Nýló - pink.jpg', 'Musée d\'Art vivant'),
+        // prettier-ignore
+        p('Q783980', 'Austurvöllur', 'monument', ['monuments', 'history', 'photo'], 64.14718, -21.93983, 2, 'L\'Austurvöllur, odonyme islandais signifiant littéralement en français « la place de l\'Est », est la principale place d\'Islande, située dans le centre de Reykjavik, entre le port au nord et le Tjörnin au sud.', 'Austurvöllur 2023.jpg', 'Austurvöllur'),
+        // prettier-ignore
+        p('Q151294', 'Laugavegur', 'neighborhood', ['photo', 'shopping'], 64.14531, -21.9272, 2, 'La Laugavegur (ˈlœiːɣaˌvɛːɣʏr̥), odonyme islandais signifiant littéralement en français « la route des sources chaudes », est la principale artère commerciale du centre-ville de Reykjavik, en Islande, et l\'une des plus anciennes rues commerçantes de la ville.', 'Laugavegur, Reykjavik.jpg', 'Laugavegur (rue)'),
+        // prettier-ignore
+        p('Q7319496', 'Reykjavík 871±2', 'museum', ['museums', 'history'], 64.14749, -21.94268, 2, 'Reykjavík 871±2 est une exposition d\'Islande située à Reykjavik. Intégrée au musée de la ferme d\'Árbær situé à l\'extérieur du centre-ville, elle présente des éléments archéologiques datant de l\'époque viking.', 'Reykjavik 871 Grabungsgelände 1.jpg', 'Reykjavík 871±2'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('bergen');
+    return {
+      city: {
+        key: 'bergen',
+        name: 'Bergen',
+        aliases: ['bergen'],
+        center: { latitude: 60.3826, longitude: 5.3446 },
+        timezone: 'Europe/Oslo',
+      },
+      places: [
+        // prettier-ignore
+        p('Q153430', 'Bryggen', 'neighborhood', ['photo', 'shopping'], 60.3975, 5.32333, 3, 'Bryggen est le nom d\'un quartier de la ville de Bergen en Norvège, quartier situé sur un quai (brygge signifie embarcadère, quai en norvégien).', 'Bryggen (6-2007).jpg', 'Bryggen'),
+        // prettier-ignore
+        p('Q257558', 'Stavkirke de Fantoft', 'church', ['monuments', 'history'], 60.33917, 5.35333, 2, 'La stavkirke de Fantoft (norvégien : Fantoft stavkirke) est une église en bois debout située à Fantoft, Bergen, Norvège. Le mot stavkirke vient du norvégien « stav » pour pieu et « kirke » pour église.', 'Fantoft stavkyrkje A.jpeg', 'Stavkirke de Fantoft'),
+        // prettier-ignore
+        p('Q819531', 'Cathédrale de Bergen', 'church', ['monuments', 'history'], 60.39386, 5.33047, 2, 'La cathédrale de Bergen (en norvégien : Domkirken i Bergen ou Bergen domkirke) se trouve en Norvège. Elle a été construite en pierre en 1150. Elle fait 60,5 mètres de long sur 20,5 de large. Son clocher culmine à 13,5 mètres.', 'Catedral, Bergen, Noruega, 2019-09-08, DD 50.jpg', 'Cathédrale de Bergen'),
+        // prettier-ignore
+        p('Q1420616', 'Fløyen', 'viewpoint', ['viewpoints', 'photo'], 60.3985, 5.34473, 2, 'Fløyen ou Fløyfjellet (à l\'origine Fløien) est la plus visitée des sept montagnes (de syv fjell en norvégien) qui entourent Bergen.', 'Fløyen.jpg', 'Fløyen'),
+        // prettier-ignore
+        p('Q301787', 'Musée de Bergen', 'museum', ['museums', 'history'], 60.38762, 5.32158, 2, 'Le musée de Bergen, du nom complet musée de l\'université de Bergen (en danois : Universitetsmuseet i Bergen, jadis nommé Bergen Museum) est le musée de l\'université de Bergen, situé à Bergen, en Norvège.', 'Insigne musei Bergense.png', 'Musée de Bergen'),
+        // prettier-ignore
+        p('Q2722290', 'Gamlehaugen', 'monument', ['monuments', 'history', 'photo'], 60.34285, 5.33643, 2, 'Gamlehaugen est la résidence de la famille royale norvégienne lorsque celle-ci séjourne à Bergen. Le bâtiment fut construit en 1900 pour le premier ministre Christian Michelsen avant de devenir propriété d\'État, résidence royale et musée en 1925.', 'Gamlehaugen in Bergen.jpg', 'Gamlehaugen'),
+        // prettier-ignore
+        p('Q386192', 'Ulriken', 'viewpoint', ['viewpoints', 'photo'], 60.37762, 5.38696, 2, 'Ulriken (642 mètres d\'altitude) est la plus haute des sept montagnes (de syv fjell en norvégien) entourant la ville de Bergen. Elle fait partie du massif de Byfjellene et est reliée à Rundemanen par Vidden, « le plateau ».', 'Ulriken.jpg', 'Ulriken'),
+        // prettier-ignore
+        p('Q583428', 'Forteresse de Bergenhus', 'monument', ['monuments', 'history', 'photo'], 60.40059, 5.31768, 2, 'La forteresse de Bergenhus, cœur historique de la kommune de Bergen, a donné son nom au bydel de Bergenhus: la maison de Bergen, le centre-ville historique.', 'Bergenhus.2.JPG', 'Forteresse de Bergenhus'),
+        // prettier-ignore
+        p('Q571683', 'Mariakirken', 'church', ['monuments', 'history'], 60.39889, 5.32361, 2, 'L\'église Sainte-Marie (Mariakirken) est une église à deux clochers de Bergen, en Norvège.', 'Maria.bg - 1.jpg', 'Mariakirken'),
+        // prettier-ignore
+        p('Q1777601', 'Lille Lungegårdsvannet', 'monument', ['monuments', 'history', 'photo'], 60.39028, 5.32833, 2, 'Lille Lungegårdsvannet («petit lac de la ferme de Lunge» en norvégien) est un lac situé dans le centre-ville de Bergen (Norvège). Il tire son nom du danois Vincens Lunge, qui y possédait un domaine.', 'Lille Lungegårdsvannet-improved.jpg', 'Lille Lungegårdsvannet'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('gothenburg');
+    return {
+      city: {
+        key: 'gothenburg',
+        name: 'Göteborg',
+        aliases: ['goteborg', 'gothenburg'],
+        center: { latitude: 57.7, longitude: 11.9333 },
+        timezone: 'Europe/Stockholm',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1413270', 'Liseberg', 'themePark', ['funParks', 'family'], 57.69562, 11.99261, 2, 'Liseberg est un parc d\'attractions situé à Göteborg en Suède. Il a été créé en 1923 et est actuellement le plus grand parc d\'attractions scandinave, attirant environ trois millions de visiteurs par an.', 'Liseberg Logotyp.svg', 'Liseberg'),
+        // prettier-ignore
+        p('Q1992004', 'Musée des Beaux-Arts de Göteborg', 'museum', ['museums', 'art'], 57.69694, 11.98, 2, 'Le musée des Beaux-Arts de Göteborg (en suédois : Göteborgs konstmuseum) est un musée à Göteborg (Suède). Il possède la plus importante collection d\'art scandinave des années 1880 et 1890 en Suède.', 'Konstmuseet Göteborg.JPG', 'Musée des Beaux-Arts de Göteborg'),
+        // prettier-ignore
+        p('Q1236650', 'Cathédrale de Göteborg', 'church', ['monuments', 'history'], 57.704, 11.965, 2, 'La cathédrale de Göteborg ou cathédrale Gustavi (Göteborgs domkyrka ou Gustavi domkyrka) est un temple de l\'Église de Suède (Église évangélique luthérienne). C\'est l\'église principale du diocèse de Göteborg.', 'Göteborgs domkyrka (december 2025, bild 1).jpg', 'Cathédrale de Göteborg'),
+        // prettier-ignore
+        p('Q378377', 'Musée de la culture mondiale', 'museum', ['museums', 'history'], 57.69472, 11.98917, 2, 'Le Musée des Cultures du Monde (Världskulturmuseet) est situé à Göteborg (Suède), à proximité de l\'Universeum et du parc Liseberg. Les architectes sont Cécile Brisac et Edgar Gonzalez.', 'Museum of World Culture Göteborg entrance.jpeg', 'Musée de la culture mondiale'),
+        // prettier-ignore
+        p('Q1481707', 'Fort de Nya Elfsborg', 'monument', ['monuments', 'history', 'photo'], 57.685, 11.83889, 2, 'Le Fort de Nya Elfsborg (en suédois Nya Älvsborgs fästning) est un fort bastionné établi sur un îlot de l\'estuaire du Göta älv. Il a été construit au XVIIe siècle pour la défense du port de Göteborg. En été, il est relié au centre de Göteborg par bateaux.', 'Älvsborgs fästning.jpg', 'Fort de Nya Elfsborg'),
+        // prettier-ignore
+        p('Q956772', 'Jardin botanique de Göteborg', 'park', ['nature', 'family'], 57.6808, 11.9546, 2, 'Le jardin botanique de Göteborg (en suédois Göteborgs botaniska trädgård) est le plus grand jardin botanique de Suède. D\'une superficie aménagée de 20 hectares environ, il présente quelque 16 000 espèces de végétaux différents.', 'Goeteborg botanisk traedgaorden.jpg', 'Jardin botanique de Göteborg'),
+        // prettier-ignore
+        p('Q2915211', 'Synagogue de Göteborg', 'church', ['monuments', 'history'], 57.70556, 11.9725, 2, 'La synagogue de Göteborg à Stora Nygatan, près de Drottningtorget, fut construite en 1855 selon les plans de l\'architecte allemand August Krüger. La synagogue dispose de 300 places assises.', 'Synagoga synagogue Goteborg Göteborg.JPG', 'Synagogue de Göteborg'),
+        // prettier-ignore
+        p('Q254996', 'Pont d\'Älvsborg', 'monument', ['monuments', 'history', 'photo'], 57.69083, 11.90139, 2, 'Le pont d\'Älvsborg (en suédois : Älvsborgsbron) est un pont suspendu près de l\'estuaire du Göta älv, dans le port de Göteborg, en Suède.', 'Älvsborgsbron.jpg', 'Pont d\'Älvsborg'),
+        // prettier-ignore
+        p('Q3288744', 'Grand Théâtre de Göteborg', 'monument', ['localCulture', 'monuments'], 57.7026, 11.9708, 2, 'Le Grand Théâtre de Göteborg, Stora Teatern, d\'abord Nya Theatern, puis Stora Teatern en 1880, plus connu sous le nom de Storan, est un bâtiment de musique et de théâtre situé dans le quartier de Lorensberg à Göteborg, inauguré en 1859.', 'Stora Teatern.jpg', 'Grand Théâtre de Göteborg'),
+        // prettier-ignore
+        p('Q606334', 'Église Oscar Fredrik', 'church', ['monuments', 'history'], 57.69667, 11.9475, 2, 'L\'église Oscar Fredrik est une église située à Göteborg, en Suède. Elle a été conçue par Helgo Zettervall et érigée dans les années 1890.', 'Oscar Fredriks kyrka 1.jpg', 'Église Oscar Fredrik'),
+        // prettier-ignore
+        p('Q2905032', 'Kungsportsavenyn', 'neighborhood', ['photo', 'shopping'], 57.6975, 11.97917, 2, 'Kungsportsavenyn (avenue de la Porte royale) est la rue principale de la ville de Göteborg, plus couramment appelée Avenyn (l\'Avenue).', 'Götaplatsen 01.JPG', 'Kungsportsavenyn'),
+        // prettier-ignore
+        p('Q3329393', 'Musée Volvo', 'museum', ['museums', 'history'], 57.69556, 11.81972, 2, 'Le musée Volvo (en suédois : Volvomuseum) est un musée à Göteborg (Suède). Il retrace l\'histoire du principal constructeur automobile suédois, Volvo.', 'Volvo Museum TB.jpg', 'Musée Volvo'),
+        // prettier-ignore
+        p('Q1538271', 'Haga', 'neighborhood', ['photo', 'shopping'], 57.69853, 11.95634, 2, 'Haga est un quartier de la ville de Göteborg, connu pour ses maisons pittoresques en bois, son atmosphère du XIXe siècle, et ses cafés.', 'Haga Nygata, Göteborg.jpg', 'Haga (Göteborg)'),
+        // prettier-ignore
+        p('Q3107443', 'Musée Röhss', 'museum', ['museums', 'history'], 57.7, 11.97333, 2, 'Le musée Röhss (en suédois : Röhsska museet för konsthantverk och design) à Göteborg en Suède est un musée consacré au design et aux arts appliqués. Il est créé grâce aux donations de Vihelm et August Röhss et ouvre au public en 1916. Il est depuis agrandi.', 'Röhsska museet.jpg', 'Musée Röhss'),
+        // prettier-ignore
+        p('Q3107846', 'Musée municipal de Göteborg', 'museum', ['museums', 'history'], 57.70637, 11.96339, 2, 'Le musée municipal de Göteborg est situé dans une maison du XVIIIe siècle construite à l\'origine pour la Compagnie suédoise des Indes orientales dans le centre-ville de Göteborg (Suède).', 'Stadsmuseet.jpg', 'Musée municipal de Göteborg'),
+        // prettier-ignore
+        p('Q388667', 'Universeum', 'museum', ['museums', 'history'], 57.69554, 11.98952, 2, 'Universeum est un centre sur la science ouvert en 2001 à Göteborg (Suède). L\'architecte est Gert Wingårdh. L\'Universeum est divisé en six sections : Kalejdo ; Explora ; Vattnets Väg ; Akvariehallen ; Regnskogen ; Dödliga Skönheter.', 'Universeum2.JPG', 'Universeum'),
+        // prettier-ignore
+        p('Q1570303', 'Fortin à la couronne', 'monument', ['monuments', 'history', 'photo'], 57.69667, 11.95472, 2, 'Le Fortin à la Couronne (en suédois Skansen Kronan), en haut d\'un rocher du centre de Göteborg, fut érigé pendant la deuxième moitié du XVIIe siècle selon les plans d\'Erik Dahlbergh. Le Fortin à la couronne doit son nom à une couronne dorée qui le surmonte.', 'Goteborg Skansen Kronan 3.jpg', 'Fortin à la couronne'),
+        // prettier-ignore
+        p('Q3141469', 'Trädgårdsföreningen', 'park', ['nature', 'family'], 57.705, 11.97528, 2, 'Le Trädgårdsföreningen (le jardin de la Société d\'Horticulture) est un parc au centre de Göteborg, juste à côté du canal et tout près de Kungsportsavenyn. Au milieu du parc, on trouve de grandes serres, avec des plantes tropicales.', 'Palmhuset.JPG', 'Trädgårdsföreningen'),
+        // prettier-ignore
+        p('Q3293750', 'Maritiman', 'museum', ['museums', 'history'], 57.70861, 11.96, 2, 'Le Maritiman est un musée maritime situé à Göteborg en Suède présentant au public différents navires ainsi qu\'un sous-marin.', 'Göteborgs maritima centrum.jpg', 'Maritiman'),
+        // prettier-ignore
+        p('Q3288521', 'Slottsskogen', 'park', ['nature', 'family'], 57.686, 11.943, 2, 'Slottsskogen (littéralement : « la forêt du château ») est un grand parc forestier au cœur de la ville de Göteborg ouvert tous les jours à toute heure. Dans ce parc est situé le musée d\'histoire naturelle de Göteborg.', 'Slottskogen1.jpg', 'Slottsskogen'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('siena');
     return {
       city: {

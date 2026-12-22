@@ -1,0 +1,571 @@
+{
+ "key": "gothenburg",
+ "name": "Göteborg",
+ "aliases": [
+  "goteborg",
+  "gothenburg"
+ ],
+ "tz": "Europe/Stockholm",
+ "center": [
+  57.7,
+  11.9333
+ ],
+ "wikidata": "Q25287",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1413270",
+   "name": "Liseberg",
+   "kind": "themePark",
+   "themes": [
+    "funParks",
+    "family"
+   ],
+   "lat": 57.69562,
+   "lon": 11.99261,
+   "langs": 29,
+   "stars": 2,
+   "type": "parc d'attractions | liseberg",
+   "wikidataDescription": "parc d'attractions situé à Göteborg en Suède",
+   "frwiki": "Liseberg",
+   "image": "Liseberg Logotyp.svg",
+   "description": "Liseberg est un parc d'attractions situé à Göteborg en Suède. Il a été créé en 1923 et est actuellement le plus grand parc d'attractions scandinave, attirant environ trois millions de visiteurs par an.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1992004",
+   "name": "Musée des Beaux-Arts de Göteborg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 57.69694,
+   "lon": 11.98,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée | musée des beaux-arts de göteborg",
+   "wikidataDescription": "musée à Göteborg, Suède",
+   "frwiki": "Musée des Beaux-Arts de Göteborg",
+   "image": "Konstmuseet Göteborg.JPG",
+   "description": "Le musée des Beaux-Arts de Göteborg (en suédois : Göteborgs konstmuseum) est un musée à Göteborg (Suède). Il possède la plus importante collection d'art scandinave des années 1880 et 1890 en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1236650",
+   "name": "Cathédrale de Göteborg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 57.704,
+   "lon": 11.965,
+   "langs": 16,
+   "stars": 2,
+   "type": "cathédrale | cathédrale de göteborg",
+   "wikidataDescription": "cathédrale située à Göteborg, Suède",
+   "frwiki": "Cathédrale de Göteborg",
+   "image": "Göteborgs domkyrka (december 2025, bild 1).jpg",
+   "description": "La cathédrale de Göteborg ou cathédrale Gustavi (Göteborgs domkyrka ou Gustavi domkyrka) est un temple de l'Église de Suède (Église évangélique luthérienne). C'est l'église principale du diocèse de Göteborg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q378377",
+   "name": "Musée de la culture mondiale",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.69472,
+   "lon": 11.98917,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | musée de la culture mondiale",
+   "wikidataDescription": "musée situé en Suède",
+   "frwiki": "Musée de la culture mondiale",
+   "image": "Museum of World Culture Göteborg entrance.jpeg",
+   "description": "Le Musée des Cultures du Monde (Världskulturmuseet) est situé à Göteborg (Suède), à proximité de l'Universeum et du parc Liseberg. Les architectes sont Cécile Brisac et Edgar Gonzalez.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1481707",
+   "name": "Fort de Nya Elfsborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 57.685,
+   "lon": 11.83889,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de göteborg | fort de nya elfsborg",
+   "wikidataDescription": "bâtiment de Göteborg, comté de Göteborg et Bohus, en Suède",
+   "frwiki": "Fort de Nya Elfsborg",
+   "image": "Älvsborgs fästning.jpg",
+   "description": "Le Fort de Nya Elfsborg (en suédois Nya Älvsborgs fästning) est un fort bastionné établi sur un îlot de l'estuaire du Göta älv. Il a été construit au XVIIe siècle pour la défense du port de Göteborg. En été, il est relié au centre de Göteborg par bateaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q956772",
+   "name": "Jardin botanique de Göteborg",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 57.6808,
+   "lon": 11.9546,
+   "langs": 13,
+   "stars": 2,
+   "type": "jardin botanique de göteborg",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Göteborg",
+   "image": "Goeteborg botanisk traedgaorden.jpg",
+   "description": "Le jardin botanique de Göteborg (en suédois Göteborgs botaniska trädgård) est le plus grand jardin botanique de Suède. D'une superficie aménagée de 20 hectares environ, il présente quelque 16 000 espèces de végétaux différents.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2915211",
+   "name": "Synagogue de Göteborg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 57.70556,
+   "lon": 11.9725,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de göteborg | synagogue de göteborg",
+   "wikidataDescription": "bâtiment de Göteborg, comté de Göteborg et Bohus, Suède",
+   "frwiki": "Synagogue de Göteborg",
+   "image": "Synagoga synagogue Goteborg Göteborg.JPG",
+   "description": "La synagogue de Göteborg à Stora Nygatan, près de Drottningtorget, fut construite en 1855 selon les plans de l'architecte allemand August Krüger. La synagogue dispose de 300 places assises.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q254996",
+   "name": "Pont d'Älvsborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 57.69083,
+   "lon": 11.90139,
+   "langs": 12,
+   "stars": 2,
+   "type": "pont d'älvsborg",
+   "wikidataDescription": "",
+   "frwiki": "Pont d'Älvsborg",
+   "image": "Älvsborgsbron.jpg",
+   "description": "Le pont d'Älvsborg (en suédois : Älvsborgsbron) est un pont suspendu près de l'estuaire du Göta älv, dans le port de Göteborg, en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3288744",
+   "name": "Grand Théâtre de Göteborg",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 57.7026,
+   "lon": 11.9708,
+   "langs": 11,
+   "stars": 2,
+   "type": "bâtiment de göteborg | grand théâtre de göteborg",
+   "wikidataDescription": "bâtiment de Göteborg, comté de Göteborg et Bohus, Suède",
+   "frwiki": "Grand Théâtre de Göteborg",
+   "image": "Stora Teatern.jpg",
+   "description": "Le Grand Théâtre de Göteborg, Stora Teatern, d'abord Nya Theatern, puis Stora Teatern en 1880, plus connu sous le nom de Storan, est un bâtiment de musique et de théâtre situé dans le quartier de Lorensberg à Göteborg, inauguré en 1859.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q606334",
+   "name": "Église Oscar Fredrik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 57.69667,
+   "lon": 11.9475,
+   "langs": 10,
+   "stars": 2,
+   "type": "église de göteborg | église oscar fredrik",
+   "wikidataDescription": "église de Göteborg, comté de Göteborg et Bohus, Suède",
+   "frwiki": "Église Oscar Fredrik",
+   "image": "Oscar Fredriks kyrka 1.jpg",
+   "description": "L'église Oscar Fredrik est une église située à Göteborg, en Suède. Elle a été conçue par Helgo Zettervall et érigée dans les années 1890.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2905032",
+   "name": "Kungsportsavenyn",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 57.6975,
+   "lon": 11.97917,
+   "langs": 9,
+   "stars": 2,
+   "type": "kungsportsavenyn",
+   "wikidataDescription": "",
+   "frwiki": "Kungsportsavenyn",
+   "image": "Götaplatsen 01.JPG",
+   "description": "Kungsportsavenyn (avenue de la Porte royale) est la rue principale de la ville de Göteborg, plus couramment appelée Avenyn (l'Avenue).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329393",
+   "name": "Musée Volvo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.69556,
+   "lon": 11.81972,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée volvo",
+   "wikidataDescription": "",
+   "frwiki": "Musée Volvo",
+   "image": "Volvo Museum TB.jpg",
+   "description": "Le musée Volvo (en suédois : Volvomuseum) est un musée à Göteborg (Suède). Il retrace l'histoire du principal constructeur automobile suédois, Volvo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1538271",
+   "name": "Haga",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 57.69853,
+   "lon": 11.95634,
+   "langs": 8,
+   "stars": 2,
+   "type": "haga",
+   "wikidataDescription": "",
+   "frwiki": "Haga (Göteborg)",
+   "image": "Haga Nygata, Göteborg.jpg",
+   "description": "Haga est un quartier de la ville de Göteborg, connu pour ses maisons pittoresques en bois, son atmosphère du XIXe siècle, et ses cafés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3107443",
+   "name": "Musée Röhss",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.7,
+   "lon": 11.97333,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée consacré | musée röhss",
+   "wikidataDescription": "musée consacré au design et aux arts appliqués",
+   "frwiki": "Musée Röhss",
+   "image": "Röhsska museet.jpg",
+   "description": "Le musée Röhss (en suédois : Röhsska museet för konsthantverk och design) à Göteborg en Suède est un musée consacré au design et aux arts appliqués. Il est créé grâce aux donations de Vihelm et August Röhss et ouvre au public en 1916. Il est depuis agrandi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3107846",
+   "name": "Musée municipal de Göteborg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.70637,
+   "lon": 11.96339,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée municipal de göteborg",
+   "wikidataDescription": "",
+   "frwiki": "Musée municipal de Göteborg",
+   "image": "Stadsmuseet.jpg",
+   "description": "Le musée municipal de Göteborg est situé dans une maison du XVIIIe siècle construite à l'origine pour la Compagnie suédoise des Indes orientales dans le centre-ville de Göteborg (Suède).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q388667",
+   "name": "Universeum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.69554,
+   "lon": 11.98952,
+   "langs": 8,
+   "stars": 2,
+   "type": "centre scientifique suédois | universeum",
+   "wikidataDescription": "centre scientifique suédois",
+   "frwiki": "Universeum",
+   "image": "Universeum2.JPG",
+   "description": "Universeum est un centre sur la science ouvert en 2001 à Göteborg (Suède). L'architecte est Gert Wingårdh. L'Universeum est divisé en six sections : Kalejdo ; Explora ; Vattnets Väg ; Akvariehallen ; Regnskogen ; Dödliga Skönheter.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1570303",
+   "name": "Fortin à la couronne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 57.69667,
+   "lon": 11.95472,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment de göteborg | fortin à la couronne",
+   "wikidataDescription": "bâtiment de Göteborg, comté de Göteborg et Bohus, en Suède",
+   "frwiki": "Fortin à la couronne",
+   "image": "Goteborg Skansen Kronan 3.jpg",
+   "description": "Le Fortin à la Couronne (en suédois Skansen Kronan), en haut d'un rocher du centre de Göteborg, fut érigé pendant la deuxième moitié du XVIIe siècle selon les plans d'Erik Dahlbergh. Le Fortin à la couronne doit son nom à une couronne dorée qui le surmonte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3141469",
+   "name": "Trädgårdsföreningen",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 57.705,
+   "lon": 11.97528,
+   "langs": 7,
+   "stars": 2,
+   "type": "trädgårdsföreningen",
+   "wikidataDescription": "",
+   "frwiki": "Trädgårdsföreningen",
+   "image": "Palmhuset.JPG",
+   "description": "Le Trädgårdsföreningen (le jardin de la Société d'Horticulture) est un parc au centre de Göteborg, juste à côté du canal et tout près de Kungsportsavenyn. Au milieu du parc, on trouve de grandes serres, avec des plantes tropicales.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3293750",
+   "name": "Maritiman",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 57.70861,
+   "lon": 11.96,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée | maritiman",
+   "wikidataDescription": "musée en Suède",
+   "frwiki": "Maritiman",
+   "image": "Göteborgs maritima centrum.jpg",
+   "description": "Le Maritiman est un musée maritime situé à Göteborg en Suède présentant au public différents navires ainsi qu'un sous-marin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3288521",
+   "name": "Slottsskogen",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 57.686,
+   "lon": 11.943,
+   "langs": 6,
+   "stars": 2,
+   "type": "slottsskogen",
+   "wikidataDescription": "",
+   "frwiki": "Slottsskogen",
+   "image": "Slottskogen1.jpg",
+   "description": "Slottsskogen (littéralement : « la forêt du château ») est un grand parc forestier au cœur de la ville de Göteborg ouvert tous les jours à toute heure. Dans ce parc est situé le musée d'histoire naturelle de Göteborg.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q215293",
+   "name": "Volvo Cars",
+   "langs": 54,
+   "why": "type non retenu (constructeur suédois automobile | volvo cars)"
+  },
+  {
+   "qid": "Q13846443",
+   "name": "Championnat d'Europe féminin de football 2017",
+   "langs": 37,
+   "why": "type non retenu (championnat d'europe féminin de football 2017)"
+  },
+  {
+   "qid": "Q52502",
+   "name": "Göteborg",
+   "langs": 36,
+   "why": "type non retenu (commune de västra götaland | göteborg)"
+  },
+  {
+   "qid": "Q511270",
+   "name": "Mölndal",
+   "langs": 36,
+   "why": "type non retenu (commune de västra götaland | mölndal)"
+  },
+  {
+   "qid": "Q618327",
+   "name": "Championnat d'Europe féminin de football 2013",
+   "langs": 33,
+   "why": "type non retenu (édition de 2013 du championnat d'europe de football féminin )"
+  },
+  {
+   "qid": "Q1138447",
+   "name": "Scandinavium",
+   "langs": 30,
+   "why": "type non retenu (bâtiment de göteborg | scandinavium)"
+  },
+  {
+   "qid": "Q558889",
+   "name": "Championnat d'Europe masculin de handball 2002",
+   "langs": 26,
+   "why": "type non retenu (5e édition du championnat d'europe masculin de handball | ch)"
+  },
+  {
+   "qid": "Q851977",
+   "name": "Hisingen",
+   "langs": 24,
+   "why": "type non retenu (hisingen)"
+  },
+  {
+   "qid": "Q482588",
+   "name": "Championnat d'Europe féminin de handball 2006",
+   "langs": 22,
+   "why": "type non retenu (championnat d'europe féminin de handball 2006)"
+  },
+  {
+   "qid": "Q54326",
+   "name": "Gare centrale de Göteborg",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire suédoise | gare centrale de göteborg)"
+  },
+  {
+   "qid": "Q891200",
+   "name": "Salon du livre de Göteborg",
+   "langs": 15,
+   "why": "type non retenu (salon du livre de göteborg)"
+  },
+  {
+   "qid": "Q1863901",
+   "name": "Låssby",
+   "langs": 13,
+   "why": "type non retenu (unité urbaine suédoise | låssby)"
+  },
+  {
+   "qid": "Q869379",
+   "name": "Diocèse de Göteborg",
+   "langs": 13,
+   "why": "doublon de Cathédrale de Göteborg"
+  },
+  {
+   "qid": "Q1326393",
+   "name": "Rambergsvallen",
+   "langs": 12,
+   "why": "type non retenu (bâtiment de göteborg | rambergsvallen)"
+  },
+  {
+   "qid": "Q21258327",
+   "name": "Garçons en train de dessiner",
+   "langs": 12,
+   "why": "type non retenu (tableau de sofie ribbing | garçons en train de dessiner)"
+  },
+  {
+   "qid": "Q1559698",
+   "name": "Götaplatsen",
+   "langs": 12,
+   "why": "doublon de Musée des Beaux-Arts de Göteborg"
+  },
+  {
+   "qid": "Q1559702",
+   "name": "Götaverken",
+   "langs": 10,
+   "why": "type non retenu (chantier naval suédois | götaverken)"
+  },
+  {
+   "qid": "Q1164109",
+   "name": "Skanskaskrapan",
+   "langs": 9,
+   "why": "type non retenu (bâtiment de västergötland | skanskaskrapan)"
+  },
+  {
+   "qid": "Q3290496",
+   "name": "Hôpital universitaire Sahlgrenska",
+   "langs": 9,
+   "why": "type non retenu (hôpital suèdois | hôpital universitaire sahlgrenska)"
+  },
+  {
+   "qid": "Q5587844",
+   "name": "Incendie d'une discothèque à Göteborg en 1998",
+   "langs": 8,
+   "why": "type non retenu (catastrophe survenue | incendie d'une discothèque à göteborg)"
+  },
+  {
+   "qid": "Q94395",
+   "name": "Grand Göteborg",
+   "langs": 8,
+   "why": "type non retenu (grand göteborg)"
+  },
+  {
+   "qid": "Q2274760",
+   "name": "Metaltown Festival",
+   "langs": 7,
+   "why": "type non retenu (festival de musique | metaltown festival)"
+  },
+  {
+   "qid": "Q3286719",
+   "name": "Örgryte",
+   "langs": 7,
+   "why": "type non retenu (örgryte)"
+  },
+  {
+   "qid": "Q3068223",
+   "name": "Göteborgs Konsthall",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de göteborg | göteborgs konsthall)"
+  },
+  {
+   "qid": "Q5506756",
+   "name": "Frölundaborg",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de göteborg | frölundaborg)"
+  },
+  {
+   "qid": "Q975523",
+   "name": "Saltholmen",
+   "langs": 6,
+   "why": "type non retenu (péninsule de göteborg | saltholmen)"
+  },
+  {
+   "qid": "Q1502537",
+   "name": "Lisebergbanan",
+   "langs": 6,
+   "why": "type non retenu (lisebergbanan)"
+  },
+  {
+   "qid": "Q7860560",
+   "name": "Tynnered",
+   "langs": 6,
+   "why": "type non retenu (tynnered)"
+  }
+ ]
+}

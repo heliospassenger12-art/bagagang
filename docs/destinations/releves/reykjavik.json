@@ -1,0 +1,656 @@
+{
+ "key": "reykjavik",
+ "name": "Reykjavik",
+ "aliases": [
+  "reykjavik"
+ ],
+ "tz": "Atlantic/Reykjavik",
+ "center": [
+  64.1475,
+  -21.935
+ ],
+ "wikidata": "Q1764",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q271466",
+   "name": "Hallgrímskirkja",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 64.14183,
+   "lon": -21.92679,
+   "langs": 41,
+   "stars": 3,
+   "type": "église | hallgrímskirkja",
+   "wikidataDescription": "église à Reykjavik",
+   "frwiki": "Hallgrímskirkja",
+   "image": "Hallgrímskirkja (16282067598).jpg",
+   "description": "La Hallgrímskirkja est une église luthérienne (Église évangélique-luthérienne d'Islande) située dans le sud-est du centre-ville de Reykjavik, en Islande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q177174",
+   "name": "Musée phallologique islandais",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 64.14862,
+   "lon": -21.93583,
+   "langs": 40,
+   "stars": 3,
+   "type": "musée | musée phallologique islandais",
+   "wikidataDescription": "musée à Reykjavik",
+   "frwiki": "Musée phallologique islandais",
+   "image": "Icelandic Phallological Museum, Reykjavík.JPG",
+   "description": "Le musée phallologique islandais (en islandais : Hið íslenzka reðasafn ; en anglais : The Icelandic Phallological Museum) est un musée privé d'Islande situé à Reykjavik, la capitale du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q945753",
+   "name": "Tjörnin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 64.1438,
+   "lon": -21.9423,
+   "langs": 33,
+   "stars": 3,
+   "type": "lac | tjörnin",
+   "wikidataDescription": "lac à Reykjavik, Islande",
+   "frwiki": "Tjörnin",
+   "image": "Tjörnin, Reykjavik.jpg",
+   "description": "Le Tjörnin, toponyme islandais signifiant littéralement en français « l'étang », est un petit lac urbain d'Islande situé au milieu de la capitale Reykjavik. On trouve sur sa rive la mairie ainsi que le Musée national des Arts (Listasafn Íslands).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q116492",
+   "name": "Viðey",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 64.16609,
+   "lon": -21.85378,
+   "langs": 27,
+   "stars": 2,
+   "type": "île | viðey",
+   "wikidataDescription": "île en Islande",
+   "frwiki": "Viðey",
+   "image": "Videy 085.jpg",
+   "description": "Viðey est une petite île côtière d'Islande située à quelques centaines de mètres au nord-est du centre-ville de la capitale Reykjavik dont elle dépend administrativement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q626963",
+   "name": "Musée national d'Islande",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 64.1419,
+   "lon": -21.94811,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée national | musée national d'islande",
+   "wikidataDescription": "musée national à Reykjavik, Islande",
+   "frwiki": "Musée national d'Islande",
+   "image": "Nationalmuseum 20120919 2.jpg",
+   "description": "Le musée national d'Islande (en islandais : Þjóðminjasafn Íslands) est un musée situé à Reykjavik qui retrace l'histoire du pays depuis les colonies de Vikings.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q116484",
+   "name": "Tour Imagine Peace",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 64.16324,
+   "lon": -21.85947,
+   "langs": 22,
+   "stars": 2,
+   "type": "tour imagine peace",
+   "wikidataDescription": "",
+   "frwiki": "Tour Imagine Peace",
+   "image": "Imagine Peace Tower 19.jpg",
+   "description": "La tour Imagine Peace, en islandais Friðarsúlan et en anglais Imagine Peace Tower, est un monument inauguré en 2007 sur l'île de Viðey à Reykjavik (Islande) par Yoko Ono en hommage à son mari John Lennon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1783706",
+   "name": "Harpa",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 64.15028,
+   "lon": -21.9325,
+   "langs": 21,
+   "stars": 2,
+   "type": "salle de concert et un centre des congrès | harpa",
+   "wikidataDescription": "salle de concert et un centre des congrès situé à Reykjavik",
+   "frwiki": "Harpa (Reykjavik)",
+   "image": "*Das Opern- und Konzerthaus in Reykjavik. 04.jpg",
+   "description": "Harpa est une salle de concert et un centre des congrès situé à Reykjavik, capitale de l'Islande. Le concert inaugural a eu lieu le 4 mai 2011.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1067075",
+   "name": "Höfði",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 64.14653,
+   "lon": -21.90637,
+   "langs": 21,
+   "stars": 2,
+   "type": "bâtiment | höfði",
+   "wikidataDescription": "bâtiment à Reykjavík",
+   "frwiki": "Höfði",
+   "image": "Höfði.jpg",
+   "description": "Höfði est une maison située à Reykjavik, en Islande, construite en 1909 et surtout connue pour avoir accueilli le sommet de Reykjavik en 1986 entre le président américain Ronald Reagan et le secrétaire général soviétique Mikhaïl Gorbatchev.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q794242",
+   "name": "Cathédrale-basilique du Christ-Roi de Reykjavik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 64.1475,
+   "lon": -21.94833,
+   "langs": 20,
+   "stars": 2,
+   "type": "cathédrale-basilique du christ-roi de reykjavik",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale-basilique du Christ-Roi de Reykjavik",
+   "image": "Landakotskirkja - panoramio (3).jpg",
+   "description": "La cathédrale-basilique du Christ-Roi de Reykjavik (Basilika Krists konungs en islandais), appelée couramment « église de Landakot » (Landakotskirkja en islandais), est l’unique cathédrale catholique islandaise siège du diocèse catholique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1367886",
+   "name": "Perlan",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 64.12917,
+   "lon": -21.91917,
+   "langs": 20,
+   "stars": 2,
+   "type": "perlan",
+   "wikidataDescription": "",
+   "frwiki": "Perlan",
+   "image": "View From Perlan Viewing Deck.jpg",
+   "description": "Le Perlan, toponyme islandais signifiant littéralement en français « la perle », est un bâtiment d'Islande situé à Reykjavik, la capitale du pays, sur la colline d'Öskjuhlíð. Il mesure 25,7 m de haut.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1270853",
+   "name": "Cathédrale luthérienne de Reykjavik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 64.14664,
+   "lon": -21.9394,
+   "langs": 16,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale luthérienne de reykjavik",
+   "wikidataDescription": "édifice religieux situé à Reykjavik, Islande",
+   "frwiki": "Cathédrale luthérienne de Reykjavik",
+   "image": "Domkirkjan-Reykjavík-Iceland-20030526.jpg",
+   "description": "La cathédrale luthérienne de Reykjavik (ou simplement cathédrale de Reykjavik, en islandais : Dómkirkjan í Reykjavík), est l’unique cathédrale luthérienne islandaise siège de l'Église d'Islande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3358410",
+   "name": "Musée d'Art de Reykjavik",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 64.149,
+   "lon": -21.9406,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | musée d'art de reykjavik",
+   "wikidataDescription": "musée en Islande",
+   "frwiki": "Musée d'Art de Reykjavik",
+   "image": "ListasafnReykjavikur.JPG",
+   "description": "Le musée d'art de Reykjavik (en islandais : Listasafn Reykjavíkur) est le plus grand musée des arts visuels créé en 1973, situé à Reykjavik, capitale de l'Islande. Il s'agit du plus grand musée du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q894659",
+   "name": "Jardin botanique de Reykjavik",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 64.14083,
+   "lon": -21.86944,
+   "langs": 12,
+   "stars": 2,
+   "type": "jardin botanique de reykjavik",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Reykjavik",
+   "image": "Grasagarður Reykjavíkur pond.jpg",
+   "description": "Le jardin botanique de Reykjavik (latin : Hortus Botanicus Reykjavikensis, islandais : Grasagarður Reykjavíkur) est un jardin botanique situé dans le quartier de Laugardalur à Reykjavik, en Islande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1636222",
+   "name": "Kópavogskirkja",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 64.11222,
+   "lon": -21.91333,
+   "langs": 12,
+   "stars": 2,
+   "type": "église islandaise | kópavogskirkja",
+   "wikidataDescription": "église islandaise",
+   "frwiki": "Kópavogskirkja",
+   "image": "Kópavogur 09.jpg",
+   "description": "Kópavogskirkja est une église islandaise située dans la ville de Kópavogur. C'est la plus ancienne église de la ville et l'un de ses principaux monuments. Bâtie sur la colline de Borgarholt, elle surplombe Kópavogur, Reykjavik et la région environnante.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3481984",
+   "name": "Musée de la ferme d'Árbær",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 64.118,
+   "lon": -21.818,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée de la ferme d'árbær",
+   "wikidataDescription": "musée en Islande",
+   "frwiki": "Musée de la ferme d'Árbær",
+   "image": "IMG bathhouse2.JPG",
+   "description": "Le musée de la ferme d'Árbær, en islandais Árbæjarsafn, est un musée en plein air d'Islande situé à Reykjavik.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1141052",
+   "name": "Le Voyageur du Soleil",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 64.1476,
+   "lon": -21.92231,
+   "langs": 9,
+   "stars": 2,
+   "type": "sculpture | le voyageur du soleil",
+   "wikidataDescription": "sculpture en Reykjavík de Jón Gunnar Árnason",
+   "frwiki": "Le Voyageur du Soleil",
+   "image": "Rocks on the coast in Reykjavík.JPG",
+   "description": "Le Voyageur du Soleil, en islandais : Sólfar, est une sculpture située à Reykjavik, sur le bord de l'ancien port de la ville. Elle est réalisée en 1990 par Jón Gunnar Árnason.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q356308",
+   "name": "Musée d'Art vivant",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 64.1456,
+   "lon": -21.9195,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée d'art | musée d'art vivant",
+   "wikidataDescription": "musée d'art en Islande",
+   "frwiki": "Musée d'Art vivant",
+   "image": "Nýló - pink.jpg",
+   "description": "Le musée d'art vivant (en islandais : Nýlistasafnið, abrégé en Nýló, en anglais : Living Art Museum, abrégé en LAM) est un musée d'art contemporain situé à Reykjavik en Islande. Il a été fondé en 1978.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q783980",
+   "name": "Austurvöllur",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 64.14718,
+   "lon": -21.93983,
+   "langs": 8,
+   "stars": 2,
+   "type": "place | austurvöllur",
+   "wikidataDescription": "place à Reykjavik, en Islande",
+   "frwiki": "Austurvöllur",
+   "image": "Austurvöllur 2023.jpg",
+   "description": "L'Austurvöllur, odonyme islandais signifiant littéralement en français « la place de l'Est », est la principale place d'Islande, située dans le centre de Reykjavik, entre le port au nord et le Tjörnin au sud.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q151294",
+   "name": "Laugavegur",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 64.14531,
+   "lon": -21.9272,
+   "langs": 8,
+   "stars": 2,
+   "type": "rue de reykjavik | laugavegur",
+   "wikidataDescription": "rue de Reykjavik",
+   "frwiki": "Laugavegur (rue)",
+   "image": "Laugavegur, Reykjavik.jpg",
+   "description": "La Laugavegur (ˈlœiːɣaˌvɛːɣʏr̥), odonyme islandais signifiant littéralement en français « la route des sources chaudes », est la principale artère commerciale du centre-ville de Reykjavik, en Islande, et l'une des plus anciennes rues commerçantes de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7319496",
+   "name": "Reykjavík 871±2",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 64.14749,
+   "lon": -21.94268,
+   "langs": 5,
+   "stars": 2,
+   "type": "reykjavík 871±2",
+   "wikidataDescription": "",
+   "frwiki": "Reykjavík 871±2",
+   "image": "Reykjavik 871 Grabungsgelände 1.jpg",
+   "description": "Reykjavík 871±2 est une exposition d'Islande située à Reykjavik. Intégrée au musée de la ferme d'Árbær situé à l'extérieur du centre-ville, elle présente des éléments archéologiques datant de l'époque viking.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q163852",
+   "name": "Kópavogur",
+   "langs": 83,
+   "why": "type non retenu (ville islandaise | kópavogur)"
+  },
+  {
+   "qid": "Q103725",
+   "name": "Hafnarfjörður",
+   "langs": 82,
+   "why": "type non retenu (ville islandaise | hafnarfjörður)"
+  },
+  {
+   "qid": "Q186142",
+   "name": "Garðabær",
+   "langs": 63,
+   "why": "type non retenu (ville | garðabær)"
+  },
+  {
+   "qid": "Q214057",
+   "name": "Seltjarnarnes",
+   "langs": 48,
+   "why": "type non retenu (municipalité d'islande | seltjarnarnes)"
+  },
+  {
+   "qid": "Q139045",
+   "name": "Álftanes",
+   "langs": 37,
+   "why": "type non retenu (ville d'islande | álftanes)"
+  },
+  {
+   "qid": "Q843204",
+   "name": "Aéroport de Reykjavik",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant reykjavik | aéroport de reykjavik)"
+  },
+  {
+   "qid": "Q151212",
+   "name": "Laugardalsvöllur",
+   "langs": 34,
+   "why": "type non retenu (laugardalsvöllur)"
+  },
+  {
+   "qid": "Q627423",
+   "name": "Bibliothèque nationale et universitaire d'Islande",
+   "langs": 25,
+   "why": "type non retenu (bibliothèque nationale et universitaire d'islande)"
+  },
+  {
+   "qid": "Q634146",
+   "name": "Bessastaðir",
+   "langs": 22,
+   "why": "type non retenu (résidence officielle du président d'islande | bessastaðir)"
+  },
+  {
+   "qid": "Q451045",
+   "name": "Alþingishúsið",
+   "langs": 21,
+   "why": "type non retenu (édifice législatif | alþingishúsið)"
+  },
+  {
+   "qid": "Q1036702",
+   "name": "Sommet de Reykjavik",
+   "langs": 21,
+   "why": "type non retenu (rencontre diplomatique urss-usa | sommet de reykjavik)"
+  },
+  {
+   "qid": "Q627418",
+   "name": "Institut Árni-Magnússon",
+   "langs": 19,
+   "why": "type non retenu (institut de recherche | institut árni-magnússon)"
+  },
+  {
+   "qid": "Q1674303",
+   "name": "Bourse d'Islande",
+   "langs": 16,
+   "why": "type non retenu (bourse d'islande)"
+  },
+  {
+   "qid": "Q135356",
+   "name": "Cour suprême d'Islande",
+   "langs": 15,
+   "why": "type non retenu (plus haute juridiction de l'ordre judiciaire islandais | cou)"
+  },
+  {
+   "qid": "Q1813844",
+   "name": "Lundey",
+   "langs": 13,
+   "why": "type non retenu (île | lundey)"
+  },
+  {
+   "qid": "Q1342321",
+   "name": "Engey",
+   "langs": 13,
+   "why": "type non retenu (île déserte | engey)"
+  },
+  {
+   "qid": "Q2530849",
+   "name": "KR-völlur",
+   "langs": 12,
+   "why": "type non retenu (kr-völlur)"
+  },
+  {
+   "qid": "Q1779265",
+   "name": "Kollafjörður",
+   "langs": 12,
+   "why": "type non retenu (fjord | kollafjörður)"
+  },
+  {
+   "qid": "Q3480216",
+   "name": "Maison nordique",
+   "langs": 12,
+   "why": "type non retenu (centre culturel | maison nordique)"
+  },
+  {
+   "qid": "Q3481200",
+   "name": "Grafarvogur",
+   "langs": 11,
+   "why": "type non retenu (grafarvogur)"
+  },
+  {
+   "qid": "Q2982533",
+   "name": "Hlíðarendi",
+   "langs": 10,
+   "why": "type non retenu (hlíðarendi)"
+  },
+  {
+   "qid": "Q1448590",
+   "name": "Laugardalshöll",
+   "langs": 10,
+   "why": "type non retenu (laugardalshöll)"
+  },
+  {
+   "qid": "Q1801976",
+   "name": "Skerjafjorður",
+   "langs": 10,
+   "why": "type non retenu (fjord | skerjafjorður)"
+  },
+  {
+   "qid": "Q5962968",
+   "name": "Háaleiti og Bústaðir",
+   "langs": 10,
+   "why": "type non retenu (háaleiti og bústaðir)"
+  },
+  {
+   "qid": "Q1036708",
+   "name": "Verzlunarskóli Íslands",
+   "langs": 10,
+   "why": "type non retenu (verzlunarskóli íslands)"
+  },
+  {
+   "qid": "Q3118633",
+   "name": "Grótta",
+   "langs": 9,
+   "why": "type non retenu (île d'islande | grótta)"
+  },
+  {
+   "qid": "Q195599",
+   "name": "Vesturbær",
+   "langs": 9,
+   "why": "type non retenu (vesturbær)"
+  },
+  {
+   "qid": "Q252191",
+   "name": "Árbær",
+   "langs": 9,
+   "why": "type non retenu (árbær)"
+  },
+  {
+   "qid": "Q4960471",
+   "name": "Breiðholt",
+   "langs": 9,
+   "why": "type non retenu (breiðholt)"
+  },
+  {
+   "qid": "Q15983772",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 9,
+   "why": "type non retenu (réalise des relations diplomatiques entre islande et d'autre)"
+  },
+  {
+   "qid": "Q6884933",
+   "name": "Miðborg",
+   "langs": 8,
+   "why": "type non retenu (miðborg)"
+  },
+  {
+   "qid": "Q5592443",
+   "name": "Grafarholt og Úlfarsárdalur",
+   "langs": 8,
+   "why": "type non retenu (grafarholt og úlfarsárdalur)"
+  },
+  {
+   "qid": "Q493712",
+   "name": "DeCODE Genetics",
+   "langs": 7,
+   "why": "type non retenu (compagnie biopharmaceutique basée | decode genetics)"
+  },
+  {
+   "qid": "Q1794068",
+   "name": "Bæjarins beztu pylsur",
+   "langs": 7,
+   "why": "type non retenu (bæjarins beztu pylsur)"
+  },
+  {
+   "qid": "Q3499565",
+   "name": "Stjörnuvöllur",
+   "langs": 7,
+   "why": "type non retenu (stjörnuvöllur)"
+  },
+  {
+   "qid": "Q3481337",
+   "name": "Veðurstofa Íslands",
+   "langs": 7,
+   "why": "type non retenu (office météorologique islandais | veðurstofa íslands)"
+  },
+  {
+   "qid": "Q5969565",
+   "name": "ICGV Óðinn",
+   "langs": 7,
+   "why": "type non retenu (patrouilleur islandais | icgv óðinn)"
+  },
+  {
+   "qid": "Q1675663",
+   "name": "Reykjavíkurborg",
+   "langs": 6,
+   "why": "type non retenu (municipalité de l'islande | reykjavíkurborg)"
+  },
+  {
+   "qid": "Q3304951",
+   "name": "Melavöllur",
+   "langs": 5,
+   "why": "type non retenu (melavöllur)"
+  },
+  {
+   "qid": "Q3356432",
+   "name": "Orkuveita Reykjavíkur",
+   "langs": 5,
+   "why": "type non retenu (entreprise islandaise spécialisée | orkuveita reykjavíkur)"
+  },
+  {
+   "qid": "Q786704",
+   "name": "Kjalarnes",
+   "langs": 5,
+   "why": "type non retenu (péninsule | kjalarnes)"
+  },
+  {
+   "qid": "Q16420866",
+   "name": "Musée de la photographie de Reykjavík",
+   "langs": 5,
+   "why": "doublon de Musée d'Art de Reykjavik"
+  }
+ ]
+}

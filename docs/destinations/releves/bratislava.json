@@ -1,0 +1,625 @@
+{
+ "key": "bratislava",
+ "name": "Bratislava",
+ "aliases": [
+  "bratislava"
+ ],
+ "tz": "Europe/Bratislava",
+ "center": [
+  48.1447,
+  17.1128
+ ],
+ "wikidata": "Q1780",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q593311",
+   "name": "Château de Bratislava",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14222,
+   "lon": 17.1,
+   "langs": 46,
+   "stars": 3,
+   "type": "château slovaque | château de bratislava",
+   "wikidataDescription": "château slovaque",
+   "frwiki": "Château de Bratislava",
+   "image": "Bratislava - Burg (b).JPG",
+   "description": "Le château de Bratislava (slovaque : Bratislavský hrad : ; allemand : Pressburger Schloss ; hongrois : Pozsonyi Vár) se situe dans le centre historique de la ville de Bratislava, la capitale de la Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q837291",
+   "name": "Pont du Soulèvement-national-slovaque",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.13833,
+   "lon": 17.10444,
+   "langs": 35,
+   "stars": 3,
+   "type": "pont de bratislava | pont du soulèvement-national-slovaque",
+   "wikidataDescription": "pont de Bratislava",
+   "frwiki": "Pont du Soulèvement-national-slovaque",
+   "image": "Most SNP, Bratislava (by Pudelek).JPG",
+   "description": "Le pont du Soulèvement-national-slovaque (slovaque : Most Slovenského národného povstania), généralement désigné sous le nom de Most SNP, et appelé Nový Most (« pont Neuf ») de 1993 à 2012, est un pont routier sur le Danube à Bratislava, la capitale de la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q239560",
+   "name": "Cathédrale Saint-Martin de Bratislava",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.14214,
+   "lon": 17.10478,
+   "langs": 33,
+   "stars": 3,
+   "type": "cathédrale de slovaquie | cathédrale saint-martin de bratislava",
+   "wikidataDescription": "cathédrale de Slovaquie",
+   "frwiki": "Cathédrale Saint-Martin de Bratislava",
+   "image": "Bratislava St. Martin-03.jpg",
+   "description": "La cathédrale Saint-Martin est une cathédrale catholique construite aux XIVe et XVe siècles a Bratislava, la capitale de la Slovaquie. Elle est située à la frontière ouest du centre historique de la ville, au-dessous du château de Bratislava.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1093925",
+   "name": "Musée national slovaque",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.1402,
+   "lon": 17.1129,
+   "langs": 30,
+   "stars": 3,
+   "type": "musée d'état | musée national slovaque",
+   "wikidataDescription": "musée d'État à Bratislava, Slovaquie",
+   "frwiki": "Musée national slovaque",
+   "image": "Logo SNM.svg",
+   "description": "Le Musée national slovaque (en slovaque : Slovenské národné múzeum, abrégé en SNM) est la plus importante institution d'activité muséologique en Slovaquie. Elle se concentrant sur la recherche scientifique et l'éducation culturelle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1898406",
+   "name": "Vieille ville",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 48.14333,
+   "lon": 17.1075,
+   "langs": 29,
+   "stars": 2,
+   "type": "quartier de bratislava | vieille ville",
+   "wikidataDescription": "quartier de Bratislava",
+   "frwiki": "Vieille ville (Bratislava)",
+   "image": "Stare Mesto-bratislava i-flag.svg",
+   "description": "Staré Mesto (allemand : Altstadt, hongrois : Óváros) est un quartier de la ville de Bratislava.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q568640",
+   "name": "Palais Grassalkovitch",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14944,
+   "lon": 17.10778,
+   "langs": 27,
+   "stars": 2,
+   "type": "résidence officielle du président de la slovaquie | palais grassalkovitch",
+   "wikidataDescription": "résidence officielle du président de la Slovaquie",
+   "frwiki": "Palais Grassalkovitch",
+   "image": "Palacio Grassalkovich, Bratislava, Eslovaquia, 2020-02-01, DD 21.jpg",
+   "description": "Le palais Grassalkovitch (en slovaque : Grasalkovičov palác), également appelé palais présidentiel (en slovaque : Prezidentský palác), est un bâtiment public de Bratislava, capitale de la Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q579043",
+   "name": "Église Sainte-Élisabeth de Bratislava",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.14341,
+   "lon": 17.11687,
+   "langs": 24,
+   "stars": 2,
+   "type": "église bleue | église sainte-élisabeth de bratislava",
+   "wikidataDescription": "église bleue",
+   "frwiki": "Église Sainte-Élisabeth de Bratislava",
+   "image": "Blaue Kirche Bratislava.JPG",
+   "description": "L'église Sainte-Élizabeth de Bratislava, également connue comme « église bleue », est un sanctuaire catholique de la ville de Bratislava, capitale de la Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q618937",
+   "name": "Pont Apollo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.13722,
+   "lon": 17.12806,
+   "langs": 18,
+   "stars": 2,
+   "type": "pont apollo",
+   "wikidataDescription": "",
+   "frwiki": "Pont Apollo",
+   "image": "Most Apollo Bratislava.jpg",
+   "description": "Le pont Apollo (en slovaque : Most Apollo) est un pont enjambant le Danube dans la capitale de la Slovaquie, Bratislava.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1717975",
+   "name": "Porte Michel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14515,
+   "lon": 17.10684,
+   "langs": 17,
+   "stars": 2,
+   "type": "porte michel",
+   "wikidataDescription": "",
+   "frwiki": "Porte Michel",
+   "image": "Ba-michalská brána.jpg",
+   "description": "La Porte Michel (slovaque : Michalská brána) est la seule des quatre portes des remparts de la ville de Bratislava, en Slovaquie, ayant été conservée. Son nom dérive de celui d'un faubourg et d'une église consacrée à saint Michel, situés en dehors des murs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220232",
+   "name": "Zoo de Bratislava",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.15778,
+   "lon": 17.07528,
+   "langs": 17,
+   "stars": 2,
+   "type": "parc zoolologique | zoo de bratislava",
+   "wikidataDescription": "parc zoolologique à Bratislava, Slovaquie",
+   "frwiki": "Zoo de Bratislava",
+   "image": "Bratislava ZOO - Entrance.jpg",
+   "description": "Le zoo de Bratislava (slovaque : Bratislavská zoologická záhrada) a été créé le 9 mai 1960. Actuellement, le zoo a une superficie de 96 ha, dont seulement 35 sont exploités, avec 147 espèces et 617 individus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q938516",
+   "name": "Palais primatial de Bratislava",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14396,
+   "lon": 17.10867,
+   "langs": 15,
+   "stars": 2,
+   "type": "palais de bratislava | palais primatial de bratislava",
+   "wikidataDescription": "palais de Bratislava",
+   "frwiki": "Palais primatial de Bratislava",
+   "image": "Palacio primacial, Bratislava, Eslovaquia, 2020-02-01, DD 30.jpg",
+   "description": "Le Palais primatial ou Palais du Primat (en slovaque : Primaciálny palác) est un palais néoclassique situé dans la vieille ville de Bratislava, capitale de la Slovaquie. Il a été construit de 1778 à 1781 pour l'archevêque József Batthyány.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q435423",
+   "name": "Vieux pont",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.13836,
+   "lon": 17.11728,
+   "langs": 14,
+   "stars": 2,
+   "type": "pont | vieux pont",
+   "wikidataDescription": "pont sur le Danube",
+   "frwiki": "Vieux pont (Bratislava)",
+   "image": "Stary most.jpg",
+   "description": "Le Vieux pont (en slovaque Starý most) aussi Červenej armády [Pont de l'Armée rouge]) est le plus vieux pont encore en fonction sur le Danube à Bratislava en Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1736151",
+   "name": "Cathédrale Saint-Sébastien de Bratislava",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.19576,
+   "lon": 17.14304,
+   "langs": 11,
+   "stars": 2,
+   "type": "cathédrale saint-sébastien de bratislava",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Sébastien de Bratislava",
+   "image": "Katedrála svätého Šebastiána 01.jpg",
+   "description": "La cathédrale Saint-Sébastien (en slovaque : Katedrála svätého Šebastiána) est une cathédrale située à Bratislava en Slovaquie. C'est la cathédrale de l'ordinariat militaire slovaque. La construction commença en 2007 et fut sanctifié le 13 juin 2009.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2397640",
+   "name": "Cathédrale de l'Exaltation-de-la-Sainte-Croix de Bratislava",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.1478,
+   "lon": 17.1213,
+   "langs": 11,
+   "stars": 2,
+   "type": "édifice religieux catholique | cathédrale de l'exaltation-de-la-sainte-croix de bratislava",
+   "wikidataDescription": "édifice religieux catholique à Bratislava, en Slovaquie",
+   "frwiki": "Cathédrale de l'Exaltation-de-la-Sainte-Croix de Bratislava",
+   "image": "Kostol povysenia sv. kriza.jpg",
+   "description": "La cathédrale de l'Exaltation-de-la-Sainte-Croix (slovaque : Chrám Povýšenia vznešeného a životodarného kríža) est une cathédrale de l'Église grecque-catholique slovaque située à Bratislava, en Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4178866",
+   "name": "Fontaine de Roland",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14333,
+   "lon": 17.10833,
+   "langs": 11,
+   "stars": 2,
+   "type": "fontaine | fontaine de roland",
+   "wikidataDescription": "fontaine à Bratislava, Slovaquie",
+   "frwiki": "Fontaine de Roland",
+   "image": "Bratislava 079.jpg",
+   "description": "La Fontaine de Roland (parfois appelée Fontaine de Maximilien; en slovaque : Rolandova fontána ou Maximiliánova fontána) est la plus célèbre fontaine de Bratislava, en Slovaquie. Elle est située dans la Vieille Ville, sur la Place Principale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4180493",
+   "name": "Mémorial de Hatam Sofer",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.14189,
+   "lon": 17.09188,
+   "langs": 10,
+   "stars": 2,
+   "type": "cimetière | mémorial de hatam sofer",
+   "wikidataDescription": "cimetière à Bratislava, Slovaquie",
+   "frwiki": "Mémorial de Hatam Sofer",
+   "image": "Mauzóleum Chatama Sófera 4.jpg",
+   "description": "Le mémorial de Hatam Sofer, anciennement vieux cimetière juif, est le lieu de sépulture et le mémorial de Hatam Sofer, un éminent rabbin orthodoxe du XIXe siècle, construit sur le site d'un cimetière juif du XVIIe siècle à Bratislava, en Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7104511",
+   "name": "Synagogue de la rue Heydukova",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.1469,
+   "lon": 17.1123,
+   "langs": 10,
+   "stars": 2,
+   "type": "synagogue | synagogue de la rue heydukova",
+   "wikidataDescription": "synagogue dans la vieille ville de Bratislava, en Slovaquie",
+   "frwiki": "Synagogue de la rue Heydukova",
+   "image": "Orthodox Synagogue, Heydukova street, Bratislava.jpg",
+   "description": "La synagogue de la rue Heydukova (slovaque : Synagóga na Heydukovej ulici), aussi appelée la synagogue orthodoxe de Bratislava (Ortodoxná synagóga v Bratislave), est la seule synagogue encore en activité à Bratislava, capitale de la Slovaquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1509153",
+   "name": "Parc Janko Kráľ",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.134,
+   "lon": 17.1098,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc urbain | parc janko kráľ",
+   "wikidataDescription": "parc urbain situé à Bratislava en Slovaquie",
+   "frwiki": "Parc Janko Kráľ",
+   "image": "Sad Janka Krala, Bratislava, Slovakia.JPG",
+   "description": "Le parc Janko Kráľ (en slovaque : Sad Janka Kráľa) est un parc urbain situé à Bratislava, en Slovaquie. Ouvert en 1774-1776, il s'agit du plus vieux parc public d'Europe centrale et de l'un des plus anciens parcs municipaux d'Europe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3360956",
+   "name": "Palais d'Aspremont",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.15049,
+   "lon": 17.11795,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais d'été rococo de bratislava | palais d'aspremont",
+   "wikidataDescription": "palais d'été rococo de Bratislava",
+   "frwiki": "Palais d'Aspremont (Bratislava)",
+   "image": "Aspremont palace 03.jpg",
+   "description": "Le palais d'Aspremont est un palais d'été de style rococo, situé dans le jardin médical de Bratislava au 24, rue Spitalska. Il possède l'un des plus beaux jardins des palais de Bratislava.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4177964",
+   "name": "Église Saint-Nicolas",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.14306,
+   "lon": 17.10333,
+   "langs": 7,
+   "stars": 2,
+   "type": "église | église saint-nicolas",
+   "wikidataDescription": "église en Slovaquie",
+   "frwiki": "Église Saint-Nicolas (vieille ville de Bratislava)",
+   "image": "St. Nicholas' Orthodox Church, Mikulášska street, Bratislava 05.jpg",
+   "description": "L'église Saint-Nicolas est une église orthodoxe de la vieille ville de Bratislava, la capitale de la Slovaquie. Elle a été construite en 1661, en dehors des murailles de la ville, ainsi elle préfigurait la future extension de Bratislava",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q214",
+   "name": "Slovaquie",
+   "langs": 277,
+   "why": "type non retenu (pays d'europe centrale dont la capitale est bratislava | slo)"
+  },
+  {
+   "qid": "Q183498",
+   "name": "Région de Bratislava",
+   "langs": 68,
+   "why": "type non retenu (kraj | région de bratislava)"
+  },
+  {
+   "qid": "Q154401",
+   "name": "République slovaque",
+   "langs": 56,
+   "why": "type non retenu (ancien état | république slovaque)"
+  },
+  {
+   "qid": "Q685899",
+   "name": "Fédération slovaque de football",
+   "langs": 41,
+   "why": "type non retenu (fédération slovaque de football)"
+  },
+  {
+   "qid": "Q737665",
+   "name": "District de Bratislava I",
+   "langs": 40,
+   "why": "type non retenu (commune de slovaquie | district de bratislava i)"
+  },
+  {
+   "qid": "Q750419",
+   "name": "District de Bratislava III",
+   "langs": 38,
+   "why": "type non retenu (commune de slovaquie | district de bratislava iii)"
+  },
+  {
+   "qid": "Q1481791",
+   "name": "Banque nationale de Slovaquie",
+   "langs": 31,
+   "why": "type non retenu (banque centrale | banque nationale de slovaquie)"
+  },
+  {
+   "qid": "Q1013328",
+   "name": "Petržalka",
+   "langs": 28,
+   "why": "type non retenu (commune de slovaquie | petržalka)"
+  },
+  {
+   "qid": "Q934473",
+   "name": "Ružinov",
+   "langs": 25,
+   "why": "type non retenu (commune de slovaquie | ružinov)"
+  },
+  {
+   "qid": "Q1012707",
+   "name": "Karlova Ves",
+   "langs": 25,
+   "why": "type non retenu (localité de slovaquie | karlova ves)"
+  },
+  {
+   "qid": "Q203932",
+   "name": "Ondrej Nepela Arena",
+   "langs": 23,
+   "why": "type non retenu (salle polyvalente | ondrej nepela arena)"
+  },
+  {
+   "qid": "Q740351",
+   "name": "Nouvelle ville",
+   "langs": 23,
+   "why": "type non retenu (commune de slovaquie | nouvelle ville)"
+  },
+  {
+   "qid": "Q7011535",
+   "name": "Tehelné pole",
+   "langs": 23,
+   "why": "type non retenu (state de football | tehelné pole)"
+  },
+  {
+   "qid": "Q481659",
+   "name": "Universitas Istropolitana",
+   "langs": 22,
+   "why": "type non retenu (université | universitas istropolitana)"
+  },
+  {
+   "qid": "Q187383",
+   "name": "Pozsony",
+   "langs": 20,
+   "why": "type non retenu (pozsony)"
+  },
+  {
+   "qid": "Q1584020",
+   "name": "Tehelné pole",
+   "langs": 19,
+   "why": "type non retenu (ancien stade de football slovaque | tehelné pole)"
+  },
+  {
+   "qid": "Q899662",
+   "name": "Gare centrale de Bratislava",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire slovaque | gare centrale de bratislava)"
+  },
+  {
+   "qid": "Q439356",
+   "name": "Ancien hôtel de ville de Bratislava",
+   "langs": 17,
+   "why": "type non retenu (bâtiment de bratislava | ancien hôtel de ville de bratislava)"
+  },
+  {
+   "qid": "Q1067603",
+   "name": "Pont Lafranconi",
+   "langs": 17,
+   "why": "relu à la main : pont d’autoroute"
+  },
+  {
+   "qid": "Q1516510",
+   "name": "Orchestre philharmonique slovaque",
+   "langs": 16,
+   "why": "type non retenu (orchestre symphonique slovaque | orchestre philharmonique sl)"
+  },
+  {
+   "qid": "Q936164",
+   "name": "Slovenský rozhlas",
+   "langs": 15,
+   "why": "type non retenu (slovenský rozhlas)"
+  },
+  {
+   "qid": "Q139413",
+   "name": "Port de Bratislava",
+   "langs": 14,
+   "why": "type non retenu (infrastructure | port de bratislava)"
+  },
+  {
+   "qid": "Q298697",
+   "name": "Institut autrichien",
+   "langs": 11,
+   "why": "type non retenu (institut autrichien)"
+  },
+  {
+   "qid": "Q543863",
+   "name": "Prístavný most",
+   "langs": 11,
+   "why": "type non retenu (pont autoroutier | prístavný most)"
+  },
+  {
+   "qid": "Q12142744",
+   "name": "Ambassade d'Ukraine en Slovaquie",
+   "langs": 11,
+   "why": "type non retenu (mission diplomatique ukrainienne | ambassade d'ukraine en sl)"
+  },
+  {
+   "qid": "Q561512",
+   "name": "Bataille de Blumenau",
+   "langs": 11,
+   "why": "type non retenu (1866 | bataille de blumenau)"
+  },
+  {
+   "qid": "Q114639536",
+   "name": "Attentat de Bratislava de 2022",
+   "langs": 11,
+   "why": "type non retenu (attentat de bratislava de 2022)"
+  },
+  {
+   "qid": "Q3979061",
+   "name": "Sygic",
+   "langs": 10,
+   "why": "type non retenu (sygic)"
+  },
+  {
+   "qid": "Q9393844",
+   "name": "Čumil",
+   "langs": 10,
+   "why": "doublon de Fontaine de Roland"
+  },
+  {
+   "qid": "Q2298847",
+   "name": "Tournoi de tennis de Bratislava",
+   "langs": 9,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bratislava)"
+  },
+  {
+   "qid": "Q3490080",
+   "name": "Institut de la mémoire nationale",
+   "langs": 9,
+   "why": "type non retenu (agence publique slovaque | institut de la mémoire nationale)"
+  },
+  {
+   "qid": "Q290850",
+   "name": "Conférence épiscopale de Slovaquie",
+   "langs": 8,
+   "why": "type non retenu (organisation réunissant les membres de la hierarchie catholi)"
+  },
+  {
+   "qid": "Q24707971",
+   "name": "Axa Aréna NTC",
+   "langs": 7,
+   "why": "type non retenu (axa aréna ntc)"
+  },
+  {
+   "qid": "Q13537393",
+   "name": "Cour suprême de la République slovaque",
+   "langs": 7,
+   "why": "type non retenu (cour suprême de la république slovaque)"
+  },
+  {
+   "qid": "Q547138",
+   "name": "École supérieure paneuropéenne",
+   "langs": 6,
+   "why": "type non retenu (établissement privé d'enseignement supérieur | école supérie)"
+  },
+  {
+   "qid": "Q2912142",
+   "name": "Yechiva de Pressburg",
+   "langs": 6,
+   "why": "type non retenu (établissement religieux | yechiva de pressburg)"
+  }
+ ]
+}

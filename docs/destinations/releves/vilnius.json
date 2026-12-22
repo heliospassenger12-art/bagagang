@@ -1,0 +1,694 @@
+{
+ "key": "vilnius",
+ "name": "Vilnius",
+ "aliases": [
+  "vilnius"
+ ],
+ "tz": "Europe/Vilnius",
+ "center": [
+  54.683,
+  25.267
+ ],
+ "wikidata": "Q216",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1281237",
+   "name": "Cathédrale de Vilnius",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.68583,
+   "lon": 25.28778,
+   "langs": 34,
+   "stars": 3,
+   "type": "cathédrale de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de Vilnius",
+   "image": "Vilnius, la Cathédrale (1).JPG",
+   "description": "La cathédrale de Vilnius (lituanien : Vilniaus katedra) ou basilique archicathédrale Saint-Stanislas-et-Saint-Ladislas de Vilnius (Vilniaus Šv. Stanislovo ir Šv.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1497616",
+   "name": "Tour de Ghédimin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.68667,
+   "lon": 25.29083,
+   "langs": 31,
+   "stars": 3,
+   "type": "seule partie restante du château de vilnius avant sa reconstruction | tour de ghédimin",
+   "wikidataDescription": "seule partie restante du château de Vilnius avant sa reconstruction au XXI siècle, Lituanie",
+   "frwiki": "Tour de Ghédimin",
+   "image": "Vilnius Gediminas tower.jpg",
+   "description": "La tour de Ghédimin, ou de Gediminas, est la seule partie restante du château de Vilnius, en Lituanie. Elle est située sur la colline du même nom, ou colline du château.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q937212",
+   "name": "Porte de l'Aurore",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.67389,
+   "lon": 25.2889,
+   "langs": 27,
+   "stars": 2,
+   "type": "porte | porte de l'aurore",
+   "wikidataDescription": "porte de la ville de Vilnius",
+   "frwiki": "Porte de l'Aurore",
+   "image": "Ausros vartai.jpg",
+   "description": "La porte de l'Aurore (en lituanien : Aušros vartai, en polonais : Ostra Brama, soit la Porte aigüe ou étroite) est un lieu de pèlerinage catholique situé dans le centre historique de Vilnius.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1577652",
+   "name": "Palais présidentiel de Vilnius",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.683,
+   "lon": 25.286,
+   "langs": 25,
+   "stars": 2,
+   "type": "résidence officielle du président de la lituanie | palais présidentiel de vilnius",
+   "wikidataDescription": "résidence officielle du président de la Lituanie",
+   "frwiki": "Palais présidentiel de Vilnius",
+   "image": "President Palace courtyard (7932238026).jpg",
+   "description": "Le palais présidentiel (lituanien : Prezidentūra), situé dans la vieille ville de Vilnius, est la résidence officielle du président de la Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q937290",
+   "name": "Église Sainte-Anne de Vilnius",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.68318,
+   "lon": 25.29328,
+   "langs": 25,
+   "stars": 2,
+   "type": "église | église sainte-anne de vilnius",
+   "wikidataDescription": "église à Vilnius",
+   "frwiki": "Église Sainte-Anne de Vilnius",
+   "image": "St. Anne's Church Exterior 1, Vilnius, Lithuania - Diliff.jpg",
+   "description": "L'église Sainte-Anne est une église catholique, située dans la vieille ville de Vilnius, rue Mairono. De style gothique tardif, elle constitue l'un des monuments les plus représentatifs du centre historique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1407353",
+   "name": "Tour de Vilnius",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.68711,
+   "lon": 25.21461,
+   "langs": 21,
+   "stars": 2,
+   "type": "tour de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Tour de Vilnius",
+   "image": "Lazdynai - panoramio.jpg",
+   "description": "La tour de télévision de Vilnius (en lituanien : Vilniaus televizijos bokštas) est une tour de radiodiffusion haute de 326,5 m, située à Vilnius, la capitale de la Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1790447",
+   "name": "Musée national de Lituanie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.68722,
+   "lon": 25.28917,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | musée national de lituanie",
+   "wikidataDescription": "musée à Vilnius, Lituanie",
+   "frwiki": "Musée national de Lituanie",
+   "image": null,
+   "description": "Le musée national de Lituanie (lituanien : Lietuvos nacionalinis muziejus), créé en 1952, est un musée historique parrainé par l'État lituanien qui comprend plusieurs structures importantes ainsi qu’une vaste collection de documents écrits et d'artéfacts.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q83238",
+   "name": "Trois Croix",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.68674,
+   "lon": 25.29755,
+   "langs": 20,
+   "stars": 2,
+   "type": "monument | trois croix",
+   "wikidataDescription": "monument à Vilnius",
+   "frwiki": "Trois Croix",
+   "image": "The Hill of Three Crosses, Vilnius (55176284797).jpg",
+   "description": "Les Trois Croix sont un monument de Vilnius, situé en haut du mont des Trois Croix, sur la rive droite de la Vilnia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2657645",
+   "name": "Pont Mindaugas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.68889,
+   "lon": 25.28833,
+   "langs": 17,
+   "stars": 2,
+   "type": "pont de vilnius | pont mindaugas",
+   "wikidataDescription": "pont de Vilnius en Lithuanie",
+   "frwiki": "Pont Mindaugas",
+   "image": "Mindaugo tiltas by Augustas Didzgalvis.jpg",
+   "description": "Le pont Mindaugas (en lituanien : Mindaugo tiltas) est un pont routier en arc qui franchit le Néris, et relie la seniūnija de Žirmūnai à la vieille ville de Vilnius, la capitale de la Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1736161",
+   "name": "Cathédrale orthodoxe de l'Assomption de Vilnius",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.681,
+   "lon": 25.292,
+   "langs": 16,
+   "stars": 2,
+   "type": "cathédrale orthodoxe de l'assomption de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale orthodoxe de l'Assomption de Vilnius",
+   "image": "Vilnius HMG Orthodox church.jpg",
+   "description": "La cathédrale de l'Assomption (Кафедральный собор во имя Успения Пречистой Божией Матери) est la cathédrale orthodoxe de Vilnius.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2029084",
+   "name": "Pont Vert",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.69139,
+   "lon": 25.28,
+   "langs": 16,
+   "stars": 2,
+   "type": "pont | pont vert",
+   "wikidataDescription": "pont à Vilnius",
+   "frwiki": "Pont Vert (Vilnius)",
+   "image": "Zalias tiltas by Augustas Didzgalvis.jpg",
+   "description": "Le Pont Vert de Vilnius (en lituanien Vilniaus žaliasis tiltas) est un Pont-routier traversant le Néris, dans le centre de la capitale lituanienne Vilnius. Il a été construit en 1952 pour relier le Quartier de Šnipiškės avec le centre de Vilnius.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1076328",
+   "name": "Synagogue chorale de Vilnius",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.67611,
+   "lon": 25.28139,
+   "langs": 16,
+   "stars": 2,
+   "type": "synagogue chorale de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue chorale de Vilnius",
+   "image": "Vilniaus sinagoga.jpg",
+   "description": "La synagogue chorale de Vilnius (en lituanien: Vilniaus choralinė sinagoga et en polonais: Synagoga Chóralna w Wilnie), également connue sous le nom de synagogue Tohorat Hakodesh (Purification du sacré) est une synagogue située à Vilnius en Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q323860",
+   "name": "Musée des occupations et des luttes pour la liberté",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.68806,
+   "lon": 25.27111,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée | musée des occupations et des luttes pour la liberté",
+   "wikidataDescription": "musée à Vilnius, Lituanie",
+   "frwiki": "Musée des occupations et des luttes pour la liberté",
+   "image": "Okupacijų ir laisvės kovų muziejaus logo.svg",
+   "description": "Le Musée des occupations et des luttes pour la liberté (Lituanien : Okupacijų ir laisvės kovų muziejus) à Vilnius, est consacré à la présentation d'objets et de documents datant des 50 années d'occupation soviétique de la Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1988894",
+   "name": "Rue Pilies",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 54.68472,
+   "lon": 25.28944,
+   "langs": 15,
+   "stars": 2,
+   "type": "rue pilies",
+   "wikidataDescription": "",
+   "frwiki": "Rue Pilies",
+   "image": "“OPEN” (53814353900).jpg",
+   "description": "La rue Pilies (littéralement « rue du château » ; en lituanien : Pilies gatvė) est l'une des rues principales de la vieille ville de Vilnius, capitale de la Lituanie. C'est une rue assez courte, qui va de la place de la Cathédrale à la place de la Mairie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5915642",
+   "name": "Maison des Signataires",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.68222,
+   "lon": 25.28944,
+   "langs": 14,
+   "stars": 2,
+   "type": "maison des signataires",
+   "wikidataDescription": "",
+   "frwiki": "Maison des Signataires",
+   "image": "House of Signatories.jpg",
+   "description": "La maison des Signataires (en lituanien : Signatarų namai, anciennement connue sous le nom de Maison de Sztral) est un monument historique lituanien situé rue Pilies, dans le centre historique de Vilnius, en Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1539380",
+   "name": "Église Saint-Casimir de Vilnius",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.67765,
+   "lon": 25.28854,
+   "langs": 14,
+   "stars": 2,
+   "type": "église saint-casimir de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Casimir de Vilnius",
+   "image": "Church of St. Casimir in Vilnius (Wilno).JPG",
+   "description": "L’église Saint-Casimir est un édifice religieux catholique qui est la plus ancienne église baroque de Vilnius (Lituanie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3581823",
+   "name": "Église Saint-Ignace de Loyola",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.6827,
+   "lon": 25.28215,
+   "langs": 14,
+   "stars": 2,
+   "type": "église saint-ignace de loyola",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Ignace de Loyola (Vilnius)",
+   "image": "Church of St Ignatius in Vilnius2.jpg",
+   "description": "L'église Saint-Ignace de Loyola est un édifice religieux catholique sis dans la vieille ville de Vilnius, en Lituanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1457300",
+   "name": "Cimetière d'Antakalnis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.69861,
+   "lon": 25.32333,
+   "langs": 13,
+   "stars": 2,
+   "type": "cimetière de vilnius | cimetière d'antakalnis",
+   "wikidataDescription": "cimetière de Vilnius, en Lituanie",
+   "frwiki": "Cimetière d'Antakalnis",
+   "image": "Cimetière d'Antakalnis (7).JPG",
+   "description": "Le cimetière d'Antakalnis (en Lituanien : Antakalnio kapinės) est un cimetière boisé situé dans le seniūnija d'Antakalnis à Vilnius. Son territoire mesure 15,60 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3013998",
+   "name": "Musée Juif Gaon de Vilnius",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.67389,
+   "lon": 25.27833,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée juif gaon de vilnius",
+   "wikidataDescription": "",
+   "frwiki": "Musée Juif Gaon de Vilnius",
+   "image": "Žydų muziejus logo.svg",
+   "description": "Le musée juif d'État Gaon de Vilnius, en lituanien Valstybinis Vilniaus Gaono Žydų Muziejus (VVGŽM), en yiddish דער ווילנער גאון מלוכהשער יידישער מוזיי) est une institution consacrée à la culture et aux traditions des Juifs lituaniens (Yiddish Litwaks).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3504070",
+   "name": "Palais Slushko",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.69111,
+   "lon": 25.29722,
+   "langs": 10,
+   "stars": 2,
+   "type": "palais | palais slushko",
+   "wikidataDescription": "palais à Vilnius (Lituanie)",
+   "frwiki": "Palais Slushko",
+   "image": "Slushko Palace.jpg",
+   "description": "Le Palais Slushko (en lituanien : Sluškų rūmai, en polonais : Pałac Słuszków) à Vilnius, en Lituanie, est un palais baroque situé sur la rive gauche de la rivière Neris dans l'ancienne banlieue d'Antakalnis.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2428485",
+   "name": "Palais Vileišis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.69516,
+   "lon": 25.30544,
+   "langs": 9,
+   "stars": 2,
+   "type": "palais vileišis",
+   "wikidataDescription": "",
+   "frwiki": "Palais Vileišis",
+   "image": "Vileishis Palace1.jpg",
+   "description": "Le palais de Vileišis est édifice néo-baroque de Vilnius, en Lituanie, construit pour Petras Vileišis. Vileišis était un éminent ingénieur lituanien, militant politique, éditeur et philanthrope qui a commandé le palais en 1904 et supervisé sa construction.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12670672",
+   "name": "Palais Raduškevičius",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.6925,
+   "lon": 25.2814,
+   "langs": 8,
+   "stars": 2,
+   "type": "palais raduškevičius",
+   "wikidataDescription": "",
+   "frwiki": "Palais Raduškevičius",
+   "image": "Raduszkiewicz House in Vilnius2.jpg",
+   "description": "Le palais Raduškevičius est un bâtiment à Vilnius, en Lituanie. C'est actuellement le siège de l'Union des architectes lituaniens.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15123440",
+   "name": "Palais Tiškevičiai",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.6797,
+   "lon": 25.2783,
+   "langs": 8,
+   "stars": 2,
+   "type": "palais tiškevičiai",
+   "wikidataDescription": "",
+   "frwiki": "Palais Tiškevičiai",
+   "image": "Vilnius streets 34.JPG",
+   "description": "Le palais Tiškevičiai est un ancien palais de la vieille ville de Vilnius, près de l'intersection des rues Trakų et Pylimo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3113788",
+   "name": "Palais Sapieha",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.69861,
+   "lon": 25.31389,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais sapieha",
+   "wikidataDescription": "",
+   "frwiki": "Palais Sapieha (Vilnius)",
+   "image": "Main façade of the Sapiegos Palace in Antakalnis eldership in Vilnius, Lithuania in 2024.jpg",
+   "description": "Le palais Sapieha est un palais baroque situé dans le quartier d'Antokol (ou Antakalnis en lituanien) de Vilnius. C'est le seul des nombreux palais de la famille princière des Sapieha qui subsistent encore à Vilnius.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5415359",
+   "name": "Palais Bžostovskiai",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.6817,
+   "lon": 25.2861,
+   "langs": 6,
+   "stars": 2,
+   "type": "palais bžostovskiai",
+   "wikidataDescription": "",
+   "frwiki": "Palais Bžostovskiai",
+   "image": "BrzostowskiPalace.jpg",
+   "description": "Le palais Brzostowski est un bâtiment de la vieille ville de Vilnius. En 1667, le bâtiment fut acheté par Cyprian Paweł Brzostowski, Voïvode de Trakai.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q188061",
+   "name": "Apskritis de Vilnius",
+   "langs": 64,
+   "why": "type non retenu (apskritis | apskritis de vilnius)"
+  },
+  {
+   "qid": "Q847711",
+   "name": "Aéroport international de Vilnius",
+   "langs": 50,
+   "why": "type non retenu (aéroport desservant vilnius | aéroport international de viln)"
+  },
+  {
+   "qid": "Q945499",
+   "name": "République d'Uzupis",
+   "langs": 38,
+   "why": "type non retenu (quartier de vilnius | république d'uzupis)"
+  },
+  {
+   "qid": "Q661684",
+   "name": "Vilnia",
+   "langs": 32,
+   "why": "type non retenu (cours d'eau de lituanie et bélarus | vilnia)"
+  },
+  {
+   "qid": "Q917881",
+   "name": "Twinsbet Arena",
+   "langs": 27,
+   "why": "type non retenu (twinsbet arena)"
+  },
+  {
+   "qid": "Q1635759",
+   "name": "Bibliothèque nationale Martynas Mažvydas",
+   "langs": 25,
+   "why": "type non retenu (bibliothèque nationale de lituanie et bibliothèque du parlem)"
+  },
+  {
+   "qid": "Q1865003",
+   "name": "Académie des sciences de Lituanie",
+   "langs": 24,
+   "why": "type non retenu (académie des sciences de lituanie)"
+  },
+  {
+   "qid": "Q48718",
+   "name": "Institut européen pour l'égalité entre les hommes et les femmes",
+   "langs": 23,
+   "why": "type non retenu (agence de l'union européenne | institut européen pour l'égal)"
+  },
+  {
+   "qid": "Q707539",
+   "name": "Ghetto de Vilnius",
+   "langs": 21,
+   "why": "type non retenu (ghetto juif de la seconde guerre mondiale | ghetto de vilniu)"
+  },
+  {
+   "qid": "Q453936",
+   "name": "Gare de Vilnius",
+   "langs": 20,
+   "why": "type non retenu (gare ferroviaire lituanienne | gare de vilnius)"
+  },
+  {
+   "qid": "Q131319476",
+   "name": "Vol Swiftair 5960",
+   "langs": 19,
+   "why": "type non retenu (accident d'un vol de fret | vol swiftair 5960)"
+  },
+  {
+   "qid": "Q6598101",
+   "name": "Château de Vilnius",
+   "langs": 19,
+   "why": "doublon de Musée national de Lituanie"
+  },
+  {
+   "qid": "Q600958",
+   "name": "NASDAQ OMX Vilnius",
+   "langs": 16,
+   "why": "type non retenu (entreprise | nasdaq omx vilnius)"
+  },
+  {
+   "qid": "Q625734",
+   "name": "Bibliothèque universitaire de Vilnius",
+   "langs": 16,
+   "why": "type non retenu (bibliothèque universitaire de vilnius)"
+  },
+  {
+   "qid": "Q583822",
+   "name": "Lietuvos Energija",
+   "langs": 15,
+   "why": "type non retenu (société lituanienne | lietuvos energija)"
+  },
+  {
+   "qid": "Q55613975",
+   "name": "Hostinger",
+   "langs": 15,
+   "why": "type non retenu (hébergeur web | hostinger)"
+  },
+  {
+   "qid": "Q1257109",
+   "name": "Hôtel de ville de Vilnius",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de la mairie de vilnius | hôtel de ville de vilnius)"
+  },
+  {
+   "qid": "Q1824397",
+   "name": "Lietuvos rytas",
+   "langs": 13,
+   "why": "type non retenu (journal | lietuvos rytas)"
+  },
+  {
+   "qid": "Q2661048",
+   "name": "Offensive de Vilnius",
+   "langs": 12,
+   "why": "type non retenu (offensive soviétique | offensive de vilnius)"
+  },
+  {
+   "qid": "Q4087367",
+   "name": "Bataille de Vilnius",
+   "langs": 11,
+   "why": "type non retenu (bataille de vilnius)"
+  },
+  {
+   "qid": "Q3331436",
+   "name": "Palais du Seimas",
+   "langs": 11,
+   "why": "relu à la main : parlement, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q4111356",
+   "name": "Observatoire de l'université de Vilnius",
+   "langs": 10,
+   "why": "type non retenu (observatoire de l'université de vilnius)"
+  },
+  {
+   "qid": "Q2986500",
+   "name": "Commission de la langue lituanienne",
+   "langs": 10,
+   "why": "type non retenu (commission de la langue lituanienne)"
+  },
+  {
+   "qid": "Q801564",
+   "name": "Gare de l'aéroport de Vilnius",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire | gare de l'aéroport de vilnius)"
+  },
+  {
+   "qid": "Q1474348",
+   "name": "Cour constitutionnelle de Lituanie",
+   "langs": 10,
+   "why": "type non retenu (juridiction chargée du contrôle de constitutionnalité | cour)"
+  },
+  {
+   "qid": "Q719515",
+   "name": "Opération Ostra Brama",
+   "langs": 9,
+   "why": "type non retenu (opération militaire de la résistance polonaise face | opérat)"
+  },
+  {
+   "qid": "Q4090297",
+   "name": "Bataille de Wilno",
+   "langs": 8,
+   "why": "type non retenu (1939 | bataille de wilno)"
+  },
+  {
+   "qid": "Q4471700",
+   "name": "Rue Vokiečių",
+   "langs": 8,
+   "why": "type non retenu (rue vokiečių)"
+  },
+  {
+   "qid": "Q132861042",
+   "name": "Intechcentras",
+   "langs": 8,
+   "why": "type non retenu (intechcentras)"
+  },
+  {
+   "qid": "Q3044784",
+   "name": "Pont de Valakupiai",
+   "langs": 7,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q23019315",
+   "name": "Camp de travail de Kailis",
+   "langs": 6,
+   "why": "type non retenu (camp de travail de la seconde guerre mondiale | camp de trav)"
+  }
+ ]
+}

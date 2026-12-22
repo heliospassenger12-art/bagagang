@@ -1,0 +1,422 @@
+{
+ "key": "bergen",
+ "name": "Bergen",
+ "aliases": [
+  "bergen"
+ ],
+ "tz": "Europe/Oslo",
+ "center": [
+  60.3826,
+  5.3446
+ ],
+ "wikidata": "Q26793",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q153430",
+   "name": "Bryggen",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 60.3975,
+   "lon": 5.32333,
+   "langs": 45,
+   "stars": 3,
+   "type": "quartier de bergen | bryggen",
+   "wikidataDescription": "quartier de Bergen, Norvège",
+   "frwiki": "Bryggen",
+   "image": "Bryggen (6-2007).jpg",
+   "description": "Bryggen est le nom d'un quartier de la ville de Bergen en Norvège, quartier situé sur un quai (brygge signifie embarcadère, quai en norvégien).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q257558",
+   "name": "Stavkirke de Fantoft",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.33917,
+   "lon": 5.35333,
+   "langs": 24,
+   "stars": 2,
+   "type": "église de bergen | stavkirke de fantoft",
+   "wikidataDescription": "église de Bergen, Hordaland, Norvège",
+   "frwiki": "Stavkirke de Fantoft",
+   "image": "Fantoft stavkyrkje A.jpeg",
+   "description": "La stavkirke de Fantoft (norvégien : Fantoft stavkirke) est une église en bois debout située à Fantoft, Bergen, Norvège. Le mot stavkirke vient du norvégien « stav » pour pieu et « kirke » pour église.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q819531",
+   "name": "Cathédrale de Bergen",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.39386,
+   "lon": 5.33047,
+   "langs": 21,
+   "stars": 2,
+   "type": "église de bergen | cathédrale de bergen",
+   "wikidataDescription": "église de Bergen, Hordaland, Norvège",
+   "frwiki": "Cathédrale de Bergen",
+   "image": "Catedral, Bergen, Noruega, 2019-09-08, DD 50.jpg",
+   "description": "La cathédrale de Bergen (en norvégien : Domkirken i Bergen ou Bergen domkirke) se trouve en Norvège. Elle a été construite en pierre en 1150. Elle fait 60,5 mètres de long sur 20,5 de large. Son clocher culmine à 13,5 mètres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1420616",
+   "name": "Fløyen",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 60.3985,
+   "lon": 5.34473,
+   "langs": 21,
+   "stars": 2,
+   "type": "montagne norvégienne | fløyen",
+   "wikidataDescription": "montagne norvégienne",
+   "frwiki": "Fløyen",
+   "image": "Fløyen.jpg",
+   "description": "Fløyen ou Fløyfjellet (à l'origine Fløien) est la plus visitée des sept montagnes (de syv fjell en norvégien) qui entourent Bergen.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q301787",
+   "name": "Musée de Bergen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 60.38762,
+   "lon": 5.32158,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée de bergen",
+   "wikidataDescription": "",
+   "frwiki": "Musée de Bergen",
+   "image": "Insigne musei Bergense.png",
+   "description": "Le musée de Bergen, du nom complet musée de l'université de Bergen (en danois : Universitetsmuseet i Bergen, jadis nommé Bergen Museum) est le musée de l'université de Bergen, situé à Bergen, en Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2722290",
+   "name": "Gamlehaugen",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.34285,
+   "lon": 5.33643,
+   "langs": 15,
+   "stars": 2,
+   "type": "gamlehaugen",
+   "wikidataDescription": "",
+   "frwiki": "Gamlehaugen",
+   "image": "Gamlehaugen in Bergen.jpg",
+   "description": "Gamlehaugen est la résidence de la famille royale norvégienne lorsque celle-ci séjourne à Bergen. Le bâtiment fut construit en 1900 pour le premier ministre Christian Michelsen avant de devenir propriété d'État, résidence royale et musée en 1925.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q386192",
+   "name": "Ulriken",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 60.37762,
+   "lon": 5.38696,
+   "langs": 15,
+   "stars": 2,
+   "type": "montagne norvégienne | ulriken",
+   "wikidataDescription": "montagne norvégienne",
+   "frwiki": "Ulriken",
+   "image": "Ulriken.jpg",
+   "description": "Ulriken (642 mètres d'altitude) est la plus haute des sept montagnes (de syv fjell en norvégien) entourant la ville de Bergen. Elle fait partie du massif de Byfjellene et est reliée à Rundemanen par Vidden, « le plateau ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q583428",
+   "name": "Forteresse de Bergenhus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.40059,
+   "lon": 5.31768,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de bergen | forteresse de bergenhus",
+   "wikidataDescription": "bâtiment de Bergen, Hordaland, Norvège",
+   "frwiki": "Forteresse de Bergenhus",
+   "image": "Bergenhus.2.JPG",
+   "description": "La forteresse de Bergenhus, cœur historique de la kommune de Bergen, a donné son nom au bydel de Bergenhus: la maison de Bergen, le centre-ville historique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q571683",
+   "name": "Mariakirken",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.39889,
+   "lon": 5.32361,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de bergen | mariakirken",
+   "wikidataDescription": "bâtiment de Bergen, Hordaland, Norvège",
+   "frwiki": "Mariakirken",
+   "image": "Maria.bg - 1.jpg",
+   "description": "L'église Sainte-Marie (Mariakirken) est une église à deux clochers de Bergen, en Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1777601",
+   "name": "Lille Lungegårdsvannet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.39028,
+   "lon": 5.32833,
+   "langs": 7,
+   "stars": 2,
+   "type": "lac | lille lungegårdsvannet",
+   "wikidataDescription": "lac à Bergen (Norvège)",
+   "frwiki": "Lille Lungegårdsvannet",
+   "image": "Lille Lungegårdsvannet-improved.jpg",
+   "description": "Lille Lungegårdsvannet («petit lac de la ferme de Lunge» en norvégien) est un lac situé dans le centre-ville de Bergen (Norvège). Il tire son nom du danois Vincens Lunge, qui y possédait un domaine.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q215374",
+   "name": "Askøy",
+   "langs": 41,
+   "why": "type non retenu (commune de vestland | askøy)"
+  },
+  {
+   "qid": "Q560524",
+   "name": "Championnat d'Europe masculin de handball 2008",
+   "langs": 32,
+   "why": "type non retenu (8e édition du championnat d'europe masculin de handball | ch)"
+  },
+  {
+   "qid": "Q1156619",
+   "name": "Inconnue d'Isdal",
+   "langs": 23,
+   "why": "type non retenu (affaire policière norvégienne | inconnue d'isdal)"
+  },
+  {
+   "qid": "Q898746",
+   "name": "Brann Stadion",
+   "langs": 20,
+   "why": "type non retenu (bâtiment de bergen | brann stadion)"
+  },
+  {
+   "qid": "Q24500",
+   "name": "Métro léger de Bergen",
+   "langs": 19,
+   "why": "type non retenu (métro léger norvégien | métro léger de bergen)"
+  },
+  {
+   "qid": "Q3267413",
+   "name": "Gare de Bergen",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare de bergen)"
+  },
+  {
+   "qid": "Q2374688",
+   "name": "Pont d'Askøy",
+   "langs": 16,
+   "why": "relu à la main : pont routier hors de la ville"
+  },
+  {
+   "qid": "Q3357396",
+   "name": "Kleppestø",
+   "langs": 15,
+   "why": "type non retenu (kleppestø)"
+  },
+  {
+   "qid": "Q1501750",
+   "name": "Bataille de Vågen",
+   "langs": 12,
+   "why": "type non retenu (bataille navale | bataille de vågen)"
+  },
+  {
+   "qid": "Q2695448",
+   "name": "Laksevåg",
+   "langs": 10,
+   "why": "type non retenu (laksevåg)"
+  },
+  {
+   "qid": "Q1777089",
+   "name": "Festival international du film de Bergen",
+   "langs": 10,
+   "why": "type non retenu (festival international du film de bergen)"
+  },
+  {
+   "qid": "Q587676",
+   "name": "Fyllingsdalen",
+   "langs": 9,
+   "why": "type non retenu (fyllingsdalen)"
+  },
+  {
+   "qid": "Q1771244",
+   "name": "Rundemanen",
+   "langs": 9,
+   "why": "type non retenu (montagne norvégienne | rundemanen)"
+  },
+  {
+   "qid": "Q1783876",
+   "name": "Gare d'Arna",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare d'arna)"
+  },
+  {
+   "qid": "Q15243243",
+   "name": "Løvstakken",
+   "langs": 8,
+   "why": "type non retenu (montagne norvégienne | løvstakken)"
+  },
+  {
+   "qid": "Q3013002",
+   "name": "Damsgårdsfjellet",
+   "langs": 8,
+   "why": "type non retenu (montagne norvégienne | damsgårdsfjellet)"
+  },
+  {
+   "qid": "Q1770210",
+   "name": "Lyderhorn",
+   "langs": 8,
+   "why": "type non retenu (montagne norvégienne | lyderhorn)"
+  },
+  {
+   "qid": "Q1772137",
+   "name": "Sandviksfjellet",
+   "langs": 8,
+   "why": "type non retenu (montagne norvégienne | sandviksfjellet)"
+  },
+  {
+   "qid": "Q1779494",
+   "name": "Nykirken",
+   "langs": 8,
+   "why": "type non retenu (bâtiment de bergen | nykirken)"
+  },
+  {
+   "qid": "Q2564303",
+   "name": "Korskirken",
+   "langs": 8,
+   "why": "type non retenu (bâtiment de bergen | korskirken)"
+  },
+  {
+   "qid": "Q2907433",
+   "name": "Blåmanen",
+   "langs": 7,
+   "why": "type non retenu (montagne norvégienne | blåmanen)"
+  },
+  {
+   "qid": "Q2592266",
+   "name": "Årstad",
+   "langs": 7,
+   "why": "type non retenu (årstad)"
+  },
+  {
+   "qid": "Q12804552",
+   "name": "Unterseeboot 1053",
+   "langs": 7,
+   "why": "type non retenu (unterseeboot 1053)"
+  },
+  {
+   "qid": "Q1778619",
+   "name": "Johanneskirken",
+   "langs": 7,
+   "why": "type non retenu (bâtiment de bergen | johanneskirken)"
+  },
+  {
+   "qid": "Q56404294",
+   "name": "Alrekstad",
+   "langs": 7,
+   "why": "type non retenu (alrekstad)"
+  },
+  {
+   "qid": "Q1772502",
+   "name": "Puddefjord",
+   "langs": 7,
+   "why": "type non retenu (fjord | puddefjord)"
+  },
+  {
+   "qid": "Q3439038",
+   "name": "Péninsule de Bergen",
+   "langs": 7,
+   "why": "type non retenu (péninsule du comté de vestland | péninsule de bergen)"
+  },
+  {
+   "qid": "Q3091334",
+   "name": "Nordåsvatnet",
+   "langs": 7,
+   "why": "relu à la main : bras de mer en banlieue, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2520943",
+   "name": "Sverresborg",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de bergen | sverresborg)"
+  },
+  {
+   "qid": "Q2765138",
+   "name": "Bergenhus",
+   "langs": 6,
+   "why": "type non retenu (bergenhus)"
+  },
+  {
+   "qid": "Q1797974",
+   "name": "Fantoft",
+   "langs": 6,
+   "why": "type non retenu (quartier de bergen | fantoft)"
+  },
+  {
+   "qid": "Q1778024",
+   "name": "Store Lungegårdsvannet",
+   "langs": 6,
+   "why": "type non retenu (baie | store lungegårdsvannet)"
+  },
+  {
+   "qid": "Q11969256",
+   "name": "Florvåg",
+   "langs": 5,
+   "why": "type non retenu (village de norvège de la commune insulaire d'askøy | florvåg)"
+  },
+  {
+   "qid": "Q2415618",
+   "name": "Vågen",
+   "langs": 5,
+   "why": "type non retenu (vågen)"
+  },
+  {
+   "qid": "Q11983112",
+   "name": "Landås kirke",
+   "langs": 5,
+   "why": "type non retenu (bâtiment de bergen | landås kirke)"
+  }
+ ]
+}

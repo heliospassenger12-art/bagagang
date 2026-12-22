@@ -1,0 +1,197 @@
+{
+ "key": "split",
+ "name": "Split",
+ "aliases": [
+  "split"
+ ],
+ "tz": "Europe/Zagreb",
+ "center": [
+  43.51,
+  16.44
+ ],
+ "wikidata": "Q1663",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q322287",
+   "name": "Palais de Dioclétien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.50806,
+   "lon": 16.43972,
+   "langs": 50,
+   "stars": 3,
+   "type": "palais impérial romain | palais de dioclétien",
+   "wikidataDescription": "Palais impérial romain à Split, Croatie",
+   "frwiki": "Palais de Dioclétien",
+   "image": "View of Diocletian's Palace, Split 01.jpg",
+   "description": "Le palais de Dioclétien (en croate : Dioklecijanova palača) est la résidence impériale fortifiée construite par l'empereur romain Dioclétien sur la côte dalmate pour s'y retirer après son abdication volontaire en 305.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1258998",
+   "name": "Salone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.53944,
+   "lon": 16.48306,
+   "langs": 33,
+   "stars": 3,
+   "type": "ancienne cité romaine | salone",
+   "wikidataDescription": "ancienne cité romaine en Croatie, autrefois capitale de la Dalmatie",
+   "frwiki": "Salone",
+   "image": "Episcopal Center (Salona) 03.jpg",
+   "description": "Salone (grec ancien : Σάλωνα) est une ancienne cité romaine, autrefois capitale de la Dalmatie, aujourd'hui champ de ruines situé dans la municipalité de Solin (Croatie), à environ 5 km de Split.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1268475",
+   "name": "Cathédrale Saint-Domnion de Split",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.50809,
+   "lon": 16.44049,
+   "langs": 29,
+   "stars": 2,
+   "type": "cathédrale | cathédrale saint-domnion de split",
+   "wikidataDescription": "cathédrale à Split (Croatie)",
+   "frwiki": "Cathédrale Saint-Domnion de Split",
+   "image": "Croatia-01187 - Diocletian's Mausoleum (9551299006).jpg",
+   "description": "La cathédrale Saint-Domnion (en croate : Katedrala svetog Dujma) est une cathédrale catholique dédiée à Domnion de Salone, située à l'intérieur du palais de Dioclétien dans la ville de Split du comitat de Split-Dalmatie en Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1291166",
+   "name": "Théâtre national croate de Split",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 43.51111,
+   "lon": 16.43694,
+   "langs": 19,
+   "stars": 2,
+   "type": "situé | théâtre national croate de split",
+   "wikidataDescription": "situé à Split, en Croatie",
+   "frwiki": "Théâtre national croate de Split",
+   "image": "Split - Hrvatsko narodno kazalište Split (49019241531).jpg",
+   "description": "Le Théâtre national croate de Split (en croate : Hrvatsko Narodno Kazalište - HNK u Splitu) est situé dans la ville de Split en Croatie. Il a été fondé en 1893. Le théâtre est situé sur la place Gaje Bulat à Split.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1789113",
+   "name": "Marjan",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.5083,
+   "lon": 16.41917,
+   "langs": 16,
+   "stars": 2,
+   "type": "marjan",
+   "wikidataDescription": "",
+   "frwiki": "Marjan (Split)",
+   "image": "Marjan hill, Split.jpg",
+   "description": "Marjan est une colline dominant la ville de Split, située dans le comitat de Split-Dalmatie. Elle est recouverte d'une dense forêt méditerranéenne et entièrement entourée par la mer.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1259993",
+   "name": "Aqueduc de Dioclétien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.52412,
+   "lon": 16.4895,
+   "langs": 14,
+   "stars": 2,
+   "type": "aqueduc | aqueduc de dioclétien",
+   "wikidataDescription": "aqueduc en Croatie",
+   "frwiki": "Aqueduc de Dioclétien",
+   "image": "Bridge of the Diocletian aqueduct in Split.jpg",
+   "description": "L'aqueduc de Dioclétien (en croate : Dioklecijanov akvadukt) est un ancien aqueduc romain situé près de Split (en latin : Spalatum), en Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12629316",
+   "name": "Église de la Sainte-Trinité de Split",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.5209,
+   "lon": 16.4358,
+   "langs": 5,
+   "stars": 2,
+   "type": "église de la sainte-trinité de split",
+   "wikidataDescription": "",
+   "frwiki": "Église de la Sainte-Trinité de Split",
+   "image": "Crkva sv. trojice.jpg",
+   "description": "L'Église de la Sainte-Trinité (en croate : Crkva sv. Trojstva) est une église catholique pré-romane située à Split, en Croatie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q642828",
+   "name": "Solin",
+   "langs": 47,
+   "why": "type non retenu (municipalité de dalmatie | solin)"
+  },
+  {
+   "qid": "Q396579",
+   "name": "Kaštela",
+   "langs": 42,
+   "why": "type non retenu (ville de croatie | kaštela)"
+  },
+  {
+   "qid": "Q1365624",
+   "name": "Archidiocèse de Split-Makarska",
+   "langs": 20,
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de split-makarska)"
+  },
+  {
+   "qid": "Q1851700",
+   "name": "Spaladium Arena",
+   "langs": 19,
+   "why": "type non retenu (spaladium arena)"
+  },
+  {
+   "qid": "Q532407",
+   "name": "Jadro",
+   "langs": 16,
+   "why": "type non retenu (jadro)"
+  },
+  {
+   "qid": "Q1942120",
+   "name": "Kaštel Gomilica",
+   "langs": 16,
+   "why": "type non retenu (localité de croatie | kaštel gomilica)"
+  },
+  {
+   "qid": "Q3863033",
+   "name": "Morlaquie",
+   "langs": 5,
+   "why": "type non retenu (région historique | morlaquie)"
+  }
+ ]
+}

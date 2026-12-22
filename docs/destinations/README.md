@@ -53,6 +53,18 @@ Les programmes s'annoncent à Wikipédia sous un nom générique (`catalog-build
    Pour une île voisine d'une autre, `bounds` (`minLat`, `maxLat`, `minLon`, `maxLon`) empêche de prendre les lieux de l'île d'à côté.
 2. `DEST_CACHE=<dossier> python3 -I docs/destinations/gen.py <numéro du lot>` (Wikipédia limite le débit : environ 5 minutes par ville).
 3. Relire `releves/<ville>.json` (surtout `rejected` : un lieu célèbre écarté à tort ?), corriger les mots de `gen.py` si besoin.
+   Les corrections à la main sont dans `gen.py`, jamais dans le fichier généré :
+   - `REJECTED_NAMES` : un faux lieu (organisation, lieu détruit, pont d'autoroute, tour de bureaux…), par son nom,
+     ou par sa fiche Wikidata (`Q…`) quand d'autres villes portent le même nom ;
+   - `FORCED_KINDS` : un lieu célèbre écarté parce que son type ne dit rien (« bâtiment de Bergen », « montagne
+     norvégienne »). On ne donne que son GENRE, par fiche Wikidata ; tout le reste vient toujours de Wikipédia ;
+   - `DISTINCT` : deux lieux différents à moins de 60 m, que le programme prenait pour un doublon ;
+   - `KIND_FIXES` : un genre mal trouvé.
+   Doublons : deux lieux à moins de 400 m qui partagent un mot sont pris pour le même. Le nom de la ville et les
+   mots de tous les jours (« maison », « château », « théâtre »…) ne comptent pas : sans cela « Château de Riga »
+   passait pour un doublon de « Cathédrale de Riga ». Cette règle date du lot 9 : les lots 1 à 8 sont à rejouer
+   (voir « À faire »).
+   `DEST_MAX_BATCH=9` n'écrit que les lots 1 à 9 (pendant que le suivant se relève encore).
 4. `npm run typecheck` et `npm test`, vérifier transports (`docs/transports`) et aéroports (`docs/aeroports`) des 10 villes.
 
 ## Avancement
@@ -60,6 +72,7 @@ Les programmes s'annoncent à Wikipédia sous un nom générique (`catalog-build
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
 - Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
   Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.
+- Lot 9 (Split, Zagreb, Ljubljana, Bratislava, Tallinn, Riga, Vilnius, Reykjavik, Bergen, Göteborg) : fait le 22 décembre 2026. 201 lieux. Split : 7 lieux, Bergen : 10. 40 lieux célèbres rangés à la main (`FORCED_KINDS` : Bryggen, le Triple pont de Ljubljana, Harpa…).
 - Lot 8 (Cologne, Düsseldorf, Dresde, Salzbourg, Innsbruck, Bruges, Anvers, Rotterdam, Luxembourg, Lucerne) : fait le 22 décembre 2026. Düsseldorf : 5 lieux seulement (les tours de télévision, comme la Rheinturm, ne sont pas reconnues par le programme). 13 faux lieux écartés à la relecture (pont effondré, patinoire disparue, tours de bureaux…).
 - Lot 7 (Grenade, Bilbao, Cordoue, Saint-Sébastien, Alicante, Lanzarote, Fuerteventura, Minorque, Sardaigne, Malte) : fait le 22 décembre 2026. Alicante : 3 lieux seulement. Lanzarote et Fuerteventura : `bounds` pour ne pas mélanger les deux îles.
 - Lot 6 (Bordeaux, Strasbourg, Toulouse, Bologne, Turin, Vérone, Côte amalfitaine, Palerme) : fait le 22 décembre 2026. Cinque Terre : un seul lieu sûr, non publiée.
@@ -67,3 +80,12 @@ Les programmes s'annoncent à Wikipédia sous un nom générique (`catalog-build
 - Lot 4 (Malaga, Lyon, Marseille, Hambourg, Francfort, Zurich, Genève, Oslo, Helsinki, Varsovie) : fait le 22 décembre 2026.
 - Lot 3 (Nice, Séville, Naples, Édimbourg, Bruxelles, Stockholm, Cracovie, Palma de Majorque, Valence, Dubrovnik) : fait le 22 décembre 2026.
 - Lot 2 (Prague, Lisbonne, Venise, Athènes, Budapest, Dublin, Munich, Copenhague, Porto) : fait le 22 décembre 2026.
+
+
+## À faire
+
+- Rejouer les lots 1 à 8 avec la règle des doublons corrigée (lot 9) : elle écartait à tort des lieux très connus
+  voisins d'un autre (cathédrale Saint-Guy de Prague, Alcazar de Séville, musée de l'Acropole, Dôme de Pise…).
+  Les réponses de Wikipédia sont en mémoire (`DEST_CACHE`) : c'est rapide, mais chaque lieu qui réapparaît est à relire
+  (un événement ou une organisation peut ressortir avec eux).
+- Villes pauvres (moins de 10 lieux) : relire leur liste `rejected` et ranger à la main les lieux célèbres (`FORCED_KINDS`).

@@ -1,0 +1,634 @@
+{
+ "key": "zagreb",
+ "name": "Zagreb",
+ "aliases": [
+  "zagreb"
+ ],
+ "tz": "Europe/Zagreb",
+ "center": [
+  45.8131,
+  15.9773
+ ],
+ "wikidata": "Q1435",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q312220",
+   "name": "Cathédrale de Zagreb",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.8145,
+   "lon": 15.98005,
+   "langs": 40,
+   "stars": 3,
+   "type": "cathédrale de zagreb",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de Zagreb",
+   "image": "Zagreb Cathedral 01.jpg",
+   "description": "La cathédrale Notre-Dame-de-l'Assomption, Saint-Étienne et Saint-Ladislas est la cathédrale catholique de la ville de Zagreb en Croatie. Elle est située dans la ville haute, au cœur du quartier de Kaptol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q268151",
+   "name": "Théâtre national croate",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.80944,
+   "lon": 15.97,
+   "langs": 31,
+   "stars": 3,
+   "type": "situé | théâtre national croate",
+   "wikidataDescription": "situé à Zagreb, en Croatie",
+   "frwiki": "Théâtre national croate (Zagreb)",
+   "image": "Teatro Nacional, Zagreb, Croacia, 2014-04-13, DD 03.JPG",
+   "description": "Le Théâtre national croate (en croate, Hrvatsko narodno kazalište, HNK) de Zagreb est un théâtre fondé en 1840. La compagnie d'opéra a été fondée en 1870. Sa capacité actuelle est de 671 places.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1637186",
+   "name": "Église Saint-Marc de Zagreb",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.81646,
+   "lon": 15.97353,
+   "langs": 28,
+   "stars": 2,
+   "type": "église saint-marc de zagreb",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Marc de Zagreb",
+   "image": "St Marks Church Zagreb.jpg",
+   "description": "L'église Saint-Marc est une église paroissiale de Gradec (une partie de la Ville Haute Zagreb) en Croatie. Elle est située place Saint-Marc, dans la ville haute (Gorni Grad en croate).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954595",
+   "name": "Musée des relations rompues",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.81517,
+   "lon": 15.97358,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée | musée des relations rompues",
+   "wikidataDescription": "musée en Croatie",
+   "frwiki": "Musée des relations rompues",
+   "image": "Museum of Broken Relationships logo.svg",
+   "description": "Le musée des relations rompues, musée des cœurs brisés, musée des séparations ou musée des séparations amoureuses (croate : muzej prekinutih veza) est un musée situé à Zagreb, capitale de la Croatie, plus précisément au numéro 2 de la rue Ćirila i Metoda.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1262136",
+   "name": "Cimetière de Mirogoj",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.83569,
+   "lon": 15.98444,
+   "langs": 25,
+   "stars": 2,
+   "type": "cimetière | cimetière de mirogoj",
+   "wikidataDescription": "cimetière en Croatie",
+   "frwiki": "Cimetière de Mirogoj",
+   "image": "Mirogoj Cemetery Front.jpg",
+   "description": "Le cimetière de Mirogoj ([mîrɔɡɔːj]) est un cimetière situé à Zagreb, la capitale de la Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q377002",
+   "name": "Place Ban-Jelačić",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.81306,
+   "lon": 15.97722,
+   "langs": 25,
+   "stars": 2,
+   "type": "située | place ban-jelačić",
+   "wikidataDescription": "située à Zagreb, en Croatie",
+   "frwiki": "Place Ban-Jelačić",
+   "image": "Zagreb (29255640143).jpg",
+   "description": "La place Ban-Jelačić (en croate, Trg Bana Jelačića) est la place centrale de Zagreb, la capitale de la Croatie. Elle est nommée en l'honneur du Ban Josip Jelačić.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220113",
+   "name": "Parc zoologique de Zagreb",
+   "kind": "zoo",
+   "themes": [
+    "funParks",
+    "family",
+    "nature"
+   ],
+   "lat": 45.82278,
+   "lon": 16.02194,
+   "langs": 21,
+   "stars": 2,
+   "type": "parc zoologique croate | parc zoologique de zagreb",
+   "wikidataDescription": "parc zoologique croate",
+   "frwiki": "Parc zoologique de Zagreb",
+   "image": "Maksimir zoo entrance.jpg",
+   "description": "Le parc zoologique de Zagreb (Zoološki vrt grada Zagreba) est un parc zoologique croate situé au sein du parc Maksimir de Zagreb. Il est l'un des trois zoos de Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1013127",
+   "name": "Medvedgrad",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.8694,
+   "lon": 15.94056,
+   "langs": 16,
+   "stars": 2,
+   "type": "medvedgrad",
+   "wikidataDescription": "",
+   "frwiki": "Medvedgrad",
+   "image": "Stari grad Medvedgrad - Zagreb 02.jpg",
+   "description": "Le château de Medvedgrad (en hongrois: Medvevár) est un ancien château fort en ruine situé à 10 km au nord de Zagreb, en Croatie, au sein du massif montagneux de Medvednica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1936046",
+   "name": "Musée Mimara",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.80833,
+   "lon": 15.96694,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée d'art | musée mimara",
+   "wikidataDescription": "musée d'art à Zagreb, Croatie",
+   "frwiki": "Musée Mimara",
+   "image": "Museo Mimara, Zagreb, Croacia, 2014-04-20, DD 01.JPG",
+   "description": "L'institution publique de la collection d'art d'Ante et Wiltrud Topić Mimara, plus connue sous le nom de musée Mimara (en croate : Muzej Mimara), ouvert en 1987, est un musée d’art situé dans la ville de Zagreb en Croatie, abritant la collection de Wiltrud…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18889320",
+   "name": "Basilique du Sacré-Cœur de Zagreb",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.80889,
+   "lon": 15.98241,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique du sacré-cœur de zagreb",
+   "wikidataDescription": "",
+   "frwiki": "Basilique du Sacré-Cœur de Zagreb",
+   "image": "Bazilika Srca Isusovog, Zagreb.jpg",
+   "description": "La basilique du Sacré-Cœur (en croate : Bazilika Srca Isusova) est un édifice religieux catholique sis à Zagreb, la capitale de Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1275381",
+   "name": "Cathédrale de la Transfiguration de Zagreb",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.81265,
+   "lon": 15.9739,
+   "langs": 15,
+   "stars": 2,
+   "type": "cathédrale | cathédrale de la transfiguration de zagreb",
+   "wikidataDescription": "cathédrale en Croatie",
+   "frwiki": "Cathédrale de la Transfiguration de Zagreb",
+   "image": "Záhřeb, pravoslavný chrám 4.jpg",
+   "description": "La cathédrale de la Transfiguration de Zagreb, la capitale de la Croatie, est le siège de la métropole de Zagreb et de Ljubljana de l'Église orthodoxe serbe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3503103",
+   "name": "Musée d'art contemporain de Zagreb",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.77881,
+   "lon": 15.98186,
+   "langs": 15,
+   "stars": 2,
+   "type": "situé | musée d'art contemporain de zagreb",
+   "wikidataDescription": "situé à Zagreb, en Croatie",
+   "frwiki": "Musée d'art contemporain de Zagreb",
+   "image": "Msu-museum-contemporary-art-zagreb-2.jpg",
+   "description": "Le Musée d'art contemporain (en croate : Muzej suvremene umjetnosti, souvent abrégé en MSU) est un musée d'art contemporain situé sur l'avenue Dubrovnik à Zagreb en Croatie. C'est le musée le plus grand et le plus moderne du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q391613",
+   "name": "Pavillon des arts de Zagreb",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.80722,
+   "lon": 15.97861,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée | pavillon des arts de zagreb",
+   "wikidataDescription": "musée situé à Zagreb, en Croatie",
+   "frwiki": "Pavillon des arts de Zagreb",
+   "image": "Pabellón del Arte, Zagreb, Croacia, 2014-04-20, DD 05.JPG",
+   "description": "Le pavillon des arts de Zagreb (en croate : Umjetnički paviljon u Zagrebu) est une galerie d'art située à Zagreb, en Croatie, sur la place Tomislav Ier. Le projet a été lancé en 1895 par le peintre croate Vlaho Bukovac.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8366704",
+   "name": "Musée d'histoire naturelle de Croatie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.81712,
+   "lon": 15.97231,
+   "langs": 14,
+   "stars": 2,
+   "type": "muséum | musée d'histoire naturelle de croatie",
+   "wikidataDescription": "muséum à Zagreb, Croatie",
+   "frwiki": "Musée d'histoire naturelle de Croatie",
+   "image": "Hrvatski prirodoslovni muzej.jpg",
+   "description": "Le musée d'histoire naturelle de Croatie (en croate : Hrvatski prirodoslovni muzej) est le plus ancien et le plus grand musée d'histoire naturelle du pays, ainsi que l'institution principale pour la recherche, la préservation et la collection en histoire…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2986837",
+   "name": "Tour Lotrščak",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.81457,
+   "lon": 15.97331,
+   "langs": 14,
+   "stars": 2,
+   "type": "édifice médiéval croate | tour lotrščak",
+   "wikidataDescription": "édifice médiéval croate",
+   "frwiki": "Tour Lotrščak",
+   "image": "Kula Lotrscak 0707.JPG",
+   "description": "La Tour Lotrščak (croate : Kula Lotrščak) est une tour fortifiée située à Zagreb en Croatie, dans une partie ancienne de la ville appelée Gradec ou Gornji Grad (Ville Haute).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q949401",
+   "name": "Ilica",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.81449,
+   "lon": 15.93728,
+   "langs": 13,
+   "stars": 2,
+   "type": "rue de zagreb | ilica",
+   "wikidataDescription": "rue de Zagreb",
+   "frwiki": "Ilica (Zagreb)",
+   "image": "Straße Ilica in Zagreb.jpg",
+   "description": "Ilica est une des rues les plus anciennes et les plus longues de Zagreb, capitale croate.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q612619",
+   "name": "Place Nikola Šubić Zrinski",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.81028,
+   "lon": 15.97806,
+   "langs": 13,
+   "stars": 2,
+   "type": "place nikola šubić zrinski",
+   "wikidataDescription": "",
+   "frwiki": "Place Nikola Šubić Zrinski",
+   "image": "Zagreb areal view (5).jpg",
+   "description": "La place Nikola Šubić Zrinski est une place arborée de Zagreb, en Croatie. Portail de l’architecture et de l’urbanisme Portail de la Croatie",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q348076",
+   "name": "Parc Maksimir",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.82964,
+   "lon": 16.02047,
+   "langs": 10,
+   "stars": 2,
+   "type": "parc public de zagreb | parc maksimir",
+   "wikidataDescription": "parc public de Zagreb",
+   "frwiki": "Parc Maksimir",
+   "image": "Zagreb - Maksimirsko jezero u travnju.JPG",
+   "description": "Le parc Maksmir est le plus ancien parc public de la capitale de la Croatie, Zagreb, dans l'arrondissement du même nom. D'une superficie de 316 ha, le parc est fondé en 1787 et ouvert au public en 1794.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1258421",
+   "name": "Galerie Strossmayer des maîtres anciens",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.80912,
+   "lon": 15.97851,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée des beaux-arts de zagreb | galerie strossmayer des maîtres anciens",
+   "wikidataDescription": "musée des beaux-arts de Zagreb, en Croatie",
+   "frwiki": "Galerie Strossmayer des maîtres anciens",
+   "image": "Croatian Academy of Science and Arts.JPG",
+   "description": "La galerie Strossmayer des maîtres anciens (croate : Strossmayerova galerija starih majstora) est un musée des beaux-arts de Zagreb, en Croatie ; il rassemble la collection léguée à la ville en 1884 par l'évêque Josip Juraj Strossmayer.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q603560",
+   "name": "Porte de pierre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.8158,
+   "lon": 15.9753,
+   "langs": 8,
+   "stars": 2,
+   "type": "porte de pierre",
+   "wikidataDescription": "",
+   "frwiki": "Porte de pierre (Zagreb)",
+   "image": "Stone Gate (Kamenita Vrata).jpg",
+   "description": "La Porte de pierre (en croate : Kamenita vrata) est un point de repère de la ville haute de Zagreb en Croatie. Elle a été construite entre 1242 et 1266 et a pris son aspect actuel au XVIIIe siècle.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q718374",
+   "name": "État des Slovènes, Croates et Serbes",
+   "langs": 50,
+   "why": "type non retenu (ancien état européen d'octobre | état des slovènes, croates )"
+  },
+  {
+   "qid": "Q723603",
+   "name": "Stade Maksimir",
+   "langs": 45,
+   "why": "relu à la main : stade"
+  },
+  {
+   "qid": "Q631375",
+   "name": "Bibliothèque nationale et universitaire",
+   "langs": 30,
+   "why": "type non retenu (située | bibliothèque nationale et universitaire)"
+  },
+  {
+   "qid": "Q1143457",
+   "name": "Banque nationale de Croatie",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque nationale de croatie)"
+  },
+  {
+   "qid": "Q910605",
+   "name": "Dubrava",
+   "langs": 28,
+   "why": "type non retenu ( | dubrava)"
+  },
+  {
+   "qid": "Q641519",
+   "name": "Arena Zagreb",
+   "langs": 27,
+   "why": "type non retenu (arena zagreb)"
+  },
+  {
+   "qid": "Q1264085",
+   "name": "Académie croate des sciences et des arts",
+   "langs": 27,
+   "why": "type non retenu (académie croate des sciences et des arts)"
+  },
+  {
+   "qid": "Q558881",
+   "name": "Championnat d'Europe masculin de handball 2000",
+   "langs": 26,
+   "why": "type non retenu (4e édition du championnat d'europe masculin de handball | ch)"
+  },
+  {
+   "qid": "Q140377",
+   "name": "Gare centrale de Zagreb",
+   "langs": 24,
+   "why": "type non retenu (gare ferroviaire croate | gare centrale de zagreb)"
+  },
+  {
+   "qid": "Q300027",
+   "name": "Tournoi de tennis de Zagreb",
+   "langs": 21,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de zagreb)"
+  },
+  {
+   "qid": "Q1662137",
+   "name": "INA Industrija Nafte",
+   "langs": 21,
+   "why": "type non retenu (entreprise croate | ina industrija nafte)"
+  },
+  {
+   "qid": "Q1266928",
+   "name": "Iapydes",
+   "langs": 19,
+   "why": "type non retenu (ancien peuple d'illyrie | iapydes)"
+  },
+  {
+   "qid": "Q1278383",
+   "name": "Gouvernement de la république de Croatie",
+   "langs": 18,
+   "why": "type non retenu (gouvernement de la république de croatie)"
+  },
+  {
+   "qid": "Q1241602",
+   "name": "Donji Grad",
+   "langs": 17,
+   "why": "type non retenu (donji grad)"
+  },
+  {
+   "qid": "Q1278569",
+   "name": "Gradec",
+   "langs": 17,
+   "why": "doublon de Église Saint-Marc de Zagreb"
+  },
+  {
+   "qid": "Q373744",
+   "name": "Maksimir",
+   "langs": 16,
+   "why": "type non retenu (maksimir)"
+  },
+  {
+   "qid": "Q222232",
+   "name": "Zagreb",
+   "langs": 16,
+   "why": "type non retenu (zagreb)"
+  },
+  {
+   "qid": "Q806072",
+   "name": "Banski dvori",
+   "langs": 16,
+   "why": "type non retenu (banski dvori)"
+  },
+  {
+   "qid": "Q6333102",
+   "name": "Synagogue de Zagreb",
+   "langs": 16,
+   "why": "relu à la main : détruite en 1941"
+  },
+  {
+   "qid": "Q128957",
+   "name": "Gornji Grad - Medveščak",
+   "langs": 14,
+   "why": "type non retenu (gornji grad - medveščak)"
+  },
+  {
+   "qid": "Q1287416",
+   "name": "Trnje",
+   "langs": 14,
+   "why": "type non retenu (arrondissement de zagreb | trnje)"
+  },
+  {
+   "qid": "Q1286898",
+   "name": "Peščenica-Žitnjak",
+   "langs": 14,
+   "why": "type non retenu (arrondissement de zagreb | peščenica-žitnjak)"
+  },
+  {
+   "qid": "Q1285623",
+   "name": "Novi Zagreb-istok",
+   "langs": 13,
+   "why": "type non retenu (novi zagreb-istok)"
+  },
+  {
+   "qid": "Q3206153",
+   "name": "Tournoi de tennis de Zagreb",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de zagreb)"
+  },
+  {
+   "qid": "Q18813660",
+   "name": "Tournoi de tennis de Zagreb",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de zagreb)"
+  },
+  {
+   "qid": "Q115391",
+   "name": "Dom Sportova",
+   "langs": 11,
+   "why": "type non retenu (dom sportova)"
+  },
+  {
+   "qid": "Q15647407",
+   "name": "Tournoi de tennis de Zagreb",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de zagreb)"
+  },
+  {
+   "qid": "Q1583191",
+   "name": "Cour constitutionnelle de Croatie",
+   "langs": 11,
+   "why": "type non retenu (juridiction chargée du contrôle de constitutionnalité | cour)"
+  },
+  {
+   "qid": "Q111195201",
+   "name": "Crash du Tu-141 de 2022 à Zagreb",
+   "langs": 10,
+   "why": "type non retenu (crash du tu-141 de 2022 à zagreb)"
+  },
+  {
+   "qid": "Q6593628",
+   "name": "Cour suprême de Croatie",
+   "langs": 10,
+   "why": "type non retenu (cour suprême de croatie)"
+  },
+  {
+   "qid": "Q5187162",
+   "name": "Archives nationales de Croatie",
+   "langs": 10,
+   "why": "type non retenu (archives nationales | archives nationales de croatie)"
+  },
+  {
+   "qid": "Q2925682",
+   "name": "Britanski trg",
+   "langs": 9,
+   "why": "type non retenu (britanski trg)"
+  },
+  {
+   "qid": "Q1944931",
+   "name": "Attentat de Zagreb du 23 octobre 2008",
+   "langs": 8,
+   "why": "type non retenu (attentat de zagreb du 23 octobre 2008)"
+  },
+  {
+   "qid": "Q10620480",
+   "name": "Palais Sabor",
+   "langs": 7,
+   "why": "doublon de Église Saint-Marc de Zagreb"
+  },
+  {
+   "qid": "Q7241455",
+   "name": "Palais présidentiel de Zagreb",
+   "langs": 7,
+   "why": "relu à la main : bâtiment officiel, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q6353840",
+   "name": "Maison Kallina",
+   "langs": 6,
+   "why": "type non retenu (bâtiment résidentiel croate | maison kallina)"
+  },
+  {
+   "qid": "Q3511227",
+   "name": "Ancien hôtel de ville de Zagreb",
+   "langs": 6,
+   "why": "type non retenu (ancien hôtel de ville de zagreb)"
+  },
+  {
+   "qid": "Q4277989",
+   "name": "Mališan",
+   "langs": 6,
+   "why": "type non retenu (sous-marin de poche | mališan)"
+  }
+ ]
+}

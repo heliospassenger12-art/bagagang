@@ -1,0 +1,700 @@
+{
+ "key": "ljubljana",
+ "name": "Ljubljana",
+ "aliases": [
+  "ljubljana"
+ ],
+ "tz": "Europe/Ljubljana",
+ "center": [
+  46.0514,
+  14.506
+ ],
+ "wikidata": "Q437",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2075156",
+   "name": "Château de Ljubljana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.04889,
+   "lon": 14.5083,
+   "langs": 31,
+   "stars": 3,
+   "type": "château | château de ljubljana",
+   "wikidataDescription": "château en Slovénie",
+   "frwiki": "Château de Ljubljana",
+   "image": "Ljubljanski grad-dvorisce.JPG",
+   "description": "Le château de Ljubljana (en slovène : Ljubljanski grad) est un château situé au sommet de la colline du centre-ville de Ljubljana en Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1236564",
+   "name": "Cathédrale Saint-Nicolas de Ljubljana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.05071,
+   "lon": 14.50824,
+   "langs": 28,
+   "stars": 2,
+   "type": "cathédrale saint-nicolas de ljubljana",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Nicolas de Ljubljana",
+   "image": "StNicholas-Ljubljana.JPG",
+   "description": "La cathédrale Saint-Nicolas (en slovène : Stolnica svetega Nikolaja) est une cathédrale située à Ljubljana, capitale de la Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1520466",
+   "name": "Bibliothèque nationale et universitaire de Slovénie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.04694,
+   "lon": 14.50389,
+   "langs": 25,
+   "stars": 2,
+   "type": "bibliothèque nationale de la république de slovénie | bibliothèque nationale et universitaire de slovénie",
+   "wikidataDescription": "bibliothèque nationale de la république de Slovénie",
+   "frwiki": "Bibliothèque nationale et universitaire de Slovénie",
+   "image": null,
+   "description": "La Bibliothèque nationale et universitaire de Slovénie (en slovène, Narodna in univerzitetna knjižnica), à Ljubljana, est la bibliothèque la plus importante de Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q660029",
+   "name": "Pont des Dragons",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.0519,
+   "lon": 14.5102,
+   "langs": 24,
+   "stars": 2,
+   "type": "pont | pont des dragons",
+   "wikidataDescription": "pont en arc à Ljubljana, Slovénie",
+   "frwiki": "Pont des Dragons",
+   "image": "Ljubljana Drachenbrücke 03.jpg",
+   "description": "Le pont des Dragons (slovène : Zmajski most) est un pont routier traversant la rivière Ljubljanica dans la ville de Ljubljana en Slovénie. Le pont est situé au nord-est de la place Vodnik, au pied du château de Ljubljana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q676315",
+   "name": "Tromostovje",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05108,
+   "lon": 14.5062,
+   "langs": 24,
+   "stars": 2,
+   "type": "ponts | tromostovje",
+   "wikidataDescription": "ponts à Ljubljana (Slovénie)",
+   "frwiki": "Tromostovje",
+   "image": "COVID-19 pandemic in Slovenia (Ljubljana downtown, center).jpg",
+   "description": "Tromostovje (« trois ponts » en slovène) est un ensemble de trois ponts enjambant la Ljubljanica à Ljubljana, la capitale de la Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q338245",
+   "name": "Žale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.07078,
+   "lon": 14.53186,
+   "langs": 23,
+   "stars": 2,
+   "type": "principal cimetière de ljubljana | žale",
+   "wikidataDescription": "principal cimetière de Ljubljana",
+   "frwiki": "Žale",
+   "image": "Žale - panoramio (6).jpg",
+   "description": "Žale (slovène : Centralno pokopališče Žale) est le plus grand cimetière de Ljubljana et de Slovénie. Il est situé dans le quartier de Bežigrad. Il a été conçu par Jože Plečnik entre 1937 et 1940.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1953536",
+   "name": "Galerie nationale de Slovénie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 46.05361,
+   "lon": 14.5,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée d'art slovène | galerie nationale de slovénie",
+   "wikidataDescription": "musée d'art slovène",
+   "frwiki": "Galerie nationale de Slovénie",
+   "image": "NationalGallery-Ljubljana.JPG",
+   "description": "La galerie nationale de Slovénie, en slovène : Narodna galerija, est un musée d'art situé à Ljubljana en Slovénie. Il présente des œuvres du Moyen Âge au début du XXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12034073",
+   "name": "Marché central de Ljubljana",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 46.05143,
+   "lon": 14.50857,
+   "langs": 20,
+   "stars": 2,
+   "type": "marché central de ljubljana",
+   "wikidataDescription": "",
+   "frwiki": "Marché central de Ljubljana",
+   "image": "Ljubljana - Central Market.jpg",
+   "description": "Le marché central de Ljubljana (en slovène : Osrednja ljubljanska tržnica) est un marché couvert situé à Ljubljana, en Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3436372",
+   "name": "Zoo de Ljubljana",
+   "kind": "zoo",
+   "themes": [
+    "funParks",
+    "family",
+    "nature"
+   ],
+   "lat": 46.05261,
+   "lon": 14.47187,
+   "langs": 20,
+   "stars": 2,
+   "type": "parc zoologique slovène | zoo de ljubljana",
+   "wikidataDescription": "parc zoologique slovène",
+   "frwiki": "Zoo de Ljubljana",
+   "image": "Ljubljana zoo - exit.jpg",
+   "description": "Le zoo de Ljubljana (en slovène : Živalski vrt Ljubljana), est un parc zoologique située à Ljubljana, en Slovénie. Il est considéré comme le zoo national et est ouvert toute l'année.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1785618",
+   "name": "Église de l'Annonciation de Ljubljana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.05184,
+   "lon": 14.506,
+   "langs": 20,
+   "stars": 2,
+   "type": "église de l'annonciation de ljubljana",
+   "wikidataDescription": "",
+   "frwiki": "Église de l'Annonciation de Ljubljana",
+   "image": "Ljubljana BW 2014-10-09 12-18-49.jpg",
+   "description": "L'église de l'Annonciation (en slovène : Frančiškanska cerkev Marijinega oznanjenja) est une église franciscaine située sur la place Prešeren à Ljubljana en Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2428528",
+   "name": "Tivoli",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.05389,
+   "lon": 14.49667,
+   "langs": 18,
+   "stars": 2,
+   "type": "tivoli",
+   "wikidataDescription": "",
+   "frwiki": "Tivoli (Ljubljana)",
+   "image": "Grad Tivoli-Ljubljana.JPG",
+   "description": "Le parc Tivoli est le principal parc public de la capitale de la Slovénie, Ljubljana. Il est situé dans le district central, entre les districts de Šiška et Rožnik.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4178650",
+   "name": "Nebotičnik",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05319,
+   "lon": 14.50361,
+   "langs": 17,
+   "stars": 2,
+   "type": "gratte-ciel de ljubljana | nebotičnik",
+   "wikidataDescription": "gratte-ciel de Ljubljana",
+   "frwiki": "Nebotičnik",
+   "image": "Neboticnik Tower 2.jpg",
+   "description": "Nebotičnik (en français : le gratte-ciel) est un gratte-ciel situé dans le centre de Ljubljana, en Slovénie, et l'un des points de repère les plus reconnaissables de la ville. Il se trouve à l'angle de l'avenue de Slovénie et de la rue Štefanova.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5160826",
+   "name": "Place du Congrès",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05007,
+   "lon": 14.50369,
+   "langs": 15,
+   "stars": 2,
+   "type": "place | place du congrès",
+   "wikidataDescription": "place à Ljubljana en Slovénie",
+   "frwiki": "Place du Congrès (Ljubljana)",
+   "image": "Congress Square - view from the castle (8554806919).jpg",
+   "description": "La place du Congrès (Kongresni trg, en slovène) est l'une des places principales de Ljubljana, capitale de la Slovénie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7541826",
+   "name": "Opéra de Ljubljana",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 46.05259,
+   "lon": 14.50065,
+   "langs": 13,
+   "stars": 2,
+   "type": "opéra de ljubljana",
+   "wikidataDescription": "",
+   "frwiki": "Opéra de Ljubljana",
+   "image": "Slovensko narodno gledališče Opera in balet Ljubljana (Ljubljana Opera and Ballet, Slovenia).jpg",
+   "description": "L'Opéra de Ljubljana (en slovène : Opera ou ljubljanska operna hiša) est un opéra de Ljubljana, la capitale de la Slovénie. Il héberge l'Opéra national et le Ballet national slovène.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7314417",
+   "name": "Place de la République",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05025,
+   "lon": 14.50011,
+   "langs": 12,
+   "stars": 2,
+   "type": "anciennement 'place de la révolution' la plus grande place de la capital de la slovénie | place de la république",
+   "wikidataDescription": "anciennement 'Place de la révolution' la plus grande place de la capital de la Slovénie",
+   "frwiki": "Place de la République (Ljubljana)",
+   "image": "Trg republike v gradnji.JPG",
+   "description": "La place de la République (en slovène : Trg republike), d'abord appelée place de la Révolution, est la plus grande place de Ljubljana, la capitale de la Slovénie. Elle a été dessinée après la Seconde Guerre mondiale par Edvard Ravnikar.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3701603",
+   "name": "Fontaine Robba",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05004,
+   "lon": 14.50699,
+   "langs": 10,
+   "stars": 2,
+   "type": "fontaine de ljubljana | fontaine robba",
+   "wikidataDescription": "fontaine de Ljubljana",
+   "frwiki": "Fontaine Robba",
+   "image": "Robbafountain.jpg",
+   "description": "La fontaine Robba (slovène : Robbov vodnjak), également connue depuis la première moitié du XXe siècle sous le nom de Fontaine des Trois Fleuves de la Carniole (Vodnjak treh kranjskih rek), est une fontaine située devant la mairie de Ljubljana, capitale de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3666739",
+   "name": "Musée slovène d'histoire naturelle",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.05222,
+   "lon": 14.49944,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée slovène d'histoire naturelle",
+   "wikidataDescription": "",
+   "frwiki": "Musée slovène d'histoire naturelle",
+   "image": "Mammuth skeleton.jpg",
+   "description": "Le Musée slovène d'histoire naturelle est un musée d'histoire naturelle situé à Ljubljana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5138810",
+   "name": "Pont des Cordonniers",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.04839,
+   "lon": 14.50557,
+   "langs": 9,
+   "stars": 2,
+   "type": "pont | pont des cordonniers",
+   "wikidataDescription": "pont situé en Slovénie",
+   "frwiki": "Pont des Cordonniers",
+   "image": "Ljubljanica near Cobblers' Bridge.JPG",
+   "description": "Le pont des Cordonniers (en slovène : Čevljarski most ou Šuštarski most) est un pont piétonnier traversant la rivière Ljubljanica à Ljubljana, la capitale de la Slovénie. Il relie deux grands quartiers de la Ljubljana médiévale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6660933",
+   "name": "Funiculaire du château de Ljubljana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.05012,
+   "lon": 14.50972,
+   "langs": 6,
+   "stars": 2,
+   "type": "funiculaire du château de ljubljana",
+   "wikidataDescription": "",
+   "frwiki": "Funiculaire du château de Ljubljana",
+   "image": "Funicular Ljubljana.jpg",
+   "description": "Le funiculaire du château de Ljubljana est un funiculaire à Ljubljana, la capitale de la Slovénie. Il va de la place Krek près du marché central de Ljubljana au château de Ljubljana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6438656",
+   "name": "Križanke",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.0465,
+   "lon": 14.50328,
+   "langs": 6,
+   "stars": 2,
+   "type": "ancien monastère et lieu de spectacles | križanke",
+   "wikidataDescription": "ancien monastère et lieu de spectacles à Ljubljana (Slovénie)",
+   "frwiki": "Križanke",
+   "image": "VajaKrizankeSORS.JPG",
+   "description": "Križanke est un ancien monastère situé à Ljubljana (Slovénie).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q31932",
+   "name": "NK Olimpija Ljubljana",
+   "langs": 46,
+   "why": "type non retenu (club de football | nk olimpija ljubljana)"
+  },
+  {
+   "qid": "Q14428120",
+   "name": "NŠ Mura",
+   "langs": 34,
+   "why": "type non retenu (club slovène de football | nš mura)"
+  },
+  {
+   "qid": "Q1568676",
+   "name": "Assemblée nationale",
+   "langs": 31,
+   "why": "type non retenu (chambre basse du parlement slovène | assemblée nationale)"
+  },
+  {
+   "qid": "Q26662",
+   "name": "Banque de Slovénie",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque de slovénie)"
+  },
+  {
+   "qid": "Q543404",
+   "name": "Stadion Stožice",
+   "langs": 29,
+   "why": "type non retenu (stadion stožice)"
+  },
+  {
+   "qid": "Q3434113",
+   "name": "Municipalité de Ljubljana",
+   "langs": 29,
+   "why": "type non retenu (municipalité de ljubljana)"
+  },
+  {
+   "qid": "Q266063",
+   "name": "Académie slovène des sciences et des arts",
+   "langs": 28,
+   "why": "type non retenu (académie slovène des sciences et des arts)"
+  },
+  {
+   "qid": "Q960061",
+   "name": "Radiotelevizija Slovenija",
+   "langs": 27,
+   "why": "type non retenu (radiotelevizija slovenija)"
+  },
+  {
+   "qid": "Q385205",
+   "name": "Arena Stožice",
+   "langs": 22,
+   "why": "type non retenu (arena stožice)"
+  },
+  {
+   "qid": "Q148327",
+   "name": "Emona",
+   "langs": 22,
+   "why": "type non retenu (ville romaine | emona)"
+  },
+  {
+   "qid": "Q253485",
+   "name": "Archidiocèse de Ljubljana",
+   "langs": 22,
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de ljubljana)"
+  },
+  {
+   "qid": "Q1889515",
+   "name": "Place Prešeren",
+   "langs": 22,
+   "why": "doublon de Tromostovje"
+  },
+  {
+   "qid": "Q2033282",
+   "name": "Musée national de Slovénie",
+   "langs": 20,
+   "why": "doublon de Galerie nationale de Slovénie"
+  },
+  {
+   "qid": "Q392883",
+   "name": "Agence de coopération des régulateurs de l'énergie",
+   "langs": 17,
+   "why": "type non retenu (agence de l'union européenne | agence de coopération des rég)"
+  },
+  {
+   "qid": "Q1032830",
+   "name": "Hala Tivoli",
+   "langs": 16,
+   "why": "type non retenu (hala tivoli)"
+  },
+  {
+   "qid": "Q3444329",
+   "name": "Hôtel de ville de Ljubljana",
+   "langs": 15,
+   "why": "type non retenu (hôtel de ville de ljubljana)"
+  },
+  {
+   "qid": "Q3034795",
+   "name": "Jardin botanique de l'Université de Ljubljana",
+   "langs": 14,
+   "why": "type non retenu (jardin botanique de l'université de ljubljana)"
+  },
+  {
+   "qid": "Q2469185",
+   "name": "District de Bežigrad",
+   "langs": 14,
+   "why": "type non retenu (district de bežigrad)"
+  },
+  {
+   "qid": "Q11234584",
+   "name": "Galerie moderne de Slovénie",
+   "langs": 13,
+   "why": "doublon de Galerie nationale de Slovénie"
+  },
+  {
+   "qid": "Q1866749",
+   "name": "Bourse de Ljubljana",
+   "langs": 12,
+   "why": "type non retenu (bourse de ljubljana)"
+  },
+  {
+   "qid": "Q6970519",
+   "name": "Bâtiment de l'Assemblée nationale",
+   "langs": 12,
+   "why": "type non retenu (édifice législatif | bâtiment de l'assemblée nationale)"
+  },
+  {
+   "qid": "Q1585377",
+   "name": "Cour constitutionnelle de Slovénie",
+   "langs": 12,
+   "why": "type non retenu (juridiction chargée du contrôle de constitutionnalité | cour)"
+  },
+  {
+   "qid": "Q5589129",
+   "name": "Palais présidentiel de Ljubljana",
+   "langs": 11,
+   "why": "relu à la main : bâtiment officiel, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q1262088",
+   "name": "Église Saints-Cyrille-et-Méthode de Ljubljana",
+   "langs": 11,
+   "why": "doublon de Galerie nationale de Slovénie"
+  },
+  {
+   "qid": "Q12142727",
+   "name": "Ambassade d'Ukraine en Slovénie",
+   "langs": 10,
+   "why": "type non retenu (mission diplomatique ukrainienne et bâtiment | ambassade d'u)"
+  },
+  {
+   "qid": "Q2000244",
+   "name": "District du Centre",
+   "langs": 10,
+   "why": "type non retenu (district | district du centre)"
+  },
+  {
+   "qid": "Q2354591",
+   "name": "District de Šiška",
+   "langs": 10,
+   "why": "type non retenu (district de šiška)"
+  },
+  {
+   "qid": "Q2363829",
+   "name": "Sentier du souvenir et de l'amitié",
+   "langs": 10,
+   "why": "type non retenu (sentier du souvenir et de l'amitié)"
+  },
+  {
+   "qid": "Q19938007",
+   "name": "District de Golovec",
+   "langs": 9,
+   "why": "type non retenu (district de golovec)"
+  },
+  {
+   "qid": "Q414344",
+   "name": "Académie de théâtre, radio, cinéma et télévision",
+   "langs": 9,
+   "why": "type non retenu (école de cinéma de l'université de ljubljana | académie de t)"
+  },
+  {
+   "qid": "Q12806957",
+   "name": "District de Dravlje",
+   "langs": 9,
+   "why": "type non retenu (district de dravlje)"
+  },
+  {
+   "qid": "Q6961712",
+   "name": "District de Jarše",
+   "langs": 9,
+   "why": "type non retenu (district de jarše)"
+  },
+  {
+   "qid": "Q4863552",
+   "name": "District de Trnovo",
+   "langs": 9,
+   "why": "type non retenu (district de trnovo)"
+  },
+  {
+   "qid": "Q15645583",
+   "name": "Musée de la ville de Ljubljana",
+   "langs": 9,
+   "why": "doublon de Bibliothèque nationale et universitaire de Slovénie"
+  },
+  {
+   "qid": "Q7938065",
+   "name": "District de Vič",
+   "langs": 8,
+   "why": "type non retenu (district de vič)"
+  },
+  {
+   "qid": "Q5594644",
+   "name": "Grand Hotel Union",
+   "langs": 8,
+   "why": "type non retenu (hôtel | grand hotel union)"
+  },
+  {
+   "qid": "Q6916919",
+   "name": "District de Moste",
+   "langs": 8,
+   "why": "type non retenu (district de moste)"
+  },
+  {
+   "qid": "Q5308834",
+   "name": "District de Posavje",
+   "langs": 8,
+   "why": "type non retenu (district de posavje)"
+  },
+  {
+   "qid": "Q6961265",
+   "name": "District de Rožnik",
+   "langs": 8,
+   "why": "type non retenu (district de rožnik)"
+  },
+  {
+   "qid": "Q5191303",
+   "name": "Palais de Cristal",
+   "langs": 8,
+   "why": "relu à la main : Palais de Cristal de Ljubljana : tour de bureaux, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q3442610",
+   "name": "Slovenska Obveščevalno-Varnostna Agencija",
+   "langs": 7,
+   "why": "type non retenu (service de renseignements de slovénie | slovenska obveščeval)"
+  },
+  {
+   "qid": "Q12068719",
+   "name": "District de Šentvid",
+   "langs": 7,
+   "why": "type non retenu (district de šentvid)"
+  },
+  {
+   "qid": "Q722542",
+   "name": "Congrégation bouddhiste Dharmaling",
+   "langs": 6,
+   "why": "type non retenu (congrégation bouddhiste | congrégation bouddhiste dharmaling)"
+  },
+  {
+   "qid": "Q394535",
+   "name": "ŽŠD Stadion",
+   "langs": 6,
+   "why": "type non retenu (žšd stadion)"
+  },
+  {
+   "qid": "Q5101452",
+   "name": "District de Rudnik",
+   "langs": 6,
+   "why": "type non retenu (district de rudnik)"
+  },
+  {
+   "qid": "Q6660935",
+   "name": "Pharmacie centrale de Ljubljana",
+   "langs": 6,
+   "why": "type non retenu (pharmacie centrale de ljubljana)"
+  },
+  {
+   "qid": "Q122363406",
+   "name": "Tournoi de tennis de Slovénie",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de slovénie)"
+  },
+  {
+   "qid": "Q130262003",
+   "name": "Tournoi de tennis de Slovénie",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis de slovénie)"
+  }
+ ]
+}

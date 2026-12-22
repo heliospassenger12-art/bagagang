@@ -1,0 +1,1045 @@
+{
+ "key": "riga",
+ "name": "Riga",
+ "aliases": [
+  "riga"
+ ],
+ "tz": "Europe/Riga",
+ "center": [
+  56.9489,
+  24.1064
+ ],
+ "wikidata": "Q1773",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1133059",
+   "name": "Cathédrale protestante de Riga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.94917,
+   "lon": 24.10444,
+   "langs": 42,
+   "stars": 3,
+   "type": "cathédrale | cathédrale protestante de riga",
+   "wikidataDescription": "cathédrale à Riga, Lettonie",
+   "frwiki": "Cathédrale protestante de Riga",
+   "image": "Riga Dom-Düna.jpg",
+   "description": "La cathédrale de Riga ou cathédrale du Dôme de Riga est la cathédrale protestante de Riga, en Lettonie. Elle est construite à proximité de la Daugava, et est considérée comme la plus grande des églises médiévales des pays baltes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q337179",
+   "name": "Monument de la Liberté",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95156,
+   "lon": 24.11322,
+   "langs": 42,
+   "stars": 3,
+   "type": "mémorial | monument de la liberté",
+   "wikidataDescription": "mémorial situé à Riga, Lettonie",
+   "frwiki": "Monument de la Liberté",
+   "image": "0873 LVA Riga freedom monument SE.jpg",
+   "description": "Le Monument de la Liberté (letton : Brīvības piemineklis), situé à Riga en Lettonie, est un mémorial érigé en l'honneur des soldats morts au combat durant la guerre d'indépendance lettone (1918-1920).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1133733",
+   "name": "Bibliothèque nationale de Lettonie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.94103,
+   "lon": 24.09653,
+   "langs": 40,
+   "stars": 3,
+   "type": "institution d'état de dépôts légaux d'ouvrages | bibliothèque nationale de lettonie",
+   "wikidataDescription": "institution d'État de dépôts légaux d'ouvrages",
+   "frwiki": "Bibliothèque nationale de Lettonie",
+   "image": "National Bibliothek Lettlands 1.jpg",
+   "description": "La Bibliothèque nationale de Lettonie (en letton : Latvijas Nacionālā bibliotēka, LNB), est la principale bibliothèque de Lettonie qui détient le dépôt légal dans le pays. Elle possède 4,5 millions de livres et documents associés dans 50 langues différentes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q322183",
+   "name": "Château de Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95095,
+   "lon": 24.10064,
+   "langs": 40,
+   "stars": 3,
+   "type": "château et résidence officielle du président de lettonie | château de riga",
+   "wikidataDescription": "château et résidence officielle du président de Lettonie",
+   "frwiki": "Château de Riga",
+   "image": "Riga Castle seen across the river Daugava .jpg",
+   "description": "Le château de Riga, situé à Riga, capitale de la Lettonie, au bord de la Daugava, est une forteresse qui fait office de résidence officielle et de lieu de travail du président de la République lettone, depuis 1995.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q727809",
+   "name": "Église Saint-Pierre",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.9475,
+   "lon": 24.10944,
+   "langs": 38,
+   "stars": 3,
+   "type": "église évangélique luthérienne de riga | église saint-pierre",
+   "wikidataDescription": "église évangélique luthérienne de Riga",
+   "frwiki": "Église Saint-Pierre (Riga)",
+   "image": "St. Peter's Church.JPG",
+   "description": "L'église Saint-Pierre est une église évangélique luthérienne de Riga, la capitale de Lettonie, dont elle est l'un des symboles les plus connus. Les premiers documents en faisant mention datent de 1209. Sa tour mesure 123,5 m, dont 64,5 m pour la flèche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q74736",
+   "name": "Maison des Têtes noires de Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.9471,
+   "lon": 24.1069,
+   "langs": 36,
+   "stars": 3,
+   "type": "maison médiévale | maison des têtes noires de riga",
+   "wikidataDescription": "maison médiévale en Lettonie",
+   "frwiki": "Maison des Têtes noires de Riga",
+   "image": "House of Blackheads and St. Peter's Church Tower, Riga, Latvia - Diliff.jpg",
+   "description": "La maison des Têtes noires (Melngalvju nams en letton, Schwarzhäupterhaus en allemand) est une célèbre maison médiévale située à Riga, capitale de la Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q830319",
+   "name": "Tour TV Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.92396,
+   "lon": 24.13703,
+   "langs": 34,
+   "stars": 3,
+   "type": "tour tv riga",
+   "wikidataDescription": "",
+   "frwiki": "Tour TV Riga",
+   "image": "Skylines of Riga by Nasta Faley.jpg",
+   "description": "La tour TV et radio de Riga (Rīgas radio un televīzijas tornis) à Riga, Lettonie, est la plus grande structure des pays baltes et même de l’Union européenne. Elle a été construite entre 1979 et 1986. La tour commença à émettre en 1986.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1370465",
+   "name": "Musée national des arts de Lettonie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 56.95578,
+   "lon": 24.11312,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée national des arts de lettonie",
+   "wikidataDescription": "",
+   "frwiki": "Musée national des arts de Lettonie",
+   "image": "Buildings in riga 04.jpg",
+   "description": "Le musée national des arts de Lettonie (en letton : Latvijas Nacionālais mākslas muzejs) présente la plus riche collection d'art national de Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q654904",
+   "name": "Cathédrale Saint-Jacques de Riga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.95083,
+   "lon": 24.10472,
+   "langs": 26,
+   "stars": 2,
+   "type": "cathédrale saint-jacques de riga",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Jacques de Riga",
+   "image": "Riga - Sv. Jēkaba Katedrāles - panoramio.jpg",
+   "description": "La cathédrale Saint-Jacques (en letton : Rīgas Svētā Jēkaba katedrāle) est la cathédrale catholique de l'archidiocèse de Riga construite dans le quartier du Vieux Riga à Riga en Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1586390",
+   "name": "Musée de l'occupation de la Lettonie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 56.94709,
+   "lon": 24.10636,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée | musée de l'occupation de la lettonie",
+   "wikidataDescription": "musée à Riga, Lettonie",
+   "frwiki": "Musée de l'occupation de la Lettonie",
+   "image": "Latvijas Okupācijas muzejs.png",
+   "description": "Le Musée de l'occupation de la Lettonie (letton : Latvijas Okupācijas muzejs) est un musée et un établissement d'enseignement historique situé à Riga, en Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q282196",
+   "name": "Trois Frères",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95033,
+   "lon": 24.10428,
+   "langs": 21,
+   "stars": 2,
+   "type": "ensemble de trois bâtiments | trois frères",
+   "wikidataDescription": "ensemble de trois bâtiments à Riga",
+   "frwiki": "Trois Frères (Riga)",
+   "image": "TrzechBraci.jpg",
+   "description": "Les Trois Frères (Trīs brāļi en letton) sont trois immeubles de Riga, en Lettonie. Il s'agit du complexe d'habitation le plus ancien de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1550015",
+   "name": "Cathédrale de la Nativité de Riga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.95391,
+   "lon": 24.11554,
+   "langs": 20,
+   "stars": 2,
+   "type": "cathédrale de la nativité de riga",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de la Nativité de Riga",
+   "image": "Catedral de la Natividad de Cristo, Riga, Letonia, 2012-08-07, DD 03.JPG",
+   "description": "La cathédrale de la Nativité (en letton : Rīgas Kristus Piedzimšanas pareizticīgo katedrāle) à Riga en Lettonie est la cathédrale orthodoxe du diocèse (ou éparchie). Elle est vouée à la Nativité du Seigneur. Elle se trouve au bord du parc de l'Esplanade.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q190670",
+   "name": "Marché central de Riga",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 56.94371,
+   "lon": 24.1149,
+   "langs": 19,
+   "stars": 2,
+   "type": "marché | marché central de riga",
+   "wikidataDescription": "marché en Lettonie",
+   "frwiki": "Marché central de Riga",
+   "image": "Riga Central Market Hall.jpg",
+   "description": "Le marché central de Riga (en letton : Rīgas Centrāltirgus) est situé à Riga en Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q317508",
+   "name": "Pont Vanšu",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95111,
+   "lon": 24.09528,
+   "langs": 18,
+   "stars": 2,
+   "type": "pont | pont vanšu",
+   "wikidataDescription": "pont en Lettonie",
+   "frwiki": "Pont Vanšu (Rīga)",
+   "image": "Рига (Латвия) Вантовый мост - panoramio (2).jpg",
+   "description": "Le pont Vanšu (en letton : Vanšu tilts) anciennement pont Gorki (en letton : Gorkija tilts) est un pont qui traverse la rivière Daugava à Riga, capitale de la Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q186097",
+   "name": "Tour Poudrière de Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95125,
+   "lon": 24.10867,
+   "langs": 18,
+   "stars": 2,
+   "type": "tour | tour poudrière de riga",
+   "wikidataDescription": "tour",
+   "frwiki": "Tour Poudrière de Riga",
+   "image": "Torre del Polvorín, Riga, Letonia, 2012-08-07, DD 01.JPG",
+   "description": "La Tour Poudrière (en letton : Pulvertornis) de Riga, en Lettonie, est située dans le centre historique de la ville. Elle faisait à l'origine partie du système défensif de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1846214",
+   "name": "Synagogue de Riga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.94583,
+   "lon": 24.11056,
+   "langs": 17,
+   "stars": 2,
+   "type": "synagogue de riga",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue de Riga",
+   "image": "5-Riga Syna-DSC04895.JPG",
+   "description": "La synagogue de Riga ou synagogue Peitav (en letton: Peitavas iela), située 6-8 rue Peitavas à Riga, en Lettonie, est la seule synagogue de Riga ayant échappé à la destruction pendant les périodes d'occupation nazie puis soviétiques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2533242",
+   "name": "Maison du Chat",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.95018,
+   "lon": 24.10885,
+   "langs": 14,
+   "stars": 2,
+   "type": "maison du chat",
+   "wikidataDescription": "",
+   "frwiki": "Maison du Chat",
+   "image": "Building in Riga 4.JPG",
+   "description": "La maison du Chat (en letton : Kaķu nams) est un immeuble réalisé à Riga en Lettonie en 1909 par l'architecte Friedrich Scheffel comprenant des éléments du style Art nouveau.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2568547",
+   "name": "Église Saint-Jean de Riga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 56.94752,
+   "lon": 24.11081,
+   "langs": 14,
+   "stars": 2,
+   "type": "église évangélique-luthérienne de riga | église saint-jean de riga",
+   "wikidataDescription": "église évangélique-luthérienne de Riga",
+   "frwiki": "Église Saint-Jean de Riga",
+   "image": "St John's, Riga.jpg",
+   "description": "L'église Saint-Jean (en letton : Svētā Jāņa baznīca; en allemand : Johanneskirche) est une église évangélique-luthérienne de Riga, capitale de la Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2564167",
+   "name": "Cimetière boisé de Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.98722,
+   "lon": 24.14944,
+   "langs": 13,
+   "stars": 2,
+   "type": "cimetière | cimetière boisé de riga",
+   "wikidataDescription": "cimetière à Riga en Lettonie",
+   "frwiki": "Cimetière boisé de Riga",
+   "image": "J. Chakstes piemineklis.JPG",
+   "description": "Le cimetière boisé de Riga (en letton : Rīgas Meža kapi) est un cimetière boisé au nord de Riga, capitale de Lettonie. Il se situe entre les voisinages de Mežaparks et Čiekurkalns. Son territoire est divisé en deux sections et mesure 85 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954623",
+   "name": "Musée des arts étrangers",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 56.94995,
+   "lon": 24.10509,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'art | musée des arts étrangers",
+   "wikidataDescription": "musée d'art en Lettonie",
+   "frwiki": "Musée des arts étrangers",
+   "image": "Rīgas birža.jpg",
+   "description": "Le musée de la bourse de Riga (en letton : Mākslas muzejs Rīgas Birža, en anglais : Art Museum Riga Bourse) abrite les collections d'art étranger. Entre 1920 (date de son ouverture) jusqu'en 2011, il est situé dans l'aile sud du château de Riga.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4394568",
+   "name": "Théâtre russe de Riga",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 56.94895,
+   "lon": 24.10966,
+   "langs": 13,
+   "stars": 2,
+   "type": "théâtre russe de riga",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre russe de Riga",
+   "image": "Russisches Theater in Riga 2018.jpg",
+   "description": "Le théâtre russe de Riga ou théâtre russe Michael Tchekhov (en letton : Mihaila Čehova Rīgas Krievu teātris) est un théâtre à Riga en Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q458599",
+   "name": "Palais de la Culture et de la Science",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.94306,
+   "lon": 24.12194,
+   "langs": 12,
+   "stars": 2,
+   "type": "palais de la culture et de la science",
+   "wikidataDescription": "",
+   "frwiki": "Palais de la Culture et de la Science (Riga)",
+   "image": "Вид на академию - panoramio.jpg",
+   "description": "Le Palais de la Culture et de la Science est un gratte-ciel de 107,6 mètres édifié à Riga entre 1951 et 1958 qui abrite l'Académie des sciences de Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1854781",
+   "name": "Jardin de Wöhrmann",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 56.95172,
+   "lon": 24.11859,
+   "langs": 11,
+   "stars": 2,
+   "type": "jardin de wöhrmann",
+   "wikidataDescription": "",
+   "frwiki": "Jardin de Wöhrmann",
+   "image": "Vērmanes dārzs ziemā, skats no augšas.jpg",
+   "description": "Le jardin de Wöhrmann (en letton : Vērmanes dārzs, en allemand : Wöhrmanns Garten ou Wöhrmmanscher Park) est le jardin public le plus ancien de Riga en Lettonie. Le jardin est délimité par les rues Tērbatas, Elizabetes, Krišjāņa Barona et Merķeļa.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2041341",
+   "name": "Pont de pierre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.94472,
+   "lon": 24.10139,
+   "langs": 11,
+   "stars": 2,
+   "type": "pont | pont de pierre",
+   "wikidataDescription": "pont situé à Riga en Lettonie",
+   "frwiki": "Pont de pierre (Riga)",
+   "image": "Riga akmens tilts stone bridge.jpg",
+   "description": "Le pont de pierre (en letton : Akmens tilts) est un pont qui traverse le fleuve Daugava à Riga, capitale de la Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2041385",
+   "name": "Pont ferroviaire de Riga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 56.94222,
+   "lon": 24.10667,
+   "langs": 10,
+   "stars": 2,
+   "type": "pont | pont ferroviaire de riga",
+   "wikidataDescription": "pont situé en Lettonie",
+   "frwiki": "Pont ferroviaire de Riga",
+   "image": "Riga-Blick von Petrikirche03.jpg",
+   "description": "Le pont ferroviaire (en letton : Dzelzceļa tilts) est un pont qui traverse la rivière Daugava à Riga, capitale de la Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2917011",
+   "name": "Jardin botanique de l'Université de Lettonie",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 56.95118,
+   "lon": 24.05989,
+   "langs": 9,
+   "stars": 2,
+   "type": "jardin botanique | jardin botanique de l'université de lettonie",
+   "wikidataDescription": "Jardin botanique situé à Riga, Lettonie. Il dépend de l'Université de Lettonie.",
+   "frwiki": "Jardin botanique de l'Université de Lettonie",
+   "image": "Botāniskais dārzs - panoramio.jpg",
+   "description": "Le Jardin botanique de l'Université de Lettonie (letton : Latvijas Universitātes botāniskais dārzs) est un jardin botanique établi au sein de l'Université de Lettonie. Il est situé sur la rive gauche de la Daugava à Riga en Lettonie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4306301",
+   "name": "Musée de l'histoire ferroviaire letton",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 56.9409,
+   "lon": 24.0945,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | musée de l'histoire ferroviaire letton",
+   "wikidataDescription": "musée à Riga, Lettonie",
+   "frwiki": "Musée de l'histoire ferroviaire letton",
+   "image": "Rail Museum, Riga, Latvia.jpg",
+   "description": "Le musée de l'histoire du chemin de fer letton (letton : Latvijas dzelzceļa vēstures muzejs) est une institution se trouvant à Riga des chemins de fer lettons.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4345252",
+   "name": "Parc de la Victoire",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 56.93944,
+   "lon": 24.08528,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc public | parc de la victoire",
+   "wikidataDescription": "parc public à Riga en Lettonie",
+   "frwiki": "Parc de la Victoire (Riga)",
+   "image": "Pavasaris uzvaras parka - panoramio.jpg",
+   "description": "Le Parc de la Victoire (en letton : Uzvaras parks) est un parc de Riga, capitale de la Lettonie. Il se trouve sur la rive gauche du fleuve Daugava, le long du boulevard Aleksandra Grīna bulvāris dans le voisinage d'Āgenskalns.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4345233",
+   "name": "Parc Kronvald",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 56.95694,
+   "lon": 24.105,
+   "langs": 7,
+   "stars": 2,
+   "type": "parc | parc kronvald",
+   "wikidataDescription": "parc à Riga, Lettonie",
+   "frwiki": "Parc Kronvald",
+   "image": "Centrs, Centra rajons, Rīga, Latvia - panoramio (199).jpg",
+   "description": "Le parc Kronvald (letton : Kronvalda parks) est un parc public du centre de Riga en Lettonie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q945592",
+   "name": "Latvijas Televīzija",
+   "langs": 34,
+   "why": "type non retenu (compagnie nationale de télévision de lettonie | latvijas tel)"
+  },
+  {
+   "qid": "Q687709",
+   "name": "Banque de Lettonie",
+   "langs": 32,
+   "why": "type non retenu (banque centrale | banque de lettonie)"
+  },
+  {
+   "qid": "Q641234",
+   "name": "Riga Arena",
+   "langs": 31,
+   "why": "type non retenu (riga arena)"
+  },
+  {
+   "qid": "Q692623",
+   "name": "Rajons de Riga",
+   "langs": 29,
+   "why": "type non retenu (rajons de riga)"
+  },
+  {
+   "qid": "Q81243",
+   "name": "Rīgas autobusu fabrika",
+   "langs": 28,
+   "why": "type non retenu (ancien constructeur automobile | rīgas autobusu fabrika)"
+  },
+  {
+   "qid": "Q1615464",
+   "name": "Académie des sciences de Lettonie",
+   "langs": 27,
+   "why": "type non retenu (académie des sciences de lettonie)"
+  },
+  {
+   "qid": "Q1991540",
+   "name": "Duché de Courlande et Sémigalle",
+   "langs": 26,
+   "why": "type non retenu (état-client de l'empire allemand éphémère | duché de courlan)"
+  },
+  {
+   "qid": "Q15220536",
+   "name": "Effondrement d'un supermarché à Riga",
+   "langs": 25,
+   "why": "type non retenu (effondrement d'un supermarché à riga)"
+  },
+  {
+   "qid": "Q1512969",
+   "name": "Valsts Elektrotehniskā Fabrika",
+   "langs": 23,
+   "why": "type non retenu (valsts elektrotehniskā fabrika)"
+  },
+  {
+   "qid": "Q987175",
+   "name": "Mārupe",
+   "langs": 23,
+   "why": "type non retenu (ville de lettonie | mārupe)"
+  },
+  {
+   "qid": "Q1807092",
+   "name": "Latvijas Radio",
+   "langs": 22,
+   "why": "type non retenu (radio publique lettone | latvijas radio)"
+  },
+  {
+   "qid": "Q697912",
+   "name": "Camp de concentration de Riga-Kaiserwald",
+   "langs": 21,
+   "why": "type non retenu (camp de concentration | camp de concentration de riga-kaiser)"
+  },
+  {
+   "qid": "Q698342",
+   "name": "Ghetto de Riga",
+   "langs": 21,
+   "why": "type non retenu (ghetto de riga)"
+  },
+  {
+   "qid": "Q32969",
+   "name": "Skonto Arena",
+   "langs": 20,
+   "why": "type non retenu (skonto arena)"
+  },
+  {
+   "qid": "Q2660080",
+   "name": "Gare centrale de Riga",
+   "langs": 20,
+   "why": "type non retenu (principale gare ferroviaire lettone | gare centrale de riga)"
+  },
+  {
+   "qid": "Q2071602",
+   "name": "Grindeks",
+   "langs": 19,
+   "why": "type non retenu (grindeks)"
+  },
+  {
+   "qid": "Q16355736",
+   "name": "Maison de la Noble Corporation de Livonie",
+   "langs": 17,
+   "why": "type non retenu (maison de la noble corporation de livonie)"
+  },
+  {
+   "qid": "Q3736450",
+   "name": "Latvenergo",
+   "langs": 16,
+   "why": "type non retenu (entreprise publique d'électricité appartenant | latvenergo)"
+  },
+  {
+   "qid": "Q1926523",
+   "name": "Mežaparks",
+   "langs": 16,
+   "why": "type non retenu (mežaparks)"
+  },
+  {
+   "qid": "Q826133",
+   "name": "Bataille de Daugava",
+   "langs": 15,
+   "why": "type non retenu (bataille de la grande guerre du nord | bataille de daugava)"
+  },
+  {
+   "qid": "Q2595448",
+   "name": "Zaķusala",
+   "langs": 14,
+   "why": "type non retenu (zaķusala)"
+  },
+  {
+   "qid": "Q344625",
+   "name": "Ķīpsala",
+   "langs": 14,
+   "why": "type non retenu (ķīpsala)"
+  },
+  {
+   "qid": "Q2577054",
+   "name": "Monument aux libérateurs de Riga et de la Lettonie soviétique des envahisseurs fascistes",
+   "langs": 14,
+   "why": "relu à la main : démoli en 2022"
+  },
+  {
+   "qid": "Q6541959",
+   "name": "Zunda Towers",
+   "langs": 14,
+   "why": "relu à la main : tours d’habitation et de bureaux, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q48788",
+   "name": "Rīgas Valsts 1. ģimnāzija",
+   "langs": 13,
+   "why": "type non retenu (rīgas valsts 1. ģimnāzija)"
+  },
+  {
+   "qid": "Q3133469",
+   "name": "Latvijas Balzams",
+   "langs": 13,
+   "why": "type non retenu (entreprise de distillation et distribution de vins lettonne )"
+  },
+  {
+   "qid": "Q4269916",
+   "name": "Lucavsala",
+   "langs": 13,
+   "why": "type non retenu (lucavsala)"
+  },
+  {
+   "qid": "Q60851537",
+   "name": "Joom",
+   "langs": 13,
+   "why": "type non retenu (application de commerce électronique | joom)"
+  },
+  {
+   "qid": "Q1388229",
+   "name": "Maskavas forštate",
+   "langs": 13,
+   "why": "type non retenu (maskavas forštate)"
+  },
+  {
+   "qid": "Q1993731",
+   "name": "Iļģuciems",
+   "langs": 13,
+   "why": "relu à la main : quartier d’habitation, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2632576",
+   "name": "Āgenskalns",
+   "langs": 12,
+   "why": "type non retenu (apkaime de riga | āgenskalns)"
+  },
+  {
+   "qid": "Q3122077",
+   "name": "Sommet de l'OTAN de 2006",
+   "langs": 11,
+   "why": "type non retenu (sommet de l'otan de 2006)"
+  },
+  {
+   "qid": "Q595785",
+   "name": "Siège de Riga",
+   "langs": 11,
+   "why": "type non retenu (siège de riga)"
+  },
+  {
+   "qid": "Q1972870",
+   "name": "Čiekurkalns",
+   "langs": 11,
+   "why": "type non retenu (čiekurkalns)"
+  },
+  {
+   "qid": "Q1976899",
+   "name": "Imanta",
+   "langs": 11,
+   "why": "type non retenu (imanta)"
+  },
+  {
+   "qid": "Q2034327",
+   "name": "Clinique Paula Stradins de l'hôpital universitaire",
+   "langs": 10,
+   "why": "type non retenu (hôpital | clinique paula stradins de l'hôpital universitaire)"
+  },
+  {
+   "qid": "Q2047201",
+   "name": "Zolitūde",
+   "langs": 10,
+   "why": "type non retenu (zolitūde)"
+  },
+  {
+   "qid": "Q4993616",
+   "name": "Dzirciems",
+   "langs": 10,
+   "why": "type non retenu (dzirciems)"
+  },
+  {
+   "qid": "Q2987047",
+   "name": "Siège de la Swedbank",
+   "langs": 10,
+   "why": "type non retenu (siège de la swedbank)"
+  },
+  {
+   "qid": "Q2394313",
+   "name": "Torņakalns",
+   "langs": 9,
+   "why": "type non retenu (voisinage de riga | torņakalns)"
+  },
+  {
+   "qid": "Q815200",
+   "name": "Siège de Riga",
+   "langs": 9,
+   "why": "type non retenu (22 février 1700 | siège de riga)"
+  },
+  {
+   "qid": "Q2640447",
+   "name": "Banlieue de Latgale",
+   "langs": 9,
+   "why": "type non retenu (banlieue de latgale)"
+  },
+  {
+   "qid": "Q4394566",
+   "name": "Terminal de passagers de Riga",
+   "langs": 9,
+   "why": "type non retenu (terminal de passagers de riga)"
+  },
+  {
+   "qid": "Q2394234",
+   "name": "Sarkandaugava",
+   "langs": 9,
+   "why": "type non retenu (quartier de riga | sarkandaugava)"
+  },
+  {
+   "qid": "Q7577344",
+   "name": "Spilve",
+   "langs": 9,
+   "why": "type non retenu (spilve)"
+  },
+  {
+   "qid": "Q2336005",
+   "name": "Gare de Zasulauks",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire lettone | gare de zasulauks)"
+  },
+  {
+   "qid": "Q1971343",
+   "name": "Ķengarags",
+   "langs": 9,
+   "why": "type non retenu (ķengarags)"
+  },
+  {
+   "qid": "Q1978424",
+   "name": "Ziepniekkalns",
+   "langs": 8,
+   "why": "type non retenu (ziepniekkalns)"
+  },
+  {
+   "qid": "Q2632132",
+   "name": "Banlieue de Zemgale",
+   "langs": 8,
+   "why": "type non retenu (division administrative de riga | banlieue de zemgale)"
+  },
+  {
+   "qid": "Q4247168",
+   "name": "Kundziņsala",
+   "langs": 8,
+   "why": "type non retenu (kundziņsala)"
+  },
+  {
+   "qid": "Q3315274",
+   "name": "Ministère de la Défense",
+   "langs": 8,
+   "why": "type non retenu (ministère de la défense)"
+  },
+  {
+   "qid": "Q4829378",
+   "name": "Avoti",
+   "langs": 8,
+   "why": "type non retenu (avoti)"
+  },
+  {
+   "qid": "Q1974349",
+   "name": "Purvciems",
+   "langs": 8,
+   "why": "type non retenu (purvciems)"
+  },
+  {
+   "qid": "Q3625542",
+   "name": "Dārzciems",
+   "langs": 8,
+   "why": "type non retenu (dārzciems)"
+  },
+  {
+   "qid": "Q2385786",
+   "name": "Pļavnieki",
+   "langs": 8,
+   "why": "type non retenu (pļavnieki)"
+  },
+  {
+   "qid": "Q4992826",
+   "name": "Pleskodāle",
+   "langs": 8,
+   "why": "type non retenu (quartier de riga | pleskodāle)"
+  },
+  {
+   "qid": "Q1986080",
+   "name": "Zasulauks",
+   "langs": 8,
+   "why": "type non retenu (quartier | zasulauks)"
+  },
+  {
+   "qid": "Q2498125",
+   "name": "Pont Salu",
+   "langs": 8,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q4534162",
+   "name": "Pont du Sud",
+   "langs": 8,
+   "why": "relu à la main : Pont du Sud de Riga : pont de voie rapide"
+  },
+  {
+   "qid": "Q2085553",
+   "name": "Bišumuiža",
+   "langs": 7,
+   "why": "type non retenu (bišumuiža)"
+  },
+  {
+   "qid": "Q2560805",
+   "name": "District central",
+   "langs": 7,
+   "why": "type non retenu (district central)"
+  },
+  {
+   "qid": "Q1974788",
+   "name": "Teika",
+   "langs": 7,
+   "why": "type non retenu (teika)"
+  },
+  {
+   "qid": "Q4390837",
+   "name": "Hôtel de ville de Riga",
+   "langs": 7,
+   "why": "type non retenu (mairie de la capitale lettone | hôtel de ville de riga)"
+  },
+  {
+   "qid": "Q4904609",
+   "name": "Bieriņi",
+   "langs": 7,
+   "why": "type non retenu (bieriņi)"
+  },
+  {
+   "qid": "Q4394562",
+   "name": "Gare routière internationale de Riga",
+   "langs": 7,
+   "why": "type non retenu (gare routière internationale de riga)"
+  },
+  {
+   "qid": "Q4993603",
+   "name": "Šampēteris",
+   "langs": 7,
+   "why": "type non retenu (šampēteris)"
+  },
+  {
+   "qid": "Q4813157",
+   "name": "Atgāzene",
+   "langs": 6,
+   "why": "type non retenu (atgāzene)"
+  },
+  {
+   "qid": "Q7403689",
+   "name": "Salas",
+   "langs": 6,
+   "why": "type non retenu (salas)"
+  },
+  {
+   "qid": "Q2369297",
+   "name": "Banlieue de Vidzeme",
+   "langs": 6,
+   "why": "type non retenu (banlieue de vidzeme)"
+  },
+  {
+   "qid": "Q4149523",
+   "name": "Grīziņkalns",
+   "langs": 6,
+   "why": "type non retenu (grīziņkalns)"
+  },
+  {
+   "qid": "Q2329864",
+   "name": "Gare de Zemitāni",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire lettone | gare de zemitāni)"
+  },
+  {
+   "qid": "Q2329807",
+   "name": "Gare de Brasa",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire lettone | gare de brasa)"
+  },
+  {
+   "qid": "Q6866808",
+   "name": "Ministère des Affaires économiques",
+   "langs": 6,
+   "why": "type non retenu (ministère letton | ministère des affaires économiques)"
+  },
+  {
+   "qid": "Q16866868",
+   "name": "Pētersala-Andrejsala",
+   "langs": 6,
+   "why": "type non retenu (pētersala-andrejsala)"
+  },
+  {
+   "qid": "Q4957753",
+   "name": "Brasa",
+   "langs": 6,
+   "why": "type non retenu (quartier de riga | brasa)"
+  },
+  {
+   "qid": "Q7533949",
+   "name": "Skanste",
+   "langs": 6,
+   "why": "type non retenu (skanste)"
+  },
+  {
+   "qid": "Q4343325",
+   "name": "Statue de Pouchkine à Riga",
+   "langs": 6,
+   "why": "relu à la main : retirée en 2023"
+  }
+ ]
+}
