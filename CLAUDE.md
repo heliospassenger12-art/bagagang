@@ -336,8 +336,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
   `inspiration.json` (photo = fiche Wikidata, créditée ; sans photo sûre, icône) : ne pas l'éditer à la main.
-  « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) ;
-  « Créer un voyage ici » ouvre `/trip/new?destination=…` (destination remplie, modifiable).
+  « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) :
+  UN seul bouton « Créer un voyage » en haut, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
+  une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).
 
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 

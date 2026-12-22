@@ -41,13 +41,13 @@ export function NewTripScreen() {
   // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
   const profile = useMyProfile(me?.id);
   const signedIn = useSyncState((state) => state.accountUserId !== null);
-  // « Créer un voyage ici » (Où partir ?) : la destination arrive déjà remplie, elle reste modifiable.
+  // « Créer un voyage » (Mes idées de voyage) : la destination arrive déjà remplie, elle reste modifiable.
   const { destination: wantedDestination } = useLocalSearchParams<{ destination?: string }>();
   const initialValues = useMemo(
     () => {
       if (!me) return null;
       const values = defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), !signedIn);
-      const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 80) : '';
+      const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 160) : '';
       return destination ? { ...values, destination } : values;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps

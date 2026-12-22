@@ -62,3 +62,35 @@ export function withInspiration(likedIds: readonly string[], id: string, liked: 
 export function likedCount(theme: InspirationTheme, likedIds: readonly string[]): number {
   return theme.destinations.filter((destination) => likedIds.includes(destination.id)).length;
 }
+
+/** Au plus tant d'idées dans UN voyage : au-delà, ce n'est plus un voyage mais une liste. */
+export const MAX_IDEAS_PER_TRIP = 5;
+
+/**
+ * Coche ou décoche une idée pour le voyage à créer (l'ordre des coches = l'ordre des étapes).
+ * Renvoie `null` quand on veut en cocher une de plus que `MAX_IDEAS_PER_TRIP`.
+ */
+export function toggleTripIdea(picked: readonly string[], id: string): string[] | null {
+  if (picked.includes(id)) return picked.filter((value) => value !== id);
+  if (picked.length >= MAX_IDEAS_PER_TRIP) return null;
+  return [...picked, id];
+}
+
+/** Les idées cochées qui existent encore dans « Mes idées », dans l'ordre où elles ont été cochées. */
+export function pickedIdeas(ideas: readonly InspirationDestination[], picked: readonly string[]): InspirationDestination[] {
+  const list: InspirationDestination[] = [];
+  for (const id of picked) {
+    const found = ideas.find((destination) => destination.id === id);
+    if (found && !list.includes(found)) list.push(found);
+  }
+  return list.slice(0, MAX_IDEAS_PER_TRIP);
+}
+
+/** Destination du voyage créé depuis les idées cochées : « Tromsø », « Tromsø, Îles Lofoten »… */
+export function tripDestinationFor(destinations: readonly InspirationDestination[]): string {
+  return destinations
+    .slice(0, MAX_IDEAS_PER_TRIP)
+    .map((destination) => destination.name.trim())
+    .filter(Boolean)
+    .join(', ');
+}
