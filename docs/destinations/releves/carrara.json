@@ -1,0 +1,198 @@
+{
+ "key": "carrara",
+ "name": "Massa et Carrare",
+ "aliases": [
+  "carrare",
+  "carrara",
+  "massa"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  44.0833,
+  10.1
+ ],
+ "wikidata": "Q13372",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q579763",
+   "name": "Luna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.064,
+   "lon": 10.017,
+   "langs": 18,
+   "stars": 2,
+   "type": "frazione | site archéologique | colonie romaine",
+   "wikidataDescription": "hameau italien",
+   "frwiki": "Luna (Étrurie)",
+   "image": "Vista sull'area archeologica e il museo dell'antica città di Luni.jpg",
+   "description": "Luna est le nom d'une ancienne ville de Ligurie, au sud-est de la moderne Sarzana, sur le lieu aujourd'hui de Luni antica (« le Luna antique »).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q379422",
+   "name": "Cathédrale de Massa",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.038,
+   "lon": 10.1442,
+   "langs": 11,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Massa",
+   "image": "Massa, duomo, esterno, facciata 00,0.jpg",
+   "description": "La cathédrale de Massa est une église catholique romaine de Massa, en Italie. Il s'agit de la cathédrale du diocèse de Massa Carrare-Pontremoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3716338",
+   "name": "Dôme de Carrare",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.08,
+   "lon": 10.0994,
+   "langs": 9,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "",
+   "frwiki": "Dôme de Carrare",
+   "image": "Carrara, duomo, esterno 02.jpg",
+   "description": "Le dôme de Carrare (en italien : Duomo di Carrara ou Insigne Collegiata Abbazia Mitrata di Sant'Andrea Apostolo) est la cathédrale catholique de la ville de Carrare, dans la province de Massa-Carrara et du diocèse de Massa Carrara-Pontremoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3662332",
+   "name": "Château Malaspina",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.13567,
+   "lon": 10.02118,
+   "langs": 3,
+   "stars": 2,
+   "type": "château fort | musée | maison-musée | musée religieux | bâtiment militaire muséal",
+   "wikidataDescription": "château en Toscane",
+   "frwiki": "Château Malaspina (Fosdinovo)",
+   "image": "Fosdinovo-castello Malaspina1.JPG",
+   "description": "Le château Malaspina (en italien : Castello Malaspina), est un ancien château fortifié qui est situé dans la commune de Fosdinovo, dans la province de Massa-Carrara en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6741375",
+   "name": "Forteresse Malaspina",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.03335,
+   "lon": 10.14549,
+   "langs": 3,
+   "stars": 2,
+   "type": "rocca | musée | bâtiment militaire muséal | parc historique muséal | musée ethnographique | musée d'un organisme public ",
+   "wikidataDescription": "fortification en Toscane",
+   "frwiki": "Forteresse Malaspina",
+   "image": "Massa-panorama rocca Malaspina.jpg",
+   "description": "La Forteresse Malaspina (en italien : Rocca Malaspina ou Castello Malaspina), est une fortification d'origine médiévale qui, grâce à sa position privilégiée, domine la ville de Massa, située dans la province de Massa-Carrara en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3889963",
+   "name": "Palais Cybo-Malaspina",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.07847,
+   "lon": 10.09964,
+   "langs": 3,
+   "stars": 2,
+   "type": "palais | château fort",
+   "wikidataDescription": "château en Toscane",
+   "frwiki": "Palais Cybo-Malaspina",
+   "image": "Académie Beaux Arts - Carrare (IT52) - 2022-08-28 - 6.jpg",
+   "description": "Le palais Cybo-Malaspina (en italien : Palazzo Cybo Malaspina ou Palazzo Ducale), ancien château, est un bâtiment historique de Carrare, dans la province de Massa-Carrara en Toscane. Aujourd'hui, il abrite l'Académie des Beaux-Arts.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q13370",
+   "name": "Massa",
+   "langs": 78,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q52234",
+   "name": "Fosdinovo",
+   "langs": 61,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q52236",
+   "name": "Montignoso",
+   "langs": 58,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q270091",
+   "name": "Castelnuovo Magra",
+   "langs": 52,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q270220",
+   "name": "Ortonovo",
+   "langs": 50,
+   "why": "type non retenu (commune éparse)"
+  },
+  {
+   "qid": "Q622309",
+   "name": "Alpes apuanes",
+   "langs": 24,
+   "why": "type non retenu (chaîne de montagnes)"
+  },
+  {
+   "qid": "Q692549",
+   "name": "Magra",
+   "langs": 23,
+   "why": "type non retenu (fleuve ou rivière)"
+  },
+  {
+   "qid": "Q861824",
+   "name": "Colonnata",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3604016",
+   "name": "Académie des beaux-arts de Carrare",
+   "langs": 7,
+   "why": "type non retenu (académie des arts | archives)"
+  },
+  {
+   "qid": "Q3322572",
+   "name": "Monte Sagro",
+   "langs": 6,
+   "why": "type non retenu (montagne)"
+  }
+ ]
+}

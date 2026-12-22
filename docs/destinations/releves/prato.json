@@ -1,0 +1,139 @@
+{
+ "key": "prato",
+ "name": "Prato",
+ "aliases": [
+  "prato"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.88,
+  11.0983
+ ],
+ "wikidata": "Q13377",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1236622",
+   "name": "Cathédrale de Prato",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.88194,
+   "lon": 11.09778,
+   "langs": 15,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure | église",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Prato",
+   "image": "Piazza del Duomo e Cattedrale Santo Stefano Prato.jpg",
+   "description": "La cathédrale de Prato ou cathédrale Saint-Étienne (en italien : cattedrale di Santo Stefano) est le Duomo de la ville de Prato dans le nord de la Toscane, en Italie. Elle est la cathédrale du diocèse de Prato.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1089361",
+   "name": "Château de l'Empereur",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.87888,
+   "lon": 11.09866,
+   "langs": 8,
+   "stars": 2,
+   "type": "château fort | musée | bâtiment militaire muséal | parc historique muséal | musée d'un organisme public",
+   "wikidataDescription": "château à Prato",
+   "frwiki": "Château de l'Empereur",
+   "image": "Prato, Castello dell'imperatore, da S-E.jpg",
+   "description": "Le château de l'Empereur (en italien, Castello dell'Imperatore) est un château de style souabe du XIIIe siècle situé à Prato (10 km de Florence) en Toscane (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1248706",
+   "name": "Sanctuaire Notre-Dame-du-Lys",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.88,
+   "lon": 11.09833,
+   "langs": 8,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église à Prato en Italie",
+   "frwiki": "Sanctuaire Notre-Dame-du-Lys de Prato",
+   "image": "Madonna del Giglio sanctuary 3.jpg",
+   "description": "Le sanctuaire Notre-Dame-du-Lys (en italien : Santuario di Nostra Signora del Giglio, en lombard : Santüari d'la Madóna del Gìgliu) est une église du XVIIe siècle située sur le territoire de la commune de Prato, dans la province de Prato en Toscane, en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q830233",
+   "name": "Museo della Deportazione e Resistenza",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.92317,
+   "lon": 11.09251,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | musée militaire | musée historique | fondation | musée privé",
+   "wikidataDescription": "musée à Prato, Italie",
+   "frwiki": "Museo della Deportazione",
+   "image": "Museo della Deportazione 3.JPG",
+   "description": "Le Museo e Centro di Documentazione della Deportazione e Resistenza (« musée et centre de documentation de la Déportation et de la Résistance italienne ») est un musée à Prato, en Italie, consacré à l'histoire du fascisme, son apparition et son arrivée au…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2946179",
+   "name": "Centro per l'arte contemporanea Luigi Pecci",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.86103,
+   "lon": 11.10893,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée d'art | musée didactique | archives",
+   "wikidataDescription": "musée de Prato (Florence)",
+   "frwiki": "Centro per l'arte contemporanea Luigi Pecci",
+   "image": "Raggi di luce riflessi.jpg",
+   "description": "Le Centro per l'arte contemporanea Luigi Pecci ( Centre pour l'art contemporain Luigi-Pecci) de Prato près de Florence est le plus important musée d'art contemporain en Toscane et un centre majeur de cet art en Italie et en Europe.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16250",
+   "name": "province de Prato",
+   "langs": 74,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q1714149",
+   "name": "Basilique Santa Maria delle Carceri de Prato",
+   "langs": 13,
+   "why": "doublon de Cathédrale de Prato"
+  },
+  {
+   "qid": "Q3461031",
+   "name": "Sacro Cingolo",
+   "langs": 9,
+   "why": "type non retenu (relique mariale | ceinture)"
+  },
+  {
+   "qid": "Q1137501",
+   "name": "Chaire de Prato",
+   "langs": 5,
+   "why": "type non retenu (chaire à prêcher | sculpture)"
+  }
+ ]
+}

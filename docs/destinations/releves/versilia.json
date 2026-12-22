@@ -1,0 +1,200 @@
+{
+ "key": "versilia",
+ "name": "Viareggio et la Versilia",
+ "aliases": [
+  "viareggio",
+  "versilia",
+  "forte dei marmi",
+  "pietrasanta"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.8667,
+  10.2333
+ ],
+ "wikidata": "Q221377",
+ "radiusKm": 14,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1236114",
+   "name": "Lac Massaciuccoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.83333,
+   "lon": 10.33333,
+   "langs": 10,
+   "stars": 2,
+   "type": "lac",
+   "wikidataDescription": "lac italien",
+   "frwiki": "Lac de Massaciuccoli",
+   "image": "Massaciuccoli lake overview.jpg",
+   "description": "Le lac de Massaciuccoli (italien : lago di Massaciuccoli) est un lac de la province de Lucques, dans la région Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3716379",
+   "name": "Cathédrale de Pietrasanta",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.95707,
+   "lon": 10.2321,
+   "langs": 7,
+   "stars": 2,
+   "type": "cathédrale | église",
+   "wikidataDescription": "édifice religieux construit à Pietrasanta en Toscane entre 1223 et 1453",
+   "frwiki": "Cathédrale de Pietrasanta",
+   "image": "Pietrasanta Duomo.jpg",
+   "description": "La cathédrale de Pietrasanta, dite San Martino, Duomo di Pietrasanta ou Collegiata di San Martino, est un édifice religieux construit à Pietrasanta en Toscane entre 1223 et 1453.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4012446",
+   "name": "Villa Puccini",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.83251,
+   "lon": 10.30605,
+   "langs": 4,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Puccini",
+   "image": "Villa puccini di torre del lago 01.JPG",
+   "description": "La Villa Puccini est un musée situé à Torre del Lago Puccini en Italie. Il est dédié au compositeur Giacomo Puccini et est aménagé dans la villa qu'il avait fait construire en 1899.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3672433",
+   "name": "Église Saint-André de Viareggio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.86737,
+   "lon": 10.24724,
+   "langs": 4,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "église de Viareggio",
+   "frwiki": "Église Saint-André de Viareggio",
+   "image": "Viareggio, chiesa di sant'andrea, veduta.JPG",
+   "description": "L’église Saint-André de Viareggio (en italien Chiesa di Sant’Andrea) est une église catholique située à Viareggio, en Toscane, en Italie. Antoine-Marie Pucci y a été inhumé. L’église a été élevée au statut de basilique mineure en juin 1963.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16555231",
+   "name": "Phare de Viareggio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.85797,
+   "lon": 10.2373,
+   "langs": 3,
+   "stars": 2,
+   "type": "phare",
+   "wikidataDescription": "phare italien",
+   "frwiki": "Phare de Viareggio (1993)",
+   "image": "Faro - panoramio.jpg",
+   "description": "Le nouveau phare de Viareggio (en italien : Faro di Viareggio) est un phare actif situé à l'entrée du port de Viareggio (province de Lucques), dans la région de Toscane en Italie. Il est géré par la Marina Militare.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4011827",
+   "name": "Tenuta Reale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84361,
+   "lon": 10.26611,
+   "langs": 3,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Tenuta Reale (Viareggio)",
+   "image": "Viareggio, villa borbone, ext. 02.JPG",
+   "description": "La villa Borbone ou Tenuta Reale, est un domaine situé dans la ville italienne de Viareggio. Elle a été construite sur le Viale dei Tigli qui relie la ville balnéaire au hameau de Torre del Lago.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q219330",
+   "name": "Pietrasanta",
+   "langs": 65,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q216853",
+   "name": "Camaiore",
+   "langs": 59,
+   "why": "type non retenu (commune d'italie | ville)"
+  },
+  {
+   "qid": "Q217133",
+   "name": "Forte dei Marmi",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q217489",
+   "name": "Massarosa",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q247494",
+   "name": "Serchio",
+   "langs": 26,
+   "why": "type non retenu (fleuve ou rivière)"
+  },
+  {
+   "qid": "Q597435",
+   "name": "Torre del Lago Puccini",
+   "langs": 14,
+   "why": "type non retenu (frazione | quartier gay)"
+  },
+  {
+   "qid": "Q3297473",
+   "name": "massacre de Sant'Anna di Stazzema",
+   "langs": 10,
+   "why": "type non retenu (tuerie de masse | crime de guerre)"
+  },
+  {
+   "qid": "Q281380",
+   "name": "Benetti",
+   "langs": 9,
+   "why": "type non retenu (entreprise | entreprise)"
+  },
+  {
+   "qid": "Q18488799",
+   "name": "Massaciuccoli",
+   "langs": 7,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3899900",
+   "name": "Perini Navi",
+   "langs": 6,
+   "why": "type non retenu (constructeur de bateaux)"
+  }
+ ]
+}

@@ -36,3 +36,5 @@ le programme n'ajoute jamais un lieu qui y figure déjà.
 ## Avancement
 
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
+- Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
+  Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.

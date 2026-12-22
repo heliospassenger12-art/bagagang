@@ -1,0 +1,362 @@
+{
+ "key": "pisa",
+ "name": "Pise",
+ "aliases": [
+  "pise",
+  "pisa"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.7167,
+  10.4
+ ],
+ "wikidata": "Q13375",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q39054",
+   "name": "Tour de Pise",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.72301,
+   "lon": 10.39662,
+   "langs": 115,
+   "stars": 5,
+   "type": "site touristique | musée | tour d'église | tour inclinée | musée religieux | free-standing tower",
+   "wikidataDescription": "campanile de la cathédrale de Pise, en Italie",
+   "frwiki": "Tour de Pise",
+   "image": "Campanile Dôme - Pise (IT52) - 2022-08-31 - 20.jpg",
+   "description": "La tour de Pise (en italien : torre di Pisa) est le campanile de la cathédrale Notre-Dame de l’Assomption de Pise, en Toscane (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q750245",
+   "name": "Piazza dei Miracoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.72343,
+   "lon": 10.39478,
+   "langs": 49,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de la ville de Pise (Italie)",
+   "frwiki": "Piazza dei Miracoli",
+   "image": "Italy - Pisa - Leaning Tower of Pisa.jpg",
+   "description": "La Piazza dei Miracoli (« place des Miracles »), ou place de la cathédrale de Pise, est le centre religieux (Piazza del Duomo) et le lieu artistique et touristique le plus important de Pise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1031614",
+   "name": "Campo Santo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.724,
+   "lon": 10.39495,
+   "langs": 19,
+   "stars": 2,
+   "type": "cimetière | musée | musée religieux",
+   "wikidataDescription": "cimetière monumental de Pise, Italie",
+   "frwiki": "Camposanto monumentale",
+   "image": "Pisa - Camposanto monumentale 01.JPG",
+   "description": "Le Camposanto monumentale, également connu sous le nom de Campo Santo ou ancien Camposanto, est le cimetière historique monumental de Pise, en Toscane, qui ferme le côté nord de la place où est située la cathédrale, la Piazza dei Miracoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1426967",
+   "name": "Église Santa Maria della Spina",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71524,
+   "lon": 10.39673,
+   "langs": 14,
+   "stars": 2,
+   "type": "église | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "église à Pise, Italie",
+   "frwiki": "Église Santa Maria della Spina (Pise)",
+   "image": "Església de Santa Maria della Spina de Pisa.JPG",
+   "description": "L'église Santa Maria della Spina est une petite église italienne de style gothisant, située dans la ville de Pise, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1081881",
+   "name": "Musée national San Matteo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7152,
+   "lon": 10.40775,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée national italien | musée religieux | musée du ministère italien de la culture | anc",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée national San Matteo",
+   "image": "Claustro San Matteo Pisa 08.jpg",
+   "description": "Le musée national San Matteo (en italien : Museo Nazional di San Matteo) est un des musées de Pise. Il est installé dans l'ancien couvent médiéval de San Matteo in Soarta, sur le lungarno Mediceo, sur la rive droite de l'Arno.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1784719",
+   "name": "Piazza dei Cavalieri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.71944,
+   "lon": 10.4,
+   "langs": 11,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Pise, Italie",
+   "frwiki": "Piazza dei Cavalieri",
+   "image": "Pisa, palazzo della carovana 00 piazza dei cavalieri.jpg",
+   "description": "La Piazza dei Cavalieri (« place des cavaliers » au sens de chevaliers) est une place de Pise, en Toscane (Italie). C'est, après la Piazza dei Miracoli, la plus célèbre de Pise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3504760",
+   "name": "Église San Frediano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71796,
+   "lon": 10.39937,
+   "langs": 9,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église San Frediano (Pise)",
+   "image": "San Frediano, Pisa, May 2013 (01).JPG",
+   "description": "L'église San Frediano est un édifice religieux de la ville de Pise, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q428178",
+   "name": "Église du Saint-Sépulcre de Pise",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71446,
+   "lon": 10.40349,
+   "langs": 9,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "",
+   "frwiki": "Église du Saint-Sépulcre de Pise",
+   "image": "Pisa - Chiesa del Santo Sepolcro, 01-edit.jpg",
+   "description": "L'église du Saint-Sépulcre (italien : chiesa del Santo Sepolcro) est un édifice religieux à Pise, en Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3505115",
+   "name": "Église Sainte-Catherine-d'Alexandrie de Pise",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.72113,
+   "lon": 10.40465,
+   "langs": 8,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église à Pise, Italie",
+   "frwiki": "Église Sainte-Catherine-d'Alexandrie de Pise",
+   "image": "Santa Caterina (Pisa) 02.jpg",
+   "description": "L'église Sainte-Catherine-d'Alexandrie (italien : chiesa di Santa Caterina d'Alessandria) est une église catholique romaine de style gothique située à Pise, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q427946",
+   "name": "Parc naturel de Migliarino-San Rossore-Massaciuccoli",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.72372,
+   "lon": 10.33988,
+   "langs": 7,
+   "stars": 2,
+   "type": "parc régional | aire protégée",
+   "wikidataDescription": "aire naturelle protégée en Toscane",
+   "frwiki": "Parc naturel de Migliarino-San Rossore-Massaciuccoli",
+   "image": "Palude Massaciuccoli.jpg",
+   "description": "Le parc naturel de Migliarino-San Rossore-Massaciuccoli (en italien : Parco naturale di Migliarino, San Rossore, Massaciuccoli ) est une aire naturelle protégée en Toscane, étendue sur la province de Pise et de Lucques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3506865",
+   "name": "Église Saint-Michel de Borgo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71689,
+   "lon": 10.40254,
+   "langs": 7,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église Saint-Michel de Borgo",
+   "image": "San Michele in Borgo, Pisa.jpg",
+   "description": "L'église Saint-Michel de Borgo est située à Borgo Stretto dans le centre historique de Pise en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1423910",
+   "name": "Église San Paolo a Ripa d'Arno",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71292,
+   "lon": 10.3935,
+   "langs": 7,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église à Pise, Italie",
+   "frwiki": "Église San Paolo a Ripa d'Arno",
+   "image": "Pisa - Chiesa di San Paolo a Ripa 02.JPG",
+   "description": "L'église San Paolo a Ripa d’Arno est un édifice religieux de la ville de Pise, en Italie. L'église est également connue localement comme le « Duomo vecchio » (vieille cathédrale).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3889504",
+   "name": "Palais Agostini",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.71668,
+   "lon": 10.39827,
+   "langs": 5,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "",
+   "frwiki": "Palais Agostini",
+   "image": "Palazzo Agostini, Pisa.jpg",
+   "description": "Le palais Agostini (en italien Palazzo Agostini ou Palazzo dell'Ussero ou Palazzo Rosso est un des palais Renaissance situé sur le lungarno de la rive droite de la ville de Pise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q55674421",
+   "name": "Palais Bleu",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.71567,
+   "lon": 10.39823,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée d'art | musée privé",
+   "wikidataDescription": "Palais historique de Pise utilisé comme espace expositif",
+   "frwiki": "Palais Bleu (Pise)",
+   "image": "Palazzo Giuli1.JPG",
+   "description": "Le palais bleu (en italien, Palazzo Blu), de son vrai nom Palazzo Giuli Rosselmini Gualandi, est un ancien palais aristocratique situé dans le centre historique de Pise en Toscane.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16244",
+   "name": "province de Pise",
+   "langs": 77,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q103239",
+   "name": "San Giuliano Terme",
+   "langs": 58,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q709169",
+   "name": "aéroport international Galileo Galilei de Pise",
+   "langs": 38,
+   "why": "type non retenu (aéroport international | aéroport | aérodrome recevant du tr)"
+  },
+  {
+   "qid": "Q1754247",
+   "name": "Dôme de Pise",
+   "langs": 36,
+   "why": "doublon de Tour de Pise"
+  },
+  {
+   "qid": "Q1278477",
+   "name": "Baptistère de Pise",
+   "langs": 20,
+   "why": "doublon de Tour de Pise"
+  },
+  {
+   "qid": "Q894670",
+   "name": "Jardin botanique de Pise",
+   "langs": 16,
+   "why": "doublon de Tour de Pise"
+  },
+  {
+   "qid": "Q849256",
+   "name": "Pisa Centrale",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire)"
+  },
+  {
+   "qid": "Q3674338",
+   "name": "Église Santo Stefano dei Cavalieri",
+   "langs": 10,
+   "why": "doublon de Piazza dei Cavalieri"
+  },
+  {
+   "qid": "Q3961387",
+   "name": "Synagogue de Pise",
+   "langs": 8,
+   "why": "doublon de Église du Saint-Sépulcre de Pise"
+  },
+  {
+   "qid": "Q2265910",
+   "name": "Palazzo della Carovana",
+   "langs": 7,
+   "why": "doublon de Piazza dei Cavalieri"
+  },
+  {
+   "qid": "Q3505107",
+   "name": "Église San Zeno de Pise",
+   "langs": 7,
+   "why": "doublon de Église Sainte-Catherine-d'Alexandrie de Pise"
+  },
+  {
+   "qid": "Q3909173",
+   "name": "Porto Pisano",
+   "langs": 6,
+   "why": "type non retenu (port antique)"
+  }
+ ]
+}

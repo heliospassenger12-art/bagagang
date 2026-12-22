@@ -1,0 +1,794 @@
+{
+ "key": "maremma",
+ "name": "Grosseto et la Maremme",
+ "aliases": [
+  "grosseto",
+  "maremme",
+  "maremma",
+  "pitigliano",
+  "saturnia",
+  "monte argentario"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  42.7722,
+  11.1089
+ ],
+ "wikidata": "Q6716",
+ "radiusKm": 55,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q217449",
+   "name": "Val d'Orcia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.06667,
+   "lon": 11.55,
+   "langs": 41,
+   "stars": 3,
+   "type": "vallée | paysage culturel",
+   "wikidataDescription": "vallée italienne",
+   "frwiki": "Val d'Orcia",
+   "image": "Val d'orcia -pienza.JPG",
+   "description": "Le val d'Orcia est une vaste vallée italienne traversée par la rivière Orcia qui lui donne son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q949846",
+   "name": "Jardin des Tarots",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 42.4259,
+   "lon": 11.46639,
+   "langs": 15,
+   "stars": 2,
+   "type": "jardin de sculptures | musée d'art moderne | musée privé",
+   "wikidataDescription": "",
+   "frwiki": "Jardin des Tarots",
+   "image": "Niki de saint-phalle, giardino dei tarocchi, ingresso 02.JPG",
+   "description": "Le jardin des Tarots (Giardino dei Tarocchi) est un environnement d’art constitué de sculptures monumentales et situé à Garavicchio de Pescia Fiorentina, une frazione de Capalbio en province de Grosseto, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q546547",
+   "name": "Cosa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.41083,
+   "lon": 11.28639,
+   "langs": 11,
+   "stars": 2,
+   "type": "site archéologique | ville antique | colonie romaine | cité romaine | site archéologique de céramique sigillée",
+   "wikidataDescription": "colonie romaine",
+   "frwiki": "Cosa (colonie romaine)",
+   "image": "Cosa10.jpg",
+   "description": "Cosa est une cité antique d'Étrurie fondée comme colonie romaine en 273 av. J.-C., située sur le littoral de la mer Tyrrhénienne, dans l'actuelle commune italienne d'Orbetello (frazione d'Ansedonia) en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942679",
+   "name": "Cathédrale de Grosseto",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.75995,
+   "lon": 11.11387,
+   "langs": 10,
+   "stars": 2,
+   "type": "cathédrale | archives | bibliothèque",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Grosseto",
+   "image": "Duomo di grosseto, esterno 01.JPG",
+   "description": "La cathédrale de Grosseto ou cathédrale Saint-Laurent (en italien : duomo di Grosseto, cattedrale di San Lorenzo), est une église catholique romaine de Grosseto, en Italie. Il s'agit de la cathédrale du diocèse de Grosseto.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q992867",
+   "name": "Cathédrale de Massa Marittima",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.04969,
+   "lon": 10.88794,
+   "langs": 10,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Massa Marittima",
+   "image": "Massa Marittima - Cattedrale di San Cerbone - 2025-09-06 21-10-08 001-556.jpg",
+   "description": "La cathédrale de Massa Marittima ou cathédrale Saint-Cerbone (en italien : cattedrale di San Cerbone) est une église catholique romaine de Massa Marittima, en Italie. Il s'agit de la cathédrale du diocèse de Massa Marittima-Piombino.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942756",
+   "name": "Cathédrale de Pitigliano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.63361,
+   "lon": 11.66609,
+   "langs": 10,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Pitigliano",
+   "image": "Duomo di Pitigliano2.jpg",
+   "description": "La cathédrale de Pitigliano est une église catholique romaine de Pitigliano, en Italie. Il s'agit de la cathédrale du diocèse de Pitigliano-Sovana-Orbetello.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2250521",
+   "name": "Lagune d'Orbetello",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.4375,
+   "lon": 11.19417,
+   "langs": 8,
+   "stars": 2,
+   "type": "lac",
+   "wikidataDescription": "lagune côtière en Toscane",
+   "frwiki": "Lagune d'Orbetello",
+   "image": "Orbetello - Dettaglio laguna 2.JPG",
+   "description": "La lagune d'Orbetello est une lagune côtière de la mer Tyrrhénienne en Toscane, dans la Maremme de la province de Grosseto.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q334276",
+   "name": "Abbaye de Sant'Antimo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.99964,
+   "lon": 11.51564,
+   "langs": 7,
+   "stars": 2,
+   "type": "abbaye",
+   "wikidataDescription": "abbaye romane de Toscane, Italie",
+   "frwiki": "Abbaye de Sant'Antimo",
+   "image": "Abbazia di Sant'Antimo - 01.jpg",
+   "description": "L'abbaye de Sant'Antimo est une abbaye romane, située près de Montalcino (sur la frazione Castelnuovo dell'Abate), en Toscane dans la province de Sienne (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1511854",
+   "name": "Abbaye San Salvatore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.88237,
+   "lon": 11.67633,
+   "langs": 6,
+   "stars": 2,
+   "type": "monastère | abbaye",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye Saint-Sauveur d'Abbadia San Salvatore",
+   "image": "Abbazia di s.salvatore.jpg",
+   "description": "L'abbaye Saint-Sauveur située dans la ville d'Abbadia San Salvatore est un établissement monastique d'origine bénédictine qui a donné son nom à cette ville en province de Sienne, sur le flanc est du mont Amiata.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942724",
+   "name": "Cathédrale de Montalcino",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.05875,
+   "lon": 11.4877,
+   "langs": 6,
+   "stars": 2,
+   "type": "cocathédrale | église",
+   "wikidataDescription": "édifice religieux en Italie",
+   "frwiki": "Cathédrale de Montalcino",
+   "image": "Montalcino - Duomo di Montalcino - 2025-09-02 12-54-05 017.jpg",
+   "description": "La cathédrale de Montalcino est une église catholique romaine de Montalcino, en Italie. Il s'agit d'une cocathédrale de l'archidiocèse de Sienne-Colle di Val d'Elsa-Montalcino.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3045563",
+   "name": "Dôme de Sovana",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.65625,
+   "lon": 11.64165,
+   "langs": 6,
+   "stars": 2,
+   "type": "cocathédrale | musée religieux | cathédrale catholique | musée privé",
+   "wikidataDescription": "",
+   "frwiki": "Dôme de Sovana",
+   "image": "Duomo di sovana, ext. 01.JPG",
+   "description": "Le dôme de Sovana (en italien : Duomo de Sovana ou Cattedrale dei Santi Pietro e Paolo) est la cathédrale de Sovana, frazione de la commune de Sorano, en province de Grosseto, diocèse de Pitigliano-Sovana-Orbetello.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3825918",
+   "name": "Lac de Burano",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.40111,
+   "lon": 11.37778,
+   "langs": 5,
+   "stars": 2,
+   "type": "lac",
+   "wikidataDescription": "lac en Toscane",
+   "frwiki": "Lac de Burano",
+   "image": "Lago di Burano (GR).jpg",
+   "description": "Le lac de Burano (en italien : Lago di Burano) est une lagune côtière d'eau saumâtre située dans la commune de Capalbio dans la province de Grosseto en Toscane. Il couvre environ 236 hectares et a une profondeur moyenne d'un mètre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3328381",
+   "name": "Musée archéologique et d'art de la Maremme",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 42.76153,
+   "lon": 11.1137,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée archéologique | musée d'art | musée d'un organisme public",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée archéologique et d'art de la Maremme",
+   "image": "Museo Archeologico della Maremma (Grosseto).jpg",
+   "description": "Le Musée archéologique et d'art de la Maremme (Museo archeologico e d'arte della Maremma) est un musée consacré largement aux vestiges étrusques, situé dans la ville de Grosseto en province de Grosseto (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q555272",
+   "name": "Poggio Civitate",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.1556,
+   "lon": 11.3994,
+   "langs": 5,
+   "stars": 2,
+   "type": "site archéologique",
+   "wikidataDescription": "site archéologique étrusque dans la commune de Murlo, de la région sud de Sienne, en Italie, détruit à la fin du 6e siècle av. J.-C..",
+   "frwiki": "Poggio Civitate",
+   "image": "PVMurlo.jpg",
+   "description": "Poggio Civitate est un site archéologique étrusque situé sur la colline du même nom sur le territoire de la commune de Murlo en Val di Merse (province de Sienne). Le site comprend également un Antiquarium où sont conservés les objets provenant des fouilles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3649992",
+   "name": "Cala Violina",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 42.85561,
+   "lon": 10.77433,
+   "langs": 4,
+   "stars": 2,
+   "type": "plage | crique",
+   "wikidataDescription": "crique situées sur la commune de Scarlino (Toscane, Italie)",
+   "frwiki": "Cala Violina",
+   "image": "Cala Violina Grosseto Tuscany.jpg",
+   "description": "Cala Violina est une crique de la Maremme Grosseto sur le territoire de la commune de Scarlino, en Toscane, qui s'ouvre sur la mer Tyrrhénienne dans la réserve naturelle des Bandite di Scarlino.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16185",
+   "name": "province de Grosseto",
+   "langs": 78,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q157824",
+   "name": "Piombino",
+   "langs": 70,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q204152",
+   "name": "Isola del Giglio",
+   "langs": 68,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188587",
+   "name": "Follonica",
+   "langs": 62,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214849",
+   "name": "Orbetello",
+   "langs": 62,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215164",
+   "name": "Sorano",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214731",
+   "name": "Monte Argentario",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214929",
+   "name": "Pitigliano",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91208",
+   "name": "Montalcino",
+   "langs": 59,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157686",
+   "name": "Campiglia Marittima",
+   "langs": 58,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214725",
+   "name": "Massa Marittima",
+   "langs": 58,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91119",
+   "name": "Buonconvento",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214691",
+   "name": "Magliano in Toscana",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214701",
+   "name": "Manciano",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91430",
+   "name": "San Quirico d'Orcia",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215116",
+   "name": "Scansano",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188490",
+   "name": "Capalbio",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91281",
+   "name": "Murlo",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91292",
+   "name": "Piancastagnaio",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214997",
+   "name": "Roccastrada",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q141423",
+   "name": "Suvereto",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215008",
+   "name": "Santa Fiora",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91096",
+   "name": "Abbadia San Salvatore",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188499",
+   "name": "Castel del Piano",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q103077",
+   "name": "Castelnuovo di Val di Cecina",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q206242",
+   "name": "Monterotondo Marittimo",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188471",
+   "name": "Arcidosso",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91152",
+   "name": "Castiglione d'Orcia",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188598",
+   "name": "Gavorrano",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91272",
+   "name": "Monticiano",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214936",
+   "name": "Roccalbegna",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215123",
+   "name": "Scarlino",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215146",
+   "name": "Seggiano",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188480",
+   "name": "Campagnatico",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188565",
+   "name": "Cinigiano",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q215152",
+   "name": "Semproniano",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q174879",
+   "name": "Castell'Azzara",
+   "langs": 53,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91176",
+   "name": "Chiusdino",
+   "langs": 53,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q214841",
+   "name": "Montieri",
+   "langs": 53,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157880",
+   "name": "Sassetta",
+   "langs": 52,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q188573",
+   "name": "Civitella Paganico",
+   "langs": 52,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q470777",
+   "name": "mont Amiata",
+   "langs": 34,
+   "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q1245004",
+   "name": "naufrage du Costa Concordia",
+   "langs": 33,
+   "why": "type non retenu (collision de navire | échouement | naufrage | chavirage)"
+  },
+  {
+   "qid": "Q1233184",
+   "name": "Maremme",
+   "langs": 29,
+   "why": "type non retenu (région)"
+  },
+  {
+   "qid": "Q633467",
+   "name": "Vetulonia",
+   "langs": 22,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1805895",
+   "name": "Larderello",
+   "langs": 22,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q175985",
+   "name": "bataille de Télamon",
+   "langs": 21,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q1394400",
+   "name": "Porto Ercole",
+   "langs": 21,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1231483",
+   "name": "Sovana",
+   "langs": 18,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1511221",
+   "name": "Saturnia",
+   "langs": 18,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2073211",
+   "name": "Talamone",
+   "langs": 18,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1231529",
+   "name": "Roselle",
+   "langs": 16,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1431610",
+   "name": "Porto Santo Stefano",
+   "langs": 16,
+   "why": "type non retenu (siège de la municipalité)"
+  },
+  {
+   "qid": "Q1229122",
+   "name": "Palmaiola",
+   "langs": 14,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q1054219",
+   "name": "base aérienne de Grosseto",
+   "langs": 12,
+   "why": "type non retenu (aéroport | aérodrome recevant du trafic commercial régulier )"
+  },
+  {
+   "qid": "Q478159",
+   "name": "Punta Ala",
+   "langs": 12,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2456297",
+   "name": "Giuncarico",
+   "langs": 12,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q531400",
+   "name": "Marina di Grosseto",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1052381",
+   "name": "Ribolla",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1118253",
+   "name": "Braccagni",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2439920",
+   "name": "Albinia",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1118231",
+   "name": "Batignano",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1805319",
+   "name": "Montemerano",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2080714",
+   "name": "Montorsaio",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1985494",
+   "name": "Caldana",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q799948",
+   "name": "Bagno Vignoni",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1118187",
+   "name": "Alberese",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1115311",
+   "name": "Montepescali",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1118172",
+   "name": "Istia d'Ombrone",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q741897",
+   "name": "Casale di Pari",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2429524",
+   "name": "Cana",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2116086",
+   "name": "Roccamare",
+   "langs": 10,
+   "why": "type non retenu (frazione | résidence fermée)"
+  },
+  {
+   "qid": "Q2145294",
+   "name": "Montegiovi",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1641111",
+   "name": "Zancona",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1132630",
+   "name": "Montelaterone",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2539509",
+   "name": "Gerfalco",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2289810",
+   "name": "Montenero d'Orcia",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3300782",
+   "name": "Selvena",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2463282",
+   "name": "Scarlino Scalo",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2135876",
+   "name": "Pian d'Alma",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  }
+ ]
+}

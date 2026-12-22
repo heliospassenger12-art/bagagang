@@ -30,7 +30,8 @@ const rome = catalogPlacesOf('rome');
 describe('catalogue', () => {
   it('Rome est très complet (au moins 60 lieux) et chaque ville en a', () => {
     expect(rome.length).toBeGreaterThanOrEqual(60);
-    for (const city of CATALOG_CITIES) expect(catalogPlacesOf(city.key).length).toBeGreaterThanOrEqual(10);
+    // Une petite ville (San Gimignano, Cortone…) n'a que quelques lieux connus : jamais de remplissage.
+    for (const city of CATALOG_CITIES) expect(catalogPlacesOf(city.key).length).toBeGreaterThanOrEqual(3);
   });
 
   it('identifiants uniques, coordonnées dans leur ville, étoiles de 1 à 3, thèmes présents', () => {
@@ -63,6 +64,10 @@ describe('destinations générées (Wikidata + Wikipédia)', () => {
     }
     expect(matchCity('Madrid, Espagne', CATALOG_CITIES)?.key).toBe('madrid');
     expect(matchCity('Wien', CATALOG_CITIES)?.key).toBe('vienna');
+    // Toscane : la ville citée gagne ; « Toscane » seule réunit les lieux les plus connus de toute la région.
+    expect(matchCity('Sienne, Toscane', CATALOG_CITIES)?.key).toBe('siena');
+    expect(matchCity('Road trip en Toscane', CATALOG_CITIES)?.key).toBe('tuscany');
+    expect(catalogPlacesOf('tuscany').length).toBeGreaterThanOrEqual(40);
   });
 
   it('rien d’inventé : ni prix, ni horaires, ni adresse, ni durée ; fiche Wikidata et texte présents', () => {

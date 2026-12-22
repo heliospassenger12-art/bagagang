@@ -1,0 +1,126 @@
+{
+ "key": "san-gimignano",
+ "name": "San Gimignano",
+ "aliases": [
+  "san gimignano"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.4667,
+  11.05
+ ],
+ "wikidata": "Q91413",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1097330",
+   "name": "Collégiale de San Gimignano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.46782,
+   "lon": 11.04277,
+   "langs": 12,
+   "stars": 2,
+   "type": "collégiale | musée | basilique mineure | église paroissiale | piève",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Collégiale de San Gimignano",
+   "image": "Duomo (San Gimignano).jpg",
+   "description": "La Collégiale Santa Maria Assunta (Sainte Marie de l'Assomption) est le Dôme (la cathédrale) de San Gimignano, situé « Piazza del Duomo » et accessible au sommet d'une volée de marches.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1341687",
+   "name": "SanGimignano1300",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.4666,
+   "lon": 11.04208,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée d'art",
+   "wikidataDescription": "musée italien",
+   "frwiki": "SanGimignano1300",
+   "image": "Via Berignano.jpg",
+   "description": "SanGimignano1300 est un musée historique et artistique, situé dans le centre historique de San Gimignano, inauguré en février 2010.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1014472",
+   "name": "Piazza della Cisterna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.46742,
+   "lon": 11.04365,
+   "langs": 8,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de San Gimignano, Italie",
+   "frwiki": "Piazza della Cisterna",
+   "image": "Piazza della Cisterna in San Gimignano.jpg",
+   "description": "La Piazza della Cisterna est une place située dans le centre historique de San Gimignano, en Toscane. Elle est avec la Piazza del Duomo, l'une des deux places autour desquelles s'est développée la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1132860",
+   "name": "Église Sant'Agostino",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.4707,
+   "lon": 11.04171,
+   "langs": 7,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne à San Gimignano",
+   "frwiki": "Église Sant'Agostino de San Gimignano",
+   "image": "San Gimignano 11.jpg",
+   "description": "L'église Sant'Agostino de San Gimignano est le second plus grande église de cette ville toscane après la collégiale.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q3889916",
+   "name": "Palazzo Comunale",
+   "langs": 8,
+   "why": "type non retenu (palazzo | hôtel de ville)"
+  },
+  {
+   "qid": "Q737663",
+   "name": "Piazza del Duomo",
+   "langs": 6,
+   "why": "doublon de Collégiale de San Gimignano"
+  },
+  {
+   "qid": "Q2194442",
+   "name": "Brozzi",
+   "langs": 4,
+   "why": "type non retenu (frazione | ancienne municipalité | quartier de florence)"
+  },
+  {
+   "qid": "Q9724840",
+   "name": "Centre historique de San Gimignano",
+   "langs": 3,
+   "why": "doublon de Collégiale de San Gimignano"
+  },
+  {
+   "qid": "Q3670744",
+   "name": "Église San Jacopo al Tempio",
+   "langs": 3,
+   "why": "doublon de Collégiale de San Gimignano"
+  }
+ ]
+}

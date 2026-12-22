@@ -1,0 +1,95 @@
+{
+ "key": "montepulciano",
+ "name": "Montepulciano",
+ "aliases": [
+  "montepulciano"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.1,
+  11.7833
+ ],
+ "wikidata": "Q91217",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1883452",
+   "name": "Église San Biagio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.09077,
+   "lon": 11.77461,
+   "langs": 12,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église en Toscane (Italie)",
+   "frwiki": "Église San Biagio de Montepulciano",
+   "image": "SBiagio von SO2- s.jpg",
+   "description": "L’église San Biagio (Chiesa di San Biagio ou, en raison de sa monumentalité, Tempio di San Biagio) est une église de culte catholique située à environ un kilomètre au sud-ouest sous les fortifications de la ville de Montepulciano, dans la province de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942726",
+   "name": "Église paroissiale de Montepulciano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.09236,
+   "lon": 11.78084,
+   "langs": 9,
+   "stars": 2,
+   "type": "dôme | cathédrale catholique",
+   "wikidataDescription": "édifice religieux à Montepulciano, Italie",
+   "frwiki": "Cathédrale de Montepulciano",
+   "image": "Duomo di montepulciano, esterno 01.jpg",
+   "description": "La cathédrale de Montepulciano est une église catholique romaine de Montepulciano, en Italie. Il s'agit de la cathédrale du diocèse de Montepulciano-Chiusi-Pienza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27889399",
+   "name": "Forteresse médicéenne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.09083,
+   "lon": 11.77972,
+   "langs": 3,
+   "stars": 2,
+   "type": "forteresse",
+   "wikidataDescription": "forteresse italienne à Montepulciano",
+   "frwiki": "Forteresse médicéenne (Montepulciano)",
+   "image": "Fortezza di Montepulciano.jpg",
+   "description": "La forteresse médicéenne (en italien : Fortezza Medicea) est un édifice militaire de l'ancienne république de Sienne situé dans la commune de Montepulciano (province de Sienne) en Toscane.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q91168",
+   "name": "Chianciano Terme",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q15720771",
+   "name": "Monticchiello",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q24575434",
+   "name": "Museo Civico di Montepulciano",
+   "langs": 3,
+   "why": "doublon de Église paroissiale de Montepulciano"
+  }
+ ]
+}

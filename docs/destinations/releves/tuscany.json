@@ -1,0 +1,1202 @@
+{
+ "key": "tuscany",
+ "name": "Toscane",
+ "aliases": [
+  "toscane",
+  "toscana",
+  "tuscany"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.5,
+  11.2
+ ],
+ "wikidata": "Q1273",
+ "radiusKm": 160,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q39054",
+   "name": "Tour de Pise",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.72301,
+   "lon": 10.39662,
+   "langs": 115,
+   "stars": 5,
+   "type": "site touristique | musée | tour d'église | tour inclinée | musée religieux | free-standing tower",
+   "wikidataDescription": "campanile de la cathédrale de Pise, en Italie",
+   "frwiki": "Tour de Pise",
+   "image": "Campanile Dôme - Pise (IT52) - 2022-08-31 - 20.jpg",
+   "description": "La tour de Pise (en italien : torre di Pisa) est le campanile de la cathédrale Notre-Dame de l’Assomption de Pise, en Toscane (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q179900",
+   "name": "David",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7767,
+   "lon": 11.25945,
+   "langs": 77,
+   "stars": 4,
+   "type": "sculpture de marbre | bien culturel | statue",
+   "wikidataDescription": "statue de Michel-Ange,Galleria dell'Accademia",
+   "frwiki": "David (Michel-Ange)",
+   "image": "Michelangelo's David - right view 2.jpg",
+   "description": "David est une sculpture de la Renaissance réalisée par Michel-Ange entre 1501 et 1504.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51252",
+   "name": "Galerie des Offices",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76833,
+   "lon": 11.25528,
+   "langs": 71,
+   "stars": 4,
+   "type": "palais | bâtiment de musée | musée d'art",
+   "wikidataDescription": "palais de Florence",
+   "frwiki": "Palais des Offices",
+   "image": "Florence, Italy - panoramio (125).jpg",
+   "description": "Le palais des Offices (Palazzo degli Uffizi en italien) est un palais de Florence, en Toscane, abritant dans la galerie des Offices l'un des patrimoines artistiques les plus célèbres au monde, qui constitue une partie du complexe muséal officiellement…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q191739",
+   "name": "Cathédrale Santa Maria del Fiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.77306,
+   "lon": 11.25694,
+   "langs": 69,
+   "stars": 4,
+   "type": "basilique mineure | cathédrale | musée",
+   "wikidataDescription": "basilique à Florence, Italie",
+   "frwiki": "Cathédrale Santa Maria del Fiore",
+   "image": "Florence Duomo from Michelangelo hill.jpg",
+   "description": "La cathédrale de Florence (en italien : Duomo di Firenze) ou cathédrale Sainte-Marie-de-la-Fleur (Cattedrale Santa Maria del Fiore), baptisée ainsi en rapport au lys de Florence, est la cathédrale du XIIIe siècle de l'archidiocèse de Florence à Florence en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q29286",
+   "name": "Palais Pitti",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76515,
+   "lon": 11.25001,
+   "langs": 57,
+   "stars": 4,
+   "type": "musée d'art | musée d'art moderne | musée national italien | musée du ministère italien de la culture",
+   "wikidataDescription": "palais et musée situé à Florence",
+   "frwiki": "Palais Pitti",
+   "image": "Palazzo Pitti nel tardo pomeriggio.jpg",
+   "description": "Le palais Pitti est un palais de style Renaissance situé à Florence, en Italie. Il a été érigé dans le quartier Oltrarno (rive ouest du fleuve Arno), non loin du Ponte Vecchio.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q750245",
+   "name": "Piazza dei Miracoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.72343,
+   "lon": 10.39478,
+   "langs": 49,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de la ville de Pise (Italie)",
+   "frwiki": "Piazza dei Miracoli",
+   "image": "Italy - Pisa - Leaning Tower of Pisa.jpg",
+   "description": "La Piazza dei Miracoli (« place des Miracles »), ou place de la cathédrale de Pise, est le centre religieux (Piazza del Duomo) et le lieu artistique et touristique le plus important de Pise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q208633",
+   "name": "Ponte Vecchio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76799,
+   "lon": 11.25319,
+   "langs": 49,
+   "stars": 3,
+   "type": "pont en arc par-dessous | pont en maçonnerie | pont bâti | arched bridge | passerelle",
+   "wikidataDescription": "pont à Florence, en Italie",
+   "frwiki": "Ponte Vecchio",
+   "image": "Ponte Vecchio sobre el río Arno, Florencia, Italia, 2022-09-19, DD 02.jpg",
+   "description": "Le Ponte Vecchio est un pont bâti de Florence, en Italie. Édifié au XIVe siècle, il est à la fois la galerie marchande, la rue piétonne et le pont le plus ancien, le plus célèbre et le plus touristique de la ville, dont il est un des emblèmes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51177",
+   "name": "Basilique Santa Croce de Florence",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.76845,
+   "lon": 11.26274,
+   "langs": 46,
+   "stars": 3,
+   "type": "basilique mineure | musée | église",
+   "wikidataDescription": "basilique italienne située à Florence",
+   "frwiki": "Basilique Santa Croce de Florence",
+   "image": "ITA Firenze Basilica di Santa Croce 2.jpg",
+   "description": "La basilique Santa Croce est un édifice religieux catholique située à Florence (en Italie). Sa construction commença le 3 mai 1294 sur les fondations d'une petite église érigée en 1252 par des franciscains peu après la mort de saint François d'Assise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q271928",
+   "name": "Palais de la Seigneurie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76944,
+   "lon": 11.25611,
+   "langs": 46,
+   "stars": 3,
+   "type": "palazzo | collection d'art | musée | musée d'art | hôtel de ville",
+   "wikidataDescription": "palais de Florence, Toscane, Italie",
+   "frwiki": "Palazzo Vecchio",
+   "image": "Piazza della signoria, palazzo vecchio, veduta 01.jpg",
+   "description": "Le Palazzo Vecchio est l'hôtel de ville de Florence, chef-lieu de la Toscane en Italie. Ce palais-forteresse, en forme de parallélépipède situé sur la Piazza della Signoria, est un des plus beaux bâtiments de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q282554",
+   "name": "Cathédrale Notre-Dame-de-l'Assomption de Sienne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31758,
+   "lon": 11.32869,
+   "langs": 43,
+   "stars": 3,
+   "type": "dôme | cathédrale catholique | bâtiment inachevé",
+   "wikidataDescription": "cathédrale de la ville de Sienne, en Italie",
+   "frwiki": "Cathédrale Santa Maria Assunta de Sienne",
+   "image": "Duomo di Siena-9635.jpg",
+   "description": "La cathédrale de Sienne ou cathédrale Notre-Dame-de-l'Assomption (en italien : cattedrale di Santa Maria Assunta), appelée couramment Duomo di Siena, est la cathédrale de Sienne, en Toscane, Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q732511",
+   "name": "Baptistère Saint-Jean",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.77306,
+   "lon": 11.255,
+   "langs": 41,
+   "stars": 3,
+   "type": "baptistère | basilique mineure",
+   "wikidataDescription": "bâtiment religieux à Florence (Italie)",
+   "frwiki": "Baptistère Saint-Jean de Florence",
+   "image": "Firenze Battistero di San Giovanni Esterno 04.jpg",
+   "description": "Le baptistère Saint-Jean-Baptiste, à Florence, est situé face à la cathédrale Santa Maria del Fiore. Dédié au saint patron de la ville de Florence, le baptistère a été élevé au rang de basilique mineure.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q270474",
+   "name": "Stade Artemio-Franchi",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 43.78082,
+   "lon": 11.28226,
+   "langs": 41,
+   "stars": 3,
+   "type": "stade de football",
+   "wikidataDescription": "stade de la ville de Florence en Italie",
+   "frwiki": "Stade Artemio-Franchi (Florence)",
+   "image": "Firenze, stadio artemio franchi, campo da gioco, 10,0.jpg",
+   "description": "Le stade Artemio-Franchi est le plus grand stade de la ville de Florence en Italie. Il est utilisé par le club de football l'ACF Fiorentina. Il offre une capacité de 45 809 places assises.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q217449",
+   "name": "Val d'Orcia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.06667,
+   "lon": 11.55,
+   "langs": 41,
+   "stars": 3,
+   "type": "vallée | paysage culturel",
+   "wikidataDescription": "vallée italienne",
+   "frwiki": "Val d'Orcia",
+   "image": "Val d'orcia -pienza.JPG",
+   "description": "Le val d'Orcia est une vaste vallée italienne traversée par la rivière Orcia qui lui donne son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q388448",
+   "name": "Musée national du Bargello",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7704,
+   "lon": 11.25801,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art | musée | musée historique | musée national italien | glyptothèque | musée du ministère italien de la cultur",
+   "wikidataDescription": "musée de Florence",
+   "frwiki": "Musée national du Bargello",
+   "image": "Palazzo del bargello visto da piazza san firenze.JPG",
+   "description": "Le musée national du Bargello est un musée de Florence installé depuis 1865 dans le palais du Bargello qui lui donne son nom, avec des collections de sculptures gothiques et de la Renaissance, qui sont les plus importantes d'Italie et qui sont considérées…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51175",
+   "name": "Basilique Santa Maria Novella",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.7743,
+   "lon": 11.24937,
+   "langs": 37,
+   "stars": 3,
+   "type": "basilique mineure | musée | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "basilique de Florence, Italie",
+   "frwiki": "Basilique Santa Maria Novella",
+   "image": "Florencia - Firenze - Basilica de Santa Maria Novella - Exterior - 01.jpg",
+   "description": "L'église Santa Maria Novella, la première basilique de Florence, en Toscane (Italie), est située sur la Piazza Santa Maria Novella.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q856419",
+   "name": "Bibliothèque Laurentienne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.77466,
+   "lon": 11.25454,
+   "langs": 37,
+   "stars": 3,
+   "type": "bibliothèque publique d'état | bibliothèque de conservation",
+   "wikidataDescription": "bibliothèque italienne",
+   "frwiki": "Bibliothèque Laurentienne",
+   "image": "Medicibib.jpg",
+   "description": "La bibliothèque Laurentienne (Biblioteca Medicea Laurenziana en italien) est une bibliothèque publique d'État située dans l'enceinte du monastère de la basilique San Lorenzo de Florence, contenant plus de 11 000 manuscrits et 4 500 premiers livres imprimés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q573881",
+   "name": "Basilique San Lorenzo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.775,
+   "lon": 11.25389,
+   "langs": 35,
+   "stars": 3,
+   "type": "église paroissiale | basilique mineure | ancienne cathédrale | musée | église",
+   "wikidataDescription": "église à Florence, Italie",
+   "frwiki": "Basilique San Lorenzo de Florence",
+   "image": "Florencia, Italia - panoramio (2).jpg",
+   "description": "La basilique San Lorenzo est l'un des principaux lieux de culte catholique de Florence, situé sur la place du même nom dans le centre historique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q888825",
+   "name": "Jardin de Boboli",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.7618,
+   "lon": 11.24661,
+   "langs": 32,
+   "stars": 3,
+   "type": "jardin à l'italienne | musée | parc historique muséal | palais muséal | musée national italien | musée du ministère ital",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Jardin de Boboli",
+   "image": "Jardín de Bóboli, Florencia, Italia, 2022-09-19, DD 26.jpg",
+   "description": "Le jardin de Boboli (en italien : Giardino di Boboli) est un parc historique de la ville de Florence, adjacent au palais Pitti, de la Porta Romana au Forte Belvedere.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q521619",
+   "name": "Palais Strozzi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7713,
+   "lon": 11.25239,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais urbain",
+   "wikidataDescription": "palais de la Renaissance italienne à Florence",
+   "frwiki": "Palais Strozzi",
+   "image": "Palais Strozzi - Florence (IT52) - 2022-08-31 - 1.jpg",
+   "description": "Le palais Strozzi (en italien, Palazzo Strozzi) est un chef-d'œuvre de l'architecture civile de la Renaissance italienne situé à Florence, qui donne sur la piazza Strozzi, la via Tornabuoni, la via Porta Rossa et la via degli Strozzi, une voie privée entre…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q911047",
+   "name": "Palais Medici-Riccardi",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.77529,
+   "lon": 11.25599,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée | centre administratif | palais urbain | palais muséal | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "ancien palais des Médicis à Florence en Italie",
+   "frwiki": "Palais Medici-Riccardi",
+   "image": "Palazzo Medici Riccardi.JPG",
+   "description": "Le palais Medici-Riccardi (en italien : Palazzo Medici Riccardi) est l'un des palais Renaissance de la ville de Florence. Il est acquis par la famille Riccardi en 1659, et appartient actuellement à la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1061229",
+   "name": "Piazza del Campo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.3184,
+   "lon": 11.33145,
+   "langs": 29,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Sienne (Italie)",
+   "frwiki": "Piazza del Campo",
+   "image": "Il campo view from torre.jpg",
+   "description": "La Piazza del Campo (ou Il Campo) est la place principale de la ville de Sienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q844337",
+   "name": "Basilique San Miniato al Monte",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.75944,
+   "lon": 11.265,
+   "langs": 27,
+   "stars": 2,
+   "type": "basilique mineure | église abbatiale",
+   "wikidataDescription": "édifice religieux italien à Florence, Italie",
+   "frwiki": "Basilique San Miniato al Monte",
+   "image": "Sanminiato.jpg",
+   "description": "La basilique San Miniato al Monte, située dans le quartier de l'Oltrarno, à Florence, en Toscane (Italie), est une basilique de style roman toscan élevée en hommage au premier martyr de la ville, saint Miniat, enseveli à cet emplacement au IIIe siècle,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1282278",
+   "name": "Cathédrale Saint-Martin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.84066,
+   "lon": 10.50587,
+   "langs": 24,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "édifice religieux situé à Lucques, Italie",
+   "frwiki": "Cathédrale Saint-Martin de Lucques",
+   "image": "Dome Lucques Duomo San Martino Lucca.jpg",
+   "description": "La cathédrale de Lucques ou cathédrale Saint-Martin (en italien : Duomo di Lucca ou cattedrale di San Martino) est la cathédrale de la ville de Lucques, en Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637237",
+   "name": "Musée archéologique national de Florence",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.77622,
+   "lon": 11.26225,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée archéologique | musée | musée national italien | istituto museale ad autonomia speciale | musée du ministère itali",
+   "wikidataDescription": "musée italien à Florence",
+   "frwiki": "Musée archéologique national (Florence)",
+   "image": "Museo archeologico nazionale, ingresso 01.JPG",
+   "description": "Le Musée archéologique national de Florence se trouve dans un palais construit en 1620 par Giulio Parigi pour être la résidence de la princesse Marie-Madeleine d'Autriche, sur la place Santissima Annunziata.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1247143",
+   "name": "Abbaye territoriale Santa Maria de Monte Oliveto Maggiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.17528,
+   "lon": 11.54417,
+   "langs": 21,
+   "stars": 2,
+   "type": "abbaye territoriale | circonscription ecclésiastique soumise immédiatement au saint-siège",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye territoriale Santa Maria de Monte Oliveto Maggiore",
+   "image": "MonteOlivieto.jpg",
+   "description": "L'abbaye territoriale Santa Maria de Monte Oliveto Maggiore (en italien : abbazia territoriale di Monte Oliveto Maggiore ou Monteoliveto Maggiore, et en latin : Territorialis Abbatia S.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1200696",
+   "name": "Museo dell'Opera del Duomo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7727,
+   "lon": 11.25582,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée d'art | musée | musée religieux | musée privé",
+   "wikidataDescription": "musée situé à Florence en Italie",
+   "frwiki": "Museo dell'Opera del Duomo (Florence)",
+   "image": "Museum Facade Opera del Duomo 2015.jpg",
+   "description": "Le museo dell'Opera del Duomo est le musée de l'Œuvre de la cathédrale Santa Maria del Fiore et du baptistère Saint-Jean-Baptiste dans la commune de Florence. Il accueille les traces des projets successifs et les œuvres d'art déplacées au cours des siècles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1668196",
+   "name": "Musée Galilée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.76768,
+   "lon": 11.25602,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | institut de recherche | bibliothèque spécialisée | musée des technologies | musée historique | archives | musée ",
+   "wikidataDescription": "musée italien d'histoire de la science",
+   "frwiki": "Musée Galilée",
+   "image": "Palazzo Castellani esterno.jpg",
+   "description": "Le musée Galilée (autrefois Institut et musée d’histoire de la science, en italien, Istituto e Museo di Storia della Scienza) est un des musées de la ville de Florence, capitale de la Toscane (Italie). Il contient également son institut.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2418618",
+   "name": "Casa Buonarroti",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76981,
+   "lon": 11.26359,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | archives | musée d'art | maison-musée | musée privé",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Casa Buonarroti",
+   "image": "3035 - Firenze - Busto sopra l'ingresso di Casa Buonarroti - Foto Giovanni Dall'Orto, 28-Oct-2007.jpg",
+   "description": "La Casa Buonarroti est un musée de Florence, consacré à Michel-Ange et situé dans le palazzo de la famille Buonarroti, à l'angle de la Via Ghibellina et de la Via Buonarroti.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1031614",
+   "name": "Campo Santo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.724,
+   "lon": 10.39495,
+   "langs": 19,
+   "stars": 2,
+   "type": "cimetière | musée | musée religieux",
+   "wikidataDescription": "cimetière monumental de Pise, Italie",
+   "frwiki": "Camposanto monumentale",
+   "image": "Pisa - Camposanto monumentale 01.JPG",
+   "description": "Le Camposanto monumentale, également connu sous le nom de Campo Santo ou ancien Camposanto, est le cimetière historique monumental de Pise, en Toscane, qui ferme le côté nord de la place où est située la cathédrale, la Piazza dei Miracoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2557858",
+   "name": "Dôme de Pistoie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93322,
+   "lon": 10.9179,
+   "langs": 19,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Dôme de Pistoie",
+   "image": "Pistoia -Duomo, esterno-.JPG",
+   "description": "La cathédrale de Pistoie ou cathédrale Saint-Zénon (Duomo di Pistoia ou Cattedrale di San Zeno en italien) est le principal édifice religieux de la ville de Pistoie, en Toscane. Il est situé sur la piazza del Duomo dans le centre de la ville médiévale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2263308",
+   "name": "Cathédrale San Donato",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.467,
+   "lon": 11.88317,
+   "langs": 18,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "cathédrale d'Arezzo",
+   "frwiki": "Cathédrale San Donato d'Arezzo",
+   "image": "Arezzo-cattedrale05.jpg",
+   "description": "La cathédrale San Donato (Cattedrale di San Donato) est le Duomo de la ville toscane d'Arezzo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q579763",
+   "name": "Luna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.064,
+   "lon": 10.017,
+   "langs": 18,
+   "stars": 2,
+   "type": "frazione | site archéologique | colonie romaine",
+   "wikidataDescription": "hameau italien",
+   "frwiki": "Luna (Étrurie)",
+   "image": "Vista sull'area archeologica e il museo dell'antica città di Luni.jpg",
+   "description": "Luna est le nom d'une ancienne ville de Ligurie, au sud-est de la moderne Sarzana, sur le lieu aujourd'hui de Luni antica (« le Luna antique »).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q631933",
+   "name": "Observatoire d'Arcetri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.75059,
+   "lon": 11.25443,
+   "langs": 17,
+   "stars": 2,
+   "type": "observatoire astronomique | archives",
+   "wikidataDescription": "observatoire astronomique professionnel italien appartenant à l'Istituto nazionale di astrofisica",
+   "frwiki": "Observatoire d'Arcetri",
+   "image": "Osservatorio di arcetri, planetario 01.JPG",
+   "description": "L'Observatoire d'Arcetri (Osservatorio Astrofisico di Arcetri) est un observatoire astronomique professionnel italien appartenant à l'Istituto nazionale di astrofisica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2094778",
+   "name": "Villa Medicea di Castello",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.81944,
+   "lon": 11.22817,
+   "langs": 17,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Castello",
+   "image": "Villa Castello Florence Apr 2008 (37).JPG",
+   "description": "La Villa Medicea di Castello est une villa médicéenne qui se situe dans la zone collinaire de Castello à Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1348158",
+   "name": "Piazzale Michelangelo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76292,
+   "lon": 11.26516,
+   "langs": 16,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Florence, Italie",
+   "frwiki": "Piazzale Michelangelo",
+   "image": "Blick auf und vom Piazzale Michelangelo (LM28908).jpg",
+   "description": "L'esplanade Michel-Ange (Piazzale Michelangelo en italien) à Florence est une place en belvédère qui permet le plus fameux panorama sur toute la ville, près de son centre historique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q762111",
+   "name": "San Frediano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.84611,
+   "lon": 10.50472,
+   "langs": 16,
+   "stars": 2,
+   "type": "basilique mineure | église paroissiale",
+   "wikidataDescription": "église à Lucques, Italie",
+   "frwiki": "Basilique Saint-Fridien de Lucques",
+   "image": "Basilica di San Frediano Lucca.jpg",
+   "description": "La basilique Saint-Fridien (en italien : Basilica di San Frediano) est une des plus anciennes églises de Lucques, en Toscane, située sur la place homonyme, elle est de style roman toscan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810075",
+   "name": "Basilique San Domenico",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31986,
+   "lon": 11.32669,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Basilique San Domenico de Sienne",
+   "image": "San Domenico Siena Apr 2008 (20) detail.JPG",
+   "description": "La basilique Saint-Dominique ou basilique San Domenico, connue également comme basilica Cateriniana (nom complet en italien : Basilica Cateriniana di San Domenico) est la plus importante église de Sienne en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1236622",
+   "name": "Cathédrale de Prato",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.88194,
+   "lon": 11.09778,
+   "langs": 15,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure | église",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Prato",
+   "image": "Piazza del Duomo e Cattedrale Santo Stefano Prato.jpg",
+   "description": "La cathédrale de Prato ou cathédrale Saint-Étienne (en italien : cattedrale di Santo Stefano) est le Duomo de la ville de Prato dans le nord de la Toscane, en Italie. Elle est la cathédrale du diocèse de Prato.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q949846",
+   "name": "Jardin des Tarots",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 42.4259,
+   "lon": 11.46639,
+   "langs": 15,
+   "stars": 2,
+   "type": "jardin de sculptures | musée d'art moderne | musée privé",
+   "wikidataDescription": "",
+   "frwiki": "Jardin des Tarots",
+   "image": "Niki de saint-phalle, giardino dei tarocchi, ingresso 02.JPG",
+   "description": "Le jardin des Tarots (Giardino dei Tarocchi) est un environnement d’art constitué de sculptures monumentales et situé à Garavicchio de Pescia Fiorentina, une frazione de Capalbio en province de Grosseto, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2472396",
+   "name": "Torre del Mangia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31822,
+   "lon": 11.33223,
+   "langs": 15,
+   "stars": 2,
+   "type": "tour | musée | bâtiment civil historique muséal | bâtiment militaire muséal | musée d'un organisme public",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Torre del Mangia",
+   "image": "Torre Palazzo Pubblico Siena.jpg",
+   "description": "La Torre del Mangia (appellation dérivant du surnom de son premier sonneur, Giovanni di Duccio, dit le Mange gains), est une tour située à Sienne (Toscane, Italie) dont la hauteur atteint 88 m et dont la construction dura plus de 10 ans.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q368346",
+   "name": "Villa Medicea di Careggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.80792,
+   "lon": 11.25028,
+   "langs": 15,
+   "stars": 2,
+   "type": "villa | musée",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Villa Medicea di Careggi",
+   "image": "Villa di careggi 01.JPG",
+   "description": "La villa Medicea di Careggi est une villa médicéenne, une des plus anciennes ayant appartenu à la famille Médicis et qui se situe sur une colline de la périphérie de Florence, le quartier Careggi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q620729",
+   "name": "Dôme de Pienza",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.07633,
+   "lon": 11.67914,
+   "langs": 14,
+   "stars": 2,
+   "type": "cocathédrale | église",
+   "wikidataDescription": "",
+   "frwiki": "Dôme de Pienza",
+   "image": "Dom Fassade3- s.jpg",
+   "description": "Le Dôme de Pienza (concattedrale di Santa Maria Assunta) est l'édifice religieux le plus important de Pienza, en province de Sienne, appartenant au diocèse de Montepulciano-Chiusi-Pienza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1426967",
+   "name": "Église Santa Maria della Spina",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71524,
+   "lon": 10.39673,
+   "langs": 14,
+   "stars": 2,
+   "type": "église | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "église à Pise, Italie",
+   "frwiki": "Église Santa Maria della Spina (Pise)",
+   "image": "Església de Santa Maria della Spina de Pisa.JPG",
+   "description": "L'église Santa Maria della Spina est une petite église italienne de style gothisant, située dans la ville de Pise, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q657629",
+   "name": "Palazzo Davanzati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7702,
+   "lon": 11.25286,
+   "langs": 13,
+   "stars": 2,
+   "type": "palais | musée | musée d'art | musée historique | musée national italien | maison-musée | musée du ministère italien de ",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Palazzo Davanzati",
+   "image": "Palazzo davanzati 12.JPG",
+   "description": "Le Palazzo Davanzati est un palais qui se trouve au 9 via di Porta Rossa à Florence en Toscane (Italie). Il héberge le Museo della Casa Fiorentina Antica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1283790",
+   "name": "Piazza della Repubblica",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.77139,
+   "lon": 11.25389,
+   "langs": 13,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Florence, Italie",
+   "frwiki": "Piazza della Repubblica (Florence)",
+   "image": "Флоренция. - panoramio (17).jpg",
+   "description": "La Piazza della Repubblica (place de la république) est une des plus importantes places de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q206365",
+   "name": "Villa Medicea di Fiesole",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.80572,
+   "lon": 11.28912,
+   "langs": 13,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Fiesole",
+   "image": "Villa medici di belcanto, veduta 00.JPG",
+   "description": "La villa Medicea di Fiesole (ou villa Medici a Fiesole) est une villa médicéenne construite par l'architecte Michelozzo. C'est l'une des plus anciennes, construite entre 1451 et 1457, et la mieux conservée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942519",
+   "name": "Cathédrale Santa Maria Assunta de Volterra",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.40176,
+   "lon": 10.85892,
+   "langs": 12,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Santa Maria Assunta de Volterra",
+   "image": "Duomo di Volterra.JPG",
+   "description": "La cathédrale Santa Maria Assunta (en italien Cattedrale di Santa Maria Assunta), encore appelée Dôme de Volterra (Duomo di Volterra) est un édifice religieux italien de style roman remontant au Moyen Âge (XIIe siècle), situé à Volterra en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1097330",
+   "name": "Collégiale de San Gimignano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.46782,
+   "lon": 11.04277,
+   "langs": 12,
+   "stars": 2,
+   "type": "collégiale | musée | basilique mineure | église paroissiale | piève",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Collégiale de San Gimignano",
+   "image": "Duomo (San Gimignano).jpg",
+   "description": "La Collégiale Santa Maria Assunta (Sainte Marie de l'Assomption) est le Dôme (la cathédrale) de San Gimignano, situé « Piazza del Duomo » et accessible au sommet d'une volée de marches.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q917483",
+   "name": "Loggia del Mercato Nuovo",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 43.76999,
+   "lon": 11.25429,
+   "langs": 12,
+   "stars": 2,
+   "type": "marché | loggia",
+   "wikidataDescription": "",
+   "frwiki": "Loggia del Mercato Nuovo",
+   "image": "Firenze-mercato.jpg",
+   "description": "La Loggia del Mercato nuovo est un lieu populaire de la ville de Florence, ainsi appelée pour la distinguer du Mercato Vecchio (Vieux marché), qui était situé sur l'emplacement de la récente Piazza della Repubblica avant son aménagement du XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1081881",
+   "name": "Musée national San Matteo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7152,
+   "lon": 10.40775,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée national italien | musée religieux | musée du ministère italien de la culture | anc",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée national San Matteo",
+   "image": "Claustro San Matteo Pisa 08.jpg",
+   "description": "Le musée national San Matteo (en italien : Museo Nazional di San Matteo) est un des musées de Pise. Il est installé dans l'ancien couvent médiéval de San Matteo in Soarta, sur le lungarno Mediceo, sur la rive droite de l'Arno.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1067038",
+   "name": "Place de l'Amphithéâtre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84535,
+   "lon": 10.50615,
+   "langs": 12,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Lucques, en Italie",
+   "frwiki": "Place de l'Amphithéâtre (Lucques)",
+   "image": "Lucca Piazza dell’Anfiteatro 2021.jpg",
+   "description": "La place de l’Amphithéâtre (italien : piazza dell'Anfiteatro) est une place de la ville de Lucques en Italie, édifiée sur les restes d'un ancien amphithéâtre romain du IIe siècle apr. J.-C. , à qui elle doit sa forme elliptique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2265902",
+   "name": "Torre Guinigi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84371,
+   "lon": 10.50701,
+   "langs": 12,
+   "stars": 2,
+   "type": "tour | bâtiment civil historique muséal | bâtiment militaire muséal | musée d'un organisme public",
+   "wikidataDescription": "",
+   "frwiki": "Torre Guinigi",
+   "image": "Torre Guinigi from Torre Torre dell'Orologio.jpg",
+   "description": "La Torre Guinigi est la plus importante tour de la ville de Lucques en Toscane. Elle est accessible par la via Sant'Andrea, au 45.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1883452",
+   "name": "Église San Biagio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.09077,
+   "lon": 11.77461,
+   "langs": 12,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église en Toscane (Italie)",
+   "frwiki": "Église San Biagio de Montepulciano",
+   "image": "SBiagio von SO2- s.jpg",
+   "description": "L’église San Biagio (Chiesa di San Biagio ou, en raison de sa monumentalité, Tempio di San Biagio) est une église de culte catholique située à environ un kilomètre au sud-ouest sous les fortifications de la ville de Montepulciano, dans la province de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q379422",
+   "name": "Cathédrale de Massa",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.038,
+   "lon": 10.1442,
+   "langs": 11,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Massa",
+   "image": "Massa, duomo, esterno, facciata 00,0.jpg",
+   "description": "La cathédrale de Massa est une église catholique romaine de Massa, en Italie. Il s'agit de la cathédrale du diocèse de Massa Carrare-Pontremoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1279458",
+   "name": "Complexe muséal Santa Maria della Scala",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.31694,
+   "lon": 11.32889,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée d'art | ancien hôpital | musée | musée archéologique | archives | hôpital | musée d'un organisme public",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Complexe muséal Santa Maria della Scala",
+   "image": "Facade Santa Maria della Scala.jpg",
+   "description": "Le complexe muséal Santa Maria della Scala est l'ensemble des musées de Sienne installés dans l'Hôpital Santa Maria della Scala, accessible depuis le parvis du Duomo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q546547",
+   "name": "Cosa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.41083,
+   "lon": 11.28639,
+   "langs": 11,
+   "stars": 2,
+   "type": "site archéologique | ville antique | colonie romaine | cité romaine | site archéologique de céramique sigillée",
+   "wikidataDescription": "colonie romaine",
+   "frwiki": "Cosa (colonie romaine)",
+   "image": "Cosa10.jpg",
+   "description": "Cosa est une cité antique d'Étrurie fondée comme colonie romaine en 273 av. J.-C., située sur le littoral de la mer Tyrrhénienne, dans l'actuelle commune italienne d'Orbetello (frazione d'Ansedonia) en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1784719",
+   "name": "Piazza dei Cavalieri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.71944,
+   "lon": 10.4,
+   "langs": 11,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Pise, Italie",
+   "frwiki": "Piazza dei Cavalieri",
+   "image": "Pisa, palazzo della carovana 00 piazza dei cavalieri.jpg",
+   "description": "La Piazza dei Cavalieri (« place des cavaliers » au sens de chevaliers) est une place de Pise, en Toscane (Italie). C'est, après la Piazza dei Miracoli, la plus célèbre de Pise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1148335",
+   "name": "Pieve Sant'Andrea",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93553,
+   "lon": 10.91428,
+   "langs": 11,
+   "stars": 2,
+   "type": "piève | église",
+   "wikidataDescription": "église à Pistoia, Italie",
+   "frwiki": "Pieve Sant'Andrea de Pistoia",
+   "image": "Pistoia, sant'andrea, esterno, facciata 02.jpg",
+   "description": "La pieve Sant'Andrea de Pistoia, est une église du VIIIe siècle dédiée à l'apôtre saint André. La structure fait partie du diocèse de Pistoia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810072",
+   "name": "Basilique San Clemente in Santa Maria dei Servi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31517,
+   "lon": 11.33826,
+   "langs": 10,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "",
+   "frwiki": "Basilique San Clemente in Santa Maria dei Servi",
+   "image": "2009 Sienne San Clemente in Santa Maria dei Servi.jpg",
+   "description": "La Basilique San Clemente in Santa Maria dei Servi (en italien : Basilica di San Clemente in Santa Maria dei Servi) est l'une des basiliques de Sienne, en Toscane, située sur la colline de Valdimontone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942679",
+   "name": "Cathédrale de Grosseto",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.75995,
+   "lon": 11.11387,
+   "langs": 10,
+   "stars": 2,
+   "type": "cathédrale | archives | bibliothèque",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Grosseto",
+   "image": "Duomo di grosseto, esterno 01.JPG",
+   "description": "La cathédrale de Grosseto ou cathédrale Saint-Laurent (en italien : duomo di Grosseto, cattedrale di San Lorenzo), est une église catholique romaine de Grosseto, en Italie. Il s'agit de la cathédrale du diocèse de Grosseto.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [],
+ "union": [
+  "florence",
+  "pisa",
+  "siena",
+  "lucca",
+  "san-gimignano",
+  "arezzo",
+  "volterra",
+  "cortona",
+  "val-dorcia",
+  "montepulciano",
+  "chianti",
+  "pistoia",
+  "prato",
+  "livorno",
+  "versilia",
+  "elba",
+  "maremma",
+  "carrara"
+ ]
+}

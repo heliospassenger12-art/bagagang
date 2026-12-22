@@ -1,0 +1,139 @@
+{
+ "key": "volterra",
+ "name": "Volterra",
+ "aliases": [
+  "volterra"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.4,
+  10.866
+ ],
+ "wikidata": "Q103305",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2942519",
+   "name": "Cathédrale Santa Maria Assunta de Volterra",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.40176,
+   "lon": 10.85892,
+   "langs": 12,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Santa Maria Assunta de Volterra",
+   "image": "Duomo di Volterra.JPG",
+   "description": "La cathédrale Santa Maria Assunta (en italien Cattedrale di Santa Maria Assunta), encore appelée Dôme de Volterra (Duomo di Volterra) est un édifice religieux italien de style roman remontant au Moyen Âge (XIIe siècle), situé à Volterra en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329188",
+   "name": "Musée étrusque Guarnacci",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.40083,
+   "lon": 10.86425,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée archéologique | musée d'un organisme public",
+   "wikidataDescription": "musée d'archéologie à Volterra, Italie",
+   "frwiki": "Musée Guarnacci",
+   "image": "Museo guarnacci, buccheri.JPG",
+   "description": "Le musée Guarnacci est l'un des musées de la ville de Volterra, en Toscane, situé Palazzo Maffei.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3748707",
+   "name": "Forteresse Médicis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.39997,
+   "lon": 10.86525,
+   "langs": 3,
+   "stars": 2,
+   "type": "forteresse",
+   "wikidataDescription": "forteresse en Toscane",
+   "frwiki": "Forteresse Médicis (Volterra)",
+   "image": "Volterra Fortezza Medicea 001.JPG",
+   "description": "La forteresse de Volterra (en italien : Fortezza di Volterra) est une ancienne forteresse établie sur la colline dominant la ville de Volterra, dans la province de Pise en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3361347",
+   "name": "Palazzo Viti",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.40261,
+   "lon": 10.86083,
+   "langs": 3,
+   "stars": 2,
+   "type": "musée | maison-musée | musée historique",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Palazzo Viti",
+   "image": "869VolterraPalIncontriViti.JPG",
+   "description": "Le Palazzo Viti (ou palazzo Incontri-Viti) est un palais de Volterra en Toscane, situé au centre de la ville médiévale, au 41, via dei Sarti.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3181094",
+   "name": "Pinacothèque communale de Volterra",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.4,
+   "lon": 10.86417,
+   "langs": 3,
+   "stars": 2,
+   "type": "pinacothèque | musée d'art | maison-musée | musée | musée d'un organisme public",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Pinacothèque communale (Volterra)",
+   "image": "Volterra-pinacoteca.jpg",
+   "description": "La pinacothèque de Volterra est le musée communal et la pinacothèque de Volterra en province de Pise de la Toscane (Italie). Il est notable par la présence de la Descente de croix de Rosso Fiorentino. Elle est située dans le Palazzo Minucci-Solaini",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q3502899",
+   "name": "Baptistère San Giovanni",
+   "langs": 7,
+   "why": "doublon de Cathédrale Santa Maria Assunta de Volterra"
+  },
+  {
+   "qid": "Q1825356",
+   "name": "Théâtre romain de Volterra",
+   "langs": 7,
+   "why": "doublon de Cathédrale Santa Maria Assunta de Volterra"
+  },
+  {
+   "qid": "Q3398722",
+   "name": "Porta all'Arco",
+   "langs": 5,
+   "why": "type non retenu (porte de ville | arc)"
+  },
+  {
+   "qid": "Q2047629",
+   "name": "Palais des Prieurs",
+   "langs": 4,
+   "why": "doublon de Cathédrale Santa Maria Assunta de Volterra"
+  }
+ ]
+}

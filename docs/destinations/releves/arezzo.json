@@ -1,0 +1,107 @@
+{
+ "key": "arezzo",
+ "name": "Arezzo",
+ "aliases": [
+  "arezzo"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.4667,
+  11.8833
+ ],
+ "wikidata": "Q13378",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2263308",
+   "name": "Cathédrale San Donato",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.467,
+   "lon": 11.88317,
+   "langs": 18,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "cathédrale d'Arezzo",
+   "frwiki": "Cathédrale San Donato d'Arezzo",
+   "image": "Arezzo-cattedrale05.jpg",
+   "description": "La cathédrale San Donato (Cattedrale di San Donato) est le Duomo de la ville toscane d'Arezzo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1475948",
+   "name": "Église Santa Maria della Pieve",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.46487,
+   "lon": 11.88359,
+   "langs": 9,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église a Arezzo, Italie",
+   "frwiki": "Église Santa Maria della Pieve (Arezzo)",
+   "image": "Igreja Santa Maria della Pieve Arezzo.jpg",
+   "description": "L'église Santa Maria della Pieve (La Pieve di Santa Maria Assunta o Santa Maria della Pieve ou encore plus simplement la Pieve) est une des églises d'Arezzo, la plus grande et la plus caractéristique par son campanile dit campanile dalle cento buche (« des…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3661177",
+   "name": "Maison de Vasari",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.46895,
+   "lon": 11.88025,
+   "langs": 8,
+   "stars": 2,
+   "type": "palais muséal | palazzo",
+   "wikidataDescription": "bâtiment d'Arezzo, Italie",
+   "frwiki": "Maison de Vasari",
+   "image": "Casa vasari, ar, salone 01.JPG",
+   "description": "La maison de Vasari (en italien : Casa Vasari) est un bâtiment situé via XX Settembre 55 à Arezzo, résidence familiale du peintre, architecte et historien de l'art Giorgio Vasari. Elle conserve des pièces ornées de fresques.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16115",
+   "name": "province d'Arezzo",
+   "langs": 78,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q2292431",
+   "name": "bataille d'Arretium",
+   "langs": 15,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q1677980",
+   "name": "Basilique San Francesco",
+   "langs": 13,
+   "why": "doublon de Cathédrale San Donato"
+  },
+  {
+   "qid": "Q2755131",
+   "name": "La Légende de la Vraie Croix",
+   "langs": 11,
+   "why": "type non retenu (cycle de fresques | bien culturel)"
+  },
+  {
+   "qid": "Q3964103",
+   "name": "Le Songe de Constantin",
+   "langs": 4,
+   "why": "type non retenu (fresque | bien culturel | site touristique)"
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "key": "livorno",
+ "name": "Livourne",
+ "aliases": [
+  "livourne",
+  "livorno"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.55,
+  10.3167
+ ],
+ "wikidata": "Q6761",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q3961371",
+   "name": "Synagogue de Livourne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.54899,
+   "lon": 10.30912,
+   "langs": 8,
+   "stars": 2,
+   "type": "synagogue",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue de Livourne",
+   "image": "Edificio di livorno 02.JPG",
+   "description": "La synagogue de Livourne ou Tempio Maggiore est une synagogue historique de Livourne, en Italie, construite en 1603, partiellement détruite pendant la Seconde Guerre mondiale et reconstruite sous une forme différente entre 1958 et 1962.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3748715",
+   "name": "Vieille Forteresse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.55192,
+   "lon": 10.30294,
+   "langs": 8,
+   "stars": 2,
+   "type": "fort",
+   "wikidataDescription": "fortification à Livourne en Toscane",
+   "frwiki": "Vieille Forteresse",
+   "image": "Livorno, fortezza vecchia 03.jpg",
+   "description": "La Vieille Forteresse (en italien : Fortezza Vecchia), est une fortification située à la limite du port de Livourne, dans la province de Livourne en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3949801",
+   "name": "Sanctuaire de Montenero",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.49277,
+   "lon": 10.34898,
+   "langs": 6,
+   "stars": 2,
+   "type": "cimetière | basilique mineure | sanctuaire | église paroissiale | église de pèlerinage",
+   "wikidataDescription": "",
+   "frwiki": "Sanctuaire de Montenero",
+   "image": "Santuario di montenero 01.JPG",
+   "description": "Le sanctuaire Notre-Dame-des-Grâces de Livourne (en italien : santuario della Madonna delle Grazie), aussi connu sous le nom de sanctuaire de Montenero (santuario di Montenero) en raison de sa situation sur le mont Nero, est un complexe religieux de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1131717",
+   "name": "Temple de la Congrégation hollandaise-allemande",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.54863,
+   "lon": 10.31247,
+   "langs": 6,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Temple de la Congrégation hollandaise-allemande",
+   "image": "Livorno, chiesa olandese nel 2008.jpg",
+   "description": "Le temple de la Congrégation hollandaise-allemande, plus simplement connu comme l‘Église des Hollandais, est une église protestante situé à Livourne en Italie. Ce lieu de culte protestant témoigne du climat interculturel qui régnait à Livourne au XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3739193",
+   "name": "Phare de Livourne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.54378,
+   "lon": 10.29483,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare",
+   "wikidataDescription": "phare italien",
+   "frwiki": "Phare de Livourne",
+   "image": "Fanale dei Pisani 2013.jpg",
+   "description": "Le phare de Livourne (en italien : Faro di Livorno) est un grand phare actif situé sur le front de mer de Livourne (province de Livourne), dans la région de Toscane en Italie. Il est géré par la Marina Militare.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3672904",
+   "name": "Église Sainte-Catherine",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.5549,
+   "lon": 10.30823,
+   "langs": 5,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église Sainte-Catherine de Livourne",
+   "image": "Chiesa Santa Caterina, Livorno.jpg",
+   "description": "L'église Sainte-Catherine de Livourne est l'une des églises catholique de la ville de Livourne, celle dédiée à sainte Catherine de Sienne ; elle est située Piazza dei Domenicani de la Venezia Nuova, le quartier du réseau de canaux-douves de la forteresse…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3867777",
+   "name": "Musée civique Giovanni-Fattori",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.5354,
+   "lon": 10.3054,
+   "langs": 4,
+   "stars": 2,
+   "type": "musée d'art | musée | musée d'art moderne | musée d'un organisme public",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée civique Giovanni Fattori",
+   "image": "Livorno Villa Mimbelli.JPG",
+   "description": "Le musée civique Giovanni Fattori (en italien : Museo civico Giovanni Fattori) est un musée d'art situé via San Jacopo in Acquaviva Livorno à Livourne, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3673780",
+   "name": "Église Santa Maria del Soccorso",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.54556,
+   "lon": 10.31648,
+   "langs": 4,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église à Livourne (Italie)",
+   "frwiki": "Église Santa Maria del Soccorso (Livourne)",
+   "image": "Chiesa Santa Madonna del Soccorso, Livorno.jpg",
+   "description": "L'église Santa Maria del Soccorso (en italien : Chiesa di santa Maria del Soccorso) est un édifice religieux catholique situé piazza della Vittoria de Livourne, en Italie centrale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3678246",
+   "name": "Cisternone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.55251,
+   "lon": 10.31957,
+   "langs": 3,
+   "stars": 2,
+   "type": "réservoir d'eau | bâtiment",
+   "wikidataDescription": "bâtiment de Livourne, Italie",
+   "frwiki": "Cisternone",
+   "image": "Cisternone Livorno.jpg",
+   "description": "Le Cisternone, ou Gran Conserva, est une citerne monumentale de style néoclassique construite dans la première moitié du XIXe siècle par l'architecte Pasquale Poccianti, pour l'approvisionnement en eau de Livourne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3516750",
+   "name": "Teatro Carlo Goldoni",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 43.546,
+   "lon": 10.3134,
+   "langs": 3,
+   "stars": 2,
+   "type": "théâtre",
+   "wikidataDescription": "salle de spectacle de Livourne, Italie",
+   "frwiki": "Teatro Carlo-Goldoni (Livourne)",
+   "image": "Teatro Goldoni, Livorno.jpg",
+   "description": "Le théâtre Carlo-Goldoni (en italien, Teatro Carlo Goldoni) est le plus important théâtre de Livourne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3995426",
+   "name": "Tour de Magnale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.56596,
+   "lon": 10.30625,
+   "langs": 3,
+   "stars": 2,
+   "type": "tour",
+   "wikidataDescription": "tour de guet à Livourne en Toscane",
+   "frwiki": "Tour de Magnale",
+   "image": "Giovanni Fattori 024.jpg",
+   "description": "La tour de Magnale (en italien : Torre del Magnale), parfois appelée Torraccia, est une ancienne tour de guet qui se trouvait à l'intérieur du port de Livourne dans la province de Livourne en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3995428",
+   "name": "Tour du Marzocco",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.56631,
+   "lon": 10.30401,
+   "langs": 3,
+   "stars": 2,
+   "type": "tour",
+   "wikidataDescription": "tour à Livourne en Toscane",
+   "frwiki": "Tour du Marzocco",
+   "image": "Torre del Marzocco, Livorno 3.jpg",
+   "description": "La tour du Marzocco (en italien : Torre del Marzocco), est une ancienne tour de guet datant du XVe siècle située dans le port de Livourne, dans la province de Livourne en Toscane.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16200",
+   "name": "province de Livourne",
+   "langs": 78,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q1508927",
+   "name": "Méditerranée",
+   "langs": 9,
+   "why": "type non retenu (département français)"
+  },
+  {
+   "qid": "Q3909242",
+   "name": "Port de Livourne",
+   "langs": 7,
+   "why": "type non retenu (port)"
+  },
+  {
+   "qid": "Q2942701",
+   "name": "Cathédrale de Livourne",
+   "langs": 7,
+   "why": "doublon de Synagogue de Livourne"
+  },
+  {
+   "qid": "Q654461",
+   "name": "Basket Livorno",
+   "langs": 6,
+   "why": "type non retenu (équipe de basket-ball)"
+  },
+  {
+   "qid": "Q3655760",
+   "name": "Chantier naval des frères Orlando",
+   "langs": 5,
+   "why": "type non retenu (compagnie | chantier naval)"
+  },
+  {
+   "qid": "Q3889130",
+   "name": "Modigliani Forum",
+   "langs": 4,
+   "why": "type non retenu (aréna)"
+  },
+  {
+   "qid": "Q2974133",
+   "name": "Circuito di Montenero",
+   "langs": 3,
+   "why": "type non retenu (circuit de sport mécanique)"
+  },
+  {
+   "qid": "Q3749023",
+   "name": "Fosso Reale",
+   "langs": 3,
+   "why": "type non retenu (douves | canal)"
+  }
+ ]
+}

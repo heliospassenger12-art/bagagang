@@ -73,9 +73,10 @@ SPOILERS = ['tournoi', 'tournament', 'club', 'station', 'gare', 'université', '
             'place of', 'ferroviaire', 'autoroutier', 'routier', 'télévision', 'radio', 'opérations', 'national park',
             'parc national', 'business', 'affaires', 'bureaux', 'office', 'résidentiel', 'residential', 'logements',
             'métro', 'tramway', 'ville', 'couture', 'événement', 'event', 'compétition', 'festival', 'édition', 'groupe', 'compagnie', 'troupe']
-# Au plus un stade et un cimetière par ville.
-SUBCAPS = {'stade': 1, 'cimetière': 1}
-SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery']}
+# Au plus un stade, un cimetière et deux phares par ville.
+SUBCAPS = {'stade': 1, 'cimetière': 1, 'phare': 2}
+STADIUM_MIN_LANGS = 40  # un stade n'est une visite que s'il est mondialement connu
+SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'], 'phare': ['phare', 'lighthouse']}
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
@@ -394,6 +395,8 @@ def build_city(dest):
             continue
         sub = next((name for name, keys in SUBS.items() if has_word(row['type'], keys)), None)
         if sub and counts.get(sub, 0) >= SUBCAPS[sub]:
+            continue
+        if sub == 'stade' and row['langs'] < STADIUM_MIN_LANGS:
             continue
         twin = duplicate(row['name'], (row['lat'], row['lon']), [(k['name'], k['lat'], k['lon']) for k in kept])
         if twin:

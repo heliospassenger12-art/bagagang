@@ -1,0 +1,197 @@
+{
+ "key": "pistoia",
+ "name": "Pistoia",
+ "aliases": [
+  "pistoia"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.9333,
+  10.9167
+ ],
+ "wikidata": "Q13376",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2557858",
+   "name": "Dôme de Pistoie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93322,
+   "lon": 10.9179,
+   "langs": 19,
+   "stars": 2,
+   "type": "cathédrale | basilique mineure",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Dôme de Pistoie",
+   "image": "Pistoia -Duomo, esterno-.JPG",
+   "description": "La cathédrale de Pistoie ou cathédrale Saint-Zénon (Duomo di Pistoia ou Cattedrale di San Zeno en italien) est le principal édifice religieux de la ville de Pistoie, en Toscane. Il est situé sur la piazza del Duomo dans le centre de la ville médiévale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1148335",
+   "name": "Pieve Sant'Andrea",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93553,
+   "lon": 10.91428,
+   "langs": 11,
+   "stars": 2,
+   "type": "piève | église",
+   "wikidataDescription": "église à Pistoia, Italie",
+   "frwiki": "Pieve Sant'Andrea de Pistoia",
+   "image": "Pistoia, sant'andrea, esterno, facciata 02.jpg",
+   "description": "La pieve Sant'Andrea de Pistoia, est une église du VIIIe siècle dédiée à l'apôtre saint André. La structure fait partie du diocèse de Pistoia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1248729",
+   "name": "Cimetière militaire brésilien de Pistoia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.94503,
+   "lon": 10.94321,
+   "langs": 10,
+   "stars": 2,
+   "type": "cimetière",
+   "wikidataDescription": "",
+   "frwiki": "Cimetière militaire brésilien de Pistoia",
+   "image": "Pistoia, Monumento votivo militare brasiliano, 1967, 02,1.jpg",
+   "description": "Le cimetière militaire brésilien de Pistoia est un ancien cimetière militaire brésilien de la Seconde Guerre mondiale, situé dans la région Toscane en Italie. Il se trouve en périphérie de la ville de Pistoia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3636817",
+   "name": "Baptistère de Pistoia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93311,
+   "lon": 10.91709,
+   "langs": 7,
+   "stars": 2,
+   "type": "église | baptistère",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Baptistère de Pistoia",
+   "image": "Pistoia, antico palazzo dei Vescovi, interno, sovrapportico del duomo, veduta verso il battistero-edit.jpg",
+   "description": "Le baptistère de Pistoia (Battistero di San Giovanni in Corte ou Ritondo de Pistoia) se trouve dans le centre historique, piazza del Duomo, en face de la cathédrale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1115358",
+   "name": "Basilique de Notre-Dame de l'humilité",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93278,
+   "lon": 10.91417,
+   "langs": 6,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "",
+   "frwiki": "Basilique de Notre-Dame-de-l'Humilité",
+   "image": "Pistoia, basilica della Madonna dell'Umiltà (01).jpg",
+   "description": "La basilique de Notre-Dame-de-l'Humilité (Basilica della Madonna dell'Umiltàde en italien) de Pistoia en Toscane est une basilique mineure et un sanctuaire dédié à la Vierge Marie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1115774",
+   "name": "Église Saint-Jean-hors-les-murs",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93201,
+   "lon": 10.91649,
+   "langs": 5,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Église Saint-Jean-hors-les-murs",
+   "image": "Pistoia, chiesa di San Giovanni Fuorcivitas (01).jpg",
+   "description": "L'église Saint-Jean-hors-les-murs (Chiesa di San Giovanni Fuorcivitas en italien) est un complexe religieux de style roman important dans le centre de Pistoia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3748713",
+   "name": "Forteresse Santa Barbara",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.92913,
+   "lon": 10.92263,
+   "langs": 4,
+   "stars": 2,
+   "type": "fort | musée | bâtiment militaire muséal | musée national italien | parc historique muséal | musée du ministère italien ",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Forteresse Santa Barbara",
+   "image": "Pistoia, fortezza di santa barbara, ingresso, ponte su fossato 01.jpg",
+   "description": "La forteresse Santa Barbara (en italien : Fortezza Santa Barbara), est une ancienne fortification qui est située dans la commune de Pistoia, dans la province de Pistoia en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3670080",
+   "name": "Église San Francesco de Pistoia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.93524,
+   "lon": 10.91219,
+   "langs": 4,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "",
+   "frwiki": "Église San Francesco de Pistoia",
+   "image": "Pistoia, san francesco, esterno 01.jpg",
+   "description": "L’église San Francesco est un lieu de culte catholique de la ville de Pistoia, située sur la place San Francesco, et siège de la paroisse du même nom affiliée aux prêtres du Sacré-Cœur de Jésus.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16245",
+   "name": "province de Pistoia",
+   "langs": 76,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q633362",
+   "name": "bataille de Gavinana",
+   "langs": 9,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q3925522",
+   "name": "Chaire de Sant'Andrea",
+   "langs": 7,
+   "why": "type non retenu (œuvre d’art | ambon | sculpture)"
+  },
+  {
+   "qid": "Q1115846",
+   "name": "hôpital du Ceppo",
+   "langs": 7,
+   "why": "type non retenu (hôpital | ancien hôpital | musée | musée d'histoire locale |)"
+  }
+ ]
+}

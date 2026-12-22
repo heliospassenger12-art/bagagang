@@ -1,0 +1,120 @@
+{
+ "key": "cortona",
+ "name": "Cortone",
+ "aliases": [
+  "cortone",
+  "cortona"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.2667,
+  11.9833
+ ],
+ "wikidata": "Q52080",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q3635749",
+   "name": "Église Santa Margherita",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.27654,
+   "lon": 11.99237,
+   "langs": 6,
+   "stars": 2,
+   "type": "basilique mineure | sanctuaire",
+   "wikidataDescription": "église à Cortona, Italie",
+   "frwiki": "Basilique Sainte-Marguerite de Cortone",
+   "image": "Cortona, basilica di santa margherita, esterno 01.jpg",
+   "description": "La basilique Sainte- Marguerite est une église catholique romaine de style néo-gothique, située à l'extérieur de la ville de Cortone, en Italie, dédiée à une sainte originaire de la ville, Marguerite de Cortone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330320",
+   "name": "Musée diocésain à Cortone",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.27213,
+   "lon": 11.98315,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée d'art | musée diocésain | musée | musée religieux | musée privé",
+   "wikidataDescription": "musée d'art",
+   "frwiki": "Musée diocésain (Cortone)",
+   "image": "Cortona, museo diocesano, esterno 01.jpg",
+   "description": "Le musée diocésain de Cortone est un musée d'art situé sur la Piazza del Duomo 1, à Cortone, dans la province d'Arezzo, en Toscane. Il est installé dans l'ancienne Église del Gesù.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3670043",
+   "name": "Église Saint-François de Cortone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.27524,
+   "lon": 11.98685,
+   "langs": 4,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne à Cortone",
+   "frwiki": "Église Saint-François de Cortone",
+   "image": "Cortona, san francesco, esterno 03.jpg",
+   "description": "L’église Saint-François (italien : chiesa di San Francesco) est un édifice religieux catholique du XIIe siècle situé à Cortone, en Italie. Elle est construite à la demande du frère Elia Coppi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3674002",
+   "name": "Église Santa Maria delle Grazie al Calcinaio (Cortona)",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.27031,
+   "lon": 11.98674,
+   "langs": 3,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "bâtiment religieux",
+   "frwiki": "Église Santa Maria delle Grazie al Calcinaio (Cortona)",
+   "image": "Cortona, madonna del calcinaio, esterno 03.jpg",
+   "description": "L'église Santa Maria delle Grazie al Calcinaio (en français, « église Sainte-Marie des Grâces au chaufournier ») est une église catholique située à Calcinaio en contrebas de la ville de Cortone, en province d'Arezzo.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q1097702",
+   "name": "cathédrale de Cortone",
+   "langs": 10,
+   "why": "type non retenu (cocathédrale)"
+  },
+  {
+   "qid": "Q3603930",
+   "name": "Académie étrusque de Cortone",
+   "langs": 8,
+   "why": "type non retenu (académie | archives)"
+  },
+  {
+   "qid": "Q2540274",
+   "name": "Camucia",
+   "langs": 8,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3867994",
+   "name": "Musée de l'Académie étrusque de Cortone",
+   "langs": 3,
+   "why": "doublon de Musée diocésain à Cortone"
+  }
+ ]
+}

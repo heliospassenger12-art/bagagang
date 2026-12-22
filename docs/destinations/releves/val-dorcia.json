@@ -1,0 +1,335 @@
+{
+ "key": "val-dorcia",
+ "name": "Pienza et le Val d’Orcia",
+ "aliases": [
+  "pienza",
+  "val d orcia",
+  "montalcino",
+  "bagno vignoni",
+  "san quirico d orcia"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.0786,
+  11.6789
+ ],
+ "wikidata": "Q91341",
+ "radiusKm": 18,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q217449",
+   "name": "Val d'Orcia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.06667,
+   "lon": 11.55,
+   "langs": 41,
+   "stars": 3,
+   "type": "vallée | paysage culturel",
+   "wikidataDescription": "vallée italienne",
+   "frwiki": "Val d'Orcia",
+   "image": "Val d'orcia -pienza.JPG",
+   "description": "Le val d'Orcia est une vaste vallée italienne traversée par la rivière Orcia qui lui donne son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1247143",
+   "name": "Abbaye territoriale Santa Maria de Monte Oliveto Maggiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.17528,
+   "lon": 11.54417,
+   "langs": 21,
+   "stars": 2,
+   "type": "abbaye territoriale | circonscription ecclésiastique soumise immédiatement au saint-siège",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye territoriale Santa Maria de Monte Oliveto Maggiore",
+   "image": "MonteOlivieto.jpg",
+   "description": "L'abbaye territoriale Santa Maria de Monte Oliveto Maggiore (en italien : abbazia territoriale di Monte Oliveto Maggiore ou Monteoliveto Maggiore, et en latin : Territorialis Abbatia S.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q620729",
+   "name": "Dôme de Pienza",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.07633,
+   "lon": 11.67914,
+   "langs": 14,
+   "stars": 2,
+   "type": "cocathédrale | église",
+   "wikidataDescription": "",
+   "frwiki": "Dôme de Pienza",
+   "image": "Dom Fassade3- s.jpg",
+   "description": "Le Dôme de Pienza (concattedrale di Santa Maria Assunta) est l'édifice religieux le plus important de Pienza, en province de Sienne, appartenant au diocèse de Montepulciano-Chiusi-Pienza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1883452",
+   "name": "Église San Biagio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.09077,
+   "lon": 11.77461,
+   "langs": 12,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église en Toscane (Italie)",
+   "frwiki": "Église San Biagio de Montepulciano",
+   "image": "SBiagio von SO2- s.jpg",
+   "description": "L’église San Biagio (Chiesa di San Biagio ou, en raison de sa monumentalité, Tempio di San Biagio) est une église de culte catholique située à environ un kilomètre au sud-ouest sous les fortifications de la ville de Montepulciano, dans la province de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942726",
+   "name": "Église paroissiale de Montepulciano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.09236,
+   "lon": 11.78084,
+   "langs": 9,
+   "stars": 2,
+   "type": "dôme | cathédrale catholique",
+   "wikidataDescription": "édifice religieux à Montepulciano, Italie",
+   "frwiki": "Cathédrale de Montepulciano",
+   "image": "Duomo di montepulciano, esterno 01.jpg",
+   "description": "La cathédrale de Montepulciano est une église catholique romaine de Montepulciano, en Italie. Il s'agit de la cathédrale du diocèse de Montepulciano-Chiusi-Pienza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q334276",
+   "name": "Abbaye de Sant'Antimo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.99964,
+   "lon": 11.51564,
+   "langs": 7,
+   "stars": 2,
+   "type": "abbaye",
+   "wikidataDescription": "abbaye romane de Toscane, Italie",
+   "frwiki": "Abbaye de Sant'Antimo",
+   "image": "Abbazia di Sant'Antimo - 01.jpg",
+   "description": "L'abbaye de Sant'Antimo est une abbaye romane, située près de Montalcino (sur la frazione Castelnuovo dell'Abate), en Toscane dans la province de Sienne (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942724",
+   "name": "Cathédrale de Montalcino",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.05875,
+   "lon": 11.4877,
+   "langs": 6,
+   "stars": 2,
+   "type": "cocathédrale | église",
+   "wikidataDescription": "édifice religieux en Italie",
+   "frwiki": "Cathédrale de Montalcino",
+   "image": "Montalcino - Duomo di Montalcino - 2025-09-02 12-54-05 017.jpg",
+   "description": "La cathédrale de Montalcino est une église catholique romaine de Montalcino, en Italie. Il s'agit d'une cocathédrale de l'archidiocèse de Sienne-Colle di Val d'Elsa-Montalcino.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27889399",
+   "name": "Forteresse médicéenne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.09083,
+   "lon": 11.77972,
+   "langs": 3,
+   "stars": 2,
+   "type": "forteresse",
+   "wikidataDescription": "forteresse italienne à Montepulciano",
+   "frwiki": "Forteresse médicéenne (Montepulciano)",
+   "image": "Fortezza di Montepulciano.jpg",
+   "description": "La forteresse médicéenne (en italien : Fortezza Medicea) est un édifice militaire de l'ancienne république de Sienne situé dans la commune de Montepulciano (province de Sienne) en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3388250",
+   "name": "Pieve di Corsignano",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.07701,
+   "lon": 11.67137,
+   "langs": 3,
+   "stars": 2,
+   "type": "piève",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Pieve di Corsignano",
+   "image": "Pieve di Corsignano.JPG",
+   "description": "La Pieve di Corsignano ou église Saint-Vital-et-Saint-Modeste (Pieve dei Santi Vito e Modesto en italien) est une église romane située sur le territoire de la commune italienne de Pienza, en Toscane.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q91168",
+   "name": "Chianciano Terme",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91217",
+   "name": "Montepulciano",
+   "langs": 60,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91208",
+   "name": "Montalcino",
+   "langs": 59,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91119",
+   "name": "Buonconvento",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91430",
+   "name": "San Quirico d'Orcia",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91152",
+   "name": "Castiglione d'Orcia",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91476",
+   "name": "Torrita di Siena",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91484",
+   "name": "Trequanda",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91464",
+   "name": "Sinalunga",
+   "langs": 50,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91422",
+   "name": "San Giovanni d'Asso",
+   "langs": 46,
+   "why": "type non retenu (municipio | ancienne commune italienne)"
+  },
+  {
+   "qid": "Q2327426",
+   "name": "désert d'Accona",
+   "langs": 21,
+   "why": "type non retenu (zone géographique)"
+  },
+  {
+   "qid": "Q1139769",
+   "name": "Crete senesi",
+   "langs": 13,
+   "why": "type non retenu (zone géographique)"
+  },
+  {
+   "qid": "Q3815086",
+   "name": "Palais Piccolomini",
+   "langs": 13,
+   "why": "doublon de Dôme de Pienza"
+  },
+  {
+   "qid": "Q799948",
+   "name": "Bagno Vignoni",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q748150",
+   "name": "Montisi",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2175750",
+   "name": "Acquaviva",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q2795287",
+   "name": "Rocca d'Orcia",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q15720771",
+   "name": "Monticchiello",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3663655",
+   "name": "Cathédrale de Chiusure",
+   "langs": 6,
+   "why": "doublon de Abbaye territoriale Santa Maria de Monte Oliveto Maggiore"
+  },
+  {
+   "qid": "Q3889909",
+   "name": "Palazzo comunale",
+   "langs": 5,
+   "why": "doublon de Dôme de Pienza"
+  },
+  {
+   "qid": "Q3891072",
+   "name": "Palazzo Vescovile",
+   "langs": 4,
+   "why": "doublon de Dôme de Pienza"
+  },
+  {
+   "qid": "Q2945646",
+   "name": "Centre historique de Pienza",
+   "langs": 3,
+   "why": "doublon de Dôme de Pienza"
+  },
+  {
+   "qid": "Q24575434",
+   "name": "Museo Civico di Montepulciano",
+   "langs": 3,
+   "why": "doublon de Église paroissiale de Montepulciano"
+  }
+ ]
+}

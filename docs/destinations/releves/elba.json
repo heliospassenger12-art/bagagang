@@ -1,0 +1,334 @@
+{
+ "key": "elba",
+ "name": "Île d’Elbe",
+ "aliases": [
+  "ile d elbe",
+  "elba",
+  "portoferraio"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  42.78,
+  10.275
+ ],
+ "wikidata": "Q45328",
+ "radiusKm": 20,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q16555250",
+   "name": "Phare de Capo Focardo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.75437,
+   "lon": 10.40967,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare",
+   "wikidataDescription": "phare italien",
+   "frwiki": "Phare de Capo Focardo",
+   "image": "Forte focardo.jpg",
+   "description": "Le phare de Capo Focardo (en italien : Faro di Capo Focardo) est un phare actif situé à la pointe sud-est du golfe de Porto Azzurro commune de l'île d'Elbe (province de Livourne), dans la région de Toscane en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16555281",
+   "name": "Phare de Portoferraio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.81635,
+   "lon": 10.33406,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare",
+   "wikidataDescription": "phare italien",
+   "frwiki": "Phare de Portoferraio",
+   "image": "Portoferraio Lighthouse 01.jpg",
+   "description": "Le phare de Portoferraio (en italien : Faro di Portoferraio et aussi Faro del Forte Stella) est un phare actif situé sur le rempart nord de l'ancien Fort Stella à Portoferraio, une commune de l'île d'Elbe (province de Livourne), dans la région de Toscane…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4012768",
+   "name": "Villa Napoleonica",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.78553,
+   "lon": 10.28039,
+   "langs": 4,
+   "stars": 2,
+   "type": "villa | musée | musée historique | maison-musée",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Villa Napoleonica",
+   "image": "Villa di San Martino 01.jpg",
+   "description": "La Villa Napoleonica (ou Villa San Martino) est l'une des deux résidences occupées à Portoferraio par Napoléon Bonaparte pendant son exil sur l'Île d'Elbe, où elle était sa résidence d'été.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3748572",
+   "name": "Fort Longone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.76502,
+   "lon": 10.40243,
+   "langs": 3,
+   "stars": 2,
+   "type": "fort",
+   "wikidataDescription": "fortification côtière à l'île d'Elbe",
+   "frwiki": "Fort Longone",
+   "image": "Forte longone 01.jpg",
+   "description": "Le fort Longone, (en italien : Forte Longone ou Forte di Longone, également connu sous le nom de forte di San Giacomo et au XVIIe siècle sous le nom de forte Benaventano car le superviseur de la construction du fort était le cinquième comte de Benavente…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q24937495",
+   "name": "Lo Spino",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.74713,
+   "lon": 10.18193,
+   "langs": 3,
+   "stars": 2,
+   "type": "site archéologique",
+   "wikidataDescription": "",
+   "frwiki": "Lo Spino",
+   "image": "Lo Spino (Elba).jpg",
+   "description": "La petite nécropole de Lo Spino est un ensemble de tombes du début de l'Âge du fer situées sur l'île d'Elbe, sur le plateau surplombant Seccheto, une frazione de la commune de Campo nell'Elba, dans la province de Livourne, en Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3950680",
+   "name": "Sassi Ritti",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.74694,
+   "lon": 10.19649,
+   "langs": 3,
+   "stars": 2,
+   "type": "site archéologique | menhir",
+   "wikidataDescription": "ensemble de quatre menhirs à Campo nell'Elba, Italie",
+   "frwiki": "Sassi Ritti",
+   "image": "Sassi Ritti (Elba Island).jpg",
+   "description": "Le petit complexe mégalithique de Sassi Ritti est situé sur l'île d'Elbe, non loin de San Piero in Campo, une frazione de la commune de Campo nell'Elba, en Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3966668",
+   "name": "Spiaggia di Fetovaia",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 42.73282,
+   "lon": 10.15365,
+   "langs": 3,
+   "stars": 2,
+   "type": "plage",
+   "wikidataDescription": "établissement humain en Italie",
+   "frwiki": "Plage de Fetovaia",
+   "image": "Aerial image of Fetovaia (view from the southeast).jpg",
+   "description": "La plage de Fetovaia est une plage de l'île d'Elbe (Toscane) située dans la partie sud-ouest de l'île.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q157856",
+   "name": "Portoferraio",
+   "langs": 63,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157837",
+   "name": "Porto Azzurro",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157708",
+   "name": "Campo nell'Elba",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157720",
+   "name": "Capoliveri",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157805",
+   "name": "Marciana Marina",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q157792",
+   "name": "Marciana",
+   "langs": 53,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q212203",
+   "name": "archipel toscan",
+   "langs": 50,
+   "why": "type non retenu (groupe d'îles)"
+  },
+  {
+   "qid": "Q157861",
+   "name": "Rio Marina",
+   "langs": 46,
+   "why": "type non retenu (ancienne commune italienne | municipio)"
+  },
+  {
+   "qid": "Q157864",
+   "name": "Rio nell'Elba",
+   "langs": 46,
+   "why": "type non retenu (ancienne commune italienne | municipio)"
+  },
+  {
+   "qid": "Q1111568",
+   "name": "parc national de l'Archipel toscan",
+   "langs": 23,
+   "why": "type non retenu (parc national | aire protégée)"
+  },
+  {
+   "qid": "Q44835372",
+   "name": "Rio",
+   "langs": 19,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q962966",
+   "name": "vol BOAC 781",
+   "langs": 18,
+   "why": "type non retenu (accident aérien)"
+  },
+  {
+   "qid": "Q114345",
+   "name": "aéroport de Marina di Campo",
+   "langs": 17,
+   "why": "type non retenu (aéroport)"
+  },
+  {
+   "qid": "Q1229122",
+   "name": "Palmaiola",
+   "langs": 14,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q1752113",
+   "name": "mont Capanne",
+   "langs": 13,
+   "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q1898310",
+   "name": "Marina di Campo",
+   "langs": 12,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3396036",
+   "name": "Pomonte",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1601943",
+   "name": "Poggio",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3947792",
+   "name": "San Piero in Campo",
+   "langs": 9,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1814482",
+   "name": "bataille d'Elbe",
+   "langs": 8,
+   "why": "type non retenu (bataille navale)"
+  },
+  {
+   "qid": "Q3953847",
+   "name": "Seccheto",
+   "langs": 8,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3674570",
+   "name": "Chiessi",
+   "langs": 8,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3802955",
+   "name": "Isola dei Topi",
+   "langs": 7,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q2717958",
+   "name": "îles Gemini",
+   "langs": 4,
+   "why": "type non retenu (groupe d'îles)"
+  },
+  {
+   "qid": "Q3901925",
+   "name": "Piane alla Sughera",
+   "langs": 3,
+   "why": "type non retenu (site préhistorique)"
+  },
+  {
+   "qid": "Q3909270",
+   "name": "Port de Portoferraio",
+   "langs": 3,
+   "why": "type non retenu (port)"
+  },
+  {
+   "qid": "Q15070135",
+   "name": "île d'Ortano",
+   "langs": 3,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q2089906",
+   "name": "Scoglietto di Portoferraio",
+   "langs": 3,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q3748556",
+   "name": "Fort Focardo",
+   "langs": 3,
+   "why": "doublon de Phare de Capo Focardo"
+  }
+ ]
+}

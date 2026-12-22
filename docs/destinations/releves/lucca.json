@@ -1,0 +1,251 @@
+{
+ "key": "lucca",
+ "name": "Lucques",
+ "aliases": [
+  "lucques",
+  "lucca"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.85,
+  10.5167
+ ],
+ "wikidata": "Q13373",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1282278",
+   "name": "Cathédrale Saint-Martin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.84066,
+   "lon": 10.50587,
+   "langs": 24,
+   "stars": 2,
+   "type": "cathédrale",
+   "wikidataDescription": "édifice religieux situé à Lucques, Italie",
+   "frwiki": "Cathédrale Saint-Martin de Lucques",
+   "image": "Dome Lucques Duomo San Martino Lucca.jpg",
+   "description": "La cathédrale de Lucques ou cathédrale Saint-Martin (en italien : Duomo di Lucca ou cattedrale di San Martino) est la cathédrale de la ville de Lucques, en Toscane, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q762111",
+   "name": "San Frediano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.84611,
+   "lon": 10.50472,
+   "langs": 16,
+   "stars": 2,
+   "type": "basilique mineure | église paroissiale",
+   "wikidataDescription": "église à Lucques, Italie",
+   "frwiki": "Basilique Saint-Fridien de Lucques",
+   "image": "Basilica di San Frediano Lucca.jpg",
+   "description": "La basilique Saint-Fridien (en italien : Basilica di San Frediano) est une des plus anciennes églises de Lucques, en Toscane, située sur la place homonyme, elle est de style roman toscan.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1067038",
+   "name": "Place de l'Amphithéâtre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84535,
+   "lon": 10.50615,
+   "langs": 12,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Lucques, en Italie",
+   "frwiki": "Place de l'Amphithéâtre (Lucques)",
+   "image": "Lucca Piazza dell’Anfiteatro 2021.jpg",
+   "description": "La place de l’Amphithéâtre (italien : piazza dell'Anfiteatro) est une place de la ville de Lucques en Italie, édifiée sur les restes d'un ancien amphithéâtre romain du IIe siècle apr. J.-C. , à qui elle doit sa forme elliptique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2265902",
+   "name": "Torre Guinigi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84371,
+   "lon": 10.50701,
+   "langs": 12,
+   "stars": 2,
+   "type": "tour | bâtiment civil historique muséal | bâtiment militaire muséal | musée d'un organisme public",
+   "wikidataDescription": "",
+   "frwiki": "Torre Guinigi",
+   "image": "Torre Guinigi from Torre Torre dell'Orologio.jpg",
+   "description": "La Torre Guinigi est la plus importante tour de la ville de Lucques en Toscane. Elle est accessible par la via Sant'Andrea, au 45.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2219262",
+   "name": "Musée du palais Mansi",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.84361,
+   "lon": 10.49917,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée | musée d'art moderne | musée national italien | musée ethnographique | musée du mi",
+   "wikidataDescription": "musée d'art italien",
+   "frwiki": "Musée national du palais Mansi",
+   "image": "Palazzo mansi, cortile 02.JPG",
+   "description": "Le musée national du palais Mansi (en italien : Museo Nazionale di palazzo Mansi) est une pinacothèque située à Lucques, en Toscane. Il est situé Via Galli Tassi 43, dans un palais acquis par la famille Mansi en 1616.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330090",
+   "name": "Musée de la villa Guinigi de Lucques",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.84549,
+   "lon": 10.51244,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée d'art | musée national | musée archéologique | musée national italien | musée religieux | musée du ministère itali",
+   "wikidataDescription": "musée d'art italien",
+   "frwiki": "Musée de la villa Guinigi de Lucques",
+   "image": "Villa guinigi, esterno 02.jpg",
+   "description": "Le musée de la villa Guinigi de Lucques (Museo Nazionale Guinigi) est un des musées de la ville de Lucques en Toscane, situé dans une villa de la famille Guinigi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q93679",
+   "name": "Église Saint-François",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.84542,
+   "lon": 10.51128,
+   "langs": 7,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église de Lucques (Lucca)",
+   "frwiki": "Basilique Saint-François de Lucques",
+   "image": "686LuccaSFrancesco.JPG",
+   "description": "La Basilique Saint-François de Lucques est située sur la place du même nom et était attachée à un ancien couvent.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3361303",
+   "name": "Palazzo Ducale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84143,
+   "lon": 10.50203,
+   "langs": 5,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "",
+   "frwiki": "Palazzo Ducale (Lucques)",
+   "image": "PalazzoDucale-Lucca.jpg",
+   "description": "Le Palazzo Ducale, appelé aussi Palazzo della Provincia, est un des palais historiques de la ville de Lucques en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3360907",
+   "name": "Palais Pfanner",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.84615,
+   "lon": 10.5033,
+   "langs": 4,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "",
+   "frwiki": "Palais Pfanner",
+   "image": "Palazzo pfanner, facciata interna.jpg",
+   "description": "Le Palais Pfanner, ou Palais Controni-Pfanner, est un palais situé dans la ville de Lucques en Toscane, en bordure de son enceinte fortifiée, les Mura di Lucca, accessible par le 33, Via degli Asili.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3902313",
+   "name": "Piazza San Martino",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.8408,
+   "lon": 10.50505,
+   "langs": 4,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "",
+   "frwiki": "Piazza San Martino",
+   "image": "Lucca (8189977084).jpg",
+   "description": "La Piazza San Martino est une place au centre de la ville de Lucques, dominée principalement par la façade asymétrique de la cathédrale, dédiée à San Martino, avec son haut portique et le clocher.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16202",
+   "name": "province de Lucques",
+   "langs": 73,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q216881",
+   "name": "Capannori",
+   "langs": 58,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q1809639",
+   "name": "Église San Michele in Foro",
+   "langs": 15,
+   "why": "doublon de San Frediano"
+  },
+  {
+   "qid": "Q3078505",
+   "name": "enceinte de Lucques",
+   "langs": 7,
+   "why": "type non retenu (rempart de ville)"
+  },
+  {
+   "qid": "Q3995476",
+   "name": "Torre delle Ore",
+   "langs": 7,
+   "why": "doublon de Torre Guinigi"
+  },
+  {
+   "qid": "Q23772740",
+   "name": "Palazzo Pretorio",
+   "langs": 4,
+   "why": "doublon de Palazzo Ducale"
+  }
+ ]
+}

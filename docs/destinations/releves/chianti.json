@@ -1,0 +1,365 @@
+{
+ "key": "chianti",
+ "name": "Chianti",
+ "aliases": [
+  "chianti",
+  "greve in chianti",
+  "radda in chianti",
+  "castellina in chianti"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.5833,
+  11.3167
+ ],
+ "wikidata": "Q82707",
+ "radiusKm": 18,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2878647",
+   "name": "Badia a Passignano",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.5773,
+   "lon": 11.2475,
+   "langs": 8,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Abbaye de Saint Michel (Passignano)",
+   "image": "Badiapassignao.jpg",
+   "description": "Badia a Passignano est plus précisément le lieu de l'abbaye Saint-Michel-Archange de Passignano (en italien : l'Abbazia di San Michele Arcangelo a Passignano), aujourd'hui la désignation d'une frazione de la commune de Tavarnelle Val di Pesa dans la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1083021",
+   "name": "Villa Medicea di Lappeggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.71417,
+   "lon": 11.30973,
+   "langs": 6,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Lappeggi",
+   "image": "Villa di lappeggi, 00.JPG",
+   "description": "La Villa Medicea di Lappeggi (ou Appeggio ou La Peggio) est une villa médicéenne qui se situe entre les localités d'Antella et Grassina, frazioni de Bagno a Ripoli, au proche sud-est de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2970958",
+   "name": "Château de Verrazzano",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.6016,
+   "lon": 11.2852,
+   "langs": 5,
+   "stars": 2,
+   "type": "château fort",
+   "wikidataDescription": "",
+   "frwiki": "Château de Verrazzano",
+   "image": "Verrazzano Castle.jpg",
+   "description": "Le château de Verrazzano est situé sur la commune de Greve in Chianti en Toscane, à 348 mètres d'altitude.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q952641",
+   "name": "Florence American Cemetery and Memorial",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.69153,
+   "lon": 11.20821,
+   "langs": 5,
+   "stars": 2,
+   "type": "cimetière",
+   "wikidataDescription": "cimetière militaire d'Impruneta, Italie",
+   "frwiki": "Cimetière américain de Florence",
+   "image": "Florence American Cemetery and Memorial 5.jpg",
+   "description": "Le cimetière américain de Florence (en anglais : Florence American Cemetery and Memorial) est un cimetière militaire américain de la Seconde Guerre mondiale, situé à 12 kilomètres au sud de Florence en Italie. 4 402 soldats américains, appartenant pour la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q672935",
+   "name": "Fonte della Fata Morgana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.73176,
+   "lon": 11.27873,
+   "langs": 4,
+   "stars": 2,
+   "type": "fontaine | bâtiment civil historique muséal | musée | musée d'un organisme public",
+   "wikidataDescription": "",
+   "frwiki": "Fonte della Fata Morgana",
+   "image": "Fonte della fata morgana, esterno 00,0.jpg",
+   "description": "La Source de la Fata Morgana est un petit bâtiment du XVIe siècle, isolé à la campagne, à proximité de Grassina dans la commune de Bagno a Ripoli, dans la Province de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1634195",
+   "name": "Musée Giuliano Ghelli de San Casciano",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.65761,
+   "lon": 11.18461,
+   "langs": 3,
+   "stars": 2,
+   "type": "musée | tuscan museum of regional importance | musée d'art | musée archéologique | musée religieux | musée d'un organism",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée Giuliano Ghelli de San Casciano",
+   "image": "Museo san casciano.jpg",
+   "description": "Le Musée Giuliano Ghelli ou Musée de San Casciano est un musée situé à l'intérieur du couvent de l'église Santa Maria del Gesù o del Suffragio à San Casciano in Val di Pesa, dans l’aire de la ville métropolitaine de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3904682",
+   "name": "Pieve di San Pancrazio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.62713,
+   "lon": 11.14079,
+   "langs": 3,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "",
+   "frwiki": "Pieve di San Pancrazio",
+   "image": "Pieve di San Pancrazio(San Casciano).jpg",
+   "description": "La piève de San Pancrazio est une église catholique située à San Pancrazio, un hameau de la municipalité de San Casciano in Val di Pesa, dans la Ville métropolitaine de Florence, dans l'archidiocèse de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q370713",
+   "name": "Tumulus de Montecalvario",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.4725,
+   "lon": 11.2838,
+   "langs": 3,
+   "stars": 2,
+   "type": "site archéologique | tombeau",
+   "wikidataDescription": "",
+   "frwiki": "Tumulus de Montecalvario",
+   "image": "Tombacastellinaes.jpg",
+   "description": "Le tumulus de Montecalvario est une tombe étrusque à tumulus datant des VIIe et VIe siècles av. J.-C. et située dans la commune de Castellina in Chianti (province de Sienne) en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3558673",
+   "name": "Villa Medicea di Lilliano",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7191,
+   "lon": 11.3083,
+   "langs": 3,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Lilliano",
+   "image": "Villa di lilliano 10.JPG",
+   "description": "La Villa Medicea di Lilliano est une villa médicéenne qui se situe sur une colline de la commune de Bagno a Ripoli, non loin de la Villa Medicea di Lappeggi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3558676",
+   "name": "Villa Medicea di Mezzomonte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7154,
+   "lon": 11.2599,
+   "langs": 3,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Mezzomonte",
+   "image": "Mezzomonte.jpg",
+   "description": "La Villa Medicea di Mezzomonte ou Villa Corsini a Mezzomonte, est une villa médicéenne qui se situe dans une petite frazione de la campagne d'Impruneta, en Chianti florentin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4012748",
+   "name": "Villa de Mondeggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.70444,
+   "lon": 11.31778,
+   "langs": 3,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "villa italienne en Toscane",
+   "frwiki": "Villa de Mondeggi",
+   "image": "Villa di Mondeggi - Facciata.jpg",
+   "description": "La Villa de Mondeggi est une villa située au sud de Florence, à l'intersection des territoires des communes de Bagno a Ripoli, Impruneta et Greve in Chianti.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q1273",
+   "name": "Toscane",
+   "langs": 140,
+   "why": "type non retenu (région de l'italie)"
+  },
+  {
+   "qid": "Q91199",
+   "name": "Gaiole in Chianti",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q52075",
+   "name": "Cavriglia",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q82712",
+   "name": "Impruneta",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q82822",
+   "name": "San Casciano in Val di Pesa",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q52097",
+   "name": "San Giovanni Valdarno",
+   "langs": 56,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91134",
+   "name": "Castellina in Chianti",
+   "langs": 55,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q91360",
+   "name": "Radda in Chianti",
+   "langs": 54,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q82615",
+   "name": "Barberino Val d'Elsa",
+   "langs": 53,
+   "why": "type non retenu (ancienne commune italienne | frazione)"
+  },
+  {
+   "qid": "Q82676",
+   "name": "Figline Valdarno",
+   "langs": 52,
+   "why": "type non retenu (ancienne commune italienne | frazione | localité (italie))"
+  },
+  {
+   "qid": "Q82873",
+   "name": "Tavarnelle Val di Pesa",
+   "langs": 51,
+   "why": "type non retenu (ancienne commune italienne | frazione)"
+  },
+  {
+   "qid": "Q82716",
+   "name": "Incisa in Val d'Arno",
+   "langs": 48,
+   "why": "type non retenu (ancienne commune italienne | localité (italie))"
+  },
+  {
+   "qid": "Q15527241",
+   "name": "Figline e Incisa Valdarno",
+   "langs": 23,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q60287354",
+   "name": "Barberino Tavarnelle",
+   "langs": 22,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q666388",
+   "name": "Mercatale in Val di Pesa",
+   "langs": 11,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q989795",
+   "name": "Faella",
+   "langs": 10,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q538820",
+   "name": "Valdarno",
+   "langs": 8,
+   "why": "type non retenu (vallée)"
+  },
+  {
+   "qid": "Q904918",
+   "name": "Volpaia",
+   "langs": 7,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q17620064",
+   "name": "Adine",
+   "langs": 7,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q1963104",
+   "name": "Ponte a Ema",
+   "langs": 6,
+   "why": "type non retenu (frazione)"
+  },
+  {
+   "qid": "Q3442571",
+   "name": "Roseraie botanique Carla Fineschi",
+   "langs": 4,
+   "why": "type non retenu (roseraie)"
+  }
+ ]
+}

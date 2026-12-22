@@ -1,0 +1,483 @@
+{
+ "key": "siena",
+ "name": "Sienne",
+ "aliases": [
+  "sienne",
+  "siena",
+  "monteriggioni"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.3333,
+  11.3333
+ ],
+ "wikidata": "Q2751",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q282554",
+   "name": "Cathédrale Notre-Dame-de-l'Assomption de Sienne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31758,
+   "lon": 11.32869,
+   "langs": 43,
+   "stars": 3,
+   "type": "dôme | cathédrale catholique | bâtiment inachevé",
+   "wikidataDescription": "cathédrale de la ville de Sienne, en Italie",
+   "frwiki": "Cathédrale Santa Maria Assunta de Sienne",
+   "image": "Duomo di Siena-9635.jpg",
+   "description": "La cathédrale de Sienne ou cathédrale Notre-Dame-de-l'Assomption (en italien : cattedrale di Santa Maria Assunta), appelée couramment Duomo di Siena, est la cathédrale de Sienne, en Toscane, Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1061229",
+   "name": "Piazza del Campo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.3184,
+   "lon": 11.33145,
+   "langs": 29,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Sienne (Italie)",
+   "frwiki": "Piazza del Campo",
+   "image": "Il campo view from torre.jpg",
+   "description": "La Piazza del Campo (ou Il Campo) est la place principale de la ville de Sienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810075",
+   "name": "Basilique San Domenico",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31986,
+   "lon": 11.32669,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Basilique San Domenico de Sienne",
+   "image": "San Domenico Siena Apr 2008 (20) detail.JPG",
+   "description": "La basilique Saint-Dominique ou basilique San Domenico, connue également comme basilica Cateriniana (nom complet en italien : Basilica Cateriniana di San Domenico) est la plus importante église de Sienne en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2472396",
+   "name": "Torre del Mangia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31822,
+   "lon": 11.33223,
+   "langs": 15,
+   "stars": 2,
+   "type": "tour | musée | bâtiment civil historique muséal | bâtiment militaire muséal | musée d'un organisme public",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Torre del Mangia",
+   "image": "Torre Palazzo Pubblico Siena.jpg",
+   "description": "La Torre del Mangia (appellation dérivant du surnom de son premier sonneur, Giovanni di Duccio, dit le Mange gains), est une tour située à Sienne (Toscane, Italie) dont la hauteur atteint 88 m et dont la construction dura plus de 10 ans.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1279458",
+   "name": "Complexe muséal Santa Maria della Scala",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.31694,
+   "lon": 11.32889,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée d'art | ancien hôpital | musée | musée archéologique | archives | hôpital | musée d'un organisme public",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Complexe muséal Santa Maria della Scala",
+   "image": "Facade Santa Maria della Scala.jpg",
+   "description": "Le complexe muséal Santa Maria della Scala est l'ensemble des musées de Sienne installés dans l'Hôpital Santa Maria della Scala, accessible depuis le parvis du Duomo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810072",
+   "name": "Basilique San Clemente in Santa Maria dei Servi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31517,
+   "lon": 11.33826,
+   "langs": 10,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "",
+   "frwiki": "Basilique San Clemente in Santa Maria dei Servi",
+   "image": "2009 Sienne San Clemente in Santa Maria dei Servi.jpg",
+   "description": "La Basilique San Clemente in Santa Maria dei Servi (en italien : Basilica di San Clemente in Santa Maria dei Servi) est l'une des basiliques de Sienne, en Toscane, située sur la colline de Valdimontone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3361291",
+   "name": "Palazzo Chigi-Saracini",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31708,
+   "lon": 11.3309,
+   "langs": 10,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "",
+   "frwiki": "Palazzo Chigi-Saracini",
+   "image": "475SienaPalChigiSaracini.JPG",
+   "description": "Le palazzo Chigi-Saracini est un palais situé au 89 de la via di Città à Sienne (Italie). Ayant appartenu au comte Galgano Lucarini Saracini, il héberge depuis 1932 l'académie musicale Chigiana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810074",
+   "name": "Basilique Saint-François",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.32232,
+   "lon": 11.33459,
+   "langs": 9,
+   "stars": 2,
+   "type": "basilique mineure",
+   "wikidataDescription": "basilique à Sienne, Italie",
+   "frwiki": "Basilique Saint-François de Sienne",
+   "image": "SienaSanFrancesco.JPG",
+   "description": "La basilique Saint-François de Sienne, située Piazza San Francesco, est le bâtiment religieux le plus imposant de la ville de Sienne en Toscane, accessible sur la place et par l'arc éponymes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810070",
+   "name": "Basilique de l'Observance",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.33331,
+   "lon": 11.33955,
+   "langs": 8,
+   "stars": 2,
+   "type": "basilique mineure | église paroissiale",
+   "wikidataDescription": "lieu de culte en Italie",
+   "frwiki": "Basilique de l'Observance",
+   "image": "BasilicaDellOsservanzaSiena2.jpg",
+   "description": "La Basilique de l'Observance (Basilica dell'Osservanza) se situe dans la campagne proche de Sienne, sur le Colle della Capriola.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q869130",
+   "name": "Museo dell'Opera Metropolitana del Duomo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.3177,
+   "lon": 11.3296,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée d'art | musée | musée religieux | musée d'art moderne | musée privé",
+   "wikidataDescription": "musée de la cathédrale de Sienne",
+   "frwiki": "Museo dell'Opera Metropolitana del Duomo",
+   "image": "484SienaOperaMetropolitana.JPG",
+   "description": "Le Museo dell'Opera Metropolitana del Duomo (en français : Musée de l'Œuvre de la Cathédrale) est un musée qui conserve les œuvres des artistes qui travaillèrent au cours des siècles à l'intérieur du dôme, du baptistère et de l'oratoire de San Bernardino…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q925549",
+   "name": "Palazzo Salimbeni",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.32143,
+   "lon": 11.33078,
+   "langs": 8,
+   "stars": 2,
+   "type": "palazzo | palais",
+   "wikidataDescription": "",
+   "frwiki": "Palazzo Salimbeni",
+   "image": "Palazzo Salimbeni, Siena, Headquarters of Monte dei Paschi di Siena, the worlds oldest surviving bank.jpg",
+   "description": "Le Palazzo Salimbeni ou Rocca Salimbeni ou Castellare Salimbeni est un palais de la ville de Sienne, en Toscane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3961393",
+   "name": "Synagogue de Sienne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.34422,
+   "lon": 11.32821,
+   "langs": 8,
+   "stars": 2,
+   "type": "synagogue | musée | musée religieux",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Synagogue de Sienne",
+   "image": "Sinagoga di siena, esterno 01.JPG",
+   "description": "La synagogue de Sienne, construite en 1786 dans un style néoclassique, se trouve dans le centre historique de la ville toscane, dans la ruelle delle Scotte, anciennement « piazzetta del Tempio ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3748706",
+   "name": "Forteresse Médicis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.32228,
+   "lon": 11.32358,
+   "langs": 6,
+   "stars": 2,
+   "type": "forteresse",
+   "wikidataDescription": "forteresse italienne à Sienne",
+   "frwiki": "Forteresse Médicis (Sienne)",
+   "image": "SienaFortezzaMediceaPanorama2.jpg",
+   "description": "La forteresse Médicis (en italien : Fortezza Medicea, également connue sous le nom de Forte di Santa Barbara) est un édifice militaire de l'ancienne république de Sienne construit entre 1561 et 1563 sur ordre du duc de Florence Cosme Ier de Toscane et…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3639643",
+   "name": "Biblioteca comunale degli Intronati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.32048,
+   "lon": 11.32915,
+   "langs": 5,
+   "stars": 2,
+   "type": "archives | bibliothèque publique | bibliothèque d'une entité territoriale italienne",
+   "wikidataDescription": "bibliothèque en Toscane",
+   "frwiki": "Biblioteca comunale degli Intronati",
+   "image": "Via della sapienza, ex-biblioteca comunale 02.JPG",
+   "description": "La Biblioteca comunale degli Intronati est une bibliothèque publique de la ville de Sienne en Italie. Elle a été fondée en 1758 à la suite de la donation par l'archidiacre Sallustio Bandini de sa collection de 2 886 volumes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3890994",
+   "name": "Palais Tolomei",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.32013,
+   "lon": 11.33113,
+   "langs": 5,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "palais à Sienne (Italie)",
+   "frwiki": "Palais Tolomei (Sienne)",
+   "image": "Florence Bank in Siena (02264).jpg",
+   "description": "Le palais Tolomei (en italien, Palazzo Tolomei) est un bâtiment historique situé à Sienne, sur la via Banchi di Sopra, en face de la Piazza Tolomei. Il a été construit par la famille Tolomei, devenue immensément riche dès le XIIè siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3747505",
+   "name": "Fontebranda",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31933,
+   "lon": 11.3277,
+   "langs": 4,
+   "stars": 2,
+   "type": "fontaine",
+   "wikidataDescription": "",
+   "frwiki": "Fontebranda",
+   "image": "SienaFontebranda1.jpg",
+   "description": "Fontebranda est l'une des fontaines de la ville médiévale de Sienne, située dans le terzo de Camollia, dans la contrada de l'Oca, près de la Porte de Fontebranda.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16275",
+   "name": "province de Sienne",
+   "langs": 77,
+   "why": "type non retenu (province de l'italie)"
+  },
+  {
+   "qid": "Q940390",
+   "name": "Palio de Sienne",
+   "langs": 29,
+   "why": "type non retenu (palio)"
+  },
+  {
+   "qid": "Q1190961",
+   "name": "Palazzo Pubblico",
+   "langs": 21,
+   "why": "type non retenu (palazzo | hôtel de ville)"
+  },
+  {
+   "qid": "Q2095405",
+   "name": "Pinacothèque nationale de Sienne",
+   "langs": 11,
+   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Sienne"
+  },
+  {
+   "qid": "Q1066935",
+   "name": "Baptistère San Giovanni",
+   "langs": 8,
+   "why": "doublon de Basilique San Domenico"
+  },
+  {
+   "qid": "Q536048",
+   "name": "Fonte Gaia",
+   "langs": 8,
+   "why": "doublon de Piazza del Campo"
+  },
+  {
+   "qid": "Q1452650",
+   "name": "Ombrone",
+   "langs": 7,
+   "why": "type non retenu (département français)"
+  },
+  {
+   "qid": "Q2104857",
+   "name": "Porta Romana",
+   "langs": 6,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q4489201",
+   "name": "Porta di Fontebranda",
+   "langs": 6,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q168876",
+   "name": "PalaEstra",
+   "langs": 6,
+   "why": "type non retenu (structure architecturale)"
+  },
+  {
+   "qid": "Q3908860",
+   "name": "Porta Tufi",
+   "langs": 6,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q7402408",
+   "name": "Saint Jérôme et sainte Marie-Madeleine",
+   "langs": 6,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q3890653",
+   "name": "Palazzo Piccolomini",
+   "langs": 6,
+   "why": "doublon de Palazzo Chigi-Saracini"
+  },
+  {
+   "qid": "Q3890845",
+   "name": "Palazzo Sansedoni",
+   "langs": 6,
+   "why": "doublon de Palazzo Chigi-Saracini"
+  },
+  {
+   "qid": "Q3902402",
+   "name": "Piazza del Duomo",
+   "langs": 6,
+   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Sienne"
+  },
+  {
+   "qid": "Q765899",
+   "name": "Accademia degli Intronati",
+   "langs": 5,
+   "why": "type non retenu (académie des sciences | archives | )"
+  },
+  {
+   "qid": "Q3908690",
+   "name": "Porta Camollia",
+   "langs": 5,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q3908898",
+   "name": "Porta Pispini",
+   "langs": 5,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q3890923",
+   "name": "Palazzo Spannocchi",
+   "langs": 5,
+   "why": "doublon de Palazzo Salimbeni"
+  },
+  {
+   "qid": "Q3965724",
+   "name": "Piazza Indipendenza",
+   "langs": 5,
+   "why": "doublon de Piazza del Campo"
+  },
+  {
+   "qid": "Q3908802",
+   "name": "Porta San Marco",
+   "langs": 4,
+   "why": "type non retenu (objet géographique)"
+  },
+  {
+   "qid": "Q3621769",
+   "name": "Arco delle Due Porte",
+   "langs": 4,
+   "why": "type non retenu (porte de ville)"
+  },
+  {
+   "qid": "Q3621660",
+   "name": "Archives d'État de Sienne",
+   "langs": 4,
+   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Sienne"
+  },
+  {
+   "qid": "Q3890974",
+   "name": "Palazzo Tantucci",
+   "langs": 4,
+   "why": "doublon de Palazzo Salimbeni"
+  },
+  {
+   "qid": "Q3361362",
+   "name": "Palazzo delle Papesse",
+   "langs": 4,
+   "why": "doublon de Palazzo Chigi-Saracini"
+  }
+ ]
+}

@@ -1,0 +1,787 @@
+{
+ "key": "florence",
+ "name": "Florence",
+ "aliases": [
+  "florence",
+  "firenze"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  43.7717,
+  11.2536
+ ],
+ "wikidata": "Q2044",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q179900",
+   "name": "David",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7767,
+   "lon": 11.25945,
+   "langs": 77,
+   "stars": 4,
+   "type": "sculpture de marbre | bien culturel | statue",
+   "wikidataDescription": "statue de Michel-Ange,Galleria dell'Accademia",
+   "frwiki": "David (Michel-Ange)",
+   "image": "Michelangelo's David - right view 2.jpg",
+   "description": "David est une sculpture de la Renaissance réalisée par Michel-Ange entre 1501 et 1504.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51252",
+   "name": "Galerie des Offices",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76833,
+   "lon": 11.25528,
+   "langs": 71,
+   "stars": 4,
+   "type": "palais | bâtiment de musée | musée d'art",
+   "wikidataDescription": "palais de Florence",
+   "frwiki": "Palais des Offices",
+   "image": "Florence, Italy - panoramio (125).jpg",
+   "description": "Le palais des Offices (Palazzo degli Uffizi en italien) est un palais de Florence, en Toscane, abritant dans la galerie des Offices l'un des patrimoines artistiques les plus célèbres au monde, qui constitue une partie du complexe muséal officiellement…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q191739",
+   "name": "Cathédrale Santa Maria del Fiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.77306,
+   "lon": 11.25694,
+   "langs": 69,
+   "stars": 4,
+   "type": "basilique mineure | cathédrale | musée",
+   "wikidataDescription": "basilique à Florence, Italie",
+   "frwiki": "Cathédrale Santa Maria del Fiore",
+   "image": "Florence Duomo from Michelangelo hill.jpg",
+   "description": "La cathédrale de Florence (en italien : Duomo di Firenze) ou cathédrale Sainte-Marie-de-la-Fleur (Cattedrale Santa Maria del Fiore), baptisée ainsi en rapport au lys de Florence, est la cathédrale du XIIIe siècle de l'archidiocèse de Florence à Florence en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q29286",
+   "name": "Palais Pitti",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76515,
+   "lon": 11.25001,
+   "langs": 57,
+   "stars": 4,
+   "type": "musée d'art | musée d'art moderne | musée national italien | musée du ministère italien de la culture",
+   "wikidataDescription": "palais et musée situé à Florence",
+   "frwiki": "Palais Pitti",
+   "image": "Palazzo Pitti nel tardo pomeriggio.jpg",
+   "description": "Le palais Pitti est un palais de style Renaissance situé à Florence, en Italie. Il a été érigé dans le quartier Oltrarno (rive ouest du fleuve Arno), non loin du Ponte Vecchio.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q208633",
+   "name": "Ponte Vecchio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76799,
+   "lon": 11.25319,
+   "langs": 49,
+   "stars": 3,
+   "type": "pont en arc par-dessous | pont en maçonnerie | pont bâti | arched bridge | passerelle",
+   "wikidataDescription": "pont à Florence, en Italie",
+   "frwiki": "Ponte Vecchio",
+   "image": "Ponte Vecchio sobre el río Arno, Florencia, Italia, 2022-09-19, DD 02.jpg",
+   "description": "Le Ponte Vecchio est un pont bâti de Florence, en Italie. Édifié au XIVe siècle, il est à la fois la galerie marchande, la rue piétonne et le pont le plus ancien, le plus célèbre et le plus touristique de la ville, dont il est un des emblèmes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51177",
+   "name": "Basilique Santa Croce de Florence",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.76845,
+   "lon": 11.26274,
+   "langs": 46,
+   "stars": 3,
+   "type": "basilique mineure | musée | église",
+   "wikidataDescription": "basilique italienne située à Florence",
+   "frwiki": "Basilique Santa Croce de Florence",
+   "image": "ITA Firenze Basilica di Santa Croce 2.jpg",
+   "description": "La basilique Santa Croce est un édifice religieux catholique située à Florence (en Italie). Sa construction commença le 3 mai 1294 sur les fondations d'une petite église érigée en 1252 par des franciscains peu après la mort de saint François d'Assise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q271928",
+   "name": "Palais de la Seigneurie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76944,
+   "lon": 11.25611,
+   "langs": 46,
+   "stars": 3,
+   "type": "palazzo | collection d'art | musée | musée d'art | hôtel de ville",
+   "wikidataDescription": "palais de Florence, Toscane, Italie",
+   "frwiki": "Palazzo Vecchio",
+   "image": "Piazza della signoria, palazzo vecchio, veduta 01.jpg",
+   "description": "Le Palazzo Vecchio est l'hôtel de ville de Florence, chef-lieu de la Toscane en Italie. Ce palais-forteresse, en forme de parallélépipède situé sur la Piazza della Signoria, est un des plus beaux bâtiments de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q732511",
+   "name": "Baptistère Saint-Jean",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.77306,
+   "lon": 11.255,
+   "langs": 41,
+   "stars": 3,
+   "type": "baptistère | basilique mineure",
+   "wikidataDescription": "bâtiment religieux à Florence (Italie)",
+   "frwiki": "Baptistère Saint-Jean de Florence",
+   "image": "Firenze Battistero di San Giovanni Esterno 04.jpg",
+   "description": "Le baptistère Saint-Jean-Baptiste, à Florence, est situé face à la cathédrale Santa Maria del Fiore. Dédié au saint patron de la ville de Florence, le baptistère a été élevé au rang de basilique mineure.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q270474",
+   "name": "Stade Artemio-Franchi",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 43.78082,
+   "lon": 11.28226,
+   "langs": 41,
+   "stars": 3,
+   "type": "stade de football",
+   "wikidataDescription": "stade de la ville de Florence en Italie",
+   "frwiki": "Stade Artemio-Franchi (Florence)",
+   "image": "Firenze, stadio artemio franchi, campo da gioco, 10,0.jpg",
+   "description": "Le stade Artemio-Franchi est le plus grand stade de la ville de Florence en Italie. Il est utilisé par le club de football l'ACF Fiorentina. Il offre une capacité de 45 809 places assises.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q388448",
+   "name": "Musée national du Bargello",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7704,
+   "lon": 11.25801,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art | musée | musée historique | musée national italien | glyptothèque | musée du ministère italien de la cultur",
+   "wikidataDescription": "musée de Florence",
+   "frwiki": "Musée national du Bargello",
+   "image": "Palazzo del bargello visto da piazza san firenze.JPG",
+   "description": "Le musée national du Bargello est un musée de Florence installé depuis 1865 dans le palais du Bargello qui lui donne son nom, avec des collections de sculptures gothiques et de la Renaissance, qui sont les plus importantes d'Italie et qui sont considérées…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51175",
+   "name": "Basilique Santa Maria Novella",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.7743,
+   "lon": 11.24937,
+   "langs": 37,
+   "stars": 3,
+   "type": "basilique mineure | musée | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "basilique de Florence, Italie",
+   "frwiki": "Basilique Santa Maria Novella",
+   "image": "Florencia - Firenze - Basilica de Santa Maria Novella - Exterior - 01.jpg",
+   "description": "L'église Santa Maria Novella, la première basilique de Florence, en Toscane (Italie), est située sur la Piazza Santa Maria Novella.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q856419",
+   "name": "Bibliothèque Laurentienne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.77466,
+   "lon": 11.25454,
+   "langs": 37,
+   "stars": 3,
+   "type": "bibliothèque publique d'état | bibliothèque de conservation",
+   "wikidataDescription": "bibliothèque italienne",
+   "frwiki": "Bibliothèque Laurentienne",
+   "image": "Medicibib.jpg",
+   "description": "La bibliothèque Laurentienne (Biblioteca Medicea Laurenziana en italien) est une bibliothèque publique d'État située dans l'enceinte du monastère de la basilique San Lorenzo de Florence, contenant plus de 11 000 manuscrits et 4 500 premiers livres imprimés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q573881",
+   "name": "Basilique San Lorenzo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.775,
+   "lon": 11.25389,
+   "langs": 35,
+   "stars": 3,
+   "type": "église paroissiale | basilique mineure | ancienne cathédrale | musée | église",
+   "wikidataDescription": "église à Florence, Italie",
+   "frwiki": "Basilique San Lorenzo de Florence",
+   "image": "Florencia, Italia - panoramio (2).jpg",
+   "description": "La basilique San Lorenzo est l'un des principaux lieux de culte catholique de Florence, situé sur la place du même nom dans le centre historique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q888825",
+   "name": "Jardin de Boboli",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.7618,
+   "lon": 11.24661,
+   "langs": 32,
+   "stars": 3,
+   "type": "jardin à l'italienne | musée | parc historique muséal | palais muséal | musée national italien | musée du ministère ital",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Jardin de Boboli",
+   "image": "Jardín de Bóboli, Florencia, Italia, 2022-09-19, DD 26.jpg",
+   "description": "Le jardin de Boboli (en italien : Giardino di Boboli) est un parc historique de la ville de Florence, adjacent au palais Pitti, de la Porta Romana au Forte Belvedere.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q521619",
+   "name": "Palais Strozzi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7713,
+   "lon": 11.25239,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais urbain",
+   "wikidataDescription": "palais de la Renaissance italienne à Florence",
+   "frwiki": "Palais Strozzi",
+   "image": "Palais Strozzi - Florence (IT52) - 2022-08-31 - 1.jpg",
+   "description": "Le palais Strozzi (en italien, Palazzo Strozzi) est un chef-d'œuvre de l'architecture civile de la Renaissance italienne situé à Florence, qui donne sur la piazza Strozzi, la via Tornabuoni, la via Porta Rossa et la via degli Strozzi, une voie privée entre…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q911047",
+   "name": "Palais Medici-Riccardi",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.77529,
+   "lon": 11.25599,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée | centre administratif | palais urbain | palais muséal | musée religieux | musée d'un organisme public",
+   "wikidataDescription": "ancien palais des Médicis à Florence en Italie",
+   "frwiki": "Palais Medici-Riccardi",
+   "image": "Palazzo Medici Riccardi.JPG",
+   "description": "Le palais Medici-Riccardi (en italien : Palazzo Medici Riccardi) est l'un des palais Renaissance de la ville de Florence. Il est acquis par la famille Riccardi en 1659, et appartient actuellement à la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q844337",
+   "name": "Basilique San Miniato al Monte",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.75944,
+   "lon": 11.265,
+   "langs": 27,
+   "stars": 2,
+   "type": "basilique mineure | église abbatiale",
+   "wikidataDescription": "édifice religieux italien à Florence, Italie",
+   "frwiki": "Basilique San Miniato al Monte",
+   "image": "Sanminiato.jpg",
+   "description": "La basilique San Miniato al Monte, située dans le quartier de l'Oltrarno, à Florence, en Toscane (Italie), est une basilique de style roman toscan élevée en hommage au premier martyr de la ville, saint Miniat, enseveli à cet emplacement au IIIe siècle,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637237",
+   "name": "Musée archéologique national de Florence",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.77622,
+   "lon": 11.26225,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée archéologique | musée | musée national italien | istituto museale ad autonomia speciale | musée du ministère itali",
+   "wikidataDescription": "musée italien à Florence",
+   "frwiki": "Musée archéologique national (Florence)",
+   "image": "Museo archeologico nazionale, ingresso 01.JPG",
+   "description": "Le Musée archéologique national de Florence se trouve dans un palais construit en 1620 par Giulio Parigi pour être la résidence de la princesse Marie-Madeleine d'Autriche, sur la place Santissima Annunziata.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1200696",
+   "name": "Museo dell'Opera del Duomo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.7727,
+   "lon": 11.25582,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée d'art | musée | musée religieux | musée privé",
+   "wikidataDescription": "musée situé à Florence en Italie",
+   "frwiki": "Museo dell'Opera del Duomo (Florence)",
+   "image": "Museum Facade Opera del Duomo 2015.jpg",
+   "description": "Le museo dell'Opera del Duomo est le musée de l'Œuvre de la cathédrale Santa Maria del Fiore et du baptistère Saint-Jean-Baptiste dans la commune de Florence. Il accueille les traces des projets successifs et les œuvres d'art déplacées au cours des siècles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1668196",
+   "name": "Musée Galilée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.76768,
+   "lon": 11.25602,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | institut de recherche | bibliothèque spécialisée | musée des technologies | musée historique | archives | musée ",
+   "wikidataDescription": "musée italien d'histoire de la science",
+   "frwiki": "Musée Galilée",
+   "image": "Palazzo Castellani esterno.jpg",
+   "description": "Le musée Galilée (autrefois Institut et musée d’histoire de la science, en italien, Istituto e Museo di Storia della Scienza) est un des musées de la ville de Florence, capitale de la Toscane (Italie). Il contient également son institut.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2418618",
+   "name": "Casa Buonarroti",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.76981,
+   "lon": 11.26359,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | archives | musée d'art | maison-musée | musée privé",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Casa Buonarroti",
+   "image": "3035 - Firenze - Busto sopra l'ingresso di Casa Buonarroti - Foto Giovanni Dall'Orto, 28-Oct-2007.jpg",
+   "description": "La Casa Buonarroti est un musée de Florence, consacré à Michel-Ange et situé dans le palazzo de la famille Buonarroti, à l'angle de la Via Ghibellina et de la Via Buonarroti.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q631933",
+   "name": "Observatoire d'Arcetri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.75059,
+   "lon": 11.25443,
+   "langs": 17,
+   "stars": 2,
+   "type": "observatoire astronomique | archives",
+   "wikidataDescription": "observatoire astronomique professionnel italien appartenant à l'Istituto nazionale di astrofisica",
+   "frwiki": "Observatoire d'Arcetri",
+   "image": "Osservatorio di arcetri, planetario 01.JPG",
+   "description": "L'Observatoire d'Arcetri (Osservatorio Astrofisico di Arcetri) est un observatoire astronomique professionnel italien appartenant à l'Istituto nazionale di astrofisica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2094778",
+   "name": "Villa Medicea di Castello",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.81944,
+   "lon": 11.22817,
+   "langs": 17,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Castello",
+   "image": "Villa Castello Florence Apr 2008 (37).JPG",
+   "description": "La Villa Medicea di Castello est une villa médicéenne qui se situe dans la zone collinaire de Castello à Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1348158",
+   "name": "Piazzale Michelangelo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.76292,
+   "lon": 11.26516,
+   "langs": 16,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Florence, Italie",
+   "frwiki": "Piazzale Michelangelo",
+   "image": "Blick auf und vom Piazzale Michelangelo (LM28908).jpg",
+   "description": "L'esplanade Michel-Ange (Piazzale Michelangelo en italien) à Florence est une place en belvédère qui permet le plus fameux panorama sur toute la ville, près de son centre historique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q368346",
+   "name": "Villa Medicea di Careggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.80792,
+   "lon": 11.25028,
+   "langs": 15,
+   "stars": 2,
+   "type": "villa | musée",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Villa Medicea di Careggi",
+   "image": "Villa di careggi 01.JPG",
+   "description": "La villa Medicea di Careggi est une villa médicéenne, une des plus anciennes ayant appartenu à la famille Médicis et qui se situe sur une colline de la périphérie de Florence, le quartier Careggi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q657629",
+   "name": "Palazzo Davanzati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7702,
+   "lon": 11.25286,
+   "langs": 13,
+   "stars": 2,
+   "type": "palais | musée | musée d'art | musée historique | musée national italien | maison-musée | musée du ministère italien de ",
+   "wikidataDescription": "institution muséale en Toscane",
+   "frwiki": "Palazzo Davanzati",
+   "image": "Palazzo davanzati 12.JPG",
+   "description": "Le Palazzo Davanzati est un palais qui se trouve au 9 via di Porta Rossa à Florence en Toscane (Italie). Il héberge le Museo della Casa Fiorentina Antica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1283790",
+   "name": "Piazza della Repubblica",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.77139,
+   "lon": 11.25389,
+   "langs": 13,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Florence, Italie",
+   "frwiki": "Piazza della Repubblica (Florence)",
+   "image": "Флоренция. - panoramio (17).jpg",
+   "description": "La Piazza della Repubblica (place de la république) est une des plus importantes places de Florence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q206365",
+   "name": "Villa Medicea di Fiesole",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.80572,
+   "lon": 11.28912,
+   "langs": 13,
+   "stars": 2,
+   "type": "villa",
+   "wikidataDescription": "",
+   "frwiki": "Villa Medicea di Fiesole",
+   "image": "Villa medici di belcanto, veduta 00.JPG",
+   "description": "La villa Medicea di Fiesole (ou villa Medici a Fiesole) est une villa médicéenne construite par l'architecte Michelozzo. C'est l'une des plus anciennes, construite entre 1451 et 1457, et la mieux conservée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q917483",
+   "name": "Loggia del Mercato Nuovo",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 43.76999,
+   "lon": 11.25429,
+   "langs": 12,
+   "stars": 2,
+   "type": "marché | loggia",
+   "wikidataDescription": "",
+   "frwiki": "Loggia del Mercato Nuovo",
+   "image": "Firenze-mercato.jpg",
+   "description": "La Loggia del Mercato nuovo est un lieu populaire de la ville de Florence, ainsi appelée pour la distinguer du Mercato Vecchio (Vieux marché), qui était situé sur l'emplacement de la récente Piazza della Repubblica avant son aménagement du XIXe siècle.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16172",
+   "name": "province de Florence",
+   "langs": 70,
+   "why": "type non retenu (entité territoriale administrative | ancienne province d'ita)"
+  },
+  {
+   "qid": "Q82670",
+   "name": "Fiesole",
+   "langs": 68,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q154849",
+   "name": "grand-duché de Toscane",
+   "langs": 59,
+   "why": "type non retenu (grand-duché | état du saint-empire | fief | état client | ét)"
+  },
+  {
+   "qid": "Q82612",
+   "name": "Bagno a Ripoli",
+   "langs": 57,
+   "why": "type non retenu (commune d'italie)"
+  },
+  {
+   "qid": "Q18288148",
+   "name": "ville métropolitaine de Florence",
+   "langs": 42,
+   "why": "type non retenu (ville métropolitaine | province de l'italie)"
+  },
+  {
+   "qid": "Q460907",
+   "name": "Bibliothèque nationale centrale de Florence",
+   "langs": 36,
+   "why": "doublon de Basilique Santa Croce de Florence"
+  },
+  {
+   "qid": "Q849846",
+   "name": "Piazza della Signoria",
+   "langs": 34,
+   "why": "doublon de Palais de la Seigneurie"
+  },
+  {
+   "qid": "Q707731",
+   "name": "aéroport de Florence-Peretola",
+   "langs": 32,
+   "why": "type non retenu (aéroport | aérodrome recevant du trafic commercial régulier )"
+  },
+  {
+   "qid": "Q338489",
+   "name": "Accademia della Crusca",
+   "langs": 30,
+   "why": "type non retenu (académie des sciences | académie nationale | société savante)"
+  },
+  {
+   "qid": "Q233181",
+   "name": "Anna Maria Luisa de Médicis",
+   "langs": 29,
+   "why": "type non retenu (être humain)"
+  },
+  {
+   "qid": "Q10855544",
+   "name": "Galleria dell'Accademia de Florence",
+   "langs": 29,
+   "why": "doublon de David"
+  },
+  {
+   "qid": "Q839746",
+   "name": "Loggia des Lanzi",
+   "langs": 27,
+   "why": "doublon de Palais de la Seigneurie"
+  },
+  {
+   "qid": "Q1952113",
+   "name": "calcio florentin",
+   "langs": 26,
+   "why": "type non retenu (type de sport)"
+  },
+  {
+   "qid": "Q1140023",
+   "name": "Campanile de Santa Maria del Fiore",
+   "langs": 26,
+   "why": "doublon de Cathédrale Santa Maria del Fiore"
+  },
+  {
+   "qid": "Q913058",
+   "name": "Corridor de Vasari",
+   "langs": 26,
+   "why": "doublon de Palais de la Seigneurie"
+  },
+  {
+   "qid": "Q1257947",
+   "name": "Spedale degli Innocenti",
+   "langs": 24,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q923702",
+   "name": "palais Rucellai",
+   "langs": 23,
+   "why": "type non retenu (palazzo)"
+  },
+  {
+   "qid": "Q800761",
+   "name": "Firenze Santa Maria Novella",
+   "langs": 21,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q13453137",
+   "name": "Musée national San Marco",
+   "langs": 21,
+   "why": "doublon de Musée archéologique national de Florence"
+  },
+  {
+   "qid": "Q2707802",
+   "name": "Centre historique de Florence",
+   "langs": 20,
+   "why": "doublon de Museo dell'Opera del Duomo"
+  },
+  {
+   "qid": "Q977200",
+   "name": "Trinité",
+   "langs": 19,
+   "why": "type non retenu (fresque)"
+  },
+  {
+   "qid": "Q2031761",
+   "name": "Arcetri",
+   "langs": 18,
+   "why": "type non retenu (quartier de florence)"
+  },
+  {
+   "qid": "Q942605",
+   "name": "Settignano",
+   "langs": 17,
+   "why": "type non retenu (frazione | quartier de florence)"
+  },
+  {
+   "qid": "Q3545179",
+   "name": "L'Enlèvement des Sabines",
+   "langs": 17,
+   "why": "type non retenu (sculpture | groupe sculpté)"
+  },
+  {
+   "qid": "Q599034",
+   "name": "Persée tenant la tête de Méduse",
+   "langs": 17,
+   "why": "doublon de Palais de la Seigneurie"
+  },
+  {
+   "qid": "Q545578",
+   "name": "pont Santa Trinita",
+   "langs": 16,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q2280593",
+   "name": "Tombeau de l'antipape Jean XXIII",
+   "langs": 16,
+   "why": "doublon de Baptistère Saint-Jean"
+  },
+  {
+   "qid": "Q2627551",
+   "name": "Brutus",
+   "langs": 15,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q645374",
+   "name": "Fontaine de Neptune",
+   "langs": 15,
+   "why": "doublon de Palais de la Seigneurie"
+  },
+  {
+   "qid": "Q799026",
+   "name": "Badia de Florence",
+   "langs": 13,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q981042",
+   "name": "siège de Florence",
+   "langs": 13,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q856409",
+   "name": "Bibliothèque Riccardiana",
+   "langs": 13,
+   "why": "doublon de Bibliothèque Laurentienne"
+  },
+  {
+   "qid": "Q2604153",
+   "name": "monument équestre de Jean Haccoude",
+   "langs": 12,
+   "why": "type non retenu (fresque)"
+  },
+  {
+   "qid": "Q281532",
+   "name": "palais Spini-Feroni",
+   "langs": 12,
+   "why": "type non retenu (palazzo)"
+  }
+ ]
+}
