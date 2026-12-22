@@ -67,6 +67,26 @@ qui tournerait DANS la page pourrait se servir de la clé (pas la lire) : d'où 
 mettre le site sur `bagagang.com`, seul sur son adresse. Un voyage resté uniquement sur un
 téléphone ne suit pas forcément vers un nouveau téléphone (les voyages en ligne, si).
 
+## Ajouts du 22 décembre 2026 : la base, deuxième durcissement (PAS ENCORE EN LIGNE)
+
+Une nouvelle relecture indépendante a prouvé onze faiblesses sur une copie locale de la base. Aucune ne
+permettait de lire les données d'un autre voyage. Les deux plus sérieuses permettaient de **remplir la
+base** (avis envoyés sans compte en trichant sur la date ; aucun plafond de nombre pour un compte).
+Les autres sont des détails entre participants d'un même voyage.
+
+Le correctif est `supabase/mise-a-jour-2026-12-22.sql` (aussi reporté dans `schema.sql`). Il ne change
+rien pour l'app. Vérifié sur une base neuve ET sur « ancienne base + mise à jour » : 133 + 11 anciens
+tests toujours bons, 71 nouveaux tests d'attaque (0 attaque qui passe), 55 tests d'usage normal
+(20 personnes très bavardes, 1 000 photos en un jour, téléphone resté une semaine hors ligne).
+
+**À faire : l'appliquer en ligne** (Supabase > SQL Editor, à une heure calme, lire les messages à la
+fin). Tant que ce n'est pas fait, la base en ligne garde ces faiblesses. Non vérifiable en local, à
+regarder après application : l'envoi d'un avis depuis l'app, le dépôt d'une photo, la synchro.
+
+Plafonds posés (par jour) : 2 000 messages ou photos par personne, 50 voyages, 3 000 fichiers,
+10 avis. Limites qui restent : c'est un frein, pas un mur (le poids total des fichiers n'est pas
+plafonné) ; le plafond commun de l'IA peut encore être vidé par une cinquantaine de comptes.
+
 ## Ce qui reste (limites honnêtes)
 
 - Les données en ligne sont chiffrées pendant le transport et sur les disques de l'hébergeur, mais

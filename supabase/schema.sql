@@ -207,11 +207,15 @@ $$;
 -- Depuis l'app (rôles `anon` / `authenticated`), on ne peut poser la question que pour SOI :
 -- impossible de tester si une autre personne participe à un voyage. Les fonctions internes
 -- (qui tournent avec les droits du propriétaire de la base) gardent la question complète.
+-- Elle tourne avec les droits du propriétaire (pour que `private.is_trip_member` reste fermée à
+-- l'app) et reconnaît l'app au rôle de la demande (`role`, posé par l'API). Une fonction interne qui
+-- pose la question pour quelqu'un d'AUTRE appelle directement `private.is_trip_member`.
 create or replace function is_trip_member(p_trip_id uuid, p_user_id uuid default auth.uid())
 returns boolean
-language sql stable security invoker set search_path = public, pg_temp as $$
+language sql stable security definer set search_path = public, pg_temp as $$
   select case
-    when current_user in ('anon', 'authenticated') and p_user_id is distinct from auth.uid() then false
+    when coalesce(current_setting('role', true), '') in ('anon', 'authenticated')
+         and p_user_id is distinct from auth.uid() then false
     else private.is_trip_member(p_trip_id, p_user_id)
   end;
 $$;
@@ -332,11 +336,11 @@ create trigger checklist_items_updated_at before update on checklist_items
 -- Dépenses (interface `Expense`, parts `ExpenseShare[]` en jsonb)
 -- -----------------------------------------------------------------------------
 
--- Vérifie le tableau des parts : [{ "userId": uuid, "amountMinor": entier, "weight": nombre }, …]
+-- Vérifie le tableau des parts : [{ "userId": uuid, "amountMinor": entier positif ou nul, "weight": nombre }, …]
 -- et surtout que la somme des parts est EXACTEMENT égale au montant.
 create or replace function expense_shares_valid(p_amount_minor bigint, p_shares jsonb)
 returns boolean
-language sql immutable as $$
+language sql immutable set search_path = public, pg_temp as $$
   select jsonb_typeof(p_shares) = 'array'
     and jsonb_array_length(p_shares) > 0
     and not exists (
@@ -344,6 +348,7 @@ language sql immutable as $$
       where not (s ? 'userId' and s ? 'amountMinor' and s ? 'weight')
          or jsonb_typeof(s -> 'amountMinor') <> 'number'
          or (s ->> 'amountMinor')::numeric <> trunc((s ->> 'amountMinor')::numeric)
+         or (s ->> 'amountMinor')::numeric < 0
     )
     and (select coalesce(sum((s ->> 'amountMinor')::bigint), 0) from jsonb_array_elements(p_shares) s) = p_amount_minor;
 $$;
@@ -779,7 +784,7 @@ create trigger trip_members_tidy_shares after delete on trip_members
 -- restant ; sans membre restant, ils sont supprimés (le déclencheur `release_subgroup_events`
 -- passe alors leurs événements à « ces personnes »).
 create or replace function hand_over_subgroups_after_member_removal() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   g record;
   remaining uuid[];
@@ -788,7 +793,7 @@ begin
   for g in select * from subgroups where trip_id = old.trip_id and created_by = old.user_id loop
     select coalesce(array_agg(u order by ord), '{}') into remaining
       from unnest(g.member_ids) with ordinality as x(u, ord)
-      where is_trip_member(old.trip_id, u);
+      where private.is_trip_member(old.trip_id, u);
     select case when t.created_by = any (remaining) then t.created_by else remaining[1] end
       into heir from trips t where t.id = old.trip_id;
     if heir is not null then
@@ -857,9 +862,10 @@ $$;
 
 create or replace function shares_a_trip_with(p_other uuid, p_user_id uuid default auth.uid())
 returns boolean
-language sql stable security invoker set search_path = public, pg_temp as $$
+language sql stable security definer set search_path = public, pg_temp as $$
   select case
-    when current_user in ('anon', 'authenticated') and p_user_id is distinct from auth.uid() then false
+    when coalesce(current_setting('role', true), '') in ('anon', 'authenticated')
+         and p_user_id is distinct from auth.uid() then false
     else private.shares_a_trip_with(p_other, p_user_id)
   end;
 $$;
@@ -882,13 +888,14 @@ create policy trips_update on trips for update
 create policy trips_delete on trips for delete
   using (created_by = auth.uid());
 
--- Un voyage ne change jamais de créateur.
+-- Un voyage ne change jamais de créateur. L'exception ne s'ouvre que DANS une fonction de la base
+-- (`current_user` n'est alors plus le rôle de l'app) : ce déclencheur, comme celui des personnes
+-- prévues, doit rester SANS « security definer ». (Avant : un réglage de session, que tout rôle peut écrire.)
 create or replace function keep_trip_creator() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public, pg_temp as $$
 begin
   -- Seule exception : `delete_my_account` passe le voyage au participant suivant.
-  if new.created_by <> old.created_by
-     and current_setting('bagagang.handover', true) is distinct from old.id::text then
+  if new.created_by <> old.created_by and current_user in ('anon', 'authenticated') then
     raise exception 'Le créateur d''un voyage ne peut pas être modifié.';
   end if;
   return new;
@@ -915,11 +922,11 @@ create trigger trips_mobility_by_creator before update on trips
 -- est ignorée sans erreur (son téléphone peut renvoyer une liste ancienne avec un autre changement).
 -- Exception : `join_trip` retire la place de celui qui dit « C'est moi ».
 create or replace function trip_planned_guests_by_creator() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public, pg_temp as $$
 begin
   if new.planned_guests is distinct from old.planned_guests
      and old.created_by is distinct from auth.uid()
-     and coalesce(current_setting('escale.claiming_guest', true), '') <> 'on' then
+     and current_user in ('anon', 'authenticated') then
     new.planned_guests := old.planned_guests;
   end if;
   return new;
@@ -927,6 +934,25 @@ end;
 $$;
 create trigger trips_planned_guests_by_creator before update on trips
   for each row execute function trip_planned_guests_by_creator();
+
+-- Devise du voyage : figée dès qu'une dépense existe (même règle que `tripHasExpenses` dans l'app :
+-- les dépenses que la personne VOIT ; la dépense perso d'un autre ne bloque pas et ne se devine pas).
+-- L'ancienne devise est gardée SANS erreur : un téléphone en retard peut renvoyer une vieille copie
+-- du voyage avec un autre changement, qui doit passer. Reste SANS « security definer » : c'est ce qui
+-- fait lire les dépenses avec les droits de la personne.
+create or replace function keep_trip_currency() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  if new.base_currency is distinct from old.base_currency
+     and current_user in ('anon', 'authenticated')
+     and exists (select 1 from expenses e where e.trip_id = old.id) then
+    new.base_currency := old.base_currency;
+  end if;
+  return new;
+end;
+$$;
+create trigger trips_keep_currency before update on trips
+  for each row execute function keep_trip_currency();
 
 -- --- Participants ----------------------------------------------------------------
 -- Les participants voient la liste et ajoutent quelqu'un. Retirer quelqu'un : le créateur du voyage
@@ -1099,17 +1125,18 @@ $$;
 create trigger media_protect_move before update on media
   for each row execute function protect_media_move();
 
--- Favoris : toute personne qui voit le média peut l'ajouter à SES favoris, sans
+-- Favoris : toute personne qui voit le média ET participe encore au voyage peut l'ajouter à SES favoris, sans
 -- avoir le droit de modifier le reste de la ligne. On passe donc par une
 -- fonction dédiée plutôt que par un « update » direct.
 create or replace function toggle_media_favorite(p_media_id uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
 begin
   if me is null or not exists (
     select 1 from media m join albums a on a.id = m.album_id
-    where m.id = p_media_id and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
+    where m.id = p_media_id and private.is_trip_member(a.trip_id, me)
+      and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
   ) then
     raise exception 'Média introuvable.';
   end if;
@@ -1124,13 +1151,14 @@ $$;
 -- Même chose, mais en disant l'état voulu (« en favori » ou non) : envoyer deux fois ne change rien.
 -- C'est la fonction qu'utilise la synchronisation entre téléphones.
 create or replace function set_media_favorite(p_media_id uuid, p_on boolean) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
 begin
   if me is null or not exists (
     select 1 from media m join albums a on a.id = m.album_id
-    where m.id = p_media_id and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
+    where m.id = p_media_id and private.is_trip_member(a.trip_id, me)
+      and can_view(a.owner_id, a.visibility, a.shared_with, a.trip_id, me)
   ) then
     raise exception 'Média introuvable.';
   end if;
@@ -1142,26 +1170,34 @@ end;
 $$;
 grant execute on function set_media_favorite(uuid, boolean) to authenticated;
 
--- Personnes qui voient réellement un album, propriétaire inclus (`audienceOf`).
-create or replace function album_audience(p_album_id uuid) returns uuid[]
-language sql stable security definer set search_path = public as $$
+-- Public POTENTIEL d'un élément : son propriétaire, tout le groupe (« groupe ») ou toutes les
+-- personnes citées (« certains »), même sorties du voyage. Sert à la copie d'un média : une personne
+-- citée mais absente du voyage verrait l'album en revenant, elle compte donc déjà.
+create or replace function private.reach(p_owner_id uuid, p_visibility visibility, p_shared_with uuid[], p_trip_id uuid)
+returns uuid[]
+language sql stable security definer set search_path = public, pg_temp as $$
   select array(
-    select a.owner_id from albums a where a.id = p_album_id
+    select p_owner_id where p_owner_id is not null
     union
-    select m.user_id
-    from albums a
-    join trip_members m on m.trip_id = a.trip_id
-    where a.id = p_album_id
-      and (a.visibility = 'group' or (a.visibility = 'custom' and m.user_id = any (a.shared_with)))
+    select m.user_id from public.trip_members m where m.trip_id = p_trip_id and p_visibility = 'group'
+    union
+    select u from unnest(p_shared_with) as u where p_visibility = 'custom'
   );
+$$;
+
+-- Public d'un album pour la copie d'un média : voir `private.reach` (personnes citées comprises).
+create or replace function album_audience(p_album_id uuid) returns uuid[]
+language sql stable security definer set search_path = public, pg_temp as $$
+  select private.reach(a.owner_id, a.visibility, a.shared_with, a.trip_id) from albums a where a.id = p_album_id;
 $$;
 
 -- Copier un média vers un autre album du même voyage. La copie garde l'auteur
 -- d'origine : elle ne peut donc pas passer par un « insert » direct (réservé à
 -- ses propres médias). Règle de src/services/albums.ts : on peut copier le
 -- média d'un AUTRE seulement vers un album vu par les mêmes personnes ou moins.
+-- Réservé aux participants ACTUELS (le propriétaire d'un album parti du voyage ne copie plus rien).
 create or replace function copy_media(p_media_id uuid, p_target_album_id uuid) returns uuid
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
   src media%rowtype;
@@ -1172,7 +1208,8 @@ begin
   select * into src from media where id = p_media_id;
   select * into source_album from albums where id = src.album_id;
   select * into target_album from albums where id = p_target_album_id;
-  if me is null or src.id is null or target_album.id is null or src.trip_id <> target_album.trip_id then
+  if me is null or src.id is null or target_album.id is null or src.trip_id <> target_album.trip_id
+     or not private.is_trip_member(src.trip_id, me) then
     raise exception 'Copie impossible.';
   end if;
   if not can_view(source_album.owner_id, source_album.visibility, source_album.shared_with, source_album.trip_id, me)
@@ -1202,6 +1239,31 @@ create policy messages_update on messages for update
 create policy messages_delete on messages for delete
   using (sender_id = auth.uid());
 
+-- L'app n'écrit jamais de message « système » ; la date d'un message est BORNÉE. Un message écrit
+-- hors ligne garde sa date s'il arrive dans les 8 jours ; au-delà (ou dans le futur), il prend la
+-- date du serveur plutôt que d'être refusé (le téléphone l'aurait perdu). Une fois posée, la date ne
+-- change plus.
+create or replace function protect_message() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  if current_user not in ('anon', 'authenticated') then
+    return new;
+  end if;
+  if new.kind = 'system' and (tg_op = 'INSERT' or old.kind <> 'system') then
+    raise exception 'Message « système » réservé à la base.' using errcode = '42501';
+  end if;
+  if tg_op = 'UPDATE' then
+    new.created_at := old.created_at;
+  elsif new.created_at is null
+        or new.created_at < now() - interval '8 days' or new.created_at > now() + interval '10 minutes' then
+    new.created_at := now();
+  end if;
+  return new;
+end;
+$$;
+create trigger messages_protect before insert or update on messages
+  for each row execute function protect_message();
+
 -- Réactions et accusés de lecture : chaque participant modifie SA réaction ou
 -- SON « lu » sur le message d'un autre, d'où ces deux fonctions dédiées.
 -- Réactions : un émoji court, 12 au plus par personne et par message.
@@ -1209,6 +1271,7 @@ create or replace function toggle_message_reaction(p_message_id uuid, p_emoji te
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
+  all_reactions jsonb;
   current_users jsonb;
 begin
   if p_emoji is null or length(p_emoji) not between 1 and 16 then
@@ -1219,12 +1282,16 @@ begin
   ) then
     raise exception 'Message introuvable.';
   end if;
-  select coalesce(reactions -> p_emoji, '[]'::jsonb) into current_users from messages where id = p_message_id;
+  select coalesce(reactions, '{}'::jsonb) into all_reactions from messages where id = p_message_id for update;
+  current_users := coalesce(all_reactions -> p_emoji, '[]'::jsonb);
   if current_users @> to_jsonb(me::text) then
     current_users := (
       select coalesce(jsonb_agg(u), '[]'::jsonb) from jsonb_array_elements(current_users) u where u <> to_jsonb(me::text)
     );
   else
+    if (select count(*) from jsonb_each(all_reactions) r where r.value @> to_jsonb(me::text)) >= 12 then
+      raise exception 'Réactions invalides.' using errcode = '22001';
+    end if;
     current_users := current_users || to_jsonb(me::text);
   end if;
   update messages
@@ -1315,8 +1382,9 @@ create policy plan_events_delete on plan_events for delete
 -- Depuis l'app : seulement pour un voyage dont on est soi-même participant.
 create or replace function all_trip_members(p_trip_id uuid, p_user_ids uuid[])
 returns boolean
-language sql stable security invoker set search_path = public, pg_temp as $$
-  select (current_user not in ('anon', 'authenticated') or private.is_trip_member(p_trip_id, auth.uid()))
+language sql stable security definer set search_path = public, pg_temp as $$
+  select (coalesce(current_setting('role', true), '') not in ('anon', 'authenticated')
+          or private.is_trip_member(p_trip_id, auth.uid()))
      and not exists (select 1 from unnest(p_user_ids) as u where not private.is_trip_member(p_trip_id, u));
 $$;
 
@@ -1344,10 +1412,16 @@ create policy subgroups_delete on subgroups for delete
 
 -- Les événements d'autres propriétaires qui visent le sous-groupe ne peuvent pas être réécrits
 -- par l'app (plan_events_update = propriétaire seul) : ces deux déclencheurs le font.
--- 1) Membres modifiés : la copie gardée dans l'événement suit.
+-- 1) Membres modifiés : la copie gardée dans l'événement suit. Sauf pour l'événement d'une personne
+--    qui ne voit plus le sous-groupe (elle en est sortie) : il est détaché (« ces personnes » = les
+--    membres qu'elle connaissait), sinon elle apprendrait qui y entre ensuite.
 create or replace function sync_subgroup_attendees() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 begin
+  update plan_events e
+     set attendee_mode = 'people', attendee_subgroup_id = null, attendee_ids = old.member_ids
+   where e.attendee_mode = 'subgroup' and e.attendee_subgroup_id = new.id
+     and e.owner_id <> new.created_by and not (e.owner_id = any (new.member_ids));
   update plan_events set attendee_ids = new.member_ids
     where attendee_mode = 'subgroup' and attendee_subgroup_id = new.id;
   return new;
@@ -1358,13 +1432,13 @@ create trigger subgroups_sync_attendees after update of member_ids on subgroups
 -- 2) Sous-groupe supprimé : ses événements passent à « ces personnes » (ses membres encore dans
 --    le voyage) ; personne ne perd son programme.
 create or replace function release_subgroup_events() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   update plan_events e
      set attendee_mode = 'people',
          attendee_subgroup_id = null,
          attendee_ids = coalesce(
-           nullif(array(select u from unnest(old.member_ids) as u where is_trip_member(old.trip_id, u)), '{}'),
+           nullif(array(select u from unnest(old.member_ids) as u where private.is_trip_member(old.trip_id, u)), '{}'),
            array[e.owner_id])
    where e.attendee_mode = 'subgroup' and e.attendee_subgroup_id = old.id;
   return old;
@@ -1502,6 +1576,9 @@ create table sync_deletions (
   deleted_at timestamptz not null default clock_timestamp()
 );
 create index sync_deletions_at_idx on sync_deletions (deleted_at);
+-- Pour retrouver vite « cette personne a-t-elle déjà quitté ce voyage ? » (voir join_trip).
+create index sync_deletions_members_idx on sync_deletions (trip_id, row_id)
+  where table_name = 'trip_members';
 alter table sync_deletions enable row level security;
 create policy sync_deletions_select on sync_deletions for select
   using (auth.uid() = any (audience));
@@ -1639,7 +1716,9 @@ $$;
 -- `p_guest_id` : « C'est moi » parmi les personnes prévues, dont la place est alors retirée.
 -- Rejoindre. Code inconnu ou expiré : renvoie NULL sans erreur (une erreur annulerait le
 -- compteur de mauvais essais). « C'est moi » ne retire une personne prévue qu'au moment où
--- l'on entre vraiment : un participant ne peut plus vider la liste en rappelant la fonction.
+-- l'on entre vraiment, et seulement à sa PREMIÈRE entrée dans le voyage : en partant puis en
+-- revenant plusieurs fois, un participant vidait toute la liste. La base se souvient d'un départ par
+-- sa trace dans `sync_deletions` (gardée un an). Et 30 entrées par jour au plus.
 create or replace function join_trip(p_code text, p_guest_id text default null) returns uuid
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -1663,14 +1742,18 @@ begin
   values (v_trip, auth.uid(), coalesce((select max(position) + 1 from trip_members where trip_id = v_trip), 0))
   on conflict do nothing;
   get diagnostics v_added = row_count;
-  if p_guest_id is not null and v_added > 0 then
-    perform set_config('escale.claiming_guest', 'on', true);
+  if v_added > 0 and private.bump('joins', auth.uid()) > 30 then
+    raise exception 'too-many' using errcode = '42501';
+  end if;
+  if p_guest_id is not null and v_added > 0 and not exists (
+    select 1 from sync_deletions d
+    where d.table_name = 'trip_members' and d.trip_id = v_trip and d.row_id = auth.uid()
+  ) then
     update trips
        set planned_guests = coalesce(
          (select jsonb_agg(g) from jsonb_array_elements(planned_guests) g where g->>'id' is distinct from p_guest_id),
          '[]'::jsonb)
      where id = v_trip;
-    perform set_config('escale.claiming_guest', 'off', true);
   end if;
   return v_trip;
 end;
@@ -1696,7 +1779,8 @@ $$;
 
 -- --- Coup de main de l'IA (« Organiser le séjour ») ------------------------------------
 -- La fonction serveur `organiser` (supabase/functions/organiser) appelle l'IA avec la clé du
--- propriétaire du projet. Pour protéger sa facture : 20 demandes par personne et par jour au plus,
+-- propriétaire du projet. Pour protéger sa facture : 20 demandes par personne et par jour au plus
+-- (5 une fois la moitié du plafond commun du jour consommée : quelques comptes ne le vident plus seuls),
 -- et seulement pour un voyage dont on est participant. Table sans règle de lecture : personne ne la
 -- lit ni ne l'écrit directement, seule la fonction ci-dessous y touche.
 create table ai_requests (
@@ -1711,6 +1795,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
   used integer;
+  pool integer;
 begin
   if me is null or not is_trip_member(p_trip_id, me) then
     return false;
@@ -1718,7 +1803,8 @@ begin
   insert into ai_requests (user_id, day, count) values (me, current_date, 1)
   on conflict (user_id, day) do update set count = ai_requests.count + 1
   returning count into used;
-  if used > 20 then
+  select coalesce(max(q.count), 0) into pool from daily_quotas q where q.kind = 'ai' and q.day = current_date;
+  if used > 20 or (pool >= 200 and used > 5) then
     return false;
   end if;
   return private.use_daily_quota('ai', 400);
@@ -1744,6 +1830,7 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
   used integer;
+  pool integer;
 begin
   if me is null or not is_trip_member(p_trip_id, me) then
     return false;
@@ -1751,7 +1838,8 @@ begin
   insert into events_requests (user_id, day, count) values (me, current_date, 1)
   on conflict (user_id, day) do update set count = events_requests.count + 1
   returning count into used;
-  if used > 30 then
+  select coalesce(max(q.count), 0) into pool from daily_quotas q where q.kind = 'events' and q.day = current_date;
+  if used > 30 or (pool >= 2000 and used > 8) then
     return false;
   end if;
   return private.use_daily_quota('events', 4000);
@@ -1818,7 +1906,8 @@ $$;
 --   aussi à EFFACER ses fichiers après avoir quitté un voyage ou en supprimant son compte ;
 -- * citer un fichier : seulement le sien. Sans cela, il suffirait de recopier le chemin d'un fichier
 --   vu un jour (billet partagé puis repassé en privé) dans une de ses lignes pour le relire ;
--- * 50 Mo au plus, types d'images, vidéos, sons, PDF et cartes Wallet seulement (pas de page web).
+-- * 50 Mo au plus, types d'images, vidéos, sons, PDF et cartes Wallet seulement (pas de page web) ;
+-- * jamais « . » ni « .. » comme nom de fichier.
 
 -- Chemins de fichiers cités par une ligne (mêmes champs que `can_read_trip_file`).
 create or replace function private.cited_files(p_table text, p_row jsonb) returns text[]
@@ -1909,13 +1998,15 @@ begin
     drop policy if exists escale_files_delete on storage.objects;
     execute $p$create policy escale_files_insert on storage.objects for insert to authenticated
       with check (bucket_id = 'escale' and public.is_trip_member(public.trip_of_file(name))
-                  and name ~ '^[0-9a-f-]{36}/(media|thumbnails|tickets|chat|postcards|montages)/[A-Za-z0-9._-]{1,120}$')$p$;
+                  and name ~ '^[0-9a-f-]{36}/(media|thumbnails|tickets|chat|postcards|montages)/[A-Za-z0-9._-]{1,120}$'
+                  and name !~ '\.\.' and name !~ '/\.$')$p$;
     execute $p$create policy escale_files_update on storage.objects for update to authenticated
       using (bucket_id = 'escale' and owner_id = (select auth.uid())::text
              and public.is_trip_member(public.trip_of_file(name)))
       with check (bucket_id = 'escale' and owner_id = (select auth.uid())::text
                   and public.is_trip_member(public.trip_of_file(name))
-                  and name ~ '^[0-9a-f-]{36}/(media|thumbnails|tickets|chat|postcards|montages)/[A-Za-z0-9._-]{1,120}$')$p$;
+                  and name ~ '^[0-9a-f-]{36}/(media|thumbnails|tickets|chat|postcards|montages)/[A-Za-z0-9._-]{1,120}$'
+                  and name !~ '\.\.' and name !~ '/\.$')$p$;
     execute $p$create policy escale_files_select on storage.objects for select to authenticated
       using (bucket_id = 'escale'
              and (owner_id = (select auth.uid())::text
@@ -2001,7 +2092,9 @@ create table feedback (
 );
 alter table feedback enable row level security;
 create policy feedback_insert on feedback for insert to anon, authenticated with check (true);
-grant insert on feedback to anon, authenticated;
+-- Seulement les colonnes que l'app envoie (`id` évite un doublon quand le téléphone renvoie un avis) :
+-- la date est posée par le serveur (`limit_feedback`), le visiteur ne la choisit pas.
+grant insert (id, mood, message, app_version, platform) on feedback to anon, authenticated;
 
 -- --- Signalements du chat (« Signaler » sur le message d'un autre) -----------------------
 -- Un participant signale le message d'un autre participant du même voyage. On garde une COPIE du
@@ -2066,7 +2159,7 @@ grant execute on function report_message(uuid, text) to authenticated;
 --   « Compte supprimé », sans téléphone, PayPal, nom ni e-mail ;
 -- * enfin son compte de connexion est effacé.
 create or replace function delete_my_account() returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   me uuid := auth.uid();
   tr record;
@@ -2095,9 +2188,7 @@ begin
       continue;
     end if;
     if tr.created_by = me then
-      perform set_config('bagagang.handover', tr.id::text, true);
       update trips set created_by = heir where id = tr.id;
-      perform set_config('bagagang.handover', '', true);
     else
       heir := tr.created_by;
     end if;
@@ -2119,6 +2210,7 @@ begin
   end loop;
 
   delete from profiles where user_id = me;
+  delete from daily_counts where who = me;
   update users
      set name = 'Compte supprimé', phone = null, paypal_me = null, last_name = null, email = null
    where id = me;
@@ -2341,13 +2433,26 @@ $$;
 -- -----------------------------------------------------------------------------
 -- Même règle que `setAlbumShare` dans l'app (`needs-author`) : sans elle, il suffisait de copier
 -- la photo de quelqu'un dans un album privé puis de partager cet album au groupe.
+-- Le partage d'un album ne garde que des participants ACTUELS (les autres sont retirés sans erreur,
+-- comme au départ de quelqu'un) : on ne prépare plus un album « pour » une personne sortie du voyage.
 create or replace function protect_album_audience() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   v_added uuid[];
   v_opens boolean;
 begin
-  if auth.uid() is null
+  -- (a) Seuls des participants actuels restent dans le partage ; plus personne → album privé.
+  if new.visibility = 'custom' and exists (
+    select 1 from unnest(new.shared_with) as u where not private.is_trip_member(new.trip_id, u)
+  ) then
+    new.shared_with := array(
+      select u from unnest(new.shared_with) with ordinality as s(u, n)
+      where private.is_trip_member(new.trip_id, u) order by n);
+    if cardinality(new.shared_with) = 0 then
+      new.visibility := 'private';
+    end if;
+  end if;
+  if tg_op = 'INSERT' or auth.uid() is null
      or (new.visibility, new.shared_with) is not distinct from (old.visibility, old.shared_with) then
     return new;
   end if;
@@ -2368,7 +2473,7 @@ begin
 end;
 $$;
 drop trigger if exists albums_protect_audience on albums;
-create trigger albums_protect_audience before update on albums
+create trigger albums_protect_audience before insert or update on albums
   for each row execute function protect_album_audience();
 
 -- -----------------------------------------------------------------------------
@@ -2378,6 +2483,7 @@ create trigger albums_protect_audience before update on albums
 -- plus ne « change » pas pour eux : sans ceci, un album repassé en privé restait sur le téléphone
 -- des autres. On écrit donc une trace de suppression pour ceux qui PERDENT l'accès (leur téléphone
 -- efface sa copie), et on redate le contenu (photos, lignes de liste) quand quelqu'un GAGNE l'accès.
+-- 20 000 traces de ce genre par personne et par jour (retirer le partage d'un album de 2 000 photos = 2 001).
 create or replace function share_changed() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
@@ -2385,6 +2491,7 @@ declare
   v_new uuid[];
   v_lost uuid[];
   v_gained boolean;
+  v_traces bigint := 1;
 begin
   if (new.owner_id, new.visibility, new.shared_with) is not distinct from (old.owner_id, old.visibility, old.shared_with) then
     return null;
@@ -2394,6 +2501,14 @@ begin
   v_lost := array(select unnest(v_old) except select unnest(v_new));
   v_gained := exists (select unnest(v_new) except select unnest(v_old));
   if cardinality(v_lost) > 0 then
+    if tg_table_name = 'albums' then
+      v_traces := v_traces + (select count(*) from media x where x.album_id = new.id);
+    elsif tg_table_name = 'checklists' then
+      v_traces := v_traces + (select count(*) from checklist_items x where x.checklist_id = new.id);
+    end if;
+    if auth.uid() is not null and private.bump('traces', auth.uid(), v_traces) > 20000 then
+      raise exception 'Trop de changements de partage aujourd''hui. Réessayez demain.' using errcode = 'PT429';
+    end if;
     insert into sync_deletions (table_name, row_id, trip_id, audience)
     values (tg_table_name, new.id, new.trip_id, v_lost);
     if tg_table_name = 'albums' then
@@ -2432,12 +2547,162 @@ $$;
 -- -----------------------------------------------------------------------------
 -- 8. Plafonds (une seule personne ne doit pas pouvoir remplir la base ni la facture)
 -- -----------------------------------------------------------------------------
--- Une ligne ne dépasse pas 256 Ko (texte, réglages, listes compris). Les fichiers n'y sont pas.
-create or replace function limit_row_size() returns trigger
-language plpgsql set search_path = public, pg_temp as $$
+-- Compteurs du jour (22 décembre 2026 ; base déjà installée : supabase/mise-a-jour-2026-12-22.sql).
+-- Une ligne par compteur, par personne (ou par voyage) et par jour. Seulement des NOMBRES, gardés
+-- 7 jours. Aucune règle de lecture : illisible et inécrivable depuis l'app.
+create table if not exists daily_counts (
+  kind  text not null,
+  who   uuid not null,
+  day   date not null default current_date,
+  count bigint not null default 0,
+  primary key (kind, who, day)
+);
+create index if not exists daily_counts_day_idx on daily_counts (day);
+alter table daily_counts enable row level security;
+revoke all on daily_counts from public, anon, authenticated;
+
+-- Ménage : compteurs de plus de 7 jours, traces de suppression de plus d'UN AN.
+-- Pourquoi un an et pas 90 jours : un téléphone resté éteint plus longtemps que ce délai ne reçoit
+-- plus l'ordre d'effacer ce qui a été supprimé (ou retiré du partage) entre-temps, et l'app actuelle
+-- ne sait pas « tout relire ». Un an laisse cette marge ; les plafonds bornent la taille de la table.
+create or replace function private.purge_old_traces() returns void
+language sql security definer set search_path = public, pg_temp as $$
+  delete from public.sync_deletions where deleted_at < now() - interval '365 days';
+  delete from public.daily_counts where day < current_date - 7;
+$$;
+
+-- Ajoute `p_by` au compteur et renvoie le total du jour. Si la demande est refusée ensuite (erreur),
+-- l'ajout est annulé avec elle : seul ce qui est accepté compte.
+create or replace function private.bump(p_kind text, p_who uuid, p_by bigint default 1) returns bigint
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_count bigint;
+  v_first boolean;
 begin
-  if octet_length(to_jsonb(new)::text) > 262144 then
+  insert into daily_counts as c (kind, who, day, count) values (p_kind, p_who, current_date, p_by)
+  on conflict (kind, who, day) do update set count = c.count + excluded.count
+  returning c.count, (c.xmax = 0) into v_count, v_first;
+  -- Premier passage du jour pour ce compteur : on en profite pour faire le ménage.
+  if v_first then
+    perform private.purge_old_traces();
+  end if;
+  return v_count;
+end;
+$$;
+
+-- Créations par personne et par jour, puis par voyage et par jour (les deux nombres sont donnés à
+-- la pose du déclencheur). Larges pour un usage normal, bloquants pour un robot. Au-delà : refus
+-- avec le code PT429 (« trop de demandes ») ; l'app garde le changement et réessaie plus tard.
+create or replace function limit_daily_inserts() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  me uuid := auth.uid();
+begin
+  if me is null then
+    return new;
+  end if;
+  -- Réglages d'un film : renvoyés en bloc à chaque enregistrement, seuls les NOUVEAUX comptent.
+  if tg_table_name = 'montage_clips' then
+    if exists (select 1 from montage_clips c where c.montage_id = new.montage_id and c.media_id = new.media_id) then
+      return new;
+    end if;
+  end if;
+  if private.bump(tg_table_name, me) > tg_argv[0]::bigint then
+    raise exception 'Trop d''ajouts aujourd''hui (%). Réessayez demain.', tg_table_name using errcode = 'PT429';
+  end if;
+  if tg_table_name <> 'trips' then
+    if private.bump(tg_table_name || '/trip', new.trip_id) > tg_argv[1]::bigint then
+      raise exception 'Trop d''ajouts dans ce voyage aujourd''hui (%). Réessayez demain.', tg_table_name
+        using errcode = 'PT429';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+do $$
+declare
+  cap record;
+begin
+  for cap in
+    select * from (values
+      ('trips', 50, 0),
+      ('messages', 2000, 10000), ('media', 2000, 10000), ('checklist_items', 2000, 10000),
+      ('montage_clips', 5000, 25000),
+      ('checklists', 500, 5000), ('expenses', 500, 5000), ('albums', 500, 5000), ('subgroups', 500, 5000),
+      ('plan_events', 500, 5000), ('tickets', 500, 5000), ('postcards', 500, 5000), ('montages', 500, 5000)
+    ) as v(tbl, per_person, per_trip)
+  loop
+    execute format('drop trigger if exists %I on %I', cap.tbl || '_daily_cap', cap.tbl);
+    execute format('create trigger %I before insert on %I for each row execute function limit_daily_inserts(%s, %s)',
+                   cap.tbl || '_daily_cap', cap.tbl, cap.per_person, cap.per_trip);
+  end loop;
+end;
+$$;
+
+-- Fichiers : 3 000 dépôts par personne et par jour, 15 000 par voyage et par jour (un import de
+-- 500 photos = 1 000 fichiers avec les vignettes). Compté à la pose du fichier, quel que soit le
+-- chemin pris par le service de stockage. Ce plafond limite le NOMBRE, pas le poids total.
+create or replace function private.limit_files() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  v_who uuid;
+  v_trip uuid;
+begin
+  if new.bucket_id is distinct from 'escale' then
+    return new;
+  end if;
+  begin
+    v_who := coalesce(nullif(new.owner_id, '')::uuid, auth.uid());
+  exception when others then
+    v_who := auth.uid();
+  end;
+  if v_who is null then
+    return new;
+  end if;
+  if private.bump('files', v_who) > 3000 then
+    raise exception 'Trop de fichiers envoyés aujourd''hui. Réessayez demain.' using errcode = 'PT429';
+  end if;
+  v_trip := public.trip_of_file(new.name);
+  if v_trip is not null and private.bump('files/trip', v_trip) > 15000 then
+    raise exception 'Trop de fichiers envoyés dans ce voyage aujourd''hui. Réessayez demain.' using errcode = 'PT429';
+  end if;
+  return new;
+end;
+$$;
+
+do $$
+begin
+  if to_regclass('storage.objects') is not null then
+    begin
+      drop trigger if exists escale_files_daily_cap on storage.objects;
+      create trigger escale_files_daily_cap before insert on storage.objects
+        for each row execute function private.limit_files();
+    exception when insufficient_privilege then
+      raise warning 'Plafond de fichiers NON posé : ce rôle ne peut pas créer de déclencheur sur storage.objects.';
+    end;
+  end if;
+end;
+$$;
+
+-- Une ligne ne dépasse pas 256 Ko (texte, réglages, listes compris). Les fichiers n'y sont pas.
+-- En plus : les GROSSES lignes (plus de 4 Ko) comptent dans un volume de 10 Mo par personne et par
+-- jour. Seule la CROISSANCE compte : cocher « lu » sur le long message d'un autre ne coûte presque rien.
+create or replace function limit_row_size() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  me uuid := auth.uid();
+  v_size integer := octet_length(to_jsonb(new)::text);
+  v_more integer;
+begin
+  if v_size > 262144 then
     raise exception 'Ligne trop volumineuse.' using errcode = '22001';
+  end if;
+  if me is not null and v_size > 4096 then
+    v_more := v_size - case when tg_op = 'UPDATE' then octet_length(to_jsonb(old)::text) else 0 end;
+    if v_more > 0 and private.bump('volume', me, v_more) > 10485760 then
+      raise exception 'Trop de données envoyées aujourd''hui. Réessayez demain.' using errcode = 'PT429';
+    end if;
   end if;
   return new;
 end;
@@ -2458,12 +2723,20 @@ begin
 end;
 $$;
 
--- Avis anonymes : 300 par jour au plus pour toute l'app (au-delà, on refuse plutôt que de laisser
--- un robot remplir la base).
+-- Avis anonymes : 300 par jour au plus pour les visiteurs sans compte (au-delà, on refuse plutôt que
+-- de laisser un robot remplir la base) ; à part, 10 par personne connectée et 300 pour toutes : un
+-- robot ne ferme plus la boîte à avis aux vraies personnes. La date est toujours celle du serveur.
 create or replace function limit_feedback() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  me uuid := auth.uid();
 begin
-  if (select count(*) from feedback where created_at > now() - interval '1 day') >= 300 then
+  new.created_at := now();
+  if me is null or coalesce(current_setting('role', true), '') = 'anon' then
+    if not private.use_daily_quota('feedback_anon', 300) then
+      raise exception 'Trop d''avis aujourd''hui.' using errcode = '42501';
+    end if;
+  elsif private.bump('feedback', me) > 10 or not private.use_daily_quota('feedback_users', 300) then
     raise exception 'Trop d''avis aujourd''hui.' using errcode = '42501';
   end if;
   return new;
@@ -2511,7 +2784,7 @@ declare
   pol record;
 begin
   revoke all on all tables in schema public from anon;
-  grant insert on feedback to anon;
+  grant insert (id, mood, message, app_version, platform) on feedback to anon;
   revoke truncate, references, trigger on all tables in schema public from authenticated;
   if current_setting('server_version_num')::integer >= 170000 then
     execute 'revoke maintain on all tables in schema public from anon, authenticated';
@@ -2523,6 +2796,10 @@ begin
   alter default privileges in schema public revoke all on tables from anon, authenticated;
   alter default privileges in schema public revoke all on sequences from anon, authenticated;
   alter default privileges in schema public revoke all on functions from anon, authenticated;
+  -- Fonctions créées plus tard, dans TOUS les schémas : rien non plus pour « tout le monde » (PUBLIC),
+  -- sinon une nouvelle fonction resterait exécutable par le visiteur sans compte. (Une extension
+  -- installée plus tard par ce rôle demandera donc un `grant execute` explicite.)
+  alter default privileges revoke execute on functions from public;
 
   -- Toutes les fonctions (hors extensions) : fermées à tous, `search_path` fixé.
   for fn in
@@ -2551,9 +2828,11 @@ grant execute on function
   can_contribute(uuid, visibility, uuid[], uuid, uuid), shares_a_trip_with(uuid, uuid),
   all_trip_members(uuid, uuid[]), can_target_subgroup(uuid, uuid),
   share_is_normalized(uuid, visibility, uuid[]), expense_shares_valid(bigint, jsonb),
-  trip_of_file(text), can_read_trip_file(text),
-  private.is_trip_member(uuid, uuid), private.shares_a_trip_with(uuid, uuid)
+  trip_of_file(text), can_read_trip_file(text)
 to authenticated, service_role;
+-- Les fonctions de `private` restent fermées à l'app (celles de `public` ci-dessus tournent avec les
+-- droits du propriétaire et les appellent pour elle).
+grant execute on function private.is_trip_member(uuid, uuid), private.shares_a_trip_with(uuid, uuid) to service_role;
 
 -- Appelées par l'app (chacune vérifie elle-même qui appelle).
 grant execute on function
