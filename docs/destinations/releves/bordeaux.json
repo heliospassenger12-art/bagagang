@@ -1,0 +1,627 @@
+{
+ "key": "bordeaux",
+ "name": "Bordeaux",
+ "aliases": [
+  "bordeaux"
+ ],
+ "tz": "Europe/Paris",
+ "center": [
+  44.8379,
+  -0.5795
+ ],
+ "wikidata": "Q1479",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q656738",
+   "name": "Cathédrale Saint-André de Bordeaux",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.83778,
+   "lon": -0.57778,
+   "langs": 23,
+   "stars": 2,
+   "type": "cathédrale | cathédrale saint-andré de bordeaux",
+   "wikidataDescription": "cathédrale située à Bordeaux en Gironde, en France",
+   "frwiki": "Cathédrale Saint-André de Bordeaux",
+   "image": "Cathédrale St André Bordeaux 2.jpg",
+   "description": "La cathédrale primatiale Saint-André de Bordeaux, située sur la place Pey-Berland, est le lieu de culte le plus imposant de Bordeaux, ville du département français de la Gironde en région Nouvelle-Aquitaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2887024",
+   "name": "Basilique Saint-Michel de Bordeaux",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.8344,
+   "lon": -0.5649,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique | basilique saint-michel de bordeaux",
+   "wikidataDescription": "basilique située en Gironde, France",
+   "frwiki": "Basilique Saint-Michel de Bordeaux",
+   "image": "Bordeaux - Basilique Saint-Michel - Vue générale.jpg",
+   "description": "La basilique Saint-Michel de Bordeaux est la deuxième plus grande église catholique de la ville de Bordeaux, dans le sud-ouest de la France. Bâtie du XIVe siècle au XVIe siècle, elle est caractéristique du style gothique flamboyant.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q518582",
+   "name": "Château Haut-Brion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.81425,
+   "lon": -0.61268,
+   "langs": 14,
+   "stars": 2,
+   "type": "domaine viticole français | château haut-brion",
+   "wikidataDescription": "domaine viticole français",
+   "frwiki": "Château Haut-Brion",
+   "image": "Haut Brion exterior.jpg",
+   "description": "Le château Haut-Brion est le domaine viticole le plus réputé du vignoble des Graves. Il est situé dans l'aire d'appellation du pessac-léognan, sur les communes de Pessac (siège social) et de Talence, dans l'agglomération de Bordeaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1316358",
+   "name": "Grande synagogue de Bordeaux",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.83361,
+   "lon": -0.57389,
+   "langs": 14,
+   "stars": 2,
+   "type": "synagogue | grande synagogue de bordeaux",
+   "wikidataDescription": "synagogue située en Gironde, en France",
+   "frwiki": "Grande synagogue de Bordeaux",
+   "image": "Synagogue Bx 4.jpg",
+   "description": "La grande synagogue de Bordeaux est le principal lieu de culte israélite de Bordeaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1773424",
+   "name": "Pont de pierre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.83847,
+   "lon": -0.56278,
+   "langs": 13,
+   "stars": 2,
+   "type": "pont français | pont de pierre",
+   "wikidataDescription": "pont français à Bordeaux",
+   "frwiki": "Pont de pierre (Bordeaux)",
+   "image": "Bordeaux Église Saint-Michel Flèche Saint-Michel Vue sur le Pont de Pierre 1.jpg",
+   "description": "Le pont de pierre de Bordeaux est un pont à voûtes en maçonnerie franchissant la Garonne à Bordeaux, commune française du département de la Gironde. Il permet de relier le centre-ville au quartier de La Bastide, sur la rive droite.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2887041",
+   "name": "Basilique Saint-Seurin de Bordeaux",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.84321,
+   "lon": -0.58572,
+   "langs": 12,
+   "stars": 2,
+   "type": "basilique | basilique saint-seurin de bordeaux",
+   "wikidataDescription": "basilique située en Gironde, en France",
+   "frwiki": "Basilique Saint-Seurin de Bordeaux",
+   "image": "Saint-Seurin 7SC1988EC.jpg",
+   "description": "La basilique Saint-Seurin de Bordeaux est une basilique mineure, érigée par Pie IX, construite à Bordeaux au début du XIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390346",
+   "name": "Place de la Bourse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.84146,
+   "lon": -0.57005,
+   "langs": 11,
+   "stars": 2,
+   "type": "place de bordeaux | place de la bourse",
+   "wikidataDescription": "place de Bordeaux, en France",
+   "frwiki": "Place de la Bourse (Bordeaux)",
+   "image": "Bordeaux, France December 17, 2016 (49556985143).jpg",
+   "description": "La place de la Bourse, initialement place Royale, est une place de Bordeaux (Gironde).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1431600",
+   "name": "Place des Quinconces",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.84556,
+   "lon": -0.57361,
+   "langs": 11,
+   "stars": 2,
+   "type": "place de bordeaux | place des quinconces",
+   "wikidataDescription": "place de Bordeaux, en France",
+   "frwiki": "Place des Quinconces",
+   "image": "Grande Roue Bordeaux (127782377).jpeg",
+   "description": "La place des Quinconces est l'une des principales places du centre-ville de Bordeaux en France. Elle accueille des fêtes foraines et des foires en tout genre grâce à sa grande superficie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3396576",
+   "name": "Pont Jacques-Chaban-Delmas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.85853,
+   "lon": -0.55159,
+   "langs": 11,
+   "stars": 2,
+   "type": "pont français | pont jacques-chaban-delmas",
+   "wikidataDescription": "pont français, franchissant la Garonne (Bordeaux)",
+   "frwiki": "Pont Jacques-Chaban-Delmas",
+   "image": "Pont Jacques-Chaban-Delmas levé 03.JPG",
+   "description": "Le pont Jacques-Chaban-Delmas, à Bordeaux, est un pont levant franchissant la Garonne entre le pont de pierre et le pont d'Aquitaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q774600",
+   "name": "Pont d'Aquitaine",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.87984,
+   "lon": -0.53664,
+   "langs": 10,
+   "stars": 2,
+   "type": "pont français | pont d'aquitaine",
+   "wikidataDescription": "pont français",
+   "frwiki": "Pont d'Aquitaine",
+   "image": "Pont d aquitaine-edit.jpg",
+   "description": "Le pont d'Aquitaine est un pont suspendu situé sur la rocade de Bordeaux, dans le département de la Gironde et la région Nouvelle-Aquitaine. Il relie les villes de Lormont et de Bordeaux par-dessus la Garonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2718147",
+   "name": "Observatoire de Bordeaux",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.8349,
+   "lon": -0.526,
+   "langs": 9,
+   "stars": 2,
+   "type": "observatoire astronomique | observatoire de bordeaux",
+   "wikidataDescription": "observatoire astronomique à Floirac (Gironde)",
+   "frwiki": "Observatoire de Bordeaux",
+   "image": "Bordeaux observatory grand équatorial telescope img 4099.jpg",
+   "description": "L’observatoire astronomique de Bordeaux est l'une des unités de l'Observatoire aquitain des Sciences de l'Univers (OASU), fédération régionale de laboratoires de recherche destinés à l'étude de la planète et de l'univers.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329534",
+   "name": "Musée d'Aquitaine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.83558,
+   "lon": -0.57509,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée d'histoire | musée d'aquitaine",
+   "wikidataDescription": "musée d'histoire à Bordeaux, France",
+   "frwiki": "Musée d'Aquitaine",
+   "image": "Musée Aquitaine.JPG",
+   "description": "Le musée d’Aquitaine, situé à Bordeaux , regroupe des collections d’objets et de documents consacrés à l'histoire de Bordeaux et de la région Aquitaine, depuis la Préhistoire jusqu’à l’époque contemporaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16964634",
+   "name": "Cité du Vin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.8623,
+   "lon": -0.55032,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | cité du vin",
+   "wikidataDescription": "musée, lieu d'expositions et de colloques français",
+   "frwiki": "Cité du Vin",
+   "image": "©ANAKA-2024-HD-citeExt2.jpg",
+   "description": "La Cité du Vin est un lieu d'exposition sur le thème du vin situé à Bordeaux (quartier de Bacalan). Son inauguration a lieu le 31 mai 2016 en présence d'Alain Juppé et de François Hollande, et son ouverture au public a lieu le 1er juin 2016.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q954262",
+   "name": "Tour Pey-Berland",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.83762,
+   "lon": -0.57656,
+   "langs": 7,
+   "stars": 2,
+   "type": "clocher de la cathédrale de bordeaux | tour pey-berland",
+   "wikidataDescription": "clocher de la cathédrale de Bordeaux (Gironde)",
+   "frwiki": "Tour Pey-Berland",
+   "image": "Bordeaux - Tour Pey-Berland.jpg",
+   "description": "La tour Pey-Berland, du nom de l'archevêque Pey Berland, est située à Bordeaux. Elle est le campanile de la cathédrale Saint-André. Elle fait l’objet d’un classement au titre des monuments historiques par la liste de 1862.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2945071",
+   "name": "CAPC - musée d'Art contemporain de Bordeaux",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 44.8481,
+   "lon": -0.5718,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée d'art contemporain | capc - musée d'art contemporain de bordeaux",
+   "wikidataDescription": "musée d'art contemporain",
+   "frwiki": "CAPC - musée d'Art contemporain de Bordeaux",
+   "image": "CAPC, Bordeaux, July 2014 (09).JPG",
+   "description": "Le CAPC - Musée d'Art contemporain de Bordeaux, anciennement Centre d'arts plastiques contemporains, est un musée consacré à l'art contemporain et conceptuel, inauguré en 1984 à Bordeaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1064990",
+   "name": "Monument aux Girondins",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.8453,
+   "lon": -0.57472,
+   "langs": 6,
+   "stars": 2,
+   "type": "monument de bordeaux | monument aux girondins",
+   "wikidataDescription": "monument de Bordeaux, France",
+   "frwiki": "Monument aux Girondins",
+   "image": "Le monument aux Girondins (Bordeaux).JPG",
+   "description": "Le monument aux Girondins, situé à Bordeaux place des Quinconces, a été élevé entre 1894 et 1901, à la mémoire des députés girondins victimes de la Terreur. Les Bordelais le nomment couramment « colonne des Girondins » ou « monument des Girondins ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2055979",
+   "name": "Passerelle Eiffel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.83194,
+   "lon": -0.55194,
+   "langs": 6,
+   "stars": 2,
+   "type": "pont français | passerelle eiffel",
+   "wikidataDescription": "pont français",
+   "frwiki": "Passerelle Eiffel",
+   "image": "Bordeaux la passerelle Eiffel.JPG",
+   "description": "La « passerelle Eiffel » ou « passerelle Saint-Jean » est un ancien pont métallique ferroviaire situé sur la Garonne à Bordeaux.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q18678082",
+   "name": "Nouvelle-Aquitaine",
+   "langs": 98,
+   "why": "type non retenu (région administrative de france | nouvelle-aquitaine)"
+  },
+  {
+   "qid": "Q12526",
+   "name": "Gironde",
+   "langs": 96,
+   "why": "type non retenu (département français du sud-ouest | gironde)"
+  },
+  {
+   "qid": "Q207156",
+   "name": "Pessac",
+   "langs": 64,
+   "why": "type non retenu (commune française du département de la gironde | pessac)"
+  },
+  {
+   "qid": "Q205551",
+   "name": "Mérignac",
+   "langs": 63,
+   "why": "type non retenu (commune française du département de la gironde | mérignac)"
+  },
+  {
+   "qid": "Q192481",
+   "name": "Talence",
+   "langs": 61,
+   "why": "type non retenu (commune française du département de la gironde | talence)"
+  },
+  {
+   "qid": "Q192438",
+   "name": "Bègles",
+   "langs": 58,
+   "why": "type non retenu (commune française du département de la gironde | bègles)"
+  },
+  {
+   "qid": "Q1053472",
+   "name": "Cenon",
+   "langs": 57,
+   "why": "type non retenu (commune française du département de la gironde | cenon)"
+  },
+  {
+   "qid": "Q192461",
+   "name": "Le Bouscat",
+   "langs": 56,
+   "why": "type non retenu (commune française du département de la gironde | le bouscat)"
+  },
+  {
+   "qid": "Q327025",
+   "name": "Bruges",
+   "langs": 49,
+   "why": "type non retenu (commune française du département de la gironde | bruges)"
+  },
+  {
+   "qid": "Q199682",
+   "name": "Floirac",
+   "langs": 42,
+   "why": "type non retenu (commune française du département de la gironde | floirac)"
+  },
+  {
+   "qid": "Q700697",
+   "name": "Arrondissement de Bordeaux",
+   "langs": 33,
+   "why": "type non retenu (arrondissement de la gironde | arrondissement de bordeaux)"
+  },
+  {
+   "qid": "Q2249113",
+   "name": "Port de la Lune",
+   "langs": 24,
+   "why": "type non retenu (port historique de bordeaux | port de la lune)"
+  },
+  {
+   "qid": "Q800564",
+   "name": "Gare de Bordeaux-Saint-Jean",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire française | gare de bordeaux-saint-jean)"
+  },
+  {
+   "qid": "Q26826",
+   "name": "Canton de Talence",
+   "langs": 15,
+   "why": "type non retenu (canton français | canton de talence)"
+  },
+  {
+   "qid": "Q954222",
+   "name": "Musée des Beaux-Arts de Bordeaux",
+   "langs": 15,
+   "why": "doublon de Cathédrale Saint-André de Bordeaux"
+  },
+  {
+   "qid": "Q1725775",
+   "name": "Canton du Bouscat",
+   "langs": 14,
+   "why": "type non retenu (canton français | canton du bouscat)"
+  },
+  {
+   "qid": "Q1724831",
+   "name": "Canton de Cenon",
+   "langs": 14,
+   "why": "type non retenu (canton français | canton de cenon)"
+  },
+  {
+   "qid": "Q26815",
+   "name": "Canton de Mérignac-2",
+   "langs": 14,
+   "why": "type non retenu (canton français | canton de mérignac-2)"
+  },
+  {
+   "qid": "Q26817",
+   "name": "Canton de Mérignac-1",
+   "langs": 14,
+   "why": "type non retenu (canton français | canton de mérignac-1)"
+  },
+  {
+   "qid": "Q27055",
+   "name": "Canton de Pessac-1",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de pessac-1)"
+  },
+  {
+   "qid": "Q27057",
+   "name": "Canton de Pessac-2",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de pessac-2)"
+  },
+  {
+   "qid": "Q1117116",
+   "name": "Bordeaux Métropole",
+   "langs": 12,
+   "why": "type non retenu (intercommunalité française de la gironde | bordeaux métropol)"
+  },
+  {
+   "qid": "Q1724655",
+   "name": "Canton de Bègles",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de bègles)"
+  },
+  {
+   "qid": "Q1724517",
+   "name": "Canton de Bordeaux-1",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de bordeaux-1)"
+  },
+  {
+   "qid": "Q1724519",
+   "name": "Canton de Bordeaux-2",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de bordeaux-2)"
+  },
+  {
+   "qid": "Q1724521",
+   "name": "Canton de Bordeaux-3",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de bordeaux-3)"
+  },
+  {
+   "qid": "Q1724526",
+   "name": "Canton de Bordeaux-5",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de bordeaux-5)"
+  },
+  {
+   "qid": "Q1724524",
+   "name": "Canton de Bordeaux-4",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de bordeaux-4)"
+  },
+  {
+   "qid": "Q691465",
+   "name": "Institut du Bon-Pasteur",
+   "langs": 12,
+   "why": "type non retenu (société de vie apostolique | institut du bon-pasteur)"
+  },
+  {
+   "qid": "Q3631797",
+   "name": "Base sous-marine de Bordeaux",
+   "langs": 11,
+   "why": "type non retenu (base allemande de sous-marins pendant la seconde guerre mond)"
+  },
+  {
+   "qid": "Q1724529",
+   "name": "Canton de Bordeaux-7",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de bordeaux-7)"
+  },
+  {
+   "qid": "Q1724527",
+   "name": "Canton de Bordeaux-6",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de bordeaux-6)"
+  },
+  {
+   "qid": "Q607547",
+   "name": "Canton de Bordeaux-8",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de bordeaux-8)"
+  },
+  {
+   "qid": "Q2407155",
+   "name": "Gare de Pessac",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire française | gare de pessac)"
+  },
+  {
+   "qid": "Q1064995",
+   "name": "Abbatiale Sainte-Croix de Bordeaux",
+   "langs": 9,
+   "why": "type non retenu (abbatiale | abbatiale sainte-croix de bordeaux)"
+  },
+  {
+   "qid": "Q2105012",
+   "name": "Porte Cailhau",
+   "langs": 9,
+   "why": "type non retenu (porte de ville | porte cailhau)"
+  },
+  {
+   "qid": "Q1822513",
+   "name": "Palais Rohan",
+   "langs": 8,
+   "why": "type non retenu (hôtel de ville de bordeaux | palais rohan)"
+  },
+  {
+   "qid": "Q3096161",
+   "name": "Gare de Cenon",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire française | gare de cenon)"
+  },
+  {
+   "qid": "Q675193",
+   "name": "Rue Sainte-Catherine",
+   "langs": 8,
+   "why": "type non retenu (voie de bordeaux | rue sainte-catherine)"
+  },
+  {
+   "qid": "Q299193",
+   "name": "Tournoi de tennis de Bordeaux",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de bordeaux)"
+  },
+  {
+   "qid": "Q1976042",
+   "name": "Gare de Bègles",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire française | gare de bègles)"
+  },
+  {
+   "qid": "Q2928315",
+   "name": "Burdigala",
+   "langs": 6,
+   "why": "type non retenu (nom antique de bordeaux | burdigala)"
+  },
+  {
+   "qid": "Q2631759",
+   "name": "Gare de Bruges",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare de bruges)"
+  },
+  {
+   "qid": "Q2071984",
+   "name": "Gare de Mérignac-Arlac",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare de mérignac-arlac)"
+  },
+  {
+   "qid": "Q16664710",
+   "name": "Miroir d'eau",
+   "langs": 6,
+   "why": "type non retenu (pièce d'eau | miroir d'eau)"
+  },
+  {
+   "qid": "Q3117062",
+   "name": "Grosse cloche de Bordeaux",
+   "langs": 6,
+   "why": "doublon de Grande synagogue de Bordeaux"
+  }
+ ]
+}
