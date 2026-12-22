@@ -1,0 +1,864 @@
+{
+ "key": "hamburg",
+ "name": "Hambourg",
+ "aliases": [
+  "hambourg",
+  "hamburg"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  53.55,
+  10
+ ],
+ "wikidata": "Q1055",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q150933",
+   "name": "Volksparkstadion",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 53.58694,
+   "lon": 9.89861,
+   "langs": 53,
+   "stars": 3,
+   "type": "stade de football | volksparkstadion",
+   "wikidataDescription": "stade de football dans la ville de Hambourg",
+   "frwiki": "Volksparkstadion",
+   "image": "Volksparkstadion logo.svg",
+   "description": "Le Volksparkstadion (ou Hamburg Arena pour les matchs de coupe d'Europe) est le plus grand stade de la ville de Hambourg, il accueille les matchs du Hambourg SV qui évolue depuis 2025 en première division allemande (Bundesliga).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q673223",
+   "name": "Philharmonie de l'Elbe",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 53.5414,
+   "lon": 9.98419,
+   "langs": 40,
+   "stars": 3,
+   "type": "salle de concert et bâtiment remarquable | philharmonie de l'elbe",
+   "wikidataDescription": "salle de concert et bâtiment remarquable à Hambourg",
+   "frwiki": "Philharmonie de l'Elbe",
+   "image": "Elbphilharmonie 2025.jpg",
+   "description": "La Philharmonie de l’Elbe (Elbphilharmonie, surnommée Elphi) est une salle de concert symphonique située à Hambourg construite par les architectes Herzog & de Meuron.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q169542",
+   "name": "Kunsthalle de Hambourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 53.555,
+   "lon": 10.0033,
+   "langs": 34,
+   "stars": 3,
+   "type": "musée d'art de hambourg | kunsthalle de hambourg",
+   "wikidataDescription": "musée d'art de Hambourg, Allemagne",
+   "frwiki": "Kunsthalle de Hambourg",
+   "image": "Hamburg.Kunsthalle.Kuppel.wmt.jpg",
+   "description": "Le Kunsthalle de Hambourg (Hamburger Kunsthalle) est un musée d'art de Hambourg, en Allemagne du Nord.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q425622",
+   "name": "Église Saint-Nicolas de Hambourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.5475,
+   "lon": 9.99056,
+   "langs": 30,
+   "stars": 3,
+   "type": "église allemande de hambourg | église saint-nicolas de hambourg",
+   "wikidataDescription": "église allemande de Hambourg",
+   "frwiki": "Église Saint-Nicolas de Hambourg",
+   "image": "Hamburg StNikolai Panorama.jpg",
+   "description": "L'église Saint-Nicolas (allemand : St.-Nikolai-Kirche), de style néogothique, était l'une des cinq Hauptkirchen (églises principales) luthériennes de la ville de Hambourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q685524",
+   "name": "Miniatur-Wunderland",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 53.5439,
+   "lon": 9.98889,
+   "langs": 28,
+   "stars": 2,
+   "type": "musée | miniatur-wunderland",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Miniatur-Wunderland",
+   "image": "Miniatur wunderland.jpg",
+   "description": "Le Miniatur-Wunderland (en français : « monde merveilleux miniature ») ou MIWULA est un réseau de train électrique miniature gigantesque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q502326",
+   "name": "Tierpark Hagenbeck",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 53.5964,
+   "lon": 9.93778,
+   "langs": 26,
+   "stars": 2,
+   "type": "parc zoologique allemand | tierpark hagenbeck",
+   "wikidataDescription": "parc zoologique allemand",
+   "frwiki": "Tierpark Hagenbeck",
+   "image": "Ehemaliger Haupteingang Hagenbeck.jpg",
+   "description": "Le Tierpark Hagenbeck (anciennement Hagenbecks Tierpark) est un parc zoologique allemand situé à Hambourg, au sein de l'arrondissement de Hamburg-Eimsbüttel, dans le quartier de Stellingen. Il fut fondé en 1907 par Carl Hagenbeck.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q674472",
+   "name": "Église Saint-Michel de Hambourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.54833,
+   "lon": 9.97888,
+   "langs": 26,
+   "stars": 2,
+   "type": "église allemande de hambourg | église saint-michel de hambourg",
+   "wikidataDescription": "église allemande de Hambourg",
+   "frwiki": "Église Saint-Michel de Hambourg",
+   "image": "Sankt-Michaelis-Kirche Hamburg.jpg",
+   "description": "L'église Saint-Michel (en allemand : St.-Michaelis-Kirche), localement surnommée « Der Michel », est l'une des cinq églises luthériennes principales (Hauptkirchen) de Hambourg, en Allemagne, et l'une des plus connues de la ville, devenue le symbole de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q705453",
+   "name": "Opéra d'État de Hambourg",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 53.5567,
+   "lon": 9.98889,
+   "langs": 24,
+   "stars": 2,
+   "type": "théatre d'opéra allemend | opéra d'état de hambourg",
+   "wikidataDescription": "Théatre d'opéra allemend",
+   "frwiki": "Opéra d'État de Hambourg",
+   "image": "2025-03-31-Hamburgische-Staatsoper.jpg",
+   "description": "Le Hamburgische Staatsoper (Opéra d'État de Hambourg) avec son orchestre le Philharmonique de Hambourg (auparavant \"Orchestre philharmonique d'État de Hambourg\") est un des plus illustres opéras du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q535443",
+   "name": "Église Saint-Pierre de Hambourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.55028,
+   "lon": 9.99639,
+   "langs": 17,
+   "stars": 2,
+   "type": "église allemande de hambourg | église saint-pierre de hambourg",
+   "wikidataDescription": "église allemande de Hambourg",
+   "frwiki": "Église Saint-Pierre de Hambourg",
+   "image": "Petrikirche Hamburg 2022 07.jpg",
+   "description": "L'église Saint-Pierre (en allemand : Hauptkirche Sankt Petri) est une église luthérienne de Hambourg, en Allemagne. Elle est la plus ancienne église paroissiale de la ville. L'édifice actuel date pour l'essentiel du milieu du XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665171",
+   "name": "Hamburgmuseum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 53.55111,
+   "lon": 9.97306,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée d'histoire | hamburgmuseum",
+   "wikidataDescription": "musée d'histoire situé dans la ville de Hambourg, au Nord de l'Allemagne",
+   "frwiki": "Hamburgmuseum",
+   "image": "Hh-hamburgmuseum.jpg",
+   "description": "Le Museum für Hamburgische Geschichte (musée d'histoire de Hambourg) est un musée d'histoire situé dans la ville de Hambourg, dans le Nord de l'Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q573491",
+   "name": "Cathédrale Sainte-Marie de Hambourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.5575,
+   "lon": 10.01361,
+   "langs": 15,
+   "stars": 2,
+   "type": "église allemande de hambourg | cathédrale sainte-marie de hambourg",
+   "wikidataDescription": "église allemande de Hambourg",
+   "frwiki": "Cathédrale Sainte-Marie de Hambourg",
+   "image": "Dom St. Marien Hamburg.jpg",
+   "description": "La cathédrale Sainte-Marie ou Nouvelle cathédrale pour la distinguer de la cathédrale historique (en allemand : St.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q896052",
+   "name": "Musée des Arts et Métiers de Hambourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 53.55111,
+   "lon": 10.00944,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée allemand | musée des arts et métiers de hambourg",
+   "wikidataDescription": "musée allemand",
+   "frwiki": "Musée des Arts et Métiers de Hambourg",
+   "image": "Museum für Kunst und Gewerbe Hamburg, Logo Extern positiv.jpg",
+   "description": "Le musée des Arts et Métiers de Hambourg (en allemand Museum für Kunst und Gewerbe Hamburg) est un musée d'arts décoratifs à Hambourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q540460",
+   "name": "Monument de Bismarck",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 53.54861,
+   "lon": 9.97194,
+   "langs": 13,
+   "stars": 2,
+   "type": "monument de bismarck",
+   "wikidataDescription": "",
+   "frwiki": "Monument de Bismarck (Hambourg)",
+   "image": "Hamburg-Bismarck-Denkmal-frontal.jpg",
+   "description": "Le Monument de Bismarck est une statue colossale érigée à Hambourg, dans le quartier Sankt Pauli, en 1906.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q520613",
+   "name": "Pont de Köhlbrand",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 53.52167,
+   "lon": 9.93833,
+   "langs": 11,
+   "stars": 2,
+   "type": "pont allemand | pont de köhlbrand",
+   "wikidataDescription": "pont allemand",
+   "frwiki": "Pont de Köhlbrand",
+   "image": "2013-06-08 Projekt Heißlufftballon DSCF7584.jpg",
+   "description": "Le pont de Köhlbrand (en allemand : Köhlbrandbrücke) est un pont à haubans routier de Hambourg, en Allemagne. Il franchit le Köhlbrand, une partie de l'Unterelbe, elle-même partie du fleuve Elbe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q937608",
+   "name": "Musée maritime international",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 53.54334,
+   "lon": 10,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée maritime international",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée maritime international",
+   "image": "Maritimes Museum Hamburg mit Schiffsschraube.jpg",
+   "description": "Le musée Maritime international (en allemand: Internationales Maritimes Museum Hamburg) est un établissement culturel situé en Allemagne, dans le quartier de Speicherstadt à Hambourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q648375",
+   "name": "Tour Heinrich-Hertz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 53.56311,
+   "lon": 9.97583,
+   "langs": 10,
+   "stars": 2,
+   "type": "tour heinrich-hertz",
+   "wikidataDescription": "",
+   "frwiki": "Tour Heinrich-Hertz",
+   "image": "Heinrich-Hertz-Turm.jpg",
+   "description": "La tour Heinrich-Hertz (en allemand: Heinrich-Hertz-Turm) est une tour de télécommunications située dans le centre de Hambourg en Allemagne. D'une hauteur de 279,7 m, elle est un symbole de la ville (l'autre symbole est l'église Saint-Michel).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q858079",
+   "name": "MS Cap San Diego",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 53.5431,
+   "lon": 9.9736,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | ms cap san diego",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "MS Cap San Diego",
+   "image": "Cap San Diego in the Kiel Canal III.jpg",
+   "description": "Le MS Cap San Diego est un cargo, le dernier d'une série de six navires de classe Cap San connus sous le nom de Die weißen Schwäne des Südatlantik (Cygnes blancs de l'Atlantique Sud).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q961913",
+   "name": "Planétarium de Hambourg",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 53.5972,
+   "lon": 10.0089,
+   "langs": 9,
+   "stars": 2,
+   "type": "planétarium de hambourg",
+   "wikidataDescription": "",
+   "frwiki": "Planétarium de Hambourg",
+   "image": "Hamburg Planetarium.jpg",
+   "description": "Le planétarium de Hambourg est installé dans un ancien château d'eau du Stadtpark de Hambourg en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q882620",
+   "name": "U-434",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 53.54494,
+   "lon": 9.95522,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | u-434",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "U-434",
+   "image": "U-434 03.jpg",
+   "description": "Le U-434 (identification russe: Б-515, B-515) est un sous-marin soviétique de la classe Projekt 641B Som (classification de l'OTAN, classe Tango). C'est maintenant un navire musée sur l'Elbe au centre de Hambourg.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q131478",
+   "name": "Der Spiegel",
+   "langs": 63,
+   "why": "type non retenu (magazine hebdomadaire allemand | der spiegel)"
+  },
+  {
+   "qid": "Q1630",
+   "name": "Arrondissement d'Altona",
+   "langs": 43,
+   "why": "type non retenu (arrondissement | arrondissement d'altona)"
+  },
+  {
+   "qid": "Q157142",
+   "name": "Die Zeit",
+   "langs": 41,
+   "why": "type non retenu (hebdomadaire allemand | die zeit)"
+  },
+  {
+   "qid": "Q661881",
+   "name": "Speicherstadt",
+   "langs": 39,
+   "why": "type non retenu (établissement humain | speicherstadt)"
+  },
+  {
+   "qid": "Q3964",
+   "name": "Port de Hambourg",
+   "langs": 34,
+   "why": "type non retenu (port de commerce allemand | port de hambourg)"
+  },
+  {
+   "qid": "Q542783",
+   "name": "Chilehaus",
+   "langs": 34,
+   "why": "type non retenu (immeuble de bureaux | chilehaus)"
+  },
+  {
+   "qid": "Q1556",
+   "name": "St. Pauli",
+   "langs": 34,
+   "why": "type non retenu (l'un des 105 quartiers | st. pauli)"
+  },
+  {
+   "qid": "Q316868",
+   "name": "Opération Gomorrhe",
+   "langs": 31,
+   "why": "type non retenu (opération militaire de la seconde guerre mondiale | opératio)"
+  },
+  {
+   "qid": "Q3976",
+   "name": "Reeperbahn",
+   "langs": 30,
+   "why": "type non retenu (artère de hambourg | reeperbahn)"
+  },
+  {
+   "qid": "Q218715",
+   "name": "Blohm + Voss",
+   "langs": 29,
+   "why": "type non retenu (entreprise | blohm + voss)"
+  },
+  {
+   "qid": "Q6456",
+   "name": "Gare centrale de Hambourg",
+   "langs": 28,
+   "why": "type non retenu (gare ferroviaire de hambourg | gare centrale de hambourg)"
+  },
+  {
+   "qid": "Q1626",
+   "name": "Arrondissement de Hambourg-Mitte",
+   "langs": 28,
+   "why": "type non retenu (arrondissement | arrondissement de hambourg-mitte)"
+  },
+  {
+   "qid": "Q1632",
+   "name": "Arrondissement d'Eimsbüttel",
+   "langs": 28,
+   "why": "type non retenu (arrondissement | arrondissement d'eimsbüttel)"
+  },
+  {
+   "qid": "Q1627",
+   "name": "Arrondissement de Hambourg-Nord",
+   "langs": 27,
+   "why": "type non retenu (arrondissement | arrondissement de hambourg-nord)"
+  },
+  {
+   "qid": "Q1633",
+   "name": "Arrondissement de Wandsbek",
+   "langs": 26,
+   "why": "type non retenu (arrondissement | arrondissement de wandsbek)"
+  },
+  {
+   "qid": "Q1561",
+   "name": "HafenCity",
+   "langs": 25,
+   "why": "type non retenu (projet de réaménagement du port de hambourg | hafencity)"
+  },
+  {
+   "qid": "Q254336",
+   "name": "Archidiocèse de Hambourg",
+   "langs": 24,
+   "why": "type non retenu (archidiocèse catholique romain | archidiocèse de hambourg)"
+  },
+  {
+   "qid": "Q3987",
+   "name": "Hôtel de ville de Hambourg",
+   "langs": 23,
+   "why": "type non retenu (mairie | hôtel de ville de hambourg)"
+  },
+  {
+   "qid": "Q265107",
+   "name": "Barclays Arena",
+   "langs": 20,
+   "why": "type non retenu (salle omnisport d'hambourg | barclays arena)"
+  },
+  {
+   "qid": "Q1783238",
+   "name": "District de Kontorhaus",
+   "langs": 20,
+   "why": "type non retenu (établissement humain | district de kontorhaus)"
+  },
+  {
+   "qid": "Q668264",
+   "name": "Islamisches Zentrum Hamburg",
+   "langs": 20,
+   "why": "type non retenu (ancienne mosquée allemande | islamisches zentrum hamburg)"
+  },
+  {
+   "qid": "Q26810500",
+   "name": "Sommet du G20 de 2017",
+   "langs": 19,
+   "why": "type non retenu (réunion de représentants de pays | sommet du g20 de 2017)"
+  },
+  {
+   "qid": "Q616790",
+   "name": "Église Sainte-Catherine de Hambourg",
+   "langs": 18,
+   "why": "doublon de Église Saint-Nicolas de Hambourg"
+  },
+  {
+   "qid": "Q650270",
+   "name": "Gare de Hambourg-Altona",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire allemande | gare de hambourg-altona)"
+  },
+  {
+   "qid": "Q1167",
+   "name": "Hambourg-Alsterdorf",
+   "langs": 16,
+   "why": "type non retenu (quartier de hambourg | hambourg-alsterdorf)"
+  },
+  {
+   "qid": "Q117038068",
+   "name": "Fusillade de 2023 à Hambourg",
+   "langs": 16,
+   "why": "type non retenu (fusillade de masse de mars 2023 | fusillade de 2023 à hambou)"
+  },
+  {
+   "qid": "Q22829012",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 15,
+   "why": "type non retenu (tournoi féminin et masculin | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q684932",
+   "name": "Rote Flora",
+   "langs": 15,
+   "why": "type non retenu (rote flora)"
+  },
+  {
+   "qid": "Q65052299",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q486013",
+   "name": "Aurubis",
+   "langs": 14,
+   "why": "type non retenu (second plus grand producteur mondial de cuivre | aurubis)"
+  },
+  {
+   "qid": "Q1148",
+   "name": "Hambourg-Winterhude",
+   "langs": 14,
+   "why": "type non retenu (quartier de hambourg | hambourg-winterhude)"
+  },
+  {
+   "qid": "Q1153",
+   "name": "Hambourg-Eppendorf",
+   "langs": 14,
+   "why": "type non retenu (quartier de hambourg | hambourg-eppendorf)"
+  },
+  {
+   "qid": "Q3456",
+   "name": "Altenwerder",
+   "langs": 14,
+   "why": "type non retenu (ancienne localité appartenant | altenwerder)"
+  },
+  {
+   "qid": "Q564532",
+   "name": "Église Saint-Jacques de Hambourg",
+   "langs": 14,
+   "why": "doublon de Église Saint-Pierre de Hambourg"
+  },
+  {
+   "qid": "Q33090862",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q55391726",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q99358865",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis masculin | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q1621",
+   "name": "Stellingen",
+   "langs": 13,
+   "why": "type non retenu (quartier de hambourg | stellingen)"
+  },
+  {
+   "qid": "Q558551",
+   "name": "Hamburger Börse",
+   "langs": 13,
+   "why": "type non retenu (hamburger börse)"
+  },
+  {
+   "qid": "Q1598",
+   "name": "Othmarschen",
+   "langs": 13,
+   "why": "type non retenu (quartier de hambourg | othmarschen)"
+  },
+  {
+   "qid": "Q280224",
+   "name": "Moldauhafen",
+   "langs": 13,
+   "why": "type non retenu (parcelle du port de hambourg | moldauhafen)"
+  },
+  {
+   "qid": "Q646071",
+   "name": "Rowohlt",
+   "langs": 12,
+   "why": "type non retenu (maison d'édition | rowohlt)"
+  },
+  {
+   "qid": "Q13602869",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q663740",
+   "name": "Nouveau tunnel sous l'Elbe",
+   "langs": 12,
+   "why": "type non retenu (tunnel allemand | nouveau tunnel sous l'elbe)"
+  },
+  {
+   "qid": "Q1573",
+   "name": "Kleiner Grasbrook",
+   "langs": 12,
+   "why": "type non retenu (quartier de hambourg | kleiner grasbrook)"
+  },
+  {
+   "qid": "Q3512",
+   "name": "Hambourg-Moorburg",
+   "langs": 12,
+   "why": "type non retenu (quartier de hambourg | hambourg-moorburg)"
+  },
+  {
+   "qid": "Q584741",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q1514027",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q265405",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q692091",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q17323698",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q20638691",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q24698561",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q481536",
+   "name": "Gruner + Jahr",
+   "langs": 11,
+   "why": "type non retenu (éditeur allemand | gruner + jahr)"
+  },
+  {
+   "qid": "Q460264",
+   "name": "Vieux tunnel sous l'Elbe",
+   "langs": 11,
+   "why": "type non retenu (tunnel sous-fluvial | vieux tunnel sous l'elbe)"
+  },
+  {
+   "qid": "Q1143",
+   "name": "Hambourg-Uhlenhorst",
+   "langs": 11,
+   "why": "type non retenu (quartier | hambourg-uhlenhorst)"
+  },
+  {
+   "qid": "Q3398930",
+   "name": "Am Rothenbaum",
+   "langs": 11,
+   "why": "type non retenu (am rothenbaum)"
+  },
+  {
+   "qid": "Q1141",
+   "name": "Hambourg-Dulsberg",
+   "langs": 11,
+   "why": "type non retenu (quartier | hambourg-dulsberg)"
+  },
+  {
+   "qid": "Q2363077",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 10,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q1989098",
+   "name": "Tournoi de tennis de Hambourg",
+   "langs": 10,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de hambourg)"
+  },
+  {
+   "qid": "Q317455",
+   "name": "Oper am Gänsemarkt",
+   "langs": 10,
+   "why": "type non retenu (oper am gänsemarkt)"
+  },
+  {
+   "qid": "Q319750",
+   "name": "Incendie de Hambourg de 1842",
+   "langs": 10,
+   "why": "type non retenu (incendie de hambourg de 1842)"
+  },
+  {
+   "qid": "Q1172",
+   "name": "Groß Borstel",
+   "langs": 10,
+   "why": "type non retenu (quartier de hambourg | groß borstel)"
+  },
+  {
+   "qid": "Q2465844",
+   "name": "Billstedt",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | billstedt)"
+  },
+  {
+   "qid": "Q275746",
+   "name": "Schlump",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | schlump)"
+  },
+  {
+   "qid": "Q209371",
+   "name": "Überseequartier",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | überseequartier)"
+  },
+  {
+   "qid": "Q811635",
+   "name": "Baumwall",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | baumwall)"
+  },
+  {
+   "qid": "Q80219284",
+   "name": "Gare de Hambourg-Jungfernstieg",
+   "langs": 10,
+   "why": "type non retenu (noeud de correspondance métro/rer | gare de hambourg-jungfer)"
+  },
+  {
+   "qid": "Q658720",
+   "name": "Mundsburg",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | mundsburg)"
+  },
+  {
+   "qid": "Q800870",
+   "name": "Gare de Hambourg-Barmbek",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | gare de hambourg-barmbek)"
+  },
+  {
+   "qid": "Q209340",
+   "name": "HafenCity Universität",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | hafencity universität)"
+  },
+  {
+   "qid": "Q617499",
+   "name": "Klosterstern",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | klosterstern)"
+  },
+  {
+   "qid": "Q875571",
+   "name": "Rödingsmarkt",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | rödingsmarkt)"
+  },
+  {
+   "qid": "Q2411",
+   "name": "Hambourg-Moorfleet",
+   "langs": 10,
+   "why": "type non retenu (quartier de hambourg | hambourg-moorfleet)"
+  },
+  {
+   "qid": "Q2465884",
+   "name": "Feldstraße",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | feldstraße)"
+  },
+  {
+   "qid": "Q275505",
+   "name": "Messehallen",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | messehallen)"
+  },
+  {
+   "qid": "Q826353",
+   "name": "St. Pauli",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | st. pauli)"
+  },
+  {
+   "qid": "Q826773",
+   "name": "Meßberg",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | meßberg)"
+  },
+  {
+   "qid": "Q822899",
+   "name": "Gänsemarkt",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | gänsemarkt)"
+  },
+  {
+   "qid": "Q2804233",
+   "name": "Burgstraße",
+   "langs": 10,
+   "why": "type non retenu (station du métro de hambourg | burgstraße)"
+  }
+ ]
+}

@@ -1,0 +1,908 @@
+{
+ "key": "marseille",
+ "name": "Marseille",
+ "aliases": [
+  "marseille"
+ ],
+ "tz": "Europe/Paris",
+ "center": [
+  43.2963,
+  5.3699
+ ],
+ "wikidata": "Q23482",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q202150",
+   "name": "Stade Vélodrome",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 43.26981,
+   "lon": 5.39592,
+   "langs": 55,
+   "stars": 4,
+   "type": "stade de football | stade vélodrome",
+   "wikidataDescription": "stade de football situé à Marseille, en France",
+   "frwiki": "Stade Vélodrome",
+   "image": "Marseille Basilique Notre-Dame-de-la-Garde Vue sur le Vélodrome 2.jpg",
+   "description": "Le stade Vélodrome, appelé CEPAC Vélodrome par contrat de nommage, est une enceinte sportive située dans le 8e arrondissement de Marseille (Bouches-du-Rhône), au sein du quartier de Saint-Giniez.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q622500",
+   "name": "Château d'If",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.27972,
+   "lon": 5.32528,
+   "langs": 39,
+   "stars": 3,
+   "type": "forteresse française | château d'if",
+   "wikidataDescription": "forteresse française sur l'îlot d'If de l'archipel du Frioul au centre de la rade de Marseille",
+   "frwiki": "Château d'If",
+   "image": "Chateau d'If view.jpg",
+   "description": "Le château d'If est une forteresse française édifiée sur les ordres du roi François Ier, entre 1529 et 1531 sur l'îlot d'If de l'archipel du Frioul, proche des îles Pomègues et Ratonneau au centre de la rade de Marseille.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q975925",
+   "name": "Basilique Notre-Dame-de-la-Garde",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.28395,
+   "lon": 5.37123,
+   "langs": 30,
+   "stars": 3,
+   "type": "basilique | basilique notre-dame-de-la-garde",
+   "wikidataDescription": "basilique située à Marseille dans les Bouches-du-Rhône, en France",
+   "frwiki": "Basilique Notre-Dame-de-la-Garde",
+   "image": "1027 Basilique Notre-Dame-de-la-Garde in Marseille at sunset Photo by Giles Laurent.jpg",
+   "description": "La basilique Notre-Dame-de-la-Garde ou plus simplement Notre-Dame-de-la-Garde, souvent surnommée « la Bonne Mère », est une basilique mineure de l'Église catholique datée du XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1419757",
+   "name": "Cathédrale Notre-Dame-de-la-Major",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.30028,
+   "lon": 5.36472,
+   "langs": 26,
+   "stars": 2,
+   "type": "cathédrale | cathédrale notre-dame-de-la-major",
+   "wikidataDescription": "cathédrale située à Marseille dans les Bouches-du-Rhône, en France",
+   "frwiki": "Cathédrale Notre-Dame-de-la-Major",
+   "image": "1024 Cathédrale Notre-Dame-de-la-Major in Marseille Photo by Giles Laurent.jpg",
+   "description": "La cathédrale Notre-Dame-de-la-Major, dite La Major, est le siège de l'archevêque de Marseille. Elle est parfois appelée Sainte-Marie-Majeure, du nom du sanctuaire qu'elle accueille en son sein.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1103949",
+   "name": "Observatoire de Marseille",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.30545,
+   "lon": 5.39461,
+   "langs": 26,
+   "stars": 2,
+   "type": "observatoire de marseille",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire de Marseille",
+   "image": "Intérieur du Préau des Accoules.jpg",
+   "description": "L’Observatoire de Marseille est un observatoire astronomique professionnel situé à Marseille (Bouches-du-Rhône), dont l'origine remonte au début du XVIIIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2808698",
+   "name": "Musée des civilisations de l'Europe et de la Méditerranée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.2967,
+   "lon": 5.36,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée français installé | musée des civilisations de l'europe et de la méditerranée",
+   "wikidataDescription": "musée français installé à Marseille",
+   "frwiki": "Musée des civilisations de l'Europe et de la Méditerranée",
+   "image": "Mucem, Marseille.jpeg",
+   "description": "Le musée des civilisations de l'Europe et de la Méditerranée (Mucem) est un musée national situé à Marseille, inauguré par le président François Hollande, le 7 juin 2013, alors que Marseille était capitale européenne de la culture.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1858504",
+   "name": "Abbaye Saint-Victor de Marseille",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.29047,
+   "lon": 5.36554,
+   "langs": 16,
+   "stars": 2,
+   "type": "abbaye | abbaye saint-victor de marseille",
+   "wikidataDescription": "abbaye située dans les Bouches-du-Rhône, en France",
+   "frwiki": "Abbaye Saint-Victor de Marseille",
+   "image": "Marseille-Saint-Victor-bjs180810-01.jpg",
+   "description": "Selon la tradition, l'abbaye Saint-Victor de Marseille est fondée au Ve siècle par Jean Cassien, à proximité des tombes de martyrs de Marseille, parmi lesquels saint Victor de Marseille († en 303 ou 304), qui lui donne son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q58208336",
+   "name": "Tour La Marseillaise",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31314,
+   "lon": 5.36689,
+   "langs": 14,
+   "stars": 2,
+   "type": "gratte-ciel | tour la marseillaise",
+   "wikidataDescription": "gratte-ciel à Marseille (France)",
+   "frwiki": "Tour La Marseillaise",
+   "image": "Marseille Fort Saint-Jean Vue sur le Quai d'Arenc.jpg",
+   "description": "La Tour La Marseillaise est un immeuble de grande hauteur (IGH) à usage de bureau.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1905802",
+   "name": "Fort Saint-Jean",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.29472,
+   "lon": 5.3625,
+   "langs": 12,
+   "stars": 2,
+   "type": "fort | fort saint-jean",
+   "wikidataDescription": "fort dans le 2e arrondissement de Marseille (Bouches-du-Rhône)",
+   "frwiki": "Fort Saint-Jean (Marseille)",
+   "image": "Fort-Jean à Marseille 3.jpg",
+   "description": "Le fort Saint-Jean est une construction militaire située à Marseille, à l'extrémité sud-ouest du vieux quartier du Panier ou de l'Hôtel de ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3086101",
+   "name": "Musée Cantini",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.29225,
+   "lon": 5.37817,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée français | musée cantini",
+   "wikidataDescription": "musée français",
+   "frwiki": "Musée Cantini",
+   "image": "Marseille (Bouches-du-Rhône) - la façade du musée Cantini rue Grignan.tif",
+   "description": "Le musée Cantini est un musée situé au 19 de la rue Grignan à Marseille. Ancien hôtel de Montgrand, il abrite des collections d'art moderne et d’art contemporain que complètent celles du musée d'art contemporain de Marseille.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3533034",
+   "name": "Tour CMA CGM",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31504,
+   "lon": 5.36497,
+   "langs": 11,
+   "stars": 2,
+   "type": "gratte-ciel | tour cma cgm",
+   "wikidataDescription": "gratte-ciel à Marseille (France)",
+   "frwiki": "Tour CMA CGM",
+   "image": "Digue du Fort Saint-Jean, Marseille - panoramio (1).jpg",
+   "description": "La tour CMA CGM, également appelée tour Jacques Saadé conçue par l'architecte Zaha Hadid dans un style déconstructiviste, située à Marseille dans la zone d'affaires Euroméditerranée à Arenc dans le 2e arrondissement, abrite le siège social de la CMA CGM,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3115133",
+   "name": "Grande synagogue de Marseille",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.28694,
+   "lon": 5.37722,
+   "langs": 10,
+   "stars": 2,
+   "type": "synagogue | grande synagogue de marseille",
+   "wikidataDescription": "synagogue située dans les Bouches-du-Rhône, en France",
+   "frwiki": "Grande synagogue de Marseille",
+   "image": "Marseille-synagogue.jpg",
+   "description": "La grande synagogue de Marseille est la principale synagogue de Marseille, (Bouches-du-Rhône). Elle a été construite dans la seconde moitié du XIXe siècle, la première pierre étant posée le 15 juillet 1863. Elle est inaugurée le 22 septembre 1864.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1619084",
+   "name": "Palais Longchamp",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.3043,
+   "lon": 5.3945,
+   "langs": 10,
+   "stars": 2,
+   "type": "château d'eau | palais longchamp",
+   "wikidataDescription": "château d'eau dans le 4e arrondissement de Marseille (Bouches-du-Rhône)",
+   "frwiki": "Palais Longchamp",
+   "image": "Palais Longchamp (Marseille).jpg",
+   "description": "Le Palais Longchamp est un palais et château d'eau de style néo-classique-Second Empire du XIXe siècle, du quartier Cinq-Avenues du 4e arrondissement de Marseille, dans les Bouches-du-Rhône en Provence-Alpes-Côte d'Azur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1906882",
+   "name": "Palais du Pharo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.29417,
+   "lon": 5.3583,
+   "langs": 10,
+   "stars": 2,
+   "type": "monument historique de marseille | palais du pharo",
+   "wikidataDescription": "monument historique de Marseille",
+   "frwiki": "Palais du Pharo",
+   "image": "Le palais du Pharo.jpg",
+   "description": "Le palais du Pharo (de l'occitan faròt, phare) est un monument marseillais dont la construction est ordonnée par l'empereur Napoléon III pour l'impératrice Eugénie dans la seconde moitié du XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329666",
+   "name": "Musée d'Histoire de Marseille",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.29778,
+   "lon": 5.37556,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée français | musée d'histoire de marseille",
+   "wikidataDescription": "musée français",
+   "frwiki": "Musée d'Histoire de Marseille",
+   "image": "Le jardin des vestiges (Marseille) (14225076473).jpg",
+   "description": "Le musée d'Histoire de Marseille est un musée consacré à l'histoire de la ville de Marseille. Fondé en 1983, il a été entièrement rénové et a rouvert le 14 septembre 2013 à l'occasion de Marseille-Provence 2013.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2243437",
+   "name": "Place Jules-Guesde",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.30186,
+   "lon": 5.37472,
+   "langs": 8,
+   "stars": 2,
+   "type": "arc de triomphe | place jules-guesde",
+   "wikidataDescription": "arc de triomphe à Marseille",
+   "frwiki": "Place Jules-Guesde",
+   "image": "Porte d'Aix 03.jpg",
+   "description": "La place Jules-Guesde est une voie de la ville de Marseille.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2254603",
+   "name": "Pont transbordeur de Marseille",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.2942,
+   "lon": 5.36361,
+   "langs": 8,
+   "stars": 2,
+   "type": "pont français | pont transbordeur de marseille",
+   "wikidataDescription": "pont français",
+   "frwiki": "Pont transbordeur de Marseille",
+   "image": "Pont Transbordeur-01.jpg",
+   "description": "Le pont transbordeur de Marseille, inauguré en 1905 et détruit en 1944, est un ouvrage de franchissement du Vieux-Port de Marseille construit par l’architecte Ferdinand Arnodin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3584646",
+   "name": "Église Saint-Vincent-de-Paul de Marseille",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.2989,
+   "lon": 5.38554,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église saint-vincent-de-paul de marseille",
+   "wikidataDescription": "église située à Marseille dans les Bouches-du-Rhône, France",
+   "frwiki": "Église Saint-Vincent-de-Paul de Marseille",
+   "image": "Église Saint-Vincent-de-Paul de Marseille-7706.jpg",
+   "description": "L'église Saint-Vincent-de-Paul est une église située dans le quartier Thiers, en haut de la Canebière, que les Marseillais nomment église des Réformés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q251672",
+   "name": "Château Borély",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.25742,
+   "lon": 5.38195,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée français | château borély",
+   "wikidataDescription": "musée français",
+   "frwiki": "Château Borély",
+   "image": "Parc Borély 002.jpg",
+   "description": "Le château Borély est un château-bastide de style néo-classique du XVIIIe siècle, du quartier de Bonneveine, dans le 8e arrondissement de Marseille, dans les Bouches-du-Rhône en Provence-Alpes-Côte d'Azur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1763231",
+   "name": "Fort Saint-Nicolas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.29083,
+   "lon": 5.3625,
+   "langs": 6,
+   "stars": 2,
+   "type": "fort de marseille | fort saint-nicolas",
+   "wikidataDescription": "fort de Marseille",
+   "frwiki": "Fort Saint-Nicolas (Marseille)",
+   "image": "Marseille Fort Saint Nicolas.jpg",
+   "description": "Le fort Saint-Nicolas est un fort surplombant le Vieux port de Marseille.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329184",
+   "name": "Musée Grobet-Labadié",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.30333,
+   "lon": 5.39278,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée français | musée grobet-labadié",
+   "wikidataDescription": "musée français situé à Marseille",
+   "frwiki": "Musée Grobet-Labadié",
+   "image": "Musée-Grobet-Labadié.JPG",
+   "description": "Le musée Grobet-Labadié est un musée marseillais abritant les collections ayant appartenu à une très riche famille marseillaise.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q533703",
+   "name": "Plan-de-Cuques",
+   "langs": 42,
+   "why": "type non retenu (commune française du département des bouches-du-rhône | plan)"
+  },
+  {
+   "qid": "Q701646",
+   "name": "Arrondissement de Marseille",
+   "langs": 36,
+   "why": "type non retenu (arrondissement des bouches-du-rhône | arrondissement de mars)"
+  },
+  {
+   "qid": "Q1023867",
+   "name": "CMA CGM",
+   "langs": 28,
+   "why": "type non retenu (compagnie maritime française | cma cgm)"
+  },
+  {
+   "qid": "Q299561",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 26,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q371217",
+   "name": "Gare de Marseille-Saint-Charles",
+   "langs": 21,
+   "why": "type non retenu (gare ferroviaire | gare de marseille-saint-charles)"
+  },
+  {
+   "qid": "Q1464953",
+   "name": "Îles du Frioul",
+   "langs": 19,
+   "why": "type non retenu (archipel méditerranéen et quartier administratif du 7e arron)"
+  },
+  {
+   "qid": "Q1364977",
+   "name": "Archidiocèse de Marseille",
+   "langs": 19,
+   "why": "type non retenu (siège métropolitain de la province ecclésiastique de marseil)"
+  },
+  {
+   "qid": "Q2566850",
+   "name": "Marseille antique",
+   "langs": 19,
+   "why": "type non retenu (colonie grecque puis cité romaine | marseille antique)"
+  },
+  {
+   "qid": "Q437959",
+   "name": "Vieux-Port de Marseille",
+   "langs": 16,
+   "why": "type non retenu (plus ancien port de marseille | vieux-port de marseille)"
+  },
+  {
+   "qid": "Q2127400",
+   "name": "Siège de Marseille",
+   "langs": 15,
+   "why": "type non retenu (blocus militaire et bataille navale | siège de marseille)"
+  },
+  {
+   "qid": "Q61718319",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q2428599",
+   "name": "Assassinat d'Alexandre Ier de Yougoslavie",
+   "langs": 14,
+   "why": "type non retenu (assassinat du roi de yougoslavie | assassinat d'alexandre ie)"
+  },
+  {
+   "qid": "Q83013",
+   "name": "Musée des Beaux-Arts de Marseille",
+   "langs": 14,
+   "why": "doublon de Observatoire de Marseille"
+  },
+  {
+   "qid": "Q1509170",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q28766469",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q47883024",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q84757419",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1229951",
+   "name": "L'Estaque",
+   "langs": 12,
+   "why": "type non retenu (quartier du 16e arrondissement de marseille | l'estaque)"
+  },
+  {
+   "qid": "Q2554649",
+   "name": "Canebière",
+   "langs": 12,
+   "why": "type non retenu (rue de marseille | canebière)"
+  },
+  {
+   "qid": "Q2037477",
+   "name": "Plages du Prado",
+   "langs": 12,
+   "why": "type non retenu (plages | plages du prado)"
+  },
+  {
+   "qid": "Q2025565",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q3538395",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1575069",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1569485",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q105686588",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (compétition sportive | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q110838663",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1902682",
+   "name": "Grand port maritime de Marseille",
+   "langs": 11,
+   "why": "type non retenu (port maritime français | grand port maritime de marseille)"
+  },
+  {
+   "qid": "Q16665884",
+   "name": "Métropole d'Aix-Marseille-Provence",
+   "langs": 11,
+   "why": "type non retenu (intercommunalité française | métropole d'aix-marseille-prove)"
+  },
+  {
+   "qid": "Q19003845",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q22685082",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q15723371",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q259408",
+   "name": "7e arrondissement de Marseille",
+   "langs": 9,
+   "why": "type non retenu (arrondissement municipal de marseille | 7e arrondissement de)"
+  },
+  {
+   "qid": "Q1835221",
+   "name": "Gare de Marseille-Blancarde",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire française | gare de marseille-blancarde)"
+  },
+  {
+   "qid": "Q1908789",
+   "name": "Gare de l'Estaque",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire française | gare de l'estaque)"
+  },
+  {
+   "qid": "Q1390606",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 9,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q2601615",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 9,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q16912381",
+   "name": "Canton de Marseille-1",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-1)"
+  },
+  {
+   "qid": "Q18215248",
+   "name": "Canton de Marseille-2",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-2)"
+  },
+  {
+   "qid": "Q17622780",
+   "name": "Canton de Marseille-3",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-3)"
+  },
+  {
+   "qid": "Q17622784",
+   "name": "Canton de Marseille-4",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-4)"
+  },
+  {
+   "qid": "Q17622787",
+   "name": "Canton de Marseille-5",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-5)"
+  },
+  {
+   "qid": "Q17622790",
+   "name": "Canton de Marseille-6",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-6)"
+  },
+  {
+   "qid": "Q17622794",
+   "name": "Canton de Marseille-7",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-7)"
+  },
+  {
+   "qid": "Q17622800",
+   "name": "Canton de Marseille-8",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-8)"
+  },
+  {
+   "qid": "Q17622804",
+   "name": "Canton de Marseille-9",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-9)"
+  },
+  {
+   "qid": "Q17622772",
+   "name": "Canton de Marseille-10",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-10)"
+  },
+  {
+   "qid": "Q17622775",
+   "name": "Canton de Marseille-11",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-11)"
+  },
+  {
+   "qid": "Q17622778",
+   "name": "Canton de Marseille-12",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de marseille-12)"
+  },
+  {
+   "qid": "Q2587975",
+   "name": "Cité radieuse de Marseille",
+   "langs": 8,
+   "why": "type non retenu (logement | cité radieuse de marseille)"
+  },
+  {
+   "qid": "Q3295007",
+   "name": "Rafle de Marseille",
+   "langs": 8,
+   "why": "type non retenu (arrestations et déportations de civils par le troisième reic)"
+  },
+  {
+   "qid": "Q161732",
+   "name": "1er arrondissement de Marseille",
+   "langs": 8,
+   "why": "type non retenu (arrondissement municipal de marseille | 1er arrondissement d)"
+  },
+  {
+   "qid": "Q209524",
+   "name": "2e arrondissement de Marseille",
+   "langs": 8,
+   "why": "type non retenu (arrondissement municipal de marseille | 2e arrondissement de)"
+  },
+  {
+   "qid": "Q692365",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 8,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q3420134",
+   "name": "Île Ratonneau",
+   "langs": 8,
+   "why": "type non retenu (île de marseille | île ratonneau)"
+  },
+  {
+   "qid": "Q223135",
+   "name": "3e arrondissement de Marseille",
+   "langs": 7,
+   "why": "type non retenu (arrondissement municipal de marseille | 3e arrondissement de)"
+  },
+  {
+   "qid": "Q238661",
+   "name": "5e arrondissement de Marseille",
+   "langs": 7,
+   "why": "type non retenu (arrondissement municipal de marseille | 5e arrondissement de)"
+  },
+  {
+   "qid": "Q191054",
+   "name": "15e arrondissement de Marseille",
+   "langs": 7,
+   "why": "type non retenu (arrondissement municipal de marseille | 15e arrondissement d)"
+  },
+  {
+   "qid": "Q187112",
+   "name": "14e arrondissement de Marseille",
+   "langs": 7,
+   "why": "type non retenu (arrondissement municipal de marseille | 14e arrondissement d)"
+  },
+  {
+   "qid": "Q2889272",
+   "name": "Bataille de Marseille",
+   "langs": 7,
+   "why": "type non retenu (épisode de la seconde guerre mondiale | bataille de marseill)"
+  },
+  {
+   "qid": "Q2027721",
+   "name": "Gare de La Pomme",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire française | gare de la pomme)"
+  },
+  {
+   "qid": "Q41526731",
+   "name": "Attentat de la gare Saint-Charles de Marseille",
+   "langs": 7,
+   "why": "type non retenu (attaque | attentat de la gare saint-charles de marseille)"
+  },
+  {
+   "qid": "Q1644926",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q538258",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q292106",
+   "name": "Île Maïre",
+   "langs": 7,
+   "why": "type non retenu (île française | île maïre)"
+  },
+  {
+   "qid": "Q1644935",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1646415",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q1646446",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q2025558",
+   "name": "Tournoi de tennis de Marseille",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de marseille)"
+  },
+  {
+   "qid": "Q3330887",
+   "name": "Muséum d'histoire naturelle de Marseille",
+   "langs": 7,
+   "why": "doublon de Observatoire de Marseille"
+  },
+  {
+   "qid": "Q1749414",
+   "name": "Cercle des nageurs de Marseille",
+   "langs": 6,
+   "why": "type non retenu (club français de water-polo | cercle des nageurs de marseill)"
+  },
+  {
+   "qid": "Q230094",
+   "name": "4e arrondissement de Marseille",
+   "langs": 6,
+   "why": "type non retenu (arrondissement municipal de marseille | 4e arrondissement de)"
+  },
+  {
+   "qid": "Q270211",
+   "name": "8e arrondissement de Marseille",
+   "langs": 6,
+   "why": "type non retenu (arrondissement municipal de marseille | 8e arrondissement de)"
+  },
+  {
+   "qid": "Q275105",
+   "name": "9e arrondissement de Marseille",
+   "langs": 6,
+   "why": "type non retenu (arrondissement municipal de marseille | 9e arrondissement de)"
+  },
+  {
+   "qid": "Q1269245",
+   "name": "12e arrondissement de Marseille",
+   "langs": 6,
+   "why": "type non retenu (arrondissement municipal de marseille | 12e arrondissement d)"
+  },
+  {
+   "qid": "Q2186614",
+   "name": "Hôtel-Dieu de Marseille",
+   "langs": 6,
+   "why": "type non retenu (ancien hôpital | hôtel-dieu de marseille)"
+  },
+  {
+   "qid": "Q1284311",
+   "name": "Massif de Marseilleveyre",
+   "langs": 6,
+   "why": "type non retenu (chaînon de calcaire karstique | massif de marseilleveyre)"
+  },
+  {
+   "qid": "Q2426692",
+   "name": "Le Panier",
+   "langs": 6,
+   "why": "type non retenu (sous-quartier | le panier)"
+  },
+  {
+   "qid": "Q2422203",
+   "name": "Hôtel de ville de Marseille",
+   "langs": 6,
+   "why": "type non retenu (mairie | hôtel de ville de marseille)"
+  },
+  {
+   "qid": "Q3097816",
+   "name": "Gare de Séon-Saint-Henri",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare de séon-saint-henri)"
+  },
+  {
+   "qid": "Q3396119",
+   "name": "Île Pomègues",
+   "langs": 6,
+   "why": "type non retenu (île de marseille | île pomègues)"
+  }
+ ]
+}
