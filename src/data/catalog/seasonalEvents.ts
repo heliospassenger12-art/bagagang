@@ -1,6 +1,6 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/events.py` depuis `events.json` — ne pas l'éditer à la main.
- * Rendez-vous éphémères : 49 fêtes, festivals et marchés dans 27 villes. Texte : début de l'article
+ * Rendez-vous éphémères : 68 fêtes, festivals et marchés dans 38 villes. Texte : début de l'article
  * Wikipédia (fr), CC BY-SA 4.0. Période : relevée dans le même article, citation vérifiée mot pour mot.
  */
 import type { SeasonalEvent } from '@/domain/seasonalEvents';
@@ -25,6 +25,71 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête du Roi (Pays-Bas)"
  },
  {
+  "id": "arezzo-giostra-del-saracino-juin",
+  "city": "arezzo",
+  "name": "Giostra del Saracino (juin)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "mid"
+   },
+   "until": {
+    "month": 6,
+    "part": "late"
+   }
+  },
+  "description": "La Giostra del Saracino (Joute du Sarrasin), est une reconstitution historique médiévale majeure en Toscane. Elle se déroule à Arezzo l’avant-dernier samedi de juin et le premier dimanche de septembre. Elle oppose les quatre quartiers de la ville : Porta Santo Spirito, Porta S.",
+  "wikipedia": "Giostra del Saracino"
+ },
+ {
+  "id": "arezzo-giostra-del-saracino-septembre",
+  "city": "arezzo",
+  "name": "Giostra del Saracino (septembre)",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 9,
+   "nth": 1,
+   "weekday": 0,
+   "from": 0,
+   "until": 0
+  },
+  "description": "La Giostra del Saracino (Joute du Sarrasin), est une reconstitution historique médiévale majeure en Toscane. Elle se déroule à Arezzo l’avant-dernier samedi de juin et le premier dimanche de septembre. Elle oppose les quatre quartiers de la ville : Porta Santo Spirito, Porta S.",
+  "wikipedia": "Giostra del Saracino"
+ },
+ {
+  "id": "athens-festival-d-athenes-epidaure",
+  "city": "athens",
+  "name": "Festival d'Athènes-Épidaure",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 9,
+    "part": "early"
+   }
+  },
+  "description": "Le festival d'Athènes-Épidaure, en grec moderne : Φεστιβάλ Αθηνών-Επιδαύρου, nom officiel festival grec est une évolution du festival d'Athènes, qui a débuté en 1955, à la suite des actions du ministre de la présidence de l'époque, Geórgios Rállis (gouvernement d'Aléxandros Papágos).",
+  "wikipedia": "Festival d'Athènes-Épidaure"
+ },
+ {
   "id": "barcelona-la-merce",
   "city": "barcelona",
   "name": "La Mercè",
@@ -46,6 +111,44 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Tous les 24 septembre, Barcelone fête la Mercè.",
   "wikipedia": "La Mercè"
+ },
+ {
+  "id": "barcelona-sant-jordi",
+  "city": "barcelona",
+  "name": "Sant Jordi",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "shopping"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "04-23",
+   "until": "04-23"
+  },
+  "description": "La Diada de Sant Jordi (en catalan, Fête de Saint-Georges en français, Día de San Jorge en espagnol, Día de Sant Chorche en aragonais) est une fête qui se déroule le 23 avril, jour de la saint Georges, patron de la Catalogne et de l'Aragon.",
+  "wikipedia": "Sant Jordi"
+ },
+ {
+  "id": "barcelona-sonar",
+  "city": "barcelona",
+  "name": "Sónar",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Sónar est un festival de musique électronique, organisé annuellement à Barcelone, en Espagne. Il promeut les arts numériques, l'art du mix et la musique électronique.",
+  "wikipedia": "Sónar"
  },
  {
   "id": "berlin-berlinale",
@@ -107,6 +210,29 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "description": "Le marathon de Berlin est une course pédestre de 42,195 kilomètres empruntant chaque année depuis 1974 les rues de Berlin.",
   "wikipedia": "Marathon de Berlin",
   "join": true
+ },
+ {
+  "id": "bilbao-aste-nagusia",
+  "city": "bilbao",
+  "name": "Aste Nagusia",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "mid"
+   },
+   "until": {
+    "month": 8,
+    "part": "late"
+   }
+  },
+  "description": "L'Aste Nagusia (ou Semana Grande en espagnol) est la principale fête organisée chaque année pendant neuf jours à partir du samedi suivant le 15 août, jour de la fête de l'Assomption de Notre-Dame, à Bilbao, en Espagne.",
+  "wikipedia": "Aste Nagusia"
  },
  {
   "id": "bordeaux-fete-de-la-musique",
@@ -207,6 +333,30 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Meyboom"
  },
  {
+  "id": "brussels-tapis-de-fleurs",
+  "city": "brussels",
+  "name": "Tapis de fleurs",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8,
+    "part": "mid"
+   },
+   "until": {
+    "month": 8,
+    "part": "mid"
+   }
+  },
+  "description": "Le Tapis de fleurs (en néerlandais : Bloementapijt) est un tapis de fleurs réalisé tous les deux ans sur la Grand'Place de Bruxelles. Il a lieu le weekend du 15 août des années paires. Le motif, qui change à chaque édition, prend la forme d'un tapis coloré qui vient décorer la place.",
+  "wikipedia": "Tapis de fleurs (Bruxelles)",
+  "years": "even"
+ },
+ {
   "id": "budapest-sziget-festival",
   "city": "budapest",
   "name": "Sziget Festival",
@@ -266,6 +416,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le Copenhagen Jazz Festival est un festival de jazz qui se déroule à Copenhague au Danemark chaque été, au mois de juillet, depuis 1979.",
   "wikipedia": "Copenhagen Jazz Festival"
+ },
+ {
+  "id": "cordoba-fete-des-patios-de-cordoue",
+  "city": "cordoba",
+  "name": "Fête des patios de Cordoue",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5
+   },
+   "until": {
+    "month": 5
+   }
+  },
+  "description": "La fête des patios de Cordoue est un concours de cours intérieures célébré à Cordoue (Espagne) pendant la deuxième et troisième semaine du mois de mai. Les habitants ouvrent gratuitement leurs cours à la visite.",
+  "wikipedia": "Fête des patios de Cordoue"
  },
  {
   "id": "dublin-bloomsday",
@@ -377,6 +548,27 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Hogmanay est le mot écossais désignant le dernier jour de l'année et il est synonyme de célébration du Nouvel An dans la tradition écossaise. Sa date officielle est le 31 décembre.",
   "wikipedia": "Hogmanay"
+ },
+ {
+  "id": "edinburgh-royal-edinburgh-military-tattoo",
+  "city": "edinburgh",
+  "name": "Royal Edinburgh Military Tattoo",
+  "kind": "festival",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 8
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Royal Edinburgh Military Tattoo, ou simplement Military Tattoo, est un festival international de fanfares militaires (« tattoo ») ayant lieu chaque année depuis 1950 au château d'Édimbourg, en Écosse. Il fait partie des festivals d'Édimbourg qui se déroulent en août.",
+  "wikipedia": "Edinburgh Military Tattoo"
  },
  {
   "id": "florence-calcio-storico",
@@ -505,6 +697,29 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Trooping the Colour"
  },
  {
+  "id": "lucca-lucca-comics-games",
+  "city": "lucca",
+  "name": "Lucca Comics & Games",
+  "kind": "festival",
+  "themes": [
+   "games",
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10,
+    "part": "late"
+   },
+   "until": {
+    "month": 11,
+    "part": "early"
+   }
+  },
+  "description": "Le Festival de bande dessinée de Lucques (Lucca Comics & Games) est le plus grand festival de bande dessinée d'Europe et d'Italie et le deuxième du monde après le Comiket à Tokyo.",
+  "wikipedia": "Lucca Comics and Games"
+ },
+ {
   "id": "lyon-fete-de-la-musique",
   "city": "lyon",
   "name": "Fête de la musique",
@@ -564,6 +779,23 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Les Nuits de Fourvière sont un festival culturel pluridisciplinaire (théâtre, musique, danse, cinéma, cirque) se déroulant chaque été (en juin, juillet et août) depuis 1946 au Théâtre antique de Fourvière (de 2 600 à 4 500 places), dans le 5e arrondissement de Lyon…",
   "wikipedia": "Nuits de Fourvière"
+ },
+ {
+  "id": "madrid-fete-de-san-isidro",
+  "city": "madrid",
+  "name": "Fête de San Isidro",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "05-11",
+   "until": "05-15"
+  },
+  "description": "La feria de San Isidro est une fête célébrée dans plusieurs régions de l'Espagne, en l'honneur de Saint Isidore. La plus grande d'entre elles a lieu à Madrid du 11 au 15 mai, notamment dans le quartier de Carabanchel.",
+  "wikipedia": "Fête de San Isidro (Madrid)"
  },
  {
   "id": "marseille-fete-de-la-musique",
@@ -645,6 +877,23 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête de la musique"
  },
  {
+  "id": "palermo-fete-de-sainte-rosalie",
+  "city": "palermo",
+  "name": "Fête de Sainte-Rosalie",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "07-10",
+   "until": "07-15"
+  },
+  "description": "La fête de Sainte-Rosalie (en italien : Festino di Santa Rosalia ; en sicilien : Fistinu di Santa Rusulia) est une fête religieuse annuelle célébrée à Palerme chaque année du 10 au 15 juillet depuis 1624.",
+  "wikipedia": "Fête de Sainte-Rosalie"
+ },
+ {
   "id": "paris-defile-du-14-juillet",
   "city": "paris",
   "name": "Défilé du 14 Juillet",
@@ -700,6 +949,29 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête de la musique"
  },
  {
+  "id": "paris-nuit-blanche",
+  "city": "paris",
+  "name": "Nuit blanche",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "early"
+   },
+   "until": {
+    "month": 6,
+    "part": "early"
+   }
+  },
+  "description": "Nuit blanche est une manifestation artistique annuelle qui se tient pendant toute une nuit.",
+  "wikipedia": "Nuit blanche (manifestation culturelle)"
+ },
+ {
   "id": "paris-paris-plages",
   "city": "paris",
   "name": "Paris Plages",
@@ -745,6 +1017,49 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Internationaux de France de tennis"
  },
  {
+  "id": "pisa-gioco-del-ponte",
+  "city": "pisa",
+  "name": "Gioco del Ponte",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "history"
+  ],
+  "window": {
+   "type": "nth",
+   "month": 6,
+   "nth": -1,
+   "weekday": 6,
+   "from": 0,
+   "until": 0
+  },
+  "description": "Le Gioco del Ponte (« jeu du pont ») est une fête traditionnelle qui a lieu à Pise (Italie), sur le Ponte di Mezzo, le dernier samedi de juin.",
+  "wikipedia": "Gioco del Ponte"
+ },
+ {
+  "id": "prague-printemps-de-prague",
+  "city": "prague",
+  "name": "Printemps de Prague",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5,
+    "part": "mid"
+   },
+   "until": {
+    "month": 5,
+    "part": "mid"
+   }
+  },
+  "description": "Le festival international de musique du Printemps de Prague (Pražské jaro) et le Concours international de musique du Printemps de Prague ont lieu tous les ans au printemps, à partir du 12 mai (anniversaire de la mort de Bedřich Smetana).",
+  "wikipedia": "Festival et concours du Printemps de Prague"
+ },
+ {
   "id": "rotterdam-north-sea-jazz-festival",
   "city": "rotterdam",
   "name": "North Sea Jazz Festival",
@@ -763,6 +1078,44 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le North Sea Jazz Festival (« Festival de jazz de la mer du Nord » en français) est un festival de musique annuel qui a lieu le deuxième weekend de juillet à Rotterdam.",
   "wikipedia": "North Sea Jazz Festival"
+ },
+ {
+  "id": "san-sebastian-festival-international-du-film-de-saint-sebastien",
+  "city": "san-sebastian",
+  "name": "Festival international du film de Saint-Sébastien",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 9
+   }
+  },
+  "description": "Le Festival international du film de Saint-Sébastien (en espagnol Festival Internacional de Cine de San Sebastián ; en basque Donostiako Nazioarteko Zinemaldia), aussi connu sous le nom de Zinemaldia, est un festival de cinéma qui se tient chaque année, au mois de septembre…",
+  "wikipedia": "Festival international du film de Saint-Sébastien"
+ },
+ {
+  "id": "san-sebastian-tamborrada",
+  "city": "san-sebastian",
+  "name": "Tamborrada",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "dates",
+   "from": "01-20",
+   "until": "01-20"
+  },
+  "description": "La tamborrada de Saint-Sébastien, ou danborrada (basque), est une manifestation festive organisée annuellement le 20 janvier lors de la Saint-Sébastien à Saint-Sébastien, en Espagne.",
+  "wikipedia": "Tamborrada de Saint-Sébastien"
  },
  {
   "id": "seville-semaine-sainte",
@@ -926,6 +1279,44 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête du Rédempteur (en italien, Festa del Redentore) est une fête tenue chaque année à Venise, en Italie, les troisièmes samedi et dimanche du mois de juillet, pour commémorer la fin de la grande épidémie de peste de 1575-1576.",
   "wikipedia": "Fête du Rédempteur"
+ },
+ {
+  "id": "verona-festival-de-verone",
+  "city": "verona",
+  "name": "Festival de Vérone",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 8
+   }
+  },
+  "description": "Le Festival de Vérone est un festival d'opéra qui a lieu chaque été dans l'amphithéâtre romain de Vérone, en Italie. Quatre opéras sont, en général, représentés chaque année, parfois accompagnés de concerts de musique symphonique ou de ballets.",
+  "wikipedia": "Festival de Vérone"
+ },
+ {
+  "id": "vienna-bal-de-l-opera-de-vienne",
+  "city": "vienna",
+  "name": "Bal de l'opéra de Vienne",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -52,
+   "until": -52
+  },
+  "description": "Le bal de l'opéra de Vienne est l'évènement le plus important de la saison des bals de Vienne chaque année, avec le bal du Philharmonique. Il a toujours lieu à l'opéra d'État de Vienne, généralement le dernier jeudi avant le mercredi des Cendres.",
+  "wikipedia": "Bal de l'opéra de Vienne"
  },
  {
   "id": "vienna-donauinselfest",
