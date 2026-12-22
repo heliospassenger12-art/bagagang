@@ -1,0 +1,686 @@
+{
+ "key": "bologna",
+ "name": "Bologne",
+ "aliases": [
+  "bologne",
+  "bologna"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  44.5,
+  11.35
+ ],
+ "wikidata": "Q1891",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q810103",
+   "name": "Basilique San Petronio de Bologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.49278,
+   "lon": 11.34361,
+   "langs": 22,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | basilique san petronio de bologne",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Basilique San Petronio de Bologne",
+   "image": "Bologna italy basilica di San Petronio.jpg",
+   "description": "La basilique San Petronio (Basilica di San Petronio en italien) est une basilique d'architecture gothique située sur la Piazza Maggiore à Bologne en Italie. Elle est dédiée à saint Pétrone, évêque au Ve siècle devenu saint patron de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q994471",
+   "name": "Fontaine de Neptune",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49428,
+   "lon": 11.34268,
+   "langs": 19,
+   "stars": 2,
+   "type": "fontaine | fontaine de neptune",
+   "wikidataDescription": "fontaine à Bologne (Italie)",
+   "frwiki": "Fontaine de Neptune (Bologne)",
+   "image": "Fontana del Nettuno, Bologna.jpg",
+   "description": "La fontaine de Neptune (italien : fontana del Nettuno), ou le Géant, est une fontaine allégorique monumentale de style maniériste du XVIe siècle, de la Piazza del Nettuno à Bologne, en Émilie-Romagne, en Italie, dédiée au dieu Neptune de la mythologie…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1265856",
+   "name": "Observatoire San Vittore",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.46829,
+   "lon": 11.34183,
+   "langs": 18,
+   "stars": 2,
+   "type": "observatoire astronomique | observatoire san vittore",
+   "wikidataDescription": "observatoire astronomique en Italie",
+   "frwiki": "Observatoire San Vittore",
+   "image": "San Vittore Observatory.jpg",
+   "description": "L'observatoire San Vittore est un observatoire astronomique situé près de Bologne en Italie. Il a fait de nombreuses découvertes d'astéroïdes (99 numérotés entre 1980 et 2000 d'après le Centre des planètes mineures).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q634917",
+   "name": "Piazza Maggiore",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.5,
+   "lon": 11.35,
+   "langs": 18,
+   "stars": 2,
+   "type": "place de bologne | piazza maggiore",
+   "wikidataDescription": "place de Bologne, Italie",
+   "frwiki": "Piazza Maggiore",
+   "image": "Bologna-vista02.jpg",
+   "description": "La Piazza Maggiore (la « Grande Place »),(« Piâza Mażåur » en Bolonais) est la principale place de Bologne, autour de laquelle se trouvent les plus importants édifices de la ville datant de la période médiévale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1103550",
+   "name": "Pinacothèque nationale de Bologne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 44.49771,
+   "lon": 11.35354,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée italien | pinacothèque nationale de bologne",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Pinacothèque nationale de Bologne",
+   "image": "Pinacoteca nazionale di bologna 00.JPG",
+   "description": "La pinacothèque nationale de Bologne (italien : Pinacoteca nazionale di Bologna est le musée principal de la ville de Bologne, en Émilie-Romagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810107",
+   "name": "Basilique Santo Stefano de Bologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.49216,
+   "lon": 11.34885,
+   "langs": 12,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | basilique santo stefano de bologne",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Basilique Santo Stefano de Bologne",
+   "image": "Veduta dell'abbazia di Santo Stefano, Bologna.jpg",
+   "description": "La basilique Santo Stefano (en français : Saint-Étienne) de Bologne (Émilie-Romagne, Italie), élevée à son origine hors les murs de la ville romaine de Bononia, à la croisée de la via Æmilia et de la via Flaminia minore — aujourd’hui en plein centre-ville,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q157818",
+   "name": "Palais des Notaires",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49346,
+   "lon": 11.34251,
+   "langs": 10,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais des notaires",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais des Notaires",
+   "image": "Palazzo dei Notai.01.jpg",
+   "description": "Le palais des Notaires (en italien, Palazzo dei Notai) est un édifice historique situé sur la Piazza Maggiore à Bologne. Il fut construit en 1381 par la société des Notaires dans le but d'en faire leur siège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3671680",
+   "name": "Cimetière monumental de la chartreuse de Bologne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.4964,
+   "lon": 11.3095,
+   "langs": 9,
+   "stars": 2,
+   "type": "cimetière monumental de bologne | cimetière monumental de la chartreuse de bologne",
+   "wikidataDescription": "cimetière monumental de Bologne",
+   "frwiki": "Cimetière monumental de la chartreuse de Bologne",
+   "image": "Entrata Certosa Bologna.JPG",
+   "description": "Le cimetière monumental de la chartreuse de Bologne (en italien, Cimitero monumentale della Certosa di Bologna ) est un cimetière de Bologne en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1476981",
+   "name": "Palais de l'Archiginnasio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.4922,
+   "lon": 11.3435,
+   "langs": 9,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais de l'archiginnasio",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais de l'Archiginnasio",
+   "image": "BO-Archiginnasio.jpg",
+   "description": "Le palais de l'Archiginnasio (en italien : Palazzo dell'Archiginnasio) est un édifice de style Renaissance datant du XVIe siècle situé à Bologne en Émilie-Romagne, Italie du nord.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16511590",
+   "name": "Tour Asinelli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.4942,
+   "lon": 11.3467,
+   "langs": 9,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | tour asinelli",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Tour Asinelli",
+   "image": "2tours bologne 082005.jpg",
+   "description": "La tour Asinelli (en italien : torre degli Asinelli) est une tour de Bologne, en Italie. Avec sa tour jumelle Garisenda, elles sont l'un des symboles de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3671020",
+   "name": "Basilique Saint-Martin de Bologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.49725,
+   "lon": 11.34659,
+   "langs": 8,
+   "stars": 2,
+   "type": "église italienne | basilique saint-martin de bologne",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Basilique Saint-Martin de Bologne",
+   "image": "San martino maggiore, bologna 01.JPG",
+   "description": "La basilique Saint-Martin-Majeur (en italien : basilica di San Martino Maggiore), ou simplement basilique Saint-Martin, se dresse sur la piazza San Martino, dans le centre historique de Bologne. La paroisse est dirigée par les pères carmélites.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q672894",
+   "name": "Basilique San Francesco",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.495,
+   "lon": 11.33528,
+   "langs": 8,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | basilique san francesco",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Basilique San Francesco (Bologne)",
+   "image": "Chiesa di S. Francesco, Bologna. Facciata.jpg",
+   "description": "La basilique San Francesco est une basilique mineure franciscaine du quartier nord-ouest de Bologne, près des fortifications dei Torresotti (actuelle Porta Nova) et qui date du XIIIe siècle. Sa façade donne sur la piazza de Marchi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1084955",
+   "name": "Palais Magnani",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.5075,
+   "lon": 11.35138,
+   "langs": 8,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais magnani",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais Magnani",
+   "image": "Palazzo Magnani, Bologna, Italia.jpg",
+   "description": "Le palais Magnani est l'un des palais de la ville de Bologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1021897",
+   "name": "Basilique Santa Maria dei Servi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.4917,
+   "lon": 11.3526,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | basilique santa maria dei servi",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Basilique Santa Maria dei Servi (Bologne)",
+   "image": "BO-chiesadeiservi.jpg",
+   "description": "La basilique Santa Maria dei Servi est une basilique catholique de Bologne, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330623",
+   "name": "Musée international et bibliothèque de la Musique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.4927,
+   "lon": 11.3501,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée bibliothèque de bologne | musée international et bibliothèque de la musique",
+   "wikidataDescription": "musée bibliothèque de Bologne, Italie",
+   "frwiki": "Musée international et bibliothèque de la Musique (Bologne)",
+   "image": "Museomusicalogo.jpg",
+   "description": "Le musée international et bibliothèque de la Musique de Bologne est l'aboutissement d’un projet culturel engagé par la municipalité avec la contribution du Cabinet présidentiel et du ministère de la Culture.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q23946718",
+   "name": "Palais Davia Bargellini",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49226,
+   "lon": 11.35189,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais davia bargellini",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais Davia Bargellini",
+   "image": "Palazzo Bargellini, Bologna.jpg",
+   "description": "Le palais Davia Bargellini est un palais de style baroque situé sur la Strada Maggiore, dans le centre de Bologne, en Italie. Il accueille actuellement le musée Davia Bargellini.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18386174",
+   "name": "Palais Malvezzi Campeggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49583,
+   "lon": 11.34918,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais malvezzi campeggi",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais Malvezzi Campeggi",
+   "image": "Bologna, palazzo malvezzi campeggi 01.JPG",
+   "description": "Le palais Malvezzi Campeggi (Palazzo Malvezzi Campeggi) est un palais Renaissance situé Via Zamboni, à l'angle sud-ouest de la Via Marsala, au centre de Bologne. Il est situé en face de la basilique San Giacomo Maggiore et juste au nord-est du palais Magnani.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q28772011",
+   "name": "Palais Pepoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49256,
+   "lon": 11.34667,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais pepoli",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais Pepoli",
+   "image": "Museo della storia di Bologna abc2.jpg",
+   "description": "Le Palazzo Pepoli (communément appelé Palazzo Pepoli Vecchio pour le distinguer du Palazzo Pepoli Campogrande) est un bâtiment historique situé dans le centre de Bologne près des deux tours, via Castiglione.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3890540",
+   "name": "Palais municipal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.50091,
+   "lon": 11.37082,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment de ferrare | palais municipal",
+   "wikidataDescription": "bâtiment de Ferrare, Italie",
+   "frwiki": "Palais municipal (Ferrare)",
+   "image": "Ferrara Palazzo Municipale.jpg",
+   "description": "Le palais municipal (Palazzo Municipale en italien), appelé initialement le Palazzo del Corte de Ferrare est situé sur la Piazza del Municipio.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3685212",
+   "name": "San Michele in Bosco",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.4809,
+   "lon": 11.34206,
+   "langs": 7,
+   "stars": 2,
+   "type": "église italienne | san michele in bosco",
+   "wikidataDescription": "église italienne",
+   "frwiki": "San Michele in Bosco",
+   "image": "BO-Bologna-1954-San-Michele-in-Bosco.jpg",
+   "description": "San Michele in Bosco est un complexe religieux à Bologne, en Italie, qui comprend l’église du même nom et un monastère olivétain.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16251602",
+   "name": "Arco del Meloncello",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49012,
+   "lon": 11.31098,
+   "langs": 6,
+   "stars": 2,
+   "type": "monument de bologne | arco del meloncello",
+   "wikidataDescription": "monument de Bologne, en Italie",
+   "frwiki": "Arco del Meloncello",
+   "image": "Meloncello.jpg",
+   "description": "L'Arco del Meloncello est une structure rococo du XVIIIe siècle à Bologne, qui forme un portique piéton au-dessus de la route (d'où une arche) ; il fait partie du Portico di San Luca, une longue arcade qui abritait le chemin allant de la cathédrale de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18129123",
+   "name": "Palais Albergati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.48994,
+   "lon": 11.33478,
+   "langs": 6,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais albergati",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais Albergati",
+   "image": "Palazzo Albergati Bologna.JPG",
+   "description": "Le Palazzo Albergati est un palais Renaissance situé dans le centre de Bologne, en Italie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16139",
+   "name": "Province de Bologne",
+   "langs": 65,
+   "why": "type non retenu (ancienne province italienne d'émilie-romagne | province de b)"
+  },
+  {
+   "qid": "Q94638",
+   "name": "Casalecchio di Reno",
+   "langs": 58,
+   "why": "type non retenu (commune italienne | casalecchio di reno)"
+  },
+  {
+   "qid": "Q94991",
+   "name": "San Lazzaro di Savena",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | san lazzaro di savena)"
+  },
+  {
+   "qid": "Q18288145",
+   "name": "Ville métropolitaine de Bologne",
+   "langs": 43,
+   "why": "type non retenu (subdivision administrative d'émilie-romagne | ville métropol)"
+  },
+  {
+   "qid": "Q569287",
+   "name": "Attentat de la gare de Bologne",
+   "langs": 33,
+   "why": "type non retenu (attentat terroriste néofasciste | attentat de la gare de bol)"
+  },
+  {
+   "qid": "Q3909051",
+   "name": "Arcades de Bologne",
+   "langs": 21,
+   "why": "type non retenu (patrimoine architectural | arcades de bologne)"
+  },
+  {
+   "qid": "Q2004104",
+   "name": "Sanctuaire Madonna di San Luca",
+   "langs": 18,
+   "why": "type non retenu (bâtiment historique de bologne | sanctuaire madonna di san l)"
+  },
+  {
+   "qid": "Q604770",
+   "name": "Palazzo Re Enzo",
+   "langs": 17,
+   "why": "type non retenu (bâtiment historique de bologne | palazzo re enzo)"
+  },
+  {
+   "qid": "Q1784259",
+   "name": "Tours de Bologne",
+   "langs": 17,
+   "why": "type non retenu (monuments | tours de bologne)"
+  },
+  {
+   "qid": "Q800557",
+   "name": "Gare de Bologne-Centrale",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire italienne | gare de bologne-centrale)"
+  },
+  {
+   "qid": "Q2306368",
+   "name": "Teatro comunale",
+   "langs": 17,
+   "why": "type non retenu (bâtiment historique de bologne | teatro comunale)"
+  },
+  {
+   "qid": "Q862602",
+   "name": "Basilique San Domenico de Bologne",
+   "langs": 16,
+   "why": "doublon de Basilique San Petronio de Bologne"
+  },
+  {
+   "qid": "Q178699",
+   "name": "Cathédrale de Bologne",
+   "langs": 16,
+   "why": "doublon de Basilique San Petronio de Bologne"
+  },
+  {
+   "qid": "Q2267154",
+   "name": "Palazzo d'Accursio",
+   "langs": 14,
+   "why": "type non retenu (bâtiment historique de bologne | palazzo d'accursio)"
+  },
+  {
+   "qid": "Q2006730",
+   "name": "Palais du Podestat",
+   "langs": 13,
+   "why": "doublon de Fontaine de Neptune"
+  },
+  {
+   "qid": "Q2417706",
+   "name": "Sépulcre de saint Dominique",
+   "langs": 12,
+   "why": "type non retenu (sépulcre de saint dominique)"
+  },
+  {
+   "qid": "Q1478440",
+   "name": "Palazzo dei Banchi",
+   "langs": 12,
+   "why": "type non retenu (bâtiment historique de bologne | palazzo dei banchi)"
+  },
+  {
+   "qid": "Q2091949",
+   "name": "Piazza Santo Stefano",
+   "langs": 11,
+   "why": "type non retenu (piazza santo stefano)"
+  },
+  {
+   "qid": "Q2446870",
+   "name": "Église San Giacomo Maggiore de Bologne",
+   "langs": 11,
+   "why": "doublon de Basilique Santo Stefano de Bologne"
+  },
+  {
+   "qid": "Q2822373",
+   "name": "Académie des beaux-arts de Bologne",
+   "langs": 10,
+   "why": "type non retenu (établissement d'enseignement supérieur artistique et culture)"
+  },
+  {
+   "qid": "Q16902146",
+   "name": "Tours jumelles de Bologne",
+   "langs": 10,
+   "why": "type non retenu (tours jumelles de bologne)"
+  },
+  {
+   "qid": "Q4671532",
+   "name": "Académie des sciences de l'institut de Bologne",
+   "langs": 9,
+   "why": "type non retenu (académie de bologne | académie des sciences de l'institut de)"
+  },
+  {
+   "qid": "Q3403811",
+   "name": "Prise de Bologne",
+   "langs": 8,
+   "why": "type non retenu (1945 | prise de bologne)"
+  },
+  {
+   "qid": "Q1092493",
+   "name": "Cinémathèque de Bologne",
+   "langs": 8,
+   "why": "type non retenu (archives du film | cinémathèque de bologne)"
+  },
+  {
+   "qid": "Q3687222",
+   "name": "Conservatoire Giovanni Battista Martini",
+   "langs": 8,
+   "why": "type non retenu (conservatoire de musique | conservatoire giovanni battista m)"
+  },
+  {
+   "qid": "Q3908836",
+   "name": "Porte Saragozza",
+   "langs": 8,
+   "why": "type non retenu (porte de ville de bologne | porte saragozza)"
+  },
+  {
+   "qid": "Q3330391",
+   "name": "Basilique Santi Bartolomeo e Gaetano",
+   "langs": 8,
+   "why": "doublon de Tour Asinelli"
+  },
+  {
+   "qid": "Q1145112",
+   "name": "Jardin botanique de l'université de Bologne",
+   "langs": 8,
+   "why": "doublon de Pinacothèque nationale de Bologne"
+  },
+  {
+   "qid": "Q25055675",
+   "name": "Église San Paolo Maggiore de Bologne",
+   "langs": 8,
+   "why": "doublon de Basilique San Petronio de Bologne"
+  },
+  {
+   "qid": "Q2936113",
+   "name": "Canale Navile",
+   "langs": 7,
+   "why": "type non retenu (canale navile)"
+  },
+  {
+   "qid": "Q2949875",
+   "name": "Palazzo Poggi",
+   "langs": 7,
+   "why": "type non retenu (bâtiment de bologne | palazzo poggi)"
+  },
+  {
+   "qid": "Q956147",
+   "name": "Palazzo Ghisilardi Fava",
+   "langs": 7,
+   "why": "type non retenu (bâtiment historique de bologne | palazzo ghisilardi fava)"
+  },
+  {
+   "qid": "Q3093956",
+   "name": "Palais Bentivoglio de Bologne",
+   "langs": 7,
+   "why": "doublon de Pinacothèque nationale de Bologne"
+  },
+  {
+   "qid": "Q5875446",
+   "name": "Tour Garisenda",
+   "langs": 7,
+   "why": "doublon de Tour Asinelli"
+  },
+  {
+   "qid": "Q3908714",
+   "name": "Porte Galliera",
+   "langs": 6,
+   "why": "type non retenu (porte de ville de bologne | porte galliera)"
+  },
+  {
+   "qid": "Q3908697",
+   "name": "Porta Castiglione",
+   "langs": 6,
+   "why": "type non retenu (porta castiglione)"
+  },
+  {
+   "qid": "Q3908782",
+   "name": "Porte San Donato",
+   "langs": 6,
+   "why": "type non retenu (porte de ville de bologne | porte san donato)"
+  },
+  {
+   "qid": "Q3639614",
+   "name": "Biblioteca Salaborsa",
+   "langs": 6,
+   "why": "type non retenu (bibliothèque | biblioteca salaborsa)"
+  },
+  {
+   "qid": "Q7126993",
+   "name": "Palazzo Hercolani",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de bologne | palazzo hercolani)"
+  }
+ ]
+}

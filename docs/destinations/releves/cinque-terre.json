@@ -1,0 +1,317 @@
+{
+ "key": "cinque-terre",
+ "name": "Cinque Terre",
+ "aliases": [
+  "cinque terre",
+  "vernazza",
+  "manarola",
+  "riomaggiore",
+  "monterosso"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  44.1069,
+  9.7292
+ ],
+ "wikidata": "Q275639",
+ "radiusKm": 15,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2942597",
+   "name": "Cathédrale de Brugnato",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.2368,
+   "lon": 9.7237,
+   "langs": 6,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de brugnato",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Brugnato",
+   "image": "Brugnato-cattedrale-facciata.jpg",
+   "description": "La cathédrale de Brugnato ou cathédrale des Saints-Pierre-Laurent-et-Colomban est une église catholique romaine de Brugnato, en Italie. Il s'agit de l'une des cocathédrales du diocèse de La Spezia-Sarzana-Brugnato, l'autre étant celle de Sarzana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942687",
+   "name": "Cathédrale de La Spezia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.1082,
+   "lon": 9.8278,
+   "langs": 6,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de la spezia",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de La Spezia",
+   "image": "Cattedrale della Spezia.jpg",
+   "description": "La cathédrale de La Spezia ou cathédrale du Christ-Roi est une église catholique romaine de La Spezia, en Italie. Il s'agit de la cathédrale du diocèse de La Spezia-Sarzana-Brugnato.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q431403",
+   "name": "Phare de San Venerio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.02667,
+   "lon": 9.84944,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare italien | phare de san venerio",
+   "wikidataDescription": "phare italien",
+   "frwiki": "Phare de San Venerio",
+   "image": "Faro dell'isola del Tino-Flickr.jpg",
+   "description": "Le phare de San Venerio (en italien : Faro di San Venerio) est un phare actif situé sur l'île du Tino faisant partie du territoire de la commune de Porto Venere (province de La Spezia), dans la région de Ligurie en Italie. Il est géré par la Marina Militare.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3886748",
+   "name": "Observatoire astronomique du Mont Viseggi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.13256,
+   "lon": 9.79014,
+   "langs": 4,
+   "stars": 2,
+   "type": "observatoire astronomique du mont viseggi",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire astronomique du Mont Viseggi",
+   "image": "PARCO.jpg",
+   "description": "L'Observatoire astronomique du Mont Viseggi est un observatoire astronomique italien situé sur le mont homonyme surplombant La Spezia, aux coordonnées 44° 07′ 59,44″ N, 9° 47′ 25,08″ E et à 347 m d'altitude. Son code MPC est 126 Monte Viseggi.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q8611",
+   "name": "La Spezia",
+   "langs": 93,
+   "why": "type non retenu (ville d'italie | la spezia)"
+  },
+  {
+   "qid": "Q16188",
+   "name": "Province de La Spezia",
+   "langs": 71,
+   "why": "type non retenu (province de ligurie | province de la spezia)"
+  },
+  {
+   "qid": "Q188315",
+   "name": "Porto Venere",
+   "langs": 70,
+   "why": "type non retenu (commune italienne | porto venere)"
+  },
+  {
+   "qid": "Q270217",
+   "name": "Monterosso al Mare",
+   "langs": 61,
+   "why": "type non retenu (commune italienne | monterosso al mare)"
+  },
+  {
+   "qid": "Q270295",
+   "name": "Riomaggiore",
+   "langs": 60,
+   "why": "type non retenu (commune italienne | riomaggiore)"
+  },
+  {
+   "qid": "Q270328",
+   "name": "Vernazza",
+   "langs": 59,
+   "why": "type non retenu (commune italienne | vernazza)"
+  },
+  {
+   "qid": "Q254139",
+   "name": "Levanto",
+   "langs": 58,
+   "why": "type non retenu (commune italienne | levanto)"
+  },
+  {
+   "qid": "Q270032",
+   "name": "Bonassola",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | bonassola)"
+  },
+  {
+   "qid": "Q269978",
+   "name": "Beverino",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | beverino)"
+  },
+  {
+   "qid": "Q270050",
+   "name": "Borghetto di Vara",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | borghetto di vara)"
+  },
+  {
+   "qid": "Q270299",
+   "name": "Rocchetta di Vara",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | rocchetta di vara)"
+  },
+  {
+   "qid": "Q270362",
+   "name": "Vezzano Ligure",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | vezzano ligure)"
+  },
+  {
+   "qid": "Q270058",
+   "name": "Brugnato",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | brugnato)"
+  },
+  {
+   "qid": "Q270064",
+   "name": "Calice al Cornoviglio",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | calice al cornoviglio)"
+  },
+  {
+   "qid": "Q270155",
+   "name": "Follo",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | follo)"
+  },
+  {
+   "qid": "Q270242",
+   "name": "Pignone",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | pignone)"
+  },
+  {
+   "qid": "Q269947",
+   "name": "Arcola",
+   "langs": 48,
+   "why": "type non retenu (commune italienne | arcola)"
+  },
+  {
+   "qid": "Q270288",
+   "name": "Riccò del Golfo di Spezia",
+   "langs": 48,
+   "why": "type non retenu (commune italienne | riccò del golfo di spezia)"
+  },
+  {
+   "qid": "Q660758",
+   "name": "Île du Tino",
+   "langs": 37,
+   "why": "type non retenu (île d'italie | île du tino)"
+  },
+  {
+   "qid": "Q917970",
+   "name": "Manarola",
+   "langs": 36,
+   "why": "type non retenu (hameau italien | manarola)"
+  },
+  {
+   "qid": "Q757114",
+   "name": "Île de Palmaria",
+   "langs": 35,
+   "why": "type non retenu (île d'italie | île de palmaria)"
+  },
+  {
+   "qid": "Q752505",
+   "name": "Île du Tinetto",
+   "langs": 32,
+   "why": "type non retenu (île d'italie | île du tinetto)"
+  },
+  {
+   "qid": "Q508135",
+   "name": "Corniglia",
+   "langs": 31,
+   "why": "type non retenu (hameau italien | corniglia)"
+  },
+  {
+   "qid": "Q1886487",
+   "name": "Parc national des Cinque Terre",
+   "langs": 18,
+   "why": "type non retenu (parc national d'italie | parc national des cinque terre)"
+  },
+  {
+   "qid": "Q1223267",
+   "name": "Golfe de La Spezia",
+   "langs": 14,
+   "why": "type non retenu (golfe de la spezia)"
+  },
+  {
+   "qid": "Q3969899",
+   "name": "Gare de La Spezia Centrale",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire italienne | gare de la spezia centrale)"
+  },
+  {
+   "qid": "Q958170",
+   "name": "San Terenzo",
+   "langs": 8,
+   "why": "type non retenu (hameau italien | san terenzo)"
+  },
+  {
+   "qid": "Q3097415",
+   "name": "Gare de Riomaggiore",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire | gare de riomaggiore)"
+  },
+  {
+   "qid": "Q3969484",
+   "name": "Gare de Corniglia",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire italienne | gare de corniglia)"
+  },
+  {
+   "qid": "Q3970025",
+   "name": "Gare de Manarola",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire italienne | gare de manarola)"
+  },
+  {
+   "qid": "Q3970216",
+   "name": "Gare de Monterosso",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire italienne | gare de monterosso)"
+  },
+  {
+   "qid": "Q2716332",
+   "name": "USS Williamsburg",
+   "langs": 5,
+   "why": "type non retenu (ancien yacht du président des états-unis | uss williamsburg)"
+  },
+  {
+   "qid": "Q3971270",
+   "name": "Gare de Vernazza",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire italienne | gare de vernazza)"
+  },
+  {
+   "qid": "Q3969952",
+   "name": "Gare de Levanto",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire italienne | gare de levanto)"
+  },
+  {
+   "qid": "Q651798",
+   "name": "Arsenal militaire maritime de La Spezia",
+   "langs": 4,
+   "why": "type non retenu (arsenal militaire maritime de la spezia)"
+  },
+  {
+   "qid": "Q4008805",
+   "name": "Varignano",
+   "langs": 4,
+   "why": "type non retenu (hameau italien | varignano)"
+  }
+ ]
+}

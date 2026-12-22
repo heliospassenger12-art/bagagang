@@ -80,6 +80,13 @@ SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'],
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
+    'Observatoire européen de l\'audiovisuel': 'organisation, pas un lieu',
+    'Suaire de Turin': 'objet, pas un lieu',
+    'Observatoire San Vittore': 'petit observatoire, pas un lieu à visiter',
+    'Observatoire Madonna di Dossobuono': 'petit observatoire, pas un lieu à visiter',
+    'Observatoire astronomique du Mont Viseggi': 'petit observatoire, pas un lieu à visiter',
+    'Cathédrale de Brugnato': 'hors des Cinque Terre',
+    'Cathédrale de La Spezia': 'hors des Cinque Terre',
     'Colosse de Rhodes': 'disparu depuis l’Antiquité',
     'Ushuaïa Ibiza Beach Hotel': 'hôtel, pas un lieu à visiter',
     'Vacuum Tower Telescope': 'instrument scientifique, pas un lieu à visiter',

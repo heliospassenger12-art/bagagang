@@ -1,0 +1,851 @@
+{
+ "key": "turin",
+ "name": "Turin",
+ "aliases": [
+  "turin",
+  "torino"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  45.0667,
+  7.7
+ ],
+ "wikidata": "Q495",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q178331",
+   "name": "Suaire de Turin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.07306,
+   "lon": 7.68583,
+   "langs": 62,
+   "stars": 4,
+   "type": "drap de lin considéré par l'église catholique comme une icône | suaire de turin",
+   "wikidataDescription": "drap de lin considéré par l'Église catholique comme une icône",
+   "frwiki": "Suaire de Turin",
+   "image": "Turiner Grabtuch Gesicht negativ klein.jpg",
+   "description": "Le suaire de Turin, ou linceul de Turin, est un drap de lin jauni de 4,42 mètres de long sur 1,13 mètre de large montrant l'image floue (de face et de dos) d'un homme présentant les traces de blessures compatibles avec un crucifiement, une flagellation et…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q62149",
+   "name": "Juventus Stadium",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 45.10944,
+   "lon": 7.64111,
+   "langs": 52,
+   "stars": 3,
+   "type": "stade de football italien | juventus stadium",
+   "wikidataDescription": "stade de football italien",
+   "frwiki": "Juventus Stadium",
+   "image": "Juventus v Real Madrid, Champions League, Stadium, Turin, 2013.jpg",
+   "description": "Le Juventus Stadium, également connu sous le nom commercial Allianz Stadium, est un stade de football situé dans la ville italienne de Turin, dans le Piémont, qui accueille les matchs à domicile de la Juventus Football Club.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19877",
+   "name": "Musée égyptologique de Turin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.06833,
+   "lon": 7.68444,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée d'égyptologie | musée égyptologique de turin",
+   "wikidataDescription": "musée d'Égyptologie à Turin, Italie",
+   "frwiki": "Musée égyptologique de Turin",
+   "image": "Museo Egizio di Torino - Logo (Italia, 2015).svg",
+   "description": "Le musée égyptien de Turin (en italien : Museo egizio), ou « musée des Antiquités égyptiennes de Turin », possède l'une des plus importantes collections égyptologiques du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1145261",
+   "name": "Basilique de Superga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.08083,
+   "lon": 7.76778,
+   "langs": 31,
+   "stars": 3,
+   "type": "basilique | basilique de superga",
+   "wikidataDescription": "basilique à Turin, Italie",
+   "frwiki": "Basilique de Superga",
+   "image": "Basilica di Superga (Turin).jpg",
+   "description": "La basilique de Superga est une basilique mineure de Turin, œuvre de l'architecte baroque italien Filippo Juvarra.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19826",
+   "name": "Palais Madame",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.07105,
+   "lon": 7.6855,
+   "langs": 22,
+   "stars": 2,
+   "type": "palais | palais madame",
+   "wikidataDescription": "palais situé à Turin",
+   "frwiki": "Palais Madame (Turin)",
+   "image": "Palazzo Madama, Torino crop.jpg",
+   "description": "Le palais Madame (en italien, Palazzo Madama) est un palais situé à Turin (Piémont, Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19829",
+   "name": "Palais Carignan",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.06889,
+   "lon": 7.68611,
+   "langs": 21,
+   "stars": 2,
+   "type": "palais carignan",
+   "wikidataDescription": "",
+   "frwiki": "Palais Carignan",
+   "image": "Torino Palazzo Carignano Esterno 1.jpg",
+   "description": "Le palais Carignan (en italien : Palazzo Carignano) est un palais baroque situé à Turin, au Piémont en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19830",
+   "name": "Château du Valentino",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.05433,
+   "lon": 7.68553,
+   "langs": 19,
+   "stars": 2,
+   "type": "château italien | château du valentino",
+   "wikidataDescription": "château italien",
+   "frwiki": "Château du Valentino",
+   "image": "Valentino castle.jpg",
+   "description": "Le château du Valentino (en italien : Castello del Valentino) est un château de la ville de Turin, dans la région du Piémont en Italie. Il est situé sur les rives du Pô, dans le parc du Valentino.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2245152",
+   "name": "Galerie de Savoie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.07405,
+   "lon": 7.68612,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée d'art italien | galerie de savoie",
+   "wikidataDescription": "musée d'art italien",
+   "frwiki": "Galerie de Savoie",
+   "image": "3324TorinoGalleriaSabauda.jpg",
+   "description": "La galerie de Savoie (en italien : Galleria Sabauda), à Turin, est un musée d'art moderne et l'une des principales et prestigieuses pinacothèques d'Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q183202",
+   "name": "Teatro Regio",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.0705,
+   "lon": 7.68804,
+   "langs": 17,
+   "stars": 2,
+   "type": "théatre d'opéra | teatro regio",
+   "wikidataDescription": "théatre d'opéra, Italie",
+   "frwiki": "Teatro Regio (Turin)",
+   "image": "Teatro Regio - sala 2005b.jpg",
+   "description": "Le Teatro Regio (Théâtre royal) de Turin compte parmi les plus prestigieuses scènes d'opéra d'Italie. Il dispose de 1500 places assises et est situé sur la grande place Castello de Turin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19874",
+   "name": "Musée national du cinéma",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.06954,
+   "lon": 7.69323,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée italien | musée national du cinéma",
+   "wikidataDescription": "musée italien (Turin)",
+   "frwiki": "Musée national du cinéma",
+   "image": "Mole Antonelliana in Turin.jpg",
+   "description": "Le musée national du cinéma (italien : Museo Nazionale del Cinema - Fondazione Maria Adriana Prolo) est un musée consacré à l'histoire du cinéma italien et international situé dans le centre historique de Turin, en Piémont.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q115695",
+   "name": "Observatoire astronomique de Turin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.04129,
+   "lon": 7.76513,
+   "langs": 15,
+   "stars": 2,
+   "type": "observatoire astronomique | observatoire astronomique de turin",
+   "wikidataDescription": "observatoire astronomique",
+   "frwiki": "Observatoire astronomique de Turin",
+   "image": "Pino torinese osservatorio edificio storico.jpg",
+   "description": "L'Observatoire astronomique de Turin (en italien : Osservatorio Astronomico di Torino), connu sous le nom de Pino Torinese, est un observatoire astronomique situé dans la ville de Pino Torinese située à côté de la ville de Turin en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19850",
+   "name": "Château de Moncalieri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.00217,
+   "lon": 7.68722,
+   "langs": 13,
+   "stars": 2,
+   "type": "château de moncalieri",
+   "wikidataDescription": "",
+   "frwiki": "Château de Moncalieri",
+   "image": "Castle of Moncalieri (1).jpg",
+   "description": "Le château de Moncalieri (en italien : Castello di Moncalieri), est un édifice historique italien, situé dans la ville de Moncalieri dans le Piémont.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1895577",
+   "name": "Sanctuaire Marie-Auxiliatrice de Turin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.08083,
+   "lon": 7.67583,
+   "langs": 12,
+   "stars": 2,
+   "type": "église | sanctuaire marie-auxiliatrice de turin",
+   "wikidataDescription": "église à Turin en Italie",
+   "frwiki": "Sanctuaire Marie-Auxiliatrice de Turin",
+   "image": "3256TorinoSMariaAusiliatrice.jpg",
+   "description": "Le sanctuaire Marie-Auxiliatrice de Turin est une basilique mineure de l’Église catholique située à Turin, au nord de l'Italie. Elle est dédiée à Marie Auxiliatrice (c'est-à-dire « qui vient en aide »).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19833",
+   "name": "Villa della Regina",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.05804,
+   "lon": 7.708,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée | villa della regina",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Villa della Regina",
+   "image": "Torino Villa della Regina Esterno Est 02.jpg",
+   "description": "La villa della Regina ou Vigna di Madama est un palais de la ville de Turin en Italie. Elle fut construite par la maison de Savoie au XVIIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q975240",
+   "name": "Pinacothèque Agnelli",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.03306,
+   "lon": 7.66611,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée de turin | pinacothèque agnelli",
+   "wikidataDescription": "musée de Turin, Italie",
+   "frwiki": "Pinacothèque Agnelli",
+   "image": "La Pinacothèque Giovanni et Marella Agnelli au Lingotto (Turin) (2861118854).jpg",
+   "description": "La Pinacothèque Giovanni et Marella Agnelli, ou Pinacoteca Giovanni e Marella Agnelli, est un musée de peinture, situé à Turin, en Italie, dans le quartier historique de Fiat, le Lingotto.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1054755",
+   "name": "Porte Palatine",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.075,
+   "lon": 7.68472,
+   "langs": 10,
+   "stars": 2,
+   "type": "porte romaine | porte palatine",
+   "wikidataDescription": "porte romaine à Turin",
+   "frwiki": "Porte Palatine",
+   "image": "Porta Palatina Torino.JPG",
+   "description": "La porte Palatine est un monument ancien de Turin, en Italie. Une partie de sa structure date de l'époque romaine et le reste de l'époque médiévale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3508094",
+   "name": "Synagogue de Turin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.06027,
+   "lon": 7.68214,
+   "langs": 10,
+   "stars": 2,
+   "type": "synagogue de turin",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue de Turin",
+   "image": "Synagogue de Turin (Torino).JPG",
+   "description": "La synagogue de Turin, située place Primo Levi, anciennement via Pie V, dans le quartier San Salvario, à proximité de la gare de Turin-Porta-Nuova, a été inaugurée en 1884, gravement endommagée lors des bombardements de 1942, et reconstruite en 1949.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2836365",
+   "name": "Musée de l'Automobile de Turin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.03185,
+   "lon": 7.67348,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée italien | musée de l'automobile de turin",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée de l'Automobile de Turin",
+   "image": "Torino-MuseoAutomobile (LogoSuVetrata).jpg",
+   "description": "Le Musée national de l'Automobile de Turin - MAUTO, dédié à l'origine à Carlo Biscaretti di Ruffia l'est maintenant à Gianni Agnelli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3902167",
+   "name": "Place Carlo-Felice",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.0636,
+   "lon": 7.6796,
+   "langs": 8,
+   "stars": 2,
+   "type": "place de turin | place carlo-felice",
+   "wikidataDescription": "place de Turin, Italie",
+   "frwiki": "Place Carlo-Felice",
+   "image": "Porta Nuova Piazza Carlo Felice Torino.JPG",
+   "description": "La place Carlo-Felice (en italien : Piazza Carlo Felice), est une grande place située face à la gare de Turin-Porta-Nuova à Turin en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q868498",
+   "name": "Église Gran Madre di Dio de Turin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.0622,
+   "lon": 7.6991,
+   "langs": 8,
+   "stars": 2,
+   "type": "église italienne | église gran madre di dio de turin",
+   "wikidataDescription": "église italienne à Turin",
+   "frwiki": "Église Gran Madre di Dio de Turin",
+   "image": "Chiesa della Gran Madre di Dio (Torino) 03.jpg",
+   "description": "L'église Gran Madre di Dio est une église de style néoclassique située à Turin en face de la place Vittorio Veneto, sur le côté est du pont Vittorio Emanuele I.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q9672",
+   "name": "Jeux olympiques d'hiver de 2006",
+   "langs": 87,
+   "why": "type non retenu (édition des jo d'hiver | jeux olympiques d'hiver de 2006)"
+  },
+  {
+   "qid": "Q27597",
+   "name": "Fiat",
+   "langs": 84,
+   "why": "type non retenu (entreprise automobile italienne | fiat)"
+  },
+  {
+   "qid": "Q16287",
+   "name": "Province de Turin",
+   "langs": 72,
+   "why": "type non retenu (ancienne province du piémont | province de turin)"
+  },
+  {
+   "qid": "Q9474",
+   "name": "Moncalieri",
+   "langs": 72,
+   "why": "type non retenu (commune italienne | moncalieri)"
+  },
+  {
+   "qid": "Q96929880",
+   "name": "Concours Eurovision de la chanson 2022",
+   "langs": 62,
+   "why": "type non retenu (édition du concours eurovision de la chanson | concours euro)"
+  },
+  {
+   "qid": "Q10339",
+   "name": "Venaria Reale",
+   "langs": 60,
+   "why": "type non retenu (ville d'italie | venaria reale)"
+  },
+  {
+   "qid": "Q9574",
+   "name": "Pino Torinese",
+   "langs": 57,
+   "why": "type non retenu (commune italienne | pino torinese)"
+  },
+  {
+   "qid": "Q10276",
+   "name": "San Mauro Torinese",
+   "langs": 57,
+   "why": "type non retenu (commune italienne | san mauro torinese)"
+  },
+  {
+   "qid": "Q9549",
+   "name": "Pecetto Torinese",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | pecetto torinese)"
+  },
+  {
+   "qid": "Q29913",
+   "name": "Iveco",
+   "langs": 52,
+   "why": "type non retenu (constructeur de véhicules industriels et de bus | iveco)"
+  },
+  {
+   "qid": "Q18288162",
+   "name": "Ville métropolitaine de Turin",
+   "langs": 47,
+   "why": "type non retenu (ville métropolitaine de turin)"
+  },
+  {
+   "qid": "Q215493",
+   "name": "Stadio delle Alpi",
+   "langs": 39,
+   "why": "type non retenu (ancien stade de football italien | stadio delle alpi)"
+  },
+  {
+   "qid": "Q201902",
+   "name": "Mole Antonelliana",
+   "langs": 34,
+   "why": "type non retenu (haut édifice et bien culturel italien | mole antonelliana)"
+  },
+  {
+   "qid": "Q958699",
+   "name": "Cathédrale Saint-Jean-Baptiste de Turin",
+   "langs": 33,
+   "why": "doublon de Suaire de Turin"
+  },
+  {
+   "qid": "Q858734",
+   "name": "Tragédie de Superga",
+   "langs": 32,
+   "why": "type non retenu (accident aérien | tragédie de superga)"
+  },
+  {
+   "qid": "Q749605",
+   "name": "Jeux paralympiques d'hiver de 2006",
+   "langs": 31,
+   "why": "type non retenu (jeux paralympiques d'hiver de 2006)"
+  },
+  {
+   "qid": "Q19824",
+   "name": "Palais royal",
+   "langs": 30,
+   "why": "doublon de Suaire de Turin"
+  },
+  {
+   "qid": "Q1393382",
+   "name": "Inalpi Arena",
+   "langs": 29,
+   "why": "type non retenu (palais omnisports | inalpi arena)"
+  },
+  {
+   "qid": "Q1478414",
+   "name": "Lingotto",
+   "langs": 25,
+   "why": "type non retenu (ancienne usine | lingotto)"
+  },
+  {
+   "qid": "Q693282",
+   "name": "Bataille de Turin",
+   "langs": 24,
+   "why": "type non retenu (bataille de la guerre de succession d'espagne | bataille de )"
+  },
+  {
+   "qid": "Q856408",
+   "name": "Bibliothèque royale de Turin",
+   "langs": 20,
+   "why": "doublon de Suaire de Turin"
+  },
+  {
+   "qid": "Q801523",
+   "name": "Gare de Turin-Porta-Nuova",
+   "langs": 18,
+   "why": "type non retenu (gare ferroviaire italienne | gare de turin-porta-nuova)"
+  },
+  {
+   "qid": "Q978030",
+   "name": "Oval Lingotto",
+   "langs": 18,
+   "why": "type non retenu (oval lingotto)"
+  },
+  {
+   "qid": "Q372042",
+   "name": "Fondation européenne pour la formation",
+   "langs": 17,
+   "why": "type non retenu (agence de l'union européenne | fondation européenne pour la )"
+  },
+  {
+   "qid": "Q782123",
+   "name": "Gare de Turin-Porta-Susa",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire italienne | gare de turin-porta-susa)"
+  },
+  {
+   "qid": "Q115898668",
+   "name": "ATP Finals 2023",
+   "langs": 17,
+   "why": "type non retenu (54e édition du masters de tennis masculin | atp finals 2023)"
+  },
+  {
+   "qid": "Q683578",
+   "name": "Superga",
+   "langs": 17,
+   "why": "doublon de Basilique de Superga"
+  },
+  {
+   "qid": "Q1365785",
+   "name": "Archidiocèse de Turin",
+   "langs": 16,
+   "why": "type non retenu (archidiocèse catholique romain | archidiocèse de turin)"
+  },
+  {
+   "qid": "Q104873805",
+   "name": "ATP Finals 2021",
+   "langs": 15,
+   "why": "type non retenu (atp finals 2021)"
+  },
+  {
+   "qid": "Q110291565",
+   "name": "ATP Finals 2022",
+   "langs": 15,
+   "why": "type non retenu (atp finals 2022)"
+  },
+  {
+   "qid": "Q2201144",
+   "name": "Bibliothèque nationale de Turin",
+   "langs": 15,
+   "why": "type non retenu (bibliothèque nationale de l'université | bibliothèque nation)"
+  },
+  {
+   "qid": "Q801521",
+   "name": "Gare de Turin-Lingotto",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire italienne | gare de turin-lingotto)"
+  },
+  {
+   "qid": "Q123604295",
+   "name": "ATP Finals 2024",
+   "langs": 14,
+   "why": "type non retenu (atp finals 2024)"
+  },
+  {
+   "qid": "Q137187241",
+   "name": "ATP Finals 2026",
+   "langs": 14,
+   "why": "type non retenu (atp finals 2026)"
+  },
+  {
+   "qid": "Q1061804",
+   "name": "Parc du Valentino",
+   "langs": 14,
+   "why": "doublon de Château du Valentino"
+  },
+  {
+   "qid": "Q657635",
+   "name": "Église Saint-Laurent de Turin",
+   "langs": 14,
+   "why": "doublon de Suaire de Turin"
+  },
+  {
+   "qid": "Q2822396",
+   "name": "Académie des sciences de Turin",
+   "langs": 13,
+   "why": "type non retenu (institution publique de sciences | académie des sciences de )"
+  },
+  {
+   "qid": "Q2098771",
+   "name": "Emergency",
+   "langs": 13,
+   "why": "type non retenu (ong humanitaire | emergency)"
+  },
+  {
+   "qid": "Q241560",
+   "name": "Palavela",
+   "langs": 13,
+   "why": "type non retenu (salle omnisports | palavela)"
+  },
+  {
+   "qid": "Q131350153",
+   "name": "ATP Finals 2025",
+   "langs": 13,
+   "why": "type non retenu (atp finals 2025)"
+  },
+  {
+   "qid": "Q3902175",
+   "name": "Place Castello",
+   "langs": 12,
+   "why": "doublon de Palais Madame"
+  },
+  {
+   "qid": "Q1087471",
+   "name": "Reliques attribuées à Jésus",
+   "langs": 11,
+   "why": "type non retenu (reliques associées | reliques attribuées à jésus)"
+  },
+  {
+   "qid": "Q1141451",
+   "name": "Championnats du monde de cross-country 1997",
+   "langs": 10,
+   "why": "type non retenu (championnats du monde de cross-country 1997)"
+  },
+  {
+   "qid": "Q1321930",
+   "name": "Fiat SB4 « Mefistofele »",
+   "langs": 10,
+   "why": "type non retenu (fiat sb4 « mefistofele »)"
+  },
+  {
+   "qid": "Q3062256",
+   "name": "Exposition universelle de 1911",
+   "langs": 10,
+   "why": "type non retenu (exposition internationale | exposition universelle de 1911)"
+  },
+  {
+   "qid": "Q950054",
+   "name": "Fiat Industrial",
+   "langs": 10,
+   "why": "type non retenu (groupe automobile industriel italien | fiat industrial)"
+  },
+  {
+   "qid": "Q1054341",
+   "name": "Centre d'études sur le fédéralisme",
+   "langs": 10,
+   "why": "type non retenu (université | centre d'études sur le fédéralisme)"
+  },
+  {
+   "qid": "Q2567535",
+   "name": "Pô",
+   "langs": 9,
+   "why": "type non retenu (ancien département français d'italie | pô)"
+  },
+  {
+   "qid": "Q514316",
+   "name": "Centre pour l'étude des nouvelles religions",
+   "langs": 9,
+   "why": "type non retenu (institut de recherche | centre pour l'étude des nouvelles re)"
+  },
+  {
+   "qid": "Q3971142",
+   "name": "Gare de Turin-Stura",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire italienne | gare de turin-stura)"
+  },
+  {
+   "qid": "Q3363302",
+   "name": "Paradiso",
+   "langs": 9,
+   "why": "type non retenu (station du métro de turin | paradiso)"
+  },
+  {
+   "qid": "Q3289709",
+   "name": "Marche",
+   "langs": 9,
+   "why": "type non retenu (station du métro de turin | marche)"
+  },
+  {
+   "qid": "Q1150584",
+   "name": "XVIII Dicembre",
+   "langs": 9,
+   "why": "type non retenu (station du métro de turin | xviii dicembre)"
+  },
+  {
+   "qid": "Q3657503",
+   "name": "Chapelle du Saint-Suaire",
+   "langs": 9,
+   "why": "doublon de Suaire de Turin"
+  },
+  {
+   "qid": "Q3902294",
+   "name": "Piazza San Carlo",
+   "langs": 8,
+   "why": "type non retenu (piazza san carlo)"
+  },
+  {
+   "qid": "Q968508",
+   "name": "Exposition spécialisée de 1961",
+   "langs": 8,
+   "why": "type non retenu (quinzième exposition spécialisée | exposition spécialisée de)"
+  },
+  {
+   "qid": "Q3401039",
+   "name": "Pozzo Strada",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | pozzo strada)"
+  },
+  {
+   "qid": "Q3398710",
+   "name": "Porta Nuova",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | porta nuova)"
+  },
+  {
+   "qid": "Q1571713",
+   "name": "Première exposition internationale d'art décoratif moderne",
+   "langs": 8,
+   "why": "type non retenu (première exposition internationale d'art décoratif moderne)"
+  },
+  {
+   "qid": "Q3471768",
+   "name": "Sanctuaire de la Consolata",
+   "langs": 8,
+   "why": "type non retenu (édifice religieux italien | sanctuaire de la consolata)"
+  },
+  {
+   "qid": "Q17100164",
+   "name": "Gare de Turin-Rebaudengo Fossata",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire italienne | gare de turin-rebaudengo fossat)"
+  },
+  {
+   "qid": "Q3297540",
+   "name": "Massaua",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | massaua)"
+  },
+  {
+   "qid": "Q3322544",
+   "name": "Monte Grappa",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | monte grappa)"
+  },
+  {
+   "qid": "Q3433966",
+   "name": "Rivoli",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | rivoli)"
+  },
+  {
+   "qid": "Q3415986",
+   "name": "Racconigi",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | racconigi)"
+  },
+  {
+   "qid": "Q2899076",
+   "name": "Bernini",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | bernini)"
+  },
+  {
+   "qid": "Q3403677",
+   "name": "Principi d'Acaja",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | principi d'acaja)"
+  },
+  {
+   "qid": "Q3398716",
+   "name": "Porta Susa",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | porta susa)"
+  },
+  {
+   "qid": "Q3560330",
+   "name": "Vinzaglio",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | vinzaglio)"
+  },
+  {
+   "qid": "Q3421524",
+   "name": "Re Umberto",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | re umberto)"
+  },
+  {
+   "qid": "Q1451469",
+   "name": "Marconi",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | marconi)"
+  },
+  {
+   "qid": "Q514681",
+   "name": "Lingotto",
+   "langs": 8,
+   "why": "type non retenu (station du métro de turin | lingotto)"
+  },
+  {
+   "qid": "Q3775875",
+   "name": "Grattacielo della Regione Piemonte",
+   "langs": 8,
+   "why": "type non retenu (grattacielo della regione piemonte)"
+  },
+  {
+   "qid": "Q3975748",
+   "name": "Massacre de Turin",
+   "langs": 8,
+   "why": "type non retenu (massacre | massacre de turin)"
+  }
+ ]
+}

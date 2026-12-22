@@ -1,0 +1,532 @@
+{
+ "key": "verona",
+ "name": "Vérone",
+ "aliases": [
+  "verone",
+  "verona"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  45.4333,
+  10.9833
+ ],
+ "wikidata": "Q2028",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q641556",
+   "name": "Arènes de Vérone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43889,
+   "lon": 10.99444,
+   "langs": 42,
+   "stars": 3,
+   "type": "amphithéâtre romain | arènes de vérone",
+   "wikidataDescription": "amphithéâtre romain situé à Vérone (province de Vénétie, dans le nord de l'Italie).",
+   "frwiki": "Arènes de Vérone",
+   "image": "Arena-XE3F2406a.jpg",
+   "description": "Les arènes de Vérone (en italien : Arena di Verona), aussi appelées l'amphithéâtre de Vérone, sont un amphithéâtre romain situé dans le centre historique de Vérone (province de Vénétie, dans le nord de l'Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q540546",
+   "name": "Pont de pierre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44778,
+   "lon": 11,
+   "langs": 24,
+   "stars": 2,
+   "type": "pont italien | pont de pierre",
+   "wikidataDescription": "pont italien",
+   "frwiki": "Pont de pierre (Vérone)",
+   "image": "Verona (119277577).jpeg",
+   "description": "Le pont de pierre ou Ponte Pietra est un pont routier romain, restauré à la fin du XIIIe siècle, qui franchit le fleuve Adige à Vérone, au nord de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2713844",
+   "name": "Cathédrale Santa Maria Matricolare de Vérone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.44705,
+   "lon": 10.99685,
+   "langs": 21,
+   "stars": 2,
+   "type": "cathédrale de vérone | cathédrale santa maria matricolare de vérone",
+   "wikidataDescription": "cathédrale de Vérone, en Italie",
+   "frwiki": "Cathédrale Santa Maria Matricolare de Vérone",
+   "image": "Vérone - Cathédrale Santa Maria Matricolare - Vue générale.jpg",
+   "description": "La cathédrale Sainte-Marie-Matricolare (en italien : Cattedrale di Santa Maria Matricolare), appelée aussi Duomo di Verona, est la cathédrale du diocèse de Vérone en Vénétie, dans le nord-est de l'Italie. Elle se trouve dans le centre-ville de Vérone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1763642",
+   "name": "Basilique Saint-Zénon de Vérone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.4425,
+   "lon": 10.97917,
+   "langs": 20,
+   "stars": 2,
+   "type": "église de style roman construite | basilique saint-zénon de vérone",
+   "wikidataDescription": "église de style roman construite à Vérone, dans la région de Vénétie",
+   "frwiki": "Basilique Saint-Zénon de Vérone",
+   "image": "Basilica di San Zeno 10.jpg",
+   "description": "La basilique Saint-Zénon, appelée aussi en italien San Zeno Maggiore ou San Zenone, est une église de style roman construite à Vérone, dans la région de Vénétie. Cette basilique a connu de nombreuses vicissitudes au cours des siècles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1049016",
+   "name": "Castelvecchio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43972,
+   "lon": 10.98777,
+   "langs": 15,
+   "stars": 2,
+   "type": "château | castelvecchio",
+   "wikidataDescription": "château à Vérone, en Italie",
+   "frwiki": "Castelvecchio",
+   "image": "Castelvecchio VR.jpg",
+   "description": "Le Castelvecchio, contraction des mots italiens castello (château) et vecchio (vieux), est le monument en brique rouge le plus important de l'architecture civile du Moyen Âge à Vérone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2717102",
+   "name": "Piazza delle Erbe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44325,
+   "lon": 10.9971,
+   "langs": 15,
+   "stars": 2,
+   "type": "place de vérone | piazza delle erbe",
+   "wikidataDescription": "place de Vérone, Italie",
+   "frwiki": "Piazza delle Erbe (Vérone)",
+   "image": "Piazza delle Erbe - Palazzo Maffei (Verona).jpg",
+   "description": "La piazza delle Erbe est la plus ancienne place de Vérone en Vénétie (Italie). Elle est située à l'emplacement de l'ancien forum romain et constitue le cœur historique et architectural de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1153879",
+   "name": "Arco dei Gavi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.4401,
+   "lon": 10.98877,
+   "langs": 14,
+   "stars": 2,
+   "type": "porte de l'antiquité romaine | arco dei gavi",
+   "wikidataDescription": "Porte de l'antiquité romaine située à Vérone, en Italie",
+   "frwiki": "Arco dei Gavi",
+   "image": "Arco Gavi.jpg",
+   "description": "L'Arco dei Gavi est un arc de triomphe antique situé à Vérone, Italie du Nord. Il s’agit d’un cas très rare d’arc honorifique et monumental à usage privé dans l’architecture romaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1056360",
+   "name": "Piazza Bra",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43861,
+   "lon": 10.99278,
+   "langs": 14,
+   "stars": 2,
+   "type": "place de vérone | piazza bra",
+   "wikidataDescription": "place de Vérone, Italie",
+   "frwiki": "Piazza Bra",
+   "image": "Piazza Bra, Verona.jpg",
+   "description": "La piazza Bra, nommée plus simplement par les Véronais la Bra (du véronais Braida, terme lui-même issu du lombard breit, « large ») est la principale place de la ville italienne de Vérone, dans la province de Vérone, en Vénétie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1809027",
+   "name": "Pont Scaliger",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44028,
+   "lon": 10.98722,
+   "langs": 13,
+   "stars": 2,
+   "type": "pont italien | pont scaliger",
+   "wikidataDescription": "pont italien",
+   "frwiki": "Pont Scaliger",
+   "image": "Castelvecchio - Verona - Italy - 2026 - 03.jpg",
+   "description": "Le pont Scaliger (Ponte Scaligero ou Ponte di Castel Vecchio), est un pont médiéval fortifié qui franchit l'Adige à Vérone. Il fait partie du Castel Vecchio. Sa grande arche de 48,70 m détint en son temps le record d'ouverture pour un pont en arc.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1063320",
+   "name": "Porta Borsari",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44194,
+   "lon": 10.9933,
+   "langs": 13,
+   "stars": 2,
+   "type": "porte monumentale romaine | porta borsari",
+   "wikidataDescription": "porte monumentale romaine à Vérone",
+   "frwiki": "Porta Borsari",
+   "image": "Porta Borsari (Verona).jpg",
+   "description": "La porta Borsari est une porte monumentale romaine du Ier siècle, autrefois, entrée principale de la ville fortifiée de Vérone dans la région de Vénétie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1819804",
+   "name": "Tour des Lamberti",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44295,
+   "lon": 10.99775,
+   "langs": 13,
+   "stars": 2,
+   "type": "tour médiévale | tour des lamberti",
+   "wikidataDescription": "tour médiévale à Vérone (Italie)",
+   "frwiki": "Tour des Lamberti",
+   "image": "Lamberti.jpg",
+   "description": "La Tour des Lamberti, Torre dei Lamberti en italien, est une tour médiévale faisant partie du palazzo della Ragione (ou palazzo del Comune) située sur la Piazza delle Erbe dans le centre historique de Vérone, dans le nord-est de l’Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3673253",
+   "name": "Église Santa Maria Antica",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.44367,
+   "lon": 10.99907,
+   "langs": 8,
+   "stars": 2,
+   "type": "église italienne | église santa maria antica",
+   "wikidataDescription": "église italienne à Vérone",
+   "frwiki": "Église Santa Maria Antica",
+   "image": "Panorama Arche Scaligere.jpg",
+   "description": "L’église Santa Maria Antica est une église catholique romaine de Vérone de style roman datant de 1185.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3661293",
+   "name": "Maison de Juliette",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.44198,
+   "lon": 10.99868,
+   "langs": 7,
+   "stars": 2,
+   "type": "maison-musée | maison de juliette",
+   "wikidataDescription": "maison-musée à Vérone, en Italie",
+   "frwiki": "Maison de Juliette",
+   "image": "Casa Giulietta.jpg",
+   "description": "La maison de Juliette à Vérone (Casa di Giulietta di Verona en italien) est un musée de 1905 dans un logis seigneurial du XIIe siècle, avec son célèbre balcon reconstitué, à Vérone en Vénétie en Italie, où aurait pu se dérouler la tragédie théâtrale Roméo…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2885181",
+   "name": "Palais Bevilacqua",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44093,
+   "lon": 10.99162,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais bevilacqua",
+   "wikidataDescription": "",
+   "frwiki": "Palais Bevilacqua",
+   "image": "Palazzo Bevilacqua.jpg",
+   "description": "Le Palazzo Bevilacqua est un palais Renaissance de Vérone situé sur le Corso Cavour et attribué à l'architecte Michele Sanmicheli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3889774",
+   "name": "Palais Canossa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.44042,
+   "lon": 10.98958,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais canossa",
+   "wikidataDescription": "",
+   "frwiki": "Palais Canossa (Vérone)",
+   "image": "Palazzo Canossa.jpg",
+   "description": "Le Palais Canossa est un palais de Vérone, situé Corso Cavour.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q21263209",
+   "name": "Synagogue de Vérone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.44214,
+   "lon": 10.99681,
+   "langs": 7,
+   "stars": 2,
+   "type": "synagogue de vérone",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue de Vérone",
+   "image": "Verona Synagogue 2023 KW 02.jpg",
+   "description": "La synagogue de Vérone est un lieu de culte juif situé au cœur du centre historique de Vérone, non loin de la Piazza delle Erbe, dans la zone où se trouvait autrefois l'ancien ghetto de Vérone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1663070",
+   "name": "Observatoire Madonna di Dossobuono",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.40739,
+   "lon": 10.931,
+   "langs": 6,
+   "stars": 2,
+   "type": "observatoire astronomique | observatoire madonna di dossobuono",
+   "wikidataDescription": "observatoire astronomique, Italie",
+   "frwiki": "Observatoire Madonna di Dossobuono",
+   "image": null,
+   "description": "L'observatoire Madonna di Dossobuono (Osservatorio Madonna di Dossobuono) est un observatoire astronomique situé dans le district de Madonna di Dossobuono à Vérone, en Italie. Son Code UAI est 560.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3890693",
+   "name": "Palais Pompei",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43836,
+   "lon": 11.00231,
+   "langs": 6,
+   "stars": 2,
+   "type": "palais | palais pompei",
+   "wikidataDescription": "palais à Vérone (Italie)",
+   "frwiki": "Palais Pompei",
+   "image": "PalazzoPompeiVR.jpg",
+   "description": "Le Palazzo Pompei est un bâtiment Renaissance situé à Vérone, dont la construction a été commandée par la famille Lavezzola au célèbre architecte de la Renaissance Michele Sanmicheli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1052661",
+   "name": "Église Santa Maria in Organo de Vérone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.44694,
+   "lon": 11.00278,
+   "langs": 6,
+   "stars": 2,
+   "type": "église italienne | église santa maria in organo de vérone",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église Santa Maria in Organo de Vérone",
+   "image": "716VeronaSMariaInOrgano.JPG",
+   "description": "Santa Maria in Organo est une église catholique romaine à Vérone, dans le nord de l'Italie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16314",
+   "name": "Province de Vérone",
+   "langs": 76,
+   "why": "type non retenu (province de la vénétie | province de vérone)"
+  },
+  {
+   "qid": "Q476641",
+   "name": "Congrès de Vérone",
+   "langs": 21,
+   "why": "type non retenu (congrès de vérone)"
+  },
+  {
+   "qid": "Q559236",
+   "name": "Daniel Comboni",
+   "langs": 19,
+   "why": "type non retenu (saint | daniel comboni)"
+  },
+  {
+   "qid": "Q2518724",
+   "name": "Musée de Castelvecchio",
+   "langs": 14,
+   "why": "doublon de Castelvecchio"
+  },
+  {
+   "qid": "Q1890225",
+   "name": "Bataille de Vérone",
+   "langs": 13,
+   "why": "type non retenu (bataille de vérone)"
+  },
+  {
+   "qid": "Q1547153",
+   "name": "Bataille de Vérone",
+   "langs": 13,
+   "why": "type non retenu (bataille de vérone)"
+  },
+  {
+   "qid": "Q1477572",
+   "name": "Théâtre romain de Vérone",
+   "langs": 12,
+   "why": "doublon de Cathédrale Santa Maria Matricolare de Vérone"
+  },
+  {
+   "qid": "Q1056442",
+   "name": "Église Sainte-Anastasie de Vérone",
+   "langs": 12,
+   "why": "doublon de Cathédrale Santa Maria Matricolare de Vérone"
+  },
+  {
+   "qid": "Q1545288",
+   "name": "Pâques véronaises",
+   "langs": 11,
+   "why": "type non retenu (pâques véronaises)"
+  },
+  {
+   "qid": "Q908640",
+   "name": "Gare de Vérone-Porta-Nuova",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire italienne | gare de vérone-porta-nuova)"
+  },
+  {
+   "qid": "Q3908725",
+   "name": "Porta Leoni",
+   "langs": 10,
+   "why": "type non retenu (porta leoni)"
+  },
+  {
+   "qid": "Q2219615",
+   "name": "Bataille de Santa Lucia",
+   "langs": 10,
+   "why": "type non retenu (bataille de la première guerre d'indépendance italienne | ba)"
+  },
+  {
+   "qid": "Q4263465",
+   "name": "Siège de Vérone",
+   "langs": 9,
+   "why": "type non retenu (541 | siège de vérone)"
+  },
+  {
+   "qid": "Q3890381",
+   "name": "Palais Maffei",
+   "langs": 9,
+   "why": "doublon de Piazza delle Erbe"
+  },
+  {
+   "qid": "Q2253540",
+   "name": "Tombeaux des Scaligeri",
+   "langs": 8,
+   "why": "type non retenu (ensemble funéraire monumental | tombeaux des scaligeri)"
+  },
+  {
+   "qid": "Q1066627",
+   "name": "Piazza dei Signori",
+   "langs": 8,
+   "why": "doublon de Piazza delle Erbe"
+  },
+  {
+   "qid": "Q3908758",
+   "name": "Porta Palio",
+   "langs": 7,
+   "why": "type non retenu (porta palio)"
+  },
+  {
+   "qid": "Q674831",
+   "name": "Porta Nuova",
+   "langs": 7,
+   "why": "type non retenu (porta nuova)"
+  },
+  {
+   "qid": "Q2890355",
+   "name": "Bataille de Vérone",
+   "langs": 6,
+   "why": "type non retenu (bataille de 1805 | bataille de vérone)"
+  },
+  {
+   "qid": "Q2901256",
+   "name": "Biblioteca capitolare",
+   "langs": 6,
+   "why": "type non retenu (biblioteca capitolare)"
+  },
+  {
+   "qid": "Q3639573",
+   "name": "Bibliothèque municipale de Vérone",
+   "langs": 6,
+   "why": "type non retenu (bibliothèque municipale de vérone)"
+  },
+  {
+   "qid": "Q4872661",
+   "name": "Bataille de Vérone",
+   "langs": 6,
+   "why": "type non retenu (guerre de la révolution française | bataille de vérone)"
+  },
+  {
+   "qid": "Q3672797",
+   "name": "Église Sant'Eufemia de Vérone",
+   "langs": 6,
+   "why": "doublon de Synagogue de Vérone"
+  }
+ ]
+}

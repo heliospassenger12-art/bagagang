@@ -129,26 +129,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1377229",
-   "name": "Observatoire européen de l'audiovisuel",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.5918,
-   "lon": 7.77009,
-   "langs": 13,
-   "stars": 2,
-   "type": "organisme international | observatoire européen de l'audiovisuel",
-   "wikidataDescription": "organisme international dans le secteur audiovisuel fondée en 1992",
-   "frwiki": "Observatoire européen de l'audiovisuel",
-   "image": "Observatoire européen de l'audiovisuel-Strasbourg.jpg",
-   "description": "L'Observatoire européen de l'audiovisuel (OEA) fait partie du Conseil de l'Europe Cette organisation européenne collectionne, traite et distribue des informations sur le secteur audiovisual. Créé en 1992, elle a son siège à Strasbourg, France.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q1561438",
    "name": "Palais Rohan",
    "kind": "monument",
@@ -522,6 +502,12 @@
    "name": "Tournoi de tennis de Strasbourg",
    "langs": 13,
    "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
+  },
+  {
+   "qid": "Q1377229",
+   "name": "Observatoire européen de l'audiovisuel",
+   "langs": 13,
+   "why": "relu à la main : organisation, pas un lieu"
   },
   {
    "qid": "Q3338708",

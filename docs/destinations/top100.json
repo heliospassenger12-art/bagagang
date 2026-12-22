@@ -58,7 +58,7 @@
     {"rank": 55, "batch": 6, "name": "Turin", "country": "IT", "wiki": "Turin", "key": "turin", "aliases": ["turin", "torino"], "tz": "Europe/Rome", "radiusKm": 8, "minLangs": 8},
     {"rank": 56, "batch": 6, "name": "Vérone", "country": "IT", "wiki": "Vérone", "key": "verona", "aliases": ["verone", "verona"], "tz": "Europe/Rome", "radiusKm": 6, "minLangs": 6},
     {"rank": 57, "batch": 1.5, "name": "Pise", "country": "IT", "wiki": "Pise", "key": "pisa", "aliases": ["pise", "pisa"], "tz": "Europe/Rome", "radiusKm": 6, "minLangs": 5},
-    {"rank": 58, "batch": 6, "name": "Côte amalfitaine", "country": "IT", "wiki": "Amalfi", "key": "amalfi-coast", "aliases": ["cote amalfitaine", "amalfi", "positano", "sorrente", "sorrento", "ravello"], "tz": "Europe/Rome", "radiusKm": 25, "minLangs": 5},
+    {"rank": 58, "batch": 6, "name": "Côte amalfitaine", "country": "IT", "wiki": "Amalfi (Italie)", "key": "amalfi-coast", "aliases": ["cote amalfitaine", "amalfi", "positano", "sorrente", "sorrento", "ravello"], "tz": "Europe/Rome", "radiusKm": 25, "minLangs": 5},
     {"rank": 59, "batch": 6, "name": "Cinque Terre", "country": "IT", "wiki": "Cinque Terre", "key": "cinque-terre", "aliases": ["cinque terre", "vernazza", "manarola", "riomaggiore", "monterosso"], "tz": "Europe/Rome", "radiusKm": 15, "minLangs": 4},
     {"rank": 60, "batch": 6, "name": "Palerme", "country": "IT", "wiki": "Palerme", "key": "palermo", "aliases": ["palerme", "palermo"], "tz": "Europe/Rome", "radiusKm": 10, "minLangs": 6},
     {"rank": 61, "batch": 7, "name": "Grenade", "country": "ES", "wiki": "Grenade (Espagne)", "key": "granada", "aliases": ["grenade", "granada"], "tz": "Europe/Madrid", "radiusKm": 6, "minLangs": 6},

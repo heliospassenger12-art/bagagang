@@ -1,0 +1,759 @@
+{
+ "key": "palermo",
+ "name": "Palerme",
+ "aliases": [
+  "palerme",
+  "palermo"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  38.1167,
+  13.3667
+ ],
+ "wikidata": "Q2656",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q28500",
+   "name": "Stade Renzo-Barbera",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 38.15277,
+   "lon": 13.34228,
+   "langs": 43,
+   "stars": 3,
+   "type": "stade de football italien | stade renzo-barbera",
+   "wikidataDescription": "stade de football italien",
+   "frwiki": "Stade Renzo-Barbera",
+   "image": "Palermo FC v US Cremonese, 26 December 2023 01.jpg",
+   "description": "Le stade Renzo-Barbera (en italien, Stadio Renzo Barbera) est un stade situé à Palerme en Italie. Il fut ouvert en 1932, et offre une capacité de 36 349 places.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1478407",
+   "name": "Cathédrale de Palerme",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.11444,
+   "lon": 13.35611,
+   "langs": 35,
+   "stars": 3,
+   "type": "église italienne | cathédrale de palerme",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Cathédrale de Palerme",
+   "image": "Cattedrale di Palermo. - panoramio.jpg",
+   "description": "La cathédrale de Palerme (italien : Duomo di Palermo, sicilien : Catidrali di Palermu), dans sa forme longue basilique cathédrale primatiale métropolitaine de l'Assomption-de-la-Vierge-Marie (Basilica Cattedrale Metropolitana Primaziale della Santa Vergine…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1303856",
+   "name": "Cathédrale de Monreale",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.08167,
+   "lon": 13.29194,
+   "langs": 32,
+   "stars": 3,
+   "type": "édifice religieux | cathédrale de monreale",
+   "wikidataDescription": "édifice religieux à Monreale, Sicile",
+   "frwiki": "Cathédrale de Monreale",
+   "image": "Monreale Cathedral exterior BW 2012-10-09 10-23-10.jpg",
+   "description": "La cathédrale de Monreale sous le vocable de Sainte-Marie-la-Nouvelle (en italien : cattedrale di Santa Maria Nuova) de Monreale est le siège de l'archidiocèse de Monreale en Sicile et l'église principale de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1034853",
+   "name": "Chapelle palatine de Palerme",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.11053,
+   "lon": 13.35366,
+   "langs": 26,
+   "stars": 2,
+   "type": "église italienne | chapelle palatine de palerme",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Chapelle palatine de Palerme",
+   "image": "Cappella Palatina, Palermo. Vista dell'interno e abside.jpg",
+   "description": "La chapelle palatine de Palerme est une chapelle catholique édifiée à l'intérieur du palais des Normands, dans la ville sicilienne de Palerme. Elle est dédiée aux saints Pierre et Paul.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q261439",
+   "name": "Teatro Massimo Vittorio Emanuele",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 38.12028,
+   "lon": 13.35722,
+   "langs": 26,
+   "stars": 2,
+   "type": "salle d'opéra | teatro massimo vittorio emanuele",
+   "wikidataDescription": "salle d'opéra à Palerme, Italie",
+   "frwiki": "Teatro Massimo Vittorio Emanuele",
+   "image": "Il Teatro Massimo di Palermo.jpg",
+   "description": "Le Teatro Massimo Vittorio Emanuele est un opéra de Palerme en Sicile, la plus vaste maison d'opéra d'Italie devant La Fenice, le Teatro Regio, l'Opéra de Rome, et un des plus grands d'Europe de cette époque, devant par exemple le Staatsoper de Vienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1644597",
+   "name": "Église de la Martorana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.11483,
+   "lon": 13.36294,
+   "langs": 26,
+   "stars": 2,
+   "type": "édifice religieux italien | église de la martorana",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Église de la Martorana",
+   "image": "Palermo-Martorana-bjs.jpg",
+   "description": "L'église de la Martorana, appelée aussi Santa Maria dell'Ammiraglio (Sainte-Marie-de-l'Amiral), située à Palerme sur la place Bellini, est une église en croix grecque qui connut des transformations importantes aux XIIIe et XIVe siècles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1473825",
+   "name": "Palais des Normands",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11139,
+   "lon": 13.35306,
+   "langs": 24,
+   "stars": 2,
+   "type": "édifice de palerme | palais des normands",
+   "wikidataDescription": "édifice de Palerme en Italie",
+   "frwiki": "Palais des Normands",
+   "image": "Palais des Normands.jpg",
+   "description": "Le palais des Normands (Palazzo dei Normanni en italien, Palazzu di li Nurmanni en sicilien) ou Palais royal est un édifice de Palerme, situé place de l'Indépendance, qui fut tour à tour forteresse punique, fort romain, château des émirs arabes, résidence…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1728834",
+   "name": "Catacombes des Capucins",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.11167,
+   "lon": 13.33917,
+   "langs": 21,
+   "stars": 2,
+   "type": "cimetière des catacombes de l'église des moines capucins | catacombes des capucins",
+   "wikidataDescription": "cimetière des catacombes de l'église des moines capucins",
+   "frwiki": "Catacombes des Capucins",
+   "image": "Professionalists' Corridor.jpg",
+   "description": "Les catacombes des Capucins sont situées à Palerme, en Sicile, et abritent des corps ayant fait l'objet d'une momification.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1665695",
+   "name": "Quattro Canti",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11568,
+   "lon": 13.36149,
+   "langs": 18,
+   "stars": 2,
+   "type": "place de style baroque | quattro canti",
+   "wikidataDescription": "place de style baroque à Palerme (Italie)",
+   "frwiki": "Quattro Canti",
+   "image": "Palermo 0613 2013.jpg",
+   "description": "Les Quattro Canti (dont le nom officiel est Piazza Villena ou Vigliena) est une place monumentale de style baroque au centre de la vieille ville de Palerme. La place est de forme octogonale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1000054",
+   "name": "Palais de la Zisa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11667,
+   "lon": 13.34111,
+   "langs": 17,
+   "stars": 2,
+   "type": "palais de la zisa",
+   "wikidataDescription": "",
+   "frwiki": "Palais de la Zisa",
+   "image": "La Zisa (Palermo)-msu-1093.jpg",
+   "description": "Le palais de la Zisa ou la Zisa est un château de la seconde moitié du XIIe siècle, situé dans la partie ouest de Palerme, en Sicile. Depuis 1991, la Zisa abrite le Musée d'art islamique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q352845",
+   "name": "Grotte de l'Addaura",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.1875,
+   "lon": 13.35222,
+   "langs": 13,
+   "stars": 2,
+   "type": "complexe de trois grottes | grotte de l'addaura",
+   "wikidataDescription": "complexe de trois grottes sur le Monte Pellegrino en Sicile, Italie",
+   "frwiki": "Grotte de l'Addaura",
+   "image": "Palermo-Museo-Archeologico-bjs-11.jpg",
+   "description": "Les grottes de l'Addaura sont un ensemble de quatre grottes et abris naturels situés sur le versant nord du mont Pellegrino, près du village d'Addaura, dans la commune de Palerme, en Sicile.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q17266053",
+   "name": "Palais Natoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11472,
+   "lon": 13.35894,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment historique italien | palais natoli",
+   "wikidataDescription": "bâtiment historique italien",
+   "frwiki": "Palais Natoli",
+   "image": "Palazzo Natoli.jpg",
+   "description": "Le palais Natoli (en italien, Palazzo Natoli) est un palais baroque du XVIIIe siècle situé dans le centre historique de Palerme, en Italie, donnant sur la rue S.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1478356",
+   "name": "Teatro Politeama",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 38.125,
+   "lon": 13.35667,
+   "langs": 13,
+   "stars": 2,
+   "type": "théâtre | teatro politeama",
+   "wikidataDescription": "théâtre à Palerme, Italie",
+   "frwiki": "Teatro Politeama (Palerme)",
+   "image": "Palermo Teatro Politeama BW 2012-10-09 16-44-27.jpg",
+   "description": "Le Teatro Politeama de Palerme est une salle d'opéra conçue par l'architecte et ingénieur Giuseppe Damiani Almeyda.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q654981",
+   "name": "Église du Gesù de Palerme",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.11292,
+   "lon": 13.36166,
+   "langs": 13,
+   "stars": 2,
+   "type": "église italienne | église du gesù de palerme",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Église du Gesù de Palerme",
+   "image": "Lo Spasimo (Palermo) msu2017-0344.jpg",
+   "description": "L’église du Gesù est la plus importante église baroque de Palerme, en Sicile (Italie). Construite au début du XVIIe siècle, comme église de la maison professe des jésuites, elle fait partie du patrimoine artistique de la Sicile depuis 1892.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q532823",
+   "name": "Palais de la Cuba",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.10778,
+   "lon": 13.3425,
+   "langs": 12,
+   "stars": 2,
+   "type": "palais de la cuba",
+   "wikidataDescription": "",
+   "frwiki": "Palais de la Cuba",
+   "image": "Cuba front palermo.jpeg",
+   "description": "La Cuba Sottana, le château de Cuba, ou plus simplement, la Cuba, est un pavillon de repos, à l’origine à l’intérieur de l’un des Sollazzi Regi des rois normands de Sicile, qui se trouve à Palerme à l’intérieur du quartier homonyme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954237",
+   "name": "Musée archéologique régional Antonino-Salinas",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.1208,
+   "lon": 13.3605,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée italien | musée archéologique régional antonino-salinas",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée archéologique régional Antonino-Salinas",
+   "image": "Palermo-Museo-Archeologico-bjs-01.jpg",
+   "description": "Le Musée archéologique régional Antonino-Salinas (en italien : Museo archeologico regionale Antonino Salinas) est un musée situé à Palerme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1255652",
+   "name": "Palais Abatellis",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.11667,
+   "lon": 13.37111,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée italien | palais abatellis",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Palais Abatellis",
+   "image": "Palermo-Palazzo-Abatellis-bjs2007-01.jpg",
+   "description": "Le palais Abatellis, également connu sous le nom de palais Patella, est situé en Sicile, à Palerme. Il se trouve dans la via Alloro, artère principale du quartier de la Kalsa, à proximité du port.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q894656",
+   "name": "Jardin botanique de Palerme",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 38.1125,
+   "lon": 13.3725,
+   "langs": 9,
+   "stars": 2,
+   "type": "jardin italien | jardin botanique de palerme",
+   "wikidataDescription": "jardin italien",
+   "frwiki": "Jardin botanique de Palerme",
+   "image": "Orto botanico palermo.jpg",
+   "description": "Le Jardin botanique de Palerme (Orto botanico di Palermo) situé à Palerme (Sicile) est une institution du département de botanique de l'université de Palerme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2047508",
+   "name": "Palais chinois de Palerme",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.16655,
+   "lon": 13.33037,
+   "langs": 9,
+   "stars": 2,
+   "type": "bâtiment de palerme | palais chinois de palerme",
+   "wikidataDescription": "bâtiment de Palerme, Italie",
+   "frwiki": "Palais chinois de Palerme",
+   "image": "Palazzina cinese 0001.JPG",
+   "description": "La Casina Cinese de Palerme, communément appelée Palazzina Cinese, est une ancienne résidence royale des Bourbons des Deux-Siciles, située en bordure du Parco della Favorita, en bordure de la réserve de Monte Pellegrino.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2047539",
+   "name": "Palais Comitini",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11265,
+   "lon": 13.36308,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais baroque de palerme | palais comitini",
+   "wikidataDescription": "palais baroque de Palerme",
+   "frwiki": "Palais Comitini",
+   "image": "Palazzo Gravina di Comitini.JPG",
+   "description": "Le palais Comitini, de son nom complet Palazzo Gravina di Comitini, est un palais baroque de Palerme. Il est situé dans la rue centrale Via Maqueda et est le siège officiel de la ville métropolitaine de Palerme (l'ancienne province de Palerme).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1421391",
+   "name": "Palais Riso",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.11518,
+   "lon": 13.35994,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée italien | palais riso",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Palais Riso",
+   "image": "Palazzo Blemonte Riso.jpg",
+   "description": "Le palais Riso, ou RISO, Museo d'Arte Contemporanea della Sicilia (RISO, musée d'Art contemporain de la Sicile, également connu sous le nom de palais Belmonte Riso), est un musée d'art contemporain régional situé sur l'ancien Corso Vittorio Emanuele, à…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2047617",
+   "name": "Palais Sclafani",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.11246,
+   "lon": 13.35678,
+   "langs": 6,
+   "stars": 2,
+   "type": "palais sclafani",
+   "wikidataDescription": "",
+   "frwiki": "Palais Sclafani",
+   "image": "Palermo-Palazzo-Sclafani-bjs-01.jpg",
+   "description": "Le palais Sclafani, situé Piazza della Vittoria à Palerme, et bénéficiant d'une position privilégiée, proche du palais des Normands, a été construit en 1330 par le seigneur féodal Matteo Sclafani, en concurrence avec le palais Chiaramonte que son…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q16227",
+   "name": "Province de Palerme",
+   "langs": 75,
+   "why": "type non retenu (ancienne province de sicile | province de palerme)"
+  },
+  {
+   "qid": "Q207448",
+   "name": "Monreale",
+   "langs": 63,
+   "why": "type non retenu (commune italienne | monreale)"
+  },
+  {
+   "qid": "Q4971",
+   "name": "Villabate",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | villabate)"
+  },
+  {
+   "qid": "Q443740",
+   "name": "Altofonte",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | altofonte)"
+  },
+  {
+   "qid": "Q490936",
+   "name": "Belmonte Mezzagno",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | belmonte mezzagno)"
+  },
+  {
+   "qid": "Q497078",
+   "name": "Ficarazzi",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | ficarazzi)"
+  },
+  {
+   "qid": "Q20795016",
+   "name": "Ville métropolitaine de Palerme",
+   "langs": 45,
+   "why": "type non retenu (ville métropolitaine de palerme)"
+  },
+  {
+   "qid": "Q20963672",
+   "name": "Palerme arabo-normande et les cathédrales de Cefalú et Monreale",
+   "langs": 23,
+   "why": "type non retenu (site unesco | palerme arabo-normande et les cathédrales de c)"
+  },
+  {
+   "qid": "Q2066497",
+   "name": "Église Saint-Catalde de Palerme",
+   "langs": 22,
+   "why": "doublon de Église de la Martorana"
+  },
+  {
+   "qid": "Q745359",
+   "name": "Église Saint-Jean-des-Ermites de Palerme",
+   "langs": 21,
+   "why": "doublon de Chapelle palatine de Palerme"
+  },
+  {
+   "qid": "Q1476126",
+   "name": "Bataille de Panormus",
+   "langs": 18,
+   "why": "type non retenu (bataille de panormus)"
+  },
+  {
+   "qid": "Q1082173",
+   "name": "Mondello",
+   "langs": 16,
+   "why": "type non retenu (hameau | mondello)"
+  },
+  {
+   "qid": "Q731916",
+   "name": "Mont Pellegrino",
+   "langs": 15,
+   "why": "type non retenu (mont pellegrino)"
+  },
+  {
+   "qid": "Q120194462",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 15,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q801315",
+   "name": "Gare de Palerme-Centrale",
+   "langs": 13,
+   "why": "type non retenu (gare ferroviaire italienne | gare de palerme-centrale)"
+  },
+  {
+   "qid": "Q126925640",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q645186",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q13533331",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q65050430",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q97175703",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q111211955",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3886764",
+   "name": "Observatoire astronomique de Palerme",
+   "langs": 12,
+   "why": "doublon de Cathédrale de Palerme"
+  },
+  {
+   "qid": "Q972315",
+   "name": "Piazza Pretoria",
+   "langs": 12,
+   "why": "doublon de Quattro Canti"
+  },
+  {
+   "qid": "Q299651",
+   "name": "Tournoi de tennis de Sicile",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de sicile)"
+  },
+  {
+   "qid": "Q717322",
+   "name": "Bataille de Palerme",
+   "langs": 11,
+   "why": "type non retenu (bataille navale | bataille de palerme)"
+  },
+  {
+   "qid": "Q1637532",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q1667910",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q107463100",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q588036",
+   "name": "Palazzo Pretorio",
+   "langs": 11,
+   "why": "type non retenu (siège de la municipalité de palerme | palazzo pretorio)"
+  },
+  {
+   "qid": "Q1511722",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 10,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q2282338",
+   "name": "Tribunali",
+   "langs": 10,
+   "why": "type non retenu (tribunali)"
+  },
+  {
+   "qid": "Q2047529",
+   "name": "Palazzo Chiaramonte Steri",
+   "langs": 10,
+   "why": "type non retenu (palazzo chiaramonte steri)"
+  },
+  {
+   "qid": "Q3975763",
+   "name": "Attentat de la via D'Amelio",
+   "langs": 10,
+   "why": "type non retenu (attentat de la via d'amelio)"
+  },
+  {
+   "qid": "Q657847",
+   "name": "Porta Nuova",
+   "langs": 10,
+   "why": "type non retenu (porta nuova)"
+  },
+  {
+   "qid": "Q1574291",
+   "name": "Porta Felice",
+   "langs": 10,
+   "why": "type non retenu (porta felice)"
+  },
+  {
+   "qid": "Q1435817",
+   "name": "Fontana Pretoria",
+   "langs": 10,
+   "why": "doublon de Quattro Canti"
+  },
+  {
+   "qid": "Q2972191",
+   "name": "Ciaculli",
+   "langs": 9,
+   "why": "type non retenu (hameau italien | ciaculli)"
+  },
+  {
+   "qid": "Q3800160",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 8,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q18745372",
+   "name": "Prise de Palerme",
+   "langs": 8,
+   "why": "type non retenu (535 | prise de palerme)"
+  },
+  {
+   "qid": "Q3153429",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 7,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q1048829",
+   "name": "Castello a Mare",
+   "langs": 7,
+   "why": "type non retenu (castello a mare)"
+  },
+  {
+   "qid": "Q3902293",
+   "name": "Piazza San Domenico",
+   "langs": 7,
+   "why": "type non retenu (piazza san domenico)"
+  },
+  {
+   "qid": "Q3153419",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153422",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153423",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153424",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153425",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153426",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153427",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q3153428",
+   "name": "Tournoi de tennis de Palerme",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de palerme)"
+  },
+  {
+   "qid": "Q775878",
+   "name": "Parco della Favorita",
+   "langs": 6,
+   "why": "type non retenu (espace vert de palerme | parco della favorita)"
+  },
+  {
+   "qid": "Q3909260",
+   "name": "Port de Palerme",
+   "langs": 6,
+   "why": "type non retenu (port de palerme)"
+  }
+ ]
+}

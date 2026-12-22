@@ -1,0 +1,448 @@
+{
+ "key": "granada",
+ "name": "Grenade",
+ "aliases": [
+  "grenade",
+  "granada"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  37.1781,
+  -3.6008
+ ],
+ "wikidata": "Q8810",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q47476",
+   "name": "Alhambra",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.17687,
+   "lon": -3.58988,
+   "langs": 91,
+   "stars": 5,
+   "type": "château fort espagnol | alhambra",
+   "wikidataDescription": "château fort espagnol situé dans Grenade",
+   "frwiki": "Alhambra (Grenade)",
+   "image": "Dawn Charles V Palace Alhambra Granada Andalusia Spain.jpg",
+   "description": "L'Alhambra (de l'arabe Al-Hamrâ - الحَمْراء) de Grenade en Andalousie est un ensemble palatial constituant l'un des monuments majeurs de l'architecture arabo-musulmane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q525811",
+   "name": "Généralife",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.17694,
+   "lon": -3.58528,
+   "langs": 46,
+   "stars": 3,
+   "type": "palais d'été des princes nasrides | généralife",
+   "wikidataDescription": "palais d'été des princes Nasrides, Alhambra, Grenade",
+   "frwiki": "Généralife",
+   "image": "Vue du generalife.JPG",
+   "description": "Le Généralife (en arabe : جنان العريف, lit. Jardin de l'architecte) est le palais d'été des princes nasrides dans l'Alhambra de Grenade.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5419362",
+   "name": "Cathédrale de l'Incarnation de Grenade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.176,
+   "lon": -3.599,
+   "langs": 31,
+   "stars": 3,
+   "type": "cathédrale catholique | cathédrale de l'incarnation de grenade",
+   "wikidataDescription": "cathédrale catholique",
+   "frwiki": "Cathédrale de l'Incarnation de Grenade",
+   "image": "Afueras de la Catedral.jpg",
+   "description": "La cathédrale de l'Incarnation de Grenade est un édifice de la Renaissance, bâti à partir du XVIe siècle dans la ville espagnole de Grenade, en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2452989",
+   "name": "Porte d'Elvira",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.18214,
+   "lon": -3.59962,
+   "langs": 12,
+   "stars": 2,
+   "type": "monument de grenade | porte d'elvira",
+   "wikidataDescription": "monument de Grenade",
+   "frwiki": "Porte d'Elvira",
+   "image": "Puerta de Elvira 02.JPG",
+   "description": "La porte d'Elvira (en espagnol : Puerta de Elvira) est une arche monumentale située à Grenade, en Andalousie (Espagne). Elle a été déclarée Bien de Interés Cultural en 1896. Elvira était le nom de la ville de Grenade avant l'arrivée des Maures.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2961287",
+   "name": "Chartreuse de Grenade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.19193,
+   "lon": -3.59943,
+   "langs": 11,
+   "stars": 2,
+   "type": "monastère de l'ordre chartreux | chartreuse de grenade",
+   "wikidataDescription": "monastère de l'ordre chartreux à Grenade",
+   "frwiki": "Chartreuse de Grenade",
+   "image": "Monasterio de la Cartuja Granada.jpg",
+   "description": "La chartreuse de Grenade, placée sous le vocable de Notre Dame de l'Assomption, est un ancien monastère de chartreux sis à Grenade, en Espagne. La chartreuse a été fondée au XVIe siècle et construite en style baroque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q97604504",
+   "name": "Basilique Saint-Jean-de-Dieu de Grenade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.18025,
+   "lon": -3.60335,
+   "langs": 9,
+   "stars": 2,
+   "type": "basilique | basilique saint-jean-de-dieu de grenade",
+   "wikidataDescription": "basilique à Grenade en Andalousie",
+   "frwiki": "Basilique Saint-Jean-de-Dieu de Grenade",
+   "image": "Basílica de San Juan de Dios de frente.jpg",
+   "description": "La basilique Saint-Jean-de-Dieu (en espagnol : basílica de San Juan de Dios) est une basilique de la ville espagnole de Grenade en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1955435",
+   "name": "Monastère royal de San Jerónimo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.17911,
+   "lon": -3.60438,
+   "langs": 8,
+   "stars": 2,
+   "type": "monastère | monastère royal de san jerónimo",
+   "wikidataDescription": "monastère à Grenade",
+   "frwiki": "Monastère royal de San Jerónimo (Grenade)",
+   "image": "Iglesia de San Jerónimo vista desde parque.jpg",
+   "description": "Le monastère royal de San Jerónimo de Grenade est un édifice religieux de la Renaissance formé par l'église et le monastère situé dans la ville espagnole de Grenade, en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6012246",
+   "name": "Mosquée de Grenade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.18142,
+   "lon": -3.592,
+   "langs": 8,
+   "stars": 2,
+   "type": "mosquée de grenade",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée de Grenade",
+   "image": "Aa mosque moske albaicin 2016.jpg",
+   "description": "La mosquée de Grenade (en espagnol : Mezquita de Granada) est une mosquée située à Grenade, en Andalousie, Espagne. Il s'agit de la première mosquée édifiée à Grenade depuis la Reconquista.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5904202",
+   "name": "Huerta de San Vicente",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.17048,
+   "lon": -3.60933,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée de grenade | huerta de san vicente",
+   "wikidataDescription": "musée de Grenade, Espagne",
+   "frwiki": "Huerta de San Vicente",
+   "image": "Huerta de San Vicente.jpg",
+   "description": "La Casa-Museo de Federico García Lorca, populairement connue sous le nom de Huerta de San Vicente, est la résidence d'été de la famille García Lorca, de 1926 à 1936, jusqu'à l'assassinat du poète pendant les premières semaines de la guerre d'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q30621860",
+   "name": "Palacio de los Olvidados",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.1785,
+   "lon": -3.5938,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | palacio de los olvidados",
+   "wikidataDescription": "Musée à Grenade, en Andalousie",
+   "frwiki": "Palacio de los Olvidados",
+   "image": "Palacio de los Olvidados en Granada 01 (cropped).jpg",
+   "description": "Le Palacio de los Olvidados (Palais des Oubliés) est un musée, ouvert en 2014 et situé à Grenade, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2403860",
+   "name": "Palais Castril",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.17895,
+   "lon": -3.59148,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais castril",
+   "wikidataDescription": "",
+   "frwiki": "Palais Castril",
+   "image": "Museo Arqueologico de la Alhambra..JPG",
+   "description": "Le palais Castril (également Casa de Castril) est un palais de style Renaissance situé à Sacromonte, un quartier de la ville espagnole de Grenade en Andalousie. Aujourd'hui, il abrite le Musée Archéologique de Grenade.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q727101",
+   "name": "Palais de Dar al-Horra",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.18163,
+   "lon": -3.59637,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais nasride | palais de dar al-horra",
+   "wikidataDescription": "palais nasride situé à Grenade, en Espagne",
+   "frwiki": "Palais de Dar al-Horra",
+   "image": "Albaicin walls DSCF1902.jpg",
+   "description": "Dar al-Horra est un palais nasride situé à Grenade en Espagne, construit au XVe siècle par le sultan Abu al-Hasan Ali (El viejo) en faveur de sa première femme Aïcha al-Horra, expulsée de l'Alhambra.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3895888",
+   "name": "Porte des Grenades",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.17583,
+   "lon": -3.59306,
+   "langs": 7,
+   "stars": 2,
+   "type": "porte des grenades",
+   "wikidataDescription": "",
+   "frwiki": "Porte des Grenades",
+   "image": "Puerta de las Granadas (Granada).jpg",
+   "description": "La puerta de las Granadas (littéralement, Porte des Grenades) ou arco de las Granades est la porte historique la plus populaire pour accéder au Bois de l'Alhambra autour du palais de l'Alhambra, dans la ville de Grenade, en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5654672",
+   "name": "Abbaye du Sacromonte",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.18282,
+   "lon": -3.5772,
+   "langs": 6,
+   "stars": 2,
+   "type": "abbaye du sacromonte",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye du Sacromonte",
+   "image": "Abadía del Sacromonte III.JPG",
+   "description": "L'abbaye du Sacromonte est une ancienne abbaye du XVIIe siècle, aujourd'hui résidence de chanoines, paroisse et musée ecclésiastique, située dans le quartier collinaire du Sacromonte au nord-est de la ville andalouse de Grenade.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q583032",
+   "name": "Maracena",
+   "langs": 52,
+   "why": "type non retenu (commune espagnole | maracena)"
+  },
+  {
+   "qid": "Q618377",
+   "name": "Vegas del Genil",
+   "langs": 47,
+   "why": "type non retenu (commune espagnole | vegas del genil)"
+  },
+  {
+   "qid": "Q558134",
+   "name": "Churriana de la Vega",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | churriana de la vega)"
+  },
+  {
+   "qid": "Q555126",
+   "name": "Cenes de la Vega",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | cenes de la vega)"
+  },
+  {
+   "qid": "Q554805",
+   "name": "Cájar",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | cájar)"
+  },
+  {
+   "qid": "Q575653",
+   "name": "Huétor Vega",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | huétor vega)"
+  },
+  {
+   "qid": "Q1751788",
+   "name": "Jun",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | jun)"
+  },
+  {
+   "qid": "Q615266",
+   "name": "Pulianas",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | pulianas)"
+  },
+  {
+   "qid": "Q576339",
+   "name": "Albaicín de Grenade",
+   "langs": 41,
+   "why": "type non retenu (quartier de grenade | albaicín de grenade)"
+  },
+  {
+   "qid": "Q429192",
+   "name": "Chapelle royale",
+   "langs": 21,
+   "why": "doublon de Cathédrale de l'Incarnation de Grenade"
+  },
+  {
+   "qid": "Q2628400",
+   "name": "Universiade d'hiver de 2017",
+   "langs": 19,
+   "why": "type non retenu (universiade d'hiver de 2017)"
+  },
+  {
+   "qid": "Q2419226",
+   "name": "Universiade d'hiver de 2015",
+   "langs": 18,
+   "why": "type non retenu (universiade d'hiver de 2015)"
+  },
+  {
+   "qid": "Q2046808",
+   "name": "Palais de Charles Quint",
+   "langs": 17,
+   "why": "doublon de Alhambra"
+  },
+  {
+   "qid": "Q1116489",
+   "name": "Vega de Granada",
+   "langs": 15,
+   "why": "type non retenu (comarque de la province de grenade | vega de granada)"
+  },
+  {
+   "qid": "Q14150415",
+   "name": "Prise de Grenade",
+   "langs": 12,
+   "why": "type non retenu (épisode de la reconquista | prise de grenade)"
+  },
+  {
+   "qid": "Q4270926",
+   "name": "Cour des Lions",
+   "langs": 12,
+   "why": "type non retenu (cour des lions)"
+  },
+  {
+   "qid": "Q3096587",
+   "name": "Gare de Grenade",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de grenade)"
+  },
+  {
+   "qid": "Q4115057",
+   "name": "Palais de la Madraza",
+   "langs": 11,
+   "why": "type non retenu (ancienne école coranique | palais de la madraza)"
+  },
+  {
+   "qid": "Q6594241",
+   "name": "Palacio Municipal de Deportes de Granada",
+   "langs": 10,
+   "why": "type non retenu (palacio municipal de deportes de granada)"
+  },
+  {
+   "qid": "Q954839",
+   "name": "Corral del Carbón",
+   "langs": 9,
+   "why": "type non retenu (corral del carbón)"
+  },
+  {
+   "qid": "Q97603021",
+   "name": "El Bañuelo",
+   "langs": 9,
+   "why": "type non retenu (el bañuelo)"
+  },
+  {
+   "qid": "Q97605864",
+   "name": "Musée des Beaux-Arts de Grenade",
+   "langs": 8,
+   "why": "doublon de Alhambra"
+  },
+  {
+   "qid": "Q5295924",
+   "name": "Alcázar Genil",
+   "langs": 7,
+   "why": "type non retenu (bâtiment historique | alcázar genil)"
+  },
+  {
+   "qid": "Q4785407",
+   "name": "Musée archéologique et ethnologique de Grenade",
+   "langs": 7,
+   "why": "doublon de Mosquée de Grenade"
+  },
+  {
+   "qid": "Q3363819",
+   "name": "Parc Federico-García-Lorca",
+   "langs": 7,
+   "why": "doublon de Huerta de San Vicente"
+  },
+  {
+   "qid": "Q117031957",
+   "name": "Troisième sommet de la Communauté politique européenne",
+   "langs": 6,
+   "why": "type non retenu (sommet | troisième sommet de la communauté politique europée)"
+  }
+ ]
+}
