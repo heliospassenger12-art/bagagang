@@ -67,7 +67,7 @@ qui tournerait DANS la page pourrait se servir de la clé (pas la lire) : d'où 
 mettre le site sur `bagagang.com`, seul sur son adresse. Un voyage resté uniquement sur un
 téléphone ne suit pas forcément vers un nouveau téléphone (les voyages en ligne, si).
 
-## Ajouts du 22 décembre 2026 : la base, deuxième durcissement (PAS ENCORE EN LIGNE)
+## Ajouts du 22 décembre 2026 : la base, deuxième durcissement (appliqué en ligne le 22/12)
 
 Une nouvelle relecture indépendante a prouvé onze faiblesses sur une copie locale de la base. Aucune ne
 permettait de lire les données d'un autre voyage. Les deux plus sérieuses permettaient de **remplir la
@@ -79,9 +79,9 @@ rien pour l'app. Vérifié sur une base neuve ET sur « ancienne base + mise à 
 tests toujours bons, 71 nouveaux tests d'attaque (0 attaque qui passe), 55 tests d'usage normal
 (20 personnes très bavardes, 1 000 photos en un jour, téléphone resté une semaine hors ligne).
 
-**À faire : l'appliquer en ligne** (Supabase > SQL Editor, à une heure calme, lire les messages à la
-fin). Tant que ce n'est pas fait, la base en ligne garde ces faiblesses. Non vérifiable en local, à
-regarder après application : l'envoi d'un avis depuis l'app, le dépôt d'une photo, la synchro.
+Appliqué en ligne le 22 décembre 2026 avec l'accord de la propriétaire. Contrôlé juste après : un avis
+envoyé comme le fait l'app est accepté, un avis qui triche sur la date est refusé. Reste à regarder sur
+téléphone avec un compte : dépôt d'une photo et synchro.
 
 Plafonds posés (par jour) : 2 000 messages ou photos par personne, 50 voyages, 3 000 fichiers,
 10 avis. Limites qui restent : c'est un frein, pas un mur (le poids total des fichiers n'est pas

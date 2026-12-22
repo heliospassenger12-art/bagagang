@@ -112,7 +112,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Sélection CapCut et « Mes papiers » restent sur le téléphone. Base déjà installée : `supabase/mise-a-jour-2026-12-18.sql`
   puis `supabase/mise-a-jour-2026-12-19.sql` (durcissement, voir « Sécurité »).
   `supabase/mise-a-jour-2026-12-22.sql` (plafonds de nombre, avis, fonctions fermées à PUBLIC ; tests
-  `supabase/tests/securite/nuit-2026-12-22-*`) : écrit et testé en local, À APPLIQUER en ligne par la propriétaire.
+  `supabase/tests/securite/nuit-2026-12-22-*`) : appliqué en ligne le 22/12.
   Connecté à un compte, un nouveau voyage ne propose aucun voyageur simulé.
   Tests : `src/services/sync/engine.test.ts` (deux téléphones simulés, `fakeRemote.ts`).
 
