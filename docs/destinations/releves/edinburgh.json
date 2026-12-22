@@ -1,0 +1,730 @@
+{
+ "key": "edinburgh",
+ "name": "Édimbourg",
+ "aliases": [
+  "edimbourg",
+  "edinburgh"
+ ],
+ "tz": "Europe/London",
+ "center": [
+  55.9548,
+  -3.2018
+ ],
+ "wikidata": "Q23436",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q212065",
+   "name": "Château d'Édimbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.9486,
+   "lon": -3.2008,
+   "langs": 57,
+   "stars": 4,
+   "type": "château | château d'édimbourg",
+   "wikidataDescription": "château en Écosse",
+   "frwiki": "Château d'Édimbourg",
+   "image": "Scotland-2016-Aerial-Edinburgh Castle.jpg",
+   "description": "Le château d'Édimbourg (Edinburgh Castle) est un château fort du XIIe siècle, d’Édimbourg en Écosse, au Royaume-Uni, devenu, en partie, un musée classé monument historique A.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q505950",
+   "name": "Palais de Holyrood",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.9525,
+   "lon": -3.1725,
+   "langs": 43,
+   "stars": 3,
+   "type": "résidence officielle du monarque britannique | palais de holyrood",
+   "wikidataDescription": "résidence officielle du monarque britannique en Écosse",
+   "frwiki": "Palais de Holyrood",
+   "image": "Holyrood Palace - aerial - 2025-04-19 01 (cropped).jpg",
+   "description": "Le palais de Holyrood (Palace of Holyroodhouse est le nom anglais. En scots, Haly ruid signifie « Sainte croix ») se situe à Édimbourg en Écosse, dans le bas du Royal Mile, l’artère principale qui relie le palais de Holyrood au château d'Édimbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q942713",
+   "name": "Galerie nationale d'Écosse",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 55.95092,
+   "lon": -3.19567,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art | galerie nationale d'écosse",
+   "wikidataDescription": "musée d'art à Edimbourg",
+   "frwiki": "Galerie nationale d'Écosse",
+   "image": "Edinburgh National Gallery (8595574290).jpg",
+   "description": "La Galerie nationale d'Écosse (en anglais : Scottish National Gallery ; en scots : Scots Naitional Gailerie et en gaélique écossais : Gailearaidh Nàiseanta na h-Alba) est le musée d'art national d'Écosse, situé à Édimbourg et regroupant les collections de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1633842",
+   "name": "Musée national d'Écosse",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 55.94722,
+   "lon": -3.18972,
+   "langs": 31,
+   "stars": 3,
+   "type": "musée national | musée national d'écosse",
+   "wikidataDescription": "musée national à Édimbourg",
+   "frwiki": "Musée national d'Écosse",
+   "image": "Museum of Scotland.jpg",
+   "description": "Le musée national d'Écosse (en anglais : National Museum of Scotland) est créé en 2006 à la suite de la fusion du musée de l'Écosse (ouvert en 1998) consacré à l'histoire, aux antiquités, au peuple et à la culture de l'Écosse et le musée royal (Royal…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1547466",
+   "name": "Cathédrale Saint-Gilles d'Édimbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.94944,
+   "lon": -3.19083,
+   "langs": 29,
+   "stars": 2,
+   "type": "église | cathédrale saint-gilles d'édimbourg",
+   "wikidataDescription": "église à Édimbourg, Écosse (Royaume-Uni)",
+   "frwiki": "Cathédrale Saint-Gilles d'Édimbourg",
+   "image": "St Giles Cathedral - 01.jpg",
+   "description": "La cathédrale Saint-Gilles (en anglais : Saint Giles' Cathedral) est un édifice construit en 1120 et situé sur le Royal Mile, à Édimbourg, en Écosse. Il est considéré comme l'église-mère du presbytérianisme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1529544",
+   "name": "Britannia",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 55.98213,
+   "lon": -3.1773,
+   "langs": 22,
+   "stars": 2,
+   "type": "navire musée britannique | britannia",
+   "wikidataDescription": "navire musée britannique",
+   "frwiki": "Britannia (navire)",
+   "image": "HMY Britannia in the Pool of London for the very last time, 11-97 - geograph.org.uk - 144476.jpg",
+   "description": "Le Britannia est le dernier yacht royal britannique, en service de 1953 à 1997.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1284778",
+   "name": "Zoo d'Édimbourg",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 55.94306,
+   "lon": -3.26806,
+   "langs": 20,
+   "stars": 2,
+   "type": "parc zoologique écossais | zoo d'édimbourg",
+   "wikidataDescription": "parc zoologique écossais",
+   "frwiki": "Zoo d'Édimbourg",
+   "image": "Ez logo.png",
+   "description": "Le zoo d'Édimbourg (en anglais, Edinburgh Zoo, et anciennement connu comme le Scottish National Zoological Park) est parc zoologique écossais à but non lucratif de 33 hectares situé dans la capitale, Édimbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1807521",
+   "name": "Jardin botanique royal d'Édimbourg",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.9656,
+   "lon": -3.20666,
+   "langs": 19,
+   "stars": 2,
+   "type": "institut de recherche | jardin botanique royal d'édimbourg",
+   "wikidataDescription": "institut de recherche au Royaume-Uni",
+   "frwiki": "Jardin botanique royal d'Édimbourg",
+   "image": "Palmhouse.jpg",
+   "description": "Le jardin botanique royal d’Édimbourg ou Royal Botanic Garden Edinburgh est une institution scientifique œuvrant pour l'étude et la conservation des plantes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2441562",
+   "name": "Scottish National Portrait Gallery",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 55.95551,
+   "lon": -3.19361,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée d'art | scottish national portrait gallery",
+   "wikidataDescription": "musée d'art à Edimbourg",
+   "frwiki": "Scottish National Portrait Gallery",
+   "image": "Scottish National Portrait Gallery.jpg",
+   "description": "La Scottish National Portrait Gallery, fondée par le magnat de la presse John Ritchie Findlay en 1889, est un musée d'art sur Queen Street à Édimbourg en Écosse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2746031",
+   "name": "Bâtiment du Parlement écossais",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.95216,
+   "lon": -3.1752,
+   "langs": 17,
+   "stars": 2,
+   "type": "édifice législatif | bâtiment du parlement écossais",
+   "wikidataDescription": "édifice législatif situé à Edimbourg en Écosse au Royaume-Uni",
+   "frwiki": "Bâtiment du Parlement écossais",
+   "image": "Parlement Écosse Édimbourg 5.jpg",
+   "description": "Le bâtiment du Parlement écossais (Scottish Parliament Building en anglais et Pàrlamaid na h-Alba en écossais) est le siège du Parlement écossais à Holyrood dans le centre d'Édimbourg, à proximité du palais de Holyrood.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2502213",
+   "name": "Scott Monument",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.95242,
+   "lon": -3.19328,
+   "langs": 17,
+   "stars": 2,
+   "type": "scott monument",
+   "wikidataDescription": "",
+   "frwiki": "Scott Monument",
+   "image": "Edinburgh Scott Monument.jpg",
+   "description": "Le Scott Monument est un monument de style néogothique situé à Édimbourg en Écosse. Il a été édifié en l'honneur de Walter Scott, grand écrivain né dans la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1144643",
+   "name": "Mosquée centrale d'Édimbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.945,
+   "lon": -3.18611,
+   "langs": 16,
+   "stars": 2,
+   "type": "mosquée | mosquée centrale d'édimbourg",
+   "wikidataDescription": "mosquée en Écosse",
+   "frwiki": "Mosquée centrale d'Édimbourg",
+   "image": "Edinburgh Trip 3.27.2011 075.JPG",
+   "description": "La Mosquée centrale d'Édimbourg est une mosquée située à Édimbourg en Écosse. Elle a été inaugurée en 1998 et a une capacité d'accueil de 1 250 personnes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q432422",
+   "name": "Château de Craigmillar",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.93,
+   "lon": -3.14,
+   "langs": 15,
+   "stars": 2,
+   "type": "château britannique | château de craigmillar",
+   "wikidataDescription": "château britannique",
+   "frwiki": "Château de Craigmillar",
+   "image": "Craigmillar Castle.jpg",
+   "description": "Le château de Craigmillar est un château en ruine se trouvant à Édimbourg, en Écosse. Il est situé à 4,8 km au sud-est du centre-ville, sur une petite colline au sud de la banlieue moderne de Craigmillar.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3106882",
+   "name": "Observatoire royal d'Édimbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.92319,
+   "lon": -3.18788,
+   "langs": 15,
+   "stars": 2,
+   "type": "observatoire royal d'édimbourg",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire royal d'Édimbourg",
+   "image": "Royal Observatory Edinburgh East Tower 2010.jpg",
+   "description": "L'Observatoire royal d'Édimbourg est un observatoire astronomique situé sur la colline de Blackford Hill, au sud de la ville d'Édimbourg, en Écosse. Il est nommé Observatoire Playfair à sa création et se trouvait alors sur la colline Calton Hill.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1889944",
+   "name": "Scottish National Gallery of Modern Art",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 55.9506,
+   "lon": -3.22746,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée | scottish national gallery of modern art",
+   "wikidataDescription": "musée à Edimbourg",
+   "frwiki": "Scottish National Gallery of Modern Art",
+   "image": "Scottish National Gallery of Modern Art, logo.jpg",
+   "description": "La Scottish National Gallery of Modern Art est un musée d'art à Édimbourg, au Royaume-Uni.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2324015",
+   "name": "Cathédrale épiscopalienne Sainte-Marie d'Édimbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.94861,
+   "lon": -3.21611,
+   "langs": 14,
+   "stars": 2,
+   "type": "église britannique | cathédrale épiscopalienne sainte-marie d'édimbourg",
+   "wikidataDescription": "église britannique",
+   "frwiki": "Cathédrale épiscopalienne Sainte-Marie d'Édimbourg",
+   "image": "St Mary's Cathedral, Edinburgh.jpg",
+   "description": "La cathédrale épiscopalienne Sainte-Marie est un édifice religieux qui est la cathédrale de l'Église épiscopalienne écossaise, située dans la ville d'Édimbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q980646",
+   "name": "Princes Street Gardens",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.95005,
+   "lon": -3.20299,
+   "langs": 14,
+   "stars": 2,
+   "type": "parc public du centre d'édimbourg | princes street gardens",
+   "wikidataDescription": "parc public du centre d'Édimbourg, Écosse",
+   "frwiki": "Princes Street Gardens",
+   "image": "Princes Street Gardens, Edinburgh, Scotland (5898462457).jpg",
+   "description": "Princes Street Gardens est un parc public du centre d'Édimbourg (Écosse), situé Princes Street, aux pieds du château d'Édimbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q519072",
+   "name": "Cathédrale catholique romaine Sainte-Marie d'Édimbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.9561,
+   "lon": -3.1877,
+   "langs": 13,
+   "stars": 2,
+   "type": "cathédrale catholique romaine d'édimbourg | cathédrale catholique romaine sainte-marie d'édimbourg",
+   "wikidataDescription": "cathédrale catholique romaine d'Édimbourg, Royaume-Uni",
+   "frwiki": "Cathédrale catholique romaine Sainte-Marie d'Édimbourg",
+   "image": "St Mary's Roman Catholic Cathedral Edinburgh 2.JPG",
+   "description": "La cathédrale catholique romaine Sainte-Marie d'Édimbourg dédiée à Notre-Dame-de-l'Assomption (en anglais : St Mary's Metropolitan Cathedral of Our Lady of the Assumption) est une cathédrale catholique située à Édimbourg, en Écosse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2876448",
+   "name": "Greyfriars Kirkyard",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.947,
+   "lon": -3.19272,
+   "langs": 12,
+   "stars": 2,
+   "type": "cimetière entourant greyfriars kirk | greyfriars kirkyard",
+   "wikidataDescription": "cimetière entourant Greyfriars Kirk près d'Édimbourg en Écosse",
+   "frwiki": "Greyfriars Kirkyard",
+   "image": "Greyfriars Kirkyard, east wall.jpg",
+   "description": "Greyfriars Kirkyard est le cimetière qui entoure l'église Greyfriars Kirk à Édimbourg, en Écosse. Il est situé à l'extrémité sud de la vieille ville (Old Town), à côté de l'école George Heriot.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6974379",
+   "name": "Monument national d'Écosse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.95474,
+   "lon": -3.18191,
+   "langs": 12,
+   "stars": 2,
+   "type": "monument | monument national d'écosse",
+   "wikidataDescription": "monument situé à Édimbourg, en Écosse",
+   "frwiki": "Monument national d'Écosse",
+   "image": "Tourists posing at the National Monument of Scotland.jpg",
+   "description": "Le Monument national d'Écosse, à Édimbourg, est érigé à la mémoire des soldats et des marins écossais qui ont trouvé la mort lors des guerres napoléoniennes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1543570",
+   "name": "Grassmarket",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 55.9475,
+   "lon": -3.19611,
+   "langs": 11,
+   "stars": 2,
+   "type": "marché historique | grassmarket",
+   "wikidataDescription": "marché historique, lieu de rencontres et espace événementiel d'Édimbourd en Écosse",
+   "frwiki": "Grassmarket",
+   "image": "East end of the Grassmarket, Edinburgh (composite).jpg",
+   "description": "Grassmarket est un marché historique, un lieu de rencontres et un espace événementiel situé dans la vieille ville d'Édimbourg en Écosse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4979595",
+   "name": "Bruntsfield Links",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.9395,
+   "lon": -3.2023,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc public | bruntsfield links",
+   "wikidataDescription": "parc public en Écosse",
+   "frwiki": "Bruntsfield Links",
+   "image": "Bruntsfield Links, Edinburgh.jpg",
+   "description": "Bruntsfield Links est un parc public de 14 hectares situé dans le quartier de Bruntsfield à Edimbourg, en Écosse. Il se trouve à 2 km du centre ville sur une colline à 85 mètres d'altitude, au sud ouest de l'espace vert The Meadows.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2969689",
+   "name": "Château de Lauriston",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.97118,
+   "lon": -3.27988,
+   "langs": 8,
+   "stars": 2,
+   "type": "château britannique | château de lauriston",
+   "wikidataDescription": "château britannique",
+   "frwiki": "Château de Lauriston",
+   "image": "LauristonSE.jpg",
+   "description": "Le château de Lauriston est une maison-tour du XVIe siècle à Édimbourg en Écosse, surplombant le Firth of Forth. Le vaste terrain, Lauriston Castle Gardens, est un parc local.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q206171",
+   "name": "Parlement écossais",
+   "langs": 55,
+   "why": "type non retenu (législature dévolue de l'écosse | parlement écossais)"
+  },
+  {
+   "qid": "Q94893",
+   "name": "Rockstar North",
+   "langs": 43,
+   "why": "type non retenu (studio britannique de développement de jeu vidéo | rockstar )"
+  },
+  {
+   "qid": "Q1144606",
+   "name": "Nils Olav",
+   "langs": 39,
+   "why": "type non retenu (manchot royal mascotte et colonel de la garde royale norvégi)"
+  },
+  {
+   "qid": "Q1018540",
+   "name": "Leith",
+   "langs": 33,
+   "why": "type non retenu (quartier portuaire d'édimbourg | leith)"
+  },
+  {
+   "qid": "Q1670994",
+   "name": "Bibliothèque nationale d'Écosse",
+   "langs": 31,
+   "why": "type non retenu (bibliothèque | bibliothèque nationale d'écosse)"
+  },
+  {
+   "qid": "Q712311",
+   "name": "Arthur's Seat",
+   "langs": 29,
+   "why": "type non retenu (montagne britannique | arthur's seat)"
+  },
+  {
+   "qid": "Q117467",
+   "name": "Royal Society of Edinburgh",
+   "langs": 26,
+   "why": "type non retenu (académie des sciences et lettres d’écosse | royal society of)"
+  },
+  {
+   "qid": "Q800716",
+   "name": "Gare d'Édimbourg-Waverley",
+   "langs": 26,
+   "why": "type non retenu (gare ferroviaire britannique | gare d'édimbourg-waverley)"
+  },
+  {
+   "qid": "Q591133",
+   "name": "Old Town",
+   "langs": 26,
+   "why": "type non retenu (quartier de la veille ville d'édimbourg | old town)"
+  },
+  {
+   "qid": "Q590710",
+   "name": "New Town",
+   "langs": 26,
+   "why": "type non retenu (zone centrale d'édimbourg | new town)"
+  },
+  {
+   "qid": "Q1650523",
+   "name": "Parlement d'Écosse",
+   "langs": 25,
+   "why": "type non retenu (parlement du royaume écossais | parlement d'écosse)"
+  },
+  {
+   "qid": "Q852908",
+   "name": "Royal Mile",
+   "langs": 24,
+   "why": "type non retenu (rue | royal mile)"
+  },
+  {
+   "qid": "Q1278116",
+   "name": "Easter Road",
+   "langs": 24,
+   "why": "type non retenu (easter road)"
+  },
+  {
+   "qid": "Q966862",
+   "name": "Abbaye de Holyrood",
+   "langs": 24,
+   "why": "doublon de Palais de Holyrood"
+  },
+  {
+   "qid": "Q1199959",
+   "name": "Calton Hill",
+   "langs": 23,
+   "why": "type non retenu (montagne britannique | calton hill)"
+  },
+  {
+   "qid": "Q1548664",
+   "name": "Princes Street",
+   "langs": 20,
+   "why": "type non retenu (rue d'édimbourg | princes street)"
+  },
+  {
+   "qid": "Q2070445",
+   "name": "Royal Scottish Academy",
+   "langs": 20,
+   "why": "type non retenu (académie nationale d'art d'écosse | royal scottish academy)"
+  },
+  {
+   "qid": "Q1151919",
+   "name": "Festival international d'Édimbourg",
+   "langs": 19,
+   "why": "type non retenu (festival officiel et original des festivals d'édimbourg | fe)"
+  },
+  {
+   "qid": "Q1625364",
+   "name": "Holyrood",
+   "langs": 18,
+   "why": "type non retenu (quartier d'édimbourg | holyrood)"
+  },
+  {
+   "qid": "Q3566668",
+   "name": "Water of Leith",
+   "langs": 17,
+   "why": "type non retenu (rivière de l'écosse | water of leith)"
+  },
+  {
+   "qid": "Q1284748",
+   "name": "Edinburgh Military Tattoo",
+   "langs": 14,
+   "why": "type non retenu (festival annuel de fanfares militaires | edinburgh military )"
+  },
+  {
+   "qid": "Q3399361",
+   "name": "Portobello",
+   "langs": 14,
+   "why": "type non retenu (localité britannique | portobello)"
+  },
+  {
+   "qid": "Q2061784",
+   "name": "Chapelle Sainte-Marguerite d'Édimbourg",
+   "langs": 13,
+   "why": "doublon de Château d'Édimbourg"
+  },
+  {
+   "qid": "Q1141476",
+   "name": "Championnats du monde de cross-country 2008",
+   "langs": 12,
+   "why": "type non retenu (championnats du monde de cross-country 2008)"
+  },
+  {
+   "qid": "Q2591382",
+   "name": "Cramond",
+   "langs": 12,
+   "why": "type non retenu (île britannique | cramond)"
+  },
+  {
+   "qid": "Q2928830",
+   "name": "Bute House",
+   "langs": 12,
+   "why": "type non retenu (résidence officielle du premier ministre d’écosse | bute hou)"
+  },
+  {
+   "qid": "Q2051997",
+   "name": "Galeries nationales d'Écosse",
+   "langs": 12,
+   "why": "type non retenu (structure publique incluant trois musées | galeries national)"
+  },
+  {
+   "qid": "Q3915784",
+   "name": "Blackford Hill",
+   "langs": 12,
+   "why": "type non retenu (montagne britannique | blackford hill)"
+  },
+  {
+   "qid": "Q471958",
+   "name": "Standard Life Aberdeen",
+   "langs": 11,
+   "why": "type non retenu (standard life aberdeen)"
+  },
+  {
+   "qid": "Q1141341",
+   "name": "Championnats d'Europe de cross-country 2003",
+   "langs": 11,
+   "why": "type non retenu (championnats d'europe de cross-country 2003)"
+  },
+  {
+   "qid": "Q2635089",
+   "name": "University of Edinburgh Medical School",
+   "langs": 11,
+   "why": "type non retenu (faculté de médecine de l'université d'édimbourg | university)"
+  },
+  {
+   "qid": "Q3700280",
+   "name": "Balmoral Hotel",
+   "langs": 11,
+   "why": "type non retenu (hôtel d'édimbourg | balmoral hotel)"
+  },
+  {
+   "qid": "Q1084992",
+   "name": "Mary King's Close",
+   "langs": 11,
+   "why": "type non retenu (mary king's close)"
+  },
+  {
+   "qid": "Q1249896",
+   "name": "Cramond",
+   "langs": 10,
+   "why": "type non retenu (village britannique | cramond)"
+  },
+  {
+   "qid": "Q1137768",
+   "name": "Cour du Lord Lyon",
+   "langs": 10,
+   "why": "type non retenu (institution judiciaire écossaise spécialisée | cour du lord )"
+  },
+  {
+   "qid": "Q2640532",
+   "name": "Holyrood Park",
+   "langs": 10,
+   "why": "doublon de Palais de Holyrood"
+  },
+  {
+   "qid": "Q3138439",
+   "name": "Edinburgh North and Leith",
+   "langs": 9,
+   "why": "type non retenu (circonscription britannique | edinburgh north and leith)"
+  },
+  {
+   "qid": "Q1632035",
+   "name": "City Observatory",
+   "langs": 9,
+   "why": "type non retenu (ancien observatoire astronomique | city observatory)"
+  },
+  {
+   "qid": "Q7592399",
+   "name": "St Andrew's House",
+   "langs": 9,
+   "why": "type non retenu (st andrew's house)"
+  },
+  {
+   "qid": "Q6177834",
+   "name": "Jenners",
+   "langs": 8,
+   "why": "type non retenu (jenners)"
+  },
+  {
+   "qid": "Q2679817",
+   "name": "Modern Two",
+   "langs": 8,
+   "why": "type non retenu (modern two)"
+  },
+  {
+   "qid": "Q4109563",
+   "name": "West End",
+   "langs": 8,
+   "why": "type non retenu (west end)"
+  },
+  {
+   "qid": "Q3621901",
+   "name": "Ardmillan",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | ardmillan)"
+  },
+  {
+   "qid": "Q7369346",
+   "name": "Fontaine Ross",
+   "langs": 8,
+   "why": "doublon de Princes Street Gardens"
+  }
+ ]
+}

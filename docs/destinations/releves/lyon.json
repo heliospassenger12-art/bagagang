@@ -1,0 +1,983 @@
+{
+ "key": "lyon",
+ "name": "Lyon",
+ "aliases": [
+  "lyon"
+ ],
+ "tz": "Europe/Paris",
+ "center": [
+  45.7578,
+  4.8322
+ ],
+ "wikidata": "Q456",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q511",
+   "name": "Musée des Beaux-Arts de Lyon",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.76685,
+   "lon": 4.83363,
+   "langs": 28,
+   "stars": 2,
+   "type": "musée des beaux-arts de lyon | musée des beaux-arts de lyon",
+   "wikidataDescription": "musée des Beaux-arts de Lyon, France",
+   "frwiki": "Musée des Beaux-Arts de Lyon",
+   "image": "MBA Lyon facade jour.jpg",
+   "description": "Le musée des Beaux-Arts de Lyon est un musée municipal situé sur la place des Terreaux à Lyon (France) dans l'abbaye de Saint-Pierre-les-Nonnains, plus connu sous le nom de palais Saint-Pierre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1521",
+   "name": "Primatiale Saint-Jean de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.7607,
+   "lon": 4.8273,
+   "langs": 26,
+   "stars": 2,
+   "type": "cathédrale | primatiale saint-jean de lyon",
+   "wikidataDescription": "cathédrale à Lyon",
+   "frwiki": "Primatiale Saint-Jean de Lyon",
+   "image": "Lyon Cathedral (52163641867).jpg",
+   "description": "La primatiale Saint-Jean-Baptiste-et-Saint-Étienne (dite aussi, plus simplement, cathédrale Saint-Jean) est le siège épiscopal de l'archidiocèse de Lyon. Elle a rang de cathédrale et de primatiale : l'archevêque de Lyon a le titre de primat des Gaules.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1516",
+   "name": "Basilique Notre-Dame de Fourvière",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76239,
+   "lon": 4.82242,
+   "langs": 23,
+   "stars": 2,
+   "type": "basilique | basilique notre-dame de fourvière",
+   "wikidataDescription": "basilique située à Lyon, France",
+   "frwiki": "Basilique Notre-Dame de Fourvière",
+   "image": "Church of Notre Dame de Fourviere - Lyon, France - panoramio.jpg",
+   "description": "La basilique Notre-Dame de Fourvière surplombe la ville de Lyon au sommet de la colline de Fourvière depuis la fin du XIXe siècle. Elle est construite à peu près sur l'emplacement de l'ancien forum de Trajan, Forum vetus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5270",
+   "name": "Tour Part-Dieu",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76111,
+   "lon": 4.85361,
+   "langs": 18,
+   "stars": 2,
+   "type": "gratte-ciel | tour part-dieu",
+   "wikidataDescription": "gratte-ciel à Lyon (France)",
+   "frwiki": "Tour Part-Dieu",
+   "image": "Tour Part-Dieu (2022).jpg",
+   "description": "La tour Part-Dieu ou tour Part-Dieu LCL (anciennement tour du Crédit lyonnais), surnommée le Crayon, est un gratte-ciel de bureaux situé dans le quartier d'affaires de la Part-Dieu à Lyon, en France. Œuvre du cabinet américain Araldo Cossutta & Associates,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8647",
+   "name": "Tour Incity",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7633,
+   "lon": 4.85093,
+   "langs": 17,
+   "stars": 2,
+   "type": "gratte-ciel | tour incity",
+   "wikidataDescription": "gratte-ciel à Lyon (France)",
+   "frwiki": "Tour Incity",
+   "image": "Tour Incity-2022.jpg",
+   "description": "La tour Incity, surnommée la Gomme, est un gratte-ciel de bureaux situé dans le quartier de la Part-Dieu à Lyon (France).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8530",
+   "name": "Tour Oxygène",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76209,
+   "lon": 4.85684,
+   "langs": 15,
+   "stars": 2,
+   "type": "bâtiment lyonnais | tour oxygène",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Tour Oxygène",
+   "image": "Tour Oxygène (Lyon, 2026).jpg",
+   "description": "La tour Oxygène est un gratte-ciel de 28 étages et de 115 m de haut, dans le quartier de la Part-Dieu à Lyon (France). Elle fait partie intégrante du projet Oxygène qui comprend également un centre commercial, le « cours Oxygène ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8656",
+   "name": "Croix-Rousse",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 45.77944,
+   "lon": 4.8275,
+   "langs": 14,
+   "stars": 2,
+   "type": "colline et quartier lyonnais | croix-rousse",
+   "wikidataDescription": "colline et quartier lyonnais",
+   "frwiki": "Croix-Rousse (Lyon)",
+   "image": "Croix-Rousse vue de Fourvière.jpg",
+   "description": "La Croix-Rousse est une ancienne commune française, actuel quartier important de Lyon (département du Rhône) célèbre pour avoir été autrefois celui des canuts.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q614",
+   "name": "Place Bellecour",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75784,
+   "lon": 4.83218,
+   "langs": 14,
+   "stars": 2,
+   "type": "grande place | place bellecour",
+   "wikidataDescription": "grande place de la ville de Lyon (France)",
+   "frwiki": "Place Bellecour",
+   "image": "Place Bellecour (Lyon, 2024, version recentrée 2).jpg",
+   "description": "La place Bellecour est une place du 2e arrondissement de Lyon, en France. Élément majeur de la ville, sa superficie de 62 400 m2 en fait sa plus grande place, mais aussi la cinquième plus grande du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3991",
+   "name": "Parc de la Tête-d'Or",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7806,
+   "lon": 4.85417,
+   "langs": 13,
+   "stars": 2,
+   "type": "parc urbain public de 117 hectares | parc de la tête-d'or",
+   "wikidataDescription": "parc urbain public de 117 hectares à Lyon, France",
+   "frwiki": "Parc de la Tête-d'Or",
+   "image": "Parc de la Tête d'Or Vue sur le lac7.jpg",
+   "description": "Le parc de la Tête-d'Or est un parc urbain public situé à Lyon, l'un des plus grands de France. Œuvre des frères Denis et Eugène Bühler, le parc est ouvert dès 1857 alors que les travaux ne sont pas achevés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3124",
+   "name": "Amphithéâtre des Trois Gaules",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.77056,
+   "lon": 4.83056,
+   "langs": 12,
+   "stars": 2,
+   "type": "ancien amphithéâtre romain de lyon | amphithéâtre des trois gaules",
+   "wikidataDescription": "ancien amphithéâtre romain de Lyon",
+   "frwiki": "Amphithéâtre des Trois Gaules",
+   "image": "Amphithéâtre des Trois Gaules Lyon.jpg",
+   "description": "L'amphithéâtre des Trois Gaules de Lugdunum (l'actuelle ville de Lyon) est un élément du sanctuaire fédéral des Trois Gaules dédié au culte de Rome et d'Auguste célébré par les soixante nations gauloises réunies à Lugdunum.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1510",
+   "name": "Théâtre antique de Lyon",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.75972,
+   "lon": 4.81972,
+   "langs": 11,
+   "stars": 2,
+   "type": "théâtre gallo-romain de lyon | théâtre antique de lyon",
+   "wikidataDescription": "théâtre Gallo-Romain de Lyon",
+   "frwiki": "Théâtre antique de Lyon",
+   "image": "Lyon - Lugdunum - Théatre Romain.jpg",
+   "description": "Le théâtre antique de Lugdunum est un des principaux monuments romains visibles à Lyon. Il est adossé à la colline de Fourvière, en dessous de son sommet, ce qui le plaçait près du centre de la colonie romaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9466",
+   "name": "Grande mosquée de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.73679,
+   "lon": 4.89024,
+   "langs": 9,
+   "stars": 2,
+   "type": "mosquée | grande mosquée de lyon",
+   "wikidataDescription": "mosquée située dans le Rhône, en France",
+   "frwiki": "Grande mosquée de Lyon",
+   "image": "Lyon 8e - Grande mosquée de Lyon - Atrium.jpg",
+   "description": "La grande mosquée de Lyon est un édifice religieux musulman, situé à Lyon, en France. Né de la volonté des édiles tant religieux que civils à la fin des années 1970, ce lieu de culte connaît une genèse mouvementée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7902722",
+   "name": "Mosquée Othmane de Villeurbanne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.77904,
+   "lon": 4.88926,
+   "langs": 9,
+   "stars": 2,
+   "type": "mosquée | mosquée othmane de villeurbanne",
+   "wikidataDescription": "mosquée située dans le Rhône, en France",
+   "frwiki": "Mosquée Othmane de Villeurbanne",
+   "image": null,
+   "description": "La mosquée Othmane est un édifice religieux musulman situé à Villeurbanne, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3246",
+   "name": "Basilique Saint-Martin d'Ainay",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.75371,
+   "lon": 4.82726,
+   "langs": 8,
+   "stars": 2,
+   "type": "basilique ancienne abbatiale | basilique saint-martin d'ainay",
+   "wikidataDescription": "basilique ancienne abbatiale située à Lyon",
+   "frwiki": "Basilique Saint-Martin d'Ainay",
+   "image": "Basilique.Saint.Martin.d.Ainay.JPG",
+   "description": "La basilique Saint-Martin d'Ainay est une ancienne église abbatiale de style roman (XIIe siècle) située dans le quartier d'Ainay, sur la presqu'île de Lyon. Elle est élevée au rang de basilique mineure en 1905.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8668",
+   "name": "Jardin botanique de Lyon",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7754,
+   "lon": 4.8564,
+   "langs": 8,
+   "stars": 2,
+   "type": "jardin lyonnais | jardin botanique de lyon",
+   "wikidataDescription": "jardin lyonnais",
+   "frwiki": "Jardin botanique de Lyon",
+   "image": "Jardin botanique lyon 2.JPG",
+   "description": "Le jardin botanique de Lyon est un jardin botanique qui s'étend, au sein du parc de la Tête d'or, sur 8 hectares dont 6 500 m2 de serres. Ses collections comprennent 15 000 taxons.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q509",
+   "name": "Lugdunum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.76042,
+   "lon": 4.81991,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée archéologique de lyon | lugdunum",
+   "wikidataDescription": "musée archéologique de Lyon",
+   "frwiki": "Lugdunum (musée)",
+   "image": "Exterior of Musée gallo-romain de Fourvière (3).jpg",
+   "description": "Lugdunum ou plus précisement Lugdunum Musée et théâtres romains, nom officiel depuis 2017, anciennement musée gallo-romain de Fourvière et musée de la Civilisation romaine, est un musée archéologique situé à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8352",
+   "name": "Musée des Confluences",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.73291,
+   "lon": 4.8183,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée de sciences naturelles | musée des confluences",
+   "wikidataDescription": "musée de sciences naturelles, sciences humaines et sciences et techniques",
+   "frwiki": "Musée des Confluences",
+   "image": "Lyon - Musée des Confluences (49525806051).jpg",
+   "description": "Le musée des Confluences est un musée d'histoire naturelle, d'anthropologie, des sociétés et des civilisations situé à Lyon, dans la région Auvergne-Rhône-Alpes en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8600",
+   "name": "Église Saint-Bruno-les-Chartreux de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.77108,
+   "lon": 4.82238,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église saint-bruno-les-chartreux de lyon",
+   "wikidataDescription": "église située à Lyon, en France",
+   "frwiki": "Église Saint-Bruno-les-Chartreux de Lyon",
+   "image": "Lyon 1er - Église Saint-Bruno-les-Chartreux - Façade après restauration.jpg",
+   "description": "L'église Saint-Bruno-les-Chartreux est une église située dans le 1er arrondissement de Lyon, au-dessus du quai Saint-Vincent. C'était l'église de la Chartreuse de Lyon jusqu'à la Révolution.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8397",
+   "name": "Gadagne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.76417,
+   "lon": 4.8275,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée d'histoire de lyon et musée des arts de la marionnette | gadagne",
+   "wikidataDescription": "musée d'histoire de Lyon et Musée des arts de la marionnette",
+   "frwiki": "Gadagne (musées)",
+   "image": "Cour-gadagne Photo Service-communication-Gadagne 2021 (5).jpg",
+   "description": "Gadagne et ses deux musées forment un ensemble muséal à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9494",
+   "name": "Musée africain de Lyon",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.7498,
+   "lon": 4.8579,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée de lyon | musée africain de lyon",
+   "wikidataDescription": "musée de Lyon, France",
+   "frwiki": "Musée africain de Lyon",
+   "image": "Musée africain de Lyon - entrée.JPG",
+   "description": "Le musée africain de Lyon, officiellement le musée africain des cultures de l'Afrique de l'Ouest, est doté de l'une des plus importantes collections consacrées aux arts et cultures d'Afrique de l'Ouest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8330",
+   "name": "Musée d'Art contemporain de Lyon",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.7842,
+   "lon": 4.8524,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée d'art contemporain de lyon | musée d'art contemporain de lyon",
+   "wikidataDescription": "musée d'Art contemporain de Lyon, France",
+   "frwiki": "Musée d'Art contemporain de Lyon",
+   "image": "Façade du macLYON.jpg",
+   "description": "Le musée d'art contemporain de Lyon (couramment dénommé « macLYON » par les Lyonnais) est un musée lyonnais dont le bâtiment, partie de l'ancien palais de la foire de Lyon fut réalisé par l'architecte Charles Meysson avant d'être modifié par Renzo Piano.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8213",
+   "name": "Palais de la Bourse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76389,
+   "lon": 4.83639,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment lyonnais | palais de la bourse",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Palais de la Bourse (Lyon)",
+   "image": "Palais Bourse Lyon 6.jpg",
+   "description": "Le palais de la Bourse ou palais du Commerce est un édifice situé dans le 2e arrondissement de Lyon, en France. Inauguré en 1860 par l'empereur Napoléon III, il fait l'objet d’un classement au titre des monuments historiques depuis le 10 février 1994.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3533185",
+   "name": "Tour Silex 2",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75898,
+   "lon": 4.85547,
+   "langs": 7,
+   "stars": 2,
+   "type": "gratte-ciel | tour silex 2",
+   "wikidataDescription": "gratte-ciel à Lyon, France",
+   "frwiki": "Tour Silex 2",
+   "image": "Tour Silex 2 (Lyon, 2026).jpg",
+   "description": "La tour Silex2 (généralement présenté sous la forme : Silex²) est un gratte-ciel dans le quartier d'affaires de la Part-Dieu à Lyon (France) culminant à 129 m, construite contre la tour EDF et achevée en 2021.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9523",
+   "name": "Tour Swiss Life",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76297,
+   "lon": 4.85868,
+   "langs": 7,
+   "stars": 2,
+   "type": "bâtiment lyonnais | tour swiss life",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Tour Swiss Life",
+   "image": "Tour Swiss Life (Lyon, 2026).jpg",
+   "description": "La tour Swiss Life (anciennement tour Société Suisse) est un gratte-ciel située dans le quartier de la Part-Dieu à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8592",
+   "name": "Château de Pierre Scize",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76667,
+   "lon": 4.82139,
+   "langs": 6,
+   "stars": 2,
+   "type": "ancien château lyonnais aujourd'hui rasé | château de pierre scize",
+   "wikidataDescription": "ancien château lyonnais aujourd'hui rasé",
+   "frwiki": "Château de Pierre Scize",
+   "image": "William Marlow Pierre Scize 90 124cm.jpg",
+   "description": "Le château de Pierre Scize, également appelé château de Pierre Encise, aujourd'hui disparu, était situé à Lyon.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q582",
+   "name": "Villeurbanne",
+   "langs": 81,
+   "why": "type non retenu (commune française de la métropole de lyon | villeurbanne)"
+  },
+  {
+   "qid": "Q244717",
+   "name": "Caluire-et-Cuire",
+   "langs": 49,
+   "why": "type non retenu (commune française de la métropole de lyon | caluire-et-cuire)"
+  },
+  {
+   "qid": "Q16665897",
+   "name": "Métropole de Lyon",
+   "langs": 47,
+   "why": "type non retenu (collectivité territoriale française | métropole de lyon)"
+  },
+  {
+   "qid": "Q387460",
+   "name": "Sainte-Foy-lès-Lyon",
+   "langs": 46,
+   "why": "type non retenu (commune française de la métropole de lyon | sainte-foy-lès-l)"
+  },
+  {
+   "qid": "Q8358",
+   "name": "Oullins",
+   "langs": 46,
+   "why": "type non retenu (ancienne commune française de la métropole de lyon | oullins)"
+  },
+  {
+   "qid": "Q4054",
+   "name": "Francheville",
+   "langs": 39,
+   "why": "type non retenu (commune française de la métropole de lyon | francheville)"
+  },
+  {
+   "qid": "Q828676",
+   "name": "Saint-Fons",
+   "langs": 39,
+   "why": "type non retenu (commune française de la métropole de lyon | saint-fons)"
+  },
+  {
+   "qid": "Q273748",
+   "name": "Écully",
+   "langs": 36,
+   "why": "type non retenu (commune française de la métropole de lyon | écully)"
+  },
+  {
+   "qid": "Q8665",
+   "name": "La Sortie de l'usine Lumière à Lyon",
+   "langs": 36,
+   "why": "type non retenu (court-métrage | la sortie de l'usine lumière à lyon)"
+  },
+  {
+   "qid": "Q1617133",
+   "name": "Champagne-au-Mont-d'Or",
+   "langs": 34,
+   "why": "type non retenu (commune française de la métropole de lyon | champagne-au-mon)"
+  },
+  {
+   "qid": "Q772460",
+   "name": "La Mulatière",
+   "langs": 33,
+   "why": "type non retenu (commune française de la métropole de lyon | la mulatière)"
+  },
+  {
+   "qid": "Q665",
+   "name": "Lyon pendant l'Antiquité",
+   "langs": 32,
+   "why": "type non retenu (ancienne cité romaine | lyon pendant l'antiquité)"
+  },
+  {
+   "qid": "Q535140",
+   "name": "Arrondissement de Lyon",
+   "langs": 32,
+   "why": "type non retenu (arrondissement français | arrondissement de lyon)"
+  },
+  {
+   "qid": "Q1647506",
+   "name": "Tassin-la-Demi-Lune",
+   "langs": 32,
+   "why": "type non retenu (commune française de la métropole de lyon | tassin-la-demi-l)"
+  },
+  {
+   "qid": "Q1617042",
+   "name": "Pierre-Bénite",
+   "langs": 32,
+   "why": "type non retenu (ancienne commune française de la métropole de lyon | pierre-)"
+  },
+  {
+   "qid": "Q552168",
+   "name": "Centre international de recherche sur le cancer",
+   "langs": 31,
+   "why": "type non retenu (organisation | centre international de recherche sur le canc)"
+  },
+  {
+   "qid": "Q1364921",
+   "name": "Archidiocèse de Lyon",
+   "langs": 23,
+   "why": "type non retenu (archidiocèse catholique français | archidiocèse de lyon)"
+  },
+  {
+   "qid": "Q653482",
+   "name": "Bataille de Lugdunum",
+   "langs": 21,
+   "why": "type non retenu (bataille de lyon | bataille de lugdunum)"
+  },
+  {
+   "qid": "Q8399",
+   "name": "Vieux Lyon",
+   "langs": 18,
+   "why": "type non retenu (quartier lyonnais | vieux lyon)"
+  },
+  {
+   "qid": "Q1992",
+   "name": "Gare de Lyon-Perrache",
+   "langs": 18,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-perrache)"
+  },
+  {
+   "qid": "Q2008",
+   "name": "Gare de Lyon-Part-Dieu",
+   "langs": 18,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-part-dieu)"
+  },
+  {
+   "qid": "Q4167",
+   "name": "Fête des Lumières",
+   "langs": 15,
+   "why": "type non retenu (fête se déroulant chaque année | fête des lumières)"
+  },
+  {
+   "qid": "Q764519",
+   "name": "Fourvière",
+   "langs": 13,
+   "why": "type non retenu (quartier de lyon | fourvière)"
+  },
+  {
+   "qid": "Q3337",
+   "name": "1er arrondissement de Lyon",
+   "langs": 13,
+   "why": "type non retenu (arrondissement | 1er arrondissement de lyon)"
+  },
+  {
+   "qid": "Q728123",
+   "name": "La Part-Dieu",
+   "langs": 13,
+   "why": "type non retenu (quartier lyonnais | la part-dieu)"
+  },
+  {
+   "qid": "Q516",
+   "name": "Hôtel de ville de Lyon",
+   "langs": 13,
+   "why": "type non retenu (bâtiment administratif | hôtel de ville de lyon)"
+  },
+  {
+   "qid": "Q29966240",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 13,
+   "why": "type non retenu (tournoi de l'atp | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q53493411",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q63846082",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q111893471",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q3391735",
+   "name": "OPmobility",
+   "langs": 12,
+   "why": "type non retenu (groupe industriel français | opmobility)"
+  },
+  {
+   "qid": "Q8291",
+   "name": "Presqu'île",
+   "langs": 12,
+   "why": "type non retenu (quartier lyonnais | presqu'île)"
+  },
+  {
+   "qid": "Q613893",
+   "name": "Hôtel de Ville - Louis Pradel",
+   "langs": 12,
+   "why": "type non retenu (station du métro de lyon | hôtel de ville - louis pradel)"
+  },
+  {
+   "qid": "Q110984765",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q8546",
+   "name": "Astroballe",
+   "langs": 12,
+   "why": "type non retenu (salle de basket-ball | astroballe)"
+  },
+  {
+   "qid": "Q106801593",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 12,
+   "why": "type non retenu (compétition de tennis | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q3344",
+   "name": "2e arrondissement de Lyon",
+   "langs": 11,
+   "why": "type non retenu (arrondissement | 2e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q5278",
+   "name": "Sanctuaire fédéral des Trois Gaules",
+   "langs": 11,
+   "why": "type non retenu (sanctuaire romain | sanctuaire fédéral des trois gaules)"
+  },
+  {
+   "qid": "Q105580679",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q625",
+   "name": "Tour métallique de Fourvière",
+   "langs": 11,
+   "why": "doublon de Basilique Notre-Dame de Fourvière"
+  },
+  {
+   "qid": "Q3354",
+   "name": "5e arrondissement de Lyon",
+   "langs": 10,
+   "why": "type non retenu (arrondissement | 5e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q3348",
+   "name": "3e arrondissement de Lyon",
+   "langs": 10,
+   "why": "type non retenu (arrondissement | 3e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q3360",
+   "name": "7e arrondissement de Lyon",
+   "langs": 10,
+   "why": "type non retenu (arrondissement | 7e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q1506",
+   "name": "Place des Terreaux",
+   "langs": 10,
+   "why": "type non retenu (place du premier arrondissement de lyon | place des terreaux)"
+  },
+  {
+   "qid": "Q2016",
+   "name": "Gare de Lyon-Saint-Paul",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-saint-paul)"
+  },
+  {
+   "qid": "Q1482911",
+   "name": "Canton de Lyon-V",
+   "langs": 10,
+   "why": "type non retenu (ancien canton français | canton de lyon-v)"
+  },
+  {
+   "qid": "Q1476071",
+   "name": "Canton de Lyon-XII",
+   "langs": 10,
+   "why": "type non retenu (ancien canton français | canton de lyon-xii)"
+  },
+  {
+   "qid": "Q3351",
+   "name": "4e arrondissement de Lyon",
+   "langs": 9,
+   "why": "type non retenu (arrondissement de lyon | 4e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q1136002",
+   "name": "Siège de Lyon",
+   "langs": 9,
+   "why": "type non retenu (9 août-9 octobre 1793 | siège de lyon)"
+  },
+  {
+   "qid": "Q2049305",
+   "name": "Centre d'échanges de Perrache",
+   "langs": 9,
+   "why": "type non retenu (station du métro de lyon | centre d'échanges de perrache)"
+  },
+  {
+   "qid": "Q2011",
+   "name": "Gare de Lyon-Vaise",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-vaise)"
+  },
+  {
+   "qid": "Q3366",
+   "name": "9e arrondissement de Lyon",
+   "langs": 8,
+   "why": "type non retenu (arrondissement | 9e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q3358",
+   "name": "6e arrondissement de Lyon",
+   "langs": 8,
+   "why": "type non retenu (arrondissement | 6e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q3363",
+   "name": "8e arrondissement de Lyon",
+   "langs": 8,
+   "why": "type non retenu (arrondissement | 8e arrondissement de lyon)"
+  },
+  {
+   "qid": "Q3175",
+   "name": "Odéon antique de Lyon",
+   "langs": 8,
+   "why": "type non retenu (odéon antique romain | odéon antique de lyon)"
+  },
+  {
+   "qid": "Q5298",
+   "name": "Bellecour",
+   "langs": 8,
+   "why": "type non retenu (station du métro de lyon | bellecour)"
+  },
+  {
+   "qid": "Q2085825",
+   "name": "Gare de Vaise - Gérard Collomb",
+   "langs": 8,
+   "why": "type non retenu (station du métro de lyon | gare de vaise - gérard collomb)"
+  },
+  {
+   "qid": "Q2561831",
+   "name": "Charpennes - Charles Hernu",
+   "langs": 8,
+   "why": "type non retenu (station du métro de lyon | charpennes - charles hernu)"
+  },
+  {
+   "qid": "Q2099187",
+   "name": "Cuire",
+   "langs": 8,
+   "why": "type non retenu (station du métro de lyon | cuire)"
+  },
+  {
+   "qid": "Q4013",
+   "name": "Hôtel-Dieu de Lyon",
+   "langs": 7,
+   "why": "type non retenu (ancien hôpital de lyon | hôtel-dieu de lyon)"
+  },
+  {
+   "qid": "Q3151766",
+   "name": "Institut Lumière",
+   "langs": 7,
+   "why": "type non retenu (institution académique française basée | institut lumière)"
+  },
+  {
+   "qid": "Q2418969",
+   "name": "Vieux Lyon - Cathédrale Saint-Jean",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | vieux lyon - cathédrale saint-jea)"
+  },
+  {
+   "qid": "Q1897991",
+   "name": "Gare Part-Dieu - Vivier Merle",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | gare part-dieu - vivier merle)"
+  },
+  {
+   "qid": "Q2050",
+   "name": "Gare de Lyon-Brotteaux",
+   "langs": 7,
+   "why": "type non retenu (ancienne gare ferroviaire française | gare de lyon-brotteaux)"
+  },
+  {
+   "qid": "Q2059990",
+   "name": "Jean Macé",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | jean macé)"
+  },
+  {
+   "qid": "Q3497335",
+   "name": "Grange-Blanche",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | grange-blanche)"
+  },
+  {
+   "qid": "Q1872405",
+   "name": "Saxe - Gambetta",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | saxe - gambetta)"
+  },
+  {
+   "qid": "Q776088",
+   "name": "Cordeliers",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | cordeliers)"
+  },
+  {
+   "qid": "Q2667576",
+   "name": "Mermoz-Pinel",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | mermoz-pinel)"
+  },
+  {
+   "qid": "Q1960275",
+   "name": "Croix-Paquet",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | croix-paquet)"
+  },
+  {
+   "qid": "Q3497344",
+   "name": "Laurent Bonnevay - Astroballe",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | laurent bonnevay - astroballe)"
+  },
+  {
+   "qid": "Q1479486",
+   "name": "Sommet du G7 de 1996",
+   "langs": 7,
+   "why": "type non retenu (sommet du g7 de 1996)"
+  },
+  {
+   "qid": "Q1847502",
+   "name": "Stade de Gerland – Le LOU",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | stade de gerland – le lou)"
+  },
+  {
+   "qid": "Q3497333",
+   "name": "Foch",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | foch)"
+  },
+  {
+   "qid": "Q3497362",
+   "name": "Valmy",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | valmy)"
+  },
+  {
+   "qid": "Q2017224",
+   "name": "Guillotière - Gabriel Péri",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | guillotière - gabriel péri)"
+  },
+  {
+   "qid": "Q3497355",
+   "name": "Sans Souci",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | sans souci)"
+  },
+  {
+   "qid": "Q10175",
+   "name": "Trolleybus de Lyon",
+   "langs": 6,
+   "why": "type non retenu (réseau de transport public | trolleybus de lyon)"
+  },
+  {
+   "qid": "Q8622",
+   "name": "Bibliothèque municipale de Lyon",
+   "langs": 6,
+   "why": "type non retenu (réseau de bibliothèques | bibliothèque municipale de lyon)"
+  },
+  {
+   "qid": "Q2874",
+   "name": "Communauté urbaine de Lyon",
+   "langs": 6,
+   "why": "type non retenu (ancienne communauté urbaine de lyon | communauté urbaine de )"
+  }
+ ]
+}

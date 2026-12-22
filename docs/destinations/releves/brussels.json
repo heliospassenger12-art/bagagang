@@ -1,0 +1,1082 @@
+{
+ "key": "brussels",
+ "name": "Bruxelles",
+ "aliases": [
+  "bruxelles",
+  "brussels",
+  "brussel"
+ ],
+ "tz": "Europe/Brussels",
+ "center": [
+  50.8502,
+  4.35
+ ],
+ "wikidata": "Q239",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q215429",
+   "name": "Grand-Place de Bruxelles",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.8467,
+   "lon": 4.35252,
+   "langs": 55,
+   "stars": 4,
+   "type": "place principale de bruxelles | grand-place de bruxelles",
+   "wikidataDescription": "place principale de Bruxelles, Belgique",
+   "frwiki": "Grand-Place de Bruxelles",
+   "image": "Grand Place Bruselas 2.jpg",
+   "description": "La Grand-Place, Grand Place ou Grand'Place est la place centrale de la ville belge de Bruxelles. Elle est également appelée Grote Markt en néerlandais et Gruute Met en bruxellois.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q180901",
+   "name": "Atomium",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.895,
+   "lon": 4.34139,
+   "langs": 52,
+   "stars": 3,
+   "type": "monument architectural construit | atomium",
+   "wikidataDescription": "monument architectural construit à l'origine comme pièce maîtresse de l'Expo 58 à Bruxelles",
+   "frwiki": "Atomium",
+   "image": "The Atomium during civil twilight (DSCF1135).jpg",
+   "description": "L’Atomium est un monument de Bruxelles, en Belgique, construit à l'occasion de l'Exposition universelle de 1958 et représentant la maille conventionnelle du cristal de fer (structure cubique centrée) agrandie 165 milliards de fois.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q239028",
+   "name": "Palais Stoclet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.83518,
+   "lon": 4.41625,
+   "langs": 44,
+   "stars": 3,
+   "type": "hôtel particulier historique | palais stoclet",
+   "wikidataDescription": "hôtel particulier historique à Woluwe-Saint-Pierre, Bruxelles, Belgique",
+   "frwiki": "Palais Stoclet",
+   "image": "20120923 Brussels PalaisStoclet Hoffmann DSC06725 PtrQs.jpg",
+   "description": "Le palais Stoclet (néerlandais : Stocletpaleis) est un bâtiment de style Art Nouveau à tendance géométrique viennoise situé au 279-281 avenue de Tervueren à Woluwe-Saint-Pierre, dans la région de Bruxelles-Capitale en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q622671",
+   "name": "Stade Roi Baudouin",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 50.89571,
+   "lon": 4.33408,
+   "langs": 41,
+   "stars": 3,
+   "type": "stade sportif | stade roi baudouin",
+   "wikidataDescription": "stade sportif à Laeken, Bruxelles, Belgique",
+   "frwiki": "Stade Roi Baudouin",
+   "image": "Stade Roi Baudouin.JPG",
+   "description": "Le stade Roi Baudouin (en néerlandais : Koning Boudewijnstadion), d'abord appelé stade du Centenaire et parfois stade du Jubilé avant 1945 puis stade du Heysel jusqu'en 1993, est un stade multisports belge, souvent désigné comme le « stade national ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q269654",
+   "name": "Cathédrale Saints-Michel-et-Gudule de Bruxelles",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.84778,
+   "lon": 4.36028,
+   "langs": 35,
+   "stars": 3,
+   "type": "cathédrale | cathédrale saints-michel-et-gudule de bruxelles",
+   "wikidataDescription": "cathédrale à Bruxelles, Belgique",
+   "frwiki": "Cathédrale Saints-Michel-et-Gudule de Bruxelles",
+   "image": "Saints-Michel-et-Gudule Luc Viatour.jpg",
+   "description": "La cathédrale Saints-Michel-et-Gudule (en néerlandais : Kathedraal van Sint-Michiel en Sint-Goedele) située à Bruxelles, en Belgique, est la cocathédrale de l'archidiocèse catholique de Malines-Bruxelles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q846006",
+   "name": "Basilique du Sacré-Cœur de Bruxelles",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.867,
+   "lon": 4.31708,
+   "langs": 31,
+   "stars": 3,
+   "type": "basilique | basilique du sacré-cœur de bruxelles",
+   "wikidataDescription": "basilique à Bruxelles, Belgique",
+   "frwiki": "Basilique du Sacré-Cœur de Bruxelles",
+   "image": "Bruxelles - Basilique Nationale du Sacré-Cœur à Koekelberg (5).jpg",
+   "description": "La basilique nationale du Sacré-Cœur (en néerlandais : Nationale Basiliek van het Heilig Hart), familièrement appelée basilique de Koekelberg (en néerlandais : Basiliek van Koekelberg) car sise sur le plateau de Koekelberg, est un édifice religieux…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q635307",
+   "name": "Palais royal de Bruxelles",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.8419,
+   "lon": 4.3624,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais | palais royal de bruxelles",
+   "wikidataDescription": "palais à Bruxelles",
+   "frwiki": "Palais royal de Bruxelles",
+   "image": "Palacio Real, Bruselas, Bélgica, 2021-12-15, DD 55.jpg",
+   "description": "Le palais royal de Bruxelles (en néerlandais : Koninklijk Paleis van Brussel ; en allemand : Königspalast von Brüssel) est le lieu de travail et de réception du roi des Belges, située au cœur de la capitale belge.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1542585",
+   "name": "Château de Laeken",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.8862,
+   "lon": 4.3601,
+   "langs": 28,
+   "stars": 2,
+   "type": "château et résidence officielle du roi des belges | château de laeken",
+   "wikidataDescription": "château et résidence officielle du roi des Belges",
+   "frwiki": "Château de Laeken",
+   "image": "Royal Palace Laeken from the Air.jpg",
+   "description": "Le château de Laeken (en néerlandais : Kasteel van Laken; en allemand : Schloss Laeken), propriété de la Donation royale, est, sauf sous le règne du roi Albert II, le principal lieu de résidence du souverain belge.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1421339",
+   "name": "Observatoire royal de Belgique",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.79818,
+   "lon": 4.35863,
+   "langs": 24,
+   "stars": 2,
+   "type": "observatoire astronomique belge | observatoire royal de belgique",
+   "wikidataDescription": "observatoire astronomique belge",
+   "frwiki": "Observatoire royal de Belgique",
+   "image": "Logo KSB zelf.png",
+   "description": "L’Observatoire royal de Belgique (ORB) est un observatoire astronomique belge fondé par Adolphe Quetelet. Il est actuellement situé au centre de l'avenue Circulaire à Uccle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1101790",
+   "name": "Parc du Cinquantenaire",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 50.84078,
+   "lon": 4.39179,
+   "langs": 23,
+   "stars": 2,
+   "type": "parc | parc du cinquantenaire",
+   "wikidataDescription": "parc à Bruxelles",
+   "frwiki": "Parc du Cinquantenaire",
+   "image": "Parc du Cinquantenaire 30-05-06.JPG",
+   "description": "Le parc du Cinquantenaire (en néerlandais : Jubelpark) est un parc dans l'extension est de la ville de Bruxelles, en Belgique. Il est aménagé autour d'un arc monumental à trois arches appelées les arcades du Cinquantenaire.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1995367",
+   "name": "Maison Horta",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.82417,
+   "lon": 4.35556,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée d'architecture | maison horta",
+   "wikidataDescription": "musée d'architecture à Saint-Gilles, Bruxelles, Belgique",
+   "frwiki": "Maison Horta",
+   "image": "Hortamuseum.tif",
+   "description": "La maison et atelier de Victor Horta (devenue le musée Horta) est un édifice Art nouveau situé à Saint-Gilles, en région bruxelloise, en Belgique. L'édifice est constitué de l'habitation personnelle de l'architecte Victor Horta ainsi que de son atelier.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q815542",
+   "name": "Centre belge de la bande dessinée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.85111,
+   "lon": 4.36,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée de la bande dessinée | centre belge de la bande dessinée",
+   "wikidataDescription": "musée de la bande dessinée au Pentagone, Bruxelles, Belgique",
+   "frwiki": "Centre belge de la bande dessinée",
+   "image": "Brussel - Zandstraat 20 - Belgisch Stripcentrum in het voormalig Waucquez-warenhuis (1903 door Victor Horta) 20230826.jpg",
+   "description": "Le Centre belge de la bande dessinée (en néerlandais : Belgisch Stripcentrum), ou Musée de la BD, est un musée consacré à la bande dessinée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1548310",
+   "name": "Grande mosquée de Bruxelles",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.84349,
+   "lon": 4.38773,
+   "langs": 19,
+   "stars": 2,
+   "type": "édifice religieux belge | grande mosquée de bruxelles",
+   "wikidataDescription": "édifice religieux belge",
+   "frwiki": "Grande mosquée de Bruxelles",
+   "image": "Grande mosquée de Bruxelles en 2012.png",
+   "description": "La grande mosquée de Bruxelles (en néerlandais : Grote Moskee van Brussel) ou la mosquée du Cinquantenaire est un lieu de culte musulman situé dans le parc du Cinquantenaire à Bruxelles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1547264",
+   "name": "Église Notre-Dame de Laeken",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.87861,
+   "lon": 4.35583,
+   "langs": 18,
+   "stars": 2,
+   "type": "édifice religieux belge | église notre-dame de laeken",
+   "wikidataDescription": "édifice religieux belge",
+   "frwiki": "Église Notre-Dame de Laeken",
+   "image": "Église Notre-Dame de Laeken (DSCF1248-DSCF1251).jpg",
+   "description": "L'église Notre-Dame (en néerlandais : Onze-Lieve-Vrouwekerk) est une église néo-gothique du XIXe siècle, se trouvant à l’extrémité de l’avenue de la Reine à Laeken.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q833646",
+   "name": "Bois de la Cambre",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 50.80306,
+   "lon": 4.38111,
+   "langs": 15,
+   "stars": 2,
+   "type": "parc public | bois de la cambre",
+   "wikidataDescription": "parc public à Bruxelles, Belgique",
+   "frwiki": "Bois de la Cambre",
+   "image": "Le bois de la Cambre et le lac.JPG",
+   "description": "Le bois de la Cambre (en néerlandais : Ter Kamerenbos) est un parc public situé à Bruxelles en Belgique. Il s'étend sur environ 122 ha et constitue un prolongement naturel de la forêt de Soignes, qui pénètre profondément dans la ville au sud-est de Bruxelles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2002492",
+   "name": "Église Notre-Dame du Sablon de Bruxelles",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.84028,
+   "lon": 4.35611,
+   "langs": 15,
+   "stars": 2,
+   "type": "édifice religieux belge | église notre-dame du sablon de bruxelles",
+   "wikidataDescription": "édifice religieux belge",
+   "frwiki": "Église Notre-Dame du Sablon de Bruxelles",
+   "image": "Kościół Notre-Dame du Sablon w Brukseli.jpg",
+   "description": "L'église Notre-Dame des Victoires au Sablon (en néerlandais : Onze-Lieve-Vrouw ter Zege op de Zavelkerk), ou simplement l'église Notre-Dame du Sablon (en néerlandais : Onze-Lieve-Vrouw-ter-Zavelkerk), est un édifice religieux catholique situé en bordure du…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1395176",
+   "name": "Musée royal de l'Armée et d'Histoire militaire",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.84082,
+   "lon": 4.39336,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée militaire | musée royal de l'armée et d'histoire militaire",
+   "wikidataDescription": "musée militaire à Bruxelles, Belgique",
+   "frwiki": "Musée royal de l'Armée et d'Histoire militaire",
+   "image": "Brussel Legermuseum R04.jpg",
+   "description": "Le musée royal de l'Armée et d'Histoire militaire (MRA) (en néerlandais : Koninklijk Museum van het Leger en de Krijgsgeschiedenis) est un musée fédéral belge situé dans le parc du Cinquantenaire à Bruxelles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1816400",
+   "name": "Tour du Midi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.83778,
+   "lon": 4.3375,
+   "langs": 14,
+   "stars": 2,
+   "type": "tour du midi",
+   "wikidataDescription": "",
+   "frwiki": "Tour du Midi",
+   "image": "Tour du midi.jpg",
+   "description": "La tour du Midi (en néerlandais : Zuidertoren) est un gratte-ciel de Bruxelles, en Belgique. Elle est située à Saint-Gilles, non loin de la gare de Bruxelles-Midi, dont elle tient son nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q943581",
+   "name": "Musée Magritte",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 50.8424,
+   "lon": 4.35893,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'art | musée magritte",
+   "wikidataDescription": "musée d'art à Bruxelles, faisant partie des Musées royaux des Beaux-Arts de Belgique",
+   "frwiki": "Musée Magritte",
+   "image": "Belgique - Bruxelles - Hôtel du Lotto - 02.JPG",
+   "description": "Le musée Magritte (en néerlandais : Magritte Museum) est une section des musées royaux des Beaux-Arts de Belgique (MRBAB) logée dans l'hôtel du Lotto, un édifice qui fait partie du vaste ensemble architectural de style néo-classique de la place Royale de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q222297",
+   "name": "Muséum des sciences naturelles",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.83653,
+   "lon": 4.37669,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'histoire naturelle | muséum des sciences naturelles",
+   "wikidataDescription": "musée d'histoire naturelle à Bruxelles, Belgique",
+   "frwiki": "Muséum des sciences naturelles",
+   "image": "Muséum des Sciences naturelles de Belgique (entrée).JPG",
+   "description": "Le Muséum des sciences naturelles (en néerlandais : Museum voor Natuurwetenschappen), partie intégrante de l'Institut royal des sciences naturelles de Belgique (IRSNB), est un musée d'histoire naturelle et un centre de recherche scientifique belge de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q109937087",
+   "name": "Porte de Hal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.83297,
+   "lon": 4.34479,
+   "langs": 12,
+   "stars": 2,
+   "type": "porte | porte de hal",
+   "wikidataDescription": "porte de la ville de Bruxelles, Belgique",
+   "frwiki": "Porte de Hal",
+   "image": "Bruxelles Porte de Hal 5.jpg",
+   "description": "La porte de Hal, parfois appelée porte de Halle (en néerlandais : Hallepoort), construite en 1381, est le dernier vestige de la seconde enceinte médiévale de la ville de Bruxelles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1165167",
+   "name": "Musée juif de Belgique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.84077,
+   "lon": 4.35333,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée juif de belgique",
+   "wikidataDescription": "musée à Bruxelles, Belgique",
+   "frwiki": "Musée juif de Belgique",
+   "image": "LogoMuséejuifdeBelgique.jpg",
+   "description": "Le musée juif de Belgique (en néerlandais : Joods Museum van België), situé rue des Minimes 21 à Bruxelles, rassemble une vaste collection d'objets de tradition juive provenant essentiellement d'Europe, d'Asie et d'Afrique, dont les plus anciens remontent…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1704088",
+   "name": "Parc Josaphat",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 50.86222,
+   "lon": 4.38722,
+   "langs": 11,
+   "stars": 2,
+   "type": "parc | parc josaphat",
+   "wikidataDescription": "parc à Schaerbeek, Bruxelles, Belgique",
+   "frwiki": "Parc Josaphat",
+   "image": "Parc Josaphat (DSCF1381).jpg",
+   "description": "Le parc Josaphat (en néerlandais : Josaphatpark) est un parc schaerbeekois de 20 ha à Bruxelles aménagé par le paysagiste Edmond Galoppin en 1904.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2636175",
+   "name": "Tour Madou",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.84939,
+   "lon": 4.3698,
+   "langs": 11,
+   "stars": 2,
+   "type": "saint-josse-ten-noode | tour madou",
+   "wikidataDescription": "Saint-Josse-ten-Noode, agglomération bruxelloise, Belgique",
+   "frwiki": "Tour Madou",
+   "image": "Madou Plaza.JPG",
+   "description": "La tour Madou (en néerlandais : Madoutoren), anciennement aussi tour Olivetti (en néerlandais : Olivettitoren), renommée « Madou Plaza » en 1988, est un gratte-ciel de style moderne situé place Madou, le long de la petite ceinture, à Saint-Josse-ten-Noode,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2086424",
+   "name": "Abbaye de la Cambre",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.8188,
+   "lon": 4.3741,
+   "langs": 10,
+   "stars": 2,
+   "type": "ancienne abbaye | abbaye de la cambre",
+   "wikidataDescription": "ancienne abbaye à Ixelles et Bruxelles, Belgique",
+   "frwiki": "Abbaye de la Cambre",
+   "image": "Abb.de la Cambre entrée.JPG",
+   "description": "L'abbaye de la Cambre (en néerlandais : Abdij Ter Kameren) est un ancien monastère de moniales cisterciennes nobles, fondé en 1201 et supprimé en 1796.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2068998",
+   "name": "Avenue Louise",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 50.82684,
+   "lon": 4.36432,
+   "langs": 10,
+   "stars": 2,
+   "type": "voie de bruxelles | avenue louise",
+   "wikidataDescription": "voie de Bruxelles, Belgique",
+   "frwiki": "Avenue Louise",
+   "image": "Avenue Louise (1).JPG",
+   "description": "L'avenue Louise (en néerlandais : Louizalaan) est une avenue de l'extension sud de la ville de Bruxelles, d'Ixelles et de Saint-Gilles dans la Région de Bruxelles-Capitale en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2560724",
+   "name": "Forest National",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 50.80975,
+   "lon": 4.3263,
+   "langs": 10,
+   "stars": 2,
+   "type": "salle de concert | forest national",
+   "wikidataDescription": "salle de concert à Forest (Bruxelles), en néerlandais Vorst Nationaal",
+   "frwiki": "Forest National",
+   "image": "Fontaines D.C. in Vorst Nationaal, Brussels (15-11-2024) (2).jpg",
+   "description": "Forest National [fɔ.ʀɛ.na.sjɔ.nal] (néerlandais : Vorst-Nationaal), est une salle de concert située à Forest, en Région bruxelloise, en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1216084",
+   "name": "Maison d'Érasme",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.8365,
+   "lon": 4.30814,
+   "langs": 10,
+   "stars": 2,
+   "type": "maison-musée historique | maison d'érasme",
+   "wikidataDescription": "maison-musée historique à Anderlecht, Bruxelles, Belgique",
+   "frwiki": "Maison d'Érasme",
+   "image": "Maison d'Érasme.jpg",
+   "description": "La maison d’Érasme (en néerlandais : Erasmushuis) ou musée de la Maison d'Érasme, sise près de la collégiale Saints-Pierre-et-Guidon, à Anderlecht (Bruxelles) et datant du XVe siècle, est une ancienne maison de chanoine attaché à la collégiale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q28485845",
+   "name": "Palais de la Bourse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.84797,
+   "lon": 4.3504,
+   "langs": 10,
+   "stars": 2,
+   "type": "ancien immeuble de change | palais de la bourse",
+   "wikidataDescription": "ancien immeuble de change à Bruxelles, Belgique",
+   "frwiki": "Palais de la Bourse (Bruxelles)",
+   "image": "Front of Brussels Stock Exchange 2023 cropped.jpg",
+   "description": "Le palais de la Bourse ou la Bourse (en néerlandais : Beurspaleis ou de Beurs) est un bâtiment éclectique mêlant les styles néo-Renaissance et Second Empire, construit entre 1868 et 1873 à Bruxelles (Belgique) par l'architecte Léon Suys.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3533638",
+   "name": "Tour des Finances",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.85291,
+   "lon": 4.36421,
+   "langs": 10,
+   "stars": 2,
+   "type": "tour des finances",
+   "wikidataDescription": "",
+   "frwiki": "Tour des Finances",
+   "image": "Belgique - Bruxelles - Tour des Finances - 02.jpg",
+   "description": "La tour des Finances (en néerlandais : Financietoren) est un gratte-ciel de la ville de Bruxelles, en Belgique, culminant à 174 mètres de haut et abritant initialement l'administration des Finances belges.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q7184",
+   "name": "Organisation du traité de l'Atlantique nord",
+   "langs": 203,
+   "why": "type non retenu (alliance militaire intergouvernementale | organisation du tr)"
+  },
+  {
+   "qid": "Q240",
+   "name": "Région de Bruxelles-Capitale",
+   "langs": 126,
+   "why": "type non retenu (région fédérale de belgique incluant la ville de bruxelles |)"
+  },
+  {
+   "qid": "Q12886",
+   "name": "Anderlecht",
+   "langs": 65,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | anderlecht)"
+  },
+  {
+   "qid": "Q152072",
+   "name": "Manneken-Pis",
+   "langs": 65,
+   "why": "type non retenu (sculpture | manneken-pis)"
+  },
+  {
+   "qid": "Q12887",
+   "name": "Schaerbeek",
+   "langs": 57,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | schaerbeek)"
+  },
+  {
+   "qid": "Q208713",
+   "name": "Ixelles",
+   "langs": 56,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | ixelles)"
+  },
+  {
+   "qid": "Q203312",
+   "name": "Uccle",
+   "langs": 55,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | uccle)"
+  },
+  {
+   "qid": "Q192859",
+   "name": "Etterbeek",
+   "langs": 54,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | etterbeek)"
+  },
+  {
+   "qid": "Q192916",
+   "name": "Pan European Game Information",
+   "langs": 51,
+   "why": "type non retenu (société européenne chargée d'évaluer le contenu des jeux vid)"
+  },
+  {
+   "qid": "Q180775",
+   "name": "Molenbeek-Saint-Jean",
+   "langs": 51,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | molenbeek-saint)"
+  },
+  {
+   "qid": "Q237674",
+   "name": "Saint-Gilles",
+   "langs": 49,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | saint-gilles)"
+  },
+  {
+   "qid": "Q205203",
+   "name": "Comité européen des régions",
+   "langs": 49,
+   "why": "type non retenu (comité européen des régions)"
+  },
+  {
+   "qid": "Q242393",
+   "name": "Woluwe-Saint-Pierre",
+   "langs": 48,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | woluwe-saint-pi)"
+  },
+  {
+   "qid": "Q272228",
+   "name": "Auderghem",
+   "langs": 48,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | auderghem)"
+  },
+  {
+   "qid": "Q321718",
+   "name": "Evere",
+   "langs": 46,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | evere)"
+  },
+  {
+   "qid": "Q72946",
+   "name": "Forest",
+   "langs": 46,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | forest)"
+  },
+  {
+   "qid": "Q211764",
+   "name": "Woluwe-Saint-Lambert",
+   "langs": 46,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | woluwe-saint-la)"
+  },
+  {
+   "qid": "Q272262",
+   "name": "Watermael-Boitsfort",
+   "langs": 45,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | watermael-boits)"
+  },
+  {
+   "qid": "Q89959",
+   "name": "Communauté française de Belgique",
+   "langs": 45,
+   "why": "type non retenu (une des trois communautés linguistiques | communauté françai)"
+  },
+  {
+   "qid": "Q241918",
+   "name": "Jette",
+   "langs": 44,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | jette)"
+  },
+  {
+   "qid": "Q272272",
+   "name": "Berchem-Sainte-Agathe",
+   "langs": 43,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | berchem-sainte-)"
+  },
+  {
+   "qid": "Q9331",
+   "name": "Communauté flamande",
+   "langs": 43,
+   "why": "type non retenu (communauté constitutionnelle de belgique | communauté flaman)"
+  },
+  {
+   "qid": "Q366552",
+   "name": "Ganshoren",
+   "langs": 43,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | ganshoren)"
+  },
+  {
+   "qid": "Q219244",
+   "name": "Koekelberg",
+   "langs": 43,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | koekelberg)"
+  },
+  {
+   "qid": "Q574606",
+   "name": "Université libre de Bruxelles",
+   "langs": 42,
+   "why": "type non retenu (université francophone | université libre de bruxelles)"
+  },
+  {
+   "qid": "Q272243",
+   "name": "Saint-Josse-ten-Noode",
+   "langs": 42,
+   "why": "type non retenu (commune de la région de bruxelles-capitale | saint-josse-ten)"
+  },
+  {
+   "qid": "Q323888",
+   "name": "Drame du Heysel",
+   "langs": 42,
+   "why": "type non retenu (tragédie due | drame du heysel)"
+  },
+  {
+   "qid": "Q612665",
+   "name": "Vrije Universiteit Brussel",
+   "langs": 40,
+   "why": "type non retenu (université néerlandophone | vrije universiteit brussel)"
+  },
+  {
+   "qid": "Q663492",
+   "name": "EUROCONTROL",
+   "langs": 39,
+   "why": "type non retenu (organisation européenne pour la sécurité de la navigation aé)"
+  },
+  {
+   "qid": "Q868940",
+   "name": "Association des universités européennes",
+   "langs": 39,
+   "why": "type non retenu (association d'universités | association des universités euro)"
+  },
+  {
+   "qid": "Q331024",
+   "name": "Comité économique et social européen",
+   "langs": 39,
+   "why": "type non retenu (organe consultatif de l'union européenne | comité économique)"
+  },
+  {
+   "qid": "Q211620",
+   "name": "Groupe de Coimbra",
+   "langs": 38,
+   "why": "type non retenu (groupe de coimbra)"
+  },
+  {
+   "qid": "Q672941",
+   "name": "Service européen pour l'action extérieure",
+   "langs": 37,
+   "why": "type non retenu (administration de l'union européenne | service européen pour)"
+  },
+  {
+   "qid": "Q730506",
+   "name": "Laeken",
+   "langs": 35,
+   "why": "type non retenu (section | laeken)"
+  },
+  {
+   "qid": "Q511733",
+   "name": "Politique de sécurité et de défense commune",
+   "langs": 34,
+   "why": "type non retenu (politique de défense de l'union européenne | politique de sé)"
+  },
+  {
+   "qid": "Q152360",
+   "name": "Jeanneke-Pis",
+   "langs": 33,
+   "why": "type non retenu (sculpture | jeanneke-pis)"
+  },
+  {
+   "qid": "Q377500",
+   "name": "Musées royaux des Beaux-Arts de Belgique",
+   "langs": 32,
+   "why": "type non retenu (groupe de musées d'art | musées royaux des beaux-arts de bel)"
+  },
+  {
+   "qid": "Q1378040",
+   "name": "ECHO",
+   "langs": 32,
+   "why": "type non retenu (le service de la commission européenne chargé de l'aide huma)"
+  },
+  {
+   "qid": "Q1134173",
+   "name": "Agence européenne de défense",
+   "langs": 31,
+   "why": "type non retenu (agence européenne de défense)"
+  },
+  {
+   "qid": "Q607269",
+   "name": "Fédération internationale des associations des producteurs de films",
+   "langs": 31,
+   "why": "type non retenu (fédération internationale des associations des producteurs d)"
+  },
+  {
+   "qid": "Q685918",
+   "name": "Banque nationale de Belgique",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque nationale de belgique)"
+  },
+  {
+   "qid": "Q913195",
+   "name": "Wemmel",
+   "langs": 30,
+   "why": "type non retenu (commune du brabant flamand | wemmel)"
+  },
+  {
+   "qid": "Q1347545",
+   "name": "Chambre des représentants",
+   "langs": 29,
+   "why": "type non retenu (chambre basse du parlement fédéral belge | chambre des repré)"
+  },
+  {
+   "qid": "Q821009",
+   "name": "Bâtiment Berlaymont",
+   "langs": 29,
+   "why": "type non retenu (siège de la commission européenne | bâtiment berlaymont)"
+  },
+  {
+   "qid": "Q1190356",
+   "name": "Radio-télévision belge de la Communauté française",
+   "langs": 27,
+   "why": "type non retenu (radio et télévision publique belge francophone | radio-télév)"
+  },
+  {
+   "qid": "Q1255327",
+   "name": "Hôtel de ville de Bruxelles",
+   "langs": 27,
+   "why": "type non retenu (hôtel de ville | hôtel de ville de bruxelles)"
+  },
+  {
+   "qid": "Q383931",
+   "name": "Bibliothèque royale de Belgique",
+   "langs": 26,
+   "why": "type non retenu (bibliothèque nationale de belgique | bibliothèque royale de )"
+  },
+  {
+   "qid": "Q12858",
+   "name": "Vlaamse Radio- en Televisieomroeporganisatie",
+   "langs": 26,
+   "why": "type non retenu (radio et télévision de la communauté flamande de belgique | )"
+  },
+  {
+   "qid": "Q800587",
+   "name": "Gare de Bruxelles-Midi",
+   "langs": 24,
+   "why": "type non retenu (gare ferroviaire internationale | gare de bruxelles-midi)"
+  },
+  {
+   "qid": "Q850537",
+   "name": "Palais de justice de Bruxelles",
+   "langs": 24,
+   "why": "type non retenu (palais de justice | palais de justice de bruxelles)"
+  },
+  {
+   "qid": "Q801418",
+   "name": "Gare de Schaerbeek",
+   "langs": 24,
+   "why": "type non retenu (gare ferroviaire belge | gare de schaerbeek)"
+  },
+  {
+   "qid": "Q1146518",
+   "name": "Bourse de valeurs de Bruxelles",
+   "langs": 24,
+   "why": "type non retenu (bourse de valeurs | bourse de valeurs de bruxelles)"
+  },
+  {
+   "qid": "Q1072857",
+   "name": "International Crisis Group",
+   "langs": 23,
+   "why": "type non retenu (international crisis group)"
+  },
+  {
+   "qid": "Q2206139",
+   "name": "Maelbeek",
+   "langs": 23,
+   "why": "type non retenu (station de métro | maelbeek)"
+  },
+  {
+   "qid": "Q1250875",
+   "name": "État-major de l'Union européenne",
+   "langs": 23,
+   "why": "type non retenu (état-major de l'union européenne)"
+  },
+  {
+   "qid": "Q660792",
+   "name": "Gare de Bruxelles-Nord",
+   "langs": 22,
+   "why": "type non retenu (gare ferroviaire | gare de bruxelles-nord)"
+  },
+  {
+   "qid": "Q90870",
+   "name": "Arrondissement administratif de Bruxelles-Capitale",
+   "langs": 22,
+   "why": "type non retenu (arrondissement administratifs de belgique | arrondissement a)"
+  },
+  {
+   "qid": "Q1377705",
+   "name": "Contrôleur européen de la protection des données",
+   "langs": 22,
+   "why": "type non retenu (organe indépendant de l'union européenne | contrôleur europé)"
+  },
+  {
+   "qid": "Q74035",
+   "name": "Exposition universelle de Bruxelles de 1958",
+   "langs": 21,
+   "why": "type non retenu (vingt-sixième exposition universelle | exposition universell)"
+  },
+  {
+   "qid": "Q1899063",
+   "name": "Plan Jaune",
+   "langs": 21,
+   "why": "type non retenu (hypothèse stratégique de l'allemagne pendant la seconde guer)"
+  },
+  {
+   "qid": "Q336968",
+   "name": "Conservatoire royal de Bruxelles",
+   "langs": 20,
+   "why": "type non retenu (ancien conservatoire de bruxelles | conservatoire royal de b)"
+  },
+  {
+   "qid": "Q800588",
+   "name": "Gare de Bruxelles-Central",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire | gare de bruxelles-central)"
+  },
+  {
+   "qid": "Q1934935",
+   "name": "Comité militaire de l'Union européenne",
+   "langs": 19,
+   "why": "type non retenu (agence de l'union européenne | comité militaire de l'union e)"
+  },
+  {
+   "qid": "Q792340",
+   "name": "Bataille de Belgique",
+   "langs": 19,
+   "why": "type non retenu (bataille de belgique)"
+  },
+  {
+   "qid": "Q815453",
+   "name": "Belga",
+   "langs": 17,
+   "why": "type non retenu (agence de presse | belga)"
+  },
+  {
+   "qid": "Q2405188",
+   "name": "Exposition internationale de Bruxelles de 1897",
+   "langs": 17,
+   "why": "type non retenu (douzième exposition universelle | exposition internationale )"
+  },
+  {
+   "qid": "Q12800833",
+   "name": "Siège de l'OTAN",
+   "langs": 17,
+   "why": "type non retenu (centre politique et administratif de l'otan | siège de l'ota)"
+  },
+  {
+   "qid": "Q16937453",
+   "name": "Attentat du musée juif de Belgique",
+   "langs": 16,
+   "why": "type non retenu (attentat terroriste contre le musée juif de belgique | atten)"
+  },
+  {
+   "qid": "Q421992",
+   "name": "Espace Léopold",
+   "langs": 16,
+   "why": "type non retenu (siège du parlement européen | espace léopold)"
+  },
+  {
+   "qid": "Q672888",
+   "name": "Haren",
+   "langs": 15,
+   "why": "type non retenu (section | haren)"
+  },
+  {
+   "qid": "Q26877724",
+   "name": "Comité européen de la protection des données",
+   "langs": 15,
+   "why": "type non retenu (autorité européenne de la protection des données | comité eu)"
+  },
+  {
+   "qid": "Q1131318",
+   "name": "Musée des Instruments de musique de Bruxelles",
+   "langs": 15,
+   "why": "doublon de Palais royal de Bruxelles"
+  },
+  {
+   "qid": "Q1491935",
+   "name": "Galeries royales Saint-Hubert",
+   "langs": 14,
+   "why": "type non retenu (galeries | galeries royales saint-hubert)"
+  },
+  {
+   "qid": "Q2748873",
+   "name": "Exposition universelle internationale de Bruxelles de 1935",
+   "langs": 14,
+   "why": "type non retenu (vingt-deuxième exposition universelle | exposition universel)"
+  },
+  {
+   "qid": "Q506931",
+   "name": "Maelbeek",
+   "langs": 14,
+   "why": "type non retenu (ruisseau couvert complètement | maelbeek)"
+  },
+  {
+   "qid": "Q435623",
+   "name": "Parlement de la région de Bruxelles-Capitale",
+   "langs": 13,
+   "why": "type non retenu (assemblée législative de la région de bruxelles-capitale | p)"
+  },
+  {
+   "qid": "Q12480",
+   "name": "Direction générale Statistique",
+   "langs": 13,
+   "why": "type non retenu (partie du service public fédéral économique de belgique | di)"
+  },
+  {
+   "qid": "Q932774",
+   "name": "Exposition universelle de Bruxelles de 1910",
+   "langs": 13,
+   "why": "type non retenu (dix-septième exposition universelle | exposition universelle)"
+  },
+  {
+   "qid": "Q3046245",
+   "name": "EUMETNET",
+   "langs": 13,
+   "why": "type non retenu (réseau européen des services météo | eumetnet)"
+  },
+  {
+   "qid": "Q1865794",
+   "name": "Mont des Arts",
+   "langs": 13,
+   "why": "type non retenu (mont des arts)"
+  }
+ ]
+}

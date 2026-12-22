@@ -1,0 +1,294 @@
+{
+ "key": "dubrovnik",
+ "name": "Dubrovnik",
+ "aliases": [
+  "dubrovnik"
+ ],
+ "tz": "Europe/Zagreb",
+ "center": [
+  42.6408,
+  18.1089
+ ],
+ "wikidata": "Q1722",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2497590",
+   "name": "Palais du Recteur",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.64028,
+   "lon": 18.11083,
+   "langs": 26,
+   "stars": 2,
+   "type": "ancien siège du gouvernement de la république de raguse | palais du recteur",
+   "wikidataDescription": "ancien siège du gouvernement de la république de Raguse (Dubrovnik)",
+   "frwiki": "Palais du Recteur",
+   "image": "Rector's palace.jpg",
+   "description": "Le palais du Recteur (en croate : Knežev dvor ; en italien : Palazzo dei Rettori) est un palais situé dans la vieille ville de Dubrovnik. Comme son nom l'indique, il servait de siège au recteur de la république de Raguse entre le XIVe siècle et 1808.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3509032",
+   "name": "Couvent franciscain de Dubrovnik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.6418,
+   "lon": 18.1078,
+   "langs": 20,
+   "stars": 2,
+   "type": "couvent franciscain de dubrovnik",
+   "wikidataDescription": "",
+   "frwiki": "Couvent franciscain de Dubrovnik",
+   "image": "Dubrovnik (57).JPG",
+   "description": "Le couvent franciscain de Dubrovnik, monastère franciscain de Raguse, dit aussi monastère franciscain des frères mineurs, est un monument considéré comme un chef-d'œuvre de l'art roman en Dalmatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2986276",
+   "name": "Palais Sponza",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.64111,
+   "lon": 18.11056,
+   "langs": 20,
+   "stars": 2,
+   "type": "palais | palais sponza",
+   "wikidataDescription": "palais à Dubrovnik (Croatie)",
+   "frwiki": "Palais Sponza",
+   "image": "Dubrovnik, Sponza's palace IMG 8147.jpg",
+   "description": "Le palais Sponza (en croate : Palača Sponza ; en italien : Palazzo Sponza), également appelé Divona (de dogana, douane), est un palais du XVIe siècle situé à Dubrovnik, en Croatie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3396134",
+   "name": "Lovrijenac",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.64073,
+   "lon": 18.10441,
+   "langs": 19,
+   "stars": 2,
+   "type": "fort de la croatie | lovrijenac",
+   "wikidataDescription": "fort de la Croatie",
+   "frwiki": "Lovrijenac",
+   "image": "Fort Lovrijenac,Dubrovnik,Croatia.jpg",
+   "description": "Lovrijenac ou fort Lovrijenac, parfois appelé forteresse Saint-Laurent et surnommé le « Gibraltar de Dubrovnik », est une forteresse située à l'extérieur du mur ouest de la ville de Dubrovnik, en Croatie, près de la mer.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1442774",
+   "name": "Pont Franjo-Tuđman",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.66827,
+   "lon": 18.07942,
+   "langs": 17,
+   "stars": 2,
+   "type": "pont franjo-tuđman",
+   "wikidataDescription": "",
+   "frwiki": "Pont Franjo-Tuđman",
+   "image": "Dubrovnik-bridge.jpg",
+   "description": "Le pont Franjo Tuđman, en croate : Most dr. Franje Tuđmana, est un pont à haubans situé au nord de Dubrovnik en Croatie. Il permet à la route nationale croate D8 de franchir le Rijeka Dubrovačka, un aber de la Mer Adriatique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2750095",
+   "name": "Synagogue de Dubrovnik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.65056,
+   "lon": 18.09139,
+   "langs": 17,
+   "stars": 2,
+   "type": "synagogue | synagogue de dubrovnik",
+   "wikidataDescription": "synagogue en Croatie",
+   "frwiki": "Synagogue de Dubrovnik",
+   "image": "אבישי טייכר 157.jpg",
+   "description": "La synagogue de Dubrovnik ou Synagogue de Raguse fut construite en 1352. Elle est ainsi la plus ancienne synagogue séfarade encore utilisée aujourd'hui et la seconde plus ancienne synagogue d'Europe après la Synagogue vieille-nouvelle de Prague.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11908072",
+   "name": "Plage de Banje",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 42.64139,
+   "lon": 18.11583,
+   "langs": 7,
+   "stars": 2,
+   "type": "plage de banje",
+   "wikidataDescription": "",
+   "frwiki": "Plage de Banje",
+   "image": "Banje Beach.jpg",
+   "description": "Banje est la plage la plus célèbre et la plus populaire de Dubrovnik en Croatie. La plage de galets est située à proximité immédiate de la vieille ville à l'est, entre l'hôtel Excelsior et le Lazaret.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q58289",
+   "name": "Comitat de Dubrovnik-Neretva",
+   "langs": 62,
+   "why": "type non retenu (comitat | comitat de dubrovnik-neretva)"
+  },
+  {
+   "qid": "Q208169",
+   "name": "République de Raguse",
+   "langs": 59,
+   "why": "type non retenu (ancienne république maritime du sud de l'europe | république)"
+  },
+  {
+   "qid": "Q815140",
+   "name": "Siège de Dubrovnik",
+   "langs": 31,
+   "why": "type non retenu (1991/1992 | siège de dubrovnik)"
+  },
+  {
+   "qid": "Q931733",
+   "name": "Murs de Dubrovnik",
+   "langs": 28,
+   "why": "type non retenu (murs de dubrovnik)"
+  },
+  {
+   "qid": "Q277389",
+   "name": "Lokrum",
+   "langs": 27,
+   "why": "type non retenu (île croate | lokrum)"
+  },
+  {
+   "qid": "Q394299",
+   "name": "Župa dubrovačka",
+   "langs": 26,
+   "why": "type non retenu (ville de croatie | župa dubrovačka)"
+  },
+  {
+   "qid": "Q584428",
+   "name": "Cathédrale de l'Assomption-de-la-Bienheureuse-Vierge-Marie de Dubrovnik",
+   "langs": 25,
+   "why": "doublon de Palais du Recteur"
+  },
+  {
+   "qid": "Q1818100",
+   "name": "Stradun",
+   "langs": 23,
+   "why": "type non retenu (stradun)"
+  },
+  {
+   "qid": "Q2576277",
+   "name": "Séisme du 6 avril 1667 à Dubrovnik",
+   "langs": 19,
+   "why": "type non retenu (séisme du 6 avril 1667 à dubrovnik)"
+  },
+  {
+   "qid": "Q3434033",
+   "name": "Église Saint-Sauveur de Dubrovnik",
+   "langs": 18,
+   "why": "doublon de Couvent franciscain de Dubrovnik"
+  },
+  {
+   "qid": "Q22158904",
+   "name": "Siège de Raguse",
+   "langs": 16,
+   "why": "type non retenu (866 | siège de raguse)"
+  },
+  {
+   "qid": "Q2986286",
+   "name": "Église Saint-Blaise de Dubrovnik",
+   "langs": 16,
+   "why": "doublon de Palais du Recteur"
+  },
+  {
+   "qid": "Q3069512",
+   "name": "Mlini",
+   "langs": 14,
+   "why": "type non retenu (ville de croatie | mlini)"
+  },
+  {
+   "qid": "Q3509014",
+   "name": "Tour de l'horloge de Dubrovnik",
+   "langs": 11,
+   "why": "doublon de Couvent franciscain de Dubrovnik"
+  },
+  {
+   "qid": "Q2470079",
+   "name": "Ivanica",
+   "langs": 10,
+   "why": "type non retenu (village de bosnie-herzégovine | ivanica)"
+  },
+  {
+   "qid": "Q3035565",
+   "name": "Slavogostići",
+   "langs": 8,
+   "why": "type non retenu (village de bosnie-herzégovine | slavogostići)"
+  },
+  {
+   "qid": "Q2473891",
+   "name": "Zaplanik",
+   "langs": 8,
+   "why": "type non retenu (village de bosnie-herzégovine | zaplanik)"
+  },
+  {
+   "qid": "Q3035391",
+   "name": "Kalađurđevići",
+   "langs": 7,
+   "why": "type non retenu (village de bosnie-herzégovine | kalađurđevići)"
+  },
+  {
+   "qid": "Q2470037",
+   "name": "Uskoplje",
+   "langs": 7,
+   "why": "type non retenu (village de bosnie-herzégovine | uskoplje)"
+  },
+  {
+   "qid": "Q3563800",
+   "name": "Vukovići",
+   "langs": 7,
+   "why": "type non retenu (village | vukovići)"
+  },
+  {
+   "qid": "Q910661",
+   "name": "Vieille ville de Dubrovnik",
+   "langs": 7,
+   "why": "doublon de Couvent franciscain de Dubrovnik"
+  },
+  {
+   "qid": "Q5884916",
+   "name": "Église de la Sainte-Annonciation de Dubrovnik",
+   "langs": 7,
+   "why": "doublon de Couvent franciscain de Dubrovnik"
+  },
+  {
+   "qid": "Q18199199",
+   "name": "Siège de Raguse",
+   "langs": 6,
+   "why": "type non retenu (1806 | siège de raguse)"
+  }
+ ]
+}

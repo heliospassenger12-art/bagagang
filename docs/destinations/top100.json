@@ -25,7 +25,7 @@
     {"rank": 22, "batch": 3, "name": "Séville", "country": "ES", "wiki": "Séville", "key": "seville", "aliases": ["seville", "sevilla"], "tz": "Europe/Madrid", "radiusKm": 6, "minLangs": 8},
     {"rank": 23, "batch": 3, "name": "Naples", "country": "IT", "wiki": "Naples", "key": "naples", "aliases": ["naples", "napoli"], "tz": "Europe/Rome", "radiusKm": 8, "minLangs": 8},
     {"rank": 24, "batch": 3, "name": "Édimbourg", "country": "GB", "wiki": "Édimbourg", "key": "edinburgh", "aliases": ["edimbourg", "edinburgh"], "tz": "Europe/London", "radiusKm": 7, "minLangs": 8},
-    {"rank": 25, "batch": 3, "name": "Bruxelles", "country": "BE", "wiki": "Bruxelles", "key": "brussels", "aliases": ["bruxelles", "brussels", "brussel"], "tz": "Europe/Brussels", "radiusKm": 7, "minLangs": 8},
+    {"rank": 25, "batch": 3, "name": "Bruxelles", "country": "BE", "wiki": "Ville de Bruxelles", "key": "brussels", "aliases": ["bruxelles", "brussels", "brussel"], "tz": "Europe/Brussels", "radiusKm": 7, "minLangs": 8},
     {"rank": 26, "batch": 3, "name": "Stockholm", "country": "SE", "wiki": "Stockholm", "key": "stockholm", "aliases": ["stockholm"], "tz": "Europe/Stockholm", "radiusKm": 7, "minLangs": 8},
     {"rank": 27, "batch": 3, "name": "Cracovie", "country": "PL", "wiki": "Cracovie", "key": "krakow", "aliases": ["cracovie", "krakow", "cracow"], "tz": "Europe/Warsaw", "radiusKm": 7, "minLangs": 8},
     {"rank": 28, "batch": 3, "name": "Palma de Majorque", "country": "ES", "wiki": "Palma", "key": "palma", "aliases": ["palma", "majorque", "mallorca"], "tz": "Europe/Madrid", "radiusKm": 25, "minLangs": 6},

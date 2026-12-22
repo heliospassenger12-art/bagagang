@@ -1,0 +1,195 @@
+{
+ "key": "malaga",
+ "name": "Malaga",
+ "aliases": [
+  "malaga"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  36.721,
+  -4.4151
+ ],
+ "wikidata": "Q8851",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1582758",
+   "name": "Cathédrale de l'Incarnation de Malaga",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.72004,
+   "lon": -4.42012,
+   "langs": 29,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale de l'incarnation de malaga",
+   "wikidataDescription": "édifice religieux en Espagne",
+   "frwiki": "Cathédrale de l'Incarnation de Malaga",
+   "image": "\"Ein beeindruckendes Beispiel der spanischen Renaissance-Architektur\". 07.jpg",
+   "description": "La cathédrale de l'Incarnation (en espagnol : catedral de la Encarnación), à Malaga, est un des monuments majeurs de la Renaissance en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3127243",
+   "name": "Alcazaba",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.721,
+   "lon": -4.416,
+   "langs": 23,
+   "stars": 2,
+   "type": "forteresse | alcazaba",
+   "wikidataDescription": "forteresse en Espagne",
+   "frwiki": "Alcazaba (Malaga)",
+   "image": "Alcazaba de Málaga desde el puerto edited.JPG",
+   "description": "L'Alcazaba de Malaga (de l'arabe al-Qasbah, en arabe : قصبة, littéralement citadelle) est un palais et une forteresse bâtie par la Taïfa des Hammudites au XIe siècle dans la ville andalouse de Malaga.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1368396",
+   "name": "Musée Picasso",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 36.72111,
+   "lon": -4.41778,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée espagnol | musée picasso",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée Picasso (Malaga)",
+   "image": "MuseoPicassoMalaga.jpg",
+   "description": "Le musée Picasso de Malaga est un musée entièrement consacré à l'artiste Pablo Picasso (1881-1973) ouvert en 2003 à Malaga, en Espagne, ville natale de l'artiste.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1049197",
+   "name": "Château du Gibralfaro",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.72333,
+   "lon": -4.41167,
+   "langs": 12,
+   "stars": 2,
+   "type": "forteresse | château du gibralfaro",
+   "wikidataDescription": "forteresse à Malaga",
+   "frwiki": "Château du Gibralfaro",
+   "image": "Fale - Spain - Malaga - 3.jpg",
+   "description": "Le château du Gibralfaro est une forteresse située dans la ville de Malaga en Andalousie (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11692328",
+   "name": "Mosquée de Al-Andalus",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.7192,
+   "lon": -4.4383,
+   "langs": 11,
+   "stars": 2,
+   "type": "mosquée de al-andalus",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée de Al-Andalus",
+   "image": "Mezquita de al-Ándalus1.jpg",
+   "description": "La Mosquée de Al-Andalus (arabe : مسجد الأندلس), aussi connue sous le nom de Mosquée de Málaga, est un temple islamique situé dans la ville de Málaga, en Espagne. Elle a été inaugurée en 2008.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5043601",
+   "name": "Musée Carmen-Thyssen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 36.72139,
+   "lon": -4.42278,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée espagnol | musée carmen-thyssen",
+   "wikidataDescription": "musée espagnol à Malaga",
+   "frwiki": "Musée Carmen-Thyssen",
+   "image": "Museo Carmen Thyssen - Palacio de Villalón.jpg",
+   "description": "Le musée Carmen-Thyssen (Museo Carmen Thyssen Málaga) est l'un des principaux musées de la ville espagnole de Malaga.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q95028",
+   "name": "Province de Malaga",
+   "langs": 77,
+   "why": "type non retenu (province d'espagne | province de malaga)"
+  },
+  {
+   "qid": "Q17956",
+   "name": "Guadalhorce",
+   "langs": 23,
+   "why": "type non retenu (fleuve d'andalousie | guadalhorce)"
+  },
+  {
+   "qid": "Q694502",
+   "name": "Bataille navale de Vélez-Málaga",
+   "langs": 18,
+   "why": "type non retenu (bataille navale | bataille navale de vélez-málaga)"
+  },
+  {
+   "qid": "Q1668721",
+   "name": "Palacio de Deportes José María Martín Carpena",
+   "langs": 18,
+   "why": "type non retenu (palacio de deportes josé maría martín carpena)"
+  },
+  {
+   "qid": "Q801214",
+   "name": "Gare de Malaga-María Zambrano",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de malaga-maría zambrano)"
+  },
+  {
+   "qid": "Q523311",
+   "name": "Arènes de Malaga",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de la province de málaga | arènes de malaga)"
+  },
+  {
+   "qid": "Q2032683",
+   "name": "Bataille de Málaga",
+   "langs": 14,
+   "why": "type non retenu (bataille de la guerre d'espagne | bataille de málaga)"
+  },
+  {
+   "qid": "Q3179524",
+   "name": "Port de Malaga",
+   "langs": 12,
+   "why": "type non retenu (port trouve | port de malaga)"
+  },
+  {
+   "qid": "Q4276495",
+   "name": "Musée de Malaga",
+   "langs": 12,
+   "why": "doublon de Cathédrale de l'Incarnation de Malaga"
+  },
+  {
+   "qid": "Q16545730",
+   "name": "Centre Pompidou Málaga",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de la province de málaga | centre pompidou málaga)"
+  }
+ ]
+}

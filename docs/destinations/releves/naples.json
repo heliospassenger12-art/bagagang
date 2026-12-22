@@ -1,0 +1,987 @@
+{
+ "key": "naples",
+ "name": "Naples",
+ "aliases": [
+  "naples",
+  "napoli"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  40.8333,
+  14.25
+ ],
+ "wikidata": "Q2634",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q82709",
+   "name": "Stade Diego-Armando-Maradona",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 40.82797,
+   "lon": 14.19301,
+   "langs": 50,
+   "stars": 3,
+   "type": "stade de football | stade diego-armando-maradona",
+   "wikidataDescription": "stade de football situé à Naples, en Italie",
+   "frwiki": "Stade Diego-Armando-Maradona (Naples)",
+   "image": "Stadio Maradona Serie A.jpg",
+   "description": "Le stade Diego-Armando-Maradona, anciennement stade San Paolo, est un stade italien situé à Naples en Campanie en Italie. Il accueille les matchs du SSC Naples.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q628491",
+   "name": "Teatro San Carlo",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 40.83739,
+   "lon": 14.24958,
+   "langs": 42,
+   "stars": 3,
+   "type": "opéra de naples | teatro san carlo",
+   "wikidataDescription": "opéra de Naples, Italie",
+   "frwiki": "Teatro San Carlo",
+   "image": "Teatro de San Carlos, Nápoles, Italia, 2023-03-25, DD 184-186 HDR.jpg",
+   "description": "Le Teatro San Carlo, ou Teatro di San Carlo, Real Teatro di San Carlo, édifié le 4 novembre 1737, est l'opéra de Naples.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637248",
+   "name": "Musée archéologique national de Naples",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.85338,
+   "lon": 14.25049,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée italien | musée archéologique national de naples",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée archéologique national de Naples",
+   "image": "Museo Archeologico Nazionale di Napoli - panoramio (1).jpg",
+   "description": "Le musée archéologique national de Naples (en italien, Museo archeologico nazionale di Napoli) est un musée principalement consacré à l'antiquité classique qui rassemble une des plus riches collections gréco-romaines existant au monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q290549",
+   "name": "Musée de Capodimonte",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.867,
+   "lon": 14.25056,
+   "langs": 34,
+   "stars": 3,
+   "type": "musée italien | musée de capodimonte",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Musée de Capodimonte",
+   "image": "Museo Capodimonte Napoli facciata Sudovest.jpg",
+   "description": "Le musée de Capodimonte (en italien Museo nazionale di Capodimonte) est l'un des musées les plus importants de Naples, et l'un des plus grands musées d'Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q781219",
+   "name": "Castel Nuovo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8384,
+   "lon": 14.25267,
+   "langs": 33,
+   "stars": 3,
+   "type": "forteresse | castel nuovo",
+   "wikidataDescription": "forteresse à Naples",
+   "frwiki": "Castel Nuovo",
+   "image": "Castel Nuovo, Nápoles, Italia, 2023-03-25, DD 146.jpg",
+   "description": "Castel Nuovo (en français: Château Neuf), est un édifice historique et un des symboles de la ville de Naples. Il est connu par les Napolitains sous le nom de Maschio Angioino (« donjon angevin »).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q256486",
+   "name": "Cathédrale Notre-Dame-de-l'Assomption de Naples",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.8525,
+   "lon": 14.2596,
+   "langs": 32,
+   "stars": 3,
+   "type": "église italienne | cathédrale notre-dame-de-l'assomption de naples",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Cathédrale Notre-Dame-de-l'Assomption de Naples",
+   "image": "Naples Cathedral - Duomo di Napoli, Façade (5315-Pan).jpg",
+   "description": "La cathédrale de Naples, officiellement cathédrale Notre-Dame-de-l'Assomption de Naples (en italien : cattedrale metropolitana di Santa Maria Assunta), bâtie à la fin du XIIIe et du début du XIVe siècle, est le siège de l'archidiocèse de Naples.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q426339",
+   "name": "Palais royal de Naples",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.83614,
+   "lon": 14.24928,
+   "langs": 29,
+   "stars": 2,
+   "type": "palace | palais royal de naples",
+   "wikidataDescription": "Palace à Naples (Italie)",
+   "frwiki": "Palais royal de Naples",
+   "image": "Il Palazzo reale (cropped).jpg",
+   "description": "Le palais royal de Naples est l'une des quatre résidences royales utilisées par les Bourbons durant le royaume des Deux-Siciles. Il clôt la symétrie de la monumentale Piazza del Plebiscito, face à la façade néoclassique de la Basilique San Francesco di Paola.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q645041",
+   "name": "Castel dell'Ovo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.82824,
+   "lon": 14.24729,
+   "langs": 26,
+   "stars": 2,
+   "type": "château | castel dell'ovo",
+   "wikidataDescription": "château à Naples, en Italie",
+   "frwiki": "Castel dell'Ovo",
+   "image": "Castel dell' Ovo.jpg",
+   "description": "Le Castel dell'Ovo (en français : château de l'Œuf) est un château situé dans la ville italienne de Naples.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q897839",
+   "name": "Chapelle Sansevero",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.84919,
+   "lon": 14.25488,
+   "langs": 21,
+   "stars": 2,
+   "type": "église italienne | chapelle sansevero",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Chapelle Sansevero",
+   "image": "Immagine d'insieme 2, Cappella Sansevero.jpg",
+   "description": "La chapelle Sansevero (en italien cappella Sansevero ou chiesa di Santa Maria della Pietà) est une chapelle située dans le centre historique de la ville de Naples en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1048627",
+   "name": "Château Sant'Elmo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.84381,
+   "lon": 14.23901,
+   "langs": 21,
+   "stars": 2,
+   "type": "château sant'elmo",
+   "wikidataDescription": "",
+   "frwiki": "Château Sant'Elmo",
+   "image": "Napoli -mix- 2019 by-RaBoe 069.jpg",
+   "description": "Le château Sant’Elmo est un château médiéval et un musée, situé sur la colline du Vomero, à Naples. Il était autrefois appelé Paturcium et se trouve dans le lieu où il y avait, au Xe siècle, une église dédiée à saint Érasme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810104",
+   "name": "Basilique Sainte-Claire de Naples",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.84694,
+   "lon": 14.2528,
+   "langs": 18,
+   "stars": 2,
+   "type": "église | basilique sainte-claire de naples",
+   "wikidataDescription": "église à Naples, Italie",
+   "frwiki": "Basilique Sainte-Claire de Naples",
+   "image": "Santa Chiara (Naples) - Exterior.jpg",
+   "description": "La basilique Sainte-Claire est une basilique de Naples, consacrée à sainte Claire. Elle a en annexe un monastère double. Les deux édifices ont été construits entre 1310 et 1340 à l'emplacement de thermes romains.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1007726",
+   "name": "Galleria Umberto I",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 40.83837,
+   "lon": 14.24943,
+   "langs": 18,
+   "stars": 2,
+   "type": "galerie marchande de naples | galleria umberto i",
+   "wikidataDescription": "galerie marchande de Naples, Italie",
+   "frwiki": "Galleria Umberto I",
+   "image": "Galleria San Martino. 01.JPG",
+   "description": "La Galleria Umberto I est une galerie marchande construite à Naples entre 1887 et 1891.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q858940",
+   "name": "Castel Capuano",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.85327,
+   "lon": 14.26416,
+   "langs": 17,
+   "stars": 2,
+   "type": "château | castel capuano",
+   "wikidataDescription": "château à Naples (Italie)",
+   "frwiki": "Castel Capuano",
+   "image": "Napoli - Castel Capuano.jpg",
+   "description": "Le castel Capuano est un château situé dans la ville de Naples dans le Sud de l'Italie. Il tient son nom du fait qu'il se trouvait à l'emplacement d'où partait la route vers Capoue dans les murs de la ville, à l'extrémité du Decumanus maximus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1084608",
+   "name": "Basilique San Lorenzo Maggiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.85093,
+   "lon": 14.25812,
+   "langs": 16,
+   "stars": 2,
+   "type": "église a naples | basilique san lorenzo maggiore",
+   "wikidataDescription": "église a Naples, Italie",
+   "frwiki": "Basilique San Lorenzo Maggiore",
+   "image": "San Lorenzo facciata.jpg",
+   "description": "San Lorenzo Maggiore est une des basiliques les plus anciennes de Naples.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q924853",
+   "name": "Grotte du Chien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8333,
+   "lon": 14.1667,
+   "langs": 15,
+   "stars": 2,
+   "type": "grotte de campanie | grotte du chien",
+   "wikidataDescription": "grotte de Campanie, Italie",
+   "frwiki": "Grotte du Chien (Pouzzoles)",
+   "image": "Grotta del Cane.jpg",
+   "description": "La grotte du Chien (grotta del Cane) est située dans les champs Phlégréens près de Pouzzoles (région de Campanie, Italie), à proximité du lac d'Agnano. Elle est le siège d'émanations toxiques, dues à l'activité volcanique de la région.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2034636",
+   "name": "Observatoire astronomique de Capodimonte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.86286,
+   "lon": 14.25506,
+   "langs": 15,
+   "stars": 2,
+   "type": "institut de recherche | observatoire astronomique de capodimonte",
+   "wikidataDescription": "Institut de recherche à Naples, Italie",
+   "frwiki": "Observatoire astronomique de Capodimonte",
+   "image": "Logo-inaf-oacn-2021.jpg",
+   "description": "L'Observatoire astronomique de Capodimonte (Osservatorio Astronomico di Capodimonte) est le département napolitain de l'Institut national d'astrophysique (Istituto Nazionale di Astrofisica, INAF), le plus important centre de recherche italien qui favorise,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q717930",
+   "name": "Basilique Santa Maria del Carmine Maggiore",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.84677,
+   "lon": 14.26823,
+   "langs": 13,
+   "stars": 2,
+   "type": "édifice religieux de naples | basilique santa maria del carmine maggiore",
+   "wikidataDescription": "édifice religieux de Naples, Italie",
+   "frwiki": "Basilique Santa Maria del Carmine Maggiore",
+   "image": "CarmineMaggiore Napoli.png",
+   "description": "Santa Maria del Carmine Maggiore (Notre-Dame du Mont-Carmel) est une des plus grandes basiliques de Naples, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q514901",
+   "name": "Basilique Santa Maria della Sanità",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.85968,
+   "lon": 14.24893,
+   "langs": 13,
+   "stars": 2,
+   "type": "église italienne | basilique santa maria della sanità",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Basilique Santa Maria della Sanità",
+   "image": "SantaMariaSanitàFacciata.jpg",
+   "description": "La basilique Santa Maria della Sanità (Sainte-Marie-de-la-Santé; parfois populairement San Vincenzo alla Sanità) est une église de Naples située dans le quartier dit rione Sanità et érigée selon les plans du frère dominicain Giuseppe Nuvolo entre 1602 et…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q926401",
+   "name": "Piazza Dante",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8489,
+   "lon": 14.25038,
+   "langs": 13,
+   "stars": 2,
+   "type": "place de naples | piazza dante",
+   "wikidataDescription": "place de Naples, Italie",
+   "frwiki": "Piazza Dante (Naples)",
+   "image": "Piazza Dante (Naples).jpg",
+   "description": "Piazza Dante (en français : « Place Dante ») est une importante place de Naples dédiée au poète Dante Alighieri dont la statue sculptée au XIXe siècle par Tito Angelini domine la place.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q967776",
+   "name": "Observatoire du Vésuve",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8197,
+   "lon": 14.1824,
+   "langs": 12,
+   "stars": 2,
+   "type": "observatoire volcanologique italien du vésuve | observatoire du vésuve",
+   "wikidataDescription": "observatoire volcanologique italien du Vésuve, des champs Phlégréens, Ischia et du Stromboli",
+   "frwiki": "Observatoire du Vésuve",
+   "image": "Reale OsservatorioVesuviano 2016.jpg",
+   "description": "L'observatoire du Vésuve ou, plus rarement, l'observatoire vésuvien (Osservatorio Vesuviano en italien) est l'observatoire volcanologique italien qui assure l'étude et la surveillance de trois volcans de Campanie, le Vésuve, les champs Phlégréens et…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3737242",
+   "name": "Pio Monte della Misericordia",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.85187,
+   "lon": 14.26043,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée italien | pio monte della misericordia",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Pio Monte della Misericordia",
+   "image": "Logo Pio Monte della Misericordia Napoli.svg",
+   "description": "Le Pio Monte della Misericordia est une église et un musée de Naples, en Italie, bâtiment monumental situé sur la Piazza Riario Sforza, le long du decumanus maximus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q834089",
+   "name": "Porta Capuana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8544,
+   "lon": 14.26543,
+   "langs": 11,
+   "stars": 2,
+   "type": "porte d'accès | porta capuana",
+   "wikidataDescription": "porte d'accès à la ville de Naples, en Italie",
+   "frwiki": "Porta Capuana",
+   "image": "Porta Capuana 2025.jpg",
+   "description": "La Porta Capuana est une porte monumentale du XVe siècle qui faisait partie jadis des murailles fortifiées de la ville de Naples. Elle marquait l'entrée du decumanus maximus de la cité antique de Néapolis.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q682173",
+   "name": "Villa Pignatelli",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.8349,
+   "lon": 14.2335,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée italien | villa pignatelli",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Villa Pignatelli",
+   "image": "Napoli - Villa Pignatelli9.jpg",
+   "description": "La villa Pignatelli est une villa et un musée de Naples, dans le Sud de l'Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3663206",
+   "name": "Catacombes San Gennaro",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.86418,
+   "lon": 14.24762,
+   "langs": 10,
+   "stars": 2,
+   "type": "catacombes san gennaro",
+   "wikidataDescription": "",
+   "frwiki": "Catacombes San Gennaro",
+   "image": "Catacumbas de San Gennaro 05.JPG",
+   "description": "Les catacombes San Gennaro (en français : catacombes Saint Janvier) sont des centres souterrains d'enterrements paléochrétiens, situés à Naples, en Italie. Elles se trouvent dans la partie nord de la ville, dans le versant qui conduit à Capodimonte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q718315",
+   "name": "Villa Floridiana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.8394,
+   "lon": 14.23005,
+   "langs": 10,
+   "stars": 2,
+   "type": "villa floridiana",
+   "wikidataDescription": "",
+   "frwiki": "Villa Floridiana",
+   "image": "Villa floridiana02.jpg",
+   "description": "La villa Floridiana désigne une villa néoclassique et un grand parc situés dans le quartier du Vomero à Naples. Elle donne sur les faubourgs occidentaux de Chiaia et Mergellina.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3891121",
+   "name": "Palais Zevallos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.83973,
+   "lon": 14.24861,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée italien | palais zevallos",
+   "wikidataDescription": "musée italien",
+   "frwiki": "Palais Zevallos",
+   "image": "Napoli - Palazzo Colonna di Stigliano.jpg",
+   "description": "Le palais Zevallos (parfois appelé palais Colonna di Stigliano) est un palais construit au XVIIe siècle et situé à Naples, 185 Via Toledo, dans le quartier historique de San Ferdinando.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q72414",
+   "name": "Portici",
+   "langs": 68,
+   "why": "type non retenu (commune italienne | portici)"
+  },
+  {
+   "qid": "Q15123",
+   "name": "Province de Naples",
+   "langs": 64,
+   "why": "type non retenu (province italienne | province de naples)"
+  },
+  {
+   "qid": "Q72497",
+   "name": "San Giorgio a Cremano",
+   "langs": 58,
+   "why": "type non retenu (commune italienne | san giorgio a cremano)"
+  },
+  {
+   "qid": "Q71967",
+   "name": "Casavatore",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | casavatore)"
+  },
+  {
+   "qid": "Q58891",
+   "name": "Sant'Arpino",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | sant'arpino)"
+  },
+  {
+   "qid": "Q18241891",
+   "name": "Ville métropolitaine de Naples",
+   "langs": 48,
+   "why": "type non retenu (ville métropolitaine italienne | ville métropolitaine de nap)"
+  },
+  {
+   "qid": "Q849383",
+   "name": "Aéroport de Naples-Capodichino",
+   "langs": 38,
+   "why": "type non retenu (aéroport desservant naples | aéroport de naples-capodichino)"
+  },
+  {
+   "qid": "Q618521",
+   "name": "Vénus callipyge",
+   "langs": 23,
+   "why": "type non retenu (type de vénus antique | vénus callipyge)"
+  },
+  {
+   "qid": "Q374591",
+   "name": "Hercule Farnèse",
+   "langs": 23,
+   "why": "type non retenu (hercule farnèse)"
+  },
+  {
+   "qid": "Q859732",
+   "name": "Chartreuse Saint-Martin de Naples",
+   "langs": 22,
+   "why": "type non retenu (ancien monastère et musée | chartreuse saint-martin de naple)"
+  },
+  {
+   "qid": "Q581804",
+   "name": "Taureau Farnèse",
+   "langs": 21,
+   "why": "type non retenu (sculpture | taureau farnèse)"
+  },
+  {
+   "qid": "Q2555479",
+   "name": "Atlas Farnèse",
+   "langs": 20,
+   "why": "type non retenu (sculpture | atlas farnèse)"
+  },
+  {
+   "qid": "Q241410",
+   "name": "Basilique San Francesco di Paola",
+   "langs": 20,
+   "why": "doublon de Teatro San Carlo"
+  },
+  {
+   "qid": "Q539873",
+   "name": "Voile aux Jeux olympiques d'été de 1960",
+   "langs": 19,
+   "why": "type non retenu (voile aux jeux olympiques d'été de 1960)"
+  },
+  {
+   "qid": "Q4115652",
+   "name": "Palais royal de Capodimonte",
+   "langs": 18,
+   "why": "doublon de Musée de Capodimonte"
+  },
+  {
+   "qid": "Q1047594",
+   "name": "Piazza del Plebiscito",
+   "langs": 17,
+   "why": "doublon de Palais royal de Naples"
+  },
+  {
+   "qid": "Q1635328",
+   "name": "Quatre journées de Naples",
+   "langs": 16,
+   "why": "type non retenu (quatre journées de naples)"
+  },
+  {
+   "qid": "Q589347",
+   "name": "Pausilippe",
+   "langs": 16,
+   "why": "type non retenu (quartier italien | pausilippe)"
+  },
+  {
+   "qid": "Q801237",
+   "name": "Gare de Naples-Centrale",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire italienne | gare de naples-centrale)"
+  },
+  {
+   "qid": "Q799950",
+   "name": "Bagnoli",
+   "langs": 16,
+   "why": "type non retenu (quartier italien | bagnoli)"
+  },
+  {
+   "qid": "Q3697674",
+   "name": "Le Christ voilé",
+   "langs": 16,
+   "why": "type non retenu (sculpture de giuseppe sanmartino | le christ voilé)"
+  },
+  {
+   "qid": "Q180632",
+   "name": "Portrait de Paul III avec ses petits-fils",
+   "langs": 16,
+   "why": "type non retenu (peinture de titien | portrait de paul iii avec ses petits-fi)"
+  },
+  {
+   "qid": "Q832957",
+   "name": "Centre historique de Naples",
+   "langs": 16,
+   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Naples"
+  },
+  {
+   "qid": "Q897603",
+   "name": "Église San Domenico Maggiore",
+   "langs": 16,
+   "why": "doublon de Basilique San Lorenzo Maggiore"
+  },
+  {
+   "qid": "Q2256644",
+   "name": "Biblioteca nazionale Vittorio Emanuele III",
+   "langs": 15,
+   "why": "type non retenu (bibliothèque nationale | biblioteca nazionale vittorio emanu)"
+  },
+  {
+   "qid": "Q693174",
+   "name": "Basilique San Paolo Maggiore",
+   "langs": 14,
+   "why": "doublon de Basilique San Lorenzo Maggiore"
+  },
+  {
+   "qid": "Q718774",
+   "name": "Église du Gesù Nuovo de Naples",
+   "langs": 14,
+   "why": "doublon de Basilique Sainte-Claire de Naples"
+  },
+  {
+   "qid": "Q368820",
+   "name": "Conservatoire San Pietro a Majella de Naples",
+   "langs": 13,
+   "why": "type non retenu (école supérieure de musique | conservatoire san pietro a maj)"
+  },
+  {
+   "qid": "Q3398528",
+   "name": "Port de Naples",
+   "langs": 13,
+   "why": "type non retenu (port de naples)"
+  },
+  {
+   "qid": "Q955081",
+   "name": "Basilique San Giacomo degli Spagnoli",
+   "langs": 13,
+   "why": "doublon de Teatro San Carlo"
+  },
+  {
+   "qid": "Q221640",
+   "name": "Real Albergo dei Poveri de Naples",
+   "langs": 12,
+   "why": "type non retenu (real albergo dei poveri de naples)"
+  },
+  {
+   "qid": "Q3625498",
+   "name": "Siège de Naples",
+   "langs": 12,
+   "why": "type non retenu (siège de 542-543 | siège de naples)"
+  },
+  {
+   "qid": "Q3361360",
+   "name": "Palazzo dello Spagnolo",
+   "langs": 12,
+   "why": "type non retenu (palazzo dello spagnolo)"
+  },
+  {
+   "qid": "Q718790",
+   "name": "Palazzo Donn'Anna",
+   "langs": 12,
+   "why": "type non retenu (palazzo donn'anna)"
+  },
+  {
+   "qid": "Q220221",
+   "name": "Stazione zoologica Anton Dohrn",
+   "langs": 11,
+   "why": "type non retenu (institut de recherche italien | stazione zoologica anton doh)"
+  },
+  {
+   "qid": "Q1071579",
+   "name": "Chiaia",
+   "langs": 11,
+   "why": "type non retenu (quartier italien | chiaia)"
+  },
+  {
+   "qid": "Q114566998",
+   "name": "Tournoi de tennis de Naples",
+   "langs": 11,
+   "why": "type non retenu (l'édition 2022 du tournoi de tennis de naples se déroule du )"
+  },
+  {
+   "qid": "Q718973",
+   "name": "Spaccanapoli",
+   "langs": 11,
+   "why": "type non retenu (voie de naples | spaccanapoli)"
+  },
+  {
+   "qid": "Q1633376",
+   "name": "Secondigliano",
+   "langs": 11,
+   "why": "type non retenu (quartier italien | secondigliano)"
+  },
+  {
+   "qid": "Q2932919",
+   "name": "Caffè Gambrinus",
+   "langs": 11,
+   "why": "type non retenu (caffè gambrinus)"
+  },
+  {
+   "qid": "Q1054523",
+   "name": "Fuorigrotta",
+   "langs": 11,
+   "why": "type non retenu (quartier italien | fuorigrotta)"
+  },
+  {
+   "qid": "Q2364240",
+   "name": "Vénus de Capoue",
+   "langs": 11,
+   "why": "type non retenu (vénus de capoue)"
+  },
+  {
+   "qid": "Q3970277",
+   "name": "Gare de Naples Mergellina",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire italienne | gare de naples mergellina)"
+  },
+  {
+   "qid": "Q3970272",
+   "name": "Gare de Naples - Campi Flegrei",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire italienne | gare de naples - campi flegrei)"
+  },
+  {
+   "qid": "Q3802965",
+   "name": "Île de la Gaiola",
+   "langs": 11,
+   "why": "type non retenu (île d'italie | île de la gaiola)"
+  },
+  {
+   "qid": "Q673296",
+   "name": "Palais San Giacomo",
+   "langs": 11,
+   "why": "doublon de Teatro San Carlo"
+  },
+  {
+   "qid": "Q1015161",
+   "name": "Via Toledo",
+   "langs": 10,
+   "why": "type non retenu (voie de naples | via toledo)"
+  },
+  {
+   "qid": "Q671420",
+   "name": "Vomero",
+   "langs": 10,
+   "why": "type non retenu (quartier | vomero)"
+  },
+  {
+   "qid": "Q3604037",
+   "name": "Accademia di belle arti di Napoli",
+   "langs": 10,
+   "why": "type non retenu (académie d'art | accademia di belle arti di napoli)"
+  },
+  {
+   "qid": "Q179714",
+   "name": "Borgo Santa Lucia",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | borgo santa lucia)"
+  },
+  {
+   "qid": "Q977606",
+   "name": "Crypta Neapolitana",
+   "langs": 10,
+   "why": "type non retenu (crypta neapolitana)"
+  },
+  {
+   "qid": "Q1351507",
+   "name": "San Ferdinando",
+   "langs": 10,
+   "why": "type non retenu (quartier de naples | san ferdinando)"
+  },
+  {
+   "qid": "Q1228253",
+   "name": "Palazzo Spinelli di Laurino",
+   "langs": 10,
+   "why": "type non retenu (palazzo spinelli di laurino)"
+  },
+  {
+   "qid": "Q642011",
+   "name": "Arenella",
+   "langs": 10,
+   "why": "type non retenu (quartier italien | arenella)"
+  },
+  {
+   "qid": "Q572009",
+   "name": "Château du Carmine",
+   "langs": 10,
+   "why": "doublon de Basilique Santa Maria del Carmine Maggiore"
+  },
+  {
+   "qid": "Q143886",
+   "name": "Académie pontanienne",
+   "langs": 9,
+   "why": "type non retenu (académie napolitaine du xve siècle | académie pontanienne)"
+  },
+  {
+   "qid": "Q1633367",
+   "name": "Scampia",
+   "langs": 9,
+   "why": "type non retenu (quartier italien | scampia)"
+  },
+  {
+   "qid": "Q282819",
+   "name": "Decumanus maximus",
+   "langs": 9,
+   "why": "type non retenu (rue | decumanus maximus)"
+  },
+  {
+   "qid": "Q3625499",
+   "name": "Siège de Naples",
+   "langs": 9,
+   "why": "type non retenu (siège de 536 | siège de naples)"
+  },
+  {
+   "qid": "Q1766027",
+   "name": "Tournoi de tennis de Naples",
+   "langs": 9,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de naples)"
+  },
+  {
+   "qid": "Q1631800",
+   "name": "San Giovanni a Teduccio",
+   "langs": 9,
+   "why": "type non retenu (quartier italien | san giovanni a teduccio)"
+  },
+  {
+   "qid": "Q646019",
+   "name": "Centro direzionale de Naples",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | centro direzionale de naples)"
+  },
+  {
+   "qid": "Q671696",
+   "name": "Avvocata",
+   "langs": 9,
+   "why": "type non retenu (quartier italien | avvocata)"
+  },
+  {
+   "qid": "Q2342088",
+   "name": "Stella",
+   "langs": 9,
+   "why": "type non retenu (quartier italien | stella)"
+  },
+  {
+   "qid": "Q729943",
+   "name": "Musée du corail Ascione",
+   "langs": 9,
+   "why": "doublon de Galleria Umberto I"
+  },
+  {
+   "qid": "Q1415098",
+   "name": "Villa Comunale de Naples",
+   "langs": 9,
+   "why": "doublon de Villa Pignatelli"
+  },
+  {
+   "qid": "Q718869",
+   "name": "École militaire Nunziatella",
+   "langs": 8,
+   "why": "type non retenu (institution de formation militaire italienne | école militai)"
+  },
+  {
+   "qid": "Q808771",
+   "name": "Barra",
+   "langs": 8,
+   "why": "type non retenu (quartier italien | barra)"
+  },
+  {
+   "qid": "Q1351533",
+   "name": "San Lorenzo",
+   "langs": 8,
+   "why": "type non retenu (quartier italien | san lorenzo)"
+  },
+  {
+   "qid": "Q1351547",
+   "name": "Quartiers espagnols",
+   "langs": 8,
+   "why": "type non retenu (quartiers espagnols)"
+  },
+  {
+   "qid": "Q16529030",
+   "name": "Siège de Naples",
+   "langs": 8,
+   "why": "type non retenu (avril 1528-août 1528 | siège de naples)"
+  },
+  {
+   "qid": "Q958145",
+   "name": "Piazza dei Martiri",
+   "langs": 8,
+   "why": "type non retenu (piazza dei martiri)"
+  },
+  {
+   "qid": "Q1549763",
+   "name": "Îlot de Megaride",
+   "langs": 8,
+   "why": "type non retenu (îlot de megaride)"
+  },
+  {
+   "qid": "Q2521872",
+   "name": "Vicaria",
+   "langs": 8,
+   "why": "type non retenu (quartier italien | vicaria)"
+  },
+  {
+   "qid": "Q649784",
+   "name": "Palazzo Serra di Cassano",
+   "langs": 8,
+   "why": "type non retenu (édifice | palazzo serra di cassano)"
+  },
+  {
+   "qid": "Q1228217",
+   "name": "Palazzo Orsini di Gravina",
+   "langs": 8,
+   "why": "type non retenu (palazzo orsini di gravina)"
+  },
+  {
+   "qid": "Q1945985",
+   "name": "Montecalvario",
+   "langs": 8,
+   "why": "type non retenu (quartier italien | montecalvario)"
+  }
+ ]
+}

@@ -1,0 +1,1082 @@
+{
+ "key": "stockholm",
+ "name": "Stockholm",
+ "aliases": [
+  "stockholm"
+ ],
+ "tz": "Europe/Stockholm",
+ "center": [
+  59.3294,
+  18.0686
+ ],
+ "wikidata": "Q1754",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q750444",
+   "name": "Palais royal de Stockholm",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.32667,
+   "lon": 18.07167,
+   "langs": 44,
+   "stars": 3,
+   "type": "résidence officielle de la monarchie suédoise | palais royal de stockholm",
+   "wikidataDescription": "résidence officielle de la monarchie suédoise",
+   "frwiki": "Palais royal de Stockholm",
+   "image": "Stockholms slott kollage 2011.jpg",
+   "description": "Le palais royal de Stockholm (en suédois : Stockholms slott) est un palais royal situé sur le Norrström, dans la partie nord de Gamla stan (la vieille ville) de Stockholm, en Suède. Il s'agit de la résidence officielle des monarques de Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q213988",
+   "name": "Cimetière boisé de Stockholm",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.27556,
+   "lon": 18.09944,
+   "langs": 43,
+   "stars": 3,
+   "type": "cimetière de stockholm | cimetière boisé de stockholm",
+   "wikidataDescription": "cimetière de Stockholm, Suède",
+   "frwiki": "Cimetière boisé de Stockholm",
+   "image": "Skogskyrkogården Gravfält.jpg",
+   "description": "Le cimetière boisé de Stockholm (Skogskyrkogården i Stockholm) est un cimetière boisé situé dans le quartier Gamla Enskede à Stockholm en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1138684",
+   "name": "Strawberry Arena",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 59.3725,
+   "lon": 18,
+   "langs": 41,
+   "stars": 3,
+   "type": "stade | strawberry arena",
+   "wikidataDescription": "stade situé à Solna, Suède",
+   "frwiki": "Strawberry Arena",
+   "image": "Friends Arena (7751335978).jpg",
+   "description": "La Strawberry Arena (anciennement Friends Arena, également appelée Nationalarenan) est un stade à toit rétractable à Solna, près de Stockholm. Il est le plus grand stade des pays nordiques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q901371",
+   "name": "Musée Vasa",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.32794,
+   "lon": 18.09139,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée | musée vasa",
+   "wikidataDescription": "musée à Stockholm, Suède",
+   "frwiki": "Musée Vasa",
+   "image": "Stockholm Vasa Museum and Nordic Museum 09.jpg",
+   "description": "Le musée Vasa (suédois : Vasamuseet) est un musée maritime situé en Suède à Stockholm, sur l'île de Djurgården.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q842858",
+   "name": "Nationalmuseum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.32861,
+   "lon": 18.07833,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée national et le plus grand musée d'art de suède | nationalmuseum",
+   "wikidataDescription": "musée national et le plus grand musée d'art de Suède, situé à Stockholm",
+   "frwiki": "Nationalmuseum",
+   "image": "Nationalmuseum stockholm 20050902 001.jpg",
+   "description": "Le National museum est un musée situé à Stockholm en Suède, sur la presqu'île de Blasieholmen. Il a été fondé en 1792, et est consacré à l'art, du XVIe siècle au XXe siècle, avec une section consacrée au design contemporain.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q725108",
+   "name": "Skansen",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 59.32611,
+   "lon": 18.10361,
+   "langs": 38,
+   "stars": 3,
+   "type": "musée et zoo montrant la culture populaire suédoise et le mode de vie | skansen",
+   "wikidataDescription": "musée et zoo montrant la culture populaire suédoise et le mode de vie à l'époque préindustrielle, Stockholm",
+   "frwiki": "Skansen",
+   "image": "2010-09-12 - Entrée du park SKANSEN.jpg",
+   "description": "Skansen est un musée de plein air à vocation ethnologique ainsi qu'un parc zoologique situé sur l'île de Djurgården à Stockholm. Il a été fondé en 1891 par Artur Hazelius afin de montrer le mode de vie en Suède durant les siècles passés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1968711",
+   "name": "Musée Nobel",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.32464,
+   "lon": 18.07143,
+   "langs": 35,
+   "stars": 3,
+   "type": "musée | musée nobel",
+   "wikidataDescription": "Musée situé à Stockholm",
+   "frwiki": "Musée Nobel",
+   "image": "Nobelmuseet 2009.jpg",
+   "description": "Le musée Nobel (Nobelmuseet) est un musée situé dans la vieille ville de Stockholm en Suède, au rez-de-chaussée du bâtiment de l'Académie suédoise: Börshuset. Il a ouvert ses portes en 2001, pour les 100 ans du prix Nobel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1133075",
+   "name": "Storkyrkan",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.32583,
+   "lon": 18.07056,
+   "langs": 34,
+   "stars": 3,
+   "type": "cathédrale | storkyrkan",
+   "wikidataDescription": "cathédrale située à Stockholm, Suède",
+   "frwiki": "Storkyrkan",
+   "image": "2023 Storkyrkan, Stockholm (3).jpg",
+   "description": "La Storkyrkan (ce qui signifie littéralement « la grande église »), ou église Saint-Nicolas (Sankt Nikolai kyrka), également la cathédrale de Stockholm, est un édifice religieux, le deuxième plus ancien de Stockholm en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1142142",
+   "name": "Musée nordique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.32917,
+   "lon": 18.09333,
+   "langs": 33,
+   "stars": 3,
+   "type": "musée d'histoire et d'ethnographie | musée nordique",
+   "wikidataDescription": "musée d'histoire et d'ethnographie situé à Stockholm",
+   "frwiki": "Musée nordique",
+   "image": "Nordiska Museet Logo.svg",
+   "description": "Le Musée nordique (Nordiska museet en suédois), situé à sur l'île de Djurgården à Stockholm en Suède, est un musée consacré à l'histoire du peuple suédois et de sa culture depuis la fin du Moyen Âge jusqu'à l'époque contemporaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1274511",
+   "name": "Moderna Museet",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.32639,
+   "lon": 18.08361,
+   "langs": 30,
+   "stars": 3,
+   "type": "musée d'art | moderna museet",
+   "wikidataDescription": "musée d'art à Stockholm",
+   "frwiki": "Moderna Museet",
+   "image": "Moderna museet, 2006.jpg",
+   "description": "Moderna Museet est un musée d'art moderne situé sur l'île de Skeppsholmen dans le centre de Stockholm en Suède. Il a ouvert ses portes en 1958 et son premier directeur fut Pontus Hultén. Le musée dispose depuis 2009 d'un second établissement à Malmö.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1420103",
+   "name": "Musée suédois d'histoire naturelle",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.36889,
+   "lon": 18.05361,
+   "langs": 30,
+   "stars": 3,
+   "type": "musée | musée suédois d'histoire naturelle",
+   "wikidataDescription": "musée à Stockholm, Suède",
+   "frwiki": "Musée suédois d'histoire naturelle",
+   "image": "Naturhistoriska riksmuseet.JPG",
+   "description": "Le Musée suédois d'histoire naturelle (en suédois : Naturhistoriska riksmuseet) situé à Stockholm, a été fondé en 1819 par l'Académie royale des sciences de Suède et reçoit des collections rassemblées par l'Académie depuis sa fondation en 1739.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q657118",
+   "name": "Église de Riddarholmen",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.32472,
+   "lon": 18.06472,
+   "langs": 30,
+   "stars": 3,
+   "type": "nécropole des souverains suédois | église de riddarholmen",
+   "wikidataDescription": "nécropole des souverains suédois, abritant les tombeaux de la majorité des rois, reines, princes et princesses de Suède du XVIIe au XXe siècle",
+   "frwiki": "Église de Riddarholmen",
+   "image": "NZ7 3460 (52488109887).jpg",
+   "description": "L’église de Riddarholmen (en suédois : Riddarholmskyrkan) est une ancienne abbaye de la ville de Stockholm. Située sur l'île de Riddarholmen, au cœur de la vieille ville (Gamla stan), elle est la nécropole des souverains suédois.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1726607",
+   "name": "Musée historique de Stockholm",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.33472,
+   "lon": 18.09028,
+   "langs": 28,
+   "stars": 2,
+   "type": "contient les collections d'objets de l'antiquité suédoise et de l'époque médiévale ainsi que de l'art ecclésiastique | m",
+   "wikidataDescription": "contient les collections d'objets de l'antiquité suédoise et de l'époque médiévale ainsi que de l'art ecclésiastique",
+   "frwiki": "Musée historique de Stockholm",
+   "image": "Historiska Logo.svg",
+   "description": "Le musée historique (Historiska museet) est un musée situé à Narvavägen 13 dans le quartier d'Östermalm à Stockholm en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5574523",
+   "name": "Château de Haga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.36361,
+   "lon": 18.03944,
+   "langs": 25,
+   "stars": 2,
+   "type": "a été construit | château de haga",
+   "wikidataDescription": "a été construit en 1802-1805 dans le Hagaparken pour Gustav IV Adolf",
+   "frwiki": "Château de Haga",
+   "image": "Haga slott 2008b.jpg",
+   "description": "Le château de Haga se situe à Solna dans le Grand Stockholm. Il est la résidence de la princesse héritière de Suède Victoria et de son mari, le prince Daniel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2743819",
+   "name": "ABBA the Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.3179,
+   "lon": 18.0857,
+   "langs": 23,
+   "stars": 2,
+   "type": "musée consacré | abba the museum",
+   "wikidataDescription": "musée consacré au groupe de musique suédois ABBA sur l'île Djurgården, Stockholm",
+   "frwiki": "ABBA the Museum",
+   "image": "ABBA The Museum logo.svg",
+   "description": "Abba the Museum (Abba, le musée en anglais) est un musée consacré au groupe de musique suédois ABBA, situé à Stockholm en Suède. Il a ouvert ses portes le 7 mai 2013.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q844426",
+   "name": "Sergels torg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.3325,
+   "lon": 18.06444,
+   "langs": 21,
+   "stars": 2,
+   "type": "place de stockholm | sergels torg",
+   "wikidataDescription": "place de Stockholm, Suède",
+   "frwiki": "Sergels torg",
+   "image": "Sergelstorg 2008.jpg",
+   "description": "Sergels torg, soit la place Sergel en français, est une place du centre de Stockholm en Suède. Elle porte le nom du sculpteur du XVIIIe siècle Johan Tobias Sergel, dont l'atelier était situé dans les environs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q260304",
+   "name": "Gröna Lund",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 59.32373,
+   "lon": 18.09882,
+   "langs": 20,
+   "stars": 2,
+   "type": "parc d'attractions | gröna lund",
+   "wikidataDescription": "parc d'attractions à Stockholm, Suède",
+   "frwiki": "Gröna Lund",
+   "image": "Grona lund logo.gif",
+   "description": "Gröna Lund est un parc d'attractions situé sur l'île de Djurgården à Stockholm, en Suède. Il a été créé en 1883 et est le plus vieux parc d'attractions suédois. Il s'étend sur une surface assez faible, mais contient les manèges les plus typiques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q666729",
+   "name": "Kungsholmen",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.33294,
+   "lon": 18.02348,
+   "langs": 20,
+   "stars": 2,
+   "type": "île du lac mälaren | kungsholmen",
+   "wikidataDescription": "île du lac Mälaren à Stockholm, Suède",
+   "frwiki": "Kungsholmen",
+   "image": "Mankell Kungsholmen.jpg",
+   "description": "Kungsholmen est une île de Stockholm en Suède sur le lac Mälar, et qui a donné son nom à un district de Kungsholmen.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q298289",
+   "name": "Musée des antiquités de l'Extrême-Orient",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.32694,
+   "lon": 18.08194,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée de stockholm | musée des antiquités de l'extrême-orient",
+   "wikidataDescription": "musée de Stockholm, Suède",
+   "frwiki": "Musée des antiquités de l'Extrême-Orient",
+   "image": "Östasiatiska museet 2009.jpg",
+   "description": "Le musée des antiquités de l'Extrême-Orient (Östasiatiska museet) est un musée public situé à Stockholm, en Suède, sur l'île de Skeppsholmen, dans l'édifice Tyghuset.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15042147",
+   "name": "Cathédrale Saint-Éric de Stockholm",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.31377,
+   "lon": 18.07234,
+   "langs": 19,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale saint-éric de stockholm",
+   "wikidataDescription": "édifice religieux située en Suède",
+   "frwiki": "Cathédrale Saint-Éric de Stockholm",
+   "image": "Katolska Domkyrkan Stockholm.JPG",
+   "description": "La cathédrale Saint-Éric de Stockholm (en suédois : Sankt Eriks katolska domkyrka) est le siège épiscopal du diocèse catholique de Stockholm. Située dans le quartier de Södermalm, elle fut édifiée en 1892.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q681497",
+   "name": "Observatoire de Stockholm",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.34167,
+   "lon": 18.05472,
+   "langs": 18,
+   "stars": 2,
+   "type": "observatoire de stockholm",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire de Stockholm",
+   "image": "Observatoriet-2003-05-05.jpg",
+   "description": "L'observatoire de Stockholm (en suédois : Stockholms observatorium) est un institut de recherche astronomique à Stockholm (Suède), fondé au XVIIIe siècle, et faisant partie aujourd'hui de l'université de Stockholm.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q59482",
+   "name": "Palais de Rosendal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.32888,
+   "lon": 18.11731,
+   "langs": 18,
+   "stars": 2,
+   "type": "bâtiment | palais de rosendal",
+   "wikidataDescription": "bâtiment à Stockholm, Suède",
+   "frwiki": "Palais de Rosendal",
+   "image": "Rosendals palace May 2012.jpg",
+   "description": "Le palais de Rosendal est une maison de plaisance qui est située sur l'île de Djurgården à Stockholm en Suède. L'édifice fut construit pendant les années 1823-1826, suivant le dessin de l'architecte Fredrik Blom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1608760",
+   "name": "Hötorget",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.335,
+   "lon": 18.063,
+   "langs": 14,
+   "stars": 2,
+   "type": "place de stockholm | hötorget",
+   "wikidataDescription": "place de Stockholm, Suède",
+   "frwiki": "Hötorget",
+   "image": "Hotorget-2003-05-12.jpg",
+   "description": "Hötorget (littéralement « la place du foin »), est une place du centre de Stockholm en Suède, dans le district de Norrmalm. Elle accueille tous les jours un marché de fruits et légumes, et est vidée tous les soirs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1750652",
+   "name": "Norrmalmstorg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.33333,
+   "lon": 18.07278,
+   "langs": 13,
+   "stars": 2,
+   "type": "place de stockholm | norrmalmstorg",
+   "wikidataDescription": "place de Stockholm, Suède",
+   "frwiki": "Norrmalmstorg",
+   "image": "Norrmalmstorg 1900talet ugglan.jpg",
+   "description": "Norrmalmstorg (historiquement Packaretorget et aussi Fiskartorget) est une place située entre Hamngatan et Smålandsgatan à Norrmalm dans le centre de Stockholm. La place a reçu son nom actuel en 1853.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q772914",
+   "name": "Palais de Wrangel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.32504,
+   "lon": 18.06276,
+   "langs": 12,
+   "stars": 2,
+   "type": "palais construit | palais de wrangel",
+   "wikidataDescription": "Palais construit au XVIe siècle à Stockholm, Suède",
+   "frwiki": "Palais de Wrangel",
+   "image": "Wrangelska palatset mot torget.jpg",
+   "description": "Le palais de Wrangel ou palais Wrangelska (en suédois Wrangelska palatset) est un bâtiment situé sur l'îlot Riddarholmen dans le centre historique de Stockholm.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q653726",
+   "name": "Parc Haga",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 59.36111,
+   "lon": 18.03333,
+   "langs": 12,
+   "stars": 2,
+   "type": "parc public | parc haga",
+   "wikidataDescription": "parc public situé à Solna, en Suède",
+   "frwiki": "Parc Haga",
+   "image": "Hagaparken Kupferzelt 2007.jpg",
+   "description": "Le parc Haga, en suédois Hagaparken, est un parc à l'anglaise situé à Solna dans la proche banlieue de Stockholm en Suède. Créé sous l'impulsion du roi Gustave III, il s'étend sur 144 hectares, sur la rive ouest du lac Brunnsviken.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1191599",
+   "name": "Pavillon de Gustave III",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.36278,
+   "lon": 18.03917,
+   "langs": 12,
+   "stars": 2,
+   "type": "bâtiment | pavillon de gustave iii",
+   "wikidataDescription": "bâtiment situé près de Stockholm, en Suède",
+   "frwiki": "Pavillon de Gustave III",
+   "image": "Gustav III paviljong maj 2010.jpg",
+   "description": "Le pavillon de Gustave III est un bâtiment situé dans le parc Haga tout près de Stockholm en Suède. Il a été construit entre 1787 et 1792 à l'initiative du roi Gustave III.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2261112",
+   "name": "Stureplan",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.33611,
+   "lon": 18.07278,
+   "langs": 11,
+   "stars": 2,
+   "type": "place de stockholm | stureplan",
+   "wikidataDescription": "place de Stockholm, Suède",
+   "frwiki": "Stureplan",
+   "image": "Stureplan 2007.jpg",
+   "description": "Stureplan est une place publique du centre-ville de Stockholm, la capitale de la Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1897080",
+   "name": "Mariatorget",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.31806,
+   "lon": 18.0625,
+   "langs": 10,
+   "stars": 2,
+   "type": "place de stockholm | mariatorget",
+   "wikidataDescription": "place de Stockholm, Suède",
+   "frwiki": "Mariatorget",
+   "image": "Torsfiske 002.jpg",
+   "description": "Mariatorget est une place ainsi qu'un parc situé sur l'île de Södermalm, à Stockholm en Suède.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1512169",
+   "name": "Strandvägen",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 59.33167,
+   "lon": 18.08833,
+   "langs": 9,
+   "stars": 2,
+   "type": "avenue de stockholm | strandvägen",
+   "wikidataDescription": "avenue de Stockholm, Suède",
+   "frwiki": "Strandvägen",
+   "image": "Strandvägen.JPG",
+   "description": "Strandvägen (en français Route du Rivage) est une avenue prestigieuse de Stockholm (Suède).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q104231",
+   "name": "Comté de Stockholm",
+   "langs": 79,
+   "why": "type non retenu (comté suédois | comté de stockholm)"
+  },
+  {
+   "qid": "Q6015709",
+   "name": "Concours Eurovision de la chanson 2016",
+   "langs": 68,
+   "why": "type non retenu (édition du concours eurovision de la chanson | concours euro)"
+  },
+  {
+   "qid": "Q272930",
+   "name": "Riksdag",
+   "langs": 63,
+   "why": "type non retenu (parlement monocaméral de la suède | riksdag)"
+  },
+  {
+   "qid": "Q191583",
+   "name": "Académie royale des sciences de Suède",
+   "langs": 62,
+   "why": "type non retenu (une des académies royales de suède | académie royale des sci)"
+  },
+  {
+   "qid": "Q109010",
+   "name": "Solna",
+   "langs": 62,
+   "why": "type non retenu (ville de la banlieue de stockholm | solna)"
+  },
+  {
+   "qid": "Q207360",
+   "name": "Académie suédoise",
+   "langs": 52,
+   "why": "type non retenu (académie royale de suède | académie suédoise)"
+  },
+  {
+   "qid": "Q32926",
+   "name": "Avicii Arena",
+   "langs": 49,
+   "why": "type non retenu (salle multisports de stockholm | avicii arena)"
+  },
+  {
+   "qid": "Q219821",
+   "name": "Vasa",
+   "langs": 49,
+   "why": "type non retenu (navire de guerre suédois | vasa)"
+  },
+  {
+   "qid": "Q54349",
+   "name": "Lidingö",
+   "langs": 46,
+   "why": "type non retenu (unité urbaine suédoise | lidingö)"
+  },
+  {
+   "qid": "Q953058",
+   "name": "Bibliothèque royale",
+   "langs": 45,
+   "why": "type non retenu (bibliothèque nationale de suède | bibliothèque royale)"
+  },
+  {
+   "qid": "Q579854",
+   "name": "Gamla stan",
+   "langs": 41,
+   "why": "type non retenu (quartier de stockholm | gamla stan)"
+  },
+  {
+   "qid": "Q727078",
+   "name": "Stade olympique de Stockholm",
+   "langs": 40,
+   "why": "type non retenu (bâtiment de la commune de stockholm | stade olympique de sto)"
+  },
+  {
+   "qid": "Q29213121",
+   "name": "Attentat du 7 avril 2017 à Stockholm",
+   "langs": 40,
+   "why": "type non retenu (attentat terroriste survenu | attentat du 7 avril 2017 à sto)"
+  },
+  {
+   "qid": "Q3120654",
+   "name": "Lidingö",
+   "langs": 40,
+   "why": "type non retenu (commune suédoise | lidingö)"
+  },
+  {
+   "qid": "Q946647",
+   "name": "Nacka",
+   "langs": 39,
+   "why": "type non retenu (commune suédoise | nacka)"
+  },
+  {
+   "qid": "Q564652",
+   "name": "Banque de Suède",
+   "langs": 39,
+   "why": "type non retenu (banque centrale | banque de suède)"
+  },
+  {
+   "qid": "Q506250",
+   "name": "Stockholm",
+   "langs": 38,
+   "why": "type non retenu (commune suédoise | stockholm)"
+  },
+  {
+   "qid": "Q648483",
+   "name": "Hôtel de ville de Stockholm",
+   "langs": 38,
+   "why": "type non retenu (bâtiment de la commune de stockholm | hôtel de ville de stoc)"
+  },
+  {
+   "qid": "Q831527",
+   "name": "Djurgården",
+   "langs": 36,
+   "why": "type non retenu (île et district | djurgården)"
+  },
+  {
+   "qid": "Q1140407",
+   "name": "Institut international de recherche sur la paix de Stockholm",
+   "langs": 35,
+   "why": "type non retenu (institut de recherche indépendant | institut international d)"
+  },
+  {
+   "qid": "Q918501",
+   "name": "Centre européen de prévention et de contrôle des maladies",
+   "langs": 35,
+   "why": "type non retenu (agence de l'union européenne | centre européen de prévention)"
+  },
+  {
+   "qid": "Q13383459",
+   "name": "Nacka",
+   "langs": 32,
+   "why": "type non retenu (nacka)"
+  },
+  {
+   "qid": "Q740149",
+   "name": "Södermalm",
+   "langs": 29,
+   "why": "type non retenu (île de stockholm | södermalm)"
+  },
+  {
+   "qid": "Q167920",
+   "name": "Académie royale suédoise des Beaux-Arts",
+   "langs": 27,
+   "why": "type non retenu (académie royale suédoise des beaux-arts)"
+  },
+  {
+   "qid": "Q1543058",
+   "name": "Sveriges Radio",
+   "langs": 26,
+   "why": "type non retenu (sveriges radio)"
+  },
+  {
+   "qid": "Q1472511",
+   "name": "Statistiska centralbyrån",
+   "langs": 25,
+   "why": "type non retenu (autorité administrative suédoise | statistiska centralbyrån)"
+  },
+  {
+   "qid": "Q876808",
+   "name": "Diocèse catholique de Stockholm",
+   "langs": 24,
+   "why": "type non retenu (diocèse catholique | diocèse catholique de stockholm)"
+  },
+  {
+   "qid": "Q54315",
+   "name": "Gare centrale de Stockholm",
+   "langs": 24,
+   "why": "type non retenu (gare ferroviaire suédoise | gare centrale de stockholm)"
+  },
+  {
+   "qid": "Q3284177",
+   "name": "Assassinat d'Olof Palme",
+   "langs": 24,
+   "why": "type non retenu (assassinat | assassinat d'olof palme)"
+  },
+  {
+   "qid": "Q1246991",
+   "name": "Bibliothèque publique de Stockholm",
+   "langs": 24,
+   "why": "type non retenu (bibliothèque publique de stockholm)"
+  },
+  {
+   "qid": "Q1101073",
+   "name": "Riksdagshuset",
+   "langs": 23,
+   "why": "type non retenu (bâtiment de la commune de stockholm | riksdagshuset)"
+  },
+  {
+   "qid": "Q849086",
+   "name": "Skeppsholmen",
+   "langs": 23,
+   "why": "type non retenu (île suédoise | skeppsholmen)"
+  },
+  {
+   "qid": "Q916039",
+   "name": "Helgeandsholmen",
+   "langs": 22,
+   "why": "type non retenu (île suédoise | helgeandsholmen)"
+  },
+  {
+   "qid": "Q904462",
+   "name": "Riddarholmen",
+   "langs": 22,
+   "why": "type non retenu (île et quartier urbain de stockholm | riddarholmen)"
+  },
+  {
+   "qid": "Q1540683",
+   "name": "Église Sainte-Claire de Stockholm",
+   "langs": 22,
+   "why": "type non retenu (église de la commune de stockholm | église sainte-claire de )"
+  },
+  {
+   "qid": "Q1063602",
+   "name": "T-Centralen",
+   "langs": 21,
+   "why": "type non retenu (station du métro de stockholm | t-centralen)"
+  },
+  {
+   "qid": "Q1479784",
+   "name": "Norrström",
+   "langs": 21,
+   "why": "type non retenu (cours d’eau de suède | norrström)"
+  },
+  {
+   "qid": "Q252312",
+   "name": "Cimetière du Nord de Solna",
+   "langs": 20,
+   "why": "type non retenu (cimetière de la commune de solna | cimetière du nord de soln)"
+  },
+  {
+   "qid": "Q1541450",
+   "name": "Académie royale suédoise de musique",
+   "langs": 20,
+   "why": "type non retenu (association indépendante qui promeut le développement de la )"
+  },
+  {
+   "qid": "Q1331110",
+   "name": "Säkerhetspolisen",
+   "langs": 20,
+   "why": "type non retenu (la police de sécurité suédoise | säkerhetspolisen)"
+  },
+  {
+   "qid": "Q926316",
+   "name": "Kungsträdgården",
+   "langs": 20,
+   "why": "type non retenu (kungsträdgården)"
+  },
+  {
+   "qid": "Q3284547",
+   "name": "Stadsholmen",
+   "langs": 20,
+   "why": "type non retenu (stadsholmen)"
+  },
+  {
+   "qid": "Q2164087",
+   "name": "Église allemande",
+   "langs": 20,
+   "why": "type non retenu (bâtiment de la commune de stockholm | église allemande)"
+  },
+  {
+   "qid": "Q667094",
+   "name": "Millesgården",
+   "langs": 20,
+   "why": "type non retenu (millesgården)"
+  },
+  {
+   "qid": "Q3048023",
+   "name": "Stortorget",
+   "langs": 20,
+   "why": "doublon de Musée Nobel"
+  },
+  {
+   "qid": "Q1146587",
+   "name": "Institut suédois du film",
+   "langs": 19,
+   "why": "type non retenu (institut suédois du film)"
+  },
+  {
+   "qid": "Q1363780",
+   "name": "Rådhuset",
+   "langs": 19,
+   "why": "type non retenu (station du métro de stockholm | rådhuset)"
+  },
+  {
+   "qid": "Q619484",
+   "name": "Synagogue de Stockholm",
+   "langs": 19,
+   "why": "type non retenu (bâtiment de la commune de stockholm | synagogue de stockholm)"
+  },
+  {
+   "qid": "Q1886105",
+   "name": "Maison Sager",
+   "langs": 18,
+   "why": "type non retenu (bâtiment de la commune de stockholm | maison sager)"
+  },
+  {
+   "qid": "Q776570",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 18,
+   "why": "type non retenu (ministère du gouvernement suédois | ministère des affaires é)"
+  },
+  {
+   "qid": "Q1734280",
+   "name": "Hôpital universitaire Karolinska",
+   "langs": 18,
+   "why": "type non retenu (bâtiment de la commune de solna | hôpital universitaire karo)"
+  },
+  {
+   "qid": "Q404416",
+   "name": "Börshuset",
+   "langs": 18,
+   "why": "type non retenu (bâtiment de la commune de stockholm | börshuset)"
+  },
+  {
+   "qid": "Q744615",
+   "name": "Rosenbad",
+   "langs": 17,
+   "why": "type non retenu (bâtiment de la commune de stockholm | rosenbad)"
+  },
+  {
+   "qid": "Q1065669",
+   "name": "Kastellholmen",
+   "langs": 17,
+   "why": "type non retenu (île suédoise | kastellholmen)"
+  },
+  {
+   "qid": "Q2992118",
+   "name": "Tramway de Stockholm",
+   "langs": 16,
+   "why": "type non retenu (tramway de stockholm)"
+  },
+  {
+   "qid": "Q1547268",
+   "name": "Riddarhuspalatset",
+   "langs": 16,
+   "why": "type non retenu (bâtiment de la commune de stockholm | riddarhuspalatset)"
+  },
+  {
+   "qid": "Q1724971",
+   "name": "Archives nationales",
+   "langs": 16,
+   "why": "type non retenu (autorité administrative suédoise | archives nationales)"
+  },
+  {
+   "qid": "Q780785",
+   "name": "Långholmen",
+   "langs": 16,
+   "why": "type non retenu (île suédoise | långholmen)"
+  },
+  {
+   "qid": "Q2066219",
+   "name": "Drottninggatan",
+   "langs": 16,
+   "why": "type non retenu (voie de stockholm | drottninggatan)"
+  },
+  {
+   "qid": "Q1721899",
+   "name": "Kaknästornet",
+   "langs": 16,
+   "why": "type non retenu (kaknästornet)"
+  },
+  {
+   "qid": "Q1667473",
+   "name": "Commission internationale de protection radiologique",
+   "langs": 15,
+   "why": "type non retenu (organisation non gouvernementale internationale qui émet des)"
+  },
+  {
+   "qid": "Q1792159",
+   "name": "Académie royale suédoise des belles-lettres, d'histoire et des antiquités",
+   "langs": 15,
+   "why": "type non retenu (académie royale suédoise des sciences humaines | académie ro)"
+  },
+  {
+   "qid": "Q862144",
+   "name": "Norrmalm",
+   "langs": 15,
+   "why": "type non retenu (ancien district | norrmalm)"
+  },
+  {
+   "qid": "Q862618",
+   "name": "Kungsholmen",
+   "langs": 15,
+   "why": "type non retenu (district | kungsholmen)"
+  },
+  {
+   "qid": "Q1736102",
+   "name": "Église Catherine de Stockholm",
+   "langs": 15,
+   "why": "type non retenu (bâtiment de la commune de stockholm | église catherine de st)"
+  },
+  {
+   "qid": "Q965439",
+   "name": "Riddarfjärden",
+   "langs": 15,
+   "why": "type non retenu (riddarfjärden)"
+  },
+  {
+   "qid": "Q615365",
+   "name": "Ascenseur Katarina",
+   "langs": 15,
+   "why": "type non retenu (ascenseur katarina)"
+  },
+  {
+   "qid": "Q574027",
+   "name": "Bibliothèque Nobel de l'Académie suédoise",
+   "langs": 15,
+   "why": "type non retenu (bibliothèque | bibliothèque nobel de l'académie suédoise)"
+  },
+  {
+   "qid": "Q252259",
+   "name": "Galerie Thiel",
+   "langs": 14,
+   "why": "type non retenu (est l'un des plus beaux musées d'art de suède et constitue é)"
+  },
+  {
+   "qid": "Q298489",
+   "name": "Östermalm",
+   "langs": 14,
+   "why": "type non retenu (quartier central de stockholm | östermalm)"
+  },
+  {
+   "qid": "Q2037673",
+   "name": "Solna strand",
+   "langs": 14,
+   "why": "type non retenu (station du métro de stockholm | solna strand)"
+  },
+  {
+   "qid": "Q204298",
+   "name": "Kulturhuset",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de norrmalm city district | kulturhuset)"
+  },
+  {
+   "qid": "Q1208377",
+   "name": "Odenplan",
+   "langs": 14,
+   "why": "type non retenu (station du métro de stockholm | odenplan)"
+  },
+  {
+   "qid": "Q4346239",
+   "name": "Musée Hallwyl",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de la commune de stockholm | musée hallwyl)"
+  },
+  {
+   "qid": "Q1776735",
+   "name": "Söderstadion",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de la commune de stockholm | söderstadion)"
+  },
+  {
+   "qid": "Q3277165",
+   "name": "Acne Studios",
+   "langs": 14,
+   "why": "type non retenu (marque de vêtements | acne studios)"
+  },
+  {
+   "qid": "Q1820063",
+   "name": "Tranholmen",
+   "langs": 14,
+   "why": "type non retenu (île suédoise | tranholmen)"
+  },
+  {
+   "qid": "Q4176307",
+   "name": "Saltsjön",
+   "langs": 14,
+   "why": "type non retenu (saltsjön)"
+  },
+  {
+   "qid": "Q867717",
+   "name": "Citybanan",
+   "langs": 14,
+   "why": "type non retenu (tunnel ferroviaire | citybanan)"
+  },
+  {
+   "qid": "Q686593",
+   "name": "Hägersten-Liljeholmen",
+   "langs": 13,
+   "why": "type non retenu (ancien district | hägersten-liljeholmen)"
+  }
+ ]
+}

@@ -1,0 +1,578 @@
+{
+ "key": "valencia",
+ "name": "Valence",
+ "aliases": [
+  "valence",
+  "valencia"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  39.4702,
+  -0.3768
+ ],
+ "wikidata": "Q8818",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q202762",
+   "name": "Stade de Mestalla",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 39.47466,
+   "lon": -0.35836,
+   "langs": 48,
+   "stars": 3,
+   "type": "stade | stade de mestalla",
+   "wikidataDescription": "stade en Espagne",
+   "frwiki": "Stade de Mestalla",
+   "image": "Mestalla antes del partido Valencia-Barcelona LaLiga 2023-2024.jpg",
+   "description": "Le stade de Mestalla (familièrement « le Mestalla » ; stade Lluís Casanova entre 1969 et 1994) est un stade de football qui accueille les matchs du Valence CF depuis 1923.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1466926",
+   "name": "Cathédrale Sainte-Marie de Valence",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.47583,
+   "lon": -0.375,
+   "langs": 29,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale sainte-marie de valence",
+   "wikidataDescription": "édifice religieux en Espagne",
+   "frwiki": "Cathédrale Sainte-Marie de Valence",
+   "image": "224 Catedral de València, porta de l'Almoina, cimbori i el Miquelet.jpg",
+   "description": "La cathédrale Sainte-Marie est une cathédrale située dans la ville de Valence en Espagne. Son appellation complète est église cathédrale-basilique métropolitaine de l'Assomption de Notre-Dame de Valence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2447851",
+   "name": "L'Oceanogràfic",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "water"
+   ],
+   "lat": 39.45279,
+   "lon": -0.34812,
+   "langs": 15,
+   "stars": 2,
+   "type": "aquarium public | l'oceanogràfic",
+   "wikidataDescription": "aquarium public en Espagne",
+   "frwiki": "L'Oceanogràfic",
+   "image": "OceanograficLogo.jpg",
+   "description": "L'Oceanogràfic est un océanarium espagnol situé au sein de la Cité des arts et des sciences de Valence. Inauguré en 2003, il est la propriété de celle-ci, qui est une entreprise publique de la Généralité valencienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1748404",
+   "name": "Musée des Beaux-Arts de Valence",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 39.47917,
+   "lon": -0.37083,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'art | musée des beaux-arts de valence",
+   "wikidataDescription": "musée d'art à Valence, Espagne",
+   "frwiki": "Musée des Beaux-Arts de Valence (Espagne)",
+   "image": "Museu belles arts valència2.jpg",
+   "description": "Le musée des Beaux-Arts de Valence est le musée de peinture le plus important de Valence, en Espagne. C’est une référence importante pour les maîtres anciens et un des musées de référence en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2197068",
+   "name": "Marché central de Valence",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 39.4735,
+   "lon": -0.37894,
+   "langs": 13,
+   "stars": 2,
+   "type": "marché central de valence",
+   "wikidataDescription": "",
+   "frwiki": "Marché central de Valence",
+   "image": "Mercat façana5.jpg",
+   "description": "Le marché central (en catalan : Mercat Central ; en espagnol : Mercado Central) de la ville de Valence, en Espagne, est un édifice conçu en 1914 par les architectes barcelonais Alexandre Soler i March et Francesc Guàrdia i Vial, tous deux formés à l'Escola…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q939288",
+   "name": "Musée des sciences Príncipe Felipe",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.45605,
+   "lon": -0.35248,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée espagnol | musée des sciences príncipe felipe",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée des sciences Príncipe Felipe",
+   "image": "Museo Príncipe Felipe, Ciudad de las Artes y las Ciencias, Valencia, España, 2014-06-29, DD 56.JPG",
+   "description": "Le musée des sciences Príncipe Felipe est un musée de sciences naturelles qui fait partie de l’ensemble architectural de la Cité des arts et des sciences de Valence en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2458493",
+   "name": "Pont de l'Assut de l'Or",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.4552,
+   "lon": -0.34993,
+   "langs": 12,
+   "stars": 2,
+   "type": "pont de l'assut de l'or",
+   "wikidataDescription": "",
+   "frwiki": "Pont de l'Assut de l'Or",
+   "image": "Ágora, Ciudad de las Artes y las Ciencias, Valencia, España, 2014-06-29, DD 58.jpg",
+   "description": "Le Pont de l'Assut de l'Or ou Pont de la Serradora est un pont de Valence qui enjambe le fleuve Turia entre, à l'est, la Cité des arts et des sciences et, à l'ouest, l'Ágora, tous trois étant des réalisations de l'architecte valencien Santiago Calatrava…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2713406",
+   "name": "Jardins du Túria",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 39.48013,
+   "lon": -0.38611,
+   "langs": 11,
+   "stars": 2,
+   "type": "jardin | jardins du túria",
+   "wikidataDescription": "jardin dans la ville de Valence, Espagne",
+   "frwiki": "Jardins du Túria",
+   "image": "Jardí del Túria de València, riuet.JPG",
+   "description": "Les jardins du Turia (Jardín del Turia en espagnol, Jardí del Túria en valencien) sont un parc public de 110 hectares situé à Valence, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1577723",
+   "name": "Musée valencien d'ethnologie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.47842,
+   "lon": -0.38313,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée espagnol | musée valencien d'ethnologie",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée valencien d'ethnologie",
+   "image": "Museu Valencià d'Etnologia, sala Secà i Muntanya, carro de televisions.JPG",
+   "description": "Le Musée valencien d’ethnologie (Museu Valencià d’Etnologia) fut créé en 1982 et ouvrit ses portes au public en 1983.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3393221",
+   "name": "Palais de la Généralité valencienne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.47663,
+   "lon": -0.37635,
+   "langs": 10,
+   "stars": 2,
+   "type": "palais gothique | palais de la généralité valencienne",
+   "wikidataDescription": "palais gothique à Valence",
+   "frwiki": "Palais de la Généralité valencienne",
+   "image": "Palau generalitat9.jpg",
+   "description": "Le palais de la Généralité valencienne (en catalan : Palau de la Generalitat Valenciana) est un palais gothique situé dans le centre de Valence où siègent le président et le conseil et de la Généralité valencienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2437999",
+   "name": "L'Umbracle",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 39.45547,
+   "lon": -0.35401,
+   "langs": 9,
+   "stars": 2,
+   "type": "jardin public | l'umbracle",
+   "wikidataDescription": "jardin public en Espagne",
+   "frwiki": "L'Umbracle",
+   "image": "L'Umbracle, Valencia, Spain - Jan 2007.jpg",
+   "description": "L'Umbracle est un petit jardin public qui fait partie de l'ensemble architectural de la Cité des arts et des sciences de Valence, conçu par l'architecte valencien Santiago Calatrava Valls.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3312208",
+   "name": "Palais vélodrome Luis Puig",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.50064,
+   "lon": -0.42733,
+   "langs": 9,
+   "stars": 2,
+   "type": "complexe sportif couvert de valence | palais vélodrome luis puig",
+   "wikidataDescription": "complexe sportif couvert de Valence, en Espagne, comprenant un vélodrome et une piste d’athlétisme",
+   "frwiki": "Palais vélodrome Luis Puig",
+   "image": "Velodromo Luis Puig.jpg",
+   "description": "Le Palais vélodrome Luis Puig (en valencien : Palau Velòdrom Lluís Puig ; en espagnol : Palacio Velódromo Luis Puig) est une salle de sport située à Valence en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9007252",
+   "name": "Église Saint-Nicolas-et-Saint-Pierre",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.47613,
+   "lon": -0.37884,
+   "langs": 9,
+   "stars": 2,
+   "type": "église espagnole | église saint-nicolas-et-saint-pierre",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Église Saint-Nicolas-et-Saint-Pierre",
+   "image": "Valencia - Iglesia de Sant Nicolau 03.jpg",
+   "description": "L'église Saint-Nicolas-et-Saint-Pierre de Valence (Espagne), dédiée à saint Nicolas et à saint Pierre de Vérone, est une église catholique de Valence.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2345508",
+   "name": "Parc Gulliver",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 39.4625,
+   "lon": -0.35967,
+   "langs": 8,
+   "stars": 2,
+   "type": "cour de récréation | parc gulliver",
+   "wikidataDescription": "Cour de récréation",
+   "frwiki": "Parc Gulliver",
+   "image": "Parque Gulliver 2007 - puroticorico.jpg",
+   "description": "Le parc Gulliver est un parc situé au centre des Jardins du Turia à Valence, en Espagne. La principale attraction est une sculpture géante de Gulliver, le personnage de Jonathan Swift, au royaume des Lilliputiens.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3331761",
+   "name": "Plage de la Malva-Rosa",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 39.47917,
+   "lon": -0.32306,
+   "langs": 8,
+   "stars": 2,
+   "type": "plage | plage de la malva-rosa",
+   "wikidataDescription": "plage en Espagne",
+   "frwiki": "Plage de la Malva-Rosa",
+   "image": "Playa de la Malvarrosa (Valencia) 01.jpg",
+   "description": "La plage de la Malvarrosa (en catalan : Platja De La Malva-rosa) est une plage de Valence (Espagne). Son nom ainsi que celui du quartier où elle se trouve, date de 1848.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q54939",
+   "name": "Province de Valence",
+   "langs": 80,
+   "why": "type non retenu (province de valence)"
+  },
+  {
+   "qid": "Q23042",
+   "name": "Paterna",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | paterna)"
+  },
+  {
+   "qid": "Q12442",
+   "name": "Mislata",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | mislata)"
+  },
+  {
+   "qid": "Q588009",
+   "name": "Loge de la soie",
+   "langs": 41,
+   "why": "type non retenu (loge de la soie)"
+  },
+  {
+   "qid": "Q1648851",
+   "name": "Alfafar",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | alfafar)"
+  },
+  {
+   "qid": "Q13725",
+   "name": "Xirivella",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | xirivella)"
+  },
+  {
+   "qid": "Q239935",
+   "name": "Cité des arts et des sciences",
+   "langs": 40,
+   "why": "type non retenu (cité des arts et des sciences)"
+  },
+  {
+   "qid": "Q55688",
+   "name": "Burjassot",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | burjassot)"
+  },
+  {
+   "qid": "Q987383",
+   "name": "Alboraia",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | alboraia)"
+  },
+  {
+   "qid": "Q23012",
+   "name": "Benetússer",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | benetússer)"
+  },
+  {
+   "qid": "Q1648768",
+   "name": "Almàssera",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | almàssera)"
+  },
+  {
+   "qid": "Q1312589",
+   "name": "Bonrepòs i Mirambell",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | bonrepòs i mirambell)"
+  },
+  {
+   "qid": "Q102848",
+   "name": "Paiporta",
+   "langs": 37,
+   "why": "type non retenu (commune espagnole | paiporta)"
+  },
+  {
+   "qid": "Q1648590",
+   "name": "Manises",
+   "langs": 37,
+   "why": "type non retenu (commune espagnole | manises)"
+  },
+  {
+   "qid": "Q1982763",
+   "name": "Picanya",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | picanya)"
+  },
+  {
+   "qid": "Q2043927",
+   "name": "Llocnou de la Corona",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | llocnou de la corona)"
+  },
+  {
+   "qid": "Q102862",
+   "name": "Sedaví",
+   "langs": 35,
+   "why": "type non retenu (commune espagnole | sedaví)"
+  },
+  {
+   "qid": "Q1109227",
+   "name": "Tavernes Blanques",
+   "langs": 34,
+   "why": "type non retenu (commune espagnole | tavernes blanques)"
+  },
+  {
+   "qid": "Q1982756",
+   "name": "Godella",
+   "langs": 34,
+   "why": "type non retenu (commune espagnole | godella)"
+  },
+  {
+   "qid": "Q1993019",
+   "name": "Meliana",
+   "langs": 33,
+   "why": "type non retenu (commune espagnole | meliana)"
+  },
+  {
+   "qid": "Q171406",
+   "name": "Circuit urbain de Valence",
+   "langs": 32,
+   "why": "type non retenu (ancien circuit automobile espagnol | circuit urbain de valen)"
+  },
+  {
+   "qid": "Q179346",
+   "name": "Grand Prix automobile d'Europe 2008",
+   "langs": 30,
+   "why": "type non retenu (course automobile | grand prix automobile d'europe 2008)"
+  },
+  {
+   "qid": "Q172932",
+   "name": "Grand Prix automobile d'Europe 2009",
+   "langs": 30,
+   "why": "type non retenu (course automobile | grand prix automobile d'europe 2009)"
+  },
+  {
+   "qid": "Q2003976",
+   "name": "Université polytechnique de Valence",
+   "langs": 17,
+   "why": "type non retenu (université | université polytechnique de valence)"
+  },
+  {
+   "qid": "Q2069059",
+   "name": "Port de Valence",
+   "langs": 17,
+   "why": "type non retenu (port de valence)"
+  },
+  {
+   "qid": "Q1365819",
+   "name": "Archidiocèse de Valence",
+   "langs": 16,
+   "why": "type non retenu (archidiocèse catholique romain | archidiocèse de valence)"
+  },
+  {
+   "qid": "Q1102684",
+   "name": "València-Nord",
+   "langs": 15,
+   "why": "type non retenu (gare ferroviaire espagnole | valència-nord)"
+  },
+  {
+   "qid": "Q2455550",
+   "name": "Tours de Serranos",
+   "langs": 14,
+   "why": "type non retenu (tours de serranos)"
+  },
+  {
+   "qid": "Q526528",
+   "name": "Arènes de Valence",
+   "langs": 13,
+   "why": "type non retenu (arènes de valence)"
+  },
+  {
+   "qid": "Q2734573",
+   "name": "Parlement valencien",
+   "langs": 12,
+   "why": "type non retenu (organe législatif de la généralité valencienne | parlement v)"
+  },
+  {
+   "qid": "Q939819",
+   "name": "Accident de métro du 3 juillet 2006 à Valence",
+   "langs": 11,
+   "why": "type non retenu (accident de métro du 3 juillet 2006 à valence)"
+  },
+  {
+   "qid": "Q3115081",
+   "name": "Grande inondation de Valence",
+   "langs": 11,
+   "why": "type non retenu (inondation | grande inondation de valence)"
+  },
+  {
+   "qid": "Q2712673",
+   "name": "Hemisfèric",
+   "langs": 11,
+   "why": "type non retenu (bâtiment de la cité des arts et des sciences de valence | he)"
+  },
+  {
+   "qid": "Q801550",
+   "name": "Gare de Valence-Joaquín Sorolla",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de valence-joaquín sorolla)"
+  },
+  {
+   "qid": "Q2634180",
+   "name": "Ágora",
+   "langs": 10,
+   "why": "type non retenu (bâtiment de la cité des arts et des sciences | ágora)"
+  },
+  {
+   "qid": "Q4891378",
+   "name": "Incident de Manises",
+   "langs": 9,
+   "why": "type non retenu (cas d'atterrissage d'urgence | incident de manises)"
+  },
+  {
+   "qid": "Q1600831",
+   "name": "Institut valencien d'art moderne",
+   "langs": 9,
+   "why": "doublon de Musée valencien d'ethnologie"
+  },
+  {
+   "qid": "Q2839013",
+   "name": "Église Sainte-Catherine de Valence",
+   "langs": 9,
+   "why": "doublon de Cathédrale Sainte-Marie de Valence"
+  },
+  {
+   "qid": "Q3486050",
+   "name": "Siège de Valence",
+   "langs": 8,
+   "why": "type non retenu (siège de valence)"
+  },
+  {
+   "qid": "Q3133268",
+   "name": "Real Acadèmia de Cultura Valenciana",
+   "langs": 8,
+   "why": "type non retenu (real acadèmia de cultura valenciana)"
+  },
+  {
+   "qid": "Q2428049",
+   "name": "Bataille de Valence",
+   "langs": 8,
+   "why": "type non retenu (bataille de valence)"
+  },
+  {
+   "qid": "Q8247561",
+   "name": "Bibliothèque valencienne Nicolau Primitiu",
+   "langs": 8,
+   "why": "type non retenu (bibliothèque | bibliothèque valencienne nicolau primitiu)"
+  },
+  {
+   "qid": "Q536707",
+   "name": "Benimaclet",
+   "langs": 8,
+   "why": "type non retenu (benimaclet)"
+  },
+  {
+   "qid": "Q2701512",
+   "name": "Musée de la préhistoire de Valence",
+   "langs": 8,
+   "why": "doublon de Musée valencien d'ethnologie"
+  },
+  {
+   "qid": "Q3393224",
+   "name": "Église des Saints-Jean de Valence",
+   "langs": 8,
+   "why": "doublon de Cathédrale Sainte-Marie de Valence"
+  }
+ ]
+}

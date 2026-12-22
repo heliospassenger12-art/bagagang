@@ -1,0 +1,625 @@
+{
+ "key": "krakow",
+ "name": "Cracovie",
+ "aliases": [
+  "cracovie",
+  "krakow",
+  "cracow"
+ ],
+ "tz": "Europe/Warsaw",
+ "center": [
+  50.067,
+  19.95
+ ],
+ "wikidata": "Q31487",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q638519",
+   "name": "Cathédrale du Wawel",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.05464,
+   "lon": 19.93542,
+   "langs": 43,
+   "stars": 3,
+   "type": "édifice religieux | cathédrale du wawel",
+   "wikidataDescription": "édifice religieux situé en Pologne",
+   "frwiki": "Cathédrale du Wawel",
+   "image": "Church of St. Stanislaus and St. Wenceslaus, Wawel 1, Old Town, Krakow, Poland.jpg",
+   "description": "La cathédrale du Wawel ou basilique-cathédrale Saints-Stanislas-et-Venceslas de Cracovie (en polonais Bazylika archikatedralna św. Stanisława i św. Wacława) est l’église principale de l’archidiocèse de Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1143171",
+   "name": "Basilique Sainte-Marie de Cracovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.06167,
+   "lon": 19.93917,
+   "langs": 37,
+   "stars": 3,
+   "type": "édifice religieux | basilique sainte-marie de cracovie",
+   "wikidataDescription": "édifice religieux situé à Cracovie en Pologne",
+   "frwiki": "Basilique Sainte-Marie de Cracovie",
+   "image": "Church of Our Lady Assumed into Heaven, 5 Mariacki square, Old Town, Kraków, Poland.jpg",
+   "description": "La basilique Sainte-Marie de Cracovie ou basilique Notre-Dame de Cracovie (en polonais Kościół Mariacki ou Kościół archiprezbiterialny pw.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1450630",
+   "name": "Musée Czartoryski",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.06471,
+   "lon": 19.94004,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée | musée czartoryski",
+   "wikidataDescription": "musée situé à Cracovie",
+   "frwiki": "Musée Czartoryski",
+   "image": "MNK logo 2023 kolorowe.png",
+   "description": "Le musée Czartoryski de Cracovie a été ouvert en 1878. Ses origines remontent à 1801 et aux collections de la princesse Izabela Czartoryska, présentées dans son musée de Puławy. À la fin du XIXe siècle, les collections ont été transférées à Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q195311",
+   "name": "Musée national de Cracovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.06,
+   "lon": 19.92389,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée national de cracovie",
+   "wikidataDescription": "",
+   "frwiki": "Musée national de Cracovie",
+   "image": "MNK logo 2023 kolorowe.png",
+   "description": "Le musée national de Cracovie (Muzeum Narodowe w Krakowie) est le plus ancien et le plus grand musée national en Pologne. Il a été créé en 1879, alors que l'État polonais n'existait pas, par une résolution du conseil municipal de Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1072350",
+   "name": "Sukiennice",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.06167,
+   "lon": 19.93722,
+   "langs": 24,
+   "stars": 2,
+   "type": "monument historique | sukiennice",
+   "wikidataDescription": "monument historique à Cracovie",
+   "frwiki": "Sukiennice",
+   "image": "Sukiennice and Main Market Square Krakow Poland.JPG",
+   "description": "Le Sukiennice (« Halle aux Draps ») est l'un des monuments historiques les plus emblématiques de la ville de Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q377904",
+   "name": "Musée de l'aviation polonaise",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.07767,
+   "lon": 19.99242,
+   "langs": 23,
+   "stars": 2,
+   "type": "musée aéronautique | musée de l'aviation polonaise",
+   "wikidataDescription": "musée aéronautique situé à Cracovie, en Pologne",
+   "frwiki": "Musée de l'aviation polonaise",
+   "image": "20180919-DJI 0726.jpg",
+   "description": "Le musée de l’Aviation polonaise de Cracovie (en polonais : Muzeum Lotnictwa Polskiego w Krakowie) est le plus important musée aéronautique de Pologne. Il occupe une partie de l'ancien aéroport du Kraków-Rakowice-Czyżyny, au nord-est de Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1195738",
+   "name": "Église Saint-André de Cracovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.05661,
+   "lon": 19.9384,
+   "langs": 20,
+   "stars": 2,
+   "type": "église de cracovie | église saint-andré de cracovie",
+   "wikidataDescription": "église de Cracovie",
+   "frwiki": "Église Saint-André de Cracovie",
+   "image": "Church of St. Andrew, 54 Grodzka Street, Old Town, Kraków, Poland.jpg",
+   "description": "L'église Saint-André de Cracovie (en polonais : Kościół św. Andrzeja) est une église monastique catholique romaine historique des Clarisses située à Cracovie au 54 rue Grodzka, dans la vieille ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1363724",
+   "name": "Porte Florian",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.06472,
+   "lon": 19.94139,
+   "langs": 18,
+   "stars": 2,
+   "type": "porte florian",
+   "wikidataDescription": "",
+   "frwiki": "Porte Florian",
+   "image": "St. Florian's Gate, view from S, Pijarska street, Old Town, Kraków, Poland.jpg",
+   "description": "La porte Florian (en allemand : Florianstor ; ancien nom allemand : Florianertor) est la dernière porte de ville conservée des remparts de Cracovie. Construite au début du XIVe siècle, elle mesure 34,5 m de haut.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1457419",
+   "name": "Cimetière de Rakowice",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.07556,
+   "lon": 19.95389,
+   "langs": 16,
+   "stars": 2,
+   "type": "cimetière de cracovie | cimetière de rakowice",
+   "wikidataDescription": "cimetière de Cracovie (Pologne)",
+   "frwiki": "Cimetière de Rakowice",
+   "image": "Rakowicki Cemetery, Cracow, Poland 1.jpg",
+   "description": "Le cimetière de Rakowice ou Rakowicki (polonais : cmentarz Rakowicki) à Cracovie, conçu au début du XIXe siècle (1801-1802), est la nécropole de prestige de l'ancienne capitale de la Pologne et un des cimetières les plus célèbres du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3527492",
+   "name": "Théâtre Juliusz-Słowacki",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 50.0639,
+   "lon": 19.94306,
+   "langs": 15,
+   "stars": 2,
+   "type": "théâtre juliusz-słowacki",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre Juliusz-Słowacki",
+   "image": "TeatrIm.JuliuszaSłowackiego-WidokZPlacuŚw.Ducha-POL, Kraków.jpg",
+   "description": "Le Théâtre Juliusz Słowacki à Cracovie (en polonais: Teatr im. Juliusza Słowackiego w Krakowie) est un des théâtres les plus connus de Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q936830",
+   "name": "Sanctuaire de la Miséricorde divine de Cracovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.02,
+   "lon": 19.9375,
+   "langs": 14,
+   "stars": 2,
+   "type": "église polonaise | sanctuaire de la miséricorde divine de cracovie",
+   "wikidataDescription": "église polonaise",
+   "frwiki": "Sanctuaire de la Miséricorde divine de Cracovie",
+   "image": "Church of Divine Mercy, 3 Siostry Faustyny street, Łagiewniki, Kraków Poland.jpg",
+   "description": "Le sanctuaire de la Miséricorde divine (en polonais : Sanktuarium Bożego Miłosierdzia), situé à Cracovie en Pologne, est un sanctuaire international et une basilique de l'Église catholique romaine en l'honneur de l'icône de la Miséricorde divine qui y est…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1420580",
+   "name": "Skałka",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.04833,
+   "lon": 19.93778,
+   "langs": 14,
+   "stars": 2,
+   "type": "église polonaise | skałka",
+   "wikidataDescription": "église polonaise",
+   "frwiki": "Skałka",
+   "image": "Kościół na Skłace od strony Wisły 2019.jpg",
+   "description": "La Basilique Saint Michel Archange et Saint Stanislas l'Évêque et le Martyre, connue aussi sous les noms de Basilique des Paulins, Skałka ou Na Skałce (en polonais : sur la roche) est un complexe religieux polonais, comprenant une église et un monastère…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11787222",
+   "name": "Musée d'Art contemporain de Cracovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 50.04778,
+   "lon": 19.9611,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'art contemporain de cracovie",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Art contemporain de Cracovie",
+   "image": "2727 MOCAK 2011.jpg",
+   "description": "Le Musée d'art contemporain de Cracovie est un musée créé par la municipalité de Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3354482",
+   "name": "Synagogue Tempel",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.05292,
+   "lon": 19.94444,
+   "langs": 13,
+   "stars": 2,
+   "type": "synagogue | synagogue tempel",
+   "wikidataDescription": "synagogue à Cracovie",
+   "frwiki": "Synagogue Tempel (Cracovie)",
+   "image": "Tempel (Progressive) Synagogue, 1860 desig. Ignacy Hercok, 24 Miodowa street, Kazimierz, Kraków, Poland.jpg",
+   "description": "La synagogue Tempel (en polonais Synagoga Tempel) est une synagogue du quartier Kazimierz de la ville polonaise de Cracovie. Le bâtiment a été construit dans le style mauresque selon les plans d'Ignacy Hercok de 1860 à 1862 le long de la rue Miodowa.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q136785685",
+   "name": "Centre historique de Cracovie",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 50.067,
+   "lon": 19.96,
+   "langs": 11,
+   "stars": 2,
+   "type": "centre historique de cracovie",
+   "wikidataDescription": "",
+   "frwiki": "Centre historique de Cracovie",
+   "image": "Main Market Square, view from S, Old Town, Kraków, Poland.jpg",
+   "description": "Le centre historique de Cracovie (en polonais Historyczne centrum Krakowa) est site du patrimoine mondial de l'UNESCO. Le centre historique de Cracovie se compose de quatre anciens quartiers:",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11823211",
+   "name": "Monument Grunwald",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.06642,
+   "lon": 19.94214,
+   "langs": 11,
+   "stars": 2,
+   "type": "statue équestre du roi ladislas ii | monument grunwald",
+   "wikidataDescription": "Statue équestre du roi Ladislas II à Cracovie",
+   "frwiki": "Monument Grunwald (Cracovie)",
+   "image": "Grunwald Monument, Matejko Square, Kraków, Poland.jpg",
+   "description": "Le monument Grunwald (en polonais pomnik Grunwaldzki) est une statue équestre du roi Ladislas II Jagellon II situé à Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9344362",
+   "name": "Théâtre Stary",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 50.06321,
+   "lon": 19.93545,
+   "langs": 9,
+   "stars": 2,
+   "type": "théâtre de cracovie | théâtre stary",
+   "wikidataDescription": "théâtre de Cracovie",
+   "frwiki": "Théâtre Stary",
+   "image": "National Old Theatre, 5 Jagiellońska Street, Old Town, Kraków, Poland.jpg",
+   "description": "Le Théâtre Stary (Vieux Théâtre) de Cracovie est une scène polonaise inaugurée en 1781. Il est le deuxième théâtre le plus ancien de Pologne après le Théâtre national de Varsovie fondé en 1765.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2358590",
+   "name": "Błonia",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 50.05951,
+   "lon": 19.91014,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc de cracovie | błonia",
+   "wikidataDescription": "parc de Cracovie",
+   "frwiki": "Błonia",
+   "image": "Krakow Blonia (Meadow) view to W,Krakow,Poland.jpg",
+   "description": "Le parc de Błonia est un espace vert de 48 hectares adjacent au centre historique de Cracovie, en Pologne.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q156111",
+   "name": "Gouvernement général de Pologne",
+   "langs": 48,
+   "why": "type non retenu (entité administrative polonaise du régime nazi durant la sec)"
+  },
+  {
+   "qid": "Q1044829",
+   "name": "Guerre polono-russe",
+   "langs": 39,
+   "why": "type non retenu (série d'incursions de la république des deux nations | guerr)"
+  },
+  {
+   "qid": "Q1649871",
+   "name": "Royaume de Pologne",
+   "langs": 37,
+   "why": "type non retenu (état polonais sous les jagellons | royaume de pologne)"
+  },
+  {
+   "qid": "Q743704",
+   "name": "Wawel",
+   "langs": 34,
+   "why": "doublon de Cathédrale du Wawel"
+  },
+  {
+   "qid": "Q142077465",
+   "name": "Fusillade de Cracovie en 2026",
+   "langs": 31,
+   "why": "type non retenu (fusillade de masse qui | fusillade de cracovie en 2026)"
+  },
+  {
+   "qid": "Q18820",
+   "name": "Château du Wawel",
+   "langs": 31,
+   "why": "doublon de Cathédrale du Wawel"
+  },
+  {
+   "qid": "Q1164890",
+   "name": "Powiat de Cracovie",
+   "langs": 30,
+   "why": "type non retenu (powiat | powiat de cracovie)"
+  },
+  {
+   "qid": "Q770631",
+   "name": "Place du marché de Cracovie",
+   "langs": 30,
+   "why": "doublon de Basilique Sainte-Marie de Cracovie"
+  },
+  {
+   "qid": "Q160408",
+   "name": "Płaszów",
+   "langs": 29,
+   "why": "type non retenu (camp de concentration nazi | płaszów)"
+  },
+  {
+   "qid": "Q309472",
+   "name": "Ghetto de Cracovie",
+   "langs": 29,
+   "why": "type non retenu (ghetto créé par le troisième reich | ghetto de cracovie)"
+  },
+  {
+   "qid": "Q1364786",
+   "name": "Archidiocèse de Cracovie",
+   "langs": 24,
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de cracovie)"
+  },
+  {
+   "qid": "Q463190",
+   "name": "Dragon du Wawel",
+   "langs": 24,
+   "why": "type non retenu (dragon | dragon du wawel)"
+  },
+  {
+   "qid": "Q1433149",
+   "name": "Nowa Huta",
+   "langs": 23,
+   "why": "type non retenu (nowa huta)"
+  },
+  {
+   "qid": "Q15014400",
+   "name": "Tauron Arena Kraków",
+   "langs": 23,
+   "why": "type non retenu (halle des sports de cracovie | tauron arena kraków)"
+  },
+  {
+   "qid": "Q2154725",
+   "name": "Gare centrale de Cracovie",
+   "langs": 21,
+   "why": "type non retenu (gare ferroviaire polonaise | gare centrale de cracovie)"
+  },
+  {
+   "qid": "Q93706",
+   "name": "Kazimierz",
+   "langs": 20,
+   "why": "type non retenu (quartier de cracovie | kazimierz)"
+  },
+  {
+   "qid": "Q24101",
+   "name": "Bibliothèque Jagellonne",
+   "langs": 20,
+   "why": "type non retenu (bibliothèque | bibliothèque jagellonne)"
+  },
+  {
+   "qid": "Q807309",
+   "name": "Barbacane de Cracovie",
+   "langs": 20,
+   "why": "type non retenu (barbacane | barbacane de cracovie)"
+  },
+  {
+   "qid": "Q2458253",
+   "name": "Zielonki",
+   "langs": 19,
+   "why": "type non retenu (commune rurale de petite-pologne | zielonki)"
+  },
+  {
+   "qid": "Q919596",
+   "name": "Collegium Maius",
+   "langs": 16,
+   "why": "type non retenu (université polonaise | collegium maius)"
+  },
+  {
+   "qid": "Q288565",
+   "name": "Procès d'Auschwitz",
+   "langs": 16,
+   "why": "type non retenu (procès de 40 membres du personnel du camp de concentration e)"
+  },
+  {
+   "qid": "Q3502453",
+   "name": "Ancienne synagogue",
+   "langs": 16,
+   "why": "type non retenu (bâtiment de cracovie | ancienne synagogue)"
+  },
+  {
+   "qid": "Q3394795",
+   "name": "Basilique Saint-Florian de Cracovie",
+   "langs": 16,
+   "why": "doublon de Porte Florian"
+  },
+  {
+   "qid": "Q143915",
+   "name": "Chapelle de Sigismond",
+   "langs": 16,
+   "why": "doublon de Cathédrale du Wawel"
+  },
+  {
+   "qid": "Q1945780",
+   "name": "Parc Planty de Cracovie",
+   "langs": 16,
+   "why": "doublon de Basilique Sainte-Marie de Cracovie"
+  },
+  {
+   "qid": "Q1786361",
+   "name": "Tour de l'Hôtel de Ville",
+   "langs": 16,
+   "why": "doublon de Sukiennice"
+  },
+  {
+   "qid": "Q338657",
+   "name": "Église Saints-Pierre-et-Paul de Cracovie",
+   "langs": 16,
+   "why": "doublon de Église Saint-André de Cracovie"
+  },
+  {
+   "qid": "Q2553877",
+   "name": "Podgórze",
+   "langs": 15,
+   "why": "type non retenu (ancien village de pologne | podgórze)"
+  },
+  {
+   "qid": "Q1328725",
+   "name": "Église Saint-François-d'Assise de Cracovie",
+   "langs": 15,
+   "why": "doublon de Basilique Sainte-Marie de Cracovie"
+  },
+  {
+   "qid": "Q2273055",
+   "name": "Zielonki",
+   "langs": 13,
+   "why": "type non retenu (village de pologne | zielonki)"
+  },
+  {
+   "qid": "Q2282363",
+   "name": "Węgrzce",
+   "langs": 13,
+   "why": "type non retenu (village de pologne | węgrzce)"
+  },
+  {
+   "qid": "Q317261",
+   "name": "Hommage prussien",
+   "langs": 13,
+   "why": "type non retenu (peinture de jan matejko | hommage prussien)"
+  },
+  {
+   "qid": "Q325685",
+   "name": "Prison de Montelupich",
+   "langs": 13,
+   "why": "type non retenu (prison de montelupich)"
+  },
+  {
+   "qid": "Q1237964",
+   "name": "Basilique de la Sainte-Trinité de Cracovie",
+   "langs": 13,
+   "why": "doublon de Basilique Sainte-Marie de Cracovie"
+  },
+  {
+   "qid": "Q348381",
+   "name": "Monument d'Adam Mickiewicz",
+   "langs": 13,
+   "why": "doublon de Sukiennice"
+  },
+  {
+   "qid": "Q3329434",
+   "name": "Musée archéologique de Cracovie",
+   "langs": 13,
+   "why": "doublon de Église Saint-André de Cracovie"
+  },
+  {
+   "qid": "Q2619332",
+   "name": "Jardin botanique de l'université Jagellonne",
+   "langs": 11,
+   "why": "type non retenu (jardin botanique de l'université jagellonne)"
+  },
+  {
+   "qid": "Q9365137",
+   "name": "Rue Floriańska",
+   "langs": 11,
+   "why": "type non retenu (voie de cracovie | rue floriańska)"
+  },
+  {
+   "qid": "Q616675",
+   "name": "Palais épiscopal de Cracovie",
+   "langs": 11,
+   "why": "doublon de Basilique Sainte-Marie de Cracovie"
+  },
+  {
+   "qid": "Q1121076",
+   "name": "Festival de la culture juive de Cracovie",
+   "langs": 10,
+   "why": "type non retenu (festival de musique | festival de la culture juive de cracov)"
+  },
+  {
+   "qid": "Q4869523",
+   "name": "Batowice",
+   "langs": 9,
+   "why": "type non retenu (village de pologne | batowice)"
+  },
+  {
+   "qid": "Q608779",
+   "name": "Centre communautaire juif de Cracovie",
+   "langs": 9,
+   "why": "type non retenu (centre communautaire juif de cracovie)"
+  },
+  {
+   "qid": "Q11687968",
+   "name": "Bibliothèque Czartoryski",
+   "langs": 9,
+   "why": "doublon de Musée Czartoryski"
+  }
+ ]
+}

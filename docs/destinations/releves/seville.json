@@ -1,0 +1,558 @@
+{
+ "key": "seville",
+ "name": "Séville",
+ "aliases": [
+  "seville",
+  "sevilla"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  37.3833,
+  -5.9966
+ ],
+ "wikidata": "Q8717",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q231606",
+   "name": "Cathédrale Notre-Dame-du-Siège de Séville",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.38583,
+   "lon": -5.99306,
+   "langs": 61,
+   "stars": 4,
+   "type": "cathédrale catholique de séville | cathédrale notre-dame-du-siège de séville",
+   "wikidataDescription": "cathédrale catholique de Séville (Espagne)",
+   "frwiki": "Cathédrale Notre-Dame-du-Siège de Séville",
+   "image": "Sevilla Cathedral - Southeast.jpg",
+   "description": "La cathédrale Notre-Dame-du-Siège (en espagnol : Catedral de Santa María de la Sede) de Séville est l'église-mère de l'archidiocèse de Séville, en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q275429",
+   "name": "Stade Ramón Sánchez Pizjuán",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 37.38406,
+   "lon": -5.9705,
+   "langs": 49,
+   "stars": 3,
+   "type": "stade de football | stade ramón sánchez pizjuán",
+   "wikidataDescription": "stade de football situé dans la ville de Séville en Espagne",
+   "frwiki": "Stade Ramón Sánchez Pizjuán",
+   "image": null,
+   "description": "Le stade Ramón Sánchez Pizjuán (en espagnol : Estadio Ramón Sánchez Pizjuán) est un stade de football situé dans la ville de Séville en Espagne. Il se trouve dans le quartier de Nervión.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q956018",
+   "name": "Place d'Espagne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.37703,
+   "lon": -5.98731,
+   "langs": 26,
+   "stars": 2,
+   "type": "place de séville | place d'espagne",
+   "wikidataDescription": "place de Séville (Andalousie, Espagne)",
+   "frwiki": "Place d'Espagne (Séville)",
+   "image": "Plaza de España (Sevilla) - 01.jpg",
+   "description": "La place d'Espagne (en espagnol : Plaza de España) est une place emblématique située à Séville, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1353494",
+   "name": "Pont de l'Alamillo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.41333,
+   "lon": -5.99028,
+   "langs": 22,
+   "stars": 2,
+   "type": "pont de l'alamillo",
+   "wikidataDescription": "",
+   "frwiki": "Pont de l'Alamillo",
+   "image": "Puente del Alamillo Guadalquivir Seville Spain.jpg",
+   "description": "Le pont de l’Alamillo (en castillan Puente del Alamillo) est un pont de Séville (Andalousie, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1046529",
+   "name": "Casa de Pilatos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.39,
+   "lon": -5.98722,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée espagnol | casa de pilatos",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Casa de Pilatos",
+   "image": "Casa de pilatos1.jpg",
+   "description": "La Casa de Pilatos (« Maison de Pilate ») est un palais aristocratique situé dans le centre historique de la ville espagnole de Séville, en Andalousie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2665595",
+   "name": "Palais de San Telmo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.38015,
+   "lon": -5.99373,
+   "langs": 18,
+   "stars": 2,
+   "type": "palais de san telmo",
+   "wikidataDescription": "",
+   "frwiki": "Palais de San Telmo",
+   "image": "Palacio de San Telmo (Sevilla).jpg",
+   "description": "Le palais de San Telmo (en espagnol : Palacio de San Telmo) est un monument public bâti à compter de 1682 à Séville, en Andalousie (Espagne). Il abrite aujourd'hui le siège de la présidence de la Junte d'Andalousie, le gouvernement autonome andalou.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2163496",
+   "name": "Musée des Beaux-Arts de Séville",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 37.3925,
+   "lon": -5.99972,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée espagnol | musée des beaux-arts de séville",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée des Beaux-Arts de Séville",
+   "image": "Portada museo bellas art 2018001.jpg",
+   "description": "Le musée des Beaux-Arts de Séville est la pinacothèque la plus importante d'Andalousie, et l'une des toutes premières d'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2627907",
+   "name": "Parc de María Luisa",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 37.37544,
+   "lon": -5.98878,
+   "langs": 16,
+   "stars": 2,
+   "type": "parc de maría luisa",
+   "wikidataDescription": "",
+   "frwiki": "Parc de María Luisa",
+   "image": "Isleta de los patos pml 2012001.jpg",
+   "description": "Le parc de María Luisa est l'un des parcs les plus grands de Séville (Andalousie, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2746748",
+   "name": "Tour Sevilla",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.39189,
+   "lon": -6.00977,
+   "langs": 14,
+   "stars": 2,
+   "type": "tour sevilla",
+   "wikidataDescription": "",
+   "frwiki": "Tour Sevilla",
+   "image": "Torre Sevilla abril 2015 edited.jpg",
+   "description": "La tour Sevilla est le premier gratte-ciel de Séville, en Espagne inauguré en 2016.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2606632",
+   "name": "Tour de l'Argent",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.38316,
+   "lon": -5.99539,
+   "langs": 12,
+   "stars": 2,
+   "type": "tour almohade | tour de l'argent",
+   "wikidataDescription": "tour almohade de la ville de Séville",
+   "frwiki": "Tour de l'Argent",
+   "image": "Torre de Plata (1).jpg",
+   "description": "La Tour de l'Argent (Torre de la Plata en espagnol) est une tour almohade de la ville andalouse de Séville (Espagne), construite vers 1220.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2961111",
+   "name": "Isla Mágica",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 37.4083,
+   "lon": -6.00019,
+   "langs": 11,
+   "stars": 2,
+   "type": "parc | isla mágica",
+   "wikidataDescription": "parc à thème espagnol",
+   "frwiki": "Isla Mágica",
+   "image": null,
+   "description": "Isla Mágica est un parc à thèmes situé à Séville, dans la communauté autonome d'Andalousie, en Espagne. Il a été formé en profitant de certaines installations de l'Exposition universelle de 1992 .",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1862973",
+   "name": "Pont Isabelle-II",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.38622,
+   "lon": -6.00233,
+   "langs": 10,
+   "stars": 2,
+   "type": "pont | pont isabelle-ii",
+   "wikidataDescription": "pont situé en Espagne",
+   "frwiki": "Pont Isabelle-II",
+   "image": "Pont Triana.jpg",
+   "description": "Le pont Isabelle-II (en castillan Puente de Isabel II) est un pont de Séville (Andalousie, Espagne). Il est mieux connu sous le nom de pont de Triana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637061",
+   "name": "Musée archéologique de Séville",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.37094,
+   "lon": -5.98709,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée espagnol | musée archéologique de séville",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée archéologique de Séville",
+   "image": "SevillaMuseoArqueologico02.JPG",
+   "description": "Le Musée Archéologique de Séville est situé plaza de América, face au Musée d'Arts et Coutumes Populaires (ancien pavillon Mudéjar), dans le parc de María Luisa.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1108897",
+   "name": "Basilique de la Macarena",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.4025,
+   "lon": -5.98944,
+   "langs": 8,
+   "stars": 2,
+   "type": "édifice religieux espagnol | basilique de la macarena",
+   "wikidataDescription": "édifice religieux espagnol",
+   "frwiki": "Basilique de la Macarena",
+   "image": "Entrada de la Macarena.JPG",
+   "description": "La basilique de Sainte Marie de l’Espérance Macarena (en espagnol : Basílica de Santa María de la Esperanza Macarena), populairement connue comme la basilique de la Macarena (Basílica de La Macarena) est une église catholique située à Séville, en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2429567",
+   "name": "Place d'Amérique",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.37156,
+   "lon": -5.98739,
+   "langs": 8,
+   "stars": 2,
+   "type": "place de séville | place d'amérique",
+   "wikidataDescription": "place de Séville, Espagne",
+   "frwiki": "Place d'Amérique",
+   "image": "Plaza de América (Séville).JPG",
+   "description": "La place d'Amérique (espagnol : plaza de América) est une place de Séville (Andalousie, Espagne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q5783",
+   "name": "Andalousie",
+   "langs": 150,
+   "why": "type non retenu (communauté autonome du sud de l'espagne | andalousie)"
+  },
+  {
+   "qid": "Q841589",
+   "name": "Castilleja de la Cuesta",
+   "langs": 51,
+   "why": "type non retenu (commune espagnole | castilleja de la cuesta)"
+  },
+  {
+   "qid": "Q1611693",
+   "name": "San Juan de Aznalfarache",
+   "langs": 51,
+   "why": "type non retenu (commune espagnole | san juan de aznalfarache)"
+  },
+  {
+   "qid": "Q752127",
+   "name": "Camas",
+   "langs": 48,
+   "why": "type non retenu (commune espagnole | camas)"
+  },
+  {
+   "qid": "Q1628386",
+   "name": "Gelves",
+   "langs": 47,
+   "why": "type non retenu (commune espagnole | gelves)"
+  },
+  {
+   "qid": "Q1447544",
+   "name": "Tomares",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | tomares)"
+  },
+  {
+   "qid": "Q1628350",
+   "name": "Castilleja de Guzmán",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | castilleja de guzmán)"
+  },
+  {
+   "qid": "Q498261",
+   "name": "Alcazar de Séville",
+   "langs": 45,
+   "why": "doublon de Cathédrale Notre-Dame-du-Siège de Séville"
+  },
+  {
+   "qid": "Q834479",
+   "name": "Giralda",
+   "langs": 43,
+   "why": "type non retenu (bâtiment de la province de séville | giralda)"
+  },
+  {
+   "qid": "Q477051",
+   "name": "Archives générales des Indes",
+   "langs": 36,
+   "why": "type non retenu (archives espagnoles | archives générales des indes)"
+  },
+  {
+   "qid": "Q943873",
+   "name": "Torre del Oro",
+   "langs": 33,
+   "why": "type non retenu (torre del oro)"
+  },
+  {
+   "qid": "Q558897",
+   "name": "Championnat d'Europe masculin de handball 1996",
+   "langs": 27,
+   "why": "type non retenu (2e édition du championnat d'europe masculin de handball | ch)"
+  },
+  {
+   "qid": "Q2274061",
+   "name": "Arènes de la Real Maestranza de Caballería de Séville",
+   "langs": 21,
+   "why": "type non retenu (arènes de la real maestranza de caballería de séville)"
+  },
+  {
+   "qid": "Q1202455",
+   "name": "Exposition universelle de 1992",
+   "langs": 19,
+   "why": "type non retenu (trentième exposition universelle | exposition universelle de)"
+  },
+  {
+   "qid": "Q3087671",
+   "name": "Metropol Parasol",
+   "langs": 17,
+   "why": "type non retenu (metropol parasol)"
+  },
+  {
+   "qid": "Q957828",
+   "name": "Triana",
+   "langs": 16,
+   "why": "type non retenu (établissement humain | triana)"
+  },
+  {
+   "qid": "Q801432",
+   "name": "Gare de Séville-Santa Justa",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de séville-santa justa)"
+  },
+  {
+   "qid": "Q1747710",
+   "name": "Palacio Municipal de Deportes San Pablo",
+   "langs": 15,
+   "why": "type non retenu (salle de sport | palacio municipal de deportes san pablo)"
+  },
+  {
+   "qid": "Q7510393",
+   "name": "Siège de Séville",
+   "langs": 12,
+   "why": "type non retenu (reconquête | siège de séville)"
+  },
+  {
+   "qid": "Q3207073",
+   "name": "La Cartuja",
+   "langs": 11,
+   "why": "type non retenu (île espagnole | la cartuja)"
+  },
+  {
+   "qid": "Q2542555",
+   "name": "Fabrique royale de tabac de Séville",
+   "langs": 11,
+   "why": "type non retenu (fabrique royale de tabac de séville)"
+  },
+  {
+   "qid": "Q585718",
+   "name": "Macarena",
+   "langs": 11,
+   "why": "type non retenu (établissement humain | macarena)"
+  },
+  {
+   "qid": "Q1108879",
+   "name": "Hôtel Alfonso XIII",
+   "langs": 11,
+   "why": "type non retenu (hôtel alfonso xiii)"
+  },
+  {
+   "qid": "Q1605142",
+   "name": "Trésor d'El Carambolo",
+   "langs": 11,
+   "why": "type non retenu (trésor d'el carambolo)"
+  },
+  {
+   "qid": "Q4352748",
+   "name": "1º de Mayo",
+   "langs": 10,
+   "why": "type non retenu (station du métro de séville | 1º de mayo)"
+  },
+  {
+   "qid": "Q3398577",
+   "name": "Port de Séville",
+   "langs": 9,
+   "why": "type non retenu (port de séville)"
+  },
+  {
+   "qid": "Q4216644",
+   "name": "Casco Antiguo",
+   "langs": 9,
+   "why": "type non retenu (casco antiguo)"
+  },
+  {
+   "qid": "Q4352657",
+   "name": "Parque de los Príncipes",
+   "langs": 9,
+   "why": "type non retenu (station du métro de séville | parque de los príncipes)"
+  },
+  {
+   "qid": "Q7126325",
+   "name": "Palacio de las Dueñas",
+   "langs": 9,
+   "why": "type non retenu (palacio de las dueñas)"
+  },
+  {
+   "qid": "Q3497828",
+   "name": "Gare de San Bernardo",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de san bernardo)"
+  },
+  {
+   "qid": "Q5393515",
+   "name": "Exposition ibéro-américaine de 1929",
+   "langs": 8,
+   "why": "type non retenu (exposition ibéro-américaine de 1929)"
+  },
+  {
+   "qid": "Q2983985",
+   "name": "Hôpital de las Cinco Llagas",
+   "langs": 8,
+   "why": "type non retenu (hôpital | hôpital de las cinco llagas)"
+  },
+  {
+   "qid": "Q2655584",
+   "name": "Comarque de la zone métropolitaine de Séville",
+   "langs": 8,
+   "why": "type non retenu (comarque de la province de séville | comarque de la zone mét)"
+  },
+  {
+   "qid": "Q2712921",
+   "name": "Radio y Televisión de Andalucía",
+   "langs": 8,
+   "why": "type non retenu (radio y televisión de andalucía)"
+  },
+  {
+   "qid": "Q97641872",
+   "name": "Chartreuse de Séville",
+   "langs": 8,
+   "why": "type non retenu (ancienne chartreuse | chartreuse de séville)"
+  },
+  {
+   "qid": "Q2421643",
+   "name": "Santa Cruz",
+   "langs": 8,
+   "why": "type non retenu (quartier de séville | santa cruz)"
+  },
+  {
+   "qid": "Q2055617",
+   "name": "Los Remedios",
+   "langs": 8,
+   "why": "type non retenu (los remedios)"
+  },
+  {
+   "qid": "Q5047899",
+   "name": "Hôtel de ville de Séville",
+   "langs": 8,
+   "why": "type non retenu (hôtel de ville de séville)"
+  },
+  {
+   "qid": "Q2564204",
+   "name": "Nervión",
+   "langs": 8,
+   "why": "type non retenu (station du métro de séville | nervión)"
+  },
+  {
+   "qid": "Q4341197",
+   "name": "Pablo de Olavide",
+   "langs": 8,
+   "why": "type non retenu (station du métro de séville | pablo de olavide)"
+  },
+  {
+   "qid": "Q7419759",
+   "name": "Église Sainte-Marie-Madeleine de Séville",
+   "langs": 8,
+   "why": "doublon de Musée des Beaux-Arts de Séville"
+  }
+ ]
+}

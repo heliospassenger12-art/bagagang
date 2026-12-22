@@ -1,0 +1,788 @@
+{
+ "key": "nice",
+ "name": "Nice",
+ "aliases": [
+  "nice",
+  "nizza"
+ ],
+ "tz": "Europe/Paris",
+ "center": [
+  43.6959,
+  7.2714
+ ],
+ "wikidata": "Q33959",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q127372",
+   "name": "Allianz Riviera",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 43.70493,
+   "lon": 7.19261,
+   "langs": 43,
+   "stars": 3,
+   "type": "stade multifonction | allianz riviera",
+   "wikidataDescription": "stade multifonction, situé dans le quartier Saint-Isidore à Nice",
+   "frwiki": "Allianz Riviera",
+   "image": "Allianzrivierainauguration.jpg",
+   "description": "L’Allianz Riviera, aussi appelé stade de Nice et stade Riviera, est un stade multifonction situé dans le quartier Saint-Isidore à Nice dans les Alpes-Maritimes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q508362",
+   "name": "Observatoire de Nice",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.72744,
+   "lon": 7.29907,
+   "langs": 30,
+   "stars": 3,
+   "type": "observatoire astronomique | observatoire de nice",
+   "wikidataDescription": "observatoire astronomique au sommet du mont Gros, Alpes-Maritimes",
+   "frwiki": "Observatoire de Nice",
+   "image": "Observatoire de Nice.jpg",
+   "description": "L'observatoire de Nice est un observatoire astronomique situé à Nice, au sommet du mont Gros, à 370 mètres d'altitude et au cœur d'une forêt de trente-cinq hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1849491",
+   "name": "Promenade des Anglais",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 43.691,
+   "lon": 7.24759,
+   "langs": 30,
+   "stars": 3,
+   "type": "voie de nice | promenade des anglais",
+   "wikidataDescription": "voie de Nice, en France",
+   "frwiki": "Promenade des Anglais",
+   "image": "Promenadedesanglais.jpg",
+   "description": "La promenade des Anglais, appelée familièrement Prom', est une avenue qui longe la côte face à la baie des Anges, à Nice (Alpes-Maritimes).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2991466",
+   "name": "Observatoire de la Côte d'Azur",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.72333,
+   "lon": 7.30167,
+   "langs": 17,
+   "stars": 2,
+   "type": "observatoire astronomique | observatoire de la côte d'azur",
+   "wikidataDescription": "Observatoire astronomique dans les Alpes-Maritimes",
+   "frwiki": "Observatoire de la Côte d'Azur",
+   "image": "Le Grand Équatorial de l'Observatoire de la Côte d'Azur, sur le site de l'observatoire de Nice.jpg",
+   "description": "L'Observatoire de la Côte d’Azur (OCA) est un observatoire des sciences de l'univers (OSU) et un établissement public à caractère scientifique, culturel et professionnel (EPSCP) constitué sous la forme de grand établissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2886962",
+   "name": "Basilique Notre-Dame-de-l'Assomption de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.70319,
+   "lon": 7.26579,
+   "langs": 15,
+   "stars": 2,
+   "type": "basilique | basilique notre-dame-de-l'assomption de nice",
+   "wikidataDescription": "basilique située dans les Alpes-Maritimes, en France",
+   "frwiki": "Basilique Notre-Dame-de-l'Assomption de Nice",
+   "image": "Notre-Dame de Nice PC250048 (50551243457).jpg",
+   "description": "La basilique Notre-Dame-de-l'Assomption de Nice est une basilique située avenue Jean-Médecin, dans le centre-ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1084011",
+   "name": "Cathédrale Sainte-Réparate de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.6972,
+   "lon": 7.2758,
+   "langs": 15,
+   "stars": 2,
+   "type": "cathédrale | cathédrale sainte-réparate de nice",
+   "wikidataDescription": "cathédrale située dans les Alpes-Maritimes, en France",
+   "frwiki": "Cathédrale Sainte-Réparate de Nice",
+   "image": "Cathedrale Sainte-Reparate Nice.jpg",
+   "description": "La cathédrale Sainte-Réparate de Nice (Catedrala Santa-Reparada en niçois) est une cathédrale catholique édifiée dans le Vieux-Nice, dont le bâtiment actuel est construit entre 1650 et 1699, année de sa consécration. Elle est le siège du diocèse de Nice.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330218",
+   "name": "Musée des Beaux-Arts Jules Chéret",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.69458,
+   "lon": 7.24889,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée de nice | musée des beaux-arts jules chéret",
+   "wikidataDescription": "musée de Nice, France",
+   "frwiki": "Musée des Beaux-Arts Jules Chéret",
+   "image": "Villa Thomson 03.jpg",
+   "description": "Le musée des Beaux-Arts Jules Chéret est un musée municipal de la ville de Nice (Alpes-Maritimes), en France. Le musée possède une importante collection du peintre et affichiste Jules Chéret, mort à Nice en 1932.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2205594",
+   "name": "Cathédrale Saint-Nicolas de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.70389,
+   "lon": 7.25389,
+   "langs": 13,
+   "stars": 2,
+   "type": "cathédrale orthodoxe russe | cathédrale saint-nicolas de nice",
+   "wikidataDescription": "cathédrale orthodoxe russe à Nice, dans les Alpes-Maritimes, en France",
+   "frwiki": "Cathédrale Saint-Nicolas de Nice",
+   "image": "Cathédrale orthodoxe russe Saint-Nicolas de Nice.jpg",
+   "description": "La cathédrale Saint-Nicolas est un édifice religieux orthodoxe russe, situé à Nice, en France. Construit au début du XXe siècle, il est l'un des plus importants hors de Russie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329265",
+   "name": "Musée Marc-Chagall",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.70917,
+   "lon": 7.26954,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée marc-chagall",
+   "wikidataDescription": "musée à Nice, dans les Alpes-Maritimes, en France",
+   "frwiki": "Musée Marc-Chagall (Nice)",
+   "image": "Musée Marc Chagall.jpg",
+   "description": "Le musée Marc-Chagall (ou musée national du message biblique Marc-Chagall) est un musée national consacré à l'œuvre du peintre Marc Chagall – essentiellement celle d'inspiration religieuse – et situé à Nice dans les Alpes-Maritimes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1563354",
+   "name": "Musée Matisse de Nice",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.71946,
+   "lon": 7.27601,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'art | musée matisse de nice",
+   "wikidataDescription": "musée d'art à Nice",
+   "frwiki": "Musée Matisse de Nice",
+   "image": "Musée Matisse Nice Front.jpg",
+   "description": "Le musée Matisse de Nice est consacré à l'œuvre du peintre français Henri Matisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1857046",
+   "name": "Terra Amata",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.69778,
+   "lon": 7.28944,
+   "langs": 12,
+   "stars": 2,
+   "type": "site archéologique préhistorique | terra amata",
+   "wikidataDescription": "site archéologique préhistorique à Nice, France",
+   "frwiki": "Terra Amata",
+   "image": "Terra-Amata-Hut.gif",
+   "description": "Terra Amata (en français « Terre aimée ») est un site préhistorique de plein air situé sur les pentes du mont Boron, à Nice (Alpes-Maritimes), à 26 m au-dessus du niveau actuel de la mer.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2452513",
+   "name": "Villa Ephrussi de Rothschild",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.69667,
+   "lon": 7.32861,
+   "langs": 11,
+   "stars": 2,
+   "type": "villa | villa ephrussi de rothschild",
+   "wikidataDescription": "villa à Saint-Jean-Cap-Ferrat (Alpes-Maritimes)",
+   "frwiki": "Villa Ephrussi de Rothschild",
+   "image": "Villa Ephrussi de Rothschild BW 2011-06-10 11-24-41.JPG",
+   "description": "La villa Ephrussi de Rothschild, appelée aussi villa Île-de-France, est l'un des palais de la Côte d'Azur, imitant les palais de style Renaissance, construit sur un sommet de la presqu'île du cap Ferrat entre 1905 et 1912 à Saint-Jean-Cap-Ferrat par la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1034146",
+   "name": "Cap Ferrat",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.6875,
+   "lon": 7.32917,
+   "langs": 10,
+   "stars": 2,
+   "type": "presqu'île française | cap ferrat",
+   "wikidataDescription": "presqu'île française",
+   "frwiki": "Cap Ferrat",
+   "image": "CapFerrat.JPG",
+   "description": "Le cap Ferrat est une presqu’île située sur la Côte d’Azur, dans le département des Alpes-Maritimes. Il sépare Beaulieu-sur-Mer de Villefranche-sur-Mer. La ville de Saint-Jean-Cap-Ferrat se développe sur sa côte orientale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3107385",
+   "name": "Église Sainte-Jeanne-d'Arc de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.71341,
+   "lon": 7.2626,
+   "langs": 10,
+   "stars": 2,
+   "type": "église | église sainte-jeanne-d'arc de nice",
+   "wikidataDescription": "église située dans les Alpes-Maritimes, en France",
+   "frwiki": "Église Sainte-Jeanne-d'Arc de Nice",
+   "image": "Nice, France, Église Jeanne d’Arc.jpg",
+   "description": "L’église Sainte-Jeanne-d'Arc est une église catholique située à Nice, dans le quartier de Fuon-Cauda et réputée pour son architecture originale. Elle est dédiée à sainte Jeanne d’Arc.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q936859",
+   "name": "Musée d'Art moderne et d'Art contemporain de Nice",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.70144,
+   "lon": 7.27852,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée de nice | musée d'art moderne et d'art contemporain de nice",
+   "wikidataDescription": "musée de Nice, France",
+   "frwiki": "Musée d'Art moderne et d'Art contemporain de Nice",
+   "image": null,
+   "description": "Le musée d’Art moderne et d’Art contemporain, appelé aussi Mamac, est un musée consacré à l'art moderne et l'art contemporain ouvert depuis le 21 juin 1990 à Nice.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1495042",
+   "name": "Villa Léopolda",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7093,
+   "lon": 7.321,
+   "langs": 8,
+   "stars": 2,
+   "type": "villa | villa léopolda",
+   "wikidataDescription": "villa à Villefranche-sur-Mer (Alpes-Maritimes)",
+   "frwiki": "Villa Léopolda",
+   "image": "Villa Leopolda Villefranche-sur-Mer.JPG",
+   "description": "La Villa La Leopolda est un célèbre et luxueux palais de Villefranche-sur-Mer, sur la Côte d'Azur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942491",
+   "name": "Cathédrale Sainte-Marie du château de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.6957,
+   "lon": 7.28089,
+   "langs": 7,
+   "stars": 2,
+   "type": "cathédrale | cathédrale sainte-marie du château de nice",
+   "wikidataDescription": "cathédrale située dans les Alpes-Maritimes, en France",
+   "frwiki": "Cathédrale Sainte-Marie du château de Nice",
+   "image": "Vestiges de l'ancienne cathédrale de Nice.jpg",
+   "description": "La cathédrale Sainte-Marie située sur la colline du château de Nice était une cathédrale de style pré-roman. Elle est désormais en ruine. Ce fut le siège du diocèse de Nice jusqu'au transfert de l'évêché dans la cathédrale Sainte-Réparate.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2464410",
+   "name": "Cimetière russe de Nice",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.67842,
+   "lon": 7.21602,
+   "langs": 7,
+   "stars": 2,
+   "type": "cimetière | cimetière russe de nice",
+   "wikidataDescription": "cimetière situé dans les Alpes-Maritimes, en France",
+   "frwiki": "Cimetière russe de Nice",
+   "image": "Cimetère russe nice.JPG",
+   "description": "Le cimetière russe de Nice, ou cimetière orthodoxe de Caucade, est un cimetière situé au sud-ouest de la ville de Nice (Alpes-Maritimes), au 78 avenue Sainte-Marguerite.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1547643",
+   "name": "Grotte du Lazaret",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.69073,
+   "lon": 7.29479,
+   "langs": 7,
+   "stars": 2,
+   "type": "grotte préhistorique | grotte du lazaret",
+   "wikidataDescription": "grotte préhistorique dans les Alpes-Maritimes, France",
+   "frwiki": "Grotte du Lazaret",
+   "image": "Grotte du Lazaret 2010.JPG",
+   "description": "La grotte du Lazaret est un site préhistorique du Paléolithique moyen situé au pied du mont Boron, dans la partie sud-est de la ville de Nice, dans les Alpes-Maritimes. Elle a été classée au titre des Monuments historiques par arrêté du 21 mars 1963.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3360882",
+   "name": "Palais Lascaris",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.6977,
+   "lon": 7.27725,
+   "langs": 7,
+   "stars": 2,
+   "type": "palais | palais lascaris",
+   "wikidataDescription": "palais à Nice (Alpes-Maritimes)",
+   "frwiki": "Palais Lascaris",
+   "image": "Lascaris2.JPG",
+   "description": "Le palais Lascaris est une ancienne demeure aristocratique de Nice construite par la famille Lascaris de Vintimille dans la première moitié du XVIIe siècle, et aujourd'hui un musée des instruments de musique anciens.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3411269",
+   "name": "Pyramide de Falicon et grotte de la Ratapignata",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.7499,
+   "lon": 7.26037,
+   "langs": 7,
+   "stars": 2,
+   "type": "monument | pyramide de falicon et grotte de la ratapignata",
+   "wikidataDescription": "monument dans les Alpes-Maritimes, France",
+   "frwiki": "Pyramide de Falicon et grotte de la Ratapignata",
+   "image": "La pyramide de Falicon et le mont Chauve en arrière-plan.JPG",
+   "description": "La pyramide de Falicon est un monument en forme de pyramide situé sur la commune de Falicon, au nord de Nice, dans le département des Alpes-Maritimes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3508075",
+   "name": "Synagogue de Nice",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.69981,
+   "lon": 7.26934,
+   "langs": 7,
+   "stars": 2,
+   "type": "synagogue | synagogue de nice",
+   "wikidataDescription": "synagogue située dans les Alpes-Maritimes, en France",
+   "frwiki": "Synagogue de Nice",
+   "image": "Synagogue de Nice P1010540.JPG",
+   "description": "La synagogue de Nice, appelée aussi grande synagogue, est un lieu de culte juif, situé en plein centre-ville de Nice, au n°7 de la rue Gustave-Deloye. Elle a été inaugurée en 1886.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330734",
+   "name": "Musée national du Sport",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.70638,
+   "lon": 7.19238,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée | musée national du sport",
+   "wikidataDescription": "musée à Nice, dans les Alpes-Maritimes, en France",
+   "frwiki": "Musée national du Sport",
+   "image": "Musée national du sport logo.png",
+   "description": "Le musée national du Sport, créé en 1963, est un musée français traitant du phénomène sportif dans sa globalité. Ses collections comptent plus 45 000 objets et 400 000 documents qui retracent l'histoire du sport dès ses origines.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3363889",
+   "name": "Parc Phœnix",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 43.66831,
+   "lon": 7.21754,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc zoologique et botanique français | parc phœnix",
+   "wikidataDescription": "parc zoologique et botanique français à Nice",
+   "frwiki": "Parc Phœnix",
+   "image": "Parc Phoenix serre Nice.jpg",
+   "description": "Le parc Phœnix est un parc botanique et zoologique situé à Nice, dans le département des Alpes-Maritimes, en France, labellisé jardin remarquable.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3389982",
+   "name": "Place Masséna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.69725,
+   "lon": 7.27014,
+   "langs": 6,
+   "stars": 2,
+   "type": "place de nice | place masséna",
+   "wikidataDescription": "place de Nice, en France",
+   "frwiki": "Place Masséna",
+   "image": "Place-Masséna 01.jpg",
+   "description": "La place Masséna est une place du centre-ville de Nice.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q25893254",
+   "name": "Attentat du 14 juillet 2016 à Nice",
+   "langs": 69,
+   "why": "type non retenu (tuerie de masse | attentat du 14 juillet 2016 à nice)"
+  },
+  {
+   "qid": "Q217755",
+   "name": "Saint-Laurent-du-Var",
+   "langs": 60,
+   "why": "type non retenu (commune française du département des alpes-maritimes | saint)"
+  },
+  {
+   "qid": "Q207080",
+   "name": "Villefranche-sur-Mer",
+   "langs": 58,
+   "why": "type non retenu (commune française du département des alpes-maritimes | ville)"
+  },
+  {
+   "qid": "Q211622",
+   "name": "Beaulieu-sur-Mer",
+   "langs": 55,
+   "why": "type non retenu (commune française du département des alpes-maritimes | beaul)"
+  },
+  {
+   "qid": "Q243713",
+   "name": "Saint-Jean-Cap-Ferrat",
+   "langs": 54,
+   "why": "type non retenu (commune française du département des alpes-maritimes | saint)"
+  },
+  {
+   "qid": "Q383475",
+   "name": "La Trinité",
+   "langs": 51,
+   "why": "type non retenu (commune française du département des alpes-maritimes | la tr)"
+  },
+  {
+   "qid": "Q1089758",
+   "name": "Drap",
+   "langs": 48,
+   "why": "type non retenu (commune française du département des alpes-maritimes | drap)"
+  },
+  {
+   "qid": "Q746896",
+   "name": "Saint-André-de-la-Roche",
+   "langs": 48,
+   "why": "type non retenu (commune française du département des alpes-maritimes | saint)"
+  },
+  {
+   "qid": "Q867129",
+   "name": "Falicon",
+   "langs": 47,
+   "why": "type non retenu (commune française du département des alpes-maritimes | falic)"
+  },
+  {
+   "qid": "Q821557",
+   "name": "Aéroport de Nice-Côte d'Azur",
+   "langs": 44,
+   "why": "type non retenu (aéroport desservant nice | aéroport de nice-côte d'azur)"
+  },
+  {
+   "qid": "Q100989093",
+   "name": "Attentat de la basilique Notre-Dame de Nice",
+   "langs": 26,
+   "why": "type non retenu (attentat islamiste commis le 29 octobre 2020 | attentat de l)"
+  },
+  {
+   "qid": "Q815184",
+   "name": "Siège de Nice",
+   "langs": 20,
+   "why": "type non retenu (siège franco-turc | siège de nice)"
+  },
+  {
+   "qid": "Q743147",
+   "name": "Hôtel Negresco",
+   "langs": 19,
+   "why": "type non retenu (hôtel | hôtel negresco)"
+  },
+  {
+   "qid": "Q873120",
+   "name": "Diocèse de Nice",
+   "langs": 17,
+   "why": "type non retenu (siège épiscopal de la province ecclésiastique de marseille |)"
+  },
+  {
+   "qid": "Q265609",
+   "name": "Tournoi de tennis de Nice",
+   "langs": 16,
+   "why": "type non retenu (tournoi de tennis de nice)"
+  },
+  {
+   "qid": "Q1092126",
+   "name": "Cimiez",
+   "langs": 15,
+   "why": "type non retenu (quartier de nice | cimiez)"
+  },
+  {
+   "qid": "Q94088",
+   "name": "Canton de Villefranche-sur-Mer",
+   "langs": 14,
+   "why": "type non retenu (ancien canton français | canton de villefranche-sur-mer)"
+  },
+  {
+   "qid": "Q1727236",
+   "name": "Canton de Saint-Laurent-du-Var-Cagnes-sur-Mer-Est",
+   "langs": 14,
+   "why": "type non retenu (ancien canton français | canton de saint-laurent-du-var-cagn)"
+  },
+  {
+   "qid": "Q1726510",
+   "name": "Canton de Nice-7",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-7)"
+  },
+  {
+   "qid": "Q1726500",
+   "name": "Canton de Nice-1",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-1)"
+  },
+  {
+   "qid": "Q1413374",
+   "name": "Canton de Nice-2",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-2)"
+  },
+  {
+   "qid": "Q1726507",
+   "name": "Canton de Nice-3",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-3)"
+  },
+  {
+   "qid": "Q1726509",
+   "name": "Canton de Nice-4",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-4)"
+  },
+  {
+   "qid": "Q1225371",
+   "name": "Canton de Nice-5",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-5)"
+  },
+  {
+   "qid": "Q1125305",
+   "name": "Canton de Nice-6",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-6)"
+  },
+  {
+   "qid": "Q1726511",
+   "name": "Canton de Nice-8",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-8)"
+  },
+  {
+   "qid": "Q941430",
+   "name": "Canton de Nice-9",
+   "langs": 13,
+   "why": "type non retenu (canton français | canton de nice-9)"
+  },
+  {
+   "qid": "Q738970",
+   "name": "Gare de Nice-Ville",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire française | gare de nice-ville)"
+  },
+  {
+   "qid": "Q1599596",
+   "name": "Canton de Nice-10",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de nice-10)"
+  },
+  {
+   "qid": "Q1663628",
+   "name": "Canton de Nice-11",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de nice-11)"
+  },
+  {
+   "qid": "Q186775",
+   "name": "Canton de Nice-14",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de nice-14)"
+  },
+  {
+   "qid": "Q13156043",
+   "name": "Tournoi de tennis de Nice",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de nice)"
+  },
+  {
+   "qid": "Q1726503",
+   "name": "Canton de Nice-12",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de nice-12)"
+  },
+  {
+   "qid": "Q1545434",
+   "name": "Canton de Nice-13",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de nice-13)"
+  },
+  {
+   "qid": "Q16796634",
+   "name": "Tournoi de tennis de Nice",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de nice)"
+  },
+  {
+   "qid": "Q3339619",
+   "name": "Nice Jazz Festival",
+   "langs": 9,
+   "why": "type non retenu (festival de musique | nice jazz festival)"
+  },
+  {
+   "qid": "Q3485974",
+   "name": "Siège de Nice",
+   "langs": 9,
+   "why": "type non retenu (1705-06 | siège de nice)"
+  },
+  {
+   "qid": "Q4872675",
+   "name": "Bataille de Villafranca",
+   "langs": 9,
+   "why": "type non retenu (bataille de villafranca)"
+  },
+  {
+   "qid": "Q3333866",
+   "name": "Métropole Nice Côte d'Azur",
+   "langs": 8,
+   "why": "type non retenu (intercommunalité française des alpes-maritimes | métropole n)"
+  },
+  {
+   "qid": "Q2982005",
+   "name": "Col d'Èze",
+   "langs": 8,
+   "why": "type non retenu (col routier des alpes | col d'èze)"
+  },
+  {
+   "qid": "Q3097206",
+   "name": "Gare de Nice-Saint-Augustin",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire française | gare de nice-saint-augustin)"
+  },
+  {
+   "qid": "Q2688818",
+   "name": "Gare de Nice CP",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire française | gare de nice cp)"
+  },
+  {
+   "qid": "Q975315",
+   "name": "Gare de Nice-Riquier",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire française | gare de nice-riquier)"
+  },
+  {
+   "qid": "Q15188534",
+   "name": "Gare de Saint-Laurent-du-Var",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire française | gare de saint-laurent-du-var)"
+  },
+  {
+   "qid": "Q2267208",
+   "name": "Gare d'Èze-sur-Mer",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare d'èze-sur-mer)"
+  },
+  {
+   "qid": "Q2561480",
+   "name": "Gare de Beaulieu-sur-Mer",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare de beaulieu-sur-mer)"
+  },
+  {
+   "qid": "Q1862280",
+   "name": "Gare de Villefranche-sur-Mer",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire française | gare de villefranche-sur-mer)"
+  }
+ ]
+}

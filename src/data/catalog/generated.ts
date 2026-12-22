@@ -1341,6 +1341,564 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('nice');
+    return {
+      city: {
+        key: 'nice',
+        name: 'Nice',
+        aliases: ['nice', 'nizza'],
+        center: { latitude: 43.6959, longitude: 7.2714 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q127372', 'Allianz Riviera', 'monument', ['sport', 'monuments'], 43.70493, 7.19261, 3, 'L’Allianz Riviera, aussi appelé stade de Nice et stade Riviera, est un stade multifonction situé dans le quartier Saint-Isidore à Nice dans les Alpes-Maritimes.', 'Allianzrivierainauguration.jpg', 'Allianz Riviera'),
+        // prettier-ignore
+        p('Q508362', 'Observatoire de Nice', 'monument', ['monuments', 'history', 'photo'], 43.72744, 7.29907, 3, 'L\'observatoire de Nice est un observatoire astronomique situé à Nice, au sommet du mont Gros, à 370 mètres d\'altitude et au cœur d\'une forêt de trente-cinq hectares.', 'Observatoire de Nice.jpg', 'Observatoire de Nice'),
+        // prettier-ignore
+        p('Q1849491', 'Promenade des Anglais', 'neighborhood', ['photo', 'shopping'], 43.691, 7.24759, 3, 'La promenade des Anglais, appelée familièrement Prom\', est une avenue qui longe la côte face à la baie des Anges, à Nice (Alpes-Maritimes).', 'Promenadedesanglais.jpg', 'Promenade des Anglais'),
+        // prettier-ignore
+        p('Q2991466', 'Observatoire de la Côte d\'Azur', 'monument', ['monuments', 'history', 'photo'], 43.72333, 7.30167, 2, 'L\'Observatoire de la Côte d’Azur (OCA) est un observatoire des sciences de l\'univers (OSU) et un établissement public à caractère scientifique, culturel et professionnel (EPSCP) constitué sous la forme de grand établissement.', 'Le Grand Équatorial de l\'Observatoire de la Côte d\'Azur, sur le site de l\'observatoire de Nice.jpg', 'Observatoire de la Côte d\'Azur'),
+        // prettier-ignore
+        p('Q2886962', 'Basilique Notre-Dame-de-l\'Assomption de Nice', 'church', ['monuments', 'history'], 43.70319, 7.26579, 2, 'La basilique Notre-Dame-de-l\'Assomption de Nice est une basilique située avenue Jean-Médecin, dans le centre-ville.', 'Notre-Dame de Nice PC250048 (50551243457).jpg', 'Basilique Notre-Dame-de-l\'Assomption de Nice'),
+        // prettier-ignore
+        p('Q1084011', 'Cathédrale Sainte-Réparate de Nice', 'church', ['monuments', 'history'], 43.6972, 7.2758, 2, 'La cathédrale Sainte-Réparate de Nice (Catedrala Santa-Reparada en niçois) est une cathédrale catholique édifiée dans le Vieux-Nice, dont le bâtiment actuel est construit entre 1650 et 1699, année de sa consécration. Elle est le siège du diocèse de Nice.', 'Cathedrale Sainte-Reparate Nice.jpg', 'Cathédrale Sainte-Réparate de Nice'),
+        // prettier-ignore
+        p('Q3330218', 'Musée des Beaux-Arts Jules Chéret', 'museum', ['museums', 'art'], 43.69458, 7.24889, 2, 'Le musée des Beaux-Arts Jules Chéret est un musée municipal de la ville de Nice (Alpes-Maritimes), en France. Le musée possède une importante collection du peintre et affichiste Jules Chéret, mort à Nice en 1932.', 'Villa Thomson 03.jpg', 'Musée des Beaux-Arts Jules Chéret'),
+        // prettier-ignore
+        p('Q2205594', 'Cathédrale Saint-Nicolas de Nice', 'church', ['monuments', 'history'], 43.70389, 7.25389, 2, 'La cathédrale Saint-Nicolas est un édifice religieux orthodoxe russe, situé à Nice, en France. Construit au début du XXe siècle, il est l\'un des plus importants hors de Russie.', 'Cathédrale orthodoxe russe Saint-Nicolas de Nice.jpg', 'Cathédrale Saint-Nicolas de Nice'),
+        // prettier-ignore
+        p('Q3329265', 'Musée Marc-Chagall', 'museum', ['museums', 'history'], 43.70917, 7.26954, 2, 'Le musée Marc-Chagall (ou musée national du message biblique Marc-Chagall) est un musée national consacré à l\'œuvre du peintre Marc Chagall – essentiellement celle d\'inspiration religieuse – et situé à Nice dans les Alpes-Maritimes.', 'Musée Marc Chagall.jpg', 'Musée Marc-Chagall (Nice)'),
+        // prettier-ignore
+        p('Q1563354', 'Musée Matisse de Nice', 'museum', ['museums', 'art'], 43.71946, 7.27601, 2, 'Le musée Matisse de Nice est consacré à l\'œuvre du peintre français Henri Matisse.', 'Musée Matisse Nice Front.jpg', 'Musée Matisse de Nice'),
+        // prettier-ignore
+        p('Q1857046', 'Terra Amata', 'monument', ['monuments', 'history', 'photo'], 43.69778, 7.28944, 2, 'Terra Amata (en français « Terre aimée ») est un site préhistorique de plein air situé sur les pentes du mont Boron, à Nice (Alpes-Maritimes), à 26 m au-dessus du niveau actuel de la mer.', 'Terra-Amata-Hut.gif', 'Terra Amata'),
+        // prettier-ignore
+        p('Q2452513', 'Villa Ephrussi de Rothschild', 'monument', ['monuments', 'history', 'photo'], 43.69667, 7.32861, 2, 'La villa Ephrussi de Rothschild, appelée aussi villa Île-de-France, est l\'un des palais de la Côte d\'Azur, imitant les palais de style Renaissance, construit sur un sommet de la presqu\'île du cap Ferrat entre 1905 et 1912 à Saint-Jean-Cap-Ferrat par la…', 'Villa Ephrussi de Rothschild BW 2011-06-10 11-24-41.JPG', 'Villa Ephrussi de Rothschild'),
+        // prettier-ignore
+        p('Q1034146', 'Cap Ferrat', 'monument', ['monuments', 'history', 'photo'], 43.6875, 7.32917, 2, 'Le cap Ferrat est une presqu’île située sur la Côte d’Azur, dans le département des Alpes-Maritimes. Il sépare Beaulieu-sur-Mer de Villefranche-sur-Mer. La ville de Saint-Jean-Cap-Ferrat se développe sur sa côte orientale.', 'CapFerrat.JPG', 'Cap Ferrat'),
+        // prettier-ignore
+        p('Q3107385', 'Église Sainte-Jeanne-d\'Arc de Nice', 'church', ['monuments', 'history'], 43.71341, 7.2626, 2, 'L’église Sainte-Jeanne-d\'Arc est une église catholique située à Nice, dans le quartier de Fuon-Cauda et réputée pour son architecture originale. Elle est dédiée à sainte Jeanne d’Arc.', 'Nice, France, Église Jeanne d’Arc.jpg', 'Église Sainte-Jeanne-d\'Arc de Nice'),
+        // prettier-ignore
+        p('Q936859', 'Musée d\'Art moderne et d\'Art contemporain de Nice', 'museum', ['museums', 'art'], 43.70144, 7.27852, 2, 'Le musée d’Art moderne et d’Art contemporain, appelé aussi Mamac, est un musée consacré à l\'art moderne et l\'art contemporain ouvert depuis le 21 juin 1990 à Nice.', null, 'Musée d\'Art moderne et d\'Art contemporain de Nice'),
+        // prettier-ignore
+        p('Q1495042', 'Villa Léopolda', 'monument', ['monuments', 'history', 'photo'], 43.7093, 7.321, 2, 'La Villa La Leopolda est un célèbre et luxueux palais de Villefranche-sur-Mer, sur la Côte d\'Azur.', 'Villa Leopolda Villefranche-sur-Mer.JPG', 'Villa Léopolda'),
+        // prettier-ignore
+        p('Q2942491', 'Cathédrale Sainte-Marie du château de Nice', 'church', ['monuments', 'history'], 43.6957, 7.28089, 2, 'La cathédrale Sainte-Marie située sur la colline du château de Nice était une cathédrale de style pré-roman. Elle est désormais en ruine. Ce fut le siège du diocèse de Nice jusqu\'au transfert de l\'évêché dans la cathédrale Sainte-Réparate.', 'Vestiges de l\'ancienne cathédrale de Nice.jpg', 'Cathédrale Sainte-Marie du château de Nice'),
+        // prettier-ignore
+        p('Q2464410', 'Cimetière russe de Nice', 'monument', ['monuments', 'history', 'photo'], 43.67842, 7.21602, 2, 'Le cimetière russe de Nice, ou cimetière orthodoxe de Caucade, est un cimetière situé au sud-ouest de la ville de Nice (Alpes-Maritimes), au 78 avenue Sainte-Marguerite.', 'Cimetère russe nice.JPG', 'Cimetière russe de Nice'),
+        // prettier-ignore
+        p('Q1547643', 'Grotte du Lazaret', 'monument', ['monuments', 'history', 'photo'], 43.69073, 7.29479, 2, 'La grotte du Lazaret est un site préhistorique du Paléolithique moyen situé au pied du mont Boron, dans la partie sud-est de la ville de Nice, dans les Alpes-Maritimes. Elle a été classée au titre des Monuments historiques par arrêté du 21 mars 1963.', 'Grotte du Lazaret 2010.JPG', 'Grotte du Lazaret'),
+        // prettier-ignore
+        p('Q3360882', 'Palais Lascaris', 'monument', ['monuments', 'history', 'photo'], 43.6977, 7.27725, 2, 'Le palais Lascaris est une ancienne demeure aristocratique de Nice construite par la famille Lascaris de Vintimille dans la première moitié du XVIIe siècle, et aujourd\'hui un musée des instruments de musique anciens.', 'Lascaris2.JPG', 'Palais Lascaris'),
+        // prettier-ignore
+        p('Q3411269', 'Pyramide de Falicon et grotte de la Ratapignata', 'monument', ['monuments', 'history', 'photo'], 43.7499, 7.26037, 2, 'La pyramide de Falicon est un monument en forme de pyramide situé sur la commune de Falicon, au nord de Nice, dans le département des Alpes-Maritimes.', 'La pyramide de Falicon et le mont Chauve en arrière-plan.JPG', 'Pyramide de Falicon et grotte de la Ratapignata'),
+        // prettier-ignore
+        p('Q3508075', 'Synagogue de Nice', 'church', ['monuments', 'history'], 43.69981, 7.26934, 2, 'La synagogue de Nice, appelée aussi grande synagogue, est un lieu de culte juif, situé en plein centre-ville de Nice, au n°7 de la rue Gustave-Deloye. Elle a été inaugurée en 1886.', 'Synagogue de Nice P1010540.JPG', 'Synagogue de Nice'),
+        // prettier-ignore
+        p('Q3330734', 'Musée national du Sport', 'museum', ['museums', 'history'], 43.70638, 7.19238, 2, 'Le musée national du Sport, créé en 1963, est un musée français traitant du phénomène sportif dans sa globalité. Ses collections comptent plus 45 000 objets et 400 000 documents qui retracent l\'histoire du sport dès ses origines.', 'Musée national du sport logo.png', 'Musée national du Sport'),
+        // prettier-ignore
+        p('Q3363889', 'Parc Phœnix', 'experience', ['family', 'nature'], 43.66831, 7.21754, 2, 'Le parc Phœnix est un parc botanique et zoologique situé à Nice, dans le département des Alpes-Maritimes, en France, labellisé jardin remarquable.', 'Parc Phoenix serre Nice.jpg', 'Parc Phœnix'),
+        // prettier-ignore
+        p('Q3389982', 'Place Masséna', 'monument', ['monuments', 'history', 'photo'], 43.69725, 7.27014, 2, 'La place Masséna est une place du centre-ville de Nice.', 'Place-Masséna 01.jpg', 'Place Masséna'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('seville');
+    return {
+      city: {
+        key: 'seville',
+        name: 'Séville',
+        aliases: ['seville', 'sevilla'],
+        center: { latitude: 37.3833, longitude: -5.9966 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q231606', 'Cathédrale Notre-Dame-du-Siège de Séville', 'church', ['monuments', 'history'], 37.38583, -5.99306, 4, 'La cathédrale Notre-Dame-du-Siège (en espagnol : Catedral de Santa María de la Sede) de Séville est l\'église-mère de l\'archidiocèse de Séville, en Andalousie.', 'Sevilla Cathedral - Southeast.jpg', 'Cathédrale Notre-Dame-du-Siège de Séville'),
+        // prettier-ignore
+        p('Q275429', 'Stade Ramón Sánchez Pizjuán', 'monument', ['sport', 'monuments'], 37.38406, -5.9705, 3, 'Le stade Ramón Sánchez Pizjuán (en espagnol : Estadio Ramón Sánchez Pizjuán) est un stade de football situé dans la ville de Séville en Espagne. Il se trouve dans le quartier de Nervión.', null, 'Stade Ramón Sánchez Pizjuán'),
+        // prettier-ignore
+        p('Q956018', 'Place d\'Espagne', 'monument', ['monuments', 'history', 'photo'], 37.37703, -5.98731, 2, 'La place d\'Espagne (en espagnol : Plaza de España) est une place emblématique située à Séville, en Espagne.', 'Plaza de España (Sevilla) - 01.jpg', 'Place d\'Espagne (Séville)'),
+        // prettier-ignore
+        p('Q1353494', 'Pont de l\'Alamillo', 'monument', ['monuments', 'history', 'photo'], 37.41333, -5.99028, 2, 'Le pont de l’Alamillo (en castillan Puente del Alamillo) est un pont de Séville (Andalousie, Espagne).', 'Puente del Alamillo Guadalquivir Seville Spain.jpg', 'Pont de l\'Alamillo'),
+        // prettier-ignore
+        p('Q1046529', 'Casa de Pilatos', 'museum', ['museums', 'history'], 37.39, -5.98722, 2, 'La Casa de Pilatos (« Maison de Pilate ») est un palais aristocratique situé dans le centre historique de la ville espagnole de Séville, en Andalousie.', 'Casa de pilatos1.jpg', 'Casa de Pilatos'),
+        // prettier-ignore
+        p('Q2665595', 'Palais de San Telmo', 'monument', ['monuments', 'history', 'photo'], 37.38015, -5.99373, 2, 'Le palais de San Telmo (en espagnol : Palacio de San Telmo) est un monument public bâti à compter de 1682 à Séville, en Andalousie (Espagne). Il abrite aujourd\'hui le siège de la présidence de la Junte d\'Andalousie, le gouvernement autonome andalou.', 'Palacio de San Telmo (Sevilla).jpg', 'Palais de San Telmo'),
+        // prettier-ignore
+        p('Q2163496', 'Musée des Beaux-Arts de Séville', 'museum', ['museums', 'art'], 37.3925, -5.99972, 2, 'Le musée des Beaux-Arts de Séville est la pinacothèque la plus importante d\'Andalousie, et l\'une des toutes premières d\'Espagne.', 'Portada museo bellas art 2018001.jpg', 'Musée des Beaux-Arts de Séville'),
+        // prettier-ignore
+        p('Q2627907', 'Parc de María Luisa', 'park', ['nature', 'family'], 37.37544, -5.98878, 2, 'Le parc de María Luisa est l\'un des parcs les plus grands de Séville (Andalousie, Espagne).', 'Isleta de los patos pml 2012001.jpg', 'Parc de María Luisa'),
+        // prettier-ignore
+        p('Q2746748', 'Tour Sevilla', 'monument', ['monuments', 'history', 'photo'], 37.39189, -6.00977, 2, 'La tour Sevilla est le premier gratte-ciel de Séville, en Espagne inauguré en 2016.', 'Torre Sevilla abril 2015 edited.jpg', 'Tour Sevilla'),
+        // prettier-ignore
+        p('Q2606632', 'Tour de l\'Argent', 'monument', ['monuments', 'history', 'photo'], 37.38316, -5.99539, 2, 'La Tour de l\'Argent (Torre de la Plata en espagnol) est une tour almohade de la ville andalouse de Séville (Espagne), construite vers 1220.', 'Torre de Plata (1).jpg', 'Tour de l\'Argent'),
+        // prettier-ignore
+        p('Q2961111', 'Isla Mágica', 'park', ['nature', 'family'], 37.4083, -6.00019, 2, 'Isla Mágica est un parc à thèmes situé à Séville, dans la communauté autonome d\'Andalousie, en Espagne. Il a été formé en profitant de certaines installations de l\'Exposition universelle de 1992 .', null, 'Isla Mágica'),
+        // prettier-ignore
+        p('Q1862973', 'Pont Isabelle-II', 'monument', ['monuments', 'history', 'photo'], 37.38622, -6.00233, 2, 'Le pont Isabelle-II (en castillan Puente de Isabel II) est un pont de Séville (Andalousie, Espagne). Il est mieux connu sous le nom de pont de Triana.', 'Pont Triana.jpg', 'Pont Isabelle-II'),
+        // prettier-ignore
+        p('Q637061', 'Musée archéologique de Séville', 'museum', ['museums', 'history'], 37.37094, -5.98709, 2, 'Le Musée Archéologique de Séville est situé plaza de América, face au Musée d\'Arts et Coutumes Populaires (ancien pavillon Mudéjar), dans le parc de María Luisa.', 'SevillaMuseoArqueologico02.JPG', 'Musée archéologique de Séville'),
+        // prettier-ignore
+        p('Q1108897', 'Basilique de la Macarena', 'church', ['monuments', 'history'], 37.4025, -5.98944, 2, 'La basilique de Sainte Marie de l’Espérance Macarena (en espagnol : Basílica de Santa María de la Esperanza Macarena), populairement connue comme la basilique de la Macarena (Basílica de La Macarena) est une église catholique située à Séville, en…', 'Entrada de la Macarena.JPG', 'Basilique de la Macarena'),
+        // prettier-ignore
+        p('Q2429567', 'Place d\'Amérique', 'monument', ['monuments', 'history', 'photo'], 37.37156, -5.98739, 2, 'La place d\'Amérique (espagnol : plaza de América) est une place de Séville (Andalousie, Espagne).', 'Plaza de América (Séville).JPG', 'Place d\'Amérique'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('naples');
+    return {
+      city: {
+        key: 'naples',
+        name: 'Naples',
+        aliases: ['naples', 'napoli'],
+        center: { latitude: 40.8333, longitude: 14.25 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q82709', 'Stade Diego-Armando-Maradona', 'monument', ['sport', 'monuments'], 40.82797, 14.19301, 3, 'Le stade Diego-Armando-Maradona, anciennement stade San Paolo, est un stade italien situé à Naples en Campanie en Italie. Il accueille les matchs du SSC Naples.', 'Stadio Maradona Serie A.jpg', 'Stade Diego-Armando-Maradona (Naples)'),
+        // prettier-ignore
+        p('Q628491', 'Teatro San Carlo', 'monument', ['localCulture', 'monuments'], 40.83739, 14.24958, 3, 'Le Teatro San Carlo, ou Teatro di San Carlo, Real Teatro di San Carlo, édifié le 4 novembre 1737, est l\'opéra de Naples.', 'Teatro de San Carlos, Nápoles, Italia, 2023-03-25, DD 184-186 HDR.jpg', 'Teatro San Carlo'),
+        // prettier-ignore
+        p('Q637248', 'Musée archéologique national de Naples', 'museum', ['museums', 'history'], 40.85338, 14.25049, 3, 'Le musée archéologique national de Naples (en italien, Museo archeologico nazionale di Napoli) est un musée principalement consacré à l\'antiquité classique qui rassemble une des plus riches collections gréco-romaines existant au monde.', 'Museo Archeologico Nazionale di Napoli - panoramio (1).jpg', 'Musée archéologique national de Naples'),
+        // prettier-ignore
+        p('Q290549', 'Musée de Capodimonte', 'museum', ['museums', 'history'], 40.867, 14.25056, 3, 'Le musée de Capodimonte (en italien Museo nazionale di Capodimonte) est l\'un des musées les plus importants de Naples, et l\'un des plus grands musées d\'Italie.', 'Museo Capodimonte Napoli facciata Sudovest.jpg', 'Musée de Capodimonte'),
+        // prettier-ignore
+        p('Q781219', 'Castel Nuovo', 'monument', ['monuments', 'history', 'photo'], 40.8384, 14.25267, 3, 'Castel Nuovo (en français: Château Neuf), est un édifice historique et un des symboles de la ville de Naples. Il est connu par les Napolitains sous le nom de Maschio Angioino (« donjon angevin »).', 'Castel Nuovo, Nápoles, Italia, 2023-03-25, DD 146.jpg', 'Castel Nuovo'),
+        // prettier-ignore
+        p('Q256486', 'Cathédrale Notre-Dame-de-l\'Assomption de Naples', 'church', ['monuments', 'history'], 40.8525, 14.2596, 3, 'La cathédrale de Naples, officiellement cathédrale Notre-Dame-de-l\'Assomption de Naples (en italien : cattedrale metropolitana di Santa Maria Assunta), bâtie à la fin du XIIIe et du début du XIVe siècle, est le siège de l\'archidiocèse de Naples.', 'Naples Cathedral - Duomo di Napoli, Façade (5315-Pan).jpg', 'Cathédrale Notre-Dame-de-l\'Assomption de Naples'),
+        // prettier-ignore
+        p('Q426339', 'Palais royal de Naples', 'monument', ['monuments', 'history', 'photo'], 40.83614, 14.24928, 2, 'Le palais royal de Naples est l\'une des quatre résidences royales utilisées par les Bourbons durant le royaume des Deux-Siciles. Il clôt la symétrie de la monumentale Piazza del Plebiscito, face à la façade néoclassique de la Basilique San Francesco di Paola.', 'Il Palazzo reale (cropped).jpg', 'Palais royal de Naples'),
+        // prettier-ignore
+        p('Q645041', 'Castel dell\'Ovo', 'monument', ['monuments', 'history', 'photo'], 40.82824, 14.24729, 2, 'Le Castel dell\'Ovo (en français : château de l\'Œuf) est un château situé dans la ville italienne de Naples.', 'Castel dell\' Ovo.jpg', 'Castel dell\'Ovo'),
+        // prettier-ignore
+        p('Q897839', 'Chapelle Sansevero', 'church', ['monuments', 'history'], 40.84919, 14.25488, 2, 'La chapelle Sansevero (en italien cappella Sansevero ou chiesa di Santa Maria della Pietà) est une chapelle située dans le centre historique de la ville de Naples en Italie.', 'Immagine d\'insieme 2, Cappella Sansevero.jpg', 'Chapelle Sansevero'),
+        // prettier-ignore
+        p('Q1048627', 'Château Sant\'Elmo', 'monument', ['monuments', 'history', 'photo'], 40.84381, 14.23901, 2, 'Le château Sant’Elmo est un château médiéval et un musée, situé sur la colline du Vomero, à Naples. Il était autrefois appelé Paturcium et se trouve dans le lieu où il y avait, au Xe siècle, une église dédiée à saint Érasme.', 'Napoli -mix- 2019 by-RaBoe 069.jpg', 'Château Sant\'Elmo'),
+        // prettier-ignore
+        p('Q810104', 'Basilique Sainte-Claire de Naples', 'church', ['monuments', 'history'], 40.84694, 14.2528, 2, 'La basilique Sainte-Claire est une basilique de Naples, consacrée à sainte Claire. Elle a en annexe un monastère double. Les deux édifices ont été construits entre 1310 et 1340 à l\'emplacement de thermes romains.', 'Santa Chiara (Naples) - Exterior.jpg', 'Basilique Sainte-Claire de Naples'),
+        // prettier-ignore
+        p('Q1007726', 'Galleria Umberto I', 'shopping', ['shopping'], 40.83837, 14.24943, 2, 'La Galleria Umberto I est une galerie marchande construite à Naples entre 1887 et 1891.', 'Galleria San Martino. 01.JPG', 'Galleria Umberto I'),
+        // prettier-ignore
+        p('Q858940', 'Castel Capuano', 'monument', ['monuments', 'history', 'photo'], 40.85327, 14.26416, 2, 'Le castel Capuano est un château situé dans la ville de Naples dans le Sud de l\'Italie. Il tient son nom du fait qu\'il se trouvait à l\'emplacement d\'où partait la route vers Capoue dans les murs de la ville, à l\'extrémité du Decumanus maximus.', 'Napoli - Castel Capuano.jpg', 'Castel Capuano'),
+        // prettier-ignore
+        p('Q1084608', 'Basilique San Lorenzo Maggiore', 'church', ['monuments', 'history'], 40.85093, 14.25812, 2, 'San Lorenzo Maggiore est une des basiliques les plus anciennes de Naples.', 'San Lorenzo facciata.jpg', 'Basilique San Lorenzo Maggiore'),
+        // prettier-ignore
+        p('Q924853', 'Grotte du Chien', 'monument', ['monuments', 'history', 'photo'], 40.8333, 14.1667, 2, 'La grotte du Chien (grotta del Cane) est située dans les champs Phlégréens près de Pouzzoles (région de Campanie, Italie), à proximité du lac d\'Agnano. Elle est le siège d\'émanations toxiques, dues à l\'activité volcanique de la région.', 'Grotta del Cane.jpg', 'Grotte du Chien (Pouzzoles)'),
+        // prettier-ignore
+        p('Q2034636', 'Observatoire astronomique de Capodimonte', 'monument', ['monuments', 'history', 'photo'], 40.86286, 14.25506, 2, 'L\'Observatoire astronomique de Capodimonte (Osservatorio Astronomico di Capodimonte) est le département napolitain de l\'Institut national d\'astrophysique (Istituto Nazionale di Astrofisica, INAF), le plus important centre de recherche italien qui favorise,…', 'Logo-inaf-oacn-2021.jpg', 'Observatoire astronomique de Capodimonte'),
+        // prettier-ignore
+        p('Q717930', 'Basilique Santa Maria del Carmine Maggiore', 'church', ['monuments', 'history'], 40.84677, 14.26823, 2, 'Santa Maria del Carmine Maggiore (Notre-Dame du Mont-Carmel) est une des plus grandes basiliques de Naples, en Italie.', 'CarmineMaggiore Napoli.png', 'Basilique Santa Maria del Carmine Maggiore'),
+        // prettier-ignore
+        p('Q514901', 'Basilique Santa Maria della Sanità', 'church', ['monuments', 'history'], 40.85968, 14.24893, 2, 'La basilique Santa Maria della Sanità (Sainte-Marie-de-la-Santé; parfois populairement San Vincenzo alla Sanità) est une église de Naples située dans le quartier dit rione Sanità et érigée selon les plans du frère dominicain Giuseppe Nuvolo entre 1602 et…', 'SantaMariaSanitàFacciata.jpg', 'Basilique Santa Maria della Sanità'),
+        // prettier-ignore
+        p('Q926401', 'Piazza Dante', 'monument', ['monuments', 'history', 'photo'], 40.8489, 14.25038, 2, 'Piazza Dante (en français : « Place Dante ») est une importante place de Naples dédiée au poète Dante Alighieri dont la statue sculptée au XIXe siècle par Tito Angelini domine la place.', 'Piazza Dante (Naples).jpg', 'Piazza Dante (Naples)'),
+        // prettier-ignore
+        p('Q967776', 'Observatoire du Vésuve', 'monument', ['monuments', 'history', 'photo'], 40.8197, 14.1824, 2, 'L\'observatoire du Vésuve ou, plus rarement, l\'observatoire vésuvien (Osservatorio Vesuviano en italien) est l\'observatoire volcanologique italien qui assure l\'étude et la surveillance de trois volcans de Campanie, le Vésuve, les champs Phlégréens et…', 'Reale OsservatorioVesuviano 2016.jpg', 'Observatoire du Vésuve'),
+        // prettier-ignore
+        p('Q3737242', 'Pio Monte della Misericordia', 'museum', ['museums', 'history'], 40.85187, 14.26043, 2, 'Le Pio Monte della Misericordia est une église et un musée de Naples, en Italie, bâtiment monumental situé sur la Piazza Riario Sforza, le long du decumanus maximus.', 'Logo Pio Monte della Misericordia Napoli.svg', 'Pio Monte della Misericordia'),
+        // prettier-ignore
+        p('Q834089', 'Porta Capuana', 'monument', ['monuments', 'history', 'photo'], 40.8544, 14.26543, 2, 'La Porta Capuana est une porte monumentale du XVe siècle qui faisait partie jadis des murailles fortifiées de la ville de Naples. Elle marquait l\'entrée du decumanus maximus de la cité antique de Néapolis.', 'Porta Capuana 2025.jpg', 'Porta Capuana'),
+        // prettier-ignore
+        p('Q682173', 'Villa Pignatelli', 'museum', ['museums', 'history'], 40.8349, 14.2335, 2, 'La villa Pignatelli est une villa et un musée de Naples, dans le Sud de l\'Italie.', 'Napoli - Villa Pignatelli9.jpg', 'Villa Pignatelli'),
+        // prettier-ignore
+        p('Q3663206', 'Catacombes San Gennaro', 'monument', ['monuments', 'history', 'photo'], 40.86418, 14.24762, 2, 'Les catacombes San Gennaro (en français : catacombes Saint Janvier) sont des centres souterrains d\'enterrements paléochrétiens, situés à Naples, en Italie. Elles se trouvent dans la partie nord de la ville, dans le versant qui conduit à Capodimonte.', 'Catacumbas de San Gennaro 05.JPG', 'Catacombes San Gennaro'),
+        // prettier-ignore
+        p('Q718315', 'Villa Floridiana', 'monument', ['monuments', 'history', 'photo'], 40.8394, 14.23005, 2, 'La villa Floridiana désigne une villa néoclassique et un grand parc situés dans le quartier du Vomero à Naples. Elle donne sur les faubourgs occidentaux de Chiaia et Mergellina.', 'Villa floridiana02.jpg', 'Villa Floridiana'),
+        // prettier-ignore
+        p('Q3891121', 'Palais Zevallos', 'museum', ['museums', 'history'], 40.83973, 14.24861, 2, 'Le palais Zevallos (parfois appelé palais Colonna di Stigliano) est un palais construit au XVIIe siècle et situé à Naples, 185 Via Toledo, dans le quartier historique de San Ferdinando.', 'Napoli - Palazzo Colonna di Stigliano.jpg', 'Palais Zevallos'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('edinburgh');
+    return {
+      city: {
+        key: 'edinburgh',
+        name: 'Édimbourg',
+        aliases: ['edimbourg', 'edinburgh'],
+        center: { latitude: 55.9548, longitude: -3.2018 },
+        timezone: 'Europe/London',
+      },
+      places: [
+        // prettier-ignore
+        p('Q212065', 'Château d\'Édimbourg', 'monument', ['monuments', 'history', 'photo'], 55.9486, -3.2008, 4, 'Le château d\'Édimbourg (Edinburgh Castle) est un château fort du XIIe siècle, d’Édimbourg en Écosse, au Royaume-Uni, devenu, en partie, un musée classé monument historique A.', 'Scotland-2016-Aerial-Edinburgh Castle.jpg', 'Château d\'Édimbourg'),
+        // prettier-ignore
+        p('Q505950', 'Palais de Holyrood', 'monument', ['monuments', 'history', 'photo'], 55.9525, -3.1725, 3, 'Le palais de Holyrood (Palace of Holyroodhouse est le nom anglais. En scots, Haly ruid signifie « Sainte croix ») se situe à Édimbourg en Écosse, dans le bas du Royal Mile, l’artère principale qui relie le palais de Holyrood au château d\'Édimbourg.', 'Holyrood Palace - aerial - 2025-04-19 01 (cropped).jpg', 'Palais de Holyrood'),
+        // prettier-ignore
+        p('Q942713', 'Galerie nationale d\'Écosse', 'museum', ['museums', 'art'], 55.95092, -3.19567, 3, 'La Galerie nationale d\'Écosse (en anglais : Scottish National Gallery ; en scots : Scots Naitional Gailerie et en gaélique écossais : Gailearaidh Nàiseanta na h-Alba) est le musée d\'art national d\'Écosse, situé à Édimbourg et regroupant les collections de…', 'Edinburgh National Gallery (8595574290).jpg', 'Galerie nationale d\'Écosse'),
+        // prettier-ignore
+        p('Q1633842', 'Musée national d\'Écosse', 'museum', ['museums', 'history'], 55.94722, -3.18972, 3, 'Le musée national d\'Écosse (en anglais : National Museum of Scotland) est créé en 2006 à la suite de la fusion du musée de l\'Écosse (ouvert en 1998) consacré à l\'histoire, aux antiquités, au peuple et à la culture de l\'Écosse et le musée royal (Royal…', 'Museum of Scotland.jpg', 'Musée national d\'Écosse'),
+        // prettier-ignore
+        p('Q1547466', 'Cathédrale Saint-Gilles d\'Édimbourg', 'church', ['monuments', 'history'], 55.94944, -3.19083, 2, 'La cathédrale Saint-Gilles (en anglais : Saint Giles\' Cathedral) est un édifice construit en 1120 et situé sur le Royal Mile, à Édimbourg, en Écosse. Il est considéré comme l\'église-mère du presbytérianisme.', 'St Giles Cathedral - 01.jpg', 'Cathédrale Saint-Gilles d\'Édimbourg'),
+        // prettier-ignore
+        p('Q1529544', 'Britannia', 'museum', ['museums', 'history'], 55.98213, -3.1773, 2, 'Le Britannia est le dernier yacht royal britannique, en service de 1953 à 1997.', 'HMY Britannia in the Pool of London for the very last time, 11-97 - geograph.org.uk - 144476.jpg', 'Britannia (navire)'),
+        // prettier-ignore
+        p('Q1284778', 'Zoo d\'Édimbourg', 'experience', ['family', 'nature'], 55.94306, -3.26806, 2, 'Le zoo d\'Édimbourg (en anglais, Edinburgh Zoo, et anciennement connu comme le Scottish National Zoological Park) est parc zoologique écossais à but non lucratif de 33 hectares situé dans la capitale, Édimbourg.', 'Ez logo.png', 'Zoo d\'Édimbourg'),
+        // prettier-ignore
+        p('Q1807521', 'Jardin botanique royal d\'Édimbourg', 'park', ['nature', 'family'], 55.9656, -3.20666, 2, 'Le jardin botanique royal d’Édimbourg ou Royal Botanic Garden Edinburgh est une institution scientifique œuvrant pour l\'étude et la conservation des plantes.', 'Palmhouse.jpg', 'Jardin botanique royal d\'Édimbourg'),
+        // prettier-ignore
+        p('Q2441562', 'Scottish National Portrait Gallery', 'museum', ['museums', 'art'], 55.95551, -3.19361, 2, 'La Scottish National Portrait Gallery, fondée par le magnat de la presse John Ritchie Findlay en 1889, est un musée d\'art sur Queen Street à Édimbourg en Écosse.', 'Scottish National Portrait Gallery.jpg', 'Scottish National Portrait Gallery'),
+        // prettier-ignore
+        p('Q2746031', 'Bâtiment du Parlement écossais', 'monument', ['monuments', 'history', 'photo'], 55.95216, -3.1752, 2, 'Le bâtiment du Parlement écossais (Scottish Parliament Building en anglais et Pàrlamaid na h-Alba en écossais) est le siège du Parlement écossais à Holyrood dans le centre d\'Édimbourg, à proximité du palais de Holyrood.', 'Parlement Écosse Édimbourg 5.jpg', 'Bâtiment du Parlement écossais'),
+        // prettier-ignore
+        p('Q2502213', 'Scott Monument', 'monument', ['monuments', 'history', 'photo'], 55.95242, -3.19328, 2, 'Le Scott Monument est un monument de style néogothique situé à Édimbourg en Écosse. Il a été édifié en l\'honneur de Walter Scott, grand écrivain né dans la ville.', 'Edinburgh Scott Monument.jpg', 'Scott Monument'),
+        // prettier-ignore
+        p('Q1144643', 'Mosquée centrale d\'Édimbourg', 'church', ['monuments', 'history'], 55.945, -3.18611, 2, 'La Mosquée centrale d\'Édimbourg est une mosquée située à Édimbourg en Écosse. Elle a été inaugurée en 1998 et a une capacité d\'accueil de 1 250 personnes.', 'Edinburgh Trip 3.27.2011 075.JPG', 'Mosquée centrale d\'Édimbourg'),
+        // prettier-ignore
+        p('Q432422', 'Château de Craigmillar', 'monument', ['monuments', 'history', 'photo'], 55.93, -3.14, 2, 'Le château de Craigmillar est un château en ruine se trouvant à Édimbourg, en Écosse. Il est situé à 4,8 km au sud-est du centre-ville, sur une petite colline au sud de la banlieue moderne de Craigmillar.', 'Craigmillar Castle.jpg', 'Château de Craigmillar'),
+        // prettier-ignore
+        p('Q3106882', 'Observatoire royal d\'Édimbourg', 'monument', ['monuments', 'history', 'photo'], 55.92319, -3.18788, 2, 'L\'Observatoire royal d\'Édimbourg est un observatoire astronomique situé sur la colline de Blackford Hill, au sud de la ville d\'Édimbourg, en Écosse. Il est nommé Observatoire Playfair à sa création et se trouvait alors sur la colline Calton Hill.', 'Royal Observatory Edinburgh East Tower 2010.jpg', 'Observatoire royal d\'Édimbourg'),
+        // prettier-ignore
+        p('Q1889944', 'Scottish National Gallery of Modern Art', 'museum', ['museums', 'art'], 55.9506, -3.22746, 2, 'La Scottish National Gallery of Modern Art est un musée d\'art à Édimbourg, au Royaume-Uni.', 'Scottish National Gallery of Modern Art, logo.jpg', 'Scottish National Gallery of Modern Art'),
+        // prettier-ignore
+        p('Q2324015', 'Cathédrale épiscopalienne Sainte-Marie d\'Édimbourg', 'church', ['monuments', 'history'], 55.94861, -3.21611, 2, 'La cathédrale épiscopalienne Sainte-Marie est un édifice religieux qui est la cathédrale de l\'Église épiscopalienne écossaise, située dans la ville d\'Édimbourg.', 'St Mary\'s Cathedral, Edinburgh.jpg', 'Cathédrale épiscopalienne Sainte-Marie d\'Édimbourg'),
+        // prettier-ignore
+        p('Q980646', 'Princes Street Gardens', 'park', ['nature', 'family'], 55.95005, -3.20299, 2, 'Princes Street Gardens est un parc public du centre d\'Édimbourg (Écosse), situé Princes Street, aux pieds du château d\'Édimbourg.', 'Princes Street Gardens, Edinburgh, Scotland (5898462457).jpg', 'Princes Street Gardens'),
+        // prettier-ignore
+        p('Q519072', 'Cathédrale catholique romaine Sainte-Marie d\'Édimbourg', 'church', ['monuments', 'history'], 55.9561, -3.1877, 2, 'La cathédrale catholique romaine Sainte-Marie d\'Édimbourg dédiée à Notre-Dame-de-l\'Assomption (en anglais : St Mary\'s Metropolitan Cathedral of Our Lady of the Assumption) est une cathédrale catholique située à Édimbourg, en Écosse.', 'St Mary\'s Roman Catholic Cathedral Edinburgh 2.JPG', 'Cathédrale catholique romaine Sainte-Marie d\'Édimbourg'),
+        // prettier-ignore
+        p('Q2876448', 'Greyfriars Kirkyard', 'monument', ['monuments', 'history', 'photo'], 55.947, -3.19272, 2, 'Greyfriars Kirkyard est le cimetière qui entoure l\'église Greyfriars Kirk à Édimbourg, en Écosse. Il est situé à l\'extrémité sud de la vieille ville (Old Town), à côté de l\'école George Heriot.', 'Greyfriars Kirkyard, east wall.jpg', 'Greyfriars Kirkyard'),
+        // prettier-ignore
+        p('Q6974379', 'Monument national d\'Écosse', 'monument', ['monuments', 'history', 'photo'], 55.95474, -3.18191, 2, 'Le Monument national d\'Écosse, à Édimbourg, est érigé à la mémoire des soldats et des marins écossais qui ont trouvé la mort lors des guerres napoléoniennes.', 'Tourists posing at the National Monument of Scotland.jpg', 'Monument national d\'Écosse'),
+        // prettier-ignore
+        p('Q1543570', 'Grassmarket', 'market', ['markets', 'localFood'], 55.9475, -3.19611, 2, 'Grassmarket est un marché historique, un lieu de rencontres et un espace événementiel situé dans la vieille ville d\'Édimbourg en Écosse.', 'East end of the Grassmarket, Edinburgh (composite).jpg', 'Grassmarket'),
+        // prettier-ignore
+        p('Q4979595', 'Bruntsfield Links', 'park', ['nature', 'family'], 55.9395, -3.2023, 2, 'Bruntsfield Links est un parc public de 14 hectares situé dans le quartier de Bruntsfield à Edimbourg, en Écosse. Il se trouve à 2 km du centre ville sur une colline à 85 mètres d\'altitude, au sud ouest de l\'espace vert The Meadows.', 'Bruntsfield Links, Edinburgh.jpg', 'Bruntsfield Links'),
+        // prettier-ignore
+        p('Q2969689', 'Château de Lauriston', 'monument', ['monuments', 'history', 'photo'], 55.97118, -3.27988, 2, 'Le château de Lauriston est une maison-tour du XVIe siècle à Édimbourg en Écosse, surplombant le Firth of Forth. Le vaste terrain, Lauriston Castle Gardens, est un parc local.', 'LauristonSE.jpg', 'Château de Lauriston'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('brussels');
+    return {
+      city: {
+        key: 'brussels',
+        name: 'Bruxelles',
+        aliases: ['bruxelles', 'brussels', 'brussel'],
+        center: { latitude: 50.8502, longitude: 4.35 },
+        timezone: 'Europe/Brussels',
+      },
+      places: [
+        // prettier-ignore
+        p('Q215429', 'Grand-Place de Bruxelles', 'monument', ['monuments', 'history', 'photo'], 50.8467, 4.35252, 4, 'La Grand-Place, Grand Place ou Grand\'Place est la place centrale de la ville belge de Bruxelles. Elle est également appelée Grote Markt en néerlandais et Gruute Met en bruxellois.', 'Grand Place Bruselas 2.jpg', 'Grand-Place de Bruxelles'),
+        // prettier-ignore
+        p('Q180901', 'Atomium', 'monument', ['monuments', 'history', 'photo'], 50.895, 4.34139, 3, 'L’Atomium est un monument de Bruxelles, en Belgique, construit à l\'occasion de l\'Exposition universelle de 1958 et représentant la maille conventionnelle du cristal de fer (structure cubique centrée) agrandie 165 milliards de fois.', 'The Atomium during civil twilight (DSCF1135).jpg', 'Atomium'),
+        // prettier-ignore
+        p('Q239028', 'Palais Stoclet', 'monument', ['monuments', 'history', 'photo'], 50.83518, 4.41625, 3, 'Le palais Stoclet (néerlandais : Stocletpaleis) est un bâtiment de style Art Nouveau à tendance géométrique viennoise situé au 279-281 avenue de Tervueren à Woluwe-Saint-Pierre, dans la région de Bruxelles-Capitale en Belgique.', '20120923 Brussels PalaisStoclet Hoffmann DSC06725 PtrQs.jpg', 'Palais Stoclet'),
+        // prettier-ignore
+        p('Q622671', 'Stade Roi Baudouin', 'monument', ['sport', 'monuments'], 50.89571, 4.33408, 3, 'Le stade Roi Baudouin (en néerlandais : Koning Boudewijnstadion), d\'abord appelé stade du Centenaire et parfois stade du Jubilé avant 1945 puis stade du Heysel jusqu\'en 1993, est un stade multisports belge, souvent désigné comme le « stade national ».', 'Stade Roi Baudouin.JPG', 'Stade Roi Baudouin'),
+        // prettier-ignore
+        p('Q269654', 'Cathédrale Saints-Michel-et-Gudule de Bruxelles', 'church', ['monuments', 'history'], 50.84778, 4.36028, 3, 'La cathédrale Saints-Michel-et-Gudule (en néerlandais : Kathedraal van Sint-Michiel en Sint-Goedele) située à Bruxelles, en Belgique, est la cocathédrale de l\'archidiocèse catholique de Malines-Bruxelles.', 'Saints-Michel-et-Gudule Luc Viatour.jpg', 'Cathédrale Saints-Michel-et-Gudule de Bruxelles'),
+        // prettier-ignore
+        p('Q846006', 'Basilique du Sacré-Cœur de Bruxelles', 'church', ['monuments', 'history'], 50.867, 4.31708, 3, 'La basilique nationale du Sacré-Cœur (en néerlandais : Nationale Basiliek van het Heilig Hart), familièrement appelée basilique de Koekelberg (en néerlandais : Basiliek van Koekelberg) car sise sur le plateau de Koekelberg, est un édifice religieux…', 'Bruxelles - Basilique Nationale du Sacré-Cœur à Koekelberg (5).jpg', 'Basilique du Sacré-Cœur de Bruxelles'),
+        // prettier-ignore
+        p('Q635307', 'Palais royal de Bruxelles', 'monument', ['monuments', 'history', 'photo'], 50.8419, 4.3624, 3, 'Le palais royal de Bruxelles (en néerlandais : Koninklijk Paleis van Brussel ; en allemand : Königspalast von Brüssel) est le lieu de travail et de réception du roi des Belges, située au cœur de la capitale belge.', 'Palacio Real, Bruselas, Bélgica, 2021-12-15, DD 55.jpg', 'Palais royal de Bruxelles'),
+        // prettier-ignore
+        p('Q1542585', 'Château de Laeken', 'monument', ['monuments', 'history', 'photo'], 50.8862, 4.3601, 2, 'Le château de Laeken (en néerlandais : Kasteel van Laken; en allemand : Schloss Laeken), propriété de la Donation royale, est, sauf sous le règne du roi Albert II, le principal lieu de résidence du souverain belge.', 'Royal Palace Laeken from the Air.jpg', 'Château de Laeken'),
+        // prettier-ignore
+        p('Q1421339', 'Observatoire royal de Belgique', 'monument', ['monuments', 'history', 'photo'], 50.79818, 4.35863, 2, 'L’Observatoire royal de Belgique (ORB) est un observatoire astronomique belge fondé par Adolphe Quetelet. Il est actuellement situé au centre de l\'avenue Circulaire à Uccle.', 'Logo KSB zelf.png', 'Observatoire royal de Belgique'),
+        // prettier-ignore
+        p('Q1101790', 'Parc du Cinquantenaire', 'park', ['nature', 'family'], 50.84078, 4.39179, 2, 'Le parc du Cinquantenaire (en néerlandais : Jubelpark) est un parc dans l\'extension est de la ville de Bruxelles, en Belgique. Il est aménagé autour d\'un arc monumental à trois arches appelées les arcades du Cinquantenaire.', 'Parc du Cinquantenaire 30-05-06.JPG', 'Parc du Cinquantenaire'),
+        // prettier-ignore
+        p('Q1995367', 'Maison Horta', 'museum', ['museums', 'history'], 50.82417, 4.35556, 2, 'La maison et atelier de Victor Horta (devenue le musée Horta) est un édifice Art nouveau situé à Saint-Gilles, en région bruxelloise, en Belgique. L\'édifice est constitué de l\'habitation personnelle de l\'architecte Victor Horta ainsi que de son atelier.', 'Hortamuseum.tif', 'Maison Horta'),
+        // prettier-ignore
+        p('Q815542', 'Centre belge de la bande dessinée', 'museum', ['museums', 'history'], 50.85111, 4.36, 2, 'Le Centre belge de la bande dessinée (en néerlandais : Belgisch Stripcentrum), ou Musée de la BD, est un musée consacré à la bande dessinée.', 'Brussel - Zandstraat 20 - Belgisch Stripcentrum in het voormalig Waucquez-warenhuis (1903 door Victor Horta) 20230826.jpg', 'Centre belge de la bande dessinée'),
+        // prettier-ignore
+        p('Q1548310', 'Grande mosquée de Bruxelles', 'church', ['monuments', 'history'], 50.84349, 4.38773, 2, 'La grande mosquée de Bruxelles (en néerlandais : Grote Moskee van Brussel) ou la mosquée du Cinquantenaire est un lieu de culte musulman situé dans le parc du Cinquantenaire à Bruxelles.', 'Grande mosquée de Bruxelles en 2012.png', 'Grande mosquée de Bruxelles'),
+        // prettier-ignore
+        p('Q1547264', 'Église Notre-Dame de Laeken', 'church', ['monuments', 'history'], 50.87861, 4.35583, 2, 'L\'église Notre-Dame (en néerlandais : Onze-Lieve-Vrouwekerk) est une église néo-gothique du XIXe siècle, se trouvant à l’extrémité de l’avenue de la Reine à Laeken.', 'Église Notre-Dame de Laeken (DSCF1248-DSCF1251).jpg', 'Église Notre-Dame de Laeken'),
+        // prettier-ignore
+        p('Q833646', 'Bois de la Cambre', 'park', ['nature', 'family'], 50.80306, 4.38111, 2, 'Le bois de la Cambre (en néerlandais : Ter Kamerenbos) est un parc public situé à Bruxelles en Belgique. Il s\'étend sur environ 122 ha et constitue un prolongement naturel de la forêt de Soignes, qui pénètre profondément dans la ville au sud-est de Bruxelles.', 'Le bois de la Cambre et le lac.JPG', 'Bois de la Cambre'),
+        // prettier-ignore
+        p('Q2002492', 'Église Notre-Dame du Sablon de Bruxelles', 'church', ['monuments', 'history'], 50.84028, 4.35611, 2, 'L\'église Notre-Dame des Victoires au Sablon (en néerlandais : Onze-Lieve-Vrouw ter Zege op de Zavelkerk), ou simplement l\'église Notre-Dame du Sablon (en néerlandais : Onze-Lieve-Vrouw-ter-Zavelkerk), est un édifice religieux catholique situé en bordure du…', 'Kościół Notre-Dame du Sablon w Brukseli.jpg', 'Église Notre-Dame du Sablon de Bruxelles'),
+        // prettier-ignore
+        p('Q1395176', 'Musée royal de l\'Armée et d\'Histoire militaire', 'museum', ['museums', 'history'], 50.84082, 4.39336, 2, 'Le musée royal de l\'Armée et d\'Histoire militaire (MRA) (en néerlandais : Koninklijk Museum van het Leger en de Krijgsgeschiedenis) est un musée fédéral belge situé dans le parc du Cinquantenaire à Bruxelles.', 'Brussel Legermuseum R04.jpg', 'Musée royal de l\'Armée et d\'Histoire militaire'),
+        // prettier-ignore
+        p('Q1816400', 'Tour du Midi', 'monument', ['monuments', 'history', 'photo'], 50.83778, 4.3375, 2, 'La tour du Midi (en néerlandais : Zuidertoren) est un gratte-ciel de Bruxelles, en Belgique. Elle est située à Saint-Gilles, non loin de la gare de Bruxelles-Midi, dont elle tient son nom.', 'Tour du midi.jpg', 'Tour du Midi'),
+        // prettier-ignore
+        p('Q943581', 'Musée Magritte', 'museum', ['museums', 'art'], 50.8424, 4.35893, 2, 'Le musée Magritte (en néerlandais : Magritte Museum) est une section des musées royaux des Beaux-Arts de Belgique (MRBAB) logée dans l\'hôtel du Lotto, un édifice qui fait partie du vaste ensemble architectural de style néo-classique de la place Royale de…', 'Belgique - Bruxelles - Hôtel du Lotto - 02.JPG', 'Musée Magritte'),
+        // prettier-ignore
+        p('Q222297', 'Muséum des sciences naturelles', 'museum', ['museums', 'history'], 50.83653, 4.37669, 2, 'Le Muséum des sciences naturelles (en néerlandais : Museum voor Natuurwetenschappen), partie intégrante de l\'Institut royal des sciences naturelles de Belgique (IRSNB), est un musée d\'histoire naturelle et un centre de recherche scientifique belge de…', 'Muséum des Sciences naturelles de Belgique (entrée).JPG', 'Muséum des sciences naturelles'),
+        // prettier-ignore
+        p('Q109937087', 'Porte de Hal', 'monument', ['monuments', 'history', 'photo'], 50.83297, 4.34479, 2, 'La porte de Hal, parfois appelée porte de Halle (en néerlandais : Hallepoort), construite en 1381, est le dernier vestige de la seconde enceinte médiévale de la ville de Bruxelles.', 'Bruxelles Porte de Hal 5.jpg', 'Porte de Hal'),
+        // prettier-ignore
+        p('Q1165167', 'Musée juif de Belgique', 'museum', ['museums', 'history'], 50.84077, 4.35333, 2, 'Le musée juif de Belgique (en néerlandais : Joods Museum van België), situé rue des Minimes 21 à Bruxelles, rassemble une vaste collection d\'objets de tradition juive provenant essentiellement d\'Europe, d\'Asie et d\'Afrique, dont les plus anciens remontent…', 'LogoMuséejuifdeBelgique.jpg', 'Musée juif de Belgique'),
+        // prettier-ignore
+        p('Q1704088', 'Parc Josaphat', 'park', ['nature', 'family'], 50.86222, 4.38722, 2, 'Le parc Josaphat (en néerlandais : Josaphatpark) est un parc schaerbeekois de 20 ha à Bruxelles aménagé par le paysagiste Edmond Galoppin en 1904.', 'Parc Josaphat (DSCF1381).jpg', 'Parc Josaphat'),
+        // prettier-ignore
+        p('Q2636175', 'Tour Madou', 'monument', ['monuments', 'history', 'photo'], 50.84939, 4.3698, 2, 'La tour Madou (en néerlandais : Madoutoren), anciennement aussi tour Olivetti (en néerlandais : Olivettitoren), renommée « Madou Plaza » en 1988, est un gratte-ciel de style moderne situé place Madou, le long de la petite ceinture, à Saint-Josse-ten-Noode,…', 'Madou Plaza.JPG', 'Tour Madou'),
+        // prettier-ignore
+        p('Q2086424', 'Abbaye de la Cambre', 'church', ['monuments', 'history'], 50.8188, 4.3741, 2, 'L\'abbaye de la Cambre (en néerlandais : Abdij Ter Kameren) est un ancien monastère de moniales cisterciennes nobles, fondé en 1201 et supprimé en 1796.', 'Abb.de la Cambre entrée.JPG', 'Abbaye de la Cambre'),
+        // prettier-ignore
+        p('Q2068998', 'Avenue Louise', 'neighborhood', ['photo', 'shopping'], 50.82684, 4.36432, 2, 'L\'avenue Louise (en néerlandais : Louizalaan) est une avenue de l\'extension sud de la ville de Bruxelles, d\'Ixelles et de Saint-Gilles dans la Région de Bruxelles-Capitale en Belgique.', 'Avenue Louise (1).JPG', 'Avenue Louise'),
+        // prettier-ignore
+        p('Q2560724', 'Forest National', 'monument', ['localCulture', 'monuments'], 50.80975, 4.3263, 2, 'Forest National [fɔ.ʀɛ.na.sjɔ.nal] (néerlandais : Vorst-Nationaal), est une salle de concert située à Forest, en Région bruxelloise, en Belgique.', 'Fontaines D.C. in Vorst Nationaal, Brussels (15-11-2024) (2).jpg', 'Forest National'),
+        // prettier-ignore
+        p('Q1216084', 'Maison d\'Érasme', 'museum', ['museums', 'history'], 50.8365, 4.30814, 2, 'La maison d’Érasme (en néerlandais : Erasmushuis) ou musée de la Maison d\'Érasme, sise près de la collégiale Saints-Pierre-et-Guidon, à Anderlecht (Bruxelles) et datant du XVe siècle, est une ancienne maison de chanoine attaché à la collégiale.', 'Maison d\'Érasme.jpg', 'Maison d\'Érasme'),
+        // prettier-ignore
+        p('Q28485845', 'Palais de la Bourse', 'monument', ['monuments', 'history', 'photo'], 50.84797, 4.3504, 2, 'Le palais de la Bourse ou la Bourse (en néerlandais : Beurspaleis ou de Beurs) est un bâtiment éclectique mêlant les styles néo-Renaissance et Second Empire, construit entre 1868 et 1873 à Bruxelles (Belgique) par l\'architecte Léon Suys.', 'Front of Brussels Stock Exchange 2023 cropped.jpg', 'Palais de la Bourse (Bruxelles)'),
+        // prettier-ignore
+        p('Q3533638', 'Tour des Finances', 'monument', ['monuments', 'history', 'photo'], 50.85291, 4.36421, 2, 'La tour des Finances (en néerlandais : Financietoren) est un gratte-ciel de la ville de Bruxelles, en Belgique, culminant à 174 mètres de haut et abritant initialement l\'administration des Finances belges.', 'Belgique - Bruxelles - Tour des Finances - 02.jpg', 'Tour des Finances'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('stockholm');
+    return {
+      city: {
+        key: 'stockholm',
+        name: 'Stockholm',
+        aliases: ['stockholm'],
+        center: { latitude: 59.3294, longitude: 18.0686 },
+        timezone: 'Europe/Stockholm',
+      },
+      places: [
+        // prettier-ignore
+        p('Q750444', 'Palais royal de Stockholm', 'monument', ['monuments', 'history', 'photo'], 59.32667, 18.07167, 3, 'Le palais royal de Stockholm (en suédois : Stockholms slott) est un palais royal situé sur le Norrström, dans la partie nord de Gamla stan (la vieille ville) de Stockholm, en Suède. Il s\'agit de la résidence officielle des monarques de Suède.', 'Stockholms slott kollage 2011.jpg', 'Palais royal de Stockholm'),
+        // prettier-ignore
+        p('Q213988', 'Cimetière boisé de Stockholm', 'monument', ['monuments', 'history', 'photo'], 59.27556, 18.09944, 3, 'Le cimetière boisé de Stockholm (Skogskyrkogården i Stockholm) est un cimetière boisé situé dans le quartier Gamla Enskede à Stockholm en Suède.', 'Skogskyrkogården Gravfält.jpg', 'Cimetière boisé de Stockholm'),
+        // prettier-ignore
+        p('Q1138684', 'Strawberry Arena', 'monument', ['sport', 'monuments'], 59.3725, 18, 3, 'La Strawberry Arena (anciennement Friends Arena, également appelée Nationalarenan) est un stade à toit rétractable à Solna, près de Stockholm. Il est le plus grand stade des pays nordiques.', 'Friends Arena (7751335978).jpg', 'Strawberry Arena'),
+        // prettier-ignore
+        p('Q901371', 'Musée Vasa', 'museum', ['museums', 'history'], 59.32794, 18.09139, 3, 'Le musée Vasa (suédois : Vasamuseet) est un musée maritime situé en Suède à Stockholm, sur l\'île de Djurgården.', 'Stockholm Vasa Museum and Nordic Museum 09.jpg', 'Musée Vasa'),
+        // prettier-ignore
+        p('Q842858', 'Nationalmuseum', 'museum', ['museums', 'art'], 59.32861, 18.07833, 3, 'Le National museum est un musée situé à Stockholm en Suède, sur la presqu\'île de Blasieholmen. Il a été fondé en 1792, et est consacré à l\'art, du XVIe siècle au XXe siècle, avec une section consacrée au design contemporain.', 'Nationalmuseum stockholm 20050902 001.jpg', 'Nationalmuseum'),
+        // prettier-ignore
+        p('Q725108', 'Skansen', 'experience', ['family', 'nature'], 59.32611, 18.10361, 3, 'Skansen est un musée de plein air à vocation ethnologique ainsi qu\'un parc zoologique situé sur l\'île de Djurgården à Stockholm. Il a été fondé en 1891 par Artur Hazelius afin de montrer le mode de vie en Suède durant les siècles passés.', '2010-09-12 - Entrée du park SKANSEN.jpg', 'Skansen'),
+        // prettier-ignore
+        p('Q1968711', 'Musée Nobel', 'museum', ['museums', 'history'], 59.32464, 18.07143, 3, 'Le musée Nobel (Nobelmuseet) est un musée situé dans la vieille ville de Stockholm en Suède, au rez-de-chaussée du bâtiment de l\'Académie suédoise: Börshuset. Il a ouvert ses portes en 2001, pour les 100 ans du prix Nobel.', 'Nobelmuseet 2009.jpg', 'Musée Nobel'),
+        // prettier-ignore
+        p('Q1133075', 'Storkyrkan', 'church', ['monuments', 'history'], 59.32583, 18.07056, 3, 'La Storkyrkan (ce qui signifie littéralement « la grande église »), ou église Saint-Nicolas (Sankt Nikolai kyrka), également la cathédrale de Stockholm, est un édifice religieux, le deuxième plus ancien de Stockholm en Suède.', '2023 Storkyrkan, Stockholm (3).jpg', 'Storkyrkan'),
+        // prettier-ignore
+        p('Q1142142', 'Musée nordique', 'museum', ['museums', 'history'], 59.32917, 18.09333, 3, 'Le Musée nordique (Nordiska museet en suédois), situé à sur l\'île de Djurgården à Stockholm en Suède, est un musée consacré à l\'histoire du peuple suédois et de sa culture depuis la fin du Moyen Âge jusqu\'à l\'époque contemporaine.', 'Nordiska Museet Logo.svg', 'Musée nordique'),
+        // prettier-ignore
+        p('Q1274511', 'Moderna Museet', 'museum', ['museums', 'art'], 59.32639, 18.08361, 3, 'Moderna Museet est un musée d\'art moderne situé sur l\'île de Skeppsholmen dans le centre de Stockholm en Suède. Il a ouvert ses portes en 1958 et son premier directeur fut Pontus Hultén. Le musée dispose depuis 2009 d\'un second établissement à Malmö.', 'Moderna museet, 2006.jpg', 'Moderna Museet'),
+        // prettier-ignore
+        p('Q1420103', 'Musée suédois d\'histoire naturelle', 'museum', ['museums', 'history'], 59.36889, 18.05361, 3, 'Le Musée suédois d\'histoire naturelle (en suédois : Naturhistoriska riksmuseet) situé à Stockholm, a été fondé en 1819 par l\'Académie royale des sciences de Suède et reçoit des collections rassemblées par l\'Académie depuis sa fondation en 1739.', 'Naturhistoriska riksmuseet.JPG', 'Musée suédois d\'histoire naturelle'),
+        // prettier-ignore
+        p('Q657118', 'Église de Riddarholmen', 'church', ['monuments', 'history'], 59.32472, 18.06472, 3, 'L’église de Riddarholmen (en suédois : Riddarholmskyrkan) est une ancienne abbaye de la ville de Stockholm. Située sur l\'île de Riddarholmen, au cœur de la vieille ville (Gamla stan), elle est la nécropole des souverains suédois.', 'NZ7 3460 (52488109887).jpg', 'Église de Riddarholmen'),
+        // prettier-ignore
+        p('Q1726607', 'Musée historique de Stockholm', 'museum', ['museums', 'art'], 59.33472, 18.09028, 2, 'Le musée historique (Historiska museet) est un musée situé à Narvavägen 13 dans le quartier d\'Östermalm à Stockholm en Suède.', 'Historiska Logo.svg', 'Musée historique de Stockholm'),
+        // prettier-ignore
+        p('Q5574523', 'Château de Haga', 'monument', ['monuments', 'history', 'photo'], 59.36361, 18.03944, 2, 'Le château de Haga se situe à Solna dans le Grand Stockholm. Il est la résidence de la princesse héritière de Suède Victoria et de son mari, le prince Daniel.', 'Haga slott 2008b.jpg', 'Château de Haga'),
+        // prettier-ignore
+        p('Q2743819', 'ABBA the Museum', 'museum', ['museums', 'history'], 59.3179, 18.0857, 2, 'Abba the Museum (Abba, le musée en anglais) est un musée consacré au groupe de musique suédois ABBA, situé à Stockholm en Suède. Il a ouvert ses portes le 7 mai 2013.', 'ABBA The Museum logo.svg', 'ABBA the Museum'),
+        // prettier-ignore
+        p('Q844426', 'Sergels torg', 'monument', ['monuments', 'history', 'photo'], 59.3325, 18.06444, 2, 'Sergels torg, soit la place Sergel en français, est une place du centre de Stockholm en Suède. Elle porte le nom du sculpteur du XVIIIe siècle Johan Tobias Sergel, dont l\'atelier était situé dans les environs.', 'Sergelstorg 2008.jpg', 'Sergels torg'),
+        // prettier-ignore
+        p('Q260304', 'Gröna Lund', 'experience', ['family', 'nature'], 59.32373, 18.09882, 2, 'Gröna Lund est un parc d\'attractions situé sur l\'île de Djurgården à Stockholm, en Suède. Il a été créé en 1883 et est le plus vieux parc d\'attractions suédois. Il s\'étend sur une surface assez faible, mais contient les manèges les plus typiques.', 'Grona lund logo.gif', 'Gröna Lund'),
+        // prettier-ignore
+        p('Q666729', 'Kungsholmen', 'monument', ['monuments', 'history', 'photo'], 59.33294, 18.02348, 2, 'Kungsholmen est une île de Stockholm en Suède sur le lac Mälar, et qui a donné son nom à un district de Kungsholmen.', 'Mankell Kungsholmen.jpg', 'Kungsholmen'),
+        // prettier-ignore
+        p('Q298289', 'Musée des antiquités de l\'Extrême-Orient', 'museum', ['museums', 'history'], 59.32694, 18.08194, 2, 'Le musée des antiquités de l\'Extrême-Orient (Östasiatiska museet) est un musée public situé à Stockholm, en Suède, sur l\'île de Skeppsholmen, dans l\'édifice Tyghuset.', 'Östasiatiska museet 2009.jpg', 'Musée des antiquités de l\'Extrême-Orient'),
+        // prettier-ignore
+        p('Q15042147', 'Cathédrale Saint-Éric de Stockholm', 'church', ['monuments', 'history'], 59.31377, 18.07234, 2, 'La cathédrale Saint-Éric de Stockholm (en suédois : Sankt Eriks katolska domkyrka) est le siège épiscopal du diocèse catholique de Stockholm. Située dans le quartier de Södermalm, elle fut édifiée en 1892.', 'Katolska Domkyrkan Stockholm.JPG', 'Cathédrale Saint-Éric de Stockholm'),
+        // prettier-ignore
+        p('Q681497', 'Observatoire de Stockholm', 'monument', ['monuments', 'history', 'photo'], 59.34167, 18.05472, 2, 'L\'observatoire de Stockholm (en suédois : Stockholms observatorium) est un institut de recherche astronomique à Stockholm (Suède), fondé au XVIIIe siècle, et faisant partie aujourd\'hui de l\'université de Stockholm.', 'Observatoriet-2003-05-05.jpg', 'Observatoire de Stockholm'),
+        // prettier-ignore
+        p('Q59482', 'Palais de Rosendal', 'monument', ['monuments', 'history', 'photo'], 59.32888, 18.11731, 2, 'Le palais de Rosendal est une maison de plaisance qui est située sur l\'île de Djurgården à Stockholm en Suède. L\'édifice fut construit pendant les années 1823-1826, suivant le dessin de l\'architecte Fredrik Blom.', 'Rosendals palace May 2012.jpg', 'Palais de Rosendal'),
+        // prettier-ignore
+        p('Q1608760', 'Hötorget', 'monument', ['monuments', 'history', 'photo'], 59.335, 18.063, 2, 'Hötorget (littéralement « la place du foin »), est une place du centre de Stockholm en Suède, dans le district de Norrmalm. Elle accueille tous les jours un marché de fruits et légumes, et est vidée tous les soirs.', 'Hotorget-2003-05-12.jpg', 'Hötorget'),
+        // prettier-ignore
+        p('Q1750652', 'Norrmalmstorg', 'monument', ['monuments', 'history', 'photo'], 59.33333, 18.07278, 2, 'Norrmalmstorg (historiquement Packaretorget et aussi Fiskartorget) est une place située entre Hamngatan et Smålandsgatan à Norrmalm dans le centre de Stockholm. La place a reçu son nom actuel en 1853.', 'Norrmalmstorg 1900talet ugglan.jpg', 'Norrmalmstorg'),
+        // prettier-ignore
+        p('Q772914', 'Palais de Wrangel', 'monument', ['monuments', 'history', 'photo'], 59.32504, 18.06276, 2, 'Le palais de Wrangel ou palais Wrangelska (en suédois Wrangelska palatset) est un bâtiment situé sur l\'îlot Riddarholmen dans le centre historique de Stockholm.', 'Wrangelska palatset mot torget.jpg', 'Palais de Wrangel'),
+        // prettier-ignore
+        p('Q653726', 'Parc Haga', 'park', ['nature', 'family'], 59.36111, 18.03333, 2, 'Le parc Haga, en suédois Hagaparken, est un parc à l\'anglaise situé à Solna dans la proche banlieue de Stockholm en Suède. Créé sous l\'impulsion du roi Gustave III, il s\'étend sur 144 hectares, sur la rive ouest du lac Brunnsviken.', 'Hagaparken Kupferzelt 2007.jpg', 'Parc Haga'),
+        // prettier-ignore
+        p('Q1191599', 'Pavillon de Gustave III', 'monument', ['monuments', 'history', 'photo'], 59.36278, 18.03917, 2, 'Le pavillon de Gustave III est un bâtiment situé dans le parc Haga tout près de Stockholm en Suède. Il a été construit entre 1787 et 1792 à l\'initiative du roi Gustave III.', 'Gustav III paviljong maj 2010.jpg', 'Pavillon de Gustave III'),
+        // prettier-ignore
+        p('Q2261112', 'Stureplan', 'monument', ['monuments', 'history', 'photo'], 59.33611, 18.07278, 2, 'Stureplan est une place publique du centre-ville de Stockholm, la capitale de la Suède.', 'Stureplan 2007.jpg', 'Stureplan'),
+        // prettier-ignore
+        p('Q1897080', 'Mariatorget', 'monument', ['monuments', 'history', 'photo'], 59.31806, 18.0625, 2, 'Mariatorget est une place ainsi qu\'un parc situé sur l\'île de Södermalm, à Stockholm en Suède.', 'Torsfiske 002.jpg', 'Mariatorget'),
+        // prettier-ignore
+        p('Q1512169', 'Strandvägen', 'neighborhood', ['photo', 'shopping'], 59.33167, 18.08833, 2, 'Strandvägen (en français Route du Rivage) est une avenue prestigieuse de Stockholm (Suède).', 'Strandvägen.JPG', 'Strandvägen'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('krakow');
+    return {
+      city: {
+        key: 'krakow',
+        name: 'Cracovie',
+        aliases: ['cracovie', 'krakow', 'cracow'],
+        center: { latitude: 50.067, longitude: 19.95 },
+        timezone: 'Europe/Warsaw',
+      },
+      places: [
+        // prettier-ignore
+        p('Q638519', 'Cathédrale du Wawel', 'church', ['monuments', 'history'], 50.05464, 19.93542, 3, 'La cathédrale du Wawel ou basilique-cathédrale Saints-Stanislas-et-Venceslas de Cracovie (en polonais Bazylika archikatedralna św. Stanisława i św. Wacława) est l’église principale de l’archidiocèse de Cracovie.', 'Church of St. Stanislaus and St. Wenceslaus, Wawel 1, Old Town, Krakow, Poland.jpg', 'Cathédrale du Wawel'),
+        // prettier-ignore
+        p('Q1143171', 'Basilique Sainte-Marie de Cracovie', 'church', ['monuments', 'history'], 50.06167, 19.93917, 3, 'La basilique Sainte-Marie de Cracovie ou basilique Notre-Dame de Cracovie (en polonais Kościół Mariacki ou Kościół archiprezbiterialny pw.', 'Church of Our Lady Assumed into Heaven, 5 Mariacki square, Old Town, Kraków, Poland.jpg', 'Basilique Sainte-Marie de Cracovie'),
+        // prettier-ignore
+        p('Q1450630', 'Musée Czartoryski', 'museum', ['museums', 'history'], 50.06471, 19.94004, 2, 'Le musée Czartoryski de Cracovie a été ouvert en 1878. Ses origines remontent à 1801 et aux collections de la princesse Izabela Czartoryska, présentées dans son musée de Puławy. À la fin du XIXe siècle, les collections ont été transférées à Cracovie.', 'MNK logo 2023 kolorowe.png', 'Musée Czartoryski'),
+        // prettier-ignore
+        p('Q195311', 'Musée national de Cracovie', 'museum', ['museums', 'history'], 50.06, 19.92389, 2, 'Le musée national de Cracovie (Muzeum Narodowe w Krakowie) est le plus ancien et le plus grand musée national en Pologne. Il a été créé en 1879, alors que l\'État polonais n\'existait pas, par une résolution du conseil municipal de Cracovie.', 'MNK logo 2023 kolorowe.png', 'Musée national de Cracovie'),
+        // prettier-ignore
+        p('Q1072350', 'Sukiennice', 'monument', ['monuments', 'history', 'photo'], 50.06167, 19.93722, 2, 'Le Sukiennice (« Halle aux Draps ») est l\'un des monuments historiques les plus emblématiques de la ville de Cracovie.', 'Sukiennice and Main Market Square Krakow Poland.JPG', 'Sukiennice'),
+        // prettier-ignore
+        p('Q377904', 'Musée de l\'aviation polonaise', 'museum', ['museums', 'history'], 50.07767, 19.99242, 2, 'Le musée de l’Aviation polonaise de Cracovie (en polonais : Muzeum Lotnictwa Polskiego w Krakowie) est le plus important musée aéronautique de Pologne. Il occupe une partie de l\'ancien aéroport du Kraków-Rakowice-Czyżyny, au nord-est de Cracovie.', '20180919-DJI 0726.jpg', 'Musée de l\'aviation polonaise'),
+        // prettier-ignore
+        p('Q1195738', 'Église Saint-André de Cracovie', 'church', ['monuments', 'history'], 50.05661, 19.9384, 2, 'L\'église Saint-André de Cracovie (en polonais : Kościół św. Andrzeja) est une église monastique catholique romaine historique des Clarisses située à Cracovie au 54 rue Grodzka, dans la vieille ville.', 'Church of St. Andrew, 54 Grodzka Street, Old Town, Kraków, Poland.jpg', 'Église Saint-André de Cracovie'),
+        // prettier-ignore
+        p('Q1363724', 'Porte Florian', 'monument', ['monuments', 'history', 'photo'], 50.06472, 19.94139, 2, 'La porte Florian (en allemand : Florianstor ; ancien nom allemand : Florianertor) est la dernière porte de ville conservée des remparts de Cracovie. Construite au début du XIVe siècle, elle mesure 34,5 m de haut.', 'St. Florian\'s Gate, view from S, Pijarska street, Old Town, Kraków, Poland.jpg', 'Porte Florian'),
+        // prettier-ignore
+        p('Q1457419', 'Cimetière de Rakowice', 'monument', ['monuments', 'history', 'photo'], 50.07556, 19.95389, 2, 'Le cimetière de Rakowice ou Rakowicki (polonais : cmentarz Rakowicki) à Cracovie, conçu au début du XIXe siècle (1801-1802), est la nécropole de prestige de l\'ancienne capitale de la Pologne et un des cimetières les plus célèbres du pays.', 'Rakowicki Cemetery, Cracow, Poland 1.jpg', 'Cimetière de Rakowice'),
+        // prettier-ignore
+        p('Q3527492', 'Théâtre Juliusz-Słowacki', 'monument', ['localCulture', 'monuments'], 50.0639, 19.94306, 2, 'Le Théâtre Juliusz Słowacki à Cracovie (en polonais: Teatr im. Juliusza Słowackiego w Krakowie) est un des théâtres les plus connus de Pologne.', 'TeatrIm.JuliuszaSłowackiego-WidokZPlacuŚw.Ducha-POL, Kraków.jpg', 'Théâtre Juliusz-Słowacki'),
+        // prettier-ignore
+        p('Q936830', 'Sanctuaire de la Miséricorde divine de Cracovie', 'church', ['monuments', 'history'], 50.02, 19.9375, 2, 'Le sanctuaire de la Miséricorde divine (en polonais : Sanktuarium Bożego Miłosierdzia), situé à Cracovie en Pologne, est un sanctuaire international et une basilique de l\'Église catholique romaine en l\'honneur de l\'icône de la Miséricorde divine qui y est…', 'Church of Divine Mercy, 3 Siostry Faustyny street, Łagiewniki, Kraków Poland.jpg', 'Sanctuaire de la Miséricorde divine de Cracovie'),
+        // prettier-ignore
+        p('Q1420580', 'Skałka', 'church', ['monuments', 'history'], 50.04833, 19.93778, 2, 'La Basilique Saint Michel Archange et Saint Stanislas l\'Évêque et le Martyre, connue aussi sous les noms de Basilique des Paulins, Skałka ou Na Skałce (en polonais : sur la roche) est un complexe religieux polonais, comprenant une église et un monastère…', 'Kościół na Skłace od strony Wisły 2019.jpg', 'Skałka'),
+        // prettier-ignore
+        p('Q11787222', 'Musée d\'Art contemporain de Cracovie', 'museum', ['museums', 'art'], 50.04778, 19.9611, 2, 'Le Musée d\'art contemporain de Cracovie est un musée créé par la municipalité de Cracovie.', '2727 MOCAK 2011.jpg', 'Musée d\'Art contemporain de Cracovie'),
+        // prettier-ignore
+        p('Q3354482', 'Synagogue Tempel', 'church', ['monuments', 'history'], 50.05292, 19.94444, 2, 'La synagogue Tempel (en polonais Synagoga Tempel) est une synagogue du quartier Kazimierz de la ville polonaise de Cracovie. Le bâtiment a été construit dans le style mauresque selon les plans d\'Ignacy Hercok de 1860 à 1862 le long de la rue Miodowa.', 'Tempel (Progressive) Synagogue, 1860 desig. Ignacy Hercok, 24 Miodowa street, Kazimierz, Kraków, Poland.jpg', 'Synagogue Tempel (Cracovie)'),
+        // prettier-ignore
+        p('Q136785685', 'Centre historique de Cracovie', 'neighborhood', ['photo', 'shopping'], 50.067, 19.96, 2, 'Le centre historique de Cracovie (en polonais Historyczne centrum Krakowa) est site du patrimoine mondial de l\'UNESCO. Le centre historique de Cracovie se compose de quatre anciens quartiers:', 'Main Market Square, view from S, Old Town, Kraków, Poland.jpg', 'Centre historique de Cracovie'),
+        // prettier-ignore
+        p('Q11823211', 'Monument Grunwald', 'monument', ['monuments', 'history', 'photo'], 50.06642, 19.94214, 2, 'Le monument Grunwald (en polonais pomnik Grunwaldzki) est une statue équestre du roi Ladislas II Jagellon II situé à Cracovie.', 'Grunwald Monument, Matejko Square, Kraków, Poland.jpg', 'Monument Grunwald (Cracovie)'),
+        // prettier-ignore
+        p('Q9344362', 'Théâtre Stary', 'monument', ['localCulture', 'monuments'], 50.06321, 19.93545, 2, 'Le Théâtre Stary (Vieux Théâtre) de Cracovie est une scène polonaise inaugurée en 1781. Il est le deuxième théâtre le plus ancien de Pologne après le Théâtre national de Varsovie fondé en 1765.', 'National Old Theatre, 5 Jagiellońska Street, Old Town, Kraków, Poland.jpg', 'Théâtre Stary'),
+        // prettier-ignore
+        p('Q2358590', 'Błonia', 'park', ['nature', 'family'], 50.05951, 19.91014, 2, 'Le parc de Błonia est un espace vert de 48 hectares adjacent au centre historique de Cracovie, en Pologne.', 'Krakow Blonia (Meadow) view to W,Krakow,Poland.jpg', 'Błonia'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('palma');
+    return {
+      city: {
+        key: 'palma',
+        name: 'Palma de Majorque',
+        aliases: ['palma', 'majorque', 'mallorca'],
+        center: { latitude: 39.5667, longitude: 2.65 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1298819', 'Cathédrale de Palma de Majorque', 'church', ['monuments', 'history'], 39.56731, 2.64846, 3, 'La cathédrale de Majorque, localement appelée Catedral-Basílica de Santa María de Palma de Mallorca ou Catedral de Mallorca est le plus grand édifice religieux de l\'île de Majorque et le deuxième d\'Espagne par sa longueur (109 mètres) après la cathédrale…', 'Mallorca - Kathedrale von Palma6.jpg', 'Cathédrale de Palma de Majorque'),
+        // prettier-ignore
+        p('Q261707', 'Château de Bellver', 'monument', ['monuments', 'history', 'photo'], 39.5638, 2.61937, 2, 'Le château de Bellver (en espagnol : Castillo de Bellver, en catalan : Castell de Bellver, littéralement « château belle vue ») date du XIVe siècle.', 'Mallorca - Palma de Mallorca - Castell de Bellver 1.jpg', 'Château de Bellver'),
+        // prettier-ignore
+        p('Q3176377', 'Palais royal de l\'Almudaina', 'monument', ['monuments', 'history', 'photo'], 39.5675, 2.64722, 2, 'Le palais de l’Almudaina est un palais et une des résidences du roi d\'Espagne situé à Palma à côté de La Seu.', 'Palma de Mallorca Royal Palace La Almudaina.jpg', 'Palais royal de l\'Almudaina'),
+        // prettier-ignore
+        p('Q949576', 'Fondation Pilar-et-Joan-Miró', 'museum', ['museums', 'history'], 39.555, 2.60917, 2, 'La Fondation Pilar et Joan Miró (en catalan Fundació Pilar i Joan Miró) est un musée d’art plastique situé à Palma de Majorque.', 'Miro\'s Studio Sert - Palma de Mallorca.jpg', 'Fondation Pilar-et-Joan-Miró'),
+        // prettier-ignore
+        p('Q5856454', 'Phare de Portopí', 'monument', ['monuments', 'history', 'photo'], 39.54857, 2.62363, 2, 'Le Phare de Portopí ou Porto Pí, ou encore Torre de Señales de Portopí est un phare situé dans le quartier de Portopí dans la ville de Palma, au sud-ouest de l\'île de Majorque, dans l\'archipel des Îles Baléares (Espagne).', 'Torre de Senyals de Porto Pi - RI-5I-0004926 -.JPG', 'Phare de Portopí'),
+        // prettier-ignore
+        p('Q1034758', 'Capocorb Vell', 'monument', ['monuments', 'history', 'photo'], 39.3976, 2.8241, 2, 'Capocorb Vell, ou selon son nom complet le village talayotique de Capocorb Vell, est un site archéologique situé dans la commune de Llucmajor, sur l\'île de Majorque dans l\'archipel des Baléares en Espagne.', 'Poblat Capocorb.jpg', 'Capocorb Vell'),
+        // prettier-ignore
+        p('Q3162407', 'Jardin botanique de Sóller', 'park', ['nature', 'family'], 39.76458, 2.70959, 2, 'Le jardin botanique de Sóller ou musée des Sciences Naturelles des Baléares à Sóller est consacré à l\'étude et à la conservation de la nature dans les îles Baléares, ainsi qu\'à la diffusion des informations afférentes à ces sujets.', 'Botanisk have i Sóller 1.jpg', 'Jardin botanique de Sóller'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('valencia');
+    return {
+      city: {
+        key: 'valencia',
+        name: 'Valence',
+        aliases: ['valence', 'valencia'],
+        center: { latitude: 39.4702, longitude: -0.3768 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q202762', 'Stade de Mestalla', 'monument', ['sport', 'monuments'], 39.47466, -0.35836, 3, 'Le stade de Mestalla (familièrement « le Mestalla » ; stade Lluís Casanova entre 1969 et 1994) est un stade de football qui accueille les matchs du Valence CF depuis 1923.', 'Mestalla antes del partido Valencia-Barcelona LaLiga 2023-2024.jpg', 'Stade de Mestalla'),
+        // prettier-ignore
+        p('Q1466926', 'Cathédrale Sainte-Marie de Valence', 'church', ['monuments', 'history'], 39.47583, -0.375, 2, 'La cathédrale Sainte-Marie est une cathédrale située dans la ville de Valence en Espagne. Son appellation complète est église cathédrale-basilique métropolitaine de l\'Assomption de Notre-Dame de Valence.', '224 Catedral de València, porta de l\'Almoina, cimbori i el Miquelet.jpg', 'Cathédrale Sainte-Marie de Valence'),
+        // prettier-ignore
+        p('Q2447851', 'L\'Oceanogràfic', 'experience', ['family', 'water'], 39.45279, -0.34812, 2, 'L\'Oceanogràfic est un océanarium espagnol situé au sein de la Cité des arts et des sciences de Valence. Inauguré en 2003, il est la propriété de celle-ci, qui est une entreprise publique de la Généralité valencienne.', 'OceanograficLogo.jpg', 'L\'Oceanogràfic'),
+        // prettier-ignore
+        p('Q1748404', 'Musée des Beaux-Arts de Valence', 'museum', ['museums', 'art'], 39.47917, -0.37083, 2, 'Le musée des Beaux-Arts de Valence est le musée de peinture le plus important de Valence, en Espagne. C’est une référence importante pour les maîtres anciens et un des musées de référence en Espagne.', 'Museu belles arts valència2.jpg', 'Musée des Beaux-Arts de Valence (Espagne)'),
+        // prettier-ignore
+        p('Q2197068', 'Marché central de Valence', 'market', ['markets', 'localFood'], 39.4735, -0.37894, 2, 'Le marché central (en catalan : Mercat Central ; en espagnol : Mercado Central) de la ville de Valence, en Espagne, est un édifice conçu en 1914 par les architectes barcelonais Alexandre Soler i March et Francesc Guàrdia i Vial, tous deux formés à l\'Escola…', 'Mercat façana5.jpg', 'Marché central de Valence'),
+        // prettier-ignore
+        p('Q939288', 'Musée des sciences Príncipe Felipe', 'museum', ['museums', 'history'], 39.45605, -0.35248, 2, 'Le musée des sciences Príncipe Felipe est un musée de sciences naturelles qui fait partie de l’ensemble architectural de la Cité des arts et des sciences de Valence en Espagne.', 'Museo Príncipe Felipe, Ciudad de las Artes y las Ciencias, Valencia, España, 2014-06-29, DD 56.JPG', 'Musée des sciences Príncipe Felipe'),
+        // prettier-ignore
+        p('Q2458493', 'Pont de l\'Assut de l\'Or', 'monument', ['monuments', 'history', 'photo'], 39.4552, -0.34993, 2, 'Le Pont de l\'Assut de l\'Or ou Pont de la Serradora est un pont de Valence qui enjambe le fleuve Turia entre, à l\'est, la Cité des arts et des sciences et, à l\'ouest, l\'Ágora, tous trois étant des réalisations de l\'architecte valencien Santiago Calatrava…', 'Ágora, Ciudad de las Artes y las Ciencias, Valencia, España, 2014-06-29, DD 58.jpg', 'Pont de l\'Assut de l\'Or'),
+        // prettier-ignore
+        p('Q2713406', 'Jardins du Túria', 'park', ['nature', 'family'], 39.48013, -0.38611, 2, 'Les jardins du Turia (Jardín del Turia en espagnol, Jardí del Túria en valencien) sont un parc public de 110 hectares situé à Valence, en Espagne.', 'Jardí del Túria de València, riuet.JPG', 'Jardins du Túria'),
+        // prettier-ignore
+        p('Q1577723', 'Musée valencien d\'ethnologie', 'museum', ['museums', 'history'], 39.47842, -0.38313, 2, 'Le Musée valencien d’ethnologie (Museu Valencià d’Etnologia) fut créé en 1982 et ouvrit ses portes au public en 1983.', 'Museu Valencià d\'Etnologia, sala Secà i Muntanya, carro de televisions.JPG', 'Musée valencien d\'ethnologie'),
+        // prettier-ignore
+        p('Q3393221', 'Palais de la Généralité valencienne', 'monument', ['monuments', 'history', 'photo'], 39.47663, -0.37635, 2, 'Le palais de la Généralité valencienne (en catalan : Palau de la Generalitat Valenciana) est un palais gothique situé dans le centre de Valence où siègent le président et le conseil et de la Généralité valencienne.', 'Palau generalitat9.jpg', 'Palais de la Généralité valencienne'),
+        // prettier-ignore
+        p('Q2437999', 'L\'Umbracle', 'park', ['nature', 'family'], 39.45547, -0.35401, 2, 'L\'Umbracle est un petit jardin public qui fait partie de l\'ensemble architectural de la Cité des arts et des sciences de Valence, conçu par l\'architecte valencien Santiago Calatrava Valls.', 'L\'Umbracle, Valencia, Spain - Jan 2007.jpg', 'L\'Umbracle'),
+        // prettier-ignore
+        p('Q3312208', 'Palais vélodrome Luis Puig', 'monument', ['monuments', 'history', 'photo'], 39.50064, -0.42733, 2, 'Le Palais vélodrome Luis Puig (en valencien : Palau Velòdrom Lluís Puig ; en espagnol : Palacio Velódromo Luis Puig) est une salle de sport située à Valence en Espagne.', 'Velodromo Luis Puig.jpg', 'Palais vélodrome Luis Puig'),
+        // prettier-ignore
+        p('Q9007252', 'Église Saint-Nicolas-et-Saint-Pierre', 'church', ['monuments', 'history'], 39.47613, -0.37884, 2, 'L\'église Saint-Nicolas-et-Saint-Pierre de Valence (Espagne), dédiée à saint Nicolas et à saint Pierre de Vérone, est une église catholique de Valence.', 'Valencia - Iglesia de Sant Nicolau 03.jpg', 'Église Saint-Nicolas-et-Saint-Pierre'),
+        // prettier-ignore
+        p('Q2345508', 'Parc Gulliver', 'park', ['nature', 'family'], 39.4625, -0.35967, 2, 'Le parc Gulliver est un parc situé au centre des Jardins du Turia à Valence, en Espagne. La principale attraction est une sculpture géante de Gulliver, le personnage de Jonathan Swift, au royaume des Lilliputiens.', 'Parque Gulliver 2007 - puroticorico.jpg', 'Parc Gulliver'),
+        // prettier-ignore
+        p('Q3331761', 'Plage de la Malva-Rosa', 'beach', ['beaches', 'water'], 39.47917, -0.32306, 2, 'La plage de la Malvarrosa (en catalan : Platja De La Malva-rosa) est une plage de Valence (Espagne). Son nom ainsi que celui du quartier où elle se trouve, date de 1848.', 'Playa de la Malvarrosa (Valencia) 01.jpg', 'Plage de la Malva-Rosa'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('dubrovnik');
+    return {
+      city: {
+        key: 'dubrovnik',
+        name: 'Dubrovnik',
+        aliases: ['dubrovnik'],
+        center: { latitude: 42.6408, longitude: 18.1089 },
+        timezone: 'Europe/Zagreb',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2497590', 'Palais du Recteur', 'monument', ['monuments', 'history', 'photo'], 42.64028, 18.11083, 2, 'Le palais du Recteur (en croate : Knežev dvor ; en italien : Palazzo dei Rettori) est un palais situé dans la vieille ville de Dubrovnik. Comme son nom l\'indique, il servait de siège au recteur de la république de Raguse entre le XIVe siècle et 1808.', 'Rector\'s palace.jpg', 'Palais du Recteur'),
+        // prettier-ignore
+        p('Q3509032', 'Couvent franciscain de Dubrovnik', 'church', ['monuments', 'history'], 42.6418, 18.1078, 2, 'Le couvent franciscain de Dubrovnik, monastère franciscain de Raguse, dit aussi monastère franciscain des frères mineurs, est un monument considéré comme un chef-d\'œuvre de l\'art roman en Dalmatie.', 'Dubrovnik (57).JPG', 'Couvent franciscain de Dubrovnik'),
+        // prettier-ignore
+        p('Q2986276', 'Palais Sponza', 'monument', ['monuments', 'history', 'photo'], 42.64111, 18.11056, 2, 'Le palais Sponza (en croate : Palača Sponza ; en italien : Palazzo Sponza), également appelé Divona (de dogana, douane), est un palais du XVIe siècle situé à Dubrovnik, en Croatie.', 'Dubrovnik, Sponza\'s palace IMG 8147.jpg', 'Palais Sponza'),
+        // prettier-ignore
+        p('Q3396134', 'Lovrijenac', 'monument', ['monuments', 'history', 'photo'], 42.64073, 18.10441, 2, 'Lovrijenac ou fort Lovrijenac, parfois appelé forteresse Saint-Laurent et surnommé le « Gibraltar de Dubrovnik », est une forteresse située à l\'extérieur du mur ouest de la ville de Dubrovnik, en Croatie, près de la mer.', 'Fort Lovrijenac,Dubrovnik,Croatia.jpg', 'Lovrijenac'),
+        // prettier-ignore
+        p('Q1442774', 'Pont Franjo-Tuđman', 'monument', ['monuments', 'history', 'photo'], 42.66827, 18.07942, 2, 'Le pont Franjo Tuđman, en croate : Most dr. Franje Tuđmana, est un pont à haubans situé au nord de Dubrovnik en Croatie. Il permet à la route nationale croate D8 de franchir le Rijeka Dubrovačka, un aber de la Mer Adriatique.', 'Dubrovnik-bridge.jpg', 'Pont Franjo-Tuđman'),
+        // prettier-ignore
+        p('Q2750095', 'Synagogue de Dubrovnik', 'church', ['monuments', 'history'], 42.65056, 18.09139, 2, 'La synagogue de Dubrovnik ou Synagogue de Raguse fut construite en 1352. Elle est ainsi la plus ancienne synagogue séfarade encore utilisée aujourd\'hui et la seconde plus ancienne synagogue d\'Europe après la Synagogue vieille-nouvelle de Prague.', 'אבישי טייכר 157.jpg', 'Synagogue de Dubrovnik'),
+        // prettier-ignore
+        p('Q11908072', 'Plage de Banje', 'beach', ['beaches', 'water'], 42.64139, 18.11583, 2, 'Banje est la plage la plus célèbre et la plus populaire de Dubrovnik en Croatie. La plage de galets est située à proximité immédiate de la vieille ville à l\'est, entre l\'hôtel Excelsior et le Lazaret.', 'Banje Beach.jpg', 'Plage de Banje'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('malaga');
+    return {
+      city: {
+        key: 'malaga',
+        name: 'Malaga',
+        aliases: ['malaga'],
+        center: { latitude: 36.721, longitude: -4.4151 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1582758', 'Cathédrale de l\'Incarnation de Malaga', 'church', ['monuments', 'history'], 36.72004, -4.42012, 2, 'La cathédrale de l\'Incarnation (en espagnol : catedral de la Encarnación), à Malaga, est un des monuments majeurs de la Renaissance en Andalousie.', '"Ein beeindruckendes Beispiel der spanischen Renaissance-Architektur". 07.jpg', 'Cathédrale de l\'Incarnation de Malaga'),
+        // prettier-ignore
+        p('Q3127243', 'Alcazaba', 'monument', ['monuments', 'history', 'photo'], 36.721, -4.416, 2, 'L\'Alcazaba de Malaga (de l\'arabe al-Qasbah, en arabe : قصبة, littéralement citadelle) est un palais et une forteresse bâtie par la Taïfa des Hammudites au XIe siècle dans la ville andalouse de Malaga.', 'Alcazaba de Málaga desde el puerto edited.JPG', 'Alcazaba (Malaga)'),
+        // prettier-ignore
+        p('Q1368396', 'Musée Picasso', 'museum', ['museums', 'history'], 36.72111, -4.41778, 2, 'Le musée Picasso de Malaga est un musée entièrement consacré à l\'artiste Pablo Picasso (1881-1973) ouvert en 2003 à Malaga, en Espagne, ville natale de l\'artiste.', 'MuseoPicassoMalaga.jpg', 'Musée Picasso (Malaga)'),
+        // prettier-ignore
+        p('Q1049197', 'Château du Gibralfaro', 'monument', ['monuments', 'history', 'photo'], 36.72333, -4.41167, 2, 'Le château du Gibralfaro est une forteresse située dans la ville de Malaga en Andalousie (Espagne).', 'Fale - Spain - Malaga - 3.jpg', 'Château du Gibralfaro'),
+        // prettier-ignore
+        p('Q11692328', 'Mosquée de Al-Andalus', 'church', ['monuments', 'history'], 36.7192, -4.4383, 2, 'La Mosquée de Al-Andalus (arabe : مسجد الأندلس), aussi connue sous le nom de Mosquée de Málaga, est un temple islamique situé dans la ville de Málaga, en Espagne. Elle a été inaugurée en 2008.', 'Mezquita de al-Ándalus1.jpg', 'Mosquée de Al-Andalus'),
+        // prettier-ignore
+        p('Q5043601', 'Musée Carmen-Thyssen', 'museum', ['museums', 'history'], 36.72139, -4.42278, 2, 'Le musée Carmen-Thyssen (Museo Carmen Thyssen Málaga) est l\'un des principaux musées de la ville espagnole de Malaga.', 'Museo Carmen Thyssen - Palacio de Villalón.jpg', 'Musée Carmen-Thyssen'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('pisa');
     return {
       city: {

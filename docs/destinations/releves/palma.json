@@ -1,0 +1,494 @@
+{
+ "key": "palma",
+ "name": "Palma de Majorque",
+ "aliases": [
+  "palma",
+  "majorque",
+  "mallorca"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  39.5667,
+  2.65
+ ],
+ "wikidata": "Q8826",
+ "radiusKm": 25,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1298819",
+   "name": "Cathédrale de Palma de Majorque",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.56731,
+   "lon": 2.64846,
+   "langs": 32,
+   "stars": 3,
+   "type": "édifice religieux espagnol | cathédrale de palma de majorque",
+   "wikidataDescription": "édifice religieux espagnol",
+   "frwiki": "Cathédrale de Palma de Majorque",
+   "image": "Mallorca - Kathedrale von Palma6.jpg",
+   "description": "La cathédrale de Majorque, localement appelée Catedral-Basílica de Santa María de Palma de Mallorca ou Catedral de Mallorca est le plus grand édifice religieux de l'île de Majorque et le deuxième d'Espagne par sa longueur (109 mètres) après la cathédrale…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q261707",
+   "name": "Château de Bellver",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.5638,
+   "lon": 2.61937,
+   "langs": 27,
+   "stars": 2,
+   "type": "château fort espagnol | château de bellver",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Château de Bellver",
+   "image": "Mallorca - Palma de Mallorca - Castell de Bellver 1.jpg",
+   "description": "Le château de Bellver (en espagnol : Castillo de Bellver, en catalan : Castell de Bellver, littéralement « château belle vue ») date du XIVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3176377",
+   "name": "Palais royal de l'Almudaina",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.5675,
+   "lon": 2.64722,
+   "langs": 14,
+   "stars": 2,
+   "type": "une des résidences du roi d'espagne | palais royal de l'almudaina",
+   "wikidataDescription": "une des résidences du roi d'Espagne situé à Palma",
+   "frwiki": "Palais royal de l'Almudaina",
+   "image": "Palma de Mallorca Royal Palace La Almudaina.jpg",
+   "description": "Le palais de l’Almudaina est un palais et une des résidences du roi d'Espagne situé à Palma à côté de La Seu.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q949576",
+   "name": "Fondation Pilar-et-Joan-Miró",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.555,
+   "lon": 2.60917,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | fondation pilar-et-joan-miró",
+   "wikidataDescription": "musée en Espagne",
+   "frwiki": "Fondation Pilar-et-Joan-Miró",
+   "image": "Miro's Studio Sert - Palma de Mallorca.jpg",
+   "description": "La Fondation Pilar et Joan Miró (en catalan Fundació Pilar i Joan Miró) est un musée d’art plastique situé à Palma de Majorque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5856454",
+   "name": "Phare de Portopí",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.54857,
+   "lon": 2.62363,
+   "langs": 7,
+   "stars": 2,
+   "type": "phare de portopí",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Portopí",
+   "image": "Torre de Senyals de Porto Pi - RI-5I-0004926 -.JPG",
+   "description": "Le Phare de Portopí ou Porto Pí, ou encore Torre de Señales de Portopí est un phare situé dans le quartier de Portopí dans la ville de Palma, au sud-ouest de l'île de Majorque, dans l'archipel des Îles Baléares (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1034758",
+   "name": "Capocorb Vell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.3976,
+   "lon": 2.8241,
+   "langs": 6,
+   "stars": 2,
+   "type": "site archéologique | capocorb vell",
+   "wikidataDescription": "site archéologique à Llucmajor, Espagne",
+   "frwiki": "Capocorb Vell",
+   "image": "Poblat Capocorb.jpg",
+   "description": "Capocorb Vell, ou selon son nom complet le village talayotique de Capocorb Vell, est un site archéologique situé dans la commune de Llucmajor, sur l'île de Majorque dans l'archipel des Baléares en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3162407",
+   "name": "Jardin botanique de Sóller",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 39.76458,
+   "lon": 2.70959,
+   "langs": 6,
+   "stars": 2,
+   "type": "jardin botanique de sóller",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Sóller",
+   "image": "Botanisk have i Sóller 1.jpg",
+   "description": "Le jardin botanique de Sóller ou musée des Sciences Naturelles des Baléares à Sóller est consacré à l'étude et à la conservation de la nature dans les îles Baléares, ainsi qu'à la diffusion des informations afférentes à ces sujets.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q491786",
+   "name": "Calvià",
+   "langs": 55,
+   "why": "type non retenu (commune espagnole | calvià)"
+  },
+  {
+   "qid": "Q233337",
+   "name": "Deià",
+   "langs": 50,
+   "why": "type non retenu (commune espagnole | deià)"
+  },
+  {
+   "qid": "Q850939",
+   "name": "Alaró",
+   "langs": 49,
+   "why": "type non retenu (commune espagnole | alaró)"
+  },
+  {
+   "qid": "Q927498",
+   "name": "Llucmajor",
+   "langs": 48,
+   "why": "type non retenu (commune de l'île de majorque | llucmajor)"
+  },
+  {
+   "qid": "Q832991",
+   "name": "Sóller",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | sóller)"
+  },
+  {
+   "qid": "Q832967",
+   "name": "Valldemossa",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | valldemossa)"
+  },
+  {
+   "qid": "Q851011",
+   "name": "Algaida",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | algaida)"
+  },
+  {
+   "qid": "Q950940",
+   "name": "Marratxí",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | marratxí)"
+  },
+  {
+   "qid": "Q332980",
+   "name": "Air Europa",
+   "langs": 44,
+   "why": "type non retenu (compagnie aérienne espagnole | air europa)"
+  },
+  {
+   "qid": "Q837121",
+   "name": "Binissalem",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | binissalem)"
+  },
+  {
+   "qid": "Q493017",
+   "name": "Andratx",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | andratx)"
+  },
+  {
+   "qid": "Q837125",
+   "name": "Bunyola",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | bunyola)"
+  },
+  {
+   "qid": "Q616408",
+   "name": "Banyalbufar",
+   "langs": 42,
+   "why": "type non retenu (commune espagnole | banyalbufar)"
+  },
+  {
+   "qid": "Q847321",
+   "name": "Esporles",
+   "langs": 42,
+   "why": "type non retenu (commune espagnole | esporles)"
+  },
+  {
+   "qid": "Q656993",
+   "name": "Aéroport de Palma de Majorque",
+   "langs": 41,
+   "why": "type non retenu (aéroport desservant palma de majorque | aéroport de palma de)"
+  },
+  {
+   "qid": "Q988702",
+   "name": "Estellencs",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | estellencs)"
+  },
+  {
+   "qid": "Q983625",
+   "name": "Puigpunyent",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | puigpunyent)"
+  },
+  {
+   "qid": "Q943948",
+   "name": "Santa Maria del Camí",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | santa maria del camí)"
+  },
+  {
+   "qid": "Q847317",
+   "name": "Lloseta",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | lloseta)"
+  },
+  {
+   "qid": "Q983631",
+   "name": "Santa Eugènia",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | santa eugènia)"
+  },
+  {
+   "qid": "Q987394",
+   "name": "Sencelles",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | sencelles)"
+  },
+  {
+   "qid": "Q379025",
+   "name": "Serra de Tramuntana",
+   "langs": 39,
+   "why": "type non retenu (massif montagneux | serra de tramuntana)"
+  },
+  {
+   "qid": "Q950889",
+   "name": "Consell",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | consell)"
+  },
+  {
+   "qid": "Q239017",
+   "name": "Magaluf",
+   "langs": 23,
+   "why": "type non retenu (localité espagnole | magaluf)"
+  },
+  {
+   "qid": "Q119496326",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 15,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q871832",
+   "name": "Diocèse de Majorque",
+   "langs": 14,
+   "why": "type non retenu (diocèse catholique | diocèse de majorque)"
+  },
+  {
+   "qid": "Q54918099",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q926263",
+   "name": "Ferrocarril de Sóller",
+   "langs": 14,
+   "why": "type non retenu (voie de chemin de fer | ferrocarril de sóller)"
+  },
+  {
+   "qid": "Q2118314",
+   "name": "Baie de Palma",
+   "langs": 14,
+   "why": "type non retenu (baie de palma)"
+  },
+  {
+   "qid": "Q30276043",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q126489299",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q134875826",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q24279372",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q64591122",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q107203219",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q112340723",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q140169307",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q1008934",
+   "name": "Palma Nova",
+   "langs": 11,
+   "why": "type non retenu (localité espagnole | palma nova)"
+  },
+  {
+   "qid": "Q2048142",
+   "name": "Palma Arena",
+   "langs": 10,
+   "why": "type non retenu (vélodrome | palma arena)"
+  },
+  {
+   "qid": "Q1494326",
+   "name": "Chartreuse de Valldemossa",
+   "langs": 9,
+   "why": "type non retenu (édifice religieux espagnol | chartreuse de valldemossa)"
+  },
+  {
+   "qid": "Q1502386",
+   "name": "Pic de Randa",
+   "langs": 9,
+   "why": "type non retenu (montagne espagnole | pic de randa)"
+  },
+  {
+   "qid": "Q1866881",
+   "name": "Llotja de Palma",
+   "langs": 7,
+   "why": "type non retenu (llotja de palma)"
+  },
+  {
+   "qid": "Q1248420",
+   "name": "Estació Intermodal",
+   "langs": 7,
+   "why": "type non retenu (station du métro de palma de majorque | estació intermodal)"
+  },
+  {
+   "qid": "Q355599",
+   "name": "Sant Elm",
+   "langs": 7,
+   "why": "type non retenu (localité espagnole | sant elm)"
+  },
+  {
+   "qid": "Q3780261",
+   "name": "Gran Hotel",
+   "langs": 7,
+   "why": "type non retenu (gran hotel)"
+  },
+  {
+   "qid": "Q3456821",
+   "name": "Réseau ferroviaire de Majorque",
+   "langs": 6,
+   "why": "type non retenu (réseau ferroviaire | réseau ferroviaire de majorque)"
+  },
+  {
+   "qid": "Q510498",
+   "name": "Arènes de Palma de Majorque",
+   "langs": 6,
+   "why": "type non retenu (arènes de palma de majorque)"
+  },
+  {
+   "qid": "Q3843618",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q3843616",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q1520782",
+   "name": "Tournoi de tennis de Majorque",
+   "langs": 6,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de majorque)"
+  },
+  {
+   "qid": "Q2917942",
+   "name": "Jacint Verdaguer",
+   "langs": 6,
+   "why": "type non retenu (station du métro de palma | jacint verdaguer)"
+  },
+  {
+   "qid": "Q58415",
+   "name": "Attentat de 2009 à Majorque",
+   "langs": 6,
+   "why": "type non retenu (attentat de 2009 à majorque)"
+  },
+  {
+   "qid": "Q8462260",
+   "name": "Consulat de la mer de Palma de Majorque",
+   "langs": 6,
+   "why": "type non retenu (consulat de la mer de palma de majorque)"
+  },
+  {
+   "qid": "Q15715701",
+   "name": "Vélodrome de Tirador",
+   "langs": 6,
+   "why": "type non retenu (ancien vélodrome de plein air | vélodrome de tirador)"
+  },
+  {
+   "qid": "Q9060903",
+   "name": "Plaza Mayor de Palma de Majorque",
+   "langs": 6,
+   "why": "type non retenu (plaza mayor de palma de majorque)"
+  },
+  {
+   "qid": "Q11682892",
+   "name": "Église Sainte-Eulalie de Palma",
+   "langs": 6,
+   "why": "doublon de Cathédrale de Palma de Majorque"
+  }
+ ]
+}

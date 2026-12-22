@@ -296,7 +296,8 @@ def has_word(text, keys):
 GLOBAL_SPOILERS = ['école', 'université', 'university', 'entreprise', 'équipe', 'club', 'tournoi', 'tournament', 'bourg',
                    'town', 'commune', 'municipalité', 'ville', 'district', 'gare', 'station', 'banque', 'ministère',
                    'hôpital', 'société', 'éditeur', 'organisation', 'arrondissement', 'borough', 'page de liste',
-                   'ligne de métro', 'aéroport', 'ambassade', 'prison', 'pensionnat', 'studio', 'discours', 'terrain']
+                   'ligne de métro', 'aéroport', 'ambassade', 'prison', 'pensionnat', 'studio', 'discours', 'terrain',
+                   'village', 'hameau', 'localité', 'attentat', 'halle des sports', 'salle omnisports']
 # …sauf si le type dit clairement que c'est un quartier où l'on se promène.
 STROLL = ['quartier commerçant', 'quartier historique', 'vieille ville', 'centre historique']
 
