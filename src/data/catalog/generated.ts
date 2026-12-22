@@ -707,6 +707,214 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('prague');
+    return {
+      city: {
+        key: 'prague',
+        name: 'Prague',
+        aliases: ['prague', 'praha', 'prag'],
+        center: { latitude: 50.0878, longitude: 14.4205 },
+        timezone: 'Europe/Prague',
+      },
+      places: [
+        // prettier-ignore
+        p('Q193369', 'Château de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08975, 14.3984, 4, 'Le château de Prague (en tchèque : Pražský hrad) est le château où les rois de Bohême, les empereurs du Saint-Empire romain germanique, les présidents de la République tchécoslovaque, puis de la Tchéquie, siègent ou ont siégé.', 'Chateau de Prague.jpg', 'Château de Prague'),
+        // prettier-ignore
+        p('Q204871', 'Pont Charles', 'monument', ['monuments', 'history', 'photo'], 50.08639, 14.41167, 4, 'Le pont Charles (en tchèque : Karlův most ) est un pont qui relie la Vieille Ville de Prague (Staré Město en tchèque) au quartier de Malá Strana, au pied du château de Prague. Sa construction remonte au XIVe siècle.', 'Puente Carlos, Praga, República Checa, 2022-07-02, DD 215.jpg', 'Pont Charles'),
+        // prettier-ignore
+        p('Q729370', 'Horloge astronomique de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08699, 14.4207, 3, 'L\'horloge astronomique de Prague (en tchèque Pražský orloj) est une horloge astronomique médiévale qui se trouve à Prague, capitale de la Tchéquie, sur la place de la Vieille-Ville. L\'horloge est située sur le mur sud de l\'hôtel de ville.', 'Astronomical Clock (8341899828).jpg', 'Horloge astronomique de Prague'),
+        // prettier-ignore
+        p('Q748211', 'Vieille Ville', 'neighborhood', ['photo', 'shopping'], 50.0847, 14.4203, 3, 'La Vieille Ville de Prague (Staré Město) ou Vieille Ville pragoise (Staré Město pražské) est, avec le château de Prague, la partie la plus ancienne de la ville de Prague, son centre historique.', 'Staré Město Pražské (znak).jpg', 'Vieille Ville (Prague)'),
+        // prettier-ignore
+        p('Q188112', 'Musée national de Tchéquie', 'museum', ['museums', 'history'], 50.07883, 14.4308, 3, 'Le musée national de Tchéquie (en tchèque : Národní muzeum, abrégé en NM) est le plus important musée de Prague et de République tchèque. Il a été fondé en 1818 et comprenait les collections privées de la noblesse tchèque de l’époque.', 'Picture of the Czech National Museum in Prague - Photo du Musée national de Tchéquie à Prague.jpg', 'Musée national de Tchéquie'),
+        // prettier-ignore
+        p('Q847613', 'Place Venceslas', 'monument', ['monuments', 'history', 'photo'], 50.08139, 14.4275, 3, 'La place Venceslas (en tchèque Václavské náměstí ) est, au cœur de la ville, une des places principales de Prague, en République tchèque. Il s\'agit d\'une ancienne place, appelée autrefois le Marché aux chevaux (Kǒnský trh).', 'Peter Stehlik 2011.07.29 A.jpg', 'Place Venceslas'),
+        // prettier-ignore
+        p('Q1453427', 'Église Notre-Dame du Týn', 'church', ['monuments', 'history'], 50.08771, 14.4227, 3, 'L\'église Notre-Dame du Týn (en tchèque : Chrám Panny Marie před Týnem) est une église de Prague, qui domine la place de la Vieille-Ville, face à l\'École Týn, avec des clochers de 80 mètres de hauteur.', 'Prague 07-2016 View from Old Town Hall Tower img2.jpg', 'Église Notre-Dame du Týn'),
+        // prettier-ignore
+        p('Q732697', 'Théâtre national', 'monument', ['localCulture', 'monuments'], 50.08111, 14.41361, 3, 'Le Théâtre national (en tchèque : Národní divadlo), situé quai Masaryk à Prague est le plus célèbre théâtre de la République tchèque.', 'Prague 07-2016 View from Petrinska Tower img4.jpg', 'Théâtre national (Prague)'),
+        // prettier-ignore
+        p('Q969482', 'Monastère de Strahov', 'church', ['monuments', 'history'], 50.086, 14.39, 3, 'Le monastère de Strahov, situé dans le quartier de Hradčany à Prague, est le plus ancien monastère prémontré de Bohême, fondé en 1143, et l’un des plus importants monuments architecturaux de la République tchèque.', 'Prague 07-2016 View from Lesser Town Nicholas Church img7.jpg', 'Monastère de Strahov'),
+        // prettier-ignore
+        p('Q443107', 'Synagogue vieille-nouvelle', 'church', ['monuments', 'history'], 50.09, 14.41861, 3, 'La synagogue vieille-nouvelle du quartier juif de Josefov à Prague (aussi connue sous les noms de Alt-neu Shul en yiddish, Altneuschule, Altneusynagoge en allemand ou Staronová synagoga en tchèque) est la plus ancienne synagogue d\'Europe toujours en activité.', 'Old New Synagogue 01(js).jpg', 'Synagogue vieille-nouvelle'),
+        // prettier-ignore
+        p('Q1413217', 'Tour de télévision de Žižkov', 'monument', ['monuments', 'history', 'photo'], 50.08083, 14.45139, 2, 'La tour de télévision de Žižkov (en tchèque : Žižkovská televizní věž) est une tour de télécommunications et d\'observation construite entre 1985 et 1992 à Prague, à l\'époque en République socialiste tchécoslovaque, selon les plans de l\'architecte Václav…', 'Žižkov tv tower.jpg', 'Tour de télévision de Žižkov'),
+        // prettier-ignore
+        p('Q1488700', 'Tour Poudrière de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08722, 14.42778, 2, 'La tour poudrière (en tchèque Prašná brána) est un des édifices les plus connus de la ville de Prague. Elle est la limite entre la vieille Ville et la nouvelle Ville.', 'Prague 07-2016 Powder Tower from Republic Square.jpg', 'Tour Poudrière de Prague'),
+        // prettier-ignore
+        p('Q220086', 'Zoo de Prague', 'experience', ['family', 'nature'], 50.11694, 14.40611, 2, 'Le zoo de Prague est un parc zoologique tchèque situé dans le district de Troja, au nord de Prague, à côté du château de Troja. Il a été fondé en 1931 dans le but « d\'avancer l\'étude de la zoologie, de protéger la faune sauvage et d\'éduquer le public ».', 'Zoo Praha.JPG', 'Zoo de Prague'),
+        // prettier-ignore
+        p('Q956163', 'Cathédrale Saints-Cyrille-et-Méthode de Prague', 'church', ['monuments', 'history'], 50.07596, 14.41703, 2, 'La cathédrale Saints-Cyrille-et-Méthode (en tchèque : Katedrální chrám sv. Cyrila a Metoděje) est une cathédrale orthodoxe du centre de Prague, située rue Resslova, datant du XVIIIe siècle.', 'Pravoslavny katedralni chram sv. Cyrila a Metodeje Resslova Praha.jpg', 'Cathédrale Saints-Cyrille-et-Méthode de Prague'),
+        // prettier-ignore
+        p('Q1630131', 'Mur Lennon', 'monument', ['monuments', 'history', 'photo'], 50.08624, 14.40695, 2, 'Le mur Lennon (en tchèque : Lennonova zeď) ou « Lennon Wall » est un mémorial informel à John Lennon à Prague, en République tchèque. Depuis les années 1980, il recueille des hommages sous la forme de graffitis.', 'JohnLennonWall.jpg', 'Mur Lennon'),
+        // prettier-ignore
+        p('Q831362', 'Chapelle de Bethléem', 'church', ['monuments', 'history'], 50.08431, 14.4175, 2, 'La chapelle de Bethléem est une église néogothique dans la Vieille Ville de Prague dont l\'histoire est intimement liée à l’histoire de Prague et à celle du pays.', 'Betlemska kaple.jpg', 'Chapelle de Bethléem (Prague)'),
+        // prettier-ignore
+        p('Q569877', 'Palais Wallenstein', 'monument', ['monuments', 'history', 'photo'], 50.09, 14.40667, 2, 'Le palais Wallenstein (en tchèque : Valdštejnský palác) est un palais construit dans le quartier de Malá Strana à Prague en Tchéquie. C\'est un très bel exemple d\'architecture baroque dans sa première phase. Depuis 1992, il abrite le siège du Sénat tchèque.', 'Valdstejnsky Palace Lobkowicz wing.jpg', 'Palais Wallenstein'),
+        // prettier-ignore
+        p('Q521155', 'Théâtre des États', 'monument', ['localCulture', 'monuments'], 50.08611, 14.42389, 2, 'Le théâtre des États (en tchèque : Stavovské divadlo) est une salle de théâtre d\'architecture baroque située à Prague et dont le nom rappelle la division en trois ordres (ou états) de la couronne de Bohême.', 'Praha Stavovské divadlo 5.jpg', 'Théâtre des États'),
+        // prettier-ignore
+        p('Q2916171', 'Basilique Saint-Pierre-et-Saint-Paul de Prague', 'church', ['monuments', 'history'], 50.06438, 14.41784, 2, 'La basilique Saint-Pierre et Saint-Paul est une église néo-gothique de la forteresse de Vyšehrad à Prague, en République tchèque.', 'Vyšehrad bazilika 1.jpg', 'Basilique Saint-Pierre-et-Saint-Paul de Prague'),
+        // prettier-ignore
+        p('Q118967', 'Cimetière de Vyšehrad', 'monument', ['monuments', 'history', 'photo'], 50.06, 14.4177, 2, 'Ouvert en 1869, le cimetière de Vyšehrad (Vyšehradský hřbitov en tchèque), à Vyšehrad, un quartier de Prague, est un cimetière où sont enterrés de nombreux artistes, scientifiques, politiques et sportifs.', 'Vysehrad hrbitov cemetary1.JPG', 'Cimetière de Vyšehrad'),
+        // prettier-ignore
+        p('Q27017', 'Palais Kinský', 'monument', ['monuments', 'history', 'photo'], 50.088, 14.4216, 2, 'Le palais Kinský est un palais baroque situé à Prague en République tchèque, sur la place de la Vieille-Ville.', '2018-08-17 CZ Praha 01, Staroměstské náměstí, Palác Kinských (50316705281).jpg', 'Palais Kinský (Prague)'),
+        // prettier-ignore
+        p('Q12256', 'Tour de Petřín', 'monument', ['monuments', 'history', 'photo'], 50.0835, 14.39507, 2, 'La tour de Petřín (en tchèque Petřínská rozhledna) est une tour en acier, d\'une hauteur de 63 mètres qui domine la ville de Prague.', 'Prague 07-2016 View from Lesser Town Nicholas Church img5.jpg', 'Tour de Petřín'),
+        // prettier-ignore
+        p('Q2424070', 'Belvédère de la reine Anne', 'viewpoint', ['viewpoints', 'photo'], 50.09361, 14.40542, 2, 'Le belvédère de la reine Anne (en tchèque : Letohrádek královny Anny), dit aussi maison mathématique (Matematický dům), est un château de la Renaissance dans le jardin royal de Prague, en Tchéquie.', 'Pražský hrad, Letohrádek královny Anny 02.jpg', 'Belvédère de la reine Anne'),
+        // prettier-ignore
+        p('Q1886083', 'Opéra d\'État de Prague', 'monument', ['localCulture', 'monuments'], 50.0806, 14.43278, 2, 'L’opéra d’État de Prague (Státní opera) est un opéra de 1041 places situé à Prague, en Tchéquie. Il abrite une troupe de ballet et d\'opéra parmi les plus reconnues en Europe. À ne pas confondre avec le Théâtre des États de Prague.', 'Státní opera in Prague, 2010.jpg', 'Opéra d\'État de Prague'),
+        // prettier-ignore
+        p('Q4306202', 'Musée Franz-Kafka', 'museum', ['museums', 'history'], 50.08806, 14.41056, 2, 'Le musée Franz-Kafka est un musée situé à Prague dédié à l\'auteur tchèque Franz Kafka. Le musée abrite un certain nombre de livres de Kafka en première édition, ainsi que des lettres originales, des journaux et des dessins créés par Kafka.', 'Kafka Museum - panoramio.jpg', 'Musée Franz-Kafka'),
+        // prettier-ignore
+        p('Q96482839', 'Musée national des Techniques de Prague', 'museum', ['museums', 'history'], 50.0972, 14.42472, 2, 'Le musée national des Techniques de Prague est le plus grand musée des techniques de toute la Tchéquie. Fondé en 1908, il assure la conservation de 3 500 m linéaires d\'archives et d\'environ 250 000 livres.', 'NTM logo detail.JPG', 'Musée national des Techniques de Prague'),
+        // prettier-ignore
+        p('Q2503978', 'Jardin royal', 'park', ['nature', 'family'], 50.09313, 14.40198, 2, 'Le Jardin royal (en tchèque : Královská zahrada), situé dans l\'enceinte du château de Prague, date de la Renaissance et est à l’origine, un jardin d\'acclimatation de plantes exotiques, un champ de tir et un lieu de réception en plein air.', 'Královská zahrada Pražského hradu.jpg', 'Jardin royal (château de Prague)'),
+        // prettier-ignore
+        p('Q813969', 'Musée Bedřich-Smetana', 'museum', ['museums', 'history'], 50.08548, 14.41299, 2, 'Le musée Bedřich-Smetana, ou Muzeum Bedřicha Smetany en tchèque, est un musée de Prague, en République tchèque. Dédié au compositeur Bedřich Smetana, il est situé en bordure de la Vieille Ville, sur les quais de la Vltava, depuis son ouverture le 12 mai 1936.', 'Museo Bedřich Smetana, Praga, República Checa, 2022-07-02, DD 222.jpg', 'Musée Bedřich-Smetana'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('lisbon');
+    return {
+      city: {
+        key: 'lisbon',
+        name: 'Lisbonne',
+        aliases: ['lisbonne', 'lisboa', 'lisbon'],
+        center: { latitude: 38.71, longitude: -9.14 },
+        timezone: 'Europe/Lisbon',
+      },
+      places: [
+        // prettier-ignore
+        p('Q7875112', 'Estádio da Luz', 'monument', ['sport', 'monuments'], 38.75268, -9.18468, 3, 'L\'Estádio da Luz (stade de la Luz), officiellement Estádio do Sport Lisboa e Benfica, est le stade de football du SL Benfica, club de Lisbonne, au Portugal.', 'Estadio da Luz 2012 ground.jpg', 'Estádio da Luz'),
+        // prettier-ignore
+        p('Q721152', 'Pont du 25-Avril', 'monument', ['monuments', 'history', 'photo'], 38.69963, -9.17753, 3, 'Le pont du 25-Avril (en portugais : Ponte 25 de Abril) est un pont suspendu au-dessus du Tage, situé à Lisbonne, au Portugal.', 'Ponte 25 de Abril Lisboa.jpg', 'Pont du 25-Avril'),
+        // prettier-ignore
+        p('Q432290', 'Cathédrale Sainte-Marie-Majeure de Lisbonne', 'church', ['monuments', 'history'], 38.70972, -9.13306, 3, 'La cathédrale Sainte-Marie-Majeure de Lisbonne (en portugais : Igreja de Santa Maria Maior puis aujourd\'hui Sé Patriarcal de Lisboa) est la cathédrale de Lisbonne, la plus ancienne église de la ville et le siège du patriarcat de Lisbonne.', 'West facade of Lisbon Cathedral (retouched).jpg', 'Cathédrale Sainte-Marie-Majeure de Lisbonne'),
+        // prettier-ignore
+        p('Q1133712', 'Padrão dos Descobrimentos', 'monument', ['monuments', 'history', 'photo'], 38.69361, -9.20572, 3, 'Le Padrão dos Descobrimentos (en français : le « Monument aux Découvertes ») est un imposant monument portugais situé dans le quartier de Belém à Lisbonne, sur la rive droite septentrionale du Tage.', 'Lisboa January 2015-49a.jpg', 'Padrão dos Descobrimentos'),
+        // prettier-ignore
+        p('Q999002', 'Praça do Comércio', 'monument', ['monuments', 'history', 'photo'], 38.7077, -9.13638, 3, 'La Praça do Comércio (« Place du Commerce » en français) est une célèbre place du quartier de Baixa à Lisbonne. La place a été nommée Praça do Comércio, la Place du Commerce, pour indiquer sa nouvelle fonction dans l\'économie de Lisbonne.', 'View of Praça do Comércio from the river.jpg', 'Praça do Comércio'),
+        // prettier-ignore
+        p('Q212459', 'Musée national d\'Art ancien', 'museum', ['museums', 'art'], 38.7053, -9.16072, 2, 'Le musée national d\'Art ancien (en portugais : Museu Nacional de Arte Antiga) ou musée des Fenêtres vertes (Museu das Janelas Verdes) est un musée d\'art situé à Lisbonne, au Portugal.', 'MNAA.jpg', 'Musée national d\'Art ancien'),
+        // prettier-ignore
+        p('Q3115759', 'Mosquée centrale de Lisbonne', 'church', ['monuments', 'history'], 38.73555, -9.15853, 2, 'La mosquée centrale de Lisbonne (en portugais : Mesquita Central de Lisboa) est un sanctuaire islamique de la ville de Lisbonne, capitale du Portugal. Le plus grand temple musulman du pays est situé sur l\'avenue José Malhoa, à proximité de la place d\'Espagne.', 'Mesquita Central de Lisboa Joao Paulo Conceiçao 2.jpg', 'Mosquée centrale de Lisbonne'),
+        // prettier-ignore
+        p('Q1464499', 'Palais de São Bento', 'monument', ['monuments', 'history', 'photo'], 38.71182, -9.15323, 2, 'Le palais de São Bento (Palácio de São Bento en portugais) est le nom communément donné au bâtiment qui abrite l\'Assemblée de la République portugaise, situé dans le centre-ville de Lisbonne.', null, 'Palais de São Bento'),
+        // prettier-ignore
+        p('Q623228', 'Aqueduc des Eaux Libres', 'monument', ['monuments', 'history', 'photo'], 38.72667, -9.16667, 2, 'L\'aqueduc des Eaux Libres (aqueduto das Águas Livres) est un système complexe de collecte, d\'approvisionnement et de distribution des eaux de la ville de Lisbonne, Portugal.', 'Aqueduto das Águas Livres (1).jpg', 'Aqueduc des Eaux Libres'),
+        // prettier-ignore
+        p('Q1776168', 'Monastère de Saint-Vincent de Fora', 'church', ['monuments', 'history'], 38.71472, -9.12778, 2, 'Le monastère Saint-Vincent hors-les-murs (Igreja de São Vicente da Fora en portugais) est une église et un monastère portugais augustin situé dans la ville de Lisbonne. C\'est l\'architecte italien Filippo Terzi qui érigea de 1582 à 1627 le monastère actuel.', 'Igreja e Mosteiro de São Vicente de Fora.jpg', 'Monastère de Saint-Vincent de Fora'),
+        // prettier-ignore
+        p('Q1478288', 'Palais national d\'Ajuda', 'monument', ['monuments', 'history', 'photo'], 38.7075, -9.19778, 2, 'Le Palais national d\'Ajuda, ou Palais de Notre-Dame d\'Ajuda, est un monument national portugais, situé dans la paroisse d\'Ajuda, à Lisbonne.', 'Main façade of Palácio Nacional da Ajuda 043.jpg', 'Palais national d\'Ajuda'),
+        // prettier-ignore
+        p('Q1549270', 'Rossio', 'monument', ['monuments', 'history', 'photo'], 38.7139, -9.13944, 2, 'Le Rossio est le nom historique de la place Don Pedro IV (en portugais : Praça de D. Pedro IV) à Lisbonne au Portugal.', 'Praça Don Pedro IV (Rossio).jpg', 'Rossio'),
+        // prettier-ignore
+        p('Q637590', 'Arc de triomphe de la rue Augusta', 'monument', ['monuments', 'history', 'photo'], 38.7084, -9.1368, 2, 'L\'arc de triomphe de la rue Augusta est un arc de triomphe situé à l\'extrémité nord de la Praça do Comércio, dans le prolongement de la rue Augusta à Lisbonne, au Portugal.', 'Lisbon Praça do Comércio BW 2018-10-03 13-33-44 s.jpg', 'Arc de triomphe de la rue Augusta'),
+        // prettier-ignore
+        p('Q2657972', 'Basilique d\'Estrela', 'church', ['monuments', 'history'], 38.71333, -9.16056, 2, 'La basilique d\'Estrela (en portugais : Basílica da Estrela), ou basilique royale et couvent du Sacré-Cœur de Jésus, est une église catholique de style baroque, située à Lisbonne, au Portugal.', 'Main facade of Basílica da Estrela 57.jpg', 'Basilique d\'Estrela'),
+        // prettier-ignore
+        p('Q1470414', 'Couvent des Carmes de Lisbonne', 'church', ['monuments', 'history'], 38.71215, -9.14028, 2, 'Le couvent des Carmes (Convento do Carmo en portugais) est situé sur le Largo do Carmo à Lisbonne, au Portugal. Il domine le Rossio.', 'Nave of Igreja do Convento do Carmo (Lisbon) 81.jpg', 'Couvent des Carmes de Lisbonne'),
+        // prettier-ignore
+        p('Q1954384', 'Musée national d\'Archéologie de Lisbonne', 'museum', ['museums', 'history'], 38.69728, -9.20706, 2, 'Le musée national d\'Archéologie de Lisbonne (en portugais : Museu Nacional de Arqueologia do Dr. Leite de Vasconcelos) a été fondé à Lisbonne en 1893, à l\'initiative de José Leite de Vasconcelos, sous le nom de Museu Etnográfico Português.', 'Museo Nacional de Arqueología. Lisboa.jpg', 'Musée national d\'Archéologie de Lisbonne'),
+        // prettier-ignore
+        p('Q2313815', 'Musée national de l\'Azulejo', 'museum', ['museums', 'history'], 38.7244, -9.11389, 2, 'Le musée national de l\'Azulejo (Museu Nacional do Azulejo en portugais) est un musée situé à Lisbonne, qui présente une importante collection de carrelage en céramique le plus souvent, décoré et vitrifié d\'un côté, dénommé « azulejo ».', 'Convento da Madre de Deus - Lisboa - Portugal (46913633574).jpg', 'Musée national de l\'Azulejo'),
+        // prettier-ignore
+        p('Q1262183', 'Musée de l\'Électricité', 'museum', ['museums', 'history'], 38.69556, -9.19611, 2, 'Le musée de l\'Électricité est un musée créé en 1990 par la compagnie d\'électricité portugaise Energias de Portugal (EDP). Entièrement consacré à l\'électricité, il est situé à Lisbonne dans une ancienne centrale thermique Central Tejo.', 'Exterior of Museu da Electricidade 16.jpg', 'Musée de l\'Électricité (Lisbonne)'),
+        // prettier-ignore
+        p('Q959567', 'Praça dos Restauradores', 'monument', ['monuments', 'history', 'photo'], 38.71583, -9.14167, 2, 'La place des Restaurateurs (en portugais Praça dos Restauradores) est une place de Lisbonne, capitale du Portugal. Elle est située à l\'extrémité sud-est de l\'avenue de la Liberté (Avenida da Liberdade), non loin de la place Rossio.', 'Lisboa - Praça dos Restauradores (53868860069).jpg', 'Praça dos Restauradores'),
+        // prettier-ignore
+        p('Q1540177', 'Musée de la Marine', 'museum', ['museums', 'history'], 38.6971, -9.20814, 2, 'Le musée de la Marine de Lisbonne (en portugais : museu de Marinha) est un musée consacré à l\'histoire de la marine et de la construction navale au Portugal. Il a été fondé par le roi Louis Ier le 22 juillet 1863.', '2002-10-26 11-15 (Andalusien & Lissabon 268) Lissabon, Belém, Mosteiro dos Jerónimos.jpg', 'Musée de la Marine (Lisbonne)'),
+        // prettier-ignore
+        p('Q2034183', 'Parc Eduardo VII', 'park', ['nature', 'family'], 38.72826, -9.15283, 2, 'Le parc Eduardo VII (en portugais Parque Eduardo VII) est un parc public à Lisbonne, au Portugal. Il est situé au centre de la ville, au nord de l\'Avenida da Liberdade et de la Place du Marquis de Pombal, et s\'étend sur 26 hectares.', 'Lisbon Pombal Sqaure P1000835.JPG', 'Parc Eduardo VII'),
+        // prettier-ignore
+        p('Q1305091', 'Praça da Figueira', 'monument', ['monuments', 'history', 'photo'], 38.71278, -9.13889, 2, 'La Praça da Figueira (« place du figuier ») est une grande place carrée du centre de Lisbonne, au Portugal. Elle fait partie du quartier Baixa pombalina. On y trouve notamment l\'ancienne pâtisserie Confeitaria Nacional.', 'Praca da Figueira Lisboa.JPG', 'Praça da Figueira'),
+        // prettier-ignore
+        p('Q2065139', 'Observatoire astronomique de Lisbonne', 'monument', ['monuments', 'history', 'photo'], 38.71054, -9.18751, 2, 'L\'Observatoire astronomique de Lisbonne, situé dans la Tapada da Ajuda à Lisbonne, est une institution reconnue mondialement par la qualité de ses travaux en astronomie de position et cela depuis la deuxième moitié du XIXe siècle.', 'Fotooal.jpg', 'Observatoire astronomique de Lisbonne'),
+        // prettier-ignore
+        p('Q14040866', 'Parc forestier de Monsanto', 'park', ['nature', 'family'], 38.71972, -9.20306, 2, 'Le parc forestier de Monsanto est situé à l\'ouest du centre-ville de Lisbonne réparti sur plusieurs freguesias : Campolide, São Domingos de Benfica, Benfica, Alcântara, Ajuda, Santa Maria de Belém et São Francisco Xavier.', 'Monsanto 6.JPG', 'Parc forestier de Monsanto'),
+        // prettier-ignore
+        p('Q1807096', 'Place du Marquis de Pombal', 'monument', ['monuments', 'history', 'photo'], 38.72536, -9.1487, 2, 'La Place du Marquis de Pombal (en portugais Praça Marquês de Pombal) est une place de Lisbonne située entre l\'avenue de la Liberté (Avenida da Liberdade) et le parc Eduardo VII (Parque Eduardo VII).', 'Lisboa, Praça do Marquês de Pombal (7).jpg', 'Place du Marquis de Pombal'),
+        // prettier-ignore
+        p('Q3113484', 'Synagogue de Lisbonne', 'church', ['monuments', 'history'], 38.7203, -9.1532, 2, 'La synagogue Shaaré Tikva de Lisbonne a été inaugurée le 18 mai 1904 (5 Sivan 5664). Le nom de la synagogue signifie « les portes de l\'espoir ». Elle est de rite séfarade-marocain, typique de la péninsule Ibérique.', 'Fachada da sinagoga Shaare Tikva, em Lisboa.jpg', 'Synagogue de Lisbonne'),
+        // prettier-ignore
+        p('Q116125', 'Théâtre national Dona Maria II', 'monument', ['localCulture', 'monuments'], 38.71479, -9.1398, 2, 'Le Théâtre national Dona Maria II (en portugais : Teatro Nacional D. Maria II) est un théâtre situé à Lisbonne au Portugal, sur le Rossio, dans le cœur historique de la vieille ville. Le théâtre compte parmi les salles les plus prestigieuses du pays.', 'Pça. do Rossio - Lisboa (Portugal).jpg', 'Théâtre national Dona Maria II'),
+        // prettier-ignore
+        p('Q220063', 'Zoo de Lisbonne', 'experience', ['family', 'nature'], 38.74491, -9.17148, 2, 'Le zoo de Lisbonne est un parc zoologique portugais situé au nord de Lisbonne, dans la freguesia de São Domingos de Benfica. Créé en 1884, il présente sur 22 hectares près de 2 000 animaux de 300 espèces.', 'Jardim Zoologico Lisboa 1.JPG', 'Zoo de Lisbonne'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('venice');
+    return {
+      city: {
+        key: 'venice',
+        name: 'Venise',
+        aliases: ['venise', 'venezia', 'venice'],
+        center: { latitude: 45.4398, longitude: 12.3319 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q172988', 'Basilique Saint-Marc de Venise', 'church', ['monuments', 'history'], 45.4344, 12.3398, 4, 'La basilique cathédrale Saint-Marc (en italien : Basilica Cattedrale di San Marco), est la plus importante basilique de Venise.', 'Venezia Basilica di San Marco Fassade 2.jpg', 'Basilique Saint-Marc de Venise'),
+        // prettier-ignore
+        p('Q189883', 'Palais des Doges', 'monument', ['monuments', 'history', 'photo'], 45.43384, 12.34028, 4, 'Le palais des Doges (en italien : Palazzo Ducale) est un palais vénitien de styles gothique et Renaissance situé sur la place Saint-Marc.', '(Venice) Doge\'s Palace facing the sea.jpg', 'Palais des Doges'),
+        // prettier-ignore
+        p('Q52505', 'Pont du Rialto', 'monument', ['monuments', 'history', 'photo'], 45.43601, 12.32842, 3, 'Le pont du Rialto (Ponte di Rialto) est l\'un des quatre ponts qui traversent le Grand Canal de Venise, avec le pont de l\'Académie (Ponte dell\'Accademia), le pont des Déchaussés (Ponte degli Scalzi), et le tout nouveau pont de la Constitution (Ponte della…', 'Rialto Bridge 1 (7224051360).jpg', 'Pont du Rialto'),
+        // prettier-ignore
+        p('Q52517', 'Pont des Soupirs', 'monument', ['monuments', 'history', 'photo'], 45.43417, 12.34111, 3, 'Le pont des Soupirs ou Ponte dei sospiri, construit au début du XVIIe siècle est l\'un des nombreux ponts de Venise en Italie.', 'Antonio Contin - Ponte dei sospiri (Venice).jpg', 'Pont des Soupirs'),
+        // prettier-ignore
+        p('Q52531', 'Basilique Santa Maria della Salute de Venise', 'church', ['monuments', 'history'], 45.43045, 12.33464, 3, 'La basilique Santa Maria della Salute (Sainte-Marie-du-Salut) est une église de Venise située à l\'extrémité sud du Grand Canal. La sacristie renferme de nombreux tableaux, dont les célèbres Noces de Cana du Tintoret.', 'Santa Maria della Salute from Hotel Monaco.jpg', 'Basilique Santa Maria della Salute de Venise'),
+        // prettier-ignore
+        p('Q338330', 'Galeries de l\'Académie de Venise', 'museum', ['museums', 'art'], 45.43124, 12.32798, 3, 'Les galeries de l\'Académie (Gallerie dell\'Accademia) rassemblent la plus importante collection au monde de peintures vénitiennes, datant du XIVe siècle au XVIIIe siècle.', 'Accademia (Venice).jpg', 'Galeries de l\'Académie de Venise'),
+        // prettier-ignore
+        p('Q820872', 'Ca\' d\'Oro', 'museum', ['museums', 'art'], 45.44068, 12.33386, 3, 'La Ca\' d\'Oro est l\'un des palais les plus connus du Grand Canal dans le sestiere (quartier) du Cannaregio (N.A.3933) à Venise.', 'Ca\' d\'Oro facciata.jpg', 'Ca\' d\'Oro'),
+        // prettier-ignore
+        p('Q126327', 'Île de San Giorgio Maggiore', 'church', ['monuments', 'history'], 45.42833, 12.34416, 3, 'L’île de San Giorgio Maggiore, parfois appelée en français, Saint-Georges-Majeur, est une île de Venise, située face au palais des Doges, à l\'entrée du Grand Canal.', 'San Giorgio.png', 'Île de San Giorgio Maggiore'),
+        // prettier-ignore
+        p('Q224961', 'Basilique Sainte-Marie-Glorieuse-des-Frères de Venise', 'church', ['monuments', 'history'], 45.4368, 12.32645, 3, 'La basilique Sainte-Marie-Glorieuse-des-Frères (en italien : basilica di Santa Maria Gloriosa dei Frari, appelée communément I Frari), est une des principales églises de Venise. Elle est située sur le Campo dei Frari, dans le sestiere de San Polo.', 'Basilica di Santa Maria dei Frari - Venezia.jpg', 'Basilique Sainte-Marie-Glorieuse-des-Frères de Venise'),
+        // prettier-ignore
+        p('Q830807', 'Église du Rédempteur de Venise', 'church', ['monuments', 'history'], 45.4249, 12.33238, 3, 'L\'église du Rédempteur (Basilica del Redentore) est une église vénitienne (Vénétie en Italie), située sur l\'île de la Giudecca, conçue et commencée en 1577 par l\'architecte Andrea Palladio, et terminée par Antonio da Ponte en 1592.', 'Chiesa del Redentore retouched.jpg', 'Église du Rédempteur de Venise'),
+        // prettier-ignore
+        p('Q1791020', 'San Lazzaro degli Armeni', 'church', ['monuments', 'history'], 45.41198, 12.36142, 2, 'San Lazzaro degli Armeni (en français littéralement « Saint-Lazare des Arméniens » ; en vénitien San Làzaro dei Armeni ; en arménien Սուրբ Ղազար կղզի, « île Saint-Lazare ») est à la fois un monastère arménien catholique et la petite île dans la lagune de…', 'San Lazzaro degli Armeni, Venice aerial photo 2013.jpg', 'San Lazzaro degli Armeni'),
+        // prettier-ignore
+        p('Q957551', 'Ca\' Foscari', 'monument', ['monuments', 'history', 'photo'], 45.43446, 12.3266, 2, 'Le Ca’ Foscari est un célèbre palais de style gothique situé à Venise dans le sestiere de Dorsoduro. Il se trouve sur la plus grande boucle du Grand Canal. Il est le siège de l\'université Ca\' Foscari Venise.', '(Venice) Ca\' Foscari.jpg', 'Ca\' Foscari'),
+        // prettier-ignore
+        p('Q1134699', 'Pont de la Liberté', 'monument', ['monuments', 'history', 'photo'], 45.44861, 12.30722, 2, 'Le pont de la Liberté, ou Ponte della Libertà en italien, relie le centre historique de la commune de Venise à ses municipalités de terre ferme, situées au nord-ouest de la lagune.', 'Venise Aero Pont de la Liberté.jpg', 'Pont de la Liberté (Venise)'),
+        // prettier-ignore
+        p('Q1049033', 'Collection Peggy-Guggenheim', 'museum', ['museums', 'history'], 45.43056, 12.33111, 2, 'La collection Peggy-Guggenheim est un ensemble d\'œuvres d\'art accumulées par la collectionneuse et mécène Peggy Guggenheim (1898-1979) au cours de sa vie, et exposées au palais Venier dei Leoni à Venise.', 'Guggenheim Venedig.jpg', 'Collection Peggy-Guggenheim'),
+        // prettier-ignore
+        p('Q907964', 'Palais Grassi', 'museum', ['museums', 'art'], 45.43369, 12.32781, 2, 'Le palais Grassi est un des plus importants et derniers palais construits à Venise au XVIIIe siècle au cœur de la ville, au bord du Grand Canal.', 'Palais Grassi.jpg', 'Palais Grassi'),
+        // prettier-ignore
+        p('Q52501', 'Pont de la Constitution', 'monument', ['monuments', 'history', 'photo'], 45.43887, 12.31943, 2, 'Le pont de la Constitution (Ponte della Costituzione en italien, di Calatrava pour les Vénitiens) est le dernier des quatre ponts construit sur le Grand Canal de Venise. Il relie les quartiers de Cannaregio et de Santa Croce.', 'Calatrava, Venezia.jpg', 'Pont de la Constitution'),
+        // prettier-ignore
+        p('Q182708', 'Fondaco dei Turchi', 'monument', ['monuments', 'history', 'photo'], 45.442, 12.32868, 2, 'L\'entrepôt des Turcs, en italien, Fondaco dei Turchi (en vénitien Fontego dei Turchi) est un édifice de style vénéto-gothique, situé dans le quartier de Santa Croce, le long du Grand Canal à Venise en Italie.', 'Fondaco dei Turchi.jpg', 'Fondaco dei Turchi'),
+        // prettier-ignore
+        p('Q1470912', 'Musée Correr', 'museum', ['museums', 'art'], 45.434, 12.338, 2, 'Le musée Correr (en italien : Museo Correr) est le musée municipal de Venise, en Italie.', 'Venezia piazza s.Marco.JPG', 'Musée Correr'),
+        // prettier-ignore
+        p('Q966625', 'Tour de l\'Horloge', 'monument', ['monuments', 'history', 'photo'], 45.43472, 12.33889, 2, 'La tour de l\'Horloge est un bâtiment Renaissance situé sur la place Saint-Marc à Venise.', '0 Venise, la Tour de l\'Horloge - Place Saint-Marc (1).JPG', 'Tour de l\'Horloge (Venise)'),
+        // prettier-ignore
+        p('Q1259067', 'Fontego dei Tedeschi', 'monument', ['monuments', 'history', 'photo'], 45.43824, 12.33673, 2, 'La Fondago dei Tedeschi ou Fondaco dei Tedeschi (en vénitien Fòntego dei Todeschi, en français : « comptoir des Allemands ») est un édifice de style vénéto-Renaissance situé à Venise en Italie, surplombant le Grand Canal dans une position adjacente au pont…', 'Fontego dei Tedeschi Venedig.jpg', 'Fontego dei Tedeschi'),
+        // prettier-ignore
+        p('Q52508', 'Pont des Déchaussés', 'monument', ['monuments', 'history', 'photo'], 45.44105, 12.32276, 2, 'Le pont des Déchaussés (Ponte degli Scalzi) est l\'un des quatre ponts qui traversent le Grand Canal de Venise, avec le pont du Rialto (Ponte di Rialto), le pont de l\'Académie (Ponte dell\'Accademia) et le nouveau pont de la Constitution (Ponte della…', 'Ponte degli Scalzi (Venice).jpg', 'Pont des Déchaussés'),
+        // prettier-ignore
+        p('Q2931413', 'Punta della Dogana', 'museum', ['museums', 'history'], 45.431, 12.336, 2, 'La Punta della Dogana (« Pointe de la Douane ») est un musée d\'art situé dans les anciennes douanes (« Dogana da Mar » : « douanes de mer ») de Venise. Elle jouxte la basilique Santa Maria della Salute de Venise.', '0 Venise, Canal della Giudecca, Dogana, Santa. Maria della Salute et Canal Grande.JPG', 'Punta della Dogana'),
+        // prettier-ignore
+        p('Q1270723', 'Scuola Grande de San Rocco', 'museum', ['museums', 'history'], 45.43657, 12.32531, 2, 'La Scuola Grande de San Rocco fut l\'une des plus riches Scuole de Venise, une institution reconnue par le Conseil des Dix, dont le rôle a été de lutter contre les épidémies de peste et destinée à aider la population.', 'Scuola Grande di San Rocco (Venice).jpg', 'Scuola Grande de San Rocco'),
+        // prettier-ignore
+        p('Q473237', 'Statue du Colleone', 'monument', ['monuments', 'history', 'photo'], 45.4392, 12.3414, 2, 'La statue du Colleone est une statue équestre en bronze représentant le condottiere Bartolomeo Colleoni. Elle se dresse sur le campo dei Santi Giovanni e Paolo à Venise, face à la Basilique San Zanipolo.', 'Bartolomeo Colleoni by Andrea del Verrocchio.jpg', 'Statue du Colleone'),
+        // prettier-ignore
+        p('Q934025', 'Palais Cavalli-Franchetti', 'monument', ['monuments', 'history', 'photo'], 45.43172, 12.32961, 2, 'Le palais Cavalli-Franchetti, ou simplement palais Franchetti, est un bâtiment à Venise situé dans le quartier de San Marco, à proximité immédiate du pont de l\'Accademia. Il s\'étend à l\'arrière du Campo Santo Stefano, près de l\'église San Vidal.', 'Palazzo Cavalli Franchetti (Venice).jpg', 'Palais Cavalli-Franchetti'),
+        // prettier-ignore
+        p('Q1585745', 'Palais Contarini del Bovolo', 'monument', ['monuments', 'history', 'photo'], 45.43479, 12.33449, 2, 'Le palais Contarini del Bovolo (aussi appelé palais Contarini Minelli dal Bovolo) est un petit palais à Venise, fameux pour son escalier extérieur en colimaçon avec de multiples arches, connu comme la Scala Contarini del Bovolo (de l\'escargot).', 'Scala Contarini del Bovolo (Venice).jpg', 'Palais Contarini del Bovolo'),
+        // prettier-ignore
+        p('Q52629', 'Palais Dario', 'monument', ['monuments', 'history', 'photo'], 45.43084, 12.33223, 2, 'Le palais Dario ou Palazzo Dario, est un palais situé entre le palais Barbaro Wolkoff et l\'étroit Rio delle Torreselle sur le Grand Canal dans le sestiere de Dorsoduro de la ville de Venise, en Italie.', 'Venice - Dario\'s Palace.jpg', 'Palais Dario'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('florence');
     return {
       city: {
@@ -775,6 +983,360 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q206365', 'Villa Medicea di Fiesole', 'monument', ['monuments', 'history', 'photo'], 43.80572, 11.28912, 2, 'La villa Medicea di Fiesole (ou villa Medici a Fiesole) est une villa médicéenne construite par l\'architecte Michelozzo. C\'est l\'une des plus anciennes, construite entre 1451 et 1457, et la mieux conservée.', 'Villa medici di belcanto, veduta 00.JPG', 'Villa Medicea di Fiesole'),
         // prettier-ignore
         p('Q917483', 'Loggia del Mercato Nuovo', 'market', ['markets', 'localFood'], 43.76999, 11.25429, 2, 'La Loggia del Mercato nuovo est un lieu populaire de la ville de Florence, ainsi appelée pour la distinguer du Mercato Vecchio (Vieux marché), qui était situé sur l\'emplacement de la récente Piazza della Repubblica avant son aménagement du XIXe siècle.', 'Firenze-mercato.jpg', 'Loggia del Mercato Nuovo'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('athens');
+    return {
+      city: {
+        key: 'athens',
+        name: 'Athènes',
+        aliases: ['athenes', 'athens', 'athina'],
+        center: { latitude: 37.9667, longitude: 23.7167 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q131013', 'Acropole d\'Athènes', 'monument', ['monuments', 'history', 'photo'], 37.97153, 23.72653, 5, 'L\'acropole d\'Athènes est un plateau rocheux calcaire s\'élevant au centre de la ville d\'Athènes à laquelle elle a longtemps servi de citadelle, de l\'Athènes antique à l\'occupation ottomane, ainsi que de sanctuaire religieux durant l\'Antiquité.', 'Attica 06-13 Athens 50 View from Philopappos - Acropolis Hill.jpg', 'Acropole d\'Athènes'),
+        // prettier-ignore
+        p('Q202487', 'Aréopage', 'viewpoint', ['viewpoints', 'photo'], 37.9725, 23.72306, 4, 'L’Aréopage est le « roc d\'Arès » à Athènes.', 'Areopagus from the Acropolis.jpg', 'Aréopage'),
+        // prettier-ignore
+        p('Q208811', 'Stade panathénaïque', 'monument', ['sport', 'monuments'], 37.96833, 23.74111, 3, 'Le Stade panathénaïque est un stade antique d’Athènes, rénové pour les premiers Jeux olympiques de l’ère moderne, en 1896. Son nom usuel en grec, Καλλιμάρμαρο / Kallimármaro (« d’un beau marbre »), fait référence au marbre dont il est revêtu.', 'At the Panathenaic Stadium of Athens.jpg', 'Stade panathénaïque'),
+        // prettier-ignore
+        p('Q384813', 'Temple d\'Athéna Nikè', 'monument', ['monuments', 'history', 'photo'], 37.9715, 23.7249, 3, 'Le temple d\'Athéna Nikè (grec moderne : Ναός Αθηνάς Νίκης) est un temple grec ionique amphiprostyle tétrastyle qui se dresse sur le bord sud-ouest du plateau de l\'acropole au-dessus du bastion escarpé et adjacent aux Propylées.', 'Athen BW 2017-10-09 13-41-30.jpg', 'Temple d\'Athéna Nikè'),
+        // prettier-ignore
+        p('Q637187', 'Musée archéologique national d\'Athènes', 'museum', ['museums', 'history'], 37.98917, 23.7325, 3, 'Le Musée archéologique national d’Athènes (en grec moderne : Εθνικό Αρχαιολογικό Μουσείο) est le principal musée archéologique de Grèce. Il possède l’une des plus vastes collections d’antiquités grecques au monde.', 'Archäologisches Nationalmuseum Athen.jpg', 'Musée archéologique national d\'Athènes'),
+        // prettier-ignore
+        p('Q1123019', 'Olympiéion', 'monument', ['monuments', 'history', 'photo'], 37.96937, 23.73308, 3, 'L’Olympiéion (grec ancien : Ὀλυμπιεῖον), ou temple de Zeus olympien (grec ancien : Ναὸς τοῦ Ὀλυμπίου Διός), est un vaste temple d\'ordre corinthien à Athènes, dont il reste aujourd’hui quinze colonnes. Sa construction débute au VIe siècle av.', 'Attica 06-13 Athens 25 Olympian Zeus Temple.jpg', 'Olympiéion (Athènes)'),
+        // prettier-ignore
+        p('Q1357713', 'Lycabette', 'viewpoint', ['viewpoints', 'photo'], 37.98194, 23.74306, 3, 'Le Lycabette ou Lykavittós est une colline de l\'Attique appartenant à la chaîne du Pentélique, située à Athènes. La colline a donné son nom au quartier de Lykavittós, qui constitue une sous-partie informelle des quartiers de Kolonáki et Neápoli.', 'Mount Lycabettus.jpg', 'Lycabette'),
+        // prettier-ignore
+        p('Q395367', 'Agora d\'Athènes', 'monument', ['monuments', 'history', 'photo'], 37.975, 23.7225, 3, 'L’Agora d\'Athènes, ou agora classique, est une ancienne place publique d\'Athènes située au pied de la butte de Colonos Agoraios. Créée au VIe siècle av.', null, 'Agora d\'Athènes'),
+        // prettier-ignore
+        p('Q372717', 'Tour des Vents', 'monument', ['monuments', 'history', 'photo'], 37.97418, 23.727, 3, 'La tour des Vents, appelée aussi horloge d\'Andronicos, est une horloge hydraulique antique monumentale d’Athènes, située sur l\'agora romaine.', 'Το Ωρολόγιον του Ανδρονίκου Κυρρήστου στις 16 Σεπτεμβρίου 2019.jpg', 'Tour des Vents'),
+        // prettier-ignore
+        p('Q1137997', 'Place Sýntagma', 'monument', ['monuments', 'history', 'photo'], 37.97556, 23.73472, 3, 'La place Sýntagma est une des places réputées au centre d’Athènes, en Grèce. Elle se situe face à l\'actuel bâtiment du Parlement grec (anciennement place du Vieux Palais). La place est étroitement liée à l\'histoire athénienne et grecque.', 'Syntagma Square (2015).jpg', 'Place Sýntagma'),
+        // prettier-ignore
+        p('Q1227044', 'Théâtre de Dionysos', 'monument', ['localCulture', 'monuments'], 37.97035, 23.72781, 3, 'Le théâtre de Dionysos (grec moderne : Θέατρο του Διονύσου) à Athènes est un des théâtres de la Grèce antique ; il est considéré comme le premier théâtre du monde, berceau du théâtre grec antique et de la tragédie.', 'Theatre of Dionysus Acropolis Athens Greece.jpg', 'Théâtre de Dionysos'),
+        // prettier-ignore
+        p('Q147478', 'Zappéion', 'monument', ['monuments', 'history', 'photo'], 37.97139, 23.73639, 3, 'Le Zappéion (en grec moderne : Ζάππειον μέγαρο) est un monument situé dans le Jardin national d’Athènes, au cœur de la capitale grecque.', 'Attica 06-13 Athens 27 Zappeion.jpg', 'Zappéion'),
+        // prettier-ignore
+        p('Q1125096', 'Pnyx', 'viewpoint', ['viewpoints', 'photo'], 37.97167, 23.71944, 2, 'La Pnyx est une colline du centre d’Athènes, située à l\'ouest de l\'Acropole et surplombant l\'ancienne Agora. Elle est entourée par la colline des Nymphes et celle des Muses.', 'Pnyx-berg2.png', 'Pnyx'),
+        // prettier-ignore
+        p('Q816669', 'Musée Benaki', 'museum', ['museums', 'history'], 37.97583, 23.74028, 2, 'Le musée Benáki (en grec moderne : Μουσείο Μπενάκη) est un musée d\'art et d\'histoire de la Grèce fondé à Athènes par Antónis Benákis en 1930.', 'Benaki Museum, Athens - Joy of Museums - 2.jpg', 'Musée Benaki'),
+        // prettier-ignore
+        p('Q981372', 'Cathédrale de l\'Annonciation d\'Athènes', 'church', ['monuments', 'history'], 37.97528, 23.73, 2, 'La cathédrale métropolitaine d’Athènes ou cathédrale de l’Annonciation (grec moderne : Καθεδρικός Ναός Ευαγγελισμού της Θεοτόκου) est l’église orthodoxe cathédrale de l’archevêque d’Athènes et primat de toute la Grèce.', 'Μητρόπολη Αθηνών 3321.jpg', 'Cathédrale de l\'Annonciation d\'Athènes'),
+        // prettier-ignore
+        p('Q1160691', 'Monument de Lysicrate', 'monument', ['monuments', 'history', 'photo'], 37.97108, 23.72995, 2, 'Le Monument de Lysicrate est un édifice chorégique élevé à Athènes, près de l\'acropole, par le chorège Lysicrate en -335/-334, sous l\'archontat d\'Euainétos, pour commémorer un premier prix qu\'il avait remporté cette année-là au théâtre de Dionysos avec un…', 'The Choragic Monument of Lysicrates on December 12, 2019.jpg', 'Monument de Lysicrate'),
+        // prettier-ignore
+        p('Q1235440', 'Monastiráki', 'neighborhood', ['photo', 'shopping'], 37.97637, 23.72587, 2, 'Monastiráki (grec moderne : Μοναστηράκι, « petit monastère ») est un quartier et une des places de la vieille ville d\'Athènes en Grèce. La zone est célèbre pour son marché aux puces.', 'Πλατεία Μοναστηρακίου 3645.jpg', 'Monastiráki'),
+        // prettier-ignore
+        p('Q646284', 'Jardin national d\'Athènes', 'park', ['nature', 'family'], 37.97417, 23.73833, 2, 'Le jardin national d\'Athènes (en grec moderne : Εθνικός Κήπος), également appelé le jardin Amalia, auparavant connu sous le nom de jardin royal d\'Athènes, est un parc public de 15,4 ha situé au cœur de la capitale grecque.', 'Εθνικός Κήπος.jpg', 'Jardin national d\'Athènes'),
+        // prettier-ignore
+        p('Q1760491', 'Monument de Philopappos', 'monument', ['monuments', 'history', 'photo'], 37.96722, 23.72139, 2, 'Le monument de Philopappos (en grec moderne : Μνημείο Φιλοπάππου) est un monument funéraire élevé entre 114 et 119 au sommet de la colline des Muses, au sud-ouest de l\'acropole d\'Athènes, en l\'honneur du sénateur romain Caius Iulius Antiochus Epiphanes…', 'The upper and lower part of the Philopappos Monument sculpture reliefs.jpg', 'Monument de Philopappos'),
+        // prettier-ignore
+        p('Q582203', 'Palais de la musique d\'Athènes', 'monument', ['localCulture', 'monuments'], 37.98111, 23.75416, 2, 'Le palais de la musique d\'Athènes, également connu sous le nom de Megaron, est une salle de concert située sur l\'avenue Vasilíssis Sofías à Athènes.', 'Christmas Concert of the Athens State Orchestra (18-12-2021) (03).jpg', 'Palais de la musique d\'Athènes'),
+        // prettier-ignore
+        p('Q425754', 'Place Omónia', 'monument', ['monuments', 'history', 'photo'], 37.98417, 23.7278, 2, 'La place Omónia est une des principales places d\'Athènes. En dessous se trouve la station du métro d\'Athènes appelée Omónia, nom qui souvent désigne aussi l\'ensemble du quartier.', 'Πλατεία Ομονοίας, 2026.jpg', 'Place Omónia'),
+        // prettier-ignore
+        p('Q1230253', 'Musée d\'Art cycladique', 'museum', ['museums', 'art'], 37.97583, 23.74194, 2, 'Le musée d\'Art cycladique, en grec moderne : Μουσείο Κυκλαδικής Τέχνης, dit parfois « musée d\'art Goulandrís », est un musée d\'Athènes. Il abrite une importante collection d\'objets du IIIe millénaire av.', 'Cycladic Art Museum, Athens, Greece (New Wing) (3308924199).jpg', 'Musée d\'Art cycladique'),
+        // prettier-ignore
+        p('Q1567576', 'Porte d\'Hadrien', 'monument', ['monuments', 'history', 'photo'], 37.97017, 23.732, 2, 'La porte d\'Hadrien (en grec moderne : Πύλη του Αδριανού) ou l\'arc d\'Hadrien (Αψίδα του Αδριανού) est un monument d\'Athènes situé à environ 500 mètres au sud-est de l\'Acropole, non loin de l\'Olympiéion.', 'Attica 06-13 Athens 24 Arch of Hadrian.jpg', 'Porte d\'Hadrien'),
+        // prettier-ignore
+        p('Q1018775', 'Musée byzantin et chrétien d\'Athènes', 'museum', ['museums', 'art'], 37.967, 23.717, 2, 'Le musée byzantin et chrétien d\'Athènes (en grec moderne : Βυζαντινό και Χριστιανικό Μουσείο) est le principal musée athénien, et l\'un des plus importants de Grèce, pour les collections d\'art de l\'Antiquité tardive et du Moyen Âge byzantin et post-byzantin.', 'BCMA Villa Ilissia.jpg', 'Musée byzantin et chrétien d\'Athènes'),
+        // prettier-ignore
+        p('Q1788831', 'Musée de la Guerre d\'Athènes', 'museum', ['museums', 'history'], 37.97528, 23.74528, 2, 'Le musée de la Guerre (grec moderne : Πολεμικό Μουσείο) est un musée situé à Athènes, en Grèce.', 'Artillery Officer pouch (1852-1868) - Athens War Museum.jpg', 'Musée de la Guerre d\'Athènes'),
+        // prettier-ignore
+        p('Q658339', 'Musée numismatique d\'Athènes', 'museum', ['museums', 'history'], 37.9778, 23.7354, 2, 'Le musée numismatique d’Athènes (en grec moderne : Νομισματικό Μουσείο Αθηνών) se situe dans l’ancienne maison de Heinrich Schliemann, l\'Ilíou Mélathron (Ιλίου Μέλαθρον, « le palais d\'Ilion »), qui fut dessinée par l’architecte allemand Ernst Ziller.', 'Numismatic Museum of Athens 2011.JPG', 'Musée numismatique d\'Athènes'),
+        // prettier-ignore
+        p('Q1167467', 'Pinacothèque nationale d\'Athènes', 'museum', ['museums', 'art'], 37.98667, 23.77833, 2, 'La pinacothèque nationale d’Athènes (en grec moderne : Εθνική Πινακοθήκη), officiellement pinacothèque nationale - musée Aléxandros Soútzos (Εθνική Πινακοθήκη-Μουσείο Αλεξάνδρου Σούτζου), située dans le quartier Pangráti de la capitale grecque, abrite les…', 'National Art Gallery building in Athens.jpg', 'Pinacothèque nationale d\'Athènes'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('budapest');
+    return {
+      city: {
+        key: 'budapest',
+        name: 'Budapest',
+        aliases: ['budapest'],
+        center: { latitude: 47.4983, longitude: 19.0408 },
+        timezone: 'Europe/Budapest',
+      },
+      places: [
+        // prettier-ignore
+        p('Q46313', 'Palais de Budavár', 'monument', ['monuments', 'history', 'photo'], 47.49611, 19.03972, 3, 'Le palais de Budavár ou palais de Buda (en hongrois : Budavári Palota ; en allemand : Burgpalast), anciennement appelé palais royal (en hongrois : királyi palota), est le château historique des rois de Hongrie inscrit, conjointement avec Budapest, les…', 'Budavári Palota, ABCDEF épület.jpg', 'Palais de Budavár'),
+        // prettier-ignore
+        p('Q299973', 'Hősök tere', 'monument', ['monuments', 'history', 'photo'], 47.51498, 19.07793, 3, 'La place des Héros est une vaste place publique monumentale de Budapest en Hongrie. Construite pour célébrer les mille ans d\'installation des Magyars dans la plaine de Hongrie, elle est classée au patrimoine mondial par l\'UNESCO.', 'Hősök tere éjszaka - Budapest.jpg', 'Hősök tere'),
+        // prettier-ignore
+        p('Q465534', 'Széchenyi lánchíd', 'monument', ['monuments', 'history', 'photo'], 47.49889, 19.04361, 3, 'Le Széchenyi lánchíd ([ˈseːtʃeːɲi ˈlaːnts.hiːd], en français : « Pont aux chaînes Széchenyi ») ou Lánchíd (« Pont aux chaînes ») est un pont suspendu qui enjambe le Danube à Budapest.', 'Széchenyi Chain Bridge in Budapest at night.jpg', 'Széchenyi lánchíd'),
+        // prettier-ignore
+        p('Q338665', 'Basilique Saint-Étienne de Pest', 'church', ['monuments', 'history'], 47.50083, 19.05389, 3, 'La basilique Saint-Étienne de Pest (en hongrois : Szent István-bazilika) ou église paroissiale de Lipótváros (Lipótvárosi plébániatemplom) est la plus grande église catholique de Budapest, située dans le quartier de Lipótváros.', '20190502 Bazylika św. Stefana w Budapeszcie 1752 2173 DxO.jpg', 'Basilique Saint-Étienne de Pest'),
+        // prettier-ignore
+        p('Q493133', 'Église Notre-Dame-de-l\'Assomption de Budavár', 'church', ['monuments', 'history'], 47.50194, 19.03417, 3, 'L’église Notre-Dame-de-l\'Assomption de Budavár (Budavári Nagyboldogasszony-templom), église du couronnement de Budavár (Budavári Koronázó Főtemplom) ou église Matthias (Mátyás-templom) est l\'un des principaux sanctuaires catholiques de Budapest, située sur…', 'MatyasTemplomFotoThalerTamas20162.JPG', 'Église Notre-Dame-de-l\'Assomption de Budavár'),
+        // prettier-ignore
+        p('Q840886', 'Musée des Beaux-Arts de Budapest', 'museum', ['museums', 'art'], 47.51611, 19.07639, 3, 'Le musée des Beaux-Arts (Szépművészeti Múzeum) est un musée d\'art situé sur la place des Héros à Budapest en face du Műcsarnok à proximité du Városliget. Il a été construit à l\'occasion des festivités du Millénaire de 1896.', 'Museum of Fine Arts Budapest Cézanne exhibition 2012-11-04 cropped.jpg', 'Musée des Beaux-Arts de Budapest'),
+        // prettier-ignore
+        p('Q754397', 'Grande synagogue de Budapest', 'church', ['monuments', 'history'], 47.49583, 19.06028, 3, 'La Grande Synagogue de Budapest (en hongrois : Nagy Zsinagóga, en hébreu : בית הכנס הגדול של בודפשט) ou synagogue de Dohány utca (Dohány utcai zsinagóga) est une synagogue située dans le quartier d\'Erzsébetváros, dans le 7e arrondissement de Budapest,…', 'Budapest grandesynagogue01.jpg', 'Grande synagogue de Budapest'),
+        // prettier-ignore
+        p('Q914141', 'Musée national hongrois', 'museum', ['museums', 'history'], 47.49111, 19.06278, 3, 'Le musée national hongrois est un musée consacré à l\'histoire de la Hongrie. Symbole de la Révolution hongroise de 1848, il est situé à Budapest. L\'édifice est l\'œuvre de Mihály Pollack. Ce site est desservi par la station Kálvin tér : 47 49.', 'Mnmlogo.png', 'Musée national hongrois'),
+        // prettier-ignore
+        p('Q915195', 'Pont de la Liberté', 'monument', ['monuments', 'history', 'photo'], 47.48556, 19.055, 3, 'Le pont de la Liberté (en hongrois : Szabadság híd) est un pont de Budapest. Il franchit le Danube à hauteur du sud du quartier de Gellérthegy. Il relie les 5e et 9e arrondissements côté oriental (Pest) au 11e arrondissement côté occidental (Buda).', 'Szabadság híd (410. számú műemlék) 16.jpg', 'Pont de la Liberté (Budapest)'),
+        // prettier-ignore
+        p('Q577122', 'Gellért-hegy', 'viewpoint', ['viewpoints', 'photo'], 47.48694, 19.0472, 3, 'Le Gellért-hegy ([ˈgɛlleːɾt ˈhɛɟ], littéralement « mont Gellért », en latin : Mons Sancti Gerhardi) est une colline de Budapest.', 'Citadella - Budapest.jpg', 'Gellért-hegy'),
+        // prettier-ignore
+        p('Q372376', 'Maison de la terreur', 'museum', ['museums', 'history'], 47.50694, 19.06528, 3, 'La Maison de la terreur (en hongrois : Terror Háza) est un musée hongrois qui se donne pour objet de retracer l\'histoire des régimes fasciste et communiste en Hongrie.', 'Budapest Haus des Terrors.jpg', 'Maison de la terreur'),
+        // prettier-ignore
+        p('Q927806', 'Palais Sándor', 'monument', ['monuments', 'history', 'photo'], 47.49783, 19.0382, 3, 'Le palais Sándor (en hongrois : Sándor-palota), est un bâtiment de style néo-classique, situé à Budapest, capitale de la Hongrie. Il est la résidence officielle du président de la République depuis 2003.', 'Sándor-palota napsütésben.jpg', 'Palais Sándor'),
+        // prettier-ignore
+        p('Q1092030', 'Château de Vajdahunyad', 'monument', ['monuments', 'history', 'photo'], 47.51528, 19.08222, 2, 'Le château de Vajdahunyad (en hongrois : Vajdahunyad vára) ou Historial architectural (Történelmi Épületcsoport) est un ensemble architectural original situé au bord de l\'étang de Városliget, dans le 14e arrondissement de Budapest.', 'Mujegpalya Ice Rink.jpg', 'Château de Vajdahunyad'),
+        // prettier-ignore
+        p('Q1088467', 'Musée hongrois des Arts décoratifs', 'museum', ['museums', 'art'], 47.4861, 19.06833, 2, 'Le musée hongrois des Arts décoratifs (Magyar Iparművészeti Múzeum) est un musée de Budapest, en Hongrie. Le bâtiment du musée se dresse à proximité du Nagykörút, dans le 9e arrondissement de Budapest.', 'Museum of Applied Arts (Budapest).jpg', 'Musée hongrois des Arts décoratifs'),
+        // prettier-ignore
+        p('Q781659', 'Pont Petőfi', 'monument', ['monuments', 'history', 'photo'], 47.47861, 19.06306, 2, 'Le pont Petőfi est un pont qui franchit le Danube, situé à Budapest, capitale de la Hongrie.', 'Budapest Petofi Bridge.jpg', 'Pont Petőfi'),
+        // prettier-ignore
+        p('Q252452', 'Pont Árpád', 'monument', ['monuments', 'history', 'photo'], 47.5375, 19.05417, 2, 'Le pont Árpád (en hongrois, Árpád híd [ˈaːɾpaːd ˈhiːd]), est un pont qui franchit le Danube, situé à Budapest, capitale de la Hongrie.', 'Árpádhíd Légifotó.jpg', 'Pont Árpád'),
+        // prettier-ignore
+        p('Q922178', 'Ménagerie et Jardin des plantes métropolitain', 'experience', ['family', 'nature'], 47.51802, 19.0775, 2, 'La Ménagerie et Jardin des plantes métropolitain (Fővárosi Állat- és Növénykert) est le principal zoo de Budapest. Il est situé dans le Városliget (14e arrondissement), à proximité des thermes Széchenyi.', 'Logo budapestzoo.svg', 'Ménagerie et Jardin des plantes métropolitain (Budapest)'),
+        // prettier-ignore
+        p('Q854317', 'Palais Gresham', 'monument', ['monuments', 'history', 'photo'], 47.4997, 19.048, 2, 'Le palais Gresham (en hongrois : Gresham-palota) est un édifice abritant le Four Seasons Gresham Palace Hotel dans le 5e arrondissement de Budapest. L\'établissement est situé dans le quartier de Belváros, en face du Széchenyi Lánchíd sur Széchenyi István tér.', 'Gresham palota.jpg', 'Palais Gresham'),
+        // prettier-ignore
+        p('Q288130', 'Cimetière national de Fiumei út', 'monument', ['monuments', 'history', 'photo'], 47.495, 19.09111, 2, 'Le cimetière national de Fiumei út (en hongrois : Fiumei úti Nemzeti Sírkert), connu également sous le nom de cimetière Kerepesi (en hongrois : Kerepesi temető), est un des principaux cimetières de Budapest, en Hongrie.', 'Kerepesi Cemetery Arcades 3.jpg', 'Cimetière national de Fiumei út'),
+        // prettier-ignore
+        p('Q897556', 'Müpa Budapest', 'museum', ['museums', 'art'], 47.46945, 19.0717, 2, 'Müpa Budapest (Palais des Arts, en hongrois: Müpa – Művészetek Palotája) est un musée situé dans le 9e arrondissement de Budapest. Il a pour vocation de valoriser une approche transdisciplinaire des Arts, mêlant musique, arts visuels et arts du spectacle.', 'Lagymanyosihidlegifoto1.jpg', 'Müpa Budapest'),
+        // prettier-ignore
+        p('Q904825', 'Deák Ferenc tér', 'monument', ['monuments', 'history', 'photo'], 47.49754, 19.05493, 2, 'Deák Ferenc tér est une vaste place de Budapest, située dans les quartiers de Belváros (5e arrondissement) et de Terézváros 6e arrondissement.', 'Hungary, Budapest, Downtown- Deak square 02.jpg', 'Deák Ferenc tér'),
+        // prettier-ignore
+        p('Q778686', 'Musée hongrois d\'histoire naturelle', 'museum', ['museums', 'history'], 47.48222, 19.08556, 2, 'Le Musée hongrois d\'histoire naturelle est un musée situé à Budapest en Hongrie, fondé en 1802.', 'Ludovika PB010335-1000.jpg', 'Musée hongrois d\'histoire naturelle'),
+        // prettier-ignore
+        p('Q839142', 'Église troglodyte Notre-Dame-des-Hongrois', 'church', ['monuments', 'history'], 47.48489, 19.05213, 2, 'L\'église troglodyte Notre-Dame-des-Hongrois (en hongrois : Magyarok Nagyasszonya sziklatemplom) est une église catholique romaine de Budapest située à flanc du Gellért-hegy, en face du Szabadság híd. Elle est aménagée dans une cavité souterraine.', 'Rockchapel.JPG', 'Église troglodyte Notre-Dame-des-Hongrois'),
+        // prettier-ignore
+        p('Q299975', 'Szabadság tér', 'monument', ['monuments', 'history', 'photo'], 47.50472, 19.05028, 2, 'Szabadság tér (en français : « place de la Liberté ») est une place de Budapest, située dans le quartier de Lipótváros (5e arrondissement), à proximité de Kossuth Lajos tér. On y trouve notamment le Mémorial soviétique et l\'ancien Palais de la Bourse.', 'Budapest, Szabadság tér légifotó.jpg', 'Szabadság tér'),
+        // prettier-ignore
+        p('Q636088', 'Musée ethnographique', 'museum', ['museums', 'history'], 47.51161, 19.08094, 2, 'Le Musée ethnographique (hongrois : Néprajzi Múzeum) est un musée situé à Budapest en Hongrie. Ses collections ont surtout pour vocation de favoriser la connaissance des modes de vie traditionnels des populations vivant en Hongrie.', 'Budapest, Néprajzi Múzeum 2022 01.jpg', 'Musée ethnographique (Budapest)'),
+        // prettier-ignore
+        p('Q934011', 'Kálvin tér', 'monument', ['monuments', 'history', 'photo'], 47.4894, 19.0613, 2, 'Kálvin tér est une vaste place triangulaire située au croisement des quartiers de Belváros (5e arr.), Palotanegyed (8e arr.) et Belső-Ferencváros (9e arr.) à Budapest.', 'Budapest modern centre 01.jpg', 'Kálvin tér'),
+        // prettier-ignore
+        p('Q727749', 'Théâtre Erkel', 'monument', ['localCulture', 'monuments'], 47.49721, 19.07643, 2, 'Le Théâtre Erkel (en hongrois : Erkel Színház) est un théâtre situé dans le 8e arrondissement de Budapest.', 'Erkel theatre 2009.jpg', 'Théâtre Erkel'),
+        // prettier-ignore
+        p('Q999637', 'Église paroissiale Sainte-Anne de Felsővíziváros', 'church', ['monuments', 'history'], 47.50565, 19.03843, 2, 'L\'église paroissiale Sainte-Anne de Felsővíziváros (Felsővízivárosi Szent Anna-plébánia) est une église catholique de Budapest située dans le quartier de Víziváros sur Batthyány tér. Elle est considérée comme l\'un des plus beaux édifices baroques de Budapest.', 'Budapest, felsővízivárosi római katolikus templom 2021 01.jpg', 'Église paroissiale Sainte-Anne de Felsővíziváros'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('dublin');
+    return {
+      city: {
+        key: 'dublin',
+        name: 'Dublin',
+        aliases: ['dublin'],
+        center: { latitude: 53.3434, longitude: -6.2676 },
+        timezone: 'Europe/Dublin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q306434', 'Abbey Theatre', 'monument', ['localCulture', 'monuments'], 53.34833, -6.25722, 3, 'L’Abbey Theatre (« Théâtre de l’Abbaye » en français, parfois surnommé « l’Abbaye »), également désigné sous le nom de National Theatre of Ireland (Théâtre national d’Irlande), est une salle de théâtre située à Dublin, en Irlande.', 'Abbey Theatre exterior.jpg', 'Abbey Theatre'),
+        // prettier-ignore
+        p('Q244402', 'Aviva Stadium', 'monument', ['sport', 'monuments'], 53.33496, -6.22825, 3, 'L\'Aviva Stadium (Staid Aviva en irlandais) est un stade situé à Dublin en Irlande. Inauguré le 15 mai 2010, il est le domicile des équipes d\'Irlande de football et de rugby à XV.', 'Dublin aviva stadium.jpg', 'Aviva Stadium'),
+        // prettier-ignore
+        p('Q742767', 'Château de Dublin', 'monument', ['monuments', 'history', 'photo'], 53.34306, -6.2675, 3, 'Le château de Dublin (Dublin Castle) est un château situé dans Dame Street à Dublin. Il s\'agit d\'une ancienne motte castrale, choisi pour sa position au point le plus élevé du centre de Dublin.', 'Dublin castle.JPG', 'Château de Dublin'),
+        // prettier-ignore
+        p('Q846365', 'Cathédrale Saint-Patrick de Dublin', 'church', ['monuments', 'history'], 53.3394, -6.27139, 3, 'La cathédrale Saint-Patrick (Árd Eaglais Naomh Pádraig en gaélique), siège du culte anglican de l\'Église d\'Irlande s\'élève dans les quartiers sud de la vieille ville de Dublin, la capitale de l’Irlande, sur un ancien lieu de culte.', 'St Patrick\'s Cathedral Exterior, Dublin, Ireland - Diliff.jpg', 'Cathédrale Saint-Patrick de Dublin'),
+        // prettier-ignore
+        p('Q1134365', 'Spire de Dublin', 'monument', ['monuments', 'history', 'photo'], 53.34972, -6.26028, 3, 'Le Spire de Dublin, officiellement baptisé Monument of Light (Monument à la lumière, An Túr Solais en irlandais), est une sculpture en forme d\'aiguille haute de cent vingt mètres dont l\'extrémité est illuminée.', 'E4324-Spire-of-Dublin.jpg', 'Spire de Dublin'),
+        // prettier-ignore
+        p('Q2018379', 'Galerie nationale d\'Irlande', 'museum', ['museums', 'history'], 53.34091, -6.25255, 2, 'La galerie nationale d\'Irlande (en anglais : National Gallery of Ireland, en irlandais : Ghailearaí Náisiúnta na hÉireann) abrite la collection nationale d\'art irlandais et européen. Fondée en 1854 à Dublin, elle ouvrit ses portes dix ans plus tard.', 'National Gallery of Ireland 2006.jpg', 'Galerie nationale d\'Irlande'),
+        // prettier-ignore
+        p('Q377937', 'Phoenix Park', 'park', ['nature', 'family'], 53.36, -6.325, 2, 'Phoenix Park (irlandais : Páirc an Fhionnuisce) est un vaste parc de Dublin situé à 3 km au nord-ouest du centre-ville.', 'Phoenix Park Monument.jpg', 'Phoenix Park'),
+        // prettier-ignore
+        p('Q1432605', 'St Stephen\'s Green', 'park', ['nature', 'family'], 53.33806, -6.25917, 2, 'St Stephen\'s Green (en irlandais : Faiche Stiabhna) est un parc public situé à Dublin. Il est localisé au centre-ville, proche du centre commercial homonyme situé au bout de Grafton Street.', 'Park in Dublin St Stephen\'s Green aerial (21951006350).jpg', 'St Stephen\'s Green'),
+        // prettier-ignore
+        p('Q391976', 'Bibliothèque Chester-Beatty', 'museum', ['museums', 'history'], 53.342, -6.267, 2, 'La bibliothèque Chester-Beatty a été fondée en 1950 à Dublin en Irlande dans le but de conserver les collections du magnat de l\'industrie minière Sir Alfred Chester Beatty.', 'Alig Chester Beatty Library en008.jpg', 'Bibliothèque Chester-Beatty'),
+        // prettier-ignore
+        p('Q1193916', 'Pont Samuel Beckett', 'monument', ['monuments', 'history', 'photo'], 53.34667, -6.24028, 2, 'Le pont Samuel Beckett (en anglais : Samuel Beckett Bridge) est un pont à haubans de Dublin en Irlande, visant à relier Macken Street au sud de la rivière Liffey, à Guild Street et North Wall Quay dans la zone des Dublin Docklands.', 'Samuel Beckett in place incomplete.JPG', 'Pont Samuel Beckett'),
+        // prettier-ignore
+        p('Q1538285', 'Musée irlandais d\'Art moderne', 'museum', ['museums', 'art'], 53.3429, -6.3, 2, 'Le musée irlandais d\'Art moderne (en anglais : Irish Museum of Modern Art, en irlandais : Músaem Nua-Ealaíne na hÉireann, abrégé en IMMA) a ouvert en mai 1991.', 'IMMA north facade wiki.jpg', 'Musée irlandais d\'Art moderne'),
+        // prettier-ignore
+        p('Q920229', 'Temple Bar', 'monument', ['monuments', 'history', 'photo'], 53.34556, -6.26278, 2, 'Temple Bar (Barra an Teampaill en irlandais) est un quartier du centre historique de Dublin. Ce quartier doit son nom à William Temple (1628-1699), recteur de Trinity College.', 'Temple Bar street scenes, Dublin.jpg', 'Temple Bar (Dublin)'),
+        // prettier-ignore
+        p('Q1263215', 'Cimetière de Glasnevin', 'monument', ['monuments', 'history', 'photo'], 53.37222, -6.27778, 2, 'Le cimetière de Glasnevin, connu aussi sous le nom de cimetière de Prospect, est le plus important cimetière catholique de Dublin avec environ 1.5 million de sépultures. Il se situe à Glasnevin, une ville au nord de Dublin.', 'Round Tower In Glasnevin (7051951043).jpg', 'Cimetière de Glasnevin'),
+        // prettier-ignore
+        p('Q1034624', 'Ha\'penny Bridge', 'monument', ['monuments', 'history', 'photo'], 53.34635, -6.26314, 2, 'Le Ha\'penny Bridge (en irlandais Droichead na Leathphingine) est une passerelle au-dessus de la Liffey à Dublin construite en 1816. Le pont est en fonte. Ses éléments ont été fabriqués à Coalbrookdale, dans le Shropshire.', 'HalfPennyBridge.jpg', 'Ha\'penny Bridge'),
+        // prettier-ignore
+        p('Q220027', 'Zoo de Dublin', 'experience', ['family', 'nature'], 53.35389, -6.30389, 2, 'Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd\'hui plus de 28 hectares de ce parc.', 'ORIGINAL Dublin Zoo Logo.JPG', 'Zoo de Dublin'),
+        // prettier-ignore
+        p('Q726404', 'Château d\'Ashtown', 'monument', ['monuments', 'history', 'photo'], 53.36577, -6.33057, 2, 'Le château d\'Ashtown (irlandais : Caisleán Bhaile an Ásaigh) est une maison-tour située dans le parc Phoenix à Dublin, en Irlande.', 'Ashtown Castle1.JPG', 'Château d\'Ashtown'),
+        // prettier-ignore
+        p('Q630780', 'Merrion Square', 'monument', ['monuments', 'history', 'photo'], 53.33972, -6.24917, 2, 'Merrion Square est une place de style architecture georgienne et un parc arboré située près du centre de la ville de Dublin en Irlande. La place a été créée en 1752, et a été en grande partie terminée au début du XIXe siècle.', 'FAI green door.jpg', 'Merrion Square'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('munich');
+    return {
+      city: {
+        key: 'munich',
+        name: 'Munich',
+        aliases: ['munich', 'munchen', 'muenchen'],
+        center: { latitude: 48.15, longitude: 11.575 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q131610', 'Stade olympique de Munich', 'monument', ['sport', 'monuments'], 48.17306, 11.54667, 4, 'Le stade olympique de Munich (en allemand : Olympiastadion München) est un stade situé à Munich en Allemagne. Se trouvant dans le Parc olympique de Munich au nord de la ville, il a été construit pour accueillir les Jeux olympiques d\'été de 1972.', 'Olympiastadion Muenchen.jpg', 'Stade olympique de Munich'),
+        // prettier-ignore
+        p('Q131617', 'Deutsches Museum', 'museum', ['museums', 'history'], 48.13, 11.58333, 3, 'Le Deutsches Museum est l\'un des plus grands musées des sciences et de la technique au monde. Son bâtiment principal se situe à Munich, sur une île de l\'Isar. Le musée accueille chaque année plus de 1,5 million de visiteurs.', 'Museumsinsel München.jpg', 'Deutsches Museum'),
+        // prettier-ignore
+        p('Q131631', 'Château de Nymphenburg', 'monument', ['monuments', 'history', 'photo'], 48.15822, 11.50331, 3, 'Le château de Nymphenburg situé à Munich en Allemagne (en allemand : Schloss Nymphenburg ; littéralement, le « château des Nymphes »), parfois francisé château de Nymphenbourg, plus rarement château de Nymphembourg, était la résidence d’été des…', 'Image-Schloss Nymphenburg Munich CC.jpg', 'Château de Nymphenburg'),
+        // prettier-ignore
+        p('Q154568', 'Alte Pinakothek', 'museum', ['museums', 'art'], 48.14833, 11.57, 3, 'L’Alte Pinakothek, est un musée de Munich, capitale de la Bavière en Allemagne. L\'Alte Pinakothek compte parmi les plus riches et les plus vastes collections d\'œuvres d\'art du monde.', 'Alte Pinakothek.JPG', 'Alte Pinakothek'),
+        // prettier-ignore
+        p('Q167193', 'Cathédrale Notre-Dame de Munich', 'church', ['monuments', 'history'], 48.13861, 11.57389, 3, 'La cathédrale Notre-Dame de Munich (Dom zu Unserer Lieben Frau ou plus couramment Frauenkirche en allemand) est la plus grande église de Munich, capitale de la Bavière.', 'Frauenkirche Munich - View from Peterskirche Tower2.jpg', 'Cathédrale Notre-Dame de Munich'),
+        // prettier-ignore
+        p('Q162077', 'Glyptothèque de Munich', 'museum', ['museums', 'history'], 48.14639, 11.56583, 3, 'La glyptothèque de Munich est un des musées de Munich, en Bavière.', 'Glyptothek in München in 2013.jpg', 'Glyptothèque de Munich'),
+        // prettier-ignore
+        p('Q252648', 'Marienplatz', 'monument', ['monuments', 'history', 'photo'], 48.13722, 11.57528, 3, 'La Marienplatz (« place Sainte-Marie » en français) est la place la plus célèbre du centre de Munich fondée en 1158. Elle s\'appelait à l\'origine Schrannen.', 'Rathaus and Marienplatz from Peterskirche - August 2006.jpg', 'Marienplatz'),
+        // prettier-ignore
+        p('Q703212', 'Musée BMW', 'museum', ['museums', 'history'], 48.1765, 11.5591, 2, 'Le musée BMW est un musée du constructeur automobile allemand BMW. Il est inauguré en 1973, voisin du Parc olympique de Munich en Bavière, sur le site industriel et siège historique de la marque fondée en 1917 par Gustav Otto et Karl Rapp.', 'Musée BMW 004.jpg', 'Musée BMW'),
+        // prettier-ignore
+        p('Q700887', 'Theresienwiese', 'monument', ['monuments', 'history', 'photo'], 48.1333, 11.55, 2, 'La Theresienwiese est une vaste place bétonnée de 42 hectares se trouvant dans le quartier de Ludwigsvorstadt-Isarvorstadt à Munich. Une statue de 18,52 m, nommée Bavaria (une allégorie de la Bavière) trône sur la place accompagnée de son hall de la gloire.', '005 Theresienwiese.jpg', 'Theresienwiese'),
+        // prettier-ignore
+        p('Q259799', 'Église des Théatins', 'church', ['monuments', 'history'], 48.1419, 11.5764, 2, 'L\'église des Théatins (Theatinerkirche) est un édifice religieux catholique sis sur la place de l\'Odéon, à côté du Palais Moy, au cœur de la ville de Munich en Bavière (Allemagne).', '2019-03-04-Kirche-am-Odeonsplatz.jpg', 'Église des Théatins'),
+        // prettier-ignore
+        p('Q681931', 'Bayerische Staatsoper', 'monument', ['localCulture', 'monuments'], 48.1396, 11.5793, 2, 'Le Bayerische Staatsoper (Opéra d’État de Bavière) est une maison d’opéra et de ballet située à Munich. C\'est l’un des plus prestigieux opéras du monde.', 'Nationaltheater Muenchen.jpg', 'Bayerische Staatsoper'),
+        // prettier-ignore
+        p('Q152973', 'Église Saint-Jean-Népomucène de Munich', 'church', ['monuments', 'history'], 48.1351, 11.5695, 2, 'L\'église Saint-Jean-Népomucène de Munich, aussi appelée Asamkirche ou église Asam du nom de leurs architectes, est une église de Munich, construite entre 1733 et 1746 dans le style baroque et rococo par les frères Asam, Côme Damien Asam et Egid Quirin Asam.', 'St. Nepomuk retusche.jpg', 'Église Saint-Jean-Népomucène de Munich'),
+        // prettier-ignore
+        p('Q251712', 'Feldherrnhalle', 'monument', ['monuments', 'history', 'photo'], 48.14139, 11.57722, 2, 'La Feldherrnhalle est une loggia située à Munich sur l\'Odeonsplatz (place de l\'Odéon en allemand).', 'Feldherrnhalle München.jpg', 'Feldherrnhalle'),
+        // prettier-ignore
+        p('Q697782', 'Haus der Kunst', 'museum', ['museums', 'history'], 48.14411, 11.58594, 2, 'La Haus der Kunst (« Maison de l\'Art ») est un musée allemand situé à Munich. Il est situé au 1, Prinzregentenstraße et au sud de l\'Englischer Garten, le plus grand parc de Munich.', 'Haus der Kunst - Munich - 2013.jpg', 'Haus der Kunst'),
+        // prettier-ignore
+        p('Q631056', 'Musée national bavarois', 'museum', ['museums', 'history'], 48.1432, 11.591, 2, 'Le Musée national bavarois (en allemand : Bayerisches Nationalmuseum) est un musée, fondé en 1855, situé sur la Prinzregentenstrasse à Munich en Bavière. Il abrite des salles d’exposition totalisant environ 13 000 mètres carrés sur trois étages.', 'Bayerisches Nationalmuseum Muenchen-1.jpg', 'Musée national bavarois'),
+        // prettier-ignore
+        p('Q259839', 'Odeonsplatz', 'monument', ['monuments', 'history', 'photo'], 48.14222, 11.5775, 2, 'L\'Odeonsplatz (place de l\'Odéon en français) est une place de la ville de Munich en Allemagne. Elle marque la fin sud de la Ludwigstraße et se situe dans l\'alignement Siegestor, Ludwigstraße, Odeonsplatz.', 'Odeonsplatz, Múnich, Alemania, 2013-02-03, DD 02.JPG', 'Odeonsplatz'),
+        // prettier-ignore
+        p('Q383296', 'Parc olympique de Munich', 'park', ['nature', 'family'], 48.17, 11.5517, 2, 'Le Parc olympique de Munich (en allemand : Olympiapark) est le parc olympique des Jeux olympiques d\'été de 1972 à Munich en Allemagne.', 'München - Olympische Bauten.jpg', 'Parc olympique de Munich'),
+        // prettier-ignore
+        p('Q254294', 'Siegestor', 'monument', ['monuments', 'history', 'photo'], 48.15236, 11.58215, 2, 'La Siegestor (littéralement porte de la victoire) est un arc de triomphe qui se trouve à Munich en Allemagne. Il se trouve entre l\'université et la Ohmstraße, au croisement de la Leopoldstraße et de la Ludwigstraße.', 'Siegestor Munich at Dusk.JPG', 'Siegestor'),
+        // prettier-ignore
+        p('Q152971', 'Hofbräuhaus am Platzl', 'monument', ['monuments', 'history', 'photo'], 48.1375, 11.5797, 2, 'La Hofbräuhaus am Platzl est un célèbre Palais de la Bière (Bierpalast) traditionnel et institutionnel allemand du XVIe siècle, du centre-ville historique de Munich, capitale de la Bavière.', '2361 - München - Hofbräuhaus.JPG', 'Hofbräuhaus am Platzl'),
+        // prettier-ignore
+        p('Q707673', 'Hofgarten de Munich', 'park', ['nature', 'family'], 48.14278, 11.58, 2, 'Le Hofgarten (Jardin de Cour) est un parc baroque de Munich, faisant partie de la résidence de Munich et se trouvant directement dans le prolongement de l\'Englischer Garten.', 'Aerial image of the Hofgarten München (view from the southeast).jpg', 'Hofgarten de Munich'),
+        // prettier-ignore
+        p('Q686629', 'Viktualienmarkt', 'market', ['markets', 'localFood'], 48.1353, 11.5761, 2, 'Le Viktualienmarkt est un marché alimentaire journalier et une place au centre de Munich (Bavière), en Allemagne. Le Viktualienmarkt s\'est développé à partir d\'un marché pour les agriculteurs et est devenu un marché populaire pour les gourmets.', 'Logo Viktualienmarkt München.jpg', 'Viktualienmarkt'),
+        // prettier-ignore
+        p('Q264691', 'Zoo de Munich', 'experience', ['family', 'nature'], 48.09934, 11.55796, 2, 'Le zoo de Munich (en allemand : Tierpark Hellabrunn) est un parc zoologique allemand situé en Bavière, à Munich. Présentant ses animaux dans un ordre géographique, non systématique, c\'est aussi le plus vieux « géozoo » dans le monde.', 'Elefantenhaus Tierpark Hellabrunn Muenchen-6.jpg', 'Zoo de Munich'),
+        // prettier-ignore
+        p('Q262234', 'Lenbachhaus', 'museum', ['museums', 'art'], 48.15, 11.575, 2, 'La Lenbachhaus (Städtische Galerie im Lenbachhaus), à Munich en Allemagne, est un musée municipal situé dans une maison de style florentin, ancienne propriété du peintre allemand Franz von Lenbach construite en 1887 et 1891.', '2008 Lenbachhaus Eingang.JPG', 'Lenbachhaus'),
+        // prettier-ignore
+        p('Q258597', 'Museum Brandhorst', 'museum', ['museums', 'history'], 48.14806, 11.57417, 2, 'Le Museum Brandhorst est un musée situé à Munich (Kunstareal) en Allemagne, ouvert depuis le 21 mai 2009. Il présente environ 200 pièces de la collection d’art moderne des héritiers du trust Henkel Udo et Anette Brandhorst.', 'Museum Brandhorst Muenchen 2008-12-28-4.jpg', 'Museum Brandhorst'),
+        // prettier-ignore
+        p('Q707981', 'Collections d\'Antiquités de l\'État bavarois', 'museum', ['museums', 'history'], 48.14519, 11.56493, 2, 'Les Collections d\'Antiquités de l\'État bavarois (en allemand : Staatliche Antikensammlungen) sont un musée de Munich, consacré aux antiquités grecques, romaines et étrusques.', 'Staatliche Antikensammlungen München.jpg', 'Collections d\'Antiquités de l\'État bavarois'),
+        // prettier-ignore
+        p('Q561084', 'Königsplatz', 'monument', ['monuments', 'history', 'photo'], 48.1869, 11.565, 2, 'La Königsplatz (en français « place Royale ») est une place de Munich située dans le Maxvorstadt, formant avec la Brienner Straße un des ensembles architecturaux les plus prestigieux de la ville.', 'Koenigsplatz.jpg', 'Königsplatz'),
+        // prettier-ignore
+        p('Q321485', 'Église Saint-Luc de Munich', 'church', ['monuments', 'history'], 48.1352, 11.5874, 2, 'L’église Saint-Luc (en allemand : St. Lukas ou Lukaskirche) est la plus grande église protestante de Munich, dans le sud de l’Allemagne. Elle a été construite en 1893–96, par Albert Schmidt.', 'Aerial image of St. Luke\'s Church, Munich (view from the east).jpg', 'Église Saint-Luc de Munich'),
+        // prettier-ignore
+        p('Q504642', 'Ange de la paix', 'monument', ['monuments', 'history', 'photo'], 48.1414, 11.5969, 2, 'L\'Ange de la Paix (en allemand : Friedensengel) est un monument situé dans le quartier munichois de Bogenhausen. Il a été conçu par Heinrich Düll, Georg Pezold et Max Heilmaier.', 'Muenchen- Friedensenangel.JPG', 'Ange de la paix (Munich)'),
+        // prettier-ignore
+        p('Q707660', 'Jardin botanique de Munich', 'park', ['nature', 'family'], 48.16313, 11.49995, 2, 'Le Jardin botanique de Munich (en allemand : Botanischer Garten München-Nymphenburg) est un jardin botanique et arboretum situé à Munich, en Bavière, au 65 Menzinger Straße. Il est situé au nord du parc du château de Nymphenburg.', 'Aerial image of the Botanical Garden Munich-Nymphenburg (view from the west).jpg', 'Jardin botanique de Munich'),
+        // prettier-ignore
+        p('Q438199', 'Ancien cimetière du Sud', 'monument', ['monuments', 'history', 'photo'], 48.12727, 11.56488, 2, 'L\'ancien cimetière du Sud (Alter Südfriedhof) est un cimetière de Munich (Allemagne), ainsi nommé depuis la création en 1977 d\'un nouveau cimetière au sud de la ville.', 'Grabdenkmäler auf dem Münchner Südfriedhof 70.jpg', 'Ancien cimetière du Sud'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('copenhagen');
+    return {
+      city: {
+        key: 'copenhagen',
+        name: 'Copenhague',
+        aliases: ['copenhague', 'copenhagen', 'kobenhavn'],
+        center: { latitude: 55.69, longitude: 12.586 },
+        timezone: 'Europe/Copenhagen',
+      },
+      places: [
+        // prettier-ignore
+        p('Q214619', 'La Petite Sirène', 'monument', ['monuments', 'history', 'photo'], 55.6928, 12.5992, 4, 'La Petite Sirène (en danois : Den lille Havfrue) est une statue en bronze placée sur un rocher dans le port de Copenhague, près de la berge du quai Langelinie au nord du parc Churchill et du Kastellet.', 'Petite sirène de Copenhague (conforme à la loi danoise).JPG', 'La Petite Sirène (Copenhague)'),
+        // prettier-ignore
+        p('Q33003', 'Parken Stadium', 'monument', ['sport', 'monuments'], 55.70247, 12.5722, 3, 'Le Parken (en français : le Parc) est un stade de football situé dans le quartier d\'Østerbro à Copenhague (Danemark).', 'Denmark copenhagen parken stadium.jpg', 'Parken Stadium'),
+        // prettier-ignore
+        p('Q211053', 'Amalienborg', 'monument', ['monuments', 'history', 'photo'], 55.68403, 12.59333, 3, 'Amalienborg est la résidence d\'hiver de la famille royale danoise située à Copenhague, au Danemark. Elle se compose de quatre palais aux façades néo-classiques identiques et aux intérieurs de style rococo.', 'Amalienborg Palace 6.jpg', 'Amalienborg'),
+        // prettier-ignore
+        p('Q940733', 'Christiansborg', 'monument', ['monuments', 'history', 'photo'], 55.67583, 12.57889, 3, 'Le château de Christiansborg (en danois : Christiansborg Slot) est un palais royal et bâtiment gouvernemental situé sur l\'île de Slotsholmen au centre de Copenhague. C\'est le siège du Parlement danois (le Folketing), du ministère d\'État et de la Cour suprême.', 'Christiansborg Slot - Christiansborg Palace (april 2022).jpg', 'Christiansborg'),
+        // prettier-ignore
+        p('Q110289', 'Jardins de Tivoli', 'experience', ['family', 'nature'], 55.67361, 12.56833, 3, 'Les jardins de Tivoli (en danois : Københavns Tivoli) sont une des attractions majeures au centre actuel de Copenhague, au Danemark.', 'Entrance to Tivoli.jpg', 'Jardins de Tivoli'),
+        // prettier-ignore
+        p('Q648166', 'Musée national du Danemark', 'museum', ['museums', 'history'], 55.67472, 12.57472, 3, 'Le Musée national du Danemark (en danois : Nationalmuseet) est un musée de préhistoire, d\'archéologie et d\'histoire du Danemark situé au centre de Copenhague, capitale du Danemark.', 'Nationalmuseet logo.svg', 'Musée national du Danemark'),
+        // prettier-ignore
+        p('Q671384', 'Statens Museum for Kunst', 'museum', ['museums', 'art'], 55.68861, 12.57833, 3, 'Le Statens Museum for Kunst (Musée national d’art, ou SMK) est le musée national du Danemark et le plus grand musée d’art du pays. Il est situé à Sølvgade, dans la capitale, Copenhague. Le musée abrite plus de 700 ans d\'art et d\'histoire de l\'art.', 'SMK Entrance.jpg', 'Statens Museum for Kunst'),
+        // prettier-ignore
+        p('Q1140534', 'Rundetårn', 'monument', ['monuments', 'history', 'photo'], 55.68139, 12.57583, 2, 'Rundetårn (ou Rundetaarn, littéralement « la tour ronde ») est une tour du XVIIe siècle à Copenhague au Danemark.', 'Copenhagen - Rundetårn - 2013.jpg', 'Rundetårn'),
+        // prettier-ignore
+        p('Q1992413', 'Musée Thorvaldsen', 'museum', ['museums', 'history'], 55.6767, 12.5783, 2, 'Le musée Thorvaldsen est un musée de Copenhague, Danemark, consacré à l\'œuvre du sculpteur danois néoclassique Bertel Thorvaldsen, qui vécut et travailla à Rome la majeure partie de sa vie.', 'Thorvaldsens museum.jpg', 'Musée Thorvaldsen'),
+        // prettier-ignore
+        p('Q29157', 'Église de Notre-Sauveur de Copenhague', 'church', ['monuments', 'history'], 55.67284, 12.59428, 2, 'L\'église de Notre-Sauveur (en danois: Vor Frelsers Kirke) est une église baroque de Copenhague, au Danemark, dans le quartier de Christianshavn.', 'Vor Frelsers Kirke Copenhagen 2.jpg', 'Église de Notre-Sauveur de Copenhague'),
+        // prettier-ignore
+        p('Q220057', 'Zoo de Copenhague', 'experience', ['family', 'nature'], 55.67278, 12.52139, 2, 'Le zoo de Copenhague (danois : København Zoo) est un parc zoologique danois situé dans la municipalité de Frederiksberg, enclavée au sein de la capitale, Copenhague.', 'Copenhagen Zoo Tower (1106238343).jpg', 'Zoo de Copenhague'),
+        // prettier-ignore
+        p('Q665954', 'Palais de Frederiksberg', 'monument', ['monuments', 'history', 'photo'], 55.67167, 12.525, 2, 'La palais de Frederiksberg (Frederiksberg Slot en danois) est un ancien palais royal situé à Copenhague au Danemark, construit en 1703 sur un projet des architectes Ernst Brandenburger, puis pour les extensions Johan Conrad Ernst et Lauritz de Thurah.', 'Frederiksberg Have 2006.jpg', 'Palais de Frederiksberg'),
+        // prettier-ignore
+        p('Q892711', 'Jardin botanique de Copenhague', 'park', ['nature', 'family'], 55.68694, 12.57389, 2, 'Le jardin botanique de Copenhague (Botanisk have) est un jardin botanique situé au Danemark à Copenhague. Il dépend du Muséum d\'histoire naturelle du Danemark, qui est une filiale de l\'université de Copenhague, et s\'étend sur 10 hectares.', 'Palm House, Copenhagen Botanical Garden.jpg', 'Jardin botanique de Copenhague'),
+        // prettier-ignore
+        p('Q952817', 'Fontaine de Gefion', 'monument', ['monuments', 'history', 'photo'], 55.68931, 12.59763, 2, 'La fontaine de Gefion (Gefionspringvandet) est une grande fontaine de Copenhague, au Danemark. Elle représente la déesse Gefjon sur une charrue tirée par ses quatre fils transformés en taureaux.', 'Gefion Fountain, Copenhagen.jpg', 'Fontaine de Gefion'),
+        // prettier-ignore
+        p('Q1589941', 'Kongens Nytorv', 'monument', ['monuments', 'history', 'photo'], 55.68028, 12.58583, 2, 'Kongens Nytorv (français : Nouvelle Place du Roi) est une place située au cœur du centre-ville historique d\'Indre By à Copenhague, la capitale et plus grande ville du Danemark.', 'Copenhagen Kongens Nytorv.jpg', 'Kongens Nytorv'),
+        // prettier-ignore
+        p('Q1238512', 'Cathédrale Saint-Anschaire de Copenhague', 'church', ['monuments', 'history'], 55.68611, 12.5925, 2, 'La cathédrale Saint-Anschaire ou Saint-Ansgar (Sankt Ansgars Domkirke) est la cathédrale du diocèse catholique de Copenhague qui regroupe tout le royaume de Danemark.', 'Sankt Ansgar Kirke (St. Ansgar Cathedral) 2017.jpg', 'Cathédrale Saint-Anschaire de Copenhague'),
+        // prettier-ignore
+        p('Q2504988', 'Palais Jaune', 'monument', ['monuments', 'history', 'photo'], 55.68294, 12.59264, 2, 'Le palais Jaune de Copenhague (en danois : Det Gule Palæ) est une ancienne résidence de la famille royale de Danemark. Le palais, commandé par Frederik Bargum, est construit entre 1759 et 1764 par l’architecte français Nicolas-Henri Jardin.', 'Det Gule Palae Copenhagen.jpg', 'Palais Jaune'),
+        // prettier-ignore
+        p('Q452470', 'Amager Strandpark', 'beach', ['beaches', 'water'], 55.654, 12.6475, 2, 'Amager Strandpark est une vaste plage et parc urbain côtier de Copenhague au Danemark situé à l\'ouest de l\'île de Amager. Il inclut 4,6 km de plage.', 'Amager Strandpark - kite surfers.jpg', 'Amager Strandpark'),
+        // prettier-ignore
+        p('Q2178686', 'Rådhuspladsen', 'monument', ['monuments', 'history', 'photo'], 55.67606, 12.56883, 2, 'Rådhuspladsen (en français, place de la Mairie ou de l\'Hôtel-de-Ville) est la place située devant l\'hôtel de ville de Copenhague au Danemark.', 'Copenhagen Town Hall Square.jpg', 'Rådhuspladsen'),
+        // prettier-ignore
+        p('Q1280223', 'Charlottenborg', 'monument', ['monuments', 'history', 'photo'], 55.68, 12.587, 2, 'Le palais de Charlottenborg est un ancien palais urbain et ancienne résidence royale situé à Copenhague au Danemark qui abrite aujourd\'hui différentes institutions nationales à caractère artistique ainsi qu\'un centre d\'expositions.', 'Charlottenborg-2006.jpg', 'Charlottenborg'),
+        // prettier-ignore
+        p('Q4346882', 'Grande synagogue de Copenhague', 'church', ['monuments', 'history'], 55.68112, 12.57346, 2, 'La grande synagogue est la principale synagogue de la communauté juive de Copenhague au Danemark.', 'THE GREAT SYNAGOGUE,COPENHAGEN, DENMARK.jpg', 'Grande synagogue de Copenhague'),
+        // prettier-ignore
+        p('Q11963844', 'Cirkelbroen', 'monument', ['monuments', 'history', 'photo'], 55.67234, 12.58385, 2, 'Le Cirkelbroen ou Circle Bridge, littéralement le pont aux cercles, est un pont piétonnier situé à l\'entrée sud du canal de Christianshavns, dans le quartier Christianshavn de Copenhague. Il relie Applebys Plads au sud, à Christiansbro, au nord.', 'Circle Bridge, Copenhagen 2017-08-16 3.jpg', 'Cirkelbroen'),
+        // prettier-ignore
+        p('Q844957', 'Observatoire d\'Østervold', 'monument', ['monuments', 'history', 'photo'], 55.68688, 12.57592, 2, 'L\'observatoire d\'Østervold est un ancien observatoire astronomique situé à Copenhague, au Danemark. Ouvert en 1861 en remplacement de l\'observatoire de Rundetårn, il appartient et est géré par l\'université de Copenhague (Københavns Universitet).', 'Østervold Observatory and statue.jpg', 'Observatoire d\'Østervold'),
+        // prettier-ignore
+        p('Q1602873', 'Église du Saint-Esprit', 'church', ['monuments', 'history'], 55.679, 12.57692, 2, 'L\'église du Saint-Esprit est un temple paroissial luthérien qui se trouve dans le centre historique de la ville de Copenhague au Danemark. Elle date de la fin du XIIIe siècle. C\'est donc l\'église la plus ancienne de la ville.', 'Helligaandskirken Copenhagen belfry from above.jpg', 'Église du Saint-Esprit (Copenhague)'),
+        // prettier-ignore
+        p('Q2136395', 'Boulevard H.C. Andersens', 'neighborhood', ['photo', 'shopping'], 55.6746, 12.57, 2, 'Le boulevard H.C. Andersens est l\'artère la plus large et la plus passante de Copenhague. Elle mesure 60 mètres de large.', 'CphDhView.jpg', 'Boulevard H.C. Andersens'),
+        // prettier-ignore
+        p('Q3305530', 'Cimetière Vestre', 'monument', ['monuments', 'history', 'photo'], 55.65874, 12.52943, 2, 'Le cimetière Vestre, en danois : Vestre Kirkegård, est situé à Copenhague dans le quartier de Kongens Enghave. Le nom signifie « cimetière de l\'Ouest » en raison de son emplacement par rapport au centre-ville de la capital danoise.', 'Vestre Kirkegaard Copenhagen portal.jpg', 'Cimetière Vestre'),
+        // prettier-ignore
+        p('Q834603', 'Designmuseum Danmark', 'museum', ['museums', 'history'], 55.68637, 12.59335, 2, 'Le Designmuseum Danmark (jusqu\'en 2011 Kunstindustrimuseet) est un musée de Copenhague (Danemark), consacré au design et à l\'artisanat.', 'Designmuseum Danmark.jpg', 'Designmuseum Danmark'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('porto');
+    return {
+      city: {
+        key: 'porto',
+        name: 'Porto',
+        aliases: ['porto', 'oporto'],
+        center: { latitude: 41.1495, longitude: -8.6108 },
+        timezone: 'Europe/Lisbon',
+      },
+      places: [
+        // prettier-ignore
+        p('Q271454', 'Stade du Dragon', 'monument', ['sport', 'monuments'], 41.16176, -8.58393, 3, 'Le stade du Dragon (en portugais : Estádio do Dragão) est un stade de football situé à Porto au Portugal. Érigé en 2003 en vue de l\'Euro 2004 au Portugal, il est le domicile du FC Porto et remplace le Estádio das Antas devenu vétuste.', 'Porto Estádio do Dragão 1.jpg', 'Stade du Dragon'),
+        // prettier-ignore
+        p('Q1322447', 'Pont Dom-Luís', 'monument', ['monuments', 'history', 'photo'], 41.1399, -8.60934, 3, 'Le pont Louis Ier est l\'un des ponts situé sur le Douro au Portugal, reliant Porto à Vila Nova de Gaia.', 'Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 02.JPG', 'Pont Dom-Luís'),
+        // prettier-ignore
+        p('Q1550899', 'Pont Maria Pia', 'monument', ['monuments', 'history', 'photo'], 41.13972, -8.59722, 2, 'Le pont Maria Pia est un grand viaduc ferroviaire qui franchit le Douro à Porto (Portugal).', 'Ponte Maria Pia - Porto.JPG', 'Pont Maria Pia'),
+        // prettier-ignore
+        p('Q1441255', 'Cathédrale de Porto', 'church', ['monuments', 'history'], 41.13333, -8.66667, 2, 'La cathédrale de Porto est une église forteresse du XIIe siècle sise dans le centre historique de la vieille ville de Porto. De style roman, elle est remaniée aux XVIIe et XVIIIe siècles, mais n’en est pas moins un des monuments les plus anciens de la ville.', 'Catedral de Oporto, Portugal, 2012-05-09, DD 13.JPG', 'Cathédrale de Porto'),
+        // prettier-ignore
+        p('Q1371109', 'Palacio da Bolsa', 'monument', ['monuments', 'history', 'photo'], 41.14136, -8.61569, 2, 'Le Palácio da Bolsa ou « palais de la bourse » est un bâtiment de style néoclassique construit en 1834. Il est situé dans la ville de Porto, au Portugal.', 'Exterior of Palácio da Bolsa no Porto 22.jpg', 'Palacio da Bolsa'),
+        // prettier-ignore
+        p('Q2781524', 'Église Saint-Ildefonse de Porto', 'church', ['monuments', 'history'], 41.14629, -8.60648, 2, 'L\'église Saint-Ildefonse (portugais : Igreja de Santo Ildefonso) est une église catholique située près de la Praça de Batalha, dans la ville de Porto au nord du Portugal.', 'Main facade of the Igreja de Santo Ildefonso 47.jpg', 'Église Saint-Ildefonse de Porto'),
       ],
     };
   })(),

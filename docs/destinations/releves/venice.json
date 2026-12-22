@@ -17,20 +17,20 @@
  "places": [
   {
    "qid": "Q172988",
-   "name": "Basilique Saint-Marc",
+   "name": "Basilique Saint-Marc de Venise",
    "kind": "church",
    "themes": [
     "monuments",
     "history"
    ],
-   "lat": 45.43444,
-   "lon": 12.33972,
+   "lat": 45.4344,
+   "lon": 12.3398,
    "langs": 62,
    "stars": 4,
-   "type": "cathédrale | basilique mineure",
+   "type": "édifice religieux | basilique saint-marc de venise",
    "wikidataDescription": "édifice religieux situé à Venise, Italie",
    "frwiki": "Basilique Saint-Marc de Venise",
-   "image": "Venice - St. Marc's Basilica 01.jpg",
+   "image": "Venezia Basilica di San Marco Fassade 2.jpg",
    "description": "La basilique cathédrale Saint-Marc (en italien : Basilica Cattedrale di San Marco), est la plus importante basilique de Venise.",
    "textFrom": "wikipedia"
   },
@@ -43,11 +43,11 @@
     "history",
     "photo"
    ],
-   "lat": 45.43367,
-   "lon": 12.34042,
+   "lat": 45.43384,
+   "lon": 12.34028,
    "langs": 59,
    "stars": 4,
-   "type": "palais | musée d'art | musée d'un organisme public",
+   "type": "palais | palais des doges",
    "wikidataDescription": "palais à Vénise",
    "frwiki": "Palais des Doges",
    "image": "(Venice) Doge's Palace facing the sea.jpg",
@@ -63,15 +63,35 @@
     "history",
     "photo"
    ],
-   "lat": 45.43801,
-   "lon": 12.33564,
+   "lat": 45.43601,
+   "lon": 12.32842,
    "langs": 51,
    "stars": 3,
-   "type": "pont en maçonnerie | pont en arc | passerelle | pont couvert | pont bâti | pont de style renaissance",
+   "type": "pont italien | pont du rialto",
    "wikidataDescription": "pont italien",
    "frwiki": "Pont du Rialto",
-   "image": "Rialto 2025 4.jpg",
+   "image": "Rialto Bridge 1 (7224051360).jpg",
    "description": "Le pont du Rialto (Ponte di Rialto) est l'un des quatre ponts qui traversent le Grand Canal de Venise, avec le pont de l'Académie (Ponte dell'Accademia), le pont des Déchaussés (Ponte degli Scalzi), et le tout nouveau pont de la Constitution (Ponte della…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q52517",
+   "name": "Pont des Soupirs",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43417,
+   "lon": 12.34111,
+   "langs": 50,
+   "stars": 3,
+   "type": "pont de venise | pont des soupirs",
+   "wikidataDescription": "pont de Venise",
+   "frwiki": "Pont des Soupirs",
+   "image": "Antonio Contin - Ponte dei sospiri (Venice).jpg",
+   "description": "Le pont des Soupirs ou Ponte dei sospiri, construit au début du XVIIe siècle est l'un des nombreux ponts de Venise en Italie.",
    "textFrom": "wikipedia"
   },
   {
@@ -82,11 +102,11 @@
     "monuments",
     "history"
    ],
-   "lat": 45.43057,
-   "lon": 12.33473,
+   "lat": 45.43045,
+   "lon": 12.33464,
    "langs": 44,
    "stars": 3,
-   "type": "chapelle votive | basilique mineure | église octogonale",
+   "type": "édifice religieux italien | basilique santa maria della salute de venise",
    "wikidataDescription": "édifice religieux italien",
    "frwiki": "Basilique Santa Maria della Salute de Venise",
    "image": "Santa Maria della Salute from Hotel Monaco.jpg",
@@ -94,57 +114,18 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q223942",
-   "name": "La Fenice",
-   "kind": "monument",
-   "themes": [
-    "localCulture",
-    "monuments"
-   ],
-   "lat": 45.4337,
-   "lon": 12.3339,
-   "langs": 43,
-   "stars": 3,
-   "type": "opéra",
-   "wikidataDescription": "salle d'opéra à Venise",
-   "frwiki": "La Fenice",
-   "image": "Teatro La Fenice (Venice) - Facade.jpg",
-   "description": "La Fenice (en italien : [la feˈniːtʃe]) est un opéra construit à Venise au XVIIIe siècle dans le style néo-classique avec une salle proposant cinq étages superposés de loges finement décorées en rouge et or.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q578460",
-   "name": "Biblioteca Marciana",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.43333,
-   "lon": 12.33917,
-   "langs": 41,
-   "stars": 3,
-   "type": "bibliothèque publique d'état | bibliothèque de conservation",
-   "wikidataDescription": "bibliothèque nationale à Venise",
-   "frwiki": "Biblioteca Marciana",
-   "image": "Libreria Marciana Venezia sera.jpg",
-   "description": "La Biblioteca nazionale Marciana (c'est-à-dire la bibliothèque de saint Marc, patron de Venise) ou encore Bibliothèque marcienne ou simplement la Marcienne en français, est la plus importante bibliothèque de Venise et l'une des plus grandes d'Italie.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q338330",
-   "name": "Galeries de l'Académie",
+   "name": "Galeries de l'Académie de Venise",
    "kind": "museum",
    "themes": [
     "museums",
     "art"
    ],
-   "lat": 45.43108,
-   "lon": 12.32814,
+   "lat": 45.43124,
+   "lon": 12.32798,
    "langs": 41,
    "stars": 3,
-   "type": "musée d'art | bâtiment de musée | musée national italien | musée d'art moderne | istituto museale ad autonomia speciale ",
+   "type": "musée d'art | galeries de l'académie de venise",
    "wikidataDescription": "musée d'art à Venise",
    "frwiki": "Galeries de l'Académie de Venise",
    "image": "Accademia (Venice).jpg",
@@ -154,17 +135,16 @@
   {
    "qid": "Q820872",
    "name": "Ca' d'Oro",
-   "kind": "monument",
+   "kind": "museum",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "museums",
+    "art"
    ],
-   "lat": 45.44056,
-   "lon": 12.33389,
+   "lat": 45.44068,
+   "lon": 12.33386,
    "langs": 34,
    "stars": 3,
-   "type": "palais urbain | bâtiment de musée | maison de maître | musée",
+   "type": "palais et galerie d'art | ca' d'oro",
    "wikidataDescription": "palais et galerie d'art à Venise, Italie",
    "frwiki": "Ca' d'Oro",
    "image": "Ca' d'Oro facciata.jpg",
@@ -174,41 +154,20 @@
   {
    "qid": "Q126327",
    "name": "Île de San Giorgio Maggiore",
-   "kind": "monument",
+   "kind": "church",
    "themes": [
     "monuments",
-    "history",
-    "photo"
+    "history"
    ],
-   "lat": 45.42775,
-   "lon": 12.34417,
+   "lat": 45.42833,
+   "lon": 12.34416,
    "langs": 33,
    "stars": 3,
-   "type": "île",
+   "type": "basilique venitienne | île de san giorgio maggiore",
    "wikidataDescription": "basilique venitienne",
    "frwiki": "Île de San Giorgio Maggiore",
-   "image": "San Giorgio Maggiore dal campanile di San Marco.jpg",
+   "image": "San Giorgio.png",
    "description": "L’île de San Giorgio Maggiore, parfois appelée en français, Saint-Georges-Majeur, est une île de Venise, située face au palais des Doges, à l'entrée du Grand Canal.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q1262248",
-   "name": "Arsenal de Venise",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.43528,
-   "lon": 12.35306,
-   "langs": 32,
-   "stars": 3,
-   "type": "arsenal de marine",
-   "wikidataDescription": "chantier naval en Italie",
-   "frwiki": "Arsenal de Venise",
-   "image": "Arsenal - Venice, Italy - panoramio.jpg",
-   "description": "L'arsenal de Venise (en italien : Arsenale di Venezia), aussi appelé arsenal de la république sérénissime, est construit en 1104 sur l'initiative du doge Ordelafo Faliero.",
    "textFrom": "wikipedia"
   },
   {
@@ -219,14 +178,14 @@
     "monuments",
     "history"
    ],
-   "lat": 45.43693,
-   "lon": 12.32649,
+   "lat": 45.4368,
+   "lon": 12.32645,
    "langs": 31,
    "stars": 3,
-   "type": "église paroissiale | basilique mineure",
+   "type": "église | basilique sainte-marie-glorieuse-des-frères de venise",
    "wikidataDescription": "église à Venise",
    "frwiki": "Basilique Sainte-Marie-Glorieuse-des-Frères de Venise",
-   "image": "Facade of Santa Maria Gloriosa dei Frari (Venice).jpg",
+   "image": "Basilica di Santa Maria dei Frari - Venezia.jpg",
    "description": "La basilique Sainte-Marie-Glorieuse-des-Frères (en italien : basilica di Santa Maria Gloriosa dei Frari, appelée communément I Frari), est une des principales églises de Venise. Elle est située sur le Campo dei Frari, dans le sestiere de San Polo.",
    "textFrom": "wikipedia"
   },
@@ -238,15 +197,34 @@
     "monuments",
     "history"
    ],
-   "lat": 45.42499,
-   "lon": 12.33245,
+   "lat": 45.4249,
+   "lon": 12.33238,
    "langs": 31,
    "stars": 3,
-   "type": "chapelle votive",
+   "type": "église | église du rédempteur de venise",
    "wikidataDescription": "église à Venise",
    "frwiki": "Église du Rédempteur de Venise",
-   "image": "Chiesa del Redentore (Venice).jpg",
+   "image": "Chiesa del Redentore retouched.jpg",
    "description": "L'église du Rédempteur (Basilica del Redentore) est une église vénitienne (Vénétie en Italie), située sur l'île de la Giudecca, conçue et commencée en 1577 par l'architecte Andrea Palladio, et terminée par Antonio da Ponte en 1592.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1791020",
+   "name": "San Lazzaro degli Armeni",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.41198,
+   "lon": 12.36142,
+   "langs": 28,
+   "stars": 2,
+   "type": "île vénitienne occupée par un monastère arménien | san lazzaro degli armeni",
+   "wikidataDescription": "île vénitienne occupée par un monastère arménien",
+   "frwiki": "San Lazzaro degli Armeni",
+   "image": "San Lazzaro degli Armeni, Venice aerial photo 2013.jpg",
+   "description": "San Lazzaro degli Armeni (en français littéralement « Saint-Lazare des Arméniens » ; en vénitien San Làzaro dei Armeni ; en arménien Սուրբ Ղազար կղզի, « île Saint-Lazare ») est à la fois un monastère arménien catholique et la petite île dans la lagune de…",
    "textFrom": "wikipedia"
   },
   {
@@ -262,30 +240,11 @@
    "lon": 12.3266,
    "langs": 27,
    "stars": 2,
-   "type": "palais urbain",
+   "type": "palais gothique | ca' foscari",
    "wikidataDescription": "Palais gothique sur le Grand Canal à Venise",
    "frwiki": "Ca' Foscari",
    "image": "(Venice) Ca' Foscari.jpg",
    "description": "Le Ca’ Foscari est un célèbre palais de style gothique situé à Venise dans le sestiere de Dorsoduro. Il se trouve sur la plus grande boucle du Grand Canal. Il est le siège de l'université Ca' Foscari Venise.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q155225",
-   "name": "Basilique de San Zanipolo",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 45.43922,
-   "lon": 12.3424,
-   "langs": 26,
-   "stars": 2,
-   "type": "basilique mineure | église paroissiale | église",
-   "wikidataDescription": "édifice religieux de Venise, en Italie",
-   "frwiki": "Basilique San Zanipolo",
-   "image": "Basilica dei Santi Giovanni e Paolo.jpg",
-   "description": "La basilique des Saints-Jean-et-Paul (connue sous le nom de San Zanìpolo, contraction en vénitien de Santi Giovanni e Paolo) est l'un des édifices médiévaux religieux les plus imposants de Venise.",
    "textFrom": "wikipedia"
   },
   {
@@ -297,34 +256,15 @@
     "history",
     "photo"
    ],
-   "lat": 45.45449,
-   "lon": 12.29731,
+   "lat": 45.44861,
+   "lon": 12.30722,
    "langs": 25,
    "stars": 2,
-   "type": "pont en arc | bridges in venice | pont routier et ferroviaire",
+   "type": "pont italien | pont de la liberté",
    "wikidataDescription": "pont italien",
    "frwiki": "Pont de la Liberté (Venise)",
    "image": "Venise Aero Pont de la Liberté.jpg",
    "description": "Le pont de la Liberté, ou Ponte della Libertà en italien, relie le centre historique de la commune de Venise à ses municipalités de terre ferme, situées au nord-ouest de la lagune.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q794876",
-   "name": "Église San Zaccaria",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 45.43472,
-   "lon": 12.34333,
-   "langs": 25,
-   "stars": 2,
-   "type": "église",
-   "wikidataDescription": "édifice religieux à Venise",
-   "frwiki": "Église San Zaccaria",
-   "image": "Chiesa di San Zaccaria Venezia.jpg",
-   "description": "L'église Saint-Zacharie (San Zaccaria en italien) est un édifice religieux de Venise en Italie situé dans le Sestiere de Castello, non loin de la place Saint-Marc.",
    "textFrom": "wikipedia"
   },
   {
@@ -333,16 +273,16 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
-   "lat": 45.43082,
-   "lon": 12.33154,
+   "lat": 45.43056,
+   "lon": 12.33111,
    "langs": 24,
    "stars": 2,
-   "type": "musée d'art | musée d'art moderne | musée privé",
+   "type": "musée italien | collection peggy-guggenheim",
    "wikidataDescription": "musée italien",
    "frwiki": "Collection Peggy-Guggenheim",
-   "image": "Pal Venier dei Leone.jpg",
+   "image": "Guggenheim Venedig.jpg",
    "description": "La collection Peggy-Guggenheim est un ensemble d'œuvres d'art accumulées par la collectionneuse et mécène Peggy Guggenheim (1898-1979) au cours de sa vie, et exposées au palais Venier dei Leoni à Venise.",
    "textFrom": "wikipedia"
   },
@@ -352,13 +292,13 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "history"
+    "art"
    ],
-   "lat": 45.4338,
-   "lon": 12.32794,
+   "lat": 45.43369,
+   "lon": 12.32781,
    "langs": 24,
    "stars": 2,
-   "type": "musée | palais urbain",
+   "type": "palais et musée d'art moderne | palais grassi",
    "wikidataDescription": "palais et musée d'art moderne sur le Grand Canal",
    "frwiki": "Palais Grassi",
    "image": "Palais Grassi.jpg",
@@ -374,14 +314,14 @@
     "history",
     "photo"
    ],
-   "lat": 45.43889,
-   "lon": 12.31944,
+   "lat": 45.43887,
+   "lon": 12.31943,
    "langs": 24,
    "stars": 2,
-   "type": "pont en arc | pont en treillis | passerelle | bridges in venice",
+   "type": "pont de la constitution",
    "wikidataDescription": "",
    "frwiki": "Pont de la Constitution",
-   "image": "Ponte della Costituzione.JPG",
+   "image": "Calatrava, Venezia.jpg",
    "description": "Le pont de la Constitution (Ponte della Costituzione en italien, di Calatrava pour les Vénitiens) est le dernier des quatre ponts construit sur le Grand Canal de Venise. Il relie les quartiers de Cannaregio et de Santa Croce.",
    "textFrom": "wikipedia"
   },
@@ -398,31 +338,11 @@
    "lon": 12.32868,
    "langs": 21,
    "stars": 2,
-   "type": "palais | musée",
+   "type": "palais | fondaco dei turchi",
    "wikidataDescription": "palais sur le Grand Canal Venise",
    "frwiki": "Fondaco dei Turchi",
    "image": "Fondaco dei Turchi.jpg",
    "description": "L'entrepôt des Turcs, en italien, Fondaco dei Turchi (en vénitien Fontego dei Turchi) est un édifice de style vénéto-gothique, situé dans le quartier de Santa Croce, le long du Grand Canal à Venise en Italie.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q2472983",
-   "name": "La Cène",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.42917,
-   "lon": 12.34333,
-   "langs": 21,
-   "stars": 2,
-   "type": "peinture",
-   "wikidataDescription": "peinture du Tintoret pour la basilique de San Giorgio Maggiore à Venise",
-   "frwiki": "La Cène (Le Tintoret)",
-   "image": "Jacopo Tintoretto - The Last Supper - WGA22649.jpg",
-   "description": "La Cène est une peinture à l'huile sur toile de 365 × 568 cm réalisée par l'artiste italien de la Renaissance tardive Jacopo Tintoretto, dit Le Tintoret, exécutée en 1593, conservée en la basilique San Giorgio Maggiore de Venise, en Italie.",
    "textFrom": "wikipedia"
   },
   {
@@ -433,14 +353,14 @@
     "museums",
     "art"
    ],
-   "lat": 45.43393,
-   "lon": 12.33713,
+   "lat": 45.434,
+   "lon": 12.338,
    "langs": 21,
    "stars": 2,
-   "type": "musée d'art | musée historique | musée d'un organisme public",
+   "type": "musée d'art | musée correr",
    "wikidataDescription": "musée d'art à Venise",
    "frwiki": "Musée Correr",
-   "image": "8240 - Venezia - San Marco dal Museo Correr - Foto Giovanni Dall'Orto, 12-Aug-2006.jpg",
+   "image": "Venezia piazza s.Marco.JPG",
    "description": "Le musée Correr (en italien : Museo Correr) est le musée municipal de Venise, en Italie.",
    "textFrom": "wikipedia"
   },
@@ -457,11 +377,31 @@
    "lon": 12.33889,
    "langs": 21,
    "stars": 2,
-   "type": "tour horloge | bâtiment de musée | bâtiment civil historique muséal | bâtiment militaire muséal | objet du musée d'arché",
+   "type": "tour de l'horloge",
    "wikidataDescription": "",
    "frwiki": "Tour de l'Horloge (Venise)",
-   "image": "St Mark's Clocktower 2.jpg",
+   "image": "0 Venise, la Tour de l'Horloge - Place Saint-Marc (1).JPG",
    "description": "La tour de l'Horloge est un bâtiment Renaissance situé sur la place Saint-Marc à Venise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1259067",
+   "name": "Fontego dei Tedeschi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43824,
+   "lon": 12.33673,
+   "langs": 20,
+   "stars": 2,
+   "type": "palais vénéto-byzantin de venise | fontego dei tedeschi",
+   "wikidataDescription": "Palais vénéto-byzantin de Venise",
+   "frwiki": "Fontego dei Tedeschi",
+   "image": "Fontego dei Tedeschi Venedig.jpg",
+   "description": "La Fondago dei Tedeschi ou Fondaco dei Tedeschi (en vénitien Fòntego dei Todeschi, en français : « comptoir des Allemands ») est un édifice de style vénéto-Renaissance situé à Venise en Italie, surplombant le Grand Canal dans une position adjacente au pont…",
    "textFrom": "wikipedia"
   },
   {
@@ -473,11 +413,11 @@
     "history",
     "photo"
    ],
-   "lat": 45.44104,
-   "lon": 12.32278,
+   "lat": 45.44105,
+   "lon": 12.32276,
    "langs": 18,
    "stars": 2,
-   "type": "pont en arc | passerelle | bridges in venice",
+   "type": "pont italien | pont des déchaussés",
    "wikidataDescription": "pont italien",
    "frwiki": "Pont des Déchaussés",
    "image": "Ponte degli Scalzi (Venice).jpg",
@@ -490,122 +430,215 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
-   "lat": 45.4308,
-   "lon": 12.33618,
+   "lat": 45.431,
+   "lon": 12.336,
    "langs": 18,
    "stars": 2,
-   "type": "musée d'art",
+   "type": "musée | punta della dogana",
    "wikidataDescription": "musée en Italie",
    "frwiki": "Punta della Dogana",
    "image": "0 Venise, Canal della Giudecca, Dogana, Santa. Maria della Salute et Canal Grande.JPG",
    "description": "La Punta della Dogana (« Pointe de la Douane ») est un musée d'art situé dans les anciennes douanes (« Dogana da Mar » : « douanes de mer ») de Venise. Elle jouxte la basilique Santa Maria della Salute de Venise.",
    "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1270723",
+   "name": "Scuola Grande de San Rocco",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.43657,
+   "lon": 12.32531,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée | scuola grande de san rocco",
+   "wikidataDescription": "musée à Venise",
+   "frwiki": "Scuola Grande de San Rocco",
+   "image": "Scuola Grande di San Rocco (Venice).jpg",
+   "description": "La Scuola Grande de San Rocco fut l'une des plus riches Scuole de Venise, une institution reconnue par le Conseil des Dix, dont le rôle a été de lutter contre les épidémies de peste et destinée à aider la population.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q473237",
+   "name": "Statue du Colleone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.4392,
+   "lon": 12.3414,
+   "langs": 17,
+   "stars": 2,
+   "type": "statue d'andrea del verrocchio | statue du colleone",
+   "wikidataDescription": "statue d'Andrea del Verrocchio à Venise, Italie",
+   "frwiki": "Statue du Colleone",
+   "image": "Bartolomeo Colleoni by Andrea del Verrocchio.jpg",
+   "description": "La statue du Colleone est une statue équestre en bronze représentant le condottiere Bartolomeo Colleoni. Elle se dresse sur le campo dei Santi Giovanni e Paolo à Venise, face à la Basilique San Zanipolo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q934025",
+   "name": "Palais Cavalli-Franchetti",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43172,
+   "lon": 12.32961,
+   "langs": 16,
+   "stars": 2,
+   "type": "palais du grand canal | palais cavalli-franchetti",
+   "wikidataDescription": "palais du Grand Canal, à Venise",
+   "frwiki": "Palais Cavalli-Franchetti",
+   "image": "Palazzo Cavalli Franchetti (Venice).jpg",
+   "description": "Le palais Cavalli-Franchetti, ou simplement palais Franchetti, est un bâtiment à Venise situé dans le quartier de San Marco, à proximité immédiate du pont de l'Accademia. Il s'étend à l'arrière du Campo Santo Stefano, près de l'église San Vidal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1585745",
+   "name": "Palais Contarini del Bovolo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43479,
+   "lon": 12.33449,
+   "langs": 15,
+   "stars": 2,
+   "type": "palais vénitien du xve siècle | palais contarini del bovolo",
+   "wikidataDescription": "palais vénitien du XVe siècle",
+   "frwiki": "Palais Contarini del Bovolo",
+   "image": "Scala Contarini del Bovolo (Venice).jpg",
+   "description": "Le palais Contarini del Bovolo (aussi appelé palais Contarini Minelli dal Bovolo) est un petit palais à Venise, fameux pour son escalier extérieur en colimaçon avec de multiples arches, connu comme la Scala Contarini del Bovolo (de l'escargot).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q52629",
+   "name": "Palais Dario",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.43084,
+   "lon": 12.33223,
+   "langs": 15,
+   "stars": 2,
+   "type": "palais du grand canal | palais dario",
+   "wikidataDescription": "palais du Grand Canal, Venise",
+   "frwiki": "Palais Dario",
+   "image": "Venice - Dario's Palace.jpg",
+   "description": "Le palais Dario ou Palazzo Dario, est un palais situé entre le palais Barbaro Wolkoff et l'étroit Rio delle Torreselle sur le Grand Canal dans le sestiere de Dorsoduro de la ville de Venise, en Italie.",
+   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
   {
-   "qid": "Q49024",
-   "name": "mostra de Venise",
-   "langs": 77,
-   "why": "type non retenu (festival de cinéma)"
+   "qid": "Q16310",
+   "name": "Province de Venise",
+   "langs": 66,
+   "why": "type non retenu (ancienne province de la vénétie | province de venise)"
   },
   {
    "qid": "Q215486",
    "name": "Homme de Vitruve",
-   "langs": 67,
-   "why": "type non retenu (dessin)"
-  },
-  {
-   "qid": "Q16310",
-   "name": "province de Venise",
    "langs": 66,
-   "why": "type non retenu (province de l'italie | ancienne province d'italie)"
+   "why": "type non retenu (dessin de léonard de vinci | homme de vitruve)"
   },
   {
    "qid": "Q205751",
    "name": "Biennale de Venise",
    "langs": 51,
-   "why": "type non retenu (biennale | festival de cinéma | exposition | exposition arti)"
-  },
-  {
-   "qid": "Q52517",
-   "name": "pont des Soupirs",
-   "langs": 50,
-   "why": "type non retenu (passerelle)"
+   "why": "type non retenu (fondation italienne | biennale de venise)"
   },
   {
    "qid": "Q309243",
    "name": "Grand Canal",
    "langs": 50,
-   "why": "type non retenu (canal | voie de communication)"
+   "why": "type non retenu (principal canal qui traverse venise | grand canal)"
   },
   {
    "qid": "Q76925",
-   "name": "lagune de Venise",
+   "name": "Lagune de Venise",
    "langs": 50,
-   "why": "type non retenu (baie | lagune)"
+   "why": "type non retenu (lagune de la mer adriatique | lagune de venise)"
   },
   {
    "qid": "Q217527",
    "name": "Place Saint-Marc",
    "langs": 50,
-   "why": "doublon de Basilique Saint-Marc"
+   "why": "doublon de Basilique Saint-Marc de Venise"
   },
   {
    "qid": "Q52437",
    "name": "Murano",
    "langs": 47,
-   "why": "type non retenu (localité | île)"
+   "why": "type non retenu (île de la lagune de venise | murano)"
   },
   {
    "qid": "Q226221",
    "name": "Lido de Venise",
    "langs": 43,
-   "why": "type non retenu (île | île barrière)"
+   "why": "type non retenu (cordon littoral | lido de venise)"
   },
   {
    "qid": "Q3678587",
-   "name": "ville métropolitaine de Venise",
+   "name": "Ville métropolitaine de Venise",
    "langs": 43,
-   "why": "type non retenu (ville métropolitaine | province de l'italie)"
+   "why": "type non retenu (ville métropolitaine de venise)"
   },
   {
-   "qid": "Q1546906",
-   "name": "Université Ca' Foscari de Venise",
-   "langs": 36,
-   "why": "type non retenu (université)"
+   "qid": "Q578460",
+   "name": "Biblioteca Marciana",
+   "langs": 41,
+   "why": "type non retenu (bibliothèque nationale | biblioteca marciana)"
   },
   {
    "qid": "Q1145492",
    "name": "Poveglia",
    "langs": 35,
-   "why": "type non retenu (île | station de quarantaine | hôpital psychiatrique)"
+   "why": "type non retenu (île italienne | poveglia)"
   },
   {
    "qid": "Q52435",
    "name": "Giudecca",
    "langs": 34,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île de la lagune de venise | giudecca)"
   },
   {
    "qid": "Q754194",
    "name": "Campanile de Saint-Marc",
    "langs": 34,
-   "why": "doublon de Basilique Saint-Marc"
+   "why": "doublon de Basilique Saint-Marc de Venise"
+  },
+  {
+   "qid": "Q1262248",
+   "name": "Arsenal de Venise",
+   "langs": 32,
+   "why": "type non retenu (chantier naval | arsenal de venise)"
   },
   {
    "qid": "Q844263",
    "name": "San Michele",
    "langs": 32,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île de la lagune de venise | san michele)"
   },
   {
    "qid": "Q1994701",
    "name": "Chevaux de Saint-Marc",
    "langs": 31,
-   "why": "type non retenu (groupe sculpté)"
+   "why": "type non retenu (sculpture de lysippe | chevaux de saint-marc)"
   },
   {
    "qid": "Q713558",
@@ -614,16 +647,10 @@
    "why": "doublon de Île de San Giorgio Maggiore"
   },
   {
-   "qid": "Q1791020",
-   "name": "San Lazzaro degli Armeni",
-   "langs": 28,
-   "why": "type non retenu (île)"
-  },
-  {
    "qid": "Q52423",
    "name": "Cannaregio",
    "langs": 28,
-   "why": "type non retenu (sestiere | quartier)"
+   "why": "type non retenu (l'un des six sestieri de venise | cannaregio)"
   },
   {
    "qid": "Q756807",
@@ -635,19 +662,13 @@
    "qid": "Q52509",
    "name": "Pont de l'Académie",
    "langs": 27,
-   "why": "doublon de Galeries de l'Académie"
+   "why": "doublon de Galeries de l'Académie de Venise"
   },
   {
    "qid": "Q52422",
    "name": "Dorsoduro",
    "langs": 26,
-   "why": "type non retenu (sestiere)"
-  },
-  {
-   "qid": "Q740783",
-   "name": "patriarcat de Venise",
-   "langs": 26,
-   "why": "type non retenu (patriarcat catholique)"
+   "why": "type non retenu (sestiere de venise | dorsoduro)"
   },
   {
    "qid": "Q1052171",
@@ -656,100 +677,82 @@
    "why": "doublon de Ca' Foscari"
   },
   {
-   "qid": "Q2570221",
-   "name": "statue des quatre tétrarques",
-   "langs": 25,
-   "why": "type non retenu (sculpture | groupe sculpté)"
-  },
-  {
    "qid": "Q801567",
-   "name": "Venezia Santa Lucia",
+   "name": "Gare de Venise-Santa-Lucia",
    "langs": 24,
-   "why": "type non retenu (gare ferroviaire en cul-de-sac)"
+   "why": "type non retenu (gare ferroviaire italienne | gare de venise-santa-lucia)"
   },
   {
    "qid": "Q52429",
    "name": "San Polo",
    "langs": 24,
-   "why": "type non retenu (sestiere)"
+   "why": "type non retenu (sestiere de venise | san polo)"
   },
   {
    "qid": "Q649030",
    "name": "Ghetto de Venise",
    "langs": 24,
-   "why": "type non retenu (île | quartier)"
+   "why": "type non retenu (île de cannaregio | ghetto de venise)"
   },
   {
    "qid": "Q52427",
    "name": "San Marco",
    "langs": 23,
-   "why": "type non retenu (sestiere)"
+   "why": "type non retenu (un des six sestieri de venise | san marco)"
   },
   {
    "qid": "Q770350",
-   "name": "système MOSE",
+   "name": "Système MOSE",
    "langs": 23,
-   "why": "type non retenu (flood barrier | projet)"
+   "why": "type non retenu (barrière anti-crues | système mose)"
   },
   {
    "qid": "Q52425",
    "name": "Castello",
    "langs": 22,
-   "why": "type non retenu (sestiere)"
+   "why": "type non retenu (le plus oriental des six sestieri de venise | castello)"
   },
   {
    "qid": "Q52428",
    "name": "Santa Croce",
    "langs": 21,
-   "why": "type non retenu (sestiere)"
+   "why": "type non retenu (sestiere de venise | santa croce)"
   },
   {
    "qid": "Q2037576",
    "name": "République de Saint-Marc",
    "langs": 21,
-   "why": "type non retenu (état historique | état | ancien état italien)"
+   "why": "type non retenu (état de venise suite | république de saint-marc)"
   },
   {
    "qid": "Q960610",
    "name": "Caffè Florian",
    "langs": 21,
-   "why": "type non retenu (café)"
+   "why": "type non retenu (café | caffè florian)"
   },
   {
    "qid": "Q1190585",
    "name": "Rialto",
    "langs": 20,
-   "why": "type non retenu (quartier)"
-  },
-  {
-   "qid": "Q1259067",
-   "name": "Fontego dei Tedeschi",
-   "langs": 20,
-   "why": "type non retenu (bâtiment)"
+   "why": "type non retenu (zone du sestiere de san polo | rialto)"
   },
   {
    "qid": "Q1758658",
    "name": "Tronchetto",
    "langs": 20,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île artificielle de la lagune de venise | tronchetto)"
   },
   {
    "qid": "Q1072076",
    "name": "Sant'Erasmo",
    "langs": 19,
-   "why": "type non retenu (île)"
-  },
-  {
-   "qid": "Q1816328",
-   "name": "Ospedale della Pietà",
-   "langs": 19,
-   "why": "type non retenu (école supérieure de musique | monastère | orphelinat | bâtim)"
+   "why": "type non retenu (île de la lagune vénitienne | sant'erasmo)"
   },
   {
    "qid": "Q544119",
    "name": "Sacca Fisola",
    "langs": 19,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île de venise | sacca fisola)"
   },
   {
    "qid": "Q1265593",
@@ -761,139 +764,97 @@
    "qid": "Q1586965",
    "name": "Harry's Bar",
    "langs": 17,
-   "why": "type non retenu (bar)"
+   "why": "type non retenu (harry's bar)"
   },
   {
    "qid": "Q2936058",
-   "name": "canal de la Giudecca",
+   "name": "Canal de la Giudecca",
    "langs": 17,
-   "why": "type non retenu (canal)"
+   "why": "type non retenu (canal de venise | canal de la giudecca)"
   },
   {
    "qid": "Q169575",
-   "name": "Zecca",
+   "name": "Zecca de Venise",
    "langs": 16,
-   "why": "type non retenu (atelier monétaire)"
+   "why": "type non retenu (zecca de venise)"
   },
   {
    "qid": "Q618075",
    "name": "San Servolo",
    "langs": 16,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (san servolo)"
   },
   {
-   "qid": "Q934025",
-   "name": "palais Cavalli-Franchetti",
+   "qid": "Q2568227",
+   "name": "Lion du Pirée",
    "langs": 16,
-   "why": "type non retenu (bâtiment)"
+   "why": "type non retenu (sculpture | lion du pirée)"
   },
   {
    "qid": "Q1091358",
    "name": "La Certosa",
    "langs": 16,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île de la lagune de venise | la certosa)"
   },
   {
    "qid": "Q1890685",
    "name": "Pala d'oro",
    "langs": 15,
-   "why": "type non retenu (orfèvrerie)"
-  },
-  {
-   "qid": "Q2603961",
-   "name": "Palazzi Barbaro a San Vidal",
-   "langs": 15,
-   "why": "type non retenu (palazzo)"
-  },
-  {
-   "qid": "Q59964",
-   "name": "Lazzaretto Vecchio",
-   "langs": 15,
-   "why": "type non retenu (île | ancien hôpital | hôpital)"
-  },
-  {
-   "qid": "Q744776",
-   "name": "campo San Polo",
-   "langs": 14,
-   "why": "type non retenu (campo)"
-  },
-  {
-   "qid": "Q1273374",
-   "name": "palais Labia",
-   "langs": 14,
-   "why": "type non retenu (palazzo)"
+   "why": "type non retenu (retable orfévré | pala d'oro)"
   },
   {
    "qid": "Q2426741",
-   "name": "Piombi",
+   "name": "Prison des Plombs",
+   "langs": 15,
+   "why": "type non retenu (ancienne prison vénitienne | prison des plombs)"
+  },
+  {
+   "qid": "Q2603961",
+   "name": "Ca' Barbaro",
+   "langs": 15,
+   "why": "doublon de Palais Cavalli-Franchetti"
+  },
+  {
+   "qid": "Q1273362",
+   "name": "Scuola Grande di San Marco",
    "langs": 14,
-   "why": "type non retenu (prison | oubliette)"
+   "why": "type non retenu (autrefois l'une des six grandes sodalités | scuola grande di)"
   },
   {
    "qid": "Q2121385",
-   "name": "île de San Pietro di Castello",
+   "name": "Île de San Pietro di Castello",
    "langs": 14,
-   "why": "type non retenu (île)"
+   "why": "type non retenu (île vénitienne | île de san pietro di castello)"
   },
   {
-   "qid": "Q727492",
-   "name": "Université IUAV de Venise",
-   "langs": 14,
-   "why": "type non retenu (université)"
-  },
-  {
-   "qid": "Q246171",
-   "name": "People-mover de Venise",
-   "langs": 14,
-   "why": "type non retenu (cable liner)"
-  },
-  {
-   "qid": "Q1092680",
-   "name": "Vignole",
-   "langs": 14,
-   "why": "type non retenu (île)"
+   "qid": "Q642615",
+   "name": "Hôtel Danieli",
+   "langs": 13,
+   "why": "type non retenu (hôtel historique de venise | hôtel danieli)"
   },
   {
    "qid": "Q2118904",
    "name": "Sant'Elena",
    "langs": 13,
-   "why": "type non retenu (île)"
-  },
-  {
-   "qid": "Q162796",
-   "name": "Procuratie",
-   "langs": 13,
-   "why": "type non retenu (complexe immobilier)"
+   "why": "type non retenu (île de venise | sant'elena)"
   },
   {
    "qid": "Q1268692",
-   "name": "ponte della Paglia",
+   "name": "Ponte della Paglia",
    "langs": 13,
-   "why": "type non retenu (bridges in venice)"
+   "why": "type non retenu (ponte della paglia)"
   },
   {
    "qid": "Q338505",
    "name": "Académie des beaux-arts de Venise",
    "langs": 12,
-   "why": "type non retenu (université | archives | académie des arts)"
+   "why": "type non retenu (école d'art | académie des beaux-arts de venise)"
   },
   {
    "qid": "Q2450564",
-   "name": "canal de Cannaregio",
+   "name": "Canal de Cannaregio",
    "langs": 12,
-   "why": "type non retenu (canal)"
-  },
-  {
-   "qid": "Q1269436",
-   "name": "Ca' Farsetti",
-   "langs": 12,
-   "why": "type non retenu (hôtel de ville)"
-  },
-  {
-   "qid": "Q11001",
-   "name": "Riva degli Schiavoni",
-   "langs": 12,
-   "why": "type non retenu (quai)"
+   "why": "type non retenu (canal de venise | canal de cannaregio)"
   }
  ]
 }

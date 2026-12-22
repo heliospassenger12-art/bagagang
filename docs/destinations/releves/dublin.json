@@ -14,6 +14,25 @@
  "handWritten": 0,
  "places": [
   {
+   "qid": "Q306434",
+   "name": "Abbey Theatre",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 53.34833,
+   "lon": -6.25722,
+   "langs": 46,
+   "stars": 3,
+   "type": "salle de théâtre | abbey theatre",
+   "wikidataDescription": "salle de théâtre située à Dublin",
+   "frwiki": "Abbey Theatre",
+   "image": "Abbey Theatre exterior.jpg",
+   "description": "L’Abbey Theatre (« Théâtre de l’Abbaye » en français, parfois surnommé « l’Abbaye »), également désigné sous le nom de National Theatre of Ireland (Théâtre national d’Irlande), est une salle de théâtre située à Dublin, en Irlande.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q244402",
    "name": "Aviva Stadium",
    "kind": "monument",
@@ -25,7 +44,7 @@
    "lon": -6.22825,
    "langs": 45,
    "stars": 3,
-   "type": "stade de football | stade de rugby à xv",
+   "type": "stade | aviva stadium",
    "wikidataDescription": "stade à Dublin en Irlande",
    "frwiki": "Aviva Stadium",
    "image": "Dublin aviva stadium.jpg",
@@ -41,11 +60,11 @@
     "history",
     "photo"
    ],
-   "lat": 53.34311,
-   "lon": -6.26739,
+   "lat": 53.34306,
+   "lon": -6.2675,
    "langs": 38,
    "stars": 3,
-   "type": "château fort",
+   "type": "château qui fut le siège du pouvoir britannique | château de dublin",
    "wikidataDescription": "château qui fut le siège du pouvoir britannique à Dublin",
    "frwiki": "Château de Dublin",
    "image": "Dublin castle.JPG",
@@ -60,34 +79,15 @@
     "monuments",
     "history"
    ],
-   "lat": 53.33944,
+   "lat": 53.3394,
    "lon": -6.27139,
    "langs": 33,
    "stars": 3,
-   "type": "cathédrale anglicane ou épiscopalienne | organisation à but non lucratif",
+   "type": "cathédrale nationale de l'église d'irlande | cathédrale saint-patrick de dublin",
    "wikidataDescription": "cathédrale nationale de l'Église d'Irlande, à Dublin",
    "frwiki": "Cathédrale Saint-Patrick de Dublin",
    "image": "St Patrick's Cathedral Exterior, Dublin, Ireland - Diliff.jpg",
    "description": "La cathédrale Saint-Patrick (Árd Eaglais Naomh Pádraig en gaélique), siège du culte anglican de l'Église d'Irlande s'élève dans les quartiers sud de la vieille ville de Dublin, la capitale de l’Irlande, sur un ancien lieu de culte.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q1672830",
-   "name": "Bibliothèque nationale d'Irlande",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 53.34111,
-   "lon": -6.25444,
-   "langs": 32,
-   "stars": 3,
-   "type": "bibliothèque nationale | musée national",
-   "wikidataDescription": "",
-   "frwiki": "Bibliothèque nationale d'Irlande",
-   "image": "Dublin, Nationalbiblioteket, Nordisk familjebok.png",
-   "description": "La Bibliothèque nationale d'Irlande, en anglais National Library of Ireland, et en irlandais Leabharlann Náisiúnta na hÉireann, se trouve à Dublin, Irlande, dans un bâtiment conçu par Thomas Newenham Deane.",
    "textFrom": "wikipedia"
   },
   {
@@ -103,31 +103,30 @@
    "lon": -6.26028,
    "langs": 31,
    "stars": 3,
-   "type": "monument | sculpture",
+   "type": "monument | spire de dublin",
    "wikidataDescription": "monument situé à Dublin en Irlande",
    "frwiki": "Spire de Dublin",
-   "image": "Dublin spire.jpg",
+   "image": "E4324-Spire-of-Dublin.jpg",
    "description": "Le Spire de Dublin, officiellement baptisé Monument of Light (Monument à la lumière, An Túr Solais en irlandais), est une sculpture en forme d'aiguille haute de cent vingt mètres dont l'extrémité est illuminée.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q247595",
-   "name": "Leinster House",
-   "kind": "monument",
+   "qid": "Q2018379",
+   "name": "Galerie nationale d'Irlande",
+   "kind": "museum",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "museums",
+    "history"
    ],
-   "lat": 53.34055,
-   "lon": -6.25402,
-   "langs": 30,
-   "stars": 3,
-   "type": "palais | bâtiment parlementaire",
-   "wikidataDescription": "siège du parlement irlandais situé à Dublin",
-   "frwiki": "Leinster House",
-   "image": "20130810 dublin214.JPG",
-   "description": "Leinster House (en irlandais Teach Laighean) est l'ancienne résidence du duc de Leinster à Dublin. Depuis 1922, elle est le siège du Parlement de l'État libre d'Irlande, puis de la république d'Irlande.",
+   "lat": 53.34091,
+   "lon": -6.25255,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée national | galerie nationale d'irlande",
+   "wikidataDescription": "musée national à Dublin, en Irlande",
+   "frwiki": "Galerie nationale d'Irlande",
+   "image": "National Gallery of Ireland 2006.jpg",
+   "description": "La galerie nationale d'Irlande (en anglais : National Gallery of Ireland, en irlandais : Ghailearaí Náisiúnta na hÉireann) abrite la collection nationale d'art irlandais et européen. Fondée en 1854 à Dublin, elle ouvrit ses portes dix ans plus tard.",
    "textFrom": "wikipedia"
   },
   {
@@ -138,14 +137,14 @@
     "nature",
     "family"
    ],
-   "lat": 53.35579,
-   "lon": -6.32979,
+   "lat": 53.36,
+   "lon": -6.325,
    "langs": 29,
    "stars": 2,
-   "type": "parc",
+   "type": "parc de dublin | phoenix park",
    "wikidataDescription": "parc de Dublin, Irlande",
    "frwiki": "Phoenix Park",
-   "image": "Deer by papal cross.jpg",
+   "image": "Phoenix Park Monument.jpg",
    "description": "Phoenix Park (irlandais : Páirc an Fhionnuisce) est un vaste parc de Dublin situé à 3 km au nord-ouest du centre-ville.",
    "textFrom": "wikipedia"
   },
@@ -161,10 +160,10 @@
    "lon": -6.25917,
    "langs": 27,
    "stars": 2,
-   "type": "jardin public",
+   "type": "parc public | st stephen's green",
    "wikidataDescription": "parc public situé à Dublin, Irlande",
    "frwiki": "St Stephen's Green",
-   "image": "Dublin Stephen's Green-44 edit.jpg",
+   "image": "Park in Dublin St Stephen's Green aerial (21951006350).jpg",
    "description": "St Stephen's Green (en irlandais : Faiche Stiabhna) est un parc public situé à Dublin. Il est localisé au centre-ville, proche du centre commercial homonyme situé au bout de Grafton Street.",
    "textFrom": "wikipedia"
   },
@@ -174,13 +173,13 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
    "lat": 53.342,
    "lon": -6.267,
    "langs": 25,
    "stars": 2,
-   "type": "bibliothèque | musée d'art | organisation à but non lucratif",
+   "type": "bibliothèque et musée | bibliothèque chester-beatty",
    "wikidataDescription": "bibliothèque et musée à Dublin, Irlande",
    "frwiki": "Bibliothèque Chester-Beatty",
    "image": "Alig Chester Beatty Library en008.jpg",
@@ -196,14 +195,14 @@
     "history",
     "photo"
    ],
-   "lat": 53.34694,
-   "lon": -6.24111,
+   "lat": 53.34667,
+   "lon": -6.24028,
    "langs": 24,
    "stars": 2,
-   "type": "pont en acier | pont routier | pont à haubans",
+   "type": "pont | pont samuel beckett",
    "wikidataDescription": "pont à haubans de Dublin",
    "frwiki": "Pont Samuel Beckett",
-   "image": "The Samuel Beckett Bridge.jpg",
+   "image": "Samuel Beckett in place incomplete.JPG",
    "description": "Le pont Samuel Beckett (en anglais : Samuel Beckett Bridge) est un pont à haubans de Dublin en Irlande, visant à relier Macken Street au sud de la rivière Liffey, à Guild Street et North Wall Quay dans la zone des Dublin Docklands.",
    "textFrom": "wikipedia"
   },
@@ -219,11 +218,31 @@
    "lon": -6.3,
    "langs": 22,
    "stars": 2,
-   "type": "galerie d'art | musée d'art | musée national | résidence créative",
+   "type": "musée | musée irlandais d'art moderne",
    "wikidataDescription": "musée à Dublin",
    "frwiki": "Musée irlandais d'Art moderne",
    "image": "IMMA north facade wiki.jpg",
    "description": "Le musée irlandais d'Art moderne (en anglais : Irish Museum of Modern Art, en irlandais : Músaem Nua-Ealaíne na hÉireann, abrégé en IMMA) a ouvert en mai 1991.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q920229",
+   "name": "Temple Bar",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 53.34556,
+   "lon": -6.26278,
+   "langs": 21,
+   "stars": 2,
+   "type": "quartier de dublin | temple bar",
+   "wikidataDescription": "quartier de Dublin en Irlande",
+   "frwiki": "Temple Bar (Dublin)",
+   "image": "Temple Bar street scenes, Dublin.jpg",
+   "description": "Temple Bar (Barra an Teampaill en irlandais) est un quartier du centre historique de Dublin. Ce quartier doit son nom à William Temple (1628-1699), recteur de Trinity College.",
    "textFrom": "wikipedia"
   },
   {
@@ -237,13 +256,33 @@
    ],
    "lat": 53.37222,
    "lon": -6.27778,
-   "langs": 20,
+   "langs": 19,
    "stars": 2,
-   "type": "cimetière",
+   "type": "cimetière | cimetière de glasnevin",
    "wikidataDescription": "cimetière à Glasnevin, Dublin, Irlande",
    "frwiki": "Cimetière de Glasnevin",
    "image": "Round Tower In Glasnevin (7051951043).jpg",
    "description": "Le cimetière de Glasnevin, connu aussi sous le nom de cimetière de Prospect, est le plus important cimetière catholique de Dublin avec environ 1.5 million de sépultures. Il se situe à Glasnevin, une ville au nord de Dublin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1034624",
+   "name": "Ha'penny Bridge",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 53.34635,
+   "lon": -6.26314,
+   "langs": 19,
+   "stars": 2,
+   "type": "ha'penny bridge",
+   "wikidataDescription": "",
+   "frwiki": "Ha'penny Bridge",
+   "image": "HalfPennyBridge.jpg",
+   "description": "Le Ha'penny Bridge (en irlandais Droichead na Leathphingine) est une passerelle au-dessus de la Liffey à Dublin construite en 1816. Le pont est en fonte. Ses éléments ont été fabriqués à Coalbrookdale, dans le Shropshire.",
    "textFrom": "wikipedia"
   },
   {
@@ -256,18 +295,18 @@
    ],
    "lat": 53.35389,
    "lon": -6.30389,
-   "langs": 19,
+   "langs": 18,
    "stars": 2,
-   "type": "parc zoologique | organisation à but non lucratif",
+   "type": "parc zoologique irlandais | zoo de dublin",
    "wikidataDescription": "parc zoologique irlandais",
    "frwiki": "Zoo de Dublin",
-   "image": "Old Entrance Lodge Dublin Zoo - geograph.org.uk - 493429.jpg",
+   "image": "ORIGINAL Dublin Zoo Logo.JPG",
    "description": "Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd'hui plus de 28 hectares de ce parc.",
    "textFrom": "wikipedia"
   },
   {
    "qid": "Q726404",
-   "name": "Ashtown Castle",
+   "name": "Château d'Ashtown",
    "kind": "monument",
    "themes": [
     "monuments",
@@ -278,7 +317,7 @@
    "lon": -6.33057,
    "langs": 15,
    "stars": 2,
-   "type": "château fort",
+   "type": "château irlandais | château d'ashtown",
    "wikidataDescription": "château irlandais",
    "frwiki": "Château d'Ashtown",
    "image": "Ashtown Castle1.JPG",
@@ -287,7 +326,7 @@
   },
   {
    "qid": "Q630780",
-   "name": "Place Merrion",
+   "name": "Merrion Square",
    "kind": "monument",
    "themes": [
     "monuments",
@@ -298,49 +337,11 @@
    "lon": -6.24917,
    "langs": 14,
    "stars": 2,
-   "type": "place | route",
+   "type": "route irlandaise | merrion square",
    "wikidataDescription": "route irlandaise",
    "frwiki": "Merrion Square",
    "image": "FAI green door.jpg",
    "description": "Merrion Square est une place de style architecture georgienne et un parc arboré située près du centre de la ville de Dublin en Irlande. La place a été créée en 1752, et a été en grande partie terminée au début du XIXe siècle.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q585698",
-   "name": "Gaiety Theatre",
-   "kind": "monument",
-   "themes": [
-    "localCulture",
-    "monuments"
-   ],
-   "lat": 53.34031,
-   "lon": -6.2616,
-   "langs": 12,
-   "stars": 2,
-   "type": "théâtre",
-   "wikidataDescription": "",
-   "frwiki": "Gaiety Theatre",
-   "image": "Gaiety Theatre, Dublin.JPG",
-   "description": "Le Gaiety Theatre est un théâtre de Dublin spécialisé dans les spectacles musicaux avec occasionnellement des pièces de théâtre. D'une capacité de 2 000 places, il fut conçu par Charles J. Phipps",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q261012",
-   "name": "Guinness Storehouse",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 53.34187,
-   "lon": -6.28671,
-   "langs": 12,
-   "stars": 2,
-   "type": "musée",
-   "wikidataDescription": "",
-   "frwiki": "Guinness Storehouse",
-   "image": "Brew (8117292615).jpg",
-   "description": "Guinness Storehouse est une attraction touristique située à la brasserie St James Gate, à Dublin en Irlande. Elle est l'une des attractions touristiques d'Europe à avoir été distinguée par un Thea Award, décerné par la Themed Entertainment Association.",
    "textFrom": "wikipedia"
   }
  ],
@@ -349,115 +350,91 @@
    "qid": "Q159736",
    "name": "Leinster",
    "langs": 76,
-   "why": "type non retenu (province d'irlande)"
+   "why": "type non retenu (province d'irlande | leinster)"
   },
   {
    "qid": "Q215530",
-   "name": "royaume d'Irlande",
+   "name": "Royaume d'Irlande",
    "langs": 69,
-   "why": "type non retenu (état historique | état souverain | royaume)"
+   "why": "type non retenu (ancien état | royaume d'irlande)"
   },
   {
    "qid": "Q194297",
    "name": "Guinness",
    "langs": 61,
-   "why": "type non retenu (marque de bière | marque commerciale | entreprise | stout)"
+   "why": "type non retenu (brasserie irlandaise | guinness)"
   },
   {
    "qid": "Q31747",
    "name": "État libre d'Irlande",
    "langs": 61,
-   "why": "type non retenu (dominion | état historique | pays | état libre)"
+   "why": "type non retenu (ancien pays | état libre d'irlande)"
   },
   {
    "qid": "Q208009",
    "name": "Liffey",
    "langs": 54,
-   "why": "type non retenu (fleuve ou rivière)"
-  },
-  {
-   "qid": "Q209429",
-   "name": "Concours Eurovision de la chanson 1971",
-   "langs": 52,
-   "why": "type non retenu (édition du concours eurovision de la chanson)"
+   "why": "type non retenu (liffey)"
   },
   {
    "qid": "Q338825",
    "name": "Accenture",
    "langs": 51,
-   "why": "type non retenu (entreprise | société anonyme avec appel public à l'épargne |)"
-  },
-  {
-   "qid": "Q651981",
-   "name": "Dáil Éireann",
-   "langs": 47,
-   "why": "type non retenu (chambre basse | chambre législative élue)"
-  },
-  {
-   "qid": "Q306434",
-   "name": "Abbey Theatre",
-   "langs": 46,
-   "why": "type non retenu (compagnie de théâtre | association caritative)"
-  },
-  {
-   "qid": "Q258464",
-   "name": "Trinity College de Dublin",
-   "langs": 45,
-   "why": "type non retenu (université collégiale | organisation à but non lucratif)"
+   "why": "type non retenu (multinationale sise | accenture)"
   },
   {
    "qid": "Q329494",
    "name": "Raidió Teilifís Éireann",
    "langs": 41,
-   "why": "type non retenu (télédiffuseur de service public | entreprise | entreprise)"
+   "why": "type non retenu (entreprise audiovisuel public irlandais | raidió teilifís éi)"
   },
   {
-   "qid": "Q1068258",
-   "name": "University College Dublin",
-   "langs": 41,
-   "why": "type non retenu (université publique | université de recherche | organisation)"
-  },
-  {
-   "qid": "Q2496094",
-   "name": "Université de Dublin",
-   "langs": 39,
-   "why": "type non retenu (université nationale)"
-  },
-  {
-   "qid": "Q1127591",
-   "name": "Seanad Éireann",
-   "langs": 39,
-   "why": "type non retenu (sénat | chambre législative élue)"
+   "qid": "Q478225",
+   "name": "Croke Park",
+   "langs": 38,
+   "why": "relu à la main : stade"
   },
   {
    "qid": "Q369225",
    "name": "World Rugby",
    "langs": 37,
-   "why": "type non retenu (fédération sportive internationale | fédération de rugby à x)"
+   "why": "type non retenu (organisme international qui gère le rugby | world rugby)"
   },
   {
    "qid": "Q844250",
-   "name": "seigneurie d'Irlande",
+   "name": "Seigneurie d'Irlande",
    "langs": 35,
-   "why": "type non retenu (état historique | état client)"
+   "why": "type non retenu (ancien état | seigneurie d'irlande)"
   },
   {
    "qid": "Q31573",
    "name": "Irlande du Sud",
    "langs": 34,
-   "why": "type non retenu (région autonome | entité territoriale disparue)"
+   "why": "type non retenu (nom porté par la région irlandaise autonome créée | irlande )"
+  },
+  {
+   "qid": "Q1672830",
+   "name": "Bibliothèque nationale d'Irlande",
+   "langs": 32,
+   "why": "type non retenu (bibliothèque nationale d'irlande)"
   },
   {
    "qid": "Q548520",
    "name": "Association athlétique gaélique",
    "langs": 30,
-   "why": "type non retenu (fédération sportive internationale)"
+   "why": "type non retenu (association athlétique gaélique)"
+  },
+  {
+   "qid": "Q247595",
+   "name": "Leinster House",
+   "langs": 30,
+   "why": "type non retenu (siège du parlement irlandais | leinster house)"
   },
   {
    "qid": "Q875645",
    "name": "Ligue gaélique",
    "langs": 29,
-   "why": "type non retenu (institution culturelle | organisation à but non lucratif)"
+   "why": "type non retenu (mouvement culturel irlandais | ligue gaélique)"
   },
   {
    "qid": "Q1067803",
@@ -466,322 +443,274 @@
    "why": "doublon de Château de Dublin"
   },
   {
-   "qid": "Q2018379",
-   "name": "Galerie nationale d'Irlande",
-   "langs": 29,
-   "why": "doublon de Bibliothèque nationale d'Irlande"
-  },
-  {
    "qid": "Q856559",
-   "name": "bibliothèque du Trinity College",
+   "name": "Bibliothèque du Trinity College",
    "langs": 27,
-   "why": "type non retenu (bibliothèque | bibliothèque académique)"
-  },
-  {
-   "qid": "Q2482",
-   "name": "John Jameson & Son",
-   "langs": 26,
-   "why": "type non retenu (marque de boisson alcoolisée | distillerie de whisky)"
+   "why": "type non retenu (bibliothèque | bibliothèque du trinity college)"
   },
   {
    "qid": "Q283785",
-   "name": "Central Bank and Financial Services Authority of Ireland",
+   "name": "Banque centrale d'Irlande",
    "langs": 25,
-   "why": "type non retenu (banque centrale)"
+   "why": "type non retenu (banque centrale | banque centrale d'irlande)"
   },
   {
    "qid": "Q1049842",
-   "name": "prison de Kilmainham",
+   "name": "Prison de Kilmainham",
    "langs": 25,
-   "why": "type non retenu (prison | ancienne prison | prison musée)"
-  },
-  {
-   "qid": "Q1860208",
-   "name": "Université nationale d'Irlande",
-   "langs": 25,
-   "why": "type non retenu (système universitaire | organisation à but non lucratif | un)"
+   "why": "type non retenu (ancienne prison | prison de kilmainham)"
   },
   {
    "qid": "Q1672840",
    "name": "Musée national d'Irlande",
    "langs": 25,
-   "why": "doublon de Bibliothèque nationale d'Irlande"
+   "why": "doublon de Galerie nationale d'Irlande"
   },
   {
    "qid": "Q1672817",
-   "name": "gouvernement de l'Irlande",
+   "name": "Gouvernement de l'Irlande",
    "langs": 24,
-   "why": "type non retenu (gouvernement)"
+   "why": "type non retenu (pouvoir exécutif de l'irlande | gouvernement de l'irlande)"
   },
   {
    "qid": "Q2328356",
    "name": "Clontarf",
    "langs": 24,
-   "why": "type non retenu (banlieue)"
-  },
-  {
-   "qid": "Q1202897",
-   "name": "Université de la ville de Dublin",
-   "langs": 24,
-   "why": "type non retenu (université publique | organisation à but non lucratif)"
+   "why": "type non retenu (ville d'irlande | clontarf)"
   },
   {
    "qid": "Q645776",
-   "name": "bataille de Dublin",
+   "name": "Bataille de Dublin",
    "langs": 23,
-   "why": "type non retenu (bataille)"
+   "why": "type non retenu (bataille de dublin)"
   },
   {
    "qid": "Q868027",
-   "name": "bataille de Clontarf",
+   "name": "Bataille de Clontarf",
    "langs": 22,
-   "why": "type non retenu (bataille)"
+   "why": "type non retenu (victoire irlandaise | bataille de clontarf)"
   },
   {
    "qid": "Q1339254",
-   "name": "poste centrale de Dublin",
+   "name": "Poste centrale de Dublin",
    "langs": 22,
-   "why": "type non retenu (bureau de poste)"
+   "why": "type non retenu (poste centrale de dublin)"
   },
   {
    "qid": "Q601162",
    "name": "Lansdowne Road",
    "langs": 21,
-   "why": "lieu disparu"
+   "why": "type non retenu (lansdowne road)"
   },
   {
    "qid": "Q2107474",
    "name": "Áras an Uachtaráin",
    "langs": 21,
-   "why": "type non retenu (bâtiment public)"
+   "why": "type non retenu (résidence officielle du président de l'irlande | áras an uac)"
   },
   {
    "qid": "Q1439960",
    "name": "Four Courts",
    "langs": 21,
-   "why": "type non retenu (structure architecturale)"
-  },
-  {
-   "qid": "Q920229",
-   "name": "Temple Bar",
-   "langs": 21,
-   "why": "type non retenu (quartier | district | région administrative)"
+   "why": "type non retenu (bâtiment | four courts)"
   },
   {
    "qid": "Q2295953",
    "name": "Foras na Gaeilge",
    "langs": 21,
-   "why": "type non retenu (agence publique | régulateur de langue)"
+   "why": "type non retenu (agence gouvernementale responsable de la promotion de la lan)"
   },
   {
    "qid": "Q144458",
    "name": "Irish Stock Exchange",
    "langs": 19,
-   "why": "type non retenu (bourse des valeurs)"
-  },
-  {
-   "qid": "Q1034624",
-   "name": "Ha'penny Bridge",
-   "langs": 19,
-   "why": "type non retenu (passerelle)"
+   "why": "type non retenu (irish stock exchange)"
   },
   {
    "qid": "Q2182478",
-   "name": "port de Dublin",
+   "name": "Port de Dublin",
    "langs": 19,
-   "why": "type non retenu (port | port maritime)"
+   "why": "type non retenu (principal port d'irlande | port de dublin)"
+  },
+  {
+   "qid": "Q1158113",
+   "name": "Dalymount Park",
+   "langs": 19,
+   "why": "relu à la main : stade"
   },
   {
    "qid": "Q1190487",
    "name": "O'Connell Street",
    "langs": 18,
-   "why": "type non retenu (route)"
-  },
-  {
-   "qid": "Q2350741",
-   "name": "colonne Nelson",
-   "langs": 18,
-   "why": "lieu disparu"
+   "why": "type non retenu (route irlandaise | o'connell street)"
   },
   {
    "qid": "Q966849",
    "name": "Sandymount",
    "langs": 18,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (sandymount est un quartier de dublin | sandymount)"
+  },
+  {
+   "qid": "Q2350741",
+   "name": "Colonne Nelson",
+   "langs": 18,
+   "why": "doublon de Spire de Dublin"
   },
   {
    "qid": "Q1317787",
    "name": "Rathfarnham",
    "langs": 17,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (ville d'irlande | rathfarnham)"
   },
   {
    "qid": "Q2543742",
-   "name": "Dublin Connolly",
+   "name": "Gare de Dublin Connolly",
    "langs": 17,
-   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun en s)"
+   "why": "type non retenu (gare ferroviaire irlandaise | gare de dublin connolly)"
   },
   {
    "qid": "Q2055328",
    "name": "Dodder",
    "langs": 17,
-   "why": "type non retenu (fleuve ou rivière)"
+   "why": "type non retenu (rivière | dodder)"
   },
   {
-   "qid": "Q1049641",
-   "name": "Castleknock",
+   "qid": "Q1542268",
+   "name": "Royal Canal",
    "langs": 17,
-   "why": "type non retenu (banlieue)"
+   "why": "type non retenu (canal de dublin | royal canal)"
   },
   {
    "qid": "Q2446861",
    "name": "Dundrum",
    "langs": 16,
-   "why": "type non retenu (banlieue)"
+   "why": "type non retenu (dundrum)"
   },
   {
    "qid": "Q1899515",
    "name": "3Arena",
    "langs": 16,
-   "why": "type non retenu (espace événementiel | train shed)"
+   "why": "type non retenu (salle de spectacles | 3arena)"
   },
   {
    "qid": "Q110587",
    "name": "Académie royale d'Irlande",
    "langs": 16,
-   "why": "type non retenu (académie des sciences | académie nationale | organisation à )"
+   "why": "type non retenu (académie royale d'irlande | académie royale d'irlande)"
   },
   {
    "qid": "Q2528857",
    "name": "Rathgar",
    "langs": 16,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (faubourg de dublin | rathgar)"
   },
   {
    "qid": "Q2658249",
-   "name": "Dublin Pearse",
+   "name": "Gare de Dublin Pearse",
    "langs": 16,
-   "why": "type non retenu (gare ferroviaire | station surélevée)"
+   "why": "type non retenu (gare ferroviaire irlandaise | gare de dublin pearse)"
   },
   {
    "qid": "Q135501",
    "name": "Grafton Street",
    "langs": 16,
-   "why": "type non retenu (route | zone piétonne)"
+   "why": "type non retenu (route irlandaise | grafton street)"
   },
   {
    "qid": "Q945154",
-   "name": "pont James Joyce",
+   "name": "Pont James Joyce",
    "langs": 16,
-   "why": "type non retenu (pont routier)"
+   "why": "doublon de Pont Samuel Beckett"
   },
   {
    "qid": "Q1798235",
-   "name": "Cathédrale Sainte-Marie de Dublin",
+   "name": "Pro-cathédrale Sainte-Marie de Dublin",
    "langs": 16,
    "why": "doublon de Spire de Dublin"
   },
   {
    "qid": "Q2377845",
-   "name": "Dublin Heuston",
+   "name": "Gare de Dublin Heuston",
    "langs": 15,
-   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun en s)"
-  },
-  {
-   "qid": "Q1542537",
-   "name": "Grand Canal",
-   "langs": 15,
-   "why": "type non retenu (canal)"
+   "why": "type non retenu (gare ferroviaire irlandaise | gare de dublin heuston)"
   },
   {
    "qid": "Q2021986",
    "name": "Glasnevin",
    "langs": 14,
-   "why": "type non retenu (quartier)"
+   "why": "type non retenu (ville | glasnevin)"
   },
   {
    "qid": "Q2343644",
    "name": "Ranelagh",
    "langs": 14,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (ranelagh)"
   },
   {
    "qid": "Q1364451",
-   "name": "archidiocèse de Dublin",
+   "name": "Archidiocèse de Dublin",
    "langs": 14,
-   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
-  },
-  {
-   "qid": "Q1124228",
-   "name": "Collège royal de chirurgie en Irlande",
-   "langs": 14,
-   "why": "type non retenu (haute école | organisation professionnelle | organisation à )"
-  },
-  {
-   "qid": "Q1766409",
-   "name": "pont d'O'Connell",
-   "langs": 14,
-   "why": "type non retenu (pont routier | pont tramway)"
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de dublin)"
   },
   {
    "qid": "Q2672384",
    "name": "Rathmines",
    "langs": 13,
-   "why": "type non retenu (banlieue)"
+   "why": "type non retenu (rathmines)"
   },
   {
    "qid": "Q1261255",
    "name": "Drumcondra",
    "langs": 13,
-   "why": "type non retenu (banlieue)"
+   "why": "type non retenu (drumcondra)"
   },
   {
    "qid": "Q639941",
    "name": "Ballyboden",
    "langs": 13,
-   "why": "type non retenu (townland)"
+   "why": "type non retenu (ballyboden)"
   },
   {
    "qid": "Q2092179",
    "name": "Finglas",
    "langs": 13,
-   "why": "type non retenu (banlieue)"
-  },
-  {
-   "qid": "Q3098071",
-   "name": "Institut de technologie de Dublin",
-   "langs": 13,
-   "why": "type non retenu (institutes of technology in ireland | éditeur en accès libre)"
-  },
-  {
-   "qid": "Q2319266",
-   "name": "Guinness",
-   "langs": 13,
-   "why": "type non retenu (brasserie)"
+   "why": "type non retenu (finglas)"
   },
   {
    "qid": "Q893125",
    "name": "Booterstown",
    "langs": 12,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (booterstown)"
+  },
+  {
+   "qid": "Q585698",
+   "name": "Gaiety Theatre",
+   "langs": 12,
+   "why": "type non retenu (gaiety theatre)"
   },
   {
    "qid": "Q2662776",
    "name": "Chambres du Parlement irlandais",
    "langs": 12,
-   "why": "type non retenu (bâtiment)"
+   "why": "type non retenu (chambres du parlement irlandais)"
+  },
+  {
+   "qid": "Q261012",
+   "name": "Guinness Storehouse",
+   "langs": 12,
+   "why": "type non retenu (guinness storehouse)"
   },
   {
    "qid": "Q3776296",
    "name": "Donnybrook",
    "langs": 12,
-   "why": "type non retenu (établissement humain)"
+   "why": "type non retenu (quartier de dublin | donnybrook)"
   },
   {
    "qid": "Q3545012",
    "name": "Farmleigh",
    "langs": 12,
-   "why": "type non retenu (structure architecturale | organisation)"
+   "why": "type non retenu (maison | farmleigh)"
   }
  ]
 }

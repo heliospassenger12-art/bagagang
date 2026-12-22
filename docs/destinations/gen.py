@@ -92,6 +92,11 @@ REJECTED_NAMES = {
     'Palau Sant Jordi': 'salle de sport',
     'Cités du modernisme de Berlin': 'six ensembles de logements dispersés',
     'Canal du Danube': 'cours d’eau',
+    'Conseil nordique': 'organisation, pas un lieu à visiter',
+    'Monument à Staline': 'détruit en 1962',
+    'Circuit du parc de Monsanto': 'ancien circuit automobile',
+    'Croke Park': 'stade',
+    'Dalymount Park': 'stade',
 }
 
 THEMES = {

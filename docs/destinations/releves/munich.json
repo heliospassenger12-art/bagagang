@@ -27,10 +27,10 @@
    "lon": 11.54667,
    "langs": 55,
    "stars": 4,
-   "type": "stade olympique | stade de football | terrain de jeu | stade",
+   "type": "stade allemand | stade olympique de munich",
    "wikidataDescription": "stade allemand",
    "frwiki": "Stade olympique de Munich",
-   "image": "Blick vom Olympiaberg auf das Olympiastadion.jpg",
+   "image": "Olympiastadion Muenchen.jpg",
    "description": "Le stade olympique de Munich (en allemand : Olympiastadion München) est un stade situé à Munich en Allemagne. Se trouvant dans le Parc olympique de Munich au nord de la ville, il a été construit pour accueillir les Jeux olympiques d'été de 1972.",
    "textFrom": "wikipedia"
   },
@@ -46,29 +46,30 @@
    "lon": 11.58333,
    "langs": 53,
    "stars": 3,
-   "type": "musée national | musée des technologies | musée scientifique",
+   "type": "musée | deutsches museum",
    "wikidataDescription": "musée en Allemagne à Munich",
    "frwiki": "Deutsches Museum",
-   "image": "Deutsches Museum Portrait 4.jpg",
+   "image": "Museumsinsel München.jpg",
    "description": "Le Deutsches Museum est l'un des plus grands musées des sciences et de la technique au monde. Son bâtiment principal se situe à Munich, sur une île de l'Isar. Le musée accueille chaque année plus de 1,5 million de visiteurs.",
    "textFrom": "wikipedia"
   },
   {
    "qid": "Q131631",
-   "name": "Château Nymphenburg",
-   "kind": "museum",
+   "name": "Château de Nymphenburg",
+   "kind": "monument",
    "themes": [
-    "museums",
-    "history"
+    "monuments",
+    "history",
+    "photo"
    ],
-   "lat": 48.15806,
-   "lon": 11.50361,
+   "lat": 48.15822,
+   "lon": 11.50331,
    "langs": 51,
    "stars": 3,
-   "type": "résidence d'été | ensemble partie de l'héritage culturel | musée | château | secular building | rue",
+   "type": "palais baroque | château de nymphenburg",
    "wikidataDescription": "palais baroque à Munich, Bavière, sud de l'Allemagne",
    "frwiki": "Château de Nymphenburg",
-   "image": "Schloss Nymphenburg, Weitwinkelansicht.jpg",
+   "image": "Image-Schloss Nymphenburg Munich CC.jpg",
    "description": "Le château de Nymphenburg situé à Munich en Allemagne (en allemand : Schloss Nymphenburg ; littéralement, le « château des Nymphes »), parfois francisé château de Nymphenbourg, plus rarement château de Nymphembourg, était la résidence d’été des…",
    "textFrom": "wikipedia"
   },
@@ -80,11 +81,11 @@
     "museums",
     "art"
    ],
-   "lat": 48.14829,
-   "lon": 11.56999,
+   "lat": 48.14833,
+   "lon": 11.57,
    "langs": 46,
    "stars": 3,
-   "type": "musée d'art | musée national",
+   "type": "musée d'art | alte pinakothek",
    "wikidataDescription": "musée d'art à Munich",
    "frwiki": "Alte Pinakothek",
    "image": "Alte Pinakothek.JPG",
@@ -99,34 +100,15 @@
     "monuments",
     "history"
    ],
-   "lat": 48.13858,
-   "lon": 11.57362,
+   "lat": 48.13861,
+   "lon": 11.57389,
    "langs": 44,
    "stars": 3,
-   "type": "cathédrale catholique | église paroissiale catholique",
+   "type": "édifice religieux allemand | cathédrale notre-dame de munich",
    "wikidataDescription": "édifice religieux allemand",
    "frwiki": "Cathédrale Notre-Dame de Munich",
-   "image": "Frauenkirche Munich - View from Peterskirche Tower.jpg",
+   "image": "Frauenkirche Munich - View from Peterskirche Tower2.jpg",
    "description": "La cathédrale Notre-Dame de Munich (Dom zu Unserer Lieben Frau ou plus couramment Frauenkirche en allemand) est la plus grande église de Munich, capitale de la Bavière.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q260223",
-   "name": "Englischer Garten",
-   "kind": "park",
-   "themes": [
-    "nature",
-    "family"
-   ],
-   "lat": 48.15278,
-   "lon": 11.59194,
-   "langs": 42,
-   "stars": 3,
-   "type": "parc",
-   "wikidataDescription": "espace vert public à Munich",
-   "frwiki": "Englischer Garten",
-   "image": "Aerial image of Englischer Garten in Munich (view from the southwest).jpg",
-   "description": "L’Englischer Garten (« le Jardin anglais » en français) est un grand espace vert de près de 375 hectares situé dans la partie nord-est de Munich, dans le quartier de Schwabing.",
    "textFrom": "wikipedia"
   },
   {
@@ -135,16 +117,16 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
-   "lat": 48.14656,
-   "lon": 11.56582,
+   "lat": 48.14639,
+   "lon": 11.56583,
    "langs": 39,
    "stars": 3,
-   "type": "musée national | glyptothèque | musée d'art | monument du patrimoine architectural",
+   "type": "musée | glyptothèque de munich",
    "wikidataDescription": "musée en Allemagne",
    "frwiki": "Glyptothèque de Munich",
-   "image": "Glyptothek München, April 2023.jpg",
+   "image": "Glyptothek in München in 2013.jpg",
    "description": "La glyptothèque de Munich est un des musées de Munich, en Bavière.",
    "textFrom": "wikipedia"
   },
@@ -161,51 +143,11 @@
    "lon": 11.57528,
    "langs": 39,
    "stars": 3,
-   "type": "place | zone piétonne | rue",
+   "type": "place de munich | marienplatz",
    "wikidataDescription": "place de Munich, Allemagne",
    "frwiki": "Marienplatz",
-   "image": "Marienplatz und Rathaus München.jpg",
+   "image": "Rathaus and Marienplatz from Peterskirche - August 2006.jpg",
    "description": "La Marienplatz (« place Sainte-Marie » en français) est la place la plus célèbre du centre de Munich fondée en 1158. Elle s'appelait à l'origine Schrannen.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q414052",
-   "name": "Académie des beaux-arts de Munich",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.1532,
-   "lon": 11.58031,
-   "langs": 34,
-   "stars": 3,
-   "type": "académie des beaux-arts",
-   "wikidataDescription": "",
-   "frwiki": "Académie des beaux-arts de Munich",
-   "image": "Akademie Muenchen2.JPG",
-   "description": "L'académie des beaux-arts de Munich (en allemand : Akademie der Bildenden Künste München, ABKM), connue également sous le nom d’académie de Munich, a été fondée en 1808 par Maximilien Ier de Bavière à Munich sous le nom d'« Académie royale des beaux-arts »…",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q686548",
-   "name": "Résidence de Munich",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.14105,
-   "lon": 11.57871,
-   "langs": 29,
-   "stars": 2,
-   "type": "château | palais royal",
-   "wikidataDescription": "bâtiment de Munich, Haute-Bavière, Allemagne",
-   "frwiki": "Résidence de Munich",
-   "image": "Münchner Residenz 2014-08-02 Pano.jpg",
-   "description": "La résidence de Munich, appelée aussi palais de la Résidence (en allemand : Münchner Residenz), était le château des ducs, princes-électeurs et rois de Bavière de la famille de Wittelsbach, au cœur de Munich.",
    "textFrom": "wikipedia"
   },
   {
@@ -216,14 +158,14 @@
     "museums",
     "history"
    ],
-   "lat": 48.17667,
-   "lon": 11.55917,
+   "lat": 48.1765,
+   "lon": 11.5591,
    "langs": 27,
    "stars": 2,
-   "type": "musée de l'automobile | musée consacré à une entreprise",
+   "type": "musée | musée bmw",
    "wikidataDescription": "musée en Allemagne",
    "frwiki": "Musée BMW",
-   "image": "Museo BMW, Múnich, Alemania 2012-04-28, DD 01.JPG",
+   "image": "Musée BMW 004.jpg",
    "description": "Le musée BMW est un musée du constructeur automobile allemand BMW. Il est inauguré en 1973, voisin du Parc olympique de Munich en Bavière, sur le site industriel et siège historique de la marque fondée en 1917 par Gustav Otto et Karl Rapp.",
    "textFrom": "wikipedia"
   },
@@ -238,9 +180,9 @@
    ],
    "lat": 48.1333,
    "lon": 11.55,
-   "langs": 25,
+   "langs": 26,
    "stars": 2,
-   "type": "place",
+   "type": "place de munich | theresienwiese",
    "wikidataDescription": "place de Munich, Allemagne",
    "frwiki": "Theresienwiese",
    "image": "005 Theresienwiese.jpg",
@@ -255,35 +197,34 @@
     "monuments",
     "history"
    ],
-   "lat": 48.14194,
-   "lon": 11.57639,
+   "lat": 48.1419,
+   "lon": 11.5764,
    "langs": 25,
    "stars": 2,
-   "type": "église catholique",
+   "type": "église allemande de munich | église des théatins",
    "wikidataDescription": "église allemande de Munich",
    "frwiki": "Église des Théatins",
-   "image": "Exterior of Theatinerkirche, Munich.jpg",
+   "image": "2019-03-04-Kirche-am-Odeonsplatz.jpg",
    "description": "L'église des Théatins (Theatinerkirche) est un édifice religieux catholique sis sur la place de l'Odéon, à côté du Palais Moy, au cœur de la ville de Munich en Bavière (Allemagne).",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q707669",
-   "name": "Bavaria",
+   "qid": "Q681931",
+   "name": "Bayerische Staatsoper",
    "kind": "monument",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "localCulture",
+    "monuments"
    ],
-   "lat": 48.13069,
-   "lon": 11.54579,
+   "lat": 48.1396,
+   "lon": 11.5793,
    "langs": 23,
    "stars": 2,
-   "type": "statue colossale",
-   "wikidataDescription": "",
-   "frwiki": "Bavaria (statue)",
-   "image": "Bavaria statue in Munich.JPG",
-   "description": "La Bavaria (mot latin désignant la Bavière) est une allégorie féminine de la Bavière. Elle en est également la sainte patronne.",
+   "type": "maison d'opéra et de ballet | bayerische staatsoper",
+   "wikidataDescription": "maison d'opéra et de ballet à Munich, Allemagne",
+   "frwiki": "Bayerische Staatsoper",
+   "image": "Nationaltheater Muenchen.jpg",
+   "description": "Le Bayerische Staatsoper (Opéra d’État de Bavière) est une maison d’opéra et de ballet située à Munich. C'est l’un des plus prestigieux opéras du monde.",
    "textFrom": "wikipedia"
   },
   {
@@ -294,11 +235,11 @@
     "monuments",
     "history"
    ],
-   "lat": 48.13521,
-   "lon": 11.56951,
+   "lat": 48.1351,
+   "lon": 11.5695,
    "langs": 22,
    "stars": 2,
-   "type": "église de succursale | église",
+   "type": "église allemande de munich | église saint-jean-népomucène de munich",
    "wikidataDescription": "église allemande de Munich",
    "frwiki": "Église Saint-Jean-Népomucène de Munich",
    "image": "St. Nepomuk retusche.jpg",
@@ -314,11 +255,11 @@
     "history",
     "photo"
    ],
-   "lat": 48.14166,
-   "lon": 11.57726,
+   "lat": 48.14139,
+   "lon": 11.57722,
    "langs": 21,
    "stars": 2,
-   "type": "loggia",
+   "type": "loggia de munich | feldherrnhalle",
    "wikidataDescription": "loggia de Munich",
    "frwiki": "Feldherrnhalle",
    "image": "Feldherrnhalle München.jpg",
@@ -331,13 +272,13 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
    "lat": 48.14411,
    "lon": 11.58594,
    "langs": 21,
    "stars": 2,
-   "type": "musée d'art",
+   "type": "musée allemand | haus der kunst",
    "wikidataDescription": "musée allemand situé à Munich",
    "frwiki": "Haus der Kunst",
    "image": "Haus der Kunst - Munich - 2013.jpg",
@@ -356,10 +297,10 @@
    "lon": 11.591,
    "langs": 21,
    "stars": 2,
-   "type": "musée d'histoire culturelle | musée du land",
+   "type": "musée | musée national bavarois",
    "wikidataDescription": "musée à Munich en Bavière",
    "frwiki": "Musée national bavarois",
-   "image": "Mueprinzregstrbnatmus20012018c85.jpg",
+   "image": "Bayerisches Nationalmuseum Muenchen-1.jpg",
    "description": "Le Musée national bavarois (en allemand : Bayerisches Nationalmuseum) est un musée, fondé en 1855, situé sur la Prinzregentenstrasse à Munich en Bavière. Il abrite des salles d’exposition totalisant environ 13 000 mètres carrés sur trois étages.",
    "textFrom": "wikipedia"
   },
@@ -376,10 +317,10 @@
    "lon": 11.5775,
    "langs": 20,
    "stars": 2,
-   "type": "place | ensemble partie de l'héritage culturel | rue",
+   "type": "place de munich | odeonsplatz",
    "wikidataDescription": "place de Munich, Allemagne",
    "frwiki": "Odeonsplatz",
-   "image": "Odeonsplatz Pano.jpg",
+   "image": "Odeonsplatz, Múnich, Alemania, 2013-02-03, DD 02.JPG",
    "description": "L'Odeonsplatz (place de l'Odéon en français) est une place de la ville de Munich en Allemagne. Elle marque la fin sud de la Ludwigstraße et se situe dans l'alignement Siegestor, Ludwigstraße, Odeonsplatz.",
    "textFrom": "wikipedia"
   },
@@ -392,10 +333,10 @@
     "family"
    ],
    "lat": 48.17,
-   "lon": 11.55167,
+   "lon": 11.5517,
    "langs": 20,
    "stars": 2,
-   "type": "parc olympique | ensemble partie de l'héritage culturel | parc",
+   "type": "parc olympique | parc olympique de munich",
    "wikidataDescription": "parc olympique à Munich, en Allemagne",
    "frwiki": "Parc olympique de Munich",
    "image": "München - Olympische Bauten.jpg",
@@ -411,14 +352,14 @@
     "history",
     "photo"
    ],
-   "lat": 48.15235,
-   "lon": 11.58214,
+   "lat": 48.15236,
+   "lon": 11.58215,
    "langs": 20,
    "stars": 2,
-   "type": "arc de triomphe",
+   "type": "arc de triomphe | siegestor",
    "wikidataDescription": "arc de Triomphe à Munich",
    "frwiki": "Siegestor",
-   "image": "Siegestor bei Nacht.JPG",
+   "image": "Siegestor Munich at Dusk.JPG",
    "description": "La Siegestor (littéralement porte de la victoire) est un arc de triomphe qui se trouve à Munich en Allemagne. Il se trouve entre l'université et la Ohmstraße, au croisement de la Leopoldstraße et de la Ludwigstraße.",
    "textFrom": "wikipedia"
   },
@@ -431,73 +372,71 @@
     "history",
     "photo"
    ],
-   "lat": 48.13778,
-   "lon": 11.57972,
+   "lat": 48.1375,
+   "lon": 11.5797,
    "langs": 19,
    "stars": 2,
-   "type": "bierpalast",
+   "type": "palais de la bière | hofbräuhaus am platzl",
    "wikidataDescription": "Palais de la Bière, dans le centre de Munich en Bavière, en Allemagne",
    "frwiki": "Hofbräuhaus am Platzl",
-   "image": "2023-02-03 Hofbräuhaus am Platzl 07.jpg",
+   "image": "2361 - München - Hofbräuhaus.JPG",
    "description": "La Hofbräuhaus am Platzl est un célèbre Palais de la Bière (Bierpalast) traditionnel et institutionnel allemand du XVIe siècle, du centre-ville historique de Munich, capitale de la Bavière.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q260660",
-   "name": "Isartor",
-   "kind": "monument",
+   "qid": "Q707673",
+   "name": "Hofgarten de Munich",
+   "kind": "park",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "nature",
+    "family"
    ],
-   "lat": 48.1351,
-   "lon": 11.5817,
+   "lat": 48.14278,
+   "lon": 11.58,
    "langs": 19,
    "stars": 2,
-   "type": "tour-porche | porte de ville",
-   "wikidataDescription": "bâtiment de Haute-Bavière, en Allemagne",
-   "frwiki": "Isartor",
-   "image": "Isartor München, ohne Autos.jpg",
-   "description": "L'Isartor est une porte à l'est de la ville historique de Munich qui héberge le Valentin-Musäum.",
+   "type": "parc baroque de munich | hofgarten de munich",
+   "wikidataDescription": "parc baroque de Munich",
+   "frwiki": "Hofgarten de Munich",
+   "image": "Aerial image of the Hofgarten München (view from the southeast).jpg",
+   "description": "Le Hofgarten (Jardin de Cour) est un parc baroque de Munich, faisant partie de la résidence de Munich et se trouvant directement dans le prolongement de l'Englischer Garten.",
    "textFrom": "wikipedia"
   },
   {
    "qid": "Q686629",
    "name": "Viktualienmarkt",
-   "kind": "monument",
+   "kind": "market",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "markets",
+    "localFood"
    ],
    "lat": 48.1353,
    "lon": 11.5761,
    "langs": 19,
    "stars": 2,
-   "type": "place | marché | zone piétonne | rue",
+   "type": "marché de nourriture quotidien et place | viktualienmarkt",
    "wikidataDescription": "marché de nourriture quotidien et place au centre de Munich en Allemagne.",
    "frwiki": "Viktualienmarkt",
-   "image": "Viki-Markt.Maibaum.JPG",
+   "image": "Logo Viktualienmarkt München.jpg",
    "description": "Le Viktualienmarkt est un marché alimentaire journalier et une place au centre de Munich (Bavière), en Allemagne. Le Viktualienmarkt s'est développé à partir d'un marché pour les agriculteurs et est devenu un marché populaire pour les gourmets.",
    "textFrom": "wikipedia"
   },
   {
    "qid": "Q264691",
    "name": "Zoo de Munich",
-   "kind": "park",
+   "kind": "experience",
    "themes": [
-    "nature",
-    "family"
+    "family",
+    "nature"
    ],
-   "lat": 48.09722,
-   "lon": 11.55417,
+   "lat": 48.09934,
+   "lon": 11.55796,
    "langs": 19,
    "stars": 2,
-   "type": "géozoo | parc de vision",
+   "type": "parc zoologique allemand | zoo de munich",
    "wikidataDescription": "parc zoologique allemand",
    "frwiki": "Zoo de Munich",
-   "image": "Hellabrunn elefantenhaus.jpg",
+   "image": "Elefantenhaus Tierpark Hellabrunn Muenchen-6.jpg",
    "description": "Le zoo de Munich (en allemand : Tierpark Hellabrunn) est un parc zoologique allemand situé en Bavière, à Munich. Présentant ses animaux dans un ordre géographique, non systématique, c'est aussi le plus vieux « géozoo » dans le monde.",
    "textFrom": "wikipedia"
   },
@@ -509,14 +448,14 @@
     "museums",
     "art"
    ],
-   "lat": 48.14694,
-   "lon": 11.56361,
+   "lat": 48.15,
+   "lon": 11.575,
    "langs": 18,
    "stars": 2,
-   "type": "musée d'art | bâtiment de musée",
+   "type": "musée d'art de munich | lenbachhaus",
    "wikidataDescription": "musée d'art de Munich",
    "frwiki": "Lenbachhaus",
-   "image": "Lenbachhaus, 2023.jpg",
+   "image": "2008 Lenbachhaus Eingang.JPG",
    "description": "La Lenbachhaus (Städtische Galerie im Lenbachhaus), à Munich en Allemagne, est un musée municipal situé dans une maison de style florentin, ancienne propriété du peintre allemand Franz von Lenbach construite en 1887 et 1891.",
    "textFrom": "wikipedia"
   },
@@ -526,192 +465,221 @@
    "kind": "museum",
    "themes": [
     "museums",
-    "art"
+    "history"
    ],
-   "lat": 48.1481,
-   "lon": 11.5742,
+   "lat": 48.14806,
+   "lon": 11.57417,
    "langs": 18,
    "stars": 2,
-   "type": "musée d'art",
+   "type": "musée | museum brandhorst",
    "wikidataDescription": "musée en Allemagne",
    "frwiki": "Museum Brandhorst",
-   "image": "Museum Brandhorst München, südwestliche Seite-7625.jpg",
+   "image": "Museum Brandhorst Muenchen 2008-12-28-4.jpg",
    "description": "Le Museum Brandhorst est un musée situé à Munich (Kunstareal) en Allemagne, ouvert depuis le 21 mai 2009. Il présente environ 200 pièces de la collection d’art moderne des héritiers du trust Henkel Udo et Anette Brandhorst.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q48849",
-   "name": "Olympiahalle",
+   "qid": "Q707981",
+   "name": "Collections d'Antiquités de l'État bavarois",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.14519,
+   "lon": 11.56493,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée | collections d'antiquités de l'état bavarois",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Collections d'Antiquités de l'État bavarois",
+   "image": "Staatliche Antikensammlungen München.jpg",
+   "description": "Les Collections d'Antiquités de l'État bavarois (en allemand : Staatliche Antikensammlungen) sont un musée de Munich, consacré aux antiquités grecques, romaines et étrusques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q561084",
+   "name": "Königsplatz",
    "kind": "monument",
    "themes": [
     "monuments",
     "history",
     "photo"
    ],
-   "lat": 48.175,
-   "lon": 11.55,
-   "langs": 18,
+   "lat": 48.1869,
+   "lon": 11.565,
+   "langs": 16,
    "stars": 2,
-   "type": "salle de spectacles polyvalente",
-   "wikidataDescription": "salle omnisports à Munich",
-   "frwiki": "Olympiahalle",
-   "image": "Olympia München (1972) Eingang Olympiahalle.JPG",
-   "description": "L'Olympiahalle est une salle multifonctionnelle de Munich en Allemagne. Elle est située dans le parc olympique, près du stade olympique. L’arène est utilisée pour des concerts, des événements sportifs, des expositions ou des foires commerciales.",
+   "type": "place de munich | königsplatz",
+   "wikidataDescription": "place de Munich, Allemagne",
+   "frwiki": "Königsplatz",
+   "image": "Koenigsplatz.jpg",
+   "description": "La Königsplatz (en français « place Royale ») est une place de Munich située dans le Maxvorstadt, formant avec la Brienner Straße un des ensembles architecturaux les plus prestigieux de la ville.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q599148",
-   "name": "Olympiaturm",
-   "kind": "viewpoint",
+   "qid": "Q321485",
+   "name": "Église Saint-Luc de Munich",
+   "kind": "church",
    "themes": [
-    "viewpoints",
-    "photo"
+    "monuments",
+    "history"
    ],
-   "lat": 48.17446,
-   "lon": 11.55424,
-   "langs": 18,
+   "lat": 48.1352,
+   "lon": 11.5874,
+   "langs": 15,
    "stars": 2,
-   "type": "tour de télévision | tour d'observation",
-   "wikidataDescription": "",
-   "frwiki": "Olympiaturm",
-   "image": "München - Olympiaturm 3.JPG",
-   "description": "Olympiaturm, est une tour autoportante de radio-télévision, située à Munich, dans le village olympique, culminant à 291 m de hauteur, dont le poids est de 52 500 tonnes.",
+   "type": "église allemande de munich | église saint-luc de munich",
+   "wikidataDescription": "église allemande de Munich",
+   "frwiki": "Église Saint-Luc de Munich",
+   "image": "Aerial image of St. Luke's Church, Munich (view from the east).jpg",
+   "description": "L’église Saint-Luc (en allemand : St. Lukas ou Lukaskirche) est la plus grande église protestante de Munich, dans le sud de l’Allemagne. Elle a été construite en 1893–96, par Albert Schmidt.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q707679",
-   "name": "Théâtre national",
+   "qid": "Q504642",
+   "name": "Ange de la paix",
    "kind": "monument",
    "themes": [
-    "localCulture",
-    "monuments"
+    "monuments",
+    "history",
+    "photo"
    ],
-   "lat": 48.13972,
-   "lon": 11.57889,
-   "langs": 18,
+   "lat": 48.1414,
+   "lon": 11.5969,
+   "langs": 14,
    "stars": 2,
-   "type": "opéra",
-   "wikidataDescription": "bâtiment de Haute-Bavière, Allemagne",
-   "frwiki": "Théâtre national (Munich)",
-   "image": "Nationaltheater Munich.jpg",
-   "description": "Le Théâtre national (Nationaltheater) à Munich est le lieu de résidence du Bayerische Staatsoper (Opéra d'État de Bavière) et du Ballet d'État de Bavière.",
+   "type": "monument | ange de la paix",
+   "wikidataDescription": "monument à Munich",
+   "frwiki": "Ange de la paix (Munich)",
+   "image": "Muenchen- Friedensenangel.JPG",
+   "description": "L'Ange de la Paix (en allemand : Friedensengel) est un monument situé dans le quartier munichois de Bogenhausen. Il a été conçu par Heinrich Düll, Georg Pezold et Max Heilmaier.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q707660",
+   "name": "Jardin botanique de Munich",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.16313,
+   "lon": 11.49995,
+   "langs": 14,
+   "stars": 2,
+   "type": "jardin | jardin botanique de munich",
+   "wikidataDescription": "jardin en Allemagne",
+   "frwiki": "Jardin botanique de Munich",
+   "image": "Aerial image of the Botanical Garden Munich-Nymphenburg (view from the west).jpg",
+   "description": "Le Jardin botanique de Munich (en allemand : Botanischer Garten München-Nymphenburg) est un jardin botanique et arboretum situé à Munich, en Bavière, au 65 Menzinger Straße. Il est situé au nord du parc du château de Nymphenburg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q438199",
+   "name": "Ancien cimetière du Sud",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.12727,
+   "lon": 11.56488,
+   "langs": 12,
+   "stars": 2,
+   "type": "cimetière allemand | ancien cimetière du sud",
+   "wikidataDescription": "cimetière allemand",
+   "frwiki": "Ancien cimetière du Sud",
+   "image": "Grabdenkmäler auf dem Münchner Südfriedhof 70.jpg",
+   "description": "L'ancien cimetière du Sud (Alter Südfriedhof) est un cimetière de Munich (Allemagne), ainsi nommé depuis la création en 1977 d'un nouveau cimetière au sud de la ville.",
    "textFrom": "wikipedia"
   }
  ],
  "rejected": [
   {
-   "qid": "Q15789",
-   "name": "Bayern Munich",
-   "langs": 116,
-   "why": "type non retenu (club sportif | club de football)"
-  },
-  {
    "qid": "Q26678",
    "name": "Groupe BMW",
    "langs": 110,
-   "why": "type non retenu (entreprise | constructeur automobile | constructeur motocycl)"
+   "why": "type non retenu (groupe automobile allemand | groupe bmw)"
   },
   {
    "qid": "Q102400",
    "name": "Oktoberfest",
    "langs": 76,
-   "why": "type non retenu (festival folklorique)"
-  },
-  {
-   "qid": "Q55044",
-   "name": "Université Louis-et-Maximilien de Munich",
-   "langs": 76,
-   "why": "type non retenu (université de recherche publique | université pluridisciplin)"
+   "why": "type non retenu (fête populaire connue | oktoberfest)"
   },
   {
    "qid": "Q10562",
-   "name": "Haute-Bavière",
+   "name": "District de Haute-Bavière",
    "langs": 71,
-   "why": "type non retenu (district | bezirk)"
+   "why": "type non retenu (une des sept circonscriptions de la bavière | district de ha)"
   },
   {
    "qid": "Q150793",
    "name": "Sturmabteilung",
    "langs": 68,
-   "why": "type non retenu (organisation paramilitaire | organisation politique | tendan)"
-  },
-  {
-   "qid": "Q157808",
-   "name": "université de technologie de Munich",
-   "langs": 66,
-   "why": "type non retenu (institut de technologie | université de recherche publique |)"
+   "why": "type non retenu (organisation paramilitaire du parti nazi | sturmabteilung)"
   },
   {
    "qid": "Q36749",
-   "name": "putsch de la Brasserie",
+   "name": "Putsch de la Brasserie",
    "langs": 64,
-   "why": "type non retenu (tentative de coup d'état)"
-  },
-  {
-   "qid": "Q154195",
-   "name": "royaume de Bavière",
-   "langs": 64,
-   "why": "type non retenu (état historique | état de la confédération du rhin | royaume)"
+   "why": "type non retenu (coup d'état raté d'adolf hitler | putsch de la brasserie)"
   },
   {
    "qid": "Q229007",
-   "name": "prise d'otages des Jeux olympiques de Munich",
+   "name": "Prise d'otages des Jeux olympiques de Munich",
    "langs": 59,
-   "why": "type non retenu (tuerie de masse | prise d'otage | attaque terroriste)"
-  },
-  {
-   "qid": "Q131603",
-   "name": "TSV Munich 1860",
-   "langs": 58,
-   "why": "type non retenu (club de football | organisation à but non lucratif)"
+   "why": "type non retenu (prise d'otages et attaque terroriste | prise d'otages des je)"
   },
   {
    "qid": "Q58738",
    "name": "République des conseils de Bavière",
    "langs": 50,
-   "why": "type non retenu (état autoproclamé | état historique avec reconnaissance limi)"
+   "why": "type non retenu (gouvernement insurrectionnel bavarois d'inspiration communis)"
   },
   {
    "qid": "Q487292",
    "name": "Allianz",
    "langs": 48,
-   "why": "type non retenu (compagnie d'assurances | société anonyme avec appel public à)"
+   "why": "type non retenu (groupe d'assurances européen | allianz)"
   },
   {
    "qid": "Q160229",
    "name": "Telefónica",
    "langs": 45,
-   "why": "type non retenu (société anonyme avec appel public à l'épargne | entreprise |)"
+   "why": "type non retenu (entreprise multinationale espagnole de télécommunications | )"
   },
   {
-   "qid": "Q158085",
-   "name": "Société Max-Planck pour le développement des sciences",
-   "langs": 44,
-   "why": "type non retenu (établissement public à caractère scientifique et technologiq)"
+   "qid": "Q260223",
+   "name": "Englischer Garten",
+   "langs": 42,
+   "why": "type non retenu (espace vert public | englischer garten)"
   },
   {
    "qid": "Q25980145",
-   "name": "fusillade du 22 juillet 2016 à Munich",
+   "name": "Fusillade du 22 juillet 2016 à Munich",
    "langs": 42,
-   "why": "type non retenu (fusillade de masse | crime de haine | terrorisme de droite |)"
+   "why": "type non retenu (fusillade du 22 juillet 2016 à munich)"
   },
   {
    "qid": "Q267408",
    "name": "Unterföhring",
    "langs": 41,
-   "why": "type non retenu (commune non-urbaine d'allemagne)"
+   "why": "type non retenu (commune allemande | unterföhring)"
   },
   {
    "qid": "Q565507",
    "name": "Conférence de Munich sur la sécurité",
    "langs": 38,
-   "why": "type non retenu (événement annuel | série de conférences)"
+   "why": "doublon de Glyptothèque de Munich"
   },
   {
    "qid": "Q256507",
    "name": "Bayerische Staatsbibliothek",
    "langs": 37,
-   "why": "type non retenu (universal library | bibliothèque de recherche | bibliothèque)"
+   "why": "type non retenu (bibliothèque d'état de bavière | bayerische staatsbibliothek)"
   },
   {
    "qid": "Q170152",
@@ -720,58 +688,58 @@
    "why": "doublon de Alte Pinakothek"
   },
   {
+   "qid": "Q414052",
+   "name": "Académie des beaux-arts de Munich",
+   "langs": 34,
+   "why": "type non retenu (académie des beaux-arts de munich)"
+  },
+  {
    "qid": "Q152979",
    "name": "Nouvel hôtel de ville de Munich",
    "langs": 31,
-   "why": "doublon de Cathédrale Notre-Dame de Munich"
+   "why": "type non retenu (bâtiment de haute-bavière | nouvel hôtel de ville de munich)"
   },
   {
    "qid": "Q161057",
    "name": "Fraunhofer-Gesellschaft",
    "langs": 30,
-   "why": "type non retenu (société scientifique | organisation à but non lucratif)"
+   "why": "type non retenu (institut allemand de recherche spécialisé | fraunhofer-gesel)"
   },
   {
    "qid": "Q254647",
-   "name": "München Hbf",
+   "name": "Gare centrale de Munich",
    "langs": 30,
-   "why": "type non retenu (gare centrale | gare ferroviaire en cul-de-sac | station de )"
+   "why": "type non retenu (gare ferroviaire allemande | gare centrale de munich)"
   },
   {
-   "qid": "Q160007",
-   "name": "athlétisme aux Jeux olympiques d'été de 1972",
+   "qid": "Q686548",
+   "name": "Résidence de Munich",
    "langs": 29,
-   "why": "type non retenu (discipline sportive olympique)"
+   "why": "type non retenu (bâtiment de munich | résidence de munich)"
   },
   {
    "qid": "Q219133",
-   "name": "archidiocèse de Munich et Freising",
+   "name": "Archidiocèse de Munich et Freising",
    "langs": 28,
-   "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+   "why": "type non retenu (archidiocèse catholique romain | archidiocèse de munich et f)"
   },
   {
    "qid": "Q278637",
    "name": "Bayerischer Rundfunk",
    "langs": 28,
-   "why": "type non retenu (german public state broadcaster | organisation de vérificati)"
+   "why": "type non retenu (radio-télévision publique bavaroise | bayerischer rundfunk)"
   },
   {
    "qid": "Q684415",
    "name": "Académie bavaroise des sciences",
    "langs": 28,
-   "why": "type non retenu (académie des sciences | maison d'édition de livres | organis)"
-  },
-  {
-   "qid": "Q256524",
-   "name": "S-Bahn de Munich",
-   "langs": 26,
-   "why": "type non retenu (s-bahn)"
+   "why": "type non retenu (académie bavaroise des sciences)"
   },
   {
    "qid": "Q699614",
    "name": "BMW Welt",
    "langs": 26,
-   "why": "doublon de Musée BMW"
+   "why": "type non retenu (bâtiment de milbertshofen-am hart | bmw welt)"
   },
   {
    "qid": "Q526963",
@@ -781,51 +749,33 @@
   },
   {
    "qid": "Q299617",
-   "name": "Open de Munich",
+   "name": "Tournoi de tennis de Munich",
    "langs": 24,
-   "why": "type non retenu (tournoi de tennis récurrent)"
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de munich)"
   },
   {
    "qid": "Q11207",
    "name": "Arri",
    "langs": 24,
-   "why": "type non retenu (entreprise | marque | fabricant d'appareils photographiques)"
+   "why": "type non retenu (marque allemande de matériel de cinéma créée par august arno)"
   },
   {
    "qid": "Q819575",
-   "name": "maison brune",
+   "name": "Maison brune",
    "langs": 24,
-   "why": "lieu disparu"
-  },
-  {
-   "qid": "Q639746",
-   "name": "boxe aux Jeux olympiques d'été de 1972",
-   "langs": 24,
-   "why": "type non retenu (discipline sportive olympique)"
-  },
-  {
-   "qid": "Q552033",
-   "name": "Bayern-München",
-   "langs": 24,
-   "why": "type non retenu (duché | état historique)"
-  },
-  {
-   "qid": "Q681931",
-   "name": "Bayerische Staatsoper",
-   "langs": 23,
-   "why": "type non retenu (compagnie d'opéra)"
+   "why": "type non retenu (bâtiment de maxvorstadt | maison brune)"
   },
   {
    "qid": "Q641439",
    "name": "Landtag de Bavière",
    "langs": 23,
-   "why": "type non retenu (landtag | parlement monocaméral)"
+   "why": "type non retenu (parlement régional de bavière | landtag de bavière)"
   },
   {
-   "qid": "Q9020",
-   "name": "Bundesautobahn 8",
+   "qid": "Q707669",
+   "name": "Bavaria",
    "langs": 23,
-   "why": "type non retenu (route)"
+   "why": "type non retenu (bavaria)"
   },
   {
    "qid": "Q250195",
@@ -843,13 +793,7 @@
    "qid": "Q312590",
    "name": "Fujitsu Siemens Computers",
    "langs": 21,
-   "why": "type non retenu (entreprise | entreprise)"
-  },
-  {
-   "qid": "Q322160",
-   "name": "Museum Witt",
-   "langs": 21,
-   "why": "lieu disparu"
+   "why": "type non retenu (fujitsu siemens computers)"
   },
   {
    "qid": "Q707645",
@@ -861,223 +805,277 @@
    "qid": "Q256290",
    "name": "Knorr-Bremse",
    "langs": 20,
-   "why": "type non retenu (entreprise | société anonyme avec appel public à l'épargne)"
+   "why": "type non retenu (entreprise allemande | knorr-bremse)"
   },
   {
    "qid": "Q256392",
    "name": "Löwenbräu",
    "langs": 19,
-   "why": "type non retenu (brasserie)"
+   "why": "type non retenu (löwenbräu)"
   },
   {
    "qid": "Q256012",
    "name": "Maxvorstadt",
    "langs": 19,
-   "why": "type non retenu (secteur de munich | quartier)"
+   "why": "type non retenu (établissement humain | maxvorstadt)"
   },
   {
    "qid": "Q971198",
    "name": "Altstadt-Lehel",
    "langs": 19,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | altstadt-lehel)"
   },
   {
    "qid": "Q259225",
    "name": "Kunstareal",
    "langs": 19,
-   "why": "type non retenu (quartier)"
+   "why": "type non retenu (établissement humain | kunstareal)"
   },
   {
-   "qid": "Q707673",
-   "name": "Hofgarten de Munich",
+   "qid": "Q260660",
+   "name": "Isartor",
    "langs": 19,
-   "why": "doublon de Résidence de Munich"
+   "why": "type non retenu (bâtiment de haute-bavière | isartor)"
   },
   {
    "qid": "Q564960",
    "name": "Constantin Film",
    "langs": 18,
-   "why": "type non retenu (distributeur de cinéma | pornographic film studio)"
+   "why": "type non retenu (société allemande de production cinématographique | constant)"
   },
   {
-   "qid": "Q636159",
-   "name": "Orchestre symphonique de la Radiodiffusion bavaroise",
+   "qid": "Q48849",
+   "name": "Olympiahalle",
    "langs": 18,
-   "why": "type non retenu (orchestre radio-symphonique)"
+   "why": "type non retenu (salle omnisports | olympiahalle)"
+  },
+  {
+   "qid": "Q599148",
+   "name": "Olympiaturm",
+   "langs": 18,
+   "why": "type non retenu (olympiaturm)"
   },
   {
    "qid": "Q439458",
    "name": "Ancien hôtel de ville de Munich",
    "langs": 18,
-   "why": "doublon de Cathédrale Notre-Dame de Munich"
+   "why": "type non retenu (bâtiment de haute-bavière | ancien hôtel de ville de munich)"
+  },
+  {
+   "qid": "Q707679",
+   "name": "Théâtre national",
+   "langs": 18,
+   "why": "doublon de Bayerische Staatsoper"
   },
   {
    "qid": "Q592281",
    "name": "Bürgerbräukeller",
    "langs": 17,
-   "why": "type non retenu (bierpalast | bâtiment ou structure détruit)"
+   "why": "type non retenu (ancienne brasserie | bürgerbräukeller)"
   },
   {
    "qid": "Q537044",
    "name": "Ludwigsvorstadt-Isarvorstadt",
    "langs": 17,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (quartier de munich | ludwigsvorstadt-isarvorstadt)"
   },
   {
-   "qid": "Q649829",
-   "name": "SM U-1",
+   "qid": "Q266759",
+   "name": "Maximilianeum",
    "langs": 17,
-   "why": "type non retenu (u-boot | navire préservé)"
+   "why": "type non retenu (bâtiment de haidhausen | maximilianeum)"
   },
   {
-   "qid": "Q801228",
-   "name": "München Ost",
-   "langs": 17,
-   "why": "type non retenu (bahnhof | station de rer | fernbahnhof)"
-  },
-  {
-   "qid": "Q657167",
-   "name": "Hochschule für Musik und Theater München",
+   "qid": "Q252119",
+   "name": "Schwabing",
    "langs": 16,
-   "why": "type non retenu (université publique | école supérieure de musique | école d')"
+   "why": "type non retenu (quartier | schwabing)"
   },
   {
    "qid": "Q329707",
    "name": "Bogenhausen",
    "langs": 15,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (quartier de munich | bogenhausen)"
   },
   {
    "qid": "Q255291",
    "name": "Ramersdorf-Perlach",
    "langs": 15,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | ramersdorf-perlach)"
   },
   {
    "qid": "Q166011",
    "name": "Schwanthalerhöhe",
    "langs": 15,
-   "why": "type non retenu (secteur de munich | quartier)"
+   "why": "type non retenu (établissement humain | schwanthalerhöhe)"
   },
   {
    "qid": "Q523161",
    "name": "Exarchat apostolique d'Allemagne et de Scandinavie des Ukrainiens",
    "langs": 15,
-   "why": "type non retenu (exarchat apostolique)"
+   "why": "type non retenu (exarchat apostolique d'allemagne et de scandinavie des ukrai)"
+  },
+  {
+   "qid": "Q254394",
+   "name": "Sendlinger Tor",
+   "langs": 15,
+   "why": "type non retenu (bâtiment de haute-bavière | sendlinger tor)"
   },
   {
    "qid": "Q63283974",
-   "name": "tournoi de tennis de Munich 2019",
+   "name": "Tournoi de tennis de Munich",
    "langs": 14,
-   "why": "type non retenu (tournoi de tennis | édition d'un tournoi de tennis)"
+   "why": "type non retenu (tournoi de tennis de munich)"
   },
   {
    "qid": "Q538037",
    "name": "Trudering-Riem",
    "langs": 14,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | trudering-riem)"
+  },
+  {
+   "qid": "Q674722",
+   "name": "Prison de Stadelheim",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de haute-bavière | prison de stadelheim)"
   },
   {
    "qid": "Q252058",
    "name": "Au-Haidhausen",
    "langs": 14,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | au-haidhausen)"
   },
   {
    "qid": "Q263163",
    "name": "Moosach",
    "langs": 14,
-   "why": "type non retenu (secteur de munich | quartier)"
+   "why": "type non retenu (établissement humain | moosach)"
   },
   {
    "qid": "Q265068",
    "name": "Untergiesing-Harlaching",
    "langs": 14,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | untergiesing-harlaching)"
+  },
+  {
+   "qid": "Q538348",
+   "name": "Ruhmeshalle de Munich",
+   "langs": 14,
+   "why": "type non retenu (bâtiment de schwanthalerhöhe | ruhmeshalle de munich)"
   },
   {
    "qid": "Q558633",
    "name": "Georg-Brauchle-Ring",
    "langs": 14,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+   "why": "type non retenu (station du métro de munich | georg-brauchle-ring)"
   },
   {
    "qid": "Q152106",
-   "name": "Bayerische Landesbank",
+   "name": "BayernLB",
    "langs": 14,
-   "why": "type non retenu (landesbank | bourse des valeurs |  | entreprise d'état)"
+   "why": "type non retenu (bayernlb)"
   },
   {
    "qid": "Q702415",
    "name": "Cour fédérale des finances",
    "langs": 14,
-   "why": "pas de coordonnées"
+   "why": "type non retenu (cour fédérale des finances)"
   },
   {
    "qid": "Q328464",
    "name": "Audi Dome",
    "langs": 14,
-   "why": "type non retenu (salle de spectacles polyvalente | aréna intérieur)"
+   "why": "type non retenu (salle polyvalente de munich | audi dome)"
   },
   {
    "qid": "Q29572859",
-   "name": "tournoi de tennis de Munich (ATP 2017)",
+   "name": "Tournoi de tennis de Munich",
    "langs": 13,
-   "why": "type non retenu (édition d'un tournoi de tennis | open de munich)"
+   "why": "type non retenu (tournoi de tennis de munich)"
   },
   {
    "qid": "Q51923831",
-   "name": "tournoi de tennis de Munich",
+   "name": "Tournoi de tennis de Munich",
    "langs": 13,
-   "why": "type non retenu (open de munich | édition d'un tournoi de tennis)"
+   "why": "type non retenu (événement sportif | tournoi de tennis de munich)"
   },
   {
    "qid": "Q555964",
    "name": "Innsbrucker Ring",
    "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+   "why": "type non retenu (station du métro de munich | innsbrucker ring)"
   },
   {
    "qid": "Q572749",
    "name": "Olympia-Einkaufszentrum",
    "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+   "why": "type non retenu (station du métro de munich | olympia-einkaufszentrum)"
   },
   {
    "qid": "Q111633221",
-   "name": "tournoi de tennis de Munich (ATP 2022)",
+   "name": "Tournoi de tennis de Munich",
    "langs": 13,
-   "why": "type non retenu (édition d'un tournoi de tennis)"
+   "why": "type non retenu (tournoi de tennis de munich)"
   },
   {
    "qid": "Q479797",
    "name": "Scheidplatz",
    "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+   "why": "type non retenu (station du métro de munich | scheidplatz)"
   },
   {
    "qid": "Q262879",
    "name": "Sendling",
    "langs": 13,
-   "why": "type non retenu (secteur de munich | quartier)"
+   "why": "type non retenu (établissement humain | sendling)"
   },
   {
    "qid": "Q251311",
    "name": "Milbertshofen-Am Hart",
    "langs": 13,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | milbertshofen-am hart)"
   },
   {
    "qid": "Q266932",
    "name": "Neuhausen-Nymphenburg",
    "langs": 13,
-   "why": "type non retenu (secteur de munich)"
+   "why": "type non retenu (établissement humain | neuhausen-nymphenburg)"
   },
   {
-   "qid": "Q479813",
-   "name": "Westfriedhof",
+   "qid": "Q439114",
+   "name": "Josephsplatz",
    "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+   "why": "type non retenu (station du métro de munich | josephsplatz)"
+  },
+  {
+   "qid": "Q461257",
+   "name": "Giesecke+Devrient",
+   "langs": 13,
+   "why": "type non retenu (producteur de billets et fournisseur de solutions fiables d')"
+  },
+  {
+   "qid": "Q259879",
+   "name": "Laim",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | laim)"
+  },
+  {
+   "qid": "Q252173",
+   "name": "Feldmoching-Hasenbergl",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | feldmoching-hasenbergl)"
+  },
+  {
+   "qid": "Q479458",
+   "name": "Lehel",
+   "langs": 13,
+   "why": "type non retenu (station du métro de munich | lehel)"
+  },
+  {
+   "qid": "Q572734",
+   "name": "Wettersteinplatz",
+   "langs": 13,
+   "why": "type non retenu (station du métro de munich | wettersteinplatz)"
   }
  ]
 }
