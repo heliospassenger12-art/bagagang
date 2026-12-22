@@ -54,26 +54,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1265856",
-   "name": "Observatoire San Vittore",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 44.46829,
-   "lon": 11.34183,
-   "langs": 18,
-   "stars": 2,
-   "type": "observatoire astronomique | observatoire san vittore",
-   "wikidataDescription": "observatoire astronomique en Italie",
-   "frwiki": "Observatoire San Vittore",
-   "image": "San Vittore Observatory.jpg",
-   "description": "L'observatoire San Vittore est un observatoire astronomique situé près de Bologne en Italie. Il a fait de nombreuses découvertes d'astéroïdes (99 numérotés entre 1980 et 2000 d'après le Centre des planètes mineures).",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q634917",
    "name": "Piazza Maggiore",
    "kind": "monument",
@@ -445,6 +425,26 @@
    "image": "Palazzo Albergati Bologna.JPG",
    "description": "Le Palazzo Albergati est un palais Renaissance situé dans le centre de Bologne, en Italie.",
    "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18129129",
+   "name": "Palais de la Caisse d'épargne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.49165,
+   "lon": 11.34598,
+   "langs": 6,
+   "stars": 2,
+   "type": "bâtiment historique de bologne | palais de la caisse d'épargne",
+   "wikidataDescription": "bâtiment historique de Bologne, en Italie",
+   "frwiki": "Palais de la Caisse d'épargne (Bologne)",
+   "image": "Palazzo di Residenza della Cassa di Risparmio di Bologna, Bologna (26077931373).jpg",
+   "description": "Le Palais de la Caisse d'épargne de Bologne (en italien : Palazzo della Cassa di Risparmio) est un édifice de style éclectique de la fin du XIXe siècle situé au cœur de Bologne, entre la Via Farini et la Piazza Minghetti.",
+   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -489,6 +489,12 @@
    "name": "Sanctuaire Madonna di San Luca",
    "langs": 18,
    "why": "type non retenu (bâtiment historique de bologne | sanctuaire madonna di san l)"
+  },
+  {
+   "qid": "Q1265856",
+   "name": "Observatoire San Vittore",
+   "langs": 18,
+   "why": "relu à la main : petit observatoire, pas un lieu à visiter"
   },
   {
    "qid": "Q604770",
@@ -681,6 +687,12 @@
    "name": "Palazzo Hercolani",
    "langs": 6,
    "why": "type non retenu (bâtiment de bologne | palazzo hercolani)"
+  },
+  {
+   "qid": "Q27989760",
+   "name": "Palais Pepoli Campogrande",
+   "langs": 6,
+   "why": "doublon de Palais Pepoli"
   }
  ]
 }

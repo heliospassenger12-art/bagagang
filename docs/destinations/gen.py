@@ -599,6 +599,11 @@ def main():
             print(f"  {len(city['places'])} lieux (+ {city['handWritten']} écrits à la main)", flush=True)
     cities = [json.loads((RELEVES / f"{d['key']}.json").read_text()) for d in destinations
               if 'key' in d and (RELEVES / f"{d['key']}.json").exists()]
+    # Une ville avec moins de 3 lieux sûrs n'est pas publiée (jamais de remplissage) : son relevé reste.
+    thin = [c['name'] for c in cities if len(c['places']) + c.get('handWritten', 0) < 3]
+    if thin:
+        print('Non publiées (moins de 3 lieux) : ' + ', '.join(thin))
+    cities = [c for c in cities if c['name'] not in thin]
     write_ts(cities)
     print(f"{len(cities)} villes, {sum(len(c['places']) for c in cities)} lieux -> {OUT_TS.relative_to(ROOT)}")
 

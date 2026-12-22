@@ -330,26 +330,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1663070",
-   "name": "Observatoire Madonna di Dossobuono",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.40739,
-   "lon": 10.931,
-   "langs": 6,
-   "stars": 2,
-   "type": "observatoire astronomique | observatoire madonna di dossobuono",
-   "wikidataDescription": "observatoire astronomique, Italie",
-   "frwiki": "Observatoire Madonna di Dossobuono",
-   "image": null,
-   "description": "L'observatoire Madonna di Dossobuono (Osservatorio Madonna di Dossobuono) est un observatoire astronomique situé dans le district de Madonna di Dossobuono à Vérone, en Italie. Son Code UAI est 560.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q3890693",
    "name": "Palais Pompei",
    "kind": "monument",
@@ -521,6 +501,12 @@
    "name": "Bataille de Vérone",
    "langs": 6,
    "why": "type non retenu (guerre de la révolution française | bataille de vérone)"
+  },
+  {
+   "qid": "Q1663070",
+   "name": "Observatoire Madonna di Dossobuono",
+   "langs": 6,
+   "why": "relu à la main : petit observatoire, pas un lieu à visiter"
   },
   {
    "qid": "Q3672797",

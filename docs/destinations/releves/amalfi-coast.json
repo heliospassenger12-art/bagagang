@@ -1,0 +1,778 @@
+{
+ "key": "amalfi-coast",
+ "name": "Côte amalfitaine",
+ "aliases": [
+  "cote amalfitaine",
+  "amalfi",
+  "positano",
+  "sorrente",
+  "sorrento",
+  "ravello"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  40.6333,
+  14.6
+ ],
+ "wikidata": "Q80563",
+ "radiusKm": 25,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1241298",
+   "name": "Villa des Mystères",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.75369,
+   "lon": 14.47744,
+   "langs": 27,
+   "stars": 2,
+   "type": "villa suburbaine | villa des mystères",
+   "wikidataDescription": "villa suburbaine située au nord-ouest de Pompéi",
+   "frwiki": "Villa des Mystères",
+   "image": "Villa of the Mysteries in Pompeii.jpg",
+   "description": "La Villa des Mystères est une villa romaine antique de caractère suburbain, située à 350 m de la porte d'Herculanum de la cité antique de Pompéi, à proximité du mur nord de cette dernière. Elle fut ensevelie par l'éruption du Vésuve en 79 et retrouvée en 1909.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q686306",
+   "name": "Cathédrale Saint-André d'Amalfi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63444,
+   "lon": 14.60306,
+   "langs": 21,
+   "stars": 2,
+   "type": "cathédrale saint-andré d'amalfi",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-André d'Amalfi",
+   "image": "Amalfi BW 2013-05-15 10-09-21.jpg",
+   "description": "La cathédrale Saint-André-Apôtre (cattedrale di Sant'Andrea ou Duomo di Amalfi en italien) est la plus importante église de la commune d'Amalfi, en Campanie (Italie). Elle est dédiée au premier apôtre André.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2015116",
+   "name": "Amphithéâtre de Pompéi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.75125,
+   "lon": 14.49497,
+   "langs": 17,
+   "stars": 2,
+   "type": "amphithéâtre romain | amphithéâtre de pompéi",
+   "wikidataDescription": "amphithéâtre romain à Pompéi, en Italie",
+   "frwiki": "Amphithéâtre de Pompéi",
+   "image": "Pompeii, Italy, Pompeii stadium.jpg",
+   "description": "L'amphithéâtre de Pompéi fut construit vers 80 av. J.-C. Situé dans l'angle sud-est de l'enceinte de Pompéi. C'est l'un des plus anciens amphithéâtres permanents du monde romain.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q980745",
+   "name": "Sanctuaire Notre-Dame-du-Rosaire de Pompéi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.75,
+   "lon": 14.50056,
+   "langs": 17,
+   "stars": 2,
+   "type": "église italienne | sanctuaire notre-dame-du-rosaire de pompéi",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Sanctuaire Notre-Dame-du-Rosaire de Pompéi",
+   "image": "Pompei duomo.jpg",
+   "description": "Le sanctuaire de la Bienheureuse-Vierge-du-Saint-Rosaire de Pompéi, composé principalement de la basilique de Pompéi, est une église cathédrale et basilique catholique romaine de Pompéi en Italie. C'est la cathédrale de la prélature territoriale de Pompéi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2699249",
+   "name": "Temple d'Apollon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.74919,
+   "lon": 14.48442,
+   "langs": 16,
+   "stars": 2,
+   "type": "temple | temple d'apollon",
+   "wikidataDescription": "temple à Pompéi",
+   "frwiki": "Temple d'Apollon (Pompéi)",
+   "image": "Pompei (5630368311).jpg",
+   "description": "Le temple d'Apollon est un édifice cultuel de la cité antique de Pompéi en Italie. Dans la partie sud-ouest de la ville, il est construit au IIe siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2738834",
+   "name": "Cathédrale de Salerne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.68008,
+   "lon": 14.76042,
+   "langs": 14,
+   "stars": 2,
+   "type": "édifice religieux de salerne | cathédrale de salerne",
+   "wikidataDescription": "édifice religieux de Salerne, Italie",
+   "frwiki": "Cathédrale de Salerne",
+   "image": "Salerno 2013-05-17 09-37-10.jpg",
+   "description": "La cathédrale de Salerne ou cathédrale Sainte-Marie-des-Anges-Saint-Matthieu-et-Saint-Grégoire VII (en italien : Duomo di Salerno ou cattedrale primaziale metropolitana di Santa Maria degli Angeli, San Matteo e San Gregorio VII) est la cathédrale en style…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q542944",
+   "name": "Villa de Poppée",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.757,
+   "lon": 14.453,
+   "langs": 14,
+   "stars": 2,
+   "type": "site archéologique d'une villa romaine | villa de poppée",
+   "wikidataDescription": "site archéologique d'une villa romaine à Torre Annunziata, en Italie",
+   "frwiki": "Villa de Poppée",
+   "image": "Oplontis Peristyl room32.jpg",
+   "description": "La Villa de Poppée ou Villa Poppaea est une villa romaine se trouvant entre Naples et Sorrente, dans l'actuelle province de Naples, dans le sud de l'Italie ; elle fut construite vers le Ier siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5915068",
+   "name": "Maison de Julia Félix",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.7519,
+   "lon": 14.4933,
+   "langs": 13,
+   "stars": 2,
+   "type": "villa romaine de pompéi | maison de julia félix",
+   "wikidataDescription": "villa romaine de Pompéi",
+   "frwiki": "Maison de Julia Félix",
+   "image": "Praedia di Giulia Felice (2).jpg",
+   "description": "La maison de Julia Félix, ou praedia de Julia Félix (le mot latin praedia désigne un domaine ou un terrain), est une grande propriété romaine située sur la via dell'Abbondanza, à Pompéi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2068666",
+   "name": "Cathédrale de Sorrente",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.6253,
+   "lon": 14.3731,
+   "langs": 9,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de sorrente",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Sorrente",
+   "image": "Cattedrale - panoramio (11).jpg",
+   "description": "La cathédrale des Saints-Philippe-et-Jacques (en italien : cattedrale dei Santi Filippo e Giacomo) est une église catholique romaine de Sorrente, en Italie. Il s'agit de la cathédrale de l'archidiocèse de Sorrente-Castellammare di Stabia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3931701",
+   "name": "Palais de Quisisana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.68489,
+   "lon": 14.48855,
+   "langs": 8,
+   "stars": 2,
+   "type": "palais royal italien | palais de quisisana",
+   "wikidataDescription": "palais royal italien",
+   "frwiki": "Palais de Quisisana",
+   "image": "Reggia di Quisisana 014.JPG",
+   "description": "Le palais de Quisisana (reggia di Quisisana en italien) est un palais royal italien construit au début du XIIIe siècle et qui a appartenu à la famille des Bourbon-Siciles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q828374",
+   "name": "Villa Cimbrone",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.6434,
+   "lon": 14.61039,
+   "langs": 8,
+   "stars": 2,
+   "type": "villa cimbrone",
+   "wikidataDescription": "",
+   "frwiki": "Villa Cimbrone",
+   "image": "Ravello-Villa Cimbrone.jpg",
+   "description": "La Villa Cimbrone est une villa historique située à Ravello, sur la Côte amalfitaine au sud de l'Italie. Elle remonte au moins au XIe siècle. Elle est célèbre par son belvédère panoramique, la Terrazza dell'Infinito (Terrasse de l'Infini).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942616",
+   "name": "Cathédrale de Castellammare di Stabia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.6948,
+   "lon": 14.4805,
+   "langs": 7,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de castellammare di stabia",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Castellammare di Stabia",
+   "image": "Catedral Castellammare fachada 04.JPG",
+   "description": "La cathédrale de Castellammare di Stabia, de son nom complet cocathédrale Notre-Dame-de-l'Assomption-et-Saint-Catelle est une église catholique romaine de Castellammare di Stabia, en Italie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942798",
+   "name": "Cathédrale de Sarno",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.8278,
+   "lon": 14.6116,
+   "langs": 7,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de sarno",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Sarno",
+   "image": "Duomosarno.jpg",
+   "description": "La cathédrale de Sarno est une église catholique romaine de Sarno, en Italie. Il s'agit d'une cocathédrale du diocèse de Nocera Inferiore-Sarno.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1174435",
+   "name": "Château d'Arechi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.68451,
+   "lon": 14.75475,
+   "langs": 7,
+   "stars": 2,
+   "type": "château | château d'arechi",
+   "wikidataDescription": "château en Campanie",
+   "frwiki": "Château d'Arechi",
+   "image": "Castello.Arechi.JPG",
+   "description": "Le château d'Arechi est un château médiéval situé à 300 m d'altitude dominant la ville de Salerne et le golfe de Salerne, province de Salerne en Campanie. La construction de cette fortification est associée au duc lombard Arigis II de Bénévent (Arechi II).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q43332",
+   "name": "Pompéi",
+   "langs": 106,
+   "why": "type non retenu (ville romaine de campanie | pompéi)"
+  },
+  {
+   "qid": "Q1083",
+   "name": "Salerne",
+   "langs": 99,
+   "why": "type non retenu (ville d'italie | salerne)"
+  },
+  {
+   "qid": "Q16271",
+   "name": "Province de Salerne",
+   "langs": 75,
+   "why": "type non retenu (province de campanie | province de salerne)"
+  },
+  {
+   "qid": "Q6737",
+   "name": "Castellammare di Stabia",
+   "langs": 75,
+   "why": "type non retenu (commune italienne | castellammare di stabia)"
+  },
+  {
+   "qid": "Q72712",
+   "name": "Torre Annunziata",
+   "langs": 74,
+   "why": "type non retenu (commune italienne | torre annunziata)"
+  },
+  {
+   "qid": "Q72672",
+   "name": "Sorrente",
+   "langs": 72,
+   "why": "type non retenu (commune italienne | sorrente)"
+  },
+  {
+   "qid": "Q19272",
+   "name": "Cava de' Tirreni",
+   "langs": 68,
+   "why": "type non retenu (commune italienne | cava de' tirreni)"
+  },
+  {
+   "qid": "Q81138",
+   "name": "Nocera Inferiore",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | nocera inferiore)"
+  },
+  {
+   "qid": "Q81345",
+   "name": "Positano",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | positano)"
+  },
+  {
+   "qid": "Q36471",
+   "name": "Pompei",
+   "langs": 63,
+   "why": "type non retenu (commune italienne | pompei)"
+  },
+  {
+   "qid": "Q81427",
+   "name": "Ravello",
+   "langs": 60,
+   "why": "type non retenu (commune italienne | ravello)"
+  },
+  {
+   "qid": "Q81016",
+   "name": "Maiori",
+   "langs": 59,
+   "why": "type non retenu (commune italienne | maiori)"
+  },
+  {
+   "qid": "Q42446",
+   "name": "Scafati",
+   "langs": 59,
+   "why": "type non retenu (commune italienne | scafati)"
+  },
+  {
+   "qid": "Q72732",
+   "name": "Vico Equense",
+   "langs": 59,
+   "why": "type non retenu (commune italienne | vico equense)"
+  },
+  {
+   "qid": "Q80591",
+   "name": "Atrani",
+   "langs": 58,
+   "why": "type non retenu (commune italienne | atrani)"
+  },
+  {
+   "qid": "Q81814",
+   "name": "Vietri sul Mare",
+   "langs": 57,
+   "why": "type non retenu (commune italienne | vietri sul mare)"
+  },
+  {
+   "qid": "Q71845",
+   "name": "Boscoreale",
+   "langs": 57,
+   "why": "type non retenu (commune italienne | boscoreale)"
+  },
+  {
+   "qid": "Q80568",
+   "name": "Angri",
+   "langs": 56,
+   "why": "type non retenu (commune italienne de la province de salerne | angri)"
+  },
+  {
+   "qid": "Q81141",
+   "name": "Nocera Superiore",
+   "langs": 56,
+   "why": "type non retenu (commune italienne | nocera superiore)"
+  },
+  {
+   "qid": "Q81263",
+   "name": "Pagani",
+   "langs": 56,
+   "why": "type non retenu (commune italienne | pagani)"
+  },
+  {
+   "qid": "Q72503",
+   "name": "San Giuseppe Vesuviano",
+   "langs": 56,
+   "why": "type non retenu (commune italienne | san giuseppe vesuviano)"
+  },
+  {
+   "qid": "Q72265",
+   "name": "Meta",
+   "langs": 56,
+   "why": "type non retenu (commune italienne | meta)"
+  },
+  {
+   "qid": "Q81049",
+   "name": "Mercato San Severino",
+   "langs": 55,
+   "why": "type non retenu (commune italienne | mercato san severino)"
+  },
+  {
+   "qid": "Q72356",
+   "name": "Poggiomarino",
+   "langs": 55,
+   "why": "type non retenu (commune italienne | poggiomarino)"
+  },
+  {
+   "qid": "Q71614",
+   "name": "Agerola",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | agerola)"
+  },
+  {
+   "qid": "Q80883",
+   "name": "Conca dei Marini",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | conca dei marini)"
+  },
+  {
+   "qid": "Q81658",
+   "name": "Sarno",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | sarno)"
+  },
+  {
+   "qid": "Q72346",
+   "name": "Piano di Sorrento",
+   "langs": 54,
+   "why": "type non retenu (commune italienne | piano di sorrento)"
+  },
+  {
+   "qid": "Q80898",
+   "name": "Cetara",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | cetara)"
+  },
+  {
+   "qid": "Q72128",
+   "name": "Gragnano",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | gragnano)"
+  },
+  {
+   "qid": "Q81053",
+   "name": "Minori",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | minori)"
+  },
+  {
+   "qid": "Q81681",
+   "name": "Scala",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | scala)"
+  },
+  {
+   "qid": "Q72565",
+   "name": "Sant'Agnello",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | sant'agnello)"
+  },
+  {
+   "qid": "Q72679",
+   "name": "Striano",
+   "langs": 53,
+   "why": "type non retenu (commune italienne | striano)"
+  },
+  {
+   "qid": "Q72239",
+   "name": "Massa Lubrense",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | massa lubrense)"
+  },
+  {
+   "qid": "Q81341",
+   "name": "Pontecagnano Faiano",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | pontecagnano faiano)"
+  },
+  {
+   "qid": "Q81622",
+   "name": "Sant'Egidio del Monte Albino",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | sant'egidio del monte albino)"
+  },
+  {
+   "qid": "Q81765",
+   "name": "Tramonti",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | tramonti)"
+  },
+  {
+   "qid": "Q72142",
+   "name": "Lettere",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | lettere)"
+  },
+  {
+   "qid": "Q72351",
+   "name": "Pimonte",
+   "langs": 52,
+   "why": "type non retenu (commune italienne | pimonte)"
+  },
+  {
+   "qid": "Q80773",
+   "name": "Castel San Giorgio",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | castel san giorgio)"
+  },
+  {
+   "qid": "Q80834",
+   "name": "Castiglione del Genovesi",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | castiglione del genovesi)"
+  },
+  {
+   "qid": "Q71851",
+   "name": "Boscotrecase",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | boscotrecase)"
+  },
+  {
+   "qid": "Q71972",
+   "name": "Casola di Napoli",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | casola di napoli)"
+  },
+  {
+   "qid": "Q72708",
+   "name": "Terzigno",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | terzigno)"
+  },
+  {
+   "qid": "Q72723",
+   "name": "Trecase",
+   "langs": 51,
+   "why": "type non retenu (commune italienne | trecase)"
+  },
+  {
+   "qid": "Q212214",
+   "name": "Côte amalfitaine",
+   "langs": 50,
+   "why": "type non retenu (côte amalfitaine)"
+  },
+  {
+   "qid": "Q80647",
+   "name": "Baronissi",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | baronissi)"
+  },
+  {
+   "qid": "Q80663",
+   "name": "Bracigliano",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | bracigliano)"
+  },
+  {
+   "qid": "Q80944",
+   "name": "Fisciano",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | fisciano)"
+  },
+  {
+   "qid": "Q80948",
+   "name": "Furore",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | furore)"
+  },
+  {
+   "qid": "Q81355",
+   "name": "Praiano",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | praiano)"
+  },
+  {
+   "qid": "Q81535",
+   "name": "San Cipriano Picentino",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | san cipriano picentino)"
+  },
+  {
+   "qid": "Q81553",
+   "name": "San Mango Piemonte",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | san mango piemonte)"
+  },
+  {
+   "qid": "Q81600",
+   "name": "San Valentino Torio",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | san valentino torio)"
+  },
+  {
+   "qid": "Q81699",
+   "name": "Siano",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | siano)"
+  },
+  {
+   "qid": "Q72602",
+   "name": "Sant'Antonio Abate",
+   "langs": 50,
+   "why": "type non retenu (commune italienne | sant'antonio abate)"
+  },
+  {
+   "qid": "Q81450",
+   "name": "Roccapiemonte",
+   "langs": 49,
+   "why": "type non retenu (commune italienne | roccapiemonte)"
+  },
+  {
+   "qid": "Q72613",
+   "name": "Santa Maria la Carità",
+   "langs": 49,
+   "why": "type non retenu (commune italienne | santa maria la carità)"
+  },
+  {
+   "qid": "Q80888",
+   "name": "Corbara",
+   "langs": 48,
+   "why": "type non retenu (commune italienne | corbara)"
+  },
+  {
+   "qid": "Q81270",
+   "name": "Pellezzano",
+   "langs": 48,
+   "why": "type non retenu (commune italienne | pellezzano)"
+  },
+  {
+   "qid": "Q81558",
+   "name": "San Marzano sul Sarno",
+   "langs": 48,
+   "why": "type non retenu (commune italienne | san marzano sul sarno)"
+  },
+  {
+   "qid": "Q55068",
+   "name": "Montoro Inferiore",
+   "langs": 43,
+   "why": "type non retenu (commune italienne | montoro inferiore)"
+  },
+  {
+   "qid": "Q828574",
+   "name": "Golfe de Salerne",
+   "langs": 35,
+   "why": "type non retenu (golfe de salerne)"
+  },
+  {
+   "qid": "Q59116",
+   "name": "Péninsule de Sorrente",
+   "langs": 34,
+   "why": "type non retenu (péninsule de sorrente)"
+  },
+  {
+   "qid": "Q547910",
+   "name": "Stabies",
+   "langs": 33,
+   "why": "type non retenu (ville romaine détruite lors de l'éruption du vésuve | stabie)"
+  },
+  {
+   "qid": "Q714777",
+   "name": "Débarquement d'Italie",
+   "langs": 33,
+   "why": "type non retenu (opération militaire allié lors de la seconde guerre mondiale)"
+  },
+  {
+   "qid": "Q1137764",
+   "name": "Bataille du Vésuve",
+   "langs": 25,
+   "why": "type non retenu (dernière bataille entre les ostrogoths et les romains d'orie)"
+  },
+  {
+   "qid": "Q1547308",
+   "name": "Maison du Faune",
+   "langs": 19,
+   "why": "type non retenu (maison | maison du faune)"
+  },
+  {
+   "qid": "Q157747",
+   "name": "Lupanar",
+   "langs": 18,
+   "why": "type non retenu (maison close antique | lupanar)"
+  },
+  {
+   "qid": "Q3718708",
+   "name": "Séisme du 5 février 62 à Pompéi",
+   "langs": 15,
+   "why": "type non retenu (séisme du 5 février 62 à pompéi)"
+  },
+  {
+   "qid": "Q1590855",
+   "name": "Maison des Vettii",
+   "langs": 15,
+   "why": "type non retenu (maison romaine | maison des vettii)"
+  },
+  {
+   "qid": "Q3517528",
+   "name": "Temple d'Isis de Pompéi",
+   "langs": 14,
+   "why": "doublon de Temple d'Apollon"
+  },
+  {
+   "qid": "Q1447505",
+   "name": "Opération Avalanche",
+   "langs": 12,
+   "why": "type non retenu (opération militaire | opération avalanche)"
+  },
+  {
+   "qid": "Q1812834",
+   "name": "Îles Galli",
+   "langs": 10,
+   "why": "type non retenu (archipel d'italie | îles galli)"
+  },
+  {
+   "qid": "Q4872926",
+   "name": "Bataille du golfe de Naples",
+   "langs": 10,
+   "why": "type non retenu (bataille navale | bataille du golfe de naples)"
+  },
+  {
+   "qid": "Q18844157",
+   "name": "Musée diocésain d'Amalfi",
+   "langs": 8,
+   "why": "doublon de Cathédrale Saint-André d'Amalfi"
+  },
+  {
+   "qid": "Q535047",
+   "name": "Gare ferroviaire de Mercato San Severino",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire italienne | gare ferroviaire de mercato san)"
+  },
+  {
+   "qid": "Q722460",
+   "name": "Aire marine protégée de Punta Campanella",
+   "langs": 7,
+   "why": "type non retenu (aire marine protégée de punta campanella)"
+  },
+  {
+   "qid": "Q3754469",
+   "name": "Téléphérique de Faito",
+   "langs": 6,
+   "why": "type non retenu (téléphérique italien | téléphérique de faito)"
+  }
+ ]
+}

@@ -2783,6 +2783,314 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('bordeaux');
+    return {
+      city: {
+        key: 'bordeaux',
+        name: 'Bordeaux',
+        aliases: ['bordeaux'],
+        center: { latitude: 44.8379, longitude: -0.5795 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q656738', 'Cathédrale Saint-André de Bordeaux', 'church', ['monuments', 'history'], 44.83778, -0.57778, 2, 'La cathédrale primatiale Saint-André de Bordeaux, située sur la place Pey-Berland, est le lieu de culte le plus imposant de Bordeaux, ville du département français de la Gironde en région Nouvelle-Aquitaine.', 'Cathédrale St André Bordeaux 2.jpg', 'Cathédrale Saint-André de Bordeaux'),
+        // prettier-ignore
+        p('Q2887024', 'Basilique Saint-Michel de Bordeaux', 'church', ['monuments', 'history'], 44.8344, -0.5649, 2, 'La basilique Saint-Michel de Bordeaux est la deuxième plus grande église catholique de la ville de Bordeaux, dans le sud-ouest de la France. Bâtie du XIVe siècle au XVIe siècle, elle est caractéristique du style gothique flamboyant.', 'Bordeaux - Basilique Saint-Michel - Vue générale.jpg', 'Basilique Saint-Michel de Bordeaux'),
+        // prettier-ignore
+        p('Q518582', 'Château Haut-Brion', 'monument', ['monuments', 'history', 'photo'], 44.81425, -0.61268, 2, 'Le château Haut-Brion est le domaine viticole le plus réputé du vignoble des Graves. Il est situé dans l\'aire d\'appellation du pessac-léognan, sur les communes de Pessac (siège social) et de Talence, dans l\'agglomération de Bordeaux.', 'Haut Brion exterior.jpg', 'Château Haut-Brion'),
+        // prettier-ignore
+        p('Q1316358', 'Grande synagogue de Bordeaux', 'church', ['monuments', 'history'], 44.83361, -0.57389, 2, 'La grande synagogue de Bordeaux est le principal lieu de culte israélite de Bordeaux.', 'Synagogue Bx 4.jpg', 'Grande synagogue de Bordeaux'),
+        // prettier-ignore
+        p('Q1773424', 'Pont de pierre', 'monument', ['monuments', 'history', 'photo'], 44.83847, -0.56278, 2, 'Le pont de pierre de Bordeaux est un pont à voûtes en maçonnerie franchissant la Garonne à Bordeaux, commune française du département de la Gironde. Il permet de relier le centre-ville au quartier de La Bastide, sur la rive droite.', 'Bordeaux Église Saint-Michel Flèche Saint-Michel Vue sur le Pont de Pierre 1.jpg', 'Pont de pierre (Bordeaux)'),
+        // prettier-ignore
+        p('Q2887041', 'Basilique Saint-Seurin de Bordeaux', 'church', ['monuments', 'history'], 44.84321, -0.58572, 2, 'La basilique Saint-Seurin de Bordeaux est une basilique mineure, érigée par Pie IX, construite à Bordeaux au début du XIe siècle.', 'Saint-Seurin 7SC1988EC.jpg', 'Basilique Saint-Seurin de Bordeaux'),
+        // prettier-ignore
+        p('Q3390346', 'Place de la Bourse', 'monument', ['monuments', 'history', 'photo'], 44.84146, -0.57005, 2, 'La place de la Bourse, initialement place Royale, est une place de Bordeaux (Gironde).', 'Bordeaux, France December 17, 2016 (49556985143).jpg', 'Place de la Bourse (Bordeaux)'),
+        // prettier-ignore
+        p('Q1431600', 'Place des Quinconces', 'monument', ['monuments', 'history', 'photo'], 44.84556, -0.57361, 2, 'La place des Quinconces est l\'une des principales places du centre-ville de Bordeaux en France. Elle accueille des fêtes foraines et des foires en tout genre grâce à sa grande superficie.', 'Grande Roue Bordeaux (127782377).jpeg', 'Place des Quinconces'),
+        // prettier-ignore
+        p('Q3396576', 'Pont Jacques-Chaban-Delmas', 'monument', ['monuments', 'history', 'photo'], 44.85853, -0.55159, 2, 'Le pont Jacques-Chaban-Delmas, à Bordeaux, est un pont levant franchissant la Garonne entre le pont de pierre et le pont d\'Aquitaine.', 'Pont Jacques-Chaban-Delmas levé 03.JPG', 'Pont Jacques-Chaban-Delmas'),
+        // prettier-ignore
+        p('Q774600', 'Pont d\'Aquitaine', 'monument', ['monuments', 'history', 'photo'], 44.87984, -0.53664, 2, 'Le pont d\'Aquitaine est un pont suspendu situé sur la rocade de Bordeaux, dans le département de la Gironde et la région Nouvelle-Aquitaine. Il relie les villes de Lormont et de Bordeaux par-dessus la Garonne.', 'Pont d aquitaine-edit.jpg', 'Pont d\'Aquitaine'),
+        // prettier-ignore
+        p('Q2718147', 'Observatoire de Bordeaux', 'monument', ['monuments', 'history', 'photo'], 44.8349, -0.526, 2, 'L’observatoire astronomique de Bordeaux est l\'une des unités de l\'Observatoire aquitain des Sciences de l\'Univers (OASU), fédération régionale de laboratoires de recherche destinés à l\'étude de la planète et de l\'univers.', 'Bordeaux observatory grand équatorial telescope img 4099.jpg', 'Observatoire de Bordeaux'),
+        // prettier-ignore
+        p('Q3329534', 'Musée d\'Aquitaine', 'museum', ['museums', 'history'], 44.83558, -0.57509, 2, 'Le musée d’Aquitaine, situé à Bordeaux , regroupe des collections d’objets et de documents consacrés à l\'histoire de Bordeaux et de la région Aquitaine, depuis la Préhistoire jusqu’à l’époque contemporaine.', 'Musée Aquitaine.JPG', 'Musée d\'Aquitaine'),
+        // prettier-ignore
+        p('Q16964634', 'Cité du Vin', 'museum', ['museums', 'history'], 44.8623, -0.55032, 2, 'La Cité du Vin est un lieu d\'exposition sur le thème du vin situé à Bordeaux (quartier de Bacalan). Son inauguration a lieu le 31 mai 2016 en présence d\'Alain Juppé et de François Hollande, et son ouverture au public a lieu le 1er juin 2016.', '©ANAKA-2024-HD-citeExt2.jpg', 'Cité du Vin'),
+        // prettier-ignore
+        p('Q954262', 'Tour Pey-Berland', 'church', ['monuments', 'history'], 44.83762, -0.57656, 2, 'La tour Pey-Berland, du nom de l\'archevêque Pey Berland, est située à Bordeaux. Elle est le campanile de la cathédrale Saint-André. Elle fait l’objet d’un classement au titre des monuments historiques par la liste de 1862.', 'Bordeaux - Tour Pey-Berland.jpg', 'Tour Pey-Berland'),
+        // prettier-ignore
+        p('Q2945071', 'CAPC - musée d\'Art contemporain de Bordeaux', 'museum', ['museums', 'art'], 44.8481, -0.5718, 2, 'Le CAPC - Musée d\'Art contemporain de Bordeaux, anciennement Centre d\'arts plastiques contemporains, est un musée consacré à l\'art contemporain et conceptuel, inauguré en 1984 à Bordeaux.', 'CAPC, Bordeaux, July 2014 (09).JPG', 'CAPC - musée d\'Art contemporain de Bordeaux'),
+        // prettier-ignore
+        p('Q1064990', 'Monument aux Girondins', 'monument', ['monuments', 'history', 'photo'], 44.8453, -0.57472, 2, 'Le monument aux Girondins, situé à Bordeaux place des Quinconces, a été élevé entre 1894 et 1901, à la mémoire des députés girondins victimes de la Terreur. Les Bordelais le nomment couramment « colonne des Girondins » ou « monument des Girondins ».', 'Le monument aux Girondins (Bordeaux).JPG', 'Monument aux Girondins'),
+        // prettier-ignore
+        p('Q2055979', 'Passerelle Eiffel', 'monument', ['monuments', 'history', 'photo'], 44.83194, -0.55194, 2, 'La « passerelle Eiffel » ou « passerelle Saint-Jean » est un ancien pont métallique ferroviaire situé sur la Garonne à Bordeaux.', 'Bordeaux la passerelle Eiffel.JPG', 'Passerelle Eiffel'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('strasbourg');
+    return {
+      city: {
+        key: 'strasbourg',
+        name: 'Strasbourg',
+        aliases: ['strasbourg'],
+        center: { latitude: 48.5734, longitude: 7.7521 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q745460', 'Cathédrale Notre-Dame de Strasbourg', 'church', ['monuments', 'history'], 48.5817, 7.75056, 3, 'La cathédrale Notre-Dame de Strasbourg (en alsacien de Strasbourg : Liebfråiminschter z\'Stroosburi ou Stroosburjer Minschter ; en allemand: Liebfrauenmünster zu Straßburg ou Straßburger Münster) est une cathédrale gothique située à Strasbourg, en Alsace.', 'Strasbourg Cathedral Exterior - Diliff.jpg', 'Cathédrale Notre-Dame de Strasbourg'),
+        // prettier-ignore
+        p('Q465591', 'Palais de l\'Europe', 'monument', ['monuments', 'history', 'photo'], 48.595, 7.77194, 2, 'Le Palais de l\'Europe est un bâtiment situé à Strasbourg, siège du Conseil de l\'Europe.', 'Council of Europe Palais de l\'Europe.JPG', 'Palais de l\'Europe'),
+        // prettier-ignore
+        p('Q965606', 'Petite France', 'neighborhood', ['photo', 'shopping'], 48.58092, 7.74063, 2, 'La Petite France ou Französel (en alsacien) est, avec la Grande Île de Strasbourg, un quartier pittoresque du centre historique de Strasbourg en Alsace, autour des canaux de l\'Ill.', 'Grande Île de Strasbourg et Petite France.jpg', 'Petite France (Strasbourg)'),
+        // prettier-ignore
+        p('Q565125', 'Musée alsacien', 'museum', ['museums', 'history'], 48.57913, 7.75056, 2, 'Le Musée alsacien de la ville de Strasbourg est un musée d’arts et traditions populaires, présentant les témoignages de la vie alsacienne traditionnelle du XVIIIe au XXe siècle.', 'Strasbourg 23 et 24 quai saint Nicolas Musée alsacien.jpg', 'Musée alsacien'),
+        // prettier-ignore
+        p('Q1785858', 'Église Saint-Thomas de Strasbourg', 'church', ['monuments', 'history'], 48.57971, 7.74528, 2, 'L’église Saint-Thomas de Strasbourg (aussi appelée Thomaskirche en allemand) est située place Saint-Thomas dans le centre historique de la ville à proximité du quartier de la Petite France.', 'Strasbourg Église St Thomas janvier 2015.jpg', 'Église Saint-Thomas de Strasbourg'),
+        // prettier-ignore
+        p('Q845468', 'Musée d\'Art moderne et contemporain de Strasbourg', 'museum', ['museums', 'art'], 48.5794, 7.7361, 2, 'Le musée d\'Art moderne et contemporain de Strasbourg (MAMCS) a été inauguré par Catherine Trautmann, alors ministre de la Culture et ancien maire de Strasbourg, en décembre 1998.', 'Mamcs-côtéPetiteFrance.jpg', 'Musée d\'Art moderne et contemporain de Strasbourg'),
+        // prettier-ignore
+        p('Q1561438', 'Palais Rohan', 'monument', ['monuments', 'history', 'photo'], 48.581, 7.752, 2, 'Le palais Rohan se situe dans le centre-ville de Strasbourg, Bas-Rhin, à côté de la cathédrale. Il abrite aujourd\'hui trois musées, le musée des Arts décoratifs, le musée des Beaux-Arts et le Musée archéologique.', 'Palais Rohan Jan 2020 (cropped).jpg', 'Palais Rohan (Strasbourg)'),
+        // prettier-ignore
+        p('Q1504491', 'Église Saint-Paul de Strasbourg', 'church', ['monuments', 'history'], 48.5861, 7.75971, 2, 'L’église Saint-Paul de Strasbourg (« Paulskirche » en allemand) est située à l\'intersection des quais Zorn et Mullenheim, au confluent de l\'Aar et de l\'Ill.', 'Église réformée Saint-Paul @ Strasbourg (44894771264).jpg', 'Église Saint-Paul de Strasbourg'),
+        // prettier-ignore
+        p('Q2212725', 'Église Saint-Pierre-le-Vieux de Strasbourg', 'church', ['monuments', 'history'], 48.58278, 7.73972, 2, 'L\'église Saint-Pierre-le-Vieux est une église ancienne située dans la ville Strasbourg. C\'est un simultaneum, un édifice de culte voué conjointement aux confessions protestante et catholique. Édifiée de 1381 à 1428, l\'église passe à la Réforme en 1529.', 'Side view of Saint-Pierre-le-Vieux (day).jpg', 'Église Saint-Pierre-le-Vieux de Strasbourg'),
+        // prettier-ignore
+        p('Q1534869', 'Église protestante Saint-Pierre-le-Jeune de Strasbourg', 'church', ['monuments', 'history'], 48.58556, 7.74639, 2, 'L’église protestante Saint-Pierre-le-Jeune est un édifice de culte luthérien situé à Strasbourg dans le département français du Bas-Rhin en région Grand Est. Elle se situe place Saint-Pierre-le-Jeune dans le centre historique de la ville.', 'Strasbourg - église St. Pierre le jeune protestant - 1.jpg', 'Église protestante Saint-Pierre-le-Jeune de Strasbourg'),
+        // prettier-ignore
+        p('Q3115094', 'Grande mosquée de Strasbourg', 'church', ['monuments', 'history'], 48.57306, 7.73717, 2, 'La grande mosquée de Strasbourg se trouve dans le quartier du Heyritz à Strasbourg en Alsace. Inaugurée en 2012, elle remplace une salle de prière installée depuis 1982 dans une ancienne usine.', 'Strasbourg la grande mosquée 2013 b.jpg', 'Grande mosquée de Strasbourg'),
+        // prettier-ignore
+        p('Q1753950', 'Place Kléber', 'monument', ['monuments', 'history', 'photo'], 48.58333, 7.74611, 2, 'La place Kléber (en allemand : Kleberplatz ; en alsacien : Klewerplàtz) est la principale place publique du centre-ville de Strasbourg.', 'Place Kléber on a rainy day.jpg', 'Place Kléber'),
+        // prettier-ignore
+        p('Q220280', 'Musée zoologique de la ville de Strasbourg', 'museum', ['museums', 'history'], 48.5829, 7.7648, 2, 'Le Musée zoologique de la ville de Strasbourg présente des collections de zoologie appartenant à la Ville de Strasbourg. Longtemps géré par du personnel universitaire, il fait aujourd\'hui partie intégrante du réseau des musées de la Ville de Strasbourg.', 'Musée zoologique de Strasbourg.JPG', 'Musée zoologique de la ville de Strasbourg'),
+        // prettier-ignore
+        p('Q643186', 'Palais du Rhin', 'monument', ['monuments', 'history', 'photo'], 48.5876, 7.7526, 2, 'Le palais du Rhin, ancien palais impérial, se situe à Strasbourg sur la place de la République qu’il domine de son imposant dôme.', 'Palais Rhin Strasbourg 6.jpg', 'Palais du Rhin'),
+        // prettier-ignore
+        p('Q5412477', 'Palais des droits de l\'homme', 'monument', ['monuments', 'history', 'photo'], 48.59694, 7.77472, 2, 'Le Palais des droits de l\'homme est un édifice inauguré en 1995 à Strasbourg en France, conçu par l\'architecte britannique Richard Rogers pour accueillir la Cour européenne des droits de l\'homme.', 'Cour européenne des droits de l\'homme (Strasbourg) (2).jpg', 'Palais des droits de l\'homme'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('toulouse');
+    return {
+      city: {
+        key: 'toulouse',
+        name: 'Toulouse',
+        aliases: ['toulouse'],
+        center: { latitude: 43.6045, longitude: 1.444 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q738044', 'Stadium de Toulouse', 'monument', ['sport', 'monuments'], 43.5833, 1.43406, 3, 'Le Stadium de Toulouse, précédemment appelé Stadium municipal, est la plus grande enceinte sportive de Toulouse. Ses 33 150 places assises en font le treizième stade français en 2016.', 'Stadium-Lory.jpg', 'Stadium de Toulouse'),
+        // prettier-ignore
+        p('Q1094325', 'Cité de l\'espace', 'museum', ['museums', 'history'], 43.58696, 1.49316, 2, 'La Cité de l\'espace est un centre de culture scientifique français, inaugurée à Toulouse (Haute-Garonne) en juin 1997. Il est orienté vers l\'espace et la conquête spatiale, consacré autant à l\'astronomie qu\'à l\'astronautique.', 'CiteEspace-horiz.png', 'Cité de l\'espace'),
+        // prettier-ignore
+        p('Q1010268', 'Basilique Saint-Sernin de Toulouse', 'church', ['monuments', 'history'], 43.60849, 1.44213, 2, 'La basilique Saint-Sernin est le plus important édifice religieux catholique de Toulouse, chef-lieu de la région Occitanie. Elle se situe au cœur de la place du même nom.', 'Basilique Saint-Sernin de Toulouse - exposition ouest-1-.jpg', 'Basilique Saint-Sernin de Toulouse'),
+        // prettier-ignore
+        p('Q2737833', 'Cathédrale Saint-Étienne de Toulouse', 'church', ['monuments', 'history'], 43.5999, 1.4504, 2, 'La cathédrale Saint-Étienne de Toulouse est une cathédrale catholique romaine du centre historique de Toulouse, dans le département de la Haute-Garonne en France. Elle a donné son nom au quartier qui l\'entoure. On ne connaît pas les origines de la cathédrale.', 'Façade de la cathédrale Saint-Étienne de Toulouse.jpg', 'Cathédrale Saint-Étienne de Toulouse'),
+        // prettier-ignore
+        p('Q422', 'Muséum de Toulouse', 'museum', ['museums', 'history'], 43.59415, 1.4494, 2, 'Le muséum d\'histoire naturelle de Toulouse (MHNT) est un musée d’histoire naturelle et d’ethnologie situé dans le Jardin des Plantes de Toulouse, quartier de Busca-Montplaisir. Ses collections représentent environs deux millions et demi d\'items.', 'Logo museum 100px.gif', 'Muséum de Toulouse'),
+        // prettier-ignore
+        p('Q2013009', 'Observatoire de Toulouse', 'monument', ['monuments', 'history', 'photo'], 43.61233, 1.46278, 2, 'L\'observatoire de Toulouse est un observatoire astronomique français, fondé en 1733 dans la ville de Toulouse par l\'académie des sciences, inscriptions et belles-lettres de Toulouse.', 'Observatoire de Toulouse.jpg', 'Observatoire de Toulouse'),
+        // prettier-ignore
+        p('Q2887166', 'Basilique Notre-Dame de la Daurade', 'church', ['monuments', 'history'], 43.60083, 1.43972, 2, 'La basilique Notre-Dame de la Daurade, dite aussi Sainte-Marie de la Daurade, est une église toulousaine ayant titre de basilique mineure. Elle se situe le long des quais de la Garonne, près de la place et du port du même nom.', '31 - Toulouse - Basilique de la Daurade - Façade.jpg', 'Basilique Notre-Dame de la Daurade'),
+        // prettier-ignore
+        p('Q1376', 'Musée Saint-Raymond', 'museum', ['museums', 'history'], 43.60787, 1.44112, 2, 'Le musée Saint-Raymond, musée d\'Archéologie de Toulouse, ou plus simplement musée Saint-Raymond, anciennement musée des Antiques, est le musée archéologique de Toulouse ouvert en 1892.', 'Musée Saint-Raymond - Toulouse.jpg', 'Musée Saint-Raymond'),
+        // prettier-ignore
+        p('Q2759640', 'Couvent des Jacobins de Toulouse', 'church', ['monuments', 'history'], 43.60389, 1.44021, 2, 'Le couvent des Jacobins de Toulouse est un édifice religieux situé dans le centre de la ville de Toulouse, en France, à mi-chemin entre le Capitole et la Garonne, juste à côté du lycée Pierre-de-Fermat.', 'Couvent des Jacobins de Toulouse.jpg', 'Couvent des Jacobins de Toulouse'),
+        // prettier-ignore
+        p('Q1460090', 'Pont Neuf', 'monument', ['monuments', 'history', 'photo'], 43.59944, 1.43972, 2, 'Le pont Neuf est un pont de Toulouse sur la Garonne, il relie la place du Pont-Neuf à la rue de la République. Construit aux XVIe et XVIIe siècles il est, en dépit de son nom, le plus vieux pont de la ville franchissant la Garonne.', 'Le Pont-Neuf de Toulouse.jpg', 'Pont Neuf (Toulouse)'),
+        // prettier-ignore
+        p('Q3580780', 'Église Notre-Dame du Taur', 'church', ['monuments', 'history'], 43.6056, 1.44291, 2, 'L\'église Notre-Dame du Taur est un édifice religieux catholique, qui se trouve au no 12 bis rue du Taur, entre la place du Capitole et la basilique Saint-Sernin, dans le centre-ville de Toulouse.', '31 - Eglise Notre-Dame du Taur - Facade.jpg', 'Église Notre-Dame du Taur'),
+        // prettier-ignore
+        p('Q167182', 'Musée Georges-Labit', 'museum', ['museums', 'history'], 43.59112, 1.45846, 2, 'Le musée Georges-Labit est un musée municipal de Toulouse consacré aux arts asiatiques.', 'Musée Georges Labit.jpg', 'Musée Georges-Labit'),
+        // prettier-ignore
+        p('Q3162611', 'Jardin japonais de Toulouse', 'park', ['nature', 'family'], 43.6119, 1.43234, 2, 'Le jardin japonais Pierre-Baudis de Toulouse est un parc classé jardin remarquable de France se situant au nord du centre-ville de Toulouse en France, dans le quartier Compans-Caffarelli.', 'Lac et pavillon du thé.jpg', 'Jardin japonais de Toulouse'),
+        // prettier-ignore
+        p('Q2968376', 'Le Château d\'eau', 'monument', ['monuments', 'history', 'photo'], 43.59869, 1.43693, 2, 'Le Château d’eau est une tour en briques située à la jonction du cours Dillon et du Pont-Neuf, à Toulouse.', 'Chateau d\'eau Laganne.jpg', 'Le Château d\'eau'),
+        // prettier-ignore
+        p('Q1520861', 'Pont des Catalans', 'monument', ['monuments', 'history', 'photo'], 43.60346, 1.42803, 2, 'Le pont des Catalans est un pont toulousain traversant la Garonne. C\'est un pont en arc et pierre et béton armé inauguré en 1908. On doit sa construction à l\'architecte Paul Séjourné.', 'Pont des Catalans nuit.JPG', 'Pont des Catalans'),
+        // prettier-ignore
+        p('Q3162572', 'Jardin des Plantes', 'park', ['nature', 'family'], 43.5929, 1.4511, 2, 'Le jardin des Plantes est un jardin public de Toulouse, chef-lieu de la région Occitanie, dans le Midi de la France. Il s\'agissait d\'un jardin des plantes et il en a conservé le nom mais pas le statut.', '(Toulouse) \'La Femme au paon\' by Falguière, \'Jardin des plantes\'.jpg', 'Jardin des Plantes (Toulouse)'),
+        // prettier-ignore
+        p('Q3230368', 'Les Abattoirs', 'museum', ['museums', 'art'], 43.6009, 1.42954, 2, 'Les Abattoirs, Musée - Frac Occitanie Toulouse est une institution culturelle d\'art moderne et contemporain située à Toulouse.', 'Les abattoirs - Musée d\'art moderne de Toulouse.jpg', 'Les Abattoirs'),
+        // prettier-ignore
+        p('Q3100560', 'Ponts-Jumeaux', 'monument', ['monuments', 'history', 'photo'], 43.61111, 1.41944, 2, 'L\'appellation Ponts-Jumeaux désigne différentes entités liées à Toulouse : un ensemble de trois ponts inscrits au titre des monuments historiques, un quartier de Toulouse, un échangeur autoroutier et un ancien stade.', 'Ponts-Jumeaux Toulouse.jpg', 'Ponts-Jumeaux'),
+        // prettier-ignore
+        p('Q3580740', 'Église Notre-Dame de la Dalbade', 'church', ['monuments', 'history'], 43.59763, 1.44247, 2, 'L’église Notre-Dame de la Dalbade est un lieu de culte catholique qui se situe rue de la Dalbade dans le quartier des Carmes à Toulouse en France. Il ne faut pas la confondre avec la basilique de la Daurade sur le quai du même nom.', 'Façade de Notre-Dame de la Dalbade.jpg', 'Église Notre-Dame de la Dalbade'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('bologna');
+    return {
+      city: {
+        key: 'bologna',
+        name: 'Bologne',
+        aliases: ['bologne', 'bologna'],
+        center: { latitude: 44.5, longitude: 11.35 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q810103', 'Basilique San Petronio de Bologne', 'church', ['monuments', 'history'], 44.49278, 11.34361, 2, 'La basilique San Petronio (Basilica di San Petronio en italien) est une basilique d\'architecture gothique située sur la Piazza Maggiore à Bologne en Italie. Elle est dédiée à saint Pétrone, évêque au Ve siècle devenu saint patron de la ville.', 'Bologna italy basilica di San Petronio.jpg', 'Basilique San Petronio de Bologne'),
+        // prettier-ignore
+        p('Q994471', 'Fontaine de Neptune', 'monument', ['monuments', 'history', 'photo'], 44.49428, 11.34268, 2, 'La fontaine de Neptune (italien : fontana del Nettuno), ou le Géant, est une fontaine allégorique monumentale de style maniériste du XVIe siècle, de la Piazza del Nettuno à Bologne, en Émilie-Romagne, en Italie, dédiée au dieu Neptune de la mythologie…', 'Fontana del Nettuno, Bologna.jpg', 'Fontaine de Neptune (Bologne)'),
+        // prettier-ignore
+        p('Q634917', 'Piazza Maggiore', 'monument', ['monuments', 'history', 'photo'], 44.5, 11.35, 2, 'La Piazza Maggiore (la « Grande Place »),(« Piâza Mażåur » en Bolonais) est la principale place de Bologne, autour de laquelle se trouvent les plus importants édifices de la ville datant de la période médiévale.', 'Bologna-vista02.jpg', 'Piazza Maggiore'),
+        // prettier-ignore
+        p('Q1103550', 'Pinacothèque nationale de Bologne', 'museum', ['museums', 'art'], 44.49771, 11.35354, 2, 'La pinacothèque nationale de Bologne (italien : Pinacoteca nazionale di Bologna est le musée principal de la ville de Bologne, en Émilie-Romagne.', 'Pinacoteca nazionale di bologna 00.JPG', 'Pinacothèque nationale de Bologne'),
+        // prettier-ignore
+        p('Q810107', 'Basilique Santo Stefano de Bologne', 'church', ['monuments', 'history'], 44.49216, 11.34885, 2, 'La basilique Santo Stefano (en français : Saint-Étienne) de Bologne (Émilie-Romagne, Italie), élevée à son origine hors les murs de la ville romaine de Bononia, à la croisée de la via Æmilia et de la via Flaminia minore — aujourd’hui en plein centre-ville,…', 'Veduta dell\'abbazia di Santo Stefano, Bologna.jpg', 'Basilique Santo Stefano de Bologne'),
+        // prettier-ignore
+        p('Q157818', 'Palais des Notaires', 'monument', ['monuments', 'history', 'photo'], 44.49346, 11.34251, 2, 'Le palais des Notaires (en italien, Palazzo dei Notai) est un édifice historique situé sur la Piazza Maggiore à Bologne. Il fut construit en 1381 par la société des Notaires dans le but d\'en faire leur siège.', 'Palazzo dei Notai.01.jpg', 'Palais des Notaires'),
+        // prettier-ignore
+        p('Q3671680', 'Cimetière monumental de la chartreuse de Bologne', 'monument', ['monuments', 'history', 'photo'], 44.4964, 11.3095, 2, 'Le cimetière monumental de la chartreuse de Bologne (en italien, Cimitero monumentale della Certosa di Bologna ) est un cimetière de Bologne en Italie.', 'Entrata Certosa Bologna.JPG', 'Cimetière monumental de la chartreuse de Bologne'),
+        // prettier-ignore
+        p('Q1476981', 'Palais de l\'Archiginnasio', 'monument', ['monuments', 'history', 'photo'], 44.4922, 11.3435, 2, 'Le palais de l\'Archiginnasio (en italien : Palazzo dell\'Archiginnasio) est un édifice de style Renaissance datant du XVIe siècle situé à Bologne en Émilie-Romagne, Italie du nord.', 'BO-Archiginnasio.jpg', 'Palais de l\'Archiginnasio'),
+        // prettier-ignore
+        p('Q16511590', 'Tour Asinelli', 'monument', ['monuments', 'history', 'photo'], 44.4942, 11.3467, 2, 'La tour Asinelli (en italien : torre degli Asinelli) est une tour de Bologne, en Italie. Avec sa tour jumelle Garisenda, elles sont l\'un des symboles de la ville.', '2tours bologne 082005.jpg', 'Tour Asinelli'),
+        // prettier-ignore
+        p('Q3671020', 'Basilique Saint-Martin de Bologne', 'church', ['monuments', 'history'], 44.49725, 11.34659, 2, 'La basilique Saint-Martin-Majeur (en italien : basilica di San Martino Maggiore), ou simplement basilique Saint-Martin, se dresse sur la piazza San Martino, dans le centre historique de Bologne. La paroisse est dirigée par les pères carmélites.', 'San martino maggiore, bologna 01.JPG', 'Basilique Saint-Martin de Bologne'),
+        // prettier-ignore
+        p('Q672894', 'Basilique San Francesco', 'church', ['monuments', 'history'], 44.495, 11.33528, 2, 'La basilique San Francesco est une basilique mineure franciscaine du quartier nord-ouest de Bologne, près des fortifications dei Torresotti (actuelle Porta Nova) et qui date du XIIIe siècle. Sa façade donne sur la piazza de Marchi.', 'Chiesa di S. Francesco, Bologna. Facciata.jpg', 'Basilique San Francesco (Bologne)'),
+        // prettier-ignore
+        p('Q1084955', 'Palais Magnani', 'monument', ['monuments', 'history', 'photo'], 44.5075, 11.35138, 2, 'Le palais Magnani est l\'un des palais de la ville de Bologne.', 'Palazzo Magnani, Bologna, Italia.jpg', 'Palais Magnani'),
+        // prettier-ignore
+        p('Q1021897', 'Basilique Santa Maria dei Servi', 'church', ['monuments', 'history'], 44.4917, 11.3526, 2, 'La basilique Santa Maria dei Servi est une basilique catholique de Bologne, en Italie.', 'BO-chiesadeiservi.jpg', 'Basilique Santa Maria dei Servi (Bologne)'),
+        // prettier-ignore
+        p('Q3330623', 'Musée international et bibliothèque de la Musique', 'museum', ['museums', 'history'], 44.4927, 11.3501, 2, 'Le musée international et bibliothèque de la Musique de Bologne est l\'aboutissement d’un projet culturel engagé par la municipalité avec la contribution du Cabinet présidentiel et du ministère de la Culture.', 'Museomusicalogo.jpg', 'Musée international et bibliothèque de la Musique (Bologne)'),
+        // prettier-ignore
+        p('Q23946718', 'Palais Davia Bargellini', 'monument', ['monuments', 'history', 'photo'], 44.49226, 11.35189, 2, 'Le palais Davia Bargellini est un palais de style baroque situé sur la Strada Maggiore, dans le centre de Bologne, en Italie. Il accueille actuellement le musée Davia Bargellini.', 'Palazzo Bargellini, Bologna.jpg', 'Palais Davia Bargellini'),
+        // prettier-ignore
+        p('Q18386174', 'Palais Malvezzi Campeggi', 'monument', ['monuments', 'history', 'photo'], 44.49583, 11.34918, 2, 'Le palais Malvezzi Campeggi (Palazzo Malvezzi Campeggi) est un palais Renaissance situé Via Zamboni, à l\'angle sud-ouest de la Via Marsala, au centre de Bologne. Il est situé en face de la basilique San Giacomo Maggiore et juste au nord-est du palais Magnani.', 'Bologna, palazzo malvezzi campeggi 01.JPG', 'Palais Malvezzi Campeggi'),
+        // prettier-ignore
+        p('Q28772011', 'Palais Pepoli', 'monument', ['monuments', 'history', 'photo'], 44.49256, 11.34667, 2, 'Le Palazzo Pepoli (communément appelé Palazzo Pepoli Vecchio pour le distinguer du Palazzo Pepoli Campogrande) est un bâtiment historique situé dans le centre de Bologne près des deux tours, via Castiglione.', 'Museo della storia di Bologna abc2.jpg', 'Palais Pepoli'),
+        // prettier-ignore
+        p('Q3890540', 'Palais municipal', 'monument', ['monuments', 'history', 'photo'], 44.50091, 11.37082, 2, 'Le palais municipal (Palazzo Municipale en italien), appelé initialement le Palazzo del Corte de Ferrare est situé sur la Piazza del Municipio.', 'Ferrara Palazzo Municipale.jpg', 'Palais municipal (Ferrare)'),
+        // prettier-ignore
+        p('Q3685212', 'San Michele in Bosco', 'church', ['monuments', 'history'], 44.4809, 11.34206, 2, 'San Michele in Bosco est un complexe religieux à Bologne, en Italie, qui comprend l’église du même nom et un monastère olivétain.', 'BO-Bologna-1954-San-Michele-in-Bosco.jpg', 'San Michele in Bosco'),
+        // prettier-ignore
+        p('Q16251602', 'Arco del Meloncello', 'monument', ['monuments', 'history', 'photo'], 44.49012, 11.31098, 2, 'L\'Arco del Meloncello est une structure rococo du XVIIIe siècle à Bologne, qui forme un portique piéton au-dessus de la route (d\'où une arche) ; il fait partie du Portico di San Luca, une longue arcade qui abritait le chemin allant de la cathédrale de…', 'Meloncello.jpg', 'Arco del Meloncello'),
+        // prettier-ignore
+        p('Q18129123', 'Palais Albergati', 'monument', ['monuments', 'history', 'photo'], 44.48994, 11.33478, 2, 'Le Palazzo Albergati est un palais Renaissance situé dans le centre de Bologne, en Italie.', 'Palazzo Albergati Bologna.JPG', 'Palais Albergati'),
+        // prettier-ignore
+        p('Q18129129', 'Palais de la Caisse d\'épargne', 'monument', ['monuments', 'history', 'photo'], 44.49165, 11.34598, 2, 'Le Palais de la Caisse d\'épargne de Bologne (en italien : Palazzo della Cassa di Risparmio) est un édifice de style éclectique de la fin du XIXe siècle situé au cœur de Bologne, entre la Via Farini et la Piazza Minghetti.', 'Palazzo di Residenza della Cassa di Risparmio di Bologna, Bologna (26077931373).jpg', 'Palais de la Caisse d\'épargne (Bologne)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('turin');
+    return {
+      city: {
+        key: 'turin',
+        name: 'Turin',
+        aliases: ['turin', 'torino'],
+        center: { latitude: 45.0667, longitude: 7.7 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q62149', 'Juventus Stadium', 'monument', ['sport', 'monuments'], 45.10944, 7.64111, 3, 'Le Juventus Stadium, également connu sous le nom commercial Allianz Stadium, est un stade de football situé dans la ville italienne de Turin, dans le Piémont, qui accueille les matchs à domicile de la Juventus Football Club.', 'Juventus v Real Madrid, Champions League, Stadium, Turin, 2013.jpg', 'Juventus Stadium'),
+        // prettier-ignore
+        p('Q19877', 'Musée égyptologique de Turin', 'museum', ['museums', 'history'], 45.06833, 7.68444, 3, 'Le musée égyptien de Turin (en italien : Museo egizio), ou « musée des Antiquités égyptiennes de Turin », possède l\'une des plus importantes collections égyptologiques du monde.', 'Museo Egizio di Torino - Logo (Italia, 2015).svg', 'Musée égyptologique de Turin'),
+        // prettier-ignore
+        p('Q958699', 'Cathédrale Saint-Jean-Baptiste de Turin', 'church', ['monuments', 'history'], 45.07332, 7.68544, 3, 'La cathédrale Saint-Jean-Baptiste de Turin (en Italien : Cattedrale di San Giovanni Battista) est la principale église de Turin, en Italie. Elle a également été appelée église métropolitaine Saint-Jean de Turin.', 'Duomo (Turin) 01.jpg', 'Cathédrale Saint-Jean-Baptiste de Turin'),
+        // prettier-ignore
+        p('Q1145261', 'Basilique de Superga', 'church', ['monuments', 'history'], 45.08083, 7.76778, 3, 'La basilique de Superga est une basilique mineure de Turin, œuvre de l\'architecte baroque italien Filippo Juvarra.', 'Basilica di Superga (Turin).jpg', 'Basilique de Superga'),
+        // prettier-ignore
+        p('Q19824', 'Palais royal', 'monument', ['monuments', 'history', 'photo'], 45.0727, 7.686, 3, 'Le palais royal de Turin (en italien, Palazzo Reale di Torino), est un édifice historique italien de la ville de Turin dans le Piémont. Il fait partie de l\'ensemble des résidences de la famille royale de Savoie, classées au patrimoine mondial depuis 1997.', 'Torino - Palazzo Reale - 1.jpg', 'Palais royal (Turin)'),
+        // prettier-ignore
+        p('Q19826', 'Palais Madame', 'monument', ['monuments', 'history', 'photo'], 45.07105, 7.6855, 2, 'Le palais Madame (en italien, Palazzo Madama) est un palais situé à Turin (Piémont, Italie).', 'Palazzo Madama, Torino crop.jpg', 'Palais Madame (Turin)'),
+        // prettier-ignore
+        p('Q19829', 'Palais Carignan', 'monument', ['monuments', 'history', 'photo'], 45.06889, 7.68611, 2, 'Le palais Carignan (en italien : Palazzo Carignano) est un palais baroque situé à Turin, au Piémont en Italie.', 'Torino Palazzo Carignano Esterno 1.jpg', 'Palais Carignan'),
+        // prettier-ignore
+        p('Q19830', 'Château du Valentino', 'monument', ['monuments', 'history', 'photo'], 45.05433, 7.68553, 2, 'Le château du Valentino (en italien : Castello del Valentino) est un château de la ville de Turin, dans la région du Piémont en Italie. Il est situé sur les rives du Pô, dans le parc du Valentino.', 'Valentino castle.jpg', 'Château du Valentino'),
+        // prettier-ignore
+        p('Q2245152', 'Galerie de Savoie', 'museum', ['museums', 'art'], 45.07405, 7.68612, 2, 'La galerie de Savoie (en italien : Galleria Sabauda), à Turin, est un musée d\'art moderne et l\'une des principales et prestigieuses pinacothèques d\'Italie.', '3324TorinoGalleriaSabauda.jpg', 'Galerie de Savoie'),
+        // prettier-ignore
+        p('Q183202', 'Teatro Regio', 'monument', ['localCulture', 'monuments'], 45.0705, 7.68804, 2, 'Le Teatro Regio (Théâtre royal) de Turin compte parmi les plus prestigieuses scènes d\'opéra d\'Italie. Il dispose de 1500 places assises et est situé sur la grande place Castello de Turin.', 'Teatro Regio - sala 2005b.jpg', 'Teatro Regio (Turin)'),
+        // prettier-ignore
+        p('Q19874', 'Musée national du cinéma', 'museum', ['museums', 'history'], 45.06954, 7.69323, 2, 'Le musée national du cinéma (italien : Museo Nazionale del Cinema - Fondazione Maria Adriana Prolo) est un musée consacré à l\'histoire du cinéma italien et international situé dans le centre historique de Turin, en Piémont.', 'Mole Antonelliana in Turin.jpg', 'Musée national du cinéma'),
+        // prettier-ignore
+        p('Q115695', 'Observatoire astronomique de Turin', 'monument', ['monuments', 'history', 'photo'], 45.04129, 7.76513, 2, 'L\'Observatoire astronomique de Turin (en italien : Osservatorio Astronomico di Torino), connu sous le nom de Pino Torinese, est un observatoire astronomique situé dans la ville de Pino Torinese située à côté de la ville de Turin en Italie.', 'Pino torinese osservatorio edificio storico.jpg', 'Observatoire astronomique de Turin'),
+        // prettier-ignore
+        p('Q19850', 'Château de Moncalieri', 'monument', ['monuments', 'history', 'photo'], 45.00217, 7.68722, 2, 'Le château de Moncalieri (en italien : Castello di Moncalieri), est un édifice historique italien, situé dans la ville de Moncalieri dans le Piémont.', 'Castle of Moncalieri (1).jpg', 'Château de Moncalieri'),
+        // prettier-ignore
+        p('Q1895577', 'Sanctuaire Marie-Auxiliatrice de Turin', 'church', ['monuments', 'history'], 45.08083, 7.67583, 2, 'Le sanctuaire Marie-Auxiliatrice de Turin est une basilique mineure de l’Église catholique située à Turin, au nord de l\'Italie. Elle est dédiée à Marie Auxiliatrice (c\'est-à-dire « qui vient en aide »).', '3256TorinoSMariaAusiliatrice.jpg', 'Sanctuaire Marie-Auxiliatrice de Turin'),
+        // prettier-ignore
+        p('Q19833', 'Villa della Regina', 'museum', ['museums', 'history'], 45.05804, 7.708, 2, 'La villa della Regina ou Vigna di Madama est un palais de la ville de Turin en Italie. Elle fut construite par la maison de Savoie au XVIIe siècle.', 'Torino Villa della Regina Esterno Est 02.jpg', 'Villa della Regina'),
+        // prettier-ignore
+        p('Q975240', 'Pinacothèque Agnelli', 'museum', ['museums', 'art'], 45.03306, 7.66611, 2, 'La Pinacothèque Giovanni et Marella Agnelli, ou Pinacoteca Giovanni e Marella Agnelli, est un musée de peinture, situé à Turin, en Italie, dans le quartier historique de Fiat, le Lingotto.', 'La Pinacothèque Giovanni et Marella Agnelli au Lingotto (Turin) (2861118854).jpg', 'Pinacothèque Agnelli'),
+        // prettier-ignore
+        p('Q1054755', 'Porte Palatine', 'monument', ['monuments', 'history', 'photo'], 45.075, 7.68472, 2, 'La porte Palatine est un monument ancien de Turin, en Italie. Une partie de sa structure date de l\'époque romaine et le reste de l\'époque médiévale.', 'Porta Palatina Torino.JPG', 'Porte Palatine'),
+        // prettier-ignore
+        p('Q3508094', 'Synagogue de Turin', 'church', ['monuments', 'history'], 45.06027, 7.68214, 2, 'La synagogue de Turin, située place Primo Levi, anciennement via Pie V, dans le quartier San Salvario, à proximité de la gare de Turin-Porta-Nuova, a été inaugurée en 1884, gravement endommagée lors des bombardements de 1942, et reconstruite en 1949.', 'Synagogue de Turin (Torino).JPG', 'Synagogue de Turin'),
+        // prettier-ignore
+        p('Q2836365', 'Musée de l\'Automobile de Turin', 'museum', ['museums', 'history'], 45.03185, 7.67348, 2, 'Le Musée national de l\'Automobile de Turin - MAUTO, dédié à l\'origine à Carlo Biscaretti di Ruffia l\'est maintenant à Gianni Agnelli.', 'Torino-MuseoAutomobile (LogoSuVetrata).jpg', 'Musée de l\'Automobile de Turin'),
+        // prettier-ignore
+        p('Q3902167', 'Place Carlo-Felice', 'monument', ['monuments', 'history', 'photo'], 45.0636, 7.6796, 2, 'La place Carlo-Felice (en italien : Piazza Carlo Felice), est une grande place située face à la gare de Turin-Porta-Nuova à Turin en Italie.', 'Porta Nuova Piazza Carlo Felice Torino.JPG', 'Place Carlo-Felice'),
+        // prettier-ignore
+        p('Q868498', 'Église Gran Madre di Dio de Turin', 'church', ['monuments', 'history'], 45.0622, 7.6991, 2, 'L\'église Gran Madre di Dio est une église de style néoclassique située à Turin en face de la place Vittorio Veneto, sur le côté est du pont Vittorio Emanuele I.', 'Chiesa della Gran Madre di Dio (Torino) 03.jpg', 'Église Gran Madre di Dio de Turin'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('verona');
+    return {
+      city: {
+        key: 'verona',
+        name: 'Vérone',
+        aliases: ['verone', 'verona'],
+        center: { latitude: 45.4333, longitude: 10.9833 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q641556', 'Arènes de Vérone', 'monument', ['monuments', 'history', 'photo'], 45.43889, 10.99444, 3, 'Les arènes de Vérone (en italien : Arena di Verona), aussi appelées l\'amphithéâtre de Vérone, sont un amphithéâtre romain situé dans le centre historique de Vérone (province de Vénétie, dans le nord de l\'Italie).', 'Arena-XE3F2406a.jpg', 'Arènes de Vérone'),
+        // prettier-ignore
+        p('Q540546', 'Pont de pierre', 'monument', ['monuments', 'history', 'photo'], 45.44778, 11, 2, 'Le pont de pierre ou Ponte Pietra est un pont routier romain, restauré à la fin du XIIIe siècle, qui franchit le fleuve Adige à Vérone, au nord de la ville.', 'Verona (119277577).jpeg', 'Pont de pierre (Vérone)'),
+        // prettier-ignore
+        p('Q2713844', 'Cathédrale Santa Maria Matricolare de Vérone', 'church', ['monuments', 'history'], 45.44705, 10.99685, 2, 'La cathédrale Sainte-Marie-Matricolare (en italien : Cattedrale di Santa Maria Matricolare), appelée aussi Duomo di Verona, est la cathédrale du diocèse de Vérone en Vénétie, dans le nord-est de l\'Italie. Elle se trouve dans le centre-ville de Vérone.', 'Vérone - Cathédrale Santa Maria Matricolare - Vue générale.jpg', 'Cathédrale Santa Maria Matricolare de Vérone'),
+        // prettier-ignore
+        p('Q1763642', 'Basilique Saint-Zénon de Vérone', 'church', ['monuments', 'history'], 45.4425, 10.97917, 2, 'La basilique Saint-Zénon, appelée aussi en italien San Zeno Maggiore ou San Zenone, est une église de style roman construite à Vérone, dans la région de Vénétie. Cette basilique a connu de nombreuses vicissitudes au cours des siècles.', 'Basilica di San Zeno 10.jpg', 'Basilique Saint-Zénon de Vérone'),
+        // prettier-ignore
+        p('Q1049016', 'Castelvecchio', 'monument', ['monuments', 'history', 'photo'], 45.43972, 10.98777, 2, 'Le Castelvecchio, contraction des mots italiens castello (château) et vecchio (vieux), est le monument en brique rouge le plus important de l\'architecture civile du Moyen Âge à Vérone.', 'Castelvecchio VR.jpg', 'Castelvecchio'),
+        // prettier-ignore
+        p('Q2717102', 'Piazza delle Erbe', 'monument', ['monuments', 'history', 'photo'], 45.44325, 10.9971, 2, 'La piazza delle Erbe est la plus ancienne place de Vérone en Vénétie (Italie). Elle est située à l\'emplacement de l\'ancien forum romain et constitue le cœur historique et architectural de la ville.', 'Piazza delle Erbe - Palazzo Maffei (Verona).jpg', 'Piazza delle Erbe (Vérone)'),
+        // prettier-ignore
+        p('Q1153879', 'Arco dei Gavi', 'monument', ['monuments', 'history', 'photo'], 45.4401, 10.98877, 2, 'L\'Arco dei Gavi est un arc de triomphe antique situé à Vérone, Italie du Nord. Il s’agit d’un cas très rare d’arc honorifique et monumental à usage privé dans l’architecture romaine.', 'Arco Gavi.jpg', 'Arco dei Gavi'),
+        // prettier-ignore
+        p('Q1056360', 'Piazza Bra', 'monument', ['monuments', 'history', 'photo'], 45.43861, 10.99278, 2, 'La piazza Bra, nommée plus simplement par les Véronais la Bra (du véronais Braida, terme lui-même issu du lombard breit, « large ») est la principale place de la ville italienne de Vérone, dans la province de Vérone, en Vénétie.', 'Piazza Bra, Verona.jpg', 'Piazza Bra'),
+        // prettier-ignore
+        p('Q1809027', 'Pont Scaliger', 'monument', ['monuments', 'history', 'photo'], 45.44028, 10.98722, 2, 'Le pont Scaliger (Ponte Scaligero ou Ponte di Castel Vecchio), est un pont médiéval fortifié qui franchit l\'Adige à Vérone. Il fait partie du Castel Vecchio. Sa grande arche de 48,70 m détint en son temps le record d\'ouverture pour un pont en arc.', 'Castelvecchio - Verona - Italy - 2026 - 03.jpg', 'Pont Scaliger'),
+        // prettier-ignore
+        p('Q1063320', 'Porta Borsari', 'monument', ['monuments', 'history', 'photo'], 45.44194, 10.9933, 2, 'La porta Borsari est une porte monumentale romaine du Ier siècle, autrefois, entrée principale de la ville fortifiée de Vérone dans la région de Vénétie.', 'Porta Borsari (Verona).jpg', 'Porta Borsari'),
+        // prettier-ignore
+        p('Q1819804', 'Tour des Lamberti', 'monument', ['monuments', 'history', 'photo'], 45.44295, 10.99775, 2, 'La Tour des Lamberti, Torre dei Lamberti en italien, est une tour médiévale faisant partie du palazzo della Ragione (ou palazzo del Comune) située sur la Piazza delle Erbe dans le centre historique de Vérone, dans le nord-est de l’Italie.', 'Lamberti.jpg', 'Tour des Lamberti'),
+        // prettier-ignore
+        p('Q3673253', 'Église Santa Maria Antica', 'church', ['monuments', 'history'], 45.44367, 10.99907, 2, 'L’église Santa Maria Antica est une église catholique romaine de Vérone de style roman datant de 1185.', 'Panorama Arche Scaligere.jpg', 'Église Santa Maria Antica'),
+        // prettier-ignore
+        p('Q3661293', 'Maison de Juliette', 'museum', ['museums', 'history'], 45.44198, 10.99868, 2, 'La maison de Juliette à Vérone (Casa di Giulietta di Verona en italien) est un musée de 1905 dans un logis seigneurial du XIIe siècle, avec son célèbre balcon reconstitué, à Vérone en Vénétie en Italie, où aurait pu se dérouler la tragédie théâtrale Roméo…', 'Casa Giulietta.jpg', 'Maison de Juliette'),
+        // prettier-ignore
+        p('Q2885181', 'Palais Bevilacqua', 'monument', ['monuments', 'history', 'photo'], 45.44093, 10.99162, 2, 'Le Palazzo Bevilacqua est un palais Renaissance de Vérone situé sur le Corso Cavour et attribué à l\'architecte Michele Sanmicheli.', 'Palazzo Bevilacqua.jpg', 'Palais Bevilacqua'),
+        // prettier-ignore
+        p('Q3889774', 'Palais Canossa', 'monument', ['monuments', 'history', 'photo'], 45.44042, 10.98958, 2, 'Le Palais Canossa est un palais de Vérone, situé Corso Cavour.', 'Palazzo Canossa.jpg', 'Palais Canossa (Vérone)'),
+        // prettier-ignore
+        p('Q21263209', 'Synagogue de Vérone', 'church', ['monuments', 'history'], 45.44214, 10.99681, 2, 'La synagogue de Vérone est un lieu de culte juif situé au cœur du centre historique de Vérone, non loin de la Piazza delle Erbe, dans la zone où se trouvait autrefois l\'ancien ghetto de Vérone.', 'Verona Synagogue 2023 KW 02.jpg', 'Synagogue de Vérone'),
+        // prettier-ignore
+        p('Q3890693', 'Palais Pompei', 'monument', ['monuments', 'history', 'photo'], 45.43836, 11.00231, 2, 'Le Palazzo Pompei est un bâtiment Renaissance situé à Vérone, dont la construction a été commandée par la famille Lavezzola au célèbre architecte de la Renaissance Michele Sanmicheli.', 'PalazzoPompeiVR.jpg', 'Palais Pompei'),
+        // prettier-ignore
+        p('Q1052661', 'Église Santa Maria in Organo de Vérone', 'church', ['monuments', 'history'], 45.44694, 11.00278, 2, 'Santa Maria in Organo est une église catholique romaine à Vérone, dans le nord de l\'Italie.', '716VeronaSMariaInOrgano.JPG', 'Église Santa Maria in Organo de Vérone'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('pisa');
     return {
       city: {
@@ -2821,6 +3129,148 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q3889504', 'Palais Agostini', 'monument', ['monuments', 'history', 'photo'], 43.71668, 10.39827, 2, 'Le palais Agostini (en italien Palazzo Agostini ou Palazzo dell\'Ussero ou Palazzo Rosso est un des palais Renaissance situé sur le lungarno de la rive droite de la ville de Pise.', 'Palazzo Agostini, Pisa.jpg', 'Palais Agostini'),
         // prettier-ignore
         p('Q55674421', 'Palais Bleu', 'museum', ['museums', 'art'], 43.71567, 10.39823, 2, 'Le palais bleu (en italien, Palazzo Blu), de son vrai nom Palazzo Giuli Rosselmini Gualandi, est un ancien palais aristocratique situé dans le centre historique de Pise en Toscane.', 'Palazzo Giuli1.JPG', 'Palais Bleu (Pise)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('amalfi-coast');
+    return {
+      city: {
+        key: 'amalfi-coast',
+        name: 'Côte amalfitaine',
+        aliases: ['cote amalfitaine', 'amalfi', 'positano', 'sorrente', 'sorrento', 'ravello'],
+        center: { latitude: 40.6333, longitude: 14.6 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1241298', 'Villa des Mystères', 'monument', ['monuments', 'history', 'photo'], 40.75369, 14.47744, 2, 'La Villa des Mystères est une villa romaine antique de caractère suburbain, située à 350 m de la porte d\'Herculanum de la cité antique de Pompéi, à proximité du mur nord de cette dernière. Elle fut ensevelie par l\'éruption du Vésuve en 79 et retrouvée en 1909.', 'Villa of the Mysteries in Pompeii.jpg', 'Villa des Mystères'),
+        // prettier-ignore
+        p('Q686306', 'Cathédrale Saint-André d\'Amalfi', 'church', ['monuments', 'history'], 40.63444, 14.60306, 2, 'La cathédrale Saint-André-Apôtre (cattedrale di Sant\'Andrea ou Duomo di Amalfi en italien) est la plus importante église de la commune d\'Amalfi, en Campanie (Italie). Elle est dédiée au premier apôtre André.', 'Amalfi BW 2013-05-15 10-09-21.jpg', 'Cathédrale Saint-André d\'Amalfi'),
+        // prettier-ignore
+        p('Q2015116', 'Amphithéâtre de Pompéi', 'monument', ['monuments', 'history', 'photo'], 40.75125, 14.49497, 2, 'L\'amphithéâtre de Pompéi fut construit vers 80 av. J.-C. Situé dans l\'angle sud-est de l\'enceinte de Pompéi. C\'est l\'un des plus anciens amphithéâtres permanents du monde romain.', 'Pompeii, Italy, Pompeii stadium.jpg', 'Amphithéâtre de Pompéi'),
+        // prettier-ignore
+        p('Q980745', 'Sanctuaire Notre-Dame-du-Rosaire de Pompéi', 'church', ['monuments', 'history'], 40.75, 14.50056, 2, 'Le sanctuaire de la Bienheureuse-Vierge-du-Saint-Rosaire de Pompéi, composé principalement de la basilique de Pompéi, est une église cathédrale et basilique catholique romaine de Pompéi en Italie. C\'est la cathédrale de la prélature territoriale de Pompéi.', 'Pompei duomo.jpg', 'Sanctuaire Notre-Dame-du-Rosaire de Pompéi'),
+        // prettier-ignore
+        p('Q2699249', 'Temple d\'Apollon', 'monument', ['monuments', 'history', 'photo'], 40.74919, 14.48442, 2, 'Le temple d\'Apollon est un édifice cultuel de la cité antique de Pompéi en Italie. Dans la partie sud-ouest de la ville, il est construit au IIe siècle av.', 'Pompei (5630368311).jpg', 'Temple d\'Apollon (Pompéi)'),
+        // prettier-ignore
+        p('Q2738834', 'Cathédrale de Salerne', 'church', ['monuments', 'history'], 40.68008, 14.76042, 2, 'La cathédrale de Salerne ou cathédrale Sainte-Marie-des-Anges-Saint-Matthieu-et-Saint-Grégoire VII (en italien : Duomo di Salerno ou cattedrale primaziale metropolitana di Santa Maria degli Angeli, San Matteo e San Gregorio VII) est la cathédrale en style…', 'Salerno 2013-05-17 09-37-10.jpg', 'Cathédrale de Salerne'),
+        // prettier-ignore
+        p('Q542944', 'Villa de Poppée', 'monument', ['monuments', 'history', 'photo'], 40.757, 14.453, 2, 'La Villa de Poppée ou Villa Poppaea est une villa romaine se trouvant entre Naples et Sorrente, dans l\'actuelle province de Naples, dans le sud de l\'Italie ; elle fut construite vers le Ier siècle.', 'Oplontis Peristyl room32.jpg', 'Villa de Poppée'),
+        // prettier-ignore
+        p('Q5915068', 'Maison de Julia Félix', 'monument', ['monuments', 'history', 'photo'], 40.7519, 14.4933, 2, 'La maison de Julia Félix, ou praedia de Julia Félix (le mot latin praedia désigne un domaine ou un terrain), est une grande propriété romaine située sur la via dell\'Abbondanza, à Pompéi.', 'Praedia di Giulia Felice (2).jpg', 'Maison de Julia Félix'),
+        // prettier-ignore
+        p('Q2068666', 'Cathédrale de Sorrente', 'church', ['monuments', 'history'], 40.6253, 14.3731, 2, 'La cathédrale des Saints-Philippe-et-Jacques (en italien : cattedrale dei Santi Filippo e Giacomo) est une église catholique romaine de Sorrente, en Italie. Il s\'agit de la cathédrale de l\'archidiocèse de Sorrente-Castellammare di Stabia.', 'Cattedrale - panoramio (11).jpg', 'Cathédrale de Sorrente'),
+        // prettier-ignore
+        p('Q3931701', 'Palais de Quisisana', 'monument', ['monuments', 'history', 'photo'], 40.68489, 14.48855, 2, 'Le palais de Quisisana (reggia di Quisisana en italien) est un palais royal italien construit au début du XIIIe siècle et qui a appartenu à la famille des Bourbon-Siciles.', 'Reggia di Quisisana 014.JPG', 'Palais de Quisisana'),
+        // prettier-ignore
+        p('Q828374', 'Villa Cimbrone', 'monument', ['monuments', 'history', 'photo'], 40.6434, 14.61039, 2, 'La Villa Cimbrone est une villa historique située à Ravello, sur la Côte amalfitaine au sud de l\'Italie. Elle remonte au moins au XIe siècle. Elle est célèbre par son belvédère panoramique, la Terrazza dell\'Infinito (Terrasse de l\'Infini).', 'Ravello-Villa Cimbrone.jpg', 'Villa Cimbrone'),
+        // prettier-ignore
+        p('Q2942616', 'Cathédrale de Castellammare di Stabia', 'church', ['monuments', 'history'], 40.6948, 14.4805, 2, 'La cathédrale de Castellammare di Stabia, de son nom complet cocathédrale Notre-Dame-de-l\'Assomption-et-Saint-Catelle est une église catholique romaine de Castellammare di Stabia, en Italie.', 'Catedral Castellammare fachada 04.JPG', 'Cathédrale de Castellammare di Stabia'),
+        // prettier-ignore
+        p('Q2942798', 'Cathédrale de Sarno', 'church', ['monuments', 'history'], 40.8278, 14.6116, 2, 'La cathédrale de Sarno est une église catholique romaine de Sarno, en Italie. Il s\'agit d\'une cocathédrale du diocèse de Nocera Inferiore-Sarno.', 'Duomosarno.jpg', 'Cathédrale de Sarno'),
+        // prettier-ignore
+        p('Q1174435', 'Château d\'Arechi', 'monument', ['monuments', 'history', 'photo'], 40.68451, 14.75475, 2, 'Le château d\'Arechi est un château médiéval situé à 300 m d\'altitude dominant la ville de Salerne et le golfe de Salerne, province de Salerne en Campanie. La construction de cette fortification est associée au duc lombard Arigis II de Bénévent (Arechi II).', 'Castello.Arechi.JPG', 'Château d\'Arechi'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('palermo');
+    return {
+      city: {
+        key: 'palermo',
+        name: 'Palerme',
+        aliases: ['palerme', 'palermo'],
+        center: { latitude: 38.1167, longitude: 13.3667 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q28500', 'Stade Renzo-Barbera', 'monument', ['sport', 'monuments'], 38.15277, 13.34228, 3, 'Le stade Renzo-Barbera (en italien, Stadio Renzo Barbera) est un stade situé à Palerme en Italie. Il fut ouvert en 1932, et offre une capacité de 36 349 places.', 'Palermo FC v US Cremonese, 26 December 2023 01.jpg', 'Stade Renzo-Barbera'),
+        // prettier-ignore
+        p('Q1478407', 'Cathédrale de Palerme', 'church', ['monuments', 'history'], 38.11444, 13.35611, 3, 'La cathédrale de Palerme (italien : Duomo di Palermo, sicilien : Catidrali di Palermu), dans sa forme longue basilique cathédrale primatiale métropolitaine de l\'Assomption-de-la-Vierge-Marie (Basilica Cattedrale Metropolitana Primaziale della Santa Vergine…', 'Cattedrale di Palermo. - panoramio.jpg', 'Cathédrale de Palerme'),
+        // prettier-ignore
+        p('Q1303856', 'Cathédrale de Monreale', 'church', ['monuments', 'history'], 38.08167, 13.29194, 3, 'La cathédrale de Monreale sous le vocable de Sainte-Marie-la-Nouvelle (en italien : cattedrale di Santa Maria Nuova) de Monreale est le siège de l\'archidiocèse de Monreale en Sicile et l\'église principale de la ville.', 'Monreale Cathedral exterior BW 2012-10-09 10-23-10.jpg', 'Cathédrale de Monreale'),
+        // prettier-ignore
+        p('Q1034853', 'Chapelle palatine de Palerme', 'church', ['monuments', 'history'], 38.11053, 13.35366, 2, 'La chapelle palatine de Palerme est une chapelle catholique édifiée à l\'intérieur du palais des Normands, dans la ville sicilienne de Palerme. Elle est dédiée aux saints Pierre et Paul.', 'Cappella Palatina, Palermo. Vista dell\'interno e abside.jpg', 'Chapelle palatine de Palerme'),
+        // prettier-ignore
+        p('Q261439', 'Teatro Massimo Vittorio Emanuele', 'monument', ['localCulture', 'monuments'], 38.12028, 13.35722, 2, 'Le Teatro Massimo Vittorio Emanuele est un opéra de Palerme en Sicile, la plus vaste maison d\'opéra d\'Italie devant La Fenice, le Teatro Regio, l\'Opéra de Rome, et un des plus grands d\'Europe de cette époque, devant par exemple le Staatsoper de Vienne.', 'Il Teatro Massimo di Palermo.jpg', 'Teatro Massimo Vittorio Emanuele'),
+        // prettier-ignore
+        p('Q1644597', 'Église de la Martorana', 'church', ['monuments', 'history'], 38.11483, 13.36294, 2, 'L\'église de la Martorana, appelée aussi Santa Maria dell\'Ammiraglio (Sainte-Marie-de-l\'Amiral), située à Palerme sur la place Bellini, est une église en croix grecque qui connut des transformations importantes aux XIIIe et XIVe siècles.', 'Palermo-Martorana-bjs.jpg', 'Église de la Martorana'),
+        // prettier-ignore
+        p('Q1473825', 'Palais des Normands', 'monument', ['monuments', 'history', 'photo'], 38.11139, 13.35306, 2, 'Le palais des Normands (Palazzo dei Normanni en italien, Palazzu di li Nurmanni en sicilien) ou Palais royal est un édifice de Palerme, situé place de l\'Indépendance, qui fut tour à tour forteresse punique, fort romain, château des émirs arabes, résidence…', 'Palais des Normands.jpg', 'Palais des Normands'),
+        // prettier-ignore
+        p('Q1728834', 'Catacombes des Capucins', 'church', ['monuments', 'history'], 38.11167, 13.33917, 2, 'Les catacombes des Capucins sont situées à Palerme, en Sicile, et abritent des corps ayant fait l\'objet d\'une momification.', 'Professionalists\' Corridor.jpg', 'Catacombes des Capucins'),
+        // prettier-ignore
+        p('Q1665695', 'Quattro Canti', 'monument', ['monuments', 'history', 'photo'], 38.11568, 13.36149, 2, 'Les Quattro Canti (dont le nom officiel est Piazza Villena ou Vigliena) est une place monumentale de style baroque au centre de la vieille ville de Palerme. La place est de forme octogonale.', 'Palermo 0613 2013.jpg', 'Quattro Canti'),
+        // prettier-ignore
+        p('Q1000054', 'Palais de la Zisa', 'monument', ['monuments', 'history', 'photo'], 38.11667, 13.34111, 2, 'Le palais de la Zisa ou la Zisa est un château de la seconde moitié du XIIe siècle, situé dans la partie ouest de Palerme, en Sicile. Depuis 1991, la Zisa abrite le Musée d\'art islamique.', 'La Zisa (Palermo)-msu-1093.jpg', 'Palais de la Zisa'),
+        // prettier-ignore
+        p('Q352845', 'Grotte de l\'Addaura', 'monument', ['monuments', 'history', 'photo'], 38.1875, 13.35222, 2, 'Les grottes de l\'Addaura sont un ensemble de quatre grottes et abris naturels situés sur le versant nord du mont Pellegrino, près du village d\'Addaura, dans la commune de Palerme, en Sicile.', 'Palermo-Museo-Archeologico-bjs-11.jpg', 'Grotte de l\'Addaura'),
+        // prettier-ignore
+        p('Q17266053', 'Palais Natoli', 'monument', ['monuments', 'history', 'photo'], 38.11472, 13.35894, 2, 'Le palais Natoli (en italien, Palazzo Natoli) est un palais baroque du XVIIIe siècle situé dans le centre historique de Palerme, en Italie, donnant sur la rue S.', 'Palazzo Natoli.jpg', 'Palais Natoli'),
+        // prettier-ignore
+        p('Q1478356', 'Teatro Politeama', 'monument', ['localCulture', 'monuments'], 38.125, 13.35667, 2, 'Le Teatro Politeama de Palerme est une salle d\'opéra conçue par l\'architecte et ingénieur Giuseppe Damiani Almeyda.', 'Palermo Teatro Politeama BW 2012-10-09 16-44-27.jpg', 'Teatro Politeama (Palerme)'),
+        // prettier-ignore
+        p('Q654981', 'Église du Gesù de Palerme', 'church', ['monuments', 'history'], 38.11292, 13.36166, 2, 'L’église du Gesù est la plus importante église baroque de Palerme, en Sicile (Italie). Construite au début du XVIIe siècle, comme église de la maison professe des jésuites, elle fait partie du patrimoine artistique de la Sicile depuis 1892.', 'Lo Spasimo (Palermo) msu2017-0344.jpg', 'Église du Gesù de Palerme'),
+        // prettier-ignore
+        p('Q532823', 'Palais de la Cuba', 'monument', ['monuments', 'history', 'photo'], 38.10778, 13.3425, 2, 'La Cuba Sottana, le château de Cuba, ou plus simplement, la Cuba, est un pavillon de repos, à l’origine à l’intérieur de l’un des Sollazzi Regi des rois normands de Sicile, qui se trouve à Palerme à l’intérieur du quartier homonyme.', 'Cuba front palermo.jpeg', 'Palais de la Cuba'),
+        // prettier-ignore
+        p('Q1954237', 'Musée archéologique régional Antonino-Salinas', 'museum', ['museums', 'history'], 38.1208, 13.3605, 2, 'Le Musée archéologique régional Antonino-Salinas (en italien : Museo archeologico regionale Antonino Salinas) est un musée situé à Palerme.', 'Palermo-Museo-Archeologico-bjs-01.jpg', 'Musée archéologique régional Antonino-Salinas'),
+        // prettier-ignore
+        p('Q1255652', 'Palais Abatellis', 'museum', ['museums', 'history'], 38.11667, 13.37111, 2, 'Le palais Abatellis, également connu sous le nom de palais Patella, est situé en Sicile, à Palerme. Il se trouve dans la via Alloro, artère principale du quartier de la Kalsa, à proximité du port.', 'Palermo-Palazzo-Abatellis-bjs2007-01.jpg', 'Palais Abatellis'),
+        // prettier-ignore
+        p('Q894656', 'Jardin botanique de Palerme', 'park', ['nature', 'family'], 38.1125, 13.3725, 2, 'Le Jardin botanique de Palerme (Orto botanico di Palermo) situé à Palerme (Sicile) est une institution du département de botanique de l\'université de Palerme.', 'Orto botanico palermo.jpg', 'Jardin botanique de Palerme'),
+        // prettier-ignore
+        p('Q2047508', 'Palais chinois de Palerme', 'monument', ['monuments', 'history', 'photo'], 38.16655, 13.33037, 2, 'La Casina Cinese de Palerme, communément appelée Palazzina Cinese, est une ancienne résidence royale des Bourbons des Deux-Siciles, située en bordure du Parco della Favorita, en bordure de la réserve de Monte Pellegrino.', 'Palazzina cinese 0001.JPG', 'Palais chinois de Palerme'),
+        // prettier-ignore
+        p('Q2047539', 'Palais Comitini', 'monument', ['monuments', 'history', 'photo'], 38.11265, 13.36308, 2, 'Le palais Comitini, de son nom complet Palazzo Gravina di Comitini, est un palais baroque de Palerme. Il est situé dans la rue centrale Via Maqueda et est le siège officiel de la ville métropolitaine de Palerme (l\'ancienne province de Palerme).', 'Palazzo Gravina di Comitini.JPG', 'Palais Comitini'),
+        // prettier-ignore
+        p('Q1421391', 'Palais Riso', 'museum', ['museums', 'history'], 38.11518, 13.35994, 2, 'Le palais Riso, ou RISO, Museo d\'Arte Contemporanea della Sicilia (RISO, musée d\'Art contemporain de la Sicile, également connu sous le nom de palais Belmonte Riso), est un musée d\'art contemporain régional situé sur l\'ancien Corso Vittorio Emanuele, à…', 'Palazzo Blemonte Riso.jpg', 'Palais Riso'),
+        // prettier-ignore
+        p('Q2047617', 'Palais Sclafani', 'monument', ['monuments', 'history', 'photo'], 38.11246, 13.35678, 2, 'Le palais Sclafani, situé Piazza della Vittoria à Palerme, et bénéficiant d\'une position privilégiée, proche du palais des Normands, a été construit en 1330 par le seigneur féodal Matteo Sclafani, en concurrence avec le palais Chiaramonte que son…', 'Palermo-Palazzo-Sclafani-bjs-01.jpg', 'Palais Sclafani'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('granada');
+    return {
+      city: {
+        key: 'granada',
+        name: 'Grenade',
+        aliases: ['grenade', 'granada'],
+        center: { latitude: 37.1781, longitude: -3.6008 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q47476', 'Alhambra', 'monument', ['monuments', 'history', 'photo'], 37.17687, -3.58988, 5, 'L\'Alhambra (de l\'arabe Al-Hamrâ - الحَمْراء) de Grenade en Andalousie est un ensemble palatial constituant l\'un des monuments majeurs de l\'architecture arabo-musulmane.', 'Dawn Charles V Palace Alhambra Granada Andalusia Spain.jpg', 'Alhambra (Grenade)'),
+        // prettier-ignore
+        p('Q525811', 'Généralife', 'monument', ['monuments', 'history', 'photo'], 37.17694, -3.58528, 3, 'Le Généralife (en arabe : جنان العريف, lit. Jardin de l\'architecte) est le palais d\'été des princes nasrides dans l\'Alhambra de Grenade.', 'Vue du generalife.JPG', 'Généralife'),
+        // prettier-ignore
+        p('Q5419362', 'Cathédrale de l\'Incarnation de Grenade', 'church', ['monuments', 'history'], 37.176, -3.599, 3, 'La cathédrale de l\'Incarnation de Grenade est un édifice de la Renaissance, bâti à partir du XVIe siècle dans la ville espagnole de Grenade, en Andalousie.', 'Afueras de la Catedral.jpg', 'Cathédrale de l\'Incarnation de Grenade'),
+        // prettier-ignore
+        p('Q2452989', 'Porte d\'Elvira', 'monument', ['monuments', 'history', 'photo'], 37.18214, -3.59962, 2, 'La porte d\'Elvira (en espagnol : Puerta de Elvira) est une arche monumentale située à Grenade, en Andalousie (Espagne). Elle a été déclarée Bien de Interés Cultural en 1896. Elvira était le nom de la ville de Grenade avant l\'arrivée des Maures.', 'Puerta de Elvira 02.JPG', 'Porte d\'Elvira'),
+        // prettier-ignore
+        p('Q2961287', 'Chartreuse de Grenade', 'church', ['monuments', 'history'], 37.19193, -3.59943, 2, 'La chartreuse de Grenade, placée sous le vocable de Notre Dame de l\'Assomption, est un ancien monastère de chartreux sis à Grenade, en Espagne. La chartreuse a été fondée au XVIe siècle et construite en style baroque.', 'Monasterio de la Cartuja Granada.jpg', 'Chartreuse de Grenade'),
+        // prettier-ignore
+        p('Q97604504', 'Basilique Saint-Jean-de-Dieu de Grenade', 'church', ['monuments', 'history'], 37.18025, -3.60335, 2, 'La basilique Saint-Jean-de-Dieu (en espagnol : basílica de San Juan de Dios) est une basilique de la ville espagnole de Grenade en Andalousie.', 'Basílica de San Juan de Dios de frente.jpg', 'Basilique Saint-Jean-de-Dieu de Grenade'),
+        // prettier-ignore
+        p('Q1955435', 'Monastère royal de San Jerónimo', 'church', ['monuments', 'history'], 37.17911, -3.60438, 2, 'Le monastère royal de San Jerónimo de Grenade est un édifice religieux de la Renaissance formé par l\'église et le monastère situé dans la ville espagnole de Grenade, en Andalousie.', 'Iglesia de San Jerónimo vista desde parque.jpg', 'Monastère royal de San Jerónimo (Grenade)'),
+        // prettier-ignore
+        p('Q6012246', 'Mosquée de Grenade', 'church', ['monuments', 'history'], 37.18142, -3.592, 2, 'La mosquée de Grenade (en espagnol : Mezquita de Granada) est une mosquée située à Grenade, en Andalousie, Espagne. Il s\'agit de la première mosquée édifiée à Grenade depuis la Reconquista.', 'Aa mosque moske albaicin 2016.jpg', 'Mosquée de Grenade'),
+        // prettier-ignore
+        p('Q5904202', 'Huerta de San Vicente', 'museum', ['museums', 'history'], 37.17048, -3.60933, 2, 'La Casa-Museo de Federico García Lorca, populairement connue sous le nom de Huerta de San Vicente, est la résidence d\'été de la famille García Lorca, de 1926 à 1936, jusqu\'à l\'assassinat du poète pendant les premières semaines de la guerre d\'Espagne.', 'Huerta de San Vicente.jpg', 'Huerta de San Vicente'),
+        // prettier-ignore
+        p('Q30621860', 'Palacio de los Olvidados', 'museum', ['museums', 'history'], 37.1785, -3.5938, 2, 'Le Palacio de los Olvidados (Palais des Oubliés) est un musée, ouvert en 2014 et situé à Grenade, en Espagne.', 'Palacio de los Olvidados en Granada 01 (cropped).jpg', 'Palacio de los Olvidados'),
+        // prettier-ignore
+        p('Q2403860', 'Palais Castril', 'monument', ['monuments', 'history', 'photo'], 37.17895, -3.59148, 2, 'Le palais Castril (également Casa de Castril) est un palais de style Renaissance situé à Sacromonte, un quartier de la ville espagnole de Grenade en Andalousie. Aujourd\'hui, il abrite le Musée Archéologique de Grenade.', 'Museo Arqueologico de la Alhambra..JPG', 'Palais Castril'),
+        // prettier-ignore
+        p('Q727101', 'Palais de Dar al-Horra', 'monument', ['monuments', 'history', 'photo'], 37.18163, -3.59637, 2, 'Dar al-Horra est un palais nasride situé à Grenade en Espagne, construit au XVe siècle par le sultan Abu al-Hasan Ali (El viejo) en faveur de sa première femme Aïcha al-Horra, expulsée de l\'Alhambra.', 'Albaicin walls DSCF1902.jpg', 'Palais de Dar al-Horra'),
+        // prettier-ignore
+        p('Q3895888', 'Porte des Grenades', 'monument', ['monuments', 'history', 'photo'], 37.17583, -3.59306, 2, 'La puerta de las Granadas (littéralement, Porte des Grenades) ou arco de las Granades est la porte historique la plus populaire pour accéder au Bois de l\'Alhambra autour du palais de l\'Alhambra, dans la ville de Grenade, en Andalousie.', 'Puerta de las Granadas (Granada).jpg', 'Porte des Grenades'),
+        // prettier-ignore
+        p('Q5654672', 'Abbaye du Sacromonte', 'church', ['monuments', 'history'], 37.18282, -3.5772, 2, 'L\'abbaye du Sacromonte est une ancienne abbaye du XVIIe siècle, aujourd\'hui résidence de chanoines, paroisse et musée ecclésiastique, située dans le quartier collinaire du Sacromonte au nord-est de la ville andalouse de Grenade.', 'Abadía del Sacromonte III.JPG', 'Abbaye du Sacromonte'),
       ],
     };
   })(),

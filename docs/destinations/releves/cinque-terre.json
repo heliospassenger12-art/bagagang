@@ -18,44 +18,6 @@
  "handWritten": 0,
  "places": [
   {
-   "qid": "Q2942597",
-   "name": "Cathédrale de Brugnato",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 44.2368,
-   "lon": 9.7237,
-   "langs": 6,
-   "stars": 2,
-   "type": "édifice religieux italien | cathédrale de brugnato",
-   "wikidataDescription": "édifice religieux italien",
-   "frwiki": "Cathédrale de Brugnato",
-   "image": "Brugnato-cattedrale-facciata.jpg",
-   "description": "La cathédrale de Brugnato ou cathédrale des Saints-Pierre-Laurent-et-Colomban est une église catholique romaine de Brugnato, en Italie. Il s'agit de l'une des cocathédrales du diocèse de La Spezia-Sarzana-Brugnato, l'autre étant celle de Sarzana.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q2942687",
-   "name": "Cathédrale de La Spezia",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 44.1082,
-   "lon": 9.8278,
-   "langs": 6,
-   "stars": 2,
-   "type": "édifice religieux italien | cathédrale de la spezia",
-   "wikidataDescription": "édifice religieux italien",
-   "frwiki": "Cathédrale de La Spezia",
-   "image": "Cattedrale della Spezia.jpg",
-   "description": "La cathédrale de La Spezia ou cathédrale du Christ-Roi est une église catholique romaine de La Spezia, en Italie. Il s'agit de la cathédrale du diocèse de La Spezia-Sarzana-Brugnato.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q431403",
    "name": "Phare de San Venerio",
    "kind": "monument",
@@ -73,26 +35,6 @@
    "frwiki": "Phare de San Venerio",
    "image": "Faro dell'isola del Tino-Flickr.jpg",
    "description": "Le phare de San Venerio (en italien : Faro di San Venerio) est un phare actif situé sur l'île du Tino faisant partie du territoire de la commune de Porto Venere (province de La Spezia), dans la région de Ligurie en Italie. Il est géré par la Marina Militare.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q3886748",
-   "name": "Observatoire astronomique du Mont Viseggi",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 44.13256,
-   "lon": 9.79014,
-   "langs": 4,
-   "stars": 2,
-   "type": "observatoire astronomique du mont viseggi",
-   "wikidataDescription": "",
-   "frwiki": "Observatoire astronomique du Mont Viseggi",
-   "image": "PARCO.jpg",
-   "description": "L'Observatoire astronomique du Mont Viseggi est un observatoire astronomique italien situé sur le mont homonyme surplombant La Spezia, aux coordonnées 44° 07′ 59,44″ N, 9° 47′ 25,08″ E et à 347 m d'altitude. Son code MPC est 126 Monte Viseggi.",
    "textFrom": "wikipedia"
   }
  ],
@@ -284,6 +226,18 @@
    "why": "type non retenu (gare ferroviaire italienne | gare de monterosso)"
   },
   {
+   "qid": "Q2942597",
+   "name": "Cathédrale de Brugnato",
+   "langs": 6,
+   "why": "relu à la main : hors des Cinque Terre"
+  },
+  {
+   "qid": "Q2942687",
+   "name": "Cathédrale de La Spezia",
+   "langs": 6,
+   "why": "relu à la main : hors des Cinque Terre"
+  },
+  {
    "qid": "Q2716332",
    "name": "USS Williamsburg",
    "langs": 5,
@@ -312,6 +266,12 @@
    "name": "Varignano",
    "langs": 4,
    "why": "type non retenu (hameau italien | varignano)"
+  },
+  {
+   "qid": "Q3886748",
+   "name": "Observatoire astronomique du Mont Viseggi",
+   "langs": 4,
+   "why": "relu à la main : petit observatoire, pas un lieu à visiter"
   }
  ]
 }

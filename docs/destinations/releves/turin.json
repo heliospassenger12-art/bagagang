@@ -15,25 +15,6 @@
  "handWritten": 0,
  "places": [
   {
-   "qid": "Q178331",
-   "name": "Suaire de Turin",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 45.07306,
-   "lon": 7.68583,
-   "langs": 62,
-   "stars": 4,
-   "type": "drap de lin considéré par l'église catholique comme une icône | suaire de turin",
-   "wikidataDescription": "drap de lin considéré par l'Église catholique comme une icône",
-   "frwiki": "Suaire de Turin",
-   "image": "Turiner Grabtuch Gesicht negativ klein.jpg",
-   "description": "Le suaire de Turin, ou linceul de Turin, est un drap de lin jauni de 4,42 mètres de long sur 1,13 mètre de large montrant l'image floue (de face et de dos) d'un homme présentant les traces de blessures compatibles avec un crucifiement, une flagellation et…",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q62149",
    "name": "Juventus Stadium",
    "kind": "monument",
@@ -72,6 +53,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q958699",
+   "name": "Cathédrale Saint-Jean-Baptiste de Turin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.07332,
+   "lon": 7.68544,
+   "langs": 33,
+   "stars": 3,
+   "type": "édifice religieux italien | cathédrale saint-jean-baptiste de turin",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale Saint-Jean-Baptiste de Turin",
+   "image": "Duomo (Turin) 01.jpg",
+   "description": "La cathédrale Saint-Jean-Baptiste de Turin (en Italien : Cattedrale di San Giovanni Battista) est la principale église de Turin, en Italie. Elle a également été appelée église métropolitaine Saint-Jean de Turin.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1145261",
    "name": "Basilique de Superga",
    "kind": "church",
@@ -88,6 +88,26 @@
    "frwiki": "Basilique de Superga",
    "image": "Basilica di Superga (Turin).jpg",
    "description": "La basilique de Superga est une basilique mineure de Turin, œuvre de l'architecte baroque italien Filippo Juvarra.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19824",
+   "name": "Palais royal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.0727,
+   "lon": 7.686,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais du royaume de piémont-sardaigne | palais royal",
+   "wikidataDescription": "palais du royaume de Piémont-Sardaigne",
+   "frwiki": "Palais royal (Turin)",
+   "image": "Torino - Palazzo Reale - 1.jpg",
+   "description": "Le palais royal de Turin (en italien, Palazzo Reale di Torino), est un édifice historique italien de la ville de Turin dans le Piémont. Il fait partie de l'ensemble des résidences de la famille royale de Savoie, classées au patrimoine mondial depuis 1997.",
    "textFrom": "wikipedia"
   },
   {
@@ -434,6 +454,12 @@
    "why": "type non retenu (édition du concours eurovision de la chanson | concours euro)"
   },
   {
+   "qid": "Q178331",
+   "name": "Suaire de Turin",
+   "langs": 62,
+   "why": "relu à la main : objet, pas un lieu"
+  },
+  {
    "qid": "Q10339",
    "name": "Venaria Reale",
    "langs": 60,
@@ -482,12 +508,6 @@
    "why": "type non retenu (haut édifice et bien culturel italien | mole antonelliana)"
   },
   {
-   "qid": "Q958699",
-   "name": "Cathédrale Saint-Jean-Baptiste de Turin",
-   "langs": 33,
-   "why": "doublon de Suaire de Turin"
-  },
-  {
    "qid": "Q858734",
    "name": "Tragédie de Superga",
    "langs": 32,
@@ -498,12 +518,6 @@
    "name": "Jeux paralympiques d'hiver de 2006",
    "langs": 31,
    "why": "type non retenu (jeux paralympiques d'hiver de 2006)"
-  },
-  {
-   "qid": "Q19824",
-   "name": "Palais royal",
-   "langs": 30,
-   "why": "doublon de Suaire de Turin"
   },
   {
    "qid": "Q1393382",
@@ -527,7 +541,7 @@
    "qid": "Q856408",
    "name": "Bibliothèque royale de Turin",
    "langs": 20,
-   "why": "doublon de Suaire de Turin"
+   "why": "doublon de Cathédrale Saint-Jean-Baptiste de Turin"
   },
   {
    "qid": "Q801523",
@@ -617,7 +631,7 @@
    "qid": "Q657635",
    "name": "Église Saint-Laurent de Turin",
    "langs": 14,
-   "why": "doublon de Suaire de Turin"
+   "why": "doublon de Cathédrale Saint-Jean-Baptiste de Turin"
   },
   {
    "qid": "Q2822396",
@@ -725,7 +739,7 @@
    "qid": "Q3657503",
    "name": "Chapelle du Saint-Suaire",
    "langs": 9,
-   "why": "doublon de Suaire de Turin"
+   "why": "doublon de Cathédrale Saint-Jean-Baptiste de Turin"
   },
   {
    "qid": "Q3902294",

@@ -38,6 +38,7 @@ le programme n'ajoute jamais un lieu qui y figure déjà.
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
 - Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
   Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.
+- Lot 6 (Bordeaux, Strasbourg, Toulouse, Bologne, Turin, Vérone, Côte amalfitaine, Palerme) : fait le 22 décembre 2026. Cinque Terre : un seul lieu sûr, non publiée.
 - Lot 5 (Santorin, Mykonos, Ibiza, Tenerife, Grande Canarie, Crète, Rhodes, Corfou, Madère, Algarve) : fait le 22 décembre 2026.
 - Lot 4 (Malaga, Lyon, Marseille, Hambourg, Francfort, Zurich, Genève, Oslo, Helsinki, Varsovie) : fait le 22 décembre 2026.
 - Lot 3 (Nice, Séville, Naples, Édimbourg, Bruxelles, Stockholm, Cracovie, Palma de Majorque, Valence, Dubrovnik) : fait le 22 décembre 2026.
