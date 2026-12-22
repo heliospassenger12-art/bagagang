@@ -37,6 +37,7 @@ import { ServiceError } from './errors';
 import { deleteFile, extensionOf, importFile, uriFor } from './files';
 import { applyShare, requireCanManage, requireRow, requireText, requireTripMember } from './guards';
 import { captureWithCamera, pickFromLibrary, type PickResult } from './media';
+import { routeLabel } from '@/domain/roadTrip';
 
 const FOLDER = 'postcards';
 
@@ -494,7 +495,7 @@ export async function seedDemoPostcards(tripId: ID, ownerId: ID): Promise<Postca
 
   const owner = db.get('users', ownerId);
   const name = (owner?.name ?? '').trim();
-  const destination = (trip.destination || trip.name || '').trim();
+  const destination = (routeLabel(trip.destination) || trip.name || '').trim();
   // « Rome, Italie » → « Rome » : la ville seule tient mieux dans un titre et sur le timbre.
   const city = destination.split(',')[0].trim() || destination;
   const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trip.startDate ?? '');

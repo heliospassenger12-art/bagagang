@@ -1,0 +1,659 @@
+{
+ "key": "antwerp",
+ "name": "Anvers",
+ "aliases": [
+  "anvers",
+  "antwerpen",
+  "antwerp"
+ ],
+ "tz": "Europe/Brussels",
+ "center": [
+  51.217,
+  4.4
+ ],
+ "wikidata": "Q12892",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q595802",
+   "name": "Musée Plantin-Moretus",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.21829,
+   "lon": 4.39816,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'anvers | musée plantin-moretus",
+   "wikidataDescription": "musée d'Anvers",
+   "frwiki": "Musée Plantin-Moretus",
+   "image": "Antwerp Belgium Museum-Plantin-Moretus-05.jpg",
+   "description": "Le musée Plantin-Moretus (Plantin-Moretusmuseum) est un musée belge consacré à l'imprimerie fondée et dirigée au XVIe siècle par Christophe Plantin dont l'entreprise fut continuée par ses descendants directs, dont son gendre Jan Moretus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5901",
+   "name": "Cathédrale Notre-Dame d'Anvers",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.22056,
+   "lon": 4.40056,
+   "langs": 37,
+   "stars": 3,
+   "type": "cathédrale catholique | cathédrale notre-dame d'anvers",
+   "wikidataDescription": "cathédrale catholique située à Anvers",
+   "frwiki": "Cathédrale Notre-Dame d'Anvers",
+   "image": "Antwerp - Cathedral of Our Lady.jpg",
+   "description": "La cathédrale Notre-Dame (en néerlandais Onze-Lieve-Vrouwekathedraal) à Anvers (Antwerpen) en Belgique, dédiée à la Vierge Marie, est la cathédrale du diocèse du même nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1471477",
+   "name": "Musée royal des Beaux-Arts d'Anvers",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.20833,
+   "lon": 4.39472,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | musée royal des beaux-arts d'anvers",
+   "wikidataDescription": "musée d'art à Anvers (Belgique)",
+   "frwiki": "Musée royal des Beaux-Arts d'Anvers",
+   "image": "Koninklijk Museum voor Schone Kunsten Antwerpen mit Ankündigung der Wiedereröffnung.jpg",
+   "description": "Le musée royal des Beaux-Arts d'Anvers (Koninklijk Museum voor Schone Kunsten Antwerpen) fondé à Anvers en 1810, abrite une collection de peintures, sculptures et dessins du XIVe au XXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1646305",
+   "name": "Museum aan de Stroom",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.22892,
+   "lon": 4.40467,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée d'anvers | museum aan de stroom",
+   "wikidataDescription": "musée d'Anvers",
+   "frwiki": "Museum aan de Stroom",
+   "image": "MAS Antwerpen 2016-05 --1.jpg",
+   "description": "Le Museum aan de Stroom (Musée sur le cours d'eau) est un musée anversois ethnographique, anthropologique et maritime, posé au bord du bassin Bonaparte sur l'ancien port d’Anvers et qui a nécessité un investissement de plus de 50 millions d'euros ; il a…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220003",
+   "name": "Zoo d'Anvers",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 51.21639,
+   "lon": 4.42333,
+   "langs": 18,
+   "stars": 2,
+   "type": "parc zoologique belge | zoo d'anvers",
+   "wikidataDescription": "parc zoologique belge",
+   "frwiki": "Zoo d'Anvers",
+   "image": "Logozooanvers.jpg",
+   "description": "Le zoo d’Anvers (en néerlandais : Zoo Antwerpen, stylisé « ZOO Antwerpen ») est un parc zoologique belge flamand situé dans le quartier de la gare de la ville d’Anvers.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1699233",
+   "name": "Musée Mayer van den Bergh",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.21552,
+   "lon": 4.40532,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée mayer van den bergh",
+   "wikidataDescription": "",
+   "frwiki": "Musée Mayer van den Bergh",
+   "image": "LangeGasthuisstraat19front.jpg",
+   "description": "Le musée Mayer van den Bergh (Museum Mayer van den Bergh) est un musée anversois qui expose les œuvres du collectionneur Fritz Mayer van den Bergh (né à Anvers le 22 avril 1858 et décédé le 4 mai 1901).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q731520",
+   "name": "AFAS Dome",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 51.23111,
+   "lon": 4.44111,
+   "langs": 13,
+   "stars": 2,
+   "type": "salle de concert et de sport | afas dome",
+   "wikidataDescription": "salle de concert et de sport à Anvers (Belgique), appelée Sportpaleis jusqu'en 2025",
+   "frwiki": "AFAS Dome",
+   "image": "Afas-dome-luchtfoto-1.jpg",
+   "description": "Le palais des sports d'Anvers (en néerlandais : Sportpaleis Antwerp), appelé AFAS Dome depuis le 1er septembre 2025 par contrat de naming, est une salle de spectacle multifonctionnelle belge située à Anvers dans le district de Merksem, dans lequel sont…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2098074",
+   "name": "Musée de Sculpture en plein air de Middelheim",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.18167,
+   "lon": 4.41361,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée de sculpture en plein air de middelheim",
+   "wikidataDescription": "musée en plein air à Anvers (Belgique)",
+   "frwiki": "Musée de Sculpture en plein air de Middelheim",
+   "image": "Middelheimpark.jpg",
+   "description": "Le musée de Sculpture en plein air de Middelheim (nom officiel en néerlandais : Openluchtmuseum voor beeldhouwkunst Middelheim) est un musée de la sculpture moderne en plein air, établi sur le domaine de Middelheim à Anvers en Flandre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1083704",
+   "name": "Église Saint-Jacques d'Anvers",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.22021,
+   "lon": 4.41056,
+   "langs": 11,
+   "stars": 2,
+   "type": "église | église saint-jacques d'anvers",
+   "wikidataDescription": "église à Anvers, Belgique",
+   "frwiki": "Église Saint-Jacques d'Anvers",
+   "image": "Church of St. James (Sint-Jacob), Antwerp, Belgium, aerial view.jpg",
+   "description": "L'église Saint-Jacques (en néerlandais : Sint-Jacobskerk) située à Anvers, en Belgique est un édifice religieux catholique construit sur le site d'une auberge pour les pèlerins de Saint-Jacques-de-Compostelle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1573755",
+   "name": "Musée d'Art contemporain d'Anvers",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.2114,
+   "lon": 4.38972,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée d'art contemporain d'anvers",
+   "wikidataDescription": "musée à Anvers, Belgique",
+   "frwiki": "Musée d'Art contemporain d'Anvers",
+   "image": "Museum of Modern Art, Antwerp.jpg",
+   "description": "Le musée d'Art contemporain d'Anvers (néerlandais Museum van Hedendaagse Kunst Antwerpen, en abrégé M HKA ou MuHKA) est le musée d'art contemporain de la ville d'Anvers, en Belgique. C'est l'un des plus importants musées d'art de Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2718294",
+   "name": "Synagogue hollandaise",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.20777,
+   "lon": 4.39698,
+   "langs": 10,
+   "stars": 2,
+   "type": "édifice religieux belge | synagogue hollandaise",
+   "wikidataDescription": "édifice religieux belge",
+   "frwiki": "Synagogue hollandaise",
+   "image": "Antwerp-Synagogue.jpg",
+   "description": "La synagogue hollandaise d'Anvers est ainsi nommée car elle a été construite par les descendants de Juifs venus de Hollande au début du XIXe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3911365",
+   "name": "Fontaine de Brabo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.22118,
+   "lon": 4.39968,
+   "langs": 9,
+   "stars": 2,
+   "type": "fontaine | fontaine de brabo",
+   "wikidataDescription": "fontaine située à Anvers",
+   "frwiki": "Fontaine de Brabo",
+   "image": "0978Brabofontein Grote Markt Antwerpen.JPG",
+   "description": "La fontaine de Brabo (en néerlandais : Brabofontein) est une fontaine située à Anvers, en Belgique. Elle est surmontée d'une statue de Silvius Brabo due au sculpteur Jef Lambeaux (1887).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q29730",
+   "name": "Siège de la citadelle d'Anvers",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.21667,
+   "lon": 4.4,
+   "langs": 9,
+   "stars": 2,
+   "type": "1832 | siège de la citadelle d'anvers",
+   "wikidataDescription": "1832",
+   "frwiki": "Siège de la citadelle d'Anvers (1832)",
+   "image": "Anvers 1832 horace vernet.jpg",
+   "description": "Le siège de la citadelle d'Anvers eut lieu du 15 novembre au 23 décembre 1832, lors de la guerre belgo-néerlandaise. Il fait suite à la retraite des forces armées néerlandaises après leur défaite lors de la campagne des Dix-Jours, dès le 12 août 1831.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7126606",
+   "name": "Palais de glace d'Anvers",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.21417,
+   "lon": 4.40792,
+   "langs": 8,
+   "stars": 2,
+   "type": "palais de glace d'anvers",
+   "wikidataDescription": "",
+   "frwiki": "Palais de glace d'Anvers",
+   "image": "Palais de Glace d'Anvers, Antwerp.jpg",
+   "description": "Le palais de glace d'Anvers était une patinoire située à Anvers en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2154112",
+   "name": "Théâtre Bourla",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 51.21596,
+   "lon": 4.40735,
+   "langs": 7,
+   "stars": 2,
+   "type": "théâtre néoclassique a anvers | théâtre bourla",
+   "wikidataDescription": "Théâtre néoclassique a Anvers, Belgique , en 1834",
+   "frwiki": "Théâtre Bourla",
+   "image": "Antwerpen V7 (228128289).jpeg",
+   "description": "Le théâtre Bourla (également connu sous le nom de Bourlaschouwburg) est un théâtre situé à Anvers qui peut accueillir environ 900 personnes. Le bâtiment est conçu dans un style néoclassique sur le site de l'ancien marché de la tapisserie Tapissierspand.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3813695",
+   "name": "Maison des lettres",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.22271,
+   "lon": 4.40447,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée | maison des lettres",
+   "wikidataDescription": "musée à Antwerp",
+   "frwiki": "Maison des lettres",
+   "image": "Amvc.jpg",
+   "description": "La Maison des lettres (en néerlandais : Letterenhuis, nom complet : Archief en Museum voor het Vlaamse Cultuurleven Letterenhuis, « Archive et musée pour la vie culturelle flamande Maison des lettres ») est un musée et un dépôt d'archives relatif à la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7944519",
+   "name": "Vélodrome du Garden City",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.16853,
+   "lon": 4.39118,
+   "langs": 6,
+   "stars": 2,
+   "type": "vélodrome | vélodrome du garden city",
+   "wikidataDescription": "vélodrome en Belgique",
+   "frwiki": "Vélodrome du Garden City",
+   "image": "Cycling at the 1920 Summer Olympics, Italian team, team pursuit.jpg",
+   "description": "Le vélodrome du Garden City était un vélodrome situé à Wilrijk près d'Anvers en Belgique.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q1116",
+   "name": "Province d'Anvers",
+   "langs": 81,
+   "why": "type non retenu (province de belgique | province d'anvers)"
+  },
+  {
+   "qid": "Q244690",
+   "name": "Zwijndrecht",
+   "langs": 33,
+   "why": "type non retenu (commune d'anvers | zwijndrecht)"
+  },
+  {
+   "qid": "Q17480",
+   "name": "Aéroport d'Anvers",
+   "langs": 30,
+   "why": "type non retenu (aéroport desservant anvers | aéroport d'anvers)"
+  },
+  {
+   "qid": "Q800398",
+   "name": "Gare d'Anvers-Central",
+   "langs": 28,
+   "why": "type non retenu (gare ferroviaire belge | gare d'anvers-central)"
+  },
+  {
+   "qid": "Q1348422",
+   "name": "Route européenne 17",
+   "langs": 27,
+   "why": "type non retenu (route européenne 17)"
+  },
+  {
+   "qid": "Q426099",
+   "name": "Siège d'Anvers",
+   "langs": 27,
+   "why": "type non retenu (siège | siège d'anvers)"
+  },
+  {
+   "qid": "Q775644",
+   "name": "Maison de Rubens",
+   "langs": 23,
+   "why": "type non retenu (« maison de rubens » | maison de rubens)"
+  },
+  {
+   "qid": "Q2746779",
+   "name": "Académie royale des beaux-arts d'Anvers",
+   "langs": 22,
+   "why": "type non retenu (académie artistique | académie royale des beaux-arts d'anver)"
+  },
+  {
+   "qid": "Q2005868",
+   "name": "Hôtel de ville d'Anvers",
+   "langs": 21,
+   "why": "type non retenu (édifice civil | hôtel de ville d'anvers)"
+  },
+  {
+   "qid": "Q818804",
+   "name": "Berchem",
+   "langs": 20,
+   "why": "type non retenu (section d'anvers | berchem)"
+  },
+  {
+   "qid": "Q834850",
+   "name": "Borgerhout",
+   "langs": 18,
+   "why": "type non retenu (section d'anvers | borgerhout)"
+  },
+  {
+   "qid": "Q1201672",
+   "name": "Deurne",
+   "langs": 18,
+   "why": "type non retenu (section d'anvers | deurne)"
+  },
+  {
+   "qid": "Q2687417",
+   "name": "Wilrijk",
+   "langs": 18,
+   "why": "type non retenu (section d'anvers | wilrijk)"
+  },
+  {
+   "qid": "Q866879",
+   "name": "Diocèse d'Anvers",
+   "langs": 18,
+   "why": "type non retenu (diocèse catholique | diocèse d'anvers)"
+  },
+  {
+   "qid": "Q59487",
+   "name": "Boerentoren",
+   "langs": 18,
+   "why": "type non retenu (boerentoren)"
+  },
+  {
+   "qid": "Q874235",
+   "name": "Sac d'Anvers",
+   "langs": 17,
+   "why": "type non retenu (mise | sac d'anvers)"
+  },
+  {
+   "qid": "Q1014126",
+   "name": "Steen",
+   "langs": 17,
+   "why": "type non retenu (ancien château fortifié transformé | steen)"
+  },
+  {
+   "qid": "Q2543761",
+   "name": "Merksem",
+   "langs": 16,
+   "why": "type non retenu (section d'anvers | merksem)"
+  },
+  {
+   "qid": "Q1797837",
+   "name": "Ekeren",
+   "langs": 16,
+   "why": "type non retenu (section d'anvers | ekeren)"
+  },
+  {
+   "qid": "Q947295",
+   "name": "Grand-Place d'Anvers",
+   "langs": 16,
+   "why": "doublon de Cathédrale Notre-Dame d'Anvers"
+  },
+  {
+   "qid": "Q697823",
+   "name": "Siège d'Anvers",
+   "langs": 15,
+   "why": "type non retenu (épisode de la guerre de quatre-vingts ans | siège d'anvers)"
+  },
+  {
+   "qid": "Q1195263",
+   "name": "Bataille d'Ekeren",
+   "langs": 15,
+   "why": "type non retenu (bataille de la guerre de succession d'espagne | bataille d'e)"
+  },
+  {
+   "qid": "Q122826889",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q56991760",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q108841295",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q114566984",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q130366880",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q1415440",
+   "name": "Église Saint-Charles-Borromée d'Anvers",
+   "langs": 13,
+   "why": "doublon de Cathédrale Notre-Dame d'Anvers"
+  },
+  {
+   "qid": "Q41733822",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 12,
+   "why": "type non retenu (tournois de tennis | tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q70000627",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q100406053",
+   "name": "Tournoi de tennis d'Anvers",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis d'anvers)"
+  },
+  {
+   "qid": "Q23707656",
+   "name": "Maison Guiette",
+   "langs": 11,
+   "why": "type non retenu (maison guiette)"
+  },
+  {
+   "qid": "Q3901938",
+   "name": "Lotto Arena",
+   "langs": 11,
+   "why": "type non retenu (salle polyvalente | lotto arena)"
+  },
+  {
+   "qid": "Q800387",
+   "name": "Gare d'Anvers-Berchem",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire belge | gare d'anvers-berchem)"
+  },
+  {
+   "qid": "Q1847918",
+   "name": "Anvers",
+   "langs": 9,
+   "why": "type non retenu (district | anvers)"
+  },
+  {
+   "qid": "Q4777485",
+   "name": "Quartier des Diamantaires",
+   "langs": 9,
+   "why": "type non retenu (quartier des diamantaires)"
+  },
+  {
+   "qid": "Q7596290",
+   "name": "Stadion Broodstraat",
+   "langs": 9,
+   "why": "type non retenu (stadion broodstraat)"
+  },
+  {
+   "qid": "Q23930610",
+   "name": "Capitainerie du port d'Anvers",
+   "langs": 9,
+   "why": "type non retenu (siège du port of antwerp bruges | capitainerie du port d'anv)"
+  },
+  {
+   "qid": "Q641757",
+   "name": "Bataille d'Austruweel",
+   "langs": 8,
+   "why": "type non retenu (bataille | bataille d'austruweel)"
+  },
+  {
+   "qid": "Q15210656",
+   "name": "Bombardement du cinéma Rex d'Anvers",
+   "langs": 8,
+   "why": "type non retenu (ancienne salle de cinéma | bombardement du cinéma rex d'anve)"
+  },
+  {
+   "qid": "Q2799943",
+   "name": "Musée de la mode d'Anvers",
+   "langs": 8,
+   "why": "doublon de Siège de la citadelle d'Anvers"
+  },
+  {
+   "qid": "Q1935700",
+   "name": "Gare d'Anvers-Sud",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire belge | gare d'anvers-sud)"
+  },
+  {
+   "qid": "Q800391",
+   "name": "Gare d'Anvers-Luchtbal",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire belge | gare d'anvers-luchtbal)"
+  },
+  {
+   "qid": "Q800393",
+   "name": "Gare d'Anvers-Noorderdokken",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire belge | gare d'anvers-noorderdokken)"
+  },
+  {
+   "qid": "Q1125518",
+   "name": "Tunnel Kennedy",
+   "langs": 7,
+   "why": "type non retenu (tunnel kennedy)"
+  },
+  {
+   "qid": "Q691988",
+   "name": "Tunnel Sainte-Anne",
+   "langs": 7,
+   "why": "type non retenu (tunnel sainte-anne)"
+  },
+  {
+   "qid": "Q12852",
+   "name": "Meir",
+   "langs": 6,
+   "why": "type non retenu (rue commerçante d'anvers | meir)"
+  },
+  {
+   "qid": "Q3440260",
+   "name": "Plantin",
+   "langs": 6,
+   "why": "type non retenu (station du prémétro d'anvers | plantin)"
+  },
+  {
+   "qid": "Q4579715",
+   "name": "Attentat de 1981 contre une synagogue d'Anvers",
+   "langs": 6,
+   "why": "type non retenu (attentat de 1981 contre une synagogue d'anvers)"
+  },
+  {
+   "qid": "Q6915000",
+   "name": "Gare de Mortsel",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire belge | gare de mortsel)"
+  },
+  {
+   "qid": "Q2028868",
+   "name": "Citadelle d'Anvers",
+   "langs": 6,
+   "why": "doublon de Musée royal des Beaux-Arts d'Anvers"
+  },
+  {
+   "qid": "Q2802159",
+   "name": "Église Saint-André d'Anvers",
+   "langs": 6,
+   "why": "doublon de Siège de la citadelle d'Anvers"
+  }
+ ]
+}

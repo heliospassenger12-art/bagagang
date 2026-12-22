@@ -18,6 +18,9 @@ export const globeColors = {
   /** Côtes et frontières. */
   coast: '#2C7A63',
   border: '#FFFFFF',
+  /** Route d'un road trip : trait sombre en pointillés sur un liseré clair (lisible sur terre comme sur mer). */
+  route: '#22313F',
+  routeCasing: '#FFFFFF',
   /** Sol neutre quand on est trop près pour dessiner les côtes (papier le jour, ardoise la nuit). */
   plateau: '#F6EDD2',
   plateauNight: '#1B2932',

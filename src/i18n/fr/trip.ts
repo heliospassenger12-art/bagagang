@@ -182,6 +182,7 @@ export const trip = {
     errors: {
       name: 'Donnez un nom au voyage.',
       destination: 'Indiquez la destination.',
+      stops: 'Indiquez au moins deux étapes.',
       startDate: 'Choisissez la date de début.',
       endDate: 'Choisissez la date de fin.',
       endBeforeStart: 'La fin ne peut pas être avant le début.',

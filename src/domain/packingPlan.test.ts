@@ -133,3 +133,11 @@ describe('valise sur mesure', () => {
     expect(qty(group, 'Multiprises')).toBe(3);
   });
 });
+
+describe('road trip', () => {
+  it('ajoute de quoi rouler, seulement pour un voyage à plusieurs étapes', () => {
+    const base = { startDate: '2027-07-10', endDate: '2027-07-19' } as const;
+    expect(packingContext({ ...base, roadTrip: true })?.activities).toContain('roadTrip');
+    expect(packingContext(base)?.activities).not.toContain('roadTrip');
+  });
+});

@@ -15,6 +15,7 @@ import { Button, Icon, SegmentedControl, SelectRow, Sheet, Text, TextField, useT
 
 import { fileLabels } from './deliveryLabels';
 import type { PostcardRenders } from './usePostcardRenders';
+import { routeLabel } from '@/domain/roadTrip';
 
 export interface SendMessageSheetProps {
   visible: boolean;
@@ -59,7 +60,7 @@ type Result =
   | { kind: 'refused'; message: string };
 
 function defaultNote(trip: Trip): string {
-  const destination = (trip.destination || '').split(',')[0].trim();
+  const destination = routeLabel(trip.destination || '').split(',')[0].trim();
   return destination ? t('postcards.send.defaultNote', { destination }) : t('postcards.send.defaultNoteNoPlace');
 }
 

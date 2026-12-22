@@ -45,6 +45,7 @@ import {
 } from '@/ui';
 
 import { LocalEventsSection } from './LocalEventsSection';
+import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
 const WEATHER_ICONS: Record<WeatherKind, IconName> = {
   sun: 'sunny-outline',
@@ -80,6 +81,8 @@ export function OrganizeScreen() {
 
 function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
+  // Road trip : météo et événements de l'étape regardée.
+  const focus = useFocusDestination(trip);
   const { spacing } = useTheme();
   const toast = useToast();
   const { profiles, places, center } = useDiscoverData(ctx);
@@ -148,7 +151,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     let alive = true;
     if (days.length === 0) return;
     void (async () => {
-      const found: GeoPoint | null = center ?? (await findPlace(trip.destination));
+      const found: GeoPoint | null = center ?? (await findPlace(focus));
       if (alive) setPoint(found);
       const result: TripWeather = found
         ? await tripWeather(found, days, trip.timezone, today)
@@ -164,7 +167,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     };
     // `days` et `center` sont suivis par leurs clés (mêmes valeurs = pas de nouvel appel).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daysKey, centerKey, trip.destination, trip.timezone, today, withSea]);
+  }, [daysKey, centerKey, focus, trip.timezone, today, withSea]);
 
   // Événements locaux (concerts, spectacles…) : mêmes conditions que l'IA (src/services/localEvents.ts).
   const [localEvents, setLocalEvents] = useState<LocalEvent[] | null>(null);
@@ -352,7 +355,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               onFind={() => void findEvents()}
               onToggle={toggleEvent}
               onOpen={(event) => void openLink(event.url)}
-              onSearchWeb={() => void openLink(eventsSearchUrl(trip.destination, formatMonthYear(days[0])))}
+              onSearchWeb={() => void openLink(eventsSearchUrl(focus, formatMonthYear(days[0])))}
             />
 
             {draft.clashes.length > 0 ? (

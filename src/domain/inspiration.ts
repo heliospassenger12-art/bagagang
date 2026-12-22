@@ -88,11 +88,11 @@ export function pickedIdeas(ideas: readonly InspirationDestination[], picked: re
   return list.slice(0, MAX_IDEAS_PER_TRIP);
 }
 
-/** Destination du voyage créé depuis les idées cochées : « Tromsø », « Tromsø, Îles Lofoten »… */
+/** Destination du voyage créé depuis les idées cochées : « Tromsø », ou un road trip « Tromsø → Îles Lofoten ». */
 export function tripDestinationFor(destinations: readonly InspirationDestination[]): string {
   return destinations
     .slice(0, MAX_IDEAS_PER_TRIP)
     .map((destination) => destination.name.trim())
     .filter(Boolean)
-    .join(', ');
+    .join(' → ');
 }

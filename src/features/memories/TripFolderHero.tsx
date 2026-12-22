@@ -9,6 +9,7 @@ import { Badge, Button, Card, COVERS, Divider, Icon, Text, useTheme } from '@/ui
 
 import { countsLine } from './memoriesText';
 import { useCoverUri } from './useCoverUri';
+import { routeLabel } from '@/domain/roadTrip';
 
 export interface TripFolderHeroProps {
   trip: Trip;
@@ -33,7 +34,7 @@ export function TripFolderHero({ trip, finished, counts, cover, onOpenTrip, onOp
   const status = countdownLabel(trip);
   // Photo qui ne se charge pas : on revient à l'illustration du voyage.
   const { uri: coverUri, onError: onCoverError } = useCoverUri(cover);
-  const place = trip.destination ? `${trip.destination} · ${dates}` : dates;
+  const place = trip.destination ? `${routeLabel(trip.destination)} · ${dates}` : dates;
 
   return (
     <Card padding="none" testID={`memories-trip-header-${trip.id}`}>

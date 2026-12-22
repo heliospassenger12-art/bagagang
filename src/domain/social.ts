@@ -4,6 +4,7 @@
  */
 import { formatDateRange } from './dates';
 import type { Trip, TripType } from './types';
+import { mainDestination, routeLabel } from './roadTrip';
 
 export type SocialFormatId = 'original' | '1:1' | '4:5' | '9:16';
 
@@ -89,7 +90,7 @@ const TYPE_HASHTAG: Record<TripType, string> = {
 
 /** Hashtags proposés : destination, type de voyage, puis des classiques. */
 export function buildHashtags(trip: Pick<Trip, 'destination' | 'type'>, albumName?: string): string[] {
-  const tags = [hashtagify(trip.destination)];
+  const tags = [hashtagify(mainDestination(trip.destination))];
   // Un nom d'album court et sans chiffre fait un bon hashtag (« Plage »), pas « Jour 1 – Rome ».
   if (albumName && !/\d/.test(albumName) && albumName.trim().split(/\s+/).length <= 2) {
     tags.push(hashtagify(albumName));
@@ -107,7 +108,7 @@ export function buildCaption(input: {
   albumName?: string;
 }): string {
   const { trip, albumName } = input;
-  const lines = [`📍 ${trip.destination} · ${formatDateRange(trip.startDate, trip.endDate)}`];
+  const lines = [`📍 ${routeLabel(trip.destination)} · ${formatDateRange(trip.startDate, trip.endDate)}`];
   if (albumName?.trim()) lines.push(albumName.trim());
   return `${lines.join('\n')}\n\n${buildHashtags(trip, albumName).join(' ')}`;
 }

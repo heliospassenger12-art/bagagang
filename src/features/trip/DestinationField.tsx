@@ -19,6 +19,13 @@ export interface DestinationFieldProps {
   onChangeText: (text: string) => void;
   /** Ville de la liste choisie dans les propositions, ou reconnue telle quelle. */
   onRecognized: (destination: Destination) => void;
+  /** Étape d'un road trip : son propre libellé (« Étape 2 »), son texte d'aide et son identifiant de test. */
+  label?: string;
+  placeholder?: string;
+  maxLength?: number;
+  testID?: string;
+  /** Le libellé est déjà écrit à côté (carte d'une étape) : il n'est gardé que pour VoiceOver. */
+  hideLabel?: boolean;
 }
 
 /** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
@@ -35,7 +42,17 @@ function readyItems(name: string): string[] {
  * reconnue affiche une coche (fuseau et devise réglés, données prêtes) ; une ville inconnue
  * passe telle quelle, sans message d'erreur.
  */
-export function DestinationField({ value, error, onChangeText, onRecognized }: DestinationFieldProps) {
+export function DestinationField({
+  value,
+  error,
+  onChangeText,
+  onRecognized,
+  label,
+  placeholder,
+  maxLength = 80,
+  testID = 'trip-destination',
+  hideLabel = false,
+}: DestinationFieldProps) {
   const { colors, spacing, radius } = useTheme();
   const recognized = useMemo(() => findDestination(value, DESTINATIONS), [value]);
   const suggestions = useMemo(() => searchDestinations(value, DESTINATIONS), [value]);
@@ -44,20 +61,21 @@ export function DestinationField({ value, error, onChangeText, onRecognized }: D
   return (
     <View style={{ gap: spacing.xs }}>
       <TextField
-        label={t('trip.form.destination')}
+        label={hideLabel ? undefined : (label ?? t('trip.form.destination'))}
+        accessibilityLabel={label ?? t('trip.form.destination')}
         value={value}
         onChangeText={(text) => {
           onChangeText(text);
           const exact = findDestination(text, DESTINATIONS);
           if (exact) onRecognized(exact);
         }}
-        placeholder={t('trip.form.destinationPlaceholder')}
+        placeholder={placeholder ?? t('trip.form.destinationPlaceholder')}
         error={error}
-        maxLength={80}
+        maxLength={maxLength}
         autoCapitalize="words"
         autoCorrect={false}
         returnKeyType="done"
-        testID="trip-destination"
+        testID={testID}
       />
 
       {suggestions.length > 0 ? (

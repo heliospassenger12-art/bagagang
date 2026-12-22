@@ -355,6 +355,19 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 
+- **Road trip** (`src/domain/roadTrip.ts`, `src/features/roadtrip/`, `/trip/<id>/route`) : un voyage à plusieurs étapes.
+  Les étapes sont ÉCRITES DANS LA DESTINATION (« Lisbonne (2 nuits) → Porto → Braga ») : aucune colonne en base, rien
+  à migrer. Ne jamais afficher `trip.destination` brut : `routeLabel(…)` (sans les nuits). Formulaire : bascule
+  « Un endroit / Road trip » (`WhereField`, `RouteStopsEditor` ; 2 étapes au moins, 8 au plus). Ce qui veut UNE ville
+  prend la première étape (`mainDestination`, déjà dans `findDestination`, `destinationCityName`, `matchCity`) ou
+  l'étape regardée (`useFocusDestination` : choisie sur ce téléphone avec `StopSwitcher`, sinon celle du jour, sinon
+  la première) pour Activités, Organiser et la météo ; Transports liste toutes les étapes. Distances TOUJOURS « à vol
+  d'oiseau » (`routeLegs`), jamais de temps de route inventé : « Voir la route » ouvre Plans / Google Maps. Point
+  d'une étape : ville du catalogue ou idée connue, sinon cherché par son nom (Open-Meteo, comme la météo). La route
+  est tracée sur le globe (`routePath`, étapes numérotées `kind: 'stop'`). Valise : activité `roadTrip` (papiers,
+  chargeur… ; les règles d'un pays ne sont jamais affirmées, ce sont des vérifications à faire). Plusieurs idées
+  cochées dans « Mes idées » donnent un road trip.
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

@@ -17,6 +17,7 @@ import type { ID } from '@/domain/types';
 
 import { requireTripMember } from './guards';
 import { isBackendConfigured, supabaseClient } from './sync/client';
+import { mainDestination } from '@/domain/roadTrip';
 
 /** Pourquoi l'IA n'a pas pu aider (l'écran en tire une phrase simple). */
 export type AiHelpProblem = 'needs-account' | 'limit' | 'unavailable' | 'network';
@@ -77,7 +78,8 @@ export async function askWishHints(
   if (!canUseAi(tripId, actorId, options.configured ?? isBackendConfigured()) || session.get().currentUserId !== actorId) {
     throw new AiHelpError('needs-account');
   }
-  const request = hintsRequest(tripId, trip.destination, trip.startDate, wishes);
+  // Road trip : la première étape seulement (on n'envoie qu'une ville).
+  const request = hintsRequest(tripId, mainDestination(trip.destination), trip.startDate, wishes);
   if (!request) return [];
   const key = hintsCacheKey(request);
   const cached = cache.get(key);

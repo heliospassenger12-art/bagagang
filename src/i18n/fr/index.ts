@@ -32,6 +32,7 @@ import { trip } from './trip';
 import { recap } from './recap';
 import { wishes } from './wishes';
 import { globe } from './globe';
+import { roadtrip } from './roadtrip';
 import { inspiration } from './inspiration';
 
 /** Dictionnaire français : une section par fonctionnalité. */
@@ -70,5 +71,6 @@ export const fr = {
   entry,
   budget,
   globe,
+  roadtrip,
   inspiration,
 } as const;

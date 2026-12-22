@@ -1,0 +1,479 @@
+{
+ "key": "bruges",
+ "name": "Bruges",
+ "aliases": [
+  "bruges",
+  "brugge"
+ ],
+ "tz": "Europe/Brussels",
+ "center": [
+  51.2,
+  3.217
+ ],
+ "wikidata": "Q12994",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q917183",
+   "name": "Église Notre-Dame de Bruges",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.20472,
+   "lon": 3.22444,
+   "langs": 29,
+   "stars": 2,
+   "type": "édifice religieux belge | église notre-dame de bruges",
+   "wikidataDescription": "édifice religieux belge",
+   "frwiki": "Église Notre-Dame de Bruges",
+   "image": "Church Of Our Lady Bruges.jpg",
+   "description": "L'église Notre-Dame de Bruges est un édifice religieux catholique de style gothique sis à Bruges en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1948674",
+   "name": "Musée Groeninge",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.2053,
+   "lon": 3.22639,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | musée groeninge",
+   "wikidataDescription": "musée d'art à Bruges en Belgique",
+   "frwiki": "Musée Groeninge",
+   "image": "Ingang Groeninge Dijver.jpg",
+   "description": "Le musée Groeninge (en néerlandais : Groeningemuseum) est un musée abritant une importante collection de primitifs flamands situé à Bruges en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2441211",
+   "name": "Beffroi de Bruges",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.20833,
+   "lon": 3.22464,
+   "langs": 24,
+   "stars": 2,
+   "type": "clocher médiéval | beffroi de bruges",
+   "wikidataDescription": "clocher médiéval à Bruges, Belgique",
+   "frwiki": "Beffroi de Bruges",
+   "image": "Brugge Belfort HDR.jpg",
+   "description": "Le beffroi de Bruges (en néerlandais : Belfort van Brugge ou Halletoren) est une haute tour médiévale surmontant la Halle aux draps sur la Grand-Place de la ville de Bruges, dans la province de Flandre-Occidentale en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2487207",
+   "name": "Frietmuseum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.21109,
+   "lon": 3.22393,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | frietmuseum",
+   "wikidataDescription": "musée en Belgique",
+   "frwiki": "Frietmuseum",
+   "image": "Saaihalle Brugge.jpg",
+   "description": "Le Frietmuseum (en français : « musée de la Frite ») est un musée se trouvant à Bruges (Belgique) en province de Flandre-Occidentale, dans la Saaihalle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1521352",
+   "name": "Château de Lophem",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.156,
+   "lon": 3.203,
+   "langs": 10,
+   "stars": 2,
+   "type": "château belge | château de lophem",
+   "wikidataDescription": "château belge",
+   "frwiki": "Château de Lophem",
+   "image": "Loppem chateau face 2.JPG",
+   "description": "Le Château de Lophem ou château de Loppem (en néerlandais : Kasteel van Loppem) est situé en Belgique, à Lophem dans la commune de Zedelghem en Flandre-Occidentale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1108949",
+   "name": "Musée Gruuthuse",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.20528,
+   "lon": 3.22472,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | musée gruuthuse",
+   "wikidataDescription": "musée à Bruges, Belgique",
+   "frwiki": "Musée Gruuthuse",
+   "image": "Gruuthuuse Museum, Bruges.jpg",
+   "description": "Le musée Gruuthuse est un musée situé dans la ville belge de Bruges, situé dans un ancien hôtel particulier du XVe siècle des Seigneurs de Gruuthuse, et possède la collection la plus variée des arts appliqués ou arts décoratifs de Bruges du XIIIe au XIXe…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1108945",
+   "name": "Place du Bourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.20861,
+   "lon": 3.22694,
+   "langs": 9,
+   "stars": 2,
+   "type": "place de bruges | place du bourg",
+   "wikidataDescription": "place de Bruges, Belgique",
+   "frwiki": "Place du Bourg",
+   "image": "80 Hôtel de ville.JPG",
+   "description": "La place du Bourg (en néerlandais : Burg) est une place de la ville belge de Bruges, située dans le centre-ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1109377",
+   "name": "Église Sainte-Walburge de Bruges",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.21148,
+   "lon": 3.22941,
+   "langs": 9,
+   "stars": 2,
+   "type": "église baroque du xviie siècle | église sainte-walburge de bruges",
+   "wikidataDescription": "église baroque du XVIIe siècle",
+   "frwiki": "Église Sainte-Walburge de Bruges",
+   "image": "Brugge - Sint-Walburgakerk 1.jpg",
+   "description": "L’église Sainte-Walburge, située dans le centre historique de la ville de Bruges (Belgique), est une église baroque du XVIIe siècle. Elle est construite de 1619 à 1643 comme église du collège des jésuites (maintenant disparu).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1571519",
+   "name": "Château de Tilleghem",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.17667,
+   "lon": 3.1975,
+   "langs": 8,
+   "stars": 2,
+   "type": "château belge | château de tilleghem",
+   "wikidataDescription": "château belge",
+   "frwiki": "Château de Tilleghem",
+   "image": "Kasteel Tillegem D.jpg",
+   "description": "Le château de Tilleghem est un château situé dans la section de Saint-Michel faisant partie de la ville belge de Bruges.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1867854",
+   "name": "Concertgebouw",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 51.20361,
+   "lon": 3.21833,
+   "langs": 6,
+   "stars": 2,
+   "type": "salle de concert | concertgebouw",
+   "wikidataDescription": "salle de concert située à Bruges",
+   "frwiki": "Concertgebouw (Bruges)",
+   "image": "Concertgebouwbrugge.jpg",
+   "description": "Le Concertgebouw (« bâtiment de concert ») de Bruges, est un centre international de musique et des arts scéniques situé à Bruges.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2422228",
+   "name": "Lac d'Amour",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.1996,
+   "lon": 3.22406,
+   "langs": 6,
+   "stars": 2,
+   "type": "lac | lac d'amour",
+   "wikidataDescription": "lac en Belgique",
+   "frwiki": "Lac d'Amour (Bruges)",
+   "image": "Lake of Love.jpg",
+   "description": "Le Minnewater, nom fréquemment rendu en français par lac d'Amour, est un plan d’eau sis dans le sud du centre historique de la ville de Bruges, en Belgique flamande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2519486",
+   "name": "Place Jan van Eyck",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.21156,
+   "lon": 3.22589,
+   "langs": 6,
+   "stars": 2,
+   "type": "place | place jan van eyck",
+   "wikidataDescription": "place à Bruges (Belgique)",
+   "frwiki": "Place Jan van Eyck",
+   "image": "Brugge Jan van Eyckplein R01.jpg",
+   "description": "La place Jan van Eyck (Jan van Eyckplein), anciennement place de l'Académie (Academieplaats), est située dans le centre historique de Bruges, en Flandre-Occidentale, en Belgique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2677140",
+   "name": "Boudewijn Seapark",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 51.18333,
+   "lon": 3.21222,
+   "langs": 5,
+   "stars": 2,
+   "type": "parc d'attractions et zoologique belge | boudewijn seapark",
+   "wikidataDescription": "parc d'attractions et zoologique belge",
+   "frwiki": "Boudewijn Seapark",
+   "image": "Boudewijn seapark logo.jpeg",
+   "description": "Boudewijn Seapark est un parc à thème et un parc animalier belge flamand, situé dans la province de Flandre-Occidentale, à Bruges, dans le quartier Sint-Michiels. Il doit son nom au roi Baudouin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2105764",
+   "name": "Gentpoort",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.20278,
+   "lon": 3.23444,
+   "langs": 5,
+   "stars": 2,
+   "type": "porte médiévale de bruges | gentpoort",
+   "wikidataDescription": "porte médiévale de Bruges (Belgique)",
+   "frwiki": "Gentpoort",
+   "image": "Bruges GENTPOORT-1.jpg",
+   "description": "La porte de Gand (en néerlandais: Gentpoort) est l'une des quatre portes médiévales que Bruges a conservées.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q567833",
+   "name": "Madone de Bruges",
+   "langs": 32,
+   "why": "type non retenu (sculpture de michel-ange | madone de bruges)"
+  },
+  {
+   "qid": "Q522604",
+   "name": "Basilique du Saint-Sang de Bruges",
+   "langs": 22,
+   "why": "doublon de Beffroi de Bruges"
+  },
+  {
+   "qid": "Q91045",
+   "name": "Arrondissement administratif de Bruges",
+   "langs": 21,
+   "why": "type non retenu (arrondissement administratif de bruges)"
+  },
+  {
+   "qid": "Q590398",
+   "name": "Diocèse de Bruges",
+   "langs": 17,
+   "why": "type non retenu (diocèse catholique | diocèse de bruges)"
+  },
+  {
+   "qid": "Q905848",
+   "name": "Hôtel de ville de Bruges",
+   "langs": 17,
+   "why": "type non retenu (hôtel de ville et musée | hôtel de ville de bruges)"
+  },
+  {
+   "qid": "Q1378149",
+   "name": "Cathédrale Saint-Sauveur de Bruges",
+   "langs": 17,
+   "why": "doublon de Église Notre-Dame de Bruges"
+  },
+  {
+   "qid": "Q850188",
+   "name": "Matines de Bruges",
+   "langs": 15,
+   "why": "type non retenu (terme désignant le massacre survenu le 18 mai 1302 | matines)"
+  },
+  {
+   "qid": "Q739996",
+   "name": "Assebroek",
+   "langs": 15,
+   "why": "type non retenu (section de bruges | assebroek)"
+  },
+  {
+   "qid": "Q430812",
+   "name": "Saint-Michel",
+   "langs": 15,
+   "why": "type non retenu (section de bruges | saint-michel)"
+  },
+  {
+   "qid": "Q2528092",
+   "name": "Béguinage de Bruges",
+   "langs": 14,
+   "why": "type non retenu (édifice religieux belge | béguinage de bruges)"
+  },
+  {
+   "qid": "Q1108938",
+   "name": "Grand-Place de Bruges",
+   "langs": 14,
+   "why": "doublon de Beffroi de Bruges"
+  },
+  {
+   "qid": "Q2676933",
+   "name": "Saint-André",
+   "langs": 13,
+   "why": "type non retenu (section de bruges | saint-andré)"
+  },
+  {
+   "qid": "Q2746117",
+   "name": "Koolkerke",
+   "langs": 13,
+   "why": "type non retenu (section de bruges | koolkerke)"
+  },
+  {
+   "qid": "Q2505670",
+   "name": "Sainte-Croix",
+   "langs": 13,
+   "why": "type non retenu (section de bruges | sainte-croix)"
+  },
+  {
+   "qid": "Q2481117",
+   "name": "Canal Bruges-Ostende",
+   "langs": 13,
+   "why": "type non retenu (canal bruges-ostende)"
+  },
+  {
+   "qid": "Q600414",
+   "name": "La Brugeoise et Nivelles",
+   "langs": 12,
+   "why": "type non retenu (la brugeoise et nivelles)"
+  },
+  {
+   "qid": "Q800580",
+   "name": "Gare de Bruges",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire belge | gare de bruges)"
+  },
+  {
+   "qid": "Q2432540",
+   "name": "Ancien hôpital Saint-Jean",
+   "langs": 12,
+   "why": "type non retenu (ancien hôpital saint-jean de bruges fondé | ancien hôpital s)"
+  },
+  {
+   "qid": "Q2550254",
+   "name": "Cathédrale Saint-Donatien de Bruges",
+   "langs": 12,
+   "why": "doublon de Beffroi de Bruges"
+  },
+  {
+   "qid": "Q2490578",
+   "name": "Saint-Pierre-sur-la-Digue",
+   "langs": 7,
+   "why": "type non retenu (saint-pierre-sur-la-digue)"
+  },
+  {
+   "qid": "Q1179933",
+   "name": "Brasserie De Halve Maan",
+   "langs": 6,
+   "why": "type non retenu (brasserie | brasserie de halve maan)"
+  },
+  {
+   "qid": "Q2322817",
+   "name": "Prévoté de Saint-Donatien",
+   "langs": 6,
+   "why": "type non retenu (bâtiment | prévoté de saint-donatien)"
+  },
+  {
+   "qid": "Q2189729",
+   "name": "Canal de la Main d'or",
+   "langs": 5,
+   "why": "type non retenu (canal de la main d'or)"
+  },
+  {
+   "qid": "Q79232210",
+   "name": "Ancien greffe civil de la ville de Bruges",
+   "langs": 5,
+   "why": "type non retenu (ancien greffe civil de la ville de bruges)"
+  },
+  {
+   "qid": "Q2702244",
+   "name": "Spiegelrei",
+   "langs": 5,
+   "why": "type non retenu (spiegelrei)"
+  },
+  {
+   "qid": "Q2670532",
+   "name": "Quai du Rosaire",
+   "langs": 5,
+   "why": "type non retenu (quai du rosaire)"
+  },
+  {
+   "qid": "Q2185810",
+   "name": "Kruispoort",
+   "langs": 5,
+   "why": "type non retenu (kruispoort)"
+  },
+  {
+   "qid": "Q1851037",
+   "name": "Ezelpoort",
+   "langs": 5,
+   "why": "type non retenu (ezelpoort)"
+  },
+  {
+   "qid": "Q16898842",
+   "name": "Palais provincial de Bruges",
+   "langs": 5,
+   "why": "doublon de Beffroi de Bruges"
+  },
+  {
+   "qid": "Q2530761",
+   "name": "Église Saint-Jacques de Bruges",
+   "langs": 5,
+   "why": "doublon de Beffroi de Bruges"
+  },
+  {
+   "qid": "Q240807",
+   "name": "Église de Jérusalem de Bruges",
+   "langs": 5,
+   "why": "doublon de Église Sainte-Walburge de Bruges"
+  }
+ ]
+}

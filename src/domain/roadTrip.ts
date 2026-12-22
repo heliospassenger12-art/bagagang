@@ -1,0 +1,201 @@
+/**
+ * Road trip : un voyage à plusieurs étapes.
+ *
+ * Les étapes s'écrivent dans la DESTINATION du voyage, séparées par une flèche, avec le nombre de nuits
+ * entre parenthèses : « Lisbonne (2 nuits) → Porto (3 nuits) → Braga ». Aucune colonne de plus en base :
+ * ce texte se synchronise déjà et se lit tel quel partout (invitation, carnet, ancienne version de l'app).
+ * Tout ce qui cherche UNE ville (fuseau, papiers, météo, activités) prend l'étape du moment (`focusStopName`).
+ * Distances : à vol d'oiseau, toujours annoncées comme telles ; la vraie route s'ouvre dans Plans.
+ */
+import { addDays, diffDays } from './dates';
+import { haversineMeters, type GeoPoint } from './itinerary';
+import type { ISODate } from './types';
+
+export const ROUTE_ARROW = '→';
+/** Au-delà, la liste devient illisible sur un téléphone (et Plans n'accepte pas plus d'arrêts). */
+export const MAX_ROUTE_STOPS = 8;
+export const MAX_STOP_NAME = 40;
+export const MAX_STOP_NIGHTS = 30;
+
+export interface RouteStop {
+  name: string;
+  /** Nuits sur place (0 = simple passage) ; `null` = pas encore décidé. */
+  nights: number | null;
+}
+
+const ARROWS = /→|->/;
+const NIGHTS = /^(.*?)\s*\(\s*(\d{1,2})\s*nuits?\s*\)\s*$/i;
+
+/** Nom d'étape propre : sans flèche ni parenthèses (réservées à l'écriture des étapes), espaces simples. */
+export function cleanStopName(text: string): string {
+  return text
+    .replace(/->|[→()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAX_STOP_NAME)
+    .trim();
+}
+
+function readStop(part: string): RouteStop | null {
+  const text = part.replace(/\s+/g, ' ').trim();
+  const match = NIGHTS.exec(text);
+  const name = cleanStopName(match ? (match[1] ?? '') : text);
+  if (name === '') return null;
+  return { name, nights: match ? Math.min(MAX_STOP_NIGHTS, Number(match[2])) : null };
+}
+
+/** Les étapes écrites dans une destination ; liste VIDE quand ce n'est pas un road trip (moins de deux étapes). */
+export function parseRoute(destination: string): RouteStop[] {
+  if (!ARROWS.test(destination)) return [];
+  const stops = destination
+    .split(ARROWS)
+    .map(readStop)
+    .filter((stop): stop is RouteStop => stop !== null);
+  return stops.length >= 2 ? stops.slice(0, MAX_ROUTE_STOPS) : [];
+}
+
+export function isRoadTrip(destination: string): boolean {
+  return parseRoute(destination).length >= 2;
+}
+
+/** Écrit les étapes dans le texte de la destination (les étapes sans nom sont ignorées). */
+export function formatRoute(stops: readonly RouteStop[]): string {
+  return stops
+    .map((stop) => ({ name: cleanStopName(stop.name), nights: stop.nights }))
+    .filter((stop) => stop.name !== '')
+    .slice(0, MAX_ROUTE_STOPS)
+    .map((stop) => {
+      if (stop.nights === null || stop.nights < 0) return stop.name;
+      const nights = Math.min(MAX_STOP_NIGHTS, Math.round(stop.nights));
+      return `${stop.name} (${nights} ${nights > 1 ? 'nuits' : 'nuit'})`;
+    })
+    .join(` ${ROUTE_ARROW} `);
+}
+
+/** « Lisbonne → Porto → Braga » : les étapes sans les nuits. Une destination simple revient telle quelle. */
+export function routeLabel(destination: string): string {
+  const stops = parseRoute(destination);
+  return stops.length > 0 ? stops.map((stop) => stop.name).join(` ${ROUTE_ARROW} `) : destination;
+}
+
+/** La première étape d'un road trip ; une destination simple revient telle quelle. */
+export function mainDestination(destination: string): string {
+  if (!ARROWS.test(destination)) return destination;
+  for (const part of destination.split(ARROWS)) {
+    const stop = readStop(part);
+    if (stop) return stop.name;
+  }
+  return '';
+}
+
+// ---------------------------------------------------------------------------
+// Dates et nuits
+// ---------------------------------------------------------------------------
+
+export interface DatedStop extends RouteStop {
+  index: number;
+  /** Jour d'arrivée et de départ ; `null` dès qu'une étape d'avant n'a pas ses nuits. */
+  arrival: ISODate | null;
+  departure: ISODate | null;
+}
+
+/** Les étapes avec leurs dates, déroulées depuis le premier jour du voyage. */
+export function datedStops(stops: readonly RouteStop[], startDate: ISODate | null): DatedStop[] {
+  let day: ISODate | null = startDate;
+  return stops.map((stop, index) => {
+    const arrival = day;
+    const departure = arrival !== null && stop.nights !== null ? addDays(arrival, stop.nights) : null;
+    day = departure;
+    return { ...stop, index, arrival, departure };
+  });
+}
+
+export interface NightsBalance {
+  /** Nuits du voyage (du premier au dernier jour). */
+  total: number;
+  /** Nuits déjà données aux étapes. */
+  planned: number;
+  /** Plus de 0 : nuits à placer ; moins de 0 : nuits en trop. */
+  left: number;
+  /** Étapes dont les nuits ne sont pas décidées. */
+  undecided: number;
+}
+
+export function nightsBalance(stops: readonly RouteStop[], startDate: ISODate | null, endDate: ISODate | null): NightsBalance | null {
+  if (!startDate || !endDate || endDate < startDate) return null;
+  const total = diffDays(startDate, endDate);
+  const planned = stops.reduce((sum, stop) => sum + (stop.nights ?? 0), 0);
+  return { total, planned, left: total - planned, undecided: stops.filter((stop) => stop.nights === null).length };
+}
+
+/** L'étape où l'on dort ce jour-là (le dernier jour du voyage compte pour la dernière étape datée). */
+export function stopOnDay(stops: readonly DatedStop[], day: ISODate): DatedStop | null {
+  let lastDated: DatedStop | null = null;
+  for (const stop of stops) {
+    if (stop.arrival === null || stop.departure === null) break;
+    if (day >= stop.arrival && day < stop.departure) return stop;
+    lastDated = stop;
+  }
+  return lastDated && lastDated.departure === day ? lastDated : null;
+}
+
+/**
+ * La ville à utiliser quand il en faut UNE (activités, transports, météo) : l'étape choisie à la main si elle
+ * existe toujours, sinon celle du jour, sinon la première. Une destination simple revient telle quelle.
+ */
+export function focusStopName(destination: string, startDate: ISODate | null, today: ISODate, chosen?: string | null): string {
+  const stops = parseRoute(destination);
+  if (stops.length === 0) return mainDestination(destination);
+  if (chosen && stops.some((stop) => stop.name === chosen)) return chosen;
+  return stopOnDay(datedStops(stops, startDate), today)?.name ?? (stops[0] as RouteStop).name;
+}
+
+// ---------------------------------------------------------------------------
+// Distances (à vol d'oiseau)
+// ---------------------------------------------------------------------------
+
+export interface RouteLeg {
+  /** Rang de l'étape de départ ; le tronçon va à l'étape suivante. */
+  from: number;
+  /** Mètres à vol d'oiseau ; `null` quand l'une des deux étapes n'est pas placée. */
+  meters: number | null;
+}
+
+export function routeLegs(points: readonly (GeoPoint | null)[]): RouteLeg[] {
+  const legs: RouteLeg[] = [];
+  for (let index = 0; index + 1 < points.length; index += 1) {
+    const a = points[index];
+    const b = points[index + 1];
+    legs.push({ from: index, meters: a && b ? haversineMeters(a, b) : null });
+  }
+  return legs;
+}
+
+/** Somme des tronçons connus ; `complete` est faux dès qu'il en manque un (le total est alors un minimum). */
+export function routeTotal(legs: readonly RouteLeg[]): { meters: number; complete: boolean } {
+  return {
+    meters: legs.reduce((sum, leg) => sum + (leg.meters ?? 0), 0),
+    complete: legs.length > 0 && legs.every((leg) => leg.meters !== null),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Formulaire
+// ---------------------------------------------------------------------------
+
+/** Déplace une étape d'un cran (−1 : plus tôt, +1 : plus tard) ; aux extrémités, rien ne bouge. */
+export function moveStop<T>(stops: readonly T[], index: number, step: -1 | 1): T[] {
+  const target = index + step;
+  if (index < 0 || index >= stops.length || target < 0 || target >= stops.length) return [...stops];
+  const next = [...stops];
+  [next[index], next[target]] = [next[target] as T, next[index] as T];
+  return next;
+}
+
+/** Nuits d'une étape après un appui sur − ou + (de « pas décidé » on passe à 1 ; sous 0, on revient à « pas décidé »). */
+export function stepNights(nights: number | null, step: -1 | 1): number | null {
+  if (nights === null) return step > 0 ? 1 : null;
+  const next = nights + step;
+  if (next < 0) return null;
+  return Math.min(MAX_STOP_NIGHTS, next);
+}

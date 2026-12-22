@@ -89,6 +89,7 @@ export const checklists = {
       family: 'enfants',
       photo: 'photo',
       boatTrip: 'bateau',
+      roadTrip: 'road trip',
     },
     nameLabel: 'Nom de la liste',
     namePlaceholder: 'Ex. Ma valise',

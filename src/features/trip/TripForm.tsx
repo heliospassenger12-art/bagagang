@@ -6,6 +6,7 @@ import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
+import { isRoadTrip } from '@/domain/roadTrip';
 import type { CoverKey, ID, TripType, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { MobilityField } from '@/features/transport';
@@ -25,10 +26,10 @@ import {
 } from '@/ui';
 
 import { CoverPicker } from './CoverPicker';
-import { DestinationField } from './DestinationField';
 import { OptionSheet, type SheetOption } from './OptionSheet';
 import { ParticipantsEditor } from './ParticipantsEditor';
 import { PickerField } from './PickerField';
+import { WhereField } from './WhereField';
 import {
   hasErrors,
   TRIP_TYPES,
@@ -109,6 +110,8 @@ export function TripForm({
   const [values, setValues] = useState<TripFormValues>(initialValues);
   const [errors, setErrors] = useState<TripFormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  // Road trip : plusieurs étapes, écrites dans la destination (« Lisbonne → Porto »).
+  const [road, setRoad] = useState(() => isRoadTrip(initialValues.destination));
   // Tant que l'utilisateur n'a pas choisi lui-même une illustration, elle suit le type de voyage.
   const [coverChosen, setCoverChosen] = useState(initialValues.coverKey !== COVER_BY_TRIP_TYPE[initialValues.type]);
   const [sheet, setSheet] = useState<'currency' | 'timezone' | null>(null);
@@ -174,7 +177,7 @@ export function TripForm({
 
   const submit = async () => {
     if (submitting) return;
-    const found = validateTripForm(values);
+    const found = validateTripForm(values, { road });
     setErrors(found);
     if (hasErrors(found)) {
       haptics.warning();
@@ -261,7 +264,14 @@ export function TripForm({
           returnKeyType="next"
           testID="trip-name"
         />
-        <DestinationField
+        <WhereField
+          road={road}
+          onRoadChange={(next) => {
+            setRoad(next);
+            clearError('destination');
+          }}
+          startDate={values.startDate}
+          endDate={values.endDate}
           value={values.destination}
           onChangeText={(destination) => {
             patch({ destination });

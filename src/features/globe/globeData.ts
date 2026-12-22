@@ -24,7 +24,8 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
 
 /** Une épingle prête à dessiner. */
 export interface GlobeMarker extends GlobePin {
-  kind: 'city' | 'idea' | 'place';
+  /** `stop` : étape d'un road trip (son numéro est dans `count`). */
+  kind: 'city' | 'idea' | 'place' | 'stop';
   label: string;
   icon: IconName;
   color: GlobePinColor;

@@ -9,6 +9,7 @@
  * Les textes des options (prix, avantages) sont dans le catalogue `src/data/transport/` : prix INDICATIFS.
  */
 import type { ISODateTime, PlanEvent, PlanEventType, Trip, TripMobility } from './types';
+import { mainDestination, parseRoute } from './roadTrip';
 
 // ---------------------------------------------------------------------------
 // Types du catalogue
@@ -300,7 +301,8 @@ export function cityNearPoint(point: TransportPoint, cities: readonly TransportC
 
 /** Nom de la ville saisi dans la destination : « Rome, Italie » → « Rome ». */
 export function destinationCityName(destination: string): string {
-  const first = destination.split(/[,(/–—-]/)[0] ?? '';
+  // Road trip (« Lisbonne → Porto ») : la première étape.
+  const first = mainDestination(destination).split(/[,(/–—-]/)[0] ?? '';
   return first.replace(/\s+/g, ' ').trim();
 }
 
@@ -326,11 +328,15 @@ export function tripTransportCities(
   const add = (city: TransportCity | null) => {
     if (city && !found.some((existing) => existing.key === city.key)) found.push(city);
   };
-  const fromDestination = cityFromText(destination, cities);
-  if (fromDestination) add(fromDestination);
-  else {
-    const name = destinationCityName(destination);
-    if (name !== '') add(makeGeneric(name));
+  // Road trip : chaque étape compte, dans l'ordre ; sinon la destination telle quelle.
+  const stops = parseRoute(destination).map((stop) => stop.name);
+  for (const text of stops.length > 0 ? stops : [destination]) {
+    const fromDestination = cityFromText(text, cities);
+    if (fromDestination) add(fromDestination);
+    else {
+      const name = destinationCityName(text);
+      if (name !== '') add(makeGeneric(name));
+    }
   }
   const sorted = [...events].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
   // Pour un transport, c'est l'ARRIVÉE qui compte (on ne se déplace pas dans la ville qu'on quitte).

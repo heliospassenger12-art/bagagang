@@ -62,9 +62,9 @@ describe('Créer un voyage depuis mes idées', () => {
     expect(pickedIdeas([dest('a'), dest('c')], ['c', 'b', 'a', 'c']).map((d) => d.id)).toEqual(['c', 'a']);
   });
 
-  it('écrit la destination du voyage avec les noms cochés', () => {
+  it('écrit la destination du voyage avec les noms cochés (plusieurs = un road trip)', () => {
     expect(tripDestinationFor([])).toBe('');
     expect(tripDestinationFor([{ ...dest('a'), name: 'Tromsø' }])).toBe('Tromsø');
-    expect(tripDestinationFor([{ ...dest('a'), name: 'Tromsø' }, { ...dest('b'), name: ' Îles Lofoten ' }])).toBe('Tromsø, Îles Lofoten');
+    expect(tripDestinationFor([{ ...dest('a'), name: 'Tromsø' }, { ...dest('b'), name: ' Îles Lofoten ' }])).toBe('Tromsø → Îles Lofoten');
   });
 });

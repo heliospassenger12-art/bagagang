@@ -4,6 +4,7 @@ import { countdownLabel, formatDateRange, tripStatus } from '@/domain/dates';
 import type { Trip, User } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { AvatarStack, Badge, Card, COVERS, Icon, Text, useTheme } from '@/ui';
+import { routeLabel } from '@/domain/roadTrip';
 
 export interface TripCardProps {
   trip: Trip;
@@ -27,7 +28,7 @@ export function TripCard({ trip, members, onPress, testID }: TripCardProps) {
     <Card
       onPress={onPress}
       padding="none"
-      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${trip.destination}. ${dates}. ${countdown}. ${tn('home.membersCount', members.length)}`}
+      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${routeLabel(trip.destination)}. ${dates}. ${countdown}. ${tn('home.membersCount', members.length)}`}
       testID={testID}>
       <View
         style={[
@@ -47,7 +48,7 @@ export function TripCard({ trip, members, onPress, testID }: TripCardProps) {
           <View style={[styles.inline, { gap: spacing.xs }]}>
             <Icon name="location-outline" size={16} tone="secondary" />
             <Text variant="callout" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-              {trip.destination}
+              {routeLabel(trip.destination)}
             </Text>
           </View>
         ) : null}

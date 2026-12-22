@@ -654,3 +654,80 @@ export function cameraForPins(pins: readonly GlobePin[], lead: GlobePin, current
   const fit = reach > 0 ? zoomToFit(viewport, reach, pixels) : current.zoom * 3;
   return clampCamera({ lon: lead.lon, lat: lead.lat, zoom: Math.max(current.zoom * 2, fit) });
 }
+
+// ---------------------------------------------------------------------------
+// Trajet (road trip)
+// ---------------------------------------------------------------------------
+
+export interface GlobePoint {
+  lon: number;
+  lat: number;
+}
+
+/**
+ * Caméra qui montre tous ces points : centrée sur leur milieu, zoomée pour que le plus éloigné arrive à
+ * `fill` (part du rayon du globe ; 0,6 laisse la place des épingles et de leurs noms). `null` sans point.
+ */
+export function cameraToFit(points: readonly GlobePoint[], fill = 0.6): GlobeCamera | null {
+  const first = points[0];
+  if (!first) return null;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (const point of points) {
+    const v = unitVector(point.lon, point.lat);
+    x += v[0];
+    y += v[1];
+    z += v[2];
+  }
+  const norm = Math.hypot(x, y, z);
+  // Des points aux antipodes n'ont pas de milieu : on regarde le premier.
+  const lon = norm < 1e-6 ? first.lon : Math.atan2(x, z) / RAD;
+  const lat = norm < 1e-6 ? first.lat : Math.asin(Math.max(-1, Math.min(1, y / norm))) / RAD;
+  let reach = 0;
+  for (const point of points) reach = Math.max(reach, angularDistance(lon, lat, point.lon, point.lat));
+  // Un seul lieu (ou des lieux voisins) : on reste assez loin pour voir les côtes.
+  const zoom = reach < 0.3 ? 120 : Math.min(120, fill / Math.sin(Math.min(89, reach) * RAD));
+  return clampCamera({ lon, lat, zoom });
+}
+
+/**
+ * Tracé SVG d'un trajet passant par ces points, en arcs de grand cercle (le plus court chemin sur la Terre).
+ * Ce qui passe derrière le globe n'est pas tracé.
+ */
+export function routePath(points: readonly GlobePoint[], camera: GlobeCamera, viewport: GlobeViewport, stepDegrees = 1): string {
+  const m = cameraMatrix(camera) as [number, number, number, number, number, number, number, number, number];
+  const scale = viewport.radius * camera.zoom;
+  let d = '';
+  let pen = false;
+  const draw = (v: Vec3) => {
+    if (m[6] * v[0] + m[7] * v[1] + m[8] * v[2] < 0) {
+      pen = false;
+      return;
+    }
+    const x = viewport.cx + scale * (m[0] * v[0] + m[1] * v[1] + m[2] * v[2]);
+    const y = viewport.cy - scale * (m[3] * v[0] + m[4] * v[1] + m[5] * v[2]);
+    d += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    pen = true;
+  };
+  for (let index = 0; index + 1 < points.length; index += 1) {
+    const from = points[index] as GlobePoint;
+    const to = points[index + 1] as GlobePoint;
+    const a = unitVector(from.lon, from.lat);
+    const b = unitVector(to.lon, to.lat);
+    const omega = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+    const sin = Math.sin(omega);
+    const steps = Math.max(1, Math.ceil(omega / (stepDegrees * RAD)));
+    for (let step = index === 0 ? 0 : 1; step <= steps; step += 1) {
+      const t = step / steps;
+      if (sin < 1e-9) {
+        draw(t < 1 ? a : b);
+        continue;
+      }
+      const ka = Math.sin((1 - t) * omega) / sin;
+      const kb = Math.sin(t * omega) / sin;
+      draw([ka * a[0] + kb * b[0], ka * a[1] + kb * b[1], ka * a[2] + kb * b[2]]);
+    }
+  }
+  return d;
+}

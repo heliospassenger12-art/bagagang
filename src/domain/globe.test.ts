@@ -4,6 +4,7 @@ import {
   angularDistance,
   buildGlobeLayer,
   cameraForPins,
+  cameraToFit,
   clampCamera,
   clusterPins,
   decodeArcs,
@@ -21,6 +22,7 @@ import {
   placePins,
   projectPoint,
   roundLength,
+  routePath,
   unprojectPoint,
   zoomToFit,
   type GlobeCamera,
@@ -318,5 +320,42 @@ describe('épingles', () => {
     expect([...used].sort()).toEqual([...PLACE_FAMILIES].sort());
     expect(FAMILY_OF_KIND.themePark).toBe('fun');
     expect(FAMILY_OF_KIND.restaurant).toBe('food');
+  });
+});
+
+describe('trajet', () => {
+  const viewport = { width: 390, height: 400, cx: 195, cy: 200, radius: 160 };
+  const lisbon = { lon: -9.14, lat: 38.72 };
+  const porto = { lon: -8.61, lat: 41.15 };
+  const helsinki = { lon: 24.94, lat: 60.17 };
+
+  it('cadre toutes les étapes dans l\'écran', () => {
+    const camera = cameraToFit([lisbon, porto, helsinki]);
+    expect(camera).not.toBeNull();
+    if (!camera) return;
+    for (const stop of [lisbon, porto, helsinki]) {
+      const point = projectPoint(camera, viewport, stop.lon, stop.lat);
+      expect(point.depth).toBeGreaterThan(0);
+      expect(point.x).toBeGreaterThan(40);
+      expect(point.x).toBeLessThan(350);
+      expect(point.y).toBeGreaterThan(40);
+      expect(point.y).toBeLessThan(360);
+    }
+    expect(cameraToFit([])).toBeNull();
+    expect(cameraToFit([lisbon])?.zoom).toBe(120);
+  });
+
+  it('trace la route entre les étapes, pas derrière le globe', () => {
+    const camera = cameraToFit([lisbon, porto, helsinki]);
+    if (!camera) throw new Error('caméra attendue');
+    const path = routePath([lisbon, porto, helsinki], camera, viewport);
+    expect(path.startsWith('M')).toBe(true);
+    expect(path.split('L').length).toBeGreaterThan(20);
+    expect(path.split('M')).toHaveLength(2);
+    const start = projectPoint(camera, viewport, lisbon.lon, lisbon.lat);
+    expect(path.startsWith(`M${start.x.toFixed(1)} ${start.y.toFixed(1)}`)).toBe(true);
+    // Vu depuis l'autre côté de la Terre, rien n'est tracé.
+    expect(routePath([lisbon, porto], { lon: 170, lat: -40, zoom: 1 }, viewport)).toBe('');
+    expect(routePath([lisbon], camera, viewport)).toBe('');
   });
 });

@@ -1,0 +1,145 @@
+import { findDestination, type Destination } from './destinations';
+import {
+  cleanStopName,
+  datedStops,
+  focusStopName,
+  formatRoute,
+  isRoadTrip,
+  mainDestination,
+  MAX_ROUTE_STOPS,
+  moveStop,
+  nightsBalance,
+  parseRoute,
+  routeLabel,
+  routeLegs,
+  routeTotal,
+  stepNights,
+  stopOnDay,
+} from './roadTrip';
+import { destinationCityName } from './transport';
+
+const ROUTE = 'Lisbonne (2 nuits) → Porto (3 nuits) → Braga';
+
+describe('étapes écrites dans la destination', () => {
+  it('lit les étapes et leurs nuits', () => {
+    expect(parseRoute(ROUTE)).toEqual([
+      { name: 'Lisbonne', nights: 2 },
+      { name: 'Porto', nights: 3 },
+      { name: 'Braga', nights: null },
+    ]);
+    expect(parseRoute('Nice ->  Gênes (1 nuit)')).toEqual([
+      { name: 'Nice', nights: null },
+      { name: 'Gênes', nights: 1 },
+    ]);
+  });
+
+  it('une destination simple n\'est pas un road trip', () => {
+    expect(parseRoute('Split, Croatie')).toEqual([]);
+    expect(parseRoute('Aix-en-Provence')).toEqual([]);
+    expect(parseRoute('Lisbonne → ')).toEqual([]);
+    expect(isRoadTrip('Rome')).toBe(false);
+    expect(isRoadTrip(ROUTE)).toBe(true);
+  });
+
+  it('écrit puis relit la même chose', () => {
+    const stops = [
+      { name: 'Lisbonne', nights: 2 },
+      { name: '  ', nights: 4 },
+      { name: 'Porto', nights: 0 },
+      { name: 'Braga', nights: null },
+    ];
+    const text = formatRoute(stops);
+    expect(text).toBe('Lisbonne (2 nuits) → Porto (0 nuit) → Braga');
+    expect(parseRoute(text)).toEqual([stops[0], stops[2], stops[3]]);
+  });
+
+  it('nettoie un nom d\'étape et borne le nombre d\'étapes', () => {
+    expect(cleanStopName('  Saint-Jacques (Galice) → ')).toBe('Saint-Jacques Galice');
+    const many = Array.from({ length: 12 }, (_, index) => ({ name: `Ville ${index + 1}`, nights: 1 }));
+    expect(parseRoute(formatRoute(many))).toHaveLength(MAX_ROUTE_STOPS);
+  });
+
+  it('donne un libellé sans les nuits, et la première étape', () => {
+    expect(routeLabel(ROUTE)).toBe('Lisbonne → Porto → Braga');
+    expect(routeLabel('Split, Croatie')).toBe('Split, Croatie');
+    expect(mainDestination(ROUTE)).toBe('Lisbonne');
+    expect(mainDestination('Lisbonne (2 nuits) → ')).toBe('Lisbonne');
+    expect(mainDestination('Split, Croatie')).toBe('Split, Croatie');
+  });
+
+  it('ce qui cherche UNE ville prend la première étape', () => {
+    const list: Destination[] = [
+      { key: 'porto', name: 'Porto', country: 'PT' },
+      { key: 'lisbon', name: 'Lisbonne', country: 'PT' },
+    ];
+    expect(findDestination(ROUTE, list)?.key).toBe('lisbon');
+    expect(findDestination('Lisbonne → Porto', list)?.key).toBe('lisbon');
+    expect(destinationCityName('Lisbonne → Porto')).toBe('Lisbonne');
+  });
+});
+
+describe('dates et nuits', () => {
+  const stops = parseRoute('Lisbonne (2 nuits) → Porto (3 nuits) → Braga (1 nuit) → Vigo');
+
+  it('déroule les dates depuis le premier jour', () => {
+    const dated = datedStops(stops, '2027-07-10');
+    expect(dated.map((stop) => [stop.arrival, stop.departure])).toEqual([
+      ['2027-07-10', '2027-07-12'],
+      ['2027-07-12', '2027-07-15'],
+      ['2027-07-15', '2027-07-16'],
+      ['2027-07-16', null],
+    ]);
+    expect(datedStops(parseRoute('A → B (1 nuit)'), '2027-07-10')[1]).toMatchObject({ arrival: null, departure: null });
+    expect(datedStops(stops, null)[0]).toMatchObject({ arrival: null, departure: null });
+  });
+
+  it('compte les nuits à placer ou en trop', () => {
+    expect(nightsBalance(stops, '2027-07-10', '2027-07-18')).toEqual({ total: 8, planned: 6, left: 2, undecided: 1 });
+    expect(nightsBalance(stops, '2027-07-10', '2027-07-14')?.left).toBe(-2);
+    expect(nightsBalance(stops, null, '2027-07-14')).toBeNull();
+  });
+
+  it('trouve l\'étape du jour', () => {
+    const dated = datedStops(parseRoute('Lisbonne (2 nuits) → Porto (3 nuits)'), '2027-07-10');
+    expect(stopOnDay(dated, '2027-07-09')).toBeNull();
+    expect(stopOnDay(dated, '2027-07-10')?.name).toBe('Lisbonne');
+    expect(stopOnDay(dated, '2027-07-12')?.name).toBe('Porto');
+    expect(stopOnDay(dated, '2027-07-15')?.name).toBe('Porto');
+    expect(stopOnDay(dated, '2027-07-16')).toBeNull();
+  });
+
+  it('choisit la ville du moment', () => {
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-06-01')).toBe('Lisbonne');
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-07-13')).toBe('Porto');
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-07-13', 'Braga')).toBe('Braga');
+    expect(focusStopName(ROUTE, '2027-07-10', '2027-07-13', 'Madrid')).toBe('Porto');
+    expect(focusStopName('Split, Croatie', '2027-07-10', '2027-07-13', 'Braga')).toBe('Split, Croatie');
+  });
+});
+
+describe('distances et formulaire', () => {
+  const lisbon = { latitude: 38.72, longitude: -9.14 };
+  const porto = { latitude: 41.15, longitude: -8.61 };
+
+  it('mesure les tronçons connus, à vol d\'oiseau', () => {
+    const legs = routeLegs([lisbon, porto, null]);
+    expect(legs).toHaveLength(2);
+    expect(Math.round((legs[0]?.meters ?? 0) / 1000)).toBeGreaterThan(260);
+    expect(Math.round((legs[0]?.meters ?? 0) / 1000)).toBeLessThan(290);
+    expect(legs[1]?.meters).toBeNull();
+    expect(routeTotal(legs).complete).toBe(false);
+    expect(routeTotal(routeLegs([lisbon, porto])).complete).toBe(true);
+    expect(routeTotal([]).complete).toBe(false);
+  });
+
+  it('déplace une étape et règle ses nuits', () => {
+    expect(moveStop(['a', 'b', 'c'], 0, 1)).toEqual(['b', 'a', 'c']);
+    expect(moveStop(['a', 'b', 'c'], 2, 1)).toEqual(['a', 'b', 'c']);
+    expect(moveStop(['a', 'b', 'c'], 2, -1)).toEqual(['a', 'c', 'b']);
+    expect(stepNights(null, 1)).toBe(1);
+    expect(stepNights(null, -1)).toBeNull();
+    expect(stepNights(1, -1)).toBe(0);
+    expect(stepNights(0, -1)).toBeNull();
+    expect(stepNights(30, 1)).toBe(30);
+  });
+});

@@ -1,0 +1,58 @@
+import { useEffect, useMemo, useState } from 'react';
+
+import { catalogCityFor } from '@/data/catalog';
+import { INSPIRATION } from '@/data/inspiration';
+import { normalizeDestination } from '@/domain/destinations';
+import type { GeoPoint } from '@/domain/itinerary';
+import { findPlace } from '@/services/weather';
+
+let ideaPoints: Map<string, GeoPoint> | null = null;
+
+/** Point d'une étape que l'app connaît déjà (ville du catalogue, idée de « Où partir ? »), sans réseau. */
+export function knownStopPoint(name: string): GeoPoint | null {
+  const city = catalogCityFor(name);
+  if (city) return city.center;
+  if (!ideaPoints) {
+    ideaPoints = new Map();
+    for (const theme of INSPIRATION) {
+      for (const idea of theme.destinations) {
+        if (idea.point) ideaPoints.set(normalizeDestination(idea.name), idea.point);
+      }
+    }
+  }
+  return ideaPoints.get(normalizeDestination(name)) ?? null;
+}
+
+export type StopPoint = GeoPoint | null | 'searching';
+
+/**
+ * Le point de chaque étape : tout de suite pour un lieu connu, sinon cherché par son nom (Open-Meteo,
+ * comme la météo : seul le nom part). `null` : introuvable ou pas de réseau.
+ */
+export function useRoutePoints(names: readonly string[]): StopPoint[] {
+  const key = names.join('\n');
+  const [found, setFound] = useState<Record<string, GeoPoint | null>>({});
+
+  useEffect(() => {
+    let alive = true;
+    for (const name of key === '' ? [] : key.split('\n')) {
+      if (knownStopPoint(name)) continue;
+      void findPlace(name).then((point) => {
+        if (alive) setFound((current) => (name in current ? current : { ...current, [name]: point }));
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [key]);
+
+  return useMemo(
+    () => (key === '' ? [] : key.split('\n')).map((name) => knownStopPoint(name) ?? (name in found ? (found[name] ?? null) : 'searching')),
+    [key, found],
+  );
+}
+
+/** Seulement les points trouvés (`null` pour une étape cherchée ou introuvable). */
+export function placedPoints(points: readonly StopPoint[]): (GeoPoint | null)[] {
+  return points.map((point) => (point === 'searching' ? null : point));
+}

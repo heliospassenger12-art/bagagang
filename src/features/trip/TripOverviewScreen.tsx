@@ -38,6 +38,8 @@ import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
 import { TripUnavailable } from './TripUnavailable';
+import { routeLabel } from '@/domain/roadTrip';
+import { RouteCard } from '@/features/roadtrip/RouteCard';
 
 /** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
 type TileIcon = 'calendar' | 'ticket' | 'compass' | 'navigate' | 'heart';
@@ -138,7 +140,7 @@ export function TripOverviewScreen() {
                 <View style={[styles.inline, styles.flexShrink, { gap: spacing.xs }]}>
                   <Icon name="location" size={16} tone="inverse" />
                   <Text variant="callout" tone="inverse" numberOfLines={1} style={styles.flexShrink}>
-                    {trip.destination}
+                    {routeLabel(trip.destination)}
                   </Text>
                 </View>
               ) : null}
@@ -170,6 +172,7 @@ export function TripOverviewScreen() {
           {/* --- Une seule suggestion, au bon moment (inviter, une envie, organiser…) -- */}
           <NewsCard key={`news-${me.id}`} ctx={context} />
           <NextStepCard key={me.id} ctx={context} />
+          <RouteCard trip={trip} />
 
           {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
           <View style={[styles.grid, { gap: spacing.sm }]} testID="trip-shortcuts">

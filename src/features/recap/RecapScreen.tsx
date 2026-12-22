@@ -14,6 +14,7 @@ import { canCaptureViews, captureView } from '@/services/capture';
 import { haptics } from '@/services/haptics';
 import { shareFile } from '@/services/share';
 import { Button, COVERS, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { routeLabel } from '@/domain/roadTrip';
 
 /** Format de l'image : portrait 4:5, celui qui passe le mieux dans Messages et sur les réseaux. */
 const RATIO = 5 / 4;
@@ -111,7 +112,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
               {trip.name}
             </Text>
             <Text variant="callout" numberOfLines={1} style={{ color: colors.onMedia }}>
-              {[trip.destination, formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ')}
+              {[routeLabel(trip.destination), formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ')}
             </Text>
             <View style={[styles.stats, { marginTop: spacing.sm }]}>
               {stats.map((stat) => (

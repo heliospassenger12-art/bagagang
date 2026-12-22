@@ -11,6 +11,7 @@ import { withProfileThemes } from '@/domain/profile';
 import { centerOf, normalizeRadiusKm } from '@/domain/places';
 import type { PlanEvent } from '@/domain/types';
 import { useMyProfile } from '@/features/profile/useMyProfile';
+import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
 export interface PlacedStep {
   event: PlanEvent;
@@ -28,11 +29,13 @@ export function useDiscoverData(ctx: TripContext) {
   const storedRows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
   const profile = useMyProfile(me.id);
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
+  // Road trip : l'étape regardée (choisie, sinon celle du jour, sinon la première).
+  const focus = useFocusDestination(trip);
 
   return useMemo(() => {
     // Sans goûts réglés pour ce voyage, ceux de la fiche personnelle comptent (en privé).
     const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
-    const city = catalogCityFor(trip.destination);
+    const city = catalogCityFor(focus);
     const places = catalogPlacesOf(city?.key);
     const profiles = profilesForViewer(rows, trip, me.id);
     const agreement = groupAgreement(rows, trip, me.id);
@@ -43,7 +46,7 @@ export function useDiscoverData(ctx: TripContext) {
       .filter((step): step is PlacedStep => step.point !== null && step.event.type !== 'flight');
     const center = city?.center ?? centerOf(steps.map((step) => step.point));
     return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows };
-  }, [storedRows, profile, events, trip, tripId, me.id, radiusKm]);
+  }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus]);
 }
 
 export type DiscoverData = ReturnType<typeof useDiscoverData>;

@@ -6,6 +6,7 @@
  * Une ville inconnue n'empêche RIEN : on garde le texte tapé, et on règle le reste à la main.
  * Aucune donnée inventée ici : nom de ville, pays, fuseau officiel et monnaie du pays.
  */
+import { mainDestination } from './roadTrip';
 import type { CurrencyCode, TimeZone } from './types';
 
 export interface DestinationCountry {
@@ -45,9 +46,12 @@ function namesOf(destination: Destination): string[] {
   return [destination.name, ...(destination.aliases ?? [])].map(normalizeDestination);
 }
 
-/** Ce que la personne a tapé, sans le pays ajouté après une virgule (« Split, Croatie » → « split »). */
+/**
+ * Ce que la personne a tapé, sans le pays ajouté après une virgule (« Split, Croatie » → « split »).
+ * Road trip (« Lisbonne → Porto ») : la première étape.
+ */
 function cityPart(text: string): string {
-  return normalizeDestination(text.split(',')[0] ?? '');
+  return normalizeDestination(mainDestination(text).split(',')[0] ?? '');
 }
 
 /**

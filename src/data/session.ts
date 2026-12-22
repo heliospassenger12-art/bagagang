@@ -65,6 +65,8 @@ export interface SessionState {
    * téléphone seulement, jamais synchronisé. Écrit par `src/services/inspiration.ts`.
    */
   inspirationLikedByUser: Record<ID, string[]>;
+  /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
+  routeStopByTrip: Record<ID, string>;
 }
 
 const initialState: SessionState = {
@@ -82,6 +84,7 @@ const initialState: SessionState = {
   blockedByUser: {},
   skippedPlacesByKey: {},
   newsSeenByKey: {},
+  routeStopByTrip: {},
   inspirationLikedByUser: {},
 };
 
@@ -131,6 +134,15 @@ export const session = {
   /** « Quoi de neuf » lu : on ne remontrera que ce qui arrive après. */
   markNewsSeen(tripId: ID, userId: ID, at: string): void {
     useSessionStore.setState((state) => ({ newsSeenByKey: { ...state.newsSeenByKey, [`${tripId}:${userId}`]: at } }));
+  },
+  /** Road trip : l'étape à regarder (`null` : laisser l'app choisir celle du jour). */
+  setRouteStop(tripId: ID, name: string | null): void {
+    useSessionStore.setState((state) => {
+      const next = { ...state.routeStopByTrip };
+      if (name === null) delete next[tripId];
+      else next[tripId] = name;
+      return { routeStopByTrip: next };
+    });
   },
   reset(): void {
     useSessionStore.setState(initialState, true);

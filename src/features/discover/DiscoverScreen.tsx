@@ -40,6 +40,7 @@ import { PlaceCard } from './PlaceCard';
 import { RadiusPicker } from './RadiusPicker';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
+import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 
 type ViewMode = 'list' | 'map';
 type ThemeFilter = 'all' | 'group' | InterestTheme;
@@ -194,6 +195,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen scroll header={<ScreenHeader title={t('discover.title')} subtitle={subtitle} back />} testID="discover-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <StopSwitcher trip={ctx.trip} />
         {!anchor ? (
           <>
             {groupCards}

@@ -17,6 +17,7 @@ import { addDays, utcToZonedParts, zonedWallTimeToUtc } from './dates';
 import type { InterestProfile } from './interests';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import type { ID, ISODate, ISODateTime, InterestTheme, PlanEvent, TimeZone } from './types';
+import { mainDestination } from './roadTrip';
 
 export type PlaceKind =
   | 'monument'
@@ -124,7 +125,8 @@ export function normalizeSearch(text: string): string {
 
 /** Ville du catalogue citée dans la destination du voyage, ou `null`. */
 export function matchCity(destination: string, cities: readonly CatalogCity[]): CatalogCity | null {
-  const words = ` ${normalizeSearch(destination)} `;
+  // Road trip (« Lisbonne → Porto ») : la première étape, pas la première ville du catalogue citée.
+  const words = ` ${normalizeSearch(mainDestination(destination))} `;
   if (words.trim() === '') return null;
   return cities.find((city) => city.aliases.some((alias) => words.includes(` ${alias} `))) ?? null;
 }

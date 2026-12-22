@@ -19,6 +19,8 @@ import {
   cameraForPins,
   clampCamera,
   clusterPins,
+  routePath,
+  type GlobePoint,
   distanceRings,
   dragCamera,
   flyCamera,
@@ -81,6 +83,10 @@ interface GlobeViewProps {
   spin: boolean;
   /** Hauteur occupée en bas par la fiche : le globe se centre au-dessus. */
   bottomInset: number;
+  /** Road trip : les étapes à relier d'un trait, dans l'ordre. */
+  route?: readonly GlobePoint[];
+  /** Distance (pixels) sous laquelle deux épingles se regroupent ; 0 = jamais (étapes d'un road trip). */
+  clusterRadius?: number;
 }
 
 let cachedLow: GlobeLayer | null = null;
@@ -103,7 +109,20 @@ function touchesOf(event: GestureResponderEvent): { x: number; y: number }[] {
 
 /** Le globe dessiné : terres, mer, épingles ; on le tourne du doigt, on pince pour s'approcher. */
 export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function GlobeView(
-  { initial, far, near, selectedId, onPressMarker, onPressBackground, onNearChange, onCityChange, spin, bottomInset },
+  {
+    initial,
+    far,
+    near,
+    selectedId,
+    onPressMarker,
+    onPressBackground,
+    onNearChange,
+    onCityChange,
+    spin,
+    bottomInset,
+    route,
+    clusterRadius = CLUSTER_RADIUS,
+  },
   ref,
 ) {
   const { colors, radius: corner, dark } = useTheme();
@@ -335,8 +354,9 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
   const active = useMemo(() => (isNear ? [...near, ...far.filter((marker) => marker.kind !== 'city')] : far), [isNear, near, far]);
   const clusters = useMemo(() => {
     if (!viewport) return [];
-    return clusterPins(placePins(active, camera, viewport, 30), CLUSTER_RADIUS).slice(0, MAX_PINS);
-  }, [active, camera, viewport]);
+    return clusterPins(placePins(active, camera, viewport, 30), clusterRadius).slice(0, MAX_PINS);
+  }, [active, camera, viewport, clusterRadius]);
+  const road = useMemo(() => (viewport && route && route.length > 1 ? routePath(route, camera, viewport) : ''), [route, camera, viewport]);
   const labelled = useMemo(() => labelsFor(clusters), [clusters]);
 
   const pressCluster = useCallback(
@@ -409,6 +429,12 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
                 ))
               : null}
             {rings ? <Circle cx={rings.x} cy={rings.y} r={4} fill={ringLine} /> : null}
+            {road !== '' ? (
+              <>
+                <Path d={road} fill="none" stroke={globeColors.routeCasing} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} />
+                <Path d={road} fill="none" stroke={globeColors.route} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 7" />
+              </>
+            ) : null}
             {limb ? (
               <>
                 <Ellipse

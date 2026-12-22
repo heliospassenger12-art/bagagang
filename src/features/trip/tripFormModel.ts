@@ -4,6 +4,7 @@
  * Séparée de l'écran pour pouvoir être testée facilement.
  */
 import { deviceTimeZone } from '@/domain/dates';
+import { isRoadTrip } from '@/domain/roadTrip';
 import { normalizeMobility } from '@/domain/transport';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripMobility, TripType, User } from '@/domain/types';
 import { sameName, simulatedTravelersFor } from '@/domain/users';
@@ -96,11 +97,12 @@ export function tripToValues(trip: Trip, members: readonly User[]): TripFormValu
   };
 }
 
-/** Vérifie le formulaire. Un objet vide signifie « tout est bon ». */
-export function validateTripForm(values: TripFormValues): TripFormErrors {
+/** Vérifie le formulaire. Un objet vide signifie « tout est bon ». `road` : un road trip demande deux étapes au moins. */
+export function validateTripForm(values: TripFormValues, options: { road?: boolean } = {}): TripFormErrors {
   const errors: TripFormErrors = {};
   if (values.name.trim() === '') errors.name = 'trip.form.errors.name';
-  if (values.destination.trim() === '') errors.destination = 'trip.form.errors.destination';
+  if (options.road && !isRoadTrip(values.destination)) errors.destination = 'trip.form.errors.stops';
+  else if (values.destination.trim() === '') errors.destination = 'trip.form.errors.destination';
   if (!values.startDate) errors.startDate = 'trip.form.errors.startDate';
   if (!values.endDate) errors.endDate = 'trip.form.errors.endDate';
   else if (values.startDate && values.endDate < values.startDate) errors.endDate = 'trip.form.errors.endBeforeStart';

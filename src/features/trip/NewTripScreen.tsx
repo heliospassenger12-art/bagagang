@@ -47,7 +47,7 @@ export function NewTripScreen() {
     () => {
       if (!me) return null;
       const values = defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), !signedIn);
-      const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 160) : '';
+      const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 400) : '';
       return destination ? { ...values, destination } : values;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps

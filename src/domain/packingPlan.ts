@@ -26,7 +26,8 @@ export type PackingActivity =
   | 'wellness'
   | 'family'
   | 'photo'
-  | 'boatTrip';
+  | 'boatTrip'
+  | 'roadTrip';
 
 export const PACKING_ACTIVITIES: readonly PackingActivity[] = [
   'nature',
@@ -42,6 +43,7 @@ export const PACKING_ACTIVITIES: readonly PackingActivity[] = [
   'family',
   'photo',
   'boatTrip',
+  'roadTrip',
 ];
 
 export interface PackingContext {
@@ -143,6 +145,8 @@ export function packingContext(input: {
   people?: number;
   themes?: readonly InterestTheme[];
   events?: readonly PackingEvent[];
+  /** Voyage à plusieurs étapes (« Lisbonne → Porto ») : de quoi rouler. */
+  roadTrip?: boolean;
 }): PackingContext | null {
   const { startDate, endDate } = input;
   if (!isValidISODate(startDate) || !isValidISODate(endDate)) return null;
@@ -158,6 +162,7 @@ export function packingContext(input: {
     if (activity) found.add(activity);
   }
   for (const event of input.events ?? []) for (const activity of activitiesOfEvent(event)) found.add(activity);
+  if (input.roadTrip) found.add('roadTrip');
   return {
     days,
     nights,
@@ -300,6 +305,13 @@ const ACTIVITY_EXTRAS: Record<PackingActivity, Extra[]> = {
     x('electronics', 'Carte mémoire de rechange', 'carte memoire'),
   ],
   boatTrip: [x('health', 'Contre le mal de mer (demander conseil au pharmacien)', 'mal de mer')],
+  roadTrip: [
+    x('documents', 'Permis de conduire', 'permis'),
+    x('documents', 'Papiers du véhicule et assurance', 'papiers du vehicule', 'carte grise', 'assurance'),
+    x('electronics', 'Chargeur pour la voiture', 'chargeur voiture', 'allume cigare'),
+    x('electronics', 'Support de téléphone pour la voiture', 'support de telephone'),
+    x('misc', 'Gourde et en-cas pour la route', 'en cas'),
+  ],
 };
 
 /** Matériel commun du groupe selon les activités (liste « Matériel commun »). */
@@ -315,6 +327,7 @@ const GROUP_EXTRAS: Partial<Record<PackingActivity, Extra[]>> = {
   beach: [shared('gear', 'Parasols', 4, 'parasol'), shared('gear', 'Glacières', 6, 'glaciere')],
   water: [shared('gear', 'Sacs étanches', 4, 'sacs etanches')],
   festival: [x('misc', 'Drapeau ou repère pour se retrouver', 'drapeau')],
+  roadTrip: [shared('gear', 'Glacières', 6, 'glaciere')],
 };
 
 /** To-do « Préparatifs » : ce qu'il faut prévoir avant de partir, selon les activités. */
@@ -330,6 +343,13 @@ const TODO_EXTRAS: Partial<Record<PackingActivity, Extra[]>> = {
     x('tasks', 'Convenir d’un point de rendez-vous si on se perd', 'point de rendez vous'),
   ],
   culture: [x('tasks', 'Réserver les visites (jours et heures d’ouverture)', 'reserver les visites')],
+  // Rien d'affirmé ici sur les règles d'un pays : ce sont des vérifications à faire.
+  roadTrip: [
+    x('tasks', 'Vérifier l’équipement obligatoire en voiture dans chaque pays', 'equipement obligatoire'),
+    x('tasks', 'Vérifier péages et vignettes des pays traversés', 'vignette'),
+    x('tasks', 'Télécharger les cartes pour rouler sans réseau', 'cartes pour rouler'),
+    x('tasks', 'Répartir conducteurs et voitures', 'conducteurs'),
+  ],
 };
 
 /** À partir de 8 personnes : ce qui se prévoit plus tôt. */

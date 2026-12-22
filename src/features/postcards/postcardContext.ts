@@ -5,6 +5,7 @@
 import type { TemplateContext } from '@/domain/postcardTemplates';
 import type { ID, Trip, User } from '@/domain/types';
 import { t } from '@/i18n';
+import { routeLabel } from '@/domain/roadTrip';
 
 /** « mai 2027 » et « 12.05.2027 » à partir d'un jour `YYYY-MM-DD` (chaînes vides si la date est illisible). */
 function dateLabels(iso: string): { dateLabel: string; dayLabel: string } {
@@ -20,7 +21,7 @@ function dateLabels(iso: string): { dateLabel: string; dayLabel: string } {
 
 /** Textes de pré-remplissage d'une carte pour ce voyage et cette personne. */
 export function templateContextFor(trip: Trip, me: User): TemplateContext {
-  const destination = (trip.destination || trip.name || '').trim();
+  const destination = (routeLabel(trip.destination) || trip.name || '').trim();
   const { dateLabel, dayLabel } = dateLabels(trip.startDate);
   return {
     destination,
@@ -36,7 +37,7 @@ export function templateContextFor(trip: Trip, me: User): TemplateContext {
 
 /** Titre proposé pour une nouvelle carte. */
 export function defaultPostcardTitle(trip: Trip): string {
-  const destination = (trip.destination || '').trim();
+  const destination = routeLabel(trip.destination || '').trim();
   return destination ? t('postcards.context.defaultTitle', { destination }) : t('postcards.context.defaultTitleNoPlace');
 }
 

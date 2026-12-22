@@ -11,6 +11,7 @@
  */
 import { canBroadcastMedia, canView, canViewMedia, isTripMember } from './permissions';
 import type { Album, ID, ISODate, MediaItem, Montage, MontageFormat, MontageStatus, Trip } from './types';
+import { routeLabel } from './roadTrip';
 
 // ---------------------------------------------------------------------------
 // Limites et formats
@@ -74,7 +75,7 @@ const MONTHS = [
 
 /** « Rome, Italie » → « Rome » : le nom court du lieu, pour les titres. */
 export function shortDestination(destination: string): string {
-  return destination.split(',')[0].replace(/\s+/g, ' ').trim();
+  return routeLabel(destination).split(',')[0].replace(/\s+/g, ' ').trim();
 }
 
 /** Carton de titre proposé : « Rome · mai 2027 » (lieu et mois du départ). */

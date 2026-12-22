@@ -55,6 +55,7 @@ import type {
 import { ServiceError } from './errors';
 import { requireTripMember } from './guards';
 import { shareFile } from './share';
+import { routeLabel } from '@/domain/roadTrip';
 
 // ---------------------------------------------------------------------------
 // 1. La page HTML (fonction pure)
@@ -281,7 +282,7 @@ function coverHtml(input: BookletInput, viewerName: string): string {
   return `<div class="cover">
 <p class="brand">${e(labels.appName)} · ${e(labels.documentTitle)}</p>
 <h1>${e(trip.name)}</h1>
-${trip.destination.trim() ? `<p class="where">${e(trip.destination)}</p>` : ''}
+${trip.destination.trim() ? `<p class="where">${e(routeLabel(trip.destination))}</p>` : ''}
 <p class="when">${e([dates, duration].filter(Boolean).join(' · '))}</p>
 <div class="rule"></div>
 <p class="label">${e(labels.participants)}</p>
