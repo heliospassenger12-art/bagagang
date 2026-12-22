@@ -1,0 +1,1076 @@
+{
+ "key": "helsinki",
+ "name": "Helsinki",
+ "aliases": [
+  "helsinki",
+  "helsingfors"
+ ],
+ "tz": "Europe/Helsinki",
+ "center": [
+  60.1708,
+  24.9375
+ ],
+ "wikidata": "Q1757",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1292442",
+   "name": "Suomenlinna",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.14361,
+   "lon": 24.98444,
+   "langs": 52,
+   "stars": 3,
+   "type": "forteresse maritime | suomenlinna",
+   "wikidataDescription": "forteresse maritime à Helsinki en Finlande",
+   "frwiki": "Suomenlinna",
+   "image": "Suomenlinna.jpg",
+   "description": "Le Suomenlinna (en finnois), ou Sveaborg (en suédois), ou Viapori (ancien nom finnois) est une forteresse maritime habitée, construite sur huit îles d'Helsinki, capitale de la Finlande. Elle est classée sur la liste du patrimoine mondial par l'UNESCO.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q738015",
+   "name": "Cathédrale luthérienne d'Helsinki",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.17042,
+   "lon": 24.95244,
+   "langs": 49,
+   "stars": 3,
+   "type": "cathédrale finlandaise | cathédrale luthérienne d'helsinki",
+   "wikidataDescription": "cathédrale finlandaise",
+   "frwiki": "Cathédrale luthérienne d'Helsinki",
+   "image": "Helsinki July 2013-27a.jpg",
+   "description": "La cathédrale d'Helsinki (Helsingin tuomiokirkko en finnois et Helsingfors domkyrka en suédois) est une cathédrale de l'Église évangélique-luthérienne de Finlande située au centre d'Helsinki, la capitale finlandaise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q332219",
+   "name": "Stade olympique d'Helsinki",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 60.18694,
+   "lon": 24.92722,
+   "langs": 42,
+   "stars": 3,
+   "type": "stade | stade olympique d'helsinki",
+   "wikidataDescription": "stade en Finlande",
+   "frwiki": "Stade olympique d'Helsinki",
+   "image": "Olympiastadion 2 2020-08-12.jpg",
+   "description": "Le stade olympique d'Helsinki (en finnois et en suédois : Olympiastadion) situé dans le quartier de Töölö, à environ 2 km du centre-ville d'Helsinki est le plus grand stade en Finlande. C'est le stade principal des Jeux olympiques d'été de 1952.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q754507",
+   "name": "Musée d'Art Ateneum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 60.17,
+   "lon": 24.94417,
+   "langs": 31,
+   "stars": 3,
+   "type": "musée d'art | musée d'art ateneum",
+   "wikidataDescription": "musée d'art à Helsinki",
+   "frwiki": "Musée d'Art Ateneum",
+   "image": "Ateneumin taidemuseo, Helsinki.jpg",
+   "description": "Le musée d'Art Ateneum (finnois : Ateneumin taidemuseo) est un des principaux musées d'art de Finlande, situé au centre de Helsinki sur la place de la Gare centrale. Il conserve la plus grande collection d'art classique de Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1418136",
+   "name": "Musée national de Finlande",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 60.175,
+   "lon": 24.93194,
+   "langs": 29,
+   "stars": 2,
+   "type": "musée national de finlande",
+   "wikidataDescription": "",
+   "frwiki": "Musée national de Finlande",
+   "image": "Kansallismuseo Helsinki.jpg",
+   "description": "Le musée national de Finlande (en finnois : Kansallismuseo, en suédois : Nationalmuseum) est un musée présentant l'histoire et la culture de la Finlande, des temps préhistoriques à nos jours en exposant des objets et en mettant en perspective l'histoire…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1329554",
+   "name": "Place du Sénat",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.16944,
+   "lon": 24.9525,
+   "langs": 28,
+   "stars": 2,
+   "type": "place d'helsinki | place du sénat",
+   "wikidataDescription": "place d'Helsinki, Finlande",
+   "frwiki": "Place du Sénat (Helsinki)",
+   "image": null,
+   "description": "La place du Sénat (en finnois Senaatintori, en suédois Senatstorget) est une place carrée au centre d'Helsinki, en Finlande. Elle présente la particularité de réunir les fonctions politique, religieuse, scientifique et commerciale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1132809",
+   "name": "Église Temppeliaukio d'Helsinki",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.17306,
+   "lon": 24.92528,
+   "langs": 27,
+   "stars": 2,
+   "type": "église finlandaise | église temppeliaukio d'helsinki",
+   "wikidataDescription": "église finlandaise",
+   "frwiki": "Église Temppeliaukio d'Helsinki",
+   "image": "Temppeliaukio Church.jpg",
+   "description": "L’église Temppeliaukio (finnois : Temppeliaukion kirkko), située à l'est du Cimetière de Hietaniemi, est une église moderne en pierre et béton armé, située dans le quartier Etu-Töölö d'Helsinki, la capitale finlandaise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1355001",
+   "name": "Cathédrale Ouspenski",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.1685,
+   "lon": 24.9602,
+   "langs": 26,
+   "stars": 2,
+   "type": "cathédrale orthodoxe finlandaise | cathédrale ouspenski",
+   "wikidataDescription": "cathédrale orthodoxe finlandaise située à Helsinki",
+   "frwiki": "Cathédrale Ouspenski",
+   "image": "Uspenski Cathedral Helsinki.jpg",
+   "description": "La cathédrale de la Dormition, cathédrale de l'Assomption, cathédrale Ouspensky ou cathédrale Ouspenski, est la cathédrale du diocèse orthodoxe de la capitale finlandaise Helsinki au sein de l'Église orthodoxe de Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1633361",
+   "name": "Kiasma",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 60.17167,
+   "lon": 24.93694,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée d'art contemporain | kiasma",
+   "wikidataDescription": "musée d'art contemporain à Helsinki",
+   "frwiki": "Kiasma",
+   "image": "Kiasma 2.jpg",
+   "description": "Le musée d'art contemporain Kiasma (en finnois : Nykytaiteen museo Kiasma) est un musée d'art contemporain situé dans le quartier de Kluuvi d'Helsinki, Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q108560166",
+   "name": "Théâtre national de Finlande",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 60.1809,
+   "lon": 24.94449,
+   "langs": 25,
+   "stars": 2,
+   "type": "théâtre national de finlande",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre national de Finlande",
+   "image": "Teatro Nacional de Finlandia, Helsinki, Finlandia, 2012-08-14, DD 02.JPG",
+   "description": "Le Théâtre national de Finlande (en finnois : Suomen Kansallisteatteri), créé en 1872, est situé sur la place de la Gare d'Helsinki. C'est le plus ancien théâtre en langue finnoise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q31204",
+   "name": "Cathédrale Saint-Henri d'Helsinki",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.15917,
+   "lon": 24.95417,
+   "langs": 22,
+   "stars": 2,
+   "type": "église finlandaise | cathédrale saint-henri d'helsinki",
+   "wikidataDescription": "église finlandaise",
+   "frwiki": "Cathédrale Saint-Henri d'Helsinki",
+   "image": "Saint Henry's Cathedral (Helsinki) - DSC04328.JPG",
+   "description": "Cette cathédrale Saint-Henri (en finnois : Pyhän Henrikin katedraali) est la cathédrale catholique d'Helsinki en Finlande. Située dans le quartier d'Ullanlinna, elle est dédiée à saint Henri, évêque d'Uppsala.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q608346",
+   "name": "Palais présidentiel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.16833,
+   "lon": 24.95625,
+   "langs": 22,
+   "stars": 2,
+   "type": "résidence officielle du président de la finlande | palais présidentiel",
+   "wikidataDescription": "résidence officielle du président de la Finlande",
+   "frwiki": "Palais présidentiel (Helsinki)",
+   "image": "The Presidential Palace, Helsinki, Finland 01.jpg",
+   "description": "Le palais présidentiel d'Helsinki (en finnois : Presidentinlinna, en suédois : Presidentens slott), est l'une des résidences officielles du président de la République de Finlande, située à Helsinki.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2972543",
+   "name": "Cimetière de Hietaniemi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.1694,
+   "lon": 24.91778,
+   "langs": 21,
+   "stars": 2,
+   "type": "cimetière | cimetière de hietaniemi",
+   "wikidataDescription": "cimetière à Helsinki en Finlande",
+   "frwiki": "Cimetière de Hietaniemi",
+   "image": "Hietaniemen hautausmaa ilmasta.jpg",
+   "description": "Le cimetière de Hietaniemi (en finnois : Hietaniemen hautausmaa, en suédois : Sandudds begravningsplats) est situé principalement dans la pésinsule de Hietaniemi dans la section de Lapinlahti sauf sa partie septentrionale qui est située dans Etu-Töölö à…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1635596",
+   "name": "Linnanmäki",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "water"
+   ],
+   "lat": 60.18833,
+   "lon": 24.94028,
+   "langs": 21,
+   "stars": 2,
+   "type": "parc d'attractions et aquarium public finlandais | linnanmäki",
+   "wikidataDescription": "parc d'attractions et aquarium public finlandais",
+   "frwiki": "Linnanmäki",
+   "image": "Logo Linnanmäki.png",
+   "description": "Linnanmäki est un parc d'attractions situé dans le quartier d'Alppiharju à Helsinki, en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1418002",
+   "name": "Opéra national de Finlande",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 60.18167,
+   "lon": 24.92972,
+   "langs": 20,
+   "stars": 2,
+   "type": "maison d'opéra basée | opéra national de finlande",
+   "wikidataDescription": "maison d'opéra basée à Helsinki",
+   "frwiki": "Opéra national de Finlande",
+   "image": "Kansallisooppera ilmasta.JPG",
+   "description": "L'Opéra national de Finlande (en finnois : Suomen kansallisooppera, en suédois : Finlands nationalopera), situé dans le quartier de Taka-Töölö à Helsinki, au bord de la baie de Töölö est le principal opéra de Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1418116",
+   "name": "Musée de l'architecture finlandaise",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 60.16317,
+   "lon": 24.9475,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée | musée de l'architecture finlandaise",
+   "wikidataDescription": "musée à Helsinki en Finlande",
+   "frwiki": "Musée de l'architecture finlandaise",
+   "image": "Kasarmikatu 24 Helsinki.jpg",
+   "description": "Le Musée de l'architecture finlandaise (en finnois : Suomen rakennustaiteen museo) est un musée d'Helsinki consacré à l'architecture.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2981697",
+   "name": "Église du Kallio",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.18423,
+   "lon": 24.94933,
+   "langs": 17,
+   "stars": 2,
+   "type": "église du kallio",
+   "wikidataDescription": "",
+   "frwiki": "Église du Kallio",
+   "image": "Kallio church, Helsinki 2004-06.jpg",
+   "description": "L’église du Kallio (en finnois : Kallion kirkko) est une église en granit gris construite de 1908 à 1912 dans le quartier du Kallio à Helsinki.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q926046",
+   "name": "Théâtre suédois",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 60.16738,
+   "lon": 24.9437,
+   "langs": 16,
+   "stars": 2,
+   "type": "théâtre | théâtre suédois",
+   "wikidataDescription": "théâtre situé à Helsinki, Finlande",
+   "frwiki": "Théâtre suédois",
+   "image": "Svenska Teatern.jpg",
+   "description": "Le Théâtre suédois (en suédois : Svenska Teatern, en finnois : Ruotsalainen Teatteri), est un théâtre de langue suédoise situé sur Erottaja et Pohjoisesplanadi à Helsinki en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220045",
+   "name": "Parc zoologique de Korkeasaari",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 60.17453,
+   "lon": 24.98434,
+   "langs": 15,
+   "stars": 2,
+   "type": "parc zoologique finlandais | parc zoologique de korkeasaari",
+   "wikidataDescription": "parc zoologique finlandais",
+   "frwiki": "Parc zoologique de Korkeasaari",
+   "image": "Observation Tower Helsinki Zoo.jpg",
+   "description": "Le parc zoologique de Korkeasaari (finnois : Korkeasaaren eläintarha) est un parc zoologique situé dans l'île de Korkeasaari à Helsinki en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1698940",
+   "name": "Église Saint-Jean d'Helsinki",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 60.16181,
+   "lon": 24.94472,
+   "langs": 15,
+   "stars": 2,
+   "type": "église finlandaise | église saint-jean d'helsinki",
+   "wikidataDescription": "église finlandaise",
+   "frwiki": "Église Saint-Jean d'Helsinki",
+   "image": "Johanneksenkirkko (Helsinki) St. John's Church (Helsinki) 01.jpg",
+   "description": "L'église Saint-Jean (finnois: Johanneksenkirkko, suédois: Johanneskyrkan) à Helsinki, Finlande est une église luthérienne dessinée par l'architecte suédois Adolf Melander dans un style néogothique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1393952",
+   "name": "Musée Sinebrychoff",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 60.1625,
+   "lon": 24.9325,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'art | musée sinebrychoff",
+   "wikidataDescription": "musée d'art à Helsinki, Finlande",
+   "frwiki": "Musée Sinebrychoff",
+   "image": "Sinebrychoffin taidemuseo.jpg",
+   "description": "Le musée Sinebrychoff (en finnois : Sinebrychoffin taidemuseo) est situé sur Bulevardi dans le quartier Punavuori à Helsinki. C'est le seul musée contemporain exposant de l'art européen ancien. Il est l'une des composantes de la Galerie nationale de Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7797830",
+   "name": "Statue des Trois Forgerons",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.16868,
+   "lon": 24.9411,
+   "langs": 14,
+   "stars": 2,
+   "type": "statue des trois forgerons",
+   "wikidataDescription": "",
+   "frwiki": "Statue des Trois Forgerons",
+   "image": "Kolmen sepän patsas.JPG",
+   "description": "La Statue des Trois Forgerons (en finnois : Kolmen sepän patsas) ou les trois forgerons (en finnois : Kolme seppää) est une statue érigée dans le quartier de Kluuvi au centre-ville d'Helsinki en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1530985",
+   "name": "Théâtre d'Alexandre",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 60.16333,
+   "lon": 24.93306,
+   "langs": 14,
+   "stars": 2,
+   "type": "théâtre d'helsinki | théâtre d'alexandre",
+   "wikidataDescription": "théâtre d'Helsinki",
+   "frwiki": "Théâtre d'Alexandre",
+   "image": "Alexander Theater.JPG",
+   "description": "Le théâtre d'Alexandre (en finnois : Aleksanterin teatteri, en suédois : Alexandersteatern) est un théâtre construit en 1876 dans le quartier de Kamppi à Helsinki en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q283140",
+   "name": "Musée de la Guerre",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 60.1459,
+   "lon": 24.9893,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée de la guerre",
+   "wikidataDescription": "musée en Finlande",
+   "frwiki": "Musée de la Guerre (Helsinki)",
+   "image": "Maneesi2013.JPG",
+   "description": "Le musée de la Guerre (en finnois : Sotamuseo) est un musée, situé dans le quartier de Kruununhaka, à Helsinki, en Finlande, dédié aux forces armées finlandaises et à l'histoire militaire de la Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3129969",
+   "name": "Palais du Conseil d'État",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.1694,
+   "lon": 24.95444,
+   "langs": 13,
+   "stars": 2,
+   "type": "palais du conseil d'état",
+   "wikidataDescription": "",
+   "frwiki": "Palais du Conseil d'État",
+   "image": "Valtioneuvoston linna 2.jpg",
+   "description": "Le Palais du gouvernement (finnois : Valtioneuvoston linna, suédois : Statsrådsborgen) situé place du Sénat à Helsinki, est le bâtiment hébergeant le gouvernement finlandais.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q644390",
+   "name": "Grand magasin Stockmann",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 60.16833,
+   "lon": 24.94222,
+   "langs": 12,
+   "stars": 2,
+   "type": "grand magasin stockmann",
+   "wikidataDescription": "",
+   "frwiki": "Grand magasin Stockmann",
+   "image": "Stockmann, Helsinki 2013.jpg",
+   "description": "Le Grand magasin Stockmann (en finnois : Stockmannin Helsingin keskustan tavaratalo) est situé dans la zone délimitée par Mannerheimintie, Aleksanterinkatu, Keskuskatu et Pohjoisesplanadi, dans le quartier Kluuvi d'Helsinki, en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4349514",
+   "name": "Musée d'Art moderne d'Espoo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 60.17861,
+   "lon": 24.79417,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée d'art moderne | musée d'art moderne d'espoo",
+   "wikidataDescription": "musée d'art moderne situé en Finlande",
+   "frwiki": "Musée d'Art moderne d'Espoo",
+   "image": "EMMA from outside.jpg",
+   "description": "Le Musée d'art moderne d'Espoo (finnois : Espoon modernin taiteen museo, sigle Emma) est un musée d'art moderne situé à Espoo en Finlande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2031357",
+   "name": "Musée municipal d’Helsinki",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 60.16869,
+   "lon": 24.95197,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée municipal d’helsinki",
+   "wikidataDescription": "",
+   "frwiki": "Musée municipal d’Helsinki",
+   "image": "Sofiankatu 4 Helsinki.jpg",
+   "description": "Le musée municipal d’Helsinki (en finnois : Helsingin kaupunginmuseo) est un musée d'histoire situé à Helsinki. Le musée présente l'histoire de la ville d’Helsinki.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3041034",
+   "name": "Parc central d'Helsinki",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 60.22306,
+   "lon": 24.91917,
+   "langs": 11,
+   "stars": 2,
+   "type": "parc central d'helsinki",
+   "wikidataDescription": "",
+   "frwiki": "Parc central d'Helsinki",
+   "image": "Keskuspuisto.jpg",
+   "description": "Le parc central d'Helsinki (en finnois : Helsingin keskuspuisto, en suédois : Helsingfors centralpark) est le plus grand parc de la ville d’Helsinki. Le Parc a une superficie d'environ 700 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3130332",
+   "name": "Place de la gare centrale d'Helsinki",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 60.17111,
+   "lon": 24.94389,
+   "langs": 11,
+   "stars": 2,
+   "type": "place d'helsinki | place de la gare centrale d'helsinki",
+   "wikidataDescription": "place d'Helsinki, Finlande",
+   "frwiki": "Place de la gare centrale d'Helsinki",
+   "image": null,
+   "description": "La place de la gare centrale d'Helsinki (en finnois : Rautatientori, en suédois : Järnvägstorget) est une place située au centre d'Helsinki, à côté de la gare centrale d'Helsinki.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q10153",
+   "name": "Concours Eurovision de la chanson 2007",
+   "langs": 58,
+   "why": "type non retenu (52e édition du concours eurovision de la chanson | concours )"
+  },
+  {
+   "qid": "Q615902",
+   "name": "Royaume de Finlande",
+   "langs": 42,
+   "why": "type non retenu (état éphémère | royaume de finlande)"
+  },
+  {
+   "qid": "Q33176",
+   "name": "Veikkaus Arena",
+   "langs": 36,
+   "why": "type non retenu (aréna finlandais | veikkaus arena)"
+  },
+  {
+   "qid": "Q737666",
+   "name": "Championnat d'Europe féminin de football 2009",
+   "langs": 35,
+   "why": "type non retenu (championnat d'europe féminin de football 2009)"
+  },
+  {
+   "qid": "Q300980",
+   "name": "Université Aalto",
+   "langs": 35,
+   "why": "type non retenu (université finlandaise | université aalto)"
+  },
+  {
+   "qid": "Q1044613",
+   "name": "Gare centrale d'Helsinki",
+   "langs": 34,
+   "why": "type non retenu (gare ferroviaire finlandaise | gare centrale d'helsinki)"
+  },
+  {
+   "qid": "Q48798",
+   "name": "Agence européenne des produits chimiques",
+   "langs": 33,
+   "why": "type non retenu (agence de l'union européenne | agence européenne des produit)"
+  },
+  {
+   "qid": "Q194060",
+   "name": "Banque de Finlande",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque de finlande)"
+  },
+  {
+   "qid": "Q471289",
+   "name": "L'Ange blessé",
+   "langs": 29,
+   "why": "type non retenu (peinture d'hugo simberg | l'ange blessé)"
+  },
+  {
+   "qid": "Q1142522",
+   "name": "Maison Finlandia",
+   "langs": 28,
+   "why": "type non retenu (maison finlandia)"
+  },
+  {
+   "qid": "Q581755",
+   "name": "OMX Helsinki",
+   "langs": 23,
+   "why": "type non retenu (omx helsinki)"
+  },
+  {
+   "qid": "Q1972132",
+   "name": "Orchestre philharmonique d'Helsinki",
+   "langs": 23,
+   "why": "type non retenu (orchestre symphonique finlandais | orchestre philharmonique )"
+  },
+  {
+   "qid": "Q2092330",
+   "name": "Vantaanjoki",
+   "langs": 23,
+   "why": "type non retenu (cours d’eau de finlande | vantaanjoki)"
+  },
+  {
+   "qid": "Q1800984",
+   "name": "Rautatientori",
+   "langs": 23,
+   "why": "type non retenu (station du métro de helsinki | rautatientori)"
+  },
+  {
+   "qid": "Q1208225",
+   "name": "Fédération mondiale des Sourds",
+   "langs": 22,
+   "why": "type non retenu (fédération mondiale des sourds)"
+  },
+  {
+   "qid": "Q1775886",
+   "name": "Ruoholahti",
+   "langs": 22,
+   "why": "type non retenu (station du métro d’helsinki | ruoholahti)"
+  },
+  {
+   "qid": "Q2605206",
+   "name": "Helsingin yliopisto",
+   "langs": 22,
+   "why": "type non retenu (station du métro d’helsinki | helsingin yliopisto)"
+  },
+  {
+   "qid": "Q578210",
+   "name": "Herttoniemi",
+   "langs": 22,
+   "why": "type non retenu (station du métro de helsinki | herttoniemi)"
+  },
+  {
+   "qid": "Q2843522",
+   "name": "Société de littérature finnoise",
+   "langs": 21,
+   "why": "type non retenu (organisation finlandaise | société de littérature finnoise)"
+  },
+  {
+   "qid": "Q1783591",
+   "name": "Kamppi",
+   "langs": 21,
+   "why": "type non retenu (station du métro d’helsinki | kamppi)"
+  },
+  {
+   "qid": "Q18659999",
+   "name": "Bibliothèque centrale d'Helsinki Oodi",
+   "langs": 21,
+   "why": "type non retenu (bibliothèque | bibliothèque centrale d'helsinki oodi)"
+  },
+  {
+   "qid": "Q656495",
+   "name": "Voile aux Jeux olympiques d'été de 1952",
+   "langs": 20,
+   "why": "type non retenu (voile aux jeux olympiques d'été de 1952)"
+  },
+  {
+   "qid": "Q2639539",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 20,
+   "why": "type non retenu (ministère des affaires étrangères de la république de finlan)"
+  },
+  {
+   "qid": "Q2983474",
+   "name": "Galerie nationale de Finlande",
+   "langs": 20,
+   "why": "type non retenu (galerie nationale de finlande)"
+  },
+  {
+   "qid": "Q1801003",
+   "name": "Sörnäinen",
+   "langs": 20,
+   "why": "type non retenu (station du métro d’helsinki | sörnäinen)"
+  },
+  {
+   "qid": "Q2079795",
+   "name": "Kalasatama",
+   "langs": 20,
+   "why": "type non retenu (station du métro de helsinki | kalasatama)"
+  },
+  {
+   "qid": "Q1409059",
+   "name": "Kulosaari",
+   "langs": 19,
+   "why": "type non retenu (ancienne commune de finlande | kulosaari)"
+  },
+  {
+   "qid": "Q1368319",
+   "name": "Esplanadi",
+   "langs": 19,
+   "why": "type non retenu (route finlandaise | esplanadi)"
+  },
+  {
+   "qid": "Q541933",
+   "name": "Place du Marché d'Helsinki",
+   "langs": 19,
+   "why": "doublon de Cathédrale luthérienne d'Helsinki"
+  },
+  {
+   "qid": "Q976443",
+   "name": "Katajanokka",
+   "langs": 18,
+   "why": "type non retenu (katajanokka)"
+  },
+  {
+   "qid": "Q2510635",
+   "name": "Oulunkylä",
+   "langs": 18,
+   "why": "type non retenu (ancienne commune de finlande | oulunkylä)"
+  },
+  {
+   "qid": "Q1636613",
+   "name": "Pasila",
+   "langs": 18,
+   "why": "type non retenu (pasila)"
+  },
+  {
+   "qid": "Q1386673",
+   "name": "Mannerheimintie",
+   "langs": 18,
+   "why": "type non retenu (rue d'helsinki | mannerheimintie)"
+  },
+  {
+   "qid": "Q2744984",
+   "name": "Palais du Parlement de Finlande",
+   "langs": 18,
+   "why": "doublon de Musée national de Finlande"
+  },
+  {
+   "qid": "Q1020168",
+   "name": "Lauttasaari",
+   "langs": 17,
+   "why": "type non retenu (lauttasaari)"
+  },
+  {
+   "qid": "Q1011613",
+   "name": "Kallio",
+   "langs": 17,
+   "why": "type non retenu (quartier de helsinki | kallio)"
+  },
+  {
+   "qid": "Q549972",
+   "name": "Suojelupoliisi",
+   "langs": 17,
+   "why": "type non retenu (service de renseignement de finlande | suojelupoliisi)"
+  },
+  {
+   "qid": "Q2860553",
+   "name": "Archives nationales de Finlande",
+   "langs": 17,
+   "why": "type non retenu (archives nationales de finlande)"
+  },
+  {
+   "qid": "Q1418075",
+   "name": "Gardes-frontières finlandais",
+   "langs": 17,
+   "why": "type non retenu (agence gouvernementale | gardes-frontières finlandais)"
+  },
+  {
+   "qid": "Q520367",
+   "name": "Töölö",
+   "langs": 17,
+   "why": "type non retenu (grand quartier de helsinki | töölö)"
+  },
+  {
+   "qid": "Q2459334",
+   "name": "Tamminiemi",
+   "langs": 17,
+   "why": "type non retenu (tamminiemi)"
+  },
+  {
+   "qid": "Q1772186",
+   "name": "Kruununhaka",
+   "langs": 16,
+   "why": "type non retenu (kruununhaka)"
+  },
+  {
+   "qid": "Q1402724",
+   "name": "Aleksanterinkatu",
+   "langs": 16,
+   "why": "type non retenu (rue | aleksanterinkatu)"
+  },
+  {
+   "qid": "Q1473844",
+   "name": "Tuska Open Air Metal Festival",
+   "langs": 16,
+   "why": "type non retenu (festival de musique | tuska open air metal festival)"
+  },
+  {
+   "qid": "Q729552",
+   "name": "Kamppi",
+   "langs": 15,
+   "why": "type non retenu (quartier d'helsinki | kamppi)"
+  },
+  {
+   "qid": "Q3266959",
+   "name": "Institut météorologique finlandais",
+   "langs": 15,
+   "why": "type non retenu (institut de recherche | institut météorologique finlandais)"
+  },
+  {
+   "qid": "Q1668730",
+   "name": "Tapiola",
+   "langs": 15,
+   "why": "type non retenu (quartier d'espoo | tapiola)"
+  },
+  {
+   "qid": "Q666410",
+   "name": "Académie finlandaise des sciences",
+   "langs": 14,
+   "why": "type non retenu (société savante finlandaise fondée | académie finlandaise de)"
+  },
+  {
+   "qid": "Q801316",
+   "name": "Gare de Pasila",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire finlandaise | gare de pasila)"
+  },
+  {
+   "qid": "Q3361959",
+   "name": "Institut des langues de Finlande",
+   "langs": 14,
+   "why": "type non retenu (institut de recherche | institut des langues de finlande)"
+  },
+  {
+   "qid": "Q55230658",
+   "name": "Sommet entre la Russie et les États-Unis à Helsinki en 2018",
+   "langs": 14,
+   "why": "type non retenu (réunion entre donald trump et vladimir poutine | sommet entr)"
+  },
+  {
+   "qid": "Q1721817",
+   "name": "Kaivopuisto",
+   "langs": 13,
+   "why": "type non retenu (quartier de helsinki | kaivopuisto)"
+  },
+  {
+   "qid": "Q1393571",
+   "name": "Kluuvi",
+   "langs": 13,
+   "why": "type non retenu (kluuvi)"
+  },
+  {
+   "qid": "Q1017793",
+   "name": "Kaartinkaupunki",
+   "langs": 13,
+   "why": "type non retenu (kaartinkaupunki)"
+  },
+  {
+   "qid": "Q3090204",
+   "name": "Sörnäinen",
+   "langs": 13,
+   "why": "type non retenu (quartier d'helsinki | sörnäinen)"
+  },
+  {
+   "qid": "Q7108439",
+   "name": "Aalto-yliopisto",
+   "langs": 13,
+   "why": "type non retenu (station du métro d’helsinki | aalto-yliopisto)"
+  },
+  {
+   "qid": "Q3330350",
+   "name": "Musée du Design d'Helsinki",
+   "langs": 13,
+   "why": "doublon de Église Saint-Jean d'Helsinki"
+  },
+  {
+   "qid": "Q1973972",
+   "name": "Vallila",
+   "langs": 12,
+   "why": "type non retenu (quartier d'helsinki | vallila)"
+  },
+  {
+   "qid": "Q3177384",
+   "name": "Munkkiniemi",
+   "langs": 12,
+   "why": "type non retenu (quartier de helsinki | munkkiniemi)"
+  },
+  {
+   "qid": "Q1001800",
+   "name": "Ullanlinna",
+   "langs": 12,
+   "why": "type non retenu (quartier et district d'helsinki | ullanlinna)"
+  },
+  {
+   "qid": "Q1310518",
+   "name": "Eira",
+   "langs": 12,
+   "why": "type non retenu (eira)"
+  },
+  {
+   "qid": "Q2037874",
+   "name": "Punavuori",
+   "langs": 12,
+   "why": "type non retenu (punavuori)"
+  },
+  {
+   "qid": "Q1614778",
+   "name": "Herttoniemi",
+   "langs": 12,
+   "why": "type non retenu (quartier d'helsinki | herttoniemi)"
+  },
+  {
+   "qid": "Q4294512",
+   "name": "Ministère de la Défense",
+   "langs": 12,
+   "why": "type non retenu (ministère finnois | ministère de la défense)"
+  },
+  {
+   "qid": "Q5492372",
+   "name": "Kalasatama",
+   "langs": 12,
+   "why": "type non retenu (section | kalasatama)"
+  },
+  {
+   "qid": "Q7684657",
+   "name": "Tapiola",
+   "langs": 12,
+   "why": "type non retenu (station du métro d'helsinki | tapiola)"
+  },
+  {
+   "qid": "Q11151829",
+   "name": "Lauttasaari",
+   "langs": 12,
+   "why": "type non retenu (station du métro d’helsinki | lauttasaari)"
+  },
+  {
+   "qid": "Q3068796",
+   "name": "Kesäranta",
+   "langs": 12,
+   "why": "type non retenu (résidence officielle du premier ministre de finlande | kesär)"
+  },
+  {
+   "qid": "Q3041652",
+   "name": "Grande école de la défense nationale finlandaise",
+   "langs": 12,
+   "why": "type non retenu (établissement finlandais d'enseignement supérieur des forces)"
+  },
+  {
+   "qid": "Q1569858",
+   "name": "Hakaniemi",
+   "langs": 12,
+   "why": "type non retenu (quartier de helsinki | hakaniemi)"
+  },
+  {
+   "qid": "Q3177103",
+   "name": "Meilahti",
+   "langs": 11,
+   "why": "type non retenu (meilahti)"
+  },
+  {
+   "qid": "Q2661900",
+   "name": "Haaga",
+   "langs": 11,
+   "why": "type non retenu (haaga)"
+  },
+  {
+   "qid": "Q2633668",
+   "name": "Käpylä",
+   "langs": 11,
+   "why": "type non retenu (quartier d'helsinki | käpylä)"
+  },
+  {
+   "qid": "Q3315253",
+   "name": "Ministère de l'Éducation et de la Culture",
+   "langs": 11,
+   "why": "type non retenu (ministère de l'éducation et de la culture)"
+  },
+  {
+   "qid": "Q4294879",
+   "name": "Ministère de la Justice",
+   "langs": 11,
+   "why": "type non retenu (ministère de finlande | ministère de la justice)"
+  },
+  {
+   "qid": "Q1364330",
+   "name": "Vanhakaupunki",
+   "langs": 11,
+   "why": "type non retenu (vanhakaupunki)"
+  },
+  {
+   "qid": "Q5487773",
+   "name": "Keilaniemi",
+   "langs": 11,
+   "why": "type non retenu (station du métro d’helsinki | keilaniemi)"
+  },
+  {
+   "qid": "Q4294748",
+   "name": "Ministère des Transports et des Communications",
+   "langs": 11,
+   "why": "type non retenu (ministère finlandais | ministère des transports et des commu)"
+  },
+  {
+   "qid": "Q3105912",
+   "name": "Huopalahti",
+   "langs": 11,
+   "why": "type non retenu (ancienne commune de finlande | huopalahti)"
+  },
+  {
+   "qid": "Q2634733",
+   "name": "Santahamina",
+   "langs": 10,
+   "why": "type non retenu (île et quartier d'helsinki | santahamina)"
+  }
+ ]
+}

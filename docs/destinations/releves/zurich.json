@@ -1,0 +1,635 @@
+{
+ "key": "zurich",
+ "name": "Zurich",
+ "aliases": [
+  "zurich",
+  "zuerich"
+ ],
+ "tz": "Europe/Zurich",
+ "center": [
+  47.3779,
+  8.5412
+ ],
+ "wikidata": "Q72",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q207623",
+   "name": "Stade du Letzigrund",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 47.38279,
+   "lon": 8.5038,
+   "langs": 43,
+   "stars": 3,
+   "type": "stade | stade du letzigrund",
+   "wikidataDescription": "stade situé à Zurich, Suisse",
+   "frwiki": "Stade du Letzigrund",
+   "image": "Stade du Letzigrund.JPG",
+   "description": "Le stade du Letzigrund () est un stade situé à Zurich. Il accueille chaque année le meeting d'athlétisme de la Weltklasse qui fait partie de la Diamond League. Ce stade aura été le théâtre de 27 records du monde et aura vu défiler les plus grands de ce sport.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q684948",
+   "name": "Grossmünster",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.37016,
+   "lon": 8.54396,
+   "langs": 30,
+   "stars": 3,
+   "type": "église suisse | grossmünster",
+   "wikidataDescription": "église suisse",
+   "frwiki": "Grossmünster",
+   "image": "Grossmünster - Limmatquai - Wühre 2018-09-05 15-58-02.jpg",
+   "description": "Le Grossmünster est une église d'architecture romane de culte protestant (Églises réformées) située dans la vieille ville de Zurich.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q685038",
+   "name": "Kunsthaus de Zurich",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 47.37028,
+   "lon": 8.54806,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée d'art suisse | kunsthaus de zurich",
+   "wikidataDescription": "musée d'art suisse",
+   "frwiki": "Kunsthaus de Zurich",
+   "image": "Kunsthaus Zürich.jpg",
+   "description": "Le Zürich Kunsthaus (littéralement en allemand : maison de l'art de Zurich) est le musée des beaux-arts de la ville de Zurich. Il se situe dans le centre-ville, et donne sur la place dite Heimplatz, à la limite du quartier historique du Niederdorf.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q691896",
+   "name": "Musée national de Zurich",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.3792,
+   "lon": 8.53972,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée historique | musée national de zurich",
+   "wikidataDescription": "musée historique à Zurich (Suisse)",
+   "frwiki": "Musée national de Zurich",
+   "image": "Schweizerisches Landesmuseum in Zürich.jpg",
+   "description": "Le Musée national de Zurich, officiellement Musée national Zurich (en allemand : Landesmuseum Zürich), est un musée situé à Zurich (Suisse), à côté de la gare centrale. Il fait partie des Musées nationaux suisses.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q690944",
+   "name": "Fraumünster",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.36974,
+   "lon": 8.54134,
+   "langs": 19,
+   "stars": 2,
+   "type": "église suisse | fraumünster",
+   "wikidataDescription": "église suisse",
+   "frwiki": "Fraumünster",
+   "image": "Iglesia de Fraumünster, Zúrich, Suiza, 2023-03-05, DD 21.jpg",
+   "description": "L'église de Fraumünster se trouve au cœur de la ville de Zurich en Suisse. Elle est célèbre pour ses vitraux signés Marc Chagall et Augusto Giacometti.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q666331",
+   "name": "Fondation et Collection Emil G. Bührle",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.3528,
+   "lon": 8.56167,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée suisse | fondation et collection emil g. bührle",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Fondation et Collection Emil G. Bührle",
+   "image": "Sammlung Bührle.jpg",
+   "description": "La Fondation et Collection Emil G. Bührle est une collection privée d'art à Zurich. La fondation a été créée en 1960 par la famille du collectionneur d'art Emil Georg Bührle après son décès en 1956.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q668300",
+   "name": "Museum Rietberg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.35889,
+   "lon": 8.53028,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée suisse | museum rietberg",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Museum Rietberg",
+   "image": "Zuerich Villa Wesendonck.jpg",
+   "description": "Le museum Rietberg est un musée des beaux-arts de la ville de Zurich, il se situe dans le parc de la Villa Wesendonck. Le musée contient une importante collection d'œuvres africaines, islamiques et asiatiques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q666565",
+   "name": "Cimetière de Fluntern",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.38334,
+   "lon": 8.57235,
+   "langs": 15,
+   "stars": 2,
+   "type": "cimetière | cimetière de fluntern",
+   "wikidataDescription": "cimetière à Zurich en Suisse",
+   "frwiki": "Cimetière de Fluntern",
+   "image": "Elias Canetti tomb-stone.jpg",
+   "description": "Le cimetière de Fluntern est un cimetière de Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220109",
+   "name": "Zoo de Zurich",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 47.385,
+   "lon": 8.57306,
+   "langs": 14,
+   "stars": 2,
+   "type": "parc zoologique suisse | zoo de zurich",
+   "wikidataDescription": "parc zoologique suisse",
+   "frwiki": "Zoo de Zurich",
+   "image": "ZooZürich Eingang.jpg",
+   "description": "Le Zoo de Zurich est un parc zoologique suisse situé dans le quartier de Fluntern du 7e arrondissement de Zurich.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q690687",
+   "name": "Église Saint-Pierre de Zurich",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.371,
+   "lon": 8.54083,
+   "langs": 13,
+   "stars": 2,
+   "type": "église suisse | église saint-pierre de zurich",
+   "wikidataDescription": "église suisse",
+   "frwiki": "Église Saint-Pierre de Zurich",
+   "image": "Iglesia de San Pedro, Zúrich, Suiza, 2023-03-05, DD 19.jpg",
+   "description": "L'église Saint-Pierre, appelée en allemand St. Peter, est une église située au centre de la ville de Zurich, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q689858",
+   "name": "Mahmud-Moschee",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.35514,
+   "lon": 8.57494,
+   "langs": 11,
+   "stars": 2,
+   "type": "mosquée de suisse | mahmud-moschee",
+   "wikidataDescription": "mosquée de Suisse",
+   "frwiki": "Mahmud-Moschee",
+   "image": "Mahmud Moschee1.jpg",
+   "description": "La Mahmud-Moschee (mosquée de Mahmoud), située sur la Forchstrasse à Zurich, est la plus ancienne mosquée de Suisse, construite en 1962 par la Communauté musulmane Ahmadiyya. C'est l'une des quatre mosquées suisses à être dotées d'un minaret.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q668213",
+   "name": "Musée du design de Zurich",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.3828,
+   "lon": 8.53637,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée suisse | musée du design de zurich",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Musée du design de Zurich",
+   "image": "Gewerbeschule - Museum für Gestaltung 2011-08-08 14-24-26.jpg",
+   "description": "Le musée du design de Zurich, appelé en allemand Museum für Gestaltung Zürich, est un musée consacré au design industriel, à la communication visuelle, à l'architecture et à l'artisanat, situé dans la ville suisse de Zurich.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q638236",
+   "name": "Centre Le Corbusier",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.35635,
+   "lon": 8.55112,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | centre le corbusier",
+   "wikidataDescription": "musée à Zurich (Suisse)",
+   "frwiki": "Centre Le Corbusier",
+   "image": "Centre Le Corbusier - Blatterwiese 2013-04-01 17-16-47 ShiftN.jpg",
+   "description": "Le Centre Le Corbusier est un bâtiment situé dans la ville suisse de Zurich.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q22984572",
+   "name": "FIFA Museum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.36358,
+   "lon": 8.53178,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | fifa museum",
+   "wikidataDescription": "musée en Suisse",
+   "frwiki": "FIFA Museum",
+   "image": "FIFA World Football Museum logo.svg",
+   "description": "Le FIFA Museum est un musée situé à Zurich, en Suisse, en face du siège de la FIFA. Il a ouvert ses portes le 28 février 2016.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q537986",
+   "name": "Paradeplatz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.3697,
+   "lon": 8.53889,
+   "langs": 10,
+   "stars": 2,
+   "type": "place de zurich | paradeplatz",
+   "wikidataDescription": "place de Zurich, Suisse",
+   "frwiki": "Paradeplatz (Zurich)",
+   "image": "Zürich Paradeplatz.jpg",
+   "description": "La Paradeplatz (en français, Place de la parade, des armes) est une place à Zurich en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q477189",
+   "name": "Wasserkirche",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.36961,
+   "lon": 8.5433,
+   "langs": 10,
+   "stars": 2,
+   "type": "église suisse | wasserkirche",
+   "wikidataDescription": "église suisse",
+   "frwiki": "Wasserkirche",
+   "image": "Helmhaus-Wasserkirche - Limmat - Stadthausquai 2014-05-23 13-41-23.JPG",
+   "description": "La Wasserkirche est l'une des principales églises de la ville de Zurich, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1516125",
+   "name": "International Capital Market Association",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 47.36754,
+   "lon": 8.53764,
+   "langs": 8,
+   "stars": 2,
+   "type": "international capital market association",
+   "wikidataDescription": "",
+   "frwiki": "International Capital Market Association",
+   "image": "Zuerich Boerse.jpg",
+   "description": "L'International Capital Market Association ou ICMA est l'organisation professionnelle mondiale, avec une compétence règlementaire de fait, des banques d'investissement et maisons de titres participant au marché obligataire international.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q683345",
+   "name": "Prime Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.386,
+   "lon": 8.5165,
+   "langs": 8,
+   "stars": 2,
+   "type": "gratte-ciel | prime tower",
+   "wikidataDescription": "gratte-ciel à Zürich",
+   "frwiki": "Prime Tower",
+   "image": "Industriequartier - Prime Tower 2011-08-08 13-48-24 ShiftN2.jpg",
+   "description": "La Prime Tower, est un gratte-ciel de 126 mètres de hauteur et de 36 étages situé à Zurich, sur les lieux de l'ancienne usine de la Maag-Zahnräder & -Maschinen Aktiengesellschaft.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q253414",
+   "name": "Fédération internationale de football association",
+   "langs": 150,
+   "why": "type non retenu (fédération sportive internationale du football | fédération )"
+  },
+  {
+   "qid": "Q156789",
+   "name": "Rhétie",
+   "langs": 58,
+   "why": "type non retenu (province romaine | rhétie)"
+  },
+  {
+   "qid": "Q190173",
+   "name": "Fédération internationale de hockey sur glace",
+   "langs": 53,
+   "why": "type non retenu (organisme internationale gérant l'organisation du hockey | f)"
+  },
+  {
+   "qid": "Q372657",
+   "name": "Crédit suisse",
+   "langs": 51,
+   "why": "type non retenu (banque internationale suisse | crédit suisse)"
+  },
+  {
+   "qid": "Q69374",
+   "name": "Wallisellen",
+   "langs": 46,
+   "why": "type non retenu (commune suisse | wallisellen)"
+  },
+  {
+   "qid": "Q218691",
+   "name": "Zollikon",
+   "langs": 45,
+   "why": "type non retenu (commune suisse du canton de zurich | zollikon)"
+  },
+  {
+   "qid": "Q4383",
+   "name": "International Federation of Football History & Statistics",
+   "langs": 45,
+   "why": "type non retenu (organisation d'études historiques et statistiques | internat)"
+  },
+  {
+   "qid": "Q661834",
+   "name": "SIX Group",
+   "langs": 32,
+   "why": "type non retenu (principale bourse de suisse | six group)"
+  },
+  {
+   "qid": "Q660732",
+   "name": "District de Zurich",
+   "langs": 31,
+   "why": "type non retenu (district suisse | district de zurich)"
+  },
+  {
+   "qid": "Q224494",
+   "name": "Gare centrale de Zurich",
+   "langs": 29,
+   "why": "type non retenu (gare ferroviaire suisse | gare centrale de zurich)"
+  },
+  {
+   "qid": "Q680727",
+   "name": "Migros",
+   "langs": 28,
+   "why": "type non retenu (conglomérat d'entreprises actives | migros)"
+  },
+  {
+   "qid": "Q661745",
+   "name": "Cabaret Voltaire",
+   "langs": 25,
+   "why": "type non retenu (cabaret voltaire)"
+  },
+  {
+   "qid": "Q16524",
+   "name": "Uetliberg",
+   "langs": 23,
+   "why": "type non retenu (sommet suisse | uetliberg)"
+  },
+  {
+   "qid": "Q666984",
+   "name": "Hallenstadion",
+   "langs": 17,
+   "why": "type non retenu (salle polyvalente | hallenstadion)"
+  },
+  {
+   "qid": "Q1388490",
+   "name": "Conseil de la FIFA",
+   "langs": 17,
+   "why": "type non retenu (conseil de la fifa)"
+  },
+  {
+   "qid": "Q667350",
+   "name": "Swiss Life",
+   "langs": 16,
+   "why": "type non retenu (swiss life)"
+  },
+  {
+   "qid": "Q1441462",
+   "name": "Schweizer Radio und Fernsehen",
+   "langs": 15,
+   "why": "type non retenu (chaîne de radio et de télévision suisse de service public | )"
+  },
+  {
+   "qid": "Q233426",
+   "name": "Deuxième bataille de Zurich",
+   "langs": 14,
+   "why": "type non retenu (bataille de la seconde coalition | deuxième bataille de zuri)"
+  },
+  {
+   "qid": "Q668814",
+   "name": "Autoroute A4",
+   "langs": 14,
+   "why": "type non retenu (autoroute suisse | autoroute a4)"
+  },
+  {
+   "qid": "Q167179",
+   "name": "Oerlikon",
+   "langs": 14,
+   "why": "type non retenu (quartier | oerlikon)"
+  },
+  {
+   "qid": "Q248667",
+   "name": "Zürichberg",
+   "langs": 14,
+   "why": "type non retenu (montagne suisse | zürichberg)"
+  },
+  {
+   "qid": "Q673228",
+   "name": "Gare de Zurich Stadelhofen",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire suisse | gare de zurich stadelhofen)"
+  },
+  {
+   "qid": "Q575973",
+   "name": "Première bataille de Zurich",
+   "langs": 13,
+   "why": "type non retenu (1799 | première bataille de zurich)"
+  },
+  {
+   "qid": "Q276792",
+   "name": "Seebach",
+   "langs": 13,
+   "why": "type non retenu (quartier | seebach)"
+  },
+  {
+   "qid": "Q116401",
+   "name": "Schweizer Fernsehen",
+   "langs": 12,
+   "why": "type non retenu (station de télévision | schweizer fernsehen)"
+  },
+  {
+   "qid": "Q673575",
+   "name": "Orchestre de la Tonhalle de Zurich",
+   "langs": 12,
+   "why": "type non retenu (orchestre symphonique suisse | orchestre de la tonhalle de z)"
+  },
+  {
+   "qid": "Q577131",
+   "name": "Clinique psychiatrique universitaire de Zurich",
+   "langs": 12,
+   "why": "type non retenu (hôpital | clinique psychiatrique universitaire de zurich)"
+  },
+  {
+   "qid": "Q40313234",
+   "name": "Schauspielhaus",
+   "langs": 11,
+   "why": "type non retenu (société de production et d'accueil scéniques | schauspielhau)"
+  },
+  {
+   "qid": "Q190260",
+   "name": "Bibliothèque centrale de Zurich",
+   "langs": 11,
+   "why": "type non retenu (bibliothèque | bibliothèque centrale de zurich)"
+  },
+  {
+   "qid": "Q203596",
+   "name": "Tunnel de base du Zimmerberg",
+   "langs": 11,
+   "why": "type non retenu (tunnel ferroviaire suisse | tunnel de base du zimmerberg)"
+  },
+  {
+   "qid": "Q520500",
+   "name": "Sechseläuten",
+   "langs": 11,
+   "why": "type non retenu (sechseläuten)"
+  },
+  {
+   "qid": "Q358573",
+   "name": "Adlisberg",
+   "langs": 11,
+   "why": "type non retenu (montagne | adlisberg)"
+  },
+  {
+   "qid": "Q382903",
+   "name": "Affoltern",
+   "langs": 11,
+   "why": "type non retenu (quartier | affoltern)"
+  },
+  {
+   "qid": "Q7658882",
+   "name": "Swiss Life Arena",
+   "langs": 11,
+   "why": "type non retenu (swiss life arena)"
+  },
+  {
+   "qid": "Q194887",
+   "name": "Gare de Zurich Oerlikon",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire suisse | gare de zurich oerlikon)"
+  },
+  {
+   "qid": "Q675026",
+   "name": "Bahnhofstrasse",
+   "langs": 10,
+   "why": "type non retenu (rue de zurich | bahnhofstrasse)"
+  },
+  {
+   "qid": "Q491344",
+   "name": "Rote Fabrik",
+   "langs": 10,
+   "why": "type non retenu (rote fabrik)"
+  },
+  {
+   "qid": "Q392079",
+   "name": "Witikon",
+   "langs": 10,
+   "why": "type non retenu (quartier | witikon)"
+  },
+  {
+   "qid": "Q692578",
+   "name": "Dolder Grand",
+   "langs": 10,
+   "why": "type non retenu (hôtel | dolder grand)"
+  },
+  {
+   "qid": "Q100012",
+   "name": "Polybahn",
+   "langs": 9,
+   "why": "type non retenu (funiculaire suisse | polybahn)"
+  },
+  {
+   "qid": "Q450139",
+   "name": "Hôpital universitaire de Zurich",
+   "langs": 9,
+   "why": "type non retenu (complexe hospitalier | hôpital universitaire de zurich)"
+  },
+  {
+   "qid": "Q445711",
+   "name": "Altstetten",
+   "langs": 9,
+   "why": "type non retenu (quartier | altstetten)"
+  },
+  {
+   "qid": "Q451404",
+   "name": "Bataille de Saint-Jacques sur la Sihl",
+   "langs": 9,
+   "why": "type non retenu (bataille de saint-jacques sur la sihl)"
+  },
+  {
+   "qid": "Q642353",
+   "name": "Wollishofen",
+   "langs": 9,
+   "why": "type non retenu (quartier | wollishofen)"
+  },
+  {
+   "qid": "Q476940",
+   "name": "Hirslanden",
+   "langs": 9,
+   "why": "type non retenu (quartier | hirslanden)"
+  }
+ ]
+}

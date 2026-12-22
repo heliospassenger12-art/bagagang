@@ -1,0 +1,826 @@
+{
+ "key": "frankfurt",
+ "name": "Francfort",
+ "aliases": [
+  "francfort",
+  "frankfurt"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  50.117,
+  8.683
+ ],
+ "wikidata": "Q1794",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q157273",
+   "name": "Deutsche Bank Park",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 50.06861,
+   "lon": 8.64528,
+   "langs": 52,
+   "stars": 3,
+   "type": "stade de football | deutsche bank park",
+   "wikidataDescription": "stade de football à Francfort, Allemagne",
+   "frwiki": "Deutsche Bank Park",
+   "image": "Deutsche bank park.jpg",
+   "description": "Le Deutsche Bank Park (auparavant Waldstadion) est un stade allemand de football situé à Francfort-sur-le-Main dans le Land de Hesse en Allemagne. Depuis 1925, c'est le domicile du Eintracht Francfort du Championnat d'Allemagne de football.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q151765",
+   "name": "Commerzbank Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.11116,
+   "lon": 8.67437,
+   "langs": 42,
+   "stars": 3,
+   "type": "gratte-ciel | commerzbank tower",
+   "wikidataDescription": "gratte-ciel situé à Francfort-sur-le-Main",
+   "frwiki": "Commerzbank Tower",
+   "image": "Frankfurt Commerzbank vom Schaumainkai.jpg",
+   "description": "La Commerzbank Tower est un gratte-ciel situé à Francfort-sur-le-Main en Allemagne, de l'architecte Norman Foster, inauguré en mai 1997.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q163804",
+   "name": "Musée Städel",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 50.10278,
+   "lon": 8.67389,
+   "langs": 32,
+   "stars": 3,
+   "type": "musée d'art | musée städel",
+   "wikidataDescription": "musée d'art à Francfort-sur-le-Main, en Allemagne",
+   "frwiki": "Musée Städel",
+   "image": "Städel-Museum.svg",
+   "description": "Le musée Städel ou Institut d'art Städel et galerie municipale — raccourci en « Städel » (allemand : Städelsches Kunstinstitut) —, est l'un des plus importants et des plus célèbres musées d’art en Allemagne, situé à Francfort-sur-le-Main.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q198106",
+   "name": "Église Saint-Paul de Francfort",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.11111,
+   "lon": 8.68083,
+   "langs": 30,
+   "stars": 3,
+   "type": "édifice religieux allemand | église saint-paul de francfort",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Église Saint-Paul de Francfort",
+   "image": "Paulskirche, Frankfurt, South view 20200419 1.jpg",
+   "description": "L’église Saint-Paul (Paulskirche) est une ancienne église luthérienne de Francfort-sur-le-Main construite de 1789 à 1833.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q708060",
+   "name": "Tower 185",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.1106,
+   "lon": 8.65629,
+   "langs": 23,
+   "stars": 2,
+   "type": "tower 185",
+   "wikidataDescription": "",
+   "frwiki": "Tower 185",
+   "image": "Tower 185.jpg",
+   "description": "La Tower 185 ou T185 est un gratte-ciel de bureaux situé dans le Quartier d'affaires à Francfort (Allemagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q195166",
+   "name": "Tour Trianon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.1125,
+   "lon": 8.66667,
+   "langs": 20,
+   "stars": 2,
+   "type": "édifice allemand | tour trianon",
+   "wikidataDescription": "édifice allemand",
+   "frwiki": "Tour Trianon",
+   "image": "Trianon Frankfurt.jpg",
+   "description": "La Tour Trianon est un gratte-ciel de la ville de Francfort, en Allemagne. Vue du dessus, elle a approximativement la forme d'un triangle équilatéral. La tour est haute de 186 m et comporte 47 étages.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q706441",
+   "name": "Muséum Senckenberg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.1175,
+   "lon": 8.65169,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée | muséum senckenberg",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Muséum Senckenberg",
+   "image": "Senckenberganlage 29, Senckenberg Museum Frankfurt am Main 20200925 0035.jpg",
+   "description": "Le muséum Senckenberg (ou Naturmuseum Senckenberg) de Francfort-sur-le-Main est le deuxième plus grand musée d'histoire naturelle d'Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q321040",
+   "name": "Siège de la Banque centrale européenne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.10944,
+   "lon": 8.7025,
+   "langs": 19,
+   "stars": 2,
+   "type": "gratte-ciel | siège de la banque centrale européenne",
+   "wikidataDescription": "gratte-ciel situé à Francfort-sur-le-Main",
+   "frwiki": "Siège de la Banque centrale européenne",
+   "image": "Europäische Zentralbank - European Central Bank (19190136328) (cropped).jpg",
+   "description": "La Skytower est un gratte-ciel situé dans la ville allemande de Francfort-sur-le-Main. Il se trouve dans le quartier d'Ostend, sur la Sonnemannstraße. Achevé en 2014, il accueille le siège de la Banque centrale européenne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q195141",
+   "name": "Römerberg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.11028,
+   "lon": 8.68222,
+   "langs": 15,
+   "stars": 2,
+   "type": "place de francfort-sur-le-main | römerberg",
+   "wikidataDescription": "place de Francfort-sur-le-Main, Allemagne",
+   "frwiki": "Römerberg (Francfort)",
+   "image": "Roemerberg-ffm-033.jpg",
+   "description": "Le Römerberg est la place centrale du quartier médiéval de Francfort-sur-le-Main (Allemagne). Il est notamment bordé par les maisons de l'hôtel de Ville, le Römer.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q896039",
+   "name": "Maison de Goethe",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.1111,
+   "lon": 8.6775,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | maison de goethe",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Maison de Goethe (Francfort-sur-le-Main)",
+   "image": "Frankfurt Am Main-Goethe-Haus-Ansicht am Grossen Hirschgraben.jpg",
+   "description": "La maison de Goethe ou Goethe-Haus, dans le quartier d'Innenstadt de Francfort-sur-le-Main était jusqu'en 1796 la résidence de la famille Goethe et donc du jeune Goethe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220036",
+   "name": "Zoo de Francfort-sur-le-Main",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 50.11558,
+   "lon": 8.70314,
+   "langs": 14,
+   "stars": 2,
+   "type": "parc zoologique allemand | zoo de francfort-sur-le-main",
+   "wikidataDescription": "parc zoologique allemand",
+   "frwiki": "Zoo de Francfort-sur-le-Main",
+   "image": "Frankfurt Zoogesellschaftshaus.20150405.jpg",
+   "description": "Le zoo de Francfort (Zoo Frankfurt) est un parc zoologique allemand situé en Hesse, à Francfort-sur-le-Main. Fondé en 1858, il est le deuxième plus ancien du pays, après le jardin zoologique de Berlin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q553189",
+   "name": "Ange de Francfort",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.1168,
+   "lon": 8.68525,
+   "langs": 12,
+   "stars": 2,
+   "type": "mémorial | ange de francfort",
+   "wikidataDescription": "mémorial",
+   "frwiki": "Ange de Francfort",
+   "image": "Frankfurter Engel.jpg",
+   "description": "L'Ange de Francfort (en allemand Frankfurt Engel) est un mémorial de la ville de Francfort-sur-le-Main, dans le Sud-Ouest de l'Allemagne, dédié aux personnes homosexuelles persécutées durant la période nazie puis durant les années 1950 et 1960, en vertu de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q456994",
+   "name": "Museum für Moderne Kunst",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.11182,
+   "lon": 8.6844,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée | museum für moderne kunst",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Museum für Moderne Kunst",
+   "image": "Museum fuer Moderne Kunst Portalseite.jpg",
+   "description": "Le Museum für Moderne Kunst (ou MMK) est un musée d'art moderne et contemporain situé à Francfort-sur-le-Main. Il a ouvert en 6 juin 1991.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q885179",
+   "name": "Musée allemand de l'architecture",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.10498,
+   "lon": 8.67731,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée de l'architecture | musée allemand de l'architecture",
+   "wikidataDescription": "musée de l'architecture à Francfort-sur-le-Main, en Allemagne",
+   "frwiki": "Musée allemand de l'architecture",
+   "image": "Deutsches Architekturmuseum, Frankfurt.jpg",
+   "description": "Le Musée allemand de l'architecture ou DAM (Deutsches Architekturmuseum) est un centre d'architecture et un musée situé sur le Museumsufer de Francfort-sur-le-Main.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q555113",
+   "name": "Frankfurter Büro Center",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.1114,
+   "lon": 8.66444,
+   "langs": 9,
+   "stars": 2,
+   "type": "gratte-ciel allemand | frankfurter büro center",
+   "wikidataDescription": "gratte-ciel allemand",
+   "frwiki": "Frankfurter Büro Center",
+   "image": "Fbc-ffm001.jpg",
+   "description": "Le Frankfurter Büro Center ou FBC est un gratte-ciel de 142 m situé dans le quartier d'affaires de Francfort-sur-le-Main, en Allemagne. Il se trouve au milieu d'un ensemble de 5 gratte-ciel, à l'est du Westendtower et à l'ouest de la Tour Trianon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q198418",
+   "name": "Musée des arts appliqués",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 50.10639,
+   "lon": 8.68139,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | musée des arts appliqués",
+   "wikidataDescription": "musée à Francfort en Allemagne",
+   "frwiki": "Musée des arts appliqués (Francfort)",
+   "image": "M-fak-ffm001.jpg",
+   "description": "Le musée des arts appliqués (en allemand : Museum angewandte Kunst) est situé à Francfort-sur-le-Main, en Allemagne. Il expose plus de 30 000 objets représentant des arts décoratifs européen et asiatique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q321239",
+   "name": "Synagogue de Westend de Francfort-sur-le-Main",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.12111,
+   "lon": 8.66444,
+   "langs": 9,
+   "stars": 2,
+   "type": "édifice religieux allemand | synagogue de westend de francfort-sur-le-main",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Synagogue de Westend de Francfort-sur-le-Main",
+   "image": "Frankfurt Am Main-Westendsynagoge-Ansicht Freiherr-vom-Stein-Strasse-20080725.jpg",
+   "description": "La synagogue de Westend (Westendsynagoge en allemand), construite entre 1908 et 1910, est la plus grande synagogue de Francfort-sur-le-Main et le centre spirituel de la vie communautaire juive de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q471336",
+   "name": "Garden Towers",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.11167,
+   "lon": 8.6725,
+   "langs": 8,
+   "stars": 2,
+   "type": "ensemble de gratte-ciel de1976 | garden towers",
+   "wikidataDescription": "ensemble de gratte-ciel de1976 à Francfort-sur-le-Main, en Allemagne",
+   "frwiki": "Garden Towers",
+   "image": "Garden Towers Frankfurt.jpg",
+   "description": "Les Garden Towers sont un ensemble de gratte-ciel situés dans la ville de Francfort-sur-le-Main, en Allemagne. Le complexe des Garden Towers comporte deux tours : Tour A, 25 étages, 127 m de hauteur. Tour B, 14 étages.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1823966",
+   "name": "Liebieghaus",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.1019,
+   "lon": 8.67167,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée des sculptures | liebieghaus",
+   "wikidataDescription": "musée des sculptures à Francfort-sur-le-Main, Allemagne",
+   "frwiki": "Liebieghaus",
+   "image": "Liebieghaus Galerieflügel Haupteingang.jpg",
+   "description": "La Liebieghaus est une villa de la fin du XIXe siècle située dans le quartier Sachsenhausen, à Francfort, en Allemagne. Il abrite un musée de sculptures, la Städtische Galerie Liebieghaus, qui est incluse dans la Museumsufer, la rive sud de la rivière Main.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954640",
+   "name": "Musée de la communication de Francfort",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.10438,
+   "lon": 8.67587,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | musée de la communication de francfort",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée de la communication de Francfort",
+   "image": "Museum-fuer-kommunikation-ffm006.jpg",
+   "description": "Le musée de la communication de Francfort est un musée consacré à la communication ouvert dans la ville allemande de Francfort-sur-le-Main.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q830533",
+   "name": "Taunusturm",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.11056,
+   "lon": 8.67306,
+   "langs": 8,
+   "stars": 2,
+   "type": "gratte-ciel | taunusturm",
+   "wikidataDescription": "Gratte-ciel à Francfort, en Allemagne",
+   "frwiki": "Taunusturm",
+   "image": "Frankfurt Taunusturm.20140417.jpg",
+   "description": "La Taunusturm (ou Hochhaus Kaiserkarree) est un gratte-ciel dans la ville de Francfort-sur-le-Main. Il se trouve dans le quartier d'affaires de Bankenviertel. Il a été achevé fin 2014. Le toit atteint 170 m.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q449607",
+   "name": "Tour Gallileo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.1094,
+   "lon": 8.67111,
+   "langs": 8,
+   "stars": 2,
+   "type": "tour gallileo",
+   "wikidataDescription": "",
+   "frwiki": "Tour Gallileo",
+   "image": "Gallileo-ffm001.jpg",
+   "description": "La Tour Gallileo est un gratte-ciel de la ville de Francfort-sur-le-Main, en Allemagne. Elle se trouve dans le quartier de la gare, au Gallusanlage 7.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q3042",
+   "name": "Offenbach-sur-le-Main",
+   "langs": 99,
+   "why": "type non retenu (ville d'allemagne | offenbach-sur-le-main)"
+  },
+  {
+   "qid": "Q8901",
+   "name": "Banque centrale européenne",
+   "langs": 84,
+   "why": "type non retenu (banque centrale de l'union européenne | banque centrale euro)"
+  },
+  {
+   "qid": "Q151624",
+   "name": "Confédération germanique",
+   "langs": 76,
+   "why": "type non retenu (confédération d'états | confédération germanique)"
+  },
+  {
+   "qid": "Q66048",
+   "name": "Deutsche Bank",
+   "langs": 68,
+   "why": "type non retenu (société allemande de services bancaires et financiers mondia)"
+  },
+  {
+   "qid": "Q27302",
+   "name": "Bibliothèque nationale allemande",
+   "langs": 64,
+   "why": "type non retenu (bibliothèque d'archives centrale et centre bibliographique n)"
+  },
+  {
+   "qid": "Q154741",
+   "name": "Confédération du Rhin",
+   "langs": 62,
+   "why": "type non retenu (confédération d'états satellites de l'empire français entre )"
+  },
+  {
+   "qid": "Q151139",
+   "name": "Börse Frankfurt",
+   "langs": 53,
+   "why": "type non retenu (bourse | börse frankfurt)"
+  },
+  {
+   "qid": "Q57293",
+   "name": "Foire du livre de Francfort",
+   "langs": 50,
+   "why": "type non retenu (événement littéraire international allemand | foire du livre)"
+  },
+  {
+   "qid": "Q162222",
+   "name": "Banque fédérale d'Allemagne",
+   "langs": 47,
+   "why": "type non retenu (banque centrale | banque fédérale d'allemagne)"
+  },
+  {
+   "qid": "Q16082",
+   "name": "Bad Vilbel",
+   "langs": 45,
+   "why": "type non retenu (commune allemande | bad vilbel)"
+  },
+  {
+   "qid": "Q156198",
+   "name": "Messeturm",
+   "langs": 39,
+   "why": "type non retenu (messeturm)"
+  },
+  {
+   "qid": "Q7932",
+   "name": "District de Darmstadt",
+   "langs": 39,
+   "why": "type non retenu (circonscription du hesse | district de darmstadt)"
+  },
+  {
+   "qid": "Q57583",
+   "name": "Salon de l'automobile de Francfort",
+   "langs": 33,
+   "why": "type non retenu (salon de l'automobile s’étant tenu | salon de l'automobile d)"
+  },
+  {
+   "qid": "Q165368",
+   "name": "Gare centrale de Francfort-sur-le-Main",
+   "langs": 31,
+   "why": "type non retenu (gare centrale de francfort | gare centrale de francfort-sur-)"
+  },
+  {
+   "qid": "Q707278",
+   "name": "Région Rhin-Main",
+   "langs": 29,
+   "why": "type non retenu (établissement humain | région rhin-main)"
+  },
+  {
+   "qid": "Q57341",
+   "name": "Collégiale Saint-Barthélemy de Francfort",
+   "langs": 29,
+   "why": "doublon de Église Saint-Paul de Francfort"
+  },
+  {
+   "qid": "Q704300",
+   "name": "Ville libre de Francfort",
+   "langs": 27,
+   "why": "type non retenu (ville libre de francfort)"
+  },
+  {
+   "qid": "Q23565",
+   "name": "Hessischer Rundfunk",
+   "langs": 26,
+   "why": "type non retenu (service public audiovisuel du land de hesse | hessischer run)"
+  },
+  {
+   "qid": "Q701538",
+   "name": "Tours jumelles de la Deutsche Bank",
+   "langs": 26,
+   "why": "type non retenu (deux grattes-ciel | tours jumelles de la deutsche bank)"
+  },
+  {
+   "qid": "Q321291",
+   "name": "Main Tower",
+   "langs": 26,
+   "why": "doublon de Commerzbank Tower"
+  },
+  {
+   "qid": "Q657979",
+   "name": "Westendtower",
+   "langs": 21,
+   "why": "type non retenu (westendtower)"
+  },
+  {
+   "qid": "Q2116004",
+   "name": "Autorité européenne des assurances et des pensions professionnelles",
+   "langs": 20,
+   "why": "type non retenu (agence de l'union européenne | autorité européenne des assur)"
+  },
+  {
+   "qid": "Q703081",
+   "name": "Paix de Passau",
+   "langs": 20,
+   "why": "type non retenu (traité de paix | paix de passau)"
+  },
+  {
+   "qid": "Q198046",
+   "name": "Eurotower",
+   "langs": 19,
+   "why": "type non retenu (eurotower)"
+  },
+  {
+   "qid": "Q195146",
+   "name": "Römer",
+   "langs": 19,
+   "why": "type non retenu (maison | römer)"
+  },
+  {
+   "qid": "Q510395",
+   "name": "Procès de Francfort",
+   "langs": 18,
+   "why": "type non retenu (procès pour crimes de guerre | procès de francfort)"
+  },
+  {
+   "qid": "Q701496",
+   "name": "Europaturm",
+   "langs": 17,
+   "why": "type non retenu (europaturm)"
+  },
+  {
+   "qid": "Q571694",
+   "name": "Bataille de Bergen",
+   "langs": 16,
+   "why": "type non retenu (bataille de la guerre de sept ans | bataille de bergen)"
+  },
+  {
+   "qid": "Q177120",
+   "name": "Zeil",
+   "langs": 16,
+   "why": "type non retenu (voie de francfort-sur-le-main | zeil)"
+  },
+  {
+   "qid": "Q247531",
+   "name": "Silver Tower",
+   "langs": 16,
+   "why": "doublon de Commerzbank Tower"
+  },
+  {
+   "qid": "Q820216",
+   "name": "Institut de recherche sociale",
+   "langs": 15,
+   "why": "type non retenu (institut de recherche | institut de recherche sociale)"
+  },
+  {
+   "qid": "Q663140",
+   "name": "Bâtiment de l'IG Farben",
+   "langs": 15,
+   "why": "type non retenu (bâtiment de l'ig farben)"
+  },
+  {
+   "qid": "Q686644",
+   "name": "Opernturm",
+   "langs": 14,
+   "why": "type non retenu (opernturm)"
+  },
+  {
+   "qid": "Q285550",
+   "name": "Gare du midi de Francfort-sur-le-Main",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire allemande | gare du midi de francfort-sur-l)"
+  },
+  {
+   "qid": "Q195176",
+   "name": "Église Sainte-Catherine de Francfort",
+   "langs": 14,
+   "why": "doublon de Église Saint-Paul de Francfort"
+  },
+  {
+   "qid": "Q325859",
+   "name": "Deutscher Wetterdienst",
+   "langs": 13,
+   "why": "type non retenu (service allemand de météorologie | deutscher wetterdienst)"
+  },
+  {
+   "qid": "Q166893",
+   "name": "Skyper",
+   "langs": 13,
+   "why": "type non retenu (skyper)"
+  },
+  {
+   "qid": "Q195138",
+   "name": "City-Hochhaus de Francfort-sur-le-Main",
+   "langs": 13,
+   "why": "type non retenu (city-hochhaus de francfort-sur-le-main)"
+  },
+  {
+   "qid": "Q686587",
+   "name": "Plaza Büro Center",
+   "langs": 12,
+   "why": "type non retenu (plaza büro center)"
+  },
+  {
+   "qid": "Q514137",
+   "name": "Scandale des matchs truqués en Bundesliga",
+   "langs": 12,
+   "why": "type non retenu (scandale des matchs truqués en bundesliga)"
+  },
+  {
+   "qid": "Q195116",
+   "name": "Hauptwache",
+   "langs": 12,
+   "why": "type non retenu (bâtiment de francfort-sur-le-main | hauptwache)"
+  },
+  {
+   "qid": "Q821328",
+   "name": "Bombardement de Francfort-sur-le-Main",
+   "langs": 12,
+   "why": "type non retenu (bombardement de francfort-sur-le-main)"
+  },
+  {
+   "qid": "Q563567",
+   "name": "Ostend",
+   "langs": 11,
+   "why": "type non retenu (quartier de francfort-sur-le-main | ostend)"
+  },
+  {
+   "qid": "Q449266",
+   "name": "Altstadt",
+   "langs": 11,
+   "why": "type non retenu (subdivision de francfort-sur-le-main | altstadt)"
+  },
+  {
+   "qid": "Q151535",
+   "name": "Sachsenhausen",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | sachsenhausen)"
+  },
+  {
+   "qid": "Q514540",
+   "name": "Westend",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | westend)"
+  },
+  {
+   "qid": "Q516056",
+   "name": "Bockenheim",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | bockenheim)"
+  },
+  {
+   "qid": "Q519862",
+   "name": "Bornheim",
+   "langs": 10,
+   "why": "type non retenu (bornheim)"
+  },
+  {
+   "qid": "Q323630",
+   "name": "Gare Frankfurt Stadion",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire allemande | gare frankfurt stadion)"
+  },
+  {
+   "qid": "Q324900",
+   "name": "Mainhattan",
+   "langs": 10,
+   "why": "type non retenu (quartier d'affaires de francfort | mainhattan)"
+  },
+  {
+   "qid": "Q198347",
+   "name": "Musée historique de Francfort",
+   "langs": 10,
+   "why": "doublon de Église Saint-Paul de Francfort"
+  },
+  {
+   "qid": "Q566471",
+   "name": "Gare de Francfort-Hauptwache",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire allemande | gare de francfort-hauptwache)"
+  },
+  {
+   "qid": "Q547567",
+   "name": "Gare de Francfort-Konstablerwache",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire allemande | gare de francfort-konstablerwac)"
+  },
+  {
+   "qid": "Q476180",
+   "name": "Gare de Francfort-Ostendstraße",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire allemande | gare de francfort-ostendstraße)"
+  },
+  {
+   "qid": "Q59518",
+   "name": "Festhalle",
+   "langs": 8,
+   "why": "type non retenu (salle de spectacles polyvalente | festhalle)"
+  },
+  {
+   "qid": "Q316510",
+   "name": "Hausen",
+   "langs": 8,
+   "why": "type non retenu (hausen)"
+  },
+  {
+   "qid": "Q471340",
+   "name": "Messe-Torhaus",
+   "langs": 8,
+   "why": "type non retenu (messe-torhaus)"
+  },
+  {
+   "qid": "Q266965",
+   "name": "Japan Center",
+   "langs": 8,
+   "why": "type non retenu (japan center)"
+  },
+  {
+   "qid": "Q895645",
+   "name": "Faculté de philosophie et de théologie de Sankt Georgen",
+   "langs": 8,
+   "why": "type non retenu (université jésuite allemande | faculté de philosophie et de )"
+  },
+  {
+   "qid": "Q320111",
+   "name": "Deutsche Vermögensberatung",
+   "langs": 8,
+   "why": "type non retenu (deutsche vermögensberatung)"
+  },
+  {
+   "qid": "Q476165",
+   "name": "Gare de Francfort-Mühlberg",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire allemande | gare de francfort-mühlberg)"
+  },
+  {
+   "qid": "Q17576578",
+   "name": "Vol KLM 592",
+   "langs": 8,
+   "why": "type non retenu (vol klm 592)"
+  },
+  {
+   "qid": "Q278571",
+   "name": "Musée juif de Francfort-sur-le-Main",
+   "langs": 8,
+   "why": "doublon de Musée de la communication de Francfort"
+  }
+ ]
+}

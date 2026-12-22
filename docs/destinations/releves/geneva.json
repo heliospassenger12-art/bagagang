@@ -1,0 +1,1041 @@
+{
+ "key": "geneva",
+ "name": "Genève",
+ "aliases": [
+  "geneve",
+  "geneva",
+  "genf"
+ ],
+ "tz": "Europe/Zurich",
+ "center": [
+  46.2,
+  6.15
+ ],
+ "wikidata": "Q71",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q170418",
+   "name": "Forum économique mondial",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.22527,
+   "lon": 6.19169,
+   "langs": 78,
+   "stars": 4,
+   "type": "fondation | forum économique mondial",
+   "wikidataDescription": "fondation à but non lucratif, connue pour sa réunion annuelle à Davos en Suisse",
+   "frwiki": "Forum économique mondial",
+   "image": "World Economic Forum logo.svg",
+   "description": "Le Forum économique mondial (en anglais : World Economic Forum, abrégé WEF), souvent appelé forum de Davos, est une fondation reconnue comme organisation non gouvernementale créée en 1971 par Klaus Schwab. Sa direction est assurée par Laurence D.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q594846",
+   "name": "Palais des Nations",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.22651,
+   "lon": 6.14084,
+   "langs": 36,
+   "stars": 3,
+   "type": "complexe de bâtiment occupé par l'office des nations unies | palais des nations",
+   "wikidataDescription": "complexe de bâtiment occupé par l'Office des Nations Unies à Genève",
+   "frwiki": "Palais des Nations",
+   "image": "UN Building A Southern Lawn.jpg",
+   "description": "Le palais des Nations est un complexe de bâtiments construits entre 1929 et 1937 au sein du parc de l'Ariana à Genève (Suisse). Il sert de siège à la Société des Nations (SDN) jusqu'en 1946, puis est occupé par l'Organisation des Nations unies (ONU).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q666516",
+   "name": "Cathédrale Saint-Pierre de Genève",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.20111,
+   "lon": 6.14861,
+   "langs": 25,
+   "stars": 2,
+   "type": "cathédrale protestante de genève | cathédrale saint-pierre de genève",
+   "wikidataDescription": "cathédrale protestante de Genève",
+   "frwiki": "Cathédrale Saint-Pierre de Genève",
+   "image": "Façade de la cathédrale Saint-Pierre de Genève 2009-07-11.jpg",
+   "description": "La cathédrale protestante Saint-Pierre de Genève est depuis 1535 l'église protestante principale de Genève (Suisse). Auparavant, elle fut pendant mille ans (dès la fin du IVe siècle) l'église cathédrale de l'évêque de Genève.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q371872",
+   "name": "Monument international de la Réformation",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.20025,
+   "lon": 6.14595,
+   "langs": 20,
+   "stars": 2,
+   "type": "monument | monument international de la réformation",
+   "wikidataDescription": "monument à Genève, en Suisse",
+   "frwiki": "Monument international de la Réformation",
+   "image": "Groupe central du Monument international de la Réformation 2019-06-06.jpg",
+   "description": "Le Monument international de la Réformation, généralement connu sous le nom de Mur des réformateurs, se situe à Genève (Suisse).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q671822",
+   "name": "Musée Ariana",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.22544,
+   "lon": 6.13893,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée suisse de la céramique et du verre | musée ariana",
+   "wikidataDescription": "musée suisse de la céramique et du verre dans la ville de Genève, Suisse",
+   "frwiki": "Musée Ariana",
+   "image": "Musee Ariana 1 Geneve.JPG",
+   "description": "Le Musée Ariana est un musée suisse de la céramique et du verre, situé à Genève, dans le parc homonyme. Le palais des Nations, siège de l'Office des Nations unies à Genève se dresse à deux pas, sur l'emprise du parc originel du musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q663025",
+   "name": "Muséum d'histoire naturelle de Genève",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.19861,
+   "lon": 6.15778,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | muséum d'histoire naturelle de genève",
+   "wikidataDescription": "musée situé à Genève",
+   "frwiki": "Muséum d'histoire naturelle de Genève",
+   "image": "Muséum d'histoire naturelle de Genève - entrée.jpg",
+   "description": "Le Muséum d'histoire naturelle de Genève (abrégé MHNG) est le musée d'histoire naturelle de la ville de Genève, et le plus grand de Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q667858",
+   "name": "Fondation Martin Bodmer",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.2153,
+   "lon": 6.1806,
+   "langs": 13,
+   "stars": 2,
+   "type": "bibliothèque et musée | fondation martin bodmer",
+   "wikidataDescription": "bibliothèque et musée à Cologny, Suisse",
+   "frwiki": "Fondation Martin Bodmer",
+   "image": "Fondation Martin Bodmer.jpg",
+   "description": "La fondation Martin Bodmer est une bibliothèque et un musée privés situés sur le territoire de la commune genevoise de Cologny, en Suisse. Elle conserve une grande collection de manuscrits autographes et d'imprimés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q683406",
+   "name": "Musée international de la Croix-Rouge et du Croissant-Rouge",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.22722,
+   "lon": 6.13694,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée suisse | musée international de la croix-rouge et du croissant-rouge",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Musée international de la Croix-Rouge et du Croissant-Rouge",
+   "image": "Geneva redcc museum entrance.jpg",
+   "description": "Le Musée international de la Croix-Rouge et du Croissant-Rouge est un musée situé à Genève (Suisse). Il pose une question centrale : en quoi l’action humanitaire nous concerne-t-elle toutes et tous, ici et maintenant ?",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665815",
+   "name": "Cimetière des Rois",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.20194,
+   "lon": 6.13639,
+   "langs": 11,
+   "stars": 2,
+   "type": "cimetière | cimetière des rois",
+   "wikidataDescription": "cimetière à Genève, en Suisse",
+   "frwiki": "Cimetière des Rois",
+   "image": "Cimetière des Rois, allée centrale, Genève.jpg",
+   "description": "Le cimetière des Rois, ou cimetière de Plainpalais, est un cimetière de la ville de Genève où sont enterrés, sur 28 000 m2, certains magistrats genevois ainsi que des personnalités ayant contribué à la renommée de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1094083",
+   "name": "Monument Brunswick",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.20856,
+   "lon": 6.14895,
+   "langs": 11,
+   "stars": 2,
+   "type": "mausolée | monument brunswick",
+   "wikidataDescription": "mausolée à Genève",
+   "frwiki": "Monument Brunswick",
+   "image": "Monument Brunswick 2019-05-30 (1).jpg",
+   "description": "Le monument Brunswick est un mausolée situé dans la ville suisse de Genève.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1955752",
+   "name": "Musée d'ethnographie de Genève",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.1978,
+   "lon": 6.13731,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée d'ethnographie de genève",
+   "wikidataDescription": "musée à Genève (Suisse)",
+   "frwiki": "Musée d'ethnographie de Genève",
+   "image": "Musée d'ethnographie de Genève (32665256617).jpg",
+   "description": "Le musée d'ethnographie de Genève (abrégé MEG) est un musée suisse situé dans le quartier de Plainpalais, à Genève. Consacré à l'ethnographie, il est lauréat du prix du musée européen 2017.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q670519",
+   "name": "Villa Diodati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.22024,
+   "lon": 6.1833,
+   "langs": 11,
+   "stars": 2,
+   "type": "villa diodati",
+   "wikidataDescription": "",
+   "frwiki": "Villa Diodati",
+   "image": "Villa diodati 2008.07.27 rg 5.JPG",
+   "description": "La villa Diodati est une résidence située au bord du Léman dans la commune genevoise de Cologny, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q673396",
+   "name": "Musée Rath",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.2017,
+   "lon": 6.14354,
+   "langs": 10,
+   "stars": 2,
+   "type": "bâtiment du musée | musée rath",
+   "wikidataDescription": "bâtiment du musée dans la ville de Genève, Suisse",
+   "frwiki": "Musée Rath",
+   "image": "Musée Rath Genève 7.jpg",
+   "description": "Le musée Rath est un musée suisse situé à Genève.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364136",
+   "name": "Parc de La Grange",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.20732,
+   "lon": 6.16774,
+   "langs": 10,
+   "stars": 2,
+   "type": "parc | parc de la grange",
+   "wikidataDescription": "parc à Genève, Suisse",
+   "frwiki": "Parc de La Grange",
+   "image": "Roseraie parc la grange.jpg",
+   "description": "Le parc La Grange est un parc public de 213 097 m2 situé en ville de Genève, plus précisément sur la rive gauche du lac Léman.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665394",
+   "name": "Basilique Notre-Dame de Genève",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.20871,
+   "lon": 6.142,
+   "langs": 9,
+   "stars": 2,
+   "type": "la principale église catholique | basilique notre-dame de genève",
+   "wikidataDescription": "la principale église catholique à Genève, Suisse",
+   "frwiki": "Basilique Notre-Dame de Genève",
+   "image": "Notre Dame in Geneva.jpg",
+   "description": "La basilique Notre-Dame de Genève est le principal lieu de culte catholique de Genève, l'ancienne cathédrale Saint-Pierre étant devenue temple protestant. L'édifice a le statut de basilique mineure depuis 1954.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q678043",
+   "name": "Mosquée de Genève",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.22361,
+   "lon": 6.12194,
+   "langs": 9,
+   "stars": 2,
+   "type": "édifice religieux | mosquée de genève",
+   "wikidataDescription": "Édifice religieux à Genève",
+   "frwiki": "Mosquée de Genève",
+   "image": "Mosquée de Genève, extérieur-1.jpg",
+   "description": "La mosquée de Genève est située au chemin Colladon, dans le quartier du Petit-Saconnex, près des organisations internationales à Genève. C'est la plus grande mosquée de Suisse romande.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2333715",
+   "name": "Palais Wilson",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.2149,
+   "lon": 6.151,
+   "langs": 9,
+   "stars": 2,
+   "type": "palais de genève | palais wilson",
+   "wikidataDescription": "palais de Genève",
+   "frwiki": "Palais Wilson",
+   "image": "Geneve Palais Wilson 2011-07-29 12 55 33 PICT3624.JPG",
+   "description": "Le palais Wilson est un ancien hôtel de Genève qui abrite le siège du Haut-Commissariat des Nations unies aux droits de l'homme. Le palais Wilson est situé sur la rive droite du lac Léman, au long du quai Wilson.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3507981",
+   "name": "Synagogue Beth-Yaacov de Genève",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.20282,
+   "lon": 6.14088,
+   "langs": 9,
+   "stars": 2,
+   "type": "synagogue | synagogue beth-yaacov de genève",
+   "wikidataDescription": "Synagogue à Genève, Suisse",
+   "frwiki": "Synagogue Beth-Yaacov de Genève",
+   "image": "Beth Yaacov Place Sud.JPG",
+   "description": "La synagogue Beth-Yaacov de Genève, connue initialement sous le nom de « Grande synagogue de Genève », est située au n°7 de la place de la Synagogue.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665898",
+   "name": "Internationale des travailleurs du bâtiment et du bois",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.18917,
+   "lon": 6.13278,
+   "langs": 8,
+   "stars": 2,
+   "type": "fédération syndicale internationale | internationale des travailleurs du bâtiment et du bois",
+   "wikidataDescription": "fédération syndicale internationale",
+   "frwiki": "Internationale des travailleurs du bâtiment et du bois",
+   "image": null,
+   "description": "L'Internationale des travailleurs du bâtiment et du bois (IBB) est une fédération syndicale internationale rassemblant les travailleurs des secteurs de la construction et du bois.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q677516",
+   "name": "Jardin botanique de Genève",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.22508,
+   "lon": 6.14659,
+   "langs": 8,
+   "stars": 2,
+   "type": "jardin botanique | jardin botanique de genève",
+   "wikidataDescription": "jardin botanique en Suisse",
+   "frwiki": "Jardin botanique de Genève",
+   "image": "Botanical Garden Geneva 2006 804.JPG",
+   "description": "Le Jardin botanique de Genève, anciennement Conservatoire et Jardin botaniques de la ville de Genève (CJBG), est un des plus importants jardins botaniques au monde, abritant un herbier de plus de six millions d’échantillons, une bibliothèque de plus de 120…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329535",
+   "name": "Musée d'Art moderne et contemporain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 46.1992,
+   "lon": 6.1376,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée suisse | musée d'art moderne et contemporain",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Musée d'Art moderne et contemporain (Genève)",
+   "image": "Musée d'art moderne et contemporain (MAMCO).jpg",
+   "description": "Le musée d’Art moderne et contemporain, dont l'acronyme est « MAMCO », est un musée d’art contemporain de Suisse. Il est situé dans le quartier des Bains, au centre de Genève.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2728848",
+   "name": "Synagogue Hekhal Haness",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 46.1963,
+   "lon": 6.1644,
+   "langs": 8,
+   "stars": 2,
+   "type": "édifice religieux suisse | synagogue hekhal haness",
+   "wikidataDescription": "édifice religieux suisse",
+   "frwiki": "Synagogue Hekhal Haness",
+   "image": "Synagogue Hekhal Haness.JPG",
+   "description": "La synagogue Hekhal Haness (בית הכנסת היכל הנס) est une synagogue située dans le quartier de Malagnou à Genève (Suisse). Elle est le plus grand des six lieux de culte juifs de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2561402",
+   "name": "Victoria Hall",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 46.2014,
+   "lon": 6.1411,
+   "langs": 8,
+   "stars": 2,
+   "type": "salle de concert | victoria hall",
+   "wikidataDescription": "salle de concert à Genève, Suisse",
+   "frwiki": "Victoria Hall",
+   "image": "Genève Victoria Hall 2011-08-08 17 48 29 PICT3685.JPG",
+   "description": "Le Victoria Hall est une salle de concert de Genève (Suisse) consacrée à la musique classique. Elle se trouve à proximité du Grand Théâtre et du conservatoire de musique. Le Victoria Hall et sa salle de concert ont entièrement brûlé le 16 septembre 1984.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1083364",
+   "name": "Jardin anglais",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.204,
+   "lon": 6.152,
+   "langs": 7,
+   "stars": 2,
+   "type": "jardin urbain | jardin anglais",
+   "wikidataDescription": "jardin urbain à Genève, Suisse",
+   "frwiki": "Jardin anglais (Genève)",
+   "image": "Jardin Anglais, Geneva.jpg",
+   "description": "Le Jardin anglais est un jardin public situé au bord du lac Léman à Genève (Suisse).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3152229",
+   "name": "Les Délices",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.2076,
+   "lon": 6.1334,
+   "langs": 7,
+   "stars": 2,
+   "type": "centre de recherche et musée | les délices",
+   "wikidataDescription": "centre de recherche et musée dans la ville de Genève, Suisse",
+   "frwiki": "Les Délices",
+   "image": "Institut Musee Voltaire Geneve.JPG",
+   "description": "Les Délices (anciennement Institut et musée Voltaire ou Musée Voltaire) est une institution culturelle localisée dans le parc des Délices à Genève (Suisse) et spécialisée dans l'étude de l'écrivain français Voltaire.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3397476",
+   "name": "Pont du Mont-Blanc",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 46.2059,
+   "lon": 6.1487,
+   "langs": 7,
+   "stars": 2,
+   "type": "pont du rhône | pont du mont-blanc",
+   "wikidataDescription": "pont du Rhône, en Suisse",
+   "frwiki": "Pont du Mont-Blanc",
+   "image": "Pont du Mont Blanc Geneve.jpg",
+   "description": "Le pont du Mont-Blanc est un pont routier sur le Rhône, situé dans le canton de Genève, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364247",
+   "name": "Parc des Bastions",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 46.2,
+   "lon": 6.145,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc des bastions",
+   "wikidataDescription": "",
+   "frwiki": "Parc des Bastions",
+   "image": "Parc des Bastions 2007-09-06.jpg",
+   "description": "Le parc des Bastions est un espace public situé au centre de Genève.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18752218",
+   "name": "Petit Palais",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 46.19773,
+   "lon": 6.1509,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée suisse | petit palais",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Petit Palais (Genève)",
+   "image": "Caillebotte-PontdeL'Europe-Geneva.jpg",
+   "description": "Le Petit Palais de Genève, fondé en 1968 et fermé depuis 1998, est un musée privé abritant une collection d'œuvres d'art.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q7825",
+   "name": "Organisation mondiale du commerce",
+   "langs": 143,
+   "why": "type non retenu (organisation internationale des échanges mondiaux | organisa)"
+  },
+  {
+   "qid": "Q11917",
+   "name": "Canton de Genève",
+   "langs": 95,
+   "why": "type non retenu (canton de suisse | canton de genève)"
+  },
+  {
+   "qid": "Q166546",
+   "name": "Association européenne de libre-échange",
+   "langs": 71,
+   "why": "type non retenu (association d'états | association européenne de libre-échang)"
+  },
+  {
+   "qid": "Q177773",
+   "name": "Organisation mondiale de la propriété intellectuelle",
+   "langs": 66,
+   "why": "type non retenu (agence onusienne | organisation mondiale de la propriété int)"
+  },
+  {
+   "qid": "Q166400",
+   "name": "Union européenne de radio-télévision",
+   "langs": 64,
+   "why": "type non retenu (organisation internationale et association professionnelle d)"
+  },
+  {
+   "qid": "Q656812",
+   "name": "Haut-Commissariat des Nations unies aux droits de l'homme",
+   "langs": 60,
+   "why": "type non retenu (agence spécialisée de l'onu | haut-commissariat des nations )"
+  },
+  {
+   "qid": "Q63922",
+   "name": "Vernier",
+   "langs": 52,
+   "why": "type non retenu (commune suisse | vernier)"
+  },
+  {
+   "qid": "Q69364",
+   "name": "Carouge",
+   "langs": 52,
+   "why": "type non retenu (ville et commune du canton de genève | carouge)"
+  },
+  {
+   "qid": "Q115095",
+   "name": "Institut de droit international",
+   "langs": 51,
+   "why": "type non retenu (institut de droit international)"
+  },
+  {
+   "qid": "Q193858",
+   "name": "Commission électrotechnique internationale",
+   "langs": 49,
+   "why": "type non retenu (organisation de normalisation | commission électrotechnique )"
+  },
+  {
+   "qid": "Q176815",
+   "name": "Union interparlementaire",
+   "langs": 49,
+   "why": "type non retenu (organisation mondiale des parlements des états souverains | )"
+  },
+  {
+   "qid": "Q289972",
+   "name": "Aéroport international de Genève",
+   "langs": 49,
+   "why": "type non retenu (aéroport desservant genève | aéroport international de genèv)"
+  },
+  {
+   "qid": "Q333093",
+   "name": "Ambilly",
+   "langs": 47,
+   "why": "type non retenu (commune française du département de la haute-savoie | ambill)"
+  },
+  {
+   "qid": "Q214086",
+   "name": "Suisse romande",
+   "langs": 46,
+   "why": "type non retenu (partie francophone de la suisse | suisse romande)"
+  },
+  {
+   "qid": "Q64065",
+   "name": "Lancy",
+   "langs": 46,
+   "why": "type non retenu (commune suisse | lancy)"
+  },
+  {
+   "qid": "Q210347",
+   "name": "Organisation mondiale du mouvement scout",
+   "langs": 45,
+   "why": "type non retenu (organisation faîtière | organisation mondiale du mouvement s)"
+  },
+  {
+   "qid": "Q829407",
+   "name": "Gaillard",
+   "langs": 44,
+   "why": "type non retenu (commune française du département de la haute-savoie | gailla)"
+  },
+  {
+   "qid": "Q68240",
+   "name": "Onex",
+   "langs": 42,
+   "why": "type non retenu (commune suisse | onex)"
+  },
+  {
+   "qid": "Q68201",
+   "name": "Thônex",
+   "langs": 42,
+   "why": "type non retenu (commune suisse du canton de genève | thônex)"
+  },
+  {
+   "qid": "Q829191",
+   "name": "Bossey",
+   "langs": 40,
+   "why": "type non retenu (commune française du département de la haute-savoie | bossey)"
+  },
+  {
+   "qid": "Q659096",
+   "name": "Patek Philippe",
+   "langs": 39,
+   "why": "type non retenu (entreprise suisse d'horlogerie de luxe | patek philippe)"
+  },
+  {
+   "qid": "Q69530",
+   "name": "Chêne-Bougeries",
+   "langs": 38,
+   "why": "type non retenu (commune suisse du canton de genève | chêne-bougeries)"
+  },
+  {
+   "qid": "Q684911",
+   "name": "Salon international de l'automobile de Genève",
+   "langs": 36,
+   "why": "type non retenu (salon professionnel de l'automobile | salon international de)"
+  },
+  {
+   "qid": "Q684661",
+   "name": "Jet d'eau de Genève",
+   "langs": 36,
+   "why": "type non retenu (jet d'eau | jet d'eau de genève)"
+  },
+  {
+   "qid": "Q65273",
+   "name": "Plan-les-Ouates",
+   "langs": 34,
+   "why": "type non retenu (commune suisse | plan-les-ouates)"
+  },
+  {
+   "qid": "Q69836",
+   "name": "Bellevue",
+   "langs": 34,
+   "why": "type non retenu (commune suisse | bellevue)"
+  },
+  {
+   "qid": "Q28346",
+   "name": "Union internationale de physique pure et appliquée",
+   "langs": 34,
+   "why": "type non retenu (société scientifique | union internationale de physique pure)"
+  },
+  {
+   "qid": "Q69245",
+   "name": "Cologny",
+   "langs": 33,
+   "why": "type non retenu (commune suisse du canton de genève | cologny)"
+  },
+  {
+   "qid": "Q69587",
+   "name": "Veyrier",
+   "langs": 33,
+   "why": "type non retenu (commune suisse du canton de genève | veyrier)"
+  },
+  {
+   "qid": "Q69714",
+   "name": "Le Grand-Saconnex",
+   "langs": 32,
+   "why": "type non retenu (commune suisse | le grand-saconnex)"
+  },
+  {
+   "qid": "Q69822",
+   "name": "Pregny-Chambésy",
+   "langs": 32,
+   "why": "type non retenu (commune suisse de la république et canton de genève | pregny)"
+  },
+  {
+   "qid": "Q69035",
+   "name": "Chêne-Bourg",
+   "langs": 32,
+   "why": "type non retenu (commune suisse | chêne-bourg)"
+  },
+  {
+   "qid": "Q837335",
+   "name": "Ecma International",
+   "langs": 30,
+   "why": "type non retenu (ecma international)"
+  },
+  {
+   "qid": "Q65277",
+   "name": "Confignon",
+   "langs": 29,
+   "why": "type non retenu (commune suisse du canton de genève | confignon)"
+  },
+  {
+   "qid": "Q65522",
+   "name": "Vandœuvres",
+   "langs": 28,
+   "why": "type non retenu (commune suisse | vandœuvres)"
+  },
+  {
+   "qid": "Q69817",
+   "name": "Troinex",
+   "langs": 27,
+   "why": "type non retenu (commune suisse du canton de genève | troinex)"
+  },
+  {
+   "qid": "Q684800",
+   "name": "Commission internationale de juristes",
+   "langs": 26,
+   "why": "type non retenu (organisation non gouvernementale internationale de défense d)"
+  },
+  {
+   "qid": "Q680212",
+   "name": "Office des Nations unies à Genève",
+   "langs": 25,
+   "why": "type non retenu (siège de l'onu | office des nations unies à genève)"
+  },
+  {
+   "qid": "Q679075",
+   "name": "Musée d'Art et d'Histoire de Genève",
+   "langs": 22,
+   "why": "doublon de Cathédrale Saint-Pierre de Genève"
+  },
+  {
+   "qid": "Q800819",
+   "name": "Gare de Genève-Cornavin",
+   "langs": 21,
+   "why": "type non retenu (gare ferroviaire suisse | gare de genève-cornavin)"
+  },
+  {
+   "qid": "Q1188366",
+   "name": "Assemblée mondiale de la santé",
+   "langs": 17,
+   "why": "type non retenu (instance gouvernante de l'organisation mondiale de la santé )"
+  },
+  {
+   "qid": "Q613594",
+   "name": "Alliance réformée mondiale",
+   "langs": 16,
+   "why": "type non retenu (organisation chrétienne internationale | alliance réformée m)"
+  },
+  {
+   "qid": "Q107101128",
+   "name": "Sommet entre les États-Unis et la Russie à Genève en 2021",
+   "langs": 16,
+   "why": "type non retenu (sommet entre les états-unis et la russie à genève en 2021)"
+  },
+  {
+   "qid": "Q2659575",
+   "name": "Broken Chair",
+   "langs": 15,
+   "why": "type non retenu (sculpture monumentale | broken chair)"
+  },
+  {
+   "qid": "Q115895",
+   "name": "Télévision suisse romande",
+   "langs": 13,
+   "why": "type non retenu (chaîne de télévision suisse | télévision suisse romande)"
+  },
+  {
+   "qid": "Q667108",
+   "name": "Palexpo",
+   "langs": 13,
+   "why": "type non retenu (palexpo)"
+  },
+  {
+   "qid": "Q53398622",
+   "name": "Tournoi de tennis de Genève",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de genève)"
+  },
+  {
+   "qid": "Q63658208",
+   "name": "Tournoi de tennis de Genève",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de genève)"
+  },
+  {
+   "qid": "Q106726194",
+   "name": "Tournoi de tennis de Genève",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de genève)"
+  },
+  {
+   "qid": "Q111893323",
+   "name": "Tournoi de tennis de Genève",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de genève)"
+  },
+  {
+   "qid": "Q29886514",
+   "name": "Tournoi de tennis de Genève",
+   "langs": 12,
+   "why": "type non retenu (tournoi de l'atp | tournoi de tennis de genève)"
+  },
+  {
+   "qid": "Q663110",
+   "name": "Immeuble Clarté",
+   "langs": 12,
+   "why": "type non retenu (immeuble | immeuble clarté)"
+  },
+  {
+   "qid": "Q264955",
+   "name": "Terre des hommes",
+   "langs": 11,
+   "why": "type non retenu (organisation suisse d’aide | terre des hommes)"
+  },
+  {
+   "qid": "Q389812",
+   "name": "Aga Khan Development Network",
+   "langs": 11,
+   "why": "type non retenu (aga khan development network)"
+  },
+  {
+   "qid": "Q677158",
+   "name": "Gare de Genève-Aéroport",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire suisse | gare de genève-aéroport)"
+  },
+  {
+   "qid": "Q17354631",
+   "name": "Canton de Gaillard",
+   "langs": 9,
+   "why": "type non retenu (canton français | canton de gaillard)"
+  },
+  {
+   "qid": "Q4240411",
+   "name": "Cathédrale de l'Exaltation-de-la-Sainte-Croix de Genève",
+   "langs": 9,
+   "why": "doublon de Muséum d'histoire naturelle de Genève"
+  },
+  {
+   "qid": "Q2546289",
+   "name": "Plainpalais",
+   "langs": 8,
+   "why": "type non retenu (quartier | plainpalais)"
+  },
+  {
+   "qid": "Q676599",
+   "name": "Société nautique de Genève",
+   "langs": 8,
+   "why": "type non retenu (club nautique | société nautique de genève)"
+  },
+  {
+   "qid": "Q1083084",
+   "name": "Auditoire de Calvin",
+   "langs": 8,
+   "why": "type non retenu (édifice religieux suisse | auditoire de calvin)"
+  },
+  {
+   "qid": "Q14324534",
+   "name": "Prix Louis-Jeantet pour la Médecine",
+   "langs": 8,
+   "why": "type non retenu (prix scientifique | prix louis-jeantet pour la médecine)"
+  },
+  {
+   "qid": "Q162656",
+   "name": "Organisation internationale de protection civile",
+   "langs": 8,
+   "why": "type non retenu (organisation intergouvernementale de protection civile | org)"
+  },
+  {
+   "qid": "Q1597589",
+   "name": "Fondation Schwab pour l'entrepreneuriat social",
+   "langs": 8,
+   "why": "type non retenu (fondation schwab pour l'entrepreneuriat social)"
+  },
+  {
+   "qid": "Q248321",
+   "name": "Les Eaux-Vives",
+   "langs": 7,
+   "why": "type non retenu (ancienne commune de suisse | les eaux-vives)"
+  },
+  {
+   "qid": "Q1502191",
+   "name": "Institut universitaire de hautes études internationales",
+   "langs": 7,
+   "why": "type non retenu (ancien institut universitaire basé | institut universitaire )"
+  },
+  {
+   "qid": "Q3098155",
+   "name": "Gare de Genève-Eaux-Vives",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire suisse | gare de genève-eaux-vives)"
+  },
+  {
+   "qid": "Q15220605",
+   "name": "Assassinat d'Élisabeth de Wittelsbach",
+   "langs": 7,
+   "why": "type non retenu (assassinat | assassinat d'élisabeth de wittelsbach)"
+  },
+  {
+   "qid": "Q1083713",
+   "name": "Île Rousseau",
+   "langs": 7,
+   "why": "type non retenu (île | île rousseau)"
+  },
+  {
+   "qid": "Q1190682",
+   "name": "Organisation du baccalauréat international",
+   "langs": 7,
+   "why": "type non retenu (organisation éducative internationale | organisation du bacc)"
+  },
+  {
+   "qid": "Q664518",
+   "name": "Pierres du Niton",
+   "langs": 7,
+   "why": "type non retenu (blocs erratiques du léman | pierres du niton)"
+  },
+  {
+   "qid": "Q2717504",
+   "name": "Drugs for Neglected Diseases initiative",
+   "langs": 7,
+   "why": "type non retenu (drugs for neglected diseases initiative)"
+  },
+  {
+   "qid": "Q431299",
+   "name": "Gare de Genève-Sécheron",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire suisse | gare de genève-sécheron)"
+  },
+  {
+   "qid": "Q813327",
+   "name": "Hôtel Beau-Rivage",
+   "langs": 7,
+   "why": "type non retenu (hôtel | hôtel beau-rivage)"
+  },
+  {
+   "qid": "Q679689",
+   "name": "Bibliothèque de Genève",
+   "langs": 7,
+   "why": "doublon de Cathédrale Saint-Pierre de Genève"
+  },
+  {
+   "qid": "Q3145370",
+   "name": "Hôpitaux universitaires de Genève",
+   "langs": 6,
+   "why": "type non retenu (hôpital | hôpitaux universitaires de genève)"
+  },
+  {
+   "qid": "Q2974613",
+   "name": "Cité-centre",
+   "langs": 6,
+   "why": "type non retenu (centre-ville de genève | cité-centre)"
+  },
+  {
+   "qid": "Q650629",
+   "name": "Banque cantonale de Genève",
+   "langs": 6,
+   "why": "type non retenu (banque suisse | banque cantonale de genève)"
+  },
+  {
+   "qid": "Q1937907",
+   "name": "Groupe Mirabaud",
+   "langs": 6,
+   "why": "type non retenu (groupe bancaire suisse | groupe mirabaud)"
+  },
+  {
+   "qid": "Q2948668",
+   "name": "Champel",
+   "langs": 6,
+   "why": "type non retenu (quartier | champel)"
+  },
+  {
+   "qid": "Q683970",
+   "name": "Centre d'art contemporain Genève",
+   "langs": 6,
+   "why": "type non retenu (institution d'art contemporain | centre d'art contemporain g)"
+  }
+ ]
+}

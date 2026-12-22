@@ -1,0 +1,866 @@
+{
+ "key": "oslo",
+ "name": "Oslo",
+ "aliases": [
+  "oslo"
+ ],
+ "tz": "Europe/Oslo",
+ "center": [
+  59.9133,
+  10.7389
+ ],
+ "wikidata": "Q585",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q644464",
+   "name": "Citadelle d'Akershus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.9065,
+   "lon": 10.7362,
+   "langs": 37,
+   "stars": 3,
+   "type": "citadelle | citadelle d'akershus",
+   "wikidataDescription": "Citadelle à Oslo, de la fin du XIIIe siècle, durant le règne du roi Håkon V de Norvège",
+   "frwiki": "Citadelle d'Akershus",
+   "image": "OSLO-NO-02 05 ubt.jpeg",
+   "description": "La citadelle d'Akershus (Akershus slott og festning en norvégien classique) se situe à Oslo en Norvège, au bord du fjord d'Oslo et juste à côté de la mairie (rådhus).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q844926",
+   "name": "Musée Munch",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.90583,
+   "lon": 10.75528,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée d'art | musée munch",
+   "wikidataDescription": "musée d'art à Oslo, Norvège",
+   "frwiki": "Musée Munch",
+   "image": "Musée Munch.jpg",
+   "description": "Le musée Munch est un musée à Oslo (Norvège) consacré au travail et à la vie du peintre Edvard Munch.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1063209",
+   "name": "Cathédrale d'Oslo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.91232,
+   "lon": 10.74696,
+   "langs": 33,
+   "stars": 3,
+   "type": "église norvégienne | cathédrale d'oslo",
+   "wikidataDescription": "église norvégienne",
+   "frwiki": "Cathédrale d'Oslo",
+   "image": "Oslo Cathedral.jpg",
+   "description": "La cathédrale d'Oslo (en norvégien : Oslo domkirke) est l'église principale et le siège du diocèse luthérien d'Oslo de l'Église de Norvège, ainsi que l'église paroissiale du centre-ville de la capitale. L'édifice actuel date de la fin du XVIIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q863932",
+   "name": "Palais royal d'Oslo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.91691,
+   "lon": 10.72757,
+   "langs": 33,
+   "stars": 3,
+   "type": "résidence officielle du roi de norvège | palais royal d'oslo",
+   "wikidataDescription": "résidence officielle du roi de Norvège",
+   "frwiki": "Palais royal d'Oslo",
+   "image": "Slottet i Oslo 1.jpg",
+   "description": "Le palais royal d'Oslo, construit dans la première moitié du XIXe siècle pour le roi de Suède et de Norvège Charles III Jean, est la résidence officielle du monarque norvégien.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1132918",
+   "name": "Musée national",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.91139,
+   "lon": 10.73028,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | musée national",
+   "wikidataDescription": "musée d'art à Oslo",
+   "frwiki": "Musée national (Oslo)",
+   "image": "Nasjonalmuseet logo.svg",
+   "description": "Le Musée national – en forme longue Musée national de l'Art, de l'Architecture et du Design (en norvégien : Nasjonalmuseet for kunst, arkitektur og design) – est un musée fondé en 2003 et établi à Oslo, en Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q941250",
+   "name": "Musée du Fram",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.90333,
+   "lon": 10.69944,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée | musée du fram",
+   "wikidataDescription": "musée en Norvège",
+   "frwiki": "Musée du Fram",
+   "image": "Fram Museum in Oslo.JPG",
+   "description": "Le musée du Fram (norvégien : Frammuseet) est un musée ayant pour sujet les expéditions norvégiennes d'exploration polaire.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q961220",
+   "name": "Musée des navires vikings d'Oslo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.90476,
+   "lon": 10.68446,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée | musée des navires vikings d'oslo",
+   "wikidataDescription": "musée en Norvège",
+   "frwiki": "Musée des navires vikings d'Oslo",
+   "image": "Vikingskipshuset november 2016.jpg",
+   "description": "Le Musée des navires vikings (en norvégien Vikingskipshuset - La maison du navire viking) se trouve à Bygdøy, une péninsule à l'ouest de la ville d'Oslo en Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1415972",
+   "name": "Musée du Kon-Tiki",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.9035,
+   "lon": 10.698,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée | musée du kon-tiki",
+   "wikidataDescription": "musée en Norvège",
+   "frwiki": "Musée du Kon-Tiki",
+   "image": "The Kon-Tiki Museum, Oslo.jpg",
+   "description": "Le musée du Kon-Tiki (norvégien : Kon-Tiki Museet) est un musée établi à Bygdøy, dans les environs d'Oslo en Norvège, au sein d'une zone abritant également d'autres musées comme le musée du Fram, le musée folklorique norvégien, le musée des navires vikings…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q937521",
+   "name": "Musée folklorique norvégien",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.90691,
+   "lon": 10.68596,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée folklorique norvégien",
+   "wikidataDescription": "",
+   "frwiki": "Musée folklorique norvégien",
+   "image": "Norsk folkemuseum 0.jpg",
+   "description": "Le musée folklorique norvégien (norvégien : Norsk Folkemuseum) est un musée en plein air présentant l'habitat traditionnel des différentes régions de la Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330707",
+   "name": "Galerie nationale d'Oslo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.91614,
+   "lon": 10.73754,
+   "langs": 20,
+   "stars": 2,
+   "type": "depuis 2003 part du musée national de l'art | galerie nationale d'oslo",
+   "wikidataDescription": "depuis 2003 part du Musée National de l'art, de l'architecture et du design de Norvège",
+   "frwiki": "Galerie nationale d'Oslo",
+   "image": "Nasjonalgalleriet oslo.jpg",
+   "description": "La Galerie nationale (en norvégien : Nasjonalgalleriet) est un musée d'art, situé à Oslo en Norvège. Elle fait désormais partie depuis 2003 du Musée national de l'art, de l'architecture et du design de Norvège.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1552134",
+   "name": "Cathédrale Saint-Olaf d'Oslo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.91816,
+   "lon": 10.74414,
+   "langs": 18,
+   "stars": 2,
+   "type": "cathédrale saint-olaf d'oslo",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Olaf d'Oslo",
+   "image": "St. Olav domkirke, Oslo.jpg",
+   "description": "La cathédrale Saint-Olaf (en norvégien : St. Olav Domkirke) est un édifice religieux catholique de la ville d'Oslo (Norvège).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1069938",
+   "name": "Cimetière de Notre-Sauveur",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.92111,
+   "lon": 10.74444,
+   "langs": 16,
+   "stars": 2,
+   "type": "cimetière | cimetière de notre-sauveur",
+   "wikidataDescription": "cimetière à Oslo",
+   "frwiki": "Cimetière de Notre-Sauveur",
+   "image": "VFG SouthernSection01.JPG",
+   "description": "Le cimetière de Notre-Sauveur (Vår Frelsers gravlund) est un cimetière du centre historique d'Oslo (à l'époque Christiania), fondé en 1808, après une famine et une épidémie de choléra. Il devient ensuite rapidement le cimetière des notabilités de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2297840",
+   "name": "Sognsvann",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.9752,
+   "lon": 10.7278,
+   "langs": 14,
+   "stars": 2,
+   "type": "lac | sognsvann",
+   "wikidataDescription": "lac en Norvège",
+   "frwiki": "Sognsvann",
+   "image": "Sognsvann.jpg",
+   "description": "Sognsvann est un lac au nord d'Oslo, en Norvège. Sa circonférence est de 3,3 km.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q745748",
+   "name": "Synagogue d'Oslo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.92581,
+   "lon": 10.74329,
+   "langs": 13,
+   "stars": 2,
+   "type": "synagogue d'oslo",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue d'Oslo",
+   "image": "Synagogue Oslo.jpg",
+   "description": "La constitution norvégienne a interdit aux Juifs de s'établir en Norvège jusqu'en 1851, quand ce bannissement fut levé sous l'impulsion du poète national norvégien Henrik Wergeland.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q761048",
+   "name": "Musée d'Art contemporain Astrup-Fearnley",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 59.90694,
+   "lon": 10.72167,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée d'art contemporain astrup-fearnley",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Art contemporain Astrup-Fearnley",
+   "image": "Astrup Fearnley 009.JPG",
+   "description": "Le musée d'art contemporain Astrup Fearnley (en norvégien : Astrup Fearnley Museet for Moderne Kunst) est un musée privé d'art contemporain situé à Oslo, en Norvège, fondé et ouvert au public en 1993 et installé depuis 2012 dans un nouveau bâtiment dû à…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1334270",
+   "name": "Musée de la marine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 59.9025,
+   "lon": 10.6985,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée de la marine",
+   "wikidataDescription": "",
+   "frwiki": "Musée de la marine (Norvège)",
+   "image": "Norwegian Maritime Museum oslo main-entrance.jpg",
+   "description": "Le musée norvégien de la marine (norvégien : Norsk Maritimt Museum), connu précédemment sous le nom de Norsk Sjøfartsmuseum, fondé en 1914, se situe sur la péninsule de Bygdøy à Oslo, en Norvège, au sein d'une zone abritant également d'autres musées comme…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4584729",
+   "name": "Lutvann",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.9125,
+   "lon": 10.87722,
+   "langs": 9,
+   "stars": 2,
+   "type": "lac | lutvann",
+   "wikidataDescription": "lac en Norvège",
+   "frwiki": "Lutvann",
+   "image": "Lutvann.jpg",
+   "description": "Le Lutvann est un lac situé dans la zone de loisirs d'Østmarka à Oslo, en Norvège. Il couvre une superficie de 0,39 km2, à 205 m d'altitude.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1477794",
+   "name": "Abbaye de Hovedøya",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 59.89611,
+   "lon": 10.72806,
+   "langs": 8,
+   "stars": 2,
+   "type": "abbaye de hovedøya",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye de Hovedøya",
+   "image": "Hovedoya monastery.jpg",
+   "description": "L'abbaye de Hovedøya est une ancienne abbaye cistercienne norvégienne, dont il ne reste que les fondations et quelques ruines dans le cadre charmant de l'île homonyme. Hovedøya est l'une des îles du fjord d'Oslo et la plus proche de la capitale norvégienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3133285",
+   "name": "Youngstorget",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 59.91494,
+   "lon": 10.74883,
+   "langs": 8,
+   "stars": 2,
+   "type": "place d'oslo | youngstorget",
+   "wikidataDescription": "place d'Oslo, Norvège",
+   "frwiki": "Youngstorget",
+   "image": "Youngstorget panorama.jpg",
+   "description": "Youngstorget est une place d'Oslo (Norvège). Elle concentre les sièges du Parti travailliste norvégien, du Parti libéral et du syndicat LO. Le fond de la place est barré par l'ancien poste de police et des commerces au dessous.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q9623",
+   "name": "Jeux olympiques d'hiver de 1952",
+   "langs": 73,
+   "why": "type non retenu (édition des jo d'hiver | jeux olympiques d'hiver de 1952)"
+  },
+  {
+   "qid": "Q109016",
+   "name": "Storting",
+   "langs": 55,
+   "why": "type non retenu (parlement monocaméral de la norvège | storting)"
+  },
+  {
+   "qid": "Q190238",
+   "name": "NRK",
+   "langs": 53,
+   "why": "type non retenu (radiodiffuseur public norvégien appartenant | nrk)"
+  },
+  {
+   "qid": "Q150939",
+   "name": "Opération Weserübung",
+   "langs": 51,
+   "why": "type non retenu (nom de code pour l'attaque par l'allemagne | opération weser)"
+  },
+  {
+   "qid": "Q57864",
+   "name": "Nesodden",
+   "langs": 40,
+   "why": "type non retenu (commune d'akershus | nesodden)"
+  },
+  {
+   "qid": "Q110283",
+   "name": "Fram",
+   "langs": 39,
+   "why": "type non retenu (navire norvégien d'exploration polaire | fram)"
+  },
+  {
+   "qid": "Q845632",
+   "name": "Telenor",
+   "langs": 38,
+   "why": "type non retenu (telenor)"
+  },
+  {
+   "qid": "Q215639",
+   "name": "Opera Software",
+   "langs": 31,
+   "why": "type non retenu (entreprise norvégienne | opera software)"
+  },
+  {
+   "qid": "Q215114",
+   "name": "Unity Arena",
+   "langs": 31,
+   "why": "type non retenu (bâtiment de fornebu | unity arena)"
+  },
+  {
+   "qid": "Q511031",
+   "name": "Norsk Hydro",
+   "langs": 30,
+   "why": "type non retenu (entreprise norvégienne | norsk hydro)"
+  },
+  {
+   "qid": "Q924551",
+   "name": "Bibliothèque nationale",
+   "langs": 30,
+   "why": "type non retenu (institution de norvège | bibliothèque nationale)"
+  },
+  {
+   "qid": "Q909158",
+   "name": "Bourse d'Oslo",
+   "langs": 29,
+   "why": "type non retenu (bourse de valeurs norvégienne | bourse d'oslo)"
+  },
+  {
+   "qid": "Q373850",
+   "name": "Hôtel de ville d'Oslo",
+   "langs": 28,
+   "why": "type non retenu (édifice d'oslo abritant l'administration de la ville | hôtel)"
+  },
+  {
+   "qid": "Q388841",
+   "name": "Aftenposten",
+   "langs": 27,
+   "why": "type non retenu (journal quotidien norvégien | aftenposten)"
+  },
+  {
+   "qid": "Q34771",
+   "name": "Holmenkollen",
+   "langs": 27,
+   "why": "type non retenu (quartier d'oslo | holmenkollen)"
+  },
+  {
+   "qid": "Q970769",
+   "name": "Banque centrale de Norvège",
+   "langs": 27,
+   "why": "type non retenu (banque centrale | banque centrale de norvège)"
+  },
+  {
+   "qid": "Q1410317",
+   "name": "Gare centrale d'Oslo",
+   "langs": 27,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare centrale d'oslo)"
+  },
+  {
+   "qid": "Q901886",
+   "name": "Yara International",
+   "langs": 26,
+   "why": "type non retenu (société norvégienne d'engrais chimiques | yara international)"
+  },
+  {
+   "qid": "Q941120",
+   "name": "Centre Nobel de la paix",
+   "langs": 26,
+   "why": "type non retenu (centre nobel de la paix)"
+  },
+  {
+   "qid": "Q112695273",
+   "name": "Attentat du 25 juin 2022 à Oslo",
+   "langs": 26,
+   "why": "type non retenu (attentat | attentat du 25 juin 2022 à oslo)"
+  },
+  {
+   "qid": "Q1423356",
+   "name": "Académie norvégienne des sciences et des lettres",
+   "langs": 25,
+   "why": "type non retenu (académie norvégienne des sciences et des lettres)"
+  },
+  {
+   "qid": "Q375754",
+   "name": "Bygdøy",
+   "langs": 25,
+   "why": "type non retenu (péninsule | bygdøy)"
+  },
+  {
+   "qid": "Q80788",
+   "name": "DNB",
+   "langs": 24,
+   "why": "type non retenu (dnb)"
+  },
+  {
+   "qid": "Q33572",
+   "name": "Holmenkollbakken",
+   "langs": 22,
+   "why": "type non retenu (tremplin de saut | holmenkollbakken)"
+  },
+  {
+   "qid": "Q44171",
+   "name": "Diocèse catholique d'Oslo",
+   "langs": 22,
+   "why": "type non retenu (diocèse catholique | diocèse catholique d'oslo)"
+  },
+  {
+   "qid": "Q1513478",
+   "name": "Stavkirke de Gol",
+   "langs": 21,
+   "why": "type non retenu (stavkirke de gol)"
+  },
+  {
+   "qid": "Q1493178",
+   "name": "Gamle Oslo",
+   "langs": 21,
+   "why": "type non retenu (gamle oslo)"
+  },
+  {
+   "qid": "Q775703",
+   "name": "Alna",
+   "langs": 20,
+   "why": "type non retenu (alna)"
+  },
+  {
+   "qid": "Q1490775",
+   "name": "Karl Johans gate",
+   "langs": 20,
+   "why": "type non retenu (rue d'oslo | karl johans gate)"
+  },
+  {
+   "qid": "Q2626284",
+   "name": "Institut Nobel",
+   "langs": 20,
+   "why": "type non retenu (institut nobel)"
+  },
+  {
+   "qid": "Q1528966",
+   "name": "Gjøa",
+   "langs": 19,
+   "why": "type non retenu (gjøa)"
+  },
+  {
+   "qid": "Q1469545",
+   "name": "Frogner",
+   "langs": 19,
+   "why": "type non retenu (quartier | frogner)"
+  },
+  {
+   "qid": "Q2092428",
+   "name": "St. Hanshaugen",
+   "langs": 19,
+   "why": "type non retenu (quartier d'oslo | st. hanshaugen)"
+  },
+  {
+   "qid": "Q2367019",
+   "name": "Statistisk sentralbyrå",
+   "langs": 19,
+   "why": "type non retenu (statistisk sentralbyrå)"
+  },
+  {
+   "qid": "Q2363688",
+   "name": "Fornebu",
+   "langs": 19,
+   "why": "type non retenu (fornebu)"
+  },
+  {
+   "qid": "Q1126911",
+   "name": "Frognerparken",
+   "langs": 19,
+   "why": "type non retenu (frognerparken)"
+  },
+  {
+   "qid": "Q417431",
+   "name": "Aker Solutions",
+   "langs": 18,
+   "why": "type non retenu (aker solutions)"
+  },
+  {
+   "qid": "Q1681145",
+   "name": "Statkraft",
+   "langs": 18,
+   "why": "type non retenu (entreprise publique norvégienne | statkraft)"
+  },
+  {
+   "qid": "Q606860",
+   "name": "Vestre Aker",
+   "langs": 18,
+   "why": "type non retenu (vestre aker)"
+  },
+  {
+   "qid": "Q6515317",
+   "name": "Édifice du Storting",
+   "langs": 18,
+   "why": "type non retenu (édifice législatif | édifice du storting)"
+  },
+  {
+   "qid": "Q1552151",
+   "name": "Grünerløkka",
+   "langs": 17,
+   "why": "type non retenu (grünerløkka)"
+  },
+  {
+   "qid": "Q1998762",
+   "name": "Nordstrand",
+   "langs": 17,
+   "why": "type non retenu (nordstrand)"
+  },
+  {
+   "qid": "Q1183139",
+   "name": "Bibliothèque publique d'Oslo",
+   "langs": 17,
+   "why": "type non retenu (bibliothèque publique | bibliothèque publique d'oslo)"
+  },
+  {
+   "qid": "Q1508325",
+   "name": "Oslo Spektrum",
+   "langs": 16,
+   "why": "type non retenu (oslo spektrum)"
+  },
+  {
+   "qid": "Q174868",
+   "name": "Ullern",
+   "langs": 16,
+   "why": "type non retenu (ullern)"
+  },
+  {
+   "qid": "Q1460924",
+   "name": "Morgenbladet",
+   "langs": 16,
+   "why": "type non retenu (morgenbladet)"
+  },
+  {
+   "qid": "Q1574420",
+   "name": "Cour suprême de Norvège",
+   "langs": 16,
+   "why": "type non retenu (cour suprême de norvège)"
+  },
+  {
+   "qid": "Q16911123",
+   "name": "Sagene",
+   "langs": 16,
+   "why": "type non retenu (sagene)"
+  },
+  {
+   "qid": "Q1017795",
+   "name": "Nordre Aker",
+   "langs": 16,
+   "why": "type non retenu (nordre aker)"
+  },
+  {
+   "qid": "Q3267175",
+   "name": "Bjørvika",
+   "langs": 16,
+   "why": "type non retenu (quartier d'oslo | bjørvika)"
+  },
+  {
+   "qid": "Q2982684",
+   "name": "Ministère de la Défense",
+   "langs": 15,
+   "why": "type non retenu (ministère norvégien | ministère de la défense)"
+  },
+  {
+   "qid": "Q616208",
+   "name": "Nesoddtangen",
+   "langs": 15,
+   "why": "type non retenu (ville de norvège | nesoddtangen)"
+  },
+  {
+   "qid": "Q3356148",
+   "name": "Musée d'histoire culturelle d'Oslo",
+   "langs": 14,
+   "why": "doublon de Galerie nationale d'Oslo"
+  },
+  {
+   "qid": "Q665666",
+   "name": "Institut météorologique norvégien",
+   "langs": 13,
+   "why": "type non retenu (organisme norvégien de météorologie | institut météorologiqu)"
+  },
+  {
+   "qid": "Q417391",
+   "name": "Aker",
+   "langs": 13,
+   "why": "type non retenu (aker)"
+  },
+  {
+   "qid": "Q1503983",
+   "name": "Lysaker",
+   "langs": 13,
+   "why": "type non retenu (lysaker)"
+  },
+  {
+   "qid": "Q6514373",
+   "name": "Norsk filminstitutt",
+   "langs": 13,
+   "why": "type non retenu (norsk filminstitutt)"
+  },
+  {
+   "qid": "Q1818601",
+   "name": "Oscarshall",
+   "langs": 13,
+   "why": "type non retenu (oscarshall)"
+  },
+  {
+   "qid": "Q20078531",
+   "name": "Intility Arena",
+   "langs": 13,
+   "why": "type non retenu (intility arena)"
+  },
+  {
+   "qid": "Q1966229",
+   "name": "Gare de Lysaker",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare de lysaker)"
+  },
+  {
+   "qid": "Q1225328",
+   "name": "Norske Skog",
+   "langs": 12,
+   "why": "type non retenu (entreprise norvégienne | norske skog)"
+  },
+  {
+   "qid": "Q3116396",
+   "name": "Jardin botanique de l'université d'Oslo",
+   "langs": 12,
+   "why": "type non retenu (jardin botanique de l'université d'oslo)"
+  },
+  {
+   "qid": "Q3111191",
+   "name": "Hôpital de l'université d'Oslo",
+   "langs": 12,
+   "why": "type non retenu (hôpital | hôpital de l'université d'oslo)"
+  },
+  {
+   "qid": "Q3181543",
+   "name": "Oslomarka",
+   "langs": 12,
+   "why": "type non retenu (région boisée et vallonnée | oslomarka)"
+  },
+  {
+   "qid": "Q2842096",
+   "name": "Église de la Sainte-Trinité d'Oslo",
+   "langs": 12,
+   "why": "doublon de Cathédrale Saint-Olaf d'Oslo"
+  },
+  {
+   "qid": "Q2982622",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 11,
+   "why": "type non retenu (ministère des affaires étrangères de norvège | ministère des)"
+  },
+  {
+   "qid": "Q3050696",
+   "name": "Hôpital national",
+   "langs": 11,
+   "why": "type non retenu (hôpital | hôpital national)"
+  },
+  {
+   "qid": "Q3603459",
+   "name": "Gare de Grefsen",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare de grefsen)"
+  },
+  {
+   "qid": "Q3356829",
+   "name": "Majorstuen",
+   "langs": 11,
+   "why": "type non retenu (station du métro d'oslo | majorstuen)"
+  },
+  {
+   "qid": "Q1475657",
+   "name": "Petroleum Geo-Services",
+   "langs": 11,
+   "why": "type non retenu (petroleum geo-services)"
+  },
+  {
+   "qid": "Q1769702",
+   "name": "Tandberg",
+   "langs": 11,
+   "why": "type non retenu (tandberg)"
+  },
+  {
+   "qid": "Q2512114",
+   "name": "Regjeringskvartalet",
+   "langs": 11,
+   "why": "type non retenu (regjeringskvartalet)"
+  },
+  {
+   "qid": "Q1506510",
+   "name": "Krigsskolen",
+   "langs": 11,
+   "why": "type non retenu (krigsskolen)"
+  },
+  {
+   "qid": "Q1631617",
+   "name": "Hovedøya",
+   "langs": 11,
+   "why": "type non retenu (hovedøya)"
+  },
+  {
+   "qid": "Q1807481",
+   "name": "Tunnel d'Oslo",
+   "langs": 11,
+   "why": "type non retenu (tunnel ferroviaire | tunnel d'oslo)"
+  },
+  {
+   "qid": "Q3357343",
+   "name": "Aker",
+   "langs": 11,
+   "why": "type non retenu (aker)"
+  },
+  {
+   "qid": "Q1965557",
+   "name": "Gare de Skøyen",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare de skøyen)"
+  },
+  {
+   "qid": "Q1773147",
+   "name": "Gare du Nationaltheatret",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire norvégienne | gare du nationaltheatret)"
+  },
+  {
+   "qid": "Q662848",
+   "name": "Midtstubakken",
+   "langs": 10,
+   "why": "type non retenu (midtstubakken)"
+  },
+  {
+   "qid": "Q2607906",
+   "name": "Ministère de l'Agriculture et de l'Alimentation",
+   "langs": 10,
+   "why": "type non retenu (ministère de l'agriculture et de l'alimentation)"
+  }
+ ]
+}
