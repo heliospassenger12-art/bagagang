@@ -6,6 +6,7 @@ import { useRows, useTable } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { useSyncState } from '@/data/syncState';
 import { InvitePanel } from '@/features/account/InvitePanel';
+import { BudgetEditor } from '@/features/discover/BudgetEditor';
 import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 import { errorMessage } from '@/features/common/errorMessage';
 import { EntryDocsSheet, useEntryInfo } from '@/features/entry';
@@ -160,6 +161,8 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
           </Text>
         </View>
       )}
+      {/* Le budget se donne dès la création : il sert ensuite aux idées et à la proposition de séjour. */}
+      <BudgetEditor ctx={ctx} />
     </StepScreen>
   );
 }

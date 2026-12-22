@@ -14,6 +14,7 @@ export const planning = {
   list: {
     add: 'Ajouter un événement',
     emptyTitle: 'Rien de prévu pour l’instant',
+    propose: 'Proposer un séjour',
     emptyMessage: 'Vols, trains, hébergements, activités : tout se range ici, jour par jour.',
     past: {
       one: 'Passé ({count})',

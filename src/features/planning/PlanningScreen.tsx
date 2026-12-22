@@ -14,19 +14,7 @@ import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
-import {
-  ActionSheet,
-  EmptyState,
-  Fab,
-  Icon,
-  IconButton,
-  Screen,
-  ScreenHeader,
-  Text,
-  useTheme,
-  useToast,
-  type ActionSheetAction,
-} from '@/ui';
+import { ActionSheet, type ActionSheetAction, Button, EmptyState, Fab, Icon, IconButton, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { AttendeesLine } from './AttendeesLine';
 import { NotificationCard } from './NotificationCard';
@@ -276,6 +264,14 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
               actionLabel={t('planning.list.add')}
               onAction={openNew}
               testID="planning-empty"
+            />
+            {/* Rien de prévu : BagaGang propose un séjour à compléter (envies de chacun, cases vides). */}
+            <Button
+              title={t('planning.list.propose')}
+              variant="ghost"
+              icon="sparkles-outline"
+              onPress={() => router.push(`/trip/${tripId}/wishes/organize`)}
+              testID="planning-propose"
             />
           </View>
           )

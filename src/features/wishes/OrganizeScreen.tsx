@@ -11,7 +11,16 @@ import type { GeoPoint } from '@/domain/itinerary';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { profilesForViewer } from '@/domain/interests';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
-import { collectDraftWishes, draftDays, draftProgram, type DraftSlot, type DraftWish, type FixedEvent } from '@/domain/programDraft';
+import {
+  collectDraftWishes,
+  draftDays,
+  draftProgram,
+  type DraftDay,
+  type DraftSlot,
+  type DraftWish,
+  type FixedEvent,
+  type FreeMoment,
+} from '@/domain/programDraft';
 import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -38,6 +47,7 @@ import {
   Screen,
   ScreenHeader,
   SwitchRow,
+  PressableScale,
   Text,
   useTheme,
   useToast,
@@ -61,6 +71,17 @@ const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slo
 const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slotKey(slot)}`;
 
 /** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
+type DayRow = { at: string; slot: DraftSlot; free?: undefined } | { at: string; free: FreeMoment; slot?: undefined };
+
+/** Les lignes d'une journée dans l'ordre des heures : ce qui est prévu ET les cases vides. */
+function dayRows(day: DraftDay): DayRow[] {
+  const rows: DayRow[] = [
+    ...day.slots.map((slot) => ({ at: slot.startsAt, slot })),
+    ...day.free.map((free) => ({ at: free.startsAt, free })),
+  ];
+  return rows.sort((a, b) => a.at.localeCompare(b.at));
+}
+
 function slotTitle(slot: DraftSlot): string {
   if (slot.kind === 'wish') return slot.wish.title;
   if (slot.kind === 'event') return slot.event.title;
@@ -290,20 +311,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     />
   );
 
-  if (days.length === 0 || wishes.length === 0) {
+  if (days.length === 0) {
     return (
       <Screen header={header} testID="organize-screen">
-        {days.length === 0 ? (
-          <EmptyState icon="calendar-outline" title={t('wishes.organizeScreen.noDays')} testID="organize-no-days" />
-        ) : (
-          <EmptyState
-            icon="bulb-outline"
-            title={t('wishes.organizeScreen.noWishes')}
-            actionLabel={t('wishes.organizeScreen.openWishes')}
-            onAction={() => router.back()}
-            testID="organize-no-wishes"
-          />
-        )}
+        <EmptyState icon="calendar-outline" title={t('wishes.organizeScreen.noDays')} testID="organize-no-days" />
       </Screen>
     );
   }
@@ -318,6 +329,16 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
           </View>
         ) : (
           <>
+            {wishes.length === 0 ? (
+              <Card testID="organize-empty">
+                <Text variant="headline" accessibilityRole="header">
+                  {t('wishes.organizeScreen.emptyTitle')}
+                </Text>
+                <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
+                  {t('wishes.organizeScreen.emptyBody')}
+                </Text>
+              </Card>
+            ) : null}
             {weather && weather.status !== 'ok' ? (
               <Text variant="footnote" tone="secondary" testID="organize-weather-note">
                 {weather.status === 'unavailable' ? t('wishes.organizeScreen.noWeather') : t('wishes.organizeScreen.offlineWeather')}
@@ -378,26 +399,24 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 </View>
                 {seaDays.get(day.day) ? <SeaPill sea={seaDays.get(day.day) as DaySea} /> : null}
                 <Card padding="none">
-                  {day.slots.length === 0 ? (
-                    <Text tone="secondary" style={{ padding: spacing.lg }}>
-                      —
-                    </Text>
-                  ) : (
-                    day.slots.map((slot, index) => (
-                      <View key={slotId(slot)}>
-                        {index > 0 ? <Divider inset={spacing.lg} /> : null}
+                  {dayRows(day).map((row, index) => (
+                    <View key={row.free ? `free-${row.free.moment}` : slotId(row.slot)}>
+                      {index > 0 ? <Divider inset={spacing.lg} /> : null}
+                      {row.free ? (
+                        <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => router.dismissTo(discoverPath(tripId))} />
+                      ) : (
                         <SlotRow
                           mealNote={mealNote}
-                          slot={slot}
+                          slot={row.slot}
                           timezone={trip.timezone}
-                          checked={!unchecked.has(slotId(slot))}
-                          onToggle={(next) => toggle(slot, next)}
+                          checked={!unchecked.has(slotId(row.slot))}
+                          onToggle={(next) => toggle(row.slot, next)}
                           onFindFood={() => router.dismissTo(discoverPath(tripId))}
                           onOpenEvent={(url) => void openLink(url)}
                         />
-                      </View>
-                    ))
-                  )}
+                      )}
+                    </View>
+                  ))}
                 </Card>
               </View>
             ))}
@@ -555,8 +574,40 @@ function SlotRow({
   );
 }
 
+/** Case vide : rien n'est prévu à ce moment-là. Toucher ouvre les idées ; on peut aussi la laisser libre. */
+function FreeRow({ day, free, timezone, onChoose }: { day: string; free: FreeMoment; timezone: string; onChoose: () => void }) {
+  const { spacing, colors } = useTheme();
+  const time = `${formatTime(free.startsAt, timezone)} – ${formatTime(free.endsAt, timezone)}`;
+  const title = t(`wishes.organizeScreen.free.${free.moment}`);
+  return (
+    <PressableScale
+      onPress={onChoose}
+      accessibilityRole="button"
+      accessibilityLabel={t('wishes.organizeScreen.freeA11y', { title, time })}
+      testID={`organize-free-${day}-${free.moment}`}>
+      <View style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}>
+        <View style={[styles.empty, { borderColor: colors.border }]}>
+          <Icon name="add" size={16} tone="secondary" />
+        </View>
+        <View style={[styles.flex, { gap: 2 }]}>
+          <Text variant="footnote" tone="secondary">
+            {time}
+          </Text>
+          <Text variant="body" tone="secondary">
+            {title}
+          </Text>
+        </View>
+        <Text variant="callout" weight="semibold" tone="primary">
+          {t('wishes.organizeScreen.choose')}
+        </Text>
+      </View>
+    </PressableScale>
+  );
+}
+
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   between: { justifyContent: 'space-between' },
   flex: { flex: 1 },
+  empty: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
 });

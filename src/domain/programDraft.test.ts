@@ -250,3 +250,26 @@ describe('incontournables et « pourquoi pas »', () => {
     expect(placed[0]).toBe('Colisée');
   });
 });
+
+describe('cases vides de la proposition de séjour', () => {
+  const base = { timezone: 'Europe/Paris', events: [], weather: [] };
+
+  it('sans aucune envie : chaque journée propose matin, après-midi et soirée libres, et les deux repas', () => {
+    const draft = draftProgram({ ...base, days: ['2027-06-10', '2027-06-11'], wishes: [] });
+    for (const day of draft.days) {
+      expect(day.free.map((free) => free.moment)).toEqual(['morning', 'afternoon', 'evening']);
+      expect(day.slots.map((slot) => slot.kind)).toEqual(['meal', 'meal']);
+    }
+  });
+
+  it('un moment occupé par une envie n’est plus proposé', () => {
+    const wish = { key: 'louvre', title: 'Le Louvre', voters: 2 } as unknown as Parameters<typeof draftProgram>[0]['wishes'][number];
+    const draft = draftProgram({ ...base, days: ['2027-06-10'], wishes: [wish] });
+    const placed = draft.days[0].slots.find((slot) => slot.kind === 'wish');
+    expect(placed).toBeDefined();
+    expect(draft.days[0].free).toHaveLength(2);
+    for (const free of draft.days[0].free) {
+      expect(placed && placed.startsAt < free.endsAt && free.startsAt < placed.endsAt).toBe(false);
+    }
+  });
+});

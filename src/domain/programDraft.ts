@@ -124,10 +124,19 @@ export type DraftSlot =
   | { kind: 'meal'; day: ISODate; startsAt: string; endsAt: string; meal: MealKind; wish: DraftWish | null }
   | { kind: 'event'; day: ISODate; startsAt: string; endsAt: string; event: FixedEvent };
 
+/** Un moment de la journée où rien n'est prévu : une case vide à remplir (ou à laisser libre). */
+export interface FreeMoment {
+  moment: WishMoment;
+  startsAt: string;
+  endsAt: string;
+}
+
 export interface DraftDay {
   day: ISODate;
   weather: DayWeather | null;
   slots: DraftSlot[];
+  /** Matin, après-midi ou soir sans envie ni événement (jamais avant l'arrivée ni après le départ). */
+  free: FreeMoment[];
 }
 
 export interface ProgramDraft {
@@ -173,6 +182,21 @@ function findStart(state: DayState, range: { start: number; end: number }, minut
     if (isFree(state, start, start + minutes * MINUTE)) return start;
   }
   return null;
+}
+
+/** Les moments de la journée restés vides : aucune envie ni événement n'y tombe, et une heure y est libre. */
+function freeMoments(state: DayState, tz: TimeZone): FreeMoment[] {
+  const out: FreeMoment[] = [];
+  for (const moment of Object.keys(WINDOWS) as Window[]) {
+    const range = WINDOWS[moment];
+    const start = Date.parse(slotInstant(state.day, range.start, tz));
+    const end = Date.parse(slotInstant(state.day, range.end, tz));
+    if (Number.isNaN(start) || Number.isNaN(end)) continue;
+    const taken = state.slots.some((slot) => slot.kind !== 'meal' && Date.parse(slot.startsAt) < end && start < Date.parse(slot.endsAt));
+    if (taken || findStart(state, range, 60, tz) === null) continue;
+    out.push({ moment, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString() });
+  }
+  return out;
 }
 
 function centroid(points: readonly GeoPoint[]): GeoPoint | null {
@@ -356,6 +380,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       day: state.day,
       weather: state.weather,
       slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+      free: freeMoments(state, tz),
     })),
     leftOver,
     clashes,
