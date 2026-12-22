@@ -1,0 +1,1011 @@
+{
+ "key": "athens",
+ "name": "Athènes",
+ "aliases": [
+  "athenes",
+  "athens",
+  "athina"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  37.9667,
+  23.7167
+ ],
+ "wikidata": "Q1524",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q10288",
+   "name": "Parthénon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97153,
+   "lon": 23.7266,
+   "langs": 135,
+   "stars": 5,
+   "type": "temple grec | site archéologique de la grèce antique | édifice religieux en ruines",
+   "wikidataDescription": "ancien temple de l'Acropole d'Athènes, Grèce",
+   "frwiki": "Parthénon",
+   "image": "The Parthenon in Athens.jpg",
+   "description": "Le Parthénon — grec ancien : Ὁ Παρθενών / Parthenṓn, littéralement « la salle ou la demeure des vierges » — est un trésor grec, situé sur l'acropole d'Athènes, destiné à la conservation d'une sculpture de la déesse Athéna, que les Athéniens considéraient…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q202487",
+   "name": "Aréopage",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 37.97222,
+   "lon": 23.72361,
+   "langs": 55,
+   "stars": 4,
+   "type": "colline | formation rocheuse",
+   "wikidataDescription": "colline athénienne puis par métonymie le conseil qui y siégeait et par hommage la cour de cassation grecque",
+   "frwiki": "Aréopage",
+   "image": "Areopagus from the Acropolis.jpg",
+   "description": "L’Aréopage est le « roc d'Arès » à Athènes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q242741",
+   "name": "Érechthéion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97208,
+   "lon": 23.72653,
+   "langs": 49,
+   "stars": 3,
+   "type": "temple grec | site archéologique | ruine",
+   "wikidataDescription": "ancien temple grec d’ordre ionique situé sur l'acropole d'Athènes",
+   "frwiki": "Érechthéion",
+   "image": "Erechtheion Acropolis Athens.jpg",
+   "description": "L’Érechthéion est un ancien temple grec d’ordre ionique situé sur l'acropole d'Athènes, au nord du Parthénon. C’est le dernier monument érigé sur l’Acropole, la célèbre colline, avant la fin du Ve siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q208811",
+   "name": "Stade panathénaïque",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 37.96833,
+   "lon": 23.74111,
+   "langs": 46,
+   "stars": 3,
+   "type": "stade antique grec | stade multifonction | monument | stade olympique | terrain de jeu | stade à places assises",
+   "wikidataDescription": "stade antique d’Athènes, Grèce",
+   "frwiki": "Stade panathénaïque",
+   "image": "GR-athen-panathinaiko-stadion.jpg",
+   "description": "Le Stade panathénaïque est un stade antique d’Athènes, rénové pour les premiers Jeux olympiques de l’ère moderne, en 1896. Son nom usuel en grec, Καλλιμάρμαρο / Kallimármaro (« d’un beau marbre »), fait référence au marbre dont il est revêtu.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q384813",
+   "name": "Temple d'Athéna Nikè",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.9715,
+   "lon": 23.7249,
+   "langs": 42,
+   "stars": 3,
+   "type": "temple grec | site archéologique",
+   "wikidataDescription": "temple érigé au Ve siècle av. J.-C. sur l'Acropole d'Athènes, en l'honneur de la déesse de la victoire, Athéna",
+   "frwiki": "Temple d'Athéna Nikè",
+   "image": "Temple of Athena Nikè from Propylaea, Acropolis, Athens, Greece.jpg",
+   "description": "Le temple d'Athéna Nikè (grec moderne : Ναός Αθηνάς Νίκης) est un temple grec ionique amphiprostyle tétrastyle qui se dresse sur le bord sud-ouest du plateau de l'acropole au-dessus du bastion escarpé et adjacent aux Propylées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637187",
+   "name": "Musée national archéologique d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.98917,
+   "lon": 23.73222,
+   "langs": 41,
+   "stars": 3,
+   "type": "musée national | musée archéologique",
+   "wikidataDescription": "musée archéologique de Grèce, situé à Athènes",
+   "frwiki": "Musée archéologique national d'Athènes",
+   "image": "Archäologisches Nationalmuseum Athen.jpg",
+   "description": "Le Musée archéologique national d’Athènes (en grec moderne : Εθνικό Αρχαιολογικό Μουσείο) est le principal musée archéologique de Grèce. Il possède l’une des plus vastes collections d’antiquités grecques au monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1123019",
+   "name": "Olympiéion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.96937,
+   "lon": 23.73308,
+   "langs": 38,
+   "stars": 3,
+   "type": "temple grec | site archéologique | ruine",
+   "wikidataDescription": "temple grec situé au pied de l’Acropole d'Athènes",
+   "frwiki": "Olympiéion (Athènes)",
+   "image": "Temple of Olympian Zeus Athens Greece 1.jpg",
+   "description": "L’Olympiéion (grec ancien : Ὀλυμπιεῖον), ou temple de Zeus olympien (grec ancien : Ναὸς τοῦ Ὀλυμπίου Διός), est un vaste temple d'ordre corinthien à Athènes, dont il reste aujourd’hui quinze colonnes. Sa construction débute au VIe siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q756824",
+   "name": "Héphaïstéion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97562,
+   "lon": 23.72139,
+   "langs": 37,
+   "stars": 3,
+   "type": "temple grec | site archéologique",
+   "wikidataDescription": "ancien temple grec au centre d'Athènes , Grèce",
+   "frwiki": "Héphaïstéion",
+   "image": "Greece-0176 (2215880732).jpg",
+   "description": "Le temple d'Héphaïstos et Athéna Ergané, également connu sous le nom d'Héphaïstéion (grec moderne : Ηφαιστείον) ou — à tort — de Théséion (grec moderne : Θησείον), est un temple dorique périptère hexastyle, situé au nord-ouest de l'agora d'Athènes, en haut…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1357713",
+   "name": "Lycabette",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 37.98306,
+   "lon": 23.74694,
+   "langs": 37,
+   "stars": 3,
+   "type": "montagne | colline",
+   "wikidataDescription": "colline et quartier d'Athènes",
+   "frwiki": "Lycabette",
+   "image": "Mount Lycabettus from the Areopagus on June 7, 2020.jpg",
+   "description": "Le Lycabette ou Lykavittós est une colline de l'Attique appartenant à la chaîne du Pentélique, située à Athènes. La colline a donné son nom au quartier de Lykavittós, qui constitue une sous-partie informelle des quartiers de Kolonáki et Neápoli.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q421084",
+   "name": "Musée de l'Acropole d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.96842,
+   "lon": 23.72847,
+   "langs": 37,
+   "stars": 3,
+   "type": "musée archéologique | musée",
+   "wikidataDescription": "musée à Athènes, Grèce",
+   "frwiki": "Musée de l'Acropole d'Athènes",
+   "image": "View of the Acropolis Museum from the Acropolis in Athens.jpg",
+   "description": "Le musée de l'Acropole d'Athènes (en grec moderne : Μουσείο Ακρόπολης) est l'un des principaux musées archéologiques d'Athènes en Grèce. Il dépend du ministère de la Culture grec (premier Éphorat des antiquités préhistoriques et classiques).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q395367",
+   "name": "Agora d'Athènes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.975,
+   "lon": 23.7225,
+   "langs": 35,
+   "stars": 3,
+   "type": "site archéologique | site archéologique de céramique sigillée",
+   "wikidataDescription": "place principale de la ville d'Athènes antique",
+   "frwiki": "Agora d'Athènes",
+   "image": "AncientAgoraofAthensColour.jpg",
+   "description": "L’Agora d'Athènes, ou agora classique, est une ancienne place publique d'Athènes située au pied de la butte de Colonos Agoraios. Créée au VIe siècle av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q372717",
+   "name": "Tour des Vents",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97418,
+   "lon": 23.727,
+   "langs": 35,
+   "stars": 3,
+   "type": "horloge hydraulique | girouette | cadran solaire | tour horloge",
+   "wikidataDescription": "horloge hydraulique antique monumentale d’Athènes",
+   "frwiki": "Tour des Vents",
+   "image": "Το Ωρολόγιον του Ανδρονίκου Κυρρήστου στις 16 Σεπτεμβρίου 2019.jpg",
+   "description": "La tour des Vents, appelée aussi horloge d'Andronicos, est une horloge hydraulique antique monumentale d’Athènes, située sur l'agora romaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1137997",
+   "name": "Place Sýntagma",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97556,
+   "lon": 23.73472,
+   "langs": 34,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place au centre d'Athènes, Grèce",
+   "frwiki": "Place Sýntagma",
+   "image": "Πλατεία Συντάγματος 6386.jpg",
+   "description": "La place Sýntagma est une des places réputées au centre d’Athènes, en Grèce. Elle se situe face à l'actuel bâtiment du Parlement grec (anciennement place du Vieux Palais). La place est étroitement liée à l'histoire athénienne et grecque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1328165",
+   "name": "Odéon d'Hérode Atticus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97084,
+   "lon": 23.72452,
+   "langs": 33,
+   "stars": 3,
+   "type": "odéon | site archéologique",
+   "wikidataDescription": "bâtiment d'Attique, en Grèce",
+   "frwiki": "Odéon d'Hérode Atticus",
+   "image": "Wall Theatre Herodes Atticus Acropolis Athens Greece.jpg",
+   "description": "L’odéon d’Hérode Atticus, ou théâtre d’Hérode Atticus, est un théâtre romain construit au pied de l’acropole d’Athènes entre 160 et 174, par Hérode Atticus, en mémoire de sa femme Régilla, morte en l'an 160.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1227044",
+   "name": "Théâtre de Dionysos",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 37.9704,
+   "lon": 23.72778,
+   "langs": 33,
+   "stars": 3,
+   "type": "théâtre grec | site archéologique",
+   "wikidataDescription": "monument à proximité de l'acropole d'Athènes, Attique, en Grèce",
+   "frwiki": "Théâtre de Dionysos",
+   "image": "Theatre of Dionysus 1.jpg",
+   "description": "Le théâtre de Dionysos (grec moderne : Θέατρο του Διονύσου) à Athènes est un des théâtres de la Grèce antique ; il est considéré comme le premier théâtre du monde, berceau du théâtre grec antique et de la tragédie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1455447",
+   "name": "Bibliothèque d'Hadrien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97556,
+   "lon": 23.72611,
+   "langs": 28,
+   "stars": 2,
+   "type": "bâtiment | site archéologique | bibliothèque",
+   "wikidataDescription": "bibliothèque à Athènes, IIe siècle",
+   "frwiki": "Bibliothèque d'Hadrien",
+   "image": "Βιβλιοθήκη Αδριανού 4165.jpg",
+   "description": "La bibliothèque d'Hadrien, parfois appelée « bibliothèque aux cent colonnes », était un grand bâtiment situé sur l'agora romaine de l'Athènes antique, dont il subsiste aujourd'hui d'imposantes ruines.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1125096",
+   "name": "Pnyx",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 37.97167,
+   "lon": 23.71944,
+   "langs": 28,
+   "stars": 2,
+   "type": "colline | site archéologique",
+   "wikidataDescription": "colline à Athènes",
+   "frwiki": "Pnyx",
+   "image": "Pnyx-berg2.png",
+   "description": "La Pnyx est une colline du centre d’Athènes, située à l'ouest de l'Acropole et surplombant l'ancienne Agora. Elle est entourée par la colline des Nymphes et celle des Muses.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q816669",
+   "name": "Musée Benáki",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 37.97594,
+   "lon": 23.74041,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée d'art | musée | bibliothèque",
+   "wikidataDescription": "musée à Athènes",
+   "frwiki": "Musée Benaki",
+   "image": "Benaki Museum Athens.JPG",
+   "description": "Le musée Benáki (en grec moderne : Μουσείο Μπενάκη) est un musée d'art et d'histoire de la Grèce fondé à Athènes par Antónis Benákis en 1930.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1263335",
+   "name": "Stoa d'Attale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97513,
+   "lon": 23.72421,
+   "langs": 27,
+   "stars": 2,
+   "type": "stoa",
+   "wikidataDescription": "bâtiment de l'agora d'Athènes",
+   "frwiki": "Stoa d'Attale",
+   "image": "Stoa of Attalos at the Ancient Agora of Athens 2.jpg",
+   "description": "La stoa d'Attale (en grec moderne : Στοά του Αττάλου) est un portique hellénistique situé dans la partie orientale de l'agora d'Athènes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q981372",
+   "name": "Cathédrale de l’Annonciation",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.97528,
+   "lon": 23.73,
+   "langs": 26,
+   "stars": 2,
+   "type": "cathédrale orthodoxe",
+   "wikidataDescription": "église d'Athènes, Attique, en Grèce",
+   "frwiki": "Cathédrale de l'Annonciation d'Athènes",
+   "image": "Μητρόπολη Αθηνών 3321.jpg",
+   "description": "La cathédrale métropolitaine d’Athènes ou cathédrale de l’Annonciation (grec moderne : Καθεδρικός Ναός Ευαγγελισμού της Θεοτόκου) est l’église orthodoxe cathédrale de l’archevêque d’Athènes et primat de toute la Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1160691",
+   "name": "Monument de Lysicrate",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97108,
+   "lon": 23.72995,
+   "langs": 25,
+   "stars": 2,
+   "type": "monument chorégique | site archéologique",
+   "wikidataDescription": "",
+   "frwiki": "Monument de Lysicrate",
+   "image": "Choragic Monument of Lysicrates.jpg",
+   "description": "Le Monument de Lysicrate est un édifice chorégique élevé à Athènes, près de l'acropole, par le chorège Lysicrate en -335/-334, sous l'archontat d'Euainétos, pour commémorer un premier prix qu'il avait remporté cette année-là au théâtre de Dionysos avec un…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q646284",
+   "name": "Jardin national d’Athènes",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 37.97417,
+   "lon": 23.73833,
+   "langs": 22,
+   "stars": 2,
+   "type": "parc | parc de loisirs",
+   "wikidataDescription": "",
+   "frwiki": "Jardin national d'Athènes",
+   "image": "20140410 60 Athens National Gardens (13824726745).jpg",
+   "description": "Le jardin national d'Athènes (en grec moderne : Εθνικός Κήπος), également appelé le jardin Amalia, auparavant connu sous le nom de jardin royal d'Athènes, est un parc public de 15,4 ha situé au cœur de la capitale grecque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1230253",
+   "name": "Musée d'art cycladique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 37.9757,
+   "lon": 23.74227,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée d'art | musée archéologique",
+   "wikidataDescription": "musée à Athènes",
+   "frwiki": "Musée d'Art cycladique",
+   "image": "Cycladic female figurine 2.jpg",
+   "description": "Le musée d'Art cycladique, en grec moderne : Μουσείο Κυκλαδικής Τέχνης, dit parfois « musée d'art Goulandrís », est un musée d'Athènes. Il abrite une importante collection d'objets du IIIe millénaire av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1018775",
+   "name": "Musée byzantin et chrétien d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.97507,
+   "lon": 23.74452,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "important musée de Grèce pour l'art de l'Antiquité tardive ainsi que du Moyen Âge byzantin et post-byzantin",
+   "frwiki": "Musée byzantin et chrétien d'Athènes",
+   "image": "BCMA Villa Ilissia.jpg",
+   "description": "Le musée byzantin et chrétien d'Athènes (en grec moderne : Βυζαντινό και Χριστιανικό Μουσείο) est le principal musée athénien, et l'un des plus importants de Grèce, pour les collections d'art de l'Antiquité tardive et du Moyen Âge byzantin et post-byzantin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q822101",
+   "name": "Musée d'histoire nationale d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.9775,
+   "lon": 23.73278,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "musée à Athènes",
+   "frwiki": "Musée d'histoire nationale d'Athènes",
+   "image": "Old Parliament Athens.JPG",
+   "description": "Le musée d'histoire nationale d'Athènes (en grec moderne : Εθνικό Ιστορικό Μουσείο) est un musée centré sur l'histoire de la Grèce de la prise de Constantinople par les Turcs en 1453 à la Seconde Guerre mondiale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q658339",
+   "name": "Musée numismatique d’Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.9778,
+   "lon": 23.7354,
+   "langs": 19,
+   "stars": 2,
+   "type": "numismatic museum | musée",
+   "wikidataDescription": "musée à Athènes, Grèce",
+   "frwiki": "Musée numismatique d'Athènes",
+   "image": "Ιλίου Μέλαθρον 6649.jpg",
+   "description": "Le musée numismatique d’Athènes (en grec moderne : Νομισματικό Μουσείο Αθηνών) se situe dans l’ancienne maison de Heinrich Schliemann, l'Ilíou Mélathron (Ιλίου Μέλαθρον, « le palais d'Ilion »), qui fut dessinée par l’architecte allemand Ernst Ziller.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1167467",
+   "name": "Pinacothèque nationale d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 37.98672,
+   "lon": 23.77825,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée d'art | musée national | pinacothèque",
+   "wikidataDescription": "musée d'art à Athènes",
+   "frwiki": "Pinacothèque nationale d'Athènes",
+   "image": "National Art Gallery building in Athens.jpg",
+   "description": "La pinacothèque nationale d’Athènes (en grec moderne : Εθνική Πινακοθήκη), officiellement pinacothèque nationale - musée Aléxandros Soútzos (Εθνική Πινακοθήκη-Μουσείο Αλεξάνδρου Σούτζου), située dans le quartier Pangráti de la capitale grecque, abrite les…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2615369",
+   "name": "Église des Saints-Apôtres",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.97408,
+   "lon": 23.72392,
+   "langs": 18,
+   "stars": 2,
+   "type": "église | église orthodoxe",
+   "wikidataDescription": "église de la municipalité d'Athènes, Attique, en Grèce",
+   "frwiki": "Église des Saints-Apôtres d'Athènes",
+   "image": "Attica 06-13 Athens 21 View from Acropolis Hill - Agia Apostoli.jpg",
+   "description": "L’église des Saints-Apôtres, également connue sous le nom de Saints-Apôtres de Soláki (grec moderne : Άγιοι Απόστολοι Σολάκη), est située dans l'ancienne agora d'Athènes, en Grèce, à côté de la stoa d'Attale, et peut être datée de la fin du Xe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q651638",
+   "name": "Georgios Averoff",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.93373,
+   "lon": 23.68385,
+   "langs": 17,
+   "stars": 2,
+   "type": "croiseur cuirassé | musée maritime | navire musée | navire préservé",
+   "wikidataDescription": "navire de guerre",
+   "frwiki": "Georgios Averoff (croiseur)",
+   "image": "Averof Today2.jpg",
+   "description": "Le Georgios Averoff est un croiseur cuirassé de classe Pisa de la marine royale grecque qui a servi comme navire amiral durant la première moitié du XXe siècle. Il est le seul navire de ce type existant encore.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1728667",
+   "name": "Église de la Panagía Kapnikaréa",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.97637,
+   "lon": 23.7286,
+   "langs": 17,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église de la municipalité d'Athènes, Attique, en Grèce",
+   "frwiki": "Église de la Panagía Kapnikaréa",
+   "image": "Athen kirche.png",
+   "description": "L’église de la Panagía Kapnikaréa (grec moderne : Εκκλησία της Παναγίας Καπνικαρέας), ou simplement Kapnikaréa (Καπνικαρέα), est un édifice byzantin du troisième quart du XIe siècle situé sur la rue Ermoú, dans le centre historique d'Athènes.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q8080",
+   "name": "Jeux olympiques de 1896",
+   "langs": 97,
+   "why": "type non retenu (édition des jeux olympiques d'été | événement sportif intern)"
+  },
+  {
+   "qid": "Q131013",
+   "name": "Acropole d'Athènes",
+   "langs": 93,
+   "why": "doublon de Parthénon"
+  },
+  {
+   "qid": "Q58976",
+   "name": "Le Pirée",
+   "langs": 85,
+   "why": "type non retenu (grande ville | ville portuaire | destination touristique)"
+  },
+  {
+   "qid": "Q193093",
+   "name": "Académie de Platon",
+   "langs": 67,
+   "why": "type non retenu (école | structure architecturale | site archéologique | acad)"
+  },
+  {
+   "qid": "Q758056",
+   "name": "périphérie d'Attique",
+   "langs": 61,
+   "why": "type non retenu (périphérie de la grèce)"
+  },
+  {
+   "qid": "Q10152",
+   "name": "Concours Eurovision de la chanson 2006",
+   "langs": 56,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
+   "qid": "Q547867",
+   "name": "Université nationale et capodistrienne d'Athènes",
+   "langs": 52,
+   "why": "type non retenu (université)"
+  },
+  {
+   "qid": "Q652895",
+   "name": "Peristéri",
+   "langs": 44,
+   "why": "type non retenu (grande ville)"
+  },
+  {
+   "qid": "Q478518",
+   "name": "Kallithéa",
+   "langs": 43,
+   "why": "type non retenu (ville | grande ville | banlieue)"
+  },
+  {
+   "qid": "Q1467610",
+   "name": "bibliothèque nationale de Grèce",
+   "langs": 39,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque)"
+  },
+  {
+   "qid": "Q275136",
+   "name": "propylée",
+   "langs": 37,
+   "why": "type non retenu (classe de deuxième ordre)"
+  },
+  {
+   "qid": "Q840654",
+   "name": "Jeux paralympiques d'été de 2004",
+   "langs": 34,
+   "why": "type non retenu (jeux paralympiques d'été | édition d'un événement sportif ré)"
+  },
+  {
+   "qid": "Q147478",
+   "name": "Zappéion",
+   "langs": 33,
+   "why": "type non retenu (palais des congrès)"
+  },
+  {
+   "qid": "Q985462",
+   "name": "Níkea",
+   "langs": 33,
+   "why": "type non retenu (ville | banlieue)"
+  },
+  {
+   "qid": "Q546634",
+   "name": "Néa Smýrni",
+   "langs": 31,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q530191",
+   "name": "Néa Ionía",
+   "langs": 30,
+   "why": "type non retenu (ville)"
+  },
+  {
+   "qid": "Q1232266",
+   "name": "Hymette",
+   "langs": 30,
+   "why": "type non retenu (montagne | chaîne de montagnes)"
+  },
+  {
+   "qid": "Q2070605",
+   "name": "Athéna Parthénos",
+   "langs": 30,
+   "why": "doublon de Parthénon"
+  },
+  {
+   "qid": "Q1014231",
+   "name": "Paleó Fáliro",
+   "langs": 28,
+   "why": "type non retenu (ville | banlieue)"
+  },
+  {
+   "qid": "Q659042",
+   "name": "Korydallós",
+   "langs": 28,
+   "why": "type non retenu (ville)"
+  },
+  {
+   "qid": "Q1997297",
+   "name": "Petroúpoli",
+   "langs": 28,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q1377194",
+   "name": "Agence européenne chargée de la sécurité des réseaux et de l'information",
+   "langs": 28,
+   "why": "type non retenu (agence décentralisée de l'union européenne | cve numbering a)"
+  },
+  {
+   "qid": "Q1430898",
+   "name": "aéroport international d'Hellinikon",
+   "langs": 28,
+   "why": "type non retenu (aéroport international | entité qui n'existe plus)"
+  },
+  {
+   "qid": "Q806700",
+   "name": "banque de Grèce",
+   "langs": 27,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q985455",
+   "name": "Aigáleo",
+   "langs": 27,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q933566",
+   "name": "Kaisarianí",
+   "langs": 27,
+   "why": "type non retenu (établissement humain | banlieue)"
+  },
+  {
+   "qid": "Q204361",
+   "name": "Ágios Dimítrios",
+   "langs": 27,
+   "why": "type non retenu (petite ville)"
+  },
+  {
+   "qid": "Q556471",
+   "name": "Ílion",
+   "langs": 27,
+   "why": "type non retenu (aire urbaine | établissement humain)"
+  },
+  {
+   "qid": "Q1996519",
+   "name": "Agía Varvára",
+   "langs": 27,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q755221",
+   "name": "statue d'Athéna Promachos",
+   "langs": 26,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q683555",
+   "name": "Výronas",
+   "langs": 26,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q1247938",
+   "name": "dème d'Álimos",
+   "langs": 26,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q218375",
+   "name": "Zográfou",
+   "langs": 26,
+   "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q1997239",
+   "name": "Héliopolis",
+   "langs": 25,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q955459",
+   "name": "Galátsi",
+   "langs": 25,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q755341",
+   "name": "Bourse d'Athènes",
+   "langs": 25,
+   "why": "doublon de Musée national archéologique d'Athènes"
+  },
+  {
+   "qid": "Q1231816",
+   "name": "Pláka",
+   "langs": 23,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q82310",
+   "name": "Port autonome du Pirée",
+   "langs": 23,
+   "why": "type non retenu (port maritime | autorité portuaire)"
+  },
+  {
+   "qid": "Q2708287",
+   "name": "dème de Filothéi-Psychikó",
+   "langs": 22,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q1816028",
+   "name": "Banque nationale de Grèce",
+   "langs": 22,
+   "why": "type non retenu (banque | société anonyme avec appel public à l'épargne | ent)"
+  },
+  {
+   "qid": "Q1573003",
+   "name": "Dieu de l'Artémision",
+   "langs": 22,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q531602",
+   "name": "Exárcheia",
+   "langs": 21,
+   "why": "type non retenu (quartier | communauté intentionnelle)"
+  },
+  {
+   "qid": "Q15958739",
+   "name": "Mosquée Tzistarakis",
+   "langs": 20,
+   "why": "doublon de Bibliothèque d'Hadrien"
+  },
+  {
+   "qid": "Q2232240",
+   "name": "dème de Níkea-Ágios Ioánnis Rénti",
+   "langs": 19,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q731909",
+   "name": "dème de Dáfni-Ymittós",
+   "langs": 19,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q666717",
+   "name": "dème d'Ellinikó-Argyroúpoli",
+   "langs": 19,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q1673558",
+   "name": "dème de Moscháto-Távros",
+   "langs": 19,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q767716",
+   "name": "dème de Néa Filadélfia-Néa Chalkidóna",
+   "langs": 18,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q2712145",
+   "name": "Le Pirée",
+   "langs": 18,
+   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  },
+  {
+   "qid": "Q5445954",
+   "name": "Mosquée Fethiyé",
+   "langs": 18,
+   "why": "doublon de Tour des Vents"
+  },
+  {
+   "qid": "Q1133291",
+   "name": "Port de Zéa",
+   "langs": 17,
+   "why": "type non retenu (port)"
+  },
+  {
+   "qid": "Q3511631",
+   "name": "Sýntagma",
+   "langs": 17,
+   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  },
+  {
+   "qid": "Q1628075",
+   "name": "Cathédrale Saint-Denys-l'Aréopagite d'Athènes",
+   "langs": 17,
+   "why": "doublon de Musée d'histoire nationale d'Athènes"
+  },
+  {
+   "qid": "Q760023",
+   "name": "coup de Goudi",
+   "langs": 16,
+   "why": "type non retenu (coup d'état)"
+  },
+  {
+   "qid": "Q683988",
+   "name": "ancien temple d'Athéna",
+   "langs": 16,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q3125291",
+   "name": "ministère des Affaires étrangères de la République hellénique de la Grèce",
+   "langs": 16,
+   "why": "type non retenu (ministère des affaires étrangères | agence publique | minist)"
+  },
+  {
+   "qid": "Q1353735",
+   "name": "Éridanos",
+   "langs": 16,
+   "why": "type non retenu (fleuve ou rivière)"
+  },
+  {
+   "qid": "Q534927",
+   "name": "Phalère",
+   "langs": 15,
+   "why": "type non retenu (dème)"
+  },
+  {
+   "qid": "Q2630496",
+   "name": "Omónia",
+   "langs": 15,
+   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  },
+  {
+   "qid": "Q2606039",
+   "name": "ministère de la Défense nationale de la Grèce",
+   "langs": 15,
+   "why": "type non retenu (ministère de la défense | ministry of greece)"
+  },
+  {
+   "qid": "Q428990",
+   "name": "Monastiráki",
+   "langs": 15,
+   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  },
+  {
+   "qid": "Q1779602",
+   "name": "Kolonáki",
+   "langs": 14,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q2984896",
+   "name": "Thiseio",
+   "langs": 12,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q1224979",
+   "name": "dème des Athéniens",
+   "langs": 12,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q16331895",
+   "name": "ministère de la Culture",
+   "langs": 12,
+   "why": "type non retenu (ministère de la culture | ministry of greece)"
+  },
+  {
+   "qid": "Q2617402",
+   "name": "Ambelόkipi",
+   "langs": 12,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q920064",
+   "name": "British School at Athens",
+   "langs": 12,
+   "why": "type non retenu (institution de formation | institut de recherche | organisat)"
+  },
+  {
+   "qid": "Q1992168",
+   "name": "Fáliro",
+   "langs": 12,
+   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  }
+ ]
+}

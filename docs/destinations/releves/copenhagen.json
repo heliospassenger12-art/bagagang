@@ -1,0 +1,1083 @@
+{
+ "key": "copenhagen",
+ "name": "Copenhague",
+ "aliases": [
+  "copenhague",
+  "copenhagen",
+  "kobenhavn"
+ ],
+ "tz": "Europe/Copenhagen",
+ "center": [
+  55.69,
+  12.586
+ ],
+ "wikidata": "Q1748",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q33003",
+   "name": "Parken Stadium",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 55.70247,
+   "lon": 12.5722,
+   "langs": 51,
+   "stars": 3,
+   "type": "stade de football | stade",
+   "wikidataDescription": "stade de football situé à Copenhague, Danemark",
+   "frwiki": "Parken Stadium",
+   "image": "Denmark copenhagen parken stadium.jpg",
+   "description": "Le Parken (en français : le Parc) est un stade de football situé dans le quartier d'Østerbro à Copenhague (Danemark).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q211053",
+   "name": "Amalienborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68403,
+   "lon": 12.59333,
+   "langs": 44,
+   "stars": 3,
+   "type": "palais royal | bâtiment de musée",
+   "wikidataDescription": "palais et résidence officielle des souverains danois",
+   "frwiki": "Amalienborg",
+   "image": "Amalienborg panorama juli 2013.jpg",
+   "description": "Amalienborg est la résidence d'hiver de la famille royale danoise située à Copenhague, au Danemark. Elle se compose de quatre palais aux façades néo-classiques identiques et aux intérieurs de style rococo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q110289",
+   "name": "Jardins de Tivoli",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 55.67361,
+   "lon": 12.56833,
+   "langs": 39,
+   "stars": 3,
+   "type": "parc d'attractions | pleasure garden",
+   "wikidataDescription": "parc d'attractions situé à Copenhague, au Danemark",
+   "frwiki": "Jardins de Tivoli",
+   "image": "CopenhagenTivoliEntrance.jpg",
+   "description": "Les jardins de Tivoli (en danois : Københavns Tivoli) sont une des attractions majeures au centre actuel de Copenhague, au Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q940733",
+   "name": "Palais de Christiansborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.67583,
+   "lon": 12.57889,
+   "langs": 39,
+   "stars": 3,
+   "type": "palais | bâtiment administratif public",
+   "wikidataDescription": "palais royal et bâtiment gouvernemental situé au centre de Copenhague sur l'île de Slotsholmen, Danemark",
+   "frwiki": "Christiansborg",
+   "image": "Christiansborg Slot.jpg",
+   "description": "Le château de Christiansborg (en danois : Christiansborg Slot) est un palais royal et bâtiment gouvernemental situé sur l'île de Slotsholmen au centre de Copenhague. C'est le siège du Parlement danois (le Folketing), du ministère d'État et de la Cour suprême.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q206101",
+   "name": "Château de Rosenborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68566,
+   "lon": 12.57748,
+   "langs": 38,
+   "stars": 3,
+   "type": "palais | musée",
+   "wikidataDescription": "bâtiment de la commune de Copenhague, Danemark",
+   "frwiki": "Château de Rosenborg",
+   "image": "Rosenborg Castle Copenhagen 1.jpg",
+   "description": "Le château de Rosenborg (Rosenborg slot) se trouve au centre de la capitale danoise Copenhague.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q648166",
+   "name": "Musée national du Danemark",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 55.67472,
+   "lon": 12.57472,
+   "langs": 33,
+   "stars": 3,
+   "type": "musée national |  | musée de culture",
+   "wikidataDescription": "musée à Copenhague",
+   "frwiki": "Musée national du Danemark",
+   "image": "Nationalmuseet kbh.jpg",
+   "description": "Le Musée national du Danemark (en danois : Nationalmuseet) est un musée de préhistoire, d'archéologie et d'histoire du Danemark situé au centre de Copenhague, capitale du Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1140507",
+   "name": "Ny Carlsberg Glyptotek",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.6725,
+   "lon": 12.57194,
+   "langs": 31,
+   "stars": 3,
+   "type": "glyptothèque",
+   "wikidataDescription": "Glyptothèque de Carlsberg",
+   "frwiki": "Ny Carlsberg Glyptotek",
+   "image": "Main entrance, Ny Carlsberg Glyptotek.jpg",
+   "description": "La Ny Carlsberg Glyptotek en français : « Glyptothèque Ny Carlsberg », est un musée de Copenhague, la capitale du Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q650849",
+   "name": "Église de Grundtvig",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.71658,
+   "lon": 12.53361,
+   "langs": 29,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église de la commune de Copenhague, Danemark",
+   "frwiki": "Église de Grundtvig",
+   "image": "Grundtvigs Kirke Copenhagen.jpg",
+   "description": "L'église de Grundtvig, située dans le quartier de Bispebjerg, à Copenhague, Danemark, est, grâce à son aspect insolite, un des édifices religieux les plus connus de la ville et un des rares exemples d'églises de style expressionniste.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1140534",
+   "name": "Rundetårn",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 55.68137,
+   "lon": 12.57579,
+   "langs": 28,
+   "stars": 2,
+   "type": "tour d'observation | musée | observatoire astronomique",
+   "wikidataDescription": "tour du XVIIe siècle située dans le centre de Copenhague, au Danemark",
+   "frwiki": "Rundetårn",
+   "image": "Copenhagen - Rundetårn - 2013.jpg",
+   "description": "Rundetårn (ou Rundetaarn, littéralement « la tour ronde ») est une tour du XVIIe siècle à Copenhague au Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1321231",
+   "name": "Marmorkirken",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.685,
+   "lon": 12.58944,
+   "langs": 25,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "bâtiment de la commune de Copenhague, Danemark",
+   "frwiki": "Marmorkirken",
+   "image": "Frederik's Church, Copenhagen, 20220617 0853 6680.jpg",
+   "description": "La Marmorkirken (Église de marbre en danois, officiellement : Frederiks Kirke, Église de Frédéric) est une église située dans le quartier de Frederiksstaden à Copenhague au Danemark. L'église possède un dôme de 31 mètres de diamètre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1992413",
+   "name": "Musée Thorvaldsen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 55.67669,
+   "lon": 12.57827,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée sur un artiste",
+   "wikidataDescription": "",
+   "frwiki": "Musée Thorvaldsen",
+   "image": "Thorvaldsens Museum back 01.jpg",
+   "description": "Le musée Thorvaldsen est un musée de Copenhague, Danemark, consacré à l'œuvre du sculpteur danois néoclassique Bertel Thorvaldsen, qui vécut et travailla à Rome la majeure partie de sa vie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1451811",
+   "name": "Cathédrale Notre-Dame de Copenhague",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.67933,
+   "lon": 12.5725,
+   "langs": 22,
+   "stars": 2,
+   "type": "cathédrale luthérienne",
+   "wikidataDescription": "église de la commune de Copenhague, Danemark",
+   "frwiki": "Cathédrale Notre-Dame de Copenhague",
+   "image": "Rundetårn view 2 new version.jpg",
+   "description": "La cathédrale Notre-Dame de Copenhague (en danois Københavns Domkirke mais aussi Vor Frue Kirke ou Frue Kirke) est la principale église luthérienne de Copenhague, la capitale du Danemark. C’est le siège du diocèse de la ville depuis 1924.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q29157",
+   "name": "Église Notre-Sauveur",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.67278,
+   "lon": 12.59389,
+   "langs": 22,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église baroque à Copenhague",
+   "frwiki": "Église de Notre-Sauveur de Copenhague",
+   "image": "Copenhagen - Church of Our Saviour - 2013.jpg",
+   "description": "L'église de Notre-Sauveur (en danois: Vor Frelsers Kirke) est une église baroque de Copenhague, au Danemark, dans le quartier de Christianshavn.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220057",
+   "name": "Zoo de Copenhague",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 55.67278,
+   "lon": 12.52139,
+   "langs": 21,
+   "stars": 2,
+   "type": "parc zoologique | destination touristique",
+   "wikidataDescription": "parc zoologique danois",
+   "frwiki": "Zoo de Copenhague",
+   "image": "Copenhagen Zoo Tower and camel.jpg",
+   "description": "Le zoo de Copenhague (danois : København Zoo) est un parc zoologique danois situé dans la municipalité de Frederiksberg, enclavée au sein de la capitale, Copenhague.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q742670",
+   "name": "Cimetière Assistens",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.69111,
+   "lon": 12.54889,
+   "langs": 20,
+   "stars": 2,
+   "type": "cimetière",
+   "wikidataDescription": "cimetière de la commune de Copenhague, Danemark",
+   "frwiki": "Cimetière Assistens",
+   "image": "Assistens Kirkegård 1.jpg",
+   "description": "Le cimetière Assistens (danois : Assistens Kirkegård) est situé dans un large parc du quartier Nørrebro de Copenhague, au Danemark. Établi en 1760, c'est un des plus grands cimetières de la capitale avec le cimetière Vestre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q221812",
+   "name": "Kastellet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.69161,
+   "lon": 12.59357,
+   "langs": 20,
+   "stars": 2,
+   "type": "citadelle | fortification bastionnée",
+   "wikidataDescription": "bâtiment de la commune de Copenhague, au Danemark",
+   "frwiki": "Kastellet",
+   "image": "Kastellet Norgesporten Copenhagen.jpg",
+   "description": "Le Kastellet est une citadelle de Copenhague, la capitale du Danemark. Il s'agit de l'une des forteresses les mieux conservées de l'Europe du Nord. Construite par Christian IV de Danemark, elle faisait partie de la ligne de défense du nord de Copenhague.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665954",
+   "name": "Palais de Frederiksberg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.67167,
+   "lon": 12.525,
+   "langs": 19,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "",
+   "frwiki": "Palais de Frederiksberg",
+   "image": "Frederiksberg Palace in Frederiksberg, Denmark, 20220617 1624 6907.jpg",
+   "description": "La palais de Frederiksberg (Frederiksberg Slot en danois) est un ancien palais royal situé à Copenhague au Danemark, construit en 1703 sur un projet des architectes Ernst Brandenburger, puis pour les extensions Johan Conrad Ernst et Lauritz de Thurah.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q892711",
+   "name": "Jardin botanique de Copenhague",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.68694,
+   "lon": 12.57389,
+   "langs": 18,
+   "stars": 2,
+   "type": "jardin botanique",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Copenhague",
+   "image": "Botanisk have drivhus 1.jpg",
+   "description": "Le jardin botanique de Copenhague (Botanisk have) est un jardin botanique situé au Danemark à Copenhague. Il dépend du Muséum d'histoire naturelle du Danemark, qui est une filiale de l'université de Copenhague, et s'étend sur 10 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q952817",
+   "name": "Fontaine de Gefion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68931,
+   "lon": 12.59763,
+   "langs": 17,
+   "stars": 2,
+   "type": "fontaine | monument",
+   "wikidataDescription": "Fontaine",
+   "frwiki": "Fontaine de Gefion",
+   "image": "Gefionspringvandet, København (02).jpg",
+   "description": "La fontaine de Gefion (Gefionspringvandet) est une grande fontaine de Copenhague, au Danemark. Elle représente la déesse Gefjon sur une charrue tirée par ses quatre fils transformés en taureaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1589941",
+   "name": "Kongens Nytorv",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68028,
+   "lon": 12.58583,
+   "langs": 17,
+   "stars": 2,
+   "type": "place | rue",
+   "wikidataDescription": "place en Copenhague",
+   "frwiki": "Kongens Nytorv",
+   "image": "City Circle Line being built - Kongens Nytorv.jpg",
+   "description": "Kongens Nytorv (français : Nouvelle Place du Roi) est une place située au cœur du centre-ville historique d'Indre By à Copenhague, la capitale et plus grande ville du Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1238512",
+   "name": "Cathédrale Saint-Anschaire de Copenhague",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 55.68611,
+   "lon": 12.5925,
+   "langs": 16,
+   "stars": 2,
+   "type": "cathédrale catholique",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Anschaire de Copenhague",
+   "image": "SanktAnsgar01.jpg",
+   "description": "La cathédrale Saint-Anschaire ou Saint-Ansgar (Sankt Ansgars Domkirke) est la cathédrale du diocèse catholique de Copenhague qui regroupe tout le royaume de Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2504988",
+   "name": "Palais Jaune",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68301,
+   "lon": 12.59272,
+   "langs": 16,
+   "stars": 2,
+   "type": "bâtiment",
+   "wikidataDescription": "",
+   "frwiki": "Palais Jaune",
+   "image": "Det Gule Palae Copenhagen.jpg",
+   "description": "Le palais Jaune de Copenhague (en danois : Det Gule Palæ) est une ancienne résidence de la famille royale de Danemark. Le palais, commandé par Frederik Bargum, est construit entre 1759 et 1764 par l’architecte français Nicolas-Henri Jardin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q452470",
+   "name": "Amager Strandpark",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 55.65764,
+   "lon": 12.63921,
+   "langs": 15,
+   "stars": 2,
+   "type": "plage | parc",
+   "wikidataDescription": "vaste plage et parc urbain côtier de Copenhague au Danemark",
+   "frwiki": "Amager Strandpark",
+   "image": "Amager Strandpark - kite surfers.jpg",
+   "description": "Amager Strandpark est une vaste plage et parc urbain côtier de Copenhague au Danemark situé à l'ouest de l'île de Amager. Il inclut 4,6 km de plage.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2178686",
+   "name": "Rådhuspladsen",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.67606,
+   "lon": 12.56883,
+   "langs": 15,
+   "stars": 2,
+   "type": "place | rue",
+   "wikidataDescription": "place au centre-ville de Copenhague, au Danemark",
+   "frwiki": "Rådhuspladsen",
+   "image": "Copenhagen Town Hall Square.jpg",
+   "description": "Rådhuspladsen (en français, place de la Mairie ou de l'Hôtel-de-Ville) est la place située devant l'hôtel de ville de Copenhague au Danemark.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1783715",
+   "name": "Salle symphonique de Copenhague",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 55.65795,
+   "lon": 12.58898,
+   "langs": 15,
+   "stars": 2,
+   "type": "bâtiment | salle de concert",
+   "wikidataDescription": "",
+   "frwiki": "Salle symphonique de Copenhague",
+   "image": "København - DR Koncerthuset (30964385486).jpg",
+   "description": "La salle symphonique de Copenhague (DR Koncerthuset en danois), située dans la partie nord de Ørestad, une nouvelle zone de développement ambitieux, est l'œuvre de l'architecte français Jean Nouvel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3466525",
+   "name": "Superkilen",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.70083,
+   "lon": 12.5427,
+   "langs": 15,
+   "stars": 2,
+   "type": "parc",
+   "wikidataDescription": "",
+   "frwiki": "Superkilen",
+   "image": "Superkilen hill-top view.jpg",
+   "description": "Superkilen est une place et un parc urbain linéaire de Copenhague dans le quartier de Nørrebro.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2982867",
+   "name": "Collection Hirschsprung",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 55.6899,
+   "lon": 12.57747,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'art | musée du land",
+   "wikidataDescription": "",
+   "frwiki": "Collection Hirschsprung",
+   "image": "Den Hirschsprungske Samling - DSC07321.JPG",
+   "description": "La collection Hirschsprung est la collection personnelle d'œuvres d'art de l'industriel danois Heinrich Hirschsprung. Propriétaire au XIXe siècle de la fabrique de tabac, A.M.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1280223",
+   "name": "Palais de Charlottenborg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 55.68028,
+   "lon": 12.5875,
+   "langs": 14,
+   "stars": 2,
+   "type": "palais",
+   "wikidataDescription": "palais urbain et résidence royale à Copenhague",
+   "frwiki": "Charlottenborg",
+   "image": "Charlottenborg København.jpg",
+   "description": "Le palais de Charlottenborg est un ancien palais urbain et ancienne résidence royale situé à Copenhague au Danemark qui abrite aujourd'hui différentes institutions nationales à caractère artistique ainsi qu'un centre d'expositions.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1898947",
+   "name": "Kongens Have",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 55.685,
+   "lon": 12.579,
+   "langs": 13,
+   "stars": 2,
+   "type": "jardin public",
+   "wikidataDescription": "",
+   "frwiki": "Kongens Have",
+   "image": "Kbh Rosenborg Slott 2.jpg",
+   "description": "Le Kongens Have est le plus vieux et le plus visité des jardins publics de la ville de Copenhague au Danemark, avec 2,5 millions de visiteurs par an.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2136395",
+   "name": "Boulevard H.C. Andersens",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 55.67463,
+   "lon": 12.57003,
+   "langs": 12,
+   "stars": 2,
+   "type": "boulevard",
+   "wikidataDescription": "boulevard à Copenhague",
+   "frwiki": "Boulevard H.C. Andersens",
+   "image": "H. C. Andersens Blvd. Tivoli.jpg",
+   "description": "Le boulevard H.C. Andersens est l'artère la plus large et la plus passante de Copenhague. Elle mesure 60 mètres de large.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q214619",
+   "name": "La Petite Sirène",
+   "langs": 82,
+   "why": "type non retenu (sculpture)"
+  },
+  {
+   "qid": "Q62623",
+   "name": "Union de Kalmar",
+   "langs": 80,
+   "why": "type non retenu (état historique | union personnelle | royaume | confédératio)"
+  },
+  {
+   "qid": "Q146165",
+   "name": "Conseil nordique",
+   "langs": 68,
+   "why": "type non retenu (organisation internationale | division politique | union sup)"
+  },
+  {
+   "qid": "Q5354210",
+   "name": "Concours Eurovision de la chanson 2014",
+   "langs": 64,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
+   "qid": "Q62651",
+   "name": "royaume de Danemark et de Norvège",
+   "langs": 62,
+   "why": "type non retenu (état historique | union personnelle | union réelle)"
+  },
+  {
+   "qid": "Q1531570",
+   "name": "Global Biodiversity Information Facility",
+   "langs": 50,
+   "why": "type non retenu (organisation internationale | organisation à but non lucrati)"
+  },
+  {
+   "qid": "Q18224",
+   "name": "A.P. Møller-Mærsk",
+   "langs": 49,
+   "why": "type non retenu (entreprise | entreprise | société anonyme avec appel public )"
+  },
+  {
+   "qid": "Q30096",
+   "name": "Frederiksberg",
+   "langs": 48,
+   "why": "type non retenu (petite ville | grande ville | quartier)"
+  },
+  {
+   "qid": "Q202206",
+   "name": "Christiania",
+   "langs": 47,
+   "why": "type non retenu (communauté intentionnelle | communauté libertaire | quartier)"
+  },
+  {
+   "qid": "Q1164334",
+   "name": "Danmarks Radio",
+   "langs": 42,
+   "why": "type non retenu (télédiffuseur de service public | organisation | société de )"
+  },
+  {
+   "qid": "Q632988",
+   "name": "Agence européenne pour l'environnement",
+   "langs": 41,
+   "why": "type non retenu (agence décentralisée de l'union européenne)"
+  },
+  {
+   "qid": "Q867885",
+   "name": "bibliothèque royale",
+   "langs": 41,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque | bibliothèque univers)"
+  },
+  {
+   "qid": "Q282496",
+   "name": "Tårnby",
+   "langs": 39,
+   "why": "type non retenu (commune du danemark)"
+  },
+  {
+   "qid": "Q326528",
+   "name": "Børsen",
+   "langs": 35,
+   "why": "type non retenu (immeuble de bureaux)"
+  },
+  {
+   "qid": "Q683252",
+   "name": "banque nationale du Danemark",
+   "langs": 34,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q244444",
+   "name": "Conférence de Copenhague de 2009 sur le climat",
+   "langs": 34,
+   "why": "type non retenu (conférences des nations unies sur le changement climatique)"
+  },
+  {
+   "qid": "Q671384",
+   "name": "Statens Museum for Kunst",
+   "langs": 32,
+   "why": "type non retenu (national gallery)"
+  },
+  {
+   "qid": "Q755955",
+   "name": "bataille de Copenhague",
+   "langs": 31,
+   "why": "type non retenu (bataille navale)"
+  },
+  {
+   "qid": "Q943946",
+   "name": "Nyhavn",
+   "langs": 29,
+   "why": "type non retenu (canal | secteur historique | site touristique | rue)"
+  },
+  {
+   "qid": "Q83824",
+   "name": "Danske Statsbaner",
+   "langs": 28,
+   "why": "type non retenu (entreprise | entreprise ferroviaire)"
+  },
+  {
+   "qid": "Q1891982",
+   "name": "Nordisk Film",
+   "langs": 27,
+   "why": "type non retenu (entreprise | industrie cinématographique)"
+  },
+  {
+   "qid": "Q376154",
+   "name": "bataille de Copenhague",
+   "langs": 26,
+   "why": "type non retenu (bataille navale)"
+  },
+  {
+   "qid": "Q1636237",
+   "name": "Académie royale danoise des sciences et des lettres",
+   "langs": 26,
+   "why": "type non retenu (académie des sciences | académie nationale)"
+  },
+  {
+   "qid": "Q48592",
+   "name": "Noma",
+   "langs": 26,
+   "why": "type non retenu (restaurant | fine dining restaurant)"
+  },
+  {
+   "qid": "Q263761",
+   "name": "Institut Niels-Bohr",
+   "langs": 25,
+   "why": "type non retenu (centre de recherche | institution de formation)"
+  },
+  {
+   "qid": "Q1495052",
+   "name": "Copenhague-centrale",
+   "langs": 24,
+   "why": "type non retenu (gare centrale | gare ferroviaire | bâtiment voyageurs | gare)"
+  },
+  {
+   "qid": "Q1537518",
+   "name": "diocèse catholique de Copenhague",
+   "langs": 22,
+   "why": "type non retenu (diocèse catholique | circonscription ecclésiastique soumise )"
+  },
+  {
+   "qid": "Q923130",
+   "name": "Slotsholmen",
+   "langs": 22,
+   "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q861363",
+   "name": "Christianshavn",
+   "langs": 21,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q2010247",
+   "name": "hôtel de ville de Copenhague",
+   "langs": 21,
+   "why": "type non retenu (hôtel de ville)"
+  },
+  {
+   "qid": "Q112876241",
+   "name": "fusillade de 2022 dans un centre commercial de Copenhague",
+   "langs": 21,
+   "why": "type non retenu (fusillade de masse)"
+  },
+  {
+   "qid": "Q1347634",
+   "name": "Strøget",
+   "langs": 19,
+   "why": "type non retenu (zone piétonne)"
+  },
+  {
+   "qid": "Q14790402",
+   "name": "B&W Hallerne",
+   "langs": 19,
+   "why": "type non retenu (bâtiment)"
+  },
+  {
+   "qid": "Q182379",
+   "name": "Conseil nordique des ministres",
+   "langs": 18,
+   "why": "type non retenu (conseil des ministres | organisation intergouvernementale | )"
+  },
+  {
+   "qid": "Q260675",
+   "name": "Ørestad",
+   "langs": 17,
+   "why": "type non retenu (bydel)"
+  },
+  {
+   "qid": "Q367402",
+   "name": "Indre By",
+   "langs": 17,
+   "why": "type non retenu (quartier de copenhague)"
+  },
+  {
+   "qid": "Q2006997",
+   "name": "Nørrebro",
+   "langs": 17,
+   "why": "type non retenu (quartier de copenhague)"
+  },
+  {
+   "qid": "Q801029",
+   "name": "Kongens Nytorv",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q801282",
+   "name": "Nørreport",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1810832",
+   "name": "opération Carthage",
+   "langs": 17,
+   "why": "type non retenu (frappe aérienne)"
+  },
+  {
+   "qid": "Q16002749",
+   "name": "Amager Bakke",
+   "langs": 17,
+   "why": "type non retenu (piste de ski sèche | incinérateur de déchets | centrale de c)"
+  },
+  {
+   "qid": "Q1373658",
+   "name": "Charlottenlund",
+   "langs": 16,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q587485",
+   "name": "Christianshavn",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800764",
+   "name": "Forum",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800788",
+   "name": "Frederiksberg",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800961",
+   "name": "Islands Brygge",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q801103",
+   "name": "Lindevang",
+   "langs": 16,
+   "why": "type non retenu (station de métro | station surélevée)"
+  },
+  {
+   "qid": "Q800749",
+   "name": "Fasanvej",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800382",
+   "name": "Amagerbro",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800650",
+   "name": "DR Byen",
+   "langs": 16,
+   "why": "type non retenu (station de métro | station surélevée)"
+  },
+  {
+   "qid": "Q800463",
+   "name": "Bella Center",
+   "langs": 16,
+   "why": "type non retenu (station de métro | station surélevée)"
+  },
+  {
+   "qid": "Q801498",
+   "name": "Sundby",
+   "langs": 16,
+   "why": "type non retenu (station de métro | station surélevée)"
+  },
+  {
+   "qid": "Q1613859",
+   "name": "Conseil international pour l'exploration de la mer",
+   "langs": 15,
+   "why": "type non retenu (organisation intergouvernementale | regional fishery advisor)"
+  },
+  {
+   "qid": "Q2976206",
+   "name": "ministère de la Défense du Danemark",
+   "langs": 15,
+   "why": "type non retenu (ministère du danemark | ministère de la défense)"
+  },
+  {
+   "qid": "Q10601978",
+   "name": "NORDEFCO",
+   "langs": 15,
+   "why": "type non retenu (alliance militaire)"
+  },
+  {
+   "qid": "Q1420866",
+   "name": "Kastrup",
+   "langs": 15,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q1932118",
+   "name": "Valby",
+   "langs": 15,
+   "why": "type non retenu (quartier de copenhague)"
+  },
+  {
+   "qid": "Q801554",
+   "name": "Vanløse",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q775045",
+   "name": "Incendie de Copenhague en 1728",
+   "langs": 15,
+   "why": "type non retenu (incendie urbain)"
+  },
+  {
+   "qid": "Q1281756",
+   "name": "Vanløse",
+   "langs": 15,
+   "why": "type non retenu (quartier de copenhague)"
+  },
+  {
+   "qid": "Q635929",
+   "name": "Østerport",
+   "langs": 15,
+   "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q801094",
+   "name": "Lergravsparken",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q815771",
+   "name": "Bella Center",
+   "langs": 15,
+   "why": "type non retenu (espace événementiel)"
+  },
+  {
+   "qid": "Q3045356",
+   "name": "Frederiksstaden",
+   "langs": 14,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q590286",
+   "name": "Pierre runique de Kingigtorssuaq",
+   "langs": 14,
+   "why": "type non retenu (pierre runique norroise)"
+  },
+  {
+   "qid": "Q2879779",
+   "name": "Forum Copenhagen",
+   "langs": 14,
+   "why": "type non retenu (aréna | salle de spectacles polyvalente)"
+  },
+  {
+   "qid": "Q801686",
+   "name": "Øresund",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q800380",
+   "name": "Amager Strand",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q800748",
+   "name": "Femøren",
+   "langs": 14,
+   "why": "type non retenu (station de métro | station surélevée)"
+  },
+  {
+   "qid": "Q1208763",
+   "name": "parc éolien de Middelgrunden",
+   "langs": 14,
+   "why": "type non retenu (parc éolien en mer)"
+  },
+  {
+   "qid": "Q4346882",
+   "name": "Grande synagogue de Copenhague",
+   "langs": 14,
+   "why": "doublon de Cathédrale Notre-Dame de Copenhague"
+  },
+  {
+   "qid": "Q1698446",
+   "name": "Radisson Collection Royal Hotel",
+   "langs": 13,
+   "why": "type non retenu (hôtel)"
+  },
+  {
+   "qid": "Q1652019",
+   "name": "Cour suprême du Danemark",
+   "langs": 13,
+   "why": "type non retenu (cour suprême)"
+  },
+  {
+   "qid": "Q3357360",
+   "name": "Rigshospitalet",
+   "langs": 13,
+   "why": "type non retenu (hôpital | hôpital d'enseignement | hôpital)"
+  },
+  {
+   "qid": "Q3077736",
+   "name": "Forsvarets Efterretningstjeneste",
+   "langs": 13,
+   "why": "type non retenu (agence de renseignements extérieurs)"
+  },
+  {
+   "qid": "Q1602873",
+   "name": "Église du Saint-Esprit de Copenhague",
+   "langs": 13,
+   "why": "doublon de Cathédrale Notre-Dame de Copenhague"
+  },
+  {
+   "qid": "Q521187",
+   "name": "Vesterbro",
+   "langs": 12,
+   "why": "type non retenu (quartier)"
+  },
+  {
+   "qid": "Q904469",
+   "name": "Klampenborg",
+   "langs": 12,
+   "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q339420",
+   "name": "Bispebjerg",
+   "langs": 12,
+   "why": "type non retenu (quartier de copenhague)"
+  },
+  {
+   "qid": "Q1201043",
+   "name": "Det Danske Filminstitut",
+   "langs": 12,
+   "why": "type non retenu (archives cinématographiques | agence publique | société de p)"
+  }
+ ]
+}

@@ -1,0 +1,1083 @@
+{
+ "key": "lisbon",
+ "name": "Lisbonne",
+ "aliases": [
+  "lisbonne",
+  "lisboa",
+  "lisbon"
+ ],
+ "tz": "Europe/Lisbon",
+ "center": [
+  38.71,
+  -9.14
+ ],
+ "wikidata": "Q597",
+ "radiusKm": 8,
+ "handWritten": 12,
+ "places": [
+  {
+   "qid": "Q7875112",
+   "name": "Estadio da Luz",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 38.75278,
+   "lon": -9.18472,
+   "langs": 48,
+   "stars": 3,
+   "type": "stade | patrimoine culturel | stade de football",
+   "wikidataDescription": "stade de football à Lisbonne",
+   "frwiki": "Estádio da Luz",
+   "image": "LuzLissabon.jpg",
+   "description": "L'Estádio da Luz (stade de la Luz), officiellement Estádio do Sport Lisboa e Benfica, est le stade de football du SL Benfica, club de Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q721152",
+   "name": "Pont du 25-Avril",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.69418,
+   "lon": -9.17815,
+   "langs": 33,
+   "stars": 3,
+   "type": "pont routier et ferroviaire | pont à deux étages | patrimoine culturel | pont suspendu | pont à plusieurs niveaux",
+   "wikidataDescription": "pont suspendu au-dessus du Tage à Lisbonne, Portugal",
+   "frwiki": "Pont du 25-Avril",
+   "image": "25 De Abril Bridge (226290561).jpeg",
+   "description": "Le pont du 25-Avril (en portugais : Ponte 25 de Abril) est un pont suspendu au-dessus du Tage, situé à Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1133712",
+   "name": "Padrão dos Descobrimentos",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.69368,
+   "lon": -9.20569,
+   "langs": 31,
+   "stars": 3,
+   "type": "monument | patrimoine culturel",
+   "wikidataDescription": "monument érigé à la mémoire des navigateurs portugais à Lisbonne, Portugal",
+   "frwiki": "Padrão dos Descobrimentos",
+   "image": "Lisbonne - Padrão dos Descobrimentos - Closeup.jpg",
+   "description": "Le Padrão dos Descobrimentos (en français : le « Monument aux Découvertes ») est un imposant monument portugais situé dans le quartier de Belém à Lisbonne, sur la rive droite septentrionale du Tage.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q999002",
+   "name": "Praça do Comércio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.7075,
+   "lon": -9.13639,
+   "langs": 31,
+   "stars": 3,
+   "type": "place | patrimoine culturel",
+   "wikidataDescription": "place de Lisbonne, Portugal",
+   "frwiki": "Praça do Comércio",
+   "image": "Plaza del Comercio, Lisboa, Portugal, 2012-05-12, DD 01-03 PAN.jpg",
+   "description": "La Praça do Comércio (« Place du Commerce » en français) est une célèbre place du quartier de Baixa à Lisbonne. La place a été nommée Praça do Comércio, la Place du Commerce, pour indiquer sa nouvelle fonction dans l'économie de Lisbonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q804032",
+   "name": "Baixa pombalina",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.71341,
+   "lon": -9.13876,
+   "langs": 26,
+   "stars": 2,
+   "type": "bairro | patrimoine culturel | ensemble urbain",
+   "wikidataDescription": "quartier du centre de Lisbonne",
+   "frwiki": "Baixa pombalina",
+   "image": "View from the Santa Justa Lift.jpg",
+   "description": "La Baixa Pombalina ou plus simplement Baixa est un quartier du centre de Lisbonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q168001",
+   "name": "Ascenseur de Santa Justa",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.71194,
+   "lon": -9.13917,
+   "langs": 25,
+   "stars": 2,
+   "type": "ascenseur | patrimoine culturel",
+   "wikidataDescription": "Service de transport à Lisbonne, Portugal",
+   "frwiki": "Ascenseur de Santa Justa",
+   "image": "Elevador de Santa Justa, Lisboa, Portugal, 2022-07-24, DD 07.jpg",
+   "description": "L'ascenseur de Santa Justa, également connu sous le nom de Elevador do Carmo, est un ascenseur bâti dans le centre historique de la ville de Lisbonne. Il permet de relier la Baixa pombalina au Bairro Alto.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q212459",
+   "name": "Musée national d'Art ancien",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 38.7053,
+   "lon": -9.16072,
+   "langs": 25,
+   "stars": 2,
+   "type": "musée d'art | musée national | patrimoine culturel",
+   "wikidataDescription": "musée de beaux-arts, à Lisbonne",
+   "frwiki": "Musée national d'Art ancien",
+   "image": "MNAA.jpg",
+   "description": "Le musée national d'Art ancien (en portugais : Museu Nacional de Arte Antiga) ou musée des Fenêtres vertes (Museu das Janelas Verdes) est un musée d'art situé à Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q99636",
+   "name": "Funiculaire de Glória",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.71611,
+   "lon": -9.1425,
+   "langs": 23,
+   "stars": 2,
+   "type": "funiculaire | patrimoine culturel | lieu",
+   "wikidataDescription": "funiculaire à Lisbonne, Portugal",
+   "frwiki": "Funiculaire de Glória",
+   "image": "Double (43063912952).jpg",
+   "description": "Le funiculaire de Glória (en portugais : Ascensor da Glória) est un funiculaire dans le centre historique de la ville de Lisbonne, au Portugal. Il relie le quartier de Baixa (place des Restaurateurs) au Bairro Alto. Il est mis en service en 1885.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2415561",
+   "name": "Euronext Lisbon",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 38.72101,
+   "lon": -9.14562,
+   "langs": 22,
+   "stars": 2,
+   "type": "bourse des valeurs | marché réglementé",
+   "wikidataDescription": "",
+   "frwiki": "Euronext Lisbon",
+   "image": null,
+   "description": "Euronext Lisbon est la bourse située à Lisbonne. Son principal indice boursier est le PSI 20. La société qui la gère (Euronext Lisbon S.A.) appartient à 100 % au groupe NYSE Euronext.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1601019",
+   "name": "Panthéon national",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.715,
+   "lon": -9.125,
+   "langs": 22,
+   "stars": 2,
+   "type": "église | mausolée | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Panthéon national (Lisbonne)",
+   "image": "Exterior of Igreja de Santa Engrácia 70.jpg",
+   "description": "Le Panthéon national du Portugal (en portugais : Panteão Nacional) est une ancienne église, dédiée à sainte Engrâce. Il se trouve dans la freguesia de São Vicente à Lisbonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3115759",
+   "name": "Mosquée centrale de Lisbonne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.73555,
+   "lon": -9.15853,
+   "langs": 20,
+   "stars": 2,
+   "type": "mosquée",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Mosquée centrale de Lisbonne",
+   "image": "Mesquita Central de Lisboa Joao Paulo Conceiçao 2.jpg",
+   "description": "La mosquée centrale de Lisbonne (en portugais : Mesquita Central de Lisboa) est un sanctuaire islamique de la ville de Lisbonne, capitale du Portugal. Le plus grand temple musulman du pays est situé sur l'avenue José Malhoa, à proximité de la place d'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1464499",
+   "name": "Palais de São Bento",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.7125,
+   "lon": -9.15361,
+   "langs": 20,
+   "stars": 2,
+   "type": "palais | monastère | bâtiment administratif public | patrimoine culturel",
+   "wikidataDescription": "édifice législatif situé à Lisbonne au Portugal",
+   "frwiki": "Palais de São Bento",
+   "image": "Parlamento April 2009-1a.jpg",
+   "description": "Le palais de São Bento (Palácio de São Bento en portugais) est le nom communément donné au bâtiment qui abrite l'Assemblée de la République portugaise, situé dans le centre-ville de Lisbonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q623228",
+   "name": "Aqueduc des Eaux Libres",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.72667,
+   "lon": -9.16667,
+   "langs": 18,
+   "stars": 2,
+   "type": "aqueduc | patrimoine culturel | patrimoine industriel",
+   "wikidataDescription": "",
+   "frwiki": "Aqueduc des Eaux Libres",
+   "image": "Aqueduto das Águas Livres (1).jpg",
+   "description": "L'aqueduc des Eaux Libres (aqueduto das Águas Livres) est un système complexe de collecte, d'approvisionnement et de distribution des eaux de la ville de Lisbonne, Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1776168",
+   "name": "Monastère de Saint-Vincent de Fora",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.71472,
+   "lon": -9.12778,
+   "langs": 18,
+   "stars": 2,
+   "type": "monastère | église | musée | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Monastère de Saint-Vincent de Fora",
+   "image": "Igreja e Mosteiro de São Vicente de Fora.jpg",
+   "description": "Le monastère Saint-Vincent hors-les-murs (Igreja de São Vicente da Fora en portugais) est une église et un monastère portugais augustin situé dans la ville de Lisbonne. C'est l'architecte italien Filippo Terzi qui érigea de 1582 à 1627 le monastère actuel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1478288",
+   "name": "Palais national d'Ajuda",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.7075,
+   "lon": -9.19778,
+   "langs": 18,
+   "stars": 2,
+   "type": "palais | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Palais national d'Ajuda",
+   "image": "Main façade of Palácio Nacional da Ajuda 043.jpg",
+   "description": "Le Palais national d'Ajuda, ou Palais de Notre-Dame d'Ajuda, est un monument national portugais, situé dans la paroisse d'Ajuda, à Lisbonne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1549270",
+   "name": "Rossio",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.71389,
+   "lon": -9.13944,
+   "langs": 18,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "nom historique de la place Don Pedro IV",
+   "frwiki": "Rossio",
+   "image": "Praça Don Pedro IV (Rossio).jpg",
+   "description": "Le Rossio est le nom historique de la place Don Pedro IV (en portugais : Praça de D. Pedro IV) à Lisbonne au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q805446",
+   "name": "Sanctuaire du Christ-Roi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.67861,
+   "lon": -9.17139,
+   "langs": 18,
+   "stars": 2,
+   "type": "statue monumentale de jésus-christ | lieu de pèlerinage | sanctuaire | patrimoine culturel",
+   "wikidataDescription": "sanctuaire catholique situé à Almada au Portugal",
+   "frwiki": "Sanctuaire du Christ-Roi d'Almada",
+   "image": "Cristo Rei (36211699613) (cropped).jpg",
+   "description": "Le sanctuaire du Christ-Roi (en portugais : Santuário Nacional de Cristo-Rei) est un sanctuaire national de l'Église catholique et un monument religieux représentant le Sacré-Cœur de Jésus.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1146936",
+   "name": "Teatro Nacional de São Carlos",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 38.70944,
+   "lon": -9.14167,
+   "langs": 18,
+   "stars": 2,
+   "type": "théâtre | opéra | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Teatro Nacional de São Carlos",
+   "image": "Teatro Nacional de São Carlos 2021-04-20.png",
+   "description": "Le Teatro Nacional de São Carlos est la principale salle d'opéra de Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q637590",
+   "name": "Arc de triomphe de la rue Augusta",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.7084,
+   "lon": -9.1368,
+   "langs": 17,
+   "stars": 2,
+   "type": "arc de triomphe | patrimoine culturel",
+   "wikidataDescription": "monument de Lisbonne, Portugal",
+   "frwiki": "Arc de triomphe de la rue Augusta",
+   "image": "Lisbon Praça do Comércio BW 2018-10-03 13-33-44 s.jpg",
+   "description": "L'arc de triomphe de la rue Augusta est un arc de triomphe situé à l'extrémité nord de la Praça do Comércio, dans le prolongement de la rue Augusta à Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q790492",
+   "name": "Avenida da Liberdade",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 38.71957,
+   "lon": -9.14531,
+   "langs": 17,
+   "stars": 2,
+   "type": "ensemble urbain | patrimoine culturel | avenue | boulevard",
+   "wikidataDescription": "voie de Lisbonne",
+   "frwiki": "Avenida da Liberdade",
+   "image": "Avenida da Liberdade (22344060581) (cropped).jpg",
+   "description": "L'Avenida da Liberdade (en français : avenue de la Liberté) est une des principales avenues de la ville de Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2657972",
+   "name": "Basilique d'Estrela",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.71333,
+   "lon": -9.16056,
+   "langs": 17,
+   "stars": 2,
+   "type": "église catholique | patrimoine culturel | basilique mineure | église paroissiale",
+   "wikidataDescription": "église de Lisbonne, Portugal",
+   "frwiki": "Basilique d'Estrela",
+   "image": "Main facade of Basílica da Estrela 57.jpg",
+   "description": "La basilique d'Estrela (en portugais : Basílica da Estrela), ou basilique royale et couvent du Sacré-Cœur de Jésus, est une église catholique de style baroque, située à Lisbonne, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1470414",
+   "name": "Couvent des Carmes de Lisbonne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.71222,
+   "lon": -9.14,
+   "langs": 17,
+   "stars": 2,
+   "type": "monastère désaffecté | patrimoine culturel | monastère des carmélites | monastère en ruines",
+   "wikidataDescription": "ancien couvent de l'Ordre du Carmel dans Lisbonne",
+   "frwiki": "Couvent des Carmes de Lisbonne",
+   "image": "Nave of Igreja do Convento do Carmo (Lisbon) 81.jpg",
+   "description": "Le couvent des Carmes (Convento do Carmo en portugais) est situé sur le Largo do Carmo à Lisbonne, au Portugal. Il domine le Rossio.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954384",
+   "name": "Musée national d'Archéologie de Lisbonne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.69728,
+   "lon": -9.20706,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée archéologique",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Musée national d'Archéologie de Lisbonne",
+   "image": "Museo Nacional de Arqueología. Lisboa.jpg",
+   "description": "Le musée national d'Archéologie de Lisbonne (en portugais : Museu Nacional de Arqueologia do Dr. Leite de Vasconcelos) a été fondé à Lisbonne en 1893, à l'initiative de José Leite de Vasconcelos, sous le nom de Museu Etnográfico Português.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2313815",
+   "name": "Musée national de l'azulejo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.7244,
+   "lon": -9.11389,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Musée national de l'Azulejo",
+   "image": "Convento da Madre de Deus - Lisboa - Portugal (46913633574).jpg",
+   "description": "Le musée national de l'Azulejo (Museu Nacional do Azulejo en portugais) est un musée situé à Lisbonne, qui présente une importante collection de carrelage en céramique le plus souvent, décoré et vitrifié d'un côté, dénommé « azulejo ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1262183",
+   "name": "Musée de l'électricité",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.69556,
+   "lon": -9.19611,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée des technologies",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Musée de l'Électricité (Lisbonne)",
+   "image": "Exterior of Museu da Electricidade 16.jpg",
+   "description": "Le musée de l'Électricité est un musée créé en 1990 par la compagnie d'électricité portugaise Energias de Portugal (EDP). Entièrement consacré à l'électricité, il est situé à Lisbonne dans une ancienne centrale thermique Central Tejo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1540177",
+   "name": "Musée de la Marine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.6971,
+   "lon": -9.20814,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | bâtiment",
+   "wikidataDescription": "musée à Lisbonne au Portugal",
+   "frwiki": "Musée de la Marine (Lisbonne)",
+   "image": "2002-10-26 11-15 (Andalusien & Lissabon 268) Lissabon, Belém, Mosteiro dos Jerónimos.jpg",
+   "description": "Le musée de la Marine de Lisbonne (en portugais : museu de Marinha) est un musée consacré à l'histoire de la marine et de la construction navale au Portugal. Il a été fondé par le roi Louis Ier le 22 juillet 1863.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2034183",
+   "name": "Parc Édouard VII",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 38.72825,
+   "lon": -9.15283,
+   "langs": 14,
+   "stars": 2,
+   "type": "parc",
+   "wikidataDescription": "",
+   "frwiki": "Parc Eduardo VII",
+   "image": "Parque Eduardo Setimo.JPG",
+   "description": "Le parc Eduardo VII (en portugais Parque Eduardo VII) est un parc public à Lisbonne, au Portugal. Il est situé au centre de la ville, au nord de l'Avenida da Liberdade et de la Place du Marquis de Pombal, et s'étend sur 26 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14040866",
+   "name": "Parc forestier de Monsanto",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 38.72975,
+   "lon": -9.19406,
+   "langs": 13,
+   "stars": 2,
+   "type": "forêt municipale | forêt protégée | parc forestier",
+   "wikidataDescription": "",
+   "frwiki": "Parc forestier de Monsanto",
+   "image": "Monsanto 6.JPG",
+   "description": "Le parc forestier de Monsanto est situé à l'ouest du centre-ville de Lisbonne réparti sur plusieurs freguesias : Campolide, São Domingos de Benfica, Benfica, Alcântara, Ajuda, Santa Maria de Belém et São Francisco Xavier.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3113484",
+   "name": "Synagogue de Lisbonne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.7203,
+   "lon": -9.1532,
+   "langs": 13,
+   "stars": 2,
+   "type": "synagogue | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Lisbonne, Portugal",
+   "frwiki": "Synagogue de Lisbonne",
+   "image": "Fachada da sinagoga Shaare Tikva, em Lisboa.jpg",
+   "description": "La synagogue Shaaré Tikva de Lisbonne a été inaugurée le 18 mai 1904 (5 Sivan 5664). Le nom de la synagogue signifie « les portes de l'espoir ». Elle est de rite séfarade-marocain, typique de la péninsule Ibérique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220063",
+   "name": "Zoo de Lisbonne",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 38.74325,
+   "lon": -9.169,
+   "langs": 12,
+   "stars": 2,
+   "type": "parc zoologique | patrimoine culturel",
+   "wikidataDescription": "parc zoologique portugais",
+   "frwiki": "Zoo de Lisbonne",
+   "image": "Jardim Zoologico Lisboa 1.JPG",
+   "description": "Le zoo de Lisbonne est un parc zoologique portugais situé au nord de Lisbonne, dans la freguesia de São Domingos de Benfica. Créé en 1884, il présente sur 22 hectares près de 2 000 animaux de 300 espèces.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q45",
+   "name": "Portugal",
+   "langs": 302,
+   "why": "type non retenu (état souverain | pays | puissance coloniale | pays pouvant ê)"
+  },
+  {
+   "qid": "Q25408640",
+   "name": "Concours Eurovision de la chanson 2018",
+   "langs": 69,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
+   "qid": "Q182500",
+   "name": "communauté des pays de langue portugaise",
+   "langs": 66,
+   "why": "type non retenu (language-based geopolitical organization)"
+  },
+  {
+   "qid": "Q328015",
+   "name": "Almada",
+   "langs": 60,
+   "why": "type non retenu (municipalité du portugal)"
+  },
+  {
+   "qid": "Q207199",
+   "name": "district de Lisbonne",
+   "langs": 57,
+   "why": "type non retenu (district du portugal | circonscription électorale)"
+  },
+  {
+   "qid": "Q215003",
+   "name": "tour de Belém",
+   "langs": 56,
+   "why": "déjà dans le catalogue écrit à la main (Tour de Belém)"
+  },
+  {
+   "qid": "Q272781",
+   "name": "monastère des Hiéronymites",
+   "langs": 52,
+   "why": "déjà dans le catalogue écrit à la main (Monastère des Hiéronymites)"
+  },
+  {
+   "qid": "Q309005",
+   "name": "Fédération portugaise de football",
+   "langs": 48,
+   "why": "type non retenu (fédération de football | fédération sportive nationale)"
+  },
+  {
+   "qid": "Q217394",
+   "name": "Barreiro",
+   "langs": 47,
+   "why": "type non retenu (municipalité du portugal)"
+  },
+  {
+   "qid": "Q403671",
+   "name": "aéroport de Lisbonne-Humberto Delgado",
+   "langs": 46,
+   "why": "type non retenu (aéroport international | aéroport | patrimoine culturel | aé)"
+  },
+  {
+   "qid": "Q990448",
+   "name": "Seixal",
+   "langs": 39,
+   "why": "type non retenu (municipalité du portugal)"
+  },
+  {
+   "qid": "Q649618",
+   "name": "Radio-télévision du Portugal",
+   "langs": 37,
+   "why": "type non retenu (télédiffuseur de service public)"
+  },
+  {
+   "qid": "Q167360",
+   "name": "Première République portugaise",
+   "langs": 34,
+   "why": "type non retenu (république | état historique | état séculier)"
+  },
+  {
+   "qid": "Q27689",
+   "name": "Région de Lisbonne",
+   "langs": 32,
+   "why": "type non retenu (région du portugal)"
+  },
+  {
+   "qid": "Q985517",
+   "name": "Alfama",
+   "langs": 32,
+   "why": "déjà dans le catalogue écrit à la main (Alfama)"
+  },
+  {
+   "qid": "Q432290",
+   "name": "cathédrale Santa Maria Maior de Lisbonne",
+   "langs": 31,
+   "why": "déjà dans le catalogue écrit à la main (Miradouro de Santa Luzia)"
+  },
+  {
+   "qid": "Q815177",
+   "name": "siège de Lisbonne",
+   "langs": 30,
+   "why": "type non retenu (siège militaire)"
+  },
+  {
+   "qid": "Q636780",
+   "name": "château de Saint-Georges",
+   "langs": 30,
+   "why": "déjà dans le catalogue écrit à la main (Château Saint-Georges)"
+  },
+  {
+   "qid": "Q922693",
+   "name": "Agence européenne pour la sécurité maritime",
+   "langs": 28,
+   "why": "type non retenu (agence décentralisée de l'union européenne)"
+  },
+  {
+   "qid": "Q742117",
+   "name": "Estrémadure",
+   "langs": 27,
+   "why": "type non retenu (ancienne province portugaise)"
+  },
+  {
+   "qid": "Q378372",
+   "name": "banque du Portugal",
+   "langs": 27,
+   "why": "type non retenu (banque centrale)"
+  },
+  {
+   "qid": "Q211262",
+   "name": "musée Calouste-Gulbenkian",
+   "langs": 26,
+   "why": "déjà dans le catalogue écrit à la main (Musée Calouste-Gulbenkian)"
+  },
+  {
+   "qid": "Q245966",
+   "name": "Bibliothèque nationale du Portugal",
+   "langs": 26,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque publique)"
+  },
+  {
+   "qid": "Q174062",
+   "name": "circuit du parc de Monsanto",
+   "langs": 24,
+   "why": "type non retenu (circuit de sport mécanique)"
+  },
+  {
+   "qid": "Q1139414",
+   "name": "Expo '98",
+   "langs": 23,
+   "why": "type non retenu (exposition internationale)"
+  },
+  {
+   "qid": "Q801115",
+   "name": "Lisbonne-Oriente",
+   "langs": 23,
+   "why": "type non retenu (gare ferroviaire | patrimoine culturel)"
+  },
+  {
+   "qid": "Q1110488",
+   "name": "patriarcat de Lisbonne",
+   "langs": 22,
+   "why": "type non retenu (patriarcat catholique)"
+  },
+  {
+   "qid": "Q18500330",
+   "name": "Belém",
+   "langs": 22,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1144592",
+   "name": "palais national de Belém",
+   "langs": 22,
+   "why": "déjà dans le catalogue écrit à la main (Pastéis de Belém)"
+  },
+  {
+   "qid": "Q1479370",
+   "name": "Institut Camões",
+   "langs": 22,
+   "why": "type non retenu (organisation)"
+  },
+  {
+   "qid": "Q534230",
+   "name": "Benfica",
+   "langs": 21,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q3775604",
+   "name": "Académie des sciences de Lisbonne",
+   "langs": 21,
+   "why": "type non retenu (académie des sciences | régulateur de langue)"
+  },
+  {
+   "qid": "Q1280906",
+   "name": "Garde nationale républicaine",
+   "langs": 20,
+   "why": "type non retenu (gendarmerie)"
+  },
+  {
+   "qid": "Q448231",
+   "name": "Alvalade (Lisbonne)",
+   "langs": 19,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1017927",
+   "name": "Alcântara",
+   "langs": 18,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1428475",
+   "name": "Parque das Nações",
+   "langs": 18,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q413311",
+   "name": "Ajuda",
+   "langs": 17,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q924723",
+   "name": "Lumiar",
+   "langs": 17,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q145934",
+   "name": "expédition Drake-Norreys",
+   "langs": 17,
+   "why": "type non retenu (expédition militaire)"
+  },
+  {
+   "qid": "Q431458",
+   "name": "Lisbonne-Le Rossio",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | patrimoi)"
+  },
+  {
+   "qid": "Q28680614",
+   "name": "Pavilhão João Rocha",
+   "langs": 17,
+   "why": "type non retenu (installation sportive)"
+  },
+  {
+   "qid": "Q1135381",
+   "name": "Corroios",
+   "langs": 17,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q241731",
+   "name": "Grand Lisbonne",
+   "langs": 16,
+   "why": "type non retenu (sous-région du portugal | région du portugal)"
+  },
+  {
+   "qid": "Q443627",
+   "name": "Freguesia do Alto do Pina",
+   "langs": 16,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q963573",
+   "name": "Campo Grande",
+   "langs": 16,
+   "why": "type non retenu (quartier | ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1044020",
+   "name": "Carnide (Lisbonne)",
+   "langs": 16,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1618787",
+   "name": "São Domingos de Benfica",
+   "langs": 16,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1285555",
+   "name": "Freguesia de São Sebastião da Pedreira",
+   "langs": 16,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1026664",
+   "name": "Freguesia de São Vicente de Fora",
+   "langs": 16,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q652806",
+   "name": "Oceanarium de Lisbonne",
+   "langs": 16,
+   "why": "déjà dans le catalogue écrit à la main (Océanorium de Lisbonne)"
+  },
+  {
+   "qid": "Q531789",
+   "name": "Lisbonne-Santa Apolónia",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire | patrimoine culturel | gare ferroviaire en)"
+  },
+  {
+   "qid": "Q1078864",
+   "name": "Église Saint-Roch de Lisbonne",
+   "langs": 16,
+   "why": "doublon de Couvent des Carmes de Lisbonne"
+  },
+  {
+   "qid": "Q1688026",
+   "name": "Jerónimo Martins",
+   "langs": 15,
+   "why": "type non retenu (entreprise)"
+  },
+  {
+   "qid": "Q508252",
+   "name": "Diário de Notícias",
+   "langs": 15,
+   "why": "type non retenu (quotidien)"
+  },
+  {
+   "qid": "Q2736585",
+   "name": "Estádio da Luz",
+   "langs": 15,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q1890230",
+   "name": "Freguesia de Santos-o-Velho",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q551464",
+   "name": "Freguesia de Anjos",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q686717",
+   "name": "Beato",
+   "langs": 15,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1031527",
+   "name": "Campolide",
+   "langs": 15,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1026670",
+   "name": "Freguesia do Coração de Jesus",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1631359",
+   "name": "Freguesia da Lapa",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q387982",
+   "name": "Freguesia da Madalena",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1786435",
+   "name": "Marvila",
+   "langs": 15,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1233617",
+   "name": "Freguesia da Pena",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1817058",
+   "name": "Freguesia do Sacramento",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1786376",
+   "name": "Freguesia de Santa Justa",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1786397",
+   "name": "Santa Maria dos Olivais",
+   "langs": 15,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1786441",
+   "name": "Freguesia de Santiago",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1786384",
+   "name": "Freguesia de São Nicolau",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q2300323",
+   "name": "Baixa-Chiado",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2036437",
+   "name": "Marquês de Pombal",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2105426",
+   "name": "Altice Portugal",
+   "langs": 15,
+   "why": "type non retenu (entreprise | société anonyme avec appel public à l'épargne)"
+  },
+  {
+   "qid": "Q1786389",
+   "name": "Penha de França",
+   "langs": 15,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q611831",
+   "name": "Alameda",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2037057",
+   "name": "Jardim Zoológico",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q389608",
+   "name": "Cais do Sodré",
+   "langs": 15,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | patrimoi)"
+  },
+  {
+   "qid": "Q2035294",
+   "name": "Freguesia do Pragal",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise | freguesia)"
+  },
+  {
+   "qid": "Q1246552",
+   "name": "Saldanha",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1520260",
+   "name": "Freguesia da Graça",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q432607",
+   "name": "Freguesia dos Mártires",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  }
+ ]
+}

@@ -1,0 +1,746 @@
+{
+ "key": "budapest",
+ "name": "Budapest",
+ "aliases": [
+  "budapest"
+ ],
+ "tz": "Europe/Budapest",
+ "center": [
+  47.4983,
+  19.0408
+ ],
+ "wikidata": "Q1781",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q11819",
+   "name": "Parlement hongrois",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.50694,
+   "lon": 19.04556,
+   "langs": 56,
+   "stars": 4,
+   "type": "bâtiment parlementaire",
+   "wikidataDescription": "édifice législatif situé à Budapest en Hongrie",
+   "frwiki": "Parlement hongrois",
+   "image": "Hungarian Parliament Building 2023-9.jpg",
+   "description": "Le Parlement hongrois (en hongrois : Parlament ou Országház) est un vaste bâtiment, inauguré au début du XXe siècle, situé sur la rive orientale du Danube à Budapest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q46313",
+   "name": "Palais de Budavár",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.49611,
+   "lon": 19.03972,
+   "langs": 47,
+   "stars": 3,
+   "type": "château fort | palais",
+   "wikidataDescription": "",
+   "frwiki": "Palais de Budavár",
+   "image": "20190502 Zamek w Budapeszcie 0647 1862 DxO.jpg",
+   "description": "Le palais de Budavár ou palais de Buda (en hongrois : Budavári Palota ; en allemand : Burgpalast), anciennement appelé palais royal (en hongrois : királyi palota), est le château historique des rois de Hongrie inscrit, conjointement avec Budapest, les…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q338665",
+   "name": "Basilique Saint-Étienne de Pest",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.50083,
+   "lon": 19.05389,
+   "langs": 42,
+   "stars": 3,
+   "type": "basilique mineure | cocathédrale | église catholique",
+   "wikidataDescription": "plus grande église catholique de Budapest",
+   "frwiki": "Basilique Saint-Étienne de Pest",
+   "image": "HUN-2015-Budapest-St. Stephen's Basilica.jpg",
+   "description": "La basilique Saint-Étienne de Pest (en hongrois : Szent István-bazilika) ou église paroissiale de Lipótváros (Lipótvárosi plébániatemplom) est la plus grande église catholique de Budapest, située dans le quartier de Lipótváros.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q39069592",
+   "name": "Puskás Aréna",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 47.50303,
+   "lon": 19.09793,
+   "langs": 39,
+   "stars": 3,
+   "type": "stade de football",
+   "wikidataDescription": "stade de Budapest (Hongrie)",
+   "frwiki": "Stade Ferenc-Puskás",
+   "image": "Puskás Aréna (2).jpg",
+   "description": "Le stade Ferenc-Puskás (ou Puskás Ferenc Stadion) est un stade de Budapest principalement utilisé pour des rencontres de football.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q493133",
+   "name": "Église Notre-Dame-de-l'Assomption de Budavár",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.50194,
+   "lon": 19.03417,
+   "langs": 38,
+   "stars": 3,
+   "type": "église paroissiale | cathédrale | église catholique",
+   "wikidataDescription": "",
+   "frwiki": "Église Notre-Dame-de-l'Assomption de Budavár",
+   "image": "Matthias Church, Budapest, 2017.jpg",
+   "description": "L’église Notre-Dame-de-l'Assomption de Budavár (Budavári Nagyboldogasszony-templom), église du couronnement de Budavár (Budavári Koronázó Főtemplom) ou église Matthias (Mátyás-templom) est l'un des principaux sanctuaires catholiques de Budapest, située sur…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q840886",
+   "name": "Musée des Beaux-Arts de Budapest",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 47.51587,
+   "lon": 19.07678,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée d'art | musée national",
+   "wikidataDescription": "musée à Budapest en Hongrie",
+   "frwiki": "Musée des Beaux-Arts de Budapest",
+   "image": "Budapest Fine Arts Museum R01.jpg",
+   "description": "Le musée des Beaux-Arts (Szépművészeti Múzeum) est un musée d'art situé sur la place des Héros à Budapest en face du Műcsarnok à proximité du Városliget. Il a été construit à l'occasion des festivités du Millénaire de 1896.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q914141",
+   "name": "Musée national hongrois",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.49111,
+   "lon": 19.06278,
+   "langs": 34,
+   "stars": 3,
+   "type": "musée national | bâtiment de musée",
+   "wikidataDescription": "musée à Budapest, Hongrie",
+   "frwiki": "Musée national hongrois",
+   "image": "Magyar Nemzeti Múzeum.jpg",
+   "description": "Le musée national hongrois est un musée consacré à l'histoire de la Hongrie. Symbole de la Révolution hongroise de 1848, il est situé à Budapest. L'édifice est l'œuvre de Mihály Pollack. Ce site est desservi par la station Kálvin tér : 47 49.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q577122",
+   "name": "Gellért-hegy",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 47.48639,
+   "lon": 19.04583,
+   "langs": 30,
+   "stars": 3,
+   "type": "colline",
+   "wikidataDescription": "colline de Budapest",
+   "frwiki": "Gellért-hegy",
+   "image": "Gellert hill.jpg",
+   "description": "Le Gellért-hegy ([ˈgɛlleːɾt ˈhɛɟ], littéralement « mont Gellért », en latin : Mons Sancti Gerhardi) est une colline de Budapest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q927806",
+   "name": "Palais Sándor",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.4978,
+   "lon": 19.0382,
+   "langs": 30,
+   "stars": 3,
+   "type": "palais présidentiel | organisme de gestion budgétaire",
+   "wikidataDescription": "édifice en Budapest et résidence officielle du président de la Hongrie",
+   "frwiki": "Palais Sándor",
+   "image": "Sándor-palota napsütésben.jpg",
+   "description": "Le palais Sándor (en hongrois : Sándor-palota), est un bâtiment de style néo-classique, situé à Budapest, capitale de la Hongrie. Il est la résidence officielle du président de la République depuis 2003.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q288130",
+   "name": "Cimetière national de Fiumei út",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.49577,
+   "lon": 19.09059,
+   "langs": 18,
+   "stars": 2,
+   "type": "cimetière",
+   "wikidataDescription": "cimetière à Budapest, en Hongrie",
+   "frwiki": "Cimetière national de Fiumei út",
+   "image": "Kerepesi temető főbejárat.jpg",
+   "description": "Le cimetière national de Fiumei út (en hongrois : Fiumei úti Nemzeti Sírkert), connu également sous le nom de cimetière Kerepesi (en hongrois : Kerepesi temető), est un des principaux cimetières de Budapest, en Hongrie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q904825",
+   "name": "Deák Ferenc tér",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.4975,
+   "lon": 19.055,
+   "langs": 17,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Budapest, Hongrie",
+   "frwiki": "Deák Ferenc tér",
+   "image": "Hungary, Budapest, Downtown- Deak square 02.jpg",
+   "description": "Deák Ferenc tér est une vaste place de Budapest, située dans les quartiers de Belváros (5e arrondissement) et de Terézváros 6e arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q839142",
+   "name": "Église troglodyte Saint-Gérard",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.48492,
+   "lon": 19.05217,
+   "langs": 17,
+   "stars": 2,
+   "type": "église rupestre | église catholique",
+   "wikidataDescription": "",
+   "frwiki": "Église troglodyte Notre-Dame-des-Hongrois",
+   "image": "Rockchapel.JPG",
+   "description": "L'église troglodyte Notre-Dame-des-Hongrois (en hongrois : Magyarok Nagyasszonya sziklatemplom) est une église catholique romaine de Budapest située à flanc du Gellért-hegy, en face du Szabadság híd. Elle est aménagée dans une cavité souterraine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q934011",
+   "name": "Place Calvin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.48969,
+   "lon": 19.06182,
+   "langs": 14,
+   "stars": 2,
+   "type": "place",
+   "wikidataDescription": "place de Budapest, Hongrie",
+   "frwiki": "Kálvin tér",
+   "image": "Tram line 48 by Kálvin tér stop.jpg",
+   "description": "Kálvin tér est une vaste place triangulaire située au croisement des quartiers de Belváros (5e arr.), Palotanegyed (8e arr.) et Belső-Ferencváros (9e arr.) à Budapest.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q171150",
+   "name": "royaume de Hongrie",
+   "langs": 74,
+   "why": "type non retenu (royaume | état historique | état souverain | état souverain)"
+  },
+  {
+   "qid": "Q193478",
+   "name": "Buda",
+   "langs": 56,
+   "why": "type non retenu (ville)"
+  },
+  {
+   "qid": "Q243652",
+   "name": "République des conseils de Hongrie",
+   "langs": 53,
+   "why": "type non retenu (état historique | état souverain | état croupion)"
+  },
+  {
+   "qid": "Q210205",
+   "name": "Pest",
+   "langs": 46,
+   "why": "type non retenu (quartier | localité disparue | ancienne municipalité)"
+  },
+  {
+   "qid": "Q648716",
+   "name": "Assemblée nationale",
+   "langs": 45,
+   "why": "type non retenu (parlement monocaméral)"
+  },
+  {
+   "qid": "Q265058",
+   "name": "Académie hongroise des sciences",
+   "langs": 39,
+   "why": "type non retenu (académie des sciences | organisme public | académie national)"
+  },
+  {
+   "qid": "Q155103",
+   "name": "bataille de Budapest",
+   "langs": 38,
+   "why": "type non retenu (siège militaire | bataille)"
+  },
+  {
+   "qid": "Q754397",
+   "name": "Grande synagogue de Budapest",
+   "langs": 35,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q841167",
+   "name": "Budapest-Keleti",
+   "langs": 32,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q1191347",
+   "name": "Fédération internationale de judo",
+   "langs": 31,
+   "why": "type non retenu (fédération sportive internationale)"
+  },
+  {
+   "qid": "Q301411",
+   "name": "9e arrondissement de Budapest",
+   "langs": 31,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q852742",
+   "name": "Hongrie centrale",
+   "langs": 29,
+   "why": "type non retenu (région statistique et de planification | premier niveau nuts)"
+  },
+  {
+   "qid": "Q914820",
+   "name": "Sziget Festival",
+   "langs": 29,
+   "why": "type non retenu (festival de musique)"
+  },
+  {
+   "qid": "Q597182",
+   "name": "8e arrondissement de Budapest",
+   "langs": 27,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q522868",
+   "name": "Budapest-Nyugati",
+   "langs": 26,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q697679",
+   "name": "6e arrondissement de Budapest",
+   "langs": 25,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q284541",
+   "name": "7e arrondissement de Budapest",
+   "langs": 25,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q1377490",
+   "name": "Agence de l'Union européenne pour la formation des services répressifs",
+   "langs": 25,
+   "why": "type non retenu (agence décentralisée de l'union européenne | académie de pol)"
+  },
+  {
+   "qid": "Q1094308",
+   "name": "1er arrondissement de Budapest",
+   "langs": 24,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q974038",
+   "name": "12e arrondissement de Budapest",
+   "langs": 24,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q228445",
+   "name": "14e arrondissement de Budapest",
+   "langs": 24,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q1042732",
+   "name": "5e arrondissement de Budapest",
+   "langs": 23,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q960647",
+   "name": "Papp László Budapest Sportaréna",
+   "langs": 23,
+   "why": "type non retenu (aréna)"
+  },
+  {
+   "qid": "Q1068701",
+   "name": "2e arrondissement de Budapest",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q580770",
+   "name": "3e arrondissement de Budapest",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q330026",
+   "name": "11e arrondissement de Budapest",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q764685",
+   "name": "Budapest-Déli",
+   "langs": 22,
+   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac)"
+  },
+  {
+   "qid": "Q731939",
+   "name": "Budavári Sikló",
+   "langs": 22,
+   "why": "type non retenu (ligne de chemin de fer | funiculaire)"
+  },
+  {
+   "qid": "Q851023",
+   "name": "13e arrondissement de Budapest",
+   "langs": 21,
+   "why": "type non retenu (arrondissement de budapest)"
+  },
+  {
+   "qid": "Q1028696",
+   "name": "Deák Ferenc tér",
+   "langs": 19,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q765515",
+   "name": "Magyar Rádió",
+   "langs": 19,
+   "why": "type non retenu (télédiffuseur)"
+  },
+  {
+   "qid": "Q2524860",
+   "name": "Kálvin tér",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2271776",
+   "name": "Mexikói út",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q851167",
+   "name": "ligne 60",
+   "langs": 16,
+   "why": "type non retenu (chemin de fer à crémaillère | ligne de tramway)"
+  },
+  {
+   "qid": "Q1029092",
+   "name": "Vörösmarty tér",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1028985",
+   "name": "Bajcsy-Zsilinszky út",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1029098",
+   "name": "Oktogon",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2414439",
+   "name": "Bajza utca",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2301391",
+   "name": "Széchenyi fürdő",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2523452",
+   "name": "Lehel tér",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2657073",
+   "name": "Keleti pályaudvar",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2656757",
+   "name": "Puskás Ferenc Stadion",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2413637",
+   "name": "Vörösmarty utca",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2412345",
+   "name": "Kodály körönd",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2301380",
+   "name": "Hősök tere",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2633819",
+   "name": "Dózsa György út",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3501475",
+   "name": "Szent Gellért tér",
+   "langs": 15,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2533009",
+   "name": "Széll Kálmán tér",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q285913",
+   "name": "Blaha Lujza tér",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2657040",
+   "name": "Déli pályaudvar",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2523469",
+   "name": "Batthyány tér",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2524878",
+   "name": "Kossuth Lajos tér",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1029127",
+   "name": "Opera",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2387571",
+   "name": "Pöttyös utca",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2635058",
+   "name": "Ecseri út",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2523443",
+   "name": "Corvin-negyed",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q601096",
+   "name": "Ferenciek tere",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2525170",
+   "name": "Arany János utca",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2632101",
+   "name": "Forgách utca",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3194854",
+   "name": "Kelenföld vasútállomás",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3546888",
+   "name": "Bikás park",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q930433",
+   "name": "Móricz Zsigmond körtér",
+   "langs": 14,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q897730",
+   "name": "János-hegy",
+   "langs": 14,
+   "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q47487882",
+   "name": "tournoi de tennis de Budapest (WTA 2018)",
+   "langs": 14,
+   "why": "type non retenu (édition d'un tournoi de tennis | tournoi de tennis de budape)"
+  },
+  {
+   "qid": "Q60770754",
+   "name": "tournoi de tennis de Budapest (WTA 2019)",
+   "langs": 14,
+   "why": "type non retenu (édition d'un tournoi de tennis | tournoi de tennis de budape)"
+  },
+  {
+   "qid": "Q779210",
+   "name": "Astoria",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q721970",
+   "name": "Népliget",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q591798",
+   "name": "Nyugati pályaudvar",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q253156",
+   "name": "Nagyvárad tér",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2633721",
+   "name": "Semmelweis klinikák",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2632500",
+   "name": "Göncz Árpád városközpont",
+   "langs": 13,
+   "why": "type non retenu (station de métro | terminus | gare ou arrêt de transport en )"
+  },
+  {
+   "qid": "Q2981913",
+   "name": "Gyöngyösi utca",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2908334",
+   "name": "Újbuda-központ",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3092987",
+   "name": "Fővám tér",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3454149",
+   "name": "Rákóczi tér",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q3347181",
+   "name": "II. János Pál pápa tér",
+   "langs": 13,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q800998",
+   "name": "Budapest-Kelenföld",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire)"
+  },
+  {
+   "qid": "Q2657037",
+   "name": "Pillangó utca",
+   "langs": 12,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q804651",
+   "name": "Institut Balassi",
+   "langs": 12,
+   "why": "type non retenu (organisation | organisme de gestion budgétaire)"
+  }
+ ]
+}

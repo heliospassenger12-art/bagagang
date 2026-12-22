@@ -173,37 +173,43 @@ def city_center(title):
 
 
 TITLE_WORDS = {
-    'fr': ['musée', 'église', 'cathédrale', 'basilique', 'palais', 'château', 'parc', 'jardin', 'monument', 'pont', 'tour',
-           'place', 'marché', 'théâtre', 'opéra', 'mosquée', 'plage', 'fontaine', 'porte', 'abbaye', 'galerie', 'temple',
-           'casa', 'villa', 'mémorial', 'colline', 'arc', 'stade', 'zoo', 'aquarium'],
-    'en': ['museum', 'church', 'cathedral', 'basilica', 'palace', 'castle', 'park', 'garden', 'gardens', 'bridge', 'tower',
-           'square', 'market', 'theatre', 'opera', 'mosque', 'beach', 'fountain', 'gate', 'abbey', 'gallery', 'temple',
-           'hall', 'memorial', 'monument', 'hill', 'arch', 'stadium', 'zoo', 'aquarium', 'house', 'eye', 'column'],
+    'fr': ['musée', 'église', 'cathédrale', 'basilique', 'palais', 'château', 'parc', 'jardin', 'pont', 'tour', 'place',
+           'plage', 'mosquée', 'théâtre'],
+    'en': ['museum', 'church', 'cathedral', 'basilica', 'palace', 'castle', 'park', 'garden', 'bridge', 'tower', 'square',
+           'beach', 'mosque', 'theatre'],
 }
+
+
+def search_page(lang, search, offset):
+    data = wiki(lang, generator='search', gsrsearch=search, gsrsort='incoming_links_desc', gsrlimit=50, gsrnamespace=0,
+                gsroffset=offset, prop='pageprops', ppprop='wikibase_item')
+    return data.get('query', {}).get('pages', [])
 
 
 def candidates(center, radius_km):
     """
-    Fiches Wikidata des articles autour du centre, les plus cités d'abord : 300 articles tous sujets (fr),
-    puis 400 articles dont le TITRE dit que c'est un lieu à voir (« musée », « bridge »…), en fr et en en.
+    Fiches Wikidata des articles autour du centre, les plus cités d'abord : 300 articles tous sujets en français,
+    200 en anglais, puis, mot par mot, les 50 premiers dont le TITRE dit que c'est un lieu à voir (« musée », « bridge »…).
+    Une seule condition par demande : Wikipédia répond « rien » sans prévenir aux demandes groupées (OR) quand il est chargé.
     """
     near = f'nearcoord:{radius_km}km,{center[0]},{center[1]}'
-    searches = [('fr', near, 300)]
-    for lang in ('fr', 'en'):
-        searches.append((lang, near + ' ' + ' OR '.join(f'intitle:{word}' for word in TITLE_WORDS[lang]), 400))
     found = []
-    for lang, search, limit in searches:
+
+    def keep(pages):
+        for page in pages:
+            qid = page.get('pageprops', {}).get('wikibase_item')
+            if qid and qid not in found:
+                found.append(qid)
+
+    for lang, limit in (('fr', 300), ('en', 200)):
         for offset in range(0, limit, 50):
-            data = wiki(lang, generator='search', gsrsearch=search,
-                        gsrsort='incoming_links_desc', gsrlimit=50, gsrnamespace=0, gsroffset=offset,
-                        prop='pageprops', ppprop='wikibase_item')
-            pages = data.get('query', {}).get('pages', [])
-            for page in pages:
-                qid = page.get('pageprops', {}).get('wikibase_item')
-                if qid and qid not in found:
-                    found.append(qid)
+            pages = search_page(lang, near, offset)
+            keep(pages)
             if len(pages) < 50:
                 break
+    for lang in ('fr', 'en'):
+        for word in TITLE_WORDS[lang]:
+            keep(search_page(lang, f'{near} intitle:{word}', 0))
     return found
 
 

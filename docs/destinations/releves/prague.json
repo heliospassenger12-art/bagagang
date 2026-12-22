@@ -1,0 +1,1083 @@
+{
+ "key": "prague",
+ "name": "Prague",
+ "aliases": [
+  "prague",
+  "praha",
+  "prag"
+ ],
+ "tz": "Europe/Prague",
+ "center": [
+  50.0878,
+  14.4205
+ ],
+ "wikidata": "Q1085",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q193369",
+   "name": "Château de Prague",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.09,
+   "lon": 14.4,
+   "langs": 65,
+   "stars": 4,
+   "type": "château fort | colline fortifiée | château",
+   "wikidataDescription": "château fort situé à Prague, Tchéquie",
+   "frwiki": "Château de Prague",
+   "image": "Castillo de Praga, Praga, República Checa, 2022-07-02, DD 209.jpg",
+   "description": "Le château de Prague (en tchèque : Pražský hrad) est le château où les rois de Bohême, les empereurs du Saint-Empire romain germanique, les présidents de la République tchécoslovaque, puis de la Tchéquie, siègent ou ont siégé.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q204871",
+   "name": "Pont Charles",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08639,
+   "lon": 14.41194,
+   "langs": 61,
+   "stars": 4,
+   "type": "pont en maçonnerie | pont en arc | passerelle | rue",
+   "wikidataDescription": "pont situé à Prague, Tchéquie",
+   "frwiki": "Pont Charles",
+   "image": "Prague 07-2016 View from Petrinska Tower img2.jpg",
+   "description": "Le pont Charles (en tchèque : Karlův most ) est un pont qui relie la Vieille Ville de Prague (Staré Město en tchèque) au quartier de Malá Strana, au pied du château de Prague. Sa construction remonte au XIVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q729370",
+   "name": "Horloge astronomique de Prague",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08699,
+   "lon": 14.4207,
+   "langs": 46,
+   "stars": 3,
+   "type": "horloge astronomique | cadran 24 heures | clocher-tour",
+   "wikidataDescription": "horloge astronomique médiévale",
+   "frwiki": "Horloge astronomique de Prague",
+   "image": "Prague Clock Tower.jpg",
+   "description": "L'horloge astronomique de Prague (en tchèque Pražský orloj) est une horloge astronomique médiévale qui se trouve à Prague, capitale de la Tchéquie, sur la place de la Vieille-Ville. L'horloge est située sur le mur sud de l'hôtel de ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q188112",
+   "name": "Musée national de Prague",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.07899,
+   "lon": 14.43078,
+   "langs": 41,
+   "stars": 3,
+   "type": "musée national | musée | structure de recherche | maison d'édition",
+   "wikidataDescription": "",
+   "frwiki": "Musée national de Tchéquie",
+   "image": "Museo Nacional, Praga, República Checa, 2022-07-02, DD 265-267 HDR.jpg",
+   "description": "Le musée national de Tchéquie (en tchèque : Národní muzeum, abrégé en NM) est le plus important musée de Prague et de République tchèque. Il a été fondé en 1818 et comprenait les collections privées de la noblesse tchèque de l’époque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q847613",
+   "name": "Place Venceslas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08231,
+   "lon": 14.42614,
+   "langs": 40,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Prague",
+   "frwiki": "Place Venceslas",
+   "image": "Václavské náměstí z půlky.jpg",
+   "description": "La place Venceslas (en tchèque Václavské náměstí ) est, au cœur de la ville, une des places principales de Prague, en République tchèque. Il s'agit d'une ancienne place, appelée autrefois le Marché aux chevaux (Kǒnský trh).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q421678",
+   "name": "Place de la Vieille-Ville",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.0875,
+   "lon": 14.42139,
+   "langs": 40,
+   "stars": 3,
+   "type": "place",
+   "wikidataDescription": "place de Prague",
+   "frwiki": "Place de la Vieille-Ville",
+   "image": "Prague 07-2016 View from Old Town Hall Tower img3.jpg",
+   "description": "La place de la Vieille-Ville (en tchèque Staroměstské náměstí et en allemand Altstädter Ring), à Prague (Tchéquie), est située au cœur du centre historique de la capitale tchèque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q616334",
+   "name": "Vyšehrad",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.06443,
+   "lon": 14.41764,
+   "langs": 38,
+   "stars": 3,
+   "type": "forteresse | ruine | colline fortifiée",
+   "wikidataDescription": "",
+   "frwiki": "Vyšehrad",
+   "image": "Praha 2, Pevnost Vyšehrad 20170808 014.jpg",
+   "description": "Vyšehrad est un quartier au sud du centre historique de Prague où se situe le château fort (hrad) éponyme, construit sous le règne des Přemyslides au Xe siècle sur une colline qui domine la Vltava, au confluent de la rivière Botič.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1453427",
+   "name": "Église de Notre-Dame de Týn",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.08771,
+   "lon": 14.4227,
+   "langs": 37,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "",
+   "frwiki": "Église Notre-Dame du Týn",
+   "image": "Prague 07-2016 View from Old Town Hall Tower img2.jpg",
+   "description": "L'église Notre-Dame du Týn (en tchèque : Chrám Panny Marie před Týnem) est une église de Prague, qui domine la place de la Vieille-Ville, face à l'École Týn, avec des clochers de 80 mètres de hauteur.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q64858",
+   "name": "Synot Tip Aréna",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 50.0675,
+   "lon": 14.4715,
+   "langs": 33,
+   "stars": 3,
+   "type": "stade de football",
+   "wikidataDescription": "stade de footbal situé à Prague",
+   "frwiki": "Sinobo Stadium",
+   "image": "Synot Tip Arena - Viktoria Plzen - FC Barcelona 0-4.jpg",
+   "description": "La Fortuna Arena, est un stade de football situé à Prague en Tchéquie. Il s'agit du stade le plus moderne du pays, il accueille les matchs de l'équipe du SK Slavia Prague ainsi que ceux de l'Équipe de Tchéquie de football.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q969482",
+   "name": "Monastère de Strahov",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.08596,
+   "lon": 14.38928,
+   "langs": 32,
+   "stars": 3,
+   "type": "monastère | couvent | collégiale",
+   "wikidataDescription": "église tchèque",
+   "frwiki": "Monastère de Strahov",
+   "image": "Praha, Hradcany - Strahovsky klaster (pohled z ulice Uvoz).jpg",
+   "description": "Le monastère de Strahov, situé dans le quartier de Hradčany à Prague, est le plus ancien monastère prémontré de Bohême, fondé en 1143, et l’un des plus importants monuments architecturaux de la République tchèque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1100429",
+   "name": "Clementinum",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08667,
+   "lon": 14.41639,
+   "langs": 28,
+   "stars": 2,
+   "type": "complexe immobilier",
+   "wikidataDescription": "",
+   "frwiki": "Clementinum",
+   "image": "Klementinum z Mariánského nám 1.jpg",
+   "description": "Le Clementinum (Klementinum en tchèque), sis dans la Vieille Ville de Prague, abrite la bibliothèque nationale tchèque, fondée en 1781. Dès 1782 le Clementinum sert de dépôt légal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1413217",
+   "name": "Tour de télévision de Žižkov",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 50.08083,
+   "lon": 14.45139,
+   "langs": 28,
+   "stars": 2,
+   "type": "tour d'observation | tour de télévision",
+   "wikidataDescription": "tour de télécommunications et d'observation",
+   "frwiki": "Tour de télévision de Žižkov",
+   "image": "Žižkov tv tower.jpg",
+   "description": "La tour de télévision de Žižkov (en tchèque : Žižkovská televizní věž) est une tour de télécommunications et d'observation construite entre 1985 et 1992 à Prague, à l'époque en République socialiste tchécoslovaque, selon les plans de l'architecte Václav…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1535529",
+   "name": "Ruelle d'Or",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.09204,
+   "lon": 14.40418,
+   "langs": 27,
+   "stars": 2,
+   "type": "rue",
+   "wikidataDescription": "",
+   "frwiki": "Ruelle d'Or",
+   "image": "Callejón del oro, Praga, República Checa, 2022-07-02, DD 139.jpg",
+   "description": "La ruelle d'Or (en tchèque Zlatá ulička), est une célèbre ruelle pavée de Prague, dans l'enceinte du château de Prague, dans le quartier de Hradcany, en Tchéquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1488700",
+   "name": "Tour Poudrière de Prague",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.08722,
+   "lon": 14.42778,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée | tour | porte de ville",
+   "wikidataDescription": "édifice gothique connu de la capitale tchèque datant de 1475",
+   "frwiki": "Tour Poudrière de Prague",
+   "image": "Prague 07-2016 Powder Tower from Republic Square.jpg",
+   "description": "La tour poudrière (en tchèque Prašná brána) est un des édifices les plus connus de la ville de Prague. Elle est la limite entre la vieille Ville et la nouvelle Ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q990003",
+   "name": "Synagogue espagnole",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.09036,
+   "lon": 14.42083,
+   "langs": 26,
+   "stars": 2,
+   "type": "synagogue",
+   "wikidataDescription": "synagogue à Prague",
+   "frwiki": "Synagogue espagnole (Prague)",
+   "image": "Sinagoga Española, Praga, República Checa, 2022-07-02, DD 29.jpg",
+   "description": "La synagogue espagnole (en tchèque Španělská Synagoga) a été construite en 1868 à l'emplacement de la plus ancienne synagogue Altshul de Prague qui datait du XIIe siècle et qui a été détruite en 1867.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220086",
+   "name": "Zoo de Prague",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 50.11694,
+   "lon": 14.40611,
+   "langs": 26,
+   "stars": 2,
+   "type": "parc zoologique | organisation | destination touristique | organisation à but non lucratif",
+   "wikidataDescription": "parc zoologique tchèque",
+   "frwiki": "Zoo de Prague",
+   "image": "Zoo Praha.JPG",
+   "description": "Le zoo de Prague est un parc zoologique tchèque situé dans le district de Troja, au nord de Prague, à côté du château de Troja. Il a été fondé en 1931 dans le but « d'avancer l'étude de la zoologie, de protéger la faune sauvage et d'éduquer le public ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q956163",
+   "name": "Cathédrale Saints-Cyrille-et-Méthode",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.0759,
+   "lon": 14.417,
+   "langs": 25,
+   "stars": 2,
+   "type": "cathédrale orthodoxe | église",
+   "wikidataDescription": "église tchèque",
+   "frwiki": "Cathédrale Saints-Cyrille-et-Méthode de Prague",
+   "image": "Cyril a Metoděj Resslova 4.jpg",
+   "description": "La cathédrale Saints-Cyrille-et-Méthode (en tchèque : Katedrální chrám sv. Cyrila a Metoděje) est une cathédrale orthodoxe du centre de Prague, située rue Resslova, datant du XVIIIe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1630131",
+   "name": "Mur Lennon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08624,
+   "lon": 14.40695,
+   "langs": 25,
+   "stars": 2,
+   "type": "mur",
+   "wikidataDescription": "",
+   "frwiki": "Mur Lennon",
+   "image": "JohnLennonWall.jpg",
+   "description": "Le mur Lennon (en tchèque : Lennonova zeď) ou « Lennon Wall » est un mémorial informel à John Lennon à Prague, en République tchèque. Depuis les années 1980, il recueille des hommages sous la forme de graffitis.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2420392",
+   "name": "Église Saint-Nicolas de Malá Strana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.08778,
+   "lon": 14.40361,
+   "langs": 25,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "édifice religieux à Prague",
+   "frwiki": "Église Saint-Nicolas de Prague (Malá Strana)",
+   "image": "Malá Strana kostel sv. Mikuláše z Petřína-3.jpg",
+   "description": "L'église Saint-Nicolas (en tchèque : Kostel svatého Mikuláše) est un édifice religieux catholique de style baroque sis au cœur de Malá Strana, un quartier ancien de Prague à l'ouest de la Vltava (République tchèque).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q569877",
+   "name": "Palais Wallenstein",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.09,
+   "lon": 14.40667,
+   "langs": 24,
+   "stars": 2,
+   "type": "palais | bâtiment parlementaire",
+   "wikidataDescription": "édifice législatif situé à Prague en Tchéquie",
+   "frwiki": "Palais Wallenstein",
+   "image": "Valdstejnsky Palace Lobkowicz wing.jpg",
+   "description": "Le palais Wallenstein (en tchèque : Valdštejnský palác) est un palais construit dans le quartier de Malá Strana à Prague en Tchéquie. C'est un très bel exemple d'architecture baroque dans sa première phase. Depuis 1992, il abrite le siège du Sénat tchèque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q521155",
+   "name": "Théâtre des États",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 50.08611,
+   "lon": 14.42389,
+   "langs": 24,
+   "stars": 2,
+   "type": "théâtre | opéra",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre des États",
+   "image": "Praha Stavovské divadlo 5.jpg",
+   "description": "Le théâtre des États (en tchèque : Stavovské divadlo) est une salle de théâtre d'architecture baroque située à Prague et dont le nom rappelle la division en trois ordres (ou états) de la couronne de Bohême.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q603573",
+   "name": "Enfant Jésus de Prague",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08556,
+   "lon": 14.40333,
+   "langs": 23,
+   "stars": 2,
+   "type": "statue de jésus-christ | statue vêtue | pontifically crowned christological image",
+   "wikidataDescription": "type de figurine représentant l'Enfant-Jésus avec une tête et des extrémités en cire, un corps en textiles revêtu d'un costume en tissus précieux",
+   "frwiki": "Enfant Jésus de Prague",
+   "image": "Child Jesus of Prague (original statue).jpg",
+   "description": "L'Enfant Jésus de Prague est une statuette représentant Jésus-Christ enfant. Elle se trouve dans l'église Sainte-Marie-de-la-Victoire, à Prague (République tchèque).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q959499",
+   "name": "Monastère de Břevnov",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.08444,
+   "lon": 14.35694,
+   "langs": 23,
+   "stars": 2,
+   "type": "abbaye | monastère",
+   "wikidataDescription": "abbaye tchèque",
+   "frwiki": "Monastère de Břevnov",
+   "image": "Praha Břevnov monastery from SE DSCN0284.JPG",
+   "description": "Le monastère de Břevnov (en allemand Stift Breunau ou Erzabtei Breunau) est le second plus ancien ensemble monastique de la Bohême situé dans le quartier de Břevnov à Prague, après celui du cloître Saint-Georges qui est lui destiné aux femmes et situé au…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27017",
+   "name": "Palais Kinských",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08806,
+   "lon": 14.42167,
+   "langs": 22,
+   "stars": 2,
+   "type": "palais | bâtiment de musée",
+   "wikidataDescription": "monument de Prague",
+   "frwiki": "Palais Kinský (Prague)",
+   "image": "Praha - Palac Goltz-Kinskych.jpg",
+   "description": "Le palais Kinský est un palais baroque situé à Prague en République tchèque, sur la place de la Vieille-Ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12256",
+   "name": "Tour de Petřín",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 50.08354,
+   "lon": 14.39505,
+   "langs": 21,
+   "stars": 2,
+   "type": "tour d'observation",
+   "wikidataDescription": "tour en acier à Prague",
+   "frwiki": "Tour de Petřín",
+   "image": "Prague 07-2016 View from Lesser Town Nicholas Church img5.jpg",
+   "description": "La tour de Petřín (en tchèque Petřínská rozhledna) est une tour en acier, d'une hauteur de 63 mètres qui domine la ville de Prague.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2424070",
+   "name": "Belvédère de la reine Anne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.09361,
+   "lon": 14.40542,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée | belvédère",
+   "wikidataDescription": "",
+   "frwiki": "Belvédère de la reine Anne",
+   "image": "Pražský hrad, Letohrádek královny Anny 02.jpg",
+   "description": "Le belvédère de la reine Anne (en tchèque : Letohrádek královny Anny), dit aussi maison mathématique (Matematický dům), est un château de la Renaissance dans le jardin royal de Prague, en Tchéquie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q96482839",
+   "name": "Musée national des techniques de Prague",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.0975,
+   "lon": 14.42483,
+   "langs": 15,
+   "stars": 2,
+   "type": "structure de recherche | organisation | musée",
+   "wikidataDescription": "",
+   "frwiki": "Musée national des Techniques de Prague",
+   "image": "Praha, Holešovice, zemědělské a technické muzeum.JPG",
+   "description": "Le musée national des Techniques de Prague est le plus grand musée des techniques de toute la Tchéquie. Fondé en 1908, il assure la conservation de 3 500 m linéaires d'archives et d'environ 250 000 livres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q394832",
+   "name": "Couvent Sainte-Agnès",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.09249,
+   "lon": 14.42486,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de musée | monastère",
+   "wikidataDescription": "église tchèque",
+   "frwiki": "Couvent Sainte-Agnès",
+   "image": "Anežský klášter sv. Salvátor a sv. František 1.jpg",
+   "description": "Le couvent Sainte-Agnès est un ancien couvent de clarisses, fondé à Prague en 1233 par sainte Agnès de Bohême, sœur du roi Venceslas Ier, qui en fut également la première supérieure. Il se situe au nord-est de la Vieille Ville, rue Anežská.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3333173",
+   "name": "Mémorial national de Vítkov",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.0883,
+   "lon": 14.4494,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de musée | mausolée",
+   "wikidataDescription": "monument à Prague",
+   "frwiki": "Mémorial national de Vítkov",
+   "image": "Památník Národní památník (Žižkov).JPG",
+   "description": "Le mémorial national de Vítkov (en tchèque Národní památník na Vítkově) à Prague, est un monument de style fonctionnaliste, situé au sommet de la colline de Vítkov qui domine le quartier de Žižkov.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q813969",
+   "name": "Musée Bedřich-Smetana",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.08542,
+   "lon": 14.41297,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée | musée biographique",
+   "wikidataDescription": "musée de Prague, en République tchèque, dédié au compositeur Bedřich Smetana",
+   "frwiki": "Musée Bedřich-Smetana",
+   "image": "Praha Lávka MBS 1.jpg",
+   "description": "Le musée Bedřich-Smetana, ou Muzeum Bedřicha Smetany en tchèque, est un musée de Prague, en République tchèque. Dédié au compositeur Bedřich Smetana, il est situé en bordure de la Vieille Ville, sur les quais de la Vltava, depuis son ouverture le 12 mai 1936.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q33946",
+   "name": "Tchécoslovaquie",
+   "langs": 149,
+   "why": "type non retenu (état souverain | état historique)"
+  },
+  {
+   "qid": "Q5949",
+   "name": "Cathédrale Saint-Guy de Prague",
+   "langs": 59,
+   "why": "doublon de Château de Prague"
+  },
+  {
+   "qid": "Q1967876",
+   "name": "bibliothèque nationale de la République tchèque",
+   "langs": 58,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque académique | structure)"
+  },
+  {
+   "qid": "Q152750",
+   "name": "protectorat de Bohême-Moravie",
+   "langs": 52,
+   "why": "type non retenu (état historique | protectorat)"
+  },
+  {
+   "qid": "Q244816",
+   "name": "maison dansante",
+   "langs": 48,
+   "why": "type non retenu (immeuble de bureaux)"
+  },
+  {
+   "qid": "Q748211",
+   "name": "Vieille Ville de Prague",
+   "langs": 43,
+   "why": "type non retenu (unité cadastrale en république tchèque | municipalité tchèqu)"
+  },
+  {
+   "qid": "Q753289",
+   "name": "Malá Strana",
+   "langs": 40,
+   "why": "type non retenu (unité cadastrale en république tchèque | municipalité tchèqu)"
+  },
+  {
+   "qid": "Q1419555",
+   "name": "Galerie nationale de Prague",
+   "langs": 37,
+   "why": "pas de coordonnées"
+  },
+  {
+   "qid": "Q732697",
+   "name": "théâtre national",
+   "langs": 36,
+   "why": "type non retenu (compagnie de théâtre | organisation)"
+  },
+  {
+   "qid": "Q744598",
+   "name": "Hradčany",
+   "langs": 36,
+   "why": "type non retenu (unité cadastrale en république tchèque | section de municipa)"
+  },
+  {
+   "qid": "Q753292",
+   "name": "Josefov",
+   "langs": 35,
+   "why": "type non retenu (unité cadastrale en république tchèque | section de municipa)"
+  },
+  {
+   "qid": "Q666778",
+   "name": "insurrection de Prague",
+   "langs": 32,
+   "why": "type non retenu (rébellion)"
+  },
+  {
+   "qid": "Q1329478",
+   "name": "Université technique de Prague",
+   "langs": 32,
+   "why": "type non retenu (université publique | éditeur en accès libre | structure de )"
+  },
+  {
+   "qid": "Q715264",
+   "name": "opération Anthropoid",
+   "langs": 32,
+   "why": "type non retenu (opération militaire)"
+  },
+  {
+   "qid": "Q443107",
+   "name": "Synagogue Vieille-Nouvelle",
+   "langs": 32,
+   "why": "doublon de Place de la Vieille-Ville"
+  },
+  {
+   "qid": "Q341134",
+   "name": "Česká televize",
+   "langs": 30,
+   "why": "type non retenu (télédiffuseur de service public | organisation | maison d'éd)"
+  },
+  {
+   "qid": "Q751174",
+   "name": "Prague-Centrale",
+   "langs": 30,
+   "why": "type non retenu (gare ferroviaire)"
+  },
+  {
+   "qid": "Q753219",
+   "name": "Nové Město",
+   "langs": 29,
+   "why": "type non retenu (unité cadastrale en république tchèque | section de municipa)"
+  },
+  {
+   "qid": "Q692207",
+   "name": "O2 arena",
+   "langs": 29,
+   "why": "type non retenu (aréna | bâtiment)"
+  },
+  {
+   "qid": "Q251062",
+   "name": "banque nationale tchèque",
+   "langs": 28,
+   "why": "type non retenu (banque centrale | organisation)"
+  },
+  {
+   "qid": "Q427604",
+   "name": "Petřín",
+   "langs": 28,
+   "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q438026",
+   "name": "Cimetière juif de Prague",
+   "langs": 28,
+   "why": "doublon de Horloge astronomique de Prague"
+  },
+  {
+   "qid": "Q790756",
+   "name": "Studios Barrandov",
+   "langs": 26,
+   "why": "type non retenu (studio de cinéma | entreprise | entreprise | société de prod)"
+  },
+  {
+   "qid": "Q374686",
+   "name": "Académie tchèque des sciences",
+   "langs": 26,
+   "why": "type non retenu (académie des sciences | organisation)"
+  },
+  {
+   "qid": "Q1437065",
+   "name": "Basilique Saint-Georges de Prague",
+   "langs": 26,
+   "why": "doublon de Château de Prague"
+  },
+  {
+   "qid": "Q223622",
+   "name": "bataille de Prague",
+   "langs": 25,
+   "why": "type non retenu (bataille)"
+  },
+  {
+   "qid": "Q831362",
+   "name": "chapelle de Bethléem",
+   "langs": 24,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q2916171",
+   "name": "Basilique Saint-Pierre et Saint-Paul",
+   "langs": 23,
+   "why": "doublon de Vyšehrad"
+  },
+  {
+   "qid": "Q378120",
+   "name": "Žižkov",
+   "langs": 22,
+   "why": "type non retenu (quartier | unité cadastrale en république tchèque | section )"
+  },
+  {
+   "qid": "Q118967",
+   "name": "Cimetière de Vyšehrad",
+   "langs": 22,
+   "why": "doublon de Vyšehrad"
+  },
+  {
+   "qid": "Q973974",
+   "name": "Prague 1",
+   "langs": 21,
+   "why": "type non retenu (district administratif de prague | district territorial de p)"
+  },
+  {
+   "qid": "Q2475128",
+   "name": "Dejvická",
+   "langs": 21,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2444636",
+   "name": "Prague 2",
+   "langs": 20,
+   "why": "type non retenu (district administratif de prague | district territorial de p)"
+  },
+  {
+   "qid": "Q1752646",
+   "name": "bourse de Prague",
+   "langs": 20,
+   "why": "pas de coordonnées"
+  },
+  {
+   "qid": "Q1624461",
+   "name": "Holešovice",
+   "langs": 19,
+   "why": "type non retenu (unité cadastrale en république tchèque | section de municipa)"
+  },
+  {
+   "qid": "Q2598899",
+   "name": "Prague 3",
+   "langs": 19,
+   "why": "type non retenu (district administratif de prague | district territorial de p)"
+  },
+  {
+   "qid": "Q2667290",
+   "name": "Prague 6",
+   "langs": 19,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q1776937",
+   "name": "Festival du Printemps de Prague",
+   "langs": 19,
+   "why": "type non retenu (festival de musique)"
+  },
+  {
+   "qid": "Q2655155",
+   "name": "Muzeum",
+   "langs": 19,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2163001",
+   "name": "Jiřího z Poděbrad",
+   "langs": 19,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2659765",
+   "name": "Skalka",
+   "langs": 19,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q414009",
+   "name": "Académie des beaux-arts de Prague",
+   "langs": 18,
+   "why": "type non retenu (académie des beaux-arts | bâtiment universitaire | structure)"
+  },
+  {
+   "qid": "Q1877386",
+   "name": "Florenc",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2992657",
+   "name": "Hradčanská",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1867691",
+   "name": "Strašnická",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2338829",
+   "name": "Depo Hostivař",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q1556730",
+   "name": "Ládví",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2013931",
+   "name": "Vyšehrad",
+   "langs": 18,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun en s)"
+  },
+  {
+   "qid": "Q1734030",
+   "name": "Karlín",
+   "langs": 17,
+   "why": "type non retenu (unité cadastrale en république tchèque | section de municipa)"
+  },
+  {
+   "qid": "Q942842",
+   "name": "Smíchov",
+   "langs": 17,
+   "why": "type non retenu (municipalité tchèque ayant statut de ville | unité cadastral)"
+  },
+  {
+   "qid": "Q2686587",
+   "name": "Prague 4",
+   "langs": 17,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q2743565",
+   "name": "Prague 13",
+   "langs": 17,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q2137688",
+   "name": "Můstek",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1880944",
+   "name": "I. P. Pavlova",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2084685",
+   "name": "Pražského povstání",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1972106",
+   "name": "Náměstí Míru",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2643308",
+   "name": "Malostranská",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2639826",
+   "name": "Staroměstská",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2309787",
+   "name": "Flora",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2659859",
+   "name": "Želivského",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2321857",
+   "name": "Prosek",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1759754",
+   "name": "Kobylisy",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2618245",
+   "name": "Pankrác",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q586457",
+   "name": "Kačerov",
+   "langs": 17,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1502676",
+   "name": "funiculaire de Petřín",
+   "langs": 17,
+   "why": "type non retenu (funiculaire)"
+  },
+  {
+   "qid": "Q662985",
+   "name": "Vinohrady",
+   "langs": 16,
+   "why": "type non retenu (ville | unité cadastrale en république tchèque | section de )"
+  },
+  {
+   "qid": "Q577602",
+   "name": "Prague 5",
+   "langs": 16,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q1490045",
+   "name": "Prague 7",
+   "langs": 16,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q2071681",
+   "name": "Prague 8",
+   "langs": 16,
+   "why": "type non retenu (quartier de prague)"
+  },
+  {
+   "qid": "Q2444921",
+   "name": "Prague 10",
+   "langs": 16,
+   "why": "type non retenu (district administratif de prague | quartier de prague)"
+  },
+  {
+   "qid": "Q771525",
+   "name": "Jinonice",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2314277",
+   "name": "Radlická",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q1982876",
+   "name": "Anděl",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2661727",
+   "name": "Karlovo náměstí",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2552833",
+   "name": "Národní třída",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2088679",
+   "name": "Náměstí Republiky",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q5063913",
+   "name": "Nemocnice Motol",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2657248",
+   "name": "Střížkov",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q8043200",
+   "name": "Nádraží Holešovice",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  },
+  {
+   "qid": "Q2614771",
+   "name": "Vltavská",
+   "langs": 16,
+   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
+  }
+ ]
+}

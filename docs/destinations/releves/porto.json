@@ -1,0 +1,318 @@
+{
+ "key": "porto",
+ "name": "Porto",
+ "aliases": [
+  "porto",
+  "oporto"
+ ],
+ "tz": "Europe/Lisbon",
+ "center": [
+  41.1495,
+  -8.6108
+ ],
+ "wikidata": "Q36433",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q271454",
+   "name": "Stade du Dragon",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 41.16176,
+   "lon": -8.58393,
+   "langs": 43,
+   "stars": 3,
+   "type": "stade | patrimoine culturel",
+   "wikidataDescription": "bâtiment de Porto, Portugal",
+   "frwiki": "Stade du Dragon",
+   "image": "Estádio do Dragão (8468978586).jpg",
+   "description": "Le stade du Dragon (en portugais : Estádio do Dragão) est un stade de football situé à Porto au Portugal. Érigé en 2003 en vue de l'Euro 2004 au Portugal, il est le domicile du FC Porto et remplace le Estádio das Antas devenu vétuste.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1322447",
+   "name": "Pont Dom-Luís",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.13972,
+   "lon": -8.60944,
+   "langs": 31,
+   "stars": 3,
+   "type": "pont en arc par-dessous | pont routier et ferroviaire | pont en arc en treillis | pont métallique | patrimoine culturel ",
+   "wikidataDescription": "pont à Porto, Portugal",
+   "frwiki": "Pont Dom-Luís",
+   "image": "Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 02.JPG",
+   "description": "Le pont Louis Ier est l'un des ponts situé sur le Douro au Portugal, reliant Porto à Vila Nova de Gaia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q917274",
+   "name": "Casa da Música",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 41.15889,
+   "lon": -8.63071,
+   "langs": 25,
+   "stars": 2,
+   "type": "bâtiment de salle de concert | théâtre",
+   "wikidataDescription": "bâtiment de Cedofeita, Porto, Portugal",
+   "frwiki": "Casa da Música",
+   "image": "General views of Casa da Música 66.jpg",
+   "description": "La Casa da Música est une salle de spectacle de la ville de Porto, au Portugal qui héberge ses trois orchestres Orquestra Nacional do Porto, Orquestra Barroca et Remix Ensemble.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1550899",
+   "name": "Pont Maria Pia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.13982,
+   "lon": -8.59702,
+   "langs": 23,
+   "stars": 2,
+   "type": "pont ferroviaire | pont en arc en treillis | pont métallique | patrimoine culturel | patrimoine industriel",
+   "wikidataDescription": "",
+   "frwiki": "Pont Maria Pia",
+   "image": "Ponte D. Maria Pia-Porto.JPG",
+   "description": "Le pont Maria Pia est un grand viaduc ferroviaire qui franchit le Douro à Porto (Portugal).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1441255",
+   "name": "Cathédrale de Porto",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.14282,
+   "lon": -8.6112,
+   "langs": 22,
+   "stars": 2,
+   "type": "cathédrale | patrimoine culturel",
+   "wikidataDescription": "église de Porto, Portugal",
+   "frwiki": "Cathédrale de Porto",
+   "image": "Catedral de Oporto, Portugal, 2012-05-09, DD 13.JPG",
+   "description": "La cathédrale de Porto est une église forteresse du XIIe siècle sise dans le centre historique de la vieille ville de Porto. De style roman, elle est remaniée aux XVIIe et XVIIIe siècles, mais n’en est pas moins un des monuments les plus anciens de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1371109",
+   "name": "Palais de la Bourse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.14137,
+   "lon": -8.61569,
+   "langs": 20,
+   "stars": 2,
+   "type": "palais | patrimoine culturel | ancien hôtel de ville",
+   "wikidataDescription": "palais à Porto, au Portugal",
+   "frwiki": "Palacio da Bolsa",
+   "image": "Exterior of Palácio da Bolsa no Porto 22.jpg",
+   "description": "Le Palácio da Bolsa ou « palais de la bourse » est un bâtiment de style néoclassique construit en 1834. Il est situé dans la ville de Porto, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2781524",
+   "name": "Église Saint-Ildefonse de Porto",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.14629,
+   "lon": -8.60648,
+   "langs": 18,
+   "stars": 2,
+   "type": "église | patrimoine culturel | église paroissiale",
+   "wikidataDescription": "église de Porto, Portugal",
+   "frwiki": "Église Saint-Ildefonse de Porto",
+   "image": "Main facade of the Igreja de Santo Ildefonso 47.jpg",
+   "description": "L'église Saint-Ildefonse (portugais : Igreja de Santo Ildefonso) est une église catholique située près de la Praça de Batalha, dans la ville de Porto au nord du Portugal.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q191135",
+   "name": "Vila Nova de Gaia",
+   "langs": 71,
+   "why": "type non retenu (municipalité du portugal)"
+  },
+  {
+   "qid": "Q322792",
+   "name": "District de Porto",
+   "langs": 53,
+   "why": "type non retenu (district du portugal | circonscription électorale)"
+  },
+  {
+   "qid": "Q1020836",
+   "name": "Rio Tinto",
+   "langs": 27,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q172874",
+   "name": "Circuito da Boavista",
+   "langs": 24,
+   "why": "type non retenu (circuit automobile temporaire)"
+  },
+  {
+   "qid": "Q579250",
+   "name": "Porto-São Bento",
+   "langs": 20,
+   "why": "type non retenu (gare ferroviaire | patrimoine culturel | patrimoine industri)"
+  },
+  {
+   "qid": "Q3408689",
+   "name": "Librairie Lello et Irmão",
+   "langs": 19,
+   "why": "type non retenu (maison d'édition | librairie | patrimoine culturel | maison )"
+  },
+  {
+   "qid": "Q1030214",
+   "name": "Campanhã",
+   "langs": 18,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1973526",
+   "name": "Ramalde",
+   "langs": 18,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q1549939",
+   "name": "Église Saint-François de Porto",
+   "langs": 18,
+   "why": "doublon de Palais de la Bourse"
+  },
+  {
+   "qid": "Q1973541",
+   "name": "Paranhos",
+   "langs": 17,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q892377",
+   "name": "Bonfim",
+   "langs": 17,
+   "why": "type non retenu (freguesia)"
+  },
+  {
+   "qid": "Q2652989",
+   "name": "Aire métropolitaine de Porto",
+   "langs": 17,
+   "why": "type non retenu (sous-région du portugal | aire urbaine)"
+  },
+  {
+   "qid": "Q387691",
+   "name": "Estádio das Antas",
+   "langs": 16,
+   "why": "lieu disparu"
+  },
+  {
+   "qid": "Q672839",
+   "name": "diocèse de Porto",
+   "langs": 15,
+   "why": "type non retenu (diocèse catholique | diocèse suffragant)"
+  },
+  {
+   "qid": "Q1788154",
+   "name": "Freguesia da Sé",
+   "langs": 15,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1937972",
+   "name": "Freguesia de Miragaia",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1973519",
+   "name": "Freguesia de Aldoar",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1907472",
+   "name": "Freguesia de Massarelos",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1973533",
+   "name": "Freguesia de São Nicolau",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1499319",
+   "name": "Freguesia de Santo Ildefonso",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1052596",
+   "name": "Freguesia de Cedofeita",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1397371",
+   "name": "Freguesia de Foz do Douro",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1825945",
+   "name": "Freguesia de Lordelo do Ouro",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1645665",
+   "name": "Freguesia de Nevogilde",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1916043",
+   "name": "Freguesia da Vitória",
+   "langs": 13,
+   "why": "type non retenu (ancienne freguesia portugaise)"
+  },
+  {
+   "qid": "Q1982979",
+   "name": "Portus Cale",
+   "langs": 12,
+   "why": "type non retenu (cité romaine)"
+  },
+  {
+   "qid": "Q801328",
+   "name": "Porto-Campanhã",
+   "langs": 12,
+   "why": "type non retenu (gare ferroviaire | patrimoine culturel)"
+  }
+ ]
+}
