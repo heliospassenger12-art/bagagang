@@ -110,6 +110,12 @@ export const discover = {
     transport: 'Transports',
     transportHint: 'Comment se déplacer ici',
   },
+  farParks: {
+    title: 'À une journée d’ici',
+    line: '{kind} · ≈ {km} km à vol d’oiseau',
+    a11y: '{name}, {kind}, à environ {km} kilomètres à vol d’oiseau',
+    info: 'Grands parcs de loisirs entre 25 et 150 km, les plus connus d’abord (Wikidata et Wikipédia). Distance à vol d’oiseau : la route est plus longue. Ni prix ni horaires : voyez le site du parc.',
+  },
   screen: {
     subtitleCity: '{city} · sélection BagaGang',
     subtitleNoCity: 'Autour de vos étapes',
