@@ -1,0 +1,288 @@
+{
+ "key": "fuerteventura",
+ "name": "Fuerteventura",
+ "aliases": [
+  "fuerteventura"
+ ],
+ "tz": "Atlantic/Canary",
+ "center": [
+  28.4,
+  -14
+ ],
+ "wikidata": "Q192534",
+ "radiusKm": 55,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2054008",
+   "name": "Parc naturel de Corralejo",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.69306,
+   "lon": -13.84278,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc naturel | parc naturel de corralejo",
+   "wikidataDescription": "parc naturel situé au nord de Fuerteventura dans les Canaries",
+   "frwiki": "Parc naturel de Corralejo",
+   "image": "Pisadas en la arena, Dunas de Corralejo, Fuerteventura, España, 2015.jpg",
+   "description": "Le parc natural de Corralejo (en espagnol : parque natural de Corralejo) est un parc naturel situé sur l'île de Fuerteventura dans l'archipel des îles Canaries (Espagne) a été créé en 1994. Il est également appelé « parc des dunes de Corralejo ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2185489",
+   "name": "Phare de Punta Pechiguera",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.85569,
+   "lon": -13.87254,
+   "langs": 6,
+   "stars": 2,
+   "type": "phare de punta pechiguera",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta Pechiguera",
+   "image": "Yaiza Playa Blanca - Calle Dinamarca - Faro de Pechiguera 04 ies.jpg",
+   "description": "Le phare de Punta Pechiguera ou phare de Pechiguera est un phare situé sur l'extrémité sud-ouest de l'île de Lanzarote, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6063096",
+   "name": "Parc naturel de Jandía",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.09621,
+   "lon": -14.32892,
+   "langs": 5,
+   "stars": 2,
+   "type": "parc naturel de jandía",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de Jandía",
+   "image": "0004451877-original.jpg",
+   "description": "Le parc naturel de Jandía (en espagnol : parque natural de Jandía) est un parc naturel espagnol créé le 19 juin 1987 au sud de l'île de Fuerteventura dans les îles Canaries.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q123759189",
+   "name": "Montaña Roja",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.86861,
+   "lon": -13.85778,
+   "langs": 4,
+   "stars": 2,
+   "type": "volcan | montaña roja",
+   "wikidataDescription": "volcan dans les îles Canaries",
+   "frwiki": "Montaña Roja",
+   "image": "Montaña Roja depuis la Crabela.jpg",
+   "description": "La Montaña Roja est un volcan du sud de l'île de Lanzarote dans les îles Canaries. Culminant à 198 m d'altitude, il est situé sur la commune de Yaiza et domine la station balnéaire de Playa Blanca.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q24024922",
+   "name": "Monument naturel de Malpaís de la Arena",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.63938,
+   "lon": -13.92895,
+   "langs": 4,
+   "stars": 2,
+   "type": "monument naturel de malpaís de la arena",
+   "wikidataDescription": "",
+   "frwiki": "Monument naturel de Malpaís de la Arena",
+   "image": "Inland northern Fuerteventura, rock formations in Malpais de la Arena.jpg",
+   "description": "Le monument naturel de Malpaís de la Arena est une aire protégée de type monument naturel classée site d'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q23695752",
+   "name": "Parc rural de Betancuria",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.42628,
+   "lon": -14.07555,
+   "langs": 4,
+   "stars": 2,
+   "type": "parc rural de betancuria",
+   "wikidataDescription": "",
+   "frwiki": "Parc rural de Betancuria",
+   "image": "16544 Hektar groß ist der Landschaftspark von Betancuria. 01.jpg",
+   "description": "Le parc rural de Betancuria est une aire protégée de type parc naturel classée zone spéciale de conservation et site d'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5856442",
+   "name": "Phare de Morro Jable",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.0461,
+   "lon": -14.333,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare de morro jable",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Morro Jable",
+   "image": "Leuchtturm Jandia.JPG",
+   "description": "Le phare de Morro Jable (aussi connu sous le nom de phare de La Entallada) est un phare situé sur la plage près de la station balnéaire de Morro Jable, sur l'île de Fuerteventura, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q95080",
+   "name": "Province de Las Palmas",
+   "langs": 67,
+   "why": "type non retenu (une des deux provinces des îles canaries | province de las p)"
+  },
+  {
+   "qid": "Q540185",
+   "name": "Puerto del Rosario",
+   "langs": 54,
+   "why": "type non retenu (commune espagnole la communauté autonome des îles canaries |)"
+  },
+  {
+   "qid": "Q594892",
+   "name": "La Oliva",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | la oliva)"
+  },
+  {
+   "qid": "Q830969",
+   "name": "Betancuria",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole la communauté autonome des îles canaries |)"
+  },
+  {
+   "qid": "Q985586",
+   "name": "Tuineje",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | tuineje)"
+  },
+  {
+   "qid": "Q661198",
+   "name": "Pájara",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | pájara)"
+  },
+  {
+   "qid": "Q575670",
+   "name": "Antigua",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | antigua)"
+  },
+  {
+   "qid": "Q1431349",
+   "name": "Aéroport de Fuerteventura",
+   "langs": 32,
+   "why": "type non retenu (aéroport desservant fuerteventura | aéroport de fuerteventur)"
+  },
+  {
+   "qid": "Q1051489",
+   "name": "Los Lobos",
+   "langs": 25,
+   "why": "type non retenu (île volcanique espagnole inhabitée | los lobos)"
+  },
+  {
+   "qid": "Q463091",
+   "name": "America",
+   "langs": 18,
+   "why": "type non retenu (paquebot transatlantique construit | america)"
+  },
+  {
+   "qid": "Q2000517",
+   "name": "Playa Blanca",
+   "langs": 14,
+   "why": "type non retenu (station balnéaire des îles canaries | playa blanca)"
+  },
+  {
+   "qid": "Q367766",
+   "name": "Péninsule de Jandía",
+   "langs": 13,
+   "why": "type non retenu (montagne espagnole | péninsule de jandía)"
+  },
+  {
+   "qid": "Q187978",
+   "name": "Corralejo",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | corralejo)"
+  },
+  {
+   "qid": "Q545972",
+   "name": "Cofete",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | cofete)"
+  },
+  {
+   "qid": "Q2878015",
+   "name": "Mont Tindaya",
+   "langs": 9,
+   "why": "type non retenu (montagne espagnole | mont tindaya)"
+  },
+  {
+   "qid": "Q1136332",
+   "name": "Costa Calma",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | costa calma)"
+  },
+  {
+   "qid": "Q1026636",
+   "name": "Caleta de Fuste",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | caleta de fuste)"
+  },
+  {
+   "qid": "Q6075118",
+   "name": "Pic de la Zarza",
+   "langs": 7,
+   "why": "type non retenu (pic de la zarza)"
+  },
+  {
+   "qid": "Q1324017",
+   "name": "El Cotillo",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | el cotillo)"
+  },
+  {
+   "qid": "Q2050515",
+   "name": "Papagayo",
+   "langs": 6,
+   "why": "type non retenu (papagayo)"
+  },
+  {
+   "qid": "Q1948562",
+   "name": "Morro Jable",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | morro jable)"
+  },
+  {
+   "qid": "Q1542395",
+   "name": "Gran Tarajal",
+   "langs": 4,
+   "why": "type non retenu (établissement humain | gran tarajal)"
+  }
+ ]
+}

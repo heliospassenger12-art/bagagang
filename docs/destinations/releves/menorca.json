@@ -1,0 +1,559 @@
+{
+ "key": "menorca",
+ "name": "Minorque",
+ "aliases": [
+  "minorque",
+  "menorca"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  39.9854,
+  4.1147
+ ],
+ "wikidata": "Q52636",
+ "radiusKm": 30,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q730526",
+   "name": "Cathédrale de Ciutadella",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.00167,
+   "lon": 3.8375,
+   "langs": 13,
+   "stars": 2,
+   "type": "cathédrale de ciutadella",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de Ciutadella",
+   "image": "Menorca 2022 - west façade.jpg",
+   "description": "La cathédrale Sainte-Marie est une cathédrale catholique située dans la ville de Ciutadella de Menorca, dans la communauté autonome des Îles Baléares, en Espagne. Elle se situe dans la partie la plus haute de la ville. Elle est le siège du diocèse de Minorque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1972356",
+   "name": "Naveta d'Es Tudons",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.00313,
+   "lon": 3.89156,
+   "langs": 10,
+   "stars": 2,
+   "type": "site archéologique | naveta d'es tudons",
+   "wikidataDescription": "site archéologique à Ciutadella de Menorca, Espagne",
+   "frwiki": "Naveta d'Es Tudons",
+   "image": "Naveta dels TUDONS Menorca ( Illes Balears ) - panoramio.jpg",
+   "description": "La Naveta d'Es Tudons est un monument funéraire, de type naveta, situé sur la commune de Ciutadella de Menorca, sur l'île de Minorque, dans l'archipel des Baléares, en Espagne. L'édifice est daté de l'Âge du bronze.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2970599",
+   "name": "Château de Saint Philippe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.86528,
+   "lon": 4.30569,
+   "langs": 9,
+   "stars": 2,
+   "type": "château fort espagnol | château de saint philippe",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Château de Saint Philippe",
+   "image": "A plan of St Philips Castle and fortifications in the island of Minorca.jpg",
+   "description": "Le château de Saint-Philippe, également appelé fort Saint-Philippe ou citadelle Saint-Philippe, en catalan : Castell de Sant Felip et en espagnol : Castillo de San Felipe, est une forteresse qui gardait l'entrée du port de Mahón, sur l'île de Minorque.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1530661",
+   "name": "Parc naturel de l'Albufera del Grao",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 39.97639,
+   "lon": 4.23972,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc naturel de l'albufera del grao",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de l'Albufera del Grao",
+   "image": "S'Albufera des Grau (Parc Natural de) 018.jpg",
+   "description": "Le Parc Naturel de la Albufera del Grao (en catalan Parc Natural de s'Albufera des Grau) est un espace naturel protégé espagnol situé au nord-est de Minorque, communauté autonome des Îles Baléares, à environ deux kilomètres de la ville de Mahón, qui a été…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q578936",
+   "name": "Cala'n Porter",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 39.87681,
+   "lon": 4.13532,
+   "langs": 8,
+   "stars": 2,
+   "type": "plage | cala'n porter",
+   "wikidataDescription": "plage en Espagne",
+   "frwiki": "Cala'n Porter",
+   "image": "Torre d'en Galmés 4.jpg",
+   "description": "Cala en Porter, ou Cala'n Porter en minorquin (variété du catalan), est une localité de la commune d'Alayor, sur l'île de Minorque, Baléares, Espagne. Cala'n Porter est à 11 kilomètres au sud d'Alayor.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q462996",
+   "name": "Torre d'en Galmés",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.9023,
+   "lon": 4.115,
+   "langs": 7,
+   "stars": 2,
+   "type": "site archéologique | torre d'en galmés",
+   "wikidataDescription": "site archéologique situé sur la commune d'Alaior sur l'île de Minorque en Espagne",
+   "frwiki": "Torre d'en Galmés",
+   "image": "Cercle 6 Torre d'en Galmés.jpg",
+   "description": "Torre d'en Galmés, ou selon sa dénomination complète le village talayotique de Torre d'en Galmés, est un site archéologique situé sur la commune d'Alaior, sur l'île de Minorque, dans l'archipel des Baléares, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q927907",
+   "name": "Cala Morell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.05762,
+   "lon": 3.88251,
+   "langs": 6,
+   "stars": 2,
+   "type": "site archéologique de minorque | cala morell",
+   "wikidataDescription": "site archéologique de Minorque, Espagne",
+   "frwiki": "Cala Morell",
+   "image": "Es Coll de Cala Morell.jpg",
+   "description": "Cala Morell, ou selon sa dénomination complète le village côtier de Coll de Cala Morell, est un site archéologique situé dans la municipalité de Ciutadella de Menorca, sur l'île de Minorque, dans l'archipel des Baléares, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16190024",
+   "name": "Grotte d'Es Coloms",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.93285,
+   "lon": 4.03896,
+   "langs": 6,
+   "stars": 2,
+   "type": "grotte | grotte d'es coloms",
+   "wikidataDescription": "grotte en Espagne",
+   "frwiki": "Grotte d'Es Coloms",
+   "image": "Cova des Coloms es Migjorn Gran.JPG",
+   "description": "La grotte d'Es Coloms est une grotte naturelle située sur la commune d'Es Migjorn Gran sur l'île espagnole de Minorque. Elle a été utilisée comme espace funéraire à la période post-talayotique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5856428",
+   "name": "Phare de Isla del Aire",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.79944,
+   "lon": 4.29306,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare | phare de isla del aire",
+   "wikidataDescription": "phare",
+   "frwiki": "Phare de Isla del Aire",
+   "image": "Faro de la Isla del Aire.jpg",
+   "description": "Le Phare de Isla del Aire est un phare situé sur l'îlot Île de l'Air, face à Punta Prima sur la commune de Sant Lluís, à l'extrémité sud de l'île de Minorque, dans l'archipel des Îles Baléares (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5856471",
+   "name": "Phare de Punta Nati",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.05006,
+   "lon": 3.82359,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare | phare de punta nati",
+   "wikidataDescription": "phare dans les îles Baléares, en Espagne",
+   "frwiki": "Phare de Punta Nati",
+   "image": "Faro Punta Nati JGT.jpg",
+   "description": "Le Phare de Punta Nati est un phare situé sur Punta Nati au nord du port de Ciutadella de Menorca, à l'extrémité nord-ouest de l'île de Minorque, dans l'archipel des Îles Baléares (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2389896",
+   "name": "Talatí de Dalt",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.8929,
+   "lon": 4.2154,
+   "langs": 5,
+   "stars": 2,
+   "type": "site archéologique | talatí de dalt",
+   "wikidataDescription": "site archéologique",
+   "frwiki": "Talatí de Dalt",
+   "image": "Minorque Talati Dalt Taula - panoramio.jpg",
+   "description": "Talatí de Dalt, ou selon sa dénomination complète le village talayotique de Talatí de Dalt, est un site archéologique situé dans la municipalité de Port Mahon, sur l'île de Minorque, dans l'archipel des Baléares, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q38500095",
+   "name": "Tour de Sanitja",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.07349,
+   "lon": 4.08393,
+   "langs": 5,
+   "stars": 2,
+   "type": "tour défensive | tour de sanitja",
+   "wikidataDescription": "tour défensive à Minorque",
+   "frwiki": "Tour de Sanitja",
+   "image": "Sanitja tower.JPG",
+   "description": "La tour de Sanitja est une tour de guet côtière du début du XIXe siècle située à Es Mercadal, sur l'île de Minorque (Îles Baléares, Espagne). Elle est classée comme bien d'intérêt culturel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11681904",
+   "name": "Forteresse d'Isabelle II",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.8742,
+   "lon": 4.31306,
+   "langs": 4,
+   "stars": 2,
+   "type": "château fort espagnol | forteresse d'isabelle ii",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Forteresse d'Isabelle II",
+   "image": "Fortalesa de la Mola (Maó) - 1.jpg",
+   "description": "La forteresse d'Isabelle II ou forteresse de la Mola est un complexe militaire espagnol situé sur la péninsule de la Mola, dans l'entrée du port de Mahón, île de Minorque, face au château de Saint Philippe, qui protège l'entrée au port depuis l'autre côté…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15125780",
+   "name": "Navetes de Rafal Rubí",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.90817,
+   "lon": 4.18979,
+   "langs": 4,
+   "stars": 2,
+   "type": "site archéologique | navetes de rafal rubí",
+   "wikidataDescription": "site archéologique à Alaior, Espagne",
+   "frwiki": "Navetes de Rafal Rubí",
+   "image": "Rafal Rubí northern Naveta.JPG",
+   "description": "Les navetes de Rafal Rubí sont deux monuments funéraires de type naveta, datés de l'âge du bronze (moyen à final), localisés sur la commune d'Alaior, sur l'île de Minorque dans l'archipel des Îles Baléares en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9061215",
+   "name": "Son Catlar",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.954,
+   "lon": 3.875,
+   "langs": 4,
+   "stars": 2,
+   "type": "site archéologique | son catlar",
+   "wikidataDescription": "Site archéologique situé sur l'île de Minorque",
+   "frwiki": "Son Catlar",
+   "image": "Son Catlar Taula enclosure.jpg",
+   "description": "Son Catlar, ou selon son nom complet le village talayotique de Son Catlar, est un site archéologique situé sur la commune de Ciutadella de Menorca, sur l'île de Minorque dans l'archipel des îles Baléares en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1137979",
+   "name": "Son Mercer de Baix",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.95442,
+   "lon": 4.006,
+   "langs": 4,
+   "stars": 2,
+   "type": "site archéologique | son mercer de baix",
+   "wikidataDescription": "site archéologique à Minorque",
+   "frwiki": "Son Mercer de Baix",
+   "image": "Cova des moro interior.jpg",
+   "description": "Son Mercer de Baix, ou selon son nom complet le village naviforme de son Mercer de Baix, est un site préhistorique, situé sur la commune de Ferreries, sur l'île de Minorque, dans l'archipel des Baléares, en Espagne.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q49550",
+   "name": "Port Mahon",
+   "langs": 59,
+   "why": "type non retenu (capitale de minorque | port mahon)"
+  },
+  {
+   "qid": "Q899884",
+   "name": "Ciutadella de Menorca",
+   "langs": 49,
+   "why": "type non retenu (commune et capitale de minorque | ciutadella de menorca)"
+  },
+  {
+   "qid": "Q847324",
+   "name": "Alaior",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | alaior)"
+  },
+  {
+   "qid": "Q945653",
+   "name": "Es Mercadal",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | es mercadal)"
+  },
+  {
+   "qid": "Q983461",
+   "name": "Ferreries",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | ferreries)"
+  },
+  {
+   "qid": "Q984499",
+   "name": "Sant Lluís",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | sant lluís)"
+  },
+  {
+   "qid": "Q941533",
+   "name": "Es Castell",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | es castell)"
+  },
+  {
+   "qid": "Q984485",
+   "name": "Es Migjorn Gran",
+   "langs": 33,
+   "why": "type non retenu (commune espagnole | es migjorn gran)"
+  },
+  {
+   "qid": "Q651372",
+   "name": "Aéroport de Minorque",
+   "langs": 30,
+   "why": "type non retenu (aéroport desservant menorca | aéroport de minorque)"
+  },
+  {
+   "qid": "Q1196554",
+   "name": "Bataille de Minorque",
+   "langs": 17,
+   "why": "type non retenu (affrontement naval et terrestre qui a lieu | bataille de min)"
+  },
+  {
+   "qid": "Q872332",
+   "name": "Diocèse de Minorque",
+   "langs": 15,
+   "why": "type non retenu (diocèse catholique | diocèse de minorque)"
+  },
+  {
+   "qid": "Q3720898",
+   "name": "Invasion ottomane des Îles Baléares",
+   "langs": 12,
+   "why": "type non retenu (invasion ottomane des îles baléares)"
+  },
+  {
+   "qid": "Q1232106",
+   "name": "Île de l'Air",
+   "langs": 12,
+   "why": "type non retenu (île espagnole | île de l'air)"
+  },
+  {
+   "qid": "Q7396810",
+   "name": "Sac de Mahón",
+   "langs": 11,
+   "why": "type non retenu (sac de mahón)"
+  },
+  {
+   "qid": "Q3133556",
+   "name": "Prise de Minorque",
+   "langs": 10,
+   "why": "type non retenu (1708 | prise de minorque)"
+  },
+  {
+   "qid": "Q133456174",
+   "name": "Fornells",
+   "langs": 10,
+   "why": "type non retenu (localité espagnole | fornells)"
+  },
+  {
+   "qid": "Q474901",
+   "name": "El Toro",
+   "langs": 8,
+   "why": "type non retenu (montagne espagnole | el toro)"
+  },
+  {
+   "qid": "Q1031801",
+   "name": "Camí de Cavalls",
+   "langs": 6,
+   "why": "type non retenu (camí de cavalls)"
+  },
+  {
+   "qid": "Q19623231",
+   "name": "Sa Cudia Cremada",
+   "langs": 6,
+   "why": "type non retenu (sa cudia cremada)"
+  },
+  {
+   "qid": "Q5728766",
+   "name": "Binibeca Vell",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | binibeca vell)"
+  },
+  {
+   "qid": "Q3322663",
+   "name": "Île du Lazareto",
+   "langs": 6,
+   "why": "type non retenu (île d'espagne | île du lazareto)"
+  },
+  {
+   "qid": "Q1801639",
+   "name": "Lamoricière",
+   "langs": 5,
+   "why": "type non retenu (paquebot de la compagnie générale transatlantique | lamorici)"
+  },
+  {
+   "qid": "Q1773408",
+   "name": "Pabellon Menorca",
+   "langs": 5,
+   "why": "type non retenu (pabellon menorca)"
+  },
+  {
+   "qid": "Q1641338",
+   "name": "Hypogée de Torre del Ram",
+   "langs": 5,
+   "why": "type non retenu (site mégalithique de ciudadela | hypogée de torre del ram)"
+  },
+  {
+   "qid": "Q16465959",
+   "name": "So na Caçana",
+   "langs": 5,
+   "why": "type non retenu (so na caçana)"
+  },
+  {
+   "qid": "Q27987850",
+   "name": "Hypogées de Biniai Nou",
+   "langs": 5,
+   "why": "type non retenu (hypogée | hypogées de biniai nou)"
+  },
+  {
+   "qid": "Q11942142",
+   "name": "Binissafullet",
+   "langs": 5,
+   "why": "type non retenu (binissafullet)"
+  },
+  {
+   "qid": "Q635907",
+   "name": "Île de la Quarantaine",
+   "langs": 5,
+   "why": "type non retenu (île espagnole | île de la quarantaine)"
+  },
+  {
+   "qid": "Q21077396",
+   "name": "Dolmen de Ses Roques Llises",
+   "langs": 4,
+   "why": "type non retenu (dolmen de ses roques llises)"
+  },
+  {
+   "qid": "Q64605333",
+   "name": "Tombe de Son Olivaret",
+   "langs": 4,
+   "why": "type non retenu (tombe de son olivaret)"
+  },
+  {
+   "qid": "Q59261003",
+   "name": "Na Comerma de Sa Garita",
+   "langs": 4,
+   "why": "type non retenu (site mégalithique de minorque | na comerma de sa garita)"
+  },
+  {
+   "qid": "Q2451783",
+   "name": "Trepucó",
+   "langs": 4,
+   "why": "type non retenu (trepucó)"
+  },
+  {
+   "qid": "Q11915672",
+   "name": "Cornia Nou",
+   "langs": 4,
+   "why": "type non retenu (cornia nou)"
+  },
+  {
+   "qid": "Q2444476",
+   "name": "Torralba d'en Salort",
+   "langs": 4,
+   "why": "type non retenu (torralba d'en salort)"
+  },
+  {
+   "qid": "Q21376234",
+   "name": "Salle hypostyle d'Es Galliner de Madona",
+   "langs": 4,
+   "why": "type non retenu (salle hypostyle d'es galliner de madona)"
+  },
+  {
+   "qid": "Q21600634",
+   "name": "Montefí",
+   "langs": 4,
+   "why": "type non retenu (montefí)"
+  },
+  {
+   "qid": "Q40356825",
+   "name": "Biniparratx Petit",
+   "langs": 4,
+   "why": "type non retenu (biniparratx petit)"
+  }
+ ]
+}
