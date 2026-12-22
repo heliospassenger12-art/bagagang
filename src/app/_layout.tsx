@@ -7,8 +7,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { useStoresHydrated } from '@/data/hydration';
+import { useStorageLocked, useStoresHydrated } from '@/data/hydration';
 import { useSession } from '@/data/session';
+import { AppLockGate } from '@/features/common/AppLockGate';
+import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
 import { LaunchAnimation } from '@/features/launch/LaunchAnimation';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
@@ -31,6 +33,8 @@ SplashScreen.preventAutoHideAsync().catch(() => {
 function RootNavigator() {
   const theme = useTheme();
   const hydrated = useStoresHydrated();
+  // Données chiffrées que l'appareil ne rend pas encore : on le dit, on n'écrit rien par-dessus.
+  const storageLocked = useStorageLocked();
   const onboardingDone = useSession((state) => state.onboardingDone);
   // Petite animation BagaGang par-dessus l'app, au premier affichage seulement (moins de 2 s).
   const [launching, setLaunching] = useState(shouldPlayLaunch);
@@ -39,8 +43,10 @@ function RootNavigator() {
   useBackgroundTasks();
 
   useEffect(() => {
-    if (hydrated) SplashScreen.hide();
-  }, [hydrated]);
+    if (hydrated || storageLocked) SplashScreen.hide();
+  }, [hydrated, storageLocked]);
+
+  if (storageLocked && !hydrated) return <StorageLockedScreen />;
 
   // Avant la relecture, on ne sait pas encore si l'accueil a été fait : on n'affiche aucune route.
   if (!hydrated) return <View style={[styles.root, { backgroundColor: theme.colors.background }]} />;
@@ -74,6 +80,8 @@ function RootNavigator() {
           <Stack.Screen name="dev/ui" />
         </Stack>
         {launching ? <LaunchAnimation onDone={() => setLaunching(false)} /> : null}
+        {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
+        <AppLockGate />
       </ToastProvider>
     </ThemeProvider>
   );

@@ -60,7 +60,7 @@ export const POLICY = [
   "font-src 'self' data:",
   `connect-src ${connect.join(' ')}`,
   "worker-src 'self' blob:",
-  "frame-src 'self' blob:",
+  "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

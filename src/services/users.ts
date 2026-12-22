@@ -13,7 +13,7 @@
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { session } from '@/data/session';
-import { flushStorage } from '@/data/storage';
+import { flushStorage, renewStorageKeys } from '@/data/storage';
 import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
 import { checkEmail, cleanLastName } from '@/domain/profile';
@@ -223,6 +223,13 @@ export async function resetToDeviceUser(): Promise<void> {
 export async function resetApp(): Promise<void> {
   // Sans cela, un faux voyageur pourrait « répondre » dans un voyage qui n'existe plus.
   cancelSimulatedReplies();
+  // Nouvelle clé de chiffrement : ce que l'ancienne protégeait devient illisible pour toujours, même
+  // retrouvé sur le disque (utile si le téléphone change de mains). Tout ce qui suit s'écrit avec la nouvelle.
+  try {
+    await renewStorageKeys();
+  } catch (error) {
+    console.warn('[réinitialisation] clé non renouvelée', error);
+  }
   // Le compte d'abord : sans cela, le téléphone « remis à zéro » resterait connecté et retéléchargerait
   // les voyages de l'ancien compte (grave si le téléphone change de mains).
   try {

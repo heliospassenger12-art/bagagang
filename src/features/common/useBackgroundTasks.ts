@@ -8,7 +8,8 @@
  * - ouvre le bon événement quand on touche une notification de rappel ;
  * - lance la synchronisation entre téléphones (si un compte est connecté) ;
  * - envoie les avis (« Donner mon avis ») écrits sans réseau ;
- * - version web : termine la connexion quand on arrive par le lien de l'e-mail.
+ * - version web : termine la connexion quand on arrive par le lien de l'e-mail ;
+ * - chiffre les papiers d'identité encore rangés en clair.
  */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
@@ -22,6 +23,7 @@ import { cancelSimulatedReplies, flushPendingMessages } from '@/services/chat';
 import { flushFeedback } from '@/services/feedback';
 import { flushReports } from '@/services/moderation';
 import { addNotificationResponseListener, configureNotifications } from '@/services/notifications';
+import { sealStoredPapers } from '@/services/paperVault';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
 
@@ -48,6 +50,11 @@ export function useBackgroundTasks(): void {
       const eventId = typeof data.eventId === 'string' ? data.eventId : '';
       if (tripId && eventId) router.push(`/trip/${tripId}/planning/${eventId}`);
     });
+  }, [hydrated]);
+
+  // « Mes papiers » rangés en clair par une ancienne version : chiffrés une fois pour toutes.
+  useEffect(() => {
+    if (hydrated) void sealStoredPapers().catch(() => 0);
   }, [hydrated]);
 
   // Rappels et messages en attente : au démarrage et à chaque changement d'identité.

@@ -520,12 +520,19 @@ function detectReference(lines: readonly string[]): string {
 // Ensemble
 // ---------------------------------------------------------------------------
 
+const MAX_IMPORT_TEXT = 120_000;
+const MAX_IMPORT_LINES = 3000;
+const MAX_IMPORT_LINE = 500;
+
 /** Lit un mail de réservation collé. `today` sert à compléter une date écrite sans année. */
 export function parseBooking(text: string, today: ISODate): BookingDraft {
+  // Bornes : un texte démesuré ou une ligne sans fin (collés par erreur ou fabriqués) ne doit pas figer l'app.
   const lines = text
+    .slice(0, MAX_IMPORT_TEXT)
     .replace(/\r/g, '')
     .split('\n')
-    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .slice(0, MAX_IMPORT_LINES)
+    .map((line) => line.replace(/\s+/g, ' ').trim().slice(0, MAX_IMPORT_LINE))
     .filter(Boolean);
   if (!lines.length) return emptyBooking();
   const found = detectKind(lines.join('\n'));

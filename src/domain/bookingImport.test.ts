@@ -276,3 +276,12 @@ describe('destinationIn', () => {
     expect(arrivalCityIn('Départ de Paris à 7 h', DESTINATIONS)).toBeNull();
   });
 });
+
+describe('texte démesuré', () => {
+  it('ne fige pas la lecture', () => {
+    const started = Date.now();
+    parseBooking('1'.repeat(800_000), '2026-12-22');
+    parseBooking('12 rue '.repeat(200_000), '2026-12-22');
+    expect(Date.now() - started).toBeLessThan(3000);
+  });
+});

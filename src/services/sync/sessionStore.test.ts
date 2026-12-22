@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 
-import { splitForVault, vaultStorage } from './sessionStore';
+import { sealedBrowserStorage, splitForVault, vaultStorage } from './sessionStore';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -86,5 +86,20 @@ describe('session rangée dans le coffre du téléphone', () => {
     expect(await AsyncStorage.getItem(KEY)).toBeNull();
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe('session dans le navigateur', () => {
+  it('range comme avant si le navigateur ne sait pas chiffrer, et relit une ancienne session en clair', async () => {
+    // Ici, pas de chiffrement disponible (environnement de test) : le rangement doit rester utilisable.
+    await sealedBrowserStorage.setItem(KEY, '{"jeton":"abc"}');
+    expect(await sealedBrowserStorage.getItem(KEY)).toBe('{"jeton":"abc"}');
+    await sealedBrowserStorage.removeItem(KEY);
+    expect(await sealedBrowserStorage.getItem(KEY)).toBeNull();
+  });
+
+  it('ne rend rien d’une session chiffrée dont la clé a disparu (il faut se reconnecter)', async () => {
+    await AsyncStorage.setItem(KEY, 'bg1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    expect(await sealedBrowserStorage.getItem(KEY)).toBeNull();
   });
 });

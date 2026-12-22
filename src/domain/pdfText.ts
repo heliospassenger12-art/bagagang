@@ -30,6 +30,12 @@ const MAX_TEXT = 80_000;
 const MAX_STREAM = 4 * 1024 * 1024;
 const MAX_OPERATORS = 1_500_000;
 const MAX_FORM_DEPTH = 5;
+/** Total décompressé accepté pour UN document : au-delà, on arrête de lire (PDF piégé qui gonfle sans fin). */
+const MAX_TOTAL_DECODED = 48 * 1024 * 1024;
+/** Caractères de contenu parcourus pour UN document (pages et formulaires, répétitions comprises). */
+const MAX_SCANNED = 32 * 1024 * 1024;
+/** Nombre de formulaires (`Do`) déroulés par document. */
+const MAX_FORMS = 2000;
 const MAX_CMAP_ENTRIES = 70_000;
 
 // ---------------------------------------------------------------------------
@@ -679,6 +685,11 @@ class Document {
   private readonly objects = new Map<number, PdfObject>();
   private readonly fonts = new Map<number, Font>();
   private operators = 0;
+  /** Flux déjà décodés (un formulaire répété n'est décompressé qu'une fois). */
+  private decoded = new Map<PdfObject, string | null>();
+  private decodedTotal = 0;
+  private forms = 0;
+  private scanned = 0;
   protected = false;
 
   constructor(
@@ -797,6 +808,17 @@ class Document {
 
   /** Données d'un flux, tous filtres défaits ; `null` si un filtre n'est pas géré. */
   private decode(object: PdfObject): string | null {
+    const known = this.decoded.get(object);
+    if (known !== undefined) return known;
+    // Budget dépassé : le document n'est plus lu (ce qui a déjà été trouvé est gardé).
+    if (this.decodedTotal > MAX_TOTAL_DECODED) return null;
+    const result = this.decodeNow(object);
+    this.decodedTotal += result ? result.length : (object.data ? object.data.end - object.data.start : 0);
+    if (this.decoded.size < 5000) this.decoded.set(object, result);
+    return result;
+  }
+
+  private decodeNow(object: PdfObject): string | null {
     if (!object.data || !isDict(object.value)) return null;
     const dict = object.value.v;
     let data = this.s.slice(object.data.start, object.data.end);
@@ -954,6 +976,9 @@ class Document {
 
   /** Lit le contenu d'une page (ou d'un bloc réutilisé) et pose son texte dans `builder`. */
   run(data: string, resources: PdfValue | undefined, base: Matrix, depth: number, builder: TextBuilder): void {
+    // Budget de lecture : un contenu rejoué sans fin (formulaire géant répété) s'arrête ici.
+    this.scanned += data.length;
+    if (this.scanned > MAX_SCANNED) return;
     const reader = new Reader(data, 0, false);
     const res = this.dict(resources);
     const fonts = this.dict(res?.Font);
@@ -1103,7 +1128,8 @@ class Document {
           const name = operands[0];
           const target = isName(name) && xobjects ? xobjects[name.v] : undefined;
           const form = this.dict(target);
-          if (form && depth < MAX_FORM_DEPTH && nameOf(this.resolve(form.Subtype)) === 'Form') {
+          this.forms += 1;
+          if (form && depth < MAX_FORM_DEPTH && this.forms <= MAX_FORMS && nameOf(this.resolve(form.Subtype)) === 'Form') {
             const content = this.stream(target);
             if (content) {
               const m = this.list(form.Matrix).map((entry) => numberOf(this.resolve(entry)) ?? 0);

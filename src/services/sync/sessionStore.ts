@@ -4,7 +4,8 @@
  * - iPhone / Android : dans le coffre du téléphone (Trousseau iOS, Keystore Android), chiffré par
  *   le système. Réglage « cet appareil seulement » : la session ne part ni dans une sauvegarde ni
  *   vers un autre téléphone.
- * - Navigateur : le stockage du site (il n'existe pas de coffre).
+ * - Navigateur : le stockage du site (il n'existe pas de coffre), chiffré avec une clé que le
+ *   navigateur garde sans la laisser lire (`sealedBrowserStorage`).
  *
  * Le coffre conseille de petites valeurs : la session est découpée en morceaux
  * (`<clé>.0`, `<clé>.1`… et `<clé>.n` = leur nombre). Une session rangée par une ancienne version
@@ -13,6 +14,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
+
+import { loadCipher } from '@/data/cipher';
+import { isSealed } from '@/data/cipherTypes';
 
 /** Taille d'un morceau, en caractères (au pire 3 octets chacun : sous les 2048 octets conseillés). */
 const CHUNK = 600;
@@ -125,7 +129,43 @@ export const vaultStorage: SessionStorage = {
   },
 };
 
+/**
+ * Navigateur : pas de coffre, mais la session est chiffrée avec la clé « non exportable » du
+ * navigateur (`src/data/cipher.web.ts`) avant d'être rangée dans le stockage du site. Quelqu'un qui
+ * copierait ce stockage n'y trouverait pas de quoi se connecter. Si le navigateur ne sait pas chiffrer,
+ * on range comme avant plutôt que d'empêcher la connexion.
+ */
+export const sealedBrowserStorage: SessionStorage = {
+  async getItem(key) {
+    const raw = await AsyncStorage.getItem(key);
+    if (raw === null || !isSealed(raw)) return raw;
+    const found = await loadCipher('data', false);
+    if (found.status !== 'ready') return null;
+    try {
+      return await found.cipher.open(raw);
+    } catch {
+      // Clé changée (navigateur vidé à moitié) : la personne se reconnecte.
+      return null;
+    }
+  },
+  async setItem(key, value) {
+    const found = await loadCipher('data', true);
+    let stored = value;
+    if (found.status === 'ready') {
+      try {
+        stored = await found.cipher.seal(value);
+      } catch {
+        stored = value;
+      }
+    }
+    await AsyncStorage.setItem(key, stored);
+  },
+  async removeItem(key) {
+    await AsyncStorage.removeItem(key);
+  },
+};
+
 /** Le rangement de la session pour cet appareil. */
 export function sessionStorage(): SessionStorage {
-  return Platform.OS === 'web' ? AsyncStorage : vaultStorage;
+  return Platform.OS === 'web' ? sealedBrowserStorage : vaultStorage;
 }

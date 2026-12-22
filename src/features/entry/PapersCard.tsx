@@ -7,8 +7,9 @@ import { missingPapers, paperFor, paperSlots, type PaperSlot, type TravelPaper }
 import type { ID } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { pickTicketDocument, pickTicketImage, previewDocument, type DocumentResult } from '@/services/documents';
+import { pickTicketDocument, pickTicketImage, type DocumentResult } from '@/services/documents';
 import { deleteFile, uriFor } from '@/services/files';
+import { isSealedPaper, paperImageUri, previewPaper } from '@/services/paperVault';
 import { haptics } from '@/services/haptics';
 import { addPaper, removePaper } from '@/services/papers';
 import { ActionSheet, Button, Card, Icon, IconButton, PressableScale, Sheet, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
@@ -33,7 +34,8 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   const papers = useMyPapers(userId);
   const missing = missingPapers(rule, papers);
   const [adding, setAdding] = useState<PaperSlot | null>(null);
-  const [viewing, setViewing] = useState<TravelPaper | null>(null);
+  // Image montrée dans la feuille : adresse gardée en mémoire seulement (papier chiffré sur le téléphone).
+  const [viewing, setViewing] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Photos des papiers cachées tant que Face ID (ou le code) n'a pas été donné.
   const lock = usePapersLock();
@@ -74,8 +76,9 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
   const view = async (paper: TravelPaper, label: string) => {
     if (!(await unlock())) return;
     // Aperçu du téléphone (plein écran, zoom) ; sinon l'image dans une feuille.
-    if (await previewDocument(paper.file, label)) return;
-    if (paper.fileKind === 'image' && uriFor(paper.file)) setViewing(paper);
+    if (await previewPaper(paper.file, label)) return;
+    const image = paper.fileKind === 'image' ? await paperImageUri(paper.file) : null;
+    if (image) setViewing(image);
     else toast.show(t('entry.papers.previewFailed'), { tone: 'danger' });
   };
 
@@ -111,7 +114,8 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
           const alert =
             !paper && (slot.kind === 'authorization' ? missing.includes('authorization') : missing.includes('identity'));
           const key = slot.name ? `${slot.kind}-${slot.name}` : slot.kind;
-          const uri = paper?.fileKind === 'image' ? uriFor(paper.file) : null;
+          // Papier chiffré : pas de vignette (elle obligerait à l'ouvrir en mémoire), une icône suffit.
+          const uri = paper?.fileKind === 'image' && !isSealedPaper(paper.file) ? uriFor(paper.file) : null;
           return (
             <View key={key} style={[styles.row, { gap: spacing.md }]} testID={`paper-${key}`}>
               <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
@@ -139,7 +143,7 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
                     ) : uri ? (
                       <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
                     ) : (
-                      <Icon name="document" size={22} tone="secondary" />
+                      <Icon name={paper.fileKind === 'image' ? 'image' : 'document'} size={22} tone="secondary" />
                     )}
                   </PressableScale>
                   <IconButton
@@ -184,9 +188,7 @@ export function PapersCard({ rule, userId }: { rule: EntryRule | null; userId: I
         }
       />
       <Sheet visible={viewing !== null} onClose={() => setViewing(null)} title={t('entry.papers.title')} testID="paper-viewer">
-        {viewing && uriFor(viewing.file) ? (
-          <Image source={{ uri: uriFor(viewing.file) ?? undefined }} style={styles.full} contentFit="contain" />
-        ) : null}
+        {viewing ? <Image source={{ uri: viewing }} style={styles.full} contentFit="contain" /> : null}
       </Sheet>
     </Card>
   );

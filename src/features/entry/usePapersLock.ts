@@ -3,6 +3,7 @@ import { AppState } from 'react-native';
 
 import { t } from '@/i18n';
 import { deviceLockAvailable, unlockWithDevice, type UnlockResult } from '@/services/deviceLock';
+import { clearOpenedPapers } from '@/services/paperVault';
 
 /**
  * Verrou de « Mes papiers » : les photos des papiers restent cachées tant que la personne ne
@@ -19,6 +20,8 @@ export function usePapersLock() {
     });
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'background') {
+        // Plus aucune copie en clair d'un papier une fois l'app quittée.
+        clearOpenedPapers();
         void deviceLockAvailable().then((available) => {
           if (alive && available) setUnlocked(false);
         });

@@ -60,7 +60,8 @@ function SignIn() {
     refused: t('account.linkRefused'),
     other: t('account.errors.otherAccount'),
   };
-  const linkProblem = link ? linkProblems[link] : undefined;
+  // `hasOwn` : une adresse fabriquée (`?link=__proto__`) ne doit rien trouver.
+  const linkProblem = link && Object.hasOwn(linkProblems, link) ? linkProblems[link] : undefined;
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'email' | 'code'>('email');

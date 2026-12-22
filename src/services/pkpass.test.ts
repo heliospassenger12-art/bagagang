@@ -553,3 +553,13 @@ describe('readPkpass', () => {
     expect(await readPkpass('tickets/zero.pkpass')).toBeNull();
   });
 });
+
+describe('carte Wallet piégée', () => {
+  it('refuse une archive minuscule qui gonfle à la décompression', async () => {
+    const zip = new JSZip();
+    zip.file('pass.json', ' '.repeat(40 * 1024 * 1024));
+    mockArchive.bytes = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+    expect(mockArchive.bytes.length).toBeLessThan(200_000);
+    expect(await readPkpass('tickets/bombe.pkpass')).toBeNull();
+  });
+});

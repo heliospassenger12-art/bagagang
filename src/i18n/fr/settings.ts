@@ -10,6 +10,14 @@ export const settings = {
     dark: 'Sombre',
     hint: '« Système » suit le réglage clair ou sombre de votre téléphone.',
   },
+  security: {
+    section: 'Sécurité',
+    appLock: 'Verrouiller l’app',
+    appLockHint: 'Face ID ou le code du téléphone à chaque ouverture.',
+    needsDeviceLock: 'Réglez d’abord un code sur votre téléphone.',
+    unlockPrompt: 'Ouvrir BagaGang',
+    unlock: 'Déverrouiller',
+  },
   demo: {
     section: 'Démonstration',
     simulateReplies: 'Réponses simulées dans le chat',

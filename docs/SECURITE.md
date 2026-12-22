@@ -38,13 +38,43 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 - Dépendances : aucune faille grave ou critique connue (7 « modérées » dans des outils de
   construction, sans correctif compatible à ce jour).
 
+## Ajouts du 22 décembre 2026 : chiffrement sur l'appareil
+
+- **Voyages, dépenses, messages, session** : tout ce que l'app garde sur l'appareil est maintenant
+  **chiffré** (AES-256, le standard des banques). La clé est dans le coffre du téléphone ; sur le
+  site, dans une clé que le navigateur accepte d'utiliser mais refuse de montrer. Quelqu'un qui
+  copierait le stockage n'y lirait rien.
+- **« Mes papiers »** : la photo du passeport est un fichier chiffré. La clé ne quitte pas CE
+  téléphone (ni sauvegarde, ni transfert). Plus de vignette ; l'image n'existe en clair que le temps
+  de la regarder.
+- **Verrou de l'app** : Réglages › Sécurité. Face ID ou le code à chaque ouverture ; le contenu
+  est caché dans le sélecteur d'apps.
+- **« Réinitialiser »** change la clé : les anciennes données deviennent illisibles pour toujours.
+- **Jamais de perte silencieuse** : si le téléphone ne donne pas la clé, l'app attend (« Données
+  protégées », « Réessayer ») au lieu d'écraser. Un appareil qui ne sait pas chiffrer continue
+  comme avant.
+- **Fichiers piégés** : un PDF, une carte Wallet ou un texte fabriqués pour bloquer l'app sont
+  maintenant arrêtés (trois attaques trouvées par une relecture indépendante, rejouées après
+  correction).
+
+Vérifié : 2 100+ tests automatiques, et dans un vrai navigateur (stockage illisible, données de la
+veille reprises sans perte, clé perdue = nouveau départ avec copie gardée). **Pas vérifié** : l'app
+sur un vrai iPhone (coffre, Face ID, fichiers) — seulement des tests simulés.
+
+Limites : un iPhone protégé par un code chiffre déjà les fichiers des apps ; notre chiffrement
+ajoute une protection pour les sauvegardes et les copies. Sur le site, un programme malveillant
+qui tournerait DANS la page pourrait se servir de la clé (pas la lire) : d'où l'importance de
+mettre le site sur `bagagang.com`, seul sur son adresse. Un voyage resté uniquement sur un
+téléphone ne suit pas forcément vers un nouveau téléphone (les voyages en ligne, si).
+
 ## Ce qui reste (limites honnêtes)
 
 - Les données en ligne sont chiffrées pendant le transport et sur les disques de l'hébergeur, mais
   **pas « de bout en bout »** : l'hébergeur (Supabase) et le titulaire du projet peuvent
   techniquement les lire. C'est le cas de la plupart des apps ; il faut le savoir.
-- Sur le web, la session est gardée par le navigateur (pas de coffre). Sur un ordinateur partagé :
-  se déconnecter.
+- Sur le web, la session est gardée par le navigateur (chiffrée, mais sans vrai coffre). Sur un
+  ordinateur partagé : se déconnecter. Tant que le site est sur `github.io`, ne publier AUCUN autre
+  site sur le même compte GitHub : il partagerait le même stockage.
 - Un compte supprimé peut rester utilisable jusqu'à 1 h sur un appareil déjà connecté (durée de vie
   de la session).
 - Le code d'invitation figure dans l'adresse du lien : qui reçoit le lien peut entrer (c'est le but).

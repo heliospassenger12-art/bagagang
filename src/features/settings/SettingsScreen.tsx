@@ -33,6 +33,7 @@ import {
   type SegmentedOption,
 } from '@/ui';
 
+import { AppLockSetting } from './AppLockSetting';
 import { OfflineDemoSetting } from './OfflineDemoSetting';
 
 const THEME_OPTIONS: SegmentedOption<ThemePreference>[] = [
@@ -137,6 +138,7 @@ export function SettingsScreen() {
 
       <DiscoverRadiusSetting />
       <CatalogSetting />
+      <AppLockSetting />
 
       <SectionHeader title={t('settings.demo.section')} />
       <Card padding="none">

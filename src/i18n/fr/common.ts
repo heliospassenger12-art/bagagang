@@ -7,6 +7,15 @@ export const common = {
     retry: 'Réessayer',
     home: 'Revenir à l’accueil',
   },
+  /** Données chiffrées que l'appareil ne veut pas encore rendre (coffre indisponible). */
+  locked: {
+    title: 'Données protégées',
+    help: 'Vos données sont chiffrées et cet appareil ne donne pas encore la clé. Rien n’est perdu : déverrouillez l’appareil, puis réessayez.',
+    retry: 'Réessayer',
+    startOver: 'Repartir de zéro',
+    startOverConfirm: 'Tout effacer sur cet appareil',
+    startOverHelp: 'Les voyages en ligne reviendront en vous reconnectant. Ceux restés sur cet appareil seront perdus.',
+  },
   ok: 'OK',
   cancel: 'Annuler',
   save: 'Enregistrer',

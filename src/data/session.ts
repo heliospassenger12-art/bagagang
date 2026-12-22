@@ -72,6 +72,8 @@ export interface SessionState {
    * autour de ses voyages (Réglages). Il reste possible à la demande.
    */
   catalogAutoOff: boolean;
+  /** Verrou de l'app : Face ID ou code du téléphone demandé à chaque ouverture (réglé sur ce téléphone). */
+  appLock: boolean;
 }
 
 const initialState: SessionState = {
@@ -92,6 +94,7 @@ const initialState: SessionState = {
   routeStopByTrip: {},
   inspirationLikedByUser: {},
   catalogAutoOff: false,
+  appLock: false,
 };
 
 export const useSessionStore = create<SessionState>()(

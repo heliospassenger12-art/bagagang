@@ -459,11 +459,26 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   chemins de fichiers inattendus vidés. Tout nouveau champ JSON ou fichier synchronisé s'y ajoute.
   `uriFor` n'ouvre jamais une adresse Internet ni un chemin hors des dossiers de l'app (`isSafeRelativePath`).
 - **Session** : rangée dans le coffre du téléphone (`src/services/sync/sessionStore.ts`, `expo-secure-store`) ;
-  stockage du site sur le web. Lien de connexion (web) : vérifié avant d'être accepté, confirmation si ce
+  stockage du site, chiffré, sur le web. Lien de connexion (web) : vérifié avant d'être accepté, confirmation si ce
   navigateur ne l'a pas demandé (`completeLinkSignIn`). « Réinitialiser » oublie aussi le compte et la session.
 - **Version web** : `scripts/web-security.mjs` ajoute la liste blanche des sites contactés (CSP) à la mise en
   ligne. Tout NOUVEL hôte réseau de l'app s'y ajoute, sinon le navigateur le bloque. Outils GitHub du workflow
   épinglés par commit.
+- **Chiffrement sur l'appareil** (22 décembre 2026) : `src/data/storage.ts` chiffre (AES-256-GCM, texte `bg1:…`)
+  les trois magasins `SEALED_KEYS` (`escale.db.v1`, `escale.session.v1`, `escale.sync.v1`) ; les caches publics
+  (catalogue, photos, OpenStreetMap) restent en clair. Clés : `src/data/cipher.ts` (coffre du téléphone,
+  `expo-crypto` + `expo-secure-store`) et `cipher.web.ts` (clé NON exportable du navigateur, IndexedDB
+  `bagagang-coffre`). Une ancienne base en clair est relue puis réécrite chiffrée. Règle d'or : ne JAMAIS écraser
+  des données qu'on n'a pas su relire — coffre muet = `StorageLockedScreen` (« Réessayer » / « Repartir de zéro »),
+  clé perdue = copie gardée sous `<clé>.illisible`. Appareil qui ne sait pas chiffrer : enregistre comme avant.
+  « Réinitialiser » change les clés (`renewStorageKeys`). « Mes papiers » : fichiers chiffrés `papers/….bgc`
+  (`src/services/paperVault.ts`, clé « cet appareil seulement »), jamais de vignette, copie en clair seulement le
+  temps de l'aperçu (effacée en arrière-plan). Session du site chiffrée aussi (`sealedBrowserStorage`). Verrou de
+  l'app : Réglages › Sécurité (`AppLockGate`, `src/services/appLock.ts`, téléphone seulement). Tout nouveau magasin
+  de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
+  se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
+- **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
+  limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
 - Un écran qui plante affiche `AppErrorScreen` (jamais de page blanche).
 - Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).
 

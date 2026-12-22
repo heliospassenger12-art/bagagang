@@ -52,7 +52,7 @@ function safeReactions(value: unknown): Record<string, string[]> {
   if (!isRecord(value)) return out;
   for (const [emoji, users] of Object.entries(value).slice(0, 60)) {
     const list = strings(users);
-    if (emoji.length <= 32 && list.length > 0) out[emoji] = list;
+    if (emoji.length <= 32 && list.length > 0 && emoji !== '__proto__' && emoji !== 'constructor') out[emoji] = list;
   }
   return out;
 }
