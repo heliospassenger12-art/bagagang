@@ -11,6 +11,8 @@ import { Button, Card, Icon, Text, useTheme } from '@/ui';
 export interface OsmCardProps {
   center: GeoPoint;
   radiusKm: number;
+  /** Station de ski ou voyage « Ski » : la recherche demande aussi loueurs, écoles de ski et pistes de luge. */
+  snow?: boolean;
 }
 
 /**
@@ -18,7 +20,7 @@ export interface OsmCardProps {
  * choisi. Les résultats restent sur le téléphone (l'écran les relit dans le cache) ; sans réseau,
  * on le dit simplement.
  */
-export function OsmCard({ center, radiusKm }: OsmCardProps) {
+export function OsmCard({ center, radiusKm, snow = false }: OsmCardProps) {
   const { colors, radius, spacing } = useTheme();
   const [busy, setBusy] = useState(false);
   const key = osmCacheKey(center, radiusKm);
@@ -31,7 +33,7 @@ export function OsmCard({ center, radiusKm }: OsmCardProps) {
 
   const search = async () => {
     setBusy(true);
-    const result = await searchOsmPlaces(center, radiusKm, { force: !!entry });
+    const result = await searchOsmPlaces(center, radiusKm, { force: !!entry, snow });
     setBusy(false);
     setLast({ key, status: result.status });
   };

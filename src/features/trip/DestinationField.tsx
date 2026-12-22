@@ -3,11 +3,13 @@ import { StyleSheet, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
-import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
+import { DESTINATIONS, DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
+import { skiResorts } from '@/data/ski';
 import { TRANSPORT_CITIES } from '@/data/transport';
 import { cityTransitFor } from '@/data/transport/generic';
 import { airportInText } from '@/domain/airportAccess';
-import { destinationLabel, findDestination, searchDestinations, type Destination } from '@/domain/destinations';
+import { destinationLabel, searchDestinations, type Destination } from '@/domain/destinations';
+import { isSkiDestinationKey, searchSkiResorts, skiResortAsDestination } from '@/domain/skiResorts';
 import { cityFromText } from '@/domain/transport';
 import { t } from '@/i18n';
 import { Icon, PressableScale, Text, TextField, useTheme } from '@/ui';
@@ -26,6 +28,14 @@ export interface DestinationFieldProps {
   testID?: string;
   /** Le libellé est déjà écrit à côté (carte d'une étape) : il n'est gardé que pour VoiceOver. */
   hideLabel?: boolean;
+}
+
+/** Propositions : les villes connues, puis les stations de ski (les plus connues d'abord). */
+function suggest(text: string): Destination[] {
+  if (knownDestination(text)) return [];
+  const cities = searchDestinations(text, DESTINATIONS, 4);
+  const resorts = searchSkiResorts(text, skiResorts(), 6 - cities.length).map(skiResortAsDestination);
+  return [...cities, ...resorts];
 }
 
 /** Ce que l'app a déjà de prêt pour cette ville (transports, aéroport, activités). */
@@ -54,9 +64,13 @@ export function DestinationField({
   hideLabel = false,
 }: DestinationFieldProps) {
   const { colors, spacing, radius } = useTheme();
-  const recognized = useMemo(() => findDestination(value, DESTINATIONS), [value]);
-  const suggestions = useMemo(() => searchDestinations(value, DESTINATIONS), [value]);
-  const ready = useMemo(() => (recognized ? readyItems(recognized.name) : []), [recognized]);
+  const recognized = useMemo(() => knownDestination(value), [value]);
+  const suggestions = useMemo(() => suggest(value), [value]);
+  const ski = recognized !== null && isSkiDestinationKey(recognized.key);
+  const ready = useMemo(() => {
+    if (!recognized) return [];
+    return ski ? [t('trip.form.destinationReady.ski')] : readyItems(recognized.name);
+  }, [recognized, ski]);
 
   return (
     <View style={{ gap: spacing.xs }}>
@@ -66,7 +80,7 @@ export function DestinationField({
         value={value}
         onChangeText={(text) => {
           onChangeText(text);
-          const exact = findDestination(text, DESTINATIONS);
+          const exact = knownDestination(text);
           if (exact) onRecognized(exact);
         }}
         placeholder={placeholder ?? t('trip.form.destinationPlaceholder')}
@@ -91,19 +105,23 @@ export function DestinationField({
               }}
               haptic="selection"
               accessibilityRole="button"
-              accessibilityLabel={destinationLabel(destination, DESTINATION_COUNTRIES)}
+              accessibilityLabel={[destinationLabel(destination, DESTINATION_COUNTRIES), isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
+                .filter(Boolean)
+                .join(', ')}
               testID={`destination-${destination.key}`}
               style={[
                 styles.row,
                 { gap: spacing.sm, paddingHorizontal: spacing.md },
                 index > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border } : null,
               ]}>
-              <Icon name="location-outline" size={18} tone="primary" />
-              <Text variant="body" weight="semibold">
+              <Icon name={isSkiDestinationKey(destination.key) ? 'snow-outline' : 'location-outline'} size={18} tone="primary" />
+              <Text variant="body" weight="semibold" numberOfLines={1} style={styles.flexShrink}>
                 {destination.name}
               </Text>
               <Text variant="footnote" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-                {DESTINATION_COUNTRIES[destination.country]?.name ?? ''}
+                {[DESTINATION_COUNTRIES[destination.country]?.name, isSkiDestinationKey(destination.key) ? t('trip.form.destinationReady.ski') : null]
+                  .filter(Boolean)
+                  .join(' · ')}
               </Text>
             </PressableScale>
           ))}
@@ -116,11 +134,13 @@ export function DestinationField({
           accessible
           accessibilityLiveRegion="polite"
           accessibilityLabel={[
-            t('trip.form.destinationRecognized', { place: destinationLabel(recognized, DESTINATION_COUNTRIES) }),
+            t(ski ? 'trip.form.destinationRecognizedSki' : 'trip.form.destinationRecognized', {
+              place: destinationLabel(recognized, DESTINATION_COUNTRIES),
+            }),
             ...ready,
           ].join(', ')}
           testID="destination-recognized">
-          <Icon name="checkmark-circle" size={16} tone="success" />
+          <Icon name={ski ? 'snow' : 'checkmark-circle'} size={16} tone="success" />
           <Text variant="footnote" tone="secondary" style={styles.flexShrink}>
             {[destinationLabel(recognized, DESTINATION_COUNTRIES), ...ready].join(' · ')}
           </Text>

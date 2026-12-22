@@ -8,6 +8,16 @@ import type { EntryRule } from '@/domain/entryRules';
 /** Date du relevé, affichée sous les informations. */
 export const ENTRY_RULES_CHECKED_ON = '2026-12-16';
 
+/**
+ * Pays que l'app connaît (stations de ski) mais dont les papiers ne sont PAS encore relevés sur le
+ * site officiel. Pour eux l'écran ne dit rien des papiers : il renvoie au site du ministère.
+ * Un pays sort de cette liste le jour où sa règle est relevée (jamais écrite de mémoire).
+ */
+export const ENTRY_RULES_PENDING: readonly string[] = ['LI', 'AD', 'UA', 'BY', 'RU', 'GE', 'AM', 'AZ'];
+
+/** Site officiel des conseils aux voyageurs (ministère de l'Europe et des Affaires étrangères). */
+export const ENTRY_ADVICE_SITE = 'https://www.diplomatie.gouv.fr/';
+
 const fiche = (slug: string) =>
   `https://www.diplomatie.gouv.fr/fr/information-par-pays/${slug}/conseils-aux-voyageurs-entree-sejour`;
 

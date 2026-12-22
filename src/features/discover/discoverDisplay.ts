@@ -4,6 +4,7 @@ import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
 import type { ID, InterestTheme } from '@/domain/types';
 import { t, type TKey } from '@/i18n';
 import { useOsmCache } from '@/services/discoverOsm';
+import { tripCatalogPlace } from '@/services/tripCatalog';
 import type { IconName } from '@/ui';
 
 export const THEME_ICONS: Record<InterestTheme, IconName> = {
@@ -26,6 +27,7 @@ export const THEME_ICONS: Record<InterestTheme, IconName> = {
   funParks: 'balloon-outline',
   games: 'dice-outline',
   fitness: 'barbell-outline',
+  snow: 'snow-outline',
   wellness: 'flower-outline',
   photo: 'camera-outline',
   localCulture: 'people-outline',
@@ -63,6 +65,15 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   spa: 'rose-outline',
   themedShop: 'storefront-outline',
   gym: 'barbell-outline',
+  iceRink: 'snow-outline',
+  skiShop: 'pricetags-outline',
+  skiSchool: 'school-outline',
+  sledRun: 'trending-down-outline',
+  stadium: 'trophy-outline',
+  supermarket: 'cart-outline',
+  grocery: 'basket-outline',
+  bakery: 'storefront-outline',
+  pharmacy: 'medkit-outline',
 };
 
 export function themeLabel(theme: InterestTheme): string {
@@ -118,10 +129,12 @@ export function groupPath(tripId: ID): string {
   return `/trip/${tripId}/discover/group`;
 }
 
-/** Lieu du catalogue, ou d'OpenStreetMap déjà trouvé (cache du téléphone). */
+/** Lieu du catalogue, du catalogue du séjour, ou d'OpenStreetMap déjà trouvé (cache du téléphone). */
 export function findPlace(id: string): Place | undefined {
   const fromCatalog = catalogPlace(id);
   if (fromCatalog) return fromCatalog;
+  const fromStay = tripCatalogPlace(id);
+  if (fromStay) return fromStay;
   for (const entry of Object.values(useOsmCache.getState().entries)) {
     const found = entry.places.find((place) => place.id === id);
     if (found) return found;

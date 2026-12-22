@@ -7,13 +7,17 @@
  * Seulement des faits stables : nom, pays, fuseau officiel, monnaie du pays.
  * Une ville absente n'est PAS bloquante : le voyage se crée quand même avec le texte tapé.
  */
-import type { Destination, DestinationCountry } from '@/domain/destinations';
+import { findDestination, type Destination, type DestinationCountry } from '@/domain/destinations';
+
+import { skiDestinations } from './ski';
 
 export const DESTINATION_COUNTRIES: Readonly<Record<string, DestinationCountry>> = {
   FR: { name: 'France', timezone: 'Europe/Paris', currency: 'EUR' },
   BE: { name: 'Belgique', timezone: 'Europe/Brussels', currency: 'EUR' },
   LU: { name: 'Luxembourg', timezone: 'Europe/Luxembourg', currency: 'EUR' },
   CH: { name: 'Suisse', timezone: 'Europe/Zurich', currency: 'CHF' },
+  LI: { name: 'Liechtenstein', timezone: 'Europe/Vaduz', currency: 'CHF' },
+  AD: { name: 'Andorre', timezone: 'Europe/Andorra', currency: 'EUR' },
   NL: { name: 'Pays-Bas', timezone: 'Europe/Amsterdam', currency: 'EUR' },
   DE: { name: 'Allemagne', timezone: 'Europe/Berlin', currency: 'EUR' },
   AT: { name: 'Autriche', timezone: 'Europe/Vienna', currency: 'EUR' },
@@ -50,6 +54,13 @@ export const DESTINATION_COUNTRIES: Readonly<Record<string, DestinationCountry>>
   GR: { name: 'Grèce', timezone: 'Europe/Athens', currency: 'EUR' },
   CY: { name: 'Chypre', timezone: 'Asia/Nicosia', currency: 'EUR' },
   TR: { name: 'Turquie', timezone: 'Europe/Istanbul', currency: 'TRY' },
+  // Pays des stations de ski relevées (monnaies que l'app ne gère pas : la devise n'est pas changée).
+  UA: { name: 'Ukraine', timezone: 'Europe/Kyiv' },
+  BY: { name: 'Biélorussie', timezone: 'Europe/Minsk' },
+  RU: { name: 'Russie', timezone: 'Europe/Moscow' },
+  GE: { name: 'Géorgie', timezone: 'Asia/Tbilisi' },
+  AM: { name: 'Arménie', timezone: 'Asia/Yerevan' },
+  AZ: { name: 'Azerbaïdjan', timezone: 'Asia/Baku' },
   MA: { name: 'Maroc', timezone: 'Africa/Casablanca', currency: 'MAD' },
   TN: { name: 'Tunisie', timezone: 'Africa/Tunis', currency: 'TND' },
   AE: { name: 'Émirats arabes unis', timezone: 'Asia/Dubai', currency: 'AED' },
@@ -228,3 +239,12 @@ export const DESTINATIONS: readonly Destination[] = [
   city('carrara', 'Massa et Carrare', 'IT', ['carrare', 'carrara', 'massa']),
   city('tuscany', 'Toscane', 'IT', ['toscana', 'tuscany']),
 ];
+
+/**
+ * La destination d'un voyage écrite EN ENTIER : une ville connue, sinon une station de ski
+ * (`src/data/ski/`). Sert à retrouver son pays (fuseau, devise, papiers d'entrée, valise).
+ * Jamais pour chercher un nom au milieu d'un texte : des stations portent des noms très courts.
+ */
+export function knownDestination(text: string): Destination | null {
+  return findDestination(text, DESTINATIONS) ?? findDestination(text, skiDestinations());
+}

@@ -12,7 +12,7 @@ import { setInspirationLiked } from '@/services/inspiration';
 import { Chip, IconButton, InfoButton, Screen, ScreenHeader, useTheme, useToast } from '@/ui';
 
 import { GlobeCard } from './GlobeCard';
-import { familyCounts, farMarkers, FILTER_ICONS, GLOBE_FILTERS, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
+import { familyCounts, farMarkers, FILTER_ICONS, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
 import { GlobeView, NEAR_ZOOM, type GlobeViewHandle } from './GlobeView';
 
 /** Vue de départ : la Terre entière, l'Europe face à nous. */
@@ -40,10 +40,13 @@ export function GlobeScreen() {
     setFilter(next);
     // Une fiche ouverte qui ne correspond plus au tri se referme.
     setSelected((current) => {
-      if (!current || next === 'all') return current;
+      if (!current) return current;
+      // Les stations de ski ne se voient qu'avec la pastille « Ski ».
+      if (current.kind === 'resort') return next === 'ski' ? current : null;
+      if (next === 'all') return current;
       if (current.kind === 'idea') return next === 'ideas' ? current : null;
       if (current.kind === 'place' && current.place) return FAMILY_OF_KIND[current.place.kind] === next ? current : null;
-      return next === 'ideas' ? null : current;
+      return isFamilyFilter(next) ? current : null;
     });
   }, []);
 
@@ -60,7 +63,7 @@ export function GlobeScreen() {
     (marker: GlobeMarker) => {
       const viewport = globe.current?.getViewport();
       if (!marker.city || !viewport) return;
-      const places = catalogPlacesOf(marker.city.key).filter((place) => filter === 'all' || filter === 'ideas' || FAMILY_OF_KIND[place.kind] === filter);
+      const places = catalogPlacesOf(marker.city.key).filter((place) => !isFamilyFilter(filter) || FAMILY_OF_KIND[place.kind] === filter);
       // Assez large pour voir les trois quarts des lieux : un lieu très excentré ne rétrécit pas toute la vue.
       const reach = places.map((place) => angularDistance(marker.lon, marker.lat, place.longitude, place.latitude)).sort((a, b) => a - b);
       const degrees = reach.length > 0 ? (reach[Math.floor((reach.length - 1) * 0.75)] as number) : 0.02;
@@ -89,9 +92,10 @@ export function GlobeScreen() {
   // En bas : de loin, le nombre de destinations ; de près, la ville où l'on est et ses lieux du genre choisi.
   let summary = tn('globe.farCount', far.length);
   if (far.length === 0 && nearList.length === 0) summary = t('globe.empty');
+  else if (filter === 'ski') summary = tn('globe.skiCount', far.length);
   else if (near && nearCity?.city) {
     const key = nearCity.city.key;
-    const count = filter === 'all' || filter === 'ideas' ? catalogPlacesOf(key).length : familyCounts(key)[filter];
+    const count = isFamilyFilter(filter) ? familyCounts(key)[filter] : catalogPlacesOf(key).length;
     summary = t('globe.nearCity', { name: nearCity.city.name, places: tn('globe.nearCount', count) });
   } else if (near) summary = t('globe.nearNone');
 

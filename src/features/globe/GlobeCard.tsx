@@ -1,7 +1,9 @@
 import { Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
+import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
+import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
 import { kindLabel } from '@/features/discover/discoverDisplay';
 import { EscaleStars } from '@/features/discover/EscaleStars';
 import { PlaceThumb } from '@/features/discover/PlaceThumb';
@@ -162,6 +164,35 @@ export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces
         {city ? (
           <Button title={t('globe.createTrip')} size="sm" variant="secondary" onPress={() => onCreateTrip(city.name)} testID="globe-create-trip" />
         ) : null}
+      </View>
+    );
+  }
+
+  if (marker.kind === 'resort' && marker.resort) {
+    const resort = marker.resort;
+    const facts = [DESTINATION_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-resort">
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <View style={[styles.thumb, { borderRadius: radius.md, backgroundColor: colors.primarySoft }]}>
+            <Icon name="snow" size={28} color={colors.primary} />
+          </View>
+          <View style={styles.flex}>
+            <Text variant="caption" tone="secondary">
+              {t('globe.resort')}
+            </Text>
+            <Text variant="headline" numberOfLines={2}>
+              {resort.name}
+            </Text>
+            {facts ? (
+              <Text variant="footnote" tone="secondary" numberOfLines={1}>
+                {facts}
+              </Text>
+            ) : null}
+          </View>
+          {close}
+        </View>
+        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(resort.name)} testID="globe-create-trip" />
       </View>
     );
   }

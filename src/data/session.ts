@@ -67,6 +67,11 @@ export interface SessionState {
   inspirationLikedByUser: Record<ID, string[]>;
   /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
   routeStopByTrip: Record<ID, string>;
+  /**
+   * Catalogue du séjour : `true` quand la personne a COUPÉ le téléchargement automatique des lieux
+   * autour de ses voyages (Réglages). Il reste possible à la demande.
+   */
+  catalogAutoOff: boolean;
 }
 
 const initialState: SessionState = {
@@ -86,6 +91,7 @@ const initialState: SessionState = {
   newsSeenByKey: {},
   routeStopByTrip: {},
   inspirationLikedByUser: {},
+  catalogAutoOff: false,
 };
 
 export const useSessionStore = create<SessionState>()(

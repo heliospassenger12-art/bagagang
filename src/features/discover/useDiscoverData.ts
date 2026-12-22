@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 
 import { catalogCityFor, catalogPlacesOf } from '@/data/catalog';
 import { SEASONAL_EVENTS } from '@/data/catalog/seasonalEvents';
+import { skiResortFor } from '@/data/ski';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
@@ -15,6 +16,7 @@ import { stayAt } from '@/domain/roadTrip';
 import { splitByStay } from '@/domain/seasonalEvents';
 import type { PlanEvent } from '@/domain/types';
 import { useMyProfile } from '@/features/profile/useMyProfile';
+import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
 export interface PlacedStep {
@@ -24,7 +26,7 @@ export interface PlacedStep {
 
 /**
  * Tout ce dont les écrans « Découvrir » ont besoin, calculé pour l'identité affichée :
- * ville du catalogue, goûts (les siens + ceux partagés avec elle), accord du groupe (partagé
+ * ville du catalogue ou station de ski, goûts (les siens + ceux partagés avec elle), accord du groupe (partagé
  * seulement), étapes du programme qu'elle voit et qui sont placées sur la carte, rayon réglé, et les
  * rendez-vous ÉPHÉMÈRES de la ville (ceux qui croisent le séjour à part du reste de l'année).
  */
@@ -49,13 +51,17 @@ export function useDiscoverData(ctx: TripContext) {
     const steps: PlacedStep[] = sortByStart(events.filter((event) => canView(event, me.id, trip)))
       .map((event) => ({ event, point: startPointOf(event) }))
       .filter((step): step is PlacedStep => step.point !== null && step.event.type !== 'flight');
-    const center = city?.center ?? centerOf(steps.map((step) => step.point));
+    // Station de ski (hors catalogue) : son point sert de centre, et l'écran lui ajoute sa carte.
+    const resort = city ? null : skiResortFor(focus);
+    // Sans ville du catalogue : un lieu que l'app sait placer (station, idée de « Où partir ? »), sinon le milieu des étapes.
+    const known = city ? null : knownStopPoint(focus);
+    const center = city?.center ?? known ?? centerOf(steps.map((step) => step.point));
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
     const seasonal = splitByStay(SEASONAL_EVENTS, city?.key, stay, todayISO(new Date(), trip.timezone));
     // Nom du lieu pour les recherches web « sur le moment » : la ville connue, sinon l'étape telle qu'écrite.
     const placeName = city?.name ?? focus;
-    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName };
+    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, resort, centerKnown: known !== null };
   }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus]);
 }
 

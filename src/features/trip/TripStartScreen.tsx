@@ -15,6 +15,7 @@ import { haptics } from '@/services/haptics';
 import { simulatedMembersOf } from '@/services/onlineTrips';
 import { updateTrip } from '@/services/trips';
 import { Button, Chip, Icon, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { CatalogAutoStart } from '@/features/stay/CatalogCard';
 
 import { ParticipantsEditor } from './ParticipantsEditor';
 import { resolveParticipants } from './resolveParticipants';
@@ -34,10 +35,19 @@ export function TripStartScreen() {
   const papers = (Array.isArray(params.papers) ? params.papers[0] : params.papers) === '1';
   if (!ctx) return <TripUnavailable />;
   // `key` : changer d'identité (« Je suis… ») repart d'un écran vierge.
-  if (raw === '3') return <WishStep key={ctx.me.id} ctx={ctx} />;
+  if (raw === '3') {
+    return (
+      <>
+        <WishStep key={ctx.me.id} ctx={ctx} />
+        <CatalogAutoStart ctx={ctx} />
+      </>
+    );
+  }
   return (
     <>
       <WhoStep key={ctx.me.id} ctx={ctx} />
+      {/* Le voyage vient d'être créé : le catalogue du séjour commence à se télécharger. */}
+      <CatalogAutoStart ctx={ctx} />
       {papers ? <EntryDocsPopup destination={ctx.trip.destination} /> : null}
     </>
   );

@@ -1,0 +1,7221 @@
+{
+ "date": "2026-12-22",
+ "classes": {
+  "Q130003": "station de sports d'hiver",
+  "Q3034650": "domaine skiable"
+ },
+ "totaux": {
+  "Q130003": {
+   "annoncées": 1976,
+   "lues": 1976
+  },
+  "Q3034650": {
+   "annoncées": 104,
+   "lues": 104
+  }
+ },
+ "catégories": {},
+ "sources": {
+  "fiches « station » de Wikidata": 845,
+  "catégories de Wikipédia": 0
+ },
+ "gardées": 845,
+ "venues des catégories (à relire)": [],
+ "écartées": {
+  "hors d'Europe": 1016,
+  "pas une station": 5,
+  "fermée": 11,
+  "sans point GPS": 104,
+  "hors du cadre de l'Europe": 9,
+  "ne sert plus": 2,
+  "sans nom lisible": 41,
+  "article général": 1,
+  "sans pays": 24,
+  "pays incohérent sur Wikidata": 1,
+  "doublon": 17
+ },
+ "états_d_usage": {
+  "Q104664889": "fermé définitivement",
+  "Q11639308": "désaffecté",
+  "Q63065035": "abandonné"
+ },
+ "par_pays": {
+  "AD Andorre": {
+   "nombre": 5,
+   "noms": [
+    "Grandvalira",
+    "La Rabassa",
+    "Ordino Arcalís",
+    "Pal-Arinsal",
+    "Vallnord"
+   ]
+  },
+  "AT Autriche": {
+   "nombre": 100,
+   "noms": [
+    "Aflenz Bürgeralm",
+    "Almenland",
+    "Alpe Oberlose",
+    "Axamer Lizum",
+    "Bärenalm",
+    "Bergbahn AG Kitzbühel - KitzSki",
+    "Bergbahn St. Johann",
+    "Bergeralm",
+    "Bödele",
+    "Brunnalm - Hohe Veitsch",
+    "Dachstein-West",
+    "Dachsteingletscher",
+    "Damüls Mellau",
+    "Dollwiese",
+    "Dorfgastein",
+    "Dreiländereck Bergbahnen",
+    "Ehrwalder Alm",
+    "Ehrwalder Almbahnen",
+    "Emberger Alm",
+    "Fageralm",
+    "Fanningbergbahnen",
+    "Filzmoos",
+    "Forsteralm",
+    "Frauenalpe",
+    "Furx",
+    "Gaissau-Hintersee",
+    "Galsterberg",
+    "Gemeindealpe",
+    "Glacier de Hintertux",
+    "Glacier de Mölltaler",
+    "Goldeck",
+    "Göllerlifte",
+    "Golm",
+    "Großglockner Bergbahnen",
+    "Grossarl",
+    "Grossglockner Resort",
+    "Hinterstoder Höss",
+    "Hochfügen-Hochzillertal",
+    "Hochkönig",
+    "Hochkönigs Winterreich",
+    "Hochoetz",
+    "Hochsölden",
+    "Hohe Dirn",
+    "Hohe-Wand-Wiese",
+    "Innerkrems",
+    "Kaiserau",
+    "Kaprun Kitzsteinhorn Maiskogel",
+    "Katschberg",
+    "Kreischberg",
+    "Kühtai",
+    "Lachtal",
+    "Laterns-Gapfohl",
+    "Lermoos - Grubigsteinbahnen",
+    "Loferer Alm",
+    "Mariazeller Bürgeralpe",
+    "Muttereralm",
+    "Nassfeld",
+    "Nauders",
+    "Niederalpl",
+    "Obertauern",
+    "Parpfienzalpe",
+    "Planneralm",
+    "Postalm",
+    "Reiteralm",
+    "Riesneralm",
+    "Salzburger Sportwelt",
+    "Salzstiegl",
+    "Sankt Anton am Arlberg",
+    "Schigebiet Koralpe",
+    "Schlick",
+    "Semmering",
+    "Serfaus–Fiss–Ladis",
+    "Silvretta Montafon",
+    "Simonhöhe",
+    "Ski amadé",
+    "Ski Arlberg",
+    "Ski-Optimal",
+    "Skicircus Saalbach-Hinterglemm/Leogang",
+    "SkiWelt",
+    "Skizentrum Angertal",
+    "Skizentrum St. Jakob in Defereggen",
+    "Snow Space Salzburg Bergbahnen AG",
+    "Sonnenkopf",
+    "Spielbergalm",
+    "Sportgastein",
+    "St. Jakob im Defereggental",
+    "Stein",
+    "Stubaier Gletscher",
+    "Stuben",
+    "Tauplitzalm",
+    "Teichalm",
+    "Verditz",
+    "Warth and Schröcken",
+    "Wildkogel-Arena",
+    "Zauberberg",
+    "Zettersfeld",
+    "Zillertal 3000",
+    "Zillertal Arena",
+    "Zürs",
+    "Zwieselalm"
+   ]
+  },
+  "BA Bosnie-Herzégovine": {
+   "nombre": 2,
+   "noms": [
+    "Jahorina",
+    "Ponijeri"
+   ]
+  },
+  "BE Belgique": {
+   "nombre": 2,
+   "noms": [
+    "Le Monty",
+    "Mont des Brumes"
+   ]
+  },
+  "BG Bulgarie": {
+   "nombre": 8,
+   "noms": [
+    "Bodrost",
+    "Borovets",
+    "Kartala",
+    "Kulinoto",
+    "Pamporovo",
+    "Parshevitsa",
+    "Semkovo",
+    "Tsigov Chark"
+   ]
+  },
+  "BY Biélorussie": {
+   "nombre": 1,
+   "noms": [
+    "Silichy"
+   ]
+  },
+  "CH Suisse": {
+   "nombre": 50,
+   "noms": [
+    "4 Vallées",
+    "Aletsch Arena",
+    "Aletschgebiet",
+    "Arosa Lenzerheide",
+    "Atzmännig",
+    "Axalp",
+    "Brunni",
+    "Brunni",
+    "Bruson",
+    "Campra TI",
+    "Chäserrug",
+    "Corviglia",
+    "Crans Montana",
+    "Crans-sur-Sierre",
+    "Eggberge",
+    "Emmetten-Stockhütte",
+    "Fiescheralp",
+    "Flumserberg",
+    "Furi",
+    "Furtschellas",
+    "Gerschnialp",
+    "Gotthard Oberalp Arena",
+    "Hoch-Ybrig",
+    "Hohsaas",
+    "Jakobshorn",
+    "Lauchernalp",
+    "Les Diablerets",
+    "Les Mosses",
+    "Les Prés-d'Orvin",
+    "Les Rasses",
+    "Lungern-Schönbüel",
+    "Matterhorn ski paradise",
+    "Mont-Soleil",
+    "Mörlialp",
+    "Mürren",
+    "Nara",
+    "Parsenn",
+    "Rathvel",
+    "Rossberg",
+    "Rosswald",
+    "Rothwald (Ried-Brig)",
+    "Sedrun",
+    "Silleren",
+    "Silvretta Arena",
+    "Sunnegga Paradise",
+    "Valbella",
+    "Verbier",
+    "Villars-Gryon",
+    "Wirzweli",
+    "Wolzenalp"
+   ]
+  },
+  "CZ Tchéquie": {
+   "nombre": 6,
+   "noms": [
+    "Alšovka",
+    "HEIPARK Tošovice",
+    "Neklid",
+    "Špindlerův Mlýn",
+    "Staroměstsko",
+    "Zadní Telnice"
+   ]
+  },
+  "DE Allemagne": {
+   "nombre": 19,
+   "noms": [
+    "Battenhausen",
+    "Cross-country skiing center Rotes Moor",
+    "Eschenberglift",
+    "Garmisch Classic",
+    "Grasgehren",
+    "Hesselbach",
+    "Kreuzberg",
+    "Langlaufzentrum Silberhütte",
+    "Matthias-Schmidt-Berg",
+    "Postwiesen",
+    "Sand",
+    "Skiarena Silbersattel",
+    "Skilift Albstadt-Tailfingen",
+    "Skiliftkarussell Winterberg",
+    "Skizentrum Simmelsberg",
+    "Snow World Züschen",
+    "Sudelfeld",
+    "Unterstmatt",
+    "Willingen"
+   ]
+  },
+  "ES Espagne": {
+   "nombre": 54,
+   "noms": [
+    "Abodi Salazar",
+    "Alp 2500",
+    "Alto Campoo",
+    "Aramón Cerler",
+    "Aramón Panticosa",
+    "Aramón Valdelinares",
+    "Aransa",
+    "Astún",
+    "Astún-Candanchú",
+    "Baqueira Beret",
+    "Boí Taüll",
+    "Bonabé",
+    "Cabeza de Manzaneda",
+    "Candanchú",
+    "Coll de Pal",
+    "Espot Esquí",
+    "Formigal",
+    "Fuentes de Invierno",
+    "Gabardito",
+    "Gran Pallars",
+    "Guils Fontanera",
+    "Javalambre",
+    "La Lunada",
+    "La Mogorrita",
+    "La Molina",
+    "La Pinilla",
+    "La Tuca",
+    "Larra-Belagua",
+    "Le Somport-Candanchu",
+    "Leitariegos",
+    "Llanos del hospital",
+    "Lles",
+    "Madrid Snowzone",
+    "Manzaneda",
+    "Masella",
+    "Nórdico Navafría",
+    "Pineta",
+    "Pla de Nègua",
+    "Port Ainé",
+    "Port del Comte",
+    "San Isidro",
+    "Sant Joan de l'Erm",
+    "Sierra de Béjar-La Covatilla",
+    "Sierra Nevada",
+    "Tavascan",
+    "Tuixent - La Vansa",
+    "Valcotos",
+    "Valdesquí",
+    "Valdezcaray",
+    "Valgrande-Pajares",
+    "Vall de Núria",
+    "Valle del Sol",
+    "Vallter 2000",
+    "Virós-Vallferrera"
+   ]
+  },
+  "FI Finlande": {
+   "nombre": 28,
+   "noms": [
+    "FreeSki",
+    "Granibacken",
+    "Häkärinteet",
+    "Himos",
+    "Hoppbacken Skidcentrum",
+    "Kalpalinna",
+    "Kokonniemen laskettelukeskus",
+    "Levi",
+    "Myllymäki",
+    "Öjberget",
+    "Ounasvaara",
+    "Patakukkula",
+    "Riihivuori",
+    "Ristivuori",
+    "Ruka",
+    "Ruskotunturi",
+    "Ruunarinteet",
+    "Saariselkä",
+    "Salla",
+    "Sappee Resort",
+    "Saukkovaara",
+    "Serena Ski",
+    "Suomu",
+    "Sveitsin hiihtokeskus",
+    "Tahkovuori",
+    "Ukkohalla",
+    "Vihti",
+    "Ylläs"
+   ]
+  },
+  "FR France": {
+   "nombre": 343,
+   "noms": [
+    "Abondance",
+    "Aime 2000",
+    "Albiez",
+    "Albiez-Montrond",
+    "Alpe d'Huez",
+    "Alpe d'Huez Grand Domaine Ski",
+    "Ancelle",
+    "Arc 1600",
+    "Arc 1800",
+    "Arc 1950",
+    "Arc 2000",
+    "Arêches-Beaufort",
+    "Argentière",
+    "Artouste",
+    "Arvieux",
+    "Ascou-Pailhères",
+    "Auris-en-Oisans",
+    "Auron",
+    "Aussois",
+    "Autrans-Méaudre en Vercors",
+    "Avoriaz",
+    "Ax 3 Domaines",
+    "Ballon d'Alsace",
+    "Barèges",
+    "Barioz",
+    "Belle Plagne",
+    "Bernex",
+    "Bessans",
+    "Bisanne 1500",
+    "Bleymard - Mont Lozère",
+    "Bolquère - Pyrénées 2000",
+    "Bonneval-sur-Arc",
+    "Bourg Saint Maurice",
+    "Brameloup",
+    "Brides-les-Bains",
+    "Bussang",
+    "Camurac",
+    "Cauterets",
+    "Ceillac",
+    "Céüze 2000",
+    "Chabanon",
+    "Chaillol 1600",
+    "Chalmazel",
+    "Chambon-des-Neiges",
+    "Chamonix-Mont-Blanc",
+    "Champ du Feu",
+    "Champagny-en-Vanoise",
+    "Chamrousse",
+    "Chantemerle",
+    "Chastreix-Sancy",
+    "Col de Marcieu",
+    "Col de Plainpalais",
+    "Col de Porte",
+    "Col de Romeyère",
+    "Col de Rousset",
+    "Colmiane",
+    "Combelouvière",
+    "Combloux",
+    "Contamines",
+    "Cordon",
+    "Corrençon-en-Vercors",
+    "Courchevel",
+    "Courchevel 1850",
+    "Courchevel La Tania",
+    "Courchevel Le Praz",
+    "Courchevel Moriond",
+    "Courchevel Saint-Bon",
+    "Courchevel Village",
+    "Crest-Voland Cohennoz",
+    "Crévoux",
+    "Dévoluy",
+    "Domaine nordique du Meygal",
+    "Domaine nordique La Vattay-Valserine",
+    "Domaines skiables du Queyras",
+    "Err-Puigmal",
+    "Espace Diamant",
+    "Espace Killy",
+    "Espace Lumière",
+    "Espace nordique des monts du Pilat",
+    "Espace San Bernardo",
+    "Évasion Mont-Blanc",
+    "Flaine",
+    "Flumet - Saint-Nicolas-la-Chapelle",
+    "Foncine-le-Haut",
+    "Font d'Urle",
+    "Font-Romeu",
+    "Font Romeu Pyrénées 2000",
+    "Formiguères",
+    "Frère-Joseph",
+    "Galibier-Thabor",
+    "Gaschney",
+    "Gavarnie-Gèdre",
+    "Gérardmer",
+    "Ghisoni-Capannelle",
+    "Goulier Neige",
+    "Gourette",
+    "Grand Massif",
+    "Grand Tourmalet",
+    "Gréolières 1400",
+    "Gresse-en-Vercors",
+    "Guéry",
+    "Guzet-neige",
+    "Hautacam",
+    "Hauteluce Val Joly",
+    "Hirmentaz",
+    "Houches / Saint Gervais",
+    "Isola 2000",
+    "Issarbe",
+    "L'Audibergue - La Moulière",
+    "La Blanche",
+    "La Bresse Brabant",
+    "La Bresse Hohneck",
+    "La Bresse Lispach",
+    "La Chapelle d'Abondance",
+    "La Chèvrerie",
+    "La Clusaz",
+    "La Combe Saint-Pierre",
+    "La Croix de Bauzon",
+    "La Daille",
+    "La Féclaz",
+    "La Flégère",
+    "La Forêt Blanche",
+    "La Foux d'Allos",
+    "La Garde",
+    "La Giettaz-en-Aravis",
+    "La Grande-Terche",
+    "La Grave",
+    "La Joue du Loup",
+    "La Loge des Gardes",
+    "La Mauselaine",
+    "La Mongie",
+    "La Norma",
+    "La Pierre Saint-Martin",
+    "La Plagne",
+    "La Plagne 1800",
+    "La Plagne Centre",
+    "La Plagne Vallée",
+    "La Quillane",
+    "La Rosière",
+    "La Schlucht",
+    "La Stass'",
+    "La Stèle",
+    "La Tania",
+    "Lac Blanc",
+    "Laguiole - Le Bouyssou",
+    "Lans en Vercor",
+    "Lanslevillard",
+    "Larcenaire",
+    "Laye",
+    "Le Bettex (Les Belleville)",
+    "Le Cambre d'Aze",
+    "Le Cernix",
+    "Le Chazelet",
+    "Le Chinaillon",
+    "Le Chioula",
+    "Le Collet d'Allevard",
+    "Le Corbier - domaine des \"Sybelles\"",
+    "Le Désert d'Entremont",
+    "Le Fornet",
+    "Le Freney-d'Oisans",
+    "Le Grand-Bornand",
+    "Le Grand Domaine",
+    "Le Grand Puy",
+    "Le Grand Sancy",
+    "Le Granier",
+    "Le Larmont",
+    "Le Lioran",
+    "Le Manon",
+    "Le Markstein",
+    "Le Monêtier-les-Bains",
+    "Le Mont-Dore",
+    "Le Mourtis",
+    "Le Planolet",
+    "Le Pleynet",
+    "Le Recoin",
+    "Le Reposoir",
+    "Le Revard",
+    "Le Sappey-en-Chartreuse",
+    "Le Sauze",
+    "Le Seignus",
+    "Le Tour",
+    "Le Valtin",
+    "Lélex-Crozet",
+    "Les Aillons-Margériaz",
+    "Les Aillons-Margériaz 1000",
+    "Les Aillons-Margériaz 1400",
+    "Les Angles",
+    "Les Arcs",
+    "Les Boisses",
+    "Les Bottières",
+    "Les Brasses",
+    "Les Brévières",
+    "Les Carroz",
+    "Les Contamines",
+    "Les Contamines-Montjoie",
+    "Les Deux Alpes",
+    "Les Estables",
+    "Les Fourgs",
+    "Les Gentianes",
+    "Les Gets",
+    "Les Grands Montets",
+    "Les Habères",
+    "Les Houches",
+    "Les Karellis",
+    "Les Menuires",
+    "Les Monts d'Olmes",
+    "Les Orres",
+    "Les Plans d'Hotonnes",
+    "Les Rafforts",
+    "Les Rousses",
+    "Les Saisies",
+    "Les Sept Laux",
+    "Les Sybelles",
+    "Les Trois Vallées",
+    "Linga - Pré La Joux",
+    "Longchamp 1650",
+    "Luchon-Superbagnères",
+    "Luz-Ardiden",
+    "Manigod",
+    "Megève",
+    "Méribel",
+    "Méribel-Centre",
+    "Méribel-Les Allues",
+    "Méribel-Mottaret",
+    "Méribel-Village",
+    "Métabief",
+    "Mijanès-Donezan",
+    "Mijoux-La Faucille",
+    "Molines-en-Queyras",
+    "Mont-Saxonnex",
+    "Mont-Serein",
+    "Montchavin",
+    "Montclar les 2 Vallées",
+    "Montgenèvre",
+    "Morillon",
+    "Morillon 1100 Les Esserts",
+    "Morzine",
+    "Mouthe",
+    "Nistos",
+    "Notre-Dame-de-Bellecombe",
+    "Orange",
+    "Orcières Merlette 1850",
+    "Orelle",
+    "Oz-en-Oisans",
+    "Paradiski",
+    "Passy Plaine-Joux",
+    "Payolle",
+    "Peisey-Vallandry",
+    "Pelvoux Vallouise",
+    "Peyragudes",
+    "Peyragudes-Les Agudes",
+    "Piau-Engaly",
+    "Pipay",
+    "Plagne Bellecôte",
+    "Plagne Soleil",
+    "Plagne Villages",
+    "Plaine Joux",
+    "Planche des Belles Filles",
+    "Planpraz",
+    "Plateau de Beille",
+    "Plateau de Retord",
+    "Poli",
+    "Porté-Puymorens",
+    "Portes du Mont-Blanc",
+    "Portes du Soleil",
+    "Pra-Loup",
+    "Prabouré",
+    "Pralogna-la-Vanoise",
+    "Prapoutel",
+    "Prat Peyrot",
+    "Praz de Lys - Sommand",
+    "Praz sur Arly",
+    "Puy-Saint-Vincent",
+    "Puyvalador",
+    "Réallon",
+    "Risoul",
+    "Roc d'Enfer",
+    "Roche Béranger",
+    "Romme",
+    "Roubion",
+    "Rouge Gazon",
+    "Saint-Gervais-les-Bains",
+    "Saint-Hilaire",
+    "Saint-Honoré 1500",
+    "Saint-Hugues les Egaux",
+    "Saint-Jean-d'Aulps",
+    "Saint-Jean-de-Sixt",
+    "Saint-Lary-Soulan",
+    "Saint-Léger-les-Mélèzes",
+    "Saint-Martin-d'Entraunes",
+    "Saint-Michel-de-Chaillol",
+    "Saint-Urcize",
+    "Saint-Véran",
+    "Sainte-Anne-la-Condamine",
+    "Sainte-Foy-Tarentaise",
+    "Samoëns 1600",
+    "Savoie Grand Revard",
+    "Schnepfenried",
+    "Selonnet",
+    "Semnoz",
+    "Serre Chevalier",
+    "Serre Chevalier de Briançon",
+    "Serre-Eyraud",
+    "Servoz",
+    "Sixt-Fer-à-Cheval",
+    "Ski alpin de Menthières",
+    "Station Monts Jura",
+    "Super-Besse",
+    "Super-Châtel",
+    "Super Lioran",
+    "Superdévoluy",
+    "Termignon",
+    "Terre Ronde",
+    "Thollon-les-Mémises",
+    "Tignes",
+    "Tignes le Lac",
+    "Tignes Le Lavachet",
+    "Tourmalet",
+    "Toussuire",
+    "Turini-Camp d'argent",
+    "Val Cenis",
+    "Val Claret",
+    "Val d'Allos",
+    "Val d'Allos - La Foux",
+    "Val d'Azun",
+    "Val-d'Isère",
+    "Val-Louron",
+    "Val Thorens",
+    "Valberg",
+    "Valdrôme",
+    "Valfréjus",
+    "Valloire",
+    "Vallorcine",
+    "Valmeinier",
+    "Valmeinier 1800",
+    "Valmeinier Villages",
+    "Valmorel",
+    "Vars",
+    "Vaujany",
+    "Ventron",
+    "Villard-Corrençon",
+    "Villard-de-Lans",
+    "Villeneuve"
+   ]
+  },
+  "GB Royaume-Uni": {
+   "nombre": 6,
+   "noms": [
+    "Aviemore",
+    "Cairngorm",
+    "Glencoe",
+    "Glenshee",
+    "Lecht",
+    "Yad Moss"
+   ]
+  },
+  "GE Géorgie": {
+   "nombre": 1,
+   "noms": [
+    "Goudaouri"
+   ]
+  },
+  "GR Grèce": {
+   "nombre": 8,
+   "noms": [
+    "3-5 Pigadia",
+    "Kalavrita",
+    "Mainalon",
+    "Parnassos",
+    "Pelion",
+    "Seli",
+    "Veloúchi",
+    "Vígla Pissodéri"
+   ]
+  },
+  "HR Croatie": {
+   "nombre": 2,
+   "noms": [
+    "Platak",
+    "Sljeme"
+   ]
+  },
+  "HU Hongrie": {
+   "nombre": 2,
+   "noms": [
+    "Bánkút",
+    "Normafa"
+   ]
+  },
+  "IS Islande": {
+   "nombre": 2,
+   "noms": [
+    "Oddsskarð",
+    "Skíðasvæðið Böggvisstaðafjalli"
+   ]
+  },
+  "IT Italie": {
+   "nombre": 47,
+   "noms": [
+    "Alpe de Siusi",
+    "Alpe di Mera",
+    "Alta Badia",
+    "Alto Sangro",
+    "Aprica-Corteno Cogli",
+    "Bielmonte",
+    "Bruncu Spina",
+    "Carezza – Karersee",
+    "Crévacol",
+    "Dolomiti Superski",
+    "Fonni",
+    "Fossa Paganica",
+    "Gardena Ronda",
+    "Gaver",
+    "Giumello",
+    "Haideralm",
+    "Klausberg",
+    "La Thuile",
+    "Maseben",
+    "Meran 2000",
+    "Mondolé Ski",
+    "Monte Cimone",
+    "Monte Lussari",
+    "Monte Magnola",
+    "Monte Pana",
+    "Monterosa Ski",
+    "Mottolino",
+    "Ortler Skiarena",
+    "Passolanciano-Maielletta",
+    "Pian delle Betulle",
+    "Piani di Bobbio",
+    "Piani di Bobbio e Valtorta",
+    "Piano Provenzana",
+    "Pila",
+    "Plan de Corones",
+    "Plan Maison",
+    "Prato Gentile",
+    "Prato Spilla",
+    "Ratschings-Jaufen",
+    "Schöneben",
+    "Schwemmalm",
+    "Sellaronda",
+    "Ski Center Latemar",
+    "Speikboden",
+    "Tre Nevi",
+    "Ventasso Laghi",
+    "Voie lactée"
+   ]
+  },
+  "LI Liechtenstein": {
+   "nombre": 1,
+   "noms": [
+    "Malbun"
+   ]
+  },
+  "LT Lituanie": {
+   "nombre": 1,
+   "noms": [
+    "Liepkalnis Winter Sports Centre"
+   ]
+  },
+  "ME Monténégro": {
+   "nombre": 1,
+   "noms": [
+    "Kolasin Valleys"
+   ]
+  },
+  "MK Macédoine du Nord": {
+   "nombre": 2,
+   "noms": [
+    "Popova Šapka",
+    "Zare Lazarevski"
+   ]
+  },
+  "NO Norvège": {
+   "nombre": 18,
+   "noms": [
+    "Beitostølen",
+    "Birkebeinerbakken Skisenter",
+    "Bortelid",
+    "Drammen Skisenter",
+    "Geilo",
+    "Hafjell",
+    "Hovden",
+    "Kirkerudbakken",
+    "Kongsberg Skisenter",
+    "Kvitfjell",
+    "Middagsåsen sportssenter",
+    "Myrkdalen",
+    "Norefjell",
+    "Skimore Oslo",
+    "Stryn Sommerski",
+    "Ustaoset",
+    "Vassfjellet vinterpark",
+    "Voss Fjellheisar"
+   ]
+  },
+  "PL Pologne": {
+   "nombre": 62,
+   "noms": [
+    "Beskid Sport Arena w Szczyrku",
+    "Biały Jar",
+    "Butorowy Wierch",
+    "Cieńków w Wiśle",
+    "COS OPO w Szczyrku",
+    "Czarna Góra",
+    "Czorsztyn-Ski",
+    "Dwie Doliny Muszyna-Wierchomla",
+    "Góra Dzikowiec",
+    "Grapa-Litwinka",
+    "Gromadzyń w Ustrzykach Dolnych",
+    "Gubałówka",
+    "Harenda",
+    "Henryk-Ski w Krynicy",
+    "Jastrzębica SKI",
+    "Jaworki-Homole",
+    "Jaworzyna Krynicka",
+    "Jurgów",
+    "Kamienica",
+    "Kaniówka",
+    "Karpacz Ski Arena",
+    "Kasprowy Wierch",
+    "Klepki Wisła Malinka",
+    "Kompleks Beskid Spytkowice",
+    "Kompleks Narciarski Słotwiny w Krynicy",
+    "Kompleks Zagroń Istebna",
+    "Koninki",
+    "Kotelnica",
+    "Koziniec",
+    "Kurza Góra",
+    "Laskowa-Kamionna",
+    "Laworta",
+    "Limanowa-Ski",
+    "Małe Ciche",
+    "Magura",
+    "Master-Ski w Tyliczu",
+    "Mosorny Groń",
+    "Myślenice-Ski",
+    "Nosal",
+    "Nowa Osada",
+    "Palenica",
+    "Pilsko w Korbielowie",
+    "Rokita",
+    "Rusiń-ski",
+    "Ski Slope Środula",
+    "Skolnity w Wiśle",
+    "Śnieżnica w Kasinie Wielkiej",
+    "Soszów w Wiśle",
+    "Sport Dolina Bytom",
+    "Stok w Wiśle",
+    "Stożek w Wiśle",
+    "Suche",
+    "Szczyrk Mountain Resort",
+    "Szklana Góra Ski",
+    "Szwajcaria Bałtowska",
+    "Szymoszkowa Chairlift",
+    "Turnia",
+    "Tylicz",
+    "Witów",
+    "Zieleniec",
+    "Złoty Groń w Istebnej",
+    "Zwardoń Ski"
+   ]
+  },
+  "PT Portugal": {
+   "nombre": 1,
+   "noms": [
+    "Serra da Estrela"
+   ]
+  },
+  "RO Roumanie": {
+   "nombre": 2,
+   "noms": [
+    "Cheile Grădiștei",
+    "Rânca"
+   ]
+  },
+  "RS Serbie": {
+   "nombre": 3,
+   "noms": [
+    "Kopaonik",
+    "Stara Planina",
+    "Tornik"
+   ]
+  },
+  "RU Russie": {
+   "nombre": 6,
+   "noms": [
+    "Dombaï",
+    "Gornaïa Karoussel",
+    "Mamison",
+    "Rosa Khutor",
+    "Sorochany",
+    "Tseï"
+   ]
+  },
+  "SE Suède": {
+   "nombre": 18,
+   "noms": [
+    "Alebacken",
+    "Åre",
+    "Björkliden",
+    "Branäs",
+    "Byråsen",
+    "Funäsfjällen",
+    "Hallstabacken",
+    "Högfjället",
+    "Idre Fjäll",
+    "Kittelfjäll",
+    "Kläppen",
+    "Ramundberget",
+    "Soliabacken",
+    "Storklinten",
+    "Sunne Ski & Bike",
+    "Tandådalen",
+    "Trillevallen",
+    "Ullådalen"
+   ]
+  },
+  "SI Slovénie": {
+   "nombre": 18,
+   "noms": [
+    "Bela",
+    "Cerkno",
+    "Golden Stadium",
+    "Golte",
+    "Javornik",
+    "Kanin-Sella Nevea",
+    "Kobla",
+    "Kope-Ribniško Pohorje",
+    "Kranjska Gora",
+    "Krvavec",
+    "Mariborsko Pohorje",
+    "Planica Nordic Center",
+    "Rogla",
+    "Soriška Planina",
+    "Stari Vrh",
+    "Trije Kralji",
+    "Velika Planina",
+    "Vogel"
+   ]
+  },
+  "SK Slovaquie": {
+   "nombre": 10,
+   "noms": [
+    "Chopok juh",
+    "Kasárne",
+    "Látky-Prašivá",
+    "Pezinská Baba",
+    "Plejsy",
+    "Šachtičky",
+    "Ski Park Ružomberok",
+    "Średnica (Zdziar)",
+    "Štrbské Pleso",
+    "Tatranská Lomnica"
+   ]
+  },
+  "TR Turquie": {
+   "nombre": 7,
+   "noms": [
+    "Erciyes",
+    "Kandilli",
+    "Kartalkaya",
+    "Kartepe",
+    "Palandöken",
+    "Saklıkent",
+    "Yedikuyular"
+   ]
+  },
+  "UA Ukraine": {
+   "nombre": 8,
+   "noms": [
+    "Avanhard (Vorokhta)",
+    "Bukovel",
+    "Bukovytsia",
+    "Dragobrat",
+    "Kosiv",
+    "Voevodyno",
+    "VyshHora",
+    "Zarosliak"
+   ]
+  },
+  "XK Kosovo": {
+   "nombre": 1,
+   "noms": [
+    "Brezovica"
+   ]
+  }
+ },
+ "détail_écartées": [
+  {
+   "id": "Q167843",
+   "name": "Portillo",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q259613",
+   "name": "Dizin",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q322258",
+   "name": "Chiemgau-Arena",
+   "reason": "pas une station (stade)"
+  },
+  {
+   "id": "Q331508",
+   "name": "Abriès",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q376817",
+   "name": "Hoodoo",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q383744",
+   "name": "Afriski Mountain Resort",
+   "reason": "hors d'Europe : Lesotho"
+  },
+  {
+   "id": "Q397919",
+   "name": "Malam Jabba",
+   "reason": "hors d'Europe : Pakistan"
+  },
+  {
+   "id": "Q485409",
+   "name": "Yongpyong",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q498303",
+   "name": "Alpensia",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q562341",
+   "name": "Muju",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q592910",
+   "name": "Alpes de Kitzbühel",
+   "reason": "pas une station (massif des Alpes)"
+  },
+  {
+   "id": "Q606131",
+   "name": "Howelsen Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q631906",
+   "name": "Termas de Chillán",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q652398",
+   "name": "Saint-François-Longchamp",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q668034",
+   "name": "Saint-Martin-de-Belleville",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q749825",
+   "name": "Sun Peaks",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q764229",
+   "name": "Le Relais",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q787069",
+   "name": "Mzaar Kfardebian",
+   "reason": "hors d'Europe : Liban"
+  },
+  {
+   "id": "Q813483",
+   "name": "Beaver Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q841926",
+   "name": "Mont Grouse",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q859485",
+   "name": "Big White",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q885662",
+   "name": "Blue Cow",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q959927",
+   "name": "Chréa",
+   "reason": "hors d'Europe : Algérie"
+  },
+  {
+   "id": "Q988298",
+   "name": "Charlotte Pass",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q995986",
+   "name": "Panorama Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1001887",
+   "name": "Ifrane",
+   "reason": "hors d'Europe : Maroc"
+  },
+  {
+   "id": "Q1005993",
+   "name": "Yabuli",
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1073123",
+   "name": "Tchimgan",
+   "reason": "hors d'Europe : Ouzbékistan"
+  },
+  {
+   "id": "Q1137200",
+   "name": "Cypress Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1206060",
+   "name": "Whistler Blackcomb",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1231413",
+   "name": "Mont Sainte-Anne",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1262637",
+   "name": "Motta Naluns",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q1479371",
+   "name": "Smiggin Holes",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1516208",
+   "name": "Alpine Meadows",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1547750",
+   "name": "Sugarloaf",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1548153",
+   "name": "Heavenly Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1575304",
+   "name": "Nanshan Ski Village",
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1588256",
+   "name": "Nakiska",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1624333",
+   "name": "Crystal Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1629394",
+   "name": "Perisher",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1703306",
+   "name": "Civetta",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q1718775",
+   "name": "Alpe Lusia - San Pellegrino",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q1792049",
+   "name": "Kunama Hut",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1806472",
+   "name": "Las Leñas",
+   "reason": "hors d'Europe : Argentine"
+  },
+  {
+   "id": "Q1950718",
+   "name": "Mont Seymour",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1995813",
+   "name": "Europa Sportregion",
+   "reason": "sans point GPS (Autriche)"
+  },
+  {
+   "id": "Q2002514",
+   "name": "Notschrei Skiing Trail",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q2027196",
+   "name": "Sundance",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2096898",
+   "name": "Pischa",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q2182804",
+   "name": "Palisades Tahoe",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2228311",
+   "name": "Zavyalikha",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q2241705",
+   "name": "Fanpark Bobrovy log",
+   "reason": "sans point GPS (Russie)"
+  },
+  {
+   "id": "Q2255843",
+   "name": "Schweitzer Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2268802",
+   "name": "Selwyn Snowfields",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q2292104",
+   "name": "Ski- und Rodelarena Wasserkuppe",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q2292122",
+   "name": "Ski Apache",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2292250",
+   "name": "Skigebiete der Rhön",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q2362338",
+   "name": "Copper Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2366796",
+   "name": "Banff Sunshine",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q2383140",
+   "name": "Tiffindell",
+   "reason": "hors d'Europe : Afrique du Sud"
+  },
+  {
+   "id": "Q2457966",
+   "name": "Tschindirtschero",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q2665933",
+   "name": "Snowbasin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2839398",
+   "name": "Alpe du Grand Serre",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q2840127",
+   "name": "Alps",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q2840279",
+   "name": "Alta",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2892878",
+   "name": "Bears Town",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q2909263",
+   "name": "Bokwang Phoenix Park",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q2935212",
+   "name": "Camp Fortune",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q2963663",
+   "name": "Chimbulak",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q2982069",
+   "name": "Col de Jau",
+   "reason": "ne sert plus (abandonné)"
+  },
+  {
+   "id": "Q3021172",
+   "name": "Deer Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3051592",
+   "name": "Valle Nevado",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q3090623",
+   "name": "Oukaïmeden",
+   "reason": "hors d'Europe : Maroc"
+  },
+  {
+   "id": "Q3190014",
+   "name": "Centre alpin de Jeongseon",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q3192213",
+   "name": "Kalič",
+   "reason": "sans point GPS (Slovénie)"
+  },
+  {
+   "id": "Q3198847",
+   "name": "Kope",
+   "reason": "sans point GPS (Slovénie)"
+  },
+  {
+   "id": "Q3212711",
+   "name": "La Sambuy-Seythenex",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q3216776",
+   "name": "Lammeralm",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q3224379",
+   "name": "Le Massif",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3228008",
+   "name": "Le Valinouët",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3268287",
+   "name": "Naeba",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q3285029",
+   "name": "Mammoth Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3311533",
+   "name": "Michlifen",
+   "reason": "hors d'Europe : Maroc"
+  },
+  {
+   "id": "Q3320514",
+   "name": "Bosques de Monterreal",
+   "reason": "hors d'Europe : Mexique"
+  },
+  {
+   "id": "Q3321591",
+   "name": "Mont-Avalanche",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3321704",
+   "name": "Mont Blanc",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3326011",
+   "name": "Mount Bachelor",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3326037",
+   "name": "Mount Shasta Ski Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3397857",
+   "name": "Pooladkaf",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q3486255",
+   "name": "Ski Montcalm",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3497349",
+   "name": "Tremblant",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3497463",
+   "name": "Station touristique Stoneham",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3528392",
+   "name": "Tikjda",
+   "reason": "hors d'Europe : Algérie"
+  },
+  {
+   "id": "Q3567781",
+   "name": "White Pass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3568314",
+   "name": "Willamette Pass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3569405",
+   "name": "Winter Park Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3603523",
+   "name": "Abetone",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q3639823",
+   "name": "Whitefish Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3654774",
+   "name": "Campra",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q3713386",
+   "name": "Domobianca",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q3821979",
+   "name": "Park City Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3919405",
+   "name": "Lahojsk",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q3960702",
+   "name": "Silver Star Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4112594",
+   "name": "",
+   "reason": "sans nom lisible (Grèce)"
+  },
+  {
+   "id": "Q4127579",
+   "name": "Arkhyz",
+   "reason": "sans point GPS (Russie)"
+  },
+  {
+   "id": "Q4174665",
+   "name": "",
+   "reason": "sans nom lisible (Kazakhstan)"
+  },
+  {
+   "id": "Q4204353",
+   "name": "Eastland",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q4251293",
+   "name": "Happo-one",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q4690826",
+   "name": "Afton Alps",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4734815",
+   "name": "Alpenglow at Arctic Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4734821",
+   "name": "Alpental",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4735507",
+   "name": "Alpine Mountain Ski & Ride Center",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4735527",
+   "name": "Alpine Valley Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4735528",
+   "name": "Alpine Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4735998",
+   "name": "Alta Sierra",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4737900",
+   "name": "Alvares",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q4744846",
+   "name": "American River Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4762160",
+   "name": "Angel Fire Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4772915",
+   "name": "Anthony Lakes",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4774886",
+   "name": "Antillanca",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q4779435",
+   "name": "Apex Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4780859",
+   "name": "Appalachian Ski Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4784196",
+   "name": "Arapahoe Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4791400",
+   "name": "Arizona Snowbowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4796182",
+   "name": "Arrowhead Recreation Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4804085",
+   "name": "Ascutney Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4804210",
+   "name": "Asessippi",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4807795",
+   "name": "Aspen/Snowmass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4807815",
+   "name": "Aspen Highlands",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4807834",
+   "name": "Aspen Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4818527",
+   "name": "Attitash",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4829752",
+   "name": "Awakino",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q4840852",
+   "name": "Badger Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4840857",
+   "name": "Badger Pass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4849188",
+   "name": "Baker Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4850340",
+   "name": "Bald Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4868693",
+   "name": "Batawa Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4876414",
+   "name": "Bear Creek Ski and Recreation Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4876507",
+   "name": "Bear Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4876513",
+   "name": "Bear Mountain Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4876520",
+   "name": "Bear Paw Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4876586",
+   "name": "Bear Valley Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4878141",
+   "name": "Beaver Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4883736",
+   "name": "Belleayre",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4892259",
+   "name": "Berkshire East",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4905734",
+   "name": "Big Four",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4906143",
+   "name": "Big Powderhorn Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4906228",
+   "name": "Big Rock",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4906372",
+   "name": "Big Sky Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4906452",
+   "name": "Big Squaw Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4921350",
+   "name": "Black Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4921353",
+   "name": "Black Mountain of Maine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4923060",
+   "name": "Blackjack",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4923451",
+   "name": "Blacktail Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4925015",
+   "name": "Blandford",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4927020",
+   "name": "Blizzard Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4929240",
+   "name": "Blue Hills",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4929408",
+   "name": "Blue Marsh",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4929499",
+   "name": "Blue Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q4929534",
+   "name": "Blue Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4929860",
+   "name": "Blue Sky Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4930619",
+   "name": "Ski Bluewood",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4937866",
+   "name": "Bogus Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4944773",
+   "name": "Boreal Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4947991",
+   "name": "Boston Mills/Brandywine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4950384",
+   "name": "Bousquet",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4952256",
+   "name": "Boyce Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4952557",
+   "name": "Boyne Highlands",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4952560",
+   "name": "Boyne Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4962480",
+   "name": "Bretton Woods Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4964002",
+   "name": "Brian Head",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4966625",
+   "name": "Bridger Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4967720",
+   "name": "Brighton",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4968955",
+   "name": "Bristol Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4973460",
+   "name": "Broken River",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q4973688",
+   "name": "Bromley Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4978877",
+   "name": "Brundage Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4982867",
+   "name": "Buck Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4990438",
+   "name": "Mount Ashland",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4998954",
+   "name": "Burke Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5003005",
+   "name": "Buttermilk",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5018299",
+   "name": "Calabogie Peaks",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5019347",
+   "name": "Caledon Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5025811",
+   "name": "Camden Snow Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5025879",
+   "name": "Camelback Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5028348",
+   "name": "Campgaw Mountain Reservation",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5032779",
+   "name": "Cannon Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5034264",
+   "name": "Canyons Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5038784",
+   "name": "Cardrona",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q5048151",
+   "name": "Cascade Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5050194",
+   "name": "Castle Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5051346",
+   "name": "Cataloochee",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5051409",
+   "name": "Catamount",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5093968",
+   "name": "Chestnut Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5096491",
+   "name": "Chicopee Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5099846",
+   "name": "China Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5167815",
+   "name": "Cooper Spur",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5175791",
+   "name": "Cottonwood Butte",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5181703",
+   "name": "Craigieburn Valley",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q5181711",
+   "name": "Craigleith Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5182225",
+   "name": "Cranmore Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5184571",
+   "name": "Crested Butte Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5191294",
+   "name": "Crystal Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5191297",
+   "name": "Crystal Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5225725",
+   "name": "Dartmouth Skiway",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5267162",
+   "name": "Devil's Head Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5270890",
+   "name": "Diamond Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5281969",
+   "name": "Discovery",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5287887",
+   "name": "Dodge Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5289223",
+   "name": "Dollar Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5296610",
+   "name": "Donner Ski Ranch",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5316220",
+   "name": "Durango Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5325323",
+   "name": "Eaglecrest",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5330866",
+   "name": "Easton",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5331365",
+   "name": "Eaton Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5332755",
+   "name": "Echo Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5336770",
+   "name": "Sommet Edelweiss",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5354079",
+   "name": "Eldora Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5364053",
+   "name": "Elk Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5364061",
+   "name": "Elk Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5364094",
+   "name": "Elk Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5402698",
+   "name": "Köykkyri",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q5404274",
+   "name": "Kasurilan hiihtokeskus",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q5410789",
+   "name": "Kisakangas",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q5430870",
+   "name": "Fairview Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5444252",
+   "name": "Ferguson Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5445102",
+   "name": "Fernie Alpine Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5472723",
+   "name": "Fortress Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5475533",
+   "name": "Jurttivaara",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q5482105",
+   "name": "Nietos",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q5506156",
+   "name": "Frost Fire Ski and Snow Board Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5509476",
+   "name": "Furano",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q5532980",
+   "name": "Geneva Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5548043",
+   "name": "Georgian Peaks Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5586122",
+   "name": "Gore Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5595130",
+   "name": "Grand Targhee Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5595863",
+   "name": "Granite Gorge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5595907",
+   "name": "Granite Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5595978",
+   "name": "Granlibakken",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5598742",
+   "name": "Great Bear Recreation Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5599069",
+   "name": "Great Divide Snowsports",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5619412",
+   "name": "Gunstock Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5648629",
+   "name": "Hanmer Springs",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q5682392",
+   "name": "Haugen Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5707195",
+   "name": "Kakan",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q5712297",
+   "name": "Sasquatch Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5746087",
+   "name": "Hesperus",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5747244",
+   "name": "Shazand",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q5751991",
+   "name": "National Winter Activity Center",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5751994",
+   "name": "Hidden Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5752009",
+   "name": "Hidden Valley Highlands",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5752020",
+   "name": "Hidden Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5764625",
+   "name": "Chapa Verde",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q5821498",
+   "name": "El Colorado",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q5847603",
+   "name": "El Morredero",
+   "reason": "sans point GPS (Espagne)"
+  },
+  {
+   "id": "Q5856022",
+   "name": "Farellones",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q5875140",
+   "name": "Darbandsar",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q5877029",
+   "name": "Hogadon",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5906070",
+   "name": "Horseshoe Valley Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5928571",
+   "name": "Hudson Bay Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q5929485",
+   "name": "Huff Hills",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5931001",
+   "name": "Fereydounshahr",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q5944484",
+   "name": "Hunter Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5944501",
+   "name": "Hunter Mountain Shiobara",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q5969371",
+   "name": "Lagunillas",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q5995064",
+   "name": "Iizuna Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q6023980",
+   "name": "Snow River Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6061066",
+   "name": "Invincible Snowfields",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q6199277",
+   "name": "Jiminy Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6312377",
+   "name": "June Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6358539",
+   "name": "Kamiskotia Snow Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6385971",
+   "name": "Kelly Canyon",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6388924",
+   "name": "Kendall Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6395543",
+   "name": "Kettlebowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6398500",
+   "name": "Keystone Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6402050",
+   "name": "Kicking Horse Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6409816",
+   "name": "Kimberley Alpine Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6411954",
+   "name": "King Pine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6415898",
+   "name": "Kirkwood Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6436402",
+   "name": "Kratka Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6464300",
+   "name": "La Parva",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q6492638",
+   "name": "Las Vegas Ski and Snowboard Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6499924",
+   "name": "Laurel Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6510669",
+   "name": "Leavenworth Ski Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6541882",
+   "name": "Liberty Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6651957",
+   "name": "Little Ski Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6652143",
+   "name": "Little Switzerland",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6671744",
+   "name": "Lonesome Pine Trails",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6675506",
+   "name": "Lookout Pass Ski and Recreation Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6675649",
+   "name": "Loon Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6684278",
+   "name": "Lost Trail Powder Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6684296",
+   "name": "Lost Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6689691",
+   "name": "Loup Loup Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6692179",
+   "name": "Loveland",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6705940",
+   "name": "Lutsen Mountains",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6726042",
+   "name": "Mad River Glen",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6730786",
+   "name": "Magic Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6730788",
+   "name": "Magic Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6772183",
+   "name": "Marmot Basin",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6772607",
+   "name": "Marquette Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6784644",
+   "name": "Station touristique Massif du Sud",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6794173",
+   "name": "Maverick Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6800245",
+   "name": "McCauley Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6801655",
+   "name": "McIntyre",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6804123",
+   "name": "Meany Lodge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6841756",
+   "name": "Middlebury College Snow Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6861835",
+   "name": "Milwaukee Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6878700",
+   "name": "Mission Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6893795",
+   "name": "Mohawk Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6898025",
+   "name": "Monarch",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6903087",
+   "name": "Mont Orignal",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6903098",
+   "name": "Mont Ripley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6907826",
+   "name": "Moonlight Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6919591",
+   "name": "Mount Baldy",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6919595",
+   "name": "Mount Baldy Ski Lifts",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6919769",
+   "name": "Mount Bohemia",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6919901",
+   "name": "Mount Buller Alpine Resort",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q6920455",
+   "name": "Mount Dobson",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q6920709",
+   "name": "Mount Eyak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6921185",
+   "name": "Mount Hermon",
+   "reason": "hors d'Europe : Israël"
+  },
+  {
+   "id": "Q6921255",
+   "name": "Mount Hood Meadows",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6921262",
+   "name": "Mount Hood Skibowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6921606",
+   "name": "Mount Kato",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6922640",
+   "name": "Mount Pakenham",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6923029",
+   "name": "Mount Potts",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q6923283",
+   "name": "Mount Rose Ski Tahoe",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6923762",
+   "name": "Mount Southington",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6923783",
+   "name": "Mount Spokane Ski and Snowboard Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6923794",
+   "name": "Mount St. Louis Moonstone",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6923944",
+   "name": "Mount Sunapee Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6924501",
+   "name": "Mount Washington Alpine Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6924518",
+   "name": "Mount Waterman",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6924576",
+   "name": "Mount Whittier",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6924907",
+   "name": "Mountain Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6924971",
+   "name": "Mountain High",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6925399",
+   "name": "Mountain View at Edinboro",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6934233",
+   "name": "Mulligan's Hollow Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6948862",
+   "name": "Mystery Mountain Winter Park",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6948957",
+   "name": "Mystic Miner",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6966881",
+   "name": "Nashoba Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7034312",
+   "name": "Snow Park",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7054704",
+   "name": "North Cascade Heli Skiing",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7059771",
+   "name": "Northstar California",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7060528",
+   "name": "North–South Ski Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7062537",
+   "name": "Notchview",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7067399",
+   "name": "Nozawa Onsen Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7067815",
+   "name": "Nub's Nob",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7074722",
+   "name": "Ober Mountain Adventure Park &",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7080625",
+   "name": "Ohau",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7081931",
+   "name": "Okemo Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7132127",
+   "name": "Paoli Peaks",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7136403",
+   "name": "Parc du Mont-Comi",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7148200",
+   "name": "Pats Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7158509",
+   "name": "Pebble Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7160156",
+   "name": "Peek'n Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7168022",
+   "name": "Perfect North Slopes",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7186929",
+   "name": "Phoenix Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7191013",
+   "name": "Pico Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7195117",
+   "name": "Pine Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7227275",
+   "name": "Pomerelle",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7231694",
+   "name": "Porters",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7235982",
+   "name": "Powder King Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7235991",
+   "name": "Powder Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7236030",
+   "name": "Powderhorn Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7236032",
+   "name": "Powderhouse Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7260955",
+   "name": "Purden Ski Village",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7278590",
+   "name": "Rabbit Hill Snow Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7282899",
+   "name": "Ragged Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7284711",
+   "name": "Rainbow",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7304548",
+   "name": "Red Lodge Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7304643",
+   "name": "Red Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7317881",
+   "name": "Revelstoke Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7334330",
+   "name": "Rim Nordic",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7370238",
+   "name": "Rotarun",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7371252",
+   "name": "Roundhill",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7374228",
+   "name": "Royal Gorge Cross Country",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7374280",
+   "name": "Shirakabako Royal Hill",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7382688",
+   "name": "Rusutsu Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7392969",
+   "name": "SSAWS",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7397750",
+   "name": "Saddleback Maine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7421109",
+   "name": "Sapporo Teine",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7431660",
+   "name": "Schladminger 4-Berge-Schaukel",
+   "reason": "sans point GPS (Autriche)"
+  },
+  {
+   "id": "Q7441742",
+   "name": "Searchmont Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7457464",
+   "name": "Seven Springs Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7461503",
+   "name": "Shahdag Mountain Resort",
+   "reason": "hors d'Europe : Azerbaïdjan"
+  },
+  {
+   "id": "Q7487527",
+   "name": "Shames Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7491552",
+   "name": "Shawnee Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7491557",
+   "name": "Pleasant Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7503202",
+   "name": "Showdown",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7511301",
+   "name": "Sierra-at-Tahoe",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7516211",
+   "name": "Silver Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7516849",
+   "name": "Silverton Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7525584",
+   "name": "Sipapu",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534848",
+   "name": "Ski Big Bear",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534850",
+   "name": "Ski Bromont",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7534851",
+   "name": "Ski Brule",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534854",
+   "name": "Ski Butternut",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534857",
+   "name": "Ski Chantecler",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7534860",
+   "name": "Cape Smokey",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7534868",
+   "name": "Ski Idlewild",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534880",
+   "name": "Ski Museum of Maine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534900",
+   "name": "Ski Snowstar",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534904",
+   "name": "Ski Sundown",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7534909",
+   "name": "Ski Ward",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7535168",
+   "name": "Skiland",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7537479",
+   "name": "Sky Resort",
+   "reason": "hors d'Europe : Mongolie"
+  },
+  {
+   "id": "Q7546617",
+   "name": "Smugglers' Notch",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548190",
+   "name": "Snow Bunny",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548208",
+   "name": "Snow Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548314",
+   "name": "Snow Summit",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548325",
+   "name": "Snow Valley",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7548326",
+   "name": "Snow Valley Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548330",
+   "name": "Snow Valley Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7548646",
+   "name": "Snowhaven",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548669",
+   "name": "Snowmass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548711",
+   "name": "Snowshoe Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548753",
+   "name": "Snowy Range",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7548935",
+   "name": "Montagne Montage",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7557305",
+   "name": "Soldier Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7558292",
+   "name": "Solitude Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7577897",
+   "name": "Spirit Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7580543",
+   "name": "Spring Gulch",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7596835",
+   "name": "Stagecoach",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7605410",
+   "name": "Steamboat",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7615484",
+   "name": "Stevens Pass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7620695",
+   "name": "Stowe Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7622271",
+   "name": "Stratton Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7634969",
+   "name": "Sugarbush Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7635350",
+   "name": "Suicide Six",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7637872",
+   "name": "Summit",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7639538",
+   "name": "Sunday River",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7640495",
+   "name": "Sunlight",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7641007",
+   "name": "Sunridge",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7641115",
+   "name": "Sunrise Park Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7673539",
+   "name": "Tabor Mountain Alpine Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7675610",
+   "name": "Tahoe Donner",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7675614",
+   "name": "Tahoe Donner Downhill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7677408",
+   "name": "Takasu Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q7680872",
+   "name": "Tamarack",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7697675",
+   "name": "Telluride",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7698449",
+   "name": "Temple Basin",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7700283",
+   "name": "Tenney Mountain Ski and Snowboarding Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7767293",
+   "name": "The Summit at Snoqualmie",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7799013",
+   "name": "Thunder Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7799155",
+   "name": "Thunderhill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7804661",
+   "name": "Timber Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7804716",
+   "name": "Timberline Lodge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7809925",
+   "name": "Titcomb Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7811977",
+   "name": "Tochal Complex",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q7835597",
+   "name": "Trapp Family Lodge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7837389",
+   "name": "Treble Cone",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7845172",
+   "name": "Troll",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7849301",
+   "name": "Tsaghkadzor",
+   "reason": "hors d'Europe : Arménie"
+  },
+  {
+   "id": "Q7851844",
+   "name": "Tukino",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7855951",
+   "name": "Turner Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7856127",
+   "name": "Turoa Village",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7856828",
+   "name": "Tussey Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7857185",
+   "name": "Tuxedo Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7861546",
+   "name": "Tyrol Basin",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7898367",
+   "name": "Uplands Golf & Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7941810",
+   "name": "Vorlage",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7958786",
+   "name": "Wachusett Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7969711",
+   "name": "Warner Canyon",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7974551",
+   "name": "Waterville Valley Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7980565",
+   "name": "Welch Village",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7986039",
+   "name": "West Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7990465",
+   "name": "Whakapapa skifield",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q7990522",
+   "name": "Whaleback",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7994733",
+   "name": "White Grass Ski Touring Center",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7994804",
+   "name": "White Hills",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7995204",
+   "name": "White Pine",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7995547",
+   "name": "White Wolf Tahoe",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7995758",
+   "name": "Whitecap Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7996297",
+   "name": "Whitetail",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7996356",
+   "name": "Whitewater Mountain Resort",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q8000723",
+   "name": "Wild Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8001022",
+   "name": "Wildcat Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8022836",
+   "name": "Wilmot Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8024196",
+   "name": "Windham Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8026466",
+   "name": "Wintergreen Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8026497",
+   "name": "Winterplace",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8027682",
+   "name": "Wisp",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8029831",
+   "name": "Wolf Creek",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8029868",
+   "name": "Wolf Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8029888",
+   "name": "Wolf Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8032488",
+   "name": "Woodbury",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q8047625",
+   "name": "Yamagata Zao Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q8050458",
+   "name": "Yawgoo Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q9147336",
+   "name": "Alyeska",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q9149199",
+   "name": "ALTS Bandai Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q9283579",
+   "name": "Góra Żar w Międzybrodziu Żywieckim (ośrodek narciarski)",
+   "reason": "sans nom lisible (Pologne)"
+  },
+  {
+   "id": "Q10277594",
+   "name": "Sälen",
+   "reason": "sans point GPS (Suède)"
+  },
+  {
+   "id": "Q10298014",
+   "name": "Homewood Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q10430692",
+   "name": "Björnberget",
+   "reason": "sans point GPS (Suède)"
+  },
+  {
+   "id": "Q10538901",
+   "name": "Jackson Hole Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q10542517",
+   "name": "Kajvall",
+   "reason": "sans point GPS (Suède)"
+  },
+  {
+   "id": "Q11189531",
+   "name": "Lotte Arai Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11222992",
+   "name": "Hakuba 47 Winter Sports Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11233807",
+   "name": "Mt. Norikura Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11234464",
+   "name": "NASPA Ski Garden",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11235669",
+   "name": "NINOX SNOW PARK",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11257215",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11257595",
+   "name": "Adatara Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11258599",
+   "name": "Araragi Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11258950",
+   "name": "Iizuna Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11262698",
+   "name": "Ontake 2240",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11263630",
+   "name": "Kagura",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11263860",
+   "name": "Katashina Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11264223",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11264820",
+   "name": "Kisofukushima",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11267247",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11268009",
+   "name": "Sapporo Bankei",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11270746",
+   "name": "Taira Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11270976",
+   "name": "Tazawako",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11271460",
+   "name": "Taｍbara Ski Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11274910",
+   "name": "Nukabira Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11276018",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11276250",
+   "name": "Hida Funayama Snow Resort Arkopia",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11276694",
+   "name": "Hiruzen Bear Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11276859",
+   "name": "Biwako Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11276913",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11279646",
+   "name": "Meiho Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11280431",
+   "name": "Yabuhara Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11280604",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11281198",
+   "name": "Yomase Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11281684",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11283056",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11283197",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11283830",
+   "name": "Up Kannabe",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11285945",
+   "name": "IOX-AROSA",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11288382",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11291582",
+   "name": "Edelweiss",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11294773",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11294775",
+   "name": "Kamui Ski Links",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11294783",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11295184",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11296546",
+   "name": "Gala Yuzawa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11297403",
+   "name": "CANMORE SKI VILLAGE",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11297530",
+   "name": "Cupid Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11297811",
+   "name": "Kiroro Snow World",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11301640",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11301657",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11304375",
+   "name": "ÇA ET LÀ SKI RESORT OZE",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11305052",
+   "name": "Sahoro Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11305444",
+   "name": "Hakuba Sanosaka Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11305445",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11305655",
+   "name": "Santa Present Park Mallows Garande",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11306009",
+   "name": "Sun meadow",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11307698",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11307793",
+   "name": "Charmant Hiuchi Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11310397",
+   "name": "Jeunesse Kurikoma",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11311262",
+   "name": "Sky Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11311432",
+   "name": "Ski Jam Katsuyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312027",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312589",
+   "name": "SNOW CRUISE ONZE",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312595",
+   "name": "Yeti",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312600",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312602",
+   "name": "Snow Par Ogna Hotaka",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312603",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312618",
+   "name": "Snow Resort Nekoyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11312863",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11315420",
+   "name": "Sol-Fa Oda Ski Gelande",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11316000",
+   "name": "Takanbō Ski Slopes",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11316479",
+   "name": "Tangram Ski Circus",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11316833",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11316885",
+   "name": "Dynaland",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11318082",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11323331",
+   "name": "Dolphin Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11323752",
+   "name": "Aomori Spring",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11324352",
+   "name": "Niseko Annupuri International",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11324358",
+   "name": "Niseko Tokyu Grand HIRAFU",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11324360",
+   "name": "Niseko Moiwa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11324364",
+   "name": "Niseko Village",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11325790",
+   "name": "Norn Minakami",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11326401",
+   "name": "Hachikita Higslands",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11326405",
+   "name": "Hachi Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11329430",
+   "name": "Palcall Tsumagoi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11333345",
+   "name": "Fu's Snow Area",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11336587",
+   "name": "HEAVENS SONOHARA SNOW WORLD",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11338116",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11339886",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11345075",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11348002",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11350045",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11353469",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11353792",
+   "name": "Manba",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11353840",
+   "name": "Manza Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11358355",
+   "name": "Uenohara",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11360149",
+   "name": "Joetsu Kokusai",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11362766",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11363807",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11363941",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11364149",
+   "name": "Nakayama Toge",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11368854",
+   "name": "Kuma Skilan",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11369850",
+   "name": "Igaya",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11370462",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11371622",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11371973",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11373506",
+   "name": "Ikawa Ski Resort Kainayama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11374212",
+   "name": "Swiss Village",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11375166",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11376977",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11378709",
+   "name": "Inosawa Citizens Ski",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11379225",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11381286",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11381288",
+   "name": "Nango",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11381287",
+   "name": "Aizu Kogen Takatsue",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11381290",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11382598",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11386108",
+   "name": "Nomugitōge",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11390666",
+   "name": "Yachiho Kōgen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11391468",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11392362",
+   "name": "Muica Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11392366",
+   "name": "Muikamachi Hakkaisan",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11392464",
+   "name": "Rokko Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11395944",
+   "name": "Hakodate Nanae Snowpark",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11396943",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11397900",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11398598",
+   "name": "Kayama Captain Coast",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11401127",
+   "name": "Kijimadaira",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11401369",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11404621",
+   "name": "Iōzen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11405084",
+   "name": "Matsudai Family",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11405758",
+   "name": "Senjōjiki",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11415366",
+   "name": "PIYASHIRI NAYORO SNOW PARK",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11415540",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11419835",
+   "name": "White World Oze Iwakura",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11421359",
+   "name": "Kunimidake Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11421369",
+   "name": "Tainai Ski & Snowboard Area",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11423690",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11431454",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11432420",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11434570",
+   "name": "Daisen White Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11434604",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11434730",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11437984",
+   "name": "Omachi Aki Area",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11441804",
+   "name": "Daisetsuzan Kurodake",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11442556",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11443387",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11443946",
+   "name": "Taiheizan Ski Resort Opas",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11445589",
+   "name": "Okunakayama Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11445605",
+   "name": "Okuibuki",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11445623",
+   "name": "Okutone Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11445638",
+   "name": "Okutadami Maruyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11445804",
+   "name": "Okushiga Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11446084",
+   "name": "Okukannabe",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11447091",
+   "name": "Myoko Suginohara",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11449257",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11450901",
+   "name": "Appi Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11456151",
+   "name": "Fujimi Panorama Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11456195",
+   "name": "Fujimi Kōgen Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11459081",
+   "name": "Koide",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11459166",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11462148",
+   "name": "Otaru Tenguyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11470516",
+   "name": "Yamada Onsen Kids Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11474238",
+   "name": "Iwappara",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11475057",
+   "name": "Iwatekogen Snowpark",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11476107",
+   "name": "Rewild Ninja Snow Highland",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11478144",
+   "name": "Kawaba",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11483555",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11488868",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11488936",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11491193",
+   "name": "Shiga Kōgen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11492197",
+   "name": "Osorakan Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11496460",
+   "name": "Togari Onsen Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11496656",
+   "name": "Togakushi Ski Field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11500723",
+   "name": "Madarao Kōgen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11500724",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11511681",
+   "name": "Asahidake",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11513061",
+   "name": "Hoshino Resorts Tomamu",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11516048",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11517725",
+   "name": "Asarigawaonsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11518594",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11521103",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11521175",
+   "name": "Sapporo Kokusai",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11521474",
+   "name": "Sapporo Mt. Moiwa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11529039",
+   "name": "Matsunoyama Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11535077",
+   "name": "Tsugaike-Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11535900",
+   "name": "Kuriko International Ski & Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11538256",
+   "name": "Masumizu Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11545924",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11547401",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11547492",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11548212",
+   "name": "Hodaigi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11548242",
+   "name": "Minakami Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11549543",
+   "name": "Hyounosen Kokusai",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11551421",
+   "name": "Ikenotaira Onsen ALPEN BLICK",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11554334",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11554426",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11554457",
+   "name": "Numajiri",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11554699",
+   "name": "Izumigatake Ski Field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11563406",
+   "name": "Yunomaru",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11563628",
+   "name": "Yuzawa Nakazato Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11563653",
+   "name": "Yuzawa Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11569479",
+   "name": "Jigatake",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11570112",
+   "name": "Ushidake Ski & Spa Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11571937",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11572084",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579545",
+   "name": "Hakusan Ichirinoonsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579546",
+   "name": "Hakusan Ichirino Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579552",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579584",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579652",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579880",
+   "name": "Shirakaba 2in1",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579883",
+   "name": "Ikenotaira Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579894",
+   "name": "Shirakaba Highland International",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11579987",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11580458",
+   "name": "Hakuba Highland Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11580457",
+   "name": "Hakuba Cortina Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11580460",
+   "name": "Hakuba Norikura Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11580462",
+   "name": "Hakuba Goryu Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11580473",
+   "name": "Hakuba Iwatake Snow Field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11583640",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11586538",
+   "name": "Ishiuchi Maruyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11587268",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11589526",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11590728",
+   "name": "Kandatsu Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11591008",
+   "name": "Kannabe Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11596318",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11597831",
+   "name": "Tateyama Sanroku",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11598348",
+   "name": "Ryuoo Ski Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11603148",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11603412",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11604599",
+   "name": "Awasuno",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11604871",
+   "name": "Itoigawa Seaside Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11610984",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11611167",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11615689",
+   "name": "Hanawa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11615892",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11615894",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11618020",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11618162",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11618170",
+   "name": "Internationale de Kusatsu",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11619275",
+   "name": "Sugadaira Kōgen Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11621787",
+   "name": "Tateshina Tokyu",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11621934",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11626426",
+   "name": "Omote Manza Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11626773",
+   "name": "Nekoma",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11632877",
+   "name": "Tanigawadake Tenjindaira",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11634380",
+   "name": "Goenzan ski field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11635356",
+   "name": "Akakura Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11635458",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11637301",
+   "name": "Kurumayama-Kogen SKYPARK",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11637560",
+   "name": "Karuizawa Prince Hotel",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11641710",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11648145",
+   "name": "Kamafuseyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11652043",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11655281",
+   "name": "Kaida Kōgen MIA",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11655346",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11656126",
+   "name": "Seki Onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11657203",
+   "name": "Ani",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11659969",
+   "name": "Shizukuishi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11660920",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11665875",
+   "name": "Hida Hōnoki Daira Winter Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11665927",
+   "name": "Hida Takayama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11668296",
+   "name": "Komagane",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11675043",
+   "name": "Ashima",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11675143",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11676214",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11677134",
+   "name": "Kashimayari Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11677209",
+   "name": "Kazawa Snow Area",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11678011",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11678082",
+   "name": "Kurohime Kōgen Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q11689619",
+   "name": "Słotwiny Arena Ski & Bike w Krynicy-Zdroju",
+   "reason": "sans nom lisible (Pologne)"
+  },
+  {
+   "id": "Q11741059",
+   "name": "Kolej Baba w Korbielowie Kamiennej (ośrodek narciarski)",
+   "reason": "sans nom lisible (Pologne)"
+  },
+  {
+   "id": "Q11767234",
+   "name": "Mao'ershan",
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q11801632",
+   "name": "Ośrodek Narciarsko-Rekreacyjny Ryterski Raj w Rytrze",
+   "reason": "sans nom lisible (Pologne)"
+  },
+  {
+   "id": "Q11868144",
+   "name": "Juupavaara",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11872346",
+   "name": "Konka Ski",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11875381",
+   "name": "Lekotti",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11882425",
+   "name": "Mielakka",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11883550",
+   "name": "Mustavaara",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11886766",
+   "name": "Parra",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11889149",
+   "name": "Purnuvuori",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11889434",
+   "name": "Pärnävaara",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q11896170",
+   "name": "Talma Ski",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q12053500",
+   "name": "Breckenridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q12054440",
+   "name": "KLÍNOVEC",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q12066330",
+   "name": "Powder Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q12237378",
+   "name": "Laqlouq",
+   "reason": "hors d'Europe : Liban"
+  },
+  {
+   "id": "Q12378115",
+   "name": "Valgehobusemägi",
+   "reason": "sans point GPS (Estonie)"
+  },
+  {
+   "id": "Q12622505",
+   "name": "High1 Resort",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q13048982",
+   "name": "",
+   "reason": "sans nom lisible (Espagne)"
+  },
+  {
+   "id": "Q13048984",
+   "name": "",
+   "reason": "sans nom lisible (Espagne)"
+  },
+  {
+   "id": "Q13231225",
+   "name": "Lake Louise",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q14538243",
+   "name": "Winter sports in Harz",
+   "reason": "article général (sports d'hiver dans le Harz), pas une station"
+  },
+  {
+   "id": "Q14680019",
+   "name": "Hilltop",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14680584",
+   "name": "Mount Lemmon Ski Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14681656",
+   "name": "Buckhorn Ski Club",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14684041",
+   "name": "Sugar Bowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14684472",
+   "name": "Echo Mountain Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14685092",
+   "name": "Ski Cooper",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14685139",
+   "name": "Vail",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14687338",
+   "name": "Tamarack Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14692656",
+   "name": "Hyland Hills",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14704736",
+   "name": "Montana Snowbowl",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14704782",
+   "name": "Teton Pass",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14704796",
+   "name": "Yellowstone Club",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14705323",
+   "name": "Crotched Mountain Ski & Ride",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14706086",
+   "name": "Pajarito Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14706299",
+   "name": "Greek Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14706383",
+   "name": "Holiday Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14707489",
+   "name": "Titus Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14708301",
+   "name": "Bottineau Winter Park",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14709259",
+   "name": "Spout Springs",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14711914",
+   "name": "Jay Peak Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14711916",
+   "name": "Killington Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14713688",
+   "name": "Hurricane Ridge Ski and Snowboard Area",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14713834",
+   "name": "Mt. Baker",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14715730",
+   "name": "Mount Tom",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14715850",
+   "name": "Ski Bradford",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14716235",
+   "name": "Mount Brighton",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14716653",
+   "name": "Mad River Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q14874611",
+   "name": "Harper Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q14874709",
+   "name": "Murray Ridge",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q14874871",
+   "name": "Mt Norquay",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q14875770",
+   "name": "Martock",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q14889394",
+   "name": "Shemshak",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q15229111",
+   "name": "Jack Frost",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q15244599",
+   "name": "Manganui",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q15278304",
+   "name": "Snow Farm",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q15847736",
+   "name": "Skihalle Neuss",
+   "reason": "pas une station (piste couverte)"
+  },
+  {
+   "id": "Q16049816",
+   "name": "Nesar",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q16074727",
+   "name": "Papaei",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q16486298",
+   "name": "Bielsko-Bialski Ośrodek Rekreacyjno-Narciarski „Dębowiec”",
+   "reason": "sans nom lisible (Pologne)"
+  },
+  {
+   "id": "Q16509237",
+   "name": "Menthières",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q16564556",
+   "name": "San Glorio",
+   "reason": "sans point GPS (Espagne)"
+  },
+  {
+   "id": "Q16602030",
+   "name": "Mont Masik",
+   "reason": "hors d'Europe : Corée du Nord"
+  },
+  {
+   "id": "Q16689877",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16690003",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16692844",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16694729",
+   "name": "Vodianyky",
+   "reason": "sans point GPS (Ukraine)"
+  },
+  {
+   "id": "Q16694875",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16701116",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16701800",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16704540",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16708718",
+   "name": "Tufandagh",
+   "reason": "hors d'Europe : Azerbaïdjan"
+  },
+  {
+   "id": "Q16709281",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16710275",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16711245",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16711599",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16711662",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16711926",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16712145",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16714094",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16714572",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16716302",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16716564",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16717197",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16717255",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16720003",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16722675",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16723419",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16723789",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16724079",
+   "name": "",
+   "reason": "sans nom lisible (Ukraine)"
+  },
+  {
+   "id": "Q16724274",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q16890068",
+   "name": "Caberfae Peaks Ski & Golf Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q16895225",
+   "name": "Mission Ridge Winter Park",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q16943643",
+   "name": "Ski Smithers",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q16960629",
+   "name": "Diamond Hill",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q16992551",
+   "name": "Enchanted Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q16994980",
+   "name": "Haystack Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q17021184",
+   "name": "New England Lost Ski Areas Project",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q17109244",
+   "name": "Marble Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q17142405",
+   "name": "Trollhaugen",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q17191220",
+   "name": "Asahi Shizenkan",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17193547",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17193738",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17216179",
+   "name": "Wakasa Hyounosen Skiing Area",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17217467",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17218407",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17219909",
+   "name": "Snow Park Unpenji",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17221475",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17224267",
+   "name": "Yamadaboku Wild Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17226456",
+   "name": "Pilatus Tateshina Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17230084",
+   "name": "Fujiten Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17230298",
+   "name": "Maiko Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17230403",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17230649",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17507859",
+   "name": "49 Degrees North",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q17626264",
+   "name": "Pucón",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q17988268",
+   "name": "Akasawa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17989535",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17990251",
+   "name": "Karuizawa Snow Park",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17991635",
+   "name": "Shirbad",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q17994531",
+   "name": "Snow Park Oze Tokura",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18336608",
+   "name": "Echo Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18339186",
+   "name": "Blanche-Takayama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18339275",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18339309",
+   "name": "White Valley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18405762",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q18659080",
+   "name": "Hiittenharju",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18660162",
+   "name": "Korkeakangas",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18661542",
+   "name": "Påminne",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18662402",
+   "name": "Tornimäki",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18662736",
+   "name": "Varkaus",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18680922",
+   "name": "Paljakka",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18681009",
+   "name": "Hiihtokeskus Purnu",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18682137",
+   "name": "Lakeaharju",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q18700915",
+   "name": "Ojiro",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18701083",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18701260",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q18707447",
+   "name": "Mont Sutton",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q18785813",
+   "name": "Station touristique Val Saint-Côme",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q19392919",
+   "name": "Kastak",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q19865758",
+   "name": "Bryce resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q19868228",
+   "name": "Hidden Valley Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q19878257",
+   "name": "Gibson Pass",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q20044116",
+   "name": "Grandeco Snow Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q20045047",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q20045141",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q20045318",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q21645716",
+   "name": "Cheregech",
+   "reason": "sans point GPS (Russie)"
+  },
+  {
+   "id": "Q21653224",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22096716",
+   "name": "Plattekill Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q22119124",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22120169",
+   "name": "Fukui Izumi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22120428",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22120711",
+   "name": "Yamagata Mogami Akakura Onsen Ski & Spa Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22120838",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22120951",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q22948609",
+   "name": "Cedars",
+   "reason": "hors d'Europe : Liban"
+  },
+  {
+   "id": "Q23045168",
+   "name": "Kulomäki",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q23772767",
+   "name": "Niseko Hanazono Resort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q24190259",
+   "name": "Sommet Morin Heights",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q24190594",
+   "name": "Last Frontier Heliskiing",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q24190888",
+   "name": "Beaver Valley Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q24191296",
+   "name": "Mont Agassiz",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q24860363",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q24860373",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q24873617",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q24874962",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q24874956",
+   "name": "Satoyama Ski Field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q25413135",
+   "name": "Nevados de Chillán",
+   "reason": "hors d'Europe : Chili"
+  },
+  {
+   "id": "Q26701454",
+   "name": "Sahand",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q26709212",
+   "name": "Yam",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q28233470",
+   "name": "Duck Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q28407653",
+   "name": "Quechee",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q28450459",
+   "name": "Cherry Peak Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q28683444",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q28689066",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q28924733",
+   "name": "Mount Stirling Alpine Resort",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q28924750",
+   "name": "Mount Baw Baw Alpine Resort",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q29025220",
+   "name": "Groupe Plein Air Terrebonne",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q30592453",
+   "name": "Malam Jabba",
+   "reason": "hors d'Europe : Pakistan"
+  },
+  {
+   "id": "Q30592460",
+   "name": "Naltar",
+   "reason": "hors d'Europe : Pakistan"
+  },
+  {
+   "id": "Q30741179",
+   "name": "Les Sentiers La Balade de Lévis",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q30924462",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q30928324",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q30928332",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q31447287",
+   "name": "",
+   "reason": "sans nom lisible (Kazakhstan)"
+  },
+  {
+   "id": "Q39057299",
+   "name": "Corin Forest",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q46092697",
+   "name": "Matthias-Schmidt-Berg",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q47968092",
+   "name": "Owani onsen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q48949011",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q48976629",
+   "name": "Christie Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q49058304",
+   "name": "Okemo Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q49177812",
+   "name": "Ski Santa Fe",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q49562771",
+   "name": "Snowbird Ski and Summer Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q51766765",
+   "name": "Whiteface Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q54953371",
+   "name": "Northeast Slopes",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q55018864",
+   "name": "Wintersportzentrum Tjumen",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q55606086",
+   "name": "Buena Vista",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q55639779",
+   "name": "Genting Secret Garden",
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q56400251",
+   "name": "Ruosniemen hiihtokeskus",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q56400267",
+   "name": "Solvalla-Swinghill",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q60446935",
+   "name": "Černá Hora - Pec",
+   "reason": "sans point GPS (Tchéquie)"
+  },
+  {
+   "id": "Q60617635",
+   "name": "Klewenalp",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q60617858",
+   "name": "Nevis Range",
+   "reason": "sans point GPS (Royaume-Uni)"
+  },
+  {
+   "id": "Q60726811",
+   "name": "Val Gardena",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q60726974",
+   "name": "Racines-Giovo",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q60746976",
+   "name": "Brévent-Flégère",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q60748212",
+   "name": "Domaine Les Houches Saint-Gervais",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q60748569",
+   "name": "Balme Vallorcine",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q60748904",
+   "name": "Les Chosalets",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q60750794",
+   "name": "Siguldas Pilsētas",
+   "reason": "sans point GPS (Lettonie)"
+  },
+  {
+   "id": "Q60777517",
+   "name": "Thredbo",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q60780874",
+   "name": "Shingo Daiichi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60985314",
+   "name": "Yakebitaiyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986468",
+   "name": "Ichinose Yamanokami",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986470",
+   "name": "Ichinose Diamond",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986647",
+   "name": "Ichinose Family",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986690",
+   "name": "Takamagahara Mammoth",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986738",
+   "name": "Terakoya",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986764",
+   "name": "Higashidateyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986802",
+   "name": "Nishidateyama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986814",
+   "name": "Hoppo Bunadaira",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986831",
+   "name": "Giant",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986845",
+   "name": "Maruike",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986846",
+   "name": "Hasuike",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q60986847",
+   "name": "Sunvalley",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q61065369",
+   "name": "Afus",
+   "reason": "hors d'Europe : Iran"
+  },
+  {
+   "id": "Q61099801",
+   "name": "Welli Hilli Park",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q61102492",
+   "name": "Terry Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q61107121",
+   "name": "Vuokatti",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q61144127",
+   "name": "Hidden Valley",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q61144644",
+   "name": "Mount Norquay",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q61159369",
+   "name": "Monte Terminillo",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q61233805",
+   "name": "Mt Abram",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q61234454",
+   "name": "Mont Farlagne",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q61236168",
+   "name": "Grouse Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q61451059",
+   "name": "Mt Hotham Alpine Resort",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q61494803",
+   "name": "Zugspitze",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q61712062",
+   "name": "Ben Eoin",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q61916984",
+   "name": "Blue Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q61983010",
+   "name": "Bankso",
+   "reason": "sans point GPS (Bulgarie)"
+  },
+  {
+   "id": "Q62071522",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q62071591",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q62071672",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q62071735",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q62071753",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q63164706",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q63164924",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q63165133",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q63165732",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q63178877",
+   "name": "Mikawa Onsen Skiing Ground",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q63182631",
+   "name": "Budoh",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q65169100",
+   "name": "Saint-Nicolas-de-Véroce",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q65229048",
+   "name": "Aholahden hiihtokeskus",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q65236153",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q65238137",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q65279048",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q65280022",
+   "name": "Hanagasa Kogen Ski Rsort",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q76813743",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q80550478",
+   "name": "Tōji Sand",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q82764063",
+   "name": "Mizuho Highland",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q83872254",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q84149656",
+   "name": "Dévoluy",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q84165371",
+   "name": "Villard-Reculas",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q85791365",
+   "name": "Otis Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q85973438",
+   "name": "Konjiam Resort",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q85982419",
+   "name": "Eden Valley Resort",
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q86685953",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q94137818",
+   "name": "Pfänder",
+   "reason": "sans point GPS (Autriche)"
+  },
+  {
+   "id": "Q96392149",
+   "name": "Martin Ski Dome",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q97220147",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q97342266",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q97435601",
+   "name": "Nakasato Kiyotsu",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q102300115",
+   "name": "Mont-Castor",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q103815023",
+   "name": "Skilift Frauenzell",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q104839265",
+   "name": "Suishōzan",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q104864484",
+   "name": "Skeetawk",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q104866877",
+   "name": "Amirsoy Mountain Resort",
+   "reason": "hors d'Europe : Ouzbékistan"
+  },
+  {
+   "id": "Q104867885",
+   "name": "Faqra",
+   "reason": "hors d'Europe : Liban"
+  },
+  {
+   "id": "Q104868110",
+   "name": "Zaarour",
+   "reason": "hors d'Europe : Liban"
+  },
+  {
+   "id": "Q105062090",
+   "name": "Leonid Tyagachev's Ski Club",
+   "reason": "sans point GPS (Russie)"
+  },
+  {
+   "id": "Q105062099",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q105109705",
+   "name": "Ipponsugi",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q105320204",
+   "name": "Kumanoyu",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q105883515",
+   "name": "Bousquet Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q106041132",
+   "name": "Sandia Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q106178840",
+   "name": "Ski Cloudcroft",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q106322497",
+   "name": "Mratkino Alpine Resort",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q108129864",
+   "name": "Marunuma Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q108374158",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q108688120",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109256882",
+   "name": "Sitzmark",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q109284505",
+   "name": "Coppervale",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q109356817",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q109357117",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109357708",
+   "name": "Ōmagari Family",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109357711",
+   "name": "Gosannen ski field",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109357716",
+   "name": "Kyōwa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109357718",
+   "name": "Ohdai",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109358468",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109359494",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109359857",
+   "name": "Snow Park Dorogawa",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109361488",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109366617",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109412412",
+   "name": "Taos Ski Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q109519917",
+   "name": "Courchevel Le Praz",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q109562514",
+   "name": "Zugspitze",
+   "reason": "sans point GPS (Allemagne)"
+  },
+  {
+   "id": "Q109594461",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109595290",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109596759",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109596761",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109596762",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109596786",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109599666",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109599813",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q109603100",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q110350692",
+   "name": "Ski Valley",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q110590097",
+   "name": "Alšovka",
+   "reason": "sans point GPS (Tchéquie)"
+  },
+  {
+   "id": "Q110654002",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q110811619",
+   "name": "Livigno",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q110821425",
+   "name": "Courmayeur",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q110941628",
+   "name": "Tegatayama",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q111016306",
+   "name": "Říčky",
+   "reason": "sans point GPS (Tchéquie)"
+  },
+  {
+   "id": "Q111016347",
+   "name": "Deštné v Orlických horách",
+   "reason": "sans point GPS (Tchéquie)"
+  },
+  {
+   "id": "Q111169545",
+   "name": "Ski Ben Eoin",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q111212080",
+   "name": "Val de Morteau",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q111818006",
+   "name": "Lively Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q111983623",
+   "name": "Falls Creek Alpine Resort",
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q112072454",
+   "name": "Marble Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q113566511",
+   "name": "Aq Bulaq",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q113841022",
+   "name": "Slavsko",
+   "reason": "sans point GPS (Ukraine)"
+  },
+  {
+   "id": "Q114603149",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q114614817",
+   "name": "Méribel-Centre",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q114615135",
+   "name": "Courchevel Village",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q115326490",
+   "name": "Val Pelouse",
+   "reason": "fermée (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q115571803",
+   "name": "Les Esserts",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q115868382",
+   "name": "Chamrousse",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q116159835",
+   "name": "Tala Ghilef",
+   "reason": "hors d'Europe : Algérie"
+  },
+  {
+   "id": "Q116279758",
+   "name": "Mont Blanc",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116279774",
+   "name": "Alpine Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q116279780",
+   "name": "Smokey Mountain Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281021",
+   "name": "Northern Lights Ski Club",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281022",
+   "name": "Snow Goose Mountain (Mont Shana)",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281023",
+   "name": "Kinosoo Ridge",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281024",
+   "name": "Silver Summit",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281025",
+   "name": "Fortress (Snowridge)",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281027",
+   "name": "Canyon Ski Resort (Ski Red Deer)",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281026",
+   "name": "Nitehawk Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281028",
+   "name": "Canada Olympic Park",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281030",
+   "name": "Table Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281032",
+   "name": "Prairie West Terminal Snow Park (Twin Towers)",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281031",
+   "name": "Wapiti Valley",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116281033",
+   "name": "Brookvale Provincial Park",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116307037",
+   "name": "Wapiti Ski Hill",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q116494034",
+   "name": "Zochova chata",
+   "reason": "sans point GPS (Slovaquie)"
+  },
+  {
+   "id": "Q116957612",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q117026624",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q120311334",
+   "name": "Saint-Sorlin d'Arves - domaine des \"Sybelles\"",
+   "reason": "sans nom lisible (France)"
+  },
+  {
+   "id": "Q120311350",
+   "name": "Saint-Colomban des Villards - domaine des \"Sybelles\"",
+   "reason": "sans nom lisible (France)"
+  },
+  {
+   "id": "Q120311909",
+   "name": "Saint-Jean d'Arves - domaine des \"Sybelles\"",
+   "reason": "sans nom lisible (France)"
+  },
+  {
+   "id": "Q120317019",
+   "name": "La Plagne - Montalbert - domaine \"Paradiski\"",
+   "reason": "sans nom lisible (France)"
+  },
+  {
+   "id": "Q122900595",
+   "name": "Tschiertschen",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q122973402",
+   "name": "Protasiv Yar",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q122974936",
+   "name": "Bobrovy Log Fun Park",
+   "reason": "hors du cadre de l'Europe (outre-mer, Asie)"
+  },
+  {
+   "id": "Q123411712",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q123745553",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q123853037",
+   "name": "Mount Snow",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q123989949",
+   "name": "Carosello 3000",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q124257373",
+   "name": "Mount Holiday",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q124884416",
+   "name": "Koshi Kogen",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q124884492",
+   "name": "Sakae Club",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q126727705",
+   "name": "Stations de montagne de France",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q130336231",
+   "name": "Yulong",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q130472012",
+   "name": "Soda Springs Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q130503760",
+   "name": "Mont-Grand-Fonds",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q131129575",
+   "name": "Yangdok Hot Spring Resort",
+   "reason": "hors d'Europe : Corée du Nord"
+  },
+  {
+   "id": "Q131625499",
+   "name": "Skigebiete im Jura",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q131825187",
+   "name": "Davos Klosters Mountains",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q131873343",
+   "name": "Mount Baldy Ski",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q132154380",
+   "name": "",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q132349139",
+   "name": "Pitkävuori",
+   "reason": "sans point GPS (Finlande)"
+  },
+  {
+   "id": "Q134071148",
+   "name": "Timberline Four Seasons Resort",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q134561959",
+   "name": "Snowpark Olimpico",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q134694471",
+   "name": "Super Saint-Bernard",
+   "reason": "ne sert plus (fermé définitivement)"
+  },
+  {
+   "id": "Q135001625",
+   "name": "Brandnertal – Brand/Bürserberg",
+   "reason": "sans point GPS (Autriche)"
+  },
+  {
+   "id": "Q135405058",
+   "name": "Sommet Gabriel",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q136557450",
+   "name": "Niseko United",
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q137039362",
+   "name": "Pas de la Casa",
+   "reason": "pays incohérent sur Wikidata (Pas de la Casa : écrit Espagne, point en Andorre)"
+  },
+  {
+   "id": "Q137049480",
+   "name": "Powder Haven",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q137684910",
+   "name": "Big Tupper",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q137691328",
+   "name": "Mount Pisgah",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q138712491",
+   "name": "La Grave-La Meije",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q138779960",
+   "name": "Stratton Mountain Resort",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q139546325",
+   "name": "",
+   "reason": "sans nom lisible (Macédoine du Nord)"
+  },
+  {
+   "id": "Q139564718",
+   "name": "Wānaka ski resorts",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q139681591",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q139827741",
+   "name": "Jordan Peak",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q139850600",
+   "name": "Le Petit Chamonix",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q139856191",
+   "name": "GORO Mountain Resort",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q139862087",
+   "name": "Mont Pesaq",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q139998049",
+   "name": "Centre de ski Saint-Georges",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q141958300",
+   "name": "",
+   "reason": "sans nom lisible (Russie)"
+  },
+  {
+   "id": "Q141984224",
+   "name": "",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q142338866",
+   "name": "Dangyangyu",
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1067672",
+   "name": "Ski Dubaï",
+   "reason": "pas une station (piste couverte)"
+  },
+  {
+   "id": "Q3321859",
+   "name": "Mont Habitant",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3364757",
+   "name": "Parc régional de Val-d'Irène",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3441113",
+   "name": "Romantik Skiregion",
+   "reason": "sans point GPS (Autriche)"
+  },
+  {
+   "id": "Q3621167",
+   "name": "Arabba-Porta Vescovo",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q3685338",
+   "name": "Comprensorio Cimone",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q3875100",
+   "name": "Neveazzurra",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q4940237",
+   "name": "Bolton Valley",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6903086",
+   "name": "Mont Olympia",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q6903105",
+   "name": "Sommet Saint-Sauveur",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7405475",
+   "name": "Salmo",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7619582",
+   "name": "Stony Mountain",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q7698621",
+   "name": "Temple mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q16670468",
+   "name": "Plomb du Cantal - Carladès",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q21007725",
+   "name": "Mont Adstock",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q22540473",
+   "name": "Mont Avila",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q22540753",
+   "name": "Mont Bellevue",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q22541892",
+   "name": "Mont De Quen",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q22700986",
+   "name": "Mont Daniel",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q48804084",
+   "name": "Beartooth Basin Summer",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q49340596",
+   "name": "Snow Bowl",
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q49573873",
+   "name": "Valley Hi",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q61450714",
+   "name": "Skiworld Ahrntal",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q85763460",
+   "name": "Giants Ridge",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q85861153",
+   "name": "Presolana-Monte Pora",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q97178825",
+   "name": "Aravis",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q105482972",
+   "name": "Ski Egypt",
+   "reason": "pas une station (piste couverte)"
+  },
+  {
+   "id": "Q106211696",
+   "name": "Diavolezza-Lagalb",
+   "reason": "sans point GPS (Suisse)"
+  },
+  {
+   "id": "Q109285533",
+   "name": "Summit Pass",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q110903683",
+   "name": "Porcupine Mountains",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q114798842",
+   "name": "Mont Béchervaise",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q114799017",
+   "name": "Mont Miller",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q115111875",
+   "name": "Mont-Lac-Vert",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q115111880",
+   "name": "Station touristique du Massif-du-Sud",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q115111897",
+   "name": "Val-Neigette",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q115216930",
+   "name": "Skiarea Campiglio Dolomiti di Brenta",
+   "reason": "sans point GPS (Italie)"
+  },
+  {
+   "id": "Q116423138",
+   "name": "Domaine alpin du massif des Tuffes",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q123310433",
+   "name": "Mount Prospect Ski Tow",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q123579102",
+   "name": "Les 3 Villages",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q124811625",
+   "name": "Ski Timber Ridge",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q125121387",
+   "name": "Kinsmen Ski and Snowboard Centre",
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q131598280",
+   "name": "Sky Tavern",
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q132851834",
+   "name": "Villard-Corrençon",
+   "reason": "sans point GPS (France)"
+  },
+  {
+   "id": "Q138779994",
+   "name": "Stratton Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q138780039",
+   "name": "Gore Mountain",
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q26270929",
+   "name": "Courchevel",
+   "reason": "doublon de Q290817"
+  },
+  {
+   "id": "Q9341026",
+   "name": "Zieleniec",
+   "reason": "doublon de Q198963"
+  },
+  {
+   "id": "Q2943178",
+   "name": "Cauterets",
+   "reason": "doublon de Q366962"
+  },
+  {
+   "id": "Q142379132",
+   "name": "Chamrousse",
+   "reason": "doublon de Q696634"
+  },
+  {
+   "id": "Q31088669",
+   "name": "Les Diablerets",
+   "reason": "doublon de Q3232074"
+  },
+  {
+   "id": "Q120315263",
+   "name": "Orelle",
+   "reason": "doublon de Q752910"
+  },
+  {
+   "id": "Q137039275",
+   "name": "Baqueira Beret",
+   "reason": "doublon de Q1502252"
+  },
+  {
+   "id": "Q137034331",
+   "name": "Bonneval sur Arc",
+   "reason": "doublon de Q141806418"
+  },
+  {
+   "id": "Q123854999",
+   "name": "Bödele",
+   "reason": "doublon de Q1019630"
+  },
+  {
+   "id": "Q138779655",
+   "name": "Crans-Montana",
+   "reason": "doublon de Q29034861"
+  },
+  {
+   "id": "Q138843619",
+   "name": "La Forêt Blanche",
+   "reason": "doublon de Q3209162"
+  },
+  {
+   "id": "Q137040129",
+   "name": "La Mongie",
+   "reason": "doublon de Q356665"
+  },
+  {
+   "id": "Q30141184",
+   "name": "Lac Blanc",
+   "reason": "doublon de Q110914605"
+  },
+  {
+   "id": "Q137039198",
+   "name": "Le Granier",
+   "reason": "doublon de Q115625471"
+  },
+  {
+   "id": "Q138843453",
+   "name": "Serre Chevalier",
+   "reason": "doublon de Q2274046"
+  },
+  {
+   "id": "Q131622593",
+   "name": "Tignes",
+   "reason": "doublon de Q330899"
+  },
+  {
+   "id": "Q131622504",
+   "name": "Val-d'Isère",
+   "reason": "doublon de Q207589"
+  }
+ ]
+}

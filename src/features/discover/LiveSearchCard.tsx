@@ -18,12 +18,14 @@ const ICONS: Record<LiveSearch, IconName> = {
  * semaine et aucune source libre ne le liste : l'app ne l'invente pas, elle ouvre une recherche web
  * neutre (sujet, lieu, mois du séjour ; rien sur la personne).
  */
-export function LiveSearchCard({ placeName, stayStart }: { placeName: string; stayStart: string }) {
+export function LiveSearchCard({ placeName, stayStart, onMatches }: { placeName: string; stayStart: string; onMatches?: () => void }) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const when = stayMonthLabel(stayStart);
 
   const search = async (kind: LiveSearch) => {
+    // « Matchs à voir » a son écran (un sport = une recherche, stades, billetteries).
+    if (kind === 'matches' && onMatches) return onMatches();
     const opened = await openEventLink(webSearchUrl(liveSearchQuery(kind, placeName, stayStart)));
     if (!opened) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
   };

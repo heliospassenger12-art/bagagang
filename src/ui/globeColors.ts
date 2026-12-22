@@ -48,6 +48,8 @@ export const globeColors = {
     fun: '#FF9F1C',
     food: '#D6453D',
     out: '#C2409B',
+    /** Stations de ski. */
+    ski: '#3AA7D8',
     /** Groupe de lieux de genres différents. */
     mixed: '#3D5A6C',
   },

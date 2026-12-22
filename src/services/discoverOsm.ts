@@ -20,6 +20,7 @@ import {
   osmCacheKey,
   OVERPASS_URL,
   placesFromOverpass,
+  type OsmMode,
   type Place,
 } from '@/domain/places';
 
@@ -79,10 +80,23 @@ function remember(key: string, places: Place[]): CacheEntry {
   return entry;
 }
 
-/** Une demande à Overpass : les lieux lus, ou la raison de l'échec. Ne lève jamais d'erreur. */
-async function ask(fetcher: Fetcher, query: string): Promise<Place[] | 'offline' | 'error'> {
+/** Le `fetch` du téléphone, s'il existe. */
+export function defaultOsmFetcher(): Fetcher | undefined {
+  return typeof fetch === 'function' ? (fetch as unknown as Fetcher) : undefined;
+}
+
+/**
+ * Une demande à Overpass : les lieux lus, ou la raison de l'échec (`offline` : pas de réponse ;
+ * `error` : le serveur a refusé ou n'a pas fini). Ne lève jamais d'erreur.
+ */
+export async function askOverpass(
+  fetcher: Fetcher,
+  query: string,
+  mode: OsmMode = 'places',
+  timeoutMs: number = TIMEOUT_MS,
+): Promise<Place[] | 'offline' | 'error'> {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = setTimeout(() => controller?.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller?.abort(), timeoutMs);
   try {
     const response = await fetcher(OVERPASS_URL, {
       method: 'POST',
@@ -91,7 +105,12 @@ async function ask(fetcher: Fetcher, query: string): Promise<Place[] | 'offline'
       signal: controller?.signal,
     });
     if (!response.ok) return 'error';
-    return placesFromOverpass(await response.json());
+    const json = await response.json();
+    // Le serveur répond « 200 » même quand il s'arrête en route (délai, mémoire) : il le dit dans
+    // `remark`. Une réponse coupée n'est pas une réponse : on ne la garde pas.
+    const remark = (json as { remark?: unknown } | null)?.remark;
+    if (typeof remark === 'string' && /error|timed out/i.test(remark)) return 'error';
+    return placesFromOverpass(json, mode);
   } catch {
     // Pas de réseau, serveur injoignable ou délai dépassé.
     return 'offline';
@@ -113,22 +132,22 @@ const isLeisure = (place: Place) => (LEISURE_KINDS as readonly string[]).include
 export async function searchOsmPlaces(
   center: GeoPoint,
   radiusKm: number,
-  options: { force?: boolean; fetcher?: Fetcher } = {},
+  options: { force?: boolean; fetcher?: Fetcher; /** Station de ski ou voyage « Ski » : loueurs, écoles, luge en plus. */ snow?: boolean } = {},
 ): Promise<OsmSearchResult> {
   const key = osmCacheKey(center, radiusKm);
   const cached = useOsmCache.getState().entries[key] ?? null;
   if (cached && !options.force && Date.now() - Date.parse(cached.fetchedAt) < FRESH_MS) {
     return { status: 'cached', places: cached.places, fetchedAt: cached.fetchedAt };
   }
-  const fetcher: Fetcher | undefined = options.fetcher ?? (typeof fetch === 'function' ? (fetch as unknown as Fetcher) : undefined);
+  const fetcher: Fetcher | undefined = options.fetcher ?? defaultOsmFetcher();
   if (!fetcher) return fallback(cached, 'offline');
 
-  const main = await ask(fetcher, buildOverpassQuery(center, radiusKm));
+  const main = await askOverpass(fetcher, buildOverpassQuery(center, radiusKm));
   if (typeof main === 'string') return fallback(cached, main);
   const known = (cached?.places ?? []).filter(isLeisure);
   // Affichés sans attendre la seconde demande (l'écran relit ce qui est gardé).
   remember(key, mergePlaces(main, known));
-  const leisure = await ask(fetcher, buildLeisureQuery(center, radiusKm));
+  const leisure = await askOverpass(fetcher, buildLeisureQuery(center, radiusKm, { snow: options.snow }));
   const entry = remember(key, mergePlaces(main, typeof leisure === 'string' ? known : leisure));
   return { status: 'ok', places: entry.places, fetchedAt: entry.fetchedAt };
 }

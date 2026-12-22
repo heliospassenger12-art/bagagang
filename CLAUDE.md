@@ -87,7 +87,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
   `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
-  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
+  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`, `tripCatalog.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -367,6 +367,41 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (boutiques éphémères, matchs, courses) n'a pas de source libre : carte « Sur le moment » (`LiveSearchCard`) =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
 
+- **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
+  `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver » ; le relevé
+  complet ajoute les villages-stations rangés dans les catégories de Wikipédia). Faits STABLES seulement : nom, pays,
+  point GPS, altitude, site officiel (jamais l'accueil d'une mairie). JAMAIS de prix de forfait ou de logement,
+  d'enneigement ni de nombre de pistes : la carte « Station de ski » (`SkiResortCard`, Activités) ouvre le site
+  officiel ou des recherches web neutres. Proposées dans « Où allez-vous ? » (clé `ski-Q…`) et sur le globe
+  (pastille « Ski ») ; un voyage vers une station (ou de type Ski) ajoute au catalogue du séjour les lieux
+  « neige » d'OpenStreetMap (loueurs, écoles de ski, luge). Ne jamais écrire « toutes les stations » : c'est ce que
+  Wikidata référence, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
+  Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
+  « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
+- **Catalogue du séjour** (`src/domain/tripCatalog.ts`, `src/services/tripCatalog.ts`, `src/features/stay/`) : dès
+  qu'un voyage est prévu, l'app télécharge D'AVANCE ce qu'OpenStreetMap connaît autour de chaque étape (visites,
+  restos, loisirs, stades, commerces utiles) et le garde sur le téléphone (`escale.trip-catalog.v1`, 30 jours, puis
+  rafraîchi) : Activités s'en sert sans réseau. Tant qu'il en manque, la carte dit « Revenez plus tard pour avoir
+  l'ensemble du catalogue de votre séjour ! » (`CatalogStatus`, page du voyage et Activités). Le serveur Overpass
+  est gratuit et partagé : UNE demande à la fois, une pause entre deux, attente après un échec (30 s, 2 min,
+  10 min), jamais de boucle (`downloadTripCatalog`) ; une réponse coupée (`remark`) n'est jamais gardée. Ne part du
+  téléphone que le centre de l'étape et, pour les commerces, le logement ARRONDI à ~1 km (`dailySearchPoint`) : le
+  point exact reste sur le téléphone, et seuls les événements que la personne VOIT servent à trouver son logement.
+  Réglages › « Catalogue du séjour » coupe le téléchargement automatique (`session.catalogAutoOff` ; un bouton
+  « Télécharger » reste). Si la place manque, le catalogue cède la sienne, jamais les voyages. Les réponses
+  d'Overpass ne se testent pas depuis le cloud (hôte fermé) : tests avec de fausses réponses seulement, à dire.
+- **« Sur place »** (`DailyScreen`, `/trip/<id>/discover/daily`) : supermarchés et épiceries, boulangeries, pharmacies
+  dans un rayon de 15 km (`DAILY_RADIUS_KM`, cercles de 2, 5 puis 15 km tant qu'une famille a moins de trois
+  adresses), du plus proche au plus loin, depuis le logement placé sinon le centre (c'est écrit). Horaires
+  d'OpenStreetMap traduits mot pour mot (`src/domain/osmHours.ts`), téléphone et site seulement s'ils y sont
+  écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
+  notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
+- **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, chacun
+  ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
+  de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou
+  patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
+  y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
+  conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

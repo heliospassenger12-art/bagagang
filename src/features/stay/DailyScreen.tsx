@@ -1,0 +1,196 @@
+import { useMemo, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
+
+import { webSearchUrl } from '@/data/transport/build';
+import { useTripContext, type TripContext } from '@/data/hooks';
+import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
+import { DAILY_GROUPS, type DailyGroup } from '@/domain/places';
+import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
+import { kindLabel } from '@/features/discover/discoverDisplay';
+import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
+import { TripUnavailable } from '@/features/trip';
+import { t, tn } from '@/i18n';
+import { startPhoneCall } from '@/services/calls';
+import { openEventLink } from '@/services/localEvents';
+import { openMapLink } from '@/services/places';
+import { Button, Card, Chip, Divider, EmptyState, Icon, IconButton, InfoButton, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
+
+import { CatalogStatus } from './CatalogStatus';
+import { hoursLabel, onCallSearchQuery, placeTitle } from './stayDisplay';
+import { useStayCatalog } from './useStayCatalog';
+
+const GROUP_ICONS: Record<DailyGroup, IconName> = {
+  groceries: 'cart-outline',
+  bakery: 'storefront-outline',
+  pharmacy: 'medkit-outline',
+};
+/** Adresses montrées d'abord par famille (les plus proches). */
+const FIRST = 4;
+/** Au-delà, on y va plutôt en voiture qu'à pied. */
+const WALK_MAX_M = 2000;
+
+/** « Sur place » : supermarchés, boulangeries et pharmacies à 15 km au plus de là où l'on dort. */
+export function DailyScreen() {
+  const ctx = useTripContext();
+  if (!ctx) return <TripUnavailable />;
+  // `key` : le logement vu dépend de l'identité affichée (« Je suis… »).
+  return <DailyContent key={ctx.me.id} ctx={ctx} />;
+}
+
+function DailyContent({ ctx }: { ctx: TripContext }) {
+  const { spacing } = useTheme();
+  const toast = useToast();
+  const stay = useStayCatalog(ctx);
+  const { focus, daily } = stay;
+  // Distances depuis le point EXACT (logement ou centre), qui ne quitte pas le téléphone.
+  const origin = focus?.spot?.exact ?? null;
+  const groups = useMemo(() => DAILY_GROUPS.map((group) => ({ group, items: dailyPlaces(daily, group, origin) })), [daily, origin]);
+  const [open, setOpen] = useState<Partial<Record<DailyGroup, boolean>>>({});
+
+  const fail = () => toast.show(t('stay.daily.cannotOpen'), { tone: 'danger' });
+  const go = async (item: DailyPlace) => {
+    const mode = item.distanceMeters > WALK_MAX_M ? 'driving' : 'walking';
+    const url = Platform.OS === 'ios' ? appleMapsDirectionsUrl(item.place, mode) : googleMapsDirectionsUrl(item.place, mode);
+    if (!(await openMapLink(url))) fail();
+  };
+  const call = async (phone: string) => {
+    if ((await startPhoneCall(phone)) !== 'opened') fail();
+  };
+  const onCall = async () => {
+    if (!focus || !(await openEventLink(webSearchUrl(onCallSearchQuery(focus.name))))) fail();
+  };
+
+  const subtitle = focus ? (focus.spot?.lodging ? t('stay.daily.aroundLodging') : t('stay.daily.aroundCenter', { place: focus.name })) : undefined;
+  const info = (
+    <InfoButton title={t('stay.daily.infoTitle')} lines={[t('stay.daily.info1'), t('stay.daily.info2'), t('stay.daily.info3')]} testID="daily-info" />
+  );
+
+  return (
+    <Screen scroll header={<ScreenHeader title={t('stay.daily.title')} subtitle={subtitle} back right={info} />} testID="daily-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
+        <StopSwitcher trip={ctx.trip} />
+        <CatalogStatus stay={stay} when="pending" />
+        {!daily ? (
+          <EmptyState icon="basket-outline" title={t('stay.daily.empty')} message={t('stay.daily.emptyHint')} testID="daily-empty" />
+        ) : (
+          <>
+            {groups.map(({ group, items }) => {
+              const shown = open[group] ? items : items.slice(0, FIRST);
+              return (
+                <View key={group} style={{ gap: spacing.sm }} testID={`daily-group-${group}`}>
+                  <View style={[styles.row, { gap: spacing.sm }]}>
+                    <Icon name={GROUP_ICONS[group]} size={20} tone="primary" />
+                    <Text variant="title2" accessibilityRole="header" style={styles.flex}>
+                      {t(`stay.daily.groups.${group}`)}
+                    </Text>
+                    {items.length > 0 ? (
+                      <Text variant="footnote" tone="secondary" testID={`daily-count-${group}`}>
+                        {tn('stay.daily.count', items.length)}
+                      </Text>
+                    ) : null}
+                  </View>
+                  {items.length === 0 ? (
+                    <Text variant="footnote" tone="secondary" testID={`daily-none-${group}`}>
+                      {t('stay.daily.none')}
+                    </Text>
+                  ) : (
+                    <Card padding="none">
+                      {shown.map((item, index) => {
+                        const name = placeTitle(item.place);
+                        const kind = kindLabel(item.place.kind);
+                        const hours = hoursLabel(item.place);
+                        const facts = [formatDistance(item.distanceMeters), kind !== name && group === 'groceries' ? kind : null].filter(Boolean).join(' · ');
+                        return (
+                          <View key={item.place.id}>
+                            {index > 0 ? <Divider inset={spacing.md} /> : null}
+                            <View style={[styles.row, { gap: spacing.sm, padding: spacing.md }]} testID={`daily-place-${item.place.id}`}>
+                              <View style={[styles.flex, { gap: 2 }]}>
+                                <Text variant="body" weight="semibold" numberOfLines={2}>
+                                  {name}
+                                </Text>
+                                <Text variant="footnote" tone="secondary">
+                                  {facts}
+                                </Text>
+                                {hours ? (
+                                  <Text variant="footnote" tone="secondary">
+                                    {hours}
+                                  </Text>
+                                ) : null}
+                                {item.place.address ? (
+                                  <Text variant="caption" tone="tertiary" numberOfLines={2}>
+                                    {item.place.address}
+                                  </Text>
+                                ) : null}
+                                {item.place.phone ? (
+                                  <Text variant="caption" tone="tertiary" selectable>
+                                    {item.place.phone}
+                                  </Text>
+                                ) : null}
+                              </View>
+                              {item.place.phone && Platform.OS !== 'web' ? (
+                                <IconButton
+                                  icon="call-outline"
+                                  tone="secondary"
+                                  onPress={() => void call(item.place.phone as string)}
+                                  accessibilityLabel={t('stay.daily.callA11y', { name })}
+                                  testID={`daily-call-${item.place.id}`}
+                                />
+                              ) : null}
+                              <IconButton
+                                icon="navigate-outline"
+                                tone="primary"
+                                filled
+                                onPress={() => void go(item)}
+                                accessibilityLabel={t('stay.daily.goA11y', { name })}
+                                testID={`daily-go-${item.place.id}`}
+                              />
+                            </View>
+                          </View>
+                        );
+                      })}
+                    </Card>
+                  )}
+                  {items.length > FIRST && !open[group] ? (
+                    <Button
+                      title={tn('stay.daily.more', items.length - FIRST)}
+                      variant="ghost"
+                      icon="chevron-down"
+                      onPress={() => setOpen({ ...open, [group]: true })}
+                      testID={`daily-more-${group}`}
+                    />
+                  ) : null}
+                  {group === 'pharmacy' && focus ? (
+                    <View style={[styles.row, styles.wrap, { gap: spacing.sm }]}>
+                      <Chip
+                        label={t('stay.daily.onCall')}
+                        icon="search-outline"
+                        onPress={() => void onCall()}
+                        accessibilityLabel={t('stay.daily.onCallA11y', { place: focus.name })}
+                        testID="daily-on-call"
+                      />
+                      <Text variant="caption" tone="tertiary" style={styles.flex}>
+                        {t('stay.daily.onCallHint')}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+              );
+            })}
+            <Text variant="caption" tone="tertiary" align="center" testID="daily-bird">
+              {focus?.spot?.lodging ? t('stay.daily.birdLodging') : t('stay.daily.birdCenter')}
+            </Text>
+            <Text variant="caption" tone="tertiary" align="center">
+              {t('discover.osm.credit')}
+            </Text>
+          </>
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexWrap: 'wrap' },
+});

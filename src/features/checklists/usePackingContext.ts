@@ -1,9 +1,8 @@
 import { useMemo } from 'react';
 
-import { DESTINATIONS } from '@/data/destinations';
+import { knownDestination } from '@/data/destinations';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { findDestination } from '@/domain/destinations';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { interestsOf } from '@/domain/interests';
 import { packingContext, type PackingContext } from '@/domain/packingPlan';
@@ -29,7 +28,7 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
     return packingContext({
       startDate: trip.startDate,
       endDate: trip.endDate,
-      countryCode: findDestination(trip.destination, DESTINATIONS)?.country ?? null,
+      countryCode: knownDestination(trip.destination)?.country ?? null,
       themes: interestsOf(rows, tripId, me.id)?.themes ?? [],
       tripType: trip.type,
       roadTrip: isRoadTrip(trip.destination),

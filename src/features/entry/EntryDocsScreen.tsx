@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
-import { ENTRY_RULES } from '@/data/entryRules';
+import { DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
+import { ENTRY_ADVICE_SITE, ENTRY_RULES, ENTRY_RULES_PENDING } from '@/data/entryRules';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { destinationCountry, entryInfoForCountry } from '@/domain/entryRules';
+import { entryInfoForCountry } from '@/domain/entryRules';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { OptionSheet, type SheetOption } from '@/features/trip/OptionSheet';
 import { t } from '@/i18n';
-import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { openOfficialLink } from '@/services/officialLinks';
+import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { EntryDocsContent } from './EntryDocsContent';
 import { PapersCard } from './PapersCard';
@@ -26,7 +27,8 @@ const FRANCE = 'FR';
 function EntryDocsBody({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { spacing } = useTheme();
-  const tripCountry = useMemo(() => destinationCountry(trip.destination, DESTINATIONS), [trip.destination]);
+  const toast = useToast();
+  const tripCountry = useMemo(() => knownDestination(trip.destination)?.country ?? null, [trip.destination]);
   // Pays affiché : celui du voyage, ou celui choisi à la main pour vérifier une autre destination.
   const [chosen, setChosen] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
@@ -70,6 +72,23 @@ function EntryDocsBody({ ctx }: { ctx: TripContext }) {
           <Text variant="body" testID="entry-france">
             {t('entry.france')}
           </Text>
+        ) : country && ENTRY_RULES_PENDING.includes(country) ? (
+          // Pays connu, papiers pas encore relevés : rien d'écrit de mémoire, le site officiel répond.
+          <View style={{ gap: spacing.md }}>
+            <Text variant="body" testID="entry-pending">
+              {t('entry.pending')}
+            </Text>
+            <Button
+              title={t('entry.pendingSite')}
+              icon="open-outline"
+              variant="secondary"
+              accessibilityLabel={t('entry.pendingSiteA11y')}
+              onPress={async () => {
+                if (!(await openOfficialLink(ENTRY_ADVICE_SITE))) toast.show(t('entry.linkFailed'), { tone: 'danger' });
+              }}
+              testID="entry-pending-site"
+            />
+          </View>
         ) : (
           <Text variant="body" tone="secondary" testID="entry-unknown">
             {t('entry.pickHint')}

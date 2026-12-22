@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { catalogCityFor } from '@/data/catalog';
 import { INSPIRATION } from '@/data/inspirationThemes';
+import { skiResortFor } from '@/data/ski';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
 import { findPlace } from '@/services/weather';
 
 let ideaPoints: Map<string, GeoPoint> | null = null;
 
-/** Point d'une étape que l'app connaît déjà (ville du catalogue, idée de « Où partir ? »), sans réseau. */
+/** Point d'une étape que l'app connaît déjà (ville du catalogue, idée de « Où partir ? », station de ski), sans réseau. */
 export function knownStopPoint(name: string): GeoPoint | null {
   const city = catalogCityFor(name);
   if (city) return city.center;
@@ -20,7 +21,10 @@ export function knownStopPoint(name: string): GeoPoint | null {
       }
     }
   }
-  return ideaPoints.get(normalizeDestination(name)) ?? null;
+  const idea = ideaPoints.get(normalizeDestination(name));
+  if (idea) return idea;
+  const resort = skiResortFor(name);
+  return resort ? { latitude: resort.latitude, longitude: resort.longitude } : null;
 }
 
 export type StopPoint = GeoPoint | null | 'searching';

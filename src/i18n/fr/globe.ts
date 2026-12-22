@@ -8,6 +8,7 @@ export const globe = {
   filters: {
     all: 'Tout',
     ideas: 'Idées',
+    ski: 'Ski',
     sights: 'Monuments',
     museums: 'Musées',
     nature: 'Nature',
@@ -22,6 +23,8 @@ export const globe = {
   reset: 'Revoir le globe entier',
   hint: 'Touchez une épingle',
   farCount: { one: '{count} destination', other: '{count} destinations' },
+  skiCount: { one: '{count} station', other: '{count} stations' },
+  resort: 'Station de ski',
   nearCount: { one: '{count} lieu', other: '{count} lieux' },
   empty: 'Rien de ce genre pour l’instant.',
   pinA11y: '{name}. Toucher pour voir.',

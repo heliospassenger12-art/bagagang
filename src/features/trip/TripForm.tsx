@@ -2,9 +2,10 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
 import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
+import { isSkiDestinationKey, isSkiSeason } from '@/domain/skiResorts';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
 import { isRoadTrip } from '@/domain/roadTrip';
 import type { CoverKey, ID, TripType, User } from '@/domain/types';
@@ -114,6 +115,8 @@ export function TripForm({
   const [road, setRoad] = useState(() => isRoadTrip(initialValues.destination));
   // Tant que l'utilisateur n'a pas choisi lui-même une illustration, elle suit le type de voyage.
   const [coverChosen, setCoverChosen] = useState(initialValues.coverKey !== COVER_BY_TRIP_TYPE[initialValues.type]);
+  // Création guidée : tant que l'utilisateur n'a pas choisi un type, une station de ski en hiver propose « Ski ».
+  const [typeChosen, setTypeChosen] = useState(!compact);
   const [sheet, setSheet] = useState<'currency' | 'timezone' | null>(null);
 
   const patch = (changes: Partial<TripFormValues>) => setValues((current) => ({ ...current, ...changes }));
@@ -154,7 +157,18 @@ export function TripForm({
     }
   };
 
+  // Station de ski (un seul endroit) et départ entre décembre et avril : « Ski », visible dans « Plus d'options »
+  // et modifiable. Rien n'est écrit dans le formulaire : le choix de l'utilisateur passe toujours devant.
+  const skiSuggested = useMemo(() => {
+    if (typeChosen || road || !values.startDate || !isSkiSeason(values.startDate)) return false;
+    const known = knownDestination(values.destination);
+    return known !== null && isSkiDestinationKey(known.key);
+  }, [typeChosen, road, values.startDate, values.destination]);
+  const shownType: TripType = skiSuggested ? 'ski' : values.type;
+  const shownCover: CoverKey = skiSuggested && !coverChosen ? COVER_BY_TRIP_TYPE.ski : values.coverKey;
+
   const setType = (type: TripType) => {
+    setTypeChosen(true);
     patch(coverChosen ? { type } : { type, coverKey: COVER_BY_TRIP_TYPE[type] });
   };
 
@@ -186,7 +200,7 @@ export function TripForm({
     }
     setSubmitting(true);
     try {
-      await onSubmit(values);
+      await onSubmit({ ...values, type: shownType, coverKey: shownCover });
     } finally {
       setSubmitting(false);
     }
@@ -194,7 +208,7 @@ export function TripForm({
 
   const currency = getCurrency(values.baseCurrency);
   const optionsSummary = [
-    ...(compact ? [t(`trip.form.types.${values.type}`)] : []),
+    ...(compact ? [t(`trip.form.types.${shownType}`)] : []),
     currency.code,
     timeZoneLabel(values.timezone),
     t(values.mobility === 'own' ? 'trip.form.mobilityOwn' : 'trip.form.mobilityIdeas'),
@@ -213,7 +227,7 @@ export function TripForm({
               key={type}
               label={t(`trip.form.types.${type}`)}
               icon={TYPE_ICONS[type]}
-              selected={values.type === type}
+              selected={shownType === type}
               onPress={() => setType(type)}
               testID={`trip-type-${type}`}
             />
@@ -221,7 +235,7 @@ export function TripForm({
         </View>
       </View>
 
-      <CoverPicker value={values.coverKey} onChange={setCover} />
+      <CoverPicker value={shownCover} onChange={setCover} />
     </>
   );
 

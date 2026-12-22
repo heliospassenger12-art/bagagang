@@ -8,9 +8,14 @@ import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
 import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
+import { areaPlaces } from '@/domain/tripCatalog';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { PartnerMention } from '@/features/partners';
+import { CatalogStatus } from '@/features/stay/CatalogStatus';
+import { matchesPath } from '@/features/stay/stayDisplay';
+import { StayShortcuts } from '@/features/stay/StayShortcuts';
+import { useStayCatalog } from '@/features/stay/useStayCatalog';
 import { TripUnavailable } from '@/features/trip';
 import { WishesEntryCard } from '@/features/wishes/WishesEntryCard';
 import { t, tn } from '@/i18n';
@@ -40,6 +45,7 @@ import { OsmCard } from './OsmCard';
 import { PlaceCard } from './PlaceCard';
 import { RadiusPicker } from './RadiusPicker';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
+import { SkiResortCard } from './SkiResortCard';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -77,7 +83,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const params = useLocalSearchParams<{ around?: string | string[] }>();
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
-  const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName } = data;
+  const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown } = data;
 
   const peopleWithThemes = profiles.filter((profile) => profile.themes.length > 0).length;
   const groupThemes = useMemo(
@@ -94,7 +100,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const anchors = useMemo(() => {
     const list: Anchor[] = [];
     if (city) list.push({ key: 'city', label: t('discover.screen.aroundCity', { city: city.name }), ...city.center });
-    else if (center) list.push({ key: 'city', label: t('discover.screen.aroundPosition'), ...center });
+    // Lieu connu hors catalogue (station de ski, idée de « Où partir ? ») : son nom ; sinon le milieu des étapes.
+    else if (center) list.push({ key: 'city', label: centerKnown ? t('discover.screen.aroundCity', { city: placeName }) : t('discover.screen.aroundPosition'), ...center });
     for (const step of steps) {
       list.push({
         key: `event:${step.event.id}`,
@@ -111,7 +118,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       if (place) list.splice(1, 0, { key: place.id, label: place.name, latitude: place.latitude, longitude: place.longitude, placeId: place.id });
     }
     return list;
-  }, [city, center, steps, myRow, aroundParam]);
+  }, [city, center, centerKnown, placeName, steps, myRow, aroundParam]);
 
   const [anchorKey, setAnchorKey] = useState<string>(aroundParam ?? 'city');
   const anchor = anchors.find((item) => item.key === anchorKey) ?? anchors[0] ?? null;
@@ -120,11 +127,23 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const osmEntry = useOsmCache((state) => (osmKey ? state.entries[osmKey] : undefined));
   const osmPlaces = useMemo<Place[]>(() => osmEntry?.places ?? [], [osmEntry]);
 
-  // --- Lieux : catalogue + OpenStreetMap (sans les doublons du catalogue) ---------------------
+  // Catalogue du séjour : ce qui a été téléchargé d'avance autour de l'étape regardée.
+  const stayCatalog = useStayCatalog(ctx);
+  const stayPlaces = useMemo<Place[]>(() => areaPlaces(stayCatalog.area), [stayCatalog.area]);
+
+  // --- Lieux : catalogue + catalogue du séjour + recherche OpenStreetMap (sans doublon) --------
   const candidates = useMemo(() => {
     const known = new Set(places.map((place) => normalizeSearch(place.name)));
-    return [...places, ...osmPlaces.filter((place) => !known.has(normalizeSearch(place.name)))];
-  }, [places, osmPlaces]);
+    const ids = new Set<string>();
+    const extra: Place[] = [];
+    for (const place of [...stayPlaces, ...osmPlaces]) {
+      const name = normalizeSearch(place.name);
+      if (known.has(name) || ids.has(place.id)) continue;
+      ids.add(place.id);
+      extra.push(place);
+    }
+    return [...places, ...extra];
+  }, [places, stayPlaces, osmPlaces]);
 
   const themes: InterestTheme[] = filter === 'all' ? [] : filter === 'group' ? groupThemes : [filter];
   // Budget : ce qui dépasse est mis de côté (même repère pour tous les lieux, partenaires compris).
@@ -175,7 +194,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
-  const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : t('discover.screen.subtitleNoCity');
+  const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : resort ? resort.name : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
 
   // Les idées d'abord : « Envies » et « Nos envies communes » viennent après le premier bloc d'idées
@@ -225,6 +244,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
           </>
         ) : (
           <>
+            {/* --- Catalogue du séjour : tant qu'il se télécharge (« Revenez plus tard… ») ---- */}
+            <CatalogStatus stay={stayCatalog} when="pending" />
+
+            {/* --- Station de ski : ce que l'app en sait, et des recherches pour le reste ---- */}
+            {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
+
             {/* --- « Ça vous tente ? » : les idées une par une ------------------------------ */}
             {places.length > 0 ? (
               <Card onPress={() => router.push(`/trip/${tripId}/discover/swipe`)} accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`} testID="discover-swipe">
@@ -240,6 +265,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 </View>
               </Card>
             ) : null}
+
+            {/* --- Sur place (courses, pain, pharmacie) et matchs : chacun son écran --------- */}
+            <StayShortcuts tripId={tripId} stay={stayCatalog} />
 
             {/* --- Filtres rangés : les idées passent d'abord ------------------------------ */}
             <MoreOptions title={t('discover.screen.filters')} summary={filterSummary} testID="discover-filters">
@@ -399,8 +427,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               {ranked.length === 0 ? (
                 <EmptyState
                   icon="search-outline"
-                  title={places.length === 0 && osmPlaces.length === 0 ? t('discover.screen.noCityTitle') : t('discover.screen.empty')}
-                  message={places.length === 0 && osmPlaces.length === 0 ? t('discover.screen.noCityHint') : t('discover.screen.emptyHint')}
+                  title={candidates.length === 0 ? t('discover.screen.noCityTitle') : t('discover.screen.empty')}
+                  message={candidates.length === 0 ? t('discover.screen.noCityHint') : t('discover.screen.emptyHint')}
                   testID="discover-empty"
                 />
               ) : view === 'map' ? (
@@ -434,9 +462,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             ) : null}
 
             {/* --- Ce qui change chaque semaine : une recherche web, rien d'inventé -------- */}
-            {view === 'list' && stay && placeName ? <LiveSearchCard placeName={placeName} stayStart={stay.start} /> : null}
+            {view === 'list' && stay && placeName ? (
+              <LiveSearchCard placeName={placeName} stayStart={stay.start} onMatches={() => router.push(matchesPath(tripId))} />
+            ) : null}
 
-            <OsmCard center={anchor} radiusKm={radiusKm} />
+            <CatalogStatus stay={stayCatalog} when="ready" />
+            <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski'} />
             <Text variant="caption" tone="tertiary" align="center">
               {t('discover.stars.explain')}
             </Text>

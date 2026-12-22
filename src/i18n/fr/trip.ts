@@ -127,10 +127,12 @@ export const trip = {
     destination: 'Destination',
     destinationPlaceholder: 'Ex. Lisbonne',
     destinationRecognized: '{place} : ville reconnue, fuseau et devise réglés',
+    destinationRecognizedSki: '{place} : station de ski reconnue, fuseau et devise réglés',
     destinationReady: {
       transport: 'transports',
       airport: 'aéroport',
       activities: 'activités',
+      ski: 'station de ski',
     },
     startDate: 'Début',
     endDate: 'Fin',

@@ -1,18 +1,26 @@
 import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/catalog';
 import { INSPIRATION } from '@/data/inspirationThemes';
+import { skiResorts } from '@/data/ski';
 import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from '@/domain/globe';
 import type { InspirationDestination } from '@/domain/inspiration';
 import type { CatalogCity, Place } from '@/domain/places';
+import type { SkiResort } from '@/domain/skiResorts';
 import type { GlobePinColor, IconName } from '@/ui';
 
-/** Ce que le globe montre : tout, les idées de voyage, ou une seule famille de lieux. */
-export type GlobeFilter = 'all' | 'ideas' | PlaceFamily;
+/** Ce que le globe montre : tout, les idées de voyage, les stations de ski, ou une seule famille de lieux. */
+export type GlobeFilter = 'all' | 'ideas' | 'ski' | PlaceFamily;
 
-export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', ...PLACE_FAMILIES];
+export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', 'ski', ...PLACE_FAMILIES];
+
+/** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées » et « Ski ». */
+export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
+  return (PLACE_FAMILIES as readonly string[]).includes(filter);
+}
 
 export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   all: 'earth',
   ideas: 'heart',
+  ski: 'snow',
   sights: 'business',
   museums: 'library',
   nature: 'leaf',
@@ -24,8 +32,8 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
 
 /** Une épingle prête à dessiner. */
 export interface GlobeMarker extends GlobePin {
-  /** `stop` : étape d'un road trip (son numéro est dans `count`). */
-  kind: 'city' | 'idea' | 'place' | 'stop';
+  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. */
+  kind: 'city' | 'idea' | 'place' | 'stop' | 'resort';
   label: string;
   icon: IconName;
   color: GlobePinColor;
@@ -34,6 +42,7 @@ export interface GlobeMarker extends GlobePin {
   city: CatalogCity | null;
   idea: InspirationDestination | null;
   place: Place | null;
+  resort?: SkiResort | null;
 }
 
 export type FamilyCounts = Record<PlaceFamily, number>;
@@ -57,8 +66,33 @@ export function familyCounts(cityKey: string): FamilyCounts {
   return countsByCity.get(cityKey) ?? emptyCounts();
 }
 
-/** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? ». */
+let resortMarkers: GlobeMarker[] | null = null;
+
+/** Les stations de ski (pastille « Ski ») : une épingle chacune, les plus connues devant. Fabriquées une fois. */
+function skiMarkers(): GlobeMarker[] {
+  if (!resortMarkers) {
+    resortMarkers = skiResorts().map((resort) => ({
+      id: `resort:${resort.id}`,
+      lon: resort.longitude,
+      lat: resort.latitude,
+      weight: resort.fame,
+      kind: 'resort' as const,
+      label: resort.name,
+      icon: 'snow' as const,
+      color: 'ski' as const,
+      count: null,
+      city: null,
+      idea: null,
+      place: null,
+      resort,
+    }));
+  }
+  return resortMarkers;
+}
+
+/** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? », ou les stations de ski. */
 export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
+  if (filter === 'ski') return skiMarkers();
   const out: GlobeMarker[] = [];
   if (filter !== 'ideas') {
     for (const city of CATALOG_CITIES) {
@@ -118,7 +152,7 @@ const PLACE_ICONS: Record<PlaceFamily, IconName> = {
 
 /** Épingles vues de près : les lieux du catalogue (d'une famille, ou tous). */
 export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
-  if (filter === 'ideas') return [];
+  if (filter === 'ideas' || filter === 'ski') return [];
   const out: GlobeMarker[] = [];
   for (const place of ALL_CATALOG_PLACES) {
     const family = FAMILY_OF_KIND[place.kind];

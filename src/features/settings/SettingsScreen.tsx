@@ -9,6 +9,7 @@ import { session, useSession, type ThemePreference } from '@/data/session';
 import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
+import { CatalogSetting } from '@/features/stay/CatalogSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
@@ -133,6 +134,7 @@ export function SettingsScreen() {
       <AccountRow />
 
       <DiscoverRadiusSetting />
+      <CatalogSetting />
 
       <SectionHeader title={t('settings.demo.section')} />
       <Card padding="none">

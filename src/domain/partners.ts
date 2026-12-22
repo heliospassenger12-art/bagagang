@@ -13,7 +13,7 @@
  *    « Partenaire »), et seulement s'il correspond déjà aux filtres et aux goûts du groupe.
  * 4. Aucune donnée personnelle dans les liens : seulement le nom du lieu et la ville.
  */
-import { MEAL_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
+import { isDailyKind, MEAL_KINDS, type Place, type PlaceKind, type RankedPlace } from './places';
 import type { ISODate } from './types';
 
 // ---------------------------------------------------------------------------
@@ -91,6 +91,8 @@ const TABLE_KINDS: readonly PlaceKind[] = [...MEAL_KINDS, 'bar'];
 
 /** Ce qu'on réserve pour ce lieu, ou `null` s'il n'y a rien à réserver (lieu gratuit, en plein air, glacier…). */
 export function bookingCategoryFor(place: Place): Extract<PartnerCategory, 'activities' | 'restaurants'> | null {
+  // Supermarché, boulangerie, pharmacie : rien à réserver.
+  if (isDailyKind(place.kind)) return null;
   if (TABLE_KINDS.includes(place.kind)) return 'restaurants';
   if (place.kind === 'gelateria' || place.kind === 'cafe') return place.bookingAdvised ? 'restaurants' : null;
   if (place.bookingAdvised) return 'activities';

@@ -50,7 +50,7 @@ function namesOf(destination: Destination): string[] {
  * Ce que la personne a tapé, sans le pays ajouté après une virgule (« Split, Croatie » → « split »).
  * Road trip (« Lisbonne → Porto ») : la première étape.
  */
-function cityPart(text: string): string {
+export function destinationCityPart(text: string): string {
   return normalizeDestination(mainDestination(text).split(',')[0] ?? '');
 }
 
@@ -59,7 +59,7 @@ function cityPart(text: string): string {
  * « split », « Split, Croatie » et « SPLIT » trouvent Split ; « Spl » ne trouve rien.
  */
 export function findDestination(text: string, list: readonly Destination[]): Destination | null {
-  const needle = cityPart(text);
+  const needle = destinationCityPart(text);
   if (!needle) return null;
   return list.find((destination) => namesOf(destination).includes(needle)) ?? null;
 }
@@ -70,7 +70,7 @@ export function findDestination(text: string, list: readonly Destination[]): Des
  * dans chaque groupe, sans doublon. Rien quand le texte est déjà exactement une ville connue.
  */
 export function searchDestinations(text: string, list: readonly Destination[], limit = 5): Destination[] {
-  const needle = cityPart(text);
+  const needle = destinationCityPart(text);
   if (needle.length < 2 || findDestination(text, list)) return [];
   const starts: Destination[] = [];
   const words: Destination[] = [];

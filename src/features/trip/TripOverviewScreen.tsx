@@ -40,6 +40,7 @@ import { SimulationBanner } from './SimulationBanner';
 import { TripUnavailable } from './TripUnavailable';
 import { routeLabel } from '@/domain/roadTrip';
 import { RouteCard } from '@/features/roadtrip/RouteCard';
+import { CatalogCard } from '@/features/stay/CatalogCard';
 
 /** Icônes des raccourcis : chacune existe en version pleine et en contour (`-outline`). */
 type TileIcon = 'calendar' | 'ticket' | 'compass' | 'navigate' | 'heart';
@@ -173,6 +174,8 @@ export function TripOverviewScreen() {
           <NewsCard key={`news-${me.id}`} ctx={context} />
           <NextStepCard key={me.id} ctx={context} />
           <RouteCard trip={trip} />
+          {/* --- Catalogue du séjour : tant qu'il se télécharge (« Revenez plus tard… ») -- */}
+          <CatalogCard ctx={context} when="pending" />
 
           {/* --- Raccourcis : une grille d'icônes ------------------------------ */}
           <View style={[styles.grid, { gap: spacing.sm }]} testID="trip-shortcuts">
@@ -241,6 +244,9 @@ export function TripOverviewScreen() {
               <Icon name="chevron-forward" size={18} tone="tertiary" />
             </View>
           </Card>
+
+          {/* --- Catalogue du séjour : une fois sur le téléphone, une ligne discrète ---- */}
+          <CatalogCard ctx={context} when="ready" style={{ marginTop: spacing.sm }} />
 
           {/* --- Durée, devise, fuseau : une seule ligne -------------------- */}
           <View style={[styles.facts, { gap: spacing.md, marginTop: spacing.lg }]} testID="trip-facts">

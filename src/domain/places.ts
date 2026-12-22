@@ -18,6 +18,7 @@ import type { InterestProfile } from './interests';
 import { haversineMeters, isValidLatitude, isValidLongitude, type GeoPoint } from './itinerary';
 import type { ID, ISODate, ISODateTime, InterestTheme, PlanEvent, TimeZone } from './types';
 import { mainDestination } from './roadTrip';
+import { capacityFromOsm, sportsFromOsm, type SpectatorSport } from './sports';
 
 export type PlaceKind =
   | 'monument'
@@ -50,7 +51,16 @@ export type PlaceKind =
   | 'golf'
   | 'spa'
   | 'themedShop'
-  | 'gym';
+  | 'gym'
+  | 'iceRink'
+  | 'skiShop'
+  | 'skiSchool'
+  | 'sledRun'
+  | 'stadium'
+  | 'supermarket'
+  | 'grocery'
+  | 'bakery'
+  | 'pharmacy';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -75,6 +85,14 @@ export interface Place extends GeoPoint {
   address: string;
   /** Enseigne (« Basic-Fit »), telle qu'OpenStreetMap la donne (étiquette `brand`) ; rien si inconnue. */
   brand?: string | null;
+  /** Téléphone écrit dans OpenStreetMap, sinon rien. Jamais inventé ni complété. */
+  phone?: string | null;
+  /** Site web écrit dans OpenStreetMap (toujours en https), sinon rien. */
+  website?: string | null;
+  /** Stade ou salle : sports qu'on y joue, d'après l'étiquette `sport` d'OpenStreetMap. */
+  sports?: SpectatorSport[];
+  /** Stade ou salle : nombre de places écrit dans OpenStreetMap. */
+  capacity?: number | null;
   /** Coup de cœur Escale (sélection éditoriale), `null` pour OpenStreetMap. */
   escaleStars: 1 | 2 | 3 | 4 | 5 | null;
   /** Réservation conseillée. */
@@ -387,8 +405,9 @@ const WATER_SPORTS = [
 
 /**
  * Loisirs du quotidien (bowling, mini-golf, escape game, salle d'arcade, golf, spa et hammam, boutique à
- * thème, salle de sport) : leurs thèmes. Ils viennent d'OpenStreetMap, par une recherche À PART
- * (`buildLeisureQuery`) pour ne pas prendre la place des monuments et des restaurants.
+ * thème, salle de sport) et de la neige (patinoire, magasin de ski, école de ski, piste de luge) : leurs
+ * thèmes. Ils viennent d'OpenStreetMap, par une recherche À PART (`buildLeisureQuery`) pour ne pas
+ * prendre la place des monuments et des restaurants.
  */
 export const LEISURE_THEMES = {
   bowling: ['games', 'family'],
@@ -399,6 +418,10 @@ export const LEISURE_THEMES = {
   spa: ['wellness'],
   themedShop: ['shopping'],
   gym: ['fitness'],
+  iceRink: ['snow', 'family'],
+  skiShop: ['snow'],
+  skiSchool: ['snow'],
+  sledRun: ['snow', 'family'],
 } as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
 
 export type LeisureKind = keyof typeof LEISURE_THEMES;
@@ -414,7 +437,21 @@ const LEISURE_TAGS: Readonly<Record<string, LeisureKind>> = {
   fitness_centre: 'gym',
   spa: 'spa',
   sauna: 'spa',
+  ice_rink: 'iceRink',
 };
+/**
+ * Neige (étiquettes d'OpenStreetMap) : loueurs et magasins de skis, écoles de ski, pistes de luge.
+ * Demandés seulement autour d'une station de ski ou pour un voyage « Ski » (`snow`) : ailleurs, un
+ * magasin de sport n'est pas une activité.
+ */
+export const SNOW_KINDS: readonly PlaceKind[] = ['iceRink', 'skiShop', 'skiSchool', 'sledRun'];
+const SNOW_FILTERS = [
+  '["amenity"~"^(ski_rental|ski_school)$"]',
+  '["shop"="ski"]',
+  '["shop"="sports"]["sport"~"ski"]',
+  '["shop"="rental"]["rental"~"ski"]',
+  '["piste:type"="sled"]',
+];
 /** Bains publics, hammams et thermes (étiquette `amenity`). */
 const BATH_AMENITIES = ['public_bath', 'spa', 'sauna'];
 /** Boutiques de passionnés (étiquette `shop`) : mangas, objets de collection, BD, jeux, jeux vidéo, maquettes. */
@@ -431,6 +468,67 @@ const THEMED_BRANDS = [
 /** Les mêmes enseignes pour la requête (le « . » remplace une lettre accentuée ou un signe). */
 const THEMED_BRANDS_QUERY =
   'LEGO|Pok.{1,2}mon|Nintendo|Disney|M&M|Harry Potter|Ghibli|Sanrio|Hello Kitty|Hamleys|Warhammer|Funko|Build-A-Bear|Playmobil|Star Wars|Marvel';
+
+/**
+ * Commerces utiles sur place : courses (supermarché, épicerie), boulangerie, pharmacie. Ce ne sont PAS
+ * des activités : aucun thème, jamais dans les suggestions ; l'écran les range à part (« Sur place »).
+ */
+export const DAILY_GROUPS = ['groceries', 'bakery', 'pharmacy'] as const;
+export type DailyGroup = (typeof DAILY_GROUPS)[number];
+export const DAILY_KINDS = ['supermarket', 'grocery', 'bakery', 'pharmacy'] as const satisfies readonly PlaceKind[];
+export type DailyKind = (typeof DAILY_KINDS)[number];
+const DAILY_GROUP_OF: Readonly<Record<DailyKind, DailyGroup>> = {
+  supermarket: 'groceries',
+  grocery: 'groceries',
+  bakery: 'bakery',
+  pharmacy: 'pharmacy',
+};
+/** Étiquettes d'OpenStreetMap de chaque famille (`shop=chemist` est une parapharmacie : pas une pharmacie). */
+export const DAILY_FILTERS: Readonly<Record<DailyGroup, readonly string[]>> = {
+  groceries: ['["shop"~"^(supermarket|convenience)$"]'],
+  bakery: ['["shop"="bakery"]'],
+  pharmacy: ['["amenity"="pharmacy"]'],
+};
+/** On cherche jusqu'à 15 km du lieu où l'on dort. */
+export const DAILY_RADIUS_KM = 15;
+
+export function isDailyKind(kind: PlaceKind): kind is DailyKind {
+  return (DAILY_KINDS as readonly PlaceKind[]).includes(kind);
+}
+
+/** Famille d'un commerce utile (`null` pour tout autre lieu). */
+export function dailyGroupOf(kind: PlaceKind): DailyGroup | null {
+  return isDailyKind(kind) ? DAILY_GROUP_OF[kind] : null;
+}
+
+function dailyKind(tags: Record<string, string>): DailyKind | null {
+  if (tags.shop === 'supermarket') return 'supermarket';
+  if (tags.shop === 'convenience') return 'grocery';
+  if (tags.shop === 'bakery') return 'bakery';
+  if (tags.amenity === 'pharmacy') return 'pharmacy';
+  return null;
+}
+
+/** À partir de combien de places une salle de sport ou une patinoire compte comme une salle de MATCH. */
+const VENUE_MIN_CAPACITY = 1000;
+const VENUE_HALLS = ['sports_centre', 'sports_hall', 'ice_rink'];
+/**
+ * Stades et grandes salles où l'on vient VOIR du sport. Deux familles pour la demande : ceux qu'on
+ * reconnaît (fiche Wikidata ou nombre de places écrit), puis les autres stades nommés.
+ */
+export const VENUE_FILTERS = {
+  known: [
+    '["leisure"="stadium"]["wikidata"]',
+    '["leisure"="stadium"]["capacity"]',
+    `["leisure"~"^(${VENUE_HALLS.join('|')})$"]["capacity"~"^[0-9]{4,6}$"]`,
+  ],
+  other: ['["leisure"="stadium"]'],
+} as const;
+
+function isVenue(tags: Record<string, string>): boolean {
+  if (tags.leisure === 'stadium') return true;
+  return VENUE_HALLS.includes(tags.leisure ?? '') && (capacityFromOsm(tags.capacity) ?? 0) >= VENUE_MIN_CAPACITY;
+}
 
 /** « (around:3000,41.89021,12.49223) » : le cercle de recherche, 25 km au plus. */
 function aroundClause(center: GeoPoint, radiusKm: number): string {
@@ -461,34 +559,116 @@ export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 1
 }
 
 /**
+ * Familles de lieux du « catalogue du séjour » (`src/domain/tripCatalog.ts`) : les mêmes étiquettes
+ * que les recherches à la main, rangées par famille pour que chacune ait sa place dans la réponse.
+ * Mémoriaux et lieux de culte : seulement ceux qui ont une fiche Wikidata (sinon chaque plaque et
+ * chaque chapelle d'une grande ville passeraient devant les musées).
+ */
+export const CATALOG_FILTERS = {
+  sights: [
+    '["tourism"~"^(museum|attraction|viewpoint|gallery)$"]',
+    '["historic"~"^(monument|castle|ruins|archaeological_site|city_gate|fort)$"]',
+    '["historic"="memorial"]["wikidata"]',
+    '["amenity"="place_of_worship"]["wikidata"]',
+    '["amenity"~"^(theatre|marketplace)$"]',
+  ],
+  gardens: ['["leisure"~"^(park|garden)$"]'],
+  water: [
+    '["leisure"~"^(beach_resort|swimming_area|marina)$"]',
+    '["natural"="beach"]',
+    '["natural"="water"]["water"~"^(lake|reservoir)$"]',
+    `["sport"~"^(${WATER_SPORTS.join('|')})$"]`,
+    '["shop"~"^(scuba_diving|water_sports)$"]',
+    '["amenity"~"^(boat_rental|dive_centre)$"]',
+  ],
+  funParks: ['["tourism"~"^(theme_park|zoo|aquarium)$"]', '["leisure"="water_park"]'],
+  food: ['["amenity"~"^(restaurant|cafe|bar|pub|ice_cream|fast_food)$"]'],
+  gyms: ['["leisure"="fitness_centre"]'],
+  leisure: [
+    `["leisure"~"^(${Object.keys(LEISURE_TAGS)
+      .filter((tag) => tag !== 'fitness_centre')
+      .join('|')})$"]`,
+    `["amenity"~"^(${BATH_AMENITIES.join('|')})$"]`,
+    `["shop"~"^(${FAN_SHOPS.join('|')})$"]`,
+    `["shop"]["brand"~"${THEMED_BRANDS_QUERY}",i]`,
+    `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
+  ],
+  snow: SNOW_FILTERS,
+} as const;
+
+/** Une famille dans une demande : ses étiquettes, son rayon, sa limite. */
+export interface OverpassBlock {
+  filters: readonly string[];
+  radiusKm: number;
+  limit: number;
+  /** Éléments sans nom acceptés (une boulangerie sans nom reste utile). */
+  unnamed?: boolean;
+}
+
+/**
+ * Plusieurs familles dans UNE demande, chacune avec son rayon et sa limite : elles ne se prennent
+ * pas la place les unes aux autres, et le serveur n'est sollicité qu'une fois.
+ */
+export function overpassBlocksQuery(center: GeoPoint, blocks: readonly OverpassBlock[]): string {
+  const body = blocks
+    .map((block) => {
+      const around = aroundClause(center, block.radiusKm);
+      const named = block.unnamed ? '' : '["name"]';
+      const parts = block.filters.flatMap((filter) => [`node${filter}${named}${around};`, `way${filter}${named}${around};`]);
+      return `(${parts.join('')});out center ${Math.max(1, Math.round(block.limit))};`;
+    })
+    .join('');
+  return `[out:json][timeout:25];${body}`;
+}
+
+/**
  * Seconde requête, À PART : bowlings, mini-golfs, escape games, salles d'arcade, golfs, spas et
  * hammams, boutiques à thème, salles de sport. Séparée de la première pour que ces lieux ne prennent
  * pas la place des monuments et des restaurants (la réponse est limitée), et pour qu'un souci ici ne
  * casse jamais la recherche principale.
  */
-export function buildLeisureQuery(center: GeoPoint, radiusKm: number, limit = 120): string {
+export function buildLeisureQuery(center: GeoPoint, radiusKm: number, options: { limit?: number; snow?: boolean } = {}): string {
   const filters = [
     `["leisure"~"^(${Object.keys(LEISURE_TAGS).join('|')})$"]`,
     `["amenity"~"^(${BATH_AMENITIES.join('|')})$"]`,
     `["shop"~"^(${FAN_SHOPS.join('|')})$"]`,
     `["shop"]["brand"~"${THEMED_BRANDS_QUERY}",i]`,
     `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
+    // Station de ski ou voyage « Ski » : loueurs, écoles et pistes de luge en plus.
+    ...(options.snow ? SNOW_FILTERS : []),
   ];
-  return overpassQuery(filters, aroundClause(center, radiusKm), limit);
+  return overpassQuery(filters, aroundClause(center, radiusKm), options.limit ?? 120);
 }
 
-/** Lieux de deux recherches réunis : sans doublon d'identifiant ni de « nom + genre ». */
+/** En dessous, deux lieux de même nom et de même genre sont le MÊME lieu (un point et son bâtiment). */
+const SAME_PLACE_METERS = 150;
+
+/**
+ * Écarte les doublons au fil de l'eau : même identifiant, ou même nom et même genre AU MÊME ENDROIT.
+ * Deux magasins d'une même enseigne dans deux rues restent deux lieux.
+ */
+function placeDeduper(): (place: Pick<Place, 'id' | 'name' | 'kind' | 'latitude' | 'longitude'>) => boolean {
+  const ids = new Set<string>();
+  const byName = new Map<string, GeoPoint[]>();
+  return (place) => {
+    if (ids.has(place.id)) return false;
+    const label = normalizeSearch(place.name);
+    if (label) {
+      const key = `${label}|${place.kind}`;
+      const points = byName.get(key) ?? [];
+      if (points.some((point) => haversineMeters(point, place) < SAME_PLACE_METERS)) return false;
+      points.push({ latitude: place.latitude, longitude: place.longitude });
+      byName.set(key, points);
+    }
+    ids.add(place.id);
+    return true;
+  };
+}
+
+/** Lieux de deux recherches réunis : sans doublon d'identifiant ni de « nom + genre » au même endroit. */
 export function mergePlaces(first: readonly Place[], second: readonly Place[]): Place[] {
-  const seen = new Set<string>();
-  const merged: Place[] = [];
-  for (const place of [...first, ...second]) {
-    const same = `${normalizeSearch(place.name)}|${place.kind}`;
-    if (seen.has(place.id) || seen.has(same)) continue;
-    seen.add(place.id);
-    seen.add(same);
-    merged.push(place);
-  }
-  return merged;
+  const fresh = placeDeduper();
+  return [...first, ...second].filter((place) => fresh(place));
 }
 
 /** Élément d'une réponse Overpass (seuls les champs utilisés). */
@@ -517,6 +697,12 @@ function leisureKind(tags: Record<string, string>): LeisureKind | null {
   const { leisure, amenity, shop } = tags;
   if (leisure && Object.prototype.hasOwnProperty.call(LEISURE_TAGS, leisure)) return LEISURE_TAGS[leisure];
   if (amenity && BATH_AMENITIES.includes(amenity)) return 'spa';
+  // Neige : seulement ce que les étiquettes disent (jamais deviné d'après le nom).
+  if (amenity === 'ski_school') return 'skiSchool';
+  if (amenity === 'ski_rental' || shop === 'ski') return 'skiShop';
+  if (shop === 'sports' && /ski/.test(tags.sport ?? '')) return 'skiShop';
+  if (shop === 'rental' && /ski/.test(tags.rental ?? '')) return 'skiShop';
+  if (tags['piste:type'] === 'sled') return 'sledRun';
   if (!shop) return null;
   if (FAN_SHOPS.includes(shop)) return 'themedShop';
   const label = ` ${normalizeSearch(`${tags.brand ?? ''} ${tags['name:fr'] ?? ''} ${tags.name ?? ''}`)} `;
@@ -624,29 +810,93 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   spa: 120,
   themedShop: 45,
   gym: 75,
+  iceRink: 90,
+  skiShop: 30,
+  skiSchool: 120,
+  sledRun: 90,
+  stadium: 150,
+  supermarket: 30,
+  grocery: 15,
+  bakery: 10,
+  pharmacy: 15,
 };
 
-/** Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste. */
-export function placesFromOverpass(json: unknown): Place[] {
+/**
+ * Façon de lire une réponse : `places` (lieux à visiter, restaurants, loisirs), `daily` (commerces
+ * utiles : supermarché, épicerie, boulangerie, pharmacie) ou `venues` (stades et salles de match).
+ * Le même élément n'a pas le même rôle selon la demande : une boulangerie-café est un café dans les
+ * idées de sortie, une boulangerie dans « Sur place ».
+ */
+export type OsmMode = 'places' | 'daily' | 'venues';
+
+function kindFor(tags: Record<string, string>, mode: OsmMode): { kind: PlaceKind; themes: InterestTheme[] } | null {
+  if (mode === 'daily') {
+    const kind = dailyKind(tags);
+    return kind ? { kind, themes: [] } : null;
+  }
+  if (mode === 'venues') return isVenue(tags) ? { kind: 'stadium', themes: ['sport'] } : null;
+  return osmKind(tags);
+}
+
+/** Téléphone tel qu'OpenStreetMap l'écrit (le premier s'il y en a plusieurs), ou `null`. */
+function phoneOf(tags: Record<string, string>): string | null {
+  const raw = (tags.phone ?? tags['contact:phone'] ?? '').split(';')[0].trim();
+  return /^\+?[0-9][0-9 ().-]{5,22}$/.test(raw) ? raw : null;
+}
+
+/**
+ * Site web sûr à ouvrir : https seulement (un « http:// » ou un nom de domaine seul est réécrit en
+ * https), sans identifiant ni espace, 200 caractères au plus. `null` sinon.
+ */
+export function safeWebsite(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  let raw = value.split(';')[0].trim();
+  if (!raw || raw.length > 200 || /\s/.test(raw)) return null;
+  if (/^http:\/\//i.test(raw)) raw = `https://${raw.slice(7)}`;
+  else if (!/^https:\/\//i.test(raw)) {
+    if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/.*)?$/i.test(raw)) return null;
+    raw = `https://${raw}`;
+  }
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || !url.hostname.includes('.')) return null;
+  return url.toString();
+}
+
+/** « Rue du Lac 12, Annecy » : ce qu'OpenStreetMap donne de l'adresse, sans rien compléter. */
+function addressOf(tags: Record<string, string>): string {
+  const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
+  const city = (tags['addr:city'] ?? '').trim();
+  return [street, city].filter(Boolean).join(', ').slice(0, 120);
+}
+
+/**
+ * Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste.
+ * Un commerce utile sans nom est gardé (son enseigne sert de nom, sinon l'écran écrit son genre).
+ */
+export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Place[] {
   const elements = (json as { elements?: unknown })?.elements;
   if (!Array.isArray(elements)) return [];
-  const seen = new Set<string>();
+  const fresh = placeDeduper();
   const places: Place[] = [];
   for (const raw of elements as OverpassElement[]) {
     const tags = raw?.tags ?? {};
-    const name = (tags['name:fr'] || tags.name || '').trim();
+    const brand = brandOf(tags);
+    const name = (tags['name:fr'] || tags.name || (mode === 'daily' ? (brand ?? '') : '')).trim().slice(0, 80);
     const latitude = raw?.lat ?? raw?.center?.lat;
     const longitude = raw?.lon ?? raw?.center?.lon;
-    if (!name || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;
-    const kind = osmKind(tags);
+    if ((!name && mode !== 'daily') || !isValidLatitude(latitude) || !isValidLongitude(longitude)) continue;
+    const kind = kindFor(tags, mode);
     if (!kind) continue;
     const id = `osm:${raw.type}/${raw.id}`;
     // Un même lieu nommé deux fois (nœud et bâtiment) : on garde le premier.
-    const dedupe = `${normalizeSearch(name)}|${kind.kind}`;
-    if (seen.has(id) || seen.has(dedupe)) continue;
-    seen.add(id);
-    seen.add(dedupe);
-    const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
+    if (!fresh({ id, name, kind: kind.kind, latitude, longitude })) continue;
+    const phone = phoneOf(tags);
+    const website = safeWebsite(tags.website ?? tags['contact:website']);
     places.push({
       id,
       city: null,
@@ -660,8 +910,11 @@ export function placesFromOverpass(json: unknown): Place[] {
       priceNote: '',
       hours: (tags.opening_hours ?? '').slice(0, 120),
       description: '',
-      address: street,
-      brand: brandOf(tags),
+      address: addressOf(tags),
+      brand,
+      ...(phone ? { phone } : {}),
+      ...(website ? { website } : {}),
+      ...(mode === 'venues' ? { sports: sportsFromOsm(tags.sport), capacity: capacityFromOsm(tags.capacity) } : {}),
       escaleStars: null,
       bookingAdvised: false,
       source: 'osm',

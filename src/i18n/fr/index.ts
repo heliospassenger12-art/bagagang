@@ -34,6 +34,7 @@ import { wishes } from './wishes';
 import { globe } from './globe';
 import { roadtrip } from './roadtrip';
 import { inspiration } from './inspiration';
+import { stay } from './stay';
 
 /** Dictionnaire français : une section par fonctionnalité. */
 export const fr = {
@@ -73,4 +74,5 @@ export const fr = {
   globe,
   roadtrip,
   inspiration,
+  stay,
 } as const;

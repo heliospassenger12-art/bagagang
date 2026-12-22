@@ -50,6 +50,9 @@ export const partners = {
     brandsTitle: 'Les enseignes',
     brands:
       'Bowlings, spas, salles de sport ou boutiques à thème viennent d’OpenStreetMap, avec leur enseigne quand elle y est écrite. Aucune enseigne ne paie pour apparaître, ni pour passer devant une autre.',
+    dailyTitle: 'Commerces, stades, matchs',
+    daily:
+      'Supermarchés, boulangeries, pharmacies, stades et salles viennent d’OpenStreetMap : les commerces du plus proche au plus loin, les stades du plus grand au plus petit. Personne ne paie pour y figurer. « Matchs à voir » ouvre des recherches web neutres ; l’app n’invente aucun match.',
     photographers: 'Photographes partenaires :',
     photographerA11y: 'Ouvrir la page de {name}',
     currentTitle: 'Aujourd’hui',
@@ -57,7 +60,7 @@ export const partners = {
     currentSome: 'Partenaires actuels : {names}.',
     privacyTitle: 'Vos données',
     privacy:
-      'Aucune donnée personnelle n’est vendue ni transmise aux partenaires. Un lien de réservation ne contient que le nom du lieu et la ville, et rien ne part tant que vous ne l’avez pas touché.',
+      'Aucune donnée personnelle n’est vendue ni transmise aux partenaires. Un lien de réservation ne contient que le nom du lieu et la ville, et rien ne part tant que vous ne l’avez pas touché. Le catalogue du séjour se télécharge tout seul depuis OpenStreetMap : seuls partent le centre de la ville et votre logement arrondi à 1 km environ (à couper dans Réglages).',
     contactTitle: 'Vous êtes un lieu ou une entreprise ?',
     contact:
       'Un lieu peut demander à devenir partenaire. La mise en avant se fait par contrat écrit, avec facture, pour une durée définie.',

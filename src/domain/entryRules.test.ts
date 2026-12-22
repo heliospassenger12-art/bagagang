@@ -1,5 +1,5 @@
 import { DESTINATIONS, DESTINATION_COUNTRIES } from '@/data/destinations';
-import { ENTRY_RULES, ENTRY_RULES_CHECKED_ON } from '@/data/entryRules';
+import { ENTRY_ADVICE_SITE, ENTRY_RULES, ENTRY_RULES_CHECKED_ON, ENTRY_RULES_PENDING } from '@/data/entryRules';
 
 import { destinationCountry, entryInfoFor, entryInfoForCountry, needsAuthorization } from './entryRules';
 
@@ -33,9 +33,13 @@ describe('papiers d’entrée', () => {
 
   it('couvre chaque pays connu hors France, avec des liens officiels', () => {
     for (const code of Object.keys(DESTINATION_COUNTRIES)) {
+      // Un pays a sa règle relevée, ou il est noté « pas encore relevé » : jamais les deux, jamais aucun.
       if (code === 'FR') expect(ENTRY_RULES[code]).toBeUndefined();
-      else expect(ENTRY_RULES[code]).toBeDefined();
+      else expect([code, Boolean(ENTRY_RULES[code]) !== ENTRY_RULES_PENDING.includes(code)]).toEqual([code, true]);
     }
+    for (const code of ENTRY_RULES_PENDING) expect(DESTINATION_COUNTRIES[code]).toBeDefined();
+    expect(new Set(ENTRY_RULES_PENDING).size).toBe(ENTRY_RULES_PENDING.length);
+    expect(OFFICIAL.some((prefix) => ENTRY_ADVICE_SITE.startsWith(prefix))).toBe(true);
     for (const [code, rule] of Object.entries(ENTRY_RULES)) {
       expect(DESTINATION_COUNTRIES[code]).toBeDefined();
       for (const url of [rule.source, rule.authorization?.url].filter((u): u is string => Boolean(u))) {

@@ -23,6 +23,7 @@ import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/
 import { forgetAccountOnReset } from './account';
 import { cancelSimulatedReplies } from './chat';
 import { clearOsmCache } from './discoverOsm';
+import { clearTripCatalog } from './tripCatalog';
 import { ServiceError } from './errors';
 import { deleteAllFiles } from './files';
 import { cancelAllReminders } from './notifications';
@@ -238,6 +239,7 @@ export async function resetApp(): Promise<void> {
   session.reset();
   // Recherches gardées en mémoire (lieux proches, photos) : elles disent où la personne est allée.
   clearOsmCache();
+  clearTripCatalog();
   clearPlacePhotoCache();
   await deleteAllFiles();
   // Écriture immédiate : si l'app est fermée juste après, les données ne doivent pas réapparaître.

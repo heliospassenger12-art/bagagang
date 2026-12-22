@@ -6,8 +6,14 @@ import {
   balancedPicks,
   brandsOf,
   buildLeisureQuery,
+  SNOW_KINDS,
   buildOverpassQuery,
+  CATALOG_FILTERS,
   closestDuration,
+  DAILY_FILTERS,
+  DAILY_GROUPS,
+  dailyGroupOf,
+  isDailyKind,
   hasBrand,
   LEISURE_KINDS,
   mergePlaces,
@@ -16,7 +22,10 @@ import {
   matchCity,
   nextMealStart,
   osmCacheKey,
+  overpassBlocksQuery,
   placesFromOverpass,
+  safeWebsite,
+  VENUE_FILTERS,
   FUN_PARK_KINDS,
   rankPlaces,
   scorePlace,
@@ -310,6 +319,46 @@ describe('OpenStreetMap', () => {
     expect(buildOverpassQuery(COLISEE, 3)).not.toContain('fitness_centre');
   });
 
+  it('neige : patinoire partout ; loueurs, écoles de ski et luge seulement si on les demande', () => {
+    const snow = buildLeisureQuery(COLISEE, 3, { snow: true });
+    for (const tag of ['ice_rink', 'ski_rental|ski_school', '["shop"="ski"]', '["shop"="sports"]["sport"~"ski"]', '["piste:type"="sled"]']) {
+      expect(snow).toContain(tag);
+    }
+    // Sans station ni voyage « Ski » : la patinoire reste un loisir, pas les magasins de sport.
+    const plain = buildLeisureQuery(COLISEE, 3);
+    expect(plain).toContain('ice_rink');
+    expect(plain).not.toContain('ski_school');
+    expect(plain).not.toContain('piste:type');
+    expect(buildLeisureQuery(COLISEE, 3, { snow: true, limit: 40 }).endsWith('out center 40;')).toBe(true);
+
+    const at = { lat: 45.3, lon: 6.58 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Patinoire du Village', leisure: 'ice_rink' } },
+        { type: 'node', id: 2, ...at, tags: { name: 'Skis du Front de Neige', shop: 'ski' } },
+        { type: 'node', id: 3, ...at, tags: { name: 'Location des Cimes', amenity: 'ski_rental', brand: 'Skiset' } },
+        { type: 'node', id: 4, ...at, tags: { name: 'Sport des Pistes', shop: 'sports', sport: 'skiing;snowboard' } },
+        { type: 'node', id: 5, ...at, tags: { name: 'Loueur du Télécabine', shop: 'rental', rental: 'ski' } },
+        { type: 'node', id: 6, ...at, tags: { name: 'École des Flocons', amenity: 'ski_school' } },
+        { type: 'way', id: 7, center: at, tags: { name: 'Luge des Marmottes', 'piste:type': 'sled' } },
+        { type: 'node', id: 8, ...at, tags: { name: 'Sport du Stade', shop: 'sports', sport: 'soccer' } },
+        { type: 'way', id: 9, center: at, tags: { name: 'Piste des Écureuils', 'piste:type': 'downhill' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Patinoire du Village']).toMatchObject({ kind: 'iceRink', themes: ['snow', 'family'] });
+    expect(byName['Skis du Front de Neige']).toMatchObject({ kind: 'skiShop', themes: ['snow'] });
+    expect(byName['Location des Cimes']).toMatchObject({ kind: 'skiShop', brand: 'Skiset' });
+    expect(byName['Sport des Pistes'].kind).toBe('skiShop');
+    expect(byName['Loueur du Télécabine'].kind).toBe('skiShop');
+    expect(byName['École des Flocons']).toMatchObject({ kind: 'skiSchool', themes: ['snow'] });
+    expect(byName['Luge des Marmottes']).toMatchObject({ kind: 'sledRun', themes: ['snow', 'family'] });
+    // Un magasin de foot et une piste de ski alpin ne sont pas des activités à proposer ici.
+    expect(byName['Sport du Stade']).toBeUndefined();
+    expect(byName['Piste des Écureuils']).toBeUndefined();
+    for (const place of places) expect(SNOW_KINDS).toContain(place.kind);
+  });
+
   it('enseignes : comptées sans accents ni majuscules, la plus fréquente d’abord', () => {
     const gyms = [{ brand: 'Basic-Fit' }, { brand: 'Salle Exemple' }, { brand: 'basic fit' }, { brand: null }, {}];
     expect(brandsOf(gyms)).toEqual([
@@ -348,6 +397,104 @@ describe('OpenStreetMap', () => {
 
   it('clé de cache arrondie', () => {
     expect(osmCacheKey({ latitude: 45.7641, longitude: 4.8357 }, 3)).toBe('45.76,4.84,3');
+  });
+});
+
+describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une demande', () => {
+  it('une demande par famille, chacune avec son rayon et sa limite', () => {
+    const query = overpassBlocksQuery(COLISEE, [
+      { filters: CATALOG_FILTERS.gardens, radiusKm: 4, limit: 80 },
+      { filters: DAILY_FILTERS.bakery, radiusKm: 1, limit: 40, unnamed: true },
+    ]);
+    expect(query.startsWith('[out:json][timeout:25];(')).toBe(true);
+    // Deux blocs, deux « out » : une famille ne prend pas la place de l'autre.
+    expect(query.match(/out center/g)).toHaveLength(2);
+    expect(query).toContain('node["leisure"~"^(park|garden)$"]["name"](around:4000,41.89020,12.49220);');
+    expect(query).toContain(');out center 80;(');
+    // Commerce utile : pas besoin de nom.
+    expect(query).toContain('node["shop"="bakery"](around:1000,41.89020,12.49220);');
+    expect(query).toContain('way["shop"="bakery"](around:1000,41.89020,12.49220);');
+    expect(query.endsWith('out center 40;')).toBe(true);
+    // Jamais plus de 25 km, même si on en demande 80.
+    expect(overpassBlocksQuery(COLISEE, [{ filters: DAILY_FILTERS.pharmacy, radiusKm: 80, limit: 5 }])).toContain('(around:25000,');
+  });
+
+  it('commerces utiles : supermarché, épicerie, boulangerie, pharmacie ; sans nom acceptés ; jamais des activités', () => {
+    const json = {
+      elements: [
+        { type: 'node', id: 1, lat: 45.9, lon: 6.12, tags: { shop: 'supermarket', name: 'Carrefour Market', brand: 'Carrefour Market', opening_hours: 'Mo-Sa 08:30-20:00', phone: '+33 4 50 00 00 00', website: 'http://www.exemple.fr/magasin', 'addr:street': 'Rue du Lac', 'addr:housenumber': '12', 'addr:city': 'Annecy' } },
+        { type: 'node', id: 2, lat: 45.901, lon: 6.121, tags: { shop: 'convenience', name: 'Épicerie du Port' } },
+        // Boulangerie sans nom : gardée (l'écran écrira « Boulangerie »).
+        { type: 'way', id: 3, center: { lat: 45.902, lon: 6.122 }, tags: { shop: 'bakery' } },
+        // Sans nom mais avec une enseigne : l'enseigne sert de nom.
+        { type: 'node', id: 4, lat: 45.903, lon: 6.123, tags: { shop: 'bakery', brand: 'Paul' } },
+        { type: 'node', id: 5, lat: 45.904, lon: 6.124, tags: { amenity: 'pharmacy', name: 'Pharmacie du Lac', 'contact:phone': '04 50 11 22 33;04 50 11 22 34' } },
+        // Deux magasins de la même enseigne dans deux rues : deux lieux.
+        { type: 'node', id: 6, lat: 45.92, lon: 6.14, tags: { shop: 'supermarket', name: 'Carrefour Market' } },
+        // Parapharmacie, restaurant : pas des commerces utiles.
+        { type: 'node', id: 7, lat: 45.9, lon: 6.12, tags: { shop: 'chemist', name: 'Parashop' } },
+        { type: 'node', id: 8, lat: 45.9, lon: 6.12, tags: { amenity: 'restaurant', name: 'Chez Lise' } },
+      ],
+    };
+    const places = placesFromOverpass(json, 'daily');
+    expect(places.map((place) => [place.name, place.kind])).toEqual([
+      ['Carrefour Market', 'supermarket'],
+      ['Épicerie du Port', 'grocery'],
+      ['', 'bakery'],
+      ['Paul', 'bakery'],
+      ['Pharmacie du Lac', 'pharmacy'],
+      ['Carrefour Market', 'supermarket'],
+    ]);
+    const market = places[0];
+    expect(market.address).toBe('Rue du Lac 12, Annecy');
+    expect(market.hours).toBe('Mo-Sa 08:30-20:00');
+    expect(market.phone).toBe('+33 4 50 00 00 00');
+    // Un site en « http » est ouvert en https, jamais autrement.
+    expect(market.website).toBe('https://www.exemple.fr/magasin');
+    // Plusieurs numéros : le premier, tel qu'il est écrit.
+    expect(places[4].phone).toBe('04 50 11 22 33');
+    expect(places.every((place) => place.themes.length === 0 && isDailyKind(place.kind))).toBe(true);
+    expect(DAILY_GROUPS.map((group) => places.filter((place) => dailyGroupOf(place.kind) === group).length)).toEqual([3, 2, 1]);
+    // La même réponse lue comme des idées de sortie : aucun commerce utile n'y entre.
+    expect(placesFromOverpass(json).map((place) => place.name)).toEqual(['Chez Lise']);
+    expect(dailyGroupOf('museum')).toBeNull();
+  });
+
+  it('site web : https seulement, rien de douteux', () => {
+    expect(safeWebsite('https://exemple.fr/a')).toBe('https://exemple.fr/a');
+    expect(safeWebsite('exemple.fr')).toBe('https://exemple.fr/');
+    expect(safeWebsite('http://exemple.fr;https://autre.fr')).toBe('https://exemple.fr/');
+    for (const bad of ['javascript:alert(1)', 'ftp://exemple.fr', 'https://moi:secret@exemple.fr', 'un site', 'localhost', '', 42, null]) {
+      expect(safeWebsite(bad)).toBeNull();
+    }
+    expect(safeWebsite(`https://exemple.fr/${'a'.repeat(200)}`)).toBeNull();
+  });
+
+  it('stades et salles : sports et nombre de places écrits, jamais devinés', () => {
+    const json = {
+      elements: [
+        { type: 'way', id: 10, center: { lat: 43.27, lon: 5.396 }, tags: { leisure: 'stadium', name: 'Orange Vélodrome', sport: 'soccer;rugby_union', capacity: '67 394', wikidata: 'Q210071', website: 'https://www.exemple.fr/stade' } },
+        // Grande salle : comptée à partir de 1 000 places écrites.
+        { type: 'way', id: 11, center: { lat: 43.3, lon: 5.4 }, tags: { leisure: 'sports_centre', name: 'Palais des Sports', sport: 'handball;basketball', capacity: '5800' } },
+        // Gymnase de quartier (pas de places écrites) et terrain : pas des salles de match.
+        { type: 'way', id: 12, center: { lat: 43.31, lon: 5.41 }, tags: { leisure: 'sports_centre', name: 'Gymnase Jean-Moulin', sport: 'basketball' } },
+        { type: 'way', id: 13, center: { lat: 43.32, lon: 5.42 }, tags: { leisure: 'pitch', name: 'Terrain A', sport: 'soccer' } },
+        // « hockey » seul : glace ou gazon ? On ne devine pas.
+        { type: 'way', id: 14, center: { lat: 43.33, lon: 5.43 }, tags: { leisure: 'stadium', name: 'Stade du Parc', sport: 'hockey', capacity: 'environ 2000' } },
+      ],
+    };
+    const venues = placesFromOverpass(json, 'venues');
+    expect(venues.map((place) => place.name)).toEqual(['Orange Vélodrome', 'Palais des Sports', 'Stade du Parc']);
+    expect(venues.every((place) => place.kind === 'stadium')).toBe(true);
+    expect(venues[0].sports).toEqual(['football', 'rugby']);
+    expect(venues[0].capacity).toBe(67394);
+    expect(venues[0].wikidata).toBe('Q210071');
+    expect(venues[1].sports).toEqual(['basketball', 'handball']);
+    expect(venues[2].sports).toEqual([]);
+    expect(venues[2].capacity).toBeNull();
+    // Dans les idées de sortie, un stade n'est pas proposé (il a son bloc à lui).
+    expect(placesFromOverpass(json)).toEqual([]);
+    expect(VENUE_FILTERS.known.some((filter) => filter.includes('"capacity"'))).toBe(true);
   });
 });
 

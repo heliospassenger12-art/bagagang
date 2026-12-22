@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
 
-import { DESTINATIONS } from '@/data/destinations';
+import { knownDestination } from '@/data/destinations';
 import { ENTRY_RULES } from '@/data/entryRules';
-import { entryInfoFor, type EntryInfo } from '@/domain/entryRules';
+import { entryInfoForCountry, type EntryInfo } from '@/domain/entryRules';
 
-/** Papiers d'entrée pour la destination du voyage, ou `null` (ville inconnue, France…). */
+/** Papiers d'entrée pour la destination du voyage (ville ou station de ski), ou `null` (inconnue, France…). */
 export function useEntryInfo(destination: string): EntryInfo | null {
-  return useMemo(() => entryInfoFor(destination, DESTINATIONS, ENTRY_RULES), [destination]);
+  return useMemo(() => {
+    const country = knownDestination(destination)?.country;
+    return country ? entryInfoForCountry(country, ENTRY_RULES) : null;
+  }, [destination]);
 }

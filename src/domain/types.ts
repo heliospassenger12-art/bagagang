@@ -570,6 +570,7 @@ export type InterestTheme =
   | 'funParks'
   | 'games'
   | 'fitness'
+  | 'snow'
   | 'wellness'
   | 'photo'
   | 'localCulture';

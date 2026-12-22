@@ -38,6 +38,7 @@ export const INTEREST_THEMES: readonly InterestTheme[] = [
   'games',
   'wellness',
   'fitness',
+  'snow',
 ];
 
 /** Thèmes « manger » : servent à choisir les restaurants proposés après une activité. */

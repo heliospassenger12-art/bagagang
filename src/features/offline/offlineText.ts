@@ -83,6 +83,10 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'places-search', icon: 'compass-outline', title: 'discover.offline.title', hint: 'discover.offline.hint' },
   // Rendez-vous éphémères : « Vérifier les dates » et « Sur le moment » ouvrent une recherche web (le relevé, lui, est embarqué).
   { id: 'live-search', icon: 'flash-outline', title: 'discover.offline.liveTitle', hint: 'discover.offline.liveHint' },
+  // Station de ski : forfaits, plan des pistes, enneigement et logements s'ouvrent sur le web (nom et altitude sont embarqués).
+  { id: 'ski-search', icon: 'snow-outline', title: 'discover.offline.skiTitle', hint: 'discover.offline.skiHint' },
+  // Catalogue du séjour : téléchargé d'avance (OpenStreetMap) ; ce qui est arrivé se lit sans réseau.
+  { id: 'stay-catalog', icon: 'cloud-download-outline', title: 'stay.offline.title', hint: 'stay.offline.hint' },
   // Photos des lieux (Wikimedia Commons) : chargées en ligne ; sans réseau, l'icône du lieu reste.
   { id: 'place-photos', icon: 'image-outline', title: 'discover.offline.photosTitle', hint: 'discover.offline.photosHint' },
   // « Comment se déplacer ici ? » : apps et sites de transport (Uber, BlaBlaCar, métro…), réservations et horaires en ligne.

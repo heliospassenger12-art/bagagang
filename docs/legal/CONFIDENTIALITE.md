@@ -41,14 +41,20 @@ l'iPhone).
 
 ## Services externes utilisés
 
-- **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point. Seuls le point et le rayon sont envoyés.
+- **OpenStreetMap (Overpass)** : pour trouver des lieux autour d'un point (seuls le point et le rayon sont envoyés)
+  et pour le « catalogue du séjour ». Dès qu'un voyage est prévu, l'app télécharge d'avance les lieux, commerces
+  et stades autour de chaque étape, sans que vous ayez à le demander : partent le centre de la ville et, pour les
+  commerces de « Sur place », le point de votre logement **arrondi à 1 km environ**, jamais son adresse. Rien sur
+  vous, sauf l'adresse IP que tout téléchargement révèle. Le catalogue reste sur votre téléphone ; le
+  téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ».
 - **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les
   serveurs d'Anthropic peuvent se trouver hors de l'Union européenne (États-Unis) ; ce transfert est encadré par les
   clauses contractuelles types de la Commission européenne. Évitez d'écrire des informations personnelles dans une envie.
-- **Ticketmaster** (événements locaux) : seulement si vous touchez « Trouver des événements ». Par notre serveur
+- **Ticketmaster** (événements locaux) : seulement si vous touchez « Trouver des événements » ou, dans « Matchs à
+  voir », « Chercher les matchs ». Par notre serveur
   partent un point approximatif de la destination (à environ 1 km près) et les dates du séjour, jamais votre nom,
   votre e-mail ni votre position. Ticketmaster est une société américaine ; « Voir » ouvre son site, soumis à sa
   propre politique de confidentialité.

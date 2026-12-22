@@ -14,9 +14,11 @@ import type { User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { PartnerMention } from '@/features/partners';
+import { capacityLabel, hoursLabel, sportsLabel } from '@/features/stay/stayDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { openBookingLink } from '@/services/booking';
+import { openOfficialLink } from '@/services/officialLinks';
 import { addWish, removeWish } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
@@ -135,6 +137,12 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
     if (!(await openMapLink(url))) toast.show(t('discover.place.directionsFailed'), { tone: 'danger' });
   };
 
+  // Site officiel : seulement celui qu'OpenStreetMap écrit (https), jamais deviné.
+  const website = place.website ?? null;
+  const openWebsite = async () => {
+    if (!website || !(await openOfficialLink(website))) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
+  };
+
   // « Réserver » : lien d'un partenaire signé, sinon recherche neutre ; rien pour un lieu gratuit en plein air.
   const booking = placeBookingLink(place, data.city?.name ?? trip.destination ?? '', PARTNER_PROGRAMS, {
     activities: t('partners.book.searchActivities'),
@@ -150,12 +158,17 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
 
   const infoRows = [
     place.brand ? { icon: 'storefront-outline' as const, label: t('discover.place.brand'), value: place.brand } : null,
+    // Stade ou salle : les sports et la capacité qu'OpenStreetMap écrit (rien d'ajouté).
+    sportsLabel(place) ? { icon: 'trophy-outline' as const, label: t('discover.place.sports'), value: sportsLabel(place) ?? '' } : null,
+    capacityLabel(place) ? { icon: 'people-outline' as const, label: t('discover.place.capacity'), value: capacityLabel(place) ?? '' } : null,
     place.durationMin ? { icon: 'hourglass-outline' as const, label: t('discover.place.duration'), value: durationLabel(place.durationMin) } : null,
-    place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: place.hours } : null,
+    place.hours ? { icon: 'time-outline' as const, label: t('discover.place.hours'), value: hoursLabel(place) ?? place.hours } : null,
     place.price !== null
       ? { icon: 'pricetag-outline' as const, label: t('discover.place.price'), value: place.priceNote ? `${priceLabel(place.price)} · ${place.priceNote}` : priceLabel(place.price) }
       : null,
     place.address ? { icon: 'location-outline' as const, label: t('discover.place.address'), value: place.address } : null,
+    // Téléphone : seulement celui qu'OpenStreetMap écrit.
+    place.phone ? { icon: 'call-outline' as const, label: t('discover.place.phone'), value: place.phone } : null,
     fromPoint
       ? {
           icon: 'walk-outline' as const,
@@ -240,6 +253,17 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
               testID="place-directions"
             />
           </View>
+          {website ? (
+            <Button
+              title={t('discover.place.website')}
+              icon="globe-outline"
+              variant="secondary"
+              onPress={() => void openWebsite()}
+              fullWidth
+              accessibilityLabel={t('discover.place.websiteA11y', { name: place.name })}
+              testID="place-website"
+            />
+          ) : null}
           {booking ? (
             <View style={{ gap: spacing.sm }} testID="place-booking">
               <Button
