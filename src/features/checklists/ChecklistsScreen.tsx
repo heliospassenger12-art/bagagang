@@ -6,6 +6,7 @@ import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { canView } from '@/domain/permissions';
 import type { Checklist } from '@/domain/types';
+import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { Chip, EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, useTheme } from '@/ui';
@@ -86,20 +87,19 @@ function ChecklistsContent({ ctx }: { ctx: TripContext }) {
 
   return (
     <Screen
-      edges={['top']}
       // Sans marge latérale ici : c'est la liste qui la porte, pour ne pas couper l'ombre des cartes.
       padded={false}
-      header={<ScreenHeader title={t('checklists.title')} right={<CurrentUserChip />} />}
-      floating={
+      header={<ScreenHeader title={t('checklists.title')} back={() => goBackOr(`/trip/${tripId}`)} right={<CurrentUserChip />} />}
+      // Page vide : son bouton au centre suffit.
+      floating={lists.length > 0 ? (
         <Fab
           icon="add"
           label={t('checklists.newList')}
           accessibilityLabel={t('checklists.newList')}
           onPress={newList}
-          safeArea={false}
           testID="lists-new"
         />
-      }
+      ) : null}
       testID="lists-screen">
       {lists.length > 0 ? filters : null}
       <SectionList

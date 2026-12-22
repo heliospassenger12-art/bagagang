@@ -1,27 +1,22 @@
-import { orderedTripTiles, type TripTile } from './tripTiles';
+import { tripTileGroups } from './tripTiles';
 
-const ALL: TripTile[] = ['planning', 'tickets', 'discover', 'transport', 'memories'];
-
-describe('raccourcis du voyage selon le moment', () => {
-  it('avant le départ : préparer', () => {
-    expect(orderedTripTiles('upcoming', true).slice(0, 2)).toEqual(['planning', 'tickets']);
-  });
-
-  it('pendant : la journée et les alentours', () => {
-    expect(orderedTripTiles('ongoing', true).slice(0, 3)).toEqual(['planning', 'discover', 'transport']);
-    // Sans « Se déplacer », le suivant remonte.
-    expect(orderedTripTiles('ongoing', false).slice(0, 3)).toEqual(['planning', 'discover', 'tickets']);
+describe('raccourcis de la page Voyage', () => {
+  it('avant et pendant : préparer d’abord', () => {
+    for (const status of ['upcoming', 'ongoing'] as const) {
+      expect(tripTileGroups(status, true).map((group) => group.key)).toEqual(['prepare', 'keep']);
+    }
   });
 
   it('après : les souvenirs d’abord', () => {
-    expect(orderedTripTiles('past', true)[0]).toBe('memories');
+    expect(tripTileGroups('past', true)[0]?.key).toBe('keep');
   });
 
-  it('rien n’est jamais retiré : chaque moment garde tous les raccourcis, une seule fois', () => {
+  it('rien n’est jamais caché ni répété ; seuls les transports dépendent du voyage', () => {
     for (const status of ['upcoming', 'ongoing', 'past'] as const) {
-      expect([...orderedTripTiles(status, true)].sort()).toEqual([...ALL].sort());
-      expect(orderedTripTiles(status, false)).not.toContain('transport');
-      expect(orderedTripTiles(status, false)).toHaveLength(ALL.length - 1);
+      const all = tripTileGroups(status, true).flatMap((group) => group.tiles);
+      expect(new Set(all).size).toBe(8);
+      expect(all).toHaveLength(8);
+      expect(tripTileGroups(status, false).flatMap((group) => group.tiles).sort()).toEqual(all.filter((tile) => tile !== 'transport').sort());
     }
   });
 });

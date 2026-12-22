@@ -1,6 +1,6 @@
-/** Textes de « Découvrir » : activités proches de la vôtre, centres d'intérêt, envies du groupe. */
+/** Textes de « Explorer » : activités proches de la vôtre, centres d'intérêt, envies du groupe. */
 export const discover = {
-  title: 'Découvrir',
+  title: 'Explorer',
   entryA11y: 'Découvrir des activités proches de la vôtre',
   and: 'et',
 
@@ -95,6 +95,21 @@ export const discover = {
     osm: 'Lieu OpenStreetMap · sans note',
   },
 
+  panels: {
+    label: 'Rubriques d’Explorer',
+    ideas: 'Idées',
+    agenda: 'Agenda',
+    practical: 'Pratique',
+    wishes: 'Envies',
+    during: {
+      one: '{count} rendez-vous pendant votre séjour',
+      other: '{count} rendez-vous pendant votre séjour',
+    },
+    agendaEmpty: 'Rien de repéré ici',
+    agendaEmptyHint: 'Ajoutez des dates et une destination connue pour voir les fêtes et festivals.',
+    transport: 'Transports',
+    transportHint: 'Comment se déplacer ici',
+  },
   screen: {
     subtitleCity: '{city} · sélection BagaGang',
     subtitleNoCity: 'Autour de vos étapes',
@@ -161,7 +176,6 @@ export const discover = {
       one: '{count} rendez-vous éphémère',
       other: '{count} rendez-vous éphémères',
     },
-    allYear: 'Toute l’année',
     badge: 'Éphémère',
     kind: {
       celebration: 'Fête',
@@ -263,7 +277,7 @@ export const discover = {
     seeWishes: 'Voir mes envies',
     restart: 'Revoir les idées passées',
     emptyTitle: 'Plus rien à proposer',
-    emptyHint: 'Vous avez vu toutes les idées en photo. La liste complète reste dans « Activités ».',
+    emptyHint: 'Vous avez vu toutes les idées en photo. La liste complète reste dans « Explorer ».',
     full: 'Votre liste d’envies est pleine. Retirez-en une pour continuer.',
   },
   osm: {
@@ -292,7 +306,7 @@ export const discover = {
     illustrationHint: 'Ce n’est pas une photo du lieu, mais de ce qu’on y sert.',
     illustrationA11y: 'Illustration : {dish}. Ce n’est pas une photo du lieu',
     unavailableTitle: 'Lieu introuvable',
-    unavailableMessage: 'Ce lieu n’est plus dans la sélection. Revenez à « Découvrir » pour en choisir un autre.',
+    unavailableMessage: 'Ce lieu n’est plus dans la sélection. Revenez à « Explorer » pour en choisir un autre.',
     back: 'Retour',
     duration: 'Durée conseillée',
     hours: 'Horaires indicatifs',
@@ -369,7 +383,7 @@ export const discover = {
     searchLabel: 'Ajouter un lieu',
     searchPlaceholder: 'Colisée, Panthéon…',
     searchNoResult: 'Aucun lieu de la sélection ne correspond.',
-    searchNoCity: 'Ajoutez des envies depuis la fiche d’un lieu dans « Découvrir ».',
+    searchNoCity: 'Ajoutez des envies depuis la fiche d’un lieu dans « Explorer ».',
     addWish: 'Ajouter {name} à mes envies',
     removeWish: 'Retirer {name} de mes envies',
     shareTitle: 'Qui voit mes goûts ?',
@@ -414,16 +428,16 @@ export const discover = {
   },
 
   settings: {
-    section: 'Découvrir',
+    section: 'Explorer',
     radius: 'Rayon des suggestions',
-    radiusHint: 'Distance autour d’un lieu pour proposer des activités proches. Réglable aussi sur l’écran « Découvrir ».',
+    radiusHint: 'Distance autour d’un lieu pour proposer des activités proches. Réglable aussi sur l’écran « Explorer ».',
   },
 
   offline: {
     photosTitle: 'Photos des lieux (Wikipédia)',
     photosHint: 'Les photos s’affichent avec du réseau. Sans réseau, chaque lieu garde son icône.',
     title: 'Recherche de lieux (OpenStreetMap)',
-    hint: 'Dans « Découvrir », chercher des lieux hors de la sélection BagaGang. Les résultats déjà trouvés restent consultables.',
+    hint: 'Dans « Explorer », chercher des lieux hors de la sélection BagaGang. Les résultats déjà trouvés restent consultables.',
     liveTitle: 'Dates d’une fête, boutiques éphémères, matchs',
     liveHint: '« Vérifier les dates » et « Sur le moment » ouvrent une recherche web. Les fêtes et festivals connus se lisent sans réseau.',
     skiTitle: 'Station de ski : forfaits, pistes, neige',

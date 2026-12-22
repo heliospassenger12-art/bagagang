@@ -227,7 +227,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                     icon="sparkles"
                     onPress={() => {
                       session.setRouteStop(tripId, stop.name);
-                      router.push(`/trip/${tripId}/discover`);
+                      router.dismissTo(`/trip/${tripId}/discover`);
                     }}
                     accessibilityLabel={t('roadtrip.activitiesA11y', { name: stop.name })}
                     testID={`route-activities-${index}`}

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
@@ -30,7 +30,7 @@ function newsHref(kind: NewsKind, tripId: string): string {
  * Ne montre que ce que l'identité affichée a le droit de voir. « Vu » range la carte jusqu'aux
  * prochaines nouveautés. La date de lecture reste sur ce téléphone.
  */
-export function NewsCard({ ctx }: { ctx: TripContext }) {
+export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affiché quand il n'y a rien de neuf. */ fallback?: ReactNode }) {
   const { trip, tripId, me, members } = ctx;
   const { spacing } = useTheme();
   const seenAt = useSession((state) => state.newsSeenByKey?.[`${tripId}:${me.id}`]);
@@ -66,7 +66,7 @@ export function NewsCard({ ctx }: { ctx: TripContext }) {
 
   const usersById = new Map(members.map((member) => [member.id, member]));
   const lines = news.lines.filter((line) => usersById.has(line.authorId));
-  if (lines.length === 0) return null;
+  if (lines.length === 0) return <>{fallback}</>;
 
   return (
     <Card testID="trip-news" style={{ gap: spacing.sm }}>

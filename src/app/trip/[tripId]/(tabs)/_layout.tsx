@@ -3,8 +3,7 @@ import type { ColorValue } from "react-native";
 
 import { TripIdProvider, useTripIdParam } from "@/data/hooks";
 import { useUnreadCount } from "@/features/chat/useUnreadCount";
-import { useListsRemaining } from "@/features/checklists/useListsRemaining";
-import { t, tn } from "@/i18n";
+import { t } from "@/i18n";
 import { hairline, Icon, useSafeInsets, useTheme, type IconName } from "@/ui";
 
 /** Icône d'onglet : pleine quand l'onglet est actif, en contour sinon (habitude iOS). */
@@ -29,8 +28,8 @@ function tabIcon(active: IconName, inactive: IconName) {
 }
 
 /**
- * Les cinq onglets d'un voyage. Chaque fichier voisin (`index`, `lists`,
- * `expenses`, `albums`, `chat`) est le contenu d'un onglet.
+ * Les cinq onglets d'un voyage : Voyage (`index`), Programme (`planning`), Explorer (`discover`),
+ * Dépenses (`expenses`), Groupe (`chat`). Tout le reste s'ouvre depuis la page Voyage.
  */
 export default function TripTabsLayout() {
   const theme = useTheme();
@@ -38,10 +37,8 @@ export default function TripTabsLayout() {
   const tripId = useTripIdParam();
   const { colors } = theme;
 
-  // Pastille de messages non lus sur l'onglet Chat.
+  // Pastille de messages non lus sur l'onglet Groupe.
   const unread = useUnreadCount(tripId);
-  // Pastille de l'onglet Listes : éléments pas encore cochés (disparaît quand tout est fait).
-  const remaining = useListsRemaining(tripId);
 
   return (
     // Un onglet ouvert depuis la barre ne reçoit pas le `tripId` du routeur : on le lui transmet ici.
@@ -57,10 +54,10 @@ export default function TripTabsLayout() {
             borderTopColor: colors.border,
             borderTopWidth: hairline,
             // Hauteur confortable + marge de la barre du bas de l'iPhone (la barre gère elle-même cette marge).
-            height: 58 + insets.bottom,
+            height: 64 + insets.bottom,
           },
           tabBarItemStyle: { paddingTop: 7 },
-          tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
+          tabBarLabelStyle: { fontSize: 11, lineHeight: 15, fontWeight: "600" },
           tabBarBadgeStyle: {
             backgroundColor: colors.accent,
             color: colors.onAccent,
@@ -76,16 +73,17 @@ export default function TripTabsLayout() {
           }}
         />
         <Tabs.Screen
-          name="lists"
+          name="planning"
           options={{
-            title: t("trip.tabs.lists"),
-            tabBarIcon: tabIcon("checkbox", "checkbox-outline"),
-            tabBarBadge:
-              remaining > 0 ? (remaining > 99 ? "99+" : remaining) : undefined,
-            tabBarAccessibilityLabel:
-              remaining > 0
-                ? tn("checklists.tabA11y", remaining)
-                : t("trip.tabs.lists"),
+            title: t("trip.tabs.program"),
+            tabBarIcon: tabIcon("calendar", "calendar-outline"),
+          }}
+        />
+        <Tabs.Screen
+          name="discover"
+          options={{
+            title: t("trip.tabs.explore"),
+            tabBarIcon: tabIcon("compass", "compass-outline"),
           }}
         />
         <Tabs.Screen
@@ -96,16 +94,9 @@ export default function TripTabsLayout() {
           }}
         />
         <Tabs.Screen
-          name="albums"
-          options={{
-            title: t("trip.tabs.albums"),
-            tabBarIcon: tabIcon("images", "images-outline"),
-          }}
-        />
-        <Tabs.Screen
           name="chat"
           options={{
-            title: t("trip.tabs.chat"),
+            title: t("trip.tabs.group"),
             tabBarIcon: tabIcon("chatbubbles", "chatbubbles-outline"),
             tabBarBadge:
               unread > 0 ? (unread > 99 ? "99+" : unread) : undefined,

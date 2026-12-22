@@ -272,7 +272,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       await addDraftToPlanning(tripId, items, forGroup ? GROUP : PRIVATE, me.id);
       haptics.success();
       toast.show(tn('wishes.organizeScreen.addedToast', items.length), { tone: 'success' });
-      router.replace(`/trip/${tripId}/planning`);
+      router.dismissTo(`/trip/${tripId}/planning`);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
@@ -392,7 +392,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                           timezone={trip.timezone}
                           checked={!unchecked.has(slotId(slot))}
                           onToggle={(next) => toggle(slot, next)}
-                          onFindFood={() => router.push(discoverPath(tripId))}
+                          onFindFood={() => router.dismissTo(discoverPath(tripId))}
                           onOpenEvent={(url) => void openLink(url)}
                         />
                       </View>

@@ -8,7 +8,7 @@ import { SegmentedControl, useTheme } from '@/ui';
 export type MemoriesView = 'memories' | 'films' | 'postcards';
 
 const PATHS: Record<MemoriesView, (tripId: ID) => string> = {
-  memories: (tripId) => `/memories?trip=${encodeURIComponent(tripId)}`,
+  memories: (tripId) => `/trip/${tripId}/albums`,
   films: (tripId) => `/trip/${tripId}/montage`,
   postcards: (tripId) => `/trip/${tripId}/postcards`,
 };

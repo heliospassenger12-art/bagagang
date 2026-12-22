@@ -127,7 +127,7 @@ export const albums = {
   transfer: {
     moveTitle: 'Déplacer vers…',
     copyTitle: 'Copier dans…',
-    empty: 'Aucun autre album où ajouter des photos. Créez-en un depuis l’onglet Albums.',
+    empty: 'Aucun autre album où ajouter des photos. Créez-en un depuis « Photos ».',
     moved: { one: '{count} élément déplacé vers « {album} »', other: '{count} éléments déplacés vers « {album} »' },
     copied: { one: '{count} élément copié dans « {album} »', other: '{count} éléments copiés dans « {album} »' },
     moveNeedsAuthor:

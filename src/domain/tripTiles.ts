@@ -1,28 +1,23 @@
 /**
- * Raccourcis de la page d'un voyage, selon le moment : tous sont visibles, et ce qui sert
- * MAINTENANT (avant le départ, pendant, après) passe en premier.
- * Listes, Dépenses, Albums et Chat sont dans la barre d'onglets, toujours visibles.
- * Regroupements : « Programme » = planning + itinéraire (bascule en haut de l'écran) ;
- * « Souvenirs » = photos + films + cartes postales ; les envies sont en tête d'« Activités » ;
- * « Hors ligne » est un encadré en bas de la page du voyage (pas une tuile).
+ * Raccourcis de la page « Voyage », en deux groupes : « Préparer » et « Garder ». Tous sont visibles.
+ * Avant et pendant le voyage, on prépare d'abord ; après, les souvenirs passent devant.
+ * Programme, Explorer, Dépenses et Groupe sont dans la barre d'onglets, jamais répétés ici.
  */
 import type { TripStatus } from './dates';
 
-export type TripTile = 'planning' | 'tickets' | 'discover' | 'transport' | 'memories';
+export type TripTile = 'tickets' | 'lists' | 'transport' | 'papers' | 'photos' | 'films' | 'postcards' | 'offline';
 
-const ORDER: Record<TripStatus, readonly TripTile[]> = {
-  // Avant : on prépare (programme, billets), puis les idées sur place.
-  upcoming: ['planning', 'tickets', 'discover', 'transport', 'memories'],
-  // Pendant : la journée, quoi faire autour, comment s'y rendre.
-  ongoing: ['planning', 'discover', 'transport', 'tickets', 'memories'],
-  // Après : les souvenirs d'abord.
-  past: ['memories', 'planning', 'tickets', 'discover', 'transport'],
-};
+export interface TripTileGroup {
+  key: 'prepare' | 'keep';
+  tiles: TripTile[];
+}
 
-/**
- * Tous les raccourcis, dans l'ordre du moment. `transport` n'apparaît que si le voyage en a besoin
- * (`wantsTransportIdeas`).
- */
-export function orderedTripTiles(status: TripStatus, withTransport: boolean): TripTile[] {
-  return ORDER[status].filter((tile) => withTransport || tile !== 'transport');
+/** `transport` n'apparaît que si le voyage en a besoin (`wantsTransportIdeas`). */
+export function tripTileGroups(status: TripStatus, withTransport: boolean): TripTileGroup[] {
+  const prepare: TripTileGroup = {
+    key: 'prepare',
+    tiles: withTransport ? ['tickets', 'lists', 'transport', 'papers'] : ['tickets', 'lists', 'papers'],
+  };
+  const keep: TripTileGroup = { key: 'keep', tiles: ['photos', 'films', 'postcards', 'offline'] };
+  return status === 'past' ? [keep, prepare] : [prepare, keep];
 }

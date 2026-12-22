@@ -15,7 +15,7 @@ import {
 } from '@/domain/memories';
 import type { Album, ID, User } from '@/domain/types';
 import { firstParam } from '@/features/albums/albumModel';
-import { CurrentUserChip, MemoriesSwitch, SimulationBanner } from '@/features/trip';
+import { CurrentUserChip, SimulationBanner } from '@/features/trip';
 import { t, tn, type TKey } from '@/i18n';
 import { Button, EmptyState, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
 
@@ -268,7 +268,6 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
 
   return (
     <Screen header={header} padded={false} edges={['top']} testID="memories">
-      <MemoriesSwitch tripId={trip.id} value="memories" />
       <ScrollView
         ref={scrollRef}
         showsVerticalScrollIndicator={false}

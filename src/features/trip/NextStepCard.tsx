@@ -92,7 +92,7 @@ export function NextStepCard({ ctx }: { ctx: TripContext }) {
       </View>
       <Button
         title={t(`trip.nextStep.${step}.action`)}
-        variant="primary"
+        variant="accent"
         size="sm"
         onPress={() => router.push(stepHref(step, tripId))}
         accessibilityLabel={`${title}. ${t(`trip.nextStep.${step}.body`)}`}

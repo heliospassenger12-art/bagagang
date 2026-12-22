@@ -9,6 +9,7 @@ import { canView } from '@/domain/permissions';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
 import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip';
+import type { ProgramView } from '@/features/trip/ProgramSwitch';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
@@ -29,7 +30,7 @@ import {
 
 import { AttendeesLine } from './AttendeesLine';
 import { NotificationCard } from './NotificationCard';
-import { capitalize, goBackOr, planEventPath, planningPath } from './planDisplay';
+import { capitalize, planEventPath, planningPath } from './planDisplay';
 import { PlanEventCard } from './PlanEventCard';
 import { buildTimeline, timelineRows, type TimelineRow } from './planModel';
 import { ProgramFilterBar } from './ProgramFilterBar';
@@ -38,14 +39,14 @@ import { SubgroupsSheet } from './SubgroupsSheet';
 import { useNotificationPermission } from './useNotificationPermission';
 
 /** Planning du voyage : les événements visibles par l'identité affichée, jour par jour. */
-export default function PlanningScreen() {
+export default function PlanningScreen({ onView }: { onView: (view: ProgramView) => void }) {
   const ctx = useTripContext();
-  if (!ctx) return <TripUnavailable />;
+  if (!ctx) return <TripUnavailable edges={['top']} />;
   // `key` : le filtre « Mon programme » dépend de l'identité affichée.
-  return <PlanningContent key={ctx.me.id} ctx={ctx} />;
+  return <PlanningContent key={ctx.me.id} ctx={ctx} onView={onView} />;
 }
 
-function PlanningContent({ ctx }: { ctx: TripContext }) {
+function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: ProgramView) => void }) {
   const { tripId, trip, me, usersById } = ctx;
   const { colors, spacing } = useTheme();
   const toast = useToast();
@@ -202,11 +203,11 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
   return (
     <Screen
       padded={false}
+      edges={['top']}
       header={
         <ScreenHeader
           title={t('trip.sections.programTitle')}
           subtitle={trip.name}
-          back={() => goBackOr(`/trip/${tripId}`)}
           right={
             <View style={[styles.headerRight, { gap: spacing.xs }]}>
               <IconButton
@@ -220,9 +221,12 @@ function PlanningContent({ ctx }: { ctx: TripContext }) {
           }
         />
       }
-      floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('planning.list.add')} testID="planning-add" />}
+      // Page vide : son bouton au centre suffit.
+      floating={visible.length > 0 ? (
+        <Fab icon="add" onPress={openNew} accessibilityLabel={t('planning.list.add')} safeArea={false} testID="planning-add" />
+      ) : null}
       testID="planning-screen">
-      <ProgramSwitch tripId={tripId} value="days" />
+      <ProgramSwitch value="days" onChange={onView} />
       {showPrograms ? (
         <ProgramFilterBar
           value={program}

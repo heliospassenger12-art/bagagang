@@ -16,7 +16,7 @@ import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { matchesPath } from '@/features/stay/stayDisplay';
 import { StayShortcuts } from '@/features/stay/StayShortcuts';
 import { useStayCatalog } from '@/features/stay/useStayCatalog';
-import { TripUnavailable } from '@/features/trip';
+import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { WishesEntryCard } from '@/features/wishes/WishesEntryCard';
 import { t, tn } from '@/i18n';
 import { setDiscoverRadius } from '@/services/discover';
@@ -27,6 +27,8 @@ import {
   Chip,
   EmptyState,
   Icon,
+  IconButton,
+  ListRow,
   MoreOptions,
   Screen,
   ScreenHeader,
@@ -51,19 +53,25 @@ import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 
 type ViewMode = 'list' | 'map';
+type Panel = 'ideas' | 'agenda' | 'practical' | 'wishes';
 type ThemeFilter = 'all' | 'group' | InterestTheme;
 
 const PAGE = 15;
 
-const VIEW_OPTIONS: SegmentedOption<ViewMode>[] = [
-  { value: 'list', label: t('discover.screen.viewList'), icon: 'list-outline' },
-  { value: 'map', label: t('discover.screen.viewMap'), icon: 'map-outline' },
+const PANELS: SegmentedOption<Panel>[] = [
+  { value: 'ideas', label: t('discover.panels.ideas') },
+  { value: 'agenda', label: t('discover.panels.agenda') },
+  { value: 'practical', label: t('discover.panels.practical') },
+  { value: 'wishes', label: t('discover.panels.wishes') },
 ];
 
-/** « Découvrir » : activités proches de la vôtre, classées selon les goûts du groupe. */
+/**
+ * Onglet « Explorer », en quatre volets : Idées (lieux classés selon les goûts du groupe), Agenda (fêtes,
+ * festivals, matchs), Pratique (station, courses, transports, catalogue du séjour) et Envies.
+ */
 export function DiscoverScreen() {
   const ctx = useTripContext();
-  if (!ctx) return <TripUnavailable />;
+  if (!ctx) return <TripUnavailable edges={['top']} />;
   // `key` : changer d'identité (« Je suis… ») repart des goûts de la nouvelle personne.
   return <DiscoverContent key={ctx.me.id} ctx={ctx} />;
 }
@@ -121,6 +129,17 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   }, [city, center, centerKnown, placeName, steps, myRow, aroundParam]);
 
   const [anchorKey, setAnchorKey] = useState<string>(aroundParam ?? 'city');
+  const [panel, setPanel] = useState<Panel>('ideas');
+  // L'onglet reste ouvert : « Activités proches de celle-ci » lui arrive par l'adresse, après coup.
+  const [lastAround, setLastAround] = useState(aroundParam);
+  if (aroundParam !== lastAround) {
+    setLastAround(aroundParam);
+    if (aroundParam) {
+      setAnchorKey(aroundParam);
+      setPanel('ideas');
+      setLimit(PAGE);
+    }
+  }
   const anchor = anchors.find((item) => item.key === anchorKey) ?? anchors[0] ?? null;
   // Lieux OpenStreetMap déjà trouvés autour de ce point (gardés sur le téléphone, voir `OsmCard`).
   const osmKey = anchor ? osmCacheKey(anchor, radiusKm) : '';
@@ -197,17 +216,31 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : resort ? resort.name : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
 
-  // Les idées d'abord : « Envies » et « Nos envies communes » viennent après le premier bloc d'idées
-  // (« Un peu pour chacun », sinon les 3 premières suggestions).
   const groupCards = (
     <>
       <WishesEntryCard tripId={tripId} agreement={agreement} myRow={myRow} />
       <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={usersById} />
     </>
   );
-  const headCount = view === 'list' && picks.length === 0 ? 3 : 0;
-  // Des rendez-vous éphémères sont montrés au-dessus : les lieux deviennent « Toute l'année ».
-  const showsSeasonal = view === 'list' && seasonal.during.length > 0;
+  // « Ça vous tente ? » : les idées une par une.
+  const swipeCard =
+    places.length > 0 ? (
+      <Card
+        onPress={() => router.push(`/trip/${tripId}/discover/swipe`)}
+        accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`}
+        testID="discover-swipe">
+        <View style={[styles.budgetRow, { gap: spacing.md }]}>
+          <Icon name="heart" tone="accent" size={28} />
+          <View style={styles.flex}>
+            <Text variant="headline">{t('discover.swipe.entryTitle')}</Text>
+            <Text variant="footnote" tone="secondary">
+              {t('discover.swipe.entryHint')}
+            </Text>
+          </View>
+          <Icon name="chevron-forward" size={18} tone="tertiary" />
+        </View>
+      </Card>
+    ) : null;
   const shown = ranked.slice(0, view === 'map' ? 20 : limit);
   const filterSummary = anchor
     ? [anchor.label, `${radiusKm} km`, filter === 'all' ? t('discover.screen.allThemes') : filter === 'group' ? t('discover.screen.groupThemes') : themeLabel(filter), activeBrand]
@@ -228,47 +261,22 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     />
   );
 
-  return (
-    <Screen scroll header={<ScreenHeader title={t('discover.title')} subtitle={subtitle} back />} testID="discover-screen">
-      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        <StopSwitcher trip={ctx.trip} />
-        {!anchor ? (
+  // --- Idées : les lieux, et rien d'autre ------------------------------------------------------
+  const ideas = anchor ? (
           <>
-            {groupCards}
-          <EmptyState
-            icon="compass-outline"
-            title={t('discover.screen.noCityTitle')}
-            message={`${t('discover.screen.noCityHint')}\n\n${t('discover.screen.noAnchor')}`}
-            testID="discover-no-anchor"
-          />
-          </>
-        ) : (
-          <>
-            {/* --- Catalogue du séjour : tant qu'il se télécharge (« Revenez plus tard… ») ---- */}
-            <CatalogStatus stay={stayCatalog} when="pending" />
-
-            {/* --- Station de ski : ce que l'app en sait, et des recherches pour le reste ---- */}
-            {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
-
-            {/* --- « Ça vous tente ? » : les idées une par une ------------------------------ */}
-            {places.length > 0 ? (
-              <Card onPress={() => router.push(`/trip/${tripId}/discover/swipe`)} accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`} testID="discover-swipe">
-                <View style={[styles.budgetRow, { gap: spacing.md }]}>
-                  <Icon name="heart" tone="accent" size={28} />
-                  <View style={styles.flex}>
-                    <Text variant="headline">{t('discover.swipe.entryTitle')}</Text>
-                    <Text variant="footnote" tone="secondary">
-                      {t('discover.swipe.entryHint')}
-                    </Text>
-                  </View>
-                  <Icon name="chevron-forward" size={18} tone="tertiary" />
-                </View>
+            {view === 'list' ? swipeCard : null}
+            {/* Des rendez-vous tombent pendant le séjour : une ligne qui mène à l'Agenda. */}
+            {view === 'list' && city && seasonal.during.length > 0 ? (
+              <Card padding="none">
+                <ListRow
+                  title={tn('discover.panels.during', seasonal.during.length)}
+                  left={<Icon name="sparkles-outline" tone="accent" />}
+                  onPress={() => setPanel('agenda')}
+                  chevron
+                  testID="discover-to-agenda"
+                />
               </Card>
             ) : null}
-
-            {/* --- Sur place (courses, pain, pharmacie) et matchs : chacun son écran --------- */}
-            <StayShortcuts tripId={tripId} stay={stayCatalog} />
-
             {/* --- Filtres rangés : les idées passent d'abord ------------------------------ */}
             <MoreOptions title={t('discover.screen.filters')} summary={filterSummary} testID="discover-filters">
               <View style={{ gap: spacing.lg }}>
@@ -366,13 +374,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </View>
             </MoreOptions>
 
-            <SegmentedControl options={VIEW_OPTIONS} value={view} onChange={setView} accessibilityLabel={t('discover.screen.viewMap')} testID="discover-view" />
-
-            {/* --- Éphémère : fêtes et festivals qui tombent pendant le séjour ------------------ */}
-            {view === 'list' && city ? (
-              <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} />
-            ) : null}
-
             {/* --- Un peu pour chacun ----------------------------------------------------- */}
             {picks.length > 0 ? (
               <View style={{ gap: spacing.sm }} testID="discover-balanced">
@@ -396,8 +397,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </View>
             ) : null}
 
-            {picks.length > 0 ? groupCards : null}
-
             {/* --- Partenaire (encart séparé, toujours signalé) ---------------------------- */}
             {featured ? (
               <View style={{ gap: spacing.sm }} testID="discover-featured">
@@ -418,7 +417,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             <View style={{ gap: spacing.sm }}>
               <View style={styles.between}>
                 <Text variant="title2" accessibilityRole="header" testID="discover-suggestions-title">
-                  {t(showsSeasonal ? 'discover.seasonal.allYear' : 'discover.screen.suggestions')}
+                  {t('discover.screen.suggestions')}
                 </Text>
                 <Text variant="footnote" tone="secondary" testID="discover-count">
                   {tn('discover.screen.suggestionsCount', ranked.length)}
@@ -442,9 +441,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   testID="discover-map"
                 />
               ) : null}
-              {shown.slice(0, headCount).map(placeCard)}
-              {headCount > 0 ? groupCards : null}
-              {shown.slice(headCount).map((entry, index) => placeCard(entry, index + headCount))}
+              {shown.map(placeCard)}
               {view === 'list' && ranked.length > limit ? (
                 <Button
                   title={tn('discover.screen.moreCount', ranked.length - limit)}
@@ -456,17 +453,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               ) : null}
             </View>
 
-            {/* --- Éphémère : les autres rendez-vous de l'année, rangés --------------------- */}
-            {view === 'list' && city ? (
-              <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} />
-            ) : null}
-
-            {/* --- Ce qui change chaque semaine : une recherche web, rien d'inventé -------- */}
-            {view === 'list' && stay && placeName ? (
-              <LiveSearchCard placeName={placeName} stayStart={stay.start} onMatches={() => router.push(matchesPath(tripId))} />
-            ) : null}
-
-            <CatalogStatus stay={stayCatalog} when="ready" />
+            <CatalogStatus stay={stayCatalog} when="pending" compact />
             <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski'} />
             <Text variant="caption" tone="tertiary" align="center">
               {t('discover.stars.explain')}
@@ -479,7 +466,89 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               testID="discover-rules"
             />
           </>
-        )}
+  ) : (
+    <EmptyState
+      icon="compass-outline"
+      title={t('discover.screen.noCityTitle')}
+      message={`${t('discover.screen.noCityHint')}\n\n${t('discover.screen.noAnchor')}`}
+      testID="discover-no-anchor"
+    />
+  );
+
+  // --- Agenda : ce qui ne dure pas (fêtes, festivals, matchs, boutiques éphémères) --------------
+  const hasAgenda = (city && seasonal.during.length + seasonal.later.length > 0) || (stay && placeName) || stayCatalog.focus;
+  const agenda = hasAgenda ? (
+    <>
+      {city ? <SeasonalEventsBlock mode="during" items={seasonal.during} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
+      <StayShortcuts tripId={tripId} stay={stayCatalog} show="matches" />
+      {/* Ce qui change chaque semaine : une recherche web, rien d'inventé. */}
+      {stay && placeName ? (
+        <LiveSearchCard placeName={placeName} stayStart={stay.start} onMatches={() => router.push(matchesPath(tripId))} />
+      ) : null}
+      {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
+    </>
+  ) : (
+    <EmptyState icon="calendar-outline" title={t('discover.panels.agendaEmpty')} message={t('discover.panels.agendaEmptyHint')} testID="discover-agenda-empty" />
+  );
+
+  // --- Pratique : la vie sur place ---------------------------------------------------------------
+  const practical = (
+    <>
+      {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
+      <StayShortcuts tripId={tripId} stay={stayCatalog} show="daily" />
+      <Card padding="none">
+        <ListRow
+          title={t('discover.panels.transport')}
+          subtitle={t('discover.panels.transportHint')}
+          left={<Icon name="navigate-outline" tone="primary" />}
+          onPress={() => router.push(`/trip/${tripId}/transport`)}
+          chevron
+          testID="discover-transport"
+        />
+      </Card>
+      <CatalogStatus stay={stayCatalog} when="pending" />
+      <CatalogStatus stay={stayCatalog} when="ready" />
+    </>
+  );
+
+  const wishes = (
+    <>
+      {groupCards}
+      {swipeCard}
+    </>
+  );
+
+  return (
+    <Screen
+      scroll
+      scrollKey={panel}
+      edges={['top']}
+      header={
+        <View style={{ paddingBottom: spacing.sm }}>
+          <ScreenHeader
+            title={t('discover.title')}
+            subtitle={subtitle}
+            right={
+              <>
+                {panel === 'ideas' && anchor ? (
+                  <IconButton
+                    icon={view === 'map' ? 'list-outline' : 'map-outline'}
+                    onPress={() => setView(view === 'map' ? 'list' : 'map')}
+                    accessibilityLabel={t(view === 'map' ? 'discover.screen.viewList' : 'discover.screen.viewMap')}
+                    testID="discover-view"
+                  />
+                ) : null}
+                <CurrentUserChip />
+              </>
+            }
+          />
+          <SegmentedControl options={PANELS} value={panel} onChange={setPanel} accessibilityLabel={t('discover.panels.label')} testID="discover-panels" />
+        </View>
+      }
+      testID="discover-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }} testID={`discover-panel-${panel}`}>
+        <StopSwitcher trip={ctx.trip} />
+        {panel === 'ideas' ? ideas : panel === 'agenda' ? agenda : panel === 'practical' ? practical : wishes}
       </View>
     </Screen>
   );

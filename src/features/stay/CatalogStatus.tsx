@@ -15,13 +15,15 @@ export interface CatalogStatusProps {
    * tard… ») ; `ready` : seulement quand tout est sur le téléphone (ligne discrète, « Mettre à jour »).
    */
   when: 'pending' | 'ready';
+  /** Version courte (page Voyage, Idées) : le détail et l'explication sont dans Explorer › Pratique. */
+  compact?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
 const INFO = ['stay.catalog.info1', 'stay.catalog.info2', 'stay.catalog.info3', 'stay.catalog.info4'] as const;
 
 /** Où en est le catalogue du séjour : téléchargement en cours, en attente du réseau, ou prêt. */
-export function CatalogStatus({ stay, when, style }: CatalogStatusProps) {
+export function CatalogStatus({ stay, when, compact = false, style }: CatalogStatusProps) {
   const { colors, radius, spacing } = useTheme();
   // Voyage terminé ou lieu introuvable : rien à télécharger, donc rien à dire.
   if (stay.past || stay.targets.length === 0) return null;
@@ -71,6 +73,33 @@ export function CatalogStatus({ stay, when, style }: CatalogStatusProps) {
       : stay.status === 'error' && !running
         ? t('stay.catalog.error')
         : t('stay.catalog.loading', { done: stay.progress.done, total: stay.progress.total });
+  if (compact) {
+    return (
+      <Card elevated={false} padding="sm" style={style} testID="stay-catalog-compact">
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <Icon name="cloud-download-outline" size={22} tone="primary" />
+          <View style={[styles.flex, { gap: spacing.xs }]}>
+            <Text variant="footnote" tone="secondary">
+              {off || failed ? line : t('stay.catalog.later')}
+            </Text>
+            <ProgressBar
+              value={stay.progress.total > 0 ? stay.progress.done / stay.progress.total : 0}
+              accessibilityLabel={t('stay.catalog.progressA11y', { done: stay.progress.done, total: stay.progress.total })}
+            />
+          </View>
+          {off || failed ? (
+            <IconButton
+              icon={off ? 'cloud-download-outline' : 'refresh'}
+              size="sm"
+              onPress={() => stay.start(false)}
+              accessibilityLabel={off ? t('stay.catalog.start') : t('stay.catalog.retry')}
+              testID="stay-catalog-compact-retry"
+            />
+          ) : null}
+        </View>
+      </Card>
+    );
+  }
   return (
     <Card style={style} testID="stay-catalog-pending">
       <View style={{ gap: spacing.sm }}>

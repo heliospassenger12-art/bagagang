@@ -302,9 +302,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `useLocalSearchParams().tripId` directement. Un onglet ouvert depuis la barre d'onglets ne reçoit PAS les paramètres
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
-- **Découvrir : les idées d'abord.** Les lieux s'ouvrent en haut de l'écran, avec leur photo EN GRAND dans `PlaceCard`
-  (petite vignette sans photo ou en `compact`, sous la carte). « Autour de », rayon, thèmes et budget sont rangés dans
-  « Filtres » (`MoreOptions`, résumé visible). « Envies » et « Nos envies communes » viennent APRÈS le premier bloc d'idées.
+- **Explorer, en quatre volets** (`DiscoverScreen` ; « Activités » / « Découvrir » dans ce document = cet onglet) :
+  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; filtres rangés dans
+  `MoreOptions` ; liste / carte par l'icône en haut), « Agenda » (rendez-vous éphémères, matchs, recherches du moment),
+  « Pratique » (station de ski, « Sur place », transports, catalogue du séjour en détail), « Envies » (les miennes,
+  celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
 
 - **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
   grand (paquet de 20 lieux AVEC photo, tiré une fois à l'ouverture). « J'aime » (glisser à droite ou cœur) = `addWish`
@@ -474,14 +476,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
-  pour VoiceOver. Raccourcis du voyage : une icône et un mot (grille de `TripOverviewScreen`), TOUS visibles (pas de « Plus »),
-  ordonnés selon le moment (avant / pendant / après, `orderedTripTiles` dans `src/domain/tripTiles.ts`), icône pleine
-  colorée (`tileColors`, `src/ui/tileColors.ts`) sous son contour `primary`.
-  Cinq raccourcis seulement (Programme, Billets, Activités, Transports, Souvenirs) : « Programme » = planning ET
-  itinéraire (bascule « Jour par jour » / « Carte », `ProgramSwitch`) ; « Souvenirs » = photos, films et cartes
-  postales (bascule `MemoriesSwitch`) ; bascules par `router.replace` (pas d'écran empilé). Les envies sont en tête
-  d'Activités (`WishesEntryCard` : « Mes envies », « Les envies du groupe », `?show=mine|group`). « Hors ligne » est
-  un encadré en bas de la page du voyage ; sa liste « Ce qui demande du réseau » est rangée sous « Plus d'infos ». Participants : pastilles sur la photo, sous
+  pour VoiceOver. Le voyage a CINQ onglets : Voyage, Programme, Explorer, Dépenses, Groupe (le chat). Tout le
+  reste s'ouvre depuis la page Voyage, dans cet ordre : couverture, UNE carte « À faire maintenant » (`NewsCard`, sinon
+  `NextStepCard`, jamais les deux), puis deux rangées de quatre raccourcis au plus (`TripTiles`, `tripTileGroups`) :
+  « Préparer » (Billets, Listes, Transports, Papiers) et « Garder » (Photos, Films, Cartes, Hors ligne), qui passe
+  devant après le voyage. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
+  onglet ou un volet existant. Icône pleine colorée (`tileColors`) sous son contour `primary`.
+  « Programme » (`src/features/program/ProgramTab.tsx`) = planning ET carte, bascule `ProgramSwitch` dans l'onglet ;
+  `/itinerary` reste un écran à part pour les liens vers une étape. « Souvenirs » = photos, films et cartes postales
+  (`MemoriesSwitch`, par `router.replace`). Depuis un écran ouvert par-dessus, on va vers un onglet avec
+  `router.dismissTo` (jamais `push` : il empilerait une seconde barre d'onglets). Participants : pastilles sur la photo, sous
   les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
   l'appel de groupe reste dans le chat).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),

@@ -304,7 +304,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
 
         {/* --- Activités proches ----------------------------------------------------------------- */}
         <Card
-          onPress={() => router.push(discoverPath(tripId, place.id))}
+          onPress={() => router.dismissTo(discoverPath(tripId, place.id))}
           accessibilityLabel={t('discover.place.nearby')}
           testID="place-nearby">
           <View style={[styles.row, { gap: spacing.md }]}>

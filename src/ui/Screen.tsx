@@ -20,6 +20,8 @@ export interface ScreenProps {
   children?: ReactNode;
   /** Contenu défilant (par défaut `false`). Laisser `false` si l'écran contient déjà une liste. */
   scroll?: boolean;
+  /** Change avec le volet affiché : le défilement repart du haut (l'en-tête, lui, ne bouge pas). */
+  scrollKey?: string;
   /** Marge gauche/droite de 16 pt autour du contenu (par défaut `true`). */
   padded?: boolean;
   /**
@@ -52,6 +54,7 @@ export interface ScreenProps {
 export function Screen({
   children,
   scroll = false,
+  scrollKey,
   padded = true,
   edges = ['top', 'bottom'],
   keyboardAvoiding = false,
@@ -80,6 +83,7 @@ export function Screen({
 
   const body = scroll ? (
     <ScrollView
+        key={scrollKey}
       style={styles.flex}
       contentContainerStyle={[styles.scrollContent, contentPadding, contentContainerStyle]}
       keyboardShouldPersistTaps="handled"

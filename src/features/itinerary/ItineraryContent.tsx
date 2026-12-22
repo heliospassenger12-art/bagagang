@@ -23,11 +23,12 @@ import { concurrentIds, filterProgram, PROGRAM_MINE, type ProgramFilter } from '
 import { hintStepOf, transportHintAfterLast, transportHintBefore } from '@/domain/transport';
 import type { ID } from '@/domain/types';
 import { AttendeesLine } from '@/features/planning/AttendeesLine';
-import { goBackOr, planEventPath } from '@/features/planning/planDisplay';
+import { goBackOr, planEventPath, planningPath } from '@/features/planning/planDisplay';
 import { ProgramFilterBar } from '@/features/planning/ProgramFilterBar';
 import { useSubgroups } from '@/features/planning/subgroupDisplay';
 import { SubgroupsSheet } from '@/features/planning/SubgroupsSheet';
 import { CurrentUserChip, ProgramSwitch } from '@/features/trip';
+import type { ProgramView } from '@/features/trip/ProgramSwitch';
 import { TransportHintLink } from '@/features/transport';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -58,10 +59,6 @@ import { routeMarkers, routeSegments, sameRegion, stepRegion } from './routeMode
 import { StepPointChooser } from './StepPointChooser';
 import { StepRow } from './StepRow';
 
-export interface ItineraryContentProps {
-  ctx: TripContext;
-}
-
 /** Premier paramètre d'adresse lisible (`?day=…`). */
 function param(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value) ?? '';
@@ -74,7 +71,7 @@ function param(value: string | string[] | undefined): string {
  * l'identité affichée a le droit de voir. Numéros, distances, total et zone de carte sont calculés
  * sur ces seules étapes : une étape privée d'un autre participant ne laisse aucune trace.
  */
-export function ItineraryContent({ ctx }: ItineraryContentProps) {
+export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (view: ProgramView) => void }) {
   const { tripId, trip, me, usersById } = ctx;
   const { colors, spacing } = useTheme();
   const { height: windowHeight } = useWindowDimensions();
@@ -210,25 +207,28 @@ export function ItineraryContent({ ctx }: ItineraryContentProps) {
   return (
     <Screen
       padded={false}
+      edges={onView ? ['top'] : undefined}
       header={
         <ScreenHeader
           title={t('trip.sections.programTitle')}
           subtitle={trip.name}
-          back={() => goBackOr(`/trip/${tripId}`)}
+          back={onView ? undefined : () => goBackOr(`/trip/${tripId}`)}
           right={<CurrentUserChip />}
         />
       }
-      floating={
+      // Page vide : son bouton au centre suffit.
+      floating={stepCount > 0 ? (
         <Fab
           icon="add"
           label={t('itinerary.add.fab')}
           onPress={() => addStep(null)}
           accessibilityLabel={t('itinerary.add.fab')}
+          safeArea={!onView}
           testID="itinerary-add"
         />
-      }
+      ) : null}
       testID="itinerary-screen">
-      <ProgramSwitch tripId={tripId} value="map" />
+      <ProgramSwitch value="map" onChange={onView ?? (() => router.dismissTo(planningPath(tripId)))} />
       {showPrograms ? (
         <ProgramFilterBar
           value={program}

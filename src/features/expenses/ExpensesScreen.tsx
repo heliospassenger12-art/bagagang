@@ -131,7 +131,8 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
       edges={['top']}
       padded={false}
       header={<ScreenHeader title={t('expenses.title')} right={<CurrentUserChip />} />}
-      floating={
+      // Page vide : son bouton au centre suffit.
+      floating={isEmpty ? null : (
         <Fab
           icon="add"
           label={t('expenses.add')}
@@ -140,7 +141,7 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
           safeArea={false}
           testID="expenses-add"
         />
-      }
+      )}
       testID="expenses-screen">
       <FlatList
         data={isEmpty ? [] : rows}

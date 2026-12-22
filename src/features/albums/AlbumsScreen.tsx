@@ -6,9 +6,11 @@ import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { canViewMedia } from '@/domain/permissions';
 import type { Album, MediaItem } from '@/domain/types';
-import { CurrentUserChip, TripUnavailable } from '@/features/trip';
+import { memoriesPath } from '@/features/memories/memoriesPaths';
+import { goBackOr } from '@/features/planning/planDisplay';
+import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, useTheme } from '@/ui';
+import { EmptyState, Fab, FAB_CLEARANCE, IconButton, Screen, ScreenHeader, useTheme } from '@/ui';
 
 import { AlbumCard } from './AlbumCard';
 import { groupByAlbum } from './albumModel';
@@ -47,21 +49,38 @@ function AlbumsContent({ ctx }: { ctx: TripContext }) {
 
   return (
     <Screen
-      edges={['top']}
       // Sans marge latérale ici : c'est la grille qui la porte, pour ne pas couper l'ombre des cartes.
       padded={false}
-      header={<ScreenHeader title={t('albums.title')} right={<CurrentUserChip />} />}
-      floating={
+      header={
+        <ScreenHeader
+          title={t('trip.sections.memoriesTitle')}
+          subtitle={trip.name}
+          back={() => goBackOr(`/trip/${tripId}`)}
+          right={
+            <>
+              <IconButton
+                icon="heart-outline"
+                onPress={() => router.push(memoriesPath({ tripId }))}
+                accessibilityLabel={t('trip.sections.memoriesLabel')}
+                testID="albums-memories"
+              />
+              <CurrentUserChip />
+            </>
+          }
+        />
+      }
+      // Page vide : son bouton au centre suffit.
+      floating={albums.length > 0 ? (
         <Fab
           icon="add"
           label={t('albums.newAlbum')}
           accessibilityLabel={t('albums.newAlbum')}
           onPress={newAlbum}
-          safeArea={false}
           testID="albums-new"
         />
-      }
+      ) : null}
       testID="albums-screen">
+      <MemoriesSwitch tripId={tripId} value="memories" />
       <FlatList
         data={albums}
         keyExtractor={(album) => album.id}

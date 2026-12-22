@@ -242,7 +242,7 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
         </View>
 
         <View style={{ gap: spacing.sm }}>
-          <Button title={t('discover.group.seeSuggestions')} icon="compass-outline" onPress={() => router.push(discoverPath(tripId))} fullWidth testID="group-see-suggestions" />
+          <Button title={t('discover.group.seeSuggestions')} icon="compass-outline" onPress={() => router.dismissTo(discoverPath(tripId))} fullWidth testID="group-see-suggestions" />
           <Button title={t('discover.group.editMine')} icon="options-outline" variant="secondary" onPress={() => router.push(interestsPath(tripId))} fullWidth />
         </View>
       </View>

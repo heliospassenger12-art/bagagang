@@ -1,23 +1,12 @@
-import { router } from 'expo-router';
 import { View } from 'react-native';
 
-import type { ID } from '@/domain/types';
 import { t } from '@/i18n';
 import { SegmentedControl, useTheme } from '@/ui';
 
 export type ProgramView = 'days' | 'map';
 
-const PATHS: Record<ProgramView, (tripId: ID) => string> = {
-  days: (tripId) => `/trip/${tripId}/planning`,
-  map: (tripId) => `/trip/${tripId}/itinerary`,
-};
-
-/**
- * « Programme » = planning et itinéraire réunis : une bascule en haut de l'écran passe de
- * l'affichage jour par jour à la carte des trajets (même voyage, même ordre chronologique).
- * `replace` : on change de vue sans empiler d'écran (le retour ramène au voyage).
- */
-export function ProgramSwitch({ tripId, value }: { tripId: ID; value: ProgramView }) {
+/** Une bascule en haut de « Programme » : l'affichage jour par jour, ou la carte des trajets. */
+export function ProgramSwitch({ value, onChange }: { value: ProgramView; onChange: (view: ProgramView) => void }) {
   const { spacing } = useTheme();
   return (
     <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
@@ -28,7 +17,7 @@ export function ProgramSwitch({ tripId, value }: { tripId: ID; value: ProgramVie
         ]}
         value={value}
         onChange={(next) => {
-          if (next !== value) router.replace(PATHS[next](tripId));
+          if (next !== value) onChange(next);
         }}
         accessibilityLabel={t('trip.sections.programLabel')}
         testID="program-switch"

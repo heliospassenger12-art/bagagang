@@ -41,10 +41,10 @@ function Tile({ icon, title, hint, onPress, testID }: TileProps) {
 }
 
 /**
- * Deux raccourcis d'Activités : « Sur place » (courses, boulangerie, pharmacie autour du logement)
- * et « Matchs à voir ». Chacun a son écran, pour que la liste d'idées reste courte.
+ * Raccourcis d'Explorer : « Sur place » (courses, boulangerie, pharmacie autour du logement ; volet
+ * Pratique) ou « Matchs à voir » (volet Agenda). Chacun a son écran.
  */
-export function StayShortcuts({ tripId, stay }: { tripId: ID; stay: StayCatalog }) {
+export function StayShortcuts({ tripId, stay, show }: { tripId: ID; stay: StayCatalog; show: 'daily' | 'matches' }) {
   const { spacing } = useTheme();
   const { focus, daily, area } = stay;
   const dailyCount = useMemo(
@@ -55,7 +55,7 @@ export function StayShortcuts({ tripId, stay }: { tripId: ID; stay: StayCatalog 
   if (!focus) return null;
   return (
     <View style={[styles.row, { gap: spacing.sm }]} testID="stay-shortcuts">
-      {focus.target ? (
+      {show === 'daily' && focus.target ? (
         <Tile
           icon="basket-outline"
           title={t('stay.daily.title')}
@@ -64,6 +64,7 @@ export function StayShortcuts({ tripId, stay }: { tripId: ID; stay: StayCatalog 
           testID="stay-open-daily"
         />
       ) : null}
+      {show === 'matches' ? (
       <Tile
         icon="trophy-outline"
         title={t('stay.matches.title')}
@@ -71,6 +72,7 @@ export function StayShortcuts({ tripId, stay }: { tripId: ID; stay: StayCatalog 
         onPress={() => router.push(matchesPath(tripId))}
         testID="stay-open-matches"
       />
+      ) : null}
     </View>
   );
 }
