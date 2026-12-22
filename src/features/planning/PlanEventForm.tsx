@@ -58,6 +58,10 @@ export interface PlanEventPreset {
   day?: ISODate | null;
   /** Point GPS choisi sur la carte (appui long). */
   point?: GeoPoint | null;
+  /** Titre proposé (« Chez des proches »). */
+  title?: string;
+  /** Dernier jour proposé (un logement dure tout le séjour). */
+  endDay?: ISODate | null;
 }
 
 /**
@@ -66,6 +70,15 @@ export interface PlanEventPreset {
  * jour du voyage (rien si le voyage est terminé et qu'aucun jour n'est demandé). L'heure est celle
  * du voyage, posée telle quelle dans le sélecteur (converti à l'enregistrement).
  */
+/** Fin proposée : le jour demandé, en fin de matinée. */
+function presetEnd(day?: ISODate | null): Date | null {
+  if (!day) return null;
+  const date = parseISODate(day);
+  if (Number.isNaN(date.getTime())) return null;
+  date.setHours(11, 0, 0, 0);
+  return date;
+}
+
 function defaultStart(trip: Trip, events: readonly PlanEvent[], day?: ISODate | null): Date | null {
   if (!day && trip.endDate < todayISO()) return null;
   const slot = firstFreeSlot({ trip, events, day: day || null });
@@ -94,7 +107,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const initialType: PlanEventType = event?.type ?? preset?.type ?? 'flight';
 
   const [type, setType] = useState<PlanEventType>(initialType);
-  const [title, setTitle] = useState(event?.title ?? '');
+  const [title, setTitle] = useState(event?.title ?? preset?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [startTz, setStartTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
   const myProgram = useMyProgram(ctx);
@@ -108,7 +121,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   // Tant que le fuseau d'arrivée n'a pas été choisi à la main, il suit celui du départ.
   const [endTzTouched, setEndTzTouched] = useState(!!event?.endTimezone && event.endTimezone !== event.startTimezone);
   const [end, setEnd] = useState<Date | null>(() =>
-    event?.endsAt ? utcToPickerDate(event.endsAt, event.endTimezone ?? event.startTimezone) : null,
+    event?.endsAt ? utcToPickerDate(event.endsAt, event.endTimezone ?? event.startTimezone) : presetEnd(preset?.endDay),
   );
   const [endError, setEndError] = useState<string | undefined>(undefined);
   const [location, setLocation] = useState(event?.location ?? '');
@@ -344,7 +357,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
             setEndError(undefined);
           }}
           error={startError}
-          helper={!editing && preset?.day && !startTouched ? t('planning.form.startPresetHelper') : undefined}
+          helper={!editing && preset?.day && !preset.title && !startTouched ? t('planning.form.startPresetHelper') : undefined}
           testID="plan-form-start"
         />
 

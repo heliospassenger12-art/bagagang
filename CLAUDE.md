@@ -402,6 +402,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   d'OpenStreetMap traduits mot pour mot (`src/domain/osmHours.ts`), téléphone et site seulement s'ils y sont
   écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
   notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
+- **« Où dormez-vous ? »** (`StayHomeCard`, Explorer › Pratique) : tout le monde ne réserve pas (amis, famille). Sans
+  logement PLACÉ visible, la carte ouvre « Nouvel événement » prérempli (`/planning/new?stay=1` : Hébergement,
+  « Chez des proches », tout le séjour, privé). Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
+  « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
+  recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
 - **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, chacun
   ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
   de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou

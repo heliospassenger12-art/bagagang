@@ -3,6 +3,13 @@
  * utiles (« Sur place ») et « Matchs à voir ».
  */
 export const stay = {
+  /** Logement sans réservation (chez des amis, de la famille). */
+  home: {
+    title: 'Où dormez-vous ?',
+    hint: 'Chez des proches ? Donnez l’adresse : commerces et transports autour.',
+    a11y: 'Où dormez-vous ? Ajouter l’adresse de votre logement, même sans réservation',
+    presetTitle: 'Chez des proches',
+  },
   catalog: {
     title: 'Catalogue du séjour',
     loading: 'Téléchargement… {done} sur {total}',

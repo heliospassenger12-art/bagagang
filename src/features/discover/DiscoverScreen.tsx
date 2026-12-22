@@ -48,6 +48,7 @@ import { PlaceCard } from './PlaceCard';
 import { RadiusPicker } from './RadiusPicker';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import { SkiResortCard } from './SkiResortCard';
+import { StayHomeCard } from '@/features/stay/StayHomeCard';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -495,6 +496,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const practical = (
     <>
       {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
+      <StayHomeCard ctx={ctx} />
       <StayShortcuts tripId={tripId} stay={stayCatalog} show="daily" />
       <Card padding="none">
         <ListRow
