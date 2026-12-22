@@ -1,0 +1,953 @@
+{
+ "key": "tenerife",
+ "name": "Tenerife",
+ "aliases": [
+  "tenerife"
+ ],
+ "tz": "Atlantic/Canary",
+ "center": [
+  28.2686,
+  -16.6056
+ ],
+ "wikidata": "Q40846",
+ "radiusKm": 50,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q38954",
+   "name": "Teide",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.2728,
+   "lon": -16.6423,
+   "langs": 103,
+   "stars": 5,
+   "type": "volcan | teide",
+   "wikidataDescription": "volcan à Tenerife, îles Canaries, Espagne",
+   "frwiki": "Teide",
+   "image": "Roque Cinchado und Teide (Zuschnitt).jpg",
+   "description": "Le Teide (en espagnol el Teide) est un stratovolcan situé sur l'île de Tenerife, dans l'archipel des îles Canaries, à l'ouest des côtes de l'Afrique du Nord.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q34562",
+   "name": "Cathédrale de La Laguna",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.489,
+   "lon": -16.3164,
+   "langs": 40,
+   "stars": 3,
+   "type": "cathédrale de la laguna",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de La Laguna",
+   "image": "La Laguna 2022 - main facade.jpg",
+   "description": "La cathédrale de Notre-Dame des Remèdes (Catedral de Nuestra Señora de los Remedios en espagnol), également connue sous le nom cathédrale de La Laguna (Catedral de La Laguna en espagnol) est la cathédrale catholique de l'île de Tenerife, avec une belle…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q34485",
+   "name": "Basilique de la Candelaria",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.35123,
+   "lon": -16.3707,
+   "langs": 32,
+   "stars": 3,
+   "type": "basilique de la candelaria",
+   "wikidataDescription": "",
+   "frwiki": "Basilique de la Candelaria",
+   "image": "Basílica de Nuestra Señora de la Candelaria, Candelaria, Tenerife, España, 2012-12-12, DD 02.jpg",
+   "description": "La Basilique et le Royale Sanctuaire Marial de Notre-Dame de la Candelaria (Basílica y Real Santuario Mariano de Nuestra Señora de la Candelaria en espagnol), également connue sous le nom Basilique de la Candelaria (Basílica de la Candelaria en espagnol)…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1870391",
+   "name": "Loro Parque",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 28.40838,
+   "lon": -16.56424,
+   "langs": 22,
+   "stars": 2,
+   "type": "parc zoologique espagnol | loro parque",
+   "wikidataDescription": "parc zoologique espagnol",
+   "frwiki": "Loro Parque",
+   "image": "Bâtiments loro parque.jpg",
+   "description": "Le Loro Parque (en espagnol le parc perroquet) est un parc zoologique situé dans l'archipel espagnol des Canaries, sur l'île de Tenerife, à la périphérie de Puerto de la Cruz.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q599116",
+   "name": "Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.46444,
+   "lon": -16.24889,
+   "langs": 19,
+   "stars": 2,
+   "type": "église espagnole | église notre-dame-de-la-conception de santa cruz de tenerife",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife",
+   "image": "Iglesia de Nuestra Señora de la Concepción, Santa Cruz de Tenerife, España, 2012-12-15, DD 06.jpg",
+   "description": "L’église Notre-Dame-de-la-Conception (espagnol : iglesia de Nuestra Señora de la Concepción) est l'église principale de la ville de Santa Cruz de Tenerife dans les îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q63368",
+   "name": "Sanctuaire royal du Santísimo Cristo de La Laguna",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.49361,
+   "lon": -16.3125,
+   "langs": 18,
+   "stars": 2,
+   "type": "église espagnole | sanctuaire royal du santísimo cristo de la laguna",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Sanctuaire royal du Santísimo Cristo de La Laguna",
+   "image": "La Laguna BW 1.JPG",
+   "description": "Le sanctuaire royal du Santísimo Cristo de La Laguna est une église de la ville de San Cristóbal de La Laguna à Tenerife dans les îles Canaries (Espagne). L'église fut construite en 1580 par ordre d'Alonso Fernández de Lugo (conquérant de l'île).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1042740",
+   "name": "Château de San Andrés",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.50489,
+   "lon": -16.1909,
+   "langs": 17,
+   "stars": 2,
+   "type": "château fort espagnol | château de san andrés",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Château de San Andrés",
+   "image": "Castillo o Torre de San Andrés.jpg",
+   "description": "Le château de San Andrés, en espagnol Castillo de San Andrés, est une ancienne forteresse militaire située dans le village de San Andrés, dans la municipalité de Santa Cruz de Tenerife (Îles Canaries, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1451968",
+   "name": "Musée de la Nature et de l'Homme",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 28.4639,
+   "lon": -16.2495,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée espagnol | musée de la nature et de l'homme",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée de la Nature et de l'Homme",
+   "image": "Fachada del Museo de la Naturaleza y el Hombre, Santa Cruz de Tenerife.JPG",
+   "description": "Le Musée de la Nature et de l'Homme (MNH, Museo de la Naturaleza y el Hombre en espagnol), inauguré au milieu des années 1990, est un projet d'exposition qui appartient à l'« Organisme autonome des musées et centres du Cabildo de Tenerife », dont le siège…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2013047",
+   "name": "Observatoire du Teide",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.3,
+   "lon": -16.50972,
+   "langs": 15,
+   "stars": 2,
+   "type": "observatoire astronomique des îles canaries | observatoire du teide",
+   "wikidataDescription": "Observatoire astronomique des îles Canaries, Espagne",
+   "frwiki": "Observatoire du Teide",
+   "image": "Obs 1.jpg",
+   "description": "L'observatoire du Teide (Observatorio del Teide en espagnol) est un observatoire astronomique situé sur le Teide, sur l'île de Tenerife (îles Canaries), et géré par l'Institut d'astrophysique des Canaries.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2414727",
+   "name": "Plage de Las Teresitas",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 28.50944,
+   "lon": -16.18528,
+   "langs": 15,
+   "stars": 2,
+   "type": "plage de las teresitas",
+   "wikidataDescription": "",
+   "frwiki": "Plage de Las Teresitas",
+   "image": "Playa de Las Teresitas en Santa Cruz.jpg",
+   "description": "La plage de Las Teresitas, en espagnol playa de Las Teresitas, est une plage de la municipalité de Santa Cruz de Tenerife, sur l'île de Tenerife (îles Canaries, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1024943",
+   "name": "Église de la Concepción",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.49042,
+   "lon": -16.32028,
+   "langs": 15,
+   "stars": 2,
+   "type": "église espagnole | église de la concepción",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Église de la Concepción (San Cristóbal de La Laguna)",
+   "image": "Torre de la Concepción. La Laguna, Tenerife. España, Spain.jpg",
+   "description": "L'église Nuestra Señora de la Concepción (Église Notre-Dame de la Concepción) est une église de la ville de San Cristóbal de La Laguna à Tenerife dans les îles Canaries (Espagne). Elle fut la première paroisse créée à Tenerife.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1843206",
+   "name": "Siam Park",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.07176,
+   "lon": -16.72657,
+   "langs": 14,
+   "stars": 2,
+   "type": "parc aquatique | siam park",
+   "wikidataDescription": "parc aquatique situé à Tenerife",
+   "frwiki": "Siam Park",
+   "image": "Siam-Park-Logo.jpg",
+   "description": "Siam Park est un parc aquatique situé à Tenerife dans les îles Canaries, en Espagne. Le parc est axé sur un thème d'inspiration thaïlandaise. Il est la propriété de l'homme d'affaires allemand Wolfgang Kiessling.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1454573",
+   "name": "Temple maçonnique de Santa Cruz de Tenerife",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.46877,
+   "lon": -16.25276,
+   "langs": 14,
+   "stars": 2,
+   "type": "temple maçonnique de santa cruz de tenerife",
+   "wikidataDescription": "",
+   "frwiki": "Temple maçonnique de Santa Cruz de Tenerife",
+   "image": "Santacruzmasontemple03.jpg",
+   "description": "Le temple maçonnique de Santa Cruz de Tenerife (Templo Masónico de Santa Cruz de Tenerife) est un bâtiment situé dans la ville de Santa Cruz de Tenerife dans les Îles Canaries en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2073408",
+   "name": "Château de San Juan Bautista",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.45542,
+   "lon": -16.25239,
+   "langs": 13,
+   "stars": 2,
+   "type": "château fort espagnol | château de san juan bautista",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Château de San Juan Bautista",
+   "image": "Castillo de San Juan Bautista-Santa Cruz de Tenerife.jpg",
+   "description": "Le château de San Juan Bautista, en espagnol Castillo de San Juan Bautista, aussi appelé Château Noir, est une ancienne forteresse militaire située dans la ville de Santa Cruz de Tenerife (îles Canaries, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1143245",
+   "name": "Cueva del Viento",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.34358,
+   "lon": -16.69857,
+   "langs": 12,
+   "stars": 2,
+   "type": "grotte | cueva del viento",
+   "wikidataDescription": "grotte en Espagne",
+   "frwiki": "Cueva del Viento",
+   "image": "At Cueva del Viento 2023 023.jpg",
+   "description": "La cueva del Viento (« grotte du Vent » en français) forme avec la cueva del Sobrado et quelques autres entrées connexes, le plus grand tube volcanique de l’Union européenne et considéré comme le 6e plus grandes cavités dans la lave après les cinq situés à…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1772649",
+   "name": "Place d'Espagne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.46701,
+   "lon": -16.24733,
+   "langs": 12,
+   "stars": 2,
+   "type": "place de tenerife | place d'espagne",
+   "wikidataDescription": "place de Tenerife, Espagne",
+   "frwiki": "Place d'Espagne (Santa Cruz de Tenerife)",
+   "image": "Plaza de España(Santa Cruz de Tenerife).jpg",
+   "description": "La place d'Espagne (espagnol : Plaza de España) est la plus grande place des îles Canaries, et est située dans le centre de la ville de Santa Cruz de Tenerife, en Espagne, à quelques mètres au nord de l'auditorium de Tenerife, et elle est la plaque…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5757552",
+   "name": "Château de San Felipe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.41417,
+   "lon": -16.55833,
+   "langs": 9,
+   "stars": 2,
+   "type": "château de san felipe",
+   "wikidataDescription": "",
+   "frwiki": "Château de San Felipe (Puerto de la Cruz)",
+   "image": "Castillo San Felipe, Puerto de la Cruz, Tenerife, España, 2012-12-13, DD 02.jpg",
+   "description": "Le château de San Felipe, en espagnol Castillo de San Felipe, est une ancienne forteresse militaire située dans la municipalité de Puerto de la Cruz (Tenerife, îles Canaries, Espagne). Le château est l'un des quatre anciens forts qui défendaient la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3198233",
+   "name": "Château de San Miguel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.37306,
+   "lon": -16.76611,
+   "langs": 8,
+   "stars": 2,
+   "type": "château de san miguel",
+   "wikidataDescription": "",
+   "frwiki": "Château de San Miguel (Garachico)",
+   "image": "Gara15.jpg",
+   "description": "Le château de San Miguel, en espagnol Castillo de San Miguel, est une ancienne forteresse militaire située dans le village de Garachico (Tenerife, îles Canaries, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3393454",
+   "name": "Monument naturel du Roque de Garachico",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.3797,
+   "lon": -16.7626,
+   "langs": 8,
+   "stars": 2,
+   "type": "aire protégée | monument naturel du roque de garachico",
+   "wikidataDescription": "aire protégée en Espagne",
+   "frwiki": "Monument naturel du Roque de Garachico",
+   "image": "Tenerife - Roque Garachico 02.jpg",
+   "description": "Le Roque de Garachico est un îlot canarien localisé sur la côte nord de l'île de Tenerife (Canaries, Espagne), appartenant à la commune de Garachico.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2886105",
+   "name": "Musée archéologique de Puerto de la Cruz",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 28.41694,
+   "lon": -16.5525,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée espagnol | musée archéologique de puerto de la cruz",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée archéologique de Puerto de la Cruz",
+   "image": "Archaeological Museum of Puerto de la Cruz 02.jpg",
+   "description": "Le Musée Archéologique de Puerto de la Cruz (espagnol : Museo Arqueológico de Puerto de la Cruz) est un musée archéologique situé dans la ville de Puerto de la Cruz à Tenerife, dans les Îles Canaries, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q177566",
+   "name": "Jardin d'acclimatation de La Orotava",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.41139,
+   "lon": -16.53583,
+   "langs": 7,
+   "stars": 2,
+   "type": "jardin botanique | jardin d'acclimatation de la orotava",
+   "wikidataDescription": "jardin botanique à Puerto de la Cruz sur l'île de Tenerife",
+   "frwiki": "Jardin d'acclimatation de La Orotava",
+   "image": "Botanico 2005.jpg",
+   "description": "Le Jardin d'acclimatation de La Orotava est un jardin botanique situé à Puerto de la Cruz sur l'île de Tenerife dans l'archipel des îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6063121",
+   "name": "Parc naturel de la Corona Forestal",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.25,
+   "lon": -16.53333,
+   "langs": 7,
+   "stars": 2,
+   "type": "parc naturel de la corona forestal",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de la Corona Forestal",
+   "image": "Pinar y Teide.jpg",
+   "description": "Le parc naturel de la Corona Forestal est un parc naturel situé sur l'île de Tenerife, dans les Îles Canaries en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3553152",
+   "name": "Vacuum Tower Telescope",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.30233,
+   "lon": -16.51003,
+   "langs": 7,
+   "stars": 2,
+   "type": "vacuum tower telescope",
+   "wikidataDescription": "",
+   "frwiki": "Vacuum Tower Telescope",
+   "image": "Teide Observatory 2018 005.jpg",
+   "description": "Le Vacuum Tower Telescope est un télescope solaire situé à l'observatoire du Teide, sur l'île de Tenerife. Il est opéré principalement par le Institut Leibniz de physique solaire (KIS). Il est composé de 2 miroirs, dont un miroir primaire de 70 cm de diamètre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4729518",
+   "name": "Église de Tous-les-Saints de Puerto de la Cruz",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.40944,
+   "lon": -16.54833,
+   "langs": 6,
+   "stars": 2,
+   "type": "église | église de tous-les-saints de puerto de la cruz",
+   "wikidataDescription": "église à Puerto de la Cruz en Espagne",
+   "frwiki": "Église de Tous-les-Saints de Puerto de la Cruz",
+   "image": "Puerto IglesiaInglesa 01.jpg",
+   "description": "L’église de Tous-les-Saints (en espagnol : Iglesia Anglicana de Todos los Santos) est une église anglicane située dans la ville de Puerto de la Cruz sur l'île de Tenerife (îles Canaries, Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15809316",
+   "name": "Phare de Punta Abona",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.14806,
+   "lon": -16.42694,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare de punta abona",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta Abona",
+   "image": "Faro de punta abona 2018.JPG",
+   "description": "Le phare de Punta Abona est un phare situé sur la côte sud-est, dans la commune d'Arico et à l'extrémité de Punta Abona, sur l'île de la Tenerife, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3739807",
+   "name": "Phare de Punta del Hidalgo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.57637,
+   "lon": -16.32878,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare de punta del hidalgo",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta del Hidalgo",
+   "image": "PuntaHidalgo Lighthouse.jpg",
+   "description": "Le phare de Punta del Hidalgo est un phare situé sur la commune de San Cristóbal de La Laguna à l'extrémité de Punta del Hidalgo, sur l'île de la Tenerife, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4891034",
+   "name": "Théâtre Guimerá",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 28.46591,
+   "lon": -16.2505,
+   "langs": 5,
+   "stars": 2,
+   "type": "théâtre guimerá",
+   "wikidataDescription": "",
+   "frwiki": "Théâtre Guimerá",
+   "image": "Teatro Guimera.jpg",
+   "description": "Le théâtre Guimerá est un situé dans la ville de Santa Cruz de Tenerife à Tenerife (îles Canaries). Consacré, entre autres fonctions, aux représentations théâtrales, il est le théâtre le plus ancien des Canaries, inauguré en 1851.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q14328",
+   "name": "Santa Cruz de Tenerife",
+   "langs": 110,
+   "why": "type non retenu (capitale des îles canaries | santa cruz de tenerife)"
+  },
+  {
+   "qid": "Q54898",
+   "name": "San Cristóbal de La Laguna",
+   "langs": 79,
+   "why": "type non retenu (ville d'espagne | san cristóbal de la laguna)"
+  },
+  {
+   "qid": "Q715124",
+   "name": "Parc national du Teide",
+   "langs": 57,
+   "why": "type non retenu (parc national de l'espagne | parc national du teide)"
+  },
+  {
+   "qid": "Q487268",
+   "name": "Candelaria",
+   "langs": 54,
+   "why": "type non retenu (commune espagnole | candelaria)"
+  },
+  {
+   "qid": "Q223288",
+   "name": "Collision de l'aéroport de Tenerife",
+   "langs": 51,
+   "why": "type non retenu (accident d'avions le plus meurtrier de l'histoire | collisio)"
+  },
+  {
+   "qid": "Q623549",
+   "name": "Puerto de la Cruz",
+   "langs": 50,
+   "why": "type non retenu (commune de la province de santa cruz de tenerife | puerto de)"
+  },
+  {
+   "qid": "Q353618",
+   "name": "Adeje",
+   "langs": 48,
+   "why": "type non retenu (commune d'espagne | adeje)"
+  },
+  {
+   "qid": "Q698246",
+   "name": "Arona",
+   "langs": 48,
+   "why": "type non retenu (commune espagnole | arona)"
+  },
+  {
+   "qid": "Q572542",
+   "name": "Icod de los Vinos",
+   "langs": 45,
+   "why": "type non retenu (commune de la province de santa cruz de tenerife | icod de l)"
+  },
+  {
+   "qid": "Q920391",
+   "name": "La Orotava",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | la orotava)"
+  },
+  {
+   "qid": "Q612815",
+   "name": "Garachico",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | garachico)"
+  },
+  {
+   "qid": "Q943431",
+   "name": "Granadilla de Abona",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | granadilla de abona)"
+  },
+  {
+   "qid": "Q983433",
+   "name": "Güímar",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | güímar)"
+  },
+  {
+   "qid": "Q677038",
+   "name": "San Miguel de Abona",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | san miguel de abona)"
+  },
+  {
+   "qid": "Q915283",
+   "name": "Santiago del Teide",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | santiago del teide)"
+  },
+  {
+   "qid": "Q624967",
+   "name": "Arafo",
+   "langs": 42,
+   "why": "type non retenu (commune espagnole | arafo)"
+  },
+  {
+   "qid": "Q594961",
+   "name": "Buenavista del Norte",
+   "langs": 42,
+   "why": "type non retenu (commune espagnole | buenavista del norte)"
+  },
+  {
+   "qid": "Q765879",
+   "name": "Guía de Isora",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | guía de isora)"
+  },
+  {
+   "qid": "Q953876",
+   "name": "Los Realejos",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | los realejos)"
+  },
+  {
+   "qid": "Q986364",
+   "name": "San Juan de la Rambla",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | san juan de la rambla)"
+  },
+  {
+   "qid": "Q657738",
+   "name": "Arico",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | arico)"
+  },
+  {
+   "qid": "Q985693",
+   "name": "Vilaflor de Chasna",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | vilaflor de chasna)"
+  },
+  {
+   "qid": "Q983577",
+   "name": "La Matanza de Acentejo",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | la matanza de acentejo)"
+  },
+  {
+   "qid": "Q657800",
+   "name": "Santa Úrsula",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | santa úrsula)"
+  },
+  {
+   "qid": "Q682964",
+   "name": "Los Silos",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | los silos)"
+  },
+  {
+   "qid": "Q944264",
+   "name": "Tacoronte",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | tacoronte)"
+  },
+  {
+   "qid": "Q985603",
+   "name": "Tegueste",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | tegueste)"
+  },
+  {
+   "qid": "Q524431",
+   "name": "Fasnia",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | fasnia)"
+  },
+  {
+   "qid": "Q770882",
+   "name": "El Tanque",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | el tanque)"
+  },
+  {
+   "qid": "Q985601",
+   "name": "La Victoria de Acentejo",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | la victoria de acentejo)"
+  },
+  {
+   "qid": "Q176624",
+   "name": "El Rosario",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | el rosario)"
+  },
+  {
+   "qid": "Q983556",
+   "name": "La Guancha",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | la guancha)"
+  },
+  {
+   "qid": "Q782910",
+   "name": "El Sauzal",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | el sauzal)"
+  },
+  {
+   "qid": "Q821984",
+   "name": "Aéroport de Tenerife-Sud",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant tenerife | aéroport de tenerife-sud)"
+  },
+  {
+   "qid": "Q932514",
+   "name": "Aéroport de Tenerife-Nord",
+   "langs": 35,
+   "why": "type non retenu (aéroport desservant tenerife | aéroport de tenerife-nord)"
+  },
+  {
+   "qid": "Q619588",
+   "name": "Pyramides de Güímar",
+   "langs": 34,
+   "why": "type non retenu (les pyramidesse se trouvent | pyramides de güímar)"
+  },
+  {
+   "qid": "Q2720320",
+   "name": "Los Cristianos",
+   "langs": 21,
+   "why": "type non retenu (localité | los cristianos)"
+  },
+  {
+   "qid": "Q734657",
+   "name": "Torres de Santa Cruz",
+   "langs": 21,
+   "why": "type non retenu (torres de santa cruz)"
+  },
+  {
+   "qid": "Q267946",
+   "name": "Playa de las Américas",
+   "langs": 21,
+   "why": "type non retenu (établissement humain | playa de las américas)"
+  },
+  {
+   "qid": "Q2092383",
+   "name": "Pico Viejo",
+   "langs": 18,
+   "why": "type non retenu (montagne espagnole | pico viejo)"
+  },
+  {
+   "qid": "Q1583495",
+   "name": "Institut d'astrophysique des Canaries",
+   "langs": 15,
+   "why": "type non retenu (institut de recherche espagnol d’astrophysique | institut d')"
+  },
+  {
+   "qid": "Q5213023",
+   "name": "Vol Dan-Air 1008",
+   "langs": 13,
+   "why": "type non retenu (accident aérien mortel | vol dan-air 1008)"
+  },
+  {
+   "qid": "Q1389729",
+   "name": "Roque Cinchado",
+   "langs": 12,
+   "why": "type non retenu (montagne espagnole | roque cinchado)"
+  },
+  {
+   "qid": "Q146082",
+   "name": "Pierre de Zanata",
+   "langs": 12,
+   "why": "type non retenu (pierre de zanata)"
+  },
+  {
+   "qid": "Q543154",
+   "name": "Bataille de Santa Cruz de Tenerife",
+   "langs": 11,
+   "why": "type non retenu (1797 | bataille de santa cruz de tenerife)"
+  },
+  {
+   "qid": "Q108841282",
+   "name": "Tournoi de tennis de Tenerife",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de tenerife)"
+  },
+  {
+   "qid": "Q205081",
+   "name": "El Médano",
+   "langs": 11,
+   "why": "type non retenu (établissement humain | el médano)"
+  },
+  {
+   "qid": "Q5656105",
+   "name": "Vol Spantax 275",
+   "langs": 11,
+   "why": "type non retenu (vol spantax 275)"
+  },
+  {
+   "qid": "Q1012415",
+   "name": "San Andrés",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | san andrés)"
+  },
+  {
+   "qid": "Q1606147",
+   "name": "Téléphérique du Teide",
+   "langs": 10,
+   "why": "type non retenu (téléphérique des îles canaries | téléphérique du teide)"
+  },
+  {
+   "qid": "Q664681",
+   "name": "Centre international de Foires et Congrès de Tenerife",
+   "langs": 9,
+   "why": "type non retenu (bâtiment de la province de santa cruz de ténérife | centre i)"
+  },
+  {
+   "qid": "Q1108053",
+   "name": "Parque García Sanabria",
+   "langs": 9,
+   "why": "type non retenu (parque garcía sanabria)"
+  },
+  {
+   "qid": "Q1486706",
+   "name": "Télescope solaire GREGOR",
+   "langs": 9,
+   "why": "type non retenu (télescope solaire gregor)"
+  },
+  {
+   "qid": "Q5154962",
+   "name": "Télescope OGS",
+   "langs": 8,
+   "why": "type non retenu (télescope ogs)"
+  },
+  {
+   "qid": "Q2998365",
+   "name": "Costa Adeje",
+   "langs": 8,
+   "why": "type non retenu (station balnéaire de l'île de tenerife | costa adeje)"
+  },
+  {
+   "qid": "Q2348698",
+   "name": "Very Small Array",
+   "langs": 8,
+   "why": "type non retenu (radiotélescope | very small array)"
+  },
+  {
+   "qid": "Q5494685",
+   "name": "Montaña de Guajara",
+   "langs": 8,
+   "why": "type non retenu (montagne espagnole | montaña de guajara)"
+  },
+  {
+   "qid": "Q2073174",
+   "name": "Château de San Cristóbal",
+   "langs": 8,
+   "why": "doublon de Place d'Espagne"
+  },
+  {
+   "qid": "Q2053265",
+   "name": "Église Saint-François-d'Assise de Santa Cruz de Tenerife",
+   "langs": 8,
+   "why": "doublon de Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife"
+  },
+  {
+   "qid": "Q1325495",
+   "name": "Bataille de Santa Cruz de Tenerife",
+   "langs": 7,
+   "why": "type non retenu (bataille navale | bataille de santa cruz de tenerife)"
+  },
+  {
+   "qid": "Q2822632",
+   "name": "Acantilados de Los Gigantes",
+   "langs": 7,
+   "why": "type non retenu (montagne espagnole | acantilados de los gigantes)"
+  },
+  {
+   "qid": "Q489443",
+   "name": "Réserve naturelle spéciale du ravin de l'Enfer",
+   "langs": 7,
+   "why": "type non retenu (réserve naturelle spéciale du ravin de l'enfer)"
+  },
+  {
+   "qid": "Q3739802",
+   "name": "Phare de Puerto de la Cruz",
+   "langs": 7,
+   "why": "doublon de Musée archéologique de Puerto de la Cruz"
+  },
+  {
+   "qid": "Q938339",
+   "name": "Place de la Patronne-des-Canaries",
+   "langs": 7,
+   "why": "doublon de Place d'Espagne"
+  },
+  {
+   "qid": "Q15281644",
+   "name": "Roques de García",
+   "langs": 6,
+   "why": "type non retenu (les roques de garcía sont des formations rocheuses d'espagne)"
+  },
+  {
+   "qid": "Q3565234",
+   "name": "Musée municipal des Beaux-Arts de Santa Cruz de Tenerife",
+   "langs": 6,
+   "why": "doublon de Temple maçonnique de Santa Cruz de Tenerife"
+  },
+  {
+   "qid": "Q3906569",
+   "name": "Place du Christ-de-La-Laguna",
+   "langs": 6,
+   "why": "doublon de Sanctuaire royal du Santísimo Cristo de La Laguna"
+  },
+  {
+   "qid": "Q15838107",
+   "name": "Palacio Insular de Tenerife",
+   "langs": 5,
+   "why": "type non retenu (siège de l'administration de l'île de tenerife | palacio ins)"
+  }
+ ]
+}

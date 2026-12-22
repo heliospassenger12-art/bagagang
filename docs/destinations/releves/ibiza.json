@@ -1,0 +1,316 @@
+{
+ "key": "ibiza",
+ "name": "Ibiza",
+ "aliases": [
+  "ibiza",
+  "eivissa"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  38.98,
+  1.43
+ ],
+ "wikidata": "Q52631",
+ "radiusKm": 25,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2942557",
+   "name": "Cathédrale d'Ibiza",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.90667,
+   "lon": 1.43667,
+   "langs": 15,
+   "stars": 2,
+   "type": "cathédrale d'ibiza",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale d'Ibiza",
+   "image": "20230717 164928 Cathedral in Eivissa (Ibiza).jpg",
+   "description": "La cathédrale de la Vierge des Neiges est le principal édifice catholique de la ville d'Ibiza et le siège du diocèse d'Ibiza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2274441",
+   "name": "Parc naturel de Ses Salines",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 38.80756,
+   "lon": 1.41687,
+   "langs": 10,
+   "stars": 2,
+   "type": "espace naturel protégé espagnol | parc naturel de ses salines",
+   "wikidataDescription": "espace naturel protégé espagnol",
+   "frwiki": "Parc naturel de Ses Salines",
+   "image": "Ibiza ses salines2327.jpg",
+   "description": "Le parc naturel de Ses Salines d'Ibiza et de Formentera (en catalan Parc natural de ses Salines) est un espace naturel protégé des Îles Baléares en Espagne. Il comporte une partie terrestre sur les deux îles et une partie marine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18357537",
+   "name": "Ushuaïa Ibiza Beach Hotel",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 38.88507,
+   "lon": 1.40521,
+   "langs": 9,
+   "stars": 2,
+   "type": "marque appartenant | ushuaïa ibiza beach hotel",
+   "wikidataDescription": "marque appartenant au groupe Palladium Hotel Group",
+   "frwiki": "Ushuaïa Ibiza Beach Hotel",
+   "image": "Martin Garrix DJing at Ushuaïa Ibiza 2024-07-18.jpg",
+   "description": "Ushuaïa Ibiza Beach Hotel est une marque appartenant au groupe Palladium Hotel Group, lui-même plus connu sous son ancienne dénomination de « Fiesta Hotel Group ». Celle-ci décline des hôtels-discothèques, dont principalement celui sur l'île d'Ibiza.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1822057",
+   "name": "Site archéologique de Sa Caleta",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.86778,
+   "lon": 1.32972,
+   "langs": 8,
+   "stars": 2,
+   "type": "établissement humain | site archéologique de sa caleta",
+   "wikidataDescription": "établissement humain, Ibiza, Ibiza, Îles Baléares, Espagne",
+   "frwiki": "Site archéologique de Sa Caleta",
+   "image": "Phoenician Settlement remains, Sa Caleta, Ibiza 28 May 2012 (2).JPG",
+   "description": "Le site archéologique de Sa Caleta désigne des vestiges situés sur un promontoire rocheux à Sa Caleta, à environ dix kilomètres à l'ouest de la ville d'Ibiza, dans les îles Baléares, en Espagne. Les Phéniciens ont établi une colonie vers environ 650 av.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4890409",
+   "name": "Sa Caleta",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 38.86889,
+   "lon": 1.33472,
+   "langs": 5,
+   "stars": 2,
+   "type": "plage | sa caleta",
+   "wikidataDescription": "plage en Espagne",
+   "frwiki": "Sa Caleta",
+   "image": "Cala Sa Caleta.JPG",
+   "description": "Sa Caleta est une baie et plage de la municipalité de Sant Josep de sa Talaia, dans le sud de l'ile d'Ibiza, dans les îles Baléares, en Espagne. Le site archéologique de Sa Caleta y est situé.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18345859",
+   "name": "Phare de Punta Moscater",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.1177,
+   "lon": 1.53321,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare de punta moscater",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta Moscater",
+   "image": "Lighthouse portinatx eivissa 2003 05.jpg",
+   "description": "Le Phare de Punta Moscater est un phare situé proche de Sant Joan de Labritja sur la côte nord de l'île d'Ibiza, dans l'archipel des Îles Baléares (Espagne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q473914",
+   "name": "Ibiza",
+   "langs": 60,
+   "why": "type non retenu (municipalité et capitale de l'île d'ibiza | ibiza)"
+  },
+  {
+   "qid": "Q734805",
+   "name": "Sant Antoni de Portmany",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | sant antoni de portmany)"
+  },
+  {
+   "qid": "Q983465",
+   "name": "Santa Eulària des Riu",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | santa eulària des riu)"
+  },
+  {
+   "qid": "Q983635",
+   "name": "Sant Josep de sa Talaia",
+   "langs": 39,
+   "why": "type non retenu (municipalité espagnole | sant josep de sa talaia)"
+  },
+  {
+   "qid": "Q983628",
+   "name": "Sant Joan de Labritja",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | sant joan de labritja)"
+  },
+  {
+   "qid": "Q1431549",
+   "name": "Aéroport d'Ibiza",
+   "langs": 34,
+   "why": "type non retenu (aéroport | aéroport d'ibiza)"
+  },
+  {
+   "qid": "Q940354",
+   "name": "Œuf de Colomb",
+   "langs": 29,
+   "why": "type non retenu (expression utilisée pour qualifier une idée simple mais ingé)"
+  },
+  {
+   "qid": "Q572570",
+   "name": "Café del Mar",
+   "langs": 20,
+   "why": "type non retenu (bar | café del mar)"
+  },
+  {
+   "qid": "Q783573",
+   "name": "Es Vedrà",
+   "langs": 17,
+   "why": "type non retenu (île espagnole | es vedrà)"
+  },
+  {
+   "qid": "Q202968",
+   "name": "S'Espalmador",
+   "langs": 16,
+   "why": "type non retenu (île | s'espalmador)"
+  },
+  {
+   "qid": "Q1600902",
+   "name": "Vol Iberia 602",
+   "langs": 14,
+   "why": "type non retenu (vol iberia 602)"
+  },
+  {
+   "qid": "Q648438",
+   "name": "Sa Talaiassa",
+   "langs": 13,
+   "why": "type non retenu (sommet | sa talaiassa)"
+  },
+  {
+   "qid": "Q94725",
+   "name": "Tagomago",
+   "langs": 11,
+   "why": "type non retenu (île espagnole | tagomago)"
+  },
+  {
+   "qid": "Q647869",
+   "name": "Sa Conillera",
+   "langs": 11,
+   "why": "type non retenu (île des baléares | sa conillera)"
+  },
+  {
+   "qid": "Q1427302",
+   "name": "Space",
+   "langs": 9,
+   "why": "type non retenu (boite de nuit d'ibiza | space)"
+  },
+  {
+   "qid": "Q1651578",
+   "name": "San Rafael",
+   "langs": 9,
+   "why": "type non retenu (localité espagnole | san rafael)"
+  },
+  {
+   "qid": "Q2111195",
+   "name": "Privilege Ibiza",
+   "langs": 8,
+   "why": "type non retenu (privilege ibiza)"
+  },
+  {
+   "qid": "Q7202401",
+   "name": "Platja d'en Bossa",
+   "langs": 8,
+   "why": "type non retenu (platja d'en bossa)"
+  },
+  {
+   "qid": "Q5998714",
+   "name": "Illa des Bosc",
+   "langs": 7,
+   "why": "type non retenu (île espagnole | illa des bosc)"
+  },
+  {
+   "qid": "Q20106702",
+   "name": "Illa de s'Espart",
+   "langs": 7,
+   "why": "type non retenu (île espagnole | illa de s'espart)"
+  },
+  {
+   "qid": "Q978979",
+   "name": "Santa Gertrudis de Fruitera",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | santa gertrudis de fruitera)"
+  },
+  {
+   "qid": "Q3346918",
+   "name": "Nécropole punique de Puig des Molins",
+   "langs": 6,
+   "why": "type non retenu (nécropole punique de puig des molins)"
+  },
+  {
+   "qid": "Q7419102",
+   "name": "San Miguel de Balansat",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | san miguel de balansat)"
+  },
+  {
+   "qid": "Q11918155",
+   "name": "Ibiza, biodiversité et culture",
+   "langs": 5,
+   "why": "type non retenu (site du patrimoine mondial | ibiza, biodiversité et culture)"
+  },
+  {
+   "qid": "Q15958616",
+   "name": "Ville haute d'Ibiza",
+   "langs": 5,
+   "why": "type non retenu (ville haute d'ibiza)"
+  },
+  {
+   "qid": "Q11030154",
+   "name": "Los Ahorcados",
+   "langs": 5,
+   "why": "type non retenu (los ahorcados)"
+  },
+  {
+   "qid": "Q5204461",
+   "name": "DC-10",
+   "langs": 5,
+   "why": "type non retenu (dc-10)"
+  },
+  {
+   "qid": "Q4779578",
+   "name": "Port d'Ibiza",
+   "langs": 5,
+   "why": "type non retenu (port d'ibiza)"
+  },
+  {
+   "qid": "Q3500966",
+   "name": "Studio A.R.T.",
+   "langs": 4,
+   "why": "type non retenu (studio a.r.t.)"
+  },
+  {
+   "qid": "Q11938064",
+   "name": "Musée d'Art contemporain d'Ibiza",
+   "langs": 4,
+   "why": "doublon de Cathédrale d'Ibiza"
+  }
+ ]
+}
