@@ -61,7 +61,6 @@ function ProfileContent({ me }: { me: User }) {
     if (Object.keys(found).length > 0) {
       if (extrasHaveErrors(found)) setOptionsOpen(true);
       haptics.warning();
-      toast.show(t('profile.errors.summary'), { tone: 'danger' });
       return;
     }
     setSaving(true);

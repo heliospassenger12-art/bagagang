@@ -160,7 +160,6 @@ export function TripForm({
     setErrors(found);
     if (hasErrors(found)) {
       haptics.warning();
-      toast.show(t('trip.form.errors.summary'), { tone: 'danger' });
       return;
     }
     setSubmitting(true);
