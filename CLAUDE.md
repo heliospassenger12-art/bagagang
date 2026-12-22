@@ -409,6 +409,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « Chez des proches », tout le séjour, privé). Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
   recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
+- **« Lignes de métro et tram »** (`TransitLinesCard` dans Transports, `src/domain/transitLines.ts`,
+  `src/services/transitLines.ts`) : téléchargées à la demande depuis OpenStreetMap (relations « route », étiquettes
+  seulement) et gardées sur le téléphone (`escale.transit-lines.v1`, 12 villes) : numéro, terminus, couleur officielle.
+  Ni horaires, ni prix, ni plan dessiné. Seul le centre de la VILLE part. Billets : liens officiels déjà dans les
+  options de transport (`CITY_TRANSIT`, apps `tickets`).
 - **« Matchs à voir »** (`MatchesScreen`, `/trip/<id>/discover/matches`, `src/domain/sports.ts`) : 25 sports, chacun
   ouvre une recherche web neutre (sport, lieu, mois du séjour, « billets » ; rien sur la personne). L'app n'a pas
   de calendrier et n'invente JAMAIS un match. « Stades et salles » vient d'OpenStreetMap (stade ; salle ou

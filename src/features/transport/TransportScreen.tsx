@@ -31,6 +31,7 @@ import { Card, Chip, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from
 
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
+import { TransitLinesCard } from './TransitLinesCard';
 import { TransportOptionCard } from './TransportOptionCard';
 import { TransportSectionTitle as SectionTitle } from './TransportSectionTitle';
 
@@ -184,6 +185,10 @@ export default function TransportScreen() {
               </Text>
             </View>
           ) : null}
+        </View>
+
+        <View style={{ paddingHorizontal: spacing.lg }}>
+          <TransitLinesCard key={city.key} center={city.center} city={city.name} />
         </View>
 
         {/* --- Trajet entre deux étapes (depuis l'itinéraire) ----------------- */}

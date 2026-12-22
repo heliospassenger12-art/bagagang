@@ -96,13 +96,23 @@ export async function askOverpass(
   mode: OsmMode = 'places',
   timeoutMs: number = TIMEOUT_MS,
 ): Promise<Place[] | 'offline' | 'error'> {
+  return askOverpassWith(fetcher, query, (json) => placesFromOverpass(json, mode), timeoutMs);
+}
+
+/** La même demande, lue par `read` (autre chose que des lieux : les lignes de métro). `read` ne renvoie jamais un texte. */
+export async function askOverpassWith<T extends object>(
+  fetcher: Fetcher,
+  query: string,
+  read: (json: unknown) => T,
+  timeoutMs: number = TIMEOUT_MS,
+): Promise<T | 'offline' | 'error'> {
   // Un serveur peut être saturé : on essaie l'autre avant de renoncer, en commençant par le dernier qui a répondu.
   let worst: 'offline' | 'error' = 'offline';
   const issues: string[] = [];
   const urls = lastGood ? [lastGood, ...OVERPASS_URLS.filter((url) => url !== lastGood)] : OVERPASS_URLS;
   for (const url of urls) {
-    const answer = await askOneServer(fetcher, url, query, mode, timeoutMs);
-    if (!('failure' in answer)) {
+    const answer = await askOneServer(fetcher, url, query, read, timeoutMs);
+    if (!isFailure(answer)) {
       lastIssue = null;
       lastGood = url;
       return answer;
@@ -132,13 +142,17 @@ export function lastOverpassIssue(): string | null {
 const IDENTITY: { headers: Record<string, string>; referrerPolicy?: 'origin' } =
   Platform.OS === 'web' ? { headers: {}, referrerPolicy: 'origin' } : { headers: { 'User-Agent': 'BagaGang/1.0' } };
 
+function isFailure(answer: object): answer is ServerFailure {
+  return 'failure' in answer && 'issue' in answer;
+}
+
 interface ServerFailure {
   failure: 'offline' | 'error';
   /** « 429 », « pas de réponse »… */
   issue: string;
 }
 
-async function askOneServer(fetcher: Fetcher, url: string, query: string, mode: OsmMode, timeoutMs: number): Promise<Place[] | ServerFailure> {
+async function askOneServer<T>(fetcher: Fetcher, url: string, query: string, read: (json: unknown) => T, timeoutMs: number): Promise<T | ServerFailure> {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = setTimeout(() => controller?.abort(), timeoutMs);
   try {
@@ -159,7 +173,7 @@ async function askOneServer(fetcher: Fetcher, url: string, query: string, mode: 
     if (typeof remark === 'string' && /error|timed out/i.test(remark)) {
       return { failure: 'error', issue: remark.slice(0, 80) };
     }
-    return placesFromOverpass(json, mode);
+    return read(json);
   } catch {
     // Pas de réseau, serveur injoignable ou délai dépassé.
     return { failure: 'offline', issue: 'pas de réponse' };
