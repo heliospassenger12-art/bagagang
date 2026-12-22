@@ -53,25 +53,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q18357537",
-   "name": "Ushuaïa Ibiza Beach Hotel",
-   "kind": "beach",
-   "themes": [
-    "beaches",
-    "water"
-   ],
-   "lat": 38.88507,
-   "lon": 1.40521,
-   "langs": 9,
-   "stars": 2,
-   "type": "marque appartenant | ushuaïa ibiza beach hotel",
-   "wikidataDescription": "marque appartenant au groupe Palladium Hotel Group",
-   "frwiki": "Ushuaïa Ibiza Beach Hotel",
-   "image": "Martin Garrix DJing at Ushuaïa Ibiza 2024-07-18.jpg",
-   "description": "Ushuaïa Ibiza Beach Hotel est une marque appartenant au groupe Palladium Hotel Group, lui-même plus connu sous son ancienne dénomination de « Fiesta Hotel Group ». Celle-ci décline des hôtels-discothèques, dont principalement celui sur l'île d'Ibiza.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q1822057",
    "name": "Site archéologique de Sa Caleta",
    "kind": "monument",
@@ -227,6 +208,12 @@
    "name": "San Rafael",
    "langs": 9,
    "why": "type non retenu (localité espagnole | san rafael)"
+  },
+  {
+   "qid": "Q18357537",
+   "name": "Ushuaïa Ibiza Beach Hotel",
+   "langs": 9,
+   "why": "relu à la main : hôtel, pas un lieu à visiter"
   },
   {
    "qid": "Q2111195",

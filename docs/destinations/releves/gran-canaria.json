@@ -1,0 +1,459 @@
+{
+ "key": "gran-canaria",
+ "name": "Grande Canarie",
+ "aliases": [
+  "grande canarie",
+  "gran canaria",
+  "las palmas"
+ ],
+ "tz": "Atlantic/Canary",
+ "center": [
+  27.9667,
+  -15.6
+ ],
+ "wikidata": "Q178925",
+ "radiusKm": 35,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1385934",
+   "name": "Cathédrale des Canaries",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 28.1007,
+   "lon": -15.41516,
+   "langs": 20,
+   "stars": 2,
+   "type": "cathédrale catholique des canaries | cathédrale des canaries",
+   "wikidataDescription": "cathédrale catholique des Canaries",
+   "frwiki": "Cathédrale des Canaries",
+   "image": "Catedral Santa Ana.jpg",
+   "description": "La cathédrale des Canaries ou cathédrale Sainte-Anne (en espagnol : catedral de Canarias ou catedral de Santa Ana) est une cathédrale catholique située dans la ville de Las Palmas de Gran Canaria sur la plaza Santa Ana, dans la communauté autonome des Îles…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q368857",
+   "name": "Monument naturel de la Caldeira de Bandama",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.0292,
+   "lon": -15.4578,
+   "langs": 12,
+   "stars": 2,
+   "type": "montagne espagnole | monument naturel de la caldeira de bandama",
+   "wikidataDescription": "montagne espagnole",
+   "frwiki": "Monument naturel de la Caldeira de Bandama",
+   "image": "Caldera de Bandama 01.jpg",
+   "description": "Le monument naturel de la Caldeira de Bandama est une aire protégée de type monument naturel classée site d'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1303386",
+   "name": "Jardín Botánico Canario Viera y Clavijo",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.06361,
+   "lon": -15.46333,
+   "langs": 11,
+   "stars": 2,
+   "type": "jardin botanique de grande canarie | jardín botánico canario viera y clavijo",
+   "wikidataDescription": "jardin botanique de Grande Canarie",
+   "frwiki": "Jardín Botánico Canario Viera y Clavijo",
+   "image": "Jardín canario 12.JPG",
+   "description": "Le Jardín Botánico Canario Viera y Clavijo, également connu sous le nom de Jardín Canario, est un jardin botanique situé sur l’île espagnole de Grande Canarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q128508347",
+   "name": "Monument naturel du ravin de Guayadeque",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 27.9327,
+   "lon": -15.4857,
+   "langs": 11,
+   "stars": 2,
+   "type": "monument naturel du ravin de guayadeque",
+   "wikidataDescription": "",
+   "frwiki": "Monument naturel du ravin de Guayadeque",
+   "image": "Barrango Guayadeque hacia el mar.JPG",
+   "description": "Le monument naturel du ravin de Guayadeque est une aire protégée de type monument naturel classée site d'importance communautaire, créée en 1991 dans les îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3426178",
+   "name": "Plage de Las Canteras",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 28.14,
+   "lon": -15.43611,
+   "langs": 10,
+   "stars": 2,
+   "type": "plage de las palmas | plage de las canteras",
+   "wikidataDescription": "plage de Las Palmas, Grande Canarie",
+   "frwiki": "Plage de Las Canteras",
+   "image": "Canteras 5335 Pan (46886275114).jpg",
+   "description": "La plage de Las Canteras est la plage urbaine principale de la ville de Las Palmas de Grande Canarie. Fréquentée toute l'année, elle est la plage préférée de la plupart des habitants de la ville et des touristes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q910282",
+   "name": "Palmitos Park",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 27.83528,
+   "lon": -15.61611,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc zoologique et botanique espagnol | palmitos park",
+   "wikidataDescription": "parc zoologique et botanique espagnol",
+   "frwiki": "Palmitos Park",
+   "image": "Palmitos Park-entrance.jpg",
+   "description": "Palmitos Park est un jardin botanique et parc zoologique espagnol situé dans l'archipel des Canaries, sur l'île de Grande Canarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3739792",
+   "name": "Phare de Maspalomas",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 27.73528,
+   "lon": -15.59889,
+   "langs": 9,
+   "stars": 2,
+   "type": "phare des îles canaries | phare de maspalomas",
+   "wikidataDescription": "phare des Îles Canaries",
+   "frwiki": "Phare de Maspalomas",
+   "image": "Maspalomas 01.jpg",
+   "description": "Le phare de Maspalomas est un phare situé à Maspalomas dans la municipalité de San Bartolomé de Tirajana, à l'extrémité sud de l'île de Grande Canarie (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6063119",
+   "name": "Parc naturel de Tamadaba",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 28.03496,
+   "lon": -15.72448,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc naturel de tamadaba",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de Tamadaba",
+   "image": "Parque Natural de Tamadaba 15.JPG",
+   "description": "Le parc naturel de Tamadaba est une aire protégée de type parc naturel classée zone spéciale de conservation et site d'importance communautaire, créée en 1987 dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11073223",
+   "name": "Parc naturel de Pilancones",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 27.87649,
+   "lon": -15.62952,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc naturel de pilancones",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de Pilancones",
+   "image": "Ayagaures.jpg",
+   "description": "Le parc naturel de Pilancones est une aire protégée de type parc naturel classée zone spéciale de conservation et site d'importance communautaire, créée en 1987 dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q5813",
+   "name": "Îles Canaries",
+   "langs": 171,
+   "why": "type non retenu (communauté autonome d'espagne et archipel de l'océan atlanti)"
+  },
+  {
+   "qid": "Q11974",
+   "name": "Las Palmas de Grande Canarie",
+   "langs": 104,
+   "why": "type non retenu (capitale de la province de las palmas et co-capitale de la c)"
+  },
+  {
+   "qid": "Q55845",
+   "name": "Telde",
+   "langs": 53,
+   "why": "type non retenu (commune espagnole | telde)"
+  },
+  {
+   "qid": "Q693258",
+   "name": "San Bartolomé de Tirajana",
+   "langs": 48,
+   "why": "type non retenu (commune espagnole | san bartolomé de tirajana)"
+  },
+  {
+   "qid": "Q716384",
+   "name": "Arucas",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | arucas)"
+  },
+  {
+   "qid": "Q628446",
+   "name": "Mogán",
+   "langs": 45,
+   "why": "type non retenu (commune espagnole | mogán)"
+  },
+  {
+   "qid": "Q985599",
+   "name": "Ingenio",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | ingenio)"
+  },
+  {
+   "qid": "Q399702",
+   "name": "Agüimes",
+   "langs": 43,
+   "why": "type non retenu (commune de la communauté autonome des îles canaries | agüime)"
+  },
+  {
+   "qid": "Q956757",
+   "name": "Gáldar",
+   "langs": 43,
+   "why": "type non retenu (commune de l'île de grande canarie | gáldar)"
+  },
+  {
+   "qid": "Q390069",
+   "name": "Agaete",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | agaete)"
+  },
+  {
+   "qid": "Q985598",
+   "name": "Moya",
+   "langs": 41,
+   "why": "type non retenu (localité espagnole | moya)"
+  },
+  {
+   "qid": "Q738674",
+   "name": "Santa Lucía de Tirajana",
+   "langs": 40,
+   "why": "type non retenu (commune de la communauté autonome des îles canaries | santa )"
+  },
+  {
+   "qid": "Q986361",
+   "name": "Tejeda",
+   "langs": 40,
+   "why": "type non retenu (commune de la communauté autonome des îles canaries | tejeda)"
+  },
+  {
+   "qid": "Q706892",
+   "name": "Artenara",
+   "langs": 40,
+   "why": "type non retenu (commune de l'île de grande canarie | artenara)"
+  },
+  {
+   "qid": "Q986357",
+   "name": "Valleseco",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | valleseco)"
+  },
+  {
+   "qid": "Q430147",
+   "name": "Teror",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | teror)"
+  },
+  {
+   "qid": "Q914195",
+   "name": "Valsequillo de Gran Canaria",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | valsequillo de gran canaria)"
+  },
+  {
+   "qid": "Q986359",
+   "name": "Santa María de Guía de Gran Canaria",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | santa maría de guía de gran canaria)"
+  },
+  {
+   "qid": "Q606753",
+   "name": "Firgas",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | firgas)"
+  },
+  {
+   "qid": "Q986727",
+   "name": "La Aldea de San Nicolás",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | la aldea de san nicolás)"
+  },
+  {
+   "qid": "Q984488",
+   "name": "Santa Brígida",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | santa brígida)"
+  },
+  {
+   "qid": "Q986353",
+   "name": "Vega de San Mateo",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | vega de san mateo)"
+  },
+  {
+   "qid": "Q1130612",
+   "name": "Aéroport de Gran Canaria",
+   "langs": 35,
+   "why": "type non retenu (aéroport desservant gran canaria | aéroport de gran canaria)"
+  },
+  {
+   "qid": "Q580743",
+   "name": "Maspalomas",
+   "langs": 24,
+   "why": "type non retenu (ville de la commune de san bartolomé de tirajana | maspaloma)"
+  },
+  {
+   "qid": "Q1929363",
+   "name": "Playa del Inglés",
+   "langs": 20,
+   "why": "type non retenu (établissement humain | playa del inglés)"
+  },
+  {
+   "qid": "Q1865509",
+   "name": "Pic de las Nieves",
+   "langs": 18,
+   "why": "type non retenu (montagne espagnole | pic de las nieves)"
+  },
+  {
+   "qid": "Q55495511",
+   "name": "Risco Caído",
+   "langs": 17,
+   "why": "type non retenu (site de la liste indicative du patrimoine mondial | risco ca)"
+  },
+  {
+   "qid": "Q1424835",
+   "name": "Roque Nublo",
+   "langs": 16,
+   "why": "type non retenu (monolithe de basalte | roque nublo)"
+  },
+  {
+   "qid": "Q1501798",
+   "name": "Palacio Multiusos de Gran Canaria",
+   "langs": 14,
+   "why": "type non retenu (palacio multiusos de gran canaria)"
+  },
+  {
+   "qid": "Q8770950",
+   "name": "Réserve naturelle spéciale des dunes de Maspalomas",
+   "langs": 14,
+   "why": "type non retenu (espace naturel | réserve naturelle spéciale des dunes de mas)"
+  },
+  {
+   "qid": "Q651257",
+   "name": "Arguineguín",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | arguineguín)"
+  },
+  {
+   "qid": "Q2117512",
+   "name": "Puerto Rico",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | puerto rico)"
+  },
+  {
+   "qid": "Q1013333",
+   "name": "Puerto de Mogán",
+   "langs": 11,
+   "why": "type non retenu (établissement humain | puerto de mogán)"
+  },
+  {
+   "qid": "Q990183",
+   "name": "Fataga",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | fataga)"
+  },
+  {
+   "qid": "Q2464792",
+   "name": "Gando",
+   "langs": 8,
+   "why": "type non retenu (gando)"
+  },
+  {
+   "qid": "Q477391",
+   "name": "Autoroute GC-1",
+   "langs": 8,
+   "why": "type non retenu (autoroute gc-1)"
+  },
+  {
+   "qid": "Q1054252",
+   "name": "Centro Atlántico de Arte Moderno",
+   "langs": 8,
+   "why": "type non retenu (centro atlántico de arte moderno)"
+  },
+  {
+   "qid": "Q2813530",
+   "name": "Casa de Colón",
+   "langs": 8,
+   "why": "type non retenu (casa de colón)"
+  },
+  {
+   "qid": "Q1146682",
+   "name": "San Agustín",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | san agustín)"
+  },
+  {
+   "qid": "Q4302441",
+   "name": "Centre spatial des Canaries",
+   "langs": 6,
+   "why": "type non retenu (station de suivi des satellites | centre spatial des canarie)"
+  },
+  {
+   "qid": "Q925664",
+   "name": "Banque espagnole d'algues",
+   "langs": 6,
+   "why": "type non retenu (banque espagnole d'algues)"
+  },
+  {
+   "qid": "Q1516330",
+   "name": "Puerto de Las Nieves",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | puerto de las nieves)"
+  },
+  {
+   "qid": "Q3401030",
+   "name": "Pozo Izquierdo",
+   "langs": 5,
+   "why": "type non retenu (article de synthèse de wikipédia | pozo izquierdo)"
+  },
+  {
+   "qid": "Q1507561",
+   "name": "Plateforme océanique des îles Canaries",
+   "langs": 5,
+   "why": "type non retenu (plateforme océanique des îles canaries)"
+  }
+ ]
+}

@@ -1,0 +1,830 @@
+{
+ "key": "crete",
+ "name": "Crète",
+ "aliases": [
+  "crete",
+  "heraklion",
+  "la canee",
+  "chania"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  35.2,
+  25
+ ],
+ "wikidata": "Q34374",
+ "radiusKm": 130,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q916136",
+   "name": "Spinalónga",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.27337,
+   "lon": 25.74577,
+   "langs": 40,
+   "stars": 3,
+   "type": "îlot forteresse | spinalónga",
+   "wikidataDescription": "îlot forteresse à l’entrée ouest du golfe de Mirabello, Crète",
+   "frwiki": "Spinalónga",
+   "image": "20090620 Spinalogka Elounta panoramic view from the mountain.jpg",
+   "description": "Spinalónga (grec moderne : Σπιναλόγκα) est un îlot forteresse situés en Crète, à l’entrée ouest du golfe de Mirabello, face à la ville d’Eloúnda, non loin d’Ágios Nikólaos dans le district régional du Lassíthi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q541696",
+   "name": "Monastère d'Arkadi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.30994,
+   "lon": 24.62933,
+   "langs": 23,
+   "stars": 2,
+   "type": "bâtiment de réthymnon | monastère d'arkadi",
+   "wikidataDescription": "bâtiment de Réthymnon, Crète, en Grèce",
+   "frwiki": "Monastère d'Arkadi",
+   "image": "MoniArkadiou1.JPG",
+   "description": "Le monastère d’Arkadi est un monastère orthodoxe situé sur un plateau fertile à 23 km au sud-est de Réthymnon, sur l'île de Crète (en Grèce).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1136193",
+   "name": "Gortyne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.06313,
+   "lon": 24.94681,
+   "langs": 22,
+   "stars": 2,
+   "type": "site archéologique | gortyne",
+   "wikidataDescription": "site archéologique en Crète, Grèce",
+   "frwiki": "Gortyne",
+   "image": "Gortyn 5.jpg",
+   "description": "Gortyne (en grec ancien Γόρτυ(v)ς ou Γόρτυνα / Gortu(n)s ou Gortuna, qui sera transcrit en latin Gortus, Gortun ou Gortuna) est une ancienne cité grecque (polis) dans le sud de la partie centrale de la Crète, sur les bords du fleuve Léthée et au pied du…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q636972",
+   "name": "Musée archéologique d'Héraklion",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.33944,
+   "lon": 25.13722,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | musée archéologique d'héraklion",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée archéologique d'Héraklion",
+   "image": "Building of the Archaeological Museum of Heraklion, 061381.jpg",
+   "description": "Le musée archéologique d’Héraklion (en grec moderne : Αρχαιολογικό Μουσείο Ηρακλείου) est l'un des principaux musées de Grèce. Il dépend directement du Directorat général des antiquités au ministère grec de la culture.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942217",
+   "name": "Cathédrale Saint-Ménas d'Héraklion",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.33761,
+   "lon": 25.13094,
+   "langs": 20,
+   "stars": 2,
+   "type": "église de dème d'héraklion | cathédrale saint-ménas d'héraklion",
+   "wikidataDescription": "église de Dème d'Héraklion, Crète, en Grèce",
+   "frwiki": "Cathédrale Saint-Ménas d'Héraklion",
+   "image": "Catedral (Heraclion).jpg",
+   "description": "La cathédrale Saint-Ménas (ou Hagios Minas, en grec moderne : Άγιος Μηνάς), située à Héraklion, sur l'île grecque de Crète, est un édifice religieux orthodoxe appartenant à l’Église de Crète.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q603920",
+   "name": "Forteresse d'Héraklion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.34461,
+   "lon": 25.13689,
+   "langs": 19,
+   "stars": 2,
+   "type": "forteresse maritime | forteresse d'héraklion",
+   "wikidataDescription": "forteresse maritime à Héraklion, Crète",
+   "frwiki": "Forteresse d'Héraklion",
+   "image": null,
+   "description": "La forteresse de Koules (en grec moderne : Κούλες) est une construction vénitienne gardant l'entrée du port d'Héraklion, en Crète.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q864878",
+   "name": "Lac de Kournás",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.33028,
+   "lon": 24.27556,
+   "langs": 17,
+   "stars": 2,
+   "type": "lac grec | lac de kournás",
+   "wikidataDescription": "lac grec",
+   "frwiki": "Lac de Kournás",
+   "image": "Duck in Kournas lake, Chania.jpg",
+   "description": "Le lac de Kournás (en grec moderne : Λίμνη Κουρνά) est un lac de Crète en Grèce, situé près du village de Kournás, dans le district régional de La Canée. Situé à 5 km de la côte nord de l'île, près de Georgioúpoli, sa circonférence est de 3,5 km.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q609669",
+   "name": "Forteresse de Frangokastello",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.1822,
+   "lon": 24.2339,
+   "langs": 16,
+   "stars": 2,
+   "type": "plaine et château de crète | forteresse de frangokastello",
+   "wikidataDescription": "plaine et château de Crète en Grèce",
+   "frwiki": "Forteresse de Frangokastello",
+   "image": "Frangokastello R03.jpg",
+   "description": "La forteresse de Frangokástello (grec moderne : Φρούριο Φραγκοκάστελλο — « Phrourio Phrangokastello »), également connue sous le nom italien de Castelfranco, initialement appelée Ágios Nikítas (grec moderne : Άγιος Νικήτας), est un forteresse située dans…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4292348",
+   "name": "Mosquée Hassan Pacha",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.5173,
+   "lon": 24.0178,
+   "langs": 13,
+   "stars": 2,
+   "type": "ancienne mosquée ottomane de la canée | mosquée hassan pacha",
+   "wikidataDescription": "ancienne mosquée ottomane de La Canée, en Crète (Grèce)",
+   "frwiki": "Mosquée Hassan Pacha (La Canée)",
+   "image": "Mosque harbour Chania 2.jpg",
+   "description": "La mosquée Hassan Pacha (en grec moderne Τζαμί του Κιουτσούκ Χασάν (Dzami tou Kioutsouk Khasan), appelée également mosquée du bord de mer (en grec moderne : Γιαλί Τζαμί (Yali Dzami), du turc « Yalı Camii », littéralement Mosquée de la rive) ou encore…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4426010",
+   "name": "Cathédrale Saint-Tite",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.34012,
+   "lon": 25.13474,
+   "langs": 12,
+   "stars": 2,
+   "type": "église de dème d'héraklion | cathédrale saint-tite",
+   "wikidataDescription": "église de Dème d'Héraklion, Crète, en Grèce",
+   "frwiki": "Cathédrale Saint-Tite",
+   "image": "Outside church Hagios Titos Heraklion.jpg",
+   "description": "La cathédrale Saint-Titus (grec moderne : Καθεδρικός Ναός Αγίου Τίτου), également connue sous le nom d'église Saint-Tite, est une église orthodoxe située à Héraklion, en Crète.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q25394719",
+   "name": "Plage de Préveli",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 35.15222,
+   "lon": 24.47389,
+   "langs": 12,
+   "stars": 2,
+   "type": "plage | plage de préveli",
+   "wikidataDescription": "plage en Grèce",
+   "frwiki": "Plage de Préveli",
+   "image": "Preveli beach 01.jpg",
+   "description": "La plage de Préveli (en grec moderne : Φοινικόδασος της Πρέβελης, Finikodasos tis Prevelis) est une plage située sur la côte sud de l'île grecque méditerranéenne de Crète.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4785399",
+   "name": "Musée archéologique de La Canée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.517,
+   "lon": 24.03772,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée archéologique de la canée",
+   "wikidataDescription": "",
+   "frwiki": "Musée archéologique de La Canée",
+   "image": "Archaeological Museum of Chania.jpg",
+   "description": "Le musée archéologique de La Canée est un musée archéologique situé à La Canée, sur l'île de Crète, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4204518",
+   "name": "Musée historique de Crète",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.34181,
+   "lon": 25.13117,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée historique de crète",
+   "wikidataDescription": "musée en Crète",
+   "frwiki": "Musée historique de Crète",
+   "image": "Historical Museum of Crete Front 2016.jpg",
+   "description": "Le musée historique de Crète est fondé par la Société des études historiques crétoises, en 1953. Il est installé dans un bâtiment néoclassique d'une grande valeur architecturale, la maison A. & M.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10300170",
+   "name": "Église Saint-Nicolas de La Canée",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.5164,
+   "lon": 24.02219,
+   "langs": 9,
+   "stars": 2,
+   "type": "église de la canée | église saint-nicolas de la canée",
+   "wikidataDescription": "église de La Canée, Crète, en Grèce",
+   "frwiki": "Église Saint-Nicolas de La Canée",
+   "image": "Chania ag nikolaos.jpg",
+   "description": "L'église Saint-Nicolas de La Canée (en grec moderne : Ιερός Ναός Αγίου Νικολάου, en italien : San Nicolo), à l'époque ottomane appelée aussi Mosquée du Souverain (en turc : Hünkâr Camii, en grec moderne : Χιουγκιάρ Τζαμισί) est une église située à La Canée…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2598833",
+   "name": "Musée maritime de Crète",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.51808,
+   "lon": 24.01583,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée maritime de crète",
+   "wikidataDescription": "",
+   "frwiki": "Musée maritime de Crète",
+   "image": "Replica Minoan ship.jpg",
+   "description": "Le musée maritime de Crète (ou musée maritime de La Canée) se trouve dans le port crétois de La Canée en Grèce. Il se situe dans la forteresse Firkas. Il a ouvert en 1973.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q108554947",
+   "name": "Mosquée du sultan Ibrahim",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.37236,
+   "lon": 24.47119,
+   "langs": 7,
+   "stars": 2,
+   "type": "mosquée historique | mosquée du sultan ibrahim",
+   "wikidataDescription": "mosquée historique à Réthymnon, en Grèce",
+   "frwiki": "Mosquée du sultan Ibrahim",
+   "image": "Sultan Ibrahim tzami from S.JPG",
+   "description": "La mosquée Ibrahim Han (grec moderne : Τζαμί του Ιμπραήμ Χαν; turc : İbrahim Han Camii), également connue sous le nom de mosquée du sultan Ibrahim (grec moderne : Τζαμί του Σουλτάνου Ιμπραήμ), est une mosquée ottomane historique située dans la ville de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6980521",
+   "name": "Musée d'histoire naturelle de Crète",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.3419,
+   "lon": 25.1266,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée d'histoire naturelle de crète",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'histoire naturelle de Crète",
+   "image": "Musée histoire naturelle de Crète à Héraklion.JPG",
+   "description": "Le Musée d'histoire naturelle de Crète est un musée grec situé dans une ancienne centrale électrique d'Héraklion en Crète.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q160544",
+   "name": "Héraklion",
+   "langs": 86,
+   "why": "type non retenu (capitale de la périphérie | héraklion)"
+  },
+  {
+   "qid": "Q173527",
+   "name": "Cnossos",
+   "langs": 70,
+   "why": "type non retenu (cité antique de crète | cnossos)"
+  },
+  {
+   "qid": "Q182299",
+   "name": "La Canée",
+   "langs": 65,
+   "why": "type non retenu (ville de crète | la canée)"
+  },
+  {
+   "qid": "Q193149",
+   "name": "Mer de Crète",
+   "langs": 63,
+   "why": "type non retenu (mer | mer de crète)"
+  },
+  {
+   "qid": "Q200908",
+   "name": "Réthymnon",
+   "langs": 52,
+   "why": "type non retenu (ville de crète | réthymnon)"
+  },
+  {
+   "qid": "Q213895",
+   "name": "Gávdos",
+   "langs": 45,
+   "why": "type non retenu (île grecque | gávdos)"
+  },
+  {
+   "qid": "Q153316",
+   "name": "Bataille de Crète",
+   "langs": 44,
+   "why": "type non retenu (bataille de la seconde guerre mondiale | bataille de crète)"
+  },
+  {
+   "qid": "Q211463",
+   "name": "Ágios Nikólaos",
+   "langs": 44,
+   "why": "type non retenu (bourg grec | ágios nikólaos)"
+  },
+  {
+   "qid": "Q465338",
+   "name": "Disque de Phaistos",
+   "langs": 41,
+   "why": "type non retenu (tablette d'argile cuite découverte | disque de phaistos)"
+  },
+  {
+   "qid": "Q83659",
+   "name": "Mont Ida",
+   "langs": 40,
+   "why": "type non retenu (plus haut sommet de la crète | mont ida)"
+  },
+  {
+   "qid": "Q72785",
+   "name": "Crète autonome",
+   "langs": 40,
+   "why": "type non retenu (ancien pays | crète autonome)"
+  },
+  {
+   "qid": "Q249707",
+   "name": "Phaistos",
+   "langs": 38,
+   "why": "type non retenu (cité antique | phaistos)"
+  },
+  {
+   "qid": "Q1142384",
+   "name": "Aéroport international d'Héraklion Níkos-Kazantzákis",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant heraklion | aéroport international d'hér)"
+  },
+  {
+   "qid": "Q1232348",
+   "name": "Aéroport international de La Canée",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant la canée | aéroport international de la )"
+  },
+  {
+   "qid": "Q1128366",
+   "name": "Gorges de Samaria",
+   "langs": 34,
+   "why": "type non retenu (gorges et parc national | gorges de samaria)"
+  },
+  {
+   "qid": "Q985549",
+   "name": "Sitía",
+   "langs": 33,
+   "why": "type non retenu (ville de crète | sitía)"
+  },
+  {
+   "qid": "Q938412",
+   "name": "Ierápetra",
+   "langs": 32,
+   "why": "type non retenu (ville de crête | ierápetra)"
+  },
+  {
+   "qid": "Q868952",
+   "name": "Día",
+   "langs": 31,
+   "why": "type non retenu (île grecque | día)"
+  },
+  {
+   "qid": "Q1088543",
+   "name": "Chrysí",
+   "langs": 30,
+   "why": "type non retenu (île grecque | chrysí)"
+  },
+  {
+   "qid": "Q1021629",
+   "name": "Kíssamos",
+   "langs": 29,
+   "why": "type non retenu (bourg grec | kíssamos)"
+  },
+  {
+   "qid": "Q1267522",
+   "name": "Crète",
+   "langs": 28,
+   "why": "type non retenu (région administrative de la grèce | crète)"
+  },
+  {
+   "qid": "Q60218",
+   "name": "Zakros",
+   "langs": 28,
+   "why": "type non retenu (port de commerce de la civilisation minoenne | zakros)"
+  },
+  {
+   "qid": "Q544242",
+   "name": "Soúda",
+   "langs": 22,
+   "why": "type non retenu (bourg grec | soúda)"
+  },
+  {
+   "qid": "Q2352674",
+   "name": "Gortyne",
+   "langs": 22,
+   "why": "type non retenu (dème de crète | gortyne)"
+  },
+  {
+   "qid": "Q1924039",
+   "name": "Plaine de la Messará",
+   "langs": 22,
+   "why": "type non retenu (plaine de crète | plaine de la messará)"
+  },
+  {
+   "qid": "Q1451297",
+   "name": "Dème de Sfakiá",
+   "langs": 21,
+   "why": "type non retenu (dème de crète | dème de sfakiá)"
+  },
+  {
+   "qid": "Q1887316",
+   "name": "Malia",
+   "langs": 20,
+   "why": "type non retenu (établissement humain | malia)"
+  },
+  {
+   "qid": "Q690309",
+   "name": "Amári",
+   "langs": 20,
+   "why": "type non retenu (commune grecque | amári)"
+  },
+  {
+   "qid": "Q432472",
+   "name": "Minóa Pediáda",
+   "langs": 20,
+   "why": "type non retenu (commune grecque | minóa pediáda)"
+  },
+  {
+   "qid": "Q1625198",
+   "name": "Plataniás",
+   "langs": 20,
+   "why": "type non retenu (dème de grèce | plataniás)"
+  },
+  {
+   "qid": "Q1307389",
+   "name": "Malevízi",
+   "langs": 20,
+   "why": "type non retenu (dème de crète | malevízi)"
+  },
+  {
+   "qid": "Q2296581",
+   "name": "Mylopótamos",
+   "langs": 19,
+   "why": "type non retenu (établissement humain | mylopótamos)"
+  },
+  {
+   "qid": "Q1479262",
+   "name": "Ágii Theódori",
+   "langs": 19,
+   "why": "type non retenu (île de crète | ágii theódori)"
+  },
+  {
+   "qid": "Q567511",
+   "name": "Anógia",
+   "langs": 19,
+   "why": "type non retenu (établissement humain | anógia)"
+  },
+  {
+   "qid": "Q1806607",
+   "name": "Plateau du Lassíthi",
+   "langs": 19,
+   "why": "type non retenu (commune grecque | plateau du lassíthi)"
+  },
+  {
+   "qid": "Q693813",
+   "name": "Dème de Viánnos",
+   "langs": 19,
+   "why": "type non retenu (commune grecque | dème de viánnos)"
+  },
+  {
+   "qid": "Q845105",
+   "name": "Kastélli",
+   "langs": 19,
+   "why": "type non retenu (bourg grec | kastélli)"
+  },
+  {
+   "qid": "Q394026",
+   "name": "Ágios Vasílios",
+   "langs": 18,
+   "why": "type non retenu (commune grecque | ágios vasílios)"
+  },
+  {
+   "qid": "Q941860",
+   "name": "Palékastro",
+   "langs": 18,
+   "why": "type non retenu (village | palékastro)"
+  },
+  {
+   "qid": "Q2460862",
+   "name": "Dème d'Archánes-Asteroússia",
+   "langs": 18,
+   "why": "type non retenu (établissement humain | dème d'archánes-asteroússia)"
+  },
+  {
+   "qid": "Q1027225",
+   "name": "Phaistos",
+   "langs": 18,
+   "why": "type non retenu (commune grecque | phaistos)"
+  },
+  {
+   "qid": "Q701094",
+   "name": "Siège de Candie",
+   "langs": 17,
+   "why": "type non retenu (épisode de la conquête de la crète par les ottomans | siège )"
+  },
+  {
+   "qid": "Q2599571",
+   "name": "Crète ottomane",
+   "langs": 17,
+   "why": "type non retenu (crète ottomane)"
+  },
+  {
+   "qid": "Q473766",
+   "name": "Amnisos",
+   "langs": 17,
+   "why": "type non retenu (établissement humain | amnisos)"
+  },
+  {
+   "qid": "Q2368800",
+   "name": "Dème de Kándanos-Sélino",
+   "langs": 17,
+   "why": "type non retenu (commune grecque | dème de kándanos-sélino)"
+  },
+  {
+   "qid": "Q2532466",
+   "name": "Soúda",
+   "langs": 17,
+   "why": "type non retenu (îlot du golfe de la souda | soúda)"
+  },
+  {
+   "qid": "Q745477",
+   "name": "Koufonísi",
+   "langs": 17,
+   "why": "type non retenu (île grecque | koufonísi)"
+  },
+  {
+   "qid": "Q2283009",
+   "name": "Arkalochóri",
+   "langs": 17,
+   "why": "type non retenu (bourg grec | arkalochóri)"
+  },
+  {
+   "qid": "Q1636800",
+   "name": "Bataille du cap Spada",
+   "langs": 16,
+   "why": "type non retenu (bataille navale | bataille du cap spada)"
+  },
+  {
+   "qid": "Q632418",
+   "name": "Archánes",
+   "langs": 16,
+   "why": "type non retenu (village grec | archánes)"
+  },
+  {
+   "qid": "Q2047708",
+   "name": "Paleóchora",
+   "langs": 16,
+   "why": "type non retenu (établissement humain | paleóchora)"
+  },
+  {
+   "qid": "Q2524093",
+   "name": "Máleme",
+   "langs": 16,
+   "why": "type non retenu (village grec | máleme)"
+  },
+  {
+   "qid": "Q421226",
+   "name": "Akrotíri",
+   "langs": 16,
+   "why": "type non retenu (péninsule et ancienne municipalité de crète | akrotíri)"
+  },
+  {
+   "qid": "Q2462767",
+   "name": "Tymbáki",
+   "langs": 15,
+   "why": "type non retenu (bourg grec | tymbáki)"
+  },
+  {
+   "qid": "Q201088",
+   "name": "Agía Galíni",
+   "langs": 15,
+   "why": "type non retenu (village de crète | agía galíni)"
+  },
+  {
+   "qid": "Q219951",
+   "name": "Zonianá",
+   "langs": 14,
+   "why": "type non retenu (village grec | zonianá)"
+  },
+  {
+   "qid": "Q1328347",
+   "name": "Eléftherna",
+   "langs": 13,
+   "why": "type non retenu (cité antique de crète | eléftherna)"
+  },
+  {
+   "qid": "Q622234",
+   "name": "Aptera",
+   "langs": 13,
+   "why": "type non retenu (cité de crète | aptera)"
+  },
+  {
+   "qid": "Q541035",
+   "name": "Spíli",
+   "langs": 13,
+   "why": "type non retenu (village grec | spíli)"
+  },
+  {
+   "qid": "Q605562",
+   "name": "Vámos",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | vámos)"
+  },
+  {
+   "qid": "Q2738185",
+   "name": "Bartolomeo Colleoni",
+   "langs": 13,
+   "why": "type non retenu (bartolomeo colleoni)"
+  },
+  {
+   "qid": "Q446334",
+   "name": "Plakiás",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | plakiás)"
+  },
+  {
+   "qid": "Q1953194",
+   "name": "Raid de la baie de La Sude",
+   "langs": 12,
+   "why": "type non retenu (opération commando | raid de la baie de la sude)"
+  },
+  {
+   "qid": "Q1027233",
+   "name": "Roústika",
+   "langs": 11,
+   "why": "type non retenu (village grec | roústika)"
+  },
+  {
+   "qid": "Q1014254",
+   "name": "Maroulás",
+   "langs": 11,
+   "why": "type non retenu (village grec | maroulás)"
+  },
+  {
+   "qid": "Q238648",
+   "name": "Pánormo",
+   "langs": 11,
+   "why": "type non retenu (village de crète | pánormo)"
+  },
+  {
+   "qid": "Q7219",
+   "name": "Episkopí",
+   "langs": 11,
+   "why": "type non retenu (village de crète | episkopí)"
+  },
+  {
+   "qid": "Q431365",
+   "name": "Argyroúpoli",
+   "langs": 10,
+   "why": "type non retenu (village grec | argyroúpoli)"
+  },
+  {
+   "qid": "Q757785",
+   "name": "Atsipópoulo",
+   "langs": 10,
+   "why": "type non retenu (village grec | atsipópoulo)"
+  },
+  {
+   "qid": "Q1773189",
+   "name": "Pigí",
+   "langs": 10,
+   "why": "type non retenu (localité | pigí)"
+  },
+  {
+   "qid": "Q11748141",
+   "name": "Diocèse décentralisé de Crète",
+   "langs": 10,
+   "why": "type non retenu (administration décentralisée de grèce | diocèse décentralisé)"
+  },
+  {
+   "qid": "Q1027215",
+   "name": "Myriokéfala",
+   "langs": 10,
+   "why": "type non retenu (village grec | myriokéfala)"
+  },
+  {
+   "qid": "Q1027199",
+   "name": "Roussospíti",
+   "langs": 10,
+   "why": "type non retenu (village grec | roussospíti)"
+  },
+  {
+   "qid": "Q1027196",
+   "name": "Gerani",
+   "langs": 10,
+   "why": "type non retenu (village grec | gerani)"
+  },
+  {
+   "qid": "Q473681",
+   "name": "Amnátos",
+   "langs": 10,
+   "why": "type non retenu (village grec | amnátos)"
+  },
+  {
+   "qid": "Q1027229",
+   "name": "Chromonastíri",
+   "langs": 10,
+   "why": "type non retenu (village grec | chromonastíri)"
+  },
+  {
+   "qid": "Q43085092",
+   "name": "Siège de Chandax",
+   "langs": 10,
+   "why": "type non retenu (siège de la reconquête de la crête par l'empire byzantin | s)"
+  },
+  {
+   "qid": "Q2366186",
+   "name": "Réthymnon",
+   "langs": 9,
+   "why": "type non retenu (commune grecque | réthymnon)"
+  },
+  {
+   "qid": "Q12899309",
+   "name": "Chersónissos",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | chersónissos)"
+  },
+  {
+   "qid": "Q2021777",
+   "name": "Geropótamos",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | geropótamos)"
+  }
+ ]
+}

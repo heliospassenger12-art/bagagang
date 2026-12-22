@@ -80,6 +80,14 @@ SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'],
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
+    'Colosse de Rhodes': 'disparu depuis l’Antiquité',
+    'Ushuaïa Ibiza Beach Hotel': 'hôtel, pas un lieu à visiter',
+    'Vacuum Tower Telescope': 'instrument scientifique, pas un lieu à visiter',
+    'Château d\'Ali Pacha': 'en Albanie, pas à Corfou',
+    'Château de Lëkurësi': 'en Albanie, pas à Corfou',
+    'Château de Mértola': 'en Alentejo, pas en Algarve',
+    'Première bataille du cap Saint-Vincent': 'bataille, pas un lieu',
+    'Bataille du cap Spada': 'bataille, pas un lieu',
     'International Capital Market Association': 'organisation, pas un lieu',
     'Forum économique mondial': 'organisation, pas un lieu',
     'Internationale des travailleurs du bâtiment et du bois': 'organisation, pas un lieu',
@@ -302,7 +310,7 @@ GLOBAL_SPOILERS = ['école', 'université', 'university', 'entreprise', 'équipe
                    'town', 'commune', 'municipalité', 'ville', 'district', 'gare', 'station', 'banque', 'ministère',
                    'hôpital', 'société', 'éditeur', 'organisation', 'arrondissement', 'borough', 'page de liste',
                    'ligne de métro', 'aéroport', 'ambassade', 'prison', 'pensionnat', 'studio', 'discours', 'terrain',
-                   'village', 'hameau', 'localité', 'attentat', 'halle des sports', 'salle omnisports']
+                   'village', 'hameau', 'localité', 'attentat', 'bataille', 'halle des sports', 'salle omnisports']
 # …sauf si le type dit clairement que c'est un quartier où l'on se promène.
 STROLL = ['quartier commerçant', 'quartier historique', 'vieille ville', 'centre historique']
 

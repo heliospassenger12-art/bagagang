@@ -1,0 +1,618 @@
+{
+ "key": "madeira",
+ "name": "Madère",
+ "aliases": [
+  "madere",
+  "madeira",
+  "funchal"
+ ],
+ "tz": "Atlantic/Madeira",
+ "center": [
+  32.75,
+  -17
+ ],
+ "wikidata": "Q26253",
+ "radiusKm": 35,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q856866",
+   "name": "Cap Girão",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 32.63806,
+   "lon": -17,
+   "langs": 16,
+   "stars": 2,
+   "type": "falaise | cap girão",
+   "wikidataDescription": "falaise sur la côte sud de l'île de Madère",
+   "frwiki": "Cap Girão",
+   "image": "Cabo Girao.jpg",
+   "description": "Le Cap Girão (en portugais : Cap du Retour) est une falaise sur la côte sud de l'île de Madère, située à proximité de Câmara de Lobos. Sa hauteur est indiquée entre 560 et 589 m, ce qui en fait une des plus hautes d'Europe et du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1004331",
+   "name": "Cathédrale Notre-Dame-de-l'Assomption de Funchal",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 32.64833,
+   "lon": -16.90833,
+   "langs": 16,
+   "stars": 2,
+   "type": "cathédrale notre-dame-de-l'assomption de funchal",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Notre-Dame-de-l'Assomption de Funchal",
+   "image": "Sé Catedral de Nossa Senhora da Assunção - Funchal.jpg",
+   "description": "La cathédrale Notre-Dame-de-l'Assomption de Funchal (en portugais : Sé Catedral de Nossa Senhora da Assunção), est un édifice religieux situé à Funchal, à Madère, au Portugal. Elle se trouve dans la freguesia de Sé, nommé en référence à cet édifice religieux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3138597",
+   "name": "Parc naturel de Madère",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 32.75,
+   "lon": -17,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc naturel de madère",
+   "wikidataDescription": "",
+   "frwiki": "Parc naturel de Madère",
+   "image": "Levada do Furado Madeira.jpg",
+   "description": "Le parc naturel de Madère (portugais : Parque Natural da Madeira) est une vaste réserve biologique située à Madère, où l'on trouve une faune et une flore endémique unique au monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12029520",
+   "name": "Couvent Santa Clara",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 32.65056,
+   "lon": -16.91306,
+   "langs": 5,
+   "stars": 2,
+   "type": "monastère | couvent santa clara",
+   "wikidataDescription": "monastère au Portugal",
+   "frwiki": "Couvent Santa Clara (Funchal)",
+   "image": "Santa Clara Monastry.jpg",
+   "description": "Le couvent Santa Clara (en portugais : Convento de Santa Clara) est un couvent de l'ordre des Pauvres Dames ou Clarisses, situé à Funchal, à Madère, au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5436129",
+   "name": "Phare de Câmara de Lobos",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 32.647,
+   "lon": -16.97564,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare portugais | phare de câmara de lobos",
+   "wikidataDescription": "phare portugais",
+   "frwiki": "Phare de Câmara de Lobos",
+   "image": "Camara de Lobos.jpg",
+   "description": "Le phare de Câmara de Lobos est un phare situé sur la jetée du port de la municipalité de Câmara de Lobos sur l'île de Madère (Archipel de Madère - Portugal). Il est géré par l'autorité maritime nationale du Portugal à Oeiras (Grand Lisbonne)",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5436123",
+   "name": "Phare de Ponta de São Jorge",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 32.83459,
+   "lon": -16.90627,
+   "langs": 5,
+   "stars": 2,
+   "type": "phare portugais | phare de ponta de são jorge",
+   "wikidataDescription": "phare portugais",
+   "frwiki": "Phare de Ponta de São Jorge",
+   "image": "2010-03-03 14 03 06 Portugal-São Jorge.jpg",
+   "description": "Le phare de Ponta de São Jorge est un phare situé dans la freguesia de São Jorge de la municipalité de Santana sur l'île de Madère (Archipel de Madère - Portugal). Il est géré par l'autorité maritime nationale du Portugal à Oeiras (Grand Lisbonne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q25444",
+   "name": "Funchal",
+   "langs": 96,
+   "why": "type non retenu (municipalité de l'île de madère | funchal)"
+  },
+  {
+   "qid": "Q30188",
+   "name": "Île de Madère",
+   "langs": 44,
+   "why": "type non retenu (île du portugal | île de madère)"
+  },
+  {
+   "qid": "Q623736",
+   "name": "Câmara de Lobos",
+   "langs": 39,
+   "why": "type non retenu (municipalité du portugal | câmara de lobos)"
+  },
+  {
+   "qid": "Q693243",
+   "name": "Machico",
+   "langs": 37,
+   "why": "type non retenu (municipalité de madère | machico)"
+  },
+  {
+   "qid": "Q752123",
+   "name": "Santana",
+   "langs": 37,
+   "why": "type non retenu (municipalité du portugal | santana)"
+  },
+  {
+   "qid": "Q304464",
+   "name": "São Vicente",
+   "langs": 37,
+   "why": "type non retenu (municipalité du portugal | são vicente)"
+  },
+  {
+   "qid": "Q639161",
+   "name": "Aéroport de Madère",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant funchal | aéroport de madère)"
+  },
+  {
+   "qid": "Q658823",
+   "name": "Santa Cruz",
+   "langs": 36,
+   "why": "type non retenu (municipalité du portugal | santa cruz)"
+  },
+  {
+   "qid": "Q250139",
+   "name": "Ribeira Brava",
+   "langs": 35,
+   "why": "type non retenu (municipalité du portugal | ribeira brava)"
+  },
+  {
+   "qid": "Q221412",
+   "name": "Porto Moniz",
+   "langs": 34,
+   "why": "type non retenu (municipalité du portugal | porto moniz)"
+  },
+  {
+   "qid": "Q757078",
+   "name": "Calheta",
+   "langs": 34,
+   "why": "type non retenu (municipalité de madère | calheta)"
+  },
+  {
+   "qid": "Q943911",
+   "name": "Ponta do Sol",
+   "langs": 32,
+   "why": "type non retenu (municipalité de madère | ponta do sol)"
+  },
+  {
+   "qid": "Q473169",
+   "name": "Pico Ruivo",
+   "langs": 29,
+   "why": "type non retenu (montagne portugaise | pico ruivo)"
+  },
+  {
+   "qid": "Q857346",
+   "name": "Caniço",
+   "langs": 24,
+   "why": "type non retenu (freguesia | caniço)"
+  },
+  {
+   "qid": "Q1192102",
+   "name": "Pico do Areeiro",
+   "langs": 21,
+   "why": "type non retenu (montagne portugaise | pico do areeiro)"
+  },
+  {
+   "qid": "Q857666",
+   "name": "Camacha",
+   "langs": 20,
+   "why": "type non retenu (freguesia du portugal | camacha)"
+  },
+  {
+   "qid": "Q1179064",
+   "name": "Monte",
+   "langs": 20,
+   "why": "type non retenu (freguesia | monte)"
+  },
+  {
+   "qid": "Q857987",
+   "name": "Caniçal",
+   "langs": 18,
+   "why": "type non retenu (freguesia | caniçal)"
+  },
+  {
+   "qid": "Q1272724",
+   "name": "Estádio dos Barreiros",
+   "langs": 17,
+   "why": "type non retenu (estádio dos barreiros)"
+  },
+  {
+   "qid": "Q932115",
+   "name": "Porto da Cruz",
+   "langs": 17,
+   "why": "type non retenu (freguesia | porto da cruz)"
+  },
+  {
+   "qid": "Q1088846",
+   "name": "Ponta Delgada",
+   "langs": 17,
+   "why": "type non retenu (ponta delgada)"
+  },
+  {
+   "qid": "Q602368",
+   "name": "Curral das Freiras",
+   "langs": 17,
+   "why": "type non retenu (freguesia du portugal | curral das freiras)"
+  },
+  {
+   "qid": "Q2580794",
+   "name": "Santo António",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | santo antónio)"
+  },
+  {
+   "qid": "Q2598492",
+   "name": "Ponta do Pargo",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | ponta do pargo)"
+  },
+  {
+   "qid": "Q2853075",
+   "name": "Vol TAP 425",
+   "langs": 16,
+   "why": "type non retenu (deuxième catastrophe aérienne la plus meurtrière de l'histoi)"
+  },
+  {
+   "qid": "Q784791",
+   "name": "Santo António da Serra",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | santo antónio da serra)"
+  },
+  {
+   "qid": "Q2467260",
+   "name": "Campanário",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | campanário)"
+  },
+  {
+   "qid": "Q2469790",
+   "name": "Boaventura",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | boaventura)"
+  },
+  {
+   "qid": "Q1062773",
+   "name": "Jardim do Mar",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | jardim do mar)"
+  },
+  {
+   "qid": "Q946382",
+   "name": "Paul do Mar",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | paul do mar)"
+  },
+  {
+   "qid": "Q1088866",
+   "name": "São Jorge",
+   "langs": 15,
+   "why": "type non retenu (freguesia | são jorge)"
+  },
+  {
+   "qid": "Q2190091",
+   "name": "Sé",
+   "langs": 15,
+   "why": "type non retenu (sé)"
+  },
+  {
+   "qid": "Q2991252",
+   "name": "Madalena do Mar",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | madalena do mar)"
+  },
+  {
+   "qid": "Q2991229",
+   "name": "Gaula",
+   "langs": 15,
+   "why": "type non retenu (freguesia | gaula)"
+  },
+  {
+   "qid": "Q678867",
+   "name": "Serra de Água",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | serra de água)"
+  },
+  {
+   "qid": "Q223437",
+   "name": "Ribeira da Janela",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | ribeira da janela)"
+  },
+  {
+   "qid": "Q2991222",
+   "name": "Estreito de Câmara de Lobos",
+   "langs": 15,
+   "why": "type non retenu (freguesia | estreito de câmara de lobos)"
+  },
+  {
+   "qid": "Q241974",
+   "name": "Arco da Calheta",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | arco da calheta)"
+  },
+  {
+   "qid": "Q1062766",
+   "name": "Prazeres",
+   "langs": 15,
+   "why": "type non retenu (prazeres)"
+  },
+  {
+   "qid": "Q2598227",
+   "name": "São Martinho",
+   "langs": 14,
+   "why": "type non retenu (freguesia portugaise | são martinho)"
+  },
+  {
+   "qid": "Q1813683",
+   "name": "São Pedro",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | são pedro)"
+  },
+  {
+   "qid": "Q2995846",
+   "name": "Estreito da Calheta",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | estreito da calheta)"
+  },
+  {
+   "qid": "Q601896",
+   "name": "Tabua",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | tabua)"
+  },
+  {
+   "qid": "Q776573",
+   "name": "Arco de São Jorge",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | arco de são jorge)"
+  },
+  {
+   "qid": "Q995608",
+   "name": "Faial",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | faial)"
+  },
+  {
+   "qid": "Q2652676",
+   "name": "Achadas da Cruz",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | achadas da cruz)"
+  },
+  {
+   "qid": "Q221244",
+   "name": "Seixal",
+   "langs": 14,
+   "why": "type non retenu (paroisse civile de porto moniz | seixal)"
+  },
+  {
+   "qid": "Q2995874",
+   "name": "Fajã da Ovelha",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | fajã da ovelha)"
+  },
+  {
+   "qid": "Q2078801",
+   "name": "Santa Maria Maior",
+   "langs": 13,
+   "why": "type non retenu (santa maria maior)"
+  },
+  {
+   "qid": "Q2652604",
+   "name": "Santa Luzia",
+   "langs": 13,
+   "why": "type non retenu (santa luzia)"
+  },
+  {
+   "qid": "Q2936371",
+   "name": "Canhas",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | canhas)"
+  },
+  {
+   "qid": "Q2991247",
+   "name": "Ilha",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | ilha)"
+  },
+  {
+   "qid": "Q2991232",
+   "name": "São Roque do Faial",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | são roque do faial)"
+  },
+  {
+   "qid": "Q543476",
+   "name": "Imaculado Coração de Maria",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | imaculado coração de maria)"
+  },
+  {
+   "qid": "Q1296587",
+   "name": "Ponta de São Lourenço",
+   "langs": 13,
+   "why": "type non retenu (proéminence du littoral | ponta de são lourenço)"
+  },
+  {
+   "qid": "Q2652521",
+   "name": "Água de Pena",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | água de pena)"
+  },
+  {
+   "qid": "Q589802",
+   "name": "Santo António da Serra",
+   "langs": 12,
+   "why": "type non retenu (santo antónio da serra)"
+  },
+  {
+   "qid": "Q2420011",
+   "name": "Ribeira Brava",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | ribeira brava)"
+  },
+  {
+   "qid": "Q2652635",
+   "name": "São Roque",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | são roque)"
+  },
+  {
+   "qid": "Q2652513",
+   "name": "São Gonçalo",
+   "langs": 12,
+   "why": "type non retenu (são gonçalo)"
+  },
+  {
+   "qid": "Q2652589",
+   "name": "Porto Moniz",
+   "langs": 12,
+   "why": "type non retenu (freguesia | porto moniz)"
+  },
+  {
+   "qid": "Q2652528",
+   "name": "Quinta Grande",
+   "langs": 12,
+   "why": "type non retenu (quinta grande)"
+  },
+  {
+   "qid": "Q2430699",
+   "name": "Santa Cruz",
+   "langs": 11,
+   "why": "type non retenu (paroisse | santa cruz)"
+  },
+  {
+   "qid": "Q2732058",
+   "name": "Tempête à Madère en 2010",
+   "langs": 11,
+   "why": "type non retenu (tempête à madère en 2010)"
+  },
+  {
+   "qid": "Q2392859",
+   "name": "Santana",
+   "langs": 11,
+   "why": "type non retenu (freguesia de santana | santana)"
+  },
+  {
+   "qid": "Q2085813",
+   "name": "São Vicente",
+   "langs": 11,
+   "why": "type non retenu (são vicente)"
+  },
+  {
+   "qid": "Q2933919",
+   "name": "Calheta",
+   "langs": 11,
+   "why": "type non retenu (freguesia | calheta)"
+  },
+  {
+   "qid": "Q2652508",
+   "name": "Jardim da Serra",
+   "langs": 11,
+   "why": "type non retenu (freguesia du portugal | jardim da serra)"
+  },
+  {
+   "qid": "Q2453696",
+   "name": "Machico",
+   "langs": 10,
+   "why": "type non retenu (freguesia du portugal | machico)"
+  },
+  {
+   "qid": "Q2629775",
+   "name": "Câmara de Lobos",
+   "langs": 10,
+   "why": "type non retenu (freguesia du portugal | câmara de lobos)"
+  },
+  {
+   "qid": "Q775217",
+   "name": "Pico das Torres",
+   "langs": 10,
+   "why": "type non retenu (montagne portugaise | pico das torres)"
+  },
+  {
+   "qid": "Q10353934",
+   "name": "Principauté de Pontinha",
+   "langs": 9,
+   "why": "type non retenu (principauté de pontinha)"
+  },
+  {
+   "qid": "Q2453743",
+   "name": "Ponta do Sol",
+   "langs": 9,
+   "why": "type non retenu (freguesia du portugal | ponta do sol)"
+  },
+  {
+   "qid": "Q7388896",
+   "name": "Vol SATA 730",
+   "langs": 7,
+   "why": "type non retenu (vol sata 730)"
+  },
+  {
+   "qid": "Q3289157",
+   "name": "Téléphérique de Funchal",
+   "langs": 7,
+   "why": "type non retenu (téléphérique de funchal)"
+  },
+  {
+   "qid": "Q10301330",
+   "name": "Îlot de Farol",
+   "langs": 6,
+   "why": "type non retenu (îlot de farol)"
+  },
+  {
+   "qid": "Q6586935",
+   "name": "Casino de Madère",
+   "langs": 6,
+   "why": "type non retenu (établissement de jeu d'argent | casino de madère)"
+  },
+  {
+   "qid": "Q2063403",
+   "name": "Mercado dos Lavradores",
+   "langs": 6,
+   "why": "type non retenu (mercado dos lavradores)"
+  },
+  {
+   "qid": "Q10300764",
+   "name": "Église Saint-Jean-l'Évangéliste de Funchal",
+   "langs": 6,
+   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Funchal"
+  },
+  {
+   "qid": "Q10301308",
+   "name": "Îlot Mole",
+   "langs": 5,
+   "why": "type non retenu (îlot mole)"
+  }
+ ]
+}

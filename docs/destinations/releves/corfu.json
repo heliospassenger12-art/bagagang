@@ -1,0 +1,696 @@
+{
+ "key": "corfu",
+ "name": "Corfou",
+ "aliases": [
+  "corfou",
+  "corfu",
+  "kerkyra"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  39.6667,
+  19.75
+ ],
+ "wikidata": "Q121378",
+ "radiusKm": 35,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q824940",
+   "name": "Mon Repos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.6061,
+   "lon": 19.9258,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée | mon repos",
+   "wikidataDescription": "musée sur l’île de Corfou",
+   "frwiki": "Mon Repos (Corfou)",
+   "image": "Corfu Mon Repos R01.jpg",
+   "description": "Mon Repos est un ancien palais de la famille royale grecque situé dans l'île de Corfou.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q536865",
+   "name": "Angelókastro",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.6784,
+   "lon": 19.6872,
+   "langs": 13,
+   "stars": 2,
+   "type": "château byzantin | angelókastro",
+   "wikidataDescription": "château byzantin sur l'île de Corfou (Grèce)",
+   "frwiki": "Angelókastro",
+   "image": "Angelokastro (Corfu).jpg",
+   "description": "L’Angelókastro (en grec moderne : Αγγελόκαστρο et en vénitien : Castel Sant’Angelo, « château du saint ange ») est un château byzantin situé près de Paleokastrítsa, sur l'île de Corfou. Portail de l’histoire militaire Portail de la Grèce",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2654754",
+   "name": "Temple d'Artémis à Corfou",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.607,
+   "lon": 19.918,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de corfou | temple d'artémis à corfou",
+   "wikidataDescription": "bâtiment de Corfou, Îles Ioniennes (périphérie), en Grèce",
+   "frwiki": "Temple d'Artémis à Corfou",
+   "image": "Temple of Artemis in Corfu (northeast view).jpg",
+   "description": "Le temple d'Artémis à Corfou est un temple grec de l'époque archaïque construit vers 590-580 av. J.-C. dans l'actuelle banlieue de Garitsa, à Corfou, en Grèce, qui était alors une colonie de Corinthe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12878610",
+   "name": "Cathédrale Saints-Jacques-et-Christophe de Corfou",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.6236,
+   "lon": 19.9226,
+   "langs": 12,
+   "stars": 2,
+   "type": "bâtiment de corfou | cathédrale saints-jacques-et-christophe de corfou",
+   "wikidataDescription": "bâtiment de Corfou, Îles Ioniennes (périphérie), en Grèce",
+   "frwiki": "Cathédrale Saints-Jacques-et-Christophe de Corfou",
+   "image": "Corfu Catholic Cathedral R01.jpg",
+   "description": "La cathédrale Saint-Jacques et Saint-Christophe de Corfou, également appelée cathédrale catholique de Corfou, (en grec moderne : Καθεδρικός Ναός Αγίου Χριστοφόρου και Ιακώβου Κέρκυρας) est une église catholique romaine de la ville de Corfou, sur l'île du…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q606185",
+   "name": "Vieux Fort",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.62339,
+   "lon": 19.92895,
+   "langs": 12,
+   "stars": 2,
+   "type": "forteresse vénitienne | vieux fort",
+   "wikidataDescription": "forteresse vénitienne",
+   "frwiki": "Vieux Fort (Corfou)",
+   "image": "Kerkyrapalaiofrourio.JPG",
+   "description": "Le Vieux Fort (en grec moderne : Παλαιό Φρούριο et en vénitien : Fortezza Vecchia), aussi appelé Palaio Frourio, est une forteresse vénitienne située dans la ville de Corfou.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q603447",
+   "name": "Fort Neuf",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.62539,
+   "lon": 19.91708,
+   "langs": 11,
+   "stars": 2,
+   "type": "fort neuf",
+   "wikidataDescription": "",
+   "frwiki": "Fort Neuf",
+   "image": "Corfou-ville-nouvelle citadelle.jpg",
+   "description": "Le Fort Neuf, Nouvelle Citadelle ou Nouveau Fort (en grec moderne : Νέο Φρούριο et en vénitien : Fortèsa Nova) est une forteresse vénitienne située dans la ville de Corfou, dans la nord-ouest de la vieille ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4785398",
+   "name": "Musée archéologique de Corfou",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.6188,
+   "lon": 19.9219,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | musée archéologique de corfou",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée archéologique de Corfou",
+   "image": "Museu Arqueològic de Corfú, exterior.JPG",
+   "description": "Le musée archéologique de Corfou (en grec moderne : Αρχαιολογικό Μουσείο Κέρκυρας), à Corfou, en Grèce, abrite et expose des artéfacts provenant d'anciennes collections privées et de fouilles archéologiques effectuées à Corfou.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q276900",
+   "name": "Musée d'Art byzantin Antivouniotissa",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 39.62744,
+   "lon": 19.92288,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée d'art byzantin antivouniotissa",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Art byzantin Antivouniotissa",
+   "image": "Mouseio Antivouniotissas.PNG",
+   "description": "Le musée d'art byzantin Antivouniotissa est un musée d'art religieux à Corfou, en Grèce, situé dans une ancienne église du XVe siècle dans la vieille ville de Corfou.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7126255",
+   "name": "Palais de Saint-Michel et Saint-Georges",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.62583,
+   "lon": 19.92469,
+   "langs": 8,
+   "stars": 2,
+   "type": "bâtiment de corfou | palais de saint-michel et saint-georges",
+   "wikidataDescription": "bâtiment de Corfou, Îles Ioniennes (périphérie), en Grèce",
+   "frwiki": "Palais de Saint-Michel et Saint-Georges",
+   "image": "ΑΝΑΚΤΟΡΟ ΚΕΡΚΥΡΑ.xcf",
+   "description": "Le palais de Saint-Michel et Saint-Georges (en anglais : Palace of St. Michael and St. George) est un palais situé dans la ville de Corfou, en Grèce. Il a été construit par Thomas Maitland, alors haut-commissaire des îles Ioniennes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q17329340",
+   "name": "Cathédrale de la Panagía Spileótissa",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.62584,
+   "lon": 19.92128,
+   "langs": 7,
+   "stars": 2,
+   "type": "église de corfou | cathédrale de la panagía spileótissa",
+   "wikidataDescription": "église de Corfou, Îles Ioniennes (périphérie), en Grèce",
+   "frwiki": "Cathédrale de la Panagía Spileótissa",
+   "image": "20140417 corfu291 Orthodox metropolitan cathedral of Corfu.jpg",
+   "description": "La cathédrale de la Panagía Spileótissa (grec moderne : Μητροπολιτικός Ναός Παναγίας Σπηλαιώτισσας), également connue sous le nom de cathédrale Sainte-Théodora (grec moderne : Μητροπολιτικός Ναός Αγίας Θεοδώρας), est une cathédrale orthodoxe située dans le…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q193226",
+   "name": "Saranda",
+   "langs": 62,
+   "why": "type non retenu (ville albanaise | saranda)"
+  },
+  {
+   "qid": "Q188694",
+   "name": "Butrint",
+   "langs": 61,
+   "why": "type non retenu (ville d'albanie | butrint)"
+  },
+  {
+   "qid": "Q205832",
+   "name": "Corfou",
+   "langs": 56,
+   "why": "type non retenu (ville de l’île grecque de corfou | corfou)"
+  },
+  {
+   "qid": "Q1063498",
+   "name": "République des îles Ioniennes",
+   "langs": 37,
+   "why": "type non retenu (ancien protectorat britannique | république des îles ionienn)"
+  },
+  {
+   "qid": "Q1144233",
+   "name": "Aéroport de Corfou",
+   "langs": 34,
+   "why": "type non retenu (aéroport desservant corfou | aéroport de corfou)"
+  },
+  {
+   "qid": "Q1790776",
+   "name": "Ksamil",
+   "langs": 29,
+   "why": "type non retenu (commune albanaise | ksamil)"
+  },
+  {
+   "qid": "Q1376434",
+   "name": "Incident du détroit de Corfou",
+   "langs": 26,
+   "why": "type non retenu (série d'incidents navals de 1946-48 entre la royal navy et l)"
+  },
+  {
+   "qid": "Q975250",
+   "name": "Parc national de Butrint",
+   "langs": 26,
+   "why": "type non retenu (parc national d'albanie | parc national de butrint)"
+  },
+  {
+   "qid": "Q73723",
+   "name": "Île de Ksamil",
+   "langs": 25,
+   "why": "type non retenu (île d'albanie | île de ksamil)"
+  },
+  {
+   "qid": "Q1908809",
+   "name": "Mathráki",
+   "langs": 22,
+   "why": "type non retenu (île grecque | mathráki)"
+  },
+  {
+   "qid": "Q891803",
+   "name": "Détroit de Corfou",
+   "langs": 21,
+   "why": "type non retenu (détroit | détroit de corfou)"
+  },
+  {
+   "qid": "Q68605",
+   "name": "Vído",
+   "langs": 19,
+   "why": "type non retenu (vído)"
+  },
+  {
+   "qid": "Q2008840",
+   "name": "Incident de Corfou",
+   "langs": 19,
+   "why": "type non retenu (crise diplomatique gréco-italienne | incident de corfou)"
+  },
+  {
+   "qid": "Q1021781",
+   "name": "Érikoussa",
+   "langs": 19,
+   "why": "type non retenu (île grecque | érikoussa)"
+  },
+  {
+   "qid": "Q56240051",
+   "name": "Achilleion",
+   "langs": 18,
+   "why": "type non retenu (bâtiment de corfou | achilleion)"
+  },
+  {
+   "qid": "Q916750",
+   "name": "Paleokastrítsa",
+   "langs": 18,
+   "why": "type non retenu (village de l'île de corfou | paleokastrítsa)"
+  },
+  {
+   "qid": "Q7228287",
+   "name": "Pondikoníssi",
+   "langs": 17,
+   "why": "type non retenu (île grecque | pondikoníssi)"
+  },
+  {
+   "qid": "Q333229",
+   "name": "Mont Pantokrátor",
+   "langs": 16,
+   "why": "type non retenu (montagne | mont pantokrátor)"
+  },
+  {
+   "qid": "Q1209129",
+   "name": "Îles Diapontiques",
+   "langs": 15,
+   "why": "type non retenu (archipel grec | îles diapontiques)"
+  },
+  {
+   "qid": "Q3405245",
+   "name": "Château d'Ali Pacha",
+   "langs": 13,
+   "why": "relu à la main : en Albanie, pas à Corfou"
+  },
+  {
+   "qid": "Q250229",
+   "name": "Lazaréto",
+   "langs": 12,
+   "why": "type non retenu (lazaréto)"
+  },
+  {
+   "qid": "Q1735279",
+   "name": "Kassiópi",
+   "langs": 11,
+   "why": "type non retenu (village grec | kassiópi)"
+  },
+  {
+   "qid": "Q2281686",
+   "name": "Sidári",
+   "langs": 11,
+   "why": "type non retenu (localité | sidári)"
+  },
+  {
+   "qid": "Q12229833",
+   "name": "Gouviá",
+   "langs": 11,
+   "why": "type non retenu (village grec | gouviá)"
+  },
+  {
+   "qid": "Q4120811",
+   "name": "Siège de Corfou",
+   "langs": 10,
+   "why": "type non retenu (siège de la deuxième coalition | siège de corfou)"
+  },
+  {
+   "qid": "Q12229365",
+   "name": "Gastoúri",
+   "langs": 10,
+   "why": "type non retenu (village de l'île de rhodes | gastoúri)"
+  },
+  {
+   "qid": "Q3564009",
+   "name": "Kondókali",
+   "langs": 10,
+   "why": "type non retenu (village de corfou | kondókali)"
+  },
+  {
+   "qid": "Q64865001",
+   "name": "Dème de Corfou-Centre et des îles Diapontiques",
+   "langs": 10,
+   "why": "type non retenu (dème de grèce | dème de corfou-centre et des îles diapontiqu)"
+  },
+  {
+   "qid": "Q992317",
+   "name": "Acharávi",
+   "langs": 10,
+   "why": "type non retenu (localité | acharávi)"
+  },
+  {
+   "qid": "Q16900398",
+   "name": "Spianáda",
+   "langs": 10,
+   "why": "type non retenu (spianáda)"
+  },
+  {
+   "qid": "Q12875675",
+   "name": "Corfou",
+   "langs": 9,
+   "why": "type non retenu (ancien dème | corfou)"
+  },
+  {
+   "qid": "Q64868574",
+   "name": "Dème de Corfou-Nord",
+   "langs": 9,
+   "why": "type non retenu (dème de l'île de corfou | dème de corfou-nord)"
+  },
+  {
+   "qid": "Q12199819",
+   "name": "Potamós",
+   "langs": 9,
+   "why": "type non retenu (village de corfou | potamós)"
+  },
+  {
+   "qid": "Q393944",
+   "name": "Ágios Geórgios",
+   "langs": 9,
+   "why": "type non retenu (commune grecque | ágios geórgios)"
+  },
+  {
+   "qid": "Q65273062",
+   "name": "Dème de Corfou-Sud",
+   "langs": 9,
+   "why": "type non retenu (dème de corfou | dème de corfou-sud)"
+  },
+  {
+   "qid": "Q1772340",
+   "name": "Bataille d'Elaia-Kalamas",
+   "langs": 9,
+   "why": "type non retenu (bataille d'elaia-kalamas)"
+  },
+  {
+   "qid": "Q652648",
+   "name": "Argyrádes",
+   "langs": 9,
+   "why": "type non retenu (localité | argyrádes)"
+  },
+  {
+   "qid": "Q12878734",
+   "name": "Kanália",
+   "langs": 9,
+   "why": "type non retenu (localité | kanália)"
+  },
+  {
+   "qid": "Q740545",
+   "name": "Kokkíni",
+   "langs": 9,
+   "why": "type non retenu (localité | kokkíni)"
+  },
+  {
+   "qid": "Q3527866",
+   "name": "Théâtre municipal de Corfou",
+   "langs": 9,
+   "why": "doublon de Cathédrale Saints-Jacques-et-Christophe de Corfou"
+  },
+  {
+   "qid": "Q1227727",
+   "name": "Académie ionienne",
+   "langs": 8,
+   "why": "type non retenu (académie ionienne)"
+  },
+  {
+   "qid": "Q12810411",
+   "name": "Siège de Corfou",
+   "langs": 8,
+   "why": "type non retenu (bataille de 1537 | siège de corfou)"
+  },
+  {
+   "qid": "Q2067955",
+   "name": "Pélekas",
+   "langs": 8,
+   "why": "type non retenu (localité | pélekas)"
+  },
+  {
+   "qid": "Q825412",
+   "name": "Liapádes",
+   "langs": 8,
+   "why": "type non retenu (village de l'île de rhodes | liapádes)"
+  },
+  {
+   "qid": "Q14204125",
+   "name": "Benítses",
+   "langs": 8,
+   "why": "type non retenu (localité | benítses)"
+  },
+  {
+   "qid": "Q642531",
+   "name": "Sinarádes",
+   "langs": 8,
+   "why": "type non retenu (village de corfou | sinarádes)"
+  },
+  {
+   "qid": "Q1209126",
+   "name": "Diáplo",
+   "langs": 8,
+   "why": "type non retenu (île inhabitée du dème de corfou-centre et des îles diapontiq)"
+  },
+  {
+   "qid": "Q495148",
+   "name": "Musée d'art asiatique de Corfou",
+   "langs": 8,
+   "why": "doublon de Cathédrale Saints-Jacques-et-Christophe de Corfou"
+  },
+  {
+   "qid": "Q3330811",
+   "name": "Musée serbe de Corfou",
+   "langs": 8,
+   "why": "doublon de Cathédrale Saints-Jacques-et-Christophe de Corfou"
+  },
+  {
+   "qid": "Q827187",
+   "name": "Parélii",
+   "langs": 7,
+   "why": "type non retenu (ancien dème de corfou | parélii)"
+  },
+  {
+   "qid": "Q763214",
+   "name": "Doukádes",
+   "langs": 7,
+   "why": "type non retenu (localité | doukádes)"
+  },
+  {
+   "qid": "Q16322646",
+   "name": "Áno Períthia",
+   "langs": 7,
+   "why": "type non retenu (village de corfou | áno períthia)"
+  },
+  {
+   "qid": "Q827211",
+   "name": "Korissía",
+   "langs": 7,
+   "why": "type non retenu (ancien dème de corfou | korissía)"
+  },
+  {
+   "qid": "Q21555128",
+   "name": "Ágios Matthéos",
+   "langs": 7,
+   "why": "type non retenu (localité | ágios matthéos)"
+  },
+  {
+   "qid": "Q1001585",
+   "name": "Thináli",
+   "langs": 7,
+   "why": "type non retenu (ancien dème de corfou | thináli)"
+  },
+  {
+   "qid": "Q16332692",
+   "name": "Peristerés",
+   "langs": 7,
+   "why": "type non retenu (île | peristerés)"
+  },
+  {
+   "qid": "Q18916568",
+   "name": "Kynopiástes",
+   "langs": 7,
+   "why": "type non retenu (localité | kynopiástes)"
+  },
+  {
+   "qid": "Q7356425",
+   "name": "Róda",
+   "langs": 7,
+   "why": "type non retenu (localité | róda)"
+  },
+  {
+   "qid": "Q12181313",
+   "name": "Avliótes",
+   "langs": 7,
+   "why": "type non retenu (localité | avliótes)"
+  },
+  {
+   "qid": "Q21554931",
+   "name": "Agrós",
+   "langs": 7,
+   "why": "type non retenu (localité | agrós)"
+  },
+  {
+   "qid": "Q12234197",
+   "name": "Káto Korakiána",
+   "langs": 7,
+   "why": "type non retenu (localité | káto korakiána)"
+  },
+  {
+   "qid": "Q934860",
+   "name": "Diákopo",
+   "langs": 7,
+   "why": "type non retenu (île grecque du dème de corfou | diákopo)"
+  },
+  {
+   "qid": "Q2512607",
+   "name": "Velonádes",
+   "langs": 7,
+   "why": "type non retenu (localité | velonádes)"
+  },
+  {
+   "qid": "Q687058",
+   "name": "Achilleio",
+   "langs": 6,
+   "why": "type non retenu (commune grecque | achilleio)"
+  },
+  {
+   "qid": "Q20553728",
+   "name": "Ýpsos",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | ýpsos)"
+  },
+  {
+   "qid": "Q3560286",
+   "name": "Féakes",
+   "langs": 6,
+   "why": "type non retenu (ancien dème de corfou | féakes)"
+  },
+  {
+   "qid": "Q21554961",
+   "name": "Pérama",
+   "langs": 6,
+   "why": "type non retenu (village de corfou | pérama)"
+  },
+  {
+   "qid": "Q16523371",
+   "name": "Trachiá",
+   "langs": 6,
+   "why": "type non retenu (îlot | trachiá)"
+  },
+  {
+   "qid": "Q20312741",
+   "name": "Ágios Stéfanos",
+   "langs": 6,
+   "why": "type non retenu (localité | ágios stéfanos)"
+  },
+  {
+   "qid": "Q7124450",
+   "name": "Pági",
+   "langs": 6,
+   "why": "type non retenu (village grec | pági)"
+  },
+  {
+   "qid": "Q3560364",
+   "name": "Melitiís",
+   "langs": 6,
+   "why": "type non retenu (ancien dème de corfou | melitiís)"
+  },
+  {
+   "qid": "Q3560347",
+   "name": "Esperíes",
+   "langs": 6,
+   "why": "type non retenu (ancien dème de corfou | esperíes)"
+  },
+  {
+   "qid": "Q3560298",
+   "name": "Kassopéa",
+   "langs": 6,
+   "why": "type non retenu (ancien dème de corfou | kassopéa)"
+  },
+  {
+   "qid": "Q7169490",
+   "name": "Perouládes",
+   "langs": 6,
+   "why": "type non retenu (village de corfou | perouládes)"
+  },
+  {
+   "qid": "Q12878795",
+   "name": "Karousádes",
+   "langs": 6,
+   "why": "type non retenu (localité | karousádes)"
+  },
+  {
+   "qid": "Q1396957",
+   "name": "Nýmfes",
+   "langs": 6,
+   "why": "type non retenu (village de corfou | nýmfes)"
+  },
+  {
+   "qid": "Q21555212",
+   "name": "Kríni",
+   "langs": 6,
+   "why": "type non retenu (localité | kríni)"
+  },
+  {
+   "qid": "Q1522529",
+   "name": "Giannádes",
+   "langs": 6,
+   "why": "type non retenu (localité | giannádes)"
+  },
+  {
+   "qid": "Q1694710",
+   "name": "Nisáki",
+   "langs": 6,
+   "why": "type non retenu (localité | nisáki)"
+  },
+  {
+   "qid": "Q972821",
+   "name": "Klimatiá",
+   "langs": 6,
+   "why": "type non retenu (localité | klimatiá)"
+  }
+ ]
+}

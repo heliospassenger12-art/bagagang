@@ -2441,6 +2441,348 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('santorini');
+    return {
+      city: {
+        key: 'santorini',
+        name: 'Santorin',
+        aliases: ['santorin', 'santorini', 'thira'],
+        center: { latitude: 36.388, longitude: 25.4598 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q15819881', 'Cathédrale Saint-Jean-Baptiste de Firá', 'church', ['monuments', 'history'], 36.42053, 25.43081, 2, 'La cathédrale Saint-Jean-Baptiste (grec moderne : Καθεδρικός Ναός Αγίου Ιωάννη του Βαπτιστή), également connue sous le nom de Ntómo (grec moderne : Ντόμο ; italien : Domo), est une église catholique située dans la ville de Firá, sur l\'île de Santorin, en…', 'The Catholic Cathedral (dedicated to St. John the Baptist) situated in the Catholic quarter of Fira, Fira, Santorini island (Thira), Greece.jpg', 'Cathédrale Saint-Jean-Baptiste de Firá'),
+        // prettier-ignore
+        p('Q16895556', 'Musée préhistorique de Théra', 'museum', ['museums', 'history'], 36.4166, 25.4331, 2, 'Le Musée préhistorique de Théra (en grec moderne : Μουσείο Προϊστορικής Θήρας) est situé à Fira, sur l\'île de Santorin, dans les Cyclades, en Grèce. Il est construit sur le site de l\'ancienne église Ypapanti, détruite lors du tremblement de terre de 1956.', 'Prähistorisches Museum Thira 01.jpg', 'Musée préhistorique de Théra'),
+        // prettier-ignore
+        p('Q15104260', 'Profítis Ilías', 'viewpoint', ['viewpoints', 'photo'], 36.37, 25.46444, 2, 'Le Profítis Ilías (grec moderne : Προφήτης Ηλίας, « Prophète Élie ») est une colline de Grèce, point culminant de l\'archipel de Santorin et de son île principale Thíra avec 567 mètres d\'altitude.', 'Emporeio001.jpg', 'Profítis Ilías (Santorin)'),
+        // prettier-ignore
+        p('Q16329594', 'Monastère du Prophète Élie', 'church', ['monuments', 'history'], 36.36852, 25.46347, 2, 'Le monastère du Prophète Élie (en grec moderne : Μονή Προφήτη Ηλία, Moní Profíti Ilía) est un monastère orthodoxe situé sur l\'île de Théra, à Santorin, en Grèce. Il est situé dans la partie sud-est de l\'île, sur le mont Profítis Ilías, à 567 mètres d\'altitude.', 'Προφήτης Ηλίας 2016-08-10 19.32.36.jpg', 'Monastère du Prophète Élie'),
+        // prettier-ignore
+        p('Q25161949', 'Plage Rouge', 'beach', ['beaches', 'water'], 36.34732, 25.39459, 2, 'La plage Rouge est une plage de sable volcanique située sur l\'île de Santorin dans l\'archipel des Cyclades en Grèce. La plage est connue pour son sable rougeâtre, et est réputée pour être une attraction touristique populaire.', 'Red Beach - Panorama - Santorini - Grecia - agosto 2018.jpg', 'Plage Rouge (Santorin)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('mykonos');
+    return {
+      city: {
+        key: 'mykonos',
+        name: 'Mykonos',
+        aliases: ['mykonos'],
+        center: { latitude: 37.45, longitude: 25.33 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q3556988', 'Musée archéologique de Délos', 'museum', ['museums', 'history'], 37.40083, 25.26917, 2, 'Le Musée archéologique de Délos (en grec moderne : Αρχαιολογικό Μουσείο Δήλου) est un musée installé sur l\'île de Délos, dans le sud de la mer Égée, en Grèce. Le musée est connu pour sa vaste collection de statues découvertes sur le site antique.', 'Exterior del Museu Arqueològic de Delos.JPG', 'Musée archéologique de Délos'),
+        // prettier-ignore
+        p('Q1472325', 'Fteliá', 'monument', ['monuments', 'history', 'photo'], 37.461, 25.37542, 2, 'Fteliá (en grec moderne : Φτελιά) est un site archéologique situé sur une plage de l\'île de Mykonos, en Grèce.', 'Ftelia Bay, Mykonos, 060363.jpg', 'Fteliá'),
+        // prettier-ignore
+        p('Q3669454', 'Église de la Panagía Paraportianí', 'church', ['monuments', 'history'], 37.4471, 25.3257, 2, 'L\'église de la Panagía Paraportianí (en grec moderne : Εκκλησία της Παναγίας της Παραπορτιανής, « Notre-Dame de la porte latérale ») est une église chrétienne orthodoxe du XVe siècle, de style byzantin-cycladique, située à Mykonos (ville), dans l\'archipel…', 'Mykonos Panagias Paraportiani.jpg', 'Église de la Panagía Paraportianí'),
+        // prettier-ignore
+        p('Q4785417', 'Musée archéologique de Mykonos', 'museum', ['museums', 'history'], 37.45, 25.32972, 2, 'Le musée archéologique de Mykonos est un musée situé sur l\'île de Mykonos, en Grèce. Ses collections comprennent des pièces datant de la période préhistorique à la période hellénistique.', 'Entrance to AM of Mykonos, 143546.jpg', 'Musée archéologique de Mykonos'),
+        // prettier-ignore
+        p('Q12882680', 'Monastère de la Panagía Tourlianí', 'church', ['monuments', 'history'], 37.4475, 25.39194, 2, 'Le monastère de la Panagía Tourlianí (grec moderne : Μοναστήρι Παναγίας Τουρλιανής) est un monastère orthodoxe situé sur l\'île de Mýkonos, en Grèce. Il est situé au centre du village d\'Áno Merá, dans la partie centrale de l\'île.', 'Monastery of Panagia Tourliani 10.jpg', 'Monastère de la Panagía Tourlianí'),
+        // prettier-ignore
+        p('Q15178241', 'Musée maritime de la mer Égée', 'museum', ['museums', 'history'], 37.4453, 25.3284, 2, 'Le musée maritime égéen est un musée maritime situé à Mykonos, en Grèce. Le fondateur et président du musée, George M. Drakopoulos, a reçu l\'Athens Academy Award et le World Ship Trust\'s Award for Individual Achievement pour la fondation du musée.', 'Mykonos Bougainvillée.JPG', 'Musée maritime de la mer Égée'),
+        // prettier-ignore
+        p('Q27663946', 'Temple d\'Artémis', 'monument', ['monuments', 'history', 'photo'], 37.40083, 25.26639, 2, 'Le temple d\'Artémis ou Artémision est un temple grec antique, dédié à Artémis, situé à Délos.', 'Temple Artemis Delos 0502236.jpg', 'Temple d\'Artémis (Délos)'),
+        // prettier-ignore
+        p('Q27663912', 'Temple d\'Isis', 'monument', ['monuments', 'history', 'photo'], 37.3975, 25.27083, 2, 'Le temple d\'Isis est un ancien temple dédié à Isis sur l\'île de Délos en Grèce.', 'Delos Isistempel 01.jpg', 'Temple d\'Isis (Délos)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('ibiza');
+    return {
+      city: {
+        key: 'ibiza',
+        name: 'Ibiza',
+        aliases: ['ibiza', 'eivissa'],
+        center: { latitude: 38.98, longitude: 1.43 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2942557', 'Cathédrale d\'Ibiza', 'church', ['monuments', 'history'], 38.90667, 1.43667, 2, 'La cathédrale de la Vierge des Neiges est le principal édifice catholique de la ville d\'Ibiza et le siège du diocèse d\'Ibiza.', '20230717 164928 Cathedral in Eivissa (Ibiza).jpg', 'Cathédrale d\'Ibiza'),
+        // prettier-ignore
+        p('Q2274441', 'Parc naturel de Ses Salines', 'park', ['nature', 'family'], 38.80756, 1.41687, 2, 'Le parc naturel de Ses Salines d\'Ibiza et de Formentera (en catalan Parc natural de ses Salines) est un espace naturel protégé des Îles Baléares en Espagne. Il comporte une partie terrestre sur les deux îles et une partie marine.', 'Ibiza ses salines2327.jpg', 'Parc naturel de Ses Salines'),
+        // prettier-ignore
+        p('Q1822057', 'Site archéologique de Sa Caleta', 'monument', ['monuments', 'history', 'photo'], 38.86778, 1.32972, 2, 'Le site archéologique de Sa Caleta désigne des vestiges situés sur un promontoire rocheux à Sa Caleta, à environ dix kilomètres à l\'ouest de la ville d\'Ibiza, dans les îles Baléares, en Espagne. Les Phéniciens ont établi une colonie vers environ 650 av.', 'Phoenician Settlement remains, Sa Caleta, Ibiza 28 May 2012 (2).JPG', 'Site archéologique de Sa Caleta'),
+        // prettier-ignore
+        p('Q4890409', 'Sa Caleta', 'beach', ['beaches', 'water'], 38.86889, 1.33472, 2, 'Sa Caleta est une baie et plage de la municipalité de Sant Josep de sa Talaia, dans le sud de l\'ile d\'Ibiza, dans les îles Baléares, en Espagne. Le site archéologique de Sa Caleta y est situé.', 'Cala Sa Caleta.JPG', 'Sa Caleta'),
+        // prettier-ignore
+        p('Q18345859', 'Phare de Punta Moscater', 'monument', ['monuments', 'history', 'photo'], 39.1177, 1.53321, 2, 'Le Phare de Punta Moscater est un phare situé proche de Sant Joan de Labritja sur la côte nord de l\'île d\'Ibiza, dans l\'archipel des Îles Baléares (Espagne).', 'Lighthouse portinatx eivissa 2003 05.jpg', 'Phare de Punta Moscater'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('tenerife');
+    return {
+      city: {
+        key: 'tenerife',
+        name: 'Tenerife',
+        aliases: ['tenerife'],
+        center: { latitude: 28.2686, longitude: -16.6056 },
+        timezone: 'Atlantic/Canary',
+      },
+      places: [
+        // prettier-ignore
+        p('Q38954', 'Teide', 'monument', ['monuments', 'history', 'photo'], 28.2728, -16.6423, 5, 'Le Teide (en espagnol el Teide) est un stratovolcan situé sur l\'île de Tenerife, dans l\'archipel des îles Canaries, à l\'ouest des côtes de l\'Afrique du Nord.', 'Roque Cinchado und Teide (Zuschnitt).jpg', 'Teide'),
+        // prettier-ignore
+        p('Q34562', 'Cathédrale de La Laguna', 'church', ['monuments', 'history'], 28.489, -16.3164, 3, 'La cathédrale de Notre-Dame des Remèdes (Catedral de Nuestra Señora de los Remedios en espagnol), également connue sous le nom cathédrale de La Laguna (Catedral de La Laguna en espagnol) est la cathédrale catholique de l\'île de Tenerife, avec une belle…', 'La Laguna 2022 - main facade.jpg', 'Cathédrale de La Laguna'),
+        // prettier-ignore
+        p('Q34485', 'Basilique de la Candelaria', 'church', ['monuments', 'history'], 28.35123, -16.3707, 3, 'La Basilique et le Royale Sanctuaire Marial de Notre-Dame de la Candelaria (Basílica y Real Santuario Mariano de Nuestra Señora de la Candelaria en espagnol), également connue sous le nom Basilique de la Candelaria (Basílica de la Candelaria en espagnol)…', 'Basílica de Nuestra Señora de la Candelaria, Candelaria, Tenerife, España, 2012-12-12, DD 02.jpg', 'Basilique de la Candelaria'),
+        // prettier-ignore
+        p('Q1870391', 'Loro Parque', 'experience', ['family', 'nature'], 28.40838, -16.56424, 2, 'Le Loro Parque (en espagnol le parc perroquet) est un parc zoologique situé dans l\'archipel espagnol des Canaries, sur l\'île de Tenerife, à la périphérie de Puerto de la Cruz.', 'Bâtiments loro parque.jpg', 'Loro Parque'),
+        // prettier-ignore
+        p('Q599116', 'Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife', 'church', ['monuments', 'history'], 28.46444, -16.24889, 2, 'L’église Notre-Dame-de-la-Conception (espagnol : iglesia de Nuestra Señora de la Concepción) est l\'église principale de la ville de Santa Cruz de Tenerife dans les îles Canaries (Espagne).', 'Iglesia de Nuestra Señora de la Concepción, Santa Cruz de Tenerife, España, 2012-12-15, DD 06.jpg', 'Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife'),
+        // prettier-ignore
+        p('Q63368', 'Sanctuaire royal du Santísimo Cristo de La Laguna', 'church', ['monuments', 'history'], 28.49361, -16.3125, 2, 'Le sanctuaire royal du Santísimo Cristo de La Laguna est une église de la ville de San Cristóbal de La Laguna à Tenerife dans les îles Canaries (Espagne). L\'église fut construite en 1580 par ordre d\'Alonso Fernández de Lugo (conquérant de l\'île).', 'La Laguna BW 1.JPG', 'Sanctuaire royal du Santísimo Cristo de La Laguna'),
+        // prettier-ignore
+        p('Q1042740', 'Château de San Andrés', 'monument', ['monuments', 'history', 'photo'], 28.50489, -16.1909, 2, 'Le château de San Andrés, en espagnol Castillo de San Andrés, est une ancienne forteresse militaire située dans le village de San Andrés, dans la municipalité de Santa Cruz de Tenerife (Îles Canaries, Espagne).', 'Castillo o Torre de San Andrés.jpg', 'Château de San Andrés'),
+        // prettier-ignore
+        p('Q1451968', 'Musée de la Nature et de l\'Homme', 'museum', ['museums', 'history'], 28.4639, -16.2495, 2, 'Le Musée de la Nature et de l\'Homme (MNH, Museo de la Naturaleza y el Hombre en espagnol), inauguré au milieu des années 1990, est un projet d\'exposition qui appartient à l\'« Organisme autonome des musées et centres du Cabildo de Tenerife », dont le siège…', 'Fachada del Museo de la Naturaleza y el Hombre, Santa Cruz de Tenerife.JPG', 'Musée de la Nature et de l\'Homme'),
+        // prettier-ignore
+        p('Q2013047', 'Observatoire du Teide', 'monument', ['monuments', 'history', 'photo'], 28.3, -16.50972, 2, 'L\'observatoire du Teide (Observatorio del Teide en espagnol) est un observatoire astronomique situé sur le Teide, sur l\'île de Tenerife (îles Canaries), et géré par l\'Institut d\'astrophysique des Canaries.', 'Obs 1.jpg', 'Observatoire du Teide'),
+        // prettier-ignore
+        p('Q2414727', 'Plage de Las Teresitas', 'beach', ['beaches', 'water'], 28.50944, -16.18528, 2, 'La plage de Las Teresitas, en espagnol playa de Las Teresitas, est une plage de la municipalité de Santa Cruz de Tenerife, sur l\'île de Tenerife (îles Canaries, Espagne).', 'Playa de Las Teresitas en Santa Cruz.jpg', 'Plage de Las Teresitas'),
+        // prettier-ignore
+        p('Q1024943', 'Église de la Concepción', 'church', ['monuments', 'history'], 28.49042, -16.32028, 2, 'L\'église Nuestra Señora de la Concepción (Église Notre-Dame de la Concepción) est une église de la ville de San Cristóbal de La Laguna à Tenerife dans les îles Canaries (Espagne). Elle fut la première paroisse créée à Tenerife.', 'Torre de la Concepción. La Laguna, Tenerife. España, Spain.jpg', 'Église de la Concepción (San Cristóbal de La Laguna)'),
+        // prettier-ignore
+        p('Q1843206', 'Siam Park', 'park', ['nature', 'family'], 28.07176, -16.72657, 2, 'Siam Park est un parc aquatique situé à Tenerife dans les îles Canaries, en Espagne. Le parc est axé sur un thème d\'inspiration thaïlandaise. Il est la propriété de l\'homme d\'affaires allemand Wolfgang Kiessling.', 'Siam-Park-Logo.jpg', 'Siam Park'),
+        // prettier-ignore
+        p('Q1454573', 'Temple maçonnique de Santa Cruz de Tenerife', 'monument', ['monuments', 'history', 'photo'], 28.46877, -16.25276, 2, 'Le temple maçonnique de Santa Cruz de Tenerife (Templo Masónico de Santa Cruz de Tenerife) est un bâtiment situé dans la ville de Santa Cruz de Tenerife dans les Îles Canaries en Espagne.', 'Santacruzmasontemple03.jpg', 'Temple maçonnique de Santa Cruz de Tenerife'),
+        // prettier-ignore
+        p('Q2073408', 'Château de San Juan Bautista', 'monument', ['monuments', 'history', 'photo'], 28.45542, -16.25239, 2, 'Le château de San Juan Bautista, en espagnol Castillo de San Juan Bautista, aussi appelé Château Noir, est une ancienne forteresse militaire située dans la ville de Santa Cruz de Tenerife (îles Canaries, Espagne).', 'Castillo de San Juan Bautista-Santa Cruz de Tenerife.jpg', 'Château de San Juan Bautista'),
+        // prettier-ignore
+        p('Q1143245', 'Cueva del Viento', 'monument', ['monuments', 'history', 'photo'], 28.34358, -16.69857, 2, 'La cueva del Viento (« grotte du Vent » en français) forme avec la cueva del Sobrado et quelques autres entrées connexes, le plus grand tube volcanique de l’Union européenne et considéré comme le 6e plus grandes cavités dans la lave après les cinq situés à…', 'At Cueva del Viento 2023 023.jpg', 'Cueva del Viento'),
+        // prettier-ignore
+        p('Q1772649', 'Place d\'Espagne', 'monument', ['monuments', 'history', 'photo'], 28.46701, -16.24733, 2, 'La place d\'Espagne (espagnol : Plaza de España) est la plus grande place des îles Canaries, et est située dans le centre de la ville de Santa Cruz de Tenerife, en Espagne, à quelques mètres au nord de l\'auditorium de Tenerife, et elle est la plaque…', 'Plaza de España(Santa Cruz de Tenerife).jpg', 'Place d\'Espagne (Santa Cruz de Tenerife)'),
+        // prettier-ignore
+        p('Q5757552', 'Château de San Felipe', 'monument', ['monuments', 'history', 'photo'], 28.41417, -16.55833, 2, 'Le château de San Felipe, en espagnol Castillo de San Felipe, est une ancienne forteresse militaire située dans la municipalité de Puerto de la Cruz (Tenerife, îles Canaries, Espagne). Le château est l\'un des quatre anciens forts qui défendaient la ville.', 'Castillo San Felipe, Puerto de la Cruz, Tenerife, España, 2012-12-13, DD 02.jpg', 'Château de San Felipe (Puerto de la Cruz)'),
+        // prettier-ignore
+        p('Q3198233', 'Château de San Miguel', 'monument', ['monuments', 'history', 'photo'], 28.37306, -16.76611, 2, 'Le château de San Miguel, en espagnol Castillo de San Miguel, est une ancienne forteresse militaire située dans le village de Garachico (Tenerife, îles Canaries, Espagne).', 'Gara15.jpg', 'Château de San Miguel (Garachico)'),
+        // prettier-ignore
+        p('Q3393454', 'Monument naturel du Roque de Garachico', 'monument', ['monuments', 'history', 'photo'], 28.3797, -16.7626, 2, 'Le Roque de Garachico est un îlot canarien localisé sur la côte nord de l\'île de Tenerife (Canaries, Espagne), appartenant à la commune de Garachico.', 'Tenerife - Roque Garachico 02.jpg', 'Monument naturel du Roque de Garachico'),
+        // prettier-ignore
+        p('Q2886105', 'Musée archéologique de Puerto de la Cruz', 'museum', ['museums', 'history'], 28.41694, -16.5525, 2, 'Le Musée Archéologique de Puerto de la Cruz (espagnol : Museo Arqueológico de Puerto de la Cruz) est un musée archéologique situé dans la ville de Puerto de la Cruz à Tenerife, dans les Îles Canaries, en Espagne.', 'Archaeological Museum of Puerto de la Cruz 02.jpg', 'Musée archéologique de Puerto de la Cruz'),
+        // prettier-ignore
+        p('Q177566', 'Jardin d\'acclimatation de La Orotava', 'park', ['nature', 'family'], 28.41139, -16.53583, 2, 'Le Jardin d\'acclimatation de La Orotava est un jardin botanique situé à Puerto de la Cruz sur l\'île de Tenerife dans l\'archipel des îles Canaries (Espagne).', 'Botanico 2005.jpg', 'Jardin d\'acclimatation de La Orotava'),
+        // prettier-ignore
+        p('Q6063121', 'Parc naturel de la Corona Forestal', 'park', ['nature', 'family'], 28.25, -16.53333, 2, 'Le parc naturel de la Corona Forestal est un parc naturel situé sur l\'île de Tenerife, dans les Îles Canaries en Espagne.', 'Pinar y Teide.jpg', 'Parc naturel de la Corona Forestal'),
+        // prettier-ignore
+        p('Q4729518', 'Église de Tous-les-Saints de Puerto de la Cruz', 'church', ['monuments', 'history'], 28.40944, -16.54833, 2, 'L’église de Tous-les-Saints (en espagnol : Iglesia Anglicana de Todos los Santos) est une église anglicane située dans la ville de Puerto de la Cruz sur l\'île de Tenerife (îles Canaries, Espagne).', 'Puerto IglesiaInglesa 01.jpg', 'Église de Tous-les-Saints de Puerto de la Cruz'),
+        // prettier-ignore
+        p('Q15809316', 'Phare de Punta Abona', 'monument', ['monuments', 'history', 'photo'], 28.14806, -16.42694, 2, 'Le phare de Punta Abona est un phare situé sur la côte sud-est, dans la commune d\'Arico et à l\'extrémité de Punta Abona, sur l\'île de la Tenerife, dans les Îles Canaries (Espagne).', 'Faro de punta abona 2018.JPG', 'Phare de Punta Abona'),
+        // prettier-ignore
+        p('Q3739807', 'Phare de Punta del Hidalgo', 'monument', ['monuments', 'history', 'photo'], 28.57637, -16.32878, 2, 'Le phare de Punta del Hidalgo est un phare situé sur la commune de San Cristóbal de La Laguna à l\'extrémité de Punta del Hidalgo, sur l\'île de la Tenerife, dans les Îles Canaries (Espagne).', 'PuntaHidalgo Lighthouse.jpg', 'Phare de Punta del Hidalgo'),
+        // prettier-ignore
+        p('Q4891034', 'Théâtre Guimerá', 'monument', ['localCulture', 'monuments'], 28.46591, -16.2505, 2, 'Le théâtre Guimerá est un situé dans la ville de Santa Cruz de Tenerife à Tenerife (îles Canaries). Consacré, entre autres fonctions, aux représentations théâtrales, il est le théâtre le plus ancien des Canaries, inauguré en 1851.', 'Teatro Guimera.jpg', 'Théâtre Guimerá'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('gran-canaria');
+    return {
+      city: {
+        key: 'gran-canaria',
+        name: 'Grande Canarie',
+        aliases: ['grande canarie', 'gran canaria', 'las palmas'],
+        center: { latitude: 27.9667, longitude: -15.6 },
+        timezone: 'Atlantic/Canary',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1385934', 'Cathédrale des Canaries', 'church', ['monuments', 'history'], 28.1007, -15.41516, 2, 'La cathédrale des Canaries ou cathédrale Sainte-Anne (en espagnol : catedral de Canarias ou catedral de Santa Ana) est une cathédrale catholique située dans la ville de Las Palmas de Gran Canaria sur la plaza Santa Ana, dans la communauté autonome des Îles…', 'Catedral Santa Ana.jpg', 'Cathédrale des Canaries'),
+        // prettier-ignore
+        p('Q368857', 'Monument naturel de la Caldeira de Bandama', 'monument', ['monuments', 'history', 'photo'], 28.0292, -15.4578, 2, 'Le monument naturel de la Caldeira de Bandama est une aire protégée de type monument naturel classée site d\'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).', 'Caldera de Bandama 01.jpg', 'Monument naturel de la Caldeira de Bandama'),
+        // prettier-ignore
+        p('Q1303386', 'Jardín Botánico Canario Viera y Clavijo', 'park', ['nature', 'family'], 28.06361, -15.46333, 2, 'Le Jardín Botánico Canario Viera y Clavijo, également connu sous le nom de Jardín Canario, est un jardin botanique situé sur l’île espagnole de Grande Canarie.', 'Jardín canario 12.JPG', 'Jardín Botánico Canario Viera y Clavijo'),
+        // prettier-ignore
+        p('Q128508347', 'Monument naturel du ravin de Guayadeque', 'monument', ['monuments', 'history', 'photo'], 27.9327, -15.4857, 2, 'Le monument naturel du ravin de Guayadeque est une aire protégée de type monument naturel classée site d\'importance communautaire, créée en 1991 dans les îles Canaries (Espagne).', 'Barrango Guayadeque hacia el mar.JPG', 'Monument naturel du ravin de Guayadeque'),
+        // prettier-ignore
+        p('Q3426178', 'Plage de Las Canteras', 'beach', ['beaches', 'water'], 28.14, -15.43611, 2, 'La plage de Las Canteras est la plage urbaine principale de la ville de Las Palmas de Grande Canarie. Fréquentée toute l\'année, elle est la plage préférée de la plupart des habitants de la ville et des touristes.', 'Canteras 5335 Pan (46886275114).jpg', 'Plage de Las Canteras'),
+        // prettier-ignore
+        p('Q910282', 'Palmitos Park', 'experience', ['family', 'nature'], 27.83528, -15.61611, 2, 'Palmitos Park est un jardin botanique et parc zoologique espagnol situé dans l\'archipel des Canaries, sur l\'île de Grande Canarie.', 'Palmitos Park-entrance.jpg', 'Palmitos Park'),
+        // prettier-ignore
+        p('Q3739792', 'Phare de Maspalomas', 'monument', ['monuments', 'history', 'photo'], 27.73528, -15.59889, 2, 'Le phare de Maspalomas est un phare situé à Maspalomas dans la municipalité de San Bartolomé de Tirajana, à l\'extrémité sud de l\'île de Grande Canarie (Espagne).', 'Maspalomas 01.jpg', 'Phare de Maspalomas'),
+        // prettier-ignore
+        p('Q6063119', 'Parc naturel de Tamadaba', 'park', ['nature', 'family'], 28.03496, -15.72448, 2, 'Le parc naturel de Tamadaba est une aire protégée de type parc naturel classée zone spéciale de conservation et site d\'importance communautaire, créée en 1987 dans les Îles Canaries (Espagne).', 'Parque Natural de Tamadaba 15.JPG', 'Parc naturel de Tamadaba'),
+        // prettier-ignore
+        p('Q11073223', 'Parc naturel de Pilancones', 'park', ['nature', 'family'], 27.87649, -15.62952, 2, 'Le parc naturel de Pilancones est une aire protégée de type parc naturel classée zone spéciale de conservation et site d\'importance communautaire, créée en 1987 dans les Îles Canaries (Espagne).', 'Ayagaures.jpg', 'Parc naturel de Pilancones'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('crete');
+    return {
+      city: {
+        key: 'crete',
+        name: 'Crète',
+        aliases: ['crete', 'heraklion', 'la canee', 'chania'],
+        center: { latitude: 35.2, longitude: 25 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q916136', 'Spinalónga', 'monument', ['monuments', 'history', 'photo'], 35.27337, 25.74577, 3, 'Spinalónga (grec moderne : Σπιναλόγκα) est un îlot forteresse situés en Crète, à l’entrée ouest du golfe de Mirabello, face à la ville d’Eloúnda, non loin d’Ágios Nikólaos dans le district régional du Lassíthi.', '20090620 Spinalogka Elounta panoramic view from the mountain.jpg', 'Spinalónga'),
+        // prettier-ignore
+        p('Q541696', 'Monastère d\'Arkadi', 'church', ['monuments', 'history'], 35.30994, 24.62933, 2, 'Le monastère d’Arkadi est un monastère orthodoxe situé sur un plateau fertile à 23 km au sud-est de Réthymnon, sur l\'île de Crète (en Grèce).', 'MoniArkadiou1.JPG', 'Monastère d\'Arkadi'),
+        // prettier-ignore
+        p('Q1136193', 'Gortyne', 'monument', ['monuments', 'history', 'photo'], 35.06313, 24.94681, 2, 'Gortyne (en grec ancien Γόρτυ(v)ς ou Γόρτυνα / Gortu(n)s ou Gortuna, qui sera transcrit en latin Gortus, Gortun ou Gortuna) est une ancienne cité grecque (polis) dans le sud de la partie centrale de la Crète, sur les bords du fleuve Léthée et au pied du…', 'Gortyn 5.jpg', 'Gortyne'),
+        // prettier-ignore
+        p('Q636972', 'Musée archéologique d\'Héraklion', 'museum', ['museums', 'history'], 35.33944, 25.13722, 2, 'Le musée archéologique d’Héraklion (en grec moderne : Αρχαιολογικό Μουσείο Ηρακλείου) est l\'un des principaux musées de Grèce. Il dépend directement du Directorat général des antiquités au ministère grec de la culture.', 'Building of the Archaeological Museum of Heraklion, 061381.jpg', 'Musée archéologique d\'Héraklion'),
+        // prettier-ignore
+        p('Q2942217', 'Cathédrale Saint-Ménas d\'Héraklion', 'church', ['monuments', 'history'], 35.33761, 25.13094, 2, 'La cathédrale Saint-Ménas (ou Hagios Minas, en grec moderne : Άγιος Μηνάς), située à Héraklion, sur l\'île grecque de Crète, est un édifice religieux orthodoxe appartenant à l’Église de Crète.', 'Catedral (Heraclion).jpg', 'Cathédrale Saint-Ménas d\'Héraklion'),
+        // prettier-ignore
+        p('Q603920', 'Forteresse d\'Héraklion', 'monument', ['monuments', 'history', 'photo'], 35.34461, 25.13689, 2, 'La forteresse de Koules (en grec moderne : Κούλες) est une construction vénitienne gardant l\'entrée du port d\'Héraklion, en Crète.', null, 'Forteresse d\'Héraklion'),
+        // prettier-ignore
+        p('Q864878', 'Lac de Kournás', 'monument', ['monuments', 'history', 'photo'], 35.33028, 24.27556, 2, 'Le lac de Kournás (en grec moderne : Λίμνη Κουρνά) est un lac de Crète en Grèce, situé près du village de Kournás, dans le district régional de La Canée. Situé à 5 km de la côte nord de l\'île, près de Georgioúpoli, sa circonférence est de 3,5 km.', 'Duck in Kournas lake, Chania.jpg', 'Lac de Kournás'),
+        // prettier-ignore
+        p('Q609669', 'Forteresse de Frangokastello', 'monument', ['monuments', 'history', 'photo'], 35.1822, 24.2339, 2, 'La forteresse de Frangokástello (grec moderne : Φρούριο Φραγκοκάστελλο — « Phrourio Phrangokastello »), également connue sous le nom italien de Castelfranco, initialement appelée Ágios Nikítas (grec moderne : Άγιος Νικήτας), est un forteresse située dans…', 'Frangokastello R03.jpg', 'Forteresse de Frangokastello'),
+        // prettier-ignore
+        p('Q4292348', 'Mosquée Hassan Pacha', 'church', ['monuments', 'history'], 35.5173, 24.0178, 2, 'La mosquée Hassan Pacha (en grec moderne Τζαμί του Κιουτσούκ Χασάν (Dzami tou Kioutsouk Khasan), appelée également mosquée du bord de mer (en grec moderne : Γιαλί Τζαμί (Yali Dzami), du turc « Yalı Camii », littéralement Mosquée de la rive) ou encore…', 'Mosque harbour Chania 2.jpg', 'Mosquée Hassan Pacha (La Canée)'),
+        // prettier-ignore
+        p('Q4426010', 'Cathédrale Saint-Tite', 'church', ['monuments', 'history'], 35.34012, 25.13474, 2, 'La cathédrale Saint-Titus (grec moderne : Καθεδρικός Ναός Αγίου Τίτου), également connue sous le nom d\'église Saint-Tite, est une église orthodoxe située à Héraklion, en Crète.', 'Outside church Hagios Titos Heraklion.jpg', 'Cathédrale Saint-Tite'),
+        // prettier-ignore
+        p('Q25394719', 'Plage de Préveli', 'beach', ['beaches', 'water'], 35.15222, 24.47389, 2, 'La plage de Préveli (en grec moderne : Φοινικόδασος της Πρέβελης, Finikodasos tis Prevelis) est une plage située sur la côte sud de l\'île grecque méditerranéenne de Crète.', 'Preveli beach 01.jpg', 'Plage de Préveli'),
+        // prettier-ignore
+        p('Q4785399', 'Musée archéologique de La Canée', 'museum', ['museums', 'history'], 35.517, 24.03772, 2, 'Le musée archéologique de La Canée est un musée archéologique situé à La Canée, sur l\'île de Crète, en Grèce.', 'Archaeological Museum of Chania.jpg', 'Musée archéologique de La Canée'),
+        // prettier-ignore
+        p('Q4204518', 'Musée historique de Crète', 'museum', ['museums', 'history'], 35.34181, 25.13117, 2, 'Le musée historique de Crète est fondé par la Société des études historiques crétoises, en 1953. Il est installé dans un bâtiment néoclassique d\'une grande valeur architecturale, la maison A. & M.', 'Historical Museum of Crete Front 2016.jpg', 'Musée historique de Crète'),
+        // prettier-ignore
+        p('Q10300170', 'Église Saint-Nicolas de La Canée', 'church', ['monuments', 'history'], 35.5164, 24.02219, 2, 'L\'église Saint-Nicolas de La Canée (en grec moderne : Ιερός Ναός Αγίου Νικολάου, en italien : San Nicolo), à l\'époque ottomane appelée aussi Mosquée du Souverain (en turc : Hünkâr Camii, en grec moderne : Χιουγκιάρ Τζαμισί) est une église située à La Canée…', 'Chania ag nikolaos.jpg', 'Église Saint-Nicolas de La Canée'),
+        // prettier-ignore
+        p('Q2598833', 'Musée maritime de Crète', 'museum', ['museums', 'history'], 35.51808, 24.01583, 2, 'Le musée maritime de Crète (ou musée maritime de La Canée) se trouve dans le port crétois de La Canée en Grèce. Il se situe dans la forteresse Firkas. Il a ouvert en 1973.', 'Replica Minoan ship.jpg', 'Musée maritime de Crète'),
+        // prettier-ignore
+        p('Q108554947', 'Mosquée du sultan Ibrahim', 'church', ['monuments', 'history'], 35.37236, 24.47119, 2, 'La mosquée Ibrahim Han (grec moderne : Τζαμί του Ιμπραήμ Χαν; turc : İbrahim Han Camii), également connue sous le nom de mosquée du sultan Ibrahim (grec moderne : Τζαμί του Σουλτάνου Ιμπραήμ), est une mosquée ottomane historique située dans la ville de…', 'Sultan Ibrahim tzami from S.JPG', 'Mosquée du sultan Ibrahim'),
+        // prettier-ignore
+        p('Q6980521', 'Musée d\'histoire naturelle de Crète', 'museum', ['museums', 'history'], 35.3419, 25.1266, 2, 'Le Musée d\'histoire naturelle de Crète est un musée grec situé dans une ancienne centrale électrique d\'Héraklion en Crète.', 'Musée histoire naturelle de Crète à Héraklion.JPG', 'Musée d\'histoire naturelle de Crète'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('rhodes');
+    return {
+      city: {
+        key: 'rhodes',
+        name: 'Rhodes',
+        aliases: ['rhodes', 'rodos'],
+        center: { latitude: 36.1667, longitude: 28 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q931371', 'Palais des grands maîtres', 'monument', ['monuments', 'history', 'photo'], 36.4457, 28.2241, 2, 'Le Palais des grands maîtres de Rhodes ou palais des chevaliers est un édifice monumental et fortifié situé sur l\'île de Rhodes. Forteresse byzantine à l\'origine, il a été agrandi et adapté par l\'Ordre de Saint-Jean de Jérusalem au début du XIVe siècle.', null, 'Palais des grands maîtres'),
+        // prettier-ignore
+        p('Q2381941', 'Mosquée Süleymaniye de Rhodes', 'church', ['monuments', 'history'], 36.444, 28.2243, 2, 'La mosquée Süleymaniye ou mosquée de Soliman (Τζαμί του Σουλεϊμάν) est un édifice ottoman dans la ville grecque de Rhodes. Elle a été commanditée par le sultan Soliman le Magnifique en 1522, au lendemain de la prise de la cité par les Turcs ottomans.', 'Rhodos, the Mosque of Suleiman, Rhodes city 01.jpg', 'Mosquée Süleymaniye de Rhodes'),
+        // prettier-ignore
+        p('Q2920386', 'Synagogue Kahal Shalom', 'church', ['monuments', 'history'], 36.4422, 28.2304, 2, 'La synagogue Kahal Shalom, en grec moderne : Συναγωγή Καχάλ Σαλόμ, en hébreu : בית הכנסת קהל קדוש שלום / Beit HaKnesset Kahal Kadosh Shalom, signifiant en français : Synagogue de la Sainte Congrégation de la Paix, est une synagogue sépharade, située à La…', 'Rosi, Kahal Shalom Synagogue, int. 01.JPG', 'Synagogue Kahal Shalom'),
+        // prettier-ignore
+        p('Q16538434', 'Cathédrale Saint-François-d\'Assise de Rhodes', 'church', ['monuments', 'history'], 36.4393, 28.225, 2, 'La cathédrale Saint-François d\'Assise (en grec moderne : Εκκλησία του Αγ. Φραγκίσκου της Ασίζης), également appelée cathédrale catholique de Rhodes, est une église catholique romaine située dans la ville de Rhodes, en Grèce.', 'Francis of Assisi in Rhodes P8220653.JPG', 'Cathédrale Saint-François-d\'Assise de Rhodes'),
+        // prettier-ignore
+        p('Q31833', 'Aquarium de Rhodes', 'experience', ['family', 'water'], 36.4571, 28.2207, 2, 'L\'aquarium de Rhodes est un aquarium grec situé à Rhodes. C\'est la partie ouverte au public et la principale source de revenus de la station hydrobiologique de Rhodes du Centre hellénique de Recherches marines (Ελληνικoύ Κέντρoυ Θαλασσίων Ερευνών ).', 'Holothurie Détail Rhodes.jpg', 'Aquarium de Rhodes'),
+        // prettier-ignore
+        p('Q3557443', 'Acropole de Rhodes', 'monument', ['monuments', 'history', 'photo'], 36.4402, 28.2109, 2, 'L\'acropole de Rhodes (grec moderne : Ακρόπολη της Ρόδου) est une acropole de la Grèce antique datant de l’époque classique (Ve – IIIe siècle av. J.-C.) et située en Grèce, à trois kilomètres du centre de Rhodes, dans l\'île du même nom.', 'Acropolis of Rhodes overview.JPG', 'Acropole de Rhodes'),
+        // prettier-ignore
+        p('Q27061866', 'Forteresse de Feraklos', 'monument', ['monuments', 'history', 'photo'], 36.17, 28.09889, 2, 'La forteresse de Feraklos (en grec moderne : Kάστρο Φεράκλου, « château de Feraklos ») ou Feraklou (Φερακλού) et Faraklenon (Φαρακλενόν), est une forteresse médiévale en ruine située sur une haute colline surplombant le village de Charaki sur la côte est…', 'Charaki, Feraklos Castle (10).jpg', 'Forteresse de Feraklos'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('corfu');
+    return {
+      city: {
+        key: 'corfu',
+        name: 'Corfou',
+        aliases: ['corfou', 'corfu', 'kerkyra'],
+        center: { latitude: 39.6667, longitude: 19.75 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q824940', 'Mon Repos', 'museum', ['museums', 'history'], 39.6061, 19.9258, 2, 'Mon Repos est un ancien palais de la famille royale grecque situé dans l\'île de Corfou.', 'Corfu Mon Repos R01.jpg', 'Mon Repos (Corfou)'),
+        // prettier-ignore
+        p('Q536865', 'Angelókastro', 'monument', ['monuments', 'history', 'photo'], 39.6784, 19.6872, 2, 'L’Angelókastro (en grec moderne : Αγγελόκαστρο et en vénitien : Castel Sant’Angelo, « château du saint ange ») est un château byzantin situé près de Paleokastrítsa, sur l\'île de Corfou. Portail de l’histoire militaire Portail de la Grèce', 'Angelokastro (Corfu).jpg', 'Angelókastro'),
+        // prettier-ignore
+        p('Q2654754', 'Temple d\'Artémis à Corfou', 'monument', ['monuments', 'history', 'photo'], 39.607, 19.918, 2, 'Le temple d\'Artémis à Corfou est un temple grec de l\'époque archaïque construit vers 590-580 av. J.-C. dans l\'actuelle banlieue de Garitsa, à Corfou, en Grèce, qui était alors une colonie de Corinthe.', 'Temple of Artemis in Corfu (northeast view).jpg', 'Temple d\'Artémis à Corfou'),
+        // prettier-ignore
+        p('Q12878610', 'Cathédrale Saints-Jacques-et-Christophe de Corfou', 'church', ['monuments', 'history'], 39.6236, 19.9226, 2, 'La cathédrale Saint-Jacques et Saint-Christophe de Corfou, également appelée cathédrale catholique de Corfou, (en grec moderne : Καθεδρικός Ναός Αγίου Χριστοφόρου και Ιακώβου Κέρκυρας) est une église catholique romaine de la ville de Corfou, sur l\'île du…', 'Corfu Catholic Cathedral R01.jpg', 'Cathédrale Saints-Jacques-et-Christophe de Corfou'),
+        // prettier-ignore
+        p('Q606185', 'Vieux Fort', 'monument', ['monuments', 'history', 'photo'], 39.62339, 19.92895, 2, 'Le Vieux Fort (en grec moderne : Παλαιό Φρούριο et en vénitien : Fortezza Vecchia), aussi appelé Palaio Frourio, est une forteresse vénitienne située dans la ville de Corfou.', 'Kerkyrapalaiofrourio.JPG', 'Vieux Fort (Corfou)'),
+        // prettier-ignore
+        p('Q603447', 'Fort Neuf', 'monument', ['monuments', 'history', 'photo'], 39.62539, 19.91708, 2, 'Le Fort Neuf, Nouvelle Citadelle ou Nouveau Fort (en grec moderne : Νέο Φρούριο et en vénitien : Fortèsa Nova) est une forteresse vénitienne située dans la ville de Corfou, dans la nord-ouest de la vieille ville.', 'Corfou-ville-nouvelle citadelle.jpg', 'Fort Neuf'),
+        // prettier-ignore
+        p('Q4785398', 'Musée archéologique de Corfou', 'museum', ['museums', 'history'], 39.6188, 19.9219, 2, 'Le musée archéologique de Corfou (en grec moderne : Αρχαιολογικό Μουσείο Κέρκυρας), à Corfou, en Grèce, abrite et expose des artéfacts provenant d\'anciennes collections privées et de fouilles archéologiques effectuées à Corfou.', 'Museu Arqueològic de Corfú, exterior.JPG', 'Musée archéologique de Corfou'),
+        // prettier-ignore
+        p('Q276900', 'Musée d\'Art byzantin Antivouniotissa', 'museum', ['museums', 'art'], 39.62744, 19.92288, 2, 'Le musée d\'art byzantin Antivouniotissa est un musée d\'art religieux à Corfou, en Grèce, situé dans une ancienne église du XVe siècle dans la vieille ville de Corfou.', 'Mouseio Antivouniotissas.PNG', 'Musée d\'Art byzantin Antivouniotissa'),
+        // prettier-ignore
+        p('Q7126255', 'Palais de Saint-Michel et Saint-Georges', 'monument', ['monuments', 'history', 'photo'], 39.62583, 19.92469, 2, 'Le palais de Saint-Michel et Saint-Georges (en anglais : Palace of St. Michael and St. George) est un palais situé dans la ville de Corfou, en Grèce. Il a été construit par Thomas Maitland, alors haut-commissaire des îles Ioniennes.', 'ΑΝΑΚΤΟΡΟ ΚΕΡΚΥΡΑ.xcf', 'Palais de Saint-Michel et Saint-Georges'),
+        // prettier-ignore
+        p('Q17329340', 'Cathédrale de la Panagía Spileótissa', 'church', ['monuments', 'history'], 39.62584, 19.92128, 2, 'La cathédrale de la Panagía Spileótissa (grec moderne : Μητροπολιτικός Ναός Παναγίας Σπηλαιώτισσας), également connue sous le nom de cathédrale Sainte-Théodora (grec moderne : Μητροπολιτικός Ναός Αγίας Θεοδώρας), est une cathédrale orthodoxe située dans le…', '20140417 corfu291 Orthodox metropolitan cathedral of Corfu.jpg', 'Cathédrale de la Panagía Spileótissa'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('madeira');
+    return {
+      city: {
+        key: 'madeira',
+        name: 'Madère',
+        aliases: ['madere', 'madeira', 'funchal'],
+        center: { latitude: 32.75, longitude: -17 },
+        timezone: 'Atlantic/Madeira',
+      },
+      places: [
+        // prettier-ignore
+        p('Q856866', 'Cap Girão', 'monument', ['monuments', 'history', 'photo'], 32.63806, -17, 2, 'Le Cap Girão (en portugais : Cap du Retour) est une falaise sur la côte sud de l\'île de Madère, située à proximité de Câmara de Lobos. Sa hauteur est indiquée entre 560 et 589 m, ce qui en fait une des plus hautes d\'Europe et du monde.', 'Cabo Girao.jpg', 'Cap Girão'),
+        // prettier-ignore
+        p('Q1004331', 'Cathédrale Notre-Dame-de-l\'Assomption de Funchal', 'church', ['monuments', 'history'], 32.64833, -16.90833, 2, 'La cathédrale Notre-Dame-de-l\'Assomption de Funchal (en portugais : Sé Catedral de Nossa Senhora da Assunção), est un édifice religieux situé à Funchal, à Madère, au Portugal. Elle se trouve dans la freguesia de Sé, nommé en référence à cet édifice religieux.', 'Sé Catedral de Nossa Senhora da Assunção - Funchal.jpg', 'Cathédrale Notre-Dame-de-l\'Assomption de Funchal'),
+        // prettier-ignore
+        p('Q3138597', 'Parc naturel de Madère', 'park', ['nature', 'family'], 32.75, -17, 2, 'Le parc naturel de Madère (portugais : Parque Natural da Madeira) est une vaste réserve biologique située à Madère, où l\'on trouve une faune et une flore endémique unique au monde.', 'Levada do Furado Madeira.jpg', 'Parc naturel de Madère'),
+        // prettier-ignore
+        p('Q12029520', 'Couvent Santa Clara', 'church', ['monuments', 'history'], 32.65056, -16.91306, 2, 'Le couvent Santa Clara (en portugais : Convento de Santa Clara) est un couvent de l\'ordre des Pauvres Dames ou Clarisses, situé à Funchal, à Madère, au Portugal.', 'Santa Clara Monastry.jpg', 'Couvent Santa Clara (Funchal)'),
+        // prettier-ignore
+        p('Q5436129', 'Phare de Câmara de Lobos', 'monument', ['monuments', 'history', 'photo'], 32.647, -16.97564, 2, 'Le phare de Câmara de Lobos est un phare situé sur la jetée du port de la municipalité de Câmara de Lobos sur l\'île de Madère (Archipel de Madère - Portugal). Il est géré par l\'autorité maritime nationale du Portugal à Oeiras (Grand Lisbonne)', 'Camara de Lobos.jpg', 'Phare de Câmara de Lobos'),
+        // prettier-ignore
+        p('Q5436123', 'Phare de Ponta de São Jorge', 'monument', ['monuments', 'history', 'photo'], 32.83459, -16.90627, 2, 'Le phare de Ponta de São Jorge est un phare situé dans la freguesia de São Jorge de la municipalité de Santana sur l\'île de Madère (Archipel de Madère - Portugal). Il est géré par l\'autorité maritime nationale du Portugal à Oeiras (Grand Lisbonne).', '2010-03-03 14 03 06 Portugal-São Jorge.jpg', 'Phare de Ponta de São Jorge'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('algarve');
+    return {
+      city: {
+        key: 'algarve',
+        name: 'Algarve',
+        aliases: ['algarve', 'faro', 'albufeira', 'lagos'],
+        center: { latitude: 37.0144, longitude: -7.9353 },
+        timezone: 'Europe/Lisbon',
+      },
+      places: [
+        // prettier-ignore
+        p('Q648397', 'Cathédrale de Faro', 'church', ['monuments', 'history'], 37.01333, -7.93472, 2, 'La cathédrale de Faro est une cathédrale située à Faro, au Portugal. Elle domine le centre de la vieille ville. Elle est l\'église principale du diocèse de Faro.', 'FaroKesklinn.jpg', 'Cathédrale de Faro'),
+        // prettier-ignore
+        p('Q1971757', 'Château de Silves', 'monument', ['monuments', 'history', 'photo'], 37.19099, -8.43791, 2, 'Le château de Silves est un château portugais dont on pense que les premières fortifications ont été construites sur un ancien castro lusitanien, par les Romains ou les Wisigoths.', 'Silves - Portugal (52157551779).jpg', 'Château de Silves'),
+        // prettier-ignore
+        p('Q1548495', 'Pont international sur le Guadiana', 'monument', ['monuments', 'history', 'photo'], 37.2377, -7.4188, 2, 'Le pont international sur le Guadiana est un pont à haubans qui relie l\'Espagne (Ayamonte) et le Portugal (Castro Marim) et qui fut inauguré en 1991.', 'Puente Internacional 397.jpg', 'Pont international sur le Guadiana'),
+        // prettier-ignore
+        p('Q8342497', 'Château de Paderne', 'monument', ['monuments', 'history', 'photo'], 37.15705, -8.20055, 2, 'Le château de Paderne (en portugais : Castelo de Paderne) est une fortification du XIIe siècle située dans la freguesia de Paderne à Albufeira, dans l\'Algarve au Portugal.', 'Paderne Castle 26 Nov 2007 (9).JPG', 'Château de Paderne'),
+        // prettier-ignore
+        p('Q2526003', 'Ruines romaines de Cerro da Vila', 'monument', ['monuments', 'history', 'photo'], 37.08027, -8.12061, 2, 'Cerro da Vila, également connu sous le nom de ruines romaines de Cerro da Vila est un site archéologique romain situé à proximité de la station balnéaire de Vilamoura, paroisse civile de Quarteira, municipalité de Loulé. dans la région de l\'Algarve, au sud…', 'Cerro da Vila Roman Ruins Saturday 20 November 2010.JPG', 'Ruines romaines de Cerro da Vila'),
+        // prettier-ignore
+        p('Q1907600', 'Église Saint-Laurent d\'Almancil', 'church', ['monuments', 'history'], 37.08917, -8.03111, 2, 'L’église de Saint-Laurent des Bois (São Lourenço dos Matos) est située dans la ville d\'Almancil, municipalité de Loulé au Portugal.', 'Igreja de São Lourenço (Almancil).JPG', 'Église Saint-Laurent d\'Almancil'),
+        // prettier-ignore
+        p('Q5050374', 'Château de Castro Marim', 'monument', ['monuments', 'history', 'photo'], 37.21873, -7.44158, 2, 'Le château de Castro Marim est une ancienne fortification militaire médiévale située dans la freguesia de Castro Marim, sur le territoire de la municipalité de Castro Marim (district de Faro, Portugal).', 'Castelo de Castro Marim - Portugal (22227633216).jpg', 'Château de Castro Marim'),
+        // prettier-ignore
+        p('Q379447', 'Église de Santa Maria do Castelo', 'church', ['monuments', 'history'], 37.12529, -7.65189, 2, 'L\'église de Santa Maria do Castelo est une église située dans la municipalité de Tavira, elle-même localisée dans la région de l\'Algarve, au Portugal. L\'édifice date du XIIIe siècle et aurait été construit sur les fondations d\'une ancienne mosquée.', 'TaviraCasteloChurch-CCBY.jpg', 'Église de Santa Maria do Castelo'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('pisa');
     return {
       city: {

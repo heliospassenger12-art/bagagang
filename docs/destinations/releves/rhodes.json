@@ -1,0 +1,420 @@
+{
+ "key": "rhodes",
+ "name": "Rhodes",
+ "aliases": [
+  "rhodes",
+  "rodos"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  36.1667,
+  28
+ ],
+ "wikidata": "Q43048",
+ "radiusKm": 45,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q931371",
+   "name": "Palais des grands maîtres",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.4457,
+   "lon": 28.2241,
+   "langs": 23,
+   "stars": 2,
+   "type": "forteresse médiévale et palais des chevaliers | palais des grands maîtres",
+   "wikidataDescription": "forteresse médiévale et palais des chevaliers au centre historique de Rhodes",
+   "frwiki": "Palais des grands maîtres",
+   "image": null,
+   "description": "Le Palais des grands maîtres de Rhodes ou palais des chevaliers est un édifice monumental et fortifié situé sur l'île de Rhodes. Forteresse byzantine à l'origine, il a été agrandi et adapté par l'Ordre de Saint-Jean de Jérusalem au début du XIVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2381941",
+   "name": "Mosquée Süleymaniye de Rhodes",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.444,
+   "lon": 28.2243,
+   "langs": 15,
+   "stars": 2,
+   "type": "mosquée ottomane | mosquée süleymaniye de rhodes",
+   "wikidataDescription": "mosquée ottomane à Rhodes, Grèce",
+   "frwiki": "Mosquée Süleymaniye de Rhodes",
+   "image": "Rhodos, the Mosque of Suleiman, Rhodes city 01.jpg",
+   "description": "La mosquée Süleymaniye ou mosquée de Soliman (Τζαμί του Σουλεϊμάν) est un édifice ottoman dans la ville grecque de Rhodes. Elle a été commanditée par le sultan Soliman le Magnifique en 1522, au lendemain de la prise de la cité par les Turcs ottomans.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2920386",
+   "name": "Synagogue Kahal Shalom",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.4422,
+   "lon": 28.2304,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment de rhodes | synagogue kahal shalom",
+   "wikidataDescription": "bâtiment de Rhodes, Égée-Méridionale, en Grèce",
+   "frwiki": "Synagogue Kahal Shalom",
+   "image": "Rosi, Kahal Shalom Synagogue, int. 01.JPG",
+   "description": "La synagogue Kahal Shalom, en grec moderne : Συναγωγή Καχάλ Σαλόμ, en hébreu : בית הכנסת קהל קדוש שלום / Beit HaKnesset Kahal Kadosh Shalom, signifiant en français : Synagogue de la Sainte Congrégation de la Paix, est une synagogue sépharade, située à La…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16538434",
+   "name": "Cathédrale Saint-François-d'Assise de Rhodes",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.4393,
+   "lon": 28.225,
+   "langs": 12,
+   "stars": 2,
+   "type": "église de rhodes | cathédrale saint-françois-d'assise de rhodes",
+   "wikidataDescription": "église de Rhodes, Égée-Méridionale, en Grèce",
+   "frwiki": "Cathédrale Saint-François-d'Assise de Rhodes",
+   "image": "Francis of Assisi in Rhodes P8220653.JPG",
+   "description": "La cathédrale Saint-François d'Assise (en grec moderne : Εκκλησία του Αγ. Φραγκίσκου της Ασίζης), également appelée cathédrale catholique de Rhodes, est une église catholique romaine située dans la ville de Rhodes, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q31833",
+   "name": "Aquarium de Rhodes",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "water"
+   ],
+   "lat": 36.4571,
+   "lon": 28.2207,
+   "langs": 11,
+   "stars": 2,
+   "type": "aquarium public grec | aquarium de rhodes",
+   "wikidataDescription": "aquarium public grec",
+   "frwiki": "Aquarium de Rhodes",
+   "image": "Holothurie Détail Rhodes.jpg",
+   "description": "L'aquarium de Rhodes est un aquarium grec situé à Rhodes. C'est la partie ouverte au public et la principale source de revenus de la station hydrobiologique de Rhodes du Centre hellénique de Recherches marines (Ελληνικoύ Κέντρoυ Θαλασσίων Ερευνών ).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3557443",
+   "name": "Acropole de Rhodes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.4402,
+   "lon": 28.2109,
+   "langs": 10,
+   "stars": 2,
+   "type": "acropole de rhodes",
+   "wikidataDescription": "",
+   "frwiki": "Acropole de Rhodes",
+   "image": "Acropolis of Rhodes overview.JPG",
+   "description": "L'acropole de Rhodes (grec moderne : Ακρόπολη της Ρόδου) est une acropole de la Grèce antique datant de l’époque classique (Ve – IIIe siècle av. J.-C.) et située en Grèce, à trois kilomètres du centre de Rhodes, dans l'île du même nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27061866",
+   "name": "Forteresse de Feraklos",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.17,
+   "lon": 28.09889,
+   "langs": 7,
+   "stars": 2,
+   "type": "forteresse de feraklos",
+   "wikidataDescription": "",
+   "frwiki": "Forteresse de Feraklos",
+   "image": "Charaki, Feraklos Castle (10).jpg",
+   "description": "La forteresse de Feraklos (en grec moderne : Kάστρο Φεράκλου, « château de Feraklos ») ou Feraklou (Φερακλού) et Faraklenon (Φαρακλενόν), est une forteresse médiévale en ruine située sur une haute colline surplombant le village de Charaki sur la côte est…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q41553",
+   "name": "Colosse de Rhodes",
+   "langs": 92,
+   "why": "relu à la main : disparu depuis l’Antiquité"
+  },
+  {
+   "qid": "Q188731",
+   "name": "Rhodes",
+   "langs": 66,
+   "why": "type non retenu (ville grecque | rhodes)"
+  },
+  {
+   "qid": "Q738700",
+   "name": "Lindos",
+   "langs": 36,
+   "why": "type non retenu (ville et ancienne municipalité de l'île de rhodes | lindos)"
+  },
+  {
+   "qid": "Q833555",
+   "name": "Aéroport de Rhodes",
+   "langs": 36,
+   "why": "type non retenu (aéroport desservant rhodes | aéroport de rhodes)"
+  },
+  {
+   "qid": "Q767935",
+   "name": "Siège de Rhodes",
+   "langs": 34,
+   "why": "type non retenu (1522 | siège de rhodes)"
+  },
+  {
+   "qid": "Q917162",
+   "name": "Chálki",
+   "langs": 33,
+   "why": "type non retenu (île | chálki)"
+  },
+  {
+   "qid": "Q1018156",
+   "name": "Ialyssos",
+   "langs": 22,
+   "why": "type non retenu (établissement humain | ialyssos)"
+  },
+  {
+   "qid": "Q1227657",
+   "name": "Alimniá",
+   "langs": 22,
+   "why": "type non retenu (île grecque | alimniá)"
+  },
+  {
+   "qid": "Q1231539",
+   "name": "Camiros",
+   "langs": 20,
+   "why": "type non retenu (établissement humain | camiros)"
+  },
+  {
+   "qid": "Q701067",
+   "name": "Siège de Rhodes",
+   "langs": 20,
+   "why": "type non retenu (1480 | siège de rhodes)"
+  },
+  {
+   "qid": "Q757912",
+   "name": "Attavyros",
+   "langs": 17,
+   "why": "type non retenu (attavyros)"
+  },
+  {
+   "qid": "Q648993",
+   "name": "Siège de Rhodes",
+   "langs": 16,
+   "why": "type non retenu (épisode des guerres des diadoques | siège de rhodes)"
+  },
+  {
+   "qid": "Q382076",
+   "name": "Afántou",
+   "langs": 16,
+   "why": "type non retenu (établissement humain | afántou)"
+  },
+  {
+   "qid": "Q1394046",
+   "name": "Faliráki",
+   "langs": 16,
+   "why": "type non retenu (établissement humain | faliráki)"
+  },
+  {
+   "qid": "Q632440",
+   "name": "Archángelos",
+   "langs": 16,
+   "why": "type non retenu (bourg grec | archángelos)"
+  },
+  {
+   "qid": "Q2148243",
+   "name": "Accusation de crime rituel contre les Juifs de Rhodes",
+   "langs": 14,
+   "why": "type non retenu (accusation de crime rituel contre les juifs de rhodes)"
+  },
+  {
+   "qid": "Q1365415",
+   "name": "Archidiocèse de Rhodes",
+   "langs": 13,
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de rhodes)"
+  },
+  {
+   "qid": "Q2060017",
+   "name": "Séisme de 226 av. J.-C. à Rhodes",
+   "langs": 13,
+   "why": "type non retenu (séisme | séisme de 226 av. j.-c. à rhodes)"
+  },
+  {
+   "qid": "Q1226893",
+   "name": "Prassoníssi",
+   "langs": 12,
+   "why": "type non retenu (prassoníssi)"
+  },
+  {
+   "qid": "Q1004160",
+   "name": "Monólithos",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | monólithos)"
+  },
+  {
+   "qid": "Q4115963",
+   "name": "Emponas",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | emponas)"
+  },
+  {
+   "qid": "Q507242",
+   "name": "Kallithéa",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | kallithéa)"
+  },
+  {
+   "qid": "Q4785432",
+   "name": "Musée archéologique de Rhodes",
+   "langs": 12,
+   "why": "doublon de Mosquée Süleymaniye de Rhodes"
+  },
+  {
+   "qid": "Q841748",
+   "name": "Base militaire de Rhodes",
+   "langs": 11,
+   "why": "type non retenu (aéroport militaire de maritsa | base militaire de rhodes)"
+  },
+  {
+   "qid": "Q1805894",
+   "name": "Lárdos",
+   "langs": 11,
+   "why": "type non retenu (village de l'île de rhodes | lárdos)"
+  },
+  {
+   "qid": "Q3556648",
+   "name": "Kremastí",
+   "langs": 11,
+   "why": "type non retenu (ville de l'île de rhodes | kremastí)"
+  },
+  {
+   "qid": "Q3748750",
+   "name": "Fortifications de Rhodes",
+   "langs": 10,
+   "why": "type non retenu (fortifications de rhodes)"
+  },
+  {
+   "qid": "Q115485959",
+   "name": "Mosquée Mehmet-Agha",
+   "langs": 10,
+   "why": "doublon de Mosquée Süleymaniye de Rhodes"
+  },
+  {
+   "qid": "Q5274717",
+   "name": "La Juderia",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | la juderia)"
+  },
+  {
+   "qid": "Q6438577",
+   "name": "Kritinía",
+   "langs": 8,
+   "why": "type non retenu (village de l'île de rhodes | kritinía)"
+  },
+  {
+   "qid": "Q7563639",
+   "name": "Soroní",
+   "langs": 8,
+   "why": "type non retenu (village de l'île de rhodes | soroní)"
+  },
+  {
+   "qid": "Q15071588",
+   "name": "Bibliothèque Hafiz-Ahmed-Agha",
+   "langs": 8,
+   "why": "type non retenu (bibliothèque | bibliothèque hafiz-ahmed-agha)"
+  },
+  {
+   "qid": "Q21695136",
+   "name": "Apóllona",
+   "langs": 7,
+   "why": "type non retenu (village de montagne de grèce | apóllona)"
+  },
+  {
+   "qid": "Q12872139",
+   "name": "Ágios Theódoros",
+   "langs": 7,
+   "why": "type non retenu (île du dodécanèse | ágios theódoros)"
+  },
+  {
+   "qid": "Q1418317",
+   "name": "Musée juif de Rhodes",
+   "langs": 7,
+   "why": "doublon de Synagogue Kahal Shalom"
+  },
+  {
+   "qid": "Q1587394",
+   "name": "Kolýmbia",
+   "langs": 6,
+   "why": "type non retenu (village de rhodes | kolýmbia)"
+  },
+  {
+   "qid": "Q5212058",
+   "name": "Damatría",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | damatría)"
+  },
+  {
+   "qid": "Q288787",
+   "name": "Eptá Pigés",
+   "langs": 6,
+   "why": "type non retenu (vallée de grèce | eptá pigés)"
+  },
+  {
+   "qid": "Q2112070",
+   "name": "Profítis Ilías",
+   "langs": 5,
+   "why": "type non retenu (profítis ilías)"
+  },
+  {
+   "qid": "Q21695205",
+   "name": "Kiotári",
+   "langs": 5,
+   "why": "type non retenu (village grec du dème de rhodes | kiotári)"
+  },
+  {
+   "qid": "Q11853131",
+   "name": "Asklipiío",
+   "langs": 5,
+   "why": "type non retenu (bourg grec | asklipiío)"
+  },
+  {
+   "qid": "Q11167057",
+   "name": "Psínthos",
+   "langs": 5,
+   "why": "type non retenu (village de l'île de rhodes | psínthos)"
+  },
+  {
+   "qid": "Q21695359",
+   "name": "Kolófonas",
+   "langs": 5,
+   "why": "type non retenu (île du dodécanèse | kolófonas)"
+  },
+  {
+   "qid": "Q115884398",
+   "name": "Église Saint-Spyridon de Rhodes",
+   "langs": 5,
+   "why": "doublon de Mosquée Süleymaniye de Rhodes"
+  }
+ ]
+}

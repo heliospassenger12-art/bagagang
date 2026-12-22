@@ -1,0 +1,659 @@
+{
+ "key": "algarve",
+ "name": "Algarve",
+ "aliases": [
+  "algarve",
+  "faro",
+  "albufeira",
+  "lagos"
+ ],
+ "tz": "Europe/Lisbon",
+ "center": [
+  37.0144,
+  -7.9353
+ ],
+ "wikidata": "Q26831",
+ "radiusKm": 80,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q648397",
+   "name": "Cathédrale de Faro",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.01333,
+   "lon": -7.93472,
+   "langs": 12,
+   "stars": 2,
+   "type": "église de faro | cathédrale de faro",
+   "wikidataDescription": "église de Faro, Portugal",
+   "frwiki": "Cathédrale de Faro",
+   "image": "FaroKesklinn.jpg",
+   "description": "La cathédrale de Faro est une cathédrale située à Faro, au Portugal. Elle domine le centre de la vieille ville. Elle est l'église principale du diocèse de Faro.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1971757",
+   "name": "Château de Silves",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.19099,
+   "lon": -8.43791,
+   "langs": 12,
+   "stars": 2,
+   "type": "bâtiment de silves | château de silves",
+   "wikidataDescription": "bâtiment de Silves, Faro, au Portugal",
+   "frwiki": "Château de Silves",
+   "image": "Silves - Portugal (52157551779).jpg",
+   "description": "Le château de Silves est un château portugais dont on pense que les premières fortifications ont été construites sur un ancien castro lusitanien, par les Romains ou les Wisigoths.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1548495",
+   "name": "Pont international sur le Guadiana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.2377,
+   "lon": -7.4188,
+   "langs": 9,
+   "stars": 2,
+   "type": "pont international sur le guadiana",
+   "wikidataDescription": "",
+   "frwiki": "Pont international sur le Guadiana",
+   "image": "Puente Internacional 397.jpg",
+   "description": "Le pont international sur le Guadiana est un pont à haubans qui relie l'Espagne (Ayamonte) et le Portugal (Castro Marim) et qui fut inauguré en 1991.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8342497",
+   "name": "Château de Paderne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.15705,
+   "lon": -8.20055,
+   "langs": 8,
+   "stars": 2,
+   "type": "bâtiment de paderne | château de paderne",
+   "wikidataDescription": "bâtiment de Paderne, Faro, au Portugal",
+   "frwiki": "Château de Paderne",
+   "image": "Paderne Castle 26 Nov 2007 (9).JPG",
+   "description": "Le château de Paderne (en portugais : Castelo de Paderne) est une fortification du XIIe siècle située dans la freguesia de Paderne à Albufeira, dans l'Algarve au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2526003",
+   "name": "Ruines romaines de Cerro da Vila",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.08027,
+   "lon": -8.12061,
+   "langs": 6,
+   "stars": 2,
+   "type": "site archéologique romain | ruines romaines de cerro da vila",
+   "wikidataDescription": "site archéologique romain, Vilamoura, région de l'Algarve, Portugal",
+   "frwiki": "Ruines romaines de Cerro da Vila",
+   "image": "Cerro da Vila Roman Ruins Saturday 20 November 2010.JPG",
+   "description": "Cerro da Vila, également connu sous le nom de ruines romaines de Cerro da Vila est un site archéologique romain situé à proximité de la station balnéaire de Vilamoura, paroisse civile de Quarteira, municipalité de Loulé. dans la région de l'Algarve, au sud…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1907600",
+   "name": "Église Saint-Laurent d'Almancil",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.08917,
+   "lon": -8.03111,
+   "langs": 6,
+   "stars": 2,
+   "type": "bâtiment d'almancil | église saint-laurent d'almancil",
+   "wikidataDescription": "bâtiment d'Almancil, Faro, Portugal",
+   "frwiki": "Église Saint-Laurent d'Almancil",
+   "image": "Igreja de São Lourenço (Almancil).JPG",
+   "description": "L’église de Saint-Laurent des Bois (São Lourenço dos Matos) est située dans la ville d'Almancil, municipalité de Loulé au Portugal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5050374",
+   "name": "Château de Castro Marim",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.21873,
+   "lon": -7.44158,
+   "langs": 5,
+   "stars": 2,
+   "type": "bâtiment de castro marim | château de castro marim",
+   "wikidataDescription": "bâtiment de Castro Marim, Faro, Portugal",
+   "frwiki": "Château de Castro Marim",
+   "image": "Castelo de Castro Marim - Portugal (22227633216).jpg",
+   "description": "Le château de Castro Marim est une ancienne fortification militaire médiévale située dans la freguesia de Castro Marim, sur le territoire de la municipalité de Castro Marim (district de Faro, Portugal).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q379447",
+   "name": "Église de Santa Maria do Castelo",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.12529,
+   "lon": -7.65189,
+   "langs": 5,
+   "stars": 2,
+   "type": "église de tavira | église de santa maria do castelo",
+   "wikidataDescription": "église de Tavira, Faro, Portugal",
+   "frwiki": "Église de Santa Maria do Castelo",
+   "image": "TaviraCasteloChurch-CCBY.jpg",
+   "description": "L'église de Santa Maria do Castelo est une église située dans la municipalité de Tavira, elle-même localisée dans la région de l'Algarve, au Portugal. L'édifice date du XIIIe siècle et aurait été construit sur les fondations d'une ancienne mosquée.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q159457",
+   "name": "Faro",
+   "langs": 80,
+   "why": "type non retenu (municipalité du portugal | faro)"
+  },
+  {
+   "qid": "Q14305",
+   "name": "Guadiana",
+   "langs": 67,
+   "why": "type non retenu (fleuve iberien | guadiana)"
+  },
+  {
+   "qid": "Q244521",
+   "name": "District de Faro",
+   "langs": 56,
+   "why": "type non retenu (district du portugal | district de faro)"
+  },
+  {
+   "qid": "Q543542",
+   "name": "Portimão",
+   "langs": 56,
+   "why": "type non retenu (municipalité de la région de l'algarve | portimão)"
+  },
+  {
+   "qid": "Q732548",
+   "name": "Lagos",
+   "langs": 52,
+   "why": "type non retenu (municipalité de la région de l'algarve | lagos)"
+  },
+  {
+   "qid": "Q736872",
+   "name": "Ayamonte",
+   "langs": 51,
+   "why": "type non retenu (commune espagnole | ayamonte)"
+  },
+  {
+   "qid": "Q501077",
+   "name": "Lepe",
+   "langs": 51,
+   "why": "type non retenu (commune espagnole | lepe)"
+  },
+  {
+   "qid": "Q372840",
+   "name": "Tavira",
+   "langs": 50,
+   "why": "type non retenu (municipalité du portugal | tavira)"
+  },
+  {
+   "qid": "Q749180",
+   "name": "Silves",
+   "langs": 48,
+   "why": "type non retenu (municipalité du portugal | silves)"
+  },
+  {
+   "qid": "Q373813",
+   "name": "Albufeira",
+   "langs": 47,
+   "why": "type non retenu (municipalité du portugal | albufeira)"
+  },
+  {
+   "qid": "Q736926",
+   "name": "Isla Cristina",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | isla cristina)"
+  },
+  {
+   "qid": "Q586722",
+   "name": "Loulé",
+   "langs": 44,
+   "why": "type non retenu (municipalité de la région de l'algarve | loulé)"
+  },
+  {
+   "qid": "Q281318",
+   "name": "Villablanca",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | villablanca)"
+  },
+  {
+   "qid": "Q846156",
+   "name": "Cartaya",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | cartaya)"
+  },
+  {
+   "qid": "Q508038",
+   "name": "El Granado",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | el granado)"
+  },
+  {
+   "qid": "Q1630178",
+   "name": "San Silvestre de Guzmán",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | san silvestre de guzmán)"
+  },
+  {
+   "qid": "Q1630199",
+   "name": "Sanlúcar de Guadiana",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | sanlúcar de guadiana)"
+  },
+  {
+   "qid": "Q937971",
+   "name": "Villanueva de los Castillejos",
+   "langs": 44,
+   "why": "type non retenu (commune espagnole | villanueva de los castillejos)"
+  },
+  {
+   "qid": "Q117157",
+   "name": "Golfe de Cadix",
+   "langs": 42,
+   "why": "type non retenu (golfe | golfe de cadix)"
+  },
+  {
+   "qid": "Q750578",
+   "name": "Vila Real de Santo António",
+   "langs": 40,
+   "why": "type non retenu (municipalité du portugal | vila real de santo antónio)"
+  },
+  {
+   "qid": "Q740845",
+   "name": "Olhão",
+   "langs": 38,
+   "why": "type non retenu (municipalité du portugal | olhão)"
+  },
+  {
+   "qid": "Q667001",
+   "name": "Aéroport de Faro",
+   "langs": 37,
+   "why": "type non retenu (aéroport desservant faro | aéroport de faro)"
+  },
+  {
+   "qid": "Q936943",
+   "name": "Almodôvar",
+   "langs": 36,
+   "why": "type non retenu (municipalité du portugal | almodôvar)"
+  },
+  {
+   "qid": "Q985519",
+   "name": "Lagoa",
+   "langs": 34,
+   "why": "type non retenu (municipalité de l'algarve | lagoa)"
+  },
+  {
+   "qid": "Q1000041",
+   "name": "Alcoutim",
+   "langs": 33,
+   "why": "type non retenu (municipalité du portugal | alcoutim)"
+  },
+  {
+   "qid": "Q551056",
+   "name": "Mértola",
+   "langs": 32,
+   "why": "type non retenu (municipalité du portugal | mértola)"
+  },
+  {
+   "qid": "Q551696",
+   "name": "Castro Verde",
+   "langs": 31,
+   "why": "type non retenu (municipalité du portugal | castro verde)"
+  },
+  {
+   "qid": "Q519052",
+   "name": "Ourique",
+   "langs": 31,
+   "why": "type non retenu (municipalité du portugal | ourique)"
+  },
+  {
+   "qid": "Q986079",
+   "name": "Castro Marim",
+   "langs": 31,
+   "why": "type non retenu (municipalité du portugal | castro marim)"
+  },
+  {
+   "qid": "Q789427",
+   "name": "Autódromo Internacional do Algarve",
+   "langs": 30,
+   "why": "type non retenu (circuit automobile portugais | autódromo internacional do al)"
+  },
+  {
+   "qid": "Q639251",
+   "name": "Disparition de Madeleine McCann",
+   "langs": 29,
+   "why": "type non retenu (affaire criminelle britannique | disparition de madeleine mc)"
+  },
+  {
+   "qid": "Q957663",
+   "name": "Monchique",
+   "langs": 29,
+   "why": "type non retenu (municipalité du portugal | monchique)"
+  },
+  {
+   "qid": "Q988667",
+   "name": "São Brás de Alportel",
+   "langs": 27,
+   "why": "type non retenu (municipalité du portugal | são brás de alportel)"
+  },
+  {
+   "qid": "Q1020826",
+   "name": "Quarteira",
+   "langs": 23,
+   "why": "type non retenu (paroisse civile de loulé | quarteira)"
+  },
+  {
+   "qid": "Q449552",
+   "name": "Alvor",
+   "langs": 21,
+   "why": "type non retenu (freguesia du portugal | alvor)"
+  },
+  {
+   "qid": "Q374030",
+   "name": "Almancil",
+   "langs": 19,
+   "why": "type non retenu (commune portugaise | almancil)"
+  },
+  {
+   "qid": "Q680029",
+   "name": "Armação de Pêra",
+   "langs": 18,
+   "why": "type non retenu (freguesia du portugal | armação de pêra)"
+  },
+  {
+   "qid": "Q2341999",
+   "name": "Parchal",
+   "langs": 16,
+   "why": "type non retenu (ancienne freguesia du portugal | parchal)"
+  },
+  {
+   "qid": "Q178912",
+   "name": "Première bataille du cap Saint-Vincent",
+   "langs": 16,
+   "why": "type non retenu (bataille navale | première bataille du cap saint-vincent)"
+  },
+  {
+   "qid": "Q2696039",
+   "name": "São Bartolomeu de Messines",
+   "langs": 16,
+   "why": "type non retenu (freguesia du portugal | são bartolomeu de messines)"
+  },
+  {
+   "qid": "Q1658446",
+   "name": "Salir",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | salir)"
+  },
+  {
+   "qid": "Q2222926",
+   "name": "Santa Cruz",
+   "langs": 15,
+   "why": "type non retenu (santa cruz)"
+  },
+  {
+   "qid": "Q1525214",
+   "name": "Santa Clara-a-Velha",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | santa clara-a-velha)"
+  },
+  {
+   "qid": "Q3153850",
+   "name": "Vol Martinair 495",
+   "langs": 14,
+   "why": "type non retenu (vol martinair 495)"
+  },
+  {
+   "qid": "Q435328",
+   "name": "Alte",
+   "langs": 14,
+   "why": "type non retenu (commune portugaise | alte)"
+  },
+  {
+   "qid": "Q891360",
+   "name": "Boliqueime",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | boliqueime)"
+  },
+  {
+   "qid": "Q2141019",
+   "name": "Moncarapacho",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | moncarapacho)"
+  },
+  {
+   "qid": "Q586289",
+   "name": "Pereiras-Gare",
+   "langs": 14,
+   "why": "type non retenu (ancienne freguesia du portugal | pereiras-gare)"
+  },
+  {
+   "qid": "Q178607",
+   "name": "Saboia",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | saboia)"
+  },
+  {
+   "qid": "Q2652664",
+   "name": "Estoi",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | estoi)"
+  },
+  {
+   "qid": "Q2062640",
+   "name": "São Marcos da Ataboeira",
+   "langs": 14,
+   "why": "type non retenu (freguesia du portugal | são marcos da ataboeira)"
+  },
+  {
+   "qid": "Q793072",
+   "name": "Bensafrim",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | bensafrim)"
+  },
+  {
+   "qid": "Q1019007",
+   "name": "Odiáxere",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | odiáxere)"
+  },
+  {
+   "qid": "Q1380481",
+   "name": "Santa Bárbara de Padrões",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | santa bárbara de padrões)"
+  },
+  {
+   "qid": "Q1019013",
+   "name": "Santana de Cambas",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | santana de cambas)"
+  },
+  {
+   "qid": "Q1019739",
+   "name": "São João dos Caldeireiros",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | são joão dos caldeireiros)"
+  },
+  {
+   "qid": "Q1019756",
+   "name": "Santana da Serra",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | santana da serra)"
+  },
+  {
+   "qid": "Q1019796",
+   "name": "São Barnabé",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | são barnabé)"
+  },
+  {
+   "qid": "Q782645",
+   "name": "Santa Clara-a-Nova",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | santa clara-a-nova)"
+  },
+  {
+   "qid": "Q912918",
+   "name": "Alcaria Ruiva",
+   "langs": 13,
+   "why": "type non retenu (freguesia du portugal | alcaria ruiva)"
+  },
+  {
+   "qid": "Q2671865",
+   "name": "Praia da Luz",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | praia da luz)"
+  },
+  {
+   "qid": "Q913368",
+   "name": "Fóia",
+   "langs": 12,
+   "why": "type non retenu (montagne portugaise | fóia)"
+  },
+  {
+   "qid": "Q1808078",
+   "name": "Montenegro",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | montenegro)"
+  },
+  {
+   "qid": "Q2427281",
+   "name": "Santa Bárbara de Nexe",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | santa bárbara de nexe)"
+  },
+  {
+   "qid": "Q1003035",
+   "name": "Aldeia dos Fernandes",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | aldeia dos fernandes)"
+  },
+  {
+   "qid": "Q1019746",
+   "name": "Rosário",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | rosário)"
+  },
+  {
+   "qid": "Q1019802",
+   "name": "São Miguel do Pinheiro",
+   "langs": 12,
+   "why": "type non retenu (ancienne freguesia du portugal | são miguel do pinheiro)"
+  },
+  {
+   "qid": "Q1019019",
+   "name": "São Pedro de Solis",
+   "langs": 12,
+   "why": "type non retenu (ancienne freguesia du portugal | são pedro de solis)"
+  },
+  {
+   "qid": "Q1019027",
+   "name": "São Sebastião dos Carros",
+   "langs": 12,
+   "why": "type non retenu (ancienne freguesia du portugal | são sebastião dos carros)"
+  },
+  {
+   "qid": "Q592920",
+   "name": "Espírito Santo",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | espírito santo)"
+  },
+  {
+   "qid": "Q2137294",
+   "name": "Mértola",
+   "langs": 12,
+   "why": "type non retenu (freguesia | mértola)"
+  },
+  {
+   "qid": "Q1862700",
+   "name": "Ourique",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | ourique)"
+  },
+  {
+   "qid": "Q1019698",
+   "name": "Gomes Aires",
+   "langs": 12,
+   "why": "type non retenu (freguesia du portugal | gomes aires)"
+  },
+  {
+   "qid": "Q1916624",
+   "name": "Castro Verde",
+   "langs": 12,
+   "why": "type non retenu (ancienne freguesia du portugal | castro verde)"
+  },
+  {
+   "qid": "Q1141360",
+   "name": "Championnats d'Europe de cross-country 2010",
+   "langs": 11,
+   "why": "type non retenu (championnats d'europe de cross-country 2010)"
+  },
+  {
+   "qid": "Q1344764",
+   "name": "Olhos de Água",
+   "langs": 11,
+   "why": "type non retenu (freguesia du portugal | olhos de água)"
+  },
+  {
+   "qid": "Q1013287",
+   "name": "Luz",
+   "langs": 11,
+   "why": "type non retenu (freguesia | luz)"
+  },
+  {
+   "qid": "Q1107435",
+   "name": "Cathédrale de Silves",
+   "langs": 11,
+   "why": "doublon de Château de Silves"
+  },
+  {
+   "qid": "Q2683168",
+   "name": "Vilamoura",
+   "langs": 10,
+   "why": "type non retenu (localité portugaise | vilamoura)"
+  },
+  {
+   "qid": "Q250016",
+   "name": "Championnats du monde de cross-country 2000",
+   "langs": 10,
+   "why": "type non retenu (championnats du monde de cross-country 2000)"
+  }
+ ]
+}

@@ -442,26 +442,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q3553152",
-   "name": "Vacuum Tower Telescope",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 28.30233,
-   "lon": -16.51003,
-   "langs": 7,
-   "stars": 2,
-   "type": "vacuum tower telescope",
-   "wikidataDescription": "",
-   "frwiki": "Vacuum Tower Telescope",
-   "image": "Teide Observatory 2018 005.jpg",
-   "description": "Le Vacuum Tower Telescope est un télescope solaire situé à l'observatoire du Teide, sur l'île de Tenerife. Il est opéré principalement par le Institut Leibniz de physique solaire (KIS). Il est composé de 2 miroirs, dont un miroir primaire de 70 cm de diamètre.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q4729518",
    "name": "Église de Tous-les-Saints de Puerto de la Cruz",
    "kind": "church",
@@ -924,6 +904,12 @@
    "name": "Place de la Patronne-des-Canaries",
    "langs": 7,
    "why": "doublon de Place d'Espagne"
+  },
+  {
+   "qid": "Q3553152",
+   "name": "Vacuum Tower Telescope",
+   "langs": 7,
+   "why": "relu à la main : instrument scientifique, pas un lieu à visiter"
   },
   {
    "qid": "Q15281644",
