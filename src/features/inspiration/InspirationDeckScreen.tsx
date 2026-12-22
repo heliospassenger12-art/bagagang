@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { INSPIRATION } from '@/data/inspiration';
+import { INSPIRATION } from '@/data/inspirationThemes';
 import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { findInspirationTheme, inspirationDeck, type InspirationDestination, type InspirationTheme } from '@/domain/inspiration';

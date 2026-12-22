@@ -1,5 +1,5 @@
 import { ALL_CATALOG_PLACES, CATALOG_CITIES, catalogPlacesOf } from '@/data/catalog';
-import { INSPIRATION } from '@/data/inspiration';
+import { INSPIRATION } from '@/data/inspirationThemes';
 import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from '@/domain/globe';
 import type { InspirationDestination } from '@/domain/inspiration';
 import type { CatalogCity, Place } from '@/domain/places';

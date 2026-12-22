@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { catalogCityFor } from '@/data/catalog';
-import { INSPIRATION } from '@/data/inspiration';
+import { INSPIRATION } from '@/data/inspirationThemes';
 import { normalizeDestination } from '@/domain/destinations';
 import type { GeoPoint } from '@/domain/itinerary';
 import { findPlace } from '@/services/weather';

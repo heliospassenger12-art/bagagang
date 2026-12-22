@@ -31,7 +31,15 @@ export interface PlacePhoto {
    * (« cacio e pepe », « glace italienne »…) : l'écran l'annonce toujours (« Illustration »).
    */
   illustration?: string;
+  /**
+   * Photo prêtée par un photographe partenaire (licence écrite, voir `partnerPhotos.ts`) : elle ne
+   * vient pas de Wikimedia Commons ; `pageUrl` est alors la page choisie par le photographe.
+   */
+  partner?: boolean;
 }
+
+/** Ce qui est écrit à côté du nom d'un photographe partenaire, à la place de la licence libre. */
+export const PARTNER_PHOTO_LICENSE = 'photographe partenaire';
 
 const IMAGE_HOST = 'https://upload.wikimedia.org/';
 const PAGE_HOST = 'https://commons.wikimedia.org/';
@@ -196,6 +204,8 @@ export function photoFromCommons(json: unknown): PlacePhoto | null {
 }
 
 /** Crédit à afficher sous la photo : « Photo : Jean Dupont · CC BY-SA 4.0 · Wikimedia Commons ». */
-export function photoCredit(photo: Pick<PlacePhoto, 'author' | 'license'>): string {
+export function photoCredit(photo: Pick<PlacePhoto, 'author' | 'license' | 'partner'>): string {
+  // Photographe partenaire : son nom et la nature du lien, sans laisser croire à une photo de Wikimedia.
+  if (photo.partner) return `${photo.author} · ${PARTNER_PHOTO_LICENSE}`;
   return `${photo.author} · ${photo.license} · Wikimedia Commons`;
 }

@@ -1,5 +1,5 @@
 import { catalogPlacesOf } from '@/data/catalog';
-import { PARTNER_PROGRAMS, PLACE_PARTNERSHIPS } from '@/data/partners';
+import { PARTNER_PHOTOS, PARTNER_PROGRAMS, PLACE_PARTNERSHIPS } from '@/data/partners';
 
 import type { InterestProfile } from './interests';
 import {
@@ -66,6 +66,8 @@ describe('programmes partenaires livrés avec l’app', () => {
 
   it('aucun lieu partenaire n’est livré par défaut', () => {
     expect(PLACE_PARTNERSHIPS).toEqual([]);
+    // Aucune licence de photographe n'est signée : aucune photo partenaire n'est livrée.
+    expect(PARTNER_PHOTOS).toEqual([]);
   });
 
   it('un suivi vide ou mal formé ne rend pas un programme actif', () => {

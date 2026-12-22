@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { INSPIRATION } from '@/data/inspiration';
+import { INSPIRATION } from '@/data/inspirationThemes';
 import { t } from '@/i18n';
 import { Icon, PressableScale, Text, useTheme } from '@/ui';
 

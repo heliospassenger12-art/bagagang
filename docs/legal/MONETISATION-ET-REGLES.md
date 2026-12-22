@@ -73,7 +73,31 @@
   avec un professionnel le moment venu.
 - Quand les partenaires viendront du serveur (Supabase), garder un historique des contrats et des dates.
 
-## 6. Qui peut vous aider gratuitement
+## 6. Les photographes partenaires
+
+Aujourd'hui, toutes les photos viennent de Wikimedia Commons (gratuites, auteur cité). Un photographe, ou un
+office de tourisme, peut **prêter** de plus belles photos pour les destinations. Ce n'est pas une recette :
+c'est un échange (ses photos contre son nom et son lien), ou un achat de licence.
+
+- **Toujours un écrit signé** avant d'utiliser une photo : modèle `CONTRAT-PHOTOGRAPHE.md` (quelles photos,
+  quels usages, quelles dates, gratuit ou payé). Un simple « oui » par message ne suffit pas.
+- **Le nom du photographe est affiché** sur la photo (« Photo : … · photographe partenaire ») et dans la page
+  « Suggestions et partenaires », avec son lien. Une photo ne change jamais le classement d'un lieu.
+- **Jamais dans le code.** Le code de BagaGang est public sur GitHub : un fichier qu'on y dépose devient
+  téléchargeable par tous, pour toujours. Les photos sous licence sont déposées dans l'espace de fichiers de
+  l'app (Supabase), dans un dossier en lecture seule, créé le jour de la première licence.
+- **À la fin de la licence**, l'app cesse d'elle-même de montrer la photo et revient à la photo libre.
+- **À demander au photographe** : fichiers JPEG, 2 400 pixels pour le grand côté, **en hauteur de préférence**
+  (les cartes sont en plein écran sur téléphone), sans signature incrustée ; le lieu et une légende par photo ;
+  son accord écrit pour les personnes reconnaissables. Attention aux bâtiments récents et aux œuvres d'art
+  photographiés de près : en France, la « liberté de panorama » ne couvre pas un usage commercial.
+- **Par qui commencer** : les offices de tourisme (ils ont des photos libres de droits pour faire connaître
+  leur destination), puis des photographes locaux. Les professionnels refusent souvent le « gratuit contre
+  visibilité » : prévoir un petit forfait dès qu'il y a un budget.
+- Liste dans `src/data/partners/index.ts` (`PARTNER_PHOTOS`), **livrée vide** ; un test empêche qu'une photo
+  y arrive par erreur.
+
+## 7. Qui peut vous aider gratuitement
 
 - **La CCI** ou la **CMA** de votre département : rendez-vous gratuits pour créer une micro-entreprise.
 - **Les permanences gratuites d'avocats** (mairies, maisons de la justice et du droit) pour faire relire les

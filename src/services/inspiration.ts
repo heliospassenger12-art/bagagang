@@ -2,7 +2,7 @@
  * « Où partir ? » : retient les destinations qui tentent une personne (« Mes idées de voyage »).
  * Gardé sur ce téléphone seulement (`session.inspirationLikedByUser`) : rien n'est envoyé ni partagé.
  */
-import { INSPIRATION } from '@/data/inspiration';
+import { INSPIRATION } from '@/data/inspirationThemes';
 import { session } from '@/data/session';
 import { findInspiration, withInspiration } from '@/domain/inspiration';
 import type { ID } from '@/domain/types';

@@ -41,8 +41,13 @@ export const partners = {
     partnersTitle: 'Les partenaires',
     partners:
       'Un lieu partenaire peut payer pour être mis en avant dans UN encart séparé, toujours marqué « Partenaire », et seulement s’il correspond déjà à vos filtres et à vos goûts. Quand vous réservez par un lien partenaire (marqué lui aussi), le site peut verser une commission à BagaGang, sans changer votre prix.',
+    photosTitle: 'Les photos',
+    photos:
+      'Les photos viennent de Wikimedia Commons (licences libres), avec le nom de leur auteur. Un photographe peut aussi prêter ses photos par contrat écrit : son nom est alors écrit sur la photo, avec « photographe partenaire ». Une photo ne change jamais le classement.',
+    photographers: 'Photographes partenaires :',
+    photographerA11y: 'Ouvrir la page de {name}',
     currentTitle: 'Aujourd’hui',
-    currentNone: 'Aucun partenaire pour le moment : tous les liens « Réserver » sont des recherches neutres.',
+    currentNone: 'Aucun lieu ni site partenaire pour le moment : tous les liens « Réserver » sont des recherches neutres.',
     currentSome: 'Partenaires actuels : {names}.',
     privacyTitle: 'Vos données',
     privacy:

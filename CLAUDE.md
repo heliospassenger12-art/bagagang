@@ -244,6 +244,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `DISHES`/`ILLUSTRATED` de `gen.py`, chaque photo regardée), toujours marquée « Illustration » sur la vignette et
   « ce n'est pas une photo du lieu » sur la fiche ; jamais pour un monument ou un marché. Demande réseau (liste `NETWORK_NEEDS`), mémorisée sur le téléphone ; adresses réécrites vers
   `upload.wikimedia.org`. Jamais de photo Google (payant, compte requis).
+- Photographes partenaires (`src/domain/partnerPhotos.ts`, `PARTNER_PHOTOS` dans `src/data/partners/`, livrée VIDE) :
+  une photo prêtée par licence ÉCRITE et datée (`docs/legal/CONTRAT-PHOTOGRAPHE.md`) remplace la photo libre d'une
+  destination de « Où partir ? » pendant la licence, puis l'app revient seule à la photo libre. Les écrans lisent
+  `INSPIRATION` dans `src/data/inspirationThemes.ts` (jamais dans le fichier généré). Crédit « nom · photographe
+  partenaire » (`photoCredit`, `PlacePhoto.partner`), nom et lien dans la page `/suggestions`. Un fichier sous
+  licence n'entre JAMAIS dans le dépôt (il est public) ; son hôte s'ajoute à `img-src` de `scripts/web-security.mjs`.
 - Mobilité du voyage (`Trip.mobility`, « propre véhicule ») : seul le créateur du voyage la change (`setTripMobility`).
 - Montage : `Montage.edit` est lu par tous ceux qui voient le montage ; la dernière sélection CapCut reste sur le
   téléphone de l'auteur (`session.capcutSelectionByMontage`), et une légende n'est lue que pour les médias que l'on voit.
