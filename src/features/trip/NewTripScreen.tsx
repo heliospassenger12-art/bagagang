@@ -14,13 +14,13 @@ import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
 import { deleteFile } from '@/services/files';
 import { createTrip } from '@/services/trips';
-import { IconButton, ScreenHeader, useToast } from '@/ui';
+import { useToast } from '@/ui';
 
 import { ImportBookingBlock } from './ImportBookingBlock';
 import { pendingTickets, type PendingImport } from './importBookingModel';
 import { resolveParticipants } from './resolveParticipants';
 import { saveImport } from './saveImport';
-import { TripForm } from './TripForm';
+import { NewTripForm } from './NewTripForm';
 import { tripStartPath } from './tripStartPath';
 import { TripUnavailable } from './TripUnavailable';
 import { defaultTripValues, type TripFormValues } from './tripFormModel';
@@ -119,23 +119,13 @@ export function NewTripScreen() {
   return (
     // Sur iPhone, cette fenêtre ne couvre pas tout l'écran : elle a besoin de ses propres marges de sécurité.
     <SafeAreaProvider>
-      <TripForm
-        header={
-          <ScreenHeader
-            title={t('trip.form.newTitle')}
-            right={<IconButton icon="close" onPress={close} accessibilityLabel={t('common.close')} testID="trip-form-close" />}
-          />
-        }
+      <NewTripForm
+        onClose={close}
         initialValues={initialValues}
-        knownUsers={knownUsers}
-        currentUserId={me.id}
-        lockedUserIds={[me.id]}
-        compact
         autoFocus={!initialValues.destination && wantsImport !== '1'}
         extra={({ values, fill }) => (
           <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} autoOpen={wantsImport === '1'} />
         )}
-        submitLabel={t('trip.form.create')}
         onSubmit={submit}
       />
     </SafeAreaProvider>

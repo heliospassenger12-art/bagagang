@@ -5,7 +5,7 @@
  */
 import { areaPlaces, areaVenues, catalogKey, catalogPoint, catalogProgress, dailyPlaces, dailySpotFor, type CatalogTarget } from '@/domain/tripCatalog';
 
-import type { Fetcher } from './discoverOsm';
+import { lastOverpassIssue, type Fetcher } from './discoverOsm';
 import { clearTripCatalog, downloadTripCatalog, tripCatalogPlace, useCatalogRun, useTripCatalogStore } from './tripCatalog';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -112,8 +112,8 @@ describe('catalogue du séjour : téléchargement', () => {
     const down = fakeServer({ fail: { visit: 'offline' } });
     expect(await run(down.fetcher)).toBe('offline');
     expect(useCatalogRun.getState().status).toBe('offline');
-    // Les trois serveurs sont essayés, puis on s'arrête : le réseau manque sûrement aussi pour la suite.
-    expect(down.queries).toHaveLength(3);
+    // Les deux serveurs sont essayés, puis on s'arrête : le réseau manque sûrement aussi pour la suite.
+    expect(down.queries).toHaveLength(2);
     expect(new Set(down.queries).size).toBe(1);
     expect(catalogProgress(catalog(), [TARGET]).done).toBe(0);
 
@@ -125,6 +125,30 @@ describe('catalogue du séjour : téléchargement', () => {
     // Demandée par la personne : tout de suite.
     expect(await run(up.fetcher, { manual: true })).toBe('idle');
     expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 5, done: 5 });
+  });
+
+  it('chaque demande se présente (le serveur refuse les demandes anonymes), et l’échec dit ce que chaque serveur a répondu', async () => {
+    const agents: (string | undefined)[] = [];
+    const refused: Fetcher = async (url, init) => {
+      agents.push(init.headers['User-Agent']);
+      return { ok: false, status: url.includes('overpass-api.de') ? 406 : 504, json: async () => ({}) };
+    };
+    expect(await run(refused)).toBe('error');
+    expect(new Set(agents)).toEqual(new Set(['BagaGang/1.0']));
+    expect(lastOverpassIssue()).toBe('overpass-api.de : 406 · overpass.private.coffee : 504');
+  });
+
+  it('un serveur en panne : l’autre prend le relais, et les demandes suivantes commencent par lui', async () => {
+    const hosts: string[] = [];
+    const up = fakeServer();
+    const half: Fetcher = async (url, init) => {
+      hosts.push(url.split('/')[2]);
+      if (url.includes('overpass-api.de')) throw new TypeError('Network request failed');
+      return up.fetcher(url, init);
+    };
+    expect(await run(half)).toBe('idle');
+    expect(hosts.filter((host) => host === 'overpass-api.de')).toHaveLength(1);
+    expect(lastOverpassIssue()).toBeNull();
   });
 
   it('échec en route : ce qui est arrivé reste, le reste est repris plus tard', async () => {
@@ -175,7 +199,7 @@ describe('catalogue du séjour : téléchargement', () => {
     clock += 31 * 86_400_000;
     const down = fakeServer({ fail: { visit: 'offline' } });
     expect(await run(down.fetcher)).toBe('idle');
-    expect(down.queries).toHaveLength(3);
+    expect(down.queries).toHaveLength(2);
     expect(areaPlaces(catalog().areas[KEY])).toHaveLength(4);
     // Rafraîchissement dont seul le premier cercle répond : la version complète d'avant est gardée.
     clock += 86_400_000;

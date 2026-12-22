@@ -26,12 +26,17 @@ export function ImportBookingCard({ pending, onOpen, onRemove, label }: ImportBo
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel={t('trip.import.openA11y')}
-        style={[styles.row, styles.open, { gap: spacing.sm, borderRadius: radius.lg, borderColor: colors.primary, paddingHorizontal: spacing.md }]}
+        style={[styles.row, { gap: spacing.md, borderRadius: radius.lg, backgroundColor: colors.primarySoft, padding: spacing.md }]}
         testID="import-open">
-        <Icon name="download-outline" size={22} color={colors.primary} />
-        <Text weight="semibold" tone="primary" style={styles.flex}>
-          {label ?? t('trip.import.open')}
-        </Text>
+        <View style={[styles.bubble, { backgroundColor: colors.surface }]}>
+          <Icon name="documents-outline" size={22} color={colors.primary} />
+        </View>
+        <View style={styles.flex}>
+          <Text variant="headline">{label ?? t('trip.import.open')}</Text>
+          <Text variant="footnote" tone="secondary">
+            {t('trip.import.openHint')}
+          </Text>
+        </View>
         <Icon name="chevron-forward" size={18} color={colors.primary} />
       </PressableScale>
     );
@@ -57,6 +62,6 @@ export function ImportBookingCard({ pending, onOpen, onRemove, label }: ImportBo
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  open: { minHeight: 52, borderWidth: 1.5, borderStyle: 'dashed' },
+  bubble: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
 });

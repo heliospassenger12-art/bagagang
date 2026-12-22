@@ -10,6 +10,7 @@ import {
   tripToValues,
   validateTripForm,
   type TripFormValues,
+  endAfterStart,
 } from './tripFormModel';
 
 function user(id: string, name: string, isSimulated: boolean, createdAt = '2026-01-01T00:00:00.000Z'): User {
@@ -139,5 +140,17 @@ describe('participants', () => {
   it('ne retire jamais un participant verrouillé', () => {
     expect(removeParticipant(start, 'me', ['me'])).toHaveLength(start.length);
     expect(removeParticipant(start, 'new:Chloé', ['me']).map((draft) => draft.name)).toEqual(['Camille', 'Léa', 'Malik']);
+  });
+});
+
+describe('fin du voyage proposée', () => {
+  it('le lendemain du début, tant que la personne n’a pas choisi de fin', () => {
+    expect(endAfterStart('2027-01-03', null, false)).toBe('2027-01-04');
+    expect(endAfterStart('2027-01-31', '2027-01-04', false)).toBe('2027-02-01');
+  });
+  it('garde la fin choisie, sauf si elle tombe avant le nouveau début', () => {
+    expect(endAfterStart('2027-01-03', '2027-01-10', true)).toBe('2027-01-10');
+    expect(endAfterStart('2027-01-03', '2027-01-03', true)).toBe('2027-01-03');
+    expect(endAfterStart('2027-01-12', '2027-01-10', true)).toBe('2027-01-13');
   });
 });

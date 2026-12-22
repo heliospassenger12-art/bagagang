@@ -383,13 +383,13 @@ export function isMealAnchor(event: Pick<PlanEvent, 'type' | 'latitude' | 'longi
 
 export const OVERPASS_URL = 'https://overpass-api.de/api/interpreter';
 /**
- * Serveurs publics d'OpenStreetMap, essayés dans l'ordre : le premier est souvent saturé. Mêmes données,
+ * Serveurs publics d'OpenStreetMap, essayés dans l'ordre. Mêmes données,
  * même demande. Tout hôte ajouté ici s'ajoute aussi à `scripts/web-security.mjs`.
  */
 export const OVERPASS_URLS: readonly string[] = [
   OVERPASS_URL,
+  // Ancien nom : overpass.kumi.systems (déménagé, ne répond plus).
   'https://overpass.private.coffee/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
 ];
 /** Au plus 25 km autour du point : au-delà, la réponse serait énorme. */
 const MAX_OSM_RADIUS_M = 25_000;

@@ -3,7 +3,7 @@
  * valeurs, vérifications et gestion de la liste des participants.
  * Séparée de l'écran pour pouvoir être testée facilement.
  */
-import { deviceTimeZone } from '@/domain/dates';
+import { addDays, deviceTimeZone } from '@/domain/dates';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { normalizeMobility } from '@/domain/transport';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripMobility, TripType, User } from '@/domain/types';
@@ -107,6 +107,14 @@ export function validateTripForm(values: TripFormValues, options: { road?: boole
   if (!values.endDate) errors.endDate = 'trip.form.errors.endDate';
   else if (values.startDate && values.endDate < values.startDate) errors.endDate = 'trip.form.errors.endBeforeStart';
   return errors;
+}
+
+/**
+ * Fin du voyage quand on vient de choisir le début : le LENDEMAIN tant que la personne n'a pas choisi
+ * de fin elle-même (`chosen`), ou si sa fin tombe avant le nouveau début. Sinon, sa fin est gardée.
+ */
+export function endAfterStart(start: ISODate, end: ISODate | null, chosen: boolean): ISODate {
+  return chosen && end && end >= start ? end : addDays(start, 1);
 }
 
 export function hasErrors(errors: TripFormErrors): boolean {

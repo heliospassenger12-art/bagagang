@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
@@ -12,7 +12,8 @@ import { destinationLabel, searchDestinations, type Destination } from '@/domain
 import { isSkiDestinationKey, searchSkiResorts, skiResortAsDestination } from '@/domain/skiResorts';
 import { cityFromText } from '@/domain/transport';
 import { t } from '@/i18n';
-import { Icon, PressableScale, Text, TextField, useTheme } from '@/ui';
+import { Icon, IconButton, PressableScale, Text, TextField, useTheme } from '@/ui';
+import { brand } from '@/ui/brand';
 
 export interface DestinationFieldProps {
   value: string;
@@ -29,8 +30,8 @@ export interface DestinationFieldProps {
   /** Le libellé est déjà écrit à côté (carte d'une étape) : il n'est gardé que pour VoiceOver. */
   hideLabel?: boolean;
   autoFocus?: boolean;
-  /** Montre une loupe dans le champ (« Nouveau voyage »). */
-  search?: boolean;
+  /** « Nouveau voyage » : barre ronde posée sur le fond lagon, comme celle de l'accueil. L'erreur s'écrit ailleurs. */
+  hero?: boolean;
 }
 
 /** Propositions : les villes connues, puis les stations de ski (les plus connues d'abord). */
@@ -66,9 +67,9 @@ export function DestinationField({
   testID = 'trip-destination',
   hideLabel = false,
   autoFocus = false,
-  search = false,
+  hero = false,
 }: DestinationFieldProps) {
-  const { colors, spacing, radius } = useTheme();
+  const { colors, spacing, radius, shadow, typography } = useTheme();
   const recognized = useMemo(() => knownDestination(value), [value]);
   const suggestions = useMemo(() => suggest(value), [value]);
   const ski = recognized !== null && isSkiDestinationKey(recognized.key);
@@ -77,27 +78,52 @@ export function DestinationField({
     return ski ? [t('trip.form.destinationReady.ski')] : readyItems(recognized.name);
   }, [recognized, ski]);
 
+  const input = {
+    accessibilityLabel: label ?? t('trip.form.destination'),
+    value,
+    onChangeText: (text: string) => {
+      onChangeText(text);
+      const exact = knownDestination(text);
+      if (exact) onRecognized(exact);
+    },
+    placeholder: placeholder ?? t('trip.form.destinationPlaceholder'),
+    maxLength,
+    autoCapitalize: 'words' as const,
+    autoCorrect: false,
+    autoFocus,
+    returnKeyType: 'done' as const,
+    testID,
+  };
+
   return (
-    <View style={{ gap: spacing.xs }}>
-      <TextField
-        label={hideLabel ? undefined : (label ?? t('trip.form.destination'))}
-        accessibilityLabel={label ?? t('trip.form.destination')}
-        value={value}
-        onChangeText={(text) => {
-          onChangeText(text);
-          const exact = knownDestination(text);
-          if (exact) onRecognized(exact);
-        }}
-        placeholder={placeholder ?? t('trip.form.destinationPlaceholder')}
-        error={error}
-        maxLength={maxLength}
-        autoCapitalize="words"
-        autoCorrect={false}
-        autoFocus={autoFocus}
-        left={search ? <Icon name="search" size={20} tone="primary" /> : undefined}
-        returnKeyType="done"
-        testID={testID}
-      />
+    <View style={{ gap: hero ? spacing.sm : spacing.xs }}>
+      {hero ? (
+        <View
+          style={[
+            styles.pill,
+            shadow.lg,
+            { backgroundColor: colors.surface, paddingLeft: spacing.lg, gap: spacing.sm, borderColor: error ? colors.danger : colors.surface },
+          ]}>
+          <Icon name="search" size={20} tone="primary" />
+          <TextInput
+            {...input}
+            placeholderTextColor={colors.textSecondary}
+            selectionColor={colors.primary}
+            style={[styles.pillInput, { color: colors.text, fontSize: typography.body.fontSize + 1 }]}
+          />
+          {value ? (
+            <IconButton
+              icon="close-circle"
+              tone="tertiary"
+              onPress={() => onChangeText('')}
+              accessibilityLabel={t('trip.form.destinationClear')}
+              testID={`${testID}-clear`}
+            />
+          ) : null}
+        </View>
+      ) : (
+        <TextField {...input} label={hideLabel ? undefined : (label ?? t('trip.form.destination'))} error={error} />
+      )}
 
       {suggestions.length > 0 ? (
         <View
@@ -147,8 +173,8 @@ export function DestinationField({
             ...ready,
           ].join(', ')}
           testID="destination-recognized">
-          <Icon name={ski ? 'snow' : 'checkmark-circle'} size={16} tone="success" />
-          <Text variant="footnote" tone="secondary" style={styles.flexShrink}>
+          <Icon name={ski ? 'snow' : 'checkmark-circle'} size={16} {...(hero ? { color: brand.colors.soleil } : { tone: 'success' as const })} />
+          <Text variant="footnote" tone="secondary" style={[styles.flexShrink, hero ? { color: brand.colors.sable } : null]}>
             {[destinationLabel(recognized, DESTINATION_COUNTRIES), ...ready].join(' · ')}
           </Text>
         </View>
@@ -160,6 +186,8 @@ export function DestinationField({
 const styles = StyleSheet.create({
   list: { borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  pill: { flexDirection: 'row', alignItems: 'center', height: 60, borderRadius: 30, borderWidth: 2, paddingRight: 6 },
+  pillInput: { flex: 1, minWidth: 0, height: '100%', outlineWidth: 0, outlineStyle: 'solid' },
   recognized: { flexDirection: 'row', alignItems: 'center' },
   flexShrink: { flexShrink: 1 },
 });

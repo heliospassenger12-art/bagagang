@@ -4,6 +4,7 @@
  * chargé (environ 5 Mo) qu'à la première image, puis gardé par le navigateur.
  */
 import { uriFor } from './files';
+import { siteUrl } from './siteUrl';
 
 export const CAN_READ_IMAGE_TEXT = true;
 
@@ -30,19 +31,12 @@ declare global {
   }
 }
 
-/** Dossier du lecteur, sous l'adresse du site (« /bagagang » sur GitHub Pages). */
-function assetsUrl(): string {
-  const script = document.querySelector<HTMLScriptElement>('script[src*="/_expo/"]');
-  const base = script ? script.src.slice(0, script.src.indexOf('/_expo/')) : window.location.origin;
-  return `${base}/ocr`;
-}
-
 let library: Promise<OcrLibrary> | null = null;
 
 function loadLibrary(): Promise<OcrLibrary> {
   library ??= new Promise<OcrLibrary>((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = `${assetsUrl()}/tesseract.min.js`;
+    script.src = siteUrl('ocr/tesseract.min.js');
     script.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr: lecteur absent')));
     script.onerror = () => reject(new Error('ocr: lecteur non chargé'));
     document.head.appendChild(script);
@@ -60,7 +54,7 @@ let idle: ReturnType<typeof setTimeout> | undefined;
 function openWorker(): Promise<OcrWorker> {
   worker ??= loadLibrary()
     .then((ocr) => {
-      const base = assetsUrl();
+      const base = siteUrl('ocr');
       // Tout vient de notre site : sans ces adresses, le lecteur irait chercher ses fichiers ailleurs.
       return ocr.createWorker('fra', 1, {
         workerPath: `${base}/worker.min.js`,

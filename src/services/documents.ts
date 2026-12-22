@@ -6,7 +6,6 @@
  * Aucune fonction n'affiche d'interface ni ne lève d'erreur pour un cas
  * prévu (annulation, refus, plateforme non gérée) : l'écran lit `status`.
  */
-import { scanFromURLAsync, type BarcodeType } from 'expo-camera';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, type FilePreviewOptions } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
@@ -16,6 +15,7 @@ import { Platform } from 'react-native';
 import type { TicketBarcode, TicketFileKind } from '@/domain/types';
 import { copyToCache, fileSize, importFile, uriFor } from '@/services/files';
 
+import { readImageBarcodes } from './imageBarcode';
 import {
   PDF_MIME,
   PKPASS_MIME,
@@ -274,9 +274,6 @@ export async function pickImages(): Promise<DocumentsResult> {
   }
 }
 
-/** Formats demandés au lecteur (Android / web). iOS ne lit QUE les QR codes dans une image. */
-const SCAN_TYPES: BarcodeType[] = ['qr', 'aztec', 'pdf417', 'code128', 'datamatrix', 'code39', 'ean13'];
-
 /**
  * Cherche un code-barres dans une image de billet et renvoie le premier
  * trouvé, ou `null` (aucun code, fichier non image, plateforme non gérée).
@@ -289,10 +286,10 @@ export async function scanBarcodeFromImage(relativePath: string): Promise<Ticket
     if (kind === 'pdf' || kind === 'pkpass') return null;
     const uri = uriFor(relativePath);
     if (!uri) return null;
-    const results = await scanFromURLAsync(uri, SCAN_TYPES);
+    const results = await readImageBarcodes(uri);
     const found = results.find((result) => typeof result.data === 'string' && result.data.length > 0);
     if (!found) return null;
-    return { format: normalizeBarcodeFormat(String(found.type)), value: found.data };
+    return { format: normalizeBarcodeFormat(found.type), value: found.data };
   } catch {
     return null;
   }

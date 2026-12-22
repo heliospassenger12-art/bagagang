@@ -32,6 +32,8 @@ export interface DateFieldProps {
   testID?: string;
   /** Deux dates côte à côte : « ven. 12 févr. », sans l'année ni la flèche. L'annonce VoiceOver reste complète. */
   short?: boolean;
+  /** Sans cadre ni icône, la date en gras : pour une carte qui réunit deux dates. Va avec `short`. */
+  bare?: boolean;
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -124,6 +126,7 @@ export function DateField({
   helper,
   disabled = false,
   short = false,
+  bare = false,
   style,
   testID,
 }: DateFieldProps) {
@@ -231,16 +234,18 @@ export function DateField({
       paddingHorizontal: spacing.md,
       gap: spacing.sm,
     },
+    bare ? styles.bare : null,
     disabled ? styles.disabled : null,
   ];
 
   const fieldContent = (
     <>
-      <Icon name={iconName} size={20} tone="secondary" />
+      {bare ? null : <Icon name={iconName} size={20} tone="secondary" />}
       <Text
         numberOfLines={1}
-        tone={value ? 'default' : 'tertiary'}
-        style={[styles.value, { fontSize: typography.body.fontSize }]}>
+        weight={bare ? 'semibold' : undefined}
+        tone={value ? 'default' : bare ? 'primary' : 'tertiary'}
+        style={[styles.value, { fontSize: typography.body.fontSize + (bare ? 1 : 0) }]}>
         {shown}
       </Text>
       {short ? null : <Icon name="chevron-down" size={16} tone="tertiary" />}
@@ -248,7 +253,7 @@ export function DateField({
   );
 
   return (
-    <View style={[{ gap: spacing.xs + 2 }, style]}>
+    <View style={[{ gap: bare ? 0 : spacing.xs + 2 }, style]}>
       {label ? (
         <Text variant="subhead" weight="medium" tone="secondary">
           {label}
@@ -321,6 +326,7 @@ const WEB_INPUT_STYLE: CSSProperties = {
 
 const styles = StyleSheet.create({
   field: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 12, borderWidth: 1.5 },
+  bare: { minHeight: 36, paddingVertical: 4, paddingHorizontal: 0, borderWidth: 0, backgroundColor: 'transparent' },
   value: { flex: 1 },
   disabled: { opacity: 0.6 },
   picker: { alignItems: 'center' },

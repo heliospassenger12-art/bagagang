@@ -386,8 +386,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   rafraîchi) : Activités s'en sert sans réseau. Tant qu'il en manque, la carte dit « Revenez plus tard pour avoir
   l'ensemble du catalogue de votre séjour ! » (`CatalogStatus`, page du voyage et Activités). Le serveur Overpass
   est gratuit et partagé : UNE demande à la fois, une pause entre deux, attente après un échec (30 s, 2 min,
-  10 min), jamais de boucle (`downloadTripCatalog`) ; trois serveurs publics essayés dans l'ordre (`OVERPASS_URLS`,
-  aussi dans `scripts/web-security.mjs`), demandes légères (« visites » en quatre), une partie refusée ne bloque
+  10 min), jamais de boucle (`downloadTripCatalog`) ; deux serveurs publics (`OVERPASS_URLS`, aussi dans
+  `scripts/web-security.mjs` ; le dernier qui a répondu passe d'abord). Ils refusent (406) une demande anonyme : l'app
+  donne donc l'adresse du SITE, jamais la page (`IDENTITY`, `referrerPolicy: 'origin'`), pour ce service seulement ;
+  sur téléphone, `User-Agent: BagaGang/1.0`. Demandes légères (« visites » en quatre), une partie refusée ne bloque
   pas les suivantes, raison du refus affichée sous la carte (`lastOverpassIssue`) ; une réponse coupée (`remark`) n'est jamais gardée. Ne part du
   téléphone que le centre de l'étape et, pour les commerces, le logement ARRONDI à ~1 km (`dailySearchPoint`) : le
   point exact reste sur le téléphone, et seuls les événements que la personne VOIT servent à trouver son logement.
@@ -506,7 +508,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan. Pastille rouge « ! »
   (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
-  « Déjà réservé ? Importer » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
+  « Déjà réservé ? » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
   `src/services/bookingImport.ts`) : on choisit TOUS ses documents d'un coup (PDF, captures, photos, cartes Wallet ;
   `pickDocuments`, 30 au plus) et/ou on colle un mail ; l'app les lit un par un SUR LE TÉLÉPHONE (rien n'est envoyé) et
   en fait une liste de réservations (`PendingItem`, `importBookingModel.ts` ; carte `ImportItemCard`, toucher =
@@ -521,7 +523,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Texte d'une IMAGE : version web seulement (`src/services/imageText.web.ts`, Tesseract hébergé avec le site dans
   `public/ocr/`, chargé à la première image ; ne JAMAIS le laisser prendre ses fichiers par défaut sur un autre site) ;
   dans l'app, `imageText.ts` ne lit rien (module natif absent d'Expo Go) et l'écran le dit. « Nouveau billet » lit de la
-  même façon (`detectFromPdf`, `detectFromImage`). Dans un trajet, « Départ » est le début et « Arrivée » la fin
+  même façon (`detectFromPdf`, `detectFromImage`). CODE-BARRES d'une image (`src/services/imageBarcode.ts`, caméra d'Expo ;
+  `imageBarcode.web.ts` : zxing hébergé avec le site dans `public/codes/`, mêmes règles que Tesseract). Dans un trajet, « Départ » est le début et « Arrivée » la fin
   (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
   l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
   et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
@@ -533,8 +536,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
   Le début, court : Bienvenue = UN écran (prénom, `OnboardingScreen`) → accueil, dont le haut demande « Où allez-vous ? »
-  (`HomeHero`, avant tout le reste) → « Nouveau voyage » (`TripForm compact` : destination, dates, nom FACULTATIF, celui
-  de la destination sinon) → `/trip/<id>/start` « Qui vient ? » (`TripStartScreen`, se passe) → le voyage. Ne pas
+  (`HomeHero`, avant tout le reste) → « Nouveau voyage » (`NewTripForm` : destination et dates, RIEN d'autre ;
+  le nom est celui de la destination et se change dans « Modifier le voyage », seul usage de `TripForm` ; choisir le
+  départ met le retour au LENDEMAIN tant que la personne n'a pas choisi le retour, `endAfterStart`) → `/trip/<id>/start` « Qui vient ? » (`TripStartScreen`, se passe) → le voyage. Ne pas
   rajouter d'étape. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, UNE suggestion à la fois sur la page
   du voyage (`NextStepCard`, encadré corail `accent`, règle `nextTripStep` dans `src/domain/nextStep.ts`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.

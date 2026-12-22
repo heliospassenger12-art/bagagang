@@ -115,11 +115,11 @@ export const trip = {
     newTitle: 'Nouveau voyage',
     editTitle: 'Modifier le voyage',
     name: 'Nom du voyage',
-    nameOptional: 'Nom du voyage (facultatif)',
     when: 'Quand ?',
     namePlaceholder: 'Ex. Week-end à Lisbonne',
     destination: 'Où allez-vous ?',
     destinationPlaceholder: 'Ex. Lisbonne',
+    destinationClear: 'Effacer la destination',
     destinationRecognized: '{place} : ville reconnue, fuseau et devise réglés',
     destinationRecognizedSki: '{place} : station de ski reconnue, fuseau et devise réglés',
     destinationReady: {
@@ -130,6 +130,8 @@ export const trip = {
     },
     startDate: 'Début',
     endDate: 'Fin',
+    leave: 'Départ',
+    comeBack: 'Retour',
     datePlaceholder: 'Choisir',
     type: 'Type de voyage',
     types: {
@@ -179,8 +181,8 @@ export const trip = {
       name: 'Donnez un nom au voyage.',
       destination: 'Indiquez la destination.',
       stops: 'Indiquez au moins deux étapes.',
-      startDate: 'Choisissez la date de début.',
-      endDate: 'Choisissez la date de fin.',
+      startDate: 'À choisir',
+      endDate: 'À choisir',
       endBeforeStart: 'La fin ne peut pas être avant le début.',
       participantEmpty: 'Saisissez un prénom.',
       participantDuplicate: '{name} participe déjà au voyage.',
@@ -191,7 +193,8 @@ export const trip = {
   },
   /** « Importer une réservation » à la création : mail collé et/ou billets. Tout reste modifiable. */
   import: {
-    open: 'Déjà réservé ? Importer',
+    open: 'Déjà réservé ?',
+    openHint: 'Vos PDF et captures font le reste',
     openA11y: 'Importer mes réservations : PDF, captures d’écran, photos ou mail',
     title: 'Importer',
     choose: 'Choisir mes documents',

@@ -7,6 +7,7 @@
  * (`ok`, `cached`, `offline`, `error`). OpenStreetMap ne donne pas d'avis : les lieux trouvés n'ont
  * pas de note (l'écran le dit).
  */
+import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
@@ -57,7 +58,7 @@ export interface OsmSearchResult {
   fetchedAt: string | null;
 }
 
-export type Fetcher = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{
+export type Fetcher = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal; referrerPolicy?: 'origin' }) => Promise<{
   ok: boolean;
   status: number;
   json: () => Promise<unknown>;
@@ -95,53 +96,73 @@ export async function askOverpass(
   mode: OsmMode = 'places',
   timeoutMs: number = TIMEOUT_MS,
 ): Promise<Place[] | 'offline' | 'error'> {
-  // Le premier serveur est souvent saturé : on essaie les suivants avant de renoncer.
+  // Un serveur peut être saturé : on essaie l'autre avant de renoncer, en commençant par le dernier qui a répondu.
   let worst: 'offline' | 'error' = 'offline';
-  for (const url of OVERPASS_URLS) {
+  const issues: string[] = [];
+  const urls = lastGood ? [lastGood, ...OVERPASS_URLS.filter((url) => url !== lastGood)] : OVERPASS_URLS;
+  for (const url of urls) {
     const answer = await askOneServer(fetcher, url, query, mode, timeoutMs);
-    if (typeof answer !== 'string') {
+    if (!('failure' in answer)) {
       lastIssue = null;
+      lastGood = url;
       return answer;
     }
-    if (answer === 'error') worst = 'error';
+    issues.push(`${url.split('/')[2] ?? url} : ${answer.issue}`);
+    if (answer.failure === 'error') worst = 'error';
   }
+  lastGood = null;
+  lastIssue = issues.join(' · ');
   return worst;
 }
 
+/** Le dernier serveur qui a répondu (le temps que l'app reste ouverte). */
+let lastGood: string | null = null;
 let lastIssue: string | null = null;
-/** Dernier refus d'un serveur (« overpass-api.de : 429 »), pour l'afficher derrière le « i ». `null` : tout va bien. */
+/** Ce que chaque serveur a répondu au dernier échec (« overpass-api.de : 429 · … »). `null` : tout va bien. */
 export function lastOverpassIssue(): string | null {
   return lastIssue;
 }
 
-async function askOneServer(fetcher: Fetcher, url: string, query: string, mode: OsmMode, timeoutMs: number): Promise<Place[] | 'offline' | 'error'> {
-  const host = url.split('/')[2] ?? url;
+/**
+ * Se présenter : le serveur principal REFUSE une demande anonyme (406), et sa réponse arrive alors dans
+ * le navigateur comme une panne de réseau. La page interdit tout « Referer » (`scripts/web-security.mjs`) :
+ * pour ce service seulement, on donne l'adresse du SITE (`origin`), jamais celle de la page ouverte.
+ * Dans l'app, un navigateur n'est pas là pour le faire : on donne le nom de l'app.
+ */
+const IDENTITY: { headers: Record<string, string>; referrerPolicy?: 'origin' } =
+  Platform.OS === 'web' ? { headers: {}, referrerPolicy: 'origin' } : { headers: { 'User-Agent': 'BagaGang/1.0' } };
+
+interface ServerFailure {
+  failure: 'offline' | 'error';
+  /** « 429 », « pas de réponse »… */
+  issue: string;
+}
+
+async function askOneServer(fetcher: Fetcher, url: string, query: string, mode: OsmMode, timeoutMs: number): Promise<Place[] | ServerFailure> {
   const controller = typeof AbortController === 'function' ? new AbortController() : null;
   const timer = setTimeout(() => controller?.abort(), timeoutMs);
   try {
     const response = await fetcher(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', ...IDENTITY.headers },
+      ...(IDENTITY.referrerPolicy ? { referrerPolicy: IDENTITY.referrerPolicy } : {}),
       body: `data=${encodeURIComponent(query)}`,
       signal: controller?.signal,
     });
     if (!response.ok) {
-      lastIssue = `${host} : ${response.status}`;
-      return 'error';
+      return { failure: 'error', issue: String(response.status) };
     }
     const json = await response.json();
     // Le serveur répond « 200 » même quand il s'arrête en route (délai, mémoire) : il le dit dans
     // `remark`. Une réponse coupée n'est pas une réponse : on ne la garde pas.
     const remark = (json as { remark?: unknown } | null)?.remark;
     if (typeof remark === 'string' && /error|timed out/i.test(remark)) {
-      lastIssue = `${host} : ${remark.slice(0, 80)}`;
-      return 'error';
+      return { failure: 'error', issue: remark.slice(0, 80) };
     }
     return placesFromOverpass(json, mode);
   } catch {
     // Pas de réseau, serveur injoignable ou délai dépassé.
-    lastIssue = `${host} : pas de réponse`;
-    return 'offline';
+    return { failure: 'offline', issue: 'pas de réponse' };
   } finally {
     clearTimeout(timer);
   }
