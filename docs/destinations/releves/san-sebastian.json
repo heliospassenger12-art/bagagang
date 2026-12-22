@@ -1,0 +1,529 @@
+{
+ "key": "san-sebastian",
+ "name": "Saint-Sébastien",
+ "aliases": [
+  "saint sebastien",
+  "san sebastian",
+  "donostia"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  43.3214,
+  -1.9856
+ ],
+ "wikidata": "Q10313",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2720154",
+   "name": "Plage de la Concha",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 43.31562,
+   "lon": -1.99101,
+   "langs": 24,
+   "stars": 2,
+   "type": "plage | plage de la concha",
+   "wikidataDescription": "plage à Saint-Sébastien, Espagne",
+   "frwiki": "Plage de la Concha",
+   "image": "Donostia Kontxa Loretope gainetik2.JPG",
+   "description": "La plage de la Concha (en basque : Kontxa hondartza, en espagnol : playa de la Concha) est une plage située sur la côte basque dans la baie de la Concha, dans la ville de Saint-Sébastien (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942904",
+   "name": "Cathédrale du Bon-Pasteur de Saint-Sébastien",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.31667,
+   "lon": -1.98167,
+   "langs": 17,
+   "stars": 2,
+   "type": "édifice religieux espagnol | cathédrale du bon-pasteur de saint-sébastien",
+   "wikidataDescription": "édifice religieux espagnol",
+   "frwiki": "Cathédrale du Bon-Pasteur de Saint-Sébastien",
+   "image": "San Sebastián Cathedral 01.jpg",
+   "description": "La cathédrale du Bon-Pasteur est l'un des principaux sanctuaires catholiques de la ville de Saint-Sébastien, l'une des trois principales agglomérations de la communauté autonome du Pays basque, dans la province du Guipuscoa.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2701401",
+   "name": "Palais de Miramar",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31456,
+   "lon": -1.99848,
+   "langs": 11,
+   "stars": 2,
+   "type": "palais de style anglais | palais de miramar",
+   "wikidataDescription": "palais de style anglais situé dans la ville de Saint-Sébastien , province de Guipuscoa, Espagne",
+   "frwiki": "Palais de Miramar",
+   "image": "San Sebastian Palacio Miramar edited.jpg",
+   "description": "Le palais de Miramar (aussi appelé Palacio Municipal Miramar ou Palacio Real en espagnol et Miramar Jauregia en basque) est un palais de style anglais situé dans la ville de Saint-Sébastien (Espagne) construit en 1893 sur ordre de la Maison royale…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2842138",
+   "name": "Basilique Sainte-Marie-du-Chœur de Saint-Sébastien",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.32397,
+   "lon": -1.98672,
+   "langs": 10,
+   "stars": 2,
+   "type": "basilique catholique du diocèse de saint-sébastien | basilique sainte-marie-du-chœur de saint-sébastien",
+   "wikidataDescription": "basilique catholique du diocèse de Saint-Sébastien en Espagne",
+   "frwiki": "Basilique Sainte-Marie-du-Chœur de Saint-Sébastien",
+   "image": "San Sebastian Basilica of Saint Mary of Coro 002 edited.jpg",
+   "description": "La basilique Sainte-Marie-du-Coro (en basque : Koruko Andre Mariaren basilika et en espagnol : Basílica de Nuestra Señora del Coro) est une basilique catholique du diocèse de Saint-Sébastien en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2032871",
+   "name": "Plage d'Ondarreta",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 43.31668,
+   "lon": -2.00187,
+   "langs": 10,
+   "stars": 2,
+   "type": "plage | plage d'ondarreta",
+   "wikidataDescription": "plage en Espagne",
+   "frwiki": "Plage d'Ondarreta",
+   "image": "Ondarreta Donostia 2006-07-08.JPG",
+   "description": "La plage d'Ondarreta située sur la côte basque dans la baie de la Concha est une plage urbaine de la ville de Saint-Sébastien (Pays basque - Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3181342",
+   "name": "Pont María Cristina",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31736,
+   "lon": -1.97831,
+   "langs": 10,
+   "stars": 2,
+   "type": "pont | pont maría cristina",
+   "wikidataDescription": "pont situé en Espagne",
+   "frwiki": "Pont María Cristina",
+   "image": "View from Tabakalera - April 2019 (6).jpg",
+   "description": "Le pont María Cristina est un pont sur la rivière Urumea qui traverse la ville basque de Saint-Sébastien dans le nord de l'Espagne. Il est baptisé du nom de la reine Marie-Christine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329346",
+   "name": "Musée San Telmo",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.32477,
+   "lon": -1.9853,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée espagnol | musée san telmo",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée San Telmo",
+   "image": "San Sebastian - San Telmo 07.jpg",
+   "description": "Le musée San Telmo est musée espagnol consacré à l'ethnographie, à l'histoire et à la peinture. Il est situé à Saint-Sébastien sur la plaza de Zuloaga du côté du mont Urgull, à une vingtaine de kilomètres de la frontière française.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2111043",
+   "name": "Plage de Zurriola",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 43.32639,
+   "lon": -1.975,
+   "langs": 9,
+   "stars": 2,
+   "type": "plage de zurriola",
+   "wikidataDescription": "",
+   "frwiki": "Plage de Zurriola",
+   "image": "Donostia Zurriola Ulia menditik.JPG",
+   "description": "La plage de la Zurriola ou de Zurriola voire plus simplement Zurriola, aussi connue sous l'appellation plage de Gros, située sur la côte basque est une des trois plages de la ville de Saint-Sébastien (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1072981",
+   "name": "Chillida-Leku",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.27865,
+   "lon": -1.99862,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée | chillida-leku",
+   "wikidataDescription": "musée",
+   "frwiki": "Chillida-Leku",
+   "image": "Chillida-Leku.jpg",
+   "description": "Chillida-Leku (littéralement « le lieu de Chillida », en basque) est un musée essentiellement à ciel ouvert dédiée à l'exposition de la majeure partie des œuvres du sculpteur espagnol Eduardo Chillida.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4846114",
+   "name": "Palais d'Aiete",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.30553,
+   "lon": -1.99201,
+   "langs": 6,
+   "stars": 2,
+   "type": "palais de saint-sébastien | palais d'aiete",
+   "wikidataDescription": "Palais de Saint-Sébastien",
+   "frwiki": "Palais d'Aiete",
+   "image": "Adierazpena Bake Etxearen aurrean.jpg",
+   "description": "Le palais d'Aiete (en basque Aieteko jauregia, en espagnol Palacio de Ayete) est un palais résidentiel, situé dans le quartier du même nom de la ville de Saint-Sébastien dans le Pays basque espagnol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q20880625",
+   "name": "Cimetière de Polloe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.31756,
+   "lon": -1.96459,
+   "langs": 5,
+   "stars": 2,
+   "type": "cimentière | cimetière de polloe",
+   "wikidataDescription": "cimentière à Saint-Sébastien (Espagne)",
+   "frwiki": "Cimetière de Polloe",
+   "image": "San Sebastián - Cementerio de Polloe 001.jpg",
+   "description": "Le cimetière de Polloe est un cimetière situé dans le quartier de Egia à Saint-Sébastien, capitale de la province du Guipuscoa dans le Pays basque espagnol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q24035293",
+   "name": "Parc Lore-Baratzak",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.3222,
+   "lon": -1.95306,
+   "langs": 5,
+   "stars": 2,
+   "type": "parc lore-baratzak",
+   "wikidataDescription": "",
+   "frwiki": "Parc Lore-Baratzak",
+   "image": "Lore Baratzak 2015 10 25.jpg",
+   "description": "Le parc Uliako Lore-Baratzak se trouve dans le quartier Ulia de Saint-Sébastien, au carrefour de la promenade du même nom et de la rue Jose A. Elósegi.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q1441329",
+   "name": "Hernani",
+   "langs": 46,
+   "why": "type non retenu (commune espagnole | hernani)"
+  },
+  {
+   "qid": "Q847127",
+   "name": "Pasaia",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | pasaia)"
+  },
+  {
+   "qid": "Q932766",
+   "name": "Lasarte-Oria",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | lasarte-oria)"
+  },
+  {
+   "qid": "Q1639355",
+   "name": "Astigarraga",
+   "langs": 37,
+   "why": "type non retenu (commune espagnole | astigarraga)"
+  },
+  {
+   "qid": "Q2744506",
+   "name": "Urumea",
+   "langs": 23,
+   "why": "type non retenu (rivière espagnole | urumea)"
+  },
+  {
+   "qid": "Q28247",
+   "name": "Île de Santa Clara",
+   "langs": 18,
+   "why": "type non retenu (île d'espagne | île de santa clara)"
+  },
+  {
+   "qid": "Q2030934",
+   "name": "Urgull",
+   "langs": 17,
+   "why": "type non retenu (seule montagne de massif des montagnes basques | urgull)"
+  },
+  {
+   "qid": "Q875955",
+   "name": "Diocèse de Saint-Sébastien",
+   "langs": 16,
+   "why": "type non retenu (diocèse catholique | diocèse de saint-sébastien)"
+  },
+  {
+   "qid": "Q2602877",
+   "name": "Donostialdea",
+   "langs": 13,
+   "why": "type non retenu (donostialdea)"
+  },
+  {
+   "qid": "Q3070583",
+   "name": "Mont Ulia",
+   "langs": 13,
+   "why": "type non retenu (mont ulia)"
+  },
+  {
+   "qid": "Q2015719",
+   "name": "Campagne du Guipuscoa",
+   "langs": 12,
+   "why": "type non retenu (série d'engagements militaires durant la guerre d'espagne | )"
+  },
+  {
+   "qid": "Q2370380",
+   "name": "Igeldo",
+   "langs": 11,
+   "why": "type non retenu (montagne espagnole | igeldo)"
+  },
+  {
+   "qid": "Q3394097",
+   "name": "Gare de Saint-Sébastien",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de saint-sébastien)"
+  },
+  {
+   "qid": "Q1136385",
+   "name": "Côte basque",
+   "langs": 10,
+   "why": "type non retenu (littoral franco-espagnol du golfe de gascogne | côte basque)"
+  },
+  {
+   "qid": "Q1518426",
+   "name": "Société d'études basques",
+   "langs": 10,
+   "why": "type non retenu (maison d'édition | société d'études basques)"
+  },
+  {
+   "qid": "Q2032658",
+   "name": "Baie de la Concha",
+   "langs": 10,
+   "why": "type non retenu (baie de la concha)"
+  },
+  {
+   "qid": "Q3486019",
+   "name": "Siège de Saint-Sébastien",
+   "langs": 10,
+   "why": "type non retenu (1813 | siège de saint-sébastien)"
+  },
+  {
+   "qid": "Q2111102",
+   "name": "Festival de jazz de Saint-Sébastien",
+   "langs": 10,
+   "why": "type non retenu (festival de jazz de saint-sébastien)"
+  },
+  {
+   "qid": "Q1771593",
+   "name": "Zubieta",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | zubieta)"
+  },
+  {
+   "qid": "Q3305582",
+   "name": "Funiculaire du Mont Igeldo",
+   "langs": 8,
+   "why": "type non retenu (funiculaire du mont igeldo)"
+  },
+  {
+   "qid": "Q7919457",
+   "name": "Vélodrome d'Anoeta",
+   "langs": 8,
+   "why": "type non retenu (salle de sports et de spectacles | vélodrome d'anoeta)"
+  },
+  {
+   "qid": "Q1583374",
+   "name": "Altza",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | altza)"
+  },
+  {
+   "qid": "Q3891492",
+   "name": "Siège de la caserne de Loyola",
+   "langs": 7,
+   "why": "type non retenu (siège de la caserne de loyola)"
+  },
+  {
+   "qid": "Q12253308",
+   "name": "Gare d'Amara-Donostia",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire espagnole | gare d'amara-donostia)"
+  },
+  {
+   "qid": "Q2265048",
+   "name": "Parte Zaharra",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | parte zaharra)"
+  },
+  {
+   "qid": "Q12262648",
+   "name": "Gare de Lugaritz",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire | gare de lugaritz)"
+  },
+  {
+   "qid": "Q951664",
+   "name": "Intxaurrondo",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | intxaurrondo)"
+  },
+  {
+   "qid": "Q3033790",
+   "name": "Martutene",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | martutene)"
+  },
+  {
+   "qid": "Q1653706",
+   "name": "Amara",
+   "langs": 6,
+   "why": "type non retenu (quartier de saint-sébastien | amara)"
+  },
+  {
+   "qid": "Q2265031",
+   "name": "Aiete",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | aiete)"
+  },
+  {
+   "qid": "Q11681655",
+   "name": "Gare de Lezo-Rentería",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de lezo-rentería)"
+  },
+  {
+   "qid": "Q8779863",
+   "name": "Gare de Gros",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de gros)"
+  },
+  {
+   "qid": "Q12265572",
+   "name": "Gare de Pasaia",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire espagnole du réseau euskotren. | gare de pa)"
+  },
+  {
+   "qid": "Q5641384",
+   "name": "Gare de Pasaia",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de pasaia)"
+  },
+  {
+   "qid": "Q12261972",
+   "name": "Gare de Lasarte-Oria",
+   "langs": 6,
+   "why": "type non retenu (gare ferroviaire espagnole du réseau euskotren | gare de las)"
+  },
+  {
+   "qid": "Q3398535",
+   "name": "Port de Pasaia",
+   "langs": 5,
+   "why": "type non retenu (port de pasaia)"
+  },
+  {
+   "qid": "Q2032326",
+   "name": "Egia",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | egia)"
+  },
+  {
+   "qid": "Q2110273",
+   "name": "Gros",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | gros)"
+  },
+  {
+   "qid": "Q1836499",
+   "name": "Añorga",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | añorga)"
+  },
+  {
+   "qid": "Q2586176",
+   "name": "Loiola",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | loiola)"
+  },
+  {
+   "qid": "Q1771517",
+   "name": "Amara Berri",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | amara berri)"
+  },
+  {
+   "qid": "Q2157741",
+   "name": "Erdialdea",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | erdialdea)"
+  },
+  {
+   "qid": "Q2265037",
+   "name": "Antiguo",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | antiguo)"
+  },
+  {
+   "qid": "Q3034424",
+   "name": "Hôtel María Cristina",
+   "langs": 5,
+   "why": "type non retenu (hôtel de luxe | hôtel maría cristina)"
+  },
+  {
+   "qid": "Q26252283",
+   "name": "Hôtel de ville de Saint-Sébastien",
+   "langs": 5,
+   "why": "type non retenu (hôtel de ville de saint-sébastien)"
+  },
+  {
+   "qid": "Q9081343",
+   "name": "Tabakalera",
+   "langs": 5,
+   "why": "type non retenu (centre culturel | tabakalera)"
+  }
+ ]
+}

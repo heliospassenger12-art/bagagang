@@ -332,6 +332,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
   d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
 
+- **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
+  10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
+  geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis
+  `inspiration.json` (photo = fiche Wikidata, créditée ; sans photo sûre, icône) : ne pas l'éditer à la main.
+  « Mes idées de voyage » reste sur le téléphone (`session.inspirationLikedByUser`, jamais synchronisé) ;
+  « Créer un voyage ici » ouvre `/trip/new?destination=…` (destination remplie, modifiable).
+
 ## Sécurité (durcissement de décembre 2026 — détail dans `docs/SECURITE.md`)
 
 - **Base** : le bloc « Durcissement » reste à la FIN de `supabase/schema.sql` ; même contenu que

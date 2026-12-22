@@ -60,6 +60,11 @@ export interface SessionState {
    * « Quoi de neuf » : date de ma dernière lecture, par clé `voyage:personne`. Sur ce téléphone seulement.
    */
   newsSeenByKey: Record<string, string>;
+  /**
+   * « Où partir ? » : par personne, les destinations qui la tentent (« Mes idées de voyage »). Sur ce
+   * téléphone seulement, jamais synchronisé. Écrit par `src/services/inspiration.ts`.
+   */
+  inspirationLikedByUser: Record<ID, string[]>;
 }
 
 const initialState: SessionState = {
@@ -77,6 +82,7 @@ const initialState: SessionState = {
   blockedByUser: {},
   skippedPlacesByKey: {},
   newsSeenByKey: {},
+  inspirationLikedByUser: {},
 };
 
 export const useSessionStore = create<SessionState>()(

@@ -1,0 +1,150 @@
+{
+ "key": "alicante",
+ "name": "Alicante",
+ "aliases": [
+  "alicante",
+  "alacant"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  38.3453,
+  -0.4831
+ ],
+ "wikidata": "Q11959",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q429562",
+   "name": "Château de Santa Barbara",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 38.349,
+   "lon": -0.478,
+   "langs": 15,
+   "stars": 2,
+   "type": "château fort espagnol | château de santa barbara",
+   "wikidataDescription": "château fort espagnol",
+   "frwiki": "Château de Santa Barbara (Alicante)",
+   "image": "Castillo de Santa Barbara.jpg",
+   "description": "Le château de Santa Barbara est un château fort qui domine la ville d'Alicante, sur la côte méditerranéenne espagnole. Il est un haut lieu de la mémoire de l'histoire espagnole, connu notamment en tant que prison durant la guerre d'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q636891",
+   "name": "Musée archéologique d'Alicante",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 38.35375,
+   "lon": -0.47639,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'archéologie | musée archéologique d'alicante",
+   "wikidataDescription": "musée d'archéologie en Espagne",
+   "frwiki": "Musée archéologique d'Alicante",
+   "image": "MARQ Alacant.JPG",
+   "description": "Le musée archéologique d'Alicante (en espagnol : Museo Arqueológico de Alicante), anciennement appelé musée archéologique provincial d'Alicante et connu sous l'acronyme MARQ, est situé sur la place Doctor Gómez Ulla, à Alicante en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2942405",
+   "name": "Cathédrale Saint-Nicolas d'Alicante",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 38.34544,
+   "lon": -0.4825,
+   "langs": 9,
+   "stars": 2,
+   "type": "cathédrale saint-nicolas d'alicante",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Nicolas d'Alicante",
+   "image": "Alacant 039.jpg",
+   "description": "La cathédrale Saint-Nicolas-de-Bari est une cocathédrale de la ville d'Alicante, dans la communauté valencienne en Espagne. Elle partage le siège du diocèse d'Orihuela-Alicante avec la cathédrale d'Orihuela. Elle est nommée d'après saint Nicolas de Bari.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q491667",
+   "name": "Sant Vicent del Raspeig",
+   "langs": 52,
+   "why": "type non retenu (commune espagnole | sant vicent del raspeig)"
+  },
+  {
+   "qid": "Q740204",
+   "name": "Sant Joan d'Alacant",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | sant joan d'alacant)"
+  },
+  {
+   "qid": "Q1631458",
+   "name": "Mutxamel",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | mutxamel)"
+  },
+  {
+   "qid": "Q849314",
+   "name": "Aéroport d'Alicante-Elche",
+   "langs": 40,
+   "why": "type non retenu (aéroport desservant alicante | aéroport d'alicante-elche)"
+  },
+  {
+   "qid": "Q792534",
+   "name": "Office de l'Union européenne pour la propriété intellectuelle",
+   "langs": 29,
+   "why": "type non retenu (agence de l'union européenne | office de l'union européenne )"
+  },
+  {
+   "qid": "Q2046431",
+   "name": "Alacantí",
+   "langs": 18,
+   "why": "type non retenu (comarque | alacantí)"
+  },
+  {
+   "qid": "Q3555926",
+   "name": "Lucentum",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | lucentum)"
+  },
+  {
+   "qid": "Q3395771",
+   "name": "Basilique Sainte-Marie d'Alicante",
+   "langs": 8,
+   "why": "doublon de Cathédrale Saint-Nicolas d'Alicante"
+  },
+  {
+   "qid": "Q4891396",
+   "name": "Port d'Alicante",
+   "langs": 6,
+   "why": "type non retenu (port d'alicante)"
+  },
+  {
+   "qid": "Q1629368",
+   "name": "Institut interuniversitaire de philologie valencienne",
+   "langs": 5,
+   "why": "type non retenu (institut de recherche | institut interuniversitaire de philo)"
+  },
+  {
+   "qid": "Q4892992",
+   "name": "Ciudad de la Luz",
+   "langs": 5,
+   "why": "type non retenu (ciudad de la luz)"
+  },
+  {
+   "qid": "Q14753676",
+   "name": "Estudiotel Alicante, Riscal",
+   "langs": 5,
+   "why": "type non retenu (estudiotel alicante, riscal)"
+  }
+ ]
+}

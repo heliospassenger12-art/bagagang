@@ -31,6 +31,7 @@ import { transport } from './transport';
 import { trip } from './trip';
 import { recap } from './recap';
 import { wishes } from './wishes';
+import { inspiration } from './inspiration';
 
 /** Dictionnaire français : une section par fonctionnalité. */
 export const fr = {
@@ -67,4 +68,5 @@ export const fr = {
   feedback,
   entry,
   budget,
+  inspiration,
 } as const;

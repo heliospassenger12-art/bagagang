@@ -63,6 +63,7 @@ function RootNavigator() {
             <Stack.Screen name="account" />
             <Stack.Screen name="join" />
             <Stack.Screen name="feedback" />
+            <Stack.Screen name="inspiration" />
             {/* Pas de présentation « modale » : sur iPhone, les messages (toasts) seraient cachés dessous. */}
             <Stack.Screen name="trip/new" />
             <Stack.Screen name="trip/[tripId]" />

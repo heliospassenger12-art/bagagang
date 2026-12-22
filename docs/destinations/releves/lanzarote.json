@@ -1,0 +1,386 @@
+{
+ "key": "lanzarote",
+ "name": "Lanzarote",
+ "aliases": [
+  "lanzarote"
+ ],
+ "tz": "Atlantic/Canary",
+ "center": [
+  29.035,
+  -13.635
+ ],
+ "wikidata": "Q182432",
+ "radiusKm": 35,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q739109",
+   "name": "Volcan de la Corona",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 29.18361,
+   "lon": -13.48528,
+   "langs": 15,
+   "stars": 2,
+   "type": "volcan de point chaud | volcan de la corona",
+   "wikidataDescription": "volcan de point chaud, île de Lanzarote, Canaries",
+   "frwiki": "Volcan de la Corona",
+   "image": "Volcàn La Corona depuis le LZ-201 au dessus de Guinate.jpg",
+   "description": "Le volcan de la Corona, ou Montaña Corona, est un volcan du centre de l'île de Lanzarote dans les îles Canaries. Culminant à 609 m d'altitude, il est situé sur la commune de Haría et domine un vaste champ de lave, le Malpaís de la Corona.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1799639",
+   "name": "Jardin de Cactus",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 29.0804,
+   "lon": -13.47628,
+   "langs": 9,
+   "stars": 2,
+   "type": "jardin de l'île de lanzarote | jardin de cactus",
+   "wikidataDescription": "jardin de l'île de Lanzarote dans l'archipel des Canaries, Espagne",
+   "frwiki": "Jardin de Cactus",
+   "image": "Lanzarote Jardin de Cactus Kaktusgarten.jpg",
+   "description": "Le Jardin de Cactus est un parc situé dans l'ancienne carrière de Guatiza dans la commune de Teguise au nord de l'île de Lanzarote dans l'archipel des Canaries.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q287592",
+   "name": "Mirador del Río",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 29.21444,
+   "lon": -13.48111,
+   "langs": 6,
+   "stars": 2,
+   "type": "point de vue panoramique | mirador del río",
+   "wikidataDescription": "Point de vue panoramique dans les îles Canaries",
+   "frwiki": "Mirador del Río",
+   "image": "Lanzarote Nov 2002 064.jpg",
+   "description": "Le Mirador del Río est un point de vue remarquable situé à l'extrême nord de l'île de Lanzarote (îles Canaries). Il a été aménagé par l'artiste et architecte César Manrique, lui-même originaire de Lanzarote.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6063104",
+   "name": "Parc naturel de Los Volcanes",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 29.00198,
+   "lon": -13.67592,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc naturel d'espagne | parc naturel de los volcanes",
+   "wikidataDescription": "parc naturel d'Espagne",
+   "frwiki": "Parc naturel de Los Volcanes",
+   "image": "Los Hervideros - Lanzarote - LH14.jpg",
+   "description": "Le parc naturel de Los Volcanes, en espagnol parque natural de Los Volcanes, est un parc naturel d'Espagne situé dans les îles Canaries, sur l'île de Lanzarote.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2185489",
+   "name": "Phare de Punta Pechiguera",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.85569,
+   "lon": -13.87254,
+   "langs": 6,
+   "stars": 2,
+   "type": "phare de punta pechiguera",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta Pechiguera",
+   "image": "Yaiza Playa Blanca - Calle Dinamarca - Faro de Pechiguera 04 ies.jpg",
+   "description": "Le phare de Punta Pechiguera ou phare de Pechiguera est un phare situé sur l'extrémité sud-ouest de l'île de Lanzarote, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q123759189",
+   "name": "Montaña Roja",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.86861,
+   "lon": -13.85778,
+   "langs": 4,
+   "stars": 2,
+   "type": "volcan | montaña roja",
+   "wikidataDescription": "volcan dans les îles Canaries",
+   "frwiki": "Montaña Roja",
+   "image": "Montaña Roja depuis la Crabela.jpg",
+   "description": "La Montaña Roja est un volcan du sud de l'île de Lanzarote dans les îles Canaries. Culminant à 198 m d'altitude, il est situé sur la commune de Yaiza et domine la station balnéaire de Playa Blanca.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q23979455",
+   "name": "Montaña Tamia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 29.03583,
+   "lon": -13.63722,
+   "langs": 4,
+   "stars": 2,
+   "type": "volcan de l'île de lanzarote | montaña tamia",
+   "wikidataDescription": "volcan de l'île de Lanzarote dans les Îles Canaries",
+   "frwiki": "Montaña Tamia",
+   "image": "Montaña Tamia vers Tao.jpg",
+   "description": "La Montaña Tamia est un volcan du centre de l'île de Lanzarote dans les îles Canaries. Culminant à 551 m d'altitude, il est situé sur la commune de Teguise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q20894714",
+   "name": "Phare de Punta Martiño",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.76483,
+   "lon": -13.8149,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare de punta martiño",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta Martiño",
+   "image": "Light house at Isla de Lobos.jpg",
+   "description": "Le phare de Punta Martiño est un phare situé sur l'île de Los Lobos rattachée à la commune de La Oliva au nord de l'île de Fuerteventura, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q647543",
+   "name": "Arrecife",
+   "langs": 56,
+   "why": "type non retenu (municipalité de l'île de lanzarote | arrecife)"
+  },
+  {
+   "qid": "Q2244278",
+   "name": "Tías",
+   "langs": 43,
+   "why": "type non retenu (commune espagnole | tías)"
+  },
+  {
+   "qid": "Q737440",
+   "name": "Teguise",
+   "langs": 41,
+   "why": "type non retenu (commune de la province de las palmas | teguise)"
+  },
+  {
+   "qid": "Q1588135",
+   "name": "Haría",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | haría)"
+  },
+  {
+   "qid": "Q638013",
+   "name": "Tinajo",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | tinajo)"
+  },
+  {
+   "qid": "Q2323549",
+   "name": "Yaiza",
+   "langs": 38,
+   "why": "type non retenu (commune de l'île canarienne de lanzarote | yaiza)"
+  },
+  {
+   "qid": "Q962773",
+   "name": "San Bartolomé",
+   "langs": 37,
+   "why": "type non retenu (commune espagnole | san bartolomé)"
+  },
+  {
+   "qid": "Q849958",
+   "name": "La Graciosa",
+   "langs": 34,
+   "why": "type non retenu (île de l'archipel des îles canaries | la graciosa)"
+  },
+  {
+   "qid": "Q1480521",
+   "name": "Parc national de Timanfaya",
+   "langs": 33,
+   "why": "type non retenu (parc national | parc national de timanfaya)"
+  },
+  {
+   "qid": "Q1430865",
+   "name": "Aéroport de Lanzarote",
+   "langs": 32,
+   "why": "type non retenu (aéroport desservant lanzarote | aéroport de lanzarote)"
+  },
+  {
+   "qid": "Q1502006",
+   "name": "Montaña Clara",
+   "langs": 23,
+   "why": "type non retenu (île espagnole | montaña clara)"
+  },
+  {
+   "qid": "Q1543681",
+   "name": "Roque del Oeste",
+   "langs": 22,
+   "why": "type non retenu (île espagnole | roque del oeste)"
+  },
+  {
+   "qid": "Q899513",
+   "name": "Cueva de los Verdes",
+   "langs": 21,
+   "why": "type non retenu (tube de lave aménagé | cueva de los verdes)"
+  },
+  {
+   "qid": "Q2000517",
+   "name": "Playa Blanca",
+   "langs": 14,
+   "why": "type non retenu (station balnéaire des îles canaries | playa blanca)"
+  },
+  {
+   "qid": "Q1928400",
+   "name": "Puerto del Carmen",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | puerto del carmen)"
+  },
+  {
+   "qid": "Q999423",
+   "name": "Caleta de Sebo",
+   "langs": 11,
+   "why": "type non retenu (localité espagnole | caleta de sebo)"
+  },
+  {
+   "qid": "Q1063084",
+   "name": "Charco del Palo",
+   "langs": 11,
+   "why": "type non retenu (établissement humain | charco del palo)"
+  },
+  {
+   "qid": "Q991247",
+   "name": "Guatiza",
+   "langs": 10,
+   "why": "type non retenu (établissement humain | guatiza)"
+  },
+  {
+   "qid": "Q293099",
+   "name": "Orzola",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | orzola)"
+  },
+  {
+   "qid": "Q1798838",
+   "name": "La Geria",
+   "langs": 8,
+   "why": "type non retenu (vallée viticole espagnole | la geria)"
+  },
+  {
+   "qid": "Q289107",
+   "name": "Arrieta",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | arrieta)"
+  },
+  {
+   "qid": "Q1324156",
+   "name": "El Golfo",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | el golfo)"
+  },
+  {
+   "qid": "Q991489",
+   "name": "Costa Teguise",
+   "langs": 7,
+   "why": "type non retenu (localité espagnole | costa teguise)"
+  },
+  {
+   "qid": "Q2214424",
+   "name": "Salines de Janubio",
+   "langs": 7,
+   "why": "type non retenu (salines de janubio)"
+  },
+  {
+   "qid": "Q2170219",
+   "name": "Peñas del Chache",
+   "langs": 7,
+   "why": "type non retenu (peñas del chache)"
+  },
+  {
+   "qid": "Q2050515",
+   "name": "Papagayo",
+   "langs": 6,
+   "why": "type non retenu (papagayo)"
+  },
+  {
+   "qid": "Q1404566",
+   "name": "Femés",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | femés)"
+  },
+  {
+   "qid": "Q2886660",
+   "name": "Tahiche",
+   "langs": 5,
+   "why": "type non retenu (village de l'île canarienne de lanzarote | tahiche)"
+  },
+  {
+   "qid": "Q475166",
+   "name": "Mancha Blanca",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | mancha blanca)"
+  },
+  {
+   "qid": "Q1759824",
+   "name": "Uga",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | uga)"
+  },
+  {
+   "qid": "Q3383703",
+   "name": "Ye",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | ye)"
+  },
+  {
+   "qid": "Q1359531",
+   "name": "Telamon",
+   "langs": 4,
+   "why": "type non retenu (épave échouée | telamon)"
+  },
+  {
+   "qid": "Q23987170",
+   "name": "Montaña del Cuervo",
+   "langs": 4,
+   "why": "type non retenu (montagne | montaña del cuervo)"
+  },
+  {
+   "qid": "Q14122028",
+   "name": "Playa Quemada",
+   "langs": 4,
+   "why": "type non retenu (établissement humain | playa quemada)"
+  },
+  {
+   "qid": "Q1554120",
+   "name": "Guinate",
+   "langs": 4,
+   "why": "type non retenu (établissement humain | guinate)"
+  }
+ ]
+}

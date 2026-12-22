@@ -1,0 +1,288 @@
+{
+ "key": "cordoba",
+ "name": "Cordoue",
+ "aliases": [
+  "cordoue",
+  "cordoba"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  37.8792,
+  -4.7797
+ ],
+ "wikidata": "Q5818",
+ "radiusKm": 6,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q33200",
+   "name": "Mosquée-cathédrale de Cordoue",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.87895,
+   "lon": -4.77952,
+   "langs": 61,
+   "stars": 4,
+   "type": "édifice religieux espagnol | mosquée-cathédrale de cordoue",
+   "wikidataDescription": "édifice religieux espagnol",
+   "frwiki": "Mosquée-cathédrale de Cordoue",
+   "image": "Mezquita de Córdoba desde el aire (Córdoba, España).jpg",
+   "description": "La cathédrale de Cordoue, également connue sous le nom de « mosquée-cathédrale de Cordoue » (Mezquita-Catedral de Córdoba) et sous son nom canonique et officiel de cathédrale Notre-Dame-de-l'Assomption (Catedral de Nuestra Señora de la Asunción), est un…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q97625199",
+   "name": "Tour de la Calahorra",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.87556,
+   "lon": -4.77667,
+   "langs": 14,
+   "stars": 2,
+   "type": "tour de la calahorra",
+   "wikidataDescription": "",
+   "frwiki": "Tour de la Calahorra",
+   "image": "Spain Andalusia Cordoba BW 2015-10-27 12-11-37.jpg",
+   "description": "La tour de la Calahorra (de Qal'a horra, \"forteresse libre\" en arabe) est une forteresse d'origine almohade située sur la rive gauche du Guadalquivir à Cordoue en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2696372",
+   "name": "Tour de la Malmuerta",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.8917,
+   "lon": -4.7775,
+   "langs": 9,
+   "stars": 2,
+   "type": "tour de la malmuerta",
+   "wikidataDescription": "",
+   "frwiki": "Tour de la Malmuerta",
+   "image": "Córdoba (52018342261).jpg",
+   "description": "La tour de la Malmuerta (Torre de la Malmuerta) est une tour de style mudéjar située près de la Place de Cólon, au nord de la vieille ville de Cordoue en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1105932",
+   "name": "Porte du Pont",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.8778,
+   "lon": -4.77972,
+   "langs": 8,
+   "stars": 2,
+   "type": "porte | porte du pont",
+   "wikidataDescription": "porte à Cordoue",
+   "frwiki": "Porte du Pont (Cordoue)",
+   "image": "Puerta del Puente, Córdoba (España).JPG",
+   "description": "La porte du pont est une porte de style Renaissance située dans la ville de Cordoue en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q97625649",
+   "name": "Temple romain de Cordoue",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.88476,
+   "lon": -4.77639,
+   "langs": 7,
+   "stars": 2,
+   "type": "temple romain de cordoue",
+   "wikidataDescription": "",
+   "frwiki": "Temple romain de Cordoue",
+   "image": "Temple romain 1031-R.jpg",
+   "description": "Le temple romain de Cordoue est un édifice cultuel antique dans la ville espagnole de Cordoue. Ce grand temple corinthien, très similaire à la Maison carrée de Nîmes, est construit au Ier siècle apr. J.-C.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3818305",
+   "name": "Mausolée romain de Cordoue",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.8851,
+   "lon": -4.78496,
+   "langs": 6,
+   "stars": 2,
+   "type": "mausolée romain de cordoue",
+   "wikidataDescription": "",
+   "frwiki": "Mausolée romain de Cordoue",
+   "image": "Mausoleoromano.jpg",
+   "description": "Le mausolée romain de Cordoue est une ancienne structure située dans les jardins de la Victoria, à Cordoue, en Andalousie, dans le sud de l'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7126321",
+   "name": "Palais de la Merced",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.89032,
+   "lon": -4.7802,
+   "langs": 6,
+   "stars": 2,
+   "type": "palais de cordoue | palais de la merced",
+   "wikidataDescription": "palais de Cordoue",
+   "frwiki": "Palais de la Merced",
+   "image": "WLM14ES - 17102009 115059 CRDB 1196 - .jpg",
+   "description": "Le palais de la Merced est un bâtiment historique de Cordoue, en Andalousie, dans le Sud de l'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15529756",
+   "name": "Tour de Belén",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.87676,
+   "lon": -4.7834,
+   "langs": 6,
+   "stars": 2,
+   "type": "tour de cordoue | tour de belén",
+   "wikidataDescription": "Tour de Cordoue, Espagne",
+   "frwiki": "Tour de Belén",
+   "image": "Torre de Belén - Córdoba (España) 01.JPG",
+   "description": "La Tour de Belén (en espagnol, Torre de Belén), (littéralement: Tour de Bethléem) est située dans le quartier San Basilio de Cordoue, en Espagne. Elle fait partie du centre Historique de Cordoue, inscrit au Patrimoine Mondial de l'UNESCO.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1108182",
+   "name": "Église Saint-Laurent de Cordoue",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.88856,
+   "lon": -4.76889,
+   "langs": 6,
+   "stars": 2,
+   "type": "église catholique | église saint-laurent de cordoue",
+   "wikidataDescription": "église catholique à Cordoue en Espagne",
+   "frwiki": "Église Saint-Laurent de Cordoue",
+   "image": "Exterior de la iglesia de San Lorenzo de Córdoba--3.jpg",
+   "description": "L'église Saint-Laurent (espagnol : iglesia de San Lorenzo) est une des églises fernandines de Cordoue (Espagne), située dans le quartier de San Lorenzo auquel elle donne son nom.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q10749904",
+   "name": "Centre historique de Cordoue",
+   "langs": 25,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q97625652",
+   "name": "Pont romain de Cordoue",
+   "langs": 24,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q212625",
+   "name": "Alcazar des rois chrétiens de Cordoue",
+   "langs": 21,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q2089661",
+   "name": "Diocèse de Cordoue",
+   "langs": 14,
+   "why": "type non retenu (diocèse catholique | diocèse de cordoue)"
+  },
+  {
+   "qid": "Q2643179",
+   "name": "Synagogue de Cordoue",
+   "langs": 14,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q97624967",
+   "name": "Gare de Cordoue-Julio Anguita",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de cordoue-julio anguita)"
+  },
+  {
+   "qid": "Q97625616",
+   "name": "Bains califaux de Cordoue",
+   "langs": 9,
+   "why": "type non retenu (anciens bains du moyen âge | bains califaux de cordoue)"
+  },
+  {
+   "qid": "Q2843706",
+   "name": "Arènes de Cordoue",
+   "langs": 8,
+   "why": "type non retenu (arènes de cordoue)"
+  },
+  {
+   "qid": "Q739048",
+   "name": "Offensive de Cordoue",
+   "langs": 8,
+   "why": "type non retenu (engagement militaire lors de la guerre d'espagne | offensive)"
+  },
+  {
+   "qid": "Q5737802",
+   "name": "Écuries royales de Cordoue",
+   "langs": 8,
+   "why": "type non retenu (écuries royales de cordoue)"
+  },
+  {
+   "qid": "Q535716",
+   "name": "Comarque de Cordoue",
+   "langs": 7,
+   "why": "type non retenu (comarque de la province de cordoue | comarque de cordoue)"
+  },
+  {
+   "qid": "Q5664252",
+   "name": "Alcazar califal de Cordoue",
+   "langs": 7,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q3329471",
+   "name": "Musée archéologique et ethnologique de Cordoue",
+   "langs": 7,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q97626441",
+   "name": "Palais épiscopal de Cordoue",
+   "langs": 6,
+   "why": "doublon de Mosquée-cathédrale de Cordoue"
+  },
+  {
+   "qid": "Q1108239",
+   "name": "Église Saint-Michel de Cordoue",
+   "langs": 6,
+   "why": "doublon de Temple romain de Cordoue"
+  }
+ ]
+}
