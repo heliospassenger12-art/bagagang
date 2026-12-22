@@ -6,6 +6,7 @@
 import { parseBooking, ticketTypeOfBooking } from '@/domain/bookingImport';
 import type { PdfTextFailure } from '@/domain/pdfText';
 import { bcbpDate, guessTicketType, parseBCBP, suggestTicketTitle } from '@/domain/tickets';
+import { toISODate } from '@/domain/dates';
 import type { ISODate, ISODateTime, Ticket, TicketBarcode, TicketFileKind, TicketType } from '@/domain/types';
 
 /** Ordre des types dans le formulaire. */
@@ -47,6 +48,8 @@ export type DetectionSource =
   | 'pkpassUnreadable'
   /** PDF dont le texte a été lu et a donné quelque chose. */
   | 'pdfText'
+  /** Capture ou photo dont le texte a été lu et a donné quelque chose. */
+  | 'photoText'
   /** PDF lu, mais rien de reconnu dans son texte. */
   | 'pdf'
   /** PDF sans texte (une image, un scan). */
@@ -114,9 +117,11 @@ function guessFromName(fileName: string): Pick<TicketDetection, 'type' | 'typeGu
 /**
  * Image importée : `barcode` est ce que le lecteur a trouvé dedans (ou `null`).
  * Une carte d'embarquement (norme BCBP) donne le vol, le passager, le siège,
- * la référence et le JOUR du vol ; l'heure n'y figure pas.
+ * la référence et le JOUR du vol ; l'heure n'y figure pas. `text` : ce qui a été lu sur l'image
+ * (vide si cet appareil ne sait pas le faire). Le code-barres passe avant le texte, plus fragile.
  */
-export function detectFromImage(barcode: TicketBarcode | null, fileName: string, now: Date): TicketDetection {
+export function detectFromImage(barcode: TicketBarcode | null, fileName: string, now: Date, text = ''): TicketDetection {
+  const read = text.trim() ? parseBooking(text, toISODate(now)) : null;
   const pass = barcode ? parseBCBP(barcode.value) : null;
   if (barcode && pass) {
     return {
@@ -125,6 +130,8 @@ export function detectFromImage(barcode: TicketBarcode | null, fileName: string,
       type: 'flight',
       title: suggestTicketTitle('flight', { from: pass.from, to: pass.to, reference: pass.flightNumber }),
       day: bcbpDate(pass.dayOfYear, now),
+      // L'heure ne vaut que si l'image montre bien ce jour-là.
+      time: read?.startDate === bcbpDate(pass.dayOfYear, now) ? read.startTime : null,
       location: pass.from,
       reference: pass.pnr,
       seat: pass.seat,
@@ -135,6 +142,21 @@ export function detectFromImage(barcode: TicketBarcode | null, fileName: string,
     };
   }
   const guess = guessFromName(fileName);
+  const type = read ? ticketTypeOfBooking(read.kind) : null;
+  if (read && (type || read.startDate || read.address || read.reference)) {
+    return {
+      ...EMPTY,
+      source: 'photoText',
+      type: type ?? guess.type,
+      typeGuessed: type ? false : guess.typeGuessed,
+      title: suggestTicketTitle(type ?? guess.type),
+      day: read.startDate,
+      time: read.startDate ? read.startTime : null,
+      location: read.address,
+      reference: read.reference,
+      barcode,
+    };
+  }
   return {
     ...EMPTY,
     ...guess,

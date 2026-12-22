@@ -202,6 +202,78 @@ export async function pickTicketImage(
   }
 }
 
+/** Plusieurs documents choisis d'un coup. */
+export type DocumentsResult =
+  | { status: 'ok'; documents: PickedDocument[]; /** Fichiers non gérés ou illisibles, laissés de côté. */ skipped: number }
+  | { status: 'cancelled' }
+  | { status: 'error'; message: DocumentErrorCode };
+
+/** Au-delà, un téléphone peine à tout lire : on demande de s'y reprendre à deux fois. */
+export const MAX_DOCUMENTS_AT_ONCE = 30;
+
+async function storeAll(sources: readonly PickedSource[]): Promise<DocumentsResult> {
+  const documents: PickedDocument[] = [];
+  let skipped = Math.max(0, sources.length - MAX_DOCUMENTS_AT_ONCE);
+  let issue: DocumentErrorCode = 'unsupported_type';
+  for (const source of sources.slice(0, MAX_DOCUMENTS_AT_ONCE)) {
+    const result = await storePickedFile(source, 'tickets');
+    if (result.status === 'ok') documents.push(result.document);
+    else {
+      skipped += 1;
+      if (result.status === 'error' && result.message === 'import_failed') issue = 'import_failed';
+    }
+  }
+  return documents.length ? { status: 'ok', documents, skipped } : { status: 'error', message: issue };
+}
+
+/**
+ * Choisit PLUSIEURS documents d'un coup : PDF, images, cartes Wallet. Dans un navigateur, l'iPhone propose
+ * lui-même « Photothèque / Prendre une photo / Choisir le fichier », chacun à choix multiple.
+ */
+export async function pickDocuments(): Promise<DocumentsResult> {
+  try {
+    const result = await DocumentPicker.getDocumentAsync({
+      type: Platform.OS === 'web' ? [PDF_MIME, '.pdf', 'image/*', PKPASS_MIME, '.pkpass'] : '*/*',
+      copyToCacheDirectory: true,
+      multiple: true,
+      base64: false,
+    });
+    if (result.canceled || !result.assets.length) return { status: 'cancelled' };
+    return await storeAll(
+      result.assets.map((asset) => ({ uri: asset.uri, name: asset.name, mimeType: asset.mimeType, size: asset.size, fallbackBase: 'document' })),
+    );
+  } catch (error) {
+    console.warn('[documents] picker_failed', error);
+    return { status: 'error', message: 'picker_failed' };
+  }
+}
+
+/** Choisit PLUSIEURS photos ou captures dans la photothèque (dans l'app ; le navigateur a `pickDocuments`). */
+export async function pickImages(): Promise<DocumentsResult> {
+  try {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsMultipleSelection: true,
+      selectionLimit: MAX_DOCUMENTS_AT_ONCE,
+      quality: 0.9,
+      exif: false,
+    });
+    if (result.canceled || !result.assets.length) return { status: 'cancelled' };
+    return await storeAll(
+      result.assets.map((asset) => ({
+        uri: asset.uri,
+        name: asset.fileName,
+        mimeType: asset.mimeType ?? 'image/jpeg',
+        size: asset.fileSize,
+        fallbackBase: 'image',
+      })),
+    );
+  } catch (error) {
+    console.warn('[documents] picker_failed', error);
+    return { status: 'error', message: 'picker_failed' };
+  }
+}
+
 /** Formats demandés au lecteur (Android / web). iOS ne lit QUE les QR codes dans une image. */
 const SCAN_TYPES: BarcodeType[] = ['qr', 'aztec', 'pdf417', 'code128', 'datamatrix', 'code39', 'ean13'];
 

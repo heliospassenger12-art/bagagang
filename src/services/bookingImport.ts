@@ -18,6 +18,8 @@ import { createTicket, type TicketInput } from './tickets';
 export interface ImportTicketInput extends TicketInput {
   day?: ISODate | null;
   time?: string | null;
+  /** Sa réservation est déjà au planning (autre document du même voyage) : pas de second événement. */
+  planned?: boolean;
 }
 
 export interface BookingImportInput {
@@ -38,7 +40,7 @@ export interface BookingImportInput {
     returnTitle?: string;
   } | null;
   /** Prix payé : dépense perso (privée), hors comptes du groupe tant qu'on ne la partage pas. */
-  expense: { title: string; amountMinor: number; currency: CurrencyCode; date: ISODate } | null;
+  expense: { title: string; amountMinor: number; currency: CurrencyCode; date: ISODate; kind?: BookingKind } | null;
   /** Billets déjà copiés dans l'app (dossier `tickets`). */
   tickets: ImportTicketInput[];
 }
@@ -60,11 +62,13 @@ const EVENT_TYPE: Record<BookingKind, PlanEventType> = {
   bus: 'bus',
   boat: 'boat',
   car: 'car',
+  activity: 'activity',
   other: 'other',
 };
 
 function categoryOf(kind: BookingKind): ExpenseCategory {
   if (kind === 'lodging') return 'lodging';
+  if (kind === 'activity') return 'activities';
   if (kind === 'other') return 'other';
   return 'transport';
 }
@@ -87,7 +91,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
   };
 
   const event = input.event;
-  const roundTrip = Boolean(event && event.returnTitle && event.kind !== 'lodging' && event.kind !== 'other' && event.endDate);
+  const roundTrip = Boolean(event && event.returnTitle && event.kind !== 'lodging' && event.kind !== 'activity' && event.kind !== 'other' && event.endDate);
   const addEvent = async (title: string, when: Parameters<typeof bookingInstants>[0]): Promise<ID | null> => {
     const instants = event ? bookingInstants(when, trip.timezone) : null;
     if (!event || !instants) return null;
@@ -135,7 +139,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
           paidBy: actorId,
           splitMode: 'equal',
           shares: [],
-          category: categoryOf(event?.kind ?? 'other'),
+          category: categoryOf(event?.kind ?? expense.kind ?? 'other'),
           date: expense.date,
           isPrivate: true,
         },
@@ -145,7 +149,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
     result.expenseId = created?.id ?? null;
   }
 
-  for (const { day, time, ...fields } of input.tickets) {
+  for (const { day, time, planned, ...fields } of input.tickets) {
     // Jour ET heure lus dans le document (texte d'un PDF) : le billet est daté, à l'heure du lieu du voyage.
     const read =
       !fields.startsAt && day && time ? bookingInstants({ startDate: day, endDate: null, startTime: time, endTime: null }, trip.timezone) : null;
@@ -153,7 +157,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
     // Un billet daté va au planning, sauf si la réservation importée y est déjà pour lui
     // (même sorte, même jour : c'est le même logement ou le même trajet, pas un second événement).
     const ticketDay = ticket.startsAt ? zonedDayOf(ticket.startsAt, ticket.timezone ?? trip.timezone) : null;
-    const covered = Boolean(
+    const covered = planned || Boolean(
       event &&
         ticketDay &&
         ticketTypeOfBooking(event.kind) === ticket.type &&

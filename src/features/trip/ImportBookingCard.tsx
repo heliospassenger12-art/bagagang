@@ -1,6 +1,5 @@
 import { StyleSheet, View } from 'react-native';
 
-import type { CurrencyCode } from '@/domain/types';
 import { t } from '@/i18n';
 import { Card, Icon, IconButton, PressableScale, Text, useTheme } from '@/ui';
 
@@ -8,7 +7,6 @@ import { importSummary, type PendingImport } from './importBookingModel';
 
 export interface ImportBookingCardProps {
   pending: PendingImport | null;
-  tripCurrency: CurrencyCode;
   onOpen: () => void;
   onRemove: () => void;
   /** Libellé du bouton (par défaut « Déjà réservé ? Importer »). */
@@ -19,7 +17,7 @@ export interface ImportBookingCardProps {
  * En haut de « Nouveau voyage » : « Déjà réservé ? Importer », puis, une fois importé,
  * le résumé de ce qui sera ajouté au voyage (en privé) avec « modifier » et « retirer ».
  */
-export function ImportBookingCard({ pending, tripCurrency, onOpen, onRemove, label }: ImportBookingCardProps) {
+export function ImportBookingCard({ pending, onOpen, onRemove, label }: ImportBookingCardProps) {
   const { colors, radius, spacing } = useTheme();
 
   if (!pending) {
@@ -39,7 +37,7 @@ export function ImportBookingCard({ pending, tripCurrency, onOpen, onRemove, lab
     );
   }
 
-  const parts = importSummary(pending, tripCurrency);
+  const parts = importSummary(pending);
   return (
     <Card padding="sm" testID="import-summary">
       <View style={[styles.row, { gap: spacing.sm }]}>

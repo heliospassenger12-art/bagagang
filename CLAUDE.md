@@ -507,15 +507,21 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   « Déjà réservé ? Importer » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
-  `src/services/bookingImport.ts`) : on colle le mail de confirmation (lu SUR LE TÉLÉPHONE, rien n'est envoyé) et/ou
-  on ajoute des billets (PDF, photo, Wallet, même lecture que « Nouveau billet », `analyseTicket`). Seul ce qui est
-  ÉCRIT dans le mail est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé, tout reste
-  modifiable. Le TEXTE d'un PDF est lu lui aussi sur le téléphone (`src/domain/pdfText.ts` : lecteur écrit pour
-  l'app, sans module natif, même code sur iPhone et sur le web ; `src/services/pdfText.ts`, décompression `pako`) :
-  dans « Importer » il remplit le champ s'il est vide, dans « Nouveau billet » il propose type, jour, heure, lieu et
-  référence (`detectFromPdf`). Un PDF scanné (une image) ou protégé par mot de passe n'est pas lu, et l'écran le
-  dit ; le texte d'une PHOTO n'est pas lu (pas de reconnaissance de caractères dans Expo Go) : l'écran conseille de
-  copier le texte depuis Photos puis « Coller ». Dans un trajet, « Départ » est le début et « Arrivée » la fin
+  `src/services/bookingImport.ts`) : on choisit TOUS ses documents d'un coup (PDF, captures, photos, cartes Wallet ;
+  `pickDocuments`, 30 au plus) et/ou on colle un mail ; l'app les lit un par un SUR LE TÉLÉPHONE (rien n'est envoyé) et
+  en fait une liste de réservations (`PendingItem`, `importBookingModel.ts` ; carte `ImportItemCard`, toucher =
+  corriger). Seul ce qui est ÉCRIT est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé ;
+  un document illisible est gardé et marqué « À compléter ». Documents réunis s'ils ont la même référence ET des jours
+  qui vont ensemble (`addItem`) ; aller et retour en deux documents restent deux réservations, le même total n'est
+  compté qu'une fois ; deux billets pour le même départ = une ligne au programme. Destination (`destinationOf`) : où
+  l'on DORT (plusieurs villes = road trip avec les nuits), puis les activités, puis l'ARRIVÉE du premier trajet ; jamais
+  la ville de départ, et dans une adresse la ville vient après la rue. Dates : du premier au dernier jour réservé, sans
+  un vieux billet éloigné de plus de 60 jours. Texte d'un PDF : `src/domain/pdfText.ts` (lecteur écrit pour l'app, même
+  code partout ; `src/services/pdfText.ts`, décompression `pako`) ; un PDF scanné ou protégé n'est pas lu.
+  Texte d'une IMAGE : version web seulement (`src/services/imageText.web.ts`, Tesseract hébergé avec le site dans
+  `public/ocr/`, chargé à la première image ; ne JAMAIS le laisser prendre ses fichiers par défaut sur un autre site) ;
+  dans l'app, `imageText.ts` ne lit rien (module natif absent d'Expo Go) et l'écran le dit. « Nouveau billet » lit de la
+  même façon (`detectFromPdf`, `detectFromImage`). Dans un trajet, « Départ » est le début et « Arrivée » la fin
   (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
   l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
   et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).

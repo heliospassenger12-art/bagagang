@@ -1,6 +1,6 @@
 import { DESTINATIONS } from '@/data/destinations';
 
-import { destinationIn, isEmptyBooking, parseBooking } from './bookingImport';
+import { arrivalCityIn, destinationIn, isEmptyBooking, parseBooking } from './bookingImport';
 
 const TODAY = '2027-01-10';
 
@@ -263,5 +263,16 @@ describe('destinationIn', () => {
     expect(destinationIn('Rua da Rosa 45, 1200-385 Lisboa, Portugal', '', DESTINATIONS)?.name).toBe('Lisbonne');
     expect(destinationIn('', 'Votre séjour à Rome commence bientôt', DESTINATIONS)?.name).toBe('Rome');
     expect(destinationIn('', 'rien ici', DESTINATIONS)).toBeNull();
+  });
+
+  it('ne confond pas la rue et la ville', () => {
+    expect(destinationIn('Carrer de Mallorca 214, 08008 Barcelona, Espagne', '', DESTINATIONS)?.name).toBe('Barcelone');
+    expect(destinationIn('12 rue de Rome, 75008 Paris', '', DESTINATIONS)?.name).toBe('Paris');
+  });
+
+  it('arrivée d’un billet : jamais la ville de départ', () => {
+    expect(arrivalCityIn('Paris Orly > Barcelone', DESTINATIONS)?.name).toBe('Barcelone');
+    expect(arrivalCityIn('Départ\nParis Gare de Lyon\nArrivée\n20h02\nNice Ville', DESTINATIONS)?.name).toBe('Nice');
+    expect(arrivalCityIn('Départ de Paris à 7 h', DESTINATIONS)).toBeNull();
   });
 });

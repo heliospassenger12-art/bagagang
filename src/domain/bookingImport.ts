@@ -11,7 +11,7 @@ import { normalizeDestination, type Destination } from './destinations';
 import { getCurrency, toMinor } from './money';
 import type { CurrencyCode, ISODate, TicketType } from './types';
 
-export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'other';
+export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'activity' | 'other';
 
 const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
   lodging: 'hotel',
@@ -20,6 +20,7 @@ const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
   bus: 'bus',
   boat: 'boat',
   car: null,
+  activity: 'concert',
   other: null,
 };
 
@@ -86,6 +87,14 @@ const PROVIDERS: readonly { name: string; pattern: RegExp; kind: BookingKind }[]
   { name: 'Ryanair', pattern: /\bryanair\b/i, kind: 'flight' },
   { name: 'Transavia', pattern: /\btransavia\b/i, kind: 'flight' },
   { name: 'Vueling', pattern: /\bvueling\b/i, kind: 'flight' },
+  { name: 'Wizz Air', pattern: /\bwizz\s?air\b/i, kind: 'flight' },
+  { name: 'Volotea', pattern: /\bvolotea\b/i, kind: 'flight' },
+  { name: 'Lufthansa', pattern: /\blufthansa\b/i, kind: 'flight' },
+  { name: 'Trenitalia', pattern: /\btrenitalia\b/i, kind: 'train' },
+  { name: 'Renfe', pattern: /\brenfe\b/i, kind: 'train' },
+  { name: 'GetYourGuide', pattern: /\bgetyourguide\b/i, kind: 'activity' },
+  { name: 'Tiqets', pattern: /\btiqets\b/i, kind: 'activity' },
+  { name: 'Ticketmaster', pattern: /\bticketmaster\b/i, kind: 'activity' },
 ];
 
 const KIND_WORDS: readonly [BookingKind, RegExp][] = [
@@ -95,12 +104,18 @@ const KIND_WORDS: readonly [BookingKind, RegExp][] = [
   ['boat', /\b(ferry|bateau|travers[ée]e)\b/i],
   ['bus', /\b(bus|autocar)\b/i],
   ['car', /\b(location de voiture|car rental|v[ée]hicule)\b/i],
+  ['activity', /\b(billets? d['’]entr[ée]e|visite|mus[ée]e|museum|concert|festival|spectacle|th[ée][âa]tre|exposition|admission|guided tour)\b/i],
 ];
+
+/** « Paris → Lyon », « Paris Orly > Barcelone » : le départ et l'arrivée sur une même ligne. */
+const ROUTE_LINE = /(\p{L}[^→>\n]*?)\s*(?:→|->|>|➔|➜)\s*(\p{L}[^→>\n]*)/u;
 
 function detectKind(text: string): { kind: BookingKind; provider: string } {
   const provider = PROVIDERS.find((entry) => entry.pattern.test(text));
   if (provider && provider.kind !== 'other') return { kind: provider.kind, provider: provider.name };
-  const kind = KIND_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other';
+  // « Location de voiture » avant le reste : ses mots (« voiture 7 », « aéroport ») se lisent aussi sur un billet.
+  const rental = /\b(location de voiture|car rental)\b/i.test(text);
+  const kind = rental ? 'car' : (KIND_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other');
   return { kind, provider: provider?.name ?? '' };
 }
 
@@ -220,6 +235,12 @@ function timeOnLine(line: string): string | null {
   return timeInLine(line.replace(/\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}/g, ' ').replace(/\b\d{4}\b/g, ' '));
 }
 
+/** « 15:00 11:00 » : exactement deux heures, et rien d'autre que quelques mots courts. */
+function twoTimes(line: string): [string, string] | null {
+  const found = [...line.matchAll(/\b\d{1,2}\s*(?::|h)\s*\d{2}\b/gi)].map((match) => timeInLine(match[0]));
+  return line.length <= 60 && found.length === 2 && found[0] && found[1] ? [found[0], found[1]] : null;
+}
+
 /** Plus de 3 mois entre deux dates : ce n'est plus un même séjour. */
 const MAX_SPAN_DAYS = 92;
 
@@ -270,8 +291,10 @@ function detectDates(lines: readonly string[], today: ISODate, kind: BookingKind
     if (arrival && departure) {
       // Les deux libellés sur une ligne (« Arrivée … Départ … ») : les dates dans le même ordre, sans heure sûre.
       const [first, second] = arrival.index < departure.index ? [arrivals, departures] : [departures, arrivals];
-      first.push({ date: labelled[0], time: null, line: index, dateLine });
-      if (labelled.length > 1) second.push({ date: labelled[1], time: null, line: index, dateLine });
+      // Deux colonnes (capture d'écran) : deux dates sur une ligne, puis deux heures sur la suivante.
+      const times = labelled.length === 2 ? twoTimes(lines[dateLine + 1] ?? '') : null;
+      first.push({ date: labelled[0], time: times?.[0] ?? null, line: index, dateLine });
+      if (labelled.length > 1) second.push({ date: labelled[1], time: times?.[1] ?? null, line: index, dateLine });
     } else if (arrival || departure) {
       (arrival ? arrivals : departures).push({ date: labelled[0], time: timeOnLine(timeSource), line: index, dateLine });
     }
@@ -284,7 +307,7 @@ function detectDates(lines: readonly string[], today: ISODate, kind: BookingKind
   // Sorte inconnue : l'ordre des libellés dans le texte le dit.
   const firstArrival = arrivals[0]?.line ?? Infinity;
   const firstDeparture = departures[0]?.line ?? Infinity;
-  const trip = kind === 'lodging' ? false : kind === 'other' ? firstDeparture < firstArrival : true;
+  const trip = kind === 'lodging' ? false : kind === 'other' || kind === 'activity' ? firstDeparture < firstArrival : true;
 
   if (trip && departures.length) {
     const start = departures[0];
@@ -466,7 +489,7 @@ function detectAddress(lines: readonly string[]): string {
 }
 
 const REFERENCE =
-  /(code de confirmation|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9.-]{3,19}[A-Z0-9])/i;
+  /(code de (?:confirmation|r[ée]servation)|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9.-]{3,19}[A-Z0-9])/i;
 
 function detectReference(lines: readonly string[]): string {
   const valid = (code: string) => /\d|^[A-Z]{5,8}$/.test(code);
@@ -474,7 +497,7 @@ function detectReference(lines: readonly string[]): string {
     const m = REFERENCE.exec(lines[index]);
     if (m && valid(m[2])) return m[2].toUpperCase();
     // Libellé seul, code sur la ligne suivante.
-    if (/(code de confirmation|confirmation code|r[ée]f[ée]rence|booking number|n° de r[ée]servation)\s*[:：]?\s*$/i.test(lines[index])) {
+    if (/(code de (?:confirmation|r[ée]servation)|confirmation code|r[ée]f[ée]rence|booking number|n° de r[ée]servation)\s*[:：]?\s*$/i.test(lines[index])) {
       const next = cleanLine(lines[index + 1] ?? '');
       if (/^[A-Z0-9][A-Z0-9.-]{3,19}$/i.test(next) && valid(next)) return next.toUpperCase();
     }
@@ -524,21 +547,58 @@ export function destinationIn(
   text: string,
   list: readonly Destination[],
 ): Destination | null {
-  const inAddress = normalizeDestination(address.replace(/[,;]/g, ' '));
-  const words = ` ${inAddress} `;
-  const byLength = [...list].sort((a, b) => b.name.length - a.name.length);
-  for (const destination of byLength) {
-    const names = [destination.name, ...(destination.aliases ?? [])].map(normalizeDestination);
-    if (names.some((name) => name.length >= 3 && words.includes(` ${name} `))) return destination;
+  const words = ` ${normalizeDestination(address.replace(/[,;]/g, ' '))} `;
+  // Dans une adresse, la ville vient APRÈS la rue : « Carrer de Mallorca 214, Barcelona » est à Barcelone.
+  let best: { destination: Destination; end: number; length: number } | null = null;
+  for (const destination of list) {
+    for (const name of [destination.name, ...(destination.aliases ?? [])].map(normalizeDestination)) {
+      const index = name.length >= 3 ? words.lastIndexOf(` ${name} `) : -1;
+      if (index === -1) continue;
+      const end = index + name.length;
+      if (!best || end > best.end || (end === best.end && name.length > best.length)) best = { destination, end, length: name.length };
+    }
   }
-  for (const destination of byLength) {
-    const names = [destination.name, ...(destination.aliases ?? [])];
-    const found = names.some((name) => {
-      if (name.length < 4) return false;
+  if (best) return best.destination;
+  return citiesIn(text, list)[0] ?? null;
+}
+
+/** Villes connues écrites dans le texte (majuscule, mot entier) : la plus citée d'abord, puis la première écrite. */
+export function citiesIn(text: string, list: readonly Destination[]): Destination[] {
+  const found: { destination: Destination; count: number; index: number }[] = [];
+  for (const destination of list) {
+    let count = 0;
+    let index = Infinity;
+    for (const name of new Set([destination.name, ...(destination.aliases ?? [])])) {
+      if (name.length < 4) continue;
       const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return new RegExp(`(^|[^\\p{L}])${escaped}($|[^\\p{L}])`, 'u').test(text);
-    });
-    if (found) return destination;
+      for (const match of text.matchAll(new RegExp(`(?:^|[^\\p{L}])${escaped}(?![\\p{L}])`, 'gu'))) {
+        count += 1;
+        index = Math.min(index, match.index);
+      }
+    }
+    if (count) found.push({ destination, count, index });
+  }
+  return found.sort((a, b) => b.count - a.count || a.index - b.index).map((entry) => entry.destination);
+}
+
+/**
+ * Ville où l'on ARRIVE d'après un billet (« Paris → Lyon », « Arrivée … Lyon Part-Dieu »). Si le billet ne
+ * le dit pas clairement, `null` : la ville de départ ne doit jamais devenir la destination du voyage.
+ */
+export function arrivalCityIn(text: string, list: readonly Destination[]): Destination | null {
+  const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
+  for (const line of lines) {
+    const route = ROUTE_LINE.exec(line);
+    const city = route ? citiesIn(route[2], list).sort((a, b) => route[2].indexOf(a.name) - route[2].indexOf(b.name))[0] : undefined;
+    if (city) return city;
+  }
+  for (let index = 0; index < lines.length; index += 1) {
+    if (!/(arriv[ée]e|arrival|à destination de)/i.test(lines[index]) || DEPARTURE_LABEL.test(lines[index])) continue;
+    for (const line of lines.slice(index, index + 3)) {
+      if (line !== lines[index] && DEPARTURE_LABEL.test(line)) break;
+      const [city] = citiesIn(line, list);
+      if (city) return city;
+    }
   }
   return null;
 }

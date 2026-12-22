@@ -26,8 +26,9 @@ export interface DetectionCardProps {
 export function DetectionCard({ detection, fileName, timezone, onChangeFile }: DetectionCardProps) {
   const { colors, radius, spacing } = useTheme();
   const format = detection.barcode ? barcodeFormatLabel(detection.barcode.format) : '';
+  const readText = detection.source === 'pdfText' || detection.source === 'photoText';
   const found =
-    detection.source === 'boardingPass' || detection.source === 'barcode' || detection.source === 'pkpass' || detection.source === 'pdfText';
+    detection.source === 'boardingPass' || detection.source === 'barcode' || detection.source === 'pkpass' || readText;
 
   const messages: Record<Exclude<TicketDetection['source'], 'manual'>, string> = {
     boardingPass: t('tickets.detected.boardingPass', { format }),
@@ -36,6 +37,7 @@ export function DetectionCard({ detection, fileName, timezone, onChangeFile }: D
     pkpass: t('tickets.detected.pkpass'),
     pkpassUnreadable: t('tickets.detected.pkpassUnreadable'),
     pdfText: t('tickets.detected.pdfText'),
+    photoText: t('tickets.detected.photoText'),
     pdf: t('tickets.detected.pdf'),
     pdfScan: t('tickets.detected.pdfScan'),
     pdfLocked: t('tickets.detected.pdfLocked'),
@@ -55,13 +57,13 @@ export function DetectionCard({ detection, fileName, timezone, onChangeFile }: D
     add(t('tickets.detected.fields.title'), detection.title);
     add(t('tickets.detected.fields.place'), detection.location);
   }
-  // Texte d'un PDF : on montre tout ce qui a été repris, pour que la personne le vérifie.
-  if (detection.source === 'pdfText' && detection.type !== 'other' && !detection.typeGuessed) {
+  // Texte d'un PDF ou d'une image : on montre tout ce qui a été repris, pour que la personne le vérifie.
+  if (readText && detection.type !== 'other' && !detection.typeGuessed) {
     add(t('tickets.detected.fields.type'), ticketTypeLabel(detection.type));
   }
   if (detection.day) add(t('tickets.detected.fields.date'), capitalize(formatDayLong(detection.day)));
   if (detection.day && detection.time) add(t('tickets.detected.fields.time'), detection.time);
-  if (detection.source === 'pdfText') {
+  if (readText) {
     add(t('tickets.detected.fields.place'), detection.location);
     add(t('tickets.detected.fields.reference'), detection.reference);
   }

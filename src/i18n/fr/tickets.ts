@@ -68,6 +68,7 @@ export const tickets = {
     pkpassUnreadable: 'Carte Wallet importée, mais son contenu n’a pas pu être lu. Complétez les informations à la main.',
     pdfText: 'Texte du PDF lu sur ce téléphone. Vérifiez ce qui a été repris.',
     pdf: 'PDF importé. Rien n’a été reconnu dans son texte : complétez les informations à la main.',
+    photoText: 'Texte lu sur l’image, sur ce téléphone. Vérifiez ce qui a été trouvé.',
     pdfScan: 'Ce PDF est une image (un scan) : son texte ne peut pas être lu. Complétez les informations à la main.',
     pdfLocked: 'Ce PDF est protégé par un mot de passe : son contenu ne peut pas être lu. Complétez les informations à la main.',
     guessedType: 'Type proposé d’après le nom du fichier : {type}.',

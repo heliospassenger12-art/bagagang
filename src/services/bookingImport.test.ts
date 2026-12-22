@@ -47,6 +47,22 @@ beforeEach(() => {
 });
 
 describe('importer une réservation', () => {
+  it('billet déjà prévu par une autre réservation : daté, mais pas de second événement ; activité = dépense activités', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: null,
+        expense: { title: 'Musée', amountMinor: 5200, currency: 'EUR', date: '2027-03-14', kind: 'activity' },
+        tickets: [{ type: 'train', title: 'Train', day: '2027-03-12', time: '18:04', planned: true }],
+      },
+      'me',
+    );
+    expect(result.failed).toBe(0);
+    expect(db.get('tickets', result.ticketIds[0])?.startsAt).toBe('2027-03-12T18:04:00.000Z');
+    expect(db.list('planEvents')).toHaveLength(0);
+    expect(db.get('expenses', result.expenseId!)).toMatchObject({ category: 'activities', visibility: 'private' });
+  });
+
   it('met le logement au planning, le prix en dépense perso et les billets, tout en privé', async () => {
     const result = await importBooking(
       'trip-1',

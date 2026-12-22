@@ -17,7 +17,7 @@ import { createTrip } from '@/services/trips';
 import { IconButton, ScreenHeader, useToast } from '@/ui';
 
 import { ImportBookingBlock } from './ImportBookingBlock';
-import { type PendingImport } from './importBookingModel';
+import { pendingTickets, type PendingImport } from './importBookingModel';
 import { resolveParticipants } from './resolveParticipants';
 import { saveImport } from './saveImport';
 import { TripForm } from './TripForm';
@@ -59,8 +59,8 @@ export function NewTripScreen() {
   const pendingRef = useRef<PendingImport | null>(null);
   const setPending = (next: PendingImport | null) => {
     // Import retiré : ses billets copiés ne servent plus.
-    const kept = new Set(next?.tickets.map((ticket) => ticket.document.file) ?? []);
-    for (const ticket of pendingRef.current?.tickets ?? []) {
+    const kept = new Set(pendingTickets(next).map((ticket) => ticket.document.file));
+    for (const ticket of pendingTickets(pendingRef.current)) {
       if (!kept.has(ticket.document.file)) void deleteFile(ticket.document.file);
     }
     pendingRef.current = next;
@@ -69,7 +69,7 @@ export function NewTripScreen() {
   // Fenêtre fermée sans créer le voyage : on ne laisse pas traîner les copies des billets.
   useEffect(
     () => () => {
-      for (const ticket of pendingRef.current?.tickets ?? []) void deleteFile(ticket.document.file);
+      for (const ticket of pendingTickets(pendingRef.current)) void deleteFile(ticket.document.file);
     },
     [],
   );

@@ -85,7 +85,6 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
             <View style={{ marginTop: spacing.md }}>
               <ImportBookingCard
                 pending={null}
-                tripCurrency={trip.baseCurrency}
                 onOpen={openImport}
                 onRemove={() => undefined}
                 label={t('trip.import.openInTrip')}

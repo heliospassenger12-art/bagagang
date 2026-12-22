@@ -1,24 +1,29 @@
-import { useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 
-import { emptyBooking, isEmptyBooking, parseBooking, type BookingDraft } from '@/domain/bookingImport';
-import { formatDateRange, formatDayShort, todayISO } from '@/domain/dates';
+import { isEmptyBooking } from '@/domain/bookingImport';
+import { todayISO } from '@/domain/dates';
 import type { CurrencyCode } from '@/domain/types';
 import { analyseTicketFile } from '@/features/tickets/analyseTicket';
-import { t } from '@/i18n';
-import { pickTicketDocument, pickTicketImage, type DocumentResult } from '@/services/documents';
+import { emptyDetection } from '@/features/tickets/ticketModel';
+import { t, tn } from '@/i18n';
+import { pickDocuments, pickImages, type DocumentsResult, type PickedDocument } from '@/services/documents';
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
+import { CAN_READ_IMAGE_TEXT } from '@/services/imageText';
 import { readClipboardText } from '@/services/share';
-import { Button, Icon, IconButton, InfoButton, Sheet, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Icon, InfoButton, PressableScale, ProgressBar, Sheet, Text, TextField, useTheme, useToast } from '@/ui';
 
+import { ImportItemCard } from './ImportItemCard';
 import {
-  amountTextOf,
-  bookingCurrency,
-  eventTitle,
+  addItem,
   hasImportContent,
+  itemFromDocument,
+  itemFromText,
+  pendingTickets,
+  sortItems,
   type PendingImport,
-  type PendingTicket,
+  type PendingItem,
 } from './importBookingModel';
 
 export interface ImportBookingSheetProps {
@@ -30,122 +35,126 @@ export interface ImportBookingSheetProps {
   onUse: (pending: PendingImport) => void;
 }
 
-const TICKET_ICONS: Record<string, IconName> = {
-  flight: 'airplane-outline',
-  train: 'train-outline',
-  bus: 'bus-outline',
-  boat: 'boat-outline',
-  concert: 'musical-notes-outline',
-  hotel: 'bed-outline',
-  other: 'ticket-outline',
-};
-
 /**
- * « Importer » : coller le mail de confirmation et/ou ajouter des billets. Le texte d'un PDF ajouté
- * est lu lui aussi (s'il n'y a pas déjà un mail collé). Tout est lu sur le téléphone, rien n'est
- * envoyé. Ce qui est trouvé s'affiche aussitôt et reste modifiable.
+ * « Importer » : on choisit TOUS ses documents d'un coup (PDF, captures, photos, cartes Wallet) ou on
+ * colle un mail ; l'app les lit un par un et range chaque réservation. Tout est lu sur le téléphone,
+ * rien n'est envoyé. Chaque réservation reste modifiable avant « Ajouter ».
  */
 export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, onUse }: ImportBookingSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   // Ouverte avec `key` neuve à chaque fois (voir ImportBookingBlock) : on repart de ce qui a été validé.
-  const [text, setText] = useState(initial?.text ?? '');
-  const [booking, setBooking] = useState<BookingDraft>(() => initial?.booking ?? emptyBooking());
-  const [amountText, setAmountText] = useState(initial?.amountText ?? '');
-  const [tickets, setTickets] = useState<PendingTicket[]>(initial?.tickets ?? []);
-  const [busy, setBusy] = useState(false);
-  // Le texte affiché vient d'un PDF ajouté (et non d'un mail collé) : on le dit sous le champ.
-  const [fromPdf, setFromPdf] = useState(false);
-  // Fichiers copiés pendant CETTE ouverture : effacés si l'on ferme sans « Utiliser ».
+  const [items, setItems] = useState<PendingItem[]>(initial?.items ?? []);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [picking, setPicking] = useState(false);
+  const [mail, setMail] = useState<string | null>(null);
+  // Fichiers copiés pendant CETTE ouverture : effacés si l'on ferme sans « Ajouter ».
   const added = useRef<string[]>([]);
-  // Texte du champ au moment où un fichier finit d'être lu (le choix du fichier prend du temps).
-  const currentText = useRef(initial?.text ?? '');
+  // Fenêtre fermée pendant la lecture : on arrête là.
+  const closed = useRef(false);
+  const nextId = useRef(0);
+  const newId = () => `${Date.now()}-${(nextId.current += 1)}`;
 
-  const read = (value: string, pdf = false) => {
-    currentText.current = value;
-    setFromPdf(pdf && value.trim() !== '');
-    setText(value);
-    const parsed = parseBooking(value, todayISO());
-    setBooking(parsed);
-    setAmountText(amountTextOf(parsed));
+  useEffect(() => {
+    closed.current = false;
+    return () => {
+      closed.current = true;
+    };
+  }, []);
+
+  const readAll = async (documents: PickedDocument[]) => {
+    added.current.push(...documents.map((document) => document.file));
+    for (const [index, document] of documents.entries()) {
+      if (closed.current) return;
+      setProgress({ done: index, total: documents.length });
+      let item: PendingItem;
+      try {
+        const { detection, text } = await analyseTicketFile(document);
+        item = itemFromDocument(newId(), { document, detection }, text, todayISO());
+      } catch (error) {
+        // Un document illisible n'arrête pas les autres : il est gardé, à compléter à la main.
+        console.warn('[import] document illisible', error);
+        item = itemFromDocument(newId(), { document, detection: emptyDetection() }, '', todayISO());
+      }
+      if (closed.current) return;
+      setItems((current) => sortItems(addItem(current, item)));
+    }
+    haptics.success();
+  };
+
+  const choose = async (pick: () => Promise<DocumentsResult>) => {
+    if (busy) return;
+    setPicking(true);
+    try {
+      const result = await pick();
+      if (result.status === 'error') {
+        const key = result.message === 'unsupported_type' ? 'unsupported' : result.message === 'import_failed' ? 'importFailed' : 'pickerFailed';
+        return void toast.show(t(`tickets.source.${key}`), { tone: 'danger' });
+      }
+      if (result.status !== 'ok') return;
+      if (closed.current) {
+        for (const document of result.documents) void deleteFile(document.file);
+        return;
+      }
+      if (result.skipped) toast.show(tn('trip.import.skipped', result.skipped), { tone: 'danger' });
+      await readAll(result.documents);
+    } finally {
+      setPicking(false);
+      setProgress(null);
+    }
+  };
+
+  const addMail = (text: string): boolean => {
+    const item = itemFromText(newId(), text, todayISO());
+    if (isEmptyBooking(item.booking)) {
+      toast.show(t('trip.import.nothing'));
+      return false;
+    }
+    setItems((current) => sortItems(addItem(current, item)));
+    setMail(null);
+    haptics.light();
+    return true;
   };
 
   const paste = async () => {
     const copied = await readClipboardText();
-    if (!copied.trim()) return void toast.show(t('trip.import.pasteEmpty'));
-    read(copied);
-    haptics.light();
+    // Rien de copié, ou copie refusée par le navigateur : on ouvre le champ.
+    if (!copied.trim()) return setMail('');
+    if (!addMail(copied)) setMail(copied);
   };
 
-  const addTicket = async (pick: () => Promise<DocumentResult>) => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const result = await pick();
-      if (result.status === 'cancelled') return;
-      if (result.status === 'denied') return void toast.show(t('tickets.source.cameraDenied'), { tone: 'danger' });
-      if (result.status === 'unavailable') return void toast.show(t('common.notAvailableOnWeb'), { tone: 'danger' });
-      if (result.status === 'error') {
-        const unsupported = result.message === 'unsupported_type';
-        return void toast.show(t(unsupported ? 'tickets.source.unsupported' : 'tickets.source.importFailed'), { tone: 'danger' });
-      }
-      added.current.push(result.document.file);
-      const { detection, text: fileText } = await analyseTicketFile(result.document);
-      setTickets((current) => [...current, { document: result.document, detection }]);
-      // PDF : son texte remplit le champ s'il est vide (un mail déjà collé garde la priorité).
-      if (fileText && !currentText.current.trim()) read(fileText, true);
-      else if (detection.source === 'pdfScan') toast.show(t('trip.import.pdfScan'));
-      else if (detection.source === 'pdfLocked') toast.show(t('trip.import.pdfLocked'));
-      haptics.light();
-    } catch (error) {
-      console.warn('[import] billet impossible', error);
-      toast.show(t('tickets.source.pickerFailed'), { tone: 'danger' });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const removeTicket = (file: string) => {
-    setTickets((current) => current.filter((ticket) => ticket.document.file !== file));
-    // Un billet ajouté pendant cette ouverture n'est utilisé nulle part : on efface sa copie.
-    if (added.current.includes(file)) {
-      added.current = added.current.filter((entry) => entry !== file);
-      void deleteFile(file);
+  const remove = (item: PendingItem) => {
+    setItems((current) => current.filter((entry) => entry.id !== item.id));
+    for (const { document } of item.tickets) {
+      // Un document ajouté pendant cette ouverture n'est utilisé nulle part : on efface sa copie.
+      if (!added.current.includes(document.file)) continue;
+      added.current = added.current.filter((file) => file !== document.file);
+      void deleteFile(document.file);
     }
   };
 
   const close = () => {
+    closed.current = true;
     for (const file of added.current) void deleteFile(file);
     added.current = [];
     onClose();
   };
 
-  const pending: PendingImport = { text, booking, amountText, tickets };
-  const canUse = hasImportContent(pending, tripCurrency);
-  const currency = bookingCurrency(pending, tripCurrency);
-  const found = useMemo(() => !isEmptyBooking(booking), [booking]);
-
   const use = () => {
-    // Billets retirés qui venaient d'une ouverture précédente : plus personne ne s'en sert.
-    const kept = new Set(tickets.map((ticket) => ticket.document.file));
-    for (const ticket of initial?.tickets ?? []) {
-      if (!kept.has(ticket.document.file)) void deleteFile(ticket.document.file);
+    const kept = items.filter((item) => hasImportContent(item, tripCurrency));
+    // Documents retirés qui venaient d'une ouverture précédente : plus personne ne s'en sert.
+    const files = new Set(pendingTickets({ items: kept }).map((ticket) => ticket.document.file));
+    for (const { document } of pendingTickets(initial)) {
+      if (!files.has(document.file)) void deleteFile(document.file);
     }
     added.current = [];
     haptics.success();
-    onUse(pending);
+    onUse({ items: kept });
   };
 
-  const at = (time: string | null) => (time ? ` ${t('trip.import.at', { time })}` : '');
-  const roundTrip = booking.kind !== 'lodging' && booking.kind !== 'other' && booking.endDate && booking.endDate !== booking.startDate;
-  const dates = !booking.startDate
-    ? ''
-    : roundTrip
-      ? t('trip.import.roundTrip', {
-          out: `${formatDayShort(booking.startDate)}${at(booking.startTime)}`,
-          back: `${formatDayShort(booking.endDate!)}${at(booking.endTime)}`,
-        })
-      : `${formatDateRange(booking.startDate, booking.endDate ?? booking.startDate)}${at(booking.startTime)}`;
+  const busy = picking || progress !== null;
+  const count = items.filter((item) => hasImportContent(item, tripCurrency)).length;
+  const web = Platform.OS === 'web';
 
   return (
     <Sheet
@@ -153,120 +162,106 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
       onClose={close}
       title={t('trip.import.title')}
       scroll
-      footer={<Button title={t('trip.import.use')} onPress={use} disabled={!canUse} size="lg" fullWidth testID="import-use" />}
+      footer={
+        items.length ? (
+          <Button title={tn('trip.import.use', count)} onPress={use} disabled={!count || busy} size="lg" fullWidth testID="import-use" />
+        ) : undefined
+      }
       testID="import-sheet">
       <View style={{ gap: spacing.md, paddingBottom: spacing.md }}>
-        <TextField
-          label={t('trip.import.pasteLabel')}
-          value={text}
-          onChangeText={read}
-          placeholder={t('trip.import.pastePlaceholder')}
-          multiline
-          right={
-            text ? (
-              <IconButton icon="close-circle" onPress={() => read('')} accessibilityLabel={t('trip.import.clear')} testID="import-clear" />
-            ) : (
-              <Button title={t('trip.import.paste')} icon="clipboard-outline" variant="tonal" size="sm" onPress={() => void paste()} testID="import-paste" />
-            )
-          }
-          testID="import-text"
-        />
-
-        {fromPdf ? (
-          <Text variant="footnote" tone="secondary" testID="import-from-pdf">
-            {t('trip.import.fromPdf')}
+        <PressableScale
+          onPress={() => void choose(pickDocuments)}
+          disabled={busy}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('trip.import.choose')}. ${t('trip.import.chooseHint')}`}
+          style={[
+            styles.drop,
+            {
+              gap: spacing.xs,
+              padding: items.length ? spacing.md : spacing.xl,
+              borderRadius: radius.lg,
+              borderColor: colors.primary,
+              backgroundColor: colors.primarySoft,
+              opacity: busy ? 0.6 : 1,
+            },
+          ]}
+          testID="import-choose">
+          {items.length ? null : <Icon name="documents-outline" size={36} color={colors.primary} />}
+          <Text variant="headline" tone="primary" align="center">
+            {t(items.length ? 'trip.import.chooseMore' : 'trip.import.choose')}
           </Text>
-        ) : null}
+          {items.length ? null : (
+            <Text variant="footnote" tone="secondary" align="center">
+              {t('trip.import.chooseHint')}
+            </Text>
+          )}
+        </PressableScale>
 
-        {text.trim() && !found ? (
-          <Text variant="footnote" tone="secondary" testID="import-nothing">
-            {t('trip.import.nothing')}
-          </Text>
-        ) : null}
-
-        {!text.trim() ? (
-          <InfoButton
-            label={t('trip.import.shotLabel')}
-            title={t('trip.import.shotTitle')}
-            lines={[t('trip.import.shotLine1'), t('trip.import.shotLine2'), t('trip.import.shotLine3')]}
-            testID="import-shot-info"
-          />
-        ) : null}
-
-        {found ? (
-          <View style={{ gap: spacing.sm }} testID="import-found">
-            <View style={[styles.row, { gap: spacing.sm }]}>
-              <Icon name={booking.kind === 'lodging' ? 'bed-outline' : 'pricetag-outline'} size={20} color={colors.primary} />
-              <Text variant="headline">{eventTitle(booking)}</Text>
-            </View>
-            {dates ? (
-              <View style={[styles.row, { gap: spacing.sm }]} accessible accessibilityLabel={`${t('trip.import.dates')} : ${dates}`}>
-                <Icon name="calendar-outline" size={20} color={colors.primary} />
-                <Text testID="import-dates">{dates}</Text>
-              </View>
-            ) : null}
-            <TextField
-              label={t('trip.import.address')}
-              value={booking.address}
-              onChangeText={(address) => setBooking((current) => ({ ...current, address }))}
-              testID="import-address"
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          {web ? null : (
+            <Button
+              title={t('trip.import.photos')}
+              icon="images-outline"
+              variant="secondary"
+              size="sm"
+              onPress={() => void choose(pickImages)}
+              disabled={busy}
+              style={styles.flex}
+              testID="import-photos"
             />
-            <View style={[styles.row, { gap: spacing.md }]}>
-              <View style={styles.flex}>
-              <TextField
-                label={t('trip.import.price', { currency })}
-                value={amountText}
-                onChangeText={setAmountText}
-                keyboardType="decimal-pad"
-                testID="import-price"
-              />
-              </View>
-              <View style={styles.flex}>
-              <TextField
-                label={t('trip.import.reference')}
-                value={booking.reference}
-                onChangeText={(reference) => setBooking((current) => ({ ...current, reference }))}
-                autoCapitalize="characters"
-                testID="import-reference"
-              />
-              </View>
-            </View>
+          )}
+          <Button
+            title={t('trip.import.paste')}
+            icon="clipboard-outline"
+            variant="secondary"
+            size="sm"
+            onPress={() => void paste()}
+            disabled={busy}
+            style={styles.flex}
+            testID="import-paste"
+          />
+        </View>
+
+        {mail !== null ? (
+          <View style={{ gap: spacing.sm }}>
+            <TextField
+              label={t('trip.import.pasteLabel')}
+              value={mail}
+              onChangeText={setMail}
+              placeholder={t('trip.import.pastePlaceholder')}
+              multiline
+              testID="import-text"
+            />
+            <Button title={t('trip.import.read')} variant="tonal" size="sm" onPress={() => addMail(mail)} disabled={!mail.trim()} testID="import-read" />
           </View>
         ) : null}
 
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="subhead" weight="medium" tone="secondary">
-            {t('trip.import.tickets')} · {t('trip.import.ticketsHint')}
-          </Text>
-          <View style={[styles.row, { gap: spacing.sm }]}>
-            <Button title={t('trip.import.ticketFile')} icon="document-outline" variant="secondary" size="sm" onPress={() => void addTicket(() => pickTicketDocument())} disabled={busy} style={styles.flex} testID="import-ticket-file" />
-            <Button title={t('trip.import.ticketPhoto')} icon="image-outline" variant="secondary" size="sm" onPress={() => void addTicket(() => pickTicketImage('library'))} disabled={busy} style={styles.flex} testID="import-ticket-photo" />
-            <Button title={t('trip.import.ticketCamera')} icon="camera-outline" variant="secondary" size="sm" onPress={() => void addTicket(() => pickTicketImage('camera'))} disabled={busy} style={styles.flex} testID="import-ticket-camera" />
+        {progress ? (
+          <View accessibilityLiveRegion="polite">
+            <ProgressBar
+              value={progress.done / progress.total}
+              label={t('trip.import.reading', { n: progress.done + 1, total: progress.total })}
+              testID="import-progress"
+            />
           </View>
-          {tickets.map((ticket) => {
-            const title = ticket.detection.title.trim() || t(`tickets.types.${ticket.detection.type}`);
-            // Jour et heure lus dans le document : montrés, pour qu'on voie ce qui ira au programme.
-            const { day, time } = ticket.detection;
-            const when = day && time ? `${formatDayShort(day)}${at(time)}` : '';
-            return (
-              <View
-                key={ticket.document.file}
-                style={[styles.row, styles.ticket, { gap: spacing.sm, backgroundColor: colors.surfaceAlt, borderRadius: radius.md, paddingLeft: spacing.md }]}
-                testID="import-ticket">
-                <Icon name={TICKET_ICONS[ticket.detection.type] ?? 'ticket-outline'} size={20} color={colors.primary} />
-                <View style={styles.flex}>
-                  <Text numberOfLines={1}>{title}</Text>
-                  {when ? (
-                    <Text variant="footnote" tone="secondary" numberOfLines={1} testID="import-ticket-when">
-                      {when}
-                    </Text>
-                  ) : null}
-                </View>
-                <IconButton icon="close" onPress={() => removeTicket(ticket.document.file)} accessibilityLabel={t('trip.import.ticketRemove', { title })} testID="import-ticket-remove" />
-              </View>
-            );
-          })}
-        </View>
+        ) : null}
+
+        {items.map((item) => (
+          <ImportItemCard
+            key={item.id}
+            item={item}
+            tripCurrency={tripCurrency}
+            onChange={(next) => setItems((current) => current.map((entry) => (entry.id === next.id ? next : entry)))}
+            onRemove={() => remove(item)}
+          />
+        ))}
+
+        <InfoButton
+          label={t('trip.import.infoLabel')}
+          title={t('trip.import.infoTitle')}
+          lines={[t('trip.import.info1'), t(CAN_READ_IMAGE_TEXT ? 'trip.import.info2' : 'trip.import.info2App'), t('trip.import.info3')]}
+          testID="import-info"
+        />
       </View>
     </Sheet>
   );
@@ -274,6 +269,6 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  ticket: { minHeight: 48 },
+  drop: { alignItems: 'center', borderWidth: 1.5, borderStyle: 'dashed' },
   flex: { flex: 1 },
 });

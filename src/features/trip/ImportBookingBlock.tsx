@@ -27,7 +27,6 @@ export function ImportBookingBlock({ values, fill, pending, onChange, autoOpen =
     <>
       <ImportBookingCard
         pending={pending}
-        tripCurrency={values.baseCurrency}
         onOpen={show}
         onRemove={() => onChange(null)}
       />
