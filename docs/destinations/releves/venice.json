@@ -94,6 +94,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q223942",
+   "name": "La Fenice",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.4337,
+   "lon": 12.3339,
+   "langs": 43,
+   "stars": 3,
+   "type": "opéra",
+   "wikidataDescription": "salle d'opéra à Venise",
+   "frwiki": "La Fenice",
+   "image": "Teatro La Fenice (Venice) - Facade.jpg",
+   "description": "La Fenice (en italien : [la feˈniːtʃe]) est un opéra construit à Venise au XVIIIe siècle dans le style néo-classique avec une salle proposant cinq étages superposés de loges finement décorées en rouge et or.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q578460",
    "name": "Biblioteca Marciana",
    "kind": "monument",
@@ -446,25 +465,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q588926",
-   "name": "Stade Pier-Luigi-Penzo",
-   "kind": "monument",
-   "themes": [
-    "sport",
-    "monuments"
-   ],
-   "lat": 45.42776,
-   "lon": 12.36373,
-   "langs": 20,
-   "stars": 2,
-   "type": "stade de football",
-   "wikidataDescription": "stade de football italien",
-   "frwiki": "Stade Pier-Luigi-Penzo",
-   "image": "Stadio Pierluigi Penzo.jpg",
-   "description": "Le stade Pier Luigi Penzo (en italien, Stadio Pier Luigi Penzo) est un stade à multi-usage situé à Venise en Italie.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q52508",
    "name": "Pont des Déchaussés",
    "kind": "monument",
@@ -505,6 +505,12 @@
   }
  ],
  "rejected": [
+  {
+   "qid": "Q49024",
+   "name": "mostra de Venise",
+   "langs": 77,
+   "why": "type non retenu (festival de cinéma)"
+  },
   {
    "qid": "Q215486",
    "name": "Homme de Vitruve",
@@ -564,6 +570,12 @@
    "name": "ville métropolitaine de Venise",
    "langs": 43,
    "why": "type non retenu (ville métropolitaine | province de l'italie)"
+  },
+  {
+   "qid": "Q1546906",
+   "name": "Université Ca' Foscari de Venise",
+   "langs": 36,
+   "why": "type non retenu (université)"
   },
   {
    "qid": "Q1145492",
@@ -642,6 +654,12 @@
    "name": "Ca' Rezzonico",
    "langs": 26,
    "why": "doublon de Ca' Foscari"
+  },
+  {
+   "qid": "Q2570221",
+   "name": "statue des quatre tétrarques",
+   "langs": 25,
+   "why": "type non retenu (sculpture | groupe sculpté)"
   },
   {
    "qid": "Q801567",
@@ -788,6 +806,12 @@
    "why": "type non retenu (palazzo)"
   },
   {
+   "qid": "Q59964",
+   "name": "Lazzaretto Vecchio",
+   "langs": 15,
+   "why": "type non retenu (île | ancien hôpital | hôpital)"
+  },
+  {
    "qid": "Q744776",
    "name": "campo San Polo",
    "langs": 14,
@@ -812,10 +836,40 @@
    "why": "type non retenu (île)"
   },
   {
+   "qid": "Q727492",
+   "name": "Université IUAV de Venise",
+   "langs": 14,
+   "why": "type non retenu (université)"
+  },
+  {
+   "qid": "Q246171",
+   "name": "People-mover de Venise",
+   "langs": 14,
+   "why": "type non retenu (cable liner)"
+  },
+  {
+   "qid": "Q1092680",
+   "name": "Vignole",
+   "langs": 14,
+   "why": "type non retenu (île)"
+  },
+  {
    "qid": "Q2118904",
    "name": "Sant'Elena",
    "langs": 13,
    "why": "type non retenu (île)"
+  },
+  {
+   "qid": "Q162796",
+   "name": "Procuratie",
+   "langs": 13,
+   "why": "type non retenu (complexe immobilier)"
+  },
+  {
+   "qid": "Q1268692",
+   "name": "ponte della Paglia",
+   "langs": 13,
+   "why": "type non retenu (bridges in venice)"
   },
   {
    "qid": "Q338505",
@@ -828,6 +882,18 @@
    "name": "canal de Cannaregio",
    "langs": 12,
    "why": "type non retenu (canal)"
+  },
+  {
+   "qid": "Q1269436",
+   "name": "Ca' Farsetti",
+   "langs": 12,
+   "why": "type non retenu (hôtel de ville)"
+  },
+  {
+   "qid": "Q11001",
+   "name": "Riva degli Schiavoni",
+   "langs": 12,
+   "why": "type non retenu (quai)"
   }
  ]
 }

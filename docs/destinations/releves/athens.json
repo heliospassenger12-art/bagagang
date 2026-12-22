@@ -55,6 +55,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q844930",
+   "name": "Athènes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97222,
+   "lon": 23.72222,
+   "langs": 54,
+   "stars": 3,
+   "type": "polis | site archéologique | cité-état | site archéologique de céramique sigillée",
+   "wikidataDescription": "cité-État en Grèce antique",
+   "frwiki": "Athènes classique",
+   "image": "View of the Acropolis Athens (pixinn.net).jpg",
+   "description": "L'Athènes classique, c'est-à-dire la ville d'Athènes à l’époque classique de la Grèce antique, était le principal centre urbain de la polis du même nom, située en Attique.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q242741",
    "name": "Érechthéion",
    "kind": "monument",
@@ -211,26 +231,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q395367",
-   "name": "Agora d'Athènes",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 37.975,
-   "lon": 23.7225,
-   "langs": 35,
-   "stars": 3,
-   "type": "site archéologique | site archéologique de céramique sigillée",
-   "wikidataDescription": "place principale de la ville d'Athènes antique",
-   "frwiki": "Agora d'Athènes",
-   "image": "AncientAgoraofAthensColour.jpg",
-   "description": "L’Agora d'Athènes, ou agora classique, est une ancienne place publique d'Athènes située au pied de la butte de Colonos Agoraios. Créée au VIe siècle av.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q372717",
    "name": "Tour des Vents",
    "kind": "monument",
@@ -307,6 +307,26 @@
    "frwiki": "Théâtre de Dionysos",
    "image": "Theatre of Dionysus 1.jpg",
    "description": "Le théâtre de Dionysos (grec moderne : Θέατρο του Διονύσου) à Athènes est un des théâtres de la Grèce antique ; il est considéré comme le premier théâtre du monde, berceau du théâtre grec antique et de la tragédie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q630974",
+   "name": "Céramique",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.97833,
+   "lon": 23.71861,
+   "langs": 30,
+   "stars": 3,
+   "type": "quartier | nécropole grecque | site archéologique de céramique sigillée",
+   "wikidataDescription": "quartier des potiers à Athènes",
+   "frwiki": "Céramique (Athènes)",
+   "image": "Kerameikos Cemetery from Melidone Street on June 19, 2020.jpg",
+   "description": "Le Céramique est le quartier des potiers à Athènes.",
    "textFrom": "wikipedia"
   },
   {
@@ -407,26 +427,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1160691",
-   "name": "Monument de Lysicrate",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 37.97108,
-   "lon": 23.72995,
-   "langs": 25,
-   "stars": 2,
-   "type": "monument chorégique | site archéologique",
-   "wikidataDescription": "",
-   "frwiki": "Monument de Lysicrate",
-   "image": "Choragic Monument of Lysicrates.jpg",
-   "description": "Le Monument de Lysicrate est un édifice chorégique élevé à Athènes, près de l'acropole, par le chorège Lysicrate en -335/-334, sous l'archontat d'Euainétos, pour commémorer un premier prix qu'il avait remporté cette année-là au théâtre de Dionysos avec un…",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q646284",
    "name": "Jardin national d’Athènes",
    "kind": "park",
@@ -503,6 +503,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q1788831",
+   "name": "Musée de la Guerre d’Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.97528,
+   "lon": 23.74528,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée militaire | bibliothèque",
+   "wikidataDescription": "musée d'Athènes en Grèce",
+   "frwiki": "Musée de la Guerre d'Athènes",
+   "image": "Artillery Officer pouch (1852-1868) - Athens War Museum.jpg",
+   "description": "Le musée de la Guerre (grec moderne : Πολεμικό Μουσείο) est un musée situé à Athènes, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q658339",
    "name": "Musée numismatique d’Athènes",
    "kind": "museum",
@@ -557,25 +576,6 @@
    "frwiki": "Église des Saints-Apôtres d'Athènes",
    "image": "Attica 06-13 Athens 21 View from Acropolis Hill - Agia Apostoli.jpg",
    "description": "L’église des Saints-Apôtres, également connue sous le nom de Saints-Apôtres de Soláki (grec moderne : Άγιοι Απόστολοι Σολάκη), est située dans l'ancienne agora d'Athènes, en Grèce, à côté de la stoa d'Attale, et peut être datée de la fin du Xe siècle.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q651638",
-   "name": "Georgios Averoff",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 37.93373,
-   "lon": 23.68385,
-   "langs": 17,
-   "stars": 2,
-   "type": "croiseur cuirassé | musée maritime | navire musée | navire préservé",
-   "wikidataDescription": "navire de guerre",
-   "frwiki": "Georgios Averoff (croiseur)",
-   "image": "Averof Today2.jpg",
-   "description": "Le Georgios Averoff est un croiseur cuirassé de classe Pisa de la marine royale grecque qui a servi comme navire amiral durant la première moitié du XXe siècle. Il est le seul navire de ce type existant encore.",
    "textFrom": "wikipedia"
   },
   {
@@ -642,6 +642,18 @@
    "why": "type non retenu (université)"
   },
   {
+   "qid": "Q334714",
+   "name": "duché d'Athènes",
+   "langs": 45,
+   "why": "type non retenu (duché | état historique | état vassal | états latins d'orien)"
+  },
+  {
+   "qid": "Q477089",
+   "name": "Parlement grec",
+   "langs": 45,
+   "why": "type non retenu (parlement monocaméral)"
+  },
+  {
    "qid": "Q652895",
    "name": "Peristéri",
    "langs": 44,
@@ -654,6 +666,12 @@
    "why": "type non retenu (ville | grande ville | banlieue)"
   },
   {
+   "qid": "Q1160664",
+   "name": "Lycée",
+   "langs": 43,
+   "why": "lieu disparu"
+  },
+  {
    "qid": "Q1467610",
    "name": "bibliothèque nationale de Grèce",
    "langs": 39,
@@ -664,6 +682,12 @@
    "name": "propylée",
    "langs": 37,
    "why": "type non retenu (classe de deuxième ordre)"
+  },
+  {
+   "qid": "Q395367",
+   "name": "Agora d'Athènes",
+   "langs": 35,
+   "why": "doublon de Athènes"
   },
   {
    "qid": "Q840654",
@@ -684,6 +708,12 @@
    "why": "type non retenu (ville | banlieue)"
   },
   {
+   "qid": "Q509078",
+   "name": "Nomarchie d'Athènes",
+   "langs": 32,
+   "why": "type non retenu (nome de grèce)"
+  },
+  {
    "qid": "Q546634",
    "name": "Néa Smýrni",
    "langs": 31,
@@ -700,6 +730,12 @@
    "name": "Hymette",
    "langs": 30,
    "why": "type non retenu (montagne | chaîne de montagnes)"
+  },
+  {
+   "qid": "Q845827",
+   "name": "Nomarchie du Pirée",
+   "langs": 30,
+   "why": "type non retenu (nome de grèce)"
   },
   {
    "qid": "Q2070605",
@@ -738,6 +774,18 @@
    "why": "type non retenu (aéroport international | entité qui n'existe plus)"
   },
   {
+   "qid": "Q1640726",
+   "name": "Université polytechnique nationale d'Athènes",
+   "langs": 28,
+   "why": "type non retenu (université | organisation)"
+  },
+  {
+   "qid": "Q755173",
+   "name": "district régional d'Athènes-Ouest",
+   "langs": 28,
+   "why": "type non retenu (district régional)"
+  },
+  {
    "qid": "Q806700",
    "name": "banque de Grèce",
    "langs": 27,
@@ -772,6 +820,18 @@
    "name": "Agía Varvára",
    "langs": 27,
    "why": "type non retenu (établissement humain)"
+  },
+  {
+   "qid": "Q755177",
+   "name": "district régional d'Athènes-Centre",
+   "langs": 27,
+   "why": "type non retenu (district régional)"
+  },
+  {
+   "qid": "Q1784863",
+   "name": "district régional du Pirée",
+   "langs": 27,
+   "why": "type non retenu (district régional)"
   },
   {
    "qid": "Q755221",
@@ -810,10 +870,28 @@
    "why": "type non retenu (banlieue)"
   },
   {
+   "qid": "Q414403",
+   "name": "Académie d'Athènes",
+   "langs": 25,
+   "why": "type non retenu (académie des sciences | académie nationale)"
+  },
+  {
    "qid": "Q755341",
    "name": "Bourse d'Athènes",
    "langs": 25,
    "why": "doublon de Musée national archéologique d'Athènes"
+  },
+  {
+   "qid": "Q1021592",
+   "name": "Néa Filadélfia",
+   "langs": 24,
+   "why": "type non retenu (ville)"
+  },
+  {
+   "qid": "Q755168",
+   "name": "district régional d'Athènes-Sud",
+   "langs": 24,
+   "why": "type non retenu (district régional)"
   },
   {
    "qid": "Q1231816",
@@ -826,6 +904,12 @@
    "name": "Port autonome du Pirée",
    "langs": 23,
    "why": "type non retenu (port maritime | autorité portuaire)"
+  },
+  {
+   "qid": "Q2628742",
+   "name": "Soulèvement de l'Université polytechnique d'Athènes",
+   "langs": 23,
+   "why": "type non retenu (manifestation | grève étudiante | émeute)"
   },
   {
    "qid": "Q2708287",
@@ -846,10 +930,40 @@
    "why": "type non retenu (sculpture)"
   },
   {
+   "qid": "Q953421",
+   "name": "Université Panteion",
+   "langs": 22,
+   "why": "type non retenu (université)"
+  },
+  {
+   "qid": "Q928686",
+   "name": "Céphise",
+   "langs": 22,
+   "why": "type non retenu (fleuve ou rivière)"
+  },
+  {
    "qid": "Q531602",
    "name": "Exárcheia",
    "langs": 21,
    "why": "type non retenu (quartier | communauté intentionnelle)"
+  },
+  {
+   "qid": "Q1474656",
+   "name": "Université d'économie d'Athènes",
+   "langs": 20,
+   "why": "type non retenu (université)"
+  },
+  {
+   "qid": "Q2309622",
+   "name": "dème de Papágou-Cholargós",
+   "langs": 20,
+   "why": "type non retenu (municipalité de grèce)"
+  },
+  {
+   "qid": "Q2411233",
+   "name": "dème d'Ágii Anárgyri-Kamateró",
+   "langs": 20,
+   "why": "type non retenu (municipalité de grèce)"
   },
   {
    "qid": "Q15958739",
@@ -894,6 +1008,12 @@
    "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
   },
   {
+   "qid": "Q1043946",
+   "name": "Vélodrome de Néo Fáliro",
+   "langs": 18,
+   "why": "type non retenu (installation sportive | vélodrome)"
+  },
+  {
    "qid": "Q5445954",
    "name": "Mosquée Fethiyé",
    "langs": 18,
@@ -910,6 +1030,12 @@
    "name": "Sýntagma",
    "langs": 17,
    "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
+  },
+  {
+   "qid": "Q273548",
+   "name": "École française d'Athènes",
+   "langs": 17,
+   "why": "type non retenu (institution de formation)"
   },
   {
    "qid": "Q1628075",
@@ -942,70 +1068,16 @@
    "why": "type non retenu (fleuve ou rivière)"
   },
   {
+   "qid": "Q3560693",
+   "name": "Athènes",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire)"
+  },
+  {
    "qid": "Q534927",
    "name": "Phalère",
    "langs": 15,
    "why": "type non retenu (dème)"
-  },
-  {
-   "qid": "Q2630496",
-   "name": "Omónia",
-   "langs": 15,
-   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
-  },
-  {
-   "qid": "Q2606039",
-   "name": "ministère de la Défense nationale de la Grèce",
-   "langs": 15,
-   "why": "type non retenu (ministère de la défense | ministry of greece)"
-  },
-  {
-   "qid": "Q428990",
-   "name": "Monastiráki",
-   "langs": 15,
-   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
-  },
-  {
-   "qid": "Q1779602",
-   "name": "Kolonáki",
-   "langs": 14,
-   "why": "type non retenu (quartier)"
-  },
-  {
-   "qid": "Q2984896",
-   "name": "Thiseio",
-   "langs": 12,
-   "why": "type non retenu (quartier)"
-  },
-  {
-   "qid": "Q1224979",
-   "name": "dème des Athéniens",
-   "langs": 12,
-   "why": "type non retenu (municipalité de grèce)"
-  },
-  {
-   "qid": "Q16331895",
-   "name": "ministère de la Culture",
-   "langs": 12,
-   "why": "type non retenu (ministère de la culture | ministry of greece)"
-  },
-  {
-   "qid": "Q2617402",
-   "name": "Ambelόkipi",
-   "langs": 12,
-   "why": "type non retenu (quartier)"
-  },
-  {
-   "qid": "Q920064",
-   "name": "British School at Athens",
-   "langs": 12,
-   "why": "type non retenu (institution de formation | institut de recherche | organisat)"
-  },
-  {
-   "qid": "Q1992168",
-   "name": "Fáliro",
-   "langs": 12,
-   "why": "type non retenu (station du métro d'athènes | gare ou arrêt de transport en c)"
   }
  ]
 }

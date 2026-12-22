@@ -180,37 +180,88 @@ TITLE_WORDS = {
 }
 
 
-def search_page(lang, search, offset):
-    data = wiki(lang, generator='search', gsrsearch=search, gsrsort='incoming_links_desc', gsrlimit=50, gsrnamespace=0,
-                gsroffset=offset, prop='pageprops', ppprop='wikibase_item')
+def search_page(search, offset):
+    """50 articles français d'un coup, avec TOUT ce qu'il faut : fiche Wikidata, nombre de langues, position,
+    courte description (celle de Wikidata) et image principale. Une seule demande au lieu de trois."""
+    data = wiki('fr', generator='search', gsrsearch=search, gsrsort='incoming_links_desc', gsrlimit=50, gsrnamespace=0,
+                gsroffset=offset, prop='pageprops|coordinates|description|langlinkscount|pageimages',
+                ppprop='wikibase_item', colimit='max', coprimary='primary', piprop='name', pilimit='max')
     return data.get('query', {}).get('pages', [])
 
 
 def candidates(center, radius_km):
     """
-    Fiches Wikidata des articles autour du centre, les plus cités d'abord : 300 articles tous sujets en français,
-    200 en anglais, puis, mot par mot, les 50 premiers dont le TITRE dit que c'est un lieu à voir (« musée », « bridge »…).
+    Articles Wikipédia (fr) autour du centre, les plus cités d'abord : 300 tous sujets, puis, mot par mot, les 50
+    premiers dont le TITRE dit que c'est un lieu à voir (« musée », « pont »…).
     Une seule condition par demande : Wikipédia répond « rien » sans prévenir aux demandes groupées (OR) quand il est chargé.
     """
     near = f'nearcoord:{radius_km}km,{center[0]},{center[1]}'
-    found = []
+    found = {}
 
     def keep(pages):
         for page in pages:
             qid = page.get('pageprops', {}).get('wikibase_item')
             if qid and qid not in found:
-                found.append(qid)
+                found[qid] = page
 
-    for lang, limit in (('fr', 300), ('en', 200)):
-        for offset in range(0, limit, 50):
-            pages = search_page(lang, near, offset)
-            keep(pages)
-            if len(pages) < 50:
-                break
-    for lang in ('fr', 'en'):
-        for word in TITLE_WORDS[lang]:
-            keep(search_page(lang, f'{near} intitle:{word}', 0))
+    for offset in range(0, 300, 50):
+        pages = search_page(near, offset)
+        keep(pages)
+        if len(pages) < 50:
+            break
+    for word in TITLE_WORDS['fr']:
+        keep(search_page(f'{near} intitle:{word}', 0))
     return found
+
+
+def head_of(description):
+    """« musée d'art à Madrid, Espagne » -> « musée d'art » : le lieu où il se trouve ne doit pas compter dans le type."""
+    return re.split(r"\s(?:à|au|aux|dans|en|situ\w+|sur|près|de la ville|du quartier)\s|[,(]", description, maxsplit=1)[0].strip()
+
+
+def build_city_fr(dest):
+    """Relevé d'une ville avec Wikipédia en français seulement (peu de demandes : Wikipédia les limite)."""
+    center, city_qid = city_center(dest['wiki'])
+    pages = candidates(center, dest['radiusKm'])
+    pages.pop(city_qid, None)
+    hand = hand_written(dest['key'])
+    min_langs = dest.get('minLangs', MIN_LANGS)
+    rows, rejected = [], []
+    for qid, page in pages.items():
+        title = page['title']
+        name = re.sub(r'\s*\([^()]*\)$', '', title)
+        langs = page.get('langlinkscount', 0) + 1
+        description = page.get('description', '')
+        # La description d'abord (« musée d'art ») ; si elle ne dit rien (« édifice »), le nom (« Palais Sándor »).
+        labels = ([head_of(description)] if description else []) + [name]
+        kind, type_text = classify(labels)
+        coords = (page.get('coordinates') or [None])[0]
+        reason = None
+        if not kind:
+            reason = f'type non retenu ({type_text[:60]})'
+        elif not coords:
+            reason = 'pas de coordonnées'
+        elif langs < min_langs:
+            reason = f'peu connu ({langs} langues)'
+        if not reason:
+            point = (round(coords['lat'], 5), round(coords['lon'], 5))
+            if meters(center, point) > dest['radiusKm'] * 1000:
+                reason = 'hors du rayon'
+            else:
+                twin = duplicate(name, point, hand)
+                if twin:
+                    reason = f'déjà dans le catalogue écrit à la main ({twin})'
+        if reason:
+            if langs >= min_langs:
+                rejected.append({'qid': qid, 'name': name, 'langs': langs, 'why': reason})
+            continue
+        rows.append({
+            'qid': qid, 'name': name[0].upper() + name[1:], 'kind': kind, 'themes': themes_of(kind, type_text),
+            'lat': point[0], 'lon': point[1], 'langs': langs, 'stars': stars_of(langs),
+            'type': type_text[:120], 'wikidataDescription': description, 'frwiki': title,
+            'image': page.get('pageimage', '').replace('_', ' ') or None,
+        })
+    return finish_city(dest, center, city_qid, hand, rows, rejected)
 
 
 def claim_ids(entity, prop):
@@ -341,6 +392,13 @@ def build_union(dest):
 def build_city(dest):
     if dest.get('union'):
         return build_union(dest)
+    if dest['batch'] != 1:
+        return build_city_fr(dest)
+    # Lot 1 : relevé d'origine, par les types Wikidata (plus précis, mais trois fois plus de demandes).
+    return build_city_wikidata(dest)
+
+
+def build_city_wikidata(dest):
     center, city_qid = city_center(dest['wiki'])
     qids = [q for q in candidates(center, dest['radiusKm']) if q != city_qid]
     entities = wikidata(qids, 'labels|descriptions|claims|sitelinks')
@@ -389,6 +447,10 @@ def build_city(dest):
             'image': image if isinstance(image, str) else None,
         })
 
+    return finish_city(dest, center, city_qid, hand, rows, rejected)
+
+
+def finish_city(dest, center, city_qid, hand, rows, rejected):
     rows.sort(key=lambda row: (-row['langs'], row['name']))
     kept, counts = [], {}
     for row in rows:

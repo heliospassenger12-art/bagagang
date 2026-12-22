@@ -600,6 +600,12 @@
  ],
  "rejected": [
   {
+   "qid": "Q15789",
+   "name": "Bayern Munich",
+   "langs": 116,
+   "why": "type non retenu (club sportif | club de football)"
+  },
+  {
    "qid": "Q26678",
    "name": "Groupe BMW",
    "langs": 110,
@@ -610,6 +616,12 @@
    "name": "Oktoberfest",
    "langs": 76,
    "why": "type non retenu (festival folklorique)"
+  },
+  {
+   "qid": "Q55044",
+   "name": "Université Louis-et-Maximilien de Munich",
+   "langs": 76,
+   "why": "type non retenu (université de recherche publique | université pluridisciplin)"
   },
   {
    "qid": "Q10562",
@@ -624,16 +636,34 @@
    "why": "type non retenu (organisation paramilitaire | organisation politique | tendan)"
   },
   {
+   "qid": "Q157808",
+   "name": "université de technologie de Munich",
+   "langs": 66,
+   "why": "type non retenu (institut de technologie | université de recherche publique |)"
+  },
+  {
    "qid": "Q36749",
    "name": "putsch de la Brasserie",
    "langs": 64,
    "why": "type non retenu (tentative de coup d'état)"
   },
   {
+   "qid": "Q154195",
+   "name": "royaume de Bavière",
+   "langs": 64,
+   "why": "type non retenu (état historique | état de la confédération du rhin | royaume)"
+  },
+  {
    "qid": "Q229007",
    "name": "prise d'otages des Jeux olympiques de Munich",
    "langs": 59,
    "why": "type non retenu (tuerie de masse | prise d'otage | attaque terroriste)"
+  },
+  {
+   "qid": "Q131603",
+   "name": "TSV Munich 1860",
+   "langs": 58,
+   "why": "type non retenu (club de football | organisation à but non lucratif)"
   },
   {
    "qid": "Q58738",
@@ -652,6 +682,12 @@
    "name": "Telefónica",
    "langs": 45,
    "why": "type non retenu (société anonyme avec appel public à l'épargne | entreprise |)"
+  },
+  {
+   "qid": "Q158085",
+   "name": "Société Max-Planck pour le développement des sciences",
+   "langs": 44,
+   "why": "type non retenu (établissement public à caractère scientifique et technologiq)"
   },
   {
    "qid": "Q25980145",
@@ -702,6 +738,12 @@
    "why": "type non retenu (gare centrale | gare ferroviaire en cul-de-sac | station de )"
   },
   {
+   "qid": "Q160007",
+   "name": "athlétisme aux Jeux olympiques d'été de 1972",
+   "langs": 29,
+   "why": "type non retenu (discipline sportive olympique)"
+  },
+  {
    "qid": "Q219133",
    "name": "archidiocèse de Munich et Freising",
    "langs": 28,
@@ -718,6 +760,12 @@
    "name": "Académie bavaroise des sciences",
    "langs": 28,
    "why": "type non retenu (académie des sciences | maison d'édition de livres | organis)"
+  },
+  {
+   "qid": "Q256524",
+   "name": "S-Bahn de Munich",
+   "langs": 26,
+   "why": "type non retenu (s-bahn)"
   },
   {
    "qid": "Q699614",
@@ -750,6 +798,18 @@
    "why": "lieu disparu"
   },
   {
+   "qid": "Q639746",
+   "name": "boxe aux Jeux olympiques d'été de 1972",
+   "langs": 24,
+   "why": "type non retenu (discipline sportive olympique)"
+  },
+  {
+   "qid": "Q552033",
+   "name": "Bayern-München",
+   "langs": 24,
+   "why": "type non retenu (duché | état historique)"
+  },
+  {
    "qid": "Q681931",
    "name": "Bayerische Staatsoper",
    "langs": 23,
@@ -760,6 +820,12 @@
    "name": "Landtag de Bavière",
    "langs": 23,
    "why": "type non retenu (landtag | parlement monocaméral)"
+  },
+  {
+   "qid": "Q9020",
+   "name": "Bundesautobahn 8",
+   "langs": 23,
+   "why": "type non retenu (route)"
   },
   {
    "qid": "Q250195",
@@ -778,6 +844,12 @@
    "name": "Fujitsu Siemens Computers",
    "langs": 21,
    "why": "type non retenu (entreprise | entreprise)"
+  },
+  {
+   "qid": "Q322160",
+   "name": "Museum Witt",
+   "langs": 21,
+   "why": "lieu disparu"
   },
   {
    "qid": "Q707645",
@@ -828,6 +900,12 @@
    "why": "type non retenu (distributeur de cinéma | pornographic film studio)"
   },
   {
+   "qid": "Q636159",
+   "name": "Orchestre symphonique de la Radiodiffusion bavaroise",
+   "langs": 18,
+   "why": "type non retenu (orchestre radio-symphonique)"
+  },
+  {
    "qid": "Q439458",
    "name": "Ancien hôtel de ville de Munich",
    "langs": 18,
@@ -844,6 +922,24 @@
    "name": "Ludwigsvorstadt-Isarvorstadt",
    "langs": 17,
    "why": "type non retenu (secteur de munich)"
+  },
+  {
+   "qid": "Q649829",
+   "name": "SM U-1",
+   "langs": 17,
+   "why": "type non retenu (u-boot | navire préservé)"
+  },
+  {
+   "qid": "Q801228",
+   "name": "München Ost",
+   "langs": 17,
+   "why": "type non retenu (bahnhof | station de rer | fernbahnhof)"
+  },
+  {
+   "qid": "Q657167",
+   "name": "Hochschule für Musik und Theater München",
+   "langs": 16,
+   "why": "type non retenu (université publique | école supérieure de musique | école d')"
   },
   {
    "qid": "Q329707",
@@ -982,102 +1078,6 @@
    "name": "Westfriedhof",
    "langs": 13,
    "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q439114",
-   "name": "Josephsplatz",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q461257",
-   "name": "Giesecke+Devrient",
-   "langs": 13,
-   "why": "type non retenu (entreprise | entreprise | imprimerie)"
-  },
-  {
-   "qid": "Q259879",
-   "name": "Laim",
-   "langs": 13,
-   "why": "type non retenu (secteur de munich | quartier)"
-  },
-  {
-   "qid": "Q252173",
-   "name": "Feldmoching-Hasenbergl",
-   "langs": 13,
-   "why": "type non retenu (secteur de munich)"
-  },
-  {
-   "qid": "Q479458",
-   "name": "Lehel",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q572734",
-   "name": "Wettersteinplatz",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q479493",
-   "name": "Westendstraße",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q1912130",
-   "name": "Max-Weber-Platz",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q479795",
-   "name": "Gern",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q1984610",
-   "name": "Theresienwiese",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q479426",
-   "name": "Schwanthalerhöhe",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q471701",
-   "name": "Mangfallplatz",
-   "langs": 13,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q568684",
-   "name": "Hacker-Pschorr",
-   "langs": 12,
-   "why": "type non retenu (marque commerciale | brasserie)"
-  },
-  {
-   "qid": "Q701192",
-   "name": "Open de Munich 2009",
-   "langs": 12,
-   "why": "type non retenu (open de munich | édition d'un tournoi de tennis)"
-  },
-  {
-   "qid": "Q611284",
-   "name": "Open de Munich 2010",
-   "langs": 12,
-   "why": "type non retenu (open de munich | édition d'un tournoi de tennis)"
-  },
-  {
-   "qid": "Q139974",
-   "name": "Open de Munich 2011",
-   "langs": 12,
-   "why": "type non retenu (open de munich | édition d'un tournoi de tennis)"
   }
  ]
 }

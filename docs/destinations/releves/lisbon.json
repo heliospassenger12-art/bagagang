@@ -618,6 +618,12 @@
    "why": "type non retenu (language-based geopolitical organization)"
   },
   {
+   "qid": "Q45670",
+   "name": "royaume de Portugal",
+   "langs": 61,
+   "why": "type non retenu (royaume | union ibérique | état historique | royaume | puiss)"
+  },
+  {
    "qid": "Q328015",
    "name": "Almada",
    "langs": 60,
@@ -670,6 +676,12 @@
    "name": "Radio-télévision du Portugal",
    "langs": 37,
    "why": "type non retenu (télédiffuseur de service public)"
+  },
+  {
+   "qid": "Q824489",
+   "name": "Estado Novo",
+   "langs": 37,
+   "why": "type non retenu (république | état historique | entité qui n'existe plus)"
   },
   {
    "qid": "Q167360",
@@ -744,6 +756,12 @@
    "why": "type non retenu (circuit de sport mécanique)"
   },
   {
+   "qid": "Q1377256",
+   "name": "agence de l’Union européenne sur les drogues",
+   "langs": 24,
+   "why": "type non retenu (agence décentralisée de l'union européenne)"
+  },
+  {
    "qid": "Q1139414",
    "name": "Expo '98",
    "langs": 23,
@@ -754,6 +772,12 @@
    "name": "Lisbonne-Oriente",
    "langs": 23,
    "why": "type non retenu (gare ferroviaire | patrimoine culturel)"
+  },
+  {
+   "qid": "Q1979891",
+   "name": "Université nouvelle de Lisbonne",
+   "langs": 23,
+   "why": "type non retenu (université | éditeur en accès libre | organisation)"
   },
   {
    "qid": "Q1110488",
@@ -790,6 +814,12 @@
    "name": "Académie des sciences de Lisbonne",
    "langs": 21,
    "why": "type non retenu (académie des sciences | régulateur de langue)"
+  },
+  {
+   "qid": "Q958917",
+   "name": "Police internationale et de défense de l'État",
+   "langs": 21,
+   "why": "type non retenu (police secrète | police politique)"
   },
   {
    "qid": "Q1280906",
@@ -1048,36 +1078,6 @@
    "name": "Jardim Zoológico",
    "langs": 15,
    "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q389608",
-   "name": "Cais do Sodré",
-   "langs": 15,
-   "why": "type non retenu (gare ferroviaire | gare ferroviaire en cul-de-sac | patrimoi)"
-  },
-  {
-   "qid": "Q2035294",
-   "name": "Freguesia do Pragal",
-   "langs": 15,
-   "why": "type non retenu (ancienne freguesia portugaise | freguesia)"
-  },
-  {
-   "qid": "Q1246552",
-   "name": "Saldanha",
-   "langs": 14,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q1520260",
-   "name": "Freguesia da Graça",
-   "langs": 14,
-   "why": "type non retenu (ancienne freguesia portugaise)"
-  },
-  {
-   "qid": "Q432607",
-   "name": "Freguesia dos Mártires",
-   "langs": 14,
-   "why": "type non retenu (ancienne freguesia portugaise)"
   }
  ]
 }

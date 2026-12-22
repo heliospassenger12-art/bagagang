@@ -376,10 +376,22 @@
    "why": "type non retenu (fleuve ou rivière)"
   },
   {
+   "qid": "Q209429",
+   "name": "Concours Eurovision de la chanson 1971",
+   "langs": 52,
+   "why": "type non retenu (édition du concours eurovision de la chanson)"
+  },
+  {
    "qid": "Q338825",
    "name": "Accenture",
    "langs": 51,
    "why": "type non retenu (entreprise | société anonyme avec appel public à l'épargne |)"
+  },
+  {
+   "qid": "Q651981",
+   "name": "Dáil Éireann",
+   "langs": 47,
+   "why": "type non retenu (chambre basse | chambre législative élue)"
   },
   {
    "qid": "Q306434",
@@ -388,10 +400,34 @@
    "why": "type non retenu (compagnie de théâtre | association caritative)"
   },
   {
+   "qid": "Q258464",
+   "name": "Trinity College de Dublin",
+   "langs": 45,
+   "why": "type non retenu (université collégiale | organisation à but non lucratif)"
+  },
+  {
    "qid": "Q329494",
    "name": "Raidió Teilifís Éireann",
    "langs": 41,
    "why": "type non retenu (télédiffuseur de service public | entreprise | entreprise)"
+  },
+  {
+   "qid": "Q1068258",
+   "name": "University College Dublin",
+   "langs": 41,
+   "why": "type non retenu (université publique | université de recherche | organisation)"
+  },
+  {
+   "qid": "Q2496094",
+   "name": "Université de Dublin",
+   "langs": 39,
+   "why": "type non retenu (université nationale)"
+  },
+  {
+   "qid": "Q1127591",
+   "name": "Seanad Éireann",
+   "langs": 39,
+   "why": "type non retenu (sénat | chambre législative élue)"
   },
   {
    "qid": "Q369225",
@@ -442,6 +478,12 @@
    "why": "type non retenu (bibliothèque | bibliothèque académique)"
   },
   {
+   "qid": "Q2482",
+   "name": "John Jameson & Son",
+   "langs": 26,
+   "why": "type non retenu (marque de boisson alcoolisée | distillerie de whisky)"
+  },
+  {
    "qid": "Q283785",
    "name": "Central Bank and Financial Services Authority of Ireland",
    "langs": 25,
@@ -452,6 +494,12 @@
    "name": "prison de Kilmainham",
    "langs": 25,
    "why": "type non retenu (prison | ancienne prison | prison musée)"
+  },
+  {
+   "qid": "Q1860208",
+   "name": "Université nationale d'Irlande",
+   "langs": 25,
+   "why": "type non retenu (système universitaire | organisation à but non lucratif | un)"
   },
   {
    "qid": "Q1672840",
@@ -470,6 +518,12 @@
    "name": "Clontarf",
    "langs": 24,
    "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q1202897",
+   "name": "Université de la ville de Dublin",
+   "langs": 24,
+   "why": "type non retenu (université publique | organisation à but non lucratif)"
   },
   {
    "qid": "Q645776",
@@ -574,6 +628,12 @@
    "why": "type non retenu (fleuve ou rivière)"
   },
   {
+   "qid": "Q1049641",
+   "name": "Castleknock",
+   "langs": 17,
+   "why": "type non retenu (banlieue)"
+  },
+  {
    "qid": "Q2446861",
    "name": "Dundrum",
    "langs": 16,
@@ -628,6 +688,12 @@
    "why": "type non retenu (gare ferroviaire | gare ou arrêt de transport en commun en s)"
   },
   {
+   "qid": "Q1542537",
+   "name": "Grand Canal",
+   "langs": 15,
+   "why": "type non retenu (canal)"
+  },
+  {
    "qid": "Q2021986",
    "name": "Glasnevin",
    "langs": 14,
@@ -644,6 +710,18 @@
    "name": "archidiocèse de Dublin",
    "langs": 14,
    "why": "type non retenu (archidiocèse métropolitain catholique romain)"
+  },
+  {
+   "qid": "Q1124228",
+   "name": "Collège royal de chirurgie en Irlande",
+   "langs": 14,
+   "why": "type non retenu (haute école | organisation professionnelle | organisation à )"
+  },
+  {
+   "qid": "Q1766409",
+   "name": "pont d'O'Connell",
+   "langs": 14,
+   "why": "type non retenu (pont routier | pont tramway)"
   },
   {
    "qid": "Q2672384",
@@ -668,6 +746,18 @@
    "name": "Finglas",
    "langs": 13,
    "why": "type non retenu (banlieue)"
+  },
+  {
+   "qid": "Q3098071",
+   "name": "Institut de technologie de Dublin",
+   "langs": 13,
+   "why": "type non retenu (institutes of technology in ireland | éditeur en accès libre)"
+  },
+  {
+   "qid": "Q2319266",
+   "name": "Guinness",
+   "langs": 13,
+   "why": "type non retenu (brasserie)"
   },
   {
    "qid": "Q893125",
