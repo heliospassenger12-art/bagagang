@@ -245,15 +245,23 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
           </View>
           {tickets.map((ticket) => {
             const title = ticket.detection.title.trim() || t(`tickets.types.${ticket.detection.type}`);
+            // Jour et heure lus dans le document : montrés, pour qu'on voie ce qui ira au programme.
+            const { day, time } = ticket.detection;
+            const when = day && time ? `${formatDayShort(day)}${at(time)}` : '';
             return (
               <View
                 key={ticket.document.file}
                 style={[styles.row, styles.ticket, { gap: spacing.sm, backgroundColor: colors.surfaceAlt, borderRadius: radius.md, paddingLeft: spacing.md }]}
                 testID="import-ticket">
                 <Icon name={TICKET_ICONS[ticket.detection.type] ?? 'ticket-outline'} size={20} color={colors.primary} />
-                <Text numberOfLines={1} style={styles.flex}>
-                  {title}
-                </Text>
+                <View style={styles.flex}>
+                  <Text numberOfLines={1}>{title}</Text>
+                  {when ? (
+                    <Text variant="footnote" tone="secondary" numberOfLines={1} testID="import-ticket-when">
+                      {when}
+                    </Text>
+                  ) : null}
+                </View>
                 <IconButton icon="close" onPress={() => removeTicket(ticket.document.file)} accessibilityLabel={t('trip.import.ticketRemove', { title })} testID="import-ticket-remove" />
               </View>
             );

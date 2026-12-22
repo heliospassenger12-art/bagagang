@@ -443,7 +443,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   référence (`detectFromPdf`). Un PDF scanné (une image) ou protégé par mot de passe n'est pas lu, et l'écran le
   dit ; le texte d'une PHOTO n'est pas lu (pas de reconnaissance de caractères dans Expo Go) : l'écran conseille de
   copier le texte depuis Photos puis « Coller ». Dans un trajet, « Départ » est le début et « Arrivée » la fin
-  (l'inverse d'un logement) ; un second départ un autre jour est le retour. L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
+  (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
+  l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
+  et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
+  L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
   il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
   « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
   n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre

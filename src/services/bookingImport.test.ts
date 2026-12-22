@@ -131,6 +131,57 @@ describe('importer une réservation', () => {
     expect(await placeImportedEvent(eventId!, LODGING.address, 'lea')).toBe(false);
   });
 
+  it('billet dont le jour et l’heure sont lus dans le document : daté, et mis au planning', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: LODGING,
+        expense: null,
+        tickets: [
+          // Le train du même jour que l'arrivée au logement : une autre sorte, donc son propre événement.
+          { type: 'train', title: 'Billet train', file: 'tickets/t.pdf', fileKind: 'pdf', day: '2027-03-12', time: '08:14', reference: 'QX7R2M' },
+          // Le PDF de la réservation elle-même : daté, mais le logement est déjà au planning.
+          { type: 'hotel', title: 'Confirmation', file: 'tickets/h.pdf', fileKind: 'pdf', day: '2027-03-12', time: '15:00' },
+          // Jour sans heure : on n'invente pas d'heure, le billet reste sans date.
+          { type: 'concert', title: 'Concert', file: 'tickets/c.pdf', fileKind: 'pdf', day: '2027-03-14', time: null },
+        ],
+      },
+      'me',
+    );
+    const [train, hotel, show] = result.ticketIds.map((id) => db.get('tickets', id)!);
+    expect(train).toMatchObject({ startsAt: '2027-03-12T08:14:00.000Z', timezone: 'Europe/Lisbon', visibility: 'private' });
+    expect(db.get('planEvents', train.planEventId!)).toMatchObject({ type: 'train', startsAt: '2027-03-12T08:14:00.000Z', reference: 'QX7R2M', visibility: 'private' });
+    expect(hotel).toMatchObject({ startsAt: '2027-03-12T15:00:00.000Z', planEventId: null });
+    expect(show).toMatchObject({ startsAt: null, planEventId: null });
+    // Deux événements en tout : le logement et le train.
+    expect(db.list('planEvents', (event) => event.tripId === 'trip-1')).toHaveLength(2);
+    expect(result.failed).toBe(0);
+  });
+
+  it('billet du trajet importé : pas de second événement, ni à l’aller ni au retour', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: { kind: 'train', title: 'Train · SNCF (aller)', returnTitle: 'Train · SNCF (retour)', startDate: '2027-03-12', endDate: '2027-03-19', startTime: '08:14', endTime: '17:02', address: '', reference: 'QX7R2M' },
+        expense: null,
+        tickets: [
+          { type: 'train', title: 'Aller', file: 'tickets/a.pdf', fileKind: 'pdf', day: '2027-03-12', time: '08:14' },
+          { type: 'train', title: 'Retour', file: 'tickets/r.pdf', fileKind: 'pdf', day: '2027-03-19', time: '17:02' },
+          // Une carte Wallet du même trajet, déjà datée : même règle.
+          { type: 'train', title: 'Carte', file: 'tickets/w.pkpass', fileKind: 'pkpass', startsAt: '2027-03-12T08:14:00.000Z' },
+          // Un autre jour : c'est un autre trajet, il a son événement.
+          { type: 'train', title: 'Excursion', file: 'tickets/e.pdf', fileKind: 'pdf', day: '2027-03-15', time: '09:30' },
+        ],
+      },
+      'me',
+    );
+    const tickets = result.ticketIds.map((id) => db.get('tickets', id)!);
+    expect(tickets.map((ticket) => Boolean(ticket.startsAt))).toEqual([true, true, true, true]);
+    expect(tickets.map((ticket) => Boolean(ticket.planEventId))).toEqual([false, false, false, true]);
+    // Aller, retour, et l'excursion.
+    expect(db.list('planEvents', (event) => event.tripId === 'trip-1')).toHaveLength(3);
+  });
+
   it('trajet aller-retour : deux événements, chacun à son heure', async () => {
     const result = await importBooking(
       'trip-1',

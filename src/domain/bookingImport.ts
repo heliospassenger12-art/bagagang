@@ -9,9 +9,24 @@
 import { isValidISODate, zonedWallTimeToUtc } from './dates';
 import { normalizeDestination, type Destination } from './destinations';
 import { getCurrency, toMinor } from './money';
-import type { CurrencyCode, ISODate } from './types';
+import type { CurrencyCode, ISODate, TicketType } from './types';
 
 export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'other';
+
+const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
+  lodging: 'hotel',
+  flight: 'flight',
+  train: 'train',
+  bus: 'bus',
+  boat: 'boat',
+  car: null,
+  other: null,
+};
+
+/** Sorte de billet qui va avec une réservation (aucune pour une voiture ou « autre »). */
+export function ticketTypeOfBooking(kind: BookingKind): TicketType | null {
+  return TICKET_TYPE_OF[kind];
+}
 
 export interface BookingDraft {
   kind: BookingKind;

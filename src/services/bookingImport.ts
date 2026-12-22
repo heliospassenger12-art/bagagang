@@ -3,7 +3,8 @@
  * a validé (logement ou trajet au planning, dépense, billets). Tout est PRIVÉ, comme ce que l'on crée
  * soi-même : la personne le partagera au groupe quand elle voudra. Rien n'est envoyé hors du téléphone.
  */
-import { bookingInstants, type BookingKind } from '@/domain/bookingImport';
+import { bookingInstants, ticketTypeOfBooking, type BookingKind } from '@/domain/bookingImport';
+import { zonedDayOf } from '@/domain/dates';
 import type { CurrencyCode, ExpenseCategory, ID, ISODate, PlanEventType } from '@/domain/types';
 
 import { requireTripMember } from './guards';
@@ -12,6 +13,12 @@ import { deleteFile } from './files';
 import { geocodeAddress } from './places';
 import { createPlanEvent, updatePlanEvent } from './planning';
 import { createTicket, type TicketInput } from './tickets';
+
+/** Billet de l'import, avec le jour et l'heure LUS dans le document quand il y en a (heure du lieu). */
+export interface ImportTicketInput extends TicketInput {
+  day?: ISODate | null;
+  time?: string | null;
+}
 
 export interface BookingImportInput {
   /** Logement ou trajet à mettre au planning (`null` : rien). */
@@ -33,7 +40,7 @@ export interface BookingImportInput {
   /** Prix payé : dépense perso (privée), hors comptes du groupe tant qu'on ne la partage pas. */
   expense: { title: string; amountMinor: number; currency: CurrencyCode; date: ISODate } | null;
   /** Billets déjà copiés dans l'app (dossier `tickets`). */
-  tickets: TicketInput[];
+  tickets: ImportTicketInput[];
 }
 
 export interface BookingImportResult {
@@ -138,8 +145,21 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
     result.expenseId = created?.id ?? null;
   }
 
-  for (const ticket of input.tickets) {
-    const created = await attempt(() => createTicket(tripId, ticket, actorId, { addToPlanning: Boolean(ticket.startsAt) }));
+  for (const { day, time, ...fields } of input.tickets) {
+    // Jour ET heure lus dans le document (texte d'un PDF) : le billet est daté, à l'heure du lieu du voyage.
+    const read =
+      !fields.startsAt && day && time ? bookingInstants({ startDate: day, endDate: null, startTime: time, endTime: null }, trip.timezone) : null;
+    const ticket: TicketInput = read ? { ...fields, startsAt: read.startsAt, timezone: trip.timezone } : fields;
+    // Un billet daté va au planning, sauf si la réservation importée y est déjà pour lui
+    // (même sorte, même jour : c'est le même logement ou le même trajet, pas un second événement).
+    const ticketDay = ticket.startsAt ? zonedDayOf(ticket.startsAt, ticket.timezone ?? trip.timezone) : null;
+    const covered = Boolean(
+      event &&
+        ticketDay &&
+        ticketTypeOfBooking(event.kind) === ticket.type &&
+        ((result.eventId && ticketDay === event.startDate) || (result.returnEventId && ticketDay === event.endDate)),
+    );
+    const created = await attempt(() => createTicket(tripId, ticket, actorId, { addToPlanning: Boolean(ticket.startsAt) && !covered }));
     if (created) result.ticketIds.push(created.id);
     else if (ticket.file) await deleteFile(ticket.file);
   }

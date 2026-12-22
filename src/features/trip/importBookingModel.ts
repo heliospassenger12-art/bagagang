@@ -10,9 +10,8 @@ import { formatMoney, parseAmountInput } from '@/domain/money';
 import type { CurrencyCode, ISODate } from '@/domain/types';
 import type { TicketDetection } from '@/features/tickets/ticketModel';
 import { t } from '@/i18n';
-import type { BookingImportInput } from '@/services/bookingImport';
+import type { BookingImportInput, ImportTicketInput } from '@/services/bookingImport';
 import type { PickedDocument } from '@/services/documents';
-import type { TicketInput } from '@/services/tickets';
 
 import type { TripFormValues } from './tripFormModel';
 
@@ -104,7 +103,7 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
   return patch;
 }
 
-export function ticketInput({ document, detection }: PendingTicket): TicketInput {
+export function ticketInput({ document, detection }: PendingTicket): ImportTicketInput {
   return {
     type: detection.type,
     title: detection.title.trim() || t(`tickets.types.${detection.type}`),
@@ -113,6 +112,8 @@ export function ticketInput({ document, detection }: PendingTicket): TicketInput
     fileName: document.fileName,
     barcode: detection.barcode,
     startsAt: detection.startsAt,
+    day: detection.day,
+    time: detection.time,
     location: detection.location,
     reference: detection.reference,
     seat: detection.seat,

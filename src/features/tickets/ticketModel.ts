@@ -3,7 +3,7 @@
  * ce qu'un code-barres, le texte d'un PDF ou un nom de fichier nous apprend).
  * Testées dans ticketModel.test.ts.
  */
-import { parseBooking, type BookingKind } from '@/domain/bookingImport';
+import { parseBooking, ticketTypeOfBooking } from '@/domain/bookingImport';
 import type { PdfTextFailure } from '@/domain/pdfText';
 import { bcbpDate, guessTicketType, parseBCBP, suggestTicketTitle } from '@/domain/tickets';
 import type { ISODate, ISODateTime, Ticket, TicketBarcode, TicketFileKind, TicketType } from '@/domain/types';
@@ -151,16 +151,6 @@ export interface PdfRead {
   failure: PdfTextFailure | null;
 }
 
-const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
-  lodging: 'hotel',
-  flight: 'flight',
-  train: 'train',
-  bus: 'bus',
-  boat: 'boat',
-  car: null,
-  other: null,
-};
-
 /**
  * PDF importé. Avec son texte (`read`), on reprend ce qui y est ÉCRIT : sorte de billet, jour,
  * heure, adresse, référence (même lecture que « Importer une réservation »). Sans texte (scan,
@@ -172,7 +162,7 @@ export function detectFromPdf(fileName: string, read: PdfRead | null = null, tod
   if (read.failure === 'protected') return { ...base, source: 'pdfLocked' };
   if (read.failure || !read.text.trim()) return { ...base, source: 'pdfScan' };
   const booking = parseBooking(read.text, today);
-  const type = TICKET_TYPE_OF[booking.kind];
+  const type = ticketTypeOfBooking(booking.kind);
   if (!type && !booking.startDate && !booking.address && !booking.reference) return base;
   return {
     ...base,
