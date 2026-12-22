@@ -39,6 +39,7 @@ le programme n'ajoute jamais un lieu qui y figure déjà.
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
 - Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
   Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.
+- Lot 8 (Cologne, Düsseldorf, Dresde, Salzbourg, Innsbruck, Bruges, Anvers, Rotterdam, Luxembourg, Lucerne) : fait le 22 décembre 2026. Düsseldorf : 5 lieux seulement (les tours de télévision, comme la Rheinturm, ne sont pas reconnues par le programme). 13 faux lieux écartés à la relecture (pont effondré, patinoire disparue, tours de bureaux…).
 - Lot 7 (Grenade, Bilbao, Cordoue, Saint-Sébastien, Alicante, Lanzarote, Fuerteventura, Minorque, Sardaigne, Malte) : fait le 22 décembre 2026. Alicante : 3 lieux seulement. Lanzarote et Fuerteventura : `bounds` pour ne pas mélanger les deux îles.
 - Lot 6 (Bordeaux, Strasbourg, Toulouse, Bologne, Turin, Vérone, Côte amalfitaine, Palerme) : fait le 22 décembre 2026. Cinque Terre : un seul lieu sûr, non publiée.
 - Lot 5 (Santorin, Mykonos, Ibiza, Tenerife, Grande Canarie, Crète, Rhodes, Corfou, Madère, Algarve) : fait le 22 décembre 2026.

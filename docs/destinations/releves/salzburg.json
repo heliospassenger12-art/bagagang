@@ -212,8 +212,9 @@
   {
    "qid": "Q220080",
    "name": "Zoo de Salzbourg",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],

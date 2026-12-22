@@ -1,0 +1,341 @@
+{
+ "key": "lucerne",
+ "name": "Lucerne",
+ "aliases": [
+  "lucerne",
+  "luzern"
+ ],
+ "tz": "Europe/Zurich",
+ "center": [
+  47.05,
+  8.3
+ ],
+ "wikidata": "Q4191",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q25225",
+   "name": "Kapellbrücke",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.05172,
+   "lon": 8.30763,
+   "langs": 32,
+   "stars": 3,
+   "type": "pont historique | kapellbrücke",
+   "wikidataDescription": "pont historique en bois sur la Reuss dans la ville de Lucerne, Suisse",
+   "frwiki": "Kapellbrücke",
+   "image": "Kapellbrücke Dawn.jpg",
+   "description": "Le pont dit Kapellbrücke (plus connu en français sous le nom de « pont de Lucerne ») est un pont de bois et une attraction touristique majeure de la ville de Lucerne en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q688214",
+   "name": "Lion de Lucerne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.05833,
+   "lon": 8.31056,
+   "langs": 24,
+   "stars": 2,
+   "type": "monument | lion de lucerne",
+   "wikidataDescription": "monument dans la ville de Lucerne, Suisse",
+   "frwiki": "Lion de Lucerne",
+   "image": "Lion Monument.jpg",
+   "description": "Le Lion de Lucerne (en allemand : Löwendenkmal) est une sculpture située à Lucerne, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16940",
+   "name": "Rotsee",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.07014,
+   "lon": 8.3147,
+   "langs": 16,
+   "stars": 2,
+   "type": "lac suisse | rotsee",
+   "wikidataDescription": "lac suisse",
+   "frwiki": "Rotsee",
+   "image": "Rotsee.jpg",
+   "description": "Le Rotsee (parfois écrit Rootsee) est un lac naturel de Suisse, situé dans le canton de Lucerne. De forme rectangulaire, il mesure environ 2,5 kilomètres de long pour 250 mètres de large.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q675515",
+   "name": "Église des Jésuites de Lucerne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 47.05065,
+   "lon": 8.30515,
+   "langs": 15,
+   "stars": 2,
+   "type": "église suisse | église des jésuites de lucerne",
+   "wikidataDescription": "église suisse",
+   "frwiki": "Église des Jésuites de Lucerne",
+   "image": "Luzern Jesuitenkirche.jpg",
+   "description": "L'ancienne église des Jésuites (Jesuitenkirche) ou église Saint-François-Xavier est une église catholique baroque, sise dans la vieille ville de Lucerne en Suisse alémanique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q670595",
+   "name": "Musée suisse des transports",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.05278,
+   "lon": 8.33583,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée suisse | musée suisse des transports",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Musée suisse des transports",
+   "image": "Verkehrshaus4.jpg",
+   "description": "Le Musée suisse des Transports à Lucerne est non seulement un musée des transports et de la communication éclectique, mais également le musée le plus visité de Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q680284",
+   "name": "Spreuerbrücke",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.0519,
+   "lon": 8.30174,
+   "langs": 9,
+   "stars": 2,
+   "type": "pont couvert | spreuerbrücke",
+   "wikidataDescription": "pont couvert en bois sur la Reuss dans la ville de Lucerne, Suisse",
+   "frwiki": "Spreuerbrücke",
+   "image": "Spreuerbruecke Delsener.jpg",
+   "description": "Le Spreuerbrücke est un pont couvert en bois de la ville de Lucerne (Suisse) datant de 1408. Il est nommé aussi « Pont de la Danse des Morts » par ses 67 panneaux de Kaspar Meglinger (1626-1635) qui en font partie intégrante.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q665311",
+   "name": "Palais de la culture et des congrès de Lucerne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.0506,
+   "lon": 8.31212,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | palais de la culture et des congrès de lucerne",
+   "wikidataDescription": "musée en Suisse",
+   "frwiki": "Palais de la culture et des congrès de Lucerne",
+   "image": "Luzern asv2022-10 Kultur- und Kongresszentrum.jpg",
+   "description": "Le palais de la culture et des congrès (en allemand : Kultur- und Kongresszentrum Luzern, abrégé en KKL) est un édifice culturel multifonctionnel, construit à Lucerne selon les plans de Jean Nouvel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q895178",
+   "name": "Panorama Bourbaki",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.05705,
+   "lon": 8.31127,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée suisse | panorama bourbaki",
+   "wikidataDescription": "musée suisse",
+   "frwiki": "Panorama Bourbaki",
+   "image": "Bourbaki Panorama.jpg",
+   "description": "Le Panorama Bourbaki est une peinture cylindrique de 10 mètres de haut sur 35,6 mètres de diamètre (112 mètres de développement), conservée dans un musée consacré à Lucerne en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q691880",
+   "name": "Château de Meggenhorn",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 47.03526,
+   "lon": 8.3562,
+   "langs": 6,
+   "stars": 2,
+   "type": "château suisse | château de meggenhorn",
+   "wikidataDescription": "château suisse",
+   "frwiki": "Château de Meggenhorn",
+   "image": "Schloss Meggenhorn.jpg",
+   "description": "Le château de Meggenhorn, appelé en allemand Schloss Meggenhorn, est un château situé sur le territoire de la commune lucernoise de Meggen, en Suisse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18221786",
+   "name": "Musée Richard-Wagner",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 47.04118,
+   "lon": 8.32814,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée | musée richard-wagner",
+   "wikidataDescription": "musée à Lucerne consacré au compositeur Richard Wagner",
+   "frwiki": "Musée Richard-Wagner (Lucerne)",
+   "image": "Tribschen-Wagner-Museum-Klavier-Raum.jpg",
+   "description": "Le musée Richard-Wagner, appelé en allemand Richard Wagner Museum, est un musée consacré au compositeur Richard Wagner et situé dans la ville suisse de Lucerne.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q4225",
+   "name": "Emmen",
+   "langs": 46,
+   "why": "type non retenu (commune suisse du canton de lucerne | emmen)"
+  },
+  {
+   "qid": "Q14571",
+   "name": "Kriens",
+   "langs": 44,
+   "why": "type non retenu (commune suisse du canton de lucerne | kriens)"
+  },
+  {
+   "qid": "Q14566",
+   "name": "Ebikon",
+   "langs": 37,
+   "why": "type non retenu (commune suisse du canton de lucerne | ebikon)"
+  },
+  {
+   "qid": "Q14570",
+   "name": "Horw",
+   "langs": 36,
+   "why": "type non retenu (commune suisse du canton de lucerne | horw)"
+  },
+  {
+   "qid": "Q14563",
+   "name": "Adligenswil",
+   "langs": 34,
+   "why": "type non retenu (commune suisse du canton de lucerne | adligenswil)"
+  },
+  {
+   "qid": "Q570969",
+   "name": "Hergiswil",
+   "langs": 33,
+   "why": "type non retenu (commune suisse | hergiswil)"
+  },
+  {
+   "qid": "Q7083",
+   "name": "Rothenburg",
+   "langs": 30,
+   "why": "type non retenu (commune suisse du canton de lucerne | rothenburg)"
+  },
+  {
+   "qid": "Q7098",
+   "name": "Buchrain",
+   "langs": 28,
+   "why": "type non retenu (commune suisse du canton de lucerne | buchrain)"
+  },
+  {
+   "qid": "Q14573",
+   "name": "Meggen",
+   "langs": 28,
+   "why": "type non retenu (commune suisse du canton de lucerne | meggen)"
+  },
+  {
+   "qid": "Q14565",
+   "name": "Dierikon",
+   "langs": 26,
+   "why": "type non retenu (commune suisse du canton de lucerne | dierikon)"
+  },
+  {
+   "qid": "Q688652",
+   "name": "Littau",
+   "langs": 20,
+   "why": "type non retenu (ancienne commune de suisse | littau)"
+  },
+  {
+   "qid": "Q1670385",
+   "name": "Arrondissement électoral de Lucerne-ville",
+   "langs": 13,
+   "why": "type non retenu (district suisse | arrondissement électoral de lucerne-ville)"
+  },
+  {
+   "qid": "Q115854",
+   "name": "Festival de Lucerne",
+   "langs": 13,
+   "why": "type non retenu (festival de musique | festival de lucerne)"
+  },
+  {
+   "qid": "Q665447",
+   "name": "Église Saint-Léger de Lucerne",
+   "langs": 12,
+   "why": "doublon de Lion de Lucerne"
+  },
+  {
+   "qid": "Q665288",
+   "name": "Manoir de Tribschen",
+   "langs": 11,
+   "why": "type non retenu (manoir suisse | manoir de tribschen)"
+  },
+  {
+   "qid": "Q455450",
+   "name": "Gare de Lucerne",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire suisse | gare de lucerne)"
+  },
+  {
+   "qid": "Q339625",
+   "name": "Glasi Hergiswil",
+   "langs": 8,
+   "why": "type non retenu (verrerie industrielle | glasi hergiswil)"
+  },
+  {
+   "qid": "Q664028",
+   "name": "Haute École de Lucerne",
+   "langs": 8,
+   "why": "type non retenu (haute école de lucerne)"
+  },
+  {
+   "qid": "Q2301859",
+   "name": "Tunnel du Sonnenberg",
+   "langs": 7,
+   "why": "type non retenu (tunnel du sonnenberg)"
+  },
+  {
+   "qid": "Q1756878",
+   "name": "Banque cantonale de Lucerne",
+   "langs": 7,
+   "why": "type non retenu (banque suisse | banque cantonale de lucerne)"
+  },
+  {
+   "qid": "Q1170117",
+   "name": "Base aérienne d'Emmen",
+   "langs": 7,
+   "why": "type non retenu (aéroport suisse | base aérienne d'emmen)"
+  }
+ ]
+}

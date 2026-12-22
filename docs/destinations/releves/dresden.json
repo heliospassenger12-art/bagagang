@@ -286,26 +286,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1044279",
-   "name": "Pont Carola",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 51.05456,
-   "lon": 13.74703,
-   "langs": 9,
-   "stars": 2,
-   "type": "pont | pont carola",
-   "wikidataDescription": "pont sur l'Elbe à Dresde, Saxe, Allemagne",
-   "frwiki": "Pont Carola",
-   "image": "Dresden Altstadt elbaufwärts Brücken.jpg",
-   "description": "Le pont Carola – en allemand Carolabrücke – est un pont routier et ferroviaire allemand franchissant l'Elbe à Dresde, en Saxe. Le côté qui permet le passage du tramway de Dresde s'est effondré dans le fleuve dans la nuit du 10 au 11 septembre 2024.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q473848",
    "name": "Porzellansammlung",
    "kind": "museum",
@@ -327,8 +307,9 @@
   {
    "qid": "Q220024",
    "name": "Zoo de Dresde",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -533,6 +514,12 @@
    "name": "Hôtel Taschenbergpalais",
    "langs": 9,
    "why": "type non retenu (hôtel taschenbergpalais)"
+  },
+  {
+   "qid": "Q1044279",
+   "name": "Pont Carola",
+   "langs": 9,
+   "why": "relu à la main : effondré en 2024"
   },
   {
    "qid": "Q571773",

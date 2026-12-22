@@ -251,10 +251,10 @@
   {
    "qid": "Q2677140",
    "name": "Boudewijn Seapark",
-   "kind": "experience",
+   "kind": "themePark",
    "themes": [
-    "family",
-    "nature"
+    "funParks",
+    "family"
    ],
    "lat": 51.18333,
    "lon": 3.21222,

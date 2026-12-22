@@ -285,8 +285,9 @@
   {
    "qid": "Q529586",
    "name": "Zoo de Cologne",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],

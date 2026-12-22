@@ -1,0 +1,808 @@
+{
+ "key": "rotterdam",
+ "name": "Rotterdam",
+ "aliases": [
+  "rotterdam"
+ ],
+ "tz": "Europe/Amsterdam",
+ "center": [
+  51.9167,
+  4.4833
+ ],
+ "wikidata": "Q34370",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q330298",
+   "name": "Stade Feijenoord",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 51.89389,
+   "lon": 4.52325,
+   "langs": 45,
+   "stars": 3,
+   "type": "stade de football | stade feijenoord",
+   "wikidataDescription": "stade de football situé à Rotterdam, Pays-Bas",
+   "frwiki": "Stade Feijenoord",
+   "image": "Rotterdam feyenoord stadion 1.jpg",
+   "description": "Le stade Feijenoord, ou Stadion Feijenoord en néerlandais, communément appelé De Kuip (« La Bassine » ou « La Baignoire »), est un stade de football situé au sud de Rotterdam dans le quartier d'IJsselmonde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q679527",
+   "name": "Musée Boijmans Van Beuningen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.91444,
+   "lon": 4.47306,
+   "langs": 30,
+   "stars": 3,
+   "type": "musée d'art | musée boijmans van beuningen",
+   "wikidataDescription": "musée d'art à Rotterdam",
+   "frwiki": "Musée Boijmans Van Beuningen",
+   "image": "Museum Boijmans Van Beuningen, Rotterdam, Zuid-Holland.jpg",
+   "description": "Le musée Boijmans Van Beuningen est le musée de peinture et beaux-arts de Rotterdam, dans la province néerlandaise de Hollande-Méridionale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1348188",
+   "name": "Pont Érasme",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.90864,
+   "lon": 4.48654,
+   "langs": 26,
+   "stars": 2,
+   "type": "pont érasme",
+   "wikidataDescription": "",
+   "frwiki": "Pont Érasme",
+   "image": "Erasmusbrug Rotterdam 2015.jpg",
+   "description": "Le pont Érasme (en néerlandais : Erasmusbrug) est un pont à haubans, situé dans la commune néerlandaise de Rotterdam, dans la province de Hollande-Méridionale. Il relie la rive nord et la rive sud de la nouvelle Meuse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q969215",
+   "name": "Euromast",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.90547,
+   "lon": 4.46665,
+   "langs": 23,
+   "stars": 2,
+   "type": "tour | euromast",
+   "wikidataDescription": "tour située dans la ville de Rotterdam",
+   "frwiki": "Euromast",
+   "image": "Rotterdam euromast.jpg",
+   "description": "L'Euromast est une tour de Rotterdam, située dans le quartier Scheepvaart, lui-même situé dans l'arrondissement de Rotterdam-Centre. Haute de 185 mètres, elle est la plus haute tour des Pays-Bas ouverte au public.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1586277",
+   "name": "Mosquée Mevalan de Rotterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.92119,
+   "lon": 4.44172,
+   "langs": 15,
+   "stars": 2,
+   "type": "mosquée mevalan de rotterdam",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée Mevalan de Rotterdam",
+   "image": "Mevlana Moskee Rotterdam.jpg",
+   "description": "La mosquée Mevalan est un édifice religieux destiné au culte musulman, situé à Rotterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18775796",
+   "name": "Zoo de Rotterdam",
+   "kind": "zoo",
+   "themes": [
+    "funParks",
+    "family",
+    "nature"
+   ],
+   "lat": 51.92694,
+   "lon": 4.45333,
+   "langs": 15,
+   "stars": 2,
+   "type": "parc zoologique et botanique néerlandais | zoo de rotterdam",
+   "wikidataDescription": "parc zoologique et botanique néerlandais",
+   "frwiki": "Zoo de Rotterdam",
+   "image": "Blijdorp entree.jpg",
+   "description": "Le zoo de Rotterdam (en néerlandais : Diergaarde Blijdorp, du nom complet officiel ; Stichting Koninklijke Rotterdamse Diergaarde ; signifiant « Fondation du zoo royal rotterdamois »), est un parc zoologique situé dans la partie nord-ouest de la ville…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q922407",
+   "name": "Église Saint-Laurent de Rotterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.92139,
+   "lon": 4.485,
+   "langs": 11,
+   "stars": 2,
+   "type": "église néerlandaise | église saint-laurent de rotterdam",
+   "wikidataDescription": "église néerlandaise",
+   "frwiki": "Église Saint-Laurent de Rotterdam",
+   "image": "GraphyArchy - Wiki00008.jpg",
+   "description": "L'église Saint-Laurent ou la grande église (en néerlandais : Grote of Sint-Laurenskerk, littéralement « église grande ou Saint-Laurent ») est une église protestante située dans l'arrondissement Rotterdam-Centre de la ville de Rotterdam aux Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1573958",
+   "name": "Cathédrale Saint-Laurent-et-Sainte-Élisabeth de Rotterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.91438,
+   "lon": 4.4577,
+   "langs": 10,
+   "stars": 2,
+   "type": "église néerlandaise | cathédrale saint-laurent-et-sainte-élisabeth de rotterdam",
+   "wikidataDescription": "église néerlandaise",
+   "frwiki": "Cathédrale Saint-Laurent-et-Sainte-Élisabeth de Rotterdam",
+   "image": "Rotterdam mathenesserlaan kathedraal.jpg",
+   "description": "La cathédrale Saint-Laurent-et-Sainte-Élisabeth est une église catholique romaine située au 305, Mathenesserlaan dans l'arrondissement centre de la ville de Rotterdam.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1416985",
+   "name": "Willemsbrug",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.91722,
+   "lon": 4.49556,
+   "langs": 10,
+   "stars": 2,
+   "type": "pont néerlandais | willemsbrug",
+   "wikidataDescription": "pont néerlandais",
+   "frwiki": "Willemsbrug (Rotterdam)",
+   "image": "Rotterdam willemsbrug.jpg",
+   "description": "Le Willemsbrug (en français, pont Guillaume), est un pont routier sur la nouvelle Meuse situé au nord du pont Érasme, dans le centre de Rotterdam aux Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3311591",
+   "name": "Musée d'histoire naturelle de Rotterdam",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.91056,
+   "lon": 4.47222,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée néerlandais | musée d'histoire naturelle de rotterdam",
+   "wikidataDescription": "musée néerlandais",
+   "frwiki": "Musée d'histoire naturelle de Rotterdam",
+   "image": "Rotterdam westzeedijk345.jpg",
+   "description": "Le musée d'histoire naturelle de Rotterdam (en néerlandais : Natuurhistorisch Museum Rotterdam, abrégé en NMR) est un musée d'histoire naturelle à Rotterdam fondé en 1927.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1368513",
+   "name": "Mosquée Essalamm de Rotterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.89861,
+   "lon": 4.51361,
+   "langs": 7,
+   "stars": 2,
+   "type": "mosquée essalamm de rotterdam",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée Essalamm de Rotterdam",
+   "image": "Essalam.jpg",
+   "description": "La mosquée Essalamm est un édifice religieux destiné au culte musulman, situé à Rotterdam, dans l'arrondissement de Feijenoord. Son dôme fait 25 mètres de hauteur et les minarets une hauteur de 50 mètres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q361792",
+   "name": "Institut d'architecture des Pays-Bas",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.91444,
+   "lon": 4.47083,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée néerlandais | institut d'architecture des pays-bas",
+   "wikidataDescription": "musée néerlandais (1988-2012)",
+   "frwiki": "Institut d'architecture des Pays-Bas",
+   "image": "Nederlands Architectuurinstituut (NAi).jpg",
+   "description": "L'Institut d'architecture des Pays-Bas (en néerlandais : Nederlands Architectuurinstituut, ou NAi) est un musée national consacré à l'architecture et l'urbanisme situé dans la ville de Rotterdam aux Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1872824",
+   "name": "Jardins et arboretum de Trompenburg",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.91917,
+   "lon": 4.51806,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc néerlandais | jardins et arboretum de trompenburg",
+   "wikidataDescription": "parc néerlandais",
+   "frwiki": "Jardins et arboretum de Trompenburg",
+   "image": "Arboretum Trompenburg PICT0340.jpg",
+   "description": "Les jardins et arboretum de Trompenburg se situent à Rotterdam, dans la province néerlandaise de Hollande-Méridionale. Ils forment le jardin botanique et arboretum de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1180002",
+   "name": "Koningshavenbrug",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.91337,
+   "lon": 4.49888,
+   "langs": 6,
+   "stars": 2,
+   "type": "pont néerlandais | koningshavenbrug",
+   "wikidataDescription": "pont néerlandais",
+   "frwiki": "Koningshavenbrug",
+   "image": "De Hef.jpg",
+   "description": "Le Koningshavenbrug (littéralement, en néerlandais : le pont du port du Roi), communément appelé De Hef est un ancien pont levant ferroviaire, situé sur le Koningshaven à Rotterdam, entre l'île Noordereiland et l'arrondissement Feijenoord.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q62088324",
+   "name": "Musée Chabot",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.91444,
+   "lon": 4.475,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée d'art | musée chabot",
+   "wikidataDescription": "musée d'art à Rotterdam",
+   "frwiki": "Musée Chabot",
+   "image": "Rotterdam museumpark11.jpg",
+   "description": "Le musée Chabot est un musée d'art logé dans une villa reconnue comme monument national, dans le parc des Musées à Rotterdam, entre le musée Boijmans Van Beuningen et l'Institut d'architecture des Pays-Bas.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2399655",
+   "name": "Parc des Musées",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.9125,
+   "lon": 4.47389,
+   "langs": 6,
+   "stars": 2,
+   "type": "parc néerlandais | parc des musées",
+   "wikidataDescription": "parc néerlandais",
+   "frwiki": "Parc des Musées",
+   "image": "Museumpark Rotterdam.jpg",
+   "description": "Le parc des Musées (en néerlandais : Museumpark) est un parc de Rotterdam, situé entre le musée Boijmans Van Beuningen, le Westersingel, le Westzeedijk et le complexe du centre médical Érasme, un centre hospitalier universitaire affilié à l'université…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q694",
+   "name": "Hollande-Méridionale",
+   "langs": 112,
+   "why": "type non retenu (province des pays-bas | hollande-méridionale)"
+  },
+  {
+   "qid": "Q50729731",
+   "name": "Concours Eurovision de la chanson 2021",
+   "langs": 67,
+   "why": "type non retenu (édition du concours eurovision de la chanson | concours euro)"
+  },
+  {
+   "qid": "Q204709",
+   "name": "Schiedam",
+   "langs": 61,
+   "why": "type non retenu (commune néerlandaise | schiedam)"
+  },
+  {
+   "qid": "Q30973589",
+   "name": "Concours Eurovision de la chanson 2020",
+   "langs": 59,
+   "why": "type non retenu (projet d'édition du concours eurovision de la chanson | conc)"
+  },
+  {
+   "qid": "Q714349",
+   "name": "Bombardement de Rotterdam",
+   "langs": 34,
+   "why": "type non retenu (bombardement allemand | bombardement de rotterdam)"
+  },
+  {
+   "qid": "Q656807",
+   "name": "Aéroport de Rotterdam-La Haye",
+   "langs": 33,
+   "why": "type non retenu (aéroport desservant rotterdam | aéroport de rotterdam-la hay)"
+  },
+  {
+   "qid": "Q299701",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 28,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q179426",
+   "name": "Rotterdam Ahoy",
+   "langs": 28,
+   "why": "type non retenu (salle omnisports et événementielle néerlandaise | rotterdam )"
+  },
+  {
+   "qid": "Q2328849",
+   "name": "Usine Van Nelle",
+   "langs": 27,
+   "why": "type non retenu (usine de style international | usine van nelle)"
+  },
+  {
+   "qid": "Q33489",
+   "name": "Organisation mondiale de la jeunesse espérantiste",
+   "langs": 26,
+   "why": "type non retenu (organisation espérantiste | organisation mondiale de la jeun)"
+  },
+  {
+   "qid": "Q21438194",
+   "name": "The Ocean Cleanup",
+   "langs": 23,
+   "why": "type non retenu (the ocean cleanup)"
+  },
+  {
+   "qid": "Q1624768",
+   "name": "Yssel hollandais",
+   "langs": 21,
+   "why": "type non retenu (rivière | yssel hollandais)"
+  },
+  {
+   "qid": "Q801388",
+   "name": "Gare centrale de Rotterdam",
+   "langs": 19,
+   "why": "type non retenu (principale gare ferroviaire de rotterdam | gare centrale de )"
+  },
+  {
+   "qid": "Q116694074",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 17,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q124361876",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 17,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q106695286",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 16,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q783945",
+   "name": "Diocèse de Rotterdam",
+   "langs": 16,
+   "why": "type non retenu (diocèse catholique | diocèse de rotterdam)"
+  },
+  {
+   "qid": "Q1653954",
+   "name": "IJsselmonde",
+   "langs": 15,
+   "why": "type non retenu (ijsselmonde)"
+  },
+  {
+   "qid": "Q3327230",
+   "name": "Markthal",
+   "langs": 15,
+   "why": "type non retenu (bâtiment résidentiel et marché couvert | markthal)"
+  },
+  {
+   "qid": "Q125836547",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 15,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q47227238",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q61472070",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q105438747",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q1668856",
+   "name": "Kunsthal",
+   "langs": 14,
+   "why": "type non retenu (centre d'expositions | kunsthal)"
+  },
+  {
+   "qid": "Q2039640",
+   "name": "Bolnes",
+   "langs": 14,
+   "why": "type non retenu (localité de la commune de ridderkerk | bolnes)"
+  },
+  {
+   "qid": "Q2143957",
+   "name": "Maastoren",
+   "langs": 14,
+   "why": "type non retenu (maastoren)"
+  },
+  {
+   "qid": "Q1184149",
+   "name": "Delfshaven",
+   "langs": 13,
+   "why": "type non retenu (ancienne commune néerlandaise | delfshaven)"
+  },
+  {
+   "qid": "Q3535031",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q84321364",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q674294",
+   "name": "Rotte",
+   "langs": 13,
+   "why": "type non retenu (rivière | rotte)"
+  },
+  {
+   "qid": "Q1429091",
+   "name": "Tramway de Rotterdam",
+   "langs": 12,
+   "why": "type non retenu (réseau de douze lignes | tramway de rotterdam)"
+  },
+  {
+   "qid": "Q2042754",
+   "name": "Wereldmuseum Rotterdam",
+   "langs": 12,
+   "why": "type non retenu (wereldmuseum rotterdam)"
+  },
+  {
+   "qid": "Q1184156",
+   "name": "Gebouw Delftse Poort",
+   "langs": 12,
+   "why": "type non retenu (complexe de gratte-ciels | gebouw delftse poort)"
+  },
+  {
+   "qid": "Q2401375",
+   "name": "The Red Apple",
+   "langs": 12,
+   "why": "type non retenu (the red apple)"
+  },
+  {
+   "qid": "Q137799948",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q15637428",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q18890126",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q22319897",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q7370661",
+   "name": "Gare de Rotterdam-Blaak",
+   "langs": 11,
+   "why": "type non retenu (gare ferroviaire néerlandaise | gare de rotterdam-blaak)"
+  },
+  {
+   "qid": "Q801405",
+   "name": "Gare de Schiedam-Centre",
+   "langs": 11,
+   "why": "type non retenu (station ferroviaire | gare de schiedam-centre)"
+  },
+  {
+   "qid": "Q827086",
+   "name": "Feijenoord",
+   "langs": 11,
+   "why": "type non retenu (feijenoord)"
+  },
+  {
+   "qid": "Q2510082",
+   "name": "Witte Huis",
+   "langs": 11,
+   "why": "type non retenu (immeuble historique de rotterdam | witte huis)"
+  },
+  {
+   "qid": "Q176278",
+   "name": "Montevideo",
+   "langs": 11,
+   "why": "relu à la main : tour d’habitation, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2502397",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 10,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q2289835",
+   "name": "Charlois",
+   "langs": 10,
+   "why": "type non retenu (quartier de rotterdam | charlois)"
+  },
+  {
+   "qid": "Q2741526",
+   "name": "De Rotterdam",
+   "langs": 10,
+   "why": "type non retenu (de rotterdam)"
+  },
+  {
+   "qid": "Q801382",
+   "name": "Gare de Rotterdam-Alexander",
+   "langs": 10,
+   "why": "type non retenu (gare de rotterdam | gare de rotterdam-alexander)"
+  },
+  {
+   "qid": "Q2522995",
+   "name": "Tour New Orleans",
+   "langs": 10,
+   "why": "relu à la main : tour d’habitation, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q828343",
+   "name": "World Port Center",
+   "langs": 9,
+   "why": "type non retenu (world port center)"
+  },
+  {
+   "qid": "Q2180366",
+   "name": "Tour du Millénaire",
+   "langs": 9,
+   "why": "relu à la main : tour de bureaux et d’hôtel, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q287440",
+   "name": "Tournoi de tennis de Rotterdam",
+   "langs": 8,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de rotterdam)"
+  },
+  {
+   "qid": "Q821997",
+   "name": "Stormvloedkering Hollandse IJssel",
+   "langs": 8,
+   "why": "type non retenu (stormvloedkering hollandse ijssel)"
+  },
+  {
+   "qid": "Q2729544",
+   "name": "Rotterdam-Centre",
+   "langs": 8,
+   "why": "type non retenu (quartier de rotterdam | rotterdam-centre)"
+  },
+  {
+   "qid": "Q2006465",
+   "name": "Marconiplein",
+   "langs": 8,
+   "why": "type non retenu (station du métro de rotterdam | marconiplein)"
+  },
+  {
+   "qid": "Q2199766",
+   "name": "Zuidplein",
+   "langs": 8,
+   "why": "type non retenu (station du métro de rotterdam | zuidplein)"
+  },
+  {
+   "qid": "Q2389241",
+   "name": "Overschie",
+   "langs": 8,
+   "why": "type non retenu (quartier de rotterdam | overschie)"
+  },
+  {
+   "qid": "Q6039407",
+   "name": "Institute for Housing and Urban Development Studies",
+   "langs": 8,
+   "why": "type non retenu (institute for housing and urban development studies)"
+  },
+  {
+   "qid": "Q18816267",
+   "name": "De Zalmhaven",
+   "langs": 8,
+   "why": "type non retenu (de zalmhaven)"
+  },
+  {
+   "qid": "Q937720",
+   "name": "Pont de Brienenoord",
+   "langs": 8,
+   "why": "relu à la main : pont d’autoroute"
+  },
+  {
+   "qid": "Q2533222",
+   "name": "Beurs",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | beurs)"
+  },
+  {
+   "qid": "Q5035276",
+   "name": "Capelsebrug",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | capelsebrug)"
+  },
+  {
+   "qid": "Q4914435",
+   "name": "Binnenhof",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | binnenhof)"
+  },
+  {
+   "qid": "Q2046118",
+   "name": "Graskruid",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | graskruid)"
+  },
+  {
+   "qid": "Q2018845",
+   "name": "Oosterflank",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | oosterflank)"
+  },
+  {
+   "qid": "Q2503376",
+   "name": "Kralingen-Crooswijk",
+   "langs": 7,
+   "why": "type non retenu (kralingen-crooswijk)"
+  },
+  {
+   "qid": "Q2044735",
+   "name": "Schiedam-Nieuwland",
+   "langs": 7,
+   "why": "type non retenu (station du métro de rotterdam | schiedam-nieuwland)"
+  },
+  {
+   "qid": "Q2240740",
+   "name": "IJsselmonde",
+   "langs": 7,
+   "why": "type non retenu (localité des pays-bas | ijsselmonde)"
+  },
+  {
+   "qid": "Q3136294",
+   "name": "Hillegersberg-Schiebroek",
+   "langs": 7,
+   "why": "type non retenu (arrondissement de rotterdam | hillegersberg-schiebroek)"
+  },
+  {
+   "qid": "Q1748087",
+   "name": "Kop van Zuid",
+   "langs": 7,
+   "why": "type non retenu (kop van zuid)"
+  },
+  {
+   "qid": "Q2553548",
+   "name": "Stormpolder",
+   "langs": 7,
+   "why": "type non retenu (ancienne commune néerlandaise | stormpolder)"
+  },
+  {
+   "qid": "Q1630988",
+   "name": "Hôtel New York",
+   "langs": 7,
+   "why": "type non retenu (hôtel new york)"
+  },
+  {
+   "qid": "Q1219934",
+   "name": "La Ville détruite",
+   "langs": 7,
+   "why": "type non retenu (sculpture d'ossip zadkine | la ville détruite)"
+  },
+  {
+   "qid": "Q2952320",
+   "name": "Eendrachtsplein",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | eendrachtsplein)"
+  },
+  {
+   "qid": "Q2928667",
+   "name": "Dijkzigt",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | dijkzigt)"
+  },
+  {
+   "qid": "Q2396147",
+   "name": "Coolhaven",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | coolhaven)"
+  },
+  {
+   "qid": "Q2787131",
+   "name": "Delfshaven",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | delfshaven)"
+  },
+  {
+   "qid": "Q2677611",
+   "name": "Oostplein",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | oostplein)"
+  },
+  {
+   "qid": "Q2038715",
+   "name": "Stadhuis",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | stadhuis)"
+  },
+  {
+   "qid": "Q2539018",
+   "name": "Kralingse Zoom",
+   "langs": 6,
+   "why": "type non retenu (station du métro de rotterdam | kralingse zoom)"
+  },
+  {
+   "qid": "Q2192843",
+   "name": "Leuvehaven",
+   "langs": 6,
+   "why": "type non retenu (station du métro léger de la haye/rotterdam | leuvehaven)"
+  }
+ ]
+}

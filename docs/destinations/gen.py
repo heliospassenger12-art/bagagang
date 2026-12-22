@@ -123,6 +123,19 @@ REJECTED_NAMES = {
     'Croke Park': 'stade',
     'Dalymount Park': 'stade',
     'Observatoire de Düsseldorf': 'détruit en 1943',
+    'Tour Arag': 'tour de bureaux, pas un lieu à visiter',
+    'Pont Carola': 'effondré en 2024',
+    "Observatoire d'Innsbruck": 'observatoire d’université, pas un lieu à visiter',
+    'AFAS Dome': 'salle de spectacles et de sport',
+    "Siège de la citadelle d'Anvers": 'siège militaire, pas un lieu',
+    "Palais de glace d'Anvers": 'patinoire disparue',
+    'Vélodrome du Garden City': 'vélodrome disparu',
+    'Montevideo': 'tour d’habitation, pas un lieu à visiter',
+    'Tour New Orleans': 'tour d’habitation, pas un lieu à visiter',
+    'Tour du Millénaire': 'tour de bureaux et d’hôtel, pas un lieu à visiter',
+    'Pont de Brienenoord': 'pont d’autoroute',
+    "Abbaye d'Altmünster": 'abbaye disparue',
+    'Villa Louvigny': 'bâtiment administratif, pas un lieu à visiter',
 }
 
 THEMES = {

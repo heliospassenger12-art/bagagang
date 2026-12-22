@@ -1,0 +1,780 @@
+{
+ "key": "luxembourg",
+ "name": "Luxembourg",
+ "aliases": [
+  "luxembourg"
+ ],
+ "tz": "Europe/Luxembourg",
+ "center": [
+  49.6116,
+  6.1338
+ ],
+ "wikidata": "Q1842",
+ "radiusKm": 5,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q1348719",
+   "name": "Cathédrale Notre-Dame de Luxembourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 49.60964,
+   "lon": 6.13131,
+   "langs": 24,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale notre-dame de luxembourg",
+   "wikidataDescription": "édifice religieux à Luxembourg",
+   "frwiki": "Cathédrale Notre-Dame de Luxembourg",
+   "image": "Luxembourg City Eurotrip (133169443).jpeg",
+   "description": "La cathédrale Notre-Dame de Luxembourg (en allemand Kathedrale unserer lieben Frau in Luxemburg, en luxembourgeois Kathedral Notre-Dame vu Lëtzebuerg), est un édifice religieux catholique sis à Luxembourg-Ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q585990",
+   "name": "Fort Thüngen",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.616,
+   "lon": 6.13819,
+   "langs": 21,
+   "stars": 2,
+   "type": "édifice du 18e siècle | fort thüngen",
+   "wikidataDescription": "édifice du 18e siècle au Luxembourg",
+   "frwiki": "Fort Thüngen",
+   "image": "Fuerte Thüngen, ciudad de Luxemburgo, Luxemburgo, 2023-12-16, DD 148.jpg",
+   "description": "Le fort Thüngen est un édifice militaire du Luxembourg situé au parc Dräi Eechelen (mots luxembourgeois ; en allemand : Drei Eicheln, en français Trois Glands). Il fait partie des fortifications de la ville de Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1205254",
+   "name": "Palais grand-ducal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.61089,
+   "lon": 6.13283,
+   "langs": 21,
+   "stars": 2,
+   "type": "résidence officielle du grand-duc de luxembourg | palais grand-ducal",
+   "wikidataDescription": "résidence officielle du Grand-duc de Luxembourg",
+   "frwiki": "Palais grand-ducal",
+   "image": "Palacio Gran Ducal de Luxemburgo.jpg",
+   "description": "Le palais grand-ducal de la ville de Luxembourg est un édifice style Renaissance du XVIe siècle et la résidence en ville du grand-duc, chef d'État du Luxembourg depuis 1890. Il se trouve au centre de la vieille ville, non loin de la place Guillaume II.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q365643",
+   "name": "Pont Adolphe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.60826,
+   "lon": 6.12688,
+   "langs": 18,
+   "stars": 2,
+   "type": "pont adolphe",
+   "wikidataDescription": "",
+   "frwiki": "Pont Adolphe",
+   "image": "Adolphe Bridge post 2017 renovation works - 7 August 2018.jpg",
+   "description": "Le pont Adolphe (luxembourgeois : Adolphe-Bréck ou Nei Bréck, allemand : Adolphe-Brücke) est situé à Luxembourg-Ville, dans le sud du Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2585886",
+   "name": "Nationalmusée um Fëschmaart",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 49.61194,
+   "lon": 6.13306,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée d'archéologie | nationalmusée um fëschmaart",
+   "wikidataDescription": "musée d'archéologie, histoire, arts décoratifs et beaux-arts en Luxembourg Ville",
+   "frwiki": "Nationalmusée um Fëschmaart",
+   "image": "Luxembourg, MNAHA 2023 (101).jpg",
+   "description": "Le Nationalmusée um Fëschmaart (Musée national d'archéologie, d'histoire et d'art, en luxembourgeois : Nationalmusée fir Archeologie, Geschicht a Konscht, en allemand : Nationalmuseum für Archäologie, Geschichte und Kunst et abrégé MNAHA), est un musée…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1552790",
+   "name": "Luxembourg American Cemetery and Memorial",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.61222,
+   "lon": 6.18528,
+   "langs": 15,
+   "stars": 2,
+   "type": "luxembourg american cemetery and memorial",
+   "wikidataDescription": "",
+   "frwiki": "Luxembourg American Cemetery and Memorial",
+   "image": "Luxembourg American Cemetery.jpg",
+   "description": "Le cimetière américain de Luxembourg (en anglais : Luxembourg American Cemetery and Memorial) est un cimetière militaire américain situé à Luxembourg-Hamm. Il est administré par l'American Battle Monuments Commission.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1955758",
+   "name": "Musée d'Art moderne Grand-Duc Jean",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 49.6171,
+   "lon": 6.1399,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée d'art moderne | musée d'art moderne grand-duc jean",
+   "wikidataDescription": "musée d'art moderne situé à Luxembourg-Ville, Luxembourg",
+   "frwiki": "Musée d'Art moderne Grand-Duc Jean",
+   "image": "Drei Eicheln mit Mudammuseum.jpg",
+   "description": "Le musée d’Art moderne Grand-Duc Jean (forme abrégée : Mudam) est un musée luxembourgeois consacré aux arts modernes, situé dans le quartier du Kirchberg, à Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q359860",
+   "name": "Pont Grande-Duchesse Charlotte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.61778,
+   "lon": 6.13083,
+   "langs": 13,
+   "stars": 2,
+   "type": "pont | pont grande-duchesse charlotte",
+   "wikidataDescription": "pont au Luxembourg",
+   "frwiki": "Pont Grande-Duchesse Charlotte",
+   "image": "Luxembourg, Pont G-D Charlotte (1a).jpg",
+   "description": "Le pont Grande-Duchesse Charlotte (en luxembourgeois Groussherzogin-Charlotte-Bréck, en allemand Großherzogin-Charlotte-Brücke) est situé à Luxembourg-Ville, dans le sud du Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q334068",
+   "name": "Abbaye de Neimënster",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 49.60952,
+   "lon": 6.13588,
+   "langs": 9,
+   "stars": 2,
+   "type": "abbaye de neimënster",
+   "wikidataDescription": "",
+   "frwiki": "Abbaye de Neimënster",
+   "image": "Abadía Neumünster, ciudad de Luxemburgo, Luxemburgo, 2023-12-16, DD 66-68 HDR.jpg",
+   "description": "L'abbaye de Neumünster, officiellement dénommée abbaye de Neimënster depuis 2014, est un ancien monastère de moines bénédictins sis dans le quartier de Grund à Luxembourg, au Grand-Duché de Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3246798",
+   "name": "Église des Saints-Apôtres-Pierre-et-Paul de Luxembourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 49.61417,
+   "lon": 6.11917,
+   "langs": 9,
+   "stars": 2,
+   "type": "église luxembourgeoise | église des saints-apôtres-pierre-et-paul de luxembourg",
+   "wikidataDescription": "église luxembourgeoise à Luxembourg",
+   "frwiki": "Église des Saints-Apôtres-Pierre-et-Paul de Luxembourg",
+   "image": "Luxembourg Russian Orthodox Church 02.jpg",
+   "description": "L'église des Saints-Apôtres-Pierre-et-Paul est la première église orthodoxe russe au Luxembourg. Elle est sous la juridiction du diocèse d'Europe occidentale de l'Église orthodoxe russe hors frontières et est située rue Jean-Pierre Probst, à Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2375191",
+   "name": "Synagogue de Luxembourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 49.60972,
+   "lon": 6.12166,
+   "langs": 8,
+   "stars": 2,
+   "type": "bâtiment religieux | synagogue de luxembourg",
+   "wikidataDescription": "bâtiment religieux à Luxembourg",
+   "frwiki": "Synagogue de Luxembourg",
+   "image": "Luxembourg City Synagogue 01a.jpg",
+   "description": "La synagogue de Luxembourg est un monument religieux de la capitale du Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1414793",
+   "name": "Place d'Armes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.61111,
+   "lon": 6.12889,
+   "langs": 7,
+   "stars": 2,
+   "type": "place de luxembourg | place d'armes",
+   "wikidataDescription": "place de Luxembourg",
+   "frwiki": "Place d'Armes (Luxembourg)",
+   "image": "Place d'Armes Luxembourg.jpg",
+   "description": "La place d'Armes (luxembourgeois : Plëss ou Plëss d'Arem) est une place dans la ville de Luxembourg, la capitale du Grand-Duché de Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2970684",
+   "name": "Château de Septfontaines",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.6257,
+   "lon": 6.10507,
+   "langs": 6,
+   "stars": 2,
+   "type": "château de septfontaines",
+   "wikidataDescription": "",
+   "frwiki": "Château de Septfontaines (Luxembourg)",
+   "image": "Septfontaines Rollingergrund.JPG",
+   "description": "Le château de Septfontaines, situé au cœur de la ville de Luxembourg, est l'ancienne résidence seigneuriale des frères Boch érigée au XVIIIe siècle. Elle faisait partie du site de la manufacture de porcelaine Villeroy & Boch.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15107302",
+   "name": "Musée Dräi Eechelen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 49.61652,
+   "lon": 6.13917,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée | musée dräi eechelen",
+   "wikidataDescription": "musée à Luxembourg",
+   "frwiki": "Musée Dräi Eechelen",
+   "image": "Fort Thüngen - Musée Dräi Eechelen 2017-04.jpg",
+   "description": "Le musée Dräi Eechelen (soit en traduction littérale depuis le luxembourgeois : Musée des trois glands) est un musée situé dans le quartier Kirchberg de Luxembourg-Ville, Luxembourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q359872",
+   "name": "Place Guillaume II",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 49.61083,
+   "lon": 6.13028,
+   "langs": 6,
+   "stars": 2,
+   "type": "place de luxembourg | place guillaume ii",
+   "wikidataDescription": "place de Luxembourg, Luxembourg",
+   "frwiki": "Place Guillaume II",
+   "image": "Luxembourg pl Guillaume Knuedler vers rue Reine 01.jpg",
+   "description": "La place Guillaume II (luxembourgeois : Knuedler) est une place centrale dans la ville de Luxembourg.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q4951",
+   "name": "Cour de justice de l'Union européenne",
+   "langs": 66,
+   "why": "type non retenu (institution judiciaire de l'union européenne | cour de justi)"
+  },
+  {
+   "qid": "Q192247",
+   "name": "Banque européenne d'investissement",
+   "langs": 60,
+   "why": "type non retenu (institution financière de l'union européenne | banque europé)"
+  },
+  {
+   "qid": "Q1518827",
+   "name": "Cour de justice",
+   "langs": 39,
+   "why": "type non retenu (cour de justice | cour de justice)"
+  },
+  {
+   "qid": "Q921321",
+   "name": "Hesperange",
+   "langs": 35,
+   "why": "type non retenu (commune luxembourgeoise du canton de luxembourg | hesperange)"
+  },
+  {
+   "qid": "Q5413070",
+   "name": "Parquet européen",
+   "langs": 34,
+   "why": "type non retenu (agence de l'union européenne | parquet européen)"
+  },
+  {
+   "qid": "Q986400",
+   "name": "Strassen",
+   "langs": 33,
+   "why": "type non retenu (commune luxembourgeoise du canton de luxembourg | strassen)"
+  },
+  {
+   "qid": "Q740574",
+   "name": "Tribunal",
+   "langs": 32,
+   "why": "type non retenu (organe juridictionnel de l'union européenne | tribunal)"
+  },
+  {
+   "qid": "Q480222",
+   "name": "Office des publications de l'Union européenne",
+   "langs": 28,
+   "why": "type non retenu (maison d'édition | office des publications de l'union europé)"
+  },
+  {
+   "qid": "Q259397",
+   "name": "Fonds européen de stabilité financière",
+   "langs": 27,
+   "why": "type non retenu (fonds européen de stabilité financière)"
+  },
+  {
+   "qid": "Q768264",
+   "name": "Fonds européen d'investissement",
+   "langs": 24,
+   "why": "type non retenu (fonds européen d'investissement)"
+  },
+  {
+   "qid": "Q801140",
+   "name": "Gare de Luxembourg",
+   "langs": 22,
+   "why": "type non retenu (gare ferroviaire luxembourgeoise | gare de luxembourg)"
+  },
+  {
+   "qid": "Q856651",
+   "name": "Bibliothèque nationale du Luxembourg",
+   "langs": 22,
+   "why": "type non retenu (bibliothèque nationale du grand-duché de luxembourg | biblio)"
+  },
+  {
+   "qid": "Q190234",
+   "name": "Banque centrale du Luxembourg",
+   "langs": 19,
+   "why": "type non retenu (banque centrale | banque centrale du luxembourg)"
+  },
+  {
+   "qid": "Q333743",
+   "name": "Centre de traduction des organes de l'Union européenne",
+   "langs": 19,
+   "why": "type non retenu (agence de l'union européenne | centre de traduction des orga)"
+  },
+  {
+   "qid": "Q252806",
+   "name": "Archidiocèse de Luxembourg",
+   "langs": 18,
+   "why": "type non retenu (archidiocèse catholique | archidiocèse de luxembourg)"
+  },
+  {
+   "qid": "Q2097000",
+   "name": "Police grand-ducale",
+   "langs": 16,
+   "why": "type non retenu (police grand-ducale)"
+  },
+  {
+   "qid": "Q948193",
+   "name": "RTL9",
+   "langs": 15,
+   "why": "type non retenu (chaîne de télévision | rtl9)"
+  },
+  {
+   "qid": "Q1341246",
+   "name": "Église Saint-Michel de Luxembourg",
+   "langs": 15,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q583718",
+   "name": "Kirchberg",
+   "langs": 14,
+   "why": "type non retenu (quartier de luxembourg-ville | kirchberg)"
+  },
+  {
+   "qid": "Q2639277",
+   "name": "Beggen",
+   "langs": 14,
+   "why": "type non retenu (quartier de luxembourg | beggen)"
+  },
+  {
+   "qid": "Q205731",
+   "name": "Hamm",
+   "langs": 14,
+   "why": "type non retenu (quartier de luxembourg | hamm)"
+  },
+  {
+   "qid": "Q1102519",
+   "name": "Monument du souvenir de Luxembourg",
+   "langs": 14,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q1308887",
+   "name": "Villa Louvigny",
+   "langs": 13,
+   "why": "relu à la main : bâtiment administratif, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q904495",
+   "name": "Siège de Luxembourg",
+   "langs": 12,
+   "why": "type non retenu (1794-1795 | siège de luxembourg)"
+  },
+  {
+   "qid": "Q28759302",
+   "name": "Tournoi de tennis de Luxembourg",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de luxembourg)"
+  },
+  {
+   "qid": "Q57212883",
+   "name": "Tournoi de tennis de Luxembourg",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de luxembourg)"
+  },
+  {
+   "qid": "Q2451733",
+   "name": "Eich",
+   "langs": 12,
+   "why": "type non retenu (quartier de luxembourg | eich)"
+  },
+  {
+   "qid": "Q70211415",
+   "name": "Tournoi de tennis de Luxembourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de luxembourg)"
+  },
+  {
+   "qid": "Q108412035",
+   "name": "Tournoi de tennis de Luxembourg",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de luxembourg)"
+  },
+  {
+   "qid": "Q1016214",
+   "name": "Pfaffenthal",
+   "langs": 11,
+   "why": "type non retenu (quartier de luxembourg | pfaffenthal)"
+  },
+  {
+   "qid": "Q1994689",
+   "name": "Dommeldange",
+   "langs": 11,
+   "why": "type non retenu (quartier de luxembourg | dommeldange)"
+  },
+  {
+   "qid": "Q1624823",
+   "name": "Hollerich",
+   "langs": 11,
+   "why": "type non retenu (quartier de luxembourg | hollerich)"
+  },
+  {
+   "qid": "Q1305120",
+   "name": "Passerelle",
+   "langs": 11,
+   "why": "type non retenu (passerelle)"
+  },
+  {
+   "qid": "Q282075",
+   "name": "Haute Autorité",
+   "langs": 10,
+   "why": "type non retenu (institution de la ceca | haute autorité)"
+  },
+  {
+   "qid": "Q1016094",
+   "name": "Limpertsberg",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | limpertsberg)"
+  },
+  {
+   "qid": "Q1994712",
+   "name": "Gasperich",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | gasperich)"
+  },
+  {
+   "qid": "Q196812",
+   "name": "Cessange",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | cessange)"
+  },
+  {
+   "qid": "Q519726",
+   "name": "Clausen",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | clausen)"
+  },
+  {
+   "qid": "Q525708",
+   "name": "Merl",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | merl)"
+  },
+  {
+   "qid": "Q1016195",
+   "name": "Weimerskirch",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | weimerskirch)"
+  },
+  {
+   "qid": "Q3563262",
+   "name": "Hôtel de la Chambre des députés",
+   "langs": 10,
+   "why": "type non retenu (édifice législatif | hôtel de la chambre des députés)"
+  },
+  {
+   "qid": "Q2451683",
+   "name": "Mühlenbach",
+   "langs": 10,
+   "why": "type non retenu (quartier de luxembourg | mühlenbach)"
+  },
+  {
+   "qid": "Q3247782",
+   "name": "Conservatoire de Luxembourg",
+   "langs": 10,
+   "why": "type non retenu (ecole de musique de luxembourg | conservatoire de luxembourg)"
+  },
+  {
+   "qid": "Q818991",
+   "name": "Bereldange",
+   "langs": 10,
+   "why": "type non retenu (localité luxembourgeoise | bereldange)"
+  },
+  {
+   "qid": "Q4713085",
+   "name": "Bâtiment Alcide de Gasperi",
+   "langs": 10,
+   "why": "type non retenu (bâtiment alcide de gasperi)"
+  },
+  {
+   "qid": "Q278386",
+   "name": "Forteresse de Luxembourg",
+   "langs": 10,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q2555232",
+   "name": "Musée d'histoire de la ville de Luxembourg",
+   "langs": 10,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q1966656",
+   "name": "Ville-Haute",
+   "langs": 9,
+   "why": "type non retenu (quartier de luxembourg | ville-haute)"
+  },
+  {
+   "qid": "Q2241478",
+   "name": "Gare de Dommeldange",
+   "langs": 9,
+   "why": "type non retenu (gare ferroviaire luxembourgeoise | gare de dommeldange)"
+  },
+  {
+   "qid": "Q1016205",
+   "name": "Grund",
+   "langs": 9,
+   "why": "type non retenu (quartier de luxembourg | grund)"
+  },
+  {
+   "qid": "Q246111",
+   "name": "Conseil d'État",
+   "langs": 8,
+   "why": "type non retenu (organe consultatif du luxembourg | conseil d'état)"
+  },
+  {
+   "qid": "Q123475730",
+   "name": "Ministère des Affaires étrangères et européennes, de la Défense, de la Coopération et du Commerce extérieur",
+   "langs": 8,
+   "why": "type non retenu (ministère luxembourgeois | ministère des affaires étrangères)"
+  },
+  {
+   "qid": "Q2451662",
+   "name": "Belair",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | belair)"
+  },
+  {
+   "qid": "Q1821038",
+   "name": "Cents",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | cents)"
+  },
+  {
+   "qid": "Q2451720",
+   "name": "Gare",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | gare)"
+  },
+  {
+   "qid": "Q1016248",
+   "name": "Neudorf/Weimershof",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | neudorf/weimershof)"
+  },
+  {
+   "qid": "Q1991257",
+   "name": "Pulvermühl",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | pulvermühl)"
+  },
+  {
+   "qid": "Q2451652",
+   "name": "Rollingergrund / Belair-Nord",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | rollingergrund / belair-nord)"
+  },
+  {
+   "qid": "Q2451628",
+   "name": "Bonnevoie-Sud",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | bonnevoie-sud)"
+  },
+  {
+   "qid": "Q2451619",
+   "name": "Bonnevoie-Nord / Verlorenkost",
+   "langs": 8,
+   "why": "type non retenu (quartier de luxembourg | bonnevoie-nord / verlorenkost)"
+  },
+  {
+   "qid": "Q3058880",
+   "name": "Itzig",
+   "langs": 8,
+   "why": "type non retenu (localité de la commune luxembourgeoise de hesperange | itzig)"
+  },
+  {
+   "qid": "Q2042597",
+   "name": "Gare de Cents-Hamm",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire luxembourgeoise | gare de cents-hamm)"
+  },
+  {
+   "qid": "Q3079945",
+   "name": "Gare de Hollerich",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire luxembourgeoise | gare de hollerich)"
+  },
+  {
+   "qid": "Q350787",
+   "name": "Schueberfouer",
+   "langs": 7,
+   "why": "type non retenu (fête foraine | schueberfouer)"
+  },
+  {
+   "qid": "Q892805",
+   "name": "Bonnevoie",
+   "langs": 7,
+   "why": "type non retenu (localité de luxembourg-ville | bonnevoie)"
+  },
+  {
+   "qid": "Q6706218",
+   "name": "Hôtel de ville de Luxembourg",
+   "langs": 7,
+   "why": "type non retenu (hôtel de ville de luxembourg)"
+  },
+  {
+   "qid": "Q2776327",
+   "name": "Howald",
+   "langs": 7,
+   "why": "type non retenu (localité luxembourgeoise | howald)"
+  },
+  {
+   "qid": "Q1272946",
+   "name": "D'Coque",
+   "langs": 7,
+   "why": "type non retenu (le centre national sportif et culturel de luxembourg | d'coq)"
+  },
+  {
+   "qid": "Q5062271",
+   "name": "Centre hospitalier de Luxembourg",
+   "langs": 7,
+   "why": "type non retenu (hôpital | centre hospitalier de luxembourg)"
+  },
+  {
+   "qid": "Q6974489",
+   "name": "Musée national d'histoire naturelle du Luxembourg",
+   "langs": 7,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q1257708",
+   "name": "Église de la Trinité de Luxembourg",
+   "langs": 7,
+   "why": "doublon de Cathédrale Notre-Dame de Luxembourg"
+  },
+  {
+   "qid": "Q3246692",
+   "name": "Lycée Vauban",
+   "langs": 6,
+   "why": "type non retenu (lycée | lycée vauban)"
+  },
+  {
+   "qid": "Q1333483",
+   "name": "Institut Grand-ducal",
+   "langs": 6,
+   "why": "type non retenu (institut grand-ducal)"
+  },
+  {
+   "qid": "Q2380153",
+   "name": "General Mediterranean Holding",
+   "langs": 6,
+   "why": "type non retenu (general mediterranean holding)"
+  },
+  {
+   "qid": "Q21036415",
+   "name": "Creos",
+   "langs": 6,
+   "why": "type non retenu (creos)"
+  },
+  {
+   "qid": "Q7313737",
+   "name": "Tunnel René Konen",
+   "langs": 6,
+   "why": "type non retenu (voie de luxembourg | tunnel rené konen)"
+  },
+  {
+   "qid": "Q13101377",
+   "name": "Abbaye d'Altmünster",
+   "langs": 6,
+   "why": "relu à la main : abbaye disparue"
+  },
+  {
+   "qid": "Q6936260",
+   "name": "Parc municipal de Luxembourg",
+   "langs": 6,
+   "why": "doublon de Église des Saints-Apôtres-Pierre-et-Paul de Luxembourg"
+  }
+ ]
+}

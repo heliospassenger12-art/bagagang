@@ -94,8 +94,9 @@
   {
    "qid": "Q1319073",
    "name": "Alpenzoo Innsbruck",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -169,26 +170,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q874698",
-   "name": "Observatoire d'Innsbruck",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 47.26817,
-   "lon": 11.38083,
-   "langs": 8,
-   "stars": 2,
-   "type": "observatoire d'innsbruck",
-   "wikidataDescription": "",
-   "frwiki": "Observatoire d'Innsbruck",
-   "image": "Hoetting-Sternwartestr15-Sternwarte.jpg",
-   "description": "L'observatoire d'Innsbruck (Universitäts-Sternwarte Innsbruck) est un observatoire astronomique qui appartient aux instituts d'astrophysique de l'université d'Innsbruck et qui en assure le fonctionnement. Il est situé à Innsbruck, en Autriche.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q109658974",
    "name": "Tiroler Landesmuseum",
    "kind": "museum",
@@ -224,6 +205,25 @@
    "frwiki": "Abbaye de Wilten",
    "image": "Stift-Wilten.01.vm.jpg",
    "description": "L'abbaye de Wilten est une abbaye de prémontrés située en Autriche au sud de la ville d'Innsbruck dans le quartier de Wilten.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3162418",
+   "name": "Jardin botanique de l'université d'Innsbruck",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 47.2678,
+   "lon": 11.3798,
+   "langs": 5,
+   "stars": 2,
+   "type": "jardin botanique | jardin botanique de l'université d'innsbruck",
+   "wikidataDescription": "jardin botanique en Autriche",
+   "frwiki": "Jardin botanique de l'université d'Innsbruck",
+   "image": "Innsbruck 2 354.jpg",
+   "description": "Le jardin botanique de l'université d'Innsbruck (Botanischer Garten der Universität Innsbruck) est un jardin botanique de deux hectares administré par l'université d'Innsbruck en Autriche.",
    "textFrom": "wikipedia"
   }
  ],
@@ -409,6 +409,12 @@
    "why": "type non retenu (montagne du tyrol | hohe warte)"
   },
   {
+   "qid": "Q874698",
+   "name": "Observatoire d'Innsbruck",
+   "langs": 8,
+   "why": "relu à la main : observatoire d’université, pas un lieu à visiter"
+  },
+  {
    "qid": "Q695845",
    "name": "OlympiaWorld Innsbruck",
    "langs": 6,
@@ -455,12 +461,6 @@
    "name": "Paschberg",
    "langs": 5,
    "why": "type non retenu (paschberg)"
-  },
-  {
-   "qid": "Q3162418",
-   "name": "Jardin botanique de l'université d'Innsbruck",
-   "langs": 5,
-   "why": "doublon de Observatoire d'Innsbruck"
   }
  ]
 }

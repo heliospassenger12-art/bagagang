@@ -94,8 +94,9 @@
   {
    "qid": "Q220003",
    "name": "Zoo d'Anvers",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -127,25 +128,6 @@
    "frwiki": "Musée Mayer van den Bergh",
    "image": "LangeGasthuisstraat19front.jpg",
    "description": "Le musée Mayer van den Bergh (Museum Mayer van den Bergh) est un musée anversois qui expose les œuvres du collectionneur Fritz Mayer van den Bergh (né à Anvers le 22 avril 1858 et décédé le 4 mai 1901).",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q731520",
-   "name": "AFAS Dome",
-   "kind": "monument",
-   "themes": [
-    "localCulture",
-    "monuments"
-   ],
-   "lat": 51.23111,
-   "lon": 4.44111,
-   "langs": 13,
-   "stars": 2,
-   "type": "salle de concert et de sport | afas dome",
-   "wikidataDescription": "salle de concert et de sport à Anvers (Belgique), appelée Sportpaleis jusqu'en 2025",
-   "frwiki": "AFAS Dome",
-   "image": "Afas-dome-luchtfoto-1.jpg",
-   "description": "Le palais des sports d'Anvers (en néerlandais : Sportpaleis Antwerp), appelé AFAS Dome depuis le 1er septembre 2025 par contrat de naming, est une salle de spectacle multifonctionnelle belge située à Anvers dans le district de Merksem, dans lequel sont…",
    "textFrom": "wikipedia"
   },
   {
@@ -245,43 +227,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q29730",
-   "name": "Siège de la citadelle d'Anvers",
-   "kind": "monument",
+   "qid": "Q2799943",
+   "name": "Musée de la mode d'Anvers",
+   "kind": "museum",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "museums",
+    "history"
    ],
-   "lat": 51.21667,
-   "lon": 4.4,
-   "langs": 9,
-   "stars": 2,
-   "type": "1832 | siège de la citadelle d'anvers",
-   "wikidataDescription": "1832",
-   "frwiki": "Siège de la citadelle d'Anvers (1832)",
-   "image": "Anvers 1832 horace vernet.jpg",
-   "description": "Le siège de la citadelle d'Anvers eut lieu du 15 novembre au 23 décembre 1832, lors de la guerre belgo-néerlandaise. Il fait suite à la retraite des forces armées néerlandaises après leur défaite lors de la campagne des Dix-Jours, dès le 12 août 1831.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q7126606",
-   "name": "Palais de glace d'Anvers",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 51.21417,
-   "lon": 4.40792,
+   "lat": 51.217,
+   "lon": 4.39957,
    "langs": 8,
    "stars": 2,
-   "type": "palais de glace d'anvers",
+   "type": "musée de la mode d'anvers",
    "wikidataDescription": "",
-   "frwiki": "Palais de glace d'Anvers",
-   "image": "Palais de Glace d'Anvers, Antwerp.jpg",
-   "description": "Le palais de glace d'Anvers était une patinoire située à Anvers en Belgique.",
+   "frwiki": "Musée de la mode d'Anvers",
+   "image": "Modemuseum Antwerpen.jpg",
+   "description": "Le musée de la mode d'Anvers (en néerlandais : Modemuseum Antwerpen, abrégé MoMu) est un musée belge concernant la mode et situé à Anvers. Il est fondé en 2002. Le musée recueille, conserve, étudie et présente la mode belge.",
    "textFrom": "wikipedia"
   },
   {
@@ -320,25 +281,6 @@
    "frwiki": "Maison des lettres",
    "image": "Amvc.jpg",
    "description": "La Maison des lettres (en néerlandais : Letterenhuis, nom complet : Archief en Museum voor het Vlaamse Cultuurleven Letterenhuis, « Archive et musée pour la vie culturelle flamande Maison des lettres ») est un musée et un dépôt d'archives relatif à la…",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q7944519",
-   "name": "Vélodrome du Garden City",
-   "kind": "park",
-   "themes": [
-    "nature",
-    "family"
-   ],
-   "lat": 51.16853,
-   "lon": 4.39118,
-   "langs": 6,
-   "stars": 2,
-   "type": "vélodrome | vélodrome du garden city",
-   "wikidataDescription": "vélodrome en Belgique",
-   "frwiki": "Vélodrome du Garden City",
-   "image": "Cycling at the 1920 Summer Olympics, Italian team, team pursuit.jpg",
-   "description": "Le vélodrome du Garden City était un vélodrome situé à Wilrijk près d'Anvers en Belgique.",
    "textFrom": "wikipedia"
   }
  ],
@@ -506,6 +448,12 @@
    "why": "type non retenu (tournoi de tennis d'anvers)"
   },
   {
+   "qid": "Q731520",
+   "name": "AFAS Dome",
+   "langs": 13,
+   "why": "relu à la main : salle de spectacles et de sport"
+  },
+  {
    "qid": "Q1415440",
    "name": "Église Saint-Charles-Borromée d'Anvers",
    "langs": 13,
@@ -572,6 +520,12 @@
    "why": "type non retenu (siège du port of antwerp bruges | capitainerie du port d'anv)"
   },
   {
+   "qid": "Q29730",
+   "name": "Siège de la citadelle d'Anvers",
+   "langs": 9,
+   "why": "relu à la main : siège militaire, pas un lieu"
+  },
+  {
    "qid": "Q641757",
    "name": "Bataille d'Austruweel",
    "langs": 8,
@@ -584,10 +538,10 @@
    "why": "type non retenu (ancienne salle de cinéma | bombardement du cinéma rex d'anve)"
   },
   {
-   "qid": "Q2799943",
-   "name": "Musée de la mode d'Anvers",
+   "qid": "Q7126606",
+   "name": "Palais de glace d'Anvers",
    "langs": 8,
-   "why": "doublon de Siège de la citadelle d'Anvers"
+   "why": "relu à la main : patinoire disparue"
   },
   {
    "qid": "Q1935700",
@@ -650,10 +604,16 @@
    "why": "doublon de Musée royal des Beaux-Arts d'Anvers"
   },
   {
+   "qid": "Q7944519",
+   "name": "Vélodrome du Garden City",
+   "langs": 6,
+   "why": "relu à la main : vélodrome disparu"
+  },
+  {
    "qid": "Q2802159",
    "name": "Église Saint-André d'Anvers",
    "langs": 6,
-   "why": "doublon de Siège de la citadelle d'Anvers"
+   "why": "doublon de Musée de la mode d'Anvers"
   }
  ]
 }

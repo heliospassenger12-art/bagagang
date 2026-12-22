@@ -34,26 +34,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q552312",
-   "name": "Observatoire de Düsseldorf",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 51.2074,
-   "lon": 6.7648,
-   "langs": 13,
-   "stars": 2,
-   "type": "observatoire de düsseldorf",
-   "wikidataDescription": "",
-   "frwiki": "Observatoire de Düsseldorf",
-   "image": "Bst-dist.jpg",
-   "description": "L'observatoire de Düsseldorf, (également connu sous le nom d'observatoire Bilk ou observatoire Charlottenruhe) était une installation de recherche astronomique. Elle était située près de l'église Alt St.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q896410",
    "name": "Basilique Saint-Quirin de Neuss",
    "kind": "church",
@@ -129,26 +109,6 @@
    "image": "Schloss Jägerhof Front.jpg",
    "description": "Le château de Jägerhof est un château de plaisance du XVIIIe siècle qui abrite, depuis 1987, un musée consacré à Goethe, situé à l'ouest du parc Hofgarten, au cœur de Düsseldorf, en Allemagne.",
    "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q296392",
-   "name": "Tour Arag",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 51.25,
-   "lon": 6.80056,
-   "langs": 7,
-   "stars": 2,
-   "type": "building | tour arag",
-   "wikidataDescription": "Building à Düsseldorf, en Allemagne",
-   "frwiki": "Tour Arag",
-   "image": "ARAG-Tower.jpg",
-   "description": "La tour Arag est une tour de bureau abritant le siège européen du groupe d'assurances Arag Group. Elle est située dans le quartier Mörsenbroich de Düsseldorf, sur un carrefour très fréquenté au nord de la ville.",
-   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -199,6 +159,12 @@
    "name": "Königsallee",
    "langs": 13,
    "why": "type non retenu (voie de düsseldorf | königsallee)"
+  },
+  {
+   "qid": "Q552312",
+   "name": "Observatoire de Düsseldorf",
+   "langs": 13,
+   "why": "relu à la main : détruit en 1943"
   },
   {
    "qid": "Q319387",
@@ -307,6 +273,12 @@
    "name": "Drupa",
    "langs": 7,
    "why": "type non retenu (drupa)"
+  },
+  {
+   "qid": "Q296392",
+   "name": "Tour Arag",
+   "langs": 7,
+   "why": "relu à la main : tour de bureaux, pas un lieu à visiter"
   },
   {
    "qid": "Q318196",

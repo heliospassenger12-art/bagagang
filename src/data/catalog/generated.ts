@@ -3669,8 +3669,342 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q324658', 'Kunsthalle de Düsseldorf', 'museum', ['museums', 'history'], 51.2276, 6.77594, 2, 'La Kunsthalle de Düsseldorf, ou Städtische Kunsthalle est une salle d\'exposition d\'art, de style brutaliste en béton brut, qui se trouve en Allemagne, à Düsseldorf.', 'Kunsthalle Düsseldorf-5746.jpg', 'Kunsthalle de Düsseldorf'),
         // prettier-ignore
         p('Q175400', 'Château de Jägerhof', 'monument', ['monuments', 'history', 'photo'], 51.231, 6.788, 2, 'Le château de Jägerhof est un château de plaisance du XVIIIe siècle qui abrite, depuis 1987, un musée consacré à Goethe, situé à l\'ouest du parc Hofgarten, au cœur de Düsseldorf, en Allemagne.', 'Schloss Jägerhof Front.jpg', 'Château de Jägerhof'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('dresden');
+    return {
+      city: {
+        key: 'dresden',
+        name: 'Dresde',
+        aliases: ['dresde', 'dresden'],
+        center: { latitude: 51.05, longitude: 13.7333 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
         // prettier-ignore
-        p('Q296392', 'Tour Arag', 'monument', ['monuments', 'history', 'photo'], 51.25, 6.80056, 2, 'La tour Arag est une tour de bureau abritant le siège européen du groupe d\'assurances Arag Group. Elle est située dans le quartier Mörsenbroich de Düsseldorf, sur un carrefour très fréquenté au nord de la ville.', 'ARAG-Tower.jpg', 'Tour Arag'),
+        p('Q157229', 'Église Notre-Dame de Dresde', 'church', ['monuments', 'history'], 51.05188, 13.74153, 3, 'L\'église Notre-Dame de Dresde (Dresdner Frauenkirche en allemand) est une église luthérienne de Dresde, œuvre de l\'architecte George Bähr, commencée en 1726 et achevée en 1743. On l\'a considérée comme une des plus belles églises luthériennes d\'Allemagne.', 'Dresden Germany Exterior-of-Frauenkirche-05.jpg', 'Église Notre-Dame de Dresde'),
+        // prettier-ignore
+        p('Q155107', 'Zwinger', 'monument', ['monuments', 'history', 'photo'], 51.0531, 13.7339, 3, 'Le Zwinger est un palais baroque situé à Dresde, en Allemagne. Monument architectural parmi les plus importants de la ville, il est aujourd\'hui devenu un musée.', '2006-07-30 Zwinger dresden2 (cropped sky).jpg', 'Zwinger'),
+        // prettier-ignore
+        p('Q4890', 'Gemäldegalerie Alte Meister', 'museum', ['museums', 'art'], 51.05338, 13.73466, 3, 'La Gemäldegalerie Alte Meister (Galerie de Peinture des Vieux Maîtres) est un musée d\'art des Collections nationales de Dresde situé dans le Semperbau du palais Zwinger, à Dresde, en Allemagne.', 'Dresden-Zwinger-Courtyard.11.JPG', 'Gemäldegalerie Alte Meister'),
+        // prettier-ignore
+        p('Q707407', 'Grünes Gewölbe', 'museum', ['museums', 'history'], 51.0528, 13.7361, 2, 'Grünes Gewölbe (« la Voûte verte ») est le nom allemand du musée renfermant la plus importante collection de trésors en Europe, fondée en 1723 par le prince-électeur de Saxe Frédéric Auguste II, dit Auguste le Fort.', 'Mohr mit Smaragdstufe Grünes Gewölbe Dresden.jpg', 'Grünes Gewölbe'),
+        // prettier-ignore
+        p('Q643881', 'Pont de Waldschlösschen', 'monument', ['monuments', 'history', 'photo'], 51.06389, 13.77694, 2, 'Le pont de Waldschlösschen (allemand : Waldschlösschenbrücke) est un pont sur l\'Elbe à Dresde. Il est inauguré le 24 août 2013. Le pont est construit afin de remédier aux problèmes de circulation dans le centre-ville.', 'Dresden 2014, Lingnerschloss Stadtblick 02.JPG', 'Pont de Waldschlösschen'),
+        // prettier-ignore
+        p('Q699780', 'Albertinum', 'museum', ['museums', 'art'], 51.0519, 13.7444, 2, 'L\'Albertinum est un bâtiment situé à Dresde en Allemagne, à proximité de la Terrasse Brühl (Brühlsche Terrasse) et du hall d\'exposition Lipsiusbau.', 'The Albertinum with Frauenkirche behind.jpg', 'Albertinum'),
+        // prettier-ignore
+        p('Q450445', 'Pont Auguste', 'monument', ['monuments', 'history', 'photo'], 51.05528, 13.73944, 2, 'Le pont Auguste est un pont routier franchissant l\'Elbe à Dresde, en Saxe (Allemagne). Ce pont, reconstruit pour la dernière fois entre 1907 et 1910, relie l’Innere Neustadt, au nord (rive droite) au quartier historique de la ville, au sud (rive gauche).', 'Dresden-canalettoblick-gp.jpg', 'Pont Auguste'),
+        // prettier-ignore
+        p('Q567518', 'Blaues Wunder', 'monument', ['monuments', 'history', 'photo'], 51.05361, 13.81083, 2, 'Blaues Wunder ou das blaue Wunder (en français : le « Miracle bleu » ou la « Merveille bleue ») est le nom populaire du pont de Loschwitz (Loschwitzer Brücke), à Dresde, Saxe, Allemagne, ouvert en 1893.', 'Blaues Wunder.jpg', 'Blaues Wunder'),
+        // prettier-ignore
+        p('Q571593', 'Église russe de Dresde', 'church', ['monuments', 'history'], 51.0335, 13.73129, 2, 'L’église russe Saint-Siméon (en allemand : Russische-Orthodoxe Kirche des heiligen Simeon vom wunderbaren Berge,en russe : церковь преподобного Симеона Дивногорца) est une église orthodoxe sous la juridiction du diocèse (éparchie dans la religion…', 'Russisch Orthodoxe Kirche Dresden.JPG', 'Église russe de Dresde'),
+        // prettier-ignore
+        p('Q459416', 'Musée d\'histoire militaire de Dresde', 'museum', ['museums', 'history'], 51.07844, 13.75998, 2, 'Le musée d\'histoire militaire de Dresde (Militärhistorisches Museum der Bundeswehr) est le musée le plus important des forces militaires allemandes avec le Luftwaffenmuseum der Bundeswehr de Berlin-Gatow.', 'Militärhistorisches Museum in Dresden 7.jpg', 'Musée d\'histoire militaire de Dresde'),
+        // prettier-ignore
+        p('Q446470', 'Grand Jardin de Dresde', 'park', ['nature', 'family'], 51.04423, 13.7596, 2, 'Le Grand Jardin de Dresde (Großer Garten) est un parc qui entoure le palais du Jardin de Dresde (Saxe) et qui a été dessiné pour le prince Jean-Georges III de Saxe à partir de 1676, dans le style baroque.', 'Luftbildaufnahme des Großen Gartens in Dresden.jpg', 'Grand Jardin de Dresde'),
+        // prettier-ignore
+        p('Q874373', 'Musée allemand de l\'hygiène', 'museum', ['museums', 'history'], 51.04425, 13.74664, 2, 'Le musée allemand de l\'Hygiène (Deutsche Hygiene-Museum) a été fondé en 1912 à Dresde. Il s\'oriente aujourd\'hui autour des thèmes Science, Culture et Société.', 'Deutsches Hygienemuseum, mit Plastik Ballwerfer von Richard Daniel Fabricius-9716.jpg', 'Musée allemand de l\'hygiène'),
+        // prettier-ignore
+        p('Q468137', 'Palais Japonais', 'monument', ['monuments', 'history', 'photo'], 51.05972, 13.7375, 2, 'Le palais Japonais (Japanisches Palais) est un palais situé à Dresde, en Allemagne, sur la rive de l’Elbe opposée au Zwinger.', '20080629015DR Dresden-Neustadt Japanische Palais Palaisplatz.jpg', 'Palais Japonais'),
+        // prettier-ignore
+        p('Q1257935', 'Dreikönigskirche', 'church', ['monuments', 'history'], 51.06103, 13.74297, 2, 'La Dreikönigskirche est une église protestante de Dresde, dans l\'Innere Neustadt.', 'Dresden-Dreikoenigskirche.jpg', 'Dreikönigskirche (Dresde)'),
+        // prettier-ignore
+        p('Q473848', 'Porzellansammlung', 'museum', ['museums', 'history'], 51.05222, 13.73472, 2, 'La Porzellansammlung (littéralement la « Collection de porcelaines ») est un musée situé dans le palais du Zwinger, à Dresde, Allemagne. Elle fait partie du complexe des Collections nationales de Dresde.', 'Dresden-Porzellansammlung.JPG', 'Porzellansammlung'),
+        // prettier-ignore
+        p('Q220024', 'Zoo de Dresde', 'zoo', ['funParks', 'family', 'nature'], 51.0369, 13.7539, 2, 'Le zoo de Dresde est un parc zoologique situé en Allemagne, à Dresde, à côté du Grand Jardin.', 'ZOO Dresden.JPG', 'Zoo de Dresde'),
+        // prettier-ignore
+        p('Q317663', 'Ancien cimetière catholique de Dresde', 'monument', ['monuments', 'history', 'photo'], 51.06033, 13.71929, 2, 'L\'ancien cimetière catholique (en allemand : Alter Katholischer Friedhof) est l\'un des cimetières les plus anciens de Dresde, en Saxe. Il se situe dans le quartier de Friedrichstadt, sur la rive gauche de l\'Elbe.', 'Kapelle 1 Alter Katholischer Friedhof.JPG', 'Ancien cimetière catholique de Dresde'),
+        // prettier-ignore
+        p('Q321088', 'Mathematisch-Physikalischer Salon', 'museum', ['museums', 'history'], 51.0532, 13.7328, 2, 'Le Mathematisch-Physikalischer Salon (Salon de mathématiques et de physique) est un musée situé dans le palais Zwinger, à Dresde, Allemagne. Il fait partie du complexe des Collections nationales de Dresde.', 'Dresden Mathematisch-Physikalischer Salon 04.JPG', 'Mathematisch-Physikalischer Salon'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('salzburg');
+    return {
+      city: {
+        key: 'salzburg',
+        name: 'Salzbourg',
+        aliases: ['salzbourg', 'salzburg'],
+        center: { latitude: 47.8025, longitude: 13.0458 },
+        timezone: 'Europe/Vienna',
+      },
+      places: [
+        // prettier-ignore
+        p('Q206135', 'Red Bull Arena', 'monument', ['sport', 'monuments'], 47.8168, 12.9993, 3, 'La Red Bull Arena (EM-Stadion ) est un stade de football situé dans le quartier de Wals-Siezenheim, en bordure de Salzbourg, en Autriche.', 'Logo Red Bull Arena (New York).svg', 'Red Bull Arena (Salzbourg)'),
+        // prettier-ignore
+        p('Q679292', 'Forteresse de Hohensalzburg', 'monument', ['monuments', 'history', 'photo'], 47.79497, 13.04726, 3, 'La forteresse de Hohensalzburg (en allemand : Festung Hohensalzburg, littéralement haute forteresse de Salzbourg) est une forteresse médiévale autrichienne située à Salzbourg au sommet de la montagne Festungsberg.', 'Salzburg Festung Hohensalzburg vom Mönchsberg.jpg', 'Forteresse de Hohensalzburg'),
+        // prettier-ignore
+        p('Q258908', 'Cathédrale Saint-Rupert de Salzbourg', 'church', ['monuments', 'history'], 47.7979, 13.0466, 3, 'La cathédrale Saint-Rupert de Salzbourg (en allemand : Salzburger Dom) est une cathédrale baroque du XVIIe siècle située dans la ville de Salzbourg en Autriche. Elle est dédiée à saint Rupert de Salzbourg.', 'Salzburg cathedral frontview01.jpg', 'Cathédrale Saint-Rupert de Salzbourg'),
+        // prettier-ignore
+        p('Q688546', 'Château Mirabell', 'monument', ['monuments', 'history', 'photo'], 47.8056, 13.04194, 3, 'Le château Mirabell (en allemand : Schloss Mirabell) est un palais de style baroque situé dans la ville de Salzbourg, en Autriche. Situé dans la vieille ville, le bâtiment est classé au patrimoine mondial de l\'Unesco.', 'Salzburg - Mirabellgarten 02 - 2018-08-20.jpg', 'Château Mirabell'),
+        // prettier-ignore
+        p('Q115593', 'Château de Hellbrunn', 'monument', ['monuments', 'history', 'photo'], 47.7622, 13.0608, 2, 'Le château de Hellbrunn (en allemand : Schloss Hellbrunn) est un château et un monument historique qui se situe au sud de Salzbourg, en Autriche.', 'Hellbrunn Palace-Schloss Hellbrunn. Salzburg, Austria.jpg', 'Château de Hellbrunn'),
+        // prettier-ignore
+        p('Q3327039', 'Maison natale de Mozart', 'museum', ['museums', 'history'], 47.8, 13.04333, 2, 'La maison natale de Mozart (Mozarts Geburtshaus ou Hagenauerhaus, en allemand) est une maison-musée natale de Wolfgang Amadeus Mozart (1756-1791) du centre historique de Salzbourg en Autriche. Mozart y vécut jusqu\'à l\'age de 17 ans (en 1773).', 'Salzburg, Getreidegasse 9, Mozarts Geburtshaus.jpg', 'Maison natale de Mozart'),
+        // prettier-ignore
+        p('Q872639', 'Château de Klessheim', 'monument', ['monuments', 'history', 'photo'], 47.81833, 12.99583, 2, 'Le château de Klessheim (en allemand : Schloss Kleßheim) est un château baroque situé dans la banlieue ouest de Salzbourg en Autriche.', 'Schloss Klessheim.jpg', 'Château de Klessheim'),
+        // prettier-ignore
+        p('Q875584', 'Église de la Trinité de Salzbourg', 'church', ['monuments', 'history'], 47.8031, 13.0447, 2, 'L\'église de la Trinité (Dreifaltigkeitskirche) est l\'église la plus grande de la vieille ville de Salzbourg sur la rive droite de la Salzach, datant de l\'époque des princes-évêques. Elle fut construite par Johann Bernhard Fischer von Erlach.', 'Salzburg Dreifaltigkeitskirche vom Mönchsberg.jpg', 'Église de la Trinité de Salzbourg'),
+        // prettier-ignore
+        p('Q693876', 'Abbaye de Nonnberg', 'church', ['monuments', 'history'], 47.7961, 13.0517, 2, 'L\'abbaye de Nonnberg (littéralement « Mont-des-Nonnes ») est une abbaye de religieuses bénédictines à Salzbourg, en Autriche. Elle a été fondée vers 712 par saint Rupert de Salzbourg et sa nièce, sainte Érentrude, en fut la première abbesse.', 'Aerial image of Nonnberg Abbey (view from the south).jpg', 'Abbaye de Nonnberg'),
+        // prettier-ignore
+        p('Q14523328', 'Château de Leopoldskron', 'monument', ['monuments', 'history', 'photo'], 47.78833, 13.03861, 2, 'Le château de Leopoldskron est un palais à Salzbourg. Avec son vaste parc du château et le paysage environnant semblable à un parc, il se situe dans l\'espace vert du quartier de Riedenburg.', 'SchlossLeopoldskronWeier (cropped).jpg', 'Château de Leopoldskron'),
+        // prettier-ignore
+        p('Q220080', 'Zoo de Salzbourg', 'zoo', ['funParks', 'family', 'nature'], 47.75682, 13.06408, 2, 'Le zoo de Salzbourg (anciennement : Tiergarten Hellbrunn) est un parc zoologique situé dans le sud de la ville de Salzbourg. Aménagé comme un « géozoo », il abrite des espèces de l\'Eurasie, de l\'Amérique du Sud, de l\'Australie et de l\'Afrique.', 'Katta (Lemur catta) Breitmaulnashorn (Ceratotherium simum) Zoo Salzburg 2014 b.jpg', 'Zoo de Salzbourg'),
+        // prettier-ignore
+        p('Q1775271', 'Museum der Moderne Salzburg', 'museum', ['museums', 'history'], 47.80077, 13.0383, 2, 'Le musée d\'Art moderne de Salzbourg (en allemand : Museum der Moderne Salzburg), situé à la ville de Salzbourg, en Autriche, est un musée d\'art séparé en deux lieux : le siège principal qui a ouvert ses portes en 1983 dans le Rupertinum, un immeuble…', 'Museum Mönchsberg 2.jpg', 'Museum der Moderne Salzburg'),
+        // prettier-ignore
+        p('Q27342', 'Hangar-7', 'museum', ['museums', 'history'], 47.7937, 13.0073, 2, 'Le Hangar-7 ou Red Bull Hangar-7 est un musée de l\'aéronautique et de l\'automobile Red Bull, inauguré en 2003, sur l\'aéroport de Salzbourg-W.-A.-Mozart de Salzbourg en Autriche.', 'Aussenansicht red bull hangar-7 nacht.jpg', 'Hangar-7'),
+        // prettier-ignore
+        p('Q1248553', 'Residenzgalerie', 'museum', ['museums', 'history'], 47.7983, 13.0458, 2, 'La Residenzgalerie est un musée d\'art située dans la Résidence de Salzbourg, à Salzbourg en Autriche. Sa collection comprend notamment des œuvres de Rembrandt, Carel Fabritius, Carlo Saraceni et Hieronymous II Francken.', '2046 - Salzburg - Residenzplatz - Residenz.JPG', 'Residenzgalerie'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('innsbruck');
+    return {
+      city: {
+        key: 'innsbruck',
+        name: 'Innsbruck',
+        aliases: ['innsbruck'],
+        center: { latitude: 47.2667, longitude: 11.3833 },
+        timezone: 'Europe/Vienna',
+      },
+      places: [
+        // prettier-ignore
+        p('Q700764', 'Château d\'Ambras', 'monument', ['monuments', 'history', 'photo'], 47.25611, 11.43444, 3, 'Le château d\'Ambras (en allemand : Schloss Ambras) constitue un ensemble en style Renaissance et se situe au sud d\'Innsbruck en Autriche. L\'histoire du château d\'Ambras est liée à celle de l\'archiduc d\'Autriche Ferdinand II.', 'Chateau ambras.jpg', 'Château d\'Ambras'),
+        // prettier-ignore
+        p('Q700208', 'Petit toit d\'or', 'museum', ['museums', 'history'], 47.2686, 11.3933, 2, 'Le Petit toit d\'or (en allemand das Goldene Dachl) est un balcon de style gothique symbole de la ville d\'Innsbruck, capitale du Tyrol autrichien. Son nom vient de son toit composé de 2657 bardeaux de cuivre dorés à l\'or fin.', '2640 - Innsbruck - Goldenes Dachl.JPG', 'Petit toit d\'or'),
+        // prettier-ignore
+        p('Q258578', 'Cathédrale Saint-Jacques d\'Innsbruck', 'church', ['monuments', 'history'], 47.2649, 11.3942, 2, 'La cathédrale Saint-Jacques (en allemand : Dom zu St. Jakob) est une cathédrale catholique romaine située dans la ville d\'Innsbruck en Autriche. Sa construction du XVIIIe siècle est de style baroque.', 'Cathedral of St. James Facade 1.jpg', 'Cathédrale Saint-Jacques d\'Innsbruck'),
+        // prettier-ignore
+        p('Q356289', 'Hofburg', 'monument', ['monuments', 'history', 'photo'], 47.26889, 11.39444, 2, 'La Hofburg est une ancienne résidence impériale et royale de l\'Autriche-Hongrie, située dans la ville d\'Innsbruck au Tyrol.', 'Innsbruck royal palace.jpg', 'Hofburg (Innsbruck)'),
+        // prettier-ignore
+        p('Q1319073', 'Alpenzoo Innsbruck', 'zoo', ['funParks', 'family', 'nature'], 47.28111, 11.39806, 2, 'L\'Alpenzoo Innsbruck (« zoo des Alpes » en français) est un parc zoologique autrichien situé à Innsbruck ne présentant que les animaux indigènes aux Alpes.', 'Innsbruck-Alpenzoo-Haupteingang.JPG', 'Alpenzoo Innsbruck'),
+        // prettier-ignore
+        p('Q262306', 'Hofkirche', 'church', ['monuments', 'history'], 47.26839, 11.39525, 2, 'La Hofkirche est une église gothique située dans la ville d\'Innsbruck en Autriche.', 'Hofkirche Innsbruck 1.jpg', 'Hofkirche (Innsbruck)'),
+        // prettier-ignore
+        p('Q564625', 'Colonne Sainte Anne', 'monument', ['monuments', 'history', 'photo'], 47.26577, 11.39419, 2, 'La colonne Sainte Anne, en allemand Annasäule, est une colonne commémorative de la ville d\'Innsbruck, dans le Tyrol, en Autriche.', 'Innsbruck Annasäule from c.N.jpg', 'Colonne Sainte Anne'),
+        // prettier-ignore
+        p('Q387643', 'Église des Jésuites d\'Innsbruck', 'church', ['monuments', 'history'], 47.2687, 11.3981, 2, 'L\'église de la Trinité, mieux connue sous le nom de Jesuitenkirche (église des Jésuites) est un édifice religieux catholique de style baroque sis au centre de la ville d\'Innsbruck dans le Tyrol en Autriche.', 'Innsbruck Jesuitenkirche.jpg', 'Église des Jésuites d\'Innsbruck'),
+        // prettier-ignore
+        p('Q109658974', 'Tiroler Landesmuseum', 'museum', ['museums', 'history'], 47.26733, 11.39773, 2, 'Le Tiroler Landesmuseum, aussi appelé Ferdinandeum en l\'honneur du comte Ferdinand de Tyrol, est un musée de situé à Innsbruck, en Autriche. Il a été fondé en 1823 par la Verein Tiroler Landesmuseum Ferdinandeum.', 'IA TirolerLandesmuseum A.jpg', 'Tiroler Landesmuseum'),
+        // prettier-ignore
+        p('Q873095', 'Abbaye de Wilten', 'church', ['monuments', 'history'], 47.2537, 11.4005, 2, 'L\'abbaye de Wilten est une abbaye de prémontrés située en Autriche au sud de la ville d\'Innsbruck dans le quartier de Wilten.', 'Stift-Wilten.01.vm.jpg', 'Abbaye de Wilten'),
+        // prettier-ignore
+        p('Q3162418', 'Jardin botanique de l\'université d\'Innsbruck', 'park', ['nature', 'family'], 47.2678, 11.3798, 2, 'Le jardin botanique de l\'université d\'Innsbruck (Botanischer Garten der Universität Innsbruck) est un jardin botanique de deux hectares administré par l\'université d\'Innsbruck en Autriche.', 'Innsbruck 2 354.jpg', 'Jardin botanique de l\'université d\'Innsbruck'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('bruges');
+    return {
+      city: {
+        key: 'bruges',
+        name: 'Bruges',
+        aliases: ['bruges', 'brugge'],
+        center: { latitude: 51.2, longitude: 3.217 },
+        timezone: 'Europe/Brussels',
+      },
+      places: [
+        // prettier-ignore
+        p('Q917183', 'Église Notre-Dame de Bruges', 'church', ['monuments', 'history'], 51.20472, 3.22444, 2, 'L\'église Notre-Dame de Bruges est un édifice religieux catholique de style gothique sis à Bruges en Belgique.', 'Church Of Our Lady Bruges.jpg', 'Église Notre-Dame de Bruges'),
+        // prettier-ignore
+        p('Q1948674', 'Musée Groeninge', 'museum', ['museums', 'art'], 51.2053, 3.22639, 2, 'Le musée Groeninge (en néerlandais : Groeningemuseum) est un musée abritant une importante collection de primitifs flamands situé à Bruges en Belgique.', 'Ingang Groeninge Dijver.jpg', 'Musée Groeninge'),
+        // prettier-ignore
+        p('Q2441211', 'Beffroi de Bruges', 'monument', ['monuments', 'history', 'photo'], 51.20833, 3.22464, 2, 'Le beffroi de Bruges (en néerlandais : Belfort van Brugge ou Halletoren) est une haute tour médiévale surmontant la Halle aux draps sur la Grand-Place de la ville de Bruges, dans la province de Flandre-Occidentale en Belgique.', 'Brugge Belfort HDR.jpg', 'Beffroi de Bruges'),
+        // prettier-ignore
+        p('Q2487207', 'Frietmuseum', 'museum', ['museums', 'history'], 51.21109, 3.22393, 2, 'Le Frietmuseum (en français : « musée de la Frite ») est un musée se trouvant à Bruges (Belgique) en province de Flandre-Occidentale, dans la Saaihalle.', 'Saaihalle Brugge.jpg', 'Frietmuseum'),
+        // prettier-ignore
+        p('Q1521352', 'Château de Lophem', 'monument', ['monuments', 'history', 'photo'], 51.156, 3.203, 2, 'Le Château de Lophem ou château de Loppem (en néerlandais : Kasteel van Loppem) est situé en Belgique, à Lophem dans la commune de Zedelghem en Flandre-Occidentale.', 'Loppem chateau face 2.JPG', 'Château de Lophem'),
+        // prettier-ignore
+        p('Q1108949', 'Musée Gruuthuse', 'museum', ['museums', 'history'], 51.20528, 3.22472, 2, 'Le musée Gruuthuse est un musée situé dans la ville belge de Bruges, situé dans un ancien hôtel particulier du XVe siècle des Seigneurs de Gruuthuse, et possède la collection la plus variée des arts appliqués ou arts décoratifs de Bruges du XIIIe au XIXe…', 'Gruuthuuse Museum, Bruges.jpg', 'Musée Gruuthuse'),
+        // prettier-ignore
+        p('Q1108945', 'Place du Bourg', 'monument', ['monuments', 'history', 'photo'], 51.20861, 3.22694, 2, 'La place du Bourg (en néerlandais : Burg) est une place de la ville belge de Bruges, située dans le centre-ville.', '80 Hôtel de ville.JPG', 'Place du Bourg'),
+        // prettier-ignore
+        p('Q1109377', 'Église Sainte-Walburge de Bruges', 'church', ['monuments', 'history'], 51.21148, 3.22941, 2, 'L’église Sainte-Walburge, située dans le centre historique de la ville de Bruges (Belgique), est une église baroque du XVIIe siècle. Elle est construite de 1619 à 1643 comme église du collège des jésuites (maintenant disparu).', 'Brugge - Sint-Walburgakerk 1.jpg', 'Église Sainte-Walburge de Bruges'),
+        // prettier-ignore
+        p('Q1571519', 'Château de Tilleghem', 'monument', ['monuments', 'history', 'photo'], 51.17667, 3.1975, 2, 'Le château de Tilleghem est un château situé dans la section de Saint-Michel faisant partie de la ville belge de Bruges.', 'Kasteel Tillegem D.jpg', 'Château de Tilleghem'),
+        // prettier-ignore
+        p('Q1867854', 'Concertgebouw', 'monument', ['localCulture', 'monuments'], 51.20361, 3.21833, 2, 'Le Concertgebouw (« bâtiment de concert ») de Bruges, est un centre international de musique et des arts scéniques situé à Bruges.', 'Concertgebouwbrugge.jpg', 'Concertgebouw (Bruges)'),
+        // prettier-ignore
+        p('Q2422228', 'Lac d\'Amour', 'monument', ['monuments', 'history', 'photo'], 51.1996, 3.22406, 2, 'Le Minnewater, nom fréquemment rendu en français par lac d\'Amour, est un plan d’eau sis dans le sud du centre historique de la ville de Bruges, en Belgique flamande.', 'Lake of Love.jpg', 'Lac d\'Amour (Bruges)'),
+        // prettier-ignore
+        p('Q2519486', 'Place Jan van Eyck', 'monument', ['monuments', 'history', 'photo'], 51.21156, 3.22589, 2, 'La place Jan van Eyck (Jan van Eyckplein), anciennement place de l\'Académie (Academieplaats), est située dans le centre historique de Bruges, en Flandre-Occidentale, en Belgique.', 'Brugge Jan van Eyckplein R01.jpg', 'Place Jan van Eyck'),
+        // prettier-ignore
+        p('Q2677140', 'Boudewijn Seapark', 'themePark', ['funParks', 'family'], 51.18333, 3.21222, 2, 'Boudewijn Seapark est un parc à thème et un parc animalier belge flamand, situé dans la province de Flandre-Occidentale, à Bruges, dans le quartier Sint-Michiels. Il doit son nom au roi Baudouin.', 'Boudewijn seapark logo.jpeg', 'Boudewijn Seapark'),
+        // prettier-ignore
+        p('Q2105764', 'Gentpoort', 'monument', ['monuments', 'history', 'photo'], 51.20278, 3.23444, 2, 'La porte de Gand (en néerlandais: Gentpoort) est l\'une des quatre portes médiévales que Bruges a conservées.', 'Bruges GENTPOORT-1.jpg', 'Gentpoort'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('antwerp');
+    return {
+      city: {
+        key: 'antwerp',
+        name: 'Anvers',
+        aliases: ['anvers', 'antwerpen', 'antwerp'],
+        center: { latitude: 51.217, longitude: 4.4 },
+        timezone: 'Europe/Brussels',
+      },
+      places: [
+        // prettier-ignore
+        p('Q595802', 'Musée Plantin-Moretus', 'museum', ['museums', 'history'], 51.21829, 4.39816, 3, 'Le musée Plantin-Moretus (Plantin-Moretusmuseum) est un musée belge consacré à l\'imprimerie fondée et dirigée au XVIe siècle par Christophe Plantin dont l\'entreprise fut continuée par ses descendants directs, dont son gendre Jan Moretus.', 'Antwerp Belgium Museum-Plantin-Moretus-05.jpg', 'Musée Plantin-Moretus'),
+        // prettier-ignore
+        p('Q5901', 'Cathédrale Notre-Dame d\'Anvers', 'church', ['monuments', 'history'], 51.22056, 4.40056, 3, 'La cathédrale Notre-Dame (en néerlandais Onze-Lieve-Vrouwekathedraal) à Anvers (Antwerpen) en Belgique, dédiée à la Vierge Marie, est la cathédrale du diocèse du même nom.', 'Antwerp - Cathedral of Our Lady.jpg', 'Cathédrale Notre-Dame d\'Anvers'),
+        // prettier-ignore
+        p('Q1471477', 'Musée royal des Beaux-Arts d\'Anvers', 'museum', ['museums', 'art'], 51.20833, 4.39472, 2, 'Le musée royal des Beaux-Arts d\'Anvers (Koninklijk Museum voor Schone Kunsten Antwerpen) fondé à Anvers en 1810, abrite une collection de peintures, sculptures et dessins du XIVe au XXe siècle.', 'Koninklijk Museum voor Schone Kunsten Antwerpen mit Ankündigung der Wiedereröffnung.jpg', 'Musée royal des Beaux-Arts d\'Anvers'),
+        // prettier-ignore
+        p('Q1646305', 'Museum aan de Stroom', 'museum', ['museums', 'history'], 51.22892, 4.40467, 2, 'Le Museum aan de Stroom (Musée sur le cours d\'eau) est un musée anversois ethnographique, anthropologique et maritime, posé au bord du bassin Bonaparte sur l\'ancien port d’Anvers et qui a nécessité un investissement de plus de 50 millions d\'euros ; il a…', 'MAS Antwerpen 2016-05 --1.jpg', 'Museum aan de Stroom'),
+        // prettier-ignore
+        p('Q220003', 'Zoo d\'Anvers', 'zoo', ['funParks', 'family', 'nature'], 51.21639, 4.42333, 2, 'Le zoo d’Anvers (en néerlandais : Zoo Antwerpen, stylisé « ZOO Antwerpen ») est un parc zoologique belge flamand situé dans le quartier de la gare de la ville d’Anvers.', 'Logozooanvers.jpg', 'Zoo d\'Anvers'),
+        // prettier-ignore
+        p('Q1699233', 'Musée Mayer van den Bergh', 'museum', ['museums', 'history'], 51.21552, 4.40532, 2, 'Le musée Mayer van den Bergh (Museum Mayer van den Bergh) est un musée anversois qui expose les œuvres du collectionneur Fritz Mayer van den Bergh (né à Anvers le 22 avril 1858 et décédé le 4 mai 1901).', 'LangeGasthuisstraat19front.jpg', 'Musée Mayer van den Bergh'),
+        // prettier-ignore
+        p('Q2098074', 'Musée de Sculpture en plein air de Middelheim', 'museum', ['museums', 'history'], 51.18167, 4.41361, 2, 'Le musée de Sculpture en plein air de Middelheim (nom officiel en néerlandais : Openluchtmuseum voor beeldhouwkunst Middelheim) est un musée de la sculpture moderne en plein air, établi sur le domaine de Middelheim à Anvers en Flandre.', 'Middelheimpark.jpg', 'Musée de Sculpture en plein air de Middelheim'),
+        // prettier-ignore
+        p('Q1083704', 'Église Saint-Jacques d\'Anvers', 'church', ['monuments', 'history'], 51.22021, 4.41056, 2, 'L\'église Saint-Jacques (en néerlandais : Sint-Jacobskerk) située à Anvers, en Belgique est un édifice religieux catholique construit sur le site d\'une auberge pour les pèlerins de Saint-Jacques-de-Compostelle.', 'Church of St. James (Sint-Jacob), Antwerp, Belgium, aerial view.jpg', 'Église Saint-Jacques d\'Anvers'),
+        // prettier-ignore
+        p('Q1573755', 'Musée d\'Art contemporain d\'Anvers', 'museum', ['museums', 'art'], 51.2114, 4.38972, 2, 'Le musée d\'Art contemporain d\'Anvers (néerlandais Museum van Hedendaagse Kunst Antwerpen, en abrégé M HKA ou MuHKA) est le musée d\'art contemporain de la ville d\'Anvers, en Belgique. C\'est l\'un des plus importants musées d\'art de Belgique.', 'Museum of Modern Art, Antwerp.jpg', 'Musée d\'Art contemporain d\'Anvers'),
+        // prettier-ignore
+        p('Q2718294', 'Synagogue hollandaise', 'church', ['monuments', 'history'], 51.20777, 4.39698, 2, 'La synagogue hollandaise d\'Anvers est ainsi nommée car elle a été construite par les descendants de Juifs venus de Hollande au début du XIXe siècle.', 'Antwerp-Synagogue.jpg', 'Synagogue hollandaise'),
+        // prettier-ignore
+        p('Q3911365', 'Fontaine de Brabo', 'monument', ['monuments', 'history', 'photo'], 51.22118, 4.39968, 2, 'La fontaine de Brabo (en néerlandais : Brabofontein) est une fontaine située à Anvers, en Belgique. Elle est surmontée d\'une statue de Silvius Brabo due au sculpteur Jef Lambeaux (1887).', '0978Brabofontein Grote Markt Antwerpen.JPG', 'Fontaine de Brabo'),
+        // prettier-ignore
+        p('Q2799943', 'Musée de la mode d\'Anvers', 'museum', ['museums', 'history'], 51.217, 4.39957, 2, 'Le musée de la mode d\'Anvers (en néerlandais : Modemuseum Antwerpen, abrégé MoMu) est un musée belge concernant la mode et situé à Anvers. Il est fondé en 2002. Le musée recueille, conserve, étudie et présente la mode belge.', 'Modemuseum Antwerpen.jpg', 'Musée de la mode d\'Anvers'),
+        // prettier-ignore
+        p('Q2154112', 'Théâtre Bourla', 'monument', ['localCulture', 'monuments'], 51.21596, 4.40735, 2, 'Le théâtre Bourla (également connu sous le nom de Bourlaschouwburg) est un théâtre situé à Anvers qui peut accueillir environ 900 personnes. Le bâtiment est conçu dans un style néoclassique sur le site de l\'ancien marché de la tapisserie Tapissierspand.', 'Antwerpen V7 (228128289).jpeg', 'Théâtre Bourla'),
+        // prettier-ignore
+        p('Q3813695', 'Maison des lettres', 'museum', ['museums', 'history'], 51.22271, 4.40447, 2, 'La Maison des lettres (en néerlandais : Letterenhuis, nom complet : Archief en Museum voor het Vlaamse Cultuurleven Letterenhuis, « Archive et musée pour la vie culturelle flamande Maison des lettres ») est un musée et un dépôt d\'archives relatif à la…', 'Amvc.jpg', 'Maison des lettres'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('rotterdam');
+    return {
+      city: {
+        key: 'rotterdam',
+        name: 'Rotterdam',
+        aliases: ['rotterdam'],
+        center: { latitude: 51.9167, longitude: 4.4833 },
+        timezone: 'Europe/Amsterdam',
+      },
+      places: [
+        // prettier-ignore
+        p('Q330298', 'Stade Feijenoord', 'monument', ['sport', 'monuments'], 51.89389, 4.52325, 3, 'Le stade Feijenoord, ou Stadion Feijenoord en néerlandais, communément appelé De Kuip (« La Bassine » ou « La Baignoire »), est un stade de football situé au sud de Rotterdam dans le quartier d\'IJsselmonde.', 'Rotterdam feyenoord stadion 1.jpg', 'Stade Feijenoord'),
+        // prettier-ignore
+        p('Q679527', 'Musée Boijmans Van Beuningen', 'museum', ['museums', 'art'], 51.91444, 4.47306, 3, 'Le musée Boijmans Van Beuningen est le musée de peinture et beaux-arts de Rotterdam, dans la province néerlandaise de Hollande-Méridionale.', 'Museum Boijmans Van Beuningen, Rotterdam, Zuid-Holland.jpg', 'Musée Boijmans Van Beuningen'),
+        // prettier-ignore
+        p('Q1348188', 'Pont Érasme', 'monument', ['monuments', 'history', 'photo'], 51.90864, 4.48654, 2, 'Le pont Érasme (en néerlandais : Erasmusbrug) est un pont à haubans, situé dans la commune néerlandaise de Rotterdam, dans la province de Hollande-Méridionale. Il relie la rive nord et la rive sud de la nouvelle Meuse.', 'Erasmusbrug Rotterdam 2015.jpg', 'Pont Érasme'),
+        // prettier-ignore
+        p('Q969215', 'Euromast', 'monument', ['monuments', 'history', 'photo'], 51.90547, 4.46665, 2, 'L\'Euromast est une tour de Rotterdam, située dans le quartier Scheepvaart, lui-même situé dans l\'arrondissement de Rotterdam-Centre. Haute de 185 mètres, elle est la plus haute tour des Pays-Bas ouverte au public.', 'Rotterdam euromast.jpg', 'Euromast'),
+        // prettier-ignore
+        p('Q1586277', 'Mosquée Mevalan de Rotterdam', 'church', ['monuments', 'history'], 51.92119, 4.44172, 2, 'La mosquée Mevalan est un édifice religieux destiné au culte musulman, situé à Rotterdam.', 'Mevlana Moskee Rotterdam.jpg', 'Mosquée Mevalan de Rotterdam'),
+        // prettier-ignore
+        p('Q18775796', 'Zoo de Rotterdam', 'zoo', ['funParks', 'family', 'nature'], 51.92694, 4.45333, 2, 'Le zoo de Rotterdam (en néerlandais : Diergaarde Blijdorp, du nom complet officiel ; Stichting Koninklijke Rotterdamse Diergaarde ; signifiant « Fondation du zoo royal rotterdamois »), est un parc zoologique situé dans la partie nord-ouest de la ville…', 'Blijdorp entree.jpg', 'Zoo de Rotterdam'),
+        // prettier-ignore
+        p('Q922407', 'Église Saint-Laurent de Rotterdam', 'church', ['monuments', 'history'], 51.92139, 4.485, 2, 'L\'église Saint-Laurent ou la grande église (en néerlandais : Grote of Sint-Laurenskerk, littéralement « église grande ou Saint-Laurent ») est une église protestante située dans l\'arrondissement Rotterdam-Centre de la ville de Rotterdam aux Pays-Bas.', 'GraphyArchy - Wiki00008.jpg', 'Église Saint-Laurent de Rotterdam'),
+        // prettier-ignore
+        p('Q1573958', 'Cathédrale Saint-Laurent-et-Sainte-Élisabeth de Rotterdam', 'church', ['monuments', 'history'], 51.91438, 4.4577, 2, 'La cathédrale Saint-Laurent-et-Sainte-Élisabeth est une église catholique romaine située au 305, Mathenesserlaan dans l\'arrondissement centre de la ville de Rotterdam.', 'Rotterdam mathenesserlaan kathedraal.jpg', 'Cathédrale Saint-Laurent-et-Sainte-Élisabeth de Rotterdam'),
+        // prettier-ignore
+        p('Q1416985', 'Willemsbrug', 'monument', ['monuments', 'history', 'photo'], 51.91722, 4.49556, 2, 'Le Willemsbrug (en français, pont Guillaume), est un pont routier sur la nouvelle Meuse situé au nord du pont Érasme, dans le centre de Rotterdam aux Pays-Bas.', 'Rotterdam willemsbrug.jpg', 'Willemsbrug (Rotterdam)'),
+        // prettier-ignore
+        p('Q3311591', 'Musée d\'histoire naturelle de Rotterdam', 'museum', ['museums', 'history'], 51.91056, 4.47222, 2, 'Le musée d\'histoire naturelle de Rotterdam (en néerlandais : Natuurhistorisch Museum Rotterdam, abrégé en NMR) est un musée d\'histoire naturelle à Rotterdam fondé en 1927.', 'Rotterdam westzeedijk345.jpg', 'Musée d\'histoire naturelle de Rotterdam'),
+        // prettier-ignore
+        p('Q1368513', 'Mosquée Essalamm de Rotterdam', 'church', ['monuments', 'history'], 51.89861, 4.51361, 2, 'La mosquée Essalamm est un édifice religieux destiné au culte musulman, situé à Rotterdam, dans l\'arrondissement de Feijenoord. Son dôme fait 25 mètres de hauteur et les minarets une hauteur de 50 mètres.', 'Essalam.jpg', 'Mosquée Essalamm de Rotterdam'),
+        // prettier-ignore
+        p('Q361792', 'Institut d\'architecture des Pays-Bas', 'museum', ['museums', 'history'], 51.91444, 4.47083, 2, 'L\'Institut d\'architecture des Pays-Bas (en néerlandais : Nederlands Architectuurinstituut, ou NAi) est un musée national consacré à l\'architecture et l\'urbanisme situé dans la ville de Rotterdam aux Pays-Bas.', 'Nederlands Architectuurinstituut (NAi).jpg', 'Institut d\'architecture des Pays-Bas'),
+        // prettier-ignore
+        p('Q1872824', 'Jardins et arboretum de Trompenburg', 'park', ['nature', 'family'], 51.91917, 4.51806, 2, 'Les jardins et arboretum de Trompenburg se situent à Rotterdam, dans la province néerlandaise de Hollande-Méridionale. Ils forment le jardin botanique et arboretum de la ville.', 'Arboretum Trompenburg PICT0340.jpg', 'Jardins et arboretum de Trompenburg'),
+        // prettier-ignore
+        p('Q1180002', 'Koningshavenbrug', 'monument', ['monuments', 'history', 'photo'], 51.91337, 4.49888, 2, 'Le Koningshavenbrug (littéralement, en néerlandais : le pont du port du Roi), communément appelé De Hef est un ancien pont levant ferroviaire, situé sur le Koningshaven à Rotterdam, entre l\'île Noordereiland et l\'arrondissement Feijenoord.', 'De Hef.jpg', 'Koningshavenbrug'),
+        // prettier-ignore
+        p('Q62088324', 'Musée Chabot', 'museum', ['museums', 'art'], 51.91444, 4.475, 2, 'Le musée Chabot est un musée d\'art logé dans une villa reconnue comme monument national, dans le parc des Musées à Rotterdam, entre le musée Boijmans Van Beuningen et l\'Institut d\'architecture des Pays-Bas.', 'Rotterdam museumpark11.jpg', 'Musée Chabot'),
+        // prettier-ignore
+        p('Q2399655', 'Parc des Musées', 'park', ['nature', 'family'], 51.9125, 4.47389, 2, 'Le parc des Musées (en néerlandais : Museumpark) est un parc de Rotterdam, situé entre le musée Boijmans Van Beuningen, le Westersingel, le Westzeedijk et le complexe du centre médical Érasme, un centre hospitalier universitaire affilié à l\'université…', 'Museumpark Rotterdam.jpg', 'Parc des Musées'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('luxembourg');
+    return {
+      city: {
+        key: 'luxembourg',
+        name: 'Luxembourg',
+        aliases: ['luxembourg'],
+        center: { latitude: 49.6116, longitude: 6.1338 },
+        timezone: 'Europe/Luxembourg',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1348719', 'Cathédrale Notre-Dame de Luxembourg', 'church', ['monuments', 'history'], 49.60964, 6.13131, 2, 'La cathédrale Notre-Dame de Luxembourg (en allemand Kathedrale unserer lieben Frau in Luxemburg, en luxembourgeois Kathedral Notre-Dame vu Lëtzebuerg), est un édifice religieux catholique sis à Luxembourg-Ville.', 'Luxembourg City Eurotrip (133169443).jpeg', 'Cathédrale Notre-Dame de Luxembourg'),
+        // prettier-ignore
+        p('Q585990', 'Fort Thüngen', 'monument', ['monuments', 'history', 'photo'], 49.616, 6.13819, 2, 'Le fort Thüngen est un édifice militaire du Luxembourg situé au parc Dräi Eechelen (mots luxembourgeois ; en allemand : Drei Eicheln, en français Trois Glands). Il fait partie des fortifications de la ville de Luxembourg.', 'Fuerte Thüngen, ciudad de Luxemburgo, Luxemburgo, 2023-12-16, DD 148.jpg', 'Fort Thüngen'),
+        // prettier-ignore
+        p('Q1205254', 'Palais grand-ducal', 'monument', ['monuments', 'history', 'photo'], 49.61089, 6.13283, 2, 'Le palais grand-ducal de la ville de Luxembourg est un édifice style Renaissance du XVIe siècle et la résidence en ville du grand-duc, chef d\'État du Luxembourg depuis 1890. Il se trouve au centre de la vieille ville, non loin de la place Guillaume II.', 'Palacio Gran Ducal de Luxemburgo.jpg', 'Palais grand-ducal'),
+        // prettier-ignore
+        p('Q365643', 'Pont Adolphe', 'monument', ['monuments', 'history', 'photo'], 49.60826, 6.12688, 2, 'Le pont Adolphe (luxembourgeois : Adolphe-Bréck ou Nei Bréck, allemand : Adolphe-Brücke) est situé à Luxembourg-Ville, dans le sud du Luxembourg.', 'Adolphe Bridge post 2017 renovation works - 7 August 2018.jpg', 'Pont Adolphe'),
+        // prettier-ignore
+        p('Q2585886', 'Nationalmusée um Fëschmaart', 'museum', ['museums', 'history'], 49.61194, 6.13306, 2, 'Le Nationalmusée um Fëschmaart (Musée national d\'archéologie, d\'histoire et d\'art, en luxembourgeois : Nationalmusée fir Archeologie, Geschicht a Konscht, en allemand : Nationalmuseum für Archäologie, Geschichte und Kunst et abrégé MNAHA), est un musée…', 'Luxembourg, MNAHA 2023 (101).jpg', 'Nationalmusée um Fëschmaart'),
+        // prettier-ignore
+        p('Q1552790', 'Luxembourg American Cemetery and Memorial', 'monument', ['monuments', 'history', 'photo'], 49.61222, 6.18528, 2, 'Le cimetière américain de Luxembourg (en anglais : Luxembourg American Cemetery and Memorial) est un cimetière militaire américain situé à Luxembourg-Hamm. Il est administré par l\'American Battle Monuments Commission.', 'Luxembourg American Cemetery.jpg', 'Luxembourg American Cemetery and Memorial'),
+        // prettier-ignore
+        p('Q1955758', 'Musée d\'Art moderne Grand-Duc Jean', 'museum', ['museums', 'art'], 49.6171, 6.1399, 2, 'Le musée d’Art moderne Grand-Duc Jean (forme abrégée : Mudam) est un musée luxembourgeois consacré aux arts modernes, situé dans le quartier du Kirchberg, à Luxembourg.', 'Drei Eicheln mit Mudammuseum.jpg', 'Musée d\'Art moderne Grand-Duc Jean'),
+        // prettier-ignore
+        p('Q359860', 'Pont Grande-Duchesse Charlotte', 'monument', ['monuments', 'history', 'photo'], 49.61778, 6.13083, 2, 'Le pont Grande-Duchesse Charlotte (en luxembourgeois Groussherzogin-Charlotte-Bréck, en allemand Großherzogin-Charlotte-Brücke) est situé à Luxembourg-Ville, dans le sud du Luxembourg.', 'Luxembourg, Pont G-D Charlotte (1a).jpg', 'Pont Grande-Duchesse Charlotte'),
+        // prettier-ignore
+        p('Q334068', 'Abbaye de Neimënster', 'church', ['monuments', 'history'], 49.60952, 6.13588, 2, 'L\'abbaye de Neumünster, officiellement dénommée abbaye de Neimënster depuis 2014, est un ancien monastère de moines bénédictins sis dans le quartier de Grund à Luxembourg, au Grand-Duché de Luxembourg.', 'Abadía Neumünster, ciudad de Luxemburgo, Luxemburgo, 2023-12-16, DD 66-68 HDR.jpg', 'Abbaye de Neimënster'),
+        // prettier-ignore
+        p('Q3246798', 'Église des Saints-Apôtres-Pierre-et-Paul de Luxembourg', 'church', ['monuments', 'history'], 49.61417, 6.11917, 2, 'L\'église des Saints-Apôtres-Pierre-et-Paul est la première église orthodoxe russe au Luxembourg. Elle est sous la juridiction du diocèse d\'Europe occidentale de l\'Église orthodoxe russe hors frontières et est située rue Jean-Pierre Probst, à Luxembourg.', 'Luxembourg Russian Orthodox Church 02.jpg', 'Église des Saints-Apôtres-Pierre-et-Paul de Luxembourg'),
+        // prettier-ignore
+        p('Q2375191', 'Synagogue de Luxembourg', 'church', ['monuments', 'history'], 49.60972, 6.12166, 2, 'La synagogue de Luxembourg est un monument religieux de la capitale du Luxembourg.', 'Luxembourg City Synagogue 01a.jpg', 'Synagogue de Luxembourg'),
+        // prettier-ignore
+        p('Q1414793', 'Place d\'Armes', 'monument', ['monuments', 'history', 'photo'], 49.61111, 6.12889, 2, 'La place d\'Armes (luxembourgeois : Plëss ou Plëss d\'Arem) est une place dans la ville de Luxembourg, la capitale du Grand-Duché de Luxembourg.', 'Place d\'Armes Luxembourg.jpg', 'Place d\'Armes (Luxembourg)'),
+        // prettier-ignore
+        p('Q2970684', 'Château de Septfontaines', 'monument', ['monuments', 'history', 'photo'], 49.6257, 6.10507, 2, 'Le château de Septfontaines, situé au cœur de la ville de Luxembourg, est l\'ancienne résidence seigneuriale des frères Boch érigée au XVIIIe siècle. Elle faisait partie du site de la manufacture de porcelaine Villeroy & Boch.', 'Septfontaines Rollingergrund.JPG', 'Château de Septfontaines (Luxembourg)'),
+        // prettier-ignore
+        p('Q15107302', 'Musée Dräi Eechelen', 'museum', ['museums', 'history'], 49.61652, 6.13917, 2, 'Le musée Dräi Eechelen (soit en traduction littérale depuis le luxembourgeois : Musée des trois glands) est un musée situé dans le quartier Kirchberg de Luxembourg-Ville, Luxembourg.', 'Fort Thüngen - Musée Dräi Eechelen 2017-04.jpg', 'Musée Dräi Eechelen'),
+        // prettier-ignore
+        p('Q359872', 'Place Guillaume II', 'monument', ['monuments', 'history', 'photo'], 49.61083, 6.13028, 2, 'La place Guillaume II (luxembourgeois : Knuedler) est une place centrale dans la ville de Luxembourg.', 'Luxembourg pl Guillaume Knuedler vers rue Reine 01.jpg', 'Place Guillaume II'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('lucerne');
+    return {
+      city: {
+        key: 'lucerne',
+        name: 'Lucerne',
+        aliases: ['lucerne', 'luzern'],
+        center: { latitude: 47.05, longitude: 8.3 },
+        timezone: 'Europe/Zurich',
+      },
+      places: [
+        // prettier-ignore
+        p('Q25225', 'Kapellbrücke', 'monument', ['monuments', 'history', 'photo'], 47.05172, 8.30763, 3, 'Le pont dit Kapellbrücke (plus connu en français sous le nom de « pont de Lucerne ») est un pont de bois et une attraction touristique majeure de la ville de Lucerne en Suisse.', 'Kapellbrücke Dawn.jpg', 'Kapellbrücke'),
+        // prettier-ignore
+        p('Q688214', 'Lion de Lucerne', 'monument', ['monuments', 'history', 'photo'], 47.05833, 8.31056, 2, 'Le Lion de Lucerne (en allemand : Löwendenkmal) est une sculpture située à Lucerne, en Suisse.', 'Lion Monument.jpg', 'Lion de Lucerne'),
+        // prettier-ignore
+        p('Q16940', 'Rotsee', 'monument', ['monuments', 'history', 'photo'], 47.07014, 8.3147, 2, 'Le Rotsee (parfois écrit Rootsee) est un lac naturel de Suisse, situé dans le canton de Lucerne. De forme rectangulaire, il mesure environ 2,5 kilomètres de long pour 250 mètres de large.', 'Rotsee.jpg', 'Rotsee'),
+        // prettier-ignore
+        p('Q675515', 'Église des Jésuites de Lucerne', 'church', ['monuments', 'history'], 47.05065, 8.30515, 2, 'L\'ancienne église des Jésuites (Jesuitenkirche) ou église Saint-François-Xavier est une église catholique baroque, sise dans la vieille ville de Lucerne en Suisse alémanique.', 'Luzern Jesuitenkirche.jpg', 'Église des Jésuites de Lucerne'),
+        // prettier-ignore
+        p('Q670595', 'Musée suisse des transports', 'museum', ['museums', 'history'], 47.05278, 8.33583, 2, 'Le Musée suisse des Transports à Lucerne est non seulement un musée des transports et de la communication éclectique, mais également le musée le plus visité de Suisse.', 'Verkehrshaus4.jpg', 'Musée suisse des transports'),
+        // prettier-ignore
+        p('Q680284', 'Spreuerbrücke', 'monument', ['monuments', 'history', 'photo'], 47.0519, 8.30174, 2, 'Le Spreuerbrücke est un pont couvert en bois de la ville de Lucerne (Suisse) datant de 1408. Il est nommé aussi « Pont de la Danse des Morts » par ses 67 panneaux de Kaspar Meglinger (1626-1635) qui en font partie intégrante.', 'Spreuerbruecke Delsener.jpg', 'Spreuerbrücke'),
+        // prettier-ignore
+        p('Q665311', 'Palais de la culture et des congrès de Lucerne', 'museum', ['museums', 'history'], 47.0506, 8.31212, 2, 'Le palais de la culture et des congrès (en allemand : Kultur- und Kongresszentrum Luzern, abrégé en KKL) est un édifice culturel multifonctionnel, construit à Lucerne selon les plans de Jean Nouvel.', 'Luzern asv2022-10 Kultur- und Kongresszentrum.jpg', 'Palais de la culture et des congrès de Lucerne'),
+        // prettier-ignore
+        p('Q895178', 'Panorama Bourbaki', 'museum', ['museums', 'history'], 47.05705, 8.31127, 2, 'Le Panorama Bourbaki est une peinture cylindrique de 10 mètres de haut sur 35,6 mètres de diamètre (112 mètres de développement), conservée dans un musée consacré à Lucerne en Suisse.', 'Bourbaki Panorama.jpg', 'Panorama Bourbaki'),
+        // prettier-ignore
+        p('Q691880', 'Château de Meggenhorn', 'monument', ['monuments', 'history', 'photo'], 47.03526, 8.3562, 2, 'Le château de Meggenhorn, appelé en allemand Schloss Meggenhorn, est un château situé sur le territoire de la commune lucernoise de Meggen, en Suisse.', 'Schloss Meggenhorn.jpg', 'Château de Meggenhorn'),
+        // prettier-ignore
+        p('Q18221786', 'Musée Richard-Wagner', 'museum', ['museums', 'history'], 47.04118, 8.32814, 2, 'Le musée Richard-Wagner, appelé en allemand Richard Wagner Museum, est un musée consacré au compositeur Richard Wagner et situé dans la ville suisse de Lucerne.', 'Tribschen-Wagner-Museum-Klavier-Raum.jpg', 'Musée Richard-Wagner (Lucerne)'),
       ],
     };
   })(),
