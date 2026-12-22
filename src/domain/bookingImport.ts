@@ -212,12 +212,22 @@ function spanDays(from: ISODate, to: ISODate): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
 
-function detectDates(lines: readonly string[], today: ISODate) {
+/** Date annoncée par un libellé (« Arrivée », « Départ »), avec son heure si elle est écrite. */
+interface LabelledDate {
+  date: ISODate;
+  time: string | null;
+  /** Ligne du libellé, et ligne où la date est écrite (la même, ou la suivante). */
+  line: number;
+  dateLine: number;
+}
+
+const ARRIVAL_LABEL = /(arriv[ée]e|arrival|check[- ]?in)/i;
+const DEPARTURE_LABEL = /(d[ée]part|departure|check[- ]?out)/i;
+
+function detectDates(lines: readonly string[], today: ISODate, kind: BookingKind) {
   const all: FoundDate[] = [];
-  let start: FoundDate | null = null;
-  let end: FoundDate | null = null;
-  let startTime: string | null = null;
-  let endTime: string | null = null;
+  const arrivals: LabelledDate[] = [];
+  const departures: LabelledDate[] = [];
 
   // Libellé seul (« Date de réservation ») : la date ignorée est sur la ligne suivante.
   const ignored = new Set<number>();
@@ -239,29 +249,67 @@ function detectDates(lines: readonly string[], today: ISODate) {
     const after = lines[index + (dates.length ? 1 : 2)] ?? '';
     const timeSource = `${dates.length ? line : next} ${after.length <= 24 && !datesInLine(after, today).length ? after : ''}`;
     if (!labelled.length) return;
-    if (!start && /(arriv[ée]e|arrival|check[- ]?in)/i.test(line)) {
-      start = { date: labelled[0], line: index };
-      startTime = timeOnLine(timeSource);
-    } else if (!end && /(d[ée]part|departure|check[- ]?out)/i.test(line) && start) {
-      end = { date: labelled[0], line: index };
-      endTime = timeOnLine(timeSource);
+    const dateLine = dates.length ? index : index + 1;
+    const arrival = ARRIVAL_LABEL.exec(line);
+    const departure = DEPARTURE_LABEL.exec(line);
+    if (arrival && departure) {
+      // Les deux libellés sur une ligne (« Arrivée … Départ … ») : les dates dans le même ordre, sans heure sûre.
+      const [first, second] = arrival.index < departure.index ? [arrivals, departures] : [departures, arrivals];
+      first.push({ date: labelled[0], time: null, line: index, dateLine });
+      if (labelled.length > 1) second.push({ date: labelled[1], time: null, line: index, dateLine });
+    } else if (arrival || departure) {
+      (arrival ? arrivals : departures).push({ date: labelled[0], time: timeOnLine(timeSource), line: index, dateLine });
     }
   });
 
-  // Les libellés « Arrivée » / « Départ » ont donné les deux dates.
-  const s = start as FoundDate | null;
-  const e = end as FoundDate | null;
-  if (s && e && e.date >= s.date && spanDays(s.date, e.date) <= MAX_SPAN_DAYS) {
-    return { startDate: s.date, endDate: e.date, startTime, endTime };
+  const sameStay = (from: ISODate, to: ISODate) => to >= from && spanDays(from, to) <= MAX_SPAN_DAYS;
+  const lineOf = (date: ISODate) => all.find((entry) => entry.date === date)?.line;
+
+  // Un trajet : on PART d'abord (« Départ » = le début), alors qu'on ARRIVE d'abord dans un logement.
+  // Sorte inconnue : l'ordre des libellés dans le texte le dit.
+  const firstArrival = arrivals[0]?.line ?? Infinity;
+  const firstDeparture = departures[0]?.line ?? Infinity;
+  const trip = kind === 'lodging' ? false : kind === 'other' ? firstDeparture < firstArrival : true;
+
+  if (trip && departures.length) {
+    const start = departures[0];
+    // Un second départ, un autre jour : c'est le retour.
+    const back = departures.find((entry) => entry.line > start.line && entry.date > start.date && sameStay(start.date, entry.date));
+    if (back) return { startDate: start.date, endDate: back.date, startTime: start.time, endTime: back.time };
+    // Une date plus tardive ailleurs (« Retour le 9 mai ») ; une date d'ARRIVÉE n'est pas un retour.
+    const arrivalLines = new Set(arrivals.map((entry) => entry.dateLine));
+    const later = all
+      .filter((entry) => !arrivalLines.has(entry.line) && entry.date > start.date && sameStay(start.date, entry.date))
+      .map((entry) => entry.date)
+      .sort();
+    const last = later.at(-1);
+    if (last) {
+      const endLine = lineOf(last);
+      return { startDate: start.date, endDate: last, startTime: start.time, endTime: endLine !== undefined ? timeOnLine(lines[endLine]) : null };
+    }
+    // Trajet simple : l'heure d'arrivée du même jour, si elle est écrite (la dernière, s'il y a une correspondance).
+    const arrivalTime = arrivals
+      .filter((entry) => entry.line >= start.line && entry.date === start.date && entry.time !== null && (start.time === null || entry.time > start.time))
+      .map((entry) => entry.time as string)
+      .sort()
+      .at(-1);
+    return { startDate: start.date, endDate: arrivalTime ? start.date : null, startTime: start.time, endTime: arrivalTime ?? null };
+  }
+
+  // Un séjour : « Arrivée » puis « Départ ».
+  const s = arrivals[0] ?? null;
+  const e = s ? (departures.find((entry) => entry.line >= s.line) ?? null) : null;
+  const startTime = s?.time ?? null;
+  if (s && e && sameStay(s.date, e.date)) {
+    return { startDate: s.date, endDate: e.date, startTime, endTime: e.time };
   }
 
   // Sinon : la première date du séjour, et la plus lointaine qui reste dans un même séjour.
   if (!all.length) return { startDate: s?.date ?? null, endDate: null, startTime, endTime: null };
-  const first = s?.date ?? [...all].sort((a, b) => (a.date < b.date ? -1 : 1))[0].date;
-  const later = all.map((entry) => entry.date).filter((date) => date >= first && spanDays(first, date) <= MAX_SPAN_DAYS);
+  const first = s?.date ?? [...all].sort((x, y) => (x.date < y.date ? -1 : 1))[0].date;
+  const later = all.map((entry) => entry.date).filter((date) => sameStay(first, date));
   const last = later.sort().at(-1) ?? first;
   // Heure écrite sur la ligne de la date (« Le 12/06/2027 à 07h52 »), sinon aucune.
-  const lineOf = (date: ISODate) => all.find((entry) => entry.date === date)?.line;
   const startLine = lineOf(first);
   const endLine = last !== first ? lineOf(last) : undefined;
   return {
@@ -367,11 +415,25 @@ function cleanLine(line: string): string {
   return line.replace(/\s+/g, ' ').replace(/^[\s\-–•·:]+|[\s\-–•·:]+$/g, '').trim();
 }
 
+/** « Voiture 7, place 42 » : une place assise, pas une adresse. */
+const SEAT = /\b(voiture|coach|wagon|si[èe]ge|seat)\s*(?:n°|no\.?)?\s*\d|\bplace\s*(?:n°|no\.?)?\s*\d/i;
+// Tableau d'un PDF : « Adresse 12 rue des Lilas, 75011 Paris » (libellé et valeur sur une ligne, sans deux-points).
+const ADDRESS_ROW = /^\s*(?:adresse|address)\s+(\S.{5,})$/i;
+
+function looksLikeAddress(text: string): boolean {
+  return /\d/.test(text) && (text.includes(',') || /\b\d{4,5}\b/.test(text) || STREET.test(text) || STREET_FIRST.test(text));
+}
+
 function detectAddress(lines: readonly string[]): string {
   for (let index = 0; index < lines.length; index += 1) {
-    const m = ADDRESS_LABEL.exec(lines[index]);
     // « Votre adresse e-mail : … » n'est pas l'adresse du logement.
-    if (!m || /@|https?:|e-?mail/i.test(lines[index])) continue;
+    if (/@|https?:|e-?mail/i.test(lines[index])) continue;
+    const m = ADDRESS_LABEL.exec(lines[index]);
+    if (!m) {
+      const row = ADDRESS_ROW.exec(lines[index]);
+      if (row && looksLikeAddress(row[1])) return cleanLine(row[1]).slice(0, 160);
+      continue;
+    }
     const same = cleanLine(m[1] ?? m[2] ?? '');
     if (same.length >= 6) return same.slice(0, 160);
     // Libellé seul : l'adresse est sur une ou deux lignes en dessous.
@@ -379,12 +441,12 @@ function detectAddress(lines: readonly string[]): string {
     const first = below[0] ?? '';
     if (first.length >= 6) {
       const second = below[1] ?? '';
-      // Rue sur une ligne, code postal et ville sur la suivante.
-      const join = !first.includes(',') && /\b\d{4,5}\b/.test(second) && second.length < 60;
-      return (join ? `${first}, ${second}` : first).slice(0, 160);
+      // Rue sur une ligne, code postal et ville sur la suivante ; ou ligne coupée après une virgule.
+      const join = second.length < 60 && ((!first.includes(',') && /\b\d{4,5}\b/.test(second)) || (first.endsWith(',') && second !== ''));
+      return (join ? `${first.replace(/,$/, '')}, ${second}` : first.replace(/,$/, '')).slice(0, 160);
     }
   }
-  const line = lines.find((entry) => STREET.test(entry) || STREET_FIRST.test(entry));
+  const line = lines.find((entry) => (STREET.test(entry) || STREET_FIRST.test(entry)) && !SEAT.test(entry));
   return line ? cleanLine(line).slice(0, 160) : '';
 }
 
@@ -392,13 +454,25 @@ const REFERENCE =
   /(code de confirmation|confirmation code|confirmation number|num[ée]ro de (?:r[ée]servation|confirmation|dossier)|n° de (?:r[ée]servation|confirmation|dossier)|r[ée]f[ée]rence(?: de r[ée]servation)?|booking (?:number|reference|ref)|reservation (?:number|code)|pnr|dossier)\s*(?:n°|no\.?|#)?\s*[:：]?\s*([A-Z0-9][A-Z0-9.-]{3,19}[A-Z0-9])/i;
 
 function detectReference(lines: readonly string[]): string {
+  const valid = (code: string) => /\d|^[A-Z]{5,8}$/.test(code);
   for (let index = 0; index < lines.length; index += 1) {
     const m = REFERENCE.exec(lines[index]);
-    if (m && /\d|^[A-Z]{5,8}$/.test(m[2])) return m[2].toUpperCase();
+    if (m && valid(m[2])) return m[2].toUpperCase();
     // Libellé seul, code sur la ligne suivante.
     if (/(code de confirmation|confirmation code|r[ée]f[ée]rence|booking number|n° de r[ée]servation)\s*[:：]?\s*$/i.test(lines[index])) {
       const next = cleanLine(lines[index + 1] ?? '');
-      if (/^[A-Z0-9][A-Z0-9.-]{3,19}$/i.test(next) && /\d|^[A-Z]{5,8}$/.test(next)) return next.toUpperCase();
+      if (/^[A-Z0-9][A-Z0-9.-]{3,19}$/i.test(next) && valid(next)) return next.toUpperCase();
+    }
+    // Case étroite d'un tableau (PDF) : libellé coupé en deux ou trois lignes courtes (« Numéro de » / « confirmation » / « 4127.889 »).
+    if (!m && lines[index].length <= 40) {
+      for (const span of [2, 3]) {
+        const parts = lines.slice(index, index + span);
+        if (parts.length < span || parts.some((part) => part.length > 40)) break;
+        const joined = REFERENCE.exec(parts.join(' '));
+        // Le libellé commence sur la première ligne et le code est plus bas.
+        const spans = joined && joined.index < parts[0].length && joined.index + joined[0].length > parts[0].length;
+        if (joined && spans && valid(joined[2])) return joined[2].toUpperCase();
+      }
     }
   }
   return '';
@@ -416,10 +490,10 @@ export function parseBooking(text: string, today: ISODate): BookingDraft {
     .map((line) => line.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
   if (!lines.length) return emptyBooking();
-  const joined = lines.join('\n');
+  const found = detectKind(lines.join('\n'));
   return {
-    ...detectKind(joined),
-    ...detectDates(lines, today),
+    ...found,
+    ...detectDates(lines, today, found.kind),
     ...detectAmount(lines),
     address: detectAddress(lines),
     reference: detectReference(lines),

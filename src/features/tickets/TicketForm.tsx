@@ -73,6 +73,11 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
   const initialInstant = ticket ? ticket.startsAt : detected.startsAt;
   const initialParts = initialInstant ? splitInstant(initialInstant, initialTz) : null;
   const detectedDay = !ticket && detected.day ? parseISODate(detected.day) : null;
+  // Heure écrite dans le document (texte d'un PDF) : proposée avec le jour, à l'heure du lieu.
+  const detectedClock = detectedDay && !Number.isNaN(detectedDay.getTime()) ? /^(\d{2}):(\d{2})$/.exec(detected.time ?? '') : null;
+  const detectedTime = detectedDay && detectedClock
+    ? new Date(detectedDay.getFullYear(), detectedDay.getMonth(), detectedDay.getDate(), Number(detectedClock[1]), Number(detectedClock[2]), 0, 0)
+    : null;
 
   const [type, setType] = useState<TicketType>(ticket?.type ?? detected.type);
   const [title, setTitle] = useState(ticket?.title ?? detected.title);
@@ -80,7 +85,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
   const [day, setDay] = useState<Date | null>(
     initialParts?.day ?? (detectedDay && !Number.isNaN(detectedDay.getTime()) ? detectedDay : null),
   );
-  const [time, setTime] = useState<Date | null>(initialParts?.time ?? null);
+  const [time, setTime] = useState<Date | null>(initialParts?.time ?? detectedTime);
   const [timeError, setTimeError] = useState<string | undefined>(undefined);
   const [tz, setTz] = useState<TimeZone>(initialTz);
   const [location, setLocation] = useState(ticket?.location ?? detected.location);

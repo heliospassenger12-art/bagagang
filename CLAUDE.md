@@ -437,7 +437,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `src/services/bookingImport.ts`) : on colle le mail de confirmation (lu SUR LE TÉLÉPHONE, rien n'est envoyé) et/ou
   on ajoute des billets (PDF, photo, Wallet, même lecture que « Nouveau billet », `analyseTicket`). Seul ce qui est
   ÉCRIT dans le mail est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé, tout reste
-  modifiable. L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
+  modifiable. Le TEXTE d'un PDF est lu lui aussi sur le téléphone (`src/domain/pdfText.ts` : lecteur écrit pour
+  l'app, sans module natif, même code sur iPhone et sur le web ; `src/services/pdfText.ts`, décompression `pako`) :
+  dans « Importer » il remplit le champ s'il est vide, dans « Nouveau billet » il propose type, jour, heure, lieu et
+  référence (`detectFromPdf`). Un PDF scanné (une image) ou protégé par mot de passe n'est pas lu, et l'écran le
+  dit ; le texte d'une PHOTO n'est pas lu (pas de reconnaissance de caractères dans Expo Go) : l'écran conseille de
+  copier le texte depuis Photos puis « Coller ». Dans un trajet, « Départ » est le début et « Arrivée » la fin
+  (l'inverse d'un logement) ; un second départ un autre jour est le retour. L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
   il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
   « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
   n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre

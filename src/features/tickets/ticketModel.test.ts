@@ -109,6 +109,43 @@ describe('détection à l’import', () => {
     expect(titleFromFileName('.pdf')).toBe('');
   });
 
+  it('reprend ce qui est écrit dans le texte d’un PDF (sorte, jour, heure, référence)', () => {
+    const text = 'Billet électronique — SNCF\nRéférence QX7R2M\nDépart Paris Gare de Lyon — 12 mars 2027 à 08:14\nArrivée Marseille Saint-Charles — 12 mars 2027 à 11:32\nVoiture 7, place 42';
+    expect(detectFromPdf('document.pdf', { text, failure: null }, '2026-12-22')).toMatchObject({
+      source: 'pdfText',
+      type: 'train',
+      typeGuessed: false,
+      title: 'Document',
+      day: '2027-03-12',
+      time: '08:14',
+      reference: 'QX7R2M',
+      location: '',
+      startsAt: null,
+    });
+    const hotel = 'Booking.com\nArrivée : 10 juillet 2027\nDépart : 12 juillet 2027\nAdresse : 12 rue de l’Exemple, 75011 Paris';
+    expect(detectFromPdf('confirmation.pdf', { text: hotel, failure: null }, '2026-12-22')).toMatchObject({
+      source: 'pdfText',
+      type: 'hotel',
+      day: '2027-07-10',
+      time: null,
+      location: '12 rue de l’Exemple, 75011 Paris',
+    });
+  });
+
+  it('dit pourquoi un PDF n’a rien donné, et garde alors le nom du fichier', () => {
+    const scan = detectFromPdf('billet-tgv.pdf', { text: '', failure: 'no-text' }, '2026-12-22');
+    expect(scan).toMatchObject({ source: 'pdfScan', type: 'train', typeGuessed: true, title: 'Billet tgv', day: null, reference: '' });
+    expect(detectFromPdf('x.pdf', { text: '', failure: 'protected' }, '2026-12-22').source).toBe('pdfLocked');
+    // Du texte, mais rien d'une réservation : rien n'est inventé.
+    expect(detectFromPdf('notes.pdf', { text: 'Liste de courses : pain, lait, œufs.', failure: null }, '2026-12-22')).toMatchObject({
+      source: 'pdf',
+      type: 'other',
+      day: null,
+      time: null,
+      reference: '',
+    });
+  });
+
   it('reprend une carte Wallet lue, ou se rabat sur le nom du fichier', () => {
     const draft = {
       type: 'concert' as const,

@@ -1,8 +1,10 @@
 /**
  * Billets : petites fonctions PURES utilisées par les écrans (tri, lecture de
- * ce qu'un code-barres ou un nom de fichier nous apprend). Testées dans
- * ticketModel.test.ts.
+ * ce qu'un code-barres, le texte d'un PDF ou un nom de fichier nous apprend).
+ * Testées dans ticketModel.test.ts.
  */
+import { parseBooking, type BookingKind } from '@/domain/bookingImport';
+import type { PdfTextFailure } from '@/domain/pdfText';
 import { bcbpDate, guessTicketType, parseBCBP, suggestTicketTitle } from '@/domain/tickets';
 import type { ISODate, ISODateTime, Ticket, TicketBarcode, TicketFileKind, TicketType } from '@/domain/types';
 
@@ -37,7 +39,21 @@ export function sortTickets(tickets: readonly Ticket[]): Ticket[] {
 }
 
 /** D'où viennent les informations pré-remplies (sert à choisir le message affiché). */
-export type DetectionSource = 'boardingPass' | 'barcode' | 'noBarcode' | 'pkpass' | 'pkpassUnreadable' | 'pdf' | 'manual';
+export type DetectionSource =
+  | 'boardingPass'
+  | 'barcode'
+  | 'noBarcode'
+  | 'pkpass'
+  | 'pkpassUnreadable'
+  /** PDF dont le texte a été lu et a donné quelque chose. */
+  | 'pdfText'
+  /** PDF lu, mais rien de reconnu dans son texte. */
+  | 'pdf'
+  /** PDF sans texte (une image, un scan). */
+  | 'pdfScan'
+  /** PDF protégé par un mot de passe. */
+  | 'pdfLocked'
+  | 'manual';
 
 /** Ce que l'import a permis de pré-remplir. Tout reste modifiable dans le formulaire. */
 export interface TicketDetection {
@@ -48,6 +64,8 @@ export interface TicketDetection {
   title: string;
   /** Jour seul (carte d'embarquement : le code-barres ne contient pas l'heure). */
   day: ISODate | null;
+  /** Heure écrite dans le document (« 08:14 », à l'heure du lieu), avec `day`. */
+  time: string | null;
   /** Instant complet (carte Wallet). */
   startsAt: ISODateTime | null;
   location: string;
@@ -66,6 +84,7 @@ const EMPTY: TicketDetection = {
   typeGuessed: false,
   title: '',
   day: null,
+  time: null,
   startsAt: null,
   location: '',
   reference: '',
@@ -126,9 +145,45 @@ export function detectFromImage(barcode: TicketBarcode | null, fileName: string,
   };
 }
 
-/** PDF importé : seul le nom du fichier nous renseigne. */
-export function detectFromPdf(fileName: string): TicketDetection {
-  return { ...EMPTY, ...guessFromName(fileName), source: 'pdf', title: titleFromFileName(fileName) };
+/** Ce que la lecture du texte d'un PDF a donné (`readPdfText`, sur le téléphone). */
+export interface PdfRead {
+  text: string;
+  failure: PdfTextFailure | null;
+}
+
+const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
+  lodging: 'hotel',
+  flight: 'flight',
+  train: 'train',
+  bus: 'bus',
+  boat: 'boat',
+  car: null,
+  other: null,
+};
+
+/**
+ * PDF importé. Avec son texte (`read`), on reprend ce qui y est ÉCRIT : sorte de billet, jour,
+ * heure, adresse, référence (même lecture que « Importer une réservation »). Sans texte (scan,
+ * mot de passe), seul le nom du fichier nous renseigne. `today` complète une date écrite sans année.
+ */
+export function detectFromPdf(fileName: string, read: PdfRead | null = null, today: ISODate | null = null): TicketDetection {
+  const base: TicketDetection = { ...EMPTY, ...guessFromName(fileName), source: 'pdf', title: titleFromFileName(fileName) };
+  if (!read || !today) return base;
+  if (read.failure === 'protected') return { ...base, source: 'pdfLocked' };
+  if (read.failure || !read.text.trim()) return { ...base, source: 'pdfScan' };
+  const booking = parseBooking(read.text, today);
+  const type = TICKET_TYPE_OF[booking.kind];
+  if (!type && !booking.startDate && !booking.address && !booking.reference) return base;
+  return {
+    ...base,
+    source: 'pdfText',
+    type: type ?? base.type,
+    typeGuessed: type ? false : base.typeGuessed,
+    day: booking.startDate,
+    time: booking.startDate ? booking.startTime : null,
+    location: booking.address,
+    reference: booking.reference,
+  };
 }
 
 /** Champs utiles d'une carte Wallet déjà lue (voir `passToTicketDraft` dans services/pkpass). */

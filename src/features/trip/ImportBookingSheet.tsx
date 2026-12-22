@@ -4,13 +4,13 @@ import { StyleSheet, View } from 'react-native';
 import { emptyBooking, isEmptyBooking, parseBooking, type BookingDraft } from '@/domain/bookingImport';
 import { formatDateRange, formatDayShort, todayISO } from '@/domain/dates';
 import type { CurrencyCode } from '@/domain/types';
-import { analyseTicket } from '@/features/tickets/analyseTicket';
+import { analyseTicketFile } from '@/features/tickets/analyseTicket';
 import { t } from '@/i18n';
 import { pickTicketDocument, pickTicketImage, type DocumentResult } from '@/services/documents';
 import { deleteFile } from '@/services/files';
 import { haptics } from '@/services/haptics';
 import { readClipboardText } from '@/services/share';
-import { Button, Icon, IconButton, Sheet, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Icon, IconButton, InfoButton, Sheet, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 
 import {
   amountTextOf,
@@ -41,8 +41,9 @@ const TICKET_ICONS: Record<string, IconName> = {
 };
 
 /**
- * « Importer » : coller le mail de confirmation (lu sur le téléphone, rien n'est envoyé) et/ou
- * ajouter des billets. Ce qui est trouvé s'affiche aussitôt et reste modifiable.
+ * « Importer » : coller le mail de confirmation et/ou ajouter des billets. Le texte d'un PDF ajouté
+ * est lu lui aussi (s'il n'y a pas déjà un mail collé). Tout est lu sur le téléphone, rien n'est
+ * envoyé. Ce qui est trouvé s'affiche aussitôt et reste modifiable.
  */
 export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, onUse }: ImportBookingSheetProps) {
   const { colors, radius, spacing } = useTheme();
@@ -53,10 +54,16 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
   const [amountText, setAmountText] = useState(initial?.amountText ?? '');
   const [tickets, setTickets] = useState<PendingTicket[]>(initial?.tickets ?? []);
   const [busy, setBusy] = useState(false);
+  // Le texte affiché vient d'un PDF ajouté (et non d'un mail collé) : on le dit sous le champ.
+  const [fromPdf, setFromPdf] = useState(false);
   // Fichiers copiés pendant CETTE ouverture : effacés si l'on ferme sans « Utiliser ».
   const added = useRef<string[]>([]);
+  // Texte du champ au moment où un fichier finit d'être lu (le choix du fichier prend du temps).
+  const currentText = useRef(initial?.text ?? '');
 
-  const read = (value: string) => {
+  const read = (value: string, pdf = false) => {
+    currentText.current = value;
+    setFromPdf(pdf && value.trim() !== '');
     setText(value);
     const parsed = parseBooking(value, todayISO());
     setBooking(parsed);
@@ -83,8 +90,12 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
         return void toast.show(t(unsupported ? 'tickets.source.unsupported' : 'tickets.source.importFailed'), { tone: 'danger' });
       }
       added.current.push(result.document.file);
-      const detection = await analyseTicket(result.document);
+      const { detection, text: fileText } = await analyseTicketFile(result.document);
       setTickets((current) => [...current, { document: result.document, detection }]);
+      // PDF : son texte remplit le champ s'il est vide (un mail déjà collé garde la priorité).
+      if (fileText && !currentText.current.trim()) read(fileText, true);
+      else if (detection.source === 'pdfScan') toast.show(t('trip.import.pdfScan'));
+      else if (detection.source === 'pdfLocked') toast.show(t('trip.import.pdfLocked'));
       haptics.light();
     } catch (error) {
       console.warn('[import] billet impossible', error);
@@ -161,10 +172,25 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
           testID="import-text"
         />
 
+        {fromPdf ? (
+          <Text variant="footnote" tone="secondary" testID="import-from-pdf">
+            {t('trip.import.fromPdf')}
+          </Text>
+        ) : null}
+
         {text.trim() && !found ? (
           <Text variant="footnote" tone="secondary" testID="import-nothing">
             {t('trip.import.nothing')}
           </Text>
+        ) : null}
+
+        {!text.trim() ? (
+          <InfoButton
+            label={t('trip.import.shotLabel')}
+            title={t('trip.import.shotTitle')}
+            lines={[t('trip.import.shotLine1'), t('trip.import.shotLine2'), t('trip.import.shotLine3')]}
+            testID="import-shot-info"
+          />
         ) : null}
 
         {found ? (

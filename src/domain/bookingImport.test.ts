@@ -171,6 +171,93 @@ Prix  € 342,60`,
   });
 });
 
+describe('parseBooking : trajets (on part avant d’arriver)', () => {
+  it('billet de train : « Départ » donne le début, « Arrivée » la fin, et une place n’est pas une adresse', () => {
+    const draft = parseBooking(
+      'Billet électronique — SNCF\nRéférence QX7R2M\nDépart Paris Gare de Lyon — 12 mars 2027 à 08:14\nArrivée Marseille Saint-Charles — 12 mars 2027 à 11:32\nVoiture 7, place 42 2de classe\nPrix total 79,00 €\nÉmis le 3 février 2027',
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'train',
+      startDate: '2027-03-12',
+      endDate: '2027-03-12',
+      startTime: '08:14',
+      endTime: '11:32',
+      amountMinor: 7900,
+      reference: 'QX7R2M',
+      address: '',
+    });
+  });
+
+  it('aller-retour : le second départ, un autre jour, est le retour', () => {
+    const draft = parseBooking(
+      'Votre voyage en train\nAller\nDépart : 12 mars 2027 à 08:14\nArrivée : 12 mars 2027 à 11:32\nRetour\nDépart : 19 mars 2027 à 17:02\nArrivée : 19 mars 2027 à 20:21',
+      TODAY,
+    );
+    expect(draft).toMatchObject({ startDate: '2027-03-12', startTime: '08:14', endDate: '2027-03-19', endTime: '17:02' });
+  });
+
+  it('arrivée le lendemain (vol de nuit) : ce n’est pas un retour', () => {
+    const draft = parseBooking('Vol AF066 Paris – Los Angeles\nDépart : 12 mars 2027 à 22:40\nArrivée : 13 mars 2027 à 06:10', TODAY);
+    expect(draft).toMatchObject({ kind: 'flight', startDate: '2027-03-12', startTime: '22:40', endDate: null, endTime: null });
+  });
+
+  it('correspondance : on garde la dernière arrivée du jour', () => {
+    const draft = parseBooking(
+      'Trajet en bus\nDépart 3 mai 2027 08:00\nArrivée 3 mai 2027 09:30\nDépart 3 mai 2027 10:15\nArrivée 3 mai 2027 12:00',
+      TODAY,
+    );
+    expect(draft).toMatchObject({ startDate: '2027-05-03', startTime: '08:00', endDate: '2027-05-03', endTime: '12:00' });
+  });
+
+  it('sorte inconnue : l’ordre des libellés dit si c’est un trajet ou un séjour', () => {
+    const trip = parseBooking('Départ : 12 mars 2027 à 8h\nArrivée : 12 mars 2027 à 11h', TODAY);
+    expect(trip).toMatchObject({ kind: 'other', startTime: '08:00', endDate: '2027-03-12', endTime: '11:00' });
+    const stay = parseBooking('Arrivée : 12 mars 2027 à 15h\nDépart : 14 mars 2027 à 11h', TODAY);
+    expect(stay).toMatchObject({ kind: 'other', startDate: '2027-03-12', startTime: '15:00', endDate: '2027-03-14', endTime: '11:00' });
+  });
+
+  it('un logement garde son sens : arrivée puis départ', () => {
+    const draft = parseBooking('Votre hôtel\nDépart avant 11h le 14 mars 2027\nArrivée le 12 mars 2027 à partir de 15h', TODAY);
+    expect(draft).toMatchObject({ kind: 'lodging', startDate: '2027-03-12', startTime: '15:00', endDate: '2027-03-14' });
+  });
+});
+
+describe('parseBooking : texte lu dans un PDF (tableaux)', () => {
+  it('libellé et valeur sur une ligne, sans deux-points', () => {
+    const draft = parseBooking(
+      'Votre réservation est confirmée\nBooking.com\nArrivée\nsamedi 10 juillet 2027\nà partir de 15:00\nDépart\nlundi 12 juillet 2027\njusqu’à 11:00\nÉtablissement Hôtel des Trois Fontaines\nAdresse 12 rue de l’Exemple, 75011 Paris, France\nNuméro de confirmation 4127.889.305\nPrix total 286,40 €\nTaxe de séjour 8,00 € (non incluse)',
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'lodging',
+      provider: 'Booking.com',
+      startDate: '2027-07-10',
+      endDate: '2027-07-12',
+      startTime: '15:00',
+      endTime: '11:00',
+      amountMinor: 28640,
+      address: '12 rue de l’Exemple, 75011 Paris, France',
+      reference: '4127.889.305',
+    });
+  });
+
+  it('cases étroites : libellé et adresse coupés sur plusieurs lignes', () => {
+    const draft = parseBooking(
+      'Adresse\n12 rue de l’Exemple, 75011 Paris,\nFrance\nNuméro de\nconfirmation\n4127.889.305\nArrivée Départ\n10 juillet 2027 12 juillet 2027',
+      TODAY,
+    );
+    expect(draft.address).toBe('12 rue de l’Exemple, 75011 Paris, France');
+    expect(draft.reference).toBe('4127.889.305');
+    expect(draft).toMatchObject({ startDate: '2027-07-10', endDate: '2027-07-12', startTime: null, endTime: null });
+  });
+
+  it('« Adresse » suivie d’une phrase n’est pas une adresse', () => {
+    expect(parseBooking('Adresse communiquée après le paiement', TODAY).address).toBe('');
+    expect(parseBooking('Adresse e-mail camille@example.org 12345', TODAY).address).toBe('');
+  });
+});
+
 describe('destinationIn', () => {
   it("trouve la ville dans l'adresse, puis dans le texte", () => {
     expect(destinationIn('Rua da Rosa 45, 1200-385 Lisboa, Portugal', '', DESTINATIONS)?.name).toBe('Lisbonne');
