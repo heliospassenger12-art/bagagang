@@ -23,6 +23,7 @@ export const THEME_ICONS: Record<InterestTheme, IconName> = {
   viewpoints: 'telescope-outline',
   sport: 'bicycle-outline',
   family: 'happy-outline',
+  funParks: 'balloon-outline',
   wellness: 'flower-outline',
   photo: 'camera-outline',
   localCulture: 'people-outline',
@@ -48,6 +49,10 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   waterSport: 'boat-outline',
   swimming: 'water-outline',
   harbor: 'boat-outline',
+  themePark: 'balloon-outline',
+  waterPark: 'water-outline',
+  zoo: 'paw-outline',
+  aquarium: 'fish-outline',
 };
 
 export function themeLabel(theme: InterestTheme): string {

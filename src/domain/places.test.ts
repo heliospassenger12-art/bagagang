@@ -12,6 +12,7 @@ import {
   nextMealStart,
   osmCacheKey,
   placesFromOverpass,
+  FUN_PARK_KINDS,
   rankPlaces,
   scorePlace,
   searchPlaces,
@@ -204,6 +205,23 @@ describe('OpenStreetMap', () => {
     expect(places.map((place) => place.id)).toEqual(['osm:node/1', 'osm:way/2']);
     expect(places[0]).toMatchObject({ kind: 'museum', escaleStars: null, source: 'osm', city: null });
     expect(places[1]).toMatchObject({ kind: 'restaurant', themes: ['localFood'] });
+  });
+
+  it('range les parcs de loisirs par genre : attractions, aquatique, zoo, aquarium', () => {
+    const at = { lat: 48.87, lon: 2.78 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Parc à thème', tourism: 'theme_park' } },
+        { type: 'way', id: 2, center: at, tags: { name: 'Toboggans', leisure: 'water_park' } },
+        { type: 'way', id: 3, center: at, tags: { name: 'Zoo', tourism: 'zoo' } },
+        { type: 'node', id: 4, ...at, tags: { name: 'Aquarium', tourism: 'aquarium' } },
+      ],
+    });
+    expect(places.map((place) => place.kind)).toEqual(['themePark', 'waterPark', 'zoo', 'aquarium']);
+    // Tous portent le goût « Parcs de loisirs » : c'est lui qui les fait remonter ou les filtre.
+    for (const place of places) expect(place.themes).toContain('funParks');
+    expect(places[1]?.themes).toContain('water');
+    expect(FUN_PARK_KINDS).toEqual(['themePark', 'waterPark', 'zoo', 'aquarium']);
   });
 
   it('reconnaît l’eau : baignade, sports nautiques, ports, lacs ; pas les piscines', () => {

@@ -21,6 +21,7 @@ export const discover = {
     viewpoints: 'Points de vue',
     sport: 'Sport & aventure',
     family: 'Famille',
+    funParks: 'Parcs de loisirs',
     wellness: 'Détente & bien-être',
     photo: 'Photo',
     localCulture: 'Culture locale',
@@ -46,6 +47,10 @@ export const discover = {
     waterSport: 'Sport nautique',
     swimming: 'Baignade',
     harbor: 'Port',
+    themePark: 'Parc d’attractions',
+    waterPark: 'Parc aquatique',
+    zoo: 'Zoo',
+    aquarium: 'Aquarium',
   },
 
   price: {

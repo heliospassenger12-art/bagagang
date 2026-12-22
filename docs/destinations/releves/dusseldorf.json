@@ -1,0 +1,336 @@
+{
+ "key": "dusseldorf",
+ "name": "Düsseldorf",
+ "aliases": [
+  "dusseldorf",
+  "duesseldorf"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  51.2256,
+  6.7828
+ ],
+ "wikidata": "Q1718",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q155351",
+   "name": "Merkur Spiel-Arena",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 51.26154,
+   "lon": 6.73308,
+   "langs": 46,
+   "stars": 3,
+   "type": "stade | merkur spiel-arena",
+   "wikidataDescription": "stade à Düsseldorf",
+   "frwiki": "Merkur Spiel-Arena",
+   "image": "Merkur-Spiel-Arena.jpg",
+   "description": "La Merkur Spiel-Arena (anciennement ESPRIT arena et LTU Arena) est un stade à toit rétractable allemand de football situé à Düsseldorf. Ce stade remplace le Rheinstadion (1925-2002).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q552312",
+   "name": "Observatoire de Düsseldorf",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.2074,
+   "lon": 6.7648,
+   "langs": 13,
+   "stars": 2,
+   "type": "observatoire de düsseldorf",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire de Düsseldorf",
+   "image": "Bst-dist.jpg",
+   "description": "L'observatoire de Düsseldorf, (également connu sous le nom d'observatoire Bilk ou observatoire Charlottenruhe) était une installation de recherche astronomique. Elle était située près de l'église Alt St.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q896410",
+   "name": "Basilique Saint-Quirin de Neuss",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 51.1991,
+   "lon": 6.69321,
+   "langs": 12,
+   "stars": 2,
+   "type": "basilique saint-quirin de neuss",
+   "wikidataDescription": "",
+   "frwiki": "Basilique Saint-Quirin de Neuss",
+   "image": "Basilica of St. Quirinus - Neuss - 01.JPG",
+   "description": "La basilique Saint-Quirin de Neuss (Quirinus-Münster en allemand) est l'une des plus importantes églises romanes de la région du Rhin inférieur (Niederrhein), voire d'Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q461277",
+   "name": "Museum Kunstpalast",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 51.2343,
+   "lon": 6.7733,
+   "langs": 12,
+   "stars": 2,
+   "type": "musée d'art | museum kunstpalast",
+   "wikidataDescription": "musée d'art situé à Düsseldorf",
+   "frwiki": "Museum Kunstpalast",
+   "image": "Logo Museum Kunstpalast.svg",
+   "description": "Le Museum Kunstpalast est un musée d'art à Düsseldorf en Allemagne. Il s'appelait jusqu'en 2001 Kunstmuseum Düsseldorf.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q324658",
+   "name": "Kunsthalle de Düsseldorf",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.2276,
+   "lon": 6.77594,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée | kunsthalle de düsseldorf",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Kunsthalle de Düsseldorf",
+   "image": "Kunsthalle Düsseldorf-5746.jpg",
+   "description": "La Kunsthalle de Düsseldorf, ou Städtische Kunsthalle est une salle d'exposition d'art, de style brutaliste en béton brut, qui se trouve en Allemagne, à Düsseldorf.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q175400",
+   "name": "Château de Jägerhof",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.231,
+   "lon": 6.788,
+   "langs": 8,
+   "stars": 2,
+   "type": "château allemand | château de jägerhof",
+   "wikidataDescription": "château allemand",
+   "frwiki": "Château de Jägerhof",
+   "image": "Schloss Jägerhof Front.jpg",
+   "description": "Le château de Jägerhof est un château de plaisance du XVIIIe siècle qui abrite, depuis 1987, un musée consacré à Goethe, situé à l'ouest du parc Hofgarten, au cœur de Düsseldorf, en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q296392",
+   "name": "Tour Arag",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 51.25,
+   "lon": 6.80056,
+   "langs": 7,
+   "stars": 2,
+   "type": "building | tour arag",
+   "wikidataDescription": "Building à Düsseldorf, en Allemagne",
+   "frwiki": "Tour Arag",
+   "image": "ARAG-Tower.jpg",
+   "description": "La tour Arag est une tour de bureau abritant le siège européen du groupe d'assurances Arag Group. Elle est située dans le quartier Mörsenbroich de Düsseldorf, sur un carrefour très fréquenté au nord de la ville.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q270223",
+   "name": "E.ON",
+   "langs": 36,
+   "why": "type non retenu (compagnie énergétique allemande | e.on)"
+  },
+  {
+   "qid": "Q151095",
+   "name": "Duché de Berg",
+   "langs": 36,
+   "why": "type non retenu (territoire rhénan du saint-empire romain germanique | duché )"
+  },
+  {
+   "qid": "Q169519",
+   "name": "Championnat d'Allemagne de hockey sur glace",
+   "langs": 28,
+   "why": "type non retenu (championnat d'allemagne de hockey sur glace)"
+  },
+  {
+   "qid": "Q255951",
+   "name": "Gare centrale de Düsseldorf",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire allemande | gare centrale de düsseldorf)"
+  },
+  {
+   "qid": "Q679491",
+   "name": "Rheinturm Düsseldorf",
+   "langs": 16,
+   "why": "type non retenu (rheinturm düsseldorf)"
+  },
+  {
+   "qid": "Q571436",
+   "name": "Landtag de Rhénanie-du-Nord-Westphalie",
+   "langs": 16,
+   "why": "type non retenu (parlement régional de rhénanie-du-nord-westphalie | landtag )"
+  },
+  {
+   "qid": "Q644304",
+   "name": "EnBW",
+   "langs": 14,
+   "why": "type non retenu (société anonyme avec appel public | enbw)"
+  },
+  {
+   "qid": "Q694675",
+   "name": "Königsallee",
+   "langs": 13,
+   "why": "type non retenu (voie de düsseldorf | königsallee)"
+  },
+  {
+   "qid": "Q319387",
+   "name": "PSD Bank Dome",
+   "langs": 12,
+   "why": "type non retenu (salle de sport | psd bank dome)"
+  },
+  {
+   "qid": "Q13099640",
+   "name": "Tournoi de tennis de Düsseldorf",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de düsseldorf)"
+  },
+  {
+   "qid": "Q700776",
+   "name": "World Team Cup 2009",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | world team cup 2009)"
+  },
+  {
+   "qid": "Q523473",
+   "name": "Deutsche Oper am Rhein",
+   "langs": 11,
+   "why": "type non retenu (société allemande de théâtre musical | deutsche oper am rhei)"
+  },
+  {
+   "qid": "Q819145",
+   "name": "World Team Cup 2011",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | world team cup 2011)"
+  },
+  {
+   "qid": "Q819283",
+   "name": "World Team Cup 2012",
+   "langs": 11,
+   "why": "type non retenu (world team cup 2012)"
+  },
+  {
+   "qid": "Q16861552",
+   "name": "Tournoi de tennis de Düsseldorf",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de düsseldorf)"
+  },
+  {
+   "qid": "Q506846",
+   "name": "Siège de Neuss",
+   "langs": 11,
+   "why": "type non retenu (1474-1475 | siège de neuss)"
+  },
+  {
+   "qid": "Q599773",
+   "name": "World Team Cup 2010",
+   "langs": 10,
+   "why": "type non retenu (tournoi de tennis | world team cup 2010)"
+  },
+  {
+   "qid": "Q153301",
+   "name": "WestLB",
+   "langs": 9,
+   "why": "type non retenu (banque allemande | westlb)"
+  },
+  {
+   "qid": "Q560698",
+   "name": "World Team Cup 2008",
+   "langs": 9,
+   "why": "type non retenu (world team cup 2008)"
+  },
+  {
+   "qid": "Q548427",
+   "name": "Kunstsammlung Nordrhein-Westfalen",
+   "langs": 9,
+   "why": "doublon de Kunsthalle de Düsseldorf"
+  },
+  {
+   "qid": "Q320642",
+   "name": "Académie des sciences et des arts de Rhénanie-du-Nord-Westphalie",
+   "langs": 8,
+   "why": "type non retenu (académie des sciences | académie des sciences et des arts de)"
+  },
+  {
+   "qid": "Q325670",
+   "name": "World Team Cup 2007",
+   "langs": 8,
+   "why": "type non retenu (world team cup 2007)"
+  },
+  {
+   "qid": "Q830819",
+   "name": "Procès de Treblinka",
+   "langs": 8,
+   "why": "type non retenu (procès de nazis ayant travaillé | procès de treblinka)"
+  },
+  {
+   "qid": "Q473411",
+   "name": "Düsseldorfer Löwensenf",
+   "langs": 8,
+   "why": "type non retenu (düsseldorfer löwensenf)"
+  },
+  {
+   "qid": "Q879822",
+   "name": "Centre-ville de Düsseldorf",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | centre-ville de düsseldorf)"
+  },
+  {
+   "qid": "Q265549",
+   "name": "Drupa",
+   "langs": 7,
+   "why": "type non retenu (drupa)"
+  },
+  {
+   "qid": "Q318196",
+   "name": "Novaesium",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | novaesium)"
+  },
+  {
+   "qid": "Q1749190",
+   "name": "World Team Cup 2006",
+   "langs": 6,
+   "why": "type non retenu (world team cup 2006)"
+  },
+  {
+   "qid": "Q142760",
+   "name": "Carlstadt",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | carlstadt)"
+  },
+  {
+   "qid": "Q1272393",
+   "name": "Château de Düsseldorf",
+   "langs": 6,
+   "why": "doublon de Kunsthalle de Düsseldorf"
+  }
+ ]
+}

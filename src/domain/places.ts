@@ -37,7 +37,11 @@ export type PlaceKind =
   | 'beach'
   | 'waterSport'
   | 'swimming'
-  | 'harbor';
+  | 'harbor'
+  | 'themePark'
+  | 'waterPark'
+  | 'zoo'
+  | 'aquarium';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -398,6 +402,17 @@ export interface OverpassElement {
   tags?: Record<string, string>;
 }
 
+/** Parcs de loisirs (attractions, aquatique, zoo, aquarium) : leurs thèmes, les mêmes au catalogue et sur OpenStreetMap. */
+export const FUN_PARK_THEMES = {
+  themePark: ['funParks', 'family'],
+  waterPark: ['funParks', 'family', 'water'],
+  zoo: ['funParks', 'family', 'nature'],
+  aquarium: ['funParks', 'family'],
+} as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
+
+/** Genres « parc de loisirs ». */
+export const FUN_PARK_KINDS: readonly PlaceKind[] = ['themePark', 'waterPark', 'zoo', 'aquarium'];
+
 function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: InterestTheme[] } | null {
   const { tourism, historic, amenity, leisure, natural, cuisine, sport, shop, water } = tags;
   if (amenity === 'restaurant') {
@@ -426,9 +441,11 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   if (amenity === 'theatre') return { kind: 'experience', themes: ['localCulture', 'art'] };
   if (tourism === 'museum' || tourism === 'gallery') return { kind: 'museum', themes: ['museums', 'art', 'history'] };
   if (tourism === 'viewpoint') return { kind: 'viewpoint', themes: ['viewpoints', 'photo'] };
-  if (tourism === 'zoo' || tourism === 'theme_park' || tourism === 'aquarium' || leisure === 'water_park') {
-    return { kind: 'experience', themes: leisure === 'water_park' ? ['family', 'water'] : ['family'] };
-  }
+  // Parcs de loisirs : chacun son genre, pour pouvoir les trier.
+  if (leisure === 'water_park') return { kind: 'waterPark', themes: [...FUN_PARK_THEMES.waterPark] };
+  if (tourism === 'theme_park') return { kind: 'themePark', themes: [...FUN_PARK_THEMES.themePark] };
+  if (tourism === 'zoo') return { kind: 'zoo', themes: [...FUN_PARK_THEMES.zoo] };
+  if (tourism === 'aquarium') return { kind: 'aquarium', themes: [...FUN_PARK_THEMES.aquarium] };
   if (tourism === 'attraction') return { kind: 'monument', themes: ['monuments', 'photo'] };
   if (historic) return { kind: 'monument', themes: ['monuments', 'history'] };
   if (natural === 'beach' || leisure === 'beach_resort') return { kind: 'beach', themes: ['beaches', 'water', 'nature'] };
@@ -457,6 +474,10 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   waterSport: 150,
   swimming: 120,
   harbor: 45,
+  themePark: 300,
+  waterPark: 240,
+  zoo: 180,
+  aquarium: 90,
 };
 
 /** Réponse Overpass → lieux (sans note : OpenStreetMap ne donne pas d'avis). Ignore le reste. */

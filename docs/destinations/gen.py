@@ -38,12 +38,17 @@ CACHE = Path(os.environ['DEST_CACHE']) if os.environ.get('DEST_CACHE') else None
 PER_CITY = 30  # lieux gardés par ville (les plus connus)
 MIN_LANGS = 12  # au moins 12 langues de Wikipédia : un lieu vraiment connu
 CAPS = {'museum': 9, 'church': 6, 'park': 5, 'monument': 14, 'market': 3, 'viewpoint': 3, 'beach': 4,
-        'neighborhood': 3, 'experience': 3, 'shopping': 2}
+        'neighborhood': 3, 'experience': 3, 'shopping': 2, 'themePark': 3, 'waterPark': 2, 'zoo': 2, 'aquarium': 2}
 
 # Mots du TYPE Wikidata (« nature de l'élément », libellé français, sinon anglais) -> genre de lieu de l'app.
 # Mots ENTIERS seulement (« tour » ne doit pas reconnaître « tournoi »).
 KINDS = [
-    ('experience', ['zoo', 'jardin zoologique', 'parc zoologique', 'aquarium', "parc d'attractions", 'amusement park', 'planétarium']),
+    # Parcs de loisirs : avant « parc », sinon un parc aquatique passerait pour un jardin.
+    ('waterPark', ['parc aquatique', 'water park', 'waterpark']),
+    ('themePark', ["parc d'attractions", 'parc à thème', 'parc à thèmes', 'parc de loisirs', 'amusement park', 'theme park']),
+    ('aquarium', ['aquarium', 'océanarium', 'oceanarium']),
+    ('zoo', ['zoo', 'jardin zoologique', 'parc zoologique', 'parc animalier']),
+    ('experience', ['planétarium']),
     ('museum', ['musée', 'museum', 'pinacothèque', "galerie d'art", 'art gallery', 'kunsthalle', 'muséum']),
     ('church', ['église', 'cathédrale', 'basilique', 'chapelle', 'mosquée', 'synagogue', 'abbaye', 'monastère', 'couvent',
                 'church', 'cathedral', 'basilica', 'mosque', 'abbey', 'monastery', 'baptistère', 'collégiale']),
@@ -117,6 +122,7 @@ REJECTED_NAMES = {
     'Circuit du parc de Monsanto': 'ancien circuit automobile',
     'Croke Park': 'stade',
     'Dalymount Park': 'stade',
+    'Observatoire de Düsseldorf': 'détruit en 1943',
 }
 
 THEMES = {
@@ -124,7 +130,12 @@ THEMES = {
     'viewpoint': ['viewpoints', 'photo'], 'market': ['markets', 'localFood'], 'beach': ['beaches', 'water'],
     'monument': ['monuments', 'history', 'photo'], 'neighborhood': ['photo', 'shopping'],
     'experience': ['family', 'nature'], 'shopping': ['shopping'],
+    'themePark': ['funParks', 'family'], 'waterPark': ['funParks', 'family', 'water'],
+    'zoo': ['funParks', 'family', 'nature'], 'aquarium': ['funParks', 'family'],
 }
+PARK_KINDS = ('waterPark', 'themePark', 'aquarium', 'zoo')
+# Relu à la main : le genre trouvé par le programme n'est pas le bon.
+KIND_FIXES = {'Skansen': 'museum'}  # musée de plein air d'abord, avec un zoo
 
 STOP = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'the', 'of', 'and', 'et', 'a', 'en', 'el', 'il', 'di', 'del', 'della',
         'musee', 'museum', 'museo', 'saint', 'sainte', 'st', 'eglise', 'place', 'palais', 'parc', 'tour', 'pont', 'basilique',
@@ -361,9 +372,22 @@ def themes_of(kind, type_text):
         themes = ['sport', 'monuments']
     if kind == 'monument' and has_word(type_text, ['opéra', 'opera house', 'théâtre', 'salle de concert', 'concert hall']):
         themes = ['localCulture', 'monuments']
-    if has_word(type_text, ['aquarium']):
-        themes = ['family', 'water']
     return themes
+
+
+def park_kind(row):
+    """Relevé fait avant les genres « parc de loisirs » : reclassé d'après son type déjà noté, sans rien redemander."""
+    if row['name'] in KIND_FIXES:
+        kind = KIND_FIXES[row['name']]
+        return kind, list(THEMES[kind])
+    if row['kind'] not in ('experience', 'park'):
+        return row['kind'], row['themes']
+    # Comme `classify` : le premier libellé qui parle décide (« parc zoologique | musée | aquarium » = un zoo).
+    for label in (row.get('type') or '').lower().split(' | '):
+        for kind in PARK_KINDS:
+            if has_word(label, dict(KINDS)[kind]):
+                return kind, list(THEMES[kind])
+    return row['kind'], row['themes']
 
 
 def stars_of(langs):
@@ -575,10 +599,13 @@ def write_ts(cities):
         for row in city['places']:
             if row['name'] in REJECTED_NAMES:
                 continue
-            themes = ', '.join(ts_string(t) for t in row['themes'])
+            kind, row_themes = park_kind(row)
+            if kind != row['kind']:
+                RECLASSED.append(f"{row['name']} ({city['name']}) : {row['kind']} -> {kind}")
+            themes = ', '.join(ts_string(t) for t in row_themes)
             lines.append('        // prettier-ignore')
             lines.append(
-                f"        p({ts_string(row['qid'])}, {ts_string(row['name'])}, {ts_string(row['kind'])}, [{themes}], {row['lat']}, {row['lon']}, "
+                f"        p({ts_string(row['qid'])}, {ts_string(row['name'])}, {ts_string(kind)}, [{themes}], {row['lat']}, {row['lon']}, "
                 f"{row['stars']}, {ts_string(row['description'])}, "
                 f"{ts_string(row['image']) if row['image'] else 'null'}, "
                 f"{ts_string(row['frwiki']) if row['textFrom'] == 'wikipedia' else 'null'}),")
@@ -587,6 +614,9 @@ def write_ts(cities):
         lines.append('  })(),')
     lines.append('];')
     OUT_TS.write_text('\n'.join(lines) + '\n')
+
+
+RECLASSED = []
 
 
 def main():
@@ -616,6 +646,8 @@ def main():
         print('Non publiées (moins de 3 lieux) : ' + ', '.join(thin))
     cities = [c for c in cities if c['name'] not in thin]
     write_ts(cities)
+    if RECLASSED:
+        print('Rangés en parcs de loisirs : ' + ' ; '.join(RECLASSED))
     print(f"{len(cities)} villes, {sum(len(c['places']) for c in cities)} lieux -> {OUT_TS.relative_to(ROOT)}")
 
 

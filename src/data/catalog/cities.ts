@@ -175,7 +175,7 @@ export const LISBON_PLACES: Place[] = [
   lis('lis-gulbenkian', 'Musée Calouste-Gulbenkian', 'museum', ['museums', 'art', 'nature'], 38.737, -9.1545,
     { d: 120, p: 2, pn: 'Environ 10 €', h: 'Mer.–lun., 10 h – 18 h', s: 5, a: 'Avenida de Berna 45A' },
     "Collection exceptionnelle, de l'Égypte à Lalique, dans un jardin moderniste."),
-  lis('lis-oceanario', 'Océanorium de Lisbonne', 'experience', ['family', 'nature'], 38.7636, -9.0937,
+  lis('lis-oceanario', 'Océanorium de Lisbonne', 'aquarium', ['funParks', 'family', 'nature'], 38.7636, -9.0937,
     { d: 150, p: 2, pn: 'Environ 25 €', h: 'Tous les jours, 10 h – 20 h', s: 4, a: 'Esplanada Dom Carlos I' },
     "Un des plus grands aquariums d'Europe, idéal en famille."),
   lis('lis-manteigaria', 'Manteigaria', 'cafe', ['cafes', 'streetFood'], 38.7107, -9.144,

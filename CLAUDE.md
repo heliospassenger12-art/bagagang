@@ -332,6 +332,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
   d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
 
+- **Parcs de loisirs** (`FUN_PARK_KINDS`, `FUN_PARK_THEMES` dans `src/domain/places.ts`) : genres `themePark`
+  (parc d'attractions), `waterPark` (parc aquatique), `zoo`, `aquarium`, tous avec le goût `funParks` (« Parcs de
+  loisirs ») : c'est lui qui les fait remonter ou les filtre dans Activités. Mêmes genres pour OpenStreetMap
+  (`osmKind`) et pour le catalogue généré (`KINDS`, `park_kind` de `gen.py` reclasse les anciens relevés sans
+  réseau ; `KIND_FIXES` pour un genre relu à la main). Dehors ou à l'abri : `OUTDOOR_KINDS` / `INDOOR_KINDS`.
+
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

@@ -174,6 +174,20 @@ describe('envies à placer', () => {
   });
 });
 
+describe('parcs de loisirs', () => {
+  const AT = '2027-01-01T00:00:00.000Z';
+  const place = (placeId: string) => ({ placeId, name: placeId, latitude: 48.87, longitude: 2.78, addedAt: AT });
+
+  it('un parc d’attractions ou un zoo se passe dehors, un aquarium à l’abri', () => {
+    const wishes = collectDraftWishes(
+      [{ userId: 'me', themes: [], wishes: [place('parc'), place('zoo'), place('aquarium')], shared: false }],
+      [],
+      (id) => ({ durationMin: null, themes: ['funParks', 'family'], kind: id === 'parc' ? 'themePark' : id }),
+    );
+    expect(wishes.map((item) => item.outdoor)).toEqual([true, true, false]);
+  });
+});
+
 describe('jours à organiser', () => {
   it('tout le voyage avant le départ, à partir de demain pendant, rien après', () => {
     expect(draftDays('2027-05-10', '2027-05-12', '2027-04-01')).toEqual(['2027-05-10', '2027-05-11', '2027-05-12']);

@@ -132,7 +132,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q216185', 'Charing Cross', 'monument', ['monuments', 'history', 'photo'], 51.5073, -0.12755, 3, 'Charing Cross est une intersection de six rues importantes de Londres : The Mall (passant sous l\'Admiralty Arch), Whitehall, The Strand, Pall Mall, Cockspur Street, et Northumberland Avenue.', 'Charing Cross station Eleanor cross.jpg', 'Charing Cross'),
         // prettier-ignore
-        p('Q270263', 'Zoo de Londres', 'experience', ['family', 'nature'], 51.53556, -0.15583, 3, 'Le zoo de Londres est un parc zoologique anglais, situé dans le district de la Cité de Westminster de la capitale, Londres. Il a ouvert ses portes le 27 avril 1828, ce qui en fait le plus ancien zoo scientifique du monde.', 'Snowdon Aviary at London Zoo, England-16Aug2009.jpg', 'Zoo de Londres'),
+        p('Q270263', 'Zoo de Londres', 'zoo', ['funParks', 'family', 'nature'], 51.53556, -0.15583, 3, 'Le zoo de Londres est un parc zoologique anglais, situé dans le district de la Cité de Westminster de la capitale, Londres. Il a ouvert ses portes le 27 avril 1828, ce qui en fait le plus ancien zoo scientifique du monde.', 'Snowdon Aviary at London Zoo, England-16Aug2009.jpg', 'Zoo de Londres'),
         // prettier-ignore
         p('Q171255', 'Cutty Sark', 'museum', ['museums', 'history'], 51.48278, -0.00972, 3, 'Le Cutty Sark est un voilier clipper trois-mâts carré britannique, mis à l\'eau en 1869.', 'Cutty Sark (16719233476).jpg', 'Cutty Sark'),
         // prettier-ignore
@@ -264,7 +264,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1067140', 'Musée d\'art contemporain de Barcelone', 'museum', ['museums', 'art'], 41.38311, 2.16679, 2, 'Le musée d\'Art contemporain de Barcelone (Museu d\'Art Contemporani de Barcelona), ou MACBA, est un musée consacré principalement à l\'exposition d\'œuvres réalisées pendant la seconde moitié du XXe siècle.', 'Barcelona - Museu d\'Art Contemporani de Barcelona (MACBA).jpg', 'Musée d\'Art contemporain de Barcelone'),
         // prettier-ignore
-        p('Q220013', 'Jardin zoologique de Barcelone', 'experience', ['family', 'nature'], 41.38788, 2.19119, 2, 'Le parc zoologique de Barcelone est un parc zoologique espagnol de Catalogne géré et administrée par la mairie de Barcelone, à travers la société anonyme Barcelona de Serveis Municipals) (B:SM).', 'Zoo de Barcelona.JPG', 'Parc zoologique de Barcelone'),
+        p('Q220013', 'Jardin zoologique de Barcelone', 'zoo', ['funParks', 'family', 'nature'], 41.38788, 2.19119, 2, 'Le parc zoologique de Barcelone est un parc zoologique espagnol de Catalogne géré et administrée par la mairie de Barcelone, à travers la société anonyme Barcelona de Serveis Municipals) (B:SM).', 'Zoo de Barcelona.JPG', 'Parc zoologique de Barcelone'),
         // prettier-ignore
         p('Q301135', 'Parc de la Ciutadella', 'park', ['nature', 'family'], 41.38811, 2.18752, 2, 'Le parc de la Ciutadella est un parc situé dans le centre de Barcelone. Il fut construit sur les terrains laissés par une citadelle détruite en 1868 et qui lui donnent son nom pour l\'Exposition universelle de 1888.', 'Vista aèria Ciutadella 1960.jpg', 'Parc de la Ciutadella'),
         // prettier-ignore
@@ -276,7 +276,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1333395', 'Els Quatre Gats', 'monument', ['monuments', 'history', 'photo'], 41.38578, 2.17367, 2, 'Els Quatre Gats (en français : Les Quatre Chats), est un célèbre ancien cabaret de Barcelone, en Catalogne, fondé en 1897 par Pere Romeu dans le quartier gothique de la ville.', '15-10-27-Els Quatre Gats-RalfR-WMA 2729.jpg', 'Els Quatre Gats'),
         // prettier-ignore
-        p('Q1200948', 'Aquarium de Barcelone', 'experience', ['family', 'water'], 41.37667, 2.18417, 2, 'L\'aquarium de Barcelone (en catalan : Aquàrium de Barcelona), situé dans le port Vell de Barcelone, est le principal et unique grand aquarium de la ville et de la Catalogne.', 'Queen Angelfish 14-05-2009 15-24-48.JPG', 'Aquarium de Barcelone'),
+        p('Q1200948', 'Aquarium de Barcelone', 'aquarium', ['funParks', 'family'], 41.37667, 2.18417, 2, 'L\'aquarium de Barcelone (en catalan : Aquàrium de Barcelona), situé dans le port Vell de Barcelone, est le principal et unique grand aquarium de la ville et de la Catalogne.', 'Queen Angelfish 14-05-2009 15-24-48.JPG', 'Aquarium de Barcelone'),
         // prettier-ignore
         p('Q791045', 'Avinguda Diagonal', 'neighborhood', ['photo', 'shopping'], 41.39639, 2.15806, 2, 'L’avenue Diagonale (nom officiel en catalan : avinguda Diagonal) est une avenue et l\'une des principales artères de Barcelone, Catalogne, en Espagne.', 'AvingudaDiagonal.jpg', 'Avenue Diagonale'),
         // prettier-ignore
@@ -378,7 +378,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q839050', 'Place du Dam', 'monument', ['monuments', 'history', 'photo'], 52.37306, 4.89278, 3, 'La place du Dam, en abrégé le Dam (De Dam en néerlandais), est la principale place de la capitale néerlandaise Amsterdam. Ses remarquables bâtiments en font l\'un des endroits les plus connus et importants de la ville.', 'Amsterdam - Dak van de Stad (14).jpg', 'Place du Dam'),
         // prettier-ignore
-        p('Q713124', 'Artis', 'experience', ['family', 'water'], 52.36611, 4.91667, 2, 'Artis, abréviation de Natura Artis Magistra (du latin signifiant « la nature nous enseigne les arts »), est le plus vieux zoo des Pays-Bas. Il abrite 700 espèces et possède un aquarium important.', 'NL-Artis-ingang.jpg', 'Artis'),
+        p('Q713124', 'Artis', 'zoo', ['funParks', 'family', 'nature'], 52.36611, 4.91667, 2, 'Artis, abréviation de Natura Artis Magistra (du latin signifiant « la nature nous enseigne les arts »), est le plus vieux zoo des Pays-Bas. Il abrite 700 espèces et possède un aquarium important.', 'NL-Artis-ingang.jpg', 'Artis'),
         // prettier-ignore
         p('Q1131589', 'Wereldmuseum Amsterdam', 'museum', ['museums', 'history'], 52.3625, 4.92111, 2, 'Le Wereldmuseum Amsterdam en français : « Musée du Monde Amsterdam » est un musée ethnographique situé dans l\'arrondissement d\'Amsterdam-Oost, à Amsterdam aux Pays-Bas.', 'Wereldmuseum Amsterdam (2025).jpg', 'Wereldmuseum Amsterdam'),
         // prettier-ignore
@@ -586,7 +586,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q154563', 'Berliner Dom', 'church', ['monuments', 'history'], 52.51917, 13.40111, 3, 'La cathédrale de Berlin (en allemand : Berliner Dom, ou officiellement : Oberpfarr- und Domkirche « Église paroissiale supérieure et collégiale ») est l\'église principale protestante historique de Berlin située sur l\'île aux Musées à Berlin-Mitte.', 'Berliner Dom von Humboldt-Box.jpg', 'Cathédrale de Berlin'),
         // prettier-ignore
-        p('Q154828', 'Jardin zoologique de Berlin', 'experience', ['family', 'nature'], 52.50833, 13.3375, 3, 'Le jardin zoologique de Berlin (en allemand : Zoologischer Garten Berlin) est un zoo allemand, situé dans l\'arrondissement de Mitte, au sein du quartier de Tiergarten.', 'Giraffe-berlin-zoo.jpg', 'Jardin zoologique de Berlin'),
+        p('Q154828', 'Jardin zoologique de Berlin', 'zoo', ['funParks', 'family', 'nature'], 52.50833, 13.3375, 3, 'Le jardin zoologique de Berlin (en allemand : Zoologischer Garten Berlin) est un zoo allemand, situé dans l\'arrondissement de Mitte, au sein du quartier de Tiergarten.', 'Giraffe-berlin-zoo.jpg', 'Jardin zoologique de Berlin'),
         // prettier-ignore
         p('Q152252', 'Potsdamer Platz', 'monument', ['monuments', 'history', 'photo'], 52.50894, 13.37633, 3, 'La Potsdamer Platz (« place de Potsdam ») est une place du centre de Berlin, en Allemagne.', 'PotsdamerPlatz Vogelperspektive 2004 1.jpg', 'Potsdamer Platz'),
         // prettier-ignore
@@ -670,7 +670,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q408847', 'Église Saint-Charles-Borromée', 'church', ['monuments', 'history'], 48.19828, 16.37188, 3, 'L\'église Saint-Charles-Borromée (en allemand : Karlskirche) est une église catholique située sur la Karlsplatz dans le 4e arrondissement de Vienne, Autriche.', 'Wien - Karlskirche (1).JPG', 'Église Saint-Charles-Borromée de Vienne'),
         // prettier-ignore
-        p('Q752283', 'Jardin zoologique de Schönbrunn', 'experience', ['family', 'nature'], 48.18222, 16.3025, 3, 'Le jardin zoologique de Schönbrunn est un parc zoologique autrichien situé dans la capitale, Vienne, sur les terrains du château de Schönbrunn. Il fut fondé en 1752 et est resté en activité depuis, ce qui en fait le plus ancien zoo du monde encore en activité.', 'Tiergarten Schoenbrunn Koala 1.jpg', 'Jardin zoologique de Schönbrunn'),
+        p('Q752283', 'Jardin zoologique de Schönbrunn', 'zoo', ['funParks', 'family', 'nature'], 48.18222, 16.3025, 3, 'Le jardin zoologique de Schönbrunn est un parc zoologique autrichien situé dans la capitale, Vienne, sur les terrains du château de Schönbrunn. Il fut fondé en 1752 et est resté en activité depuis, ce qui en fait le plus ancien zoo du monde encore en activité.', 'Tiergarten Schoenbrunn Koala 1.jpg', 'Jardin zoologique de Schönbrunn'),
         // prettier-ignore
         p('Q686468', 'Rathaus', 'monument', ['monuments', 'history', 'photo'], 48.2108, 16.3574, 3, 'La Rathaus (l\'hôtel de ville) est un bâtiment officiel de la ville de Vienne qui sert de siège à la fois au conseil municipal et au Landtag de l\'État de Vienne, État fédéré de la République d\'Autriche.', 'Wien Rathaus hochauflösend.jpg', 'Rathaus (Vienne)'),
         // prettier-ignore
@@ -742,7 +742,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1488700', 'Tour Poudrière de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08722, 14.42778, 2, 'La tour poudrière (en tchèque Prašná brána) est un des édifices les plus connus de la ville de Prague. Elle est la limite entre la vieille Ville et la nouvelle Ville.', 'Prague 07-2016 Powder Tower from Republic Square.jpg', 'Tour Poudrière de Prague'),
         // prettier-ignore
-        p('Q220086', 'Zoo de Prague', 'experience', ['family', 'nature'], 50.11694, 14.40611, 2, 'Le zoo de Prague est un parc zoologique tchèque situé dans le district de Troja, au nord de Prague, à côté du château de Troja. Il a été fondé en 1931 dans le but « d\'avancer l\'étude de la zoologie, de protéger la faune sauvage et d\'éduquer le public ».', 'Zoo Praha.JPG', 'Zoo de Prague'),
+        p('Q220086', 'Zoo de Prague', 'zoo', ['funParks', 'family', 'nature'], 50.11694, 14.40611, 2, 'Le zoo de Prague est un parc zoologique tchèque situé dans le district de Troja, au nord de Prague, à côté du château de Troja. Il a été fondé en 1931 dans le but « d\'avancer l\'étude de la zoologie, de protéger la faune sauvage et d\'éduquer le public ».', 'Zoo Praha.JPG', 'Zoo de Prague'),
         // prettier-ignore
         p('Q956163', 'Cathédrale Saints-Cyrille-et-Méthode de Prague', 'church', ['monuments', 'history'], 50.07596, 14.41703, 2, 'La cathédrale Saints-Cyrille-et-Méthode (en tchèque : Katedrální chrám sv. Cyrila a Metoděje) est une cathédrale orthodoxe du centre de Prague, située rue Resslova, datant du XVIIIe siècle.', 'Pravoslavny katedralni chram sv. Cyrila a Metodeje Resslova Praha.jpg', 'Cathédrale Saints-Cyrille-et-Méthode de Prague'),
         // prettier-ignore
@@ -842,7 +842,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q116125', 'Théâtre national Dona Maria II', 'monument', ['localCulture', 'monuments'], 38.71479, -9.1398, 2, 'Le Théâtre national Dona Maria II (en portugais : Teatro Nacional D. Maria II) est un théâtre situé à Lisbonne au Portugal, sur le Rossio, dans le cœur historique de la vieille ville. Le théâtre compte parmi les salles les plus prestigieuses du pays.', 'Pça. do Rossio - Lisboa (Portugal).jpg', 'Théâtre national Dona Maria II'),
         // prettier-ignore
-        p('Q220063', 'Zoo de Lisbonne', 'experience', ['family', 'nature'], 38.74491, -9.17148, 2, 'Le zoo de Lisbonne est un parc zoologique portugais situé au nord de Lisbonne, dans la freguesia de São Domingos de Benfica. Créé en 1884, il présente sur 22 hectares près de 2 000 animaux de 300 espèces.', 'Jardim Zoologico Lisboa 1.JPG', 'Zoo de Lisbonne'),
+        p('Q220063', 'Zoo de Lisbonne', 'zoo', ['funParks', 'family', 'nature'], 38.74491, -9.17148, 2, 'Le zoo de Lisbonne est un parc zoologique portugais situé au nord de Lisbonne, dans la freguesia de São Domingos de Benfica. Créé en 1884, il présente sur 22 hectares près de 2 000 animaux de 300 espèces.', 'Jardim Zoologico Lisboa 1.JPG', 'Zoo de Lisbonne'),
       ],
     };
   })(),
@@ -1098,7 +1098,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q252452', 'Pont Árpád', 'monument', ['monuments', 'history', 'photo'], 47.5375, 19.05417, 2, 'Le pont Árpád (en hongrois, Árpád híd [ˈaːɾpaːd ˈhiːd]), est un pont qui franchit le Danube, situé à Budapest, capitale de la Hongrie.', 'Árpádhíd Légifotó.jpg', 'Pont Árpád'),
         // prettier-ignore
-        p('Q922178', 'Ménagerie et Jardin des plantes métropolitain', 'experience', ['family', 'nature'], 47.51802, 19.0775, 2, 'La Ménagerie et Jardin des plantes métropolitain (Fővárosi Állat- és Növénykert) est le principal zoo de Budapest. Il est situé dans le Városliget (14e arrondissement), à proximité des thermes Széchenyi.', 'Logo budapestzoo.svg', 'Ménagerie et Jardin des plantes métropolitain (Budapest)'),
+        p('Q922178', 'Ménagerie et Jardin des plantes métropolitain', 'zoo', ['funParks', 'family', 'nature'], 47.51802, 19.0775, 2, 'La Ménagerie et Jardin des plantes métropolitain (Fővárosi Állat- és Növénykert) est le principal zoo de Budapest. Il est situé dans le Városliget (14e arrondissement), à proximité des thermes Széchenyi.', 'Logo budapestzoo.svg', 'Ménagerie et Jardin des plantes métropolitain (Budapest)'),
         // prettier-ignore
         p('Q854317', 'Palais Gresham', 'monument', ['monuments', 'history', 'photo'], 47.4997, 19.048, 2, 'Le palais Gresham (en hongrois : Gresham-palota) est un édifice abritant le Four Seasons Gresham Palace Hotel dans le 5e arrondissement de Budapest. L\'établissement est situé dans le quartier de Belváros, en face du Széchenyi Lánchíd sur Széchenyi István tér.', 'Gresham palota.jpg', 'Palais Gresham'),
         // prettier-ignore
@@ -1164,7 +1164,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1034624', 'Ha\'penny Bridge', 'monument', ['monuments', 'history', 'photo'], 53.34635, -6.26314, 2, 'Le Ha\'penny Bridge (en irlandais Droichead na Leathphingine) est une passerelle au-dessus de la Liffey à Dublin construite en 1816. Le pont est en fonte. Ses éléments ont été fabriqués à Coalbrookdale, dans le Shropshire.', 'HalfPennyBridge.jpg', 'Ha\'penny Bridge'),
         // prettier-ignore
-        p('Q220027', 'Zoo de Dublin', 'experience', ['family', 'nature'], 53.35389, -6.30389, 2, 'Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd\'hui plus de 28 hectares de ce parc.', 'ORIGINAL Dublin Zoo Logo.JPG', 'Zoo de Dublin'),
+        p('Q220027', 'Zoo de Dublin', 'zoo', ['funParks', 'family', 'nature'], 53.35389, -6.30389, 2, 'Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd\'hui plus de 28 hectares de ce parc.', 'ORIGINAL Dublin Zoo Logo.JPG', 'Zoo de Dublin'),
         // prettier-ignore
         p('Q726404', 'Château d\'Ashtown', 'monument', ['monuments', 'history', 'photo'], 53.36577, -6.33057, 2, 'Le château d\'Ashtown (irlandais : Caisleán Bhaile an Ásaigh) est une maison-tour située dans le parc Phoenix à Dublin, en Irlande.', 'Ashtown Castle1.JPG', 'Château d\'Ashtown'),
         // prettier-ignore
@@ -1226,7 +1226,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q686629', 'Viktualienmarkt', 'market', ['markets', 'localFood'], 48.1353, 11.5761, 2, 'Le Viktualienmarkt est un marché alimentaire journalier et une place au centre de Munich (Bavière), en Allemagne. Le Viktualienmarkt s\'est développé à partir d\'un marché pour les agriculteurs et est devenu un marché populaire pour les gourmets.', 'Logo Viktualienmarkt München.jpg', 'Viktualienmarkt'),
         // prettier-ignore
-        p('Q264691', 'Zoo de Munich', 'experience', ['family', 'nature'], 48.09934, 11.55796, 2, 'Le zoo de Munich (en allemand : Tierpark Hellabrunn) est un parc zoologique allemand situé en Bavière, à Munich. Présentant ses animaux dans un ordre géographique, non systématique, c\'est aussi le plus vieux « géozoo » dans le monde.', 'Elefantenhaus Tierpark Hellabrunn Muenchen-6.jpg', 'Zoo de Munich'),
+        p('Q264691', 'Zoo de Munich', 'zoo', ['funParks', 'family', 'nature'], 48.09934, 11.55796, 2, 'Le zoo de Munich (en allemand : Tierpark Hellabrunn) est un parc zoologique allemand situé en Bavière, à Munich. Présentant ses animaux dans un ordre géographique, non systématique, c\'est aussi le plus vieux « géozoo » dans le monde.', 'Elefantenhaus Tierpark Hellabrunn Muenchen-6.jpg', 'Zoo de Munich'),
         // prettier-ignore
         p('Q262234', 'Lenbachhaus', 'museum', ['museums', 'art'], 48.15, 11.575, 2, 'La Lenbachhaus (Städtische Galerie im Lenbachhaus), à Munich en Allemagne, est un musée municipal situé dans une maison de style florentin, ancienne propriété du peintre allemand Franz von Lenbach construite en 1887 et 1891.', '2008 Lenbachhaus Eingang.JPG', 'Lenbachhaus'),
         // prettier-ignore
@@ -1266,7 +1266,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q940733', 'Christiansborg', 'monument', ['monuments', 'history', 'photo'], 55.67583, 12.57889, 3, 'Le château de Christiansborg (en danois : Christiansborg Slot) est un palais royal et bâtiment gouvernemental situé sur l\'île de Slotsholmen au centre de Copenhague. C\'est le siège du Parlement danois (le Folketing), du ministère d\'État et de la Cour suprême.', 'Christiansborg Slot - Christiansborg Palace (april 2022).jpg', 'Christiansborg'),
         // prettier-ignore
-        p('Q110289', 'Jardins de Tivoli', 'experience', ['family', 'nature'], 55.67361, 12.56833, 3, 'Les jardins de Tivoli (en danois : Københavns Tivoli) sont une des attractions majeures au centre actuel de Copenhague, au Danemark.', 'Entrance to Tivoli.jpg', 'Jardins de Tivoli'),
+        p('Q110289', 'Jardins de Tivoli', 'themePark', ['funParks', 'family'], 55.67361, 12.56833, 3, 'Les jardins de Tivoli (en danois : Københavns Tivoli) sont une des attractions majeures au centre actuel de Copenhague, au Danemark.', 'Entrance to Tivoli.jpg', 'Jardins de Tivoli'),
         // prettier-ignore
         p('Q648166', 'Musée national du Danemark', 'museum', ['museums', 'history'], 55.67472, 12.57472, 3, 'Le Musée national du Danemark (en danois : Nationalmuseet) est un musée de préhistoire, d\'archéologie et d\'histoire du Danemark situé au centre de Copenhague, capitale du Danemark.', 'Nationalmuseet logo.svg', 'Musée national du Danemark'),
         // prettier-ignore
@@ -1278,7 +1278,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q29157', 'Église de Notre-Sauveur de Copenhague', 'church', ['monuments', 'history'], 55.67284, 12.59428, 2, 'L\'église de Notre-Sauveur (en danois: Vor Frelsers Kirke) est une église baroque de Copenhague, au Danemark, dans le quartier de Christianshavn.', 'Vor Frelsers Kirke Copenhagen 2.jpg', 'Église de Notre-Sauveur de Copenhague'),
         // prettier-ignore
-        p('Q220057', 'Zoo de Copenhague', 'experience', ['family', 'nature'], 55.67278, 12.52139, 2, 'Le zoo de Copenhague (danois : København Zoo) est un parc zoologique danois situé dans la municipalité de Frederiksberg, enclavée au sein de la capitale, Copenhague.', 'Copenhagen Zoo Tower (1106238343).jpg', 'Zoo de Copenhague'),
+        p('Q220057', 'Zoo de Copenhague', 'zoo', ['funParks', 'family', 'nature'], 55.67278, 12.52139, 2, 'Le zoo de Copenhague (danois : København Zoo) est un parc zoologique danois situé dans la municipalité de Frederiksberg, enclavée au sein de la capitale, Copenhague.', 'Copenhagen Zoo Tower (1106238343).jpg', 'Zoo de Copenhague'),
         // prettier-ignore
         p('Q665954', 'Palais de Frederiksberg', 'monument', ['monuments', 'history', 'photo'], 55.67167, 12.525, 2, 'La palais de Frederiksberg (Frederiksberg Slot en danois) est un ancien palais royal situé à Copenhague au Danemark, construit en 1703 sur un projet des architectes Ernst Brandenburger, puis pour les extensions Johan Conrad Ernst et Lauritz de Thurah.', 'Frederiksberg Have 2006.jpg', 'Palais de Frederiksberg'),
         // prettier-ignore
@@ -1398,7 +1398,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q3330734', 'Musée national du Sport', 'museum', ['museums', 'history'], 43.70638, 7.19238, 2, 'Le musée national du Sport, créé en 1963, est un musée français traitant du phénomène sportif dans sa globalité. Ses collections comptent plus 45 000 objets et 400 000 documents qui retracent l\'histoire du sport dès ses origines.', 'Musée national du sport logo.png', 'Musée national du Sport'),
         // prettier-ignore
-        p('Q3363889', 'Parc Phœnix', 'experience', ['family', 'nature'], 43.66831, 7.21754, 2, 'Le parc Phœnix est un parc botanique et zoologique situé à Nice, dans le département des Alpes-Maritimes, en France, labellisé jardin remarquable.', 'Parc Phoenix serre Nice.jpg', 'Parc Phœnix'),
+        p('Q3363889', 'Parc Phœnix', 'zoo', ['funParks', 'family', 'nature'], 43.66831, 7.21754, 2, 'Le parc Phœnix est un parc botanique et zoologique situé à Nice, dans le département des Alpes-Maritimes, en France, labellisé jardin remarquable.', 'Parc Phoenix serre Nice.jpg', 'Parc Phœnix'),
         // prettier-ignore
         p('Q3389982', 'Place Masséna', 'monument', ['monuments', 'history', 'photo'], 43.69725, 7.27014, 2, 'La place Masséna est une place du centre-ville de Nice.', 'Place-Masséna 01.jpg', 'Place Masséna'),
       ],
@@ -1538,7 +1538,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1529544', 'Britannia', 'museum', ['museums', 'history'], 55.98213, -3.1773, 2, 'Le Britannia est le dernier yacht royal britannique, en service de 1953 à 1997.', 'HMY Britannia in the Pool of London for the very last time, 11-97 - geograph.org.uk - 144476.jpg', 'Britannia (navire)'),
         // prettier-ignore
-        p('Q1284778', 'Zoo d\'Édimbourg', 'experience', ['family', 'nature'], 55.94306, -3.26806, 2, 'Le zoo d\'Édimbourg (en anglais, Edinburgh Zoo, et anciennement connu comme le Scottish National Zoological Park) est parc zoologique écossais à but non lucratif de 33 hectares situé dans la capitale, Édimbourg.', 'Ez logo.png', 'Zoo d\'Édimbourg'),
+        p('Q1284778', 'Zoo d\'Édimbourg', 'zoo', ['funParks', 'family', 'nature'], 55.94306, -3.26806, 2, 'Le zoo d\'Édimbourg (en anglais, Edinburgh Zoo, et anciennement connu comme le Scottish National Zoological Park) est parc zoologique écossais à but non lucratif de 33 hectares situé dans la capitale, Édimbourg.', 'Ez logo.png', 'Zoo d\'Édimbourg'),
         // prettier-ignore
         p('Q1807521', 'Jardin botanique royal d\'Édimbourg', 'park', ['nature', 'family'], 55.9656, -3.20666, 2, 'Le jardin botanique royal d’Édimbourg ou Royal Botanic Garden Edinburgh est une institution scientifique œuvrant pour l\'étude et la conservation des plantes.', 'Palmhouse.jpg', 'Jardin botanique royal d\'Édimbourg'),
         // prettier-ignore
@@ -1670,7 +1670,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q842858', 'Nationalmuseum', 'museum', ['museums', 'art'], 59.32861, 18.07833, 3, 'Le National museum est un musée situé à Stockholm en Suède, sur la presqu\'île de Blasieholmen. Il a été fondé en 1792, et est consacré à l\'art, du XVIe siècle au XXe siècle, avec une section consacrée au design contemporain.', 'Nationalmuseum stockholm 20050902 001.jpg', 'Nationalmuseum'),
         // prettier-ignore
-        p('Q725108', 'Skansen', 'experience', ['family', 'nature'], 59.32611, 18.10361, 3, 'Skansen est un musée de plein air à vocation ethnologique ainsi qu\'un parc zoologique situé sur l\'île de Djurgården à Stockholm. Il a été fondé en 1891 par Artur Hazelius afin de montrer le mode de vie en Suède durant les siècles passés.', '2010-09-12 - Entrée du park SKANSEN.jpg', 'Skansen'),
+        p('Q725108', 'Skansen', 'museum', ['museums', 'history'], 59.32611, 18.10361, 3, 'Skansen est un musée de plein air à vocation ethnologique ainsi qu\'un parc zoologique situé sur l\'île de Djurgården à Stockholm. Il a été fondé en 1891 par Artur Hazelius afin de montrer le mode de vie en Suède durant les siècles passés.', '2010-09-12 - Entrée du park SKANSEN.jpg', 'Skansen'),
         // prettier-ignore
         p('Q1968711', 'Musée Nobel', 'museum', ['museums', 'history'], 59.32464, 18.07143, 3, 'Le musée Nobel (Nobelmuseet) est un musée situé dans la vieille ville de Stockholm en Suède, au rez-de-chaussée du bâtiment de l\'Académie suédoise: Börshuset. Il a ouvert ses portes en 2001, pour les 100 ans du prix Nobel.', 'Nobelmuseet 2009.jpg', 'Musée Nobel'),
         // prettier-ignore
@@ -1692,7 +1692,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q844426', 'Sergels torg', 'monument', ['monuments', 'history', 'photo'], 59.3325, 18.06444, 2, 'Sergels torg, soit la place Sergel en français, est une place du centre de Stockholm en Suède. Elle porte le nom du sculpteur du XVIIIe siècle Johan Tobias Sergel, dont l\'atelier était situé dans les environs.', 'Sergelstorg 2008.jpg', 'Sergels torg'),
         // prettier-ignore
-        p('Q260304', 'Gröna Lund', 'experience', ['family', 'nature'], 59.32373, 18.09882, 2, 'Gröna Lund est un parc d\'attractions situé sur l\'île de Djurgården à Stockholm, en Suède. Il a été créé en 1883 et est le plus vieux parc d\'attractions suédois. Il s\'étend sur une surface assez faible, mais contient les manèges les plus typiques.', 'Grona lund logo.gif', 'Gröna Lund'),
+        p('Q260304', 'Gröna Lund', 'themePark', ['funParks', 'family'], 59.32373, 18.09882, 2, 'Gröna Lund est un parc d\'attractions situé sur l\'île de Djurgården à Stockholm, en Suède. Il a été créé en 1883 et est le plus vieux parc d\'attractions suédois. Il s\'étend sur une surface assez faible, mais contient les manèges les plus typiques.', 'Grona lund logo.gif', 'Gröna Lund'),
         // prettier-ignore
         p('Q666729', 'Kungsholmen', 'monument', ['monuments', 'history', 'photo'], 59.33294, 18.02348, 2, 'Kungsholmen est une île de Stockholm en Suède sur le lac Mälar, et qui a donné son nom à un district de Kungsholmen.', 'Mankell Kungsholmen.jpg', 'Kungsholmen'),
         // prettier-ignore
@@ -1816,7 +1816,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1466926', 'Cathédrale Sainte-Marie de Valence', 'church', ['monuments', 'history'], 39.47583, -0.375, 2, 'La cathédrale Sainte-Marie est une cathédrale située dans la ville de Valence en Espagne. Son appellation complète est église cathédrale-basilique métropolitaine de l\'Assomption de Notre-Dame de Valence.', '224 Catedral de València, porta de l\'Almoina, cimbori i el Miquelet.jpg', 'Cathédrale Sainte-Marie de Valence'),
         // prettier-ignore
-        p('Q2447851', 'L\'Oceanogràfic', 'experience', ['family', 'water'], 39.45279, -0.34812, 2, 'L\'Oceanogràfic est un océanarium espagnol situé au sein de la Cité des arts et des sciences de Valence. Inauguré en 2003, il est la propriété de celle-ci, qui est une entreprise publique de la Généralité valencienne.', 'OceanograficLogo.jpg', 'L\'Oceanogràfic'),
+        p('Q2447851', 'L\'Oceanogràfic', 'aquarium', ['funParks', 'family'], 39.45279, -0.34812, 2, 'L\'Oceanogràfic est un océanarium espagnol situé au sein de la Cité des arts et des sciences de Valence. Inauguré en 2003, il est la propriété de celle-ci, qui est une entreprise publique de la Généralité valencienne.', 'OceanograficLogo.jpg', 'L\'Oceanogràfic'),
         // prettier-ignore
         p('Q1748404', 'Musée des Beaux-Arts de Valence', 'museum', ['museums', 'art'], 39.47917, -0.37083, 2, 'Le musée des Beaux-Arts de Valence est le musée de peinture le plus important de Valence, en Espagne. C’est une référence importante pour les maîtres anciens et un des musées de référence en Espagne.', 'Museu belles arts valència2.jpg', 'Musée des Beaux-Arts de Valence (Espagne)'),
         // prettier-ignore
@@ -2038,7 +2038,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q685524', 'Miniatur-Wunderland', 'museum', ['museums', 'history'], 53.5439, 9.98889, 2, 'Le Miniatur-Wunderland (en français : « monde merveilleux miniature ») ou MIWULA est un réseau de train électrique miniature gigantesque.', 'Miniatur wunderland.jpg', 'Miniatur-Wunderland'),
         // prettier-ignore
-        p('Q502326', 'Tierpark Hagenbeck', 'experience', ['family', 'nature'], 53.5964, 9.93778, 2, 'Le Tierpark Hagenbeck (anciennement Hagenbecks Tierpark) est un parc zoologique allemand situé à Hambourg, au sein de l\'arrondissement de Hamburg-Eimsbüttel, dans le quartier de Stellingen. Il fut fondé en 1907 par Carl Hagenbeck.', 'Ehemaliger Haupteingang Hagenbeck.jpg', 'Tierpark Hagenbeck'),
+        p('Q502326', 'Tierpark Hagenbeck', 'zoo', ['funParks', 'family', 'nature'], 53.5964, 9.93778, 2, 'Le Tierpark Hagenbeck (anciennement Hagenbecks Tierpark) est un parc zoologique allemand situé à Hambourg, au sein de l\'arrondissement de Hamburg-Eimsbüttel, dans le quartier de Stellingen. Il fut fondé en 1907 par Carl Hagenbeck.', 'Ehemaliger Haupteingang Hagenbeck.jpg', 'Tierpark Hagenbeck'),
         // prettier-ignore
         p('Q674472', 'Église Saint-Michel de Hambourg', 'church', ['monuments', 'history'], 53.54833, 9.97888, 2, 'L\'église Saint-Michel (en allemand : St.-Michaelis-Kirche), localement surnommée « Der Michel », est l\'une des cinq églises luthériennes principales (Hauptkirchen) de Hambourg, en Allemagne, et l\'une des plus connues de la ville, devenue le symbole de…', 'Sankt-Michaelis-Kirche Hamburg.jpg', 'Église Saint-Michel de Hambourg'),
         // prettier-ignore
@@ -2100,7 +2100,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q896039', 'Maison de Goethe', 'museum', ['museums', 'history'], 50.1111, 8.6775, 2, 'La maison de Goethe ou Goethe-Haus, dans le quartier d\'Innenstadt de Francfort-sur-le-Main était jusqu\'en 1796 la résidence de la famille Goethe et donc du jeune Goethe.', 'Frankfurt Am Main-Goethe-Haus-Ansicht am Grossen Hirschgraben.jpg', 'Maison de Goethe (Francfort-sur-le-Main)'),
         // prettier-ignore
-        p('Q220036', 'Zoo de Francfort-sur-le-Main', 'experience', ['family', 'nature'], 50.11558, 8.70314, 2, 'Le zoo de Francfort (Zoo Frankfurt) est un parc zoologique allemand situé en Hesse, à Francfort-sur-le-Main. Fondé en 1858, il est le deuxième plus ancien du pays, après le jardin zoologique de Berlin.', 'Frankfurt Zoogesellschaftshaus.20150405.jpg', 'Zoo de Francfort-sur-le-Main'),
+        p('Q220036', 'Zoo de Francfort-sur-le-Main', 'zoo', ['funParks', 'family', 'nature'], 50.11558, 8.70314, 2, 'Le zoo de Francfort (Zoo Frankfurt) est un parc zoologique allemand situé en Hesse, à Francfort-sur-le-Main. Fondé en 1858, il est le deuxième plus ancien du pays, après le jardin zoologique de Berlin.', 'Frankfurt Zoogesellschaftshaus.20150405.jpg', 'Zoo de Francfort-sur-le-Main'),
         // prettier-ignore
         p('Q553189', 'Ange de Francfort', 'monument', ['monuments', 'history', 'photo'], 50.1168, 8.68525, 2, 'L\'Ange de Francfort (en allemand Frankfurt Engel) est un mémorial de la ville de Francfort-sur-le-Main, dans le Sud-Ouest de l\'Allemagne, dédié aux personnes homosexuelles persécutées durant la période nazie puis durant les années 1950 et 1960, en vertu de…', 'Frankfurter Engel.jpg', 'Ange de Francfort'),
         // prettier-ignore
@@ -2154,7 +2154,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q666565', 'Cimetière de Fluntern', 'monument', ['monuments', 'history', 'photo'], 47.38334, 8.57235, 2, 'Le cimetière de Fluntern est un cimetière de Suisse.', 'Elias Canetti tomb-stone.jpg', 'Cimetière de Fluntern'),
         // prettier-ignore
-        p('Q220109', 'Zoo de Zurich', 'experience', ['family', 'nature'], 47.385, 8.57306, 2, 'Le Zoo de Zurich est un parc zoologique suisse situé dans le quartier de Fluntern du 7e arrondissement de Zurich.', 'ZooZürich Eingang.jpg', 'Zoo de Zurich'),
+        p('Q220109', 'Zoo de Zurich', 'zoo', ['funParks', 'family', 'nature'], 47.385, 8.57306, 2, 'Le Zoo de Zurich est un parc zoologique suisse situé dans le quartier de Fluntern du 7e arrondissement de Zurich.', 'ZooZürich Eingang.jpg', 'Zoo de Zurich'),
         // prettier-ignore
         p('Q690687', 'Église Saint-Pierre de Zurich', 'church', ['monuments', 'history'], 47.371, 8.54083, 2, 'L\'église Saint-Pierre, appelée en allemand St. Peter, est une église située au centre de la ville de Zurich, en Suisse.', 'Iglesia de San Pedro, Zúrich, Suiza, 2023-03-05, DD 19.jpg', 'Église Saint-Pierre de Zurich'),
         // prettier-ignore
@@ -2330,7 +2330,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q2972543', 'Cimetière de Hietaniemi', 'monument', ['monuments', 'history', 'photo'], 60.1694, 24.91778, 2, 'Le cimetière de Hietaniemi (en finnois : Hietaniemen hautausmaa, en suédois : Sandudds begravningsplats) est situé principalement dans la pésinsule de Hietaniemi dans la section de Lapinlahti sauf sa partie septentrionale qui est située dans Etu-Töölö à…', 'Hietaniemen hautausmaa ilmasta.jpg', 'Cimetière de Hietaniemi'),
         // prettier-ignore
-        p('Q1635596', 'Linnanmäki', 'experience', ['family', 'water'], 60.18833, 24.94028, 2, 'Linnanmäki est un parc d\'attractions situé dans le quartier d\'Alppiharju à Helsinki, en Finlande.', 'Logo Linnanmäki.png', 'Linnanmäki'),
+        p('Q1635596', 'Linnanmäki', 'themePark', ['funParks', 'family'], 60.18833, 24.94028, 2, 'Linnanmäki est un parc d\'attractions situé dans le quartier d\'Alppiharju à Helsinki, en Finlande.', 'Logo Linnanmäki.png', 'Linnanmäki'),
         // prettier-ignore
         p('Q1418002', 'Opéra national de Finlande', 'monument', ['localCulture', 'monuments'], 60.18167, 24.92972, 2, 'L\'Opéra national de Finlande (en finnois : Suomen kansallisooppera, en suédois : Finlands nationalopera), situé dans le quartier de Taka-Töölö à Helsinki, au bord de la baie de Töölö est le principal opéra de Finlande.', 'Kansallisooppera ilmasta.JPG', 'Opéra national de Finlande'),
         // prettier-ignore
@@ -2340,7 +2340,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q926046', 'Théâtre suédois', 'monument', ['localCulture', 'monuments'], 60.16738, 24.9437, 2, 'Le Théâtre suédois (en suédois : Svenska Teatern, en finnois : Ruotsalainen Teatteri), est un théâtre de langue suédoise situé sur Erottaja et Pohjoisesplanadi à Helsinki en Finlande.', 'Svenska Teatern.jpg', 'Théâtre suédois'),
         // prettier-ignore
-        p('Q220045', 'Parc zoologique de Korkeasaari', 'experience', ['family', 'nature'], 60.17453, 24.98434, 2, 'Le parc zoologique de Korkeasaari (finnois : Korkeasaaren eläintarha) est un parc zoologique situé dans l\'île de Korkeasaari à Helsinki en Finlande.', 'Observation Tower Helsinki Zoo.jpg', 'Parc zoologique de Korkeasaari'),
+        p('Q220045', 'Parc zoologique de Korkeasaari', 'zoo', ['funParks', 'family', 'nature'], 60.17453, 24.98434, 2, 'Le parc zoologique de Korkeasaari (finnois : Korkeasaaren eläintarha) est un parc zoologique situé dans l\'île de Korkeasaari à Helsinki en Finlande.', 'Observation Tower Helsinki Zoo.jpg', 'Parc zoologique de Korkeasaari'),
         // prettier-ignore
         p('Q1698940', 'Église Saint-Jean d\'Helsinki', 'church', ['monuments', 'history'], 60.16181, 24.94472, 2, 'L\'église Saint-Jean (finnois: Johanneksenkirkko, suédois: Johanneskyrkan) à Helsinki, Finlande est une église luthérienne dessinée par l\'architecte suédois Adolf Melander dans un style néogothique.', 'Johanneksenkirkko (Helsinki) St. John\'s Church (Helsinki) 01.jpg', 'Église Saint-Jean d\'Helsinki'),
         // prettier-ignore
@@ -2424,7 +2424,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q693608', 'Musée de l\'Armée polonaise', 'museum', ['museums', 'history'], 52.2323, 21.02567, 2, 'Le musée de l\'Armée polonaise de Varsovie (en polonais Muzeum Wojska Polskiego w Warszawie) est un musée consacré à l\'histoire militaire de la Pologne.', 'Zbroje husarskie.JPG', 'Musée de l\'Armée polonaise'),
         // prettier-ignore
-        p('Q220261', 'Parc zoologique de Varsovie', 'experience', ['family', 'nature'], 52.25778, 21.02222, 2, 'Le jardin zoologique de Varsovie (polonais : Ogród Zoologiczny w Warszawie) est le zoo de la ville de Varsovie en Pologne. Il héberge près de 4000 animaux issus de 530 espèces différentes.', 'ZOO-logoWarsaw.JPG', 'Parc zoologique de Varsovie'),
+        p('Q220261', 'Parc zoologique de Varsovie', 'zoo', ['funParks', 'family', 'nature'], 52.25778, 21.02222, 2, 'Le jardin zoologique de Varsovie (polonais : Ogród Zoologiczny w Warszawie) est le zoo de la ville de Varsovie en Pologne. Il héberge près de 4000 animaux issus de 530 espèces différentes.', 'ZOO-logoWarsaw.JPG', 'Parc zoologique de Varsovie'),
         // prettier-ignore
         p('Q206212', 'Citadelle de Varsovie', 'museum', ['museums', 'history'], 52.265, 21, 2, 'La citadelle de Varsovie est la première partie (chronologiquement) de la forteresse de Varsovie, l\'un des complexes d\'architecture défensive les plus imposants et les mieux conservés en Pologne.', 'Warszawa Cytadela (dron2).jpg', 'Citadelle de Varsovie'),
         // prettier-ignore
@@ -2536,7 +2536,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q34485', 'Basilique de la Candelaria', 'church', ['monuments', 'history'], 28.35123, -16.3707, 3, 'La Basilique et le Royale Sanctuaire Marial de Notre-Dame de la Candelaria (Basílica y Real Santuario Mariano de Nuestra Señora de la Candelaria en espagnol), également connue sous le nom Basilique de la Candelaria (Basílica de la Candelaria en espagnol)…', 'Basílica de Nuestra Señora de la Candelaria, Candelaria, Tenerife, España, 2012-12-12, DD 02.jpg', 'Basilique de la Candelaria'),
         // prettier-ignore
-        p('Q1870391', 'Loro Parque', 'experience', ['family', 'nature'], 28.40838, -16.56424, 2, 'Le Loro Parque (en espagnol le parc perroquet) est un parc zoologique situé dans l\'archipel espagnol des Canaries, sur l\'île de Tenerife, à la périphérie de Puerto de la Cruz.', 'Bâtiments loro parque.jpg', 'Loro Parque'),
+        p('Q1870391', 'Loro Parque', 'zoo', ['funParks', 'family', 'nature'], 28.40838, -16.56424, 2, 'Le Loro Parque (en espagnol le parc perroquet) est un parc zoologique situé dans l\'archipel espagnol des Canaries, sur l\'île de Tenerife, à la périphérie de Puerto de la Cruz.', 'Bâtiments loro parque.jpg', 'Loro Parque'),
         // prettier-ignore
         p('Q599116', 'Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife', 'church', ['monuments', 'history'], 28.46444, -16.24889, 2, 'L’église Notre-Dame-de-la-Conception (espagnol : iglesia de Nuestra Señora de la Concepción) est l\'église principale de la ville de Santa Cruz de Tenerife dans les îles Canaries (Espagne).', 'Iglesia de Nuestra Señora de la Concepción, Santa Cruz de Tenerife, España, 2012-12-15, DD 06.jpg', 'Église Notre-Dame-de-la-Conception de Santa Cruz de Tenerife'),
         // prettier-ignore
@@ -2552,7 +2552,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1024943', 'Église de la Concepción', 'church', ['monuments', 'history'], 28.49042, -16.32028, 2, 'L\'église Nuestra Señora de la Concepción (Église Notre-Dame de la Concepción) est une église de la ville de San Cristóbal de La Laguna à Tenerife dans les îles Canaries (Espagne). Elle fut la première paroisse créée à Tenerife.', 'Torre de la Concepción. La Laguna, Tenerife. España, Spain.jpg', 'Église de la Concepción (San Cristóbal de La Laguna)'),
         // prettier-ignore
-        p('Q1843206', 'Siam Park', 'park', ['nature', 'family'], 28.07176, -16.72657, 2, 'Siam Park est un parc aquatique situé à Tenerife dans les îles Canaries, en Espagne. Le parc est axé sur un thème d\'inspiration thaïlandaise. Il est la propriété de l\'homme d\'affaires allemand Wolfgang Kiessling.', 'Siam-Park-Logo.jpg', 'Siam Park'),
+        p('Q1843206', 'Siam Park', 'waterPark', ['funParks', 'family', 'water'], 28.07176, -16.72657, 2, 'Siam Park est un parc aquatique situé à Tenerife dans les îles Canaries, en Espagne. Le parc est axé sur un thème d\'inspiration thaïlandaise. Il est la propriété de l\'homme d\'affaires allemand Wolfgang Kiessling.', 'Siam-Park-Logo.jpg', 'Siam Park'),
         // prettier-ignore
         p('Q1454573', 'Temple maçonnique de Santa Cruz de Tenerife', 'monument', ['monuments', 'history', 'photo'], 28.46877, -16.25276, 2, 'Le temple maçonnique de Santa Cruz de Tenerife (Templo Masónico de Santa Cruz de Tenerife) est un bâtiment situé dans la ville de Santa Cruz de Tenerife dans les Îles Canaries en Espagne.', 'Santacruzmasontemple03.jpg', 'Temple maçonnique de Santa Cruz de Tenerife'),
         // prettier-ignore
@@ -2606,7 +2606,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q3426178', 'Plage de Las Canteras', 'beach', ['beaches', 'water'], 28.14, -15.43611, 2, 'La plage de Las Canteras est la plage urbaine principale de la ville de Las Palmas de Grande Canarie. Fréquentée toute l\'année, elle est la plage préférée de la plupart des habitants de la ville et des touristes.', 'Canteras 5335 Pan (46886275114).jpg', 'Plage de Las Canteras'),
         // prettier-ignore
-        p('Q910282', 'Palmitos Park', 'experience', ['family', 'nature'], 27.83528, -15.61611, 2, 'Palmitos Park est un jardin botanique et parc zoologique espagnol situé dans l\'archipel des Canaries, sur l\'île de Grande Canarie.', 'Palmitos Park-entrance.jpg', 'Palmitos Park'),
+        p('Q910282', 'Palmitos Park', 'zoo', ['funParks', 'family', 'nature'], 27.83528, -15.61611, 2, 'Palmitos Park est un jardin botanique et parc zoologique espagnol situé dans l\'archipel des Canaries, sur l\'île de Grande Canarie.', 'Palmitos Park-entrance.jpg', 'Palmitos Park'),
         // prettier-ignore
         p('Q3739792', 'Phare de Maspalomas', 'monument', ['monuments', 'history', 'photo'], 27.73528, -15.59889, 2, 'Le phare de Maspalomas est un phare situé à Maspalomas dans la municipalité de San Bartolomé de Tirajana, à l\'extrémité sud de l\'île de Grande Canarie (Espagne).', 'Maspalomas 01.jpg', 'Phare de Maspalomas'),
         // prettier-ignore
@@ -2684,7 +2684,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q16538434', 'Cathédrale Saint-François-d\'Assise de Rhodes', 'church', ['monuments', 'history'], 36.4393, 28.225, 2, 'La cathédrale Saint-François d\'Assise (en grec moderne : Εκκλησία του Αγ. Φραγκίσκου της Ασίζης), également appelée cathédrale catholique de Rhodes, est une église catholique romaine située dans la ville de Rhodes, en Grèce.', 'Francis of Assisi in Rhodes P8220653.JPG', 'Cathédrale Saint-François-d\'Assise de Rhodes'),
         // prettier-ignore
-        p('Q31833', 'Aquarium de Rhodes', 'experience', ['family', 'water'], 36.4571, 28.2207, 2, 'L\'aquarium de Rhodes est un aquarium grec situé à Rhodes. C\'est la partie ouverte au public et la principale source de revenus de la station hydrobiologique de Rhodes du Centre hellénique de Recherches marines (Ελληνικoύ Κέντρoυ Θαλασσίων Ερευνών ).', 'Holothurie Détail Rhodes.jpg', 'Aquarium de Rhodes'),
+        p('Q31833', 'Aquarium de Rhodes', 'aquarium', ['funParks', 'family'], 36.4571, 28.2207, 2, 'L\'aquarium de Rhodes est un aquarium grec situé à Rhodes. C\'est la partie ouverte au public et la principale source de revenus de la station hydrobiologique de Rhodes du Centre hellénique de Recherches marines (Ελληνικoύ Κέντρoυ Θαλασσίων Ερευνών ).', 'Holothurie Détail Rhodes.jpg', 'Aquarium de Rhodes'),
         // prettier-ignore
         p('Q3557443', 'Acropole de Rhodes', 'monument', ['monuments', 'history', 'photo'], 36.4402, 28.2109, 2, 'L\'acropole de Rhodes (grec moderne : Ακρόπολη της Ρόδου) est une acropole de la Grèce antique datant de l’époque classique (Ve – IIIe siècle av. J.-C.) et située en Grèce, à trois kilomètres du centre de Rhodes, dans l\'île du même nom.', 'Acropolis of Rhodes overview.JPG', 'Acropole de Rhodes'),
         // prettier-ignore
@@ -3599,6 +3599,78 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q5680355', 'Jardins Hastings', 'park', ['nature', 'family'], 35.89722, 14.50833, 2, 'Les Jardins Hastings (en maltais: Ġnien Hastings) sont un jardin public de La Valette, la capitale de Malte.', 'Malta - Valletta - Triq il-Papa Piju V - Hastings Gardens - Monument to Lord Hastings 02 ies.jpg', 'Jardins Hastings'),
         // prettier-ignore
         p('Q3014352', 'Musée national des sciences naturelles de Malte', 'museum', ['museums', 'history'], 35.885, 14.4037, 2, 'Le Musée national des sciences naturelles de Malte (en maltais Mużew Nazzjonali tal-Istorja Naturali, en anglais National Museum of Natural History) est situé à Mdina, à l\'intérieur du Palais Vilhena.', 'Natural History Museum Mdina (6810109710).jpg', 'Musée national des sciences naturelles de Malte'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('cologne');
+    return {
+      city: {
+        key: 'cologne',
+        name: 'Cologne',
+        aliases: ['cologne', 'koln', 'koeln'],
+        center: { latitude: 50.9426, longitude: 6.959 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q4176', 'Cathédrale de Cologne', 'church', ['monuments', 'history'], 50.94135, 6.9577, 4, 'La cathédrale de Cologne (en allemand: Kölner Dom, prononcé: /ˌkœlnɐ ˈdoːm/, ? Écouter [Fiche], de son nom plus officiel Hohe Domkirche St.', 'Kölner Dom - Westfassade 2022 ohne Gerüst-0968.jpg', 'Cathédrale de Cologne'),
+        // prettier-ignore
+        p('Q151893', 'RheinEnergieStadion', 'monument', ['sport', 'monuments'], 50.93361, 6.875, 3, 'Le RheinEnergieStadion est le principal stade de Cologne en Allemagne. Il est utilisé principalement pour le football. Il est construit sur le site des 2 anciens Müngersdorfer Stadion.', 'RheinEnergieSTADION Logo.svg', 'RheinEnergieStadion'),
+        // prettier-ignore
+        p('Q696762', 'Pont Hohenzollern', 'monument', ['monuments', 'history', 'photo'], 50.94139, 6.96556, 2, 'Le pont Hohenzollern (en allemand Hohenzollernbrücke) est un pont sous arc métallique, sur le Rhin, entre Cologne et Deutz. Il est situé sur le Rhin au kilomètre 688,5.', 'Hohenzollernbrücke Köln von oben.jpg', 'Pont Hohenzollern'),
+        // prettier-ignore
+        p('Q700959', 'Musée Wallraf-Richartz', 'museum', ['museums', 'history'], 50.94257, 6.95898, 2, 'Le musée Wallraf-Richartz & Fondation Corboud (en allemand Wallraf-Richartz-Museum & Fondation Corboud) à Cologne en Allemagne est l\'une des grandes galeries de peinture d’Allemagne.', 'Koeln wallraff richartz mus.jpg', 'Musée Wallraf-Richartz'),
+        // prettier-ignore
+        p('Q836059', 'Mosquée centrale de Cologne', 'church', ['monuments', 'history'], 50.94556, 6.92833, 2, 'La mosquée centrale de Cologne est une mosquée située à Cologne en Allemagne. Elle a été construite entre 2009 et 2013.', 'DITIB-Zentralmoschee Köln - April 2015-7489.jpg', 'Mosquée centrale de Cologne'),
+        // prettier-ignore
+        p('Q703640', 'Musée Ludwig', 'museum', ['museums', 'history'], 50.94083, 6.96028, 2, 'Le musée Ludwig (Museum Ludwig) est l\'un des plus importants musées de Cologne, en Allemagne. Il contient une grande variété d\'œuvres du XXe siècle, concernant le Pop art, la photographie à l\'art abstrait ou au surréalisme.', 'Logo Museum Ludwig.svg', 'Musée Ludwig'),
+        // prettier-ignore
+        p('Q707955', 'Musée romain-germanique', 'museum', ['museums', 'history'], 50.94054, 6.95893, 2, 'Le musée romain-germanique (ou RGM, en allemand : Römisch-Germanisches Museum) est un important musée archéologique situé à Cologne, en Allemagne.', 'Römisch-Germanisches Museum Köln (2514-16).jpg', 'Musée romain-germanique'),
+        // prettier-ignore
+        p('Q544285', 'Synagogue de la Roonstrasse', 'church', ['monuments', 'history'], 50.93212, 6.93668, 2, 'La synagogue de la Roonstrasse est un lieu de culte juif de la ville allemande de Cologne.', 'Köln synagoge pano.jpg', 'Synagogue de la Roonstrasse (1899-1938)'),
+        // prettier-ignore
+        p('Q682188', 'Basilique Saint-Géréon de Cologne', 'church', ['monuments', 'history'], 50.94333, 6.94583, 2, 'La basilique Saint-Géréon est un édifice religieux catholique de la ville de Cologne en Allemagne. Construite au XIIe siècle, elle est dédiée à saint Géréon dont elle possède les reliques.', 'Cologne, Germany. Basilica of St. Gereon.jpg', 'Basilique Saint-Géréon de Cologne'),
+        // prettier-ignore
+        p('Q55399', 'Musée du chocolat de Cologne', 'museum', ['museums', 'history'], 50.9322, 6.96427, 2, 'Le Musée du chocolat de Cologne (en allemand : Schokoladenmuseum Köln) se situe dans la ville de Cologne dans la région de la Rhénanie-du-Nord-Westphalie, à l\'ouest de l’Allemagne.', 'Stollwerck-Imhoff-Schokoladenmuseum.JPG', 'Musée du chocolat de Cologne'),
+        // prettier-ignore
+        p('Q565187', 'Église Saint-Pantaléon de Cologne', 'church', ['monuments', 'history'], 50.92861, 6.94806, 2, 'Saint-Pantaléon, située dans le Sud de la vieille ville de Cologne, est une église dont la construction remonte au premier âge roman.', 'Köln st pantaleon.jpg', 'Église Saint-Pantaléon de Cologne'),
+        // prettier-ignore
+        p('Q266866', 'Église Sainte-Ursule de Cologne', 'church', ['monuments', 'history'], 50.9458, 6.95431, 2, 'L\'église Sainte-Ursule est l\'une des douze anciennes églises et basiliques romanes de Cologne en Allemagne.', 'Köln st ursula von westen.jpg', 'Église Sainte-Ursule de Cologne'),
+        // prettier-ignore
+        p('Q694490', 'Musée du Parfum', 'museum', ['museums', 'history'], 50.938, 6.958, 2, 'Le musée du Parfum de la Maison Farina (Duftmuseum im Farina-Haus) se trouve en face de l\'hôtel de ville et proche du musée de Wallraf-Richartz & Fondation Corboud (Wallraf-Richartz Museum) à Cologne.', 'Farinahaus.jpg', 'Musée du Parfum (Cologne)'),
+        // prettier-ignore
+        p('Q869662', 'Opéra de Cologne', 'monument', ['localCulture', 'monuments'], 50.93806, 6.95167, 2, 'L’opéra de Cologne (en allemand Oper Köln ou parfois Oper der Stadt Köln) fait référence à la fois au bâtiment qu\'à la compagnie lyrique qui joue dans cet opéra à Cologne. Le bâtiment est commun avec celui du Schauspiel Köln.', 'Oper Köln (4202-04).jpg', 'Opéra de Cologne'),
+        // prettier-ignore
+        p('Q529586', 'Zoo de Cologne', 'zoo', ['funParks', 'family', 'nature'], 50.95833, 6.97333, 2, 'Le zoo de Cologne (Kölner Zoo) est un parc zoologique à Cologne en Allemagne.', 'Kölner Zoo (Flight over Cologne).jpg', 'Zoo de Cologne'),
+        // prettier-ignore
+        p('Q560033', 'Centre de documentation sur le nazisme', 'museum', ['museums', 'history'], 50.94062, 6.95018, 2, 'Le Centre de documentation sur le nazisme de la ville de Cologne (allemand : NS-Dokumentationszentrum der Stadt Köln) a été fondé le 13 décembre 1979 sur décision du Conseil municipal de Cologne et est devenu le plus grand mémorial local dédié aux victimes…', 'Logo NSDOK Koeln.svg', 'Centre de documentation sur le nazisme'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('dusseldorf');
+    return {
+      city: {
+        key: 'dusseldorf',
+        name: 'Düsseldorf',
+        aliases: ['dusseldorf', 'duesseldorf'],
+        center: { latitude: 51.2256, longitude: 6.7828 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q155351', 'Merkur Spiel-Arena', 'monument', ['sport', 'monuments'], 51.26154, 6.73308, 3, 'La Merkur Spiel-Arena (anciennement ESPRIT arena et LTU Arena) est un stade à toit rétractable allemand de football situé à Düsseldorf. Ce stade remplace le Rheinstadion (1925-2002).', 'Merkur-Spiel-Arena.jpg', 'Merkur Spiel-Arena'),
+        // prettier-ignore
+        p('Q896410', 'Basilique Saint-Quirin de Neuss', 'church', ['monuments', 'history'], 51.1991, 6.69321, 2, 'La basilique Saint-Quirin de Neuss (Quirinus-Münster en allemand) est l\'une des plus importantes églises romanes de la région du Rhin inférieur (Niederrhein), voire d\'Allemagne.', 'Basilica of St. Quirinus - Neuss - 01.JPG', 'Basilique Saint-Quirin de Neuss'),
+        // prettier-ignore
+        p('Q461277', 'Museum Kunstpalast', 'museum', ['museums', 'art'], 51.2343, 6.7733, 2, 'Le Museum Kunstpalast est un musée d\'art à Düsseldorf en Allemagne. Il s\'appelait jusqu\'en 2001 Kunstmuseum Düsseldorf.', 'Logo Museum Kunstpalast.svg', 'Museum Kunstpalast'),
+        // prettier-ignore
+        p('Q324658', 'Kunsthalle de Düsseldorf', 'museum', ['museums', 'history'], 51.2276, 6.77594, 2, 'La Kunsthalle de Düsseldorf, ou Städtische Kunsthalle est une salle d\'exposition d\'art, de style brutaliste en béton brut, qui se trouve en Allemagne, à Düsseldorf.', 'Kunsthalle Düsseldorf-5746.jpg', 'Kunsthalle de Düsseldorf'),
+        // prettier-ignore
+        p('Q175400', 'Château de Jägerhof', 'monument', ['monuments', 'history', 'photo'], 51.231, 6.788, 2, 'Le château de Jägerhof est un château de plaisance du XVIIIe siècle qui abrite, depuis 1987, un musée consacré à Goethe, situé à l\'ouest du parc Hofgarten, au cœur de Düsseldorf, en Allemagne.', 'Schloss Jägerhof Front.jpg', 'Château de Jägerhof'),
+        // prettier-ignore
+        p('Q296392', 'Tour Arag', 'monument', ['monuments', 'history', 'photo'], 51.25, 6.80056, 2, 'La tour Arag est une tour de bureau abritant le siège européen du groupe d\'assurances Arag Group. Elle est située dans le quartier Mörsenbroich de Düsseldorf, sur un carrefour très fréquenté au nord de la ville.', 'ARAG-Tower.jpg', 'Tour Arag'),
       ],
     };
   })(),

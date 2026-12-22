@@ -567,6 +567,7 @@ export type InterestTheme =
   | 'viewpoints'
   | 'sport'
   | 'family'
+  | 'funParks'
   | 'wellness'
   | 'photo'
   | 'localCulture';

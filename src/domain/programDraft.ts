@@ -372,6 +372,9 @@ export type PlaceInfo = (
 
 /** Lieux où l'on va pour un repas (le marché ou le glacier restent des visites). */
 const MEAL_PLACE_KINDS: readonly string[] = ['restaurant', 'pizzeria'];
+/** Genres dont on sait s'ils se passent dehors, quels que soient leurs thèmes (un aquarium est à l'abri). */
+const OUTDOOR_KINDS: readonly string[] = ['themePark', 'waterPark', 'zoo'];
+const INDOOR_KINDS: readonly string[] = ['aquarium'];
 
 /**
  * Envies à placer, vues par une personne : les siennes (même privées) et celles que les autres ont
@@ -396,11 +399,16 @@ export function collectDraftWishes(
     for (const place of profile.wishes) {
       const info = placeInfo(place.placeId);
       const themes = info?.themes ?? [];
-      const outdoor = themes.some((theme) => OUTDOOR_THEMES.includes(theme))
+      const kind = info?.kind ?? '';
+      const outdoor = OUTDOOR_KINDS.includes(kind)
         ? true
-        : themes.some((theme) => INDOOR_THEMES.includes(theme))
+        : INDOOR_KINDS.includes(kind)
           ? false
-          : null;
+          : themes.some((theme) => OUTDOOR_THEMES.includes(theme))
+            ? true
+            : themes.some((theme) => INDOOR_THEMES.includes(theme))
+              ? false
+              : null;
       add(
         {
           key: `place:${place.placeId}`,
