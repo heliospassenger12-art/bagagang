@@ -1,0 +1,834 @@
+{
+ "key": "thessaloniki",
+ "name": "Thessalonique",
+ "aliases": [
+  "thessalonique",
+  "thessaloniki"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  40.6333,
+  22.95
+ ],
+ "wikidata": "Q17151",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q730019",
+   "name": "Basilique Saint-Dimitri de Thessalonique",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63882,
+   "lon": 22.94786,
+   "langs": 35,
+   "stars": 3,
+   "type": "église de la municipalité de thessalonique | basilique saint-dimitri de thessalonique",
+   "wikidataDescription": "église de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Basilique Saint-Dimitri de Thessalonique",
+   "image": "Hagios Demetrios, Thessaloniki 01-edit.jpg",
+   "description": "La basilique Saint-Dimitri de Thessalonique est une église dédiée à saint Dimitri, patron de Thessalonique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q550576",
+   "name": "Tour blanche",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.62639,
+   "lon": 22.94833,
+   "langs": 32,
+   "stars": 3,
+   "type": "tour rebâtie | tour blanche",
+   "wikidataDescription": "tour rebâtie dans première moitié du XVIe s. par les Ottomans à Thessalonique (Grèce)",
+   "frwiki": "Tour blanche (Thessalonique)",
+   "image": "LeukosPurgos .jpg",
+   "description": "La Tour blanche est un monument de Thessalonique, situé sur le front de mer et transformé en musée. La tour actuelle remplace une ancienne fortification byzantine déjà citée au XIIe siècle et reconstruite par les Ottomans pour renforcer le fort de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1568660",
+   "name": "Église Sainte-Sophie de Thessalonique",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63284,
+   "lon": 22.94709,
+   "langs": 28,
+   "stars": 2,
+   "type": "église de la municipalité de thessalonique | église sainte-sophie de thessalonique",
+   "wikidataDescription": "église de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Église Sainte-Sophie de Thessalonique",
+   "image": "Αγία Σοφία, Θεσσαλονίκη 3859.jpg",
+   "description": "L'église Sainte-Sophie (en grec moderne : Ἁγία Σοφία, Ayas Sophia : Sainte Sagesse) est l'une des plus anciennes églises de Thessalonique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1258082",
+   "name": "Arc de Galère",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.63224,
+   "lon": 22.95174,
+   "langs": 26,
+   "stars": 2,
+   "type": "monument de thessalonique | arc de galère",
+   "wikidataDescription": "monument de Thessalonique, Grèce",
+   "frwiki": "Arc de Galère",
+   "image": "Arch of Galerius in September (3).jpg",
+   "description": "L'arc de Galère (en grec moderne : Αψίδα του Γαλέριου), aussi appelé Kamára (Καμάρα), et la Rotonde (Ροτόντα) qui lui était liée, sont un ensemble architectural de Thessalonique datant du IVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2658285",
+   "name": "Musée archéologique de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.625,
+   "lon": 22.95389,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée archéologique | musée archéologique de thessalonique",
+   "wikidataDescription": "musée archéologique en Grèce",
+   "frwiki": "Musée archéologique de Thessalonique",
+   "image": "Macedonian Museums-89-Arx Thessaloniknhs-396.jpg",
+   "description": "Le musée archéologique de Thessalonique (en grec moderne : Αρχαιολογικό Μουσείο Θεσσαλονίκης), situé à Thessalonique, dans la périphérie (région administrative) de Macédoine centrale, est l'un des plus importants musées archéologiques grecs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1584774",
+   "name": "Église de l'Acheiropoiètos",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63493,
+   "lon": 22.94799,
+   "langs": 20,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | église de l'acheiropoiètos",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Église de l'Acheiropoiètos",
+   "image": "Abside Acheiropoietos 00559.JPG",
+   "description": "L’église de l'Acheiropoiètos (en grec moderne : Παναγία Ἀχειροποίητος) est une église byzantine du Ve siècle, située à Thessalonique. Elle est située sur la rue Agia Sophia, près de l'intersection de la rue Egnatia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q667472",
+   "name": "Place Aristote",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.63246,
+   "lon": 22.94119,
+   "langs": 18,
+   "stars": 2,
+   "type": "place de thessalonique | place aristote",
+   "wikidataDescription": "place de Thessalonique, en Grèce",
+   "frwiki": "Place Aristote",
+   "image": "Aristotelous Plateia.jpg",
+   "description": "La place Aristote (grec moderne : Πλατεία Αριστοτέλους, plaˈtia aristoˈtelus) est la principale place de la ville de Thessalonique, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1504317",
+   "name": "Église Saint-Nicolas-l'Orphelin de Thessalonique",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63776,
+   "lon": 22.95599,
+   "langs": 18,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | église saint-nicolas-l'orphelin de thessalonique",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Église Saint-Nicolas-l'Orphelin de Thessalonique",
+   "image": "Agios Nikolaos Orfanos - panoramio.jpg",
+   "description": "L'église Saint-Nicolas-l'Orphelin (en grec moderne : Ναός του Αγίου Νικολάου του Ορφανού) est une église byzantine de Thessalonique (Macédoine, Grèce) datant du début du XIVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1650229",
+   "name": "Église de la Panagía Chalkéon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.63678,
+   "lon": 22.94366,
+   "langs": 18,
+   "stars": 2,
+   "type": "église de la municipalité de thessalonique | église de la panagía chalkéon",
+   "wikidataDescription": "église de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Église de la Panagía Chalkéon",
+   "image": "Panagia Chalkeon 5.jpg",
+   "description": "L’église de la Panagía Chalkéon (en grec moderne : Παναγία τῶν Χαλκέων), est une église chrétienne byzantine érigée au XIe siècle à Thessalonique, en Grèce actuelle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q962846",
+   "name": "Monastère des Vlatades",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.64182,
+   "lon": 22.95448,
+   "langs": 17,
+   "stars": 2,
+   "type": "église de la municipalité de thessalonique | monastère des vlatades",
+   "wikidataDescription": "église de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Monastère des Vlatades",
+   "image": "Monastery of the Vlatades 09.jpg",
+   "description": "Le monastère des Vlatades ou Moni Vlatadôn (en grec moderne : Μονή Βλατάδων) est un monastère orthodoxe patriarcal et stavropégique situé à Thessalonique en Grèce, c'est-à-dire qu'il dépend directement du patriarche œcuménique de Constantinople.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1018764",
+   "name": "Bains byzantins de Thessalonique",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.64003,
+   "lon": 22.95346,
+   "langs": 16,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | bains byzantins de thessalonique",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Bains byzantins de Thessalonique",
+   "image": "Βυζαντινά λουτρά Άνω Πόλης 1800.jpg",
+   "description": "Les bains byzantins de Thessalonique (en grec moderne : Βυζαντινά Λουτρά Θεσσαλονίκης), situés rue Théotokopoulou, dans la ville haute de Thessalonique, constituent l'exemple le mieux préservé de l'architecture byzantine des bains publics en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q753756",
+   "name": "Maison d'Atatürk",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.63575,
+   "lon": 22.95431,
+   "langs": 16,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | maison d'atatürk",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Maison d'Atatürk",
+   "image": "Maison natale d'Atatürk.jpg",
+   "description": "La maison d'Atatürk, devenue musée Atatürk (en grec moderne : Μουσείο Ατατούρκ) est la maison de naissance du chef d'État turc Mustafa Kemal Atatürk (1881–1938). Elle est située à Thessalonique, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q643773",
+   "name": "Musée juif de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.63527,
+   "lon": 22.9398,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée juif de thessalonique",
+   "wikidataDescription": "",
+   "frwiki": "Musée juif de Thessalonique",
+   "image": "Jewish museum thessaloniki sign.jpg",
+   "description": "Le musée juif de Thessalonique (grec moderne : Εβραϊκό Μουσείο Θεσσαλονίκης) (judéo-espagnol ou ladino : Museo Djidio De Salonik) est un musée de Thessalonique en Macédoine-Centrale en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3563158",
+   "name": "Musée de la culture byzantine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.6239,
+   "lon": 22.955,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | musée de la culture byzantine",
+   "wikidataDescription": "musée à Thessalonique",
+   "frwiki": "Musée de la culture byzantine",
+   "image": "Museum of Byzantine Culture, Thessaloniki, Greece (9168128342).jpg",
+   "description": "Le musée de la culture byzantine (en grec moderne : Μουσείο Βυζαντινού Πολιτισμού) est un musée inauguré en 1994 à Thessalonique, dans la périphérie de Macédoine-Centrale, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2331186",
+   "name": "Musée de la Photographie de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.63333,
+   "lon": 22.95,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée de la photographie de thessalonique",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée de la Photographie de Thessalonique",
+   "image": "Biennale photo 09388.JPG",
+   "description": "Le musée de la Photographie de Thessalonique (en grec moderne : Μουσείο Φωτογραφίας Θεσσαλονίκης) est un musée consacré à la photographie dans la ville de Thessalonique, en Macédoine-Centrale, Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7968493",
+   "name": "Musée de la guerre de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.6243,
+   "lon": 22.9596,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée de la guerre de thessalonique",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée de la guerre de Thessalonique",
+   "image": "Entrée Musée de la Guerre 01384.JPG",
+   "description": "Le musée de la guerre de Thessalonique est l'un des plus importants musées militaire grecs. Il est situé à Thessalonique, dans la périphérie (région administrative) de Macédoine centrale, et a été inauguré en 2000.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1572213",
+   "name": "Heptapyrgion",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.644,
+   "lon": 22.962,
+   "langs": 11,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | heptapyrgion",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Heptapyrgion",
+   "image": "Heptapyrgion of Thessaloniki.jpg",
+   "description": "L'Heptapyrgion (en grec moderne : Επταπύργιο, littéralement « le fort à sept tours »), aussi connu sous le nom turc de Yedi Kule (même sens), est une forteresse byzantine et ottomane située à l'extrémité nord-est de l'acropole de Thessalonique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q852960",
+   "name": "Hammam Bey",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.6357,
+   "lon": 22.9453,
+   "langs": 10,
+   "stars": 2,
+   "type": "bâtiment de la municipalité de thessalonique | hammam bey",
+   "wikidataDescription": "bâtiment de la municipalité de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Hammam Bey",
+   "image": "Բեյ Համամ.jpg",
+   "description": "Le hammam Bey (en grec moderne : Μπέη Χαμάμ), également connu sous l'appellation Bains du Paradis, est un édifice de bains turcs situé le long de la rue Egnatía à Thessalonique, au sud-est de la Panagía Chalkéon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3556658",
+   "name": "Musée d'art contemporain de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.62733,
+   "lon": 22.95481,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée d'art contemporain de thessalonique",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée d'art contemporain de Thessalonique",
+   "image": "Macedonian Museums-76-Maked Sygxronhs Texnhs Thess-334.jpg",
+   "description": "Le musée d'art contemporain de Thessalonique (en grec moderne : Μουσείο Σύγχρονης Τέχνης Θεσσαλονίκης), parfois abrégé « MOMus Contemporain », est un musée grec situé à Thessalonique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q247518",
+   "name": "Musée d'art moderne de Thessalonique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 40.65815,
+   "lon": 22.93178,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée d'art moderne de thessalonique",
+   "wikidataDescription": "musée à Thessalonique",
+   "frwiki": "Musée d'art moderne de Thessalonique",
+   "image": "Macedonian Museums-81-Krat Sygxronhs Texnhs Thess-356.jpg",
+   "description": "Le Musée d’art moderne de Thessalonique (en grec moderne : Μουσείο Μοντέρνας Τέχνης Θεσσαλονίκης), de son nom complet « MOMus – Musée d’art moderne – Collection Costakis », est un musée grec situé dans l'agglomération de Thessalonique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1954602",
+   "name": "Musée de la lutte pour la libération de la Macédoine",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 40.63083,
+   "lon": 22.94375,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée militaire | musée de la lutte pour la libération de la macédoine",
+   "wikidataDescription": "musée militaire",
+   "frwiki": "Musée de la lutte pour la libération de la Macédoine",
+   "image": "Museum of the Greek Struggle for Macedonia 1.jpg",
+   "description": "Le musée de la lutte pour la libération de la Macédoine (en grec moderne : Μουσείο Μακεδονικού Αγώνα) occupe un bâtiment néo-classique de Thessalonique conçu par le célèbre architecte Ernst Ziller et réalisé en 1893.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15711710",
+   "name": "Marché Modiano",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 40.6349,
+   "lon": 22.9418,
+   "langs": 9,
+   "stars": 2,
+   "type": "marché couvert | marché modiano",
+   "wikidataDescription": "marché couvert à Thessalonique, en Grèce",
+   "frwiki": "Marché Modiano",
+   "image": "Αγορά Μοδιάνο Ανακαινισμένη.jpg",
+   "description": "Le marché Modiano (grec moderne : Αγορά Μοδιάνο) ou la stoa Modiano (στοά Μοδιάνο) est un marché couvert situé à Thessalonique, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q20717313",
+   "name": "Place Eleftherías",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.63389,
+   "lon": 22.93806,
+   "langs": 8,
+   "stars": 2,
+   "type": "place de thessalonique | place eleftherías",
+   "wikidataDescription": "place de Thessalonique en Grèce",
+   "frwiki": "Place Eleftherías (Thessalonique)",
+   "image": "20160520 073 thessaloniki.jpg",
+   "description": "La place Eleftherías, en grec moderne : Πλατεία Ελευθερίας / Platía Eleftherías, en français : place de la Liberté, est une place centrale de Thessalonique, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3052315",
+   "name": "Zeitenlik",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.65444,
+   "lon": 22.93371,
+   "langs": 8,
+   "stars": 2,
+   "type": "cimetière d'ampelokipoi | zeitenlik",
+   "wikidataDescription": "cimetière d'Ampelokipoi, Macédoine-Centrale, en Grèce",
+   "frwiki": "Zeitenlik",
+   "image": "Graves Zeitenlik 2.jpg",
+   "description": "Zeitenlik (grec moderne : Ζέιτενλικ ) est un cimetière militaire situé dans l'agglomération de Thessalonique, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q20089958",
+   "name": "Villa Mordoch",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.59904,
+   "lon": 22.95444,
+   "langs": 6,
+   "stars": 2,
+   "type": "bâtiment de thessalonique | villa mordoch",
+   "wikidataDescription": "bâtiment de Thessalonique, Macédoine-Centrale, en Grèce",
+   "frwiki": "Villa Mordoch",
+   "image": "Villa Mordoch.jpg",
+   "description": "La Villa Mordoch (en grec moderne : Βίλα Μορντόχ) est une villa historique de Thessalonique, en Grèce, située sur l'avenue de la Reine Olga. Elle est érigée en 1905 par Xenophón Paionídis pour le compte de Seifoulah Pacha, général de l'armée ottomane.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q737468",
+   "name": "Kalamariá",
+   "langs": 37,
+   "why": "type non retenu (ville de grèce | kalamariá)"
+  },
+  {
+   "qid": "Q732708",
+   "name": "Monuments paléochrétiens et byzantins de Thessalonique",
+   "langs": 30,
+   "why": "type non retenu (monuments paléochrétiens et byzantins de thessalonique)"
+  },
+  {
+   "qid": "Q1141292",
+   "name": "Stade de Toúmba",
+   "langs": 27,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | stade de toúm)"
+  },
+  {
+   "qid": "Q2426040",
+   "name": "Siège de Thessalonique",
+   "langs": 26,
+   "why": "type non retenu (1422-1430 | siège de thessalonique)"
+  },
+  {
+   "qid": "Q472710",
+   "name": "Stade Kaftanzoglio",
+   "langs": 22,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | stade kaftanz)"
+  },
+  {
+   "qid": "Q1021687",
+   "name": "Évosmos",
+   "langs": 22,
+   "why": "type non retenu (ville de grèce | évosmos)"
+  },
+  {
+   "qid": "Q1633172",
+   "name": "Meneméni",
+   "langs": 22,
+   "why": "type non retenu (ville et ancien dème du district régional de thessalonique |)"
+  },
+  {
+   "qid": "Q302020",
+   "name": "Ambelókipi-Meneméni",
+   "langs": 21,
+   "why": "type non retenu (commune grecque | ambelókipi-meneméni)"
+  },
+  {
+   "qid": "Q1633145",
+   "name": "Neápoli",
+   "langs": 21,
+   "why": "type non retenu (ville de grèce | neápoli)"
+  },
+  {
+   "qid": "Q2340870",
+   "name": "Dème de Kordelió-Évosmos",
+   "langs": 20,
+   "why": "type non retenu (commune grecque | dème de kordelió-évosmos)"
+  },
+  {
+   "qid": "Q1637062",
+   "name": "Stavroúpoli",
+   "langs": 20,
+   "why": "type non retenu (ville de grèce | stavroúpoli)"
+  },
+  {
+   "qid": "Q182327",
+   "name": "Políchni",
+   "langs": 20,
+   "why": "type non retenu (ville de grèce | políchni)"
+  },
+  {
+   "qid": "Q1637671",
+   "name": "Pyléa",
+   "langs": 20,
+   "why": "type non retenu (ville de grèce | pyléa)"
+  },
+  {
+   "qid": "Q1021683",
+   "name": "Sykiés",
+   "langs": 20,
+   "why": "type non retenu (ville de grèce | sykiés)"
+  },
+  {
+   "qid": "Q2227543",
+   "name": "Dème de Pávlos Melás",
+   "langs": 19,
+   "why": "type non retenu (dème de grèce | dème de pávlos melás)"
+  },
+  {
+   "qid": "Q2678359",
+   "name": "Dème de Neápoli-Sykiés",
+   "langs": 19,
+   "why": "type non retenu (commune grecque | dème de neápoli-sykiés)"
+  },
+  {
+   "qid": "Q2272663",
+   "name": "Elefthério-Kordelió",
+   "langs": 19,
+   "why": "type non retenu (ville de grèce | elefthério-kordelió)"
+  },
+  {
+   "qid": "Q1109261",
+   "name": "Siège de Thessalonique",
+   "langs": 19,
+   "why": "type non retenu (904 | siège de thessalonique)"
+  },
+  {
+   "qid": "Q12271333",
+   "name": "Mosquée Ishak-Pacha",
+   "langs": 17,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | mosquée ishak)"
+  },
+  {
+   "qid": "Q1254010",
+   "name": "Stade Kleánthis-Vikelídis",
+   "langs": 17,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | stade kleánth)"
+  },
+  {
+   "qid": "Q456784",
+   "name": "Ambelókipi",
+   "langs": 17,
+   "why": "type non retenu (quartier de l'aire urbaine de thessalonique | ambelókipi)"
+  },
+  {
+   "qid": "Q550073",
+   "name": "Triandría",
+   "langs": 17,
+   "why": "type non retenu (ville et ancien dème de macédoine-centrale | triandría)"
+  },
+  {
+   "qid": "Q12297917",
+   "name": "Mosquée Hamza-Bey",
+   "langs": 16,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | mosquée hamza)"
+  },
+  {
+   "qid": "Q1558160",
+   "name": "Lycée bulgare de garçons de Thessalonique",
+   "langs": 16,
+   "why": "type non retenu (lycée bulgare de garçons de thessalonique)"
+  },
+  {
+   "qid": "Q7231282",
+   "name": "Port de Thessalonique",
+   "langs": 16,
+   "why": "type non retenu (structure maritime | port de thessalonique)"
+  },
+  {
+   "qid": "Q2164623",
+   "name": "Péfka",
+   "langs": 15,
+   "why": "type non retenu (localité de la banlieue de thessalonique | péfka)"
+  },
+  {
+   "qid": "Q1155064",
+   "name": "Massacre de Thessalonique",
+   "langs": 15,
+   "why": "type non retenu (massacre de thessalonique)"
+  },
+  {
+   "qid": "Q2638864",
+   "name": "Efkarpía",
+   "langs": 15,
+   "why": "type non retenu (ville et ancien dème de macédoine-centrale | efkarpía)"
+  },
+  {
+   "qid": "Q1377179",
+   "name": "Agence européenne pour la reconstruction",
+   "langs": 13,
+   "why": "type non retenu (agence européenne pour la reconstruction)"
+  },
+  {
+   "qid": "Q3394321",
+   "name": "Asvestochóri",
+   "langs": 13,
+   "why": "type non retenu (village du dème de pyléa-chortiátis | asvestochóri)"
+  },
+  {
+   "qid": "Q2636811",
+   "name": "Ágios Pávlos",
+   "langs": 13,
+   "why": "type non retenu (établissement humain | ágios pávlos)"
+  },
+  {
+   "qid": "Q7783471",
+   "name": "Palais de la musique de Thessalonique",
+   "langs": 11,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | palais de la )"
+  },
+  {
+   "qid": "Q47764335",
+   "name": "Musée de l'holocauste en Grèce",
+   "langs": 11,
+   "why": "relu à la main : en construction d’après Wikipédia : pas encore un lieu à visiter"
+  },
+  {
+   "qid": "Q5274689",
+   "name": "Synagogue Monastir",
+   "langs": 10,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | synagogue mon)"
+  },
+  {
+   "qid": "Q6627746",
+   "name": "Dème de Thessalonique",
+   "langs": 10,
+   "why": "type non retenu (dème de macédoine-centrale | dème de thessalonique)"
+  },
+  {
+   "qid": "Q2890177",
+   "name": "Bataille de Thessalonique",
+   "langs": 10,
+   "why": "type non retenu (bataille de thessalonique)"
+  },
+  {
+   "qid": "Q20083845",
+   "name": "Villa Allatini",
+   "langs": 10,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | villa allatin)"
+  },
+  {
+   "qid": "Q2154485",
+   "name": "Siège de Thessalonique",
+   "langs": 9,
+   "why": "type non retenu (1185 | siège de thessalonique)"
+  },
+  {
+   "qid": "Q2972623",
+   "name": "Cimetière juif de Salonique",
+   "langs": 9,
+   "why": "relu à la main : cimetière disparu"
+  },
+  {
+   "qid": "Q2091482",
+   "name": "Velos",
+   "langs": 8,
+   "why": "type non retenu (navire de guerre | velos)"
+  },
+  {
+   "qid": "Q20970646",
+   "name": "Théâtre royal de Thessalonique",
+   "langs": 8,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | théâtre royal)"
+  },
+  {
+   "qid": "Q1781132",
+   "name": "Palais du gouverneur",
+   "langs": 8,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | palais du gou)"
+  },
+  {
+   "qid": "Q1925880",
+   "name": "Aire métropolitaine de Thessalonique",
+   "langs": 7,
+   "why": "type non retenu (région métropolitaine dont le centre est la ville de thessal)"
+  },
+  {
+   "qid": "Q7828902",
+   "name": "Toúmba",
+   "langs": 7,
+   "why": "type non retenu (établissement humain | toúmba)"
+  },
+  {
+   "qid": "Q3585934",
+   "name": "Église des Taxiarques",
+   "langs": 7,
+   "why": "type non retenu (église de la municipalité de thessalonique | église des taxi)"
+  },
+  {
+   "qid": "Q56279944",
+   "name": "Fleming",
+   "langs": 7,
+   "why": "type non retenu (station du métro de thessalonique | fleming)"
+  },
+  {
+   "qid": "Q56279939",
+   "name": "Efklídi",
+   "langs": 7,
+   "why": "type non retenu (station du métro de thessalonique | efklídi)"
+  },
+  {
+   "qid": "Q56279937",
+   "name": "Papáfi",
+   "langs": 7,
+   "why": "type non retenu (station du métro de thessalonique | papáfi)"
+  },
+  {
+   "qid": "Q16331559",
+   "name": "Mausolée de Moussa Baba",
+   "langs": 7,
+   "why": "type non retenu (bâtiment de la municipalité de thessalonique | mausolée de m)"
+  },
+  {
+   "qid": "Q3891634",
+   "name": "Palais de Galère",
+   "langs": 7,
+   "why": "doublon de Arc de Galère"
+  },
+  {
+   "qid": "Q7697790",
+   "name": "Fondation d'art « Tellóglion »",
+   "langs": 6,
+   "why": "type non retenu (fondation d'art « tellóglion »)"
+  },
+  {
+   "qid": "Q56280075",
+   "name": "Néa Kríni",
+   "langs": 6,
+   "why": "type non retenu (station du métro de thessalonique | néa kríni)"
+  },
+  {
+   "qid": "Q56280074",
+   "name": "Aretsoú",
+   "langs": 6,
+   "why": "type non retenu (station du métro de thessalonique | aretsoú)"
+  },
+  {
+   "qid": "Q56280072",
+   "name": "Kalamariá",
+   "langs": 6,
+   "why": "type non retenu (station du métro de thessalonique | kalamariá)"
+  },
+  {
+   "qid": "Q56280070",
+   "name": "Nomarchía",
+   "langs": 6,
+   "why": "type non retenu (station du métro de thessalonique | nomarchía)"
+  }
+ ]
+}

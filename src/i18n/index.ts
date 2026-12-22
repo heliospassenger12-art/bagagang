@@ -58,3 +58,8 @@ export function tn(baseKey: string, count: number, params?: TParams): string {
 
 /** Langue de l'interface (pour les formats de date et de nombre). */
 export const LOCALE = 'fr-FR';
+
+/** « 1 670 » : un nombre entier écrit à la française, milliers séparés par une espace fine. */
+export function formatCount(value: number): string {
+  return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+}

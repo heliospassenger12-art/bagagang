@@ -368,14 +368,14 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
 
 - **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
-  `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver » ; le relevé
-  complet ajoute les villages-stations rangés dans les catégories de Wikipédia). Faits STABLES seulement : nom, pays,
+  `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
+  catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,
   point GPS, altitude, site officiel (jamais l'accueil d'une mairie). JAMAIS de prix de forfait ou de logement,
   d'enneigement ni de nombre de pistes : la carte « Station de ski » (`SkiResortCard`, Activités) ouvre le site
   officiel ou des recherches web neutres. Proposées dans « Où allez-vous ? » (clé `ski-Q…`) et sur le globe
   (pastille « Ski ») ; un voyage vers une station (ou de type Ski) ajoute au catalogue du séjour les lieux
   « neige » d'OpenStreetMap (loueurs, écoles de ski, luge). Ne jamais écrire « toutes les stations » : c'est ce que
-  Wikidata référence, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
+  Wikidata et Wikipédia référencent, et l'app le dit. Fiche fausse → `REJECTED` dans `gen.py` (on écarte, on ne corrige pas).
   Pays d'une station : dans `DESTINATION_COUNTRIES` ; sans relevé de papiers, dans `ENTRY_RULES_PENDING` (l'app dit
   « pas encore de relevé » et renvoie au site officiel). Test : `src/data/ski/resorts.test.ts`.
 - **Catalogue du séjour** (`src/domain/tripCatalog.ts`, `src/services/tripCatalog.ts`, `src/features/stay/`) : dès

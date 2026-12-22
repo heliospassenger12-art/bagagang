@@ -1,0 +1,1082 @@
+{
+ "key": "bucharest",
+ "name": "Bucarest",
+ "aliases": [
+  "bucarest",
+  "bucharest",
+  "bucuresti"
+ ],
+ "tz": "Europe/Bucharest",
+ "center": [
+  44.4134,
+  26.0978
+ ],
+ "wikidata": "Q19660",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q164150",
+   "name": "Palais du Parlement",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.4275,
+   "lon": 26.0875,
+   "langs": 44,
+   "stars": 3,
+   "type": "édifice législatif | palais du parlement",
+   "wikidataDescription": "édifice législatif situé à Bucarest en Roumanie",
+   "frwiki": "Palais du Parlement (Bucarest)",
+   "image": "Avenida de la Unión, Bucarest, Rumanía, 2016-05-29, DD 57.jpg",
+   "description": "Le palais du Parlement (en roumain : Palatul Parlamentului) situé à Bucarest en Roumanie, est un gratte-ciel stalinien (par son style socréal, non par l'époque de sa construction) qui abrite le Parlement roumain composé de la Chambre des députés et du Sénat.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1428093",
+   "name": "Cathédrale du salut de la nation roumaine de Bucarest",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.42611,
+   "lon": 26.08222,
+   "langs": 31,
+   "stars": 3,
+   "type": "cathédrale orthodoxe | cathédrale du salut de la nation roumaine de bucarest",
+   "wikidataDescription": "cathédrale orthodoxe située à Bucarest, en Roumanie",
+   "frwiki": "Cathédrale du salut de la nation roumaine de Bucarest",
+   "image": "Catedrala Mântuirii Neamului (Aprilie 2025).jpg",
+   "description": "La cathédrale du salut de la nation roumaine (en roumain : Catedrala Mântuirii Neamului Românesc) est un édifice religieux de style néo-byzantin situé à Bucarest, en Roumanie et rattaché à l'Église orthodoxe roumaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q755457",
+   "name": "Athénée roumain",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 44.4413,
+   "lon": 26.0973,
+   "langs": 30,
+   "stars": 3,
+   "type": "salle de concert | athénée roumain",
+   "wikidataDescription": "salle de concert dans le centre-ville historique de Bucarest",
+   "frwiki": "Athénée roumain",
+   "image": "AteneulRoman.jpg",
+   "description": "L'Athénée roumain (en roumain : Ateneul Român) est une salle de concert située dans le centre-ville historique de Bucarest, sur la Calea Victoriei et la Place Georges Enesco. L'Athénée roumain fut inauguré en 1889.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q638278",
+   "name": "Arc de triomphe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.46728,
+   "lon": 26.07836,
+   "langs": 24,
+   "stars": 2,
+   "type": "monument | arc de triomphe",
+   "wikidataDescription": "monument situé dans la ville de Bucarest",
+   "frwiki": "Arc de triomphe (Bucarest)",
+   "image": "Nicolae Ionescu - Pretzel vendors in uniform in front of the Triumph Arch.jpg",
+   "description": "L'Arc de triomphe (en roumain, Arcul de Triumf) est un monument situé dans la ville de Bucarest, capitale de la Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1319192",
+   "name": "Musée national d'Art de Roumanie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 44.43978,
+   "lon": 26.09598,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | musée national d'art de roumanie",
+   "wikidataDescription": "musée à Bucarest",
+   "frwiki": "Musée national d'Art de Roumanie",
+   "image": null,
+   "description": "Le musée national d'Art de Roumanie (en roumain : Muzeul Național de Artă al României) est le plus important musée d'art de Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2074133",
+   "name": "Parc Herăstrău",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.47921,
+   "lon": 26.08169,
+   "langs": 20,
+   "stars": 2,
+   "type": "jardin public | parc herăstrău",
+   "wikidataDescription": "jardin public à Bucarest, en Roumanie",
+   "frwiki": "Parc Herăstrău",
+   "image": "Aleea Michael Jackson, Parcul Herăstrău - Toamnă.jpg",
+   "description": "Le parc Herăstrău (en roumain : Parcul Herăstrău) est un parc public de la ville de Bucarest, capitale de la Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1514860",
+   "name": "Cathédrale patriarcale de Bucarest",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.42459,
+   "lon": 26.09782,
+   "langs": 19,
+   "stars": 2,
+   "type": "cathédrale patriarcale de bucarest",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale patriarcale de Bucarest",
+   "image": "Catedrala Patriarhală 2009.jpg",
+   "description": "La Cathédrale patriarcale de Bucarest (roumain : Catedrala Patriarhală din București), nommée aussi Cathédrale des Saints Constantin et Hélène, est une cathédrale à Bucarest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q623662",
+   "name": "Musée du Paysan roumain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.45438,
+   "lon": 26.08368,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée | musée du paysan roumain",
+   "wikidataDescription": "musée à Bucarest (Roumanie)",
+   "frwiki": "Musée du Paysan roumain",
+   "image": "Exterior of the Museum of the Romanian Peasant in Bucharest.jpg",
+   "description": "Le musée du Paysan roumain (en roumain Muzeul Țăranului Român) a été fondé en 1990 à Bucarest pour sauvegarder le patrimoine matériel et immatériel des arts et traditions populaires rurales roumaines, avant que les suites de l'ouverture du rideau de fer,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2933758",
+   "name": "Avenue de la Victoire",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.44286,
+   "lon": 26.09347,
+   "langs": 17,
+   "stars": 2,
+   "type": "voie de bucarest | avenue de la victoire",
+   "wikidataDescription": "voie de Bucarest, en Roumanie",
+   "frwiki": "Avenue de la Victoire (Bucarest)",
+   "image": "Hotel Continental - Calea Victoriei.jpg",
+   "description": "L'avenue de la Victoire (en roumain : Calea Victoriei) est une avenue du centre de Bucarest, en Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1855757",
+   "name": "Curtea Veche",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.42996,
+   "lon": 26.10115,
+   "langs": 17,
+   "stars": 2,
+   "type": "site et vestiges historiques et patrimoniaux de l'ancienne cour princière | curtea veche",
+   "wikidataDescription": "site et vestiges historiques et patrimoniaux de l'ancienne cour princière à Bucarest, en Roumanie",
+   "frwiki": "Curtea Veche",
+   "image": "Curtea Veche Bucuresti.jpg",
+   "description": "Curtea Veche (la Vieille Cour princière) est la cour de l'ancienne résidence princière. Elle se situe dans le centre (Strada Franceză, Secteur 1) de Bucarest (Roumanie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q179283",
+   "name": "Musée national d'histoire de Roumanie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.43153,
+   "lon": 26.09723,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée d'histoire | musée national d'histoire de roumanie",
+   "wikidataDescription": "musée d'histoire à Bucarest, Roumanie",
+   "frwiki": "Musée national d'histoire de Roumanie",
+   "image": "Museo Nacional de Historia de Rumanía, Bucarest, Rumanía, 2016-05-29, DD 63.jpg",
+   "description": "Le musée national d'histoire de Roumanie (en roumain: Muzeul Național de Istorie a României) est un musée d'histoire situé sur la Calea Victoriei à Bucarest, en Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5010221",
+   "name": "Palais CEC",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.432,
+   "lon": 26.0965,
+   "langs": 17,
+   "stars": 2,
+   "type": "bâtiment remarquable | palais cec",
+   "wikidataDescription": "bâtiment remarquable à Bucarest, en Roumanie",
+   "frwiki": "Palais CEC",
+   "image": "ROM București, Calea Victoriei 0008.jpg",
+   "description": "Le Palais de la Caisse des dépôts, des consignations et d'épargne (en roumain : Palatul Casei de Depuneri, Consemnațiuni și Economie), généralement connu sous le nom de Palais CEC (en roumain : Palatul CEC) d'après le nom ultérieur de l'institution est un…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q733838",
+   "name": "Palais Cotroceni",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.43411,
+   "lon": 26.06167,
+   "langs": 17,
+   "stars": 2,
+   "type": "résidence officielle du président de la roumanie | palais cotroceni",
+   "wikidataDescription": "résidence officielle du président de la Roumanie",
+   "frwiki": "Palais Cotroceni",
+   "image": "Cotroceni Palace Garden - Bucharest 07.jpg",
+   "description": "Le palais Cotroceni (en roumain : Palatul Cotroceni) est la résidence officielle du président de la Roumanie depuis 1991, situé à Bucarest, capitale de la Roumanie. Édifié en 1888, le palais abrite également un musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1956214",
+   "name": "Musée du Village roumain",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.47336,
+   "lon": 26.07656,
+   "langs": 16,
+   "stars": 2,
+   "type": "écomusée | musée du village roumain",
+   "wikidataDescription": "écomusée en plein air qui retrace la vie rurale et les traditions paysannes de Roumanie, à Bucarest",
+   "frwiki": "Musée du Village roumain",
+   "image": "Bucharest-Village Museum-House.jpg",
+   "description": "Le musée du Village roumain (en roumain : Muzeul Național al Satului) est un écomusée en plein air qui retrace la vie rurale et les traditions paysannes de Roumanie. Il est situé à Bucarest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1163508",
+   "name": "Opéra national de Bucarest",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 44.43586,
+   "lon": 26.07941,
+   "langs": 16,
+   "stars": 2,
+   "type": "opéra national de bucarest",
+   "wikidataDescription": "",
+   "frwiki": "Opéra national de Bucarest",
+   "image": "Sony Xperia Z2 5 (1) (14684415086).jpg",
+   "description": "L'opéra national de Bucarest (en roumain : Opera Națională București), est un des quatre opéras nationaux de Roumanie. Il est le plus grand théâtre lyrique dans le pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1850614",
+   "name": "Place de l'Université",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.43555,
+   "lon": 26.10235,
+   "langs": 16,
+   "stars": 2,
+   "type": "place de bucarest | place de l'université",
+   "wikidataDescription": "place de Bucarest, Roumanie",
+   "frwiki": "Place de l'Université (Bucarest)",
+   "image": "Bucuresti, Romania, Piata Universitatii, BCR, B-II-m-A-18675, (Dec. 2013) (3).JPG",
+   "description": "La place de l'Université (en roumain : Piața Universității) est une place située dans le centre-ville de Bucarest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1827587",
+   "name": "Strada Lipscani",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.43183,
+   "lon": 26.10165,
+   "langs": 16,
+   "stars": 2,
+   "type": "voie de bucarest | strada lipscani",
+   "wikidataDescription": "voie de Bucarest, Roumanie",
+   "frwiki": "Strada Lipscani",
+   "image": "Lipscani Street.jpg",
+   "description": "La rue Lipscani (en roumain : Strada Lipscani) est une artère historique roumaine du vieux Bucarest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3119683",
+   "name": "Église du monastère Stavropoleos",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.43174,
+   "lon": 26.09879,
+   "langs": 16,
+   "stars": 2,
+   "type": "église orthodoxe | église du monastère stavropoleos",
+   "wikidataDescription": "église orthodoxe située à Bucarest",
+   "frwiki": "Église du monastère Stavropoleos",
+   "image": "4, Strada Stavropoleos, Bucharest (Romania).jpg",
+   "description": "L'église du monastère Stavropoleos, située à Strada Stavropoleos à Bucarest, est une église orthodoxe, construite selon le style Brâncovenesc. Les saints-patrons sont les archanges Michael et Gabriel.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q592204",
+   "name": "Cimetière Bellu",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.4028,
+   "lon": 26.1,
+   "langs": 15,
+   "stars": 2,
+   "type": "cimetière de bucarest | cimetière bellu",
+   "wikidataDescription": "cimetière de Bucarest, en Roumanie",
+   "frwiki": "Cimetière Bellu",
+   "image": "Eminescu grave.jpg",
+   "description": "Le cimetière Bellu est un des deux plus célèbres cimetières de Roumanie. L'autre est le « joyeux cimetière de Sapânza » dans le nord du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390456",
+   "name": "Place de la Révolution",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.43873,
+   "lon": 26.0975,
+   "langs": 15,
+   "stars": 2,
+   "type": "place de bucarest | place de la révolution",
+   "wikidataDescription": "place de Bucarest, Roumanie",
+   "frwiki": "Place de la Révolution (Bucarest)",
+   "image": "Biblioteca Nationala Universitara.jpg",
+   "description": "La place de la Révolution (en roumain : Piața Revoluției), est une place située dans le centre-ville de Bucarest.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2616933",
+   "name": "Jardin botanique de Bucarest",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.438,
+   "lon": 26.066,
+   "langs": 13,
+   "stars": 2,
+   "type": "jardin botanique de bucarest",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Bucarest",
+   "image": "Liriodendron-tulipifera.jpg",
+   "description": "Le Jardin botanique de Bucarest est un établissement universitaire dépendant du ministère roumain de la Recherche et de l'Enseignement supérieur. Sur 17,5 hectares, il comprend 4 000 m2 de serres et expose plus de 10 000 espèces de végétaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q959632",
+   "name": "Parc Cișmigiu",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.437,
+   "lon": 26.09073,
+   "langs": 13,
+   "stars": 2,
+   "type": "jardin public | parc cișmigiu",
+   "wikidataDescription": "jardin public à Bucarest, en Roumanie",
+   "frwiki": "Parc Cișmigiu",
+   "image": "Cismigiu-Garden-Bucharest-3.jpg",
+   "description": "Le parc Cișmigiu est le plus ancien et le plus central jardin public de Bucarest. Il a été inauguré en 1860.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q950735",
+   "name": "Place de l'Union",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.428,
+   "lon": 26.10217,
+   "langs": 13,
+   "stars": 2,
+   "type": "place de bucarest | place de l'union",
+   "wikidataDescription": "place de Bucarest, en Roumanie",
+   "frwiki": "Place de l'Union (Bucarest)",
+   "image": "Piata Unirii - Bucuresti.jpg",
+   "description": "La place de l'Union ou de l'Unification est une place du centre de Bucarest en Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3394199",
+   "name": "Église Crețulescu",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.43809,
+   "lon": 26.09664,
+   "langs": 13,
+   "stars": 2,
+   "type": "église crețulescu",
+   "wikidataDescription": "",
+   "frwiki": "Église Crețulescu",
+   "image": "Iglesia Kretzulescu, Bucarest, Rumanía, 2016-05-29, DD 68.jpg",
+   "description": "L'église Crețulescu ou église Kretzulescu (en roumain : Biserica Kretzulescu ou Biserica Crețulescu) est une église orthodoxe du centre de Bucarest, en Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q631967",
+   "name": "Boulevard de l'Union",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.42643,
+   "lon": 26.10896,
+   "langs": 12,
+   "stars": 2,
+   "type": "voie de bucarest | boulevard de l'union",
+   "wikidataDescription": "voie de Bucarest, Roumanie",
+   "frwiki": "Boulevard de l'Union (Bucarest)",
+   "image": "Palace balcany Unirii view.jpg",
+   "description": "Le boulevard de l'Union ou de l'Unification (en roumain, Bulevardul Unirii — initialement nommé Bulevardul Victoriei Socialismului soit « Boulevard de la Victoire du Socialisme »), est une artère majeure du centre de Bucarest, équivalent de la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4540126",
+   "name": "Palais Cantacuzène",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.44874,
+   "lon": 26.08842,
+   "langs": 12,
+   "stars": 2,
+   "type": "palais de bucarest | palais cantacuzène",
+   "wikidataDescription": "palais de Bucarest",
+   "frwiki": "Palais Cantacuzène",
+   "image": "Muzeul Naţional George Enescu - panoramio (1).jpg",
+   "description": "Le palais Cantacuzène (Palatul Cantacuzino, en roumain) est un édifice palatial roumain construit en 1902, situé à Bucarest sur la Calea Victoriei.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2052075",
+   "name": "Parc Carol",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.41129,
+   "lon": 26.09675,
+   "langs": 12,
+   "stars": 2,
+   "type": "parc urbain | parc carol",
+   "wikidataDescription": "parc urbain situé à Bucarest en Roumanie",
+   "frwiki": "Parc Carol",
+   "image": "Fantana cantacuzino.JPG",
+   "description": "Le parc Carol (en roumain, Parcul Carol I) est un parc urbain de la ville de Bucarest, en Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2887525",
+   "name": "Place de la Victoire",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.45291,
+   "lon": 26.08582,
+   "langs": 12,
+   "stars": 2,
+   "type": "place de bucarest | place de la victoire",
+   "wikidataDescription": "place de Bucarest, en Roumanie",
+   "frwiki": "Place de la Victoire (Bucarest)",
+   "image": "Bucharest - Piata Victoriei from 5th floor balcony 01.jpg",
+   "description": "La place de la Victoire (en roumain : Piața Victoriei) est une place de Bucarest, capitale de la Roumanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2778310",
+   "name": "Synagogue chorale de Bucarest",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.43106,
+   "lon": 26.10667,
+   "langs": 12,
+   "stars": 2,
+   "type": "synagogue de bucarest | synagogue chorale de bucarest",
+   "wikidataDescription": "synagogue de Bucarest, en Roumanie",
+   "frwiki": "Synagogue chorale de Bucarest",
+   "image": "Bucharest - בית הכנסת הכוראלי של בוקרשט (28257630823).jpg",
+   "description": "La synagogue chorale de Bucarest (en roumain : Templul Coral), située 9 strada Sf. Vineri (vendredi Saint), sector 3 (Bucarest), est la plus grande synagogue de Bucarest, en Roumanie. Construite en 1864-1866, elle a été rénovée en 1932 et 1945.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2916042",
+   "name": "Grande synagogue de Bucarest",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.42952,
+   "lon": 26.10861,
+   "langs": 11,
+   "stars": 2,
+   "type": "grande synagogue de bucarest",
+   "wikidataDescription": "",
+   "frwiki": "Grande synagogue de Bucarest",
+   "image": "Sinagoga Mare, Bucureşti 01.JPG",
+   "description": "La Grande Synagogue de Bucarest, est une synagogue de Roumanie. Elle est érigée en 1845 par des Juifs d'origine polonaise. Elle est rénovée successivement en 1865, 1903, 1909 puis en 1936 dans le style Rococo.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q171393",
+   "name": "Valachie",
+   "langs": 78,
+   "why": "type non retenu (région historique et géographique du sud de la roumanie | va)"
+  },
+  {
+   "qid": "Q338602",
+   "name": "Arena Națională",
+   "langs": 44,
+   "why": "relu à la main : stade"
+  },
+  {
+   "qid": "Q752435",
+   "name": "Parti social-démocrate",
+   "langs": 39,
+   "why": "type non retenu (parti politique de roumanie | parti social-démocrate)"
+  },
+  {
+   "qid": "Q1813360",
+   "name": "Parlement roumain",
+   "langs": 33,
+   "why": "type non retenu (parlement bicaméral de la roumanie | parlement roumain)"
+  },
+  {
+   "qid": "Q967861",
+   "name": "Banque nationale de Roumanie",
+   "langs": 33,
+   "why": "type non retenu (banque centrale | banque nationale de roumanie)"
+  },
+  {
+   "qid": "Q622012",
+   "name": "Bibliothèque nationale de Roumanie",
+   "langs": 33,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque nationale de roumanie)"
+  },
+  {
+   "qid": "Q901677",
+   "name": "Académie roumaine",
+   "langs": 30,
+   "why": "type non retenu (académie roumaine)"
+  },
+  {
+   "qid": "Q926163",
+   "name": "Popești-Leordeni",
+   "langs": 30,
+   "why": "type non retenu (ville du județ ilfov | popești-leordeni)"
+  },
+  {
+   "qid": "Q1654950",
+   "name": "Jilava",
+   "langs": 29,
+   "why": "type non retenu (commune roumaine | jilava)"
+  },
+  {
+   "qid": "Q572149",
+   "name": "Championnat d'Europe féminin de handball 2000",
+   "langs": 22,
+   "why": "type non retenu (championnat d'europe féminin de handball 2000)"
+  },
+  {
+   "qid": "Q21282871",
+   "name": "Incendie de la discothèque Colectiv",
+   "langs": 22,
+   "why": "type non retenu (incendie de la discothèque colectiv)"
+  },
+  {
+   "qid": "Q683346",
+   "name": "Gare de Bucarest Nord",
+   "langs": 20,
+   "why": "type non retenu (gare ferroviaire roumaine | gare de bucarest nord)"
+  },
+  {
+   "qid": "Q1653578",
+   "name": "Dobroești",
+   "langs": 20,
+   "why": "type non retenu (commune roumaine | dobroești)"
+  },
+  {
+   "qid": "Q15710001",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 19,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q2162427",
+   "name": "Secteur 1",
+   "langs": 18,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 1)"
+  },
+  {
+   "qid": "Q2728790",
+   "name": "Secteur 2",
+   "langs": 18,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 2)"
+  },
+  {
+   "qid": "Q2455368",
+   "name": "Secteur 3",
+   "langs": 18,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 3)"
+  },
+  {
+   "qid": "Q1003245",
+   "name": "Bourse de Bucarest",
+   "langs": 17,
+   "why": "type non retenu (bourse roumaine | bourse de bucarest)"
+  },
+  {
+   "qid": "Q687235",
+   "name": "Secteur 4",
+   "langs": 17,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 4)"
+  },
+  {
+   "qid": "Q750324",
+   "name": "Transelectrica",
+   "langs": 17,
+   "why": "type non retenu (transelectrica)"
+  },
+  {
+   "qid": "Q3241184",
+   "name": "Région de développement de Bucarest-Ilfov",
+   "langs": 17,
+   "why": "type non retenu (région | région de développement de bucarest-ilfov)"
+  },
+  {
+   "qid": "Q167630",
+   "name": "Secteur 5",
+   "langs": 16,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 5)"
+  },
+  {
+   "qid": "Q167280",
+   "name": "Secteur 6",
+   "langs": 16,
+   "why": "type non retenu (l'une des six divisions administratives | secteur 6)"
+  },
+  {
+   "qid": "Q15977299",
+   "name": "Stadionul Național",
+   "langs": 15,
+   "why": "type non retenu (ancien stade omnisports | stadionul național)"
+  },
+  {
+   "qid": "Q2642991",
+   "name": "Casa Presei Libere",
+   "langs": 15,
+   "why": "type non retenu (casa presei libere)"
+  },
+  {
+   "qid": "Q15740599",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q30632227",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q55391582",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q1677897",
+   "name": "Palais de la Victoire",
+   "langs": 14,
+   "why": "relu à la main : siège du gouvernement, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2612392",
+   "name": "Ministère de la Défense",
+   "langs": 13,
+   "why": "type non retenu (roumanie | ministère de la défense)"
+  },
+  {
+   "qid": "Q24789690",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q5356931",
+   "name": "Palais Elisabeta",
+   "langs": 13,
+   "why": "relu à la main : résidence privée, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q15628977",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 12,
+   "why": "type non retenu (réalise les relations diplomatiques de la roumanie avec d'au)"
+  },
+  {
+   "qid": "Q11706040",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q18639052",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q65044607",
+   "name": "Tournoi de tennis de Bucarest",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de bucarest)"
+  },
+  {
+   "qid": "Q1743625",
+   "name": "Cour constitutionnelle de Roumanie",
+   "langs": 12,
+   "why": "type non retenu (juridiction chargée du contrôle de constitutionnalité | cour)"
+  },
+  {
+   "qid": "Q133188843",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q2658483",
+   "name": "Chaussée Kiseleff",
+   "langs": 11,
+   "why": "type non retenu (voie de bucarest | chaussée kiseleff)"
+  },
+  {
+   "qid": "Q16024615",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q19801707",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q23785335",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q125252740",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q138685788",
+   "name": "Tournoi de tennis de Roumanie",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de roumanie)"
+  },
+  {
+   "qid": "Q1426649",
+   "name": "Serviciul Român de Informații",
+   "langs": 10,
+   "why": "type non retenu (service des renseignements intérieurs roumain | serviciul ro)"
+  },
+  {
+   "qid": "Q796927",
+   "name": "BRD - Groupe Société générale",
+   "langs": 10,
+   "why": "type non retenu (brd - groupe société générale)"
+  },
+  {
+   "qid": "Q176844",
+   "name": "1 Mai",
+   "langs": 10,
+   "why": "type non retenu (station du métro de bucarest | 1 mai)"
+  },
+  {
+   "qid": "Q2355396",
+   "name": "Ștefan cel Mare",
+   "langs": 10,
+   "why": "type non retenu (station du métro de bucarest | ștefan cel mare)"
+  },
+  {
+   "qid": "Q1967952",
+   "name": "Direction nationale anticorruption",
+   "langs": 10,
+   "why": "type non retenu (agence gouvernementale roumaine | direction nationale antico)"
+  },
+  {
+   "qid": "Q649962",
+   "name": "Titan",
+   "langs": 10,
+   "why": "type non retenu (station du métro de bucarest | titan)"
+  },
+  {
+   "qid": "Q2813516",
+   "name": "1 Decembrie 1918",
+   "langs": 10,
+   "why": "type non retenu (station du métro de bucarest | 1 decembrie 1918)"
+  },
+  {
+   "qid": "Q2554754",
+   "name": "Cotroceni",
+   "langs": 9,
+   "why": "type non retenu (cotroceni)"
+  },
+  {
+   "qid": "Q3361010",
+   "name": "Palais de justice de Bucarest",
+   "langs": 9,
+   "why": "type non retenu (palais de justice | palais de justice de bucarest)"
+  },
+  {
+   "qid": "Q2199349",
+   "name": "Crângași",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | crângași)"
+  },
+  {
+   "qid": "Q2602883",
+   "name": "Piața Victoriei",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | piața victoriei)"
+  },
+  {
+   "qid": "Q3182244",
+   "name": "Pipera",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | pipera)"
+  },
+  {
+   "qid": "Q2735368",
+   "name": "Dristor",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | dristor)"
+  },
+  {
+   "qid": "Q3116206",
+   "name": "Republica",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | republica)"
+  },
+  {
+   "qid": "Q963995",
+   "name": "Petrache Poenaru",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bucarest | petrache poenaru)"
+  },
+  {
+   "qid": "Q6973708",
+   "name": "Institut national de statistique",
+   "langs": 9,
+   "why": "type non retenu (administration roumaine | institut national de statistique)"
+  },
+  {
+   "qid": "Q641822",
+   "name": "Bucarest Ring",
+   "langs": 9,
+   "why": "type non retenu (bucarest ring)"
+  },
+  {
+   "qid": "Q2156002",
+   "name": "Obor",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | obor)"
+  },
+  {
+   "qid": "Q2120902",
+   "name": "Timpuri Noi",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | timpuri noi)"
+  },
+  {
+   "qid": "Q2274002",
+   "name": "Piața Unirii",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | piața unirii)"
+  },
+  {
+   "qid": "Q3116212",
+   "name": "Piața Romană",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | piața romană)"
+  },
+  {
+   "qid": "Q2380294",
+   "name": "Eroilor",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | eroilor)"
+  },
+  {
+   "qid": "Q534711",
+   "name": "Basarab",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | basarab)"
+  },
+  {
+   "qid": "Q1961102",
+   "name": "Piața Muncii",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | piața muncii)"
+  },
+  {
+   "qid": "Q549259",
+   "name": "Piața Iancului",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | piața iancului)"
+  },
+  {
+   "qid": "Q1874297",
+   "name": "Nicolae Grigorescu",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | nicolae grigorescu)"
+  },
+  {
+   "qid": "Q2682824",
+   "name": "Izvor",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | izvor)"
+  },
+  {
+   "qid": "Q3116198",
+   "name": "Universitate",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | universitate)"
+  },
+  {
+   "qid": "Q2224054",
+   "name": "Politehnica",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | politehnica)"
+  },
+  {
+   "qid": "Q1868109",
+   "name": "Grozăvești",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | grozăvești)"
+  },
+  {
+   "qid": "Q3028168",
+   "name": "Dimitrie Leonida",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | dimitrie leonida)"
+  },
+  {
+   "qid": "Q1998224",
+   "name": "Nicolae Teclu",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bucarest | nicolae teclu)"
+  },
+  {
+   "qid": "Q5755230",
+   "name": "Haute Cour de cassation et de justice",
+   "langs": 8,
+   "why": "type non retenu (plus haute juridiction de la roumanie | haute cour de cassat)"
+  },
+  {
+   "qid": "Q12739531",
+   "name": "ROMARM",
+   "langs": 8,
+   "why": "type non retenu (entreprise de défense publique roumaine | romarm)"
+  },
+  {
+   "qid": "Q2940757",
+   "name": "Casa Capșa",
+   "langs": 7,
+   "why": "type non retenu (casa capșa)"
+  },
+  {
+   "qid": "Q2315216",
+   "name": "Centrul Civic",
+   "langs": 7,
+   "why": "type non retenu (quartier de bucarest partagé | centrul civic)"
+  }
+ ]
+}

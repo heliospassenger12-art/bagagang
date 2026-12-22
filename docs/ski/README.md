@@ -23,10 +23,31 @@ mairie), ni quand l'adresse est l'accueil d'un site de mairie : l'app propose al
 
 ## État du relevé
 
-Relevé du 22/12/2026 : **845 stations, 35 pays**, fiches « station » de Wikidata seulement (`SKI_SOURCES=classes`).
-Reste à faire : relire le relevé complet (avec les catégories de Wikipédia). Il ajoute les villages-stations
-célèbres qui ne sont pas des « stations » sur Wikidata, surtout hors de France (Zermatt, Saint-Moritz, Cortina,
-Ischgl…). Tant que ce n'est pas fait, ces noms se tapent à la main comme n'importe quelle destination.
+Relevé du 22/12/2026 : **1 670 stations, 40 pays** — 836 fiches « station » de Wikidata et 834 lieux rangés
+parmi les stations dans les catégories de Wikipédia (fr et en) : villages-stations (Zermatt, Saint-Moritz,
+Cortina, Ischgl…), montagnes et cols où l'on skie (Zugspitze, Kitzsteinhorn, Uludağ…).
+
+Règles du relevé complet (toutes dans `gen.py`, chacune avec sa raison dans `releve.json`) :
+
+- **Village, commune, hameau** rangé parmi les stations : gardé (`SETTLEMENT_WORDS`), sauf **grande ville** de plus
+  de 50 000 habitants (`CITY_POPULATION` : Annecy, Tromsø, Lahti… on y skie à côté, ce n'est pas une station).
+- **Montagne, col, vallée, fiche sans nature** : gardé seulement si le TEXTE de son article parle de ski au moins
+  une fois, hors catégories, notes et bandeaux (`speaks_of_ski`). 25 fiches écartées ainsi (Nebelhorn, Fellhorn,
+  Val di Sole… : l'article français n'en dit rien ; on n'ajoute pas ce que la source ne dit pas).
+- **Ce qui n'est pas un lieu où l'on séjourne** est écarté par sa nature, comparée en MOTS ENTIERS (`TYPE_SKIP` :
+  remontée, piste, tremplin, glacier, entreprise, compétition…). En mots entiers : « lac » ne doit pas écarter
+  « place with town rights », ni « human » un « human settlement ».
+- **« Anciennes stations »** : une station rangée par Wikipédia dans une catégorie « ancienne / defunct / former »
+  est écartée, même si elle est aussi rangée ailleurs (`CATEGORY_CLOSED`). Quelques petites stations rouvertes
+  ou encore actives peuvent manquer pour cette raison.
+- **Massif entier, col au milieu d'un domaine, site olympique, projet, piste couverte** : relus à la main et
+  écartés dans `REJECTED` quand l'article dit lui-même que la vraie station est ailleurs (et qu'elle est dans la liste).
+- **Doublons** : même nom et même pays, à moins de 5 km entre deux fiches « station », 15 km dès qu'une des deux
+  vient des catégories ; « Mont Erciyes » et « Erciyes », « Cairn Gorm » et « Cairngorm » sont le même nom (`name_key`).
+
+Limites connues : une station peut encore apparaître sous deux noms différents (le village et son domaine,
+« Kitzbühel » et « KitzSki ») ; deux pistes couvertes (Madrid Snowzone, Golden Stadium) n'ont pas pu être
+vérifiées (Wikipédia en allemand injoignable d'ici) et sont restées.
 
 ## Ce que l'app ne sait pas (et ne doit jamais inventer)
 
@@ -35,8 +56,8 @@ Ischgl…). Tant que ce n'est pas fait, ces noms se tapent à la main comme n'im
   (« Prix des forfaits », « Plan des pistes », « Enneigement », « Logements »).
 - **Restaurants, loueurs de skis, écoles de ski, pistes de luge, commerces** : ils viennent d'OpenStreetMap, avec le
   « catalogue du séjour » téléchargé pour chaque voyage (`src/domain/tripCatalog.ts`), pas de ce dossier.
-- **« L'intégralité » des stations** : non. C'est « tout ce que Wikidata référence ». Une très petite station peut
-  manquer ; une station sans point GPS ou sans nom en lettres latines est écartée (voir le relevé).
+- **« L'intégralité » des stations** : non. C'est « ce que Wikidata et Wikipédia référencent ». Une très petite
+  station peut manquer ; une station sans point GPS (115) ou sans nom en lettres latines (43) est écartée (voir le relevé).
 
 ## Lancer
 

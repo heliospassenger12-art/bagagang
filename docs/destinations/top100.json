@@ -92,7 +92,7 @@
     {"rank": 89, "batch": 9, "name": "Bergen", "country": "NO", "wiki": "Bergen (Norvège)", "key": "bergen", "aliases": ["bergen"], "tz": "Europe/Oslo", "radiusKm": 8, "minLangs": 5},
     {"rank": 90, "batch": 9, "name": "Göteborg", "country": "SE", "wiki": "Göteborg", "key": "gothenburg", "aliases": ["goteborg", "gothenburg"], "tz": "Europe/Stockholm", "radiusKm": 8, "minLangs": 6},
     {"rank": 91, "batch": 10, "name": "Thessalonique", "country": "GR", "wiki": "Thessalonique", "key": "thessaloniki", "aliases": ["thessalonique", "thessaloniki"], "tz": "Europe/Athens", "radiusKm": 7, "minLangs": 6},
-    {"rank": 92, "batch": 10, "name": "Paphos", "country": "CY", "wiki": "Paphos", "key": "paphos", "aliases": ["paphos", "pafos"], "tz": "Asia/Nicosia", "radiusKm": 15, "minLangs": 5},
+    {"rank": 92, "batch": 10, "name": "Paphos", "country": "CY", "wiki": "Paphos (ville)", "key": "paphos", "aliases": ["paphos", "pafos"], "tz": "Asia/Nicosia", "radiusKm": 15, "minLangs": 5},
     {"rank": 93, "batch": 10, "name": "Antalya", "country": "TR", "wiki": "Antalya", "key": "antalya", "aliases": ["antalya"], "tz": "Europe/Istanbul", "radiusKm": 20, "minLangs": 6},
     {"rank": 94, "batch": 10, "name": "Bodrum", "country": "TR", "wiki": "Bodrum", "key": "bodrum", "aliases": ["bodrum"], "tz": "Europe/Istanbul", "radiusKm": 15, "minLangs": 5},
     {"rank": 95, "batch": 10, "name": "Sofia", "country": "BG", "wiki": "Sofia", "key": "sofia", "aliases": ["sofia"], "tz": "Europe/Sofia", "radiusKm": 7, "minLangs": 6},

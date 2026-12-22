@@ -1,10 +1,5 @@
 import { skiAltitudes, type SkiResort } from '@/domain/skiResorts';
-import { t } from '@/i18n';
-
-/** « 1 850 » : milliers séparés par une espace fine. */
-function meters(value: number): string {
-  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
-}
+import { formatCount as meters, t } from '@/i18n';
 
 /** « 1 850 m » ou « 1 100 – 3 230 m » : seulement ce que Wikidata donne, sinon `null`. */
 export function skiAltitudeLabel(resort: Pick<SkiResort, 'low' | 'high'>): string | null {

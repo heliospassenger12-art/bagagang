@@ -156,6 +156,31 @@ REJECTED_NAMES = {
     'Stade Maksimir': 'stade',
     'A. Le Coq Arena': 'stade',
     'Synagogue de Zagreb': 'détruite en 1941',
+    "Musée de l'holocauste en Grèce": 'en construction d’après Wikipédia : pas encore un lieu à visiter',
+    'Cimetière juif de Salonique': 'cimetière disparu',
+    "Barrage d'Asprókremmos": 'barrage hors de la ville, pas un lieu à visiter',
+    "Monument à l'Armée soviétique": 'monument contesté, démontage engagé : à revérifier avant de le proposer',
+    'Grande Mosquée de Tirana': 'décrite comme un projet par Wikipédia : à revérifier avant de la proposer',
+    'Palais de la Victoire': 'siège du gouvernement, pas un lieu à visiter',
+    'Palais Elisabeta': 'résidence privée, pas un lieu à visiter',
+    'Arena Națională': 'stade',
+    'Stade Rajko Mitić': 'stade',
+    'Stade Gdańsk': 'stade',
+    'Tour Genex': 'gratte-ciel d’habitation et de bureaux, pas un lieu à visiter',
+    'Tour Ušće': 'tour de bureaux, pas un lieu à visiter',
+    'Bourse de Belgrade': 'institution financière, pas un lieu à visiter',
+    'Observatoire astronomique de Belgrade': 'institut de recherche, pas un lieu à visiter',
+    'Pont de Branko': 'pont routier, pas un lieu à visiter',
+    'Pont de Gazela': 'pont d’autoroute',
+    'Pont de Pančevo': 'pont routier, pas un lieu à visiter',
+    "Pont d'Ada": 'pont routier, pas un lieu à visiter',
+    'Q4929606': 'Palais Bleu de Cetinje : résidence officielle du président, pas un lieu à visiter',
+    'Grande synagogue de Dantzig': 'détruite en 1939',
+    'Pont du Troisième millénaire Jean-Paul II': 'pont routier, pas un lieu à visiter',
+    'Pont Mihailo Pupin': 'pont routier, pas un lieu à visiter',
+    'Ancien pont de la Save': 'pont routier, pas un lieu à visiter',
+    'Ancien pont ferroviaire': 'pont ferroviaire, pas un lieu à visiter',
+    'Palais de Serbie': 'bâtiment officiel, pas un lieu à visiter',
 }
 
 
@@ -220,6 +245,64 @@ FORCED_KINDS = {
     'Q3288521': 'park',  # Slottsskogen (Göteborg)
     'Q3141469': 'park',  # Trädgårdsföreningen (Göteborg)
     'Q1570303': 'monument',  # Fortin à la couronne (Göteborg)
+    'Q730019': 'church',  # Basilique Saint-Dimitri de Thessalonique (Thessalonique)
+    'Q1568660': 'church',  # Église Sainte-Sophie de Thessalonique (Thessalonique)
+    'Q1584774': 'church',  # Église de l'Acheiropoiètos (Thessalonique)
+    'Q1650229': 'church',  # Église de la Panagía Chalkéon (Thessalonique)
+    'Q1504317': 'church',  # Église Saint-Nicolas-l'Orphelin de Thessalonique (Thessalonique)
+    'Q962846': 'church',  # Monastère des Vlatades (Thessalonique)
+    'Q1742795': 'church',  # Église des Saints-Apôtres de Thessalonique (Thessalonique)
+    'Q1742784': 'church',  # Église Sainte-Catherine de Thessalonique (Thessalonique)
+    'Q1147957': 'church',  # Église du Prophète-Élie de Thessalonique (Thessalonique)
+    'Q1018764': 'monument',  # Bains byzantins de Thessalonique (Thessalonique)
+    'Q753756': 'museum',  # Maison d'Atatürk (Thessalonique)
+    'Q1572213': 'monument',  # Heptapyrgion (Thessalonique)
+    'Q852960': 'monument',  # Hammam Bey (Thessalonique)
+    'Q3891634': 'monument',  # Palais de Galère (Thessalonique)
+    'Q1796353': 'monument',  # Tombeaux des Rois (Paphos)
+    'Q2224564': 'monument',  # Saránda Kolónes (Paphos)
+    'Q11739828': 'church',  # Áyios Neóphytos (Paphos)
+    'Q719815': 'monument',  # Pergé (Antalya)
+    'Q2598073': 'church',  # Rotonde Saint-Georges de Sofia (Sofia)
+    'Q190435': 'monument',  # Bain minéral central de Sofia (Sofia)
+    'Q6489272': 'monument',  # Largo (Sofia)
+    'Q1855757': 'monument',  # Curtea Veche (Bucarest)
+    'Q1827587': 'neighborhood',  # Strada Lipscani (Bucarest)
+    'Q2321302': 'park',  # Ada Ciganlija (Belgrade)
+    'Q189419': 'neighborhood',  # Zemun (Belgrade)
+    'Q2633804': 'monument',  # Place de la République (Belgrade)
+    'Q1420986': 'neighborhood',  # Knez Mihailova (Belgrade)
+    'Q1264635': 'neighborhood',  # Skadarlija (Belgrade)
+    'Q2062450': 'park',  # Tašmajdan (Belgrade)
+    'Q2065016': 'park',  # Topčider (Belgrade)
+    'Q2338245': 'museum',  # Konak de la princesse Ljubica à Belgrade (Belgrade)
+    'Q1259799': 'museum',  # Konak du prince Miloš à Belgrade (Belgrade)
+    'Q3107151': 'park',  # Košutnjak (Belgrade)
+    'Q1449384': 'neighborhood',  # Kosančićev venac (Belgrade)
+    'Q304972': 'museum',  # Musée ferroviaire (Belgrade)
+    'Q12907852': 'monument',  # Fortifications de Kotor (Kotor)
+    'Q1538617': 'church',  # Îlot Notre-Dame-du-Rocher (Kotor)
+    'Q998789': 'neighborhood',  # Perast (Kotor)
+    'Q207468': 'viewpoint',  # Bouches de Kotor (Kotor)
+    'Q1370044': 'viewpoint',  # Mont Lovćen (Kotor)
+    'Q177335': 'monument',  # Pyramide de Tirana (Tirana)
+    'Q37858697': 'museum',  # Maison des Feuilles (Tirana)
+    'Q517081': 'monument',  # Westerplatte (Gdańsk)
+    'Q2135657': 'monument',  # Hôtel de ville de Gdańsk (Gdańsk)
+    'Q534403': 'museum',  # Centre de la solidarité européenne (Gdańsk)
+    'Q253930': 'monument',  # Grue médiévale de Gdańsk (Gdańsk)
+    'Q715753': 'monument',  # Cour d'Artus (Gdańsk)
+    'Q1549228': 'monument',  # Grand Arsenal de Gdańsk (Gdańsk)
+    'Q2499641': 'museum',  # Maison Uphagen (Gdańsk)
+    'Q734863': 'monument',  # Grand Moulin de Gdansk (Gdańsk)
+    'Q445876': 'monument',  # Ancien hôtel de ville de Gdańsk (Gdańsk)
+    'Q455096': 'museum',  # Sołdek (Gdańsk)
+    'Q695682': 'neighborhood',  # Rue Longue (Gdańsk)
+    'Q2309434': 'monument',  # Maison Speymann (Gdańsk)
+    'Q798610': 'church',  # Mosquée Et'hem Bey (Tirana)
+    'Q600175': 'church',  # Cathédrale Saint-Paul de Tirana (Tirana)
+    'Q4135100': 'church',  # Église du Sacré-Cœur de Tirana (Tirana)
+    'Q1968108': 'museum',  # Musée national des beaux-arts (Tirana)
 }
 
 STOP = {'le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'the', 'of', 'and', 'et', 'a', 'en', 'el', 'il', 'di', 'del', 'della',
@@ -526,6 +609,15 @@ def city_words(dest):
 DISTINCT = {
     'Q1586390',  # Musée de l'occupation de la Lettonie, à côté de la maison des Têtes noires (Riga)
     'Q2089605',  # Fortifications de Tallinn (le point de l'article tombe près de la cathédrale Sainte-Marie)
+    'Q1581154',  # Musée national historique (Tirana) : doublon de Place Skanderbeg, à tort
+    'Q2474224',  # Tour de l'Horloge (Tirana) : doublon de Mosquée Et'hem Bey, à tort
+    'Q2991178',  # Galerie nationale des beaux-arts (Sofia) : doublon de Musée archéologique national, à tort
+    'Q6974486',  # Musée national d'histoire naturelle de Bulgarie (Sofia) : doublon de Musée archéologique national, à tort
+    'Q783294',  # Fontaine de Neptune (Gdańsk) : doublon de Hôtel de ville de Gdańsk, à tort
+    'Q715753',  # Cour d'Artus (Gdańsk) : doublon de Hôtel de ville de Gdańsk, à tort
+    'Q734863',  # Grand Moulin de Gdansk (Gdańsk) : doublon de Église Sainte-Catherine de Gdańsk, à tort
+    'Q695682',  # Rue Longue (Gdańsk) : doublon de Porte Dorée, à tort
+    'Q190675',  # Marché central de Sofia (Sofia) : doublon de Bain minéral central de Sofia, à tort
 }
 
 

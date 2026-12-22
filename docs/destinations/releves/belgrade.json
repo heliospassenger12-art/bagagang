@@ -1,0 +1,1077 @@
+{
+ "key": "belgrade",
+ "name": "Belgrade",
+ "aliases": [
+  "belgrade",
+  "beograd"
+ ],
+ "tz": "Europe/Belgrade",
+ "center": [
+  44.82,
+  20.46
+ ],
+ "wikidata": "Q3711",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q330385",
+   "name": "Église Saint-Sava de Belgrade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.79808,
+   "lon": 20.46855,
+   "langs": 46,
+   "stars": 3,
+   "type": "église saint-sava de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Sava de Belgrade",
+   "image": "Church of Saint Sava 4.jpg",
+   "description": "L'église Saint-Sava de Belgrade (en serbe cyrillique : Храм Светог Саве у Београду ; en serbe latin : Hram Svetog Save u Beogradu) est une basilique orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité de Vračar.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q189419",
+   "name": "Zemun",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.8431,
+   "lon": 20.4011,
+   "langs": 40,
+   "stars": 3,
+   "type": "zemun",
+   "wikidataDescription": "",
+   "frwiki": "Zemun",
+   "image": "Zemun View 3.JPG",
+   "description": "Zemun (en serbe cyrillique : Земун) est une municipalité de Serbie située sur le territoire de la ville de Belgrade. Elle fait partie des 10 municipalités urbaines de la ville de Belgrade proprement dite.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1409017",
+   "name": "Forteresse de Belgrade",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.82332,
+   "lon": 20.45064,
+   "langs": 32,
+   "stars": 3,
+   "type": "forteresse | forteresse de belgrade",
+   "wikidataDescription": "forteresse à Belgrade, quartier de Kalemegdan, Serbie",
+   "frwiki": "Forteresse de Belgrade",
+   "image": null,
+   "description": "La forteresse de Belgrade (en serbe : Beogradska tvrđava, en serbe en écriture cyrillique : Београдска тврђава) est située dans le parc de Kalemegdan à Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1277393",
+   "name": "Musée national de Serbie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.81662,
+   "lon": 20.45987,
+   "langs": 31,
+   "stars": 3,
+   "type": "musée national de serbie",
+   "wikidataDescription": "",
+   "frwiki": "Musée national de Serbie",
+   "image": "National Museum of Serbia (DSC04612).jpg",
+   "description": "Le musée national de Serbie (en serbe cyrillique : Народни музеј Србије ; en serbe latin : Narodni Muzej Srbije) est un musée de Belgrade, la capitale de la Serbie. Il a été créé en 1844.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q599868",
+   "name": "Kalemegdan",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.82442,
+   "lon": 20.45046,
+   "langs": 29,
+   "stars": 2,
+   "type": "quartier et parc | kalemegdan",
+   "wikidataDescription": "quartier et parc sur les anciens glacis de la forteresse de Belgrade",
+   "frwiki": "Kalemegdan",
+   "image": "Kalemegdan 09 park.jpg",
+   "description": "Kalemegdan (en serbe cyrillique : Калемегдан) est un quartier et le plus grand parc de Belgrade, la capitale de la Serbie. Situé dans la municipalité urbaine de Stari grad, il domine le confluent de la Save et du Danube.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q804208",
+   "name": "Mosquée Bajrakli de Belgrade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.82202,
+   "lon": 20.45734,
+   "langs": 29,
+   "stars": 2,
+   "type": "mosquée bajrakli de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée Bajrakli de Belgrade",
+   "image": "Bajrakli džamija.jpg",
+   "description": "La mosquée Bajrakli de Belgrade (en serbe cyrillique : Бајракли џамија у Београду ; en serbe latin : Bajrakli džamija u Beogradu), également connue sous le nom de Bayrakli, est une mosquée de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q613201",
+   "name": "Musée Nikola-Tesla",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.8051,
+   "lon": 20.4707,
+   "langs": 27,
+   "stars": 2,
+   "type": "musée | musée nikola-tesla",
+   "wikidataDescription": "musée situé à Belgrade",
+   "frwiki": "Musée Nikola-Tesla",
+   "image": "Museum of Nikola Tesla, Belgrade, Serbia-cropped.JPG",
+   "description": "Le Musée Nikola-Tesla (en serbe cyrillique : Музеј Николе Тесле ; en serbe latin : Muzej Nikole Tesle) est un musée de Belgrade, la capitale de la Serbie. Consacré à l'inventeur et ingénieur d'origine serbe Nikola Tesla (1856-1943), il a été créé en 1952.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1254795",
+   "name": "Église Saint-Marc de Belgrade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.81018,
+   "lon": 20.46859,
+   "langs": 25,
+   "stars": 2,
+   "type": "église orthodoxe | église saint-marc de belgrade",
+   "wikidataDescription": "église orthodoxe à Belgrade, Serbie",
+   "frwiki": "Église Saint-Marc de Belgrade",
+   "image": "Saint Mark church (DSC04685).jpg",
+   "description": "L'église Saint-Marc de Belgrade (en serbe cyrillique : Црква Светог Марка у Београду ; en serbe latin : Crkva Svetog Marka u Beogradu) est une église orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité de Palilula.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2321302",
+   "name": "Ada Ciganlija",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.78333,
+   "lon": 20.4,
+   "langs": 23,
+   "stars": 2,
+   "type": "ada ciganlija",
+   "wikidataDescription": "",
+   "frwiki": "Ada Ciganlija",
+   "image": "Belgrade iz balona.jpg",
+   "description": "Ada Ciganlija (en serbe cyrillique : Ада Циганлија) est une île de Serbie située sur la Save et un quartier de Belgrade situé dans la municipalité de Čukarica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1265998",
+   "name": "Cathédrale Saint-Michel de Belgrade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.81807,
+   "lon": 20.45225,
+   "langs": 23,
+   "stars": 2,
+   "type": "cathédrale saint-michel de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Saint-Michel de Belgrade",
+   "image": "Саборна црква у Београду DSC 0017 Saborna crkva.jpg",
+   "description": "La cathédrale Saint-Michel de Belgrade (en serbe cyrillique : Саборна Црква Св. Архангела Михаила ; en serbe latin : Saborna crkva Sv.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1420986",
+   "name": "Knez Mihailova",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.81778,
+   "lon": 20.45694,
+   "langs": 20,
+   "stars": 2,
+   "type": "rue de belgrade | knez mihailova",
+   "wikidataDescription": "rue de Belgrade, en Serbie",
+   "frwiki": "Knez Mihailova",
+   "image": "Кнез Михаилова улица.jpg",
+   "description": "Ulica Knez Mihailova ou rue du Prince Michel (en serbe cyrillique Улица Кнез Михаилова, est la principale rue piétonne de la ville de Belgrade, la capitale de la Serbie. Elle est située dans la municipalité de Stari grad.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1290510",
+   "name": "Musée d'Art contemporain de Belgrade",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 44.81944,
+   "lon": 20.44222,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée d'art contemporain de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Art contemporain de Belgrade",
+   "image": "Muzej savremene umetnosti logo.png",
+   "description": "Le musée d'Art contemporain de Belgrade (en serbe Музеј савремене уметности у Београду et Muzej savremene umetnosti u Beogradu ou MSU, en anglais Museum of Contemporary Art of Belgrade ou MoCAB) est un musée de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2338290",
+   "name": "Musée d'histoire de la Yougoslavie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.78667,
+   "lon": 20.45167,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée | musée d'histoire de la yougoslavie",
+   "wikidataDescription": "musée en Serbie",
+   "frwiki": "Musée d'histoire de la Yougoslavie",
+   "image": "Museum of Yugoslavia.jpg",
+   "description": "Le musée de la Yougoslavie (en serbe cyrillique : Музеј Југославије ; en serbe latin : Muzej Jugoslavije) a été créé en 1996 à la suite d'une décision du gouvernement de la république fédérale de Yougoslavie réunissant en une même entité le Centre mémoriel…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1281959",
+   "name": "Musée militaire de Belgrade",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.82194,
+   "lon": 20.45,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée | musée militaire de belgrade",
+   "wikidataDescription": "musée à Belgrade, en Serbie",
+   "frwiki": "Musée militaire de Belgrade",
+   "image": "Belgrade Military Museum.jpg",
+   "description": "Le musée militaire de Belgrade (en serbe cyrillique Војни музеј Београд et en serbe latin Vojni muzej Belgrad) est un musée de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1264635",
+   "name": "Skadarlija",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 44.8178,
+   "lon": 20.4643,
+   "langs": 18,
+   "stars": 2,
+   "type": "rue de belgrade | skadarlija",
+   "wikidataDescription": "rue de Belgrade, en Serbie",
+   "frwiki": "Skadarlija",
+   "image": "Skadarlija Belgrade.jpg",
+   "description": "Skadarlija (en serbe cyrillique : Скадарлија), est une rue et un quartier de Belgrade, la capitale de la Serbie. Skadarlija est située dans la municipalité urbaine de Stari grad. En 2002, le quartier comptait 5 942 habitants.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q585938",
+   "name": "Slavija",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.8025,
+   "lon": 20.4664,
+   "langs": 18,
+   "stars": 2,
+   "type": "place de belgrade | slavija",
+   "wikidataDescription": "place de Belgrade, Serbie",
+   "frwiki": "Slavija (Belgrade)",
+   "image": "Slavija-Beograd-trg Dimitrija Tucovica.jpg",
+   "description": "Slavija (en serbe cyrillique : Славија) est une place et quartier de Belgrade, la capitale de la Serbie, situés en partie dans la municipalité de Vračar et en partie dans la municipalité de Savski venac.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1291533",
+   "name": "Musée ethnographique de Belgrade",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.8198,
+   "lon": 20.45643,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée serbe | musée ethnographique de belgrade",
+   "wikidataDescription": "musée serbe",
+   "frwiki": "Musée ethnographique de Belgrade",
+   "image": "Musée ethnographique de Belgrade.jpg",
+   "description": "Le musée ethnographique de Belgrade (en serbe cyrillique : Етнографски музеј у Београду ; en serbe latin : Etnografski muzej u Beogradu) est une institution culturelle située à Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q948346",
+   "name": "Terazije",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.81361,
+   "lon": 20.46111,
+   "langs": 17,
+   "stars": 2,
+   "type": "place de belgrade | terazije",
+   "wikidataDescription": "place de Belgrade, Serbie",
+   "frwiki": "Terazije",
+   "image": "Bělehrad, Terazije, křižovatka.jpg",
+   "description": "Terazije (en serbe cyrillique : Теразије) est une place et un quartier du centre de Belgrade, la capitale de la Serbie. Ils sont situés dans la municipalité de Stari grad.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2062450",
+   "name": "Tašmajdan",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.8092,
+   "lon": 20.47077,
+   "langs": 16,
+   "stars": 2,
+   "type": "tašmajdan",
+   "wikidataDescription": "",
+   "frwiki": "Tašmajdan",
+   "image": "Crkva Svetog Marka u Beogradu.jpg",
+   "description": "Tašmajdan (en serbe : Ташмајдан et Tašmajdan), familièrement appelé Taš, est un parc et un quartier de Belgrade, la capitale de la Serbie. Il est situé dans la municipalité de Palilula. En 2002, le quartier comptait 4 018 habitants.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q815579",
+   "name": "Palais Blanc",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.77038,
+   "lon": 20.44877,
+   "langs": 15,
+   "stars": 2,
+   "type": "palais blanc",
+   "wikidataDescription": "",
+   "frwiki": "Palais Blanc",
+   "image": "Beli dvor.jpg",
+   "description": "Le palais Blanc (en serbe cyrillique : Бели двор ; en serbe latin : Beli dvor) est un palais serbe situé à Belgrade.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1520647",
+   "name": "Palais royal",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.76861,
+   "lon": 20.44722,
+   "langs": 15,
+   "stars": 2,
+   "type": "palais royal",
+   "wikidataDescription": "",
+   "frwiki": "Palais royal (Belgrade)",
+   "image": "KraljevskiDvor1.jpg",
+   "description": "Le palais royal de Belgrade (en serbe cyrillique : Краљевски двор ; en serbe latin : Kraljevski dvor) constitue avec le palais Blanc (Beli Dvor) et d'autres bâtiments annexes le complexe royal de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2065016",
+   "name": "Topčider",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.7783,
+   "lon": 20.4442,
+   "langs": 15,
+   "stars": 2,
+   "type": "topčider",
+   "wikidataDescription": "",
+   "frwiki": "Topčider",
+   "image": "Topcider2.jpg",
+   "description": "Topčider (en serbe cyrillique : Топчидер) est un parc, une forêt et un quartier de Belgrade, la capitale de la Serbie. Il est situé dans la municipalité de Savski venac mais s'étend aussi sur les municipalités de Čukarica et de Rakovica.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q383098",
+   "name": "Église Ružica",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.8255,
+   "lon": 20.4513,
+   "langs": 15,
+   "stars": 2,
+   "type": "église ružica",
+   "wikidataDescription": "",
+   "frwiki": "Église Ružica",
+   "image": "Ružica church, Belgrade, Serbia.jpg",
+   "description": "L'église Ružica (en serbe cyrillique : Црква Ружица ; en serbe latin : Crkva Ružica) est une église orthodoxe serbe située au sein de la forteresse de Belgrade, à Belgrade, en Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q894648",
+   "name": "Jardin botanique de Jevremovac",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 44.81581,
+   "lon": 20.47322,
+   "langs": 14,
+   "stars": 2,
+   "type": "jardin botanique de jevremovac",
+   "wikidataDescription": "",
+   "frwiki": "Jardin botanique de Jevremovac",
+   "image": "Basta7.jpg",
+   "description": "Le jardin botanique de Jevremovac (en serbe cyrillique : Ботаничка башта Јевремовац ; en serbe latin : Botanička bašta Jevremovac) situé dans le quartier de Jevremovac à Belgrade, en Serbie, où il constitue le seul jardin botanique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2338245",
+   "name": "Konak de la princesse Ljubica à Belgrade",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.81711,
+   "lon": 20.45228,
+   "langs": 14,
+   "stars": 2,
+   "type": "konak de la princesse ljubica à belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Konak de la princesse Ljubica à Belgrade",
+   "image": "Konak knjeginje Ljubice 2.JPG",
+   "description": "Le konak de la princesse Ljubica ou résidence de la princesse Ljubica (en serbe cyrillique : Конак кнегиње Љубице ; en serbe latin : Konak kneginje Ljubice) est un konak et un musée de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2291222",
+   "name": "Musée d'Art africain de Belgrade",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 44.78905,
+   "lon": 20.43497,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'art | musée d'art africain de belgrade",
+   "wikidataDescription": "musée d'art en Serbie",
+   "frwiki": "Musée d'Art africain de Belgrade",
+   "image": "Музеј афричке уметности, сидро у башти.jpg",
+   "description": "Le musée d'art africain (en serbe cyrillique : Музеј Афричке Уметности ; en serbe latin : Muzej Afričke Umetnosti) est un musée de Belgrade, la capitale de la Serbie. Il est situé dans le quartier de Senjak.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q167017",
+   "name": "Église Saint-Alexandre-Nevski de Belgrade",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 44.82043,
+   "lon": 20.4661,
+   "langs": 14,
+   "stars": 2,
+   "type": "église saint-alexandre-nevski de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Alexandre-Nevski de Belgrade",
+   "image": "Свјетлопис храма Светог Александра Невског у Биограду5.jpg",
+   "description": "L'église Saint-Alexandre-Nevski (en serbe cyrillique : Црква Александра Невског ; en serbe latin : Crkva Aleksandra Nevskog) est une église orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité urbaine de Stari grad.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1775086",
+   "name": "Musée de Vuk et Dositej",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 44.821,
+   "lon": 20.45886,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée serbe | musée de vuk et dositej",
+   "wikidataDescription": "musée serbe",
+   "frwiki": "Musée de Vuk et Dositej",
+   "image": "Museum of Vuk and Dositej, Belgrade, Serbia.jpg",
+   "description": "Le musée de Vuk et Dositej (en serbe cyrillique Вуков и Доситејев музеј ; en serbe latin : Vukov i Dositejev muzej) est un musée de Belgrade, la capitale de la Serbie. Il est situé 21 rue Gospodar Jevremova, dans la municipalité de Stari grad.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q569556",
+   "name": "Nouveau cimetière de Belgrade",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.80865,
+   "lon": 20.49001,
+   "langs": 13,
+   "stars": 2,
+   "type": "nouveau cimetière de belgrade",
+   "wikidataDescription": "",
+   "frwiki": "Nouveau cimetière de Belgrade",
+   "image": "Crkva na Novom Groblju.JPG",
+   "description": "Le nouveau cimetière ou Novo groblje (en serbe cyrillique : Ново гробље) est un cimetière situé à Belgrade, la capitale de la Serbie. Il se trouve rue Ruzveltova, dans la municipalité de Zvezdara.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1453036",
+   "name": "Place Nikola Pašić",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 44.81269,
+   "lon": 20.46294,
+   "langs": 13,
+   "stars": 2,
+   "type": "place de belgrade | place nikola pašić",
+   "wikidataDescription": "place de Belgrade, Serbie",
+   "frwiki": "Place Nikola Pašić",
+   "image": "Nikole Pasica Beograd.jpg",
+   "description": "La place Nikola Pašić est une place et un quartier de Belgrade, la capitale de la Serbie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q36704",
+   "name": "Yougoslavie",
+   "langs": 155,
+   "why": "type non retenu (ancien pays d'europe du sud-est ayant eu divers gouvernement)"
+  },
+  {
+   "qid": "Q37024",
+   "name": "Serbie-et-Monténégro",
+   "langs": 105,
+   "why": "type non retenu (ancien état européen | serbie-et-monténégro)"
+  },
+  {
+   "qid": "Q14383",
+   "name": "Save",
+   "langs": 83,
+   "why": "type non retenu (rivière | save)"
+  },
+  {
+   "qid": "Q191077",
+   "name": "Royaume de Yougoslavie",
+   "langs": 78,
+   "why": "type non retenu (royaume balkanique ayant existé de 1929 | royaume de yougosl)"
+  },
+  {
+   "qid": "Q478000",
+   "name": "Stade Rajko Mitić",
+   "langs": 45,
+   "why": "relu à la main : stade"
+  },
+  {
+   "qid": "Q190773",
+   "name": "Serbie centrale",
+   "langs": 43,
+   "why": "type non retenu (serbie centrale)"
+  },
+  {
+   "qid": "Q244980",
+   "name": "Siège de Belgrade",
+   "langs": 43,
+   "why": "type non retenu (opération militaire | siège de belgrade)"
+  },
+  {
+   "qid": "Q252098",
+   "name": "Novi Beograd",
+   "langs": 38,
+   "why": "type non retenu (novi beograd)"
+  },
+  {
+   "qid": "Q33277",
+   "name": "Belgrade Arena",
+   "langs": 37,
+   "why": "type non retenu (salle mutifonctionnelle | belgrade arena)"
+  },
+  {
+   "qid": "Q1132636",
+   "name": "Académie serbe des sciences et des arts",
+   "langs": 33,
+   "why": "type non retenu (académie serbe des sciences et des arts)"
+  },
+  {
+   "qid": "Q945496",
+   "name": "Bibliothèque nationale de Serbie",
+   "langs": 33,
+   "why": "type non retenu (bibliothèque a belgrade de serbie | bibliothèque nationale d)"
+  },
+  {
+   "qid": "Q1194664",
+   "name": "Banque nationale de Serbie",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque nationale de serbie)"
+  },
+  {
+   "qid": "Q1813743",
+   "name": "Voždovac",
+   "langs": 29,
+   "why": "type non retenu (municipalité de belgrade | voždovac)"
+  },
+  {
+   "qid": "Q971700",
+   "name": "Stari grad",
+   "langs": 29,
+   "why": "type non retenu (stari grad)"
+  },
+  {
+   "qid": "Q734539",
+   "name": "Kuća cveća",
+   "langs": 29,
+   "why": "type non retenu (kuća cveća)"
+  },
+  {
+   "qid": "Q973673",
+   "name": "Palilula",
+   "langs": 28,
+   "why": "type non retenu (municipalité | palilula)"
+  },
+  {
+   "qid": "Q341728",
+   "name": "Čukarica",
+   "langs": 27,
+   "why": "type non retenu (municipalité de serbie | čukarica)"
+  },
+  {
+   "qid": "Q1006522",
+   "name": "Vračar",
+   "langs": 27,
+   "why": "type non retenu (municipalité serbe composant la ville de belgrade | vračar)"
+  },
+  {
+   "qid": "Q371267",
+   "name": "Tanjug",
+   "langs": 27,
+   "why": "type non retenu (agence de presse | tanjug)"
+  },
+  {
+   "qid": "Q535542",
+   "name": "Siège de Belgrade",
+   "langs": 27,
+   "why": "type non retenu ( | siège de belgrade)"
+  },
+  {
+   "qid": "Q231352",
+   "name": "Zvezdara",
+   "langs": 26,
+   "why": "type non retenu (municipalité de belgrade | zvezdara)"
+  },
+  {
+   "qid": "Q712322",
+   "name": "Borča",
+   "langs": 26,
+   "why": "type non retenu (ville de serbie | borča)"
+  },
+  {
+   "qid": "Q1548278",
+   "name": "Grande Île de la guerre",
+   "langs": 26,
+   "why": "type non retenu (grande île de la guerre)"
+  },
+  {
+   "qid": "Q701910",
+   "name": "Camp de concentration de Sajmište",
+   "langs": 25,
+   "why": "type non retenu (camp de concentration nazi | camp de concentration de sajmiš)"
+  },
+  {
+   "qid": "Q1285499",
+   "name": "Gouvernement de la Serbie",
+   "langs": 24,
+   "why": "type non retenu (gouvernement de la serbie)"
+  },
+  {
+   "qid": "Q2083624",
+   "name": "Savski venac",
+   "langs": 23,
+   "why": "type non retenu (municipalité de belgrade | savski venac)"
+  },
+  {
+   "qid": "Q472100",
+   "name": "Opération Châtiment",
+   "langs": 23,
+   "why": "type non retenu (bombardement nazi | opération châtiment)"
+  },
+  {
+   "qid": "Q1272855",
+   "name": "Pont d'Ada",
+   "langs": 23,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q1309687",
+   "name": "Singidunum",
+   "langs": 22,
+   "why": "type non retenu (singidunum)"
+  },
+  {
+   "qid": "Q685484",
+   "name": "Tour Genex",
+   "langs": 22,
+   "why": "relu à la main : gratte-ciel d’habitation et de bureaux, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q1262622",
+   "name": "Tour Ušće",
+   "langs": 22,
+   "why": "relu à la main : tour de bureaux, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q683389",
+   "name": "Bibliothèque universitaire Svetozar Marković",
+   "langs": 21,
+   "why": "type non retenu (bibliothèque universitaire svetozar marković)"
+  },
+  {
+   "qid": "Q550050",
+   "name": "Bourse de Belgrade",
+   "langs": 21,
+   "why": "relu à la main : institution financière, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2633804",
+   "name": "Place de la République",
+   "langs": 21,
+   "why": "doublon de Musée national de Serbie"
+  },
+  {
+   "qid": "Q367802",
+   "name": "Hala Aleksandar Nikolić",
+   "langs": 20,
+   "why": "type non retenu (salle omnisports de belgrade | hala aleksandar nikolić)"
+  },
+  {
+   "qid": "Q267362",
+   "name": "Petite Île de la Guerre",
+   "langs": 19,
+   "why": "type non retenu (petite île de la guerre)"
+  },
+  {
+   "qid": "Q815559",
+   "name": "Ancien bâtiment de la gare principale de Belgrade",
+   "langs": 19,
+   "why": "type non retenu (ancienne gare ferroviaire serbe | ancien bâtiment de la gare)"
+  },
+  {
+   "qid": "Q115753",
+   "name": "Gare de Belgrade Centre",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire serbe depuis 2016 | gare de belgrade centre)"
+  },
+  {
+   "qid": "Q2631076",
+   "name": "Siège de Belgrade",
+   "langs": 17,
+   "why": "type non retenu (1717 | siège de belgrade)"
+  },
+  {
+   "qid": "Q698270",
+   "name": "Camp de concentration de Banjica",
+   "langs": 17,
+   "why": "type non retenu (camp de concentration nazi | camp de concentration de banjic)"
+  },
+  {
+   "qid": "Q3145608",
+   "name": "Hôtel Moskva",
+   "langs": 17,
+   "why": "type non retenu (hôtel | hôtel moskva)"
+  },
+  {
+   "qid": "Q898731",
+   "name": "Pont de Branko",
+   "langs": 17,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q1289617",
+   "name": "Pont de Gazela",
+   "langs": 17,
+   "why": "relu à la main : pont d’autoroute"
+  },
+  {
+   "qid": "Q646175",
+   "name": "Dedinje",
+   "langs": 16,
+   "why": "type non retenu (dedinje)"
+  },
+  {
+   "qid": "Q106938984",
+   "name": "Tournoi de tennis de Serbie",
+   "langs": 16,
+   "why": "type non retenu (tournoi combiné wta/atp | tournoi de tennis de serbie)"
+  },
+  {
+   "qid": "Q1286851",
+   "name": "Pont de Pančevo",
+   "langs": 16,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2288132",
+   "name": "Stari dvor",
+   "langs": 15,
+   "why": "type non retenu (hôtel de ville de belgrade | stari dvor)"
+  },
+  {
+   "qid": "Q2346025",
+   "name": "Observatoire astronomique de Belgrade",
+   "langs": 15,
+   "why": "relu à la main : institut de recherche, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q111582946",
+   "name": "Tournoi de tennis de Serbie",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis de serbie)"
+  },
+  {
+   "qid": "Q3048853",
+   "name": "Taverne « ? »",
+   "langs": 14,
+   "why": "type non retenu (taverne traditionnelle | taverne « ? »)"
+  },
+  {
+   "qid": "Q2749462",
+   "name": "Omladinski stadion",
+   "langs": 13,
+   "why": "type non retenu (omladinski stadion)"
+  },
+  {
+   "qid": "Q1289610",
+   "name": "Nouveau pont ferroviaire",
+   "langs": 13,
+   "why": "type non retenu (nouveau pont ferroviaire)"
+  },
+  {
+   "qid": "Q2396145",
+   "name": "Dorćol",
+   "langs": 12,
+   "why": "type non retenu (dorćol)"
+  },
+  {
+   "qid": "Q2945515",
+   "name": "Centre de sports et de loisirs de Tašmajdan",
+   "langs": 12,
+   "why": "type non retenu (centre de sports et de loisirs de tašmajdan)"
+  },
+  {
+   "qid": "Q1278216",
+   "name": "Sava Centar",
+   "langs": 12,
+   "why": "type non retenu (sava centar)"
+  },
+  {
+   "qid": "Q2823875",
+   "name": "Ada Međica",
+   "langs": 11,
+   "why": "type non retenu (quartier de belgrade | ada međica)"
+  },
+  {
+   "qid": "Q18810542",
+   "name": "Novi dvor",
+   "langs": 11,
+   "why": "type non retenu (résidence officielle du président de la serbie | novi dvor)"
+  },
+  {
+   "qid": "Q2198758",
+   "name": "Ministère de la Défense",
+   "langs": 11,
+   "why": "type non retenu (ministère serbe | ministère de la défense)"
+  },
+  {
+   "qid": "Q7509869",
+   "name": "Siège de Belgrade",
+   "langs": 11,
+   "why": "type non retenu (1690 | siège de belgrade)"
+  },
+  {
+   "qid": "Q2198998",
+   "name": "Ministère de l'Intérieur",
+   "langs": 10,
+   "why": "type non retenu (ministère du gouvernement serbe chargé des affaires intérieu)"
+  },
+  {
+   "qid": "Q2860466",
+   "name": "Cinémathèque yougoslave",
+   "langs": 10,
+   "why": "type non retenu (cinémathèque yougoslave)"
+  },
+  {
+   "qid": "Q2075436",
+   "name": "Académie militaire de Serbie",
+   "langs": 10,
+   "why": "type non retenu (académie militaire de serbie)"
+  },
+  {
+   "qid": "Q2198916",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 10,
+   "why": "type non retenu (réalise les relations diplomatiques de la république de serb)"
+  },
+  {
+   "qid": "Q1327532",
+   "name": "Elektroprivreda Srbije",
+   "langs": 10,
+   "why": "type non retenu (compagnie d'énergie de serbie | elektroprivreda srbije)"
+  },
+  {
+   "qid": "Q3199875",
+   "name": "Krnjača",
+   "langs": 9,
+   "why": "type non retenu (quartier de la municipalité de palilula | krnjača)"
+  },
+  {
+   "qid": "Q2990524",
+   "name": "Complexe royal",
+   "langs": 9,
+   "why": "type non retenu (complexe royal)"
+  },
+  {
+   "qid": "Q777526",
+   "name": "Banovo brdo",
+   "langs": 8,
+   "why": "type non retenu (quartier de belgrade | banovo brdo)"
+  },
+  {
+   "qid": "Q2741366",
+   "name": "Žarkovo",
+   "langs": 8,
+   "why": "type non retenu (quartier de belgrade | žarkovo)"
+  },
+  {
+   "qid": "Q3192902",
+   "name": "Karaburma",
+   "langs": 8,
+   "why": "type non retenu (karaburma)"
+  },
+  {
+   "qid": "Q3069493",
+   "name": "Konjarnik",
+   "langs": 8,
+   "why": "type non retenu (konjarnik)"
+  },
+  {
+   "qid": "Q2882582",
+   "name": "Banjica",
+   "langs": 8,
+   "why": "type non retenu (quartier de belgrade | banjica)"
+  },
+  {
+   "qid": "Q2823871",
+   "name": "Ada Huja",
+   "langs": 8,
+   "why": "type non retenu (quartier de belgrade | ada huja)"
+  },
+  {
+   "qid": "Q3069488",
+   "name": "Mostarska petlja",
+   "langs": 8,
+   "why": "type non retenu (mostarska petlja)"
+  },
+  {
+   "qid": "Q2872586",
+   "name": "Autokomanda",
+   "langs": 8,
+   "why": "type non retenu (autokomanda)"
+  },
+  {
+   "qid": "Q15091408",
+   "name": "Archives de Serbie",
+   "langs": 8,
+   "why": "type non retenu (archives de serbie)"
+  },
+  {
+   "qid": "Q2742417",
+   "name": "Bežanija",
+   "langs": 7,
+   "why": "type non retenu (bežanija)"
+  },
+  {
+   "qid": "Q957036",
+   "name": "Kotež",
+   "langs": 7,
+   "why": "type non retenu (kotež)"
+  },
+  {
+   "qid": "Q3078969",
+   "name": "Čubura",
+   "langs": 7,
+   "why": "type non retenu (čubura)"
+  },
+  {
+   "qid": "Q934651",
+   "name": "Bulevar kralja Aleksandra",
+   "langs": 7,
+   "why": "type non retenu (bulevar kralja aleksandra)"
+  },
+  {
+   "qid": "Q818579",
+   "name": "Festival international de théâtre de Belgrade",
+   "langs": 7,
+   "why": "type non retenu (festival international de théâtre de belgrade)"
+  }
+ ]
+}

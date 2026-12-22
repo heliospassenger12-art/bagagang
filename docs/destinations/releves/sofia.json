@@ -1,0 +1,693 @@
+{
+ "key": "sofia",
+ "name": "Sofia",
+ "aliases": [
+  "sofia"
+ ],
+ "tz": "Europe/Sofia",
+ "center": [
+  42.6972,
+  23.3167
+ ],
+ "wikidata": "Q472",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q43282",
+   "name": "Cathédrale Saint-Alexandre-Nevski de Sofia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.6958,
+   "lon": 23.333,
+   "langs": 51,
+   "stars": 3,
+   "type": "édifice religieux | cathédrale saint-alexandre-nevski de sofia",
+   "wikidataDescription": "édifice religieux situé à Sofia en Bulgarie",
+   "frwiki": "Cathédrale Saint-Alexandre-Nevski de Sofia",
+   "image": "Catedral de Alejandro Nevski -- 2019 -- Sofía, Bulgaria.jpg",
+   "description": "La cathédrale Saint-Alexandre-Nevski (en bulgare : Храм-паметник „Свети Александър Невски“, translittération internationale Hram-pametnik \"Sveti Aleksandăr Nevski\", littéralement « temple-monument Saint-Alexandre-Nevski ») est une cathédrale orthodoxe de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q790052",
+   "name": "Mosquée Bania Bachi",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.6995,
+   "lon": 23.3226,
+   "langs": 33,
+   "stars": 3,
+   "type": "mosquée | mosquée bania bachi",
+   "wikidataDescription": "mosquée en Bulgarie",
+   "frwiki": "Mosquée Bania Bachi",
+   "image": "05158-Banyabaşı Mosque, Sofia (8269331286).jpg",
+   "description": "La mosquée Bania Bachi (en bulgare : Баня баши джамия Banya bashi dzhamiya ; en turc: Banya Başı Camii) est une mosquée bulgare se trouvant à Sofia. C'est l'une des plus anciennes mosquées d'Europe, elle a été construite en 1567.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q602853",
+   "name": "Basilique Sainte-Sophie de Sofia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.69651,
+   "lon": 23.33142,
+   "langs": 25,
+   "stars": 2,
+   "type": "basilique sainte-sophie de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Basilique Sainte-Sophie de Sofia",
+   "image": "Basilica of Hagia Sofia, Bulgaria.jpg",
+   "description": "La basilique Sainte-Sophie (en bulgare : Базилика Света София) est la plus ancienne église orthodoxe de Sofia, en Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1497827",
+   "name": "Musée archéologique national",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.69633,
+   "lon": 23.32456,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée d'archéologie | musée archéologique national",
+   "wikidataDescription": "musée d'archéologie à Sofia (Bulgarie)",
+   "frwiki": "Musée archéologique national (Bulgarie)",
+   "image": "Sofia Archaeological museum.jpg",
+   "description": "Le Musée national d'archéologie de Bulgarie (en bulgare : Национален археологически музей, translittération scientifique internationale : Nacionalen arheologičeski muzej) est un musée situé à Sofia, en Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q520753",
+   "name": "Cathédrale Sainte-Nédélia de Sofia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.69678,
+   "lon": 23.32156,
+   "langs": 23,
+   "stars": 2,
+   "type": "cathédrale sainte-nédélia de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Sainte-Nédélia de Sofia",
+   "image": "StNedelyaChurch Sofia.jpg",
+   "description": "La cathédrale Sainte-Nédélia (en bulgare : Света Неделя) de Sofia est une des cathédrales de l’Église orthodoxe bulgare, placée sous l’autorité directe de l’évêché de Sofia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1968325",
+   "name": "Musée national d'histoire",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.65528,
+   "lon": 23.27083,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée | musée national d'histoire",
+   "wikidataDescription": "musée en Bulgarie",
+   "frwiki": "Musée national d'histoire (Bulgarie)",
+   "image": "Sofia - National Museum of History.jpg",
+   "description": "Le Musée national d'histoire de Bulgarie est situé dans le quartier de Bojana du district de Vitocha à Sofia. C'est le plus grand musée de Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1858012",
+   "name": "Théâtre national Ivan-Vazov",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 42.69417,
+   "lon": 23.32656,
+   "langs": 22,
+   "stars": 2,
+   "type": "théâtre | théâtre national ivan-vazov",
+   "wikidataDescription": "théâtre à Sofia (Bulgarie)",
+   "frwiki": "Théâtre national Ivan-Vazov",
+   "image": "National-theatre-Bulgaria 2022.jpg",
+   "description": "Le Théâtre national Ivan-Vazov (en bulgare : Народен театър „Иван Вазов“, Naroden teatar “Ivan Vazov”) est un théâtre de la capitale bulgare Sofia. Il porte le nom de l'écrivain Ivan Vazov.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q942127",
+   "name": "Synagogue de Sofia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.70028,
+   "lon": 23.32101,
+   "langs": 21,
+   "stars": 2,
+   "type": "synagogue de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Synagogue de Sofia",
+   "image": "Sofia Synagogue 11c.jpg",
+   "description": "La synagogue de Sofia (bulgare : Софийска синагога, Sofiyska sinagoga) est la plus grande synagogue d'Europe du Sud-est et la troisième plus grande d'Europe. C'est une des deux synagogues encore actives de toute la Bulgarie (avec celle de Plovdiv).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2991178",
+   "name": "Galerie nationale des beaux-arts",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 42.69633,
+   "lon": 23.32456,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | galerie nationale des beaux-arts",
+   "wikidataDescription": "musée en Bulgarie",
+   "frwiki": "Galerie nationale des beaux-arts (Sofia)",
+   "image": "Royal Palace Sofia.jpg",
+   "description": "La Galerie nationale des beaux-arts de Sofia est le plus grand et le plus riche musée de Bulgarie. Il offre un panorama de l'art bulgare moderne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2598073",
+   "name": "Rotonde Saint-Georges de Sofia",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.69686,
+   "lon": 23.32286,
+   "langs": 20,
+   "stars": 2,
+   "type": "plus ancien bâtiment préservé de sofia | rotonde saint-georges de sofia",
+   "wikidataDescription": "plus ancien bâtiment préservé de Sofia",
+   "frwiki": "Rotonde Saint-Georges de Sofia",
+   "image": "Sofia, winter (Church of St. George, built by the Romans in the 4th century) - panoramio.jpg",
+   "description": "La rotonde Saint-Georges est le plus ancien bâtiment préservé de Sofia. Elle date du début du IVe siècle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3269914",
+   "name": "Palais national de la culture",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.68472,
+   "lon": 23.31889,
+   "langs": 16,
+   "stars": 2,
+   "type": "palais des congrès | palais national de la culture",
+   "wikidataDescription": "palais des congrès à Sofia, Bulgarie",
+   "frwiki": "Palais national de la culture",
+   "image": "National Palace of Culture (23997858848).jpg",
+   "description": "Le palais national de la culture (bulgare : Национален дворец на културата), aussi connu sous ses initiales NDK (bulgare : НДК), est un palais des congrès situé dans le centre de Sofia, la capitale de la Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1138538",
+   "name": "Pont aux Lions de Sofia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.7049,
+   "lon": 23.32385,
+   "langs": 16,
+   "stars": 2,
+   "type": "pont | pont aux lions de sofia",
+   "wikidataDescription": "pont à Sofia (Bulgarie)",
+   "frwiki": "Pont aux Lions de Sofia",
+   "image": "Lavov most view 123.JPG",
+   "description": "Le pont aux Lions (bulgare :; Lavov most) est un pont sur la rivière Vladaya dans le centre de Sofia, la capitale de la Bulgarie, construit en 1889 -1891 par l’architecte tchèque Václav Prošek, son frère Jozef et ses cousins Bohdan et Jiří.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q358267",
+   "name": "Pont aux Aigles",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.69056,
+   "lon": 23.3375,
+   "langs": 15,
+   "stars": 2,
+   "type": "pont | pont aux aigles",
+   "wikidataDescription": "pont à Sofia (Bulgarie)",
+   "frwiki": "Pont aux Aigles",
+   "image": "Adlerbrücke Sofia c 014.JPG",
+   "description": "Le pont aux Aigles (bulgare : Орлов мост, Orlov most) est un pont sur la rivière Perlovska à Sofia, capitale de la Bulgarie, orné de quatre sculptures d’aigles protecteurs.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q190435",
+   "name": "Bain minéral central de Sofia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.69937,
+   "lon": 23.32368,
+   "langs": 13,
+   "stars": 2,
+   "type": "bain minéral central de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Bain minéral central de Sofia",
+   "image": "Sofia bathroom.jpg",
+   "description": "Le bâtiment de l'ancien bain minéral central de Sofia (en bulgare : Централна минерална баня) est un bain public et un établissement thermal situé dans le centre de Sofia, la capitale de la Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1066518",
+   "name": "Musée national d'histoire militaire",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.68763,
+   "lon": 23.3507,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée militaire | musée national d'histoire militaire",
+   "wikidataDescription": "Musée militaire dans le centre de Sofia (capitale de Bulgarie)",
+   "frwiki": "Musée national d'histoire militaire (Sofia)",
+   "image": "National Museum of Military History, Bulgaria, Sofia 2012 PD 039.jpg",
+   "description": "Le musée national d'histoire militaire (bulgare : национален военноисторически музей) est un musée situé dans le centre de Sofia, la capitale de la Bulgarie. Dépendant du ministère de la Défense, il est situé à côté de l'académie militaire Georgi Rakovski.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6974486",
+   "name": "Musée national d'histoire naturelle de Bulgarie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.69633,
+   "lon": 23.32456,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée national d'histoire naturelle de bulgarie",
+   "wikidataDescription": "",
+   "frwiki": "Musée national d'histoire naturelle de Bulgarie",
+   "image": "Natural-history-sofia-ifb.JPG",
+   "description": "Le Musée national d'histoire naturelle (en bulgare : Национален природонаучен музей, Natsionalen prirodonauchen muzey, abrégé НПМ, NMNHS) est le musée de rang national de la Bulgarie dans le domaine de l'histoire naturelle.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2915220",
+   "name": "Théâtre national d'opéra et de ballet de Sofia",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 42.6975,
+   "lon": 23.3305,
+   "langs": 13,
+   "stars": 2,
+   "type": "opéra de sofia | théâtre national d'opéra et de ballet de sofia",
+   "wikidataDescription": "opéra de Sofia (Bulgarie)",
+   "frwiki": "Théâtre national d'opéra et de ballet de Sofia",
+   "image": "National Opera Sofia 2009 20090406 003.JPG",
+   "description": "Le Théâtre national d'opéra et de ballet de Sofia (en bulgare : Национална опера и балет) est une institution bulgare pour les représentations d'opéra et de ballet dans la capitale bulgare Sofia.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3400970",
+   "name": "Cimetière central de Sofia",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.71637,
+   "lon": 23.33301,
+   "langs": 12,
+   "stars": 2,
+   "type": "cimetière central de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Cimetière central de Sofia",
+   "image": "Central-cemetry-park-Sofia.jpg",
+   "description": "Le cimetière central de Sofia (bulgare : Централни софийски гробища, Tsentralni sofiyski grobishta), aussi dénommé cimetière d'Orlandovtsi (« Орландовци »), est le cimetière principal de Sofia, la capitale de la Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6489272",
+   "name": "Largo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.6976,
+   "lon": 23.32334,
+   "langs": 12,
+   "stars": 2,
+   "type": "ensemble architectural représentatif du classicisme stalinien | largo",
+   "wikidataDescription": "ensemble architectural représentatif du classicisme stalinien à Sofia, Bulgarie",
+   "frwiki": "Largo (Sofia)",
+   "image": "Independence square, Sofia at night PD 2012 3.JPG",
+   "description": "Le Largo de Sofia (bulgare : Ларго, forme définie Ларгото, Largoto) est un ensemble architectural situé à Sofia, capitale de la Bulgarie, construit dans les années 1950 et représentatif du classicisme stalinien.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3137068",
+   "name": "Mausolée de Battenberg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.6915,
+   "lon": 23.33244,
+   "langs": 11,
+   "stars": 2,
+   "type": "mausolée de battenberg",
+   "wikidataDescription": "",
+   "frwiki": "Mausolée de Battenberg",
+   "image": "Battenberg Mausoleum Sofia 7.jpg",
+   "description": "La tombe mausolée d'Alexandre Ier de Battenberg (bulgare : Гробница паметник „Александър І Батенберг“, Grobnitsa pametnik „Aleksandar І Batenberg“), ou mausolée de Battenberg (Мавзолей на Батенберг, Mavzoley na Batenberg) à Sofia en Bulgarie, est un…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q190675",
+   "name": "Marché central de Sofia",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 42.7,
+   "lon": 23.32167,
+   "langs": 8,
+   "stars": 2,
+   "type": "marché central de sofia",
+   "wikidataDescription": "",
+   "frwiki": "Marché central de Sofia",
+   "image": "CentralMarketHall-Sofia-C.jpg",
+   "description": "Le marché central de Sofia (en bulgare : Централни софийски хали, Tsentralni sofiyski hali), connu sous le nom de marché central (Халите, Halite) est un marché couvert situé sur le boulevard Marie Louise, dans le centre-ville de Sofia, capitale de la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7937209",
+   "name": "Boulevard Vitocha",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 42.69133,
+   "lon": 23.31966,
+   "langs": 7,
+   "stars": 2,
+   "type": "boulevard vitocha",
+   "wikidataDescription": "",
+   "frwiki": "Boulevard Vitocha",
+   "image": "20140615 Sofia 002.jpg",
+   "description": "Le Boulevard Vitocha est l'une des rues les plus importantes du centre de la capitale bulgare Sofia. Elle doit son nom aux montagnes Vitocha, visibles à tout moment depuis la rue.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q980970",
+   "name": "Amphithéâtre de Serdica",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.69722,
+   "lon": 23.32833,
+   "langs": 6,
+   "stars": 2,
+   "type": "amphithéâtre de serdica",
+   "wikidataDescription": "",
+   "frwiki": "Amphithéâtre de Serdica",
+   "image": "Amphitheatre of Serdica - General view.jpg",
+   "description": "L'amphithéâtre de Serdica (amphiteatrum serdicense, (bg) Амфитеатър на Сердика, Amfiteatar na Serdika) est un amphithéâtre romain. Il tire son nom de la ville d'Ulpia Serdica, qui est l'ancienne ville de Sofia, capitale de la Bulgarie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4306473",
+   "name": "Musée d'Art Socialiste",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 42.66605,
+   "lon": 23.35783,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée d'art socialiste",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Art Socialiste",
+   "image": "Museum of Sozart 5.jpg",
+   "description": "Le musée d'Art socialiste, situé à Sofia, est un musée d'art qui couvre l'histoire de la période communiste en Bulgarie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q147909",
+   "name": "Royaume de Bulgarie",
+   "langs": 57,
+   "why": "type non retenu (ancien état | royaume de bulgarie)"
+  },
+  {
+   "qid": "Q1004068",
+   "name": "Télévision nationale bulgare",
+   "langs": 34,
+   "why": "type non retenu (télévision nationale bulgare)"
+  },
+  {
+   "qid": "Q74687",
+   "name": "Banque nationale de Bulgarie",
+   "langs": 30,
+   "why": "type non retenu (banque centrale | banque nationale de bulgarie)"
+  },
+  {
+   "qid": "Q631641",
+   "name": "Bibliothèque nationale Saints-Cyrille-et-Méthode",
+   "langs": 26,
+   "why": "type non retenu (bibliothèque nationale saints-cyrille-et-méthode)"
+  },
+  {
+   "qid": "Q891868",
+   "name": "Attentat de la cathédrale Sainte-Nédélia de Sofia",
+   "langs": 25,
+   "why": "type non retenu (attentat communiste | attentat de la cathédrale sainte-nédél)"
+  },
+  {
+   "qid": "Q22298555",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 21,
+   "why": "type non retenu (compétition sportive | tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q1353812",
+   "name": "Universiade d'hiver de 1989",
+   "langs": 19,
+   "why": "type non retenu (universiade d'hiver de 1989)"
+  },
+  {
+   "qid": "Q2095010",
+   "name": "Gare centrale de Sofia",
+   "langs": 19,
+   "why": "type non retenu (gare ferroviaire bulgare | gare centrale de sofia)"
+  },
+  {
+   "qid": "Q1367213",
+   "name": "Universiade d'hiver de 1983",
+   "langs": 18,
+   "why": "type non retenu (universiade d'hiver de 1983)"
+  },
+  {
+   "qid": "Q641325",
+   "name": "Arena 8888 Sofia",
+   "langs": 14,
+   "why": "type non retenu (arena 8888 sofia)"
+  },
+  {
+   "qid": "Q4442915",
+   "name": "Sofia",
+   "langs": 14,
+   "why": "type non retenu (municipalité de bulgarie | sofia)"
+  },
+  {
+   "qid": "Q47001464",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q60774291",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 13,
+   "why": "type non retenu (compétition sportive | tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q113974396",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q115864818",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 13,
+   "why": "type non retenu (tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q108581954",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q8014589",
+   "name": "Serdica",
+   "langs": 12,
+   "why": "type non retenu (serdica)"
+  },
+  {
+   "qid": "Q3657119",
+   "name": "Deaflympics d'été de 2013",
+   "langs": 11,
+   "why": "type non retenu (deaflympics d'été de 2013)"
+  },
+  {
+   "qid": "Q101086683",
+   "name": "Tournoi de tennis de Sofia",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de sofia)"
+  },
+  {
+   "qid": "Q18543007",
+   "name": "Bâtiment de l'Assemblée nationale",
+   "langs": 11,
+   "why": "type non retenu (édifice législatif | bâtiment de l'assemblée nationale)"
+  },
+  {
+   "qid": "Q1578840",
+   "name": "Siège de Serdica",
+   "langs": 10,
+   "why": "type non retenu (siège de serdica)"
+  },
+  {
+   "qid": "Q153525",
+   "name": "Monument à l'Armée soviétique",
+   "langs": 10,
+   "why": "relu à la main : monument contesté, démontage engagé : à revérifier avant de le proposer"
+  },
+  {
+   "qid": "Q1813345",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 9,
+   "why": "type non retenu (réalise les relations diplomatiques de la république de bulg)"
+  },
+  {
+   "qid": "Q3367065",
+   "name": "Parva Investitsionna Banka",
+   "langs": 8,
+   "why": "type non retenu (établissement bancaire bulgare fondé | parva investitsionna )"
+  },
+  {
+   "qid": "Q136504",
+   "name": "ZUM",
+   "langs": 8,
+   "why": "type non retenu (centre commercial de sofia | zum)"
+  },
+  {
+   "qid": "Q7582432",
+   "name": "Srédéts",
+   "langs": 8,
+   "why": "type non retenu (srédéts)"
+  },
+  {
+   "qid": "Q1861343",
+   "name": "Cour constitutionnelle de Bulgarie",
+   "langs": 8,
+   "why": "type non retenu (juridiction chargée du contrôle de constitutionnalité | cour)"
+  },
+  {
+   "qid": "Q6101953",
+   "name": "Izgrev",
+   "langs": 8,
+   "why": "type non retenu (izgrev)"
+  },
+  {
+   "qid": "Q3658292",
+   "name": "Lozenets",
+   "langs": 8,
+   "why": "type non retenu (lozenets)"
+  },
+  {
+   "qid": "Q2996483",
+   "name": "Euroroma",
+   "langs": 7,
+   "why": "type non retenu (parti politique bulgare | euroroma)"
+  },
+  {
+   "qid": "Q190381",
+   "name": "Club militaire central",
+   "langs": 7,
+   "why": "type non retenu (club militaire central)"
+  },
+  {
+   "qid": "Q2737509",
+   "name": "Palais de justice de Sofia",
+   "langs": 7,
+   "why": "type non retenu (palais de justice de sofia)"
+  },
+  {
+   "qid": "Q3658044",
+   "name": "Nadéjda",
+   "langs": 7,
+   "why": "type non retenu (arrondissement | nadéjda)"
+  },
+  {
+   "qid": "Q2626530",
+   "name": "Joliot-Curie",
+   "langs": 7,
+   "why": "type non retenu (station du métro de sofia | joliot-curie)"
+  },
+  {
+   "qid": "Q12287294",
+   "name": "Mall of Sofia",
+   "langs": 6,
+   "why": "type non retenu (mall of sofia)"
+  }
+ ]
+}

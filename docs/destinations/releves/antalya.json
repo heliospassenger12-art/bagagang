@@ -1,0 +1,171 @@
+{
+ "key": "antalya",
+ "name": "Antalya",
+ "aliases": [
+  "antalya"
+ ],
+ "tz": "Europe/Istanbul",
+ "center": [
+  36.9,
+  30.6833
+ ],
+ "wikidata": "Q6487",
+ "radiusKm": 20,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q719815",
+   "name": "Pergé",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.96159,
+   "lon": 30.8543,
+   "langs": 35,
+   "stars": 3,
+   "type": "ancienne cité de pamphylie | pergé",
+   "wikidataDescription": "ancienne cité de Pamphylie",
+   "frwiki": "Pergé",
+   "image": "Perge city overview.jpg",
+   "description": "Pergé ou Perga est une cité antique, autrefois capitale de la Pamphylie, aujourd'hui située en Turquie, à Aksu, 17 km à l’est d’Antalya.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1283114",
+   "name": "Porte d'Hadrien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.88531,
+   "lon": 30.70835,
+   "langs": 20,
+   "stars": 2,
+   "type": "porte d'hadrien",
+   "wikidataDescription": "",
+   "frwiki": "Porte d'Hadrien (Antalya)",
+   "image": "Hadrian Kapısı (4).JPG",
+   "description": "La Porte d'Hadrien ou Üçkapılar (« Les Trois Portes » en turc) est un arc de triomphe situé à Antalya, dans le sud de la Turquie. Construite au nom de l'empereur romain Hadrien (117-138) qui visita la ville en 130, elle est composée de trois portes cintrées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q843241",
+   "name": "Musée d'Antalya",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 36.8856,
+   "lon": 30.6797,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée d'antalya",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Antalya",
+   "image": "Turkey-2622 (2216327975).jpg",
+   "description": "Le musée d' Antalya ou musée archéologique d'Antalya ( turc : Antalya Müzesi ) est l'un des plus grands musées de Turquie, situé à Konyaalti, Antalya . Il couvre une superficie de 7 000 m2 et 5000 œuvres d'art y sont exposées.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1589488",
+   "name": "Mosquée Tekeli Mehmet Pacha",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.88649,
+   "lon": 30.7058,
+   "langs": 12,
+   "stars": 2,
+   "type": "mosquée turque | mosquée tekeli mehmet pacha",
+   "wikidataDescription": "mosquée turque",
+   "frwiki": "Mosquée Tekeli Mehmet Pacha",
+   "image": "Tekeli Mehmet Paşa Mosque 01.jpg",
+   "description": "La mosquée Tekeli Mehmet Paşa est une des plus grandes mosquées ottomanes d'Antalya, en Turquie. Elle fut construite au XVIIIe siècle dans la province de Kalekapisi.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q218118",
+   "name": "Tour d'Hidirlik",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.88139,
+   "lon": 30.70361,
+   "langs": 12,
+   "stars": 2,
+   "type": "tour d'hidirlik",
+   "wikidataDescription": "",
+   "frwiki": "Tour d'Hidirlik",
+   "image": "Hıdırlık Kulesi.JPG",
+   "description": "La tour d'Hidirlik est une tour située dans la ville d'Antalya, près du Karaalioğlu Park, dans le sud de la Turquie. On pense que l'Empire romain, alors au pouvoir, l'a fait construire au IIe siècle de notre ère selon un plan carré.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q827480",
+   "name": "Aéroport d'Antalya",
+   "langs": 43,
+   "why": "type non retenu (aéroport desservant antalya | aéroport d'antalya)"
+  },
+  {
+   "qid": "Q421618",
+   "name": "Aksu",
+   "langs": 21,
+   "why": "type non retenu (aksu)"
+  },
+  {
+   "qid": "Q1783599",
+   "name": "Konyaaltı",
+   "langs": 18,
+   "why": "type non retenu (district de turquie | konyaaltı)"
+  },
+  {
+   "qid": "Q727065",
+   "name": "Kepez",
+   "langs": 17,
+   "why": "type non retenu (kepez)"
+  },
+  {
+   "qid": "Q1503514",
+   "name": "Muratpaşa",
+   "langs": 16,
+   "why": "type non retenu (district de turquie | muratpaşa)"
+  },
+  {
+   "qid": "Q1585196",
+   "name": "Complexe sportif Mardan",
+   "langs": 15,
+   "why": "type non retenu (complexe sportif mardan)"
+  },
+  {
+   "qid": "Q1027553",
+   "name": "Döşemealtı",
+   "langs": 14,
+   "why": "type non retenu (district de turquie | döşemealtı)"
+  },
+  {
+   "qid": "Q417007",
+   "name": "Stade de l'université Akdeniz",
+   "langs": 10,
+   "why": "type non retenu (stade de l'université akdeniz)"
+  },
+  {
+   "qid": "Q3485813",
+   "name": "Prise d'Antalya",
+   "langs": 8,
+   "why": "type non retenu (-253045 | prise d'antalya)"
+  }
+ ]
+}

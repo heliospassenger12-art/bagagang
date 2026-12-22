@@ -1,0 +1,313 @@
+{
+ "key": "tirana",
+ "name": "Tirana",
+ "aliases": [
+  "tirana",
+  "tirane"
+ ],
+ "tz": "Europe/Tirane",
+ "center": [
+  41.3275,
+  19.8186
+ ],
+ "wikidata": "Q19689",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q798610",
+   "name": "Mosquée Et'hem Bey",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.32781,
+   "lon": 19.81936,
+   "langs": 29,
+   "stars": 2,
+   "type": "monument culturel d'albanie | mosquée et'hem bey",
+   "wikidataDescription": "monument culturel d'Albanie",
+   "frwiki": "Mosquée Et'hem Bey",
+   "image": "Ethem Bey mosque, Tirana (by Pudelek).jpg",
+   "description": "La mosquée Et'hem Bey (Xhamia e Et'hem Beut) est un des monuments emblématiques de Tirana, capitale et principale agglomération de l'Albanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q609528",
+   "name": "Place Skanderbeg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.32833,
+   "lon": 19.81833,
+   "langs": 29,
+   "stars": 2,
+   "type": "place | place skanderbeg",
+   "wikidataDescription": "place à Tirana, Albanie",
+   "frwiki": "Place Skanderbeg (Tirana)",
+   "image": "20180224 Statue de Skanderbeg à Tirana.jpg",
+   "description": "La place Skanderbeg (Sheshi Skënderbej, Piazza Scanderbeg) est une vaste esplanade du centre de Tirana, capitale et principale agglomération de l'Albanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1581154",
+   "name": "Musée national historique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.32833,
+   "lon": 19.81833,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée | musée national historique",
+   "wikidataDescription": "musée",
+   "frwiki": "Musée national historique (Albanie)",
+   "image": "Muzeu Historik Kombëtar.svg",
+   "description": "Le musée national historique (en albanais : Muzeu Historik Kombëtar) est un établissement culturel de Tirana, capitale et principale agglomération de l'Albanie. Situé sur la célèbre place Skanderbeg, il a été inauguré le 28 octobre 1981.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q177335",
+   "name": "Pyramide de Tirana",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.32302,
+   "lon": 19.82157,
+   "langs": 21,
+   "stars": 2,
+   "type": "ancien musée | pyramide de tirana",
+   "wikidataDescription": "ancien musée situé à Tirana",
+   "frwiki": "Pyramide de Tirana",
+   "image": "Pyramid of Tirana October 2023.jpg",
+   "description": "La pyramide de Tirana, anciennement musée Enver Hoxha, est le nom donné à un bâtiment situé au centre de Tirana. Il a été inauguré en 1988 sur 17 000 m2 pour abriter un musée à la mémoire de l'ancien dirigeant de l'Albanie communiste.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q37858697",
+   "name": "Maison des Feuilles",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.32667,
+   "lon": 19.81647,
+   "langs": 18,
+   "stars": 2,
+   "type": "maison des feuilles",
+   "wikidataDescription": "",
+   "frwiki": "Maison des Feuilles",
+   "image": "Shtëpia me Gjethe.svg",
+   "description": "Le Musée de la surveillance secrète (en albanais : Muzeu i Përgjimeve të Sigurimit të Shtetit), également connu sous le nom de Maison des Feuilles (Shtëpia me Gjethe) est un musée historique situé à Tirana, en Albanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2474224",
+   "name": "Tour de l'Horloge",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.32771,
+   "lon": 19.81966,
+   "langs": 18,
+   "stars": 2,
+   "type": "monument de tirana | tour de l'horloge",
+   "wikidataDescription": "monument de Tirana (Albanie)",
+   "frwiki": "Tour de l'Horloge (Tirana)",
+   "image": "Tirana - Clock Tower (by Pudelek).JPG",
+   "description": "La Tour de l'Horloge (en albanais : Kulla e Sahatit) est un des monuments emblématiques de Tirana, capitale et principale agglomération de l'Albanie. Située à proximité de la place Skanderbeg, elle date de 1821.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1736146",
+   "name": "Cathédrale de la Résurrection-du-Christ de Tirana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.32647,
+   "lon": 19.81737,
+   "langs": 17,
+   "stars": 2,
+   "type": "cathédrale de la résurrection-du-christ de tirana",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale de la Résurrection-du-Christ de Tirana",
+   "image": "Orthodoxe Kathedrale Tirana.jpg",
+   "description": "La cathédrale de la Résurrection-du-Christ (en albanais : Katedralja Ngjallja e Krishtit) est une cathédrale orthodoxe située à Tirana, la capitale de l'Albanie, et inaugurée le 24 juin 2012.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1630016",
+   "name": "Pont des Tanneurs",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.32642,
+   "lon": 19.82605,
+   "langs": 17,
+   "stars": 2,
+   "type": "monument culturel | pont des tanneurs",
+   "wikidataDescription": "monument culturel en Albanie",
+   "frwiki": "Pont des Tanneurs",
+   "image": "Tanners bridge, Tirana.JPG",
+   "description": "Le pont des tanneurs (en albanais : Ura e Tabakëve) est un pont de pierre piétonnier de la capitale albanaise Tirana, datant du XVIIIe siècle, époque où cette région était sous domination ottomane.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1580877",
+   "name": "Palais de la Culture",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.32879,
+   "lon": 19.81932,
+   "langs": 16,
+   "stars": 2,
+   "type": "palais de la culture",
+   "wikidataDescription": "",
+   "frwiki": "Palais de la Culture (Tirana)",
+   "image": "Palacio de Cultura, Tirana, Albania, 2014-04-17, DD 11.JPG",
+   "description": "Le Palais de la Culture (Pallati i kulturës) est un établissement culturel situé à Tirana, capitale et principale agglomération de l'Albanie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q600175",
+   "name": "Cathédrale Saint-Paul de Tirana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.32472,
+   "lon": 19.82139,
+   "langs": 15,
+   "stars": 2,
+   "type": "monument culturel d'albanie | cathédrale saint-paul de tirana",
+   "wikidataDescription": "monument culturel d'Albanie",
+   "frwiki": "Cathédrale Saint-Paul de Tirana",
+   "image": "Moderni katolicka katedrala v Tirane, v popredi ricka Lan.jpg",
+   "description": "La cathédrale Saint-Paul de Tirana (albanais : Katedralja e Shën Palit) est la cathédrale de l'archidiocèse de Tirana-Durrës, en Albanie. Elle se trouve dans le centre-ville de la capitale Tirana, sur le boulevard Jeanne-d'Arc (Zhan D'Ark) qui longe la Lana.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1968108",
+   "name": "Musée national des beaux-arts",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.32546,
+   "lon": 19.82021,
+   "langs": 15,
+   "stars": 2,
+   "type": "monument culturel | musée national des beaux-arts",
+   "wikidataDescription": "monument culturel en Albanie",
+   "frwiki": "Musée national des beaux-arts (Albanie)",
+   "image": "Galeria Kombëtare e Arteve.svg",
+   "description": "Le Musée national des Beaux-Arts (en albanais : Galeria Kombëtare e Arteve) est un musée national d'art situé à Tirana, en Albanie. Le musée est sous la tutelle du ministère de l'Économie, de la Culture et de l'Innovation.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4135100",
+   "name": "Église du Sacré-Cœur de Tirana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.32731,
+   "lon": 19.80944,
+   "langs": 8,
+   "stars": 2,
+   "type": "monument culturel d'albanie | église du sacré-cœur de tirana",
+   "wikidataDescription": "monument culturel d'Albanie",
+   "frwiki": "Église du Sacré-Cœur de Tirana",
+   "image": "Tirana church 2016.jpg",
+   "description": "L'église du Sacré-Cœur-du-Christ (albanais : Kisha e zemrës së shenjtë të Krishtit) est un édifice religieux catholique sis à l'ouest de la place Skanderbeg, à Tirana, en Albanie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q222",
+   "name": "Albanie",
+   "langs": 322,
+   "why": "type non retenu (pays du sud-est de l'europe | albanie)"
+  },
+  {
+   "qid": "Q201073",
+   "name": "District de Tirana",
+   "langs": 43,
+   "why": "type non retenu (sous-préfecture albanaise | district de tirana)"
+  },
+  {
+   "qid": "Q1135960",
+   "name": "Assemblée d'Albanie",
+   "langs": 42,
+   "why": "type non retenu (parlement monocaméral de l'albanie | assemblée d'albanie)"
+  },
+  {
+   "qid": "Q678964",
+   "name": "Bibliothèque nationale d'Albanie",
+   "langs": 38,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque nationale d'albanie)"
+  },
+  {
+   "qid": "Q806714",
+   "name": "Banque d'Albanie",
+   "langs": 33,
+   "why": "type non retenu (banque centrale | banque d'albanie)"
+  },
+  {
+   "qid": "Q1474287",
+   "name": "Académie des sciences d'Albanie",
+   "langs": 33,
+   "why": "type non retenu (institution scientifique d'albanie | académie des sciences d)"
+  },
+  {
+   "qid": "Q18715177",
+   "name": "Grande Mosquée de Tirana",
+   "langs": 22,
+   "why": "relu à la main : décrite comme un projet par Wikipédia : à revérifier avant de la proposer"
+  },
+  {
+   "qid": "Q609021",
+   "name": "Statue équestre de Skanderbeg",
+   "langs": 16,
+   "why": "doublon de Place Skanderbeg"
+  },
+  {
+   "qid": "Q1147652",
+   "name": "Hôtel Tirana International",
+   "langs": 10,
+   "why": "type non retenu (établissement hôtelier | hôtel tirana international)"
+  },
+  {
+   "qid": "Q1349315",
+   "name": "Cour constitutionnelle d'Albanie",
+   "langs": 10,
+   "why": "type non retenu (plus haute autorité du système juridictionnel | cour constit)"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { angularDistance, FAMILY_OF_KIND, zoomToFit, type GlobeCamera, type PlaceFamily } from '@/domain/globe';
 import { errorMessage } from '@/features/common/errorMessage';
-import { t, tn } from '@/i18n';
+import { formatCount, t, tn } from '@/i18n';
 import { setInspirationLiked } from '@/services/inspiration';
 import { Chip, IconButton, InfoButton, Screen, ScreenHeader, useTheme, useToast } from '@/ui';
 
@@ -92,7 +92,7 @@ export function GlobeScreen() {
   // En bas : de loin, le nombre de destinations ; de près, la ville où l'on est et ses lieux du genre choisi.
   let summary = tn('globe.farCount', far.length);
   if (far.length === 0 && nearList.length === 0) summary = t('globe.empty');
-  else if (filter === 'ski') summary = tn('globe.skiCount', far.length);
+  else if (filter === 'ski') summary = tn('globe.skiCount', far.length, { count: formatCount(far.length) });
   else if (near && nearCity?.city) {
     const key = nearCity.city.key;
     const count = isFamilyFilter(filter) ? familyCounts(key)[filter] : catalogPlacesOf(key).length;

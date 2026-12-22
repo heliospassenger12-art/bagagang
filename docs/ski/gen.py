@@ -52,15 +52,42 @@ CATEGORY_SKIP = ('defunct', 'former', 'ancien', 'disparu', 'fermé', 'skieu', 's
                  'championship', 'world cup', 'coupe du monde', 'lift', 'remontée', 'event', 'épreuve', 'jump', 'tremplin',
                  'olympi', 'proposed', 'projet', 'indoor', 'people', 'personnalité', 'club', 'school', 'école', 'race', 'course')
 # Natures d'élément (libellés de Wikidata, fr ou en) qui ne sont pas un endroit où l'on part skier.
+# Natures (libellés fr / en lus sur Wikidata) qui ne sont pas un endroit où l'on part skier. Comparés en MOTS ENTIERS
+# (« lac » ne doit pas écarter « car-free place », ni « district » un chef-lieu), et seulement si la fiche n'est pas
+# un lieu habité : voir SETTLEMENT_WORDS.
 TYPE_SKIP = ('liste', 'list', 'homonymie', 'disambiguation', 'piste', 'remontée', 'téléphérique', 'télécabine', 'télésiège',
-             'funiculaire', 'cable car', 'gondola', 'chairlift', 'ski lift', 'aerial', 'tremplin', 'ski jump', 'compétition',
-             'competition', 'épreuve', 'championnat', 'entreprise', 'company', 'business', 'société', 'être humain', 'human',
-             'club', 'gare', 'railway', 'chemin de fer', 'tunnel', 'hôtel', 'hotel', 'refuge', 'aéroport', 'airport', 'altiport',
-             'stade', 'stadium', 'film', 'événement', 'event', 'organisation', 'organization', 'association', 'école', 'school',
-             'route', 'road', 'pays', 'country', 'état', 'state', 'région', 'region', 'province', 'canton', 'district',
-             'comté', 'county', 'département', 'land ', 'oblast', 'catégorie', 'category', 'modèle', 'template', 'marque', 'brand',
-             'forfait', 'ski pass', 'réseau', 'network', 'snowpark', 'halfpipe', 'patinoire', 'ice rink', 'bobsleigh', 'luge',
-             'barrage', 'dam', 'lac', 'lake', 'rivière', 'river', 'parc national', 'national park', 'réserve', 'reserve')
+             'funiculaire', 'cable car', 'gondola', 'chairlift', 'ski lift', 'aerial', 'tremplin', 'ski jump', 'saut à ski',
+             'ski jumping', 'compétition', 'competition', 'épreuve', 'championnat', 'entreprise', 'company', 'business',
+             'société', 'être humain', 'club', 'gare', 'railway', 'chemin de fer', 'tunnel', 'hôtel', 'hotel', 'refuge',
+             'aéroport', 'airport', 'altiport', 'stade', 'stadium', 'film', 'événement', 'event', 'organisation',
+             'organization', 'association', 'école', 'school', 'route', 'road', 'pays', 'country', 'état', 'state', 'région',
+             'region', 'province', 'canton', 'district', 'comté', 'county', 'département', 'land', 'oblast', 'catégorie',
+             'category', 'modèle', 'template', 'marque', 'brand', 'forfait', 'ski pass', 'réseau', 'network', 'snowpark',
+             'halfpipe', 'patinoire', 'ice rink', 'bobsleigh', 'luge', 'barrage', 'dam', 'lac', 'lake', 'rivière', 'river',
+             'parc national', 'national park', 'réserve', 'reserve', 'glacier', 'système montagneux', 'mountain system',
+             'flying hill', 'centre commercial', 'shopping', 'structure architecturale', 'built structure',
+             'projet architectural', 'architectural project', 'résidu minier', 'tailings', 'cabine de touristes',
+             'tourist cabin')
+# Natures qui disent un lieu HABITÉ (libellés lus dans le relevé). Un village ou une commune que Wikipédia range parmi
+# les stations est un village-station : il est gardé quelles que soient ses autres natures (une commune de Norvège
+# est aussi une « organisation » sur Wikidata).
+SETTLEMENT_WORDS = ('commune', 'comune', 'municipalité', 'municipality', 'municipio', 'village', 'ville', 'town', 'city',
+                    'hameau', 'hamlet', 'localité', 'locality', 'établissement humain', 'settlement', 'ortschaft', 'ortsteil',
+                    'frazione', 'fraction', 'quartier', 'quarter', 'neighborhood', 'småort', 'unité urbaine', 'urban area',
+                    'lieu sans voitures', 'car-free place', 'place with town rights', 'kreisstadt', 'bourg', 'dorf', 'městys',
+                    'daba', 'possiolok', 'posyolok', 'kmetstvo', 'station thermale', 'spa town', 'station intégrée',
+                    'station touristique', 'resort')
+# Pour tout le reste (montagne, col, vallée, fiche sans nature…) : la catégorie seule ne suffit pas. Le TEXTE de
+# l'article rangé parmi les stations doit parler de ski au moins une fois (hors catégories, bandeaux et notes),
+# sinon la fiche est écartée. Le début de l'article ne suffit pas à en juger : celui du Kopaonik ou de l'Uludağ ne
+# parle que de la montagne. « ski » en mot entier : ni « Karkonoski » ni « Skira » ne comptent.
+SKI_TEXT = re.compile(r"(?<![^\W\d_])(?:télé)?ski(?:s|ing|able|ables|eurs?|euses?|ers?|lifts?)?(?![^\W\d_])"
+                      r"|sports d['’]hiver|winter sports?|snowboard", re.IGNORECASE)
+# Sous-catégories des stations qui ne servent plus : leurs articles sont ÉCARTÉS, même rangés ailleurs comme stations.
+CATEGORY_CLOSED = ('defunct', 'former', 'ancien', 'disparu', 'fermé')
+# Une ville de plus de 50 000 habitants (P1082) rangée parmi les stations est une ville où l'on skie à côté :
+# elle n'est pas présentée comme une « station » (elle reste une destination comme les autres).
+CITY_POPULATION = 50000
 EUROPE = 'Q46'
 # Cadre de l'Europe : écarte l'outre-mer et la Russie d'Asie (ouest, sud, est, nord).
 EUROPE_BOX = (-25.0, 34.0, 45.0, 72.0)
@@ -78,6 +105,24 @@ REJECTED = {
     'Q137039362': 'pays incohérent sur Wikidata (Pas de la Casa : écrit Espagne, point en Andorre)',
     # Lu dans le relevé : « Wintersport im Harz », un article général sur un massif entier.
     'Q14538243': 'article général (sports d\'hiver dans le Harz), pas une station',
+    # Lu dans le relevé complet : l'article anglais « French Alps », rangé parmi les stations (un massif entier).
+    'Q1630884': 'massif entier (Alpes françaises), pas une station',
+    # Relecture du relevé complet (22/12/2026) : ce que l'article dit lui-même. Un massif entier, un col, un site
+    # olympique ou un projet n'est pas une station ; la vraie station est déjà dans la liste sous son nom.
+    'Q7548178': "piste de ski couverte (« indoor ski slope », Wikipédia en), pas une station",  # Snow Arena
+    'Q7427648': "site olympique de 2006 à Sauze d'Oulx (déjà dans la liste), pas une station",  # Sauze d'Oulx-Jouvencaux
+    'Q55615696': "projet (« the area will be developed as a ski resort », Wikipédia en), pas encore une station",  # Karboğazı
+    'Q86666408': "col entre Courchevel et Méribel (déjà dans la liste), pas une station",  # Col de la Loze
+    'Q747064': "massif entier : ses stations (Cairn Gorm, Lecht, Glenshee) sont dans la liste",  # Cairngorms
+    'Q3392962': "massif entier : ses stations (Seli, 3-5 Pigadia) sont dans la liste",  # Vermion
+    'Q955286': "massif entier : sa station (Bruncu Spina) est dans la liste",  # Gennargentu
+    'Q855526': "massif entier : sa station (Bánkút) est dans la liste",  # Bükk
+    'Q743452': "massif entier : sa station (Sljeme) est dans la liste",  # Medvednica
+    'Q630782': "massif entier : sa station (Kalavryta) est dans la liste",  # Aroania
+    'Q6978160': "massif entier : sa station (Ilgaz) est dans la liste",  # Ilgaz Mountains
+    'Q466628': "massif entier : sa station est sur le mont Olympe, déjà dans la liste",  # Massif du Troodos
+    'Q61077697': "montagne : sa station (Yedikuyular) est dans la liste",  # Mount Ahır
+    'Q3880397': "réserve naturelle : sa station (Bielmonte) est dans la liste",  # Oasi Zegna
 }
 # Une fiche « station » qui est AUSSI cela n'est pas un endroit où l'on part skier (numéros lus dans le relevé).
 ALSO_NOT_A_RESORT = {
@@ -208,6 +253,63 @@ def altitudes(entity):
     return (low, high) if high - low >= 50 else (low, 0)
 
 
+def population(entity):
+    """Nombre d'habitants écrit sur Wikidata (P1082), le plus grand des chiffres valables ; 0 s'il n'y en a pas."""
+    values = []
+    for claim in best_claims(entity, 'P1082'):
+        try:
+            values.append(int(float(value_of(claim)['amount'])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return max(values, default=0)
+
+
+def word_in(word, label):
+    """Vrai si `word` est un MOT ENTIER du libellé (jamais un morceau de mot)."""
+    return re.search(r'(?<![^\W\d_])' + re.escape(word) + r'(?![^\W\d_])', label) is not None
+
+
+def settlement_word(types):
+    """Premier mot de SETTLEMENT_WORDS trouvé dans les natures : la fiche est un lieu habité."""
+    return next((word for label in types for word in SETTLEMENT_WORDS if word_in(word, label)), None)
+
+
+def skip_word(types):
+    """(mot, libellé) de la première nature qui n'est pas un endroit où l'on part skier, sinon None."""
+    return next(((word, label) for label in types for word in TYPE_SKIP if word_in(word, label)), None)
+
+
+def read_texts(lang, titles):
+    """Texte (wikicode) de chaque article de Wikipédia : {titre: texte}."""
+    texts = {}
+    for start in range(0, len(titles), 25):
+        part, more = titles[start:start + 25], {}
+        while True:
+            data = get(wiki_api(lang), {'action': 'query', 'format': 'json', 'formatversion': 2, 'prop': 'revisions',
+                                        'rvprop': 'content', 'rvslots': 'main', 'titles': '|'.join(part), **more})
+            for page in data.get('query', {}).get('pages', []):
+                if page.get('revisions'):
+                    texts[page['title']] = page['revisions'][0]['slots']['main']['content']
+            if 'continue' not in data:
+                break
+            more = data['continue']
+        print(f'  {lang} articles lus {min(start + 25, len(titles))}/{len(titles)}', flush=True)
+    return texts
+
+
+def speaks_of_ski(text):
+    """Vrai si l'article parle de ski AILLEURS que dans ses catégories, ses notes et ses bandeaux (modèles d'une ligne)."""
+    text = re.sub(r'\[\[\s*(?:Catégorie|Category)\s*:[^\]]*\]\]', ' ', text, flags=re.IGNORECASE)
+    text = re.sub(r'<ref[^>]*/>|<ref[^>]*>.*?</ref>', ' ', text, flags=re.DOTALL)
+    text = re.sub(r'\{\{[^{}\n]*\}\}', ' ', text)
+    return SKI_TEXT.search(text) is not None
+
+
+def name_key(name):
+    """Nom comparé pour les doublons : sans espace ni trait d'union, et sans « Mont », « Mount », « Monte » ou « Pic » devant."""
+    return re.sub(r'^(?:mont|mount|monte|pic) (?=.)', '', norm(name)).replace(' ', '')
+
+
 def website_of(entity):
     for claim in best_claims(entity, 'P856'):
         url = str(value_of(claim)).strip()
@@ -288,7 +390,7 @@ def category_members(lang, title):
 
 def category_pages(lang, root, country_names):
     """Articles rangés sous la catégorie des stations d'un pays d'Europe : {fiche Wikidata: « langue:titre »}."""
-    found, seen, followed, ignored, queue = {}, set(), [], [], []
+    found, seen, followed, ignored, queue, closed = {}, set(), [], [], [], {}
     for page in category_members(lang, root):
         if page.get('ns') != 14:
             continue
@@ -307,14 +409,20 @@ def category_pages(lang, root, country_names):
         for page in category_members(lang, title):
             low = page['title'].lower()
             if page.get('ns') == 14:
-                if depth < CATEGORY_DEPTH and any(word in low for word in CATEGORY_FOLLOW) and not any(word in low for word in CATEGORY_SKIP):
+                if any(word in low for word in CATEGORY_CLOSED) and page['title'] not in seen:
+                    seen.add(page['title'])
+                    for old in category_members(lang, page['title']):
+                        qid = old.get('pageprops', {}).get('wikibase_item')
+                        if old.get('ns') == 0 and qid:
+                            closed.setdefault(qid, f"{lang}:{page['title'].split(':', 1)[1]}")
+                elif depth < CATEGORY_DEPTH and any(word in low for word in CATEGORY_FOLLOW) and not any(word in low for word in CATEGORY_SKIP):
                     queue.append((page['title'], depth + 1))
             elif page.get('ns') == 0:
                 qid = page.get('pageprops', {}).get('wikibase_item')
                 if qid:
                     found.setdefault(qid, f"{lang}:{page['title']}")
-        print(f'  {lang} {len(seen)} catégories, {len(found)} articles', flush=True)
-    return found, followed, ignored, sorted(seen)
+        print(f'  {lang} {len(seen)} catégories, {len(found)} articles, {len(closed)} dans les anciennes stations', flush=True)
+    return found, followed, ignored, sorted(seen), closed
 
 
 def check_classes():
@@ -340,13 +448,18 @@ def main():
     # SKI_SOURCES=classes : seulement les fiches « station » de Wikidata (relevé rapide, sans les catégories).
     roots = [] if os.environ.get('SKI_SOURCES') == 'classes' else CATEGORY_ROOTS
     country_names = sorted({name for names in europe_countries().values() for name in names}) if roots else []
-    by_category, walked = {}, {}
+    by_category, walked, closed_by_category, every_article = {}, {}, {}, {}
     for lang, root in roots:
-        found, followed, ignored, visited = category_pages(lang, root, country_names)
-        walked[lang] = {'pays suivis': followed, 'pays ignorés': ignored, 'catégories': len(visited), 'articles': len(found)}
+        found, followed, ignored, visited, closed = category_pages(lang, root, country_names)
+        walked[lang] = {'pays suivis': followed, 'pays ignorés': ignored, 'catégories': len(visited), 'articles': len(found),
+                        'anciennes stations': len(closed)}
         for qid, where in found.items():
             by_category.setdefault(qid, where)
-    ids += [qid for qid in by_category if qid not in by_class]
+            every_article.setdefault(qid, []).append(where)  # le même lieu peut être rangé en français ET en anglais
+        for qid, where in closed.items():
+            closed_by_category.setdefault(qid, where)
+    # Triés : les mêmes demandes d'une fois sur l'autre, donc relues dans la mémoire du disque sans réseau.
+    ids += sorted(qid for qid in by_category if qid not in by_class)
     print(f'{len(ids)} fiches à lire', totals, {lang: (w['catégories'], w['articles']) for lang, w in walked.items()}, flush=True)
     entities = read_entities(ids, 'labels|claims|sitelinks', '|'.join(LANGS + OTHER_LANGS))
     # Nature (P31) des articles venus des catégories : libellés lus sur Wikidata, pour écarter ce qui n'est pas un lieu.
@@ -370,6 +483,19 @@ def main():
         countries[qid] = {'iso': iso[0] if iso else '', 'europe': EUROPE in continents,
                           'name': entity.get('labels', {}).get('fr', {}).get('value', qid)}
 
+    def nature_labels(entity):
+        return [type_labels.get(value_of(claim)['id'], '') for claim in best_claims(entity, 'P31')]
+
+    # Montagnes, cols, vallées et fiches sans nature rangés parmi les stations : on lira le texte de leur article.
+    to_read = {}
+    for qid in by_category:
+        labels = nature_labels(entities.get(qid, {}))
+        if qid not in by_class and qid not in REJECTED and qid not in closed_by_category and not settlement_word(labels) and not skip_word(labels):
+            for where in every_article[qid]:
+                lang, title = where.split(':', 1)
+                to_read.setdefault(lang, []).append(title)
+    articles = {lang: read_texts(lang, sorted(titles)) for lang, titles in sorted(to_read.items())}
+
     kept, rejected = [], []
     west, south, east, north = EUROPE_BOX
     for qid in ids:
@@ -383,6 +509,9 @@ def main():
         if qid in REJECTED:
             reject(REJECTED[qid])
             continue
+        if qid in closed_by_category:
+            reject(f"fermée d'après Wikipédia ({closed_by_category[qid]})")
+            continue
         resort = qid in by_class
         natures = {value_of(claim)['id'] for claim in best_claims(entity, 'P31')}
         other = next((ALSO_NOT_A_RESORT[nature] for nature in sorted(natures) if nature in ALSO_NOT_A_RESORT), None)
@@ -391,10 +520,18 @@ def main():
             continue
         types = []
         if not resort:
-            types = [type_labels.get(value_of(claim)['id'], '') for claim in best_claims(entity, 'P31')]
-            bad = next((word for label in types for word in TYPE_SKIP if word in label), None)
-            if bad:
-                reject(f"pas une station ({bad.strip()} : {by_category[qid]})")
+            types = nature_labels(entity)
+            if not settlement_word(types):
+                bad = skip_word(types)
+                if bad:
+                    reject(f"pas une station ({bad[0]} : {by_category[qid]})")
+                    continue
+                if not any(speaks_of_ski(articles.get(where.split(':', 1)[0], {}).get(where.split(':', 1)[1], '')) for where in every_article[qid]):
+                    reject(f"l'article ne parle pas de ski, seule sa catégorie le dit ({' ; '.join(every_article[qid])})")
+                    continue
+            people = population(entity)
+            if people > CITY_POPULATION:
+                reject(f"grande ville ({people} habitants : {by_category[qid]})")
                 continue
         # Le pays d'abord : le relevé dit ainsi combien de stations d'EUROPE sont écartées, et pourquoi.
         places = [value_of(claim)['id'] for claim in best_claims(entity, 'P17') if not ended(claim)]
@@ -433,12 +570,15 @@ def main():
                      'aliases': aliases_of(entity, name, label), 'resort': resort, 'from': 'Wikidata' if resort else by_category[qid],
                      'types': types})
 
-    # Deux fiches pour la même station (même nom, à moins de 5 km) : la plus connue reste.
+    # Deux fiches pour la même station (même nom, à moins de 5 km) : la plus connue reste. « Mont Erciyes » et
+    # « Erciyes », « Cairn Gorm » et « Cairngorm » sont le même nom (voir name_key).
     # La vraie fiche « station » passe avant le village du même nom ; elle garde la notoriété du plus connu des deux.
     kept.sort(key=lambda r: (not r['resort'], -r['fame'], r['name'], r['id']))
     unique = []
     for row in kept:
-        twin = next((u for u in unique if norm(u['name']) == norm(row['name']) and distance_km((u['lat'], u['lon']), (row['lat'], row['lon'])) < 5), None)
+        # Deux vraies fiches « station » : 5 km. Dès qu'une des deux vient des catégories (village, montagne) : 15 km.
+        twin = next((u for u in unique if name_key(u['name']) == name_key(row['name']) and u['country'] == row['country']
+                     and distance_km((u['lat'], u['lon']), (row['lat'], row['lon'])) < (5 if u['resort'] and row['resort'] else 15)), None)
         if twin:
             twin['fame'] = max(twin['fame'], row['fame'])
             twin['wikipedia'] = twin['wikipedia'] or row['wikipedia']

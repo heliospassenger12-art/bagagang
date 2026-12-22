@@ -4551,6 +4551,466 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('thessaloniki');
+    return {
+      city: {
+        key: 'thessaloniki',
+        name: 'Thessalonique',
+        aliases: ['thessalonique', 'thessaloniki'],
+        center: { latitude: 40.6333, longitude: 22.95 },
+        timezone: 'Europe/Athens',
+      },
+      places: [
+        // prettier-ignore
+        p('Q730019', 'Basilique Saint-Dimitri de Thessalonique', 'church', ['monuments', 'history'], 40.63882, 22.94786, 3, 'La basilique Saint-Dimitri de Thessalonique est une église dédiée à saint Dimitri, patron de Thessalonique.', 'Hagios Demetrios, Thessaloniki 01-edit.jpg', 'Basilique Saint-Dimitri de Thessalonique'),
+        // prettier-ignore
+        p('Q550576', 'Tour blanche', 'monument', ['monuments', 'history', 'photo'], 40.62639, 22.94833, 3, 'La Tour blanche est un monument de Thessalonique, situé sur le front de mer et transformé en musée. La tour actuelle remplace une ancienne fortification byzantine déjà citée au XIIe siècle et reconstruite par les Ottomans pour renforcer le fort de la ville.', 'LeukosPurgos .jpg', 'Tour blanche (Thessalonique)'),
+        // prettier-ignore
+        p('Q1568660', 'Église Sainte-Sophie de Thessalonique', 'church', ['monuments', 'history'], 40.63284, 22.94709, 2, 'L\'église Sainte-Sophie (en grec moderne : Ἁγία Σοφία, Ayas Sophia : Sainte Sagesse) est l\'une des plus anciennes églises de Thessalonique.', 'Αγία Σοφία, Θεσσαλονίκη 3859.jpg', 'Église Sainte-Sophie de Thessalonique'),
+        // prettier-ignore
+        p('Q1258082', 'Arc de Galère', 'monument', ['monuments', 'history', 'photo'], 40.63224, 22.95174, 2, 'L\'arc de Galère (en grec moderne : Αψίδα του Γαλέριου), aussi appelé Kamára (Καμάρα), et la Rotonde (Ροτόντα) qui lui était liée, sont un ensemble architectural de Thessalonique datant du IVe siècle.', 'Arch of Galerius in September (3).jpg', 'Arc de Galère'),
+        // prettier-ignore
+        p('Q2658285', 'Musée archéologique de Thessalonique', 'museum', ['museums', 'history'], 40.625, 22.95389, 2, 'Le musée archéologique de Thessalonique (en grec moderne : Αρχαιολογικό Μουσείο Θεσσαλονίκης), situé à Thessalonique, dans la périphérie (région administrative) de Macédoine centrale, est l\'un des plus importants musées archéologiques grecs.', 'Macedonian Museums-89-Arx Thessaloniknhs-396.jpg', 'Musée archéologique de Thessalonique'),
+        // prettier-ignore
+        p('Q1584774', 'Église de l\'Acheiropoiètos', 'church', ['monuments', 'history'], 40.63493, 22.94799, 2, 'L’église de l\'Acheiropoiètos (en grec moderne : Παναγία Ἀχειροποίητος) est une église byzantine du Ve siècle, située à Thessalonique. Elle est située sur la rue Agia Sophia, près de l\'intersection de la rue Egnatia.', 'Abside Acheiropoietos 00559.JPG', 'Église de l\'Acheiropoiètos'),
+        // prettier-ignore
+        p('Q667472', 'Place Aristote', 'monument', ['monuments', 'history', 'photo'], 40.63246, 22.94119, 2, 'La place Aristote (grec moderne : Πλατεία Αριστοτέλους, plaˈtia aristoˈtelus) est la principale place de la ville de Thessalonique, en Grèce.', 'Aristotelous Plateia.jpg', 'Place Aristote'),
+        // prettier-ignore
+        p('Q1504317', 'Église Saint-Nicolas-l\'Orphelin de Thessalonique', 'church', ['monuments', 'history'], 40.63776, 22.95599, 2, 'L\'église Saint-Nicolas-l\'Orphelin (en grec moderne : Ναός του Αγίου Νικολάου του Ορφανού) est une église byzantine de Thessalonique (Macédoine, Grèce) datant du début du XIVe siècle.', 'Agios Nikolaos Orfanos - panoramio.jpg', 'Église Saint-Nicolas-l\'Orphelin de Thessalonique'),
+        // prettier-ignore
+        p('Q1650229', 'Église de la Panagía Chalkéon', 'church', ['monuments', 'history'], 40.63678, 22.94366, 2, 'L’église de la Panagía Chalkéon (en grec moderne : Παναγία τῶν Χαλκέων), est une église chrétienne byzantine érigée au XIe siècle à Thessalonique, en Grèce actuelle.', 'Panagia Chalkeon 5.jpg', 'Église de la Panagía Chalkéon'),
+        // prettier-ignore
+        p('Q962846', 'Monastère des Vlatades', 'church', ['monuments', 'history'], 40.64182, 22.95448, 2, 'Le monastère des Vlatades ou Moni Vlatadôn (en grec moderne : Μονή Βλατάδων) est un monastère orthodoxe patriarcal et stavropégique situé à Thessalonique en Grèce, c\'est-à-dire qu\'il dépend directement du patriarche œcuménique de Constantinople.', 'Monastery of the Vlatades 09.jpg', 'Monastère des Vlatades'),
+        // prettier-ignore
+        p('Q1018764', 'Bains byzantins de Thessalonique', 'monument', ['monuments', 'history', 'photo'], 40.64003, 22.95346, 2, 'Les bains byzantins de Thessalonique (en grec moderne : Βυζαντινά Λουτρά Θεσσαλονίκης), situés rue Théotokopoulou, dans la ville haute de Thessalonique, constituent l\'exemple le mieux préservé de l\'architecture byzantine des bains publics en Grèce.', 'Βυζαντινά λουτρά Άνω Πόλης 1800.jpg', 'Bains byzantins de Thessalonique'),
+        // prettier-ignore
+        p('Q753756', 'Maison d\'Atatürk', 'museum', ['museums', 'history'], 40.63575, 22.95431, 2, 'La maison d\'Atatürk, devenue musée Atatürk (en grec moderne : Μουσείο Ατατούρκ) est la maison de naissance du chef d\'État turc Mustafa Kemal Atatürk (1881–1938). Elle est située à Thessalonique, en Grèce.', 'Maison natale d\'Atatürk.jpg', 'Maison d\'Atatürk'),
+        // prettier-ignore
+        p('Q643773', 'Musée juif de Thessalonique', 'museum', ['museums', 'history'], 40.63527, 22.9398, 2, 'Le musée juif de Thessalonique (grec moderne : Εβραϊκό Μουσείο Θεσσαλονίκης) (judéo-espagnol ou ladino : Museo Djidio De Salonik) est un musée de Thessalonique en Macédoine-Centrale en Grèce.', 'Jewish museum thessaloniki sign.jpg', 'Musée juif de Thessalonique'),
+        // prettier-ignore
+        p('Q3563158', 'Musée de la culture byzantine', 'museum', ['museums', 'history'], 40.6239, 22.955, 2, 'Le musée de la culture byzantine (en grec moderne : Μουσείο Βυζαντινού Πολιτισμού) est un musée inauguré en 1994 à Thessalonique, dans la périphérie de Macédoine-Centrale, en Grèce.', 'Museum of Byzantine Culture, Thessaloniki, Greece (9168128342).jpg', 'Musée de la culture byzantine'),
+        // prettier-ignore
+        p('Q2331186', 'Musée de la Photographie de Thessalonique', 'museum', ['museums', 'history'], 40.63333, 22.95, 2, 'Le musée de la Photographie de Thessalonique (en grec moderne : Μουσείο Φωτογραφίας Θεσσαλονίκης) est un musée consacré à la photographie dans la ville de Thessalonique, en Macédoine-Centrale, Grèce.', 'Biennale photo 09388.JPG', 'Musée de la Photographie de Thessalonique'),
+        // prettier-ignore
+        p('Q7968493', 'Musée de la guerre de Thessalonique', 'museum', ['museums', 'history'], 40.6243, 22.9596, 2, 'Le musée de la guerre de Thessalonique est l\'un des plus importants musées militaire grecs. Il est situé à Thessalonique, dans la périphérie (région administrative) de Macédoine centrale, et a été inauguré en 2000.', 'Entrée Musée de la Guerre 01384.JPG', 'Musée de la guerre de Thessalonique'),
+        // prettier-ignore
+        p('Q1572213', 'Heptapyrgion', 'monument', ['monuments', 'history', 'photo'], 40.644, 22.962, 2, 'L\'Heptapyrgion (en grec moderne : Επταπύργιο, littéralement « le fort à sept tours »), aussi connu sous le nom turc de Yedi Kule (même sens), est une forteresse byzantine et ottomane située à l\'extrémité nord-est de l\'acropole de Thessalonique.', 'Heptapyrgion of Thessaloniki.jpg', 'Heptapyrgion'),
+        // prettier-ignore
+        p('Q852960', 'Hammam Bey', 'monument', ['monuments', 'history', 'photo'], 40.6357, 22.9453, 2, 'Le hammam Bey (en grec moderne : Μπέη Χαμάμ), également connu sous l\'appellation Bains du Paradis, est un édifice de bains turcs situé le long de la rue Egnatía à Thessalonique, au sud-est de la Panagía Chalkéon.', 'Բեյ Համամ.jpg', 'Hammam Bey'),
+        // prettier-ignore
+        p('Q3556658', 'Musée d\'art contemporain de Thessalonique', 'museum', ['museums', 'art'], 40.62733, 22.95481, 2, 'Le musée d\'art contemporain de Thessalonique (en grec moderne : Μουσείο Σύγχρονης Τέχνης Θεσσαλονίκης), parfois abrégé « MOMus Contemporain », est un musée grec situé à Thessalonique.', 'Macedonian Museums-76-Maked Sygxronhs Texnhs Thess-334.jpg', 'Musée d\'art contemporain de Thessalonique'),
+        // prettier-ignore
+        p('Q247518', 'Musée d\'art moderne de Thessalonique', 'museum', ['museums', 'art'], 40.65815, 22.93178, 2, 'Le Musée d’art moderne de Thessalonique (en grec moderne : Μουσείο Μοντέρνας Τέχνης Θεσσαλονίκης), de son nom complet « MOMus – Musée d’art moderne – Collection Costakis », est un musée grec situé dans l\'agglomération de Thessalonique.', 'Macedonian Museums-81-Krat Sygxronhs Texnhs Thess-356.jpg', 'Musée d\'art moderne de Thessalonique'),
+        // prettier-ignore
+        p('Q1954602', 'Musée de la lutte pour la libération de la Macédoine', 'museum', ['museums', 'history'], 40.63083, 22.94375, 2, 'Le musée de la lutte pour la libération de la Macédoine (en grec moderne : Μουσείο Μακεδονικού Αγώνα) occupe un bâtiment néo-classique de Thessalonique conçu par le célèbre architecte Ernst Ziller et réalisé en 1893.', 'Museum of the Greek Struggle for Macedonia 1.jpg', 'Musée de la lutte pour la libération de la Macédoine'),
+        // prettier-ignore
+        p('Q15711710', 'Marché Modiano', 'market', ['markets', 'localFood'], 40.6349, 22.9418, 2, 'Le marché Modiano (grec moderne : Αγορά Μοδιάνο) ou la stoa Modiano (στοά Μοδιάνο) est un marché couvert situé à Thessalonique, en Grèce.', 'Αγορά Μοδιάνο Ανακαινισμένη.jpg', 'Marché Modiano'),
+        // prettier-ignore
+        p('Q20717313', 'Place Eleftherías', 'monument', ['monuments', 'history', 'photo'], 40.63389, 22.93806, 2, 'La place Eleftherías, en grec moderne : Πλατεία Ελευθερίας / Platía Eleftherías, en français : place de la Liberté, est une place centrale de Thessalonique, en Grèce.', '20160520 073 thessaloniki.jpg', 'Place Eleftherías (Thessalonique)'),
+        // prettier-ignore
+        p('Q3052315', 'Zeitenlik', 'monument', ['monuments', 'history', 'photo'], 40.65444, 22.93371, 2, 'Zeitenlik (grec moderne : Ζέιτενλικ ) est un cimetière militaire situé dans l\'agglomération de Thessalonique, en Grèce.', 'Graves Zeitenlik 2.jpg', 'Zeitenlik'),
+        // prettier-ignore
+        p('Q20089958', 'Villa Mordoch', 'monument', ['monuments', 'history', 'photo'], 40.59904, 22.95444, 2, 'La Villa Mordoch (en grec moderne : Βίλα Μορντόχ) est une villa historique de Thessalonique, en Grèce, située sur l\'avenue de la Reine Olga. Elle est érigée en 1905 par Xenophón Paionídis pour le compte de Seifoulah Pacha, général de l\'armée ottomane.', 'Villa Mordoch.jpg', 'Villa Mordoch'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('paphos');
+    return {
+      city: {
+        key: 'paphos',
+        name: 'Paphos',
+        aliases: ['paphos', 'pafos'],
+        center: { latitude: 34.767, longitude: 32.417 },
+        timezone: 'Asia/Nicosia',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2505824', 'Fort de Paphos', 'monument', ['monuments', 'history', 'photo'], 34.75367, 32.40964, 2, 'Le fort de Paphos, ou château de Paphos, est situé sur le bord du port de la cité de Paphos. Construit initialement par les Byzantins, il a ensuite été utilisé par les différents occupants convoitant l\'île de Chypre.', 'Fort pafos.jpg', 'Fort de Paphos'),
+        // prettier-ignore
+        p('Q1796353', 'Tombeaux des Rois', 'monument', ['monuments', 'history', 'photo'], 34.77611, 32.40472, 2, 'Le site archéologique des Tombeaux des Rois (grec moderne : Τάφοι των Βασιλέων, turc : Kral Mezarları) est un site archéologique situé à 2 km de Paphos, entre Ktima et Kato Paphos, à l\'ouest de l’île de Chypre.', 'Tombs of the Kings (Paphos).jpg', 'Tombeaux des Rois (Paphos)'),
+        // prettier-ignore
+        p('Q12065255', 'Parc archéologique de Paphos', 'park', ['nature', 'family'], 34.75567, 32.40417, 2, 'Le parc archéologique de Paphos est situé dans la ville de Paphos à l\'ouest de Chypre. Également désigné sous le nom de Kato Paphos, on y trouve les vestiges de l’ancienne Nea Paphos, dont la divinité principale était la déesse Aphrodite.', 'Archaeological Park Paphos Cyprus 13.jpg', 'Parc archéologique de Paphos'),
+        // prettier-ignore
+        p('Q2224564', 'Saránda Kolónes', 'monument', ['monuments', 'history', 'photo'], 34.75766, 32.40964, 2, 'Saránda Kolónes (en grec moderne : Κάστρο Σαράντα Κολώνες ou château des Quarante colonnes) est une ruine d\'une forteresse médiévale à l\'intérieur du parc archéologique de Paphos. Il est situé juste au nord du port de Paphos, sur l\'île de Chypre.', 'Plan of Saranda Kolones.jpg', 'Saránda Kolónes'),
+        // prettier-ignore
+        p('Q11739828', 'Áyios Neóphytos', 'church', ['monuments', 'history'], 34.84639, 32.44639, 2, 'Le monastère Áyios Neóphytos ou Áyios Neófytos ou Saint-Néophyte (grec moderne : Ιερά Μονή Αγίου Νεοφύτου) se trouve à 15 km à l\'ouest de Paphos sur l\'île de Chypre. Ce monastère en partie troglodyte et orné de fresques est l\'un des plus connus à Chypre.', 'Agios Neophytos Monastery Cyprus 01.jpg', 'Áyios Neóphytos (monastère)'),
+        // prettier-ignore
+        p('Q18922689', 'Phare de Paphos', 'monument', ['monuments', 'history', 'photo'], 34.7606, 32.4063, 2, 'Le phare de Paphos est un phare actif situé sur la pointe de Paphos dans le District de Paphos (République de Chypre) dans le sud de l\'île de Chypre.', 'Paphos Lighthouse2.JPG', 'Phare de Paphos'),
+        // prettier-ignore
+        p('Q5117006', 'Église de la Panagía Theosképasti', 'church', ['monuments', 'history'], 34.757, 32.4159, 2, 'L’église de Panagía Theosképasti est une église byzantine de l\'Église de Chypre située au centre de la ville de Paphos, à Chypre. Il fait partie d\'un secteur inscrit sur la liste du Patrimoine Mondial de l\'UNESCO en 1980.', 'Панагия Теоскепасти. 09.2013.JPG', 'Église de la Panagía Theosképasti'),
+        // prettier-ignore
+        p('Q3329448', 'Musée archéologique de Paphos', 'museum', ['museums', 'history'], 34.7716, 32.4302, 2, 'Le musée archéologique de Paphos est un musée situé à Paphos, à Chypre. Il est composé de 5 salles d\'exposition et contient des items depuis l\'époque chalcolithique jusqu\'au Moyen Âge.', 'Archäol. Museum Pafos.JPG', 'Musée archéologique de Paphos'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('antalya');
+    return {
+      city: {
+        key: 'antalya',
+        name: 'Antalya',
+        aliases: ['antalya'],
+        center: { latitude: 36.9, longitude: 30.6833 },
+        timezone: 'Europe/Istanbul',
+      },
+      places: [
+        // prettier-ignore
+        p('Q719815', 'Pergé', 'monument', ['monuments', 'history', 'photo'], 36.96159, 30.8543, 3, 'Pergé ou Perga est une cité antique, autrefois capitale de la Pamphylie, aujourd\'hui située en Turquie, à Aksu, 17 km à l’est d’Antalya.', 'Perge city overview.jpg', 'Pergé'),
+        // prettier-ignore
+        p('Q1283114', 'Porte d\'Hadrien', 'monument', ['monuments', 'history', 'photo'], 36.88531, 30.70835, 2, 'La Porte d\'Hadrien ou Üçkapılar (« Les Trois Portes » en turc) est un arc de triomphe situé à Antalya, dans le sud de la Turquie. Construite au nom de l\'empereur romain Hadrien (117-138) qui visita la ville en 130, elle est composée de trois portes cintrées.', 'Hadrian Kapısı (4).JPG', 'Porte d\'Hadrien (Antalya)'),
+        // prettier-ignore
+        p('Q843241', 'Musée d\'Antalya', 'museum', ['museums', 'history'], 36.8856, 30.6797, 2, 'Le musée d\' Antalya ou musée archéologique d\'Antalya ( turc : Antalya Müzesi ) est l\'un des plus grands musées de Turquie, situé à Konyaalti, Antalya . Il couvre une superficie de 7 000 m2 et 5000 œuvres d\'art y sont exposées.', 'Turkey-2622 (2216327975).jpg', 'Musée d\'Antalya'),
+        // prettier-ignore
+        p('Q1589488', 'Mosquée Tekeli Mehmet Pacha', 'church', ['monuments', 'history'], 36.88649, 30.7058, 2, 'La mosquée Tekeli Mehmet Paşa est une des plus grandes mosquées ottomanes d\'Antalya, en Turquie. Elle fut construite au XVIIIe siècle dans la province de Kalekapisi.', 'Tekeli Mehmet Paşa Mosque 01.jpg', 'Mosquée Tekeli Mehmet Pacha'),
+        // prettier-ignore
+        p('Q218118', 'Tour d\'Hidirlik', 'monument', ['monuments', 'history', 'photo'], 36.88139, 30.70361, 2, 'La tour d\'Hidirlik est une tour située dans la ville d\'Antalya, près du Karaalioğlu Park, dans le sud de la Turquie. On pense que l\'Empire romain, alors au pouvoir, l\'a fait construire au IIe siècle de notre ère selon un plan carré.', 'Hıdırlık Kulesi.JPG', 'Tour d\'Hidirlik'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('sofia');
+    return {
+      city: {
+        key: 'sofia',
+        name: 'Sofia',
+        aliases: ['sofia'],
+        center: { latitude: 42.6972, longitude: 23.3167 },
+        timezone: 'Europe/Sofia',
+      },
+      places: [
+        // prettier-ignore
+        p('Q43282', 'Cathédrale Saint-Alexandre-Nevski de Sofia', 'church', ['monuments', 'history'], 42.6958, 23.333, 3, 'La cathédrale Saint-Alexandre-Nevski (en bulgare : Храм-паметник „Свети Александър Невски“, translittération internationale Hram-pametnik "Sveti Aleksandăr Nevski", littéralement « temple-monument Saint-Alexandre-Nevski ») est une cathédrale orthodoxe de…', 'Catedral de Alejandro Nevski -- 2019 -- Sofía, Bulgaria.jpg', 'Cathédrale Saint-Alexandre-Nevski de Sofia'),
+        // prettier-ignore
+        p('Q790052', 'Mosquée Bania Bachi', 'church', ['monuments', 'history'], 42.6995, 23.3226, 3, 'La mosquée Bania Bachi (en bulgare : Баня баши джамия Banya bashi dzhamiya ; en turc: Banya Başı Camii) est une mosquée bulgare se trouvant à Sofia. C\'est l\'une des plus anciennes mosquées d\'Europe, elle a été construite en 1567.', '05158-Banyabaşı Mosque, Sofia (8269331286).jpg', 'Mosquée Bania Bachi'),
+        // prettier-ignore
+        p('Q602853', 'Basilique Sainte-Sophie de Sofia', 'church', ['monuments', 'history'], 42.69651, 23.33142, 2, 'La basilique Sainte-Sophie (en bulgare : Базилика Света София) est la plus ancienne église orthodoxe de Sofia, en Bulgarie.', 'Basilica of Hagia Sofia, Bulgaria.jpg', 'Basilique Sainte-Sophie de Sofia'),
+        // prettier-ignore
+        p('Q1497827', 'Musée archéologique national', 'museum', ['museums', 'history'], 42.69633, 23.32456, 2, 'Le Musée national d\'archéologie de Bulgarie (en bulgare : Национален археологически музей, translittération scientifique internationale : Nacionalen arheologičeski muzej) est un musée situé à Sofia, en Bulgarie.', 'Sofia Archaeological museum.jpg', 'Musée archéologique national (Bulgarie)'),
+        // prettier-ignore
+        p('Q520753', 'Cathédrale Sainte-Nédélia de Sofia', 'church', ['monuments', 'history'], 42.69678, 23.32156, 2, 'La cathédrale Sainte-Nédélia (en bulgare : Света Неделя) de Sofia est une des cathédrales de l’Église orthodoxe bulgare, placée sous l’autorité directe de l’évêché de Sofia.', 'StNedelyaChurch Sofia.jpg', 'Cathédrale Sainte-Nédélia de Sofia'),
+        // prettier-ignore
+        p('Q1968325', 'Musée national d\'histoire', 'museum', ['museums', 'history'], 42.65528, 23.27083, 2, 'Le Musée national d\'histoire de Bulgarie est situé dans le quartier de Bojana du district de Vitocha à Sofia. C\'est le plus grand musée de Bulgarie.', 'Sofia - National Museum of History.jpg', 'Musée national d\'histoire (Bulgarie)'),
+        // prettier-ignore
+        p('Q1858012', 'Théâtre national Ivan-Vazov', 'monument', ['localCulture', 'monuments'], 42.69417, 23.32656, 2, 'Le Théâtre national Ivan-Vazov (en bulgare : Народен театър „Иван Вазов“, Naroden teatar “Ivan Vazov”) est un théâtre de la capitale bulgare Sofia. Il porte le nom de l\'écrivain Ivan Vazov.', 'National-theatre-Bulgaria 2022.jpg', 'Théâtre national Ivan-Vazov'),
+        // prettier-ignore
+        p('Q942127', 'Synagogue de Sofia', 'church', ['monuments', 'history'], 42.70028, 23.32101, 2, 'La synagogue de Sofia (bulgare : Софийска синагога, Sofiyska sinagoga) est la plus grande synagogue d\'Europe du Sud-est et la troisième plus grande d\'Europe. C\'est une des deux synagogues encore actives de toute la Bulgarie (avec celle de Plovdiv).', 'Sofia Synagogue 11c.jpg', 'Synagogue de Sofia'),
+        // prettier-ignore
+        p('Q2991178', 'Galerie nationale des beaux-arts', 'museum', ['museums', 'art'], 42.69633, 23.32456, 2, 'La Galerie nationale des beaux-arts de Sofia est le plus grand et le plus riche musée de Bulgarie. Il offre un panorama de l\'art bulgare moderne.', 'Royal Palace Sofia.jpg', 'Galerie nationale des beaux-arts (Sofia)'),
+        // prettier-ignore
+        p('Q2598073', 'Rotonde Saint-Georges de Sofia', 'church', ['monuments', 'history'], 42.69686, 23.32286, 2, 'La rotonde Saint-Georges est le plus ancien bâtiment préservé de Sofia. Elle date du début du IVe siècle.', 'Sofia, winter (Church of St. George, built by the Romans in the 4th century) - panoramio.jpg', 'Rotonde Saint-Georges de Sofia'),
+        // prettier-ignore
+        p('Q3269914', 'Palais national de la culture', 'monument', ['monuments', 'history', 'photo'], 42.68472, 23.31889, 2, 'Le palais national de la culture (bulgare : Национален дворец на културата), aussi connu sous ses initiales NDK (bulgare : НДК), est un palais des congrès situé dans le centre de Sofia, la capitale de la Bulgarie.', 'National Palace of Culture (23997858848).jpg', 'Palais national de la culture'),
+        // prettier-ignore
+        p('Q1138538', 'Pont aux Lions de Sofia', 'monument', ['monuments', 'history', 'photo'], 42.7049, 23.32385, 2, 'Le pont aux Lions (bulgare :; Lavov most) est un pont sur la rivière Vladaya dans le centre de Sofia, la capitale de la Bulgarie, construit en 1889 -1891 par l’architecte tchèque Václav Prošek, son frère Jozef et ses cousins Bohdan et Jiří.', 'Lavov most view 123.JPG', 'Pont aux Lions de Sofia'),
+        // prettier-ignore
+        p('Q358267', 'Pont aux Aigles', 'monument', ['monuments', 'history', 'photo'], 42.69056, 23.3375, 2, 'Le pont aux Aigles (bulgare : Орлов мост, Orlov most) est un pont sur la rivière Perlovska à Sofia, capitale de la Bulgarie, orné de quatre sculptures d’aigles protecteurs.', 'Adlerbrücke Sofia c 014.JPG', 'Pont aux Aigles'),
+        // prettier-ignore
+        p('Q190435', 'Bain minéral central de Sofia', 'monument', ['monuments', 'history', 'photo'], 42.69937, 23.32368, 2, 'Le bâtiment de l\'ancien bain minéral central de Sofia (en bulgare : Централна минерална баня) est un bain public et un établissement thermal situé dans le centre de Sofia, la capitale de la Bulgarie.', 'Sofia bathroom.jpg', 'Bain minéral central de Sofia'),
+        // prettier-ignore
+        p('Q1066518', 'Musée national d\'histoire militaire', 'museum', ['museums', 'history'], 42.68763, 23.3507, 2, 'Le musée national d\'histoire militaire (bulgare : национален военноисторически музей) est un musée situé dans le centre de Sofia, la capitale de la Bulgarie. Dépendant du ministère de la Défense, il est situé à côté de l\'académie militaire Georgi Rakovski.', 'National Museum of Military History, Bulgaria, Sofia 2012 PD 039.jpg', 'Musée national d\'histoire militaire (Sofia)'),
+        // prettier-ignore
+        p('Q6974486', 'Musée national d\'histoire naturelle de Bulgarie', 'museum', ['museums', 'history'], 42.69633, 23.32456, 2, 'Le Musée national d\'histoire naturelle (en bulgare : Национален природонаучен музей, Natsionalen prirodonauchen muzey, abrégé НПМ, NMNHS) est le musée de rang national de la Bulgarie dans le domaine de l\'histoire naturelle.', 'Natural-history-sofia-ifb.JPG', 'Musée national d\'histoire naturelle de Bulgarie'),
+        // prettier-ignore
+        p('Q2915220', 'Théâtre national d\'opéra et de ballet de Sofia', 'monument', ['localCulture', 'monuments'], 42.6975, 23.3305, 2, 'Le Théâtre national d\'opéra et de ballet de Sofia (en bulgare : Национална опера и балет) est une institution bulgare pour les représentations d\'opéra et de ballet dans la capitale bulgare Sofia.', 'National Opera Sofia 2009 20090406 003.JPG', 'Théâtre national d\'opéra et de ballet de Sofia'),
+        // prettier-ignore
+        p('Q3400970', 'Cimetière central de Sofia', 'monument', ['monuments', 'history', 'photo'], 42.71637, 23.33301, 2, 'Le cimetière central de Sofia (bulgare : Централни софийски гробища, Tsentralni sofiyski grobishta), aussi dénommé cimetière d\'Orlandovtsi (« Орландовци »), est le cimetière principal de Sofia, la capitale de la Bulgarie.', 'Central-cemetry-park-Sofia.jpg', 'Cimetière central de Sofia'),
+        // prettier-ignore
+        p('Q6489272', 'Largo', 'monument', ['monuments', 'history', 'photo'], 42.6976, 23.32334, 2, 'Le Largo de Sofia (bulgare : Ларго, forme définie Ларгото, Largoto) est un ensemble architectural situé à Sofia, capitale de la Bulgarie, construit dans les années 1950 et représentatif du classicisme stalinien.', 'Independence square, Sofia at night PD 2012 3.JPG', 'Largo (Sofia)'),
+        // prettier-ignore
+        p('Q3137068', 'Mausolée de Battenberg', 'monument', ['monuments', 'history', 'photo'], 42.6915, 23.33244, 2, 'La tombe mausolée d\'Alexandre Ier de Battenberg (bulgare : Гробница паметник „Александър І Батенберг“, Grobnitsa pametnik „Aleksandar І Batenberg“), ou mausolée de Battenberg (Мавзолей на Батенберг, Mavzoley na Batenberg) à Sofia en Bulgarie, est un…', 'Battenberg Mausoleum Sofia 7.jpg', 'Mausolée de Battenberg'),
+        // prettier-ignore
+        p('Q190675', 'Marché central de Sofia', 'market', ['markets', 'localFood'], 42.7, 23.32167, 2, 'Le marché central de Sofia (en bulgare : Централни софийски хали, Tsentralni sofiyski hali), connu sous le nom de marché central (Халите, Halite) est un marché couvert situé sur le boulevard Marie Louise, dans le centre-ville de Sofia, capitale de la…', 'CentralMarketHall-Sofia-C.jpg', 'Marché central de Sofia'),
+        // prettier-ignore
+        p('Q7937209', 'Boulevard Vitocha', 'neighborhood', ['photo', 'shopping'], 42.69133, 23.31966, 2, 'Le Boulevard Vitocha est l\'une des rues les plus importantes du centre de la capitale bulgare Sofia. Elle doit son nom aux montagnes Vitocha, visibles à tout moment depuis la rue.', '20140615 Sofia 002.jpg', 'Boulevard Vitocha'),
+        // prettier-ignore
+        p('Q980970', 'Amphithéâtre de Serdica', 'monument', ['monuments', 'history', 'photo'], 42.69722, 23.32833, 2, 'L\'amphithéâtre de Serdica (amphiteatrum serdicense, (bg) Амфитеатър на Сердика, Amfiteatar na Serdika) est un amphithéâtre romain. Il tire son nom de la ville d\'Ulpia Serdica, qui est l\'ancienne ville de Sofia, capitale de la Bulgarie.', 'Amphitheatre of Serdica - General view.jpg', 'Amphithéâtre de Serdica'),
+        // prettier-ignore
+        p('Q4306473', 'Musée d\'Art Socialiste', 'museum', ['museums', 'art'], 42.66605, 23.35783, 2, 'Le musée d\'Art socialiste, situé à Sofia, est un musée d\'art qui couvre l\'histoire de la période communiste en Bulgarie.', 'Museum of Sozart 5.jpg', 'Musée d\'Art Socialiste'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('bucharest');
+    return {
+      city: {
+        key: 'bucharest',
+        name: 'Bucarest',
+        aliases: ['bucarest', 'bucharest', 'bucuresti'],
+        center: { latitude: 44.4134, longitude: 26.0978 },
+        timezone: 'Europe/Bucharest',
+      },
+      places: [
+        // prettier-ignore
+        p('Q164150', 'Palais du Parlement', 'monument', ['monuments', 'history', 'photo'], 44.4275, 26.0875, 3, 'Le palais du Parlement (en roumain : Palatul Parlamentului) situé à Bucarest en Roumanie, est un gratte-ciel stalinien (par son style socréal, non par l\'époque de sa construction) qui abrite le Parlement roumain composé de la Chambre des députés et du Sénat.', 'Avenida de la Unión, Bucarest, Rumanía, 2016-05-29, DD 57.jpg', 'Palais du Parlement (Bucarest)'),
+        // prettier-ignore
+        p('Q1428093', 'Cathédrale du salut de la nation roumaine de Bucarest', 'church', ['monuments', 'history'], 44.42611, 26.08222, 3, 'La cathédrale du salut de la nation roumaine (en roumain : Catedrala Mântuirii Neamului Românesc) est un édifice religieux de style néo-byzantin situé à Bucarest, en Roumanie et rattaché à l\'Église orthodoxe roumaine.', 'Catedrala Mântuirii Neamului (Aprilie 2025).jpg', 'Cathédrale du salut de la nation roumaine de Bucarest'),
+        // prettier-ignore
+        p('Q755457', 'Athénée roumain', 'monument', ['localCulture', 'monuments'], 44.4413, 26.0973, 3, 'L\'Athénée roumain (en roumain : Ateneul Român) est une salle de concert située dans le centre-ville historique de Bucarest, sur la Calea Victoriei et la Place Georges Enesco. L\'Athénée roumain fut inauguré en 1889.', 'AteneulRoman.jpg', 'Athénée roumain'),
+        // prettier-ignore
+        p('Q638278', 'Arc de triomphe', 'monument', ['monuments', 'history', 'photo'], 44.46728, 26.07836, 2, 'L\'Arc de triomphe (en roumain, Arcul de Triumf) est un monument situé dans la ville de Bucarest, capitale de la Roumanie.', 'Nicolae Ionescu - Pretzel vendors in uniform in front of the Triumph Arch.jpg', 'Arc de triomphe (Bucarest)'),
+        // prettier-ignore
+        p('Q1319192', 'Musée national d\'Art de Roumanie', 'museum', ['museums', 'art'], 44.43978, 26.09598, 2, 'Le musée national d\'Art de Roumanie (en roumain : Muzeul Național de Artă al României) est le plus important musée d\'art de Roumanie.', null, 'Musée national d\'Art de Roumanie'),
+        // prettier-ignore
+        p('Q2074133', 'Parc Herăstrău', 'park', ['nature', 'family'], 44.47921, 26.08169, 2, 'Le parc Herăstrău (en roumain : Parcul Herăstrău) est un parc public de la ville de Bucarest, capitale de la Roumanie.', 'Aleea Michael Jackson, Parcul Herăstrău - Toamnă.jpg', 'Parc Herăstrău'),
+        // prettier-ignore
+        p('Q1514860', 'Cathédrale patriarcale de Bucarest', 'church', ['monuments', 'history'], 44.42459, 26.09782, 2, 'La Cathédrale patriarcale de Bucarest (roumain : Catedrala Patriarhală din București), nommée aussi Cathédrale des Saints Constantin et Hélène, est une cathédrale à Bucarest.', 'Catedrala Patriarhală 2009.jpg', 'Cathédrale patriarcale de Bucarest'),
+        // prettier-ignore
+        p('Q623662', 'Musée du Paysan roumain', 'museum', ['museums', 'history'], 44.45438, 26.08368, 2, 'Le musée du Paysan roumain (en roumain Muzeul Țăranului Român) a été fondé en 1990 à Bucarest pour sauvegarder le patrimoine matériel et immatériel des arts et traditions populaires rurales roumaines, avant que les suites de l\'ouverture du rideau de fer,…', 'Exterior of the Museum of the Romanian Peasant in Bucharest.jpg', 'Musée du Paysan roumain'),
+        // prettier-ignore
+        p('Q2933758', 'Avenue de la Victoire', 'neighborhood', ['photo', 'shopping'], 44.44286, 26.09347, 2, 'L\'avenue de la Victoire (en roumain : Calea Victoriei) est une avenue du centre de Bucarest, en Roumanie.', 'Hotel Continental - Calea Victoriei.jpg', 'Avenue de la Victoire (Bucarest)'),
+        // prettier-ignore
+        p('Q1855757', 'Curtea Veche', 'monument', ['monuments', 'history', 'photo'], 44.42996, 26.10115, 2, 'Curtea Veche (la Vieille Cour princière) est la cour de l\'ancienne résidence princière. Elle se situe dans le centre (Strada Franceză, Secteur 1) de Bucarest (Roumanie).', 'Curtea Veche Bucuresti.jpg', 'Curtea Veche'),
+        // prettier-ignore
+        p('Q179283', 'Musée national d\'histoire de Roumanie', 'museum', ['museums', 'history'], 44.43153, 26.09723, 2, 'Le musée national d\'histoire de Roumanie (en roumain: Muzeul Național de Istorie a României) est un musée d\'histoire situé sur la Calea Victoriei à Bucarest, en Roumanie.', 'Museo Nacional de Historia de Rumanía, Bucarest, Rumanía, 2016-05-29, DD 63.jpg', 'Musée national d\'histoire de Roumanie'),
+        // prettier-ignore
+        p('Q5010221', 'Palais CEC', 'monument', ['monuments', 'history', 'photo'], 44.432, 26.0965, 2, 'Le Palais de la Caisse des dépôts, des consignations et d\'épargne (en roumain : Palatul Casei de Depuneri, Consemnațiuni și Economie), généralement connu sous le nom de Palais CEC (en roumain : Palatul CEC) d\'après le nom ultérieur de l\'institution est un…', 'ROM București, Calea Victoriei 0008.jpg', 'Palais CEC'),
+        // prettier-ignore
+        p('Q733838', 'Palais Cotroceni', 'monument', ['monuments', 'history', 'photo'], 44.43411, 26.06167, 2, 'Le palais Cotroceni (en roumain : Palatul Cotroceni) est la résidence officielle du président de la Roumanie depuis 1991, situé à Bucarest, capitale de la Roumanie. Édifié en 1888, le palais abrite également un musée.', 'Cotroceni Palace Garden - Bucharest 07.jpg', 'Palais Cotroceni'),
+        // prettier-ignore
+        p('Q1956214', 'Musée du Village roumain', 'museum', ['museums', 'history'], 44.47336, 26.07656, 2, 'Le musée du Village roumain (en roumain : Muzeul Național al Satului) est un écomusée en plein air qui retrace la vie rurale et les traditions paysannes de Roumanie. Il est situé à Bucarest.', 'Bucharest-Village Museum-House.jpg', 'Musée du Village roumain'),
+        // prettier-ignore
+        p('Q1163508', 'Opéra national de Bucarest', 'monument', ['localCulture', 'monuments'], 44.43586, 26.07941, 2, 'L\'opéra national de Bucarest (en roumain : Opera Națională București), est un des quatre opéras nationaux de Roumanie. Il est le plus grand théâtre lyrique dans le pays.', 'Sony Xperia Z2 5 (1) (14684415086).jpg', 'Opéra national de Bucarest'),
+        // prettier-ignore
+        p('Q1850614', 'Place de l\'Université', 'monument', ['monuments', 'history', 'photo'], 44.43555, 26.10235, 2, 'La place de l\'Université (en roumain : Piața Universității) est une place située dans le centre-ville de Bucarest.', 'Bucuresti, Romania, Piata Universitatii, BCR, B-II-m-A-18675, (Dec. 2013) (3).JPG', 'Place de l\'Université (Bucarest)'),
+        // prettier-ignore
+        p('Q1827587', 'Strada Lipscani', 'neighborhood', ['photo', 'shopping'], 44.43183, 26.10165, 2, 'La rue Lipscani (en roumain : Strada Lipscani) est une artère historique roumaine du vieux Bucarest.', 'Lipscani Street.jpg', 'Strada Lipscani'),
+        // prettier-ignore
+        p('Q3119683', 'Église du monastère Stavropoleos', 'church', ['monuments', 'history'], 44.43174, 26.09879, 2, 'L\'église du monastère Stavropoleos, située à Strada Stavropoleos à Bucarest, est une église orthodoxe, construite selon le style Brâncovenesc. Les saints-patrons sont les archanges Michael et Gabriel.', '4, Strada Stavropoleos, Bucharest (Romania).jpg', 'Église du monastère Stavropoleos'),
+        // prettier-ignore
+        p('Q592204', 'Cimetière Bellu', 'monument', ['monuments', 'history', 'photo'], 44.4028, 26.1, 2, 'Le cimetière Bellu est un des deux plus célèbres cimetières de Roumanie. L\'autre est le « joyeux cimetière de Sapânza » dans le nord du pays.', 'Eminescu grave.jpg', 'Cimetière Bellu'),
+        // prettier-ignore
+        p('Q3390456', 'Place de la Révolution', 'monument', ['monuments', 'history', 'photo'], 44.43873, 26.0975, 2, 'La place de la Révolution (en roumain : Piața Revoluției), est une place située dans le centre-ville de Bucarest.', 'Biblioteca Nationala Universitara.jpg', 'Place de la Révolution (Bucarest)'),
+        // prettier-ignore
+        p('Q2616933', 'Jardin botanique de Bucarest', 'park', ['nature', 'family'], 44.438, 26.066, 2, 'Le Jardin botanique de Bucarest est un établissement universitaire dépendant du ministère roumain de la Recherche et de l\'Enseignement supérieur. Sur 17,5 hectares, il comprend 4 000 m2 de serres et expose plus de 10 000 espèces de végétaux.', 'Liriodendron-tulipifera.jpg', 'Jardin botanique de Bucarest'),
+        // prettier-ignore
+        p('Q959632', 'Parc Cișmigiu', 'park', ['nature', 'family'], 44.437, 26.09073, 2, 'Le parc Cișmigiu est le plus ancien et le plus central jardin public de Bucarest. Il a été inauguré en 1860.', 'Cismigiu-Garden-Bucharest-3.jpg', 'Parc Cișmigiu'),
+        // prettier-ignore
+        p('Q950735', 'Place de l\'Union', 'monument', ['monuments', 'history', 'photo'], 44.428, 26.10217, 2, 'La place de l\'Union ou de l\'Unification est une place du centre de Bucarest en Roumanie.', 'Piata Unirii - Bucuresti.jpg', 'Place de l\'Union (Bucarest)'),
+        // prettier-ignore
+        p('Q3394199', 'Église Crețulescu', 'church', ['monuments', 'history'], 44.43809, 26.09664, 2, 'L\'église Crețulescu ou église Kretzulescu (en roumain : Biserica Kretzulescu ou Biserica Crețulescu) est une église orthodoxe du centre de Bucarest, en Roumanie.', 'Iglesia Kretzulescu, Bucarest, Rumanía, 2016-05-29, DD 68.jpg', 'Église Crețulescu'),
+        // prettier-ignore
+        p('Q631967', 'Boulevard de l\'Union', 'neighborhood', ['photo', 'shopping'], 44.42643, 26.10896, 2, 'Le boulevard de l\'Union ou de l\'Unification (en roumain, Bulevardul Unirii — initialement nommé Bulevardul Victoriei Socialismului soit « Boulevard de la Victoire du Socialisme »), est une artère majeure du centre de Bucarest, équivalent de la…', 'Palace balcany Unirii view.jpg', 'Boulevard de l\'Union (Bucarest)'),
+        // prettier-ignore
+        p('Q4540126', 'Palais Cantacuzène', 'monument', ['monuments', 'history', 'photo'], 44.44874, 26.08842, 2, 'Le palais Cantacuzène (Palatul Cantacuzino, en roumain) est un édifice palatial roumain construit en 1902, situé à Bucarest sur la Calea Victoriei.', 'Muzeul Naţional George Enescu - panoramio (1).jpg', 'Palais Cantacuzène'),
+        // prettier-ignore
+        p('Q2052075', 'Parc Carol', 'park', ['nature', 'family'], 44.41129, 26.09675, 2, 'Le parc Carol (en roumain, Parcul Carol I) est un parc urbain de la ville de Bucarest, en Roumanie.', 'Fantana cantacuzino.JPG', 'Parc Carol'),
+        // prettier-ignore
+        p('Q2887525', 'Place de la Victoire', 'monument', ['monuments', 'history', 'photo'], 44.45291, 26.08582, 2, 'La place de la Victoire (en roumain : Piața Victoriei) est une place de Bucarest, capitale de la Roumanie.', 'Bucharest - Piata Victoriei from 5th floor balcony 01.jpg', 'Place de la Victoire (Bucarest)'),
+        // prettier-ignore
+        p('Q2778310', 'Synagogue chorale de Bucarest', 'church', ['monuments', 'history'], 44.43106, 26.10667, 2, 'La synagogue chorale de Bucarest (en roumain : Templul Coral), située 9 strada Sf. Vineri (vendredi Saint), sector 3 (Bucarest), est la plus grande synagogue de Bucarest, en Roumanie. Construite en 1864-1866, elle a été rénovée en 1932 et 1945.', 'Bucharest - בית הכנסת הכוראלי של בוקרשט (28257630823).jpg', 'Synagogue chorale de Bucarest'),
+        // prettier-ignore
+        p('Q2916042', 'Grande synagogue de Bucarest', 'church', ['monuments', 'history'], 44.42952, 26.10861, 2, 'La Grande Synagogue de Bucarest, est une synagogue de Roumanie. Elle est érigée en 1845 par des Juifs d\'origine polonaise. Elle est rénovée successivement en 1865, 1903, 1909 puis en 1936 dans le style Rococo.', 'Sinagoga Mare, Bucureşti 01.JPG', 'Grande synagogue de Bucarest'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('belgrade');
+    return {
+      city: {
+        key: 'belgrade',
+        name: 'Belgrade',
+        aliases: ['belgrade', 'beograd'],
+        center: { latitude: 44.82, longitude: 20.46 },
+        timezone: 'Europe/Belgrade',
+      },
+      places: [
+        // prettier-ignore
+        p('Q330385', 'Église Saint-Sava de Belgrade', 'church', ['monuments', 'history'], 44.79808, 20.46855, 3, 'L\'église Saint-Sava de Belgrade (en serbe cyrillique : Храм Светог Саве у Београду ; en serbe latin : Hram Svetog Save u Beogradu) est une basilique orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité de Vračar.', 'Church of Saint Sava 4.jpg', 'Église Saint-Sava de Belgrade'),
+        // prettier-ignore
+        p('Q189419', 'Zemun', 'neighborhood', ['photo', 'shopping'], 44.8431, 20.4011, 3, 'Zemun (en serbe cyrillique : Земун) est une municipalité de Serbie située sur le territoire de la ville de Belgrade. Elle fait partie des 10 municipalités urbaines de la ville de Belgrade proprement dite.', 'Zemun View 3.JPG', 'Zemun'),
+        // prettier-ignore
+        p('Q1409017', 'Forteresse de Belgrade', 'monument', ['monuments', 'history', 'photo'], 44.82332, 20.45064, 3, 'La forteresse de Belgrade (en serbe : Beogradska tvrđava, en serbe en écriture cyrillique : Београдска тврђава) est située dans le parc de Kalemegdan à Belgrade, la capitale de la Serbie.', null, 'Forteresse de Belgrade'),
+        // prettier-ignore
+        p('Q1277393', 'Musée national de Serbie', 'museum', ['museums', 'history'], 44.81662, 20.45987, 3, 'Le musée national de Serbie (en serbe cyrillique : Народни музеј Србије ; en serbe latin : Narodni Muzej Srbije) est un musée de Belgrade, la capitale de la Serbie. Il a été créé en 1844.', 'National Museum of Serbia (DSC04612).jpg', 'Musée national de Serbie'),
+        // prettier-ignore
+        p('Q599868', 'Kalemegdan', 'park', ['nature', 'family'], 44.82442, 20.45046, 2, 'Kalemegdan (en serbe cyrillique : Калемегдан) est un quartier et le plus grand parc de Belgrade, la capitale de la Serbie. Situé dans la municipalité urbaine de Stari grad, il domine le confluent de la Save et du Danube.', 'Kalemegdan 09 park.jpg', 'Kalemegdan'),
+        // prettier-ignore
+        p('Q804208', 'Mosquée Bajrakli de Belgrade', 'church', ['monuments', 'history'], 44.82202, 20.45734, 2, 'La mosquée Bajrakli de Belgrade (en serbe cyrillique : Бајракли џамија у Београду ; en serbe latin : Bajrakli džamija u Beogradu), également connue sous le nom de Bayrakli, est une mosquée de Belgrade, la capitale de la Serbie.', 'Bajrakli džamija.jpg', 'Mosquée Bajrakli de Belgrade'),
+        // prettier-ignore
+        p('Q613201', 'Musée Nikola-Tesla', 'museum', ['museums', 'history'], 44.8051, 20.4707, 2, 'Le Musée Nikola-Tesla (en serbe cyrillique : Музеј Николе Тесле ; en serbe latin : Muzej Nikole Tesle) est un musée de Belgrade, la capitale de la Serbie. Consacré à l\'inventeur et ingénieur d\'origine serbe Nikola Tesla (1856-1943), il a été créé en 1952.', 'Museum of Nikola Tesla, Belgrade, Serbia-cropped.JPG', 'Musée Nikola-Tesla'),
+        // prettier-ignore
+        p('Q1254795', 'Église Saint-Marc de Belgrade', 'church', ['monuments', 'history'], 44.81018, 20.46859, 2, 'L\'église Saint-Marc de Belgrade (en serbe cyrillique : Црква Светог Марка у Београду ; en serbe latin : Crkva Svetog Marka u Beogradu) est une église orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité de Palilula.', 'Saint Mark church (DSC04685).jpg', 'Église Saint-Marc de Belgrade'),
+        // prettier-ignore
+        p('Q2321302', 'Ada Ciganlija', 'park', ['nature', 'family'], 44.78333, 20.4, 2, 'Ada Ciganlija (en serbe cyrillique : Ада Циганлија) est une île de Serbie située sur la Save et un quartier de Belgrade situé dans la municipalité de Čukarica.', 'Belgrade iz balona.jpg', 'Ada Ciganlija'),
+        // prettier-ignore
+        p('Q1265998', 'Cathédrale Saint-Michel de Belgrade', 'church', ['monuments', 'history'], 44.81807, 20.45225, 2, 'La cathédrale Saint-Michel de Belgrade (en serbe cyrillique : Саборна Црква Св. Архангела Михаила ; en serbe latin : Saborna crkva Sv.', 'Саборна црква у Београду DSC 0017 Saborna crkva.jpg', 'Cathédrale Saint-Michel de Belgrade'),
+        // prettier-ignore
+        p('Q1420986', 'Knez Mihailova', 'neighborhood', ['photo', 'shopping'], 44.81778, 20.45694, 2, 'Ulica Knez Mihailova ou rue du Prince Michel (en serbe cyrillique Улица Кнез Михаилова, est la principale rue piétonne de la ville de Belgrade, la capitale de la Serbie. Elle est située dans la municipalité de Stari grad.', 'Кнез Михаилова улица.jpg', 'Knez Mihailova'),
+        // prettier-ignore
+        p('Q1290510', 'Musée d\'Art contemporain de Belgrade', 'museum', ['museums', 'art'], 44.81944, 20.44222, 2, 'Le musée d\'Art contemporain de Belgrade (en serbe Музеј савремене уметности у Београду et Muzej savremene umetnosti u Beogradu ou MSU, en anglais Museum of Contemporary Art of Belgrade ou MoCAB) est un musée de Belgrade, la capitale de la Serbie.', 'Muzej savremene umetnosti logo.png', 'Musée d\'Art contemporain de Belgrade'),
+        // prettier-ignore
+        p('Q2338290', 'Musée d\'histoire de la Yougoslavie', 'museum', ['museums', 'history'], 44.78667, 20.45167, 2, 'Le musée de la Yougoslavie (en serbe cyrillique : Музеј Југославије ; en serbe latin : Muzej Jugoslavije) a été créé en 1996 à la suite d\'une décision du gouvernement de la république fédérale de Yougoslavie réunissant en une même entité le Centre mémoriel…', 'Museum of Yugoslavia.jpg', 'Musée d\'histoire de la Yougoslavie'),
+        // prettier-ignore
+        p('Q1281959', 'Musée militaire de Belgrade', 'museum', ['museums', 'history'], 44.82194, 20.45, 2, 'Le musée militaire de Belgrade (en serbe cyrillique Војни музеј Београд et en serbe latin Vojni muzej Belgrad) est un musée de Belgrade, la capitale de la Serbie.', 'Belgrade Military Museum.jpg', 'Musée militaire de Belgrade'),
+        // prettier-ignore
+        p('Q1264635', 'Skadarlija', 'neighborhood', ['photo', 'shopping'], 44.8178, 20.4643, 2, 'Skadarlija (en serbe cyrillique : Скадарлија), est une rue et un quartier de Belgrade, la capitale de la Serbie. Skadarlija est située dans la municipalité urbaine de Stari grad. En 2002, le quartier comptait 5 942 habitants.', 'Skadarlija Belgrade.jpg', 'Skadarlija'),
+        // prettier-ignore
+        p('Q585938', 'Slavija', 'monument', ['monuments', 'history', 'photo'], 44.8025, 20.4664, 2, 'Slavija (en serbe cyrillique : Славија) est une place et quartier de Belgrade, la capitale de la Serbie, situés en partie dans la municipalité de Vračar et en partie dans la municipalité de Savski venac.', 'Slavija-Beograd-trg Dimitrija Tucovica.jpg', 'Slavija (Belgrade)'),
+        // prettier-ignore
+        p('Q1291533', 'Musée ethnographique de Belgrade', 'museum', ['museums', 'history'], 44.8198, 20.45643, 2, 'Le musée ethnographique de Belgrade (en serbe cyrillique : Етнографски музеј у Београду ; en serbe latin : Etnografski muzej u Beogradu) est une institution culturelle située à Belgrade, la capitale de la Serbie.', 'Musée ethnographique de Belgrade.jpg', 'Musée ethnographique de Belgrade'),
+        // prettier-ignore
+        p('Q948346', 'Terazije', 'monument', ['monuments', 'history', 'photo'], 44.81361, 20.46111, 2, 'Terazije (en serbe cyrillique : Теразије) est une place et un quartier du centre de Belgrade, la capitale de la Serbie. Ils sont situés dans la municipalité de Stari grad.', 'Bělehrad, Terazije, křižovatka.jpg', 'Terazije'),
+        // prettier-ignore
+        p('Q2062450', 'Tašmajdan', 'park', ['nature', 'family'], 44.8092, 20.47077, 2, 'Tašmajdan (en serbe : Ташмајдан et Tašmajdan), familièrement appelé Taš, est un parc et un quartier de Belgrade, la capitale de la Serbie. Il est situé dans la municipalité de Palilula. En 2002, le quartier comptait 4 018 habitants.', 'Crkva Svetog Marka u Beogradu.jpg', 'Tašmajdan'),
+        // prettier-ignore
+        p('Q815579', 'Palais Blanc', 'monument', ['monuments', 'history', 'photo'], 44.77038, 20.44877, 2, 'Le palais Blanc (en serbe cyrillique : Бели двор ; en serbe latin : Beli dvor) est un palais serbe situé à Belgrade.', 'Beli dvor.jpg', 'Palais Blanc'),
+        // prettier-ignore
+        p('Q1520647', 'Palais royal', 'monument', ['monuments', 'history', 'photo'], 44.76861, 20.44722, 2, 'Le palais royal de Belgrade (en serbe cyrillique : Краљевски двор ; en serbe latin : Kraljevski dvor) constitue avec le palais Blanc (Beli Dvor) et d\'autres bâtiments annexes le complexe royal de Belgrade, la capitale de la Serbie.', 'KraljevskiDvor1.jpg', 'Palais royal (Belgrade)'),
+        // prettier-ignore
+        p('Q2065016', 'Topčider', 'park', ['nature', 'family'], 44.7783, 20.4442, 2, 'Topčider (en serbe cyrillique : Топчидер) est un parc, une forêt et un quartier de Belgrade, la capitale de la Serbie. Il est situé dans la municipalité de Savski venac mais s\'étend aussi sur les municipalités de Čukarica et de Rakovica.', 'Topcider2.jpg', 'Topčider'),
+        // prettier-ignore
+        p('Q383098', 'Église Ružica', 'church', ['monuments', 'history'], 44.8255, 20.4513, 2, 'L\'église Ružica (en serbe cyrillique : Црква Ружица ; en serbe latin : Crkva Ružica) est une église orthodoxe serbe située au sein de la forteresse de Belgrade, à Belgrade, en Serbie.', 'Ružica church, Belgrade, Serbia.jpg', 'Église Ružica'),
+        // prettier-ignore
+        p('Q894648', 'Jardin botanique de Jevremovac', 'park', ['nature', 'family'], 44.81581, 20.47322, 2, 'Le jardin botanique de Jevremovac (en serbe cyrillique : Ботаничка башта Јевремовац ; en serbe latin : Botanička bašta Jevremovac) situé dans le quartier de Jevremovac à Belgrade, en Serbie, où il constitue le seul jardin botanique de la ville.', 'Basta7.jpg', 'Jardin botanique de Jevremovac'),
+        // prettier-ignore
+        p('Q2338245', 'Konak de la princesse Ljubica à Belgrade', 'museum', ['museums', 'history'], 44.81711, 20.45228, 2, 'Le konak de la princesse Ljubica ou résidence de la princesse Ljubica (en serbe cyrillique : Конак кнегиње Љубице ; en serbe latin : Konak kneginje Ljubice) est un konak et un musée de Belgrade, la capitale de la Serbie.', 'Konak knjeginje Ljubice 2.JPG', 'Konak de la princesse Ljubica à Belgrade'),
+        // prettier-ignore
+        p('Q2291222', 'Musée d\'Art africain de Belgrade', 'museum', ['museums', 'art'], 44.78905, 20.43497, 2, 'Le musée d\'art africain (en serbe cyrillique : Музеј Афричке Уметности ; en serbe latin : Muzej Afričke Umetnosti) est un musée de Belgrade, la capitale de la Serbie. Il est situé dans le quartier de Senjak.', 'Музеј афричке уметности, сидро у башти.jpg', 'Musée d\'Art africain de Belgrade'),
+        // prettier-ignore
+        p('Q167017', 'Église Saint-Alexandre-Nevski de Belgrade', 'church', ['monuments', 'history'], 44.82043, 20.4661, 2, 'L\'église Saint-Alexandre-Nevski (en serbe cyrillique : Црква Александра Невског ; en serbe latin : Crkva Aleksandra Nevskog) est une église orthodoxe serbe située à Belgrade, la capitale de la Serbie, dans la municipalité urbaine de Stari grad.', 'Свјетлопис храма Светог Александра Невског у Биограду5.jpg', 'Église Saint-Alexandre-Nevski de Belgrade'),
+        // prettier-ignore
+        p('Q1775086', 'Musée de Vuk et Dositej', 'museum', ['museums', 'history'], 44.821, 20.45886, 2, 'Le musée de Vuk et Dositej (en serbe cyrillique Вуков и Доситејев музеј ; en serbe latin : Vukov i Dositejev muzej) est un musée de Belgrade, la capitale de la Serbie. Il est situé 21 rue Gospodar Jevremova, dans la municipalité de Stari grad.', 'Museum of Vuk and Dositej, Belgrade, Serbia.jpg', 'Musée de Vuk et Dositej'),
+        // prettier-ignore
+        p('Q569556', 'Nouveau cimetière de Belgrade', 'monument', ['monuments', 'history', 'photo'], 44.80865, 20.49001, 2, 'Le nouveau cimetière ou Novo groblje (en serbe cyrillique : Ново гробље) est un cimetière situé à Belgrade, la capitale de la Serbie. Il se trouve rue Ruzveltova, dans la municipalité de Zvezdara.', 'Crkva na Novom Groblju.JPG', 'Nouveau cimetière de Belgrade'),
+        // prettier-ignore
+        p('Q1453036', 'Place Nikola Pašić', 'monument', ['monuments', 'history', 'photo'], 44.81269, 20.46294, 2, 'La place Nikola Pašić est une place et un quartier de Belgrade, la capitale de la Serbie.', 'Nikole Pasica Beograd.jpg', 'Place Nikola Pašić'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('kotor');
+    return {
+      city: {
+        key: 'kotor',
+        name: 'Kotor',
+        aliases: ['kotor', 'bouches de kotor'],
+        center: { latitude: 42.43, longitude: 18.77 },
+        timezone: 'Europe/Podgorica',
+      },
+      places: [
+        // prettier-ignore
+        p('Q207468', 'Bouches de Kotor', 'viewpoint', ['viewpoints', 'photo'], 42.43334, 18.65822, 3, 'Les bouches de Kotor ou bouches de Cattaro, en monténégrin Boka Kotorska ou Boka, sont une baie ou une ria de la côte occidentale du Monténégro, débouchant sur la mer Adriatique et formée de quatre golfes que surplombent de hautes montagnes.La région…', 'Herceg Novi map.png', 'Bouches de Kotor'),
+        // prettier-ignore
+        p('Q1370044', 'Mont Lovćen', 'viewpoint', ['viewpoints', 'photo'], 42.40056, 18.82583, 3, 'Le mont Lovćen (en cyrillique serbe et monténégrin : Ловћен) est une montagne du sud-ouest du Monténégro. Il est classé en parc national d\'une superficie de 64 km2. Le mont a deux pics, le Štirovnik culminant à 1 749 mètres et le Jezerski vrh, à 1 657 mètres.', 'Lovcen-008-p1010045.jpg', 'Mont Lovćen'),
+        // prettier-ignore
+        p('Q998789', 'Perast', 'neighborhood', ['photo', 'shopping'], 42.48556, 18.69278, 3, 'Perast (en serbe cyrillique Пераст, en italien Perasto) est un village du sud-ouest du Monténégro, dans la municipalité de Kotor.', 'Widok na Perast z zachodu 01.JPG', 'Perast'),
+        // prettier-ignore
+        p('Q2265459', 'Musée national du Monténégro', 'museum', ['museums', 'history'], 42.38861, 18.92028, 2, 'Le Musée national du Monténégro (monténégrin : Narodni muzej Crne Gore) est situé à Cetinje, ancienne capitale royale du pays. Il y fut établi en 1896.', '2023 Cetinje National Museum.jpg', 'Musée national du Monténégro'),
+        // prettier-ignore
+        p('Q1538617', 'Îlot Notre-Dame-du-Rocher', 'church', ['monuments', 'history'], 42.48667, 18.68889, 2, 'Gospa od Škrpjela (Notre Dame du Rocher ou Notre Dame des Rochers en français) est une petite île artificielle de 0,38 hectare située dans les bouches de Kotor, au Monténégro face à la côte du village de Perast.', 'Kotor area Our Lady of the Rocks.JPG', 'Îlot Notre-Dame-du-Rocher'),
+        // prettier-ignore
+        p('Q966429', 'Cathédrale Saint-Tryphon de Kotor', 'church', ['monuments', 'history'], 42.42431, 18.77142, 2, 'La cathédrale Saint-Tryphon (en serbo-croate : Katedrala Svetog Tripuna - Катедрала Светог Трипунаest) est une cathédrale romane du XIIe siècle située à Kotor, au Monténégro.', 'KotorTryphon.jpg', 'Cathédrale Saint-Tryphon de Kotor'),
+        // prettier-ignore
+        p('Q12907852', 'Fortifications de Kotor', 'monument', ['monuments', 'history', 'photo'], 42.42489, 18.77104, 2, 'Les fortifications de Kotor ( italien : Cattaro) sont un système de fortification historique intégré qui protégeait la ville médiévale de Kotor contenant des remparts, des tours, des citadelles, des portes, des bastions, des forts, des citernes, un château…', 'Mura di cattaro, 05.JPG', 'Fortifications de Kotor'),
+        // prettier-ignore
+        p('Q770580', 'Monastère de Cetinje', 'church', ['monuments', 'history'], 42.38333, 18.91667, 2, 'Le monastère de Cetinje (en serbe cyrillique : Цетињски манастир) est un monastère orthodoxe serbe situé à Cetinje au Monténégro. Il est le siège de la métropole du Monténégro et du littoral, une subdivision de l\'Église orthodoxe serbe.', 'Cetinje monastery.jpg', 'Monastère de Cetinje'),
+        // prettier-ignore
+        p('Q2265468', 'Palais royal de Cetinje', 'monument', ['monuments', 'history', 'photo'], 42.3875, 18.9244, 2, 'Le Palais royal de Cetinje est situé à Cetinje, au Monténégro. Il a été pendant plus de cinquante ans le siège de la famille royale monténégrine. Devenu musée en 1926, il constitue depuis 1980 l\'un des départements du Musée national du Monténégro.', 'King Nikola\'s Palace in Cetinje.jpg', 'Palais royal de Cetinje'),
+        // prettier-ignore
+        p('Q16535581', 'Église Saint-Luc de Kotor', 'church', ['monuments', 'history'], 42.4255, 18.7712, 2, 'L\'église Saint-Luc de Kotor (en cyrillique serbe : Црква Светог Луке у Котору) située dans la ville de Kotor au Monténégro, appartient à l\'Église orthodoxe serbe. L\'architecture byzantine et gothique a été construite en 1195 sous le règne de Stefan Nemanja.', 'Cerkiew św. Łukasza w Kotorze 04.jpg', 'Église Saint-Luc de Kotor'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('tirana');
+    return {
+      city: {
+        key: 'tirana',
+        name: 'Tirana',
+        aliases: ['tirana', 'tirane'],
+        center: { latitude: 41.3275, longitude: 19.8186 },
+        timezone: 'Europe/Tirane',
+      },
+      places: [
+        // prettier-ignore
+        p('Q798610', 'Mosquée Et\'hem Bey', 'church', ['monuments', 'history'], 41.32781, 19.81936, 2, 'La mosquée Et\'hem Bey (Xhamia e Et\'hem Beut) est un des monuments emblématiques de Tirana, capitale et principale agglomération de l\'Albanie.', 'Ethem Bey mosque, Tirana (by Pudelek).jpg', 'Mosquée Et\'hem Bey'),
+        // prettier-ignore
+        p('Q609528', 'Place Skanderbeg', 'monument', ['monuments', 'history', 'photo'], 41.32833, 19.81833, 2, 'La place Skanderbeg (Sheshi Skënderbej, Piazza Scanderbeg) est une vaste esplanade du centre de Tirana, capitale et principale agglomération de l\'Albanie.', '20180224 Statue de Skanderbeg à Tirana.jpg', 'Place Skanderbeg (Tirana)'),
+        // prettier-ignore
+        p('Q1581154', 'Musée national historique', 'museum', ['museums', 'history'], 41.32833, 19.81833, 2, 'Le musée national historique (en albanais : Muzeu Historik Kombëtar) est un établissement culturel de Tirana, capitale et principale agglomération de l\'Albanie. Situé sur la célèbre place Skanderbeg, il a été inauguré le 28 octobre 1981.', 'Muzeu Historik Kombëtar.svg', 'Musée national historique (Albanie)'),
+        // prettier-ignore
+        p('Q177335', 'Pyramide de Tirana', 'monument', ['monuments', 'history', 'photo'], 41.32302, 19.82157, 2, 'La pyramide de Tirana, anciennement musée Enver Hoxha, est le nom donné à un bâtiment situé au centre de Tirana. Il a été inauguré en 1988 sur 17 000 m2 pour abriter un musée à la mémoire de l\'ancien dirigeant de l\'Albanie communiste.', 'Pyramid of Tirana October 2023.jpg', 'Pyramide de Tirana'),
+        // prettier-ignore
+        p('Q37858697', 'Maison des Feuilles', 'museum', ['museums', 'history'], 41.32667, 19.81647, 2, 'Le Musée de la surveillance secrète (en albanais : Muzeu i Përgjimeve të Sigurimit të Shtetit), également connu sous le nom de Maison des Feuilles (Shtëpia me Gjethe) est un musée historique situé à Tirana, en Albanie.', 'Shtëpia me Gjethe.svg', 'Maison des Feuilles'),
+        // prettier-ignore
+        p('Q2474224', 'Tour de l\'Horloge', 'monument', ['monuments', 'history', 'photo'], 41.32771, 19.81966, 2, 'La Tour de l\'Horloge (en albanais : Kulla e Sahatit) est un des monuments emblématiques de Tirana, capitale et principale agglomération de l\'Albanie. Située à proximité de la place Skanderbeg, elle date de 1821.', 'Tirana - Clock Tower (by Pudelek).JPG', 'Tour de l\'Horloge (Tirana)'),
+        // prettier-ignore
+        p('Q1736146', 'Cathédrale de la Résurrection-du-Christ de Tirana', 'church', ['monuments', 'history'], 41.32647, 19.81737, 2, 'La cathédrale de la Résurrection-du-Christ (en albanais : Katedralja Ngjallja e Krishtit) est une cathédrale orthodoxe située à Tirana, la capitale de l\'Albanie, et inaugurée le 24 juin 2012.', 'Orthodoxe Kathedrale Tirana.jpg', 'Cathédrale de la Résurrection-du-Christ de Tirana'),
+        // prettier-ignore
+        p('Q1630016', 'Pont des Tanneurs', 'monument', ['monuments', 'history', 'photo'], 41.32642, 19.82605, 2, 'Le pont des tanneurs (en albanais : Ura e Tabakëve) est un pont de pierre piétonnier de la capitale albanaise Tirana, datant du XVIIIe siècle, époque où cette région était sous domination ottomane.', 'Tanners bridge, Tirana.JPG', 'Pont des Tanneurs'),
+        // prettier-ignore
+        p('Q1580877', 'Palais de la Culture', 'monument', ['monuments', 'history', 'photo'], 41.32879, 19.81932, 2, 'Le Palais de la Culture (Pallati i kulturës) est un établissement culturel situé à Tirana, capitale et principale agglomération de l\'Albanie.', 'Palacio de Cultura, Tirana, Albania, 2014-04-17, DD 11.JPG', 'Palais de la Culture (Tirana)'),
+        // prettier-ignore
+        p('Q600175', 'Cathédrale Saint-Paul de Tirana', 'church', ['monuments', 'history'], 41.32472, 19.82139, 2, 'La cathédrale Saint-Paul de Tirana (albanais : Katedralja e Shën Palit) est la cathédrale de l\'archidiocèse de Tirana-Durrës, en Albanie. Elle se trouve dans le centre-ville de la capitale Tirana, sur le boulevard Jeanne-d\'Arc (Zhan D\'Ark) qui longe la Lana.', 'Moderni katolicka katedrala v Tirane, v popredi ricka Lan.jpg', 'Cathédrale Saint-Paul de Tirana'),
+        // prettier-ignore
+        p('Q1968108', 'Musée national des beaux-arts', 'museum', ['museums', 'art'], 41.32546, 19.82021, 2, 'Le Musée national des Beaux-Arts (en albanais : Galeria Kombëtare e Arteve) est un musée national d\'art situé à Tirana, en Albanie. Le musée est sous la tutelle du ministère de l\'Économie, de la Culture et de l\'Innovation.', 'Galeria Kombëtare e Arteve.svg', 'Musée national des beaux-arts (Albanie)'),
+        // prettier-ignore
+        p('Q4135100', 'Église du Sacré-Cœur de Tirana', 'church', ['monuments', 'history'], 41.32731, 19.80944, 2, 'L\'église du Sacré-Cœur-du-Christ (albanais : Kisha e zemrës së shenjtë të Krishtit) est un édifice religieux catholique sis à l\'ouest de la place Skanderbeg, à Tirana, en Albanie.', 'Tirana church 2016.jpg', 'Église du Sacré-Cœur de Tirana'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('gdansk');
+    return {
+      city: {
+        key: 'gdansk',
+        name: 'Gdańsk',
+        aliases: ['gdansk', 'danzig'],
+        center: { latitude: 54.352, longitude: 18.6466 },
+        timezone: 'Europe/Warsaw',
+      },
+      places: [
+        // prettier-ignore
+        p('Q517081', 'Westerplatte', 'monument', ['monuments', 'history', 'photo'], 54.4075, 18.67139, 3, 'La Westerplatte est une presqu\'île recouverte de sable et de forêts située sur la côte de la Baltique à l\'embouchure de la Vistule, à l\'entrée du canal menant au port de Gdansk en Pologne. De 1926 à 1939, elle abrita un dépôt de l\'armée polonaise.', 'Gdansk Westerplatte pomnik 2.jpg', 'Westerplatte'),
+        // prettier-ignore
+        p('Q933903', 'Église Sainte-Marie de Gdańsk', 'church', ['monuments', 'history'], 54.36667, 18.63333, 2, 'L’église Sainte-Marie ou basilique Notre-Dame-de-l\'Assomption (en polonais : Bazylika konkatedralna Wniebowzięcia Najświętszej Maryi Panny) est un édifice religieux catholique de la ville polonaise de Gdansk. Elle est cocathédrale de l\'archidiocèse de Gdańsk.', 'Bazylika Mariacka DSC01870.jpg', 'Église Sainte-Marie de Gdańsk'),
+        // prettier-ignore
+        p('Q11129717', 'Musée de la Seconde Guerre mondiale de Gdańsk', 'museum', ['museums', 'history'], 54.35583, 18.66056, 2, 'Le musée de la Seconde Guerre mondiale de Gdańsk est une institution culturelle de l’État polonais en projet depuis 2008, et dont l\'ouverture au public s\'est déroulé en 2017.', 'Museum of the Second World War in Gdańsk 2025b.jpg', 'Musée de la Seconde Guerre mondiale de Gdańsk'),
+        // prettier-ignore
+        p('Q2135657', 'Hôtel de ville de Gdańsk', 'monument', ['monuments', 'history', 'photo'], 54.34883, 18.6527, 2, 'L\'Hôtel de ville de Gdansk est une ratusz (mairie) historique, située dans la ville de Gdańsk, dans l\'arrondissement de Śródmieście.', 'Ayuntamiento Principal, Gdansk, Polonia, 2013-05-20, DD 10.jpg', 'Hôtel de ville de Gdańsk'),
+        // prettier-ignore
+        p('Q534403', 'Centre de la solidarité européenne', 'museum', ['museums', 'history'], 54.36123, 18.64942, 2, 'Le Centre de la solidarité européenne, en polonais Europejskie Centrum Solidarności, est un musée situé à Gdańsk en Pologne.', 'Zjazd KOED Gdańsk 2015 - 77.JPG', 'Centre de la solidarité européenne'),
+        // prettier-ignore
+        p('Q4845346', 'Musée maritime national de Gdańsk', 'museum', ['museums', 'history'], 54.3507, 18.659, 2, 'Le musée maritime national de Gdańsk (en polonais Narodowe Muzeum Morskie w Gdańsku), jusqu\'au 10 décembre 2013 musée maritime central de Gdańsk (Centralne Muzeum Morskie w Gdańsku) est un musée consacré à la marine, la construction des bateaux et la pêche.', 'Narodowe Muzeum Morskie logo.svg', 'Musée maritime national de Gdańsk'),
+        // prettier-ignore
+        p('Q253930', 'Grue médiévale de Gdańsk', 'monument', ['monuments', 'history', 'photo'], 54.3506, 18.6575, 2, 'La grue médiévale de Gdańsk est une grue portuaire et une porte de l\'eau classée monument historique le 18 décembre 1959.', 'Medieval crane Żuraw, Gdańsk, Pomeranian Voivodeship.jpg', 'Grue médiévale de Gdańsk'),
+        // prettier-ignore
+        p('Q764396', 'Monument aux ouvriers du chantier naval tombés en 1970', 'monument', ['monuments', 'history', 'photo'], 54.3605, 18.6492, 2, 'Le Monument aux ouvriers du chantier naval tombés en 1970 (en polonais Pomnik Poległych Stoczniowców 1970) est un monument inauguré en décembre 1980 près de l\'entrée des chantiers navals de Gdańsk, alors dénommés chantiers Lénine, à Gdańsk (Pologne).', 'Monument to the Fallen Shipyard Workers of 1970 in Gdańsk.jpg', 'Monument aux ouvriers du chantier naval tombés en 1970'),
+        // prettier-ignore
+        p('Q783294', 'Fontaine de Neptune', 'monument', ['monuments', 'history', 'photo'], 54.34856, 18.65338, 2, 'La fontaine de Neptune est une fontaine historique de Gdańsk, en Pologne, construite au XVIIe siècle à l\'initiative du maire Bartłomiej Schachmann et des autorités locales.', 'Monumento Neptuno, Gdansk, Polonia, 2013-05-20, DD 03.jpg', 'Fontaine de Neptune (Gdańsk)'),
+        // prettier-ignore
+        p('Q1426552', 'Porte Dorée', 'monument', ['monuments', 'history', 'photo'], 54.34967, 18.64802, 2, 'La Porte Dorée (en polonais: Zlota Brama; en allemand : Langgasser Tor) dans le centre de Gdańsk, (ancien nom allemand: Danzig), en Pologne, est l\'une des plus importantes attractions touristiques de la ville.', 'Golden Gate in Gdańsk.PNG', 'Porte Dorée (Gdańsk)'),
+        // prettier-ignore
+        p('Q1450669', 'Porte Verte', 'monument', ['monuments', 'history', 'photo'], 54.34794, 18.65573, 2, 'La porte Verte (en polonais : Brama Zielona, en allemand : initialement Koggentor, maintenant Grünes Tor) est située dans la vieille ville de Gdansk, en Pologne. Elle en est l\'une des plus remarquables attractions touristiques.', 'Gdańsk, Brama Zielona (WLZ14).JPG', 'Porte Verte'),
+        // prettier-ignore
+        p('Q715753', 'Cour d\'Artus', 'monument', ['monuments', 'history', 'photo'], 54.34877, 18.65337, 2, 'La Cour d\'Artus, anciennement connue sous la dénomination Junkerhof(en polonais : Dwór Artusa ; allemand : Artushof) désigne à la fois une place et un bâtiment en marquant l\'entrée, situés au centre de la ville de Gdańsk, en Pologne.', 'Corte Artus, Gdansk, Polonia, 2013-05-20, DD 03.jpg', 'Cour d\'Artus'),
+        // prettier-ignore
+        p('Q1409002', 'Forteresse de Wisłoujście', 'monument', ['monuments', 'history', 'photo'], 54.39586, 18.67914, 2, 'La forteresse de Wisłoujście, ou forteresse de Weichselmünde (en polonais Twierdza Wisłoujście, en allemand Festung Weichselmünde) est une forteresse historique située près de Gdansk, voïvodie de Poméranie, en Pologne.', 'Gdansk Wisłoujście Fortress 1.jpg', 'Forteresse de Wisłoujście'),
+        // prettier-ignore
+        p('Q1549228', 'Grand Arsenal de Gdańsk', 'monument', ['monuments', 'history', 'photo'], 54.35056, 18.64917, 2, 'Le Grand Arsenal de Gdańsk (en polonais : Wielka Zbrojownia w Gdańsku ; en allemand : Das Große Zeughaus) est un monument situé à Gdańsk, en Pologne. Il est le bâtiment maniériste laïc le plus impressionnant de la ville.', 'Gran Armería, Gdansk, Polonia, 2013-05-20, DD 12.jpg', 'Grand Arsenal de Gdańsk'),
+        // prettier-ignore
+        p('Q479323', 'Église Sainte-Catherine de Gdańsk', 'church', ['monuments', 'history'], 54.35396, 18.65088, 2, 'L\'église Sainte-Catherine de Gdańsk est la plus ancienne église de la ville de Gdańsk, en Pologne. C\'était une église protestante de 1545 jusqu\'en 1945, après quoi elle est devenue une église catholique de rite latin.', 'Iglesia de Santa Catalina, Gdansk, Polonia, 2013-05-20, DD 03.jpg', 'Église Sainte-Catherine de Gdańsk'),
+        // prettier-ignore
+        p('Q1796127', 'Chapelle royale de Gdańsk', 'church', ['monuments', 'history'], 54.34982, 18.65328, 2, 'La Chapelle Royale de Gdańsk (en polonais Kaplica Królewska) est une chapelle catholique de style baroque située dans la ville principale de Gdańsk.', 'Capilla Real, Gdansk, Polonia, 2013-05-20, DD 01.jpg', 'Chapelle royale de Gdańsk'),
+        // prettier-ignore
+        p('Q1623993', 'Porte Haute', 'monument', ['monuments', 'history', 'photo'], 54.34992, 18.64652, 2, 'La porte Haute (en polonais Brama Wyżynna) est une porte de ville de Gdańsk.', 'Puerta Alta, Gdansk, Polonia, 2013-05-20, DD 04.jpg', 'Porte Haute (Gdańsk)'),
+        // prettier-ignore
+        p('Q445876', 'Ancien hôtel de ville de Gdańsk', 'monument', ['monuments', 'history', 'photo'], 54.35389, 18.64806, 2, 'L\'ancien hôtel de ville (en allemand : Altstädtisches Rathaus) est un hôtel de ville historique de la fin du XVIe siècle situé dans la vieille ville de Gdańsk, non loin du Grand Moulin et de l\'église Saint-Joseph.', 'SM Gdańsk Ratusz Staromiejski (0) ID 635538.jpg', 'Ancien hôtel de ville de Gdańsk'),
+        // prettier-ignore
+        p('Q734863', 'Grand Moulin de Gdansk', 'monument', ['monuments', 'history', 'photo'], 54.35403, 18.65, 2, 'Le Grand Moulin (Wielki Młyn en polonais) sur l\'île de Radunia dans la vieille ville de Gdańsk est l\'un des plus grands édifices économiques du Moyen Âge.', 'SM Gdańsk Wielki Młyn (2) ID 635793.jpg', 'Grand Moulin de Gdansk'),
+        // prettier-ignore
+        p('Q2499641', 'Maison Uphagen', 'museum', ['museums', 'history'], 54.34923, 18.64927, 2, 'La Maison Uphagen est l\'un des monuments architecturaux les plus importants de Gdańsk. Elle a été construite sur Langgasse dans les années 1780.', 'Kamienica Gdańsk, ul. Długa 12 by AW.jpg', 'Maison Uphagen'),
+        // prettier-ignore
+        p('Q695682', 'Rue Longue', 'neighborhood', ['photo', 'shopping'], 54.3497, 18.6482, 2, 'La Rue Longue (en polonais : Ulica Długa, en allemand : Langgasse) dans le centre historique de la ville de Gdańsk, en Pologne, est l\'une des plus importantes attractions touristiques de la ville.', 'Gdansk DomSchumannow.JPG', 'Rue Longue (Gdańsk)'),
+        // prettier-ignore
+        p('Q455096', 'Sołdek', 'museum', ['museums', 'history'], 54.35139, 18.65889, 2, 'Le SS Sołdek est un navire minéralier polonais.', 'SS Sołdek in Gdańsk.jpg', 'Sołdek'),
+        // prettier-ignore
+        p('Q1669899', 'Église Saint-Jean de Gdańsk', 'church', ['monuments', 'history'], 54.35194, 18.656, 2, 'L\'Église Saint-Jean de Gdansk est une église gothique, autrefois église paroissiale, située dans la ville principale de Gdańsk, en Pologne. Elle est l\'un des monuments les plus précieux de la ville.', 'Danzig Johanniskirche.jpg', 'Église Saint-Jean de Gdańsk'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('siena');
     return {
       city: {

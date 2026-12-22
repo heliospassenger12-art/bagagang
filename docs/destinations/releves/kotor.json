@@ -1,0 +1,692 @@
+{
+ "key": "kotor",
+ "name": "Kotor",
+ "aliases": [
+  "kotor",
+  "bouches de kotor"
+ ],
+ "tz": "Europe/Podgorica",
+ "center": [
+  42.43,
+  18.77
+ ],
+ "wikidata": "Q171080",
+ "radiusKm": 15,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q207468",
+   "name": "Bouches de Kotor",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 42.43334,
+   "lon": 18.65822,
+   "langs": 52,
+   "stars": 3,
+   "type": "baie du monténégro | bouches de kotor",
+   "wikidataDescription": "baie du Monténégro",
+   "frwiki": "Bouches de Kotor",
+   "image": "Herceg Novi map.png",
+   "description": "Les bouches de Kotor ou bouches de Cattaro, en monténégrin Boka Kotorska ou Boka, sont une baie ou une ria de la côte occidentale du Monténégro, débouchant sur la mer Adriatique et formée de quatre golfes que surplombent de hautes montagnes.La région…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1370044",
+   "name": "Mont Lovćen",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 42.40056,
+   "lon": 18.82583,
+   "langs": 35,
+   "stars": 3,
+   "type": "montagne du monténégro | mont lovćen",
+   "wikidataDescription": "montagne du Monténégro",
+   "frwiki": "Mont Lovćen",
+   "image": "Lovcen-008-p1010045.jpg",
+   "description": "Le mont Lovćen (en cyrillique serbe et monténégrin : Ловћен) est une montagne du sud-ouest du Monténégro. Il est classé en parc national d'une superficie de 64 km2. Le mont a deux pics, le Štirovnik culminant à 1 749 mètres et le Jezerski vrh, à 1 657 mètres.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q998789",
+   "name": "Perast",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 42.48556,
+   "lon": 18.69278,
+   "langs": 34,
+   "stars": 3,
+   "type": "ville du monténégro | perast",
+   "wikidataDescription": "ville du Monténégro",
+   "frwiki": "Perast",
+   "image": "Widok na Perast z zachodu 01.JPG",
+   "description": "Perast (en serbe cyrillique Пераст, en italien Perasto) est un village du sud-ouest du Monténégro, dans la municipalité de Kotor.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2265459",
+   "name": "Musée national du Monténégro",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 42.38861,
+   "lon": 18.92028,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée national du monténégro",
+   "wikidataDescription": "",
+   "frwiki": "Musée national du Monténégro",
+   "image": "2023 Cetinje National Museum.jpg",
+   "description": "Le Musée national du Monténégro (monténégrin : Narodni muzej Crne Gore) est situé à Cetinje, ancienne capitale royale du pays. Il y fut établi en 1896.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1538617",
+   "name": "Îlot Notre-Dame-du-Rocher",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.48667,
+   "lon": 18.68889,
+   "langs": 26,
+   "stars": 2,
+   "type": "îlot artificiel | îlot notre-dame-du-rocher",
+   "wikidataDescription": "îlot artificiel dans la municipalité de Kotor",
+   "frwiki": "Îlot Notre-Dame-du-Rocher",
+   "image": "Kotor area Our Lady of the Rocks.JPG",
+   "description": "Gospa od Škrpjela (Notre Dame du Rocher ou Notre Dame des Rochers en français) est une petite île artificielle de 0,38 hectare située dans les bouches de Kotor, au Monténégro face à la côte du village de Perast.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q966429",
+   "name": "Cathédrale Saint-Tryphon de Kotor",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.42431,
+   "lon": 18.77142,
+   "langs": 22,
+   "stars": 2,
+   "type": "cathédrale romane du xiie siècle | cathédrale saint-tryphon de kotor",
+   "wikidataDescription": "cathédrale romane du XIIe siècle située à Kotor, au Monténégro",
+   "frwiki": "Cathédrale Saint-Tryphon de Kotor",
+   "image": "KotorTryphon.jpg",
+   "description": "La cathédrale Saint-Tryphon (en serbo-croate : Katedrala Svetog Tripuna - Катедрала Светог Трипунаest) est une cathédrale romane du XIIe siècle située à Kotor, au Monténégro.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12907852",
+   "name": "Fortifications de Kotor",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.42489,
+   "lon": 18.77104,
+   "langs": 20,
+   "stars": 2,
+   "type": "fortifications de kotor",
+   "wikidataDescription": "",
+   "frwiki": "Fortifications de Kotor",
+   "image": "Mura di cattaro, 05.JPG",
+   "description": "Les fortifications de Kotor ( italien : Cattaro) sont un système de fortification historique intégré qui protégeait la ville médiévale de Kotor contenant des remparts, des tours, des citadelles, des portes, des bastions, des forts, des citernes, un château…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q770580",
+   "name": "Monastère de Cetinje",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.38333,
+   "lon": 18.91667,
+   "langs": 15,
+   "stars": 2,
+   "type": "monastère de cetinje",
+   "wikidataDescription": "",
+   "frwiki": "Monastère de Cetinje",
+   "image": "Cetinje monastery.jpg",
+   "description": "Le monastère de Cetinje (en serbe cyrillique : Цетињски манастир) est un monastère orthodoxe serbe situé à Cetinje au Monténégro. Il est le siège de la métropole du Monténégro et du littoral, une subdivision de l'Église orthodoxe serbe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2265468",
+   "name": "Palais royal de Cetinje",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 42.3875,
+   "lon": 18.9244,
+   "langs": 12,
+   "stars": 2,
+   "type": "palais royal de cetinje",
+   "wikidataDescription": "",
+   "frwiki": "Palais royal de Cetinje",
+   "image": "King Nikola's Palace in Cetinje.jpg",
+   "description": "Le Palais royal de Cetinje est situé à Cetinje, au Monténégro. Il a été pendant plus de cinquante ans le siège de la famille royale monténégrine. Devenu musée en 1926, il constitue depuis 1980 l'un des départements du Musée national du Monténégro.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16535581",
+   "name": "Église Saint-Luc de Kotor",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.4255,
+   "lon": 18.7712,
+   "langs": 5,
+   "stars": 2,
+   "type": "église | église saint-luc de kotor",
+   "wikidataDescription": "église au Monténégro",
+   "frwiki": "Église Saint-Luc de Kotor",
+   "image": "Cerkiew św. Łukasza w Kotorze 04.jpg",
+   "description": "L'église Saint-Luc de Kotor (en cyrillique serbe : Црква Светог Луке у Котору) située dans la ville de Kotor au Monténégro, appartient à l'Église orthodoxe serbe. L'architecture byzantine et gothique a été construite en 1195 sous le règne de Stefan Nemanja.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q173338",
+   "name": "Cetinje",
+   "langs": 76,
+   "why": "type non retenu (ville du monténégro | cetinje)"
+  },
+  {
+   "qid": "Q223469",
+   "name": "Tivat",
+   "langs": 55,
+   "why": "type non retenu (ville du monténégro | tivat)"
+  },
+  {
+   "qid": "Q659349",
+   "name": "Aéroport de Tivat",
+   "langs": 34,
+   "why": "type non retenu (aéroport desservant tivat | aéroport de tivat)"
+  },
+  {
+   "qid": "Q616992",
+   "name": "Gouvernorat italien du Monténégro",
+   "langs": 33,
+   "why": "type non retenu (état fantoche dépendant de l'italie fasciste et du 3e reich )"
+  },
+  {
+   "qid": "Q994211",
+   "name": "Risan",
+   "langs": 33,
+   "why": "type non retenu (risan)"
+  },
+  {
+   "qid": "Q3511938",
+   "name": "Région historico-culturelle et naturelle de Kotor",
+   "langs": 27,
+   "why": "type non retenu (région historico-culturelle et naturelle de kotor)"
+  },
+  {
+   "qid": "Q1008132",
+   "name": "Dobrota",
+   "langs": 24,
+   "why": "type non retenu (village de la municipalité de kotor | dobrota)"
+  },
+  {
+   "qid": "Q2548973",
+   "name": "Njeguši",
+   "langs": 22,
+   "why": "type non retenu (ville du monténégro | njeguši)"
+  },
+  {
+   "qid": "Q2027553",
+   "name": "Bijela",
+   "langs": 22,
+   "why": "type non retenu (bijela)"
+  },
+  {
+   "qid": "Q1595178",
+   "name": "Îlot Sveti Dorde",
+   "langs": 22,
+   "why": "type non retenu (îlot sveti dorde)"
+  },
+  {
+   "qid": "Q2158623",
+   "name": "Prčanj",
+   "langs": 20,
+   "why": "type non retenu (ville du monténégro | prčanj)"
+  },
+  {
+   "qid": "Q3432448",
+   "name": "Škaljari",
+   "langs": 19,
+   "why": "type non retenu (ville du monténégro | škaljari)"
+  },
+  {
+   "qid": "Q131617247",
+   "name": "Fusillades de 2025 à Cetinje",
+   "langs": 19,
+   "why": "type non retenu (fusillades | fusillades de 2025 à cetinje)"
+  },
+  {
+   "qid": "Q2627131",
+   "name": "Donji Stoliv",
+   "langs": 18,
+   "why": "type non retenu (ville du monténégro | donji stoliv)"
+  },
+  {
+   "qid": "Q2518380",
+   "name": "Muo",
+   "langs": 17,
+   "why": "type non retenu (ville du monténégro | muo)"
+  },
+  {
+   "qid": "Q2883642",
+   "name": "Baošići",
+   "langs": 16,
+   "why": "type non retenu (ville du monténégro | baošići)"
+  },
+  {
+   "qid": "Q2741376",
+   "name": "Đenovići",
+   "langs": 16,
+   "why": "type non retenu (village du monténégro | đenovići)"
+  },
+  {
+   "qid": "Q3047672",
+   "name": "Lipci",
+   "langs": 15,
+   "why": "type non retenu (ville du monténégro | lipci)"
+  },
+  {
+   "qid": "Q288672",
+   "name": "Lepetani",
+   "langs": 15,
+   "why": "type non retenu (ville du monténégro | lepetani)"
+  },
+  {
+   "qid": "Q2712460",
+   "name": "Donja Lastva",
+   "langs": 15,
+   "why": "type non retenu (ville du monténégro | donja lastva)"
+  },
+  {
+   "qid": "Q3044092",
+   "name": "Mrčevac",
+   "langs": 15,
+   "why": "type non retenu (ville du monténégro | mrčevac)"
+  },
+  {
+   "qid": "Q119316",
+   "name": "Diocèse de Kotor",
+   "langs": 15,
+   "why": "type non retenu (diocèse catholique | diocèse de kotor)"
+  },
+  {
+   "qid": "Q4929606",
+   "name": "Palais Bleu",
+   "langs": 15,
+   "why": "relu à la main : Palais Bleu de Cetinje : résidence officielle du président, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2631782",
+   "name": "Lastva Grbaljska",
+   "langs": 14,
+   "why": "type non retenu (ville du monténégro | lastva grbaljska)"
+  },
+  {
+   "qid": "Q3121231",
+   "name": "Radanovići",
+   "langs": 14,
+   "why": "type non retenu (radanovići)"
+  },
+  {
+   "qid": "Q687533",
+   "name": "Bigova",
+   "langs": 14,
+   "why": "type non retenu (ville du monténégro | bigova)"
+  },
+  {
+   "qid": "Q3047561",
+   "name": "Kavač",
+   "langs": 14,
+   "why": "type non retenu (ville du monténégro | kavač)"
+  },
+  {
+   "qid": "Q15243164",
+   "name": "Luštica",
+   "langs": 14,
+   "why": "type non retenu (village du monténégro | luštica)"
+  },
+  {
+   "qid": "Q1288177",
+   "name": "Parc national du Lovćen",
+   "langs": 14,
+   "why": "type non retenu (parc national du monténégro | parc national du lovćen)"
+  },
+  {
+   "qid": "Q3108607",
+   "name": "Glavati",
+   "langs": 13,
+   "why": "type non retenu (ville du monténégro | glavati)"
+  },
+  {
+   "qid": "Q3036612",
+   "name": "Donji Morinj",
+   "langs": 13,
+   "why": "type non retenu (ville du monténégro | donji morinj)"
+  },
+  {
+   "qid": "Q3036619",
+   "name": "Donji Orahovac",
+   "langs": 13,
+   "why": "type non retenu (village du monténégro | donji orahovac)"
+  },
+  {
+   "qid": "Q3040489",
+   "name": "Dub",
+   "langs": 13,
+   "why": "type non retenu (dub)"
+  },
+  {
+   "qid": "Q3048822",
+   "name": "Knežlaz",
+   "langs": 12,
+   "why": "type non retenu (ville du monténégro | knežlaz)"
+  },
+  {
+   "qid": "Q3047564",
+   "name": "Kovači",
+   "langs": 12,
+   "why": "type non retenu (village de kotor | kovači)"
+  },
+  {
+   "qid": "Q3047659",
+   "name": "Kostanjica",
+   "langs": 12,
+   "why": "type non retenu (kostanjica)"
+  },
+  {
+   "qid": "Q3047889",
+   "name": "Lješevići",
+   "langs": 12,
+   "why": "type non retenu (ville du monténégro | lješevići)"
+  },
+  {
+   "qid": "Q3124985",
+   "name": "Mirac",
+   "langs": 12,
+   "why": "type non retenu (mirac)"
+  },
+  {
+   "qid": "Q1992404",
+   "name": "Nalježići",
+   "langs": 12,
+   "why": "type non retenu (ville du monténégro | nalježići)"
+  },
+  {
+   "qid": "Q3047828",
+   "name": "Sutvara",
+   "langs": 12,
+   "why": "type non retenu (sutvara)"
+  },
+  {
+   "qid": "Q3047347",
+   "name": "Jošice",
+   "langs": 12,
+   "why": "type non retenu (ville du monténégro | jošice)"
+  },
+  {
+   "qid": "Q3120492",
+   "name": "Krašići",
+   "langs": 12,
+   "why": "type non retenu (localité | krašići)"
+  },
+  {
+   "qid": "Q2880049",
+   "name": "Bajice",
+   "langs": 11,
+   "why": "type non retenu (ville du monténégro | bajice)"
+  },
+  {
+   "qid": "Q3047910",
+   "name": "Vranovići",
+   "langs": 11,
+   "why": "type non retenu (vranovići)"
+  },
+  {
+   "qid": "Q3047810",
+   "name": "Glavatičići",
+   "langs": 11,
+   "why": "type non retenu (ville du monténégro | glavatičići)"
+  },
+  {
+   "qid": "Q3039215",
+   "name": "Dražin Vrt",
+   "langs": 11,
+   "why": "type non retenu (ville du monténégro | dražin vrt)"
+  },
+  {
+   "qid": "Q3121892",
+   "name": "Zagora",
+   "langs": 11,
+   "why": "type non retenu (zagora)"
+  },
+  {
+   "qid": "Q3047966",
+   "name": "Đurići",
+   "langs": 11,
+   "why": "type non retenu (đurići)"
+  },
+  {
+   "qid": "Q3048838",
+   "name": "Milovići",
+   "langs": 11,
+   "why": "type non retenu (ville du monténégro | milovići)"
+  },
+  {
+   "qid": "Q2440980",
+   "name": "Radovići",
+   "langs": 11,
+   "why": "type non retenu (ville du monténégro | radovići)"
+  },
+  {
+   "qid": "Q2924090",
+   "name": "Bratešići",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | bratešići)"
+  },
+  {
+   "qid": "Q3046967",
+   "name": "Gornji Morinj",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | gornji morinj)"
+  },
+  {
+   "qid": "Q3111296",
+   "name": "Gornji Orahovac",
+   "langs": 10,
+   "why": "type non retenu (gornji orahovac)"
+  },
+  {
+   "qid": "Q3111319",
+   "name": "Gornji Stoliv",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | gornji stoliv)"
+  },
+  {
+   "qid": "Q3047311",
+   "name": "Kubasi",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | kubasi)"
+  },
+  {
+   "qid": "Q3047838",
+   "name": "Ledenice",
+   "langs": 10,
+   "why": "type non retenu (ledenice)"
+  },
+  {
+   "qid": "Q3124955",
+   "name": "Pobrđe",
+   "langs": 10,
+   "why": "type non retenu (pobrđe)"
+  },
+  {
+   "qid": "Q3124970",
+   "name": "Strp",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | strp)"
+  },
+  {
+   "qid": "Q2451965",
+   "name": "Bogdašići",
+   "langs": 10,
+   "why": "type non retenu (village du monténégro | bogdašići)"
+  },
+  {
+   "qid": "Q2455130",
+   "name": "Gornja Lastva",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | gornja lastva)"
+  },
+  {
+   "qid": "Q3511294",
+   "name": "Đuraševići",
+   "langs": 10,
+   "why": "type non retenu (ville du monténégro | đuraševići)"
+  },
+  {
+   "qid": "Q3047872",
+   "name": "Kaluderac",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | kaluderac)"
+  },
+  {
+   "qid": "Q3047881",
+   "name": "Lapčići",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | lapčići)"
+  },
+  {
+   "qid": "Q3047862",
+   "name": "Pobori",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | pobori)"
+  },
+  {
+   "qid": "Q3555336",
+   "name": "Veliki Zalazi",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | veliki zalazi)"
+  },
+  {
+   "qid": "Q3047328",
+   "name": "Gorovići",
+   "langs": 9,
+   "why": "type non retenu (gorovići)"
+  },
+  {
+   "qid": "Q3047369",
+   "name": "Kolužunj",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | kolužunj)"
+  },
+  {
+   "qid": "Q3281988",
+   "name": "Mali Zalazi",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | mali zalazi)"
+  },
+  {
+   "qid": "Q3047555",
+   "name": "Pelinovo",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | pelinovo)"
+  },
+  {
+   "qid": "Q3124980",
+   "name": "Ukropci",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | ukropci)"
+  },
+  {
+   "qid": "Q3124988",
+   "name": "Čavori",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | čavori)"
+  },
+  {
+   "qid": "Q3047376",
+   "name": "Šišići",
+   "langs": 9,
+   "why": "type non retenu (šišići)"
+  },
+  {
+   "qid": "Q2908694",
+   "name": "Bogišići",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | bogišići)"
+  },
+  {
+   "qid": "Q3048847",
+   "name": "Gošići",
+   "langs": 9,
+   "why": "type non retenu (ville du monténégro | gošići)"
+  },
+  {
+   "qid": "Q2905181",
+   "name": "Bjeloši",
+   "langs": 8,
+   "why": "type non retenu (ville du monténégro | bjeloši)"
+  },
+  {
+   "qid": "Q3359307",
+   "name": "Očinići",
+   "langs": 8,
+   "why": "type non retenu (ville du monténégro | očinići)"
+  },
+  {
+   "qid": "Q3047785",
+   "name": "Prijeradi",
+   "langs": 8,
+   "why": "type non retenu (ville du monténégro | prijeradi)"
+  },
+  {
+   "qid": "Q777203",
+   "name": "Trešnjica",
+   "langs": 8,
+   "why": "type non retenu (trešnjica)"
+  },
+  {
+   "qid": "Q2902531",
+   "name": "Bijelske Kruševice",
+   "langs": 8,
+   "why": "type non retenu (ville du monténégro | bijelske kruševice)"
+  },
+  {
+   "qid": "Q2207359",
+   "name": "Unterseeboot U-72",
+   "langs": 7,
+   "why": "type non retenu (unterseeboot u-72)"
+  }
+ ]
+}

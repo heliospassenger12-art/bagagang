@@ -1,0 +1,374 @@
+{
+ "key": "paphos",
+ "name": "Paphos",
+ "aliases": [
+  "paphos",
+  "pafos"
+ ],
+ "tz": "Asia/Nicosia",
+ "center": [
+  34.767,
+  32.417
+ ],
+ "wikidata": "Q180918",
+ "radiusKm": 15,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q2505824",
+   "name": "Fort de Paphos",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 34.75367,
+   "lon": 32.40964,
+   "langs": 23,
+   "stars": 2,
+   "type": "fort de paphos",
+   "wikidataDescription": "",
+   "frwiki": "Fort de Paphos",
+   "image": "Fort pafos.jpg",
+   "description": "Le fort de Paphos, ou château de Paphos, est situé sur le bord du port de la cité de Paphos. Construit initialement par les Byzantins, il a ensuite été utilisé par les différents occupants convoitant l'île de Chypre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1796353",
+   "name": "Tombeaux des Rois",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 34.77611,
+   "lon": 32.40472,
+   "langs": 19,
+   "stars": 2,
+   "type": "nécropole | tombeaux des rois",
+   "wikidataDescription": "nécropole à Paphos, Chypre",
+   "frwiki": "Tombeaux des Rois (Paphos)",
+   "image": "Tombs of the Kings (Paphos).jpg",
+   "description": "Le site archéologique des Tombeaux des Rois (grec moderne : Τάφοι των Βασιλέων, turc : Kral Mezarları) est un site archéologique situé à 2 km de Paphos, entre Ktima et Kato Paphos, à l'ouest de l’île de Chypre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12065255",
+   "name": "Parc archéologique de Paphos",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 34.75567,
+   "lon": 32.40417,
+   "langs": 14,
+   "stars": 2,
+   "type": "vestiges de l’ancienne nea paphos | parc archéologique de paphos",
+   "wikidataDescription": "vestiges de l’ancienne Nea Paphos, dont la divinité principale était la déesse Aphrodite",
+   "frwiki": "Parc archéologique de Paphos",
+   "image": "Archaeological Park Paphos Cyprus 13.jpg",
+   "description": "Le parc archéologique de Paphos est situé dans la ville de Paphos à l'ouest de Chypre. Également désigné sous le nom de Kato Paphos, on y trouve les vestiges de l’ancienne Nea Paphos, dont la divinité principale était la déesse Aphrodite.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2224564",
+   "name": "Saránda Kolónes",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 34.75766,
+   "lon": 32.40964,
+   "langs": 10,
+   "stars": 2,
+   "type": "saránda kolónes",
+   "wikidataDescription": "",
+   "frwiki": "Saránda Kolónes",
+   "image": "Plan of Saranda Kolones.jpg",
+   "description": "Saránda Kolónes (en grec moderne : Κάστρο Σαράντα Κολώνες ou château des Quarante colonnes) est une ruine d'une forteresse médiévale à l'intérieur du parc archéologique de Paphos. Il est situé juste au nord du port de Paphos, sur l'île de Chypre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11739828",
+   "name": "Áyios Neóphytos",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 34.84639,
+   "lon": 32.44639,
+   "langs": 9,
+   "stars": 2,
+   "type": "áyios neóphytos",
+   "wikidataDescription": "",
+   "frwiki": "Áyios Neóphytos (monastère)",
+   "image": "Agios Neophytos Monastery Cyprus 01.jpg",
+   "description": "Le monastère Áyios Neóphytos ou Áyios Neófytos ou Saint-Néophyte (grec moderne : Ιερά Μονή Αγίου Νεοφύτου) se trouve à 15 km à l'ouest de Paphos sur l'île de Chypre. Ce monastère en partie troglodyte et orné de fresques est l'un des plus connus à Chypre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18922689",
+   "name": "Phare de Paphos",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 34.7606,
+   "lon": 32.4063,
+   "langs": 8,
+   "stars": 2,
+   "type": "phare de chypre | phare de paphos",
+   "wikidataDescription": "phare de Chypre",
+   "frwiki": "Phare de Paphos",
+   "image": "Paphos Lighthouse2.JPG",
+   "description": "Le phare de Paphos est un phare actif situé sur la pointe de Paphos dans le District de Paphos (République de Chypre) dans le sud de l'île de Chypre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5117006",
+   "name": "Église de la Panagía Theosképasti",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 34.757,
+   "lon": 32.4159,
+   "langs": 8,
+   "stars": 2,
+   "type": "église de paphos | église de la panagía theosképasti",
+   "wikidataDescription": "église de Paphos, à Chypre",
+   "frwiki": "Église de la Panagía Theosképasti",
+   "image": "Панагия Теоскепасти. 09.2013.JPG",
+   "description": "L’église de Panagía Theosképasti est une église byzantine de l'Église de Chypre située au centre de la ville de Paphos, à Chypre. Il fait partie d'un secteur inscrit sur la liste du Patrimoine Mondial de l'UNESCO en 1980.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329448",
+   "name": "Musée archéologique de Paphos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 34.7716,
+   "lon": 32.4302,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée archéologique de paphos",
+   "wikidataDescription": "",
+   "frwiki": "Musée archéologique de Paphos",
+   "image": "Archäol. Museum Pafos.JPG",
+   "description": "Le musée archéologique de Paphos est un musée situé à Paphos, à Chypre. Il est composé de 5 salles d'exposition et contient des items depuis l'époque chalcolithique jusqu'au Moyen Âge.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q3559631",
+   "name": "Tsáda",
+   "langs": 52,
+   "why": "type non retenu (commune chypriote | tsáda)"
+  },
+  {
+   "qid": "Q1050707",
+   "name": "Aéroport international de Paphos",
+   "langs": 37,
+   "why": "type non retenu (aéroport desservant paphos | aéroport international de papho)"
+  },
+  {
+   "qid": "Q588760",
+   "name": "Geroskípou",
+   "langs": 30,
+   "why": "type non retenu (commune de chypre | geroskípou)"
+  },
+  {
+   "qid": "Q2538717",
+   "name": "Pégia",
+   "langs": 25,
+   "why": "type non retenu (ville et municipalité du district de paphos | pégia)"
+  },
+  {
+   "qid": "Q5369408",
+   "name": "Émpa",
+   "langs": 17,
+   "why": "type non retenu (village de paphos | émpa)"
+  },
+  {
+   "qid": "Q6353749",
+   "name": "Kallépia",
+   "langs": 17,
+   "why": "type non retenu (kallépia)"
+  },
+  {
+   "qid": "Q5102908",
+   "name": "Chlóraka",
+   "langs": 16,
+   "why": "type non retenu (village de chypre | chlóraka)"
+  },
+  {
+   "qid": "Q6406886",
+   "name": "Kíli",
+   "langs": 16,
+   "why": "type non retenu (kíli)"
+  },
+  {
+   "qid": "Q6417285",
+   "name": "Kissónerga",
+   "langs": 16,
+   "why": "type non retenu (kissónerga)"
+  },
+  {
+   "qid": "Q6967909",
+   "name": "Natá",
+   "langs": 15,
+   "why": "type non retenu (natá)"
+  },
+  {
+   "qid": "Q7678734",
+   "name": "Tála",
+   "langs": 15,
+   "why": "type non retenu (commune chypriote | tála)"
+  },
+  {
+   "qid": "Q6429311",
+   "name": "Koniá",
+   "langs": 14,
+   "why": "type non retenu (village de chypre | koniá)"
+  },
+  {
+   "qid": "Q2333477",
+   "name": "Stroumpí",
+   "langs": 14,
+   "why": "type non retenu (commune chypriote | stroumpí)"
+  },
+  {
+   "qid": "Q7838121",
+   "name": "Tremithoúsa Páfou",
+   "langs": 14,
+   "why": "type non retenu (commune chypriote | tremithoúsa páfou)"
+  },
+  {
+   "qid": "Q4700714",
+   "name": "Achélia",
+   "langs": 13,
+   "why": "type non retenu (achélia)"
+  },
+  {
+   "qid": "Q4818326",
+   "name": "Agía Marinoúda",
+   "langs": 13,
+   "why": "type non retenu (agía marinoúda)"
+  },
+  {
+   "qid": "Q4701560",
+   "name": "Akoursós",
+   "langs": 13,
+   "why": "type non retenu (akoursós)"
+  },
+  {
+   "qid": "Q4751714",
+   "name": "Anaríta",
+   "langs": 13,
+   "why": "type non retenu (village chypriote | anaríta)"
+  },
+  {
+   "qid": "Q6821492",
+   "name": "Mesógi",
+   "langs": 13,
+   "why": "type non retenu (village de chypre | mesógi)"
+  },
+  {
+   "qid": "Q6748198",
+   "name": "Mantriá",
+   "langs": 13,
+   "why": "type non retenu (mantriá)"
+  },
+  {
+   "qid": "Q7806650",
+   "name": "Tími",
+   "langs": 13,
+   "why": "type non retenu (commune chypriote | tími)"
+  },
+  {
+   "qid": "Q4793771",
+   "name": "Ármou",
+   "langs": 12,
+   "why": "type non retenu (ármou)"
+  },
+  {
+   "qid": "Q5383507",
+   "name": "Episkopí Páfou",
+   "langs": 12,
+   "why": "type non retenu (episkopí páfou)"
+  },
+  {
+   "qid": "Q6521475",
+   "name": "Lémpa",
+   "langs": 12,
+   "why": "type non retenu (lémpa)"
+  },
+  {
+   "qid": "Q6755041",
+   "name": "Marathoúnta",
+   "langs": 12,
+   "why": "type non retenu (marathoúnta)"
+  },
+  {
+   "qid": "Q4818096",
+   "name": "Agía Varvára",
+   "langs": 11,
+   "why": "type non retenu (agía varvára)"
+  },
+  {
+   "qid": "Q4830720",
+   "name": "Axýlou",
+   "langs": 10,
+   "why": "type non retenu (axýlou)"
+  },
+  {
+   "qid": "Q5358599",
+   "name": "Eledió",
+   "langs": 10,
+   "why": "type non retenu (eledió)"
+  },
+  {
+   "qid": "Q6533895",
+   "name": "Letýmpou",
+   "langs": 10,
+   "why": "type non retenu (letýmpou)"
+  },
+  {
+   "qid": "Q6821057",
+   "name": "Mésa Chorió",
+   "langs": 10,
+   "why": "type non retenu (mésa chorió)"
+  },
+  {
+   "qid": "Q11818707",
+   "name": "Pitarkoú",
+   "langs": 10,
+   "why": "type non retenu (village chypriote | pitarkoú)"
+  },
+  {
+   "qid": "Q7186388",
+   "name": "Fínikas",
+   "langs": 10,
+   "why": "type non retenu (commune chypriote | fínikas)"
+  },
+  {
+   "qid": "Q4808219",
+   "name": "Barrage d'Asprókremmos",
+   "langs": 5,
+   "why": "relu à la main : barrage hors de la ville, pas un lieu à visiter"
+  }
+ ]
+}

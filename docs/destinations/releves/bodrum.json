@@ -1,0 +1,83 @@
+{
+ "key": "bodrum",
+ "name": "Bodrum",
+ "aliases": [
+  "bodrum"
+ ],
+ "tz": "Europe/Istanbul",
+ "center": [
+  37.0333,
+  27.4306
+ ],
+ "wikidata": "Q172267",
+ "radiusKm": 15,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q45368",
+   "name": "Mausolée d'Halicarnasse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.0379,
+   "lon": 27.4241,
+   "langs": 89,
+   "stars": 4,
+   "type": "une des sept merveilles du monde antique | mausolée d'halicarnasse",
+   "wikidataDescription": "une des Sept Merveilles du monde antique",
+   "frwiki": "Mausolée d'Halicarnasse",
+   "image": "Mausoleum at Halicarnassus at the Bodrum Museum of Underwater Archaeology.jpg",
+   "description": "Le Mausolée d'Halicarnasse est le tombeau monumental de Mausole, satrape de Carie, construit au milieu du IVe siècle av. J.-C. à Halicarnasse, ville du sud-ouest de l'Anatolie (aujourd'hui Bodrum en Turquie).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1113602",
+   "name": "Château Saint-Pierre",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.03167,
+   "lon": 27.42944,
+   "langs": 28,
+   "stars": 2,
+   "type": "château fort | château saint-pierre",
+   "wikidataDescription": "château fort en Turquie",
+   "frwiki": "Château Saint-Pierre",
+   "image": "TurkeyBodrumCastle.jpg",
+   "description": "Le château Saint-Pierre de Bodrum (Bodrum Kalesi) est un château médiéval du sud-ouest de la Turquie construit par les Hospitaliers de Saint-Jean de Jérusalem selon une architecture franque rencontrée en Orient.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q5843680",
+   "name": "Halicarnasse",
+   "langs": 52,
+   "why": "type non retenu (cité antique grecque et carienne | halicarnasse)"
+  },
+  {
+   "qid": "Q28933",
+   "name": "Siège d'Halicarnasse",
+   "langs": 22,
+   "why": "type non retenu (334 av. j.-c | siège d'halicarnasse)"
+  },
+  {
+   "qid": "Q33129341",
+   "name": "Séisme de 2017 en mer Égée",
+   "langs": 12,
+   "why": "type non retenu (séisme de 2017 en mer égée)"
+  },
+  {
+   "qid": "Q4893908",
+   "name": "Caryande",
+   "langs": 12,
+   "why": "type non retenu (cité antique de carie | caryande)"
+  }
+ ]
+}

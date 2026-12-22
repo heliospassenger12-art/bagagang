@@ -1,0 +1,584 @@
+{
+ "key": "gdansk",
+ "name": "Gdańsk",
+ "aliases": [
+  "gdansk",
+  "danzig"
+ ],
+ "tz": "Europe/Warsaw",
+ "center": [
+  54.352,
+  18.6466
+ ],
+ "wikidata": "Q1792",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q517081",
+   "name": "Westerplatte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.4075,
+   "lon": 18.67139,
+   "langs": 31,
+   "stars": 3,
+   "type": "westerplatte",
+   "wikidataDescription": "",
+   "frwiki": "Westerplatte",
+   "image": "Gdansk Westerplatte pomnik 2.jpg",
+   "description": "La Westerplatte est une presqu'île recouverte de sable et de forêts située sur la côte de la Baltique à l'embouchure de la Vistule, à l'entrée du canal menant au port de Gdansk en Pologne. De 1926 à 1939, elle abrita un dépôt de l'armée polonaise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q933903",
+   "name": "Église Sainte-Marie de Gdańsk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.36667,
+   "lon": 18.63333,
+   "langs": 29,
+   "stars": 2,
+   "type": "église polonaise | église sainte-marie de gdańsk",
+   "wikidataDescription": "église polonaise",
+   "frwiki": "Église Sainte-Marie de Gdańsk",
+   "image": "Bazylika Mariacka DSC01870.jpg",
+   "description": "L’église Sainte-Marie ou basilique Notre-Dame-de-l'Assomption (en polonais : Bazylika konkatedralna Wniebowzięcia Najświętszej Maryi Panny) est un édifice religieux catholique de la ville polonaise de Gdansk. Elle est cocathédrale de l'archidiocèse de Gdańsk.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11129717",
+   "name": "Musée de la Seconde Guerre mondiale de Gdańsk",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.35583,
+   "lon": 18.66056,
+   "langs": 22,
+   "stars": 2,
+   "type": "musée | musée de la seconde guerre mondiale de gdańsk",
+   "wikidataDescription": "musée",
+   "frwiki": "Musée de la Seconde Guerre mondiale de Gdańsk",
+   "image": "Museum of the Second World War in Gdańsk 2025b.jpg",
+   "description": "Le musée de la Seconde Guerre mondiale de Gdańsk est une institution culturelle de l’État polonais en projet depuis 2008, et dont l'ouverture au public s'est déroulé en 2017.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2135657",
+   "name": "Hôtel de ville de Gdańsk",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34883,
+   "lon": 18.6527,
+   "langs": 20,
+   "stars": 2,
+   "type": "hôtel de ville de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Hôtel de ville de Gdańsk",
+   "image": "Ayuntamiento Principal, Gdansk, Polonia, 2013-05-20, DD 10.jpg",
+   "description": "L'Hôtel de ville de Gdansk est une ratusz (mairie) historique, située dans la ville de Gdańsk, dans l'arrondissement de Śródmieście.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q534403",
+   "name": "Centre de la solidarité européenne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.36123,
+   "lon": 18.64942,
+   "langs": 16,
+   "stars": 2,
+   "type": "bibliothèque | centre de la solidarité européenne",
+   "wikidataDescription": "bibliothèque",
+   "frwiki": "Centre de la solidarité européenne",
+   "image": "Zjazd KOED Gdańsk 2015 - 77.JPG",
+   "description": "Le Centre de la solidarité européenne, en polonais Europejskie Centrum Solidarności, est un musée situé à Gdańsk en Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4845346",
+   "name": "Musée maritime national de Gdańsk",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.3507,
+   "lon": 18.659,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée maritime national de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Musée maritime national de Gdańsk",
+   "image": "Narodowe Muzeum Morskie logo.svg",
+   "description": "Le musée maritime national de Gdańsk (en polonais Narodowe Muzeum Morskie w Gdańsku), jusqu'au 10 décembre 2013 musée maritime central de Gdańsk (Centralne Muzeum Morskie w Gdańsku) est un musée consacré à la marine, la construction des bateaux et la pêche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q253930",
+   "name": "Grue médiévale de Gdańsk",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.3506,
+   "lon": 18.6575,
+   "langs": 15,
+   "stars": 2,
+   "type": "grue médiévale de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Grue médiévale de Gdańsk",
+   "image": "Medieval crane Żuraw, Gdańsk, Pomeranian Voivodeship.jpg",
+   "description": "La grue médiévale de Gdańsk est une grue portuaire et une porte de l'eau classée monument historique le 18 décembre 1959.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q764396",
+   "name": "Monument aux ouvriers du chantier naval tombés en 1970",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.3605,
+   "lon": 18.6492,
+   "langs": 15,
+   "stars": 2,
+   "type": "monument commémoratif | monument aux ouvriers du chantier naval tombés en 1970",
+   "wikidataDescription": "monument commémoratif",
+   "frwiki": "Monument aux ouvriers du chantier naval tombés en 1970",
+   "image": "Monument to the Fallen Shipyard Workers of 1970 in Gdańsk.jpg",
+   "description": "Le Monument aux ouvriers du chantier naval tombés en 1970 (en polonais Pomnik Poległych Stoczniowców 1970) est un monument inauguré en décembre 1980 près de l'entrée des chantiers navals de Gdańsk, alors dénommés chantiers Lénine, à Gdańsk (Pologne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q783294",
+   "name": "Fontaine de Neptune",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34856,
+   "lon": 18.65338,
+   "langs": 14,
+   "stars": 2,
+   "type": "construction artistique | fontaine de neptune",
+   "wikidataDescription": "construction artistique située à Gdańsk (Pologne)",
+   "frwiki": "Fontaine de Neptune (Gdańsk)",
+   "image": "Monumento Neptuno, Gdansk, Polonia, 2013-05-20, DD 03.jpg",
+   "description": "La fontaine de Neptune est une fontaine historique de Gdańsk, en Pologne, construite au XVIIe siècle à l'initiative du maire Bartłomiej Schachmann et des autorités locales.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1426552",
+   "name": "Porte Dorée",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34967,
+   "lon": 18.64802,
+   "langs": 14,
+   "stars": 2,
+   "type": "monument de pologne | porte dorée",
+   "wikidataDescription": "monument de Pologne",
+   "frwiki": "Porte Dorée (Gdańsk)",
+   "image": "Golden Gate in Gdańsk.PNG",
+   "description": "La Porte Dorée (en polonais: Zlota Brama; en allemand : Langgasser Tor) dans le centre de Gdańsk, (ancien nom allemand: Danzig), en Pologne, est l'une des plus importantes attractions touristiques de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1450669",
+   "name": "Porte Verte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34794,
+   "lon": 18.65573,
+   "langs": 14,
+   "stars": 2,
+   "type": "porte verte",
+   "wikidataDescription": "",
+   "frwiki": "Porte Verte",
+   "image": "Gdańsk, Brama Zielona (WLZ14).JPG",
+   "description": "La porte Verte (en polonais : Brama Zielona, en allemand : initialement Koggentor, maintenant Grünes Tor) est située dans la vieille ville de Gdansk, en Pologne. Elle en est l'une des plus remarquables attractions touristiques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q715753",
+   "name": "Cour d'Artus",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34877,
+   "lon": 18.65337,
+   "langs": 13,
+   "stars": 2,
+   "type": "cour d'artus",
+   "wikidataDescription": "",
+   "frwiki": "Cour d'Artus",
+   "image": "Corte Artus, Gdansk, Polonia, 2013-05-20, DD 03.jpg",
+   "description": "La Cour d'Artus, anciennement connue sous la dénomination Junkerhof(en polonais : Dwór Artusa ; allemand : Artushof) désigne à la fois une place et un bâtiment en marquant l'entrée, situés au centre de la ville de Gdańsk, en Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1409002",
+   "name": "Forteresse de Wisłoujście",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.39586,
+   "lon": 18.67914,
+   "langs": 11,
+   "stars": 2,
+   "type": "forteresse de wisłoujście",
+   "wikidataDescription": "",
+   "frwiki": "Forteresse de Wisłoujście",
+   "image": "Gdansk Wisłoujście Fortress 1.jpg",
+   "description": "La forteresse de Wisłoujście, ou forteresse de Weichselmünde (en polonais Twierdza Wisłoujście, en allemand Festung Weichselmünde) est une forteresse historique située près de Gdansk, voïvodie de Poméranie, en Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1549228",
+   "name": "Grand Arsenal de Gdańsk",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.35056,
+   "lon": 18.64917,
+   "langs": 11,
+   "stars": 2,
+   "type": "grand arsenal de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Grand Arsenal de Gdańsk",
+   "image": "Gran Armería, Gdansk, Polonia, 2013-05-20, DD 12.jpg",
+   "description": "Le Grand Arsenal de Gdańsk (en polonais : Wielka Zbrojownia w Gdańsku ; en allemand : Das Große Zeughaus) est un monument situé à Gdańsk, en Pologne. Il est le bâtiment maniériste laïc le plus impressionnant de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q479323",
+   "name": "Église Sainte-Catherine de Gdańsk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.35396,
+   "lon": 18.65088,
+   "langs": 11,
+   "stars": 2,
+   "type": "église de gdansk | église sainte-catherine de gdańsk",
+   "wikidataDescription": "église de Gdansk en Pologne",
+   "frwiki": "Église Sainte-Catherine de Gdańsk",
+   "image": "Iglesia de Santa Catalina, Gdansk, Polonia, 2013-05-20, DD 03.jpg",
+   "description": "L'église Sainte-Catherine de Gdańsk est la plus ancienne église de la ville de Gdańsk, en Pologne. C'était une église protestante de 1545 jusqu'en 1945, après quoi elle est devenue une église catholique de rite latin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1796127",
+   "name": "Chapelle royale de Gdańsk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.34982,
+   "lon": 18.65328,
+   "langs": 9,
+   "stars": 2,
+   "type": "chapelle royale de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Chapelle royale de Gdańsk",
+   "image": "Capilla Real, Gdansk, Polonia, 2013-05-20, DD 01.jpg",
+   "description": "La Chapelle Royale de Gdańsk (en polonais Kaplica Królewska) est une chapelle catholique de style baroque située dans la ville principale de Gdańsk.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1623993",
+   "name": "Porte Haute",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.34992,
+   "lon": 18.64652,
+   "langs": 9,
+   "stars": 2,
+   "type": "porte haute",
+   "wikidataDescription": "",
+   "frwiki": "Porte Haute (Gdańsk)",
+   "image": "Puerta Alta, Gdansk, Polonia, 2013-05-20, DD 04.jpg",
+   "description": "La porte Haute (en polonais Brama Wyżynna) est une porte de ville de Gdańsk.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q445876",
+   "name": "Ancien hôtel de ville de Gdańsk",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.35389,
+   "lon": 18.64806,
+   "langs": 8,
+   "stars": 2,
+   "type": "ancien hôtel de ville de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Ancien hôtel de ville de Gdańsk",
+   "image": "SM Gdańsk Ratusz Staromiejski (0) ID 635538.jpg",
+   "description": "L'ancien hôtel de ville (en allemand : Altstädtisches Rathaus) est un hôtel de ville historique de la fin du XVIe siècle situé dans la vieille ville de Gdańsk, non loin du Grand Moulin et de l'église Saint-Joseph.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q734863",
+   "name": "Grand Moulin de Gdansk",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 54.35403,
+   "lon": 18.65,
+   "langs": 8,
+   "stars": 2,
+   "type": "grand moulin de gdansk",
+   "wikidataDescription": "",
+   "frwiki": "Grand Moulin de Gdansk",
+   "image": "SM Gdańsk Wielki Młyn (2) ID 635793.jpg",
+   "description": "Le Grand Moulin (Wielki Młyn en polonais) sur l'île de Radunia dans la vieille ville de Gdańsk est l'un des plus grands édifices économiques du Moyen Âge.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2499641",
+   "name": "Maison Uphagen",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.34923,
+   "lon": 18.64927,
+   "langs": 8,
+   "stars": 2,
+   "type": "maison uphagen | maison uphagen",
+   "wikidataDescription": "maison Uphagen",
+   "frwiki": "Maison Uphagen",
+   "image": "Kamienica Gdańsk, ul. Długa 12 by AW.jpg",
+   "description": "La Maison Uphagen est l'un des monuments architecturaux les plus importants de Gdańsk. Elle a été construite sur Langgasse dans les années 1780.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q695682",
+   "name": "Rue Longue",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 54.3497,
+   "lon": 18.6482,
+   "langs": 7,
+   "stars": 2,
+   "type": "rue de gdańsk | rue longue",
+   "wikidataDescription": "rue de Gdańsk, Pologne",
+   "frwiki": "Rue Longue (Gdańsk)",
+   "image": "Gdansk DomSchumannow.JPG",
+   "description": "La Rue Longue (en polonais : Ulica Długa, en allemand : Langgasse) dans le centre historique de la ville de Gdańsk, en Pologne, est l'une des plus importantes attractions touristiques de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q455096",
+   "name": "Sołdek",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 54.35139,
+   "lon": 18.65889,
+   "langs": 7,
+   "stars": 2,
+   "type": "sołdek",
+   "wikidataDescription": "",
+   "frwiki": "Sołdek",
+   "image": "SS Sołdek in Gdańsk.jpg",
+   "description": "Le SS Sołdek est un navire minéralier polonais.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1669899",
+   "name": "Église Saint-Jean de Gdańsk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 54.35194,
+   "lon": 18.656,
+   "langs": 7,
+   "stars": 2,
+   "type": "église saint-jean de gdańsk",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Jean de Gdańsk",
+   "image": "Danzig Johanniskirche.jpg",
+   "description": "L'Église Saint-Jean de Gdansk est une église gothique, autrefois église paroissiale, située dans la ville principale de Gdańsk, en Pologne. Elle est l'un des monuments les plus précieux de la ville.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q216173",
+   "name": "Ville libre de Dantzig",
+   "langs": 57,
+   "why": "type non retenu (ancien état | ville libre de dantzig)"
+  },
+  {
+   "qid": "Q182385",
+   "name": "Stade Gdańsk",
+   "langs": 49,
+   "why": "relu à la main : stade"
+  },
+  {
+   "qid": "Q533034",
+   "name": "Bataille de Westerplatte",
+   "langs": 36,
+   "why": "type non retenu (bataille de la seconde guerre mondiale | bataille de westerp)"
+  },
+  {
+   "qid": "Q564388",
+   "name": "Défense de la poste centrale polonaise de Dantzig",
+   "langs": 19,
+   "why": "type non retenu (bataille de la seconde guerre mondiale | défense de la poste)"
+  },
+  {
+   "qid": "Q901954",
+   "name": "Siège de Dantzig",
+   "langs": 17,
+   "why": "type non retenu (1807 | siège de dantzig)"
+  },
+  {
+   "qid": "Q557448",
+   "name": "Gare centrale de Gdańsk",
+   "langs": 17,
+   "why": "type non retenu (gare ferroviaire polonaise | gare centrale de gdańsk)"
+  },
+  {
+   "qid": "Q2354105",
+   "name": "Siège de Dantzig",
+   "langs": 15,
+   "why": "type non retenu (siège de dantzig)"
+  },
+  {
+   "qid": "Q995277",
+   "name": "Mokry Dwór",
+   "langs": 14,
+   "why": "type non retenu (village de pologne | mokry dwór)"
+  },
+  {
+   "qid": "Q1967790",
+   "name": "Bataille d'Oliwa",
+   "langs": 13,
+   "why": "type non retenu (bataille d'oliwa)"
+  },
+  {
+   "qid": "Q1837513",
+   "name": "Nowy Port",
+   "langs": 11,
+   "why": "type non retenu (nowy port)"
+  },
+  {
+   "qid": "Q2732849",
+   "name": "Hala Olivia",
+   "langs": 11,
+   "why": "type non retenu (salle omnisports | hala olivia)"
+  },
+  {
+   "qid": "Q1222000",
+   "name": "Voïvodie de Gdańsk",
+   "langs": 11,
+   "why": "type non retenu (voïvodie de gdańsk)"
+  },
+  {
+   "qid": "Q541765",
+   "name": "Wrzeszcz",
+   "langs": 10,
+   "why": "type non retenu (wrzeszcz)"
+  },
+  {
+   "qid": "Q866378",
+   "name": "Biskupia Górka",
+   "langs": 9,
+   "why": "type non retenu (montagne polonaise | biskupia górka)"
+  },
+  {
+   "qid": "Q3356845",
+   "name": "Orunia-Św. Wojciech-Lipce",
+   "langs": 8,
+   "why": "type non retenu (orunia-św. wojciech-lipce)"
+  },
+  {
+   "qid": "Q1992111",
+   "name": "Siège de Dantzig",
+   "langs": 7,
+   "why": "type non retenu (1813 | siège de dantzig)"
+  },
+  {
+   "qid": "Q323645",
+   "name": "Grande synagogue de Dantzig",
+   "langs": 7,
+   "why": "relu à la main : détruite en 1939"
+  },
+  {
+   "qid": "Q7784900",
+   "name": "Pont du Troisième millénaire Jean-Paul II",
+   "langs": 7,
+   "why": "relu à la main : pont routier, pas un lieu à visiter"
+  },
+  {
+   "qid": "Q2309434",
+   "name": "Maison Speymann",
+   "langs": 6,
+   "why": "doublon de Fontaine de Neptune"
+  }
+ ]
+}
