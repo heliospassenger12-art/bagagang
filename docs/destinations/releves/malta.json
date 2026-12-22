@@ -1,0 +1,1010 @@
+{
+ "key": "malta",
+ "name": "Malte",
+ "aliases": [
+  "malte",
+  "malta",
+  "la valette",
+  "valletta"
+ ],
+ "tz": "Europe/Malta",
+ "center": [
+  35.88,
+  14.4
+ ],
+ "wikidata": "Q233",
+ "radiusKm": 25,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q755514",
+   "name": "Hypogée de Ħal Saflieni",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.87133,
+   "lon": 14.50739,
+   "langs": 46,
+   "stars": 3,
+   "type": "cimetière préhistorique souterrain | hypogée de ħal saflieni",
+   "wikidataDescription": "cimetière préhistorique souterrain",
+   "frwiki": "Hypogée de Ħal Saflieni",
+   "image": "Hypogée Hal Saflieni.jpg",
+   "description": "L’hypogée de Ħal Saflieni est un hypogée préhistorique situé à Malte. Les découvertes archéologiques réalisées sur le site ont contribué à définir une courte phase spécifique du Néolithique final au sein de la Préhistoire de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q613619",
+   "name": "Co-cathédrale Saint-Jean de La Valette",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.89778,
+   "lon": 14.51278,
+   "langs": 34,
+   "stars": 3,
+   "type": "cathédrale de la valette | co-cathédrale saint-jean de la valette",
+   "wikidataDescription": "cathédrale de La Valette, Malte",
+   "frwiki": "Co-cathédrale Saint-Jean de La Valette",
+   "image": "St John's Co-Cathedral, Valletta 001.jpg",
+   "description": "La co-cathédrale Saint-Jean est une cathédrale catholique située à La Valette, à Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1368885",
+   "name": "Palais magistral",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.89883,
+   "lon": 14.51406,
+   "langs": 26,
+   "stars": 2,
+   "type": "résidence officielle du président de malte | palais magistral",
+   "wikidataDescription": "résidence officielle du président de Malte",
+   "frwiki": "Palais magistral (Malte)",
+   "image": "Valletta St Johns square Malta 2014 3.jpg",
+   "description": "Le palais magistral (en maltais Palazz Maġistrali) ou Palazz tal-Belt (Palais de la cité ou de La Valette), plus simplement Il-Palazz (le Palais) ou encore Grandmaster's Palace (Palais du grand maître) est un édifice monumental situé à La Valette, et la…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1630170",
+   "name": "Cathédrale Saint-Pierre-et-Saint-Paul de Mdina",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.88639,
+   "lon": 14.40389,
+   "langs": 25,
+   "stars": 2,
+   "type": "lieu de culte catholique | cathédrale saint-pierre-et-saint-paul de mdina",
+   "wikidataDescription": "lieu de culte catholique",
+   "frwiki": "Cathédrale Saint-Pierre-et-Saint-Paul de Mdina",
+   "image": "St Paul's Cathedral Mdina.jpg",
+   "description": "La cathédrale Saint-Pierre-et-Saint-Paul de Mdina (couramment appelée « cathédrale Saint-Paul ») est une cathédrale catholique, église principale de l’archidiocèse catholique de Malte (l’un des deux diocèses de Malte) avec la co-cathédrale Saint-Jean de La…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q742598",
+   "name": "Għar Dalam",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.83642,
+   "lon": 14.52803,
+   "langs": 24,
+   "stars": 2,
+   "type": "grotte de l'île de malte | għar dalam",
+   "wikidataDescription": "grotte de l'île de Malte",
+   "frwiki": "Għar Dalam",
+   "image": "GharDalam-intérieur Grotte.jpg",
+   "description": "Għar Dalam est une grotte et un site préhistorique situé près de la ville de Birżebbuġa, dans le Sud-Est de l'ile de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2207146",
+   "name": "Fort Saint-Ange",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.89194,
+   "lon": 14.51833,
+   "langs": 22,
+   "stars": 2,
+   "type": "fort saint-ange",
+   "wikidataDescription": "",
+   "frwiki": "Fort Saint-Ange",
+   "image": "Malta-Fort-StAngelo-56.jpg",
+   "description": "Le Fort Saint-Ange (Fort Sant'Angelo, anciennement Castrum Maris) est un fort militaire, édifié dans la commune de Il-Birgu au sud du Grand Harbour sur l'île de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q882491",
+   "name": "Grotte bleue",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.82139,
+   "lon": 14.45667,
+   "langs": 22,
+   "stars": 2,
+   "type": "grotte | grotte bleue",
+   "wikidataDescription": "grotte à Malte",
+   "frwiki": "Grotte bleue (Malte)",
+   "image": "Grotto0287.JPG",
+   "description": "La grotte bleue (blue grotto) est une grotte maritime longue de 43 m avec une profondeur allant jusqu’à 40 m, enchevêtrée avec six autres grottes successives. Elle se trouve près de Wied iż-Żurrieq au sud de Żurrieq au sud-ouest de l’île de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1438745",
+   "name": "Fort Saint-Elme",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.90194,
+   "lon": 14.51861,
+   "langs": 21,
+   "stars": 2,
+   "type": "forteresse | fort saint-elme",
+   "wikidataDescription": "forteresse située à l'extrémité de la péninsule de Xiberras à Malte",
+   "frwiki": "Fort Saint-Elme (Malte)",
+   "image": "Fort St. Elmo; Valletta, Malta.jpg",
+   "description": "Le fort Saint-Elme (en anglais : Fort St. Elmo ; en maltais : Forti Sant’ Iermu) est une forteresse située à l'extrémité de la péninsule de Xiberras à Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q867647",
+   "name": "Citadelle de Gozo",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 36.04647,
+   "lon": 14.23957,
+   "langs": 20,
+   "stars": 2,
+   "type": "forteresse de l'archipel de malte | citadelle de gozo",
+   "wikidataDescription": "forteresse de l'archipel de Malte, sur l'île de Gozo",
+   "frwiki": "Citadelle de Gozo",
+   "image": "Citadel.png",
+   "description": "La Citadelle de Gozo, aussi connue sous le nom de Castello est un ensemble de fortifications dominant la ville d'Ir-Rabat, capitale de l'île de Gozo appartenant à l'archipel maltais.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1431801",
+   "name": "Fort Ricasoli",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.8975,
+   "lon": 14.52583,
+   "langs": 19,
+   "stars": 2,
+   "type": "fort | fort ricasoli",
+   "wikidataDescription": "fort à Malte",
+   "frwiki": "Fort Ricasoli",
+   "image": "Sudika Kalkara Fort Ricasoli.jpg",
+   "description": "Le fort Ricasoli (en maltais Il-Forti Rikażli) est une fortification des chevaliers de l'ordre de Saint-Jean de Jérusalem à Kalkara sur l'île de Malte sur la pointe Sottile. Juste à côté, se situe le studio de cinéma Malta Film Studios.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1549852",
+   "name": "Palais Saint-Antoine",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.89639,
+   "lon": 14.44694,
+   "langs": 17,
+   "stars": 2,
+   "type": "résidence officielle du président de malte | palais saint-antoine",
+   "wikidataDescription": "résidence officielle du président de Malte",
+   "frwiki": "Palais Saint-Antoine",
+   "image": "Malta Attard San Anton Palace BW 2011-10-09 10-06-16.jpg",
+   "description": "Le palais Saint-Antoine (en maltais : Palazz ta' Sant'Anton ; en anglais : St Anton Palace) est un palais situé à Attard, sur l'île de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2898298",
+   "name": "Musée national d'archéologie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.8975,
+   "lon": 14.51125,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée d'archéologie | musée national d'archéologie",
+   "wikidataDescription": "musée d'archéologie à La Vallette, Malte",
+   "frwiki": "Musée national d'archéologie (Malte)",
+   "image": "Malta - Valletta - Triq ir-Repubblika + Auberge de Provence 01 ies.jpg",
+   "description": "Le Musée national d'archéologie (en maltais Il-Mużew Nazzjonali tal-Arkeoloġija, en anglais National Museum of Archaeology) de Malte est situé à La Valette, dans l'auberge hospitalière de la langue de Provence construit en 1571 en même temps que la ville…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q991665",
+   "name": "Palais Verdala",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.86152,
+   "lon": 14.40062,
+   "langs": 16,
+   "stars": 2,
+   "type": "monument | palais verdala",
+   "wikidataDescription": "monument à Malte dans le Buskett Gardens",
+   "frwiki": "Palais Verdala",
+   "image": "Building Malta.jpg",
+   "description": "Le palais Verdala (en maltais : Palazz Verdala ; en anglais : Verdala Palace) est une résidence de campagne située à Is-Siġġiewi, réalisée sur les plans de Ġlormu Cassar en 1586 à la demande du grand maître de l'ordre de Saint-Jean de Jérusalem Hugues…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1366489",
+   "name": "Fort Manoel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.90278,
+   "lon": 14.50528,
+   "langs": 13,
+   "stars": 2,
+   "type": "fort manoel",
+   "wikidataDescription": "",
+   "frwiki": "Fort Manoel",
+   "image": "Malta - Gzira - Manoel Island - Fort Manoel (Ferry Sliema-Valletta) 02 ies.jpg",
+   "description": "Le Fort Manoel est une fortification qui se dresse à Malte sur l'île Manoel, située face à la ville de Il-Gżira dans le Marsamxett Harbour au nord de La Valette et commande l'accès de ce port ainsi qu'au mouillage de la crique de Tas-Sliema.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1017641",
+   "name": "Jardins du Bosquet",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 35.86139,
+   "lon": 14.39889,
+   "langs": 13,
+   "stars": 2,
+   "type": "jardins du bosquet",
+   "wikidataDescription": "",
+   "frwiki": "Jardins du Bosquet",
+   "image": "Malta - Siggiewi - Buskett Gardens+Verdala Palace (Laferla Cross) 01 ies.jpg",
+   "description": "Les Jardins du Bosquet (en maltais : Boschetto ; en anglais : Buskett Garden) sont la seule surface boisée de l'archipel maltais, d'une surface d'environ 30 ha, autour du wied il-Luq.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1738896",
+   "name": "Tour Sainte-Agathe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.97467,
+   "lon": 14.34297,
+   "langs": 12,
+   "stars": 2,
+   "type": "tour sainte-agathe",
+   "wikidataDescription": "",
+   "frwiki": "Tour Sainte-Agathe",
+   "image": "St. Agatha's Tower-NW.JPG",
+   "description": "La tour Sainte-Agathe (en anglais St. Agatha's Tower, en maltais Torri ta 'Sant'Agata), ou plus communément appelée la Tour Rouge à cause de sa couleur, est une des tours côtières de Malte, située dans la ville d'Il-Mellieħa.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1997378",
+   "name": "Fort Saint-Michel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.8844,
+   "lon": 14.5189,
+   "langs": 11,
+   "stars": 2,
+   "type": "fort saint-michel",
+   "wikidataDescription": "",
+   "frwiki": "Fort Saint-Michel (Malte)",
+   "image": "Senglea Land Front 1725.jpg",
+   "description": "Le fort Saint Michel (en maltais Il-Forti San Mikiel et Fort St. Michael en anglais) est un fort militaire, édifié sur la presqu'île d'Isla au sud du Grand Port sur l'île de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6974470",
+   "name": "MUŻA",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 35.89639,
+   "lon": 14.51139,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée d'art | muża",
+   "wikidataDescription": "musée d'art à Malte",
+   "frwiki": "MUŻA",
+   "image": "Auberge d'Italie, Valletta 002.jpg",
+   "description": "Le MUŻA (acronyme de Mużew Nazzjonali tal-Arti, en français : Musée National des Arts) est un musée d'art situé à La Valette, dans l'auberge hospitalière d'Italie. Inauguré en 2018, il est géré par Heritage Malta.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15527073",
+   "name": "Aqueduc Wignacourt",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 35.89,
+   "lon": 14.47,
+   "langs": 10,
+   "stars": 2,
+   "type": "partie du système de canalisations construit | aqueduc wignacourt",
+   "wikidataDescription": "partie du système de canalisations construit à Malte au début du XVIIe siècle",
+   "frwiki": "Aqueduc Wignacourt",
+   "image": "Malta - Santa Venera - Triq il-Kbira San Guzepp + aqueduct + council 04 ies.jpg",
+   "description": "L'Aqueduc Wignacourt est une partie du système de canalisations construit à Malte au début du XVIIe siècle afin de pourvoir en eau La Valette, la nouvelle capitale de l'île. Il mesure 5,2 km.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q810099",
+   "name": "Basilique Saint-Georges de Rabat",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.044,
+   "lon": 14.2392,
+   "langs": 9,
+   "stars": 2,
+   "type": "basilique catholique | basilique saint-georges de rabat",
+   "wikidataDescription": "basilique catholique à Rabat, sur l'île de Gozo (Malte)",
+   "frwiki": "Basilique Saint-Georges de Rabat",
+   "image": "Basílica de San Jorge, Victoria, isla de Gozo, Malta, 2021-08-22, DD 04.jpg",
+   "description": "La basilique Saint-Georges, également connu sous le nom d'église collégiale Saint-Georges (en maltais : San orġ) est une basilique catholique du diocèse de Gozo située à Rabat, sur l'île de Gozo (Malte).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3013993",
+   "name": "Musée maritime de Malte",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.88764,
+   "lon": 14.52083,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée maritime de malte",
+   "wikidataDescription": "",
+   "frwiki": "Musée maritime de Malte",
+   "image": "Malta Maritime Museum from Senglea.jpg",
+   "description": "Le musée maritime de Malte est situé dans une ancienne installation navale à Vittoriosa, près de La Valette, sur l'île de Malte. Il présente l'histoire maritime de Malte depuis la Préhistoire jusqu'à nos jours, île étroitement liée à la mer Méditerranée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1234300",
+   "name": "Basilique Sainte-Hélène de Birkirkara",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.9,
+   "lon": 14.4653,
+   "langs": 8,
+   "stars": 2,
+   "type": "basilique catholique | basilique sainte-hélène de birkirkara",
+   "wikidataDescription": "basilique catholique à Malte",
+   "frwiki": "Basilique Sainte-Hélène de Birkirkara",
+   "image": "Birkirkara-parish-church.jpg",
+   "description": "La basilique Sainte-Hélène (en maltais : Bażilika ta' Sant' Elena) est une basilique catholique située dans la ville de Birkirkara, à Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1494719",
+   "name": "Église Saint-Paul de Rabat",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.88183,
+   "lon": 14.39929,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église saint-paul de rabat",
+   "wikidataDescription": "église à Malte",
+   "frwiki": "Église Saint-Paul de Rabat",
+   "image": "Basílica de San Pablo, Rabat, isla de Malta, Malta, 2021-08-25, DD 167.jpg",
+   "description": "L'église paroissiale Saint-Paul de Rabat (en maltais : Knisja Parrokjali ta’ San Pawl, en anglais : Parish Church of St Paul) est une importante église baroque de Rabat sur l'île de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15958464",
+   "name": "Église Saint-Publius de Floriana",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 35.89244,
+   "lon": 14.50483,
+   "langs": 8,
+   "stars": 2,
+   "type": "église catholique | église saint-publius de floriana",
+   "wikidataDescription": "église catholique à Malte",
+   "frwiki": "Église Saint-Publius de Floriana",
+   "image": "Iglesia de San Publius, Floriana, isla de Malta, Malta, 2021-08-25, DD 176.jpg",
+   "description": "L'église paroissiale Saint-Publius est une église catholique située à Floriana, à Malte, dont la dédicace intervint le 15 mars 1844.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5680355",
+   "name": "Jardins Hastings",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 35.89722,
+   "lon": 14.50833,
+   "langs": 6,
+   "stars": 2,
+   "type": "jardins hastings",
+   "wikidataDescription": "",
+   "frwiki": "Jardins Hastings",
+   "image": "Malta - Valletta - Triq il-Papa Piju V - Hastings Gardens - Monument to Lord Hastings 02 ies.jpg",
+   "description": "Les Jardins Hastings (en maltais: Ġnien Hastings) sont un jardin public de La Valette, la capitale de Malte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3014352",
+   "name": "Musée national des sciences naturelles de Malte",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 35.885,
+   "lon": 14.4037,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée national des sciences naturelles de malte",
+   "wikidataDescription": "",
+   "frwiki": "Musée national des sciences naturelles de Malte",
+   "image": "Natural History Museum Mdina (6810109710).jpg",
+   "description": "Le Musée national des sciences naturelles de Malte (en maltais Mużew Nazzjonali tal-Istorja Naturali, en anglais National Museum of Natural History) est situé à Mdina, à l'intérieur du Palais Vilhena.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q23800",
+   "name": "La Valette",
+   "langs": 163,
+   "why": "type non retenu (capitale de malte | la valette)"
+  },
+  {
+   "qid": "Q39583",
+   "name": "Birkirkara",
+   "langs": 70,
+   "why": "type non retenu (ville de malte | birkirkara)"
+  },
+  {
+   "qid": "Q170488",
+   "name": "Gozo",
+   "langs": 68,
+   "why": "type non retenu (île maltaise | gozo)"
+  },
+  {
+   "qid": "Q39526",
+   "name": "Tas-Sliema",
+   "langs": 59,
+   "why": "type non retenu (ville de malte | tas-sliema)"
+  },
+  {
+   "qid": "Q207277",
+   "name": "L-Imdina",
+   "langs": 57,
+   "why": "type non retenu (ville de malte | l-imdina)"
+  },
+  {
+   "qid": "Q191098",
+   "name": "Comino",
+   "langs": 56,
+   "why": "type non retenu (île maltaise | comino)"
+  },
+  {
+   "qid": "Q193896",
+   "name": "Malte",
+   "langs": 53,
+   "why": "type non retenu (île maltaise | malte)"
+  },
+  {
+   "qid": "Q58732",
+   "name": "Grand siège de Malte",
+   "langs": 53,
+   "why": "type non retenu (siège mené par les ottomans | grand siège de malte)"
+  },
+  {
+   "qid": "Q752348",
+   "name": "Ir-Rabat",
+   "langs": 50,
+   "why": "type non retenu (ir-rabat)"
+  },
+  {
+   "qid": "Q216862",
+   "name": "Ġgantija",
+   "langs": 48,
+   "why": "type non retenu (complexe de temples préhistoriques | ġgantija)"
+  },
+  {
+   "qid": "Q743970",
+   "name": "Filfla",
+   "langs": 46,
+   "why": "type non retenu (île maltaise | filfla)"
+  },
+  {
+   "qid": "Q669979",
+   "name": "San Ġiljan",
+   "langs": 45,
+   "why": "type non retenu (ville de malte | san ġiljan)"
+  },
+  {
+   "qid": "Q752346",
+   "name": "Il-Birgu",
+   "langs": 45,
+   "why": "type non retenu (ville de malte | il-birgu)"
+  },
+  {
+   "qid": "Q39520",
+   "name": "Mosta",
+   "langs": 43,
+   "why": "type non retenu (ville de malte | mosta)"
+  },
+  {
+   "qid": "Q44381",
+   "name": "Ir-Rabat",
+   "langs": 43,
+   "why": "type non retenu (ville de malte | ir-rabat)"
+  },
+  {
+   "qid": "Q39521",
+   "name": "San Pawl il-Baħar",
+   "langs": 42,
+   "why": "type non retenu (ville de malte | san pawl il-baħar)"
+  },
+  {
+   "qid": "Q39518",
+   "name": "Ħaż-Żabbar",
+   "langs": 42,
+   "why": "type non retenu (ville de malte | ħaż-żabbar)"
+  },
+  {
+   "qid": "Q753383",
+   "name": "Temples mégalithiques de Malte",
+   "langs": 42,
+   "why": "type non retenu (ensemble de temples présents | temples mégalithiques de malt)"
+  },
+  {
+   "qid": "Q672289",
+   "name": "Aéroport international de Malte",
+   "langs": 41,
+   "why": "type non retenu (aéroport desservant malta | aéroport international de malte)"
+  },
+  {
+   "qid": "Q757225",
+   "name": "Bormla",
+   "langs": 40,
+   "why": "type non retenu (ville de malte | bormla)"
+  },
+  {
+   "qid": "Q832807",
+   "name": "Il-Furjana",
+   "langs": 39,
+   "why": "type non retenu (ville de malte | il-furjana)"
+  },
+  {
+   "qid": "Q632097",
+   "name": "Gżira",
+   "langs": 39,
+   "why": "type non retenu (ville de malte | gżira)"
+  },
+  {
+   "qid": "Q828250",
+   "name": "Cominotto",
+   "langs": 39,
+   "why": "type non retenu (île maltaise | cominotto)"
+  },
+  {
+   "qid": "Q781921",
+   "name": "Marsaxlokk",
+   "langs": 37,
+   "why": "type non retenu (ville de malte | marsaxlokk)"
+  },
+  {
+   "qid": "Q343001",
+   "name": "Il-Ħamrun",
+   "langs": 37,
+   "why": "type non retenu (ville de malte | il-ħamrun)"
+  },
+  {
+   "qid": "Q755979",
+   "name": "Il-Mellieħa",
+   "langs": 37,
+   "why": "type non retenu (ville de malte | il-mellieħa)"
+  },
+  {
+   "qid": "Q44417",
+   "name": "Iż-Żurrieq",
+   "langs": 37,
+   "why": "type non retenu (ville de malte | iż-żurrieq)"
+  },
+  {
+   "qid": "Q44392",
+   "name": "Iż-Żejtun",
+   "langs": 37,
+   "why": "type non retenu (ville de malte | iż-żejtun)"
+  },
+  {
+   "qid": "Q258028",
+   "name": "Birżebbuġa",
+   "langs": 36,
+   "why": "type non retenu (ville de malte | birżebbuġa)"
+  },
+  {
+   "qid": "Q267431",
+   "name": "Marsa",
+   "langs": 36,
+   "why": "type non retenu (ville de malte | marsa)"
+  },
+  {
+   "qid": "Q846589",
+   "name": "Paola",
+   "langs": 36,
+   "why": "type non retenu (ville de malte | paola)"
+  },
+  {
+   "qid": "Q755984",
+   "name": "Îles de Saint-Paul",
+   "langs": 36,
+   "why": "type non retenu (îles de saint-paul)"
+  },
+  {
+   "qid": "Q846593",
+   "name": "L-Isla",
+   "langs": 35,
+   "why": "type non retenu (ville de malte | l-isla)"
+  },
+  {
+   "qid": "Q744001",
+   "name": "Ħal Tarxien",
+   "langs": 35,
+   "why": "type non retenu (ville de malte | ħal tarxien)"
+  },
+  {
+   "qid": "Q44573",
+   "name": "Ħaż-Żebbuġ",
+   "langs": 34,
+   "why": "type non retenu (ville de malte | ħaż-żebbuġ)"
+  },
+  {
+   "qid": "Q585187",
+   "name": "L-Imsida",
+   "langs": 33,
+   "why": "type non retenu (ville de malte | l-imsida)"
+  },
+  {
+   "qid": "Q682452",
+   "name": "Siège de Malte",
+   "langs": 33,
+   "why": "type non retenu (siège de la seconde guerre mondiale | siège de malte)"
+  },
+  {
+   "qid": "Q534571",
+   "name": "Marsaskala",
+   "langs": 33,
+   "why": "type non retenu (ville de malte | marsaskala)"
+  },
+  {
+   "qid": "Q585420",
+   "name": "Santa Venera",
+   "langs": 33,
+   "why": "type non retenu (ville de malte | santa venera)"
+  },
+  {
+   "qid": "Q584366",
+   "name": "Mnajdra",
+   "langs": 32,
+   "why": "type non retenu (mnajdra)"
+  },
+  {
+   "qid": "Q44388",
+   "name": "Il-Fgura",
+   "langs": 31,
+   "why": "type non retenu (ville de malte | il-fgura)"
+  },
+  {
+   "qid": "Q919908",
+   "name": "Is-Siġġiewi",
+   "langs": 30,
+   "why": "type non retenu (ville de malte | is-siġġiewi)"
+  },
+  {
+   "qid": "Q789794",
+   "name": "Balzan",
+   "langs": 30,
+   "why": "type non retenu (ville de malte | balzan)"
+  },
+  {
+   "qid": "Q39507",
+   "name": "San Ġwann",
+   "langs": 30,
+   "why": "type non retenu (ville de malte | san ġwann)"
+  },
+  {
+   "qid": "Q949457",
+   "name": "Île Manoel",
+   "langs": 30,
+   "why": "type non retenu (île de malte | île manoel)"
+  },
+  {
+   "qid": "Q605343",
+   "name": "Ix-Xagħra",
+   "langs": 29,
+   "why": "type non retenu (ville de malte | ix-xagħra)"
+  },
+  {
+   "qid": "Q220667",
+   "name": "Is-Swieqi",
+   "langs": 29,
+   "why": "type non retenu (ville de malte | is-swieqi)"
+  },
+  {
+   "qid": "Q426385",
+   "name": "Ħal Għaxaq",
+   "langs": 29,
+   "why": "type non retenu (ville de malte | ħal għaxaq)"
+  },
+  {
+   "qid": "Q761675",
+   "name": "Għajnsielem",
+   "langs": 29,
+   "why": "type non retenu (ville de malte | għajnsielem)"
+  },
+  {
+   "qid": "Q2727560",
+   "name": "La Décollation de saint Jean-Baptiste",
+   "langs": 29,
+   "why": "type non retenu (tableau du caravage | la décollation de saint jean-baptiste)"
+  },
+  {
+   "qid": "Q343053",
+   "name": "Ħaġar Qim",
+   "langs": 29,
+   "why": "type non retenu (hagar qim | ħaġar qim)"
+  },
+  {
+   "qid": "Q1535341",
+   "name": "Bibliothèque nationale de Malte",
+   "langs": 29,
+   "why": "type non retenu (bibliothèque nationale | bibliothèque nationale de malte)"
+  },
+  {
+   "qid": "Q220899",
+   "name": "Grand Harbour",
+   "langs": 29,
+   "why": "type non retenu (havre naturel qui borde la presqu'île de xiberras abritant l)"
+  },
+  {
+   "qid": "Q691220",
+   "name": "L-Imġarr",
+   "langs": 28,
+   "why": "type non retenu (ville de malte | l-imġarr)"
+  },
+  {
+   "qid": "Q1064331",
+   "name": "Temples de Tarxien",
+   "langs": 28,
+   "why": "type non retenu (ensemble de quatre édifices religieux mégalithiques datés du)"
+  },
+  {
+   "qid": "Q1850604",
+   "name": "Ta' Dmejrek",
+   "langs": 28,
+   "why": "type non retenu (point culminant de malte | ta' dmejrek)"
+  },
+  {
+   "qid": "Q1017348",
+   "name": "Ta' Xbiex",
+   "langs": 27,
+   "why": "type non retenu (ville de malte | ta' xbiex)"
+  },
+  {
+   "qid": "Q744070",
+   "name": "Pietà",
+   "langs": 27,
+   "why": "type non retenu (ville de malte | pietà)"
+  },
+  {
+   "qid": "Q499307",
+   "name": "Serravallien",
+   "langs": 27,
+   "why": "type non retenu (quatrième étage géologique du miocène | serravallien)"
+  },
+  {
+   "qid": "Q1763897",
+   "name": "Géographie de Malte",
+   "langs": 27,
+   "why": "type non retenu (étude du territoire maltais | géographie de malte)"
+  },
+  {
+   "qid": "Q905641",
+   "name": "Ħad-Dingli",
+   "langs": 26,
+   "why": "type non retenu (ville de malte | ħad-dingli)"
+  },
+  {
+   "qid": "Q656837",
+   "name": "L-Imtarfa",
+   "langs": 26,
+   "why": "type non retenu (ville de malte | l-imtarfa)"
+  },
+  {
+   "qid": "Q597464",
+   "name": "Ħal Kirkop",
+   "langs": 26,
+   "why": "type non retenu (ville de malte | ħal kirkop)"
+  },
+  {
+   "qid": "Q2680856",
+   "name": "King",
+   "langs": 26,
+   "why": "type non retenu (entreprise britannique de jeu vidéo | king)"
+  },
+  {
+   "qid": "Q533257",
+   "name": "Il-Kalkara",
+   "langs": 25,
+   "why": "type non retenu (ville de malte | il-kalkara)"
+  },
+  {
+   "qid": "Q775756",
+   "name": "Pembroke",
+   "langs": 25,
+   "why": "type non retenu (ville de malte | pembroke)"
+  },
+  {
+   "qid": "Q2499012",
+   "name": "Auberge de Castille",
+   "langs": 25,
+   "why": "type non retenu (auberge | auberge de castille)"
+  },
+  {
+   "qid": "Q782049",
+   "name": "Lija",
+   "langs": 24,
+   "why": "type non retenu (ville de malte | lija)"
+  },
+  {
+   "qid": "Q282203",
+   "name": "Il-Qrendi",
+   "langs": 24,
+   "why": "type non retenu (ville de malte | il-qrendi)"
+  },
+  {
+   "qid": "Q674679",
+   "name": "Ta' Kerċem",
+   "langs": 24,
+   "why": "type non retenu (ville de malte | ta' kerċem)"
+  },
+  {
+   "qid": "Q929969",
+   "name": "In-Nadur",
+   "langs": 24,
+   "why": "type non retenu (ville de malte | in-nadur)"
+  },
+  {
+   "qid": "Q602037",
+   "name": "Ta' Sannat",
+   "langs": 24,
+   "why": "type non retenu (ville de malte | ta' sannat)"
+  },
+  {
+   "qid": "Q1018111",
+   "name": "Ħal Għargħur",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | ħal għargħur)"
+  },
+  {
+   "qid": "Q1042361",
+   "name": "Ta' Qali",
+   "langs": 23,
+   "why": "type non retenu (village de malte | ta' qali)"
+  },
+  {
+   "qid": "Q919921",
+   "name": "Ix-Xewkija",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | ix-xewkija)"
+  },
+  {
+   "qid": "Q1018153",
+   "name": "Il-Gudja",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | il-gudja)"
+  },
+  {
+   "qid": "Q304589",
+   "name": "L-Iklin",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | l-iklin)"
+  },
+  {
+   "qid": "Q1017953",
+   "name": "L-Imqabba",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | l-imqabba)"
+  },
+  {
+   "qid": "Q1087776",
+   "name": "Santa Luċija",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | santa luċija)"
+  },
+  {
+   "qid": "Q520962",
+   "name": "Ix-Xgħajra",
+   "langs": 23,
+   "why": "type non retenu (ville de malte | ix-xgħajra)"
+  }
+ ]
+}

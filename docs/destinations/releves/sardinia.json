@@ -1,0 +1,737 @@
+{
+ "key": "sardinia",
+ "name": "Sardaigne",
+ "aliases": [
+  "sardaigne",
+  "sardegna",
+  "sardinia",
+  "cagliari",
+  "olbia",
+  "alghero"
+ ],
+ "tz": "Europe/Rome",
+ "center": [
+  40.0865,
+  9.0198
+ ],
+ "wikidata": "Q1462",
+ "radiusKm": 140,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q253241",
+   "name": "Su Nuraxi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.70583,
+   "lon": 8.99056,
+   "langs": 36,
+   "stars": 3,
+   "type": "site archéologique classé | su nuraxi",
+   "wikidataDescription": "site archéologique classé au Patrimoine mondial de l'Unesco",
+   "frwiki": "Su Nuraxi",
+   "image": "Nuraghe village.JPG",
+   "description": "Su Nuraxi est un site archéologique nuragique situé à l'ouest de Barumini, dans la province de Sardaigne du Sud, en Sardaigne (Italie). Le site est constitué d'un nuraghe complexe et d'un village, édifiés à l'âge du bronze.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1501051",
+   "name": "Grotte de Neptune",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 40.56506,
+   "lon": 8.16011,
+   "langs": 23,
+   "stars": 2,
+   "type": "grotte touristique | grotte de neptune",
+   "wikidataDescription": "grotte touristique près d'Alghero",
+   "frwiki": "Grotte de Neptune (Alghero)",
+   "image": "Grotta di nettuno sardinien.jpg",
+   "description": "Les grottes de Neptune (en catalan Coves de Neptú) sont des cavités naturelles d'origine karstique situées sur le territoire de la commune d'Alghero à 24 kilomètres du chef-lieu, province de Sassari, sur le versant nord-ouest de la presqu'île du cap Caccia…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2273465",
+   "name": "Cathédrale d'Alghero",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.5592,
+   "lon": 8.3126,
+   "langs": 13,
+   "stars": 2,
+   "type": "église italienne | cathédrale d'alghero",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Cathédrale d'Alghero",
+   "image": "Alghero - Katedra.jpg",
+   "description": "La cathédrale d'Alghero (en italien : duomo di Alghero ou cattedrale di Santa Maria Immacolata) est une église catholique romaine d'Alghero, en Italie. Il s'agit de la cathédrale du diocèse d'Alghero-Bosa. Elle est dédiée à l'Immaculée Conception.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1189476",
+   "name": "Église Notre-Dame de Mesumundu",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.587,
+   "lon": 8.7457,
+   "langs": 13,
+   "stars": 2,
+   "type": "église | église notre-dame de mesumundu",
+   "wikidataDescription": "église en Sardaigne",
+   "frwiki": "Église Notre-Dame de Mesumundu",
+   "image": "Chiesa bizantina di Mesumundu, Siligo. Ingresso.JPG",
+   "description": "L’église Notre-Dame (en italien : Chiesa di Nostra Signora di Mesumundu) est une église située dans la commune de Siligo en Sardaigne en Italie, datant du VIe siècle et réaménagée aux Xe – XIe siècles.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q728211",
+   "name": "Cathédrale de Sassari",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.7267,
+   "lon": 8.5581,
+   "langs": 12,
+   "stars": 2,
+   "type": "édifice religieux italien | cathédrale de sassari",
+   "wikidataDescription": "édifice religieux italien",
+   "frwiki": "Cathédrale de Sassari",
+   "image": "Sassari, duomo, ext. 13.JPG",
+   "description": "La cathédrale Saint-Nicolas de Sassari (en italien : cattedrale di San Nicola) est une église catholique située à Sassari, en Italie. Il s'agit de la cathédrale de l'archidiocèse de Sassari. Elle est dédiée à saint Nicolas de Myre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1073495",
+   "name": "Cathédrale Sainte-Marie de Cagliari",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.21889,
+   "lon": 9.11722,
+   "langs": 11,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale sainte-marie de cagliari",
+   "wikidataDescription": "édifice religieux en Italie",
+   "frwiki": "Cathédrale Sainte-Marie de Cagliari",
+   "image": "Cagliari kathedrale fassade01.jpg",
+   "description": "La cathédrale de Cagliari ou cathédrale Notre-Dame-de-l'Assomption-et-Sainte-Cécile-Vierge-et-Martyre (en italien : Duomo di Cagliari ou Cattedrale di Santa Maria Assunta e di Santa Cecilia vergine e martire) est une église de la ville italienne de…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q473277",
+   "name": "Basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier de Porto Torres",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.83209,
+   "lon": 8.40071,
+   "langs": 9,
+   "stars": 2,
+   "type": "église italienne | basilique saint-gabin-saint-prote-et-saint-janvier de porto torres",
+   "wikidataDescription": "église italienne",
+   "frwiki": "Basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier de Porto Torres",
+   "image": "San Gavino Aussenansicht.JPG",
+   "description": "La basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier (italien : basilica di San Gavino, San Proto e San Gianuario ; sarde : basìlica de Santu Gavinu, Santu Protu e Santu Gianuari), ou simplement basilique Saint-Gabin et parfois qualifiée d'église, est un…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q747586",
+   "name": "Basilique Saint-Saturnin de Cagliari",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.21389,
+   "lon": 9.12333,
+   "langs": 9,
+   "stars": 2,
+   "type": "basilique saint-saturnin de cagliari",
+   "wikidataDescription": "",
+   "frwiki": "Basilique Saint-Saturnin de Cagliari",
+   "image": "Visione frontale della Basilica di San Saturnino.JPG",
+   "description": "La basilique Saint-Saturnin (italien : basilica di San Saturnino ; sarde : basìlica de Santu Sadurru) est une basilique mineure située à Cagliari, la capitale de la province italienne de la Sardaigne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1151133",
+   "name": "Musée archéologique national de Cagliari",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 39.22298,
+   "lon": 9.11563,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée archéologique national | musée archéologique national de cagliari",
+   "wikidataDescription": "musée archéologique national à Cagliari en Italie",
+   "frwiki": "Musée archéologique national de Cagliari",
+   "image": "Museo archeologico nazionale di Cagliari.jpg",
+   "description": "Le musée archéologique national de Cagliari est le principal musée archéologique de Sardaigne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q386509",
+   "name": "Tour de Saint-Pancrace",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.22136,
+   "lon": 9.11671,
+   "langs": 7,
+   "stars": 2,
+   "type": "tour de saint-pancrace",
+   "wikidataDescription": "",
+   "frwiki": "Tour de Saint-Pancrace",
+   "image": "Cagliari Castello Torre Pancrazio, Cagliari, Sardinia, Italy - panoramio.jpg",
+   "description": "La tour de Saint-Pancrace (italien : torre di San Pancrazio ; sarde : turri de Santu Francau), construite pendant la domination pisane (1258-1326), est la plus haute tour de Cagliari.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3662867",
+   "name": "Château de Saint-Michel",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.24476,
+   "lon": 9.10972,
+   "langs": 6,
+   "stars": 2,
+   "type": "château sarde | château de saint-michel",
+   "wikidataDescription": "château sarde",
+   "frwiki": "Château de Saint-Michel (Cagliari)",
+   "image": "Castello San Michele CA.jpg",
+   "description": "Le château de Saint-Michel (italien : castello di San Michele ; sarde : casteddu de Santu Miali) est un bâtiment fortifié datant de la période du judicat de Cagliari, qui se dresse sur la colline homonyme de Cagliari.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3995469",
+   "name": "Tour de l'Éléphant",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 39.21796,
+   "lon": 9.11494,
+   "langs": 6,
+   "stars": 2,
+   "type": "tour | tour de l'éléphant",
+   "wikidataDescription": "tour à Cagliari, en Italie",
+   "frwiki": "Tour de l'Éléphant",
+   "image": "Cagliari Elephant Tower.jpg",
+   "description": "La tour de l'Éléphant (italien : Torre dell'Elefante) est la deuxième plus haute tour médiévale de Cagliari, après la tour de San Pancrazio.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q36198",
+   "name": "Siligo",
+   "langs": 183,
+   "why": "type non retenu (commune italienne | siligo)"
+  },
+  {
+   "qid": "Q1897",
+   "name": "Cagliari",
+   "langs": 114,
+   "why": "type non retenu (commune italienne | cagliari)"
+  },
+  {
+   "qid": "Q13629",
+   "name": "Sassari",
+   "langs": 98,
+   "why": "type non retenu (ville et commune de sardaigne | sassari)"
+  },
+  {
+   "qid": "Q166282",
+   "name": "Alghero",
+   "langs": 84,
+   "why": "type non retenu (commune italienne | alghero)"
+  },
+  {
+   "qid": "Q13649",
+   "name": "Nuoro",
+   "langs": 82,
+   "why": "type non retenu (chef-lieu de la province du même nom | nuoro)"
+  },
+  {
+   "qid": "Q13630",
+   "name": "Olbia",
+   "langs": 81,
+   "why": "type non retenu (commune italienne de sardaigne | olbia)"
+  },
+  {
+   "qid": "Q16272",
+   "name": "Province de Sassari",
+   "langs": 80,
+   "why": "type non retenu (province de sardaigne | province de sassari)"
+  },
+  {
+   "qid": "Q13652",
+   "name": "Oristano",
+   "langs": 80,
+   "why": "type non retenu (commune italienne | oristano)"
+  },
+  {
+   "qid": "Q16225",
+   "name": "Province d'Oristano",
+   "langs": 77,
+   "why": "type non retenu (province de sardaigne | province d'oristano)"
+  },
+  {
+   "qid": "Q16220",
+   "name": "Province de Nuoro",
+   "langs": 76,
+   "why": "type non retenu (province de sardaigne | province de nuoro)"
+  },
+  {
+   "qid": "Q13660",
+   "name": "Carbonia",
+   "langs": 72,
+   "why": "type non retenu (commune italienne de sardaigne | carbonia)"
+  },
+  {
+   "qid": "Q391316",
+   "name": "Porto Torres",
+   "langs": 72,
+   "why": "type non retenu (commune de la province de sassari | porto torres)"
+  },
+  {
+   "qid": "Q13661",
+   "name": "Iglesias",
+   "langs": 70,
+   "why": "type non retenu (commune italienne | iglesias)"
+  },
+  {
+   "qid": "Q186538",
+   "name": "Arzachena",
+   "langs": 69,
+   "why": "type non retenu (commune italienne | arzachena)"
+  },
+  {
+   "qid": "Q13645",
+   "name": "Tempio Pausania",
+   "langs": 68,
+   "why": "type non retenu (commune italienne de sardaigne | tempio pausania)"
+  },
+  {
+   "qid": "Q340757",
+   "name": "La Maddalena",
+   "langs": 68,
+   "why": "type non retenu (commune italienne | la maddalena)"
+  },
+  {
+   "qid": "Q382548",
+   "name": "Ales",
+   "langs": 68,
+   "why": "type non retenu (commune italienne | ales)"
+  },
+  {
+   "qid": "Q233797",
+   "name": "Castelsardo",
+   "langs": 67,
+   "why": "type non retenu (commune italienne | castelsardo)"
+  },
+  {
+   "qid": "Q385538",
+   "name": "Bosa",
+   "langs": 66,
+   "why": "type non retenu (commune italienne | bosa)"
+  },
+  {
+   "qid": "Q340628",
+   "name": "Aggius",
+   "langs": 66,
+   "why": "type non retenu (commune italienne de sardaigne | aggius)"
+  },
+  {
+   "qid": "Q390108",
+   "name": "Anela",
+   "langs": 66,
+   "why": "type non retenu (commune italienne | anela)"
+  },
+  {
+   "qid": "Q382568",
+   "name": "Arborea",
+   "langs": 66,
+   "why": "type non retenu (commune italienne | arborea)"
+  },
+  {
+   "qid": "Q382585",
+   "name": "Assolo",
+   "langs": 66,
+   "why": "type non retenu (commune italienne | assolo)"
+  },
+  {
+   "qid": "Q13656",
+   "name": "Sanluri",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | sanluri)"
+  },
+  {
+   "qid": "Q286709",
+   "name": "Sant'Antioco",
+   "langs": 65,
+   "why": "type non retenu (commune italienne de sardaigne | sant'antioco)"
+  },
+  {
+   "qid": "Q13654",
+   "name": "Villacidro",
+   "langs": 65,
+   "why": "type non retenu (commune de la province du medio campidano | villacidro)"
+  },
+  {
+   "qid": "Q341023",
+   "name": "Santa Teresa Gallura",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | santa teresa gallura)"
+  },
+  {
+   "qid": "Q391167",
+   "name": "Ozieri",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | ozieri)"
+  },
+  {
+   "qid": "Q340653",
+   "name": "Badesi",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | badesi)"
+  },
+  {
+   "qid": "Q279933",
+   "name": "San Teodoro",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | san teodoro)"
+  },
+  {
+   "qid": "Q391396",
+   "name": "Sorso",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | sorso)"
+  },
+  {
+   "qid": "Q340630",
+   "name": "Aglientu",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | aglientu)"
+  },
+  {
+   "qid": "Q382636",
+   "name": "Baradili",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | baradili)"
+  },
+  {
+   "qid": "Q382651",
+   "name": "Baressa",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | baressa)"
+  },
+  {
+   "qid": "Q386643",
+   "name": "Mogoro",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | mogoro)"
+  },
+  {
+   "qid": "Q385515",
+   "name": "Boroneddu",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | boroneddu)"
+  },
+  {
+   "qid": "Q387039",
+   "name": "Ollastra",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | ollastra)"
+  },
+  {
+   "qid": "Q387181",
+   "name": "Palmas Arborea",
+   "langs": 65,
+   "why": "type non retenu (commune italienne | palmas arborea)"
+  },
+  {
+   "qid": "Q120399",
+   "name": "Carloforte",
+   "langs": 64,
+   "why": "type non retenu (commune italienne de sardaigne | carloforte)"
+  },
+  {
+   "qid": "Q385722",
+   "name": "Genoni",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | genoni)"
+  },
+  {
+   "qid": "Q287986",
+   "name": "San Gavino Monreale",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | san gavino monreale)"
+  },
+  {
+   "qid": "Q283554",
+   "name": "Armungia",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | armungia)"
+  },
+  {
+   "qid": "Q391705",
+   "name": "Usini",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | usini)"
+  },
+  {
+   "qid": "Q284008",
+   "name": "Goni",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | goni)"
+  },
+  {
+   "qid": "Q283985",
+   "name": "Gesico",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | gesico)"
+  },
+  {
+   "qid": "Q284040",
+   "name": "Guasila",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | guasila)"
+  },
+  {
+   "qid": "Q340635",
+   "name": "Alà dei Sardi",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | alà dei sardi)"
+  },
+  {
+   "qid": "Q390187",
+   "name": "Benetutti",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | benetutti)"
+  },
+  {
+   "qid": "Q390280",
+   "name": "Bonorva",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | bonorva)"
+  },
+  {
+   "qid": "Q340683",
+   "name": "Budoni",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | budoni)"
+  },
+  {
+   "qid": "Q385624",
+   "name": "Cabras",
+   "langs": 64,
+   "why": "type non retenu (commune de la province d'oristano | cabras)"
+  },
+  {
+   "qid": "Q391241",
+   "name": "Perfugas",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | perfugas)"
+  },
+  {
+   "qid": "Q341014",
+   "name": "Sant'Antonio di Gallura",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | sant'antonio di gallura)"
+  },
+  {
+   "qid": "Q388085",
+   "name": "Sedilo",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | sedilo)"
+  },
+  {
+   "qid": "Q391409",
+   "name": "Stintino",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | stintino)"
+  },
+  {
+   "qid": "Q390138",
+   "name": "Ardara",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | ardara)"
+  },
+  {
+   "qid": "Q390160",
+   "name": "Banari",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | banari)"
+  },
+  {
+   "qid": "Q283144",
+   "name": "Bonnanaro",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | bonnanaro)"
+  },
+  {
+   "qid": "Q340665",
+   "name": "Bortigiadas",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | bortigiadas)"
+  },
+  {
+   "qid": "Q340770",
+   "name": "Loiri Porto San Paolo",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | loiri porto san paolo)"
+  },
+  {
+   "qid": "Q389355",
+   "name": "Usellus",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | usellus)"
+  },
+  {
+   "qid": "Q389383",
+   "name": "Villa Verde",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | villa verde)"
+  },
+  {
+   "qid": "Q305994",
+   "name": "Abbasanta",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | abbasanta)"
+  },
+  {
+   "qid": "Q382482",
+   "name": "Aidomaggiore",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | aidomaggiore)"
+  },
+  {
+   "qid": "Q382496",
+   "name": "Albagiara",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | albagiara)"
+  },
+  {
+   "qid": "Q382644",
+   "name": "Baratili San Pietro",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | baratili san pietro)"
+  },
+  {
+   "qid": "Q382672",
+   "name": "Bauladu",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | bauladu)"
+  },
+  {
+   "qid": "Q187513",
+   "name": "Bidonì",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | bidonì)"
+  },
+  {
+   "qid": "Q385660",
+   "name": "Curcuris",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | curcuris)"
+  },
+  {
+   "qid": "Q294782",
+   "name": "Dorgali",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | dorgali)"
+  },
+  {
+   "qid": "Q385794",
+   "name": "Ghilarza",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | ghilarza)"
+  },
+  {
+   "qid": "Q385821",
+   "name": "Gonnoscodina",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | gonnoscodina)"
+  },
+  {
+   "qid": "Q386350",
+   "name": "Masullas",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | masullas)"
+  },
+  {
+   "qid": "Q386898",
+   "name": "Nughedu Santa Vittoria",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | nughedu santa vittoria)"
+  },
+  {
+   "qid": "Q387019",
+   "name": "Nureci",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | nureci)"
+  },
+  {
+   "qid": "Q185964",
+   "name": "Sagama",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | sagama)"
+  },
+  {
+   "qid": "Q388211",
+   "name": "Senis",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | senis)"
+  },
+  {
+   "qid": "Q388756",
+   "name": "Sorradile",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | sorradile)"
+  },
+  {
+   "qid": "Q389247",
+   "name": "Tadasuni",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | tadasuni)"
+  },
+  {
+   "qid": "Q389401",
+   "name": "Villanova Truschedu",
+   "langs": 64,
+   "why": "type non retenu (commune italienne | villanova truschedu)"
+  }
+ ]
+}

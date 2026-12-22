@@ -33,26 +33,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q2185489",
-   "name": "Phare de Punta Pechiguera",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 28.85569,
-   "lon": -13.87254,
-   "langs": 6,
-   "stars": 2,
-   "type": "phare de punta pechiguera",
-   "wikidataDescription": "",
-   "frwiki": "Phare de Punta Pechiguera",
-   "image": "Yaiza Playa Blanca - Calle Dinamarca - Faro de Pechiguera 04 ies.jpg",
-   "description": "Le phare de Punta Pechiguera ou phare de Pechiguera est un phare situé sur l'extrémité sud-ouest de l'île de Lanzarote, dans les Îles Canaries (Espagne).",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q6063096",
    "name": "Parc naturel de Jandía",
    "kind": "park",
@@ -69,26 +49,6 @@
    "frwiki": "Parc naturel de Jandía",
    "image": "0004451877-original.jpg",
    "description": "Le parc naturel de Jandía (en espagnol : parque natural de Jandía) est un parc naturel espagnol créé le 19 juin 1987 au sud de l'île de Fuerteventura dans les îles Canaries.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q123759189",
-   "name": "Montaña Roja",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 28.86861,
-   "lon": -13.85778,
-   "langs": 4,
-   "stars": 2,
-   "type": "volcan | montaña roja",
-   "wikidataDescription": "volcan dans les îles Canaries",
-   "frwiki": "Montaña Roja",
-   "image": "Montaña Roja depuis la Crabela.jpg",
-   "description": "La Montaña Roja est un volcan du sud de l'île de Lanzarote dans les îles Canaries. Culminant à 198 m d'altitude, il est situé sur la commune de Yaiza et domine la station balnéaire de Playa Blanca.",
    "textFrom": "wikipedia"
   },
   {
@@ -148,6 +108,26 @@
    "frwiki": "Phare de Morro Jable",
    "image": "Leuchtturm Jandia.JPG",
    "description": "Le phare de Morro Jable (aussi connu sous le nom de phare de La Entallada) est un phare situé sur la plage près de la station balnéaire de Morro Jable, sur l'île de Fuerteventura, dans les Îles Canaries (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5856468",
+   "name": "Phare de Punta La Entallada",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 28.23028,
+   "lon": -13.94861,
+   "langs": 4,
+   "stars": 2,
+   "type": "phare de punta la entallada",
+   "wikidataDescription": "",
+   "frwiki": "Phare de Punta La Entallada",
+   "image": "Tuineje - Calle Laurel - Faro de la Entallada 06 ies.jpg",
+   "description": "Le phare de Punta La Entallada (aussi connu sous le nom de phare de La Entallada) est un phare situé près du village de Las Playitas à Tuineje, sur l'île de Fuerteventura, dans les îles Canaries (Espagne).",
    "textFrom": "wikipedia"
   }
  ],
@@ -267,6 +247,12 @@
    "why": "type non retenu (établissement humain | el cotillo)"
   },
   {
+   "qid": "Q2185489",
+   "name": "Phare de Punta Pechiguera",
+   "langs": 6,
+   "why": "hors de la zone (île ou pays voisin)"
+  },
+  {
    "qid": "Q2050515",
    "name": "Papagayo",
    "langs": 6,
@@ -277,6 +263,12 @@
    "name": "Morro Jable",
    "langs": 5,
    "why": "type non retenu (établissement humain | morro jable)"
+  },
+  {
+   "qid": "Q123759189",
+   "name": "Montaña Roja",
+   "langs": 4,
+   "why": "hors de la zone (île ou pays voisin)"
   },
   {
    "qid": "Q1542395",

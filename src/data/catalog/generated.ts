@@ -3275,6 +3275,334 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('bilbao');
+    return {
+      city: {
+        key: 'bilbao',
+        name: 'Bilbao',
+        aliases: ['bilbao', 'bilbo'],
+        center: { latitude: 43.2569, longitude: -2.9234 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q179199', 'Musée Guggenheim', 'museum', ['museums', 'history'], 43.26861, -2.93429, 4, 'Le musée Guggenheim de Bilbao est un musée d\'art moderne et contemporain situé à Bilbao au Pays basque espagnol qui a ouvert au public en 1997. C\'est l\'un des deux musées de la fondation Solomon R. Guggenheim.', 'Museo Guggenheim, Bilbao (31273245344).jpg', 'Musée Guggenheim (Bilbao)'),
+        // prettier-ignore
+        p('Q182864', 'Stade San Mamés', 'monument', ['sport', 'monuments'], 43.26368, -2.9481, 3, 'San Mamés est un stade de football situé à Bilbao en Espagne. Inauguré à l\'été 2013, il accueille les matchs à domicile de l\'Athletic Club. Il remplace l\'ancien stade San Mamés.', 'San Mames Barria eta Bilboko ikuspegia.jpg', 'Stade San Mamés (2013)'),
+        // prettier-ignore
+        p('Q2350964', 'Cathédrale Saint-Jacques de Bilbao', 'church', ['monuments', 'history'], 43.25694, -2.92389, 2, 'La cathédrale Saint-Jacques de Bilbao (en basque Bilboko Done Jakue katedrala, en espagnol Catedral de Santiago de Bilbao) est une cathédrale et une basilique mineure catholique romaine, siège du diocèse de Bilbao, au Pays basque espagnol.', 'Iglesia Catedral de Santiago.jpg', 'Cathédrale Saint-Jacques de Bilbao'),
+        // prettier-ignore
+        p('Q127064', 'Musée des Beaux-Arts de Bilbao', 'museum', ['museums', 'art'], 43.26528, -2.93806, 2, 'Le musée des Beaux-Arts de Bilbao est situé dans la ville de Bilbao, dans la province basque de Biscaye (nord de l\'Espagne). Il est actuellement l\'un des principaux musées de peinture et sculpture du pays.', 'Bilbao Monumento Arriaga.jpg', 'Musée des Beaux-Arts de Bilbao'),
+        // prettier-ignore
+        p('Q3121267', 'Tour Iberdrola', 'monument', ['monuments', 'history', 'photo'], 43.2675, -2.93861, 2, 'La Tour Iberdrola est un gratte-ciel de 165 mètres de hauteur dont la construction a débuté à Bilbao le 19 mars 2007 et s\'est terminée durant le premier trimestre 2011. Ce gratte-ciel remplace le projet de la Tour Foral.', 'Iberdrola Tower 2019.jpg', 'Tour Iberdrola'),
+        // prettier-ignore
+        p('Q2620707', 'Palais Chávarri', 'monument', ['monuments', 'history', 'photo'], 43.2634, -2.9356, 2, 'Le palais Chávarri (en espagnol : palacio Chávarri) est un bâtiment de style éclectique inspiré par l’architecture Renaissance flamande. Il est situé dans la ville de Bilbao, dans le Nord de l\'Espagne.', 'Bilbao - Plaza Moyúa y Palacio Chávarri (Subdelegación del Gobierno) 2.jpg', 'Palais Chávarri'),
+        // prettier-ignore
+        p('Q3042262', 'Parc Casilda Iturrizar', 'park', ['nature', 'family'], 43.26583, -2.94111, 2, 'Le parc de Doña Casilda Iturrizar aussi connu comme parc Casilda Iturrizar est un parc municipal de la ville de Bilbao, au Pays basque en Espagne.', 'Doña Casilda Iturrizar Park, Bilbao, July 2010 (05).JPG', 'Parc Casilda Iturrizar'),
+        // prettier-ignore
+        p('Q6465160', 'Pont de La Salve', 'monument', ['monuments', 'history', 'photo'], 43.26938, -2.9318, 2, 'Le pont de La Salve (espagnol : Puente de La Salve), anciennement appelé pont des Princes d\'Espagne (espagnol : Puente Príncipes de España) jusqu\'à son changement de nom en 2016, est un pont qui enjambe la ria de Bilbao, à Bilbao, en Biscaye, en Espagne.', 'Puente de La Salve, Bilbao, July 2010 (07).JPG', 'Pont de La Salve'),
+        // prettier-ignore
+        p('Q3042272', 'Musée maritime de Bilbao', 'museum', ['museums', 'history'], 43.26629, -2.94656, 2, 'Le Musée maritime de la ria de Bilbao (Museo Marítimo Ría de Bilbao en espagnol, Bilboko Itsasadarra Itsas Museoa en euskara) est un musée situé dans la ville de Bilbao, dans la province basque de Biscaye, (Espagne).', 'Itsasmuseum Bilbao.jpg', 'Musée maritime de Bilbao'),
+        // prettier-ignore
+        p('Q3397318', 'Pont de la Mairie', 'monument', ['monuments', 'history', 'photo'], 43.26306, -2.92389, 2, 'Le pont de la Mairie (Puente del Ayuntamiento en espagnol) est un pont-levis situé dans la ville biscaïenne de Bilbao (Pays basque - Espagne), qui enjambe la ria du Nervión en reliant le secteur d\'Abando, avec les terrains appartenant à l\'Elizate disparue…', 'Puente del Ayuntamiento.jpg', 'Pont de la Mairie (Bilbao)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('cordoba');
+    return {
+      city: {
+        key: 'cordoba',
+        name: 'Cordoue',
+        aliases: ['cordoue', 'cordoba'],
+        center: { latitude: 37.8792, longitude: -4.7797 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q33200', 'Mosquée-cathédrale de Cordoue', 'church', ['monuments', 'history'], 37.87895, -4.77952, 4, 'La cathédrale de Cordoue, également connue sous le nom de « mosquée-cathédrale de Cordoue » (Mezquita-Catedral de Córdoba) et sous son nom canonique et officiel de cathédrale Notre-Dame-de-l\'Assomption (Catedral de Nuestra Señora de la Asunción), est un…', 'Mezquita de Córdoba desde el aire (Córdoba, España).jpg', 'Mosquée-cathédrale de Cordoue'),
+        // prettier-ignore
+        p('Q97625199', 'Tour de la Calahorra', 'monument', ['monuments', 'history', 'photo'], 37.87556, -4.77667, 2, 'La tour de la Calahorra (de Qal\'a horra, "forteresse libre" en arabe) est une forteresse d\'origine almohade située sur la rive gauche du Guadalquivir à Cordoue en Espagne.', 'Spain Andalusia Cordoba BW 2015-10-27 12-11-37.jpg', 'Tour de la Calahorra'),
+        // prettier-ignore
+        p('Q2696372', 'Tour de la Malmuerta', 'monument', ['monuments', 'history', 'photo'], 37.8917, -4.7775, 2, 'La tour de la Malmuerta (Torre de la Malmuerta) est une tour de style mudéjar située près de la Place de Cólon, au nord de la vieille ville de Cordoue en Espagne.', 'Córdoba (52018342261).jpg', 'Tour de la Malmuerta'),
+        // prettier-ignore
+        p('Q1105932', 'Porte du Pont', 'monument', ['monuments', 'history', 'photo'], 37.8778, -4.77972, 2, 'La porte du pont est une porte de style Renaissance située dans la ville de Cordoue en Espagne.', 'Puerta del Puente, Córdoba (España).JPG', 'Porte du Pont (Cordoue)'),
+        // prettier-ignore
+        p('Q97625649', 'Temple romain de Cordoue', 'monument', ['monuments', 'history', 'photo'], 37.88476, -4.77639, 2, 'Le temple romain de Cordoue est un édifice cultuel antique dans la ville espagnole de Cordoue. Ce grand temple corinthien, très similaire à la Maison carrée de Nîmes, est construit au Ier siècle apr. J.-C.', 'Temple romain 1031-R.jpg', 'Temple romain de Cordoue'),
+        // prettier-ignore
+        p('Q3818305', 'Mausolée romain de Cordoue', 'monument', ['monuments', 'history', 'photo'], 37.8851, -4.78496, 2, 'Le mausolée romain de Cordoue est une ancienne structure située dans les jardins de la Victoria, à Cordoue, en Andalousie, dans le sud de l\'Espagne.', 'Mausoleoromano.jpg', 'Mausolée romain de Cordoue'),
+        // prettier-ignore
+        p('Q7126321', 'Palais de la Merced', 'monument', ['monuments', 'history', 'photo'], 37.89032, -4.7802, 2, 'Le palais de la Merced est un bâtiment historique de Cordoue, en Andalousie, dans le Sud de l\'Espagne.', 'WLM14ES - 17102009 115059 CRDB 1196 - .jpg', 'Palais de la Merced'),
+        // prettier-ignore
+        p('Q15529756', 'Tour de Belén', 'monument', ['monuments', 'history', 'photo'], 37.87676, -4.7834, 2, 'La Tour de Belén (en espagnol, Torre de Belén), (littéralement: Tour de Bethléem) est située dans le quartier San Basilio de Cordoue, en Espagne. Elle fait partie du centre Historique de Cordoue, inscrit au Patrimoine Mondial de l\'UNESCO.', 'Torre de Belén - Córdoba (España) 01.JPG', 'Tour de Belén'),
+        // prettier-ignore
+        p('Q1108182', 'Église Saint-Laurent de Cordoue', 'church', ['monuments', 'history'], 37.88856, -4.76889, 2, 'L\'église Saint-Laurent (espagnol : iglesia de San Lorenzo) est une des églises fernandines de Cordoue (Espagne), située dans le quartier de San Lorenzo auquel elle donne son nom.', 'Exterior de la iglesia de San Lorenzo de Córdoba--3.jpg', 'Église Saint-Laurent de Cordoue'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('san-sebastian');
+    return {
+      city: {
+        key: 'san-sebastian',
+        name: 'Saint-Sébastien',
+        aliases: ['saint sebastien', 'san sebastian', 'donostia'],
+        center: { latitude: 43.3214, longitude: -1.9856 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2720154', 'Plage de la Concha', 'beach', ['beaches', 'water'], 43.31562, -1.99101, 2, 'La plage de la Concha (en basque : Kontxa hondartza, en espagnol : playa de la Concha) est une plage située sur la côte basque dans la baie de la Concha, dans la ville de Saint-Sébastien (Espagne).', 'Donostia Kontxa Loretope gainetik2.JPG', 'Plage de la Concha'),
+        // prettier-ignore
+        p('Q2942904', 'Cathédrale du Bon-Pasteur de Saint-Sébastien', 'church', ['monuments', 'history'], 43.31667, -1.98167, 2, 'La cathédrale du Bon-Pasteur est l\'un des principaux sanctuaires catholiques de la ville de Saint-Sébastien, l\'une des trois principales agglomérations de la communauté autonome du Pays basque, dans la province du Guipuscoa.', 'San Sebastián Cathedral 01.jpg', 'Cathédrale du Bon-Pasteur de Saint-Sébastien'),
+        // prettier-ignore
+        p('Q2701401', 'Palais de Miramar', 'monument', ['monuments', 'history', 'photo'], 43.31456, -1.99848, 2, 'Le palais de Miramar (aussi appelé Palacio Municipal Miramar ou Palacio Real en espagnol et Miramar Jauregia en basque) est un palais de style anglais situé dans la ville de Saint-Sébastien (Espagne) construit en 1893 sur ordre de la Maison royale…', 'San Sebastian Palacio Miramar edited.jpg', 'Palais de Miramar'),
+        // prettier-ignore
+        p('Q2842138', 'Basilique Sainte-Marie-du-Chœur de Saint-Sébastien', 'church', ['monuments', 'history'], 43.32397, -1.98672, 2, 'La basilique Sainte-Marie-du-Coro (en basque : Koruko Andre Mariaren basilika et en espagnol : Basílica de Nuestra Señora del Coro) est une basilique catholique du diocèse de Saint-Sébastien en Espagne.', 'San Sebastian Basilica of Saint Mary of Coro 002 edited.jpg', 'Basilique Sainte-Marie-du-Chœur de Saint-Sébastien'),
+        // prettier-ignore
+        p('Q2032871', 'Plage d\'Ondarreta', 'beach', ['beaches', 'water'], 43.31668, -2.00187, 2, 'La plage d\'Ondarreta située sur la côte basque dans la baie de la Concha est une plage urbaine de la ville de Saint-Sébastien (Pays basque - Espagne).', 'Ondarreta Donostia 2006-07-08.JPG', 'Plage d\'Ondarreta'),
+        // prettier-ignore
+        p('Q3181342', 'Pont María Cristina', 'monument', ['monuments', 'history', 'photo'], 43.31736, -1.97831, 2, 'Le pont María Cristina est un pont sur la rivière Urumea qui traverse la ville basque de Saint-Sébastien dans le nord de l\'Espagne. Il est baptisé du nom de la reine Marie-Christine.', 'View from Tabakalera - April 2019 (6).jpg', 'Pont María Cristina'),
+        // prettier-ignore
+        p('Q3329346', 'Musée San Telmo', 'museum', ['museums', 'history'], 43.32477, -1.9853, 2, 'Le musée San Telmo est musée espagnol consacré à l\'ethnographie, à l\'histoire et à la peinture. Il est situé à Saint-Sébastien sur la plaza de Zuloaga du côté du mont Urgull, à une vingtaine de kilomètres de la frontière française.', 'San Sebastian - San Telmo 07.jpg', 'Musée San Telmo'),
+        // prettier-ignore
+        p('Q2111043', 'Plage de Zurriola', 'beach', ['beaches', 'water'], 43.32639, -1.975, 2, 'La plage de la Zurriola ou de Zurriola voire plus simplement Zurriola, aussi connue sous l\'appellation plage de Gros, située sur la côte basque est une des trois plages de la ville de Saint-Sébastien (Espagne).', 'Donostia Zurriola Ulia menditik.JPG', 'Plage de Zurriola'),
+        // prettier-ignore
+        p('Q1072981', 'Chillida-Leku', 'museum', ['museums', 'history'], 43.27865, -1.99862, 2, 'Chillida-Leku (littéralement « le lieu de Chillida », en basque) est un musée essentiellement à ciel ouvert dédiée à l\'exposition de la majeure partie des œuvres du sculpteur espagnol Eduardo Chillida.', 'Chillida-Leku.jpg', 'Chillida-Leku'),
+        // prettier-ignore
+        p('Q4846114', 'Palais d\'Aiete', 'monument', ['monuments', 'history', 'photo'], 43.30553, -1.99201, 2, 'Le palais d\'Aiete (en basque Aieteko jauregia, en espagnol Palacio de Ayete) est un palais résidentiel, situé dans le quartier du même nom de la ville de Saint-Sébastien dans le Pays basque espagnol.', 'Adierazpena Bake Etxearen aurrean.jpg', 'Palais d\'Aiete'),
+        // prettier-ignore
+        p('Q20880625', 'Cimetière de Polloe', 'monument', ['monuments', 'history', 'photo'], 43.31756, -1.96459, 2, 'Le cimetière de Polloe est un cimetière situé dans le quartier de Egia à Saint-Sébastien, capitale de la province du Guipuscoa dans le Pays basque espagnol.', 'San Sebastián - Cementerio de Polloe 001.jpg', 'Cimetière de Polloe'),
+        // prettier-ignore
+        p('Q24035293', 'Parc Lore-Baratzak', 'park', ['nature', 'family'], 43.3222, -1.95306, 2, 'Le parc Uliako Lore-Baratzak se trouve dans le quartier Ulia de Saint-Sébastien, au carrefour de la promenade du même nom et de la rue Jose A. Elósegi.', 'Lore Baratzak 2015 10 25.jpg', 'Parc Lore-Baratzak'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('alicante');
+    return {
+      city: {
+        key: 'alicante',
+        name: 'Alicante',
+        aliases: ['alicante', 'alacant'],
+        center: { latitude: 38.3453, longitude: -0.4831 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q429562', 'Château de Santa Barbara', 'monument', ['monuments', 'history', 'photo'], 38.349, -0.478, 2, 'Le château de Santa Barbara est un château fort qui domine la ville d\'Alicante, sur la côte méditerranéenne espagnole. Il est un haut lieu de la mémoire de l\'histoire espagnole, connu notamment en tant que prison durant la guerre d\'Espagne.', 'Castillo de Santa Barbara.jpg', 'Château de Santa Barbara (Alicante)'),
+        // prettier-ignore
+        p('Q636891', 'Musée archéologique d\'Alicante', 'museum', ['museums', 'history'], 38.35375, -0.47639, 2, 'Le musée archéologique d\'Alicante (en espagnol : Museo Arqueológico de Alicante), anciennement appelé musée archéologique provincial d\'Alicante et connu sous l\'acronyme MARQ, est situé sur la place Doctor Gómez Ulla, à Alicante en Espagne.', 'MARQ Alacant.JPG', 'Musée archéologique d\'Alicante'),
+        // prettier-ignore
+        p('Q2942405', 'Cathédrale Saint-Nicolas d\'Alicante', 'church', ['monuments', 'history'], 38.34544, -0.4825, 2, 'La cathédrale Saint-Nicolas-de-Bari est une cocathédrale de la ville d\'Alicante, dans la communauté valencienne en Espagne. Elle partage le siège du diocèse d\'Orihuela-Alicante avec la cathédrale d\'Orihuela. Elle est nommée d\'après saint Nicolas de Bari.', 'Alacant 039.jpg', 'Cathédrale Saint-Nicolas d\'Alicante'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('lanzarote');
+    return {
+      city: {
+        key: 'lanzarote',
+        name: 'Lanzarote',
+        aliases: ['lanzarote'],
+        center: { latitude: 29.035, longitude: -13.635 },
+        timezone: 'Atlantic/Canary',
+      },
+      places: [
+        // prettier-ignore
+        p('Q739109', 'Volcan de la Corona', 'monument', ['monuments', 'history', 'photo'], 29.18361, -13.48528, 2, 'Le volcan de la Corona, ou Montaña Corona, est un volcan du centre de l\'île de Lanzarote dans les îles Canaries. Culminant à 609 m d\'altitude, il est situé sur la commune de Haría et domine un vaste champ de lave, le Malpaís de la Corona.', 'Volcàn La Corona depuis le LZ-201 au dessus de Guinate.jpg', 'Volcan de la Corona'),
+        // prettier-ignore
+        p('Q1799639', 'Jardin de Cactus', 'park', ['nature', 'family'], 29.0804, -13.47628, 2, 'Le Jardin de Cactus est un parc situé dans l\'ancienne carrière de Guatiza dans la commune de Teguise au nord de l\'île de Lanzarote dans l\'archipel des Canaries.', 'Lanzarote Jardin de Cactus Kaktusgarten.jpg', 'Jardin de Cactus'),
+        // prettier-ignore
+        p('Q287592', 'Mirador del Río', 'viewpoint', ['viewpoints', 'photo'], 29.21444, -13.48111, 2, 'Le Mirador del Río est un point de vue remarquable situé à l\'extrême nord de l\'île de Lanzarote (îles Canaries). Il a été aménagé par l\'artiste et architecte César Manrique, lui-même originaire de Lanzarote.', 'Lanzarote Nov 2002 064.jpg', 'Mirador del Río'),
+        // prettier-ignore
+        p('Q6063104', 'Parc naturel de Los Volcanes', 'park', ['nature', 'family'], 29.00198, -13.67592, 2, 'Le parc naturel de Los Volcanes, en espagnol parque natural de Los Volcanes, est un parc naturel d\'Espagne situé dans les îles Canaries, sur l\'île de Lanzarote.', 'Los Hervideros - Lanzarote - LH14.jpg', 'Parc naturel de Los Volcanes'),
+        // prettier-ignore
+        p('Q2185489', 'Phare de Punta Pechiguera', 'monument', ['monuments', 'history', 'photo'], 28.85569, -13.87254, 2, 'Le phare de Punta Pechiguera ou phare de Pechiguera est un phare situé sur l\'extrémité sud-ouest de l\'île de Lanzarote, dans les Îles Canaries (Espagne).', 'Yaiza Playa Blanca - Calle Dinamarca - Faro de Pechiguera 04 ies.jpg', 'Phare de Punta Pechiguera'),
+        // prettier-ignore
+        p('Q123759189', 'Montaña Roja', 'monument', ['monuments', 'history', 'photo'], 28.86861, -13.85778, 2, 'La Montaña Roja est un volcan du sud de l\'île de Lanzarote dans les îles Canaries. Culminant à 198 m d\'altitude, il est situé sur la commune de Yaiza et domine la station balnéaire de Playa Blanca.', 'Montaña Roja depuis la Crabela.jpg', 'Montaña Roja'),
+        // prettier-ignore
+        p('Q23979455', 'Montaña Tamia', 'monument', ['monuments', 'history', 'photo'], 29.03583, -13.63722, 2, 'La Montaña Tamia est un volcan du centre de l\'île de Lanzarote dans les îles Canaries. Culminant à 551 m d\'altitude, il est situé sur la commune de Teguise.', 'Montaña Tamia vers Tao.jpg', 'Montaña Tamia'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('fuerteventura');
+    return {
+      city: {
+        key: 'fuerteventura',
+        name: 'Fuerteventura',
+        aliases: ['fuerteventura'],
+        center: { latitude: 28.4, longitude: -14 },
+        timezone: 'Atlantic/Canary',
+      },
+      places: [
+        // prettier-ignore
+        p('Q2054008', 'Parc naturel de Corralejo', 'park', ['nature', 'family'], 28.69306, -13.84278, 2, 'Le parc natural de Corralejo (en espagnol : parque natural de Corralejo) est un parc naturel situé sur l\'île de Fuerteventura dans l\'archipel des îles Canaries (Espagne) a été créé en 1994. Il est également appelé « parc des dunes de Corralejo ».', 'Pisadas en la arena, Dunas de Corralejo, Fuerteventura, España, 2015.jpg', 'Parc naturel de Corralejo'),
+        // prettier-ignore
+        p('Q6063096', 'Parc naturel de Jandía', 'park', ['nature', 'family'], 28.09621, -14.32892, 2, 'Le parc naturel de Jandía (en espagnol : parque natural de Jandía) est un parc naturel espagnol créé le 19 juin 1987 au sud de l\'île de Fuerteventura dans les îles Canaries.', '0004451877-original.jpg', 'Parc naturel de Jandía'),
+        // prettier-ignore
+        p('Q24024922', 'Monument naturel de Malpaís de la Arena', 'monument', ['monuments', 'history', 'photo'], 28.63938, -13.92895, 2, 'Le monument naturel de Malpaís de la Arena est une aire protégée de type monument naturel classée site d\'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).', 'Inland northern Fuerteventura, rock formations in Malpais de la Arena.jpg', 'Monument naturel de Malpaís de la Arena'),
+        // prettier-ignore
+        p('Q23695752', 'Parc rural de Betancuria', 'park', ['nature', 'family'], 28.42628, -14.07555, 2, 'Le parc rural de Betancuria est une aire protégée de type parc naturel classée zone spéciale de conservation et site d\'importance communautaire, créée en 1987 dans les îles Canaries (Espagne).', '16544 Hektar groß ist der Landschaftspark von Betancuria. 01.jpg', 'Parc rural de Betancuria'),
+        // prettier-ignore
+        p('Q5856442', 'Phare de Morro Jable', 'monument', ['monuments', 'history', 'photo'], 28.0461, -14.333, 2, 'Le phare de Morro Jable (aussi connu sous le nom de phare de La Entallada) est un phare situé sur la plage près de la station balnéaire de Morro Jable, sur l\'île de Fuerteventura, dans les Îles Canaries (Espagne).', 'Leuchtturm Jandia.JPG', 'Phare de Morro Jable'),
+        // prettier-ignore
+        p('Q5856468', 'Phare de Punta La Entallada', 'monument', ['monuments', 'history', 'photo'], 28.23028, -13.94861, 2, 'Le phare de Punta La Entallada (aussi connu sous le nom de phare de La Entallada) est un phare situé près du village de Las Playitas à Tuineje, sur l\'île de Fuerteventura, dans les îles Canaries (Espagne).', 'Tuineje - Calle Laurel - Faro de la Entallada 06 ies.jpg', 'Phare de Punta La Entallada'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('menorca');
+    return {
+      city: {
+        key: 'menorca',
+        name: 'Minorque',
+        aliases: ['minorque', 'menorca'],
+        center: { latitude: 39.9854, longitude: 4.1147 },
+        timezone: 'Europe/Madrid',
+      },
+      places: [
+        // prettier-ignore
+        p('Q730526', 'Cathédrale de Ciutadella', 'church', ['monuments', 'history'], 40.00167, 3.8375, 2, 'La cathédrale Sainte-Marie est une cathédrale catholique située dans la ville de Ciutadella de Menorca, dans la communauté autonome des Îles Baléares, en Espagne. Elle se situe dans la partie la plus haute de la ville. Elle est le siège du diocèse de Minorque.', 'Menorca 2022 - west façade.jpg', 'Cathédrale de Ciutadella'),
+        // prettier-ignore
+        p('Q1972356', 'Naveta d\'Es Tudons', 'monument', ['monuments', 'history', 'photo'], 40.00313, 3.89156, 2, 'La Naveta d\'Es Tudons est un monument funéraire, de type naveta, situé sur la commune de Ciutadella de Menorca, sur l\'île de Minorque, dans l\'archipel des Baléares, en Espagne. L\'édifice est daté de l\'Âge du bronze.', 'Naveta dels TUDONS Menorca ( Illes Balears ) - panoramio.jpg', 'Naveta d\'Es Tudons'),
+        // prettier-ignore
+        p('Q2970599', 'Château de Saint Philippe', 'monument', ['monuments', 'history', 'photo'], 39.86528, 4.30569, 2, 'Le château de Saint-Philippe, également appelé fort Saint-Philippe ou citadelle Saint-Philippe, en catalan : Castell de Sant Felip et en espagnol : Castillo de San Felipe, est une forteresse qui gardait l\'entrée du port de Mahón, sur l\'île de Minorque.', 'A plan of St Philips Castle and fortifications in the island of Minorca.jpg', 'Château de Saint Philippe'),
+        // prettier-ignore
+        p('Q1530661', 'Parc naturel de l\'Albufera del Grao', 'park', ['nature', 'family'], 39.97639, 4.23972, 2, 'Le Parc Naturel de la Albufera del Grao (en catalan Parc Natural de s\'Albufera des Grau) est un espace naturel protégé espagnol situé au nord-est de Minorque, communauté autonome des Îles Baléares, à environ deux kilomètres de la ville de Mahón, qui a été…', 'S\'Albufera des Grau (Parc Natural de) 018.jpg', 'Parc naturel de l\'Albufera del Grao'),
+        // prettier-ignore
+        p('Q578936', 'Cala\'n Porter', 'beach', ['beaches', 'water'], 39.87681, 4.13532, 2, 'Cala en Porter, ou Cala\'n Porter en minorquin (variété du catalan), est une localité de la commune d\'Alayor, sur l\'île de Minorque, Baléares, Espagne. Cala\'n Porter est à 11 kilomètres au sud d\'Alayor.', 'Torre d\'en Galmés 4.jpg', 'Cala\'n Porter'),
+        // prettier-ignore
+        p('Q462996', 'Torre d\'en Galmés', 'monument', ['monuments', 'history', 'photo'], 39.9023, 4.115, 2, 'Torre d\'en Galmés, ou selon sa dénomination complète le village talayotique de Torre d\'en Galmés, est un site archéologique situé sur la commune d\'Alaior, sur l\'île de Minorque, dans l\'archipel des Baléares, en Espagne.', 'Cercle 6 Torre d\'en Galmés.jpg', 'Torre d\'en Galmés'),
+        // prettier-ignore
+        p('Q927907', 'Cala Morell', 'monument', ['monuments', 'history', 'photo'], 40.05762, 3.88251, 2, 'Cala Morell, ou selon sa dénomination complète le village côtier de Coll de Cala Morell, est un site archéologique situé dans la municipalité de Ciutadella de Menorca, sur l\'île de Minorque, dans l\'archipel des Baléares, en Espagne.', 'Es Coll de Cala Morell.jpg', 'Cala Morell'),
+        // prettier-ignore
+        p('Q16190024', 'Grotte d\'Es Coloms', 'monument', ['monuments', 'history', 'photo'], 39.93285, 4.03896, 2, 'La grotte d\'Es Coloms est une grotte naturelle située sur la commune d\'Es Migjorn Gran sur l\'île espagnole de Minorque. Elle a été utilisée comme espace funéraire à la période post-talayotique.', 'Cova des Coloms es Migjorn Gran.JPG', 'Grotte d\'Es Coloms'),
+        // prettier-ignore
+        p('Q5856428', 'Phare de Isla del Aire', 'monument', ['monuments', 'history', 'photo'], 39.79944, 4.29306, 2, 'Le Phare de Isla del Aire est un phare situé sur l\'îlot Île de l\'Air, face à Punta Prima sur la commune de Sant Lluís, à l\'extrémité sud de l\'île de Minorque, dans l\'archipel des Îles Baléares (Espagne).', 'Faro de la Isla del Aire.jpg', 'Phare de Isla del Aire'),
+        // prettier-ignore
+        p('Q5856471', 'Phare de Punta Nati', 'monument', ['monuments', 'history', 'photo'], 40.05006, 3.82359, 2, 'Le Phare de Punta Nati est un phare situé sur Punta Nati au nord du port de Ciutadella de Menorca, à l\'extrémité nord-ouest de l\'île de Minorque, dans l\'archipel des Îles Baléares (Espagne).', 'Faro Punta Nati JGT.jpg', 'Phare de Punta Nati'),
+        // prettier-ignore
+        p('Q2389896', 'Talatí de Dalt', 'monument', ['monuments', 'history', 'photo'], 39.8929, 4.2154, 2, 'Talatí de Dalt, ou selon sa dénomination complète le village talayotique de Talatí de Dalt, est un site archéologique situé dans la municipalité de Port Mahon, sur l\'île de Minorque, dans l\'archipel des Baléares, en Espagne.', 'Minorque Talati Dalt Taula - panoramio.jpg', 'Talatí de Dalt'),
+        // prettier-ignore
+        p('Q38500095', 'Tour de Sanitja', 'monument', ['monuments', 'history', 'photo'], 40.07349, 4.08393, 2, 'La tour de Sanitja est une tour de guet côtière du début du XIXe siècle située à Es Mercadal, sur l\'île de Minorque (Îles Baléares, Espagne). Elle est classée comme bien d\'intérêt culturel.', 'Sanitja tower.JPG', 'Tour de Sanitja'),
+        // prettier-ignore
+        p('Q11681904', 'Forteresse d\'Isabelle II', 'monument', ['monuments', 'history', 'photo'], 39.8742, 4.31306, 2, 'La forteresse d\'Isabelle II ou forteresse de la Mola est un complexe militaire espagnol situé sur la péninsule de la Mola, dans l\'entrée du port de Mahón, île de Minorque, face au château de Saint Philippe, qui protège l\'entrée au port depuis l\'autre côté…', 'Fortalesa de la Mola (Maó) - 1.jpg', 'Forteresse d\'Isabelle II'),
+        // prettier-ignore
+        p('Q15125780', 'Navetes de Rafal Rubí', 'monument', ['monuments', 'history', 'photo'], 39.90817, 4.18979, 2, 'Les navetes de Rafal Rubí sont deux monuments funéraires de type naveta, datés de l\'âge du bronze (moyen à final), localisés sur la commune d\'Alaior, sur l\'île de Minorque dans l\'archipel des Îles Baléares en Espagne.', 'Rafal Rubí northern Naveta.JPG', 'Navetes de Rafal Rubí'),
+        // prettier-ignore
+        p('Q9061215', 'Son Catlar', 'monument', ['monuments', 'history', 'photo'], 39.954, 3.875, 2, 'Son Catlar, ou selon son nom complet le village talayotique de Son Catlar, est un site archéologique situé sur la commune de Ciutadella de Menorca, sur l\'île de Minorque dans l\'archipel des îles Baléares en Espagne.', 'Son Catlar Taula enclosure.jpg', 'Son Catlar'),
+        // prettier-ignore
+        p('Q1137979', 'Son Mercer de Baix', 'monument', ['monuments', 'history', 'photo'], 39.95442, 4.006, 2, 'Son Mercer de Baix, ou selon son nom complet le village naviforme de son Mercer de Baix, est un site préhistorique, situé sur la commune de Ferreries, sur l\'île de Minorque, dans l\'archipel des Baléares, en Espagne.', 'Cova des moro interior.jpg', 'Son Mercer de Baix'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('sardinia');
+    return {
+      city: {
+        key: 'sardinia',
+        name: 'Sardaigne',
+        aliases: ['sardaigne', 'sardegna', 'sardinia', 'cagliari', 'olbia', 'alghero'],
+        center: { latitude: 40.0865, longitude: 9.0198 },
+        timezone: 'Europe/Rome',
+      },
+      places: [
+        // prettier-ignore
+        p('Q253241', 'Su Nuraxi', 'monument', ['monuments', 'history', 'photo'], 39.70583, 8.99056, 3, 'Su Nuraxi est un site archéologique nuragique situé à l\'ouest de Barumini, dans la province de Sardaigne du Sud, en Sardaigne (Italie). Le site est constitué d\'un nuraghe complexe et d\'un village, édifiés à l\'âge du bronze.', 'Nuraghe village.JPG', 'Su Nuraxi'),
+        // prettier-ignore
+        p('Q1501051', 'Grotte de Neptune', 'monument', ['monuments', 'history', 'photo'], 40.56506, 8.16011, 2, 'Les grottes de Neptune (en catalan Coves de Neptú) sont des cavités naturelles d\'origine karstique situées sur le territoire de la commune d\'Alghero à 24 kilomètres du chef-lieu, province de Sassari, sur le versant nord-ouest de la presqu\'île du cap Caccia…', 'Grotta di nettuno sardinien.jpg', 'Grotte de Neptune (Alghero)'),
+        // prettier-ignore
+        p('Q2273465', 'Cathédrale d\'Alghero', 'church', ['monuments', 'history'], 40.5592, 8.3126, 2, 'La cathédrale d\'Alghero (en italien : duomo di Alghero ou cattedrale di Santa Maria Immacolata) est une église catholique romaine d\'Alghero, en Italie. Il s\'agit de la cathédrale du diocèse d\'Alghero-Bosa. Elle est dédiée à l\'Immaculée Conception.', 'Alghero - Katedra.jpg', 'Cathédrale d\'Alghero'),
+        // prettier-ignore
+        p('Q1189476', 'Église Notre-Dame de Mesumundu', 'church', ['monuments', 'history'], 40.587, 8.7457, 2, 'L’église Notre-Dame (en italien : Chiesa di Nostra Signora di Mesumundu) est une église située dans la commune de Siligo en Sardaigne en Italie, datant du VIe siècle et réaménagée aux Xe – XIe siècles.', 'Chiesa bizantina di Mesumundu, Siligo. Ingresso.JPG', 'Église Notre-Dame de Mesumundu'),
+        // prettier-ignore
+        p('Q728211', 'Cathédrale de Sassari', 'church', ['monuments', 'history'], 40.7267, 8.5581, 2, 'La cathédrale Saint-Nicolas de Sassari (en italien : cattedrale di San Nicola) est une église catholique située à Sassari, en Italie. Il s\'agit de la cathédrale de l\'archidiocèse de Sassari. Elle est dédiée à saint Nicolas de Myre.', 'Sassari, duomo, ext. 13.JPG', 'Cathédrale de Sassari'),
+        // prettier-ignore
+        p('Q1073495', 'Cathédrale Sainte-Marie de Cagliari', 'church', ['monuments', 'history'], 39.21889, 9.11722, 2, 'La cathédrale de Cagliari ou cathédrale Notre-Dame-de-l\'Assomption-et-Sainte-Cécile-Vierge-et-Martyre (en italien : Duomo di Cagliari ou Cattedrale di Santa Maria Assunta e di Santa Cecilia vergine e martire) est une église de la ville italienne de…', 'Cagliari kathedrale fassade01.jpg', 'Cathédrale Sainte-Marie de Cagliari'),
+        // prettier-ignore
+        p('Q473277', 'Basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier de Porto Torres', 'church', ['monuments', 'history'], 40.83209, 8.40071, 2, 'La basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier (italien : basilica di San Gavino, San Proto e San Gianuario ; sarde : basìlica de Santu Gavinu, Santu Protu e Santu Gianuari), ou simplement basilique Saint-Gabin et parfois qualifiée d\'église, est un…', 'San Gavino Aussenansicht.JPG', 'Basilique Saint-Gabin-Saint-Prote-et-Saint-Janvier de Porto Torres'),
+        // prettier-ignore
+        p('Q747586', 'Basilique Saint-Saturnin de Cagliari', 'church', ['monuments', 'history'], 39.21389, 9.12333, 2, 'La basilique Saint-Saturnin (italien : basilica di San Saturnino ; sarde : basìlica de Santu Sadurru) est une basilique mineure située à Cagliari, la capitale de la province italienne de la Sardaigne.', 'Visione frontale della Basilica di San Saturnino.JPG', 'Basilique Saint-Saturnin de Cagliari'),
+        // prettier-ignore
+        p('Q1151133', 'Musée archéologique national de Cagliari', 'museum', ['museums', 'history'], 39.22298, 9.11563, 2, 'Le musée archéologique national de Cagliari est le principal musée archéologique de Sardaigne.', 'Museo archeologico nazionale di Cagliari.jpg', 'Musée archéologique national de Cagliari'),
+        // prettier-ignore
+        p('Q386509', 'Tour de Saint-Pancrace', 'monument', ['monuments', 'history', 'photo'], 39.22136, 9.11671, 2, 'La tour de Saint-Pancrace (italien : torre di San Pancrazio ; sarde : turri de Santu Francau), construite pendant la domination pisane (1258-1326), est la plus haute tour de Cagliari.', 'Cagliari Castello Torre Pancrazio, Cagliari, Sardinia, Italy - panoramio.jpg', 'Tour de Saint-Pancrace'),
+        // prettier-ignore
+        p('Q3662867', 'Château de Saint-Michel', 'monument', ['monuments', 'history', 'photo'], 39.24476, 9.10972, 2, 'Le château de Saint-Michel (italien : castello di San Michele ; sarde : casteddu de Santu Miali) est un bâtiment fortifié datant de la période du judicat de Cagliari, qui se dresse sur la colline homonyme de Cagliari.', 'Castello San Michele CA.jpg', 'Château de Saint-Michel (Cagliari)'),
+        // prettier-ignore
+        p('Q3995469', 'Tour de l\'Éléphant', 'monument', ['monuments', 'history', 'photo'], 39.21796, 9.11494, 2, 'La tour de l\'Éléphant (italien : Torre dell\'Elefante) est la deuxième plus haute tour médiévale de Cagliari, après la tour de San Pancrazio.', 'Cagliari Elephant Tower.jpg', 'Tour de l\'Éléphant'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('malta');
+    return {
+      city: {
+        key: 'malta',
+        name: 'Malte',
+        aliases: ['malte', 'malta', 'la valette', 'valletta'],
+        center: { latitude: 35.88, longitude: 14.4 },
+        timezone: 'Europe/Malta',
+      },
+      places: [
+        // prettier-ignore
+        p('Q755514', 'Hypogée de Ħal Saflieni', 'monument', ['monuments', 'history', 'photo'], 35.87133, 14.50739, 3, 'L’hypogée de Ħal Saflieni est un hypogée préhistorique situé à Malte. Les découvertes archéologiques réalisées sur le site ont contribué à définir une courte phase spécifique du Néolithique final au sein de la Préhistoire de Malte.', 'Hypogée Hal Saflieni.jpg', 'Hypogée de Ħal Saflieni'),
+        // prettier-ignore
+        p('Q613619', 'Co-cathédrale Saint-Jean de La Valette', 'church', ['monuments', 'history'], 35.89778, 14.51278, 3, 'La co-cathédrale Saint-Jean est une cathédrale catholique située à La Valette, à Malte.', 'St John\'s Co-Cathedral, Valletta 001.jpg', 'Co-cathédrale Saint-Jean de La Valette'),
+        // prettier-ignore
+        p('Q1368885', 'Palais magistral', 'monument', ['monuments', 'history', 'photo'], 35.89883, 14.51406, 2, 'Le palais magistral (en maltais Palazz Maġistrali) ou Palazz tal-Belt (Palais de la cité ou de La Valette), plus simplement Il-Palazz (le Palais) ou encore Grandmaster\'s Palace (Palais du grand maître) est un édifice monumental situé à La Valette, et la…', 'Valletta St Johns square Malta 2014 3.jpg', 'Palais magistral (Malte)'),
+        // prettier-ignore
+        p('Q1630170', 'Cathédrale Saint-Pierre-et-Saint-Paul de Mdina', 'church', ['monuments', 'history'], 35.88639, 14.40389, 2, 'La cathédrale Saint-Pierre-et-Saint-Paul de Mdina (couramment appelée « cathédrale Saint-Paul ») est une cathédrale catholique, église principale de l’archidiocèse catholique de Malte (l’un des deux diocèses de Malte) avec la co-cathédrale Saint-Jean de La…', 'St Paul\'s Cathedral Mdina.jpg', 'Cathédrale Saint-Pierre-et-Saint-Paul de Mdina'),
+        // prettier-ignore
+        p('Q742598', 'Għar Dalam', 'monument', ['monuments', 'history', 'photo'], 35.83642, 14.52803, 2, 'Għar Dalam est une grotte et un site préhistorique situé près de la ville de Birżebbuġa, dans le Sud-Est de l\'ile de Malte.', 'GharDalam-intérieur Grotte.jpg', 'Għar Dalam'),
+        // prettier-ignore
+        p('Q2207146', 'Fort Saint-Ange', 'monument', ['monuments', 'history', 'photo'], 35.89194, 14.51833, 2, 'Le Fort Saint-Ange (Fort Sant\'Angelo, anciennement Castrum Maris) est un fort militaire, édifié dans la commune de Il-Birgu au sud du Grand Harbour sur l\'île de Malte.', 'Malta-Fort-StAngelo-56.jpg', 'Fort Saint-Ange'),
+        // prettier-ignore
+        p('Q882491', 'Grotte bleue', 'monument', ['monuments', 'history', 'photo'], 35.82139, 14.45667, 2, 'La grotte bleue (blue grotto) est une grotte maritime longue de 43 m avec une profondeur allant jusqu’à 40 m, enchevêtrée avec six autres grottes successives. Elle se trouve près de Wied iż-Żurrieq au sud de Żurrieq au sud-ouest de l’île de Malte.', 'Grotto0287.JPG', 'Grotte bleue (Malte)'),
+        // prettier-ignore
+        p('Q1438745', 'Fort Saint-Elme', 'monument', ['monuments', 'history', 'photo'], 35.90194, 14.51861, 2, 'Le fort Saint-Elme (en anglais : Fort St. Elmo ; en maltais : Forti Sant’ Iermu) est une forteresse située à l\'extrémité de la péninsule de Xiberras à Malte.', 'Fort St. Elmo; Valletta, Malta.jpg', 'Fort Saint-Elme (Malte)'),
+        // prettier-ignore
+        p('Q867647', 'Citadelle de Gozo', 'monument', ['monuments', 'history', 'photo'], 36.04647, 14.23957, 2, 'La Citadelle de Gozo, aussi connue sous le nom de Castello est un ensemble de fortifications dominant la ville d\'Ir-Rabat, capitale de l\'île de Gozo appartenant à l\'archipel maltais.', 'Citadel.png', 'Citadelle de Gozo'),
+        // prettier-ignore
+        p('Q1431801', 'Fort Ricasoli', 'monument', ['monuments', 'history', 'photo'], 35.8975, 14.52583, 2, 'Le fort Ricasoli (en maltais Il-Forti Rikażli) est une fortification des chevaliers de l\'ordre de Saint-Jean de Jérusalem à Kalkara sur l\'île de Malte sur la pointe Sottile. Juste à côté, se situe le studio de cinéma Malta Film Studios.', 'Sudika Kalkara Fort Ricasoli.jpg', 'Fort Ricasoli'),
+        // prettier-ignore
+        p('Q1549852', 'Palais Saint-Antoine', 'monument', ['monuments', 'history', 'photo'], 35.89639, 14.44694, 2, 'Le palais Saint-Antoine (en maltais : Palazz ta\' Sant\'Anton ; en anglais : St Anton Palace) est un palais situé à Attard, sur l\'île de Malte.', 'Malta Attard San Anton Palace BW 2011-10-09 10-06-16.jpg', 'Palais Saint-Antoine'),
+        // prettier-ignore
+        p('Q2898298', 'Musée national d\'archéologie', 'museum', ['museums', 'history'], 35.8975, 14.51125, 2, 'Le Musée national d\'archéologie (en maltais Il-Mużew Nazzjonali tal-Arkeoloġija, en anglais National Museum of Archaeology) de Malte est situé à La Valette, dans l\'auberge hospitalière de la langue de Provence construit en 1571 en même temps que la ville…', 'Malta - Valletta - Triq ir-Repubblika + Auberge de Provence 01 ies.jpg', 'Musée national d\'archéologie (Malte)'),
+        // prettier-ignore
+        p('Q991665', 'Palais Verdala', 'monument', ['monuments', 'history', 'photo'], 35.86152, 14.40062, 2, 'Le palais Verdala (en maltais : Palazz Verdala ; en anglais : Verdala Palace) est une résidence de campagne située à Is-Siġġiewi, réalisée sur les plans de Ġlormu Cassar en 1586 à la demande du grand maître de l\'ordre de Saint-Jean de Jérusalem Hugues…', 'Building Malta.jpg', 'Palais Verdala'),
+        // prettier-ignore
+        p('Q1366489', 'Fort Manoel', 'monument', ['monuments', 'history', 'photo'], 35.90278, 14.50528, 2, 'Le Fort Manoel est une fortification qui se dresse à Malte sur l\'île Manoel, située face à la ville de Il-Gżira dans le Marsamxett Harbour au nord de La Valette et commande l\'accès de ce port ainsi qu\'au mouillage de la crique de Tas-Sliema.', 'Malta - Gzira - Manoel Island - Fort Manoel (Ferry Sliema-Valletta) 02 ies.jpg', 'Fort Manoel'),
+        // prettier-ignore
+        p('Q1017641', 'Jardins du Bosquet', 'park', ['nature', 'family'], 35.86139, 14.39889, 2, 'Les Jardins du Bosquet (en maltais : Boschetto ; en anglais : Buskett Garden) sont la seule surface boisée de l\'archipel maltais, d\'une surface d\'environ 30 ha, autour du wied il-Luq.', 'Malta - Siggiewi - Buskett Gardens+Verdala Palace (Laferla Cross) 01 ies.jpg', 'Jardins du Bosquet'),
+        // prettier-ignore
+        p('Q1738896', 'Tour Sainte-Agathe', 'monument', ['monuments', 'history', 'photo'], 35.97467, 14.34297, 2, 'La tour Sainte-Agathe (en anglais St. Agatha\'s Tower, en maltais Torri ta \'Sant\'Agata), ou plus communément appelée la Tour Rouge à cause de sa couleur, est une des tours côtières de Malte, située dans la ville d\'Il-Mellieħa.', 'St. Agatha\'s Tower-NW.JPG', 'Tour Sainte-Agathe'),
+        // prettier-ignore
+        p('Q1997378', 'Fort Saint-Michel', 'monument', ['monuments', 'history', 'photo'], 35.8844, 14.5189, 2, 'Le fort Saint Michel (en maltais Il-Forti San Mikiel et Fort St. Michael en anglais) est un fort militaire, édifié sur la presqu\'île d\'Isla au sud du Grand Port sur l\'île de Malte.', 'Senglea Land Front 1725.jpg', 'Fort Saint-Michel (Malte)'),
+        // prettier-ignore
+        p('Q6974470', 'MUŻA', 'museum', ['museums', 'art'], 35.89639, 14.51139, 2, 'Le MUŻA (acronyme de Mużew Nazzjonali tal-Arti, en français : Musée National des Arts) est un musée d\'art situé à La Valette, dans l\'auberge hospitalière d\'Italie. Inauguré en 2018, il est géré par Heritage Malta.', 'Auberge d\'Italie, Valletta 002.jpg', 'MUŻA'),
+        // prettier-ignore
+        p('Q15527073', 'Aqueduc Wignacourt', 'monument', ['monuments', 'history', 'photo'], 35.89, 14.47, 2, 'L\'Aqueduc Wignacourt est une partie du système de canalisations construit à Malte au début du XVIIe siècle afin de pourvoir en eau La Valette, la nouvelle capitale de l\'île. Il mesure 5,2 km.', 'Malta - Santa Venera - Triq il-Kbira San Guzepp + aqueduct + council 04 ies.jpg', 'Aqueduc Wignacourt'),
+        // prettier-ignore
+        p('Q810099', 'Basilique Saint-Georges de Rabat', 'church', ['monuments', 'history'], 36.044, 14.2392, 2, 'La basilique Saint-Georges, également connu sous le nom d\'église collégiale Saint-Georges (en maltais : San orġ) est une basilique catholique du diocèse de Gozo située à Rabat, sur l\'île de Gozo (Malte).', 'Basílica de San Jorge, Victoria, isla de Gozo, Malta, 2021-08-22, DD 04.jpg', 'Basilique Saint-Georges de Rabat'),
+        // prettier-ignore
+        p('Q3013993', 'Musée maritime de Malte', 'museum', ['museums', 'history'], 35.88764, 14.52083, 2, 'Le musée maritime de Malte est situé dans une ancienne installation navale à Vittoriosa, près de La Valette, sur l\'île de Malte. Il présente l\'histoire maritime de Malte depuis la Préhistoire jusqu\'à nos jours, île étroitement liée à la mer Méditerranée.', 'Malta Maritime Museum from Senglea.jpg', 'Musée maritime de Malte'),
+        // prettier-ignore
+        p('Q1234300', 'Basilique Sainte-Hélène de Birkirkara', 'church', ['monuments', 'history'], 35.9, 14.4653, 2, 'La basilique Sainte-Hélène (en maltais : Bażilika ta\' Sant\' Elena) est une basilique catholique située dans la ville de Birkirkara, à Malte.', 'Birkirkara-parish-church.jpg', 'Basilique Sainte-Hélène de Birkirkara'),
+        // prettier-ignore
+        p('Q1494719', 'Église Saint-Paul de Rabat', 'church', ['monuments', 'history'], 35.88183, 14.39929, 2, 'L\'église paroissiale Saint-Paul de Rabat (en maltais : Knisja Parrokjali ta’ San Pawl, en anglais : Parish Church of St Paul) est une importante église baroque de Rabat sur l\'île de Malte.', 'Basílica de San Pablo, Rabat, isla de Malta, Malta, 2021-08-25, DD 167.jpg', 'Église Saint-Paul de Rabat'),
+        // prettier-ignore
+        p('Q15958464', 'Église Saint-Publius de Floriana', 'church', ['monuments', 'history'], 35.89244, 14.50483, 2, 'L\'église paroissiale Saint-Publius est une église catholique située à Floriana, à Malte, dont la dédicace intervint le 15 mars 1844.', 'Iglesia de San Publius, Floriana, isla de Malta, Malta, 2021-08-25, DD 176.jpg', 'Église Saint-Publius de Floriana'),
+        // prettier-ignore
+        p('Q5680355', 'Jardins Hastings', 'park', ['nature', 'family'], 35.89722, 14.50833, 2, 'Les Jardins Hastings (en maltais: Ġnien Hastings) sont un jardin public de La Valette, la capitale de Malte.', 'Malta - Valletta - Triq il-Papa Piju V - Hastings Gardens - Monument to Lord Hastings 02 ies.jpg', 'Jardins Hastings'),
+        // prettier-ignore
+        p('Q3014352', 'Musée national des sciences naturelles de Malte', 'museum', ['museums', 'history'], 35.885, 14.4037, 2, 'Le Musée national des sciences naturelles de Malte (en maltais Mużew Nazzjonali tal-Istorja Naturali, en anglais National Museum of Natural History) est situé à Mdina, à l\'intérieur du Palais Vilhena.', 'Natural History Museum Mdina (6810109710).jpg', 'Musée national des sciences naturelles de Malte'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('siena');
     return {
       city: {

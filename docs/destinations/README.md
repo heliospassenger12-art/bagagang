@@ -29,6 +29,7 @@ le programme n'ajoute jamais un lieu qui y figure déjà.
 ## Faire un lot
 
 1. Compléter les 10 lignes du lot dans `top100.json` (`wiki` = titre de l'article Wikipédia fr, `key`, `aliases`, `tz`, `radiusKm`).
+   Pour une île voisine d'une autre, `bounds` (`minLat`, `maxLat`, `minLon`, `maxLon`) empêche de prendre les lieux de l'île d'à côté.
 2. `DEST_CACHE=<dossier> python3 -I docs/destinations/gen.py <numéro du lot>` (Wikipédia limite le débit : environ 5 minutes par ville).
 3. Relire `releves/<ville>.json` (surtout `rejected` : un lieu célèbre écarté à tort ?), corriger les mots de `gen.py` si besoin.
 4. `npm run typecheck` et `npm test`, vérifier transports (`docs/transports`) et aéroports (`docs/aeroports`) des 10 villes.
@@ -38,6 +39,7 @@ le programme n'ajoute jamais un lieu qui y figure déjà.
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
 - Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
   Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.
+- Lot 7 (Grenade, Bilbao, Cordoue, Saint-Sébastien, Alicante, Lanzarote, Fuerteventura, Minorque, Sardaigne, Malte) : fait le 22 décembre 2026. Alicante : 3 lieux seulement. Lanzarote et Fuerteventura : `bounds` pour ne pas mélanger les deux îles.
 - Lot 6 (Bordeaux, Strasbourg, Toulouse, Bologne, Turin, Vérone, Côte amalfitaine, Palerme) : fait le 22 décembre 2026. Cinque Terre : un seul lieu sûr, non publiée.
 - Lot 5 (Santorin, Mykonos, Ibiza, Tenerife, Grande Canarie, Crète, Rhodes, Corfou, Madère, Algarve) : fait le 22 décembre 2026.
 - Lot 4 (Malaga, Lyon, Marseille, Hambourg, Francfort, Zurich, Genève, Oslo, Helsinki, Varsovie) : fait le 22 décembre 2026.

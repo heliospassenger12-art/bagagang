@@ -244,6 +244,15 @@ def head_of(description):
     return re.split(r"\s(?:à|au|aux|dans|en|situ\w+|sur|près|de la ville|du quartier)\s|[,(]", description, maxsplit=1)[0].strip()
 
 
+def inside(bounds, point):
+    """`bounds` (facultatif, dans top100.json) : minLat, maxLat, minLon, maxLon. Sert à ne pas prendre l'île d'à côté."""
+    if not bounds:
+        return True
+    lat, lon = point
+    return (bounds.get('minLat', -90) <= lat <= bounds.get('maxLat', 90)
+            and bounds.get('minLon', -180) <= lon <= bounds.get('maxLon', 180))
+
+
 def build_city_fr(dest):
     """Relevé d'une ville avec Wikipédia en français seulement (peu de demandes : Wikipédia les limite)."""
     center, city_qid = city_center(dest['wiki'])
@@ -272,6 +281,8 @@ def build_city_fr(dest):
             point = (round(coords['lat'], 5), round(coords['lon'], 5))
             if meters(center, point) > dest['radiusKm'] * 1000:
                 reason = 'hors du rayon'
+            elif not inside(dest.get('bounds'), point):
+                reason = 'hors de la zone (île ou pays voisin)'
             else:
                 twin = duplicate(name, point, hand)
                 if twin:

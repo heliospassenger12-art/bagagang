@@ -1,0 +1,506 @@
+{
+ "key": "cologne",
+ "name": "Cologne",
+ "aliases": [
+  "cologne",
+  "koln",
+  "koeln"
+ ],
+ "tz": "Europe/Berlin",
+ "center": [
+  50.9426,
+  6.959
+ ],
+ "wikidata": "Q365",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q4176",
+   "name": "Cathédrale de Cologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.94135,
+   "lon": 6.9577,
+   "langs": 84,
+   "stars": 4,
+   "type": "édifice religieux allemand | cathédrale de cologne",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Cathédrale de Cologne",
+   "image": "Kölner Dom - Westfassade 2022 ohne Gerüst-0968.jpg",
+   "description": "La cathédrale de Cologne (en allemand: Kölner Dom, prononcé: /ˌkœlnɐ ˈdoːm/, ? Écouter [Fiche], de son nom plus officiel Hohe Domkirche St.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q151893",
+   "name": "RheinEnergieStadion",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 50.93361,
+   "lon": 6.875,
+   "langs": 51,
+   "stars": 3,
+   "type": "stade de football allemand | rheinenergiestadion",
+   "wikidataDescription": "stade de football allemand",
+   "frwiki": "RheinEnergieStadion",
+   "image": "RheinEnergieSTADION Logo.svg",
+   "description": "Le RheinEnergieStadion est le principal stade de Cologne en Allemagne. Il est utilisé principalement pour le football. Il est construit sur le site des 2 anciens Müngersdorfer Stadion.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q696762",
+   "name": "Pont Hohenzollern",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.94139,
+   "lon": 6.96556,
+   "langs": 26,
+   "stars": 2,
+   "type": "pont | pont hohenzollern",
+   "wikidataDescription": "pont en Cologne, Allemagne",
+   "frwiki": "Pont Hohenzollern",
+   "image": "Hohenzollernbrücke Köln von oben.jpg",
+   "description": "Le pont Hohenzollern (en allemand Hohenzollernbrücke) est un pont sous arc métallique, sur le Rhin, entre Cologne et Deutz. Il est situé sur le Rhin au kilomètre 688,5.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q700959",
+   "name": "Musée Wallraf-Richartz",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.94257,
+   "lon": 6.95898,
+   "langs": 24,
+   "stars": 2,
+   "type": "musée | musée wallraf-richartz",
+   "wikidataDescription": "musée à Cologne",
+   "frwiki": "Musée Wallraf-Richartz",
+   "image": "Koeln wallraff richartz mus.jpg",
+   "description": "Le musée Wallraf-Richartz & Fondation Corboud (en allemand Wallraf-Richartz-Museum & Fondation Corboud) à Cologne en Allemagne est l'une des grandes galeries de peinture d’Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q836059",
+   "name": "Mosquée centrale de Cologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.94556,
+   "lon": 6.92833,
+   "langs": 22,
+   "stars": 2,
+   "type": "mosquée centrale de cologne",
+   "wikidataDescription": "",
+   "frwiki": "Mosquée centrale de Cologne",
+   "image": "DITIB-Zentralmoschee Köln - April 2015-7489.jpg",
+   "description": "La mosquée centrale de Cologne est une mosquée située à Cologne en Allemagne. Elle a été construite entre 2009 et 2013.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q703640",
+   "name": "Musée Ludwig",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.94083,
+   "lon": 6.96028,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée | musée ludwig",
+   "wikidataDescription": "musée en Allemagne, Cologne,",
+   "frwiki": "Musée Ludwig",
+   "image": "Logo Museum Ludwig.svg",
+   "description": "Le musée Ludwig (Museum Ludwig) est l'un des plus importants musées de Cologne, en Allemagne. Il contient une grande variété d'œuvres du XXe siècle, concernant le Pop art, la photographie à l'art abstrait ou au surréalisme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q707955",
+   "name": "Musée romain-germanique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.94054,
+   "lon": 6.95893,
+   "langs": 18,
+   "stars": 2,
+   "type": "musée | musée romain-germanique",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée romain-germanique",
+   "image": "Römisch-Germanisches Museum Köln (2514-16).jpg",
+   "description": "Le musée romain-germanique (ou RGM, en allemand : Römisch-Germanisches Museum) est un important musée archéologique situé à Cologne, en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q544285",
+   "name": "Synagogue de la Roonstrasse",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.93212,
+   "lon": 6.93668,
+   "langs": 16,
+   "stars": 2,
+   "type": "synagogue allemande | synagogue de la roonstrasse",
+   "wikidataDescription": "synagogue allemande",
+   "frwiki": "Synagogue de la Roonstrasse (1899-1938)",
+   "image": "Köln synagoge pano.jpg",
+   "description": "La synagogue de la Roonstrasse est un lieu de culte juif de la ville allemande de Cologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q682188",
+   "name": "Basilique Saint-Géréon de Cologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.94333,
+   "lon": 6.94583,
+   "langs": 15,
+   "stars": 2,
+   "type": "église allemande de cologne | basilique saint-géréon de cologne",
+   "wikidataDescription": "église allemande de Cologne",
+   "frwiki": "Basilique Saint-Géréon de Cologne",
+   "image": "Cologne, Germany. Basilica of St. Gereon.jpg",
+   "description": "La basilique Saint-Géréon est un édifice religieux catholique de la ville de Cologne en Allemagne. Construite au XIIe siècle, elle est dédiée à saint Géréon dont elle possède les reliques.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q55399",
+   "name": "Musée du chocolat de Cologne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.9322,
+   "lon": 6.96427,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | musée du chocolat de cologne",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée du chocolat de Cologne",
+   "image": "Stollwerck-Imhoff-Schokoladenmuseum.JPG",
+   "description": "Le Musée du chocolat de Cologne (en allemand : Schokoladenmuseum Köln) se situe dans la ville de Cologne dans la région de la Rhénanie-du-Nord-Westphalie, à l'ouest de l’Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q565187",
+   "name": "Église Saint-Pantaléon de Cologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.92861,
+   "lon": 6.94806,
+   "langs": 14,
+   "stars": 2,
+   "type": "édifice religieux allemand | église saint-pantaléon de cologne",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Église Saint-Pantaléon de Cologne",
+   "image": "Köln st pantaleon.jpg",
+   "description": "Saint-Pantaléon, située dans le Sud de la vieille ville de Cologne, est une église dont la construction remonte au premier âge roman.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q266866",
+   "name": "Église Sainte-Ursule de Cologne",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.9458,
+   "lon": 6.95431,
+   "langs": 14,
+   "stars": 2,
+   "type": "église allemande de cologne | église sainte-ursule de cologne",
+   "wikidataDescription": "église allemande de Cologne",
+   "frwiki": "Église Sainte-Ursule de Cologne",
+   "image": "Köln st ursula von westen.jpg",
+   "description": "L'église Sainte-Ursule est l'une des douze anciennes églises et basiliques romanes de Cologne en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q694490",
+   "name": "Musée du Parfum",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.938,
+   "lon": 6.958,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée du parfum",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Musée du Parfum (Cologne)",
+   "image": "Farinahaus.jpg",
+   "description": "Le musée du Parfum de la Maison Farina (Duftmuseum im Farina-Haus) se trouve en face de l'hôtel de ville et proche du musée de Wallraf-Richartz & Fondation Corboud (Wallraf-Richartz Museum) à Cologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q869662",
+   "name": "Opéra de Cologne",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 50.93806,
+   "lon": 6.95167,
+   "langs": 9,
+   "stars": 2,
+   "type": "opéra de cologne",
+   "wikidataDescription": "",
+   "frwiki": "Opéra de Cologne",
+   "image": "Oper Köln (4202-04).jpg",
+   "description": "L’opéra de Cologne (en allemand Oper Köln ou parfois Oper der Stadt Köln) fait référence à la fois au bâtiment qu'à la compagnie lyrique qui joue dans cet opéra à Cologne. Le bâtiment est commun avec celui du Schauspiel Köln.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q529586",
+   "name": "Zoo de Cologne",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 50.95833,
+   "lon": 6.97333,
+   "langs": 9,
+   "stars": 2,
+   "type": "parc zoologique allemand | zoo de cologne",
+   "wikidataDescription": "parc zoologique allemand",
+   "frwiki": "Zoo de Cologne",
+   "image": "Kölner Zoo (Flight over Cologne).jpg",
+   "description": "Le zoo de Cologne (Kölner Zoo) est un parc zoologique à Cologne en Allemagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q560033",
+   "name": "Centre de documentation sur le nazisme",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.94062,
+   "lon": 6.95018,
+   "langs": 8,
+   "stars": 2,
+   "type": "musée | centre de documentation sur le nazisme",
+   "wikidataDescription": "musée en Allemagne",
+   "frwiki": "Centre de documentation sur le nazisme",
+   "image": "Logo NSDOK Koeln.svg",
+   "description": "Le Centre de documentation sur le nazisme de la ville de Cologne (allemand : NS-Dokumentationszentrum der Stadt Köln) a été fondé le 13 décembre 1979 sur décision du Conseil municipal de Cologne et est devenu le plus grand mémorial local dédié aux victimes…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q9325",
+   "name": "Lufthansa",
+   "langs": 94,
+   "why": "type non retenu (compagnie aérienne nationale allemande | lufthansa)"
+  },
+  {
+   "qid": "Q276255",
+   "name": "Agence de l'Union européenne pour la sécurité aérienne",
+   "langs": 43,
+   "why": "type non retenu (agence de l'union européenne | agence de l'union européenne )"
+  },
+  {
+   "qid": "Q310525",
+   "name": "Lanxess Arena",
+   "langs": 30,
+   "why": "type non retenu (salle multisports | lanxess arena)"
+  },
+  {
+   "qid": "Q203453",
+   "name": "Westdeutscher Rundfunk Köln",
+   "langs": 29,
+   "why": "type non retenu (westdeutscher rundfunk köln)"
+  },
+  {
+   "qid": "Q1954",
+   "name": "Gare centrale de Cologne",
+   "langs": 28,
+   "why": "type non retenu (principale gare ferroviaire | gare centrale de cologne)"
+  },
+  {
+   "qid": "Q639593",
+   "name": "Province de Juliers-Clèves-Berg",
+   "langs": 21,
+   "why": "type non retenu (province de juliers-clèves-berg)"
+  },
+  {
+   "qid": "Q662314",
+   "name": "Châsse des rois mages",
+   "langs": 21,
+   "why": "type non retenu (œuvre d'orfèvrerie rhéno-mosane | châsse des rois mages)"
+  },
+  {
+   "qid": "Q702314",
+   "name": "Deutschlandradio",
+   "langs": 20,
+   "why": "type non retenu (établissement de droit public allemand | deutschlandradio)"
+  },
+  {
+   "qid": "Q265474",
+   "name": "Photokina",
+   "langs": 19,
+   "why": "type non retenu (photokina)"
+  },
+  {
+   "qid": "Q480220",
+   "name": "Amt für den Militärischen Abschirmdienst",
+   "langs": 17,
+   "why": "type non retenu (agence militaire de contre-espionnage et de sécurité | amt f)"
+  },
+  {
+   "qid": "Q695328",
+   "name": "Deutschlandfunk",
+   "langs": 16,
+   "why": "type non retenu (station de radio allemande d'information | deutschlandfunk)"
+  },
+  {
+   "qid": "Q3621",
+   "name": "Deutz",
+   "langs": 16,
+   "why": "type non retenu (quartier de cologne | deutz)"
+  },
+  {
+   "qid": "Q571943",
+   "name": "Ford Allemagne",
+   "langs": 15,
+   "why": "type non retenu (constructeur automobile | ford allemagne)"
+  },
+  {
+   "qid": "Q23048",
+   "name": "Colonia Claudia Ara Agrippinensium",
+   "langs": 14,
+   "why": "type non retenu (colonie romaine capitale de la germanie inférieure | colonia)"
+  },
+  {
+   "qid": "Q151146",
+   "name": "Gare de Cologne Messe/Deutz",
+   "langs": 14,
+   "why": "type non retenu (gare ferroviaire allemande | gare de cologne messe/deutz)"
+  },
+  {
+   "qid": "Q236101",
+   "name": "4711",
+   "langs": 14,
+   "why": "type non retenu (4711)"
+  },
+  {
+   "qid": "Q153646",
+   "name": "Colonius",
+   "langs": 14,
+   "why": "type non retenu (colonius)"
+  },
+  {
+   "qid": "Q16968817",
+   "name": "REWE",
+   "langs": 14,
+   "why": "type non retenu (distributeur alimentaire allemand | rewe)"
+  },
+  {
+   "qid": "Q446716",
+   "name": "Rodenkirchen",
+   "langs": 12,
+   "why": "type non retenu (établissement humain | rodenkirchen)"
+  },
+  {
+   "qid": "Q2272823",
+   "name": "Bataille de Cologne",
+   "langs": 11,
+   "why": "type non retenu (bataille de la guerre civile des francs | bataille de cologn)"
+  },
+  {
+   "qid": "Q100235271",
+   "name": "Tournoi de tennis de Cologne",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de cologne)"
+  },
+  {
+   "qid": "Q100325807",
+   "name": "Tournoi de tennis de Cologne",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis | tournoi de tennis de cologne)"
+  },
+  {
+   "qid": "Q555142",
+   "name": "Kölnturm",
+   "langs": 11,
+   "why": "type non retenu (kölnturm)"
+  },
+  {
+   "qid": "Q1204536",
+   "name": "Bibliothèque nationale de médecine allemande",
+   "langs": 10,
+   "why": "type non retenu (bibliothèque nationale de médecine allemande | bibliothèque )"
+  },
+  {
+   "qid": "Q650195",
+   "name": "Farina gegenüber",
+   "langs": 9,
+   "why": "type non retenu (parfumerie allemande | farina gegenüber)"
+  },
+  {
+   "qid": "Q446870",
+   "name": "Kalk",
+   "langs": 9,
+   "why": "type non retenu (arrondissement de cologne | kalk)"
+  },
+  {
+   "qid": "Q323556",
+   "name": "Hôtel de ville de Cologne",
+   "langs": 8,
+   "why": "type non retenu (hôtel de ville | hôtel de ville de cologne)"
+  },
+  {
+   "qid": "Q280255",
+   "name": "Parc des expositions de Cologne",
+   "langs": 8,
+   "why": "type non retenu (parc des expositions de cologne)"
+  },
+  {
+   "qid": "Q328512",
+   "name": "Colonia-Haus",
+   "langs": 8,
+   "why": "type non retenu (colonia-haus)"
+  },
+  {
+   "qid": "Q1171034",
+   "name": "Zollstock",
+   "langs": 8,
+   "why": "type non retenu (établissement humain | zollstock)"
+  }
+ ]
+}

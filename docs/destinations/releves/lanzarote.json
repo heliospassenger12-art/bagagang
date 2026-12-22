@@ -149,26 +149,6 @@
    "image": "Montaña Tamia vers Tao.jpg",
    "description": "La Montaña Tamia est un volcan du centre de l'île de Lanzarote dans les îles Canaries. Culminant à 551 m d'altitude, il est situé sur la commune de Teguise.",
    "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q20894714",
-   "name": "Phare de Punta Martiño",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 28.76483,
-   "lon": -13.8149,
-   "langs": 4,
-   "stars": 2,
-   "type": "phare de punta martiño",
-   "wikidataDescription": "",
-   "frwiki": "Phare de Punta Martiño",
-   "image": "Light house at Isla de Lobos.jpg",
-   "description": "Le phare de Punta Martiño est un phare situé sur l'île de Los Lobos rattachée à la commune de La Oliva au nord de l'île de Fuerteventura, dans les Îles Canaries (Espagne).",
-   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -363,6 +343,12 @@
    "name": "Telamon",
    "langs": 4,
    "why": "type non retenu (épave échouée | telamon)"
+  },
+  {
+   "qid": "Q20894714",
+   "name": "Phare de Punta Martiño",
+   "langs": 4,
+   "why": "hors de la zone (île ou pays voisin)"
   },
   {
    "qid": "Q23987170",
