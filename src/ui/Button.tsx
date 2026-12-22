@@ -8,13 +8,13 @@ import { PressableScale } from './PressableScale';
 import { Text, type TextVariant } from './Text';
 import { useTheme } from './ThemeProvider';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tonal' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'tonal' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps {
   title: string;
   onPress: () => void;
-  /** `primary` plein (défaut), `secondary` contour, `tonal` fond doux, `ghost` texte seul, `danger` rouge. */
+  /** `primary` plein (défaut), `accent` corail (LE geste d'un écran de marque), `secondary` contour, `tonal` fond doux, `ghost` texte seul, `danger` rouge. */
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Icône avant le texte. */
@@ -67,6 +67,7 @@ export function Button({
   };
   const palettes: Record<ButtonVariant, { background: string; foreground: string; border: string }> = {
     primary: { background: colors.primary, foreground: colors.onPrimary, border: colors.primary },
+    accent: { background: colors.accent, foreground: colors.onAccent, border: colors.accent },
     secondary: { background: colors.surface, foreground: colors.text, border: colors.border },
     tonal: { background: colors.primarySoft, foreground: colors.primary, border: colors.primarySoft },
     ghost: { background: 'transparent', foreground: colors.primary, border: 'transparent' },

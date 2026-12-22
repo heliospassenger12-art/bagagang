@@ -7,12 +7,13 @@ import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODat
 import { destinationDefaults } from '@/domain/destinations';
 import { isSkiDestinationKey, isSkiSeason } from '@/domain/skiResorts';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
-import { isRoadTrip } from '@/domain/roadTrip';
+import { isRoadTrip, routeLabel } from '@/domain/roadTrip';
 import type { CoverKey, ID, TripType, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { MobilityField } from '@/features/transport';
 import { haptics } from '@/services/haptics';
 import {
+  BrandTitle,
   Button,
   Chip,
   COVER_BY_TRIP_TYPE,
@@ -58,14 +59,14 @@ export interface TripFormProps {
   creatorName?: string;
   submitLabel: string;
   /**
-   * Création guidée (étape 1 sur 3) : seulement nom, destination et dates ; le type et l'illustration
-   * rejoignent « Plus d'options », les participants viennent à l'étape suivante.
+   * Création : « Où allez-vous ? », « Quand ? », et c'est tout. Le nom est facultatif (celui de la destination
+   * sinon), le type et l'illustration rejoignent « Plus d'options », les participants viennent juste après.
    */
   compact?: boolean;
-  /** Affiché en haut du formulaire (ex. : « Étape 1 sur 3 »). */
-  intro?: ReactNode;
-  /** Sous l'intro : bloc qui peut lire et remplir le formulaire (« Importer une réservation »). */
-  top?: (form: { values: TripFormValues; fill: (changes: Partial<TripFormValues>) => void }) => ReactNode;
+  /** Création : le clavier s'ouvre sur « Où allez-vous ? ». */
+  autoFocus?: boolean;
+  /** Après les dates : bloc qui peut lire et remplir le formulaire (« Importer une réservation »). */
+  extra?: (form: { values: TripFormValues; fill: (changes: Partial<TripFormValues>) => void }) => ReactNode;
   /** Tout en bas du formulaire, après « Plus d'options » (ex. : « Supprimer le voyage »). */
   bottom?: ReactNode;
   /** Enregistre le voyage. Le bouton affiche un indicateur d'attente tant que la promesse n'est pas terminée. */
@@ -99,8 +100,8 @@ export function TripForm({
   creatorName,
   submitLabel,
   compact = false,
-  intro,
-  top,
+  autoFocus = false,
+  extra,
   bottom,
   onSubmit,
 }: TripFormProps) {
@@ -189,9 +190,16 @@ export function TripForm({
     clearError('endDate');
   };
 
+  const currency = getCurrency(values.baseCurrency);
+  // Voyage sans nom : il prend celui de sa destination (« Lisbonne → Porto »).
+  const suggestedName = routeLabel(values.destination).trim().slice(0, 60);
+
   const submit = async () => {
     if (submitting) return;
-    const found = validateTripForm(values, { road });
+    const named = compact && values.name.trim() === '' ? { ...values, name: suggestedName } : values;
+    const found = validateTripForm(named, { road });
+    // Sans destination, c'est elle qui manque : le nom facultatif n'est jamais signalé.
+    if (compact) delete found.name;
     setErrors(found);
     if (hasErrors(found)) {
       haptics.warning();
@@ -200,19 +208,35 @@ export function TripForm({
     }
     setSubmitting(true);
     try {
-      await onSubmit({ ...values, type: shownType, coverKey: shownCover });
+      await onSubmit({ ...named, type: shownType, coverKey: shownCover });
     } finally {
       setSubmitting(false);
     }
   };
 
-  const currency = getCurrency(values.baseCurrency);
   const optionsSummary = [
     ...(compact ? [t(`trip.form.types.${shownType}`)] : []),
     currency.code,
     timeZoneLabel(values.timezone),
     t(values.mobility === 'own' ? 'trip.form.mobilityOwn' : 'trip.form.mobilityIdeas'),
   ].join(' · ');
+
+  const nameField = (
+    <TextField
+      label={t(compact ? 'trip.form.nameOptional' : 'trip.form.name')}
+      value={values.name}
+      onChangeText={(name) => {
+        patch({ name });
+        clearError('name');
+      }}
+      placeholder={(compact && suggestedName) || t('trip.form.namePlaceholder')}
+      error={errors.name ? t(errors.name) : undefined}
+      maxLength={60}
+      autoCapitalize="sentences"
+      returnKeyType="next"
+      testID="trip-name"
+    />
+  );
 
   // Type et illustration : dans le formulaire, ou rangés dans « Plus d'options » en création guidée.
   const typeAndCover = (
@@ -262,23 +286,15 @@ export function TripForm({
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.lg }}>
-        {intro}
-        {top?.({ values, fill })}
-        <TextField
-          label={t('trip.form.name')}
-          value={values.name}
-          onChangeText={(name) => {
-            patch({ name });
-            clearError('name');
-          }}
-          placeholder={t('trip.form.namePlaceholder')}
-          error={errors.name ? t(errors.name) : undefined}
-          maxLength={60}
-          autoCapitalize="sentences"
-          returnKeyType="next"
-          testID="trip-name"
-        />
+        {compact ? null : nameField}
+        {compact ? (
+          <BrandTitle size={30} color={theme.colors.text} style={{ marginBottom: -spacing.xs }}>
+            {t('trip.form.destination')}
+          </BrandTitle>
+        ) : null}
         <WhereField
+          asked={compact}
+          autoFocus={autoFocus}
           road={road}
           onRoadChange={(next) => {
             setRoad(next);
@@ -302,6 +318,11 @@ export function TripForm({
           error={errors.destination ? t(errors.destination) : undefined}
         />
 
+        {compact ? (
+          <BrandTitle size={24} color={theme.colors.text} style={{ marginTop: spacing.sm, marginBottom: -spacing.xs }}>
+            {t('trip.form.when')}
+          </BrandTitle>
+        ) : null}
         <View style={[styles.row, { gap: spacing.md }]}>
           <DateField
             label={t('trip.form.startDate')}
@@ -310,6 +331,7 @@ export function TripForm({
             placeholder={t('trip.form.datePlaceholder')}
             error={errors.startDate ? t(errors.startDate) : undefined}
             style={styles.flex}
+            short
             testID="trip-start"
           />
           <DateField
@@ -323,9 +345,13 @@ export function TripForm({
             placeholder={t('trip.form.datePlaceholder')}
             error={errors.endDate ? t(errors.endDate) : undefined}
             style={styles.flex}
+            short
             testID="trip-end"
           />
         </View>
+
+        {compact ? nameField : null}
+        {extra?.({ values, fill })}
 
         {compact ? null : typeAndCover}
 

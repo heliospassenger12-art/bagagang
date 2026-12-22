@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useRows, useTable } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
@@ -10,39 +10,24 @@ import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 import { errorMessage } from '@/features/common/errorMessage';
 import { EntryDocsSheet, useEntryInfo } from '@/features/entry';
 import { t } from '@/i18n';
-import { addIdeas } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { simulatedMembersOf } from '@/services/onlineTrips';
 import { updateTrip } from '@/services/trips';
-import { Button, Chip, Icon, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { BrandTitle, Button, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { CatalogAutoStart } from '@/features/stay/CatalogCard';
 
 import { ParticipantsEditor } from './ParticipantsEditor';
 import { resolveParticipants } from './resolveParticipants';
-import { StartStepIntro } from './StartStepIntro';
-import { tripStartPath } from './tripStartPath';
 import { TripUnavailable } from './TripUnavailable';
 import type { ParticipantDraft } from './tripFormModel';
 
-/**
- * Premier voyage guidé, après « Nouveau voyage » (étape 1) : `?step=2` « Qui vient ? »,
- * `?step=3` « Une première envie ? ». Chaque étape se passe ; la dernière mène au voyage.
- */
+/** Juste après « Nouveau voyage » : « Qui vient ? », qui se passe, puis le voyage. */
 export function TripStartScreen() {
   const ctx = useTripContext();
-  const params = useLocalSearchParams<{ step?: string | string[]; papers?: string | string[] }>();
-  const raw = Array.isArray(params.step) ? params.step[0] : params.step;
+  const params = useLocalSearchParams<{ papers?: string | string[] }>();
   const papers = (Array.isArray(params.papers) ? params.papers[0] : params.papers) === '1';
   if (!ctx) return <TripUnavailable />;
   // `key` : changer d'identité (« Je suis… ») repart d'un écran vierge.
-  if (raw === '3') {
-    return (
-      <>
-        <WishStep key={ctx.me.id} ctx={ctx} />
-        <CatalogAutoStart ctx={ctx} />
-      </>
-    );
-  }
   return (
     <>
       <WhoStep key={ctx.me.id} ctx={ctx} />
@@ -96,10 +81,10 @@ function StepScreen({
   );
 }
 
-/** Étape 2 : avec un compte, le lien d'invitation ; sans compte, des prénoms pour essayer. */
+/** Avec un compte, le lien d'invitation ; sans compte, des prénoms pour essayer. */
 function WhoStep({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me, members } = ctx;
-  const { spacing } = useTheme();
+  const { colors, spacing } = useTheme();
   const toast = useToast();
   const accountUserId = useSyncState((state) => state.accountUserId);
   const usersById = useTable('users');
@@ -121,7 +106,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
     return Array.from(ids);
   }, [expenses, me.id, trip.createdBy]);
 
-  const next = () => router.replace(tripStartPath(tripId, 3));
+  const next = () => goToTrip(tripId);
 
   const save = async () => {
     if (saving) return;
@@ -146,7 +131,16 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
       onSkip={next}
       testID="trip-start-who"
       footer={<Button title={t('trip.start.next')} onPress={() => void save()} loading={saving} size="lg" fullWidth testID="trip-start-next" />}>
-      <StartStepIntro step={2} title={t('trip.start.whoTitle')} body={canInvite ? t('trip.start.whoBody') : undefined} />
+      <View style={{ gap: spacing.xs }}>
+        <BrandTitle size={30} color={colors.text}>
+          {t('trip.start.whoTitle')}
+        </BrandTitle>
+        {canInvite ? (
+          <Text variant="callout" tone="secondary">
+            {t('trip.start.whoBody')}
+          </Text>
+        ) : null}
+      </View>
       {canInvite ? (
         <>
           <InvitePanel ctx={ctx} />
@@ -169,79 +163,3 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
     </StepScreen>
   );
 }
-
-/** Étape 3 : une première envie, écrite ou choisie parmi quelques exemples. */
-function WishStep({ ctx }: { ctx: TripContext }) {
-  const { trip, tripId, me } = ctx;
-  const { spacing } = useTheme();
-  const toast = useToast();
-  const [draft, setDraft] = useState('');
-  const [picked, setPicked] = useState<string[]>([]);
-  const [saving, setSaving] = useState(false);
-  // Mes envies suivent le partage de mes goûts : privées tant que je ne les partage pas.
-  const myRows = useRows('tripInterests', (row) => row.tripId === tripId && row.ownerId === me.id, [tripId, me.id]);
-  const shared = (myRows[0]?.visibility ?? 'private') !== 'private';
-  const examples = useMemo(() => t('trip.start.examples').split(',').map((word) => word.trim()).filter(Boolean), []);
-
-  const toggle = (word: string) =>
-    setPicked((current) => (current.includes(word) ? current.filter((item) => item !== word) : [...current, word]));
-
-  const finish = async () => {
-    if (saving) return;
-    const text = [draft, ...picked].map((line) => line.trim()).filter(Boolean).join('\n');
-    if (text === '') return goToTrip(tripId);
-    setSaving(true);
-    try {
-      await addIdeas(tripId, text, me.id);
-      haptics.success();
-      toast.show(t('trip.start.wishAdded'), { tone: 'success' });
-      goToTrip(tripId);
-    } catch (error) {
-      setSaving(false);
-      toast.show(errorMessage(error), { tone: 'danger' });
-    }
-  };
-
-  return (
-    <StepScreen
-      title={trip.name}
-      onSkip={() => goToTrip(tripId)}
-      testID="trip-start-wish"
-      footer={<Button title={t('trip.start.finish')} onPress={() => void finish()} loading={saving} size="lg" fullWidth testID="trip-start-finish" />}>
-      <StartStepIntro step={3} title={t('trip.start.wishTitle')} body={t('trip.start.wishBody')} />
-      <TextField
-        label={t('trip.start.wishLabel')}
-        placeholder={t('trip.start.wishPlaceholder')}
-        value={draft}
-        onChangeText={setDraft}
-        maxLength={80}
-        returnKeyType="done"
-        testID="trip-start-wish-input"
-      />
-      <View style={[styles.chips, { gap: spacing.sm }]}>
-        {examples.map((word) => (
-          <Chip
-            key={word}
-            label={word}
-            selected={picked.includes(word)}
-            onPress={() => toggle(word)}
-            accessibilityLabel={t('trip.start.exampleA11y', { name: word })}
-            testID={`trip-start-example-${word}`}
-          />
-        ))}
-      </View>
-      <View style={[styles.inline, { gap: spacing.xs }]}>
-        <Icon name={shared ? 'people-outline' : 'lock-closed-outline'} size={16} tone="secondary" />
-        <Text variant="footnote" tone="secondary" style={styles.flex}>
-          {shared ? t('trip.start.wishShared') : t('trip.start.wishPrivate')}
-        </Text>
-      </View>
-    </StepScreen>
-  );
-}
-
-const styles = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap' },
-  inline: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1 },
-});

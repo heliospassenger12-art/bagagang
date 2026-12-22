@@ -21,10 +21,13 @@ export interface WhereFieldProps {
   endDate: ISODate | null;
   onChangeText: (text: string) => void;
   onRecognized: (destination: Destination) => void;
+  /** Création : la question est déjà écrite en grand au-dessus, et le clavier s'ouvre tout de suite. */
+  asked?: boolean;
+  autoFocus?: boolean;
 }
 
 /** « Où allez-vous ? » : un seul endroit, ou un road trip (plusieurs étapes, écrites dans la destination). */
-export function WhereField({ value, error, road, onRoadChange, startDate, endDate, onChangeText, onRecognized }: WhereFieldProps) {
+export function WhereField({ value, error, road, onRoadChange, startDate, endDate, onChangeText, onRecognized, asked = false, autoFocus = false }: WhereFieldProps) {
   const { spacing } = useTheme();
   return (
     <View style={{ gap: spacing.sm }}>
@@ -54,7 +57,15 @@ export function WhereField({ value, error, road, onRoadChange, startDate, endDat
           onRecognized={onRecognized}
         />
       ) : (
-        <DestinationField value={value} error={error} onChangeText={onChangeText} onRecognized={onRecognized} />
+        <DestinationField
+          value={value}
+          error={error}
+          onChangeText={onChangeText}
+          onRecognized={onRecognized}
+          hideLabel={asked}
+          autoFocus={autoFocus}
+          search={asked}
+        />
       )}
     </View>
   );

@@ -1,10 +1,10 @@
 import { Image, StyleSheet, View } from 'react-native';
 
 import { countdownLabel, formatDateRange, tripStatus } from '@/domain/dates';
+import { routeLabel } from '@/domain/roadTrip';
 import type { Trip, User } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { AvatarStack, Badge, Card, COVERS, Icon, Text, useTheme } from '@/ui';
-import { routeLabel } from '@/domain/roadTrip';
+import { AvatarStack, Badge, COVERS, PressableScale, Text, useTheme } from '@/ui';
 
 export interface TripCardProps {
   trip: Trip;
@@ -14,63 +14,47 @@ export interface TripCardProps {
   testID?: string;
 }
 
-const COVER_HEIGHT = 132;
-
-/** Carte d'un voyage dans « Mes voyages » : illustration, nom, destination, dates, compte à rebours, participants. */
+/** Carte d'un voyage : l'illustration en grand, le nom, la destination et les dates posés dessus. */
 export function TripCard({ trip, members, onPress, testID }: TripCardProps) {
-  const theme = useTheme();
-  const { colors, spacing, radius } = theme;
+  const { colors, spacing, radius, shadow } = useTheme();
   const status = tripStatus(trip);
   const dates = formatDateRange(trip.startDate, trip.endDate);
   const countdown = countdownLabel(trip);
+  const place = routeLabel(trip.destination);
+  // Voyage nommé comme sa destination : on ne l'écrit pas deux fois.
+  const details = [place && place !== trip.name ? place : null, dates].filter(Boolean).join(' · ');
 
   return (
-    <Card
+    <PressableScale
       onPress={onPress}
-      padding="none"
-      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${routeLabel(trip.destination)}. ${dates}. ${countdown}. ${tn('home.membersCount', members.length)}`}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${place}. ${dates}. ${countdown}. ${tn('home.membersCount', members.length)}`}
+      style={[shadow.md, { borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
-      <View
-        style={[
-          styles.cover,
-          { backgroundColor: colors.surfaceAlt, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
-        ]}>
+      <View style={[styles.cover, { borderRadius: radius.xl }]}>
         <Image source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.image} />
-        <View style={[styles.badge, { top: spacing.md, left: spacing.md }]}>
+        <View style={{ padding: spacing.md, alignItems: 'flex-start' }}>
           <Badge text={countdown} tone={status === 'past' ? 'neutral' : status === 'ongoing' ? 'success' : 'accent'} />
         </View>
-      </View>
-      <View style={{ padding: spacing.lg, gap: spacing.xs }}>
-        <Text variant="title2" numberOfLines={1}>
-          {trip.name}
-        </Text>
-        {trip.destination ? (
-          <View style={[styles.inline, { gap: spacing.xs }]}>
-            <Icon name="location-outline" size={16} tone="secondary" />
-            <Text variant="callout" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-              {routeLabel(trip.destination)}
+        <View style={[styles.caption, { backgroundColor: colors.overlay, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.sm }]}>
+          <View style={styles.flex}>
+            <Text variant="title2" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {trip.name}
+            </Text>
+            <Text variant="subhead" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {details}
             </Text>
           </View>
-        ) : null}
-        <View style={[styles.inline, { marginTop: spacing.sm, gap: spacing.sm }]}>
-          <View style={[styles.inline, styles.flex, { gap: spacing.xs }]}>
-            <Icon name="calendar-outline" size={16} tone="secondary" />
-            <Text variant="subhead" tone="secondary" numberOfLines={1} style={styles.flexShrink}>
-              {dates}
-            </Text>
-          </View>
-          <AvatarStack users={members} max={4} size={28} />
+          <AvatarStack users={members} max={4} size={30} />
         </View>
       </View>
-    </Card>
+    </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  cover: { height: COVER_HEIGHT, overflow: 'hidden' },
-  image: { width: '100%', height: '100%' },
-  badge: { position: 'absolute' },
-  inline: { flexDirection: 'row', alignItems: 'center' },
+  cover: { height: 196, overflow: 'hidden', justifyContent: 'space-between' },
+  image: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+  caption: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
-  flexShrink: { flexShrink: 1 },
 });

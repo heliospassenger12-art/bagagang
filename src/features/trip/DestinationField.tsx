@@ -28,6 +28,9 @@ export interface DestinationFieldProps {
   testID?: string;
   /** Le libellé est déjà écrit à côté (carte d'une étape) : il n'est gardé que pour VoiceOver. */
   hideLabel?: boolean;
+  autoFocus?: boolean;
+  /** Montre une loupe dans le champ (« Nouveau voyage »). */
+  search?: boolean;
 }
 
 /** Propositions : les villes connues, puis les stations de ski (les plus connues d'abord). */
@@ -62,6 +65,8 @@ export function DestinationField({
   maxLength = 80,
   testID = 'trip-destination',
   hideLabel = false,
+  autoFocus = false,
+  search = false,
 }: DestinationFieldProps) {
   const { colors, spacing, radius } = useTheme();
   const recognized = useMemo(() => knownDestination(value), [value]);
@@ -88,6 +93,8 @@ export function DestinationField({
         maxLength={maxLength}
         autoCapitalize="words"
         autoCorrect={false}
+        autoFocus={autoFocus}
+        left={search ? <Icon name="search" size={20} tone="primary" /> : undefined}
         returnKeyType="done"
         testID={testID}
       />

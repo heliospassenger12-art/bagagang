@@ -1,47 +1,51 @@
-import { router } from 'expo-router';
+import { router, useIsFocused } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Image, StyleSheet, View } from 'react-native';
 
 import { useRows, useTable } from '@/data/db';
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { GlobeEntryCard } from '@/features/globe/GlobeEntryCard';
-import { InspirationEntryCard } from '@/features/inspiration/InspirationEntryCard';
 import { OfflineBanner } from '@/features/offline';
-import { CurrentUserChip } from '@/features/trip/CurrentUserChip';
 import { SimulationBanner } from '@/features/trip/SimulationBanner';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
-import { Button, EmptyState, Fab, IconButton, Screen, ScreenHeader, SectionHeader, useTheme, useToast } from '@/ui';
+import { Button, Card, Divider, Icon, ListRow, ONBOARDING_IMAGES, Screen, SectionHeader, Text, useTheme, useToast } from '@/ui';
+import { brand } from '@/ui/brand';
 
+import { HomeHero } from './HomeHero';
+import { IdeaTiles } from './IdeaTiles';
 import { sortTrips } from './sortTrips';
 import { TripCard } from './TripCard';
 
 type Row = { kind: 'trip'; trip: Trip } | { kind: 'header'; title: string };
 
-/** « Mes voyages » : les voyages auxquels participe l'identité affichée. */
+/**
+ * Accueil, dans l'ordre où l'on en a besoin : « Où allez-vous ? », mes voyages, des idées, puis le reste
+ * (déjà réservé, rejoindre un ami, souvenirs, avis). Réglages et profil : dans son avatar.
+ */
 export function HomeScreen() {
-  const theme = useTheme();
+  const { spacing } = useTheme();
   const toast = useToast();
+  const focused = useIsFocused();
   const me = useCurrentUser();
   const impersonating = useIsImpersonating();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const usersById = useTable('users');
   const [loadingDemo, setLoadingDemo] = useState(false);
-  const { spacing } = theme;
   const myId = me?.id ?? null;
 
   const trips = useRows('trips', (trip) => !!myId && trip.memberIds.includes(myId), [myId]);
 
   const rows = useMemo<Row[]>(() => {
     const { current, past } = sortTrips(trips);
-    const list: Row[] = current.map((trip) => ({ kind: 'trip', trip }));
-    if (past.length > 0) {
-      list.push({ kind: 'header', title: t('home.pastTrips') });
-      past.forEach((trip) => list.push({ kind: 'trip', trip }));
-    }
+    const list: Row[] = [];
+    if (current.length > 0) list.push({ kind: 'header', title: t('home.title') });
+    current.forEach((trip) => list.push({ kind: 'trip', trip }));
+    if (past.length > 0) list.push({ kind: 'header', title: t('home.pastTrips') });
+    past.forEach((trip) => list.push({ kind: 'trip', trip }));
     return list;
   }, [trips]);
 
@@ -64,126 +68,110 @@ export function HomeScreen() {
     }
   };
 
-  const newTrip = () => router.push('/trip/new');
-
-  const header = (
-    <ScreenHeader
-      title={t('home.title')}
-      subtitle={impersonating && me ? t('home.subtitleAs', { name: me.name }) : t('home.pitch')}
-      large
-      right={
-        <>
-          <IconButton
-            icon="heart-outline"
-            onPress={() => router.push('/memories')}
-            accessibilityLabel={t('home.memories')}
-            testID="open-memories"
-          />
-          <IconButton
-            icon="settings-outline"
-            onPress={() => router.push('/settings')}
-            accessibilityLabel={t('home.settings')}
-            testID="open-settings"
-          />
-          <CurrentUserChip />
-        </>
-      }
-    />
-  );
-  // Bandeau discret « Hors ligne » sous l'en-tête (n'affiche rien tant qu'il y a du réseau).
-  const headerWithBanner = (
-    <>
-      {header}
-      <OfflineBanner style={{ marginBottom: spacing.sm }} />
-    </>
-  );
-
-  if (rows.length === 0) {
-    return (
-      <Screen header={headerWithBanner} scroll testID="home">
-        <SimulationBanner />
-        <InspirationEntryCard />
-        <View style={{ height: spacing.md }} />
-        <GlobeEntryCard />
-        <View style={styles.empty}>
-          <EmptyState
-            icon="airplane-outline"
-            title={t('home.empty.title')}
-            message={impersonating && me ? t('home.empty.messageAs', { name: me.name }) : t('home.empty.message')}
-            actionLabel={t('home.empty.create')}
-            onAction={newTrip}
-            testID="home-empty"
-          />
-          <Button
-            title={t('home.empty.loadDemo')}
-            onPress={() => void loadDemo()}
-            variant="ghost"
-            icon="sparkles-outline"
-            loading={loadingDemo}
-            testID="load-demo"
-          />
-          <Button
-            title={t('account.join.entry')}
-            onPress={() => router.push('/join')}
-            variant="ghost"
-            icon="enter-outline"
-            accessibilityLabel={t('account.join.entryA11y')}
-            testID="open-join"
-          />
-        </View>
-      </Screen>
-    );
-  }
+  const side = { paddingHorizontal: spacing.lg };
 
   return (
-    <Screen
-      header={headerWithBanner}
-      padded={false}
-      // Le bas de la liste passe sous la barre de l'iPhone : c'est la marge de fin de liste qui la dégage.
-      edges={['top']}
-      floating={
-        <Fab icon="add" label={t('home.newTrip')} onPress={newTrip} accessibilityLabel={t('home.newTrip')} testID="new-trip" />
-      }
-      testID="home">
+    <Screen padded={false} edges={[]} testID="home">
+      {/* Heure et batterie en clair sur le bandeau ; rendu aux autres écrans dès qu'on quitte l'accueil. */}
+      {focused ? <StatusBar style="light" /> : null}
       <FlatList
         data={rows}
         keyExtractor={(row) => (row.kind === 'trip' ? row.trip.id : `header:${row.title}`)}
         showsVerticalScrollIndicator={false}
-        // Marge du bas : la dernière carte ne doit pas rester cachée sous le bouton flottant.
-        contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingTop: spacing.xs, paddingBottom: 120, gap: spacing.lg }}
-        ListHeaderComponent={impersonating ? <SimulationBanner /> : undefined}
+        contentContainerStyle={{ paddingBottom: spacing.xxl * 2 }}
+        ListHeaderComponent={
+          <View style={{ paddingBottom: rows.length > 0 ? 0 : spacing.lg }}>
+            <HomeHero
+              name={me?.name ?? ''}
+              caption={impersonating && me ? t('home.subtitleAs', { name: me.name }) : undefined}
+              onWhere={() => router.push('/trip/new')}
+            />
+            <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
+              <OfflineBanner />
+              <SimulationBanner />
+            </View>
+          </View>
+        }
+        ListEmptyComponent={
+          <View style={[side, { paddingBottom: spacing.sm }]}>
+            <Card padding="none" testID="home-empty">
+              <View style={styles.emptyPicture}>
+                <Image source={ONBOARDING_IMAGES[1]} resizeMode="cover" style={styles.emptyImage} accessible={false} />
+              </View>
+              <View style={{ padding: spacing.lg, gap: spacing.sm }}>
+                <Text variant="title2">{t('home.empty.title')}</Text>
+                <Text variant="callout" tone="secondary">
+                  {impersonating && me ? t('home.empty.messageAs', { name: me.name }) : t('home.empty.message')}
+                </Text>
+                <Button
+                  title={t('home.empty.loadDemo')}
+                  onPress={() => void loadDemo()}
+                  variant="secondary"
+                  icon="sparkles-outline"
+                  loading={loadingDemo}
+                  testID="load-demo"
+                />
+              </View>
+            </Card>
+          </View>
+        }
         ListFooterComponent={
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm }}>
-            <InspirationEntryCard />
-            <GlobeEntryCard />
-            <Button
-              title={t('account.join.entry')}
-              onPress={() => router.push('/join')}
-              variant="ghost"
-              icon="enter-outline"
-              accessibilityLabel={t('account.join.entryA11y')}
-              testID="open-join"
-            />
-            <Button
-              title={t('feedback.entry')}
-              onPress={() => router.push('/feedback')}
-              variant="ghost"
-              icon="chatbubble-ellipses-outline"
-              accessibilityLabel={t('feedback.entryA11y')}
-              testID="open-feedback"
-            />
+          <View style={side}>
+            <SectionHeader title={t('home.ideas')} style={{ marginTop: spacing.md }} />
+            <IdeaTiles />
+            <SectionHeader title={t('home.more')} />
+            <Card padding="none">
+              <ListRow
+                title={t('home.booked')}
+                subtitle={t('home.bookedHint')}
+                left={<Icon name="mail-open-outline" tone="primary" />}
+                onPress={() => router.push('/trip/new?import=1')}
+                chevron
+                testID="open-import"
+              />
+              <Divider inset={56} />
+              <ListRow
+                title={t('account.join.entry')}
+                subtitle={t('home.joinHint')}
+                left={<Icon name="people-outline" tone="primary" />}
+                onPress={() => router.push('/join')}
+                accessibilityLabel={t('account.join.entryA11y')}
+                chevron
+                testID="open-join"
+              />
+              <Divider inset={56} />
+              <ListRow
+                title={t('home.memories')}
+                subtitle={t('home.memoriesHint')}
+                left={<Icon name="heart-outline" tone="primary" />}
+                onPress={() => router.push('/memories')}
+                chevron
+                testID="open-memories"
+              />
+              <Divider inset={56} />
+              <ListRow
+                title={t('feedback.entry')}
+                left={<Icon name="chatbubble-ellipses-outline" tone="primary" />}
+                onPress={() => router.push('/feedback')}
+                accessibilityLabel={t('feedback.entryA11y')}
+                chevron
+                testID="open-feedback"
+              />
+            </Card>
           </View>
         }
         renderItem={({ item }) =>
           item.kind === 'header' ? (
-            <SectionHeader title={item.title} style={styles.sectionHeader} />
+            <SectionHeader title={item.title} style={[side, { marginTop: spacing.md }]} />
           ) : (
-            <TripCard
-              trip={item.trip}
-              members={membersOf(item.trip)}
-              onPress={() => router.push(`/trip/${item.trip.id}`)}
-              testID={`trip-card-${item.trip.name}`}
-            />
+            <View style={[side, { paddingBottom: spacing.lg }]}>
+              <TripCard
+                trip={item.trip}
+                members={membersOf(item.trip)}
+                onPress={() => router.push(`/trip/${item.trip.id}`)}
+                testID={`trip-card-${item.trip.name}`}
+              />
+            </View>
           )
         }
       />
@@ -192,7 +180,7 @@ export function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  empty: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  // Le titre de section a déjà ses marges ; on annule l'espacement de la liste autour de lui.
-  sectionHeader: { marginTop: 8, marginBottom: -8 },
+  emptyPicture: { height: 170, overflow: 'hidden', borderTopLeftRadius: 16, borderTopRightRadius: 16, backgroundColor: brand.colors.creme },
+  // L'illustration est carrée : on montre sa bande du milieu (la valise ouverte et les visages).
+  emptyImage: { width: '100%', height: '100%' },
 });

@@ -18,6 +18,8 @@ export interface CurrentUserChipProps {
   members?: readonly User[];
   /** Diamètre de l'avatar (par défaut 36). */
   size?: number;
+  /** Cercle autour de l'avatar, pour le détacher d'un fond coloré (accueil). */
+  ringColor?: string;
   testID?: string;
 }
 
@@ -25,7 +27,7 @@ export interface CurrentUserChipProps {
  * Avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
  * « Mon compte » (infos, goûts, papiers, réglages, puis le sélecteur « Je suis… »). Un petit œil signale le mode simulation.
  */
-export function CurrentUserChip({ members, size = 36, testID = 'current-user-chip' }: CurrentUserChipProps) {
+export function CurrentUserChip({ members, size = 36, ringColor, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const current = useCurrentUser();
@@ -58,8 +60,8 @@ export function CurrentUserChip({ members, size = 36, testID = 'current-user-chi
           name={current.name}
           color={current.color}
           size={size}
-          ring={impersonating}
-          ringColor={impersonating ? colors.warning : undefined}
+          ring={impersonating || ringColor !== undefined}
+          ringColor={impersonating ? colors.warning : ringColor}
         />
         {impersonating ? (
           <View style={[styles.eye, { backgroundColor: colors.warning, borderColor: colors.background }]}>

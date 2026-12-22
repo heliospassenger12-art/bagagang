@@ -1,7 +1,7 @@
 import type { ID } from '@/domain/types';
 
-/** Adresse d'une étape du premier voyage guidé (2 : « Qui vient ? », 3 : « Une première envie ? »). */
-export function tripStartPath(tripId: ID, step: 2 | 3, options: { papers?: boolean } = {}): string {
-  // `papers=1` : juste après « Créer le voyage », la fenêtre « Papiers d'entrée » s'ouvre (si le pays est connu).
-  return `/trip/${tripId}/start?step=${step}${options.papers ? '&papers=1' : ''}`;
+/** Adresse de « Qui vient ? », juste après la création du voyage. */
+export function tripStartPath(tripId: ID, options: { papers?: boolean } = {}): string {
+  // `papers=1` : la fenêtre « Papiers d'entrée » s'ouvre une fois (si le pays est connu).
+  return `/trip/${tripId}/start${options.papers ? '?papers=1' : ''}`;
 }

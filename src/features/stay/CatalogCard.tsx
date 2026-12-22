@@ -12,7 +12,7 @@ export function CatalogCard({ ctx, when, style }: { ctx: TripContext; when: Cata
   return <CatalogStatus stay={stay} when={when} style={style} />;
 }
 
-/** Lance le téléchargement du catalogue sans rien afficher (étapes « Qui vient ? », « Une première envie ? »). */
+/** Lance le téléchargement du catalogue sans rien afficher (écran « Qui vient ? »). */
 export function CatalogAutoStart({ ctx }: { ctx: TripContext }) {
   useStayCatalog(ctx);
   return null;

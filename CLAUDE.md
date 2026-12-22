@@ -468,6 +468,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - TypeScript strict, pas de `any` (sauf frontière avec une lib, commentée). Alias `@/` = `src/`, `@/assets/` = `assets/`.
 - Composants en fonctions, un composant par fichier, nommage `PascalCase.tsx` ; hooks `useXxx`.
 - Styles : `StyleSheet.create` + couleurs/espacements du thème (`useTheme()`). **Aucune couleur en dur** dans les écrans. Clair ET sombre.
+- Identité visuelle : couleurs de marque (`src/ui/brand.ts` : lagon, corail, soleil, sable), police Fredoka (`BrandTitle`,
+  `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
+  bienvenue, haut de l'accueil, grandes questions (« Où allez-vous ? »). Ailleurs, le thème.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
@@ -499,7 +502,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan. Pastille rouge « ! »
   (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
-  « Déjà réservé ? Importer » (en haut de l'étape 1 ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
+  « Déjà réservé ? Importer » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
   `src/services/bookingImport.ts`) : on colle le mail de confirmation (lu SUR LE TÉLÉPHONE, rien n'est envoyé) et/ou
   on ajoute des billets (PDF, photo, Wallet, même lecture que « Nouveau billet », `analyseTicket`). Seul ce qui est
   ÉCRIT dans le mail est repris (dates, heures, prix total, adresse, référence, site) ; rien d'inventé, tout reste
@@ -519,9 +522,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
-  Premier voyage guidé : « Nouveau voyage » = étape 1 (nom, destination, dates ; `TripForm compact`), puis
-  `/trip/<id>/start?step=2` « Qui vient ? » (lien d'invitation avec un compte, prénoms simulés sinon) et `?step=3`
-  « Une première envie ? » (`TripStartScreen`) ; chaque étape se passe. Ensuite, UNE suggestion à la fois sur la page
+  Le début, court : Bienvenue = UN écran (prénom, `OnboardingScreen`) → accueil, dont le haut demande « Où allez-vous ? »
+  (`HomeHero`, avant tout le reste) → « Nouveau voyage » (`TripForm compact` : destination, dates, nom FACULTATIF, celui
+  de la destination sinon) → `/trip/<id>/start` « Qui vient ? » (`TripStartScreen`, se passe) → le voyage. Ne pas
+  rajouter d'étape. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, UNE suggestion à la fois sur la page
   du voyage (`NextStepCard`, encadré corail `accent`, règle `nextTripStep` dans `src/domain/nextStep.ts`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).

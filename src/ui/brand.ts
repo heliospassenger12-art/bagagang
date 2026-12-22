@@ -20,6 +20,8 @@ export const brand = {
     corail: '#F2603F',
     soleil: '#FFC94A',
     sable: '#F7F4EF',
+    /** Fond des illustrations (la bande de voyageurs, la valise). */
+    creme: '#FEF3E7',
     nuit: '#0B1418',
   },
   /** Couleurs des voyageurs dessinés (mêmes teintes que l'illustration d'accueil). */

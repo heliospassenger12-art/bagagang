@@ -16,6 +16,8 @@ export { a11yState, type A11yStateInput, type A11yStateProps } from './a11y';
 
 // Texte et icônes
 export { Text, type TextProps, type TextVariant, type TextWeight } from './Text';
+export { BrandTitle, useBrandFont, Wordmark, type BrandTitleProps } from './BrandText';
+export { PlaneTrail } from './PlaneTrail';
 export { Icon, type IconName, type IconProps } from './Icon';
 
 // Structure d'écran

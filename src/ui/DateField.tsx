@@ -30,6 +30,8 @@ export interface DateFieldProps {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
+  /** Deux dates côte à côte : « ven. 12 févr. », sans l'année ni la flèche. L'annonce VoiceOver reste complète. */
+  short?: boolean;
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -58,6 +60,15 @@ function toInputValue(date: Date, mode: DateFieldMode): string {
   if (mode === 'date') return day;
   if (mode === 'time') return time;
   return `${day}T${time}`;
+}
+
+/** « ven. 12 févr. » */
+function shortDate(date: Date): string {
+  try {
+    return date.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
+  } catch {
+    return formatDateFieldValue(date, 'date');
+  }
 }
 
 function fromInputValue(text: string, mode: DateFieldMode, base: Date): Date | null {
@@ -112,6 +123,7 @@ export function DateField({
   error,
   helper,
   disabled = false,
+  short = false,
   style,
   testID,
 }: DateFieldProps) {
@@ -124,6 +136,7 @@ export function DateField({
     mode === 'date' ? t('common.ui.chooseDate') : mode === 'time' ? t('common.ui.chooseTime') : t('common.ui.chooseDateTime');
   const shownPlaceholder = placeholder ?? defaultPlaceholder;
   const display = value ? formatDateFieldValue(value, mode) : shownPlaceholder;
+  const shown = value && short && mode === 'date' ? shortDate(value) : display;
   const startingDate = () => clamp(value ?? new Date(), minimumDate, maximumDate);
   const emit = (date: Date) => onChange(normalize(date, mode));
 
@@ -228,9 +241,9 @@ export function DateField({
         numberOfLines={1}
         tone={value ? 'default' : 'tertiary'}
         style={[styles.value, { fontSize: typography.body.fontSize }]}>
-        {display}
+        {shown}
       </Text>
-      <Icon name="chevron-down" size={16} tone="tertiary" />
+      {short ? null : <Icon name="chevron-down" size={16} tone="tertiary" />}
     </>
   );
 

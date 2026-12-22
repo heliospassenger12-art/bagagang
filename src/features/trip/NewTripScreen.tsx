@@ -20,7 +20,6 @@ import { ImportBookingBlock } from './ImportBookingBlock';
 import { type PendingImport } from './importBookingModel';
 import { resolveParticipants } from './resolveParticipants';
 import { saveImport } from './saveImport';
-import { StartStepIntro } from './StartStepIntro';
 import { TripForm } from './TripForm';
 import { tripStartPath } from './tripStartPath';
 import { TripUnavailable } from './TripUnavailable';
@@ -42,7 +41,8 @@ export function NewTripScreen() {
   const profile = useMyProfile(me?.id);
   const signedIn = useSyncState((state) => state.accountUserId !== null);
   // « Créer un voyage » (Mes idées de voyage) : la destination arrive déjà remplie, elle reste modifiable.
-  const { destination: wantedDestination } = useLocalSearchParams<{ destination?: string }>();
+  // `import=1` : « J'ai déjà réservé », la fenêtre d'import s'ouvre d'emblée.
+  const { destination: wantedDestination, import: wantsImport } = useLocalSearchParams<{ destination?: string; import?: string }>();
   const initialValues = useMemo(
     () => {
       if (!me) return null;
@@ -109,8 +109,8 @@ export function NewTripScreen() {
       }
       haptics.success();
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
-      // Premier voyage guidé : étape 2 « Qui vient ? », puis 3 « Une première envie ? » (chacune se passe).
-      router.replace(tripStartPath(trip.id, 2, { papers: true }));
+      // Ensuite « Qui vient ? » (se passe), puis le voyage.
+      router.replace(tripStartPath(trip.id, { papers: true }));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }
@@ -131,8 +131,10 @@ export function NewTripScreen() {
         currentUserId={me.id}
         lockedUserIds={[me.id]}
         compact
-        intro={<StartStepIntro step={1} title={t('trip.start.whereTitle')} />}
-        top={({ values, fill }) => <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} />}
+        autoFocus={!initialValues.destination && wantsImport !== '1'}
+        extra={({ values, fill }) => (
+          <ImportBookingBlock values={values} fill={fill} pending={pending} onChange={setPending} autoOpen={wantsImport === '1'} />
+        )}
         submitLabel={t('trip.form.create')}
         onSubmit={submit}
       />
