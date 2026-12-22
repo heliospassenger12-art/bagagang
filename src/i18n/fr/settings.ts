@@ -14,6 +14,8 @@ export const settings = {
     section: 'Démonstration',
     simulateReplies: 'Réponses simulées dans le chat',
     simulateRepliesHint: 'Les faux voyageurs répondent à vos messages.',
+    offline: 'Chat sans réseau',
+    offlineHint: 'Simule une coupure : vos messages attendent, puis partent tout seuls.',
     loadDemo: 'Charger le voyage de démonstration',
     loadDemoHint: 'Un week-end à Rome déjà rempli, avec trois faux voyageurs.',
     backToMe: 'Revenir à mon identité',

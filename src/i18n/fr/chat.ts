@@ -1,27 +1,25 @@
 /** Textes du chat de groupe du voyage. */
 export const chat = {
-  participants: {
-    one: '{count} participant',
-    other: '{count} participants',
-  },
-  menu: {
-    open: 'Options du chat',
-    title: 'Options du chat',
-    offline: 'Mode hors ligne (démo)',
-    offlineDescription: 'Simule une coupure de réseau : vos messages restent en attente, puis partent tout seuls.',
-    done: 'Terminé',
-  },
+  invite: 'Inviter',
   offlineBanner: 'Hors ligne : vos messages partiront au retour du réseau',
   flushed: {
     one: '{count} message en attente envoyé',
     other: '{count} messages en attente envoyés',
   },
   empty: {
-    title: 'Lancez la conversation',
-    message: 'Écrivez le premier message : tout le groupe le verra.',
+    title: 'On se parle ?',
+    message: 'Une question pour commencer :',
+    aloneTitle: 'Invitez votre groupe',
+    aloneMessage: 'La discussion commence à deux.',
+    invite: 'Inviter',
+    starters: {
+      departure: 'On part à quelle heure ?',
+      bookings: 'Qui a déjà réservé quoi ?',
+      food: 'Vous avez envie de manger quoi ?',
+    },
   },
   composer: {
-    placeholder: 'Message',
+    placeholder: 'Écrire au groupe',
     inputLabel: 'Écrire un message',
     send: 'Envoyer le message',
     attach: 'Joindre une photo ou une vidéo',

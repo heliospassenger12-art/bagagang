@@ -490,6 +490,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `router.dismissTo` (jamais `push` : il empilerait une seconde barre d'onglets). Participants : pastilles sur la photo, sous
   les dates (`CoverParticipants` ; toucher = menu « Appel vocal » / « Appel vidéo » et rien d'autre, « + » = inviter ;
   l'appel de groupe reste dans le chat).
+  « Dépenses » (`MyTab`) : UNE carte colorée dit où j'en suis et avec qui le régler, trois chiffres, le calcul rangé sous
+  « Voir le détail », puis la liste ; une catégorie garde partout sa couleur (`CategoryBubble`). Vide : quatre catégories
+  à toucher (`ExpensesEmpty`, `/expense/new?category=`). « Groupe » : visages et « Inviter » sous le titre (`GroupBar`) ;
+  vide, trois phrases qui remplissent le champ SANS rien envoyer (`ChatEmpty`). La coupure de réseau simulée est dans
+  Réglages › Démonstration (`OfflineDemoSetting`).
   Formulaires : l'essentiel visible, les champs facultatifs rangés dans `MoreOptions` (« Plus d'options », de `@/ui`),
   ouvert d'office quand l'élément modifié en a de remplis ; un champ rangé en erreur rouvre le bloc.
   Destination (« Où allez-vous ? », `DestinationField`) : propositions des villes connues (`DESTINATIONS`,

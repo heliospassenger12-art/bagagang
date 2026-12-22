@@ -5,7 +5,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import type { TripContext } from '@/data/hooks';
 import { formatRelativeDay, parseISODate, toISODate, todayISO } from '@/domain/dates';
 import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
-import type { Expense } from '@/domain/types';
+import type { Expense, ExpenseCategory } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { OptionSheet } from '@/features/trip/OptionSheet';
@@ -49,10 +49,12 @@ export interface ExpenseFormProps {
   expense?: Expense;
   /** Nouvelle dépense ouverte depuis « Mon budget » : démarre en dépense perso. */
   initialPrivate?: boolean;
+  /** Nouvelle dépense : catégorie déjà choisie. */
+  initialCategory?: ExpenseCategory;
 }
 
 /** Formulaire d'une dépense, utilisé pour l'ajout comme pour la modification. */
-export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFormProps) {
+export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCategory }: ExpenseFormProps) {
   const { tripId, trip, me, members, usersById } = ctx;
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
@@ -67,6 +69,7 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false }: ExpenseFor
           meId: me.id,
           today: todayISO(),
           isPrivate: initialPrivate,
+          category: initialCategory,
         }),
   );
   // Brouillon tel qu'il était à l'ouverture : sert à savoir si des changements attendent d'être enregistrés.

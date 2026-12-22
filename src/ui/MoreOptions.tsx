@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { t } from '@/i18n';
 
 import { a11yState } from './a11y';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
@@ -20,6 +20,8 @@ export interface MoreOptionsProps {
   onOpenChange?: (open: boolean) => void;
   /** Titre du bloc ; « Plus d'options » par défaut. */
   title?: string;
+  /** Icône du bloc ; des réglages par défaut. */
+  icon?: IconName;
   testID?: string;
 }
 
@@ -27,7 +29,7 @@ export interface MoreOptionsProps {
  * Bloc « Plus d'options » d'un formulaire : les champs facultatifs restent rangés,
  * le formulaire affiché ne garde que l'essentiel. Un toucher les déplie.
  */
-export function MoreOptions({ children, defaultOpen = false, open: openProp, onOpenChange, summary, title, testID }: MoreOptionsProps) {
+export function MoreOptions({ children, defaultOpen = false, open: openProp, onOpenChange, summary, title, icon = 'options-outline', testID }: MoreOptionsProps) {
   const { colors, spacing, radius } = useTheme();
   const [openState, setOpenState] = useState(defaultOpen);
   const open = openProp ?? openState;
@@ -48,7 +50,7 @@ export function MoreOptions({ children, defaultOpen = false, open: openProp, onO
           { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, borderRadius: radius.md, backgroundColor: colors.surfaceAlt },
         ]}
         testID={testID}>
-        <Icon name="options-outline" size={20} tone="secondary" />
+        <Icon name={icon} size={20} tone="secondary" />
         <View style={styles.text}>
           <Text variant="callout" weight="semibold">
             {label}

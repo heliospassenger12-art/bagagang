@@ -84,6 +84,7 @@ export function newDraft(params: {
   meId: ID;
   today: ISODate;
   isPrivate?: boolean;
+  category?: ExpenseCategory;
 }): ExpenseDraft {
   return {
     title: '',
@@ -92,7 +93,7 @@ export function newDraft(params: {
     rateText: '1',
     paidBy: params.meId,
     date: params.today,
-    category: 'food',
+    category: params.category ?? 'food',
     isPrivate: !!params.isPrivate,
     splitMode: 'equal',
     included: [...params.memberIds],

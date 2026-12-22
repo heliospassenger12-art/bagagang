@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import type { MemberStats } from '@/domain/expenseStats';
 import { formatMoney } from '@/domain/money';
 import type { CurrencyCode, Expense, ID, User } from '@/domain/types';
-import { t, tn } from '@/i18n';
+import { t } from '@/i18n';
 import { Avatar, Card, Icon, SectionHeader, Text, tonePalette, useTheme } from '@/ui';
 
 import { nameOf } from '../expenseDisplay';
@@ -52,8 +52,9 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
 
   return (
     <View style={{ gap: spacing.md }} testID="expenses-everyone">
-      <SectionHeader title={t('expenses.everyone.title')} />
-      <View style={[styles.legendRow, { gap: spacing.md }]}>
+      <SectionHeader title={t('expenses.everyone.title')} style={{ marginTop: 0, marginBottom: 0 }} />
+      {/* Résumé du graphique pour VoiceOver (les cartes restent touchables une par une). */}
+      <View accessible accessibilityLabel={chartSummary} style={[styles.legendRow, { gap: spacing.md }]}>
         <ChartLegend
           items={[
             { label: t('expenses.everyone.legendPaid'), color: colors.primary },
@@ -61,10 +62,6 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
           ]}
         />
       </View>
-      {/* Résumé du graphique pour VoiceOver (les cartes restent touchables une par une). */}
-      <Text variant="footnote" tone="tertiary" accessibilityLabel={chartSummary}>
-        {t('expenses.everyone.hint')}
-      </Text>
       {stats.map((row, index) => {
         const name = displayName(row.userId);
         const user = usersById[row.userId];
@@ -108,15 +105,11 @@ export function EveryoneTab({ stats, groupExpenses, usersById, meId, currency, o
                 <Text variant="headline" numberOfLines={1}>
                   {name}
                 </Text>
-                {/* Pastille puis nombre de dépenses, chacun sur sa ligne : toutes les cartes ont la même forme. */}
                 <View style={[styles.pill, { backgroundColor: palette.soft, borderRadius: radius.pill }]}>
                   <Text variant="footnote" weight="semibold" style={{ color: palette.fg }} numberOfLines={1}>
                     {balance}
                   </Text>
                 </View>
-                <Text variant="footnote" tone="secondary" numberOfLines={1}>
-                  {tn('expenses.everyone.paidCount', row.paidCount)}
-                </Text>
               </View>
               <Icon name="chevron-forward" size={18} tone="tertiary" />
             </View>

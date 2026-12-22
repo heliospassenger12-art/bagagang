@@ -4,14 +4,15 @@ import { FlatList, StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { memberStats, myCost, myPosition, tripCost } from '@/domain/expenseStats';
-import type { Expense, ISODate } from '@/domain/types';
+import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { TeamEstimateCard } from '@/features/discover/TeamEstimateCard';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Button, Card, EmptyState, Fab, FAB_CLEARANCE, Icon, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
+import { Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
 
 import { dayLabel } from './expenseDisplay';
 import { ExpenseRow } from './ExpenseRow';
+import { ExpensesEmpty } from './ExpensesEmpty';
 import { groupExpensesByDay } from './expenseModel';
 import { EveryoneTab } from './stats/EveryoneTab';
 import { MyTab } from './stats/MyTab';
@@ -22,13 +23,13 @@ type Tab = 'me' | 'everyone' | 'trip';
 
 /** La liste mélange des titres et des dépenses : une seule liste défilante, rapide même si elle est longue. */
 type Row =
-  | { key: string; type: 'title'; title: string; privateList: boolean }
+  | { key: string; type: 'title'; title: string; addPrivate: boolean }
   | { key: string; type: 'day'; day: ISODate }
   | { key: string; type: 'expense'; expense: Expense };
 
 /**
  * Onglet « Dépenses », en trois vues :
- * - « Moi » : mon solde, mes comptes avec chacun, ce que le voyage me coûte (+ mes dépenses perso, pour moi seul) ;
+ * - « Moi » : mon solde et avec qui le régler, puis toutes les dépenses que je vois (les miennes, perso, avec un cadenas) ;
  * - « Chacun » : ce que chaque participant a payé et sa part ;
  * - « Voyage » : le coût du voyage (catégories, jours, plus grosse dépense) et la liste des dépenses communes.
  * Seules les dépenses COMMUNES entrent dans un chiffre vu par les autres.
@@ -44,7 +45,7 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
   const { spacing } = useTheme();
   const [tab, setTab] = useState<Tab>('me');
-  const { visible, group, mine } = useTripExpenses(ctx);
+  const { visible, group } = useTripExpenses(ctx);
   const currency = trip.baseCurrency;
 
   const position = useMemo(() => myPosition(group, me.id, trip.memberIds, currency), [group, me.id, trip.memberIds, currency]);
@@ -58,12 +59,13 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
 
   const rows = useMemo<Row[]>(() => {
     if (tab === 'everyone') return [];
-    const source = tab === 'me' ? mine : group;
+    // « Moi » : tout ce que je vois, dépenses communes et les miennes (cadenas) ; « Voyage » : les communes.
+    const source = tab === 'me' ? visible : group;
     const title: Row = {
       key: `title-${tab}`,
       type: 'title',
-      title: tab === 'me' ? t('expenses.me.privateListTitle') : t('expenses.trip.listTitle'),
-      privateList: tab === 'me',
+      title: tab === 'me' ? t('expenses.me.listTitle') : t('expenses.trip.listTitle'),
+      addPrivate: tab === 'me',
     };
     return [
       title,
@@ -72,9 +74,10 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         ...section.items.map((expense) => ({ key: expense.id, type: 'expense' as const, expense })),
       ]),
     ];
-  }, [tab, group, mine]);
+  }, [tab, group, visible]);
 
-  const addExpense = () => router.push(`/trip/${tripId}/expense/new`);
+  const addExpense = (category?: ExpenseCategory) =>
+    router.push(`/trip/${tripId}/expense/new${category ? `?category=${category}` : ''}`);
   const addPrivate = () => router.push(`/trip/${tripId}/expense/new?private=1`);
   const openExpense = (expense: Expense) => router.push(`/trip/${tripId}/expense/${expense.id}`);
   const isEmpty = visible.length === 0;
@@ -92,16 +95,8 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         accessibilityLabel={t('expenses.tabs.label')}
         testID="expenses-tabs"
       />
-      {tab === 'trip' ? <TeamEstimateCard ctx={ctx} /> : null}
       {isEmpty ? (
-        <EmptyState
-          icon="wallet-outline"
-          title={t('expenses.empty.groupTitle')}
-          message={t('expenses.empty.groupMessage')}
-          actionLabel={t('expenses.add')}
-          onAction={addExpense}
-          testID="expenses-empty"
-        />
+        <ExpensesEmpty onAdd={addExpense} />
       ) : tab === 'me' ? (
         <MyTab
           position={position}
@@ -123,6 +118,7 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
       ) : (
         <TripTab cost={tripSummary} usersById={usersById} currency={currency} onOpenExpense={openExpense} />
       )}
+      {tab === 'trip' ? <TeamEstimateCard ctx={ctx} /> : null}
     </View>
   );
 
@@ -135,9 +131,9 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
       floating={isEmpty ? null : (
         <Fab
           icon="add"
-          label={t('expenses.add')}
+          label={t('expenses.addShort')}
           accessibilityLabel={t('expenses.add')}
-          onPress={addExpense}
+          onPress={() => addExpense()}
           safeArea={false}
           testID="expenses-add"
         />
@@ -153,27 +149,11 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
         renderItem={({ item }) => {
           if (item.type === 'title') {
             return (
-              <View>
-                <SectionHeader title={item.title} />
-                {item.privateList ? (
-                  <Card elevated={false} style={{ gap: spacing.md }} testID="me-private">
-                    <View style={[styles.row, { gap: spacing.sm }]}>
-                      <Icon name="lock-closed" size={16} tone="tertiary" />
-                      <Text variant="footnote" tone="secondary" style={styles.flex}>
-                        {mine.length === 0 ? t('expenses.empty.budgetMessage') : t('expenses.budget.hint')}
-                      </Text>
-                    </View>
-                    <Button
-                      title={t('expenses.me.addPrivate')}
-                      icon="add"
-                      variant="tonal"
-                      size="sm"
-                      onPress={addPrivate}
-                      testID="expenses-add-private"
-                    />
-                  </Card>
-                ) : null}
-              </View>
+              <SectionHeader
+                title={item.title}
+                actionLabel={item.addPrivate ? t('expenses.me.addPrivate') : undefined}
+                onAction={item.addPrivate ? addPrivate : undefined}
+              />
             );
           }
           if (item.type === 'day') {
@@ -207,6 +187,4 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1 },
-  row: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1, minWidth: 0 },
 });

@@ -6,7 +6,8 @@ import type { CurrencyCode, Expense, ID, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { Card, Icon, Text, VisibilityBadge, tonePalette, useTheme } from '@/ui';
 
-import { CATEGORY_ICONS, SETTLEMENT_ICON, paidByLabel, settlementLabel } from './expenseDisplay';
+import { CategoryBubble } from './CategoryBubble';
+import { SETTLEMENT_ICON, paidByLabel, settlementLabel } from './expenseDisplay';
 
 export interface ExpenseRowProps {
   expense: Expense;
@@ -28,7 +29,7 @@ export function ExpenseRow({ expense, baseCurrency, usersById, meId, onPress }: 
   const { colors, spacing } = theme;
   const isSettlement = expense.kind === 'settlement';
   const isPersonal = expense.visibility !== 'group';
-  const palette = tonePalette(theme, isSettlement ? 'success' : isPersonal ? 'private' : 'primary');
+  const palette = tonePalette(theme, 'success');
 
   const amount = formatMoney(expense.amountMinor, expense.currency);
   // Montant converti seulement si la dépense n'est pas dans la devise du voyage.
@@ -55,13 +56,13 @@ export function ExpenseRow({ expense, baseCurrency, usersById, meId, onPress }: 
       style={isSettlement ? { backgroundColor: colors.surfaceAlt } : undefined}
       testID={`expense-row-${expense.id}`}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.bubble, { backgroundColor: palette.soft }]}>
-          <Icon
-            name={isSettlement ? SETTLEMENT_ICON : CATEGORY_ICONS[expense.category]}
-            size={20}
-            color={palette.fg}
-          />
-        </View>
+        {isSettlement ? (
+          <View style={[styles.bubble, { backgroundColor: palette.soft }]}>
+            <Icon name={SETTLEMENT_ICON} size={22} color={palette.fg} />
+          </View>
+        ) : (
+          <CategoryBubble category={expense.category} />
+        )}
         <View style={styles.texts}>
           <Text variant={isSettlement ? 'callout' : 'headline'} numberOfLines={2}>
             {title}
@@ -91,7 +92,7 @@ export function ExpenseRow({ expense, baseCurrency, usersById, meId, onPress }: 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  bubble: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  bubble: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   texts: { flex: 1, minWidth: 0, gap: 2 },
   detail: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },

@@ -129,14 +129,14 @@ function MessageBubbleBase({
           style={[
             styles.bubble,
             {
-              borderRadius: radius.lg,
+              borderRadius: radius.xl,
               padding: framed ? spacing.xs : spacing.sm,
               paddingHorizontal: framed ? spacing.xs : spacing.md,
               backgroundColor: mine ? colors.primary : colors.surface,
               borderColor: mine ? colors.primary : colors.border,
             },
             // Petit coin « pointu » du côté de l'auteur, comme une bulle de bande dessinée.
-            mine ? { borderBottomRightRadius: radius.sm / 2 } : { borderTopLeftRadius: grouped ? radius.lg : radius.sm / 2 },
+            mine ? { borderBottomRightRadius: radius.sm / 2 } : { borderTopLeftRadius: grouped ? radius.xl : radius.sm / 2 },
           ]}>
           {quoted !== undefined ? (
             <ReplyQuote

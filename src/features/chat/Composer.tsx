@@ -139,7 +139,7 @@ export function Composer({
               textStyle('body'),
               { color: colors.text },
               Platform.OS === 'web'
-                ? { height: Math.min(MAX_FIELD, Math.max(MIN_FIELD, webHeight)) }
+                ? { height: Math.min(MAX_FIELD, Math.max(MIN_FIELD, value === '' ? 0 : webHeight)) }
                 : { maxHeight: MAX_FIELD },
             ]}
             testID="chat-input"

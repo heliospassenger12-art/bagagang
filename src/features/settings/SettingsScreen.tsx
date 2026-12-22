@@ -33,6 +33,8 @@ import {
   type SegmentedOption,
 } from '@/ui';
 
+import { OfflineDemoSetting } from './OfflineDemoSetting';
+
 const THEME_OPTIONS: SegmentedOption<ThemePreference>[] = [
   { value: 'system', label: t('settings.theme.system'), icon: 'phone-portrait-outline' },
   { value: 'light', label: t('settings.theme.light'), icon: 'sunny-outline' },
@@ -146,6 +148,8 @@ export function SettingsScreen() {
           icon="chatbubbles-outline"
           testID="simulate-replies"
         />
+        <Divider inset={spacing.lg} />
+        <OfflineDemoSetting />
         <Divider inset={spacing.lg} />
         <ListRow
           title={t('settings.demo.loadDemo')}

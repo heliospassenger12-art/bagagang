@@ -6,9 +6,9 @@ import type { CurrencyCode, Expense, ID, User } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { Card, Icon, SectionHeader, Text, useTheme } from '@/ui';
 
-import { CATEGORY_ICONS, dayLabel, nameOf } from '../expenseDisplay';
+import { CategoryBubble } from '../CategoryBubble';
+import { dayLabel, nameOf } from '../expenseDisplay';
 import { CategoryDonut } from './CategoryDonut';
-import { categoryColor } from './chartColors';
 import { DailyBars } from './DailyBars';
 import { StatTile } from './StatTile';
 
@@ -21,8 +21,7 @@ export interface TripTabProps {
 
 /** Onglet « Voyage » : coût total, par personne, par jour, par catégorie, et la plus grosse dépense. */
 export function TripTab({ cost, usersById, currency, onOpenExpense }: TripTabProps) {
-  const theme = useTheme();
-  const { colors, spacing, radius } = theme;
+  const { spacing } = useTheme();
   const money = (minor: number) => formatMoney(minor, currency);
   const biggest = cost.biggest;
 
@@ -82,13 +81,7 @@ export function TripTab({ cost, usersById, currency, onOpenExpense }: TripTabPro
             })}
             testID="trip-biggest">
             <View style={[styles.row, { gap: spacing.md }]}>
-              <View
-                style={[
-                  styles.bubble,
-                  { backgroundColor: colors.surfaceAlt, borderRadius: radius.md, borderColor: categoryColor(theme, biggest.expense.category) },
-                ]}>
-                <Icon name={CATEGORY_ICONS[biggest.expense.category]} size={22} color={categoryColor(theme, biggest.expense.category)} />
-              </View>
+              <CategoryBubble category={biggest.expense.category} size={48} />
               <View style={styles.flex}>
                 <Text variant="headline" numberOfLines={2}>
                   {biggest.expense.title}
@@ -111,5 +104,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   tiles: { flexDirection: 'row', alignItems: 'stretch' },
   flex: { flex: 1, minWidth: 0, gap: 2 },
-  bubble: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
 });

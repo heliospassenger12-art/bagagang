@@ -11,14 +11,13 @@ import type { ChatMessage, ID } from '@/domain/types';
 import { TripCallButton } from '@/features/calls';
 import { errorMessage } from '@/features/common/errorMessage';
 import { CurrentUserChip } from '@/features/trip';
-import { t, tn } from '@/i18n';
+import { t } from '@/i18n';
 import {
   deleteMessage,
   flushPendingMessages,
   markTripRead,
   sendMediaMessage,
   sendTextMessage,
-  setSimulatedOffline,
   toggleMessageReaction,
 } from '@/services/chat';
 import { haptics } from '@/services/haptics';
@@ -26,15 +25,10 @@ import { blockUser, canReportInTrip, REPORT_REASONS, reportMessage, unblockUser,
 import { captureWithCamera, deleteImportedMedia, pickFromLibrary } from '@/services/media';
 import {
   ActionSheet,
-  Button,
   confirm,
-  EmptyState,
   Icon,
-  IconButton,
   Screen,
   ScreenHeader,
-  Sheet,
-  SwitchRow,
   Text,
   useSafeInsets,
   useTheme,
@@ -45,9 +39,11 @@ import {
 
 import { BlockedMessage } from './BlockedMessage';
 import { buildChatRows, quoteSnippet, readersOf, receiptState, type ChatRow, type ReceiptState } from './chatModel';
+import { ChatEmpty } from './ChatEmpty';
 import { Composer } from './Composer';
 import { copyText } from './copyText';
 import { DaySeparator } from './DaySeparator';
+import { GroupBar } from './GroupBar';
 import { MediaViewer } from './MediaViewer';
 import { MessageActionsSheet } from './MessageActionsSheet';
 import { MessageBubble } from './MessageBubble';
@@ -94,7 +90,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
   const [draft, setDraft] = useState('');
   const [replyToId, setReplyToId] = useState<ID | null>(null);
   const [importing, setImporting] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [attachOpen, setAttachOpen] = useState(false);
   const [actionsOpen, setActionsOpen] = useState(false);
   const [actionsId, setActionsId] = useState<ID | null>(null);
@@ -103,8 +98,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
 
   const listRef = useRef<FlatList<ChatRow>>(null);
   const inputRef = useRef<TextFieldRef>(null);
-  // Nombre de messages partis au retour du « réseau » : annoncé une fois le menu refermé.
-  const flushed = useRef(0);
 
   // Ces éléments sont relus à chaque affichage : si le message disparaît
   // (supprimé entre-temps), la réponse, le menu ou la visionneuse se referment d'eux-mêmes.
@@ -319,21 +312,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
     if (!blocked.has(message.senderId)) await block(message);
   };
 
-  const toggleOffline = async (value: boolean) => {
-    haptics.selection();
-    try {
-      flushed.current += await setSimulatedOffline(value);
-    } catch {
-      // Le réglage est purement local : rien à signaler.
-    }
-  };
-
-  const announceFlushed = () => {
-    const count = flushed.current;
-    flushed.current = 0;
-    if (count > 0) toast.show(tn('chat.flushed', count), { tone: 'success' });
-  };
-
   // --- Affichage ------------------------------------------------------------
 
   // Une vignette occupe au plus 70 % de l'écran, sans jamais dépasser la bulle qui la contient.
@@ -405,21 +383,15 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         <View style={{ paddingHorizontal: spacing.lg }}>
           <ScreenHeader
             title={trip.name}
-            subtitle={tn('chat.participants', members.length)}
             right={
               <>
                 <TripCallButton viewer={me} members={members} />
-                <IconButton
-                  icon="ellipsis-horizontal"
-                  onPress={() => setMenuOpen(true)}
-                  accessibilityLabel={t('chat.menu.open')}
-                  testID="chat-menu"
-                />
                 <CurrentUserChip />
               </>
             }
           />
         </View>
+        <GroupBar tripId={tripId} members={members} meId={me.id} />
 
         {offline ? (
           <View
@@ -434,14 +406,14 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
         ) : null}
 
         {rows.length === 0 ? (
-          <View style={styles.empty}>
-            <EmptyState
-              icon="chatbubbles-outline"
-              title={t('chat.empty.title')}
-              message={t('chat.empty.message')}
-              testID="chat-empty"
-            />
-          </View>
+          <ChatEmpty
+            tripId={tripId}
+            members={members}
+            onStart={(text) => {
+              setDraft(text);
+              inputRef.current?.focus();
+            }}
+          />
         ) : (
           <FlatList
             ref={listRef}
@@ -474,23 +446,6 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
       </KeyboardAvoidingView>
 
       {/* Feuilles et visionneuse : toujours montées, on ne pilote que leur visibilité. */}
-      <Sheet
-        visible={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        onClosed={announceFlushed}
-        title={t('chat.menu.title')}
-        footer={<Button title={t('chat.menu.done')} onPress={() => setMenuOpen(false)} fullWidth testID="chat-menu-done" />}
-        testID="chat-menu-sheet">
-        <SwitchRow
-          label={t('chat.menu.offline')}
-          description={t('chat.menu.offlineDescription')}
-          icon="cloud-offline-outline"
-          value={offline}
-          onValueChange={toggleOffline}
-          testID="chat-offline-switch"
-        />
-      </Sheet>
-
       <ActionSheet
         visible={attachOpen}
         onClose={() => setAttachOpen(false)}
@@ -547,5 +502,4 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   banner: { flexDirection: 'row', alignItems: 'center' },
   bannerText: { flex: 1 },
-  empty: { flex: 1, justifyContent: 'center', overflow: 'hidden' },
 });
