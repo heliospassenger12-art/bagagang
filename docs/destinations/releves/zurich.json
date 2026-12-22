@@ -321,25 +321,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1516125",
-   "name": "International Capital Market Association",
-   "kind": "market",
-   "themes": [
-    "markets",
-    "localFood"
-   ],
-   "lat": 47.36754,
-   "lon": 8.53764,
-   "langs": 8,
-   "stars": 2,
-   "type": "international capital market association",
-   "wikidataDescription": "",
-   "frwiki": "International Capital Market Association",
-   "image": "Zuerich Boerse.jpg",
-   "description": "L'International Capital Market Association ou ICMA est l'organisation professionnelle mondiale, avec une compétence règlementaire de fait, des banques d'investissement et maisons de titres participant au marché obligataire international.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q683345",
    "name": "Prime Tower",
    "kind": "monument",
@@ -630,6 +611,12 @@
    "name": "Hirslanden",
    "langs": 9,
    "why": "type non retenu (quartier | hirslanden)"
+  },
+  {
+   "qid": "Q1516125",
+   "name": "International Capital Market Association",
+   "langs": 8,
+   "why": "relu à la main : organisation, pas un lieu"
   }
  ]
 }

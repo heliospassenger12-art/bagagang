@@ -80,6 +80,11 @@ SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'],
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
+    'International Capital Market Association': 'organisation, pas un lieu',
+    'Forum économique mondial': 'organisation, pas un lieu',
+    'Internationale des travailleurs du bâtiment et du bois': 'organisation, pas un lieu',
+    'Grande synagogue de Varsovie': 'détruite en 1943',
+    'Pont transbordeur de Marseille': 'détruit en 1944',
     'Lutèce': 'ville antique, pas un lieu précis',
     'Académie royale espagnole': 'institution',
     'Académie royale des sciences exactes, physiques et naturelles': 'institution',

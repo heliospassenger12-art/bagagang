@@ -16,26 +16,6 @@
  "handWritten": 0,
  "places": [
   {
-   "qid": "Q170418",
-   "name": "Forum économique mondial",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 46.22527,
-   "lon": 6.19169,
-   "langs": 78,
-   "stars": 4,
-   "type": "fondation | forum économique mondial",
-   "wikidataDescription": "fondation à but non lucratif, connue pour sa réunion annuelle à Davos en Suisse",
-   "frwiki": "Forum économique mondial",
-   "image": "World Economic Forum logo.svg",
-   "description": "Le Forum économique mondial (en anglais : World Economic Forum, abrégé WEF), souvent appelé forum de Davos, est une fondation reconnue comme organisation non gouvernementale créée en 1971 par Klaus Schwab. Sa direction est assurée par Laurence D.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q594846",
    "name": "Palais des Nations",
    "kind": "monument",
@@ -365,25 +345,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q665898",
-   "name": "Internationale des travailleurs du bâtiment et du bois",
-   "kind": "park",
-   "themes": [
-    "nature",
-    "family"
-   ],
-   "lat": 46.18917,
-   "lon": 6.13278,
-   "langs": 8,
-   "stars": 2,
-   "type": "fédération syndicale internationale | internationale des travailleurs du bâtiment et du bois",
-   "wikidataDescription": "fédération syndicale internationale",
-   "frwiki": "Internationale des travailleurs du bâtiment et du bois",
-   "image": null,
-   "description": "L'Internationale des travailleurs du bâtiment et du bois (IBB) est une fédération syndicale internationale rassemblant les travailleurs des secteurs de la construction et du bois.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q677516",
    "name": "Jardin botanique de Genève",
    "kind": "park",
@@ -568,6 +529,12 @@
    "name": "Canton de Genève",
    "langs": 95,
    "why": "type non retenu (canton de suisse | canton de genève)"
+  },
+  {
+   "qid": "Q170418",
+   "name": "Forum économique mondial",
+   "langs": 78,
+   "why": "relu à la main : organisation, pas un lieu"
   },
   {
    "qid": "Q166546",
@@ -936,6 +903,12 @@
    "why": "type non retenu (fondation schwab pour l'entrepreneuriat social)"
   },
   {
+   "qid": "Q665898",
+   "name": "Internationale des travailleurs du bâtiment et du bois",
+   "langs": 8,
+   "why": "relu à la main : organisation, pas un lieu"
+  },
+  {
    "qid": "Q248321",
    "name": "Les Eaux-Vives",
    "langs": 7,
@@ -1024,18 +997,6 @@
    "name": "Groupe Mirabaud",
    "langs": 6,
    "why": "type non retenu (groupe bancaire suisse | groupe mirabaud)"
-  },
-  {
-   "qid": "Q2948668",
-   "name": "Champel",
-   "langs": 6,
-   "why": "type non retenu (quartier | champel)"
-  },
-  {
-   "qid": "Q683970",
-   "name": "Centre d'art contemporain Genève",
-   "langs": 6,
-   "why": "type non retenu (institution d'art contemporain | centre d'art contemporain g)"
   }
  ]
 }

@@ -1899,6 +1899,548 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
     };
   })(),
   (() => {
+    const p = wikiPlaceFactory('lyon');
+    return {
+      city: {
+        key: 'lyon',
+        name: 'Lyon',
+        aliases: ['lyon'],
+        center: { latitude: 45.7578, longitude: 4.8322 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q511', 'Musée des Beaux-Arts de Lyon', 'museum', ['museums', 'art'], 45.76685, 4.83363, 2, 'Le musée des Beaux-Arts de Lyon est un musée municipal situé sur la place des Terreaux à Lyon (France) dans l\'abbaye de Saint-Pierre-les-Nonnains, plus connu sous le nom de palais Saint-Pierre.', 'MBA Lyon facade jour.jpg', 'Musée des Beaux-Arts de Lyon'),
+        // prettier-ignore
+        p('Q1521', 'Primatiale Saint-Jean de Lyon', 'church', ['monuments', 'history'], 45.7607, 4.8273, 2, 'La primatiale Saint-Jean-Baptiste-et-Saint-Étienne (dite aussi, plus simplement, cathédrale Saint-Jean) est le siège épiscopal de l\'archidiocèse de Lyon. Elle a rang de cathédrale et de primatiale : l\'archevêque de Lyon a le titre de primat des Gaules.', 'Lyon Cathedral (52163641867).jpg', 'Primatiale Saint-Jean de Lyon'),
+        // prettier-ignore
+        p('Q1516', 'Basilique Notre-Dame de Fourvière', 'church', ['monuments', 'history'], 45.76239, 4.82242, 2, 'La basilique Notre-Dame de Fourvière surplombe la ville de Lyon au sommet de la colline de Fourvière depuis la fin du XIXe siècle. Elle est construite à peu près sur l\'emplacement de l\'ancien forum de Trajan, Forum vetus.', 'Church of Notre Dame de Fourviere - Lyon, France - panoramio.jpg', 'Basilique Notre-Dame de Fourvière'),
+        // prettier-ignore
+        p('Q5270', 'Tour Part-Dieu', 'monument', ['monuments', 'history', 'photo'], 45.76111, 4.85361, 2, 'La tour Part-Dieu ou tour Part-Dieu LCL (anciennement tour du Crédit lyonnais), surnommée le Crayon, est un gratte-ciel de bureaux situé dans le quartier d\'affaires de la Part-Dieu à Lyon, en France. Œuvre du cabinet américain Araldo Cossutta & Associates,…', 'Tour Part-Dieu (2022).jpg', 'Tour Part-Dieu'),
+        // prettier-ignore
+        p('Q8647', 'Tour Incity', 'monument', ['monuments', 'history', 'photo'], 45.7633, 4.85093, 2, 'La tour Incity, surnommée la Gomme, est un gratte-ciel de bureaux situé dans le quartier de la Part-Dieu à Lyon (France).', 'Tour Incity-2022.jpg', 'Tour Incity'),
+        // prettier-ignore
+        p('Q8530', 'Tour Oxygène', 'monument', ['monuments', 'history', 'photo'], 45.76209, 4.85684, 2, 'La tour Oxygène est un gratte-ciel de 28 étages et de 115 m de haut, dans le quartier de la Part-Dieu à Lyon (France). Elle fait partie intégrante du projet Oxygène qui comprend également un centre commercial, le « cours Oxygène ».', 'Tour Oxygène (Lyon, 2026).jpg', 'Tour Oxygène'),
+        // prettier-ignore
+        p('Q8656', 'Croix-Rousse', 'viewpoint', ['viewpoints', 'photo'], 45.77944, 4.8275, 2, 'La Croix-Rousse est une ancienne commune française, actuel quartier important de Lyon (département du Rhône) célèbre pour avoir été autrefois celui des canuts.', 'Croix-Rousse vue de Fourvière.jpg', 'Croix-Rousse (Lyon)'),
+        // prettier-ignore
+        p('Q614', 'Place Bellecour', 'monument', ['monuments', 'history', 'photo'], 45.75784, 4.83218, 2, 'La place Bellecour est une place du 2e arrondissement de Lyon, en France. Élément majeur de la ville, sa superficie de 62 400 m2 en fait sa plus grande place, mais aussi la cinquième plus grande du pays.', 'Place Bellecour (Lyon, 2024, version recentrée 2).jpg', 'Place Bellecour'),
+        // prettier-ignore
+        p('Q3991', 'Parc de la Tête-d\'Or', 'park', ['nature', 'family'], 45.7806, 4.85417, 2, 'Le parc de la Tête-d\'Or est un parc urbain public situé à Lyon, l\'un des plus grands de France. Œuvre des frères Denis et Eugène Bühler, le parc est ouvert dès 1857 alors que les travaux ne sont pas achevés.', 'Parc de la Tête d\'Or Vue sur le lac7.jpg', 'Parc de la Tête-d\'Or'),
+        // prettier-ignore
+        p('Q3124', 'Amphithéâtre des Trois Gaules', 'monument', ['monuments', 'history', 'photo'], 45.77056, 4.83056, 2, 'L\'amphithéâtre des Trois Gaules de Lugdunum (l\'actuelle ville de Lyon) est un élément du sanctuaire fédéral des Trois Gaules dédié au culte de Rome et d\'Auguste célébré par les soixante nations gauloises réunies à Lugdunum.', 'Amphithéâtre des Trois Gaules Lyon.jpg', 'Amphithéâtre des Trois Gaules'),
+        // prettier-ignore
+        p('Q1510', 'Théâtre antique de Lyon', 'monument', ['localCulture', 'monuments'], 45.75972, 4.81972, 2, 'Le théâtre antique de Lugdunum est un des principaux monuments romains visibles à Lyon. Il est adossé à la colline de Fourvière, en dessous de son sommet, ce qui le plaçait près du centre de la colonie romaine.', 'Lyon - Lugdunum - Théatre Romain.jpg', 'Théâtre antique de Lyon'),
+        // prettier-ignore
+        p('Q9466', 'Grande mosquée de Lyon', 'church', ['monuments', 'history'], 45.73679, 4.89024, 2, 'La grande mosquée de Lyon est un édifice religieux musulman, situé à Lyon, en France. Né de la volonté des édiles tant religieux que civils à la fin des années 1970, ce lieu de culte connaît une genèse mouvementée.', 'Lyon 8e - Grande mosquée de Lyon - Atrium.jpg', 'Grande mosquée de Lyon'),
+        // prettier-ignore
+        p('Q7902722', 'Mosquée Othmane de Villeurbanne', 'church', ['monuments', 'history'], 45.77904, 4.88926, 2, 'La mosquée Othmane est un édifice religieux musulman situé à Villeurbanne, en France.', null, 'Mosquée Othmane de Villeurbanne'),
+        // prettier-ignore
+        p('Q3246', 'Basilique Saint-Martin d\'Ainay', 'church', ['monuments', 'history'], 45.75371, 4.82726, 2, 'La basilique Saint-Martin d\'Ainay est une ancienne église abbatiale de style roman (XIIe siècle) située dans le quartier d\'Ainay, sur la presqu\'île de Lyon. Elle est élevée au rang de basilique mineure en 1905.', 'Basilique.Saint.Martin.d.Ainay.JPG', 'Basilique Saint-Martin d\'Ainay'),
+        // prettier-ignore
+        p('Q8668', 'Jardin botanique de Lyon', 'park', ['nature', 'family'], 45.7754, 4.8564, 2, 'Le jardin botanique de Lyon est un jardin botanique qui s\'étend, au sein du parc de la Tête d\'or, sur 8 hectares dont 6 500 m2 de serres. Ses collections comprennent 15 000 taxons.', 'Jardin botanique lyon 2.JPG', 'Jardin botanique de Lyon'),
+        // prettier-ignore
+        p('Q509', 'Lugdunum', 'museum', ['museums', 'history'], 45.76042, 4.81991, 2, 'Lugdunum ou plus précisement Lugdunum Musée et théâtres romains, nom officiel depuis 2017, anciennement musée gallo-romain de Fourvière et musée de la Civilisation romaine, est un musée archéologique situé à Lyon, en France.', 'Exterior of Musée gallo-romain de Fourvière (3).jpg', 'Lugdunum (musée)'),
+        // prettier-ignore
+        p('Q8352', 'Musée des Confluences', 'museum', ['museums', 'history'], 45.73291, 4.8183, 2, 'Le musée des Confluences est un musée d\'histoire naturelle, d\'anthropologie, des sociétés et des civilisations situé à Lyon, dans la région Auvergne-Rhône-Alpes en France.', 'Lyon - Musée des Confluences (49525806051).jpg', 'Musée des Confluences'),
+        // prettier-ignore
+        p('Q8600', 'Église Saint-Bruno-les-Chartreux de Lyon', 'church', ['monuments', 'history'], 45.77108, 4.82238, 2, 'L\'église Saint-Bruno-les-Chartreux est une église située dans le 1er arrondissement de Lyon, au-dessus du quai Saint-Vincent. C\'était l\'église de la Chartreuse de Lyon jusqu\'à la Révolution.', 'Lyon 1er - Église Saint-Bruno-les-Chartreux - Façade après restauration.jpg', 'Église Saint-Bruno-les-Chartreux de Lyon'),
+        // prettier-ignore
+        p('Q8397', 'Gadagne', 'museum', ['museums', 'art'], 45.76417, 4.8275, 2, 'Gadagne et ses deux musées forment un ensemble muséal à Lyon, en France.', 'Cour-gadagne Photo Service-communication-Gadagne 2021 (5).jpg', 'Gadagne (musées)'),
+        // prettier-ignore
+        p('Q9494', 'Musée africain de Lyon', 'museum', ['museums', 'history'], 45.7498, 4.8579, 2, 'Le musée africain de Lyon, officiellement le musée africain des cultures de l\'Afrique de l\'Ouest, est doté de l\'une des plus importantes collections consacrées aux arts et cultures d\'Afrique de l\'Ouest.', 'Musée africain de Lyon - entrée.JPG', 'Musée africain de Lyon'),
+        // prettier-ignore
+        p('Q8330', 'Musée d\'Art contemporain de Lyon', 'museum', ['museums', 'art'], 45.7842, 4.8524, 2, 'Le musée d\'art contemporain de Lyon (couramment dénommé « macLYON » par les Lyonnais) est un musée lyonnais dont le bâtiment, partie de l\'ancien palais de la foire de Lyon fut réalisé par l\'architecte Charles Meysson avant d\'être modifié par Renzo Piano.', 'Façade du macLYON.jpg', 'Musée d\'Art contemporain de Lyon'),
+        // prettier-ignore
+        p('Q8213', 'Palais de la Bourse', 'monument', ['monuments', 'history', 'photo'], 45.76389, 4.83639, 2, 'Le palais de la Bourse ou palais du Commerce est un édifice situé dans le 2e arrondissement de Lyon, en France. Inauguré en 1860 par l\'empereur Napoléon III, il fait l\'objet d’un classement au titre des monuments historiques depuis le 10 février 1994.', 'Palais Bourse Lyon 6.jpg', 'Palais de la Bourse (Lyon)'),
+        // prettier-ignore
+        p('Q3533185', 'Tour Silex 2', 'monument', ['monuments', 'history', 'photo'], 45.75898, 4.85547, 2, 'La tour Silex2 (généralement présenté sous la forme : Silex²) est un gratte-ciel dans le quartier d\'affaires de la Part-Dieu à Lyon (France) culminant à 129 m, construite contre la tour EDF et achevée en 2021.', 'Tour Silex 2 (Lyon, 2026).jpg', 'Tour Silex 2'),
+        // prettier-ignore
+        p('Q9523', 'Tour Swiss Life', 'monument', ['monuments', 'history', 'photo'], 45.76297, 4.85868, 2, 'La tour Swiss Life (anciennement tour Société Suisse) est un gratte-ciel située dans le quartier de la Part-Dieu à Lyon, en France.', 'Tour Swiss Life (Lyon, 2026).jpg', 'Tour Swiss Life'),
+        // prettier-ignore
+        p('Q8592', 'Château de Pierre Scize', 'monument', ['monuments', 'history', 'photo'], 45.76667, 4.82139, 2, 'Le château de Pierre Scize, également appelé château de Pierre Encise, aujourd\'hui disparu, était situé à Lyon.', 'William Marlow Pierre Scize 90 124cm.jpg', 'Château de Pierre Scize'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('marseille');
+    return {
+      city: {
+        key: 'marseille',
+        name: 'Marseille',
+        aliases: ['marseille'],
+        center: { latitude: 43.2963, longitude: 5.3699 },
+        timezone: 'Europe/Paris',
+      },
+      places: [
+        // prettier-ignore
+        p('Q202150', 'Stade Vélodrome', 'monument', ['sport', 'monuments'], 43.26981, 5.39592, 4, 'Le stade Vélodrome, appelé CEPAC Vélodrome par contrat de nommage, est une enceinte sportive située dans le 8e arrondissement de Marseille (Bouches-du-Rhône), au sein du quartier de Saint-Giniez.', 'Marseille Basilique Notre-Dame-de-la-Garde Vue sur le Vélodrome 2.jpg', 'Stade Vélodrome'),
+        // prettier-ignore
+        p('Q622500', 'Château d\'If', 'monument', ['monuments', 'history', 'photo'], 43.27972, 5.32528, 3, 'Le château d\'If est une forteresse française édifiée sur les ordres du roi François Ier, entre 1529 et 1531 sur l\'îlot d\'If de l\'archipel du Frioul, proche des îles Pomègues et Ratonneau au centre de la rade de Marseille.', 'Chateau d\'If view.jpg', 'Château d\'If'),
+        // prettier-ignore
+        p('Q975925', 'Basilique Notre-Dame-de-la-Garde', 'church', ['monuments', 'history'], 43.28395, 5.37123, 3, 'La basilique Notre-Dame-de-la-Garde ou plus simplement Notre-Dame-de-la-Garde, souvent surnommée « la Bonne Mère », est une basilique mineure de l\'Église catholique datée du XIXe siècle.', '1027 Basilique Notre-Dame-de-la-Garde in Marseille at sunset Photo by Giles Laurent.jpg', 'Basilique Notre-Dame-de-la-Garde'),
+        // prettier-ignore
+        p('Q1419757', 'Cathédrale Notre-Dame-de-la-Major', 'church', ['monuments', 'history'], 43.30028, 5.36472, 2, 'La cathédrale Notre-Dame-de-la-Major, dite La Major, est le siège de l\'archevêque de Marseille. Elle est parfois appelée Sainte-Marie-Majeure, du nom du sanctuaire qu\'elle accueille en son sein.', '1024 Cathédrale Notre-Dame-de-la-Major in Marseille Photo by Giles Laurent.jpg', 'Cathédrale Notre-Dame-de-la-Major'),
+        // prettier-ignore
+        p('Q1103949', 'Observatoire de Marseille', 'monument', ['monuments', 'history', 'photo'], 43.30545, 5.39461, 2, 'L’Observatoire de Marseille est un observatoire astronomique professionnel situé à Marseille (Bouches-du-Rhône), dont l\'origine remonte au début du XVIIIe siècle.', 'Intérieur du Préau des Accoules.jpg', 'Observatoire de Marseille'),
+        // prettier-ignore
+        p('Q2808698', 'Musée des civilisations de l\'Europe et de la Méditerranée', 'museum', ['museums', 'history'], 43.2967, 5.36, 2, 'Le musée des civilisations de l\'Europe et de la Méditerranée (Mucem) est un musée national situé à Marseille, inauguré par le président François Hollande, le 7 juin 2013, alors que Marseille était capitale européenne de la culture.', 'Mucem, Marseille.jpeg', 'Musée des civilisations de l\'Europe et de la Méditerranée'),
+        // prettier-ignore
+        p('Q1858504', 'Abbaye Saint-Victor de Marseille', 'church', ['monuments', 'history'], 43.29047, 5.36554, 2, 'Selon la tradition, l\'abbaye Saint-Victor de Marseille est fondée au Ve siècle par Jean Cassien, à proximité des tombes de martyrs de Marseille, parmi lesquels saint Victor de Marseille († en 303 ou 304), qui lui donne son nom.', 'Marseille-Saint-Victor-bjs180810-01.jpg', 'Abbaye Saint-Victor de Marseille'),
+        // prettier-ignore
+        p('Q58208336', 'Tour La Marseillaise', 'monument', ['monuments', 'history', 'photo'], 43.31314, 5.36689, 2, 'La Tour La Marseillaise est un immeuble de grande hauteur (IGH) à usage de bureau.', 'Marseille Fort Saint-Jean Vue sur le Quai d\'Arenc.jpg', 'Tour La Marseillaise'),
+        // prettier-ignore
+        p('Q1905802', 'Fort Saint-Jean', 'monument', ['monuments', 'history', 'photo'], 43.29472, 5.3625, 2, 'Le fort Saint-Jean est une construction militaire située à Marseille, à l\'extrémité sud-ouest du vieux quartier du Panier ou de l\'Hôtel de ville.', 'Fort-Jean à Marseille 3.jpg', 'Fort Saint-Jean (Marseille)'),
+        // prettier-ignore
+        p('Q3086101', 'Musée Cantini', 'museum', ['museums', 'history'], 43.29225, 5.37817, 2, 'Le musée Cantini est un musée situé au 19 de la rue Grignan à Marseille. Ancien hôtel de Montgrand, il abrite des collections d\'art moderne et d’art contemporain que complètent celles du musée d\'art contemporain de Marseille.', 'Marseille (Bouches-du-Rhône) - la façade du musée Cantini rue Grignan.tif', 'Musée Cantini'),
+        // prettier-ignore
+        p('Q3533034', 'Tour CMA CGM', 'monument', ['monuments', 'history', 'photo'], 43.31504, 5.36497, 2, 'La tour CMA CGM, également appelée tour Jacques Saadé conçue par l\'architecte Zaha Hadid dans un style déconstructiviste, située à Marseille dans la zone d\'affaires Euroméditerranée à Arenc dans le 2e arrondissement, abrite le siège social de la CMA CGM,…', 'Digue du Fort Saint-Jean, Marseille - panoramio (1).jpg', 'Tour CMA CGM'),
+        // prettier-ignore
+        p('Q3115133', 'Grande synagogue de Marseille', 'church', ['monuments', 'history'], 43.28694, 5.37722, 2, 'La grande synagogue de Marseille est la principale synagogue de Marseille, (Bouches-du-Rhône). Elle a été construite dans la seconde moitié du XIXe siècle, la première pierre étant posée le 15 juillet 1863. Elle est inaugurée le 22 septembre 1864.', 'Marseille-synagogue.jpg', 'Grande synagogue de Marseille'),
+        // prettier-ignore
+        p('Q1619084', 'Palais Longchamp', 'monument', ['monuments', 'history', 'photo'], 43.3043, 5.3945, 2, 'Le Palais Longchamp est un palais et château d\'eau de style néo-classique-Second Empire du XIXe siècle, du quartier Cinq-Avenues du 4e arrondissement de Marseille, dans les Bouches-du-Rhône en Provence-Alpes-Côte d\'Azur.', 'Palais Longchamp (Marseille).jpg', 'Palais Longchamp'),
+        // prettier-ignore
+        p('Q1906882', 'Palais du Pharo', 'monument', ['monuments', 'history', 'photo'], 43.29417, 5.3583, 2, 'Le palais du Pharo (de l\'occitan faròt, phare) est un monument marseillais dont la construction est ordonnée par l\'empereur Napoléon III pour l\'impératrice Eugénie dans la seconde moitié du XIXe siècle.', 'Le palais du Pharo.jpg', 'Palais du Pharo'),
+        // prettier-ignore
+        p('Q3329666', 'Musée d\'Histoire de Marseille', 'museum', ['museums', 'history'], 43.29778, 5.37556, 2, 'Le musée d\'Histoire de Marseille est un musée consacré à l\'histoire de la ville de Marseille. Fondé en 1983, il a été entièrement rénové et a rouvert le 14 septembre 2013 à l\'occasion de Marseille-Provence 2013.', 'Le jardin des vestiges (Marseille) (14225076473).jpg', 'Musée d\'Histoire de Marseille'),
+        // prettier-ignore
+        p('Q2243437', 'Place Jules-Guesde', 'monument', ['monuments', 'history', 'photo'], 43.30186, 5.37472, 2, 'La place Jules-Guesde est une voie de la ville de Marseille.', 'Porte d\'Aix 03.jpg', 'Place Jules-Guesde'),
+        // prettier-ignore
+        p('Q3584646', 'Église Saint-Vincent-de-Paul de Marseille', 'church', ['monuments', 'history'], 43.2989, 5.38554, 2, 'L\'église Saint-Vincent-de-Paul est une église située dans le quartier Thiers, en haut de la Canebière, que les Marseillais nomment église des Réformés.', 'Église Saint-Vincent-de-Paul de Marseille-7706.jpg', 'Église Saint-Vincent-de-Paul de Marseille'),
+        // prettier-ignore
+        p('Q251672', 'Château Borély', 'museum', ['museums', 'history'], 43.25742, 5.38195, 2, 'Le château Borély est un château-bastide de style néo-classique du XVIIIe siècle, du quartier de Bonneveine, dans le 8e arrondissement de Marseille, dans les Bouches-du-Rhône en Provence-Alpes-Côte d\'Azur.', 'Parc Borély 002.jpg', 'Château Borély'),
+        // prettier-ignore
+        p('Q1763231', 'Fort Saint-Nicolas', 'monument', ['monuments', 'history', 'photo'], 43.29083, 5.3625, 2, 'Le fort Saint-Nicolas est un fort surplombant le Vieux port de Marseille.', 'Marseille Fort Saint Nicolas.jpg', 'Fort Saint-Nicolas (Marseille)'),
+        // prettier-ignore
+        p('Q3329184', 'Musée Grobet-Labadié', 'museum', ['museums', 'history'], 43.30333, 5.39278, 2, 'Le musée Grobet-Labadié est un musée marseillais abritant les collections ayant appartenu à une très riche famille marseillaise.', 'Musée-Grobet-Labadié.JPG', 'Musée Grobet-Labadié'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('hamburg');
+    return {
+      city: {
+        key: 'hamburg',
+        name: 'Hambourg',
+        aliases: ['hambourg', 'hamburg'],
+        center: { latitude: 53.55, longitude: 10 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q150933', 'Volksparkstadion', 'monument', ['sport', 'monuments'], 53.58694, 9.89861, 3, 'Le Volksparkstadion (ou Hamburg Arena pour les matchs de coupe d\'Europe) est le plus grand stade de la ville de Hambourg, il accueille les matchs du Hambourg SV qui évolue depuis 2025 en première division allemande (Bundesliga).', 'Volksparkstadion logo.svg', 'Volksparkstadion'),
+        // prettier-ignore
+        p('Q673223', 'Philharmonie de l\'Elbe', 'monument', ['localCulture', 'monuments'], 53.5414, 9.98419, 3, 'La Philharmonie de l’Elbe (Elbphilharmonie, surnommée Elphi) est une salle de concert symphonique située à Hambourg construite par les architectes Herzog & de Meuron.', 'Elbphilharmonie 2025.jpg', 'Philharmonie de l\'Elbe'),
+        // prettier-ignore
+        p('Q169542', 'Kunsthalle de Hambourg', 'museum', ['museums', 'art'], 53.555, 10.0033, 3, 'Le Kunsthalle de Hambourg (Hamburger Kunsthalle) est un musée d\'art de Hambourg, en Allemagne du Nord.', 'Hamburg.Kunsthalle.Kuppel.wmt.jpg', 'Kunsthalle de Hambourg'),
+        // prettier-ignore
+        p('Q425622', 'Église Saint-Nicolas de Hambourg', 'church', ['monuments', 'history'], 53.5475, 9.99056, 3, 'L\'église Saint-Nicolas (allemand : St.-Nikolai-Kirche), de style néogothique, était l\'une des cinq Hauptkirchen (églises principales) luthériennes de la ville de Hambourg.', 'Hamburg StNikolai Panorama.jpg', 'Église Saint-Nicolas de Hambourg'),
+        // prettier-ignore
+        p('Q685524', 'Miniatur-Wunderland', 'museum', ['museums', 'history'], 53.5439, 9.98889, 2, 'Le Miniatur-Wunderland (en français : « monde merveilleux miniature ») ou MIWULA est un réseau de train électrique miniature gigantesque.', 'Miniatur wunderland.jpg', 'Miniatur-Wunderland'),
+        // prettier-ignore
+        p('Q502326', 'Tierpark Hagenbeck', 'experience', ['family', 'nature'], 53.5964, 9.93778, 2, 'Le Tierpark Hagenbeck (anciennement Hagenbecks Tierpark) est un parc zoologique allemand situé à Hambourg, au sein de l\'arrondissement de Hamburg-Eimsbüttel, dans le quartier de Stellingen. Il fut fondé en 1907 par Carl Hagenbeck.', 'Ehemaliger Haupteingang Hagenbeck.jpg', 'Tierpark Hagenbeck'),
+        // prettier-ignore
+        p('Q674472', 'Église Saint-Michel de Hambourg', 'church', ['monuments', 'history'], 53.54833, 9.97888, 2, 'L\'église Saint-Michel (en allemand : St.-Michaelis-Kirche), localement surnommée « Der Michel », est l\'une des cinq églises luthériennes principales (Hauptkirchen) de Hambourg, en Allemagne, et l\'une des plus connues de la ville, devenue le symbole de…', 'Sankt-Michaelis-Kirche Hamburg.jpg', 'Église Saint-Michel de Hambourg'),
+        // prettier-ignore
+        p('Q705453', 'Opéra d\'État de Hambourg', 'monument', ['localCulture', 'monuments'], 53.5567, 9.98889, 2, 'Le Hamburgische Staatsoper (Opéra d\'État de Hambourg) avec son orchestre le Philharmonique de Hambourg (auparavant "Orchestre philharmonique d\'État de Hambourg") est un des plus illustres opéras du monde.', '2025-03-31-Hamburgische-Staatsoper.jpg', 'Opéra d\'État de Hambourg'),
+        // prettier-ignore
+        p('Q535443', 'Église Saint-Pierre de Hambourg', 'church', ['monuments', 'history'], 53.55028, 9.99639, 2, 'L\'église Saint-Pierre (en allemand : Hauptkirche Sankt Petri) est une église luthérienne de Hambourg, en Allemagne. Elle est la plus ancienne église paroissiale de la ville. L\'édifice actuel date pour l\'essentiel du milieu du XIXe siècle.', 'Petrikirche Hamburg 2022 07.jpg', 'Église Saint-Pierre de Hambourg'),
+        // prettier-ignore
+        p('Q665171', 'Hamburgmuseum', 'museum', ['museums', 'history'], 53.55111, 9.97306, 2, 'Le Museum für Hamburgische Geschichte (musée d\'histoire de Hambourg) est un musée d\'histoire situé dans la ville de Hambourg, dans le Nord de l\'Allemagne.', 'Hh-hamburgmuseum.jpg', 'Hamburgmuseum'),
+        // prettier-ignore
+        p('Q573491', 'Cathédrale Sainte-Marie de Hambourg', 'church', ['monuments', 'history'], 53.5575, 10.01361, 2, 'La cathédrale Sainte-Marie ou Nouvelle cathédrale pour la distinguer de la cathédrale historique (en allemand : St.', 'Dom St. Marien Hamburg.jpg', 'Cathédrale Sainte-Marie de Hambourg'),
+        // prettier-ignore
+        p('Q896052', 'Musée des Arts et Métiers de Hambourg', 'museum', ['museums', 'art'], 53.55111, 10.00944, 2, 'Le musée des Arts et Métiers de Hambourg (en allemand Museum für Kunst und Gewerbe Hamburg) est un musée d\'arts décoratifs à Hambourg.', 'Museum für Kunst und Gewerbe Hamburg, Logo Extern positiv.jpg', 'Musée des Arts et Métiers de Hambourg'),
+        // prettier-ignore
+        p('Q540460', 'Monument de Bismarck', 'monument', ['monuments', 'history', 'photo'], 53.54861, 9.97194, 2, 'Le Monument de Bismarck est une statue colossale érigée à Hambourg, dans le quartier Sankt Pauli, en 1906.', 'Hamburg-Bismarck-Denkmal-frontal.jpg', 'Monument de Bismarck (Hambourg)'),
+        // prettier-ignore
+        p('Q520613', 'Pont de Köhlbrand', 'monument', ['monuments', 'history', 'photo'], 53.52167, 9.93833, 2, 'Le pont de Köhlbrand (en allemand : Köhlbrandbrücke) est un pont à haubans routier de Hambourg, en Allemagne. Il franchit le Köhlbrand, une partie de l\'Unterelbe, elle-même partie du fleuve Elbe.', '2013-06-08 Projekt Heißlufftballon DSCF7584.jpg', 'Pont de Köhlbrand'),
+        // prettier-ignore
+        p('Q937608', 'Musée maritime international', 'museum', ['museums', 'history'], 53.54334, 10, 2, 'Le musée Maritime international (en allemand: Internationales Maritimes Museum Hamburg) est un établissement culturel situé en Allemagne, dans le quartier de Speicherstadt à Hambourg.', 'Maritimes Museum Hamburg mit Schiffsschraube.jpg', 'Musée maritime international'),
+        // prettier-ignore
+        p('Q648375', 'Tour Heinrich-Hertz', 'monument', ['monuments', 'history', 'photo'], 53.56311, 9.97583, 2, 'La tour Heinrich-Hertz (en allemand: Heinrich-Hertz-Turm) est une tour de télécommunications située dans le centre de Hambourg en Allemagne. D\'une hauteur de 279,7 m, elle est un symbole de la ville (l\'autre symbole est l\'église Saint-Michel).', 'Heinrich-Hertz-Turm.jpg', 'Tour Heinrich-Hertz'),
+        // prettier-ignore
+        p('Q858079', 'MS Cap San Diego', 'museum', ['museums', 'history'], 53.5431, 9.9736, 2, 'Le MS Cap San Diego est un cargo, le dernier d\'une série de six navires de classe Cap San connus sous le nom de Die weißen Schwäne des Südatlantik (Cygnes blancs de l\'Atlantique Sud).', 'Cap San Diego in the Kiel Canal III.jpg', 'MS Cap San Diego'),
+        // prettier-ignore
+        p('Q961913', 'Planétarium de Hambourg', 'experience', ['family', 'nature'], 53.5972, 10.0089, 2, 'Le planétarium de Hambourg est installé dans un ancien château d\'eau du Stadtpark de Hambourg en Allemagne.', 'Hamburg Planetarium.jpg', 'Planétarium de Hambourg'),
+        // prettier-ignore
+        p('Q882620', 'U-434', 'museum', ['museums', 'history'], 53.54494, 9.95522, 2, 'Le U-434 (identification russe: Б-515, B-515) est un sous-marin soviétique de la classe Projekt 641B Som (classification de l\'OTAN, classe Tango). C\'est maintenant un navire musée sur l\'Elbe au centre de Hambourg.', 'U-434 03.jpg', 'U-434'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('frankfurt');
+    return {
+      city: {
+        key: 'frankfurt',
+        name: 'Francfort',
+        aliases: ['francfort', 'frankfurt'],
+        center: { latitude: 50.117, longitude: 8.683 },
+        timezone: 'Europe/Berlin',
+      },
+      places: [
+        // prettier-ignore
+        p('Q157273', 'Deutsche Bank Park', 'monument', ['sport', 'monuments'], 50.06861, 8.64528, 3, 'Le Deutsche Bank Park (auparavant Waldstadion) est un stade allemand de football situé à Francfort-sur-le-Main dans le Land de Hesse en Allemagne. Depuis 1925, c\'est le domicile du Eintracht Francfort du Championnat d\'Allemagne de football.', 'Deutsche bank park.jpg', 'Deutsche Bank Park'),
+        // prettier-ignore
+        p('Q151765', 'Commerzbank Tower', 'monument', ['monuments', 'history', 'photo'], 50.11116, 8.67437, 3, 'La Commerzbank Tower est un gratte-ciel situé à Francfort-sur-le-Main en Allemagne, de l\'architecte Norman Foster, inauguré en mai 1997.', 'Frankfurt Commerzbank vom Schaumainkai.jpg', 'Commerzbank Tower'),
+        // prettier-ignore
+        p('Q163804', 'Musée Städel', 'museum', ['museums', 'art'], 50.10278, 8.67389, 3, 'Le musée Städel ou Institut d\'art Städel et galerie municipale — raccourci en « Städel » (allemand : Städelsches Kunstinstitut) —, est l\'un des plus importants et des plus célèbres musées d’art en Allemagne, situé à Francfort-sur-le-Main.', 'Städel-Museum.svg', 'Musée Städel'),
+        // prettier-ignore
+        p('Q198106', 'Église Saint-Paul de Francfort', 'church', ['monuments', 'history'], 50.11111, 8.68083, 3, 'L’église Saint-Paul (Paulskirche) est une ancienne église luthérienne de Francfort-sur-le-Main construite de 1789 à 1833.', 'Paulskirche, Frankfurt, South view 20200419 1.jpg', 'Église Saint-Paul de Francfort'),
+        // prettier-ignore
+        p('Q708060', 'Tower 185', 'monument', ['monuments', 'history', 'photo'], 50.1106, 8.65629, 2, 'La Tower 185 ou T185 est un gratte-ciel de bureaux situé dans le Quartier d\'affaires à Francfort (Allemagne).', 'Tower 185.jpg', 'Tower 185'),
+        // prettier-ignore
+        p('Q195166', 'Tour Trianon', 'monument', ['monuments', 'history', 'photo'], 50.1125, 8.66667, 2, 'La Tour Trianon est un gratte-ciel de la ville de Francfort, en Allemagne. Vue du dessus, elle a approximativement la forme d\'un triangle équilatéral. La tour est haute de 186 m et comporte 47 étages.', 'Trianon Frankfurt.jpg', 'Tour Trianon'),
+        // prettier-ignore
+        p('Q706441', 'Muséum Senckenberg', 'museum', ['museums', 'history'], 50.1175, 8.65169, 2, 'Le muséum Senckenberg (ou Naturmuseum Senckenberg) de Francfort-sur-le-Main est le deuxième plus grand musée d\'histoire naturelle d\'Allemagne.', 'Senckenberganlage 29, Senckenberg Museum Frankfurt am Main 20200925 0035.jpg', 'Muséum Senckenberg'),
+        // prettier-ignore
+        p('Q321040', 'Siège de la Banque centrale européenne', 'monument', ['monuments', 'history', 'photo'], 50.10944, 8.7025, 2, 'La Skytower est un gratte-ciel situé dans la ville allemande de Francfort-sur-le-Main. Il se trouve dans le quartier d\'Ostend, sur la Sonnemannstraße. Achevé en 2014, il accueille le siège de la Banque centrale européenne.', 'Europäische Zentralbank - European Central Bank (19190136328) (cropped).jpg', 'Siège de la Banque centrale européenne'),
+        // prettier-ignore
+        p('Q195141', 'Römerberg', 'monument', ['monuments', 'history', 'photo'], 50.11028, 8.68222, 2, 'Le Römerberg est la place centrale du quartier médiéval de Francfort-sur-le-Main (Allemagne). Il est notamment bordé par les maisons de l\'hôtel de Ville, le Römer.', 'Roemerberg-ffm-033.jpg', 'Römerberg (Francfort)'),
+        // prettier-ignore
+        p('Q896039', 'Maison de Goethe', 'museum', ['museums', 'history'], 50.1111, 8.6775, 2, 'La maison de Goethe ou Goethe-Haus, dans le quartier d\'Innenstadt de Francfort-sur-le-Main était jusqu\'en 1796 la résidence de la famille Goethe et donc du jeune Goethe.', 'Frankfurt Am Main-Goethe-Haus-Ansicht am Grossen Hirschgraben.jpg', 'Maison de Goethe (Francfort-sur-le-Main)'),
+        // prettier-ignore
+        p('Q220036', 'Zoo de Francfort-sur-le-Main', 'experience', ['family', 'nature'], 50.11558, 8.70314, 2, 'Le zoo de Francfort (Zoo Frankfurt) est un parc zoologique allemand situé en Hesse, à Francfort-sur-le-Main. Fondé en 1858, il est le deuxième plus ancien du pays, après le jardin zoologique de Berlin.', 'Frankfurt Zoogesellschaftshaus.20150405.jpg', 'Zoo de Francfort-sur-le-Main'),
+        // prettier-ignore
+        p('Q553189', 'Ange de Francfort', 'monument', ['monuments', 'history', 'photo'], 50.1168, 8.68525, 2, 'L\'Ange de Francfort (en allemand Frankfurt Engel) est un mémorial de la ville de Francfort-sur-le-Main, dans le Sud-Ouest de l\'Allemagne, dédié aux personnes homosexuelles persécutées durant la période nazie puis durant les années 1950 et 1960, en vertu de…', 'Frankfurter Engel.jpg', 'Ange de Francfort'),
+        // prettier-ignore
+        p('Q456994', 'Museum für Moderne Kunst', 'museum', ['museums', 'history'], 50.11182, 8.6844, 2, 'Le Museum für Moderne Kunst (ou MMK) est un musée d\'art moderne et contemporain situé à Francfort-sur-le-Main. Il a ouvert en 6 juin 1991.', 'Museum fuer Moderne Kunst Portalseite.jpg', 'Museum für Moderne Kunst'),
+        // prettier-ignore
+        p('Q885179', 'Musée allemand de l\'architecture', 'museum', ['museums', 'history'], 50.10498, 8.67731, 2, 'Le Musée allemand de l\'architecture ou DAM (Deutsches Architekturmuseum) est un centre d\'architecture et un musée situé sur le Museumsufer de Francfort-sur-le-Main.', 'Deutsches Architekturmuseum, Frankfurt.jpg', 'Musée allemand de l\'architecture'),
+        // prettier-ignore
+        p('Q555113', 'Frankfurter Büro Center', 'monument', ['monuments', 'history', 'photo'], 50.1114, 8.66444, 2, 'Le Frankfurter Büro Center ou FBC est un gratte-ciel de 142 m situé dans le quartier d\'affaires de Francfort-sur-le-Main, en Allemagne. Il se trouve au milieu d\'un ensemble de 5 gratte-ciel, à l\'est du Westendtower et à l\'ouest de la Tour Trianon.', 'Fbc-ffm001.jpg', 'Frankfurter Büro Center'),
+        // prettier-ignore
+        p('Q198418', 'Musée des arts appliqués', 'museum', ['museums', 'art'], 50.10639, 8.68139, 2, 'Le musée des arts appliqués (en allemand : Museum angewandte Kunst) est situé à Francfort-sur-le-Main, en Allemagne. Il expose plus de 30 000 objets représentant des arts décoratifs européen et asiatique.', 'M-fak-ffm001.jpg', 'Musée des arts appliqués (Francfort)'),
+        // prettier-ignore
+        p('Q321239', 'Synagogue de Westend de Francfort-sur-le-Main', 'church', ['monuments', 'history'], 50.12111, 8.66444, 2, 'La synagogue de Westend (Westendsynagoge en allemand), construite entre 1908 et 1910, est la plus grande synagogue de Francfort-sur-le-Main et le centre spirituel de la vie communautaire juive de la ville.', 'Frankfurt Am Main-Westendsynagoge-Ansicht Freiherr-vom-Stein-Strasse-20080725.jpg', 'Synagogue de Westend de Francfort-sur-le-Main'),
+        // prettier-ignore
+        p('Q471336', 'Garden Towers', 'monument', ['monuments', 'history', 'photo'], 50.11167, 8.6725, 2, 'Les Garden Towers sont un ensemble de gratte-ciel situés dans la ville de Francfort-sur-le-Main, en Allemagne. Le complexe des Garden Towers comporte deux tours : Tour A, 25 étages, 127 m de hauteur. Tour B, 14 étages.', 'Garden Towers Frankfurt.jpg', 'Garden Towers'),
+        // prettier-ignore
+        p('Q1823966', 'Liebieghaus', 'museum', ['museums', 'history'], 50.1019, 8.67167, 2, 'La Liebieghaus est une villa de la fin du XIXe siècle située dans le quartier Sachsenhausen, à Francfort, en Allemagne. Il abrite un musée de sculptures, la Städtische Galerie Liebieghaus, qui est incluse dans la Museumsufer, la rive sud de la rivière Main.', 'Liebieghaus Galerieflügel Haupteingang.jpg', 'Liebieghaus'),
+        // prettier-ignore
+        p('Q1954640', 'Musée de la communication de Francfort', 'museum', ['museums', 'history'], 50.10438, 8.67587, 2, 'Le musée de la communication de Francfort est un musée consacré à la communication ouvert dans la ville allemande de Francfort-sur-le-Main.', 'Museum-fuer-kommunikation-ffm006.jpg', 'Musée de la communication de Francfort'),
+        // prettier-ignore
+        p('Q830533', 'Taunusturm', 'monument', ['monuments', 'history', 'photo'], 50.11056, 8.67306, 2, 'La Taunusturm (ou Hochhaus Kaiserkarree) est un gratte-ciel dans la ville de Francfort-sur-le-Main. Il se trouve dans le quartier d\'affaires de Bankenviertel. Il a été achevé fin 2014. Le toit atteint 170 m.', 'Frankfurt Taunusturm.20140417.jpg', 'Taunusturm'),
+        // prettier-ignore
+        p('Q449607', 'Tour Gallileo', 'monument', ['monuments', 'history', 'photo'], 50.1094, 8.67111, 2, 'La Tour Gallileo est un gratte-ciel de la ville de Francfort-sur-le-Main, en Allemagne. Elle se trouve dans le quartier de la gare, au Gallusanlage 7.', 'Gallileo-ffm001.jpg', 'Tour Gallileo'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('zurich');
+    return {
+      city: {
+        key: 'zurich',
+        name: 'Zurich',
+        aliases: ['zurich', 'zuerich'],
+        center: { latitude: 47.3779, longitude: 8.5412 },
+        timezone: 'Europe/Zurich',
+      },
+      places: [
+        // prettier-ignore
+        p('Q207623', 'Stade du Letzigrund', 'monument', ['sport', 'monuments'], 47.38279, 8.5038, 3, 'Le stade du Letzigrund () est un stade situé à Zurich. Il accueille chaque année le meeting d\'athlétisme de la Weltklasse qui fait partie de la Diamond League. Ce stade aura été le théâtre de 27 records du monde et aura vu défiler les plus grands de ce sport.', 'Stade du Letzigrund.JPG', 'Stade du Letzigrund'),
+        // prettier-ignore
+        p('Q684948', 'Grossmünster', 'church', ['monuments', 'history'], 47.37016, 8.54396, 3, 'Le Grossmünster est une église d\'architecture romane de culte protestant (Églises réformées) située dans la vieille ville de Zurich.', 'Grossmünster - Limmatquai - Wühre 2018-09-05 15-58-02.jpg', 'Grossmünster'),
+        // prettier-ignore
+        p('Q685038', 'Kunsthaus de Zurich', 'museum', ['museums', 'art'], 47.37028, 8.54806, 2, 'Le Zürich Kunsthaus (littéralement en allemand : maison de l\'art de Zurich) est le musée des beaux-arts de la ville de Zurich. Il se situe dans le centre-ville, et donne sur la place dite Heimplatz, à la limite du quartier historique du Niederdorf.', 'Kunsthaus Zürich.jpg', 'Kunsthaus de Zurich'),
+        // prettier-ignore
+        p('Q691896', 'Musée national de Zurich', 'museum', ['museums', 'history'], 47.3792, 8.53972, 2, 'Le Musée national de Zurich, officiellement Musée national Zurich (en allemand : Landesmuseum Zürich), est un musée situé à Zurich (Suisse), à côté de la gare centrale. Il fait partie des Musées nationaux suisses.', 'Schweizerisches Landesmuseum in Zürich.jpg', 'Musée national de Zurich'),
+        // prettier-ignore
+        p('Q690944', 'Fraumünster', 'church', ['monuments', 'history'], 47.36974, 8.54134, 2, 'L\'église de Fraumünster se trouve au cœur de la ville de Zurich en Suisse. Elle est célèbre pour ses vitraux signés Marc Chagall et Augusto Giacometti.', 'Iglesia de Fraumünster, Zúrich, Suiza, 2023-03-05, DD 21.jpg', 'Fraumünster'),
+        // prettier-ignore
+        p('Q666331', 'Fondation et Collection Emil G. Bührle', 'museum', ['museums', 'history'], 47.3528, 8.56167, 2, 'La Fondation et Collection Emil G. Bührle est une collection privée d\'art à Zurich. La fondation a été créée en 1960 par la famille du collectionneur d\'art Emil Georg Bührle après son décès en 1956.', 'Sammlung Bührle.jpg', 'Fondation et Collection Emil G. Bührle'),
+        // prettier-ignore
+        p('Q668300', 'Museum Rietberg', 'museum', ['museums', 'history'], 47.35889, 8.53028, 2, 'Le museum Rietberg est un musée des beaux-arts de la ville de Zurich, il se situe dans le parc de la Villa Wesendonck. Le musée contient une importante collection d\'œuvres africaines, islamiques et asiatiques.', 'Zuerich Villa Wesendonck.jpg', 'Museum Rietberg'),
+        // prettier-ignore
+        p('Q666565', 'Cimetière de Fluntern', 'monument', ['monuments', 'history', 'photo'], 47.38334, 8.57235, 2, 'Le cimetière de Fluntern est un cimetière de Suisse.', 'Elias Canetti tomb-stone.jpg', 'Cimetière de Fluntern'),
+        // prettier-ignore
+        p('Q220109', 'Zoo de Zurich', 'experience', ['family', 'nature'], 47.385, 8.57306, 2, 'Le Zoo de Zurich est un parc zoologique suisse situé dans le quartier de Fluntern du 7e arrondissement de Zurich.', 'ZooZürich Eingang.jpg', 'Zoo de Zurich'),
+        // prettier-ignore
+        p('Q690687', 'Église Saint-Pierre de Zurich', 'church', ['monuments', 'history'], 47.371, 8.54083, 2, 'L\'église Saint-Pierre, appelée en allemand St. Peter, est une église située au centre de la ville de Zurich, en Suisse.', 'Iglesia de San Pedro, Zúrich, Suiza, 2023-03-05, DD 19.jpg', 'Église Saint-Pierre de Zurich'),
+        // prettier-ignore
+        p('Q689858', 'Mahmud-Moschee', 'church', ['monuments', 'history'], 47.35514, 8.57494, 2, 'La Mahmud-Moschee (mosquée de Mahmoud), située sur la Forchstrasse à Zurich, est la plus ancienne mosquée de Suisse, construite en 1962 par la Communauté musulmane Ahmadiyya. C\'est l\'une des quatre mosquées suisses à être dotées d\'un minaret.', 'Mahmud Moschee1.jpg', 'Mahmud-Moschee'),
+        // prettier-ignore
+        p('Q668213', 'Musée du design de Zurich', 'museum', ['museums', 'history'], 47.3828, 8.53637, 2, 'Le musée du design de Zurich, appelé en allemand Museum für Gestaltung Zürich, est un musée consacré au design industriel, à la communication visuelle, à l\'architecture et à l\'artisanat, situé dans la ville suisse de Zurich.', 'Gewerbeschule - Museum für Gestaltung 2011-08-08 14-24-26.jpg', 'Musée du design de Zurich'),
+        // prettier-ignore
+        p('Q638236', 'Centre Le Corbusier', 'museum', ['museums', 'history'], 47.35635, 8.55112, 2, 'Le Centre Le Corbusier est un bâtiment situé dans la ville suisse de Zurich.', 'Centre Le Corbusier - Blatterwiese 2013-04-01 17-16-47 ShiftN.jpg', 'Centre Le Corbusier'),
+        // prettier-ignore
+        p('Q22984572', 'FIFA Museum', 'museum', ['museums', 'history'], 47.36358, 8.53178, 2, 'Le FIFA Museum est un musée situé à Zurich, en Suisse, en face du siège de la FIFA. Il a ouvert ses portes le 28 février 2016.', 'FIFA World Football Museum logo.svg', 'FIFA Museum'),
+        // prettier-ignore
+        p('Q537986', 'Paradeplatz', 'monument', ['monuments', 'history', 'photo'], 47.3697, 8.53889, 2, 'La Paradeplatz (en français, Place de la parade, des armes) est une place à Zurich en Suisse.', 'Zürich Paradeplatz.jpg', 'Paradeplatz (Zurich)'),
+        // prettier-ignore
+        p('Q477189', 'Wasserkirche', 'church', ['monuments', 'history'], 47.36961, 8.5433, 2, 'La Wasserkirche est l\'une des principales églises de la ville de Zurich, en Suisse.', 'Helmhaus-Wasserkirche - Limmat - Stadthausquai 2014-05-23 13-41-23.JPG', 'Wasserkirche'),
+        // prettier-ignore
+        p('Q683345', 'Prime Tower', 'monument', ['monuments', 'history', 'photo'], 47.386, 8.5165, 2, 'La Prime Tower, est un gratte-ciel de 126 mètres de hauteur et de 36 étages situé à Zurich, sur les lieux de l\'ancienne usine de la Maag-Zahnräder & -Maschinen Aktiengesellschaft.', 'Industriequartier - Prime Tower 2011-08-08 13-48-24 ShiftN2.jpg', 'Prime Tower'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('geneva');
+    return {
+      city: {
+        key: 'geneva',
+        name: 'Genève',
+        aliases: ['geneve', 'geneva', 'genf'],
+        center: { latitude: 46.2, longitude: 6.15 },
+        timezone: 'Europe/Zurich',
+      },
+      places: [
+        // prettier-ignore
+        p('Q594846', 'Palais des Nations', 'monument', ['monuments', 'history', 'photo'], 46.22651, 6.14084, 3, 'Le palais des Nations est un complexe de bâtiments construits entre 1929 et 1937 au sein du parc de l\'Ariana à Genève (Suisse). Il sert de siège à la Société des Nations (SDN) jusqu\'en 1946, puis est occupé par l\'Organisation des Nations unies (ONU).', 'UN Building A Southern Lawn.jpg', 'Palais des Nations'),
+        // prettier-ignore
+        p('Q666516', 'Cathédrale Saint-Pierre de Genève', 'church', ['monuments', 'history'], 46.20111, 6.14861, 2, 'La cathédrale protestante Saint-Pierre de Genève est depuis 1535 l\'église protestante principale de Genève (Suisse). Auparavant, elle fut pendant mille ans (dès la fin du IVe siècle) l\'église cathédrale de l\'évêque de Genève.', 'Façade de la cathédrale Saint-Pierre de Genève 2009-07-11.jpg', 'Cathédrale Saint-Pierre de Genève'),
+        // prettier-ignore
+        p('Q371872', 'Monument international de la Réformation', 'monument', ['monuments', 'history', 'photo'], 46.20025, 6.14595, 2, 'Le Monument international de la Réformation, généralement connu sous le nom de Mur des réformateurs, se situe à Genève (Suisse).', 'Groupe central du Monument international de la Réformation 2019-06-06.jpg', 'Monument international de la Réformation'),
+        // prettier-ignore
+        p('Q671822', 'Musée Ariana', 'museum', ['museums', 'history'], 46.22544, 6.13893, 2, 'Le Musée Ariana est un musée suisse de la céramique et du verre, situé à Genève, dans le parc homonyme. Le palais des Nations, siège de l\'Office des Nations unies à Genève se dresse à deux pas, sur l\'emprise du parc originel du musée.', 'Musee Ariana 1 Geneve.JPG', 'Musée Ariana'),
+        // prettier-ignore
+        p('Q663025', 'Muséum d\'histoire naturelle de Genève', 'museum', ['museums', 'history'], 46.19861, 6.15778, 2, 'Le Muséum d\'histoire naturelle de Genève (abrégé MHNG) est le musée d\'histoire naturelle de la ville de Genève, et le plus grand de Suisse.', 'Muséum d\'histoire naturelle de Genève - entrée.jpg', 'Muséum d\'histoire naturelle de Genève'),
+        // prettier-ignore
+        p('Q667858', 'Fondation Martin Bodmer', 'museum', ['museums', 'history'], 46.2153, 6.1806, 2, 'La fondation Martin Bodmer est une bibliothèque et un musée privés situés sur le territoire de la commune genevoise de Cologny, en Suisse. Elle conserve une grande collection de manuscrits autographes et d\'imprimés.', 'Fondation Martin Bodmer.jpg', 'Fondation Martin Bodmer'),
+        // prettier-ignore
+        p('Q683406', 'Musée international de la Croix-Rouge et du Croissant-Rouge', 'museum', ['museums', 'history'], 46.22722, 6.13694, 2, 'Le Musée international de la Croix-Rouge et du Croissant-Rouge est un musée situé à Genève (Suisse). Il pose une question centrale : en quoi l’action humanitaire nous concerne-t-elle toutes et tous, ici et maintenant ?', 'Geneva redcc museum entrance.jpg', 'Musée international de la Croix-Rouge et du Croissant-Rouge'),
+        // prettier-ignore
+        p('Q665815', 'Cimetière des Rois', 'monument', ['monuments', 'history', 'photo'], 46.20194, 6.13639, 2, 'Le cimetière des Rois, ou cimetière de Plainpalais, est un cimetière de la ville de Genève où sont enterrés, sur 28 000 m2, certains magistrats genevois ainsi que des personnalités ayant contribué à la renommée de la ville.', 'Cimetière des Rois, allée centrale, Genève.jpg', 'Cimetière des Rois'),
+        // prettier-ignore
+        p('Q1094083', 'Monument Brunswick', 'monument', ['monuments', 'history', 'photo'], 46.20856, 6.14895, 2, 'Le monument Brunswick est un mausolée situé dans la ville suisse de Genève.', 'Monument Brunswick 2019-05-30 (1).jpg', 'Monument Brunswick'),
+        // prettier-ignore
+        p('Q1955752', 'Musée d\'ethnographie de Genève', 'museum', ['museums', 'history'], 46.1978, 6.13731, 2, 'Le musée d\'ethnographie de Genève (abrégé MEG) est un musée suisse situé dans le quartier de Plainpalais, à Genève. Consacré à l\'ethnographie, il est lauréat du prix du musée européen 2017.', 'Musée d\'ethnographie de Genève (32665256617).jpg', 'Musée d\'ethnographie de Genève'),
+        // prettier-ignore
+        p('Q670519', 'Villa Diodati', 'monument', ['monuments', 'history', 'photo'], 46.22024, 6.1833, 2, 'La villa Diodati est une résidence située au bord du Léman dans la commune genevoise de Cologny, en Suisse.', 'Villa diodati 2008.07.27 rg 5.JPG', 'Villa Diodati'),
+        // prettier-ignore
+        p('Q673396', 'Musée Rath', 'museum', ['museums', 'history'], 46.2017, 6.14354, 2, 'Le musée Rath est un musée suisse situé à Genève.', 'Musée Rath Genève 7.jpg', 'Musée Rath'),
+        // prettier-ignore
+        p('Q3364136', 'Parc de La Grange', 'park', ['nature', 'family'], 46.20732, 6.16774, 2, 'Le parc La Grange est un parc public de 213 097 m2 situé en ville de Genève, plus précisément sur la rive gauche du lac Léman.', 'Roseraie parc la grange.jpg', 'Parc de La Grange'),
+        // prettier-ignore
+        p('Q665394', 'Basilique Notre-Dame de Genève', 'church', ['monuments', 'history'], 46.20871, 6.142, 2, 'La basilique Notre-Dame de Genève est le principal lieu de culte catholique de Genève, l\'ancienne cathédrale Saint-Pierre étant devenue temple protestant. L\'édifice a le statut de basilique mineure depuis 1954.', 'Notre Dame in Geneva.jpg', 'Basilique Notre-Dame de Genève'),
+        // prettier-ignore
+        p('Q678043', 'Mosquée de Genève', 'church', ['monuments', 'history'], 46.22361, 6.12194, 2, 'La mosquée de Genève est située au chemin Colladon, dans le quartier du Petit-Saconnex, près des organisations internationales à Genève. C\'est la plus grande mosquée de Suisse romande.', 'Mosquée de Genève, extérieur-1.jpg', 'Mosquée de Genève'),
+        // prettier-ignore
+        p('Q2333715', 'Palais Wilson', 'monument', ['monuments', 'history', 'photo'], 46.2149, 6.151, 2, 'Le palais Wilson est un ancien hôtel de Genève qui abrite le siège du Haut-Commissariat des Nations unies aux droits de l\'homme. Le palais Wilson est situé sur la rive droite du lac Léman, au long du quai Wilson.', 'Geneve Palais Wilson 2011-07-29 12 55 33 PICT3624.JPG', 'Palais Wilson'),
+        // prettier-ignore
+        p('Q3507981', 'Synagogue Beth-Yaacov de Genève', 'church', ['monuments', 'history'], 46.20282, 6.14088, 2, 'La synagogue Beth-Yaacov de Genève, connue initialement sous le nom de « Grande synagogue de Genève », est située au n°7 de la place de la Synagogue.', 'Beth Yaacov Place Sud.JPG', 'Synagogue Beth-Yaacov de Genève'),
+        // prettier-ignore
+        p('Q677516', 'Jardin botanique de Genève', 'park', ['nature', 'family'], 46.22508, 6.14659, 2, 'Le Jardin botanique de Genève, anciennement Conservatoire et Jardin botaniques de la ville de Genève (CJBG), est un des plus importants jardins botaniques au monde, abritant un herbier de plus de six millions d’échantillons, une bibliothèque de plus de 120…', 'Botanical Garden Geneva 2006 804.JPG', 'Jardin botanique de Genève'),
+        // prettier-ignore
+        p('Q3329535', 'Musée d\'Art moderne et contemporain', 'museum', ['museums', 'art'], 46.1992, 6.1376, 2, 'Le musée d’Art moderne et contemporain, dont l\'acronyme est « MAMCO », est un musée d’art contemporain de Suisse. Il est situé dans le quartier des Bains, au centre de Genève.', 'Musée d\'art moderne et contemporain (MAMCO).jpg', 'Musée d\'Art moderne et contemporain (Genève)'),
+        // prettier-ignore
+        p('Q2728848', 'Synagogue Hekhal Haness', 'church', ['monuments', 'history'], 46.1963, 6.1644, 2, 'La synagogue Hekhal Haness (בית הכנסת היכל הנס) est une synagogue située dans le quartier de Malagnou à Genève (Suisse). Elle est le plus grand des six lieux de culte juifs de la ville.', 'Synagogue Hekhal Haness.JPG', 'Synagogue Hekhal Haness'),
+        // prettier-ignore
+        p('Q2561402', 'Victoria Hall', 'monument', ['localCulture', 'monuments'], 46.2014, 6.1411, 2, 'Le Victoria Hall est une salle de concert de Genève (Suisse) consacrée à la musique classique. Elle se trouve à proximité du Grand Théâtre et du conservatoire de musique. Le Victoria Hall et sa salle de concert ont entièrement brûlé le 16 septembre 1984.', 'Genève Victoria Hall 2011-08-08 17 48 29 PICT3685.JPG', 'Victoria Hall'),
+        // prettier-ignore
+        p('Q1083364', 'Jardin anglais', 'park', ['nature', 'family'], 46.204, 6.152, 2, 'Le Jardin anglais est un jardin public situé au bord du lac Léman à Genève (Suisse).', 'Jardin Anglais, Geneva.jpg', 'Jardin anglais (Genève)'),
+        // prettier-ignore
+        p('Q3152229', 'Les Délices', 'museum', ['museums', 'history'], 46.2076, 6.1334, 2, 'Les Délices (anciennement Institut et musée Voltaire ou Musée Voltaire) est une institution culturelle localisée dans le parc des Délices à Genève (Suisse) et spécialisée dans l\'étude de l\'écrivain français Voltaire.', 'Institut Musee Voltaire Geneve.JPG', 'Les Délices'),
+        // prettier-ignore
+        p('Q3397476', 'Pont du Mont-Blanc', 'monument', ['monuments', 'history', 'photo'], 46.2059, 6.1487, 2, 'Le pont du Mont-Blanc est un pont routier sur le Rhône, situé dans le canton de Genève, en Suisse.', 'Pont du Mont Blanc Geneve.jpg', 'Pont du Mont-Blanc'),
+        // prettier-ignore
+        p('Q3364247', 'Parc des Bastions', 'park', ['nature', 'family'], 46.2, 6.145, 2, 'Le parc des Bastions est un espace public situé au centre de Genève.', 'Parc des Bastions 2007-09-06.jpg', 'Parc des Bastions'),
+        // prettier-ignore
+        p('Q18752218', 'Petit Palais', 'museum', ['museums', 'history'], 46.19773, 6.1509, 2, 'Le Petit Palais de Genève, fondé en 1968 et fermé depuis 1998, est un musée privé abritant une collection d\'œuvres d\'art.', 'Caillebotte-PontdeL\'Europe-Geneva.jpg', 'Petit Palais (Genève)'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('oslo');
+    return {
+      city: {
+        key: 'oslo',
+        name: 'Oslo',
+        aliases: ['oslo'],
+        center: { latitude: 59.9133, longitude: 10.7389 },
+        timezone: 'Europe/Oslo',
+      },
+      places: [
+        // prettier-ignore
+        p('Q644464', 'Citadelle d\'Akershus', 'monument', ['monuments', 'history', 'photo'], 59.9065, 10.7362, 3, 'La citadelle d\'Akershus (Akershus slott og festning en norvégien classique) se situe à Oslo en Norvège, au bord du fjord d\'Oslo et juste à côté de la mairie (rådhus).', 'OSLO-NO-02 05 ubt.jpeg', 'Citadelle d\'Akershus'),
+        // prettier-ignore
+        p('Q844926', 'Musée Munch', 'museum', ['museums', 'art'], 59.90583, 10.75528, 3, 'Le musée Munch est un musée à Oslo (Norvège) consacré au travail et à la vie du peintre Edvard Munch.', 'Musée Munch.jpg', 'Musée Munch'),
+        // prettier-ignore
+        p('Q1063209', 'Cathédrale d\'Oslo', 'church', ['monuments', 'history'], 59.91232, 10.74696, 3, 'La cathédrale d\'Oslo (en norvégien : Oslo domkirke) est l\'église principale et le siège du diocèse luthérien d\'Oslo de l\'Église de Norvège, ainsi que l\'église paroissiale du centre-ville de la capitale. L\'édifice actuel date de la fin du XVIIe siècle.', 'Oslo Cathedral.jpg', 'Cathédrale d\'Oslo'),
+        // prettier-ignore
+        p('Q863932', 'Palais royal d\'Oslo', 'monument', ['monuments', 'history', 'photo'], 59.91691, 10.72757, 3, 'Le palais royal d\'Oslo, construit dans la première moitié du XIXe siècle pour le roi de Suède et de Norvège Charles III Jean, est la résidence officielle du monarque norvégien.', 'Slottet i Oslo 1.jpg', 'Palais royal d\'Oslo'),
+        // prettier-ignore
+        p('Q1132918', 'Musée national', 'museum', ['museums', 'art'], 59.91139, 10.73028, 2, 'Le Musée national – en forme longue Musée national de l\'Art, de l\'Architecture et du Design (en norvégien : Nasjonalmuseet for kunst, arkitektur og design) – est un musée fondé en 2003 et établi à Oslo, en Norvège.', 'Nasjonalmuseet logo.svg', 'Musée national (Oslo)'),
+        // prettier-ignore
+        p('Q941250', 'Musée du Fram', 'museum', ['museums', 'history'], 59.90333, 10.69944, 2, 'Le musée du Fram (norvégien : Frammuseet) est un musée ayant pour sujet les expéditions norvégiennes d\'exploration polaire.', 'Fram Museum in Oslo.JPG', 'Musée du Fram'),
+        // prettier-ignore
+        p('Q961220', 'Musée des navires vikings d\'Oslo', 'museum', ['museums', 'history'], 59.90476, 10.68446, 2, 'Le Musée des navires vikings (en norvégien Vikingskipshuset - La maison du navire viking) se trouve à Bygdøy, une péninsule à l\'ouest de la ville d\'Oslo en Norvège.', 'Vikingskipshuset november 2016.jpg', 'Musée des navires vikings d\'Oslo'),
+        // prettier-ignore
+        p('Q1415972', 'Musée du Kon-Tiki', 'museum', ['museums', 'history'], 59.9035, 10.698, 2, 'Le musée du Kon-Tiki (norvégien : Kon-Tiki Museet) est un musée établi à Bygdøy, dans les environs d\'Oslo en Norvège, au sein d\'une zone abritant également d\'autres musées comme le musée du Fram, le musée folklorique norvégien, le musée des navires vikings…', 'The Kon-Tiki Museum, Oslo.jpg', 'Musée du Kon-Tiki'),
+        // prettier-ignore
+        p('Q937521', 'Musée folklorique norvégien', 'museum', ['museums', 'history'], 59.90691, 10.68596, 2, 'Le musée folklorique norvégien (norvégien : Norsk Folkemuseum) est un musée en plein air présentant l\'habitat traditionnel des différentes régions de la Norvège.', 'Norsk folkemuseum 0.jpg', 'Musée folklorique norvégien'),
+        // prettier-ignore
+        p('Q3330707', 'Galerie nationale d\'Oslo', 'museum', ['museums', 'art'], 59.91614, 10.73754, 2, 'La Galerie nationale (en norvégien : Nasjonalgalleriet) est un musée d\'art, situé à Oslo en Norvège. Elle fait désormais partie depuis 2003 du Musée national de l\'art, de l\'architecture et du design de Norvège.', 'Nasjonalgalleriet oslo.jpg', 'Galerie nationale d\'Oslo'),
+        // prettier-ignore
+        p('Q1552134', 'Cathédrale Saint-Olaf d\'Oslo', 'church', ['monuments', 'history'], 59.91816, 10.74414, 2, 'La cathédrale Saint-Olaf (en norvégien : St. Olav Domkirke) est un édifice religieux catholique de la ville d\'Oslo (Norvège).', 'St. Olav domkirke, Oslo.jpg', 'Cathédrale Saint-Olaf d\'Oslo'),
+        // prettier-ignore
+        p('Q1069938', 'Cimetière de Notre-Sauveur', 'monument', ['monuments', 'history', 'photo'], 59.92111, 10.74444, 2, 'Le cimetière de Notre-Sauveur (Vår Frelsers gravlund) est un cimetière du centre historique d\'Oslo (à l\'époque Christiania), fondé en 1808, après une famine et une épidémie de choléra. Il devient ensuite rapidement le cimetière des notabilités de la ville.', 'VFG SouthernSection01.JPG', 'Cimetière de Notre-Sauveur'),
+        // prettier-ignore
+        p('Q2297840', 'Sognsvann', 'monument', ['monuments', 'history', 'photo'], 59.9752, 10.7278, 2, 'Sognsvann est un lac au nord d\'Oslo, en Norvège. Sa circonférence est de 3,3 km.', 'Sognsvann.jpg', 'Sognsvann'),
+        // prettier-ignore
+        p('Q745748', 'Synagogue d\'Oslo', 'church', ['monuments', 'history'], 59.92581, 10.74329, 2, 'La constitution norvégienne a interdit aux Juifs de s\'établir en Norvège jusqu\'en 1851, quand ce bannissement fut levé sous l\'impulsion du poète national norvégien Henrik Wergeland.', 'Synagogue Oslo.jpg', 'Synagogue d\'Oslo'),
+        // prettier-ignore
+        p('Q761048', 'Musée d\'Art contemporain Astrup-Fearnley', 'museum', ['museums', 'art'], 59.90694, 10.72167, 2, 'Le musée d\'art contemporain Astrup Fearnley (en norvégien : Astrup Fearnley Museet for Moderne Kunst) est un musée privé d\'art contemporain situé à Oslo, en Norvège, fondé et ouvert au public en 1993 et installé depuis 2012 dans un nouveau bâtiment dû à…', 'Astrup Fearnley 009.JPG', 'Musée d\'Art contemporain Astrup-Fearnley'),
+        // prettier-ignore
+        p('Q1334270', 'Musée de la marine', 'museum', ['museums', 'history'], 59.9025, 10.6985, 2, 'Le musée norvégien de la marine (norvégien : Norsk Maritimt Museum), connu précédemment sous le nom de Norsk Sjøfartsmuseum, fondé en 1914, se situe sur la péninsule de Bygdøy à Oslo, en Norvège, au sein d\'une zone abritant également d\'autres musées comme…', 'Norwegian Maritime Museum oslo main-entrance.jpg', 'Musée de la marine (Norvège)'),
+        // prettier-ignore
+        p('Q4584729', 'Lutvann', 'monument', ['monuments', 'history', 'photo'], 59.9125, 10.87722, 2, 'Le Lutvann est un lac situé dans la zone de loisirs d\'Østmarka à Oslo, en Norvège. Il couvre une superficie de 0,39 km2, à 205 m d\'altitude.', 'Lutvann.jpg', 'Lutvann'),
+        // prettier-ignore
+        p('Q1477794', 'Abbaye de Hovedøya', 'church', ['monuments', 'history'], 59.89611, 10.72806, 2, 'L\'abbaye de Hovedøya est une ancienne abbaye cistercienne norvégienne, dont il ne reste que les fondations et quelques ruines dans le cadre charmant de l\'île homonyme. Hovedøya est l\'une des îles du fjord d\'Oslo et la plus proche de la capitale norvégienne.', 'Hovedoya monastery.jpg', 'Abbaye de Hovedøya'),
+        // prettier-ignore
+        p('Q3133285', 'Youngstorget', 'monument', ['monuments', 'history', 'photo'], 59.91494, 10.74883, 2, 'Youngstorget est une place d\'Oslo (Norvège). Elle concentre les sièges du Parti travailliste norvégien, du Parti libéral et du syndicat LO. Le fond de la place est barré par l\'ancien poste de police et des commerces au dessous.', 'Youngstorget panorama.jpg', 'Youngstorget'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('helsinki');
+    return {
+      city: {
+        key: 'helsinki',
+        name: 'Helsinki',
+        aliases: ['helsinki', 'helsingfors'],
+        center: { latitude: 60.1708, longitude: 24.9375 },
+        timezone: 'Europe/Helsinki',
+      },
+      places: [
+        // prettier-ignore
+        p('Q1292442', 'Suomenlinna', 'monument', ['monuments', 'history', 'photo'], 60.14361, 24.98444, 3, 'Le Suomenlinna (en finnois), ou Sveaborg (en suédois), ou Viapori (ancien nom finnois) est une forteresse maritime habitée, construite sur huit îles d\'Helsinki, capitale de la Finlande. Elle est classée sur la liste du patrimoine mondial par l\'UNESCO.', 'Suomenlinna.jpg', 'Suomenlinna'),
+        // prettier-ignore
+        p('Q738015', 'Cathédrale luthérienne d\'Helsinki', 'church', ['monuments', 'history'], 60.17042, 24.95244, 3, 'La cathédrale d\'Helsinki (Helsingin tuomiokirkko en finnois et Helsingfors domkyrka en suédois) est une cathédrale de l\'Église évangélique-luthérienne de Finlande située au centre d\'Helsinki, la capitale finlandaise.', 'Helsinki July 2013-27a.jpg', 'Cathédrale luthérienne d\'Helsinki'),
+        // prettier-ignore
+        p('Q332219', 'Stade olympique d\'Helsinki', 'monument', ['sport', 'monuments'], 60.18694, 24.92722, 3, 'Le stade olympique d\'Helsinki (en finnois et en suédois : Olympiastadion) situé dans le quartier de Töölö, à environ 2 km du centre-ville d\'Helsinki est le plus grand stade en Finlande. C\'est le stade principal des Jeux olympiques d\'été de 1952.', 'Olympiastadion 2 2020-08-12.jpg', 'Stade olympique d\'Helsinki'),
+        // prettier-ignore
+        p('Q754507', 'Musée d\'Art Ateneum', 'museum', ['museums', 'art'], 60.17, 24.94417, 3, 'Le musée d\'Art Ateneum (finnois : Ateneumin taidemuseo) est un des principaux musées d\'art de Finlande, situé au centre de Helsinki sur la place de la Gare centrale. Il conserve la plus grande collection d\'art classique de Finlande.', 'Ateneumin taidemuseo, Helsinki.jpg', 'Musée d\'Art Ateneum'),
+        // prettier-ignore
+        p('Q1418136', 'Musée national de Finlande', 'museum', ['museums', 'history'], 60.175, 24.93194, 2, 'Le musée national de Finlande (en finnois : Kansallismuseo, en suédois : Nationalmuseum) est un musée présentant l\'histoire et la culture de la Finlande, des temps préhistoriques à nos jours en exposant des objets et en mettant en perspective l\'histoire…', 'Kansallismuseo Helsinki.jpg', 'Musée national de Finlande'),
+        // prettier-ignore
+        p('Q1329554', 'Place du Sénat', 'monument', ['monuments', 'history', 'photo'], 60.16944, 24.9525, 2, 'La place du Sénat (en finnois Senaatintori, en suédois Senatstorget) est une place carrée au centre d\'Helsinki, en Finlande. Elle présente la particularité de réunir les fonctions politique, religieuse, scientifique et commerciale.', null, 'Place du Sénat (Helsinki)'),
+        // prettier-ignore
+        p('Q1132809', 'Église Temppeliaukio d\'Helsinki', 'church', ['monuments', 'history'], 60.17306, 24.92528, 2, 'L’église Temppeliaukio (finnois : Temppeliaukion kirkko), située à l\'est du Cimetière de Hietaniemi, est une église moderne en pierre et béton armé, située dans le quartier Etu-Töölö d\'Helsinki, la capitale finlandaise.', 'Temppeliaukio Church.jpg', 'Église Temppeliaukio d\'Helsinki'),
+        // prettier-ignore
+        p('Q1355001', 'Cathédrale Ouspenski', 'church', ['monuments', 'history'], 60.1685, 24.9602, 2, 'La cathédrale de la Dormition, cathédrale de l\'Assomption, cathédrale Ouspensky ou cathédrale Ouspenski, est la cathédrale du diocèse orthodoxe de la capitale finlandaise Helsinki au sein de l\'Église orthodoxe de Finlande.', 'Uspenski Cathedral Helsinki.jpg', 'Cathédrale Ouspenski'),
+        // prettier-ignore
+        p('Q1633361', 'Kiasma', 'museum', ['museums', 'art'], 60.17167, 24.93694, 2, 'Le musée d\'art contemporain Kiasma (en finnois : Nykytaiteen museo Kiasma) est un musée d\'art contemporain situé dans le quartier de Kluuvi d\'Helsinki, Finlande.', 'Kiasma 2.jpg', 'Kiasma'),
+        // prettier-ignore
+        p('Q108560166', 'Théâtre national de Finlande', 'monument', ['localCulture', 'monuments'], 60.1809, 24.94449, 2, 'Le Théâtre national de Finlande (en finnois : Suomen Kansallisteatteri), créé en 1872, est situé sur la place de la Gare d\'Helsinki. C\'est le plus ancien théâtre en langue finnoise.', 'Teatro Nacional de Finlandia, Helsinki, Finlandia, 2012-08-14, DD 02.JPG', 'Théâtre national de Finlande'),
+        // prettier-ignore
+        p('Q31204', 'Cathédrale Saint-Henri d\'Helsinki', 'church', ['monuments', 'history'], 60.15917, 24.95417, 2, 'Cette cathédrale Saint-Henri (en finnois : Pyhän Henrikin katedraali) est la cathédrale catholique d\'Helsinki en Finlande. Située dans le quartier d\'Ullanlinna, elle est dédiée à saint Henri, évêque d\'Uppsala.', 'Saint Henry\'s Cathedral (Helsinki) - DSC04328.JPG', 'Cathédrale Saint-Henri d\'Helsinki'),
+        // prettier-ignore
+        p('Q608346', 'Palais présidentiel', 'monument', ['monuments', 'history', 'photo'], 60.16833, 24.95625, 2, 'Le palais présidentiel d\'Helsinki (en finnois : Presidentinlinna, en suédois : Presidentens slott), est l\'une des résidences officielles du président de la République de Finlande, située à Helsinki.', 'The Presidential Palace, Helsinki, Finland 01.jpg', 'Palais présidentiel (Helsinki)'),
+        // prettier-ignore
+        p('Q2972543', 'Cimetière de Hietaniemi', 'monument', ['monuments', 'history', 'photo'], 60.1694, 24.91778, 2, 'Le cimetière de Hietaniemi (en finnois : Hietaniemen hautausmaa, en suédois : Sandudds begravningsplats) est situé principalement dans la pésinsule de Hietaniemi dans la section de Lapinlahti sauf sa partie septentrionale qui est située dans Etu-Töölö à…', 'Hietaniemen hautausmaa ilmasta.jpg', 'Cimetière de Hietaniemi'),
+        // prettier-ignore
+        p('Q1635596', 'Linnanmäki', 'experience', ['family', 'water'], 60.18833, 24.94028, 2, 'Linnanmäki est un parc d\'attractions situé dans le quartier d\'Alppiharju à Helsinki, en Finlande.', 'Logo Linnanmäki.png', 'Linnanmäki'),
+        // prettier-ignore
+        p('Q1418002', 'Opéra national de Finlande', 'monument', ['localCulture', 'monuments'], 60.18167, 24.92972, 2, 'L\'Opéra national de Finlande (en finnois : Suomen kansallisooppera, en suédois : Finlands nationalopera), situé dans le quartier de Taka-Töölö à Helsinki, au bord de la baie de Töölö est le principal opéra de Finlande.', 'Kansallisooppera ilmasta.JPG', 'Opéra national de Finlande'),
+        // prettier-ignore
+        p('Q1418116', 'Musée de l\'architecture finlandaise', 'museum', ['museums', 'history'], 60.16317, 24.9475, 2, 'Le Musée de l\'architecture finlandaise (en finnois : Suomen rakennustaiteen museo) est un musée d\'Helsinki consacré à l\'architecture.', 'Kasarmikatu 24 Helsinki.jpg', 'Musée de l\'architecture finlandaise'),
+        // prettier-ignore
+        p('Q2981697', 'Église du Kallio', 'church', ['monuments', 'history'], 60.18423, 24.94933, 2, 'L’église du Kallio (en finnois : Kallion kirkko) est une église en granit gris construite de 1908 à 1912 dans le quartier du Kallio à Helsinki.', 'Kallio church, Helsinki 2004-06.jpg', 'Église du Kallio'),
+        // prettier-ignore
+        p('Q926046', 'Théâtre suédois', 'monument', ['localCulture', 'monuments'], 60.16738, 24.9437, 2, 'Le Théâtre suédois (en suédois : Svenska Teatern, en finnois : Ruotsalainen Teatteri), est un théâtre de langue suédoise situé sur Erottaja et Pohjoisesplanadi à Helsinki en Finlande.', 'Svenska Teatern.jpg', 'Théâtre suédois'),
+        // prettier-ignore
+        p('Q220045', 'Parc zoologique de Korkeasaari', 'experience', ['family', 'nature'], 60.17453, 24.98434, 2, 'Le parc zoologique de Korkeasaari (finnois : Korkeasaaren eläintarha) est un parc zoologique situé dans l\'île de Korkeasaari à Helsinki en Finlande.', 'Observation Tower Helsinki Zoo.jpg', 'Parc zoologique de Korkeasaari'),
+        // prettier-ignore
+        p('Q1698940', 'Église Saint-Jean d\'Helsinki', 'church', ['monuments', 'history'], 60.16181, 24.94472, 2, 'L\'église Saint-Jean (finnois: Johanneksenkirkko, suédois: Johanneskyrkan) à Helsinki, Finlande est une église luthérienne dessinée par l\'architecte suédois Adolf Melander dans un style néogothique.', 'Johanneksenkirkko (Helsinki) St. John\'s Church (Helsinki) 01.jpg', 'Église Saint-Jean d\'Helsinki'),
+        // prettier-ignore
+        p('Q1393952', 'Musée Sinebrychoff', 'museum', ['museums', 'art'], 60.1625, 24.9325, 2, 'Le musée Sinebrychoff (en finnois : Sinebrychoffin taidemuseo) est situé sur Bulevardi dans le quartier Punavuori à Helsinki. C\'est le seul musée contemporain exposant de l\'art européen ancien. Il est l\'une des composantes de la Galerie nationale de Finlande.', 'Sinebrychoffin taidemuseo.jpg', 'Musée Sinebrychoff'),
+        // prettier-ignore
+        p('Q7797830', 'Statue des Trois Forgerons', 'monument', ['monuments', 'history', 'photo'], 60.16868, 24.9411, 2, 'La Statue des Trois Forgerons (en finnois : Kolmen sepän patsas) ou les trois forgerons (en finnois : Kolme seppää) est une statue érigée dans le quartier de Kluuvi au centre-ville d\'Helsinki en Finlande.', 'Kolmen sepän patsas.JPG', 'Statue des Trois Forgerons'),
+        // prettier-ignore
+        p('Q1530985', 'Théâtre d\'Alexandre', 'monument', ['localCulture', 'monuments'], 60.16333, 24.93306, 2, 'Le théâtre d\'Alexandre (en finnois : Aleksanterin teatteri, en suédois : Alexandersteatern) est un théâtre construit en 1876 dans le quartier de Kamppi à Helsinki en Finlande.', 'Alexander Theater.JPG', 'Théâtre d\'Alexandre'),
+        // prettier-ignore
+        p('Q283140', 'Musée de la Guerre', 'museum', ['museums', 'history'], 60.1459, 24.9893, 2, 'Le musée de la Guerre (en finnois : Sotamuseo) est un musée, situé dans le quartier de Kruununhaka, à Helsinki, en Finlande, dédié aux forces armées finlandaises et à l\'histoire militaire de la Finlande.', 'Maneesi2013.JPG', 'Musée de la Guerre (Helsinki)'),
+        // prettier-ignore
+        p('Q3129969', 'Palais du Conseil d\'État', 'monument', ['monuments', 'history', 'photo'], 60.1694, 24.95444, 2, 'Le Palais du gouvernement (finnois : Valtioneuvoston linna, suédois : Statsrådsborgen) situé place du Sénat à Helsinki, est le bâtiment hébergeant le gouvernement finlandais.', 'Valtioneuvoston linna 2.jpg', 'Palais du Conseil d\'État'),
+        // prettier-ignore
+        p('Q644390', 'Grand magasin Stockmann', 'shopping', ['shopping'], 60.16833, 24.94222, 2, 'Le Grand magasin Stockmann (en finnois : Stockmannin Helsingin keskustan tavaratalo) est situé dans la zone délimitée par Mannerheimintie, Aleksanterinkatu, Keskuskatu et Pohjoisesplanadi, dans le quartier Kluuvi d\'Helsinki, en Finlande.', 'Stockmann, Helsinki 2013.jpg', 'Grand magasin Stockmann'),
+        // prettier-ignore
+        p('Q4349514', 'Musée d\'Art moderne d\'Espoo', 'museum', ['museums', 'art'], 60.17861, 24.79417, 2, 'Le Musée d\'art moderne d\'Espoo (finnois : Espoon modernin taiteen museo, sigle Emma) est un musée d\'art moderne situé à Espoo en Finlande.', 'EMMA from outside.jpg', 'Musée d\'Art moderne d\'Espoo'),
+        // prettier-ignore
+        p('Q2031357', 'Musée municipal d’Helsinki', 'museum', ['museums', 'history'], 60.16869, 24.95197, 2, 'Le musée municipal d’Helsinki (en finnois : Helsingin kaupunginmuseo) est un musée d\'histoire situé à Helsinki. Le musée présente l\'histoire de la ville d’Helsinki.', 'Sofiankatu 4 Helsinki.jpg', 'Musée municipal d’Helsinki'),
+        // prettier-ignore
+        p('Q3041034', 'Parc central d\'Helsinki', 'park', ['nature', 'family'], 60.22306, 24.91917, 2, 'Le parc central d\'Helsinki (en finnois : Helsingin keskuspuisto, en suédois : Helsingfors centralpark) est le plus grand parc de la ville d’Helsinki. Le Parc a une superficie d\'environ 700 hectares.', 'Keskuspuisto.jpg', 'Parc central d\'Helsinki'),
+        // prettier-ignore
+        p('Q3130332', 'Place de la gare centrale d\'Helsinki', 'monument', ['monuments', 'history', 'photo'], 60.17111, 24.94389, 2, 'La place de la gare centrale d\'Helsinki (en finnois : Rautatientori, en suédois : Järnvägstorget) est une place située au centre d\'Helsinki, à côté de la gare centrale d\'Helsinki.', null, 'Place de la gare centrale d\'Helsinki'),
+      ],
+    };
+  })(),
+  (() => {
+    const p = wikiPlaceFactory('warsaw');
+    return {
+      city: {
+        key: 'warsaw',
+        name: 'Varsovie',
+        aliases: ['varsovie', 'warsaw', 'warszawa'],
+        center: { latitude: 52.2323, longitude: 21.0084 },
+        timezone: 'Europe/Warsaw',
+      },
+      places: [
+        // prettier-ignore
+        p('Q179693', 'Stade national de Varsovie', 'monument', ['sport', 'monuments'], 52.23944, 21.04556, 3, 'Le stade national de Varsovie (en polonais : Stadion Narodowy), connu également sous le nom de PGE Narodowy pour des raisons de parrainage, est le plus grand stade polonais multi-usages.', 'SNVarsovieLogo.png', 'Stade national de Varsovie'),
+        // prettier-ignore
+        p('Q167566', 'Palais de la culture et de la science', 'monument', ['monuments', 'history', 'photo'], 52.23167, 21.00639, 3, 'À Varsovie, le Palais de la culture et de la science (en polonais : Pałac Kultury i Nauki, abrégé en PKiN) est un gratte-ciel stalinien édifié dans le Śródmieście entre 1952 et 1955.', 'Warszawa Pałac Kultury i Nauki 2009.jpg', 'Palais de la culture et de la science (Varsovie)'),
+        // prettier-ignore
+        p('Q756098', 'Palais royal de Varsovie', 'monument', ['monuments', 'history', 'photo'], 52.24778, 21.01417, 3, 'Le palais royal de Varsovie (en polonais : Zamek Królewski w Warszawie) était la résidence officielle des rois de Pologne à Varsovie. Détruit en 1944, il a été reconstruit pendant les années 1970.', 'Warsaw Royal Castle01.jpg', 'Palais royal de Varsovie'),
+        // prettier-ignore
+        p('Q1139084', 'Vieille Ville', 'neighborhood', ['photo', 'shopping'], 52.24972, 21.01222, 3, 'La Vieille Ville (polonais : Stare Miasto) est le plus vieux quartier historique de Varsovie dont il est le centre historique. Il est limité par les rues : Wybrzeże Gdańskie, Grodzka, Mostowa et Podwale.', 'Plac Zamkowy w Warszawie widziany z wieży kościoła św. Anny.JPG', 'Vieille Ville (Varsovie)'),
+        // prettier-ignore
+        p('Q153306', 'Musée national de Varsovie', 'museum', ['museums', 'history'], 52.23167, 21.02472, 3, 'Le musée national de Varsovie (en polonais : Muzeum Narodowe w Warszawie), abrégé officiellement MNW, est un musée national à Varsovie, l\'un des plus grands musées en Pologne et le plus grand dans la capitale.', 'Facade NMW 04.jpg', 'Musée national de Varsovie'),
+        // prettier-ignore
+        p('Q958585', 'Colonne de Sigismond', 'monument', ['monuments', 'history', 'photo'], 52.24725, 21.01339, 2, 'La colonne de Sigismund (en polonais: Kolumna Zygmunta), est un monument de Varsovie, situé sur la Plac Zamkowy (place du palais royal), dans la vieille ville.', 'Kolumna Zygmunta III Wazy 2020.jpg', 'Colonne de Sigismond (Varsovie)'),
+        // prettier-ignore
+        p('Q429069', 'Musée de l\'Histoire des Juifs polonais', 'museum', ['museums', 'history'], 52.24944, 20.99306, 2, 'Le musée de l\'Histoire des Juifs polonais (en polonais : Muzeum Historii Żydów Polskich) est construit sur le site symbolique du ghetto de Varsovie. La première pierre du bâtiment en pierre et verre a été posée en 2007.', 'Muzeum Historii Żydów Polskich.png', 'Musée de l\'Histoire des Juifs polonais'),
+        // prettier-ignore
+        p('Q345276', 'Palais Łazienki', 'monument', ['monuments', 'history', 'photo'], 52.21512, 21.03582, 2, 'Le palais Łazienki (polonais : Pałac Łazienkowski, ou Pałac na Wyspie, ou Pałac na Wodzie) est un palais situé à Varsovie en Pologne, plus précisément dans le parc Łazienki (arrondissement de Śródmieście).', 'Warszawa - Pałac Łazienkowski (13).jpg', 'Palais Łazienki'),
+        // prettier-ignore
+        p('Q608932', 'Palais Koniecpolski', 'monument', ['monuments', 'history', 'photo'], 52.24278, 21.01583, 2, 'Le palais présidentiel de Varsovie (en polonais : Pałac Prezydencki w Warszawie), situé rue du Faubourg-de-Cracovie dans le centre-ville de Varsovie, est le siège et la résidence officielle du président de la république de Pologne depuis 1994.', 'Warszawa Pałac Prezydencki 2011.jpg', 'Palais Koniecpolski'),
+        // prettier-ignore
+        p('Q28320872', 'Varso Tower', 'monument', ['monuments', 'history', 'photo'], 52.22863, 20.99918, 2, 'La Varso Tower est un gratte-ciel à Varsovie, le plus haut de l\'Union européenne, avec 310 m de hauteur. La tour est dessinée par le cabinet Foster and Partners et construite par l\'entreprise HB Reavis.', '09-05-2022 Warszawa Varso od strony Śródmieścia.jpg', 'Varso Tower'),
+        // prettier-ignore
+        p('Q645474', 'Palais du Belvédère', 'viewpoint', ['viewpoints', 'photo'], 52.21306, 21.02778, 2, 'Le palais du Belvédère est un palais de style néoclassique, situé à Varsovie, la capitale de la Pologne, à quelques kilomètres au sud du Palais royal.', 'Belweder (2).JPG', 'Palais du Belvédère (Varsovie)'),
+        // prettier-ignore
+        p('Q1393493', 'Palais de Saxe', 'monument', ['monuments', 'history', 'photo'], 52.24111, 21.01139, 2, 'Le palais de Saxe était l\'un des bâtiments les plus emblématiques du Varsovie de l\'avant-guerre, situé sur la place Piłsudski. Il a été détruit en 1944, le seul vestige restant étant la tombe du Soldat inconnu. Sa reconstruction est prévue pour 2030.', 'Obel2.jpg', 'Palais de Saxe'),
+        // prettier-ignore
+        p('Q1049868', 'Warsaw Trade Tower', 'monument', ['monuments', 'history', 'photo'], 52.23556, 20.98306, 2, 'Le Warsaw Trade Tower est un gratte-ciel situé à Varsovie en Pologne. Il abrite le siège polonais de l\'assureur français Axa. Les architectes sont l\'agence américaine RTKL et l\'agence polonaise Hermanowicz.', 'Warszawa foto br8.jpg', 'Warsaw Trade Tower'),
+        // prettier-ignore
+        p('Q168886', 'Cimetière de Powązki', 'monument', ['monuments', 'history', 'photo'], 52.2508, 20.9706, 2, 'Le cimetière de Powązki (en polonais : Cmentarz Powązkowski, dit Stare Powązki, ‘Vieux Powązki‘) est un cimetière à Varsovie, situé au 14 rue Powązkowska.', 'Brama św. Honoraty Cmentarz Powązkowski w Warszawie 2019.jpg', 'Cimetière de Powązki'),
+        // prettier-ignore
+        p('Q429007', 'Monument aux héros du ghetto', 'monument', ['monuments', 'history', 'photo'], 52.24972, 20.99389, 2, 'Le monument aux héros du ghetto, également appelé en français mais de façon imprécise mémorial du ghetto de Varsovie, est un monument du centre-ville de Varsovie, la capitale polonaise.', 'Monument to the Ghetto Heroes, Warsaw.JPG', 'Monument aux héros du ghetto'),
+        // prettier-ignore
+        p('Q1440735', 'Église Sainte-Croix de Varsovie', 'church', ['monuments', 'history'], 52.23861, 21.01667, 2, 'L\'église Sainte-Croix (en polonais : kościół Świętego Krzyża) est une église catholique dans le centre (Śródmieście ) de Varsovie.', 'Church of Holy Cross in Warsaw.PNG', 'Église Sainte-Croix de Varsovie'),
+        // prettier-ignore
+        p('Q574328', 'Musée de l\'Insurrection de Varsovie', 'museum', ['museums', 'history'], 52.23222, 20.98083, 2, 'Le musée de l’Insurrection de Varsovie (en polonais Muzeum Powstania Warszawskiego) est un musée consacré à l’insurrection de Varsovie de 1944.', 'Musée de l\'Insurrection de Varsovie.svg', 'Musée de l\'Insurrection de Varsovie'),
+        // prettier-ignore
+        p('Q1756534', 'Château d\'Ujazdów', 'monument', ['monuments', 'history', 'photo'], 52.21944, 21.03083, 2, 'Le château d\'Ujazdów (en polonais : Zamek Ujazdowski) est un édifice historique situé à Varsovie, capitale de la Pologne.', 'Zamek Ujazdowski w Warszawie 2021.jpg', 'Château d\'Ujazdów'),
+        // prettier-ignore
+        p('Q3692546', 'Musée Frédéric-Chopin', 'museum', ['museums', 'history'], 52.23665, 21.02296, 2, 'Le musée Frédéric-Chopin (en polonais : Muzeum Fryderyka Chopina) ou simplement le musée Chopin est un musée biographique situé à Varsovie. Créé en 1954, il est consacré au compositeur et pianiste romantique Frédéric Chopin.', 'Chopin Museum in Warsaw 03.JPG', 'Musée Frédéric-Chopin'),
+        // prettier-ignore
+        p('Q156555', 'Palais Staszic', 'monument', ['monuments', 'history', 'photo'], 52.2375, 21.01806, 2, 'Le palais Staszic (en polonais : Pałac Staszica, IPA : [pawat͡s staʂit͡sa]) est un édifice situé au 72 rue Nowy Świat, dans l\'arrondissement de Śródmieście à Varsovie. C\'est le siège de l\'Académie polonaise des sciences.', 'Staszic Palace (22226p).jpg', 'Palais Staszic'),
+        // prettier-ignore
+        p('Q1095476', 'Palais de Kazimierz', 'monument', ['monuments', 'history', 'photo'], 52.24056, 21.02028, 2, 'Le palais de Kazimierz (en polonais : Pałac Kazimierzowski) est un édifice historique situé à Varsovie en Pologne. Construit à l\'origine au XVIIe siècle, il est reconstruit entre 1945 et 1954.', 'Kazimierz Palace.JPG', 'Palais de Kazimierz'),
+        // prettier-ignore
+        p('Q497026', 'Cathédrale Saint-Florian de Varsovie', 'church', ['monuments', 'history'], 52.25167, 21.0306, 2, 'La cathédrale Saint-Florian ou plus précisément cathédrale Saint-Michel-Archange-et-Saint-Florian est l’église cathédrale du diocèse de Varsovie-Praga, située Ulica Floriańska (n° 3), dans l\'arrondissement Praga-Północ de Varsovie.', 'Bazylika katedralna św. Michała Archanioła i św. Floriana Męczennika w Warszawie 2022.jpg', 'Cathédrale Saint-Florian de Varsovie'),
+        // prettier-ignore
+        p('Q693608', 'Musée de l\'Armée polonaise', 'museum', ['museums', 'history'], 52.2323, 21.02567, 2, 'Le musée de l\'Armée polonaise de Varsovie (en polonais Muzeum Wojska Polskiego w Warszawie) est un musée consacré à l\'histoire militaire de la Pologne.', 'Zbroje husarskie.JPG', 'Musée de l\'Armée polonaise'),
+        // prettier-ignore
+        p('Q220261', 'Parc zoologique de Varsovie', 'experience', ['family', 'nature'], 52.25778, 21.02222, 2, 'Le jardin zoologique de Varsovie (polonais : Ogród Zoologiczny w Warszawie) est le zoo de la ville de Varsovie en Pologne. Il héberge près de 4000 animaux issus de 530 espèces différentes.', 'ZOO-logoWarsaw.JPG', 'Parc zoologique de Varsovie'),
+        // prettier-ignore
+        p('Q206212', 'Citadelle de Varsovie', 'museum', ['museums', 'history'], 52.265, 21, 2, 'La citadelle de Varsovie est la première partie (chronologiquement) de la forteresse de Varsovie, l\'un des complexes d\'architecture défensive les plus imposants et les mieux conservés en Pologne.', 'Warszawa Cytadela (dron2).jpg', 'Citadelle de Varsovie'),
+        // prettier-ignore
+        p('Q1956218', 'Musée d\'Art moderne de Varsovie', 'museum', ['museums', 'art'], 52.23319, 21.00883, 2, 'Le Musée d’Art moderne de Varsovie (ou MSN pour Muzeum Sztuki Nowoczesnej) est créé en 2005 et ouvre en 2008.', 'Museum of Modern Art in Warsaw logo.svg', 'Musée d\'Art moderne de Varsovie'),
+        // prettier-ignore
+        p('Q2915221', 'Synagogue Nożyk', 'church', ['monuments', 'history'], 52.23611, 21.00111, 2, 'La synagogue Nożyk (en polonais : Synagoga Nożyków) de Varsovie, située 6, rue Twarda, est la seule synagogue de Pologne actuellement en activité qui ait survécu à la Seconde Guerre mondiale.', 'Synagoga Nożyków w Warszawie 2020.jpg', 'Synagogue Nożyk'),
+        // prettier-ignore
+        p('Q4569133', 'Église de l\'Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph de Varsovie', 'church', ['monuments', 'history'], 52.24333, 21.01556, 2, 'L’église de l’Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph (appelée en polonais Kościół Wizytek) est une église carmelite située Ulica Krakowskie Przedmieście nos 52/54, arrondissement de Śródmieście, à Varsovie en Pologne.', 'Kościół pokarmelicki Warszawa 2016.JPG', 'Église de l\'Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph de Varsovie'),
+        // prettier-ignore
+        p('Q2118294', 'Avenue de Jérusalem', 'neighborhood', ['photo', 'shopping'], 52.23, 21.01167, 2, 'Aleje Jerozolimskie est une avenue de l\'arrondissement de Śródmieście à Varsovie.', 'Aleje Jerozolimskie w Warszawie 2015.JPG', 'Avenue de Jérusalem'),
+        // prettier-ignore
+        p('Q1801296', 'Église de la Visitation-de-la-Bienheureuse-Vierge-Marie de Varsovie', 'church', ['monuments', 'history'], 52.25417, 21.00917, 2, 'L\'église de la Visitation-de-la-Bienheureuse-Vierge-Marie (en polonais Kościół Nawiedzenia Najświętszej Marii Panny) est une église catholique située ulica Przyrynek à Nowe Miasto, arrondissement de Śródmieście, à Varsovie.', 'Kościół Nawiedzenia Najświętszej Marii Panny w Warszawie 2017.jpg', 'Église de la Visitation-de-la-Bienheureuse-Vierge-Marie de Varsovie'),
+      ],
+    };
+  })(),
+  (() => {
     const p = wikiPlaceFactory('pisa');
     return {
       city: {

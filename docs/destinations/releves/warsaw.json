@@ -1,0 +1,1084 @@
+{
+ "key": "warsaw",
+ "name": "Varsovie",
+ "aliases": [
+  "varsovie",
+  "warsaw",
+  "warszawa"
+ ],
+ "tz": "Europe/Warsaw",
+ "center": [
+  52.2323,
+  21.0084
+ ],
+ "wikidata": "Q270",
+ "radiusKm": 8,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q179693",
+   "name": "Stade national de Varsovie",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 52.23944,
+   "lon": 21.04556,
+   "langs": 51,
+   "stars": 3,
+   "type": "stade polonais multi-usages | stade national de varsovie",
+   "wikidataDescription": "stade polonais multi-usages à Varsovie",
+   "frwiki": "Stade national de Varsovie",
+   "image": "SNVarsovieLogo.png",
+   "description": "Le stade national de Varsovie (en polonais : Stadion Narodowy), connu également sous le nom de PGE Narodowy pour des raisons de parrainage, est le plus grand stade polonais multi-usages.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q167566",
+   "name": "Palais de la culture et de la science",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.23167,
+   "lon": 21.00639,
+   "langs": 49,
+   "stars": 3,
+   "type": "gratte-ciel | palais de la culture et de la science",
+   "wikidataDescription": "Gratte-ciel (Varsovie)",
+   "frwiki": "Palais de la culture et de la science (Varsovie)",
+   "image": "Warszawa Pałac Kultury i Nauki 2009.jpg",
+   "description": "À Varsovie, le Palais de la culture et de la science (en polonais : Pałac Kultury i Nauki, abrégé en PKiN) est un gratte-ciel stalinien édifié dans le Śródmieście entre 1952 et 1955.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q756098",
+   "name": "Palais royal de Varsovie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24778,
+   "lon": 21.01417,
+   "langs": 40,
+   "stars": 3,
+   "type": "palais | palais royal de varsovie",
+   "wikidataDescription": "palais en Pologne",
+   "frwiki": "Palais royal de Varsovie",
+   "image": "Warsaw Royal Castle01.jpg",
+   "description": "Le palais royal de Varsovie (en polonais : Zamek Królewski w Warszawie) était la résidence officielle des rois de Pologne à Varsovie. Détruit en 1944, il a été reconstruit pendant les années 1970.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1139084",
+   "name": "Vieille Ville",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 52.24972,
+   "lon": 21.01222,
+   "langs": 36,
+   "stars": 3,
+   "type": "quartier du centre de varsovie | vieille ville",
+   "wikidataDescription": "quartier du centre de Varsovie",
+   "frwiki": "Vieille Ville (Varsovie)",
+   "image": "Plac Zamkowy w Warszawie widziany z wieży kościoła św. Anny.JPG",
+   "description": "La Vieille Ville (polonais : Stare Miasto) est le plus vieux quartier historique de Varsovie dont il est le centre historique. Il est limité par les rues : Wybrzeże Gdańskie, Grodzka, Mostowa et Podwale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q153306",
+   "name": "Musée national de Varsovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.23167,
+   "lon": 21.02472,
+   "langs": 35,
+   "stars": 3,
+   "type": "musée | musée national de varsovie",
+   "wikidataDescription": "musée en Pologne",
+   "frwiki": "Musée national de Varsovie",
+   "image": "Facade NMW 04.jpg",
+   "description": "Le musée national de Varsovie (en polonais : Muzeum Narodowe w Warszawie), abrégé officiellement MNW, est un musée national à Varsovie, l'un des plus grands musées en Pologne et le plus grand dans la capitale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q958585",
+   "name": "Colonne de Sigismond",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24725,
+   "lon": 21.01339,
+   "langs": 27,
+   "stars": 2,
+   "type": "monument | colonne de sigismond",
+   "wikidataDescription": "monument à Varsovie",
+   "frwiki": "Colonne de Sigismond (Varsovie)",
+   "image": "Kolumna Zygmunta III Wazy 2020.jpg",
+   "description": "La colonne de Sigismund (en polonais: Kolumna Zygmunta), est un monument de Varsovie, situé sur la Plac Zamkowy (place du palais royal), dans la vieille ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q429069",
+   "name": "Musée de l'Histoire des Juifs polonais",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.24944,
+   "lon": 20.99306,
+   "langs": 26,
+   "stars": 2,
+   "type": "musée fondé | musée de l'histoire des juifs polonais",
+   "wikidataDescription": "musée fondé en 2005 à Varsovie",
+   "frwiki": "Musée de l'Histoire des Juifs polonais",
+   "image": "Muzeum Historii Żydów Polskich.png",
+   "description": "Le musée de l'Histoire des Juifs polonais (en polonais : Muzeum Historii Żydów Polskich) est construit sur le site symbolique du ghetto de Varsovie. La première pierre du bâtiment en pierre et verre a été posée en 2007.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q345276",
+   "name": "Palais Łazienki",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.21512,
+   "lon": 21.03582,
+   "langs": 26,
+   "stars": 2,
+   "type": "palais | palais łazienki",
+   "wikidataDescription": "palais à Varsovie, Pologne",
+   "frwiki": "Palais Łazienki",
+   "image": "Warszawa - Pałac Łazienkowski (13).jpg",
+   "description": "Le palais Łazienki (polonais : Pałac Łazienkowski, ou Pałac na Wyspie, ou Pałac na Wodzie) est un palais situé à Varsovie en Pologne, plus précisément dans le parc Łazienki (arrondissement de Śródmieście).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q608932",
+   "name": "Palais Koniecpolski",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24278,
+   "lon": 21.01583,
+   "langs": 24,
+   "stars": 2,
+   "type": "résidence officielle du président de la pologne | palais koniecpolski",
+   "wikidataDescription": "résidence officielle du président de la Pologne",
+   "frwiki": "Palais Koniecpolski",
+   "image": "Warszawa Pałac Prezydencki 2011.jpg",
+   "description": "Le palais présidentiel de Varsovie (en polonais : Pałac Prezydencki w Warszawie), situé rue du Faubourg-de-Cracovie dans le centre-ville de Varsovie, est le siège et la résidence officielle du président de la république de Pologne depuis 1994.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q28320872",
+   "name": "Varso Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.22863,
+   "lon": 20.99918,
+   "langs": 24,
+   "stars": 2,
+   "type": "bâtiment | varso tower",
+   "wikidataDescription": "bâtiment en Pologne",
+   "frwiki": "Varso Tower",
+   "image": "09-05-2022 Warszawa Varso od strony Śródmieścia.jpg",
+   "description": "La Varso Tower est un gratte-ciel à Varsovie, le plus haut de l'Union européenne, avec 310 m de hauteur. La tour est dessinée par le cabinet Foster and Partners et construite par l'entreprise HB Reavis.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q645474",
+   "name": "Palais du Belvédère",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 52.21306,
+   "lon": 21.02778,
+   "langs": 23,
+   "stars": 2,
+   "type": "résidence officielle du président de la pologne | palais du belvédère",
+   "wikidataDescription": "résidence officielle du président de la Pologne",
+   "frwiki": "Palais du Belvédère (Varsovie)",
+   "image": "Belweder (2).JPG",
+   "description": "Le palais du Belvédère est un palais de style néoclassique, situé à Varsovie, la capitale de la Pologne, à quelques kilomètres au sud du Palais royal.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1393493",
+   "name": "Palais de Saxe",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24111,
+   "lon": 21.01139,
+   "langs": 22,
+   "stars": 2,
+   "type": "palais | palais de saxe",
+   "wikidataDescription": "palais au centre de Varsovie, détruit en 1944",
+   "frwiki": "Palais de Saxe",
+   "image": "Obel2.jpg",
+   "description": "Le palais de Saxe était l'un des bâtiments les plus emblématiques du Varsovie de l'avant-guerre, situé sur la place Piłsudski. Il a été détruit en 1944, le seul vestige restant étant la tombe du Soldat inconnu. Sa reconstruction est prévue pour 2030.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1049868",
+   "name": "Warsaw Trade Tower",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.23556,
+   "lon": 20.98306,
+   "langs": 22,
+   "stars": 2,
+   "type": "warsaw trade tower",
+   "wikidataDescription": "",
+   "frwiki": "Warsaw Trade Tower",
+   "image": "Warszawa foto br8.jpg",
+   "description": "Le Warsaw Trade Tower est un gratte-ciel situé à Varsovie en Pologne. Il abrite le siège polonais de l'assureur français Axa. Les architectes sont l'agence américaine RTKL et l'agence polonaise Hermanowicz.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q168886",
+   "name": "Cimetière de Powązki",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.2508,
+   "lon": 20.9706,
+   "langs": 21,
+   "stars": 2,
+   "type": "cimetière | cimetière de powązki",
+   "wikidataDescription": "cimetière à Varsovie",
+   "frwiki": "Cimetière de Powązki",
+   "image": "Brama św. Honoraty Cmentarz Powązkowski w Warszawie 2019.jpg",
+   "description": "Le cimetière de Powązki (en polonais : Cmentarz Powązkowski, dit Stare Powązki, ‘Vieux Powązki‘) est un cimetière à Varsovie, situé au 14 rue Powązkowska.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q429007",
+   "name": "Monument aux héros du ghetto",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24972,
+   "lon": 20.99389,
+   "langs": 21,
+   "stars": 2,
+   "type": "monument de varsovie | monument aux héros du ghetto",
+   "wikidataDescription": "monument de Varsovie",
+   "frwiki": "Monument aux héros du ghetto",
+   "image": "Monument to the Ghetto Heroes, Warsaw.JPG",
+   "description": "Le monument aux héros du ghetto, également appelé en français mais de façon imprécise mémorial du ghetto de Varsovie, est un monument du centre-ville de Varsovie, la capitale polonaise.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1440735",
+   "name": "Église Sainte-Croix de Varsovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.23861,
+   "lon": 21.01667,
+   "langs": 21,
+   "stars": 2,
+   "type": "église | église sainte-croix de varsovie",
+   "wikidataDescription": "église à Varsovie en Pologne",
+   "frwiki": "Église Sainte-Croix de Varsovie",
+   "image": "Church of Holy Cross in Warsaw.PNG",
+   "description": "L'église Sainte-Croix (en polonais : kościół Świętego Krzyża) est une église catholique dans le centre (Śródmieście ) de Varsovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q574328",
+   "name": "Musée de l'Insurrection de Varsovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.23222,
+   "lon": 20.98083,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | musée de l'insurrection de varsovie",
+   "wikidataDescription": "musée en Pologne",
+   "frwiki": "Musée de l'Insurrection de Varsovie",
+   "image": "Musée de l'Insurrection de Varsovie.svg",
+   "description": "Le musée de l’Insurrection de Varsovie (en polonais Muzeum Powstania Warszawskiego) est un musée consacré à l’insurrection de Varsovie de 1944.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1756534",
+   "name": "Château d'Ujazdów",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.21944,
+   "lon": 21.03083,
+   "langs": 19,
+   "stars": 2,
+   "type": "château polonais | château d'ujazdów",
+   "wikidataDescription": "château polonais",
+   "frwiki": "Château d'Ujazdów",
+   "image": "Zamek Ujazdowski w Warszawie 2021.jpg",
+   "description": "Le château d'Ujazdów (en polonais : Zamek Ujazdowski) est un édifice historique situé à Varsovie, capitale de la Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3692546",
+   "name": "Musée Frédéric-Chopin",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.23665,
+   "lon": 21.02296,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée biographique | musée frédéric-chopin",
+   "wikidataDescription": "musée biographique à Varsovie",
+   "frwiki": "Musée Frédéric-Chopin",
+   "image": "Chopin Museum in Warsaw 03.JPG",
+   "description": "Le musée Frédéric-Chopin (en polonais : Muzeum Fryderyka Chopina) ou simplement le musée Chopin est un musée biographique situé à Varsovie. Créé en 1954, il est consacré au compositeur et pianiste romantique Frédéric Chopin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q156555",
+   "name": "Palais Staszic",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.2375,
+   "lon": 21.01806,
+   "langs": 19,
+   "stars": 2,
+   "type": "monument | palais staszic",
+   "wikidataDescription": "monument à Varsovie",
+   "frwiki": "Palais Staszic",
+   "image": "Staszic Palace (22226p).jpg",
+   "description": "Le palais Staszic (en polonais : Pałac Staszica, IPA : [pawat͡s staʂit͡sa]) est un édifice situé au 72 rue Nowy Świat, dans l'arrondissement de Śródmieście à Varsovie. C'est le siège de l'Académie polonaise des sciences.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1095476",
+   "name": "Palais de Kazimierz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 52.24056,
+   "lon": 21.02028,
+   "langs": 18,
+   "stars": 2,
+   "type": "palais polonais | palais de kazimierz",
+   "wikidataDescription": "palais polonais",
+   "frwiki": "Palais de Kazimierz",
+   "image": "Kazimierz Palace.JPG",
+   "description": "Le palais de Kazimierz (en polonais : Pałac Kazimierzowski) est un édifice historique situé à Varsovie en Pologne. Construit à l'origine au XVIIe siècle, il est reconstruit entre 1945 et 1954.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q497026",
+   "name": "Cathédrale Saint-Florian de Varsovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.25167,
+   "lon": 21.0306,
+   "langs": 17,
+   "stars": 2,
+   "type": "édifice religieux | cathédrale saint-florian de varsovie",
+   "wikidataDescription": "édifice religieux à Varsovie",
+   "frwiki": "Cathédrale Saint-Florian de Varsovie",
+   "image": "Bazylika katedralna św. Michała Archanioła i św. Floriana Męczennika w Warszawie 2022.jpg",
+   "description": "La cathédrale Saint-Florian ou plus précisément cathédrale Saint-Michel-Archange-et-Saint-Florian est l’église cathédrale du diocèse de Varsovie-Praga, située Ulica Floriańska (n° 3), dans l'arrondissement Praga-Północ de Varsovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q693608",
+   "name": "Musée de l'Armée polonaise",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.2323,
+   "lon": 21.02567,
+   "langs": 17,
+   "stars": 2,
+   "type": "musée | musée de l'armée polonaise",
+   "wikidataDescription": "musée situé à Śródmieście, en Pologne",
+   "frwiki": "Musée de l'Armée polonaise",
+   "image": "Zbroje husarskie.JPG",
+   "description": "Le musée de l'Armée polonaise de Varsovie (en polonais Muzeum Wojska Polskiego w Warszawie) est un musée consacré à l'histoire militaire de la Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q220261",
+   "name": "Parc zoologique de Varsovie",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 52.25778,
+   "lon": 21.02222,
+   "langs": 16,
+   "stars": 2,
+   "type": "parc zoologique polonais | parc zoologique de varsovie",
+   "wikidataDescription": "parc zoologique polonais",
+   "frwiki": "Parc zoologique de Varsovie",
+   "image": "ZOO-logoWarsaw.JPG",
+   "description": "Le jardin zoologique de Varsovie (polonais : Ogród Zoologiczny w Warszawie) est le zoo de la ville de Varsovie en Pologne. Il héberge près de 4000 animaux issus de 530 espèces différentes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q206212",
+   "name": "Citadelle de Varsovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 52.265,
+   "lon": 21,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée militaire | citadelle de varsovie",
+   "wikidataDescription": "musée militaire",
+   "frwiki": "Citadelle de Varsovie",
+   "image": "Warszawa Cytadela (dron2).jpg",
+   "description": "La citadelle de Varsovie est la première partie (chronologiquement) de la forteresse de Varsovie, l'un des complexes d'architecture défensive les plus imposants et les mieux conservés en Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1956218",
+   "name": "Musée d'Art moderne de Varsovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 52.23319,
+   "lon": 21.00883,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée | musée d'art moderne de varsovie",
+   "wikidataDescription": "musée en Pologne",
+   "frwiki": "Musée d'Art moderne de Varsovie",
+   "image": "Museum of Modern Art in Warsaw logo.svg",
+   "description": "Le Musée d’Art moderne de Varsovie (ou MSN pour Muzeum Sztuki Nowoczesnej) est créé en 2005 et ouvre en 2008.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2915221",
+   "name": "Synagogue Nożyk",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.23611,
+   "lon": 21.00111,
+   "langs": 14,
+   "stars": 2,
+   "type": "synagogue | synagogue nożyk",
+   "wikidataDescription": "synagogue à Varsovie, Pologne",
+   "frwiki": "Synagogue Nożyk",
+   "image": "Synagoga Nożyków w Warszawie 2020.jpg",
+   "description": "La synagogue Nożyk (en polonais : Synagoga Nożyków) de Varsovie, située 6, rue Twarda, est la seule synagogue de Pologne actuellement en activité qui ait survécu à la Seconde Guerre mondiale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4569133",
+   "name": "Église de l'Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph de Varsovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.24333,
+   "lon": 21.01556,
+   "langs": 14,
+   "stars": 2,
+   "type": "église | église de l'assomption-de-la-bienheureuse-vierge-marie-et-saint-joseph de varsovie",
+   "wikidataDescription": "église à Varsovie",
+   "frwiki": "Église de l'Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph de Varsovie",
+   "image": "Kościół pokarmelicki Warszawa 2016.JPG",
+   "description": "L’église de l’Assomption-de-la-Bienheureuse-Vierge-Marie-et-Saint-Joseph (appelée en polonais Kościół Wizytek) est une église carmelite située Ulica Krakowskie Przedmieście nos 52/54, arrondissement de Śródmieście, à Varsovie en Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2118294",
+   "name": "Avenue de Jérusalem",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 52.23,
+   "lon": 21.01167,
+   "langs": 13,
+   "stars": 2,
+   "type": "rue | avenue de jérusalem",
+   "wikidataDescription": "rue à Varsovie",
+   "frwiki": "Avenue de Jérusalem",
+   "image": "Aleje Jerozolimskie w Warszawie 2015.JPG",
+   "description": "Aleje Jerozolimskie est une avenue de l'arrondissement de Śródmieście à Varsovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1801296",
+   "name": "Église de la Visitation-de-la-Bienheureuse-Vierge-Marie de Varsovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.25417,
+   "lon": 21.00917,
+   "langs": 13,
+   "stars": 2,
+   "type": "église | église de la visitation-de-la-bienheureuse-vierge-marie de varsovie",
+   "wikidataDescription": "église à Varsovie",
+   "frwiki": "Église de la Visitation-de-la-Bienheureuse-Vierge-Marie de Varsovie",
+   "image": "Kościół Nawiedzenia Najświętszej Marii Panny w Warszawie 2017.jpg",
+   "description": "L'église de la Visitation-de-la-Bienheureuse-Vierge-Marie (en polonais Kościół Nawiedzenia Najświętszej Marii Panny) est une église catholique située ulica Przyrynek à Nowe Miasto, arrondissement de Śródmieście, à Varsovie.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q54169",
+   "name": "Voïvodie de Mazovie",
+   "langs": 98,
+   "why": "type non retenu (voïvodie polonaise ayant son chef-lieu | voïvodie de mazovie)"
+  },
+  {
+   "qid": "Q207272",
+   "name": "Deuxième République",
+   "langs": 64,
+   "why": "type non retenu (régime politique de la pologne de 1918 | deuxième république)"
+  },
+  {
+   "qid": "Q1402078",
+   "name": "Insurrection de Varsovie",
+   "langs": 60,
+   "why": "type non retenu (opération majeure de la seconde guerre mondiale par la résis)"
+  },
+  {
+   "qid": "Q154607",
+   "name": "Ghetto de Varsovie",
+   "langs": 54,
+   "why": "type non retenu (ghetto juif | ghetto de varsovie)"
+  },
+  {
+   "qid": "Q465071",
+   "name": "Aéroport de Varsovie-Chopin",
+   "langs": 54,
+   "why": "type non retenu (aéroport desservant varsovie | aéroport de varsovie-chopin)"
+  },
+  {
+   "qid": "Q160161",
+   "name": "Soulèvement du ghetto de Varsovie",
+   "langs": 53,
+   "why": "type non retenu (révolte armée | soulèvement du ghetto de varsovie)"
+  },
+  {
+   "qid": "Q856423",
+   "name": "Bibliothèque nationale",
+   "langs": 48,
+   "why": "type non retenu (bibliothèque centrale de la pologne | bibliothèque nationale)"
+  },
+  {
+   "qid": "Q21786841",
+   "name": "Agence européenne de garde-frontières et de garde-côtes",
+   "langs": 39,
+   "why": "type non retenu (agence de l'union européenne chargée du contrôle des frontiè)"
+  },
+  {
+   "qid": "Q210846",
+   "name": "Gouvernement polonais en exil",
+   "langs": 38,
+   "why": "type non retenu (gouvernement installé hors du territoire polonais | gouverne)"
+  },
+  {
+   "qid": "Q651690",
+   "name": "Académie polonaise des sciences",
+   "langs": 38,
+   "why": "type non retenu (organisme scientifique public polonais | académie polonaise )"
+  },
+  {
+   "qid": "Q857351",
+   "name": "Concours international de piano Frédéric-Chopin",
+   "langs": 32,
+   "why": "type non retenu (concours de piano classique | concours international de pian)"
+  },
+  {
+   "qid": "Q168844",
+   "name": "Banque nationale de Pologne",
+   "langs": 32,
+   "why": "type non retenu (banque centrale | banque nationale de pologne)"
+  },
+  {
+   "qid": "Q182240",
+   "name": "Siège de Varsovie",
+   "langs": 31,
+   "why": "type non retenu (blocus de varsovie par l'allemagne nazie | siège de varsovie)"
+  },
+  {
+   "qid": "Q167935",
+   "name": "Bibliothèque Załuski",
+   "langs": 30,
+   "why": "type non retenu (première bibliothèque publique de varsovie | bibliothèque za)"
+  },
+  {
+   "qid": "Q648754",
+   "name": "Cathédrale Saint-Jean de Varsovie",
+   "langs": 30,
+   "why": "doublon de Palais royal de Varsovie"
+  },
+  {
+   "qid": "Q59551",
+   "name": "Bourse de Varsovie",
+   "langs": 29,
+   "why": "type non retenu (bourse des valeurs | bourse de varsovie)"
+  },
+  {
+   "qid": "Q693034",
+   "name": "Gare centrale de Varsovie",
+   "langs": 29,
+   "why": "type non retenu (principale gare ferroviaire de varsovie | gare centrale de v)"
+  },
+  {
+   "qid": "Q3136583",
+   "name": "Związek Producentów Audio-Video",
+   "langs": 27,
+   "why": "type non retenu (związek producentów audio-video)"
+  },
+  {
+   "qid": "Q705173",
+   "name": "Institut de la mémoire nationale",
+   "langs": 26,
+   "why": "type non retenu (institution polonaise créée par une loi du 18 décembre 1998 )"
+  },
+  {
+   "qid": "Q7095",
+   "name": "Śródmieście",
+   "langs": 26,
+   "why": "type non retenu (arrondissement de varsovie | śródmieście)"
+  },
+  {
+   "qid": "Q345279",
+   "name": "Parc Łazienki",
+   "langs": 26,
+   "why": "doublon de Palais Łazienki"
+  },
+  {
+   "qid": "Q1017790",
+   "name": "Ochota",
+   "langs": 24,
+   "why": "type non retenu (arrondissement de varsovie | ochota)"
+  },
+  {
+   "qid": "Q559291",
+   "name": "Massacre de Wola",
+   "langs": 24,
+   "why": "type non retenu (meurtres de masses commis par l'armée allemande contre la po)"
+  },
+  {
+   "qid": "Q1020136",
+   "name": "Wola",
+   "langs": 23,
+   "why": "type non retenu (arrondissement de varsovie | wola)"
+  },
+  {
+   "qid": "Q1637419",
+   "name": "Praga",
+   "langs": 23,
+   "why": "type non retenu (arrondissement de vasovie | praga)"
+  },
+  {
+   "qid": "Q7101",
+   "name": "Bemowo",
+   "langs": 23,
+   "why": "type non retenu (arrondissement de varsovie | bemowo)"
+  },
+  {
+   "qid": "Q1247360",
+   "name": "Targówek",
+   "langs": 23,
+   "why": "type non retenu (arrondissement de varsovie | targówek)"
+  },
+  {
+   "qid": "Q1634585",
+   "name": "Mokotów",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de varsovie | mokotów)"
+  },
+  {
+   "qid": "Q127098",
+   "name": "Żoliborz",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de varsovie | żoliborz)"
+  },
+  {
+   "qid": "Q692676",
+   "name": "Camp de concentration de Varsovie",
+   "langs": 22,
+   "why": "type non retenu (camp de concentration de vasovie | camp de concentration de )"
+  },
+  {
+   "qid": "Q1494474",
+   "name": "Rembertów",
+   "langs": 22,
+   "why": "type non retenu (arrondissement de varsovie | rembertów)"
+  },
+  {
+   "qid": "Q2107492",
+   "name": "Praga-Południe",
+   "langs": 21,
+   "why": "type non retenu (arrondissement de varsovie | praga-południe)"
+  },
+  {
+   "qid": "Q2107497",
+   "name": "Praga-Północ",
+   "langs": 21,
+   "why": "type non retenu (arrondissement de varsovie | praga-północ)"
+  },
+  {
+   "qid": "Q1671187",
+   "name": "Włochy",
+   "langs": 20,
+   "why": "type non retenu (arrondissement de varsovie | włochy)"
+  },
+  {
+   "qid": "Q426926",
+   "name": "Bataille de Varsovie",
+   "langs": 20,
+   "why": "type non retenu (bataille de varsovie)"
+  },
+  {
+   "qid": "Q116366",
+   "name": "Pawiak",
+   "langs": 20,
+   "why": "type non retenu (pawiak)"
+  },
+  {
+   "qid": "Q1092468",
+   "name": "Place du Château",
+   "langs": 20,
+   "why": "doublon de Palais royal de Varsovie"
+  },
+  {
+   "qid": "Q703911",
+   "name": "Agenouillement de Willy Brandt à Varsovie",
+   "langs": 19,
+   "why": "type non retenu (agenouillement du chancelier allemand willy brandt | agenoui)"
+  },
+  {
+   "qid": "Q1548454",
+   "name": "Grande synagogue de Varsovie",
+   "langs": 19,
+   "why": "relu à la main : détruite en 1943"
+  },
+  {
+   "qid": "Q2712497",
+   "name": "Place du marché de la vieille ville",
+   "langs": 19,
+   "why": "doublon de Vieille Ville"
+  },
+  {
+   "qid": "Q1357866",
+   "name": "Warsaw Spire",
+   "langs": 19,
+   "why": "doublon de Warsaw Trade Tower"
+  },
+  {
+   "qid": "Q2694091",
+   "name": "Gare de Varsovie-Zachodnia",
+   "langs": 18,
+   "why": "type non retenu (gare ferroviaire polonaise | gare de varsovie-zachodnia)"
+  },
+  {
+   "qid": "Q2091893",
+   "name": "Cathédrale Saint-Alexandre-Nevski de Varsovie",
+   "langs": 18,
+   "why": "doublon de Église Sainte-Croix de Varsovie"
+  },
+  {
+   "qid": "Q2304363",
+   "name": "Jardin de Saxe",
+   "langs": 18,
+   "why": "doublon de Palais de Saxe"
+  },
+  {
+   "qid": "Q213624",
+   "name": "Ministère des Affaires étrangères",
+   "langs": 17,
+   "why": "type non retenu (ministère polonais | ministère des affaires étrangères)"
+  },
+  {
+   "qid": "Q633284",
+   "name": "Umschlagplatz",
+   "langs": 17,
+   "why": "type non retenu (umschlagplatz)"
+  },
+  {
+   "qid": "Q638921",
+   "name": "Ursynów",
+   "langs": 17,
+   "why": "type non retenu (station du métro de varsovie | ursynów)"
+  },
+  {
+   "qid": "Q249065",
+   "name": "Złote Tarasy",
+   "langs": 17,
+   "why": "type non retenu (złote tarasy)"
+  },
+  {
+   "qid": "Q2054084",
+   "name": "Vol LOT Polish Airlines 16",
+   "langs": 17,
+   "why": "type non retenu (atterrissage d'un boeing 767 | vol lot polish airlines 16)"
+  },
+  {
+   "qid": "Q2992941",
+   "name": "Bureau des institutions démocratiques et des droits de l'homme",
+   "langs": 17,
+   "why": "type non retenu (organisation internationale | bureau des institutions démocr)"
+  },
+  {
+   "qid": "Q1647770",
+   "name": "Służba Bezpieczeństwa",
+   "langs": 16,
+   "why": "type non retenu (służba bezpieczeństwa)"
+  },
+  {
+   "qid": "Q1885838",
+   "name": "Voïvodie de Varsovie",
+   "langs": 16,
+   "why": "type non retenu (voïvodie de varsovie)"
+  },
+  {
+   "qid": "Q1665800",
+   "name": "InterContinental Warszawa",
+   "langs": 16,
+   "why": "type non retenu (intercontinental warszawa)"
+  },
+  {
+   "qid": "Q2662377",
+   "name": "Wilanowska",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | wilanowska)"
+  },
+  {
+   "qid": "Q568129",
+   "name": "Wierzbno",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | wierzbno)"
+  },
+  {
+   "qid": "Q639038",
+   "name": "Racławicka",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | racławicka)"
+  },
+  {
+   "qid": "Q638899",
+   "name": "Pole Mokotowskie",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | pole mokotowskie)"
+  },
+  {
+   "qid": "Q639024",
+   "name": "Politechnika",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | politechnika)"
+  },
+  {
+   "qid": "Q638910",
+   "name": "Centrum",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | centrum)"
+  },
+  {
+   "qid": "Q638914",
+   "name": "Świętokrzyska",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | świętokrzyska)"
+  },
+  {
+   "qid": "Q2662347",
+   "name": "Dworzec Gdański",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | dworzec gdański)"
+  },
+  {
+   "qid": "Q639707",
+   "name": "Plac Wilsona",
+   "langs": 16,
+   "why": "type non retenu (station du métro de varsovie | plac wilsona)"
+  },
+  {
+   "qid": "Q1786375",
+   "name": "Rue du Faubourg-de-Cracovie",
+   "langs": 16,
+   "why": "type non retenu (rue | rue du faubourg-de-cracovie)"
+  },
+  {
+   "qid": "Q693346",
+   "name": "Rondo 1",
+   "langs": 16,
+   "why": "type non retenu (rondo 1)"
+  },
+  {
+   "qid": "Q3270196",
+   "name": "Gare de Varsovie-Est",
+   "langs": 16,
+   "why": "type non retenu (gare ferroviaire polonaise | gare de varsovie-est)"
+  },
+  {
+   "qid": "Q3354467",
+   "name": "Église Saint-Alexandre de Varsovie",
+   "langs": 16,
+   "why": "doublon de Musée national de Varsovie"
+  },
+  {
+   "qid": "Q1636999",
+   "name": "Tribunal constitutionnel",
+   "langs": 15,
+   "why": "type non retenu (cour constitutionnelle polonaise | tribunal constitutionnel)"
+  },
+  {
+   "qid": "Q2499517",
+   "name": "Służew",
+   "langs": 15,
+   "why": "type non retenu (station du métro de varsovie | służew)"
+  },
+  {
+   "qid": "Q638595",
+   "name": "Ratusz Arsenał",
+   "langs": 15,
+   "why": "type non retenu (station du métro de varsovie | ratusz arsenał)"
+  },
+  {
+   "qid": "Q638591",
+   "name": "Wawrzyszew",
+   "langs": 15,
+   "why": "type non retenu (station du métro de varsovie | wawrzyszew)"
+  },
+  {
+   "qid": "Q1576755",
+   "name": "Bibliothèque de l'université de Varsovie",
+   "langs": 15,
+   "why": "type non retenu (bibliothèque | bibliothèque de l'université de varsovie)"
+  },
+  {
+   "qid": "Q651018",
+   "name": "Cathédrale Sainte-Marie-Madeleine de Varsovie",
+   "langs": 15,
+   "why": "doublon de Cathédrale Saint-Florian de Varsovie"
+  },
+  {
+   "qid": "Q1798910",
+   "name": "Église Sainte-Anne de Varsovie",
+   "langs": 15,
+   "why": "doublon de Palais royal de Varsovie"
+  },
+  {
+   "qid": "Q12252411",
+   "name": "Conférence de Varsovie de 2013 sur les changements climatiques",
+   "langs": 14,
+   "why": "type non retenu (cop 19 | conférence de varsovie de 2013 sur les changements )"
+  },
+  {
+   "qid": "Q638585",
+   "name": "Marymont",
+   "langs": 14,
+   "why": "type non retenu (station du métro de varsovie | marymont)"
+  },
+  {
+   "qid": "Q638940",
+   "name": "Słodowiec",
+   "langs": 14,
+   "why": "type non retenu (station du métro de varsovie | słodowiec)"
+  },
+  {
+   "qid": "Q638981",
+   "name": "Stare Bielany",
+   "langs": 14,
+   "why": "type non retenu (station du métro de varsovie | stare bielany)"
+  },
+  {
+   "qid": "Q1109610",
+   "name": "Rue du Nouveau-Monde",
+   "langs": 14,
+   "why": "type non retenu (rue | rue du nouveau-monde)"
+  },
+  {
+   "qid": "Q48652",
+   "name": "Voie Royale",
+   "langs": 13,
+   "why": "type non retenu (ancienne rue de varsovie | voie royale)"
+  },
+  {
+   "qid": "Q38985",
+   "name": "Maison Keret",
+   "langs": 13,
+   "why": "type non retenu (bâtiment | maison keret)"
+  }
+ ]
+}

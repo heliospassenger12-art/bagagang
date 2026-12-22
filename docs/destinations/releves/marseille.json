@@ -326,26 +326,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q2254603",
-   "name": "Pont transbordeur de Marseille",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 43.2942,
-   "lon": 5.36361,
-   "langs": 8,
-   "stars": 2,
-   "type": "pont français | pont transbordeur de marseille",
-   "wikidataDescription": "pont français",
-   "frwiki": "Pont transbordeur de Marseille",
-   "image": "Pont Transbordeur-01.jpg",
-   "description": "Le pont transbordeur de Marseille, inauguré en 1905 et détruit en 1944, est un ouvrage de franchissement du Vieux-Port de Marseille construit par l’architecte Ferdinand Arnodin.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q3584646",
    "name": "Église Saint-Vincent-de-Paul de Marseille",
    "kind": "church",
@@ -749,6 +729,12 @@
    "why": "type non retenu (île de marseille | île ratonneau)"
   },
   {
+   "qid": "Q2254603",
+   "name": "Pont transbordeur de Marseille",
+   "langs": 8,
+   "why": "relu à la main : détruit en 1944"
+  },
+  {
    "qid": "Q223135",
    "name": "3e arrondissement de Marseille",
    "langs": 7,
@@ -897,12 +883,6 @@
    "name": "Gare de Séon-Saint-Henri",
    "langs": 6,
    "why": "type non retenu (gare ferroviaire française | gare de séon-saint-henri)"
-  },
-  {
-   "qid": "Q3396119",
-   "name": "Île Pomègues",
-   "langs": 6,
-   "why": "type non retenu (île de marseille | île pomègues)"
   }
  ]
 }
