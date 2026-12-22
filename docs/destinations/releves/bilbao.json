@@ -1,0 +1,544 @@
+{
+ "key": "bilbao",
+ "name": "Bilbao",
+ "aliases": [
+  "bilbao",
+  "bilbo"
+ ],
+ "tz": "Europe/Madrid",
+ "center": [
+  43.2569,
+  -2.9234
+ ],
+ "wikidata": "Q8692",
+ "radiusKm": 7,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q179199",
+   "name": "Musée Guggenheim",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.26861,
+   "lon": -2.93429,
+   "langs": 67,
+   "stars": 4,
+   "type": "musée | musée guggenheim",
+   "wikidataDescription": "musée à Bilbao, Espagne",
+   "frwiki": "Musée Guggenheim (Bilbao)",
+   "image": "Museo Guggenheim, Bilbao (31273245344).jpg",
+   "description": "Le musée Guggenheim de Bilbao est un musée d'art moderne et contemporain situé à Bilbao au Pays basque espagnol qui a ouvert au public en 1997. C'est l'un des deux musées de la fondation Solomon R. Guggenheim.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q182864",
+   "name": "Stade San Mamés",
+   "kind": "monument",
+   "themes": [
+    "sport",
+    "monuments"
+   ],
+   "lat": 43.26368,
+   "lon": -2.9481,
+   "langs": 41,
+   "stars": 3,
+   "type": "stade de bilbao construit | stade san mamés",
+   "wikidataDescription": "stade de Bilbao construit en 2013",
+   "frwiki": "Stade San Mamés (2013)",
+   "image": "San Mames Barria eta Bilboko ikuspegia.jpg",
+   "description": "San Mamés est un stade de football situé à Bilbao en Espagne. Inauguré à l'été 2013, il accueille les matchs à domicile de l'Athletic Club. Il remplace l'ancien stade San Mamés.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2350964",
+   "name": "Cathédrale Saint-Jacques de Bilbao",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 43.25694,
+   "lon": -2.92389,
+   "langs": 29,
+   "stars": 2,
+   "type": "edifice religieux | cathédrale saint-jacques de bilbao",
+   "wikidataDescription": "edifice religieux",
+   "frwiki": "Cathédrale Saint-Jacques de Bilbao",
+   "image": "Iglesia Catedral de Santiago.jpg",
+   "description": "La cathédrale Saint-Jacques de Bilbao (en basque Bilboko Done Jakue katedrala, en espagnol Catedral de Santiago de Bilbao) est une cathédrale et une basilique mineure catholique romaine, siège du diocèse de Bilbao, au Pays basque espagnol.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q127064",
+   "name": "Musée des Beaux-Arts de Bilbao",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 43.26528,
+   "lon": -2.93806,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée | musée des beaux-arts de bilbao",
+   "wikidataDescription": "musée au Pays basque espagnol",
+   "frwiki": "Musée des Beaux-Arts de Bilbao",
+   "image": "Bilbao Monumento Arriaga.jpg",
+   "description": "Le musée des Beaux-Arts de Bilbao est situé dans la ville de Bilbao, dans la province basque de Biscaye (nord de l'Espagne). Il est actuellement l'un des principaux musées de peinture et sculpture du pays.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3121267",
+   "name": "Tour Iberdrola",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.2675,
+   "lon": -2.93861,
+   "langs": 15,
+   "stars": 2,
+   "type": "bâtiment de la biscaye | tour iberdrola",
+   "wikidataDescription": "bâtiment de la Biscaye, Espagne",
+   "frwiki": "Tour Iberdrola",
+   "image": "Iberdrola Tower 2019.jpg",
+   "description": "La Tour Iberdrola est un gratte-ciel de 165 mètres de hauteur dont la construction a débuté à Bilbao le 19 mars 2007 et s'est terminée durant le premier trimestre 2011. Ce gratte-ciel remplace le projet de la Tour Foral.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2620707",
+   "name": "Palais Chávarri",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.2634,
+   "lon": -2.9356,
+   "langs": 10,
+   "stars": 2,
+   "type": "palais | palais chávarri",
+   "wikidataDescription": "palais au centre de Bilbao, Espagne",
+   "frwiki": "Palais Chávarri",
+   "image": "Bilbao - Plaza Moyúa y Palacio Chávarri (Subdelegación del Gobierno) 2.jpg",
+   "description": "Le palais Chávarri (en espagnol : palacio Chávarri) est un bâtiment de style éclectique inspiré par l’architecture Renaissance flamande. Il est situé dans la ville de Bilbao, dans le Nord de l'Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3042262",
+   "name": "Parc Casilda Iturrizar",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 43.26583,
+   "lon": -2.94111,
+   "langs": 8,
+   "stars": 2,
+   "type": "parc casilda iturrizar",
+   "wikidataDescription": "",
+   "frwiki": "Parc Casilda Iturrizar",
+   "image": "Doña Casilda Iturrizar Park, Bilbao, July 2010 (05).JPG",
+   "description": "Le parc de Doña Casilda Iturrizar aussi connu comme parc Casilda Iturrizar est un parc municipal de la ville de Bilbao, au Pays basque en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q6465160",
+   "name": "Pont de La Salve",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.26938,
+   "lon": -2.9318,
+   "langs": 8,
+   "stars": 2,
+   "type": "pont | pont de la salve",
+   "wikidataDescription": "pont à Bilbao",
+   "frwiki": "Pont de La Salve",
+   "image": "Puente de La Salve, Bilbao, July 2010 (07).JPG",
+   "description": "Le pont de La Salve (espagnol : Puente de La Salve), anciennement appelé pont des Princes d'Espagne (espagnol : Puente Príncipes de España) jusqu'à son changement de nom en 2016, est un pont qui enjambe la ria de Bilbao, à Bilbao, en Biscaye, en Espagne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3042272",
+   "name": "Musée maritime de Bilbao",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 43.26629,
+   "lon": -2.94656,
+   "langs": 7,
+   "stars": 2,
+   "type": "musée du pays basque | musée maritime de bilbao",
+   "wikidataDescription": "musée du Pays Basque",
+   "frwiki": "Musée maritime de Bilbao",
+   "image": "Itsasmuseum Bilbao.jpg",
+   "description": "Le Musée maritime de la ria de Bilbao (Museo Marítimo Ría de Bilbao en espagnol, Bilboko Itsasadarra Itsas Museoa en euskara) est un musée situé dans la ville de Bilbao, dans la province basque de Biscaye, (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3397318",
+   "name": "Pont de la Mairie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 43.26306,
+   "lon": -2.92389,
+   "langs": 6,
+   "stars": 2,
+   "type": "pont de la mairie",
+   "wikidataDescription": "",
+   "frwiki": "Pont de la Mairie (Bilbao)",
+   "image": "Puente del Ayuntamiento.jpg",
+   "description": "Le pont de la Mairie (Puente del Ayuntamiento en espagnol) est un pont-levis situé dans la ville biscaïenne de Bilbao (Pays basque - Espagne), qui enjambe la ria du Nervión en reliant le secteur d'Abando, avec les terrains appartenant à l'Elizate disparue…",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q93366",
+   "name": "Biscaye",
+   "langs": 83,
+   "why": "type non retenu (province du pays basque | biscaye)"
+  },
+  {
+   "qid": "Q765496",
+   "name": "Basauri",
+   "langs": 48,
+   "why": "type non retenu (commune espagnole | basauri)"
+  },
+  {
+   "qid": "Q913272",
+   "name": "Erandio",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | erandio)"
+  },
+  {
+   "qid": "Q1227388",
+   "name": "Galdakao",
+   "langs": 41,
+   "why": "type non retenu (commune espagnole | galdakao)"
+  },
+  {
+   "qid": "Q1228107",
+   "name": "Etxebarri",
+   "langs": 40,
+   "why": "type non retenu (commune espagnole | etxebarri)"
+  },
+  {
+   "qid": "Q283607",
+   "name": "Arrigorriaga",
+   "langs": 39,
+   "why": "type non retenu (commune espagnole | arrigorriaga)"
+  },
+  {
+   "qid": "Q927978",
+   "name": "Alonsotegi",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | alonsotegi)"
+  },
+  {
+   "qid": "Q1228023",
+   "name": "Loiu",
+   "langs": 38,
+   "why": "type non retenu (commune espagnole | loiu)"
+  },
+  {
+   "qid": "Q806189",
+   "name": "Banco Bilbao Vizcaya Argentaria",
+   "langs": 37,
+   "why": "type non retenu (banque multinationale espagnole | banco bilbao vizcaya argen)"
+  },
+  {
+   "qid": "Q574712",
+   "name": "Derio",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | derio)"
+  },
+  {
+   "qid": "Q942025",
+   "name": "Sondika",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | sondika)"
+  },
+  {
+   "qid": "Q146016",
+   "name": "Zamudio",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | zamudio)"
+  },
+  {
+   "qid": "Q1227189",
+   "name": "Zaratamo",
+   "langs": 36,
+   "why": "type non retenu (commune espagnole | zaratamo)"
+  },
+  {
+   "qid": "Q598197",
+   "name": "Aéroport international de Bilbao",
+   "langs": 33,
+   "why": "type non retenu (aéroport desservant bilbao | aéroport international de bilba)"
+  },
+  {
+   "qid": "Q202042",
+   "name": "Académie de la langue basque",
+   "langs": 28,
+   "why": "type non retenu (académie de la langue basque)"
+  },
+  {
+   "qid": "Q571118",
+   "name": "Agence européenne pour la sécurité et la santé au travail",
+   "langs": 26,
+   "why": "type non retenu (agence de l'union européenne | agence européenne pour la séc)"
+  },
+  {
+   "qid": "Q2355185",
+   "name": "Grand Bilbao",
+   "langs": 20,
+   "why": "type non retenu (grand bilbao)"
+  },
+  {
+   "qid": "Q180887",
+   "name": "Maman",
+   "langs": 20,
+   "why": "type non retenu (sculpture de louise bourgeois | maman)"
+  },
+  {
+   "qid": "Q867170",
+   "name": "Diocèse de Bilbao",
+   "langs": 18,
+   "why": "type non retenu (diocèse catholique | diocèse de bilbao)"
+  },
+  {
+   "qid": "Q402599",
+   "name": "Bilbao Arena",
+   "langs": 17,
+   "why": "type non retenu (salle omnisport | bilbao arena)"
+  },
+  {
+   "qid": "Q879272",
+   "name": "Bizkaia Arena",
+   "langs": 16,
+   "why": "type non retenu (bizkaia arena)"
+  },
+  {
+   "qid": "Q800535",
+   "name": "Gare de Bilbao-Abando-Indalecio-Prieto",
+   "langs": 15,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de bilbao-abando-indalecio)"
+  },
+  {
+   "qid": "Q227583",
+   "name": "Zubizuri",
+   "langs": 14,
+   "why": "type non retenu (passerelle | zubizuri)"
+  },
+  {
+   "qid": "Q2726112",
+   "name": "Bataille de Bilbao",
+   "langs": 11,
+   "why": "type non retenu (bataille de la guerre d'espagne | bataille de bilbao)"
+  },
+  {
+   "qid": "Q2007981",
+   "name": "Deusto",
+   "langs": 11,
+   "why": "type non retenu (district | deusto)"
+  },
+  {
+   "qid": "Q3120793",
+   "name": "Pagasarri",
+   "langs": 11,
+   "why": "type non retenu (montagne espagnole | pagasarri)"
+  },
+  {
+   "qid": "Q1750189",
+   "name": "Abando",
+   "langs": 10,
+   "why": "type non retenu (6e district de bilbao | abando)"
+  },
+  {
+   "qid": "Q2935360",
+   "name": "Campagne de Biscaye",
+   "langs": 10,
+   "why": "type non retenu (série d'opérations militaires durant la guerre d'espagne | c)"
+  },
+  {
+   "qid": "Q3121275",
+   "name": "Zazpi Kaleak",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | zazpi kaleak)"
+  },
+  {
+   "qid": "Q3750918",
+   "name": "Etxebarri",
+   "langs": 9,
+   "why": "type non retenu (station du métro de bilbao | etxebarri)"
+  },
+  {
+   "qid": "Q3305605",
+   "name": "Funiculaire d'Artxanda",
+   "langs": 9,
+   "why": "type non retenu (funiculaire espagnol | funiculaire d'artxanda)"
+  },
+  {
+   "qid": "Q3497403",
+   "name": "Lutxana",
+   "langs": 8,
+   "why": "type non retenu (station du métro de bilbao | lutxana)"
+  },
+  {
+   "qid": "Q3096001",
+   "name": "Atxuri",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire espagnole | atxuri)"
+  },
+  {
+   "qid": "Q800531",
+   "name": "Gare de San Mamés",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de san mamés)"
+  },
+  {
+   "qid": "Q3034969",
+   "name": "Erandio",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | erandio)"
+  },
+  {
+   "qid": "Q2620662",
+   "name": "Errekalde",
+   "langs": 7,
+   "why": "type non retenu (district 7 de bilbao | errekalde)"
+  },
+  {
+   "qid": "Q2620673",
+   "name": "Uribarri",
+   "langs": 7,
+   "why": "type non retenu (uribarri)"
+  },
+  {
+   "qid": "Q3752252",
+   "name": "Bolueta",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | bolueta)"
+  },
+  {
+   "qid": "Q11783830",
+   "name": "Zinebi",
+   "langs": 7,
+   "why": "type non retenu (zinebi)"
+  },
+  {
+   "qid": "Q3752248",
+   "name": "Basarrate",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | basarrate)"
+  },
+  {
+   "qid": "Q3011590",
+   "name": "San Inazio",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | san inazio)"
+  },
+  {
+   "qid": "Q3752241",
+   "name": "Sarriko",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | sarriko)"
+  },
+  {
+   "qid": "Q3752234",
+   "name": "Deusto",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | deusto)"
+  },
+  {
+   "qid": "Q5845574",
+   "name": "Abando",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | abando)"
+  },
+  {
+   "qid": "Q3100760",
+   "name": "Radio Euskadi",
+   "langs": 7,
+   "why": "type non retenu (station de radio basque | radio euskadi)"
+  },
+  {
+   "qid": "Q3095996",
+   "name": "Gare de Bilbao La Concordia",
+   "langs": 7,
+   "why": "type non retenu (gare ferroviaire espagnole | gare de bilbao la concordia)"
+  },
+  {
+   "qid": "Q2609018",
+   "name": "Otxarkoaga-Txurdinaga",
+   "langs": 7,
+   "why": "type non retenu (district du pays basque | otxarkoaga-txurdinaga)"
+  },
+  {
+   "qid": "Q4866280",
+   "name": "Basauri",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | basauri)"
+  },
+  {
+   "qid": "Q3045499",
+   "name": "Ariz",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | ariz)"
+  },
+  {
+   "qid": "Q3752232",
+   "name": "Eliptikoa",
+   "langs": 7,
+   "why": "type non retenu (station du métro de bilbao | eliptikoa)"
+  },
+  {
+   "qid": "Q3497404",
+   "name": "Gare de Matiko",
+   "langs": 6,
+   "why": "type non retenu (station du métro de bilbao | gare de matiko)"
+  },
+  {
+   "qid": "Q3497383",
+   "name": "Uribarri",
+   "langs": 6,
+   "why": "type non retenu (station du métro de bilbao | uribarri)"
+  },
+  {
+   "qid": "Q3045538",
+   "name": "Mairie de Bilbao",
+   "langs": 6,
+   "why": "type non retenu (appareil administratif de la ville | mairie de bilbao)"
+  },
+  {
+   "qid": "Q860482",
+   "name": "Bilbao La Vieja",
+   "langs": 6,
+   "why": "type non retenu (établissement humain | bilbao la vieja)"
+  },
+  {
+   "qid": "Q8341651",
+   "name": "Casa Montero",
+   "langs": 6,
+   "why": "type non retenu (bâtiment de la biscaye | casa montero)"
+  }
+ ]
+}
