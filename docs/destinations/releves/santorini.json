@@ -1,0 +1,290 @@
+{
+ "key": "santorini",
+ "name": "Santorin",
+ "aliases": [
+  "santorin",
+  "santorini",
+  "thira"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  36.388,
+  25.4598
+ ],
+ "wikidata": "Q129296",
+ "radiusKm": 12,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q15819881",
+   "name": "Cathédrale Saint-Jean-Baptiste de Firá",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.42053,
+   "lon": 25.43081,
+   "langs": 15,
+   "stars": 2,
+   "type": "église de fira | cathédrale saint-jean-baptiste de firá",
+   "wikidataDescription": "église de Fira, Égée-Méridionale, en Grèce",
+   "frwiki": "Cathédrale Saint-Jean-Baptiste de Firá",
+   "image": "The Catholic Cathedral (dedicated to St. John the Baptist) situated in the Catholic quarter of Fira, Fira, Santorini island (Thira), Greece.jpg",
+   "description": "La cathédrale Saint-Jean-Baptiste (grec moderne : Καθεδρικός Ναός Αγίου Ιωάννη του Βαπτιστή), également connue sous le nom de Ntómo (grec moderne : Ντόμο ; italien : Domo), est une église catholique située dans la ville de Firá, sur l'île de Santorin, en…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16895556",
+   "name": "Musée préhistorique de Théra",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 36.4166,
+   "lon": 25.4331,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée | musée préhistorique de théra",
+   "wikidataDescription": "musée sur l'île de Santorin, dans les Cyclades, en Grèce",
+   "frwiki": "Musée préhistorique de Théra",
+   "image": "Prähistorisches Museum Thira 01.jpg",
+   "description": "Le Musée préhistorique de Théra (en grec moderne : Μουσείο Προϊστορικής Θήρας) est situé à Fira, sur l'île de Santorin, dans les Cyclades, en Grèce. Il est construit sur le site de l'ancienne église Ypapanti, détruite lors du tremblement de terre de 1956.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15104260",
+   "name": "Profítis Ilías",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 36.37,
+   "lon": 25.46444,
+   "langs": 6,
+   "stars": 2,
+   "type": "colline de santorin | profítis ilías",
+   "wikidataDescription": "colline de Santorin, en Grèce",
+   "frwiki": "Profítis Ilías (Santorin)",
+   "image": "Emporeio001.jpg",
+   "description": "Le Profítis Ilías (grec moderne : Προφήτης Ηλίας, « Prophète Élie ») est une colline de Grèce, point culminant de l'archipel de Santorin et de son île principale Thíra avec 567 mètres d'altitude.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16329594",
+   "name": "Monastère du Prophète Élie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 36.36852,
+   "lon": 25.46347,
+   "langs": 5,
+   "stars": 2,
+   "type": "monastère | monastère du prophète élie",
+   "wikidataDescription": "monastère en Grèce",
+   "frwiki": "Monastère du Prophète Élie",
+   "image": "Προφήτης Ηλίας 2016-08-10 19.32.36.jpg",
+   "description": "Le monastère du Prophète Élie (en grec moderne : Μονή Προφήτη Ηλία, Moní Profíti Ilía) est un monastère orthodoxe situé sur l'île de Théra, à Santorin, en Grèce. Il est situé dans la partie sud-est de l'île, sur le mont Profítis Ilías, à 567 mètres d'altitude.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q25161949",
+   "name": "Plage Rouge",
+   "kind": "beach",
+   "themes": [
+    "beaches",
+    "water"
+   ],
+   "lat": 36.34732,
+   "lon": 25.39459,
+   "langs": 4,
+   "stars": 2,
+   "type": "plage rouge",
+   "wikidataDescription": "",
+   "frwiki": "Plage Rouge (Santorin)",
+   "image": "Red Beach - Panorama - Santorini - Grecia - agosto 2018.jpg",
+   "description": "La plage Rouge est une plage de sable volcanique située sur l'île de Santorin dans l'archipel des Cyclades en Grèce. La plage est connue pour son sable rougeâtre, et est réputée pour être une attraction touristique populaire.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q1144693",
+   "name": "Éruption minoenne",
+   "langs": 33,
+   "why": "type non retenu (éruption volcanique | éruption minoenne)"
+  },
+  {
+   "qid": "Q421232",
+   "name": "Akrotiri",
+   "langs": 31,
+   "why": "type non retenu (ville de l'âge du bronze appartenant | akrotiri)"
+  },
+  {
+   "qid": "Q2071883",
+   "name": "Caldeira de Santorin",
+   "langs": 30,
+   "why": "type non retenu (caldeira de santorin)"
+  },
+  {
+   "qid": "Q1432775",
+   "name": "Aéroport de Santorin",
+   "langs": 29,
+   "why": "type non retenu (aéroport desservant santorin | aéroport de santorin)"
+  },
+  {
+   "qid": "Q617169",
+   "name": "Firá",
+   "langs": 26,
+   "why": "type non retenu (plus grande ville de l'archipel de santorin | firá)"
+  },
+  {
+   "qid": "Q1655349",
+   "name": "Oia",
+   "langs": 26,
+   "why": "type non retenu (localité | oia)"
+  },
+  {
+   "qid": "Q1547142",
+   "name": "Néa Kaméni",
+   "langs": 23,
+   "why": "type non retenu (île | néa kaméni)"
+  },
+  {
+   "qid": "Q578581",
+   "name": "Sea Diamond",
+   "langs": 17,
+   "why": "type non retenu (sea diamond)"
+  },
+  {
+   "qid": "Q1419053",
+   "name": "Paléa Kaméni",
+   "langs": 16,
+   "why": "type non retenu (île grecque | paléa kaméni)"
+  },
+  {
+   "qid": "Q738068",
+   "name": "Asprónissi",
+   "langs": 14,
+   "why": "type non retenu (île grecque | asprónissi)"
+  },
+  {
+   "qid": "Q940512",
+   "name": "Kamári",
+   "langs": 14,
+   "why": "type non retenu (village de santorin | kamári)"
+  },
+  {
+   "qid": "Q3949542",
+   "name": "Thíra",
+   "langs": 13,
+   "why": "type non retenu (dème d'égée-méridionale | thíra)"
+  },
+  {
+   "qid": "Q6003918",
+   "name": "Imerovígli",
+   "langs": 12,
+   "why": "type non retenu (village grec | imerovígli)"
+  },
+  {
+   "qid": "Q8723418",
+   "name": "Emborío",
+   "langs": 11,
+   "why": "type non retenu (village de santorin | emborío)"
+  },
+  {
+   "qid": "Q433004",
+   "name": "Théra",
+   "langs": 9,
+   "why": "type non retenu (ancienne ville | théra)"
+  },
+  {
+   "qid": "Q12872621",
+   "name": "Athiniós",
+   "langs": 9,
+   "why": "type non retenu (établissement humain | athiniós)"
+  },
+  {
+   "qid": "Q12883365",
+   "name": "Períssa",
+   "langs": 8,
+   "why": "type non retenu (village grec | períssa)"
+  },
+  {
+   "qid": "Q7263523",
+   "name": "Pýrgos Kallístis",
+   "langs": 7,
+   "why": "type non retenu (village grec de santorin | pýrgos kallístis)"
+  },
+  {
+   "qid": "Q12246786",
+   "name": "Mesariá",
+   "langs": 7,
+   "why": "type non retenu (village grec | mesariá)"
+  },
+  {
+   "qid": "Q12877227",
+   "name": "Episkopí Goniás",
+   "langs": 6,
+   "why": "type non retenu (village de santorin | episkopí goniás)"
+  },
+  {
+   "qid": "Q15137643",
+   "name": "Manolás",
+   "langs": 5,
+   "why": "type non retenu (village grec | manolás)"
+  },
+  {
+   "qid": "Q21481742",
+   "name": "Fresque de la procession nautique",
+   "langs": 5,
+   "why": "type non retenu (fresque d'akrotiri | fresque de la procession nautique)"
+  },
+  {
+   "qid": "Q20981909",
+   "name": "Raid sur Santorin",
+   "langs": 5,
+   "why": "type non retenu (raid sur santorin)"
+  },
+  {
+   "qid": "Q16322686",
+   "name": "Vourvoúlos",
+   "langs": 5,
+   "why": "type non retenu (village de santorin | vourvoúlos)"
+  },
+  {
+   "qid": "Q12234211",
+   "name": "Karterádos",
+   "langs": 5,
+   "why": "type non retenu (village de santorin | karterádos)"
+  },
+  {
+   "qid": "Q2171022",
+   "name": "Royal Edward",
+   "langs": 4,
+   "why": "type non retenu (paquebot britannique | royal edward)"
+  },
+  {
+   "qid": "Q16322869",
+   "name": "Monólithos",
+   "langs": 4,
+   "why": "type non retenu (village de santorin | monólithos)"
+  },
+  {
+   "qid": "Q14215207",
+   "name": "Megalochóri",
+   "langs": 4,
+   "why": "type non retenu (village grec de santorin | megalochóri)"
+  },
+  {
+   "qid": "Q3161387",
+   "name": "Ágios Geórgios",
+   "langs": 4,
+   "why": "type non retenu (village de santorin | ágios geórgios)"
+  }
+ ]
+}

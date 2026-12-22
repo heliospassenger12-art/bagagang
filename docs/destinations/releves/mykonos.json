@@ -1,0 +1,240 @@
+{
+ "key": "mykonos",
+ "name": "Mykonos",
+ "aliases": [
+  "mykonos"
+ ],
+ "tz": "Europe/Athens",
+ "center": [
+  37.45,
+  25.33
+ ],
+ "wikidata": "Q190210",
+ "radiusKm": 10,
+ "handWritten": 0,
+ "places": [
+  {
+   "qid": "Q3556988",
+   "name": "Musée archéologique de Délos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.40083,
+   "lon": 25.26917,
+   "langs": 11,
+   "stars": 2,
+   "type": "musée | musée archéologique de délos",
+   "wikidataDescription": "musée en Grèce",
+   "frwiki": "Musée archéologique de Délos",
+   "image": "Exterior del Museu Arqueològic de Delos.JPG",
+   "description": "Le Musée archéologique de Délos (en grec moderne : Αρχαιολογικό Μουσείο Δήλου) est un musée installé sur l'île de Délos, dans le sud de la mer Égée, en Grèce. Le musée est connu pour sa vaste collection de statues découvertes sur le site antique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1472325",
+   "name": "Fteliá",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.461,
+   "lon": 25.37542,
+   "langs": 7,
+   "stars": 2,
+   "type": "site archéologique de l'île de mykonos | fteliá",
+   "wikidataDescription": "site archéologique de l'île de Mykonos, en Grèce",
+   "frwiki": "Fteliá",
+   "image": "Ftelia Bay, Mykonos, 060363.jpg",
+   "description": "Fteliá (en grec moderne : Φτελιά) est un site archéologique situé sur une plage de l'île de Mykonos, en Grèce.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3669454",
+   "name": "Église de la Panagía Paraportianí",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.4471,
+   "lon": 25.3257,
+   "langs": 7,
+   "stars": 2,
+   "type": "église de myconos | église de la panagía paraportianí",
+   "wikidataDescription": "église de Myconos, Égée-Méridionale, en Grèce",
+   "frwiki": "Église de la Panagía Paraportianí",
+   "image": "Mykonos Panagias Paraportiani.jpg",
+   "description": "L'église de la Panagía Paraportianí (en grec moderne : Εκκλησία της Παναγίας της Παραπορτιανής, « Notre-Dame de la porte latérale ») est une église chrétienne orthodoxe du XVe siècle, de style byzantin-cycladique, située à Mykonos (ville), dans l'archipel…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4785417",
+   "name": "Musée archéologique de Mykonos",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.45,
+   "lon": 25.32972,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée archéologique de mykonos",
+   "wikidataDescription": "",
+   "frwiki": "Musée archéologique de Mykonos",
+   "image": "Entrance to AM of Mykonos, 143546.jpg",
+   "description": "Le musée archéologique de Mykonos est un musée situé sur l'île de Mykonos, en Grèce. Ses collections comprennent des pièces datant de la période préhistorique à la période hellénistique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q12882680",
+   "name": "Monastère de la Panagía Tourlianí",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.4475,
+   "lon": 25.39194,
+   "langs": 5,
+   "stars": 2,
+   "type": "monastère | monastère de la panagía tourlianí",
+   "wikidataDescription": "monastère à Mykonos, en Grèce",
+   "frwiki": "Monastère de la Panagía Tourlianí",
+   "image": "Monastery of Panagia Tourliani 10.jpg",
+   "description": "Le monastère de la Panagía Tourlianí (grec moderne : Μοναστήρι Παναγίας Τουρλιανής) est un monastère orthodoxe situé sur l'île de Mýkonos, en Grèce. Il est situé au centre du village d'Áno Merá, dans la partie centrale de l'île.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15178241",
+   "name": "Musée maritime de la mer Égée",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.4453,
+   "lon": 25.3284,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée | musée maritime de la mer égée",
+   "wikidataDescription": "musée sur l'île de Mykonos en Grèce",
+   "frwiki": "Musée maritime de la mer Égée",
+   "image": "Mykonos Bougainvillée.JPG",
+   "description": "Le musée maritime égéen est un musée maritime situé à Mykonos, en Grèce. Le fondateur et président du musée, George M. Drakopoulos, a reçu l'Athens Academy Award et le World Ship Trust's Award for Individual Achievement pour la fondation du musée.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27663946",
+   "name": "Temple d'Artémis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.40083,
+   "lon": 25.26639,
+   "langs": 4,
+   "stars": 2,
+   "type": "temple grec antique | temple d'artémis",
+   "wikidataDescription": "temple grec antique à Délos",
+   "frwiki": "Temple d'Artémis (Délos)",
+   "image": "Temple Artemis Delos 0502236.jpg",
+   "description": "Le temple d'Artémis ou Artémision est un temple grec antique, dédié à Artémis, situé à Délos.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q27663912",
+   "name": "Temple d'Isis",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.3975,
+   "lon": 25.27083,
+   "langs": 4,
+   "stars": 2,
+   "type": "temple grec | temple d'isis",
+   "wikidataDescription": "temple grec à Délos, Grèce",
+   "frwiki": "Temple d'Isis (Délos)",
+   "image": "Delos Isistempel 01.jpg",
+   "description": "Le temple d'Isis est un ancien temple dédié à Isis sur l'île de Délos en Grèce.",
+   "textFrom": "wikipedia"
+  }
+ ],
+ "rejected": [
+  {
+   "qid": "Q173148",
+   "name": "Délos",
+   "langs": 70,
+   "why": "type non retenu (île des cyclades | délos)"
+  },
+  {
+   "qid": "Q1432110",
+   "name": "Aéroport de Mykonos",
+   "langs": 24,
+   "why": "type non retenu (aéroport desservant mykonos | aéroport de mykonos)"
+  },
+  {
+   "qid": "Q285086",
+   "name": "Cynthe",
+   "langs": 15,
+   "why": "type non retenu (mont | cynthe)"
+  },
+  {
+   "qid": "Q12286651",
+   "name": "Mykonos",
+   "langs": 13,
+   "why": "type non retenu (ville de grèce | mykonos)"
+  },
+  {
+   "qid": "Q1779651",
+   "name": "Colosse des Naxiens",
+   "langs": 10,
+   "why": "type non retenu (colosse des naxiens)"
+  },
+  {
+   "qid": "Q1550994",
+   "name": "Groupe d'Aphrodite, Pan et Éros",
+   "langs": 9,
+   "why": "type non retenu (groupe statuaire grec | groupe d'aphrodite, pan et éros)"
+  },
+  {
+   "qid": "Q12272087",
+   "name": "Áno Merá",
+   "langs": 8,
+   "why": "type non retenu (village de l'île de mykonos | áno merá)"
+  },
+  {
+   "qid": "Q4692667",
+   "name": "Ágios Stéfanos",
+   "langs": 6,
+   "why": "type non retenu (village | ágios stéfanos)"
+  },
+  {
+   "qid": "Q27663929",
+   "name": "Agora des Compétaliastes",
+   "langs": 5,
+   "why": "type non retenu (agora de délos | agora des compétaliastes)"
+  },
+  {
+   "qid": "Q6947604",
+   "name": "Moulins à vent de Mykonos",
+   "langs": 5,
+   "why": "type non retenu (moulins à vent de mykonos)"
+  },
+  {
+   "qid": "Q21693346",
+   "name": "Platýs Gialós",
+   "langs": 4,
+   "why": "type non retenu (établissement humain | platýs gialós)"
+  }
+ ]
+}
