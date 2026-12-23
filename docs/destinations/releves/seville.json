@@ -53,6 +53,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q498261",
+   "name": "Alcazar de Séville",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 37.38376,
+   "lon": -5.9914,
+   "langs": 45,
+   "stars": 3,
+   "type": "château fort espagnol classé | alcazar de séville",
+   "wikidataDescription": "château fort espagnol classé au patrimoine mondial",
+   "frwiki": "Alcazar de Séville",
+   "image": "Patio de la Montería, 01.jpg",
+   "description": "L'alcazar de Séville est un palais fortifié (alcazar) construit à Séville par les Omeyyades d'Espagne et modifié à plusieurs reprises pendant et après la période musulmane.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q956018",
    "name": "Place d'Espagne",
    "kind": "monument",
@@ -305,6 +325,25 @@
    "image": "Plaza de América (Séville).JPG",
    "description": "La place d'Amérique (espagnol : plaza de América) est une place de Séville (Andalousie, Espagne).",
    "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q7419759",
+   "name": "Église Sainte-Marie-Madeleine de Séville",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.39055,
+   "lon": -5.99841,
+   "langs": 8,
+   "stars": 2,
+   "type": "église espagnole | église sainte-marie-madeleine de séville",
+   "wikidataDescription": "église espagnole à Séville",
+   "frwiki": "Église Sainte-Marie-Madeleine de Séville",
+   "image": "Iglesia Magdalena Sevilla 006.jpg",
+   "description": "L'église Sainte-Maríe-Madeleine de Séville (en espagnol : Iglesia de Santa María Magdalena) est une église catholique et le siège d'une paroisse royale de Séville, en Andalousie. Le bâtiment est de style baroque.",
+   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -349,12 +388,6 @@
    "name": "Castilleja de Guzmán",
    "langs": 45,
    "why": "type non retenu (commune espagnole | castilleja de guzmán)"
-  },
-  {
-   "qid": "Q498261",
-   "name": "Alcazar de Séville",
-   "langs": 45,
-   "why": "doublon de Cathédrale Notre-Dame-du-Siège de Séville"
   },
   {
    "qid": "Q834479",
@@ -547,12 +580,6 @@
    "name": "Pablo de Olavide",
    "langs": 8,
    "why": "type non retenu (station du métro de séville | pablo de olavide)"
-  },
-  {
-   "qid": "Q7419759",
-   "name": "Église Sainte-Marie-Madeleine de Séville",
-   "langs": 8,
-   "why": "doublon de Musée des Beaux-Arts de Séville"
   }
  ]
 }

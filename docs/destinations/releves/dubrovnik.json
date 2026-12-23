@@ -93,6 +93,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q3434033",
+   "name": "Église Saint-Sauveur de Dubrovnik",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 42.6417,
+   "lon": 18.1069,
+   "langs": 18,
+   "stars": 2,
+   "type": "église saint-sauveur de dubrovnik",
+   "wikidataDescription": "",
+   "frwiki": "Église Saint-Sauveur de Dubrovnik",
+   "image": "Saint Saviour Church (Dubrovnik).jpg",
+   "description": "L'église Saint-Sauveur de Dubrovnik (en croate : Crkva sv. Spasa) est une petite église votive située à Dubrovnik, dans la Vieille Ville. Elle est dédiée à Jésus-Christ.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1442774",
    "name": "Pont Franjo-Tuđman",
    "kind": "monument",
@@ -148,6 +167,25 @@
    "frwiki": "Plage de Banje",
    "image": "Banje Beach.jpg",
    "description": "Banje est la plage la plus célèbre et la plus populaire de Dubrovnik en Croatie. La plage de galets est située à proximité immédiate de la vieille ville à l'est, entre l'hôtel Excelsior et le Lazaret.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q910661",
+   "name": "Vieille ville de Dubrovnik",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 42.64102,
+   "lon": 18.1091,
+   "langs": 7,
+   "stars": 2,
+   "type": "site du patrimoine mondial | vieille ville de dubrovnik",
+   "wikidataDescription": "site du patrimoine mondial en Croatie",
+   "frwiki": "Vieille ville de Dubrovnik",
+   "image": "Dubrovnik crop.jpg",
+   "description": "La vieille ville de Dubrovnik ou vieille ville de Raguse est le centre historique de cette ville du Sud de la Croatie située sur la côte dalmate.",
    "textFrom": "wikipedia"
   }
  ],
@@ -207,12 +245,6 @@
    "why": "type non retenu (séisme du 6 avril 1667 à dubrovnik)"
   },
   {
-   "qid": "Q3434033",
-   "name": "Église Saint-Sauveur de Dubrovnik",
-   "langs": 18,
-   "why": "doublon de Couvent franciscain de Dubrovnik"
-  },
-  {
    "qid": "Q22158904",
    "name": "Siège de Raguse",
    "langs": 16,
@@ -234,7 +266,7 @@
    "qid": "Q3509014",
    "name": "Tour de l'horloge de Dubrovnik",
    "langs": 11,
-   "why": "doublon de Couvent franciscain de Dubrovnik"
+   "why": "doublon de Palais Sponza"
   },
   {
    "qid": "Q2470079",
@@ -273,16 +305,10 @@
    "why": "type non retenu (village | vukovići)"
   },
   {
-   "qid": "Q910661",
-   "name": "Vieille ville de Dubrovnik",
-   "langs": 7,
-   "why": "doublon de Couvent franciscain de Dubrovnik"
-  },
-  {
    "qid": "Q5884916",
    "name": "Église de la Sainte-Annonciation de Dubrovnik",
    "langs": 7,
-   "why": "doublon de Couvent franciscain de Dubrovnik"
+   "why": "doublon de Vieille ville de Dubrovnik"
   },
   {
    "qid": "Q18199199",

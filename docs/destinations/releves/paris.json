@@ -308,6 +308,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q323767",
+   "name": "Tour Montparnasse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.84211,
+   "lon": 2.32198,
+   "langs": 47,
+   "stars": 3,
+   "type": "gratte-ciel | immeuble de bureaux",
+   "wikidataDescription": "gratte-ciel à Paris",
+   "frwiki": "Tour Montparnasse",
+   "image": "Remote view of the Tour Montparnasse & Eiffel Tower in 2005.jpg",
+   "description": "La tour Montparnasse est le plus haut gratte-ciel de Paris intra-muros, situé dans le quartier Necker (15e arrondissement).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q271639",
    "name": "Bois de Vincennes",
    "kind": "park",
@@ -346,6 +366,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q392564",
+   "name": "Grande mosquée de Paris",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.84194,
+   "lon": 2.355,
+   "langs": 46,
+   "stars": 3,
+   "type": "mosquée",
+   "wikidataDescription": "lieu de culte musulman relevant du patrimoine français, situé à Paris, fondé en 1926",
+   "frwiki": "Grande mosquée de Paris",
+   "image": "Grande Mosquée de Paris.JPG",
+   "description": "La grande mosquée de Paris (GMP) est une mosquée française construite dans le style hispano-mauresque avec un minaret de 33 mètres. Elle est située dans le quartier du Jardin-des-Plantes du 5e arrondissement de Paris, au no 2 bis place du Puits-de-l'Ermite.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q330564",
    "name": "Église de la Madeleine",
    "kind": "church",
@@ -365,23 +404,23 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q270273",
-   "name": "Lutèce",
+   "qid": "Q390418",
+   "name": "Pont Alexandre-III",
    "kind": "monument",
    "themes": [
     "monuments",
     "history",
     "photo"
    ],
-   "lat": 48.85472,
-   "lon": 2.3475,
+   "lat": 48.86361,
+   "lon": 2.31361,
    "langs": 44,
    "stars": 3,
-   "type": "site archéologique romain | cité romaine",
-   "wikidataDescription": "cité gallo-romaine, actuelle Paris",
-   "frwiki": "Lutèce",
-   "image": "Plan de Paris Lutece2 BNF07710745.png",
-   "description": "Lutèce est la forme francisée du nom employé par les Romains Lutetia ou Lutetia Parisiorum pour désigner la ville gallo-romaine connue aujourd'hui sous le nom de Paris ainsi que son oppidum.",
+   "type": "pont en arc par-dessous | pont en acier",
+   "wikidataDescription": "pont français",
+   "frwiki": "Pont Alexandre-III",
+   "image": "Pont Alexandre III from pont de la Concorde, Paris 17 May 2012.jpg",
+   "description": "Le pont Alexandre-III est un pont franchissant la Seine entre le 7e et le 8e arrondissement de Paris.",
    "textFrom": "wikipedia"
   },
   {
@@ -425,26 +464,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q643520",
-   "name": "Place Vendôme",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.8675,
-   "lon": 2.32944,
-   "langs": 41,
-   "stars": 3,
-   "type": "place",
-   "wikidataDescription": "place de Paris, en France",
-   "frwiki": "Place Vendôme",
-   "image": "The Place Vendôme Column-Paris.jpg",
-   "description": "La place Vendôme (ainsi nommée depuis 1799, après avoir porté successivement les noms de place des Conquêtes, de place Louis-le-Grand à partir de 1699 puis de place des Piques à partir de 1792) est une place de Paris, située dans le 1er arrondissement.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q857276",
    "name": "Musée d'Art moderne de Paris",
    "kind": "museum",
@@ -461,6 +480,25 @@
    "frwiki": "Musée d'Art moderne de Paris",
    "image": "Musée d'Art moderne de la Ville de Paris.jpg",
    "description": "Le musée d'Art moderne de Paris (anciennement : musée d'Art moderne de la Ville de Paris, MAMVP), ou MAM Paris, situé au 11, avenue du Président-Wilson dans le 16e arrondissement de Paris, est un musée d'art français.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1327886",
+   "name": "Musée Marmottan Monet",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.85928,
+   "lon": 2.26738,
+   "langs": 39,
+   "stars": 3,
+   "type": "musée d'art",
+   "wikidataDescription": "musée d'art à Paris, France",
+   "frwiki": "Musée Marmottan Monet",
+   "image": "Paris.- Musée Marmottan Monet.jpg",
+   "description": "Le musée Marmottan, devenu musée Marmottan Monet dans les années 1990, est un musée des beaux-arts situé à Paris.",
    "textFrom": "wikipedia"
   },
   {
@@ -540,60 +578,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q167863",
-   "name": "Musée du quai Branly - Jacques-Chirac",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "art"
-   ],
-   "lat": 48.86083,
-   "lon": 2.2975,
-   "langs": 36,
-   "stars": 3,
-   "type": "musée d'art | musée national | musée ethnographique",
-   "wikidataDescription": "musée de Paris, France",
-   "frwiki": "Musée du Quai Branly - Jacques-Chirac",
-   "image": "Musée du quai Branly - 20150801 16h07 (10629).jpg",
-   "description": "Le musée du Quai Branly - Jacques-Chirac, plus communément appelé musée du Quai Branly, anciennement musée des Arts et Civilisations d'Afrique, d'Asie, d'Océanie et des Amériques avant 2016, est un musée ethnographique situé dans le 7e arrondissement de…",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q295844",
-   "name": "Église Saint-Sulpice de Paris",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 48.851,
-   "lon": 2.33492,
-   "langs": 36,
-   "stars": 3,
-   "type": "église",
-   "wikidataDescription": "église située à Paris, en France",
-   "frwiki": "Église Saint-Sulpice de Paris",
-   "image": "Paris Saint-Sulpice Fassade 4-5 A.jpg",
-   "description": "L'église Saint-Sulpice est une église paroissiale catholique située dans le quartier de l'Odéon, dans le 6e arrondissement de Paris.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q730948",
-   "name": "Jardin des plantes de Paris",
+   "qid": "Q1414059",
+   "name": "Parc Monceau",
    "kind": "park",
    "themes": [
     "nature",
     "family"
    ],
-   "lat": 48.84389,
-   "lon": 2.35972,
-   "langs": 35,
+   "lat": 48.8794,
+   "lon": 2.30923,
+   "langs": 37,
    "stars": 3,
-   "type": "jardin botanique | jardin public",
-   "wikidataDescription": "jardin botanique de Paris, en France",
-   "frwiki": "Jardin des plantes de Paris",
-   "image": "Paris 75005 Grande Galerie de l'Evolution 20070804.jpg",
-   "description": "Le jardin des plantes de Paris, ou simplement Jardin des plantes, est un parc botanique, écologique et zoologique situé dans le 5e arrondissement de Paris.",
+   "type": "jardin à l'anglaise | jardin public",
+   "wikidataDescription": "espace vert du 8e arrondissement de Paris, France",
+   "frwiki": "Parc Monceau",
+   "image": "Parc Monceau 20060812 35.jpg",
+   "description": "Le parc Monceau (parfois appelé parc de Monceau) est un jardin d'agrément situé dans le quartier de l'Europe du 8e arrondissement de Paris.",
    "textFrom": "wikipedia"
   }
  ],
@@ -845,6 +845,12 @@
    "why": "type non retenu (commune française)"
   },
   {
+   "qid": "Q63167656",
+   "name": "incendie de Notre-Dame de Paris",
+   "langs": 58,
+   "why": "type non retenu (incendie d'un bâtiment)"
+  },
+  {
    "qid": "Q193193",
    "name": "Sainte-Chapelle",
    "langs": 57,
@@ -933,6 +939,12 @@
    "name": "coup d'État du 18 Brumaire an VIII",
    "langs": 49,
    "why": "type non retenu (coup d'état)"
+  },
+  {
+   "qid": "Q653054",
+   "name": "Conseil international des musées",
+   "langs": 49,
+   "why": "type non retenu (conseil muséal | organisation à but non lucratif)"
   },
   {
    "qid": "Q166180",
@@ -1063,18 +1075,6 @@
   {
    "qid": "Q197297",
    "name": "17e arrondissement de Paris",
-   "langs": 44,
-   "why": "type non retenu (arrondissement municipal en france)"
-  },
-  {
-   "qid": "Q191066",
-   "name": "15e arrondissement de Paris",
-   "langs": 44,
-   "why": "type non retenu (arrondissement municipal en france | circonscription élector)"
-  },
-  {
-   "qid": "Q187153",
-   "name": "14e arrondissement de Paris",
    "langs": 44,
    "why": "type non retenu (arrondissement municipal en france)"
   }

@@ -209,6 +209,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q688704",
+   "name": "Muséum d'histoire naturelle de Vienne",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.20513,
+   "lon": 16.35993,
+   "langs": 41,
+   "stars": 3,
+   "type": "musée d'histoire naturelle | collection | éditeur scientifique",
+   "wikidataDescription": "musée en Autriche",
+   "frwiki": "Musée d'histoire naturelle de Vienne",
+   "image": "Naturhistorisches Museum Wien 2.jpg",
+   "description": "Le musée d'histoire naturelle de Vienne, en allemand Naturhistorisches Museum Wien, est l’un des plus grands musées autrichiens. Il a été ouvert en 1889, soit deux ans avant le musée d'Histoire de l'Art, qui lui fait face.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q408847",
    "name": "Église Saint-Charles-Borromée",
    "kind": "church",
@@ -228,30 +247,11 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q698140",
-   "name": "Wiener Stadthalle",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.20231,
-   "lon": 16.33244,
-   "langs": 37,
-   "stars": 3,
-   "type": "salle de spectacles polyvalente",
-   "wikidataDescription": "",
-   "frwiki": "Wiener Stadthalle",
-   "image": "Stadthalle Wien ca 1972.jpg",
-   "description": "La Wiener Stadthalle, située à Vienne (Autriche), est un complexe omnisports conçu par l'architecte autrichien Roland Rainer, situé à Vienne (Autriche).Le complexe est construit entre 1953 et 1958 et agrandi en 1974 pour l'aménagement d'une nouvelle piscine.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q752283",
    "name": "Jardin zoologique de Schönbrunn",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -422,26 +422,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q701695",
-   "name": "Canal du Danube",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.2586,
-   "lon": 16.3693,
-   "langs": 27,
-   "stars": 2,
-   "type": "fleuve ou rivière",
-   "wikidataDescription": "bras du Danube à Vienne",
-   "frwiki": "Canal du Danube",
-   "image": "Donaukanal vom Ringturm sued.jpg",
-   "description": "Le canal du Danube, en allemand Donaukanal, est un ancien bras du Danube qui fut aménagé dans les années 1890, avec la construction d'une série de canaux et d'écluses, pour protéger la ville de Vienne des inondations.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q265129",
    "name": "Palais de la Sécession",
    "kind": "museum",
@@ -537,6 +517,45 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q532127",
+   "name": "Observatoire de Vienne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.23188,
+   "lon": 16.33417,
+   "langs": 26,
+   "stars": 2,
+   "type": "observatoire astronomique",
+   "wikidataDescription": "",
+   "frwiki": "Observatoire de Vienne",
+   "image": "Wien - Universitätssternwarte.JPG",
+   "description": "L'observatoire de Vienne (Universitäts-Sternwarte Wien) est un observatoire astronomique situé à Vienne, en Autriche. Le premier observatoire fut construit en 1753-1754, sur les bâtiments de l'université de Vienne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q694747",
+   "name": "Opéra populaire",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.2245,
+   "lon": 16.3504,
+   "langs": 26,
+   "stars": 2,
+   "type": "opéra",
+   "wikidataDescription": "salle d'opéra à Vienne, Autriche",
+   "frwiki": "Opéra populaire",
+   "image": "Wien - Volksoper.JPG",
+   "description": "L'Opéra populaire de Vienne, en allemand Volksoper, est après l'opéra national (Staatsoper) le second plus important opéra viennois.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q59435",
    "name": "Musée Leopold",
    "kind": "museum",
@@ -572,25 +591,6 @@
    "frwiki": "Stadttempel",
    "image": "Stadttempel Vienna September 2006 010.jpg",
    "description": "Le Stadttempel (« Temple de la ville » en allemand) est la synagogue principale de Vienne. Il se trouve au 4 Seitenstettengasse dans le premier arrondissement viennois, l'Innere Stadt, d'où le nom qu'on lui donne parfois de \"Seitenstettentempel\".",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q372676",
-   "name": "Musée des techniques de Vienne",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 48.19093,
-   "lon": 16.31803,
-   "langs": 20,
-   "stars": 2,
-   "type": "musée des technologies | musée de l'automobile",
-   "wikidataDescription": "musée en Autriche",
-   "frwiki": "Musée des Techniques de Vienne",
-   "image": "Wien - Technisches Museum (2).JPG",
-   "description": "Le musée des Techniques de Vienne (Technisches Museum Wien en allemand, abrégé en TMW) est un musée consacré à l’histoire des techniques avec un intérêt particulier pour le développement technologique des pays alpins.",
    "textFrom": "wikipedia"
   }
  ],
@@ -680,16 +680,16 @@
    "why": "type non retenu (événement annuel)"
   },
   {
-   "qid": "Q688704",
-   "name": "Muséum d'histoire naturelle de Vienne",
-   "langs": 41,
-   "why": "doublon de Musée d'Histoire de l'art de Vienne"
-  },
-  {
    "qid": "Q259120",
    "name": "Leopoldstadt",
    "langs": 37,
    "why": "type non retenu (arrondissement de vienne)"
+  },
+  {
+   "qid": "Q698140",
+   "name": "Wiener Stadthalle",
+   "langs": 37,
+   "why": "relu à la main : salle de spectacles et de sport"
   },
   {
    "qid": "Q101095813",
@@ -872,6 +872,12 @@
    "why": "type non retenu (arrondissement de vienne)"
   },
   {
+   "qid": "Q701695",
+   "name": "Canal du Danube",
+   "langs": 27,
+   "why": "relu à la main : cours d’eau"
+  },
+  {
    "qid": "Q279260",
    "name": "Hôtel Sacher Wien",
    "langs": 25,
@@ -912,12 +918,6 @@
    "name": "Salière de Cellini",
    "langs": 21,
    "why": "type non retenu (sculpture | salière)"
-  },
-  {
-   "qid": "Q697578",
-   "name": "Grande Roue de Vienne",
-   "langs": 21,
-   "why": "doublon de Prater de Vienne"
   },
   {
    "qid": "Q165636",

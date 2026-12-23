@@ -348,8 +348,9 @@
   {
    "qid": "Q270263",
    "name": "Zoo de Londres",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -460,6 +461,44 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q917820",
+   "name": "Musée de Londres",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 51.5179,
+   "lon": -0.1048,
+   "langs": 36,
+   "stars": 3,
+   "type": "musée d'histoire locale | association caritative",
+   "wikidataDescription": "musée de Londres, fondé en 1976, consacré à l'histoire de la capitale britannique",
+   "frwiki": "Musée de Londres",
+   "image": "Museum of London interior Lord Mayors Coach.jpg",
+   "description": "Le musée de Londres (en anglais : London Museum) est un musée de Londres (Royaume-Uni), fondé en 1976, consacré à l'histoire de la capitale britannique du paléolithique jusqu'à aujourd'hui.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q525481",
+   "name": "Queen Elizabeth Olympic Park",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 51.54615,
+   "lon": -0.01269,
+   "langs": 36,
+   "stars": 3,
+   "type": "parc | parc olympique | privately owned public space",
+   "wikidataDescription": "complexe sportif à Londres, Angleterre",
+   "frwiki": "Parc olympique de Londres",
+   "image": "Olympic Park, London, 16 April 2012.jpg",
+   "description": "Le parc olympique de Londres, officiellement baptisé Queen Elizabeth Olympic Park, est un complexe sportif se trouvant à Stratford, dans le borough londonien de Newham, construit pour les Jeux olympiques d'été de 2012.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1335201",
    "name": "St Martin-in-the-Fields",
    "kind": "church",
@@ -537,61 +576,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1199924",
-   "name": "National Maritime Museum",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 51.4811,
-   "lon": -0.00556,
-   "langs": 34,
-   "stars": 3,
-   "type": "musée maritime | musée militaire | musée national",
-   "wikidataDescription": "musée maritime britannique",
-   "frwiki": "National Maritime Museum",
-   "image": "EH1211481 National Maritime Museum 10 (cropped).JPG",
-   "description": "Le National Maritime Museum de Londres est le plus important musée maritime britannique et l'un des plus importants au monde.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q757178",
-   "name": "HMS Belfast",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 51.50667,
-   "lon": -0.08139,
-   "langs": 33,
-   "stars": 3,
-   "type": "croiseur léger | musée national | navire musée | navire préservé",
-   "wikidataDescription": "navire de guerre",
-   "frwiki": "HMS Belfast",
-   "image": "HMS Belfast (C35) (9899954683).jpg",
-   "description": "Le HMS Belfast (C35) est un croiseur léger de classe Town de la Royal Navy. C'est l'un des seuls navires de la Seconde Guerre mondiale conservé par les Britanniques, il est aujourd'hui dans le port de Londres.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q1344889",
-   "name": "Somerset House",
-   "kind": "monument",
+   "qid": "Q1130266",
+   "name": "Lambeth Palace",
+   "kind": "church",
    "themes": [
     "monuments",
-    "history",
-    "photo"
+    "history"
    ],
-   "lat": 51.51111,
-   "lon": -0.11778,
-   "langs": 33,
+   "lat": 51.49556,
+   "lon": -0.11972,
+   "langs": 34,
    "stars": 3,
-   "type": "bâtiment",
-   "wikidataDescription": "ancien bâtiment de la Couronne à Londres",
-   "frwiki": "Somerset House",
-   "image": "Somerset House, Strand.jpg",
-   "description": "La Somerset House est un grand bâtiment néo-classique situé directement au nord du Waterloo Bridge, sur la rive gauche de la Tamise, dans le centre de Londres. Il donne directement sur le Strand, l'une des plus célèbres avenues de la capitale britannique.",
+   "type": "église | palais",
+   "wikidataDescription": "église britannique",
+   "frwiki": "Lambeth Palace",
+   "image": "Lambeth Palace London 240404.jpg",
+   "description": "Lambeth Palace est la résidence londonienne officielle de l’archevêque de Canterbury. Il se trouve, comme son nom l'indique, à Lambeth sur la rive sud de la Tamise un peu en amont du palais de Westminster qui se trouve sur l'autre berge.",
    "textFrom": "wikipedia"
   }
  ],
@@ -1065,16 +1065,16 @@
    "why": "type non retenu (district de londres)"
   },
   {
+   "qid": "Q30274958",
+   "name": "Incendie de la tour Grenfell",
+   "langs": 37,
+   "why": "relu à la main : catastrophe, pas un lieu à visiter"
+  },
+  {
    "qid": "Q124230",
    "name": "Paddington",
    "langs": 36,
    "why": "type non retenu (district de londres)"
-  },
-  {
-   "qid": "Q739700",
-   "name": "East End",
-   "langs": 36,
-   "why": "type non retenu (quartier)"
   }
  ]
 }

@@ -543,8 +543,9 @@
   {
    "qid": "Q220063",
    "name": "Zoo de Lisbonne",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -1006,12 +1007,6 @@
    "why": "type non retenu (santa justa)"
   },
   {
-   "qid": "Q1786397",
-   "name": "Santa Maria dos Olivais",
-   "langs": 15,
-   "why": "type non retenu (freguesia du portugal | santa maria dos olivais)"
-  },
-  {
    "qid": "Q1786441",
    "name": "Santiago",
    "langs": 15,
@@ -1040,6 +1035,12 @@
    "name": "MEO Portugal",
    "langs": 15,
    "why": "type non retenu (meo portugal)"
+  },
+  {
+   "qid": "Q1786389",
+   "name": "Penha de França",
+   "langs": 15,
+   "why": "type non retenu (freguesia du portugal | penha de frança)"
   }
  ]
 }

@@ -113,8 +113,9 @@
   {
    "qid": "Q725108",
    "name": "Skansen",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -324,10 +325,10 @@
   {
    "qid": "Q260304",
    "name": "Gröna Lund",
-   "kind": "experience",
+   "kind": "themePark",
    "themes": [
-    "family",
-    "nature"
+    "funParks",
+    "family"
    ],
    "lat": 59.32373,
    "lon": 18.09882,
@@ -881,6 +882,12 @@
    "why": "type non retenu (station du métro de stockholm | rådhuset)"
   },
   {
+   "qid": "Q1734280",
+   "name": "Hôpital universitaire Karolinska",
+   "langs": 19,
+   "why": "type non retenu (bâtiment de la commune de solna | hôpital universitaire karo)"
+  },
+  {
    "qid": "Q619484",
    "name": "Synagogue de Stockholm",
    "langs": 19,
@@ -897,12 +904,6 @@
    "name": "Ministère des Affaires étrangères",
    "langs": 18,
    "why": "type non retenu (ministère du gouvernement suédois | ministère des affaires é)"
-  },
-  {
-   "qid": "Q1734280",
-   "name": "Hôpital universitaire Karolinska",
-   "langs": 18,
-   "why": "type non retenu (bâtiment de la commune de solna | hôpital universitaire karo)"
   },
   {
    "qid": "Q404416",
@@ -1049,12 +1050,6 @@
    "why": "type non retenu (bâtiment de la commune de stockholm | söderstadion)"
   },
   {
-   "qid": "Q3277165",
-   "name": "Acne Studios",
-   "langs": 14,
-   "why": "type non retenu (marque de vêtements | acne studios)"
-  },
-  {
    "qid": "Q1820063",
    "name": "Tranholmen",
    "langs": 14,
@@ -1077,6 +1072,12 @@
    "name": "Hägersten-Liljeholmen",
    "langs": 13,
    "why": "type non retenu (ancien district | hägersten-liljeholmen)"
+  },
+  {
+   "qid": "Q606458",
+   "name": "Enskede-Årsta-Vantör",
+   "langs": 13,
+   "why": "type non retenu (district | enskede-årsta-vantör)"
   }
  ]
 }

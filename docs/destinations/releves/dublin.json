@@ -111,6 +111,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q1067803",
+   "name": "Cathédrale Christ Church de Dublin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.34337,
+   "lon": -6.27098,
+   "langs": 29,
+   "stars": 2,
+   "type": "cathédrale christ church de dublin",
+   "wikidataDescription": "",
+   "frwiki": "Cathédrale Christ Church de Dublin",
+   "image": "Christ Church Cathedral, Dublin - Cathédrale Christ Church de Dublin.jpg",
+   "description": "La cathédrale Christ Church (Christ Church) ou cathédrale de la Sainte-Trinité (The Cathedral of the Holy Trinity) de Dublin est une cathédrale anglicane irlandaise.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q2018379",
    "name": "Galerie nationale d'Irlande",
    "kind": "museum",
@@ -288,8 +307,9 @@
   {
    "qid": "Q220027",
    "name": "Zoo de Dublin",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -302,6 +322,25 @@
    "frwiki": "Zoo de Dublin",
    "image": "ORIGINAL Dublin Zoo Logo.JPG",
    "description": "Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd'hui plus de 28 hectares de ce parc.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1798235",
+   "name": "Pro-cathédrale Sainte-Marie de Dublin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 53.35083,
+   "lon": -6.25917,
+   "langs": 16,
+   "stars": 2,
+   "type": "pro-cathédrale catholique de dublin | pro-cathédrale sainte-marie de dublin",
+   "wikidataDescription": "pro-cathédrale catholique de Dublin",
+   "frwiki": "Pro-cathédrale Sainte-Marie de Dublin",
+   "image": "Dublin St. Mary's Pro-Cathedral at Marlborough Street 2012 09 28.jpg",
+   "description": "La pro-cathédrale Sainte-Marie de Dublin (en irlandais : Leas-Ardeaglais Naomh Muire, en anglais : St Mary's Pro-Cathedral) est une pro-cathédrale catholique irlandaise dédiée à la Vierge Marie.",
    "textFrom": "wikipedia"
   },
   {
@@ -435,12 +474,6 @@
    "name": "Ligue gaélique",
    "langs": 29,
    "why": "type non retenu (mouvement culturel irlandais | ligue gaélique)"
-  },
-  {
-   "qid": "Q1067803",
-   "name": "Cathédrale Christ Church de Dublin",
-   "langs": 29,
-   "why": "doublon de Château de Dublin"
   },
   {
    "qid": "Q856559",
@@ -621,12 +654,6 @@
    "name": "Pont James Joyce",
    "langs": 16,
    "why": "doublon de Pont Samuel Beckett"
-  },
-  {
-   "qid": "Q1798235",
-   "name": "Pro-cathédrale Sainte-Marie de Dublin",
-   "langs": 16,
-   "why": "doublon de Spire de Dublin"
   },
   {
    "qid": "Q2377845",

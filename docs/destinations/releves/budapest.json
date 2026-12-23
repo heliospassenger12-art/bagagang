@@ -328,8 +328,9 @@
   {
    "qid": "Q922178",
    "name": "Ménagerie et Jardin des plantes métropolitain",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],

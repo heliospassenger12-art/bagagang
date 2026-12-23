@@ -483,6 +483,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q822101",
+   "name": "Musée d'histoire nationale d'Athènes",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 37.9775,
+   "lon": 23.73278,
+   "langs": 19,
+   "stars": 2,
+   "type": "musée | musée d'histoire nationale d'athènes",
+   "wikidataDescription": "musée à Athènes",
+   "frwiki": "Musée d'histoire nationale d'Athènes",
+   "image": "Old Parliament Athens.JPG",
+   "description": "Le musée d'histoire nationale d'Athènes (en grec moderne : Εθνικό Ιστορικό Μουσείο) est un musée centré sur l'histoire de la Grèce de la prise de Constantinople par les Turcs en 1453 à la Seconde Guerre mondiale.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1788831",
    "name": "Musée de la Guerre d'Athènes",
    "kind": "museum",
@@ -538,6 +557,25 @@
    "image": "National Art Gallery building in Athens.jpg",
    "description": "La pinacothèque nationale d’Athènes (en grec moderne : Εθνική Πινακοθήκη), officiellement pinacothèque nationale - musée Aléxandros Soútzos (Εθνική Πινακοθήκη-Μουσείο Αλεξάνδρου Σούτζου), située dans le quartier Pangráti de la capitale grecque, abrite les…",
    "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1628075",
+   "name": "Cathédrale Saint-Denys-l'Aréopagite d'Athènes",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 37.9791,
+   "lon": 23.73461,
+   "langs": 17,
+   "stars": 2,
+   "type": "église d'athènes | cathédrale saint-denys-l'aréopagite d'athènes",
+   "wikidataDescription": "église d'Athènes, Attique, en Grèce",
+   "frwiki": "Cathédrale Saint-Denys-l'Aréopagite d'Athènes",
+   "image": "Άγιος Διονύσιος Αεροπαγίτης 6648.jpg",
+   "description": "La cathédrale Saint-Denys-l'Aréopagite d'Athènes (en grec moderne : Καθολικός Καθεδρικός Ναός Αγίου Διονυσίου Αρεοπαγίτη) est une cathédrale catholique située à Athènes en Grèce, siège de l'archidiocèse d'Athènes. Elle est dédiée à Denys l'Aréopagite.",
+   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -556,7 +594,7 @@
   {
    "qid": "Q58976",
    "name": "Le Pirée",
-   "langs": 85,
+   "langs": 86,
    "why": "type non retenu (ville et port de la région de l'attique | le pirée)"
   },
   {
@@ -842,6 +880,12 @@
    "why": "type non retenu (quartier d'athènes | exárcheia)"
   },
   {
+   "qid": "Q2720176",
+   "name": "Stade de la Paix et de l'Amitié",
+   "langs": 21,
+   "why": "type non retenu (salle omnisports | stade de la paix et de l'amitié)"
+  },
+  {
    "qid": "Q15958739",
    "name": "Mosquée Tzistarakis",
    "langs": 20,
@@ -882,12 +926,6 @@
    "name": "Moscháto-Távros",
    "langs": 19,
    "why": "type non retenu (commune grecque | moscháto-távros)"
-  },
-  {
-   "qid": "Q822101",
-   "name": "Musée d'histoire nationale d'Athènes",
-   "langs": 19,
-   "why": "doublon de Cathédrale de l'Annonciation d'Athènes"
   },
   {
    "qid": "Q902329",
@@ -948,12 +986,6 @@
    "name": "Georgios Averoff",
    "langs": 17,
    "why": "type non retenu (navire de guerre | georgios averoff)"
-  },
-  {
-   "qid": "Q1628075",
-   "name": "Cathédrale Saint-Denys-l'Aréopagite d'Athènes",
-   "langs": 17,
-   "why": "doublon de Musée numismatique d'Athènes"
   },
   {
    "qid": "Q760023",
@@ -1020,6 +1052,12 @@
    "name": "Préparthénon",
    "langs": 14,
    "why": "type non retenu (bâtiment d'attique | préparthénon)"
+  },
+  {
+   "qid": "Q1235412",
+   "name": "Metaxourgeío",
+   "langs": 14,
+   "why": "type non retenu (quartier d'athènes | metaxourgeío)"
   }
  ]
 }

@@ -247,6 +247,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q265745",
+   "name": "Église Saint-Michel de Munich",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.1388,
+   "lon": 11.5705,
+   "langs": 22,
+   "stars": 2,
+   "type": "église allemande de munich | église saint-michel de munich",
+   "wikidataDescription": "église allemande de Munich",
+   "frwiki": "Église Saint-Michel de Munich",
+   "image": "Michael-Kirche 2014-08-02.JPG",
+   "description": "L’église Saint-Michel est un large édifice religieux catholique sis au centre de la ville de Munich, en Bavière (Allemagne).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q251712",
    "name": "Feldherrnhalle",
    "kind": "monument",
@@ -302,6 +321,25 @@
    "frwiki": "Musée national bavarois",
    "image": "Bayerisches Nationalmuseum Muenchen-1.jpg",
    "description": "Le Musée national bavarois (en allemand : Bayerisches Nationalmuseum) est un musée, fondé en 1855, situé sur la Prinzregentenstrasse à Munich en Bavière. Il abrite des salles d’exposition totalisant environ 13 000 mètres carrés sur trois étages.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q707645",
+   "name": "Église Saint-Pierre de Munich",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.1365,
+   "lon": 11.5759,
+   "langs": 21,
+   "stars": 2,
+   "type": "édifice religieux allemand | église saint-pierre de munich",
+   "wikidataDescription": "édifice religieux allemand",
+   "frwiki": "Église Saint-Pierre de Munich",
+   "image": "St. Peter - Alter Peter - München.jpg",
+   "description": "L'église Saint-Pierre (Peterskirche), dont la tour est surnommée der Alte Peter (le Vieux Pierre), est l'église la plus ancienne de Munich.",
    "textFrom": "wikipedia"
   },
   {
@@ -424,8 +462,9 @@
   {
    "qid": "Q264691",
    "name": "Zoo de Munich",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -555,45 +594,6 @@
    "image": "Muenchen- Friedensenangel.JPG",
    "description": "L'Ange de la Paix (en allemand : Friedensengel) est un monument situé dans le quartier munichois de Bogenhausen. Il a été conçu par Heinrich Düll, Georg Pezold et Max Heilmaier.",
    "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q707660",
-   "name": "Jardin botanique de Munich",
-   "kind": "park",
-   "themes": [
-    "nature",
-    "family"
-   ],
-   "lat": 48.16313,
-   "lon": 11.49995,
-   "langs": 14,
-   "stars": 2,
-   "type": "jardin | jardin botanique de munich",
-   "wikidataDescription": "jardin en Allemagne",
-   "frwiki": "Jardin botanique de Munich",
-   "image": "Aerial image of the Botanical Garden Munich-Nymphenburg (view from the west).jpg",
-   "description": "Le Jardin botanique de Munich (en allemand : Botanischer Garten München-Nymphenburg) est un jardin botanique et arboretum situé à Munich, en Bavière, au 65 Menzinger Straße. Il est situé au nord du parc du château de Nymphenburg.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q438199",
-   "name": "Ancien cimetière du Sud",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 48.12727,
-   "lon": 11.56488,
-   "langs": 12,
-   "stars": 2,
-   "type": "cimetière allemand | ancien cimetière du sud",
-   "wikidataDescription": "cimetière allemand",
-   "frwiki": "Ancien cimetière du Sud",
-   "image": "Grabdenkmäler auf dem Münchner Südfriedhof 70.jpg",
-   "description": "L'ancien cimetière du Sud (Alter Südfriedhof) est un cimetière de Munich (Allemagne), ainsi nommé depuis la création en 1977 d'un nouveau cimetière au sud de la ville.",
-   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -673,7 +673,7 @@
    "qid": "Q565507",
    "name": "Conférence de Munich sur la sécurité",
    "langs": 38,
-   "why": "doublon de Glyptothèque de Munich"
+   "why": "relu à la main : conférence annuelle, pas un lieu"
   },
   {
    "qid": "Q256507",
@@ -784,22 +784,10 @@
    "why": "doublon de Alte Pinakothek"
   },
   {
-   "qid": "Q265745",
-   "name": "Église Saint-Michel de Munich",
-   "langs": 22,
-   "why": "doublon de Cathédrale Notre-Dame de Munich"
-  },
-  {
    "qid": "Q312590",
    "name": "Fujitsu Siemens Computers",
    "langs": 21,
    "why": "type non retenu (fujitsu siemens computers)"
-  },
-  {
-   "qid": "Q707645",
-   "name": "Église Saint-Pierre de Munich",
-   "langs": 21,
-   "why": "doublon de Cathédrale Notre-Dame de Munich"
   },
   {
    "qid": "Q256290",
@@ -1042,6 +1030,12 @@
    "why": "type non retenu (établissement humain | neuhausen-nymphenburg)"
   },
   {
+   "qid": "Q479813",
+   "name": "Westfriedhof",
+   "langs": 13,
+   "why": "type non retenu (station du métro de munich | westfriedhof)"
+  },
+  {
    "qid": "Q439114",
    "name": "Josephsplatz",
    "langs": 13,
@@ -1076,6 +1070,12 @@
    "name": "Wettersteinplatz",
    "langs": 13,
    "why": "type non retenu (station du métro de munich | wettersteinplatz)"
+  },
+  {
+   "qid": "Q479493",
+   "name": "Westendstraße",
+   "langs": 13,
+   "why": "type non retenu (station du métro de munich | westendstraße)"
   }
  ]
 }

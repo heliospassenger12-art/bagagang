@@ -56,19 +56,25 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q820892', 'Petit Palais', 'museum', ['museums', 'art'], 48.86603, 2.31456, 3, 'Le Petit Palais, construit à l\'occasion de l\'Exposition universelle de 1900 par l\'architecte Charles Girault, abrite le musée des Beaux-Arts de la ville de Paris.', 'Petit Palais Paris 2.jpg', 'Petit Palais'),
         // prettier-ignore
+        p('Q323767', 'Tour Montparnasse', 'monument', ['monuments', 'history', 'photo'], 48.84211, 2.32198, 3, 'La tour Montparnasse est le plus haut gratte-ciel de Paris intra-muros, situé dans le quartier Necker (15e arrondissement).', 'Remote view of the Tour Montparnasse & Eiffel Tower in 2005.jpg', 'Tour Montparnasse'),
+        // prettier-ignore
         p('Q271639', 'Bois de Vincennes', 'park', ['nature', 'family'], 48.82806, 2.43306, 3, 'Le bois de Vincennes est un bois situé dans le 12e arrondissement de Paris. Avec une superficie de 995 hectares, dont plus de la moitié boisée, c\'est le premier espace vert parisien, devant le bois de Boulogne à l\'ouest de la capitale.', 'Bois de Vincennes DSC03761.JPG', 'Bois de Vincennes'),
         // prettier-ignore
         p('Q28924', 'Catacombes de Paris', 'museum', ['museums', 'history'], 48.83397, 2.33245, 3, 'Les catacombes de Paris, terme utilisé pour nommer l\'ossuaire municipal, sont à l\'origine une partie des anciennes carrières souterraines situées dans le 14e arrondissement de Paris, reliées entre elles par des galeries d\'inspection.', 'Catacumbas, París, Francia, 2022-11-01, DD 117-119 HDR.jpg', 'Catacombes de Paris'),
         // prettier-ignore
+        p('Q392564', 'Grande mosquée de Paris', 'church', ['monuments', 'history'], 48.84194, 2.355, 3, 'La grande mosquée de Paris (GMP) est une mosquée française construite dans le style hispano-mauresque avec un minaret de 33 mètres. Elle est située dans le quartier du Jardin-des-Plantes du 5e arrondissement de Paris, au no 2 bis place du Puits-de-l\'Ermite.', 'Grande Mosquée de Paris.JPG', 'Grande mosquée de Paris'),
+        // prettier-ignore
         p('Q330564', 'Église de la Madeleine', 'church', ['monuments', 'history'], 48.87, 2.32444, 3, 'L’église de la Madeleine est une église paroissiale catholique située sur la place de la Madeleine, dans le 8e arrondissement de Paris.', 'Eglise de la Madeleine 2024.jpg', 'Église de la Madeleine'),
+        // prettier-ignore
+        p('Q390418', 'Pont Alexandre-III', 'monument', ['monuments', 'history', 'photo'], 48.86361, 2.31361, 3, 'Le pont Alexandre-III est un pont franchissant la Seine entre le 7e et le 8e arrondissement de Paris.', 'Pont Alexandre III from pont de la Concorde, Paris 17 May 2012.jpg', 'Pont Alexandre-III'),
         // prettier-ignore
         p('Q335277', 'Pont Neuf', 'monument', ['monuments', 'history', 'photo'], 48.8575, 2.34167, 3, 'Le pont Neuf ou Pont-Neuf est, malgré son nom, actuellement le pont le plus ancien existant à Paris. Il traverse la Seine à la pointe ouest de l\'île de la Cité.', 'The western sides of the Île de la Cité and the Pont Neuf, 14 July 2008.jpg', 'Pont Neuf'),
         // prettier-ignore
         p('Q936633', 'Palais Bourbon', 'monument', ['monuments', 'history', 'photo'], 48.86207, 2.31868, 3, 'Le palais Bourbon est le bâtiment qui abrite depuis 1879 l\'Assemblée nationale française, situé sur le quai d\'Orsay dans le 7e arrondissement de Paris, dans l’enfilade du pont de la Concorde et de la place de la Concorde.', 'Concorde Assemblée Nationale.jpg', 'Palais Bourbon'),
         // prettier-ignore
-        p('Q643520', 'Place Vendôme', 'monument', ['monuments', 'history', 'photo'], 48.8675, 2.32944, 3, 'La place Vendôme (ainsi nommée depuis 1799, après avoir porté successivement les noms de place des Conquêtes, de place Louis-le-Grand à partir de 1699 puis de place des Piques à partir de 1792) est une place de Paris, située dans le 1er arrondissement.', 'The Place Vendôme Column-Paris.jpg', 'Place Vendôme'),
-        // prettier-ignore
         p('Q857276', 'Musée d\'Art moderne de Paris', 'museum', ['museums', 'art'], 48.8643, 2.2978, 3, 'Le musée d\'Art moderne de Paris (anciennement : musée d\'Art moderne de la Ville de Paris, MAMVP), ou MAM Paris, situé au 11, avenue du Président-Wilson dans le 16e arrondissement de Paris, est un musée d\'art français.', 'Musée d\'Art moderne de la Ville de Paris.jpg', 'Musée d\'Art moderne de Paris'),
+        // prettier-ignore
+        p('Q1327886', 'Musée Marmottan Monet', 'museum', ['museums', 'art'], 48.85928, 2.26738, 3, 'Le musée Marmottan, devenu musée Marmottan Monet dans les années 1990, est un musée des beaux-arts situé à Paris.', 'Paris.- Musée Marmottan Monet.jpg', 'Musée Marmottan Monet'),
         // prettier-ignore
         p('Q334186', 'Abbaye Royale de Saint-Germain-des-Prés', 'church', ['monuments', 'history'], 48.85389, 2.33444, 3, 'L\'abbaye Saint-Germain-des-Prés (Sancti Germani de pratis), qui comprend l\'actuelle église Saint-Germain-des-Prés, est une ancienne abbaye bénédictine de Paris (France), située 3 place Saint-Germain-des-Prés dans l\'actuel 6e arrondissement.', 'Paris St-Germain-des-Prés.jpg', 'Abbaye de Saint-Germain-des-Prés'),
         // prettier-ignore
@@ -78,11 +84,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q838691', 'Muséum national d\'histoire naturelle', 'museum', ['museums', 'history'], 48.84222, 2.35611, 3, 'Le Muséum national d\'histoire naturelle (MNHN) est un établissement français d\'enseignement supérieur, de recherche et de diffusion de la culture scientifique naturaliste (sciences de la vie, sciences de la Terre, anthropologie et disciplines dérivées),…', 'Grande galerie de l\'évolution, Paris 10 April 2014.jpg', 'Muséum national d\'histoire naturelle'),
         // prettier-ignore
-        p('Q167863', 'Musée du quai Branly - Jacques-Chirac', 'museum', ['museums', 'art'], 48.86083, 2.2975, 3, 'Le musée du Quai Branly - Jacques-Chirac, plus communément appelé musée du Quai Branly, anciennement musée des Arts et Civilisations d\'Afrique, d\'Asie, d\'Océanie et des Amériques avant 2016, est un musée ethnographique situé dans le 7e arrondissement de…', 'Musée du quai Branly - 20150801 16h07 (10629).jpg', 'Musée du Quai Branly - Jacques-Chirac'),
-        // prettier-ignore
-        p('Q295844', 'Église Saint-Sulpice de Paris', 'church', ['monuments', 'history'], 48.851, 2.33492, 3, 'L\'église Saint-Sulpice est une église paroissiale catholique située dans le quartier de l\'Odéon, dans le 6e arrondissement de Paris.', 'Paris Saint-Sulpice Fassade 4-5 A.jpg', 'Église Saint-Sulpice de Paris'),
-        // prettier-ignore
-        p('Q730948', 'Jardin des plantes de Paris', 'park', ['nature', 'family'], 48.84389, 2.35972, 3, 'Le jardin des plantes de Paris, ou simplement Jardin des plantes, est un parc botanique, écologique et zoologique situé dans le 5e arrondissement de Paris.', 'Paris 75005 Grande Galerie de l\'Evolution 20070804.jpg', 'Jardin des plantes de Paris'),
+        p('Q1414059', 'Parc Monceau', 'park', ['nature', 'family'], 48.8794, 2.30923, 3, 'Le parc Monceau (parfois appelé parc de Monceau) est un jardin d\'agrément situé dans le quartier de l\'Europe du 8e arrondissement de Paris.', 'Parc Monceau 20060812 35.jpg', 'Parc Monceau'),
       ],
     };
   })(),
@@ -144,6 +146,10 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q749808', 'Imperial War Museum', 'museum', ['museums', 'history'], 51.49583, -0.10861, 3, 'L’Imperial War Museum (Musée Impérial de la Guerre) est un organisme national de musées militaires britannique créé en 1917 et aujourd\'hui composé de cinq sites, dont trois à Londres.', 'Imperial War Museum. London, UK.jpg', 'Imperial War Museum'),
         // prettier-ignore
+        p('Q917820', 'Musée de Londres', 'museum', ['museums', 'history'], 51.5179, -0.1048, 3, 'Le musée de Londres (en anglais : London Museum) est un musée de Londres (Royaume-Uni), fondé en 1976, consacré à l\'histoire de la capitale britannique du paléolithique jusqu\'à aujourd\'hui.', 'Museum of London interior Lord Mayors Coach.jpg', 'Musée de Londres'),
+        // prettier-ignore
+        p('Q525481', 'Queen Elizabeth Olympic Park', 'park', ['nature', 'family'], 51.54615, -0.01269, 3, 'Le parc olympique de Londres, officiellement baptisé Queen Elizabeth Olympic Park, est un complexe sportif se trouvant à Stratford, dans le borough londonien de Newham, construit pour les Jeux olympiques d\'été de 2012.', 'Olympic Park, London, 16 April 2012.jpg', 'Parc olympique de Londres'),
+        // prettier-ignore
         p('Q1335201', 'St Martin-in-the-Fields', 'church', ['monuments', 'history'], 51.50889, -0.12694, 3, 'L\'église St Martin-in-the-Fields (littéralement, Saint-Martin-des-Champs) est une église anglicane située au coin nord-est de Trafalgar Square dans la Cité de Westminster, Londres. Elle est dédiée à saint Martin de Tours.', 'St martin in the fields exterior.jpg', 'St Martin-in-the-Fields (Londres)'),
         // prettier-ignore
         p('Q533697', 'Cimetière de Highgate', 'monument', ['monuments', 'history', 'photo'], 51.567, -0.147, 3, 'Le cimetière de Highgate est un cimetière situé à Highgate, un quartier du nord de Londres (Royaume-Uni).', 'Highgate Cemetery East.JPG', 'Cimetière de Highgate'),
@@ -152,11 +158,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q195436', 'Tate Britain', 'museum', ['museums', 'art'], 51.49111, -0.1275, 3, 'La Tate Britain, connue de 1897 à 1932 sous le nom de National Gallery of British Art, puis de Tate Gallery de 1932 à 2000, est un musée d\'art situé dans le quartier de Millbank, dans la Cité de Westminster, à Londres, en Angleterre.', 'Tate Britain, Millbank - panoramio (1).jpg', 'Tate Britain'),
         // prettier-ignore
-        p('Q1199924', 'National Maritime Museum', 'museum', ['museums', 'history'], 51.4811, -0.00556, 3, 'Le National Maritime Museum de Londres est le plus important musée maritime britannique et l\'un des plus importants au monde.', 'EH1211481 National Maritime Museum 10 (cropped).JPG', 'National Maritime Museum'),
-        // prettier-ignore
-        p('Q757178', 'HMS Belfast', 'museum', ['museums', 'history'], 51.50667, -0.08139, 3, 'Le HMS Belfast (C35) est un croiseur léger de classe Town de la Royal Navy. C\'est l\'un des seuls navires de la Seconde Guerre mondiale conservé par les Britanniques, il est aujourd\'hui dans le port de Londres.', 'HMS Belfast (C35) (9899954683).jpg', 'HMS Belfast'),
-        // prettier-ignore
-        p('Q1344889', 'Somerset House', 'monument', ['monuments', 'history', 'photo'], 51.51111, -0.11778, 3, 'La Somerset House est un grand bâtiment néo-classique situé directement au nord du Waterloo Bridge, sur la rive gauche de la Tamise, dans le centre de Londres. Il donne directement sur le Strand, l\'une des plus célèbres avenues de la capitale britannique.', 'Somerset House, Strand.jpg', 'Somerset House'),
+        p('Q1130266', 'Lambeth Palace', 'church', ['monuments', 'history'], 51.49556, -0.11972, 3, 'Lambeth Palace est la résidence londonienne officielle de l’archevêque de Canterbury. Il se trouve, comme son nom l\'indique, à Lambeth sur la rive sud de la Tamise un peu en amont du palais de Westminster qui se trouve sur l\'autre berge.', 'Lambeth Palace London 240404.jpg', 'Lambeth Palace'),
       ],
     };
   })(),
@@ -208,13 +210,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1127325', 'Pont Milvius', 'monument', ['monuments', 'history', 'photo'], 41.93556, 12.46694, 3, 'Le pont Milvius (en italien ponte Milvio, dans l\'usage familier des Romains ponte Mollo ou ponte Molle — littéralement « pont mou » — aussi, en latin : pons Mulvius ou pons Milvius) est un pont romain en arc fortifié-porte de ville du IIe siècle av.', 'Ponte Milvio HD.jpg', 'Pont Milvius'),
         // prettier-ignore
+        p('Q863593', 'Église Santa Maria Della Vittoria de Rome', 'church', ['monuments', 'history'], 41.90466, 12.49434, 3, 'L’église Santa Maria della Vittoria de Rome est une église baroque romaine. Elle est le siège du titre cardinalice Santa Maria della Vittoria. Elle se situe au 17 de la Via XX Settembre (métro ligne A : Repubblica).', 'Santa Maria della Vittoria in Rome - Front.jpg', 'Église Santa Maria della Vittoria de Rome'),
+        // prettier-ignore
         p('Q944814', 'Théâtre de Pompée', 'monument', ['localCulture', 'monuments'], 41.89528, 12.47361, 3, 'Le théâtre de Pompée est un théâtre romain situé au Champ de Mars, à Rome, dans l\'actuel rione du Parione, construit par le consul Pompée, « un des grands conquérants de Rome » entre 61 et 55 av. J.-C.', 'Theatre of Pompey 3D cut out.png', 'Théâtre de Pompée'),
+        // prettier-ignore
+        p('Q867329', 'Église Saint-Charles-des-Quatre-Fontaines', 'church', ['monuments', 'history'], 41.90181, 12.49074, 3, 'L\'église Saint-Charles-aux-Quatre-Fontaines (en italien San Carlo alle Quattro Fontane) est une église de Rome, située dans le rione (quartier) Monti.', 'San Carlo alle Quattro Fontane - Front.jpg', 'Église Saint-Charles-aux-Quatre-Fontaines'),
         // prettier-ignore
         p('Q685940', 'Basilique Sainte-Croix-de-Jérusalem', 'church', ['monuments', 'history'], 41.88778, 12.51639, 3, 'La basilique Sainte-Croix-de-Jérusalem (en latin : Basilica Sanctae Crucis in Hierusalem, en italien : Basilica di Santa Croce in Gerusalemme) est une basilique catholique de Rome. C\'est l\'une des sept églises de pèlerinage de Rome.', 'Santa croce di gerusalemme at Night.jpg', 'Basilique Sainte-Croix-de-Jérusalem'),
         // prettier-ignore
-        p('Q569253', 'Basilique Santa Maria degli Angeli e dei Martiri', 'church', ['monuments', 'history'], 41.90306, 12.49694, 3, 'La basilique Sainte-Marie-des-Anges-et-des-Martyrs (en italien : basilica Santa Maria degli Angeli e dei Martiri) est une basilique religieuse catholique de Rome, située place de la République, non loin de la gare de Roma Termini.', 'Basilica di Santa Maria degli Angeli e dei Martiri - 22-11-2019.jpg', 'Basilique Santa Maria degli Angeli e dei Martiri'),
-        // prettier-ignore
-        p('Q1229008', 'Église et couvent de la Trinité-des-Monts de Rome', 'church', ['monuments', 'history'], 41.90625, 12.48358, 3, 'L\'église de la Sainte-Trinité-des-Monts (en italien : chiesa della Santissima Trinità dei Monti) de Rome, lieu de culte catholique, est l\'une des églises nationales françaises de Rome.', 'Trinità dei Monti (Rome) - esterno.jpg', 'Église et couvent de la Trinité-des-Monts'),
+        p('Q42003', 'Jardins du Vatican', 'park', ['nature', 'family'], 41.90306, 12.45056, 3, 'Les jardins du Vatican (en italien : Giardini Vaticani) au Vatican sont un ensemble de jardins urbains qui couvrent plus de la moitié de la superficie du territoire du Vatican, du Sud au Nord-Est.', 'Vatikanische Gaerten Museen Rom.jpg', 'Jardins du Vatican'),
         // prettier-ignore
         p('Q2266081', 'Galerie nationale d\'art ancien', 'museum', ['museums', 'art'], 41.90278, 12.48953, 2, 'La galerie nationale d’Art ancien (en italien : Gallerie nazionali d\'Arte antica) est une galerie de peintures fondée en 1895 à Rome.', 'PalaisBarberini-Facade avant du palais.JPG', 'Galerie nationale d\'Art ancien'),
         // prettier-ignore
@@ -222,9 +226,13 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q15055388', 'Musée national étrusque de la villa Giulia', 'museum', ['museums', 'art'], 41.91864, 12.47626, 2, 'Le Musée national étrusque de la villa Giulia (en italien, Museo Nazionale Etrusco di Villa Giulia) est un musée de Rome consacré aux civilisations étrusque et falisque. C\'est le plus grand musée étrusque du monde.', 'Villa Giulia modified.jpg', 'Musée national étrusque de la villa Giulia'),
         // prettier-ignore
+        p('Q1971299', 'Palais Colonna', 'museum', ['museums', 'art'], 41.89764, 12.48421, 2, 'Le palais Colonna est la demeure historique de la famille Colonna. Le palais est proche de la piazza Venezia à Rome, il abrite notamment la galerie Colonna, la salle de l\'apothéose de Martin V et les appartements Isabella.', 'Trevi - palazzo colonna e basilica santi apostoli 01.JPG', 'Palais Colonna (Rome)'),
+        // prettier-ignore
         p('Q1275123', 'Musée de la Civilisation romaine', 'museum', ['museums', 'history'], 41.83152, 12.47774, 2, 'Le musée de la Civilisation romaine (italien : Museo della civiltà romana) est situé à Rome, dans le quartier de l\'EUR.', 'Roma EUR Colonnato MCR BW.jpg', 'Musée de la Civilisation romaine'),
         // prettier-ignore
         p('Q2669644', 'Musée d\'Art contemporain de Rome', 'museum', ['museums', 'art'], 41.91282, 12.50222, 2, 'Le musée d\'Art contemporain de Rome, ou MACRo (Museo di Arte contemporanea di Roma), est un musée municipal d\'art contemporain situé près de porta Pia dans le quartier Salario à Rome.', 'Macro Rome2.jpg', 'Musée d\'Art contemporain de Rome'),
+        // prettier-ignore
+        p('Q1318133', 'Musée national d\'art oriental', 'museum', ['museums', 'art'], 41.83246, 12.47167, 2, 'Le musée national d\'Art oriental (en italien : Museo nazionale d\'arte orientale) était un musée de Rome, en Italie, consacré aux arts de l\'Orient, depuis le Moyen-Orient jusqu\'au Japon et sur une très longue période qui va, par exemple, depuis l\'Anatolie…', 'Museo Nazionale Arte Orientale Palazzo Brancaccio.jpg', 'Musée national d\'Art oriental'),
       ],
     };
   })(),
@@ -274,19 +282,31 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q2013874', 'Place d\'Espagne', 'monument', ['monuments', 'history', 'photo'], 41.37504, 2.14911, 2, 'La place d\'Espagne (en catalan : Plaça d\'Espanya) est une place publique du centre de Barcelone, située à la frontière des arrondissements de l\'Eixample et de Sants-Montjuïc. Elle est la porte d\'entrée, urbanistique et touristique, de la colline de Montjuïc.', 'Plaça d\'Espanya (Barcelona) 03.jpg', 'Place d\'Espagne (Barcelone)'),
         // prettier-ignore
-        p('Q1333395', 'Els Quatre Gats', 'monument', ['monuments', 'history', 'photo'], 41.38578, 2.17367, 2, 'Els Quatre Gats (en français : Les Quatre Chats), est un célèbre ancien cabaret de Barcelone, en Catalogne, fondé en 1897 par Pere Romeu dans le quartier gothique de la ville.', '15-10-27-Els Quatre Gats-RalfR-WMA 2729.jpg', 'Els Quatre Gats'),
-        // prettier-ignore
         p('Q1200948', 'Aquarium de Barcelone', 'aquarium', ['funParks', 'family'], 41.37667, 2.18417, 2, 'L\'aquarium de Barcelone (en catalan : Aquàrium de Barcelona), situé dans le port Vell de Barcelone, est le principal et unique grand aquarium de la ville et de la Catalogne.', 'Queen Angelfish 14-05-2009 15-24-48.JPG', 'Aquarium de Barcelone'),
         // prettier-ignore
         p('Q791045', 'Avinguda Diagonal', 'neighborhood', ['photo', 'shopping'], 41.39639, 2.15806, 2, 'L’avenue Diagonale (nom officiel en catalan : avinguda Diagonal) est une avenue et l\'une des principales artères de Barcelone, Catalogne, en Espagne.', 'AvingudaDiagonal.jpg', 'Avenue Diagonale'),
         // prettier-ignore
         p('Q593202', 'Dona i ocell', 'monument', ['monuments', 'history', 'photo'], 41.37781, 2.14697, 2, 'La sculpture Femme et oiseau (en catalan : dona i ocell [ˈdɔ.nə j uˈseʎ]) est une œuvre de Joan Miró de 22 mètres de haut située dans le parc Joan-Miró de Barcelone. Réalisée en 1983, C\'est la dernière œuvre de grande dimension du maître.', 'Dona i Ocell.JPG', 'Femme et Oiseau'),
         // prettier-ignore
+        p('Q3571337', 'Museu Historia de Barcelone', 'museum', ['museums', 'history'], 41.3839, 2.17769, 2, 'Le musée d\'Histoire de Barcelone (en catalan : Museu d\'Història de Barcelona ; en espagnol : Museo de Historia de Barcelona), également connu par son acronyme MUHBA, est un musée qui conserve, étudie, expose et transmet le patrimoine historique de la ville…', 'MUHBA- Façana.350002.JPG', 'Musée d\'Histoire de Barcelone'),
+        // prettier-ignore
         p('Q1046405', 'Casa Calvet', 'monument', ['monuments', 'history', 'photo'], 41.39083, 2.17306, 2, 'La casa Calvet est un bâtiment construit à Barcelone par l\'architecte catalan Antoni Gaudí.', 'Gaudí Calvet edited.jpg', 'Casa Calvet'),
+        // prettier-ignore
+        p('Q1062480', 'Poble espanyol', 'monument', ['monuments', 'history', 'photo'], 41.36914, 2.14669, 2, 'Le Poble Espanyol (nom catalan) ou Pueblo Español (nom espagnol), dont le nom signifie « village espagnol », est un musée à l\'air libre situé sur la montagne de Montjuïc, dans la ville de Barcelone.', 'Porta del Poble Espanyol de Montjuïc - 20200818 181705.jpg', 'Poble espanyol'),
+        // prettier-ignore
+        p('Q2500125', 'Château de Montjuïc', 'monument', ['monuments', 'history', 'photo'], 41.36342, 2.16617, 2, 'Le château de Montjuïc est une ancienne forteresse militaire qui surplombe la ville de Barcelone depuis la montagne de Montjuïc à 176 mètres d\'altitude. Il est transformé en musée militaire après la guerre d\'Espagne par le dictateur Franco.', 'Κάστρο Μονζουίκ 3231 - 3233.jpg', 'Château de Montjuïc'),
+        // prettier-ignore
+        p('Q126453', 'Cimetière de Montjuïc', 'monument', ['monuments', 'history', 'photo'], 41.35213, 2.15363, 2, 'Le cimetière de Montjuïc (en catalan : Cementiri de Montjuïc), anciennement « cimetière du Sud-Ouest » et appelé populairement « nouveau cimetière », est un cimetière situé sur la colline de Montjuïc à Barcelone.', 'Montijuïc Cemetery.jpg', 'Cimetière de Montjuïc'),
+        // prettier-ignore
+        p('Q2293331', 'Église Notre-Dame-du-Pin de Barcelone', 'church', ['monuments', 'history'], 41.38222, 2.17389, 2, 'L\'église Notre-Dame-du-Pin est un édifice religieux catholique d\'architecture gothique datant du XVe siècle, située à Barcelone. Elle a reçu le titre de basilique mineure en 1925.', 'Basilique Ste Marie Pin Barcelone 6.jpg', 'Église Notre-Dame-du-Pin de Barcelone'),
         // prettier-ignore
         p('Q1321526', 'Monastère de Pedralbes', 'church', ['monuments', 'history'], 41.39556, 2.11222, 2, 'Le monastère royal de Sainte Marie de Pedralbes est un ensemble de bâtiments gothiques de Barcelone.', 'Monestir de Pedralbes. Aèria.jpg', 'Monastère de Pedralbes'),
         // prettier-ignore
+        p('Q2890127', 'Musée du chocolat de Barcelone', 'museum', ['museums', 'history'], 41.38706, 2.18182, 2, 'Le Musée du chocolat de Barcelone (en catalan Museu de la Xocolata) se situe dans la ville de Barcelone en Catalogne (Espagne).', 'Museu de la Xocolata de Barcelona façana.JPG', 'Musée du chocolat de Barcelone'),
+        // prettier-ignore
         p('Q1048705', 'Château des trois dragons', 'museum', ['museums', 'history'], 41.38807, 2.18339, 2, 'Le Château des Trois Dragons (en catalan, Castell dels Tres Dragons) est le nom populaire du bâtiment moderniste construit par Lluís Domènech i Montaner en 1887-1888 pour accueillir un café-restaurant pour l\'Exposition universelle de 1888.', 'Tres Dragons 2022.jpg', 'Château des Trois Dragons'),
+        // prettier-ignore
+        p('Q1286354', 'Musée maritime de Barcelone', 'museum', ['museums', 'history'], 41.37503, 2.17637, 2, 'Le musée maritime de Barcelone (MMB) (Museu Marítim de Barcelona) est situé dans le bâtiment des Drassanes, arsenaux royaux de Barcelone, destinés à la construction navale entre le XIIIe siècle et le XVIIIe siècle.', 'Drassanes barcelona.jpg', 'Musée maritime de Barcelone'),
       ],
     };
   })(),
@@ -374,7 +394,7 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q924335', 'Stedelijk Museum Amsterdam', 'museum', ['museums', 'art'], 52.35778, 4.87972, 3, 'Le Stedelijk Museum Amsterdam (ou Het Stedelijk) est une fondation d\'art moderne et d\'art contemporain de la capitale néerlandaise Amsterdam. Il est situé près du Rijksmuseum, du musée Van Gogh et du Concertgebouw, dans le quartier d\'Amsterdam Oud-Zuid.', 'De nieuwe vleugel van het Stedelijk Museum Amsterdam.jpg', 'Stedelijk Museum Amsterdam'),
         // prettier-ignore
-        p('Q503319', 'Stade Olympique', 'monument', ['sport', 'monuments'], 52.34342, 4.85419, 3, 'Le stade olympique d\'Amsterdam (en néerlandais : Olympisch Stadion Amsterdam) est un stade olympique d\'Amsterdam construit par l\'architecte Jan Wils à l\'occasion des Jeux olympiques de 1928.', 'OS-Amsterdam.JPG', 'Stade olympique d\'Amsterdam'),
+        p('Q1056152', 'Palais royal d\'Amsterdam', 'monument', ['monuments', 'history', 'photo'], 52.37317, 4.89136, 3, 'Le palais royal d\'Amsterdam (Koninklijk Paleis te Amsterdam) est un palais royal qui se trouve à Amsterdam, la capitale des Pays-Bas, sur le Dam, la principale place de la ville.', 'Palacio Real, Ámsterdam, Países Bajos, 2016-05-30, DD 07-09 HDR.jpg', 'Palais royal d\'Amsterdam'),
         // prettier-ignore
         p('Q839050', 'Place du Dam', 'monument', ['monuments', 'history', 'photo'], 52.37306, 4.89278, 3, 'La place du Dam, en abrégé le Dam (De Dam en néerlandais), est la principale place de la capitale néerlandaise Amsterdam. Ses remarquables bâtiments en font l\'un des endroits les plus connus et importants de la ville.', 'Amsterdam - Dak van de Stad (14).jpg', 'Place du Dam'),
         // prettier-ignore
@@ -394,11 +414,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1344400', 'Magere Brug', 'monument', ['monuments', 'history', 'photo'], 52.36359, 4.90236, 2, 'Le Magere Brug (Pont Maigre en Français) est un pont sur l\'Amstel au centre d\'Amsterdam aux Pays-Bas. Il relie les deux rives de la rivière à hauteur de la Kerkstraat, entre le Keizersgracht et le Prinsengracht.', 'Magere Brug.jpg', 'Magere Brug'),
         // prettier-ignore
+        p('Q623558', 'Vieille église d\'Amsterdam', 'church', ['monuments', 'history'], 52.37417, 4.89806, 2, 'L\'Oude Kerk (en français « Vieille Église ») est une église d\'Amsterdam dont la construction a débuté en 1300. Elle est la plus ancienne église de la ville.', 'Amsterdam-508-Oude Kerk-2010-gje.jpg', 'Oude Kerk d\'Amsterdam'),
+        // prettier-ignore
         p('Q1350009', 'H\'Art Museum', 'museum', ['museums', 'art'], 52.365, 4.9025, 2, 'L’Hermitage Amsterdam est une dépendance du musée de l\'Ermitage de Saint-Pétersbourg à Amsterdam. La dépendance est située à l\'Amstelhof. Le musée a été ouvert partiellement en 2004 et complètement le 19 juin 2009.', 'Hermitage Amsterdam - Ingang.JPG', 'Musée H\'ART'),
         // prettier-ignore
         p('Q1820897', 'Musée d\'Amsterdam', 'museum', ['museums', 'history'], 52.37028, 4.89083, 2, 'Le musée d\'Amsterdam (en néerlandais : Amsterdam Museum, appelé jusqu\'en 2011 Amsterdams Historisch Museum, « musée historique d\'Amsterdam ») est le musée historique de la ville néerlandaise d\'Amsterdam.', 'Amsterdams Historisch Museum.jpg', 'Musée d\'Amsterdam'),
         // prettier-ignore
         p('Q1853707', 'Synagogue portugaise d\'Amsterdam', 'church', ['monuments', 'history'], 52.3675, 4.90528, 2, 'La Synagogue portugaise, également connue sous les noms d\'Esnoga (en judéo-espagnol אסנוגה) ou de Snoge, est une synagogue séfarade du XVIIe siècle, située à Amsterdam aux Pays-Bas. Elle est située sur le Mr.', 'EsnogaAmsterdam.jpg', 'Synagogue portugaise d\'Amsterdam'),
+        // prettier-ignore
+        p('Q1576733', 'Jardin botanique d\'Amsterdam', 'park', ['nature', 'family'], 52.36697, 4.90844, 2, 'Le Jardin botanique d\'Amsterdam ou l\'Hortus Botanicus Amsterdam a été fondé à Amsterdam aux Pays-Bas en 1638. Il contient plus de six mille arbres et plantes, tropicales et indigènes.', 'Hortus Botanicus (17527952245).jpg', 'Jardin botanique d\'Amsterdam'),
         // prettier-ignore
         p('Q702726', 'Musée historique juif', 'museum', ['museums', 'history'], 52.3673, 4.90384, 2, 'Le musée historique juif (Joods Historisch Museum en néerlandais) est un musée de la ville d\'Amsterdam consacré à l\'histoire, la culture et la religion du peuple juif à la fois aux Pays-Bas et dans le reste du monde.', 'Mikwe1.jpg', 'Musée historique juif'),
         // prettier-ignore
@@ -417,8 +441,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q1409805', 'Leidseplein', 'monument', ['monuments', 'history', 'photo'], 52.36413, 4.88297, 2, 'La Leidseplein (« Place de Leyde » en néerlandais) est l\'une des places principales de la capitale néerlandaise Amsterdam, située au sud-ouest du centre-ville et au nord-ouest du Rijksmuseum, dans l\'arrondissement Centre.', 'Leidseplein Amsterdam3.jpg', 'Leidseplein'),
         // prettier-ignore
         p('Q683180', 'Muntplein', 'monument', ['monuments', 'history', 'photo'], 52.36694, 4.89333, 2, 'La Muntplein, également connue en français en tant que place de la Monnaie, est une métonymie désignant le pont enjambant le Singel, à l\'endroit où il prend naissance comme prolongement de l\'Amstel, en tant que place, dans la capitale néerlandaise Amsterdam.', 'Munttoren (Amsterdam).JPG', 'Muntplein (Amsterdam)'),
-        // prettier-ignore
-        p('Q613854', 'Noorderkerk', 'church', ['monuments', 'history'], 52.37968, 4.88646, 2, 'La Noorderkerk (signifiant Église du nord en néerlandais) est une église située dans le quartier du Jordaan à Amsterdam. Elle est rattachée à l\'Église protestante aux Pays-Bas.', 'Noorderkerk.jpg', 'Noorderkerk'),
         // prettier-ignore
         p('Q2301532', 'Waterlooplein', 'monument', ['monuments', 'history', 'photo'], 52.36833, 4.90167, 2, 'La Waterlooplein (« Place Waterloo » en néerlandais) est l\'une des places principales de la capitale néerlandaise Amsterdam, située dans l\'arrondissement Centre, non loin des quais de la rive droite de l\'Amstel et du Blauwbrug, vers lesquels elle mène…', 'Amsterdam - Waterlooplein - Waterlooplein Market.jpg', 'Waterlooplein'),
       ],
@@ -530,6 +552,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1190657', 'Musée Poldi-Pezzoli', 'museum', ['museums', 'art'], 45.46866, 9.19158, 2, 'Le musée Poldi Pezzoli (Museo Poldi Pezzoli) est une casa museo (« maison-musée ») située au 12 via Manzoni, au centre de la ville de Milan, près du Teatro alla Scala, inauguré officiellement le 25 avril 1881.', 'Il palazzo che ospita il Museo Poldi-Pezzoli in via Manzoni, Milano.jpg', 'Musée Poldi-Pezzoli'),
         // prettier-ignore
+        p('Q51105', 'Palais royal de Milan', 'museum', ['museums', 'art'], 45.46305, 9.19115, 2, 'Le palais royal de Milan (en italien, Palazzo Reale di Milano) est un palais du centre de Milan, situé face au Duomo.', 'Veduta di tre quarti del Palazzo Reale di Milano.jpg', 'Palais royal de Milan'),
+        // prettier-ignore
         p('Q963111', 'Tour Unicredit', 'monument', ['monuments', 'history', 'photo'], 45.48384, 9.18988, 2, 'La tour UniCredit (en italien : Torre UniCredit) est un gratte-ciel de Milan en Italie.', 'Milan skyline with Unicredit Tower and Bosco Verticale.jpg', 'Tour UniCredit'),
         // prettier-ignore
         p('Q810080', 'Basilique Saint-Laurent de Milan', 'church', ['monuments', 'history'], 45.45806, 9.18212, 2, 'La basilique Saint-Laurent de Milan (en italien, Chiesa di San Lorenzo Maggiore) est une église construite entre 364 et 402 et remaniée au XVIIIe siècle, dédiée à Laurent de Rome, située dans la ville de Milan en Italie.', 'Milano - Basilica san Lorenzo a porta Ticinese.jpg', 'Basilique Saint-Laurent de Milan'),
@@ -556,11 +580,9 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q616863', 'Palazzo Lombardia', 'monument', ['monuments', 'history', 'photo'], 45.4866, 9.1961, 2, 'Le Palazzo Lombardia (au cours de la phase de chantier, Nouveau siège de la Région Lombardie) est un complexe de bâtiments, dont une tour de 161 mètres, inauguré le 21 mars 2011, construit à Milan par l\'architecte sino-américain Ieoh Ming Pei qui s\'inscrit…', 'Palazzo Lombardia (17165328959).jpg', 'Palazzo Lombardia'),
         // prettier-ignore
+        p('Q3757721', 'Galerie d\'art moderne de Milan', 'museum', ['museums', 'art'], 45.4725, 9.19972, 2, 'La Galerie d\'art moderne de Milan (en italien : Galleria d\'Arte Moderna, dit aussi GAM) est un musée d\'art moderne dont les collections sont hébergées dans la Villa Reale situé au 16, via Palestro à Milan (Italie).', 'La Villa Reale di Milano, vista generale.jpg', 'Galerie d\'art moderne de Milan'),
+        // prettier-ignore
         p('Q604908', 'Musée archéologique de Milan', 'museum', ['museums', 'history'], 45.46562, 9.17872, 2, 'Le musée archéologique de Milan (en italien, Civico Museo Archeologico di Milano) est un musée d\'archéologie situé à Milan en Italie.', 'Civico museo archeologico di Milano a01.jpg', 'Musée archéologique de Milan'),
-        // prettier-ignore
-        p('Q838986', 'Musée Bagatti Valsecchi', 'museum', ['museums', 'art'], 45.46963, 9.19527, 2, 'Le musée Bagatti Valsecchi, une demeure historique du XIXe siècle, est situé au cœur de la ville de Milan (Italie).', '20161101 Palazzo Bagatti Valsecchi, Facciata via Santo Spirito.jpg', 'Musée Bagatti Valsecchi'),
-        // prettier-ignore
-        p('Q947082', 'Musée des sciences et des techniques Léonard de Vinci', 'museum', ['museums', 'history'], 45.46302, 9.17124, 2, 'Le musée des sciences et des techniques Léonard de Vinci (Museo Nazionale della Scienza e della Tecnica « Leonardo da Vinci ») de Milan en Lombardie en Italie, est l\'un des plus grands et importants musées technico-scientifiques du monde.', 'Chiostri del Museo Nazionale Scienza e Tecnologia Leonardo da Vinci.jpg', 'Musée des sciences et des techniques Léonard de Vinci'),
       ],
     };
   })(),
@@ -628,6 +650,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q170103', 'Gendarmenmarkt', 'monument', ['monuments', 'history', 'photo'], 52.51361, 13.39278, 2, 'Le Gendarmenmarkt (en français : « Place du Marché des Gendarmes ») est une place située au centre de Berlin, dans l\'arrondissement de Mitte et le quartier historique de Friedrichstadt.', 'Gendarmenmarkt 2010 11 01.jpg', 'Gendarmenmarkt'),
         // prettier-ignore
+        p('Q679101', 'Église Sainte-Marie de Berlin', 'church', ['monuments', 'history'], 52.52056, 13.40667, 2, 'L\'église Sainte-Marie (en allemand : St. Marien ou Marienkirche) est une église luthérienne-évangélique de Berlin située sur la Karl-Liebknecht-Straße, à proximité de la Fernsehturm, dans le quartier de Mitte.', '2018-08-09 DE Berlin-Mitte, Marienkirche (49912530273).jpg', 'Église Sainte-Marie de Berlin'),
+        // prettier-ignore
         p('Q688335', 'Musée historique allemand', 'museum', ['museums', 'history'], 52.51806, 13.39694, 2, 'Le Musée historique allemand (Deutsches Historisches Museum, DHM) est un musée créé en 1987 à Berlin-Ouest par la République fédérale d’Allemagne et consacré à l’histoire de l’Allemagne. C’est l’un des musées les plus visités de Berlin.', 'Berlin, Mitte, Unter den Linden, Zeughaus 09.jpg', 'Musée historique allemand'),
         // prettier-ignore
         p('Q637834', 'Deutsche Oper Berlin', 'monument', ['localCulture', 'monuments'], 52.51278, 13.30833, 2, 'L\'Opéra allemand de Berlin (en allemand : Deutsche Oper Berlin) est une salle d\'opéra située dans le quartier de Berlin-Charlottenbourg de la capitale allemande. Cette salle de 1865 places est l\'un des plus grands théâtres de l’État.', 'Berlin DeutscheOper asv2021-03 img1.jpg', 'Opéra allemand de Berlin'),
@@ -668,6 +692,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q308720', 'Burgtheater', 'monument', ['localCulture', 'monuments'], 48.21028, 16.36139, 3, 'Le Burgtheater est un théâtre de Vienne fondé en 1741. Théâtre le plus important d\'Autriche, il est considéré comme l\'une des scènes les plus importantes d\'Europe.', 'Wien - Burgtheater.JPG', 'Burgtheater'),
         // prettier-ignore
+        p('Q688704', 'Muséum d\'histoire naturelle de Vienne', 'museum', ['museums', 'history'], 48.20513, 16.35993, 3, 'Le musée d\'histoire naturelle de Vienne, en allemand Naturhistorisches Museum Wien, est l’un des plus grands musées autrichiens. Il a été ouvert en 1889, soit deux ans avant le musée d\'Histoire de l\'Art, qui lui fait face.', 'Naturhistorisches Museum Wien 2.jpg', 'Musée d\'histoire naturelle de Vienne'),
+        // prettier-ignore
         p('Q408847', 'Église Saint-Charles-Borromée', 'church', ['monuments', 'history'], 48.19828, 16.37188, 3, 'L\'église Saint-Charles-Borromée (en allemand : Karlskirche) est une église catholique située sur la Karlsplatz dans le 4e arrondissement de Vienne, Autriche.', 'Wien - Karlskirche (1).JPG', 'Église Saint-Charles-Borromée de Vienne'),
         // prettier-ignore
         p('Q752283', 'Jardin zoologique de Schönbrunn', 'zoo', ['funParks', 'family', 'nature'], 48.18222, 16.3025, 3, 'Le jardin zoologique de Schönbrunn est un parc zoologique autrichien situé dans la capitale, Vienne, sur les terrains du château de Schönbrunn. Il fut fondé en 1752 et est resté en activité depuis, ce qui en fait le plus ancien zoo du monde encore en activité.', 'Tiergarten Schoenbrunn Koala 1.jpg', 'Jardin zoologique de Schönbrunn'),
@@ -698,11 +724,13 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q699943', 'Museumsquartier', 'museum', ['museums', 'art'], 48.20333, 16.35889, 2, 'Le MuseumsQuartier Wien (MQ) est, à Vienne en Autriche, un complexe culturel, installé dans les anciennes écuries impériales. Il s\'étend sur 9, ce qui en fait l\'un des plus grands complexes culturels au monde.', 'MuseumsQuartier Wien Sept 2020 1.jpg', 'Museumsquartier'),
         // prettier-ignore
+        p('Q532127', 'Observatoire de Vienne', 'monument', ['monuments', 'history', 'photo'], 48.23188, 16.33417, 2, 'L\'observatoire de Vienne (Universitäts-Sternwarte Wien) est un observatoire astronomique situé à Vienne, en Autriche. Le premier observatoire fut construit en 1753-1754, sur les bâtiments de l\'université de Vienne.', 'Wien - Universitätssternwarte.JPG', 'Observatoire de Vienne'),
+        // prettier-ignore
+        p('Q694747', 'Opéra populaire', 'monument', ['localCulture', 'monuments'], 48.2245, 16.3504, 2, 'L\'Opéra populaire de Vienne, en allemand Volksoper, est après l\'opéra national (Staatsoper) le second plus important opéra viennois.', 'Wien - Volksoper.JPG', 'Opéra populaire'),
+        // prettier-ignore
         p('Q59435', 'Musée Leopold', 'museum', ['museums', 'art'], 48.20265, 16.35914, 2, 'Le musée Leopold (en allemand : Leopold Museum) est un musée de Vienne en Autriche, ouvert en 2001. Le musée abrite la plus grande collection mondiale de tableaux d\'Egon Schiele.', 'Wien 07 Leopold Museum a.jpg', 'Musée Leopold'),
         // prettier-ignore
         p('Q253663', 'Stadttempel', 'church', ['monuments', 'history'], 48.21165, 16.37483, 2, 'Le Stadttempel (« Temple de la ville » en allemand) est la synagogue principale de Vienne. Il se trouve au 4 Seitenstettengasse dans le premier arrondissement viennois, l\'Innere Stadt, d\'où le nom qu\'on lui donne parfois de "Seitenstettentempel".', 'Stadttempel Vienna September 2006 010.jpg', 'Stadttempel'),
-        // prettier-ignore
-        p('Q372676', 'Musée des techniques de Vienne', 'museum', ['museums', 'history'], 48.19093, 16.31803, 2, 'Le musée des Techniques de Vienne (Technisches Museum Wien en allemand, abrégé en TMW) est un musée consacré à l’histoire des techniques avec un intérêt particulier pour le développement technologique des pays alpins.', 'Wien - Technisches Museum (2).JPG', 'Musée des Techniques de Vienne'),
       ],
     };
   })(),
@@ -722,6 +750,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q204871', 'Pont Charles', 'monument', ['monuments', 'history', 'photo'], 50.08639, 14.41167, 4, 'Le pont Charles (en tchèque : Karlův most ) est un pont qui relie la Vieille Ville de Prague (Staré Město en tchèque) au quartier de Malá Strana, au pied du château de Prague. Sa construction remonte au XIVe siècle.', 'Puente Carlos, Praga, República Checa, 2022-07-02, DD 215.jpg', 'Pont Charles'),
         // prettier-ignore
+        p('Q5949', 'Cathédrale Saint-Guy de Prague', 'church', ['monuments', 'history'], 50.09083, 14.40083, 4, 'La cathédrale Saint-Guy (en tchèque : Katedrála svatého Víta) est une cathédrale à Prague, capitale de la Tchéquie, et le siège de l\'archevêché de Prague.', 'Prag, Prager Burg, Veitsdom -- 2019 -- 6648-50.jpg', 'Cathédrale Saint-Guy de Prague'),
+        // prettier-ignore
         p('Q729370', 'Horloge astronomique de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08699, 14.4207, 3, 'L\'horloge astronomique de Prague (en tchèque Pražský orloj) est une horloge astronomique médiévale qui se trouve à Prague, capitale de la Tchéquie, sur la place de la Vieille-Ville. L\'horloge est située sur le mur sud de l\'hôtel de ville.', 'Astronomical Clock (8341899828).jpg', 'Horloge astronomique de Prague'),
         // prettier-ignore
         p('Q748211', 'Vieille Ville', 'neighborhood', ['photo', 'shopping'], 50.0847, 14.4203, 3, 'La Vieille Ville de Prague (Staré Město) ou Vieille Ville pragoise (Staré Město pražské) est, avec le château de Prague, la partie la plus ancienne de la ville de Prague, son centre historique.', 'Staré Město Pražské (znak).jpg', 'Vieille Ville (Prague)'),
@@ -729,6 +759,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q188112', 'Musée national de Tchéquie', 'museum', ['museums', 'history'], 50.07883, 14.4308, 3, 'Le musée national de Tchéquie (en tchèque : Národní muzeum, abrégé en NM) est le plus important musée de Prague et de République tchèque. Il a été fondé en 1818 et comprenait les collections privées de la noblesse tchèque de l’époque.', 'Picture of the Czech National Museum in Prague - Photo du Musée national de Tchéquie à Prague.jpg', 'Musée national de Tchéquie'),
         // prettier-ignore
         p('Q847613', 'Place Venceslas', 'monument', ['monuments', 'history', 'photo'], 50.08139, 14.4275, 3, 'La place Venceslas (en tchèque Václavské náměstí ) est, au cœur de la ville, une des places principales de Prague, en République tchèque. Il s\'agit d\'une ancienne place, appelée autrefois le Marché aux chevaux (Kǒnský trh).', 'Peter Stehlik 2011.07.29 A.jpg', 'Place Venceslas'),
+        // prettier-ignore
+        p('Q421678', 'Place de la Vieille-Ville', 'monument', ['monuments', 'history', 'photo'], 50.0875, 14.42139, 3, 'La place de la Vieille-Ville (en tchèque Staroměstské náměstí et en allemand Altstädter Ring), à Prague (Tchéquie), est située au cœur du centre historique de la capitale tchèque.', 'Prague 07-2016 View from Old Town Hall Tower img3.jpg', 'Place de la Vieille-Ville'),
         // prettier-ignore
         p('Q1453427', 'Église Notre-Dame du Týn', 'church', ['monuments', 'history'], 50.08771, 14.4227, 3, 'L\'église Notre-Dame du Týn (en tchèque : Chrám Panny Marie před Týnem) est une église de Prague, qui domine la place de la Vieille-Ville, face à l\'École Týn, avec des clochers de 80 mètres de hauteur.', 'Prague 07-2016 View from Old Town Hall Tower img2.jpg', 'Église Notre-Dame du Týn'),
         // prettier-ignore
@@ -740,7 +772,11 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1413217', 'Tour de télévision de Žižkov', 'monument', ['monuments', 'history', 'photo'], 50.08083, 14.45139, 2, 'La tour de télévision de Žižkov (en tchèque : Žižkovská televizní věž) est une tour de télécommunications et d\'observation construite entre 1985 et 1992 à Prague, à l\'époque en République socialiste tchécoslovaque, selon les plans de l\'architecte Václav…', 'Žižkov tv tower.jpg', 'Tour de télévision de Žižkov'),
         // prettier-ignore
+        p('Q438026', 'Vieux cimetière juif de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08972, 14.41722, 2, 'Le vieux cimetière juif de Prague, en Tchéquie, se situe dans l\'ancien quartier juif de Josefov dans la Vieille Ville. Parmi les plus grands d\'Europe, il est l\'un des monuments historiques juifs les plus importants de Prague.', 'Praha Jewish Cemetery 2003.jpg', 'Vieux cimetière juif de Prague'),
+        // prettier-ignore
         p('Q1488700', 'Tour Poudrière de Prague', 'monument', ['monuments', 'history', 'photo'], 50.08722, 14.42778, 2, 'La tour poudrière (en tchèque Prašná brána) est un des édifices les plus connus de la ville de Prague. Elle est la limite entre la vieille Ville et la nouvelle Ville.', 'Prague 07-2016 Powder Tower from Republic Square.jpg', 'Tour Poudrière de Prague'),
+        // prettier-ignore
+        p('Q990003', 'Synagogue espagnole', 'church', ['monuments', 'history'], 50.09036, 14.42083, 2, 'La synagogue espagnole (en tchèque Španělská Synagoga) a été construite en 1868 à l\'emplacement de la plus ancienne synagogue Altshul de Prague qui datait du XIIe siècle et qui a été détruite en 1867.', 'Sinagoga Española, Praga, República Checa, 2022-07-02, DD 29.jpg', 'Synagogue espagnole (Prague)'),
         // prettier-ignore
         p('Q220086', 'Zoo de Prague', 'zoo', ['funParks', 'family', 'nature'], 50.11694, 14.40611, 2, 'Le zoo de Prague est un parc zoologique tchèque situé dans le district de Troja, au nord de Prague, à côté du château de Troja. Il a été fondé en 1931 dans le but « d\'avancer l\'étude de la zoologie, de protéger la faune sauvage et d\'éduquer le public ».', 'Zoo Praha.JPG', 'Zoo de Prague'),
         // prettier-ignore
@@ -748,17 +784,9 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1630131', 'Mur Lennon', 'monument', ['monuments', 'history', 'photo'], 50.08624, 14.40695, 2, 'Le mur Lennon (en tchèque : Lennonova zeď) ou « Lennon Wall » est un mémorial informel à John Lennon à Prague, en République tchèque. Depuis les années 1980, il recueille des hommages sous la forme de graffitis.', 'JohnLennonWall.jpg', 'Mur Lennon'),
         // prettier-ignore
-        p('Q831362', 'Chapelle de Bethléem', 'church', ['monuments', 'history'], 50.08431, 14.4175, 2, 'La chapelle de Bethléem est une église néogothique dans la Vieille Ville de Prague dont l\'histoire est intimement liée à l’histoire de Prague et à celle du pays.', 'Betlemska kaple.jpg', 'Chapelle de Bethléem (Prague)'),
-        // prettier-ignore
         p('Q569877', 'Palais Wallenstein', 'monument', ['monuments', 'history', 'photo'], 50.09, 14.40667, 2, 'Le palais Wallenstein (en tchèque : Valdštejnský palác) est un palais construit dans le quartier de Malá Strana à Prague en Tchéquie. C\'est un très bel exemple d\'architecture baroque dans sa première phase. Depuis 1992, il abrite le siège du Sénat tchèque.', 'Valdstejnsky Palace Lobkowicz wing.jpg', 'Palais Wallenstein'),
         // prettier-ignore
         p('Q521155', 'Théâtre des États', 'monument', ['localCulture', 'monuments'], 50.08611, 14.42389, 2, 'Le théâtre des États (en tchèque : Stavovské divadlo) est une salle de théâtre d\'architecture baroque située à Prague et dont le nom rappelle la division en trois ordres (ou états) de la couronne de Bohême.', 'Praha Stavovské divadlo 5.jpg', 'Théâtre des États'),
-        // prettier-ignore
-        p('Q2916171', 'Basilique Saint-Pierre-et-Saint-Paul de Prague', 'church', ['monuments', 'history'], 50.06438, 14.41784, 2, 'La basilique Saint-Pierre et Saint-Paul est une église néo-gothique de la forteresse de Vyšehrad à Prague, en République tchèque.', 'Vyšehrad bazilika 1.jpg', 'Basilique Saint-Pierre-et-Saint-Paul de Prague'),
-        // prettier-ignore
-        p('Q118967', 'Cimetière de Vyšehrad', 'monument', ['monuments', 'history', 'photo'], 50.06, 14.4177, 2, 'Ouvert en 1869, le cimetière de Vyšehrad (Vyšehradský hřbitov en tchèque), à Vyšehrad, un quartier de Prague, est un cimetière où sont enterrés de nombreux artistes, scientifiques, politiques et sportifs.', 'Vysehrad hrbitov cemetary1.JPG', 'Cimetière de Vyšehrad'),
-        // prettier-ignore
-        p('Q27017', 'Palais Kinský', 'monument', ['monuments', 'history', 'photo'], 50.088, 14.4216, 2, 'Le palais Kinský est un palais baroque situé à Prague en République tchèque, sur la place de la Vieille-Ville.', '2018-08-17 CZ Praha 01, Staroměstské náměstí, Palác Kinských (50316705281).jpg', 'Palais Kinský (Prague)'),
         // prettier-ignore
         p('Q12256', 'Tour de Petřín', 'monument', ['monuments', 'history', 'photo'], 50.0835, 14.39507, 2, 'La tour de Petřín (en tchèque Petřínská rozhledna) est une tour en acier, d\'une hauteur de 63 mètres qui domine la ville de Prague.', 'Prague 07-2016 View from Lesser Town Nicholas Church img5.jpg', 'Tour de Petřín'),
         // prettier-ignore
@@ -1046,11 +1074,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1018775', 'Musée byzantin et chrétien d\'Athènes', 'museum', ['museums', 'art'], 37.967, 23.717, 2, 'Le musée byzantin et chrétien d\'Athènes (en grec moderne : Βυζαντινό και Χριστιανικό Μουσείο) est le principal musée athénien, et l\'un des plus importants de Grèce, pour les collections d\'art de l\'Antiquité tardive et du Moyen Âge byzantin et post-byzantin.', 'BCMA Villa Ilissia.jpg', 'Musée byzantin et chrétien d\'Athènes'),
         // prettier-ignore
+        p('Q822101', 'Musée d\'histoire nationale d\'Athènes', 'museum', ['museums', 'history'], 37.9775, 23.73278, 2, 'Le musée d\'histoire nationale d\'Athènes (en grec moderne : Εθνικό Ιστορικό Μουσείο) est un musée centré sur l\'histoire de la Grèce de la prise de Constantinople par les Turcs en 1453 à la Seconde Guerre mondiale.', 'Old Parliament Athens.JPG', 'Musée d\'histoire nationale d\'Athènes'),
+        // prettier-ignore
         p('Q1788831', 'Musée de la Guerre d\'Athènes', 'museum', ['museums', 'history'], 37.97528, 23.74528, 2, 'Le musée de la Guerre (grec moderne : Πολεμικό Μουσείο) est un musée situé à Athènes, en Grèce.', 'Artillery Officer pouch (1852-1868) - Athens War Museum.jpg', 'Musée de la Guerre d\'Athènes'),
         // prettier-ignore
         p('Q658339', 'Musée numismatique d\'Athènes', 'museum', ['museums', 'history'], 37.9778, 23.7354, 2, 'Le musée numismatique d’Athènes (en grec moderne : Νομισματικό Μουσείο Αθηνών) se situe dans l’ancienne maison de Heinrich Schliemann, l\'Ilíou Mélathron (Ιλίου Μέλαθρον, « le palais d\'Ilion »), qui fut dessinée par l’architecte allemand Ernst Ziller.', 'Numismatic Museum of Athens 2011.JPG', 'Musée numismatique d\'Athènes'),
         // prettier-ignore
         p('Q1167467', 'Pinacothèque nationale d\'Athènes', 'museum', ['museums', 'art'], 37.98667, 23.77833, 2, 'La pinacothèque nationale d’Athènes (en grec moderne : Εθνική Πινακοθήκη), officiellement pinacothèque nationale - musée Aléxandros Soútzos (Εθνική Πινακοθήκη-Μουσείο Αλεξάνδρου Σούτζου), située dans le quartier Pangráti de la capitale grecque, abrite les…', 'National Art Gallery building in Athens.jpg', 'Pinacothèque nationale d\'Athènes'),
+        // prettier-ignore
+        p('Q1628075', 'Cathédrale Saint-Denys-l\'Aréopagite d\'Athènes', 'church', ['monuments', 'history'], 37.9791, 23.73461, 2, 'La cathédrale Saint-Denys-l\'Aréopagite d\'Athènes (en grec moderne : Καθολικός Καθεδρικός Ναός Αγίου Διονυσίου Αρεοπαγίτη) est une cathédrale catholique située à Athènes en Grèce, siège de l\'archidiocèse d\'Athènes. Elle est dédiée à Denys l\'Aréopagite.', 'Άγιος Διονύσιος Αεροπαγίτης 6648.jpg', 'Cathédrale Saint-Denys-l\'Aréopagite d\'Athènes'),
       ],
     };
   })(),
@@ -1146,6 +1178,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1134365', 'Spire de Dublin', 'monument', ['monuments', 'history', 'photo'], 53.34972, -6.26028, 3, 'Le Spire de Dublin, officiellement baptisé Monument of Light (Monument à la lumière, An Túr Solais en irlandais), est une sculpture en forme d\'aiguille haute de cent vingt mètres dont l\'extrémité est illuminée.', 'E4324-Spire-of-Dublin.jpg', 'Spire de Dublin'),
         // prettier-ignore
+        p('Q1067803', 'Cathédrale Christ Church de Dublin', 'church', ['monuments', 'history'], 53.34337, -6.27098, 2, 'La cathédrale Christ Church (Christ Church) ou cathédrale de la Sainte-Trinité (The Cathedral of the Holy Trinity) de Dublin est une cathédrale anglicane irlandaise.', 'Christ Church Cathedral, Dublin - Cathédrale Christ Church de Dublin.jpg', 'Cathédrale Christ Church de Dublin'),
+        // prettier-ignore
         p('Q2018379', 'Galerie nationale d\'Irlande', 'museum', ['museums', 'history'], 53.34091, -6.25255, 2, 'La galerie nationale d\'Irlande (en anglais : National Gallery of Ireland, en irlandais : Ghailearaí Náisiúnta na hÉireann) abrite la collection nationale d\'art irlandais et européen. Fondée en 1854 à Dublin, elle ouvrit ses portes dix ans plus tard.', 'National Gallery of Ireland 2006.jpg', 'Galerie nationale d\'Irlande'),
         // prettier-ignore
         p('Q377937', 'Phoenix Park', 'park', ['nature', 'family'], 53.36, -6.325, 2, 'Phoenix Park (irlandais : Páirc an Fhionnuisce) est un vaste parc de Dublin situé à 3 km au nord-ouest du centre-ville.', 'Phoenix Park Monument.jpg', 'Phoenix Park'),
@@ -1165,6 +1199,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q1034624', 'Ha\'penny Bridge', 'monument', ['monuments', 'history', 'photo'], 53.34635, -6.26314, 2, 'Le Ha\'penny Bridge (en irlandais Droichead na Leathphingine) est une passerelle au-dessus de la Liffey à Dublin construite en 1816. Le pont est en fonte. Ses éléments ont été fabriqués à Coalbrookdale, dans le Shropshire.', 'HalfPennyBridge.jpg', 'Ha\'penny Bridge'),
         // prettier-ignore
         p('Q220027', 'Zoo de Dublin', 'zoo', ['funParks', 'family', 'nature'], 53.35389, -6.30389, 2, 'Le zoo de Dublin (en irlandais : Zú Bhaile Átha Cliath) est un parc zoologique irlandais, situé dans la capitale, Dublin, au sein du Phoenix Park. Ouvert en 1831, il couvre aujourd\'hui plus de 28 hectares de ce parc.', 'ORIGINAL Dublin Zoo Logo.JPG', 'Zoo de Dublin'),
+        // prettier-ignore
+        p('Q1798235', 'Pro-cathédrale Sainte-Marie de Dublin', 'church', ['monuments', 'history'], 53.35083, -6.25917, 2, 'La pro-cathédrale Sainte-Marie de Dublin (en irlandais : Leas-Ardeaglais Naomh Muire, en anglais : St Mary\'s Pro-Cathedral) est une pro-cathédrale catholique irlandaise dédiée à la Vierge Marie.', 'Dublin St. Mary\'s Pro-Cathedral at Marlborough Street 2012 09 28.jpg', 'Pro-cathédrale Sainte-Marie de Dublin'),
         // prettier-ignore
         p('Q726404', 'Château d\'Ashtown', 'monument', ['monuments', 'history', 'photo'], 53.36577, -6.33057, 2, 'Le château d\'Ashtown (irlandais : Caisleán Bhaile an Ásaigh) est une maison-tour située dans le parc Phoenix à Dublin, en Irlande.', 'Ashtown Castle1.JPG', 'Château d\'Ashtown'),
         // prettier-ignore
@@ -1208,11 +1244,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q152973', 'Église Saint-Jean-Népomucène de Munich', 'church', ['monuments', 'history'], 48.1351, 11.5695, 2, 'L\'église Saint-Jean-Népomucène de Munich, aussi appelée Asamkirche ou église Asam du nom de leurs architectes, est une église de Munich, construite entre 1733 et 1746 dans le style baroque et rococo par les frères Asam, Côme Damien Asam et Egid Quirin Asam.', 'St. Nepomuk retusche.jpg', 'Église Saint-Jean-Népomucène de Munich'),
         // prettier-ignore
+        p('Q265745', 'Église Saint-Michel de Munich', 'church', ['monuments', 'history'], 48.1388, 11.5705, 2, 'L’église Saint-Michel est un large édifice religieux catholique sis au centre de la ville de Munich, en Bavière (Allemagne).', 'Michael-Kirche 2014-08-02.JPG', 'Église Saint-Michel de Munich'),
+        // prettier-ignore
         p('Q251712', 'Feldherrnhalle', 'monument', ['monuments', 'history', 'photo'], 48.14139, 11.57722, 2, 'La Feldherrnhalle est une loggia située à Munich sur l\'Odeonsplatz (place de l\'Odéon en allemand).', 'Feldherrnhalle München.jpg', 'Feldherrnhalle'),
         // prettier-ignore
         p('Q697782', 'Haus der Kunst', 'museum', ['museums', 'history'], 48.14411, 11.58594, 2, 'La Haus der Kunst (« Maison de l\'Art ») est un musée allemand situé à Munich. Il est situé au 1, Prinzregentenstraße et au sud de l\'Englischer Garten, le plus grand parc de Munich.', 'Haus der Kunst - Munich - 2013.jpg', 'Haus der Kunst'),
         // prettier-ignore
         p('Q631056', 'Musée national bavarois', 'museum', ['museums', 'history'], 48.1432, 11.591, 2, 'Le Musée national bavarois (en allemand : Bayerisches Nationalmuseum) est un musée, fondé en 1855, situé sur la Prinzregentenstrasse à Munich en Bavière. Il abrite des salles d’exposition totalisant environ 13 000 mètres carrés sur trois étages.', 'Bayerisches Nationalmuseum Muenchen-1.jpg', 'Musée national bavarois'),
+        // prettier-ignore
+        p('Q707645', 'Église Saint-Pierre de Munich', 'church', ['monuments', 'history'], 48.1365, 11.5759, 2, 'L\'église Saint-Pierre (Peterskirche), dont la tour est surnommée der Alte Peter (le Vieux Pierre), est l\'église la plus ancienne de Munich.', 'St. Peter - Alter Peter - München.jpg', 'Église Saint-Pierre de Munich'),
         // prettier-ignore
         p('Q259839', 'Odeonsplatz', 'monument', ['monuments', 'history', 'photo'], 48.14222, 11.5775, 2, 'L\'Odeonsplatz (place de l\'Odéon en français) est une place de la ville de Munich en Allemagne. Elle marque la fin sud de la Ludwigstraße et se situe dans l\'alignement Siegestor, Ludwigstraße, Odeonsplatz.', 'Odeonsplatz, Múnich, Alemania, 2013-02-03, DD 02.JPG', 'Odeonsplatz'),
         // prettier-ignore
@@ -1239,10 +1279,6 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q321485', 'Église Saint-Luc de Munich', 'church', ['monuments', 'history'], 48.1352, 11.5874, 2, 'L’église Saint-Luc (en allemand : St. Lukas ou Lukaskirche) est la plus grande église protestante de Munich, dans le sud de l’Allemagne. Elle a été construite en 1893–96, par Albert Schmidt.', 'Aerial image of St. Luke\'s Church, Munich (view from the east).jpg', 'Église Saint-Luc de Munich'),
         // prettier-ignore
         p('Q504642', 'Ange de la paix', 'monument', ['monuments', 'history', 'photo'], 48.1414, 11.5969, 2, 'L\'Ange de la Paix (en allemand : Friedensengel) est un monument situé dans le quartier munichois de Bogenhausen. Il a été conçu par Heinrich Düll, Georg Pezold et Max Heilmaier.', 'Muenchen- Friedensenangel.JPG', 'Ange de la paix (Munich)'),
-        // prettier-ignore
-        p('Q707660', 'Jardin botanique de Munich', 'park', ['nature', 'family'], 48.16313, 11.49995, 2, 'Le Jardin botanique de Munich (en allemand : Botanischer Garten München-Nymphenburg) est un jardin botanique et arboretum situé à Munich, en Bavière, au 65 Menzinger Straße. Il est situé au nord du parc du château de Nymphenburg.', 'Aerial image of the Botanical Garden Munich-Nymphenburg (view from the west).jpg', 'Jardin botanique de Munich'),
-        // prettier-ignore
-        p('Q438199', 'Ancien cimetière du Sud', 'monument', ['monuments', 'history', 'photo'], 48.12727, 11.56488, 2, 'L\'ancien cimetière du Sud (Alter Südfriedhof) est un cimetière de Munich (Allemagne), ainsi nommé depuis la création en 1977 d\'un nouveau cimetière au sud de la ville.', 'Grabdenkmäler auf dem Münchner Südfriedhof 70.jpg', 'Ancien cimetière du Sud'),
       ],
     };
   })(),
@@ -1420,6 +1456,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q275429', 'Stade Ramón Sánchez Pizjuán', 'monument', ['sport', 'monuments'], 37.38406, -5.9705, 3, 'Le stade Ramón Sánchez Pizjuán (en espagnol : Estadio Ramón Sánchez Pizjuán) est un stade de football situé dans la ville de Séville en Espagne. Il se trouve dans le quartier de Nervión.', null, 'Stade Ramón Sánchez Pizjuán'),
         // prettier-ignore
+        p('Q498261', 'Alcazar de Séville', 'monument', ['monuments', 'history', 'photo'], 37.38376, -5.9914, 3, 'L\'alcazar de Séville est un palais fortifié (alcazar) construit à Séville par les Omeyyades d\'Espagne et modifié à plusieurs reprises pendant et après la période musulmane.', 'Patio de la Montería, 01.jpg', 'Alcazar de Séville'),
+        // prettier-ignore
         p('Q956018', 'Place d\'Espagne', 'monument', ['monuments', 'history', 'photo'], 37.37703, -5.98731, 2, 'La place d\'Espagne (en espagnol : Plaza de España) est une place emblématique située à Séville, en Espagne.', 'Plaza de España (Sevilla) - 01.jpg', 'Place d\'Espagne (Séville)'),
         // prettier-ignore
         p('Q1353494', 'Pont de l\'Alamillo', 'monument', ['monuments', 'history', 'photo'], 37.41333, -5.99028, 2, 'Le pont de l’Alamillo (en castillan Puente del Alamillo) est un pont de Séville (Andalousie, Espagne).', 'Puente del Alamillo Guadalquivir Seville Spain.jpg', 'Pont de l\'Alamillo'),
@@ -1445,6 +1483,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q1108897', 'Basilique de la Macarena', 'church', ['monuments', 'history'], 37.4025, -5.98944, 2, 'La basilique de Sainte Marie de l’Espérance Macarena (en espagnol : Basílica de Santa María de la Esperanza Macarena), populairement connue comme la basilique de la Macarena (Basílica de La Macarena) est une église catholique située à Séville, en…', 'Entrada de la Macarena.JPG', 'Basilique de la Macarena'),
         // prettier-ignore
         p('Q2429567', 'Place d\'Amérique', 'monument', ['monuments', 'history', 'photo'], 37.37156, -5.98739, 2, 'La place d\'Amérique (espagnol : plaza de América) est une place de Séville (Andalousie, Espagne).', 'Plaza de América (Séville).JPG', 'Place d\'Amérique'),
+        // prettier-ignore
+        p('Q7419759', 'Église Sainte-Marie-Madeleine de Séville', 'church', ['monuments', 'history'], 37.39055, -5.99841, 2, 'L\'église Sainte-Maríe-Madeleine de Séville (en espagnol : Iglesia de Santa María Magdalena) est une église catholique et le siège d\'une paroisse royale de Séville, en Andalousie. Le bâtiment est de style baroque.', 'Iglesia Magdalena Sevilla 006.jpg', 'Église Sainte-Marie-Madeleine de Séville'),
       ],
     };
   })(),
@@ -1488,13 +1528,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1084608', 'Basilique San Lorenzo Maggiore', 'church', ['monuments', 'history'], 40.85093, 14.25812, 2, 'San Lorenzo Maggiore est une des basiliques les plus anciennes de Naples.', 'San Lorenzo facciata.jpg', 'Basilique San Lorenzo Maggiore'),
         // prettier-ignore
+        p('Q832957', 'Centre historique de Naples', 'neighborhood', ['photo', 'shopping'], 40.85111, 14.26306, 2, 'Le centre historique de Naples est un espace urbain antique influencé par différentes cultures successives qui ont toutes marqué de leur empreinte l\'architecture et le réseau urbain napolitains.', 'San lorenzo Maggiore.jpg', 'Centre historique de Naples'),
+        // prettier-ignore
         p('Q924853', 'Grotte du Chien', 'monument', ['monuments', 'history', 'photo'], 40.8333, 14.1667, 2, 'La grotte du Chien (grotta del Cane) est située dans les champs Phlégréens près de Pouzzoles (région de Campanie, Italie), à proximité du lac d\'Agnano. Elle est le siège d\'émanations toxiques, dues à l\'activité volcanique de la région.', 'Grotta del Cane.jpg', 'Grotte du Chien (Pouzzoles)'),
         // prettier-ignore
         p('Q2034636', 'Observatoire astronomique de Capodimonte', 'monument', ['monuments', 'history', 'photo'], 40.86286, 14.25506, 2, 'L\'Observatoire astronomique de Capodimonte (Osservatorio Astronomico di Capodimonte) est le département napolitain de l\'Institut national d\'astrophysique (Istituto Nazionale di Astrofisica, INAF), le plus important centre de recherche italien qui favorise,…', 'Logo-inaf-oacn-2021.jpg', 'Observatoire astronomique de Capodimonte'),
         // prettier-ignore
-        p('Q717930', 'Basilique Santa Maria del Carmine Maggiore', 'church', ['monuments', 'history'], 40.84677, 14.26823, 2, 'Santa Maria del Carmine Maggiore (Notre-Dame du Mont-Carmel) est une des plus grandes basiliques de Naples, en Italie.', 'CarmineMaggiore Napoli.png', 'Basilique Santa Maria del Carmine Maggiore'),
+        p('Q718774', 'Église du Gesù Nuovo de Naples', 'church', ['monuments', 'history'], 40.84762, 14.2518, 2, 'L\'église du Gesù Nuovo est un édifice religieux catholique de la ville de Naples (Italie), sis sur la grande place du même nom.', 'Chiesa del Gesù Nuovo Napoli.jpg', 'Église du Gesù Nuovo de Naples'),
         // prettier-ignore
-        p('Q514901', 'Basilique Santa Maria della Sanità', 'church', ['monuments', 'history'], 40.85968, 14.24893, 2, 'La basilique Santa Maria della Sanità (Sainte-Marie-de-la-Santé; parfois populairement San Vincenzo alla Sanità) est une église de Naples située dans le quartier dit rione Sanità et érigée selon les plans du frère dominicain Giuseppe Nuvolo entre 1602 et…', 'SantaMariaSanitàFacciata.jpg', 'Basilique Santa Maria della Sanità'),
+        p('Q717930', 'Basilique Santa Maria del Carmine Maggiore', 'church', ['monuments', 'history'], 40.84677, 14.26823, 2, 'Santa Maria del Carmine Maggiore (Notre-Dame du Mont-Carmel) est une des plus grandes basiliques de Naples, en Italie.', 'CarmineMaggiore Napoli.png', 'Basilique Santa Maria del Carmine Maggiore'),
         // prettier-ignore
         p('Q926401', 'Piazza Dante', 'monument', ['monuments', 'history', 'photo'], 40.8489, 14.25038, 2, 'Piazza Dante (en français : « Place Dante ») est une importante place de Naples dédiée au poète Dante Alighieri dont la statue sculptée au XIXe siècle par Tito Angelini domine la place.', 'Piazza Dante (Naples).jpg', 'Piazza Dante (Naples)'),
         // prettier-ignore
@@ -1738,11 +1780,11 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1143171', 'Basilique Sainte-Marie de Cracovie', 'church', ['monuments', 'history'], 50.06167, 19.93917, 3, 'La basilique Sainte-Marie de Cracovie ou basilique Notre-Dame de Cracovie (en polonais Kościół Mariacki ou Kościół archiprezbiterialny pw.', 'Church of Our Lady Assumed into Heaven, 5 Mariacki square, Old Town, Kraków, Poland.jpg', 'Basilique Sainte-Marie de Cracovie'),
         // prettier-ignore
+        p('Q770631', 'Place du marché de Cracovie', 'monument', ['monuments', 'history', 'photo'], 50.06167, 19.93722, 3, 'La place du marché (principal) (en polonais : Rynek Główny) de Cracovie — la deuxième ville de Pologne en population —, aménagée en 1257 est la plus grande place médiévale de toute l\'Europe.', 'Sukiennice and Main Market Square Krakow Poland.JPG', 'Place du marché de Cracovie'),
+        // prettier-ignore
         p('Q1450630', 'Musée Czartoryski', 'museum', ['museums', 'history'], 50.06471, 19.94004, 2, 'Le musée Czartoryski de Cracovie a été ouvert en 1878. Ses origines remontent à 1801 et aux collections de la princesse Izabela Czartoryska, présentées dans son musée de Puławy. À la fin du XIXe siècle, les collections ont été transférées à Cracovie.', 'MNK logo 2023 kolorowe.png', 'Musée Czartoryski'),
         // prettier-ignore
         p('Q195311', 'Musée national de Cracovie', 'museum', ['museums', 'history'], 50.06, 19.92389, 2, 'Le musée national de Cracovie (Muzeum Narodowe w Krakowie) est le plus ancien et le plus grand musée national en Pologne. Il a été créé en 1879, alors que l\'État polonais n\'existait pas, par une résolution du conseil municipal de Cracovie.', 'MNK logo 2023 kolorowe.png', 'Musée national de Cracovie'),
-        // prettier-ignore
-        p('Q1072350', 'Sukiennice', 'monument', ['monuments', 'history', 'photo'], 50.06167, 19.93722, 2, 'Le Sukiennice (« Halle aux Draps ») est l\'un des monuments historiques les plus emblématiques de la ville de Cracovie.', 'Sukiennice and Main Market Square Krakow Poland.JPG', 'Sukiennice'),
         // prettier-ignore
         p('Q377904', 'Musée de l\'aviation polonaise', 'museum', ['museums', 'history'], 50.07767, 19.99242, 2, 'Le musée de l’Aviation polonaise de Cracovie (en polonais : Muzeum Lotnictwa Polskiego w Krakowie) est le plus important musée aéronautique de Pologne. Il occupe une partie de l\'ancien aéroport du Kraków-Rakowice-Czyżyny, au nord-est de Cracovie.', '20180919-DJI 0726.jpg', 'Musée de l\'aviation polonaise'),
         // prettier-ignore
@@ -1752,19 +1794,25 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1457419', 'Cimetière de Rakowice', 'monument', ['monuments', 'history', 'photo'], 50.07556, 19.95389, 2, 'Le cimetière de Rakowice ou Rakowicki (polonais : cmentarz Rakowicki) à Cracovie, conçu au début du XIXe siècle (1801-1802), est la nécropole de prestige de l\'ancienne capitale de la Pologne et un des cimetières les plus célèbres du pays.', 'Rakowicki Cemetery, Cracow, Poland 1.jpg', 'Cimetière de Rakowice'),
         // prettier-ignore
+        p('Q1945780', 'Parc Planty de Cracovie', 'park', ['nature', 'family'], 50.06111, 19.94389, 2, 'Le parc Planty de Cracovie est un parc urbain situé à la périphérie de la vieille ville de Cracovie (Pologne).', 'Krakow Center - basic map.svg', 'Parc Planty de Cracovie'),
+        // prettier-ignore
         p('Q3527492', 'Théâtre Juliusz-Słowacki', 'monument', ['localCulture', 'monuments'], 50.0639, 19.94306, 2, 'Le Théâtre Juliusz Słowacki à Cracovie (en polonais: Teatr im. Juliusza Słowackiego w Krakowie) est un des théâtres les plus connus de Pologne.', 'TeatrIm.JuliuszaSłowackiego-WidokZPlacuŚw.Ducha-POL, Kraków.jpg', 'Théâtre Juliusz-Słowacki'),
+        // prettier-ignore
+        p('Q1328725', 'Église Saint-François-d\'Assise de Cracovie', 'church', ['monuments', 'history'], 50.05913, 19.93573, 2, 'L\'église Saint-François-d\'Assise (en polonais : Bazylika św.', 'St. Francis of Assisi Church, 2 Franciszkańska street, bird\'s eye view 2025, Old Town, Kraków, Poland.jpg', 'Église Saint-François-d\'Assise de Cracovie'),
         // prettier-ignore
         p('Q936830', 'Sanctuaire de la Miséricorde divine de Cracovie', 'church', ['monuments', 'history'], 50.02, 19.9375, 2, 'Le sanctuaire de la Miséricorde divine (en polonais : Sanktuarium Bożego Miłosierdzia), situé à Cracovie en Pologne, est un sanctuaire international et une basilique de l\'Église catholique romaine en l\'honneur de l\'icône de la Miséricorde divine qui y est…', 'Church of Divine Mercy, 3 Siostry Faustyny street, Łagiewniki, Kraków Poland.jpg', 'Sanctuaire de la Miséricorde divine de Cracovie'),
         // prettier-ignore
         p('Q1420580', 'Skałka', 'church', ['monuments', 'history'], 50.04833, 19.93778, 2, 'La Basilique Saint Michel Archange et Saint Stanislas l\'Évêque et le Martyre, connue aussi sous les noms de Basilique des Paulins, Skałka ou Na Skałce (en polonais : sur la roche) est un complexe religieux polonais, comprenant une église et un monastère…', 'Kościół na Skłace od strony Wisły 2019.jpg', 'Skałka'),
         // prettier-ignore
-        p('Q11787222', 'Musée d\'Art contemporain de Cracovie', 'museum', ['museums', 'art'], 50.04778, 19.9611, 2, 'Le Musée d\'art contemporain de Cracovie est un musée créé par la municipalité de Cracovie.', '2727 MOCAK 2011.jpg', 'Musée d\'Art contemporain de Cracovie'),
+        p('Q3329434', 'Musée archéologique de Cracovie', 'museum', ['museums', 'history'], 50.05774, 19.936, 2, 'Le musée archéologique de Cracovie (Muzeum Archeologiczne w Krakowie en polonais) a été fondé en 1850.', 'MuzeumArcheologiczne-WidokOdStronyPlant-POL, Kraków.jpg', 'Musée archéologique de Cracovie'),
         // prettier-ignore
-        p('Q3354482', 'Synagogue Tempel', 'church', ['monuments', 'history'], 50.05292, 19.94444, 2, 'La synagogue Tempel (en polonais Synagoga Tempel) est une synagogue du quartier Kazimierz de la ville polonaise de Cracovie. Le bâtiment a été construit dans le style mauresque selon les plans d\'Ignacy Hercok de 1860 à 1862 le long de la rue Miodowa.', 'Tempel (Progressive) Synagogue, 1860 desig. Ignacy Hercok, 24 Miodowa street, Kazimierz, Kraków, Poland.jpg', 'Synagogue Tempel (Cracovie)'),
+        p('Q11787222', 'Musée d\'Art contemporain de Cracovie', 'museum', ['museums', 'art'], 50.04778, 19.9611, 2, 'Le Musée d\'art contemporain de Cracovie est un musée créé par la municipalité de Cracovie.', '2727 MOCAK 2011.jpg', 'Musée d\'Art contemporain de Cracovie'),
         // prettier-ignore
         p('Q136785685', 'Centre historique de Cracovie', 'neighborhood', ['photo', 'shopping'], 50.067, 19.96, 2, 'Le centre historique de Cracovie (en polonais Historyczne centrum Krakowa) est site du patrimoine mondial de l\'UNESCO. Le centre historique de Cracovie se compose de quatre anciens quartiers:', 'Main Market Square, view from S, Old Town, Kraków, Poland.jpg', 'Centre historique de Cracovie'),
         // prettier-ignore
         p('Q11823211', 'Monument Grunwald', 'monument', ['monuments', 'history', 'photo'], 50.06642, 19.94214, 2, 'Le monument Grunwald (en polonais pomnik Grunwaldzki) est une statue équestre du roi Ladislas II Jagellon II situé à Cracovie.', 'Grunwald Monument, Matejko Square, Kraków, Poland.jpg', 'Monument Grunwald (Cracovie)'),
+        // prettier-ignore
+        p('Q616675', 'Palais épiscopal de Cracovie', 'monument', ['monuments', 'history', 'photo'], 50.05954, 19.93513, 2, 'Le Palais épiscopal de Cracovie est situé rue Franciszkańska dans la vieille ville de Cracovie. Il est le siège des évêques de Cracovie depuis la fin du XIVe siècle.', 'Krakow BishopsPalace D10.jpg', 'Palais épiscopal de Cracovie'),
         // prettier-ignore
         p('Q9344362', 'Théâtre Stary', 'monument', ['localCulture', 'monuments'], 50.06321, 19.93545, 2, 'Le Théâtre Stary (Vieux Théâtre) de Cracovie est une scène polonaise inaugurée en 1781. Il est le deuxième théâtre le plus ancien de Pologne après le Théâtre national de Varsovie fondé en 1765.', 'National Old Theatre, 5 Jagiellońska Street, Old Town, Kraków, Poland.jpg', 'Théâtre Stary'),
         // prettier-ignore
@@ -1797,6 +1845,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q1034758', 'Capocorb Vell', 'monument', ['monuments', 'history', 'photo'], 39.3976, 2.8241, 2, 'Capocorb Vell, ou selon son nom complet le village talayotique de Capocorb Vell, est un site archéologique situé dans la commune de Llucmajor, sur l\'île de Majorque dans l\'archipel des Baléares en Espagne.', 'Poblat Capocorb.jpg', 'Capocorb Vell'),
         // prettier-ignore
         p('Q3162407', 'Jardin botanique de Sóller', 'park', ['nature', 'family'], 39.76458, 2.70959, 2, 'Le jardin botanique de Sóller ou musée des Sciences Naturelles des Baléares à Sóller est consacré à l\'étude et à la conservation de la nature dans les îles Baléares, ainsi qu\'à la diffusion des informations afférentes à ces sujets.', 'Botanisk have i Sóller 1.jpg', 'Jardin botanique de Sóller'),
+        // prettier-ignore
+        p('Q11682892', 'Église Sainte-Eulalie de Palma', 'church', ['monuments', 'history'], 39.56917, 2.65111, 2, 'L\'église Sainte-Eulalie est une église catholique située à Palma (Majorque) nommée en référence à Eulalie de Barcelone.', '14-01-22-palma-de-mallorca-181.jpg', 'Église Sainte-Eulalie de Palma'),
       ],
     };
   })(),
@@ -1838,9 +1888,13 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q9007252', 'Église Saint-Nicolas-et-Saint-Pierre', 'church', ['monuments', 'history'], 39.47613, -0.37884, 2, 'L\'église Saint-Nicolas-et-Saint-Pierre de Valence (Espagne), dédiée à saint Nicolas et à saint Pierre de Vérone, est une église catholique de Valence.', 'Valencia - Iglesia de Sant Nicolau 03.jpg', 'Église Saint-Nicolas-et-Saint-Pierre'),
         // prettier-ignore
+        p('Q2839013', 'Église Sainte-Catherine de Valence', 'church', ['monuments', 'history'], 39.47408, -0.37655, 2, 'L\'église Sainte-Catherine (catalan : església de Santa Caterina ; espagnol : iglesia de Santa Catalina) est une des églises gothiques valenciennes de la ville de Valence (Espagne).', 'Iglesia de Santa Catarina, Valencia, España, 2014-06-30, DD 143.jpg', 'Église Sainte-Catherine de Valence'),
+        // prettier-ignore
         p('Q2345508', 'Parc Gulliver', 'park', ['nature', 'family'], 39.4625, -0.35967, 2, 'Le parc Gulliver est un parc situé au centre des Jardins du Turia à Valence, en Espagne. La principale attraction est une sculpture géante de Gulliver, le personnage de Jonathan Swift, au royaume des Lilliputiens.', 'Parque Gulliver 2007 - puroticorico.jpg', 'Parc Gulliver'),
         // prettier-ignore
         p('Q3331761', 'Plage de la Malva-Rosa', 'beach', ['beaches', 'water'], 39.47917, -0.32306, 2, 'La plage de la Malvarrosa (en catalan : Platja De La Malva-rosa) est une plage de Valence (Espagne). Son nom ainsi que celui du quartier où elle se trouve, date de 1848.', 'Playa de la Malvarrosa (Valencia) 01.jpg', 'Plage de la Malva-Rosa'),
+        // prettier-ignore
+        p('Q3393224', 'Église des Saints-Jean de Valence', 'church', ['monuments', 'history'], 39.47422, -0.37916, 2, 'L\'église des Saints-Jean de Valence (en catalan : església dels Sants Joans ; en espagnol : iglesia de los Santos Juanes) également connue comme église Saint-Jean du Marché (església de Sant Joan del Mercat ; iglesia de San Juan del Mercado) est une église…', 'Iglesia de los Juanes, Valencia, España, 2014-06-29, DD 19.JPG', 'Église des Saints-Jean de Valence'),
       ],
     };
   })(),
@@ -1864,11 +1918,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q3396134', 'Lovrijenac', 'monument', ['monuments', 'history', 'photo'], 42.64073, 18.10441, 2, 'Lovrijenac ou fort Lovrijenac, parfois appelé forteresse Saint-Laurent et surnommé le « Gibraltar de Dubrovnik », est une forteresse située à l\'extérieur du mur ouest de la ville de Dubrovnik, en Croatie, près de la mer.', 'Fort Lovrijenac,Dubrovnik,Croatia.jpg', 'Lovrijenac'),
         // prettier-ignore
+        p('Q3434033', 'Église Saint-Sauveur de Dubrovnik', 'church', ['monuments', 'history'], 42.6417, 18.1069, 2, 'L\'église Saint-Sauveur de Dubrovnik (en croate : Crkva sv. Spasa) est une petite église votive située à Dubrovnik, dans la Vieille Ville. Elle est dédiée à Jésus-Christ.', 'Saint Saviour Church (Dubrovnik).jpg', 'Église Saint-Sauveur de Dubrovnik'),
+        // prettier-ignore
         p('Q1442774', 'Pont Franjo-Tuđman', 'monument', ['monuments', 'history', 'photo'], 42.66827, 18.07942, 2, 'Le pont Franjo Tuđman, en croate : Most dr. Franje Tuđmana, est un pont à haubans situé au nord de Dubrovnik en Croatie. Il permet à la route nationale croate D8 de franchir le Rijeka Dubrovačka, un aber de la Mer Adriatique.', 'Dubrovnik-bridge.jpg', 'Pont Franjo-Tuđman'),
         // prettier-ignore
         p('Q2750095', 'Synagogue de Dubrovnik', 'church', ['monuments', 'history'], 42.65056, 18.09139, 2, 'La synagogue de Dubrovnik ou Synagogue de Raguse fut construite en 1352. Elle est ainsi la plus ancienne synagogue séfarade encore utilisée aujourd\'hui et la seconde plus ancienne synagogue d\'Europe après la Synagogue vieille-nouvelle de Prague.', 'אבישי טייכר 157.jpg', 'Synagogue de Dubrovnik'),
         // prettier-ignore
         p('Q11908072', 'Plage de Banje', 'beach', ['beaches', 'water'], 42.64139, 18.11583, 2, 'Banje est la plage la plus célèbre et la plus populaire de Dubrovnik en Croatie. La plage de galets est située à proximité immédiate de la vieille ville à l\'est, entre l\'hôtel Excelsior et le Lazaret.', 'Banje Beach.jpg', 'Plage de Banje'),
+        // prettier-ignore
+        p('Q910661', 'Vieille ville de Dubrovnik', 'neighborhood', ['photo', 'shopping'], 42.64102, 18.1091, 2, 'La vieille ville de Dubrovnik ou vieille ville de Raguse est le centre historique de cette ville du Sud de la Croatie située sur la côte dalmate.', 'Dubrovnik crop.jpg', 'Vieille ville de Dubrovnik'),
       ],
     };
   })(),

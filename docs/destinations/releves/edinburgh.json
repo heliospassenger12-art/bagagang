@@ -133,8 +133,9 @@
   {
    "qid": "Q1284778",
    "name": "Zoo d'Édimbourg",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],

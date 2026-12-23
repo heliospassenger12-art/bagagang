@@ -181,6 +181,8 @@ REJECTED_NAMES = {
     'Ancien pont de la Save': 'pont routier, pas un lieu à visiter',
     'Ancien pont ferroviaire': 'pont ferroviaire, pas un lieu à visiter',
     'Palais de Serbie': 'bâtiment officiel, pas un lieu à visiter',
+    'Incendie de la tour Grenfell': 'catastrophe, pas un lieu à visiter',
+    'Conférence de Munich sur la sécurité': 'conférence annuelle, pas un lieu',
 }
 
 

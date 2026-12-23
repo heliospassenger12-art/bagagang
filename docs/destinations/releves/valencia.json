@@ -55,10 +55,10 @@
   {
    "qid": "Q2447851",
    "name": "L'Oceanogràfic",
-   "kind": "experience",
+   "kind": "aquarium",
    "themes": [
-    "family",
-    "water"
+    "funParks",
+    "family"
    ],
    "lat": 39.45279,
    "lon": -0.34812,
@@ -265,6 +265,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q2839013",
+   "name": "Église Sainte-Catherine de Valence",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.47408,
+   "lon": -0.37655,
+   "langs": 9,
+   "stars": 2,
+   "type": "édifice religieux | église sainte-catherine de valence",
+   "wikidataDescription": "édifice religieux à Valence, en Espagne",
+   "frwiki": "Église Sainte-Catherine de Valence",
+   "image": "Iglesia de Santa Catarina, Valencia, España, 2014-06-30, DD 143.jpg",
+   "description": "L'église Sainte-Catherine (catalan : església de Santa Caterina ; espagnol : iglesia de Santa Catalina) est une des églises gothiques valenciennes de la ville de Valence (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q2345508",
    "name": "Parc Gulliver",
    "kind": "park",
@@ -300,6 +319,25 @@
    "frwiki": "Plage de la Malva-Rosa",
    "image": "Playa de la Malvarrosa (Valencia) 01.jpg",
    "description": "La plage de la Malvarrosa (en catalan : Platja De La Malva-rosa) est une plage de Valence (Espagne). Son nom ainsi que celui du quartier où elle se trouve, date de 1848.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3393224",
+   "name": "Église des Saints-Jean de Valence",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.47422,
+   "lon": -0.37916,
+   "langs": 8,
+   "stars": 2,
+   "type": "église espagnole | église des saints-jean de valence",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Église des Saints-Jean de Valence",
+   "image": "Iglesia de los Juanes, Valencia, España, 2014-06-29, DD 19.JPG",
+   "description": "L'église des Saints-Jean de Valence (en catalan : església dels Sants Joans ; en espagnol : iglesia de los Santos Juanes) également connue comme église Saint-Jean du Marché (església de Sant Joan del Mercat ; iglesia de San Juan del Mercado) est une église…",
    "textFrom": "wikipedia"
   }
  ],
@@ -527,12 +565,6 @@
    "why": "doublon de Musée valencien d'ethnologie"
   },
   {
-   "qid": "Q2839013",
-   "name": "Église Sainte-Catherine de Valence",
-   "langs": 9,
-   "why": "doublon de Cathédrale Sainte-Marie de Valence"
-  },
-  {
    "qid": "Q3486050",
    "name": "Siège de Valence",
    "langs": 8,
@@ -567,12 +599,6 @@
    "name": "Musée de la préhistoire de Valence",
    "langs": 8,
    "why": "doublon de Musée valencien d'ethnologie"
-  },
-  {
-   "qid": "Q3393224",
-   "name": "Église des Saints-Jean de Valence",
-   "langs": 8,
-   "why": "doublon de Cathédrale Sainte-Marie de Valence"
   }
  ]
 }

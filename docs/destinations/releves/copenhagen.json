@@ -97,10 +97,10 @@
   {
    "qid": "Q110289",
    "name": "Jardins de Tivoli",
-   "kind": "experience",
+   "kind": "themePark",
    "themes": [
-    "family",
-    "nature"
+    "funParks",
+    "family"
    ],
    "lat": 55.67361,
    "lon": 12.56833,
@@ -212,8 +212,9 @@
   {
    "qid": "Q220057",
    "name": "Zoo de Copenhague",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -988,6 +989,12 @@
    "why": "type non retenu (bâtiment de municipalité de frederiksberg | forum copenhagen)"
   },
   {
+   "qid": "Q3357360",
+   "name": "Rigshospitalet",
+   "langs": 14,
+   "why": "type non retenu (hôpital | rigshospitalet)"
+  },
+  {
    "qid": "Q801686",
    "name": "Øresund",
    "langs": 14,
@@ -1016,12 +1023,6 @@
    "name": "Radisson Collection Royal Hotel",
    "langs": 13,
    "why": "type non retenu (hôtel de la commune de copenhague | radisson collection roya)"
-  },
-  {
-   "qid": "Q3357360",
-   "name": "Rigshospitalet",
-   "langs": 13,
-   "why": "type non retenu (hôpital | rigshospitalet)"
   }
  ]
 }

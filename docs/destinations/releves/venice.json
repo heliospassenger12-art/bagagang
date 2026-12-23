@@ -761,6 +761,12 @@
    "why": "doublon de Ca' d'Oro"
   },
   {
+   "qid": "Q169575",
+   "name": "Zecca de Venise",
+   "langs": 17,
+   "why": "type non retenu (zecca de venise)"
+  },
+  {
    "qid": "Q1586965",
    "name": "Harry's Bar",
    "langs": 17,
@@ -771,12 +777,6 @@
    "name": "Canal de la Giudecca",
    "langs": 17,
    "why": "type non retenu (canal de venise | canal de la giudecca)"
-  },
-  {
-   "qid": "Q169575",
-   "name": "Zecca de Venise",
-   "langs": 16,
-   "why": "type non retenu (zecca de venise)"
   },
   {
    "qid": "Q618075",
@@ -807,6 +807,12 @@
    "name": "Prison des Plombs",
    "langs": 15,
    "why": "type non retenu (ancienne prison vénitienne | prison des plombs)"
+  },
+  {
+   "qid": "Q2717404",
+   "name": "Piazzale Roma",
+   "langs": 15,
+   "why": "type non retenu (piazzale roma)"
   },
   {
    "qid": "Q2603961",

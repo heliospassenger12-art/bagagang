@@ -209,6 +209,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q51105",
+   "name": "Palais royal de Milan",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.46305,
+   "lon": 9.19115,
+   "langs": 21,
+   "stars": 2,
+   "type": "musée d'art | bâtiment de musée | palais royal | palais urbain | palazzo | ensemble architectural",
+   "wikidataDescription": "palais de Milan",
+   "frwiki": "Palais royal de Milan",
+   "image": "Veduta di tre quarti del Palazzo Reale di Milano.jpg",
+   "description": "Le palais royal de Milan (en italien, Palazzo Reale di Milano) est un palais du centre de Milan, situé face au Duomo.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q963111",
    "name": "Tour Unicredit",
    "kind": "monument",
@@ -461,6 +480,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q3757721",
+   "name": "Galerie d'art moderne de Milan",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.4725,
+   "lon": 9.19972,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'art | musée d'art moderne | musée d'un organisme public",
+   "wikidataDescription": "musée d'art moderne à Milan, Italie",
+   "frwiki": "Galerie d'art moderne de Milan",
+   "image": "La Villa Reale di Milano, vista generale.jpg",
+   "description": "La Galerie d'art moderne de Milan (en italien : Galleria d'Arte Moderna, dit aussi GAM) est un musée d'art moderne dont les collections sont hébergées dans la Villa Reale situé au 16, via Palestro à Milan (Italie).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q604908",
    "name": "Musée archéologique de Milan",
    "kind": "museum",
@@ -477,44 +515,6 @@
    "frwiki": "Musée archéologique de Milan",
    "image": "Civico museo archeologico di Milano a01.jpg",
    "description": "Le musée archéologique de Milan (en italien, Civico Museo Archeologico di Milano) est un musée d'archéologie situé à Milan en Italie.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q838986",
-   "name": "Musée Bagatti Valsecchi",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "art"
-   ],
-   "lat": 45.46963,
-   "lon": 9.19527,
-   "langs": 12,
-   "stars": 2,
-   "type": "musée d'art | palazzo | maison-musée | archives | musée privé",
-   "wikidataDescription": "musée italien",
-   "frwiki": "Musée Bagatti Valsecchi",
-   "image": "20161101 Palazzo Bagatti Valsecchi, Facciata via Santo Spirito.jpg",
-   "description": "Le musée Bagatti Valsecchi, une demeure historique du XIXe siècle, est situé au cœur de la ville de Milan (Italie).",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q947082",
-   "name": "Musée des sciences et des techniques Léonard de Vinci",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "history"
-   ],
-   "lat": 45.46302,
-   "lon": 9.17124,
-   "langs": 12,
-   "stars": 2,
-   "type": "musée des technologies | musée | musée de l'industrie | musée privé",
-   "wikidataDescription": "musée italien",
-   "frwiki": "Musée des sciences et des techniques Léonard de Vinci",
-   "image": "Chiostri del Museo Nazionale Scienza e Tecnologia Leonardo da Vinci.jpg",
-   "description": "Le musée des sciences et des techniques Léonard de Vinci (Museo Nazionale della Scienza e della Tecnica « Leonardo da Vinci ») de Milan en Lombardie en Italie, est l'un des plus grands et importants musées technico-scientifiques du monde.",
    "textFrom": "wikipedia"
   }
  ],
@@ -670,12 +670,6 @@
    "why": "doublon de Dôme de Milan"
   },
   {
-   "qid": "Q51105",
-   "name": "Palais royal de Milan",
-   "langs": 21,
-   "why": "doublon de Dôme de Milan"
-  },
-  {
    "qid": "Q683341",
    "name": "bataille de la Bicoque",
    "langs": 20,
@@ -758,18 +752,6 @@
    "name": "Saint Marc prêchant à Alexandrie",
    "langs": 13,
    "why": "type non retenu (peinture)"
-  },
-  {
-   "qid": "Q3757721",
-   "name": "Galerie d'art moderne de Milan",
-   "langs": 13,
-   "why": "doublon de Museo Civico di Storia Naturale de Milan"
-  },
-  {
-   "qid": "Q3905124",
-   "name": "Pinacothèque du château des Sforza",
-   "langs": 13,
-   "why": "doublon de Château des Sforza"
   },
   {
    "qid": "Q2519375",

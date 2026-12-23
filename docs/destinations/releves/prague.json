@@ -56,6 +56,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q5949",
+   "name": "Cathédrale Saint-Guy de Prague",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.09083,
+   "lon": 14.40083,
+   "langs": 59,
+   "stars": 4,
+   "type": "édifice religieux | cathédrale saint-guy de prague",
+   "wikidataDescription": "édifice religieux situé à Prague",
+   "frwiki": "Cathédrale Saint-Guy de Prague",
+   "image": "Prag, Prager Burg, Veitsdom -- 2019 -- 6648-50.jpg",
+   "description": "La cathédrale Saint-Guy (en tchèque : Katedrála svatého Víta) est une cathédrale à Prague, capitale de la Tchéquie, et le siège de l'archevêché de Prague.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q729370",
    "name": "Horloge astronomique de Prague",
    "kind": "monument",
@@ -131,6 +150,26 @@
    "frwiki": "Place Venceslas",
    "image": "Peter Stehlik 2011.07.29 A.jpg",
    "description": "La place Venceslas (en tchèque Václavské náměstí ) est, au cœur de la ville, une des places principales de Prague, en République tchèque. Il s'agit d'une ancienne place, appelée autrefois le Marché aux chevaux (Kǒnský trh).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q421678",
+   "name": "Place de la Vieille-Ville",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.0875,
+   "lon": 14.42139,
+   "langs": 40,
+   "stars": 3,
+   "type": "place de prague | place de la vieille-ville",
+   "wikidataDescription": "place de Prague",
+   "frwiki": "Place de la Vieille-Ville",
+   "image": "Prague 07-2016 View from Old Town Hall Tower img3.jpg",
+   "description": "La place de la Vieille-Ville (en tchèque Staroměstské náměstí et en allemand Altstädter Ring), à Prague (Tchéquie), est située au cœur du centre historique de la capitale tchèque.",
    "textFrom": "wikipedia"
   },
   {
@@ -230,6 +269,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q438026",
+   "name": "Vieux cimetière juif de Prague",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.08972,
+   "lon": 14.41722,
+   "langs": 28,
+   "stars": 2,
+   "type": "cimetière de prague | vieux cimetière juif de prague",
+   "wikidataDescription": "cimetière de Prague",
+   "frwiki": "Vieux cimetière juif de Prague",
+   "image": "Praha Jewish Cemetery 2003.jpg",
+   "description": "Le vieux cimetière juif de Prague, en Tchéquie, se situe dans l'ancien quartier juif de Josefov dans la Vieille Ville. Parmi les plus grands d'Europe, il est l'un des monuments historiques juifs les plus importants de Prague.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1488700",
    "name": "Tour Poudrière de Prague",
    "kind": "monument",
@@ -250,10 +309,30 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q990003",
+   "name": "Synagogue espagnole",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.09036,
+   "lon": 14.42083,
+   "langs": 26,
+   "stars": 2,
+   "type": "synagogue | synagogue espagnole",
+   "wikidataDescription": "synagogue à Prague",
+   "frwiki": "Synagogue espagnole (Prague)",
+   "image": "Sinagoga Española, Praga, República Checa, 2022-07-02, DD 29.jpg",
+   "description": "La synagogue espagnole (en tchèque Španělská Synagoga) a été construite en 1868 à l'emplacement de la plus ancienne synagogue Altshul de Prague qui datait du XIIe siècle et qui a été détruite en 1867.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q220086",
    "name": "Zoo de Prague",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -308,25 +387,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q831362",
-   "name": "Chapelle de Bethléem",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 50.08431,
-   "lon": 14.4175,
-   "langs": 24,
-   "stars": 2,
-   "type": "chapelle de bethléem",
-   "wikidataDescription": "",
-   "frwiki": "Chapelle de Bethléem (Prague)",
-   "image": "Betlemska kaple.jpg",
-   "description": "La chapelle de Bethléem est une église néogothique dans la Vieille Ville de Prague dont l'histoire est intimement liée à l’histoire de Prague et à celle du pays.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q569877",
    "name": "Palais Wallenstein",
    "kind": "monument",
@@ -363,65 +423,6 @@
    "frwiki": "Théâtre des États",
    "image": "Praha Stavovské divadlo 5.jpg",
    "description": "Le théâtre des États (en tchèque : Stavovské divadlo) est une salle de théâtre d'architecture baroque située à Prague et dont le nom rappelle la division en trois ordres (ou états) de la couronne de Bohême.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q2916171",
-   "name": "Basilique Saint-Pierre-et-Saint-Paul de Prague",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 50.06438,
-   "lon": 14.41784,
-   "langs": 23,
-   "stars": 2,
-   "type": "basilique saint-pierre-et-saint-paul de prague",
-   "wikidataDescription": "",
-   "frwiki": "Basilique Saint-Pierre-et-Saint-Paul de Prague",
-   "image": "Vyšehrad bazilika 1.jpg",
-   "description": "La basilique Saint-Pierre et Saint-Paul est une église néo-gothique de la forteresse de Vyšehrad à Prague, en République tchèque.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q118967",
-   "name": "Cimetière de Vyšehrad",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 50.06,
-   "lon": 14.4177,
-   "langs": 22,
-   "stars": 2,
-   "type": "cimetière | cimetière de vyšehrad",
-   "wikidataDescription": "cimetière en République tchèque",
-   "frwiki": "Cimetière de Vyšehrad",
-   "image": "Vysehrad hrbitov cemetary1.JPG",
-   "description": "Ouvert en 1869, le cimetière de Vyšehrad (Vyšehradský hřbitov en tchèque), à Vyšehrad, un quartier de Prague, est un cimetière où sont enterrés de nombreux artistes, scientifiques, politiques et sportifs.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q27017",
-   "name": "Palais Kinský",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 50.088,
-   "lon": 14.4216,
-   "langs": 22,
-   "stars": 2,
-   "type": "monument de prague | palais kinský",
-   "wikidataDescription": "monument de Prague",
-   "frwiki": "Palais Kinský (Prague)",
-   "image": "2018-08-17 CZ Praha 01, Staroměstské náměstí, Palác Kinských (50316705281).jpg",
-   "description": "Le palais Kinský est un palais baroque situé à Prague en République tchèque, sur la place de la Vieille-Ville.",
    "textFrom": "wikipedia"
   },
   {
@@ -567,12 +568,6 @@
    "why": "type non retenu (ancien pays européen | tchécoslovaquie)"
   },
   {
-   "qid": "Q5949",
-   "name": "Cathédrale Saint-Guy de Prague",
-   "langs": 59,
-   "why": "doublon de Château de Prague"
-  },
-  {
    "qid": "Q1967876",
    "name": "Bibliothèque nationale de la République tchèque",
    "langs": 58,
@@ -581,7 +576,7 @@
   {
    "qid": "Q152750",
    "name": "Protectorat de Bohême-Moravie",
-   "langs": 52,
+   "langs": 53,
    "why": "type non retenu (entité politique installée par l'allemagne nazie | protector)"
   },
   {
@@ -597,12 +592,6 @@
    "why": "type non retenu (quartier de prague | malá strana)"
   },
   {
-   "qid": "Q421678",
-   "name": "Place de la Vieille-Ville",
-   "langs": 40,
-   "why": "doublon de Vieille Ville"
-  },
-  {
    "qid": "Q616334",
    "name": "Vyšehrad",
    "langs": 38,
@@ -612,7 +601,7 @@
    "qid": "Q1419555",
    "name": "Galerie nationale de Prague",
    "langs": 37,
-   "why": "doublon de Horloge astronomique de Prague"
+   "why": "doublon de Place de la Vieille-Ville"
   },
   {
    "qid": "Q744598",
@@ -687,12 +676,6 @@
    "why": "type non retenu (montagne tchèque | petřín)"
   },
   {
-   "qid": "Q438026",
-   "name": "Vieux cimetière juif de Prague",
-   "langs": 28,
-   "why": "doublon de Horloge astronomique de Prague"
-  },
-  {
    "qid": "Q1535529",
    "name": "Ruelle d'Or",
    "langs": 27,
@@ -717,22 +700,10 @@
    "why": "doublon de Château de Prague"
   },
   {
-   "qid": "Q990003",
-   "name": "Synagogue espagnole",
-   "langs": 26,
-   "why": "doublon de Synagogue vieille-nouvelle"
-  },
-  {
    "qid": "Q223622",
    "name": "Bataille de Prague",
    "langs": 25,
    "why": "type non retenu (bataille de la guerre de sept ans | bataille de prague)"
-  },
-  {
-   "qid": "Q2420392",
-   "name": "Église Saint-Nicolas de Prague",
-   "langs": 25,
-   "why": "doublon de Château de Prague"
   },
   {
    "qid": "Q603573",
@@ -745,6 +716,12 @@
    "name": "Žižkov",
    "langs": 22,
    "why": "type non retenu (commune tchèque | žižkov)"
+  },
+  {
+   "qid": "Q27017",
+   "name": "Palais Kinský",
+   "langs": 22,
+   "why": "doublon de Place de la Vieille-Ville"
   },
   {
    "qid": "Q973974",
@@ -1039,6 +1016,30 @@
    "name": "Náměstí Republiky",
    "langs": 16,
    "why": "type non retenu (station du métro de prague | náměstí republiky)"
+  },
+  {
+   "qid": "Q5063913",
+   "name": "Nemocnice Motol",
+   "langs": 16,
+   "why": "type non retenu (station du métro de prague | nemocnice motol)"
+  },
+  {
+   "qid": "Q2657248",
+   "name": "Střížkov",
+   "langs": 16,
+   "why": "type non retenu (station du métro de prague | střížkov)"
+  },
+  {
+   "qid": "Q8043200",
+   "name": "Nádraží Holešovice",
+   "langs": 16,
+   "why": "type non retenu (station du métro de prague | nádraží holešovice)"
+  },
+  {
+   "qid": "Q2614771",
+   "name": "Vltavská",
+   "langs": 16,
+   "why": "type non retenu (station du métro de prague | vltavská)"
   }
  ]
 }

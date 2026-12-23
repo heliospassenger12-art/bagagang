@@ -464,8 +464,9 @@
   {
    "qid": "Q3363889",
    "name": "Parc Phœnix",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],

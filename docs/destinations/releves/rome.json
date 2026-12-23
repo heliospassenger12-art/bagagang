@@ -369,6 +369,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q863593",
+   "name": "Église Santa Maria Della Vittoria de Rome",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.90466,
+   "lon": 12.49434,
+   "langs": 35,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Église Santa Maria della Vittoria de Rome",
+   "image": "Santa Maria della Vittoria in Rome - Front.jpg",
+   "description": "L’église Santa Maria della Vittoria de Rome est une église baroque romaine. Elle est le siège du titre cardinalice Santa Maria della Vittoria. Elle se situe au 17 de la Via XX Settembre (métro ligne A : Repubblica).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q944814",
    "name": "Théâtre de Pompée",
    "kind": "monument",
@@ -385,6 +404,25 @@
    "frwiki": "Théâtre de Pompée",
    "image": "Theatre of Pompey 3D cut out.png",
    "description": "Le théâtre de Pompée est un théâtre romain situé au Champ de Mars, à Rome, dans l'actuel rione du Parione, construit par le consul Pompée, « un des grands conquérants de Rome » entre 61 et 55 av. J.-C.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q867329",
+   "name": "Église Saint-Charles-des-Quatre-Fontaines",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.90181,
+   "lon": 12.49074,
+   "langs": 34,
+   "stars": 3,
+   "type": "église",
+   "wikidataDescription": "église italienne de Rome",
+   "frwiki": "Église Saint-Charles-aux-Quatre-Fontaines",
+   "image": "San Carlo alle Quattro Fontane - Front.jpg",
+   "description": "L'église Saint-Charles-aux-Quatre-Fontaines (en italien San Carlo alle Quattro Fontane) est une église de Rome, située dans le rione (quartier) Monti.",
    "textFrom": "wikipedia"
   },
   {
@@ -407,41 +445,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q569253",
-   "name": "Basilique Santa Maria degli Angeli e dei Martiri",
-   "kind": "church",
+   "qid": "Q42003",
+   "name": "Jardins du Vatican",
+   "kind": "park",
    "themes": [
-    "monuments",
-    "history"
+    "nature",
+    "family"
    ],
    "lat": 41.90306,
-   "lon": 12.49694,
+   "lon": 12.45056,
    "langs": 32,
    "stars": 3,
-   "type": "église paroissiale | basilique mineure",
-   "wikidataDescription": "église italienne de Rome",
-   "frwiki": "Basilique Santa Maria degli Angeli e dei Martiri",
-   "image": "Basilica di Santa Maria degli Angeli e dei Martiri - 22-11-2019.jpg",
-   "description": "La basilique Sainte-Marie-des-Anges-et-des-Martyrs (en italien : basilica Santa Maria degli Angeli e dei Martiri) est une basilique religieuse catholique de Rome, située place de la République, non loin de la gare de Roma Termini.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q1229008",
-   "name": "Église et couvent de la Trinité-des-Monts de Rome",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 41.90625,
-   "lon": 12.48358,
-   "langs": 30,
-   "stars": 3,
-   "type": "église | couvent | église nationale",
-   "wikidataDescription": "église italienne de Rome (IVe arrondissement)",
-   "frwiki": "Église et couvent de la Trinité-des-Monts",
-   "image": "Trinità dei Monti (Rome) - esterno.jpg",
-   "description": "L'église de la Sainte-Trinité-des-Monts (en italien : chiesa della Santissima Trinità dei Monti) de Rome, lieu de culte catholique, est l'une des églises nationales françaises de Rome.",
+   "type": "jardin",
+   "wikidataDescription": "",
+   "frwiki": "Jardins du Vatican",
+   "image": "Vatikanische Gaerten Museen Rom.jpg",
+   "description": "Les jardins du Vatican (en italien : Giardini Vaticani) au Vatican sont un ensemble de jardins urbains qui couvrent plus de la moitié de la superficie du territoire du Vatican, du Sud au Nord-Est.",
    "textFrom": "wikipedia"
   },
   {
@@ -483,25 +502,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q338523",
-   "name": "Accademia di San Luca",
-   "kind": "museum",
-   "themes": [
-    "museums",
-    "art"
-   ],
-   "lat": 41.90166,
-   "lon": 12.48359,
-   "langs": 22,
-   "stars": 2,
-   "type": "académie | collection d'art | collectif d'artistes | académie nationale | archives | musée d'art | musée d'art moderne |",
-   "wikidataDescription": "société d'artistes en Italie",
-   "frwiki": "Accademia di San Luca",
-   "image": "Acc.San Luca Rop.jpg",
-   "description": "L'académie de Saint-Luc (en italien : Accademia di San Luca) est une institution artistique italienne fondée à Rome en 1577.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q15055388",
    "name": "Musée national étrusque de la villa Giulia",
    "kind": "museum",
@@ -518,6 +518,25 @@
    "frwiki": "Musée national étrusque de la villa Giulia",
    "image": "Villa Giulia modified.jpg",
    "description": "Le Musée national étrusque de la villa Giulia (en italien, Museo Nazionale Etrusco di Villa Giulia) est un musée de Rome consacré aux civilisations étrusque et falisque. C'est le plus grand musée étrusque du monde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1971299",
+   "name": "Palais Colonna",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.89764,
+   "lon": 12.48421,
+   "langs": 20,
+   "stars": 2,
+   "type": "musée d'art | maison-musée | musée archéologique",
+   "wikidataDescription": "musée en Italie",
+   "frwiki": "Palais Colonna (Rome)",
+   "image": "Trevi - palazzo colonna e basilica santi apostoli 01.JPG",
+   "description": "Le palais Colonna est la demeure historique de la famille Colonna. Le palais est proche de la piazza Venezia à Rome, il abrite notamment la galerie Colonna, la salle de l'apothéose de Martin V et les appartements Isabella.",
    "textFrom": "wikipedia"
   },
   {
@@ -540,25 +559,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q967948",
-   "name": "Velia",
-   "kind": "viewpoint",
-   "themes": [
-    "viewpoints",
-    "photo"
-   ],
-   "lat": 41.8911,
-   "lon": 12.4892,
-   "langs": 17,
-   "stars": 2,
-   "type": "colline",
-   "wikidataDescription": "",
-   "frwiki": "Velia (Rome antique)",
-   "image": "Colosseo e Velia - 1880.jpg",
-   "description": "La Velia ou Mons Velia est une petite colline de Rome située entre le Mont Palatin, l'Esquilin et le Forum Romain, vers lequel descend la Via Sacra. La Velia est listée parmi les « sept collines » primitives associées à la fête du Septimontium.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q2669644",
    "name": "Musée d'Art contemporain de Rome",
    "kind": "museum",
@@ -575,6 +575,25 @@
    "frwiki": "Musée d'Art contemporain de Rome",
    "image": "Macro Rome2.jpg",
    "description": "Le musée d'Art contemporain de Rome, ou MACRo (Museo di Arte contemporanea di Roma), est un musée municipal d'art contemporain situé près de porta Pia dans le quartier Salario à Rome.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1318133",
+   "name": "Musée national d'art oriental",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 41.83246,
+   "lon": 12.47167,
+   "langs": 14,
+   "stars": 2,
+   "type": "musée national | musée archéologique | musée d'art",
+   "wikidataDescription": "musée italien (Rome)",
+   "frwiki": "Musée national d'Art oriental",
+   "image": "Museo Nazionale Arte Orientale Palazzo Brancaccio.jpg",
+   "description": "Le musée national d'Art oriental (en italien : Museo nazionale d'arte orientale) était un musée de Rome, en Italie, consacré aux arts de l'Orient, depuis le Moyen-Orient jusqu'au Japon et sur une très longue période qui va, par exemple, depuis l'Anatolie…",
    "textFrom": "wikipedia"
   }
  ],
@@ -748,6 +767,12 @@
    "why": "déjà dans le catalogue écrit à la main (Sainte-Marie-Majeure)"
   },
   {
+   "qid": "Q381282",
+   "name": "Mouvement Pugwash",
+   "langs": 52,
+   "why": "type non retenu (organisation)"
+  },
+  {
    "qid": "Q194103",
    "name": "Aventin",
    "langs": 51,
@@ -794,6 +819,12 @@
    "name": "piazza Navona",
    "langs": 45,
    "why": "déjà dans le catalogue écrit à la main (Piazza Navona)"
+  },
+  {
+   "qid": "Q339321",
+   "name": "bataille du pont Milvius",
+   "langs": 45,
+   "why": "type non retenu (bataille)"
   },
   {
    "qid": "Q642949",
@@ -928,6 +959,12 @@
    "why": "type non retenu (tournoi de tennis récurrent)"
   },
   {
+   "qid": "Q823685",
+   "name": "basilique de la Minerve",
+   "langs": 35,
+   "why": "déjà dans le catalogue écrit à la main (Santa Maria sopra Minerva)"
+  },
+  {
    "qid": "Q1135392",
    "name": "Musée national romain",
    "langs": 35,
@@ -950,12 +987,6 @@
    "name": "Trastevere",
    "langs": 34,
    "why": "type non retenu (rioni de rome | quartier)"
-  },
-  {
-   "qid": "Q823685",
-   "name": "basilique de la Minerve",
-   "langs": 34,
-   "why": "déjà dans le catalogue écrit à la main (Santa Maria sopra Minerva)"
   },
   {
    "qid": "Q659138",
@@ -992,12 +1023,6 @@
    "name": "Banque d'Italie",
    "langs": 33,
    "why": "type non retenu (banque centrale | banque | entreprise)"
-  },
-  {
-   "qid": "Q592244",
-   "name": "église Sainte-Sabine de Rome",
-   "langs": 33,
-   "why": "déjà dans le catalogue écrit à la main (Roseraie de Rome)"
   },
   {
    "qid": "Q638283",
@@ -1052,12 +1077,6 @@
    "name": "Forum d'Auguste",
    "langs": 32,
    "why": "déjà dans le catalogue écrit à la main (Forum romain)"
-  },
-  {
-   "qid": "Q1137391",
-   "name": "basilique Sainte-Marie-du-Trastevere",
-   "langs": 32,
-   "why": "déjà dans le catalogue écrit à la main (Santa Maria in Trastevere)"
   }
  ]
 }

@@ -33,42 +33,23 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q855003",
-   "name": "Ligne de défense d'Amsterdam",
+   "qid": "Q1056152",
+   "name": "Palais royal d'Amsterdam",
    "kind": "monument",
    "themes": [
     "monuments",
     "history",
     "photo"
    ],
-   "lat": 52.37444,
-   "lon": 4.89306,
-   "langs": 38,
+   "lat": 52.37317,
+   "lon": 4.89136,
+   "langs": 36,
    "stars": 3,
-   "type": "lignes d'eau | fortification | nationaal landschap",
-   "wikidataDescription": "dispositif militaire de protection",
-   "frwiki": "Ligne de défense d'Amsterdam",
-   "image": "Fort bij Spijkerboor bovenzijde geschutskoepel.JPG",
-   "description": "La ligne de défense d'Amsterdam (en néerlandais : Stelling van Amsterdam) est une ceinture de fortifications édifiées autour de la ville d'Amsterdam.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q503319",
-   "name": "Stade Olympique",
-   "kind": "monument",
-   "themes": [
-    "sport",
-    "monuments"
-   ],
-   "lat": 52.34342,
-   "lon": 4.85419,
-   "langs": 37,
-   "stars": 3,
-   "type": "stade olympique | stade",
-   "wikidataDescription": "stade olympique à Amsterdam, Pays-Bas",
-   "frwiki": "Stade olympique d'Amsterdam",
-   "image": "OS-Amsterdam.JPG",
-   "description": "Le stade olympique d'Amsterdam (en néerlandais : Olympisch Stadion Amsterdam) est un stade olympique d'Amsterdam construit par l'architecte Jan Wils à l'occasion des Jeux olympiques de 1928.",
+   "type": "palais royal | bâtiment de musée | hôtel de ville",
+   "wikidataDescription": "résidence officielle du souverain néerlandais à Amsterdam",
+   "frwiki": "Palais royal d'Amsterdam",
+   "image": "Palacio Real, Ámsterdam, Países Bajos, 2016-05-30, DD 07-09 HDR.jpg",
+   "description": "Le palais royal d'Amsterdam (Koninklijk Paleis te Amsterdam) est un palais royal qui se trouve à Amsterdam, la capitale des Pays-Bas, sur le Dam, la principale place de la ville.",
    "textFrom": "wikipedia"
   },
   {
@@ -94,10 +75,11 @@
   {
    "qid": "Q713124",
    "name": "Artis",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
-    "water"
+    "nature"
    ],
    "lat": 52.36611,
    "lon": 4.91667,
@@ -246,6 +228,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q623558",
+   "name": "Vieille église d'Amsterdam",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.37417,
+   "lon": 4.89806,
+   "langs": 21,
+   "stars": 2,
+   "type": "église paroissiale | église | musée",
+   "wikidataDescription": "église d'Amsterdam",
+   "frwiki": "Oude Kerk d'Amsterdam",
+   "image": "Amsterdam-508-Oude Kerk-2010-gje.jpg",
+   "description": "L'Oude Kerk (en français « Vieille Église ») est une église d'Amsterdam dont la construction a débuté en 1300. Elle est la plus ancienne église de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1350009",
    "name": "H'Art Museum",
    "kind": "museum",
@@ -300,6 +301,25 @@
    "frwiki": "Synagogue portugaise d'Amsterdam",
    "image": "EsnogaAmsterdam.jpg",
    "description": "La Synagogue portugaise, également connue sous les noms d'Esnoga (en judéo-espagnol אסנוגה) ou de Snoge, est une synagogue séfarade du XVIIe siècle, située à Amsterdam aux Pays-Bas. Elle est située sur le Mr.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1576733",
+   "name": "Jardin botanique d'Amsterdam",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 52.36697,
+   "lon": 4.90844,
+   "langs": 17,
+   "stars": 2,
+   "type": "jardin botanique | musée",
+   "wikidataDescription": "jardin botanique néerlandais",
+   "frwiki": "Jardin botanique d'Amsterdam",
+   "image": "Hortus Botanicus (17527952245).jpg",
+   "description": "Le Jardin botanique d'Amsterdam ou l'Hortus Botanicus Amsterdam a été fondé à Amsterdam aux Pays-Bas en 1638. Il contient plus de six mille arbres et plantes, tropicales et indigènes.",
    "textFrom": "wikipedia"
   },
   {
@@ -400,26 +420,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q2385069",
-   "name": "Duivendrecht",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 52.33333,
-   "lon": 4.93333,
-   "langs": 14,
-   "stars": 2,
-   "type": "village | ville ou village des pays-bas",
-   "wikidataDescription": "localité des Pays-Bas",
-   "frwiki": "Duivendrecht",
-   "image": "Rijksstraatweg Duivendrecht.JPG",
-   "description": "Duivendrecht est un village de la commune néerlandaise d'Ouder-Amstel, dans la province de la Hollande-Septentrionale. En 2009, le village comptait environ 5 000 habitants.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q3329876",
    "name": "Musée de l'érotisme",
    "kind": "museum",
@@ -498,25 +498,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q613854",
-   "name": "Noorderkerk",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 52.37968,
-   "lon": 4.88646,
-   "langs": 13,
-   "stars": 2,
-   "type": "église",
-   "wikidataDescription": "église protestante à Amsterdam",
-   "frwiki": "Noorderkerk",
-   "image": "Noorderkerk.jpg",
-   "description": "La Noorderkerk (signifiant Église du nord en néerlandais) est une église située dans le quartier du Jordaan à Amsterdam. Elle est rattachée à l'Église protestante aux Pays-Bas.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q2301532",
    "name": "Waterlooplein",
    "kind": "monument",
@@ -575,16 +556,16 @@
    "why": "type non retenu (agence décentralisée de l'union européenne | organisme de ré)"
   },
   {
+   "qid": "Q855003",
+   "name": "Ligne de défense d'Amsterdam",
+   "langs": 38,
+   "why": "relu à la main : ensemble de forts hors de la ville"
+  },
+  {
    "qid": "Q165366",
    "name": "maison Anne Frank",
    "langs": 37,
    "why": "déjà dans le catalogue écrit à la main (Maison d’Anne Frank)"
-  },
-  {
-   "qid": "Q1056152",
-   "name": "Palais royal d'Amsterdam",
-   "langs": 36,
-   "why": "doublon de Ligne de défense d'Amsterdam"
   },
   {
    "qid": "Q50719",
@@ -647,6 +628,12 @@
    "why": "type non retenu (association à but non lucratif | fondation)"
   },
   {
+   "qid": "Q1419691",
+   "name": "Vondelpark",
+   "langs": 26,
+   "why": "déjà dans le catalogue écrit à la main (Vondelpark)"
+  },
+  {
    "qid": "Q51411",
    "name": "Homomonument",
    "langs": 23,
@@ -663,12 +650,6 @@
    "name": "championnat d'Europe féminin de handball 1998",
    "langs": 21,
    "why": "type non retenu (saison sportive)"
-  },
-  {
-   "qid": "Q623558",
-   "name": "Vieille église d'Amsterdam",
-   "langs": 21,
-   "why": "doublon de Ligne de défense d'Amsterdam"
   },
   {
    "qid": "Q2060132",
@@ -693,12 +674,6 @@
    "name": "Munttoren",
    "langs": 18,
    "why": "type non retenu (porte de ville | tour)"
-  },
-  {
-   "qid": "Q1576733",
-   "name": "Jardin botanique d'Amsterdam",
-   "langs": 17,
-   "why": "doublon de Synagogue portugaise d'Amsterdam"
   },
   {
    "qid": "Q4271952",
@@ -777,6 +752,12 @@
    "name": "Amsterdam Zuid",
    "langs": 14,
    "why": "type non retenu (gare ferroviaire | gare routière)"
+  },
+  {
+   "qid": "Q2385069",
+   "name": "Duivendrecht",
+   "langs": 14,
+   "why": "type non retenu (village | ville ou village des pays-bas)"
   },
   {
    "qid": "Q883126",

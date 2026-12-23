@@ -285,6 +285,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q832957",
+   "name": "Centre historique de Naples",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 40.85111,
+   "lon": 14.26306,
+   "langs": 16,
+   "stars": 2,
+   "type": "site du patrimoine mondial | centre historique de naples",
+   "wikidataDescription": "site du patrimoine mondial en Italie",
+   "frwiki": "Centre historique de Naples",
+   "image": "San lorenzo Maggiore.jpg",
+   "description": "Le centre historique de Naples est un espace urbain antique influencé par différentes cultures successives qui ont toutes marqué de leur empreinte l'architecture et le réseau urbain napolitains.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q924853",
    "name": "Grotte du Chien",
    "kind": "monument",
@@ -325,6 +344,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q718774",
+   "name": "Église du Gesù Nuovo de Naples",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 40.84762,
+   "lon": 14.2518,
+   "langs": 14,
+   "stars": 2,
+   "type": "édifice religieux catholique | église du gesù nuovo de naples",
+   "wikidataDescription": "édifice religieux catholique de la ville de Naples, Italie",
+   "frwiki": "Église du Gesù Nuovo de Naples",
+   "image": "Chiesa del Gesù Nuovo Napoli.jpg",
+   "description": "L'église du Gesù Nuovo est un édifice religieux catholique de la ville de Naples (Italie), sis sur la grande place du même nom.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q717930",
    "name": "Basilique Santa Maria del Carmine Maggiore",
    "kind": "church",
@@ -341,25 +379,6 @@
    "frwiki": "Basilique Santa Maria del Carmine Maggiore",
    "image": "CarmineMaggiore Napoli.png",
    "description": "Santa Maria del Carmine Maggiore (Notre-Dame du Mont-Carmel) est une des plus grandes basiliques de Naples, en Italie.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q514901",
-   "name": "Basilique Santa Maria della Sanità",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 40.85968,
-   "lon": 14.24893,
-   "langs": 13,
-   "stars": 2,
-   "type": "église italienne | basilique santa maria della sanità",
-   "wikidataDescription": "église italienne",
-   "frwiki": "Basilique Santa Maria della Sanità",
-   "image": "SantaMariaSanitàFacciata.jpg",
-   "description": "La basilique Santa Maria della Sanità (Sainte-Marie-de-la-Santé; parfois populairement San Vincenzo alla Sanità) est une église de Naples située dans le quartier dit rione Sanità et érigée selon les plans du frère dominicain Giuseppe Nuvolo entre 1602 et…",
    "textFrom": "wikipedia"
   },
   {
@@ -654,12 +673,6 @@
    "why": "type non retenu (peinture de titien | portrait de paul iii avec ses petits-fi)"
   },
   {
-   "qid": "Q832957",
-   "name": "Centre historique de Naples",
-   "langs": 16,
-   "why": "doublon de Cathédrale Notre-Dame-de-l'Assomption de Naples"
-  },
-  {
    "qid": "Q897603",
    "name": "Église San Domenico Maggiore",
    "langs": 16,
@@ -676,12 +689,6 @@
    "name": "Basilique San Paolo Maggiore",
    "langs": 14,
    "why": "doublon de Basilique San Lorenzo Maggiore"
-  },
-  {
-   "qid": "Q718774",
-   "name": "Église du Gesù Nuovo de Naples",
-   "langs": 14,
-   "why": "doublon de Basilique Sainte-Claire de Naples"
   },
   {
    "qid": "Q368820",
@@ -832,6 +839,12 @@
    "name": "San Ferdinando",
    "langs": 10,
    "why": "type non retenu (quartier de naples | san ferdinando)"
+  },
+  {
+   "qid": "Q576746",
+   "name": "Palazzo Arcivescovile",
+   "langs": 10,
+   "why": "type non retenu (palazzo arcivescovile)"
   },
   {
    "qid": "Q1228253",

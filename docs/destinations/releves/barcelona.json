@@ -133,26 +133,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q630630",
-   "name": "Palau Sant Jordi",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 41.36339,
-   "lon": 2.15256,
-   "langs": 31,
-   "stars": 3,
-   "type": "aréna",
-   "wikidataDescription": "",
-   "frwiki": "Palau Sant Jordi",
-   "image": "Palau Sant Jordi Barcelona Catalonia.jpg",
-   "description": "Le Palau Sant Jordi (littéralement « Palais Saint-Georges ») est une enceinte sportive et multifonctionnelle située dans le quartier de Montjuïc, à Barcelone, construit à l'occasion des Jeux olympiques de 1992.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q867072",
    "name": "Fondation Joan-Miró",
    "kind": "museum",
@@ -270,8 +250,9 @@
   {
    "qid": "Q220013",
    "name": "Jardin zoologique de Barcelone",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -366,32 +347,12 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1333395",
-   "name": "Els Quatre Gats",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 41.38578,
-   "lon": 2.17367,
-   "langs": 21,
-   "stars": 2,
-   "type": "restaurant | brasserie",
-   "wikidataDescription": "cabaret de Barcelone",
-   "frwiki": "Els Quatre Gats",
-   "image": "15-10-27-Els Quatre Gats-RalfR-WMA 2729.jpg",
-   "description": "Els Quatre Gats (en français : Les Quatre Chats), est un célèbre ancien cabaret de Barcelone, en Catalogne, fondé en 1897 par Pere Romeu dans le quartier gothique de la ville.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q1200948",
    "name": "Aquarium de Barcelone",
-   "kind": "experience",
+   "kind": "aquarium",
    "themes": [
-    "family",
-    "water"
+    "funParks",
+    "family"
    ],
    "lat": 41.37667,
    "lon": 2.18417,
@@ -444,23 +405,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q1425790",
-   "name": "Hôtel Arts",
-   "kind": "monument",
+   "qid": "Q3571337",
+   "name": "Museu Historia de Barcelone",
+   "kind": "museum",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "museums",
+    "history"
    ],
-   "lat": 41.38667,
-   "lon": 2.19611,
+   "lat": 41.3839,
+   "lon": 2.17769,
    "langs": 20,
    "stars": 2,
-   "type": "gratte-ciel | bâtiment d'hôtel",
-   "wikidataDescription": "Gratte-ciel à Barcelone",
-   "frwiki": "Hôtel Arts",
-   "image": "Hotel Arts.jpg",
-   "description": "L'Hôtel Arts, qui signifie hôtel des arts en français (Hôtel de las Artes en espagnol), est un gratte-ciel de Barcelone dans la communauté autonome de Catalogne en Espagne, situé dans le port olympique de Barcelone.",
+   "type": "musée historique",
+   "wikidataDescription": "",
+   "frwiki": "Musée d'Histoire de Barcelone",
+   "image": "MUHBA- Façana.350002.JPG",
+   "description": "Le musée d'Histoire de Barcelone (en catalan : Museu d'Història de Barcelona ; en espagnol : Museo de Historia de Barcelona), également connu par son acronyme MUHBA, est un musée qui conserve, étudie, expose et transmet le patrimoine historique de la ville…",
    "textFrom": "wikipedia"
   },
   {
@@ -484,6 +444,85 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q1062480",
+   "name": "Poble espanyol",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.36914,
+   "lon": 2.14669,
+   "langs": 19,
+   "stars": 2,
+   "type": "ensemble architectural",
+   "wikidataDescription": "musée à l'air libre à Barcelone",
+   "frwiki": "Poble espanyol",
+   "image": "Porta del Poble Espanyol de Montjuïc - 20200818 181705.jpg",
+   "description": "Le Poble Espanyol (nom catalan) ou Pueblo Español (nom espagnol), dont le nom signifie « village espagnol », est un musée à l'air libre situé sur la montagne de Montjuïc, dans la ville de Barcelone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2500125",
+   "name": "Château de Montjuïc",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.36342,
+   "lon": 2.16617,
+   "langs": 17,
+   "stars": 2,
+   "type": "château fort | monument | musée militaire | mémorial | prison",
+   "wikidataDescription": "château fort à Barcelone et lieu de mémoire",
+   "frwiki": "Château de Montjuïc",
+   "image": "Κάστρο Μονζουίκ 3231 - 3233.jpg",
+   "description": "Le château de Montjuïc est une ancienne forteresse militaire qui surplombe la ville de Barcelone depuis la montagne de Montjuïc à 176 mètres d'altitude. Il est transformé en musée militaire après la guerre d'Espagne par le dictateur Franco.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q126453",
+   "name": "Cimetière de Montjuïc",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 41.35213,
+   "lon": 2.15363,
+   "langs": 17,
+   "stars": 2,
+   "type": "cimetière",
+   "wikidataDescription": "cimetière situé sur la colline de Montjuïc à Barcelone",
+   "frwiki": "Cimetière de Montjuïc",
+   "image": "Montijuïc Cemetery.jpg",
+   "description": "Le cimetière de Montjuïc (en catalan : Cementiri de Montjuïc), anciennement « cimetière du Sud-Ouest » et appelé populairement « nouveau cimetière », est un cimetière situé sur la colline de Montjuïc à Barcelone.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2293331",
+   "name": "Église Notre-Dame-du-Pin de Barcelone",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 41.38222,
+   "lon": 2.17389,
+   "langs": 17,
+   "stars": 2,
+   "type": "église paroissiale catholique | basilique mineure",
+   "wikidataDescription": "église espagnole",
+   "frwiki": "Église Notre-Dame-du-Pin de Barcelone",
+   "image": "Basilique Ste Marie Pin Barcelone 6.jpg",
+   "description": "L'église Notre-Dame-du-Pin est un édifice religieux catholique d'architecture gothique datant du XVe siècle, située à Barcelone. Elle a reçu le titre de basilique mineure en 1925.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1321526",
    "name": "Monastère de Pedralbes",
    "kind": "church",
@@ -503,6 +542,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q2890127",
+   "name": "Musée du chocolat de Barcelone",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.38706,
+   "lon": 2.18182,
+   "langs": 16,
+   "stars": 2,
+   "type": "musée du chocolat",
+   "wikidataDescription": "",
+   "frwiki": "Musée du chocolat de Barcelone",
+   "image": "Museu de la Xocolata de Barcelona façana.JPG",
+   "description": "Le Musée du chocolat de Barcelone (en catalan Museu de la Xocolata) se situe dans la ville de Barcelone en Catalogne (Espagne).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1048705",
    "name": "Château des trois dragons",
    "kind": "museum",
@@ -519,6 +577,25 @@
    "frwiki": "Château des Trois Dragons",
    "image": "Tres Dragons 2022.jpg",
    "description": "Le Château des Trois Dragons (en catalan, Castell dels Tres Dragons) est le nom populaire du bâtiment moderniste construit par Lluís Domènech i Montaner en 1887-1888 pour accueillir un café-restaurant pour l'Exposition universelle de 1888.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1286354",
+   "name": "Musée maritime de Barcelone",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 41.37503,
+   "lon": 2.17637,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée maritime",
+   "wikidataDescription": "musée espagnol",
+   "frwiki": "Musée maritime de Barcelone",
+   "image": "Drassanes barcelona.jpg",
+   "description": "Le musée maritime de Barcelone (MMB) (Museu Marítim de Barcelona) est situé dans le bâtiment des Drassanes, arsenaux royaux de Barcelone, destinés à la construction navale entre le XIIIe siècle et le XVIIIe siècle.",
    "textFrom": "wikipedia"
   }
  ],
@@ -592,7 +669,7 @@
   {
    "qid": "Q507282",
    "name": "hôpital de Sant Pau",
-   "langs": 37,
+   "langs": 38,
    "why": "type non retenu (ancien hôpital | bâtiment d'hôpital)"
   },
   {
@@ -624,6 +701,12 @@
    "name": "Tibidabo",
    "langs": 31,
    "why": "type non retenu (montagne)"
+  },
+  {
+   "qid": "Q630630",
+   "name": "Palau Sant Jordi",
+   "langs": 31,
+   "why": "relu à la main : salle de sport"
   },
   {
    "qid": "Q1050032",
@@ -806,6 +889,12 @@
    "why": "type non retenu (bataille)"
   },
   {
+   "qid": "Q1333395",
+   "name": "Els Quatre Gats",
+   "langs": 21,
+   "why": "lieu disparu"
+  },
+  {
    "qid": "Q923883",
    "name": "voile aux Jeux olympiques d'été de 1992",
    "langs": 20,
@@ -830,10 +919,10 @@
    "why": "type non retenu (archidiocèse métropolitain catholique romain)"
   },
   {
-   "qid": "Q3571337",
-   "name": "Museu Historia de Barcelone",
+   "qid": "Q1425790",
+   "name": "Hôtel Arts",
    "langs": 20,
-   "why": "doublon de Église Sainte-Marie-de-la-Mer de Barcelone"
+   "why": "relu à la main : hôtel"
   },
   {
    "qid": "Q688436",
@@ -988,18 +1077,6 @@
   {
    "qid": "Q2109006",
    "name": "Urquinaona",
-   "langs": 15,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q2021847",
-   "name": "Hostafrancs",
-   "langs": 15,
-   "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
-  },
-  {
-   "qid": "Q1427150",
-   "name": "La Pau",
    "langs": 15,
    "why": "type non retenu (station de métro | gare ou arrêt de transport en commun sout)"
   }

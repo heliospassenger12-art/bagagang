@@ -151,6 +151,25 @@
    "image": "Botanisk have i Sóller 1.jpg",
    "description": "Le jardin botanique de Sóller ou musée des Sciences Naturelles des Baléares à Sóller est consacré à l'étude et à la conservation de la nature dans les îles Baléares, ainsi qu'à la diffusion des informations afférentes à ces sujets.",
    "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11682892",
+   "name": "Église Sainte-Eulalie de Palma",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 39.56917,
+   "lon": 2.65111,
+   "langs": 6,
+   "stars": 2,
+   "type": "église | église sainte-eulalie de palma",
+   "wikidataDescription": "église située à Palma",
+   "frwiki": "Église Sainte-Eulalie de Palma",
+   "image": "14-01-22-palma-de-mallorca-181.jpg",
+   "description": "L'église Sainte-Eulalie est une église catholique située à Palma (Majorque) nommée en référence à Eulalie de Barcelone.",
+   "textFrom": "wikipedia"
   }
  ],
  "rejected": [
@@ -483,12 +502,6 @@
    "name": "Plaza Mayor de Palma de Majorque",
    "langs": 6,
    "why": "type non retenu (plaza mayor de palma de majorque)"
-  },
-  {
-   "qid": "Q11682892",
-   "name": "Église Sainte-Eulalie de Palma",
-   "langs": 6,
-   "why": "doublon de Cathédrale de Palma de Majorque"
   }
  ]
 }

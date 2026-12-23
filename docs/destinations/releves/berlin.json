@@ -113,8 +113,9 @@
   {
    "qid": "Q154828",
    "name": "Jardin zoologique de Berlin",
-   "kind": "experience",
+   "kind": "zoo",
    "themes": [
+    "funParks",
     "family",
     "nature"
    ],
@@ -364,26 +365,6 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q19094",
-   "name": "Cités du modernisme de Berlin",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 52.44833,
-   "lon": 13.45,
-   "langs": 37,
-   "stars": 3,
-   "type": "ensemble architectural | site patrimonial",
-   "wikidataDescription": "ensemble de six ensembles de logements sociaux construits entre 1913 et 1934 dans les quartiers périphériques de Berlin",
-   "frwiki": "Cités du modernisme de Berlin",
-   "image": "Berlin Hufeisensiedlung UAV 04-2017.jpg",
-   "description": "Les Cités du modernisme de Berlin sont un ensemble de six cités de logements sociaux construits entre 1913 et 1934 dans les quartiers périphériques de Berlin.",
-   "textFrom": "wikipedia"
-  },
-  {
    "qid": "Q157003",
    "name": "Musée juif de Berlin",
    "kind": "museum",
@@ -536,6 +517,25 @@
    "frwiki": "Gendarmenmarkt",
    "image": "Gendarmenmarkt 2010 11 01.jpg",
    "description": "Le Gendarmenmarkt (en français : « Place du Marché des Gendarmes ») est une place située au centre de Berlin, dans l'arrondissement de Mitte et le quartier historique de Friedrichstadt.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q679101",
+   "name": "Église Sainte-Marie de Berlin",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 52.52056,
+   "lon": 13.40667,
+   "langs": 29,
+   "stars": 2,
+   "type": "église",
+   "wikidataDescription": "église allemande de Berlin",
+   "frwiki": "Église Sainte-Marie de Berlin",
+   "image": "2018-08-09 DE Berlin-Mitte, Marienkirche (49912530273).jpg",
+   "description": "L'église Sainte-Marie (en allemand : St. Marien ou Marienkirche) est une église luthérienne-évangélique de Berlin située sur la Karl-Liebknecht-Straße, à proximité de la Fernsehturm, dans le quartier de Mitte.",
    "textFrom": "wikipedia"
   },
   {
@@ -782,6 +782,12 @@
    "name": "aéroport de Berlin-Tempelhof",
    "langs": 37,
    "why": "type non retenu (aéroport international | aéroport désaffecté)"
+  },
+  {
+   "qid": "Q19094",
+   "name": "Cités du modernisme de Berlin",
+   "langs": 37,
+   "why": "relu à la main : six ensembles de logements dispersés"
   },
   {
    "qid": "Q158689",
@@ -1070,12 +1076,6 @@
    "name": "Chambre des seigneurs",
    "langs": 20,
    "why": "type non retenu (assemblée nobiliaire)"
-  },
-  {
-   "qid": "Q9169094",
-   "name": "Lichtenberg (Quartier de Berlin)",
-   "langs": 20,
-   "why": "type non retenu (quartier de berlin)"
   }
  ]
 }

@@ -54,6 +54,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q770631",
+   "name": "Place du marché de Cracovie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.06167,
+   "lon": 19.93722,
+   "langs": 30,
+   "stars": 3,
+   "type": "place de cracovie | place du marché de cracovie",
+   "wikidataDescription": "place de Cracovie, Pologne",
+   "frwiki": "Place du marché de Cracovie",
+   "image": "Sukiennice and Main Market Square Krakow Poland.JPG",
+   "description": "La place du marché (principal) (en polonais : Rynek Główny) de Cracovie — la deuxième ville de Pologne en population —, aménagée en 1257 est la plus grande place médiévale de toute l'Europe.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1450630",
    "name": "Musée Czartoryski",
    "kind": "museum",
@@ -89,26 +109,6 @@
    "frwiki": "Musée national de Cracovie",
    "image": "MNK logo 2023 kolorowe.png",
    "description": "Le musée national de Cracovie (Muzeum Narodowe w Krakowie) est le plus ancien et le plus grand musée national en Pologne. Il a été créé en 1879, alors que l'État polonais n'existait pas, par une résolution du conseil municipal de Cracovie.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q1072350",
-   "name": "Sukiennice",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 50.06167,
-   "lon": 19.93722,
-   "langs": 24,
-   "stars": 2,
-   "type": "monument historique | sukiennice",
-   "wikidataDescription": "monument historique à Cracovie",
-   "frwiki": "Sukiennice",
-   "image": "Sukiennice and Main Market Square Krakow Poland.JPG",
-   "description": "Le Sukiennice (« Halle aux Draps ») est l'un des monuments historiques les plus emblématiques de la ville de Cracovie.",
    "textFrom": "wikipedia"
   },
   {
@@ -190,6 +190,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q1945780",
+   "name": "Parc Planty de Cracovie",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 50.06111,
+   "lon": 19.94389,
+   "langs": 16,
+   "stars": 2,
+   "type": "parc planty de cracovie",
+   "wikidataDescription": "",
+   "frwiki": "Parc Planty de Cracovie",
+   "image": "Krakow Center - basic map.svg",
+   "description": "Le parc Planty de Cracovie est un parc urbain situé à la périphérie de la vieille ville de Cracovie (Pologne).",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q3527492",
    "name": "Théâtre Juliusz-Słowacki",
    "kind": "monument",
@@ -206,6 +225,25 @@
    "frwiki": "Théâtre Juliusz-Słowacki",
    "image": "TeatrIm.JuliuszaSłowackiego-WidokZPlacuŚw.Ducha-POL, Kraków.jpg",
    "description": "Le Théâtre Juliusz Słowacki à Cracovie (en polonais: Teatr im. Juliusza Słowackiego w Krakowie) est un des théâtres les plus connus de Pologne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1328725",
+   "name": "Église Saint-François-d'Assise de Cracovie",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 50.05913,
+   "lon": 19.93573,
+   "langs": 15,
+   "stars": 2,
+   "type": "église | église saint-françois-d'assise de cracovie",
+   "wikidataDescription": "église à Cracovie en Pologne",
+   "frwiki": "Église Saint-François-d'Assise de Cracovie",
+   "image": "St. Francis of Assisi Church, 2 Franciszkańska street, bird's eye view 2025, Old Town, Kraków, Poland.jpg",
+   "description": "L'église Saint-François-d'Assise (en polonais : Bazylika św.",
    "textFrom": "wikipedia"
   },
   {
@@ -247,6 +285,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q3329434",
+   "name": "Musée archéologique de Cracovie",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 50.05774,
+   "lon": 19.936,
+   "langs": 13,
+   "stars": 2,
+   "type": "musée d'archéologie | musée archéologique de cracovie",
+   "wikidataDescription": "musée d'archéologie à Cracovie, Pologne",
+   "frwiki": "Musée archéologique de Cracovie",
+   "image": "MuzeumArcheologiczne-WidokOdStronyPlant-POL, Kraków.jpg",
+   "description": "Le musée archéologique de Cracovie (Muzeum Archeologiczne w Krakowie en polonais) a été fondé en 1850.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q11787222",
    "name": "Musée d'Art contemporain de Cracovie",
    "kind": "museum",
@@ -263,25 +320,6 @@
    "frwiki": "Musée d'Art contemporain de Cracovie",
    "image": "2727 MOCAK 2011.jpg",
    "description": "Le Musée d'art contemporain de Cracovie est un musée créé par la municipalité de Cracovie.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q3354482",
-   "name": "Synagogue Tempel",
-   "kind": "church",
-   "themes": [
-    "monuments",
-    "history"
-   ],
-   "lat": 50.05292,
-   "lon": 19.94444,
-   "langs": 13,
-   "stars": 2,
-   "type": "synagogue | synagogue tempel",
-   "wikidataDescription": "synagogue à Cracovie",
-   "frwiki": "Synagogue Tempel (Cracovie)",
-   "image": "Tempel (Progressive) Synagogue, 1860 desig. Ignacy Hercok, 24 Miodowa street, Kazimierz, Kraków, Poland.jpg",
-   "description": "La synagogue Tempel (en polonais Synagoga Tempel) est une synagogue du quartier Kazimierz de la ville polonaise de Cracovie. Le bâtiment a été construit dans le style mauresque selon les plans d'Ignacy Hercok de 1860 à 1862 le long de la rue Miodowa.",
    "textFrom": "wikipedia"
   },
   {
@@ -321,6 +359,26 @@
    "frwiki": "Monument Grunwald (Cracovie)",
    "image": "Grunwald Monument, Matejko Square, Kraków, Poland.jpg",
    "description": "Le monument Grunwald (en polonais pomnik Grunwaldzki) est une statue équestre du roi Ladislas II Jagellon II situé à Cracovie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q616675",
+   "name": "Palais épiscopal de Cracovie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 50.05954,
+   "lon": 19.93513,
+   "langs": 11,
+   "stars": 2,
+   "type": "siège des évêques | palais épiscopal de cracovie",
+   "wikidataDescription": "siège des évêques en Pologne",
+   "frwiki": "Palais épiscopal de Cracovie",
+   "image": "Krakow BishopsPalace D10.jpg",
+   "description": "Le Palais épiscopal de Cracovie est situé rue Franciszkańska dans la vieille ville de Cracovie. Il est le siège des évêques de Cracovie depuis la fin du XIVe siècle.",
    "textFrom": "wikipedia"
   },
   {
@@ -366,7 +424,7 @@
   {
    "qid": "Q156111",
    "name": "Gouvernement général de Pologne",
-   "langs": 48,
+   "langs": 49,
    "why": "type non retenu (entité administrative polonaise du régime nazi durant la sec)"
   },
   {
@@ -406,12 +464,6 @@
    "why": "type non retenu (powiat | powiat de cracovie)"
   },
   {
-   "qid": "Q770631",
-   "name": "Place du marché de Cracovie",
-   "langs": 30,
-   "why": "doublon de Basilique Sainte-Marie de Cracovie"
-  },
-  {
    "qid": "Q160408",
    "name": "Płaszów",
    "langs": 29,
@@ -434,6 +486,12 @@
    "name": "Dragon du Wawel",
    "langs": 24,
    "why": "type non retenu (dragon | dragon du wawel)"
+  },
+  {
+   "qid": "Q1072350",
+   "name": "Sukiennice",
+   "langs": 24,
+   "why": "doublon de Place du marché de Cracovie"
   },
   {
    "qid": "Q1433149",
@@ -508,16 +566,10 @@
    "why": "doublon de Cathédrale du Wawel"
   },
   {
-   "qid": "Q1945780",
-   "name": "Parc Planty de Cracovie",
-   "langs": 16,
-   "why": "doublon de Basilique Sainte-Marie de Cracovie"
-  },
-  {
    "qid": "Q1786361",
    "name": "Tour de l'Hôtel de Ville",
    "langs": 16,
-   "why": "doublon de Sukiennice"
+   "why": "doublon de Place du marché de Cracovie"
   },
   {
    "qid": "Q338657",
@@ -530,12 +582,6 @@
    "name": "Podgórze",
    "langs": 15,
    "why": "type non retenu (ancien village de pologne | podgórze)"
-  },
-  {
-   "qid": "Q1328725",
-   "name": "Église Saint-François-d'Assise de Cracovie",
-   "langs": 15,
-   "why": "doublon de Basilique Sainte-Marie de Cracovie"
   },
   {
    "qid": "Q2273055",
@@ -562,22 +608,10 @@
    "why": "type non retenu (prison de montelupich)"
   },
   {
-   "qid": "Q1237964",
-   "name": "Basilique de la Sainte-Trinité de Cracovie",
-   "langs": 13,
-   "why": "doublon de Basilique Sainte-Marie de Cracovie"
-  },
-  {
    "qid": "Q348381",
    "name": "Monument d'Adam Mickiewicz",
    "langs": 13,
-   "why": "doublon de Sukiennice"
-  },
-  {
-   "qid": "Q3329434",
-   "name": "Musée archéologique de Cracovie",
-   "langs": 13,
-   "why": "doublon de Église Saint-André de Cracovie"
+   "why": "doublon de Place du marché de Cracovie"
   },
   {
    "qid": "Q2619332",
@@ -590,12 +624,6 @@
    "name": "Rue Floriańska",
    "langs": 11,
    "why": "type non retenu (voie de cracovie | rue floriańska)"
-  },
-  {
-   "qid": "Q616675",
-   "name": "Palais épiscopal de Cracovie",
-   "langs": 11,
-   "why": "doublon de Basilique Sainte-Marie de Cracovie"
   },
   {
    "qid": "Q1121076",
