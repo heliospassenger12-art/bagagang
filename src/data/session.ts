@@ -6,6 +6,7 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { Companion } from '@/domain/companions';
 import type { TravelPaper } from '@/domain/papers';
 import type { ID } from '@/domain/types';
 
@@ -65,6 +66,11 @@ export interface SessionState {
    * téléphone seulement, jamais synchronisé. Écrit par `src/services/inspiration.ts`.
    */
   inspirationLikedByUser: Record<ID, string[]>;
+  /**
+   * « On voyage avec… » (bébé, enfant, animal) : par clé `voyage:personne` (`companionsKey`). Sur ce
+   * téléphone seulement, jamais synchronisé. Écrit par `src/services/companions.ts`.
+   */
+  companionsByKey: Record<string, Companion[]>;
   /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
   routeStopByTrip: Record<ID, string>;
   /**
@@ -92,6 +98,7 @@ const initialState: SessionState = {
   skippedPlacesByKey: {},
   newsSeenByKey: {},
   routeStopByTrip: {},
+  companionsByKey: {},
   inspirationLikedByUser: {},
   catalogAutoOff: false,
   appLock: false,

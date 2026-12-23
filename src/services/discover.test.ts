@@ -309,8 +309,10 @@ describe('OpenStreetMap (simulé : Overpass n’est pas joignable ici)', () => {
     expect(first.status).toBe('ok');
     expect(first.places.map((place) => place.kind)).toEqual(['museum', 'gym']);
     expect(first.places[1]).toMatchObject({ brand: 'Basic-Fit', themes: ['fitness'] });
-    // Deux demandes distinctes : les visites, puis les loisirs.
-    expect(bodies).toHaveLength(2);
+    // Trois demandes distinctes : les visites, les loisirs, puis sensations fortes, aires de jeux et parcs à chiens.
+    expect(bodies).toHaveLength(3);
+    expect(bodies[2]).toContain('zip_line');
+    expect(bodies[2]).toContain('around:25000');
     expect(bodies[0]).not.toContain('fitness_centre');
     expect(bodies[1]).toContain('bowling_alley');
 
@@ -324,6 +326,24 @@ describe('OpenStreetMap (simulé : Overpass n’est pas joignable ici)', () => {
     expect(second.status).toBe('ok');
     expect(second.places.map((place) => place.name)).toEqual(['Musée Exemple', 'Parc Exemple', 'Salle Exemple']);
     expect(cachedOsmPlaces(CENTER, 3)?.places).toHaveLength(3);
+  });
+
+  it('troisième demande (sensations fortes, aires de jeux) : son échec garde le reste et ce qu’on connaissait déjà', async () => {
+    const answer = (elements: unknown[]) => ({ ok: true, status: 200, json: async () => ({ elements }) });
+    const museum = { type: 'node', id: 7, lat: 45.76, lon: 4.83, tags: { name: 'Essai Musée', tourism: 'museum' } };
+    const gym = { type: 'node', id: 8, lat: 45.76, lon: 4.83, tags: { name: 'Essai Salle', leisure: 'fitness_centre' } };
+    const ferrata = { type: 'way', id: 9, center: { lat: 45.9, lon: 4.9 }, tags: { name: 'Essai Via Ferrata', highway: 'via_ferrata' } };
+    const all: Fetcher = async (_url, init) => answer(init.body.includes('zip_line') ? [ferrata] : init.body.includes('fitness_centre') ? [gym] : [museum]);
+    const first = await searchOsmPlaces(CENTER, 3, { fetcher: all });
+    expect(first.places.map((place) => place.kind)).toEqual(['museum', 'gym', 'viaFerrata']);
+
+    const noExtras: Fetcher = async (_url, init) => {
+      if (init.body.includes('zip_line')) return { ok: false, status: 429, json: async () => ({}) };
+      return answer(init.body.includes('fitness_centre') ? [gym] : [museum]);
+    };
+    const second = await searchOsmPlaces(CENTER, 3, { fetcher: noExtras, force: true });
+    expect(second.status).toBe('ok');
+    expect(second.places.map((place) => place.name)).toEqual(['Essai Musée', 'Essai Salle', 'Essai Via Ferrata']);
   });
 
   it('garde le résultat sur le téléphone et le ressert hors ligne', async () => {

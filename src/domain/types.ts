@@ -569,6 +569,7 @@ export type InterestTheme =
   | 'family'
   | 'funParks'
   | 'games'
+  | 'thrills'
   | 'fitness'
   | 'snow'
   | 'wellness'

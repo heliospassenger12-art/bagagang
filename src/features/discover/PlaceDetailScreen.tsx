@@ -9,7 +9,8 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, haversineMeters } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
 import { bookingCategoryFor, placeBookingLink } from '@/domain/partners';
-import { mealSuggestions, scorePlace, type Place } from '@/domain/places';
+import { placeFacts } from '@/domain/companions';
+import { mealSuggestions, needsOnSiteCheck, scorePlace, type Place } from '@/domain/places';
 import type { User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { DetailRow } from '@/features/planning/DetailRow';
@@ -199,7 +200,16 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
           {place.bookingAdvised ? <Badge text={t('discover.place.booking')} tone="warning" /> : null}
           {inProgram ? <Badge text={t('discover.place.inProgram')} tone="success" /> : null}
           {wished ? <Badge text={t('discover.place.wished')} tone="accent" /> : null}
+          {/* Faits écrits dans OpenStreetMap (table à langer, chiens) : affichés tels quels, rien de déduit. */}
+          {placeFacts(place).map((fact) => (
+            <Badge key={fact} text={t(`discover.place.facts.${fact}`)} tone="neutral" />
+          ))}
         </View>
+        {needsOnSiteCheck(place.kind) ? (
+          <Text variant="footnote" tone="secondary" testID="place-thrill-note">
+            {t('discover.place.thrillNote')}
+          </Text>
+        ) : null}
 
         {place.description ? (
           <Text variant="body" testID="place-description">

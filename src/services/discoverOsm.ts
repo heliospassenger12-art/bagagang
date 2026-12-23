@@ -14,7 +14,9 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { debouncedStorage } from '@/data/storage';
 import type { GeoPoint } from '@/domain/itinerary';
 import {
+  buildExtrasQuery,
   buildLeisureQuery,
+  EXTRA_KINDS,
   buildOverpassQuery,
   LEISURE_KINDS,
   mergePlaces,
@@ -191,6 +193,7 @@ async function askOneServer<T>(fetcher: Fetcher, url: string, query: string, rea
 }
 
 const isLeisure = (place: Place) => (LEISURE_KINDS as readonly string[]).includes(place.kind);
+const isExtra = (place: Place) => EXTRA_KINDS.includes(place.kind);
 
 /**
  * Cherche les lieux autour d'un point. Réponse du cache si elle est récente ; sinon appel en ligne,
@@ -198,7 +201,8 @@ const isLeisure = (place: Place) => (LEISURE_KINDS as readonly string[]).include
  *
  * Deux demandes à la suite : les lieux à visiter et les restaurants d'abord (gardés et affichés tout
  * de suite), puis les loisirs (bowling, spa, salle de sport…). Si la seconde échoue, la première
- * reste entière et les loisirs déjà connus sont gardés.
+ * reste entière et les loisirs déjà connus sont gardés. Une troisième, pareil : sensations fortes (jusqu'à
+ * 25 km), aires de jeux et parcs à chiens.
  */
 export async function searchOsmPlaces(
   center: GeoPoint,
@@ -216,10 +220,14 @@ export async function searchOsmPlaces(
   const main = await askOverpass(fetcher, buildOverpassQuery(center, radiusKm));
   if (typeof main === 'string') return fallback(cached, main);
   const known = (cached?.places ?? []).filter(isLeisure);
+  const knownExtras = (cached?.places ?? []).filter(isExtra);
   // Affichés sans attendre la seconde demande (l'écran relit ce qui est gardé).
-  remember(key, mergePlaces(main, known));
+  remember(key, mergePlaces(mergePlaces(main, known), knownExtras));
   const leisure = await askOverpass(fetcher, buildLeisureQuery(center, radiusKm, { snow: options.snow }));
-  const entry = remember(key, mergePlaces(main, typeof leisure === 'string' ? known : leisure));
+  const withLeisure = mergePlaces(main, typeof leisure === 'string' ? known : leisure);
+  remember(key, mergePlaces(withLeisure, knownExtras));
+  const extras = await askOverpass(fetcher, buildExtrasQuery(center, radiusKm));
+  const entry = remember(key, mergePlaces(withLeisure, typeof extras === 'string' ? knownExtras : extras));
   return { status: 'ok', places: entry.places, fetchedAt: entry.fetchedAt };
 }
 

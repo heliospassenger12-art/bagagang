@@ -18,8 +18,10 @@ import {
   dailyGroupOf,
   mergePlaces,
   safeWebsite,
+  THRILL_RADIUS_KM,
   VENUE_FILTERS,
   type DailyGroup,
+  type DogRule,
   type OsmMode,
   type OverpassBlock,
   type Place,
@@ -29,7 +31,8 @@ import { normalizeSports } from './sports';
 import type { InterestTheme, PlanEvent } from './types';
 
 /** Parties téléchargées autour du CENTRE d'une étape. */
-export const CATALOG_PARTS = ['visit', 'eat', 'fun', 'sport'] as const;
+/** `extra` (ajoutée après coup) : sensations fortes, aires de jeux, parcs à chiens. Un téléphone qui a déjà le reste ne télécharge qu'elle. */
+export const CATALOG_PARTS = ['visit', 'eat', 'fun', 'sport', 'extra'] as const;
 export type CatalogPart = (typeof CATALOG_PARTS)[number];
 /** `daily` : commerces utiles, cherchés autour du LOGEMENT quand il est placé. */
 export type CatalogJob = CatalogPart | 'daily';
@@ -40,6 +43,7 @@ export const JOB_MODE: Readonly<Record<CatalogJob, OsmMode>> = {
   eat: 'places',
   fun: 'places',
   sport: 'venues',
+  extra: 'places',
   daily: 'daily',
 };
 
@@ -95,6 +99,18 @@ export function catalogBlocks(job: CatalogJob, round: number, found: readonly Pl
             { filters: VENUE_FILTERS.known, radiusKm: 15, limit: 60 },
             { filters: VENUE_FILTERS.other, radiusKm: 15, limit: 40 },
           ];
+    case 'extra': {
+      const rounds: OverpassBlock[][] = [
+        // Sensations fortes : souvent hors des villes, on fait de la route pour elles.
+        [{ filters: CATALOG_FILTERS.thrills, radiusKm: THRILL_RADIUS_KM, limit: 120 }],
+        // Aires de jeux et jeux d'intérieur du quartier, parcs à chiens un peu plus loin.
+        [
+          { filters: CATALOG_FILTERS.kids, radiusKm: 4, limit: 120 },
+          { filters: CATALOG_FILTERS.dogParks, radiusKm: 8, limit: 40 },
+        ],
+      ];
+      return rounds[round] ?? null;
+    }
     case 'daily': {
       if (round >= DAILY_RINGS_KM.length) return null;
       const lacking = round === 0 ? [...DAILY_GROUPS] : lackingDailyGroups(found);
@@ -197,10 +213,13 @@ const THEME_CODES: Readonly<Record<InterestTheme, string>> = {
   fitness: 'i',
   snow: 'x',
   wellness: 'l',
+  thrills: 'z',
   photo: 'e',
   localCulture: 'd',
 };
 const THEME_OF_CODE = new Map(Object.entries(THEME_CODES).map(([theme, code]) => [code, theme as InterestTheme]));
+
+const DOG_CODES: Readonly<Record<DogRule, string>> = { yes: 'y', no: 'n', leashed: 'l' };
 
 const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
   ['n', 'osm:node/'],
@@ -211,7 +230,8 @@ const ID_PREFIXES: readonly (readonly [short: string, long: string])[] = [
 /**
  * Un lieu d'OpenStreetMap en une ligne courte (des milliers tiennent sur le téléphone) :
  * identifiant, nom, genre, latitude, longitude, goûts, horaires, adresse, enseigne, fiche Wikidata,
- * photo Commons, téléphone, site, sports, places. Les champs vides de la fin sont omis.
+ * photo Commons, téléphone, site, sports, places, faits (« c » table à langer ; chiens : « y » acceptés,
+ * « n » interdits, « l » en laisse). Les champs vides de la fin sont omis.
  */
 export type CatalogRow = readonly (string | number)[];
 
@@ -233,6 +253,7 @@ export function encodeCatalogPlace(place: Place): CatalogRow {
     place.website ?? '',
     (place.sports ?? []).join(';'),
     place.capacity ?? 0,
+    `${place.changingTable ? 'c' : ''}${place.dogs ? DOG_CODES[place.dogs] : ''}`,
   ];
   while (row.length > 5 && (row[row.length - 1] === '' || row[row.length - 1] === 0)) row.pop();
   return row;
@@ -256,6 +277,8 @@ export function decodeCatalogPlace(row: unknown): Place | null {
   const sports = normalizeSports(text(row[13], 200).split(';'));
   const capacity = typeof row[14] === 'number' && row[14] > 0 ? row[14] : null;
   const placeKind = kind as PlaceKind;
+  const facts = text(row[15], 4);
+  const dogs = (Object.keys(DOG_CODES) as DogRule[]).find((rule) => facts.includes(DOG_CODES[rule]));
   return {
     id,
     city: null,
@@ -279,6 +302,8 @@ export function decodeCatalogPlace(row: unknown): Place | null {
     source: 'osm',
     wikidata: text(row[9], 20) || null,
     commonsFile: text(row[10], 200) || null,
+    ...(facts.includes('c') ? { changingTable: true } : {}),
+    ...(dogs ? { dogs } : {}),
   };
 }
 
@@ -307,6 +332,8 @@ export interface CatalogDaily {
   at: string;
   rows: CatalogRow[];
   partial?: boolean;
+  /** Demandé AVEC vétérinaires et animaleries (ajoutés après coup) : sans cette marque, on redemande. */
+  pets?: boolean;
 }
 
 export interface CatalogState {
@@ -373,13 +400,13 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
   }
   for (const target of targets) {
     const key = catalogKey(target.daily);
-    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], false);
+    push({ job: 'daily', key, point: target.daily, snow: false }, state.daily[key], !state.daily[key]?.pets);
   }
   return [...missing, ...stale];
 }
 
 export interface CatalogProgress {
-  /** Parties attendues pour ces étapes (4 par étape + les commerces utiles). */
+  /** Parties attendues pour ces étapes (5 par étape + les commerces utiles). */
   total: number;
   /** Parties déjà sur le téléphone (même anciennes). */
   done: number;
@@ -413,7 +440,7 @@ export function withCatalogResult(state: CatalogState, task: CatalogTask, places
   const rows = places.map(encodeCatalogPlace);
   const flag = partial ? { partial: true } : {};
   if (task.job === 'daily') {
-    return { ...state, daily: { ...state.daily, [task.key]: { point: task.point, usedAt: nowISO, at: nowISO, rows, ...flag } } };
+    return { ...state, daily: { ...state.daily, [task.key]: { point: task.point, usedAt: nowISO, at: nowISO, rows, pets: true, ...flag } } };
   }
   const area: CatalogArea = state.areas[task.key] ?? { center: task.point, usedAt: nowISO, parts: {} };
   const entry: CatalogPartEntry = { at: nowISO, rows, ...(task.job === 'fun' && task.snow ? { snow: true } : {}), ...flag };
@@ -484,10 +511,11 @@ function decodeRows(rows: readonly CatalogRow[] | undefined): Place[] {
   return (rows ?? []).map(decodeCatalogPlace).filter((place): place is Place => place !== null);
 }
 
-/** Lieux à proposer autour d'une étape (visites, restaurants, loisirs), sans doublon. Les stades sont à part. */
+/** Lieux à proposer autour d'une étape (visites, loisirs, sensations fortes, restaurants…), sans doublon. Les stades sont à part. */
 export function areaPlaces(area: CatalogArea | undefined): Place[] {
   if (!area) return [];
-  return mergePlaces(mergePlaces(decodeRows(area.parts.visit?.rows), decodeRows(area.parts.fun?.rows)), decodeRows(area.parts.eat?.rows));
+  const outings = mergePlaces(mergePlaces(decodeRows(area.parts.visit?.rows), decodeRows(area.parts.fun?.rows)), decodeRows(area.parts.extra?.rows));
+  return mergePlaces(outings, decodeRows(area.parts.eat?.rows));
 }
 
 export interface Venue {
@@ -617,10 +645,10 @@ export function sanitizeCatalog(value: unknown): CatalogState {
   }
   if (source.daily && typeof source.daily === 'object') {
     for (const [key, raw] of Object.entries(source.daily as Record<string, unknown>)) {
-      const entry = raw as { point?: unknown; usedAt?: unknown; at?: unknown; rows?: unknown; partial?: unknown } | null;
+      const entry = raw as { point?: unknown; usedAt?: unknown; at?: unknown; rows?: unknown; partial?: unknown; pets?: unknown } | null;
       const where = point(entry?.point);
       if (!entry || !where || typeof entry.usedAt !== 'string' || typeof entry.at !== 'string') continue;
-      state.daily[key] = { point: where, usedAt: entry.usedAt, at: entry.at, rows: rowsOf(entry.rows), ...(entry.partial === true ? { partial: true } : {}) };
+      state.daily[key] = { point: where, usedAt: entry.usedAt, at: entry.at, rows: rowsOf(entry.rows), ...(entry.partial === true ? { partial: true } : {}), ...(entry.pets === true ? { pets: true } : {}) };
     }
   }
   return state;

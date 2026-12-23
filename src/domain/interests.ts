@@ -36,6 +36,7 @@ export const INTEREST_THEMES: readonly InterestTheme[] = [
   'family',
   'funParks',
   'games',
+  'thrills',
   'wellness',
   'fitness',
   'snow',

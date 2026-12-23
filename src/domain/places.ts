@@ -59,11 +59,30 @@ export type PlaceKind =
   | 'skiShop'
   | 'skiSchool'
   | 'sledRun'
+  | 'sleighRide'
+  | 'nordicSki'
+  | 'snowshoe'
+  | 'skiTour'
+  | 'iceSkating'
+  | 'snowPark'
+  | 'zipLine'
+  | 'paragliding'
+  | 'skydiving'
+  | 'bungee'
+  | 'viaFerrata'
+  | 'adventurePark'
+  | 'climbing'
+  | 'karting'
+  | 'playground'
+  | 'indoorPlay'
+  | 'dogPark'
   | 'stadium'
   | 'supermarket'
   | 'grocery'
   | 'bakery'
-  | 'pharmacy';
+  | 'pharmacy'
+  | 'vet'
+  | 'petShop';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -107,7 +126,14 @@ export interface Place extends GeoPoint {
   commonsFile?: string | null;
   /** Article Wikipédia (fr) d'où vient la description (CC BY-SA 4.0) : crédité sur la fiche du lieu. */
   wikipedia?: string | null;
+  /** Table à langer : seulement si OpenStreetMap l'écrit (`changing_table=yes`). Absent : on ne sait pas. */
+  changingTable?: boolean;
+  /** Chiens, d'après l'étiquette `dog` d'OpenStreetMap (acceptés, interdits, en laisse). Absent : on ne sait pas. */
+  dogs?: DogRule;
 }
+
+/** Ce qu'OpenStreetMap écrit sur les chiens (`dog=yes|no|leashed`). Rien d'autre n'en est déduit. */
+export type DogRule = 'yes' | 'no' | 'leashed';
 
 /** Ville du catalogue. */
 export interface CatalogCity {
@@ -437,6 +463,13 @@ export const LEISURE_THEMES = {
   skiShop: ['snow'],
   skiSchool: ['snow'],
   sledRun: ['snow', 'family'],
+  // Activités polaires : pistes dessinées dans OpenStreetMap (`piste:type`), jamais devinées d'après le nom.
+  sleighRide: ['snow', 'nature'],
+  nordicSki: ['snow', 'sport', 'nature'],
+  snowshoe: ['snow', 'nature'],
+  skiTour: ['snow', 'sport', 'nature'],
+  iceSkating: ['snow', 'sport'],
+  snowPark: ['snow', 'sport'],
 } as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
 
 export type LeisureKind = keyof typeof LEISURE_THEMES;
@@ -459,14 +492,112 @@ const LEISURE_TAGS: Readonly<Record<string, LeisureKind>> = {
  * Demandés seulement autour d'une station de ski ou pour un voyage « Ski » (`snow`) : ailleurs, un
  * magasin de sport n'est pas une activité.
  */
-export const SNOW_KINDS: readonly PlaceKind[] = ['iceRink', 'skiShop', 'skiSchool', 'sledRun'];
+export const SNOW_KINDS: readonly PlaceKind[] = [
+  'iceRink', 'skiShop', 'skiSchool', 'sledRun', 'sleighRide', 'nordicSki', 'snowshoe', 'skiTour', 'iceSkating', 'snowPark',
+];
+/**
+ * « Activités polaires » : valeur de l'étiquette `piste:type` → genre. Luge, balade en traîneau (chiens, rennes,
+ * chevaux), ski de fond, raquettes et marche sur neige, ski de randonnée, patinage sur piste de glace, snowpark.
+ * Le ski alpin (`downhill`) n'y est pas : la station a déjà sa carte. La motoneige, la pêche sur glace, les
+ * aurores boréales et les hôtels de glace n'ont pas d'étiquette fiable : l'app n'en propose pas.
+ */
+const PISTE_KINDS = {
+  sled: 'sledRun',
+  sleigh: 'sleighRide',
+  nordic: 'nordicSki',
+  hike: 'snowshoe',
+  skitour: 'skiTour',
+  ice_skate: 'iceSkating',
+  snow_park: 'snowPark',
+} as const satisfies Readonly<Record<string, PlaceKind>>;
+/** Activités en plein air sans règle connue de l'app : l'écran dit « conditions à vérifier sur place ». */
+export const POLAR_KINDS: readonly PlaceKind[] = Object.values(PISTE_KINDS);
 const SNOW_FILTERS = [
   '["amenity"~"^(ski_rental|ski_school)$"]',
   '["shop"="ski"]',
   '["shop"="sports"]["sport"~"ski"]',
   '["shop"="rental"]["rental"~"ski"]',
-  '["piste:type"="sled"]',
+  `["piste:type"~"^(${Object.keys(PISTE_KINDS).join('|')})$"]`,
 ];
+/**
+ * « Sensations fortes » : tyrolienne, parapente et vol libre, parachutisme, saut à l'élastique, via ferrata,
+ * parc aventure (accrobranche), escalade, karting. Le genre vient des ÉTIQUETTES d'OpenStreetMap seulement
+ * (jamais du nom). Aucune règle n'est connue de l'app (âge, poids, encadrement, prix) : l'écran dit
+ * « à vérifier sur place ».
+ */
+export const THRILL_THEMES = {
+  zipLine: ['thrills', 'nature'],
+  paragliding: ['thrills', 'sport', 'nature'],
+  skydiving: ['thrills', 'sport'],
+  bungee: ['thrills'],
+  viaFerrata: ['thrills', 'sport', 'nature'],
+  adventurePark: ['thrills', 'sport', 'nature'],
+  climbing: ['thrills', 'sport'],
+  karting: ['thrills', 'sport'],
+} as const satisfies Partial<Record<PlaceKind, readonly InterestTheme[]>>;
+
+export type ThrillKind = keyof typeof THRILL_THEMES;
+export const THRILL_KINDS = Object.keys(THRILL_THEMES) as ThrillKind[];
+
+export function isThrillKind(kind: PlaceKind): kind is ThrillKind {
+  return Object.prototype.hasOwnProperty.call(THRILL_THEMES, kind);
+}
+
+/** Sensations fortes et activités polaires : la fiche rappelle « Encadrement et conditions à vérifier sur place ». */
+export function needsOnSiteCheck(kind: PlaceKind): boolean {
+  return isThrillKind(kind) || POLAR_KINDS.includes(kind);
+}
+
+/** Ces activités sont souvent hors des villes : on les cherche jusqu'à 25 km (comme les parcs d'attractions). */
+export const THRILL_RADIUS_KM = 25;
+
+/** Valeur de l'étiquette `sport` → genre (une valeur parmi plusieurs suffit : « climbing;climbing_adventure »). */
+const THRILL_SPORTS: Readonly<Record<string, ThrillKind>> = {
+  // `free_flying` est la valeur décrite par le wiki (parapente ET deltaplane) ; `paragliding` existe aussi sur la carte.
+  free_flying: 'paragliding',
+  paragliding: 'paragliding',
+  parachuting: 'skydiving',
+  bungee_jumping: 'bungee',
+  climbing_adventure: 'adventurePark',
+  karting: 'karting',
+};
+const sportAmong = (values: readonly string[]) => `["sport"~"(^|;) ?(${values.join('|')}) ?(;|$)"]`;
+/** Escalade : seulement une salle (`leisure=sports_centre`) ou un site (`climbing=crag|area`), pas chaque voie ni chaque bloc. */
+const CLIMBING_SITES = ['crag', 'area'];
+const THRILL_FILTERS = [
+  '["aerialway"="zip_line"]',
+  '["highway"="via_ferrata"]',
+  sportAmong(Object.keys(THRILL_SPORTS)),
+  `${sportAmong(['climbing'])}["leisure"="sports_centre"]`,
+  `${sportAmong(['climbing'])}["climbing"~"^(${CLIMBING_SITES.join('|')})$"]`,
+];
+
+function sportValues(tags: Record<string, string>): string[] {
+  return (tags.sport ?? '').split(';').map((one) => one.trim()).filter(Boolean);
+}
+
+/** Genre « sensations fortes » d'un élément OpenStreetMap, ou `null`. Un magasin de matériel n'en est pas un. */
+function thrillKind(tags: Record<string, string>): ThrillKind | null {
+  if (tags.shop) return null;
+  if (tags.aerialway === 'zip_line') return 'zipLine';
+  if (tags.highway === 'via_ferrata') return 'viaFerrata';
+  const sports = sportValues(tags);
+  for (const sport of sports) {
+    if (Object.prototype.hasOwnProperty.call(THRILL_SPORTS, sport)) return THRILL_SPORTS[sport];
+  }
+  if (sports.includes('climbing') && (tags.leisure === 'sports_centre' || CLIMBING_SITES.includes(tags.climbing ?? ''))) return 'climbing';
+  return null;
+}
+
+/**
+ * Avec un enfant : aires de jeux (`leisure=playground`) et jeux d'intérieur (`leisure=indoor_play`).
+ * Avec un animal : parcs à chiens (`leisure=dog_park`). Étiquettes seulement ; l'app n'affirme jamais
+ * qu'un lieu est « adapté » (voir `src/domain/companions.ts`).
+ */
+const KID_TAGS: Readonly<Record<string, 'playground' | 'indoorPlay'>> = { playground: 'playground', indoor_play: 'indoorPlay' };
+const KID_FILTERS = [`["leisure"~"^(${Object.keys(KID_TAGS).join('|')})$"]`];
+const DOG_PARK_FILTERS = ['["leisure"="dog_park"]'];
+
 /** Salles de cinéma (étiquette `amenity`). Jamais de film ni de séance : OpenStreetMap ne les donne pas. */
 const CINEMA_AMENITY = 'cinema';
 /** Bains publics, hammams et thermes (étiquette `amenity`). */
@@ -489,23 +620,33 @@ const THEMED_BRANDS_QUERY =
 /**
  * Commerces utiles sur place : courses (supermarché, épicerie), boulangerie, pharmacie. Ce ne sont PAS
  * des activités : aucun thème, jamais dans les suggestions ; l'écran les range à part (« Sur place »).
+ * `pets` (vétérinaires, animaleries) est téléchargé avec le reste, mais l'écran ne le montre qu'à qui a dit
+ * voyager avec un animal (`dailyGroupsFor`).
  */
-export const DAILY_GROUPS = ['groceries', 'bakery', 'pharmacy'] as const;
+export const DAILY_GROUPS = ['groceries', 'bakery', 'pharmacy', 'pets'] as const;
 export type DailyGroup = (typeof DAILY_GROUPS)[number];
-export const DAILY_KINDS = ['supermarket', 'grocery', 'bakery', 'pharmacy'] as const satisfies readonly PlaceKind[];
+export const DAILY_KINDS = ['supermarket', 'grocery', 'bakery', 'pharmacy', 'vet', 'petShop'] as const satisfies readonly PlaceKind[];
 export type DailyKind = (typeof DAILY_KINDS)[number];
 const DAILY_GROUP_OF: Readonly<Record<DailyKind, DailyGroup>> = {
   supermarket: 'groceries',
   grocery: 'groceries',
   bakery: 'bakery',
   pharmacy: 'pharmacy',
+  vet: 'pets',
+  petShop: 'pets',
 };
 /** Étiquettes d'OpenStreetMap de chaque famille (`shop=chemist` est une parapharmacie : pas une pharmacie). */
 export const DAILY_FILTERS: Readonly<Record<DailyGroup, readonly string[]>> = {
   groceries: ['["shop"~"^(supermarket|convenience)$"]'],
   bakery: ['["shop"="bakery"]'],
   pharmacy: ['["amenity"="pharmacy"]'],
+  pets: ['["amenity"="veterinary"]', '["shop"="pet"]'],
 };
+
+/** Familles à MONTRER dans « Sur place » : les animaux seulement pour qui voyage avec un animal. */
+export function dailyGroupsFor(withPet: boolean): DailyGroup[] {
+  return DAILY_GROUPS.filter((group) => group !== 'pets' || withPet);
+}
 /** On cherche jusqu'à 15 km du lieu où l'on dort. */
 export const DAILY_RADIUS_KM = 15;
 
@@ -523,6 +664,8 @@ function dailyKind(tags: Record<string, string>): DailyKind | null {
   if (tags.shop === 'convenience') return 'grocery';
   if (tags.shop === 'bakery') return 'bakery';
   if (tags.amenity === 'pharmacy') return 'pharmacy';
+  if (tags.amenity === 'veterinary') return 'vet';
+  if (tags.shop === 'pet') return 'petShop';
   return null;
 }
 
@@ -611,6 +754,9 @@ export const CATALOG_FILTERS = {
     `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
   ],
   snow: SNOW_FILTERS,
+  thrills: THRILL_FILTERS,
+  kids: KID_FILTERS,
+  dogParks: DOG_PARK_FILTERS,
 } as const;
 
 /** Une famille dans une demande : ses étiquettes, son rayon, sa limite. */
@@ -657,8 +803,26 @@ export function buildLeisureQuery(center: GeoPoint, radiusKm: number, options: {
   return overpassQuery(filters, aroundClause(center, radiusKm), options.limit ?? 120);
 }
 
+/**
+ * Troisième requête, À PART elle aussi : sensations fortes (jusqu'à 25 km, souvent hors des villes), aires de
+ * jeux, jeux d'intérieur et parcs à chiens (dans le rayon choisi). Son échec ne casse rien.
+ */
+export function buildExtrasQuery(center: GeoPoint, radiusKm: number): string {
+  return overpassBlocksQuery(center, [
+    { filters: THRILL_FILTERS, radiusKm: Math.max(radiusKm, THRILL_RADIUS_KM), limit: 80 },
+    { filters: KID_FILTERS, radiusKm, limit: 80 },
+    { filters: DOG_PARK_FILTERS, radiusKm, limit: 30 },
+  ]);
+}
+
+/** Genres trouvés par `buildExtrasQuery`. */
+export const EXTRA_KINDS: readonly PlaceKind[] = [...THRILL_KINDS, 'playground', 'indoorPlay', 'dogPark'];
+
 /** En dessous, deux lieux de même nom et de même genre sont le MÊME lieu (un point et son bâtiment). */
 const SAME_PLACE_METERS = 150;
+/** Une via ferrata, une tyrolienne ou une piste est dessinée en plusieurs tronçons du même nom : un seul lieu à moins de 2 km. */
+const SAME_LINE_METERS = 2000;
+const LINE_KINDS: readonly PlaceKind[] = ['viaFerrata', 'zipLine', ...POLAR_KINDS];
 
 /**
  * Écarte les doublons au fil de l'eau : même identifiant, ou même nom et même genre AU MÊME ENDROIT.
@@ -673,7 +837,8 @@ function placeDeduper(): (place: Pick<Place, 'id' | 'name' | 'kind' | 'latitude'
     if (label) {
       const key = `${label}|${place.kind}`;
       const points = byName.get(key) ?? [];
-      if (points.some((point) => haversineMeters(point, place) < SAME_PLACE_METERS)) return false;
+      const near = LINE_KINDS.includes(place.kind) ? SAME_LINE_METERS : SAME_PLACE_METERS;
+      if (points.some((point) => haversineMeters(point, place) < near)) return false;
       points.push({ latitude: place.latitude, longitude: place.longitude });
       byName.set(key, points);
     }
@@ -720,7 +885,8 @@ function leisureKind(tags: Record<string, string>): LeisureKind | null {
   if (amenity === 'ski_rental' || shop === 'ski') return 'skiShop';
   if (shop === 'sports' && /ski/.test(tags.sport ?? '')) return 'skiShop';
   if (shop === 'rental' && /ski/.test(tags.rental ?? '')) return 'skiShop';
-  if (tags['piste:type'] === 'sled') return 'sledRun';
+  const piste = tags['piste:type'];
+  if (piste && Object.prototype.hasOwnProperty.call(PISTE_KINDS, piste)) return PISTE_KINDS[piste as keyof typeof PISTE_KINDS];
   if (!shop) return null;
   if (FAN_SHOPS.includes(shop)) return 'themedShop';
   const label = ` ${normalizeSearch(`${tags.brand ?? ''} ${tags['name:fr'] ?? ''} ${tags.name ?? ''}`)} `;
@@ -754,6 +920,12 @@ export function hasBrand(place: Pick<Place, 'brand'>, brand: string): boolean {
 
 function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: InterestTheme[] } | null {
   const { tourism, historic, amenity, leisure, natural, cuisine, sport, shop, water } = tags;
+  // Sensations fortes : d'après les étiquettes seulement (une salle d'escalade est un `sports_centre`).
+  const thrill = thrillKind(tags);
+  if (thrill) return { kind: thrill, themes: [...THRILL_THEMES[thrill]] };
+  if (leisure && Object.prototype.hasOwnProperty.call(KID_TAGS, leisure)) return { kind: KID_TAGS[leisure], themes: ['family'] };
+  // Parc à chiens : aucun goût (il n'apparaît que dans « Avec un animal »).
+  if (leisure === 'dog_park') return { kind: 'dogPark', themes: [] };
   // Loisirs d'abord : un bowling qui sert à boire reste un bowling.
   const fun = leisureKind(tags);
   if (fun) return { kind: fun, themes: [...LEISURE_THEMES[fun]] };
@@ -839,11 +1011,30 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   skiShop: 30,
   skiSchool: 120,
   sledRun: 90,
+  sleighRide: 60,
+  nordicSki: 120,
+  snowshoe: 120,
+  skiTour: 240,
+  iceSkating: 60,
+  snowPark: 120,
+  zipLine: 60,
+  paragliding: 120,
+  skydiving: 180,
+  bungee: 60,
+  viaFerrata: 180,
+  adventurePark: 150,
+  climbing: 120,
+  karting: 60,
+  playground: 45,
+  indoorPlay: 90,
+  dogPark: 30,
   stadium: 150,
   supermarket: 30,
   grocery: 15,
   bakery: 10,
   pharmacy: 15,
+  vet: 30,
+  petShop: 20,
 };
 
 /**
@@ -892,6 +1083,12 @@ export function safeWebsite(value: unknown): string | null {
   return url.toString();
 }
 
+/** Chiens : seulement les trois valeurs claires de l'étiquette `dog` ; toute autre valeur est ignorée. */
+function dogRuleOf(tags: Record<string, string>): DogRule | null {
+  const value = tags.dog;
+  return value === 'yes' || value === 'no' || value === 'leashed' ? value : null;
+}
+
 /** « Rue du Lac 12, Annecy » : ce qu'OpenStreetMap donne de l'adresse, sans rien compléter. */
 function addressOf(tags: Record<string, string>): string {
   const street = [tags['addr:street'], tags['addr:housenumber']].filter(Boolean).join(' ');
@@ -922,6 +1119,7 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
     if (!fresh({ id, name, kind: kind.kind, latitude, longitude })) continue;
     const phone = phoneOf(tags);
     const website = safeWebsite(tags.website ?? tags['contact:website']);
+    const dogs = dogRuleOf(tags);
     places.push({
       id,
       city: null,
@@ -945,6 +1143,9 @@ export function placesFromOverpass(json: unknown, mode: OsmMode = 'places'): Pla
       source: 'osm',
       wikidata: wikidataIdOf(tags),
       commonsFile: commonsFileOf(tags),
+      // Faits écrits sur la carte, rien de plus : absent = on ne sait pas.
+      ...(tags.changing_table === 'yes' ? { changingTable: true } : {}),
+      ...(dogs ? { dogs } : {}),
     });
   }
   return places;

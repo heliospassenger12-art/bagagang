@@ -7,7 +7,8 @@ import { PLACE_PARTNERSHIPS } from '@/data/partners';
 import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
-import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
+import { COMPANIONS, isCompanion, isCompanionOnly, matchesCompanion, type Companion } from '@/domain/companions';
+import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, THRILL_RADIUS_KM, type Place } from '@/domain/places';
 import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
@@ -21,6 +22,7 @@ import { useStayCatalog } from '@/features/stay/useStayCatalog';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { WishesEntryCard } from '@/features/wishes/WishesEntryCard';
 import { t, tn } from '@/i18n';
+import { useCompanions } from '@/services/companions';
 import { setDiscoverRadius } from '@/services/discover';
 import { useOsmCache } from '@/services/discoverOsm';
 import {
@@ -59,7 +61,7 @@ import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 
 type ViewMode = 'list' | 'map';
 type Panel = 'ideas' | 'agenda' | 'practical' | 'wishes';
-type ThemeFilter = 'all' | 'group' | InterestTheme;
+type ThemeFilter = 'all' | 'group' | InterestTheme | Companion;
 
 const PAGE = 15;
 
@@ -84,6 +86,18 @@ const THEME_TILES: CategoryTileOption<ThemeFilter>[] = INTEREST_THEMES.map((them
   tone: THEME_TONES[theme],
   testID: `discover-theme-${theme}`,
 }));
+
+/** « Avec un bébé / un enfant / un animal » : des idées regroupées par genre de lieu (`src/domain/companions.ts`). */
+const COMPANION_TILES: Record<Companion, CategoryTileOption<ThemeFilter>> = {
+  baby: { value: 'baby', label: t('discover.screen.withBaby'), icon: 'footsteps-outline', tone: 'primary', testID: 'discover-with-baby' },
+  child: { value: 'child', label: t('discover.screen.withChild'), icon: 'rocket-outline', tone: 'success', testID: 'discover-with-child' },
+  pet: { value: 'pet', label: t('discover.screen.withPet'), icon: 'paw-outline', tone: 'accent', testID: 'discover-with-pet' },
+};
+const COMPANION_HINTS = {
+  baby: 'discover.screen.withBabyHint',
+  child: 'discover.screen.withChildHint',
+  pet: 'discover.screen.withPetHint',
+} as const;
 
 const PANELS: SubTabOption<Panel>[] = [
   { value: 'ideas', label: t('discover.panels.ideas'), icon: 'bulb-outline', tone: 'warning' },
@@ -126,6 +140,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     [profiles],
   );
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
+  // Bébé, enfant, animal du voyage (dit sur ce téléphone) : leurs pastilles passent devant.
+  const companions = useCompanions(tripId, me.id);
+  const withFilter: Companion | null = isCompanion(filter) ? filter : null;
   // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
   const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
@@ -190,17 +207,24 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     }
     return [...places, ...extra];
   }, [places, stayPlaces, osmPlaces]);
+  // Aires de jeux et parcs à chiens : seulement sous leur pastille « Avec… » (ils noieraient les autres idées).
+  const pool = useMemo(
+    () => (withFilter ? candidates.filter((place) => matchesCompanion(place, withFilter)) : candidates.filter((place) => !isCompanionOnly(place.kind))),
+    [candidates, withFilter],
+  );
 
-  const themes: InterestTheme[] = filter === 'all' ? [] : filter === 'group' ? groupThemes : [filter];
+  const themes: InterestTheme[] = filter === 'all' || withFilter ? [] : filter === 'group' ? groupThemes : [filter as InterestTheme];
+  // Sensations fortes : souvent hors des villes, on regarde jusqu'à 25 km quel que soit le rayon réglé.
+  const reachKm = filter === 'thrills' ? Math.max(radiusKm, THRILL_RADIUS_KM) : radiusKm;
   // Budget : ce qui dépasse est mis de côté (même repère pour tous les lieux, partenaires compris).
   const budget = useTripBudget(ctx);
   const [showAllPrices, setShowAllPrices] = useState(false);
   const rankedByTaste = useMemo(
     () =>
-      rankPlaces(candidates, {
+      rankPlaces(pool, {
         profiles,
         anchor,
-        radiusKm,
+        radiusKm: reachKm,
         themes,
         excludeIds: anchor?.placeId ? [anchor.placeId] : [],
       }).filter(
@@ -209,7 +233,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       ),
     // `themes` est recalculé à partir de `filter` et `groupThemes`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [candidates, profiles, anchor, radiusKm, filter, groupThemes],
+    [pool, profiles, anchor, reachKm, filter, groupThemes],
   );
   const budgeted = useMemo(
     () => applyBudget(rankedByTaste, budget.levels, showAllPrices),
@@ -217,7 +241,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
   // Enseignes des lieux montrés ; le tri n'est proposé que pour un thème précis qui en compte plusieurs.
   const brands = useMemo(
-    () => (filter === 'all' || filter === 'group' ? [] : brandsOf(budgeted.list.map((entry) => entry.place))),
+    () => (filter === 'all' || filter === 'group' || isCompanion(filter) ? [] : brandsOf(budgeted.list.map((entry) => entry.place))),
     [budgeted.list, filter],
   );
   const activeBrand = brand && brands.some((item) => item.brand === brand) ? brand : null;
@@ -271,9 +295,23 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     ) : null;
   const shown = ranked.slice(0, view === 'map' ? 20 : limit);
   const filterSummary = anchor
-    ? [anchor.label, `${radiusKm} km`, activeBrand].filter(Boolean).join(' · ')
+    ? [anchor.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')
     : undefined;
-  const themeTiles = groupThemes.length > 0 ? [ALL_TILE, GROUP_TILE, ...THEME_TILES] : [ALL_TILE, ...THEME_TILES];
+  const themeTiles = [
+    ALL_TILE,
+    ...(groupThemes.length > 0 ? [GROUP_TILE] : []),
+    ...COMPANIONS.filter((companion) => companions.includes(companion)).map((companion) => COMPANION_TILES[companion]),
+    ...THEME_TILES,
+    ...COMPANIONS.filter((companion) => !companions.includes(companion)).map((companion) => COMPANION_TILES[companion]),
+  ];
+  // Une ligne sous les pastilles : ce que le filtre regroupe, sans rien promettre sur les lieux.
+  const filterHint = withFilter
+    ? t(COMPANION_HINTS[withFilter])
+    : filter === 'thrills'
+      ? t('discover.screen.thrillsHint', { km: reachKm })
+      : filter === 'snow'
+        ? t('discover.screen.polarHint')
+        : null;
   const placeCard = (entry: (typeof ranked)[number], index: number) => (
     <PlaceCard
       key={entry.place.id}
@@ -299,6 +337,11 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               accessibilityLabel={t('discover.screen.themesFilter')}
               testID="discover-themes"
             />
+            {filterHint ? (
+              <Text variant="footnote" tone="secondary" testID="discover-filter-hint">
+                {filterHint}
+              </Text>
+            ) : null}
             {view === 'list' ? swipeCard : null}
             {/* Des rendez-vous tombent pendant le séjour : une ligne qui mène à l'Agenda. */}
             {view === 'list' && city && seasonal.during.length > 0 ? (
@@ -446,7 +489,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 <DiscoverMap
                   center={anchor}
                   centerLabel={anchor.label}
-                  radiusKm={radiusKm}
+                  radiusKm={reachKm}
                   places={ranked}
                   height={360}
                   onOpen={open}
@@ -466,7 +509,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
             </View>
 
             <CatalogStatus stay={stayCatalog} when="pending" compact />
-            <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski'} />
+            <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski' || filter === 'snow'} />
             <Text variant="caption" tone="tertiary" align="center">
               {t('discover.stars.explain')}
             </Text>
@@ -508,7 +551,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     <>
       {resort ? <SkiResortCard resort={resort} stayStart={stay?.start ?? null} /> : null}
       <StayHomeCard ctx={ctx} />
-      <StayShortcuts tripId={tripId} stay={stayCatalog} show="daily" />
+      <StayShortcuts tripId={tripId} stay={stayCatalog} show="daily" withPet={companions.includes('pet')} />
       <Card padding="none">
         <ListRow
           title={t('discover.panels.transport')}

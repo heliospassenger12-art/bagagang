@@ -358,6 +358,17 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
   Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
 
+- **Sensations fortes, activités polaires, bébé / enfant / animal** (23/12) : genres venus d'OpenStreetMap par leurs
+  ÉTIQUETTES seulement (`THRILL_THEMES`, `PISTE_KINDS`, `KID_TAGS` dans `src/domain/places.ts`), goût `thrills`
+  (25 km, `THRILL_RADIUS_KM`) ; le polaire enrichit le groupe neige (`snow`, demandé seulement pour un séjour au ski,
+  une station ou le filtre). Aucune règle connue (âge, poids, prix) : `needsOnSiteCheck` → « à vérifier sur place ».
+  Catalogue du séjour : partie `extra`. « Avec vous » (`src/domain/companions.ts`, `CompanionChips`,
+  `session.companionsByKey`) reste SUR LE TÉLÉPHONE : valises « Bébé », « Enfant », « Animal » (modèles `companion`,
+  catégories existantes : `checklist_category` est un type fermé en base), pastilles « Avec un bébé / un enfant / un
+  animal » (genres choisis par la rédaction, jamais « adapté à »), vétérinaires et animaleries dans « Sur place ».
+  Seuls faits affichés : `changing_table=yes` et `dog=yes|no|leashed`. Écartés faute d'étiquette sûre : rafting,
+  canyoning, motoneige, pêche sur glace, aurores, fermes pédagogiques.
+
 - **Rendez-vous éphémères** (`src/domain/seasonalEvents.ts`, `SeasonalEventsBlock`, `SeasonalEventCard`) : fêtes,
   festivals, marchés de Noël, compétitions… rangés À PART des lieux « Toute l'année », avec l'étiquette
   « Éphémère » : « Pendant votre séjour » (ceux qui croisent les dates, en haut d'Activités) et « Dans l'année »

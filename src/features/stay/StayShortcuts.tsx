@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { DAILY_GROUPS } from '@/domain/places';
+import { dailyGroupsFor } from '@/domain/places';
 import { dailyPlaces } from '@/domain/tripCatalog';
 import type { ID } from '@/domain/types';
 import { t, tn } from '@/i18n';
@@ -44,12 +44,12 @@ function Tile({ icon, title, hint, onPress, testID }: TileProps) {
  * Raccourcis d'Explorer : « Sur place » (courses, boulangerie, pharmacie autour du logement ; volet
  * Pratique) ou « Matchs à voir » (volet Agenda). Chacun a son écran.
  */
-export function StayShortcuts({ tripId, stay, show }: { tripId: ID; stay: StayCatalog; show: 'daily' | 'matches' }) {
+export function StayShortcuts({ tripId, stay, show, withPet = false }: { tripId: ID; stay: StayCatalog; show: 'daily' | 'matches'; withPet?: boolean }) {
   const { spacing } = useTheme();
   const { focus, daily, area } = stay;
   const dailyCount = useMemo(
-    () => DAILY_GROUPS.reduce((sum, group) => sum + dailyPlaces(daily, group, focus?.spot?.exact ?? null).length, 0),
-    [daily, focus],
+    () => dailyGroupsFor(withPet).reduce((sum, group) => sum + dailyPlaces(daily, group, focus?.spot?.exact ?? null).length, 0),
+    [daily, focus, withPet],
   );
   const venues = area?.parts.sport?.rows.length ?? 0;
   if (!focus) return null;

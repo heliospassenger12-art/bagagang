@@ -1,6 +1,7 @@
-import { getTemplate, type TemplateItem } from './checklistTemplates';
+import { CATEGORY_ORDER, getTemplate, templatesFor, type TemplateItem } from './checklistTemplates';
 import {
   activitiesOfEvent,
+  activitiesUsedBy,
   adaptPackingItems,
   adaptTemplateItems,
   packingContext,
@@ -139,5 +140,50 @@ describe('road trip', () => {
     const base = { startDate: '2027-07-10', endDate: '2027-07-19' } as const;
     expect(packingContext({ ...base, roadTrip: true })?.activities).toContain('roadTrip');
     expect(packingContext(base)?.activities).not.toContain('roadTrip');
+  });
+});
+
+describe('valises « Bébé », « Enfant », « Animal de compagnie »', () => {
+  const keys = (companions?: Parameters<typeof templatesFor>[2]) => templatesFor('packing', 'beach', companions).map((template) => template.key);
+
+  it('proposées seulement à qui a dit voyager avec eux, juste après le modèle conseillé', () => {
+    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) expect(keys()).not.toContain(key);
+    expect(keys(['baby'])).toContain('packing-baby');
+    expect(keys(['baby'])).not.toContain('packing-child');
+    expect(keys(['baby', 'child', 'pet']).slice(0, 4)).toEqual(['packing-beach', 'packing-baby', 'packing-child', 'packing-pet']);
+    // Jamais parmi les to-do.
+    expect(templatesFor('todo', 'beach', ['baby', 'child', 'pet']).some((template) => template.companion)).toBe(false);
+  });
+
+  it('listes courtes, distinctes, dans les catégories existantes (aucune nouvelle catégorie en base)', () => {
+    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) {
+      const template = getTemplate(key)!;
+      expect(template.items.length).toBeGreaterThanOrEqual(8);
+      expect(template.items.length).toBeLessThanOrEqual(14);
+      for (const item of template.items) expect(CATEGORY_ORDER).toContain(item.category);
+      expect(new Set(template.items.map((item) => item.label)).size).toBe(template.items.length);
+    }
+    expect(getTemplate('packing-baby')!.title).not.toBe(getTemplate('packing-child')!.title);
+  });
+
+  it('papiers : rien n’est affirmé, tout est « à vérifier »', () => {
+    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) {
+      const papers = getTemplate(key)!.items.filter((item) => item.category === 'documents').map((item) => item.label);
+      expect(papers.some((label) => /à vérifier selon le pays/.test(label))).toBe(true);
+      // Aucune règle écrite (obligatoire, âge, délai…).
+      for (const item of getTemplate(key)!.items) expect(item.label).not.toMatch(/obligatoire|interdit|\d+ (mois|ans|jours|semaines)/i);
+    }
+  });
+
+  it('suivent la durée, sans les ajouts d’adulte (saison, sorties, grands groupes)', () => {
+    const template = getTemplate('packing-baby')!;
+    const context = packingContext({ startDate: '2027-01-10', endDate: '2027-01-13', themes: ['nightlife', 'snow', 'thrills'], people: 9 })!;
+    const items = adaptTemplateItems(template, context);
+    expect(items.map((item) => item.label)).toEqual(template.items.map((item) => item.label));
+    // 4 jours : 4 bodys, pas 8.
+    expect(items.find((item) => item.label === 'Bodys et pyjamas')?.quantity).toBe(4);
+    expect(activitiesUsedBy(template, context)).toEqual([]);
+    // Le goût « Sensations fortes » ajoute la tenue de sport à la valise de la personne.
+    expect(context.activities).toContain('sport');
   });
 });

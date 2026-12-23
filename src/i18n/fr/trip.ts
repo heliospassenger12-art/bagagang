@@ -265,6 +265,14 @@ export const trip = {
       other: '{count} personnes en tout',
     },
   },
+  // « On voyage avec… » : indication gardée sur le téléphone (valises, idées, « Sur place »).
+  companions: {
+    title: 'Avec vous',
+    hint: 'Pour vos valises et vos idées. Reste sur ce téléphone.',
+    baby: 'Un bébé',
+    child: 'Un enfant',
+    pet: 'Un animal',
+  },
   start: {
     whoTitle: 'Qui vient ?',
     whoBody: 'Envoyez le lien : vos amis rejoignent le voyage.',

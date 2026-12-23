@@ -28,6 +28,11 @@ export interface ChecklistTemplate {
   description: string;
   /** `group` : matériel commun à répartir (quantités selon le nombre de personnes). Absent : liste perso. */
   audience?: 'group';
+  /**
+   * Valise d'un compagnon de voyage (bébé, enfant, animal) : proposée seulement à qui a dit voyager avec lui
+   * (`templatesFor`). Quantités selon la durée, sans les ajouts « saison » et « activités » d'un adulte.
+   */
+  companion?: 'baby' | 'child' | 'pet';
   items: TemplateItem[];
 }
 
@@ -334,6 +339,56 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...of('gear', ['Gourde', 'Lunettes de soleil', 'Sac à dos']),
     ],
   },
+  // Bébé, enfant, animal : listes de bon sens, sans marque ni conseil médical. Papiers : rien n'est affirmé
+  // (les règles changent selon le pays et le transporteur), ce sont des vérifications à faire.
+  {
+    key: 'packing-baby',
+    kind: 'packing',
+    tripType: null,
+    companion: 'baby',
+    title: 'Valise de bébé',
+    description: 'Couches, repas, sommeil, sorties.',
+    items: [
+      ...of('documents', ['Papiers du bébé (à vérifier selon le pays et la compagnie)', 'Carnet de santé']),
+      ...of('clothes', [['Bodys et pyjamas', 8, 1, 10], ['Tenues de rechange', 6, 1, 8], 'Gigoteuse ou turbulette']),
+      ...of('toiletries', ['Couches', 'Lingettes ou coton', 'Matelas à langer de voyage']),
+      ...of('gear', ['Poussette ou porte-bébé', 'Lit de voyage (si le logement n’en prête pas)', 'Siège auto (si trajets en voiture)']),
+      ...of('misc', ['Biberons, lait ou repas habituels', 'Doudou et tétine', 'Quelques jouets']),
+    ],
+  },
+  {
+    key: 'packing-child',
+    kind: 'packing',
+    tripType: null,
+    companion: 'child',
+    title: 'Valise d’enfant',
+    description: 'Vêtements, doudou, de quoi s’occuper.',
+    items: [
+      ...of('documents', ['Papiers de l’enfant (à vérifier selon le pays et la compagnie)', 'Carnet de santé']),
+      ...of('clothes', [['T-shirts', 6, 1, 8], ['Sous-vêtements et chaussettes', 7, 1, 10], ['Pantalons ou shorts', 3, 3, 4], 'Pyjama', 'Pull ou gilet']),
+      ...of('toiletries', ['Brosse à dents et dentifrice']),
+      ...of('gear', ['Siège auto ou rehausseur (si trajets en voiture)', 'Gourde']),
+      ...of('misc', ['Doudou', 'Livres, jeux et crayons pour le trajet', 'Encas']),
+    ],
+  },
+  {
+    key: 'packing-pet',
+    kind: 'packing',
+    tripType: null,
+    companion: 'pet',
+    title: 'Animal de compagnie',
+    description: 'Papiers, repas, promenade, couchage.',
+    items: [
+      ...of('documents', [
+        'Papiers de l’animal : passeport, vaccins, puce (règles à vérifier selon le pays et le transporteur)',
+        'Accord du logement pour l’animal',
+        'Coordonnées de son vétérinaire',
+      ]),
+      ...of('health', ['Ses traitements habituels, s’il en a']),
+      ...of('gear', ['Laisse et collier ou harnais', 'Médaille avec votre numéro', 'Caisse ou sac de transport', 'Gamelles (eau et nourriture)', 'Couchage ou couverture']),
+      ...of('misc', ['Nourriture habituelle pour la durée du séjour', 'Sacs à déjections ou litière', 'Jouet']),
+    ],
+  },
   {
     key: 'packing-group',
     kind: 'packing',
@@ -402,10 +457,15 @@ export function getTemplate(key: string): ChecklistTemplate | undefined {
  * Modèles à proposer pour un type de liste : d'abord ceux du type de voyage,
  * puis les génériques, puis les autres (on peut partir au ski avec la liste plage).
  */
-export function templatesFor(kind: ChecklistKind, tripType: TripType | null): ChecklistTemplate[] {
+export function templatesFor(
+  kind: ChecklistKind,
+  tripType: TripType | null,
+  /** Bébé, enfant, animal du voyage : leurs valises ne sont proposées qu'à qui en a parlé, juste après le modèle conseillé. */
+  companions: readonly NonNullable<ChecklistTemplate['companion']>[] = [],
+): ChecklistTemplate[] {
   const rank = (template: ChecklistTemplate): number =>
-    template.tripType !== null && template.tripType === tripType ? 0 : template.tripType === null ? 1 : 2;
-  return CHECKLIST_TEMPLATES.filter((template) => template.kind === kind)
+    template.companion ? 0.5 : template.tripType !== null && template.tripType === tripType ? 0 : template.tripType === null ? 1 : 2;
+  return CHECKLIST_TEMPLATES.filter((template) => template.kind === kind && (!template.companion || companions.includes(template.companion)))
     .map((template, index) => ({ template, index }))
     .sort((a, b) => rank(a.template) - rank(b.template) || a.index - b.index)
     .map((entry) => entry.template);

@@ -4,13 +4,14 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
-import { DAILY_GROUPS, type DailyGroup } from '@/domain/places';
+import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
 import { kindLabel } from '@/features/discover/discoverDisplay';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { startPhoneCall } from '@/services/calls';
+import { useCompanions } from '@/services/companions';
 import { openEventLink } from '@/services/localEvents';
 import { openMapLink } from '@/services/places';
 import { Button, Card, Chip, Divider, EmptyState, Icon, IconButton, InfoButton, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
@@ -23,6 +24,7 @@ const GROUP_ICONS: Record<DailyGroup, IconName> = {
   groceries: 'cart-outline',
   bakery: 'storefront-outline',
   pharmacy: 'medkit-outline',
+  pets: 'paw-outline',
 };
 /** Adresses montrées d'abord par famille (les plus proches). */
 const FIRST = 4;
@@ -44,7 +46,12 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
   const { focus, daily } = stay;
   // Distances depuis le point EXACT (logement ou centre), qui ne quitte pas le téléphone.
   const origin = focus?.spot?.exact ?? null;
-  const groups = useMemo(() => DAILY_GROUPS.map((group) => ({ group, items: dailyPlaces(daily, group, origin) })), [daily, origin]);
+  // Vétérinaires et animaleries : seulement pour qui a dit voyager avec un animal.
+  const withPet = useCompanions(ctx.tripId, ctx.me.id).includes('pet');
+  const groups = useMemo(
+    () => dailyGroupsFor(withPet).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
+    [daily, origin, withPet],
+  );
   const [open, setOpen] = useState<Partial<Record<DailyGroup, boolean>>>({});
 
   const fail = () => toast.show(t('stay.daily.cannotOpen'), { tone: 'danger' });
@@ -99,7 +106,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
                         const name = placeTitle(item.place);
                         const kind = kindLabel(item.place.kind);
                         const hours = hoursLabel(item.place);
-                        const facts = [formatDistance(item.distanceMeters), kind !== name && group === 'groceries' ? kind : null].filter(Boolean).join(' · ');
+                        const facts = [formatDistance(item.distanceMeters), kind !== name && (group === 'groceries' || group === 'pets') ? kind : null].filter(Boolean).join(' · ');
                         return (
                           <View key={item.place.id}>
                             {index > 0 ? <Divider inset={spacing.md} /> : null}

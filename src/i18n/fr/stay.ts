@@ -74,6 +74,7 @@ export const stay = {
       groceries: 'Courses',
       bakery: 'Boulangerie',
       pharmacy: 'Pharmacie',
+      pets: 'Animaux',
     },
     count: {
       one: '{count} adresse',
@@ -98,7 +99,7 @@ export const stay = {
     empty: 'Pas encore de commerces',
     emptyHint: 'Le téléchargement se fait dès que le réseau est là.',
     infoTitle: 'Sur place',
-    info1: 'Supermarchés, épiceries, boulangeries et pharmacies à 15 km au plus, d’après OpenStreetMap.',
+    info1: 'Supermarchés, épiceries, boulangeries et pharmacies à 15 km au plus, d’après OpenStreetMap. Avec un animal : vétérinaires et animaleries aussi.',
     info2: 'Les horaires sont ceux écrits dans OpenStreetMap : vérifiez avant de vous déplacer.',
     info3: 'Seul le quartier de votre logement (arrondi à 1 km environ) est envoyé pour la recherche.',
   },

@@ -5,7 +5,15 @@ import { haversineMeters } from './itinerary';
 import {
   balancedPicks,
   brandsOf,
+  buildExtrasQuery,
   buildLeisureQuery,
+  dailyGroupsFor,
+  EXTRA_KINDS,
+  isThrillKind,
+  needsOnSiteCheck,
+  POLAR_KINDS,
+  THRILL_KINDS,
+  THRILL_RADIUS_KM,
   SNOW_KINDS,
   buildOverpassQuery,
   CATALOG_FILTERS,
@@ -339,7 +347,7 @@ describe('OpenStreetMap', () => {
 
   it('neige : patinoire partout ; loueurs, écoles de ski et luge seulement si on les demande', () => {
     const snow = buildLeisureQuery(COLISEE, 3, { snow: true });
-    for (const tag of ['ice_rink', 'ski_rental|ski_school', '["shop"="ski"]', '["shop"="sports"]["sport"~"ski"]', '["piste:type"="sled"]']) {
+    for (const tag of ['ice_rink', 'ski_rental|ski_school', '["shop"="ski"]', '["shop"="sports"]["sport"~"ski"]', '["piste:type"~"^(sled|sleigh|nordic|hike|skitour|ice_skate|snow_park)$"]']) {
       expect(snow).toContain(tag);
     }
     // Sans station ni voyage « Ski » : la patinoire reste un loisir, pas les magasins de sport.
@@ -375,6 +383,176 @@ describe('OpenStreetMap', () => {
     expect(byName['Sport du Stade']).toBeUndefined();
     expect(byName['Piste des Écureuils']).toBeUndefined();
     for (const place of places) expect(SNOW_KINDS).toContain(place.kind);
+  });
+
+  it('activités polaires : traîneau, ski de fond, raquettes… d’après `piste:type`, jamais d’après le nom', () => {
+    const at = { lat: 68.42, lon: 27.41 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Essai Piste des Huskies', 'piste:type': 'sleigh' } },
+        { type: 'way', id: 2, center: at, tags: { name: 'Essai Boucle du Lac', 'piste:type': 'nordic' } },
+        { type: 'way', id: 3, center: at, tags: { name: 'Essai Sentier des Raquettes', 'piste:type': 'hike' } },
+        { type: 'way', id: 4, center: at, tags: { name: 'Essai Montée du Col', 'piste:type': 'skitour' } },
+        { type: 'way', id: 5, center: at, tags: { name: 'Essai Anneau de Glace', 'piste:type': 'ice_skate' } },
+        { type: 'way', id: 6, center: at, tags: { name: 'Essai Snowpark', 'piste:type': 'snow_park' } },
+        // Un chemin ouvert aux motoneiges n'est pas une activité à proposer ; un nom ne suffit jamais.
+        { type: 'way', id: 7, center: at, tags: { name: 'Essai Route des Motoneiges', highway: 'track', snowmobile: 'yes' } },
+        { type: 'node', id: 8, ...at, tags: { name: 'Essai Safari Motoneige et Traîneau' } },
+        { type: 'node', id: 9, ...at, tags: { name: 'Essai Motos des Neiges', shop: 'snowmobile' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Essai Piste des Huskies']).toMatchObject({ kind: 'sleighRide', themes: ['snow', 'nature'] });
+    expect(byName['Essai Boucle du Lac'].kind).toBe('nordicSki');
+    expect(byName['Essai Sentier des Raquettes'].kind).toBe('snowshoe');
+    expect(byName['Essai Montée du Col'].kind).toBe('skiTour');
+    expect(byName['Essai Anneau de Glace'].kind).toBe('iceSkating');
+    expect(byName['Essai Snowpark'].kind).toBe('snowPark');
+    expect(places).toHaveLength(6);
+    for (const place of places) {
+      expect(SNOW_KINDS).toContain(place.kind);
+      expect(place.themes).toContain('snow');
+      expect(needsOnSiteCheck(place.kind)).toBe(true);
+    }
+    expect(POLAR_KINDS).toContain('sledRun');
+    expect(needsOnSiteCheck('iceRink')).toBe(false);
+    expect(needsOnSiteCheck('museum')).toBe(false);
+  });
+
+  it('une piste dessinée en plusieurs tronçons du même nom : un seul lieu', () => {
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: { lat: 68.42, lon: 27.41 }, tags: { name: 'Essai Boucle du Lac', 'piste:type': 'nordic' } },
+        { type: 'way', id: 2, center: { lat: 68.425, lon: 27.41 }, tags: { name: 'Essai Boucle du Lac', 'piste:type': 'nordic' } },
+        // Même nom à 20 km : une autre piste.
+        { type: 'way', id: 3, center: { lat: 68.6, lon: 27.41 }, tags: { name: 'Essai Boucle du Lac', 'piste:type': 'nordic' } },
+      ],
+    });
+    expect(places.map((place) => place.id)).toEqual(['osm:way/1', 'osm:way/3']);
+  });
+
+  it('sensations fortes : le genre vient des étiquettes, jamais du nom', () => {
+    const at = { lat: 45.9, lon: 6.13 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Essai Tyrolienne Géante', aerialway: 'zip_line' } },
+        { type: 'node', id: 2, ...at, tags: { name: 'Essai Décollage du Col', sport: 'free_flying' } },
+        { type: 'node', id: 3, ...at, tags: { name: 'Essai École de Parapente', sport: 'paragliding' } },
+        { type: 'node', id: 4, ...at, tags: { name: 'Essai Centre de Saut', sport: 'parachuting' } },
+        { type: 'node', id: 5, ...at, tags: { name: 'Essai Pont du Vide', sport: 'bungee_jumping' } },
+        { type: 'way', id: 6, center: at, tags: { name: 'Essai Via Ferrata du Roc', highway: 'via_ferrata' } },
+        { type: 'way', id: 7, center: at, tags: { name: 'Essai Forêt Suspendue', leisure: 'sports_centre', sport: 'climbing_adventure' } },
+        { type: 'way', id: 8, center: at, tags: { name: 'Essai Salle de Grimpe', leisure: 'sports_centre', sport: 'climbing; fitness' } },
+        { type: 'node', id: 9, ...at, tags: { name: 'Essai Falaise des Aigles', sport: 'climbing', climbing: 'crag' } },
+        { type: 'way', id: 10, center: at, tags: { name: 'Essai Circuit du Lac', leisure: 'track', sport: 'karting' } },
+        // Rien de deviné : un bar « Parapente », une voie d'escalade isolée, un magasin de matériel.
+        { type: 'node', id: 11, ...at, tags: { name: 'Essai Bar du Parapente', amenity: 'bar' } },
+        { type: 'node', id: 12, ...at, tags: { name: 'Essai Voie 6a', sport: 'climbing', climbing: 'route_bottom' } },
+        { type: 'node', id: 13, ...at, tags: { name: 'Essai Boutique du Grimpeur', shop: 'sports', sport: 'climbing_adventure' } },
+        { type: 'node', id: 14, ...at, tags: { name: 'Essai Saut à l’élastique Parachute', tourism: 'attraction' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Essai Tyrolienne Géante']).toMatchObject({ kind: 'zipLine', themes: ['thrills', 'nature'] });
+    expect(byName['Essai Décollage du Col'].kind).toBe('paragliding');
+    expect(byName['Essai École de Parapente'].kind).toBe('paragliding');
+    expect(byName['Essai Centre de Saut']).toMatchObject({ kind: 'skydiving', themes: ['thrills', 'sport'] });
+    expect(byName['Essai Pont du Vide'].kind).toBe('bungee');
+    expect(byName['Essai Via Ferrata du Roc'].kind).toBe('viaFerrata');
+    expect(byName['Essai Forêt Suspendue'].kind).toBe('adventurePark');
+    expect(byName['Essai Salle de Grimpe'].kind).toBe('climbing');
+    expect(byName['Essai Falaise des Aigles'].kind).toBe('climbing');
+    expect(byName['Essai Circuit du Lac'].kind).toBe('karting');
+    expect(byName['Essai Bar du Parapente'].kind).toBe('bar');
+    expect(byName['Essai Voie 6a']).toBeUndefined();
+    expect(byName['Essai Boutique du Grimpeur']).toBeUndefined();
+    expect(byName['Essai Saut à l’élastique Parachute'].kind).toBe('monument');
+    const thrills = places.filter((place) => isThrillKind(place.kind));
+    expect(thrills).toHaveLength(10);
+    for (const place of thrills) {
+      expect(place.themes).toContain('thrills');
+      expect(needsOnSiteCheck(place.kind)).toBe(true);
+      // Ni prix ni réservation inventés.
+      expect(place).toMatchObject({ price: null, priceNote: '', bookingAdvised: false, escaleStars: null });
+    }
+    expect(new Set(thrills.map((place) => place.kind))).toEqual(new Set(THRILL_KINDS));
+  });
+
+  it('enfants et animaux : aires de jeux, jeux d’intérieur, parcs à chiens ; table à langer et chiens seulement si la carte l’écrit', () => {
+    const at = { lat: 45.9, lon: 6.13 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'way', id: 1, center: at, tags: { name: 'Essai Aire du Pâquier', leisure: 'playground' } },
+        { type: 'node', id: 2, ...at, tags: { name: 'Essai Royaume des Petits', leisure: 'indoor_play', changing_table: 'yes' } },
+        { type: 'way', id: 3, center: at, tags: { name: 'Essai Enclos des Toutous', leisure: 'dog_park' } },
+        { type: 'way', id: 4, center: at, tags: { name: 'Essai Jardin Public', leisure: 'park', dog: 'leashed' } },
+        { type: 'node', id: 5, ...at, tags: { name: 'Essai Plage Nord', natural: 'beach', dog: 'no' } },
+        { type: 'node', id: 6, ...at, tags: { name: 'Essai Café du Coin', amenity: 'cafe', dog: 'yes', changing_table: 'no' } },
+        { type: 'node', id: 7, ...at, tags: { name: 'Essai Musée Bébé Chien', tourism: 'museum', dog: 'outside', changing_table: 'limited' } },
+        // Vétérinaires et animaleries ne sont pas des idées de sortie.
+        { type: 'node', id: 8, ...at, tags: { name: 'Essai Clinique Vétérinaire', amenity: 'veterinary' } },
+        { type: 'node', id: 9, ...at, tags: { name: 'Essai Animalerie', shop: 'pet' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Essai Aire du Pâquier']).toMatchObject({ kind: 'playground', themes: ['family'] });
+    expect(byName['Essai Royaume des Petits']).toMatchObject({ kind: 'indoorPlay', changingTable: true });
+    expect(byName['Essai Enclos des Toutous']).toMatchObject({ kind: 'dogPark', themes: [] });
+    expect(byName['Essai Jardin Public']).toMatchObject({ kind: 'park', dogs: 'leashed' });
+    expect(byName['Essai Plage Nord'].dogs).toBe('no');
+    expect(byName['Essai Café du Coin'].dogs).toBe('yes');
+    // « changing_table=no », « limited », « dog=outside » : rien n'est affiché, rien n'est déduit.
+    expect(byName['Essai Café du Coin'].changingTable).toBeUndefined();
+    expect(byName['Essai Musée Bébé Chien'].changingTable).toBeUndefined();
+    expect(byName['Essai Musée Bébé Chien'].dogs).toBeUndefined();
+    expect(byName['Essai Aire du Pâquier'].dogs).toBeUndefined();
+    expect(byName['Essai Clinique Vétérinaire']).toBeUndefined();
+    expect(byName['Essai Animalerie']).toBeUndefined();
+  });
+
+  it('animaux « Sur place » : vétérinaires et animaleries, montrés seulement à qui voyage avec un animal', () => {
+    const at = { lat: 45.9, lon: 6.13 };
+    const places = placesFromOverpass(
+      {
+        elements: [
+          { type: 'node', id: 1, ...at, tags: { name: 'Essai Clinique Vétérinaire', amenity: 'veterinary', phone: '+33 4 50 00 00 01' } },
+          { type: 'node', id: 2, ...at, tags: { shop: 'pet' } },
+          { type: 'node', id: 3, ...at, tags: { name: 'Essai Toiletteur', shop: 'pet_grooming' } },
+        ],
+      },
+      'daily',
+    );
+    expect(places.map((place) => place.kind)).toEqual(['vet', 'petShop']);
+    expect(places[0].phone).toBe('+33 4 50 00 00 01');
+    expect(places.every((place) => dailyGroupOf(place.kind) === 'pets' && place.themes.length === 0)).toBe(true);
+    expect(DAILY_FILTERS.pets.join('')).toContain('"amenity"="veterinary"');
+    expect(DAILY_FILTERS.pets.join('')).toContain('"shop"="pet"');
+    expect(dailyGroupsFor(false)).toEqual(['groceries', 'bakery', 'pharmacy']);
+    expect(dailyGroupsFor(true)).toEqual(['groceries', 'bakery', 'pharmacy', 'pets']);
+  });
+
+  it('sensations fortes, aires de jeux, parcs à chiens : une requête À PART, jusqu’à 25 km pour les premières', () => {
+    const query = buildExtrasQuery(COLISEE, 3);
+    expect(query.startsWith('[out:json]')).toBe(true);
+    for (const tag of ['"aerialway"="zip_line"', '"highway"="via_ferrata"', 'free_flying|paragliding|parachuting|bungee_jumping|climbing_adventure|karting', '["leisure"="sports_centre"]', 'crag|area']) {
+      expect(query).toContain(tag);
+    }
+    expect(query).toContain(`around:${THRILL_RADIUS_KM * 1000},41.89020,12.49220`);
+    // Aires de jeux et parcs à chiens : dans le rayon choisi.
+    expect(query).toContain('["leisure"~"^(playground|indoor_play)$"]["name"](around:3000,');
+    expect(query).toContain('["leisure"="dog_park"]["name"](around:3000,');
+    // Un rayon déjà plus large est gardé.
+    expect(buildExtrasQuery(COLISEE, 10)).toContain('playground|indoor_play)$"]["name"](around:10000,');
+    // Les deux autres requêtes ne grossissent pas.
+    for (const other of [buildOverpassQuery(COLISEE, 3), buildLeisureQuery(COLISEE, 3)]) {
+      expect(other).not.toContain('zip_line');
+      expect(other).not.toContain('playground');
+      expect(other).not.toContain('dog_park');
+    }
+    // Étiquettes écartées par doute : aucune requête ne les demande.
+    for (const doubtful of ['rafting', 'canyoning', 'snowmobile', 'ice_fishing']) expect(query + buildLeisureQuery(COLISEE, 3, { snow: true })).not.toContain(doubtful);
+    expect(EXTRA_KINDS).toEqual(expect.arrayContaining(['zipLine', 'karting', 'playground', 'indoorPlay', 'dogPark']));
+    expect(CATALOG_FILTERS.thrills.join('')).toContain('zip_line');
   });
 
   it('enseignes : comptées sans accents ni majuscules, la plus fréquente d’abord', () => {
@@ -472,7 +650,7 @@ describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une 
     // Plusieurs numéros : le premier, tel qu'il est écrit.
     expect(places[4].phone).toBe('04 50 11 22 33');
     expect(places.every((place) => place.themes.length === 0 && isDailyKind(place.kind))).toBe(true);
-    expect(DAILY_GROUPS.map((group) => places.filter((place) => dailyGroupOf(place.kind) === group).length)).toEqual([3, 2, 1]);
+    expect(DAILY_GROUPS.map((group) => places.filter((place) => dailyGroupOf(place.kind) === group).length)).toEqual([3, 2, 1, 0]);
     // La même réponse lue comme des idées de sortie : aucun commerce utile n'y entre.
     expect(placesFromOverpass(json).map((place) => place.name)).toEqual(['Chez Lise']);
     expect(dailyGroupOf('museum')).toBeNull();

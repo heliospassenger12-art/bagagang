@@ -10,8 +10,10 @@ import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { TripUnavailable } from '@/features/trip';
+import { CompanionChips } from '@/features/trip/CompanionChips';
 import { t, tn } from '@/i18n';
 import { createChecklist } from '@/services/checklists';
+import { useCompanions } from '@/services/companions';
 import { haptics } from '@/services/haptics';
 
 import { usePackingContext } from './usePackingContext';
@@ -52,6 +54,8 @@ function packingReasons(context: PackingContext, template: ChecklistTemplate): s
     .map((activity) => t(`checklists.create.activities.${activity}`))
     .join(', ');
   const people = context.people > 1 ? tn('checklists.create.people', context.people) : '';
+  // Valise d'un bébé, d'un enfant ou d'un animal : seule la durée compte.
+  if (template.companion) return context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights);
   if (template.kind === 'todo' || template.audience === 'group') {
     return [people, activities].filter((part) => part.length > 0).join(' · ');
   }
@@ -71,9 +75,13 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const packing = usePackingContext(ctx);
 
   const [kind, setKind] = useState<ChecklistKind>('packing');
-  const templates = useMemo(() => templatesFor(kind, trip.type), [kind, trip.type]);
+  // Bébé, enfant, animal (dit sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
+  const companions = useCompanions(tripId, me.id);
+  const templates = useMemo(() => templatesFor(kind, trip.type, companions), [kind, trip.type, companions]);
   // Le premier modèle est celui qui correspond au type de voyage : on le propose d'office.
-  const [templateKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);
+  const [pickedKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);
+  // Une valise « bébé » choisie puis décochée dans « Avec vous » n'est plus proposée : on revient au premier modèle.
+  const templateKey: TemplateChoice = pickedKey === null || templates.some((template) => template.key === pickedKey) ? pickedKey : (templates[0]?.key ?? null);
   const [title, setTitle] = useState(() => templatesFor('packing', trip.type)[0]?.title ?? defaultBlankTitle('packing'));
   // Tant que l'utilisateur n'a pas tapé son propre nom, le nom suit le modèle choisi.
   const [titleEdited, setTitleEdited] = useState(false);
@@ -83,7 +91,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const [saving, setSaving] = useState(false);
 
   const titleFor = (nextKind: ChecklistKind, key: TemplateChoice): string =>
-    templatesFor(nextKind, trip.type).find((template) => template.key === key)?.title ?? defaultBlankTitle(nextKind);
+    templatesFor(nextKind, trip.type, companions).find((template) => template.key === key)?.title ?? defaultBlankTitle(nextKind);
 
   const changeKind = (next: ChecklistKind) => {
     if (next === kind) return;
@@ -224,6 +232,8 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
           accessibilityLabel={t('checklists.kind.label')}
           testID="list-kind"
         />
+
+        {kind === 'packing' ? <CompanionChips tripId={tripId} meId={me.id} testID="list-companions" /> : null}
 
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('checklists.create.templateSection')}</Text>
