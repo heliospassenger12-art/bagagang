@@ -7,7 +7,7 @@ import { parseISODate, pickerDateToUtcKeeping, utcToPickerDate } from '@/domain/
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ISODateTime, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
+import { goBackOr, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ShareCard } from '@/features/planning/ShareCard';
 import { TimeZoneField } from '@/features/planning/TimeZoneField';
 import { t } from '@/i18n';
@@ -33,7 +33,7 @@ import {
 
 import { DetectionCard } from './DetectionCard';
 import { TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
-import { emptyDetection, TICKET_TYPES, type TicketDetection } from './ticketModel';
+import { emptyDetection, TICKET_TYPES, typesOf, type TicketDetection, type TicketScope } from './ticketModel';
 
 export interface TicketFormProps {
   ctx: TripContext;
@@ -43,6 +43,8 @@ export interface TicketFormProps {
   picked?: PickedDocument | null;
   /** Création : ce que l'import a permis de pré-remplir. */
   detection?: TicketDetection;
+  /** Création : transport, ou sortie ajoutée depuis Programme. Une modification propose tous les types. */
+  scope?: TicketScope;
   /** Création : revient au choix de la source. */
   onChangeFile?: () => void;
   /** Création : le billet est enregistré, son fichier ne doit plus être nettoyé. */
@@ -62,7 +64,7 @@ function splitInstant(iso: ISODateTime, tz: TimeZone): { day: Date; time: Date }
  * si elle est donnée, l'heure l'est aussi (elle est saisie à l'heure DU LIEU,
  * puis convertie avec le fuseau choisi). Un nouveau billet est PRIVÉ par défaut.
  */
-export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile, onSaved, onDone }: TicketFormProps) {
+export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'transport', onChangeFile, onSaved, onDone }: TicketFormProps) {
   const { tripId, trip, me, members } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
@@ -79,7 +81,10 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
     ? new Date(detectedDay.getFullYear(), detectedDay.getMonth(), detectedDay.getDate(), Number(detectedClock[1]), Number(detectedClock[2]), 0, 0)
     : null;
 
-  const [type, setType] = useState<TicketType>(ticket?.type ?? detected.type);
+  // Rien de reconnu : pour un transport, on demande lequel plutôt que de ranger le billet dans « Autre ».
+  const types = editing ? TICKET_TYPES : typesOf(scope);
+  const [type, setType] = useState<TicketType | null>(ticket?.type ?? (types.includes(detected.type) ? detected.type : null));
+  const [typeError, setTypeError] = useState(false);
   const [title, setTitle] = useState(ticket?.title ?? detected.title);
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [day, setDay] = useState<Date | null>(
@@ -116,7 +121,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
 
   const leave = () => {
     if (onDone) onDone();
-    else goBackOr(ticketsPath(tripId));
+    else goBackOr(scope === 'program' ? planningPath(tripId) : ticketsPath(tripId));
   };
 
   const clearDate = () => {
@@ -132,12 +137,13 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
       setTitleError(t('tickets.form.titleRequired'));
       valid = false;
     }
+    if (!type) setTypeError(true);
     // Un billet daté doit avoir une heure : c'est elle qui place l'événement et ses rappels.
     if (day && !time) {
       setTimeError(t('tickets.form.timeRequired'));
       valid = false;
     }
-    if (!valid) {
+    if (!valid || !type) {
       haptics.warning();
       return;
     }
@@ -186,7 +192,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
         );
         onSaved?.();
         haptics.success();
-        toast.show(withEvent ? t('tickets.form.createdWithEvent') : t('tickets.form.created'), { tone: 'success' });
+        toast.show(withEvent ? t('tickets.form.createdWithEvent') : t(scope === 'program' ? 'tickets.form.createdUndated' : 'tickets.form.created'), { tone: 'success' });
         // `replace` : le bouton retour du billet ramène à la liste, pas à ce formulaire.
         router.replace(ticketPath(tripId, created.id));
       }
@@ -203,7 +209,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
     <Screen
       scroll
       keyboardAvoiding
-      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t('tickets.form.createTitle')} back={leave} />}
+      header={<ScreenHeader title={editing ? t('tickets.form.editTitle') : t(scope === 'program' ? 'tickets.form.createProgramTitle' : 'tickets.form.createTitle')} back={leave} />}
       footer={
         <Button
           title={editing ? t('tickets.form.save') : t('tickets.form.create')}
@@ -230,7 +236,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
             {t('tickets.form.typeLabel')}
           </Text>
           <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {TICKET_TYPES.map((option) => (
+            {types.map((option) => (
               <Chip
                 key={option}
                 label={ticketTypeLabel(option)}
@@ -239,16 +245,22 @@ export function TicketForm({ ctx, ticket, picked = null, detection, onChangeFile
                 onPress={() => {
                   haptics.selection();
                   setType(option);
+                  setTypeError(false);
                 }}
                 testID={`ticket-form-type-${option}`}
               />
             ))}
           </View>
+          {typeError ? (
+            <Text variant="footnote" tone="danger" accessibilityLiveRegion="polite" testID="ticket-form-type-error">
+              {t('tickets.form.typeRequired')}
+            </Text>
+          ) : null}
         </View>
 
         <TextField
           label={t('tickets.form.titleLabel')}
-          placeholder={t('tickets.form.titlePlaceholder')}
+          placeholder={t(scope === 'program' && !editing ? 'tickets.form.titlePlaceholderProgram' : 'tickets.form.titlePlaceholder')}
           value={title}
           onChangeText={(text) => {
             setTitle(text);

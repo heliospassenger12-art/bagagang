@@ -15,6 +15,8 @@ import { debouncedStorage } from './storage';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 
+export type OrganizeView = 'agenda' | 'list';
+
 export interface SessionState {
   /** Le vrai propriétaire de ce téléphone (créé à l'accueil). */
   deviceUserId: ID | null;
@@ -77,6 +79,8 @@ export interface SessionState {
    * `voyage:personne` (`prepKey`). Sur ce téléphone seulement. La progression, elle, se calcule (`prepThread.ts`).
    */
   prepByKey: Record<string, PrepMemory>;
+  /** « Proposition de séjour » : vue choisie sur ce téléphone (absente : l'agenda). */
+  organizeView?: OrganizeView;
   /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
   routeStopByTrip: Record<ID, string>;
   /**

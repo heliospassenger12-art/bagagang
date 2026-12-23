@@ -5,12 +5,25 @@
  */
 import { parseBooking, ticketTypeOfBooking } from '@/domain/bookingImport';
 import type { PdfTextFailure } from '@/domain/pdfText';
-import { bcbpDate, guessTicketType, parseBCBP, suggestTicketTitle } from '@/domain/tickets';
+import { bcbpDate, guessTicketType, OUTING_TICKET_TYPES, parseBCBP, suggestTicketTitle, TRANSPORT_TICKET_TYPES } from '@/domain/tickets';
 import { toISODate } from '@/domain/dates';
 import type { ISODate, ISODateTime, Ticket, TicketBarcode, TicketFileKind, TicketType } from '@/domain/types';
 
 /** Ordre des types dans le formulaire. */
-export const TICKET_TYPES: readonly TicketType[] = ['flight', 'train', 'bus', 'boat', 'concert', 'hotel', 'other'];
+export const TICKET_TYPES: readonly TicketType[] = [...TRANSPORT_TICKET_TYPES, ...OUTING_TICKET_TYPES];
+
+/** Ce qu'on ajoute : un transport (« Billets et papiers ») ou une sortie (« Programme », `?for=program`). */
+export type TicketScope = 'transport' | 'program';
+
+export function typesOf(scope: TicketScope): readonly TicketType[] {
+  return scope === 'transport' ? TRANSPORT_TICKET_TYPES : OUTING_TICKET_TYPES;
+}
+
+/** Le document dit lui-même ce qu'il est : un concert importé depuis « Billets » part au Programme, et l'inverse. */
+export function scopeAfterImport(asked: TicketScope, type: TicketType): TicketScope {
+  if (type === 'other') return asked;
+  return TRANSPORT_TICKET_TYPES.includes(type) ? 'transport' : 'program';
+}
 
 /** Seuls les QR codes sont redessinés en grand par l'app. */
 export function isQrFormat(format: string): boolean {

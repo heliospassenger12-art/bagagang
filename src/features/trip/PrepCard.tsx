@@ -6,13 +6,11 @@ import type { TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
 import { countdownLabel } from '@/domain/dates';
 import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
-import { mainDestination, routeLabel } from '@/domain/roadTrip';
-import { useDiscoverData } from '@/features/discover/useDiscoverData';
-import { useSwipeCount } from '@/features/discover/useSwipeCount';
-import { t, tn } from '@/i18n';
+import { routeLabel } from '@/domain/roadTrip';
+import { t } from '@/i18n';
 import { Badge, brand, BrandTitle, Button, Card, PressableScale, Text, useTheme } from '@/ui';
 
-import { bagLabel, prepActionPath, prepDonePath, stepName } from './prepDisplay';
+import { bagLabel, prepActionPath, prepDonePath, prepFinishPath, prepMissingLine, stepName } from './prepDisplay';
 import { PrepMomentModal } from './PrepMomentModal';
 import { PrepSuitcase, PrepSuitcaseMini } from './PrepSuitcase';
 import { PrepThread } from './PrepThread';
@@ -31,7 +29,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { colors, spacing, dark } = useTheme();
   const focused = useIsFocused();
-  const { counts, progress, memory } = usePrepProgress(ctx);
+  const { counts, missing, progress, memory } = usePrepProgress(ctx);
 
   const [picked, setPicked] = useState<PrepStep | null>(null);
   const selected = picked ?? progress.current;
@@ -57,11 +55,8 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
     return () => clearTimeout(timer);
   }, [focused, memory, open, progress, tripId, me.id]);
 
-  // « 12 idées à Lisbonne » : le même paquet que « Ça vous tente ? ».
-  const discover = useDiscoverData(ctx);
-  const ideas = useSwipeCount(ctx, discover);
   const go = (step: PrepStep) =>
-    router.push(prepActionPath(step, tripId, { hasThemes: (discover.myRow?.themes.length ?? 0) > 0, hasIdeas: ideas > 0 }));
+    router.push(progress.states[step] === 'started' ? prepFinishPath(step, tripId, missing) : prepActionPath(step, tripId));
   const see = (step: PrepStep) => (step === 'program' || step === 'lodging' ? router.navigate(prepDonePath(step, tripId)) : router.push(prepDonePath(step, tripId)));
   const skip = (step: PrepStep, on: boolean) => {
     session.setPrepSkipped(tripId, me.id, step, on);
@@ -116,13 +111,17 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
               </BrandTitle>
               {state === 'todo' ? (
                 <Text variant="subhead" tone="secondary" align="center">
-                  {selected === 'wishes' && ideas > 0 ? tn('trip.prep.ideas', ideas, { place: discover.city?.name ?? mainDestination(trip.destination) }) : t(`trip.prep.steps.${selected}.hint`)}
+                  {t(`trip.prep.steps.${selected}.hint`)}
+                </Text>
+              ) : state === 'started' ? (
+                <Text variant="subhead" tone="secondary" align="center" testID="prep-missing">
+                  {prepMissingLine(selected, missing)}
                 </Text>
               ) : null}
             </View>
-            {state === 'todo' ? (
+            {state === 'todo' || state === 'started' ? (
               <View>
-                <Button title={t(`trip.prep.steps.${selected}.action`)} variant="accent" fullWidth onPress={() => go(selected)} testID="prep-action" />
+                <Button title={t(`trip.prep.steps.${selected}.${state === 'started' ? 'finish' : 'action'}`)} variant="accent" fullWidth onPress={() => go(selected)} testID="prep-action" />
                 {/* Deux voies qui se combinent : la proposition laisse des cases à remplir soi-même. */}
                 {selected === 'program' ? (
                   <Button title={t('trip.prep.myself')} variant="tonal" fullWidth onPress={() => see('program')} style={{ marginTop: spacing.sm }} testID="prep-myself" />

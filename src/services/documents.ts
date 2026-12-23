@@ -66,9 +66,10 @@ function failure(code: DocumentErrorCode, error?: unknown): DocumentResult {
  * un filtre par type MIME grise souvent les .pkpass (annoncés en
  * `application/octet-stream` par beaucoup de fournisseurs de fichiers).
  */
-// Navigateur : pas d'images ici (elles ont leur bouton « photo »). Sans type image, l'iPhone ouvre
-// directement Fichiers au lieu de son menu « Photothèque / Prendre une photo / Choisir le fichier ».
-function pickerTypes(pdfOnly: boolean): string | string[] {
+// Navigateur : sans type image, l'iPhone ouvre directement Fichiers ; avec (`images`), il propose lui-même
+// « Photothèque / Prendre une photo / Choisir le fichier » : un seul bouton suffit alors pour tout.
+function pickerTypes(pdfOnly: boolean, images: boolean): string | string[] {
+  if (Platform.OS === 'web' && images) return [PDF_MIME, '.pdf', 'image/*', PKPASS_MIME, '.pkpass'];
   if (Platform.OS === 'web') return pdfOnly ? [PDF_MIME, '.pdf'] : [PDF_MIME, '.pdf', PKPASS_MIME, '.pkpass'];
   return '*/*';
 }
@@ -134,12 +135,12 @@ async function storePickedFile(source: PickedSource, folder: DocumentFolder): Pr
   };
 }
 
-/** Ouvre le sélecteur de fichiers du téléphone : PDF ou pass Wallet (.pkpass), et images hors navigateur. */
-export async function pickTicketDocument(folder: DocumentFolder = 'tickets'): Promise<DocumentResult> {
+/** Ouvre le sélecteur de fichiers : PDF ou pass Wallet (.pkpass), et images (dans un navigateur : si `images`). */
+export async function pickTicketDocument(folder: DocumentFolder = 'tickets', { images = false }: { images?: boolean } = {}): Promise<DocumentResult> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
       // Papiers d'identité : PDF seulement (les photos passent par « Choisir une photo »).
-      type: pickerTypes(folder === 'papers'),
+      type: pickerTypes(folder === 'papers', images),
       copyToCacheDirectory: true,
       multiple: false,
       base64: false,
@@ -234,7 +235,7 @@ async function storeAll(sources: readonly PickedSource[]): Promise<DocumentsResu
 export async function pickDocuments(): Promise<DocumentsResult> {
   try {
     const result = await DocumentPicker.getDocumentAsync({
-      type: Platform.OS === 'web' ? [PDF_MIME, '.pdf', 'image/*', PKPASS_MIME, '.pkpass'] : '*/*',
+      type: pickerTypes(false, true),
       copyToCacheDirectory: true,
       multiple: true,
       base64: false,

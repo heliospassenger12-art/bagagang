@@ -1,6 +1,17 @@
 /** Billets : lecture des cartes d'embarquement et aides à la saisie. */
 import { addDays, toISODate } from './dates';
-import type { ISODate, PlanEventType, TicketType } from './types';
+import type { ISODate, PlanEventType, Ticket, TicketType } from './types';
+
+/**
+ * Deux familles de billets, d'après le type DÉJÀ enregistré (rien d'ajouté à la base) : le transport se range
+ * dans « Billets et papiers » ; concert, musée, hôtel et « autre » rejoignent le Programme.
+ */
+export const TRANSPORT_TICKET_TYPES: readonly TicketType[] = ['flight', 'train', 'bus', 'boat'];
+export const OUTING_TICKET_TYPES: readonly TicketType[] = ['concert', 'hotel', 'other'];
+
+export function isTransportTicket(ticket: Pick<Ticket, 'type'>): boolean {
+  return TRANSPORT_TICKET_TYPES.includes(ticket.type);
+}
 
 export interface BoardingPass {
   /** « Luc Desmarais » */

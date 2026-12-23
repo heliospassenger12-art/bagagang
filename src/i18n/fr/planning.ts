@@ -14,7 +14,10 @@ export const planning = {
   list: {
     add: 'Ajouter un événement',
     emptyTitle: 'Rien de prévu pour l’instant',
-    propose: 'Proposer un séjour',
+    propose: 'Proposition de séjour',
+    proposeHint: 'Vos envies, jour par jour',
+    importTickets: 'Un concert, un musée, un événement ?',
+    importTicketsHint: 'Importez le billet, il rejoint le séjour',
     emptyMessage: 'Vols, trains, hébergements, activités : tout se range ici, jour par jour.',
     past: {
       one: 'Passé ({count})',
@@ -61,6 +64,7 @@ export const planning = {
     startPresetHelper: 'Jour repris de l’itinéraire : réglez l’heure.',
     startZoneLabel: 'Fuseau horaire du lieu de départ',
     endLabel: 'Fin (facultatif)',
+    stayEndLabel: 'Fin du séjour ici',
     endPlaceholder: 'Aucune heure de fin',
     endClear: 'Retirer la fin',
     endZoneLabel: 'Fuseau horaire du lieu d’arrivée',
@@ -92,6 +96,7 @@ export const planning = {
   gps: {
     section: 'Point GPS',
     hint: 'Facultatif : pour la carte et « Y aller ».',
+    hintStay: 'Sert à proposer des idées autour de chez vous.',
     hintTransport:
       'Facultatif. Placez le départ et l’arrivée : le trajet se dessine sur la carte de l’itinéraire.',
     point: 'Point du lieu',

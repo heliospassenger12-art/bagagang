@@ -45,7 +45,7 @@ import {
 } from '@/ui';
 
 import { FarParksBlock } from './FarParksBlock';
-import { findPlace, placePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
+import { findPlace, placePath, swipePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
 import { LiveSearchCard } from './LiveSearchCard';
@@ -282,7 +282,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const swipeCard =
     places.length > 0 ? (
       <Card
-        onPress={() => router.push(`/trip/${tripId}/discover/swipe`)}
+        onPress={() => router.push(swipePath(tripId))}
         accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`}
         testID="discover-swipe">
         <View style={[styles.budgetRow, { gap: spacing.md }]}>

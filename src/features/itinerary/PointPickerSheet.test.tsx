@@ -13,6 +13,7 @@ jest.mock('./PointPickerMap', () => ({
   get POINT_PICKER_MAP() {
     return mockHasMap;
   },
+  MAP_FIRST: false,
   PointPickerMap: () => null,
 }));
 // Composants d'interface réduits au strict nécessaire (les vrais animent avec Reanimated, absent ici).
@@ -106,7 +107,7 @@ describe('PointPickerSheet hors ligne', () => {
     expect(onTypeInstead).toHaveBeenCalledTimes(1);
   });
 
-  it('dans un navigateur (pas de carte) : comportement inchangé, saisie de coordonnées, sans note hors ligne', async () => {
+  it('sans carte du tout : saisie de coordonnées, sans note hors ligne', async () => {
     mockHasMap = false;
     const onTypeInstead = jest.fn();
     await show(props({ offline: true, onTypeInstead, onUseMyPosition: jest.fn() }));

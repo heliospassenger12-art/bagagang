@@ -1,4 +1,40 @@
-import type { RankedPlace } from './places';
+import type { InterestProfile } from './interests';
+import { haversineMeters, type GeoPoint } from './itinerary';
+import { rankPlaces, type Place, type RankedPlace } from './places';
+import type { ID, InterestTheme } from './types';
+
+/** Autour du logement : assez large pour toute une ville, les plus proches passant devant. */
+export const SWIPE_RADIUS_KM = 15;
+/** Un logement plus loin que cela du centre (autre étape d'un road trip) ne sert pas de repère. */
+const LODGING_MAX_KM = 30;
+
+export interface SwipeCenter {
+  point: GeoPoint;
+  /** Ce que l'écran dit : « autour de votre logement » ou « autour du centre ». */
+  kind: 'lodging' | 'center';
+}
+
+/**
+ * D'où l'on mesure les distances de « Ça vous tente ? » : le logement placé sur la carte (le mien d'abord), sinon
+ * le centre de la destination. Le calcul se fait sur le téléphone : le point du logement n'est envoyé nulle part.
+ */
+export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[], center: GeoPoint | null, userId: ID): SwipeCenter | null {
+  const near = lodgings.filter((one) => !center || haversineMeters(one.point, center) <= LODGING_MAX_KM * 1000);
+  const lodging = near.find((one) => one.ownerId === userId) ?? near[0];
+  if (lodging) return { point: lodging.point, kind: 'lodging' };
+  return center ? { point: center, kind: 'center' } : null;
+}
+
+/**
+ * Idées à proposer : seulement celles de MES thèmes (`wide` : toutes), les plus proches du repère d'abord à
+ * intérêt égal. Les goûts des autres et les coups de cœur continuent de jouer dans la note.
+ */
+export function swipePool(
+  places: readonly Place[],
+  { themes, profiles, center, wide = false }: { themes: readonly InterestTheme[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean },
+): RankedPlace[] {
+  return rankPlaces(places, { profiles, anchor: center?.point ?? null, radiusKm: wide ? 500 : SWIPE_RADIUS_KM, themes: wide ? [] : themes });
+}
 
 /** Nombre de cartes d'un paquet : assez pour choisir, pas assez pour se lasser. */
 export const SWIPE_DECK_SIZE = 20;
@@ -8,24 +44,28 @@ export interface SwipeDeckOptions {
   wishedIds: readonly string[];
   /** Lieux déjà passés sur ce téléphone. */
   skippedIds: readonly string[];
-  /** Une carte se regarde : seuls les lieux qui ont une photo entrent dans le paquet. */
+  /** Une carte se regarde : les lieux qui ont une photo passent d'abord. */
   hasPhoto: (entry: RankedPlace) => boolean;
+  /** Pour compléter un paquet trop mince (petite ville) : photo encore à demander, ou carte avec l'icône du lieu. */
+  canShow?: (entry: RankedPlace) => boolean;
   max?: number;
 }
 
 /**
- * Paquet de « Ça vous tente ? » : les lieux les mieux classés, avec photo, ni déjà aimés ni déjà passés.
- * L'ordre du classement est gardé.
+ * Paquet de « Ça vous tente ? » : les lieux les mieux classés, ni déjà aimés ni déjà passés, ceux qui ont une photo
+ * d'abord. L'ordre du classement est gardé.
  */
 export function swipeDeck(ranked: readonly RankedPlace[], options: SwipeDeckOptions): RankedPlace[] {
   const seen = new Set([...options.wishedIds, ...options.skippedIds]);
   const max = options.max ?? SWIPE_DECK_SIZE;
   const deck: RankedPlace[] = [];
-  for (const entry of ranked) {
-    if (deck.length >= max) break;
-    if (seen.has(entry.place.id) || !options.hasPhoto(entry)) continue;
-    seen.add(entry.place.id);
-    deck.push(entry);
+  for (const accept of [options.hasPhoto, options.canShow ?? (() => false)]) {
+    for (const entry of ranked) {
+      if (deck.length >= max) break;
+      if (seen.has(entry.place.id) || !accept(entry)) continue;
+      seen.add(entry.place.id);
+      deck.push(entry);
+    }
   }
   return deck;
 }

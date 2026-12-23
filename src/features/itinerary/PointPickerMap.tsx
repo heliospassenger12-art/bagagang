@@ -9,6 +9,8 @@ import type { PointPickerMapProps } from './mapTypes';
 
 /** Sur téléphone, on peut choisir un point en touchant la carte. */
 export const POINT_PICKER_MAP = true;
+/** Téléphone : le menu d'abord (il y a aussi la recherche d'adresse). */
+export const MAP_FIRST = false;
 
 /**
  * Carte pour choisir un point : on touche l'endroit voulu, puis on ajuste en faisant glisser

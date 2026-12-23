@@ -7,8 +7,11 @@ import {
   detectFromPdf,
   fileKindOf,
   isQrFormat,
+  scopeAfterImport,
   sortTickets,
   titleFromFileName,
+  TICKET_TYPES,
+  typesOf,
 } from './ticketModel';
 
 function ticket(patch: Partial<Ticket>): Ticket {
@@ -175,5 +178,19 @@ describe('fichier joint', () => {
   it('ignore le type quand il n’y a pas de fichier', () => {
     expect(fileKindOf({ file: null, fileKind: 'pdf' })).toBeNull();
     expect(fileKindOf({ file: 'tickets/a.pdf', fileKind: 'pdf' })).toBe('pdf');
+  });
+});
+
+describe('billets de transport et autres billets', () => {
+  it('chaque type est dans une famille et une seule', () => {
+    expect([...typesOf('transport'), ...typesOf('program')]).toEqual([...TICKET_TYPES]);
+    expect(typesOf('transport')).not.toContain('concert');
+  });
+
+  it('le document décide : un concert importé depuis « Billets » part au Programme, un train l’inverse', () => {
+    expect(scopeAfterImport('transport', 'concert')).toBe('program');
+    expect(scopeAfterImport('program', 'train')).toBe('transport');
+    // Rien de reconnu : on garde ce que la personne était en train de faire.
+    expect(scopeAfterImport('transport', 'other')).toBe('transport');
   });
 });

@@ -1,15 +1,20 @@
-import { firstPrepMemory, PREP_STEPS, prepCounts, prepMoment, prepProgress, type PrepCounts, type PrepInput } from './prepThread';
-import type { Checklist, PlanEvent, Ticket, Trip, TripInterests } from './types';
+import { firstPrepMemory, PREP_STEPS, prepCounts, prepMissing, prepMoment, prepProgress, type PrepCounts, type PrepInput } from './prepThread';
+import type { Checklist, ChecklistItem, PlanEvent, Ticket, Trip, TripInterests } from './types';
 
 const ME = 'essai-camille';
 const LEA = 'essai-lea';
 const share = { ownerId: ME, visibility: 'private', sharedWith: [], tripId: 'essai-voyage' } as const;
 const trip = { id: 'essai-voyage', name: 'Essai Lisbonne', memberIds: [ME], createdBy: ME } as unknown as Trip;
-const event = (patch: Partial<PlanEvent>) => ({ ...share, type: 'activity', title: 'Essai visite', reference: '', ticketId: null, ...patch }) as PlanEvent;
-const ticket = (patch: Partial<Ticket> = {}) => ({ ...share, type: 'train', title: 'Essai billet', planEventId: null, ...patch }) as Ticket;
-const list = (patch: Partial<Checklist> = {}) => ({ ...share, title: 'Essai valise', kind: 'packing', ...patch }) as Checklist;
+const event = (patch: Partial<PlanEvent>) => ({ ...share, id: 'essai-etape', type: 'activity', title: 'Essai visite', location: '', endsAt: null, reference: '', ticketId: null, ...patch }) as PlanEvent;
+const ticket = (patch: Partial<Ticket> = {}) => ({ ...share, id: 'essai-billet', type: 'train', title: 'Essai billet', planEventId: null, ...patch }) as Ticket;
+const list = (patch: Partial<Checklist> = {}) => ({ ...share, id: 'essai-liste', title: 'Essai valise', kind: 'packing', ...patch }) as Checklist;
 const tastes = (patch: Partial<TripInterests> = {}) => ({ ...share, themes: [], wishes: [], ...patch }) as TripInterests;
-const input = (patch: Partial<PrepInput> = {}): PrepInput => ({ trip, userId: ME, interests: [], events: [], tickets: [], checklists: [], ...patch });
+const input = (patch: Partial<PrepInput> = {}): PrepInput => ({ trip, userId: ME, interests: [], events: [], tickets: [], checklists: [], checklistItems: [], ...patch });
+const line = (done: boolean, checklistId = 'essai-liste') => ({ checklistId, tripId: 'essai-voyage', label: 'Essai', done }) as ChecklistItem;
+/** Hébergement complet : un lieu, un point, un dernier jour. */
+const stay = (patch: Partial<PlanEvent> = {}) =>
+  event({ id: 'essai-toit', type: 'lodging', title: 'Essai chez Léa', location: '5 rue de l’Essai', latitude: 48.58, longitude: 7.75, endsAt: '2027-05-16T09:00:00.000Z', ...patch });
+const look = (patch: Partial<PrepInput>) => prepProgress(prepCounts(input(patch)), [], prepMissing(input(patch))).states;
 const NONE: PrepCounts = { gang: 1, bags: 0, tickets: 0, lodging: 0, wishes: 0, program: 0 };
 const ALL: PrepCounts = { gang: 2, bags: 1, tickets: 1, lodging: 1, wishes: 1, program: 1 };
 
@@ -42,23 +47,49 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
     expect(counts).toMatchObject({ tickets: 1, program: 0 });
   });
 
-  it('trajet importé sans fichier : Billets ; activité ou trajet sans numéro : Programme', () => {
-    expect(prepCounts(input({ events: [event({ type: 'train', reference: 'ESSAI12' })] }))).toMatchObject({ tickets: 1, program: 0 });
-    expect(prepCounts(input({ events: [event({}), event({ type: 'train' })] }))).toMatchObject({ tickets: 0, program: 2 });
+  it('billets : du transport ; un trajet sans billet ni numéro ne fait que commencer l’étape', () => {
+    expect(look({ tickets: [ticket()] }).tickets).toBe('done');
+    expect(look({ events: [event({ type: 'train', reference: 'ESSAI12' })] })).toMatchObject({ tickets: 'done', program: 'todo' });
+    expect(look({ events: [event({ type: 'flight', title: 'Essai vol' })] })).toMatchObject({ tickets: 'started', program: 'todo' });
+    expect(prepMissing(input({ events: [event({ type: 'flight', title: 'Essai vol' })] })).tickets?.title).toBe('Essai vol');
   });
 
-  it('logement : chez des proches, réservé ou en billet ; jamais compté deux fois ni dans une autre étape', () => {
-    const only = { ...NONE, lodging: 1 };
-    expect(prepCounts(input({ events: [event({ type: 'lodging', title: 'Essai chez Léa' })] }))).toEqual(only);
-    expect(prepCounts(input({ events: [event({ type: 'lodging', reference: 'ESSAI34' })] }))).toEqual(only);
-    expect(prepCounts(input({ tickets: [ticket({ type: 'hotel' })] }))).toEqual(only);
-    const linked = { events: [event({ id: 'essai-hotel', type: 'lodging', ticketId: 'essai-bon' })], tickets: [ticket({ id: 'essai-bon', type: 'hotel', planEventId: 'essai-hotel' })] };
-    expect(prepCounts(input(linked))).toEqual(only);
+  it('un concert n’est pas un billet de transport : son événement compte au Programme', () => {
+    const rows = { tickets: [ticket({ type: 'concert' })], events: [event({ ticketId: 'essai-billet' })] };
+    expect(look(rows)).toMatchObject({ tickets: 'todo', program: 'done' });
   });
 
-  it('valises : une liste « à faire » ne compte pas', () => {
-    expect(prepCounts(input({ checklists: [list({ kind: 'todo' })] })).bags).toBe(0);
-    expect(prepCounts(input({ checklists: [list()] })).bags).toBe(1);
+  it('logement : complet avec un lieu, un point ET un dernier jour ; sinon commencé, et on sait ce qu’il manque', () => {
+    expect(prepCounts(input({ events: [stay()] }))).toEqual({ ...NONE, lodging: 1 });
+    // Le cas signalé par le propriétaire : une adresse écrite, aucun point sur la carte.
+    const noPoint = { events: [stay({ latitude: null, longitude: null })] };
+    expect(look(noPoint).lodging).toBe('started');
+    expect(prepMissing(input(noPoint)).lodging).toEqual({ eventId: 'essai-toit', parts: ['point'] });
+    expect(prepMissing(input({ events: [stay({ location: ' ', latitude: null, longitude: null, endsAt: null })] })).lodging?.parts).toEqual(['place', 'point', 'end']);
+    // Un bon d'hôtel seul ne dit pas où c'est.
+    expect(look({ tickets: [ticket({ type: 'hotel' })] })).toMatchObject({ lodging: 'started', tickets: 'todo' });
+    // On me renvoie vers MON hébergement, pas vers celui d'un autre.
+    const duo = { trip: { ...trip, memberIds: [ME, LEA] }, events: [stay({ id: 'essai-lea', ownerId: LEA, visibility: 'group', latitude: null, longitude: null }), stay({ location: '', latitude: null, longitude: null })] };
+    expect(prepMissing(input(duo)).lodging?.eventId).toBe('essai-toit');
+  });
+
+  it('valises : commencée dès que la liste existe, faite quand tout est coché', () => {
+    expect(look({ checklists: [list({ kind: 'todo' })] }).bags).toBe('todo');
+    expect(look({ checklists: [list()] }).bags).toBe('started');
+    const half = { checklists: [list()], checklistItems: [line(true), line(false), line(false, 'essai-autre-liste')] };
+    expect(look(half).bags).toBe('started');
+    expect(prepMissing(input(half)).bags).toEqual({ left: 1 });
+    expect(look({ checklists: [list()], checklistItems: [line(true), line(true)] }).bags).toBe('done');
+  });
+
+  it('valises : la liste partagée d’un autre ne bloque pas la mienne', () => {
+    const rows = { trip: { ...trip, memberIds: [ME, LEA] }, checklists: [list(), list({ id: 'essai-lea', ownerId: LEA, visibility: 'group' })], checklistItems: [line(true), line(false, 'essai-lea')] };
+    expect(look(rows).bags).toBe('done');
+  });
+
+  it('envies : les thèmes commencent l’étape, une envie la finit', () => {
+    expect(look({ interests: [tastes({ themes: ['food'] as never })] }).wishes).toBe('started');
+    expect(look({ interests: [tastes({ themes: ['food'] as never, wishes: [{ placeId: 'essai-tour' }] as never })] }).wishes).toBe('done');
   });
 
   it('jamais d’indice sur ce qu’un autre garde privé, ni sur un autre voyage', () => {
@@ -69,6 +100,13 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
 });
 
 describe('prepProgress', () => {
+  it('une étape commencée reste à finir ; une valise commencée laisse passer les autres', () => {
+    const missing = { bags: { left: 3 }, lodging: { eventId: 'essai-toit', parts: ['point' as const] } };
+    expect(prepProgress({ ...NONE, gang: 2, tickets: 1 }, [], missing)).toMatchObject({ settled: 2, current: 'lodging', states: { bags: 'started', lodging: 'started' } });
+    expect(prepProgress({ ...ALL, bags: 0 }, [], missing).current).toBe('bags');
+    expect(prepProgress(NONE, ['lodging'], missing).states.lodging).toBe('skipped');
+  });
+
   it('« Pas besoin » passe à la suivante et compte dans « sur 6 »', () => {
     expect(prepProgress(NONE, ['gang'])).toMatchObject({ current: 'bags', settled: 1, done: [], skipped: ['gang'] });
   });
@@ -93,6 +131,15 @@ describe('prepMoment : une seule fois par étape', () => {
     const progress = prepProgress({ ...NONE, wishes: 3 }, []);
     expect(prepMoment(progress, memory)).toEqual({ fresh: ['wishes'], ready: false });
     expect(prepMoment(progress, { ...memory, celebrated: ['wishes'] })).toBeNull();
+  });
+
+  it('étape seulement commencée : pas d’autocollant ; déjà fêtée puis redevenue « commencée » : ni alarme, ni nouvelle fête', () => {
+    const missing = { lodging: { eventId: 'essai-toit', parts: ['point' as const] } };
+    const memory = firstPrepMemory(prepProgress(NONE, []));
+    expect(prepMoment(prepProgress(NONE, [], missing), memory)).toBeNull();
+    const before = { ...memory, celebrated: ['lodging' as const] };
+    expect(prepMoment(prepProgress(NONE, [], missing), before)).toBeNull();
+    expect(prepMoment(prepProgress({ ...NONE, lodging: 1 }, []), before)).toBeNull();
   });
 
   it('fin atteinte par « Pas besoin » : le moment final vient sans nouvel autocollant', () => {

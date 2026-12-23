@@ -9,7 +9,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { joinNames } from '@/features/discover/discoverDisplay';
+import { joinNames, themesPath } from '@/features/discover/discoverDisplay';
 import { addIdeas, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
@@ -53,8 +53,9 @@ interface Row {
 }
 
 /**
- * « Envies » : chacun écrit ses envies en vrac, vote pour celles des autres (« Moi aussi »), puis
- * « Organiser le séjour ». Mes envies suivent le partage de mes goûts (privé par défaut).
+ * « Envies » : la LISTE de ce qu'on a aimé (les miennes, celles du groupe), à consulter et à trier ; on vote pour
+ * celles des autres (« Moi aussi »). On les choisit dans « Ça vous tente ? » : ce n'est pas une étape du fil. Mes
+ * envies suivent le partage de mes goûts (privé par défaut).
  */
 export function WishesScreen() {
   const ctx = useTripContext();
@@ -71,9 +72,12 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   const { myRow, agreement } = useDiscoverData(ctx);
   const [draft, setDraft] = useState('');
   // « Mes envies » ou « Le groupe » : choisi depuis Activités (`?show=mine|group`), modifiable ici.
-  const params = useLocalSearchParams<{ show?: string | string[] }>();
+  const params = useLocalSearchParams<{ show?: string | string[]; add?: string }>();
   const asked = Array.isArray(params.show) ? params.show[0] : params.show;
   const [show, setShow] = useState<'mine' | 'group'>(asked === 'mine' ? 'mine' : 'group');
+
+  // « Ajouter une envie à la main » : ouvert d'office quand il n'y a aucune idée à glisser (`?add=1`).
+  const [adding, setAdding] = useState(params.add === '1');
 
   const myIdeas = useMemo(() => myRow?.ideas ?? [], [myRow]);
   const myPlaces = useMemo(() => myRow?.wishes ?? [], [myRow]);
@@ -196,19 +200,6 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
       }
       testID="wishes-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
-        <View style={{ gap: spacing.sm }}>
-          <TextField
-            label={t('wishes.addLabel')}
-            placeholder={t('wishes.addPlaceholder')}
-            value={draft}
-            onChangeText={setDraft}
-            multiline
-            numberOfLines={3}
-            testID="wishes-input"
-          />
-          <Button title={t('wishes.add')} icon="add" onPress={() => void add()} disabled={draft.trim() === ''} testID="wishes-add" />
-        </View>
-
         {isPrivate && myIdeas.length > 0 ? (
           <Card testID="wishes-private">
             <View style={[styles.row, { gap: spacing.sm }]}>
@@ -245,9 +236,10 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
           />
           <Card padding="none" testID="wishes-list">
             {shownRows.length === 0 ? (
-              <Text tone="secondary" style={{ padding: spacing.lg }}>
-                {show === 'mine' ? t('wishes.mineEmpty') : t('wishes.empty')}
-              </Text>
+              <View style={{ padding: spacing.lg, gap: spacing.md }}>
+                <Text tone="secondary">{show === 'mine' ? t('wishes.mineEmpty') : t('wishes.empty')}</Text>
+                {show === 'mine' ? <Button title={t('wishes.swipe')} icon="heart-outline" variant="tonal" onPress={() => router.push(themesPath(tripId))} testID="wishes-swipe" /> : null}
+              </View>
             ) : (
               shownRows.map((row, index) => (
                 <View key={row.key}>
@@ -266,14 +258,23 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
           </Card>
         </View>
 
-        <Button
-          title={t('wishes.organize')}
-          icon="calendar-outline"
-          accessibilityLabel={t('wishes.organizeA11y')}
-          onPress={() => router.push(`/trip/${tripId}/wishes/organize`)}
-          fullWidth
-          testID="wishes-organize"
-        />
+        {/* La saisie libre, repliée : on choisit surtout dans « Ça vous tente ? ». */}
+        {adding ? (
+          <View style={{ gap: spacing.sm }}>
+            <TextField
+              label={t('wishes.addLabel')}
+              placeholder={t('wishes.addPlaceholder')}
+              value={draft}
+              onChangeText={setDraft}
+              multiline
+              numberOfLines={3}
+              testID="wishes-input"
+            />
+            <Button title={t('wishes.add')} icon="add" onPress={() => void add()} disabled={draft.trim() === ''} testID="wishes-add" />
+          </View>
+        ) : (
+          <Button title={t('wishes.addByHand')} icon="create-outline" variant="ghost" size="sm" onPress={() => setAdding(true)} style={styles.centered} testID="wishes-add-open" />
+        )}
       </View>
     </Screen>
   );
@@ -377,4 +378,5 @@ function RowActions({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
+  centered: { alignSelf: 'center' },
 });

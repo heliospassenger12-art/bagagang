@@ -193,7 +193,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
   d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
   BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; « pour le groupe » coché d'office sauf
-  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
+  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). Deux vues au choix : AGENDA de 6 h à minuit, un jour à la fois (`DayAgenda`, `src/domain/dayAgenda.ts`, par défaut) ou Liste ; choix gardé sur le téléphone (`session.organizeView`). Accès : l'étape Programme du fil et l'onglet Programme (`ProgramShortcuts`), pas l'écran Envies. C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
   La mer (`src/domain/sea.ts`, `tripSea`, Open-Meteo Marine) : eau et vagues, 8 jours de prévisions puis l'an dernier,
@@ -311,7 +311,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
 
 - **« Ça vous tente ? »** (`SwipeScreen`, `/trip/<id>/discover/swipe`, `src/domain/swipe.ts`) : les idées une par une, en
-  grand (paquet de 20 lieux AVEC photo, tiré une fois à l'ouverture). « J'aime » (glisser à droite ou cœur) = `addWish`
+  grand (paquet de 20 lieux, ceux avec photo d'abord, tiré à l'ouverture ; petite ville : complété par le catalogue du séjour
+  et par des cartes sans photo, `useSwipeCandidates`). Seulement MES thèmes (sinon ceux du groupe) et autour du logement placé
+  (`swipePool`, `swipeCenter`, 15 km) ; sans logement placé, le centre de la ville, et l'écran le dit. « Voir aussi les
+  autres idées » élargit. « J'aime » (glisser à droite ou cœur) = `addWish`
   (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. « Mes envies » liste aussi ses lieux.
@@ -535,6 +538,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « Préparer le voyage » = LE FIL (`PrepCard`, `PrepThread`, règles dans `src/domain/prepThread.ts`) : SIX étapes dans
   l'ordre choisi par le propriétaire (gang, valises, billets, logement, envies, programme ; ne pas le changer), l'avion
   sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
+  Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
+  le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes. Valises : tout coché. Billets : un billet de
+  TRANSPORT, ou un trajet avec sa référence. Logement : un lieu, un point sur la carte ET une date de fin. Envies : une envie à moi
+  (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
   (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
   tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire
@@ -542,6 +549,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   fois par étape (l'autocollant se colle, la phrase apparaît, PAS de tampon), jamais pour ce qui était déjà fait à la
   première ouverture ; tout réglé : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes
   passées en autocollants pointillés.
+  « Billets et papiers » = le TRANSPORT (`isTransportTicket`), les papiers à part ; concerts, musées, hôtels s'ajoutent depuis
+  Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». Un seul bouton d'ajout par écran.
+  « Placer sur la carte » (`PointChooser`, le même partout) ouvre une CARTE, sur le site aussi (`PointPickerMap.web.tsx`,
+  carreaux OpenStreetMap, zoom plafonné à 16 et par blocs : seul le quartier affiché part, jamais l'adresse ni le point) ; les
+  coordonnées à la main sont en second. Chercher une adresse n'existe que sur le téléphone (`ADDRESS_SEARCH_AVAILABLE`).
   Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
   valises », « Transports », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
   (Photos, Films, Cartes) dès le premier jour. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
@@ -566,8 +578,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
   Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Documents légaux » (`/trip/<id>/documents`,
-  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte en
-  tête de « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
+  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte « Papiers » de
+  « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
   du propriétaire le 23/12). « Mes papiers » (`src/domain/papers.ts`,
   `src/services/papers.ts`, `PapersCard`) : photo ou PDF de la carte d'identité, du passeport et de l'autorisation
   demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais

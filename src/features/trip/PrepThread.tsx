@@ -80,7 +80,10 @@ export function PrepThread({ progress, selected, onSelect, onDark = false }: Pre
           const mark =
             state === 'done'
               ? { name: 'checkmark' as const, color: brand.colors.nuit }
-              : state === 'skipped'
+              : state === 'started'
+                ? // Commencée : trois points (pas seulement une couleur), et un bord plein.
+                  { name: 'ellipsis-horizontal' as const, color: isCurrent ? colors.onAccent : onDark ? soft : colors.primary }
+                : state === 'skipped'
                 ? { name: 'remove' as const, color: soft }
                 : { name: prepIcon(step, isCurrent), color: isCurrent ? colors.onAccent : soft };
           const node = (
@@ -97,7 +100,7 @@ export function PrepThread({ progress, selected, onSelect, onDark = false }: Pre
                       backgroundColor: fill,
                       borderWidth: state === 'done' || isCurrent ? (big && !isCurrent ? 2 : 0) : 2,
                       borderStyle: state === 'skipped' ? 'dashed' : 'solid',
-                      borderColor: big ? ink : onDark ? brand.colors.sable : colors.border,
+                      borderColor: big ? ink : state === 'started' && !onDark ? colors.primary : onDark ? brand.colors.sable : colors.border,
                     },
                   ]}>
                   <Icon name={mark.name} size={size / 2} color={mark.color} />
@@ -120,7 +123,7 @@ export function PrepThread({ progress, selected, onSelect, onDark = false }: Pre
             step: stepName(step),
             index: index + 1,
             total: PREP_STEPS.length,
-            state: isCurrent ? t('trip.prep.current') : t(`trip.prep.state.${state}`),
+            state: isCurrent && state === 'todo' ? t('trip.prep.current') : t(`trip.prep.state.${state}`),
           });
           return onSelect ? (
             <PressableScale

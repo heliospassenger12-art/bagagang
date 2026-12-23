@@ -1,23 +1,27 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { deviceTimeZone } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
+import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { EntryDocsCard } from '@/features/entry';
-import { errorMessage } from '@/features/common/errorMessage';
-import { CurrentUserChip, ImportBookingCard, ImportBookingSheet, TripUnavailable, saveImport } from '@/features/trip';
+import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { EmptyState, Fab, Screen, ScreenHeader, useTheme, useToast } from '@/ui';
+import { Button, Card, Fab, Icon, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
 
 import { TicketCard } from './TicketCard';
 import { sortTickets } from './ticketModel';
 
-/** Billets du voyage visibles par l'identité affichée. */
+/**
+ * « Billets et papiers » : les billets de TRANSPORT visibles par l'identité affichée, puis les papiers d'entrée, à
+ * part. Les billets d'un autre genre (concert, musée, hôtel) vivent au Programme ; ceux qui sont déjà enregistrés
+ * restent ici, en bas.
+ */
 export default function TicketsScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
@@ -26,15 +30,7 @@ export default function TicketsScreen() {
 
 function TicketsContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
-  const { spacing } = useTheme();
-  const toast = useToast();
-  // « Importer une réservation » : mail de confirmation et/ou billets, ajoutés en privé au voyage.
-  const [importOpen, setImportOpen] = useState(false);
-  const [importKey, setImportKey] = useState(0);
-  const openImport = () => {
-    setImportKey((key) => key + 1);
-    setImportOpen(true);
-  };
+  const { colors, radius, spacing } = useTheme();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const tickets = useRows('tickets', (ticket) => ticket.tripId === tripId, [tripId]);
   // Règle privé / partagé : on ne montre que ce que l'identité affichée a le droit de voir.
@@ -45,21 +41,22 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
 
   const openNew = () => router.push(`${ticketsPath(tripId)}/new`);
 
-  const renderTicket = ({ item }: { item: Ticket }) => (
-    <View style={{ marginBottom: spacing.sm }}>
-      <TicketCard
-        ticket={item}
-        deviceTz={deviceTz}
-        tripTimezone={trip.timezone}
-        ownerName={item.ownerId === me.id ? undefined : usersById[item.ownerId]?.name}
-        onPress={() => router.push(ticketPath(tripId, item.id))}
-      />
-    </View>
+  const card = (ticket: Ticket) => (
+    <TicketCard
+      key={ticket.id}
+      ticket={ticket}
+      deviceTz={deviceTz}
+      tripTimezone={trip.timezone}
+      ownerName={ticket.ownerId === me.id ? undefined : usersById[ticket.ownerId]?.name}
+      onPress={() => router.push(ticketPath(tripId, ticket.id))}
+    />
   );
+  const transport = visible.filter(isTransportTicket);
+  const others = visible.filter((ticket) => !isTransportTicket(ticket));
 
   return (
     <Screen
-      padded={false}
+      scroll
       header={
         <ScreenHeader
           title={t('tickets.screenTitle')}
@@ -68,63 +65,51 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           right={<CurrentUserChip />}
         />
       }
-      floating={<Fab icon="add" onPress={openNew} accessibilityLabel={t('tickets.list.add')} testID="tickets-add" />}
+      // Sans billet, le bouton de la carte suffit : jamais deux « ajouter » à l'écran.
+      floating={transport.length > 0 ? <Fab icon="add" onPress={openNew} accessibilityLabel={t('tickets.list.add')} testID="tickets-add" /> : null}
       testID="tickets-screen">
-      <FlatList
-        data={visible}
-        keyExtractor={(ticket) => ticket.id}
-        renderItem={renderTicket}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[
-          styles.listContent,
-          { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: 96 },
-        ]}
-        ListHeaderComponent={
-          <View style={{ marginBottom: spacing.md }}>
-            <EntryDocsCard tripId={tripId} destination={trip.destination} userId={me.id} />
-            <View style={{ marginTop: spacing.md }}>
-              <ImportBookingCard
-                pending={null}
-                onOpen={openImport}
-                onRemove={() => undefined}
-                label={t('trip.import.openInTrip')}
-              />
+      <View style={{ gap: spacing.md, paddingTop: spacing.sm, paddingBottom: 96 }}>
+        {transport.length > 0 ? (
+          transport.map(card)
+        ) : (
+          <Card style={{ gap: spacing.md }} testID="tickets-empty">
+            <View style={[styles.row, { gap: spacing.md }]}>
+              <View style={[styles.bubble, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
+                <Icon name="ticket-outline" size={26} tone="accent" />
+              </View>
+              <View style={styles.flex}>
+                <Text variant="title2" accessibilityRole="header">
+                  {t('tickets.list.emptyTitle')}
+                </Text>
+                <Text variant="subhead" tone="secondary">
+                  {t('tickets.list.emptyMessage')}
+                </Text>
+              </View>
             </View>
+            <Button title={t('tickets.list.add')} variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+          </Card>
+        )}
+
+        {/* À part : ce ne sont pas des billets. */}
+        <SectionHeader title={t('tickets.list.papers')} style={{ marginBottom: 0 }} />
+        <EntryDocsCard tripId={tripId} destination={trip.destination} userId={me.id} />
+
+        {others.length > 0 ? (
+          <View style={{ gap: spacing.md }} testID="tickets-others">
+            <SectionHeader title={t('tickets.list.others')} style={{ marginBottom: 0 }} />
+            <Text variant="footnote" tone="secondary">
+              {t('tickets.list.othersHint')}
+            </Text>
+            {others.map(card)}
           </View>
-        }
-        ListEmptyComponent={
-          <View style={styles.empty}>
-            <EmptyState
-              icon="ticket-outline"
-              title={t('tickets.list.emptyTitle')}
-              message={t('tickets.list.emptyMessage')}
-              actionLabel={t('tickets.list.add')}
-              onAction={openNew}
-              testID="tickets-empty"
-            />
-          </View>
-        }
-      />
-      <ImportBookingSheet
-        key={importKey}
-        visible={importOpen}
-        initial={null}
-        tripCurrency={trip.baseCurrency}
-        onClose={() => setImportOpen(false)}
-        onUse={(pending) => {
-          setImportOpen(false);
-          void saveImport(tripId, pending, trip.baseCurrency, me.id)
-            .then(({ failed }) =>
-              toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' }),
-            )
-            .catch((error: unknown) => toast.show(errorMessage(error), { tone: 'danger' }));
-        }}
-      />
+        ) : null}
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  listContent: { flexGrow: 1 },
-  empty: { flex: 1, justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
+  bubble: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
 });

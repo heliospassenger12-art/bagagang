@@ -5,19 +5,22 @@ import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } 
 import { useSession } from '@/data/session';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { photoCredit } from '@/domain/placePhotos';
-import { rankPlaces, type RankedPlace } from '@/domain/places';
+import { formatDistance } from '@/domain/itinerary';
+import type { RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
-import { mustQuota, mustsLeft, swipeDeck, swipeKey, type SwipeAction } from '@/domain/swipe';
+import { mustQuota, mustsLeft, swipeCenter, swipeDeck, swipeKey, swipePool, type SwipeAction } from '@/domain/swipe';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { haptics } from '@/services/haptics';
-import { knownPlacePhoto } from '@/services/placePhotos';
+import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
-import { durationLabel, joinNames, kindLabel, placePath, priceLabel } from './discoverDisplay';
+import { durationLabel, joinNames, KIND_ICONS, kindLabel, placePath, priceLabel, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
 import { useDiscoverData } from './useDiscoverData';
+import { usePlacePhoto } from './usePlacePhoto';
+import { useSwipeCandidates } from './useSwipeCandidates';
 
 type Action = SwipeAction;
 
@@ -25,7 +28,8 @@ type Action = SwipeAction;
 const SWIPE_THRESHOLD = 90;
 
 /**
- * « Ça vous tente ? » : les idées une par une, en grand. Quatre réponses, chacune avec son geste ET son bouton :
+ * « Ça vous tente ? » : les idées de MES thèmes une par une, en grand, les plus proches du logement d'abord (sans
+ * logement placé : du centre de la destination, et on le dit). Second temps de l'étape « Envies ». Quatre réponses, chacune avec son geste ET son bouton :
  * droite (cœur) = envie ; haut (étoile) = INCONTOURNABLE, un par jour de voyage au plus ; bas = « Pourquoi pas »
  * (pas mon choix, mais je suis) ; gauche (croix) = passer. Un « Passer » reste sur le téléphone : personne ne
  * voit ce qu'un autre a refusé. À la fin : ce qui tente aussi les autres.
@@ -49,26 +53,40 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   // Le paquet est tiré UNE fois à l'ouverture (et quand on demande à revoir les idées passées) :
   // aimer une carte ne doit pas rebattre les suivantes.
   const [round, setRound] = useState(0);
+  // « Voir aussi les autres idées » : tous les thèmes, même plus loin.
+  const [wide, setWide] = useState(false);
+  const themes = data.myRow?.themes ?? [];
+  const center = useMemo(
+    () => swipeCenter(data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point })), data.city?.center ?? data.center, me.id),
+    [data.steps, data.city, data.center, me.id],
+  );
+  const candidates = useSwipeCandidates(ctx, data.places);
+  // Le catalogue du séjour peut arriver juste après l'ouverture : on le prend tant que rien n'est répondu.
+  const [history, setHistory] = useState<{ placeId: string; action: Action }[]>([]);
+  const [drawn, setDrawn] = useState(candidates.length);
+  if (history.length === 0 && drawn !== candidates.length) setDrawn(candidates.length);
   const deck = useMemo(
     () =>
-      swipeDeck(rankPlaces(data.places, { profiles: data.profiles }), {
+      swipeDeck(swipePool(candidates, { themes, profiles: data.profiles, center, wide }), {
         wishedIds: [...(data.myRow?.wishes ?? []), ...(data.myRow?.maybes ?? [])].map((wish) => wish.placeId),
         skippedIds: skipped ?? [],
         hasPhoto: (entry) => !!knownPlacePhoto(entry.place),
+        // `undefined` : photo jamais demandée (elle se charge avec la carte) ; sélection de l'app : l'icône suffit.
+        canShow: (entry) => entry.place.source === 'catalog' || knownPlacePhoto(entry.place) === undefined,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [round],
+    [round, wide, drawn],
   );
   const [index, setIndex] = useState(0);
-  const [history, setHistory] = useState<{ placeId: string; action: Action }[]>([]);
   const current: RankedPlace | undefined = deck[index];
   const next = deck[index + 1];
 
   // La photo suivante se charge pendant qu'on regarde celle-ci.
   useEffect(() => {
-    const url = next ? knownPlacePhoto(next.place)?.url : undefined;
-    if (url) void Image.prefetch(url).catch(() => undefined);
+    if (!next) return;
+    void loadPlacePhoto(next.place).then((found) => (found ? Image.prefetch(found.url) : undefined)).catch(() => undefined);
   }, [next]);
+  const photo = usePlacePhoto(current?.place ?? null);
 
   const [pan] = useState(() => new Animated.ValueXY());
   // Verrou pendant qu'une carte s'envole.
@@ -148,6 +166,12 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
     setRound((value) => value + 1);
   };
 
+  const widen = () => {
+    setHistory([]);
+    setIndex(0);
+    setWide(true);
+  };
+
   const likedIds = history.filter((item) => item.action === 'like' || item.action === 'must').map((item) => item.placeId);
   const mustCount = history.filter((item) => item.action === 'must').length;
   const maybeCount = history.filter((item) => item.action === 'maybe').length;
@@ -176,13 +200,17 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
         names: others.filter((profile) => profile.wishes.some((wish) => wish.placeId === entry.place.id)).map((profile) => usersById[profile.userId]?.name ?? '?'),
       }))
       .filter((item) => item.names.length > 0);
+    const nothing = candidates.length === 0;
+    const more = !wide && !nothing && themes.length > 0;
+    // Aucun lieu connu pour ces thèmes ici : on le dit (ce n'est pas « déjà tout vu »).
+    const noMatch = more && deck.length === 0 && swipePool(candidates, { themes, profiles: data.profiles, center }).length === 0;
     return (
       <Screen scroll header={header} testID="swipe-screen">
         <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
           <EmptyState
             icon={likedIds.length > 0 ? 'heart' : 'checkmark-circle-outline'}
-            title={deck.length === 0 ? t('discover.swipe.emptyTitle') : t('discover.swipe.doneTitle')}
-            message={deck.length === 0 ? t('discover.swipe.emptyHint') : likedIds.length === 0 ? t('discover.swipe.doneNone') : tn('discover.swipe.doneLiked', likedIds.length)}
+            title={nothing ? t('discover.swipe.noneTitle') : noMatch ? t('discover.swipe.noMatchTitle') : deck.length === 0 ? t('discover.swipe.emptyTitle') : t('discover.swipe.doneTitle')}
+            message={nothing ? t('discover.swipe.noneHint') : noMatch ? t('discover.swipe.noMatchHint') : deck.length === 0 ? t(more ? 'discover.swipe.themesDone' : 'discover.swipe.emptyHint') : likedIds.length === 0 ? t('discover.swipe.doneNone') : tn('discover.swipe.doneLiked', likedIds.length)}
             testID="swipe-done"
           />
           {mustCount + maybeCount > 0 ? (
@@ -208,10 +236,19 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
               </View>
             </Card>
           ) : null}
-          <Text variant="footnote" tone="secondary" align="center">
-            {t('discover.swipe.privacy')}
-          </Text>
-          <Button title={t('discover.swipe.seeWishes')} icon="heart-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine`)} testID="swipe-see-wishes" />
+          {nothing ? (
+            <>
+              <Button title={t('discover.swipe.explore')} icon="compass-outline" onPress={() => router.navigate(`/trip/${tripId}/discover`)} testID="swipe-explore" />
+              <Button title={t('discover.swipe.writeWish')} variant="tonal" icon="create-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine&add=1`)} testID="swipe-write" />
+            </>
+          ) : (
+            <Text variant="footnote" tone="secondary" align="center">
+              {t('discover.swipe.privacy')}
+            </Text>
+          )}
+          {more ? <Button title={t('discover.swipe.wider')} variant={noMatch ? 'accent' : 'tonal'} icon="albums-outline" onPress={widen} testID="swipe-wider" /> : null}
+          {noMatch ? <Button title={t('discover.swipe.changeThemes')} variant="tonal" onPress={() => router.replace(themesPath(tripId))} testID="swipe-themes" /> : null}
+          {nothing || noMatch ? null : <Button title={t('discover.swipe.seeWishes')} icon="heart-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine`)} testID="swipe-see-wishes" />}
           {history.length > 0 ? (
             <Button title={t('discover.swipe.undo')} variant="ghost" icon="arrow-undo-outline" onPress={() => void undo()} testID="swipe-undo-end" />
           ) : null}
@@ -224,9 +261,9 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   }
 
   // --- Carte en cours ------------------------------------------------------------------------
-  const { place, likedBy, wishedBy, mustBy } = current;
-  const photo = knownPlacePhoto(place);
-  const facts = [kindLabel(place.kind), durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
+  const { place, likedBy, wishedBy, mustBy, distanceMeters } = current;
+  const distance = center?.kind === 'lodging' && distanceMeters !== null ? t('discover.swipe.distance', { distance: formatDistance(distanceMeters) }) : null;
+  const facts = [kindLabel(place.kind), distance, durationLabel(place.durationMin) || null, place.price !== null ? priceLabel(place.price) : null].filter(
     (part): part is string => !!part,
   );
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
@@ -239,7 +276,10 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       : likedBy.length > 0
         ? likedBy.length === peopleWithThemes && peopleWithThemes > 1
           ? t('discover.screen.matchEveryone')
-          : t('discover.screen.matchFor', { names: joinNames(likedBy.map(nameOf)) })
+          : // Seul (ou seul concerné) : tout vient de mes thèmes, inutile de l'écrire sur chaque carte.
+            likedBy.length === 1 && likedBy[0] === me.id
+            ? null
+            : t('discover.screen.matchFor', { names: joinNames(likedBy.map(nameOf)) })
         : null;
   const rotate = pan.x.interpolate({ inputRange: [-width, 0, width], outputRange: ['-10deg', '0deg', '10deg'] });
   const likeOpacity = pan.x.interpolate({ inputRange: [0, SWIPE_THRESHOLD], outputRange: [0, 1], extrapolate: 'clamp' });
@@ -280,6 +320,17 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
 
   return (
     <Screen header={header} footer={footer} padded={false} testID="swipe-screen">
+      {/* Une ligne : d'où l'on regarde, et de quoi changer ses thèmes (premier temps de l'étape). */}
+      <View style={[styles.row, styles.between, { paddingHorizontal: spacing.lg, gap: spacing.md }]}>
+        <Text variant="footnote" tone="secondary" numberOfLines={2} style={styles.flex} testID="swipe-around">
+          {center?.kind === 'lodging' ? t('discover.swipe.aroundLodging') : t('discover.swipe.aroundCenter', { place: data.placeName })}
+        </Text>
+        <PressableScale onPress={() => router.replace(themesPath(tripId))} accessibilityRole="button" style={[styles.row, styles.details]} testID="swipe-themes">
+          <Text variant="footnote" weight="semibold" tone="primary">
+            {t('discover.swipe.changeThemes')}
+          </Text>
+        </PressableScale>
+      </View>
       {/* La photo prend tout l'écran ; le nom et les infos sont posés dessus, en bas. */}
       <Animated.View
         {...responder.panHandlers}
@@ -296,7 +347,11 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             accessibilityLabel={photo.illustration ? t('discover.place.illustrationA11y', { dish: photo.illustration }) : t('discover.place.photoA11y', { name: place.name })}
             accessibilityIgnoresInvertColors
           />
-        ) : null}
+        ) : (
+          <View style={[StyleSheet.absoluteFill, styles.noPhoto]}>
+            <Icon name={KIND_ICONS[place.kind]} size={96} tone="tertiary" />
+          </View>
+        )}
         {photo?.illustration ? (
           <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
             <Text variant="caption" weight="semibold" tone="inverse">
@@ -337,7 +392,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
             {facts.join(' · ')}
           </Text>
           <View style={[styles.row, styles.between, { marginTop: spacing.xs }]}>
-            <EscaleStars place={place} />
+            <EscaleStars place={place} onMedia />
             <PressableScale
               onPress={() => router.push(placePath(tripId, place.id))}
               accessibilityRole="button"
@@ -403,6 +458,7 @@ const styles = StyleSheet.create({
   between: { justifyContent: 'space-between' },
   card: { flex: 1, overflow: 'hidden' },
   caption: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  noPhoto: { alignItems: 'center', justifyContent: 'center', paddingBottom: 120 },
   details: { minHeight: 44 },
   badge: { position: 'absolute', top: 8, left: 8, paddingVertical: 3, opacity: 0.9 },
   stamp: { position: 'absolute', top: 16, borderWidth: 2, paddingHorizontal: 12, paddingVertical: 6 },

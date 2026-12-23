@@ -56,7 +56,7 @@ export const POLICY = [
   "script-src 'self'",
   // Les styles de l'app sont posés par le code de la page elle-même.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://upload.wikimedia.org",
+  "img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org",
   "media-src 'self' data: blob:",
   "font-src 'self' data:",
   `connect-src ${connect.join(' ')}`,

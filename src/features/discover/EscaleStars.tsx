@@ -8,17 +8,19 @@ export interface EscaleStarsProps {
   place: Pick<Place, 'escaleStars' | 'source' | 'wikidata'>;
   /** Affiche aussi le libellé « Coup de cœur Escale ». */
   long?: boolean;
+  /** Posé sur une photo : la couleur des textes sur photo, lisible dans les deux thèmes. */
+  onMedia?: boolean;
 }
 
 /**
  * Note « Coup de cœur Escale » (1 à 5 étoiles, sélection de la rédaction). Un lieu d'OpenStreetMap
  * n'a pas de note : on l'écrit clairement plutôt que d'afficher des étoiles vides.
  */
-export function EscaleStars({ place, long = false }: EscaleStarsProps) {
-  const { spacing } = useTheme();
+export function EscaleStars({ place, long = false, onMedia = false }: EscaleStarsProps) {
+  const { colors, spacing } = useTheme();
   if (!place.escaleStars) {
     return (
-      <Text variant="caption" tone="tertiary" testID="place-no-rating">
+      <Text variant="caption" tone="tertiary" style={onMedia ? { color: colors.onMedia } : undefined} testID="place-no-rating">
         {t('discover.stars.osm')}
       </Text>
     );
@@ -32,7 +34,7 @@ export function EscaleStars({ place, long = false }: EscaleStarsProps) {
       accessibilityLabel={t(place.wikidata ? 'discover.stars.fameA11y' : 'discover.stars.a11y', { count })}>
       <View style={styles.row}>
         {[1, 2, 3, 4, 5].map((index) => (
-          <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" />
+          <Icon key={index} name={index <= count ? 'star' : 'star-outline'} size={13} tone="warning" color={onMedia ? colors.onMedia : undefined} />
         ))}
       </View>
       {long ? (

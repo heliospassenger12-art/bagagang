@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useSyncState } from '@/data/syncState';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { session, useSession } from '@/data/session';
 import { applyHints, type WishHint } from '@/domain/aiHints';
-import { formatDayLong, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
+import { formatDayLong, formatDayShort, formatMonthYear, formatTime, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { profilesForViewer } from '@/domain/interests';
@@ -25,10 +26,11 @@ import {
 import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
-import { discoverPath } from '@/features/discover/discoverDisplay';
+import { discoverPath, themesPath } from '@/features/discover/discoverDisplay';
 import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
+import { capitalize, planEventPath } from '@/features/planning/planDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
@@ -42,12 +44,14 @@ import {
   Button,
   Card,
   CheckCircle,
+  Chip,
   Divider,
   EmptyState,
   Icon,
   InfoButton,
   Screen,
   ScreenHeader,
+  SegmentedControl,
   SwitchRow,
   PressableScale,
   Text,
@@ -56,6 +60,7 @@ import {
   type IconName,
 } from '@/ui';
 
+import { DayAgenda, type AgendaBlock } from './DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
@@ -71,6 +76,7 @@ const WEATHER_ICONS: Record<WeatherKind, IconName> = {
 
 const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slot.kind === 'event' ? slot.event.key : slot.meal);
 const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slotKey(slot)}`;
+const slotTestID = (slot: DraftSlot) => `organize-slot-${slot.kind === 'meal' ? `${slot.day}-${slot.meal}` : slotKey(slot)}`;
 
 /** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
 type DayRow =
@@ -101,7 +107,8 @@ function slotTitle(slot: DraftSlot): string {
 /**
  * « Organiser » : brouillon de programme fait à partir des envies que la personne voit (les siennes
  * et celles partagées), de la météo et du planning. Rien n'est écrit tant qu'on ne touche pas
- * « Ajouter au planning ».
+ * « Ajouter au planning ». Deux vues au choix, retenue sur ce téléphone : « Agenda » (une journée de 6 h à minuit,
+ * par défaut) et « Liste » (toutes les journées à la suite). Mêmes données, mêmes gestes.
  */
 export function OrganizeScreen() {
   const ctx = useTripContext();
@@ -262,6 +269,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   // `null` : pas encore touché ; « pour le groupe » d'office seulement si tout ce qui est coché l'est déjà.
   const [forGroupChoice, setForGroupChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
+  const view = useSession((state) => state.organizeView ?? 'agenda');
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
 
   const isChecked = (slot: DraftSlot) => (isEmptyMeal(slot) ? checkedMeals.has(slotId(slot)) : !unchecked.has(slotId(slot)));
   const checkedSlots = useMemo(
@@ -354,8 +363,172 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     );
   }
 
+  const listDay = (day: DraftDay) => (
+    <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
+      <DayHeading day={day} sea={seaDays.get(day.day)} />
+      <Card padding="none">
+        {dayRows(day).map((row, index) => (
+          <View key={row.free ? `free-${row.free.moment}` : row.planned ? `planned-${row.planned.id}` : slotId(row.slot)}>
+            {index > 0 ? <Divider inset={spacing.lg} /> : null}
+            {row.free ? (
+              <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
+            ) : row.planned ? (
+              <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} timezone={trip.timezone} />
+            ) : (
+              <SlotRow
+                mealNote={mealNote}
+                slot={row.slot}
+                timezone={trip.timezone}
+                checked={isChecked(row.slot)}
+                onToggle={(next) => toggle(row.slot, next)}
+                onFindFood={() => router.dismissTo(discoverPath(tripId))}
+                onOpenEvent={(url) => void openLink(url)}
+              />
+            )}
+          </View>
+        ))}
+      </Card>
+    </View>
+  );
+
+  /** Les blocs d'une journée pour l'agenda : mêmes lignes et mêmes gestes que la liste. */
+  const blocksOf = (day: DraftDay): AgendaBlock[] =>
+    dayRows(day).map((row): AgendaBlock => {
+      const span = row.free ?? row.planned ?? row.slot;
+      const time = `${formatTime(span.startsAt, trip.timezone)} – ${formatTime(span.endsAt, trip.timezone)}`;
+      const base = { startsAt: span.startsAt, endsAt: span.endsAt, time };
+      if (row.free) {
+        const title = t(`wishes.organizeScreen.free.${row.free.moment}`);
+        return {
+          ...base,
+          key: `free-${row.free.moment}`,
+          title,
+          icon: 'add',
+          tone: 'neutral',
+          empty: true,
+          action: t('wishes.organizeScreen.choose'),
+          onPress: () => chooseFor(day.day, row.free),
+          accessibilityLabel: t('wishes.organizeScreen.freeA11y', { title, time }),
+          testID: `organize-free-${day.day}-${row.free.moment}`,
+        };
+      }
+      if (row.planned) {
+        const { id } = row.planned;
+        const title = titleById.get(id) ?? '';
+        return {
+          ...base,
+          key: `planned-${id}`,
+          title,
+          icon: 'calendar',
+          tone: 'success',
+          onPress: () => router.push(planEventPath(tripId, id)),
+          accessibilityLabel: t('wishes.organizeScreen.plannedA11y', { time, title }),
+          testID: `organize-planned-${id}`,
+        };
+      }
+      const { slot } = row;
+      const title = slotTitle(slot);
+      const checked = isChecked(slot);
+      return {
+        ...base,
+        key: slotId(slot),
+        title,
+        icon: 'checkmark-circle',
+        tone: slot.kind === 'meal' ? 'warning' : slot.kind === 'event' ? 'accent' : 'primary',
+        checked,
+        onPress: () => {
+          haptics.selection();
+          toggle(slot, !checked);
+        },
+        accessibilityLabel: t('wishes.organizeScreen.slotA11y', { time, title }),
+        testID: slotTestID(slot),
+        extra:
+          slot.kind === 'event'
+            ? { label: t('wishes.events.open'), accessibilityLabel: t('wishes.events.openA11y', { title }), onPress: () => void openLink(slot.event.url), testID: `organize-slot-open-${slot.event.key}` }
+            : slot.kind === 'meal' && !slot.wish
+              ? { label: t('wishes.organizeScreen.findPlace'), onPress: () => router.dismissTo(discoverPath(tripId)), testID: `organize-food-${slot.day}-${slot.meal}` }
+              : undefined,
+      };
+    });
+
+  const shownDay = draft?.days.find((day) => day.day === pickedDay) ?? draft?.days[0];
+  const agenda = shownDay ? (
+    <View style={{ gap: spacing.sm }} testID={`organize-day-${shownDay.day}`}>
+      {days.length > 1 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ gap: spacing.sm, paddingHorizontal: spacing.lg }} accessibilityRole="tablist" testID="organize-days">
+          {days.map((day) => (
+            <Chip
+              key={day}
+              label={capitalize(formatDayShort(day))}
+              selected={day === shownDay.day}
+              onPress={() => setPickedDay(day)}
+              accessibilityLabel={formatDayLong(day)}
+              testID={`organize-tab-${day}`}
+            />
+          ))}
+        </ScrollView>
+      ) : null}
+      <DayHeading day={shownDay} sea={seaDays.get(shownDay.day)} />
+      <Text variant="footnote" tone="secondary">
+        {t('wishes.organizeScreen.agendaHint')}
+      </Text>
+      <DayAgenda day={shownDay.day} today={today} timezone={trip.timezone} blocks={blocksOf(shownDay)} testID="organize-agenda" />
+    </View>
+  ) : null;
+
+  const extras = (
+    <>
+      {aiAvailable ? (
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          {hints ? (
+            <View testID="organize-ai-done">
+              <Badge text={t('wishes.organizeScreen.aiDone')} tone="primary" />
+            </View>
+          ) : (
+            <Button
+              title={aiBusy ? t('wishes.organizeScreen.aiBusy') : t('wishes.organizeScreen.ai')}
+              icon="sparkles-outline"
+              variant="secondary"
+              size="sm"
+              accessibilityLabel={t('wishes.organizeScreen.aiA11y')}
+              onPress={() => void askAi()}
+              disabled={aiBusy}
+              testID="organize-ai"
+            />
+          )}
+          <InfoButton title={t('wishes.organizeScreen.aiInfoTitle')} lines={[t('wishes.organizeScreen.aiInfo')]} testID="organize-ai-info" />
+        </View>
+      ) : null}
+
+      <LocalEventsSection
+        available={aiAvailable}
+        events={localEvents}
+        busy={eventsBusy}
+        chosen={chosenEvents}
+        matches={eventMatches}
+        onFind={() => void findEvents()}
+        onToggle={toggleEvent}
+        onOpen={(event) => void openLink(event.url)}
+        onSearchWeb={() => void openLink(eventsSearchUrl(focus, formatMonthYear(days[0])))}
+      />
+    </>
+  );
+
+  // Sans envie et sans rien de coché, pas de bouton « Ajouter 0 créneau » : l'écran invite à choisir.
+  const footer =
+    !draft || (wishes.length === 0 && checkedSlots.length === 0) ? undefined : (
+      <Button
+        title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
+        icon="calendar"
+        onPress={() => void save()}
+        disabled={saving || checkedSlots.length === 0}
+        fullWidth
+        testID="organize-add"
+      />
+    );
+
   return (
-    <Screen scroll header={header} testID="organize-screen">
+    <Screen scroll header={header} footer={footer} testID="organize-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         {!draft ? (
           <View style={[styles.row, { gap: spacing.sm, padding: spacing.lg }]} testID="organize-loading">
@@ -375,9 +548,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 <View style={[styles.row, styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
                   <Button
                     title={t('wishes.organizeScreen.openWishes')}
-                    icon="bulb-outline"
+                    icon="heart-outline"
                     size="sm"
-                    onPress={() => router.dismissTo(`/trip/${tripId}/wishes?show=mine`)}
+                    onPress={() => router.push(themesPath(tripId))}
                     testID="organize-open-wishes"
                   />
                   <Button
@@ -397,39 +570,18 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               </Text>
             ) : null}
 
-            {aiAvailable ? (
-              <View style={[styles.row, { gap: spacing.sm }]}>
-                {hints ? (
-                  <View testID="organize-ai-done">
-                    <Badge text={t('wishes.organizeScreen.aiDone')} tone="primary" />
-                  </View>
-                ) : (
-                  <Button
-                    title={aiBusy ? t('wishes.organizeScreen.aiBusy') : t('wishes.organizeScreen.ai')}
-                    icon="sparkles-outline"
-                    variant="secondary"
-                    size="sm"
-                    accessibilityLabel={t('wishes.organizeScreen.aiA11y')}
-                    onPress={() => void askAi()}
-                    disabled={aiBusy}
-                    testID="organize-ai"
-                  />
-                )}
-                <InfoButton title={t('wishes.organizeScreen.aiInfoTitle')} lines={[t('wishes.organizeScreen.aiInfo')]} testID="organize-ai-info" />
-              </View>
-            ) : null}
-
-            <LocalEventsSection
-              available={aiAvailable}
-              events={localEvents}
-              busy={eventsBusy}
-              chosen={chosenEvents}
-              matches={eventMatches}
-              onFind={() => void findEvents()}
-              onToggle={toggleEvent}
-              onOpen={(event) => void openLink(event.url)}
-              onSearchWeb={() => void openLink(eventsSearchUrl(focus, formatMonthYear(days[0])))}
+            <SegmentedControl
+              options={[
+                { value: 'agenda', label: t('wishes.organizeScreen.agenda'), icon: 'calendar-outline' },
+                { value: 'list', label: t('wishes.organizeScreen.list'), icon: 'list-outline' },
+              ]}
+              value={view}
+              onChange={(next) => session.set({ organizeView: next })}
+              accessibilityLabel={t('wishes.organizeScreen.viewA11y')}
+              testID="organize-view"
             />
+
+            {view === 'agenda' ? agenda : extras}
 
             {draft.clashes.length > 0 ? (
               <Card testID="organize-clashes">
@@ -441,39 +593,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               </Card>
             ) : null}
 
-            {draft.days.map((day) => (
-              <View key={day.day} style={{ gap: spacing.sm }} testID={`organize-day-${day.day}`}>
-                <View style={[styles.row, styles.between]}>
-                  <Text variant="headline" accessibilityRole="header" style={styles.flex}>
-                    {formatDayLong(day.day)}
-                  </Text>
-                  {day.weather ? <WeatherPill weather={day.weather} /> : null}
-                </View>
-                {seaDays.get(day.day) ? <SeaPill sea={seaDays.get(day.day) as DaySea} /> : null}
-                <Card padding="none">
-                  {dayRows(day).map((row, index) => (
-                    <View key={row.free ? `free-${row.free.moment}` : row.planned ? `planned-${row.planned.id}` : slotId(row.slot)}>
-                      {index > 0 ? <Divider inset={spacing.lg} /> : null}
-                      {row.free ? (
-                        <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
-                      ) : row.planned ? (
-                        <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} timezone={trip.timezone} />
-                      ) : (
-                        <SlotRow
-                          mealNote={mealNote}
-                          slot={row.slot}
-                          timezone={trip.timezone}
-                          checked={isChecked(row.slot)}
-                          onToggle={(next) => toggle(row.slot, next)}
-                          onFindFood={() => router.dismissTo(discoverPath(tripId))}
-                          onOpenEvent={(url) => void openLink(url)}
-                        />
-                      )}
-                    </View>
-                  ))}
-                </Card>
-              </View>
-            ))}
+            {/* Agenda : la journée d'abord, les coups de main ensuite. Liste : l'affichage d'origine, dans l'ordre. */}
+            {view === 'agenda' ? null : draft.days.map(listDay)}
+            {view === 'agenda' ? extras : null}
 
             {draft.leftOver.length > 0 ? (
               <Card testID="organize-leftover">
@@ -495,22 +617,25 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 testID="organize-for-group"
               />
             </Card>
-
-            {/* Sans envie et sans rien de coché, pas de bouton « Ajouter 0 créneau » : l'écran invite à choisir. */}
-            {wishes.length === 0 && checkedSlots.length === 0 ? null : (
-              <Button
-                title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
-                icon="calendar"
-                onPress={() => void save()}
-                disabled={saving || checkedSlots.length === 0}
-                fullWidth
-                testID="organize-add"
-              />
-            )}
           </>
         )}
       </View>
     </Screen>
+  );
+}
+
+/** Titre d'une journée, avec sa météo (et la mer) : le même en agenda et en liste. */
+function DayHeading({ day, sea }: { day: DraftDay; sea?: DaySea }) {
+  return (
+    <>
+      <View style={[styles.row, styles.between]}>
+        <Text variant="headline" accessibilityRole="header" style={styles.flex}>
+          {formatDayLong(day.day)}
+        </Text>
+        {day.weather ? <WeatherPill weather={day.weather} /> : null}
+      </View>
+      {sea ? <SeaPill sea={sea} /> : null}
+    </>
   );
 }
 
@@ -591,7 +716,7 @@ function SlotRow({
         checked={checked}
         onToggle={onToggle}
         accessibilityLabel={t('wishes.organizeScreen.slotA11y', { time, title })}
-        testID={`organize-slot-${slot.kind === 'meal' ? `${slot.day}-${slot.meal}` : slotKey(slot)}`}
+        testID={slotTestID(slot)}
       />
       <View style={[styles.flex, { gap: 2 }]}>
         <Text variant="footnote" tone="secondary">

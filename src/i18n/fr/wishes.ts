@@ -1,10 +1,12 @@
 /** « Envies » (boîte à envies du groupe) et « Organiser » (brouillon de programme avec la météo). */
 export const wishes = {
   title: 'Envies',
-  info: 'Chacun écrit ses envies en vrac, une par ligne. Touchez « Moi aussi » sur l’envie d’un autre pour voter. Ensuite, « Organiser » propose un programme jour par jour selon les votes et la météo. Rien n’entre au planning sans votre accord.',
+  info: 'Tout ce qui vous a plu. Touchez « Moi aussi » sur l’envie d’un autre pour voter. La « Proposition de séjour », dans Programme, part de cette liste.',
   addLabel: 'Vos envies',
-  addPlaceholder: 'Une envie par ligne\nex. Concert, Fruits de mer, Plage',
+  addPlaceholder: 'Une par ligne : fruits de mer, plage…',
   add: 'Ajouter',
+  addByHand: 'Ajouter une envie à la main',
+  swipe: 'Choisir mes envies',
   added: {
     one: '{count} envie ajoutée',
     other: '{count} envies ajoutées',
@@ -44,11 +46,13 @@ export const wishes = {
   privateHint: 'Le groupe ne les voit pas et elles ne comptent pas dans les votes.',
   share: 'Partager au groupe',
   shared: 'Envies partagées avec le groupe',
-  organize: 'Proposition de séjour',
-  organizeA11y: 'Organiser le séjour : proposer un programme jour par jour',
   organizeScreen: {
     title: 'Proposition de séjour',
     info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au planning (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au planning.',
+    agenda: 'Agenda',
+    list: 'Liste',
+    viewA11y: 'Façon d’afficher la proposition',
+    agendaHint: 'Touchez une proposition pour la garder ou l’enlever.',
     loading: 'Météo en cours…',
     weatherForecast: 'prévision',
     weatherLastYear: 'l’an dernier',
@@ -60,7 +64,7 @@ export const wishes = {
     offlineWeather: 'Une partie de la météo n’a pas pu être lue.',
     noDays: 'Le voyage est terminé : plus rien à organiser.',
     noWishes: 'Ajoutez d’abord quelques envies.',
-    openWishes: 'Noter des envies',
+    openWishes: 'Choisir mes envies',
     openIdeas: 'Voir les idées',
     lunch: 'Déjeuner',
     dinner: 'Dîner',
@@ -74,7 +78,7 @@ export const wishes = {
     planned: 'Au programme',
     plannedA11y: '{time} : {title}, déjà au programme',
     emptyTitle: 'Un séjour à compléter',
-    emptyBody: 'Notez vos envies ou choisissez des idées. Une case peut rester libre.',
+    emptyBody: 'Choisissez ce qui vous tente. Une case peut rester libre.',
     findPlace: 'Trouver où manger',
     reason: {
       niceWeather: 'Beau temps',

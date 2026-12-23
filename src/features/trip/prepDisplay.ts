@@ -1,7 +1,8 @@
-import { PREP_STEPS, type PrepProgress, type PrepStep } from '@/domain/prepThread';
+import { PREP_STEPS, type PrepMissing, type PrepProgress, type PrepStep } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
-import { wishesNextPath } from '@/features/discover/discoverDisplay';
-import { t } from '@/i18n';
+import { swipePath, themesPath } from '@/features/discover/discoverDisplay';
+import { planEventPath } from '@/features/planning/planDisplay';
+import { t, tn } from '@/i18n';
 import { brand, type IconName } from '@/ui';
 
 /** Chaque icône existe en version pleine et en contour (`-outline`). */
@@ -27,21 +28,14 @@ export function joinSteps(steps: readonly PrepStep[]): string {
   return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')}${t('trip.prep.and')}${names[names.length - 1].toLocaleLowerCase('fr')}`;
 }
 
-export interface WishesStart {
-  /** Des thèmes sont déjà choisis (pour ce voyage ou dans sa fiche). */
-  hasThemes: boolean;
-  /** Il y a des lieux en photo à proposer (« Ça vous tente ? »). */
-  hasIdeas: boolean;
-}
-
 /** Écran EXISTANT où l'étape se fait. Envies : les thèmes d'abord, puis les idées à glisser. */
-export function prepActionPath(step: PrepStep, tripId: ID, { hasThemes, hasIdeas }: WishesStart): string {
+export function prepActionPath(step: PrepStep, tripId: ID): string {
   const base = `/trip/${tripId}`;
   switch (step) {
     case 'gang':
       return `${base}/invite`;
     case 'wishes':
-      return hasThemes ? wishesNextPath(tripId, hasIdeas) : `${base}/discover/interests?then=ideas`;
+      return themesPath(tripId);
     case 'program':
       return `${base}/wishes/organize`;
     case 'lodging':
@@ -51,6 +45,28 @@ export function prepActionPath(step: PrepStep, tripId: ID, { hasThemes, hasIdeas
     case 'bags':
       return `${base}/list/new`;
   }
+}
+
+/** Écran où FINIR une étape commencée : là où se trouve ce qui manque. */
+export function prepFinishPath(step: PrepStep, tripId: ID, missing: PrepMissing): string {
+  const base = `/trip/${tripId}`;
+  if (step === 'bags') return `${base}/lists`;
+  if (step === 'tickets') return `${base}/tickets/new`;
+  if (step === 'wishes') return swipePath(tripId);
+  if (step === 'lodging' && missing.lodging?.eventId) return planEventPath(tripId, missing.lodging.eventId);
+  return prepActionPath(step, tripId);
+}
+
+/** « Il manque le point sur la carte. » : une ligne, sans reproche. */
+export function prepMissingLine(step: PrepStep, missing: PrepMissing): string {
+  if (step === 'bags' && missing.bags) return missing.bags.left > 0 ? tn('trip.prep.missing.bags', missing.bags.left) : t('trip.prep.missing.bagsEmpty');
+  if (step === 'tickets' && missing.tickets) return t('trip.prep.missing.tickets', { title: missing.tickets.title });
+  if (step === 'lodging' && missing.lodging) {
+    const parts = missing.lodging.parts.map((part) => t(`trip.prep.missing.${part}`));
+    const last = parts.pop() ?? '';
+    return t('trip.prep.missing.lodging', { what: parts.length > 0 ? `${parts.join(', ')}${t('trip.prep.and')}${last}` : last });
+  }
+  return step === 'wishes' ? t('trip.prep.missing.wishes') : '';
 }
 
 /** Écran où revoir une étape déjà faite. */

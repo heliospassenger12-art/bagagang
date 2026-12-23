@@ -136,9 +136,18 @@ export const itinerary = {
     confirm: 'Utiliser ce point',
     offlineNote:
       'Sans réseau, le fond de carte peut manquer : utilisez votre position ou saisissez les coordonnées. Les rues déjà vues avec du réseau peuvent encore s’afficher.',
-    webTitle: 'Carte disponible sur le téléphone',
-    webMessage:
-      'Dans un navigateur, la carte interactive n’existe pas. Fermez cette fenêtre et utilisez « Saisir des coordonnées » : vous pouvez y coller un lien Plans ou Google Maps.',
+    webInstructions: 'Faites glisser la carte, zoomez, puis touchez l’endroit exact.',
+    webInstructionsFor: 'Retrouvez « {place} » : faites glisser la carte, zoomez, puis touchez l’endroit exact.',
+    webChosen: 'Repère posé. Touchez ailleurs pour le déplacer.',
+    webMapLabel: 'Carte. Touchez pour poser l’épingle, faites glisser pour vous déplacer.',
+    webPrivacy: 'OpenStreetMap reçoit seulement le quartier affiché, jamais l’adresse ni le point choisi.',
+    myPosition: 'Ma position',
+    typeInstead: 'Coordonnées GPS',
+    zoomIn: 'Agrandir la carte',
+    zoomOut: 'Réduire la carte',
+    credit: '© OpenStreetMap',
+    failedTitle: 'La carte ne répond pas',
+    failedHint: 'Vérifiez le réseau, puis réessayez. Sinon, utilisez votre position ou vos coordonnées GPS, juste en dessous.',
     searching: 'Recherche de « {place} » pour centrer la carte…',
   },
   coordinates: {
@@ -175,9 +184,6 @@ export const itinerary = {
     disabled:
       'Le service de localisation du téléphone est coupé (Réglages → Confidentialité et sécurité → Service de localisation).',
     unavailable: 'Position introuvable pour l’instant. Réessayez dehors, ou placez le point sur la carte.',
-    webPosition: 'La position actuelle n’est disponible que sur le téléphone.',
-    webSearch:
-      'La recherche d’adresse n’est disponible que sur le téléphone. Ici, saisissez des coordonnées ou collez un lien de carte.',
     needPlace: 'Écrivez d’abord le lieu (adresse ou nom), puis relancez la recherche.',
     offlineSearch: 'Hors ligne : la recherche d’adresse a besoin de réseau. Vous pouvez saisir des coordonnées.',
     notFound: 'Adresse introuvable : « {place} ». Précisez la ville, ou placez le point sur la carte.',

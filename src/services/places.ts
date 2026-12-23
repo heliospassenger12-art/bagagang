@@ -17,10 +17,10 @@ import { Linking, Platform } from 'react-native';
 import { toGeoPoint, type GeoPoint } from '@/domain/itinerary';
 
 /**
- * Faux dans un navigateur : ni position du téléphone, ni recherche d'adresse. Les écrans s'en
- * servent pour expliquer quoi faire à la place (saisir des coordonnées).
+ * Faux dans un navigateur : pas de recherche d'adresse (aucun service n'est choisi, voir CLAUDE.md). Les
+ * écrans ne la proposent pas ; la position actuelle, elle, existe (celle du navigateur, avec son autorisation).
  */
-export const DEVICE_PLACES_AVAILABLE = Platform.OS !== 'web';
+export const ADDRESS_SEARCH_AVAILABLE = Platform.OS !== 'web';
 
 export type CurrentPositionResult =
   | { status: 'ok'; point: GeoPoint; /** Précision annoncée par le téléphone, en mètres. */ accuracyMeters: number | null }
@@ -28,7 +28,7 @@ export type CurrentPositionResult =
   | { status: 'denied'; canAskAgain: boolean }
   /** Le service de localisation du téléphone est coupé. */
   | { status: 'disabled' }
-  /** Navigateur, position introuvable à temps, ou erreur du téléphone. */
+  /** Position introuvable à temps, ou erreur du téléphone. */
   | { status: 'unavailable' };
 
 /** Au-delà, on arrête d'attendre : en intérieur le GPS peut chercher très longtemps. */
@@ -62,12 +62,29 @@ function pointFrom(position: Location.LocationObject | null): { point: GeoPoint;
   return { point, accuracyMeters: typeof accuracy === 'number' && Number.isFinite(accuracy) ? Math.round(accuracy) : null };
 }
 
+/** Position donnée par le navigateur (Safari demande lui-même l'autorisation). */
+function browserPosition(): Promise<CurrentPositionResult> {
+  const geolocation = typeof navigator === 'undefined' ? undefined : navigator.geolocation;
+  if (!geolocation) return Promise.resolve({ status: 'unavailable' });
+  return new Promise((resolve) => {
+    geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const point = toGeoPoint(coords.latitude, coords.longitude);
+        resolve(point ? { status: 'ok', point, accuracyMeters: Number.isFinite(coords.accuracy) ? Math.round(coords.accuracy) : null } : { status: 'unavailable' });
+      },
+      // 1 : refusée (par la personne, ou par les réglages de Safari).
+      (error) => resolve(error.code === 1 ? { status: 'denied', canAskAgain: true } : { status: 'unavailable' }),
+      { enableHighAccuracy: true, timeout: POSITION_TIMEOUT_MS, maximumAge: 60_000 },
+    );
+  });
+}
+
 /**
  * Position actuelle du téléphone. Demande l'autorisation la première fois (« pendant l'utilisation »).
  * Ne lève jamais d'erreur : voir `CurrentPositionResult`.
  */
 export async function getCurrentPosition(): Promise<CurrentPositionResult> {
-  if (Platform.OS === 'web') return { status: 'unavailable' };
+  if (Platform.OS === 'web') return browserPosition();
   try {
     const permission = await Location.requestForegroundPermissionsAsync();
     if (!permission.granted) return { status: 'denied', canAskAgain: permission.canAskAgain !== false };

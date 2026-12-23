@@ -14,6 +14,8 @@ import type { RouteMarker, RouteSegment } from './routeModel';
 export interface GpsPointSectionProps {
   /** Transport (vol, train…) : un point de départ ET un point d'arrivée. */
   transport: boolean;
+  /** Hébergement : le point sert aussi à proposer des idées autour. */
+  stay?: boolean;
   start: GeoPoint | null;
   end: GeoPoint | null;
   onStartChange: (point: GeoPoint | null, source: PointSource) => void;
@@ -32,6 +34,7 @@ export interface GpsPointSectionProps {
  */
 export function GpsPointSection({
   transport,
+  stay = false,
   start,
   end,
   onStartChange,
@@ -120,7 +123,7 @@ export function GpsPointSection({
         ) : null}
       </Card>
       <Text variant="footnote" tone="secondary">
-        {transport ? t('planning.gps.hintTransport') : t('planning.gps.hint')}
+        {transport ? t('planning.gps.hintTransport') : stay ? t('planning.gps.hintStay') : t('planning.gps.hint')}
       </Text>
     </View>
   );

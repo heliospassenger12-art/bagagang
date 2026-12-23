@@ -4,8 +4,9 @@ import { FlatList, Linking, Platform, Pressable, StyleSheet, View } from 'react-
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { deviceTimeZone, formatRelativeDay } from '@/domain/dates';
+import { deviceTimeZone, formatRelativeDay, todayISO } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
+import { draftDays } from '@/domain/programDraft';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
 import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip';
@@ -14,7 +15,7 @@ import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
-import { ActionSheet, type ActionSheetAction, Button, EmptyState, Fab, Icon, IconButton, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { ActionSheet, type ActionSheetAction, EmptyState, Fab, Icon, IconButton, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { AttendeesLine } from './AttendeesLine';
 import { NotificationCard } from './NotificationCard';
@@ -22,6 +23,7 @@ import { capitalize, planEventPath, planningPath } from './planDisplay';
 import { PlanEventCard } from './PlanEventCard';
 import { buildTimeline, timelineRows, type TimelineRow } from './planModel';
 import { ProgramFilterBar } from './ProgramFilterBar';
+import { ProgramShortcuts } from './ProgramShortcuts';
 import { programLabel, useSubgroups } from './subgroupDisplay';
 import { SubgroupsSheet } from './SubgroupsSheet';
 import { useNotificationPermission } from './useNotificationPermission';
@@ -186,6 +188,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
     return <View style={{ marginBottom: spacing.sm }}>{card(item.event, false)}</View>;
   };
 
+  // Il reste des jours à organiser (même règle que la proposition).
+  const canPropose = draftDays(trip.startDate, trip.endDate, todayISO(now, trip.timezone)).length > 0;
   const openNew = () => router.push(`${planningPath(tripId)}/new`);
 
   return (
@@ -240,6 +244,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
                 onOpenSettings={openSettings}
               />
             ) : null}
+            {visible.length > 0 ? <ProgramShortcuts tripId={tripId} propose={canPropose} /> : null}
             {visible.length > 0 && shown.length === 0 ? (
               <Text variant="subhead" tone="secondary" style={{ marginTop: spacing.lg }} testID="planning-program-empty">
                 {program.kind === 'mine'
@@ -265,14 +270,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
               onAction={openNew}
               testID="planning-empty"
             />
-            {/* Rien de prévu : BagaGang propose un séjour à compléter (envies de chacun, cases vides). */}
-            <Button
-              title={t('planning.list.propose')}
-              variant="ghost"
-              icon="sparkles-outline"
-              onPress={() => router.push(`/trip/${tripId}/wishes/organize`)}
-              testID="planning-propose"
-            />
+            <ProgramShortcuts tripId={tripId} propose={canPropose} />
           </View>
           )
         }

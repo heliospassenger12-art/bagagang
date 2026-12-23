@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
-import { prepCounts, prepKey, prepProgress, type PrepStep } from '@/domain/prepThread';
+import { prepCounts, prepKey, prepMissing, prepProgress, type PrepStep } from '@/domain/prepThread';
 
 const NO_STEPS: PrepStep[] = [];
 
@@ -15,10 +15,11 @@ export function usePrepProgress({ trip, tripId, me }: TripContext) {
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
   const checklists = useRows('checklists', (row) => row.tripId === tripId, [tripId]);
-  const counts = useMemo(
-    () => prepCounts({ trip, userId: me.id, interests, events, tickets, checklists }),
-    [trip, me.id, interests, events, tickets, checklists],
-  );
-  const progress = useMemo(() => prepProgress(counts, skipped), [counts, skipped]);
-  return { counts, progress, memory };
+  const checklistItems = useRows('checklistItems', (row) => row.tripId === tripId, [tripId]);
+  const { counts, missing } = useMemo(() => {
+    const input = { trip, userId: me.id, interests, events, tickets, checklists, checklistItems };
+    return { counts: prepCounts(input), missing: prepMissing(input) };
+  }, [trip, me.id, interests, events, tickets, checklists, checklistItems]);
+  const progress = useMemo(() => prepProgress(counts, skipped, missing), [counts, skipped, missing]);
+  return { counts, missing, progress, memory };
 }

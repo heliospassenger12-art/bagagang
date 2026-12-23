@@ -9,27 +9,42 @@
  * L'ORDRE est celui choisi par le propriétaire (23/12) : gang, valises, billets, logement, envies, programme. Le
  * programme vient en dernier parce qu'il se construit à partir des envies.
  *
- * Une étape est FAITE dès que (rien de plus subtil, pour rester honnête) :
- * - Gang : on est au moins deux, participants et personnes prévues compris ;
- * - Valises : la personne voit au moins une liste de type « valise » (créée ne veut pas dire bouclée) ;
- * - Billets : elle voit au moins un billet (hors logement), ou un trajet réservé importé sans fichier (au programme
- *   avec son numéro de réservation) ;
- * - Logement : elle voit au moins un logement du voyage : « Où dormez-vous ? » (même chez des proches), réservation
- *   importée, ou billet de type hôtel ;
- * - Envies : ELLE a noté une envie (lieu aimé ou idée écrite). Des thèmes seuls ne suffisent pas (ils mènent aux
- *   idées à glisser), ni ses « pourquoi pas », ni les envies des autres ;
- * - Programme : elle voit au moins une étape au programme, hors logement et trajets réservés.
+ * Une étape est FAITE seulement quand elle est complète (retour du propriétaire, 23/12) ; entre les deux elle est
+ * COMMENCÉE, et le fil dit ce qu'il manque (`prepMissing`) :
+ * - Gang : on est au moins deux, participants et personnes prévues compris (pas d'état « commencé ») ;
+ * - Valises : commencée dès que la liste existe, faite quand toutes ses lignes sont cochées. Ce sont MES listes de
+ *   type « valise » qui comptent ; si je n'en ai pas, celles qu'on partage avec moi ;
+ * - Billets : un billet de TRANSPORT, ou un trajet au programme avec son numéro de réservation. Un vol ou un train
+ *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas ;
+ * - Logement : un hébergement avec un lieu, un point sur la carte ET un dernier jour. Un bon d'hôtel seul : commencée ;
+ * - Envies : ELLE a noté une envie (lieu aimé ou idée écrite). Ses thèmes seuls : commencée. Ni ses « pourquoi
+ *   pas », ni les envies des autres ne comptent ;
+ * - Programme : au moins une activité placée, hors logement et trajets (pas d'état « commencé »).
  */
 import { canView } from './permissions';
 import { tripHeadcount } from './plannedGuests';
-import type { Checklist, ID, PlanEvent, Ticket, Trip, TripInterests } from './types';
+import { isTransportTicket } from './tickets';
+import type { Checklist, ChecklistItem, ID, PlanEvent, PlanEventType, Ticket, Trip, TripInterests } from './types';
 
 export const PREP_STEPS = ['gang', 'bags', 'tickets', 'lodging', 'wishes', 'program'] as const;
 export type PrepStep = (typeof PREP_STEPS)[number];
-export type PrepState = 'done' | 'skipped' | 'todo';
+export type PrepState = 'done' | 'skipped' | 'started' | 'todo';
 
-/** Ce que l'on a compté pour chaque étape (sert aussi au petit texte des autocollants). */
+/** Ce qui est COMPLET pour chaque étape (sert aussi au petit texte des autocollants). */
 export type PrepCounts = Record<PrepStep, number>;
+
+export type LodgingPart = 'place' | 'point' | 'end';
+
+/** Ce qu'il manque aux étapes commencées. Une étape absente n'est pas commencée. */
+export interface PrepMissing {
+  /** Lignes pas encore cochées ; 0 : la liste est vide. */
+  bags?: { left: number };
+  /** Trajet au programme sans billet ni numéro. */
+  tickets?: { eventId: ID; title: string };
+  /** `eventId` null : on n'a que le bon de réservation (billet de type hôtel). */
+  lodging?: { eventId: ID | null; parts: LodgingPart[] };
+  wishes?: { themes: number };
+}
 
 export interface PrepInput {
   trip: Trip;
@@ -38,36 +53,81 @@ export interface PrepInput {
   events: readonly PlanEvent[];
   tickets: readonly Ticket[];
   checklists: readonly Checklist[];
+  checklistItems: readonly ChecklistItem[];
 }
 
-/** Trajet déjà réservé : il compte dans « Billets », pas dans « Programme ». */
-function isBookedTrip(event: PlanEvent): boolean {
-  if (event.ticketId) return true;
-  return event.type !== 'activity' && event.type !== 'other' && event.reference.trim() !== '';
+const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
+const isTrip = (event: PlanEvent) => TRIP_TYPES.includes(event.type);
+
+/** Ce qu'il manque à un hébergement pour être complet. */
+export function lodgingMissing(event: PlanEvent): LodgingPart[] {
+  const parts: LodgingPart[] = [];
+  if (event.location.trim() === '') parts.push('place');
+  if (typeof event.latitude !== 'number' || typeof event.longitude !== 'number') parts.push('point');
+  if (!event.endsAt) parts.push('end');
+  return parts;
 }
 
-/** Nombre d'éléments du voyage pour chaque étape. `gang` = personnes du voyage, soi compris. */
-export function prepCounts({ trip, userId, interests, events, tickets, checklists }: PrepInput): PrepCounts {
+/** Ce que la personne voit dans CE voyage, rangé par étape. */
+function gather({ trip, userId, interests, events, tickets, checklists, checklistItems }: PrepInput) {
   const visible = <T extends Parameters<typeof canView>[0] & { tripId: ID }>(rows: readonly T[]) =>
     rows.filter((row) => row.tripId === trip.id && canView(row, userId, trip));
-  const mine = interests.find((row) => row.tripId === trip.id && row.ownerId === userId);
   const seenEvents = visible(events);
   const seenTickets = visible(tickets);
-  const stays = seenEvents.filter((event) => event.type === 'lodging');
-  const others = seenEvents.filter((event) => event.type !== 'lodging');
-  const booked = others.filter(isBookedTrip);
-  // Un billet et l'événement créé avec lui ne comptent qu'une fois.
-  const stayTickets = seenTickets.filter(
-    (ticket) => ticket.type === 'hotel' && !stays.some((stay) => stay.ticketId === ticket.id || stay.id === ticket.planEventId),
-  );
+  const lists = visible(checklists).filter((list) => list.kind === 'packing');
+  const myLists = lists.filter((list) => list.ownerId === userId);
+  const bags = myLists.length > 0 ? myLists : lists;
+  const bagIds = new Set(bags.map((list) => list.id));
+  const bagItems = checklistItems.filter((item) => bagIds.has(item.checklistId));
+  const linked = new Set(seenTickets.map((ticket) => ticket.planEventId));
   return {
-    gang: tripHeadcount(trip),
-    bags: visible(checklists).filter((list) => list.kind === 'packing').length,
-    tickets: seenTickets.filter((ticket) => ticket.type !== 'hotel').length + booked.filter((event) => !event.ticketId).length,
-    lodging: stays.length + stayTickets.length,
-    wishes: mine ? mine.wishes.length + (mine.ideas ?? []).length : 0,
-    program: others.length - booked.length,
+    mine: interests.find((row) => row.tripId === trip.id && row.ownerId === userId),
+    bags,
+    bagItems,
+    bagsLeft: bagItems.filter((item) => !item.done).length,
+    stays: seenEvents.filter((event) => event.type === 'lodging'),
+    trips: seenEvents.filter(isTrip),
+    outings: seenEvents.filter((event) => event.type !== 'lodging' && !isTrip(event)),
+    tickets: seenTickets.filter(isTransportTicket),
+    hotelTickets: seenTickets.filter((ticket) => ticket.type === 'hotel'),
+    hasTicket: (event: PlanEvent) => !!event.ticketId || linked.has(event.id),
   };
+}
+
+/** Éléments complets pour chaque étape. `gang` = personnes du voyage, soi compris. */
+export function prepCounts(input: PrepInput): PrepCounts {
+  const seen = gather(input);
+  return {
+    gang: tripHeadcount(input.trip),
+    bags: seen.bagItems.length > 0 && seen.bagsLeft === 0 ? seen.bags.length : 0,
+    // Un billet et l'événement créé avec lui ne comptent qu'une fois.
+    tickets: seen.tickets.length + seen.trips.filter((event) => event.reference.trim() !== '' && !seen.hasTicket(event)).length,
+    lodging: seen.stays.filter((stay) => lodgingMissing(stay).length === 0).length,
+    wishes: seen.mine ? seen.mine.wishes.length + (seen.mine.ideas ?? []).length : 0,
+    program: seen.outings.length,
+  };
+}
+
+/** Ce qui est commencé, et ce qu'il y manque. À lire avec `prepCounts` : une étape complète n'a rien ici. */
+export function prepMissing(input: PrepInput): PrepMissing {
+  const seen = gather(input);
+  const counts = prepCounts(input);
+  const missing: PrepMissing = {};
+  if (counts.bags === 0 && seen.bags.length > 0) missing.bags = { left: seen.bagsLeft };
+  // D'abord ce qui est à moi : c'est ce que je peux compléter.
+  const mineFirst = (a: PlanEvent, b: PlanEvent) => Number(b.ownerId === input.userId) - Number(a.ownerId === input.userId);
+  if (counts.tickets === 0) {
+    const bare = seen.trips.filter((event) => event.type !== 'car' && !seen.hasTicket(event)).sort(mineFirst)[0];
+    if (bare) missing.tickets = { eventId: bare.id, title: bare.title };
+  }
+  if (counts.lodging === 0) {
+    const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a).length - lodgingMissing(b).length)[0];
+    if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best) };
+    else if (seen.hotelTickets.length > 0) missing.lodging = { eventId: null, parts: ['place', 'point'] };
+  }
+  const themes = seen.mine?.themes.length ?? 0;
+  if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };
+  return missing;
 }
 
 export function isPrepDone(step: PrepStep, counts: PrepCounts): boolean {
@@ -96,22 +156,30 @@ export interface PrepProgress {
   skipped: PrepStep[];
   /** Étapes réglées (faites ou passées) : le « 1 sur 6 ». */
   settled: number;
-  /** Première étape qui reste ; `null` quand tout est réglé. */
+  /**
+   * Première étape qui reste ; `null` quand tout est réglé. Une valise commencée passe après les autres : elle se
+   * finit la veille du départ, elle ne doit pas retenir l'avion sur place.
+   */
   current: PrepStep | null;
 }
 
-export function prepProgress(counts: PrepCounts, skipped: readonly PrepStep[]): PrepProgress {
+export function prepProgress(counts: PrepCounts, skipped: readonly PrepStep[], missing: PrepMissing = {}): PrepProgress {
   // Faite l'emporte sur passée : on peut dire « Pas besoin », puis le faire quand même.
-  const stateOf = (step: PrepStep): PrepState => (isPrepDone(step, counts) ? 'done' : skipped.includes(step) ? 'skipped' : 'todo');
+  const stateOf = (step: PrepStep): PrepState => {
+    if (isPrepDone(step, counts)) return 'done';
+    if (skipped.includes(step)) return 'skipped';
+    return step in missing ? 'started' : 'todo';
+  };
   const states = Object.fromEntries(PREP_STEPS.map((step) => [step, stateOf(step)])) as Record<PrepStep, PrepState>;
   const done = PREP_STEPS.filter((step) => states[step] === 'done');
   const passed = PREP_STEPS.filter((step) => states[step] === 'skipped');
+  const left = PREP_STEPS.filter((step) => states[step] === 'todo' || states[step] === 'started');
   return {
     states,
     done,
     skipped: passed,
     settled: done.length + passed.length,
-    current: PREP_STEPS.find((step) => states[step] === 'todo') ?? null,
+    current: left.find((step) => step !== 'bags' || states[step] === 'todo') ?? left[0] ?? null,
   };
 }
 

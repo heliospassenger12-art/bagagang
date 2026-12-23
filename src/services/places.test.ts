@@ -118,10 +118,26 @@ describe('position actuelle', () => {
     await expect(getCurrentPosition()).resolves.toEqual({ status: 'unavailable' });
   });
 
-  it('indisponible dans un navigateur, sans toucher au module natif', async () => {
-    setPlatform('web');
-    await expect(getCurrentPosition()).resolves.toEqual({ status: 'unavailable' });
-    expect(location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  describe('dans un navigateur : la position de Safari, sans toucher au module natif', () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+    const browser = (geolocation: unknown) => Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { geolocation } });
+    beforeEach(() => setPlatform('web'));
+    afterEach(() => {
+      if (before) Object.defineProperty(globalThis, 'navigator', before);
+      else Reflect.deleteProperty(globalThis, 'navigator');
+      expect(location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+    });
+
+    it('trouvée, refusée, introuvable, ou absente', async () => {
+      browser({ getCurrentPosition: (ok: (value: unknown) => void) => ok({ coords: { latitude: 48.58, longitude: 7.75, accuracy: 24.4 } }) });
+      await expect(getCurrentPosition()).resolves.toEqual({ status: 'ok', point: { latitude: 48.58, longitude: 7.75 }, accuracyMeters: 24 });
+      browser({ getCurrentPosition: (_ok: unknown, fail: (value: unknown) => void) => fail({ code: 1 }) });
+      await expect(getCurrentPosition()).resolves.toEqual({ status: 'denied', canAskAgain: true });
+      browser({ getCurrentPosition: (_ok: unknown, fail: (value: unknown) => void) => fail({ code: 3 }) });
+      await expect(getCurrentPosition()).resolves.toEqual({ status: 'unavailable' });
+      browser(undefined);
+      await expect(getCurrentPosition()).resolves.toEqual({ status: 'unavailable' });
+    });
   });
 });
 

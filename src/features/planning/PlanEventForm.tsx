@@ -286,6 +286,72 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     }
   };
 
+  // Un logement n'est complet qu'avec son dernier jour et son point : on ne les cache pas dans « Plus d'options ».
+  const stay = type === 'lodging';
+  const endField = (
+    <View style={{ gap: spacing.md }}>
+      <DateField
+        label={stay ? t('planning.form.stayEndLabel') : t('planning.form.endLabel')}
+        mode="datetime"
+        value={end}
+        onChange={(date) => {
+          setEnd(date);
+          setEndError(undefined);
+        }}
+        placeholder={t('planning.form.endPlaceholder')}
+        error={endError}
+        testID="plan-form-end"
+      />
+      {end ? (
+        <>
+          <TimeZoneField
+            label={t('planning.form.endZoneLabel')}
+            value={endTz}
+            onChange={(tz) => {
+              setEndTz(tz);
+              setEndTzTouched(true);
+              setEndError(undefined);
+            }}
+            referenceIso={pickerDateToUtc(end, endTz)}
+            tripTimezone={trip.timezone}
+            testID="plan-form-end-zone"
+          />
+          <Button
+            title={t('planning.form.endClear')}
+            icon="close"
+            variant="ghost"
+            size="sm"
+            onPress={() => {
+              setEnd(null);
+              setEndError(undefined);
+            }}
+            style={styles.start}
+            testID="plan-form-end-clear"
+          />
+        </>
+      ) : null}
+    </View>
+  );
+  const gpsField = (
+    <GpsPointSection
+      transport={transport}
+      stay={stay}
+      start={startPoint}
+      end={endPoint}
+      onStartChange={(point, source) => {
+        setStartPoint(point);
+        void fillPlace(point, source, 'start');
+      }}
+      onEndChange={(point, source) => {
+        setEndPoint(point);
+        void fillPlace(point, source, 'end');
+      }}
+      location={location}
+      endLocation={endLocation}
+      around={null}
+    />
+  );
+
   return (
     <Screen
       scroll
@@ -380,6 +446,9 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           />
         ) : null}
 
+        {stay ? gpsField : null}
+        {stay ? endField : null}
+
         {/* Le partage d'un événement existant se règle sur sa fiche (badge privé / partagé). */}
         {editing ? null : (
           <ShareCard
@@ -425,64 +494,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
             }
             testID="plan-form-start-zone"
           />
-          <View style={{ gap: spacing.md }}>
-            <DateField
-              label={t('planning.form.endLabel')}
-              mode="datetime"
-              value={end}
-              onChange={(date) => {
-                setEnd(date);
-                setEndError(undefined);
-              }}
-              placeholder={t('planning.form.endPlaceholder')}
-              error={endError}
-              testID="plan-form-end"
-            />
-            {end ? (
-              <>
-                <TimeZoneField
-                  label={t('planning.form.endZoneLabel')}
-                  value={endTz}
-                  onChange={(tz) => {
-                    setEndTz(tz);
-                    setEndTzTouched(true);
-                    setEndError(undefined);
-                  }}
-                  referenceIso={pickerDateToUtc(end, endTz)}
-                  tripTimezone={trip.timezone}
-                  testID="plan-form-end-zone"
-                />
-                <Button
-                  title={t('planning.form.endClear')}
-                  icon="close"
-                  variant="ghost"
-                  size="sm"
-                  onPress={() => {
-                    setEnd(null);
-                    setEndError(undefined);
-                  }}
-                  style={styles.start}
-                  testID="plan-form-end-clear"
-                />
-              </>
-            ) : null}
-          </View>
-          <GpsPointSection
-            transport={transport}
-            start={startPoint}
-            end={endPoint}
-            onStartChange={(point, source) => {
-              setStartPoint(point);
-              void fillPlace(point, source, 'start');
-            }}
-            onEndChange={(point, source) => {
-              setEndPoint(point);
-              void fillPlace(point, source, 'end');
-            }}
-            location={location}
-            endLocation={endLocation}
-            around={null}
-          />
+          {stay ? null : endField}
+          {stay ? null : gpsField}
 
           <TextField
             label={t('planning.form.referenceLabel')}

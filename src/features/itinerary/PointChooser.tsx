@@ -5,7 +5,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { isOfflineNow } from '@/services/network';
 import {
-  DEVICE_PLACES_AVAILABLE,
+  ADDRESS_SEARCH_AVAILABLE,
   geocodeAddress,
   getCurrentPosition,
   openAppSettings,
@@ -13,7 +13,9 @@ import {
 import { ActionSheet, confirm, useToast, type ActionSheetAction } from '@/ui';
 
 import { CoordinatesSheet } from './CoordinatesSheet';
+import { MAP_FIRST } from './PointPickerMap';
 import { PointPickerSheet } from './PointPickerSheet';
+import { useMapStart } from './useMapStart';
 
 /** D'où vient le point choisi (le formulaire s'en sert pour compléter le lieu). */
 export type PointSource = 'map' | 'position' | 'address' | 'coordinates' | 'removed';
@@ -39,6 +41,8 @@ export interface PointChooserProps {
  * Toutes les façons de donner un point GPS : placer sur la carte, position actuelle, recherche de
  * l'adresse, saisie ou collage de coordonnées, retrait. Sert au formulaire d'un événement comme
  * au bouton « Placer sur la carte » de l'itinéraire.
+ * Sur le site, sans point encore choisi, la carte s'ouvre tout de suite : la recherche d'adresse n'y existe
+ * pas, un menu ne ferait qu'ajouter un toucher.
  * Les refus (position non autorisée, pas de réseau, adresse introuvable) sont expliqués, jamais muets.
  */
 export function PointChooser({ visible, onClose, title, value, placeText, around, onChange, onBusyChange }: PointChooserProps) {
@@ -49,11 +53,16 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
   // Suite à donner une fois la carte refermée (iOS n'ouvre pas une feuille pendant qu'une autre se ferme).
   const afterPicker = useRef<(() => void) | null>(null);
 
+  // La carte ouverte sans passer par le menu (site, rien de placé).
+  const direct = MAP_FIRST && visible && !value && sheet === null;
+  const pickerOpen = sheet === 'picker' || direct;
+  const start = useMapStart(pickerOpen && !value, around);
+  const closePicker = () => {
+    setSheet(null);
+    if (direct) onClose();
+  };
+
   const locate = async () => {
-    if (!DEVICE_PLACES_AVAILABLE) {
-      toast.show(t('itinerary.point.webPosition'));
-      return;
-    }
     onBusyChange?.('locating');
     toast.show(t('itinerary.point.locating'), { icon: 'locate-outline' });
     const result = await getCurrentPosition();
@@ -90,10 +99,6 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
       toast.show(t('itinerary.point.needPlace'));
       return;
     }
-    if (!DEVICE_PLACES_AVAILABLE) {
-      toast.show(t('itinerary.point.webSearch'));
-      return;
-    }
     if (await isOfflineNow()) {
       toast.show(t('itinerary.point.offlineSearch'), { tone: 'danger', icon: 'cloud-offline-outline' });
       return;
@@ -119,13 +124,15 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
   /** Ferme la carte, puis enchaîne une fois qu'elle a disparu. */
   const leavePicker = (next: () => void) => {
     afterPicker.current = next;
-    setSheet(null);
+    closePicker();
   };
 
   const actions: ActionSheetAction[] = [
     { key: 'map', label: t('itinerary.point.onMap'), icon: 'map-outline', onPress: () => void openPicker() },
     { key: 'position', label: t('itinerary.point.myPosition'), icon: 'locate-outline', onPress: () => void locate() },
-    { key: 'address', label: t('itinerary.point.searchAddress'), icon: 'search-outline', onPress: () => void search() },
+    ...(ADDRESS_SEARCH_AVAILABLE
+      ? [{ key: 'address', label: t('itinerary.point.searchAddress'), icon: 'search-outline' as const, onPress: () => void search() }]
+      : []),
     {
       key: 'coordinates',
       label: t('itinerary.point.typeCoordinates'),
@@ -145,15 +152,16 @@ export function PointChooser({ visible, onClose, title, value, placeText, around
 
   return (
     <>
-      <ActionSheet visible={visible} onClose={onClose} title={title} actions={actions} />
+      <ActionSheet visible={visible && !(MAP_FIRST && !value)} onClose={onClose} title={title} actions={actions} />
       <PointPickerSheet
-        visible={sheet === 'picker'}
-        onClose={() => setSheet(null)}
+        visible={pickerOpen}
+        onClose={closePicker}
         title={title}
         initial={value}
-        around={around}
+        around={start}
+        placeText={placeText}
         onConfirm={(point) => {
-          setSheet(null);
+          closePicker();
           haptics.success();
           onChange(point, 'map');
         }}

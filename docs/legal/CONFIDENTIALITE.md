@@ -48,6 +48,10 @@ l'iPhone).
   vous, sauf l'adresse IP que tout téléchargement révèle. Le catalogue reste sur votre téléphone ; le
   téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ».
 - **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
+- **OpenStreetMap (carte du site)** : sur le site internet seulement, quand vous ouvrez « Placer sur la carte ». Votre
+  navigateur télécharge les images de la carte du quartier affiché (jamais plus précis qu'environ 1 km de côté).
+  L'adresse que vous avez écrite et le point que vous posez ne sont pas envoyés ; OpenStreetMap voit votre adresse IP
+  et l'adresse du site, comme pour tout téléchargement.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

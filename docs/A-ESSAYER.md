@@ -1,4 +1,4 @@
-# BagaGang — à essayer (17 décembre 2026)
+# BagaGang — à essayer (23 décembre 2026)
 
 Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifier dans le cloud).
 
@@ -11,19 +11,28 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] « Quel budget ? » : régler, ou laisser « Pas de budget fixé », puis « Lancer le voyage ».
 - [ ] La valise arrive avec le nom de la destination, une seule fois.
 
+## 0 bis. Vos retours du 23 décembre (nouveau)
+- [ ] Logement : écrire une adresse puis revenir en arrière → l'étape reste « commencée » et dit ce qu'il manque.
+- [ ] « Compléter le logement » → « Placer sur la carte » : la carte s'affiche, glisser, zoomer à deux doigts, toucher l'endroit, « Utiliser ce point » → l'autocollant se colle. ★
+- [ ] Même écran : « Ma position » (Safari demande l'autorisation). ★
+- [ ] Billets et papiers : un seul bouton, seulement les transports ; les papiers en dessous.
+- [ ] Programme → « Un concert, un musée, un événement ? » : importer un billet de concert.
+- [ ] Envies : choisir des thèmes, puis « Ça vous tente ? » autour de votre logement ; « Envies » n'est plus qu'une liste.
+- [ ] Programme → « Proposition de séjour » : agenda de 6 h à minuit, changer de jour, passer en Liste, revenir : votre choix est gardé.
+
 ## 1. Importer une réservation (nouveau)
 - [ ] Nouveau voyage → « Déjà réservé ? Importer » → copier un VRAI mail Airbnb ou Booking, puis « Coller » ★
 - [ ] Vérifier ce qui a été lu : dates, heure d'arrivée, adresse, prix total, référence. Corriger si besoin.
 - [ ] « Utiliser » : la destination, le nom et les dates se remplissent tout seuls.
-- [ ] Ajouter un billet : Fichier (PDF), Photo, Caméra ★, carte Wallet ★
+- [ ] Ajouter un billet : fichier ou image, appareil photo ★, carte Wallet ★
 - [ ] « Suivant », répondre aux deux autres questions, « Lancer le voyage », puis regarder Planning (logement), Dépenses (onglet Moi), Billets.
 - [ ] Itinéraire : le logement doit être posé sur la carte quelques secondes plus tard ★ (si l'adresse est trouvée)
 - [ ] Mail de train ou d'avion aller-retour : deux lignes au planning, « aller » et « retour ».
-- [ ] Dans un voyage déjà créé : Billets → « Importer une réservation ».
+- [ ] Dans un voyage déjà créé : Billets et papiers → « Ajouter un billet » → « Plusieurs à la fois, ou un mail ».
 - [ ] Coller un texte sans réservation : « Rien trouvé », rien n'est inventé.
 
 ## 2. Documents légaux et Mes papiers
-- [ ] Page du voyage › « Billets et papiers » : pastille rouge « ! » tant qu'il manque un papier ; « Papiers d'entrée » en tête de l'écran.
+- [ ] Page du voyage › « Billets et papiers » : pastille rouge « ! » tant qu'il manque un papier ; « Papiers d'entrée » sous les billets.
 - [ ] Ranger passeport / carte d'identité / ESTA en photo ★ ou PDF ; la pastille disparaît.
 - [ ] Ouvrir un papier rangé (aperçu plein écran ★).
 

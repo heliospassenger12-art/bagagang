@@ -6,7 +6,7 @@ import { Notice } from '@/features/share/Notice';
 import { t } from '@/i18n';
 import { Button, Sheet, Text, useTheme } from '@/ui';
 
-import { POINT_PICKER_MAP, PointPickerMap } from './PointPickerMap';
+import { MAP_FIRST, POINT_PICKER_MAP, PointPickerMap } from './PointPickerMap';
 
 export interface PointPickerSheetProps {
   visible: boolean;
@@ -16,6 +16,8 @@ export interface PointPickerSheetProps {
   initial: GeoPoint | null;
   /** Sans point choisi : endroit sur lequel ouvrir la carte (un autre lieu du voyage). */
   around: GeoPoint | null;
+  /** Adresse ou nom déjà noté : rappelé au-dessus de la carte du site, où l'on place le point à l'œil. */
+  placeText?: string;
   onConfirm: (point: GeoPoint) => void;
   /** Navigateur, ou hors ligne : passer à la saisie de coordonnées. */
   onTypeInstead: () => void;
@@ -29,7 +31,8 @@ export interface PointPickerSheetProps {
 
 /**
  * « Placer sur la carte » : on touche la carte, on ajuste l'épingle en la faisant glisser, puis
- * on valide. Dans un navigateur, la feuille explique que la carte n'existe que sur le téléphone.
+ * on valide. Sur le site, la même chose avec une carte OpenStreetMap, l'adresse notée étant rappelée (elle
+ * n'est envoyée nulle part), et deux autres moyens sous la carte.
  * Hors ligne, la carte s'ouvre quand même (des rues déjà vues peuvent rester en mémoire), avec une
  * note et deux autres moyens qui marchent sans réseau : la position GPS et la saisie de coordonnées.
  */
@@ -39,6 +42,7 @@ export function PointPickerSheet({
   title,
   initial,
   around,
+  placeText = '',
   onConfirm,
   onTypeInstead,
   offline = false,
@@ -121,15 +125,32 @@ export function PointPickerSheet({
           </View>
         ) : null}
         {POINT_PICKER_MAP ? (
-          <Text variant="footnote" tone="secondary">
-            {t('itinerary.picker.instructions')}
+          <Text variant="footnote" tone="secondary" testID="point-picker-instructions">
+            {MAP_FIRST
+              ? placeText.trim()
+                ? t('itinerary.picker.webInstructionsFor', { place: placeText.trim() })
+                : t('itinerary.picker.webInstructions')
+              : t('itinerary.picker.instructions')}
           </Text>
         ) : null}
         {/* Hors ligne, la carte rétrécit pour laisser la place à la note et aux deux autres moyens. */}
         <PointPickerMap value={draft} onChange={setDraft} initialRegion={region} height={offlineMap ? 220 : 320} />
         {POINT_PICKER_MAP ? (
           <Text variant="subhead" tone={draft ? 'default' : 'secondary'} selectable testID="point-picker-value">
-            {draft ? t('itinerary.picker.chosen', { coordinates: formatCoordinates(draft) }) : t('itinerary.picker.none')}
+            {draft ? (MAP_FIRST ? t('itinerary.picker.webChosen') : t('itinerary.picker.chosen', { coordinates: formatCoordinates(draft) })) : t('itinerary.picker.none')}
+          </Text>
+        ) : null}
+        {MAP_FIRST && !offlineMap ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            {onUseMyPosition ? (
+              <Button title={t('itinerary.picker.myPosition')} icon="locate-outline" variant="tonal" size="sm" onPress={onUseMyPosition} testID="point-picker-position" />
+            ) : null}
+            <Button title={t('itinerary.picker.typeInstead')} variant="ghost" size="sm" onPress={onTypeInstead} testID="point-picker-type" />
+          </View>
+        ) : null}
+        {MAP_FIRST ? (
+          <Text variant="caption" tone="tertiary">
+            {t('itinerary.picker.webPrivacy')}
           </Text>
         ) : null}
       </View>

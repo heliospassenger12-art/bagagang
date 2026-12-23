@@ -205,7 +205,7 @@ export const offline = {
     title: 'Ce qui demande du réseau',
     more: 'Plus d’infos',
     intro: 'Tout le reste marche sans réseau.',
-    map: 'Fond de carte de l’itinéraire',
+    map: 'Fond de carte',
     mapHint: 'Les rues et le relief se chargent en ligne. La vue « Plan simplifié » de l’itinéraire marche sans réseau.',
     geocoding: 'Recherche d’une adresse',
     geocodingHint:

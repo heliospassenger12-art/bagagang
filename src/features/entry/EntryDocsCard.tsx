@@ -10,7 +10,7 @@ import { useEntryInfo } from './useEntryInfo';
 import { usePapersAlert } from './usePapersAlert';
 
 /**
- * Carte « Papiers d'entrée », en tête de « Billets et papiers » : ouvre « Documents légaux », même si la destination
+ * Carte « Papiers d'entrée », section « Papiers » de « Billets et papiers » : ouvre « Documents légaux », même si la destination
  * n'est pas reconnue (on y choisit le pays). Pastille rouge « ! » tant qu'il manque un papier demandé.
  */
 export function EntryDocsCard({ tripId, destination, userId }: { tripId: string; destination: string; userId: string }) {
