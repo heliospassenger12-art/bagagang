@@ -1,6 +1,7 @@
 /** Textes de la section « tickets ». Ajouter ici les clés utilisées par cette fonctionnalité. */
 export const tickets = {
   title: 'Billets',
+  screenTitle: 'Billets et papiers',
   types: {
     flight: 'Vol',
     train: 'Train',

@@ -8,6 +8,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { Companion } from '@/domain/companions';
 import type { TravelPaper } from '@/domain/papers';
+import { firstPrepMemory, prepKey, type PrepMemory, type PrepProgress, type PrepStep } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
 
 import { debouncedStorage } from './storage';
@@ -71,6 +72,11 @@ export interface SessionState {
    * téléphone seulement, jamais synchronisé. Écrit par `src/services/companions.ts`.
    */
   companionsByKey: Record<string, Companion[]>;
+  /**
+   * « Préparer le voyage » (le fil) : étapes passées par « Pas besoin » et moments déjà fêtés, par clé
+   * `voyage:personne` (`prepKey`). Sur ce téléphone seulement. La progression, elle, se calcule (`prepThread.ts`).
+   */
+  prepByKey: Record<string, PrepMemory>;
   /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
   routeStopByTrip: Record<ID, string>;
   /**
@@ -99,6 +105,7 @@ const initialState: SessionState = {
   newsSeenByKey: {},
   routeStopByTrip: {},
   companionsByKey: {},
+  prepByKey: {},
   inspirationLikedByUser: {},
   catalogAutoOff: false,
   appLock: false,
@@ -111,6 +118,14 @@ export const useSessionStore = create<SessionState>()(
     storage: createJSONStorage(() => debouncedStorage),
   }),
 );
+
+function patchPrep(tripId: ID, userId: ID, change: (memory: PrepMemory) => PrepMemory): void {
+  useSessionStore.setState((state) => {
+    const key = prepKey(tripId, userId);
+    const memory = state.prepByKey?.[key] ?? { skipped: [], celebrated: [], readySeen: false };
+    return { prepByKey: { ...state.prepByKey, [key]: change(memory) } };
+  });
+}
 
 export const session = {
   get(): SessionState {
@@ -150,6 +165,29 @@ export const session = {
   /** « Quoi de neuf » lu : on ne remontrera que ce qui arrive après. */
   markNewsSeen(tripId: ID, userId: ID, at: string): void {
     useSessionStore.setState((state) => ({ newsSeenByKey: { ...state.newsSeenByKey, [`${tripId}:${userId}`]: at } }));
+  },
+  /** Le fil, première ouverture : ce qui est déjà fait est retenu sans être fêté. Ne change rien ensuite. */
+  startPrep(tripId: ID, userId: ID, progress: PrepProgress): void {
+    useSessionStore.setState((state) => {
+      const key = prepKey(tripId, userId);
+      if (state.prepByKey?.[key]) return state;
+      return { prepByKey: { ...state.prepByKey, [key]: firstPrepMemory(progress) } };
+    });
+  },
+  /** « Pas besoin » (`skip`) ou « Reprendre » une étape du fil. */
+  setPrepSkipped(tripId: ID, userId: ID, step: PrepStep, skip: boolean): void {
+    patchPrep(tripId, userId, (memory) => ({
+      ...memory,
+      skipped: skip ? [...memory.skipped.filter((one) => one !== step), step] : memory.skipped.filter((one) => one !== step),
+    }));
+  },
+  /** Le moment « étape finie » vient d'être montré : il ne reviendra pas. */
+  markPrepCelebrated(tripId: ID, userId: ID, steps: readonly PrepStep[], ready: boolean): void {
+    patchPrep(tripId, userId, (memory) => ({
+      ...memory,
+      celebrated: Array.from(new Set([...memory.celebrated, ...steps])),
+      readySeen: memory.readySeen || ready,
+    }));
   },
   /** Road trip : l'étape à regarder (`null` : laisser l'app choisir celle du jour). */
   setRouteStop(tripId: ID, name: string | null): void {

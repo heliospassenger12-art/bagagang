@@ -62,7 +62,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
       padded={false}
       header={
         <ScreenHeader
-          title={t('tickets.title')}
+          title={t('tickets.screenTitle')}
           subtitle={trip.name}
           back={() => goBackOr(`/trip/${tripId}`)}
           right={<CurrentUserChip />}
@@ -81,7 +81,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
         ]}
         ListHeaderComponent={
           <View style={{ marginBottom: spacing.md }}>
-            <EntryDocsCard tripId={tripId} destination={trip.destination} />
+            <EntryDocsCard tripId={tripId} destination={trip.destination} userId={me.id} />
             <View style={{ marginTop: spacing.md }}>
               <ImportBookingCard
                 pending={null}

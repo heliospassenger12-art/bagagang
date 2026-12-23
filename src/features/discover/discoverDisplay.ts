@@ -172,6 +172,11 @@ export function placePath(tripId: ID, placeId: string, from?: string): string {
   return from ? `${base}?from=${encodeURIComponent(from)}` : base;
 }
 
+/** Après les thèmes : « Ça vous tente ? » s'il y a des lieux en photo, sinon « Mes envies » pour les écrire. */
+export function wishesNextPath(tripId: ID, hasIdeas: boolean): string {
+  return hasIdeas ? `/trip/${tripId}/discover/swipe` : `/trip/${tripId}/wishes?show=mine`;
+}
+
 export function interestsPath(tripId: ID, welcome = false): string {
   return `/trip/${tripId}/discover/interests${welcome ? '?welcome=1' : ''}`;
 }

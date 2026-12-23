@@ -5,23 +5,29 @@ import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import { t } from '@/i18n';
 import { Card, Icon, Text, useTheme } from '@/ui';
 
+import { AlertDot } from './AlertDot';
 import { useEntryInfo } from './useEntryInfo';
+import { usePapersAlert } from './usePapersAlert';
 
-/** Carte « Papiers d'entrée » (dans Billets) : ouvre « Documents légaux ». Rien si la destination n'est pas reconnue. */
-export function EntryDocsCard({ tripId, destination }: { tripId: string; destination: string }) {
+/**
+ * Carte « Papiers d'entrée », en tête de « Billets et papiers » : ouvre « Documents légaux », même si la destination
+ * n'est pas reconnue (on y choisit le pays). Pastille rouge « ! » tant qu'il manque un papier demandé.
+ */
+export function EntryDocsCard({ tripId, destination, userId }: { tripId: string; destination: string; userId: string }) {
   const { spacing } = useTheme();
   const info = useEntryInfo(destination);
-  if (!info) return null;
+  const missing = usePapersAlert(destination, userId);
 
-  const country = DESTINATION_COUNTRIES[info.country]?.name ?? info.country;
-  const summary = [t(`entry.document.${info.rule.document}`), info.rule.authorization?.name]
-    .filter(Boolean)
-    .join(' + ');
+  const country = info ? (DESTINATION_COUNTRIES[info.country]?.name ?? info.country) : null;
+  const summary = info
+    ? [t(`entry.document.${info.rule.document}`), info.rule.authorization?.name].filter(Boolean).join(' + ')
+    : t('entry.card.unknown');
+  const label = country ? t('entry.card.openA11y', { country, summary }) : `${t('entry.title')}. ${summary}`;
 
   return (
     <Card
       onPress={() => router.push(`/trip/${tripId}/documents`)}
-      accessibilityLabel={t('entry.card.openA11y', { country, summary })}
+      accessibilityLabel={missing ? `${label}. ${t('entry.missing')}` : label}
       testID="entry-card">
       <View style={[styles.row, { gap: spacing.md }]}>
         <Icon name="id-card-outline" size={24} tone="primary" />
@@ -33,6 +39,7 @@ export function EntryDocsCard({ tripId, destination }: { tripId: string; destina
             {summary}
           </Text>
         </View>
+        {missing ? <AlertDot size={22} testID="documents-alert" /> : null}
         <Icon name="chevron-forward" size={18} tone="secondary" />
       </View>
     </Card>

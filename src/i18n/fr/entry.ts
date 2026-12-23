@@ -25,9 +25,7 @@ export const entry = {
   searchEmpty: 'Aucun pays trouvé.',
   ok: 'Compris',
   linkFailed: 'Impossible d’ouvrir le lien.',
-  button: 'Documents légaux',
-  buttonA11y: 'Documents légaux : papiers à montrer pour entrer dans le pays',
-  buttonMissingA11y: 'Documents légaux : il manque des papiers dans l’app',
+  missing: 'Il manque des papiers dans l’app',
   papers: {
     title: 'Mes papiers',
     note: 'Gardés sur ce téléphone seulement, jamais partagés.',
@@ -64,5 +62,6 @@ export const entry = {
   },
   card: {
     openA11y: 'Papiers d’entrée pour {country} : {summary}. Touchez pour le détail.',
+    unknown: 'Choisissez le pays pour les voir',
   },
 } as const;

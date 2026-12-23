@@ -1,27 +1,20 @@
-import { nextTripStep, type NextStepInput } from './nextStep';
-
-const base: NextStepInput = { status: 'upcoming', memberCount: 1, wishCount: 0, plannedCount: 0, expenseCount: 0, dismissed: [] };
+import { nextTripStep } from './nextStep';
 
 describe('nextTripStep', () => {
-  it('avant le voyage : inviter, puis une envie, puis organiser', () => {
-    expect(nextTripStep(base)).toBe('invite');
-    expect(nextTripStep({ ...base, memberCount: 3 })).toBe('wish');
-    expect(nextTripStep({ ...base, memberCount: 3, wishCount: 2 })).toBe('organize');
-    expect(nextTripStep({ ...base, memberCount: 3, wishCount: 2, plannedCount: 1 })).toBeNull();
+  it('avant le voyage : rien, le fil guide', () => {
+    expect(nextTripStep({ status: 'upcoming', expenseCount: 0, dismissed: [] })).toBeNull();
   });
 
-  it('une suggestion fermée laisse la place à la suivante, sans revenir', () => {
-    expect(nextTripStep({ ...base, dismissed: ['invite'] })).toBe('wish');
-    expect(nextTripStep({ ...base, dismissed: ['invite', 'wish'] })).toBeNull();
+  it('pendant : une dépense, tant qu’il n’y en a pas', () => {
+    expect(nextTripStep({ status: 'ongoing', expenseCount: 0, dismissed: [] })).toBe('expense');
+    expect(nextTripStep({ status: 'ongoing', expenseCount: 1, dismissed: [] })).toBeNull();
   });
 
-  it('pendant le voyage : la première dépense, puis plus rien', () => {
-    expect(nextTripStep({ ...base, status: 'ongoing' })).toBe('expense');
-    expect(nextTripStep({ ...base, status: 'ongoing', expenseCount: 1 })).toBeNull();
+  it('après : les souvenirs', () => {
+    expect(nextTripStep({ status: 'past', expenseCount: 0, dismissed: [] })).toBe('memories');
   });
 
-  it('après le voyage : les souvenirs', () => {
-    expect(nextTripStep({ ...base, status: 'past' })).toBe('memories');
-    expect(nextTripStep({ ...base, status: 'past', dismissed: ['memories'] })).toBeNull();
+  it('une suggestion fermée ne revient pas', () => {
+    expect(nextTripStep({ status: 'past', expenseCount: 0, dismissed: ['memories'] })).toBeNull();
   });
 });

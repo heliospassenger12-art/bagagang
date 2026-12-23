@@ -530,11 +530,22 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Le voyage a CINQ onglets : Voyage, Programme, Explorer, Dépenses, Groupe (le chat). Tout le
-  reste s'ouvre depuis la page Voyage, dans cet ordre : couverture, UNE carte « À faire maintenant » (`NewsCard`, sinon
-  `NextStepCard`, jamais les deux), puis deux rangées de quatre raccourcis au plus (`TripTiles`, `tripTileGroups`) :
-  « Préparer » (Billets, Listes, Transports, Papiers) et « Garder » (Photos, Films, Cartes, Hors ligne), qui passe
-  devant après le voyage. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
-  onglet ou un volet existant. Icône pleine colorée (`tileColors`) sous son contour `primary`.
+  reste s'ouvre depuis la page Voyage, dans cet ordre : couverture, « Préparer le voyage » (avant le départ), « Quoi de
+  neuf » s'il y en a (`NewsCard` ; pendant et après, sinon UNE suggestion, `NextStepCard`), puis le menu en lignes.
+  « Préparer le voyage » = LE FIL (`PrepCard`, `PrepThread`, règles dans `src/domain/prepThread.ts`) : SIX étapes dans
+  l'ordre choisi par le propriétaire (gang, valises, billets, logement, envies, programme ; ne pas le changer), l'avion
+  sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
+  La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
+  (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
+  tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire
+  « IA » ici). LA VALISE (`PrepSuitcase`) porte un autocollant par étape faite ; étape finie = `PrepMomentModal`, une seule
+  fois par étape (l'autocollant se colle, la phrase apparaît, PAS de tampon), jamais pour ce qui était déjà fait à la
+  première ouverture ; tout réglé : « Prêt à partir ! » (seul) ou « Le gang est prêt ! » (2 et plus), les étapes
+  passées en autocollants pointillés.
+  Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
+  valises », « Transports », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
+  (Photos, Films, Cartes) dès le premier jour. Ne pas y répéter un onglet ni empiler d'autres cartes ; nouvelle fonction = la ranger dans un
+  onglet ou un volet existant.
   « Programme » (`src/features/program/ProgramTab.tsx`) = planning ET carte, bascule `ProgramSwitch` dans l'onglet ;
   `/itinerary` reste un écran à part pour les liens vers une étape. « Souvenirs » = photos, films et cartes postales
   (`MemoriesSwitch`, par `router.replace`). Depuis un écran ouvert par-dessus, on va vers un onglet avec
@@ -555,14 +566,14 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
   Fenêtre ouverte juste après « Créer le voyage » (`?papers=1`) ; page « Documents légaux » (`/trip/<id>/documents`,
-  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par le bouton rose vif
-  « Documents légaux » (`DocumentsButton`, `tileColors.flash`) À CÔTÉ DE LA DESTINATION sur la photo du voyage (plus
-  de tuile dans la grille), et par une carte en tête de Billets. « Mes papiers » (`src/domain/papers.ts`,
+  écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte en
+  tête de « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
+  du propriétaire le 23/12). « Mes papiers » (`src/domain/papers.ts`,
   `src/services/papers.ts`, `PapersCard`) : photo ou PDF de la carte d'identité, du passeport et de l'autorisation
   demandée (ESTA…), rangés dans `session.papersByUser` et le dossier `papers` : SUR CE TÉLÉPHONE SEULEMENT, jamais
   synchronisés ni partagés, chacun ne range et ne retire que les siens (`forbidden`). Photos cachées derrière Face ID
   ou le code du téléphone (`usePapersLock`, `src/services/deviceLock.ts`), refermé quand l'app passe en arrière-plan. Pastille rouge « ! »
-  (`AlertDot`) sur le bouton tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
+  (`AlertDot`, `usePapersAlert`) sur la ligne du menu et sur cette carte tant qu'il manque un papier demandé par le pays (`missingPapers` ; sans relevé, aucune alerte). Pays sans relevé ou ville
   inconnue : rien d'inventé (choix du pays proposé). Ne jamais compléter de mémoire.
   « Déjà réservé ? » (sous les dates de « Nouveau voyage » ; `ImportBookingBlock`, `src/domain/bookingImport.ts`,
   `src/services/bookingImport.ts`) : on choisit TOUS ses documents d'un coup (PDF, captures, photos, cartes Wallet ;
@@ -598,8 +609,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`HomeHero`, avant tout le reste) → « Nouveau voyage » (`NewTripForm` : destination et dates, RIEN d'autre ;
   le nom est celui de la destination et se change dans « Modifier le voyage », seul usage de `TripForm` ; choisir le
   départ met le retour au LENDEMAIN tant que la personne n'a pas choisi le retour, `endAfterStart`) → `/trip/<id>/start` « Qui vient ? » (`TripStartScreen`, se passe) → le voyage. Ne pas
-  rajouter d'étape. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, UNE suggestion à la fois sur la page
-  du voyage (`NextStepCard`, encadré corail `accent`, règle `nextTripStep` dans `src/domain/nextStep.ts`), fermée pour de bon par sa croix.
+  rajouter d'étape. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
+  jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).
 - API natives (haptique, notifications, caméra, partage…) : toujours via un service, avec `try/catch` et garde `Platform.OS === 'web'`

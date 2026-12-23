@@ -14,8 +14,6 @@ export const tileColors = {
   offWhite: '#F6F1E7',
   red: '#EF4444',
   paleYellow: '#FFF1A8',
-  /** Rose fluo de « Documents légaux » : la tuile doit sauter aux yeux (texte blanc lisible dessus). */
-  flash: '#E6007E',
 } as const;
 
 export type TileColor = keyof typeof tileColors;

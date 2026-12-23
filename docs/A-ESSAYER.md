@@ -14,7 +14,7 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] Coller un texte sans réservation : « Rien trouvé », rien n'est inventé.
 
 ## 2. Documents légaux et Mes papiers
-- [ ] Bouton rose « Documents légaux » à côté de la destination, pastille rouge « ! » tant qu'il manque un papier.
+- [ ] Page du voyage › « Billets et papiers » : pastille rouge « ! » tant qu'il manque un papier ; « Papiers d'entrée » en tête de l'écran.
 - [ ] Ranger passeport / carte d'identité / ESTA en photo ★ ou PDF ; la pastille disparaît.
 - [ ] Ouvrir un papier rangé (aperçu plein écran ★).
 

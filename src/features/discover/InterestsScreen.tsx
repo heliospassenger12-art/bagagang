@@ -34,14 +34,16 @@ import {
 
 import { BudgetEditor } from './BudgetEditor';
 import { TeamEstimateCard } from './TeamEstimateCard';
-import { KIND_ICONS, kindLabel, placePath } from './discoverDisplay';
+import { KIND_ICONS, kindLabel, placePath, wishesNextPath } from './discoverDisplay';
 import { ThemeTile } from './ThemeTile';
 import { useDiscoverData } from './useDiscoverData';
+import { useSwipeCount } from './useSwipeCount';
 
 /**
  * « Mes goûts » : thèmes aimés, lieux incontournables, et qui les voit (privé par défaut).
  * Avec `?welcome=1`, c'est l'étape facultative qui suit la création d'un voyage : on peut passer,
  * s'organiser seul, ou partager tout de suite avec le groupe.
+ * Avec `?then=ideas` (étape « Envies » du fil), un bouton en bas enchaîne sur « Ça vous tente ? ».
  */
 export function InterestsScreen() {
   const ctx = useTripContext();
@@ -53,9 +55,12 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const params = useLocalSearchParams<{ welcome?: string | string[] }>();
+  const params = useLocalSearchParams<{ welcome?: string | string[]; then?: string | string[] }>();
   const welcome = (Array.isArray(params.welcome) ? params.welcome[0] : params.welcome) === '1';
-  const { myRow, places } = useDiscoverData(ctx);
+  const toIdeas = (Array.isArray(params.then) ? params.then[0] : params.then) === 'ideas';
+  const data = useDiscoverData(ctx);
+  const { myRow, places } = data;
+  const ideas = useSwipeCount(ctx, data);
   const [query, setQuery] = useState('');
 
   const themes = myRow?.themes ?? [];
@@ -105,6 +110,18 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
             ) : undefined
           }
         />
+      }
+      footer={
+        toIdeas ? (
+          <Button
+            title={ideas > 0 ? t('discover.interests.toIdeas') : t('discover.interests.toWishes')}
+            variant="accent"
+            size="lg"
+            fullWidth
+            onPress={() => router.replace(wishesNextPath(tripId, ideas > 0))}
+            testID="interests-next"
+          />
+        ) : undefined
       }
       testID="interests-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>

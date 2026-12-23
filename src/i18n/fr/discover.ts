@@ -419,6 +419,8 @@ export const discover = {
 
   interests: {
     title: 'Mes goûts',
+    toIdeas: 'Voir les idées',
+    toWishes: 'Écrire mes envies',
     welcomeTitle: 'Vos envies pour ce voyage',
     welcomeStep: 'Étape facultative',
     welcomeBody: 'Vos goûts, pour des idées sur mesure.',

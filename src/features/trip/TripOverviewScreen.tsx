@@ -7,7 +7,6 @@ import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationD
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
-import { DocumentsButton } from '@/features/entry';
 import { OfflineBanner } from '@/features/offline';
 import { t, tn } from '@/i18n';
 import {
@@ -30,7 +29,8 @@ import { CurrentUserChip } from './CurrentUserChip';
 import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
-import { TripTiles } from './TripTiles';
+import { PrepCard } from './PrepCard';
+import { TripMenu } from './TripMenu';
 import { TripUnavailable } from './TripUnavailable';
 import { routeLabel } from '@/domain/roadTrip';
 import { RouteCard } from '@/features/roadtrip/RouteCard';
@@ -45,9 +45,8 @@ const VISIBILITY_HINTS: Record<Visibility, 'common.visibility.privateHint' | 'co
 };
 
 /**
- * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture (nom, papiers, dates, participants), UNE carte
- * « À faire maintenant », les raccourcis rangés en « Préparer » et « Garder » (`TripTiles`), les lieux à ne pas
- * manquer, puis les infos en une ligne et l'explication privé / partagé derrière un « i ». Modifier = crayon en haut.
+ * Onglet « Voyage » : la page d'accueil d'un voyage. Couverture (nom, dates, participants), le fil « Préparer le
+ * voyage » avant le départ (`PrepCard`), le menu en lignes (`TripMenu`), les lieux à ne pas manquer, puis les infos en une ligne et l'explication privé / partagé derrière un « i ». Modifier = crayon en haut.
  */
 export function TripOverviewScreen() {
   const theme = useTheme();
@@ -113,18 +112,14 @@ export function TripOverviewScreen() {
             <Text variant="largeTitle" tone="inverse" numberOfLines={2} accessibilityRole="header">
               {trip.name}
             </Text>
-            {/* Destination, et juste à côté le bouton rose « Documents légaux » (pastille « ! » s'il manque un papier). */}
-            <View style={[styles.inline, { gap: spacing.sm, marginVertical: spacing.xs }]}>
-              {trip.destination ? (
-                <View style={[styles.inline, styles.flexShrink, { gap: spacing.xs }]}>
-                  <Icon name="location" size={16} tone="inverse" />
-                  <Text variant="callout" tone="inverse" numberOfLines={1} style={styles.flexShrink}>
-                    {routeLabel(trip.destination)}
-                  </Text>
-                </View>
-              ) : null}
-              <DocumentsButton key={me.id} tripId={tripId} destination={trip.destination} userId={me.id} />
-            </View>
+            {trip.destination ? (
+              <View style={[styles.inline, { gap: spacing.xs }]}>
+                <Icon name="location" size={16} tone="inverse" />
+                <Text variant="callout" tone="inverse" numberOfLines={1} style={styles.flexShrink}>
+                  {routeLabel(trip.destination)}
+                </Text>
+              </View>
+            ) : null}
             <View style={[styles.inline, { gap: spacing.sm, marginTop: spacing.xs }]}>
               <Text variant="subhead" tone="inverse" weight="medium">
                 {formatDateRange(trip.startDate, trip.endDate)}
@@ -141,10 +136,11 @@ export function TripOverviewScreen() {
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
           <SimulationBanner />
-          {/* --- « À faire maintenant » : UNE carte. Les nouvelles des autres d'abord, sinon la prochaine étape -- */}
+          {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
+          {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
           <NewsCard key={`news-${me.id}`} ctx={context} fallback={<NextStepCard key={me.id} ctx={context} />} />
           <RouteCard trip={trip} />
-          <TripTiles ctx={context} status={status} />
+          <TripMenu key={`menu-${me.id}`} ctx={context} status={status} />
           {/* --- Catalogue du séjour : tant qu'il se télécharge (« Revenez plus tard… ») -- */}
           <CatalogCard ctx={context} when="pending" compact />
         </View>
