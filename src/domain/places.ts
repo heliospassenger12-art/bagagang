@@ -390,6 +390,8 @@ export const OVERPASS_URLS: readonly string[] = [
   OVERPASS_URL,
   // Ancien nom : overpass.kumi.systems (déménagé, ne répond plus).
   'https://overpass.private.coffee/api/interpreter',
+  // Secours tenu par l'association OpenStreetMap France.
+  'https://overpass.openstreetmap.fr/api/interpreter',
 ];
 /** Au plus 25 km autour du point : au-delà, la réponse serait énorme. */
 const MAX_OSM_RADIUS_M = 25_000;

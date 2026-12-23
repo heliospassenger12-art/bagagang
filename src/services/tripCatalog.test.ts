@@ -3,6 +3,7 @@
  * reste est repris plus tard ; rien n'est jamais inventé ni gardé à moitié lu. (Overpass n'est pas
  * joignable d'ici : toutes les réponses sont simulées.)
  */
+import { OVERPASS_URLS } from '@/domain/places';
 import { areaPlaces, areaVenues, catalogKey, catalogPoint, catalogProgress, dailyPlaces, dailySpotFor, type CatalogTarget } from '@/domain/tripCatalog';
 
 import { lastOverpassIssue, type Fetcher } from './discoverOsm';
@@ -113,7 +114,7 @@ describe('catalogue du séjour : téléchargement', () => {
     expect(await run(down.fetcher)).toBe('offline');
     expect(useCatalogRun.getState().status).toBe('offline');
     // Les deux serveurs sont essayés, puis on s'arrête : le réseau manque sûrement aussi pour la suite.
-    expect(down.queries).toHaveLength(2);
+    expect(down.queries).toHaveLength(OVERPASS_URLS.length);
     expect(new Set(down.queries).size).toBe(1);
     expect(catalogProgress(catalog(), [TARGET]).done).toBe(0);
 
@@ -135,7 +136,7 @@ describe('catalogue du séjour : téléchargement', () => {
     };
     expect(await run(refused)).toBe('error');
     expect(new Set(agents)).toEqual(new Set(['BagaGang/1.0']));
-    expect(lastOverpassIssue()).toBe('overpass-api.de : 406 · overpass.private.coffee : 504');
+    expect(lastOverpassIssue()).toBe('overpass-api.de : 406 · overpass.private.coffee : 504 · overpass.openstreetmap.fr : 504');
   });
 
   it('un serveur en panne : l’autre prend le relais, et les demandes suivantes commencent par lui', async () => {
@@ -199,7 +200,7 @@ describe('catalogue du séjour : téléchargement', () => {
     clock += 31 * 86_400_000;
     const down = fakeServer({ fail: { visit: 'offline' } });
     expect(await run(down.fetcher)).toBe('idle');
-    expect(down.queries).toHaveLength(2);
+    expect(down.queries).toHaveLength(OVERPASS_URLS.length);
     expect(areaPlaces(catalog().areas[KEY])).toHaveLength(4);
     // Rafraîchissement dont seul le premier cercle répond : la version complète d'avant est gardée.
     clock += 86_400_000;

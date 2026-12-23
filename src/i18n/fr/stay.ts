@@ -21,7 +21,7 @@ export const stay = {
     readyHint: 'Visites, restos, loisirs, stades, commerces : là même sans réseau.',
     updated: 'Mis à jour le {date}',
     offline: 'Pas de réseau : la suite arrivera à la prochaine connexion.',
-    error: 'Le serveur est occupé : la suite arrivera un peu plus tard.',
+    error: 'Les serveurs de cartes ne répondent pas (ce n’est pas votre réseau). La suite arrivera plus tard.',
     off: 'Téléchargement automatique coupé.',
     detail: 'Détail technique : {detail}',
     searching: 'Recherche du lieu…',

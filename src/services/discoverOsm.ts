@@ -166,7 +166,13 @@ async function askOneServer<T>(fetcher: Fetcher, url: string, query: string, rea
     if (!response.ok) {
       return { failure: 'error', issue: String(response.status) };
     }
-    const json = await response.json();
+    let json: unknown;
+    try {
+      json = await response.json();
+    } catch {
+      // Le serveur a répondu, mais par une page d'erreur : c'est lui qui est en panne, pas le réseau.
+      return { failure: 'error', issue: 'réponse illisible' };
+    }
     // Le serveur répond « 200 » même quand il s'arrête en route (délai, mémoire) : il le dit dans
     // `remark`. Une réponse coupée n'est pas une réponse : on ne la garde pas.
     const remark = (json as { remark?: unknown } | null)?.remark;
@@ -175,8 +181,10 @@ async function askOneServer<T>(fetcher: Fetcher, url: string, query: string, rea
     }
     return read(json);
   } catch {
-    // Pas de réseau, serveur injoignable ou délai dépassé.
-    return { failure: 'offline', issue: 'pas de réponse' };
+    // Pas de réseau, serveur injoignable ou délai dépassé. Sur le site, le navigateur sait s'il est
+    // connecté : s'il l'est, c'est le serveur qui ne répond pas, et on ne dit pas « pas de réseau ».
+    const connected = Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.onLine !== false;
+    return { failure: connected ? 'error' : 'offline', issue: 'pas de réponse' };
   } finally {
     clearTimeout(timer);
   }

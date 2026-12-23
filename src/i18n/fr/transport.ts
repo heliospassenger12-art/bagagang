@@ -18,7 +18,7 @@ export const transport = {
     none: 'OpenStreetMap ne connaît ni métro ni tram à {city}.',
     showAll: { one: 'Voir la ligne', other: 'Voir les {count} lignes' },
     offline: 'Pas de réseau : à télécharger plus tard.',
-    busy: 'Serveur occupé. Réessayez dans un instant.',
+    busy: 'Les serveurs de cartes ne répondent pas. Ce n’est pas votre réseau : réessayez plus tard.',
     info: 'Numéro, terminus et couleur des lignes, lus dans OpenStreetMap (© contributeurs OpenStreetMap). Ni horaires, ni prix, ni perturbations : voyez le site officiel du réseau. Seul le centre de la ville est envoyé pour la recherche.',
     mode: { subway: 'Métro', light_rail: 'Train léger', tram: 'Tram' },
   },

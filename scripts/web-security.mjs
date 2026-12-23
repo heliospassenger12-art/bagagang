@@ -45,6 +45,7 @@ const connect = [
   // Lieux proches (OpenStreetMap)
   'https://overpass-api.de',
   'https://overpass.private.coffee',
+  'https://overpass.openstreetmap.fr',
   // Photos des lieux (Wikimedia)
   'https://commons.wikimedia.org',
   'https://www.wikidata.org',
