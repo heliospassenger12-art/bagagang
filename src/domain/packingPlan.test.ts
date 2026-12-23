@@ -143,20 +143,20 @@ describe('road trip', () => {
   });
 });
 
-describe('valises « Bébé », « Enfant », « Animal de compagnie »', () => {
+describe('valises « Bébé », « Enfant », « Chien », « Chat »', () => {
   const keys = (companions?: Parameters<typeof templatesFor>[2]) => templatesFor('packing', 'beach', companions).map((template) => template.key);
 
   it('proposées seulement à qui a dit voyager avec eux, juste après le modèle conseillé', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) expect(keys()).not.toContain(key);
+    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) expect(keys()).not.toContain(key);
     expect(keys(['baby'])).toContain('packing-baby');
     expect(keys(['baby'])).not.toContain('packing-child');
-    expect(keys(['baby', 'child', 'pet']).slice(0, 4)).toEqual(['packing-beach', 'packing-baby', 'packing-child', 'packing-pet']);
+    expect(keys(['baby', 'child', 'dog', 'cat']).slice(0, 5)).toEqual(['packing-beach', 'packing-baby', 'packing-child', 'packing-dog', 'packing-cat']);
     // Jamais parmi les to-do.
-    expect(templatesFor('todo', 'beach', ['baby', 'child', 'pet']).some((template) => template.companion)).toBe(false);
+    expect(templatesFor('todo', 'beach', ['baby', 'child', 'dog', 'cat']).some((template) => template.companion)).toBe(false);
   });
 
   it('listes courtes, distinctes, dans les catégories existantes (aucune nouvelle catégorie en base)', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) {
+    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) {
       const template = getTemplate(key)!;
       expect(template.items.length).toBeGreaterThanOrEqual(8);
       expect(template.items.length).toBeLessThanOrEqual(14);
@@ -167,7 +167,7 @@ describe('valises « Bébé », « Enfant », « Animal de compagnie »', () => 
   });
 
   it('papiers : rien n’est affirmé, tout est « à vérifier »', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-pet']) {
+    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) {
       const papers = getTemplate(key)!.items.filter((item) => item.category === 'documents').map((item) => item.label);
       expect(papers.some((label) => /à vérifier selon le pays/.test(label))).toBe(true);
       // Aucune règle écrite (obligatoire, âge, délai…).
@@ -185,5 +185,30 @@ describe('valises « Bébé », « Enfant », « Animal de compagnie »', () => 
     expect(activitiesUsedBy(template, context)).toEqual([]);
     // Le goût « Sensations fortes » ajoute la tenue de sport à la valise de la personne.
     expect(context.activities).toContain('sport');
+  });
+
+  it('deux bébés : ce qui se compte par bébé double, ce qui est unique non', () => {
+    const template = getTemplate('packing-baby')!;
+    const context = packingContext({ startDate: '2027-05-03', endDate: '2027-05-06' })!;
+    const items = adaptTemplateItems(template, context, 2);
+    const quantity = (label: string) => items.find((item) => item.label.startsWith(label))?.quantity;
+    expect(quantity('Bodys')).toBe(8);
+    expect(quantity('Paquets de couches')).toBe(2);
+    expect(quantity('Lit de voyage')).toBe(2);
+    expect(quantity('Carnet de santé')).toBe(1);
+    expect(quantity('Matelas à langer')).toBe(1);
+    // Sans dates, le modèle se multiplie aussi.
+    expect(adaptTemplateItems(template, null, 2).find((item) => item.label.startsWith('Bodys'))?.quantity).toBe(16);
+  });
+
+  it('chien et chat : deux listes différentes', () => {
+    const labels = (key: string) => getTemplate(key)!.items.map((item) => item.label).join('|');
+    expect(labels('packing-dog')).toMatch(/Laisse.*Sacs à déjections/);
+    expect(labels('packing-dog')).not.toMatch(/litière/i);
+    expect(labels('packing-cat')).toMatch(/Caisse de transport.*litière/i);
+    expect(labels('packing-cat')).not.toMatch(/Laisse/);
+    const two = adaptTemplateItems(getTemplate('packing-dog')!, null, 2);
+    expect(two.find((item) => item.label === 'Laisse')?.quantity).toBe(2);
+    expect(two.find((item) => item.label === 'Sacs à déjections')?.quantity).toBe(1);
   });
 });

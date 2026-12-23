@@ -50,7 +50,8 @@ import {
   TRIP_TABLES,
   withMontageClips,
 } from '@/domain/sync';
-import type { ID, Montage, TableName, Tables, Trip, UserProfile } from '@/domain/types';
+import type { ID, Montage, TableName, Tables, Trip, User, UserProfile } from '@/domain/types';
+import { isUnnamed } from '@/domain/users';
 import { deleteFile } from '@/services/files';
 
 import { supabaseClient } from './client';
@@ -190,6 +191,14 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   const row = db.get(entry.table, entry.id);
   if (!row) return true; // supprimée entre-temps : sa suppression est (ou sera) dans la file
   if (entry.table === 'profiles') return sendProfile(remote, row as UserProfile);
+  // Prénom passé à la première ouverture : il ne remplace jamais celui que le compte connaît déjà (2e téléphone).
+  if (entry.table === 'users' && isUnnamed(row as User)) {
+    const [known] = await remote.selectWhere('users', 'id', [entry.id]);
+    if (known && !isUnnamed({ name: String(known.name) })) {
+      applyRow('users', fromRemoteRow('users', known));
+      return true;
+    }
+  }
   await uploadFilesOf(remote, entry.table, row as unknown as Record<string, unknown>);
   const remoteRow = toRemoteRow<SyncedTable>(entry.table, row as Tables[SyncedTable]);
   let complete = true;

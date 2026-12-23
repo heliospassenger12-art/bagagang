@@ -10,6 +10,7 @@ import { computeBalances } from '@/domain/balances';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
 import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
 import { createBlankDesign } from '@/domain/postcards';
+import { UNNAMED } from '@/domain/users';
 import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User, UserProfile } from '@/domain/types';
 import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
@@ -149,6 +150,15 @@ describe('compte', () => {
     // Sa fiche est partie au serveur ; le voyage, lui, reste sur le téléphone tant qu'il n'est pas partagé.
     expect(server.tables.users.get(ALICE)?.name).toBe('Alice');
     expect(server.tables.trips.size).toBe(0);
+  });
+
+  it('prénom passé sur un 2e téléphone : le compte garde le sien, et le téléphone le reprend', async () => {
+    newPhone(LOCAL_A, 'Alice');
+    await signIn(ALICE);
+    newPhone(LOCAL_B, UNNAMED);
+    await signIn(ALICE);
+    expect(server.tables.users.get(ALICE)?.name).toBe('Alice');
+    expect(db.get('users', ALICE)?.name).toBe('Alice');
   });
 
   it('refuse un autre compte que celui déjà relié', async () => {

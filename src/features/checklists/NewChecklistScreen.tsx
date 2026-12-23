@@ -5,12 +5,13 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { templatesFor } from '@/domain/checklistTemplates';
 import { activitiesUsedBy, adaptTemplateItems, type PackingContext } from '@/domain/packingPlan';
-import type { ChecklistTemplate } from '@/domain/checklistTemplates';
+import type { ChecklistTemplate, TemplateCompanion } from '@/domain/checklistTemplates';
+import { COMPANIONS } from '@/domain/companions';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { TripUnavailable } from '@/features/trip';
-import { CompanionChips } from '@/features/trip/CompanionChips';
+import { CompanionCounters } from '@/features/trip/CompanionCounters';
 import { t, tn } from '@/i18n';
 import { createChecklist } from '@/services/checklists';
 import { useCompanions } from '@/services/companions';
@@ -49,13 +50,16 @@ function defaultBlankTitle(kind: ChecklistKind): string {
 }
 
 /** « 5 nuits · hiver · randonnée, plage » : ce qui a servi à adapter la valise. */
-function packingReasons(context: PackingContext, template: ChecklistTemplate): string {
+function packingReasons(context: PackingContext, template: ChecklistTemplate, count = 1): string {
   const activities = activitiesUsedBy(template, context)
     .map((activity) => t(`checklists.create.activities.${activity}`))
     .join(', ');
   const people = context.people > 1 ? tn('checklists.create.people', context.people) : '';
-  // Valise d'un bébé, d'un enfant ou d'un animal : seule la durée compte.
-  if (template.companion) return context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights);
+  // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : leur nombre et la durée.
+  if (template.companion) {
+    const who = template.companion === 'pet' ? '' : tn(`checklists.create.companions.${template.companion}`, count);
+    return [who, context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights)].filter((part) => part.length > 0).join(' · ');
+  }
   if (template.kind === 'todo' || template.audience === 'group') {
     return [people, activities].filter((part) => part.length > 0).join(' · ');
   }
@@ -75,8 +79,13 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const packing = usePackingContext(ctx);
 
   const [kind, setKind] = useState<ChecklistKind>('packing');
-  // Bébé, enfant, animal (dit sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
-  const companions = useCompanions(tripId, me.id);
+  // Bébés, enfants, chiens, chats (dit sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
+  const counts = useCompanions(tripId, me.id);
+  const companions = useMemo<TemplateCompanion[]>(
+    () => [...COMPANIONS.filter((one) => counts[one] > 0), ...(counts.unknownPet ? (['pet'] as const) : [])],
+    [counts],
+  );
+  const countOf = (template: ChecklistTemplate | undefined) => (template?.companion && template.companion !== 'pet' ? Math.max(1, counts[template.companion]) : 1);
   const templates = useMemo(() => templatesFor(kind, trip.type, companions), [kind, trip.type, companions]);
   // Le premier modèle est celui qui correspond au type de voyage : on le propose d'office.
   const [pickedKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);
@@ -119,7 +128,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     }
     setSaving(true);
     try {
-      const list = await createChecklist({ tripId, title, kind, templateKey, share, packing }, me.id);
+      const list = await createChecklist({ tripId, title, kind, templateKey, share, packing, companionCount: countOf(templates.find((template) => template.key === templateKey)) }, me.id);
       haptics.success();
       // `replace` : le bouton retour de la liste ramène à l'onglet, pas à ce formulaire.
       router.replace(`/trip/${tripId}/list/${list.id}`);
@@ -133,7 +142,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const selectedTemplate = templates.find((template) => template.key === templateKey);
   const reasons =
     packing && selectedTemplate && (kind === 'packing' || selectedTemplate.key === 'todo-preparation')
-      ? packingReasons(packing, selectedTemplate)
+      ? packingReasons(packing, selectedTemplate, countOf(selectedTemplate))
       : '';
 
   const shareHint =
@@ -233,7 +242,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
           testID="list-kind"
         />
 
-        {kind === 'packing' ? <CompanionChips tripId={tripId} meId={me.id} testID="list-companions" /> : null}
+        {kind === 'packing' ? <CompanionCounters tripId={tripId} meId={me.id} testID="list-companions" /> : null}
 
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('checklists.create.templateSection')}</Text>
@@ -244,7 +253,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
                 kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
                 template.title,
                 template.description,
-                adaptTemplateItems(template, packing).length,
+                adaptTemplateItems(template, packing, countOf(template)).length,
                 index === 0 && template.tripType !== null && template.tripType === trip.type,
               ),
             )}

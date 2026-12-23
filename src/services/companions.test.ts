@@ -7,7 +7,9 @@ import { session } from '@/data/session';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 
-import { companionsOf, setCompanion } from './companions';
+import { NO_COMPANIONS } from '@/domain/companions';
+
+import { companionsOf, setCompanionCount } from './companions';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -29,30 +31,31 @@ beforeEach(() => {
 
 describe('« On voyage avec… »', () => {
   it('par personne et par voyage, sur le téléphone seulement', async () => {
-    expect(companionsOf(TRIP, 'essai-lea')).toEqual([]);
-    expect(await setCompanion(TRIP, 'pet', true, 'essai-lea')).toEqual(['pet']);
-    expect(await setCompanion(TRIP, 'baby', true, 'essai-lea')).toEqual(['baby', 'pet']);
-    expect(companionsOf(TRIP, 'essai-lea')).toEqual(['baby', 'pet']);
+    expect(companionsOf(TRIP, 'essai-lea')).toEqual(NO_COMPANIONS);
+    await setCompanionCount(TRIP, 'dog', 1, 'essai-lea');
+    expect(await setCompanionCount(TRIP, 'baby', 2, 'essai-lea')).toEqual({ ...NO_COMPANIONS, baby: 2, dog: 1 });
     // Malik n'a rien dit : rien ne déteint sur lui.
-    expect(companionsOf(TRIP, 'essai-malik')).toEqual([]);
+    expect(companionsOf(TRIP, 'essai-malik')).toEqual(NO_COMPANIONS);
     // Rien dans la base (donc rien d'envoyé au groupe).
-    expect(JSON.stringify(db.list('trips'))).not.toContain('pet');
+    expect(JSON.stringify(db.list('trips'))).not.toContain('dog');
     expect(db.list('tripInterests')).toEqual([]);
 
-    expect(await setCompanion(TRIP, 'baby', false, 'essai-lea')).toEqual(['pet']);
-    expect(await setCompanion(TRIP, 'pet', false, 'essai-lea')).toEqual([]);
-    // Plus rien de coché : la clé disparaît.
+    await setCompanionCount(TRIP, 'baby', 0, 'essai-lea');
+    expect(await setCompanionCount(TRIP, 'dog', 0, 'essai-lea')).toEqual(NO_COMPANIONS);
+    // Tout est revenu à zéro : la clé disparaît.
     expect(session.get().companionsByKey).toEqual({});
   });
 
   it('refuse un non-participant et une valeur inconnue', async () => {
-    await expect(setCompanion(TRIP, 'pet', true, 'essai-inconnu')).rejects.toMatchObject({ code: 'forbidden' });
-    await expect(setCompanion(TRIP, 'dragon' as never, true, 'essai-lea')).rejects.toMatchObject({ code: 'invalid' });
+    await expect(setCompanionCount(TRIP, 'dog', 1, 'essai-inconnu')).rejects.toMatchObject({ code: 'forbidden' });
+    await expect(setCompanionCount(TRIP, 'dragon' as never, 1, 'essai-lea')).rejects.toMatchObject({ code: 'invalid' });
+    await expect(setCompanionCount(TRIP, 'dog', Number.NaN, 'essai-lea')).rejects.toMatchObject({ code: 'invalid' });
     expect(session.get().companionsByKey).toEqual({});
   });
 
-  it('une valeur abîmée sur le téléphone ne casse rien', () => {
-    session.set({ companionsByKey: { [`${TRIP}:essai-lea`]: ['pet', 'dragon'] as never } });
-    expect(companionsOf(TRIP, 'essai-lea')).toEqual(['pet']);
+  it('reprend les cases cochées d’une ancienne version, et une valeur abîmée ne casse rien', async () => {
+    session.set({ companionsByKey: { [`${TRIP}:essai-lea`]: ['pet', 'child', 'dragon'] as never } });
+    expect(companionsOf(TRIP, 'essai-lea')).toEqual({ ...NO_COMPANIONS, child: 1, unknownPet: true });
+    expect(await setCompanionCount(TRIP, 'dog', 1, 'essai-lea')).toEqual({ ...NO_COMPANIONS, child: 1, dog: 1 });
   });
 });

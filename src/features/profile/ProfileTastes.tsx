@@ -35,9 +35,11 @@ export function ProfileTastes({ me, title = true }: { me: User; title?: boolean 
             {t('profile.tastes')}
           </Text>
         ) : null}
-        <Text variant="footnote" tone="secondary" testID="profile-themes-count">
-          {tn('profile.tastesCount', themes.length)}
-        </Text>
+        {themes.length > 0 ? (
+          <Text variant="footnote" tone="secondary" testID="profile-themes-count">
+            {tn('profile.tastesCount', themes.length)}
+          </Text>
+        ) : null}
       </View>
       <Text variant="footnote" tone="secondary">
         {t('profile.tastesHint')}

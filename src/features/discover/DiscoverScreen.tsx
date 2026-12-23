@@ -7,13 +7,14 @@ import { PLACE_PARTNERSHIPS } from '@/data/partners';
 import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
-import { COMPANIONS, isCompanion, isCompanionOnly, matchesCompanion, type Companion } from '@/domain/companions';
+import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, onlyCats, type CompanionFilter } from '@/domain/companions';
 import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, THRILL_RADIUS_KM, type Place } from '@/domain/places';
 import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
+import { featuredThemes, tripStyle } from '@/domain/themeGroups';
 import { PartnerMention } from '@/features/partners';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
 import { matchesPath } from '@/features/stay/stayDisplay';
@@ -62,7 +63,7 @@ import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
 
 type ViewMode = 'list' | 'map';
 type Panel = 'ideas' | 'agenda' | 'practical' | 'wishes';
-type ThemeFilter = 'all' | 'group' | InterestTheme | Companion;
+type ThemeFilter = 'all' | 'group' | InterestTheme | CompanionFilter;
 
 const PAGE = 15;
 
@@ -89,7 +90,7 @@ const THEME_TILES: CategoryTileOption<ThemeFilter>[] = INTEREST_THEMES.map((them
 }));
 
 /** « Avec un bébé / un enfant / un animal » : des idées regroupées par genre de lieu (`src/domain/companions.ts`). */
-const COMPANION_TILES: Record<Companion, CategoryTileOption<ThemeFilter>> = {
+const COMPANION_TILES: Record<CompanionFilter, CategoryTileOption<ThemeFilter>> = {
   baby: { value: 'baby', label: t('discover.screen.withBaby'), icon: 'footsteps-outline', tone: 'primary', testID: 'discover-with-baby' },
   child: { value: 'child', label: t('discover.screen.withChild'), icon: 'rocket-outline', tone: 'success', testID: 'discover-with-child' },
   pet: { value: 'pet', label: t('discover.screen.withPet'), icon: 'paw-outline', tone: 'accent', testID: 'discover-with-pet' },
@@ -130,7 +131,8 @@ interface Anchor {
 function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me, usersById } = ctx;
   const { spacing } = useTheme();
-  const params = useLocalSearchParams<{ around?: string | string[] }>();
+  const params = useLocalSearchParams<{ around?: string | string[]; panel?: string | string[] }>();
+  const panelParam = Array.isArray(params.panel) ? params.panel[0] : params.panel;
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
   // Case de la « Proposition de séjour » à remplir : rappel discret en haut (« Pour mardi matin »).
@@ -144,9 +146,11 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
   // Bébé, enfant, animal du voyage (dit sur ce téléphone) : leurs pastilles passent devant.
-  const companions = useCompanions(tripId, me.id);
+  const counts = useCompanions(tripId, me.id);
+  const companions = companionFilters(counts);
   // Les pastilles « Avec… » n'existent que si le voyageur l'a dit (« Avec vous ») : décoché ailleurs, le filtre retombe.
-  const withFilter: Companion | null = isCompanion(filter) && companions.includes(filter) ? filter : null;
+  const withFilter: CompanionFilter | null = isCompanionFilter(filter) && companions.includes(filter) ? filter : null;
+  const catsOnly = onlyCats(counts);
   // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
   const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
@@ -178,6 +182,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   const [anchorKey, setAnchorKey] = useState<string>(aroundParam ?? 'city');
   const [panel, setPanel] = useState<Panel>('ideas');
+  // « Vos événements » (fin de « Ça vous tente ? ») ouvre l'Agenda (`agendaPath`).
+  const [lastPanel, setLastPanel] = useState<string | undefined>(undefined);
+  if (panelParam !== lastPanel) {
+    setLastPanel(panelParam);
+    if (panelParam?.startsWith('agenda')) setPanel('agenda');
+  }
   // L'onglet reste ouvert : « Activités proches de celle-ci » lui arrive par l'adresse, après coup.
   const [lastAround, setLastAround] = useState(aroundParam);
   if (aroundParam !== lastAround) {
@@ -213,8 +223,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   }, [places, stayPlaces, osmPlaces]);
   // Aires de jeux et parcs à chiens : seulement sous leur pastille « Avec… » (ils noieraient les autres idées).
   const pool = useMemo(
-    () => (withFilter ? candidates.filter((place) => matchesCompanion(place, withFilter)) : candidates.filter((place) => !isCompanionOnly(place.kind))),
-    [candidates, withFilter],
+    () => (withFilter ? candidates.filter((place) => matchesCompanion(place, withFilter, { onlyCats: catsOnly })) : candidates.filter((place) => !isCompanionOnly(place.kind))),
+    [candidates, withFilter, catsOnly],
   );
 
   const themes: InterestTheme[] = filter === 'all' || withFilter ? [] : filter === 'group' ? groupThemes : [filter as InterestTheme];
@@ -245,7 +255,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
   // Enseignes des lieux montrés ; le tri n'est proposé que pour un thème précis qui en compte plusieurs.
   const brands = useMemo(
-    () => (filter === 'all' || filter === 'group' || isCompanion(filter) ? [] : brandsOf(budgeted.list.map((entry) => entry.place))),
+    () => (filter === 'all' || filter === 'group' || isCompanionFilter(filter) ? [] : brandsOf(budgeted.list.map((entry) => entry.place))),
     [budgeted.list, filter],
   );
   const activeBrand = brand && brands.some((item) => item.brand === brand) ? brand : null;
@@ -301,15 +311,19 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const filterSummary = anchor
     ? [anchor.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')
     : undefined;
+  // Ce qui va avec ce genre de voyage passe devant (un bivouac : la nature avant les musées).
+  const styleThemes = featuredThemes(tripStyle(ctx.trip));
+  const inFront = (tile: CategoryTileOption<ThemeFilter>) => styleThemes.includes(tile.value as InterestTheme);
   const themeTiles = [
     ALL_TILE,
     ...(groupThemes.length > 0 ? [GROUP_TILE] : []),
-    ...COMPANIONS.filter((companion) => companions.includes(companion)).map((companion) => COMPANION_TILES[companion]),
-    ...THEME_TILES,
+    ...companions.map((companion) => COMPANION_TILES[companion]),
+    ...THEME_TILES.filter(inFront),
+    ...THEME_TILES.filter((tile) => !inFront(tile)),
   ];
   // Une ligne sous les pastilles : ce que le filtre regroupe, sans rien promettre sur les lieux.
   const filterHint = withFilter
-    ? t(COMPANION_HINTS[withFilter])
+    ? t(withFilter === 'pet' && catsOnly ? 'discover.screen.withCatHint' : COMPANION_HINTS[withFilter])
     : filter === 'thrills'
       ? t('discover.screen.thrillsHint', { km: reachKm })
       : filter === 'snow'

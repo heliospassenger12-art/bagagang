@@ -54,6 +54,8 @@ export interface PrepInput {
   tickets: readonly Ticket[];
   checklists: readonly Checklist[];
   checklistItems: readonly ChecklistItem[];
+  /** Envies d'événements cochées (gardées sur le téléphone) : elles comptent comme des thèmes choisis. */
+  eventTastes?: number;
 }
 
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
@@ -125,7 +127,7 @@ export function prepMissing(input: PrepInput): PrepMissing {
     if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best) };
     else if (seen.hotelTickets.length > 0) missing.lodging = { eventId: null, parts: ['place', 'point'] };
   }
-  const themes = seen.mine?.themes.length ?? 0;
+  const themes = (seen.mine?.themes.length ?? 0) + (input.eventTastes ?? 0);
   if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };
   return missing;
 }

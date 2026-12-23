@@ -82,6 +82,15 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
     expect(look({ checklists: [list()], checklistItems: [line(true), line(true)] }).bags).toBe('done');
   });
 
+  it('valises : un seul vêtement non coché, quelle que soit sa quantité, et ce n’est pas fait', () => {
+    const baby = list({ id: 'essai-bebe', title: 'Essai bébé' });
+    const counted = (done: boolean) => ({ ...line(done, 'essai-bebe'), quantity: 8 });
+    // La valise d'adulte est finie, celle des bébés non.
+    const rows = { checklists: [list(), baby], checklistItems: [line(true), counted(true), counted(false)] };
+    expect(look(rows).bags).toBe('started');
+    expect(look({ ...rows, checklistItems: [line(true), counted(true), counted(true)] }).bags).toBe('done');
+  });
+
   it('valises : la liste partagée d’un autre ne bloque pas la mienne', () => {
     const rows = { trip: { ...trip, memberIds: [ME, LEA] }, checklists: [list(), list({ id: 'essai-lea', ownerId: LEA, visibility: 'group' })], checklistItems: [line(true), line(false, 'essai-lea')] };
     expect(look(rows).bags).toBe('done');

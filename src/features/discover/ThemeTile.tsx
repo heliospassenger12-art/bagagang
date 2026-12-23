@@ -1,49 +1,45 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
-import type { InterestTheme } from '@/domain/types';
-import { a11yState, Icon, PressableScale, Text, useTheme } from '@/ui';
-
-import { THEME_ICONS, themeLabel } from './discoverDisplay';
+import { a11yState, Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
 
 export interface ThemeTileProps {
-  theme: InterestTheme;
+  label: string;
+  icon: IconName;
   selected: boolean;
   onToggle: () => void;
+  testID?: string;
 }
 
-/** Tuile d'un thème (icône + nom), cochée quand on aime. */
-export function ThemeTile({ theme, selected, onToggle }: ThemeTileProps) {
+/** Pastille d'un thème, à cocher. L'icône devient une coche : la largeur ne change pas, rien ne bouge autour. */
+export function ThemeTile({ label, icon, selected, onToggle, testID }: ThemeTileProps) {
   const { colors, radius, spacing } = useTheme();
   return (
     <PressableScale
       onPress={onToggle}
       haptic="selection"
       accessibilityRole="checkbox"
-      accessibilityLabel={themeLabel(theme)}
+      accessibilityLabel={label}
       {...a11yState({ checked: selected })}
       style={[
         styles.tile,
         {
-          borderRadius: radius.lg,
-          padding: spacing.md,
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.md,
           gap: spacing.sm,
           backgroundColor: selected ? colors.primarySoft : colors.surface,
           borderColor: selected ? colors.primary : colors.border,
         },
       ]}
-      testID={`theme-tile-${theme}`}>
-      <View style={styles.top}>
-        <Icon name={THEME_ICONS[theme]} size={24} tone={selected ? 'primary' : 'secondary'} />
-        <Icon name={selected ? 'checkmark-circle' : 'ellipse-outline'} size={20} tone={selected ? 'primary' : 'tertiary'} />
-      </View>
-      <Text variant="subhead" weight={selected ? 'semibold' : 'medium'} tone={selected ? 'primary' : 'default'} numberOfLines={2}>
-        {themeLabel(theme)}
+      testID={testID}>
+      <Icon name={selected ? 'checkmark-circle' : icon} size={20} tone={selected ? 'primary' : 'secondary'} />
+      <Text variant="subhead" weight="medium" tone={selected ? 'primary' : 'default'} style={styles.label}>
+        {label}
       </Text>
     </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
-  tile: { flexBasis: '47%', flexGrow: 1, minHeight: 84, borderWidth: 1.5, justifyContent: 'space-between' },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  tile: { flexDirection: 'row', alignItems: 'center', minHeight: 44, borderWidth: 1.5, maxWidth: '100%' },
+  label: { flexShrink: 1 },
 });

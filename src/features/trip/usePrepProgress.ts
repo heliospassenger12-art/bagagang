@@ -4,6 +4,7 @@ import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { prepCounts, prepKey, prepMissing, prepProgress, type PrepStep } from '@/domain/prepThread';
+import { useEventTastes } from '@/services/eventTastes';
 
 const NO_STEPS: PrepStep[] = [];
 
@@ -16,10 +17,11 @@ export function usePrepProgress({ trip, tripId, me }: TripContext) {
   const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
   const checklists = useRows('checklists', (row) => row.tripId === tripId, [tripId]);
   const checklistItems = useRows('checklistItems', (row) => row.tripId === tripId, [tripId]);
+  const eventTastes = useEventTastes(tripId, me.id).length;
   const { counts, missing } = useMemo(() => {
-    const input = { trip, userId: me.id, interests, events, tickets, checklists, checklistItems };
+    const input = { trip, userId: me.id, interests, events, tickets, checklists, checklistItems, eventTastes };
     return { counts: prepCounts(input), missing: prepMissing(input) };
-  }, [trip, me.id, interests, events, tickets, checklists, checklistItems]);
+  }, [trip, me.id, interests, events, tickets, checklists, checklistItems, eventTastes]);
   const progress = useMemo(() => prepProgress(counts, skipped, missing), [counts, skipped, missing]);
   return { counts, missing, progress, memory };
 }

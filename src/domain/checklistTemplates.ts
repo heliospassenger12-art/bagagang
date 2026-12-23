@@ -15,9 +15,14 @@ export interface TemplateItem {
    */
   per?: number;
   max?: number;
+  /** Valise d'un compagnon : à multiplier par le nombre de bébés, d'enfants, de chiens ou de chats. Absent : une seule suffit. */
+  each?: true;
   /** Matériel commun : une pièce pour `perPeople` personnes du voyage. */
   perPeople?: number;
 }
+
+/** `pet` : « Animal » coché dans une ancienne version, sans dire lequel (voir `CompanionCounts.unknownPet`). */
+export type TemplateCompanion = 'baby' | 'child' | 'dog' | 'cat' | 'pet';
 
 export interface ChecklistTemplate {
   key: string;
@@ -29,12 +34,15 @@ export interface ChecklistTemplate {
   /** `group` : matériel commun à répartir (quantités selon le nombre de personnes). Absent : liste perso. */
   audience?: 'group';
   /**
-   * Valise d'un compagnon de voyage (bébé, enfant, animal) : proposée seulement à qui a dit voyager avec lui
+   * Valise d'un compagnon de voyage (bébé, enfant, chien, chat) : proposée seulement à qui a dit voyager avec lui
    * (`templatesFor`). Quantités selon la durée, sans les ajouts « saison » et « activités » d'un adulte.
    */
-  companion?: 'baby' | 'child' | 'pet';
+  companion?: TemplateCompanion;
   items: TemplateItem[];
 }
+
+/** Marque des lignes « une par compagnon ». */
+const each = (items: TemplateItem[]): TemplateItem[] => items.map((item) => ({ ...item, each: true }));
 
 /** Ordre d'affichage des catégories dans une liste. */
 export const CATEGORY_ORDER: ChecklistCategory[] = [
@@ -339,7 +347,7 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
       ...of('gear', ['Gourde', 'Lunettes de soleil', 'Sac à dos']),
     ],
   },
-  // Bébé, enfant, animal : listes de bon sens, sans marque ni conseil médical. Papiers : rien n'est affirmé
+  // Bébé, enfant, chien, chat : listes de bon sens, sans marque ni conseil médical. Papiers : rien n'est affirmé
   // (les règles changent selon le pays et le transporteur), ce sont des vérifications à faire.
   {
     key: 'packing-baby',
@@ -350,10 +358,12 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     description: 'Couches, repas, sommeil, sorties.',
     items: [
       ...of('documents', ['Papiers du bébé (à vérifier selon le pays et la compagnie)', 'Carnet de santé']),
-      ...of('clothes', [['Bodys et pyjamas', 8, 1, 10], ['Tenues de rechange', 6, 1, 8], 'Gigoteuse ou turbulette']),
-      ...of('toiletries', ['Couches', 'Lingettes ou coton', 'Matelas à langer de voyage']),
-      ...of('gear', ['Poussette ou porte-bébé', 'Lit de voyage (si le logement n’en prête pas)', 'Siège auto (si trajets en voiture)']),
-      ...of('misc', ['Biberons, lait ou repas habituels', 'Doudou et tétine', 'Quelques jouets']),
+      ...each(of('clothes', [['Bodys et pyjamas', 8, 1, 10], ['Tenues de rechange', 6, 1, 8], 'Gigoteuse ou turbulette'])),
+      ...each(of('toiletries', [['Paquets de couches', 2, 5, 4]])),
+      ...of('toiletries', ['Lingettes ou coton', 'Matelas à langer de voyage']),
+      ...each(of('gear', ['Poussette ou porte-bébé', 'Lit de voyage (si le logement n’en prête pas)', 'Siège auto (si trajets en voiture)'])),
+      ...each(of('misc', ['Doudou et tétine'])),
+      ...of('misc', ['Biberons, lait ou repas habituels', 'Quelques jouets']),
     ],
   },
   {
@@ -365,12 +375,54 @@ export const CHECKLIST_TEMPLATES: ChecklistTemplate[] = [
     description: 'Vêtements, doudou, de quoi s’occuper.',
     items: [
       ...of('documents', ['Papiers de l’enfant (à vérifier selon le pays et la compagnie)', 'Carnet de santé']),
-      ...of('clothes', [['T-shirts', 6, 1, 8], ['Sous-vêtements et chaussettes', 7, 1, 10], ['Pantalons ou shorts', 3, 3, 4], 'Pyjama', 'Pull ou gilet']),
-      ...of('toiletries', ['Brosse à dents et dentifrice']),
-      ...of('gear', ['Siège auto ou rehausseur (si trajets en voiture)', 'Gourde']),
-      ...of('misc', ['Doudou', 'Livres, jeux et crayons pour le trajet', 'Encas']),
+      ...each(of('clothes', [['T-shirts', 6, 1, 8], ['Sous-vêtements et chaussettes', 7, 1, 10], ['Pantalons ou shorts', 3, 3, 4], 'Pyjama', 'Pull ou gilet'])),
+      ...each(of('toiletries', ['Brosse à dents'])),
+      ...of('toiletries', ['Dentifrice']),
+      ...each(of('gear', ['Siège auto ou rehausseur (si trajets en voiture)', 'Gourde'])),
+      ...each(of('misc', ['Doudou'])),
+      ...of('misc', ['Livres, jeux et crayons pour le trajet', 'Encas']),
     ],
   },
+  {
+    key: 'packing-dog',
+    kind: 'packing',
+    tripType: null,
+    companion: 'dog',
+    title: 'Valise du chien',
+    description: 'Papiers, repas, balades, couchage.',
+    items: [
+      ...of('documents', [
+        'Papiers du chien : passeport, vaccins, puce (règles à vérifier selon le pays et le transporteur)',
+        'Accord du logement pour le chien',
+        'Coordonnées du vétérinaire',
+      ]),
+      ...of('health', ['Traitements habituels, s’il y en a']),
+      ...each(of('gear', ['Laisse', 'Collier ou harnais', 'Médaille avec votre numéro', 'Gamelle', 'Panier ou couverture'])),
+      ...of('misc', ['Croquettes ou pâtée pour le séjour', 'Sacs à déjections', 'Serviette pour les pattes']),
+      ...each(of('misc', ['Jouet à mordiller'])),
+    ],
+  },
+  {
+    key: 'packing-cat',
+    kind: 'packing',
+    tripType: null,
+    companion: 'cat',
+    title: 'Valise du chat',
+    description: 'Papiers, transport, litière, repas.',
+    items: [
+      ...of('documents', [
+        'Papiers du chat : passeport, vaccins, puce (règles à vérifier selon le pays et le transporteur)',
+        'Accord du logement pour le chat',
+        'Coordonnées du vétérinaire',
+      ]),
+      ...of('health', ['Traitements habituels, s’il y en a']),
+      ...each(of('gear', ['Caisse de transport', 'Collier avec votre numéro', 'Gamelle'])),
+      ...of('gear', ['Bac à litière et pelle', 'Griffoir de voyage']),
+      ...of('misc', ['Litière', 'Croquettes ou pâtée pour le séjour', 'Couverture qui sent la maison']),
+      ...each(of('misc', ['Jouet'])),
+    ],
+  },
+  // Gardé pour qui avait coché « Animal » sans dire lequel.
   {
     key: 'packing-pet',
     kind: 'packing',
@@ -460,8 +512,8 @@ export function getTemplate(key: string): ChecklistTemplate | undefined {
 export function templatesFor(
   kind: ChecklistKind,
   tripType: TripType | null,
-  /** Bébé, enfant, animal du voyage : leurs valises ne sont proposées qu'à qui en a parlé, juste après le modèle conseillé. */
-  companions: readonly NonNullable<ChecklistTemplate['companion']>[] = [],
+  /** Bébé, enfant, chien, chat du voyage : leurs valises ne sont proposées qu'à qui en a parlé, juste après le modèle conseillé. */
+  companions: readonly TemplateCompanion[] = [],
 ): ChecklistTemplate[] {
   const rank = (template: ChecklistTemplate): number =>
     template.companion ? 0.5 : template.tripType !== null && template.tripType === tripType ? 0 : template.tripType === null ? 1 : 2;

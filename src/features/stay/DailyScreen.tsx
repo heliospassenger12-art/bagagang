@@ -3,6 +3,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { webSearchUrl } from '@/data/transport/build';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { hasPet } from '@/domain/companions';
 import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl } from '@/domain/itinerary';
 import { dailyGroupsFor, type DailyGroup } from '@/domain/places';
 import { dailyPlaces, type DailyPlace } from '@/domain/tripCatalog';
@@ -47,7 +48,7 @@ function DailyContent({ ctx }: { ctx: TripContext }) {
   // Distances depuis le point EXACT (logement ou centre), qui ne quitte pas le téléphone.
   const origin = focus?.spot?.exact ?? null;
   // Vétérinaires et animaleries : seulement pour qui a dit voyager avec un animal.
-  const withPet = useCompanions(ctx.tripId, ctx.me.id).includes('pet');
+  const withPet = hasPet(useCompanions(ctx.tripId, ctx.me.id));
   const groups = useMemo(
     () => dailyGroupsFor(withPet).map((group) => ({ group, items: dailyPlaces(daily, group, origin) })),
     [daily, origin, withPet],

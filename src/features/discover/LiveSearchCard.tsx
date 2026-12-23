@@ -10,6 +10,7 @@ import { LIVE_SEARCHES, liveSearchQuery, stayMonthLabel, type LiveSearch } from 
 const ICONS: Record<LiveSearch, IconName> = {
   popup: 'storefront-outline',
   matches: 'trophy-outline',
+  concerts: 'musical-notes-outline',
   races: 'walk-outline',
 };
 

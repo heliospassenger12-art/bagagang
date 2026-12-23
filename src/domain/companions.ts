@@ -1,10 +1,10 @@
 /**
- * « On voyage avec… » : un bébé, un enfant, un animal de compagnie. Logique PURE, testée dans
+ * « On voyage avec… » : combien de bébés, d'enfants, de chiens, de chats. Logique PURE, testée dans
  * companions.test.ts.
  *
  * C'est une simple indication donnée par la personne, gardée SUR SON TÉLÉPHONE (jamais synchronisée :
- * aucune colonne en base). Elle sert à proposer les valises « Bébé », « Enfant », « Animal de compagnie »,
- * à mettre en avant les idées correspondantes dans Explorer et à montrer vétérinaires et animaleries
+ * aucune colonne en base). Elle sert à proposer les valises « Bébé », « Enfant », « Chien », « Chat »
+ * avec les bonnes quantités, à mettre en avant les idées correspondantes dans Explorer et à montrer vétérinaires et animaleries
  * dans « Sur place ».
  *
  * CHOIX DE RÉDACTION (à relire si on les change) : les listes ci-dessous regroupent des GENRES de lieux
@@ -16,22 +16,74 @@
 import type { DogRule, Place, PlaceKind } from './places';
 import type { ID } from './types';
 
-export const COMPANIONS = ['baby', 'child', 'pet'] as const;
+/** Ce qu'on compte. Chien et chat seulement (choix du propriétaire) : leurs listes ne se ressemblent pas. */
+export const COMPANIONS = ['baby', 'child', 'dog', 'cat'] as const;
 export type Companion = (typeof COMPANIONS)[number];
+
+/** Au plus neuf de chaque : au-delà, ce n'est plus une valise. */
+export const MAX_COMPANIONS = 9;
+
+/**
+ * Combien de chacun ; 0 = pas concerné. `unknownPet` : « Animal » coché dans une ancienne version, qui ne demandait
+ * pas lequel. On ne devine pas : l'écran demande « chien ou chat ? », et la réponse l'efface.
+ */
+export type CompanionCounts = Record<Companion, number> & { unknownPet?: true };
+
+export const NO_COMPANIONS: CompanionCounts = { baby: 0, child: 0, dog: 0, cat: 0 };
 
 export function isCompanion(value: unknown): value is Companion {
   return typeof value === 'string' && (COMPANIONS as readonly string[]).includes(value);
 }
 
-/** Liste nettoyée : valeurs connues, sans doublon, dans l'ordre bébé, enfant, animal. */
-export function normalizeCompanions(value: unknown): Companion[] {
-  const wanted = new Set(Array.isArray(value) ? value.filter(isCompanion) : []);
-  return COMPANIONS.filter((companion) => wanted.has(companion));
+function cleanCount(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(MAX_COMPANIONS, Math.floor(value))) : 0;
 }
 
-/** Coche ou décoche un compagnon de voyage. */
-export function withCompanion(current: readonly Companion[], companion: Companion, on: boolean): Companion[] {
-  return normalizeCompanions(on ? [...current, companion] : current.filter((one) => one !== companion));
+/** Remet au propre ce qui est rangé sur le téléphone ; l'ancienne liste de cases cochées (« bébé », « enfant ») devient « 1 ». */
+export function normalizeCompanions(value: unknown): CompanionCounts {
+  const counts: CompanionCounts = { ...NO_COMPANIONS };
+  if (Array.isArray(value)) {
+    for (const one of value) if (isCompanion(one)) counts[one] = 1;
+    if (value.includes('pet')) counts.unknownPet = true;
+  } else if (value && typeof value === 'object') {
+    const stored = value as Record<string, unknown>;
+    for (const one of COMPANIONS) counts[one] = cleanCount(stored[one]);
+    if (stored.unknownPet === true) counts.unknownPet = true;
+  }
+  if (counts.dog + counts.cat > 0) delete counts.unknownPet;
+  return counts;
+}
+
+/** Règle un nombre. Toucher à « chien » ou « chat » répond à la question de l'ancien « animal ». */
+export function withCompanionCount(current: CompanionCounts, companion: Companion, count: number): CompanionCounts {
+  const next: CompanionCounts = { ...current, [companion]: cleanCount(count) };
+  if (companion === 'dog' || companion === 'cat') delete next.unknownPet;
+  return next;
+}
+
+export function hasPet(counts: CompanionCounts): boolean {
+  return counts.dog + counts.cat > 0 || counts.unknownPet === true;
+}
+
+export function hasCompanions(counts: CompanionCounts): boolean {
+  return counts.baby + counts.child > 0 || hasPet(counts);
+}
+
+/** Filtres d'Explorer « Avec un bébé / un enfant / un animal ». */
+export const COMPANION_FILTERS = ['baby', 'child', 'pet'] as const;
+export type CompanionFilter = (typeof COMPANION_FILTERS)[number];
+
+export function isCompanionFilter(value: unknown): value is CompanionFilter {
+  return typeof value === 'string' && (COMPANION_FILTERS as readonly string[]).includes(value);
+}
+
+export function companionFilters(counts: CompanionCounts): CompanionFilter[] {
+  return COMPANION_FILTERS.filter((filter) => (filter === 'pet' ? hasPet(counts) : counts[filter] > 0));
+}
+
+/** Voyage avec un chat et sans chien : les parcs à chiens n'ont rien à faire là. */
+export function onlyCats(counts: CompanionCounts): boolean {
+  return counts.cat > 0 && counts.dog === 0;
 }
 
 /** Clé de rangement : par voyage ET par personne (« Je suis… » ne mélange rien). */
@@ -46,16 +98,16 @@ const CHILD_KINDS: readonly PlaceKind[] = [...BABY_KINDS, 'themePark', 'waterPar
 /** Avec un animal : les parcs à chiens. S'y ajoutent les lieux où la carte écrit que les chiens sont acceptés. */
 const PET_KINDS: readonly PlaceKind[] = ['dogPark'];
 
-export const COMPANION_KINDS: Readonly<Record<Companion, readonly PlaceKind[]>> = {
+export const COMPANION_KINDS: Readonly<Record<CompanionFilter, readonly PlaceKind[]>> = {
   baby: BABY_KINDS,
   child: CHILD_KINDS,
   pet: PET_KINDS,
 };
 
 /** Le lieu entre-t-il dans les « Idées avec… » ? Jamais un lieu où la carte écrit que les chiens sont interdits. */
-export function matchesCompanion(place: Pick<Place, 'kind' | 'dogs'>, companion: Companion): boolean {
+export function matchesCompanion(place: Pick<Place, 'kind' | 'dogs'>, companion: CompanionFilter, options: { onlyCats?: boolean } = {}): boolean {
   if (companion !== 'pet') return COMPANION_KINDS[companion].includes(place.kind);
-  if (place.dogs === 'no') return false;
+  if (place.dogs === 'no' || (options.onlyCats && place.kind === 'dogPark')) return false;
   return PET_KINDS.includes(place.kind) || place.dogs === 'yes' || place.dogs === 'leashed';
 }
 

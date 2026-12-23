@@ -1,5 +1,15 @@
 /** Avatars et voyageurs de démonstration. */
 
+/**
+ * Prénom affiché tant que la personne n'a pas donné le sien (« Passer » à la première ouverture). Il est redemandé au
+ * moment d'inviter ou de rejoindre, quand d'autres vont le lire.
+ */
+export const UNNAMED = 'Moi';
+
+export function isUnnamed(user: { name: string } | null | undefined): boolean {
+  return !!user && user.name.trim() === UNNAMED;
+}
+
 /** Couleurs d'avatar : assez foncées pour que des initiales blanches restent lisibles. */
 export const AVATAR_COLORS: string[] = [
   '#0A7E8C',

@@ -1,30 +1,31 @@
 import { router, useIsFocused } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
-import { FlatList, Image, StyleSheet, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import { useRows, useTable } from '@/data/db';
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
+import { isUnnamed } from '@/domain/users';
 import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
 import { SimulationBanner } from '@/features/trip/SimulationBanner';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
-import { Button, Card, Divider, Icon, ListRow, ONBOARDING_IMAGES, Screen, SectionHeader, Text, useTheme, useToast } from '@/ui';
-import { brand } from '@/ui/brand';
+import { Card, Divider, Icon, ListRow, Screen, SectionHeader, Text, useTheme, useToast } from '@/ui';
 
 import { HomeHero } from './HomeHero';
-import { IdeaTiles } from './IdeaTiles';
 import { sortTrips } from './sortTrips';
+import { StartTiles } from './StartTiles';
 import { TripCard } from './TripCard';
 
 type Row = { kind: 'trip'; trip: Trip } | { kind: 'header'; title: string };
 
 /**
- * Accueil, dans l'ordre où l'on en a besoin : « Nouveau voyage », mes voyages, des idées, puis le reste
- * (déjà réservé, rejoindre un ami, souvenirs, avis). Réglages et profil : dans son avatar.
+ * Accueil, dans l'ordre où l'on en a besoin : « Nouveau voyage », mes voyages, les deux autres
+ * départs (importer, chercher des idées : `StartTiles`), puis le reste en lignes (rejoindre un ami, un exemple avant
+ * le premier voyage, le globe, souvenirs, avis). Réglages et profil : dans son avatar.
  */
 export function HomeScreen() {
   const { spacing } = useTheme();
@@ -82,7 +83,8 @@ export function HomeScreen() {
         ListHeaderComponent={
           <View style={{ paddingBottom: rows.length > 0 ? 0 : spacing.lg }}>
             <HomeHero
-              name={me?.name ?? ''}
+              name={me && !isUnnamed(me) ? me.name : null}
+              first={rows.length === 0}
               caption={impersonating && me ? t('home.subtitleAs', { name: me.name }) : undefined}
               onNewTrip={() => router.push('/trip/new')}
             />
@@ -93,43 +95,18 @@ export function HomeScreen() {
           </View>
         }
         ListEmptyComponent={
-          <View style={[side, { paddingBottom: spacing.sm }]}>
-            <Card padding="none" testID="home-empty">
-              <View style={styles.emptyPicture}>
-                <Image source={ONBOARDING_IMAGES[1]} resizeMode="cover" style={styles.emptyImage} accessible={false} />
-              </View>
-              <View style={{ padding: spacing.lg, gap: spacing.sm }}>
-                <Text variant="title2">{t('home.empty.title')}</Text>
-                <Text variant="callout" tone="secondary">
-                  {impersonating && me ? t('home.empty.messageAs', { name: me.name }) : t('home.empty.message')}
-                </Text>
-                <Button
-                  title={t('home.empty.loadDemo')}
-                  onPress={() => void loadDemo()}
-                  variant="secondary"
-                  icon="sparkles-outline"
-                  loading={loadingDemo}
-                  testID="load-demo"
-                />
-              </View>
-            </Card>
-          </View>
+          impersonating && me ? (
+            <Text variant="callout" tone="secondary" align="center" style={[side, { paddingBottom: spacing.sm }]} testID="home-empty">
+              {t('home.empty.messageAs', { name: me.name })}
+            </Text>
+          ) : undefined
         }
         ListFooterComponent={
           <View style={side}>
-            <SectionHeader title={t('home.ideas')} style={{ marginTop: spacing.md }} />
-            <IdeaTiles />
+            <SectionHeader title={t(rows.length > 0 ? 'home.again' : 'home.otherWays')} style={{ marginTop: rows.length > 0 ? spacing.md : 0 }} />
+            <StartTiles />
             <SectionHeader title={t('home.more')} />
             <Card padding="none">
-              <ListRow
-                title={t('home.booked')}
-                subtitle={t('home.bookedHint')}
-                left={<Icon name="mail-open-outline" tone="primary" />}
-                onPress={() => router.push('/trip/new?import=1')}
-                chevron
-                testID="open-import"
-              />
-              <Divider inset={56} />
               <ListRow
                 title={t('account.join.entry')}
                 subtitle={t('home.joinHint')}
@@ -138,6 +115,31 @@ export function HomeScreen() {
                 accessibilityLabel={t('account.join.entryA11y')}
                 chevron
                 testID="open-join"
+              />
+              <Divider inset={56} />
+              {/* L'exemple ne sert qu'avant le premier voyage (ensuite : Réglages). */}
+              {rows.length === 0 ? (
+                <>
+                  <ListRow
+                    title={t('home.example')}
+                    subtitle={t('home.exampleHint')}
+                    left={<Icon name="sparkles-outline" tone="primary" />}
+                    onPress={() => void loadDemo()}
+                    disabled={loadingDemo}
+                    chevron
+                    testID="load-demo"
+                  />
+                  <Divider inset={56} />
+                </>
+              ) : null}
+              <ListRow
+                title={t('globe.title')}
+                subtitle={t('globe.entryHint')}
+                left={<Icon name="earth" tone="primary" />}
+                onPress={() => router.push('/globe')}
+                accessibilityLabel={t('globe.entryA11y')}
+                chevron
+                testID="open-globe"
               />
               <Divider inset={56} />
               <ListRow
@@ -178,9 +180,3 @@ export function HomeScreen() {
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  emptyPicture: { height: 170, overflow: 'hidden', borderTopLeftRadius: 16, borderTopRightRadius: 16, backgroundColor: brand.colors.creme },
-  // L'illustration est carrée : on montre sa bande du milieu (la valise ouverte et les visages).
-  emptyImage: { width: '100%', height: '100%' },
-});

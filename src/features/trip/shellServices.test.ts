@@ -9,6 +9,7 @@ import { syncState } from '@/data/syncState';
 import { canView } from '@/domain/permissions';
 import { createBlankDesign } from '@/domain/postcards';
 import type { ID, Montage, Postcard, TableName, Visibility } from '@/domain/types';
+import { isUnnamed } from '@/domain/users';
 import { createDemoTrip, DEMO_TRIP_NAME } from '@/services/demo';
 import { useOsmCache } from '@/services/discoverOsm';
 import { deleteAllFiles, deleteFile } from '@/services/files';
@@ -103,6 +104,15 @@ describe('utilisateurs', () => {
     const others = db.list('users', (user) => user.id !== me.id);
     expect(others.map((user) => user.name).sort()).toEqual(['Chloé', 'Léa', 'Malik']);
     expect(others.every((user) => user.isSimulated)).toBe(true);
+  });
+
+  it('prénom passé : l’accueil est fait quand même, et l’app sait qu’il manque', async () => {
+    const me = await completeOnboarding(null);
+    expect(session.get().onboardingDone).toBe(true);
+    expect(isUnnamed(me)).toBe(true);
+    // Donné plus tard, au moment d'inviter.
+    expect(isUnnamed(await renameUser(me.id, 'Camille', me.id))).toBe(false);
+    expect(isUnnamed(await completeOnboarding('   '))).toBe(true);
   });
 
   it('réutilise Léa, Malik et Chloé au lieu de les recréer', async () => {

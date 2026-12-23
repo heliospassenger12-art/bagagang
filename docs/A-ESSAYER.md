@@ -2,6 +2,16 @@
 
 Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifier dans le cloud).
 
+## 00. Première ouverture et nouveautés (nouveau)
+- [ ] Réglages → « Réinitialiser » (efface tout, à faire sur un téléphone d'essai) : animation, prénom, puis les trois cartes.
+- [ ] L'avion relie les cartes, la valise reçoit ses autocollants, les billets tombent dedans, le globe tourne : fluide ? ★
+- [ ] Toucher une carte pendant l'animation : elle s'ouvre tout de suite.
+- [ ] « Passer » le prénom, puis inviter quelqu'un : le prénom est demandé à ce moment-là.
+- [ ] « Découvrir l'app en 1 minute » : cinq pages, « Passer » toujours visible ; à retrouver dans « Mon compte ».
+- [ ] Accueil : « Nouveau voyage », puis « J'ai déjà réservé » et « Où partir ? » ; le globe et l'exemple sont juste dessous.
+- [ ] « Avec vous » : régler 2 bébés, 1 chien, 1 chat, puis Nouvelle liste → « Valise de bébé » : les quantités doublent.
+- [ ] Envies : les thèmes sont rangés par catégories ; un voyage « Bivouac… » n'ouvre pas les mêmes qu'une ville.
+
 ## 0. Créer un voyage en trois questions (nouveau)
 - [ ] Accueil → « Nouveau voyage » : la destination n'est demandée qu'une fois.
 - [ ] Dates : toucher le départ puis le retour, le calendrier ne se ferme qu'après le deuxième.

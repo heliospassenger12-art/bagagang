@@ -1,6 +1,7 @@
 /** Libellés, icônes et adresses de « Découvrir » (le domaine reste sans texte d'interface). */
 import { catalogPlace } from '@/data/catalog';
 import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
+import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
 import { t, type TKey } from '@/i18n';
 import { useOsmCache } from '@/services/discoverOsm';
@@ -127,6 +128,18 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   petShop: 'paw-outline',
 };
 
+export const EVENT_TASTE_ICONS: Record<EventTaste, IconName> = {
+  matches: 'trophy-outline',
+  concerts: 'musical-notes-outline',
+  festivals: 'sparkles-outline',
+  shows: 'ticket-outline',
+  cinema: 'film-outline',
+};
+
+export function eventTasteLabel(taste: EventTaste): string {
+  return t(`discover.eventTastes.${taste}`);
+}
+
 export function themeLabel(theme: InterestTheme): string {
   return t(`discover.themes.${theme}` as TKey);
 }
@@ -165,6 +178,16 @@ export function joinNames(names: readonly string[]): string {
 
 export function discoverPath(tripId: ID, around?: string): string {
   return around ? `/trip/${tripId}/discover?around=${encodeURIComponent(around)}` : `/trip/${tripId}/discover`;
+}
+
+/** Explorer, volet « Agenda » (le numéro change à chaque appel : l'onglet, déjà ouvert, y revient bien). */
+export function agendaPath(tripId: ID): string {
+  return `/trip/${tripId}/discover?panel=agenda-${Date.now()}`;
+}
+
+/** « Proposition de séjour » : la suite quand l'app connaît peu d'idées ici. */
+export function programPath(tripId: ID): string {
+  return `/trip/${tripId}/wishes/organize`;
 }
 
 export function placePath(tripId: ID, placeId: string, from?: string): string {

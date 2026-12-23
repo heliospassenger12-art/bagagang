@@ -65,7 +65,9 @@ export function PrepSuitcase({ progress, counts, width, fresh = [], ink = brand.
   }, [bump, landing]);
   const bumpStyle = useAnimatedStyle(() => ({ transform: [{ scale: bump.get() }] }));
 
-  const shown = progress.current === null ? [...progress.done, ...progress.skipped] : progress.done;
+  // La valise, elle, n'a son autocollant que réellement complétée (choix du propriétaire) : passée, elle n'en a pas.
+  const passed = progress.current === null ? progress.skipped.filter((step) => step !== 'bags') : [];
+  const shown = [...progress.done, ...passed];
   return (
     <Animated.View
       accessible

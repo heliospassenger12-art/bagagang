@@ -33,6 +33,8 @@ export interface ChecklistInput {
    * matériel commun ou to-do « Préparatifs ». Absent : le modèle tel quel.
    */
   packing?: PackingContext | null;
+  /** Valise d'un compagnon : combien de bébés, d'enfants, de chiens ou de chats (1 par défaut). */
+  companionCount?: number;
   /** Privé par défaut. */
   share?: ShareSettings;
 }
@@ -53,7 +55,7 @@ export async function createChecklist(input: ChecklistInput, actorId: ID): Promi
   db.insert('checklists', checklist);
   if (template) {
     const items = buildItemsFromTemplate(
-      { ...template, items: adaptTemplateItems(template, sanitizePackingContext(input.packing)) },
+      { ...template, items: adaptTemplateItems(template, sanitizePackingContext(input.packing), input.companionCount) },
       { checklistId: checklist.id, tripId: checklist.tripId, addedBy: actorId },
       newEntity,
     );

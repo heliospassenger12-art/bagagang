@@ -6,9 +6,10 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
-import type { Companion } from '@/domain/companions';
+import type { CompanionCounts } from '@/domain/companions';
 import type { TravelPaper } from '@/domain/papers';
 import { firstPrepMemory, prepKey, type PrepMemory, type PrepProgress, type PrepStep } from '@/domain/prepThread';
+import type { EventTaste } from '@/domain/themeGroups';
 import type { ID } from '@/domain/types';
 
 import { debouncedStorage } from './storage';
@@ -70,10 +71,16 @@ export interface SessionState {
    */
   inspirationLikedByUser: Record<ID, string[]>;
   /**
-   * « On voyage avec… » (bébé, enfant, animal) : par clé `voyage:personne` (`companionsKey`). Sur ce
-   * téléphone seulement, jamais synchronisé. Écrit par `src/services/companions.ts`.
+   * « On voyage avec… » (nombre de bébés, d'enfants, de chiens, de chats) : par clé `voyage:personne`
+   * (`companionsKey`). Sur ce téléphone seulement, jamais synchronisé. Écrit par `src/services/companions.ts` ;
+   * toujours lu par `normalizeCompanions` (les anciennes versions y rangeaient une liste de cases cochées).
    */
-  companionsByKey: Record<string, Companion[]>;
+  companionsByKey: Record<string, CompanionCounts>;
+  /**
+   * Thèmes, catégorie « Événements » (match, concert, festival…) : par clé `voyage:personne`. Sur ce téléphone
+   * seulement, jamais synchronisé. Écrit par `src/services/eventTastes.ts`.
+   */
+  eventTastesByKey: Record<string, EventTaste[]>;
   /**
    * « Préparer le voyage » (le fil) : étapes passées par « Pas besoin » et moments déjà fêtés, par clé
    * `voyage:personne` (`prepKey`). Sur ce téléphone seulement. La progression, elle, se calcule (`prepThread.ts`).
@@ -109,6 +116,7 @@ const initialState: SessionState = {
   newsSeenByKey: {},
   routeStopByTrip: {},
   companionsByKey: {},
+  eventTastesByKey: {},
   prepByKey: {},
   inspirationLikedByUser: {},
   catalogAutoOff: false,

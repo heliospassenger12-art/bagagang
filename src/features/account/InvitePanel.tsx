@@ -8,6 +8,8 @@ import { t } from '@/i18n';
 import { copyInviteCode, createInvite, inviteLink, shareInviteMessage } from '@/services/onlineTrips';
 import { Button, Card, Text, useTheme, useToast } from '@/ui';
 
+import { useNameGate } from './useNameGate';
+
 export interface InvitePanelProps {
   ctx: TripContext;
   /** Création du voyage : l'écran a déjà son bouton principal, ceux d'ici restent discrets. */
@@ -26,6 +28,7 @@ export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps)
   const toast = useToast();
   const [code, setCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const { withName, sheet } = useNameGate(me);
   const make = async () => {
     if (busy) return;
     setBusy(true);
@@ -88,12 +91,13 @@ export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps)
           title={t('account.invite.create')}
           icon="link-outline"
           variant={quiet ? 'secondary' : 'primary'}
-          onPress={() => void make()}
+          onPress={() => withName(() => void make())}
           loading={busy}
           fullWidth
           testID="invite-create"
         />
       )}
+      {sheet}
     </View>
   );
 }

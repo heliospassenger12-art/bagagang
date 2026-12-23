@@ -1,6 +1,6 @@
 import type { InterestProfile } from './interests';
 import { haversineMeters, type GeoPoint } from './itinerary';
-import { rankPlaces, type Place, type RankedPlace } from './places';
+import { rankPlaces, type Place, type PlaceKind, type RankedPlace } from './places';
 import type { ID, InterestTheme } from './types';
 
 /** Autour du logement : assez large pour toute une ville, les plus proches passant devant. */
@@ -28,12 +28,21 @@ export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[
 /**
  * Idées à proposer : seulement celles de MES thèmes (`wide` : toutes), les plus proches du repère d'abord à
  * intérêt égal. Les goûts des autres et les coups de cœur continuent de jouer dans la note.
+ * `kinds` : genres voulus par une envie d'événement (stade, théâtre, cinéma), même hors de mes thèmes ; ils comptent
+ * alors comme un goût à moi, sinon les thèmes les repousseraient tout au bout du paquet.
  */
 export function swipePool(
   places: readonly Place[],
-  { themes, profiles, center, wide = false }: { themes: readonly InterestTheme[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean },
+  { themes, profiles, center, wide = false, kinds = [] }: { themes: readonly InterestTheme[]; kinds?: readonly PlaceKind[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean },
 ): RankedPlace[] {
-  return rankPlaces(places, { profiles, anchor: center?.point ?? null, radiusKm: wide ? 500 : SWIPE_RADIUS_KM, themes: wide ? [] : themes });
+  const options = { profiles, anchor: center?.point ?? null, radiusKm: wide ? 500 : SWIPE_RADIUS_KM };
+  if (wide || kinds.length === 0) return rankPlaces(places, { ...options, themes: wide ? [] : themes });
+  const people = profiles.filter((profile) => profile.themes.length > 0).length;
+  const mine = (place: Place) => place.themes.some((theme) => themes.includes(theme));
+  const wanted = places.filter((place) => mine(place) || kinds.includes(place.kind));
+  return rankPlaces(wanted, options)
+    .map((entry) => (themes.length === 0 || mine(entry.place) ? entry : { ...entry, score: Math.min(100, entry.score + Math.round(55 / Math.max(1, people))) }))
+    .sort((a, b) => b.score - a.score);
 }
 
 /** Nombre de cartes d'un paquet : assez pour choisir, pas assez pour se lasser. */

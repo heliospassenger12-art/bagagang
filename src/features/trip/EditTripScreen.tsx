@@ -10,7 +10,7 @@ import { setTripMobility } from '@/services/transport';
 import { deleteTrip, updateTrip } from '@/services/trips';
 import { Button, ScreenHeader, confirm, useToast } from '@/ui';
 
-import { CompanionChips } from './CompanionChips';
+import { CompanionCounters } from './CompanionCounters';
 import { resolveParticipants } from './resolveParticipants';
 import { TripForm } from './TripForm';
 import { tripDeleteMessage } from './tripDeleteMessage';
@@ -121,7 +121,7 @@ export function EditTripScreen() {
       creatorName={context.usersById[trip.createdBy]?.name}
       bottom={
         <>
-          <CompanionChips tripId={trip.id} meId={me.id} testID="edit-companions" />
+          <CompanionCounters tripId={trip.id} meId={me.id} testID="edit-companions" />
           {me.id === trip.createdBy ? (
             <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
           ) : null}

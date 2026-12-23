@@ -1,27 +1,12 @@
-import { StyleSheet, View } from 'react-native';
-
-import { INTEREST_THEMES } from '@/domain/interests';
 import type { InterestTheme } from '@/domain/types';
-import { ThemeTile } from '@/features/discover/ThemeTile';
-import { useTheme } from '@/ui';
+import { ThemePicker } from '@/features/discover/ThemePicker';
 
 export interface FavoriteThemesGridProps {
   selected: readonly InterestTheme[];
   onToggle: (theme: InterestTheme) => void;
 }
 
-/** Grille des thèmes (musées, street food, plages…) à cocher : goûts par défaut de la fiche. */
+/** Thèmes de la fiche (goûts par défaut), rangés par catégories. Les événements se choisissent dans chaque voyage. */
 export function FavoriteThemesGrid({ selected, onToggle }: FavoriteThemesGridProps) {
-  const { spacing } = useTheme();
-  return (
-    <View style={[styles.grid, { gap: spacing.sm }]} testID="profile-themes">
-      {INTEREST_THEMES.map((theme) => (
-        <ThemeTile key={theme} theme={theme} selected={selected.includes(theme)} onToggle={() => onToggle(theme)} />
-      ))}
-    </View>
-  );
+  return <ThemePicker themes={selected} onToggle={onToggle} testID="profile-themes" />;
 }
-
-const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
-});

@@ -61,6 +61,14 @@ describe('« Ça vous tente ? » : mes thèmes, autour du logement', () => {
     expect(ids(swipePool(all, { themes, profiles, center: { point: center, kind: 'center' } }))).toEqual(['essai-centre', 'essai-maison']);
   });
 
+  it('envies d’événements : leurs lieux s’ajoutent aux thèmes, sans passer derrière ; seules, elles suffisent', () => {
+    const theatre = { ...place('essai-theatre', 48.602, 7.782, ['art']), kind: 'theatre' } as Place;
+    const from = { point: home, kind: 'lodging' as const };
+    const mixed = swipePool([...all, theatre], { themes: ['food'] as never, kinds: ['theatre'], profiles, center: from });
+    expect(ids(mixed)).toEqual(['essai-maison', 'essai-theatre', 'essai-centre']);
+    expect(ids(swipePool([...all, theatre], { themes: [], kinds: ['theatre'], profiles: [], center: from }))).toEqual(['essai-theatre']);
+  });
+
   it('« Voir aussi les autres idées » : tous les thèmes, même plus loin', () => {
     const pool = swipePool(all, { themes: ['food'] as never, profiles, center: { point: home, kind: 'lodging' }, wide: true });
     expect(ids(pool).sort()).toEqual(['essai-centre', 'essai-loin', 'essai-maison', 'essai-musee']);

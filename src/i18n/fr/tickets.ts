@@ -44,12 +44,10 @@ export const tickets = {
     transport: {
       title: 'Nouveau billet',
       intro: 'Avion, train, bateau, bus',
-      switch: 'Un concert, un musée ? Par ici',
     },
     program: {
       title: 'Billet ou événement',
       intro: 'Concert, musée, visite…',
-      switch: 'Un billet de transport ? Par ici',
     },
     import: 'Importer un fichier ou une image',
     importHint: 'PDF ou capture d’écran : dates et QR code sont lus.',

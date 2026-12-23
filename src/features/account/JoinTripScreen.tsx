@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
 import { formatDateRange } from '@/domain/dates';
@@ -11,6 +12,8 @@ import { t, tn } from '@/i18n';
 import { joinTripWithCode, previewInvite } from '@/services/onlineTrips';
 import type { InvitePreview } from '@/services/sync/remote';
 import { Button, Card, Chip, EmptyState, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+
+import { useNameGate } from './useNameGate';
 
 /** « Rejoindre un voyage » : on tape (ou on reçoit par lien) le code d'un ami. */
 export function JoinTripScreen() {
@@ -26,6 +29,7 @@ export function JoinTripScreen() {
   const [preview, setPreview] = useState<InvitePreview | null>(null);
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  const { withName, sheet } = useNameGate(useCurrentUser());
   // « C'est moi » parmi les personnes prévues (`null` : pas dans la liste).
   const [guestId, setGuestId] = useState<string | null>(null);
 
@@ -144,7 +148,7 @@ export function JoinTripScreen() {
             <Button
               title={t('account.join.join')}
               icon="enter-outline"
-              onPress={() => void join()}
+              onPress={() => withName(() => void join())}
               loading={busy}
               fullWidth
               testID="join-confirm"
@@ -162,6 +166,7 @@ export function JoinTripScreen() {
           />
         )}
       </View>
+      {sheet}
     </Screen>
   );
 }

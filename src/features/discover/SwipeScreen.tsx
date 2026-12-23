@@ -9,15 +9,18 @@ import { formatDistance } from '@/domain/itinerary';
 import type { RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
 import { mustQuota, mustsLeft, swipeCenter, swipeDeck, swipeKey, swipePool, type SwipeAction } from '@/domain/swipe';
+import { eventPlaceKinds, FEW_IDEAS, featuredThemes, tripStyle } from '@/domain/themeGroups';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
+import { useEventTastes } from '@/services/eventTastes';
 import { haptics } from '@/services/haptics';
 import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
 import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
-import { durationLabel, joinNames, KIND_ICONS, kindLabel, placePath, priceLabel, themesPath } from './discoverDisplay';
+import { durationLabel, joinNames, KIND_ICONS, kindLabel, placePath, priceLabel, programPath, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
+import { EventTastesCard } from './EventTastesCard';
 import { useDiscoverData } from './useDiscoverData';
 import { usePlacePhoto } from './usePlacePhoto';
 import { useSwipeCandidates } from './useSwipeCandidates';
@@ -55,7 +58,16 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   const [round, setRound] = useState(0);
   // « Voir aussi les autres idées » : tous les thèmes, même plus loin.
   const [wide, setWide] = useState(false);
-  const themes = data.myRow?.themes ?? [];
+  // « Événements » : stades, théâtres et cinémas entrent dans les cartes ; ce qui a une date vient après, à la fin.
+  const eventTastes = useEventTastes(tripId, me.id);
+  const kinds = eventPlaceKinds(eventTastes);
+  // Rien de choisi : ce qui va avec ce genre de voyage (pas de musées pour un bivouac). « Voir aussi… » élargit.
+  const style = tripStyle(trip);
+  const wild = style === 'trek' || style === 'bivouac';
+  const mine = data.myRow?.themes ?? [];
+  const themes = mine.length + eventTastes.length > 0 ? mine : featuredThemes(style);
+  // Seulement des envies à dates (concert, festival) : pas de cartes, on va droit à « Vos événements ».
+  const datesOnly = mine.length === 0 && eventTastes.length > 0 && kinds.length === 0;
   const center = useMemo(
     () => swipeCenter(data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point })), data.city?.center ?? data.center, me.id),
     [data.steps, data.city, data.center, me.id],
@@ -67,7 +79,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   if (history.length === 0 && drawn !== candidates.length) setDrawn(candidates.length);
   const deck = useMemo(
     () =>
-      swipeDeck(swipePool(candidates, { themes, profiles: data.profiles, center, wide }), {
+      swipeDeck(datesOnly && !wide ? [] : swipePool(candidates, { themes, kinds, profiles: data.profiles, center, wide }), {
         wishedIds: [...(data.myRow?.wishes ?? []), ...(data.myRow?.maybes ?? [])].map((wish) => wish.placeId),
         skippedIds: skipped ?? [],
         hasPhoto: (entry) => !!knownPlacePhoto(entry.place),
@@ -201,16 +213,19 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       }))
       .filter((item) => item.names.length > 0);
     const nothing = candidates.length === 0;
-    const more = !wide && !nothing && themes.length > 0;
+    const more = !wide && !nothing && themes.length + eventTastes.length > 0;
     // Aucun lieu connu pour ces thèmes ici : on le dit (ce n'est pas « déjà tout vu »).
-    const noMatch = more && deck.length === 0 && swipePool(candidates, { themes, profiles: data.profiles, center }).length === 0;
+    const known = datesOnly ? 0 : swipePool(candidates, { themes, kinds, profiles: data.profiles, center }).length;
+    const noMatch = more && deck.length === 0 && known === 0;
+    // Bivouac, petit village… : on le dit, et on propose la suite utile.
+    const few = !wide && !datesOnly && known < FEW_IDEAS && (deck.length === 0 || wild);
     return (
       <Screen scroll header={header} testID="swipe-screen">
         <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
           <EmptyState
             icon={likedIds.length > 0 ? 'heart' : 'checkmark-circle-outline'}
-            title={nothing ? t('discover.swipe.noneTitle') : noMatch ? t('discover.swipe.noMatchTitle') : deck.length === 0 ? t('discover.swipe.emptyTitle') : t('discover.swipe.doneTitle')}
-            message={nothing ? t('discover.swipe.noneHint') : noMatch ? t('discover.swipe.noMatchHint') : deck.length === 0 ? t(more ? 'discover.swipe.themesDone' : 'discover.swipe.emptyHint') : likedIds.length === 0 ? t('discover.swipe.doneNone') : tn('discover.swipe.doneLiked', likedIds.length)}
+            title={nothing ? t('discover.swipe.noneTitle') : noMatch && datesOnly ? t('discover.eventTastes.title') : noMatch ? t('discover.swipe.noMatchTitle') : deck.length === 0 ? t('discover.swipe.emptyTitle') : t('discover.swipe.doneTitle')}
+            message={(nothing || noMatch) && wild && !datesOnly ? t('discover.tripStyles.noneWild') : nothing ? t('discover.swipe.noneHint') : noMatch && datesOnly ? t('discover.eventTastes.datesOnly') : noMatch ? t('discover.swipe.noMatchHint') : deck.length === 0 ? t(more ? 'discover.swipe.themesDone' : 'discover.swipe.emptyHint') : likedIds.length === 0 ? t('discover.swipe.doneNone') : tn('discover.swipe.doneLiked', likedIds.length)}
             testID="swipe-done"
           />
           {mustCount + maybeCount > 0 ? (
@@ -218,6 +233,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
               {[mustCount > 0 ? tn('discover.swipe.doneMust', mustCount) : null, maybeCount > 0 ? tn('discover.swipe.doneMaybe', maybeCount) : null].filter(Boolean).join(' · ')}
             </Text>
           ) : null}
+          <EventTastesCard tripId={tripId} tastes={eventTastes} data={data} />
           {shared.length > 0 ? (
             <Card testID="swipe-shared">
               <Text variant="headline" accessibilityRole="header">
@@ -236,9 +252,10 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
               </View>
             </Card>
           ) : null}
+          {few ? <Button title={t('discover.tripStyles.toProgram')} variant="accent" icon="calendar-outline" onPress={() => router.replace(programPath(tripId))} testID="swipe-program" /> : null}
           {nothing ? (
             <>
-              <Button title={t('discover.swipe.explore')} icon="compass-outline" onPress={() => router.navigate(`/trip/${tripId}/discover`)} testID="swipe-explore" />
+              <Button title={t('discover.swipe.explore')} variant={few ? 'tonal' : undefined} icon="compass-outline" onPress={() => router.navigate(`/trip/${tripId}/discover`)} testID="swipe-explore" />
               <Button title={t('discover.swipe.writeWish')} variant="tonal" icon="create-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine&add=1`)} testID="swipe-write" />
             </>
           ) : (
@@ -246,7 +263,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
               {t('discover.swipe.privacy')}
             </Text>
           )}
-          {more ? <Button title={t('discover.swipe.wider')} variant={noMatch ? 'accent' : 'tonal'} icon="albums-outline" onPress={widen} testID="swipe-wider" /> : null}
+          {more ? <Button title={t('discover.swipe.wider')} variant={noMatch && !few ? 'accent' : 'tonal'} icon="albums-outline" onPress={widen} testID="swipe-wider" /> : null}
           {noMatch ? <Button title={t('discover.swipe.changeThemes')} variant="tonal" onPress={() => router.replace(themesPath(tripId))} testID="swipe-themes" /> : null}
           {nothing || noMatch ? null : <Button title={t('discover.swipe.seeWishes')} icon="heart-outline" onPress={() => router.replace(`/trip/${tripId}/wishes?show=mine`)} testID="swipe-see-wishes" />}
           {history.length > 0 ? (

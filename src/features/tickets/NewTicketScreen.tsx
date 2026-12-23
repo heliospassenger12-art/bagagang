@@ -228,14 +228,6 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
           </Text>
         </View>
 
-        <Button
-          title={t(`tickets.source.${scope}.switch`)}
-          variant="ghost"
-          size="sm"
-          onPress={() => setScope(scope === 'program' ? 'transport' : 'program')}
-          style={styles.switch}
-          testID="ticket-source-switch"
-        />
       </View>
       <ActionSheet
         visible={importMenu}
@@ -284,6 +276,5 @@ function SourceRow({ title, icon, onPress, disabled, testID }: { title: string; 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
-  switch: { alignSelf: 'center' },
   bubble: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });

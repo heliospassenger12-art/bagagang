@@ -18,7 +18,7 @@ import { checkPaypalMe } from '@/domain/payments';
 import { checkPhone } from '@/domain/phone';
 import { checkEmail, cleanLastName } from '@/domain/profile';
 import type { ID, User } from '@/domain/types';
-import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor } from '@/domain/users';
+import { AVATAR_COLORS, pickAvatarColor, simulatedTravelersFor, UNNAMED } from '@/domain/users';
 
 import { forgetAccountOnReset } from './account';
 import { cancelSimulatedReplies } from './chat';
@@ -68,10 +68,10 @@ export async function createDeviceUser(name: string): Promise<User> {
 /**
  * Termine l'accueil : crée le propriétaire du téléphone, prépare les trois
  * voyageurs simulés et marque l'accueil comme fait (l'app s'ouvrira ensuite
- * directement sur « Mes voyages »).
+ * directement sur « Mes voyages »). `null` ou vide : prénom passé, redemandé au moment d'inviter (`isUnnamed`).
  */
-export async function completeOnboarding(name: string): Promise<User> {
-  const user = await createDeviceUser(name);
+export async function completeOnboarding(name: string | null): Promise<User> {
+  const user = await createDeviceUser(name?.trim() ? name : UNNAMED);
   await ensureSimulatedTravelers();
   session.set({ onboardingDone: true });
   return user;

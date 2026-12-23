@@ -79,6 +79,15 @@ export function AccountMenu({ me, tripId, members, onOpen, onChanged }: AccountM
         />
         <Divider inset={56} />
         <ListRow
+          title={t('onboarding.tour.entry')}
+          subtitle={t('onboarding.tour.entryHint')}
+          left={<Icon name="play-circle-outline" tone="primary" />}
+          onPress={() => onOpen('/tutorial')}
+          chevron
+          testID="account-tutorial"
+        />
+        <Divider inset={56} />
+        <ListRow
           title={t('trip.account.settings')}
           left={<Icon name="settings-outline" tone="secondary" />}
           onPress={() => onOpen('/settings')}

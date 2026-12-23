@@ -18,13 +18,14 @@ export function seasonalWhen(event: Pick<SeasonalEvent, 'window'>, occurrence: O
   return t('discover.seasonal.usual', { period: from === until ? from : `${from} – ${until}` });
 }
 
-/** Ce qui change chaque semaine et que l'app ne peut pas lister : boutiques éphémères, matchs, courses ouvertes. */
-export type LiveSearch = 'popup' | 'matches' | 'races';
-export const LIVE_SEARCHES: readonly LiveSearch[] = ['popup', 'matches', 'races'];
+/** Ce qui change chaque semaine et que l'app ne peut pas lister : boutiques éphémères, matchs, concerts, courses ouvertes. */
+export type LiveSearch = 'popup' | 'matches' | 'concerts' | 'races';
+export const LIVE_SEARCHES: readonly LiveSearch[] = ['popup', 'matches', 'concerts', 'races'];
 
 const LIVE_WORDS: Record<LiveSearch, string> = {
   popup: 'boutique éphémère pop-up store',
   matches: 'match compétition sportive billets',
+  concerts: 'concert billets',
   races: 'course à pied inscription',
 };
 

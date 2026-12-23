@@ -3,15 +3,17 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { INTEREST_THEMES } from '@/domain/interests';
 import { GROUP, PRIVATE } from '@/domain/permissions';
 import { searchPlaces } from '@/domain/places';
+import { eventPlaceKinds, FEW_IDEAS, featuredThemes, tripStyle } from '@/domain/themeGroups';
+import { swipeCenter, swipePool } from '@/domain/swipe';
 import { isFromProfile } from '@/domain/profile';
 import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addWish, removeWish, setMyInterestsShare, toggleMyTheme } from '@/services/discover';
+import { toggleEventTaste, useEventTastes } from '@/services/eventTastes';
 import { haptics } from '@/services/haptics';
 import {
   Badge,
@@ -34,9 +36,11 @@ import {
 
 import { BudgetEditor } from './BudgetEditor';
 import { TeamEstimateCard } from './TeamEstimateCard';
-import { KIND_ICONS, kindLabel, placePath, swipePath } from './discoverDisplay';
-import { ThemeTile } from './ThemeTile';
+import { KIND_ICONS, kindLabel, placePath, programPath, swipePath } from './discoverDisplay';
+import { ThemePicker } from './ThemePicker';
+import { TripStyleTitle } from './TripStyleTitle';
 import { useDiscoverData } from './useDiscoverData';
+import { useSwipeCandidates } from './useSwipeCandidates';
 
 /**
  * « Mes goûts » : thèmes aimés, lieux incontournables, et qui les voit (privé par défaut).
@@ -52,16 +56,31 @@ export function InterestsScreen() {
 }
 
 function InterestsContent({ ctx }: { ctx: TripContext }) {
-  const { tripId, me, members } = ctx;
+  const { tripId, trip, me, members } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
   const params = useLocalSearchParams<{ welcome?: string | string[]; then?: string | string[] }>();
   const welcome = (Array.isArray(params.welcome) ? params.welcome[0] : params.welcome) === '1';
   const toIdeas = (Array.isArray(params.then) ? params.then[0] : params.then) === 'ideas';
-  const { myRow, places } = useDiscoverData(ctx);
+  const data = useDiscoverData(ctx);
+  const { myRow, places } = data;
   const [query, setQuery] = useState('');
 
   const themes = myRow?.themes ?? [];
+  const eventTastes = useEventTastes(tripId, me.id);
+  const style = tripStyle(trip);
+  // Combien d'idées « Ça vous tente ? » aurait à montrer (mêmes règles) : s'il y en a peu, on le dit AVANT.
+  const candidates = useSwipeCandidates(ctx, places);
+  const known = useMemo(() => {
+    const chosen = myRow?.themes ?? [];
+    const lodgings = data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point }));
+    const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id);
+    // Des envies à dates (concert, festival) ont leur suite, même sans lieu connu.
+    if (eventTastes.some((taste) => eventPlaceKinds([taste]).length === 0)) return FEW_IDEAS;
+    const themes = chosen.length + eventTastes.length > 0 ? chosen : featuredThemes(style);
+    return swipePool(candidates, { themes, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center }).length;
+  }, [candidates, data, eventTastes, me.id, myRow, style]);
+  const wild = style === 'trek' || style === 'bivouac';
   const wishes = useMemo(() => myRow?.wishes ?? [], [myRow]);
   const visibility = myRow?.visibility ?? 'private';
   const results = useMemo(() => {
@@ -111,14 +130,21 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
       }
       footer={
         toIdeas ? (
-          <Button
-            title={t('discover.interests.toIdeas')}
-            variant="accent"
-            size="lg"
-            fullWidth
-            onPress={() => router.replace(swipePath(tripId))}
-            testID="interests-next"
-          />
+          <View style={{ gap: spacing.xs }}>
+            {known > 0 ? (
+              <Button title={t('discover.interests.toIdeas')} variant="accent" size="lg" fullWidth onPress={() => router.replace(swipePath(tripId))} testID="interests-next" />
+            ) : null}
+            {known < FEW_IDEAS ? (
+              <Button
+                title={t('discover.tripStyles.toProgram')}
+                variant={known > 0 ? 'ghost' : 'accent'}
+                size={known > 0 ? 'md' : 'lg'}
+                fullWidth
+                onPress={() => router.replace(programPath(tripId))}
+                testID="interests-program"
+              />
+            ) : null}
+          </View>
         ) : undefined
       }
       testID="interests-screen">
@@ -134,24 +160,30 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
 
         {/* --- Thèmes ----------------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
-          <View style={styles.between}>
-            <Text variant="title2" accessibilityRole="header">
-              {t('discover.interests.themesTitle')}
+          <TripStyleTitle trip={trip} meId={me.id} />
+          {toIdeas && known < FEW_IDEAS ? (
+            <Text variant="callout" tone="secondary" testID="interests-few">
+              {t(known > 0 ? (wild ? 'discover.tripStyles.fewWild' : 'discover.tripStyles.few') : wild ? 'discover.tripStyles.noneWild' : 'discover.tripStyles.none')}
             </Text>
+          ) : null}
+          {themes.length + eventTastes.length > 0 ? (
             <Text variant="footnote" tone="secondary" testID="interests-count">
-              {tn('discover.interests.selectedCount', themes.length)}
+              {tn('discover.interests.selectedCount', themes.length + eventTastes.length)}
             </Text>
-          </View>
+          ) : null}
           {isFromProfile(myRow) ? (
             <Text variant="footnote" tone="secondary" testID="interests-from-profile">
               {t('discover.interests.fromProfile')}
             </Text>
           ) : null}
-          <View style={[styles.grid, { gap: spacing.sm }]}>
-            {INTEREST_THEMES.map((theme) => (
-              <ThemeTile key={theme} theme={theme} selected={themes.includes(theme)} onToggle={() => toggle(theme)} />
-            ))}
-          </View>
+          <ThemePicker
+            // Autre genre de voyage : les catégories mises en avant se rouvrent.
+            key={style}
+            style={style}
+            themes={themes}
+            onToggle={toggle}
+            events={{ chosen: eventTastes, onToggle: (taste) => void run(() => toggleEventTaste(tripId, taste, me.id)) }}
+          />
         </View>
 
         {/* --- Budget (même partage que les goûts) --------------------------------------- */}
@@ -302,5 +334,4 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap' },
 });

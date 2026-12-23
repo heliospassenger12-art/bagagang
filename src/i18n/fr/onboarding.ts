@@ -1,10 +1,41 @@
-/** Textes de la bienvenue (premier lancement de l'app) : un seul écran. */
+/** Textes de la première ouverture : le prénom, les trois façons de commencer, le tutoriel. */
 export const onboarding = {
-  title: 'Le voyage entre potes, sans prise de tête',
+  title: 'Comment\nvous appelez-vous ?',
   imageLabel: 'Des amis préparent un voyage ensemble',
   namePlaceholder: 'Votre prénom',
-  nameRequired: 'Il manque votre prénom.',
-  submit: 'C’est parti',
+  submit: 'Continuer',
   submitInvited: 'Rejoindre mes amis',
-  privacyLine: 'Tout est privé, sauf ce que vous partagez.',
+  skip: 'Passer',
+  laterLine: 'Le reste se complète plus tard.',
+  welcome: 'Bienvenue !',
+  welcomeName: 'Bienvenue {name} !',
+  choiceTitle: 'On commence\npar quoi ?',
+  later: 'Plus tard',
+  ways: {
+    organize: { title: 'J’organise mon premier voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
+    import: { title: 'J’importe mes réservations', hint: 'et je complète le reste dans BagaGang' },
+    ideas: { title: 'Je cherche des idées de voyage', hint: '100 idées en Europe' },
+  },
+  tutorial: 'Découvrir l’app en 1 minute',
+  /** Prénom demandé plus tard, au moment d'inviter ou de rejoindre. */
+  askName: {
+    title: 'Votre prénom ?',
+    hint: 'Pour que vos amis vous reconnaissent.',
+    save: 'Continuer',
+  },
+  tour: {
+    entry: 'Découvrir l’app',
+    entryHint: 'En 1 minute',
+    skip: 'Passer',
+    next: 'Suivant',
+    done: 'C’est compris',
+    pageA11y: 'Page {page} sur {total}',
+    pages: {
+      organize: { title: 'Trois questions, et c’est lancé', text: 'Où et quand, qui vient, quel budget. Ensuite, l’onglet Voyage vous guide jusqu’au départ.' },
+      import: { title: 'Vos réservations au même endroit', text: 'Importez un mail ou un billet : vous vérifiez, l’app range les dates, l’adresse et le prix.' },
+      swipe: { title: 'Des idées à faire glisser', text: 'Onglet Explorer : à droite si ça vous tente, à gauche sinon.' },
+      program: { title: 'Le programme, jour par jour', text: 'Onglet Programme : un agenda de 6 h à minuit, ou une simple liste.' },
+      private: { title: 'Privé, sauf si vous partagez', text: 'Listes, billets, dépenses, photos : vous choisissez qui voit quoi.' },
+    },
+  },
 } as const;

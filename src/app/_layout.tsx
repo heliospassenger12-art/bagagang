@@ -14,6 +14,7 @@ import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
 import { LaunchAnimation } from '@/features/launch/LaunchAnimation';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
+import { StartVeil } from '@/features/start/StartVeil';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
 
 // Écran de secours si un écran plante : jamais de page blanche, les données restent en place.
@@ -63,6 +64,7 @@ function RootNavigator() {
           <Stack.Protected guard={onboardingDone} redirectTo="onboarding">
             <Stack.Screen name="index" />
             <Stack.Screen name="settings" />
+            <Stack.Screen name="tutorial" />
             <Stack.Screen name="profile" />
             <Stack.Screen name="memories" />
             <Stack.Screen name="suggestions" />
@@ -79,6 +81,7 @@ function RootNavigator() {
           <Stack.Screen name="rejoindre/[code]" />
           <Stack.Screen name="dev/ui" />
         </Stack>
+        <StartVeil />
         {launching ? <LaunchAnimation onDone={() => setLaunching(false)} /> : null}
         {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
         <AppLockGate />

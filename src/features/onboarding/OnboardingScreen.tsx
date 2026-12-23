@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -8,60 +8,84 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
+import { StartChoice } from '@/features/start/StartChoice';
+import { START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
 import { deviceCurrency } from '@/services/device';
 import { haptics } from '@/services/haptics';
-import { saveMyProfile } from '@/services/profile';
+import { setHomeCurrency } from '@/services/profile';
 import { completeOnboarding } from '@/services/users';
-import { BrandTitle, Button, Icon, ONBOARDING_IMAGES, Text, TextField, useSafeInsets, useTheme, useToast, Wordmark } from '@/ui';
+import { BrandTitle, Button, ONBOARDING_IMAGES, PressableScale, Text, TextField, type TextFieldRef, useSafeInsets, useTheme, useToast, Wordmark } from '@/ui';
 import { brand } from '@/ui/brand';
 
 /**
- * Bienvenue : UN seul écran. La bande de voyageurs, le nom BagaGang, le prénom, et c'est parti :
- * on arrive sur l'accueil, où « Nouveau voyage » attend. Le reste de la fiche (nom, devise,
- * téléphone…) se complète plus tard dans « Mon profil ». Couleurs de marque, comme l'ouverture.
+ * Première ouverture, une seule fois : le prénom (facultatif, rien d'autre), puis trois façons de commencer
+ * (`StartChoice`). Le reste de la fiche se complète plus tard dans « Mon profil » ; un prénom passé est redemandé au
+ * moment d'inviter ou de rejoindre (`useNameGate`). `onboardingDone` est noté dès le prénom : fermer l'app ici mène
+ * ensuite à l'accueil, qui propose les mêmes trois départs. Couleurs de marque, comme l'ouverture.
  */
 export function OnboardingScreen() {
-  const { colors, spacing } = useTheme();
+  const { spacing } = useTheme();
   const insets = useSafeInsets();
   const toast = useToast();
   const onboardingDone = useSession((state) => state.onboardingDone);
   const invited = useSyncState((state) => state.pendingInviteCode !== null);
   const [name, setName] = useState('');
-  const [missing, setMissing] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [choosing, setChoosing] = useState(false);
+  const field = useRef<TextFieldRef>(null);
   const left = useRef(false);
 
-  // On remplace la bienvenue par l'accueil : « retour » n'y ramène jamais. Arrivé par un lien
-  // d'invitation, le voyage de l'ami s'ouvre par-dessus.
-  useEffect(() => {
-    if (!onboardingDone || busy || left.current) return;
+  // On remplace la première ouverture par l'accueil : « retour » n'y ramène jamais. L'écran choisi s'ouvre par-dessus.
+  const leave = (next?: Href) => {
+    if (left.current) return;
     left.current = true;
     router.replace('/');
-    if (invited) router.push('/join');
-  }, [onboardingDone, busy, invited]);
+    if (next) router.push(next);
+  };
 
-  const submit = async () => {
+  // Accueil déjà fait (utilisateur existant, adresse rouverte) : on n'y repasse pas. Arrivé par un lien
+  // d'invitation : pas de choix à faire, le voyage de l'ami s'ouvre.
+  useEffect(() => {
+    if (onboardingDone && !busy && !choosing) leave(invited ? '/join' : undefined);
+  }, [onboardingDone, busy, choosing, invited]);
+
+  const submit = async (given: string | null) => {
     if (busy) return;
-    if (name.trim() === '') {
-      setMissing(true);
-      haptics.warning();
-      return;
-    }
     setBusy(true);
     try {
-      const user = await completeOnboarding(name);
+      const user = await completeOnboarding(given);
       // Devise devinée d'après le pays du téléphone (modifiable dans « Mon profil »).
-      const values = { name, lastName: '', homeCurrency: knownCurrency(deviceCurrency()), phone: '', email: '' };
-      await saveMyProfile(user.id, values, user.id);
+      await setHomeCurrency(user.id, knownCurrency(deviceCurrency()), user.id);
       haptics.success();
+      if (!invited) setChoosing(true);
     } catch (error) {
-      toast.show(errorMessage(error, { invalid: t('onboarding.nameRequired') }), { tone: 'danger' });
+      toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
       setBusy(false);
     }
   };
 
+  if (choosing) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <StartChoice
+          name={name.trim() || null}
+          onChoose={(way) => leave(START_PATHS[way])}
+          onTutorial={() => router.push('/tutorial')}
+          onLater={() => leave()}
+        />
+      </>
+    );
+  }
+
+  const given = name.trim();
+  // « Continuer » sans rien écrire : on montre où écrire (« Passer » est juste dessous).
+  const next = () => {
+    if (given) void submit(given);
+    else field.current?.focus();
+  };
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined} testID="onboarding-step-welcome">
       <StatusBar style="dark" />
@@ -83,45 +107,40 @@ export function OnboardingScreen() {
           <BrandTitle size={28} color={brand.colors.sable} style={styles.center}>
             {t('onboarding.title')}
           </BrandTitle>
-          <View style={{ gap: spacing.xs }}>
-            <TextField
-              value={name}
-              onChangeText={(text) => {
-                setName(text);
-                setMissing(false);
-              }}
-              placeholder={t('onboarding.namePlaceholder')}
-              accessibilityLabel={t('onboarding.namePlaceholder')}
-              maxLength={40}
-              autoCapitalize="words"
-              autoComplete="given-name"
-              textContentType="givenName"
-              autoCorrect={false}
-              returnKeyType="go"
-              onSubmitEditing={() => void submit()}
-              testID="onboarding-name"
-            />
-            {missing ? (
-              <Text variant="footnote" weight="semibold" style={{ color: brand.colors.soleil }} accessibilityLiveRegion="polite">
-                {t('onboarding.nameRequired')}
-              </Text>
-            ) : null}
-          </View>
-          <Button
-            title={t(invited ? 'onboarding.submitInvited' : 'onboarding.submit')}
-            onPress={() => void submit()}
-            loading={busy}
-            variant="accent"
-            size="lg"
-            fullWidth
-            testID="onboarding-submit"
+          <TextField
+            ref={field}
+            value={name}
+            onChangeText={setName}
+            placeholder={t('onboarding.namePlaceholder')}
+            accessibilityLabel={t('onboarding.namePlaceholder')}
+            maxLength={30}
+            autoCapitalize="words"
+            autoComplete="given-name"
+            textContentType="givenName"
+            autoCorrect={false}
+            returnKeyType="go"
+            onSubmitEditing={next}
+            testID="onboarding-name"
           />
-          <View style={[styles.privacy, { gap: spacing.xs }]} testID="onboarding-privacy">
-            <Icon name="lock-closed" size={14} color={colors.onMedia} />
-            <Text variant="footnote" style={{ color: colors.onMedia }}>
-              {t('onboarding.privacyLine')}
-            </Text>
+          <View style={{ gap: spacing.xs }}>
+            <Button
+              title={t(invited ? 'onboarding.submitInvited' : 'onboarding.submit')}
+              onPress={next}
+              loading={busy}
+              variant="accent"
+              size="lg"
+              fullWidth
+              testID="onboarding-submit"
+            />
+            <PressableScale onPress={() => void submit(null)} disabled={busy} accessibilityRole="button" style={styles.skip} testID="onboarding-skip">
+              <Text variant="callout" weight="semibold" style={{ color: brand.colors.sable }}>
+                {t('onboarding.skip')}
+              </Text>
+            </PressableScale>
           </View>
+          <Text variant="footnote" align="center" style={{ color: brand.colors.sable }} testID="onboarding-later-line">
+            {t('onboarding.laterLine')}
+          </Text>
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -138,5 +157,5 @@ const styles = StyleSheet.create({
   image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   panel: { backgroundColor: brand.colors.lagon, borderTopLeftRadius: 36, borderTopRightRadius: 36 },
   center: { textAlign: 'center' },
-  privacy: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  skip: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

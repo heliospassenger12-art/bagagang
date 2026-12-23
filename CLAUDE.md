@@ -361,13 +361,23 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
   Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
 
+- **Thèmes rangés et adaptés au voyage** (23/12) : `src/domain/themeGroups.ts` range les goûts en sept catégories
+  repliables (`ThemePicker`) et met devant celles du style du voyage (`tripStyle`, déduit du type et du nom ; « Pour votre
+  bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est interdit ni coché d'avance. Les
+  sous-catégories d'« Événements » (matchs, concerts, festivals, spectacles, cinéma) restent sur le téléphone
+  (`session.eventTastesByKey`) : la base ne connaît que `themes`. Ne pas en ajouter sans vraie source (avant-premières,
+  expositions temporaires, salons : écartés). Moins de cinq vraies idées (`FEW_IDEAS`) : on le dit et on propose le
+  programme. « Nouveau billet » ne parle que de transports ; l'invitation aux concerts et musées est dans Programme.
 - **Sensations fortes, activités polaires, bébé / enfant / animal** (23/12) : genres venus d'OpenStreetMap par leurs
   ÉTIQUETTES seulement (`THRILL_THEMES`, `PISTE_KINDS`, `KID_TAGS` dans `src/domain/places.ts`), goût `thrills`
   (25 km, `THRILL_RADIUS_KM`) ; le polaire enrichit le groupe neige (`snow`, demandé seulement pour un séjour au ski,
   une station ou le filtre). Aucune règle connue (âge, poids, prix) : `needsOnSiteCheck` → « à vérifier sur place ».
-  Catalogue du séjour : partie `extra`. « Avec vous » (`src/domain/companions.ts`, `CompanionChips`,
-  `session.companionsByKey`) reste SUR LE TÉLÉPHONE : valises « Bébé », « Enfant », « Animal » (modèles `companion`,
-  catégories existantes : `checklist_category` est un type fermé en base), pastilles « Avec un bébé / un enfant / un
+  Catalogue du séjour : partie `extra`. « Avec vous » (`src/domain/companions.ts`, `CompanionCounters`,
+  `session.companionsByKey`) = des NOMBRES (0 à 9) de bébés, d'enfants, de chiens, de chats (jamais d'autre animal), SUR LE
+  TÉLÉPHONE seulement. Ancienne case cochée = 1 ; ancien « animal » = `unknownPet` : on demande « chien ou chat ? », sans
+  deviner. Valises « bébé », « enfant », « chien », « chat » (modèles `companion`, catégories existantes :
+  `checklist_category` est un type fermé en base) : seules les lignes `each` se multiplient par le nombre (pas le carnet de
+  santé, la litière…). Pastilles « Avec un bébé / un enfant / un
   animal » (genres choisis par la rédaction, jamais « adapté à »), vétérinaires et animaleries dans « Sur place ».
   Seuls faits affichés : `changing_table=yes` et `dog=yes|no|leashed`. Écartés faute d'étiquette sûre : rafting,
   canyoning, motoneige, pêche sur glace, aurores, fermes pédagogiques.
@@ -617,8 +627,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
-  Le début, court : Bienvenue = UN écran (prénom, `OnboardingScreen`) → accueil, dont le haut n'a qu'un bouton,
-  « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant) → TROIS QUESTIONS, une
+  Le début, court : animation d'ouverture → le prénom, seul et FACULTATIF (`OnboardingScreen` ; pas d'e-mail) → TROIS
+  façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
+  « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Une seule fois (`onboardingDone`). Prénom passé :
+  « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
+  compte. L'écran des choix est UN mouvement (1,65 s de vol, `flightPath.ts`) : l'avion relie les cartes par son fil et
+  réveille chaque scène (`Scenes.tsx`) ; au toucher, `StartVeil` (posé à la racine) emmène à l'écran suivant. Une seule
+  horloge, transform et opacité seulement, textes immobiles, rien ne bouge au repos, état final direct avec « Réduire les
+  animations ». Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
+  mes voyages, deux tuiles (importer, « Où partir ? » : `StartTiles`), puis des lignes (rejoindre, exemple avant le premier
+  voyage, globe, souvenirs, avis) → TROIS QUESTIONS, une
   par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +

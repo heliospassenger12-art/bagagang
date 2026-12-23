@@ -134,7 +134,7 @@ export const trip = {
       beach: 'Plage',
       boat: 'Bateau',
       ski: 'Ski',
-      trek: 'Rando',
+      trek: 'Rando, bivouac',
       city: 'Ville',
       weekend: 'Week-end',
       other: 'Autre',
@@ -272,9 +272,16 @@ export const trip = {
   companions: {
     title: 'Avec vous',
     hint: 'Pour vos valises et vos idées. Reste sur ce téléphone.',
-    baby: 'Bébé',
-    child: 'Enfant',
-    pet: 'Animal',
+    baby: 'Bébés',
+    child: 'Enfants',
+    dog: 'Chiens',
+    cat: 'Chats',
+    value: '{what} : {count}',
+    remove: '{what} : {count}, retirer un',
+    add: '{what} : {count}, ajouter un',
+    whichPet: 'Votre animal, chien ou chat ?',
+    oneDog: 'Un chien',
+    oneCat: 'Un chat',
   },
   /** Création du voyage : trois questions, une par écran, puis la valise. */
   start: {

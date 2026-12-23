@@ -380,19 +380,22 @@ export function quantityFor(item: TemplateItem, days: number, people = 1): numbe
  * - valise perso : quantités selon la durée, puis saison et activités ;
  * - « Matériel commun » (`audience: 'group'`) : quantités selon le nombre de personnes et matériel des activités ;
  * - to-do « Préparatifs » : démarches des activités et des grands groupes.
+ * - valise d'un compagnon : la durée, puis `count` (2 bébés = deux fois plus de bodys, mais un seul carnet) ;
  * Jamais de doublon : une ligne déjà présente (mêmes mots) n'est pas ajoutée.
  */
 export function adaptTemplateItems(
   template: Pick<ChecklistTemplate, 'key' | 'kind' | 'audience' | 'companion'> & { items: readonly TemplateItem[] },
   context: PackingContext | null,
+  count = 1,
 ): TemplateItem[] {
-  if (!context) return template.items.map((item) => ({ ...item }));
+  const times = (item: TemplateItem) => (item.each && Number.isFinite(count) ? Math.max(1, Math.floor(count)) : 1);
+  if (!context) return template.items.map((item) => ({ ...item, quantity: Math.min(99, (item.quantity ?? 1) * times(item)) }));
   const adapted: TemplateItem[] = template.items.map((item) => ({
     label: item.label,
     category: item.category,
-    quantity: quantityFor(item, context.days, context.people),
+    quantity: Math.min(99, quantityFor(item, context.days, context.people) * times(item)),
   }));
-  // Valise d'un bébé, d'un enfant ou d'un animal : la durée seulement (ni tenue de soirée, ni matériel d'adulte).
+  // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : la durée seulement (ni tenue de soirée, ni matériel d'adulte).
   if (template.companion) return adapted;
   const present = adapted.map((item) => normalize(item.label));
   const add = (extra: Extra) => {

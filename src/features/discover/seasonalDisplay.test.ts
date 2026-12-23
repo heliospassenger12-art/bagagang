@@ -36,7 +36,8 @@ describe('période d’un rendez-vous éphémère', () => {
     expect(stayMonthLabel('2027-03-14')).toBe('mars 2027');
     expect(liveSearchQuery('popup', ' Lyon ', '2027-03-14')).toBe('boutique éphémère pop-up store Lyon mars 2027');
     expect(liveSearchQuery('matches', 'Madrid', '2027-10-02')).toBe('match compétition sportive billets Madrid octobre 2027');
+    expect(liveSearchQuery('concerts', 'Lyon', '2027-03-14')).toBe('concert billets Lyon mars 2027');
     expect(liveSearchQuery('races', 'Berlin', '2027-09-25')).toBe('course à pied inscription Berlin septembre 2027');
-    expect(LIVE_SEARCHES).toEqual(['popup', 'matches', 'races']);
+    expect(LIVE_SEARCHES).toEqual(['popup', 'matches', 'concerts', 'races']);
   });
 });

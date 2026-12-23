@@ -14,7 +14,7 @@ import { setPlannedGuests, updateTrip } from '@/services/trips';
 import { createSimulatedUser } from '@/services/users';
 import { Button, Chip, Text, TextField, useTheme, useToast } from '@/ui';
 
-import { CompanionChips } from './CompanionChips';
+import { CompanionCounters } from './CompanionCounters';
 import { StepScreen } from './StepScreen';
 import { TravelersStage, type StagePerson } from './TravelersStage';
 import { addParticipant, splitNames, suggestedTravelers, type ParticipantDraft } from './tripFormModel';
@@ -211,7 +211,7 @@ export function WhoStep({ ctx, caption, invited, onInvited, onBack, onNext }: Wh
           ) : null}
         </View>
         {/* Bébé, enfant, animal : pour les valises et les idées (reste sur ce téléphone). */}
-        <CompanionChips tripId={tripId} meId={me.id} />
+        <CompanionCounters tripId={tripId} meId={me.id} />
       </View>
     </StepScreen>
   );
