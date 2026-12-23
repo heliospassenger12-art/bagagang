@@ -8,7 +8,7 @@ import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { TeamEstimateCard } from '@/features/discover/TeamEstimateCard';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, SubTabs, Text, useTheme } from '@/ui';
+import { Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
 
 import { dayLabel } from './expenseDisplay';
 import { ExpenseRow } from './ExpenseRow';
@@ -84,11 +84,11 @@ function ExpensesContent({ ctx }: { ctx: TripContext }) {
 
   const header = (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.sm }}>
-      <SubTabs
+      <SegmentedControl
         options={[
-          { value: 'me', label: t('expenses.tabs.me'), icon: 'person-outline', tone: 'primary' },
-          { value: 'everyone', label: t('expenses.tabs.everyone'), icon: 'people-outline', tone: 'accent' },
-          { value: 'trip', label: t('expenses.tabs.trip'), icon: 'pie-chart-outline', tone: 'warning' },
+          { value: 'me', label: t('expenses.tabs.me'), icon: 'person-outline' },
+          { value: 'everyone', label: t('expenses.tabs.everyone'), icon: 'people-outline' },
+          { value: 'trip', label: t('expenses.tabs.trip'), icon: 'pie-chart-outline' },
         ]}
         value={tab}
         onChange={setTab}

@@ -115,11 +115,7 @@ interface Anchor {
 function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me, usersById } = ctx;
   const { spacing } = useTheme();
-  const params = useLocalSearchParams<{ around?: string | string[]; panel?: string | string[]; n?: string | string[] }>();
-  // Le globe des autres écrans ouvre directement les adresses pratiques (`?panel=practical&n=…`, `n` change à chaque toucher).
-  const one = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value);
-  const wantsPractical = one(params.panel) === 'practical';
-  const globeTap = wantsPractical ? (one(params.n) ?? '') : null;
+  const params = useLocalSearchParams<{ around?: string | string[] }>();
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
   const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown } = data;
@@ -160,13 +156,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   }, [city, center, centerKnown, placeName, steps, myRow, aroundParam]);
 
   const [anchorKey, setAnchorKey] = useState<string>(aroundParam ?? 'city');
-  const [panel, setPanel] = useState<Panel>(wantsPractical ? 'practical' : 'ideas');
-  // L'écran reste ouvert derrière les autres : un nouveau toucher du globe rouvre « Pratique ».
-  const [lastGlobeTap, setLastGlobeTap] = useState(globeTap);
-  if (globeTap !== lastGlobeTap) {
-    setLastGlobeTap(globeTap);
-    if (globeTap !== null) setPanel('practical');
-  }
+  const [panel, setPanel] = useState<Panel>('ideas');
   // L'onglet reste ouvert : « Activités proches de celle-ci » lui arrive par l'adresse, après coup.
   const [lastAround, setLastAround] = useState(aroundParam);
   if (aroundParam !== lastAround) {
@@ -561,7 +551,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                     testID="discover-view"
                   />
                 ) : null}
-                <CurrentUserChip hideNearby />
+                <CurrentUserChip />
               </>
             }
           />

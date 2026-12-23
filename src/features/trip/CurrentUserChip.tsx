@@ -20,7 +20,7 @@ export interface CurrentUserChipProps {
   size?: number;
   /** Cercle autour de l'avatar, pour le détacher d'un fond coloré (accueil). */
   ringColor?: string;
-  /** Cache le globe « adresses proches » (sur Explorer, qui a déjà son bouton carte). */
+  /** Cache le globe (raccourci vers la Terre en 3D). */
   hideNearby?: boolean;
   testID?: string;
 }
@@ -51,10 +51,10 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
 
   return (
     <View style={styles.row}>
-      {/* Dans un voyage : le globe mène aux adresses pratiques proches (Explorer › Pratique). */}
+      {/* Dans un voyage : le globe ouvre la Terre en 3D (« Où partir ? »). */}
       {tripId && !hideNearby ? (
         <PressableScale
-          onPress={() => router.push(`/trip/${tripId}/discover?panel=practical&n=${Date.now()}` as Href)}
+          onPress={() => router.push('/globe')}
           haptic="light"
           accessibilityRole="button"
           accessibilityLabel={t('trip.nearby.open')}
