@@ -7,9 +7,18 @@ import { TRANSIT_MODES, transitLineRoute, type TransitLine, type TransitMode } f
 import { t, tn } from '@/i18n';
 import { useIsOffline } from '@/services/network';
 import { downloadTransitLines, storedTransitLines, useTransitLines } from '@/services/transitLines';
-import { Button, Card, Chip, Divider, Icon, InfoButton, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Card, Chip, Divider, Icon, InfoButton, PressableScale, Text, useTheme, useToast, type IconName } from '@/ui';
 
-const MODE_ICONS: Record<TransitMode, IconName> = { subway: 'subway-outline', light_rail: 'train-outline', tram: 'train-outline' };
+const MODE_ICONS: Record<TransitMode, IconName> = {
+  subway: 'subway-outline',
+  light_rail: 'train-outline',
+  tram: 'train-outline',
+  funicular: 'trending-up-outline',
+  monorail: 'train-outline',
+  trolleybus: 'bus-outline',
+  bus: 'bus-outline',
+  ferry: 'boat-outline',
+};
 /** Lignes montrées avant « Tout voir ». */
 const FIRST = 12;
 
@@ -102,6 +111,11 @@ export function TransitLinesCard({ center, city }: { center: GeoPoint; city: str
             ) : null}
           </>
         )}
+        {entry?.busMissing ? (
+          <Text variant="footnote" tone="secondary" testID="transit-lines-bus-missing">
+            {t('transport.lines.busMissing')}
+          </Text>
+        ) : null}
         {entry ? (
           <View style={[styles.row, { gap: spacing.sm }]}>
             <Icon name="checkmark-circle-outline" size={16} tone="success" />
@@ -127,8 +141,17 @@ function LineRow({ line, showMode }: { line: TransitLine; showMode: boolean }) {
   const { colors, spacing, radius } = useTheme();
   const route = transitLineRoute(line);
   const mode = t(`transport.lines.mode.${line.mode}`);
+  const [open, setOpen] = useState(false);
+  const tint = line.colour ?? colors.border;
   return (
-    <View style={[styles.line, { gap: spacing.md, paddingVertical: spacing.sm }]} accessible accessibilityLabel={`${mode} ${line.ref}. ${route}`}>
+    <View>
+    <PressableScale
+      onPress={() => setOpen(!open)}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      accessibilityLabel={`${mode} ${line.ref}. ${route}. ${t('transport.lines.stopsA11y')}`}
+      testID={`transit-line-${line.mode}-${line.ref || line.name}`}>
+    <View style={[styles.line, { gap: spacing.md, paddingVertical: spacing.sm }]}>
       {/* La couleur vient d'OpenStreetMap (couleur officielle de la ligne) : c'est une donnée, pas un style. */}
       <View style={[styles.badge, { borderRadius: radius.sm, paddingHorizontal: spacing.xs, borderColor: line.colour ?? colors.border }]}>
         {line.ref ? (
@@ -143,12 +166,36 @@ function LineRow({ line, showMode }: { line: TransitLine; showMode: boolean }) {
         <Text variant="callout" numberOfLines={2}>
           {route || mode}
         </Text>
-        {route && showMode ? (
-          <Text variant="footnote" tone="secondary">
-            {mode}
-          </Text>
-        ) : null}
+        <Text variant="footnote" tone="secondary">
+          {[route && showMode ? mode : '', line.stops.length > 0 ? tn('transport.lines.stops', line.stops.length) : ''].filter(Boolean).join(' · ')}
+        </Text>
       </View>
+      <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} tone="tertiary" />
+    </View>
+    </PressableScale>
+    {open ? (
+      line.stops.length === 0 ? (
+        <Text variant="footnote" tone="tertiary" style={{ paddingBottom: spacing.sm }}>
+          {t('transport.lines.noStops')}
+        </Text>
+      ) : (
+        // Le plan de la ligne : ses arrêts dans l'ordre, reliés par un trait à sa couleur.
+        <View style={{ paddingLeft: spacing.lg, paddingBottom: spacing.md }} testID="transit-line-stops">
+          {line.stops.map((stop, index) => (
+            <View key={`${index}-${stop}`} style={[styles.stop, { gap: spacing.md }]}>
+              <View style={styles.rail}>
+                <View style={[styles.track, { backgroundColor: tint, opacity: index === 0 ? 0 : 1 }]} />
+                <View style={[styles.dot, { borderColor: tint, backgroundColor: colors.surface }]} />
+                <View style={[styles.track, { backgroundColor: tint, opacity: index === line.stops.length - 1 ? 0 : 1 }]} />
+              </View>
+              <Text variant={index === 0 || index === line.stops.length - 1 ? 'subhead' : 'footnote'} weight={index === 0 || index === line.stops.length - 1 ? 'semibold' : 'regular'} style={styles.flex}>
+                {stop}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )
+    ) : null}
     </View>
   );
 }
@@ -158,5 +205,9 @@ const styles = StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   flex: { flex: 1 },
   line: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  stop: { flexDirection: 'row', alignItems: 'center', minHeight: 30 },
+  rail: { width: 14, alignSelf: 'stretch', alignItems: 'center' },
+  track: { flex: 1, width: 3 },
+  dot: { width: 12, height: 12, borderRadius: 6, borderWidth: 3 },
   badge: { minWidth: 48, minHeight: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
 });

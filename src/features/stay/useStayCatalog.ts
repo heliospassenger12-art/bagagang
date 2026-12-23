@@ -5,9 +5,11 @@ import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { skiResortFor } from '@/data/ski';
+import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 import { todayISO, tripStatus } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
 import { canView } from '@/domain/permissions';
+import { tripTransportCities, wantsTransportIdeas } from '@/domain/transport';
 import { mainDestination, parseRoute } from '@/domain/roadTrip';
 import {
   catalogCounts,
@@ -25,6 +27,7 @@ import {
 import { useRoutePoints } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 import { useIsOffline } from '@/services/network';
+import { downloadMissingTransitLines } from '@/services/transitLines';
 import { downloadTripCatalog, useCatalogRun, useTripCatalogStore, type CatalogRunStatus } from '@/services/tripCatalog';
 
 /** Une étape du voyage et ce que le catalogue en sait. */
@@ -138,6 +141,22 @@ export function useStayCatalog(ctx: TripContext, options: { auto?: boolean } = {
       if (timer) clearInterval(timer);
     };
   }, [auto, offline, targetsKey, ready]);
+
+  // Les plans des réseaux (métro, tram, bus, bateau…) font partie du catalogue : ils partent une fois
+  // les lieux arrivés, pour ne pas charger deux fois le serveur. Seul le centre de la VILLE est envoyé.
+  const transitCenters = useMemo(
+    () => (wantsTransportIdeas(trip) ? tripTransportCities(trip.destination, events.filter((event) => canView(event, me.id, trip)), TRANSPORT_CITIES, genericTransportCity).map((city) => city.center) : []),
+    [trip, events, me.id],
+  );
+  const transitKeys = transitCenters.map((center) => catalogKey(center)).join(';');
+  const latestTransit = useRef(transitCenters);
+  useEffect(() => {
+    latestTransit.current = transitCenters;
+  });
+  useEffect(() => {
+    if (!auto || offline || !ready || transitKeys === '') return;
+    void downloadMissingTransitLines(latestTransit.current);
+  }, [auto, offline, ready, transitKeys]);
 
   const start = useCallback((force?: boolean) => {
     void downloadTripCatalog(latest.current, { manual: true, force: force === true });

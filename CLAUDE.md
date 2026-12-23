@@ -415,6 +415,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   « Chez des proches », tout le séjour, privé). Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
   recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
+- **Plans des lignes (mise à jour du 23/12)** : tous les réseaux fixes (métro, train léger, tram, funiculaire,
+  monorail, trolleybus, bus, bateau), avec les ARRÊTS de chaque ligne dans l'ordre (un sens, le plus complet) :
+  toucher une ligne déroule son plan. Deux demandes : tout sauf les bus (15 km), puis les bus (10 km) ; si les
+  bus échouent, le reste est gardé (`busMissing`). Téléchargés aussi tout seuls avec le catalogue du séjour
+  (`downloadMissingTransitLines` dans `useStayCatalog`, une fois les lieux arrivés). 5 villes gardées au plus.
+  Pas de trains de grandes lignes, pas de tracé sur carte, pas de plan officiel (droits d'auteur).
+  Serveurs Overpass : trois (`OVERPASS_URLS`) ; jamais testé sur de vraies réponses le 23/12 (serveurs en panne).
 - **« Lignes de métro et tram »** (`TransitLinesCard` dans Transports, `src/domain/transitLines.ts`,
   `src/services/transitLines.ts`) : téléchargées à la demande depuis OpenStreetMap (relations « route », étiquettes
   seulement) et gardées sur le téléphone (`escale.transit-lines.v1`, 12 villes) : numéro, terminus, couleur officielle.
