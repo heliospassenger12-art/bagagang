@@ -48,6 +48,8 @@ interface Row {
   maybeIds: ID[];
   /** Lieu de MES « pourquoi pas » : je peux le retirer. */
   myMaybeId?: string;
+  /** Envie PARTAGÉE (elle est dans l'accord du groupe) : seules celles-là sont « du groupe ». */
+  shared?: boolean;
 }
 
 /**
@@ -90,6 +92,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
         isPlace: false,
         mustIds: [],
         maybeIds: [],
+        shared: true,
       });
     }
     // Mes envies, même privées (je les vois toujours).
@@ -105,7 +108,7 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
     }
     for (const vote of agreement.wishes) {
       const key = `place:${vote.wish.placeId}`;
-      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true, mustIds: [...vote.mustIds], maybeIds: [...vote.maybeIds] });
+      byKey.set(key, { key, title: vote.wish.name, userIds: [...vote.userIds], mine: null, other: null, isPlace: true, mustIds: [...vote.mustIds], maybeIds: [...vote.maybeIds], shared: true });
     }
     // Mes lieux (« J'aime » de « Ça vous tente ? », cœur d'une fiche), même privés.
     for (const wish of myPlaces) {
@@ -142,7 +145,9 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
   }, [agreement, myIdeas, myPlaces, myMaybes, me.id]);
 
   const myRows = rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined || row.myMaybeId !== undefined);
-  const groupRows = rows.filter((row) => row.userIds.length > 0);
+  // « Le groupe » : seulement ce qui est partagé (même compte que « Les envies du groupe » d'Explorer).
+  // Mes envies encore privées restent dans « Mes envies ».
+  const groupRows = rows.filter((row) => row.shared && row.userIds.length > 0);
   const shownRows = show === 'mine' ? myRows : groupRows;
   const nameOf = (id: ID) => (id === me.id ? t('discover.group.you') : (ctx.usersById[id]?.name ?? '?'));
   const subtitleOf = (row: Row) =>

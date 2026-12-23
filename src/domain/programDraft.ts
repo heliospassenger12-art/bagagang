@@ -18,7 +18,7 @@
  *   avant tout le reste ; l'envie qu'ils réalisent n'est plus placée ailleurs ; s'ils tombent sur un
  *   événement déjà prévu, ils sont rendus dans `clashes`.
  */
-import { arrivalInstant, busyOf, type Busy, type SlotEvent } from './freeSlot';
+import { arrivalInstant, busyOf, TRANSPORT_BUFFER_MINUTES, type Busy, type SlotEvent } from './freeSlot';
 import { haversineMeters, isTransport, type GeoPoint } from './itinerary';
 import { slotInstant, slotOf } from './places';
 import type { InterestProfile } from './interests';
@@ -131,10 +131,30 @@ export interface FreeMoment {
   endsAt: string;
 }
 
+/** Un moment précis d'un jour : la case vide que la personne a touchée pour la remplir. */
+export interface SlotTarget {
+  day: ISODate;
+  moment: WishMoment;
+}
+
+/** Début d'un moment de la journée (minutes depuis minuit) : 9 h 30, 14 h, 21 h. */
+export function momentStartMinutes(moment: WishMoment): number {
+  return WINDOWS[moment].start;
+}
+
+/** Un événement DÉJÀ au programme ce jour-là (l'écran retrouve son titre par `id`). */
+export interface PlannedItem {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+}
+
 export interface DraftDay {
   day: ISODate;
   weather: DayWeather | null;
   slots: DraftSlot[];
+  /** Ce qui est déjà au programme ce jour-là (hors hébergement et autres « fonds ») : montré, jamais reproposé. */
+  planned: PlannedItem[];
   /** Matin, après-midi ou soir sans envie ni événement (jamais avant l'arrivée ni après le départ). */
   free: FreeMoment[];
 }
@@ -155,6 +175,21 @@ interface DayState {
   notAfter: number | null;
   slots: DraftSlot[];
   points: GeoPoint[];
+  /** Événements déjà au programme, à leurs heures réelles (sans battement). */
+  planned: readonly PlannedSpan[];
+}
+
+interface PlannedSpan extends PlannedItem {
+  start: number;
+  end: number;
+}
+
+/** Heures réelles d'un événement du programme, `null` s'il ne bloque rien (hébergement, date illisible). */
+function plannedSpan(event: SlotEvent): PlannedSpan | null {
+  const busy = busyOf(event);
+  if (!busy) return null;
+  const end = isTransport(event.type) ? busy.end - TRANSPORT_BUFFER_MINUTES * MINUTE : busy.end;
+  return { id: event.id, startsAt: new Date(busy.start).toISOString(), endsAt: new Date(end).toISOString(), start: busy.start, end };
 }
 
 function departureLimit(day: ISODate, lastDay: ISODate, tz: TimeZone, events: readonly SlotEvent[]): number | null {
@@ -184,7 +219,10 @@ function findStart(state: DayState, range: { start: number; end: number }, minut
   return null;
 }
 
-/** Les moments de la journée restés vides : aucune envie ni événement n'y tombe, et une heure y est libre. */
+/**
+ * Les moments de la journée restés vides : aucune envie ni événement n'y tombe, et une heure y est libre.
+ * Un moment où quelque chose est DÉJÀ au programme n'est jamais « libre », même s'il y reste une heure.
+ */
 function freeMoments(state: DayState, tz: TimeZone): FreeMoment[] {
   const out: FreeMoment[] = [];
   for (const moment of Object.keys(WINDOWS) as Window[]) {
@@ -193,7 +231,8 @@ function freeMoments(state: DayState, tz: TimeZone): FreeMoment[] {
     const end = Date.parse(slotInstant(state.day, range.end, tz));
     if (Number.isNaN(start) || Number.isNaN(end)) continue;
     const taken = state.slots.some((slot) => slot.kind !== 'meal' && Date.parse(slot.startsAt) < end && start < Date.parse(slot.endsAt));
-    if (taken || findStart(state, range, 60, tz) === null) continue;
+    const planned = state.planned.some((item) => item.start < end && start < item.end);
+    if (taken || planned || findStart(state, range, 60, tz) === null) continue;
     out.push({ moment, startsAt: new Date(start).toISOString(), endsAt: new Date(end).toISOString() });
   }
   return out;
@@ -245,6 +284,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
   if (days.length === 0) return { days: [], leftOver: [...input.wishes], clashes: [...(input.fixed ?? [])] };
   const weatherOf = new Map(input.weather.map((item) => [item.day, item]));
   const busy = events.map(busyOf).filter((item): item is Busy => !!item);
+  const planned = events.map(plannedSpan).filter((item): item is PlannedSpan => !!item);
   const first = days[0];
   const last = days[days.length - 1];
   const isStart = first === (input.tripStart ?? first);
@@ -278,6 +318,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
     notAfter: day === last ? lastLimit : null,
     slots: [],
     points: [],
+    planned,
   }));
 
   const occupy = (state: DayState, start: number, end: number, gap: boolean) => {
@@ -380,6 +421,10 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       day: state.day,
       weather: state.weather,
       slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
+      planned: planned
+        .filter((item) => slotOf(item.startsAt, tz).day === state.day)
+        .map(({ id, startsAt, endsAt }) => ({ id, startsAt, endsAt }))
+        .sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
       free: freeMoments(state, tz),
     })),
     leftOver,

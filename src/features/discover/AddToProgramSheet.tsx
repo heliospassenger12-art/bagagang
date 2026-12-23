@@ -33,6 +33,10 @@ export interface AddToProgramSheetProps {
   place: Place;
   /** Heure proposée (ex. après l'activité précédente) ; sinon le premier créneau libre de mon programme. */
   suggestedStart?: ISODateTime | null;
+  /** Partage proposé d'abord (celui de la « Proposition de séjour ») ; privé sinon. */
+  initialVisibility?: Extract<Visibility, 'private' | 'group'>;
+  /** Rappel discret sous le nom du lieu (« Pour mardi matin »). */
+  note?: string;
   onAdded: (event: PlanEvent) => void;
   /** Feuille réellement fermée : moment d'afficher un toast (sinon caché dessous sur iPhone). */
   onClosed?: () => void;
@@ -47,7 +51,7 @@ const SHARE_OPTIONS: SegmentedOption<Visibility>[] = [
  * « Ajouter au programme » : jour, heure (à l'heure du voyage), durée, et qui voit l'étape (privée par
  * défaut). Crée un événement du planning avec le point GPS du lieu : il apparaît dans l'itinéraire.
  */
-export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart, onAdded, onClosed }: AddToProgramSheetProps) {
+export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart, initialVisibility, note, onAdded, onClosed }: AddToProgramSheetProps) {
   const { spacing } = useTheme();
   const { trip, me, tripId } = ctx;
   const days = tripDayList(trip.startDate, trip.endDate);
@@ -59,7 +63,7 @@ export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart
   );
   const [day, setDay] = useState(initial && days.includes(initial.day) ? initial.day : (days[0] ?? ''));
   const [minutes, setMinutes] = useState(initial?.minutes ?? 10 * 60);
-  const [visibility, setVisibility] = useState<Visibility>('private');
+  const [visibility, setVisibility] = useState<Visibility>(initialVisibility ?? 'private');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const slots = SLOT_MINUTES.includes(minutes) ? SLOT_MINUTES : [...SLOT_MINUTES, minutes].sort((a, b) => a - b);
@@ -113,6 +117,11 @@ export function AddToProgramSheet({ visible, onClose, ctx, place, suggestedStart
         <Text variant="headline" numberOfLines={2}>
           {place.name}
         </Text>
+        {note ? (
+          <Text variant="footnote" tone="secondary" testID="add-to-program-note">
+            {note}
+          </Text>
+        ) : null}
         {days.length === 0 ? (
           <Text tone="secondary">{t('discover.add.noDays')}</Text>
         ) : (

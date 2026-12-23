@@ -174,14 +174,15 @@ export const planning = {
   /** Programmes : « Mon programme », « Tout le groupe », un sous-groupe. */
   program: {
     label: 'Programme affiché',
-    all: 'Tout le groupe',
+    all: 'Tout voir',
+    allA11y: 'Tout ce que vous voyez : le programme partagé et vos étapes privées',
     mine: 'Mon programme',
     subgroupOption: 'Programme de « {name} », {members}',
     manage: 'Sous-groupes',
     manageHint: 'Créer ou modifier les sous-groupes',
     sameTime: 'En même temps',
     sameTimeLabel: '{count} activités en même temps',
-    emptyMine: 'Rien de prévu pour vous dans ce programme. Touchez « Tout le groupe » pour voir le reste.',
+    emptyMine: 'Rien de prévu pour vous dans ce programme. Touchez « Tout voir » pour voir le reste.',
     emptySubgroup: 'Rien de prévu pour « {name} » pour l’instant.',
   },
   /** « Qui y va ? » sur un événement. */

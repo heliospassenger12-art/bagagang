@@ -10,7 +10,8 @@ import { appleMapsDirectionsUrl, formatDistance, googleMapsDirectionsUrl, havers
 import { canView } from '@/domain/permissions';
 import { bookingCategoryFor, placeBookingLink } from '@/domain/partners';
 import { placeFacts } from '@/domain/companions';
-import { mealSuggestions, needsOnSiteCheck, scorePlace, type Place } from '@/domain/places';
+import { mealSuggestions, needsOnSiteCheck, scorePlace, slotInstant, type Place } from '@/domain/places';
+import { momentStartMinutes } from '@/domain/programDraft';
 import type { User } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { DetailRow } from '@/features/planning/DetailRow';
@@ -55,6 +56,7 @@ import {
 import { EscaleStars } from './EscaleStars';
 import { MealRow } from './MealRow';
 import { PlacePhotoHeader } from './PlacePhotoHeader';
+import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
 
 /** Fiche d'un lieu : description, durée, horaires, prix, itinéraire, ajout au programme et aux envies. */
@@ -89,6 +91,8 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   const [adding, setAdding] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
   const [addedName, setAddedName] = useState<string | null>(null);
+  // Case de la « Proposition de séjour » à remplir (« mardi matin ») : l'ajout se fait à ce moment-là.
+  const target = useSlotTarget(tripId, me.id);
   const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
 
   const wished = !!data.myRow?.wishes.some((wish) => wish.placeId === place.id);
@@ -350,9 +354,19 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
         onClose={() => setAdding(false)}
         ctx={ctx}
         place={place}
+        suggestedStart={target ? slotInstant(target.day, momentStartMinutes(target.moment), trip.timezone) : null}
+        initialVisibility={target?.visibility}
+        note={target ? slotTargetLabel(target) : undefined}
         onAdded={(event) => {
           setAdding(false);
           setJustAdded(true);
+          if (target) {
+            // La case est remplie : retour sur la proposition (elle remplace cette fiche, « retour » mène à Explorer).
+            clearSlotTarget();
+            toast.show(t('discover.add.added', { name: event.title }), { tone: 'success', icon: 'calendar' });
+            router.replace(`/trip/${tripId}/wishes/organize`);
+            return;
+          }
           setAddedName(event.title);
         }}
         onClosed={() => {

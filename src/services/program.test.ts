@@ -52,6 +52,20 @@ describe('ajouter le brouillon au planning', () => {
     expect(db.list('planEvents')).toHaveLength(2);
   });
 
+  it('un repas « à choisir » (sans lieu) entre au planning SANS rappel ; une vraie activité garde les siens', async () => {
+    const [meal, visit] = await addDraftToPlanning(
+      TRIP,
+      [
+        { title: 'Essai déjeuner', startsAt: '2027-05-10T10:30:00.000Z', endsAt: '2027-05-10T12:00:00.000Z', noReminder: true },
+        { title: 'Essai visite', startsAt: '2027-05-10T13:00:00.000Z', endsAt: '2027-05-10T15:00:00.000Z' },
+      ],
+      GROUP,
+      'me',
+    );
+    expect(meal.reminders).toEqual([]);
+    expect(visit.reminders.length).toBeGreaterThan(0);
+  });
+
   it('refuse un non-participant, une liste vide, et un créneau qui finit avant de commencer', async () => {
     const item = { title: 'Kayak', startsAt: '2027-05-10T07:30:00.000Z', endsAt: '2027-05-10T09:30:00.000Z' };
     await expectError(addDraftToPlanning(TRIP, [item], GROUP, 'stranger'), 'forbidden');

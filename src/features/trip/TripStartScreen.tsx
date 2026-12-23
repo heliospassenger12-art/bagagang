@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { useRows, useTable } from '@/data/db';
@@ -12,6 +12,8 @@ import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 import { errorMessage } from '@/features/common/errorMessage';
 import { EntryDocsSheet, useEntryInfo } from '@/features/entry';
 import { t } from '@/i18n';
+import type { TripBudget } from '@/domain/types';
+import { setMyBudget } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { simulatedMembersOf } from '@/services/onlineTrips';
 import { updateTrip } from '@/services/trips';
@@ -108,7 +110,21 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
     return Array.from(ids);
   }, [expenses, me.id, trip.createdBy]);
 
-  const next = () => goToTrip(tripId);
+  // Budget réglé au curseur : gardé en quittant l'écran (« Voir mon voyage » ou « Passer »), sans bouton à part.
+  const budgetDraft = useRef<TripBudget | null>(null);
+  const next = async () => {
+    const budget = budgetDraft.current;
+    if (budget) {
+      try {
+        await setMyBudget(tripId, budget, me.id);
+        budgetDraft.current = null;
+      } catch (error) {
+        // Le voyage s'ouvre quand même : le budget se règle aussi dans « Mes goûts ».
+        toast.show(errorMessage(error, { invalid: t('budget.invalid') }), { tone: 'danger' });
+      }
+    }
+    goToTrip(tripId);
+  };
 
   const save = async () => {
     if (saving) return;
@@ -120,7 +136,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
       const memberIds = await resolveParticipants(participants);
       await updateTrip(tripId, { memberIds }, me.id);
       haptics.success();
-      next();
+      await next();
     } catch (error) {
       setSaving(false);
       toast.show(errorMessage(error, { invalid: t('trip.form.errors.accounts') }), { tone: 'danger' });
@@ -130,7 +146,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
   return (
     <StepScreen
       title={trip.name}
-      onSkip={next}
+      onSkip={() => void next()}
       testID="trip-start-who"
       footer={<Button title={t('trip.start.next')} onPress={() => void save()} loading={saving} size="lg" fullWidth testID="trip-start-next" />}>
       <View style={{ gap: spacing.xs }}>
@@ -165,7 +181,7 @@ function WhoStep({ ctx }: { ctx: TripContext }) {
       {/* Bébé, enfant, animal : pour les valises et les idées (reste sur ce téléphone). */}
       <CompanionChips tripId={tripId} meId={me.id} />
       {/* Le budget se donne dès la création : il sert ensuite aux idées et à la proposition de séjour. */}
-      <BudgetEditor ctx={ctx} />
+      <BudgetEditor ctx={ctx} onDraft={(budget) => (budgetDraft.current = budget)} />
     </StepScreen>
   );
 }

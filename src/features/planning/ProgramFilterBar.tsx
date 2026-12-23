@@ -21,13 +21,15 @@ export interface ProgramFilterBarProps {
 const groupKey = (id: ID) => `group:${id}`;
 
 /**
- * Rangée de pastilles « Tout le groupe · Mon programme · <sous-groupes> · Sous-groupes » en haut du
+ * « Tout voir » = tout ce que l'identité affichée voit : le programme partagé ET ses propres étapes privées
+ * (jamais celles d'un autre). D'où ce nom, plutôt que « Tout le groupe ».
+ * Rangée de pastilles « Tout voir · Mon programme · <sous-groupes> · Sous-groupes » en haut du
  * planning et de l'itinéraire. Chaque sous-groupe a sa couleur, reprise sur les cartes.
  */
 export function ProgramFilterBar({ value, onChange, subgroups, onManage, quiet, testID }: ProgramFilterBarProps) {
   const { spacing } = useTheme();
   const options: CategoryTileOption<string>[] = [
-    { value: 'all', label: t('planning.program.all'), icon: 'people-outline', testID: `${testID}-all` },
+    { value: 'all', label: t('planning.program.all'), accessibilityLabel: t('planning.program.allA11y'), icon: 'apps-outline', testID: `${testID}-all` },
     { value: 'mine', label: t('planning.program.mine'), icon: 'person-outline', tone: 'success', testID: `${testID}-mine` },
     ...subgroups.map((group) => ({
       value: groupKey(group.id),

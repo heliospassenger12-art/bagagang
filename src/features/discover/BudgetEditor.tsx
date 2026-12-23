@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { budgetGuide, budgetScale, budgetToSlider, budgetWindow, isEmptyBudget, sliderToBudget } from '@/domain/budget';
 import { formatMoney } from '@/domain/money';
+import type { TripBudget } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { setMyBudget } from '@/services/discover';
@@ -12,8 +13,12 @@ import { Button, Card, InfoButton, RangeSlider, Text, useTheme, useToast } from 
 
 import { levelLabel, useTripBudget } from './useTripBudget';
 
-/** « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent. */
-export function BudgetEditor({ ctx }: { ctx: TripContext }) {
+/**
+ * « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent.
+ * Avec `onDraft` (étape « Qui vient ? »), plus de bouton « Enregistrer » : l'écran reçoit le budget réglé
+ * (ou `null` si rien n'a changé) et l'enregistre lui-même quand on continue.
+ */
+export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (budget: TripBudget | null) => void }) {
   const { tripId, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
@@ -30,6 +35,11 @@ export function BudgetEditor({ ctx }: { ctx: TripContext }) {
 
   const budget = touched ? sliderToBudget(range.low, range.high, scale) : { minMinor: null, maxMinor: null };
   const { minMinor, maxMinor } = budget;
+  // Réglage pas encore enregistré : signalé à l'écran qui enregistre en continuant.
+  const dirty = minMinor !== (mine?.minMinor ?? null) || maxMinor !== (mine?.maxMinor ?? null);
+  useEffect(() => {
+    onDraft?.(dirty ? { minMinor, maxMinor } : null);
+  }, [onDraft, dirty, minMinor, maxMinor]);
   const guide = maxMinor !== null && maxMinor > 0 ? budgetGuide(maxMinor, currency, days) : null;
   const money = (minor: number) => formatMoney(minor, currency, { compact: true });
   const rangeText =
@@ -136,7 +146,7 @@ export function BudgetEditor({ ctx }: { ctx: TripContext }) {
         <Text variant="caption" tone="tertiary">
           {t('budget.shareNote')}
         </Text>
-        <Button title={t('budget.save')} onPress={() => void save()} testID="budget-save" />
+        {onDraft ? null : <Button title={t('budget.save')} onPress={() => void save()} testID="budget-save" />}
         {touched ? (
           <Button title={t('budget.clear')} variant="ghost" size="sm" onPress={reset} testID="budget-clear" />
         ) : null}

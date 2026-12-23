@@ -20,6 +20,8 @@ export interface DraftPlanItem {
   point?: GeoPoint | null;
   location?: string;
   notes?: string;
+  /** Créneau sans rien de précis (repas « à choisir ») : aucun rappel, pour ne pas sonner en série. */
+  noReminder?: boolean;
 }
 
 /**
@@ -56,6 +58,7 @@ export async function addDraftToPlanning(
           notes: item.notes ?? '',
           ...(item.point ? { latitude: item.point.latitude, longitude: item.point.longitude } : {}),
           share,
+          ...(item.noReminder ? { reminders: [] } : {}),
         },
         actorId,
       ),

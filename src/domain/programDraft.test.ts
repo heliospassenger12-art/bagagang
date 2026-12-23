@@ -1,5 +1,5 @@
 import {
-  draftDays, collectDraftWishes, draftProgram, isEveningWish, type DraftWish } from './programDraft';
+  draftDays, collectDraftWishes, draftProgram, isEveningWish, momentStartMinutes, type DraftWish } from './programDraft';
 import { slotOf } from './places';
 import type { DayWeather } from './weather';
 
@@ -271,5 +271,30 @@ describe('cases vides de la proposition de séjour', () => {
     for (const free of draft.days[0].free) {
       expect(placed && placed.startsAt < free.endsAt && free.startsAt < placed.endsAt).toBe(false);
     }
+  });
+
+  it('une case où quelque chose est déjà au programme n’est jamais « libre », même s’il y reste une heure', () => {
+    // Essai : un lieu ajouté le matin de 9 h 30 à 10 h 30 (il reste deux heures avant midi et demi).
+    const event = { id: 'essai-1', type: 'activity' as const, startsAt: '2027-06-10T07:30:00.000Z', endsAt: '2027-06-10T08:30:00.000Z' };
+    const draft = draftProgram({ ...base, events: [event], days: ['2027-06-10', '2027-06-11'], wishes: [] });
+    expect(draft.days[0].free.map((free) => free.moment)).toEqual(['afternoon', 'evening']);
+    expect(draft.days[0].planned).toEqual([{ id: 'essai-1', startsAt: event.startsAt, endsAt: event.endsAt }]);
+    // Le lendemain n'est pas touché.
+    expect(draft.days[1].free.map((free) => free.moment)).toEqual(['morning', 'afternoon', 'evening']);
+    expect(draft.days[1].planned).toEqual([]);
+  });
+
+  it('un hébergement (fond) ne remplit aucune case ; un vol est montré à ses vraies heures', () => {
+    const stay = { id: 'essai-nuit', type: 'lodging' as const, startsAt: '2027-06-10T13:00:00.000Z', endsAt: '2027-06-12T09:00:00.000Z' };
+    const flight = { id: 'essai-vol', type: 'flight' as const, startsAt: '2027-06-11T19:00:00.000Z', endsAt: '2027-06-11T20:00:00.000Z' };
+    const draft = draftProgram({ ...base, events: [stay, flight], days: ['2027-06-10', '2027-06-11'], wishes: [], tripStart: '2027-06-09' });
+    expect(draft.days[0].planned).toEqual([]);
+    expect(draft.days[0].free.map((free) => free.moment)).toEqual(['morning', 'afternoon', 'evening']);
+    expect(draft.days[1].planned).toEqual([{ id: 'essai-vol', startsAt: flight.startsAt, endsAt: flight.endsAt }]);
+    expect(draft.days[1].free.map((free) => free.moment)).not.toContain('evening');
+  });
+
+  it('début d’un moment : 9 h 30, 14 h, 21 h', () => {
+    expect([momentStartMinutes('morning'), momentStartMinutes('afternoon'), momentStartMinutes('evening')]).toEqual([570, 840, 1260]);
   });
 });

@@ -20,11 +20,13 @@ import {
   type DraftWish,
   type FixedEvent,
   type FreeMoment,
+  type PlannedItem,
 } from '@/domain/programDraft';
 import { seaLevelOf, wantsSea, type DaySea } from '@/domain/sea';
 import type { DayWeather, WeatherKind } from '@/domain/weather';
 import { errorMessage } from '@/features/common/errorMessage';
 import { discoverPath } from '@/features/discover/discoverDisplay';
+import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
 import { TripUnavailable } from '@/features/trip';
@@ -71,16 +73,23 @@ const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slo
 const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slotKey(slot)}`;
 
 /** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
-type DayRow = { at: string; slot: DraftSlot; free?: undefined } | { at: string; free: FreeMoment; slot?: undefined };
+type DayRow =
+  | { at: string; slot: DraftSlot; free?: undefined; planned?: undefined }
+  | { at: string; free: FreeMoment; slot?: undefined; planned?: undefined }
+  | { at: string; planned: PlannedItem; slot?: undefined; free?: undefined };
 
-/** Les lignes d'une journée dans l'ordre des heures : ce qui est prévu ET les cases vides. */
+/** Les lignes d'une journée dans l'ordre des heures : ce qui est déjà au programme, ce qui est proposé ET les cases vides. */
 function dayRows(day: DraftDay): DayRow[] {
   const rows: DayRow[] = [
     ...day.slots.map((slot) => ({ at: slot.startsAt, slot })),
     ...day.free.map((free) => ({ at: free.startsAt, free })),
+    ...day.planned.map((planned) => ({ at: planned.startsAt, planned })),
   ];
   return rows.sort((a, b) => a.at.localeCompare(b.at));
 }
+
+/** Repas réservé mais vide : ni lieu ni envie, « à choisir ». */
+const isEmptyMeal = (slot: DraftSlot) => slot.kind === 'meal' && !slot.wish;
 
 function slotTitle(slot: DraftSlot): string {
   if (slot.kind === 'wish') return slot.wish.title;
@@ -114,6 +123,10 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     : t('wishes.organizeScreen.mealNote');
   const allEvents = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const events = useMemo(() => allEvents.filter((event) => canView(event, me.id, trip)), [allEvents, me.id, trip]);
+
+  const titleById = useMemo(() => new Map(events.map((event) => [event.id, event.title])), [events]);
+  // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
+  useEffect(() => clearSlotTarget(), []);
 
   const today = todayISO(new Date(), trip.timezone);
   const days = useMemo(() => draftDays(trip.startDate, trip.endDate, today), [trip.startDate, trip.endDate, today]);
@@ -244,19 +257,40 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   );
 
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
+  // Repas « à choisir » (sans lieu ni envie) : PAS cochés d'office, on les coche si on y tient.
+  const [checkedMeals, setCheckedMeals] = useState<Set<string>>(new Set());
   // `null` : pas encore touché ; « pour le groupe » d'office seulement si tout ce qui est coché l'est déjà.
   const [forGroupChoice, setForGroupChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
 
+  const isChecked = (slot: DraftSlot) => (isEmptyMeal(slot) ? checkedMeals.has(slotId(slot)) : !unchecked.has(slotId(slot)));
   const checkedSlots = useMemo(
-    () => (draft ? draft.days.flatMap((day) => day.slots).filter((slot) => !unchecked.has(slotId(slot))) : []),
-    [draft, unchecked],
+    () =>
+      draft
+        ? draft.days
+            .flatMap((day) => day.slots)
+            .filter((slot) => (isEmptyMeal(slot) ? checkedMeals.has(slotId(slot)) : !unchecked.has(slotId(slot))))
+        : [],
+    [draft, unchecked, checkedMeals],
   );
 
   const narrowSources = checkedSlots.some((slot) => slot.kind !== 'event' && !!slot.wish && !groupWishKeys.has(slot.wish.key));
   const forGroup = forGroupChoice ?? !narrowSources;
 
+  // Case vide touchée : Explorer s'ouvre en sachant pour quel moment, avec le partage de la proposition.
+  const chooseFor = (day: string, free: FreeMoment) => {
+    setSlotTarget({ tripId, userId: me.id, day, moment: free.moment, visibility: forGroup ? 'group' : 'private' });
+    router.dismissTo(discoverPath(tripId));
+  };
+
   const toggle = (slot: DraftSlot, next: boolean) => {
+    if (isEmptyMeal(slot)) {
+      const meals = new Set(checkedMeals);
+      if (next) meals.add(slotId(slot));
+      else meals.delete(slotId(slot));
+      setCheckedMeals(meals);
+      return;
+    }
     const copy = new Set(unchecked);
     if (next) copy.delete(slotId(slot));
     else copy.add(slotId(slot));
@@ -286,6 +320,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             endsAt: slot.endsAt,
             point: slot.wish?.point ?? null,
             notes: slot.wish ? '' : mealNote,
+            noReminder: !slot.wish,
           },
     );
     setSaving(true);
@@ -337,6 +372,23 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 <Text variant="callout" tone="secondary" style={{ marginTop: spacing.xs }}>
                   {t('wishes.organizeScreen.emptyBody')}
                 </Text>
+                <View style={[styles.row, styles.wrap, { gap: spacing.sm, marginTop: spacing.md }]}>
+                  <Button
+                    title={t('wishes.organizeScreen.openWishes')}
+                    icon="bulb-outline"
+                    size="sm"
+                    onPress={() => router.dismissTo(`/trip/${tripId}/wishes?show=mine`)}
+                    testID="organize-open-wishes"
+                  />
+                  <Button
+                    title={t('wishes.organizeScreen.openIdeas')}
+                    icon="compass-outline"
+                    variant="secondary"
+                    size="sm"
+                    onPress={() => router.dismissTo(discoverPath(tripId))}
+                    testID="organize-open-ideas"
+                  />
+                </View>
               </Card>
             ) : null}
             {weather && weather.status !== 'ok' ? (
@@ -400,16 +452,18 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 {seaDays.get(day.day) ? <SeaPill sea={seaDays.get(day.day) as DaySea} /> : null}
                 <Card padding="none">
                   {dayRows(day).map((row, index) => (
-                    <View key={row.free ? `free-${row.free.moment}` : slotId(row.slot)}>
+                    <View key={row.free ? `free-${row.free.moment}` : row.planned ? `planned-${row.planned.id}` : slotId(row.slot)}>
                       {index > 0 ? <Divider inset={spacing.lg} /> : null}
                       {row.free ? (
-                        <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => router.dismissTo(discoverPath(tripId))} />
+                        <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
+                      ) : row.planned ? (
+                        <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} timezone={trip.timezone} />
                       ) : (
                         <SlotRow
                           mealNote={mealNote}
                           slot={row.slot}
                           timezone={trip.timezone}
-                          checked={!unchecked.has(slotId(row.slot))}
+                          checked={isChecked(row.slot)}
                           onToggle={(next) => toggle(row.slot, next)}
                           onFindFood={() => router.dismissTo(discoverPath(tripId))}
                           onOpenEvent={(url) => void openLink(url)}
@@ -442,14 +496,17 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               />
             </Card>
 
-            <Button
-              title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
-              icon="calendar"
-              onPress={() => void save()}
-              disabled={saving || checkedSlots.length === 0}
-              fullWidth
-              testID="organize-add"
-            />
+            {/* Sans envie et sans rien de coché, pas de bouton « Ajouter 0 créneau » : l'écran invite à choisir. */}
+            {wishes.length === 0 && checkedSlots.length === 0 ? null : (
+              <Button
+                title={tn('wishes.organizeScreen.addToPlanning', checkedSlots.length)}
+                icon="calendar"
+                onPress={() => void save()}
+                disabled={saving || checkedSlots.length === 0}
+                fullWidth
+                testID="organize-add"
+              />
+            )}
           </>
         )}
       </View>
@@ -574,6 +631,34 @@ function SlotRow({
   );
 }
 
+/** Déjà au programme : la case est remplie. Rien à cocher (l'événement existe déjà). */
+function PlannedRow({ item, title, timezone }: { item: PlannedItem; title: string; timezone: string }) {
+  const { spacing } = useTheme();
+  const time = `${formatTime(item.startsAt, timezone)} – ${formatTime(item.endsAt, timezone)}`;
+  return (
+    <View
+      style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}
+      accessible
+      accessibilityLabel={t('wishes.organizeScreen.plannedA11y', { time, title })}
+      testID={`organize-planned-${item.id}`}>
+      <View style={styles.plannedIcon}>
+        <Icon name="calendar" size={20} tone="success" />
+      </View>
+      <View style={[styles.flex, { gap: 2 }]}>
+        <Text variant="footnote" tone="secondary">
+          {time}
+        </Text>
+        <Text variant="body" weight="semibold">
+          {title}
+        </Text>
+        <View style={styles.row}>
+          <Badge text={t('wishes.organizeScreen.planned')} tone="success" />
+        </View>
+      </View>
+    </View>
+  );
+}
+
 /** Case vide : rien n'est prévu à ce moment-là. Toucher ouvre les idées ; on peut aussi la laisser libre. */
 function FreeRow({ day, free, timezone, onChoose }: { day: string; free: FreeMoment; timezone: string; onChoose: () => void }) {
   const { spacing, colors } = useTheme();
@@ -608,6 +693,8 @@ function FreeRow({ day, free, timezone, onChoose }: { day: string; free: FreeMom
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   between: { justifyContent: 'space-between' },
+  wrap: { flexWrap: 'wrap' },
   flex: { flex: 1 },
+  plannedIcon: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   empty: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
 });

@@ -55,6 +55,7 @@ import { RadiusPicker } from './RadiusPicker';
 import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import { SkiResortCard } from './SkiResortCard';
 import { StayHomeCard } from '@/features/stay/StayHomeCard';
+import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -132,6 +133,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const params = useLocalSearchParams<{ around?: string | string[] }>();
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
+  // Case de la « Proposition de séjour » à remplir : rappel discret en haut (« Pour mardi matin »).
+  const slotTarget = useSlotTarget(tripId, me.id);
   const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown } = data;
 
   const peopleWithThemes = profiles.filter((profile) => profile.themes.length > 0).length;
@@ -604,6 +607,15 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       testID="discover-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }} testID={`discover-panel-${panel}`}>
         <StopSwitcher trip={ctx.trip} />
+        {slotTarget ? (
+          <View style={[styles.budgetRow, { gap: spacing.sm }]} testID="discover-slot-target">
+            <Icon name="calendar-outline" size={18} tone="primary" />
+            <Text variant="footnote" weight="semibold" tone="primary" style={styles.flex}>
+              {slotTargetLabel(slotTarget)}
+            </Text>
+            <IconButton icon="close" onPress={clearSlotTarget} accessibilityLabel={t('wishes.organizeScreen.forSlotClear')} testID="discover-slot-target-clear" />
+          </View>
+        ) : null}
         {panel === 'ideas' ? ideas : panel === 'agenda' ? agenda : panel === 'practical' ? practical : wishes}
       </View>
     </Screen>
