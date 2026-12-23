@@ -371,6 +371,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (boutiques éphémères, matchs, courses) n'a pas de source libre : carte « Sur le moment » (`LiveSearchCard`) =
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
 
+- **Parcs à une journée** (`docs/parcs/`, `src/data/catalog/farParks.ts` GÉNÉRÉ par `gen.py`, `src/domain/farParks.ts`,
+  `FarParksBlock`) : 151 grands parcs d'Europe (attractions, aquatiques, zoos, aquariums) connus d'au moins
+  8 Wikipédia, avec article français. Explorer › Idées montre « À une journée d'ici » : au plus 6 parcs entre 25 et
+  150 km À VOL D'OISEAU du point choisi, les plus connus d'abord, jamais un lieu déjà proposé pour la ville.
+  « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
+  de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
 - **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
   `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
   catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,

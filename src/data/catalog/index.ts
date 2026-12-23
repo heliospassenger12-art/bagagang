@@ -5,6 +5,7 @@
  * Pour toute autre ville, l'écran « Découvrir » complète avec OpenStreetMap (src/services/discoverOsm.ts).
  */
 import { matchCity, type CatalogCity, type Place } from '@/domain/places';
+import { FAR_PARKS } from './farParks';
 
 import {
   AMSTERDAM_CITY,
@@ -69,7 +70,9 @@ export function catalogCityFor(destination: string): CatalogCity | null {
   return matchCity(destination, CATALOG_CITIES);
 }
 
-/** Un lieu du catalogue par son identifiant. */
+/** Un lieu du catalogue par son identifiant (grands parcs « à une journée » compris). */
 export function catalogPlace(id: string): Place | undefined {
-  return ALL_CATALOG_PLACES.find((place) => place.id === id);
+  return ALL_CATALOG_PLACES.find((place) => place.id === id) ?? FAR_PARKS.find((place) => place.id === id);
 }
+
+export { FAR_PARKS } from './farParks';

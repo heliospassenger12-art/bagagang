@@ -8,7 +8,9 @@ import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
 import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, type Place } from '@/domain/places';
+import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
+import { FAR_PARKS } from '@/data/catalog';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
 import { PartnerMention } from '@/features/partners';
@@ -39,6 +41,7 @@ import {
 } from '@/ui';
 
 import { ChipScroller } from './ChipScroller';
+import { FarParksBlock } from './FarParksBlock';
 import { findPlace, placePath, THEME_ICONS, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
@@ -214,6 +217,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   );
 
   const open = (placeId: string) => router.push(placePath(tripId, placeId, anchor?.key));
+  const farParks = useMemo(() => farParksNear(FAR_PARKS, anchor, candidates), [anchor, candidates]);
   const subtitle = city ? t('discover.screen.subtitleCity', { city: city.name }) : resort ? resort.name : t('discover.screen.subtitleNoCity');
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
 
@@ -454,6 +458,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               ) : null}
             </View>
 
+            <FarParksBlock items={farParks} onOpen={open} />
             <CatalogStatus stay={stayCatalog} when="pending" compact />
             <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski'} />
             <Text variant="caption" tone="tertiary" align="center">

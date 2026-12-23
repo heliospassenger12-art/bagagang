@@ -1,0 +1,5656 @@
+{
+ "date": "2026-12-23",
+ "seuil_langues": 8,
+ "cadre": [
+  -32.0,
+  27.0,
+  45.0,
+  72.0
+ ],
+ "classes": {
+  "Q194195": {
+   "genre": "themePark",
+   "nom": "parc d'attractions",
+   "annoncées": 1540,
+   "lues": 1540
+  },
+  "Q2416723": {
+   "genre": "themePark",
+   "nom": "parc à thèmes",
+   "annoncées": 535,
+   "lues": 535
+  },
+  "Q3363974": {
+   "genre": "themePark",
+   "nom": "parc d'attractions et animalier",
+   "annoncées": 26,
+   "lues": 26
+  },
+  "Q740326": {
+   "genre": "waterPark",
+   "nom": "parc aquatique",
+   "annoncées": 522,
+   "lues": 522
+  },
+  "Q43501": {
+   "genre": "zoo",
+   "nom": "parc zoologique",
+   "annoncées": 2181,
+   "lues": 2181
+  },
+  "Q3363934": {
+   "genre": "zoo",
+   "nom": "parc animalier",
+   "annoncées": 13,
+   "lues": 13
+  },
+  "Q642682": {
+   "genre": "zoo",
+   "nom": "parc safari",
+   "annoncées": 55,
+   "lues": 55
+  },
+  "Q2281788": {
+   "genre": "aquarium",
+   "nom": "aquarium public",
+   "annoncées": 522,
+   "lues": 522
+  },
+  "Q1443808": {
+   "genre": "aquarium",
+   "nom": "oceanarium",
+   "annoncées": 18,
+   "lues": 18
+  },
+  "Q491675": {
+   "genre": "aquarium",
+   "nom": "delphinarium",
+   "annoncées": 43,
+   "lues": 43
+  }
+ },
+ "fiches_lues": 5256,
+ "gardés": 151,
+ "par_genre": {
+  "themePark": 59,
+  "waterPark": 2,
+  "zoo": 78,
+  "aquarium": 12
+ },
+ "écartés": {
+  "sans article Wikipédia en français": 58,
+  "pas assez connu": 211,
+  "hors d'Europe": 194,
+  "jardin public d'une ville plutôt que parc de loisirs": 1,
+  "nom et état incertains": 1,
+  "sans point GPS": 1,
+  "institut de recherche en biologie marine": 1,
+  "sans pays": 2,
+  "fermé": 2,
+  "musée de plein air d'abord": 1,
+  "fermé d'après Wikidata": 1,
+  "domaine et château classé": 1,
+  "hors du cadre de l'Europe": 3,
+  "île artificielle": 1,
+  "ne sert plus": 1,
+  "partie": 2,
+  "doublon": 1,
+  "peu connu (moins de 6 langues, non nommés)": 4623
+ },
+ "par_pays": {
+  "AT Autriche": {
+   "nombre": 4,
+   "noms": [
+    "Alpenzoo Innsbruck",
+    "Haus des Meeres",
+    "Jardin zoologique de Schönbrunn",
+    "Zoo de Salzbourg"
+   ]
+  },
+  "BE Belgique": {
+   "nombre": 5,
+   "noms": [
+    "Bobbejaanland",
+    "Pairi Daiza",
+    "Plopsaland Belgium",
+    "Walibi Belgium",
+    "Zoo d'Anvers"
+   ]
+  },
+  "CH Suisse": {
+   "nombre": 2,
+   "noms": [
+    "Zoo de Bâle",
+    "Zoo de Zurich"
+   ]
+  },
+  "CZ Tchéquie": {
+   "nombre": 4,
+   "noms": [
+    "Zoo d'Ostrava",
+    "Zoo de Dvůr Králové",
+    "Zoo de Prague",
+    "Zoo de Ústí nad Labem"
+   ]
+  },
+  "DE Allemagne": {
+   "nombre": 23,
+   "noms": [
+    "Erlebnispark Tripsdrill",
+    "Europa-Park",
+    "Hansa-Park",
+    "Heide Park",
+    "Jardin zoologique de Berlin",
+    "Jardin Zoologique de Berlin-Friedrichsfelde",
+    "Le Zoo Vert De Wuppertal",
+    "Legoland Deutschland",
+    "Ozeaneum",
+    "Parc animalier de la lande de Lunebourg",
+    "Phantasialand",
+    "Plopsaland Deutschland",
+    "Tierpark Hagenbeck",
+    "Tropical Islands",
+    "Wilhelma",
+    "Zoo de Cologne",
+    "Zoo de Dresde",
+    "Zoo de Duisbourg",
+    "Zoo de Francfort-sur-le-Main",
+    "Zoo de Hanovre",
+    "Zoo de Karlsruhe",
+    "Zoo de Leipzig",
+    "Zoo de Nuremberg"
+   ]
+  },
+  "DK Danemark": {
+   "nombre": 9,
+   "noms": [
+    "Aquarium national du Danemark",
+    "Bakken",
+    "BonbonLand",
+    "Djurs Sommerland",
+    "Fårup Sommerland",
+    "Jardins de Tivoli",
+    "Legoland Billund",
+    "Zoo d'Aalborg",
+    "Zoo de Copenhague"
+   ]
+  },
+  "ES Espagne": {
+   "nombre": 16,
+   "noms": [
+    "Aquarium de Barcelone",
+    "Dinópolis",
+    "Ferrari Land",
+    "Isla Mágica",
+    "Jardin zoologique de Barcelone",
+    "L'Oceanogràfic",
+    "Loro Parque",
+    "Mini Hollywood",
+    "Palmitos Park",
+    "Parc de la nature de Cabarceno",
+    "Parque de Atracciones de Madrid",
+    "Parque Warner Madrid",
+    "PortAventura Park",
+    "Siam Park",
+    "Terra Mítica",
+    "Zoo Aquarium de Madrid"
+   ]
+  },
+  "FI Finlande": {
+   "nombre": 7,
+   "noms": [
+    "Korkeasaari Zoo",
+    "Linnanmäki",
+    "Muumimaailma",
+    "Parc zoologique de Ranua",
+    "PowerPark",
+    "Santa Claus Village",
+    "Särkänniemi"
+   ]
+  },
+  "FR France": {
+   "nombre": 13,
+   "noms": [
+    "Cité de l'espace",
+    "Disneyland Paris",
+    "Futuroscope",
+    "Jardin d'acclimatation",
+    "Ménagerie du Jardin des plantes",
+    "Parc Astérix",
+    "Parc zoologique d'Amnéville",
+    "Parc zoologique de Paris",
+    "Puy du Fou",
+    "Réserve africaine de Sigean",
+    "Vulcania",
+    "Zoo de la Palmyre",
+    "ZooParc de Beauval"
+   ]
+  },
+  "GB Royaume-Uni": {
+   "nombre": 12,
+   "noms": [
+    "Alton Towers",
+    "Blackgang Chine",
+    "Jetée de Brighton",
+    "Legoland Windsor",
+    "Pleasure Beach Resort",
+    "Sea Life Londres",
+    "Thorpe Park",
+    "Zoo d'Édimbourg",
+    "Zoo de Belfast",
+    "Zoo de Chester",
+    "Zoo de Londres",
+    "Zoo de Whipsnade"
+   ]
+  },
+  "GE Géorgie": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Tbilissi"
+   ]
+  },
+  "GR Grèce": {
+   "nombre": 3,
+   "noms": [
+    "Aquarium de Rhodes",
+    "Cretaquarium",
+    "Parc attique"
+   ]
+  },
+  "HR Croatie": {
+   "nombre": 1,
+   "noms": [
+    "Parc zoologique de Zagreb"
+   ]
+  },
+  "HU Hongrie": {
+   "nombre": 1,
+   "noms": [
+    "Parc animalier et botanique municipal"
+   ]
+  },
+  "IE Irlande": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Dublin"
+   ]
+  },
+  "IT Italie": {
+   "nombre": 6,
+   "noms": [
+    "Aquarium de Gênes",
+    "Bioparco",
+    "Gardaland",
+    "MagicLand",
+    "Mirabilandia",
+    "Pombia Safari Park"
+   ]
+  },
+  "JE Jersey": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Jersey"
+   ]
+  },
+  "LT Lituanie": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Lituanie"
+   ]
+  },
+  "LU Luxembourg": {
+   "nombre": 1,
+   "noms": [
+    "Parc Merveilleux"
+   ]
+  },
+  "LV Lettonie": {
+   "nombre": 1,
+   "noms": [
+    "Parc zoologique de Riga"
+   ]
+  },
+  "MK Macédoine du Nord": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Skopje"
+   ]
+  },
+  "NL Pays-Bas": {
+   "nombre": 8,
+   "noms": [
+    "Apenheul",
+    "Artis",
+    "Burgers' zoo",
+    "Dolfinarium Harderwijk",
+    "Efteling",
+    "Madurodam",
+    "Walibi Holland",
+    "Zoo de Rotterdam"
+   ]
+  },
+  "NO Norvège": {
+   "nombre": 1,
+   "noms": [
+    "TusenFryd"
+   ]
+  },
+  "PL Pologne": {
+   "nombre": 4,
+   "noms": [
+    "Energylandia",
+    "Jardin zoologique de Wrocław",
+    "Legendia",
+    "Parc zoologique de Varsovie"
+   ]
+  },
+  "PT Portugal": {
+   "nombre": 3,
+   "noms": [
+    "Oceanarium de Lisbonne",
+    "Portugal dos Pequenitos",
+    "Zoo de Lisbonne"
+   ]
+  },
+  "RO Roumanie": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Bucarest"
+   ]
+  },
+  "RS Serbie": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Belgrade"
+   ]
+  },
+  "RU Russie": {
+   "nombre": 6,
+   "noms": [
+    "Dream Island",
+    "Moskvarium",
+    "Parc zoologique de Moscou",
+    "Parc zoologique de Rostov",
+    "Zoo de Kaliningrad",
+    "Zoo Leningrad"
+   ]
+  },
+  "SE Suède": {
+   "nombre": 7,
+   "noms": [
+    "Gröna Lund",
+    "High Chaparral",
+    "Kolmårdens Djurpark",
+    "Le Monde d'Astrid Lindgren",
+    "Liseberg",
+    "Skånes Djurpark",
+    "Skara Sommarland"
+   ]
+  },
+  "SI Slovénie": {
+   "nombre": 1,
+   "noms": [
+    "Zoo de Ljubljana"
+   ]
+  },
+  "SK Slovaquie": {
+   "nombre": 3,
+   "noms": [
+    "Zoo de Bojnice",
+    "Zoo de Bratislava",
+    "Zoo de Košice"
+   ]
+  },
+  "TR Turquie": {
+   "nombre": 1,
+   "noms": [
+    "Aquarium d'Istanbul"
+   ]
+  },
+  "UA Ukraine": {
+   "nombre": 2,
+   "noms": [
+    "Zoo d'Odessa",
+    "Zoo de Kiev"
+   ]
+  }
+ },
+ "détail_gardés": [
+  {
+   "id": "Q1319073",
+   "name": "Alpenzoo Innsbruck",
+   "kind": "zoo",
+   "country": "AT",
+   "langs": 15,
+   "stars": 2,
+   "lat": 47.2806,
+   "lon": 11.3981,
+   "image": "Innsbruck-Alpenzoo-Haupteingang.JPG",
+   "wikipedia": "Alpenzoo Innsbruck",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q460607",
+   "name": "Haus des Meeres",
+   "kind": "aquarium",
+   "country": "AT",
+   "langs": 9,
+   "stars": 2,
+   "lat": 48.1977,
+   "lon": 16.3529,
+   "image": "Haus des Meeres 2026, Wien 3.jpg",
+   "wikipedia": "Haus des Meeres",
+   "types": [
+    "aquarium public / public aquarium",
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q752283",
+   "name": "Jardin zoologique de Schönbrunn",
+   "kind": "zoo",
+   "country": "AT",
+   "langs": 36,
+   "stars": 3,
+   "lat": 48.18222,
+   "lon": 16.3025,
+   "image": "Kaiserpavillon1.jpg",
+   "wikipedia": "Jardin zoologique de Schönbrunn",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220080",
+   "name": "Zoo de Salzbourg",
+   "kind": "zoo",
+   "country": "AT",
+   "langs": 9,
+   "stars": 2,
+   "lat": 47.75682,
+   "lon": 13.06408,
+   "image": "Nashoernersalzburg.JPG",
+   "wikipedia": "Zoo de Salzbourg",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q888402",
+   "name": "Bobbejaanland",
+   "kind": "themePark",
+   "country": "BE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 51.20111,
+   "lon": 4.905,
+   "image": "Bobbejaanland entry.jpg",
+   "wikipedia": "Bobbejaanland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q2154395",
+   "name": "Pairi Daiza",
+   "kind": "zoo",
+   "country": "BE",
+   "langs": 11,
+   "stars": 2,
+   "lat": 50.58472,
+   "lon": 3.88722,
+   "image": "Paradisio Indo 2.JPG",
+   "wikipedia": "Pairi Daiza",
+   "types": [
+    "parc zoologique / zoo",
+    "jardin botanique / botanical garden"
+   ]
+  },
+  {
+   "id": "Q1414854",
+   "name": "Plopsaland Belgium",
+   "kind": "themePark",
+   "country": "BE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 51.07972,
+   "lon": 2.59694,
+   "image": null,
+   "wikipedia": "Plopsaland Belgium",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q489313",
+   "name": "Walibi Belgium",
+   "kind": "themePark",
+   "country": "BE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 50.69861,
+   "lon": 4.59056,
+   "image": "Walibi Belgium Entrée pour les 50 ans.jpg",
+   "wikipedia": "Walibi Belgium",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q220003",
+   "name": "Zoo d'Anvers",
+   "kind": "zoo",
+   "country": "BE",
+   "langs": 18,
+   "stars": 2,
+   "lat": 51.21639,
+   "lon": 4.42333,
+   "image": "Antwerpen Zoo Entrance 1.jpg",
+   "wikipedia": "Zoo d'Anvers",
+   "types": [
+    "parc zoologique / zoo",
+    "destination touristique / tourist destination"
+   ]
+  },
+  {
+   "id": "Q220009",
+   "name": "Zoo de Bâle",
+   "kind": "zoo",
+   "country": "CH",
+   "langs": 16,
+   "stars": 2,
+   "lat": 47.54734,
+   "lon": 7.57876,
+   "image": "Basel 032.jpg",
+   "wikipedia": "Zoo de Bâle",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220109",
+   "name": "Zoo de Zurich",
+   "kind": "zoo",
+   "country": "CH",
+   "langs": 14,
+   "stars": 2,
+   "lat": 47.385,
+   "lon": 8.57306,
+   "image": "Zoo Zürich Kaeng Krachan Elefantenpark 2.JPG",
+   "wikipedia": "Zoo de Zurich",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3562223",
+   "name": "Zoo d'Ostrava",
+   "kind": "zoo",
+   "country": "CZ",
+   "langs": 10,
+   "stars": 2,
+   "lat": 49.8456,
+   "lon": 18.3251,
+   "image": "2016-02-25 Zoo Ostrava.jpg",
+   "wikipedia": "Zoo d'Ostrava",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2698060",
+   "name": "Zoo de Dvůr Králové",
+   "kind": "zoo",
+   "country": "CZ",
+   "langs": 12,
+   "stars": 2,
+   "lat": 50.43028,
+   "lon": 15.80139,
+   "image": "Dvůr Králové nad Labem from air 3.jpg",
+   "wikipedia": "Zoo de Dvůr Králové",
+   "types": [
+    "parc zoologique / zoo",
+    "entreprise / business",
+    "entreprise / enterprise",
+    "parc safari / safari park"
+   ]
+  },
+  {
+   "id": "Q220086",
+   "name": "Zoo de Prague",
+   "kind": "zoo",
+   "country": "CZ",
+   "langs": 26,
+   "stars": 2,
+   "lat": 50.11694,
+   "lon": 14.40611,
+   "image": "Zoo Praha.JPG",
+   "wikipedia": "Zoo de Prague",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation / organization",
+    "destination touristique / tourist destination",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q8079417",
+   "name": "Zoo de Ústí nad Labem",
+   "kind": "zoo",
+   "country": "CZ",
+   "langs": 8,
+   "stars": 2,
+   "lat": 50.6641,
+   "lon": 14.0612,
+   "image": "ZOO Ústí n L - Dolní vstup 03.jpg",
+   "wikipedia": "Zoo de Ústí nad Labem",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q520675",
+   "name": "Erlebnispark Tripsdrill",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 49.0353,
+   "lon": 9.0525,
+   "image": "Trippsdrill.jpg",
+   "wikipedia": "Erlebnispark Tripsdrill",
+   "types": [
+    "parc d'attractions / amusement park",
+    " / erlebnis park"
+   ]
+  },
+  {
+   "id": "Q159144",
+   "name": "Europa-Park",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 36,
+   "stars": 3,
+   "lat": 48.26833,
+   "lon": 7.72083,
+   "image": "2008-04-26-DSC 1978-c-Europapark.jpg",
+   "wikipedia": "Europa-Park",
+   "types": [
+    "parc d'attractions / amusement park",
+    "domaine touristique / resort",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q571557",
+   "name": "Hansa-Park",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 12,
+   "stars": 2,
+   "lat": 54.0755,
+   "lon": 10.7802,
+   "image": "Hansapark1.jpg",
+   "wikipedia": "Hansa-Park",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q702179",
+   "name": "Heide Park",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 13,
+   "stars": 2,
+   "lat": 53.0253,
+   "lon": 9.879,
+   "image": "Heide Park Eingang.jpg",
+   "wikipedia": "Heide Park",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q154828",
+   "name": "Jardin zoologique de Berlin",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 49,
+   "stars": 3,
+   "lat": 52.50833,
+   "lon": 13.3375,
+   "image": "Giraffe-berlin-zoo.jpg",
+   "wikipedia": "Jardin zoologique de Berlin",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization",
+    "destination touristique / tourist destination"
+   ]
+  },
+  {
+   "id": "Q702771",
+   "name": "Jardin Zoologique de Berlin-Friedrichsfelde",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 25,
+   "stars": 2,
+   "lat": 52.50028,
+   "lon": 13.5325,
+   "image": "Elefanten im Tierpark Friedrichsfelde (Berlin).jpg",
+   "wikipedia": "Parc zoologique de Berlin-Friedrichsfelde",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220103",
+   "name": "Le Zoo Vert De Wuppertal",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 51.2397,
+   "lon": 7.11222,
+   "image": "Empfangsgebäude Zoo Wuppertal.jpg",
+   "wikipedia": "Zoo de Wuppertal",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3178547",
+   "name": "Legoland Deutschland",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 12,
+   "stars": 2,
+   "lat": 48.42444,
+   "lon": 10.29972,
+   "image": "2017-07-04 Legoland Deutschland Günzburg (175).jpg",
+   "wikipedia": "Legoland Deutschland",
+   "types": [
+    " / ",
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q525190",
+   "name": "Ozeaneum",
+   "kind": "aquarium",
+   "country": "DE",
+   "langs": 17,
+   "stars": 2,
+   "lat": 54.3156,
+   "lon": 13.0969,
+   "image": "Stralsund, am Hafen (2013-07-11), by Klugschnacker in Wikipedia (129).JPG",
+   "wikipedia": "Ozeaneum",
+   "types": [
+    "aquarium public / public aquarium",
+    "musée d'histoire naturelle / natural history museum"
+   ]
+  },
+  {
+   "id": "Q869894",
+   "name": "Parc animalier de la lande de Lunebourg",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 53.2367,
+   "lon": 10.0443,
+   "image": "Schöne Aussicht im Wildpark Lüneburger Heide.jpg",
+   "wikipedia": "Parc animalier de la lande de Lunebourg",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q819530",
+   "name": "Phantasialand",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 13,
+   "stars": 2,
+   "lat": 50.8,
+   "lon": 6.87944,
+   "image": "Phantasialand Brühl.JPG",
+   "wikipedia": "Phantasialand",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q565945",
+   "name": "Plopsaland Deutschland",
+   "kind": "themePark",
+   "country": "DE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 49.3197,
+   "lon": 8.29472,
+   "image": "Rollercoaster expedition geforce holiday park germany.jpg",
+   "wikipedia": "Plopsaland Deutschland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q502326",
+   "name": "Tierpark Hagenbeck",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 26,
+   "stars": 2,
+   "lat": 53.59639,
+   "lon": 9.93778,
+   "image": "Ehemaliger Haupteingang Hagenbeck.jpg",
+   "wikipedia": "Tierpark Hagenbeck",
+   "types": [
+    "parc zoologique / zoo",
+    "aquarium public / public aquarium",
+    "équipement / facility"
+   ]
+  },
+  {
+   "id": "Q511276",
+   "name": "Tropical Islands",
+   "kind": "waterPark",
+   "country": "DE",
+   "langs": 18,
+   "stars": 2,
+   "lat": 52.0375,
+   "lon": 13.74861,
+   "image": "20-05-13-Tropical-Islands-0883 1-RalfR.jpg",
+   "wikipedia": "Tropical Islands",
+   "types": [
+    "parc aquatique / water park"
+   ]
+  },
+  {
+   "id": "Q679067",
+   "name": "Wilhelma",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 13,
+   "stars": 2,
+   "lat": 48.805,
+   "lon": 9.205,
+   "image": "Zanth, Karl Ludwig von, Ansicht der Wilhelma von 1855.jpg",
+   "wikipedia": "Wilhelma",
+   "types": [
+    "parc zoologique / zoo",
+    "jardin botanique / botanical garden",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q529586",
+   "name": "Zoo de Cologne",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 50.95833,
+   "lon": 6.97333,
+   "image": "Kölner Zoo (Flight over Cologne).jpg",
+   "wikipedia": "Zoo de Cologne",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220024",
+   "name": "Zoo de Dresde",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 51.0369,
+   "lon": 13.7539,
+   "image": "ZOO Dresden.JPG",
+   "wikipedia": "Zoo de Dresde",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220029",
+   "name": "Zoo de Duisbourg",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 51.4353,
+   "lon": 6.80528,
+   "image": "Netzgiraffen - Reticulated giraffe - Giraffa camelopardalis reticulata.jpg",
+   "wikipedia": "Zoo de Duisbourg",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q220036",
+   "name": "Zoo de Francfort-sur-le-Main",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 14,
+   "stars": 2,
+   "lat": 50.1156,
+   "lon": 8.70314,
+   "image": "Exotarium, Zoo Frankfurt.jpg",
+   "wikipedia": "Zoo de Francfort-sur-le-Main",
+   "types": [
+    "parc zoologique / zoo",
+    "destination touristique / tourist destination"
+   ]
+  },
+  {
+   "id": "Q220033",
+   "name": "Zoo de Hanovre",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 9,
+   "stars": 2,
+   "lat": 52.38054,
+   "lon": 9.77106,
+   "image": "Hannover Zoo.jpg",
+   "wikipedia": "Zoo de Hanovre",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q220265",
+   "name": "Zoo de Karlsruhe",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 11,
+   "stars": 2,
+   "lat": 48.9978,
+   "lon": 8.40167,
+   "image": "Zoo de Karlsruhe - Entrée.jpg",
+   "wikipedia": "Zoo de Karlsruhe",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220055",
+   "name": "Zoo de Leipzig",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 17,
+   "stars": 2,
+   "lat": 51.34842,
+   "lon": 12.3706,
+   "image": "Leipzig - Zoo - Gründer-Garten - Eingang 03 ies.jpg",
+   "wikipedia": "Zoo de Leipzig",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q686220",
+   "name": "Zoo de Nuremberg",
+   "kind": "zoo",
+   "country": "DE",
+   "langs": 13,
+   "stars": 2,
+   "lat": 49.44737,
+   "lon": 11.14482,
+   "image": "Tiergarten Nuernberg Eingang.jpg",
+   "wikipedia": "Zoo de Nuremberg",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q31828",
+   "name": "Aquarium national du Danemark",
+   "kind": "aquarium",
+   "country": "DK",
+   "langs": 11,
+   "stars": 2,
+   "lat": 55.638,
+   "lon": 12.656,
+   "image": "Ocean tanken.jpg",
+   "wikipedia": "Aquarium national du Danemark",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q496893",
+   "name": "Bakken",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 19,
+   "stars": 2,
+   "lat": 55.7761,
+   "lon": 12.5739,
+   "image": "Dyrehavsbakken.jpg",
+   "wikipedia": "Bakken",
+   "types": [
+    "parc d'attractions / amusement park",
+    "entreprise / business"
+   ]
+  },
+  {
+   "id": "Q892017",
+   "name": "BonbonLand",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 9,
+   "stars": 2,
+   "lat": 55.26056,
+   "lon": 11.86333,
+   "image": "BonBon-Lands indgang.jpg",
+   "wikipedia": "BonbonLand",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q593464",
+   "name": "Djurs Sommerland",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 9,
+   "stars": 2,
+   "lat": 56.42478,
+   "lon": 10.54992,
+   "image": "Piraten at Djurs Sommerland.jpg",
+   "wikipedia": "Djurs Sommerland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q125316",
+   "name": "Fårup Sommerland",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 8,
+   "stars": 2,
+   "lat": 57.27056,
+   "lon": 9.64778,
+   "image": "Fårup Sommerland.jpg",
+   "wikipedia": "Fårup Sommerland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q110289",
+   "name": "Jardins de Tivoli",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 39,
+   "stars": 3,
+   "lat": 55.67361,
+   "lon": 12.56833,
+   "image": "CopenhagenTivoliEntrance.jpg",
+   "wikipedia": "Jardins de Tivoli",
+   "types": [
+    "parc d'attractions / amusement park",
+    " / pleasure garden"
+   ]
+  },
+  {
+   "id": "Q1063513",
+   "name": "Legoland Billund",
+   "kind": "themePark",
+   "country": "DK",
+   "langs": 18,
+   "stars": 2,
+   "lat": 55.73556,
+   "lon": 9.12611,
+   "image": "LegoBillundTowerView.jpg",
+   "wikipedia": "Legoland Billund",
+   "types": [
+    " / ",
+    "corporation / corporation",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q3253024",
+   "name": "Zoo d'Aalborg",
+   "kind": "zoo",
+   "country": "DK",
+   "langs": 12,
+   "stars": 2,
+   "lat": 57.0368,
+   "lon": 9.8982,
+   "image": "Aalborg zoo entrance.jpg",
+   "wikipedia": "Zoo d'Aalborg",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220057",
+   "name": "Zoo de Copenhague",
+   "kind": "zoo",
+   "country": "DK",
+   "langs": 21,
+   "stars": 2,
+   "lat": 55.67278,
+   "lon": 12.52139,
+   "image": "Copenhagen Zoo Tower and camel.jpg",
+   "wikipedia": "Zoo de Copenhague",
+   "types": [
+    "parc zoologique / zoo",
+    "destination touristique / tourist destination"
+   ]
+  },
+  {
+   "id": "Q1200948",
+   "name": "Aquarium de Barcelone",
+   "kind": "aquarium",
+   "country": "ES",
+   "langs": 20,
+   "stars": 2,
+   "lat": 41.37667,
+   "lon": 2.18417,
+   "image": "Queen Angelfish 14-05-2009 15-24-48.JPG",
+   "wikipedia": "Aquarium de Barcelone",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q3571276",
+   "name": "Dinópolis",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 10,
+   "stars": 2,
+   "lat": 40.33292,
+   "lon": -1.08053,
+   "image": "Dinópolis Teruel.jpg",
+   "wikipedia": "Dinópolis",
+   "types": [
+    "musée paléontologique / paleontological museum",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q28963407",
+   "name": "Ferrari Land",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 8,
+   "stars": 2,
+   "lat": 41.08545,
+   "lon": 1.15229,
+   "image": "Entrée de Ferrari Land.jpg",
+   "wikipedia": "Ferrari Land",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q2961111",
+   "name": "Isla Mágica",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 11,
+   "stars": 2,
+   "lat": 37.40833,
+   "lon": -6.00028,
+   "image": "Entrada a Isla Mágica.JPG",
+   "wikipedia": "Isla Mágica",
+   "types": [
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q220013",
+   "name": "Jardin zoologique de Barcelone",
+   "kind": "zoo",
+   "country": "ES",
+   "langs": 24,
+   "stars": 2,
+   "lat": 41.38788,
+   "lon": 2.19119,
+   "image": "Zoo de Barcelona.JPG",
+   "wikipedia": "Parc zoologique de Barcelone",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2447851",
+   "name": "L'Oceanogràfic",
+   "kind": "aquarium",
+   "country": "ES",
+   "langs": 15,
+   "stars": 2,
+   "lat": 39.45287,
+   "lon": -0.34805,
+   "image": "L'Oceanografic, Valencia, Spain 1 - Jan 07.jpg",
+   "wikipedia": "L'Oceanogràfic",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q1870391",
+   "name": "Loro Parque",
+   "kind": "zoo",
+   "country": "ES",
+   "langs": 22,
+   "stars": 2,
+   "lat": 28.40833,
+   "lon": -16.56417,
+   "image": "Tenerife-phil43.jpg",
+   "wikipedia": "Loro Parque",
+   "types": [
+    "parc zoologique / zoo",
+    "parc ornithologique / bird park"
+   ]
+  },
+  {
+   "id": "Q648935",
+   "name": "Mini Hollywood",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 8,
+   "stars": 2,
+   "lat": 37.02038,
+   "lon": -2.43224,
+   "image": "Oeste 02.jpg",
+   "wikipedia": "Mini Hollywood",
+   "types": [
+    "parc à thèmes / theme park",
+    "plateau de cinéma / film set"
+   ]
+  },
+  {
+   "id": "Q910282",
+   "name": "Palmitos Park",
+   "kind": "zoo",
+   "country": "ES",
+   "langs": 9,
+   "stars": 2,
+   "lat": 27.83528,
+   "lon": -15.61611,
+   "image": "Delfine Palmitos Park 2010.JPG",
+   "wikipedia": "Palmitos Park",
+   "types": [
+    "jardin botanique / botanical garden",
+    "volière / aviary",
+    "delphinarium / dolphinarium"
+   ]
+  },
+  {
+   "id": "Q2678981",
+   "name": "Parc de la nature de Cabarceno",
+   "kind": "zoo",
+   "country": "ES",
+   "langs": 9,
+   "stars": 2,
+   "lat": 43.35,
+   "lon": -3.85222,
+   "image": "Parque de Cabarceno.jpg",
+   "wikipedia": "Parc de la nature de Cabárceno",
+   "types": [
+    "parc zoologique / zoo",
+    "parc safari / safari park"
+   ]
+  },
+  {
+   "id": "Q587612",
+   "name": "Parque de Atracciones de Madrid",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 13,
+   "stars": 2,
+   "lat": 40.41278,
+   "lon": -3.75083,
+   "image": "Entrada Parque de Atracciones de Madrid.jpg",
+   "wikipedia": "Parque de Atracciones de Madrid",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q781609",
+   "name": "Parque Warner Madrid",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 10,
+   "stars": 2,
+   "lat": 40.23171,
+   "lon": -3.59429,
+   "image": "Insignia del Parque Warner, Madrid, España.jpg",
+   "wikipedia": "Parque Warner Madrid",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q58051219",
+   "name": "PortAventura Park",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 10,
+   "stars": 2,
+   "lat": 41.08778,
+   "lon": 1.15778,
+   "image": "Baixada del Shambhala i Dragon Khan.jpg",
+   "wikipedia": "PortAventura Park",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1843206",
+   "name": "Siam Park",
+   "kind": "waterPark",
+   "country": "ES",
+   "langs": 14,
+   "stars": 2,
+   "lat": 28.07176,
+   "lon": -16.72657,
+   "image": "Siamparkentrada1.JPG",
+   "wikipedia": "Siam Park",
+   "types": [
+    "parc aquatique / water park"
+   ]
+  },
+  {
+   "id": "Q735257",
+   "name": "Terra Mítica",
+   "kind": "themePark",
+   "country": "ES",
+   "langs": 13,
+   "stars": 2,
+   "lat": 38.56028,
+   "lon": -0.15889,
+   "image": "TerraMitica.JPG",
+   "wikipedia": "Terra Mítica",
+   "types": [
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q1994806",
+   "name": "Zoo Aquarium de Madrid",
+   "kind": "zoo",
+   "country": "ES",
+   "langs": 18,
+   "stars": 2,
+   "lat": 40.40861,
+   "lon": -3.7625,
+   "image": "OsosPardosZooMadrid.JPG",
+   "wikipedia": "Zoo aquarium de Madrid",
+   "types": [
+    "parc zoologique / zoo",
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q220045",
+   "name": "Korkeasaari Zoo",
+   "kind": "zoo",
+   "country": "FI",
+   "langs": 15,
+   "stars": 2,
+   "lat": 60.175,
+   "lon": 24.98417,
+   "image": "Helsinki 2009 PD 0257.JPG",
+   "wikipedia": "Parc zoologique de Korkeasaari",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q1635596",
+   "name": "Linnanmäki",
+   "kind": "themePark",
+   "country": "FI",
+   "langs": 21,
+   "stars": 2,
+   "lat": 60.18833,
+   "lon": 24.94028,
+   "image": "Linnanmäki ilmasta 27.5.2017.jpg",
+   "wikipedia": "Linnanmäki",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1807595",
+   "name": "Muumimaailma",
+   "kind": "themePark",
+   "country": "FI",
+   "langs": 17,
+   "stars": 2,
+   "lat": 60.47306,
+   "lon": 22.00472,
+   "image": "Muumitalo 3.jpg",
+   "wikipedia": "Muumimaailma",
+   "types": [
+    "parc à thèmes / theme park",
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q4389973",
+   "name": "Parc zoologique de Ranua",
+   "kind": "zoo",
+   "country": "FI",
+   "langs": 9,
+   "stars": 2,
+   "lat": 65.94222,
+   "lon": 26.46833,
+   "image": "MurMur castle 2017.jpg",
+   "wikipedia": "Parc zoologique de Ranua",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q1940476",
+   "name": "PowerPark",
+   "kind": "themePark",
+   "country": "FI",
+   "langs": 8,
+   "stars": 2,
+   "lat": 63.22833,
+   "lon": 22.85972,
+   "image": "PowerPark.JPG",
+   "wikipedia": "PowerPark",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q135379",
+   "name": "Santa Claus Village",
+   "kind": "themePark",
+   "country": "FI",
+   "langs": 29,
+   "stars": 2,
+   "lat": 66.54354,
+   "lon": 25.84651,
+   "image": "Santa Land Rovaniemi Arctic Circle1.jpg",
+   "wikipedia": "Village du Père Noël",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q961917",
+   "name": "Särkänniemi",
+   "kind": "themePark",
+   "country": "FI",
+   "langs": 18,
+   "stars": 2,
+   "lat": 61.50528,
+   "lon": 23.74389,
+   "image": "Särkänniemi 20150804.jpg",
+   "wikipedia": "Parc de Särkänniemi",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1094325",
+   "name": "Cité de l'espace",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 28,
+   "stars": 2,
+   "lat": 43.58692,
+   "lon": 1.49328,
+   "image": "Maquette Ariane 5 - Cité de l'Espace.jpg",
+   "wikipedia": "Cité de l'espace",
+   "types": [
+    "musée / museum",
+    "parc à thèmes / theme park",
+    "musée de l'astronautique / astronautical museum"
+   ]
+  },
+  {
+   "id": "Q206521",
+   "name": "Disneyland Paris",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 47,
+   "stars": 3,
+   "lat": 48.86872,
+   "lon": 2.7818,
+   "image": "Disneyland Park 05, Paris 22 August 2013.jpg",
+   "wikipedia": "Disneyland Paris",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1475660",
+   "name": "Futuroscope",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 17,
+   "stars": 2,
+   "lat": 46.66917,
+   "lon": 0.36889,
+   "image": "Le parc du futuroscope.JPG",
+   "wikipedia": "Futuroscope",
+   "types": [
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q3090513",
+   "name": "Jardin d'acclimatation",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 28,
+   "stars": 2,
+   "lat": 48.8775,
+   "lon": 2.26306,
+   "image": "Jardin d'acclimatation drone 2025.jpg",
+   "wikipedia": "Jardin d'acclimatation (Paris)",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1957702",
+   "name": "Ménagerie du Jardin des plantes",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 9,
+   "stars": 2,
+   "lat": 48.84545,
+   "lon": 2.36033,
+   "image": "Herpeto5.JPG",
+   "wikipedia": "Ménagerie du Jardin des plantes",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q377592",
+   "name": "Parc Astérix",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 25,
+   "stars": 2,
+   "lat": 49.13528,
+   "lon": 2.57167,
+   "image": "Goudurix.JPG",
+   "wikipedia": "Parc Astérix",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q220123",
+   "name": "Parc zoologique d'Amnéville",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 8,
+   "stars": 2,
+   "lat": 49.24611,
+   "lon": 6.13917,
+   "image": "Entrée zoo.jpg",
+   "wikipedia": "Parc zoologique d'Amnéville",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q1969385",
+   "name": "Parc zoologique de Paris",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 22,
+   "stars": 2,
+   "lat": 48.83222,
+   "lon": 2.41861,
+   "image": "Parc Zoologique de Paris (Zoo) @ Paris (25743467773).jpg",
+   "wikipedia": "Parc zoologique de Paris",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3411109",
+   "name": "Puy du Fou",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 17,
+   "stars": 2,
+   "lat": 46.89333,
+   "lon": -0.93194,
+   "image": "Le Secret de la Lance.jpg",
+   "wikipedia": "Puy du Fou",
+   "types": [
+    "parc à thèmes / theme park",
+    "organisation / organization"
+   ]
+  },
+  {
+   "id": "Q1479980",
+   "name": "Réserve africaine de Sigean",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 9,
+   "stars": 2,
+   "lat": 43.06813,
+   "lon": 2.95356,
+   "image": "Sigean 2012 091.JPG",
+   "wikipedia": "Réserve africaine de Sigean",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q1475214",
+   "name": "Vulcania",
+   "kind": "themePark",
+   "country": "FR",
+   "langs": 8,
+   "stars": 2,
+   "lat": 45.81361,
+   "lon": 2.94028,
+   "image": "Vulcania exterieur 5.jpg",
+   "wikipedia": "Vulcania",
+   "types": [
+    "parc à thèmes / theme park",
+    "musée volcanologique / volcanological museum"
+   ]
+  },
+  {
+   "id": "Q220125",
+   "name": "Zoo de la Palmyre",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 10,
+   "stars": 2,
+   "lat": 45.68753,
+   "lon": -1.16692,
+   "image": "563 - Zoo de la Palmyre - Les Mathes.jpg",
+   "wikipedia": "Zoo de La Palmyre",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3576007",
+   "name": "ZooParc de Beauval",
+   "kind": "zoo",
+   "country": "FR",
+   "langs": 10,
+   "stars": 2,
+   "lat": 47.24763,
+   "lon": 1.35044,
+   "image": "Plaine africaine beauval.jpg",
+   "wikipedia": "ZooParc de Beauval",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q443909",
+   "name": "Alton Towers",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 14,
+   "stars": 2,
+   "lat": 52.99056,
+   "lon": -1.8925,
+   "image": "Alton Towers - Château.jpg",
+   "wikipedia": "Alton Towers",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q880839",
+   "name": "Blackgang Chine",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 9,
+   "stars": 2,
+   "lat": 50.58889,
+   "lon": -1.31444,
+   "image": "Blackgang Chine, IW, UK.jpg",
+   "wikipedia": "Blackgang Chine",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q2745160",
+   "name": "Jetée de Brighton",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 16,
+   "stars": 2,
+   "lat": 50.8183,
+   "lon": -0.13662,
+   "image": "Brighton 2023 3.jpg",
+   "wikipedia": "Jetée de Brighton",
+   "types": [
+    "parc d'attractions / amusement park",
+    "estacade / pier"
+   ]
+  },
+  {
+   "id": "Q3047891",
+   "name": "Legoland Windsor",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 12,
+   "stars": 2,
+   "lat": 51.4635,
+   "lon": -0.65114,
+   "image": "Entrance to Legoland Windsor.jpg",
+   "wikipedia": "Legoland Windsor",
+   "types": [
+    "parc d'attractions / amusement park",
+    " / "
+   ]
+  },
+  {
+   "id": "Q578703",
+   "name": "Pleasure Beach Resort",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 10,
+   "stars": 2,
+   "lat": 53.7903,
+   "lon": -3.05556,
+   "image": "Pepsi BM.JPG",
+   "wikipedia": "Pleasure Beach, Blackpool",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q3312744",
+   "name": "Sea Life Londres",
+   "kind": "aquarium",
+   "country": "GB",
+   "langs": 15,
+   "stars": 2,
+   "lat": 51.5019,
+   "lon": -0.11889,
+   "image": "London Aquarium.001 - London.JPG",
+   "wikipedia": "Sea Life Londres",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q2301819",
+   "name": "Thorpe Park",
+   "kind": "themePark",
+   "country": "GB",
+   "langs": 13,
+   "stars": 2,
+   "lat": 51.40472,
+   "lon": -0.51306,
+   "image": "Nemisis inferno.jpg",
+   "wikipedia": "Thorpe Park",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1284778",
+   "name": "Zoo d'Édimbourg",
+   "kind": "zoo",
+   "country": "GB",
+   "langs": 20,
+   "stars": 2,
+   "lat": 55.9425,
+   "lon": -3.27,
+   "image": "Pygoscelis papua -Edinburgh Zoo -Scotland-8a.jpg",
+   "wikipedia": "Zoo d'Édimbourg",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2112449",
+   "name": "Zoo de Belfast",
+   "kind": "zoo",
+   "country": "GB",
+   "langs": 8,
+   "stars": 2,
+   "lat": 54.656,
+   "lon": -5.942,
+   "image": "Belfast Zoo White Tiger.JPG",
+   "wikipedia": "Zoo de Belfast",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3139243",
+   "name": "Zoo de Chester",
+   "kind": "zoo",
+   "country": "GB",
+   "langs": 15,
+   "stars": 2,
+   "lat": 53.22667,
+   "lon": -2.88417,
+   "image": "Chester Zoo 2016 010 - Islands.jpg",
+   "wikipedia": "Zoo de Chester",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q270263",
+   "name": "Zoo de Londres",
+   "kind": "zoo",
+   "country": "GB",
+   "langs": 44,
+   "stars": 3,
+   "lat": 51.53556,
+   "lon": -0.15583,
+   "image": "Snowdon Aviary at London Zoo, England-16Aug2009.jpg",
+   "wikipedia": "Zoo de Londres",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q373187",
+   "name": "Zoo de Whipsnade",
+   "kind": "zoo",
+   "country": "GB",
+   "langs": 15,
+   "stars": 2,
+   "lat": 51.84972,
+   "lon": -0.54417,
+   "image": "Entrance to Whipsnade Zoo - geograph.org.uk - 6360358.jpg",
+   "wikipedia": "Zoo de Whipsnade",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q4453139",
+   "name": "Zoo de Tbilissi",
+   "kind": "zoo",
+   "country": "GE",
+   "langs": 16,
+   "stars": 2,
+   "lat": 41.713,
+   "lon": 44.777,
+   "image": "Tbilisi zoo tiger.jpg",
+   "wikipedia": "Zoo de Tbilissi",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q31833",
+   "name": "Aquarium de Rhodes",
+   "kind": "aquarium",
+   "country": "GR",
+   "langs": 11,
+   "stars": 2,
+   "lat": 36.4571,
+   "lon": 28.2207,
+   "image": "Holothurie Détail Rhodes.jpg",
+   "wikipedia": "Aquarium de Rhodes",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q31529",
+   "name": "Cretaquarium",
+   "kind": "aquarium",
+   "country": "GR",
+   "langs": 10,
+   "stars": 2,
+   "lat": 35.33268,
+   "lon": 25.28247,
+   "image": "Cretaquarium entrance.jpg",
+   "wikipedia": "Cretaquarium",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q2917115",
+   "name": "Parc attique",
+   "kind": "zoo",
+   "country": "GR",
+   "langs": 13,
+   "stars": 2,
+   "lat": 37.98124,
+   "lon": 23.90738,
+   "image": "Swans in Attica Zoological Park.jpg",
+   "wikipedia": "Parc zoologique Attique",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220113",
+   "name": "Parc zoologique de Zagreb",
+   "kind": "zoo",
+   "country": "HR",
+   "langs": 21,
+   "stars": 2,
+   "lat": 45.8221,
+   "lon": 16.02128,
+   "image": "Maksimir zoo entrance.jpg",
+   "wikipedia": "Parc zoologique de Zagreb",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q922178",
+   "name": "Parc animalier et botanique municipal",
+   "kind": "zoo",
+   "country": "HU",
+   "langs": 21,
+   "stars": 2,
+   "lat": 47.5191,
+   "lon": 19.0783,
+   "image": "Hungary budapest zoo entry.jpg",
+   "wikipedia": "Ménagerie et Jardin des plantes métropolitain (Budapest)",
+   "types": [
+    "parc zoologique / zoo",
+    "jardin botanique / botanical garden",
+    "réserve naturelle / nature reserve"
+   ]
+  },
+  {
+   "id": "Q220027",
+   "name": "Zoo de Dublin",
+   "kind": "zoo",
+   "country": "IE",
+   "langs": 19,
+   "stars": 2,
+   "lat": 53.35389,
+   "lon": -6.30389,
+   "image": "Old Entrance Lodge Dublin Zoo - geograph.org.uk - 493429.jpg",
+   "wikipedia": "Zoo de Dublin",
+   "types": [
+    "parc zoologique / zoo",
+    "organisation à but non lucratif / nonprofit organization"
+   ]
+  },
+  {
+   "id": "Q623163",
+   "name": "Aquarium de Gênes",
+   "kind": "aquarium",
+   "country": "IT",
+   "langs": 15,
+   "stars": 2,
+   "lat": 44.41019,
+   "lon": 8.92651,
+   "image": "Acquario di Genova.jpg",
+   "wikipedia": "Aquarium de Gênes",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q864639",
+   "name": "Bioparco",
+   "kind": "zoo",
+   "country": "IT",
+   "langs": 12,
+   "stars": 2,
+   "lat": 41.91747,
+   "lon": 12.48519,
+   "image": "Ingresso bioparco 2.JPG",
+   "wikipedia": "Bioparco",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q1144922",
+   "name": "Gardaland",
+   "kind": "themePark",
+   "country": "IT",
+   "langs": 22,
+   "stars": 2,
+   "lat": 45.45722,
+   "lon": 10.71083,
+   "image": "Gardaland - panoramio - Emanuela Meme Giudic….jpg",
+   "wikipedia": "Gardaland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q509529",
+   "name": "MagicLand",
+   "kind": "themePark",
+   "country": "IT",
+   "langs": 8,
+   "stars": 2,
+   "lat": 41.76529,
+   "lon": 12.95606,
+   "image": "Magic innevato.jpg",
+   "wikipedia": "MagicLand",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q180878",
+   "name": "Mirabilandia",
+   "kind": "themePark",
+   "country": "IT",
+   "langs": 13,
+   "stars": 2,
+   "lat": 44.33722,
+   "lon": 12.26333,
+   "image": "Mirab-img0004.JPG",
+   "wikipedia": "Mirabilandia",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q15503298",
+   "name": "Pombia Safari Park",
+   "kind": "zoo",
+   "country": "IT",
+   "langs": 34,
+   "stars": 3,
+   "lat": 45.65,
+   "lon": 8.63333,
+   "image": "Zuliz.JPG",
+   "wikipedia": "Pombia Safari Park",
+   "types": [
+    "parc safari / safari park",
+    "parc zoologique / zoo",
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q4345284",
+   "name": "Zoo de Jersey",
+   "kind": "zoo",
+   "country": "JE",
+   "langs": 15,
+   "stars": 2,
+   "lat": 49.22917,
+   "lon": -2.07361,
+   "image": "Durrell entrance Jersey.jpg",
+   "wikipedia": "Zoo de Jersey",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3266986",
+   "name": "Zoo de Lituanie",
+   "kind": "zoo",
+   "country": "LT",
+   "langs": 17,
+   "stars": 2,
+   "lat": 54.90139,
+   "lon": 23.95139,
+   "image": "Lietuvos zoologijos sodas.jpg",
+   "wikipedia": "Zoo de Lituanie",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2392584",
+   "name": "Parc Merveilleux",
+   "kind": "themePark",
+   "country": "LU",
+   "langs": 8,
+   "stars": 2,
+   "lat": 49.51147,
+   "lon": 6.12071,
+   "image": "Eingang Park Bettembourg 01.jpg",
+   "wikipedia": "Parc Merveilleux",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2984677",
+   "name": "Parc zoologique de Riga",
+   "kind": "zoo",
+   "country": "LV",
+   "langs": 18,
+   "stars": 2,
+   "lat": 57.0067,
+   "lon": 24.16,
+   "image": "Riga Zoo.jpg",
+   "wikipedia": "Parc zoologique de Riga",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q3133681",
+   "name": "Zoo de Skopje",
+   "kind": "zoo",
+   "country": "MK",
+   "langs": 14,
+   "stars": 2,
+   "lat": 42.00708,
+   "lon": 21.41687,
+   "image": "Skopje Zoo 1.jpg",
+   "wikipedia": "Parc zoologique de Skopje",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q618187",
+   "name": "Apenheul",
+   "kind": "zoo",
+   "country": "NL",
+   "langs": 11,
+   "stars": 2,
+   "lat": 52.21556,
+   "lon": 5.91889,
+   "image": "Bord kassa Apenheul.jpg",
+   "wikipedia": "Apenheul",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q713124",
+   "name": "Artis",
+   "kind": "zoo",
+   "country": "NL",
+   "langs": 29,
+   "stars": 2,
+   "lat": 52.36611,
+   "lon": 4.91667,
+   "image": "NL-Artis-ingang.jpg",
+   "wikipedia": "Artis",
+   "types": [
+    "parc zoologique / zoo",
+    "musée / museum",
+    "aquarium public / public aquarium",
+    "organisation / organization"
+   ]
+  },
+  {
+   "id": "Q390504",
+   "name": "Burgers' zoo",
+   "kind": "zoo",
+   "country": "NL",
+   "langs": 10,
+   "stars": 2,
+   "lat": 52.00972,
+   "lon": 5.9,
+   "image": "100 Years Burgers Zoo Arnhem at 13 April 2013 with animal statues - panoramio.jpg",
+   "wikipedia": "Burgers' zoo",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q40682",
+   "name": "Dolfinarium Harderwijk",
+   "kind": "zoo",
+   "country": "NL",
+   "langs": 8,
+   "stars": 2,
+   "lat": 52.35389,
+   "lon": 5.6175,
+   "image": "Ingang8 MH.jpg",
+   "wikipedia": "Dolfinarium Harderwijk",
+   "types": [
+    "parc zoologique / zoo",
+    "delphinarium / dolphinarium"
+   ]
+  },
+  {
+   "id": "Q733234",
+   "name": "Efteling",
+   "kind": "themePark",
+   "country": "NL",
+   "langs": 34,
+   "stars": 3,
+   "lat": 51.65028,
+   "lon": 5.04806,
+   "image": "Efteling The House of the Five Senses.jpg",
+   "wikipedia": "Efteling",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc à thèmes / theme park"
+   ]
+  },
+  {
+   "id": "Q747322",
+   "name": "Madurodam",
+   "kind": "themePark",
+   "country": "NL",
+   "langs": 33,
+   "stars": 3,
+   "lat": 52.0994,
+   "lon": 4.29756,
+   "image": "Madurodam pays bas.JPG",
+   "wikipedia": "Madurodam",
+   "types": [
+    "parc d'attractions / amusement park",
+    "parc miniature / miniature park",
+    "monument aux morts / war memorial",
+    "sculpture / sculpture"
+   ]
+  },
+  {
+   "id": "Q391162",
+   "name": "Walibi Holland",
+   "kind": "themePark",
+   "country": "NL",
+   "langs": 27,
+   "stars": 2,
+   "lat": 52.44,
+   "lon": 5.7625,
+   "image": "Walibi Holland - Maingate.jpg",
+   "wikipedia": "Walibi Holland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q18775796",
+   "name": "Zoo de Rotterdam",
+   "kind": "zoo",
+   "country": "NL",
+   "langs": 15,
+   "stars": 2,
+   "lat": 51.92694,
+   "lon": 4.45333,
+   "image": "Blijdorp entree.jpg",
+   "wikipedia": "Zoo de Rotterdam",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2581206",
+   "name": "TusenFryd",
+   "kind": "themePark",
+   "country": "NO",
+   "langs": 11,
+   "stars": 2,
+   "lat": 59.74823,
+   "lon": 10.77702,
+   "image": "TusenfrydEntrance.jpg",
+   "wikipedia": "TusenFryd",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q23805582",
+   "name": "Energylandia",
+   "kind": "themePark",
+   "country": "PL",
+   "langs": 12,
+   "stars": 2,
+   "lat": 50,
+   "lon": 19.409,
+   "image": "Energylandia - Entrance (2018).jpg",
+   "wikipedia": "Energylandia",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q220237",
+   "name": "Jardin zoologique de Wrocław",
+   "kind": "zoo",
+   "country": "PL",
+   "langs": 14,
+   "stars": 2,
+   "lat": 51.10471,
+   "lon": 17.07075,
+   "image": "Wrocławskie ZOO neon fot BMaliszewska.jpg",
+   "wikipedia": "Jardin zoologique de Wrocław",
+   "types": [
+    "parc zoologique / zoo",
+    "institution culturelle / cultural institution",
+    "monument du patrimoine architectural / architectural heritage monument"
+   ]
+  },
+  {
+   "id": "Q7514811",
+   "name": "Legendia",
+   "kind": "themePark",
+   "country": "PL",
+   "langs": 8,
+   "stars": 2,
+   "lat": 50.27376,
+   "lon": 18.99056,
+   "image": "Chorzow Legendia entrance 2021.jpg",
+   "wikipedia": "Legendia",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q220261",
+   "name": "Parc zoologique de Varsovie",
+   "kind": "zoo",
+   "country": "PL",
+   "langs": 16,
+   "stars": 2,
+   "lat": 52.25778,
+   "lon": 21.02222,
+   "image": "Miejski Ogrod Zoologiczny w Warszawie - Ptaszarnia.JPG",
+   "wikipedia": "Parc zoologique de Varsovie",
+   "types": [
+    "parc zoologique / zoo",
+    "monument du patrimoine architectural / architectural heritage monument",
+    "site touristique / tourist attraction",
+    "point d'intérêt / point of interest"
+   ]
+  },
+  {
+   "id": "Q652806",
+   "name": "Oceanarium de Lisbonne",
+   "kind": "aquarium",
+   "country": "PT",
+   "langs": 16,
+   "stars": 2,
+   "lat": 38.76353,
+   "lon": -9.09375,
+   "image": "Lisboa June 2014-8a.jpg",
+   "wikipedia": "Oceanarium de Lisbonne",
+   "types": [
+    "aquarium public / public aquarium",
+    "patrimoine culturel / cultural heritage"
+   ]
+  },
+  {
+   "id": "Q2669590",
+   "name": "Portugal dos Pequenitos",
+   "kind": "themePark",
+   "country": "PT",
+   "langs": 9,
+   "stars": 2,
+   "lat": 40.2023,
+   "lon": -8.4344,
+   "image": "Portugal dos pequenitos (2).jpg",
+   "wikipedia": "Portugal dos Pequenitos",
+   "types": [
+    "parc à thèmes / theme park",
+    "patrimoine culturel / cultural heritage"
+   ]
+  },
+  {
+   "id": "Q220063",
+   "name": "Zoo de Lisbonne",
+   "kind": "zoo",
+   "country": "PT",
+   "langs": 12,
+   "stars": 2,
+   "lat": 38.74325,
+   "lon": -9.169,
+   "image": "Jardim Zoologico Lisboa 1.JPG",
+   "wikipedia": "Zoo de Lisbonne",
+   "types": [
+    "parc zoologique / zoo",
+    "patrimoine culturel / cultural heritage"
+   ]
+  },
+  {
+   "id": "Q927893",
+   "name": "Zoo de Bucarest",
+   "kind": "zoo",
+   "country": "RO",
+   "langs": 10,
+   "stars": 2,
+   "lat": 44.5174,
+   "lon": 26.1039,
+   "image": "Zoo Băneasa entry.jpg",
+   "wikipedia": "Zoo de Bucarest",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q625610",
+   "name": "Zoo de Belgrade",
+   "kind": "zoo",
+   "country": "RS",
+   "langs": 15,
+   "stars": 2,
+   "lat": 44.82583,
+   "lon": 20.45333,
+   "image": "Белградский зоопарк, главный вход.jpg",
+   "wikipedia": "Zoo de Belgrade",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q25395425",
+   "name": "Dream Island",
+   "kind": "themePark",
+   "country": "RU",
+   "langs": 12,
+   "stars": 2,
+   "lat": 55.6944,
+   "lon": 37.6758,
+   "image": "Island of Dreams2.jpg",
+   "wikipedia": "Dream Island (Russie)",
+   "types": [
+    "parc d'attractions / amusement park",
+    "centre commercial / shopping center"
+   ]
+  },
+  {
+   "id": "Q21641834",
+   "name": "Moskvarium",
+   "kind": "aquarium",
+   "country": "RU",
+   "langs": 9,
+   "stars": 2,
+   "lat": 55.83306,
+   "lon": 37.61861,
+   "image": "VDNKh Moskvarium.jpg",
+   "wikipedia": "Moskvarium",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q613676",
+   "name": "Parc zoologique de Moscou",
+   "kind": "zoo",
+   "country": "RU",
+   "langs": 38,
+   "stars": 3,
+   "lat": 55.76194,
+   "lon": 37.57722,
+   "image": "Moscow 05-2017 img25 Zoo main entrance.jpg",
+   "wikipedia": "Parc zoologique de Moscou",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q4398499",
+   "name": "Parc zoologique de Rostov",
+   "kind": "zoo",
+   "country": "RU",
+   "langs": 15,
+   "stars": 2,
+   "lat": 47.2526,
+   "lon": 39.671,
+   "image": "Rostov-on-Don-Zoo-Rhino.jpg",
+   "wikipedia": "Parc zoologique de Rostov",
+   "types": [
+    "parc zoologique / zoo",
+    "aire protégée de russie / protected area of russia"
+   ]
+  },
+  {
+   "id": "Q1193386",
+   "name": "Zoo de Kaliningrad",
+   "kind": "zoo",
+   "country": "RU",
+   "langs": 15,
+   "stars": 2,
+   "lat": 54.72044,
+   "lon": 20.48737,
+   "image": "ZooKaliningrad.JPG",
+   "wikipedia": "Zoo de Kaliningrad",
+   "types": [
+    "parc zoologique / zoo",
+    "lieu d'intérêt / architectural landmark"
+   ]
+  },
+  {
+   "id": "Q1149264",
+   "name": "Zoo Leningrad",
+   "kind": "zoo",
+   "country": "RU",
+   "langs": 19,
+   "stars": 2,
+   "lat": 59.95353,
+   "lon": 30.30846,
+   "image": "Zoo SPB entrance.jpg",
+   "wikipedia": "Zoo Leningrad",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q260304",
+   "name": "Gröna Lund",
+   "kind": "themePark",
+   "country": "SE",
+   "langs": 20,
+   "stars": 2,
+   "lat": 59.32306,
+   "lon": 18.09611,
+   "image": "2020-04-26 — Gröna Lund.jpg",
+   "wikipedia": "Gröna Lund",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q10523918",
+   "name": "High Chaparral",
+   "kind": "themePark",
+   "country": "SE",
+   "langs": 14,
+   "stars": 2,
+   "lat": 57.26333,
+   "lon": 13.82722,
+   "image": "High Chaparral Theme Park.JPG",
+   "wikipedia": "High Chaparral",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q1938567",
+   "name": "Kolmårdens Djurpark",
+   "kind": "zoo",
+   "country": "SE",
+   "langs": 17,
+   "stars": 2,
+   "lat": 58.66528,
+   "lon": 16.46639,
+   "image": "Kolmården Kolmårdens djurpark.jpg",
+   "wikipedia": "Kolmårdens Djurpark",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q750684",
+   "name": "Le Monde d'Astrid Lindgren",
+   "kind": "themePark",
+   "country": "SE",
+   "langs": 19,
+   "stars": 2,
+   "lat": 57.67444,
+   "lon": 15.84361,
+   "image": "Astrid Lindgrens Värld - Entré.jpg",
+   "wikipedia": "Le Monde d'Astrid Lindgren",
+   "types": [
+    "parc à thèmes / theme park",
+    "terrain de camping / campground"
+   ]
+  },
+  {
+   "id": "Q1413270",
+   "name": "Liseberg",
+   "kind": "themePark",
+   "country": "SE",
+   "langs": 29,
+   "stars": 2,
+   "lat": 57.69556,
+   "lon": 11.99,
+   "image": "Liseberg, 20221223.jpg",
+   "wikipedia": "Liseberg",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q3146717",
+   "name": "Skånes Djurpark",
+   "kind": "zoo",
+   "country": "SE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 55.9631,
+   "lon": 13.53666,
+   "image": "Mustela putorius-1.jpg",
+   "wikipedia": "Skånes Djurpark",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2800195",
+   "name": "Skara Sommarland",
+   "kind": "themePark",
+   "country": "SE",
+   "langs": 8,
+   "stars": 2,
+   "lat": 58.4042,
+   "lon": 13.5523,
+   "image": "Skara sommarland2.jpg",
+   "wikipedia": "Skara Sommarland",
+   "types": [
+    "parc d'attractions / amusement park"
+   ]
+  },
+  {
+   "id": "Q3436372",
+   "name": "Zoo de Ljubljana",
+   "kind": "zoo",
+   "country": "SI",
+   "langs": 20,
+   "stars": 2,
+   "lat": 46.055,
+   "lon": 14.47167,
+   "image": "Alpski kozorog.JPG",
+   "wikipedia": "Zoo de Ljubljana",
+   "types": [
+    "parc zoologique / zoo",
+    "personne morale / juridical person"
+   ]
+  },
+  {
+   "id": "Q3077592",
+   "name": "Zoo de Bojnice",
+   "kind": "zoo",
+   "country": "SK",
+   "langs": 12,
+   "stars": 2,
+   "lat": 48.78056,
+   "lon": 18.57694,
+   "image": "Zebras - Bojnice ZOO.jpg",
+   "wikipedia": "Zoo de Bojnice",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q220232",
+   "name": "Zoo de Bratislava",
+   "kind": "zoo",
+   "country": "SK",
+   "langs": 17,
+   "stars": 2,
+   "lat": 48.16222,
+   "lon": 17.07444,
+   "image": "Bratislava ZOO - Entrance.jpg",
+   "wikipedia": "Zoo de Bratislava",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2626523",
+   "name": "Zoo de Košice",
+   "kind": "zoo",
+   "country": "SK",
+   "langs": 14,
+   "stars": 2,
+   "lat": 48.78361,
+   "lon": 21.20389,
+   "image": "Kosice14Slovakia42.JPG",
+   "wikipedia": "Zoo de Košice",
+   "types": [
+    "parc zoologique / zoo"
+   ]
+  },
+  {
+   "id": "Q2859182",
+   "name": "Aquarium d'Istanbul",
+   "kind": "aquarium",
+   "country": "TR",
+   "langs": 14,
+   "stars": 2,
+   "lat": 40.96417,
+   "lon": 28.8,
+   "image": "İstanbul Akvaryumun girişi.jpg",
+   "wikipedia": "Aquarium d'Istanbul",
+   "types": [
+    "aquarium public / public aquarium"
+   ]
+  },
+  {
+   "id": "Q1974519",
+   "name": "Zoo d'Odessa",
+   "kind": "zoo",
+   "country": "UA",
+   "langs": 15,
+   "stars": 2,
+   "lat": 46.4675,
+   "lon": 30.73167,
+   "image": "Odessa zoo wiki.jpg",
+   "wikipedia": "Zoo d'Odessa",
+   "types": [
+    "parc zoologique / zoo",
+    "aire protégée / protected area"
+   ]
+  },
+  {
+   "id": "Q2459274",
+   "name": "Zoo de Kiev",
+   "kind": "zoo",
+   "country": "UA",
+   "langs": 22,
+   "stars": 2,
+   "lat": 50.45553,
+   "lon": 30.46473,
+   "image": "Жирафа Киевский ЗОО.jpg",
+   "wikipedia": "Zoo de Kiev",
+   "types": [
+    "parc zoologique / zoo",
+    "équipement / facility"
+   ]
+  }
+ ],
+ "détail_écartés": [
+  {
+   "id": "Q181185",
+   "name": "Disneyland",
+   "langs": 70,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q206859",
+   "name": "Walt Disney World Resort",
+   "langs": 50,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q739792",
+   "name": "Zoo du Bronx",
+   "langs": 40,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q843997",
+   "name": "Tokyo Disneyland",
+   "langs": 39,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q725108",
+   "name": "Skansen",
+   "langs": 38,
+   "reason": "musée de plein air d'abord (Skansen : même choix que KIND_FIXES de docs/destinations/gen.py)"
+  },
+  {
+   "id": "Q818395",
+   "name": "Zoo de San Diego",
+   "langs": 36,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2452280",
+   "name": "Parc zoologique de Bakou",
+   "langs": 34,
+   "reason": "hors d'Europe : Azerbaïdjan"
+  },
+  {
+   "id": "Q605959",
+   "name": "Hong Kong Disneyland",
+   "langs": 32,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q126877",
+   "name": "Parc Gorki",
+   "langs": 31,
+   "reason": "jardin public d'une ville plutôt que parc de loisirs (Parc Gorki)"
+  },
+  {
+   "id": "Q220083",
+   "name": "Zoo de Pékin",
+   "langs": 29,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1375103",
+   "name": "Universal Studios Japan",
+   "langs": 27,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1043283",
+   "name": "Parc zoologique national de Washington",
+   "langs": 26,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q162722",
+   "name": "Zoo d'Ueno",
+   "langs": 26,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q2709506",
+   "name": "Zoo de Singapour",
+   "langs": 26,
+   "reason": "hors d'Europe : Singapour"
+  },
+  {
+   "id": "Q494668",
+   "name": "Lotte World",
+   "langs": 26,
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q605492",
+   "name": "Tokyo Disney Resort",
+   "langs": 26,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q673656",
+   "name": "Ferrari World Abu Dhabi",
+   "langs": 26,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q1324340",
+   "name": "Magic Kingdom",
+   "langs": 25,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q965731",
+   "name": "Académie des sciences de Californie",
+   "langs": 25,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1064813",
+   "name": "Zoo de Taronga",
+   "langs": 24,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1155919",
+   "name": "Aquarium de Géorgie",
+   "langs": 24,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3108672",
+   "name": "Zoo d'Erevan",
+   "langs": 24,
+   "reason": "hors d'Europe : Arménie"
+  },
+  {
+   "id": "Q1052042",
+   "name": "EPCOT",
+   "langs": 23,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1420895",
+   "name": "Twin Ring Motegi",
+   "langs": 23,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q2313567",
+   "name": "Parc Disneyland",
+   "langs": 23,
+   "reason": "partie de Q206521 (Disneyland Paris), déjà dans la liste"
+  },
+  {
+   "id": "Q623333",
+   "name": "Zoo et jardin botanique de Cincinnati",
+   "langs": 23,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q764186",
+   "name": "Disney's Animal Kingdom",
+   "langs": 23,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q859230",
+   "name": "Cedar Point",
+   "langs": 23,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q220094",
+   "name": "Zoo de Tallinn",
+   "langs": 22,
+   "reason": "sans point GPS (Estonie)"
+  },
+  {
+   "id": "Q764906",
+   "name": "Disney Adventure World",
+   "langs": 22,
+   "reason": "partie de Q206521 (Disneyland Paris), déjà dans la liste"
+  },
+  {
+   "id": "Q787902",
+   "name": "Dubaïland",
+   "langs": 22,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q865312",
+   "name": "Shanghai Disneyland",
+   "langs": 22,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q954207",
+   "name": "Zoo de Central Park",
+   "langs": 22,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1345090",
+   "name": "Disney's Hollywood Studios",
+   "langs": 21,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1786944",
+   "name": "Ramoji Film City",
+   "langs": 21,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q4345340",
+   "name": "Parc d'attractions de Prypiat",
+   "langs": 21,
+   "reason": "ne sert plus (abandonné / abandoned)"
+  },
+  {
+   "id": "Q494673",
+   "name": "Everland",
+   "langs": 21,
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q1049423",
+   "name": "Castle Clinton",
+   "langs": 20,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1186714",
+   "name": "Universal Studios Singapore",
+   "langs": 20,
+   "reason": "hors d'Europe : Singapour"
+  },
+  {
+   "id": "Q1202341",
+   "name": "Tokyo DisneySea",
+   "langs": 20,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1445750",
+   "name": "Aquarium Churaumi d'Okinawa",
+   "langs": 20,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1191885",
+   "name": "Aquarium Kaiyukan",
+   "langs": 19,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1229098",
+   "name": "Disney California Adventure",
+   "langs": 19,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1337576",
+   "name": "Universal Studios Hollywood",
+   "langs": 19,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1370924",
+   "name": "Zoo de Los Angeles",
+   "langs": 19,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1585312",
+   "name": "Harewood House",
+   "langs": 19,
+   "reason": "domaine et château classé (« Harewood House est un domaine… monument classé »), pas un parc de loisirs"
+  },
+  {
+   "id": "Q1880820",
+   "name": "Universal Studios Florida",
+   "langs": 19,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1886334",
+   "name": "Zoo de San Francisco",
+   "langs": 19,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q200856",
+   "name": "Wild Wadi Water Park",
+   "langs": 19,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q2539704",
+   "name": "Santa Park",
+   "langs": 19,
+   "reason": "doublon de Q135379 (Santa Claus Village : même lieu ou même nom)"
+  },
+  {
+   "id": "Q290283",
+   "name": "zoo de Karaganda",
+   "langs": 19,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q5302436",
+   "name": "Parc aux singes de Jigokudani",
+   "langs": 19,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q578027",
+   "name": "Jardin zoologique royal de Melbourne",
+   "langs": 19,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q781321",
+   "name": "Australia Zoo",
+   "langs": 19,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1064760",
+   "name": "Six Flags Great Adventure",
+   "langs": 18,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1515080",
+   "name": "Six Flags Magic Mountain",
+   "langs": 18,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2166515",
+   "name": "Aquarium John G. Shedd",
+   "langs": 18,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2660049",
+   "name": "Kuala Lumpur Bird Park",
+   "langs": 18,
+   "reason": "hors d'Europe : Malaisie"
+  },
+  {
+   "id": "Q741395",
+   "name": "Zoo de Toronto",
+   "langs": 18,
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1754233",
+   "name": "Aquarium de la baie de Monterey",
+   "langs": 17,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q530744",
+   "name": "Dollywood",
+   "langs": 17,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q548850",
+   "name": "AquaDom",
+   "langs": 17,
+   "reason": "fermé (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q2713110",
+   "name": "Zoo de Ragunan",
+   "langs": 16,
+   "reason": "hors d'Europe : Indonésie"
+  },
+  {
+   "id": "Q2915736",
+   "name": "Zoo biblique de Jérusalem",
+   "langs": 16,
+   "reason": "hors d'Europe : Israël"
+  },
+  {
+   "id": "Q29168",
+   "name": "Aquaria KLCC",
+   "langs": 16,
+   "reason": "hors d'Europe : Malaisie"
+  },
+  {
+   "id": "Q685790",
+   "name": "Taman Mini Indonesia Indah",
+   "langs": 16,
+   "reason": "hors d'Europe : Indonésie"
+  },
+  {
+   "id": "Q708915",
+   "name": "parc zoologique de Pyongyang",
+   "langs": 16,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1368242",
+   "name": "San Diego Zoo Safari Park",
+   "langs": 15,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1946237",
+   "name": "SeaWorld San Diego",
+   "langs": 15,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2330240",
+   "name": "Neeltje Jans",
+   "langs": 15,
+   "reason": "île artificielle (« Neeltje Jans est une île artificielle… »), l'article ne décrit pas un parc de loisirs"
+  },
+  {
+   "id": "Q2449490",
+   "name": "SeaWorld Orlando",
+   "langs": 15,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2583112",
+   "name": "Universal's Islands of Adventure",
+   "langs": 15,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q591131",
+   "name": "Zoo de Taipei",
+   "langs": 15,
+   "reason": "hors d'Europe : Taïwan"
+  },
+  {
+   "id": "Q595439",
+   "name": "Santa Monica Pier",
+   "langs": 15,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q833625",
+   "name": "Zoo de Kaboul",
+   "langs": 15,
+   "reason": "hors d'Europe : Afghanistan"
+  },
+  {
+   "id": "Q1139847",
+   "name": "Nara Dreamland",
+   "langs": 14,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1142942",
+   "name": "Zoo Negara",
+   "langs": 14,
+   "reason": "hors d'Europe : Malaisie"
+  },
+  {
+   "id": "Q1192174",
+   "name": "Fuji-Q Highland",
+   "langs": 14,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1207585",
+   "name": "Knott's Berry Farm",
+   "langs": 14,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1267646",
+   "name": "Zoo de Dusit",
+   "langs": 14,
+   "reason": "hors d'Europe : Thaïlande"
+  },
+  {
+   "id": "Q2376115",
+   "name": "Minsk Zoo",
+   "langs": 14,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3229105",
+   "name": "Legoland Malaysia",
+   "langs": 14,
+   "reason": "hors d'Europe : Malaisie"
+  },
+  {
+   "id": "Q966676",
+   "name": "Sofia Zoo",
+   "langs": 14,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1139958",
+   "name": "Zoo de Pretoria",
+   "langs": 13,
+   "reason": "hors d'Europe : Afrique du Sud"
+  },
+  {
+   "id": "Q1189553",
+   "name": "Zoo de Bristol",
+   "langs": 13,
+   "reason": "fermé d'après Wikidata (« ancien » : ancien parc zoologique anglais ; zoo and gardens in Bristol, England)"
+  },
+  {
+   "id": "Q16669013",
+   "name": "Parque Espana-Shima Spain Village",
+   "langs": 13,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q17198628",
+   "name": "Complexe aquatique de Munsu",
+   "langs": 13,
+   "reason": "hors d'Europe : Corée du Nord"
+  },
+  {
+   "id": "Q1789271",
+   "name": "Kristiansand Zoo and Amusement Park",
+   "langs": 13,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2074361",
+   "name": "Six Flags Over Texas",
+   "langs": 13,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q220001",
+   "name": "Zoo d'Atlanta",
+   "langs": 13,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q220257",
+   "name": "Krakow Zoo",
+   "langs": 13,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2591764",
+   "name": "Sea Life Sydney Aquarium",
+   "langs": 13,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2982903",
+   "name": "Zoo de Calgary",
+   "langs": 13,
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q3034913",
+   "name": "Zoo de Chiang Mai",
+   "langs": 13,
+   "reason": "hors d'Europe : Thaïlande"
+  },
+  {
+   "id": "Q3082266",
+   "name": "Zoo de Philadelphie",
+   "langs": 13,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3182046",
+   "name": "Zoo de Shanghai",
+   "langs": 13,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q9055975",
+   "name": "Ayub National Park",
+   "langs": 13,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q940673",
+   "name": "Canada's Wonderland",
+   "langs": 13,
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1067861",
+   "name": "Centre de recherche sur le Panda géant de Chengdu",
+   "langs": 12,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1191845",
+   "name": "Huis Ten Bosch",
+   "langs": 12,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1417567",
+   "name": "Warner Bros. Movie World",
+   "langs": 12,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q2276588",
+   "name": "Legoland California",
+   "langs": 12,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2349688",
+   "name": "Zoo de Bagdad",
+   "langs": 12,
+   "reason": "hors d'Europe : Irak"
+  },
+  {
+   "id": "Q2509245",
+   "name": "Zoo de Gizeh",
+   "langs": 12,
+   "reason": "hors d'Europe : Égypte"
+  },
+  {
+   "id": "Q2665285",
+   "name": "Zoo d'Auckland",
+   "langs": 12,
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q3113018",
+   "name": "Miami Seaquarium",
+   "langs": 12,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3162430",
+   "name": "Jardin botanique et zoologique de Saigon",
+   "langs": 12,
+   "reason": "hors d'Europe : Vietnam"
+  },
+  {
+   "id": "Q3350326",
+   "name": "Bangladesh National Zoo",
+   "langs": 12,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q4325472",
+   "name": "Parc zoologique de Novossibirsk",
+   "langs": 12,
+   "reason": "hors du cadre de l'Europe (Russie : outre-mer, Asie)"
+  },
+  {
+   "id": "Q641873",
+   "name": "Lone Pine Koala Sanctuary",
+   "langs": 12,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q864499",
+   "name": "Musée du Rāmen de Shin-Yokohama",
+   "langs": 12,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q993926",
+   "name": "Zoo d'Asahiyama",
+   "langs": 12,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1133851",
+   "name": "Sanrio Puroland",
+   "langs": 11,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1207908",
+   "name": "Ocean Park Hong Kong",
+   "langs": 11,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1413736",
+   "name": "Tama Zoological Park",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1779978",
+   "name": "Polar Park",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q18233530",
+   "name": "Universal Studios Beijing",
+   "langs": 11,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1898465",
+   "name": "Marineland d'Antibes",
+   "langs": 11,
+   "reason": "fermé (date de fermeture sur Wikidata)"
+  },
+  {
+   "id": "Q220221",
+   "name": "Stazione zoologica Anton Dohrn",
+   "langs": 11,
+   "reason": "institut de recherche en biologie marine (Stazione zoologica Anton Dohrn), pas un parc de loisirs"
+  },
+  {
+   "id": "Q2343219",
+   "name": "Ramat Gan Safari",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2672104",
+   "name": "Pinnawala Elephant Orphanage",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3047381",
+   "name": "Réserve d'Healesville",
+   "langs": 11,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q314045",
+   "name": "Spreepark",
+   "langs": 11,
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q3244627",
+   "name": "Zoo d'Adélaïde",
+   "langs": 11,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q3735534",
+   "name": "zoo d'Ähtäri",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q5150169",
+   "name": "Columbus Zoo and Aquarium",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q611275",
+   "name": "Six Flags Great America",
+   "langs": 11,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q646122",
+   "name": "Legoland Florida",
+   "langs": 11,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6602806",
+   "name": "Parc marin de l'observatoire sous-marin d'Eilat",
+   "langs": 11,
+   "reason": "hors d'Europe : Israël"
+  },
+  {
+   "id": "Q66085108",
+   "name": "Universal Epic Universe",
+   "langs": 11,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q6815902",
+   "name": "Memphis Zoo",
+   "langs": 11,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q929075",
+   "name": "Zoo de Brookfield",
+   "langs": 11,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q953752",
+   "name": "Kings Island",
+   "langs": 11,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1054648",
+   "name": "Zoo de Tennoji",
+   "langs": 10,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1135517",
+   "name": "Universal Studios Dubailand",
+   "langs": 10,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q1136334",
+   "name": "Jardin zoologique de Rangoun",
+   "langs": 10,
+   "reason": "hors d'Europe : Birmanie"
+  },
+  {
+   "id": "Q1138985",
+   "name": "Tibidabo Amusement Park",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1321392",
+   "name": "Aquarium de Melbourne",
+   "langs": 10,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q1557640",
+   "name": "Guyana Zoo",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1625335",
+   "name": "Holy Land Experience",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1650914",
+   "name": "EsselWorld",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1749186",
+   "name": "Six Flags America",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1783786",
+   "name": "Aquarium des Deux Océans",
+   "langs": 10,
+   "reason": "hors d'Europe : Afrique du Sud"
+  },
+  {
+   "id": "Q181016",
+   "name": "Mystery Park",
+   "langs": 10,
+   "reason": "nom et état incertains (fiche « Mystery Park », article « Jungfrau Park »)"
+  },
+  {
+   "id": "Q2183630",
+   "name": "parc Safari de Beekse Bergen",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q220043",
+   "name": "Central Zoo",
+   "langs": 10,
+   "reason": "hors d'Europe : Népal"
+  },
+  {
+   "id": "Q2234723",
+   "name": "Night Safari",
+   "langs": 10,
+   "reason": "hors d'Europe : Singapour"
+  },
+  {
+   "id": "Q2562111",
+   "name": "Six Flags México",
+   "langs": 10,
+   "reason": "hors d'Europe : Mexique"
+  },
+  {
+   "id": "Q261618",
+   "name": "Six Flags St. Louis",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2720654",
+   "name": "Kings Dominion",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2753621",
+   "name": "Zoo de Houston",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q283773",
+   "name": "Poképark",
+   "langs": 10,
+   "reason": "sans pays"
+  },
+  {
+   "id": "Q28531358",
+   "name": "Tokyo One Piece Tower",
+   "langs": 10,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q28888",
+   "name": "Polaria",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2915574",
+   "name": "Disney's Typhoon Lagoon",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2915959",
+   "name": "River Country",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q29329",
+   "name": "Bergen Aquarium",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3026688",
+   "name": "Miami MetroZoo",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3036205",
+   "name": "Parc zoologique de Saint-Louis",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3082583",
+   "name": "Zoo de Perth",
+   "langs": 10,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q3107826",
+   "name": "Hersheypark",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q317985",
+   "name": "Aquarium Berlin",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3241309",
+   "name": "Zoo de Lincoln Park",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3487269",
+   "name": "Wurstelprater",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3845012",
+   "name": "Al Ain Zoo",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q4802284",
+   "name": "Melaka Zoo and Bird Park",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q54872003",
+   "name": "Qiddiya",
+   "langs": 10,
+   "reason": "hors d'Europe : Arabie saoudite"
+  },
+  {
+   "id": "Q5528980",
+   "name": "Zoo de Gaza",
+   "langs": 10,
+   "reason": "hors d'Europe : État de Palestine"
+  },
+  {
+   "id": "Q5896736",
+   "name": "Honolulu Zoo",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q674961",
+   "name": "Zoo Henry-Doorly",
+   "langs": 10,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7101428",
+   "name": "Oregon Zoo",
+   "langs": 10,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q7981545",
+   "name": "Zoo de Wellington",
+   "langs": 10,
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q8031892",
+   "name": "Wonderland",
+   "langs": 10,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q814725",
+   "name": "Beijing Shijingshan Amusement Park",
+   "langs": 10,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1000257",
+   "name": "Aquarium national de Baltimore",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1018484",
+   "name": "Villa Haw Par",
+   "langs": 9,
+   "reason": "hors d'Europe : Singapour"
+  },
+  {
+   "id": "Q1046970",
+   "name": "Yomiuri Land",
+   "langs": 9,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1058886",
+   "name": "Carmel Hai-Bar Nature Reserve",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1073067",
+   "name": "Aquarium de Toba",
+   "langs": 9,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q10861305",
+   "name": "Brno Zoo",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1165470",
+   "name": "Luna Park Sydney",
+   "langs": 9,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q134617498",
+   "name": "Zoo de Buenos Aires",
+   "langs": 9,
+   "reason": "hors d'Europe : Argentine"
+  },
+  {
+   "id": "Q15229585",
+   "name": "Waterworld",
+   "langs": 9,
+   "reason": "hors d'Europe : Arménie"
+  },
+  {
+   "id": "Q16258099",
+   "name": "Chimelong Ocean Kingdom",
+   "langs": 9,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q1850938",
+   "name": "Zoo de Caroline du Nord",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q185228",
+   "name": "Aquarium de Vancouver",
+   "langs": 9,
+   "reason": "hors d'Europe : Canada"
+  },
+  {
+   "id": "Q1867975",
+   "name": "Butterfly World",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1937399",
+   "name": "Zoo du Minnesota",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2033070",
+   "name": "Safari World",
+   "langs": 9,
+   "reason": "hors d'Europe : Thaïlande"
+  },
+  {
+   "id": "Q220207",
+   "name": "Jardins botanique et zoologique de Hong Kong",
+   "langs": 9,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q220262",
+   "name": "Osijek Zoo and Aquarium",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2392126",
+   "name": "Alexandria Zoo",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2496699",
+   "name": "Nagashima Spa Land",
+   "langs": 9,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q2521644",
+   "name": "Six Flags Fiesta Texas",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q25589",
+   "name": "Izmailovo Kremlin",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q28041086",
+   "name": "Legoland Dubai",
+   "langs": 9,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q28897",
+   "name": "Kelly Tarlton's Sea Life Aquarium",
+   "langs": 9,
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q2891869",
+   "name": "Waikiki Aquarium",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2930683",
+   "name": "Parc d'attractions Suoi Tien",
+   "langs": 9,
+   "reason": "hors d'Europe : Vietnam"
+  },
+  {
+   "id": "Q3127206",
+   "name": "Happy Valley",
+   "langs": 9,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q3295344",
+   "name": "Zoo et jardin botanique de Higashiyama",
+   "langs": 9,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q3495905",
+   "name": "parc zoologique himalayen Padmaja Naidu",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3521808",
+   "name": "The Maryland Zoo",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q4062771",
+   "name": "Zoo d'Almaty",
+   "langs": 9,
+   "reason": "hors du cadre de l'Europe (Kazakhstan : outre-mer, Asie)"
+  },
+  {
+   "id": "Q4250220",
+   "name": "Surabaya Zoo",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q4782759",
+   "name": "Aquarium du Pacifique",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q485236",
+   "name": "COEX Aquarium",
+   "langs": 9,
+   "reason": "hors d'Europe : Corée du Sud"
+  },
+  {
+   "id": "Q505518",
+   "name": "Sea World",
+   "langs": 9,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q5071705",
+   "name": "Changa Manga",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q5310637",
+   "name": "zoo de Dubaï",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q54954056",
+   "name": "Avengers Campus",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5551958",
+   "name": "Living Desert Zoo and Gardens",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q581344",
+   "name": "Zoo de Denver",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q7187022",
+   "name": "Phoenix Zoo",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q7569286",
+   "name": "Karachi Zoo",
+   "langs": 9,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q8074029",
+   "name": "ZooMontana",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q861318",
+   "name": "Zoo de Nogeyama",
+   "langs": 9,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q884556",
+   "name": "Disney's Blizzard Beach",
+   "langs": 9,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q11705492",
+   "name": "Zoo de Sacramento",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1256280",
+   "name": "Dreamworld",
+   "langs": 8,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q134392411",
+   "name": "Disneyland Abu Dhabi",
+   "langs": 8,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q1384663",
+   "name": "Expoland",
+   "langs": 8,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q1483280",
+   "name": "Gold Reef City",
+   "langs": 8,
+   "reason": "hors d'Europe : Afrique du Sud"
+  },
+  {
+   "id": "Q166851",
+   "name": "Nordens Ark",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1790875",
+   "name": "zoo de Givskud",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q1811321",
+   "name": "Aztlán Parque Urbano",
+   "langs": 8,
+   "reason": "hors d'Europe : Mexique"
+  },
+  {
+   "id": "Q18206594",
+   "name": "IMG Worlds of Adventure",
+   "langs": 8,
+   "reason": "hors d'Europe : Émirats arabes unis"
+  },
+  {
+   "id": "Q19891598",
+   "name": "Gobindgarh Fort",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2000964",
+   "name": "Hunderfossen Familiepark",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2034194",
+   "name": "Jardin zoobotanique de Kazan",
+   "langs": 8,
+   "reason": "hors du cadre de l'Europe (Russie : outre-mer, Asie)"
+  },
+  {
+   "id": "Q2229222",
+   "name": "Zoo d'Indianapolis",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2315180",
+   "name": "zoo de Liberec",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2403850",
+   "name": "Six Flags Over Georgia",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q24908667",
+   "name": "Ark Encounter",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2743812",
+   "name": "Busch Gardens Tampa Bay",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q2750308",
+   "name": "Luna Park",
+   "langs": 8,
+   "reason": "hors d'Europe : Australie"
+  },
+  {
+   "id": "Q28496300",
+   "name": "Jardin zoologique national de Rabat",
+   "langs": 8,
+   "reason": "hors d'Europe : Maroc"
+  },
+  {
+   "id": "Q2859185",
+   "name": "Aquarium de Nouvelle-Angleterre",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q28980",
+   "name": "Manila Ocean Park",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q2940113",
+   "name": "Carowinds",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3039270",
+   "name": "Dream World",
+   "langs": 8,
+   "reason": "hors d'Europe : Thaïlande"
+  },
+  {
+   "id": "Q3115846",
+   "name": "Zoo d'Hamilton",
+   "langs": 8,
+   "reason": "hors d'Europe : Nouvelle-Zélande"
+  },
+  {
+   "id": "Q3310552",
+   "name": "Borås djurpark",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3328425",
+   "name": "Musée du Pará Emílio-Goeldi",
+   "langs": 8,
+   "reason": "hors d'Europe : Brésil"
+  },
+  {
+   "id": "Q3346440",
+   "name": "Jardins zoologiques d'Alipore",
+   "langs": 8,
+   "reason": "hors d'Europe : Inde"
+  },
+  {
+   "id": "Q3364809",
+   "name": "Parc zoologique national de Delhi",
+   "langs": 8,
+   "reason": "hors d'Europe : Inde"
+  },
+  {
+   "id": "Q3375717",
+   "name": "Zoo de Chapultepec",
+   "langs": 8,
+   "reason": "hors d'Europe : Mexique"
+  },
+  {
+   "id": "Q3523523",
+   "name": "Mysore Zoo",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q3576018",
+   "name": "Zoo de Détroit",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q3657749",
+   "name": "Varna Aquarium",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q42486215",
+   "name": "Parc Safari à Chamakhi",
+   "langs": 8,
+   "reason": "hors d'Europe : Azerbaïdjan"
+  },
+  {
+   "id": "Q4352488",
+   "name": "Action Park",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q5019807",
+   "name": "Parc zoologique de Cali",
+   "langs": 8,
+   "reason": "hors d'Europe : Colombie"
+  },
+  {
+   "id": "Q5211451",
+   "name": "Dallas Zoo",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q5359345",
+   "name": "Elephant Nature Park",
+   "langs": 8,
+   "reason": "hors d'Europe : Thaïlande"
+  },
+  {
+   "id": "Q5493235",
+   "name": "Zoo de Johannesbourg",
+   "langs": 8,
+   "reason": "hors d'Europe : Afrique du Sud"
+  },
+  {
+   "id": "Q564646",
+   "name": "Tokyo Dome City Attractions",
+   "langs": 8,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q59344",
+   "name": "Parc folklorique de Pyongyang",
+   "langs": 8,
+   "reason": "hors d'Europe : Corée du Nord"
+  },
+  {
+   "id": "Q5968885",
+   "name": "Lago Martiánez",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q648192",
+   "name": "Six Flags New Orleans",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q65064627",
+   "name": "Universal Beijing Resort",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q7077669",
+   "name": "Zoo d'Odense",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q7680645",
+   "name": "Taman Safari Indonesia",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q8214801",
+   "name": "Zoo et aquarium de San Antonio",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q846548",
+   "name": "Six Flags New England",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q847845",
+   "name": "Alaska Zoo",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q855246",
+   "name": "Happy Valley",
+   "langs": 8,
+   "reason": "hors d'Europe : République populaire de Chine"
+  },
+  {
+   "id": "Q863180",
+   "name": "Parc Hanayashiki",
+   "langs": 8,
+   "reason": "hors d'Europe : Japon"
+  },
+  {
+   "id": "Q901214",
+   "name": "Zoo du Queens",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q9097825",
+   "name": "Islamabad Zoo",
+   "langs": 8,
+   "reason": "sans article Wikipédia en français (pas de texte)"
+  },
+  {
+   "id": "Q924944",
+   "name": "Luna Park",
+   "langs": 8,
+   "reason": "hors d'Europe : États-Unis"
+  },
+  {
+   "id": "Q1046034",
+   "name": "Shymkent Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1060884",
+   "name": "Aquarium de New York",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q10861319",
+   "name": "Zoo de Zlín-Lešná",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11262875",
+   "name": "Yokohama Cosmo World",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1132664",
+   "name": "La Ronde",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1221249",
+   "name": "Dierenpark Emmen",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q13418288",
+   "name": "Luna Park (Tokyo)",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q15229013",
+   "name": "parc au singes d'Iwatayama",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q158859",
+   "name": "Zoo de Bitola",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1656431",
+   "name": "Palma Aquarium",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1658620",
+   "name": "World of Turkmenbashi Tales",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q168754",
+   "name": "Space World",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1688118",
+   "name": "Jesperhus",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1721757",
+   "name": "Walygator Grand-Est",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1777677",
+   "name": "Knuthenborg Safaripark",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1954263",
+   "name": "Bioparc Valencia",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2001885",
+   "name": "Six Flags Discovery Kingdom",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q220035",
+   "name": "zoo de Heidelberg",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q220070",
+   "name": "Zoo Opole",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2307982",
+   "name": "zoo de Manille",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2336198",
+   "name": "Zoolandia",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2449813",
+   "name": "parc du Transvaal",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2533994",
+   "name": "Zoo de Pilsen",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q25894317",
+   "name": "Ramayana Water Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2620204",
+   "name": "Pacific Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2723997",
+   "name": "Rajiv Gandhi Zoological Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2775027",
+   "name": "Gilroy Gardens",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2777866",
+   "name": "DisneyQuest",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q28219616",
+   "name": "Johor Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q288325",
+   "name": "UShaka Marine World",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2891853",
+   "name": "Qalqilya Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2904080",
+   "name": "Biodôme de Montréal",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2978998",
+   "name": "Cleveland Metroparks Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3077125",
+   "name": "zoo de Stropkov",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3082339",
+   "name": "zoo de Paignton",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q314414",
+   "name": "Movie Park Germany",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q31808",
+   "name": "Nordsøen Oceanarium",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3213172",
+   "name": "La Torbiera",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3274095",
+   "name": "Macau Fisherman's Wharf",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3276955",
+   "name": "zoo de Gauhati",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3302134",
+   "name": "Tirana Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3364798",
+   "name": "parc zoologique de São Paulo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3493970",
+   "name": "Nehru Zoological Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3576017",
+   "name": "zoo de Chonburi",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3576019",
+   "name": "zoo de Guyane",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3604681",
+   "name": "Civic Aquarium of Milan",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q369789",
+   "name": "Kentucky Kingdom",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3740546",
+   "name": "Elistvere Animal Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q379978",
+   "name": "Adventuredome",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3887518",
+   "name": "parc d'attractions de Kaeson",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3918688",
+   "name": "Grodno Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4193914",
+   "name": "zoo de Staten Island",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q423559",
+   "name": "Toshimaen",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4271849",
+   "name": "Hobart Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4363922",
+   "name": "zoo de Pittsburgh",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4496313",
+   "name": "zoo de Kharkiv",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4798544",
+   "name": "Formosan Aboriginal Culture Village",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4809463",
+   "name": "Sea Life İstanbul",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q483663",
+   "name": "Seoul Land",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4849544",
+   "name": "Aquarium de Seattle",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4925165",
+   "name": "Tokyo Sea Life Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q510648",
+   "name": "Beto Carrero World",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5142118",
+   "name": "zoo de Colchester",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5439615",
+   "name": "Featherdale Sydney Wildlife Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q546844",
+   "name": "Bangkok Aquarium",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q567864",
+   "name": "SeaWorld San Antonio",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q623069",
+   "name": "Aquapark Tatralandia",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q632646",
+   "name": "Archeon",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6364924",
+   "name": "Kansas City Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q643201",
+   "name": "Duinrell",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6452176",
+   "name": "zoo de la ville de Kyoto",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q647766",
+   "name": "Jijamata Udyaan",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6787459",
+   "name": "Superland",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6896316",
+   "name": "zoo de Nashville",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q697507",
+   "name": "National Museum of Marine Biology and Aquarium",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q716788",
+   "name": "Palić Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7231211",
+   "name": "aquarium du port de Nagoya",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7337785",
+   "name": "River Safari",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7849674",
+   "name": "parc Botanique et Zoologique de Tsimbazaza",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q8046515",
+   "name": "Yadanabon Zoological Gardens",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q8074067",
+   "name": "Taiping Zoo",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q840700",
+   "name": "Vogelpark Avifauna",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q862533",
+   "name": "Naypyidaw Zoological Gardens",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q863153",
+   "name": "Yokohama Hakkeijima Sea Paradise",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q865749",
+   "name": "zoo de Birmingham",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q874796",
+   "name": "Serengeti-Park",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q880487",
+   "name": "zoo de Münster",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q935388",
+   "name": "Ontario Place",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q955173",
+   "name": "Randers Regnskov",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q97125735",
+   "name": "parc Ghibli",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q97126855",
+   "name": "Malta National Aquarium",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q987756",
+   "name": "California's Great America",
+   "langs": 7,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1016030",
+   "name": "Siam Park City",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1033037",
+   "name": "Orsa Grönklitt",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1043956",
+   "name": "Marineland",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1058899",
+   "name": "zoo de Prospect Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q10620444",
+   "name": "Parken Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11102420",
+   "name": "zoo de Hangzhou",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11124693",
+   "name": "Happy Valley",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11375621",
+   "name": "aquarium de Kyoto",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11380531",
+   "name": "zoo Shaboten d’Izu",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11432633",
+   "name": "Oita Marine Palace Aquarium",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1144452",
+   "name": "National Zoological Gardens of Sri Lanka",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11454001",
+   "name": "village des renards de Zaō",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11564667",
+   "name": "musée du lac Biwa de la préfecture de Shiga",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11590062",
+   "name": "Kobe Oji Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q11781326",
+   "name": "zoo de Milwaukee",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1219892",
+   "name": "Nyíregyháza Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q123878029",
+   "name": "Universal Kids Resort",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q130170",
+   "name": "Eram Amusement Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q13022377",
+   "name": "Pata Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1358423",
+   "name": "Toverland",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1395827",
+   "name": "Tierpark Cottbus",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q14505646",
+   "name": "Happy Valley",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1455092",
+   "name": "Steel Pier",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q15078111",
+   "name": "Vialand",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1617948",
+   "name": "Highland Wildlife Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1666487",
+   "name": "International Crane Foundation",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q169442",
+   "name": "Adventure Island",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1768319",
+   "name": "Buffalo Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q18662785",
+   "name": "Parc aquatique Serena",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q1894779",
+   "name": "Parque das Aves",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q19851614",
+   "name": "Shanghai Haichang Ocean Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2008530",
+   "name": "Oakland Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2025028",
+   "name": "Opel-Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q220075",
+   "name": "parc zoologique de Rostock",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q220116",
+   "name": "Bremerhaven Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2209172",
+   "name": "zoo de Sarrebruck",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2275145",
+   "name": "parc zoologique de Nandankanan",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2376025",
+   "name": "Ouwehands Dierenpark",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q23823579",
+   "name": "Motiongate",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2496825",
+   "name": "The Great Escape and Splashwater Kingdom",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q260740",
+   "name": "zoo du Belize",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2614520",
+   "name": "Tykkimäki",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q266269",
+   "name": "Amazon World Zoo Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q27890232",
+   "name": "Dubai Parks and Resorts",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2904061",
+   "name": "Royaume-Uni",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2908501",
+   "name": "The Seas with Nemo & Friends",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q2936437",
+   "name": "Canobie Lake Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q302897",
+   "name": "parc Hirakata",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q30321431",
+   "name": "Israel aquarium",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3037111",
+   "name": "Dorney Park & Wildwater Kingdom",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3082977",
+   "name": "Marine Life Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3087852",
+   "name": "Friguia Parc",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3127204",
+   "name": "Happy Valley",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3161941",
+   "name": "Janfusun Fancyworld",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3179183",
+   "name": "Jin Jiang Action Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3225108",
+   "name": "Le Pal",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3229621",
+   "name": "Leofoo Village Theme Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3333182",
+   "name": "ménagerie royale de Versailles",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3347870",
+   "name": "Oakwood Theme Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3363889",
+   "name": "parc Phœnix",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3364339",
+   "name": "parc du Belvédère",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3364803",
+   "name": "parc zoologique du château de Branféré",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3398288",
+   "name": "Aquarium Finisterrae",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3519342",
+   "name": "Fort Bravo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3566486",
+   "name": "Wasalandia",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3570845",
+   "name": "Xcaret",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3576020",
+   "name": "zoo de Granby",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3576024",
+   "name": "zoo de Louisville",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3576063",
+   "name": "Zoorasia",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3677153",
+   "name": "CineCittà World",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3695337",
+   "name": "Lahore Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q3959995",
+   "name": "Siberian Tiger Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4059427",
+   "name": "Dubai Aquarium and Underwater Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q40677",
+   "name": "Deltapark Neeltje Jans",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4167605",
+   "name": "parc zoologique de Tachkent",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4222665",
+   "name": "Chișinău Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4250629",
+   "name": "village de Shikoku",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q432237",
+   "name": "Six Flags Astroworld",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4519503",
+   "name": "Luna Park de Tel Aviv",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4574102",
+   "name": "Łódź Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4588838",
+   "name": "Kongeparken",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4704927",
+   "name": "Al Wabra Wildlife Preservation",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4708604",
+   "name": "Alaska SeaLife Center",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q478839",
+   "name": "Arizona-Sonora Desert Museum",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4828854",
+   "name": "Avilon Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q485469",
+   "name": "Caribbean Bay",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4854746",
+   "name": "Bandung Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q486057",
+   "name": "Universal Studios South Korea",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q486310",
+   "name": "Busan Aquarium",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4883720",
+   "name": "parc zoologique de Belle Vue",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4904998",
+   "name": "Big Banana",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q4916093",
+   "name": "Birds of Eden",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5046853",
+   "name": "Cars Land",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5225654",
+   "name": "parc zoologique de Dartmoor",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5316871",
+   "name": "Dushanbe Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5408775",
+   "name": "Mundomar",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5473889",
+   "name": "Fota Wildlife Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q553044",
+   "name": "Kamogawa Seaworld",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q55729584",
+   "name": "parc d'attractions de Mangyongdae",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5595274",
+   "name": "Grand World Scenic Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q5728899",
+   "name": "Bioparc Fuengirola",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6025038",
+   "name": "Indira Gandhi Zoological Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6356988",
+   "name": "Zoo Mvog Betsi",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q667541",
+   "name": "Mirapolis",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6907207",
+   "name": "Moody Gardens",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q6970845",
+   "name": "National Aviary",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7139676",
+   "name": "Parque Zoológico Caricuao",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q734260",
+   "name": "zoo de Blackpool",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q741478",
+   "name": "Grand aquarium de Saint-Malo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7572064",
+   "name": "Sozo Water Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q758228",
+   "name": "Attractiepark Slagharen",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q7674901",
+   "name": "parc d'attractions de Taesongsan",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q779398",
+   "name": "Gran Scala",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q8000710",
+   "name": "Wild Life Sydney",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q8032871",
+   "name": "Woodland Park Zoo",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q81821",
+   "name": "Hiroshima City Asa Zoological Park",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q896371",
+   "name": "zoo de Krefeld",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q903812",
+   "name": "Astroland",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  },
+  {
+   "id": "Q944021",
+   "name": "zoo de Hanoï",
+   "langs": 6,
+   "reason": "pas assez connu (moins de 8 langues)"
+  }
+ ]
+}
