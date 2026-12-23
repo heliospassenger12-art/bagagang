@@ -11,6 +11,14 @@
  * La décompression (zlib) est donnée par l'appelant : ce fichier reste sans dépendance.
  */
 
+/** Une image rangée dans le PDF : un JPEG tel quel, ou des pixels en niveaux de gris (0 = noir). */
+export interface PdfImage {
+  kind: 'jpeg' | 'gray';
+  width: number;
+  height: number;
+  data: Uint8Array;
+}
+
 /** Décompresse un flux zlib (« FlateDecode »). Peut lever une erreur : le flux est alors ignoré. */
 export type Inflate = (data: Uint8Array) => Uint8Array;
 
@@ -37,6 +45,9 @@ const MAX_SCANNED = 32 * 1024 * 1024;
 /** Nombre de formulaires (`Do`) déroulés par document. */
 const MAX_FORMS = 2000;
 const MAX_CMAP_ENTRIES = 70_000;
+/** Images lues au plus dans un document, et taille maximale de chacune. */
+const MAX_IMAGES = 24;
+const MAX_IMAGE_PIXELS = 4_000_000;
 
 // ---------------------------------------------------------------------------
 // Valeurs d'un PDF
@@ -853,6 +864,115 @@ class Document {
     return null;
   }
 
+  /**
+   * Images rangées dans le fichier (un code-barres y est souvent une petite image). Seules les formes
+   * simples sont lues : JPEG tel quel, ou pixels compressés en gris, couleur ou palette.
+   */
+  images(): PdfImage[] {
+    const found: PdfImage[] = [];
+    for (const object of this.objects.values()) {
+      if (found.length >= MAX_IMAGES) break;
+      if (!object.data || !isDict(object.value)) continue;
+      const dict = object.value.v;
+      if (nameOf(this.resolve(dict.Subtype)) !== 'Image') continue;
+      const width = numberOf(this.resolve(dict.Width) as Token) ?? 0;
+      const height = numberOf(this.resolve(dict.Height) as Token) ?? 0;
+      if (width < 16 || height < 8 || width > 6000 || height > 6000 || width * height > MAX_IMAGE_PIXELS) continue;
+      const filters = this.list(dict.Filter ?? dict.F).map((filter) => nameOf(this.resolve(filter)));
+      const last = filters[filters.length - 1];
+      if (last === 'DCTDecode' || last === 'DCT') {
+        // JPEG : gardé tel quel, une fois défaits les emballages qui le précèdent.
+        let data: string | null = this.s.slice(object.data.start, object.data.end);
+        for (const filter of filters.slice(0, -1)) {
+          if (data === null) break;
+          if (filter === 'ASCII85Decode' || filter === 'A85') data = ascii85Decode(data);
+          else if (filter === 'ASCIIHexDecode' || filter === 'AHx') data = hexDecode(data);
+          else data = null;
+        }
+        if (data !== null && data.length <= MAX_STREAM) found.push({ kind: 'jpeg', width, height, data: bytesOf(data) });
+        continue;
+      }
+      try {
+        const gray = this.grayPixels(object, dict, width, height);
+        if (gray) found.push({ kind: 'gray', width, height, data: gray });
+      } catch {
+        // image abîmée : ignorée
+      }
+    }
+    return found;
+  }
+
+  /** Pixels d'une image en niveaux de gris (0 = noir), ou `null` si sa forme n'est pas gérée. */
+  private grayPixels(object: PdfObject, dict: Record<string, PdfValue>, width: number, height: number): Uint8Array | null {
+    const mask = this.resolve(dict.ImageMask) === true;
+    const bits = mask ? 1 : (numberOf(this.resolve(dict.BitsPerComponent) as Token) ?? 0);
+    if (bits !== 1 && bits !== 2 && bits !== 4 && bits !== 8) return null;
+    // Espace de couleur : nombre de composantes, et palette éventuelle.
+    let components = 1;
+    let palette: { base: number; table: string } | null = null;
+    if (!mask) {
+      const space = this.resolve(dict.ColorSpace);
+      const parts = Array.isArray(space) ? space : [space];
+      const count = (value: PdfValue | undefined): number | null => {
+        const resolved = this.resolve(value);
+        const list = Array.isArray(resolved) ? resolved : [resolved];
+        const name = nameOf(this.resolve(list[0]));
+        if (name === 'DeviceGray' || name === 'CalGray' || name === 'G') return 1;
+        if (name === 'DeviceRGB' || name === 'CalRGB' || name === 'RGB') return 3;
+        if (name === 'DeviceCMYK' || name === 'CMYK') return 4;
+        if (name === 'ICCBased') return numberOf(this.dict(list[1])?.N) ?? null;
+        return null;
+      };
+      const name = nameOf(this.resolve(parts[0]));
+      if (name === 'Indexed' || name === 'I') {
+        const base = count(parts[1]);
+        const lookup = this.resolve(parts[3]);
+        const table = isStr(lookup as Token) ? (lookup as PdfStr).v : this.stream(parts[3]);
+        if (!base || table === null) return null;
+        palette = { base, table };
+      } else {
+        const direct = count(space);
+        if (!direct) return null;
+        components = direct;
+      }
+    }
+    const data = this.decode(object);
+    const rowBytes = Math.ceil((width * components * bits) / 8);
+    if (data === null || data.length < rowBytes * height) return null;
+    const decode = this.list(dict.Decode).map((value) => numberOf(value as Token) ?? 0);
+    const inverted = decode.length >= 2 && decode[0]! > decode[1]!;
+    const max = (1 << bits) - 1;
+    const out = new Uint8Array(width * height);
+    const lum = (r: number, g: number, b: number) => Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+    for (let y = 0; y < height; y += 1) {
+      const row = y * rowBytes;
+      const sample = (index: number): number => {
+        if (bits === 8) return data.charCodeAt(row + index);
+        const bit = index * bits;
+        return (data.charCodeAt(row + (bit >> 3)) >> (8 - bits - (bit & 7))) & max;
+      };
+      for (let x = 0; x < width; x += 1) {
+        let gray: number;
+        if (palette) {
+          const at = sample(x) * palette.base;
+          const c = (offset: number) => palette!.table.charCodeAt(at + offset) || 0;
+          gray = palette.base === 1 ? c(0) : palette.base === 3 ? lum(c(0), c(1), c(2)) : Math.round(255 - Math.min(255, lum(c(0), c(1), c(2)) + c(3)));
+        } else if (components === 1) {
+          gray = Math.round((sample(x) * 255) / max);
+          if (inverted) gray = 255 - gray;
+        } else if (components === 3) {
+          gray = lum((sample(x * 3) * 255) / max, (sample(x * 3 + 1) * 255) / max, (sample(x * 3 + 2) * 255) / max);
+        } else {
+          // CMJN : plus il y a d'encre, plus c'est sombre.
+          const ink = lum((sample(x * 4) * 255) / max, (sample(x * 4 + 1) * 255) / max, (sample(x * 4 + 2) * 255) / max) + (sample(x * 4 + 3) * 255) / max;
+          gray = Math.round(255 - Math.min(255, ink));
+        }
+        out[y * width + x] = gray;
+      }
+    }
+    return out;
+  }
+
   /** Les pages, dans l'ordre du document. */
   pages(): PageInfo[] {
     const pages: PageInfo[] = [];
@@ -1229,5 +1349,20 @@ export function extractPdfText(bytes: Uint8Array, inflate: Inflate): PdfText {
     return letters >= 3 ? { text, pages, failure: null } : { text: '', pages, failure: 'no-text' };
   } catch {
     return { text: '', pages, failure: 'no-text' };
+  }
+}
+
+/**
+ * Images rangées dans un PDF (pour y chercher un code-barres). Ne lève jamais d'erreur : liste vide
+ * pour un fichier illisible ou protégé. Un code DESSINÉ (traits, police) n'est pas une image : il
+ * n'est pas vu ici.
+ */
+export function extractPdfImages(bytes: Uint8Array, inflate: Inflate): PdfImage[] {
+  try {
+    if (!latin1(bytes.subarray(0, 1024)).includes('%PDF-')) return [];
+    const document = new Document(latin1(bytes), inflate);
+    return document.protected ? [] : document.images();
+  } catch {
+    return [];
   }
 }

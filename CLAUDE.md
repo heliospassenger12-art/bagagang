@@ -569,7 +569,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `public/ocr/`, chargé à la première image ; ne JAMAIS le laisser prendre ses fichiers par défaut sur un autre site) ;
   dans l'app, `imageText.ts` ne lit rien (module natif absent d'Expo Go) et l'écran le dit. « Nouveau billet » lit de la
   même façon (`detectFromPdf`, `detectFromImage`). CODE-BARRES d'une image (`src/services/imageBarcode.ts`, caméra d'Expo ;
-  `imageBarcode.web.ts` : zxing hébergé avec le site dans `public/codes/`, mêmes règles que Tesseract). Dans un trajet, « Départ » est le début et « Arrivée » la fin
+  `imageBarcode.web.ts` : zxing hébergé avec le site dans `public/codes/`, mêmes règles que Tesseract). CODE-BARRES d'un PDF
+  (23/12, SITE seulement : `pdfBarcode.web.ts`) : `extractPdfImages` (`src/domain/pdfText.ts`) sort les images rangées dans
+  le fichier (JPEG, ou pixels gris/couleur/palette), données au même lecteur. Un code DESSINÉ en traits ou en police n'est
+  pas vu ; dans l'app iPhone rien n'est lu (`pdfBarcode.ts` rend une liste vide). Essayé sur deux PDF fabriqués, aucun vrai billet. Dans un trajet, « Départ » est le début et « Arrivée » la fin
   (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
   l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
   et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).

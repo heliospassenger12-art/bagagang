@@ -57,6 +57,8 @@ export function DetectionCard({ detection, fileName, timezone, onChangeFile }: D
     add(t('tickets.detected.fields.title'), detection.title);
     add(t('tickets.detected.fields.place'), detection.location);
   }
+  // Code-barres trouvé en plus du texte (image rangée dans le PDF, ou photo d'un billet).
+  if (readText && detection.barcode) add(t('tickets.detected.fields.barcode'), format);
   // Texte d'un PDF ou d'une image : on montre tout ce qui a été repris, pour que la personne le vérifie.
   if (readText && detection.type !== 'other' && !detection.typeGuessed) {
     add(t('tickets.detected.fields.type'), ticketTypeLabel(detection.type));

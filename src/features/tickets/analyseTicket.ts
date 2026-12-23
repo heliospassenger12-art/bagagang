@@ -25,8 +25,13 @@ export async function analyseTicketFile(document: PickedDocument): Promise<Ticke
     const pass = await readPkpass(document.file);
     return { detection: detectFromPass(pass ? passToTicketDraft(pass) : null, pass?.barcode ?? null, document.fileName), text: '' };
   }
-  const read = await readPdfText(document.file);
-  return { detection: detectFromPdf(document.fileName, read, todayISO()), text: read.text };
+  // PDF : le texte, et le code-barres s'il est rangé comme une image dans le fichier.
+  const [read, barcode] = await Promise.all([readPdfText(document.file), scanBarcodeFromImage(document.file, 'pdf')]);
+  const fromPdf = detectFromPdf(document.fileName, read, todayISO());
+  if (!barcode) return { detection: fromPdf, text: read.text };
+  // Carte d'embarquement : le code dit le vol, le siège, le dossier.
+  const fromCode = detectFromImage(barcode, document.fileName, new Date(), read.text);
+  return { detection: fromCode.source === 'boardingPass' ? fromCode : { ...fromPdf, barcode }, text: read.text };
 }
 
 /** Comme `analyseTicketFile`, pour qui ne veut que les champs reconnus. */

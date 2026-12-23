@@ -12,7 +12,7 @@ import { extractPdfText, type PdfText } from '@/domain/pdfText';
 import { uriFor } from './files';
 
 /** Une confirmation pèse quelques centaines de Ko : au-delà, c'est un scan (sans texte à lire). */
-const MAX_PDF_BYTES = 8 * 1024 * 1024;
+export const MAX_PDF_BYTES = 8 * 1024 * 1024;
 /** Taille maximale d'un flux une fois décompressé (protège d'un fichier piégé). */
 const MAX_INFLATED_BYTES = 8 * 1024 * 1024;
 
@@ -43,7 +43,7 @@ export function inflateBytes(data: Uint8Array): Uint8Array {
 }
 
 /** Octets du fichier (dans un navigateur, le « chemin » est une adresse blob:). */
-async function readBytes(uri: string): Promise<Uint8Array> {
+export async function readBytes(uri: string): Promise<Uint8Array> {
   if (Platform.OS === 'web') {
     const response = await fetch(uri);
     return new Uint8Array(await response.arrayBuffer());

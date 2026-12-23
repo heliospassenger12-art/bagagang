@@ -73,6 +73,7 @@ export const tickets = {
     pdfLocked: 'Ce PDF est protégé par un mot de passe : son contenu ne peut pas être lu. Complétez les informations à la main.',
     guessedType: 'Type proposé d’après le nom du fichier : {type}.',
     fields: {
+      barcode: 'Code-barres',
       flight: 'Vol',
       route: 'Trajet',
       passenger: 'Passager',

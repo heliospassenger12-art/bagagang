@@ -16,6 +16,7 @@ import type { TicketBarcode, TicketFileKind } from '@/domain/types';
 import { copyToCache, fileSize, importFile, uriFor } from '@/services/files';
 
 import { readImageBarcodes } from './imageBarcode';
+import { readPdfBarcodes } from './pdfBarcode';
 import {
   PDF_MIME,
   PKPASS_MIME,
@@ -280,13 +281,15 @@ export async function pickImages(): Promise<DocumentsResult> {
  * Limite d'iOS : seuls les QR codes sont reconnus dans une image ; pour un
  * code Aztec ou PDF417, proposer le scan en direct avec la caméra.
  */
-export async function scanBarcodeFromImage(relativePath: string): Promise<TicketBarcode | null> {
+export async function scanBarcodeFromImage(relativePath: string, known?: 'pdf' | 'image'): Promise<TicketBarcode | null> {
   try {
-    const kind = detectFileKind(relativePath);
-    if (kind === 'pdf' || kind === 'pkpass') return null;
+    // Dans un navigateur, le fichier n'a pas de nom (adresse « blob: ») : l'appelant dit ce que c'est.
+    const kind = known ?? detectFileKind(relativePath);
+    if (kind === 'pkpass') return null;
     const uri = uriFor(relativePath);
     if (!uri) return null;
-    const results = await readImageBarcodes(uri);
+    // PDF : on cherche dans les images rangées dans le fichier (sur le site seulement).
+    const results = kind === 'pdf' ? await readPdfBarcodes(uri) : await readImageBarcodes(uri);
     const found = results.find((result) => typeof result.data === 'string' && result.data.length > 0);
     if (!found) return null;
     return { format: normalizeBarcodeFormat(found.type), value: found.data };
