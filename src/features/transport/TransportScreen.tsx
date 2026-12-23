@@ -27,7 +27,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, Chip, Icon, Screen, ScreenHeader, SegmentedControl, Text, useTheme, useToast, type SegmentedOption } from '@/ui';
+import { Card, Chip, Icon, PressableScale, Screen, ScreenHeader, SegmentedControl, Text, tonePalette, useTheme, useToast, type SegmentedOption } from '@/ui';
 
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
@@ -143,7 +143,6 @@ export default function TransportScreen() {
     .filter((block) => block.fromHub.length > 0 || block.anywhere.length > 0);
 
   const sections = groupByCategory(cityOptions(city));
-  const shownSections = filter === 'all' ? sections : sections.filter((section) => section.category === filter);
   const legPicks = leg && eventCity(leg.to, cities)?.key === city.key ? legOptions(city, leg.meters).slice(0, 4) : [];
 
   // --- Onglets : seulement ceux qui ont quelque chose à montrer ---------------------------------
@@ -175,33 +174,48 @@ export default function TransportScreen() {
         <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
           {city.name}
         </Text>
-        {/* Toutes les familles visibles d'un coup, sans défilement caché sur le côté. */}
-        <View style={[styles.wrap, { gap: spacing.sm }]} accessibilityLabel={t('transport.filters')}>
-          <Chip label={t('transport.filterAll')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="transport-filter-all" />
-          {sections.map((section) => (
-            <Chip
-              key={section.category}
-              label={t(`transport.categoriesShort.${section.category}`)}
-              icon={CATEGORY_ICONS[section.category]}
-              tone={CATEGORY_TONES[section.category]}
-              selected={filter === section.category}
-              onPress={() => setFilter(section.category)}
-              accessibilityLabel={t(`transport.categories.${section.category}`)}
-              testID={`transport-filter-${section.category}`}
-            />
-          ))}
-        </View>
       </View>
-      {shownSections.map((section) => (
-        <View key={section.category} style={{ gap: spacing.sm }} testID={`transport-section-${section.category}`}>
-          <SectionTitle
-            icon={CATEGORY_ICONS[section.category]}
-            title={t(`transport.categories.${section.category}`)}
-            tone={CATEGORY_TONES[section.category]}
-          />
-          <TransportOptionList options={section.options} onOpen={openOption} testIDPrefix="transport-option" />
-        </View>
-      ))}
+      {/* Un menu : une ligne par famille, repliée. On touche pour dérouler ses options (une seule à la fois). */}
+      <View style={{ gap: spacing.sm }} accessibilityLabel={t('transport.filters')}>
+        {sections.map((section) => {
+          const opened = filter === section.category;
+          const palette = tonePalette(theme, CATEGORY_TONES[section.category]);
+          return (
+            <View key={section.category} style={{ gap: spacing.sm }} testID={`transport-section-${section.category}`}>
+              <PressableScale
+                onPress={() => setFilter(opened ? 'all' : section.category)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: opened }}
+                accessibilityLabel={t(`transport.categories.${section.category}`)}
+                testID={`transport-filter-${section.category}`}>
+                <View
+                  style={[
+                    styles.note,
+                    {
+                      gap: spacing.md,
+                      padding: spacing.md,
+                      minHeight: 60,
+                      borderRadius: radius.lg,
+                      backgroundColor: opened ? palette.soft : colors.surface,
+                      borderWidth: StyleSheet.hairlineWidth,
+                      borderColor: colors.border,
+                    },
+                  ]}>
+                  <Icon name={CATEGORY_ICONS[section.category]} size={22} color={palette.fg} />
+                  <Text variant="headline" style={styles.flex}>
+                    {t(`transport.categories.${section.category}`)}
+                  </Text>
+                  <Text variant="footnote" tone="secondary">
+                    {section.options.length}
+                  </Text>
+                  <Icon name={opened ? 'chevron-up' : 'chevron-down'} size={18} tone="tertiary" />
+                </View>
+              </PressableScale>
+              {opened ? <TransportOptionList options={section.options} onOpen={openOption} testIDPrefix="transport-option" /> : null}
+            </View>
+          );
+        })}
+      </View>
       {indicative}
     </>
   );
