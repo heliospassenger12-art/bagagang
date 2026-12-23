@@ -27,7 +27,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, Chip, Icon, PressableScale, Screen, ScreenHeader, SegmentedControl, Text, tonePalette, useTheme, useToast, type SegmentedOption } from '@/ui';
+import { Card, Chip, Icon, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
 
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
@@ -146,11 +146,15 @@ export default function TransportScreen() {
   const legPicks = leg && eventCity(leg.to, cities)?.key === city.key ? legOptions(city, leg.meters).slice(0, 4) : [];
 
   // --- Onglets : seulement ceux qui ont quelque chose à montrer ---------------------------------
-  const tabs: SegmentedOption<Tab>[] = [
-    { value: 'place', label: t('transport.tabs.place') },
-    ...(arrivalBlocks.length > 0 ? [{ value: 'arrival' as const, label: t('transport.tabs.arrival') }] : []),
-    { value: 'lines', label: t('transport.tabs.lines') },
-    ...(legPicks.length > 0 ? [{ value: 'leg' as const, label: t('transport.tabs.leg') }] : []),
+  const tabs: SubTabOption<Tab>[] = [
+    { value: 'place', label: t('transport.tabs.place'), icon: 'bus-outline', tone: 'primary' },
+    ...(arrivalBlocks.length > 0
+      ? [{ value: 'arrival', label: t('transport.tabs.arrival'), icon: 'airplane-outline', tone: 'accent' } as const]
+      : []),
+    { value: 'lines', label: t('transport.tabs.lines'), icon: 'subway-outline', tone: 'success' },
+    ...(legPicks.length > 0
+      ? [{ value: 'leg', label: t('transport.tabs.leg'), icon: 'navigate-outline', tone: 'warning' } as const]
+      : []),
   ];
   const defaultTab: Tab = legPicks.length > 0 ? 'leg' : askedArrival ? 'arrival' : 'place';
   // Une autre ville peut ne pas avoir l'onglet choisi : on retombe alors sur « Sur place ».
@@ -316,9 +320,7 @@ export default function TransportScreen() {
                 ))}
               </ScrollView>
             ) : null}
-            <SegmentedControl
-              // Nombre d'onglets différent d'une ville à l'autre : la pastille se replace d'un coup.
-              key={tabs.length}
+            <SubTabs
               options={tabs}
               value={tab}
               onChange={setChosenTab}

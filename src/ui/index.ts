@@ -37,6 +37,7 @@ export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
 export { TextField, type TextFieldProps, type TextFieldRef } from './TextField';
 export { DateField, formatDateFieldValue, type DateFieldMode, type DateFieldProps } from './DateField';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
+export { SubTabs, type SubTabOption, type SubTabsProps } from './SubTabs';
 export { Chip, type ChipProps } from './Chip';
 export { SwitchRow, type SwitchRowProps } from './SwitchRow';
 export { SelectRow, type SelectRowProps } from './SelectRow';

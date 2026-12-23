@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import type { ID } from '@/domain/types';
 import { t } from '@/i18n';
-import { SegmentedControl, useTheme } from '@/ui';
+import { SubTabs, useTheme } from '@/ui';
 
 export type MemoriesView = 'memories' | 'films' | 'postcards';
 
@@ -21,11 +21,11 @@ export function MemoriesSwitch({ tripId, value }: { tripId: ID; value: MemoriesV
   const { spacing } = useTheme();
   return (
     <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
-      <SegmentedControl
+      <SubTabs
         options={[
-          { value: 'memories', label: t('trip.sections.photos'), icon: 'images-outline' },
-          { value: 'films', label: t('trip.sections.films'), icon: 'film-outline' },
-          { value: 'postcards', label: t('trip.sections.postcards'), icon: 'mail-outline' },
+          { value: 'memories', label: t('trip.sections.photos'), icon: 'images-outline', tone: 'primary' },
+          { value: 'films', label: t('trip.sections.films'), icon: 'film-outline', tone: 'accent' },
+          { value: 'postcards', label: t('trip.sections.postcards'), icon: 'mail-outline', tone: 'warning' },
         ]}
         value={value}
         onChange={(next) => {

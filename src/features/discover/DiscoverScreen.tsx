@@ -34,10 +34,10 @@ import {
   MoreOptions,
   Screen,
   ScreenHeader,
-  SegmentedControl,
+  SubTabs,
   Text,
   useTheme,
-  type SegmentedOption,
+  type SubTabOption,
 } from '@/ui';
 
 import { ChipScroller } from './ChipScroller';
@@ -62,11 +62,11 @@ type ThemeFilter = 'all' | 'group' | InterestTheme;
 
 const PAGE = 15;
 
-const PANELS: SegmentedOption<Panel>[] = [
-  { value: 'ideas', label: t('discover.panels.ideas') },
-  { value: 'agenda', label: t('discover.panels.agenda') },
-  { value: 'practical', label: t('discover.panels.practical') },
-  { value: 'wishes', label: t('discover.panels.wishes') },
+const PANELS: SubTabOption<Panel>[] = [
+  { value: 'ideas', label: t('discover.panels.ideas'), icon: 'bulb-outline', tone: 'warning' },
+  { value: 'agenda', label: t('discover.panels.agenda'), icon: 'calendar-outline', tone: 'primary' },
+  { value: 'practical', label: t('discover.panels.practical'), icon: 'storefront-outline', tone: 'success' },
+  { value: 'wishes', label: t('discover.panels.wishes'), icon: 'heart-outline', tone: 'accent' },
 ];
 
 /**
@@ -550,7 +550,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </>
             }
           />
-          <SegmentedControl options={PANELS} value={panel} onChange={setPanel} accessibilityLabel={t('discover.panels.label')} testID="discover-panels" />
+          <SubTabs options={PANELS} value={panel} onChange={setPanel} accessibilityLabel={t('discover.panels.label')} testID="discover-panels" />
         </View>
       }
       testID="discover-screen">

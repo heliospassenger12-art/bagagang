@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import { t } from '@/i18n';
-import { SegmentedControl, useTheme } from '@/ui';
+import { SubTabs, useTheme } from '@/ui';
 
 export type ProgramView = 'days' | 'map';
 
@@ -10,10 +10,10 @@ export function ProgramSwitch({ value, onChange }: { value: ProgramView; onChang
   const { spacing } = useTheme();
   return (
     <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
-      <SegmentedControl
+      <SubTabs
         options={[
-          { value: 'days', label: t('trip.sections.days'), icon: 'calendar-outline' },
-          { value: 'map', label: t('trip.sections.map'), icon: 'map-outline' },
+          { value: 'days', label: t('trip.sections.days'), icon: 'calendar-outline', tone: 'primary' },
+          { value: 'map', label: t('trip.sections.map'), icon: 'map-outline', tone: 'success' },
         ]}
         value={value}
         onChange={(next) => {

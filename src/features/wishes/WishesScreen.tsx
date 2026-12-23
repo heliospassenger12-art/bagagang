@@ -24,7 +24,7 @@ import {
   ListRow,
   Screen,
   ScreenHeader,
-  SegmentedControl,
+  SubTabs,
   Text,
   TextField,
   useTheme,
@@ -141,10 +141,9 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
     );
   }, [agreement, myIdeas, myPlaces, myMaybes, me.id]);
 
-  const shownRows =
-    show === 'mine'
-      ? rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined || row.myMaybeId !== undefined)
-      : rows.filter((row) => row.userIds.length > 0);
+  const myRows = rows.filter((row) => row.mine !== null || row.myPlaceId !== undefined || row.myMaybeId !== undefined);
+  const groupRows = rows.filter((row) => row.userIds.length > 0);
+  const shownRows = show === 'mine' ? myRows : groupRows;
   const nameOf = (id: ID) => (id === me.id ? t('discover.group.you') : (ctx.usersById[id]?.name ?? '?'));
   const subtitleOf = (row: Row) =>
     [
@@ -229,10 +228,10 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
         ) : null}
 
         <View style={{ gap: spacing.sm }}>
-          <SegmentedControl
+          <SubTabs
             options={[
-              { value: 'mine', label: t('wishes.mineTitle'), icon: 'person-outline' },
-              { value: 'group', label: t('wishes.listTitle'), icon: 'people-outline' },
+              { value: 'mine', label: t('wishes.mineTitle'), icon: 'heart-outline', tone: 'accent', badge: myRows.length },
+              { value: 'group', label: t('wishes.listTitle'), icon: 'people-outline', tone: 'primary', badge: groupRows.length },
             ]}
             value={show}
             onChange={setShow}

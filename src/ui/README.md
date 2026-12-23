@@ -100,6 +100,10 @@ export function formatDateFieldValue(date: Date, mode: DateFieldMode): string; /
 export interface SegmentedOption<T extends string> { value: T; label: string; icon?: IconName }
 export interface SegmentedControlProps<T extends string> { options: readonly SegmentedOption<T>[]; value: T; onChange: (value: T) => void; accessibilityLabel?: string; style?; testID? }
 export function SegmentedControl<T extends string>(props: SegmentedControlProps<T>): JSX.Element;
+// Réglage de formulaire = SegmentedControl ; sous-onglets d'un écran = SubTabs (pastilles colorées avec icône).
+export interface SubTabOption<T extends string> { value: T; label: string; icon: IconName; tone?: Tone; badge?: number }
+export interface SubTabsProps<T extends string> { options: readonly SubTabOption<T>[]; value: T; onChange: (value: T) => void; accessibilityLabel?: string; style?; testID? }
+export function SubTabs<T extends string>(props: SubTabsProps<T>): JSX.Element;
 export interface ChipProps { label: string; selected?: boolean; onPress?: () => void /* none = static tag */; icon?: IconName; tone?: Tone /* 'primary' */; disabled?: boolean; accessibilityLabel?: string; style?; testID? }
 export function Chip(props: ChipProps): JSX.Element;
 export interface SwitchRowProps { label: string; description?: string; value: boolean; onValueChange: (value: boolean) => void; icon?: IconName; disabled?: boolean; style?; testID? }
