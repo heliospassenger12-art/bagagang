@@ -10,6 +10,7 @@ import { setTripMobility } from '@/services/transport';
 import { deleteTrip, updateTrip } from '@/services/trips';
 import { Button, ScreenHeader, confirm, useToast } from '@/ui';
 
+import { CompanionChips } from './CompanionChips';
 import { resolveParticipants } from './resolveParticipants';
 import { TripForm } from './TripForm';
 import { tripDeleteMessage } from './tripDeleteMessage';
@@ -119,9 +120,12 @@ export function EditTripScreen() {
       mobilityLocked={me.id !== trip.createdBy}
       creatorName={context.usersById[trip.createdBy]?.name}
       bottom={
-        me.id === trip.createdBy ? (
-          <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
-        ) : undefined
+        <>
+          <CompanionChips tripId={trip.id} meId={me.id} testID="edit-companions" />
+          {me.id === trip.createdBy ? (
+            <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
+          ) : null}
+        </>
       }
       submitLabel={t('trip.form.save')}
       onSubmit={submit}

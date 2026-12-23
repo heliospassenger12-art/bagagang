@@ -142,7 +142,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
   // Bébé, enfant, animal du voyage (dit sur ce téléphone) : leurs pastilles passent devant.
   const companions = useCompanions(tripId, me.id);
-  const withFilter: Companion | null = isCompanion(filter) ? filter : null;
+  // Les pastilles « Avec… » n'existent que si le voyageur l'a dit (« Avec vous ») : décoché ailleurs, le filtre retombe.
+  const withFilter: Companion | null = isCompanion(filter) && companions.includes(filter) ? filter : null;
   // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
   const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
@@ -302,7 +303,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     ...(groupThemes.length > 0 ? [GROUP_TILE] : []),
     ...COMPANIONS.filter((companion) => companions.includes(companion)).map((companion) => COMPANION_TILES[companion]),
     ...THEME_TILES,
-    ...COMPANIONS.filter((companion) => !companions.includes(companion)).map((companion) => COMPANION_TILES[companion]),
   ];
   // Une ligne sous les pastilles : ce que le filtre regroupe, sans rien promettre sur les lieux.
   const filterHint = withFilter
