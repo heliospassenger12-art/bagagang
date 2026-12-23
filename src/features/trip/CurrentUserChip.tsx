@@ -51,10 +51,10 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
 
   return (
     <View style={styles.row}>
-      {/* Dans un voyage : le globe mène à la carte des adresses proches de la destination. */}
+      {/* Dans un voyage : le globe mène aux adresses pratiques proches (Explorer › Pratique). */}
       {tripId && !hideNearby ? (
         <PressableScale
-          onPress={() => router.push(`/trip/${tripId}/discover?view=map` as Href)}
+          onPress={() => router.push(`/trip/${tripId}/discover?panel=practical&n=${Date.now()}` as Href)}
           haptic="light"
           accessibilityRole="button"
           accessibilityLabel={t('trip.nearby.open')}

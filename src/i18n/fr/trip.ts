@@ -43,7 +43,7 @@ export const trip = {
     papersCount: { one: '{count} papier rangé', other: '{count} papiers rangés' },
     settings: 'Réglages',
   },
-  nearby: { open: 'Voir les adresses proches sur la carte' },
+  nearby: { open: 'Voir les adresses pratiques proches' },
   identity: {
     title: 'Je suis…',
     hint: 'Touchez un participant pour voir l’app avec ses yeux : ses éléments privés et ce que les autres ont partagé avec lui.',
