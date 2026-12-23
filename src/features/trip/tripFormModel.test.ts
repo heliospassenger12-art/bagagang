@@ -1,12 +1,15 @@
-import type { User } from '@/domain/types';
+import type { Trip, User } from '@/domain/types';
 
 import {
   addParticipant,
+  autoTripName,
   defaultTripValues,
   hasErrors,
   removeParticipant,
   sameName,
+  splitNames,
   suggestedTravelers,
+  tripToStartValues,
   tripToValues,
   validateTripForm,
   type TripFormValues,
@@ -152,5 +155,33 @@ describe('fin du voyage proposée', () => {
     expect(endAfterStart('2027-01-03', '2027-01-10', true)).toBe('2027-01-10');
     expect(endAfterStart('2027-01-03', '2027-01-03', true)).toBe('2027-01-03');
     expect(endAfterStart('2027-01-12', '2027-01-10', true)).toBe('2027-01-13');
+  });
+});
+
+describe('création en trois questions', () => {
+  const trip = {
+    id: 'essai',
+    name: 'Essai → Porto',
+    destination: 'Essai (2 nuits) → Porto',
+    startDate: '2027-05-12',
+    endDate: '2027-05-15',
+    type: 'ski',
+    coverKey: 'ski',
+    baseCurrency: 'EUR',
+    timezone: 'Europe/Lisbon',
+  } as unknown as Trip;
+
+  it('revenir à « Où et quand ? » : le nom et le type donnés d’office suivront la nouvelle destination', () => {
+    expect(autoTripName(trip.destination)).toBe('Essai → Porto');
+    expect(tripToStartValues(trip, [me])).toMatchObject({ name: '', type: 'city', coverKey: 'city', destination: trip.destination, startDate: '2027-05-12' });
+  });
+
+  it('un nom choisi par la personne est gardé', () => {
+    expect(tripToStartValues({ ...trip, name: 'Essai entre amis' }, [me]).name).toBe('Essai entre amis');
+  });
+
+  it('plusieurs prénoms d’un coup', () => {
+    expect(splitNames(' Essai Léa, Essai  Malik;\nEssai Zoé , ')).toEqual(['Essai Léa', 'Essai Malik', 'Essai Zoé']);
+    expect(splitNames('  ')).toEqual([]);
   });
 });

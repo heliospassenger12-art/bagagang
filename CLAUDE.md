@@ -193,7 +193,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `src/features/wishes/`) : même partage que les goûts ; « Moi aussi » COPIE l'envie dans sa propre ligne (jamais
   d'écriture dans celle d'un autre). « Organiser » (`draftProgram`, `src/domain/programDraft.ts`) ne fait qu'un
   BROUILLON (arrivée comptée seulement le 1er jour du voyage, `tripStart` ; « pour le groupe » coché d'office sauf
-  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, dans l'étape « Qui vient ? » (`BudgetEditor`). Repas réservés « à choisir » :
+  si les envies choisies ne sont pas partagées) : rien n'entre au planning sans « Ajouter au planning » (`addDraftToPlanning`). C'est la « Proposition de séjour » : elle s'ouvre même SANS envie (aussi depuis un programme vide) et montre des cases vides à toucher (`DraftDay.free`, `FreeRow` : matin, après-midi, soirée libres → Idées) ; un repas reste « libre » (pas forcément un resto). Le budget se donne dès la création, question 3 « Quel budget ? » (`BudgetStep`, `BudgetEditor`). Repas réservés « à choisir » :
   jamais de restaurant, d'événement ou de prix inventé. Météo (`src/services/weather.ts`, Open-Meteo) : prévisions à
   15 jours sinon l'an dernier aux mêmes dates, toujours étiquetées ; n'envoie que le point arrondi, le nom et les dates.
   La mer (`src/domain/sea.ts`, `tripSea`, Open-Meteo Marine) : eau et vagues, 8 jours de prévisions puis l'an dernier,
@@ -222,7 +222,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
   non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
 - Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
-  écran Inviter et étape « Qui vient ? ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
+  écran Inviter ; dans « Qui vient ? », `WhoStep`) : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
   déclencheur `trip_planned_guests_by_creator` qui garde l'ancienne liste). En rejoignant, on peut dire « C'est moi »
   (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte. Nombre de personnes du
   voyage = participants + personnes prévues (`tripHeadcount`), utilisé par la valise et le budget du groupe.
@@ -525,7 +525,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Styles : `StyleSheet.create` + couleurs/espacements du thème (`useTheme()`). **Aucune couleur en dur** dans les écrans. Clair ET sombre.
 - Identité visuelle : couleurs de marque (`src/ui/brand.ts` : lagon, corail, soleil, sable), police Fredoka (`BrandTitle`,
   `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
-  bienvenue, haut de l'accueil, grandes questions (« Où allez-vous ? »). Ailleurs, le thème.
+  bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
@@ -565,7 +565,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Papiers d'entrée (`src/domain/entryRules.ts`, `src/data/entryRules.ts`, `src/features/entry/`) : pour un voyageur
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
-  Fenêtre ouverte juste après « Créer le voyage » (`?papers=1`) ; page « Documents légaux » (`/trip/<id>/documents`,
+  Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Documents légaux » (`/trip/<id>/documents`,
   écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte en
   tête de « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
   du propriétaire le 23/12). « Mes papiers » (`src/domain/papers.ts`,
@@ -598,18 +598,26 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (l'inverse d'un logement) ; un second départ un autre jour est le retour. Un billet de l'import dont le jour ET
   l'heure sont lus dans son document est daté (à l'heure du lieu du voyage : on ne connaît pas le fuseau de départ)
   et mis au planning, sauf si la réservation importée y est déjà pour lui (même sorte, même jour : pas de doublon).
-  L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Créer le voyage »,
+  L'import remplit destination (ville connue citée), nom (s'il est vide) et dates ; à « Suivant » (question 1),
   il ajoute en PRIVÉ l'événement du planning (sans heure écrite : 0 h et aucun rappel ; trajet avec deux dates = un
   « aller » et un « retour »), une dépense PERSO et les billets. Chaque élément est ajouté indépendamment (un échec
   n'annule pas le reste, `failed` le compte ; le fichier d'un billet non créé est effacé). Ensuite, sans faire attendre
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
-  Le début, court : Bienvenue = UN écran (prénom, `OnboardingScreen`) → accueil, dont le haut demande « Où allez-vous ? »
-  (`HomeHero`, avant tout le reste) → « Nouveau voyage » (`NewTripForm` : destination et dates, RIEN d'autre ;
-  le nom est celui de la destination et se change dans « Modifier le voyage », seul usage de `TripForm` ; choisir le
-  départ met le retour au LENDEMAIN tant que la personne n'a pas choisi le retour, `endAfterStart`) → `/trip/<id>/start` « Qui vient ? » (`TripStartScreen`, se passe) → le voyage. Ne pas
-  rajouter d'étape. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
+  Le début, court : Bienvenue = UN écran (prénom, `OnboardingScreen`) → accueil, dont le haut n'a qu'un bouton,
+  « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant) → TROIS QUESTIONS, une
+  par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
+  (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
+  voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +
+  `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » : il reste ouvert entre le départ et le
+  retour, qui est au plus tôt le lendemain ; fermé après un seul toucher, le retour est le LENDEMAIN) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
+  2 « Qui vient ? » (`WhoStep` : on part seul par défaut, chaque personne ajoutée devient un voyageur dessiné,
+  `TravelersStage`, puis « Avec vous ») ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
+  chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
+  règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : LA VALISE (`TripLaunch`, « Lisbonne, c'est lancé ! »),
+  une fois par voyage (= pas encore de `prepByKey`), jamais avec « Réduire les animations » ; ce qui est déjà fait s'y colle
+  et n'est pas refêté sur la page Voyage. Ne pas rajouter de question. `/trip/new?import=1` ouvre l'import d'emblée (« J'ai déjà réservé »). Ensuite, le fil « Préparer le voyage » guide
   jusqu'au départ ; pendant et après, UNE suggestion (`NextStepCard`, `nextTripStep`), fermée pour de bon par sa croix.
 - Accessibilité : `accessibilityLabel` + `accessibilityRole` sur tout élément tactile, zone de toucher ≥ 44 pt.
   Une couleur n'est jamais annoncée par son code (« #F2603F ») : nom approché via `colorNameOf` (`src/domain/colorNames.ts`).

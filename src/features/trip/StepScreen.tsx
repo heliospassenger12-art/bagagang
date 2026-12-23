@@ -1,0 +1,115 @@
+import { useEffect, type ReactNode } from 'react';
+import { BackHandler, Platform, StyleSheet, View } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+
+import { t } from '@/i18n';
+import { BrandTitle, Icon, PlaneTrail, PressableScale, Screen, Text, useSafeInsets, useTheme } from '@/ui';
+import { brand } from '@/ui/brand';
+
+/** « Où et quand ? », « Qui vient ? », « Quel budget ? ». */
+const TOTAL = 3;
+
+export interface StepScreenProps {
+  /** Rang de la question (1 à 3), montré par trois traits en haut. */
+  step: 1 | 2 | 3;
+  title: string;
+  /** Petite ligne au-dessus du titre (« Lisbonne · 3–7 mai »). */
+  caption?: string;
+  onBack: () => void;
+  /** Première question : une croix (on quitte) au lieu du chevron (on revient). */
+  closing?: boolean;
+  onSkip?: () => void;
+  /** Sous le titre, sur le fond Lagon (champ de la destination). */
+  hero?: ReactNode;
+  footer: ReactNode;
+  children: ReactNode;
+  testID: string;
+}
+
+/** Une question de la création du voyage : bandeau Lagon, trois traits de progression, UN bouton en bas. */
+export function StepScreen({ step, title, caption, onBack, closing = false, onSkip, hero, footer, children, testID }: StepScreenProps) {
+  const { spacing } = useTheme();
+  const insets = useSafeInsets();
+  // Bouton retour d'Android : la question d'avant, pas la sortie.
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
+      onBack();
+      return true;
+    });
+    return () => listener.remove();
+  }, [onBack]);
+
+  return (
+    <Screen padded={false} edges={['bottom']} footer={footer} testID={testID}>
+      {/* Ce défilement remonte tout seul le champ en cours de saisie au-dessus du clavier. */}
+      <KeyboardAwareScrollView
+        bottomOffset={spacing.xl}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: spacing.xxl }}>
+        <View style={[styles.hero, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.xl }]}>
+          {/* Prolonge la couleur au-dessus quand on tire l'écran vers le bas. */}
+          <View style={styles.above} />
+          <View style={[styles.plane, { top: insets.top + (hero ? 14 : 58) }]} pointerEvents="none">
+            <PlaneTrail width={hero ? 104 : 92} />
+          </View>
+          <View style={styles.bar}>
+            <PressableScale
+              onPress={onBack}
+              accessibilityRole="button"
+              accessibilityLabel={t(closing ? 'common.close' : 'common.back')}
+              style={styles.back}
+              testID={closing ? 'trip-form-close' : 'trip-start-back'}>
+              <Icon name={closing ? 'close' : 'chevron-back'} size={closing ? 24 : 26} color={brand.colors.sable} />
+            </PressableScale>
+            {/* Même place des deux côtés : les traits restent au milieu, « Passer » ou non. */}
+            <View
+              accessible
+              accessibilityRole="image"
+              accessibilityLabel={t('trip.start.stepA11y', { step, total: TOTAL })}
+              style={styles.dots}
+              testID={`trip-step-${step}`}>
+              {Array.from({ length: TOTAL }, (_, index) => (
+                <View key={index} style={[styles.dot, { backgroundColor: index < step ? brand.colors.soleil : brand.colors.sable, opacity: index < step ? 1 : 0.35 }]} />
+              ))}
+            </View>
+            {onSkip ? (
+              <PressableScale onPress={onSkip} accessibilityRole="button" style={styles.skip} testID="trip-start-skip">
+                <Text variant="headline" style={{ color: brand.colors.sable }}>
+                  {t('trip.start.skip')}
+                </Text>
+              </PressableScale>
+            ) : null}
+          </View>
+          <View style={{ marginTop: spacing.md, gap: 2 }}>
+            {caption ? (
+              <Text variant="callout" numberOfLines={1} style={[{ color: brand.colors.sable }, styles.caption]}>
+                {caption}
+              </Text>
+            ) : null}
+            <BrandTitle size={34} color={brand.colors.sable}>
+              {title}
+            </BrandTitle>
+          </View>
+          {hero ? <View style={{ marginTop: spacing.lg, gap: spacing.md }}>{hero}</View> : null}
+        </View>
+        {children}
+      </KeyboardAwareScrollView>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  hero: { backgroundColor: brand.colors.lagon, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+  above: { position: 'absolute', left: 0, right: 0, top: -600, height: 600, backgroundColor: brand.colors.lagon },
+  plane: { position: 'absolute', right: 22 },
+  bar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  back: { width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' },
+  dots: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 6, pointerEvents: 'none' },
+  dot: { width: 22, height: 6, borderRadius: 3 },
+  skip: { minHeight: 44, minWidth: 44, alignItems: 'flex-end', justifyContent: 'center' },
+  // Laisse la place de l'avion.
+  caption: { marginRight: 104 },
+});

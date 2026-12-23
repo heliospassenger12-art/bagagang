@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useTable } from '@/data/db';
-import { useSyncState } from '@/data/syncState';
 import { useCurrentUser } from '@/data/hooks';
 import { defaultTripCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -31,7 +30,7 @@ function close() {
   else router.replace('/');
 }
 
-/** Écran « Nouveau voyage », présenté comme une fenêtre qui monte du bas. */
+/** « Nouveau voyage », question 1 sur 3 (« Où et quand ? »). Le voyage est créé ici ; la suite est dans `TripStartScreen`. */
 export function NewTripScreen() {
   const toast = useToast();
   const me = useCurrentUser();
@@ -39,14 +38,14 @@ export function NewTripScreen() {
   const knownUsers = useMemo(() => Object.values(usersById), [usersById]);
   // Valeurs de départ calculées une seule fois : elles ne doivent pas changer pendant la saisie.
   const profile = useMyProfile(me?.id);
-  const signedIn = useSyncState((state) => state.accountUserId !== null);
   // « Créer un voyage » (Mes idées de voyage) : la destination arrive déjà remplie, elle reste modifiable.
   // `import=1` : « J'ai déjà réservé », la fenêtre d'import s'ouvre d'emblée.
   const { destination: wantedDestination, import: wantsImport } = useLocalSearchParams<{ destination?: string; import?: string }>();
   const initialValues = useMemo(
     () => {
       if (!me) return null;
-      const values = defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), !signedIn);
+      // Seul au départ, avec ou sans compte : les autres s'ajoutent à la question suivante, « Qui vient ? ».
+      const values = defaultTripValues(me, knownUsers, defaultTripCurrency(profile, deviceCurrency()), false);
       const destination = typeof wantedDestination === 'string' ? wantedDestination.trim().slice(0, 400) : '';
       return destination ? { ...values, destination } : values;
     },
@@ -107,10 +106,10 @@ export function NewTripScreen() {
           toast.show(t('trip.import.failed'), { tone: 'danger' });
         }
       }
-      haptics.success();
+      haptics.selection();
       // `replace` : le formulaire disparaît, « retour » depuis le voyage ramène à « Mes voyages ».
-      // Ensuite « Qui vient ? » (se passe), puis le voyage.
-      router.replace(tripStartPath(trip.id, { papers: true }));
+      // Suite : « Qui vient ? », « Quel budget ? », puis le voyage.
+      router.replace(tripStartPath(trip.id));
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     }

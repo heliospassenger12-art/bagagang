@@ -18,7 +18,7 @@ import { brand } from '@/ui/brand';
 
 /**
  * Bienvenue : UN seul écran. La bande de voyageurs, le nom BagaGang, le prénom, et c'est parti :
- * on arrive sur l'accueil, où « Où allez-vous ? » attend. Le reste de la fiche (nom, devise,
+ * on arrive sur l'accueil, où « Nouveau voyage » attend. Le reste de la fiche (nom, devise,
  * téléphone…) se complète plus tard dans « Mon profil ». Couleurs de marque, comme l'ouverture.
  */
 export function OnboardingScreen() {

@@ -1,4 +1,4 @@
-// Premier voyage guidé : étapes 2 « Qui vient ? » et 3 « Une première envie ? ».
+// Création d'un voyage, suite : « Qui vient ? », « Quel budget ? », puis la valise.
 import { TripStartScreen } from '@/features/trip/TripStartScreen';
 
 export default TripStartScreen;

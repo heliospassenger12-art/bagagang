@@ -3,11 +3,11 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
-import { COMMON_TIMEZONES, deviceTimeZone, parseISODate, timeZoneLabel, toISODate } from '@/domain/dates';
+import { COMMON_TIMEZONES, deviceTimeZone, timeZoneLabel } from '@/domain/dates';
 import { destinationDefaults } from '@/domain/destinations';
 import { CURRENCY_CODES, getCurrency } from '@/domain/money';
 import { isRoadTrip } from '@/domain/roadTrip';
-import type { CoverKey, ID, TripType, User } from '@/domain/types';
+import type { CoverKey, ID, ISODate, TripType, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { MobilityField } from '@/features/transport';
 import { haptics } from '@/services/haptics';
@@ -15,7 +15,6 @@ import {
   Button,
   Chip,
   COVER_BY_TRIP_TYPE,
-  DateField,
   MoreOptions,
   Screen,
   Text,
@@ -29,9 +28,9 @@ import { CoverPicker } from './CoverPicker';
 import { OptionSheet, type SheetOption } from './OptionSheet';
 import { ParticipantsEditor } from './ParticipantsEditor';
 import { PickerField } from './PickerField';
+import { TripDatesCard } from './TripDatesCard';
 import { WhereField } from './WhereField';
 import {
-  endAfterStart,
   hasErrors,
   TRIP_TYPES,
   validateTripForm,
@@ -144,10 +143,8 @@ export function TripForm({
     patch({ coverKey });
   };
 
-  const setStartDate = (date: Date) => {
-    const startDate = toISODate(date);
-    // Une fin restée avant le nouveau début n'a pas de sens : elle passe au lendemain.
-    setValues((current) => ({ ...current, startDate, endDate: endAfterStart(startDate, current.endDate, true) }));
+  const setDates = ({ start, end }: { start: ISODate; end: ISODate }) => {
+    patch({ startDate: start, endDate: end });
     clearError('startDate');
     clearError('endDate');
   };
@@ -265,32 +262,13 @@ export function TripForm({
           error={errors.destination ? t(errors.destination) : undefined}
         />
 
-        <View style={[styles.row, { gap: spacing.md }]}>
-          <DateField
-            label={t('trip.form.startDate')}
-            value={values.startDate ? parseISODate(values.startDate) : null}
-            onChange={setStartDate}
-            placeholder={t('trip.form.datePlaceholder')}
-            error={errors.startDate ? t(errors.startDate) : undefined}
-            style={styles.flex}
-            short
-            testID="trip-start"
-          />
-          <DateField
-            label={t('trip.form.endDate')}
-            value={values.endDate ? parseISODate(values.endDate) : null}
-            onChange={(date) => {
-              patch({ endDate: toISODate(date) });
-              clearError('endDate');
-            }}
-            minimumDate={values.startDate ? parseISODate(values.startDate) : undefined}
-            placeholder={t('trip.form.datePlaceholder')}
-            error={errors.endDate ? t(errors.endDate) : undefined}
-            style={styles.flex}
-            short
-            testID="trip-end"
-          />
-        </View>
+        <TripDatesCard
+          startDate={values.startDate}
+          endDate={values.endDate}
+          startError={errors.startDate ? t(errors.startDate) : undefined}
+          endError={errors.endDate ? t(errors.endDate) : undefined}
+          onChange={setDates}
+        />
 
         {typeAndCover}
 
@@ -364,7 +342,5 @@ export function TripForm({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-start' },
-  flex: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
 });

@@ -1,12 +1,11 @@
 import { router, useIsFocused } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { session, useSession } from '@/data/session';
+import { session } from '@/data/session';
 import { countdownLabel } from '@/domain/dates';
-import { PREP_STEPS, prepCounts, prepKey, prepMoment, prepProgress, type PrepMoment, type PrepStep } from '@/domain/prepThread';
+import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
 import { mainDestination, routeLabel } from '@/domain/roadTrip';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { useSwipeCount } from '@/features/discover/useSwipeCount';
@@ -17,8 +16,8 @@ import { bagLabel, prepActionPath, prepDonePath, stepName } from './prepDisplay'
 import { PrepMomentModal } from './PrepMomentModal';
 import { PrepSuitcase, PrepSuitcaseMini } from './PrepSuitcase';
 import { PrepThread } from './PrepThread';
+import { usePrepProgress } from './usePrepProgress';
 
-const NO_STEPS: PrepStep[] = [];
 const RECAP: PrepMoment = { fresh: [], ready: false };
 /** Le temps que l'écran d'où l'on revient ait fini de partir. */
 const MOMENT_DELAY = 450;
@@ -32,18 +31,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { colors, spacing, dark } = useTheme();
   const focused = useIsFocused();
-  const memory = useSession((state) => state.prepByKey?.[prepKey(tripId, me.id)]);
-  const skipped = memory?.skipped ?? NO_STEPS;
-
-  const interests = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
-  const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
-  const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
-  const checklists = useRows('checklists', (row) => row.tripId === tripId, [tripId]);
-  const counts = useMemo(
-    () => prepCounts({ trip, userId: me.id, interests, events, tickets, checklists }),
-    [trip, me.id, interests, events, tickets, checklists],
-  );
-  const progress = useMemo(() => prepProgress(counts, skipped), [counts, skipped]);
+  const { counts, progress, memory } = usePrepProgress(ctx);
 
   const [picked, setPicked] = useState<PrepStep | null>(null);
   const selected = picked ?? progress.current;

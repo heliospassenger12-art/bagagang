@@ -23,7 +23,7 @@ import { TripCard } from './TripCard';
 type Row = { kind: 'trip'; trip: Trip } | { kind: 'header'; title: string };
 
 /**
- * Accueil, dans l'ordre où l'on en a besoin : « Où allez-vous ? », mes voyages, des idées, puis le reste
+ * Accueil, dans l'ordre où l'on en a besoin : « Nouveau voyage », mes voyages, des idées, puis le reste
  * (déjà réservé, rejoindre un ami, souvenirs, avis). Réglages et profil : dans son avatar.
  */
 export function HomeScreen() {
@@ -84,7 +84,7 @@ export function HomeScreen() {
             <HomeHero
               name={me?.name ?? ''}
               caption={impersonating && me ? t('home.subtitleAs', { name: me.name }) : undefined}
-              onWhere={() => router.push('/trip/new')}
+              onNewTrip={() => router.push('/trip/new')}
             />
             <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
               <OfflineBanner />

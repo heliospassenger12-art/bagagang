@@ -15,7 +15,7 @@ import { levelLabel, useTripBudget } from './useTripBudget';
 
 /**
  * « Mon budget » : un curseur à deux poignées pour tout le séjour sur place, et les repères qui en découlent.
- * Avec `onDraft` (étape « Qui vient ? »), plus de bouton « Enregistrer » : l'écran reçoit le budget réglé
+ * Avec `onDraft` (question « Quel budget ? » de la création), ni titre ni bouton « Enregistrer » : l'écran reçoit le budget réglé
  * (ou `null` si rien n'a changé) et l'enregistre lui-même quand on continue.
  */
 export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (budget: TripBudget | null) => void }) {
@@ -93,21 +93,29 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
     }
   };
 
+  const value = (
+    <Text variant={onDraft ? 'title2' : 'title'} weight="bold" accessibilityLiveRegion="polite" style={styles.value} testID="budget-range">
+      {rangeText}
+    </Text>
+  );
+
   return (
     <Card testID="budget-editor">
       <View style={{ gap: spacing.sm }}>
         <View style={styles.between}>
-          <Text variant="title2" accessibilityRole="header">
-            {t('budget.title')}
-          </Text>
+          {onDraft ? (
+            value
+          ) : (
+            <Text variant="title2" accessibilityRole="header">
+              {t('budget.title')}
+            </Text>
+          )}
           <InfoButton title={t('budget.guideTitle')} label={t('budget.guideTitle')} lines={[t('budget.guideInfo')]} testID="budget-info" />
         </View>
         <Text variant="footnote" tone="secondary">
           {t('budget.hint')}
         </Text>
-        <Text variant="title" weight="bold" testID="budget-range">
-          {rangeText}
-        </Text>
+        {onDraft ? null : value}
         <RangeSlider
           steps={visibleTop}
           low={range.low}
@@ -128,7 +136,7 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
             {visibleTop >= scale.steps ? t('budget.range.noLimit') : money(scale.values[visibleTop])}
           </Text>
         </View>
-        {visibleTop < scale.steps ? (
+        {visibleTop < scale.steps && (touched || !onDraft) ? (
           <Text variant="caption" tone="secondary" testID="budget-hold-hint">
             {t('budget.range.holdHint')}
           </Text>
@@ -148,7 +156,7 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
         </Text>
         {onDraft ? null : <Button title={t('budget.save')} onPress={() => void save()} testID="budget-save" />}
         {touched ? (
-          <Button title={t('budget.clear')} variant="ghost" size="sm" onPress={reset} testID="budget-clear" />
+          <Button title={t(onDraft ? 'budget.range.none' : 'budget.clear')} variant="ghost" size="sm" onPress={reset} testID="budget-clear" />
         ) : null}
       </View>
     </Card>
@@ -157,4 +165,5 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
 
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  value: { flexShrink: 1 },
 });

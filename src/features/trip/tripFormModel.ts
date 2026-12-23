@@ -4,7 +4,7 @@
  * Séparée de l'écran pour pouvoir être testée facilement.
  */
 import { addDays, deviceTimeZone } from '@/domain/dates';
-import { isRoadTrip } from '@/domain/roadTrip';
+import { isRoadTrip, routeLabel } from '@/domain/roadTrip';
 import { normalizeMobility } from '@/domain/transport';
 import type { CoverKey, CurrencyCode, ID, ISODate, TimeZone, Trip, TripMobility, TripType, User } from '@/domain/types';
 import { sameName, simulatedTravelersFor } from '@/domain/users';
@@ -95,6 +95,32 @@ export function tripToValues(trip: Trip, members: readonly User[]): TripFormValu
     participants: members.map((user) => ({ key: user.id, userId: user.id, name: user.name })),
     mobility: normalizeMobility(trip.mobility),
   };
+}
+
+/**
+ * Retour à la question « Où et quand ? » d'un voyage qu'on vient de créer. Ce qui avait été réglé d'office est
+ * remis à zéro pour suivre la nouvelle réponse : le nom tiré de la destination, le type « Ski » d'une station.
+ */
+export function tripToStartValues(trip: Trip, members: readonly User[]): TripFormValues {
+  const values = tripToValues(trip, members);
+  return {
+    ...values,
+    name: trip.name === autoTripName(trip.destination) ? '' : trip.name,
+    ...(trip.type === 'ski' ? { type: 'city', coverKey: 'city' } : {}),
+  };
+}
+
+/** Nom donné d'office : celui de la destination (« Lisbonne → Porto »). */
+export function autoTripName(destination: string): string {
+  return routeLabel(destination).replace(/\s+/g, ' ').trim().slice(0, 60).trim();
+}
+
+/** Plusieurs prénoms d'un coup : « Léa, Malik, Zoé ». */
+export function splitNames(text: string): string[] {
+  return text
+    .split(/[,;\n]/)
+    .map((name) => name.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
 }
 
 /** Vérifie le formulaire. Un objet vide signifie « tout est bon ». `road` : un road trip demande deux étapes au moins. */

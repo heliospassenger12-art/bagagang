@@ -2,12 +2,21 @@
 
 Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifier dans le cloud).
 
+## 0. Créer un voyage en trois questions (nouveau)
+- [ ] Accueil → « Nouveau voyage » : la destination n'est demandée qu'une fois.
+- [ ] Dates : toucher le départ puis le retour, le calendrier ne se ferme qu'après le deuxième.
+- [ ] « Qui vient ? » : ajouter deux prénoms, ils apparaissent en personnages ; toucher un personnage le retire.
+- [ ] Seul : « Je pars en solo », et le fil ne redemande pas qui vient.
+- [ ] Revenir en arrière avec la flèche : tout est encore là.
+- [ ] « Quel budget ? » : régler, ou laisser « Pas de budget fixé », puis « Lancer le voyage ».
+- [ ] La valise arrive avec le nom de la destination, une seule fois.
+
 ## 1. Importer une réservation (nouveau)
 - [ ] Nouveau voyage → « Déjà réservé ? Importer » → copier un VRAI mail Airbnb ou Booking, puis « Coller » ★
 - [ ] Vérifier ce qui a été lu : dates, heure d'arrivée, adresse, prix total, référence. Corriger si besoin.
 - [ ] « Utiliser » : la destination, le nom et les dates se remplissent tout seuls.
 - [ ] Ajouter un billet : Fichier (PDF), Photo, Caméra ★, carte Wallet ★
-- [ ] « Créer le voyage », puis regarder Planning (logement), Dépenses (onglet Moi), Billets.
+- [ ] « Suivant », répondre aux deux autres questions, « Lancer le voyage », puis regarder Planning (logement), Dépenses (onglet Moi), Billets.
 - [ ] Itinéraire : le logement doit être posé sur la carte quelques secondes plus tard ★ (si l'adresse est trouvée)
 - [ ] Mail de train ou d'avion aller-retour : deux lignes au planning, « aller » et « retour ».
 - [ ] Dans un voyage déjà créé : Billets → « Importer une réservation ».

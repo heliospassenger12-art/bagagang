@@ -1,37 +1,97 @@
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { diffDays, parseISODate } from '@/domain/dates';
+import { diffDays, formatDayLong, formatDayShort } from '@/domain/dates';
 import type { ISODate } from '@/domain/types';
 import { t, tn } from '@/i18n';
-import { Card, DateField, Text, useTheme } from '@/ui';
+import { haptics } from '@/services/haptics';
+import { Card, Text, useTheme } from '@/ui';
+
+import { closeRange, openRange, pickDay, type RangeSide } from './dateRange';
+import { TripDatesSheet } from './TripDatesSheet';
 
 export interface TripDatesCardProps {
   startDate: ISODate | null;
   endDate: ISODate | null;
   startError?: string;
   endError?: string;
-  onStart: (date: Date) => void;
-  onEnd: (date: Date) => void;
+  /** Le retour affiché a été choisi par la personne (et non proposé au lendemain). */
+  endChosen?: boolean;
+  onChange: (dates: { start: ISODate; end: ISODate; chosen: boolean }) => void;
 }
 
-/** Départ, retour, et le nombre de nuits entre les deux, dans une seule carte. */
-export function TripDatesCard({ startDate, endDate, startError, endError, onStart, onEnd }: TripDatesCardProps) {
+/** Le temps de voir la plage dessinée avant que le calendrier se ferme. */
+const CLOSE_DELAY = 320;
+
+/** Départ, retour, et le nombre de nuits entre les deux, dans une seule carte. Un seul calendrier pour les deux. */
+export function TripDatesCard({ startDate, endDate, startError, endError, endChosen = true, onChange }: TripDatesCardProps) {
   const { colors, spacing } = useTheme();
   const nights = startDate && endDate ? diffDays(startDate, endDate) : 0;
+  const [open, setOpen] = useState(false);
+  // Change à chaque ouverture : le calendrier repart du bon mois.
+  const [session, setSession] = useState(0);
+  const [draft, setDraft] = useState(() => openRange(startDate, endDate, 'start'));
+  const closing = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (closing.current) clearTimeout(closing.current);
+  }, []);
+
+  const start = (side: RangeSide) => {
+    if (closing.current) clearTimeout(closing.current);
+    closing.current = null;
+    setDraft(openRange(startDate, endDate, side));
+    setSession((value) => value + 1);
+    setOpen(true);
+  };
+  const keep = (next = draft) => {
+    const dates = closeRange(next, endDate, endChosen);
+    if (dates) onChange(dates);
+  };
+  const close = () => {
+    // Plage complète : déjà enregistrée, la fermeture est seulement avancée.
+    if (closing.current) clearTimeout(closing.current);
+    else keep();
+    closing.current = null;
+    setOpen(false);
+  };
+  const touch = (day: ISODate) => {
+    if (closing.current) return;
+    const { draft: next, done } = pickDay(draft, day);
+    haptics.selection();
+    setDraft(next);
+    if (!done) return;
+    keep(next);
+    closing.current = setTimeout(() => {
+      closing.current = null;
+      setOpen(false);
+    }, CLOSE_DELAY);
+  };
+
+  const side = (which: RangeSide, label: string, date: ISODate | null, error: string | undefined) => (
+    <Pressable
+      onPress={() => start(which)}
+      accessibilityRole="button"
+      accessibilityLabel={`${label}, ${date ? formatDayLong(date) : t('trip.form.datePlaceholder')}`}
+      style={styles.side}
+      testID={which === 'start' ? 'trip-start' : 'trip-end'}>
+      <Text variant="subhead" weight="medium" tone="secondary">
+        {label}
+      </Text>
+      <Text variant="headline" tone={date ? 'default' : 'primary'} numberOfLines={1}>
+        {date ? formatDayShort(date) : t('trip.form.datePlaceholder')}
+      </Text>
+      {error ? (
+        <Text variant="footnote" tone="danger" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+
   return (
     <Card>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <DateField
-          label={t('trip.form.leave')}
-          value={startDate ? parseISODate(startDate) : null}
-          onChange={onStart}
-          placeholder={t('trip.form.datePlaceholder')}
-          error={startError}
-          style={styles.flex}
-          short
-          bare
-          testID="trip-start"
-        />
+        {side('start', t('trip.form.leave'), startDate, startError)}
         <View style={styles.middle}>
           {nights > 0 ? (
             <View style={[styles.nights, { backgroundColor: colors.primarySoft }]}>
@@ -43,26 +103,16 @@ export function TripDatesCard({ startDate, endDate, startError, endError, onStar
             <View style={[styles.line, { backgroundColor: colors.border }]} />
           )}
         </View>
-        <DateField
-          label={t('trip.form.comeBack')}
-          value={endDate ? parseISODate(endDate) : null}
-          onChange={onEnd}
-          minimumDate={startDate ? parseISODate(startDate) : undefined}
-          placeholder={t('trip.form.datePlaceholder')}
-          error={endError}
-          style={styles.flex}
-          short
-          bare
-          testID="trip-end"
-        />
+        {side('end', t('trip.form.comeBack'), endDate, endError)}
       </View>
+      <TripDatesSheet key={session} visible={open} draft={draft} onDay={touch} onSide={(picking) => setDraft({ ...draft, picking })} onClose={close} />
     </Card>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  flex: { flex: 1 },
+  side: { flex: 1, minHeight: 56, justifyContent: 'center', gap: 4 },
   middle: { alignItems: 'center', justifyContent: 'center' },
   nights: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 14 },
   line: { width: 1, height: 40 },

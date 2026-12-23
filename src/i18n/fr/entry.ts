@@ -1,4 +1,4 @@
-/** Textes « Papiers d'entrée » : fenêtre après la destination, carte dans Billets. */
+/** Textes « Papiers d'entrée » : carte dans Billets, page « Documents légaux ». */
 export const entry = {
   title: 'Papiers d’entrée',
   forCountry: '{country} · voyageur français',
@@ -12,7 +12,6 @@ export const entry = {
   checked: 'Relevé de {month} · à vérifier avant de partir',
   source: 'Source officielle',
   sourceA11y: 'Ouvrir la source officielle',
-  later: 'À retrouver dans « Documents légaux ».',
   screenTitle: 'Documents légaux',
   unknownCountry: 'Pays non reconnu',
   pickHint: 'Choisissez le pays pour voir les papiers demandés.',
@@ -23,7 +22,6 @@ export const entry = {
   otherCountry: 'Voir un autre pays',
   search: 'Rechercher un pays',
   searchEmpty: 'Aucun pays trouvé.',
-  ok: 'Compris',
   linkFailed: 'Impossible d’ouvrir le lien.',
   missing: 'Il manque des papiers dans l’app',
   papers: {

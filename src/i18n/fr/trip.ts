@@ -126,8 +126,6 @@ export const trip = {
       activities: 'activités',
       ski: 'station de ski',
     },
-    startDate: 'Début',
-    endDate: 'Fin',
     leave: 'Départ',
     comeBack: 'Retour',
     datePlaceholder: 'Choisir',
@@ -172,7 +170,6 @@ export const trip = {
       'Les personnes citées dans une dépense restent dans le voyage : sans elles, les comptes ne tomberaient plus juste.',
     suggestions: 'Voyageurs déjà connus',
     addKnown: 'Ajouter {name} au voyage',
-    create: 'Créer le voyage',
     save: 'Enregistrer',
     saved: 'Voyage modifié',
     errors: {
@@ -246,7 +243,6 @@ export const trip = {
     outbound: '{title} (aller)',
     return: '{title} (retour)',
   },
-  /** Premier voyage guidé : 3 étapes courtes après « Nouveau voyage ». */
   planned: {
     title: 'Personnes prévues',
     hint: 'Pas encore dans l’app ? Ajoutez leur prénom ou surnom.',
@@ -262,20 +258,39 @@ export const trip = {
       other: '{count} personnes en tout',
     },
   },
+  /** Calendrier du voyage : départ puis retour, sans le fermer. */
+  dates: {
+    title: 'Vos dates',
+    toPick: 'À choisir',
+    pickMonth: '{month}, changer de mois',
+    previous: 'Mois précédent',
+    next: 'Mois suivant',
+    previousYear: 'Année précédente',
+    nextYear: 'Année suivante',
+  },
   // « On voyage avec… » : indication gardée sur le téléphone (valises, idées, « Sur place »).
   companions: {
     title: 'Avec vous',
     hint: 'Pour vos valises et vos idées. Reste sur ce téléphone.',
-    baby: 'Un bébé',
-    child: 'Un enfant',
-    pet: 'Un animal',
+    baby: 'Bébé',
+    child: 'Enfant',
+    pet: 'Animal',
   },
+  /** Création du voyage : trois questions, une par écran, puis la valise. */
   start: {
-    whoTitle: 'Qui vient ?',
-    whoBody: 'Envoyez le lien : vos amis rejoignent le voyage.',
-    whoLocal: 'Des prénoms pour essayer. Pour inviter vos amis, il faudra un compte.',
-    next: 'Voir mon voyage',
+    stepA11y: 'Question {step} sur {total}',
+    next: 'Suivant',
     skip: 'Passer',
+    whoTitle: 'Qui vient ?',
+    whoLocal: 'Des prénoms pour essayer. Inviter vos amis demande un compte.',
+    addPerson: 'Ajouter quelqu’un',
+    remove: 'Retirer {name}',
+    solo: 'Je pars en solo',
+    budgetTitle: 'Quel budget ?',
+    finish: 'Lancer le voyage',
+    launched: '{place}, c’est lancé !',
+    launchedRoad: 'Road trip lancé !',
+    roadTag: 'Road trip',
   },
   /** « Le fil » : les six étapes pour préparer le voyage, et la valise qui se couvre d'autocollants. */
   prep: {
