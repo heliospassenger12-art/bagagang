@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { a11yState } from './a11y';
 import type { IconName } from './Icon';
@@ -28,52 +27,33 @@ export interface CategoryTilesProps<T extends string> {
   testID?: string;
 }
 
-/** Sur un iPhone de 390 pt, la quatrième tuile dépasse : on voit que la rangée défile. */
-const TILE_WIDTH = 92;
 const MAX_FONT_SCALE = 1.3;
 
 /**
- * Choix d'une catégorie parmi beaucoup : des tuiles colorées (icône au-dessus du nom) sur deux rangées qui
- * défilent ensemble, de bord à bord. Même langage visuel que `SubTabs`, réservé aux sous-onglets d'un écran.
+ * Choix d'une catégorie parmi beaucoup : UNE rangée de pastilles sobres qui défile, de bord à bord. Fond
+ * neutre, seule l'icône porte la couleur ; la pastille choisie passe en couleur pleine. Volontairement plus
+ * discret que `SubTabs`, placé juste au-dessus : deux barres très colorées se feraient concurrence.
  */
 export function CategoryTiles<T extends string>({ options, value, onChange, accessibilityLabel, testID }: CategoryTilesProps<T>) {
   const { spacing } = useTheme();
-  const { fontScale } = useWindowDimensions();
-  const scroller = useRef<ScrollViewInstance>(null);
-
-  const gap = spacing.sm;
-  // La tuile s'élargit avec le texte agrandi, pour ne pas couper les noms.
-  const width = Math.round(TILE_WIDTH * Math.min(MAX_FONT_SCALE, Math.max(1, fontScale)));
-  const perRow = Math.ceil(options.length / 2);
-  const rows = [options.slice(0, perRow), options.slice(perRow)];
-
   return (
     <ScrollView
-      ref={scroller}
       horizontal
       showsHorizontalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
       accessibilityLabel={accessibilityLabel}
       style={{ marginHorizontal: -spacing.lg }}
-      contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, gap }]}
+      contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}
       testID={testID}>
-      {rows.map((row, index) => (
-        <View key={index} style={[styles.row, { gap }]}>
-          {row.map((option, column) => (
-            <CategoryTile
-              key={option.value}
-              option={option}
-              selected={option.value === value}
-              width={width}
-              onPress={() => {
-                if (option.value === value) return;
-                // Une tuile à moitié sortie revient à l'écran, avec sa voisine de gauche.
-                scroller.current?.scrollTo({ x: Math.max(0, (column - 1) * (width + gap)), animated: true });
-                onChange(option.value);
-              }}
-            />
-          ))}
-        </View>
+      {options.map((option) => (
+        <CategoryTile
+          key={option.value}
+          option={option}
+          selected={option.value === value}
+          onPress={() => {
+            if (option.value !== value) onChange(option.value);
+          }}
+        />
       ))}
     </ScrollView>
   );
@@ -82,40 +62,40 @@ export function CategoryTiles<T extends string>({ options, value, onChange, acce
 interface CategoryTileProps {
   option: CategoryTileOption<string>;
   selected: boolean;
-  width: number;
   onPress: () => void;
 }
 
-function CategoryTile({ option, selected, width, onPress }: CategoryTileProps) {
+function CategoryTile({ option, selected, onPress }: CategoryTileProps) {
   const theme = useTheme();
-  const { radius, spacing } = theme;
+  const { colors, radius, spacing } = theme;
   const palette = tonePalette(theme, option.tone ?? 'primary');
+  const chosen = tonePalette(theme, 'primary');
   return (
     <PressableScale
       onPress={onPress}
       haptic={selected ? undefined : 'selection'}
-      scaleTo={0.93}
+      scaleTo={0.95}
       accessibilityRole="button"
       accessibilityLabel={option.label}
       {...a11yState({ selected })}
       style={[
         styles.tile,
         {
-          width,
-          borderRadius: radius.xl,
-          paddingHorizontal: spacing.xs,
-          backgroundColor: selected ? palette.solid : palette.soft,
+          borderRadius: radius.pill,
+          paddingHorizontal: spacing.md,
+          gap: spacing.xs,
+          backgroundColor: selected ? chosen.solid : colors.surface,
+          borderColor: selected ? chosen.solid : colors.border,
         },
       ]}
       testID={option.testID}>
-      <PopIcon name={option.icon} selected={selected} size={24} color={selected ? palette.onSolid : palette.fg} />
+      <PopIcon name={option.icon} selected={selected} size={20} color={selected ? chosen.onSolid : palette.fg} />
       <Text
-        variant="footnote"
-        weight={selected ? 'bold' : 'semibold'}
-        align="center"
-        numberOfLines={2}
+        variant="subhead"
+        weight={selected ? 'bold' : 'medium'}
+        numberOfLines={1}
         maxFontSizeMultiplier={MAX_FONT_SCALE}
-        style={[styles.label, selected ? { color: palette.onSolid } : null]}>
+        style={selected ? { color: chosen.onSolid } : null}>
         {option.label}
       </Text>
     </PressableScale>
@@ -123,8 +103,5 @@ function CategoryTile({ option, selected, width, onPress }: CategoryTileProps) {
 }
 
 const styles = StyleSheet.create({
-  content: { flexDirection: 'column' },
-  row: { flexDirection: 'row' },
-  tile: { minHeight: 74, paddingVertical: 6, gap: 2, alignItems: 'center', justifyContent: 'center' },
-  label: { lineHeight: 16 },
+  tile: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth * 2 },
 });
