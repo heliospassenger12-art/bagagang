@@ -48,6 +48,9 @@ export type PlaceKind =
   | 'miniGolf'
   | 'escapeGame'
   | 'arcade'
+  | 'cinema'
+  | 'theatre'
+  | 'opera'
   | 'golf'
   | 'spa'
   | 'themedShop'
@@ -415,7 +418,7 @@ const WATER_SPORTS = [
 ];
 
 /**
- * Loisirs du quotidien (bowling, mini-golf, escape game, salle d'arcade, golf, spa et hammam, boutique à
+ * Loisirs du quotidien (bowling, mini-golf, escape game, salle d'arcade, cinéma, golf, spa et hammam, boutique à
  * thème, salle de sport) et de la neige (patinoire, magasin de ski, école de ski, piste de luge) : leurs
  * thèmes. Ils viennent d'OpenStreetMap, par une recherche À PART (`buildLeisureQuery`) pour ne pas
  * prendre la place des monuments et des restaurants.
@@ -425,6 +428,7 @@ export const LEISURE_THEMES = {
   miniGolf: ['games', 'family'],
   escapeGame: ['games'],
   arcade: ['games', 'family'],
+  cinema: ['localCulture', 'family'],
   golf: ['sport', 'nature'],
   spa: ['wellness'],
   themedShop: ['shopping'],
@@ -463,6 +467,8 @@ const SNOW_FILTERS = [
   '["shop"="rental"]["rental"~"ski"]',
   '["piste:type"="sled"]',
 ];
+/** Salles de cinéma (étiquette `amenity`). Jamais de film ni de séance : OpenStreetMap ne les donne pas. */
+const CINEMA_AMENITY = 'cinema';
 /** Bains publics, hammams et thermes (étiquette `amenity`). */
 const BATH_AMENITIES = ['public_bath', 'spa', 'sauna'];
 /** Boutiques de passionnés (étiquette `shop`) : mangas, objets de collection, BD, jeux, jeux vidéo, maquettes. */
@@ -599,7 +605,7 @@ export const CATALOG_FILTERS = {
     `["leisure"~"^(${Object.keys(LEISURE_TAGS)
       .filter((tag) => tag !== 'fitness_centre')
       .join('|')})$"]`,
-    `["amenity"~"^(${BATH_AMENITIES.join('|')})$"]`,
+    `["amenity"~"^(${[...BATH_AMENITIES, CINEMA_AMENITY].join('|')})$"]`,
     `["shop"~"^(${FAN_SHOPS.join('|')})$"]`,
     `["shop"]["brand"~"${THEMED_BRANDS_QUERY}",i]`,
     `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
@@ -641,7 +647,7 @@ export function overpassBlocksQuery(center: GeoPoint, blocks: readonly OverpassB
 export function buildLeisureQuery(center: GeoPoint, radiusKm: number, options: { limit?: number; snow?: boolean } = {}): string {
   const filters = [
     `["leisure"~"^(${Object.keys(LEISURE_TAGS).join('|')})$"]`,
-    `["amenity"~"^(${BATH_AMENITIES.join('|')})$"]`,
+    `["amenity"~"^(${[...BATH_AMENITIES, CINEMA_AMENITY].join('|')})$"]`,
     `["shop"~"^(${FAN_SHOPS.join('|')})$"]`,
     `["shop"]["brand"~"${THEMED_BRANDS_QUERY}",i]`,
     `["shop"]["name"~"${THEMED_BRANDS_QUERY}",i]`,
@@ -708,6 +714,7 @@ function leisureKind(tags: Record<string, string>): LeisureKind | null {
   const { leisure, amenity, shop } = tags;
   if (leisure && Object.prototype.hasOwnProperty.call(LEISURE_TAGS, leisure)) return LEISURE_TAGS[leisure];
   if (amenity && BATH_AMENITIES.includes(amenity)) return 'spa';
+  if (amenity === CINEMA_AMENITY) return 'cinema';
   // Neige : seulement ce que les étiquettes disent (jamais deviné d'après le nom).
   if (amenity === 'ski_school') return 'skiSchool';
   if (amenity === 'ski_rental' || shop === 'ski') return 'skiShop';
@@ -773,7 +780,11 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
     if (natural !== 'beach') return { kind: 'waterSport', themes: ['water', 'sport'] };
   }
   if (natural === 'water' && (water === 'lake' || water === 'reservoir')) return { kind: 'swimming', themes: ['water', 'nature'] };
-  if (amenity === 'theatre') return { kind: 'experience', themes: ['localCulture', 'art'] };
+  // Salle de spectacle : opéra seulement si l'étiquette le dit (jamais deviné d'après le nom). Aucun programme ni séance.
+  if (amenity === 'theatre') {
+    const opera = /opera/.test(`${tags['theatre:genre'] ?? ''} ${tags['theatre:type'] ?? ''}`);
+    return { kind: opera ? 'opera' : 'theatre', themes: ['localCulture', 'art'] };
+  }
   if (tourism === 'museum' || tourism === 'gallery') return { kind: 'museum', themes: ['museums', 'art', 'history'] };
   if (tourism === 'viewpoint') return { kind: 'viewpoint', themes: ['viewpoints', 'photo'] };
   // Parcs de loisirs : chacun son genre, pour pouvoir les trier.
@@ -817,6 +828,9 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   miniGolf: 60,
   escapeGame: 90,
   arcade: 60,
+  cinema: 150,
+  theatre: 150,
+  opera: 180,
   golf: 240,
   spa: 120,
   themedShop: 45,

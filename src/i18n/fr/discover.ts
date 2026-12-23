@@ -57,6 +57,9 @@ export const discover = {
     bowling: 'Bowling',
     miniGolf: 'Mini-golf',
     escapeGame: 'Escape game',
+    cinema: 'Cinéma',
+    theatre: 'Théâtre',
+    opera: 'Opéra',
     arcade: 'Salle d’arcade',
     golf: 'Golf',
     spa: 'Spa & hammam',
@@ -288,7 +291,7 @@ export const discover = {
   },
   osm: {
     title: 'Plus d’idées avec OpenStreetMap',
-    hint: 'Musées, restos, bowlings, spas, salles de sport… autour du point choisi (Internet).',
+    hint: 'Musées, restos, bowlings, cinémas, spas, salles de sport… autour du point choisi (Internet).',
     search: 'Chercher autour',
     refresh: 'Actualiser',
     searching: 'Recherche en cours…',

@@ -281,6 +281,7 @@ describe('OpenStreetMap', () => {
         { type: 'node', id: 11, ...at, tags: { name: 'Jouets du Coin', shop: 'toys' } },
         { type: 'node', id: 12, ...at, tags: { name: 'Allegoria', shop: 'clothes' } },
         { type: 'node', id: 13, ...at, tags: { name: 'Salle de la Gare', leisure: 'fitness_centre', brand: 'Basic-Fit' } },
+        { type: 'node', id: 14, ...at, tags: { name: 'Essai Cinéma du Port', amenity: 'cinema' } },
       ],
     });
     const byName = Object.fromEntries(places.map((place) => [place.name, place]));
@@ -289,6 +290,7 @@ describe('OpenStreetMap', () => {
     expect(byName['Mini-golf du Lac'].kind).toBe('miniGolf');
     expect(byName['La Chambre Close']).toMatchObject({ kind: 'escapeGame', themes: ['games'] });
     expect(byName['Salle des Bornes'].kind).toBe('arcade');
+    expect(byName['Essai Cinéma du Port']).toMatchObject({ kind: 'cinema', themes: ['localCulture', 'family'] });
     expect(byName['Golf des Collines']).toMatchObject({ kind: 'golf', themes: ['sport', 'nature'] });
     expect(byName['Hammam de la Médina']).toMatchObject({ kind: 'spa', themes: ['wellness'] });
     expect(byName['Sauna du Port'].kind).toBe('spa');
@@ -305,11 +307,27 @@ describe('OpenStreetMap', () => {
     for (const place of places) expect(LEISURE_KINDS).toContain(place.kind);
   });
 
+  it('salles de spectacle : théâtre, et opéra seulement si l’étiquette le dit', () => {
+    const at = { lat: 48.85, lon: 2.35 };
+    const places = placesFromOverpass({
+      elements: [
+        { type: 'node', id: 21, ...at, tags: { name: 'Essai Théâtre du Quai', amenity: 'theatre' } },
+        { type: 'way', id: 22, center: at, tags: { name: 'Essai Grande Salle', amenity: 'theatre', 'theatre:genre': 'opera;ballet' } },
+        { type: 'node', id: 23, ...at, tags: { name: 'Essai Opéra Bar', amenity: 'theatre', 'theatre:genre': 'comedy' } },
+      ],
+    });
+    const byName = Object.fromEntries(places.map((place) => [place.name, place]));
+    expect(byName['Essai Théâtre du Quai']).toMatchObject({ kind: 'theatre', themes: ['localCulture', 'art'] });
+    expect(byName['Essai Grande Salle'].kind).toBe('opera');
+    // « Opéra » dans le nom ne suffit pas : rien n'est deviné.
+    expect(byName['Essai Opéra Bar'].kind).toBe('theatre');
+  });
+
   it('cherche les loisirs dans une requête À PART de celle des visites', () => {
     const leisure = buildLeisureQuery(COLISEE, 3);
     expect(leisure.startsWith('[out:json]')).toBe(true);
     expect(leisure).toContain('around:3000,41.89020,12.49220');
-    for (const tag of ['bowling_alley', 'miniature_golf', 'escape_game', 'amusement_arcade', 'golf_course', 'fitness_centre', 'public_bath', 'video_games']) {
+    for (const tag of ['bowling_alley', 'miniature_golf', 'escape_game', 'amusement_arcade', 'golf_course', 'fitness_centre', 'public_bath', 'cinema', 'video_games']) {
       expect(leisure).toContain(tag);
     }
     expect(leisure).toContain('["shop"]["brand"~"LEGO|');

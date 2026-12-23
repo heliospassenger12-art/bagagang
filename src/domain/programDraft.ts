@@ -399,7 +399,7 @@ export type PlaceInfo = (
 const MEAL_PLACE_KINDS: readonly string[] = ['restaurant', 'pizzeria'];
 /** Genres dont on sait s'ils se passent dehors, quels que soient leurs thèmes (un aquarium est à l'abri). */
 const OUTDOOR_KINDS: readonly string[] = ['themePark', 'waterPark', 'zoo', 'golf', 'miniGolf', 'sledRun'];
-const INDOOR_KINDS: readonly string[] = ['aquarium', 'bowling', 'escapeGame', 'arcade', 'spa', 'themedShop', 'gym', 'skiShop'];
+const INDOOR_KINDS: readonly string[] = ['aquarium', 'bowling', 'escapeGame', 'arcade', 'cinema', 'theatre', 'opera', 'spa', 'themedShop', 'gym', 'skiShop'];
 
 /**
  * Envies à placer, vues par une personne : les siennes (même privées) et celles que les autres ont
