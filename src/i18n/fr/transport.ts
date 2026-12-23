@@ -3,11 +3,17 @@ export const transport = {
   title: 'Comment se déplacer ici ?',
   entryA11y: 'Comment se déplacer ici ? Toutes les façons de se déplacer sur place',
 
+  tabs: {
+    label: 'Rubriques des transports',
+    place: 'Sur place',
+    arrival: 'Arrivée',
+    lines: 'Lignes',
+    leg: 'Trajet',
+  },
   cities: 'Villes du voyage',
   cityChipA11y: 'Voir les transports de {city}',
   filters: 'Filtrer par type de transport',
   filterAll: 'Tout',
-  allWays: 'Toutes les options',
   indicative: 'Prix relevés fin 2026 : à vérifier sur le site officiel.',
   lines: {
     title: 'Lignes de métro et tram',
@@ -35,6 +41,16 @@ export const transport = {
     walk: 'À pied',
     car: 'Voiture',
     longDistance: 'Excursions et longues distances',
+    water: 'Bateau',
+  },
+  /** Mêmes familles, en court : pastilles de filtre. */
+  categoriesShort: {
+    transit: 'Métro, bus',
+    taxi: 'Taxi, VTC',
+    micro: 'Vélo, trottinette',
+    walk: 'À pied',
+    car: 'Voiture',
+    longDistance: 'Excursions',
     water: 'Bateau',
   },
 
@@ -71,19 +87,16 @@ export const transport = {
     getAppA11y: 'Ouvrir l’app officielle de {name} dans le magasin d’applications',
     search: 'Rechercher',
     openA11y: 'Ouvrir l’app ou le site de {name}',
-    detailsA11y: 'Détails sur {name}',
     walkOpen: 'Itinéraire à pied',
   },
 
   arrival: {
-    title: 'À l’arrivée',
     fromCity: 'En arrivant à {city}',
     hint: '{title}',
     alsoApps: 'Aussi : taxis, VTC, location',
   },
 
   leg: {
-    title: 'Trajet',
     between: 'De « {from} » à « {to} »',
     distance: '{distance} · ~{minutes} min à pied',
     advice: {

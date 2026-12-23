@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { FarPark } from '@/domain/farParks';
@@ -13,15 +14,31 @@ import { PlaceThumb } from './PlaceThumb';
  */
 export function FarParksBlock({ items, onOpen }: { items: readonly FarPark[]; onOpen: (placeId: string) => void }) {
   const { spacing, colors } = useTheme();
+  const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
   return (
     <View style={{ gap: spacing.sm }} testID="far-parks">
-      <View style={styles.row}>
-        <Text variant="title2" accessibilityRole="header" style={styles.flex}>
-          {t('discover.farParks.title')}
-        </Text>
-        <InfoButton title={t('discover.farParks.title')} lines={[t('discover.farParks.info')]} />
-      </View>
+      <PressableScale
+        onPress={() => setOpen(!open)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={t('discover.farParks.title')}
+        testID="far-parks-toggle">
+        <Card style={{ backgroundColor: colors.primarySoft }} elevated={false}>
+          <View style={[styles.row, { gap: spacing.md }]}>
+            <Icon name="balloon-outline" size={22} tone="primary" />
+            <View style={styles.flex}>
+              <Text variant="headline">{t('discover.farParks.title')}</Text>
+              <Text variant="footnote" tone="secondary" numberOfLines={1}>
+                {items.map((item) => item.place.name).join(' · ')}
+              </Text>
+            </View>
+            <InfoButton title={t('discover.farParks.title')} lines={[t('discover.farParks.info')]} />
+            <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} tone="tertiary" />
+          </View>
+        </Card>
+      </PressableScale>
+      {open ? (
       <Card padding="none">
         {items.map((item, index) => (
           <PressableScale
@@ -49,6 +66,7 @@ export function FarParksBlock({ items, onOpen }: { items: readonly FarPark[]; on
           </PressableScale>
         ))}
       </Card>
+      ) : null}
     </View>
   );
 }

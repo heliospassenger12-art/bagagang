@@ -27,12 +27,12 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, Chip, Icon, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Card, Chip, Icon, Screen, ScreenHeader, SegmentedControl, Text, useTheme, useToast, type SegmentedOption } from '@/ui';
 
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
 import { TransitLinesCard } from './TransitLinesCard';
-import { TransportOptionCard } from './TransportOptionCard';
+import { TransportOptionList } from './TransportOptionRow';
 import { TransportSectionTitle as SectionTitle } from './TransportSectionTitle';
 
 /** Premier paramètre d'adresse lisible. */
@@ -41,12 +41,12 @@ function param(value: string | string[] | undefined): string {
 }
 
 type Filter = TransportCategory | 'all';
+type Tab = 'place' | 'arrival' | 'lines' | 'leg';
 
 /**
- * « Comment se déplacer ici ? » : pour chaque ville du voyage, toutes les façons de se déplacer
- * (transports en commun, taxis et VTC, trottinettes et vélos, marche, voiture, excursions, bateau),
- * avec en tête « Depuis votre arrivée » quand le planning contient un vol ou un train, et les
- * conseils pour un trajet entre deux étapes quand on vient de l'itinéraire.
+ * « Comment se déplacer ici ? », un onglet à la fois : « Sur place » (toutes les façons de se déplacer
+ * dans la ville, filtrées par famille), « Arrivée » quand le planning contient un vol, un train ou un
+ * bateau, « Lignes » (métro et tram à télécharger) et « Trajet » quand on vient de l'itinéraire.
  *
  * Confidentialité : tout part des seuls événements que l'identité affichée voit (`canView`) ; un
  * identifiant d'événement privé d'un autre, glissé dans l'adresse, est simplement ignoré.
@@ -68,6 +68,7 @@ export default function TransportScreen() {
   const tripEvents = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
   const [chosenCity, setChosenCity] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
+  const [chosenTab, setChosenTab] = useState<Tab | null>(null);
 
   const meId = ctx?.me.id ?? '';
   const trip = ctx?.trip ?? null;
@@ -137,202 +138,216 @@ export default function TransportScreen() {
     cityArrivals.splice(0, cityArrivals.length, askedArrival, ...rest);
   }
 
+  const arrivalBlocks = cityArrivals
+    .map((arrival) => ({ arrival, ...arrivalOptions(city, arrival.hub) }))
+    .filter((block) => block.fromHub.length > 0 || block.anywhere.length > 0);
+
   const sections = groupByCategory(cityOptions(city));
   const shownSections = filter === 'all' ? sections : sections.filter((section) => section.category === filter);
   const legPicks = leg && eventCity(leg.to, cities)?.key === city.key ? legOptions(city, leg.meters).slice(0, 4) : [];
 
-  return (
-    <Screen header={header} padded={false} testID="transport-screen">
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.lg }} showsVerticalScrollIndicator={false}>
-        {/* --- Villes du voyage ------------------------------------------------ */}
-        {cities.length > 1 ? (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            accessibilityLabel={t('transport.cities')}
-            contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
-            {cities.map((candidate) => (
-              <Chip
-                key={candidate.key}
-                label={candidate.name}
-                icon="location-outline"
-                selected={candidate.key === city.key}
-                onPress={() => {
-                  setChosenCity(candidate.key);
-                  setFilter('all');
-                }}
-                accessibilityLabel={t('transport.cityChipA11y', { city: candidate.name })}
-                testID={`transport-city-${candidate.key}`}
-              />
-            ))}
-          </ScrollView>
-        ) : null}
+  // --- Onglets : seulement ceux qui ont quelque chose à montrer ---------------------------------
+  const tabs: SegmentedOption<Tab>[] = [
+    { value: 'place', label: t('transport.tabs.place') },
+    ...(arrivalBlocks.length > 0 ? [{ value: 'arrival' as const, label: t('transport.tabs.arrival') }] : []),
+    { value: 'lines', label: t('transport.tabs.lines') },
+    ...(legPicks.length > 0 ? [{ value: 'leg' as const, label: t('transport.tabs.leg') }] : []),
+  ];
+  const defaultTab: Tab = legPicks.length > 0 ? 'leg' : askedArrival ? 'arrival' : 'place';
+  // Une autre ville peut ne pas avoir l'onglet choisi : on retombe alors sur « Sur place ».
+  const wantedTab = chosenTab ?? defaultTab;
+  const tab: Tab = tabs.some((option) => option.value === wantedTab) ? wantedTab : 'place';
 
-        <View style={{ paddingHorizontal: spacing.lg, gap: spacing.md }}>
-          <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
-            {city.name}
-          </Text>
-          {city.generic ? (
-            <Text variant="callout" tone="secondary">
-              {t('transport.genericNote', { city: city.name })}
-            </Text>
-          ) : null}
-          {offline ? (
-            <View style={[styles.note, { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.warningSoft }]}>
-              <Icon name="cloud-offline-outline" size={18} tone="warning" />
-              <Text variant="footnote" style={styles.flex}>
-                {t('transport.offline')}
-              </Text>
-            </View>
-          ) : null}
-        </View>
+  const openOption = (option: TransportOption) => void open(option);
 
-        <View style={{ paddingHorizontal: spacing.lg }}>
-          <TransitLinesCard key={city.key} center={city.center} city={city.name} />
-        </View>
-
-        {/* --- Trajet entre deux étapes (depuis l'itinéraire) ----------------- */}
-        {leg && legPicks.length > 0 ? (
-          <View style={{ paddingHorizontal: spacing.lg, gap: spacing.md }} testID="transport-leg">
-            <Card style={{ backgroundColor: colors.primarySoft }} elevated={false}>
-              <View style={[styles.note, { gap: spacing.sm }]}>
-                <Icon name="swap-horizontal" size={20} tone="primary" />
-                <Text variant="headline" style={styles.flex} accessibilityRole="header">
-                  {t('transport.leg.title')}
-                </Text>
-              </View>
-              <Text variant="subhead" style={{ marginTop: spacing.sm }}>
-                {t('transport.leg.between', { from: leg.from.title, to: leg.to.title })}
-              </Text>
-              <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
-                {t('transport.leg.distance', { distance: formatDistance(leg.meters), minutes: walkingMinutes(leg.meters) })}
-              </Text>
-              <Text variant="subhead" weight="medium" style={{ marginTop: spacing.sm }}>
-                {t(`transport.leg.advice.${legBand(leg.meters)}`)}
-              </Text>
-            </Card>
-            <SectionTitle icon="sparkles-outline" title={t('transport.leg.recommended')} tone="primary" />
-            {legPicks.map((option, index) => (
-              <TransportOptionCard
-                key={option.id}
-                option={option}
-                highlighted={index === 0}
-                onOpen={(picked) => void open(picked)}
-                testID={`transport-leg-option-${option.id}`}
-              />
-            ))}
-          </View>
-        ) : null}
-
-        {/* --- Depuis l'aéroport / la gare d'arrivée -------------------------- */}
-        {cityArrivals.map((arrival) => {
-          const { fromHub, anywhere } = arrivalOptions(city, arrival.hub);
-          if (fromHub.length === 0 && anywhere.length === 0) return null;
-          return (
-            <View key={`${arrival.eventId}-${arrival.hub?.id ?? 'city'}`} style={{ paddingHorizontal: spacing.lg, gap: spacing.md }} testID="transport-arrival">
-              <View style={{ gap: spacing.xs }}>
-                <Text variant="caption" tone="secondary" style={styles.upper}>
-                  {t('transport.arrival.title')}
-                </Text>
-                <View style={[styles.note, { gap: spacing.sm }]}>
-                  <Icon name={arrival.type === 'flight' ? 'airplane' : arrival.type === 'boat' ? 'boat' : 'train'} size={20} tone="accent" />
-                  <Text variant="title2" style={styles.flex} accessibilityRole="header">
-                    {arrival.hub ? arrival.hub.name : t('transport.arrival.fromCity', { city: arrival.city.name })}
-                  </Text>
-                </View>
-                <Text variant="footnote" tone="secondary">
-                  {t('transport.arrival.hint', { title: arrival.title })}
-                  {` · ${formatTime(arrival.at, trip.timezone)}`}
-                </Text>
-              </View>
-              {fromHub.map((option, index) => (
-                <TransportOptionCard
-                  key={option.id}
-                  option={option}
-                  highlighted={index === 0}
-                  onOpen={(picked) => void open(picked)}
-                  testID={`transport-arrival-option-${option.id}`}
-                />
-              ))}
-              {anywhere.length > 0 ? (
-                <View style={{ gap: spacing.sm }}>
-                  <Text variant="footnote" weight="semibold" tone="secondary">
-                    {t('transport.arrival.alsoApps')}
-                  </Text>
-                  <View style={[styles.wrap, { gap: spacing.sm }]}>
-                    {anywhere.map((option) => (
-                      <Chip
-                        key={option.id}
-                        label={option.name}
-                        icon={KIND_ICONS[option.kind]}
-                        onPress={() => void open(option)}
-                        accessibilityLabel={t('transport.option.openA11y', { name: option.name })}
-                        testID={`transport-arrival-app-${option.id}`}
-                      />
-                    ))}
-                  </View>
-                </View>
-              ) : null}
-            </View>
-          );
-        })}
-
-        {/* --- Filtres par famille --------------------------------------------- */}
-        <View style={{ gap: spacing.sm }}>
-          <View style={{ paddingHorizontal: spacing.lg }}>
-            <Text variant="caption" tone="secondary" style={styles.upper}>
-              {t('transport.allWays')}
-            </Text>
-          </View>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            accessibilityLabel={t('transport.filters')}
-            contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
-            <Chip label={t('transport.filterAll')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="transport-filter-all" />
-            {sections.map((section) => (
-              <Chip
-                key={section.category}
-                label={t(`transport.categories.${section.category}`)}
-                icon={CATEGORY_ICONS[section.category]}
-                selected={filter === section.category}
-                onPress={() => setFilter(section.category)}
-                testID={`transport-filter-${section.category}`}
-              />
-            ))}
-          </ScrollView>
-        </View>
-
-        {/* --- Toutes les options, par famille --------------------------------- */}
-        {shownSections.map((section) => (
-          <View key={section.category} style={{ paddingHorizontal: spacing.lg, gap: spacing.md }} testID={`transport-section-${section.category}`}>
-            <SectionTitle
-              icon={CATEGORY_ICONS[section.category]}
-              title={t(`transport.categories.${section.category}`)}
-              tone={CATEGORY_TONES[section.category]}
-              count={section.options.length}
-            />
-            {section.options.map((option) => (
-              <TransportOptionCard key={option.id} option={option} onOpen={(picked) => void open(picked)} testID={`transport-option-${option.id}`} />
-            ))}
-          </View>
-        ))}
-
-        <View style={[styles.note, { gap: spacing.sm, paddingHorizontal: spacing.lg }]}>
-          <Icon name="information-circle-outline" size={18} tone="tertiary" />
-          <Text variant="footnote" tone="tertiary" style={styles.flex} testID="transport-indicative">
-            {t('transport.indicative')}
-          </Text>
-        </View>
-      </ScrollView>
-    </Screen>
+  const indicative = (
+    <View style={[styles.note, { gap: spacing.sm }]}>
+      <Icon name="information-circle-outline" size={18} tone="tertiary" />
+      <Text variant="footnote" tone="tertiary" style={styles.flex} testID="transport-indicative">
+        {t('transport.indicative')}
+      </Text>
+    </View>
   );
 
+  const place = (
+    <>
+      <View style={{ gap: spacing.md }}>
+        <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
+          {city.name}
+        </Text>
+        {/* Toutes les familles visibles d'un coup, sans défilement caché sur le côté. */}
+        <View style={[styles.wrap, { gap: spacing.sm }]} accessibilityLabel={t('transport.filters')}>
+          <Chip label={t('transport.filterAll')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="transport-filter-all" />
+          {sections.map((section) => (
+            <Chip
+              key={section.category}
+              label={t(`transport.categoriesShort.${section.category}`)}
+              icon={CATEGORY_ICONS[section.category]}
+              tone={CATEGORY_TONES[section.category]}
+              selected={filter === section.category}
+              onPress={() => setFilter(section.category)}
+              accessibilityLabel={t(`transport.categories.${section.category}`)}
+              testID={`transport-filter-${section.category}`}
+            />
+          ))}
+        </View>
+      </View>
+      {shownSections.map((section) => (
+        <View key={section.category} style={{ gap: spacing.sm }} testID={`transport-section-${section.category}`}>
+          <SectionTitle
+            icon={CATEGORY_ICONS[section.category]}
+            title={t(`transport.categories.${section.category}`)}
+            tone={CATEGORY_TONES[section.category]}
+          />
+          <TransportOptionList options={section.options} onOpen={openOption} testIDPrefix="transport-option" />
+        </View>
+      ))}
+      {indicative}
+    </>
+  );
+
+  const arrivalPanel = (
+    <>
+      {arrivalBlocks.map(({ arrival, fromHub, anywhere }) => (
+        <View key={`${arrival.eventId}-${arrival.hub?.id ?? 'city'}`} style={{ gap: spacing.md }} testID="transport-arrival">
+          <View style={{ gap: spacing.xs }}>
+            <View style={[styles.note, { gap: spacing.sm }]}>
+              <Icon name={arrival.type === 'flight' ? 'airplane' : arrival.type === 'boat' ? 'boat' : 'train'} size={20} tone="accent" />
+              <Text variant="title2" style={styles.flex} accessibilityRole="header">
+                {arrival.hub ? arrival.hub.name : t('transport.arrival.fromCity', { city: arrival.city.name })}
+              </Text>
+            </View>
+            <Text variant="footnote" tone="secondary">
+              {t('transport.arrival.hint', { title: arrival.title })}
+              {` · ${formatTime(arrival.at, trip.timezone)}`}
+            </Text>
+          </View>
+          {fromHub.length > 0 ? (
+            <TransportOptionList options={fromHub} onOpen={openOption} testIDPrefix="transport-arrival-option" highlightFirst lineStyle="arrival" />
+          ) : null}
+          {anywhere.length > 0 ? (
+            <View style={{ gap: spacing.sm }}>
+              <Text variant="footnote" weight="semibold" tone="secondary">
+                {t('transport.arrival.alsoApps')}
+              </Text>
+              <View style={[styles.wrap, { gap: spacing.sm }]}>
+                {anywhere.map((option) => (
+                  <Chip
+                    key={option.id}
+                    label={option.name}
+                    icon={KIND_ICONS[option.kind]}
+                    onPress={() => openOption(option)}
+                    accessibilityLabel={t('transport.option.openA11y', { name: option.name })}
+                    testID={`transport-arrival-app-${option.id}`}
+                  />
+                ))}
+              </View>
+            </View>
+          ) : null}
+        </View>
+      ))}
+      {indicative}
+    </>
+  );
+
+  const legPanel = leg ? (
+    <>
+      <View style={{ gap: spacing.md }} testID="transport-leg">
+        <Card style={{ backgroundColor: colors.primarySoft }} elevated={false}>
+          <Text variant="headline" accessibilityRole="header">
+            {t('transport.leg.between', { from: leg.from.title, to: leg.to.title })}
+          </Text>
+          <Text variant="footnote" tone="secondary" style={{ marginTop: spacing.xs }}>
+            {t('transport.leg.distance', { distance: formatDistance(leg.meters), minutes: walkingMinutes(leg.meters) })}
+          </Text>
+          <Text variant="subhead" weight="medium" style={{ marginTop: spacing.sm }}>
+            {t(`transport.leg.advice.${legBand(leg.meters)}`)}
+          </Text>
+        </Card>
+        <SectionTitle icon="sparkles-outline" title={t('transport.leg.recommended')} tone="primary" />
+        <TransportOptionList options={legPicks} onOpen={openOption} testIDPrefix="transport-leg-option" highlightFirst />
+      </View>
+      {indicative}
+    </>
+  ) : null;
+
+  return (
+    <Screen
+      header={
+        // Villes et onglets restent en haut : on change de sujet sans remonter la page.
+        <View style={{ paddingBottom: spacing.sm }}>
+          {header}
+          <View style={{ gap: spacing.md }}>
+            {cities.length > 1 ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                accessibilityLabel={t('transport.cities')}
+                // Les villes défilent jusqu'au bord de l'écran.
+                style={{ marginHorizontal: -spacing.lg }}
+                contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
+                {cities.map((candidate) => (
+                  <Chip
+                    key={candidate.key}
+                    label={candidate.name}
+                    icon="location-outline"
+                    selected={candidate.key === city.key}
+                    onPress={() => {
+                      setChosenCity(candidate.key);
+                      setFilter('all');
+                    }}
+                    accessibilityLabel={t('transport.cityChipA11y', { city: candidate.name })}
+                    testID={`transport-city-${candidate.key}`}
+                  />
+                ))}
+              </ScrollView>
+            ) : null}
+            <SegmentedControl
+              // Nombre d'onglets différent d'une ville à l'autre : la pastille se replace d'un coup.
+              key={tabs.length}
+              options={tabs}
+              value={tab}
+              onChange={setChosenTab}
+              accessibilityLabel={t('transport.tabs.label')}
+              testID="transport-tabs"
+            />
+          </View>
+        </View>
+      }
+      scroll
+      // Chaque onglet et chaque ville s'ouvrent en haut de page.
+      scrollKey={`${city.key}-${tab}`}
+      testID="transport-screen">
+      <View style={{ gap: spacing.lg, paddingTop: spacing.sm }}>
+        {offline ? (
+          <View style={[styles.note, { gap: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: colors.warningSoft }]}>
+            <Icon name="cloud-offline-outline" size={18} tone="warning" />
+            <Text variant="footnote" style={styles.flex}>
+              {t('transport.offline')}
+            </Text>
+          </View>
+        ) : null}
+        {city.generic && tab !== 'lines' ? (
+          <Text variant="callout" tone="secondary">
+            {t('transport.genericNote', { city: city.name })}
+          </Text>
+        ) : null}
+        {tab === 'leg' ? (
+          legPanel
+        ) : tab === 'arrival' ? (
+          arrivalPanel
+        ) : tab === 'lines' ? (
+          <TransitLinesCard key={city.key} center={city.center} city={city.name} />
+        ) : (
+          place
+        )}
+      </View>
+    </Screen>
+  );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   note: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap' },
-  upper: { textTransform: 'uppercase', letterSpacing: 0.6 },
 });

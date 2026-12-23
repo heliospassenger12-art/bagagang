@@ -82,3 +82,17 @@ export function openLabel(option: Pick<TransportOption, 'kind' | 'name' | 'url' 
   if (option.appUrl) return t('transport.option.openApp', { name: option.name });
   return t('transport.option.openSite');
 }
+
+/** `city` : type et prix (« Métro · Environ 1,85 € »). `arrival` : durée et prix, ce qui départage deux trajets. */
+export type OptionLineStyle = 'city' | 'arrival';
+
+/**
+ * La ligne sous le nom d'une option ; à défaut de prix, son résumé. Le type n'est pas répété quand
+ * le nom le dit déjà (« Métro de Lisbonne »). Le détail déplié montre tout.
+ */
+export function optionLine(option: TransportOption, style: OptionLineStyle = 'city'): string {
+  const kind = t(`transport.kinds.${option.kind}`);
+  const saidByName = option.name.toLowerCase().includes(kind.slice(0, 4).toLowerCase());
+  const first = (style === 'arrival' ? option.duration : undefined) ?? (saidByName ? undefined : kind);
+  return [first, option.price ?? option.summary].filter(Boolean).join(' · ');
+}

@@ -418,6 +418,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </View>
             ) : null}
 
+            <FarParksBlock items={farParks} onOpen={open} />
+
             {/* --- Suggestions ------------------------------------------------------------ */}
             <View style={{ gap: spacing.sm }}>
               <View style={styles.between}>
@@ -458,7 +460,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               ) : null}
             </View>
 
-            <FarParksBlock items={farParks} onOpen={open} />
             <CatalogStatus stay={stayCatalog} when="pending" compact />
             <OsmCard center={anchor} radiusKm={radiusKm} snow={resort !== null || ctx.trip.type === 'ski'} />
             <Text variant="caption" tone="tertiary" align="center">
