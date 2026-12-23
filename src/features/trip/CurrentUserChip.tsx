@@ -20,6 +20,8 @@ export interface CurrentUserChipProps {
   size?: number;
   /** Cercle autour de l'avatar, pour le détacher d'un fond coloré (accueil). */
   ringColor?: string;
+  /** Cache le globe « adresses proches » (sur Explorer, qui a déjà son bouton carte). */
+  hideNearby?: boolean;
   testID?: string;
 }
 
@@ -27,7 +29,7 @@ export interface CurrentUserChipProps {
  * Avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
  * « Mon compte » (infos, goûts, papiers, réglages, puis le sélecteur « Je suis… »). Un petit œil signale le mode simulation.
  */
-export function CurrentUserChip({ members, size = 36, ringColor, testID = 'current-user-chip' }: CurrentUserChipProps) {
+export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const current = useCurrentUser();
@@ -48,7 +50,19 @@ export function CurrentUserChip({ members, size = 36, ringColor, testID = 'curre
   const choices = members ?? fallback;
 
   return (
-    <>
+    <View style={styles.row}>
+      {/* Dans un voyage : le globe mène à la carte des adresses proches de la destination. */}
+      {tripId && !hideNearby ? (
+        <PressableScale
+          onPress={() => router.push(`/trip/${tripId}/discover?view=map` as Href)}
+          haptic="light"
+          accessibilityRole="button"
+          accessibilityLabel={t('trip.nearby.open')}
+          testID="nearby-globe"
+          style={styles.button}>
+          <Icon name="earth" size={26} color={ringColor ?? colors.primary} />
+        </PressableScale>
+      ) : null}
       <PressableScale
         onPress={() => setOpen(true)}
         haptic="light"
@@ -91,11 +105,12 @@ export function CurrentUserChip({ members, size = 36, ringColor, testID = 'curre
           onChanged={() => setOpen(false)}
         />
       </Sheet>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center' },
   // Zone tactile d'au moins 44 pt même si l'avatar est plus petit.
   button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   eye: {

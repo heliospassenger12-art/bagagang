@@ -5,6 +5,7 @@ export const globe = {
   entryA11y: 'Ouvrir le globe : toutes les destinations sur une Terre à faire tourner',
   help: 'Faites tourner le globe du doigt. Écartez deux doigts, ou touchez « + », pour vous approcher. Touchez une épingle pour voir la destination ; de près, les villes laissent la place à leurs lieux, et les cercles donnent la distance au centre de la ville.',
   helpSource: 'Contours des pays : Natural Earth (domaine public). Le globe ne montre ni les rues ni les images satellite : pour un trajet, ouvrez Plans depuis la fiche d’un lieu.',
+  filtersLabel: 'Ce que montre le globe',
   filters: {
     all: 'Tout',
     ideas: 'Idées',

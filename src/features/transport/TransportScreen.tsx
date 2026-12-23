@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { genericTransportCity, TRANSPORT_CITIES } from '@/data/transport';
 import { useRows } from '@/data/db';
@@ -27,7 +27,7 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
-import { Card, Chip, Icon, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
+import { Card, CategoryTiles, Chip, Icon, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
 
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
@@ -297,28 +297,23 @@ export default function TransportScreen() {
           {header}
           <View style={{ gap: spacing.md }}>
             {cities.length > 1 ? (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
+              <CategoryTiles
+                options={cities.map((candidate) => ({
+                  value: candidate.key,
+                  label: candidate.name,
+                  icon: 'location-outline',
+                  accessibilityLabel: t('transport.cityChipA11y', { city: candidate.name }),
+                  testID: `transport-city-${candidate.key}`,
+                }))}
+                value={city.key}
+                onChange={(key) => {
+                  setChosenCity(key);
+                  setFilter('all');
+                }}
                 accessibilityLabel={t('transport.cities')}
-                // Les villes défilent jusqu'au bord de l'écran.
-                style={{ marginHorizontal: -spacing.lg }}
-                contentContainerStyle={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
-                {cities.map((candidate) => (
-                  <Chip
-                    key={candidate.key}
-                    label={candidate.name}
-                    icon="location-outline"
-                    selected={candidate.key === city.key}
-                    onPress={() => {
-                      setChosenCity(candidate.key);
-                      setFilter('all');
-                    }}
-                    accessibilityLabel={t('transport.cityChipA11y', { city: candidate.name })}
-                    testID={`transport-city-${candidate.key}`}
-                  />
-                ))}
-              </ScrollView>
+                quiet
+                testID="transport-cities"
+              />
             ) : null}
             <SubTabs
               options={tabs}

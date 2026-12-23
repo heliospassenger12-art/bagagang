@@ -11,7 +11,7 @@ import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, MemoriesSwitch, TripUnavailable } from '@/features/trip';
 import { t, type TKey } from '@/i18n';
 import { deletePostcard, duplicatePostcard } from '@/services/postcards';
-import { ActionSheet, Chip, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, confirm, useTheme, useToast, type IconName } from '@/ui';
+import { ActionSheet, CategoryTiles, EmptyState, Fab, Icon, Screen, ScreenHeader, Text, confirm, useTheme, useToast, type IconName, type Tone } from '@/ui';
 
 import { editPostcardPath, newPostcardPath, postcardPath } from './postcardContext';
 import { PostcardTile } from './PostcardTile';
@@ -26,10 +26,10 @@ export default function PostcardsScreen() {
 
 type Filter = 'all' | 'mine' | 'shared';
 
-const FILTERS: readonly { id: Filter; label: TKey }[] = [
-  { id: 'all', label: 'postcards.list.filterAll' },
-  { id: 'mine', label: 'postcards.list.filterMine' },
-  { id: 'shared', label: 'postcards.list.filterShared' },
+const FILTERS: readonly { id: Filter; label: TKey; icon: IconName; tone: Tone }[] = [
+  { id: 'all', label: 'postcards.list.filterAll', icon: 'mail-outline', tone: 'warning' },
+  { id: 'mine', label: 'postcards.list.filterMine', icon: 'person-outline', tone: 'primary' },
+  { id: 'shared', label: 'postcards.list.filterShared', icon: 'people-outline', tone: 'success' },
 ];
 
 /** Les trois gestes mis en avant quand il n'y a encore aucune carte. */
@@ -154,20 +154,13 @@ function PostcardsContent({ ctx }: { ctx: TripContext }) {
           </View>
         ) : (
           <>
-            <View
-              style={[styles.filters, { gap: spacing.sm }]}
-              accessibilityRole="radiogroup"
-              accessibilityLabel={t('postcards.list.filterLabel')}>
-              {FILTERS.map((item) => (
-                <Chip
-                  key={item.id}
-                  label={`${t(item.label)} · ${counts[item.id]}`}
-                  selected={filter === item.id}
-                  onPress={() => setFilter(item.id)}
-                  testID={`postcards-filter-${item.id}`}
-                />
-              ))}
-            </View>
+            <CategoryTiles
+              options={FILTERS.map(({ id, label, icon, tone }) => ({ value: id, label: t(label), icon, tone, count: counts[id], testID: `postcards-filter-${id}` }))}
+              value={filter}
+              onChange={setFilter}
+              accessibilityLabel={t('postcards.list.filterLabel')}
+              testID="postcards-filters"
+            />
             <Text variant="footnote" tone="secondary" testID="postcards-owner-rule">
               {t('postcards.list.intro')}
             </Text>
@@ -227,6 +220,5 @@ const styles = StyleSheet.create({
   empty: { flex: 1, justifyContent: 'center' },
   step: { flexDirection: 'row', alignItems: 'center' },
   grow: { flex: 1 },
-  filters: { flexDirection: 'row', flexWrap: 'wrap' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
 });

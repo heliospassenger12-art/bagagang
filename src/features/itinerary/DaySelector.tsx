@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View, type LayoutChangeEvent, type NativeScroll
 
 import { ALL_DAYS, type DaySelection, type ItineraryDay } from '@/domain/itinerary';
 import { t, tn } from '@/i18n';
-import { Chip, useTheme } from '@/ui';
+import { CategoryTile, useTheme } from '@/ui';
 
 import { dayChipLabel } from './dayLabels';
 
@@ -84,10 +84,10 @@ export function DaySelector({ days, value, onChange, allCount }: DaySelectorProp
           if (firstReveal.current) reveal(value);
         }}
         accessibilityLabel={t('itinerary.days.selectorLabel')}
-        contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, gap: spacing.sm, paddingVertical: spacing.sm }]}
+        contentContainerStyle={[styles.content, { paddingHorizontal: spacing.lg, gap: spacing.sm, paddingTop: spacing.xs, paddingBottom: spacing.sm }]}
         testID="itinerary-days">
         <View onLayout={(event) => onChipLayout(ALL_DAYS, event)}>
-          <Chip
+          <CategoryTile
             label={t('itinerary.days.all')}
             icon="map-outline"
             selected={value === ALL_DAYS}
@@ -103,9 +103,9 @@ export function DaySelector({ days, value, onChange, allCount }: DaySelectorProp
           const label = dayChipLabel(day);
           return (
             <View key={day.day} onLayout={(event) => onChipLayout(day.day, event)}>
-              <Chip
+              <CategoryTile
                 label={label}
-                icon={day.steps.length > 0 ? 'location' : undefined}
+                icon={day.steps.length > 0 ? 'location-outline' : undefined}
                 selected={value === day.day}
                 onPress={() => onChange(day.day)}
                 accessibilityLabel={t('itinerary.days.optionLabel', { label, steps: tn('itinerary.steps', day.steps.length) })}

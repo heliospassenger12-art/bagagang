@@ -10,7 +10,6 @@ export const memories = {
     videos: 'Vidéos',
     albums: 'Albums',
     favorites: 'Favoris',
-    withCount: '{label} · {count}',
     a11y: '{label} : {count}',
   },
   counts: {

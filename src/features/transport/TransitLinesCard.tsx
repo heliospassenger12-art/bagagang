@@ -7,7 +7,7 @@ import { TRANSIT_MODES, transitLineRoute, type TransitLine, type TransitMode } f
 import { t, tn } from '@/i18n';
 import { useIsOffline } from '@/services/network';
 import { downloadTransitLines, storedTransitLines, useTransitLines } from '@/services/transitLines';
-import { Button, Card, Chip, Divider, Icon, InfoButton, PressableScale, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Button, Card, CategoryTiles, Divider, Icon, InfoButton, PressableScale, Text, useTheme, useToast, type IconName, type Tone } from '@/ui';
 
 const MODE_ICONS: Record<TransitMode, IconName> = {
   subway: 'subway-outline',
@@ -18,6 +18,16 @@ const MODE_ICONS: Record<TransitMode, IconName> = {
   trolleybus: 'bus-outline',
   bus: 'bus-outline',
   ferry: 'boat-outline',
+};
+const MODE_TONES: Record<TransitMode, Tone> = {
+  subway: 'primary',
+  light_rail: 'accent',
+  tram: 'success',
+  funicular: 'warning',
+  monorail: 'accent',
+  trolleybus: 'accent',
+  bus: 'accent',
+  ferry: 'primary',
 };
 /** Lignes montrées avant « Tout voir ». */
 const FIRST = 12;
@@ -84,19 +94,22 @@ export function TransitLinesCard({ center, city }: { center: GeoPoint; city: str
         ) : (
           <>
             {modes.length > 1 ? (
-              <View style={[styles.wrap, { gap: spacing.sm }]} accessibilityLabel={t('transport.filters')}>
-                <Chip label={t('transport.filterAll')} selected={activeMode === 'all'} onPress={() => pick('all')} testID="transit-lines-mode-all" />
-                {modes.map((candidate) => (
-                  <Chip
-                    key={candidate}
-                    label={t(`transport.lines.mode.${candidate}`)}
-                    icon={MODE_ICONS[candidate]}
-                    selected={activeMode === candidate}
-                    onPress={() => pick(candidate)}
-                    testID={`transit-lines-mode-${candidate}`}
-                  />
-                ))}
-              </View>
+              <CategoryTiles
+                options={[
+                  { value: 'all', label: t('transport.filterAll'), icon: 'apps-outline', testID: 'transit-lines-mode-all' },
+                  ...modes.map((candidate) => ({
+                    value: candidate,
+                    label: t(`transport.lines.mode.${candidate}`),
+                    icon: MODE_ICONS[candidate],
+                    tone: MODE_TONES[candidate],
+                    testID: `transit-lines-mode-${candidate}`,
+                  })),
+                ]}
+                value={activeMode}
+                onChange={pick}
+                accessibilityLabel={t('transport.filters')}
+                testID="transit-lines-modes"
+              />
             ) : null}
             <View>
               {shown.map((line, index) => (
@@ -202,7 +215,6 @@ function LineRow({ line, showMode }: { line: TransitLine; showMode: boolean }) {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  wrap: { flexDirection: 'row', flexWrap: 'wrap' },
   flex: { flex: 1 },
   line: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
   stop: { flexDirection: 'row', alignItems: 'center', minHeight: 30 },

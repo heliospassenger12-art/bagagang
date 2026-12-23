@@ -2,7 +2,7 @@
 import { act, createElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'test-renderer';
 
-import { CategoryTiles, type CategoryTileOption } from './CategoryTiles';
+import { CategoryTile, CategoryTiles, type CategoryTileOption } from './CategoryTiles';
 
 // Reanimated ne se charge pas sous Jest : l'animation est remplacée par des valeurs fixes.
 jest.mock('react-native-reanimated', () => {
@@ -75,5 +75,33 @@ describe('CategoryTiles', () => {
     expect(onChange).not.toHaveBeenCalled();
     await act(async () => tiles[2].props.onPress());
     expect(onChange).toHaveBeenCalledWith('nature');
+  });
+});
+
+describe('CategoryTiles : options', () => {
+  it('écrit le nombre, l’annonce, et se passe d’icône', async () => {
+    const options: CategoryTileOption<'pt' | 'en'>[] = [
+      { value: 'pt', label: 'Essai A', count: 3, testID: 'theme-pt' },
+      { value: 'en', label: 'Essai B', count: 0, testID: 'theme-en' },
+    ];
+    const more = jest.fn();
+    await act(async () =>
+      root.render(
+        createElement(CategoryTiles<'pt' | 'en'>, {
+          options,
+          value: 'pt',
+          onChange: jest.fn(),
+          accessibilityLabel: 'Essai',
+          trailing: createElement(CategoryTile, { label: 'Autres', onPress: more, testID: 'theme-more' }),
+        }),
+      ),
+    );
+    const tiles = root.container.queryAll((node) => String(node.props.testID).startsWith('theme-'));
+    expect(tiles.map((tile) => tile.props.accessibilityLabel)).toEqual(['Essai A, 3', 'Essai B', 'Autres']);
+    expect(root.container.queryAll((node) => String(node.props.testID).startsWith('icon-'))).toHaveLength(0);
+    // L'action en bout de rangée n'est pas annoncée comme un choix.
+    expect(tiles[2].props['aria-selected']).toBeUndefined();
+    await act(async () => tiles[2].props.onPress());
+    expect(more).toHaveBeenCalledTimes(1);
   });
 });

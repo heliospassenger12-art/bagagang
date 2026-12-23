@@ -238,6 +238,7 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
           }}
           subgroups={subgroups}
           onManage={() => setGroupsOpen(true)}
+          quiet
           testID="itinerary-program"
         />
       ) : null}

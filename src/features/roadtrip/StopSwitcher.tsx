@@ -1,10 +1,8 @@
-import { ScrollView } from 'react-native';
-
 import { session } from '@/data/session';
 import { parseRoute } from '@/domain/roadTrip';
 import type { Trip } from '@/domain/types';
 import { t } from '@/i18n';
-import { Chip, useTheme } from '@/ui';
+import { CategoryTiles } from '@/ui';
 
 import { useFocusDestination } from './useFocusDestination';
 
@@ -13,26 +11,23 @@ import { useFocusDestination } from './useFocusDestination';
  * ce téléphone ; sans choix, l'app prend l'étape du jour. Rien pour un voyage simple.
  */
 export function StopSwitcher({ trip }: { trip: Pick<Trip, 'id' | 'destination' | 'startDate' | 'timezone'> }) {
-  const { spacing } = useTheme();
   const focus = useFocusDestination(trip);
   const stops = parseRoute(trip.destination);
   if (stops.length === 0) return null;
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ gap: spacing.sm, paddingVertical: spacing.xs }}
-      testID="stop-switcher">
-      {stops.map((stop, index) => (
-        <Chip
-          key={`${index}-${stop.name}`}
-          label={`${index + 1} · ${stop.name}`}
-          selected={stop.name === focus}
-          onPress={() => session.setRouteStop(trip.id, stop.name)}
-          accessibilityLabel={t('roadtrip.focusA11y', { name: stop.name })}
-          testID={`stop-switch-${index}`}
-        />
-      ))}
-    </ScrollView>
+    <CategoryTiles
+      options={stops.map((stop, index) => ({
+        value: String(index),
+        label: `${index + 1} · ${stop.name}`,
+        icon: 'location-outline',
+        accessibilityLabel: t('roadtrip.focusA11y', { name: stop.name }),
+        testID: `stop-switch-${index}`,
+      }))}
+      value={String(stops.findIndex((stop) => stop.name === focus))}
+      onChange={(index) => session.setRouteStop(trip.id, stops[Number(index)].name)}
+      accessibilityLabel={t('transport.cities')}
+      quiet
+      testID="stop-switcher"
+    />
   );
 }

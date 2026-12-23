@@ -1,6 +1,6 @@
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { useCurrentUser } from '@/data/hooks';
@@ -9,14 +9,24 @@ import { angularDistance, FAMILY_OF_KIND, zoomToFit, type GlobeCamera, type Plac
 import { errorMessage } from '@/features/common/errorMessage';
 import { formatCount, t, tn } from '@/i18n';
 import { setInspirationLiked } from '@/services/inspiration';
-import { Chip, IconButton, InfoButton, Screen, ScreenHeader, useTheme, useToast } from '@/ui';
+import { CategoryTiles, IconButton, InfoButton, Screen, ScreenHeader, useTheme, useToast, type CategoryTileOption, type IconName } from '@/ui';
 
 import { GlobeCard } from './GlobeCard';
-import { familyCounts, farMarkers, FILTER_ICONS, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
+import { familyCounts, farMarkers, FILTER_ICONS, FILTER_TONES, GLOBE_FILTERS, isFamilyFilter, nearMarkers, type GlobeFilter, type GlobeMarker } from './globeData';
 import { GlobeView, NEAR_ZOOM, type GlobeViewHandle } from './GlobeView';
 
 /** Vue de départ : la Terre entière, l'Europe face à nous. */
 const HOME: GlobeCamera = { lon: 12, lat: 38, zoom: 1 };
+/** Filtres du haut : l'icône au trait, pleine quand le filtre est choisi. */
+const FILTER_TILES: CategoryTileOption<GlobeFilter>[] = GLOBE_FILTERS.map((item) => ({
+  value: item,
+  label: t(`globe.filters.${item}`),
+  icon: `${FILTER_ICONS[item]}-outline` as IconName,
+  tone: FILTER_TONES[item],
+  accessibilityLabel: t('globe.filterA11y', { name: t(`globe.filters.${item}`) }),
+  testID: `globe-filter-${item}`,
+}));
+
 const NONE: readonly string[] = [];
 
 /** « Le globe » : toutes les destinations et tous les lieux de l'app, sur une Terre à faire tourner. */
@@ -110,22 +120,9 @@ export function GlobeScreen() {
             back
             right={<InfoButton title={t('globe.title')} lines={[t('globe.help'), t('globe.helpSource')]} testID="globe-info" />}
           />
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
-            {GLOBE_FILTERS.map((item) => (
-              <Chip
-                key={item}
-                label={t(`globe.filters.${item}`)}
-                icon={FILTER_ICONS[item]}
-                selected={filter === item}
-                onPress={() => pickFilter(item)}
-                accessibilityLabel={t('globe.filterA11y', { name: t(`globe.filters.${item}`) })}
-                testID={`globe-filter-${item}`}
-              />
-            ))}
-          </ScrollView>
+          <View style={{ paddingBottom: spacing.sm }}>
+            <CategoryTiles options={FILTER_TILES} value={filter} onChange={pickFilter} accessibilityLabel={t('globe.filtersLabel')} testID="globe-filters" />
+          </View>
         </View>
       }
       testID="globe-screen">

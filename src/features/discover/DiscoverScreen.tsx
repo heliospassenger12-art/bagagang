@@ -42,7 +42,6 @@ import {
   type SubTabOption,
 } from '@/ui';
 
-import { ChipScroller } from './ChipScroller';
 import { FarParksBlock } from './FarParksBlock';
 import { findPlace, placePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
@@ -116,7 +115,9 @@ interface Anchor {
 function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me, usersById } = ctx;
   const { spacing } = useTheme();
-  const params = useLocalSearchParams<{ around?: string | string[] }>();
+  const params = useLocalSearchParams<{ around?: string | string[]; view?: string | string[] }>();
+  // Le globe des autres écrans ouvre directement la carte (`?view=map`).
+  const wantsMap = (Array.isArray(params.view) ? params.view[0] : params.view) === 'map';
   const aroundParam = Array.isArray(params.around) ? params.around[0] : params.around;
   const data = useDiscoverData(ctx);
   const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown } = data;
@@ -129,7 +130,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const [filter, setFilter] = useState<ThemeFilter>(groupThemes.length > 0 ? 'group' : 'all');
   // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
   const [brand, setBrand] = useState<string | null>(null);
-  const [view, setView] = useState<ViewMode>('list');
+  const [view, setView] = useState<ViewMode>(wantsMap ? 'map' : 'list');
   const [limit, setLimit] = useState(PAGE);
 
   // --- Points de départ possibles : centre de la ville, étapes du programme, envies ----------
@@ -158,6 +159,15 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   const [anchorKey, setAnchorKey] = useState<string>(aroundParam ?? 'city');
   const [panel, setPanel] = useState<Panel>('ideas');
+  // L'écran reste ouvert derrière les autres : un nouveau passage par le globe rouvre la carte.
+  const [lastWantsMap, setLastWantsMap] = useState(wantsMap);
+  if (wantsMap !== lastWantsMap) {
+    setLastWantsMap(wantsMap);
+    if (wantsMap) {
+      setView('map');
+      setPanel('ideas');
+    }
+  }
   // L'onglet reste ouvert : « Activités proches de celle-ci » lui arrive par l'adresse, après coup.
   const [lastAround, setLastAround] = useState(aroundParam);
   if (aroundParam !== lastAround) {
@@ -321,21 +331,22 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 <Text variant="subhead" weight="semibold" tone="secondary">
                   {t('discover.screen.around')}
                 </Text>
-                <ChipScroller accessibilityLabel={t('discover.screen.around')} testID="discover-anchors">
-                  {anchors.map((item) => (
-                    <Chip
-                      key={item.key}
-                      label={item.label}
-                      icon={item.key === 'city' ? 'navigate-outline' : item.key.startsWith('event:') ? 'calendar-outline' : 'heart-outline'}
-                      selected={item.key === anchor.key}
-                      onPress={() => {
-                        setAnchorKey(item.key);
-                        setLimit(PAGE);
-                      }}
-                      testID={`discover-anchor-${item.key}`}
-                    />
-                  ))}
-                </ChipScroller>
+                <CategoryTiles
+                  options={anchors.map((item) => ({
+                    value: item.key,
+                    label: item.label,
+                    icon: item.key === 'city' ? 'navigate-outline' : item.key.startsWith('event:') ? 'calendar-outline' : 'heart-outline',
+                    tone: item.key === 'city' ? 'primary' : item.key.startsWith('event:') ? 'success' : 'accent',
+                    testID: `discover-anchor-${item.key}`,
+                  }))}
+                  value={anchor.key}
+                  onChange={(key) => {
+                    setAnchorKey(key);
+                    setLimit(PAGE);
+                  }}
+                  accessibilityLabel={t('discover.screen.around')}
+                  testID="discover-anchors"
+                />
                 <RadiusPicker value={radiusKm} onChange={(km) => void setDiscoverRadius(km)} testID="discover-radius" />
               </View>
 
@@ -345,19 +356,22 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   <Text variant="subhead" weight="semibold" tone="secondary">
                     {t('discover.screen.brandsFilter')}
                   </Text>
-                  <ChipScroller accessibilityLabel={t('discover.screen.brandsFilter')} testID="discover-brands">
-                    <Chip label={t('discover.screen.allBrands')} selected={!activeBrand} onPress={() => setBrand(null)} testID="discover-brand-all" />
-                    {brands.slice(0, 12).map((item) => (
-                      <Chip
-                        key={item.brand}
-                        label={`${item.brand} (${item.count})`}
-                        accessibilityLabel={t('discover.screen.brandA11y', { brand: item.brand, count: item.count })}
-                        selected={activeBrand === item.brand}
-                        onPress={() => setBrand(item.brand)}
-                        testID={`discover-brand-${normalizeSearch(item.brand).replace(/ /g, '-')}`}
-                      />
-                    ))}
-                  </ChipScroller>
+                  <CategoryTiles
+                    options={[
+                      { value: '', label: t('discover.screen.allBrands'), testID: 'discover-brand-all' },
+                      ...brands.slice(0, 12).map((item) => ({
+                        value: item.brand,
+                        label: item.brand,
+                        count: item.count,
+                        accessibilityLabel: t('discover.screen.brandA11y', { brand: item.brand, count: item.count }),
+                        testID: `discover-brand-${normalizeSearch(item.brand).replace(/ /g, '-')}`,
+                      })),
+                    ]}
+                    value={activeBrand ?? ''}
+                    onChange={(brand) => setBrand(brand || null)}
+                    accessibilityLabel={t('discover.screen.brandsFilter')}
+                    testID="discover-brands"
+                  />
                 </View>
               ) : null}
 
@@ -548,7 +562,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                     testID="discover-view"
                   />
                 ) : null}
-                <CurrentUserChip />
+                <CurrentUserChip hideNearby />
               </>
             }
           />

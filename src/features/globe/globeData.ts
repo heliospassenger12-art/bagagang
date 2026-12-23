@@ -5,7 +5,7 @@ import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from 
 import type { InspirationDestination } from '@/domain/inspiration';
 import type { CatalogCity, Place } from '@/domain/places';
 import type { SkiResort } from '@/domain/skiResorts';
-import type { GlobePinColor, IconName } from '@/ui';
+import type { GlobePinColor, IconName, Tone } from '@/ui';
 
 /** Ce que le globe montre : tout, les idées de voyage, les stations de ski, ou une seule famille de lieux. */
 export type GlobeFilter = 'all' | 'ideas' | 'ski' | PlaceFamily;
@@ -28,6 +28,20 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   fun: 'balloon',
   food: 'restaurant',
   out: 'wine',
+};
+
+/** Couleur de l'icône de chaque filtre. */
+export const FILTER_TONES: Record<GlobeFilter, Tone> = {
+  all: 'primary',
+  ideas: 'accent',
+  ski: 'primary',
+  sights: 'warning',
+  museums: 'primary',
+  nature: 'success',
+  water: 'warning',
+  fun: 'accent',
+  food: 'warning',
+  out: 'accent',
 };
 
 /** Une épingle prête à dessiner. */

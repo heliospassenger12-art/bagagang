@@ -30,7 +30,7 @@ import { t } from '@/i18n';
 import { callEmergency112 } from '@/services/calls';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
-import { Button, Card, Chip, Divider, Icon, InfoButton, ListRow, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, CategoryTile, CategoryTiles, Divider, Icon, InfoButton, ListRow, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { BigTextSheet } from './BigTextSheet';
 
@@ -79,9 +79,9 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
   const [language, setLanguage] = useState<PhraseLanguage>(localLanguage);
   const [allLanguages, setAllLanguages] = useState(false);
   // Peu de choix à l'écran : la langue d'ici et l'anglais ; les autres derrière « Autres langues ».
-  const languageChoices = allLanguages
-    ? PHRASE_LANGUAGES
-    : PHRASE_LANGUAGES.filter((item) => item === localLanguage || item === 'en' || item === language);
+  // La langue d'ici vient en tête : la rangée défile, elle doit rester en vue.
+  const languages = [localLanguage, ...PHRASE_LANGUAGES.filter((item) => item !== localLanguage)];
+  const languageChoices = allLanguages ? languages : languages.filter((item) => item === localLanguage || item === 'en' || item === language);
   const [big, setBig] = useState<BigText>(null);
   const lodging = lodgingAfter(visible, arrivalTimeOf(event));
   const lodgingPoint: GeoPoint | null =
@@ -205,26 +205,24 @@ function ArrivalHelpContent({ ctx, event, visible }: { ctx: TripContext; event: 
           <Text variant="title2" accessibilityRole="header">
             {t('arrival.phrases')}
           </Text>
-          <View style={styles.chips}>
-            {languageChoices.map((item) => (
-              <Chip
-                key={item}
-                label={t(`arrival.languages.${item}`)}
-                selected={language === item}
-                onPress={() => setLanguage(item)}
-                testID={`arrival-language-${item}`}
-              />
-            ))}
-            {allLanguages ? null : (
-              <Chip
-                label={t('arrival.moreLanguages')}
-                selected={false}
-                onPress={() => setAllLanguages(true)}
-                accessibilityLabel={t('arrival.moreLanguagesA11y')}
-                testID="arrival-language-more"
-              />
-            )}
-          </View>
+          <CategoryTiles
+            options={languageChoices.map((item) => ({ value: item, label: t(`arrival.languages.${item}`), testID: `arrival-language-${item}` }))}
+            value={language}
+            onChange={setLanguage}
+            accessibilityLabel={t('arrival.languagesLabel')}
+            trailing={
+              allLanguages ? null : (
+                <CategoryTile
+                  label={t('arrival.moreLanguages')}
+                  icon="language-outline"
+                  onPress={() => setAllLanguages(true)}
+                  accessibilityLabel={t('arrival.moreLanguagesA11y')}
+                  testID="arrival-language-more"
+                />
+              )
+            }
+            testID="arrival-languages"
+          />
           <Text variant="footnote" tone="secondary">
             {t('arrival.phrasesHint')}
           </Text>

@@ -9,7 +9,7 @@ import type { Checklist } from '@/domain/types';
 import { goBackOr } from '@/features/planning/planDisplay';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Chip, EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, useTheme } from '@/ui';
+import { CategoryTiles, EmptyState, Fab, FAB_CLEARANCE, Screen, ScreenHeader, SectionHeader, useTheme, type IconName, type Tone } from '@/ui';
 
 import { ChecklistCard } from './ChecklistCard';
 import { buildSections, itemsByChecklist, LIST_FILTERS, type ListFilter } from './checklistModel';
@@ -19,6 +19,12 @@ const FILTER_LABELS = {
   private: 'checklists.filter.private',
   shared: 'checklists.filter.shared',
 } as const;
+
+const FILTER_LOOK: Record<ListFilter, { icon: IconName; tone: Tone }> = {
+  all: { icon: 'checkbox-outline', tone: 'primary' },
+  private: { icon: 'lock-closed-outline', tone: 'private' },
+  shared: { icon: 'people-outline', tone: 'success' },
+};
 
 const NO_ITEMS = [] as const;
 
@@ -47,20 +53,14 @@ function ChecklistsContent({ ctx }: { ctx: TripContext }) {
   const newList = () => router.push(`/trip/${tripId}/list/new`);
 
   const filters = (
-    <View
-      accessibilityRole="radiogroup"
-      accessibilityLabel={t('checklists.filter.label')}
-      style={[styles.filters, { gap: spacing.sm, paddingBottom: spacing.sm, paddingHorizontal: spacing.lg }]}>
-      {LIST_FILTERS.map((value) => (
-        <Chip
-          key={value}
-          label={t(FILTER_LABELS[value])}
-          selected={filter === value}
-          onPress={() => setFilter(value)}
-          icon={value === 'private' ? 'lock-closed' : value === 'shared' ? 'people' : undefined}
-          testID={`lists-filter-${value}`}
-        />
-      ))}
+    <View style={{ paddingBottom: spacing.sm, paddingHorizontal: spacing.lg }}>
+      <CategoryTiles
+        options={LIST_FILTERS.map((value) => ({ value, label: t(FILTER_LABELS[value]), ...FILTER_LOOK[value], testID: `lists-filter-${value}` }))}
+        value={filter}
+        onChange={setFilter}
+        accessibilityLabel={t('checklists.filter.label')}
+        testID="lists-filters"
+      />
     </View>
   );
 
@@ -134,7 +134,6 @@ function Separator() {
 }
 
 const styles = StyleSheet.create({
-  filters: { flexDirection: 'row', flexWrap: 'wrap' },
   sectionHeader: { marginTop: 12 },
   content: { flexGrow: 1 },
   empty: { flex: 1, justifyContent: 'center' },

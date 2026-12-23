@@ -26,6 +26,7 @@ export const arrival = {
   translateInfo2: 'Sur iPhone, l’app Traduire d’Apple sait aussi le faire (onglet Appareil photo).',
   translateInfo3: 'Sans réseau, seules les langues téléchargées dans ces apps fonctionnent. Les phrases ci-dessous marchent toujours.',
   phrases: 'Phrases utiles',
+  languagesLabel: 'Langue des phrases',
   phrasesHint: 'Touchez une phrase pour l’afficher en grand.',
   phraseA11y: '{fr}. En {language} : {text}. Toucher pour afficher en grand.',
   languages: {
