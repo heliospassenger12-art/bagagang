@@ -26,6 +26,7 @@ import { useOsmCache } from '@/services/discoverOsm';
 import {
   Button,
   Card,
+  CategoryTiles,
   Chip,
   EmptyState,
   Icon,
@@ -37,12 +38,13 @@ import {
   SubTabs,
   Text,
   useTheme,
+  type CategoryTileOption,
   type SubTabOption,
 } from '@/ui';
 
 import { ChipScroller } from './ChipScroller';
 import { FarParksBlock } from './FarParksBlock';
-import { findPlace, placePath, THEME_ICONS, themeLabel } from './discoverDisplay';
+import { findPlace, placePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
 import { LiveSearchCard } from './LiveSearchCard';
@@ -61,6 +63,28 @@ type Panel = 'ideas' | 'agenda' | 'practical' | 'wishes';
 type ThemeFilter = 'all' | 'group' | InterestTheme;
 
 const PAGE = 15;
+
+const ALL_TILE: CategoryTileOption<ThemeFilter> = {
+  value: 'all',
+  label: t('discover.screen.allThemes'),
+  icon: 'apps-outline',
+  tone: 'primary',
+  testID: 'discover-theme-all',
+};
+const GROUP_TILE: CategoryTileOption<ThemeFilter> = {
+  value: 'group',
+  label: t('discover.screen.groupThemes'),
+  icon: 'people-circle-outline',
+  tone: 'accent',
+  testID: 'discover-theme-group',
+};
+const THEME_TILES: CategoryTileOption<ThemeFilter>[] = INTEREST_THEMES.map((theme) => ({
+  value: theme,
+  label: themeLabel(theme),
+  icon: THEME_ICONS[theme],
+  tone: THEME_TONES[theme],
+  testID: `discover-theme-${theme}`,
+}));
 
 const PANELS: SubTabOption<Panel>[] = [
   { value: 'ideas', label: t('discover.panels.ideas'), icon: 'bulb-outline', tone: 'warning' },
@@ -248,10 +272,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     ) : null;
   const shown = ranked.slice(0, view === 'map' ? 20 : limit);
   const filterSummary = anchor
-    ? [anchor.label, `${radiusKm} km`, filter === 'all' ? t('discover.screen.allThemes') : filter === 'group' ? t('discover.screen.groupThemes') : themeLabel(filter), activeBrand]
-        .filter(Boolean)
-        .join(' · ')
+    ? [anchor.label, `${radiusKm} km`, activeBrand].filter(Boolean).join(' · ')
     : undefined;
+  const themeTiles = groupThemes.length > 0 ? [ALL_TILE, GROUP_TILE, ...THEME_TILES] : [ALL_TILE, ...THEME_TILES];
   const placeCard = (entry: (typeof ranked)[number], index: number) => (
     <PlaceCard
       key={entry.place.id}
@@ -269,6 +292,14 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   // --- Idées : les lieux, et rien d'autre ------------------------------------------------------
   const ideas = anchor ? (
           <>
+            {/* --- Thèmes : bien en vue, avant tout le reste ------------------------------- */}
+            <CategoryTiles
+              options={themeTiles}
+              value={filter}
+              onChange={setFilter}
+              accessibilityLabel={t('discover.screen.themesFilter')}
+              testID="discover-themes"
+            />
             {view === 'list' ? swipeCard : null}
             {/* Des rendez-vous tombent pendant le séjour : une ligne qui mène à l'Agenda. */}
             {view === 'list' && city && seasonal.during.length > 0 ? (
@@ -306,35 +337,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   ))}
                 </ChipScroller>
                 <RadiusPicker value={radiusKm} onChange={(km) => void setDiscoverRadius(km)} testID="discover-radius" />
-              </View>
-
-              {/* --- Thèmes -------------------------------------------------------------- */}
-              <View style={{ gap: spacing.sm }}>
-                <Text variant="subhead" weight="semibold" tone="secondary">
-                  {t('discover.screen.themesFilter')}
-                </Text>
-                <ChipScroller accessibilityLabel={t('discover.screen.themesFilter')} testID="discover-themes">
-                  {groupThemes.length > 0 ? (
-                    <Chip
-                      label={t('discover.screen.groupThemes')}
-                      icon="people-outline"
-                      selected={filter === 'group'}
-                      onPress={() => setFilter('group')}
-                      testID="discover-theme-group"
-                    />
-                  ) : null}
-                  <Chip label={t('discover.screen.allThemes')} selected={filter === 'all'} onPress={() => setFilter('all')} testID="discover-theme-all" />
-                  {INTEREST_THEMES.map((theme) => (
-                    <Chip
-                      key={theme}
-                      label={themeLabel(theme)}
-                      icon={THEME_ICONS[theme]}
-                      selected={filter === theme}
-                      onPress={() => setFilter(theme)}
-                      testID={`discover-theme-${theme}`}
-                    />
-                  ))}
-                </ChipScroller>
               </View>
 
               {/* --- Enseigne (salles de sport, boutiques…) : seulement s'il y en a plusieurs --- */}

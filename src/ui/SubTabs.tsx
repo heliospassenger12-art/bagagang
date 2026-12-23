@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { a11yState } from './a11y';
-import { Icon, type IconName } from './Icon';
+import type { IconName } from './Icon';
+import { PopIcon } from './PopIcon';
 import { PressableScale } from './PressableScale';
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
@@ -32,9 +32,6 @@ export interface SubTabsProps<T extends string> {
 
 /** À partir de quatre onglets, l'icône passe au-dessus du libellé pour que tout tienne sur un iPhone. */
 const STACK_FROM = 4;
-
-/** « calendar-outline » devient « calendar » : toutes les icônes au trait d'Ionicons ont leur version pleine. */
-const filled = (icon: IconName) => icon.replace(/-outline$/, '') as IconName;
 
 /**
  * Sous-onglets d'un écran : de grosses pastilles colorées avec une icône. Elles se partagent la largeur,
@@ -109,21 +106,6 @@ function SubTab({ option, selected, stacked, minWidth, onLayoutX, onPress }: Sub
   const palette = tonePalette(theme, option.tone ?? 'primary');
   const badge = option.badge ?? 0;
 
-  // L'icône de l'onglet qu'on vient de choisir rebondit (rien au premier affichage, ni si l'iPhone réduit les animations).
-  const reduced = useReducedMotion();
-  const pop = useSharedValue(1);
-  const wasSelected = useRef(selected);
-  useEffect(() => {
-    if (selected && !wasSelected.current && !reduced) {
-      pop.set(0);
-      pop.set(withSpring(1, { damping: 9, stiffness: 220, mass: 0.7 }));
-    }
-    wasSelected.current = selected;
-  }, [pop, reduced, selected]);
-  const popStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: 0.6 + 0.4 * pop.get() }, { rotate: `${(pop.get() - 1) * 24}deg` }],
-  }));
-
   return (
     <PressableScale
       onPress={onPress}
@@ -144,9 +126,7 @@ function SubTab({ option, selected, stacked, minWidth, onLayoutX, onPress }: Sub
           backgroundColor: selected ? palette.solid : palette.soft,
         },
       ]}>
-      <Animated.View style={popStyle}>
-        <Icon name={selected ? filled(option.icon) : option.icon} size={stacked ? 24 : 20} color={selected ? palette.onSolid : palette.fg} />
-      </Animated.View>
+      <PopIcon name={option.icon} selected={selected} size={stacked ? 24 : 20} color={selected ? palette.onSolid : palette.fg} />
       <Text
         variant={stacked ? 'footnote' : 'subhead'}
         weight={selected ? 'bold' : 'semibold'}

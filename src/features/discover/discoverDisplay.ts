@@ -5,7 +5,7 @@ import type { ID, InterestTheme } from '@/domain/types';
 import { t, type TKey } from '@/i18n';
 import { useOsmCache } from '@/services/discoverOsm';
 import { tripCatalogPlace } from '@/services/tripCatalog';
-import type { IconName } from '@/ui';
+import type { IconName, Tone } from '@/ui';
 
 export const THEME_ICONS: Record<InterestTheme, IconName> = {
   museums: 'library-outline',
@@ -31,6 +31,33 @@ export const THEME_ICONS: Record<InterestTheme, IconName> = {
   wellness: 'flower-outline',
   photo: 'camera-outline',
   localCulture: 'people-outline',
+};
+
+/** Couleur de chaque thème, répartie pour que deux tuiles voisines (à côté ou dessous) n'aient pas la même. */
+export const THEME_TONES: Record<InterestTheme, Tone> = {
+  monuments: 'warning',
+  museums: 'primary',
+  history: 'success',
+  art: 'accent',
+  localFood: 'warning',
+  streetFood: 'accent',
+  cafes: 'primary',
+  markets: 'success',
+  viewpoints: 'warning',
+  nature: 'success',
+  photo: 'accent',
+  localCulture: 'accent',
+  shopping: 'success',
+  nightlife: 'accent',
+  beaches: 'warning',
+  water: 'primary',
+  sport: 'success',
+  family: 'primary',
+  funParks: 'warning',
+  games: 'accent',
+  wellness: 'primary',
+  fitness: 'accent',
+  snow: 'primary',
 };
 
 export const KIND_ICONS: Record<PlaceKind, IconName> = {

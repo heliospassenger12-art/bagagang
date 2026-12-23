@@ -104,6 +104,10 @@ export function SegmentedControl<T extends string>(props: SegmentedControlProps<
 export interface SubTabOption<T extends string> { value: T; label: string; icon: IconName; tone?: Tone; badge?: number }
 export interface SubTabsProps<T extends string> { options: readonly SubTabOption<T>[]; value: T; onChange: (value: T) => void; accessibilityLabel?: string; style?; testID? }
 export function SubTabs<T extends string>(props: SubTabsProps<T>): JSX.Element;
+// Une catégorie parmi beaucoup (thèmes d'Explorer) = CategoryTiles : tuiles colorées sur deux rangées qui défilent.
+export interface CategoryTileOption<T extends string> { value: T; label: string; icon: IconName; tone?: Tone; testID?: string }
+export interface CategoryTilesProps<T extends string> { options: readonly CategoryTileOption<T>[]; value: T; onChange: (value: T) => void; accessibilityLabel: string; testID? }
+export function CategoryTiles<T extends string>(props: CategoryTilesProps<T>): JSX.Element;
 export interface ChipProps { label: string; selected?: boolean; onPress?: () => void /* none = static tag */; icon?: IconName; tone?: Tone /* 'primary' */; disabled?: boolean; accessibilityLabel?: string; style?; testID? }
 export function Chip(props: ChipProps): JSX.Element;
 export interface SwitchRowProps { label: string; description?: string; value: boolean; onValueChange: (value: boolean) => void; icon?: IconName; disabled?: boolean; style?; testID? }
