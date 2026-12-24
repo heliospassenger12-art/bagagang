@@ -5,11 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { GROUP, PRIVATE } from '@/domain/permissions';
 import { searchPlaces } from '@/domain/places';
-import { eventPlaceKinds, FEW_IDEAS, featuredThemes, tripStyle } from '@/domain/themeGroups';
+import { eventPlaceKinds, FEW_IDEAS, featuredThemes, fittingEvents, fittingThemes, isWildStyle, tripStyle, trustsNearby, type Nearby } from '@/domain/themeGroups';
 import { swipeCenter, swipePool } from '@/domain/swipe';
 import { isFromProfile } from '@/domain/profile';
 import type { InterestTheme } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
+import { useNearby } from '@/features/stay/useNearby';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addWish, removeWish, setMyInterestsShare, toggleMyTheme } from '@/services/discover';
@@ -66,21 +67,27 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const { myRow, places } = data;
   const [query, setQuery] = useState('');
 
-  const themes = myRow?.themes ?? [];
-  const eventTastes = useEventTastes(tripId, me.id);
   const style = tripStyle(trip);
+  // En pleine nature, « Musées » venu de ma fiche ne compte pas (il reste gardé pour les autres voyages).
+  const themes = useMemo(() => fittingThemes(myRow?.themes ?? [], style), [myRow, style]);
+  const savedTastes = useEventTastes(tripId, me.id);
+  const eventTastes = useMemo(() => fittingEvents(savedTastes, style), [savedTastes, style]);
+  // Le catalogue peut finir d'arriver pendant qu'on choisit : dès le premier choix, la liste ne bouge plus sous le doigt.
+  const nearbyNow = useNearby(ctx, places);
+  const [settled, setSettled] = useState<{ nearby: Nearby | null } | null>(null);
+  const nearby = settled ? settled.nearby : nearbyNow;
+  const settle = () => setSettled((value) => value ?? { nearby: nearbyNow });
   // Combien d'idées « Ça vous tente ? » aurait à montrer (mêmes règles) : s'il y en a peu, on le dit AVANT.
   const candidates = useSwipeCandidates(ctx, places);
   const known = useMemo(() => {
-    const chosen = myRow?.themes ?? [];
     const lodgings = data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point }));
     const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id);
     // Des envies à dates (concert, festival) ont leur suite, même sans lieu connu.
     if (eventTastes.some((taste) => eventPlaceKinds([taste]).length === 0)) return FEW_IDEAS;
-    const themes = chosen.length + eventTastes.length > 0 ? chosen : featuredThemes(style);
-    return swipePool(candidates, { themes, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center }).length;
-  }, [candidates, data, eventTastes, me.id, myRow, style]);
-  const wild = style === 'trek' || style === 'bivouac';
+    const wanted = themes.length + eventTastes.length > 0 ? themes : featuredThemes(style);
+    return swipePool(candidates, { themes: wanted, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center }).length;
+  }, [candidates, data, eventTastes, me.id, themes, style]);
+  const wild = isWildStyle(style);
   const wishes = useMemo(() => myRow?.wishes ?? [], [myRow]);
   const visibility = myRow?.visibility ?? 'private';
   const results = useMemo(() => {
@@ -97,7 +104,10 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
     }
   };
 
-  const toggle = (theme: InterestTheme) => void run(() => toggleMyTheme(tripId, theme, me.id));
+  const toggle = (theme: InterestTheme) => {
+    settle();
+    void run(() => toggleMyTheme(tripId, theme, me.id));
+  };
 
   const share = (group: boolean) =>
     run(async () => {
@@ -180,10 +190,19 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
             // Autre genre de voyage : les catégories mises en avant se rouvrent.
             key={style}
             style={style}
+            nearby={nearby}
             themes={themes}
             onToggle={toggle}
-            events={{ chosen: eventTastes, onToggle: (taste) => void run(() => toggleEventTaste(tripId, taste, me.id)) }}
+            events={{ chosen: eventTastes, onToggle: (taste) => {
+                settle();
+                void run(() => toggleEventTaste(tripId, taste, me.id));
+              } }}
           />
+          {trustsNearby(style, nearby) ? (
+            <Text variant="footnote" tone="secondary" testID="interests-nearby">
+              {t('discover.interests.nearby')}
+            </Text>
+          ) : null}
         </View>
 
         {/* --- Budget (même partage que les goûts) --------------------------------------- */}

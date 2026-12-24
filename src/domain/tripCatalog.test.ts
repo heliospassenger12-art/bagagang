@@ -1,5 +1,6 @@
 import type { Place, PlaceKind } from './places';
 import {
+  nearbyFromCatalog,
   areaPlaces,
   areaGuides,
   areaVenues,
@@ -365,6 +366,30 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     expect(Object.keys(broken.areas)).toEqual(['b']);
     expect(broken.areas.b.parts).toEqual({ visit: { at: ISO, rows: [['n1', 'A', 'museum', 45, 6]] } });
     expect(broken.daily).toEqual({ d: { point: ANNECY, usedAt: ISO, at: ISO, rows: [], partial: true } });
+  });
+});
+
+describe('ce qu’il y a vraiment autour du séjour', () => {
+  const only = (part: string, ...places: Place[]) => (task: CatalogTask) => (task.job === part ? places : []);
+
+  it('rien n’est dit tant qu’une partie manque ou n’est arrivée qu’à moitié', () => {
+    const tasks = catalogTasks(EMPTY_CATALOG, [target()], NOW);
+    expect(nearbyFromCatalog(EMPTY_CATALOG, [])).toBeNull();
+    expect(nearbyFromCatalog(fill(EMPTY_CATALOG, tasks.slice(0, 2)), [target()])).toBeNull();
+    const visit = tasks.find((task) => task.job === 'visit')!;
+    expect(nearbyFromCatalog(withCatalogResult(fill(EMPTY_CATALOG, tasks), visit, [], ISO, true), [target()])).toBeNull();
+  });
+
+  it('15 km ; au-delà, seulement les sensations fortes et les parcs de loisirs', () => {
+    const state = fill(EMPTY_CATALOG, catalogTasks(EMPTY_CATALOG, [target()], NOW), only('visit',
+      place(1, 'Essai panorama', 'viewpoint', 0.05, { themes: ['viewpoints'] }),
+      place(2, 'Essai musée lointain', 'museum', 0.18, { themes: ['museums'] }),
+      place(3, 'Essai parc lointain', 'themePark', 0.18, { themes: ['funParks', 'family'] }),
+    ));
+    const around = nearbyFromCatalog(state, [target()])!;
+    // La neige n'a pas été demandée : on ne peut pas dire qu'il n'y en a pas.
+    expect([...around.themes].sort()).toEqual(['funParks', 'snow', 'viewpoints']);
+    expect([...around.kinds]).toEqual(['viewpoint']);
   });
 });
 

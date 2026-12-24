@@ -129,11 +129,85 @@ const FEATURED: Readonly<Record<TripStyle, Plan>> = {
   any: {},
 };
 
+/** Rando, bivouac : on part loin des villes. Aucune sortie en ville n'est proposée (demande du propriétaire, 24/12). */
+export function isWildStyle(style: TripStyle): boolean {
+  return style === 'trek' || style === 'bivouac';
+}
+
+/** Genres de lieux cohérents avec un voyage en pleine nature. Liste BLANCHE : un genre ajouté plus tard n'y entre pas tout seul. */
+const WILD_KINDS: readonly PlaceKind[] = [
+  'park',
+  'viewpoint',
+  'beach',
+  'waterSport',
+  'swimming',
+  'zipLine',
+  'paragliding',
+  'skydiving',
+  'bungee',
+  'viaFerrata',
+  'adventurePark',
+  'climbing',
+  'nordicSki',
+  'snowshoe',
+  'skiTour',
+  'sledRun',
+  'sleighRide',
+];
+
+/** Ce lieu va-t-il avec ce voyage ? */
+export function kindFits(kind: PlaceKind, style: TripStyle): boolean {
+  return !isWildStyle(style) || WILD_KINDS.includes(kind);
+}
+
+/** Mes thèmes qui vont avec ce voyage : « Musées », venu de ma fiche, ne compte pas pour un bivouac (il reste gardé). */
+export function fittingThemes(themes: readonly InterestTheme[], style: TripStyle): InterestTheme[] {
+  if (!isWildStyle(style)) return [...themes];
+  const wild = featuredThemes(style);
+  return themes.filter((theme) => wild.includes(theme));
+}
+
+export function fittingEvents(tastes: readonly EventTaste[], style: TripStyle): EventTaste[] {
+  return isWildStyle(style) ? [] : [...tastes];
+}
+
+/** Ce qui existe vraiment autour du séjour, d'après le catalogue téléchargé (`nearbyFromCatalog`). */
+export interface Nearby {
+  themes: ReadonlySet<InterestTheme>;
+  kinds: ReadonlySet<PlaceKind>;
+}
+
+/** En pleine nature, toujours là, même si la carte n'en dit rien. */
+const ALWAYS_WILD: readonly InterestTheme[] = ['nature', 'viewpoints'];
+/** Moins de thèmes que ça : la carte est muette ici, on ne s'y fie pas. */
+const MIN_NEARBY = 3;
+
+/** En ville, une carte presque vide est une carte muette : on ne s'y fie pas. En pleine nature, c'est normal. */
+export function trustsNearby(style: TripStyle, nearby: Nearby | null): nearby is Nearby {
+  return nearby !== null && (isWildStyle(style) || nearby.themes.size >= MIN_NEARBY);
+}
+
+export interface ThemeLayoutOptions {
+  /** `null` : pas encore téléchargé, le genre du voyage décide seul. */
+  nearby?: Nearby | null;
+  /** Déjà cochés : jamais retirés parce qu'il n'y a rien autour (il faut pouvoir les décocher). */
+  chosen?: readonly (InterestTheme | EventTaste)[];
+}
+
 /**
- * Ce qu'on met en avant pour ce genre de voyage (`featured`), et tout le reste (`others`) : rien n'est caché ni
- * coché d'office, on a le droit de visiter un musée en rentrant d'un bivouac. Chaque choix n'apparaît qu'une fois.
+ * Ce qu'on met en avant pour ce genre de voyage (`featured`), et le reste (`others`). Rien n'est coché d'office,
+ * chaque choix n'apparaît qu'une fois. En pleine nature : pas de reste, les sorties en ville n'ont rien à y faire.
+ * Avec `nearby`, on ne garde que les thèmes qui ont au moins un lieu autour du séjour.
  */
-export function themeLayout(style: TripStyle): { featured: ThemeSection[]; others: ThemeSection[] } {
+export function themeLayout(style: TripStyle, { nearby = null, chosen: ticked = [] }: ThemeLayoutOptions = {}): { featured: ThemeSection[]; others: ThemeSection[] } {
+  const wild = isWildStyle(style);
+  const around = trustsNearby(style, nearby) ? nearby : null;
+  const isThere = (item: InterestTheme | EventTaste): boolean => {
+    if (!around || ticked.includes(item) || (wild && (ALWAYS_WILD as readonly string[]).includes(item))) return true;
+    if (!isEventTaste(item)) return around.themes.has(item);
+    // Concerts et festivals se cherchent par dates, pas sur la carte.
+    return TASTE_KINDS[item].length === 0 || TASTE_KINDS[item].some((kind) => around.kinds.has(kind));
+  };
   const plan = FEATURED[style];
   const all = (key: ThemeGroupKey): (InterestTheme | EventTaste)[] =>
     key === 'events' ? [...EVENT_TASTES] : [...(THEME_GROUPS.find((group) => group.key === key)?.themes ?? [])];
@@ -143,11 +217,10 @@ export function themeLayout(style: TripStyle): { featured: ThemeSection[]; other
     events: key === 'events' ? (items as EventTaste[]) : [],
   });
   const chosen = (key: ThemeGroupKey) => (plan[key] === 'all' ? all(key) : [...(plan[key] ?? [])]);
+  const filled = (one: ThemeSection) => one.themes.length + one.events.length > 0;
   return {
-    featured: (Object.keys(plan) as ThemeGroupKey[]).map((key) => section(key, chosen(key))),
-    others: THEME_GROUPS.map(({ key }) => section(key, all(key).filter((item) => !chosen(key).includes(item)))).filter(
-      (one) => one.themes.length + one.events.length > 0,
-    ),
+    featured: (Object.keys(plan) as ThemeGroupKey[]).map((key) => section(key, chosen(key).filter(isThere))).filter(filled),
+    others: wild ? [] : THEME_GROUPS.map(({ key }) => section(key, all(key).filter((item) => !chosen(key).includes(item) && isThere(item)))).filter(filled),
   };
 }
 
@@ -158,3 +231,9 @@ export function featuredThemes(style: TripStyle): InterestTheme[] {
 
 /** En dessous, l'écran dit qu'il connaît peu d'idées ici et propose le programme. */
 export const FEW_IDEAS = 5;
+
+/** Tous les thèmes proposés pour ce voyage, ceux qui lui vont le mieux d'abord. */
+export function offeredThemes(style: TripStyle, options?: ThemeLayoutOptions): InterestTheme[] {
+  const { featured, others } = themeLayout(style, options);
+  return [...featured, ...others].flatMap((one) => one.themes);
+}

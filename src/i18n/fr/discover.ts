@@ -217,7 +217,7 @@ export const discover = {
     withPet: 'Avec un animal',
     withBabyHint: 'Idées avec un bébé : parcs, aires de jeux, zoos… À vous de juger selon le lieu.',
     withChildHint: 'Idées avec un enfant : parcs, jeux, plages… À vous de juger selon l’âge.',
-    withCatHint: 'La carte ne dit rien des chats : voici où elle écrit que les chiens sont acceptés. Demandez avant de venir.',
+    withoutDogHint: 'La carte ne parle que des chiens : voici où ils sont acceptés. Demandez avant de venir.',
     withPetHint: 'Parcs à chiens et lieux où la carte écrit que les chiens sont acceptés.',
     polarHint: 'Traîneau, ski de fond, raquettes, luge… Conditions et encadrement à vérifier sur place.',
     thrillsHint: 'Jusqu’à {km} km. Encadrement et conditions à vérifier sur place.',
@@ -479,6 +479,7 @@ export const discover = {
   },
 
   interests: {
+    nearby: 'Seulement ce qu’on trouve autour du séjour (15 km).',
     title: 'Mes goûts',
     toIdeas: 'Voir les idées',
     stepTitle: 'Vos thèmes',

@@ -9,7 +9,7 @@ import type { ID, User } from '@/domain/types';
 
 import { NO_COMPANIONS } from '@/domain/companions';
 
-import { companionsOf, setCompanionCount } from './companions';
+import { companionsOf, setCompanionCount, setOtherPetName } from './companions';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -44,6 +44,14 @@ describe('« On voyage avec… »', () => {
     expect(await setCompanionCount(TRIP, 'dog', 0, 'essai-lea')).toEqual(NO_COMPANIONS);
     // Tout est revenu à zéro : la clé disparaît.
     expect(session.get().companionsByKey).toEqual({});
+  });
+
+  it('« autre » animal : son nom s’enregistre avec lui, et seulement avec lui', async () => {
+    expect(await setOtherPetName(TRIP, 'Essai furet', 'essai-lea')).toEqual(NO_COMPANIONS);
+    await setCompanionCount(TRIP, 'other', 1, 'essai-lea');
+    expect((await setOtherPetName(TRIP, 'Essai furet', 'essai-lea')).otherName).toBe('Essai furet');
+    expect((await setOtherPetName(TRIP, '  ', 'essai-lea')).otherName).toBeUndefined();
+    await expect(setOtherPetName(TRIP, 'Essai', 'essai-inconnu')).rejects.toMatchObject({ code: 'forbidden' });
   });
 
   it('refuse un non-participant et une valeur inconnue', async () => {

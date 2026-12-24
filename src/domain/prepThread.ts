@@ -11,7 +11,8 @@
  *
  * Une étape est FAITE seulement quand elle est complète (retour du propriétaire, 23/12) ; entre les deux elle est
  * COMMENCÉE, et le fil dit ce qu'il manque (`prepMissing`) :
- * - Gang : on est au moins deux, participants et personnes prévues compris (pas d'état « commencé ») ;
+ * - Gang : on est au moins deux, d'après « Qui vient ? » ou les personnes déjà nommées (pas d'état « commencé »).
+ *   Inviter vient à la FIN, quand le voyage est prêt (demande du propriétaire, 24/12) ;
  * - Valises : commencée dès que la liste existe, faite quand toutes ses lignes sont cochées. Ce sont MES listes de
  *   type « valise » qui comptent ; si je n'en ai pas, celles qu'on partage avec moi ;
  * - Billets : un billet de TRANSPORT, ou un trajet au programme avec son numéro de réservation. Un vol ou un train
@@ -56,6 +57,8 @@ export interface PrepInput {
   checklistItems: readonly ChecklistItem[];
   /** Envies d'événements cochées (gardées sur le téléphone) : elles comptent comme des thèmes choisis. */
   eventTastes?: number;
+  /** Combien on est d'après « Qui vient ? » (gardé sur le téléphone). Compte si c'est plus que les personnes déjà nommées. */
+  people?: number;
 }
 
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
@@ -100,7 +103,7 @@ function gather({ trip, userId, interests, events, tickets, checklists, checklis
 export function prepCounts(input: PrepInput): PrepCounts {
   const seen = gather(input);
   return {
-    gang: tripHeadcount(input.trip),
+    gang: Math.max(tripHeadcount(input.trip), input.people ?? 0),
     bags: seen.bagItems.length > 0 && seen.bagsLeft === 0 ? seen.bags.length : 0,
     // Un billet et l'événement créé avec lui ne comptent qu'une fois.
     tickets: seen.tickets.length + seen.trips.filter((event) => event.reference.trim() !== '' && !seen.hasTicket(event)).length,

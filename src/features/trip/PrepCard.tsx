@@ -4,10 +4,12 @@ import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { session } from '@/data/session';
+import { hasGuestsToInvite } from '@/domain/companions';
 import { countdownLabel } from '@/domain/dates';
 import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
 import { routeLabel } from '@/domain/roadTrip';
 import { t } from '@/i18n';
+import { useParty } from '@/services/companions';
 import { Badge, brand, BrandTitle, Button, Card, PressableScale, Text, useTheme } from '@/ui';
 
 import { bagLabel, prepActionPath, prepDonePath, prepFinishPath, prepMissingLine, stepName } from './prepDisplay';
@@ -67,6 +69,9 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
     setOpen(true);
   };
 
+  // On invite à la FIN, quand tout est prêt (le « + » de la couverture reste là pour les pressés).
+  const party = useParty(trip, me.id);
+  const invite = hasGuestsToInvite(party, trip.memberIds.length) ? () => router.push(`/trip/${tripId}/invite`) : undefined;
   const total = PREP_STEPS.length;
   const ready = progress.current === null;
   const when = [routeLabel(trip.destination), countdownLabel(trip)].filter(Boolean).join(' · ');
@@ -85,6 +90,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
             <BrandTitle size={26} color={colors.text} style={styles.centered}>
               {t(counts.gang > 1 ? 'trip.prep.readyGang' : 'trip.prep.readySolo')}
             </BrandTitle>
+            {invite ? <Button title={t('trip.prep.invite')} icon="paper-plane-outline" variant="accent" fullWidth onPress={invite} testID="prep-invite" /> : null}
           </View>
         ) : (
           <View style={[styles.row, { gap: spacing.sm }]}>
@@ -151,6 +157,14 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
         counts={counts}
         when={when}
         onClose={() => setOpen(false)}
+        onInvite={
+          invite
+            ? () => {
+                setOpen(false);
+                invite();
+              }
+            : undefined
+        }
         onNext={(step) => {
           setOpen(false);
           go(step);

@@ -6,15 +6,15 @@ import type { TripContext } from '@/data/hooks';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { interestsOf } from '@/domain/interests';
 import { packingContext, type PackingContext } from '@/domain/packingPlan';
-import { tripHeadcount } from '@/domain/plannedGuests';
 import { withProfileThemes } from '@/domain/profile';
 import { useMyProgram } from '@/features/planning/useMyProgram';
 import { useMyProfile } from '@/features/profile/useMyProfile';
+import { useParty } from '@/services/companions';
 
 /**
  * Contexte de la valise sur mesure pour l'identité affichée : dates du voyage, pays reconnu,
  * SES goûts du voyage (ou ceux de sa fiche, comme dans Découvrir), les étapes du planning
- * qu'elle voit et où elle va, le type du voyage et le nombre de participants. Rien d'un autre
+ * qu'elle voit et où elle va, le type du voyage et le nombre de personnes (« Qui vient ? »). Rien d'un autre
  * participant qui ne serait pas partagé.
  */
 export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me'>): PackingContext | null {
@@ -23,6 +23,7 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
   const profile = useMyProfile(me.id);
   const events = useMyProgram(ctx);
   const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
+  const people = useParty(trip, me.id).total;
   return useMemo(() => {
     const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
     return packingContext({
@@ -32,7 +33,7 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
       themes: interestsOf(rows, tripId, me.id)?.themes ?? [],
       tripType: trip.type,
       roadTrip: isRoadTrip(trip.destination),
-      people: tripHeadcount(trip),
+      people,
       // Spectacle : billet « concert » ou événement Ticketmaster / Live Nation ajouté par « Organiser ».
       events: events.map((event) => ({
         type: event.type,
@@ -42,5 +43,5 @@ export function usePackingContext(ctx: Pick<TripContext, 'tripId' | 'trip' | 'me
           /ticketmaster\.|livenation\./i.test(event.notes),
       })),
     });
-  }, [storedRows, profile, events, tickets, trip, tripId, me.id]);
+  }, [storedRows, profile, events, tickets, trip, tripId, me.id, people]);
 }

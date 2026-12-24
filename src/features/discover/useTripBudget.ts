@@ -3,11 +3,11 @@ import { useMemo } from 'react';
 import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { budgetLevels, effectiveBudget, groupBudget, teamEstimate } from '@/domain/budget';
-import { tripHeadcount } from '@/domain/plannedGuests';
 import { tripDurationDays } from '@/domain/dates';
 import { interestsOf } from '@/domain/interests';
 import type { PriceLevel } from '@/domain/places';
 import { t, type TKey } from '@/i18n';
+import { useParty } from '@/services/companions';
 
 /**
  * Budget vu par l'identité affichée : le sien, celui du groupe (budgets PARTAGÉS seulement), la fourchette
@@ -16,16 +16,17 @@ import { t, type TKey } from '@/i18n';
 export function useTripBudget(ctx: TripContext) {
   const { tripId, trip, me } = ctx;
   const rows = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
+  // Tout le monde sauf les bébés.
+  const headcount = useParty(trip, me.id).spenders;
   return useMemo(() => {
     const mine = interestsOf(rows, tripId, me.id)?.budget ?? null;
     const group = groupBudget(rows, trip, me.id);
     const effective = effectiveBudget(mine, group);
     const days = tripDurationDays(trip.startDate, trip.endDate) || 1;
     const levels = budgetLevels(effective, trip.baseCurrency, days);
-    const headcount = tripHeadcount(trip);
     const team = teamEstimate(rows, trip, me.id, headcount);
     return { mine, group, effective, days, levels, headcount, team, currency: trip.baseCurrency };
-  }, [rows, trip, tripId, me.id]);
+  }, [rows, trip, tripId, me.id, headcount]);
 }
 
 export type TripBudgetView = ReturnType<typeof useTripBudget>;

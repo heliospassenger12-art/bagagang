@@ -9,7 +9,7 @@ import { formatDistance } from '@/domain/itinerary';
 import type { RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
 import { mustQuota, mustsLeft, swipeCenter, swipeDeck, swipeKey, swipePool, type SwipeAction } from '@/domain/swipe';
-import { eventPlaceKinds, FEW_IDEAS, featuredThemes, tripStyle } from '@/domain/themeGroups';
+import { eventPlaceKinds, featuredThemes, FEW_IDEAS, fittingEvents, fittingThemes, isWildStyle, tripStyle } from '@/domain/themeGroups';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
@@ -59,12 +59,12 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
   // « Voir aussi les autres idées » : tous les thèmes, même plus loin.
   const [wide, setWide] = useState(false);
   // « Événements » : stades, théâtres et cinémas entrent dans les cartes ; ce qui a une date vient après, à la fin.
-  const eventTastes = useEventTastes(tripId, me.id);
-  const kinds = eventPlaceKinds(eventTastes);
   // Rien de choisi : ce qui va avec ce genre de voyage (pas de musées pour un bivouac). « Voir aussi… » élargit.
   const style = tripStyle(trip);
-  const wild = style === 'trek' || style === 'bivouac';
-  const mine = data.myRow?.themes ?? [];
+  const wild = isWildStyle(style);
+  const eventTastes = fittingEvents(useEventTastes(tripId, me.id), style);
+  const kinds = eventPlaceKinds(eventTastes);
+  const mine = fittingThemes(data.myRow?.themes ?? [], style);
   const themes = mine.length + eventTastes.length > 0 ? mine : featuredThemes(style);
   // Seulement des envies à dates (concert, festival) : pas de cartes, on va droit à « Vos événements ».
   const datesOnly = mine.length === 0 && eventTastes.length > 0 && kinds.length === 0;

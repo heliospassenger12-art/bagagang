@@ -52,7 +52,9 @@ describe('modèles de listes', () => {
     const keys = CHECKLIST_TEMPLATES.map((template) => template.key);
     expect(new Set(keys).size).toBe(keys.length);
     for (const template of CHECKLIST_TEMPLATES) {
-      expect(template.items.length).toBeGreaterThan(5);
+      // Seule la valise d'un animal « autre » est vide : à vous de la remplir.
+      if (template.key === 'packing-other') expect(template.items).toEqual([]);
+      else expect(template.items.length).toBeGreaterThan(5);
       for (const item of template.items) {
         expect(CATEGORY_ORDER).toContain(item.category);
         expect(item.label.trim()).not.toBe('');

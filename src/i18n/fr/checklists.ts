@@ -51,6 +51,7 @@ export const checklists = {
     title: 'Nouvelle liste',
     templateSection: 'Partir d’un modèle',
     moreTemplates: { one: 'Voir {count} autre modèle', other: 'Voir les {count} autres modèles' },
+    otherPetTitle: 'Valise : {name}',
     blankTitle: 'Liste vide',
     blankDescription: 'Vos propres éléments.',
     recommended: 'Conseillé',
@@ -71,6 +72,10 @@ export const checklists = {
       child: { one: '{count} enfant', other: '{count} enfants' },
       dog: { one: '{count} chien', other: '{count} chiens' },
       cat: { one: '{count} chat', other: '{count} chats' },
+      teen: { one: '{count} ado', other: '{count} ados' },
+      rabbit: { one: '{count} lapin', other: '{count} lapins' },
+      rodent: { one: '{count} rongeur', other: '{count} rongeurs' },
+      bird: { one: '{count} oiseau', other: '{count} oiseaux' },
     },
     people: {
       one: '{count} personne',

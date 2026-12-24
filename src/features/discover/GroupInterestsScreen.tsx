@@ -6,6 +6,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { normalizeThemes } from '@/domain/interests';
 import { canView } from '@/domain/permissions';
 import { balancedPicks, rankPlaces } from '@/domain/places';
+import { kindFits, tripStyle } from '@/domain/themeGroups';
 import type { User } from '@/domain/types';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -51,11 +52,12 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
 
   // Proposition équilibrée calculée sur les seuls goûts PARTAGÉS (comme l'accord).
   const sharedProfiles = useMemo(() => profiles.filter((profile) => profile.shared), [profiles]);
+  const style = tripStyle(trip);
   const picks = useMemo(() => {
     if (sharedProfiles.filter((profile) => profile.themes.length > 0).length < 2) return [];
-    const ranked = rankPlaces(places, { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, 5) });
+    const ranked = rankPlaces(places.filter((place) => kindFits(place.kind, style)), { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, 5) });
     return balancedPicks(ranked, sharedProfiles, 4);
-  }, [places, sharedProfiles, center, radiusKm]);
+  }, [places, sharedProfiles, center, radiusKm, style]);
 
   return (
     <Screen scroll header={<ScreenHeader title={t('discover.group.title')} back />} testID="group-interests-screen">

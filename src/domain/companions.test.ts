@@ -8,21 +8,55 @@ import {
   MAX_COMPANIONS,
   NO_COMPANIONS,
   normalizeCompanions,
-  onlyCats,
+  partyOf,
   placeFacts,
+  hasGuestsToInvite,
+  MAX_ADULTS,
+  withoutDog,
   withCompanionCount,
 } from './companions';
 
-describe('« On voyage avec… » : bébés, enfants, chiens, chats', () => {
+describe('« Qui vient ? » : adultes, enfants, animaux', () => {
+  it('combien on est : on prend le plus grand nombre, jamais la somme des deux', () => {
+    const dit = (patch: object) => ({ ...NO_COMPANIONS, ...patch });
+    expect(partyOf(NO_COMPANIONS, 1)).toEqual({ adults: 1, kids: 0, total: 1, spenders: 1, minAdults: 1 });
+    // Trois personnes déjà nommées, rien de dit : trois adultes.
+    expect(partyOf(NO_COMPANIONS, 3)).toMatchObject({ adults: 3, total: 3 });
+    expect(partyOf(dit({ adult: 4 }), 2)).toMatchObject({ adults: 4, total: 4, minAdults: 2 });
+    // Un bébé compte dans le gang, pas dans le budget ; un animal dans aucun des deux.
+    expect(partyOf(dit({ adult: 2, baby: 1, child: 1, dog: 2 }), 1)).toMatchObject({ adults: 2, kids: 2, total: 4, spenders: 3 });
+    // Le gang a rejoint, ado compris : personne n'est compté deux fois.
+    expect(partyOf(dit({ adult: 2, teen: 1 }), 3)).toMatchObject({ adults: 2, total: 3 });
+    // Plus de monde que prévu : on ne contredit pas ceux qui sont là.
+    expect(partyOf(dit({ adult: 2 }), 5)).toMatchObject({ adults: 5, total: 5, spenders: 5 });
+  });
+
+  it('inviter à la fin : tant que des adultes manquent, jamais en solo', () => {
+    expect(hasGuestsToInvite(partyOf({ ...NO_COMPANIONS, adult: 3 }, 1), 1)).toBe(true);
+    expect(hasGuestsToInvite(partyOf({ ...NO_COMPANIONS, adult: 3 }, 3), 3)).toBe(false);
+    expect(hasGuestsToInvite(partyOf({ ...NO_COMPANIONS, dog: 1 }, 1), 1)).toBe(false);
+    // Un parent seul avec son enfant : personne à inviter.
+    expect(hasGuestsToInvite(partyOf({ ...NO_COMPANIONS, child: 1 }, 1), 1)).toBe(false);
+  });
+
+  it('« autre » animal : son nom est nettoyé, et part avec lui', () => {
+    const furet = normalizeCompanions({ other: 1, otherName: '  Essai   furet ' });
+    expect(furet.otherName).toBe('Essai furet');
+    expect(withCompanionCount(furet, 'dog', 1).otherName).toBe('Essai furet');
+    expect(withCompanionCount(furet, 'other', 0)).toEqual(NO_COMPANIONS);
+    expect(normalizeCompanions({ otherName: 'Essai' })).toEqual(NO_COMPANIONS);
+    expect(withCompanionCount(NO_COMPANIONS, 'adult', 999).adult).toBe(MAX_ADULTS);
+  });
+
   it('nombres nettoyés : entiers, de 0 à neuf, rien d’inconnu', () => {
-    expect(normalizeCompanions({ baby: 2, child: -1, dog: 40, cat: 1.7, dragon: 3 })).toEqual({ baby: 2, child: 0, dog: MAX_COMPANIONS, cat: 1 });
+    expect(normalizeCompanions({ baby: 2, child: -1, dog: 40, cat: 1.7, dragon: 3 })).toEqual({ ...NO_COMPANIONS, baby: 2, dog: MAX_COMPANIONS, cat: 1 });
     expect(normalizeCompanions({ baby: 'deux', child: Number.NaN })).toEqual(NO_COMPANIONS);
     expect(normalizeCompanions('baby')).toEqual(NO_COMPANIONS);
     expect(normalizeCompanions(undefined)).toEqual(NO_COMPANIONS);
   });
 
   it('ancienne version : une case cochée devient 1 ; « animal » reste à préciser, on ne devine pas', () => {
-    expect(normalizeCompanions(['child', 'baby', 'baby', 3])).toEqual({ baby: 1, child: 1, dog: 0, cat: 0 });
+    expect(normalizeCompanions(['child', 'baby', 'baby', 3])).toEqual({ ...NO_COMPANIONS, baby: 1, child: 1 });
     const old = normalizeCompanions(['pet']);
     expect(old).toEqual({ ...NO_COMPANIONS, unknownPet: true });
     expect(hasPet(old)).toBe(true);
@@ -41,8 +75,8 @@ describe('« On voyage avec… » : bébés, enfants, chiens, chats', () => {
     expect(companionFilters(NO_COMPANIONS)).toEqual([]);
     expect(companionFilters({ ...NO_COMPANIONS, cat: 1, baby: 2 })).toEqual(['baby', 'pet']);
     expect(companionFilters({ ...NO_COMPANIONS, dog: 1 })).toEqual(['pet']);
-    expect(onlyCats({ ...NO_COMPANIONS, cat: 1 })).toBe(true);
-    expect(onlyCats({ ...NO_COMPANIONS, cat: 1, dog: 1 })).toBe(false);
+    expect(withoutDog({ ...NO_COMPANIONS, cat: 1 })).toBe(true);
+    expect(withoutDog({ ...NO_COMPANIONS, cat: 1, dog: 1 })).toBe(false);
   });
 
   it('rangé par voyage ET par personne', () => {
@@ -77,8 +111,8 @@ describe('« On voyage avec… » : bébés, enfants, chiens, chats', () => {
     expect(matchesCompanion({ kind: 'beach', dogs: 'no' }, 'pet')).toBe(false);
     expect(matchesCompanion({ kind: 'cafe' }, 'pet')).toBe(false);
     // Un chat sans chien : pas de parc à chiens.
-    expect(matchesCompanion({ kind: 'dogPark' }, 'pet', { onlyCats: true })).toBe(false);
-    expect(matchesCompanion({ kind: 'park', dogs: 'yes' }, 'pet', { onlyCats: true })).toBe(true);
+    expect(matchesCompanion({ kind: 'dogPark' }, 'pet', { withoutDog: true })).toBe(false);
+    expect(matchesCompanion({ kind: 'park', dogs: 'yes' }, 'pet', { withoutDog: true })).toBe(true);
   });
 
   it('aires de jeux et parcs à chiens : seulement sous leur filtre', () => {

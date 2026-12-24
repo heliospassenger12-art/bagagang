@@ -6,7 +6,7 @@ import { useTripContext, type TripContext } from '@/data/hooks';
 import { templatesFor } from '@/domain/checklistTemplates';
 import { activitiesUsedBy, adaptTemplateItems, type PackingContext } from '@/domain/packingPlan';
 import type { ChecklistTemplate, TemplateCompanion } from '@/domain/checklistTemplates';
-import { COMPANIONS } from '@/domain/companions';
+import { KIDS, PETS, type CompanionCounts } from '@/domain/companions';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ChecklistKind } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -55,7 +55,9 @@ function packingReasons(context: PackingContext, template: ChecklistTemplate, co
     .map((activity) => t(`checklists.create.activities.${activity}`))
     .join(', ');
   const people = context.people > 1 ? tn('checklists.create.people', context.people) : '';
-  // Valise d'un bébé, d'un enfant, d'un chien ou d'un chat : leur nombre et la durée.
+  // Valise vide de l'animal « autre » : rien n'a été adapté.
+  if (template.companion === 'other') return '';
+  // Valise d'un enfant ou d'un animal : leur nombre et la durée.
   if (template.companion) {
     const who = template.companion === 'pet' ? '' : tn(`checklists.create.companions.${template.companion}`, count);
     return [who, context.nights === 0 ? t('checklists.create.dayTrip') : tn('checklists.create.nights', context.nights)].filter((part) => part.length > 0).join(' · ');
@@ -71,6 +73,11 @@ function packingReasons(context: PackingContext, template: ChecklistTemplate, co
   return parts.filter((part) => part.length > 0).join(' · ');
 }
 
+/** « Valise : furet » pour l'animal « autre » dont on connaît le nom ; sinon le titre du modèle. */
+function templateTitle(template: ChecklistTemplate, counts: CompanionCounts): string {
+  return template.companion === 'other' && counts.otherName ? t('checklists.create.otherPetTitle', { name: counts.otherName }) : template.title;
+}
+
 function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, members } = ctx;
   const theme = useTheme();
@@ -79,10 +86,10 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const packing = usePackingContext(ctx);
 
   const [kind, setKind] = useState<ChecklistKind>('packing');
-  // Bébés, enfants, chiens, chats (dit sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
+  // Enfants et animaux (dits sur ce téléphone) : leurs valises s'ajoutent aux modèles proposés.
   const counts = useCompanions(tripId, me.id);
   const companions = useMemo<TemplateCompanion[]>(
-    () => [...COMPANIONS.filter((one) => counts[one] > 0), ...(counts.unknownPet ? (['pet'] as const) : [])],
+    () => [...[...KIDS, ...PETS].filter((one) => counts[one] > 0), ...(counts.unknownPet ? (['pet'] as const) : [])],
     [counts],
   );
   const countOf = (template: ChecklistTemplate | undefined) => (template?.companion && template.companion !== 'pet' ? Math.max(1, counts[template.companion]) : 1);
@@ -91,9 +98,8 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const [pickedKey, setTemplateKey] = useState<TemplateChoice>(() => templatesFor('packing', trip.type)[0]?.key ?? null);
   // Une valise « bébé » choisie puis décochée dans « Avec vous » n'est plus proposée : on revient au premier modèle.
   const templateKey: TemplateChoice = pickedKey === null || templates.some((template) => template.key === pickedKey) ? pickedKey : (templates[0]?.key ?? null);
-  const [title, setTitle] = useState(() => templatesFor('packing', trip.type)[0]?.title ?? defaultBlankTitle('packing'));
-  // Tant que l'utilisateur n'a pas tapé son propre nom, le nom suit le modèle choisi.
-  const [titleEdited, setTitleEdited] = useState(false);
+  // Tant qu'on n'a pas tapé son propre nom (`null`), le nom suit le modèle choisi.
+  const [typedTitle, setTypedTitle] = useState<string | null>(null);
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [shareOpen, setShareOpen] = useState(false);
@@ -101,7 +107,12 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const [allShown, setAllShown] = useState(false);
 
   const titleFor = (nextKind: ChecklistKind, key: TemplateChoice): string =>
-    templatesFor(nextKind, trip.type, companions).find((template) => template.key === key)?.title ?? defaultBlankTitle(nextKind);
+    {
+    const template = templatesFor(nextKind, trip.type, companions).find((one) => one.key === key);
+    return template ? templateTitle(template, counts) : defaultBlankTitle(nextKind);
+  };
+
+  const title = typedTitle ?? titleFor(kind, templateKey);
 
   const changeKind = (next: ChecklistKind) => {
     if (next === kind) return;
@@ -109,16 +120,12 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     setKind(next);
     setAllShown(false);
     setTemplateKey(first);
-    if (!titleEdited) setTitle(titleFor(next, first));
   };
 
   const chooseTemplate = (key: TemplateChoice) => {
     haptics.selection();
     setTemplateKey(key);
-    if (!titleEdited) {
-      setTitle(titleFor(kind, key));
-      setTitleError(undefined);
-    }
+    if (typedTitle === null) setTitleError(undefined);
   };
 
   const submit = async () => {
@@ -249,7 +256,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
           testID="list-kind"
         />
 
-        {kind === 'packing' ? <CompanionCounters tripId={tripId} meId={me.id} testID="list-companions" /> : null}
+        {kind === 'packing' ? <CompanionCounters trip={trip} meId={me.id} titled testID="list-companions" /> : null}
 
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('checklists.create.templateSection')}</Text>
@@ -258,9 +265,9 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
               renderChoice(
                 template.key,
                 kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
-                template.title,
+                templateTitle(template, counts),
                 template.description,
-                adaptTemplateItems(template, packing, countOf(template)).length,
+                template.items.length > 0 ? adaptTemplateItems(template, packing, countOf(template)).length : null,
                 template === templates[0] && template.tripType !== null && template.tripType === trip.type,
               ),
             )}
@@ -306,8 +313,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
           placeholder={t('checklists.create.namePlaceholder')}
           value={title}
           onChangeText={(text) => {
-            setTitle(text);
-            setTitleEdited(true);
+            setTypedTitle(text);
             if (titleError) setTitleError(undefined);
           }}
           error={titleError}

@@ -29,6 +29,7 @@ import {
   type PlaceKind,
 } from './places';
 import { normalizeSports } from './sports';
+import type { Nearby } from './themeGroups';
 import type { InterestTheme, PlanEvent } from './types';
 
 /** Parties téléchargées autour du CENTRE d'une étape. */
@@ -528,6 +529,33 @@ export function areaPlaces(area: CatalogArea | undefined): Place[] {
   const outings = mergePlaces(mergePlaces(decodeRows(area.parts.visit?.rows), decodeRows(area.parts.fun?.rows)), decodeRows(area.parts.extra?.rows));
   return mergePlaces(outings, decodeRows(area.parts.eat?.rows));
 }
+
+/** « Autour du séjour » pour choisir des thèmes. Au-delà, seuls les parcs et les sensations fortes valent la route. */
+const NEARBY_KM = 15;
+const WORTH_THE_ROAD: readonly InterestTheme[] = ['thrills', 'funParks'];
+
+/**
+ * Ce qui existe vraiment autour des étapes. `null` tant qu'une partie manque ou n'est arrivée qu'à moitié : on ne
+ * retire pas un thème sur une réponse incomplète. La neige n'est jugée que si on l'a demandée.
+ */
+export function nearbyFromCatalog(state: CatalogState, targets: readonly CatalogTarget[]): Nearby | null {
+  if (targets.length === 0) return null;
+  const themes = new Set<InterestTheme>();
+  const kinds = new Set<PlaceKind>();
+  for (const target of targets) {
+    const area = state.areas[catalogKey(target.center)];
+    if (!area || NEARBY_PARTS.some((part) => !area.parts[part] || area.parts[part]?.partial)) return null;
+    if (!area.parts.fun?.snow) themes.add('snow');
+    for (const place of [...areaPlaces(area), ...decodeRows(area.parts.sport?.rows)]) {
+      const near = haversineMeters(area.center, place) <= NEARBY_KM * 1000;
+      if (near) kinds.add(place.kind);
+      for (const theme of place.themes) if (near || WORTH_THE_ROAD.includes(theme)) themes.add(theme);
+    }
+  }
+  return { themes, kinds };
+}
+
+const NEARBY_PARTS: readonly CatalogPart[] = ['visit', 'eat', 'fun', 'sport', 'extra'];
 
 export interface Venue {
   place: Place;

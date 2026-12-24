@@ -42,7 +42,6 @@ function StartSteps({ ctx }: { ctx: TripContext }) {
   const params = useLocalSearchParams<{ step?: string }>();
   const step: Step = params.step === 'where' || params.step === 'budget' ? params.step : 'who';
   const show = (next: Step) => router.setParams({ step: next });
-  const [invited, setInvited] = useState(false);
   const [solo, setSolo] = useState(false);
   const [launching, setLaunching] = useState(false);
   const reduced = useReducedMotion();
@@ -68,8 +67,6 @@ function StartSteps({ ctx }: { ctx: TripContext }) {
     <WhoStep
       ctx={ctx}
       caption={caption}
-      invited={invited}
-      onInvited={() => setInvited(true)}
       onBack={() => show('where')}
       onNext={(alone) => {
         setSolo(alone);

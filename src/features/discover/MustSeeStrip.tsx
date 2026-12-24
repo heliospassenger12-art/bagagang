@@ -4,6 +4,7 @@ import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { rankPlaces, type RankedPlace } from '@/domain/places';
+import { kindFits, tripStyle } from '@/domain/themeGroups';
 import { t } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
 import { Button, PressableScale, Text, elevation, useTheme } from '@/ui';
@@ -24,12 +25,13 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
   const data = useDiscoverData(ctx);
+  const style = tripStyle(ctx.trip);
   const picks = useMemo(
     () =>
-      rankPlaces(data.places, { profiles: data.profiles })
+      rankPlaces(data.places.filter((place) => kindFits(place.kind, style)), { profiles: data.profiles })
         .filter((entry) => !!knownPlacePhoto(entry.place))
         .slice(0, MUST_SEE_COUNT),
-    [data.places, data.profiles],
+    [data.places, data.profiles, style],
   );
   if (picks.length === 0) return null;
   return (

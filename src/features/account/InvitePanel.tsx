@@ -12,17 +12,14 @@ import { useNameGate } from './useNameGate';
 
 export interface InvitePanelProps {
   ctx: TripContext;
-  /** Création du voyage : l'écran a déjà son bouton principal, ceux d'ici restent discrets. */
-  quiet?: boolean;
-  onCreated?: () => void;
 }
 
 /**
  * Le code et le lien d'invitation d'un voyage : « Créer le lien », puis « Partager » ou « Copier ».
- * Utilisé par l'écran « Inviter » et par l'étape « Qui vient ? » du premier voyage.
+ * Utilisé par l'écran « Inviter ».
  * Suppose un compte connecté au nom de `ctx.me` et un voyage sans voyageur simulé.
  */
-export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps) {
+export function InvitePanel({ ctx }: InvitePanelProps) {
   const { trip, me, tripId } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
@@ -34,7 +31,6 @@ export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps)
     setBusy(true);
     try {
       setCode(await createInvite(tripId, me.id));
-      onCreated?.();
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
@@ -76,7 +72,7 @@ export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps)
               </Text>
             </View>
           </Card>
-          <Button title={t('account.invite.share')} icon="share-outline" variant={quiet ? 'tonal' : 'primary'} onPress={() => void share()} fullWidth testID="invite-share" />
+          <Button title={t('account.invite.share')} icon="share-outline" onPress={() => void share()} fullWidth testID="invite-share" />
           <Button
             title={t('account.invite.copy')}
             icon="copy-outline"
@@ -90,7 +86,6 @@ export function InvitePanel({ ctx, quiet = false, onCreated }: InvitePanelProps)
         <Button
           title={t('account.invite.create')}
           icon="link-outline"
-          variant={quiet ? 'secondary' : 'primary'}
           onPress={() => withName(() => void make())}
           loading={busy}
           fullWidth

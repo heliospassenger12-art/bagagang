@@ -91,6 +91,8 @@ export const DESTINATIONS: readonly Destination[] = [
   city('nantes', 'Nantes', 'FR'),
   city('lille', 'Lille', 'FR'),
   city('strasbourg', 'Strasbourg', 'FR'),
+  city('brest', 'Brest', 'FR'),
+  city('perpignan', 'Perpignan', 'FR'),
   city('mulhouse', 'Mulhouse', 'FR'),
   city('ajaccio', 'Ajaccio', 'FR'),
   city('bastia', 'Bastia', 'FR'),

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { themeLayout, type EventTaste, type ThemeGroupKey, type ThemeSection, type TripStyle } from '@/domain/themeGroups';
+import { themeLayout, type EventTaste, type ThemeGroupKey, type Nearby, type ThemeSection, type TripStyle } from '@/domain/themeGroups';
 import type { InterestTheme } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { a11yState, Badge, Card, Icon, PressableScale, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
@@ -40,8 +40,10 @@ export interface ThemePickerProps {
   onToggle: (theme: InterestTheme) => void;
   /** « Événements » (match, concert…) : propres à un voyage, gardés sur le téléphone. Absent : catégorie masquée. */
   events?: { chosen: readonly EventTaste[]; onToggle: (taste: EventTaste) => void };
-  /** Genre du voyage : ce qui lui va est déplié, le reste rangé sous « Autres envies ». */
+  /** Genre du voyage : ce qui lui va est déplié, le reste rangé sous « Autres envies » (absent en pleine nature). */
   style?: TripStyle;
+  /** Ce qu'il y a vraiment autour du séjour (`null` : pas encore su). */
+  nearby?: Nearby | null;
   testID?: string;
 }
 
@@ -49,7 +51,7 @@ export interface ThemePickerProps {
  * Thèmes rangés par catégories à déplier. Fermée, une catégorie dit ce qu'on y a choisi (ou ce qu'on y trouve).
  * Ce qui va avec le voyage est ouvert ; si l'on a déjà choisi, tout est fermé : on relit d'un coup d'œil.
  */
-export function ThemePicker({ themes, onToggle, events, style = 'any', testID = 'theme-picker' }: ThemePickerProps) {
+export function ThemePicker({ themes, onToggle, events, style = 'any', nearby = null, testID = 'theme-picker' }: ThemePickerProps) {
   const { spacing } = useTheme();
   const toGroup = (section: ThemeSection): Group => ({
     key: section.key,
@@ -72,7 +74,7 @@ export function ThemePicker({ themes, onToggle, events, style = 'any', testID = 
       })),
     ],
   });
-  const layout = themeLayout(style);
+  const layout = themeLayout(style, { nearby, chosen: [...themes, ...(events?.chosen ?? [])] });
   const featured = layout.featured.map(toGroup).filter((group) => group.options.length > 0);
   const others = layout.others.map(toGroup).filter((group) => group.options.length > 0);
 
@@ -100,6 +102,7 @@ export function ThemePicker({ themes, onToggle, events, style = 'any', testID = 
   return (
     <View style={{ gap: spacing.sm }} testID={testID}>
       {featured.map((group) => card(group, 'featured'))}
+      {others.length === 0 ? null : (
       <PressableScale
         onPress={() => toggle('others')}
         scaleTo={0.99}
@@ -121,6 +124,7 @@ export function ThemePicker({ themes, onToggle, events, style = 'any', testID = 
         {othersChosen.length > 0 ? <Badge text={String(othersChosen.length)} tone="primary" style={styles.badge} /> : null}
         <Icon name={othersOpen ? 'chevron-up' : 'chevron-down'} size={20} tone="tertiary" />
       </PressableScale>
+      )}
       {othersOpen ? others.map((group) => card(group, 'others')) : null}
     </View>
   );

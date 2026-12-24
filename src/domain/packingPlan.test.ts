@@ -143,11 +143,20 @@ describe('road trip', () => {
   });
 });
 
-describe('valises « Bébé », « Enfant », « Chien », « Chat »', () => {
+const COMPANION_KEYS = ['baby', 'child', 'teen', 'dog', 'cat', 'rabbit', 'rodent', 'bird', 'pet'].map((one) => `packing-${one}`);
+
+describe('valises des enfants et des animaux', () => {
+  it('« autre » animal : une valise vide, à compléter, jamais proposée d’office', () => {
+    const other = getTemplate('packing-other')!;
+    expect(adaptTemplateItems(other, null)).toEqual([]);
+    expect(keys()).not.toContain('packing-other');
+    expect(keys(['other'])).toContain('packing-other');
+  });
+
   const keys = (companions?: Parameters<typeof templatesFor>[2]) => templatesFor('packing', 'beach', companions).map((template) => template.key);
 
   it('proposées seulement à qui a dit voyager avec eux, juste après le modèle conseillé', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) expect(keys()).not.toContain(key);
+    for (const key of COMPANION_KEYS) expect(keys()).not.toContain(key);
     expect(keys(['baby'])).toContain('packing-baby');
     expect(keys(['baby'])).not.toContain('packing-child');
     expect(keys(['baby', 'child', 'dog', 'cat']).slice(0, 5)).toEqual(['packing-beach', 'packing-baby', 'packing-child', 'packing-dog', 'packing-cat']);
@@ -156,7 +165,7 @@ describe('valises « Bébé », « Enfant », « Chien », « Chat »', () => {
   });
 
   it('listes courtes, distinctes, dans les catégories existantes (aucune nouvelle catégorie en base)', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) {
+    for (const key of COMPANION_KEYS) {
       const template = getTemplate(key)!;
       expect(template.items.length).toBeGreaterThanOrEqual(8);
       expect(template.items.length).toBeLessThanOrEqual(14);
@@ -167,7 +176,7 @@ describe('valises « Bébé », « Enfant », « Chien », « Chat »', () => {
   });
 
   it('papiers : rien n’est affirmé, tout est « à vérifier »', () => {
-    for (const key of ['packing-baby', 'packing-child', 'packing-dog', 'packing-cat', 'packing-pet']) {
+    for (const key of COMPANION_KEYS) {
       const papers = getTemplate(key)!.items.filter((item) => item.category === 'documents').map((item) => item.label);
       expect(papers.some((label) => /à vérifier selon le pays/.test(label))).toBe(true);
       // Aucune règle écrite (obligatoire, âge, délai…).

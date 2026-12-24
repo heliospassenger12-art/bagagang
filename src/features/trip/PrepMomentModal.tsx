@@ -21,6 +21,8 @@ export interface PrepMomentModalProps {
   when: string;
   onClose: () => void;
   onNext: (step: PrepStep) => void;
+  /** Tout est prêt et il reste des gens à inviter : c'est le bouton principal. */
+  onInvite?: () => void;
 }
 
 /**
@@ -36,7 +38,7 @@ export function PrepMomentModal(props: PrepMomentModalProps) {
   );
 }
 
-function MomentContent({ moment, progress, counts, when, onClose, onNext }: PrepMomentModalProps) {
+function MomentContent({ moment, progress, counts, when, onClose, onNext, onInvite }: PrepMomentModalProps) {
   const { colors, spacing } = useTheme();
   const insets = useSafeInsets();
   const { width, height } = useWindowDimensions();
@@ -61,6 +63,7 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext }: Prep
         ? t(`trip.prep.steps.${fresh[0]}.done`)
         : t('trip.prep.recapTitle');
   const next = progress.current;
+  const inviting = !next && onInvite !== undefined;
 
   return (
     <View style={styles.root} testID={ready ? 'prep-ready' : 'prep-moment'} accessibilityViewIsModal>
@@ -84,17 +87,17 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext }: Prep
       </ScrollView>
       <View style={{ paddingHorizontal: spacing.lg, paddingBottom: Math.max(insets.bottom, spacing.lg), gap: spacing.xs }}>
         <Button
-          title={next ? t(`trip.prep.steps.${next}.next`) : t('trip.prep.seeTrip')}
+          title={next ? t(`trip.prep.steps.${next}.next`) : t(inviting ? 'trip.prep.invite' : 'trip.prep.seeTrip')}
           variant="accent"
           size="lg"
           fullWidth
-          onPress={() => (next ? onNext(next) : onClose())}
-          testID={next ? 'prep-moment-next' : 'prep-moment-done'}
+          onPress={() => (next ? onNext(next) : onInvite ? onInvite() : onClose())}
+          testID={next ? 'prep-moment-next' : inviting ? 'prep-moment-invite' : 'prep-moment-done'}
         />
-        {next ? (
+        {next || inviting ? (
           <PressableScale onPress={onClose} accessibilityRole="button" style={styles.later} testID="prep-moment-later">
             <Text variant="headline" style={{ color: colors.onMedia }}>
-              {t('trip.prep.later')}
+              {t(next ? 'trip.prep.later' : 'trip.prep.seeTrip')}
             </Text>
           </PressableScale>
         ) : null}

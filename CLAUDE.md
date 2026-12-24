@@ -222,10 +222,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   des repas dans « Organiser ». Logement : simple repère « ≈ X la nuit » (l'app ne liste pas de logements). Événements
   non filtrés (Ticketmaster ne donne pas de prix). Tous les repères sont des estimations BagaGang marquées « ≈ ».
 - Personnes prévues (`Trip.plannedGuests`, `src/domain/plannedGuests.ts`, `setPlannedGuests`, `PlannedGuestsCard`,
-  écran Inviter ; dans « Qui vient ? », `WhoStep`) : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
+  écran Inviter et « Modifier le voyage ») : prénoms ou surnoms donnés par le CRÉATEUR seul (`forbidden` sinon ; en base,
   déclencheur `trip_planned_guests_by_creator` qui garde l'ancienne liste). En rejoignant, on peut dire « C'est moi »
   (`join_trip(code, guest_id)`) : le nom sort de la liste, chacun garde le prénom de SON compte. Nombre de personnes du
-  voyage = participants + personnes prévues (`tripHeadcount`), utilisé par la valise et le budget du groupe.
+  voyage = `useParty` / `partyOf` : le plus grand des participants + personnes prévues (`tripHeadcount`) et de ce qui est
+  dit dans « Qui vient ? », jamais la somme (personne compté deux fois) ; valise et budget du groupe (sans les bébés).
   Budget estimé du voyage (`teamEstimate`, `TeamEstimateCard`, Dépenses › « Voyage » et « Mes goûts ») : budgets
   PARTAGÉS (plus le sien, même privé, vu par soi seul) ; les autres comptent à la moyenne ; sur place, hors trajet, « ≈ ».
 - Valise sur mesure (`src/domain/packingPlan.ts`, `usePackingContext`, `createChecklist({ packing })`) : le modèle
@@ -363,7 +364,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **Thèmes rangés et adaptés au voyage** (23/12) : `src/domain/themeGroups.ts` range les goûts en sept catégories
   repliables (`ThemePicker`) et met devant celles du style du voyage (`tripStyle`, déduit du type et du nom ; « Pour votre
-  bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est interdit ni coché d'avance. Les
+  bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est coché d'avance. En pleine nature (`isWildStyle` : rando, bivouac), AUCUNE
+  sortie en ville nulle part (`kindFits`, `fittingThemes`, pas d'« Autres envies ») : thèmes, « Ça vous tente ? », Activités ;
+  un goût de la fiche reste gardé, pas appliqué. Partout, un thème sans aucun lieu à 15 km du séjour n'est pas proposé
+  (`nearbyFromCatalog`, `useNearby`), seulement quand le catalogue est arrivé EN ENTIER ; en ville, une carte presque vide
+  n'est pas crue (`trustsNearby`). Un choix déjà coché reste visible. Les
   sous-catégories d'« Événements » (matchs, concerts, festivals, spectacles, cinéma) restent sur le téléphone
   (`session.eventTastesByKey`) : la base ne connaît que `themes`. Ne pas en ajouter sans vraie source (avant-premières,
   expositions temporaires, salons : écartés). Moins de cinq vraies idées (`FEW_IDEAS`) : on le dit et on propose le
@@ -372,12 +377,14 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   ÉTIQUETTES seulement (`THRILL_THEMES`, `PISTE_KINDS`, `KID_TAGS` dans `src/domain/places.ts`), goût `thrills`
   (25 km, `THRILL_RADIUS_KM`) ; le polaire enrichit le groupe neige (`snow`, demandé seulement pour un séjour au ski,
   une station ou le filtre). Aucune règle connue (âge, poids, prix) : `needsOnSiteCheck` → « à vérifier sur place ».
-  Catalogue du séjour : partie `extra`. « Avec vous » (`src/domain/companions.ts`, `CompanionCounters`,
-  `session.companionsByKey`) = des NOMBRES (0 à 9) de bébés, d'enfants, de chiens, de chats (jamais d'autre animal), SUR LE
-  TÉLÉPHONE seulement. Ancienne case cochée = 1 ; ancien « animal » = `unknownPet` : on demande « chien ou chat ? », sans
-  deviner. Valises « bébé », « enfant », « chien », « chat » (modèles `companion`, catégories existantes :
-  `checklist_category` est un type fermé en base) : seules les lignes `each` se multiplient par le nombre (pas le carnet de
-  santé, la litière…). Pastilles « Avec un bébé / un enfant / un
+  Catalogue du séjour : partie `extra`.
+  « Qui vient ? » (`src/domain/companions.ts`, `CompanionCounters`, `session.companionsByKey`) : trois lignes toujours
+  affichées, Adultes (− et +), Enfants et Animaux (« + » déplie). Enfants : bébé (2 ans au plus), enfant (11), adolescent
+  (17) : `KID_MAX_AGE`, nos repères, pas ceux des lieux. Animaux : chien, chat, lapin, petit rongeur, oiseau, « autre » (nom
+  écrit par l'utilisateur). Des NOMBRES, SUR LE TÉLÉPHONE seulement. Ancienne case cochée = 1 ; ancien « animal » =
+  `unknownPet` : on demande lequel, sans deviner. Une valise par sorte (modèles `companion`, catégories existantes :
+  `checklist_category` est un type fermé en base) ; `packing-other` est VIDE exprès, à compléter ; aucun conseil de soin. Seules
+  les lignes `each` se multiplient par le nombre. Pastilles « Avec un bébé / un enfant / un
   animal » (genres choisis par la rédaction, jamais « adapté à »), vétérinaires et animaleries dans « Sur place ».
   Seuls faits affichés : `changing_table=yes` et `dog=yes|no|leashed`. Écartés faute d'étiquette sûre : rafting,
   canyoning, motoneige, pêche sur glace, aurores, fermes pédagogiques.
@@ -558,7 +565,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
 - Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
-  Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Avec vous » et
+  Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Qui vient ? » et
   « Liste vide » ; les autres se déplient.
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
@@ -569,7 +576,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'ordre choisi par le propriétaire (gang, valises, billets, logement, envies, programme ; ne pas le changer), l'avion
   sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
   Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
-  le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes. Valises : tout coché. Billets : un billet de
+  le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
+  l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
   TRANSPORT, ou un trajet avec sa référence. Logement : un lieu, un point sur la carte ET une date de fin. Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
@@ -662,8 +670,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   voyage », seul usage de `TripForm` ; dates : UN calendrier pour les deux, `TripDatesCard` +
   `TripDatesSheet`, règles dans `dateRange.ts`, aussi dans « Modifier le voyage » : il reste ouvert entre le départ et le
   retour, qui est au plus tôt le lendemain ; fermé après un seul toucher, le retour est le LENDEMAIN) ; le voyage est CRÉÉ ici, puis `/trip/<id>/start?step=who|budget|where` (`TripStartScreen`) :
-  2 « Qui vient ? » (`WhoStep` : on part seul par défaut, chaque personne ajoutée devient un voyageur dessiné,
-  `TravelersStage`, puis « Avec vous ») ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
+  2 « Qui vient ? » (`WhoStep` : adultes, enfants, animaux ; chacun est dessiné, `TravelersStage` ; aucune invitation ici) ; 3 « Quel budget ? » (`BudgetStep`). Tout est enregistré au fur et à mesure : le
   chevron revient en arrière sans rien perdre (`where` = la question 1 remplie, elle modifie le voyage). « Je pars en solo »
   règle l'étape Gang du fil ; « Passer » la laisse à faire. Fin : LA VALISE (`TripLaunch`, « Lisbonne, c'est lancé ! »),
   une fois par voyage (= pas encore de `prepByKey`), jamais avec « Réduire les animations » ; ce qui est déjà fait s'y colle

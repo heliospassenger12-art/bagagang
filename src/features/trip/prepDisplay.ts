@@ -33,7 +33,7 @@ export function prepActionPath(step: PrepStep, tripId: ID): string {
   const base = `/trip/${tripId}`;
   switch (step) {
     case 'gang':
-      return `${base}/invite`;
+      return `${base}/who`;
     case 'wishes':
       return themesPath(tripId);
     case 'program':
@@ -74,7 +74,7 @@ export function prepDonePath(step: PrepStep, tripId: ID): string {
   const base = `/trip/${tripId}`;
   switch (step) {
     case 'gang':
-      return `${base}/invite`;
+      return `${base}/who`;
     case 'wishes':
       return `${base}/wishes?show=mine`;
     case 'program':

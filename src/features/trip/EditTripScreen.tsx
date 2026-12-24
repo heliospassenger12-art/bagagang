@@ -121,7 +121,7 @@ export function EditTripScreen() {
       creatorName={context.usersById[trip.createdBy]?.name}
       bottom={
         <>
-          <CompanionCounters tripId={trip.id} meId={me.id} testID="edit-companions" />
+          <CompanionCounters trip={trip} meId={me.id} titled testID="edit-companions" />
           {me.id === trip.createdBy ? (
             <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
           ) : null}

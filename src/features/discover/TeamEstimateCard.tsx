@@ -9,7 +9,7 @@ import { Button, Card, Icon, InfoButton, Text, useTheme } from '@/ui';
 import { useTripBudget } from './useTripBudget';
 
 /**
- * « Budget estimé du voyage » pour TOUT le groupe : participants + personnes prévues, chacun compté
+ * « Budget estimé du voyage » pour TOUT le groupe (« Qui vient ? », sans les bébés), chacun compté
  * avec son budget s'il est connu, sinon la moyenne des budgets connus (`teamEstimate`). Estimation
  * marquée « ≈ », sur place et hors trajet ; elle ne s'affiche que chez la personne qui la regarde.
  */
@@ -67,7 +67,7 @@ export function TeamEstimateCard({ ctx, budgetLink = true }: { ctx: TripContext;
               variant="tonal"
               size="sm"
               icon="person-add-outline"
-              onPress={() => router.push(`/trip/${ctx.tripId}/invite`)}
+              onPress={() => router.push(`/trip/${ctx.tripId}/who`)}
               accessibilityLabel={`${t('budget.team.addPeople')} (${tn('trip.planned.total', headcount)})`}
               testID="team-estimate-people"
             />

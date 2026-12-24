@@ -28,6 +28,12 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
     expect(prepProgress(NONE, []).settled).toBe(0);
   });
 
+  it('gang : le nombre dit dans « Qui vient ? » suffit, sans inviter personne', () => {
+    expect(prepCounts(input({ people: 4 })).gang).toBe(4);
+    expect(look({ people: 2 }).gang).toBe('done');
+    expect(prepCounts(input({ people: 1, trip: { ...trip, memberIds: [ME, LEA] } })).gang).toBe(2);
+  });
+
   it('gang : deux participants, ou une personne prévue', () => {
     expect(prepProgress(prepCounts(input({ trip: { ...trip, memberIds: [ME, LEA] } })), []).states.gang).toBe('done');
     const planned = { ...trip, plannedGuests: [{ id: 'essai-1', name: 'Essai Zoé' }] };
