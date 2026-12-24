@@ -69,6 +69,7 @@ Les programmes s'annoncent à Wikipédia sous un nom générique (`catalog-build
 
 ## Avancement
 
+- Lyon et Strasbourg, relevé APPROFONDI (24 décembre 2026, pour deux testeurs) : 129 et 94 lieux au lieu de 25 et 15. Dans `top100.json` : `"deep": true` (cinq fois plus de pages lues, quarante mots de titre en plus), `minLangs` 2, `perCity` 150, `capScale` 4 (plafonds par genre multipliés). Relus à la main dans `gen.py` : `FORCED_KINDS` (Vieux Lyon, Fourvière, Hôtel-Dieu, place des Terreaux, Grande Île, Neustadt, maison Kammerzell, Parlement européen…), `DISTINCT` (faux doublons : Palais Rohan et ses musées, tour métallique de Fourvière…), `KEEP_ANYWAY` (lieu à visiter que peu de langues décrivent : Maison des Canuts, place du Marché-Gayot…), `REJECTED_NAMES` (tours de bureaux, voies, lieux disparus, un restaurant, un attentat pris pour un marché). `DEST_ONLY=lyon,strasbourg` ne relève que ces villes. Limite : un lieu sans coordonnées sur son article n'est pas trouvé (l'Opéra de Lyon, le théâtre des Célestins).
 - Lot 1 (Paris, Londres, Rome, Barcelone, Madrid, Amsterdam, Istanbul, Milan, Berlin, Vienne) : fait le 21 décembre 2026.
 - Toscane (Florence, Pise, Sienne, Lucques, San Gimignano, Arezzo, Volterra, Cortone, Val d’Orcia, Montepulciano, Chianti,
   Pistoia, Prato, Livourne, Versilia, île d’Elbe, Maremme, Massa et Carrare, plus « Toscane » qui réunit le tout) : fait le 22 décembre 2026.

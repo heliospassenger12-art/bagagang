@@ -1976,25 +1976,37 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q5270', 'Tour Part-Dieu', 'monument', ['monuments', 'history', 'photo'], 45.76111, 4.85361, 2, 'La tour Part-Dieu ou tour Part-Dieu LCL (anciennement tour du Crédit lyonnais), surnommée le Crayon, est un gratte-ciel de bureaux situé dans le quartier d\'affaires de la Part-Dieu à Lyon, en France. Œuvre du cabinet américain Araldo Cossutta & Associates,…', 'Tour Part-Dieu (2022).jpg', 'Tour Part-Dieu'),
         // prettier-ignore
-        p('Q8647', 'Tour Incity', 'monument', ['monuments', 'history', 'photo'], 45.7633, 4.85093, 2, 'La tour Incity, surnommée la Gomme, est un gratte-ciel de bureaux situé dans le quartier de la Part-Dieu à Lyon (France).', 'Tour Incity-2022.jpg', 'Tour Incity'),
-        // prettier-ignore
-        p('Q8530', 'Tour Oxygène', 'monument', ['monuments', 'history', 'photo'], 45.76209, 4.85684, 2, 'La tour Oxygène est un gratte-ciel de 28 étages et de 115 m de haut, dans le quartier de la Part-Dieu à Lyon (France). Elle fait partie intégrante du projet Oxygène qui comprend également un centre commercial, le « cours Oxygène ».', 'Tour Oxygène (Lyon, 2026).jpg', 'Tour Oxygène'),
+        p('Q8399', 'Vieux Lyon', 'neighborhood', ['photo', 'shopping'], 45.76234, 4.82657, 2, 'Le Vieux Lyon est un quartier situé dans la ville de Lyon, le long de la rive droite de la Saône, au bas de la colline de Fourvière. Il est considéré comme le quartier médiéval et Renaissance de la ville.', 'Vieuxlyon saintjean toits.jpg', 'Vieux Lyon'),
         // prettier-ignore
         p('Q8656', 'Croix-Rousse', 'viewpoint', ['viewpoints', 'photo'], 45.77944, 4.8275, 2, 'La Croix-Rousse est une ancienne commune française, actuel quartier important de Lyon (département du Rhône) célèbre pour avoir été autrefois celui des canuts.', 'Croix-Rousse vue de Fourvière.jpg', 'Croix-Rousse (Lyon)'),
         // prettier-ignore
         p('Q614', 'Place Bellecour', 'monument', ['monuments', 'history', 'photo'], 45.75784, 4.83218, 2, 'La place Bellecour est une place du 2e arrondissement de Lyon, en France. Élément majeur de la ville, sa superficie de 62 400 m2 en fait sa plus grande place, mais aussi la cinquième plus grande du pays.', 'Place Bellecour (Lyon, 2024, version recentrée 2).jpg', 'Place Bellecour'),
         // prettier-ignore
+        p('Q764519', 'Fourvière', 'viewpoint', ['viewpoints', 'photo'], 45.76255, 4.82173, 2, 'Fourvière est la colline qui domine le centre de Lyon à l\'ouest en rive droite de la Saône, et le quartier central de cette colline, dans le 5e arrondissement de la ville.', 'France-003038 - Basilica of Notre-Dame de Fourvière (15939822990).jpg', 'Fourvière'),
+        // prettier-ignore
+        p('Q516', 'Hôtel de ville de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.76778, 4.835, 2, 'L\'hôtel de ville de Lyon se situe dans le 1er arrondissement de Lyon, au no 1 place de la Comédie, où il fait face à l\'Opéra, anciennement le Grand Théâtre, du « siècle des Lumières ». Il est construit au XVIIe siècle, dans le quartier des Terreaux.', '01 Hôtel de ville de Lyon - Façade ouest-Edit.jpg', 'Hôtel de ville de Lyon'),
+        // prettier-ignore
         p('Q3991', 'Parc de la Tête-d\'Or', 'park', ['nature', 'family'], 45.7806, 4.85417, 2, 'Le parc de la Tête-d\'Or est un parc urbain public situé à Lyon, l\'un des plus grands de France. Œuvre des frères Denis et Eugène Bühler, le parc est ouvert dès 1857 alors que les travaux ne sont pas achevés.', 'Parc de la Tête d\'Or Vue sur le lac7.jpg', 'Parc de la Tête-d\'Or'),
         // prettier-ignore
         p('Q3124', 'Amphithéâtre des Trois Gaules', 'monument', ['monuments', 'history', 'photo'], 45.77056, 4.83056, 2, 'L\'amphithéâtre des Trois Gaules de Lugdunum (l\'actuelle ville de Lyon) est un élément du sanctuaire fédéral des Trois Gaules dédié au culte de Rome et d\'Auguste célébré par les soixante nations gauloises réunies à Lugdunum.', 'Amphithéâtre des Trois Gaules Lyon.jpg', 'Amphithéâtre des Trois Gaules'),
         // prettier-ignore
+        p('Q8291', 'Presqu\'île', 'neighborhood', ['photo', 'shopping'], 45.75784, 4.83218, 2, 'La Presqu\'île est une partie de la ville française de Lyon qui s\'étend sur ses 1er et 2e arrondissements. Elle est classée au patrimoine mondial de l\'UNESCO depuis 1999. Géographiquement, la Presqu\'île constitue la partie centrale de la ville de Lyon.', 'Lyon presquile P1190151.jpg', 'Presqu\'île (Lyon)'),
+        // prettier-ignore
         p('Q1510', 'Théâtre antique de Lyon', 'monument', ['localCulture', 'monuments'], 45.75972, 4.81972, 2, 'Le théâtre antique de Lugdunum est un des principaux monuments romains visibles à Lyon. Il est adossé à la colline de Fourvière, en dessous de son sommet, ce qui le plaçait près du centre de la colonie romaine.', 'Lyon - Lugdunum - Théatre Romain.jpg', 'Théâtre antique de Lyon'),
+        // prettier-ignore
+        p('Q625', 'Tour métallique de Fourvière', 'monument', ['monuments', 'history', 'photo'], 45.76388, 4.82234, 2, 'La tour métallique de Fourvière est une tour située dans le 5e arrondissement de la ville française de Lyon, à proximité immédiate au nord de la basilique Notre-Dame de Fourvière.', 'Tour métallique (Lyon, 2026, 2).jpg', 'Tour métallique de Fourvière'),
+        // prettier-ignore
+        p('Q1506', 'Place des Terreaux', 'monument', ['monuments', 'history', 'photo'], 45.76748, 4.83349, 2, 'La place des Terreaux est une place située dans le 1er arrondissement de Lyon, en France.', 'Place des Terreaux (Lyon, 2025).jpg', 'Place des Terreaux'),
         // prettier-ignore
         p('Q9466', 'Grande mosquée de Lyon', 'church', ['monuments', 'history'], 45.73679, 4.89024, 2, 'La grande mosquée de Lyon est un édifice religieux musulman, situé à Lyon, en France. Né de la volonté des édiles tant religieux que civils à la fin des années 1970, ce lieu de culte connaît une genèse mouvementée.', 'Lyon 8e - Grande mosquée de Lyon - Atrium.jpg', 'Grande mosquée de Lyon'),
         // prettier-ignore
         p('Q7902722', 'Mosquée Othmane de Villeurbanne', 'church', ['monuments', 'history'], 45.77904, 4.88926, 2, 'La mosquée Othmane est un édifice religieux musulman situé à Villeurbanne, en France.', null, 'Mosquée Othmane de Villeurbanne'),
         // prettier-ignore
+        p('Q3067', 'Aqueduc du Gier', 'monument', ['monuments', 'history', 'photo'], 45.72142, 4.76018, 2, 'L’aqueduc du Gier est un des aqueducs antiques de Lyon desservant la ville antique de Lugdunum. Avec ses 85 km il est le plus long des quatre aqueducs ayant alimenté la ville en eau, et celui dont les structures sont le mieux conservées.', 'Aqueduc du Gier - Chaponost - Arches après rénovation 2009-2010.JPG', 'Aqueduc du Gier'),
+        // prettier-ignore
         p('Q3246', 'Basilique Saint-Martin d\'Ainay', 'church', ['monuments', 'history'], 45.75371, 4.82726, 2, 'La basilique Saint-Martin d\'Ainay est une ancienne église abbatiale de style roman (XIIe siècle) située dans le quartier d\'Ainay, sur la presqu\'île de Lyon. Elle est élevée au rang de basilique mineure en 1905.', 'Basilique.Saint.Martin.d.Ainay.JPG', 'Basilique Saint-Martin d\'Ainay'),
+        // prettier-ignore
+        p('Q10144', 'Fontaine Bartholdi', 'monument', ['monuments', 'history', 'photo'], 45.76764, 4.83346, 2, 'La fontaine Bartholdi se situe place des Terreaux, dans le centre de la ville française de Lyon (1er arrondissement).', 'Lyon 1er - Fontaine Bartholdi - Statue et bassin.jpg', 'Fontaine Bartholdi'),
         // prettier-ignore
         p('Q8668', 'Jardin botanique de Lyon', 'park', ['nature', 'family'], 45.7754, 4.8564, 2, 'Le jardin botanique de Lyon est un jardin botanique qui s\'étend, au sein du parc de la Tête d\'or, sur 8 hectares dont 6 500 m2 de serres. Ses collections comprennent 15 000 taxons.', 'Jardin botanique lyon 2.JPG', 'Jardin botanique de Lyon'),
         // prettier-ignore
@@ -2002,9 +2014,19 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q8352', 'Musée des Confluences', 'museum', ['museums', 'history'], 45.73291, 4.8183, 2, 'Le musée des Confluences est un musée d\'histoire naturelle, d\'anthropologie, des sociétés et des civilisations situé à Lyon, dans la région Auvergne-Rhône-Alpes en France.', 'Lyon - Musée des Confluences (49525806051).jpg', 'Musée des Confluences'),
         // prettier-ignore
+        p('Q3175', 'Odéon antique de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.75861, 4.81972, 2, 'L’odéon antique romain de Lugdunum est un des principaux monuments romains visibles à Lyon.', 'Lyon 5 - Odéon antique 01.jpg', 'Odéon antique de Lyon'),
+        // prettier-ignore
         p('Q8600', 'Église Saint-Bruno-les-Chartreux de Lyon', 'church', ['monuments', 'history'], 45.77108, 4.82238, 2, 'L\'église Saint-Bruno-les-Chartreux est une église située dans le 1er arrondissement de Lyon, au-dessus du quai Saint-Vincent. C\'était l\'église de la Chartreuse de Lyon jusqu\'à la Révolution.', 'Lyon 1er - Église Saint-Bruno-les-Chartreux - Façade après restauration.jpg', 'Église Saint-Bruno-les-Chartreux de Lyon'),
         // prettier-ignore
+        p('Q8250', 'Église Saint-Nizier de Lyon', 'church', ['monuments', 'history'], 45.76471, 4.8336, 2, 'L\'église Saint-Nizier est une église catholique de la ville de Lyon, située place Saint-Nizier au cœur de la Presqu\'île, entre la place des Terreaux et celle des Jacobins, dans le quartier des Cordeliers.', 'Église Saint Nizier - Lyon II (FR69) - 2023-12-28 - 6.jpg', 'Église Saint-Nizier de Lyon'),
+        // prettier-ignore
+        p('Q8238', 'Basilique Saint-Bonaventure de Lyon', 'church', ['monuments', 'history'], 45.76314, 4.8369, 2, 'La basilique Saint-Bonaventure de Lyon est un édifice religieux, voué au culte catholique, situé au cœur de la Presqu\'île à Lyon dans le quartier des Cordeliers.', 'Exterior of Église Saint-Bonaventure 03.jpg', 'Basilique Saint-Bonaventure de Lyon'),
+        // prettier-ignore
         p('Q8397', 'Gadagne', 'museum', ['museums', 'art'], 45.76417, 4.8275, 2, 'Gadagne et ses deux musées forment un ensemble muséal à Lyon, en France.', 'Cour-gadagne Photo Service-communication-Gadagne 2021 (5).jpg', 'Gadagne (musées)'),
+        // prettier-ignore
+        p('Q4013', 'Hôtel-Dieu de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.75833, 4.83639, 2, 'L\'Hôtel-Dieu de Lyon est un bâtiment historique de la presqu\'île de Lyon, ancien hôpital reconverti en complexe regroupant des bureaux, commerces, restaurants, musées et hôtel. Il est construit en bordure ouest du Rhône, dans le quartier de Bellecour.', 'Lyon (52164665586).jpg', 'Hôtel-Dieu de Lyon'),
+        // prettier-ignore
+        p('Q3151766', 'Institut Lumière', 'museum', ['museums', 'history'], 45.74521, 4.87041, 2, 'L\'Institut Lumière, dont le siège se situe à la villa Lumière à Lyon, est une association loi 1901 créée à Lyon en 1982. Il consacre son activité à la diffusion et à la conservation du patrimoine cinématographique.', 'Institut Lumière Lyon.jpg', 'Institut Lumière'),
         // prettier-ignore
         p('Q9494', 'Musée africain de Lyon', 'museum', ['museums', 'history'], 45.7498, 4.8579, 2, 'Le musée africain de Lyon, officiellement le musée africain des cultures de l\'Afrique de l\'Ouest, est doté de l\'une des plus importantes collections consacrées aux arts et cultures d\'Afrique de l\'Ouest.', 'Musée africain de Lyon - entrée.JPG', 'Musée africain de Lyon'),
         // prettier-ignore
@@ -2012,11 +2034,197 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q8213', 'Palais de la Bourse', 'monument', ['monuments', 'history', 'photo'], 45.76389, 4.83639, 2, 'Le palais de la Bourse ou palais du Commerce est un édifice situé dans le 2e arrondissement de Lyon, en France. Inauguré en 1860 par l\'empereur Napoléon III, il fait l\'objet d’un classement au titre des monuments historiques depuis le 10 février 1994.', 'Palais Bourse Lyon 6.jpg', 'Palais de la Bourse (Lyon)'),
         // prettier-ignore
-        p('Q3533185', 'Tour Silex 2', 'monument', ['monuments', 'history', 'photo'], 45.75898, 4.85547, 2, 'La tour Silex2 (généralement présenté sous la forme : Silex²) est un gratte-ciel dans le quartier d\'affaires de la Part-Dieu à Lyon (France) culminant à 129 m, construite contre la tour EDF et achevée en 2021.', 'Tour Silex 2 (Lyon, 2026).jpg', 'Tour Silex 2'),
+        p('Q10181', 'Église Saint-Georges de Lyon', 'church', ['monuments', 'history'], 45.75767, 4.82547, 2, 'L\'église Saint-Georges de Lyon est un lieu de culte catholique situé dans l\'ensemble de quartiers qualifiés de Vieux Lyon. Cette église dépend de la paroisse de la primatiale Saint-Jean de Lyon. Elle est dédiée au saint chrétien Georges de Lydda.', 'Église Saint-Georges, Lyon.jpg', 'Église Saint-Georges de Lyon'),
         // prettier-ignore
-        p('Q9523', 'Tour Swiss Life', 'monument', ['monuments', 'history', 'photo'], 45.76297, 4.85868, 2, 'La tour Swiss Life (anciennement tour Société Suisse) est un gratte-ciel située dans le quartier de la Part-Dieu à Lyon, en France.', 'Tour Swiss Life (Lyon, 2026).jpg', 'Tour Swiss Life'),
+        p('Q3581819', 'Église Saint-Irénée de Lyon', 'church', ['monuments', 'history'], 45.75509, 4.81379, 2, 'L\'église Saint-Irénée, à Lyon, située sur les hauteurs de Lyon dans le quartier de Saint-Irénée, est, pour sa partie basse, l\'une des plus anciennes de France.', 'Lyon - Église Saint-Irénée-004 - Entrée.jpg', 'Église Saint-Irénée de Lyon'),
         // prettier-ignore
-        p('Q8592', 'Château de Pierre Scize', 'monument', ['monuments', 'history', 'photo'], 45.76667, 4.82139, 2, 'Le château de Pierre Scize, également appelé château de Pierre Encise, aujourd\'hui disparu, était situé à Lyon.', 'William Marlow Pierre Scize 90 124cm.jpg', 'Château de Pierre Scize'),
+        p('Q5273', 'Cité internationale', 'neighborhood', ['photo', 'shopping'], 45.78493, 4.85426, 2, 'La Cité internationale est un quartier récent de la ville de Lyon. Il est situé entre une boucle du Rhône et le parc de la Tête d\'or. Il occupe l’espace de l\'ancien palais de la foire de Lyon.', 'Vue Salle3000 Lyon Helicoptere.jpg', 'Cité internationale (Lyon)'),
+        // prettier-ignore
+        p('Q1531', 'Grande synagogue de Lyon', 'church', ['monuments', 'history'], 45.7571, 4.8277, 2, 'La grande synagogue de Lyon est un édifice cultuel juif situé à Lyon dans la métropole de Lyon, en région Auvergne-Rhône-Alpes. Cette synagogue est édifiée au bords de la Saône par l’architecte Abraham Hirsch.', 'Synagogue Lyon2 fr facade.JPG', 'Grande synagogue de Lyon'),
+        // prettier-ignore
+        p('Q8220', 'Rue de la République', 'neighborhood', ['photo', 'shopping'], 45.76255, 4.83577, 2, 'La rue de la République est une voie majeure traversant les quartiers de la Presqu\'île des premier et deuxième arrondissements de Lyon, en France.', 'Rue de la République (Lyon, 2025).jpg', 'Rue de la République (Lyon)'),
+        // prettier-ignore
+        p('Q9528', 'Église Saint-Paul de Lyon', 'church', ['monuments', 'history'], 45.76693, 4.82695, 2, 'L’église Saint-Paul est l’une des plus anciennes églises de Lyon. C’est un édifice de style roman et gothique située dans le Vieux-Lyon, dans le quartier Saint-Paul.', 'Église Saint-Paul de Lyon.jpg', 'Église Saint-Paul de Lyon'),
+        // prettier-ignore
+        p('Q8417', 'Île Barbe', 'park', ['nature', 'family'], 45.7979, 4.8335, 2, 'L\'île Barbe, sur la Saône, est une île fluviale française intégrée dans le territoire de la commune de Lyon (9e arrondissement) depuis 1963.', 'Église Notre-Dame de l\'Île-Barbe - Depuis le quai Clémenceau.jpg', 'Île Barbe'),
+        // prettier-ignore
+        p('Q8348', 'Centre d\'histoire de la résistance et de la déportation', 'museum', ['museums', 'history'], 45.74704, 4.8358, 2, 'Le Centre d\'histoire de la résistance et de la déportation (CHRD) est un musée de France situé dans la ville de Lyon. Il traite l\'histoire de la Seconde Guerre mondiale.', 'CHRD-Lyon Scenographie exposition Lyon dans la guerre (3) @Pierre Verrier.jpg', 'Centre d\'histoire de la résistance et de la déportation'),
+        // prettier-ignore
+        p('Q3078037', 'Fort Saint-Jean', 'monument', ['monuments', 'history', 'photo'], 45.77058, 4.8151, 2, 'Le fort Saint-Jean et à l\'origine bastion Saint-Jean est un fort situé dans le 1er arrondissement de Lyon en rive gauche (côté Est) de la Saône. Il fait partie de la première ceinture de Lyon.', 'Fort Saint-Jean de nuit.JPG', 'Fort Saint-Jean (Lyon)'),
+        // prettier-ignore
+        p('Q8670', 'Jardin Rosa Mir', 'park', ['nature', 'family'], 45.78052, 4.83206, 2, 'Le jardin Rosa Mir est un jardin situé au cœur de la Croix-Rousse à Lyon, créé par Jules Senis. Il fait l’objet d’un classement au titre des monuments historiques depuis le 24 décembre 1987.', 'Rosa-mir-allee2.jpg', 'Jardin Rosa Mir'),
+        // prettier-ignore
+        p('Q2387471', 'Jardin zoologique de Lyon', 'zoo', ['funParks', 'family', 'nature'], 45.77736, 4.85543, 2, 'Le Zoo de Lyon, anciennement appelé Jardin zoologique de Lyon, mais aussi connu comme le Zoo du Parc de la Tête d\'or, est un parc zoologique municipal français situé en Auvergne-Rhône-Alpes au sein du parc de la Tête d\'or de la ville de Lyon.', 'Logo-Zoo-300x203.jpg', 'Jardin zoologique de Lyon'),
+        // prettier-ignore
+        p('Q8030', 'La Confluence', 'neighborhood', ['photo', 'shopping'], 45.74101, 4.81845, 2, 'La Confluence ou simplement Confluence est le nouveau secteur-sud du 2e arrondissement de Lyon, située à l\'extrémité sud de la presqu\'île de Lyon, proche de la confluence du Rhône et de la Saône.', 'BassinNautique Confluence Lyon.jpg', 'La Confluence'),
+        // prettier-ignore
+        p('Q3330146', 'Musée des Tissus', 'museum', ['museums', 'art'], 45.75321, 4.83184, 2, 'Le musée des Tissus est situé dans le 2e arrondissement de Lyon, au no 34 rue de la Charité, avec le musée des Arts décoratifs. Il possède notamment l\'une des plus importantes collections mondiales de tissus et de textiles, la plus riche de ce type en France.', 'Lyon muséetissus.jpg', 'Musée des Tissus'),
+        // prettier-ignore
+        p('Q8426', 'Palais de justice historique de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.76194, 4.82806, 2, 'Le palais de justice historique de Lyon, situé quai Romain-Rolland (rive droite de la Saône), dans le 5e arrondissement de Lyon, en plein cœur du Vieux-Lyon, a son décor intérieur classé monument historique.', '20151107 lyon005.jpg', 'Palais de justice historique de Lyon'),
+        // prettier-ignore
+        p('Q10180', 'Église Notre-Dame-Saint-Vincent de Lyon', 'church', ['monuments', 'history'], 45.76735, 4.82926, 2, 'L\'église Notre-Dame-Saint-Vincent de Paul, ou église Saint-Vincent et parfois église Saint-Louis, est une église catholique, située dans le 1er arrondissement de Lyon, quai Saint-Vincent en rive gauche de la Saône.', 'Lyon ND St Vincent.JPG', 'Église Notre-Dame-Saint-Vincent de Lyon'),
+        // prettier-ignore
+        p('Q3582223', 'Église Saint-Just de Lyon', 'church', ['monuments', 'history'], 45.75594, 4.82038, 2, 'L\'église Saint-Just ou Saint-Just-des-Macchabées est un édifice religieux situé à Lyon (Rhône), dans le Ve arrondissement.', 'Eglise st just Lyon5 fr.JPG', 'Église Saint-Just de Lyon'),
+        // prettier-ignore
+        p('Q10182', 'Église Saint-Polycarpe de Lyon', 'church', ['monuments', 'history'], 45.7701, 4.83375, 2, 'L\'église Saint-Polycarpe de Lyon est un édifice religieux situé dans le 1er arrondissement de Lyon, sur les pentes de la Croix-Rousse, entre les rues René Leynaud, Burdeau et les passages Mermet et Thiaffait.', 'Les pentes sont réputées.jpg', 'Église Saint-Polycarpe de Lyon'),
+        // prettier-ignore
+        p('Q9526', 'Église du Bon-Pasteur de Lyon', 'church', ['monuments', 'history'], 45.77169, 4.82996, 2, 'L’église du Bon-Pasteur est une église catholique désaffectée située à Lyon, rue Neyret sur les pentes de la Croix-Rousse, près de la montée de la Grande Côte.', 'Eglise Bon Pasteur.JPG', 'Église du Bon-Pasteur de Lyon'),
+        // prettier-ignore
+        p('Q2957338', 'Chapelle de la Trinité de Lyon', 'church', ['monuments', 'history'], 45.76549, 4.83731, 2, 'La chapelle de la Trinité est une église baroque désacralisée située dans le 2e arrondissement de Lyon et ouverte désormais comme une salle de concerts.', 'Chapelle-trinite-lyon.jpg', 'Chapelle de la Trinité de Lyon'),
+        // prettier-ignore
+        p('Q8630', 'Fort Montluc', 'monument', ['monuments', 'history', 'photo'], 45.75179, 4.86282, 2, 'Le fort Montluc est un ouvrage situé 5, rue du Général Mouton Duvernet, dans le 3e arrondissement de Lyon.', 'Fort Montluc Lyon.JPG', 'Fort Montluc'),
+        // prettier-ignore
+        p('Q10147', 'Fresque des Lyonnais', 'monument', ['monuments', 'history', 'photo'], 45.76811, 4.82791, 2, 'La Fresque des Lyonnais est une peinture murale de 800 m2 de surface, située à Lyon, en France. Elle représente vingt-quatre personnages historiques lyonnais et cinq personnages contemporains. Elle a été réalisée en 1994-1995 par CitéCréation.', 'Lyon 1er - Rue de la Martinière en partant du quai de Saône.jpg', 'Fresque des Lyonnais'),
+        // prettier-ignore
+        p('Q8389', 'Grand temple de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.76194, 4.84139, 2, 'Le Grand temple de Lyon, aussi appelé temple des Brotteaux, est un lieu de culte protestant situé rive gauche du Rhône, 3 quai Victor-Augagneur, dans le 3e arrondissement de Lyon. La paroisse est membre de l\'Église protestante unie de France.', 'Grand Temple - Lyon III (FR69) - 2026-03-07 - 6.jpg', 'Grand temple de Lyon'),
+        // prettier-ignore
+        p('Q3162538', 'Jardin des Curiosités', 'park', ['nature', 'family'], 45.7549, 4.8218, 2, 'Le jardin des Curiosités est un parc lyonnais de 6 000 m2. Situé dans le 5e arrondissement de Lyon sur les hauteurs de Saint-Just, on y accède par l\'extrémité est de la place Abbé-Larue.', 'Jardin des Curiosités 1.jpg', 'Jardin des Curiosités'),
+        // prettier-ignore
+        p('Q3502860', 'La Sucrière', 'monument', ['monuments', 'history', 'photo'], 45.73709, 4.81491, 2, 'La Sucrière est un bâtiment situé à Lyon, sur les quais de la Saône, dans le quartier de La Confluence. Construit dans les années 1930, cet ancien entrepôt était destiné au stockage du sucre.', 'La Sucriere Lyon 2026.jpg', 'La Sucrière'),
+        // prettier-ignore
+        p('Q9480', 'Les Subsistances', 'monument', ['monuments', 'history', 'photo'], 45.76806, 4.81694, 2, 'Les Subsistances sont un lieu culturel de diffusion et de production artistique situé dans le 1er arrondissement de Lyon qui associe aujourd’hui Les SUBS lieu de création (théâtre, danse, cirque, performance, arts visuels et numériques) de pratique…', 'France-lyon-conservatoire-musique-cour1.jpg', 'Les Subsistances'),
+        // prettier-ignore
+        p('Q8696', 'Montée de la Grande-Côte', 'neighborhood', ['photo', 'shopping'], 45.7716, 4.8316, 2, 'La montée de la Grande-Côte, ou de la Grand\'Côte, est une voie du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France. Elle tire son nom de sa forte déclivité en reliant le quartier des Terreaux au plateau de la Croix-Rousse.', 'Walking Down From Croix Rousse (161391717).jpeg', 'Montée de la Grande-Côte'),
+        // prettier-ignore
+        p('Q14922289', 'Mémorial lyonnais du génocide arménien', 'monument', ['monuments', 'history', 'photo'], 45.7565, 4.8338, 2, 'Le mémorial lyonnais du génocide arménien est un mémorial dédié au génocide arménien mais aussi aux autres génocides et crimes contre l\'humanité.', 'Souvenir d\'un génocide - Lyon,( place Antonin Poncet) (30917082992).jpg', 'Mémorial lyonnais du génocide arménien'),
+        // prettier-ignore
+        p('Q9502', 'Parc de la Feyssine', 'park', ['nature', 'family'], 45.78892, 4.87973, 2, 'Le parc de la Feyssine est un espace vert situé sur les bords du Rhône, au nord de la commune de Villeurbanne.', 'Parc de la Feyssine bord du Rhône.jpg', 'Parc de la Feyssine'),
+        // prettier-ignore
+        p('Q1535', 'Place Antonin-Poncet', 'monument', ['monuments', 'history', 'photo'], 45.75631, 4.83474, 2, 'La place Antonin-Poncet est une place située dans le 2e arrondissement de Lyon, en France. Jouxtant la place Bellecour, elle se trouve à la limite des quartiers de Bellecour et d\'Ainay.', 'Place Poncet (Lyon, 2025).jpg', 'Place Antonin-Poncet'),
+        // prettier-ignore
+        p('Q3389891', 'Place Jean-Macé', 'monument', ['monuments', 'history', 'photo'], 45.74594, 4.84222, 2, 'La place Jean-Macé est une place située dans le 7e arrondissement de Lyon, en France. La place porte le nom de l\'homme politique, journaliste et enseignant Jean Macé (1815-1894).', 'ElieRochette.jpg', 'Place Jean-Macé (Lyon)'),
+        // prettier-ignore
+        p('Q9516', 'Place Saint-Jean', 'monument', ['monuments', 'history', 'photo'], 45.761, 4.82652, 2, 'La place Saint-Jean est une place pavée semi-piétonne du 5e arrondissement de Lyon.', 'MK53742 Cathédrale Saint-Jean de Lyon.jpg', 'Place Saint-Jean (Lyon)'),
+        // prettier-ignore
+        p('Q3390131', 'Place Sathonay', 'monument', ['monuments', 'history', 'photo'], 45.76912, 4.83044, 2, 'La place Sathonay est une place située au pied du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France.', 'Place Sathonay (Lyon, 2025).jpg', 'Place Sathonay'),
+        // prettier-ignore
+        p('Q9517', 'Place de la Trinité', 'monument', ['monuments', 'history', 'photo'], 45.75945, 4.82549, 2, 'La place de la Trinité est une place du 5e arrondissement de Lyon, dans le Vieux Lyon.', 'Place de la Trinité.JPG', 'Place de la Trinité (Lyon)'),
+        // prettier-ignore
+        p('Q3397225', 'Pont de l\'Université', 'monument', ['monuments', 'history', 'photo'], 45.7526, 4.83527, 2, 'Le pont de l\'Université, ex-pont des Facultés, est un pont de France situé à Lyon et franchissant le Rhône.', 'Pont de l’Université (Lyon, 2026).jpg', 'Pont de l\'Université'),
+        // prettier-ignore
+        p('Q8654', 'Temple du Change', 'church', ['monuments', 'history'], 45.7645, 4.828, 2, 'Le temple du Change est une église protestante réformée située à Lyon, en France, sur la place du même nom.', 'Temple du Change (Lyon, 2026, 2).jpg', 'Temple du Change'),
+        // prettier-ignore
+        p('Q8305', 'Église Saint-Pothin de Lyon', 'church', ['monuments', 'history'], 45.76618, 4.84609, 2, 'L\'église Saint-Pothin est un édifice religieux de la ville de Lyon, situé place Édgar Quinet dans le quartier Foch, dans le 6e arrondissement.', 'SaintPothinLyon43.jpg', 'Église Saint-Pothin de Lyon'),
+        // prettier-ignore
+        p('Q2897101', 'Berges du Rhône', 'park', ['nature', 'family'], 45.75429, 4.83798, 2, 'Les berges du Rhône ou quais du Rhône sont un ensemble de voies bordant le Rhône à Lyon.', 'Lyon 3e - Berges du Rhône fermées d\'accès pendant la pandémie Covid-19 (3).jpg', 'Berges du Rhône'),
+        // prettier-ignore
+        p('Q2969565', 'Château de La Motte', 'monument', ['monuments', 'history', 'photo'], 45.74462, 4.85252, 2, 'Le château de La Motte (ou La Mothe) est situé dans le 7e arrondissement de Lyon, rive gauche, dans le département du Rhône.', 'Château de La Motte (Lyon) 1.JPG', 'Château de La Motte (Lyon)'),
+        // prettier-ignore
+        p('Q1540', 'Cimetière de Loyasse', 'viewpoint', ['viewpoints', 'photo'], 45.7625, 4.81167, 2, 'Le cimetière de Loyasse est situé à Lyon (5e arrondissement), sur la colline de Fourvière. Créé en 1807, c\'est le plus ancien cimetière de Lyon encore en activité.', 'Cimetière de Loyasse - Tombes.jpg', 'Cimetière de Loyasse'),
+        // prettier-ignore
+        p('Q2944976', 'Confluence', 'shopping', ['shopping'], 45.74141, 4.81585, 2, 'Le pôle de commerces et de loisirs Westfield Confluence se situe dans le quartier de la Confluence, à mi-chemin entre le quartier de Perrache au nord et le confluent à la pointe de la Presqu\'île au sud, et fait ainsi face au siège de la région…', 'Centre commercial de Confluence.JPG', 'Confluence (centre commercial)'),
+        // prettier-ignore
+        p('Q3078191', 'Fort de Loyasse', 'monument', ['monuments', 'history', 'photo'], 45.76595, 4.80922, 2, 'Le fort de Loyasse est un fort construit entre 1836 et 1840. Il se situe actuellement dans le 9e arrondissement de Lyon et fait partie de la première ceinture de Lyon.', 'Angle Nord Fort de Loyasse Lyon.JPG', 'Fort de Loyasse'),
+        // prettier-ignore
+        p('Q3078202', 'Fort de Montessuy', 'monument', ['monuments', 'history', 'photo'], 45.79189, 4.84754, 2, 'Le fort de Montessuy est un fort de la première ceinture de Lyon, situé dans le quartier de Montessuy sur le territoire communal de Caluire-et-Cuire dans le Rhône, en France.', 'Fort de Montessuy Caluire.jpg', 'Fort de Montessuy'),
+        // prettier-ignore
+        p('Q3078295', 'Fort de la Duchère', 'monument', ['monuments', 'history', 'photo'], 45.7879, 4.7976, 2, 'Le fort de la Duchère ou fort de Balmont est un fort situé dans le 9e arrondissement de Lyon. Composé de cinq bastions construits entre 1844 et 1851, il faisait partie de la première ceinture de Lyon.', 'Entrée Fort de la Duchère.jpg', 'Fort de la Duchère'),
+        // prettier-ignore
+        p('Q16303800', 'Gros Caillou', 'monument', ['monuments', 'history', 'photo'], 45.77466, 4.83517, 2, 'Le Gros Caillou est un des symboles du quartier de la Croix-Rousse à Lyon, en France.', 'Lyon 1 - Gros caillou.jpg', 'Gros Caillou (Lyon)'),
+        // prettier-ignore
+        p('Q9478', 'La Part-Dieu', 'shopping', ['shopping'], 45.76142, 4.85583, 2, 'Le centre commercial Westfield La Part-Dieu est un édifice du quartier de la Part-Dieu, dans le 3e arrondissement de Lyon, en France. C\'est le plus grand centre commercial de France en nombre de commerces et l\'un des plus grands centres commerciaux d\'Europe.', 'Westfield La Part-Dieu.png', 'La Part-Dieu (centre commercial)'),
+        // prettier-ignore
+        p('Q9485', 'Manécanterie', 'monument', ['monuments', 'history', 'photo'], 45.76062, 4.82681, 2, 'La Manécanterie est un monument historique situé à Lyon dans le quartier de Saint-Jean, accolé au sud sud-ouest de la cathédrale Saint-Jean en faisant partie de l\'ancien cloître de la cathédrale.', 'Manecanterie-lyon.jpg', 'Manécanterie (Lyon)'),
+        // prettier-ignore
+        p('Q8584', 'Montée du Gourguillon', 'neighborhood', ['photo', 'shopping'], 45.75871, 4.8246, 2, 'La montée du Gourguillon est une voie publique des pentes de la colline de Fourvière dans le 5e arrondissement de Lyon, en France.', 'Montée du Gourguillon -1.JPG', 'Montée du Gourguillon'),
+        // prettier-ignore
+        p('Q8323', 'Musée de l\'Imprimerie et de la Communication graphique', 'museum', ['museums', 'history'], 45.76434, 4.83477, 2, 'Le musée de l\'Imprimerie et de la Communication graphique est un des musées de Lyon dont les missions principales sont d\'enrichir, de conserver, de documenter et de valoriser auprès de divers publics le patrimoine livresque et graphique.', 'Musee Imprimerie Lyon2 fr facade.JPG', 'Musée de l\'Imprimerie et de la Communication graphique'),
+        // prettier-ignore
+        p('Q3364131', 'Parc Henry-Chabert', 'park', ['nature', 'family'], 45.72263, 4.82353, 2, 'Le parc de Gerland Henry-Chabert, anciennement parc de Gerland aussi appelé parc du Confluent, est un espace vert de Lyon, en France.', 'Parc gerland megaphorbiaie.jpg', 'Parc Henry-Chabert'),
+        // prettier-ignore
+        p('Q3364195', 'Parc de la Cerisaie', 'park', ['nature', 'family'], 45.7761, 4.81489, 2, 'Le parc de la Cerisaie est un parc lyonnais de 4,5 ha. Situé dans le 4e arrondissement de Lyon à la Croix-Rousse, on y accède par la rue Chazière. En pente, il permet de rejoindre les quais de la Saône.', 'Parc de la Cerisaie 1.JPG', 'Parc de la Cerisaie'),
+        // prettier-ignore
+        p('Q9504', 'Parc des Hauteurs', 'park', ['nature', 'family'], 45.76267, 4.82374, 2, 'Le parc des Hauteurs est un parc urbain situé à Lyon sur la colline de Fourvière. Il regroupe plusieurs lieux publics, des abords de la basilique de Fourvière jusqu\'au cimetière de Loyasse, en ajoutant le parc de la Visitation.', 'Lyon 5 - Parc des Hauteurs - Jardin du Rosaire -Une allée au printemps 2008.JPG', 'Parc des Hauteurs'),
+        // prettier-ignore
+        p('Q9507', 'Passage Thiaffait', 'shopping', ['shopping'], 45.77, 4.8331, 2, 'Le passage Thiaffait est une voie du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France.', 'Passage Thiaffait Lyon 69001 France - panoramio.jpg', 'Passage Thiaffait'),
+        // prettier-ignore
+        p('Q8324', 'Passage de l\'Argue', 'shopping', ['shopping'], 45.76115, 4.83481, 2, 'Le passage de l\'Argue est un passage couvert situé dans le quartier de Bellecour, dans le 2e arrondissement de Lyon, qui relie le 43 rue de Brest au 40 rue de la République, en traversant la rue Édouard-Herriot.', 'Passage de l’Argue (Lyon, 2025).jpg', 'Passage de l\'Argue'),
+        // prettier-ignore
+        p('Q3368308', 'Passerelle de la Paix', 'monument', ['monuments', 'history', 'photo'], 45.78688, 4.85423, 2, 'La passerelle de la Paix est une passerelle piétonne et cyclable qui franchit le Rhône et située entre le 6e arrondissement de Lyon et la commune de Caluire-et-Cuire dans le Grand Lyon en France.', 'Passerelle de la Paix - 1.jpg', 'Passerelle de la Paix'),
+        // prettier-ignore
+        p('Q3374933', 'Pentes de la Croix-Rousse', 'neighborhood', ['photo', 'shopping'], 45.77058, 4.83156, 2, 'Les Pentes de la Croix-Rousse forment un quartier qui fait la transition entre le quartier de la Presqu\'île et la colline de la Croix-Rousse ; elles sont situées à cheval sur le 1er et le tout début du 4e arrondissement de Lyon.', 'Croix-Rousse vue de Fourvière.jpg', 'Pentes de la Croix-Rousse'),
+        // prettier-ignore
+        p('Q4250', 'Place Ampère', 'monument', ['monuments', 'history', 'photo'], 45.75317, 4.82881, 2, 'La place Ampère est une place piétonne, presque carrée, du 2e arrondissement de Lyon, plus précisément du quartier d’Ainay, sur la Presqu\'île. Elle se trouve en marge de la rue Victor-Hugo.', 'Place Ampère (Lyon, 2025).jpg', 'Place Ampère'),
+        // prettier-ignore
+        p('Q4258', 'Place Carnot', 'monument', ['monuments', 'history', 'photo'], 45.75083, 4.8278, 2, 'La place Carnot est une place des quartiers d\'Ainay et de Perrache, située dans le 2e arrondissement de Lyon, en France.', 'Place Carnot (Lyon, 2025).jpg', 'Place Carnot (Lyon)'),
+        // prettier-ignore
+        p('Q3390431', 'Place de la République', 'monument', ['monuments', 'history', 'photo'], 45.76075, 4.83565, 2, 'La place de la République est une place située dans le 2e arrondissement de la ville de Lyon.', 'Place de la République (Lyon, 2025).jpg', 'Place de la République (Lyon)'),
+        // prettier-ignore
+        p('Q9518', 'Place des Célestins', 'monument', ['monuments', 'history', 'photo'], 45.75979, 4.83183, 2, 'La place des Célestins est une place située dans le 2e arrondissement de Lyon, en France. Elle existe sous sa forme actuelle depuis le début du XIXe siècle et doit son nom aux religieux de l\'ordre des Célestins, qui y étaient installés de 1407 à 1778.', 'Place des Célestins (Lyon, 2025).jpg', 'Place des Célestins'),
+        // prettier-ignore
+        p('Q10169', 'Place des Jacobins', 'monument', ['monuments', 'history', 'photo'], 45.7605, 4.83355, 2, 'La place des Jacobins est une place située dans le quartier de Bellecour, dans le 2e arrondissement de la ville de Lyon.', 'Place des Jacobins (Lyon, 2025).jpg', 'Place des Jacobins (Lyon)'),
+        // prettier-ignore
+        p('Q11029', 'Rue Mercière', 'neighborhood', ['photo', 'shopping'], 45.76249, 4.83279, 2, 'La rue Mercière est une rue du quartier des Cordeliers dans le 2e arrondissement de Lyon, en France.', 'Rue Mercière (Lyon, 2025).jpg', 'Rue Mercière (Lyon)'),
+        // prettier-ignore
+        p('Q8419', 'Rue du Bœuf', 'neighborhood', ['photo', 'shopping'], 45.76255, 4.82681, 2, 'La rue du Bœuf est une voie piétonne et pavée du quartier du Vieux-Lyon, dans le 5e arrondissement de Lyon, en France.', 'Rue du Bœuf (Lyon, 2025, 2).jpg', 'Rue du Bœuf'),
+        // prettier-ignore
+        p('Q10183', 'Église Saint-Nicolas de Lyon', 'church', ['monuments', 'history'], 45.76783, 4.86501, 2, 'L\'église Saint-Nicolas (russe : Храм Св. Николая Чудотворца) est un édifice religieux orthodoxe russe situé au 5, rue Sainte-Geneviève, dans le 6e arrondissement de Lyon, dans le quartier des Brotteaux.', 'Eglise orthodoxe Saint Nicolas Lyon.jpg', 'Église Saint-Nicolas de Lyon'),
+        // prettier-ignore
+        p('Q8294', 'Aquarium de Lyon', 'aquarium', ['funParks', 'family'], 45.728, 4.81548, 2, 'L\'Aquarium de Lyon est un aquarium privé situé dans la ville de La Mulatière, dans la métropole de Lyon.', 'Lyon-aquarium-globalview.jpg', 'Aquarium de Lyon'),
+        // prettier-ignore
+        p('Q2859228', 'Aqueduc de la Brévenne', 'monument', ['monuments', 'history', 'photo'], 45.76082, 4.78568, 2, 'L\'aqueduc de la Brévenne est un des aqueducs antiques desservant la ville antique de Lugdunum (actuelle ville française de Lyon).', 'Aqueduc de la Brévenne 01.jpg', 'Aqueduc de la Brévenne'),
+        // prettier-ignore
+        p('Q2887170', 'Basilique funéraire Saint-Laurent de Choulans', 'church', ['monuments', 'history'], 45.75202, 4.82128, 2, 'Saint-Laurent-de-Choulans est un site archéologique situé à Lyon au pied de l\'entrée du tunnel de Fourvière qui comporte les vestiges d\'une église entourée d\'une nécropole chrétienne clôturée, d\'une superficie de 0,5 à 1 ha.', 'Les vestiges de la basilique funéraire de Saint-Laurent-de-Choulans à Lyon.jpg', 'Basilique funéraire Saint-Laurent de Choulans'),
+        // prettier-ignore
+        p('Q51359714', 'Chapelle Sainte-Croix de Lyon', 'church', ['monuments', 'history'], 45.7643, 4.8472, 2, 'La chapelle Sainte-Croix ou chapelle des Missionnaires de Notre-Dame ou chapelle des Capucins ou encore chapelle des Martyrs est un édifice de style byzantin situé dans le 6e arrondissement de Lyon.', 'Chapelle de la Croix 01.JPG', 'Chapelle Sainte-Croix de Lyon'),
+        // prettier-ignore
+        p('Q979709', 'Château du Grand Perron', 'monument', ['monuments', 'history', 'photo'], 45.69974, 4.80951, 2, 'Le château du Grand Perron est un château dont les vestiges sont situés sur la commune de Pierre-Bénite, dans la Métropole de Lyon.', 'Le Grand Perron.jpg', 'Château du Grand Perron'),
+        // prettier-ignore
+        p('Q10141', 'Cour des Voraces', 'monument', ['monuments', 'history', 'photo'], 45.77191, 4.83483, 2, 'La Cour des Voraces est une cour d\'immeuble lyonnais, célèbre pour son monumental escalier de façade de six étages (escalier à volées libres).', 'Cour des Voraces - Escalier central avec vue sur l\'escalier monumental.jpg', 'Cour des Voraces'),
+        // prettier-ignore
+        p('Q3078315', 'Fort des Brotteaux', 'monument', ['monuments', 'history', 'photo'], 45.76737, 4.86057, 2, 'Le fort des Brotteaux est une fortification, aujourd\'hui disparue, faisant partie de la première ceinture de Lyon.', null, 'Fort des Brotteaux'),
+        // prettier-ignore
+        p('Q3126137', 'Halles de Lyon-Paul Bocuse', 'market', ['markets', 'localFood'], 45.76324, 4.85049, 2, 'Les Halles de Lyon Paul Bocuse ou La Halle ou parfois le ventre de Lyon sont des halles de 1971, du 3e arrondissement de Lyon, en Auvergne-Rhône-Alpes.', 'Halles de Lyon-Paul Bocuse 001.jpg', 'Halles de Lyon-Paul Bocuse'),
+        // prettier-ignore
+        p('Q3145777', 'Hôtel Bullioud', 'monument', ['monuments', 'history', 'photo'], 45.7654, 4.82731, 2, 'L’hôtel Bullioud, est un hôtel particulier de la rue Juiverie à Lyon. Il est connu pour la galerie de Philibert Delorme construite à la suite de son voyage en Italie (1536). Son décor constitue une des premières expériences en France du style Renaissance.', 'Lyon - Cour hôtel Bullioud.jpg', 'Hôtel Bullioud'),
+        // prettier-ignore
+        p('Q28495272', 'Jardin des plantes de Lyon', 'park', ['nature', 'family'], 45.77024, 4.83028, 2, 'Le jardin des plantes de Lyon est un jardin public et un ancien jardin botanique, situé sur le bas des pentes du quartier de la Croix-Rousse à Lyon, en France.', 'Fontaine de la rue Burdeau.JPG', 'Jardin des plantes de Lyon'),
+        // prettier-ignore
+        p('Q3279987', 'Maison du Chamarier', 'monument', ['monuments', 'history', 'photo'], 45.76167, 4.82722, 2, 'La maison du Chamarier, aussi connue sous le nom d\'hôtel d\'Estaing, est une maison située au 37 de la rue Saint-Jean dans le 5e arrondissement de Lyon. Elle fait l\'angle avec la rue de la Bombarde.', 'Maison du Chamarier.JPG', 'Maison du Chamarier'),
+        // prettier-ignore
+        p('Q17341711', 'Monument aux morts de l\'île du Souvenir', 'monument', ['monuments', 'history', 'photo'], 45.7806, 4.8519, 2, 'Le monument aux morts de l\'île du Souvenir est un monument aux morts dédié aux victimes de la Première Guerre mondiale situé sur l\'île du Souvenir (ou île-aux-Cygnes), dans le parc de la Tête-d\'Or, à Lyon, en France.', 'Monument aux morts - (Parc de la Tête d\'Or) - DSC05274.jpg', 'Monument aux morts de l\'île du Souvenir'),
+        // prettier-ignore
+        p('Q55598687', 'Murus gallicus de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.75583, 4.81944, 2, 'Le murus gallicus de Lyon est un mur gaulois découvert sur le plateau sud-ouest de Fourvière lors de fouilles préventives réalisées en 2014 place Abbé-Larue. Sa construction est estimée autour de la première moitié du Ier siècle av. J.-C.', 'Murus Gallicus de Lyon et rempart romain sur la colline de Fourvière.svg', 'Murus gallicus de Lyon'),
+        // prettier-ignore
+        p('Q16668902', 'Parc Blandan', 'park', ['nature', 'family'], 45.745, 4.854, 2, 'Le parc Blandan (ou parc Sergent-Blandan) est un parc public de 17 hectares ouvert au public le 13 septembre 2013, à l\'emplacement de la caserne sergent Blandan (ancien Fort Lamothe) dans le 7e arrondissement de Lyon.', 'Parc sergent Blandan.jpg', 'Parc Blandan'),
+        // prettier-ignore
+        p('Q3363900', 'Parc Saint-Clair', 'park', ['nature', 'family'], 45.78797, 4.85711, 2, 'Le parc Saint-Clair est un parc de l\'agglomération lyonnaise situé dans le quartier Saint-Clair dans la commune de Caluire-et-Cuire près de Lyon.', 'Parc Saint-Clair.JPG', 'Parc Saint-Clair'),
+        // prettier-ignore
+        p('Q3364150', 'Parc de Parilly', 'park', ['nature', 'family'], 45.7223, 4.9005, 2, 'Le parc de Parilly est un parc de l\'agglomération lyonnaise. Projeté en 1937, il s\'étend sur 178 hectares sur les communes de Bron et Vénissieux. De nombreux équipements sportifs y sont présents (pistes d\'athlétisme, hippodromes, terrains de basket-ball...).', 'Parilly-arche.jpg', 'Parc de Parilly'),
+        // prettier-ignore
+        p('Q16668920', 'Parc du Vallon', 'park', ['nature', 'family'], 45.78107, 4.79161, 2, 'Le parc du Vallon est un parc urbain situé dans le 9e arrondissement de Lyon près de la commune d’Écully, au sud du quartier de La Duchère. Comme son nom l’indique, ce parc est situé dans un vallon.', 'Lyon 9e - Parc du Vallon - Aval du ruisseau des Gorges de la Duchère.jpg', 'Parc du Vallon'),
+        // prettier-ignore
+        p('Q19958902', 'Place Ambroise-Courtois', 'monument', ['monuments', 'history', 'photo'], 45.7446, 4.8712, 2, 'La place Ambroise-Courtois, auparavant place de Monplaisir, est une place du quartier de Monplaisir dans le 8e arrondissement de Lyon, en France.', 'Place Ambroise-Courtois - carte OSM.png', 'Place Ambroise-Courtois'),
+        // prettier-ignore
+        p('Q10163', 'Place Benoît-Crépu', 'monument', ['monuments', 'history', 'photo'], 45.75834, 4.82631, 2, 'La place Benoît-Crépu est une place du quartier de Saint-Georges dans le 5e arrondissement de Lyon, en France.', 'Place Benoît-Crépu.jpg', 'Place Benoît-Crépu'),
+        // prettier-ignore
+        p('Q3396474', 'Pont Bonaparte', 'monument', ['monuments', 'history', 'photo'], 45.75947, 4.82869, 2, 'Le pont Bonaparte est un pont qui enjambe la Saône à Lyon. Il permet de joindre les quartiers de Bellecour et Saint-Jean.', 'Pont Bonaparte (Lyon, 2025).jpg', 'Pont Bonaparte'),
+        // prettier-ignore
+        p('Q3396607', 'Pont Lafayette', 'monument', ['monuments', 'history', 'photo'], 45.76356, 4.83984, 2, 'Le pont Lafayette à Lyon est le troisième plus ancien pont sur le Rhône.', 'Pont Lafayette (Lyon, 2026).jpg', 'Pont Lafayette (Lyon)'),
+        // prettier-ignore
+        p('Q19889155', 'Pont Saint-Clair', 'monument', ['monuments', 'history', 'photo'], 45.77282, 4.84096, 2, 'Le pont Saint-Clair est un ancien pont sur le Rhône à Lyon qui reliait le quartier de la balme Saint-Clair, sur la rive droite, au 6e arrondissement sur la rive gauche.', 'Pont Vaïsse.jpg', 'Pont Saint-Clair'),
+        // prettier-ignore
+        p('Q3396788', 'Pont Wilson', 'monument', ['monuments', 'history', 'photo'], 45.76007, 4.83931, 2, 'Le pont Wilson enjambe le Rhône à…', 'Pont Wilson (Lyon, 2026, 2).jpg', 'Pont Wilson (Lyon)'),
+        // prettier-ignore
+        p('Q3397269', 'Pont de la Guillotière', 'monument', ['monuments', 'history', 'photo'], 45.7567, 4.83825, 2, 'Le pont de la Guillotière, dénommé aussi autrefois pont du Rhône est le plus ancien des ponts lyonnais franchissant le Rhône.', 'Pont de la Guillotière (Lyon, 2026).jpg', 'Pont de la Guillotière'),
+        // prettier-ignore
+        p('Q82717319', 'Synagogue Keren Or', 'church', ['monuments', 'history'], 45.76967, 4.86465, 2, 'La synagogue Keren Or est une synagogue juive réformée située au 15 rue Jules-Vallès à Villeurbanne, Lyon, en France.', null, 'Synagogue Keren Or'),
+        // prettier-ignore
+        p('Q3523831', 'Thermes antiques de Lyon', 'monument', ['monuments', 'history', 'photo'], 45.75706, 4.81989, 2, 'Les thermes antiques de Lyon désignent plusieurs établissements thermaux romains situés à Lyon, en France.', 'Rue des Farges - Thermes antiques de Lyon - Vestiges.jpg', 'Thermes antiques de Lyon'),
+        // prettier-ignore
+        p('Q17347249', 'Vacherie du Parc', 'park', ['nature', 'family'], 45.7769, 4.8563, 2, 'La vacherie du Parc est une ancienne laiterie municipale située le long de l\'allée des Moutons du Jardin zoologique de Lyon, au sein du parc de la Tête-d\'Or à Lyon, en France.', 'Lyon 6e - Parc de la Tête d\'Or, vacherie (1).jpg', 'Vacherie du Parc'),
+        // prettier-ignore
+        p('Q3580449', 'Église Notre-Dame Saint-Louis de Lyon', 'church', ['monuments', 'history'], 45.75066, 4.84835, 2, 'Notre-Dame Saint-Louis est une église affectée au culte catholique, située dans le quartier de la Guillotière, dans le 7e arrondissement de Lyon, dont elle constitue le sanctuaire paroissial le plus ancien.', 'Eglise N.D. Saint-Louis de la Guillotière à Lyon (Façade).jpg', 'Église Notre-Dame Saint-Louis de Lyon'),
+        // prettier-ignore
+        p('Q3259169', 'Longue Traboule', 'monument', ['monuments', 'history', 'photo'], 45.76222, 4.82694, 2, 'La Longue Traboule ou Grande Traboule est une traboule du Vieux Lyon, en France', 'La longue traboule - Lyon (2).JPG', 'Longue Traboule'),
+        // prettier-ignore
+        p('Q3279836', 'Maison des Canuts', 'museum', ['museums', 'history'], 45.77715, 4.83385, 2, 'La maison des Canuts est un musée situé à Lyon, en France.', 'Enseigne Maison des Canuts.jpg', 'Maison des Canuts'),
+        // prettier-ignore
+        p('Q3330257', 'Musée Miniature et Cinéma', 'museum', ['museums', 'history'], 45.76187, 4.82734, 2, 'Le musée Miniature et Cinéma, anciennement musée des miniatures et décors de cinéma, est un musée privé fondé en 2005 par l\'artiste miniaturiste Dan Ohlmann.', 'Musée des Miniatures et du Cinéma - Lyon.jpg', 'Musée Miniature et Cinéma'),
+        // prettier-ignore
+        p('Q36076778', 'Musée d\'art religieux de Fourvière', 'museum', ['museums', 'art'], 45.76232, 4.82248, 2, 'Le musée d\'art religieux de Fourvière ou simplement musée de Fourvière est un musée d\'art sacré fondé en 1960 à Lyon en France.', 'Lyon 5e - Place de Fourvière - Musée d\'art religieux de Fourvière - Façade.jpg', 'Musée d\'art religieux de Fourvière'),
+        // prettier-ignore
+        p('Q3433528', 'Rives de Saône', 'neighborhood', ['photo', 'shopping'], 45.76262, 4.82934, 2, 'Les rives de Saône ou quais de Saône bordent la rivière, d\'un côté sur la partie historique du Vieux Lyon et de l\'autre côté sur le centre de la Presqu\'île.', 'Lyon Quais bouquinistes 3.JPG', 'Rives de Saône'),
       ],
     };
   })(),
@@ -2902,9 +3110,15 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q745460', 'Cathédrale Notre-Dame de Strasbourg', 'church', ['monuments', 'history'], 48.5817, 7.75056, 3, 'La cathédrale Notre-Dame de Strasbourg (en alsacien de Strasbourg : Liebfråiminschter z\'Stroosburi ou Stroosburjer Minschter ; en allemand: Liebfrauenmünster zu Straßburg ou Straßburger Münster) est une cathédrale gothique située à Strasbourg, en Alsace.', 'Strasbourg Cathedral Exterior - Diliff.jpg', 'Cathédrale Notre-Dame de Strasbourg'),
         // prettier-ignore
+        p('Q1895943', 'Grande Île de Strasbourg', 'neighborhood', ['photo', 'shopping'], 48.58312, 7.74786, 2, 'La Grande Île de Strasbourg est une île centrale du centre-ville historique de Strasbourg, entourée par la rivière Ill au sud et d\'un de ses bras (le fossé du Faux-Rempart) au nord, qui se séparent en aval du barrage Vauban et se rejoignent à hauteur du…', 'Grande Île de Strasbourg (crop).jpg', 'Grande Île de Strasbourg'),
+        // prettier-ignore
         p('Q465591', 'Palais de l\'Europe', 'monument', ['monuments', 'history', 'photo'], 48.595, 7.77194, 2, 'Le Palais de l\'Europe est un bâtiment situé à Strasbourg, siège du Conseil de l\'Europe.', 'Council of Europe Palais de l\'Europe.JPG', 'Palais de l\'Europe'),
         // prettier-ignore
         p('Q965606', 'Petite France', 'neighborhood', ['photo', 'shopping'], 48.58092, 7.74063, 2, 'La Petite France ou Französel (en alsacien) est, avec la Grande Île de Strasbourg, un quartier pittoresque du centre historique de Strasbourg en Alsace, autour des canaux de l\'Ill.', 'Grande Île de Strasbourg et Petite France.jpg', 'Petite France (Strasbourg)'),
+        // prettier-ignore
+        p('Q630461', 'Bibliothèque nationale et universitaire', 'monument', ['monuments', 'history', 'photo'], 48.58722, 7.75611, 2, 'La Bibliothèque nationale et universitaire de Strasbourg (BNU) est une bibliothèque française ayant le statut d\'établissement public à caractère administratif.', 'Bibliothèque Nationale et Universitaire de Strasbourg (48801090856).png', 'Bibliothèque nationale et universitaire (Strasbourg)'),
+        // prettier-ignore
+        p('Q1535963', 'Musée des Beaux-Arts de Strasbourg', 'museum', ['museums', 'art'], 48.58111, 7.75222, 2, 'Le musée des Beaux-Arts de Strasbourg se trouve dans le palais Rohan situé à côté de la cathédrale.', 'Le Palais des Rohans.jpg', 'Musée des Beaux-Arts de Strasbourg'),
         // prettier-ignore
         p('Q565125', 'Musée alsacien', 'museum', ['museums', 'history'], 48.57913, 7.75056, 2, 'Le Musée alsacien de la ville de Strasbourg est un musée d’arts et traditions populaires, présentant les témoignages de la vie alsacienne traditionnelle du XVIIIe au XXe siècle.', 'Strasbourg 23 et 24 quai saint Nicolas Musée alsacien.jpg', 'Musée alsacien'),
         // prettier-ignore
@@ -2914,21 +3128,173 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q1561438', 'Palais Rohan', 'monument', ['monuments', 'history', 'photo'], 48.581, 7.752, 2, 'Le palais Rohan se situe dans le centre-ville de Strasbourg, Bas-Rhin, à côté de la cathédrale. Il abrite aujourd\'hui trois musées, le musée des Arts décoratifs, le musée des Beaux-Arts et le Musée archéologique.', 'Palais Rohan Jan 2020 (cropped).jpg', 'Palais Rohan (Strasbourg)'),
         // prettier-ignore
+        p('Q661723', 'Maison Kammerzell', 'monument', ['monuments', 'history', 'photo'], 48.58194, 7.74972, 2, 'La maison Kammerzell /kʰa.məʁ.tse:l/ – aussi appelée s\'Kammerzellhüs en dialecte strasbourgeois – est un monument historique de la ville de Strasbourg, archétype de la maison alsacienne à colombage du XVIe siècle, située au n° 16 de la place de la Cathédrale.', '16 Place de la Chathédrale Strasbourg 20200124 002.jpg', 'Maison Kammerzell'),
+        // prettier-ignore
+        p('Q3338708', 'Neustadt', 'neighborhood', ['photo', 'shopping'], 48.5872, 7.7538, 2, 'La Neustadt – littéralement « nouvelle ville » en allemand – , parfois appelée « quartier impérial », est l\'extension et la modernisation de la ville de Strasbourg réalisée par les autorités allemandes pendant la période du Reichsland Elsass-Lothringen.', 'Palais Rhin Strasbourg 6.jpg', 'Neustadt (Strasbourg)'),
+        // prettier-ignore
+        p('Q2423937', 'Bâtiment Louise-Weiss', 'monument', ['monuments', 'history', 'photo'], 48.59738, 7.76958, 2, 'Le bâtiment Louise-Weiss, aussi appelé immeuble du Parlement européen nº 4 (IPE 4), est le siège du Parlement européen (le Parlement de l\'Union européenne ou UE) situé à Strasbourg en France.', 'Inauguration EYE2014 Parlement européen Strasbourg 9 mai 2014.jpg', 'Bâtiment Louise-Weiss'),
+        // prettier-ignore
+        p('Q2716513', 'Horloge astronomique de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.58201, 7.75144, 2, 'L\'horloge astronomique de la cathédrale Notre-Dame de Strasbourg est un chef-d\'œuvre de la Renaissance, considéré à l\'époque comme faisant partie des sept merveilles de l\'Allemagne. Elle est classée monument historique depuis le 15 avril 1987.', 'Strasbourg Cathedral Astronomical Clock - Diliff.jpg', 'Horloge astronomique de Strasbourg'),
+        // prettier-ignore
         p('Q1504491', 'Église Saint-Paul de Strasbourg', 'church', ['monuments', 'history'], 48.5861, 7.75971, 2, 'L’église Saint-Paul de Strasbourg (« Paulskirche » en allemand) est située à l\'intersection des quais Zorn et Mullenheim, au confluent de l\'Aar et de l\'Ill.', 'Église réformée Saint-Paul @ Strasbourg (44894771264).jpg', 'Église Saint-Paul de Strasbourg'),
         // prettier-ignore
         p('Q2212725', 'Église Saint-Pierre-le-Vieux de Strasbourg', 'church', ['monuments', 'history'], 48.58278, 7.73972, 2, 'L\'église Saint-Pierre-le-Vieux est une église ancienne située dans la ville Strasbourg. C\'est un simultaneum, un édifice de culte voué conjointement aux confessions protestante et catholique. Édifiée de 1381 à 1428, l\'église passe à la Réforme en 1529.', 'Side view of Saint-Pierre-le-Vieux (day).jpg', 'Église Saint-Pierre-le-Vieux de Strasbourg'),
+        // prettier-ignore
+        p('Q3330600', 'Musée historique de Strasbourg', 'museum', ['museums', 'history'], 48.58, 7.75083, 2, 'Le musée historique de la ville de Strasbourg est un musée consacré à l\'histoire de la ville. Il est situé au no 2 de la rue du Vieux-Marché-aux-Poissons, au bord de l\'Ill, entre la place de la Cathédrale et celle du Corbeau.', 'FR-67-Strasbourg29.JPG', 'Musée historique de Strasbourg'),
         // prettier-ignore
         p('Q1534869', 'Église protestante Saint-Pierre-le-Jeune de Strasbourg', 'church', ['monuments', 'history'], 48.58556, 7.74639, 2, 'L’église protestante Saint-Pierre-le-Jeune est un édifice de culte luthérien situé à Strasbourg dans le département français du Bas-Rhin en région Grand Est. Elle se situe place Saint-Pierre-le-Jeune dans le centre historique de la ville.', 'Strasbourg - église St. Pierre le jeune protestant - 1.jpg', 'Église protestante Saint-Pierre-le-Jeune de Strasbourg'),
         // prettier-ignore
         p('Q3115094', 'Grande mosquée de Strasbourg', 'church', ['monuments', 'history'], 48.57306, 7.73717, 2, 'La grande mosquée de Strasbourg se trouve dans le quartier du Heyritz à Strasbourg en Alsace. Inaugurée en 2012, elle remplace une salle de prière installée depuis 1982 dans une ancienne usine.', 'Strasbourg la grande mosquée 2013 b.jpg', 'Grande mosquée de Strasbourg'),
         // prettier-ignore
+        p('Q847007', 'Musée de l\'Œuvre Notre-Dame', 'museum', ['museums', 'history'], 48.5809, 7.75138, 2, 'Le musée de l’Œuvre Notre-Dame est un musée de Strasbourg consacré aux arts à Strasbourg et dans les territoires du Rhin supérieur (Alsace, pays de Bade, Suisse rhénane, Palatinat) depuis le haut Moyen Âge jusqu’au rattachement de Strasbourg à la France,…', 'Strasbourg place du Château Maison de l\'Œuvre Notre-Dame octobre 2013 01.jpg', 'Musée de l\'Œuvre Notre-Dame'),
+        // prettier-ignore
+        p('Q1955722', 'Musée des Arts décoratifs de Strasbourg', 'museum', ['museums', 'art'], 48.58111, 7.75222, 2, 'Le musée des Arts décoratifs de Strasbourg est un musée consacré aux arts décoratifs, installé au rez-de-chaussée de l’ancienne résidence des princes-évêques de la métropole alsacienne, le palais Rohan.', 'Paul Hannong Strassburg.jpg', 'Musée des Arts décoratifs de Strasbourg'),
+        // prettier-ignore
         p('Q1753950', 'Place Kléber', 'monument', ['monuments', 'history', 'photo'], 48.58333, 7.74611, 2, 'La place Kléber (en allemand : Kleberplatz ; en alsacien : Klewerplàtz) est la principale place publique du centre-ville de Strasbourg.', 'Place Kléber on a rainy day.jpg', 'Place Kléber'),
+        // prettier-ignore
+        p('Q740045', 'Église Saint-Guillaume de Strasbourg', 'church', ['monuments', 'history'], 48.58208, 7.75778, 2, 'L’église Saint-Guillaume (également appelée Wilhelmerkirche en allemand) est une église luthérienne à Strasbourg, en France. La paroisse est membre de l\'Union des Églises protestantes d\'Alsace et de Lorraine.', 'Strasbourg - Wilhelmskirche.jpg', 'Église Saint-Guillaume de Strasbourg'),
+        // prettier-ignore
+        p('Q571330', 'Église Saint-Nicolas de Strasbourg', 'church', ['monuments', 'history'], 48.5783, 7.74833, 2, 'L\'église Saint-Nicolas de Strasbourg est située quai Saint-Nicolas dans le quartier du Finkwiller. Bordant l\'Ill, elle se trouve dans le centre historique de la ville.', 'Strasbourg Tram.JPG', 'Église Saint-Nicolas de Strasbourg'),
+        // prettier-ignore
+        p('Q2212718', 'Église catholique Saint-Pierre-le-Jeune de Strasbourg', 'church', ['monuments', 'history'], 48.58833, 7.74889, 2, 'L\'église catholique Saint-Pierre-le-Jeune est un édifice de style néo-roman et néo-byzantin situé à Strasbourg dans le département français du Bas-Rhin en région Grand Est.', 'Église catholique St Pierre Jeune Strasbourg 6.jpg', 'Église catholique Saint-Pierre-le-Jeune de Strasbourg'),
         // prettier-ignore
         p('Q220280', 'Musée zoologique de la ville de Strasbourg', 'museum', ['museums', 'history'], 48.5829, 7.7648, 2, 'Le Musée zoologique de la ville de Strasbourg présente des collections de zoologie appartenant à la Ville de Strasbourg. Longtemps géré par du personnel universitaire, il fait aujourd\'hui partie intégrante du réseau des musées de la Ville de Strasbourg.', 'Musée zoologique de Strasbourg.JPG', 'Musée zoologique de la ville de Strasbourg'),
         // prettier-ignore
         p('Q643186', 'Palais du Rhin', 'monument', ['monuments', 'history', 'photo'], 48.5876, 7.7526, 2, 'Le palais du Rhin, ancien palais impérial, se situe à Strasbourg sur la place de la République qu’il domine de son imposant dôme.', 'Palais Rhin Strasbourg 6.jpg', 'Palais du Rhin'),
         // prettier-ignore
+        p('Q2335112', 'Église Sainte-Aurélie de Strasbourg', 'church', ['monuments', 'history'], 48.58139, 7.73333, 2, 'L’église Sainte-Aurélie de Strasbourg est située rue Martin-Bucer dans le quartier de la Gare. C\'est une église protestante luthérienne de la confession d\'Augsbourg.', 'Strasbourg église Sainte-Aurélie avril 2015.jpg', 'Église Sainte-Aurélie de Strasbourg'),
+        // prettier-ignore
+        p('Q692407', 'Église Sainte-Madeleine de Strasbourg', 'church', ['monuments', 'history'], 48.58, 7.75472, 2, 'L’église Sainte-Madeleine (appelée également Magdalenenkirche en allemand) est bâtie au début du XXe siècle sur des vestiges datant du XIVe siècle. Reconstruite à l\'identique après la Seconde Guerre mondiale, elle se situe dans le centre-ville de Strasbourg.', 'Église Ste Madeleine (Strasbourg).jpg', 'Église Sainte-Madeleine de Strasbourg'),
+        // prettier-ignore
+        p('Q584771', 'Église du Temple-Neuf de Strasbourg', 'church', ['monuments', 'history'], 48.58328, 7.74842, 2, 'L\'église du Temple Neuf est une église du culte protestant, rattachée à l’Union des Églises protestantes d\'Alsace et de Lorraine (UEPAL), située sur la Grande Île de Strasbourg.', 'Absolute temple neuf 01.jpg', 'Église du Temple-Neuf de Strasbourg'),
+        // prettier-ignore
+        p('Q758467', 'Aubette', 'monument', ['monuments', 'history', 'photo'], 48.58389, 7.74569, 2, 'Le bâtiment de l\'Aubette de Strasbourg est un long immeuble de facture classique, fermant la face nord de la place Kléber, la place centrale de Strasbourg. Ancien bâtiment militaire puis centre de loisirs, il fut construit de 1765 à 1778.', 'Strasbourg Aubette février 2014.jpg', 'Aubette (Strasbourg)'),
+        // prettier-ignore
+        p('Q649614', 'Église Saint-Étienne de Strasbourg', 'church', ['monuments', 'history'], 48.58333, 7.75583, 2, 'L’église Saint-Étienne de Strasbourg se situe place Saint-Étienne, dans l’enceinte du collège épiscopal du même nom, dans le centre historique de la ville. Elle fait l’objet d’un classement au titre des monuments historiques depuis 1862.', 'Église Saint-Étienne de Strasbourg août 2018.jpg', 'Église Saint-Étienne de Strasbourg'),
+        // prettier-ignore
+        p('Q2845867', 'Ancienne douane de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.57947, 7.74969, 2, 'L’ancienne douane de Strasbourg - aussi appelée s\'Kaafhüs en dialecte strasbourgeois - est un bâtiment situé dans le centre historique de la ville sur la Grande Île.', 'Strasbourg l\'Ancienne Douane en 2013.JPG', 'Ancienne douane de Strasbourg'),
+        // prettier-ignore
+        p('Q782003', 'Musée archéologique de Strasbourg', 'museum', ['museums', 'history'], 48.58111, 7.75222, 2, 'Le musée archéologique de la ville de Strasbourg est l\'un des plus importants musées d’archéologie de France dans le domaine des « Antiquités nationales » après le musée d\'archéologie nationale de Saint-Germain-en-Laye, près de Paris.', 'Cour intérieure Palais des Rohan Strasbourg.jpg', 'Musée archéologique de Strasbourg'),
+        // prettier-ignore
+        p('Q663612', 'Opéra national du Rhin', 'monument', ['localCulture', 'monuments'], 48.5858, 7.75206, 2, 'L\'Opéra national du Rhin (OnR) ou simplement l\'Opéra du Rhin est une institution lyrique et chorégraphique française issue de la fusion en 1972 des ensembles de Strasbourg, Mulhouse et Colmar, fusion initiée par le comédien, metteur en scène et adjoint à…', 'Opera-national-rhin-logo.jpg', 'Opéra national du Rhin'),
+        // prettier-ignore
         p('Q5412477', 'Palais des droits de l\'homme', 'monument', ['monuments', 'history', 'photo'], 48.59694, 7.77472, 2, 'Le Palais des droits de l\'homme est un édifice inauguré en 1995 à Strasbourg en France, conçu par l\'architecte britannique Richard Rogers pour accueillir la Cour européenne des droits de l\'homme.', 'Cour européenne des droits de l\'homme (Strasbourg) (2).jpg', 'Palais des droits de l\'homme'),
+        // prettier-ignore
+        p('Q3361224', 'Palais universitaire de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.5848, 7.76242, 2, 'Le palais universitaire de Strasbourg, familièrement appelé « palais u », est un bâtiment de style néo-Renaissance, construit entre 1879 et 1884 sous la direction de l\'architecte Otto Warth et inauguré par l\'empereur Guillaume Ier de Prusse en 1884.', 'Palais Universitaire, Strasbourg.jpg', 'Palais universitaire de Strasbourg'),
+        // prettier-ignore
+        p('Q2885001', 'Barrage Vauban', 'monument', ['monuments', 'history', 'photo'], 48.57944, 7.73806, 2, 'Le barrage Vauban, aussi appelé « Grande Écluse de fortification », est un pont-écluse classé monument historique situé à Strasbourg. On lui a donné d\'autres noms au cours de l\'histoire : écluse aux farines, pont-casemate.', 'Strasbourg Barrage Vauban après restauration 2012-01.jpg', 'Barrage Vauban'),
+        // prettier-ignore
+        p('Q655668', 'Cabinet des estampes et des dessins de Strasbourg', 'museum', ['museums', 'art'], 48.57497, 7.79057, 2, 'Le cabinet des estampes et des dessins de Strasbourg est une collection d\'arts graphiques faisant partie des Musées de la Ville de Strasbourg.', 'Strasbourg-Cabinet des Estampes et des Dessins.jpg', 'Cabinet des estampes et des dessins de Strasbourg'),
+        // prettier-ignore
+        p('Q1088203', 'Château de Pourtalès', 'monument', ['monuments', 'history', 'photo'], 48.6082, 7.8001, 2, 'Le château de Pourtalès (en alsacien : \'s Renouards Guet) s\'élève dans le parc du même nom, au nord-est de la Robertsau, l\'ancien faubourg maraîcher de la ville de Strasbourg.', 'Strasbourg Pourtalès 02.JPG', 'Château de Pourtalès'),
+        // prettier-ignore
+        p('Q3115137', 'Grande synagogue de la Paix', 'church', ['monuments', 'history'], 48.59024, 7.7567, 2, 'La grande synagogue de la Paix est un édifice cultuel et culturel consistorial juif qui accueille également un centre communautaire, siège de la communauté israélite de Strasbourg, et du grand-rabbinat du Bas-Rhin.', 'Strasbourg synagogue de la Paix février 2014.jpg', 'Grande synagogue de la Paix'),
+        // prettier-ignore
+        p('Q3389735', 'Hôtel de Hanau', 'monument', ['monuments', 'history', 'photo'], 48.58464, 7.75069, 2, 'L\'hôtel de Hanau est un monument historique situé place Broglie à Strasbourg, dans le département français du Bas-Rhin. C\'est aujourd\'hui l\'hôtel de ville de Strasbourg.', 'Strasbourg Hôtel de Hanau.jpg', 'Hôtel de Hanau'),
+        // prettier-ignore
+        p('Q2743795', 'Jardin botanique de l\'université de Strasbourg', 'park', ['nature', 'family'], 48.58294, 7.76806, 2, 'Le jardin botanique de l\'université de Strasbourg est un jardin botanique fondé en 1619 au sein de l\'ancienne Académie protestante de la ville, devenu deux ans plus tard université de Strasbourg.', 'Observatoire-Strasbourg.JPG', 'Jardin botanique de l\'université de Strasbourg'),
+        // prettier-ignore
+        p('Q24342866', 'Mosquée Eyyûb Sultan de Strasbourg', 'church', ['monuments', 'history'], 48.56224, 7.7449, 2, 'La mosquée Eyyûb Sultan de Strasbourg est un lieu de culte musulman géré par la Confédération islamique du Millî Görüş. La mosquée, en construction, est située à Strasbourg, dans le quartier de la Meinau.', 'La mosquée Eyyûb Sultan de Strasbourg.jpg', 'Mosquée Eyyûb Sultan de Strasbourg'),
+        // prettier-ignore
+        p('Q15952911', 'Palais des Fêtes de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.5909, 7.74935, 2, 'Le palais des Fêtes, à l\'origine Sängerhaus en allemand aussi appelé Gsangverein par métonymie en alsacien, est une salle de spectacle strasbourgeoise de 1 200 places située dans le quartier de la Neustadt.', 'Strasbourg PalaisFêtes 01.jpg', 'Palais des Fêtes de Strasbourg'),
+        // prettier-ignore
+        p('Q3361167', 'Palais du Gouverneur militaire de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.5851, 7.75188, 2, 'Le palais du Gouverneur militaire de Strasbourg — aussi appelé hôtel du Gouverneur — est un bâtiment construit en 1754 à Strasbourg, classé en partie en 1931.', 'Strasbourg hotZweibrucken16.jpg', 'Palais du Gouverneur militaire de Strasbourg'),
+        // prettier-ignore
+        p('Q3389841', 'Place Gutenberg', 'monument', ['monuments', 'history', 'photo'], 48.58164, 7.74893, 2, 'La place Gutenberg (en alsacien Guteberriplatz ; en allemand Gutenbergplatz) est située dans la Grande Île de Strasbourg. Elle fut aménagée vers 1100.', 'Strasbourg place Gutenberg novembre 2013 04.jpg', 'Place Gutenberg'),
+        // prettier-ignore
+        p('Q3390435', 'Place de la République', 'monument', ['monuments', 'history', 'photo'], 48.58726, 7.75397, 2, 'La place de la République est située dans le quartier de la Neustadt (« nouvelle ville » en allemand) à Strasbourg.', 'Espace vert de la Place de la République, Strasbourg.jpg', 'Place de la République (Strasbourg)'),
+        // prettier-ignore
+        p('Q3397780', 'Ponts couverts', 'monument', ['monuments', 'history', 'photo'], 48.57989, 7.73953, 2, 'Les ponts couverts de Strasbourg constituent un ensemble de trois ponts enjambant l\'Ill au cœur du quartier de la Petite France. Entre les XIIIe et XVIIIe siècles, il y avait à cet endroit quatre ponts couverts.', null, 'Ponts couverts (Strasbourg)'),
+        // prettier-ignore
+        p('Q960259', 'Église Saint-Maurice de Strasbourg', 'church', ['monuments', 'history'], 48.58472, 7.77056, 2, 'L’église Saint-Maurice de Strasbourg se situe place Arnold, en bordure de l\'avenue de la Forêt-Noire, dans la Neustadt. Ancienne église de garnison catholique, elle est construite à la fin du XIXe siècle lors de l\'annexion.', 'Eglise Saint-Maurice de Strasbourg (26865233607).jpg', 'Église Saint-Maurice de Strasbourg'),
+        // prettier-ignore
+        p('Q739957', 'Le Vaisseau', 'experience', ['family', 'nature'], 48.57286, 7.77222, 2, 'Le Vaisseau est un centre de culture scientifique, technique et industrielle (CCSTI) situé à Strasbourg. Destiné aux enfants et jeunes de 3 à 15 ans, il dépend de la Collectivité européenne d\'Alsace.', null, 'Le Vaisseau'),
+        // prettier-ignore
+        p('Q3329373', 'Musée Tomi-Ungerer – Centre international de l\'illustration', 'museum', ['museums', 'history'], 48.58569, 7.75514, 2, 'Le musée Tomi-Ungerer – Centre international de l\'illustration, situé à Strasbourg, regroupe un fonds important de dessins, archives, jouets et revues donnés à sa ville natale par l\'artiste français Tomi Ungerer (1931-2019).', 'Strasbourg Musée Tomi Ungerer décembre 2012.JPG', 'Musée Tomi-Ungerer – Centre international de l\'illustration'),
+        // prettier-ignore
+        p('Q19963129', 'Mère Kinzig', 'monument', ['monuments', 'history', 'photo'], 48.57321, 7.8112, 2, 'La statue de la Mère Kinzig (en allemand : Mutter Kinzig) est située dans la ville allemande de Kehl. Faite en fonte, elle date de 1861. Elle représente une jolie femme nue, qui a été qualifiée de « plus belle fille de Kehl ».', 'Kehl Mutter Kinzig.jpg', 'Mère Kinzig'),
+        // prettier-ignore
+        p('Q14627749', 'Neue Bau', 'monument', ['monuments', 'history', 'photo'], 48.581, 7.74827, 2, 'Le Neue Bau est un monument historique du XVIe siècle, situé à Strasbourg. Il s\'agissait à l\'origine d\'une extension de l\'Hôtel de Ville. Il abrite aujourd\'hui la Chambre de commerce et d\'industrie de Strasbourg et celle régionale d’Alsace.', 'Strasbourg place Gutenberg Chambre de commerce et d\'industrie novembre 2013.jpg', 'Neue Bau'),
+        // prettier-ignore
+        p('Q15952921', 'Palais épiscopal de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.5846, 7.75321, 2, 'Le Palais épiscopal est un monument historique situé à Strasbourg, dans le département français du Bas-Rhin.', 'Strasbourg Eveché01.JPG', 'Palais épiscopal de Strasbourg'),
+        // prettier-ignore
+        p('Q3364190', 'Parc de l\'Orangerie', 'park', ['nature', 'family'], 48.59188, 7.776, 2, 'Le parc de l\'Orangerie est un parc public de la ville de Strasbourg. Il est situé en face du Palais de l’Europe et proche des autres institutions européennes dans le quartier de l\'Orangerie, au sein de la Neustadt. Sa superficie est de 26 hectares.', 'Absolute Pavillon Joséphine 01.jpg', 'Parc de l\'Orangerie'),
+        // prettier-ignore
+        p('Q2055982', 'Passerelle Mimram', 'monument', ['monuments', 'history', 'photo'], 48.56917, 7.80361, 2, 'La passerelle Mimram ou des Deux-Rives est une passerelle pour piétons et cyclistes qui relie les deux parties du jardin des Deux Rives situées de chaque côté du Rhin, entre la ville française de Strasbourg et la ville allemande de Kehl.', 'PasserelleMimram-J2R-RemiLEBLOND.jpg', 'Passerelle Mimram'),
+        // prettier-ignore
+        p('Q21295403', 'Place Broglie', 'monument', ['monuments', 'history', 'photo'], 48.58514, 7.75042, 2, 'La place Broglie (en allemand : Broglieplatz ; en dialecte alsacien aussi Bröjel ou Rossmärik) est une voie de Strasbourg.', 'Place broglie.JPG', 'Place Broglie'),
+        // prettier-ignore
+        p('Q3390470', 'Place de la Cathédrale', 'monument', ['monuments', 'history', 'photo'], 48.5815, 7.7502, 2, 'La place de la Cathédrale de Strasbourg (en allemand Münsterplatz, en dialecte alsacien Müensterplatz) est une des principales places de la ville. Elle se situe aux alentours de la cathédrale Notre-Dame.', '16 Place de la Chathédrale Strasbourg 20200124 005.jpg', 'Place de la Cathédrale (Strasbourg)'),
+        // prettier-ignore
+        p('Q1424061', 'Église Saint-Jean de Strasbourg', 'church', ['monuments', 'history'], 48.5844, 7.74028, 2, 'L’église Saint-Jean de Strasbourg est une église catholique dédiée à saint Jean Baptiste. Elle se trouve quai Saint-Jean dans le quartier de la Gare. L\'édifice fait l\'objet d\'une inscription au titre des monuments historiques depuis le 21 février 1946.', 'Église Saint-Jean-Baptiste Strasbourg 20230528 0177.jpg', 'Église Saint-Jean de Strasbourg'),
+        // prettier-ignore
+        p('Q17500421', 'Église de Tous-les-Saints de Strasbourg', 'church', ['monuments', 'history'], 48.59027, 7.78668, 2, 'L’église de Tous-les-Saints est une église orthodoxe russe situé à Strasbourg, en France. Elle est située dans le quartier du Conseil des XV au bord du canal de la Marne au Rhin.', 'Église orthodoxe de tous les saints de Strasbourg mai 2020.jpg', 'Église de Tous-les-Saints de Strasbourg'),
+        // prettier-ignore
+        p('Q15940346', 'Château Klinglin', 'monument', ['monuments', 'history', 'photo'], 48.53233, 7.71553, 2, 'Le château Klinglin est un monument historique situé à Illkirch-Graffenstaden, dans le département français du Bas-Rhin. Le château a été détruit pendant la Révolution. Il ne subsiste que le parc et le bâtiment de l\'orangerie.', 'Illkirch rteLyon 106 (2).JPG', 'Château Klinglin'),
+        // prettier-ignore
+        p('Q16964729', 'Château Vodou', 'museum', ['museums', 'history'], 48.58045, 7.72864, 2, 'Le Château Vodou (ou Château musée Vodou) est situé à Strasbourg dans le département du Bas-Rhin en Alsace.', 'Musée Vodou collection Arbogast Strasbourg mai 2014-02.jpg', 'Château Vodou'),
+        // prettier-ignore
+        p('Q3079006', 'Forêt de la Robertsau', 'park', ['nature', 'family'], 48.617, 7.817, 2, 'La forêt de la Robertsau est l\'une des deux forêts rhénanes — l\'autre étant la forêt du Neuhof — entourant la ville de Strasbourg en Alsace. Elle se trouve au nord de la ville, en bordure du Rhin.', 'Forêt de la Robertsau-Allée de la Digue.JPG', 'Forêt de la Robertsau'),
+        // prettier-ignore
+        p('Q3162543', 'Jardin des Deux-Rives', 'park', ['nature', 'family'], 48.5693, 7.8029, 2, 'Le jardin des Deux-Rives (allemand : Garten der zwei Ufer) est un parc public transfrontalier entre la ville de Strasbourg en France et la ville de Kehl en Allemagne. Il est situé de part et d\'autre du Rhin avec une passerelle pour relier les deux parties.', 'PasserelleMimram-J2R-RemiLEBLOND.jpg', 'Jardin des Deux-Rives'),
+        // prettier-ignore
+        p('Q3391658', 'Planétarium de Strasbourg', 'experience', ['family', 'nature'], 48.5833, 7.76778, 2, 'Le Planétarium du Jardin des Sciences est un planétarium situé dans le quartier de la Neustadt à Strasbourg, plus précisément au cœur du campus historique. Il dépend du Jardin des Sciences de l\'Université de Strasbourg.', 'Planétarium - crédit photo jds-unistra.jpg', 'Planétarium de Strasbourg'),
+        // prettier-ignore
+        p('Q1789295', 'Synagogue de Wolfisheim', 'church', ['monuments', 'history'], 48.58333, 7.66733, 2, 'La synagogue de Wolfisheim, située rue du Milieu, a été construite en 1894 en grès des Vosges et a été préservée de la destruction pendant la Seconde Guerre mondiale.', 'Synagogue de Wolfisheim.JPG', 'Synagogue de Wolfisheim'),
+        // prettier-ignore
+        p('Q1101504', 'Église Saint-Louis de Strasbourg', 'church', ['monuments', 'history'], 48.57833, 7.74556, 2, 'L’église Saint-Louis de Strasbourg est située rue Saint-Louis, dans le quartier du Finkwiller. De style baroque, elle est affectée au culte catholique.', 'Strasbourg-Eglise Saint-Louis (1).jpg', 'Église Saint-Louis de Strasbourg'),
+        // prettier-ignore
+        p('Q3586133', 'Église réformée du Bouclier', 'church', ['monuments', 'history'], 48.58064, 7.74418, 2, 'L\'église réformée du Bouclier – parfois appelée « temple du Bouclier » – est une église de culte protestant réformé située en plein cœur de Strasbourg. Elle est rattachée à l’Union des Églises protestantes d\'Alsace et de Lorraine (UEPAL).', 'Strasbourg église réformée du Bouclier août 2013.jpg', 'Église réformée du Bouclier'),
+        // prettier-ignore
+        p('Q2943268', 'Cave historique des hospices de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.57578, 7.74639, 2, 'La cave historique des hospices de Strasbourg est une cave à vin médiévale de 1 200 m2 du XIVe siècle, du vignoble d\'Alsace, construite entre 1393 et 1395, dans l\'enceinte de l\'hôpital civil de Strasbourg, inscrit aux monuments historiques depuis 1929.', 'Wine Cellar (31618900010).jpg', 'Cave historique des hospices de Strasbourg'),
+        // prettier-ignore
+        p('Q18380188', 'Chapelle de la Toussaint', 'church', ['monuments', 'history'], 48.58735, 7.74537, 2, 'La chapelle de la Toussaint est située dans l\'enceinte de la clinique de la Toussaint dans la rue du même nom (quartier des Halles) à Strasbourg.', 'Strasbourg ChToussaint 01.JPG', 'Chapelle de la Toussaint (Strasbourg)'),
+        // prettier-ignore
+        p('Q18379997', 'Chapelle des Diaconesses de Strasbourg', 'church', ['monuments', 'history'], 48.57701, 7.7439, 2, 'La chapelle des Diaconesses ou chapelle du Diaconat est située rue Sainte-Élisabeth dans le quartier du Finkwiller à Strasbourg. Cette chapelle sert aux Diaconesses de Strasbourg.', 'Strasbourg chapelle des Diaconnesses février 2014 02.jpg', 'Chapelle des Diaconesses de Strasbourg'),
+        // prettier-ignore
+        p('Q2972449', 'Cimetière Nord de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.61, 7.7748, 2, 'Le Cimetière Nord est un cimetière situé dans le quartier de la Robertsau à Strasbourg.', 'Cimetière Nord de Strasbourg (7).jpg', 'Cimetière Nord de Strasbourg'),
+        // prettier-ignore
+        p('Q206263', 'Citadelle de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.57735, 7.77334, 2, 'La citadelle de Strasbourg est un ouvrage de fortification militaire construit à Strasbourg sous la direction de Vauban et Jacques Tarade entre 1681 et 1685, après l’annexion de la ville par le royaume de France en 1681.', 'Citadelle de Strasbourg - plan relief 1863.jpg', 'Citadelle de Strasbourg'),
+        // prettier-ignore
+        p('Q771407', 'Lac du Baggersee', 'park', ['nature', 'family'], 48.54333, 7.74528, 2, 'Le lac du Baggersee est un lac artificiel situé sur la commune d\'Illkirch-Graffenstaden, à 5 km du centre-ville de Strasbourg. Le lac est une ancienne gravière aménagée et dotée d\'une plage.', 'Baggersee, view to the northern part - panoramio.jpg', 'Lac du Baggersee'),
+        // prettier-ignore
+        p('Q14628592', 'Maison des Tanneurs', 'monument', ['monuments', 'history', 'photo'], 48.58144, 7.74182, 2, 'La Maison des Tanneurs est une maison à colombages alsacienne située dans le quartier de la Petite France à Strasbourg. Érigée en 1572, lors de la Renaissance strasbourgeoise, elle est classée aux monuments historiques depuis le 7 mars 1927.', 'Miroir parfait.JPG', 'Maison des Tanneurs (Strasbourg)'),
+        // prettier-ignore
+        p('Q4917235', 'Mikvé de Bischheim', 'monument', ['monuments', 'history', 'photo'], 48.6147, 7.7553, 2, 'Le mikvé de Bischheim est un monument historique situé à Bischheim, dans le département français du Bas-Rhin.', 'Miqvé de la Cour des Boecklin.jpg', 'Mikvé de Bischheim'),
+        // prettier-ignore
+        p('Q3330101', 'Musée de minéralogie de Strasbourg', 'museum', ['museums', 'history'], 48.5835, 7.76318, 2, 'Le Musée de minéralogie de Strasbourg est un musée de minéralogie français installé depuis 1890 sur le site de l\'ancienne université impériale et aujourd\'hui au cœur du campus central de Strasbourg.', 'Musée de minéralogie-Strasbourg.jpg', 'Musée de minéralogie de Strasbourg'),
+        // prettier-ignore
+        p('Q16509945', 'Parc de l\'Étoile', 'park', ['nature', 'family'], 48.57357, 7.75467, 2, 'Le parc de l’Étoile est un parc public de la ville de Strasbourg, situé au centre de la place du même nom, dans le nord du quartier de Neudorf. Il fait le lien entre le Neudorf et le centre-ville.', 'Strasbourg panorama place de l\'Etoile janvier 2013 02.jpg', 'Parc de l\'Étoile'),
+        // prettier-ignore
+        p('Q3364343', 'Parc du Contades', 'park', ['nature', 'family'], 48.59072, 7.75825, 2, 'Le parc du Contades est un parc public de la ville de Strasbourg. Situé dans la Neustadt, il a été créé en 1764 par le Maréchal Louis Georges Érasme de Contades sur l’emplacement d’un ancien champ de tir (« Schiessrain »).', 'Contades strasbourg.JPG', 'Parc du Contades (Strasbourg)'),
+        // prettier-ignore
+        p('Q3390585', 'Place du Château', 'monument', ['monuments', 'history', 'photo'], 48.58138, 7.75142, 2, 'La place du Château (en allemand standard et en dialecte alsacien Schlossplatz) est située dans la Grande Île de Strasbourg. Construite en 1215, elle change plusieurs fois de nom.', 'Place du Château @ Observatory @ Cathédrale Notre-Dame de Strasbourg @ Strasbourg (31708509068).jpg', 'Place du Château (Strasbourg)'),
+        // prettier-ignore
+        p('Q3508011', 'Synagogue consistoriale de la rue Sainte-Hélène', 'church', ['monuments', 'history'], 48.58197, 7.74483, 2, 'La première synagogue consistoriale de Strasbourg était un édifice religieux, situé 14 rue Sainte-Hélène, au cœur de la cité.', 'Strasbourg synagogue rue Sainte Hélène extérieur 1890.jpg', 'Synagogue consistoriale de la rue Sainte-Hélène (Strasbourg 1834-1898)'),
+        // prettier-ignore
+        p('Q14627731', 'Bains municipaux de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.58353, 7.75974, 2, 'Les Bains municipaux de Strasbourg sont un établissement municipal de bains publics installé boulevard de la Victoire dans le quartier de la Neustadt à Strasbourg.', 'Bains municipaux (Strasbourg).jpg', 'Bains municipaux de Strasbourg'),
+        // prettier-ignore
+        p('Q26904321', 'Cité-jardin Ungemach', 'park', ['nature', 'family'], 48.5969, 7.76516, 2, 'La cité-jardin Ungemach est une cité-jardin créée au début des années 1920 et située dans le quartier du Wacken, au nord de Strasbourg.', 'Cité-jardin Ungemach-Strasbourg(13).jpg', 'Cité-jardin Ungemach'),
+        // prettier-ignore
+        p('Q14627758', 'Enceinte de Strasbourg', 'monument', ['monuments', 'history', 'photo'], 48.57333, 7.75222, 2, 'L\'enceinte de Strasbourg est un ensemble de constructions militaires (murs crénelés, fossés, tours, bastions, forts) destiné à protéger la ville d\'une attaque ennemie.', 'Absolute Strasbourg 1644 Merian 01.jpg', 'Enceinte de Strasbourg'),
+        // prettier-ignore
+        p('Q16303725', 'Musée Adolf-Michaelis', 'museum', ['museums', 'history'], 48.58478, 7.76242, 2, 'Le musée Adolf-Michaelis — ou gypsothèque de Strasbourg — est un musée qui conserve la collection de l’institut d’archéologie classique de l’université de Strasbourg.', 'Logo Musée Adolphe Michaelis.png', 'Musée Adolf-Michaelis'),
+        // prettier-ignore
+        p('Q16510049', 'Parc du Heyritz', 'park', ['nature', 'family'], 48.57281, 7.74548, 2, 'Le parc du Heyritz est un parc public de la ville de Strasbourg, situé à proximité de l\'hôpital civil et de la place de l’Étoile et bordé par le bassin de l\'Hôpital.', 'Heyritz 6.JPG', 'Parc du Heyritz'),
+        // prettier-ignore
+        p('Q16964737', 'Passerelle de l\'Abreuvoir', 'monument', ['monuments', 'history', 'photo'], 48.58139, 7.75472, 2, 'La passerelle de l\'Abreuvoir est un petit pont métallique qui enjambe l\'Ill à Strasbourg, dans le quartier de la Krutenau. Reliant la ruelle de l\'Abreuvoir au quai des Bateliers, en face du no 34, elle est réservée aux piétons et aux cyclistes.', 'Strasbourg passerelle de l\'Abreuvoir août 2013.jpg', 'Passerelle de l\'Abreuvoir'),
+        // prettier-ignore
+        p('Q3389724', 'Place Benjamin-Zix', 'monument', ['monuments', 'history', 'photo'], 48.58134, 7.74217, 2, 'La place Benjamin-Zix est une place de Strasbourg, située dans le quartier de la Petite France.', 'Strasbourg-Place Benjamin-Zix.jpg', 'Place Benjamin-Zix'),
+        // prettier-ignore
+        p('Q3390204', 'Place d\'Austerlitz', 'monument', ['monuments', 'history', 'photo'], 48.57786, 7.75347, 2, 'La Place d\'Austerlitz est située à Strasbourg, dans le quartier de la Bourse, qui est englobé dans le quartier Bourse - Esplanade - Krutenau, au sud de la Grande Île.', 'Strasbourg place d\'Austerlitz février 2014-3.jpg', 'Place d\'Austerlitz'),
+        // prettier-ignore
+        p('Q3390305', 'Place de l\'Homme-de-Fer', 'monument', ['monuments', 'history', 'photo'], 48.58417, 7.74472, 2, 'La place de l’Homme-de-Fer (en alsacien Isernemannsplatz, en allemand Eisernermannsplatz) est une place du centre-ville de Strasbourg, située à l’extrémité nord de la place Kléber.', null, 'Place de l\'Homme-de-Fer'),
+        // prettier-ignore
+        p('Q16670302', 'Place des Bateliers', 'monument', ['monuments', 'history', 'photo'], 48.58094, 7.75581, 2, 'La place des Bateliers, est une place de la ville de Strasbourg, en France.', null, 'Place des Bateliers'),
+        // prettier-ignore
+        p('Q15712293', 'Place du Corbeau', 'monument', ['monuments', 'history', 'photo'], 48.57925, 7.75138, 2, 'La place du Corbeau est une place de Strasbourg.', '2011.09.17.155201 View south cathedral Strasbourg.jpg', 'Place du Corbeau'),
+        // prettier-ignore
+        p('Q3390643', 'Place du Marché-Gayot', 'monument', ['monuments', 'history', 'photo'], 48.5825, 7.75306, 2, 'La place du Marché-Gayot (en alsacien : Am Verbrennte Hof, « près de la cour brûlée ») est une des places emblématiques des quartiers historiques de Strasbourg classés en 1988 par l\'UNESCO au titre du patrimoine mondial de l\'humanité sous l\'appellation «…', 'Absolute Pl Marche Gayot 01.JPG', 'Place du Marché-Gayot'),
       ],
     };
   })(),

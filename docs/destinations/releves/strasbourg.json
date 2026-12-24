@@ -10,7 +10,7 @@
   7.7521
  ],
  "wikidata": "Q6602",
- "radiusKm": 6,
+ "radiusKm": 7,
  "handWritten": 0,
  "places": [
   {
@@ -30,6 +30,25 @@
    "frwiki": "Cathédrale Notre-Dame de Strasbourg",
    "image": "Strasbourg Cathedral Exterior - Diliff.jpg",
    "description": "La cathédrale Notre-Dame de Strasbourg (en alsacien de Strasbourg : Liebfråiminschter z'Stroosburi ou Stroosburjer Minschter ; en allemand: Liebfrauenmünster zu Straßburg ou Straßburger Münster) est une cathédrale gothique située à Strasbourg, en Alsace.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1895943",
+   "name": "Grande Île de Strasbourg",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 48.58312,
+   "lon": 7.74786,
+   "langs": 25,
+   "stars": 2,
+   "type": "île du bas-rhin | grande île de strasbourg",
+   "wikidataDescription": "île du Bas-Rhin, France",
+   "frwiki": "Grande Île de Strasbourg",
+   "image": "Grande Île de Strasbourg (crop).jpg",
+   "description": "La Grande Île de Strasbourg est une île centrale du centre-ville historique de Strasbourg, entourée par la rivière Ill au sud et d'un de ses bras (le fossé du Faux-Rempart) au nord, qui se séparent en aval du barrage Vauban et se rejoignent à hauteur du…",
    "textFrom": "wikipedia"
   },
   {
@@ -69,6 +88,45 @@
    "frwiki": "Petite France (Strasbourg)",
    "image": "Grande Île de Strasbourg et Petite France.jpg",
    "description": "La Petite France ou Französel (en alsacien) est, avec la Grande Île de Strasbourg, un quartier pittoresque du centre historique de Strasbourg en Alsace, autour des canaux de l'Ill.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q630461",
+   "name": "Bibliothèque nationale et universitaire",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58722,
+   "lon": 7.75611,
+   "langs": 15,
+   "stars": 2,
+   "type": "bibliothèque publique française | bibliothèque nationale et universitaire",
+   "wikidataDescription": "bibliothèque publique française à Strasbourg",
+   "frwiki": "Bibliothèque nationale et universitaire (Strasbourg)",
+   "image": "Bibliothèque Nationale et Universitaire de Strasbourg (48801090856).png",
+   "description": "La Bibliothèque nationale et universitaire de Strasbourg (BNU) est une bibliothèque française ayant le statut d'établissement public à caractère administratif.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1535963",
+   "name": "Musée des Beaux-Arts de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.58111,
+   "lon": 7.75222,
+   "langs": 15,
+   "stars": 2,
+   "type": "musée de strasbourg | musée des beaux-arts de strasbourg",
+   "wikidataDescription": "musée de Strasbourg, France",
+   "frwiki": "Musée des Beaux-Arts de Strasbourg",
+   "image": "Le Palais des Rohans.jpg",
+   "description": "Le musée des Beaux-Arts de Strasbourg se trouve dans le palais Rohan situé à côté de la cathédrale.",
    "textFrom": "wikipedia"
   },
   {
@@ -149,6 +207,85 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q661723",
+   "name": "Maison Kammerzell",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58194,
+   "lon": 7.74972,
+   "langs": 12,
+   "stars": 2,
+   "type": "maison | maison kammerzell",
+   "wikidataDescription": "maison à Strasbourg (Bas-Rhin)",
+   "frwiki": "Maison Kammerzell",
+   "image": "16 Place de la Chathédrale Strasbourg 20200124 002.jpg",
+   "description": "La maison Kammerzell /kʰa.məʁ.tse:l/ – aussi appelée s'Kammerzellhüs en dialecte strasbourgeois – est un monument historique de la ville de Strasbourg, archétype de la maison alsacienne à colombage du XVIe siècle, située au n° 16 de la place de la Cathédrale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3338708",
+   "name": "Neustadt",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 48.5872,
+   "lon": 7.7538,
+   "langs": 12,
+   "stars": 2,
+   "type": "extension | neustadt",
+   "wikidataDescription": "extension de la ville de Strasbourg réalisée par les autorités allemandes pendant la période du Reichsland Elsass-Lothringen",
+   "frwiki": "Neustadt (Strasbourg)",
+   "image": "Palais Rhin Strasbourg 6.jpg",
+   "description": "La Neustadt – littéralement « nouvelle ville » en allemand – , parfois appelée « quartier impérial », est l'extension et la modernisation de la ville de Strasbourg réalisée par les autorités allemandes pendant la période du Reichsland Elsass-Lothringen.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2423937",
+   "name": "Bâtiment Louise-Weiss",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.59738,
+   "lon": 7.76958,
+   "langs": 11,
+   "stars": 2,
+   "type": "bâtiment | bâtiment louise-weiss",
+   "wikidataDescription": "bâtiment à Strasbourg, France",
+   "frwiki": "Bâtiment Louise-Weiss",
+   "image": "Inauguration EYE2014 Parlement européen Strasbourg 9 mai 2014.jpg",
+   "description": "Le bâtiment Louise-Weiss, aussi appelé immeuble du Parlement européen nº 4 (IPE 4), est le siège du Parlement européen (le Parlement de l'Union européenne ou UE) situé à Strasbourg en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2716513",
+   "name": "Horloge astronomique de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58201,
+   "lon": 7.75144,
+   "langs": 11,
+   "stars": 2,
+   "type": "horloge astronomique de la cathédrale notre-dame de strasbourg | horloge astronomique de strasbourg",
+   "wikidataDescription": "horloge astronomique de la cathédrale Notre-Dame de Strasbourg",
+   "frwiki": "Horloge astronomique de Strasbourg",
+   "image": "Strasbourg Cathedral Astronomical Clock - Diliff.jpg",
+   "description": "L'horloge astronomique de la cathédrale Notre-Dame de Strasbourg est un chef-d'œuvre de la Renaissance, considéré à l'époque comme faisant partie des sept merveilles de l'Allemagne. Elle est classée monument historique depuis le 15 avril 1987.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1504491",
    "name": "Église Saint-Paul de Strasbourg",
    "kind": "church",
@@ -184,6 +321,25 @@
    "frwiki": "Église Saint-Pierre-le-Vieux de Strasbourg",
    "image": "Side view of Saint-Pierre-le-Vieux (day).jpg",
    "description": "L'église Saint-Pierre-le-Vieux est une église ancienne située dans la ville Strasbourg. C'est un simultaneum, un édifice de culte voué conjointement aux confessions protestante et catholique. Édifiée de 1381 à 1428, l'église passe à la Réforme en 1529.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330600",
+   "name": "Musée historique de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.58,
+   "lon": 7.75083,
+   "langs": 10,
+   "stars": 2,
+   "type": "musée | musée historique de strasbourg",
+   "wikidataDescription": "musée à Strasbourg, France",
+   "frwiki": "Musée historique de Strasbourg",
+   "image": "FR-67-Strasbourg29.JPG",
+   "description": "Le musée historique de la ville de Strasbourg est un musée consacré à l'histoire de la ville. Il est situé au no 2 de la rue du Vieux-Marché-aux-Poissons, au bord de l'Ill, entre la place de la Cathédrale et celle du Corbeau.",
    "textFrom": "wikipedia"
   },
   {
@@ -225,6 +381,44 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q847007",
+   "name": "Musée de l'Œuvre Notre-Dame",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.5809,
+   "lon": 7.75138,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée de strasbourg | musée de l'œuvre notre-dame",
+   "wikidataDescription": "musée de Strasbourg, France",
+   "frwiki": "Musée de l'Œuvre Notre-Dame",
+   "image": "Strasbourg place du Château Maison de l'Œuvre Notre-Dame octobre 2013 01.jpg",
+   "description": "Le musée de l’Œuvre Notre-Dame est un musée de Strasbourg consacré aux arts à Strasbourg et dans les territoires du Rhin supérieur (Alsace, pays de Bade, Suisse rhénane, Palatinat) depuis le haut Moyen Âge jusqu’au rattachement de Strasbourg à la France,…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1955722",
+   "name": "Musée des Arts décoratifs de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.58111,
+   "lon": 7.75222,
+   "langs": 9,
+   "stars": 2,
+   "type": "musée consacré | musée des arts décoratifs de strasbourg",
+   "wikidataDescription": "musée consacré aux arts décoratifs à Strasbourg, France",
+   "frwiki": "Musée des Arts décoratifs de Strasbourg",
+   "image": "Paul Hannong Strassburg.jpg",
+   "description": "Le musée des Arts décoratifs de Strasbourg est un musée consacré aux arts décoratifs, installé au rez-de-chaussée de l’ancienne résidence des princes-évêques de la métropole alsacienne, le palais Rohan.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1753950",
    "name": "Place Kléber",
    "kind": "monument",
@@ -242,6 +436,63 @@
    "frwiki": "Place Kléber",
    "image": "Place Kléber on a rainy day.jpg",
    "description": "La place Kléber (en allemand : Kleberplatz ; en alsacien : Klewerplàtz) est la principale place publique du centre-ville de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q740045",
+   "name": "Église Saint-Guillaume de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58208,
+   "lon": 7.75778,
+   "langs": 9,
+   "stars": 2,
+   "type": "église gothique | église saint-guillaume de strasbourg",
+   "wikidataDescription": "église gothique située à Strasbourg",
+   "frwiki": "Église Saint-Guillaume de Strasbourg",
+   "image": "Strasbourg - Wilhelmskirche.jpg",
+   "description": "L’église Saint-Guillaume (également appelée Wilhelmerkirche en allemand) est une église luthérienne à Strasbourg, en France. La paroisse est membre de l'Union des Églises protestantes d'Alsace et de Lorraine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q571330",
+   "name": "Église Saint-Nicolas de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.5783,
+   "lon": 7.74833,
+   "langs": 9,
+   "stars": 2,
+   "type": "église | église saint-nicolas de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église Saint-Nicolas de Strasbourg",
+   "image": "Strasbourg Tram.JPG",
+   "description": "L'église Saint-Nicolas de Strasbourg est située quai Saint-Nicolas dans le quartier du Finkwiller. Bordant l'Ill, elle se trouve dans le centre historique de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2212718",
+   "name": "Église catholique Saint-Pierre-le-Jeune de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58833,
+   "lon": 7.74889,
+   "langs": 9,
+   "stars": 2,
+   "type": "église | église catholique saint-pierre-le-jeune de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église catholique Saint-Pierre-le-Jeune de Strasbourg",
+   "image": "Église catholique St Pierre Jeune Strasbourg 6.jpg",
+   "description": "L'église catholique Saint-Pierre-le-Jeune est un édifice de style néo-roman et néo-byzantin situé à Strasbourg dans le département français du Bas-Rhin en région Grand Est.",
    "textFrom": "wikipedia"
   },
   {
@@ -284,6 +535,160 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q2335112",
+   "name": "Église Sainte-Aurélie de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58139,
+   "lon": 7.73333,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église sainte-aurélie de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église Sainte-Aurélie de Strasbourg",
+   "image": "Strasbourg église Sainte-Aurélie avril 2015.jpg",
+   "description": "L’église Sainte-Aurélie de Strasbourg est située rue Martin-Bucer dans le quartier de la Gare. C'est une église protestante luthérienne de la confession d'Augsbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q692407",
+   "name": "Église Sainte-Madeleine de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58,
+   "lon": 7.75472,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église sainte-madeleine de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église Sainte-Madeleine de Strasbourg",
+   "image": "Église Ste Madeleine (Strasbourg).jpg",
+   "description": "L’église Sainte-Madeleine (appelée également Magdalenenkirche en allemand) est bâtie au début du XXe siècle sur des vestiges datant du XIVe siècle. Reconstruite à l'identique après la Seconde Guerre mondiale, elle se situe dans le centre-ville de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q584771",
+   "name": "Église du Temple-Neuf de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58328,
+   "lon": 7.74842,
+   "langs": 8,
+   "stars": 2,
+   "type": "église | église du temple-neuf de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église du Temple-Neuf de Strasbourg",
+   "image": "Absolute temple neuf 01.jpg",
+   "description": "L'église du Temple Neuf est une église du culte protestant, rattachée à l’Union des Églises protestantes d'Alsace et de Lorraine (UEPAL), située sur la Grande Île de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q758467",
+   "name": "Aubette",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58389,
+   "lon": 7.74569,
+   "langs": 7,
+   "stars": 2,
+   "type": "immeuble | aubette",
+   "wikidataDescription": "immeuble à Strasbourg (Bas-Rhin)",
+   "frwiki": "Aubette (Strasbourg)",
+   "image": "Strasbourg Aubette février 2014.jpg",
+   "description": "Le bâtiment de l'Aubette de Strasbourg est un long immeuble de facture classique, fermant la face nord de la place Kléber, la place centrale de Strasbourg. Ancien bâtiment militaire puis centre de loisirs, il fut construit de 1765 à 1778.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q649614",
+   "name": "Église Saint-Étienne de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58333,
+   "lon": 7.75583,
+   "langs": 7,
+   "stars": 2,
+   "type": "église française | église saint-étienne de strasbourg",
+   "wikidataDescription": "église française située à Strasbourg",
+   "frwiki": "Église Saint-Étienne de Strasbourg",
+   "image": "Église Saint-Étienne de Strasbourg août 2018.jpg",
+   "description": "L’église Saint-Étienne de Strasbourg se situe place Saint-Étienne, dans l’enceinte du collège épiscopal du même nom, dans le centre historique de la ville. Elle fait l’objet d’un classement au titre des monuments historiques depuis 1862.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2845867",
+   "name": "Ancienne douane de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57947,
+   "lon": 7.74969,
+   "langs": 6,
+   "stars": 2,
+   "type": "bâtiment administratif | ancienne douane de strasbourg",
+   "wikidataDescription": "bâtiment administratif à Strasbourg (Bas-Rhin)",
+   "frwiki": "Ancienne douane de Strasbourg",
+   "image": "Strasbourg l'Ancienne Douane en 2013.JPG",
+   "description": "L’ancienne douane de Strasbourg - aussi appelée s'Kaafhüs en dialecte strasbourgeois - est un bâtiment situé dans le centre historique de la ville sur la Grande Île.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q782003",
+   "name": "Musée archéologique de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.58111,
+   "lon": 7.75222,
+   "langs": 6,
+   "stars": 2,
+   "type": "musée | musée archéologique de strasbourg",
+   "wikidataDescription": "musée à Strasbourg, France",
+   "frwiki": "Musée archéologique de Strasbourg",
+   "image": "Cour intérieure Palais des Rohan Strasbourg.jpg",
+   "description": "Le musée archéologique de la ville de Strasbourg est l'un des plus importants musées d’archéologie de France dans le domaine des « Antiquités nationales » après le musée d'archéologie nationale de Saint-Germain-en-Laye, près de Paris.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q663612",
+   "name": "Opéra national du Rhin",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 48.5858,
+   "lon": 7.75206,
+   "langs": 6,
+   "stars": 2,
+   "type": "compagnie d'opéra d'alsace | opéra national du rhin",
+   "wikidataDescription": "compagnie d'opéra d'Alsace, en France",
+   "frwiki": "Opéra national du Rhin",
+   "image": "Opera-national-rhin-logo.jpg",
+   "description": "L'Opéra national du Rhin (OnR) ou simplement l'Opéra du Rhin est une institution lyrique et chorégraphique française issue de la fusion en 1972 des ensembles de Strasbourg, Mulhouse et Colmar, fusion initiée par le comédien, metteur en scène et adjoint à…",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q5412477",
    "name": "Palais des droits de l'homme",
    "kind": "monument",
@@ -301,6 +706,1139 @@
    "frwiki": "Palais des droits de l'homme",
    "image": "Cour européenne des droits de l'homme (Strasbourg) (2).jpg",
    "description": "Le Palais des droits de l'homme est un édifice inauguré en 1995 à Strasbourg en France, conçu par l'architecte britannique Richard Rogers pour accueillir la Cour européenne des droits de l'homme.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3361224",
+   "name": "Palais universitaire de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5848,
+   "lon": 7.76242,
+   "langs": 6,
+   "stars": 2,
+   "type": "école | palais universitaire de strasbourg",
+   "wikidataDescription": "école à Strasbourg (Bas-Rhin)",
+   "frwiki": "Palais universitaire de Strasbourg",
+   "image": "Palais Universitaire, Strasbourg.jpg",
+   "description": "Le palais universitaire de Strasbourg, familièrement appelé « palais u », est un bâtiment de style néo-Renaissance, construit entre 1879 et 1884 sous la direction de l'architecte Otto Warth et inauguré par l'empereur Guillaume Ier de Prusse en 1884.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2885001",
+   "name": "Barrage Vauban",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57944,
+   "lon": 7.73806,
+   "langs": 5,
+   "stars": 2,
+   "type": "pont | barrage vauban",
+   "wikidataDescription": "pont à Strasbourg, en France",
+   "frwiki": "Barrage Vauban",
+   "image": "Strasbourg Barrage Vauban après restauration 2012-01.jpg",
+   "description": "Le barrage Vauban, aussi appelé « Grande Écluse de fortification », est un pont-écluse classé monument historique situé à Strasbourg. On lui a donné d'autres noms au cours de l'histoire : écluse aux farines, pont-casemate.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q655668",
+   "name": "Cabinet des estampes et des dessins de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 48.57497,
+   "lon": 7.79057,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée d'art | cabinet des estampes et des dessins de strasbourg",
+   "wikidataDescription": "musée d'art à Strasbourg",
+   "frwiki": "Cabinet des estampes et des dessins de Strasbourg",
+   "image": "Strasbourg-Cabinet des Estampes et des Dessins.jpg",
+   "description": "Le cabinet des estampes et des dessins de Strasbourg est une collection d'arts graphiques faisant partie des Musées de la Ville de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1088203",
+   "name": "Château de Pourtalès",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.6082,
+   "lon": 7.8001,
+   "langs": 5,
+   "stars": 2,
+   "type": "château | château de pourtalès",
+   "wikidataDescription": "château à Strasbourg, France",
+   "frwiki": "Château de Pourtalès",
+   "image": "Strasbourg Pourtalès 02.JPG",
+   "description": "Le château de Pourtalès (en alsacien : 's Renouards Guet) s'élève dans le parc du même nom, au nord-est de la Robertsau, l'ancien faubourg maraîcher de la ville de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3115137",
+   "name": "Grande synagogue de la Paix",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.59024,
+   "lon": 7.7567,
+   "langs": 5,
+   "stars": 2,
+   "type": "synagogue | grande synagogue de la paix",
+   "wikidataDescription": "synagogue située dans le Bas-Rhin, en France",
+   "frwiki": "Grande synagogue de la Paix",
+   "image": "Strasbourg synagogue de la Paix février 2014.jpg",
+   "description": "La grande synagogue de la Paix est un édifice cultuel et culturel consistorial juif qui accueille également un centre communautaire, siège de la communauté israélite de Strasbourg, et du grand-rabbinat du Bas-Rhin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3389735",
+   "name": "Hôtel de Hanau",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58464,
+   "lon": 7.75069,
+   "langs": 5,
+   "stars": 2,
+   "type": "hôtel de hanau | hôtel de hanau",
+   "wikidataDescription": "hôtel de Hanau",
+   "frwiki": "Hôtel de Hanau",
+   "image": "Strasbourg Hôtel de Hanau.jpg",
+   "description": "L'hôtel de Hanau est un monument historique situé place Broglie à Strasbourg, dans le département français du Bas-Rhin. C'est aujourd'hui l'hôtel de ville de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2743795",
+   "name": "Jardin botanique de l'université de Strasbourg",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.58294,
+   "lon": 7.76806,
+   "langs": 5,
+   "stars": 2,
+   "type": "jardin botanique | jardin botanique de l'université de strasbourg",
+   "wikidataDescription": "jardin botanique à Strasbourg, en France",
+   "frwiki": "Jardin botanique de l'université de Strasbourg",
+   "image": "Observatoire-Strasbourg.JPG",
+   "description": "Le jardin botanique de l'université de Strasbourg est un jardin botanique fondé en 1619 au sein de l'ancienne Académie protestante de la ville, devenu deux ans plus tard université de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q24342866",
+   "name": "Mosquée Eyyûb Sultan de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.56224,
+   "lon": 7.7449,
+   "langs": 5,
+   "stars": 2,
+   "type": "mosquée | mosquée eyyûb sultan de strasbourg",
+   "wikidataDescription": "mosquée située dans le Bas-Rhin, en France",
+   "frwiki": "Mosquée Eyyûb Sultan de Strasbourg",
+   "image": "La mosquée Eyyûb Sultan de Strasbourg.jpg",
+   "description": "La mosquée Eyyûb Sultan de Strasbourg est un lieu de culte musulman géré par la Confédération islamique du Millî Görüş. La mosquée, en construction, est située à Strasbourg, dans le quartier de la Meinau.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15952911",
+   "name": "Palais des Fêtes de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5909,
+   "lon": 7.74935,
+   "langs": 5,
+   "stars": 2,
+   "type": "salle de spectacle | palais des fêtes de strasbourg",
+   "wikidataDescription": "salle de spectacle à Strasbourg (Bas-Rhin)",
+   "frwiki": "Palais des Fêtes de Strasbourg",
+   "image": "Strasbourg PalaisFêtes 01.jpg",
+   "description": "Le palais des Fêtes, à l'origine Sängerhaus en allemand aussi appelé Gsangverein par métonymie en alsacien, est une salle de spectacle strasbourgeoise de 1 200 places située dans le quartier de la Neustadt.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3361167",
+   "name": "Palais du Gouverneur militaire de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5851,
+   "lon": 7.75188,
+   "langs": 5,
+   "stars": 2,
+   "type": "hôtel particulier | palais du gouverneur militaire de strasbourg",
+   "wikidataDescription": "hôtel particulier à Strasbourg (Bas-Rhin)",
+   "frwiki": "Palais du Gouverneur militaire de Strasbourg",
+   "image": "Strasbourg hotZweibrucken16.jpg",
+   "description": "Le palais du Gouverneur militaire de Strasbourg — aussi appelé hôtel du Gouverneur — est un bâtiment construit en 1754 à Strasbourg, classé en partie en 1931.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3389841",
+   "name": "Place Gutenberg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58164,
+   "lon": 7.74893,
+   "langs": 5,
+   "stars": 2,
+   "type": "place de strasbourg | place gutenberg",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place Gutenberg",
+   "image": "Strasbourg place Gutenberg novembre 2013 04.jpg",
+   "description": "La place Gutenberg (en alsacien Guteberriplatz ; en allemand Gutenbergplatz) est située dans la Grande Île de Strasbourg. Elle fut aménagée vers 1100.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390435",
+   "name": "Place de la République",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58726,
+   "lon": 7.75397,
+   "langs": 5,
+   "stars": 2,
+   "type": "place de strasbourg | place de la république",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place de la République (Strasbourg)",
+   "image": "Espace vert de la Place de la République, Strasbourg.jpg",
+   "description": "La place de la République est située dans le quartier de la Neustadt (« nouvelle ville » en allemand) à Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3397780",
+   "name": "Ponts couverts",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57989,
+   "lon": 7.73953,
+   "langs": 5,
+   "stars": 2,
+   "type": "trois ponts | ponts couverts",
+   "wikidataDescription": "trois ponts situés à Strasbourg, en France",
+   "frwiki": "Ponts couverts (Strasbourg)",
+   "image": null,
+   "description": "Les ponts couverts de Strasbourg constituent un ensemble de trois ponts enjambant l'Ill au cœur du quartier de la Petite France. Entre les XIIIe et XVIIIe siècles, il y avait à cet endroit quatre ponts couverts.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q960259",
+   "name": "Église Saint-Maurice de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58472,
+   "lon": 7.77056,
+   "langs": 5,
+   "stars": 2,
+   "type": "église de strasbourg | église saint-maurice de strasbourg",
+   "wikidataDescription": "église de Strasbourg, France",
+   "frwiki": "Église Saint-Maurice de Strasbourg",
+   "image": "Eglise Saint-Maurice de Strasbourg (26865233607).jpg",
+   "description": "L’église Saint-Maurice de Strasbourg se situe place Arnold, en bordure de l'avenue de la Forêt-Noire, dans la Neustadt. Ancienne église de garnison catholique, elle est construite à la fin du XIXe siècle lors de l'annexion.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q739957",
+   "name": "Le Vaisseau",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 48.57286,
+   "lon": 7.77222,
+   "langs": 4,
+   "stars": 2,
+   "type": "centre culturel français | le vaisseau",
+   "wikidataDescription": "centre culturel français, établissement public géré par le conseil départemental du Bas-Rhin",
+   "frwiki": "Le Vaisseau",
+   "image": null,
+   "description": "Le Vaisseau est un centre de culture scientifique, technique et industrielle (CCSTI) situé à Strasbourg. Destiné aux enfants et jeunes de 3 à 15 ans, il dépend de la Collectivité européenne d'Alsace.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3329373",
+   "name": "Musée Tomi-Ungerer – Centre international de l'illustration",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.58569,
+   "lon": 7.75514,
+   "langs": 4,
+   "stars": 2,
+   "type": "musée | musée tomi-ungerer – centre international de l'illustration",
+   "wikidataDescription": "musée à Strasbourg, France",
+   "frwiki": "Musée Tomi-Ungerer – Centre international de l'illustration",
+   "image": "Strasbourg Musée Tomi Ungerer décembre 2012.JPG",
+   "description": "Le musée Tomi-Ungerer – Centre international de l'illustration, situé à Strasbourg, regroupe un fonds important de dessins, archives, jouets et revues donnés à sa ville natale par l'artiste français Tomi Ungerer (1931-2019).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19963129",
+   "name": "Mère Kinzig",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57321,
+   "lon": 7.8112,
+   "langs": 4,
+   "stars": 2,
+   "type": "statue | mère kinzig",
+   "wikidataDescription": "statue en Allemagne",
+   "frwiki": "Mère Kinzig",
+   "image": "Kehl Mutter Kinzig.jpg",
+   "description": "La statue de la Mère Kinzig (en allemand : Mutter Kinzig) est située dans la ville allemande de Kehl. Faite en fonte, elle date de 1861. Elle représente une jolie femme nue, qui a été qualifiée de « plus belle fille de Kehl ».",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14627749",
+   "name": "Neue Bau",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.581,
+   "lon": 7.74827,
+   "langs": 4,
+   "stars": 2,
+   "type": "bâtiment | neue bau",
+   "wikidataDescription": "bâtiment à Strasbourg (Bas-Rhin)",
+   "frwiki": "Neue Bau",
+   "image": "Strasbourg place Gutenberg Chambre de commerce et d'industrie novembre 2013.jpg",
+   "description": "Le Neue Bau est un monument historique du XVIe siècle, situé à Strasbourg. Il s'agissait à l'origine d'une extension de l'Hôtel de Ville. Il abrite aujourd'hui la Chambre de commerce et d'industrie de Strasbourg et celle régionale d’Alsace.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15952921",
+   "name": "Palais épiscopal de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5846,
+   "lon": 7.75321,
+   "langs": 4,
+   "stars": 2,
+   "type": "palais | palais épiscopal de strasbourg",
+   "wikidataDescription": "palais à Strasbourg (Bas-Rhin)",
+   "frwiki": "Palais épiscopal de Strasbourg",
+   "image": "Strasbourg Eveché01.JPG",
+   "description": "Le Palais épiscopal est un monument historique situé à Strasbourg, dans le département français du Bas-Rhin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364190",
+   "name": "Parc de l'Orangerie",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.59188,
+   "lon": 7.776,
+   "langs": 4,
+   "stars": 2,
+   "type": "parc | parc de l'orangerie",
+   "wikidataDescription": "parc à Strasbourg (Bas-Rhin)",
+   "frwiki": "Parc de l'Orangerie",
+   "image": "Absolute Pavillon Joséphine 01.jpg",
+   "description": "Le parc de l'Orangerie est un parc public de la ville de Strasbourg. Il est situé en face du Palais de l’Europe et proche des autres institutions européennes dans le quartier de l'Orangerie, au sein de la Neustadt. Sa superficie est de 26 hectares.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2055982",
+   "name": "Passerelle Mimram",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.56917,
+   "lon": 7.80361,
+   "langs": 4,
+   "stars": 2,
+   "type": "pont entre la france et l'allemagne | passerelle mimram",
+   "wikidataDescription": "pont entre la France et l'Allemagne",
+   "frwiki": "Passerelle Mimram",
+   "image": "PasserelleMimram-J2R-RemiLEBLOND.jpg",
+   "description": "La passerelle Mimram ou des Deux-Rives est une passerelle pour piétons et cyclistes qui relie les deux parties du jardin des Deux Rives situées de chaque côté du Rhin, entre la ville française de Strasbourg et la ville allemande de Kehl.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q21295403",
+   "name": "Place Broglie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58514,
+   "lon": 7.75042,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de strasbourg | place broglie",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place Broglie",
+   "image": "Place broglie.JPG",
+   "description": "La place Broglie (en allemand : Broglieplatz ; en dialecte alsacien aussi Bröjel ou Rossmärik) est une voie de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390470",
+   "name": "Place de la Cathédrale",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5815,
+   "lon": 7.7502,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de strasbourg | place de la cathédrale",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place de la Cathédrale (Strasbourg)",
+   "image": "16 Place de la Chathédrale Strasbourg 20200124 005.jpg",
+   "description": "La place de la Cathédrale de Strasbourg (en allemand Münsterplatz, en dialecte alsacien Müensterplatz) est une des principales places de la ville. Elle se situe aux alentours de la cathédrale Notre-Dame.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1424061",
+   "name": "Église Saint-Jean de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.5844,
+   "lon": 7.74028,
+   "langs": 4,
+   "stars": 2,
+   "type": "église | église saint-jean de strasbourg",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église Saint-Jean de Strasbourg",
+   "image": "Église Saint-Jean-Baptiste Strasbourg 20230528 0177.jpg",
+   "description": "L’église Saint-Jean de Strasbourg est une église catholique dédiée à saint Jean Baptiste. Elle se trouve quai Saint-Jean dans le quartier de la Gare. L'édifice fait l'objet d'une inscription au titre des monuments historiques depuis le 21 février 1946.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q17500421",
+   "name": "Église de Tous-les-Saints de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.59027,
+   "lon": 7.78668,
+   "langs": 4,
+   "stars": 2,
+   "type": "église | église de tous-les-saints de strasbourg",
+   "wikidataDescription": "église située à Strasbourg",
+   "frwiki": "Église de Tous-les-Saints de Strasbourg",
+   "image": "Église orthodoxe de tous les saints de Strasbourg mai 2020.jpg",
+   "description": "L’église de Tous-les-Saints est une église orthodoxe russe situé à Strasbourg, en France. Elle est située dans le quartier du Conseil des XV au bord du canal de la Marne au Rhin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15940346",
+   "name": "Château Klinglin",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.53233,
+   "lon": 7.71553,
+   "langs": 3,
+   "stars": 2,
+   "type": "monument historique | château klinglin",
+   "wikidataDescription": "monument historique situé à Illkirch-Graffenstaden, dans le département du Bas-Rhin",
+   "frwiki": "Château Klinglin",
+   "image": "Illkirch rteLyon 106 (2).JPG",
+   "description": "Le château Klinglin est un monument historique situé à Illkirch-Graffenstaden, dans le département français du Bas-Rhin. Le château a été détruit pendant la Révolution. Il ne subsiste que le parc et le bâtiment de l'orangerie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16964729",
+   "name": "Château Vodou",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.58045,
+   "lon": 7.72864,
+   "langs": 3,
+   "stars": 2,
+   "type": "musée | château vodou",
+   "wikidataDescription": "musée à Strasbourg, France",
+   "frwiki": "Château Vodou",
+   "image": "Musée Vodou collection Arbogast Strasbourg mai 2014-02.jpg",
+   "description": "Le Château Vodou (ou Château musée Vodou) est situé à Strasbourg dans le département du Bas-Rhin en Alsace.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3079006",
+   "name": "Forêt de la Robertsau",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.617,
+   "lon": 7.817,
+   "langs": 3,
+   "stars": 2,
+   "type": "forêt française | forêt de la robertsau",
+   "wikidataDescription": "forêt française",
+   "frwiki": "Forêt de la Robertsau",
+   "image": "Forêt de la Robertsau-Allée de la Digue.JPG",
+   "description": "La forêt de la Robertsau est l'une des deux forêts rhénanes — l'autre étant la forêt du Neuhof — entourant la ville de Strasbourg en Alsace. Elle se trouve au nord de la ville, en bordure du Rhin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3162543",
+   "name": "Jardin des Deux-Rives",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.5693,
+   "lon": 7.8029,
+   "langs": 3,
+   "stars": 2,
+   "type": "jardin des deux-rives",
+   "wikidataDescription": "",
+   "frwiki": "Jardin des Deux-Rives",
+   "image": "PasserelleMimram-J2R-RemiLEBLOND.jpg",
+   "description": "Le jardin des Deux-Rives (allemand : Garten der zwei Ufer) est un parc public transfrontalier entre la ville de Strasbourg en France et la ville de Kehl en Allemagne. Il est situé de part et d'autre du Rhin avec une passerelle pour relier les deux parties.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3391658",
+   "name": "Planétarium de Strasbourg",
+   "kind": "experience",
+   "themes": [
+    "family",
+    "nature"
+   ],
+   "lat": 48.5833,
+   "lon": 7.76778,
+   "langs": 3,
+   "stars": 2,
+   "type": "planétarium | planétarium de strasbourg",
+   "wikidataDescription": "planétarium à Strasbourg, France",
+   "frwiki": "Planétarium de Strasbourg",
+   "image": "Planétarium - crédit photo jds-unistra.jpg",
+   "description": "Le Planétarium du Jardin des Sciences est un planétarium situé dans le quartier de la Neustadt à Strasbourg, plus précisément au cœur du campus historique. Il dépend du Jardin des Sciences de l'Université de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1789295",
+   "name": "Synagogue de Wolfisheim",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58333,
+   "lon": 7.66733,
+   "langs": 3,
+   "stars": 2,
+   "type": "synagogue | synagogue de wolfisheim",
+   "wikidataDescription": "synagogue située dans le Bas-Rhin, en France",
+   "frwiki": "Synagogue de Wolfisheim",
+   "image": "Synagogue de Wolfisheim.JPG",
+   "description": "La synagogue de Wolfisheim, située rue du Milieu, a été construite en 1894 en grès des Vosges et a été préservée de la destruction pendant la Seconde Guerre mondiale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1101504",
+   "name": "Église Saint-Louis de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.57833,
+   "lon": 7.74556,
+   "langs": 3,
+   "stars": 2,
+   "type": "église française | église saint-louis de strasbourg",
+   "wikidataDescription": "église française située à Strasbourg",
+   "frwiki": "Église Saint-Louis de Strasbourg",
+   "image": "Strasbourg-Eglise Saint-Louis (1).jpg",
+   "description": "L’église Saint-Louis de Strasbourg est située rue Saint-Louis, dans le quartier du Finkwiller. De style baroque, elle est affectée au culte catholique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3586133",
+   "name": "Église réformée du Bouclier",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58064,
+   "lon": 7.74418,
+   "langs": 3,
+   "stars": 2,
+   "type": "église | église réformée du bouclier",
+   "wikidataDescription": "église située dans le Bas-Rhin, en France",
+   "frwiki": "Église réformée du Bouclier",
+   "image": "Strasbourg église réformée du Bouclier août 2013.jpg",
+   "description": "L'église réformée du Bouclier – parfois appelée « temple du Bouclier » – est une église de culte protestant réformé située en plein cœur de Strasbourg. Elle est rattachée à l’Union des Églises protestantes d'Alsace et de Lorraine (UEPAL).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2943268",
+   "name": "Cave historique des hospices de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57578,
+   "lon": 7.74639,
+   "langs": 2,
+   "stars": 2,
+   "type": "cave historique des hospices de strasbourg",
+   "wikidataDescription": "",
+   "frwiki": "Cave historique des hospices de Strasbourg",
+   "image": "Wine Cellar (31618900010).jpg",
+   "description": "La cave historique des hospices de Strasbourg est une cave à vin médiévale de 1 200 m2 du XIVe siècle, du vignoble d'Alsace, construite entre 1393 et 1395, dans l'enceinte de l'hôpital civil de Strasbourg, inscrit aux monuments historiques depuis 1929.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18380188",
+   "name": "Chapelle de la Toussaint",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58735,
+   "lon": 7.74537,
+   "langs": 2,
+   "stars": 2,
+   "type": "chapelle | chapelle de la toussaint",
+   "wikidataDescription": "chapelle située dans le Bas-Rhin, en France",
+   "frwiki": "Chapelle de la Toussaint (Strasbourg)",
+   "image": "Strasbourg ChToussaint 01.JPG",
+   "description": "La chapelle de la Toussaint est située dans l'enceinte de la clinique de la Toussaint dans la rue du même nom (quartier des Halles) à Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q18379997",
+   "name": "Chapelle des Diaconesses de Strasbourg",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.57701,
+   "lon": 7.7439,
+   "langs": 2,
+   "stars": 2,
+   "type": "chapelle | chapelle des diaconesses de strasbourg",
+   "wikidataDescription": "chapelle située dans le Bas-Rhin, en France",
+   "frwiki": "Chapelle des Diaconesses de Strasbourg",
+   "image": "Strasbourg chapelle des Diaconnesses février 2014 02.jpg",
+   "description": "La chapelle des Diaconesses ou chapelle du Diaconat est située rue Sainte-Élisabeth dans le quartier du Finkwiller à Strasbourg. Cette chapelle sert aux Diaconesses de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2972449",
+   "name": "Cimetière Nord de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.61,
+   "lon": 7.7748,
+   "langs": 2,
+   "stars": 2,
+   "type": "cimetière | cimetière nord de strasbourg",
+   "wikidataDescription": "cimetière situé dans le Bas-Rhin, en France",
+   "frwiki": "Cimetière Nord de Strasbourg",
+   "image": "Cimetière Nord de Strasbourg (7).jpg",
+   "description": "Le Cimetière Nord est un cimetière situé dans le quartier de la Robertsau à Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q206263",
+   "name": "Citadelle de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57735,
+   "lon": 7.77334,
+   "langs": 2,
+   "stars": 2,
+   "type": "fortification militaire | citadelle de strasbourg",
+   "wikidataDescription": "fortification militaire, construite en 1681",
+   "frwiki": "Citadelle de Strasbourg",
+   "image": "Citadelle de Strasbourg - plan relief 1863.jpg",
+   "description": "La citadelle de Strasbourg est un ouvrage de fortification militaire construit à Strasbourg sous la direction de Vauban et Jacques Tarade entre 1681 et 1685, après l’annexion de la ville par le royaume de France en 1681.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q771407",
+   "name": "Lac du Baggersee",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.54333,
+   "lon": 7.74528,
+   "langs": 2,
+   "stars": 2,
+   "type": "lac français | lac du baggersee",
+   "wikidataDescription": "lac français",
+   "frwiki": "Lac du Baggersee",
+   "image": "Baggersee, view to the northern part - panoramio.jpg",
+   "description": "Le lac du Baggersee est un lac artificiel situé sur la commune d'Illkirch-Graffenstaden, à 5 km du centre-ville de Strasbourg. Le lac est une ancienne gravière aménagée et dotée d'une plage.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14628592",
+   "name": "Maison des Tanneurs",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58144,
+   "lon": 7.74182,
+   "langs": 2,
+   "stars": 2,
+   "type": "maison | maison des tanneurs",
+   "wikidataDescription": "maison à Strasbourg (Bas-Rhin)",
+   "frwiki": "Maison des Tanneurs (Strasbourg)",
+   "image": "Miroir parfait.JPG",
+   "description": "La Maison des Tanneurs est une maison à colombages alsacienne située dans le quartier de la Petite France à Strasbourg. Érigée en 1572, lors de la Renaissance strasbourgeoise, elle est classée aux monuments historiques depuis le 7 mars 1927.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4917235",
+   "name": "Mikvé de Bischheim",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.6147,
+   "lon": 7.7553,
+   "langs": 2,
+   "stars": 2,
+   "type": "monument historique français | mikvé de bischheim",
+   "wikidataDescription": "monument historique français",
+   "frwiki": "Mikvé de Bischheim",
+   "image": "Miqvé de la Cour des Boecklin.jpg",
+   "description": "Le mikvé de Bischheim est un monument historique situé à Bischheim, dans le département français du Bas-Rhin.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330101",
+   "name": "Musée de minéralogie de Strasbourg",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.5835,
+   "lon": 7.76318,
+   "langs": 2,
+   "stars": 2,
+   "type": "musée | musée de minéralogie de strasbourg",
+   "wikidataDescription": "musée à Strasbourg, en France",
+   "frwiki": "Musée de minéralogie de Strasbourg",
+   "image": "Musée de minéralogie-Strasbourg.jpg",
+   "description": "Le Musée de minéralogie de Strasbourg est un musée de minéralogie français installé depuis 1890 sur le site de l'ancienne université impériale et aujourd'hui au cœur du campus central de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16509945",
+   "name": "Parc de l'Étoile",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.57357,
+   "lon": 7.75467,
+   "langs": 2,
+   "stars": 2,
+   "type": "parc de strasbourg | parc de l'étoile",
+   "wikidataDescription": "parc de Strasbourg, en France",
+   "frwiki": "Parc de l'Étoile",
+   "image": "Strasbourg panorama place de l'Etoile janvier 2013 02.jpg",
+   "description": "Le parc de l’Étoile est un parc public de la ville de Strasbourg, situé au centre de la place du même nom, dans le nord du quartier de Neudorf. Il fait le lien entre le Neudorf et le centre-ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364343",
+   "name": "Parc du Contades",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.59072,
+   "lon": 7.75825,
+   "langs": 2,
+   "stars": 2,
+   "type": "parc public | parc du contades",
+   "wikidataDescription": "parc public de la ville de Strasbourg",
+   "frwiki": "Parc du Contades (Strasbourg)",
+   "image": "Contades strasbourg.JPG",
+   "description": "Le parc du Contades est un parc public de la ville de Strasbourg. Situé dans la Neustadt, il a été créé en 1764 par le Maréchal Louis Georges Érasme de Contades sur l’emplacement d’un ancien champ de tir (« Schiessrain »).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390585",
+   "name": "Place du Château",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58138,
+   "lon": 7.75142,
+   "langs": 2,
+   "stars": 2,
+   "type": "place de strasbourg | place du château",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place du Château (Strasbourg)",
+   "image": "Place du Château @ Observatory @ Cathédrale Notre-Dame de Strasbourg @ Strasbourg (31708509068).jpg",
+   "description": "La place du Château (en allemand standard et en dialecte alsacien Schlossplatz) est située dans la Grande Île de Strasbourg. Construite en 1215, elle change plusieurs fois de nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3508011",
+   "name": "Synagogue consistoriale de la rue Sainte-Hélène",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 48.58197,
+   "lon": 7.74483,
+   "langs": 2,
+   "stars": 2,
+   "type": "synagogue | synagogue consistoriale de la rue sainte-hélène",
+   "wikidataDescription": "synagogue située dans le Bas-Rhin, en France",
+   "frwiki": "Synagogue consistoriale de la rue Sainte-Hélène (Strasbourg 1834-1898)",
+   "image": "Strasbourg synagogue rue Sainte Hélène extérieur 1890.jpg",
+   "description": "La première synagogue consistoriale de Strasbourg était un édifice religieux, situé 14 rue Sainte-Hélène, au cœur de la cité.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14627731",
+   "name": "Bains municipaux de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58353,
+   "lon": 7.75974,
+   "langs": 1,
+   "stars": 2,
+   "type": "bains publics | bains municipaux de strasbourg",
+   "wikidataDescription": "bains publics à Strasbourg (Bas-Rhin)",
+   "frwiki": "Bains municipaux de Strasbourg",
+   "image": "Bains municipaux (Strasbourg).jpg",
+   "description": "Les Bains municipaux de Strasbourg sont un établissement municipal de bains publics installé boulevard de la Victoire dans le quartier de la Neustadt à Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q26904321",
+   "name": "Cité-jardin Ungemach",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.5969,
+   "lon": 7.76516,
+   "langs": 1,
+   "stars": 2,
+   "type": "cité de strasbourg | cité-jardin ungemach",
+   "wikidataDescription": "cité de Strasbourg",
+   "frwiki": "Cité-jardin Ungemach",
+   "image": "Cité-jardin Ungemach-Strasbourg(13).jpg",
+   "description": "La cité-jardin Ungemach est une cité-jardin créée au début des années 1920 et située dans le quartier du Wacken, au nord de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14627758",
+   "name": "Enceinte de Strasbourg",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57333,
+   "lon": 7.75222,
+   "langs": 1,
+   "stars": 2,
+   "type": "fortification | enceinte de strasbourg",
+   "wikidataDescription": "fortification à Strasbourg, Bas-Rhin",
+   "frwiki": "Enceinte de Strasbourg",
+   "image": "Absolute Strasbourg 1644 Merian 01.jpg",
+   "description": "L'enceinte de Strasbourg est un ensemble de constructions militaires (murs crénelés, fossés, tours, bastions, forts) destiné à protéger la ville d'une attaque ennemie.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16303725",
+   "name": "Musée Adolf-Michaelis",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 48.58478,
+   "lon": 7.76242,
+   "langs": 1,
+   "stars": 2,
+   "type": "musée | musée adolf-michaelis",
+   "wikidataDescription": "musée, gypsothèque à Strasbourg, en France",
+   "frwiki": "Musée Adolf-Michaelis",
+   "image": "Logo Musée Adolphe Michaelis.png",
+   "description": "Le musée Adolf-Michaelis — ou gypsothèque de Strasbourg — est un musée qui conserve la collection de l’institut d’archéologie classique de l’université de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16510049",
+   "name": "Parc du Heyritz",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 48.57281,
+   "lon": 7.74548,
+   "langs": 1,
+   "stars": 2,
+   "type": "parc public | parc du heyritz",
+   "wikidataDescription": "parc public situé à Strasbourg, France",
+   "frwiki": "Parc du Heyritz",
+   "image": "Heyritz 6.JPG",
+   "description": "Le parc du Heyritz est un parc public de la ville de Strasbourg, situé à proximité de l'hôpital civil et de la place de l’Étoile et bordé par le bassin de l'Hôpital.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16964737",
+   "name": "Passerelle de l'Abreuvoir",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58139,
+   "lon": 7.75472,
+   "langs": 1,
+   "stars": 2,
+   "type": "pont français | passerelle de l'abreuvoir",
+   "wikidataDescription": "pont français",
+   "frwiki": "Passerelle de l'Abreuvoir",
+   "image": "Strasbourg passerelle de l'Abreuvoir août 2013.jpg",
+   "description": "La passerelle de l'Abreuvoir est un petit pont métallique qui enjambe l'Ill à Strasbourg, dans le quartier de la Krutenau. Reliant la ruelle de l'Abreuvoir au quai des Bateliers, en face du no 34, elle est réservée aux piétons et aux cyclistes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3389724",
+   "name": "Place Benjamin-Zix",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58134,
+   "lon": 7.74217,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place benjamin-zix",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place Benjamin-Zix",
+   "image": "Strasbourg-Place Benjamin-Zix.jpg",
+   "description": "La place Benjamin-Zix est une place de Strasbourg, située dans le quartier de la Petite France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390204",
+   "name": "Place d'Austerlitz",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57786,
+   "lon": 7.75347,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place d'austerlitz",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place d'Austerlitz",
+   "image": "Strasbourg place d'Austerlitz février 2014-3.jpg",
+   "description": "La Place d'Austerlitz est située à Strasbourg, dans le quartier de la Bourse, qui est englobé dans le quartier Bourse - Esplanade - Krutenau, au sud de la Grande Île.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390305",
+   "name": "Place de l'Homme-de-Fer",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58417,
+   "lon": 7.74472,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place de l'homme-de-fer",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place de l'Homme-de-Fer",
+   "image": null,
+   "description": "La place de l’Homme-de-Fer (en alsacien Isernemannsplatz, en allemand Eisernermannsplatz) est une place du centre-ville de Strasbourg, située à l’extrémité nord de la place Kléber.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16670302",
+   "name": "Place des Bateliers",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.58094,
+   "lon": 7.75581,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place des bateliers",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place des Bateliers",
+   "image": null,
+   "description": "La place des Bateliers, est une place de la ville de Strasbourg, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q15712293",
+   "name": "Place du Corbeau",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.57925,
+   "lon": 7.75138,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place du corbeau",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place du Corbeau",
+   "image": "2011.09.17.155201 View south cathedral Strasbourg.jpg",
+   "description": "La place du Corbeau est une place de Strasbourg.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390643",
+   "name": "Place du Marché-Gayot",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 48.5825,
+   "lon": 7.75306,
+   "langs": 1,
+   "stars": 2,
+   "type": "place de strasbourg | place du marché-gayot",
+   "wikidataDescription": "place de Strasbourg, en France",
+   "frwiki": "Place du Marché-Gayot",
+   "image": "Absolute Pl Marche Gayot 01.JPG",
+   "description": "La place du Marché-Gayot (en alsacien : Am Verbrennte Hof, « près de la cour brûlée ») est une des places emblématiques des quartiers historiques de Strasbourg classés en 1988 par l'UNESCO au titre du patrimoine mondial de l'humanité sous l'appellation «…",
    "textFrom": "wikipedia"
   }
  ],
@@ -326,13 +1864,13 @@
   {
    "qid": "Q22639",
    "name": "Schiltigheim",
-   "langs": 60,
+   "langs": 61,
    "why": "type non retenu (commune française du département du bas-rhin | schiltigheim)"
   },
   {
    "qid": "Q22660",
    "name": "Illkirch-Graffenstaden",
-   "langs": 59,
+   "langs": 60,
    "why": "type non retenu (commune française du département du bas-rhin | illkirch-graf)"
   },
   {
@@ -366,6 +1904,12 @@
    "why": "type non retenu (commune française du département du bas-rhin | ostwald)"
   },
   {
+   "qid": "Q21525",
+   "name": "Wolfisheim",
+   "langs": 47,
+   "why": "type non retenu (commune française du département du bas-rhin | wolfisheim)"
+  },
+  {
    "qid": "Q8073",
    "name": "Arte",
    "langs": 46,
@@ -376,6 +1920,30 @@
    "name": "Eckbolsheim",
    "langs": 46,
    "why": "type non retenu (commune française du département du bas-rhin | eckbolsheim)"
+  },
+  {
+   "qid": "Q21511",
+   "name": "Oberhausbergen",
+   "langs": 46,
+   "why": "type non retenu (commune française du département du bas-rhin | oberhausberge)"
+  },
+  {
+   "qid": "Q22684",
+   "name": "Mittelhausbergen",
+   "langs": 46,
+   "why": "type non retenu (commune française du département du bas-rhin | mittelhausber)"
+  },
+  {
+   "qid": "Q21303",
+   "name": "Niederhausbergen",
+   "langs": 46,
+   "why": "type non retenu (commune française du département du bas-rhin | niederhausber)"
+  },
+  {
+   "qid": "Q22505",
+   "name": "Souffelweyersheim",
+   "langs": 44,
+   "why": "type non retenu (commune française du département du bas-rhin | souffelweyers)"
   },
   {
    "qid": "Q22422",
@@ -393,7 +1961,7 @@
    "qid": "Q59647120",
    "name": "Attentat du marché de Noël de Strasbourg",
    "langs": 29,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
+   "why": "relu à la main : attentat, pas un lieu (Strasbourg)"
   },
   {
    "qid": "Q1054195",
@@ -402,16 +1970,16 @@
    "why": "type non retenu (centre de données | centre de données astronomiques de stras)"
   },
   {
-   "qid": "Q1895943",
-   "name": "Grande Île de Strasbourg",
-   "langs": 25,
-   "why": "type non retenu (île du bas-rhin | grande île de strasbourg)"
-  },
-  {
    "qid": "Q660855",
    "name": "Arrondissement de Strasbourg-Campagne",
    "langs": 23,
    "why": "type non retenu (ancien arrondissement du bas-rhin | arrondissement de strasb)"
+  },
+  {
+   "qid": "Q700095",
+   "name": "Kinzig",
+   "langs": 19,
+   "why": "type non retenu (rivière allemande | kinzig)"
   },
   {
    "qid": "Q702564",
@@ -432,6 +2000,12 @@
    "why": "type non retenu (siège durant la guerre franco-prussienne de 1870 | siège de )"
   },
   {
+   "qid": "Q1398441",
+   "name": "Canton d'Illkirch-Graffenstaden",
+   "langs": 18,
+   "why": "type non retenu (canton français | canton d'illkirch-graffenstaden)"
+  },
+  {
    "qid": "Q2060490",
    "name": "Tramway de Strasbourg",
    "langs": 17,
@@ -450,22 +2024,10 @@
    "why": "type non retenu (ancien canton français | canton de bischheim)"
   },
   {
-   "qid": "Q630461",
-   "name": "Bibliothèque nationale et universitaire",
-   "langs": 15,
-   "why": "type non retenu (bibliothèque publique française | bibliothèque nationale et )"
-  },
-  {
    "qid": "Q1398462",
    "name": "Canton de Schiltigheim",
    "langs": 15,
    "why": "type non retenu (canton français | canton de schiltigheim)"
-  },
-  {
-   "qid": "Q1535963",
-   "name": "Musée des Beaux-Arts de Strasbourg",
-   "langs": 15,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
   },
   {
    "qid": "Q1032612",
@@ -484,6 +2046,24 @@
    "name": "Commission centrale pour la navigation du Rhin",
    "langs": 14,
    "why": "type non retenu (commission du congrès de vienne | commission centrale pour l)"
+  },
+  {
+   "qid": "Q118223526",
+   "name": "Tournoi de tennis de Strasbourg",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
+  },
+  {
+   "qid": "Q124742490",
+   "name": "Tournoi de tennis de Strasbourg",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
+  },
+  {
+   "qid": "Q127118257",
+   "name": "Tournoi de tennis de Strasbourg",
+   "langs": 14,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
   },
   {
    "qid": "Q586704",
@@ -510,12 +2090,6 @@
    "why": "relu à la main : organisation, pas un lieu"
   },
   {
-   "qid": "Q3338708",
-   "name": "Neustadt",
-   "langs": 12,
-   "why": "type non retenu (extension | neustadt)"
-  },
-  {
    "qid": "Q63866134",
    "name": "Tournoi de tennis de Strasbourg",
    "langs": 12,
@@ -534,22 +2108,10 @@
    "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
   },
   {
-   "qid": "Q17622714",
-   "name": "Canton de Lingolsheim",
-   "langs": 12,
-   "why": "type non retenu (canton français | canton de lingolsheim)"
-  },
-  {
    "qid": "Q99393294",
    "name": "Tournoi de tennis de Strasbourg",
    "langs": 12,
    "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
-  },
-  {
-   "qid": "Q661723",
-   "name": "Maison Kammerzell",
-   "langs": 12,
-   "why": "type non retenu (maison | maison kammerzell)"
   },
   {
    "qid": "Q1399216",
@@ -594,22 +2156,22 @@
    "why": "type non retenu (ancien canton français | canton de strasbourg-7)"
   },
   {
-   "qid": "Q427164",
-   "name": "Canton de Strasbourg-10",
-   "langs": 12,
-   "why": "type non retenu (ancien canton français | canton de strasbourg-10)"
-  },
-  {
    "qid": "Q17622678",
    "name": "Canton de Hœnheim",
    "langs": 12,
    "why": "type non retenu (canton français | canton de hœnheim)"
   },
   {
-   "qid": "Q552277",
-   "name": "Siège de Kehl",
-   "langs": 11,
-   "why": "type non retenu (1703 | siège de kehl)"
+   "qid": "Q17622714",
+   "name": "Canton de Lingolsheim",
+   "langs": 12,
+   "why": "type non retenu (canton français | canton de lingolsheim)"
+  },
+  {
+   "qid": "Q427164",
+   "name": "Canton de Strasbourg-10",
+   "langs": 12,
+   "why": "type non retenu (ancien canton français | canton de strasbourg-10)"
   },
   {
    "qid": "Q24044556",
@@ -618,16 +2180,10 @@
    "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
   },
   {
-   "qid": "Q2423937",
-   "name": "Bâtiment Louise-Weiss",
+   "qid": "Q552277",
+   "name": "Siège de Kehl",
    "langs": 11,
-   "why": "type non retenu (bâtiment | bâtiment louise-weiss)"
-  },
-  {
-   "qid": "Q2716513",
-   "name": "Horloge astronomique de Strasbourg",
-   "langs": 11,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
+   "why": "type non retenu (1703 | siège de kehl)"
   },
   {
    "qid": "Q2361353",
@@ -642,22 +2198,16 @@
    "why": "type non retenu (commission internationale de l'état civil)"
   },
   {
-   "qid": "Q3330600",
-   "name": "Musée historique de Strasbourg",
+   "qid": "Q139560862",
+   "name": "Tournoi de tennis de Strasbourg",
    "langs": 10,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de strasbourg)"
   },
   {
-   "qid": "Q847007",
-   "name": "Musée de l'Œuvre Notre-Dame",
+   "qid": "Q493210",
+   "name": "Direction européenne de la qualité du médicament et soins de santé",
    "langs": 9,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
-  },
-  {
-   "qid": "Q1955722",
-   "name": "Musée des Arts décoratifs de Strasbourg",
-   "langs": 9,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
+   "why": "type non retenu (direction européenne de la qualité du médicament et soins de)"
   },
   {
    "qid": "Q2080385",
@@ -666,16 +2216,22 @@
    "why": "type non retenu (1733 | siège de kehl)"
   },
   {
+   "qid": "Q436323",
+   "name": "Synagogue consistoriale du quai Kléber",
+   "langs": 8,
+   "why": "doublon de Place Kléber"
+  },
+  {
    "qid": "Q2798057",
    "name": "Gare de Krimmeri-Meinau",
    "langs": 7,
    "why": "type non retenu (gare ferroviaire française | gare de krimmeri-meinau)"
   },
   {
-   "qid": "Q758467",
-   "name": "Aubette",
+   "qid": "Q2789917",
+   "name": "Gare de Hœnheim-Tram",
    "langs": 7,
-   "why": "type non retenu (immeuble | aubette)"
+   "why": "type non retenu (gare ferroviaire française | gare de hœnheim-tram)"
   },
   {
    "qid": "Q669924",
@@ -702,28 +2258,532 @@
    "why": "type non retenu (province romaine | germanie première)"
   },
   {
-   "qid": "Q3361224",
-   "name": "Palais universitaire de Strasbourg",
+   "qid": "Q3096561",
+   "name": "Gare de Graffenstaden",
    "langs": 6,
-   "why": "type non retenu (école | palais universitaire de strasbourg)"
+   "why": "type non retenu (gare ferroviaire française | gare de graffenstaden)"
   },
   {
-   "qid": "Q2845867",
-   "name": "Ancienne douane de Strasbourg",
+   "qid": "Q15950398",
+   "name": "Hôtel Brion",
    "langs": 6,
-   "why": "type non retenu (bâtiment administratif | ancienne douane de strasbourg)"
+   "why": "type non retenu (hôtel particulier art nouveau | hôtel brion)"
   },
   {
-   "qid": "Q782003",
-   "name": "Musée archéologique de Strasbourg",
-   "langs": 6,
-   "why": "doublon de Cathédrale Notre-Dame de Strasbourg"
+   "qid": "Q643387",
+   "name": "Institutions européennes à Strasbourg",
+   "langs": 5,
+   "why": "type non retenu (établissement humain | institutions européennes à strasbourg)"
   },
   {
-   "qid": "Q663612",
-   "name": "Opéra national du Rhin",
-   "langs": 6,
-   "why": "doublon de Palais du Rhin"
+   "qid": "Q19901744",
+   "name": "Bataille de Willstätt",
+   "langs": 5,
+   "why": "type non retenu (bataille de la guerre de trente ans | bataille de willstätt)"
+  },
+  {
+   "qid": "Q643054",
+   "name": "Bataille de La Souffel",
+   "langs": 5,
+   "why": "type non retenu (bataille entre français et wurtembergois | bataille de la so)"
+  },
+  {
+   "qid": "Q2406053",
+   "name": "Gare de Strasbourg-Roethig",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de strasbourg-roethig)"
+  },
+  {
+   "qid": "Q3096635",
+   "name": "Gare de Holtzheim",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de holtzheim)"
+  },
+  {
+   "qid": "Q2116031",
+   "name": "Gare de Lingolsheim",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de lingolsheim)"
+  },
+  {
+   "qid": "Q15950514",
+   "name": "Hôtel Schützenberger",
+   "langs": 5,
+   "why": "type non retenu (hôtel particulier | hôtel schützenberger)"
+  },
+  {
+   "qid": "Q20980965",
+   "name": "Pont Beatus-Rhenanus",
+   "langs": 5,
+   "why": "relu à la main : pont du tramway (Strasbourg)"
+  },
+  {
+   "qid": "Q1375288",
+   "name": "Pont de l'Europe",
+   "langs": 5,
+   "why": "relu à la main : pont routier (Strasbourg)"
+  },
+  {
+   "qid": "Q3145261",
+   "name": "Hôpital civil",
+   "langs": 4,
+   "why": "type non retenu (hôpital | hôpital civil)"
+  },
+  {
+   "qid": "Q3079726",
+   "name": "Canal du Faux-Rempart",
+   "langs": 4,
+   "why": "type non retenu (canal français | canal du faux-rempart)"
+  },
+  {
+   "qid": "Q65129037",
+   "name": "Libération de Strasbourg",
+   "langs": 4,
+   "why": "type non retenu (libération de strasbourg seconde guerre mondiale | libératio)"
+  },
+  {
+   "qid": "Q494166",
+   "name": "Brasserie Fischer",
+   "langs": 4,
+   "why": "type non retenu (ancienne brasserie | brasserie fischer)"
+  },
+  {
+   "qid": "Q2377788",
+   "name": "Hôtel de Klinglin",
+   "langs": 4,
+   "why": "type non retenu (maison | hôtel de klinglin)"
+  },
+  {
+   "qid": "Q3096614",
+   "name": "Gare de Hausbergen",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare de hausbergen)"
+  },
+  {
+   "qid": "Q3361105",
+   "name": "Palais de la musique et des congrès",
+   "langs": 4,
+   "why": "type non retenu (palais de la musique et des congrès)"
+  },
+  {
+   "qid": "Q3433536",
+   "name": "Rivetoile",
+   "langs": 4,
+   "why": "type non retenu (centre commercial | rivetoile)"
+  },
+  {
+   "qid": "Q3361024",
+   "name": "Palais de justice de Strasbourg",
+   "langs": 4,
+   "why": "type non retenu (palais de justice | palais de justice de strasbourg)"
+  },
+  {
+   "qid": "Q2799746",
+   "name": "Bataille de Hausbergen",
+   "langs": 4,
+   "why": "type non retenu (bataille de 1262 entre la ville et l’évêque de strasbourg | )"
+  },
+  {
+   "qid": "Q3095991",
+   "name": "Gare de Bischheim",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare de bischheim)"
+  },
+  {
+   "qid": "Q15950908",
+   "name": "Immeuble au 22, rue du Général-de-Castelnau à Strasbourg",
+   "langs": 4,
+   "why": "type non retenu (immeuble | immeuble au 22, rue du général-de-castelnau à str)"
+  },
+  {
+   "qid": "Q5031057",
+   "name": "Canal de la Bruche",
+   "langs": 4,
+   "why": "type non retenu (canal français | canal de la bruche)"
+  },
+  {
+   "qid": "Q3323304",
+   "name": "Monument aux morts de Strasbourg",
+   "langs": 4,
+   "why": "doublon de Neustadt"
+  },
+  {
+   "qid": "Q832802",
+   "name": "Pont ferroviaire de Kehl",
+   "langs": 4,
+   "why": "relu à la main : pont ferroviaire (Strasbourg)"
+  },
+  {
+   "qid": "Q1979419",
+   "name": "Neudorf",
+   "langs": 3,
+   "why": "type non retenu (quartier | neudorf)"
+  },
+  {
+   "qid": "Q2354196",
+   "name": "Neuhof",
+   "langs": 3,
+   "why": "type non retenu (cité | neuhof)"
+  },
+  {
+   "qid": "Q3080582",
+   "name": "France 3 Alsace",
+   "langs": 3,
+   "why": "type non retenu (antenne de proximité de la chaîne de télévision france 3 | f)"
+  },
+  {
+   "qid": "Q3003711",
+   "name": "Cronenbourg",
+   "langs": 3,
+   "why": "type non retenu (quartier | cronenbourg)"
+  },
+  {
+   "qid": "Q21041502",
+   "name": "Haute École des arts du Rhin",
+   "langs": 3,
+   "why": "type non retenu (haute école des arts du rhin)"
+  },
+  {
+   "qid": "Q2944785",
+   "name": "Centre-ville",
+   "langs": 3,
+   "why": "type non retenu (quartier | centre-ville)"
+  },
+  {
+   "qid": "Q16508061",
+   "name": "Gare de Strasbourg-Cronenbourg",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de strasbourg-cronenbourg)"
+  },
+  {
+   "qid": "Q1313630",
+   "name": "Anciennes Glacières de Strasbourg",
+   "langs": 3,
+   "why": "type non retenu (usine | anciennes glacières de strasbourg)"
+  },
+  {
+   "qid": "Q17355275",
+   "name": "Gare de Strasbourg-Neudorf",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de strasbourg-neudorf)"
+  },
+  {
+   "qid": "Q17355276",
+   "name": "Gare de Strasbourg-Port-du-Rhin",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de strasbourg-port-du-rhin)"
+  },
+  {
+   "qid": "Q3151724",
+   "name": "Institut Charles-Sadron",
+   "langs": 3,
+   "why": "type non retenu (institut de recherche | institut charles-sadron)"
+  },
+  {
+   "qid": "Q3815465",
+   "name": "Institut de biologie moléculaire et cellulaire",
+   "langs": 3,
+   "why": "type non retenu (institut de recherche | institut de biologie moléculaire et )"
+  },
+  {
+   "qid": "Q14627781",
+   "name": "Mikvé de Strasbourg",
+   "langs": 3,
+   "why": "type non retenu (mikvé | mikvé de strasbourg)"
+  },
+  {
+   "qid": "Q17628898",
+   "name": "Gare de Schiltigheim",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de schiltigheim)"
+  },
+  {
+   "qid": "Q4818940",
+   "name": "Au Crocodile",
+   "langs": 3,
+   "why": "type non retenu (restaurant | au crocodile)"
+  },
+  {
+   "qid": "Q3437004",
+   "name": "La Robertsau",
+   "langs": 2,
+   "why": "type non retenu (quartier | la robertsau)"
+  },
+  {
+   "qid": "Q3551161",
+   "name": "Unité urbaine de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (unité urbaine française | unité urbaine de strasbourg)"
+  },
+  {
+   "qid": "Q3128607",
+   "name": "Hautepierre",
+   "langs": 2,
+   "why": "type non retenu (quartier | hautepierre)"
+  },
+  {
+   "qid": "Q3398432",
+   "name": "Port autonome de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (port | port autonome de strasbourg)"
+  },
+  {
+   "qid": "Q2875644",
+   "name": "Aérodrome de Strasbourg-Neuhof",
+   "langs": 2,
+   "why": "type non retenu (aéroport | aérodrome de strasbourg-neuhof)"
+  },
+  {
+   "qid": "Q3368771",
+   "name": "Patinoire Iceberg",
+   "langs": 2,
+   "why": "type non retenu (patinoire iceberg)"
+  },
+  {
+   "qid": "Q2311262",
+   "name": "Électricité de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (électricité de strasbourg)"
+  },
+  {
+   "qid": "Q1094296",
+   "name": "Cité de l'Ill",
+   "langs": 2,
+   "why": "type non retenu (quartier | cité de l'ill)"
+  },
+  {
+   "qid": "Q18020771",
+   "name": "Brasserie de l'Espérance",
+   "langs": 2,
+   "why": "type non retenu (brasserie alsacienne | brasserie de l'espérance)"
+  },
+  {
+   "qid": "Q7805931",
+   "name": "Chronologie de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (histoire chronologique de strasbourg | chronologie de strasb)"
+  },
+  {
+   "qid": "Q3152080",
+   "name": "Institut de recherche contre les cancers de l'appareil digestif",
+   "langs": 2,
+   "why": "type non retenu (centre privé de recherche médicale | institut de recherche c)"
+  },
+  {
+   "qid": "Q3332595",
+   "name": "Médiathèque André-Malraux de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (médiathèque andré-malraux de strasbourg)"
+  },
+  {
+   "qid": "Q2845869",
+   "name": "Ancienne gare de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (gare ferroviaire française | ancienne gare de strasbourg)"
+  },
+  {
+   "qid": "Q16964772",
+   "name": "Quartier Robertsau - Wacken",
+   "langs": 2,
+   "why": "type non retenu (quartiers | quartier robertsau - wacken)"
+  },
+  {
+   "qid": "Q16638594",
+   "name": "Gare de Strasbourg-Koenigshoffen",
+   "langs": 2,
+   "why": "type non retenu (gare ferroviaire française | gare de strasbourg-koenigshoffe)"
+  },
+  {
+   "qid": "Q30261348",
+   "name": "Institut de physique et chimie des matériaux de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (composante de l'université de strasbourg associée | institut)"
+  },
+  {
+   "qid": "Q2948267",
+   "name": "Chambre de commerce et d'industrie de Strasbourg et du Bas-Rhin",
+   "langs": 2,
+   "why": "type non retenu (chambre de commerce et d'industrie de strasbourg et du bas-r)"
+  },
+  {
+   "qid": "Q15950948",
+   "name": "Pharmacie du Cerf",
+   "langs": 2,
+   "why": "type non retenu (immeubles | pharmacie du cerf)"
+  },
+  {
+   "qid": "Q18515623",
+   "name": "Rue Sellénick",
+   "langs": 2,
+   "why": "type non retenu (rue de strasbourg | rue sellénick)"
+  },
+  {
+   "qid": "Q105702618",
+   "name": "Lycée franco-allemand de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (lycée | lycée franco-allemand de strasbourg)"
+  },
+  {
+   "qid": "Q3152464",
+   "name": "Institut pluridisciplinaire Hubert-Curien",
+   "langs": 2,
+   "why": "type non retenu (institut de recherche | institut pluridisciplinaire hubert-c)"
+  },
+  {
+   "qid": "Q3412660",
+   "name": "Quai Saint-Jean",
+   "langs": 2,
+   "why": "type non retenu (quai de strasbourg | quai saint-jean)"
+  },
+  {
+   "qid": "Q3194418",
+   "name": "Kaysersguet",
+   "langs": 2,
+   "why": "type non retenu (domaine | kaysersguet)"
+  },
+  {
+   "qid": "Q15950944",
+   "name": "Immeuble aux 33-37, rue des Grandes-Arcades à Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (immeuble | immeuble aux 33-37, rue des grandes-arcades à str)"
+  },
+  {
+   "qid": "Q3408866",
+   "name": "Préfecture administrative de la région Grand Est et du Bas-Rhin",
+   "langs": 2,
+   "why": "type non retenu (bâtiment administratif | préfecture administrative de la rég)"
+  },
+  {
+   "qid": "Q18380017",
+   "name": "Échangeur de Cronenbourg",
+   "langs": 2,
+   "why": "type non retenu (échangeur autoroutier | échangeur de cronenbourg)"
+  },
+  {
+   "qid": "Q3069816",
+   "name": "FestiGays",
+   "langs": 2,
+   "why": "type non retenu (association lgbt de strasbourg | festigays)"
+  },
+  {
+   "qid": "Q15950831",
+   "name": "Hôtel des Joham de Mundolsheim",
+   "langs": 2,
+   "why": "type non retenu (hôtel particulier | hôtel des joham de mundolsheim)"
+  },
+  {
+   "qid": "Q110492354",
+   "name": "Bâtiment administratif des chemins de fer impériaux d'Alsace-Lorraine",
+   "langs": 2,
+   "why": "type non retenu (bâtiment administratif des chemins de fer impériaux d'alsace)"
+  },
+  {
+   "qid": "Q16040282",
+   "name": "Réacteur universitaire de Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (réacteur universitaire de strasbourg)"
+  },
+  {
+   "qid": "Q50822682",
+   "name": "Centre d'études œcuméniques",
+   "langs": 2,
+   "why": "type non retenu (organisme de recherche chrétien | centre d'études œcuménique)"
+  },
+  {
+   "qid": "Q15950825",
+   "name": "Hôtel des Boecklin de Boecklinsau",
+   "langs": 2,
+   "why": "type non retenu (hôtel particulier | hôtel des boecklin de boecklinsau)"
+  },
+  {
+   "qid": "Q18380018",
+   "name": "Échangeur de la Vigie",
+   "langs": 2,
+   "why": "type non retenu (échangeur de la vigie)"
+  },
+  {
+   "qid": "Q16010846",
+   "name": "Consulat général d'Autriche à Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (consulat général d'autriche à strasbourg)"
+  },
+  {
+   "qid": "Q16507542",
+   "name": "Consulat général de Chine à Strasbourg",
+   "langs": 2,
+   "why": "type non retenu (consulat général de chine à strasbourg)"
+  },
+  {
+   "qid": "Q30742601",
+   "name": "Agora",
+   "langs": 2,
+   "why": "type non retenu (bâtiment du conseil de l'europe | agora)"
+  },
+  {
+   "qid": "Q856633",
+   "name": "Bibliothèque alsatique du Crédit mutuel",
+   "langs": 2,
+   "why": "type non retenu (bibliothèque | bibliothèque alsatique du crédit mutuel)"
+  },
+  {
+   "qid": "Q15940095",
+   "name": "Château d'eau de la gare de Strasbourg",
+   "langs": 2,
+   "why": "doublon de Château Vodou"
+  },
+  {
+   "qid": "Q15950919",
+   "name": "Immeuble au 46, avenue des Vosges à Strasbourg",
+   "langs": 2,
+   "why": "relu à la main : immeuble privé (Strasbourg)"
+  },
+  {
+   "qid": "Q115864966",
+   "name": "Jubé de la cathédrale de Strasbourg",
+   "langs": 2,
+   "why": "relu à la main : détruit : jubé de la cathédrale (Strasbourg)"
+  },
+  {
+   "qid": "Q14628594",
+   "name": "Pont Saint-Thomas",
+   "langs": 2,
+   "why": "doublon de Église Saint-Thomas de Strasbourg"
+  },
+  {
+   "qid": "Q20723622",
+   "name": "Pont de Saverne",
+   "langs": 2,
+   "why": "doublon de Église Saint-Jean de Strasbourg"
+  },
+  {
+   "qid": "Q969029",
+   "name": "Tour en Sapin-Blanc",
+   "langs": 2,
+   "why": "relu à la main : pas un lieu à visiter (Strasbourg)"
+  },
+  {
+   "qid": "Q15953457",
+   "name": "Villa Faist",
+   "langs": 2,
+   "why": "relu à la main : villa privée (Strasbourg)"
+  },
+  {
+   "qid": "Q27703150",
+   "name": "Villa Knopf",
+   "langs": 2,
+   "why": "relu à la main : villa privée : Villa Knopf (Strasbourg)"
+  },
+  {
+   "qid": "Q14627754",
+   "name": "Villa Stempel",
+   "langs": 2,
+   "why": "relu à la main : villa privée : Villa Stempel (Strasbourg)"
+  },
+  {
+   "qid": "Q3364199",
+   "name": "Parc de la Citadelle",
+   "langs": 1,
+   "why": "doublon de Citadelle de Strasbourg"
   }
  ]
 }

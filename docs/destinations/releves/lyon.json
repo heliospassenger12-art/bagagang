@@ -10,7 +10,7 @@
   4.8322
  ],
  "wikidata": "Q456",
- "radiusKm": 6,
+ "radiusKm": 7,
  "handWritten": 0,
  "places": [
   {
@@ -91,43 +91,22 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q8647",
-   "name": "Tour Incity",
-   "kind": "monument",
+   "qid": "Q8399",
+   "name": "Vieux Lyon",
+   "kind": "neighborhood",
    "themes": [
-    "monuments",
-    "history",
-    "photo"
+    "photo",
+    "shopping"
    ],
-   "lat": 45.7633,
-   "lon": 4.85093,
-   "langs": 17,
+   "lat": 45.76234,
+   "lon": 4.82657,
+   "langs": 18,
    "stars": 2,
-   "type": "gratte-ciel | tour incity",
-   "wikidataDescription": "gratte-ciel à Lyon (France)",
-   "frwiki": "Tour Incity",
-   "image": "Tour Incity-2022.jpg",
-   "description": "La tour Incity, surnommée la Gomme, est un gratte-ciel de bureaux situé dans le quartier de la Part-Dieu à Lyon (France).",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q8530",
-   "name": "Tour Oxygène",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.76209,
-   "lon": 4.85684,
-   "langs": 15,
-   "stars": 2,
-   "type": "bâtiment lyonnais | tour oxygène",
-   "wikidataDescription": "bâtiment lyonnais",
-   "frwiki": "Tour Oxygène",
-   "image": "Tour Oxygène (Lyon, 2026).jpg",
-   "description": "La tour Oxygène est un gratte-ciel de 28 étages et de 115 m de haut, dans le quartier de la Part-Dieu à Lyon (France). Elle fait partie intégrante du projet Oxygène qui comprend également un centre commercial, le « cours Oxygène ».",
+   "type": "quartier lyonnais | vieux lyon",
+   "wikidataDescription": "quartier lyonnais",
+   "frwiki": "Vieux Lyon",
+   "image": "Vieuxlyon saintjean toits.jpg",
+   "description": "Le Vieux Lyon est un quartier situé dans la ville de Lyon, le long de la rive droite de la Saône, au bas de la colline de Fourvière. Il est considéré comme le quartier médiéval et Renaissance de la ville.",
    "textFrom": "wikipedia"
   },
   {
@@ -170,6 +149,45 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q764519",
+   "name": "Fourvière",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 45.76255,
+   "lon": 4.82173,
+   "langs": 13,
+   "stars": 2,
+   "type": "quartier de lyon | fourvière",
+   "wikidataDescription": "quartier de Lyon",
+   "frwiki": "Fourvière",
+   "image": "France-003038 - Basilica of Notre-Dame de Fourvière (15939822990).jpg",
+   "description": "Fourvière est la colline qui domine le centre de Lyon à l'ouest en rive droite de la Saône, et le quartier central de cette colline, dans le 5e arrondissement de la ville.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q516",
+   "name": "Hôtel de ville de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76778,
+   "lon": 4.835,
+   "langs": 13,
+   "stars": 2,
+   "type": "bâtiment administratif | hôtel de ville de lyon",
+   "wikidataDescription": "bâtiment administratif de la ville de Lyon (en France)",
+   "frwiki": "Hôtel de ville de Lyon",
+   "image": "01 Hôtel de ville de Lyon - Façade ouest-Edit.jpg",
+   "description": "L'hôtel de ville de Lyon se situe dans le 1er arrondissement de Lyon, au no 1 place de la Comédie, où il fait face à l'Opéra, anciennement le Grand Théâtre, du « siècle des Lumières ». Il est construit au XVIIe siècle, dans le quartier des Terreaux.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q3991",
    "name": "Parc de la Tête-d'Or",
    "kind": "park",
@@ -209,6 +227,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q8291",
+   "name": "Presqu'île",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.75784,
+   "lon": 4.83218,
+   "langs": 12,
+   "stars": 2,
+   "type": "quartier lyonnais | presqu'île",
+   "wikidataDescription": "quartier lyonnais",
+   "frwiki": "Presqu'île (Lyon)",
+   "image": "Lyon presquile P1190151.jpg",
+   "description": "La Presqu'île est une partie de la ville française de Lyon qui s'étend sur ses 1er et 2e arrondissements. Elle est classée au patrimoine mondial de l'UNESCO depuis 1999. Géographiquement, la Presqu'île constitue la partie centrale de la ville de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1510",
    "name": "Théâtre antique de Lyon",
    "kind": "monument",
@@ -225,6 +262,46 @@
    "frwiki": "Théâtre antique de Lyon",
    "image": "Lyon - Lugdunum - Théatre Romain.jpg",
    "description": "Le théâtre antique de Lugdunum est un des principaux monuments romains visibles à Lyon. Il est adossé à la colline de Fourvière, en dessous de son sommet, ce qui le plaçait près du centre de la colonie romaine.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q625",
+   "name": "Tour métallique de Fourvière",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76388,
+   "lon": 4.82234,
+   "langs": 11,
+   "stars": 2,
+   "type": "monument de lyon | tour métallique de fourvière",
+   "wikidataDescription": "monument de Lyon",
+   "frwiki": "Tour métallique de Fourvière",
+   "image": "Tour métallique (Lyon, 2026, 2).jpg",
+   "description": "La tour métallique de Fourvière est une tour située dans le 5e arrondissement de la ville française de Lyon, à proximité immédiate au nord de la basilique Notre-Dame de Fourvière.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1506",
+   "name": "Place des Terreaux",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76748,
+   "lon": 4.83349,
+   "langs": 10,
+   "stars": 2,
+   "type": "place du premier arrondissement de lyon | place des terreaux",
+   "wikidataDescription": "place du premier arrondissement de Lyon",
+   "frwiki": "Place des Terreaux",
+   "image": "Place des Terreaux (Lyon, 2025).jpg",
+   "description": "La place des Terreaux est une place située dans le 1er arrondissement de Lyon, en France.",
    "textFrom": "wikipedia"
   },
   {
@@ -266,6 +343,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q3067",
+   "name": "Aqueduc du Gier",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.72142,
+   "lon": 4.76018,
+   "langs": 8,
+   "stars": 2,
+   "type": "ancien aqueduc qui alimentait | aqueduc du gier",
+   "wikidataDescription": "ancien aqueduc qui alimentait en eau Lugdunum",
+   "frwiki": "Aqueduc du Gier",
+   "image": "Aqueduc du Gier - Chaponost - Arches après rénovation 2009-2010.JPG",
+   "description": "L’aqueduc du Gier est un des aqueducs antiques de Lyon desservant la ville antique de Lugdunum. Avec ses 85 km il est le plus long des quatre aqueducs ayant alimenté la ville en eau, et celui dont les structures sont le mieux conservées.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q3246",
    "name": "Basilique Saint-Martin d'Ainay",
    "kind": "church",
@@ -282,6 +379,26 @@
    "frwiki": "Basilique Saint-Martin d'Ainay",
    "image": "Basilique.Saint.Martin.d.Ainay.JPG",
    "description": "La basilique Saint-Martin d'Ainay est une ancienne église abbatiale de style roman (XIIe siècle) située dans le quartier d'Ainay, sur la presqu'île de Lyon. Elle est élevée au rang de basilique mineure en 1905.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10144",
+   "name": "Fontaine Bartholdi",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76764,
+   "lon": 4.83346,
+   "langs": 8,
+   "stars": 2,
+   "type": "fontaine lyonnaise | fontaine bartholdi",
+   "wikidataDescription": "fontaine lyonnaise",
+   "frwiki": "Fontaine Bartholdi",
+   "image": "Lyon 1er - Fontaine Bartholdi - Statue et bassin.jpg",
+   "description": "La fontaine Bartholdi se situe place des Terreaux, dans le centre de la ville française de Lyon (1er arrondissement).",
    "textFrom": "wikipedia"
   },
   {
@@ -342,6 +459,26 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q3175",
+   "name": "Odéon antique de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75861,
+   "lon": 4.81972,
+   "langs": 8,
+   "stars": 2,
+   "type": "odéon antique romain | odéon antique de lyon",
+   "wikidataDescription": "odéon antique romain en France",
+   "frwiki": "Odéon antique de Lyon",
+   "image": "Lyon 5 - Odéon antique 01.jpg",
+   "description": "L’odéon antique romain de Lugdunum est un des principaux monuments romains visibles à Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q8600",
    "name": "Église Saint-Bruno-les-Chartreux de Lyon",
    "kind": "church",
@@ -361,6 +498,44 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q8250",
+   "name": "Église Saint-Nizier de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76471,
+   "lon": 4.8336,
+   "langs": 8,
+   "stars": 2,
+   "type": "église catholique | église saint-nizier de lyon",
+   "wikidataDescription": "église catholique à Lyon",
+   "frwiki": "Église Saint-Nizier de Lyon",
+   "image": "Église Saint Nizier - Lyon II (FR69) - 2023-12-28 - 6.jpg",
+   "description": "L'église Saint-Nizier est une église catholique de la ville de Lyon, située place Saint-Nizier au cœur de la Presqu'île, entre la place des Terreaux et celle des Jacobins, dans le quartier des Cordeliers.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8238",
+   "name": "Basilique Saint-Bonaventure de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76314,
+   "lon": 4.8369,
+   "langs": 7,
+   "stars": 2,
+   "type": "église | basilique saint-bonaventure de lyon",
+   "wikidataDescription": "église dans le 2ᵉ arrondissement de Lyon (Rhône)",
+   "frwiki": "Basilique Saint-Bonaventure de Lyon",
+   "image": "Exterior of Église Saint-Bonaventure 03.jpg",
+   "description": "La basilique Saint-Bonaventure de Lyon est un édifice religieux, voué au culte catholique, situé au cœur de la Presqu'île à Lyon dans le quartier des Cordeliers.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q8397",
    "name": "Gadagne",
    "kind": "museum",
@@ -377,6 +552,45 @@
    "frwiki": "Gadagne (musées)",
    "image": "Cour-gadagne Photo Service-communication-Gadagne 2021 (5).jpg",
    "description": "Gadagne et ses deux musées forment un ensemble muséal à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4013",
+   "name": "Hôtel-Dieu de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75833,
+   "lon": 4.83639,
+   "langs": 7,
+   "stars": 2,
+   "type": "ancien hôpital de lyon | hôtel-dieu de lyon",
+   "wikidataDescription": "ancien hôpital de Lyon, en France",
+   "frwiki": "Hôtel-Dieu de Lyon",
+   "image": "Lyon (52164665586).jpg",
+   "description": "L'Hôtel-Dieu de Lyon est un bâtiment historique de la presqu'île de Lyon, ancien hôpital reconverti en complexe regroupant des bureaux, commerces, restaurants, musées et hôtel. Il est construit en bordure ouest du Rhône, dans le quartier de Bellecour.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3151766",
+   "name": "Institut Lumière",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.74521,
+   "lon": 4.87041,
+   "langs": 7,
+   "stars": 2,
+   "type": "institution académique française basée | institut lumière",
+   "wikidataDescription": "institution académique française basée à Lyon, à la fois musée et cinémathèque",
+   "frwiki": "Institut Lumière",
+   "image": "Institut Lumière Lyon.jpg",
+   "description": "L'Institut Lumière, dont le siège se situe à la villa Lumière à Lyon, est une association loi 1901 créée à Lyon en 1982. Il consacre son activité à la diffusion et à la conservation du patrimoine cinématographique.",
    "textFrom": "wikipedia"
   },
   {
@@ -438,67 +652,1877 @@
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q3533185",
-   "name": "Tour Silex 2",
-   "kind": "monument",
+   "qid": "Q10181",
+   "name": "Église Saint-Georges de Lyon",
+   "kind": "church",
    "themes": [
     "monuments",
-    "history",
-    "photo"
+    "history"
    ],
-   "lat": 45.75898,
-   "lon": 4.85547,
+   "lat": 45.75767,
+   "lon": 4.82547,
    "langs": 7,
    "stars": 2,
-   "type": "gratte-ciel | tour silex 2",
-   "wikidataDescription": "gratte-ciel à Lyon, France",
-   "frwiki": "Tour Silex 2",
-   "image": "Tour Silex 2 (Lyon, 2026).jpg",
-   "description": "La tour Silex2 (généralement présenté sous la forme : Silex²) est un gratte-ciel dans le quartier d'affaires de la Part-Dieu à Lyon (France) culminant à 129 m, construite contre la tour EDF et achevée en 2021.",
-   "textFrom": "wikipedia"
-  },
-  {
-   "qid": "Q9523",
-   "name": "Tour Swiss Life",
-   "kind": "monument",
-   "themes": [
-    "monuments",
-    "history",
-    "photo"
-   ],
-   "lat": 45.76297,
-   "lon": 4.85868,
-   "langs": 7,
-   "stars": 2,
-   "type": "bâtiment lyonnais | tour swiss life",
+   "type": "bâtiment lyonnais | église saint-georges de lyon",
    "wikidataDescription": "bâtiment lyonnais",
-   "frwiki": "Tour Swiss Life",
-   "image": "Tour Swiss Life (Lyon, 2026).jpg",
-   "description": "La tour Swiss Life (anciennement tour Société Suisse) est un gratte-ciel située dans le quartier de la Part-Dieu à Lyon, en France.",
+   "frwiki": "Église Saint-Georges de Lyon",
+   "image": "Église Saint-Georges, Lyon.jpg",
+   "description": "L'église Saint-Georges de Lyon est un lieu de culte catholique situé dans l'ensemble de quartiers qualifiés de Vieux Lyon. Cette église dépend de la paroisse de la primatiale Saint-Jean de Lyon. Elle est dédiée au saint chrétien Georges de Lydda.",
    "textFrom": "wikipedia"
   },
   {
-   "qid": "Q8592",
-   "name": "Château de Pierre Scize",
-   "kind": "monument",
+   "qid": "Q3581819",
+   "name": "Église Saint-Irénée de Lyon",
+   "kind": "church",
    "themes": [
     "monuments",
-    "history",
-    "photo"
+    "history"
    ],
-   "lat": 45.76667,
-   "lon": 4.82139,
+   "lat": 45.75509,
+   "lon": 4.81379,
+   "langs": 7,
+   "stars": 2,
+   "type": "église | église saint-irénée de lyon",
+   "wikidataDescription": "église située dans le Rhône, en France",
+   "frwiki": "Église Saint-Irénée de Lyon",
+   "image": "Lyon - Église Saint-Irénée-004 - Entrée.jpg",
+   "description": "L'église Saint-Irénée, à Lyon, située sur les hauteurs de Lyon dans le quartier de Saint-Irénée, est, pour sa partie basse, l'une des plus anciennes de France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q5273",
+   "name": "Cité internationale",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.78493,
+   "lon": 4.85426,
    "langs": 6,
    "stars": 2,
-   "type": "ancien château lyonnais aujourd'hui rasé | château de pierre scize",
-   "wikidataDescription": "ancien château lyonnais aujourd'hui rasé",
-   "frwiki": "Château de Pierre Scize",
-   "image": "William Marlow Pierre Scize 90 124cm.jpg",
-   "description": "Le château de Pierre Scize, également appelé château de Pierre Encise, aujourd'hui disparu, était situé à Lyon.",
+   "type": "quartier de congrès de lyon | cité internationale",
+   "wikidataDescription": "quartier de congrès de Lyon",
+   "frwiki": "Cité internationale (Lyon)",
+   "image": "Vue Salle3000 Lyon Helicoptere.jpg",
+   "description": "La Cité internationale est un quartier récent de la ville de Lyon. Il est situé entre une boucle du Rhône et le parc de la Tête d'or. Il occupe l’espace de l'ancien palais de la foire de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1531",
+   "name": "Grande synagogue de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.7571,
+   "lon": 4.8277,
+   "langs": 6,
+   "stars": 2,
+   "type": "lieu de culte juif de lyon | grande synagogue de lyon",
+   "wikidataDescription": "lieu de culte juif de Lyon",
+   "frwiki": "Grande synagogue de Lyon",
+   "image": "Synagogue Lyon2 fr facade.JPG",
+   "description": "La grande synagogue de Lyon est un édifice cultuel juif situé à Lyon dans la métropole de Lyon, en région Auvergne-Rhône-Alpes. Cette synagogue est édifiée au bords de la Saône par l’architecte Abraham Hirsch.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8220",
+   "name": "Rue de la République",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.76255,
+   "lon": 4.83577,
+   "langs": 6,
+   "stars": 2,
+   "type": "rue de lyon | rue de la république",
+   "wikidataDescription": "rue de Lyon, en France",
+   "frwiki": "Rue de la République (Lyon)",
+   "image": "Rue de la République (Lyon, 2025).jpg",
+   "description": "La rue de la République est une voie majeure traversant les quartiers de la Presqu'île des premier et deuxième arrondissements de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9528",
+   "name": "Église Saint-Paul de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76693,
+   "lon": 4.82695,
+   "langs": 6,
+   "stars": 2,
+   "type": "église | église saint-paul de lyon",
+   "wikidataDescription": "église située à Lyon, en France",
+   "frwiki": "Église Saint-Paul de Lyon",
+   "image": "Église Saint-Paul de Lyon.jpg",
+   "description": "L’église Saint-Paul est l’une des plus anciennes églises de Lyon. C’est un édifice de style roman et gothique située dans le Vieux-Lyon, dans le quartier Saint-Paul.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8417",
+   "name": "Île Barbe",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7979,
+   "lon": 4.8335,
+   "langs": 6,
+   "stars": 2,
+   "type": "île | île barbe",
+   "wikidataDescription": "île à Lyon, sur la Saône",
+   "frwiki": "Île Barbe",
+   "image": "Église Notre-Dame de l'Île-Barbe - Depuis le quai Clémenceau.jpg",
+   "description": "L'île Barbe, sur la Saône, est une île fluviale française intégrée dans le territoire de la commune de Lyon (9e arrondissement) depuis 1963.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8348",
+   "name": "Centre d'histoire de la résistance et de la déportation",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.74704,
+   "lon": 4.8358,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée de la résistance | centre d'histoire de la résistance et de la déportation",
+   "wikidataDescription": "musée de la résistance à Lyon pendant la seconde guerre mondiale",
+   "frwiki": "Centre d'histoire de la résistance et de la déportation",
+   "image": "CHRD-Lyon Scenographie exposition Lyon dans la guerre (3) @Pierre Verrier.jpg",
+   "description": "Le Centre d'histoire de la résistance et de la déportation (CHRD) est un musée de France situé dans la ville de Lyon. Il traite l'histoire de la Seconde Guerre mondiale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3078037",
+   "name": "Fort Saint-Jean",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.77058,
+   "lon": 4.8151,
+   "langs": 5,
+   "stars": 2,
+   "type": "ancien fort | fort saint-jean",
+   "wikidataDescription": "ancien fort situé à Lyon",
+   "frwiki": "Fort Saint-Jean (Lyon)",
+   "image": "Fort Saint-Jean de nuit.JPG",
+   "description": "Le fort Saint-Jean et à l'origine bastion Saint-Jean est un fort situé dans le 1er arrondissement de Lyon en rive gauche (côté Est) de la Saône. Il fait partie de la première ceinture de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8670",
+   "name": "Jardin Rosa Mir",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.78052,
+   "lon": 4.83206,
+   "langs": 5,
+   "stars": 2,
+   "type": "jardin | jardin rosa mir",
+   "wikidataDescription": "jardin situé à Lyon, en France",
+   "frwiki": "Jardin Rosa Mir",
+   "image": "Rosa-mir-allee2.jpg",
+   "description": "Le jardin Rosa Mir est un jardin situé au cœur de la Croix-Rousse à Lyon, créé par Jules Senis. Il fait l’objet d’un classement au titre des monuments historiques depuis le 24 décembre 1987.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2387471",
+   "name": "Jardin zoologique de Lyon",
+   "kind": "zoo",
+   "themes": [
+    "funParks",
+    "family",
+    "nature"
+   ],
+   "lat": 45.77736,
+   "lon": 4.85543,
+   "langs": 5,
+   "stars": 2,
+   "type": "parc zoologique français | jardin zoologique de lyon",
+   "wikidataDescription": "parc zoologique français",
+   "frwiki": "Jardin zoologique de Lyon",
+   "image": "Logo-Zoo-300x203.jpg",
+   "description": "Le Zoo de Lyon, anciennement appelé Jardin zoologique de Lyon, mais aussi connu comme le Zoo du Parc de la Tête d'or, est un parc zoologique municipal français situé en Auvergne-Rhône-Alpes au sein du parc de la Tête d'or de la ville de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8030",
+   "name": "La Confluence",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.74101,
+   "lon": 4.81845,
+   "langs": 5,
+   "stars": 2,
+   "type": "quartier lyonnais | la confluence",
+   "wikidataDescription": "quartier lyonnais",
+   "frwiki": "La Confluence",
+   "image": "BassinNautique Confluence Lyon.jpg",
+   "description": "La Confluence ou simplement Confluence est le nouveau secteur-sud du 2e arrondissement de Lyon, située à l'extrémité sud de la presqu'île de Lyon, proche de la confluence du Rhône et de la Saône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330146",
+   "name": "Musée des Tissus",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.75321,
+   "lon": 4.83184,
+   "langs": 5,
+   "stars": 2,
+   "type": "musée des tissus et des arts décoratifs | musée des tissus",
+   "wikidataDescription": "musée des tissus et des arts décoratifs",
+   "frwiki": "Musée des Tissus",
+   "image": "Lyon muséetissus.jpg",
+   "description": "Le musée des Tissus est situé dans le 2e arrondissement de Lyon, au no 34 rue de la Charité, avec le musée des Arts décoratifs. Il possède notamment l'une des plus importantes collections mondiales de tissus et de textiles, la plus riche de ce type en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8426",
+   "name": "Palais de justice historique de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76194,
+   "lon": 4.82806,
+   "langs": 5,
+   "stars": 2,
+   "type": "bâtiment lyonnais | palais de justice historique de lyon",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Palais de justice historique de Lyon",
+   "image": "20151107 lyon005.jpg",
+   "description": "Le palais de justice historique de Lyon, situé quai Romain-Rolland (rive droite de la Saône), dans le 5e arrondissement de Lyon, en plein cœur du Vieux-Lyon, a son décor intérieur classé monument historique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10180",
+   "name": "Église Notre-Dame-Saint-Vincent de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76735,
+   "lon": 4.82926,
+   "langs": 5,
+   "stars": 2,
+   "type": "bâtiment lyonnais | église notre-dame-saint-vincent de lyon",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Église Notre-Dame-Saint-Vincent de Lyon",
+   "image": "Lyon ND St Vincent.JPG",
+   "description": "L'église Notre-Dame-Saint-Vincent de Paul, ou église Saint-Vincent et parfois église Saint-Louis, est une église catholique, située dans le 1er arrondissement de Lyon, quai Saint-Vincent en rive gauche de la Saône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3582223",
+   "name": "Église Saint-Just de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.75594,
+   "lon": 4.82038,
+   "langs": 5,
+   "stars": 2,
+   "type": "église | église saint-just de lyon",
+   "wikidataDescription": "église située à Lyon, dans le Rhône, en France",
+   "frwiki": "Église Saint-Just de Lyon",
+   "image": "Eglise st just Lyon5 fr.JPG",
+   "description": "L'église Saint-Just ou Saint-Just-des-Macchabées est un édifice religieux situé à Lyon (Rhône), dans le Ve arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10182",
+   "name": "Église Saint-Polycarpe de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.7701,
+   "lon": 4.83375,
+   "langs": 5,
+   "stars": 2,
+   "type": "église | église saint-polycarpe de lyon",
+   "wikidataDescription": "église située dans le Rhône, en France",
+   "frwiki": "Église Saint-Polycarpe de Lyon",
+   "image": "Les pentes sont réputées.jpg",
+   "description": "L'église Saint-Polycarpe de Lyon est un édifice religieux situé dans le 1er arrondissement de Lyon, sur les pentes de la Croix-Rousse, entre les rues René Leynaud, Burdeau et les passages Mermet et Thiaffait.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9526",
+   "name": "Église du Bon-Pasteur de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.77169,
+   "lon": 4.82996,
+   "langs": 5,
+   "stars": 2,
+   "type": "église | église du bon-pasteur de lyon",
+   "wikidataDescription": "église située à Lyon, en France",
+   "frwiki": "Église du Bon-Pasteur de Lyon",
+   "image": "Eglise Bon Pasteur.JPG",
+   "description": "L’église du Bon-Pasteur est une église catholique désaffectée située à Lyon, rue Neyret sur les pentes de la Croix-Rousse, près de la montée de la Grande Côte.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2957338",
+   "name": "Chapelle de la Trinité de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76549,
+   "lon": 4.83731,
+   "langs": 4,
+   "stars": 2,
+   "type": "chapelle | chapelle de la trinité de lyon",
+   "wikidataDescription": "chapelle située dans le Rhône, en France",
+   "frwiki": "Chapelle de la Trinité de Lyon",
+   "image": "Chapelle-trinite-lyon.jpg",
+   "description": "La chapelle de la Trinité est une église baroque désacralisée située dans le 2e arrondissement de Lyon et ouverte désormais comme une salle de concerts.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8630",
+   "name": "Fort Montluc",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75179,
+   "lon": 4.86282,
+   "langs": 4,
+   "stars": 2,
+   "type": "bâtiment lyonnais | fort montluc",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Fort Montluc",
+   "image": "Fort Montluc Lyon.JPG",
+   "description": "Le fort Montluc est un ouvrage situé 5, rue du Général Mouton Duvernet, dans le 3e arrondissement de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10147",
+   "name": "Fresque des Lyonnais",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76811,
+   "lon": 4.82791,
+   "langs": 4,
+   "stars": 2,
+   "type": "mur peint lyonnais | fresque des lyonnais",
+   "wikidataDescription": "mur peint lyonnais",
+   "frwiki": "Fresque des Lyonnais",
+   "image": "Lyon 1er - Rue de la Martinière en partant du quai de Saône.jpg",
+   "description": "La Fresque des Lyonnais est une peinture murale de 800 m2 de surface, située à Lyon, en France. Elle représente vingt-quatre personnages historiques lyonnais et cinq personnages contemporains. Elle a été réalisée en 1994-1995 par CitéCréation.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8389",
+   "name": "Grand temple de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76194,
+   "lon": 4.84139,
+   "langs": 4,
+   "stars": 2,
+   "type": "édifice de culte protestant | grand temple de lyon",
+   "wikidataDescription": "édifice de culte protestant à Lyon",
+   "frwiki": "Grand temple de Lyon",
+   "image": "Grand Temple - Lyon III (FR69) - 2026-03-07 - 6.jpg",
+   "description": "Le Grand temple de Lyon, aussi appelé temple des Brotteaux, est un lieu de culte protestant situé rive gauche du Rhône, 3 quai Victor-Augagneur, dans le 3e arrondissement de Lyon. La paroisse est membre de l'Église protestante unie de France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3162538",
+   "name": "Jardin des Curiosités",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7549,
+   "lon": 4.8218,
+   "langs": 4,
+   "stars": 2,
+   "type": "jardin public | jardin des curiosités",
+   "wikidataDescription": "jardin public situé à Lyon, en France",
+   "frwiki": "Jardin des Curiosités",
+   "image": "Jardin des Curiosités 1.jpg",
+   "description": "Le jardin des Curiosités est un parc lyonnais de 6 000 m2. Situé dans le 5e arrondissement de Lyon sur les hauteurs de Saint-Just, on y accède par l'extrémité est de la place Abbé-Larue.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3502860",
+   "name": "La Sucrière",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.73709,
+   "lon": 4.81491,
+   "langs": 4,
+   "stars": 2,
+   "type": "lieu événementiel | la sucrière",
+   "wikidataDescription": "Lieu événementiel",
+   "frwiki": "La Sucrière",
+   "image": "La Sucriere Lyon 2026.jpg",
+   "description": "La Sucrière est un bâtiment situé à Lyon, sur les quais de la Saône, dans le quartier de La Confluence. Construit dans les années 1930, cet ancien entrepôt était destiné au stockage du sucre.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9480",
+   "name": "Les Subsistances",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76806,
+   "lon": 4.81694,
+   "langs": 4,
+   "stars": 2,
+   "type": "bâtiment lyonnais | les subsistances",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Les Subsistances",
+   "image": "France-lyon-conservatoire-musique-cour1.jpg",
+   "description": "Les Subsistances sont un lieu culturel de diffusion et de production artistique situé dans le 1er arrondissement de Lyon qui associe aujourd’hui Les SUBS lieu de création (théâtre, danse, cirque, performance, arts visuels et numériques) de pratique…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8696",
+   "name": "Montée de la Grande-Côte",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.7716,
+   "lon": 4.8316,
+   "langs": 4,
+   "stars": 2,
+   "type": "rue de lyon | montée de la grande-côte",
+   "wikidataDescription": "rue de Lyon, en France",
+   "frwiki": "Montée de la Grande-Côte",
+   "image": "Walking Down From Croix Rousse (161391717).jpeg",
+   "description": "La montée de la Grande-Côte, ou de la Grand'Côte, est une voie du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France. Elle tire son nom de sa forte déclivité en reliant le quartier des Terreaux au plateau de la Croix-Rousse.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q14922289",
+   "name": "Mémorial lyonnais du génocide arménien",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7565,
+   "lon": 4.8338,
+   "langs": 4,
+   "stars": 2,
+   "type": "mémorial de lyon | mémorial lyonnais du génocide arménien",
+   "wikidataDescription": "mémorial de Lyon, France",
+   "frwiki": "Mémorial lyonnais du génocide arménien",
+   "image": "Souvenir d'un génocide - Lyon,( place Antonin Poncet) (30917082992).jpg",
+   "description": "Le mémorial lyonnais du génocide arménien est un mémorial dédié au génocide arménien mais aussi aux autres génocides et crimes contre l'humanité.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9502",
+   "name": "Parc de la Feyssine",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.78892,
+   "lon": 4.87973,
+   "langs": 4,
+   "stars": 2,
+   "type": "espace vert de villeurbanne | parc de la feyssine",
+   "wikidataDescription": "espace vert de Villeurbanne",
+   "frwiki": "Parc de la Feyssine",
+   "image": "Parc de la Feyssine bord du Rhône.jpg",
+   "description": "Le parc de la Feyssine est un espace vert situé sur les bords du Rhône, au nord de la commune de Villeurbanne.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1535",
+   "name": "Place Antonin-Poncet",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75631,
+   "lon": 4.83474,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de lyon | place antonin-poncet",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Antonin-Poncet",
+   "image": "Place Poncet (Lyon, 2025).jpg",
+   "description": "La place Antonin-Poncet est une place située dans le 2e arrondissement de Lyon, en France. Jouxtant la place Bellecour, elle se trouve à la limite des quartiers de Bellecour et d'Ainay.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3389891",
+   "name": "Place Jean-Macé",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.74594,
+   "lon": 4.84222,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de lyon | place jean-macé",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Jean-Macé (Lyon)",
+   "image": "ElieRochette.jpg",
+   "description": "La place Jean-Macé est une place située dans le 7e arrondissement de Lyon, en France. La place porte le nom de l'homme politique, journaliste et enseignant Jean Macé (1815-1894).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9516",
+   "name": "Place Saint-Jean",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.761,
+   "lon": 4.82652,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de lyon | place saint-jean",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Saint-Jean (Lyon)",
+   "image": "MK53742 Cathédrale Saint-Jean de Lyon.jpg",
+   "description": "La place Saint-Jean est une place pavée semi-piétonne du 5e arrondissement de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390131",
+   "name": "Place Sathonay",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76912,
+   "lon": 4.83044,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de lyon | place sathonay",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Sathonay",
+   "image": "Place Sathonay (Lyon, 2025).jpg",
+   "description": "La place Sathonay est une place située au pied du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9517",
+   "name": "Place de la Trinité",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75945,
+   "lon": 4.82549,
+   "langs": 4,
+   "stars": 2,
+   "type": "place de lyon | place de la trinité",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place de la Trinité (Lyon)",
+   "image": "Place de la Trinité.JPG",
+   "description": "La place de la Trinité est une place du 5e arrondissement de Lyon, dans le Vieux Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3397225",
+   "name": "Pont de l'Université",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7526,
+   "lon": 4.83527,
+   "langs": 4,
+   "stars": 2,
+   "type": "pont de lyon | pont de l'université",
+   "wikidataDescription": "pont de Lyon, en France",
+   "frwiki": "Pont de l'Université",
+   "image": "Pont de l’Université (Lyon, 2026).jpg",
+   "description": "Le pont de l'Université, ex-pont des Facultés, est un pont de France situé à Lyon et franchissant le Rhône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8654",
+   "name": "Temple du Change",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.7645,
+   "lon": 4.828,
+   "langs": 4,
+   "stars": 2,
+   "type": "église lyonnaise | temple du change",
+   "wikidataDescription": "église lyonnaise",
+   "frwiki": "Temple du Change",
+   "image": "Temple du Change (Lyon, 2026, 2).jpg",
+   "description": "Le temple du Change est une église protestante réformée située à Lyon, en France, sur la place du même nom.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8305",
+   "name": "Église Saint-Pothin de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76618,
+   "lon": 4.84609,
+   "langs": 4,
+   "stars": 2,
+   "type": "édifice religieux lyonnais | église saint-pothin de lyon",
+   "wikidataDescription": "édifice religieux lyonnais",
+   "frwiki": "Église Saint-Pothin de Lyon",
+   "image": "SaintPothinLyon43.jpg",
+   "description": "L'église Saint-Pothin est un édifice religieux de la ville de Lyon, situé place Édgar Quinet dans le quartier Foch, dans le 6e arrondissement.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2897101",
+   "name": "Berges du Rhône",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.75429,
+   "lon": 4.83798,
+   "langs": 3,
+   "stars": 2,
+   "type": "quais du rhône | berges du rhône",
+   "wikidataDescription": "quais du Rhône à Lyon",
+   "frwiki": "Berges du Rhône",
+   "image": "Lyon 3e - Berges du Rhône fermées d'accès pendant la pandémie Covid-19 (3).jpg",
+   "description": "Les berges du Rhône ou quais du Rhône sont un ensemble de voies bordant le Rhône à Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2969565",
+   "name": "Château de La Motte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.74462,
+   "lon": 4.85252,
+   "langs": 3,
+   "stars": 2,
+   "type": "château fort français | château de la motte",
+   "wikidataDescription": "château fort français à Lyon",
+   "frwiki": "Château de La Motte (Lyon)",
+   "image": "Château de La Motte (Lyon) 1.JPG",
+   "description": "Le château de La Motte (ou La Mothe) est situé dans le 7e arrondissement de Lyon, rive gauche, dans le département du Rhône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q1540",
+   "name": "Cimetière de Loyasse",
+   "kind": "viewpoint",
+   "themes": [
+    "viewpoints",
+    "photo"
+   ],
+   "lat": 45.7625,
+   "lon": 4.81167,
+   "langs": 3,
+   "stars": 2,
+   "type": "cimetière de la colline de fourvière | cimetière de loyasse",
+   "wikidataDescription": "cimetière de la colline de Fourvière, à Lyon, en France",
+   "frwiki": "Cimetière de Loyasse",
+   "image": "Cimetière de Loyasse - Tombes.jpg",
+   "description": "Le cimetière de Loyasse est situé à Lyon (5e arrondissement), sur la colline de Fourvière. Créé en 1807, c'est le plus ancien cimetière de Lyon encore en activité.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2944976",
+   "name": "Confluence",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 45.74141,
+   "lon": 4.81585,
+   "langs": 3,
+   "stars": 2,
+   "type": "centre commercial | confluence",
+   "wikidataDescription": "centre commercial à Lyon en France",
+   "frwiki": "Confluence (centre commercial)",
+   "image": "Centre commercial de Confluence.JPG",
+   "description": "Le pôle de commerces et de loisirs Westfield Confluence se situe dans le quartier de la Confluence, à mi-chemin entre le quartier de Perrache au nord et le confluent à la pointe de la Presqu'île au sud, et fait ainsi face au siège de la région…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3078191",
+   "name": "Fort de Loyasse",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76595,
+   "lon": 4.80922,
+   "langs": 3,
+   "stars": 2,
+   "type": "ancien fort militaire | fort de loyasse",
+   "wikidataDescription": "ancien fort militaire à Lyon",
+   "frwiki": "Fort de Loyasse",
+   "image": "Angle Nord Fort de Loyasse Lyon.JPG",
+   "description": "Le fort de Loyasse est un fort construit entre 1836 et 1840. Il se situe actuellement dans le 9e arrondissement de Lyon et fait partie de la première ceinture de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3078202",
+   "name": "Fort de Montessuy",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.79189,
+   "lon": 4.84754,
+   "langs": 3,
+   "stars": 2,
+   "type": "fort de montessuy",
+   "wikidataDescription": "",
+   "frwiki": "Fort de Montessuy",
+   "image": "Fort de Montessuy Caluire.jpg",
+   "description": "Le fort de Montessuy est un fort de la première ceinture de Lyon, situé dans le quartier de Montessuy sur le territoire communal de Caluire-et-Cuire dans le Rhône, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3078295",
+   "name": "Fort de la Duchère",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7879,
+   "lon": 4.7976,
+   "langs": 3,
+   "stars": 2,
+   "type": "fort de la duchère",
+   "wikidataDescription": "",
+   "frwiki": "Fort de la Duchère",
+   "image": "Entrée Fort de la Duchère.jpg",
+   "description": "Le fort de la Duchère ou fort de Balmont est un fort situé dans le 9e arrondissement de Lyon. Composé de cinq bastions construits entre 1844 et 1851, il faisait partie de la première ceinture de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16303800",
+   "name": "Gros Caillou",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.77466,
+   "lon": 4.83517,
+   "langs": 3,
+   "stars": 2,
+   "type": "symbole | gros caillou",
+   "wikidataDescription": "symbole du quartier de la Croix-Rousse à Lyon",
+   "frwiki": "Gros Caillou (Lyon)",
+   "image": "Lyon 1 - Gros caillou.jpg",
+   "description": "Le Gros Caillou est un des symboles du quartier de la Croix-Rousse à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9478",
+   "name": "La Part-Dieu",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 45.76142,
+   "lon": 4.85583,
+   "langs": 3,
+   "stars": 2,
+   "type": "centre commercial lyonnais | la part-dieu",
+   "wikidataDescription": "centre commercial lyonnais",
+   "frwiki": "La Part-Dieu (centre commercial)",
+   "image": "Westfield La Part-Dieu.png",
+   "description": "Le centre commercial Westfield La Part-Dieu est un édifice du quartier de la Part-Dieu, dans le 3e arrondissement de Lyon, en France. C'est le plus grand centre commercial de France en nombre de commerces et l'un des plus grands centres commerciaux d'Europe.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9485",
+   "name": "Manécanterie",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76062,
+   "lon": 4.82681,
+   "langs": 3,
+   "stars": 2,
+   "type": "bâtiment lyonnais | manécanterie",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Manécanterie (Lyon)",
+   "image": "Manecanterie-lyon.jpg",
+   "description": "La Manécanterie est un monument historique situé à Lyon dans le quartier de Saint-Jean, accolé au sud sud-ouest de la cathédrale Saint-Jean en faisant partie de l'ancien cloître de la cathédrale.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8584",
+   "name": "Montée du Gourguillon",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.75871,
+   "lon": 4.8246,
+   "langs": 3,
+   "stars": 2,
+   "type": "rue de lyon | montée du gourguillon",
+   "wikidataDescription": "rue de Lyon, en France",
+   "frwiki": "Montée du Gourguillon",
+   "image": "Montée du Gourguillon -1.JPG",
+   "description": "La montée du Gourguillon est une voie publique des pentes de la colline de Fourvière dans le 5e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8323",
+   "name": "Musée de l'Imprimerie et de la Communication graphique",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.76434,
+   "lon": 4.83477,
+   "langs": 3,
+   "stars": 2,
+   "type": "musée des techniques de l'imprimerie et du design graphique | musée de l'imprimerie et de la communication graphique",
+   "wikidataDescription": "musée des techniques de l'imprimerie et du design graphique",
+   "frwiki": "Musée de l'Imprimerie et de la Communication graphique",
+   "image": "Musee Imprimerie Lyon2 fr facade.JPG",
+   "description": "Le musée de l'Imprimerie et de la Communication graphique est un des musées de Lyon dont les missions principales sont d'enrichir, de conserver, de documenter et de valoriser auprès de divers publics le patrimoine livresque et graphique.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364131",
+   "name": "Parc Henry-Chabert",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.72263,
+   "lon": 4.82353,
+   "langs": 3,
+   "stars": 2,
+   "type": "parc | parc henry-chabert",
+   "wikidataDescription": "parc situé à Lyon, en France",
+   "frwiki": "Parc Henry-Chabert",
+   "image": "Parc gerland megaphorbiaie.jpg",
+   "description": "Le parc de Gerland Henry-Chabert, anciennement parc de Gerland aussi appelé parc du Confluent, est un espace vert de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364195",
+   "name": "Parc de la Cerisaie",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7761,
+   "lon": 4.81489,
+   "langs": 3,
+   "stars": 2,
+   "type": "parc | parc de la cerisaie",
+   "wikidataDescription": "parc dans le 4e arrondissement de Lyon",
+   "frwiki": "Parc de la Cerisaie",
+   "image": "Parc de la Cerisaie 1.JPG",
+   "description": "Le parc de la Cerisaie est un parc lyonnais de 4,5 ha. Situé dans le 4e arrondissement de Lyon à la Croix-Rousse, on y accède par la rue Chazière. En pente, il permet de rejoindre les quais de la Saône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9504",
+   "name": "Parc des Hauteurs",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.76267,
+   "lon": 4.82374,
+   "langs": 3,
+   "stars": 2,
+   "type": "parc | parc des hauteurs",
+   "wikidataDescription": "parc situé à Lyon, en France",
+   "frwiki": "Parc des Hauteurs",
+   "image": "Lyon 5 - Parc des Hauteurs - Jardin du Rosaire -Une allée au printemps 2008.JPG",
+   "description": "Le parc des Hauteurs est un parc urbain situé à Lyon sur la colline de Fourvière. Il regroupe plusieurs lieux publics, des abords de la basilique de Fourvière jusqu'au cimetière de Loyasse, en ajoutant le parc de la Visitation.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9507",
+   "name": "Passage Thiaffait",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 45.77,
+   "lon": 4.8331,
+   "langs": 3,
+   "stars": 2,
+   "type": "passage de lyon | passage thiaffait",
+   "wikidataDescription": "passage de Lyon, en France",
+   "frwiki": "Passage Thiaffait",
+   "image": "Passage Thiaffait Lyon 69001 France - panoramio.jpg",
+   "description": "Le passage Thiaffait est une voie du quartier des pentes de la Croix-Rousse dans le 1er arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8324",
+   "name": "Passage de l'Argue",
+   "kind": "shopping",
+   "themes": [
+    "shopping"
+   ],
+   "lat": 45.76115,
+   "lon": 4.83481,
+   "langs": 3,
+   "stars": 2,
+   "type": "passage de lyon | passage de l'argue",
+   "wikidataDescription": "passage de Lyon, en France",
+   "frwiki": "Passage de l'Argue",
+   "image": "Passage de l’Argue (Lyon, 2025).jpg",
+   "description": "Le passage de l'Argue est un passage couvert situé dans le quartier de Bellecour, dans le 2e arrondissement de Lyon, qui relie le 43 rue de Brest au 40 rue de la République, en traversant la rue Édouard-Herriot.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3368308",
+   "name": "Passerelle de la Paix",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.78688,
+   "lon": 4.85423,
+   "langs": 3,
+   "stars": 2,
+   "type": "pont de lyon | passerelle de la paix",
+   "wikidataDescription": "pont de Lyon, en France",
+   "frwiki": "Passerelle de la Paix",
+   "image": "Passerelle de la Paix - 1.jpg",
+   "description": "La passerelle de la Paix est une passerelle piétonne et cyclable qui franchit le Rhône et située entre le 6e arrondissement de Lyon et la commune de Caluire-et-Cuire dans le Grand Lyon en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3374933",
+   "name": "Pentes de la Croix-Rousse",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.77058,
+   "lon": 4.83156,
+   "langs": 3,
+   "stars": 2,
+   "type": "quartier de lyon | pentes de la croix-rousse",
+   "wikidataDescription": "quartier de Lyon, France",
+   "frwiki": "Pentes de la Croix-Rousse",
+   "image": "Croix-Rousse vue de Fourvière.jpg",
+   "description": "Les Pentes de la Croix-Rousse forment un quartier qui fait la transition entre le quartier de la Presqu'île et la colline de la Croix-Rousse ; elles sont situées à cheval sur le 1er et le tout début du 4e arrondissement de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4250",
+   "name": "Place Ampère",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75317,
+   "lon": 4.82881,
+   "langs": 3,
+   "stars": 2,
+   "type": "place de lyon | place ampère",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Ampère",
+   "image": "Place Ampère (Lyon, 2025).jpg",
+   "description": "La place Ampère est une place piétonne, presque carrée, du 2e arrondissement de Lyon, plus précisément du quartier d’Ainay, sur la Presqu'île. Elle se trouve en marge de la rue Victor-Hugo.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4258",
+   "name": "Place Carnot",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75083,
+   "lon": 4.8278,
+   "langs": 3,
+   "stars": 2,
+   "type": "place de lyon | place carnot",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Carnot (Lyon)",
+   "image": "Place Carnot (Lyon, 2025).jpg",
+   "description": "La place Carnot est une place des quartiers d'Ainay et de Perrache, située dans le 2e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3390431",
+   "name": "Place de la République",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76075,
+   "lon": 4.83565,
+   "langs": 3,
+   "stars": 2,
+   "type": "place de lyon | place de la république",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place de la République (Lyon)",
+   "image": "Place de la République (Lyon, 2025).jpg",
+   "description": "La place de la République est une place située dans le 2e arrondissement de la ville de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q9518",
+   "name": "Place des Célestins",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75979,
+   "lon": 4.83183,
+   "langs": 3,
+   "stars": 2,
+   "type": "place de lyon | place des célestins",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place des Célestins",
+   "image": "Place des Célestins (Lyon, 2025).jpg",
+   "description": "La place des Célestins est une place située dans le 2e arrondissement de Lyon, en France. Elle existe sous sa forme actuelle depuis le début du XIXe siècle et doit son nom aux religieux de l'ordre des Célestins, qui y étaient installés de 1407 à 1778.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10169",
+   "name": "Place des Jacobins",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7605,
+   "lon": 4.83355,
+   "langs": 3,
+   "stars": 2,
+   "type": "place de lyon | place des jacobins",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place des Jacobins (Lyon)",
+   "image": "Place des Jacobins (Lyon, 2025).jpg",
+   "description": "La place des Jacobins est une place située dans le quartier de Bellecour, dans le 2e arrondissement de la ville de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q11029",
+   "name": "Rue Mercière",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.76249,
+   "lon": 4.83279,
+   "langs": 3,
+   "stars": 2,
+   "type": "rue de lyon | rue mercière",
+   "wikidataDescription": "rue de Lyon, en France",
+   "frwiki": "Rue Mercière (Lyon)",
+   "image": "Rue Mercière (Lyon, 2025).jpg",
+   "description": "La rue Mercière est une rue du quartier des Cordeliers dans le 2e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8419",
+   "name": "Rue du Bœuf",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.76255,
+   "lon": 4.82681,
+   "langs": 3,
+   "stars": 2,
+   "type": "rue de lyon | rue du bœuf",
+   "wikidataDescription": "rue de Lyon, en France",
+   "frwiki": "Rue du Bœuf",
+   "image": "Rue du Bœuf (Lyon, 2025, 2).jpg",
+   "description": "La rue du Bœuf est une voie piétonne et pavée du quartier du Vieux-Lyon, dans le 5e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10183",
+   "name": "Église Saint-Nicolas de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76783,
+   "lon": 4.86501,
+   "langs": 3,
+   "stars": 2,
+   "type": "bâtiment lyonnais | église saint-nicolas de lyon",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Église Saint-Nicolas de Lyon",
+   "image": "Eglise orthodoxe Saint Nicolas Lyon.jpg",
+   "description": "L'église Saint-Nicolas (russe : Храм Св. Николая Чудотворца) est un édifice religieux orthodoxe russe situé au 5, rue Sainte-Geneviève, dans le 6e arrondissement de Lyon, dans le quartier des Brotteaux.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q8294",
+   "name": "Aquarium de Lyon",
+   "kind": "aquarium",
+   "themes": [
+    "funParks",
+    "family"
+   ],
+   "lat": 45.728,
+   "lon": 4.81548,
+   "langs": 2,
+   "stars": 2,
+   "type": "aquarium public français | aquarium de lyon",
+   "wikidataDescription": "aquarium public français",
+   "frwiki": "Aquarium de Lyon",
+   "image": "Lyon-aquarium-globalview.jpg",
+   "description": "L'Aquarium de Lyon est un aquarium privé situé dans la ville de La Mulatière, dans la métropole de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2859228",
+   "name": "Aqueduc de la Brévenne",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76082,
+   "lon": 4.78568,
+   "langs": 2,
+   "stars": 2,
+   "type": "aqueduc de la brévenne",
+   "wikidataDescription": "",
+   "frwiki": "Aqueduc de la Brévenne",
+   "image": "Aqueduc de la Brévenne 01.jpg",
+   "description": "L'aqueduc de la Brévenne est un des aqueducs antiques desservant la ville antique de Lugdunum (actuelle ville française de Lyon).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q2887170",
+   "name": "Basilique funéraire Saint-Laurent de Choulans",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.75202,
+   "lon": 4.82128,
+   "langs": 2,
+   "stars": 2,
+   "type": "basilique | basilique funéraire saint-laurent de choulans",
+   "wikidataDescription": "basilique située dans le Rhône, en France",
+   "frwiki": "Basilique funéraire Saint-Laurent de Choulans",
+   "image": "Les vestiges de la basilique funéraire de Saint-Laurent-de-Choulans à Lyon.jpg",
+   "description": "Saint-Laurent-de-Choulans est un site archéologique situé à Lyon au pied de l'entrée du tunnel de Fourvière qui comporte les vestiges d'une église entourée d'une nécropole chrétienne clôturée, d'une superficie de 0,5 à 1 ha.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q51359714",
+   "name": "Chapelle Sainte-Croix de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.7643,
+   "lon": 4.8472,
+   "langs": 2,
+   "stars": 2,
+   "type": "chapelle | chapelle sainte-croix de lyon",
+   "wikidataDescription": "chapelle située dans le Rhône, en France",
+   "frwiki": "Chapelle Sainte-Croix de Lyon",
+   "image": "Chapelle de la Croix 01.JPG",
+   "description": "La chapelle Sainte-Croix ou chapelle des Missionnaires de Notre-Dame ou chapelle des Capucins ou encore chapelle des Martyrs est un édifice de style byzantin situé dans le 6e arrondissement de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q979709",
+   "name": "Château du Grand Perron",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.69974,
+   "lon": 4.80951,
+   "langs": 2,
+   "stars": 2,
+   "type": "château fort français | château du grand perron",
+   "wikidataDescription": "château fort français",
+   "frwiki": "Château du Grand Perron",
+   "image": "Le Grand Perron.jpg",
+   "description": "Le château du Grand Perron est un château dont les vestiges sont situés sur la commune de Pierre-Bénite, dans la Métropole de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10141",
+   "name": "Cour des Voraces",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.77191,
+   "lon": 4.83483,
+   "langs": 2,
+   "stars": 2,
+   "type": "cour lyonnaise | cour des voraces",
+   "wikidataDescription": "cour lyonnaise",
+   "frwiki": "Cour des Voraces",
+   "image": "Cour des Voraces - Escalier central avec vue sur l'escalier monumental.jpg",
+   "description": "La Cour des Voraces est une cour d'immeuble lyonnais, célèbre pour son monumental escalier de façade de six étages (escalier à volées libres).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3078315",
+   "name": "Fort des Brotteaux",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76737,
+   "lon": 4.86057,
+   "langs": 2,
+   "stars": 2,
+   "type": "fort des brotteaux",
+   "wikidataDescription": "",
+   "frwiki": "Fort des Brotteaux",
+   "image": null,
+   "description": "Le fort des Brotteaux est une fortification, aujourd'hui disparue, faisant partie de la première ceinture de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3126137",
+   "name": "Halles de Lyon-Paul Bocuse",
+   "kind": "market",
+   "themes": [
+    "markets",
+    "localFood"
+   ],
+   "lat": 45.76324,
+   "lon": 4.85049,
+   "langs": 2,
+   "stars": 2,
+   "type": "halles | halles de lyon-paul bocuse",
+   "wikidataDescription": "halles à Lyon, France",
+   "frwiki": "Halles de Lyon-Paul Bocuse",
+   "image": "Halles de Lyon-Paul Bocuse 001.jpg",
+   "description": "Les Halles de Lyon Paul Bocuse ou La Halle ou parfois le ventre de Lyon sont des halles de 1971, du 3e arrondissement de Lyon, en Auvergne-Rhône-Alpes.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3145777",
+   "name": "Hôtel Bullioud",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7654,
+   "lon": 4.82731,
+   "langs": 2,
+   "stars": 2,
+   "type": "hôtel particulier | hôtel bullioud",
+   "wikidataDescription": "hôtel particulier dans le 5e arrondissement de Lyon (Rhône)",
+   "frwiki": "Hôtel Bullioud",
+   "image": "Lyon - Cour hôtel Bullioud.jpg",
+   "description": "L’hôtel Bullioud, est un hôtel particulier de la rue Juiverie à Lyon. Il est connu pour la galerie de Philibert Delorme construite à la suite de son voyage en Italie (1536). Son décor constitue une des premières expériences en France du style Renaissance.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q28495272",
+   "name": "Jardin des plantes de Lyon",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.77024,
+   "lon": 4.83028,
+   "langs": 2,
+   "stars": 2,
+   "type": "jardin public | jardin des plantes de lyon",
+   "wikidataDescription": "jardin public",
+   "frwiki": "Jardin des plantes de Lyon",
+   "image": "Fontaine de la rue Burdeau.JPG",
+   "description": "Le jardin des plantes de Lyon est un jardin public et un ancien jardin botanique, situé sur le bas des pentes du quartier de la Croix-Rousse à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3279987",
+   "name": "Maison du Chamarier",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76167,
+   "lon": 4.82722,
+   "langs": 2,
+   "stars": 2,
+   "type": "maison | maison du chamarier",
+   "wikidataDescription": "maison dans le 5e arrondissement de Lyon (Rhône)",
+   "frwiki": "Maison du Chamarier",
+   "image": "Maison du Chamarier.JPG",
+   "description": "La maison du Chamarier, aussi connue sous le nom d'hôtel d'Estaing, est une maison située au 37 de la rue Saint-Jean dans le 5e arrondissement de Lyon. Elle fait l'angle avec la rue de la Bombarde.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q17341711",
+   "name": "Monument aux morts de l'île du Souvenir",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7806,
+   "lon": 4.8519,
+   "langs": 2,
+   "stars": 2,
+   "type": "monument | monument aux morts de l'île du souvenir",
+   "wikidataDescription": "monument aux morts du parc de la Tête-d'Or, Lyon, France",
+   "frwiki": "Monument aux morts de l'île du Souvenir",
+   "image": "Monument aux morts - (Parc de la Tête d'Or) - DSC05274.jpg",
+   "description": "Le monument aux morts de l'île du Souvenir est un monument aux morts dédié aux victimes de la Première Guerre mondiale situé sur l'île du Souvenir (ou île-aux-Cygnes), dans le parc de la Tête-d'Or, à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q55598687",
+   "name": "Murus gallicus de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75583,
+   "lon": 4.81944,
+   "langs": 2,
+   "stars": 2,
+   "type": "mur défensif gaulois précolonial de lugdunum | murus gallicus de lyon",
+   "wikidataDescription": "mur défensif gaulois précolonial de Lugdunum",
+   "frwiki": "Murus gallicus de Lyon",
+   "image": "Murus Gallicus de Lyon et rempart romain sur la colline de Fourvière.svg",
+   "description": "Le murus gallicus de Lyon est un mur gaulois découvert sur le plateau sud-ouest de Fourvière lors de fouilles préventives réalisées en 2014 place Abbé-Larue. Sa construction est estimée autour de la première moitié du Ier siècle av. J.-C.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16668902",
+   "name": "Parc Blandan",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.745,
+   "lon": 4.854,
+   "langs": 2,
+   "stars": 2,
+   "type": "parc | parc blandan",
+   "wikidataDescription": "parc situé à Lyon, en France",
+   "frwiki": "Parc Blandan",
+   "image": "Parc sergent Blandan.jpg",
+   "description": "Le parc Blandan (ou parc Sergent-Blandan) est un parc public de 17 hectares ouvert au public le 13 septembre 2013, à l'emplacement de la caserne sergent Blandan (ancien Fort Lamothe) dans le 7e arrondissement de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3363900",
+   "name": "Parc Saint-Clair",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.78797,
+   "lon": 4.85711,
+   "langs": 2,
+   "stars": 2,
+   "type": "jardin public | parc saint-clair",
+   "wikidataDescription": "jardin public situé à Caluire-et-Cuire",
+   "frwiki": "Parc Saint-Clair",
+   "image": "Parc Saint-Clair.JPG",
+   "description": "Le parc Saint-Clair est un parc de l'agglomération lyonnaise situé dans le quartier Saint-Clair dans la commune de Caluire-et-Cuire près de Lyon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3364150",
+   "name": "Parc de Parilly",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7223,
+   "lon": 4.9005,
+   "langs": 2,
+   "stars": 2,
+   "type": "jardin public | parc de parilly",
+   "wikidataDescription": "jardin public situé à Bron et Vénissieux",
+   "frwiki": "Parc de Parilly",
+   "image": "Parilly-arche.jpg",
+   "description": "Le parc de Parilly est un parc de l'agglomération lyonnaise. Projeté en 1937, il s'étend sur 178 hectares sur les communes de Bron et Vénissieux. De nombreux équipements sportifs y sont présents (pistes d'athlétisme, hippodromes, terrains de basket-ball...).",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q16668920",
+   "name": "Parc du Vallon",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.78107,
+   "lon": 4.79161,
+   "langs": 2,
+   "stars": 2,
+   "type": "jardin public de lyon | parc du vallon",
+   "wikidataDescription": "jardin public de Lyon, France",
+   "frwiki": "Parc du Vallon",
+   "image": "Lyon 9e - Parc du Vallon - Aval du ruisseau des Gorges de la Duchère.jpg",
+   "description": "Le parc du Vallon est un parc urbain situé dans le 9e arrondissement de Lyon près de la commune d’Écully, au sud du quartier de La Duchère. Comme son nom l’indique, ce parc est situé dans un vallon.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19958902",
+   "name": "Place Ambroise-Courtois",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7446,
+   "lon": 4.8712,
+   "langs": 2,
+   "stars": 2,
+   "type": "place de lyon | place ambroise-courtois",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Ambroise-Courtois",
+   "image": "Place Ambroise-Courtois - carte OSM.png",
+   "description": "La place Ambroise-Courtois, auparavant place de Monplaisir, est une place du quartier de Monplaisir dans le 8e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q10163",
+   "name": "Place Benoît-Crépu",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75834,
+   "lon": 4.82631,
+   "langs": 2,
+   "stars": 2,
+   "type": "place de lyon | place benoît-crépu",
+   "wikidataDescription": "place de Lyon, en France",
+   "frwiki": "Place Benoît-Crépu",
+   "image": "Place Benoît-Crépu.jpg",
+   "description": "La place Benoît-Crépu est une place du quartier de Saint-Georges dans le 5e arrondissement de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3396474",
+   "name": "Pont Bonaparte",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75947,
+   "lon": 4.82869,
+   "langs": 2,
+   "stars": 2,
+   "type": "pont | pont bonaparte",
+   "wikidataDescription": "pont sur la Saône à Lyon",
+   "frwiki": "Pont Bonaparte",
+   "image": "Pont Bonaparte (Lyon, 2025).jpg",
+   "description": "Le pont Bonaparte est un pont qui enjambe la Saône à Lyon. Il permet de joindre les quartiers de Bellecour et Saint-Jean.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3396607",
+   "name": "Pont Lafayette",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76356,
+   "lon": 4.83984,
+   "langs": 2,
+   "stars": 2,
+   "type": "pont français | pont lafayette",
+   "wikidataDescription": "pont français",
+   "frwiki": "Pont Lafayette (Lyon)",
+   "image": "Pont Lafayette (Lyon, 2026).jpg",
+   "description": "Le pont Lafayette à Lyon est le troisième plus ancien pont sur le Rhône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q19889155",
+   "name": "Pont Saint-Clair",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.77282,
+   "lon": 4.84096,
+   "langs": 2,
+   "stars": 2,
+   "type": "ancien pont de lyon | pont saint-clair",
+   "wikidataDescription": "ancien pont de Lyon, en France",
+   "frwiki": "Pont Saint-Clair",
+   "image": "Pont Vaïsse.jpg",
+   "description": "Le pont Saint-Clair est un ancien pont sur le Rhône à Lyon qui reliait le quartier de la balme Saint-Clair, sur la rive droite, au 6e arrondissement sur la rive gauche.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3396788",
+   "name": "Pont Wilson",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76007,
+   "lon": 4.83931,
+   "langs": 2,
+   "stars": 2,
+   "type": "pont | pont wilson",
+   "wikidataDescription": "pont sur le Rhône à Lyon, en France",
+   "frwiki": "Pont Wilson (Lyon)",
+   "image": "Pont Wilson (Lyon, 2026, 2).jpg",
+   "description": "Le pont Wilson enjambe le Rhône à…",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3397269",
+   "name": "Pont de la Guillotière",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.7567,
+   "lon": 4.83825,
+   "langs": 2,
+   "stars": 2,
+   "type": "pont de lyon | pont de la guillotière",
+   "wikidataDescription": "pont de Lyon, en France",
+   "frwiki": "Pont de la Guillotière",
+   "image": "Pont de la Guillotière (Lyon, 2026).jpg",
+   "description": "Le pont de la Guillotière, dénommé aussi autrefois pont du Rhône est le plus ancien des ponts lyonnais franchissant le Rhône.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q82717319",
+   "name": "Synagogue Keren Or",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.76967,
+   "lon": 4.86465,
+   "langs": 2,
+   "stars": 2,
+   "type": "synagogue libérale | synagogue keren or",
+   "wikidataDescription": "synagogue libérale à Lyon",
+   "frwiki": "Synagogue Keren Or",
+   "image": null,
+   "description": "La synagogue Keren Or est une synagogue juive réformée située au 15 rue Jules-Vallès à Villeurbanne, Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3523831",
+   "name": "Thermes antiques de Lyon",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.75706,
+   "lon": 4.81989,
+   "langs": 2,
+   "stars": 2,
+   "type": "thermes antiques de lyon",
+   "wikidataDescription": "",
+   "frwiki": "Thermes antiques de Lyon",
+   "image": "Rue des Farges - Thermes antiques de Lyon - Vestiges.jpg",
+   "description": "Les thermes antiques de Lyon désignent plusieurs établissements thermaux romains situés à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q17347249",
+   "name": "Vacherie du Parc",
+   "kind": "park",
+   "themes": [
+    "nature",
+    "family"
+   ],
+   "lat": 45.7769,
+   "lon": 4.8563,
+   "langs": 2,
+   "stars": 2,
+   "type": "bâtiment | vacherie du parc",
+   "wikidataDescription": "bâtiment situé dans le Parc de la Tête d'Or à Lyon, France",
+   "frwiki": "Vacherie du Parc",
+   "image": "Lyon 6e - Parc de la Tête d'Or, vacherie (1).jpg",
+   "description": "La vacherie du Parc est une ancienne laiterie municipale située le long de l'allée des Moutons du Jardin zoologique de Lyon, au sein du parc de la Tête-d'Or à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3580449",
+   "name": "Église Notre-Dame Saint-Louis de Lyon",
+   "kind": "church",
+   "themes": [
+    "monuments",
+    "history"
+   ],
+   "lat": 45.75066,
+   "lon": 4.84835,
+   "langs": 2,
+   "stars": 2,
+   "type": "église française | église notre-dame saint-louis de lyon",
+   "wikidataDescription": "église française située à Lyon",
+   "frwiki": "Église Notre-Dame Saint-Louis de Lyon",
+   "image": "Eglise N.D. Saint-Louis de la Guillotière à Lyon (Façade).jpg",
+   "description": "Notre-Dame Saint-Louis est une église affectée au culte catholique, située dans le quartier de la Guillotière, dans le 7e arrondissement de Lyon, dont elle constitue le sanctuaire paroissial le plus ancien.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3259169",
+   "name": "Longue Traboule",
+   "kind": "monument",
+   "themes": [
+    "monuments",
+    "history",
+    "photo"
+   ],
+   "lat": 45.76222,
+   "lon": 4.82694,
+   "langs": 1,
+   "stars": 2,
+   "type": "traboule de lyon | longue traboule",
+   "wikidataDescription": "traboule de Lyon, en France",
+   "frwiki": "Longue Traboule",
+   "image": "La longue traboule - Lyon (2).JPG",
+   "description": "La Longue Traboule ou Grande Traboule est une traboule du Vieux Lyon, en France",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3279836",
+   "name": "Maison des Canuts",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.77715,
+   "lon": 4.83385,
+   "langs": 1,
+   "stars": 2,
+   "type": "musée d'histoire de la soierie lyonnaise | maison des canuts",
+   "wikidataDescription": "musée d'histoire de la soierie lyonnaise",
+   "frwiki": "Maison des Canuts",
+   "image": "Enseigne Maison des Canuts.jpg",
+   "description": "La maison des Canuts est un musée situé à Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3330257",
+   "name": "Musée Miniature et Cinéma",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "history"
+   ],
+   "lat": 45.76187,
+   "lon": 4.82734,
+   "langs": 1,
+   "stars": 2,
+   "type": "musée français | musée miniature et cinéma",
+   "wikidataDescription": "musée français",
+   "frwiki": "Musée Miniature et Cinéma",
+   "image": "Musée des Miniatures et du Cinéma - Lyon.jpg",
+   "description": "Le musée Miniature et Cinéma, anciennement musée des miniatures et décors de cinéma, est un musée privé fondé en 2005 par l'artiste miniaturiste Dan Ohlmann.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q36076778",
+   "name": "Musée d'art religieux de Fourvière",
+   "kind": "museum",
+   "themes": [
+    "museums",
+    "art"
+   ],
+   "lat": 45.76232,
+   "lon": 4.82248,
+   "langs": 1,
+   "stars": 2,
+   "type": "musée | musée d'art religieux de fourvière",
+   "wikidataDescription": "musée à Lyon",
+   "frwiki": "Musée d'art religieux de Fourvière",
+   "image": "Lyon 5e - Place de Fourvière - Musée d'art religieux de Fourvière - Façade.jpg",
+   "description": "Le musée d'art religieux de Fourvière ou simplement musée de Fourvière est un musée d'art sacré fondé en 1960 à Lyon en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q3433528",
+   "name": "Rives de Saône",
+   "kind": "neighborhood",
+   "themes": [
+    "photo",
+    "shopping"
+   ],
+   "lat": 45.76262,
+   "lon": 4.82934,
+   "langs": 1,
+   "stars": 2,
+   "type": "rives de saône",
+   "wikidataDescription": "",
+   "frwiki": "Rives de Saône",
+   "image": "Lyon Quais bouquinistes 3.JPG",
+   "description": "Les rives de Saône ou quais de Saône bordent la rivière, d'un côté sur la partie historique du Vieux Lyon et de l'autre côté sur le centre de la Presqu'île.",
    "textFrom": "wikipedia"
   }
  ],
  "rejected": [
+  {
+   "qid": "Q18338206",
+   "name": "Auvergne-Rhône-Alpes",
+   "langs": 107,
+   "why": "type non retenu (région administrative française | auvergne-rhône-alpes)"
+  },
   {
    "qid": "Q582",
    "name": "Villeurbanne",
@@ -506,10 +2530,28 @@
    "why": "type non retenu (commune française de la métropole de lyon | villeurbanne)"
   },
   {
+   "qid": "Q1291",
+   "name": "Bron",
+   "langs": 54,
+   "why": "type non retenu (commune française du département du rhône | bron)"
+  },
+  {
    "qid": "Q244717",
    "name": "Caluire-et-Cuire",
-   "langs": 49,
+   "langs": 50,
    "why": "type non retenu (commune française de la métropole de lyon | caluire-et-cuire)"
+  },
+  {
+   "qid": "Q387460",
+   "name": "Sainte-Foy-lès-Lyon",
+   "langs": 47,
+   "why": "type non retenu (commune française de la métropole de lyon | sainte-foy-lès-l)"
+  },
+  {
+   "qid": "Q8358",
+   "name": "Oullins",
+   "langs": 47,
+   "why": "type non retenu (ancienne commune française de la métropole de lyon | oullins)"
   },
   {
    "qid": "Q16665897",
@@ -518,16 +2560,10 @@
    "why": "type non retenu (collectivité territoriale française | métropole de lyon)"
   },
   {
-   "qid": "Q387460",
-   "name": "Sainte-Foy-lès-Lyon",
-   "langs": 46,
-   "why": "type non retenu (commune française de la métropole de lyon | sainte-foy-lès-l)"
-  },
-  {
-   "qid": "Q8358",
-   "name": "Oullins",
-   "langs": 46,
-   "why": "type non retenu (ancienne commune française de la métropole de lyon | oullins)"
+   "qid": "Q1795504",
+   "name": "EM Lyon Business School",
+   "langs": 41,
+   "why": "type non retenu (établissement d'enseignement français | em lyon business sch)"
   },
   {
    "qid": "Q4054",
@@ -560,10 +2596,22 @@
    "why": "type non retenu (commune française de la métropole de lyon | champagne-au-mon)"
   },
   {
+   "qid": "Q1617501",
+   "name": "Saint-Didier-au-Mont-d'Or",
+   "langs": 34,
+   "why": "type non retenu (commune française de la métropole de lyon | saint-didier-au-)"
+  },
+  {
    "qid": "Q772460",
    "name": "La Mulatière",
    "langs": 33,
    "why": "type non retenu (commune française de la métropole de lyon | la mulatière)"
+  },
+  {
+   "qid": "Q1615759",
+   "name": "Saint-Cyr-au-Mont-d'Or",
+   "langs": 33,
+   "why": "type non retenu (commune française de la métropole de lyon | saint-cyr-au-mon)"
   },
   {
    "qid": "Q665",
@@ -602,16 +2650,16 @@
    "why": "type non retenu (archidiocèse catholique français | archidiocèse de lyon)"
   },
   {
+   "qid": "Q1274566",
+   "name": "Bataille de l'Arar",
+   "langs": 22,
+   "why": "type non retenu (bataille entre les romains et les helvètes | bataille de l'a)"
+  },
+  {
    "qid": "Q653482",
    "name": "Bataille de Lugdunum",
    "langs": 21,
    "why": "type non retenu (bataille de lyon | bataille de lugdunum)"
-  },
-  {
-   "qid": "Q8399",
-   "name": "Vieux Lyon",
-   "langs": 18,
-   "why": "type non retenu (quartier lyonnais | vieux lyon)"
   },
   {
    "qid": "Q1992",
@@ -626,16 +2674,34 @@
    "why": "type non retenu (gare ferroviaire française | gare de lyon-part-dieu)"
   },
   {
+   "qid": "Q8647",
+   "name": "Tour Incity",
+   "langs": 17,
+   "why": "relu à la main : tour de bureaux : Tour Incity (Lyon)"
+  },
+  {
    "qid": "Q4167",
    "name": "Fête des Lumières",
    "langs": 15,
    "why": "type non retenu (fête se déroulant chaque année | fête des lumières)"
   },
   {
-   "qid": "Q764519",
-   "name": "Fourvière",
-   "langs": 13,
-   "why": "type non retenu (quartier de lyon | fourvière)"
+   "qid": "Q116181696",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 15,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q118114925",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 15,
+   "why": "type non retenu (tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q8530",
+   "name": "Tour Oxygène",
+   "langs": 15,
+   "why": "relu à la main : tour de bureaux : Tour Oxygène (Lyon)"
   },
   {
    "qid": "Q3337",
@@ -648,12 +2714,6 @@
    "name": "La Part-Dieu",
    "langs": 13,
    "why": "type non retenu (quartier lyonnais | la part-dieu)"
-  },
-  {
-   "qid": "Q516",
-   "name": "Hôtel de ville de Lyon",
-   "langs": 13,
-   "why": "type non retenu (bâtiment administratif | hôtel de ville de lyon)"
   },
   {
    "qid": "Q29966240",
@@ -686,22 +2746,10 @@
    "why": "type non retenu (groupe industriel français | opmobility)"
   },
   {
-   "qid": "Q8291",
-   "name": "Presqu'île",
-   "langs": 12,
-   "why": "type non retenu (quartier lyonnais | presqu'île)"
-  },
-  {
    "qid": "Q613893",
    "name": "Hôtel de Ville - Louis Pradel",
    "langs": 12,
    "why": "type non retenu (station du métro de lyon | hôtel de ville - louis pradel)"
-  },
-  {
-   "qid": "Q110984765",
-   "name": "Tournoi de tennis de Lyon",
-   "langs": 12,
-   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
   },
   {
    "qid": "Q8546",
@@ -714,6 +2762,18 @@
    "name": "Tournoi de tennis de Lyon",
    "langs": 12,
    "why": "type non retenu (compétition de tennis | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q110984765",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
+  },
+  {
+   "qid": "Q85737343",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 12,
+   "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
   },
   {
    "qid": "Q3344",
@@ -734,10 +2794,64 @@
    "why": "type non retenu (tournoi de tennis féminin | tournoi de tennis de lyon)"
   },
   {
-   "qid": "Q625",
-   "name": "Tour métallique de Fourvière",
+   "qid": "Q1724703",
+   "name": "Canton de Caluire-et-Cuire",
    "langs": 11,
-   "why": "doublon de Basilique Notre-Dame de Fourvière"
+   "why": "type non retenu (ancien canton français | canton de caluire-et-cuire)"
+  },
+  {
+   "qid": "Q1728015",
+   "name": "Canton d'Écully",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton d'écully)"
+  },
+  {
+   "qid": "Q1726608",
+   "name": "Canton d'Oullins",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton d'oullins)"
+  },
+  {
+   "qid": "Q1727924",
+   "name": "Canton de Villeurbanne-Centre",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de villeurbanne-centre)"
+  },
+  {
+   "qid": "Q687021",
+   "name": "Canton de Villeurbanne-Nord",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de villeurbanne-nord)"
+  },
+  {
+   "qid": "Q1727926",
+   "name": "Canton de Villeurbanne-Sud",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de villeurbanne-sud)"
+  },
+  {
+   "qid": "Q338897",
+   "name": "Canton de Sainte-Foy-lès-Lyon",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de sainte-foy-lès-lyon)"
+  },
+  {
+   "qid": "Q1727568",
+   "name": "Canton de Tassin-la-Demi-Lune",
+   "langs": 11,
+   "why": "type non retenu (ancien canton français | canton de tassin-la-demi-lune)"
+  },
+  {
+   "qid": "Q2561683",
+   "name": "Trolleybus de Sofia",
+   "langs": 11,
+   "why": "type non retenu (trolleybus de sofia)"
+  },
+  {
+   "qid": "Q125372705",
+   "name": "Tournoi de tennis de Lyon",
+   "langs": 11,
+   "why": "type non retenu (tournoi de tennis de lyon)"
   },
   {
    "qid": "Q3354",
@@ -758,12 +2872,6 @@
    "why": "type non retenu (arrondissement | 7e arrondissement de lyon)"
   },
   {
-   "qid": "Q1506",
-   "name": "Place des Terreaux",
-   "langs": 10,
-   "why": "type non retenu (place du premier arrondissement de lyon | place des terreaux)"
-  },
-  {
    "qid": "Q2016",
    "name": "Gare de Lyon-Saint-Paul",
    "langs": 10,
@@ -780,6 +2888,18 @@
    "name": "Canton de Lyon-XII",
    "langs": 10,
    "why": "type non retenu (ancien canton français | canton de lyon-xii)"
+  },
+  {
+   "qid": "Q8437",
+   "name": "Gare de Lyon-Jean-Macé",
+   "langs": 10,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-jean-macé)"
+  },
+  {
+   "qid": "Q123852858",
+   "name": "Oullins-Pierre-Bénite",
+   "langs": 10,
+   "why": "type non retenu (commune française de la métropole de lyon | oullins-pierre-b)"
   },
   {
    "qid": "Q3351",
@@ -806,12 +2926,6 @@
    "why": "type non retenu (gare ferroviaire française | gare de lyon-vaise)"
   },
   {
-   "qid": "Q3366",
-   "name": "9e arrondissement de Lyon",
-   "langs": 8,
-   "why": "type non retenu (arrondissement | 9e arrondissement de lyon)"
-  },
-  {
    "qid": "Q3358",
    "name": "6e arrondissement de Lyon",
    "langs": 8,
@@ -824,10 +2938,10 @@
    "why": "type non retenu (arrondissement | 8e arrondissement de lyon)"
   },
   {
-   "qid": "Q3175",
-   "name": "Odéon antique de Lyon",
+   "qid": "Q3366",
+   "name": "9e arrondissement de Lyon",
    "langs": 8,
-   "why": "type non retenu (odéon antique romain | odéon antique de lyon)"
+   "why": "type non retenu (arrondissement | 9e arrondissement de lyon)"
   },
   {
    "qid": "Q5298",
@@ -854,16 +2968,10 @@
    "why": "type non retenu (station du métro de lyon | cuire)"
   },
   {
-   "qid": "Q4013",
-   "name": "Hôtel-Dieu de Lyon",
-   "langs": 7,
-   "why": "type non retenu (ancien hôpital de lyon | hôtel-dieu de lyon)"
-  },
-  {
-   "qid": "Q3151766",
-   "name": "Institut Lumière",
-   "langs": 7,
-   "why": "type non retenu (institution académique française basée | institut lumière)"
+   "qid": "Q2059",
+   "name": "Gare de Lyon-Gorge-de-Loup",
+   "langs": 8,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-gorge-de-loup)"
   },
   {
    "qid": "Q2418969",
@@ -896,10 +3004,10 @@
    "why": "type non retenu (station du métro de lyon | grange-blanche)"
   },
   {
-   "qid": "Q1872405",
-   "name": "Saxe - Gambetta",
+   "qid": "Q2633546",
+   "name": "Vaulx-en-Velin - La Soie",
    "langs": 7,
-   "why": "type non retenu (station du métro de lyon | saxe - gambetta)"
+   "why": "type non retenu (station du métro de lyon | vaulx-en-velin - la soie)"
   },
   {
    "qid": "Q776088",
@@ -938,6 +3046,12 @@
    "why": "type non retenu (station du métro de lyon | stade de gerland – le lou)"
   },
   {
+   "qid": "Q1872405",
+   "name": "Saxe - Gambetta",
+   "langs": 7,
+   "why": "type non retenu (station du métro de lyon | saxe - gambetta)"
+  },
+  {
    "qid": "Q3497333",
    "name": "Foch",
    "langs": 7,
@@ -962,6 +3076,24 @@
    "why": "type non retenu (station du métro de lyon | sans souci)"
   },
   {
+   "qid": "Q3788182",
+   "name": "Hôtel Terminus",
+   "langs": 7,
+   "why": "type non retenu (hôtel | hôtel terminus)"
+  },
+  {
+   "qid": "Q3533185",
+   "name": "Tour Silex 2",
+   "langs": 7,
+   "why": "relu à la main : tour de bureaux : Tour Silex 2 (Lyon)"
+  },
+  {
+   "qid": "Q9523",
+   "name": "Tour Swiss Life",
+   "langs": 7,
+   "why": "relu à la main : tour de bureaux : Tour Swiss Life (Lyon)"
+  },
+  {
    "qid": "Q10175",
    "name": "Trolleybus de Lyon",
    "langs": 6,
@@ -978,6 +3110,1116 @@
    "name": "Communauté urbaine de Lyon",
    "langs": 6,
    "why": "type non retenu (ancienne communauté urbaine de lyon | communauté urbaine de )"
+  },
+  {
+   "qid": "Q1970903",
+   "name": "Gorge de Loup",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | gorge de loup)"
+  },
+  {
+   "qid": "Q2531523",
+   "name": "Debourg",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | debourg)"
+  },
+  {
+   "qid": "Q2785196",
+   "name": "Croix-Rousse",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | croix-rousse)"
+  },
+  {
+   "qid": "Q3133705",
+   "name": "Parilly",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | parilly)"
+  },
+  {
+   "qid": "Q2186663",
+   "name": "Ampère - Victor Hugo",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | ampère - victor hugo)"
+  },
+  {
+   "qid": "Q2707546",
+   "name": "Hénon",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | hénon)"
+  },
+  {
+   "qid": "Q1930833",
+   "name": "Brotteaux",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | brotteaux)"
+  },
+  {
+   "qid": "Q3497340",
+   "name": "Masséna",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | masséna)"
+  },
+  {
+   "qid": "Q2525806",
+   "name": "Garibaldi",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | garibaldi)"
+  },
+  {
+   "qid": "Q2411706",
+   "name": "Monplaisir - Lumière",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | monplaisir - lumière)"
+  },
+  {
+   "qid": "Q2387420",
+   "name": "Laënnec",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | laënnec)"
+  },
+  {
+   "qid": "Q2709321",
+   "name": "Place Jean Jaurès",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | place jean jaurès)"
+  },
+  {
+   "qid": "Q599865",
+   "name": "Place Guichard - Bourse du Travail",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | place guichard - bourse du travai)"
+  },
+  {
+   "qid": "Q2057726",
+   "name": "Gratte-Ciel",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | gratte-ciel)"
+  },
+  {
+   "qid": "Q1934280",
+   "name": "République - Villeurbanne",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | république - villeurbanne)"
+  },
+  {
+   "qid": "Q3211377",
+   "name": "Flachet - Alain Gilles",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | flachet - alain gilles)"
+  },
+  {
+   "qid": "Q2568571",
+   "name": "Cusset",
+   "langs": 6,
+   "why": "type non retenu (station du métro de lyon | cusset)"
+  },
+  {
+   "qid": "Q1023383",
+   "name": "Confédération européenne des syndicats indépendants",
+   "langs": 6,
+   "why": "type non retenu (organisation faîtière | confédération européenne des syndica)"
+  },
+  {
+   "qid": "Q8592",
+   "name": "Château de Pierre Scize",
+   "langs": 6,
+   "why": "relu à la main : rasé : Château de Pierre Scize (Lyon)"
+  },
+  {
+   "qid": "Q3209735",
+   "name": "La Guillotière",
+   "langs": 5,
+   "why": "type non retenu (ancienne commune française et quartier de lyon | la guilloti)"
+  },
+  {
+   "qid": "Q2706299",
+   "name": "Vaise",
+   "langs": 5,
+   "why": "type non retenu (ancienne commune du rhône | vaise)"
+  },
+  {
+   "qid": "Q13518318",
+   "name": "Prison Montluc",
+   "langs": 5,
+   "why": "type non retenu (ancienne prison de lyon | prison montluc)"
+  },
+  {
+   "qid": "Q64062133",
+   "name": "Attentat de la rue Victor-Hugo à Lyon",
+   "langs": 5,
+   "why": "type non retenu (attentat islamiste | attentat de la rue victor-hugo à lyon)"
+  },
+  {
+   "qid": "Q5854748",
+   "name": "Gare d'Oullins",
+   "langs": 5,
+   "why": "type non retenu (station du métro de lyon | gare d'oullins)"
+  },
+  {
+   "qid": "Q1920677",
+   "name": "Gare d'Oullins",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare d'oullins)"
+  },
+  {
+   "qid": "Q1959696",
+   "name": "Gare de Crépieux-la-Pape",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de crépieux-la-pape)"
+  },
+  {
+   "qid": "Q2076776",
+   "name": "Gare de Pierre-Bénite",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de pierre-bénite)"
+  },
+  {
+   "qid": "Q17125310",
+   "name": "Mercure et Argus",
+   "langs": 5,
+   "why": "type non retenu (peinture de jacob jordaens | mercure et argus)"
+  },
+  {
+   "qid": "Q3097522",
+   "name": "Gare de Saint-Fons",
+   "langs": 5,
+   "why": "type non retenu (gare ferroviaire française | gare de saint-fons)"
+  },
+  {
+   "qid": "Q8299",
+   "name": "Boulevard des Belges",
+   "langs": 5,
+   "why": "relu à la main : simple voie, pas une visite : Boulevard des Belges (Lyon)"
+  },
+  {
+   "qid": "Q1880610",
+   "name": "L'Auberge du Pont de Collonges",
+   "langs": 5,
+   "why": "relu à la main : restaurant : L'Auberge du Pont de Collonges (Lyon)"
+  },
+  {
+   "qid": "Q8491",
+   "name": "Palais des sports de Lyon",
+   "langs": 5,
+   "why": "relu à la main : salle de sport : Palais des sports de Lyon (Lyon)"
+  },
+  {
+   "qid": "Q730513",
+   "name": "Académie des sciences, belles-lettres et arts de Lyon",
+   "langs": 4,
+   "why": "type non retenu (institution intellectuelle lyonnaise créée | académie des sc)"
+  },
+  {
+   "qid": "Q3279648",
+   "name": "Maison de l'Orient et de la Méditerranée",
+   "langs": 4,
+   "why": "type non retenu (fédération de recherche | maison de l'orient et de la médite)"
+  },
+  {
+   "qid": "Q2906",
+   "name": "Ligne 2 du tramway de Lyon",
+   "langs": 4,
+   "why": "type non retenu (ligne de tramway | ligne 2 du tramway de lyon)"
+  },
+  {
+   "qid": "Q9463",
+   "name": "Nuits de Fourvière",
+   "langs": 4,
+   "why": "type non retenu (festival culturel lyonnais | nuits de fourvière)"
+  },
+  {
+   "qid": "Q16635388",
+   "name": "Exposition universelle, internationale et coloniale de Lyon de 1894",
+   "langs": 4,
+   "why": "type non retenu (exposition universelle, internationale et coloniale de lyon )"
+  },
+  {
+   "qid": "Q3375567",
+   "name": "Perrache",
+   "langs": 4,
+   "why": "type non retenu (quartier de lyon | perrache)"
+  },
+  {
+   "qid": "Q10168",
+   "name": "Rue du Président-Édouard-Herriot",
+   "langs": 4,
+   "why": "type non retenu (rue de lyon | rue du président-édouard-herriot)"
+  },
+  {
+   "qid": "Q2167984",
+   "name": "Saint-Just",
+   "langs": 4,
+   "why": "type non retenu (quartier de lyon | saint-just)"
+  },
+  {
+   "qid": "Q3497352",
+   "name": "Saint-Just",
+   "langs": 4,
+   "why": "type non retenu (station du funiculaire de lyon | saint-just)"
+  },
+  {
+   "qid": "Q2740201",
+   "name": "Beur TV",
+   "langs": 4,
+   "why": "type non retenu (chaîne de télévision généraliste algérienne | beur tv)"
+  },
+  {
+   "qid": "Q2972682",
+   "name": "Cimetières de la Guillotière",
+   "langs": 4,
+   "why": "type non retenu (ensemble de deux cimetières | cimetières de la guillotière)"
+  },
+  {
+   "qid": "Q3323219",
+   "name": "Montée des Carmélites",
+   "langs": 4,
+   "why": "type non retenu (voie de lyon | montée des carmélites)"
+  },
+  {
+   "qid": "Q8226",
+   "name": "Rue Victor-Hugo",
+   "langs": 4,
+   "why": "type non retenu (rue de lyon | rue victor-hugo)"
+  },
+  {
+   "qid": "Q3097842",
+   "name": "Gare de Tassin",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare de tassin)"
+  },
+  {
+   "qid": "Q2203719",
+   "name": "Gare d'Écully-la-Demi-Lune",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare d'écully-la-demi-lune)"
+  },
+  {
+   "qid": "Q1852144",
+   "name": "Gare de Francheville",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare de francheville)"
+  },
+  {
+   "qid": "Q2672930",
+   "name": "Gare du Méridien",
+   "langs": 4,
+   "why": "type non retenu (gare ferroviaire française | gare du méridien)"
+  },
+  {
+   "qid": "Q56300135",
+   "name": "Saint-Genis-Laval Hôpital Lyon Sud",
+   "langs": 4,
+   "why": "type non retenu (station du métro de lyon | saint-genis-laval hôpital lyon su)"
+  },
+  {
+   "qid": "Q55598901",
+   "name": "Oullins Centre",
+   "langs": 4,
+   "why": "type non retenu (station du métro de lyon | oullins centre)"
+  },
+  {
+   "qid": "Q2820699",
+   "name": "Abbaye de Saint-Pierre-les-Nonnains de Lyon",
+   "langs": 4,
+   "why": "doublon de Musée des Beaux-Arts de Lyon"
+  },
+  {
+   "qid": "Q3140953",
+   "name": "Hospices civils de Lyon",
+   "langs": 3,
+   "why": "type non retenu (deuxième centre hospitalier universitaire de france | hospic)"
+  },
+  {
+   "qid": "Q8207",
+   "name": "Les Cordeliers",
+   "langs": 3,
+   "why": "type non retenu (quartier de lyon | les cordeliers)"
+  },
+  {
+   "qid": "Q2828144",
+   "name": "Ainay",
+   "langs": 3,
+   "why": "type non retenu (quartier de lyon | ainay)"
+  },
+  {
+   "qid": "Q3322491",
+   "name": "Montchat",
+   "langs": 3,
+   "why": "type non retenu (quartier de lyon | montchat)"
+  },
+  {
+   "qid": "Q8571",
+   "name": "Centrale hydroélectrique de Cusset",
+   "langs": 3,
+   "why": "type non retenu (centrale électrique | centrale hydroélectrique de cusset)"
+  },
+  {
+   "qid": "Q16635379",
+   "name": "Exposition internationale urbaine de Lyon de 1914",
+   "langs": 3,
+   "why": "type non retenu (exposition internationale urbaine de lyon de 1914)"
+  },
+  {
+   "qid": "Q28154442",
+   "name": "Attaque de Lyon de 2002",
+   "langs": 3,
+   "why": "type non retenu (attaque de lyon de 2002)"
+  },
+  {
+   "qid": "Q3463259",
+   "name": "Saint-Rambert-l'Île-Barbe",
+   "langs": 3,
+   "why": "type non retenu (ancienne commune du rhône | saint-rambert-l'île-barbe)"
+  },
+  {
+   "qid": "Q10939",
+   "name": "Brasserie Georges",
+   "langs": 3,
+   "why": "type non retenu (restaurant lyonnais | brasserie georges)"
+  },
+  {
+   "qid": "Q3497346",
+   "name": "Minimes - Théâtres Romains",
+   "langs": 3,
+   "why": "type non retenu (station du funiculaire de lyon | minimes - théâtres romains)"
+  },
+  {
+   "qid": "Q3497329",
+   "name": "Fourvière",
+   "langs": 3,
+   "why": "type non retenu (station du funiculaire de lyon | fourvière)"
+  },
+  {
+   "qid": "Q18213987",
+   "name": "Assassinat de Sadi Carnot",
+   "langs": 3,
+   "why": "type non retenu (assassinat du 5e président de la république française | assa)"
+  },
+  {
+   "qid": "Q10154",
+   "name": "Gare de Lyon-Saint-Clair",
+   "langs": 3,
+   "why": "type non retenu (ancienne gare ferroviaire française | gare de lyon-saint-cla)"
+  },
+  {
+   "qid": "Q3331",
+   "name": "Tunnels de la Croix-Rousse",
+   "langs": 3,
+   "why": "type non retenu (tunnel | tunnels de la croix-rousse)"
+  },
+  {
+   "qid": "Q3231",
+   "name": "Trésor de Lyon-Vaise",
+   "langs": 3,
+   "why": "type non retenu (objets précieux du iiie siècle de l’empire romain | trésor d)"
+  },
+  {
+   "qid": "Q3463118",
+   "name": "Saint-Paul",
+   "langs": 3,
+   "why": "type non retenu (quartier de lyon | saint-paul)"
+  },
+  {
+   "qid": "Q3155",
+   "name": "Mosaïque des Jeux du cirque",
+   "langs": 3,
+   "why": "type non retenu (mosaïque romaine découverte | mosaïque des jeux du cirque)"
+  },
+  {
+   "qid": "Q3346910",
+   "name": "Nécropole nationale de la Doua",
+   "langs": 3,
+   "why": "type non retenu (nécropole nationale | nécropole nationale de la doua)"
+  },
+  {
+   "qid": "Q3095600",
+   "name": "Gare d'Alaï",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare d'alaï)"
+  },
+  {
+   "qid": "Q10164",
+   "name": "Rue Burdeau",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue burdeau)"
+  },
+  {
+   "qid": "Q3450002",
+   "name": "Rue Sainte-Catherine",
+   "langs": 3,
+   "why": "type non retenu (voie de lyon | rue sainte-catherine)"
+  },
+  {
+   "qid": "Q7200216",
+   "name": "Place Croix-Paquet",
+   "langs": 3,
+   "why": "type non retenu (place du 1er arrondissement de lyon | place croix-paquet)"
+  },
+  {
+   "qid": "Q3213834",
+   "name": "La Villette",
+   "langs": 3,
+   "why": "type non retenu (quartier administratif de lyon | la villette)"
+  },
+  {
+   "qid": "Q3098009",
+   "name": "Gare de Villeurbanne",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de villeurbanne)"
+  },
+  {
+   "qid": "Q10142",
+   "name": "Cours Charlemagne",
+   "langs": 3,
+   "why": "type non retenu (voie de lyon | cours charlemagne)"
+  },
+  {
+   "qid": "Q2568611",
+   "name": "Gare du Bourbonnais",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare du bourbonnais)"
+  },
+  {
+   "qid": "Q19406999",
+   "name": "Gare de Lyon-Croix-Rousse",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-croix-rousse)"
+  },
+  {
+   "qid": "Q10171",
+   "name": "Rue de Brest",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue de brest)"
+  },
+  {
+   "qid": "Q2856845",
+   "name": "Rue Royale",
+   "langs": 3,
+   "why": "type non retenu (voie de lyon | rue royale)"
+  },
+  {
+   "qid": "Q3451543",
+   "name": "Rue de la Poulaillerie",
+   "langs": 3,
+   "why": "type non retenu (voie de lyon | rue de la poulaillerie)"
+  },
+  {
+   "qid": "Q10156",
+   "name": "Gare de Lyon-Est",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-est)"
+  },
+  {
+   "qid": "Q10139",
+   "name": "Rue des Capucins",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue des capucins)"
+  },
+  {
+   "qid": "Q9521",
+   "name": "Rue des Archers",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue des archers)"
+  },
+  {
+   "qid": "Q3451122",
+   "name": "Rue Vendôme",
+   "langs": 3,
+   "why": "type non retenu (voie de lyon | rue vendôme)"
+  },
+  {
+   "qid": "Q4376",
+   "name": "Rue des Marronniers",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue des marronniers)"
+  },
+  {
+   "qid": "Q10173",
+   "name": "Rue de la Bourse",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue de la bourse)"
+  },
+  {
+   "qid": "Q10166",
+   "name": "Rue d'Austerlitz",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue d'austerlitz)"
+  },
+  {
+   "qid": "Q3098153",
+   "name": "Gare des Flachères",
+   "langs": 3,
+   "why": "type non retenu (gare ferroviaire française | gare des flachères)"
+  },
+  {
+   "qid": "Q10170",
+   "name": "Rue Émile-Zola",
+   "langs": 3,
+   "why": "type non retenu (rue de lyon | rue émile-zola)"
+  },
+  {
+   "qid": "Q17357148",
+   "name": "Centauresse et Faune",
+   "langs": 3,
+   "why": "type non retenu (sculpture | centauresse et faune)"
+  },
+  {
+   "qid": "Q136265208",
+   "name": "Meurtre d'Ashur Sarnaya",
+   "langs": 3,
+   "why": "type non retenu (meurtre | meurtre d'ashur sarnaya)"
+  },
+  {
+   "qid": "Q19324488",
+   "name": "Abbaye de l'Île-Barbe",
+   "langs": 3,
+   "why": "doublon de Île Barbe"
+  },
+  {
+   "qid": "Q2873951",
+   "name": "Avenue du Maréchal-de-Saxe",
+   "langs": 3,
+   "why": "relu à la main : simple voie, pas une visite : Avenue du Maréchal-de-Saxe (Lyon)"
+  },
+  {
+   "qid": "Q2922021",
+   "name": "Boulevard de la Croix-Rousse",
+   "langs": 3,
+   "why": "relu à la main : simple voie, pas une visite : Boulevard de la Croix-Rousse (Lyon)"
+  },
+  {
+   "qid": "Q3361106",
+   "name": "Centre de congrès de Lyon",
+   "langs": 3,
+   "why": "relu à la main : centre de congrès : Centre de congrès de Lyon (Lyon)"
+  },
+  {
+   "qid": "Q10954",
+   "name": "Démocrite méditant sur le siège de l'âme",
+   "langs": 3,
+   "why": "doublon de Musée des Beaux-Arts de Lyon"
+  },
+  {
+   "qid": "Q3078147",
+   "name": "Fort de Caluire",
+   "langs": 3,
+   "why": "relu à la main : fortification disparue : Fort de Caluire (Lyon)"
+  },
+  {
+   "qid": "Q97772227",
+   "name": "Lyon 25",
+   "langs": 3,
+   "why": "relu à la main : pas un lieu à visiter : Lyon 25 (Lyon)"
+  },
+  {
+   "qid": "Q18736776",
+   "name": "Palais archiépiscopal de Lyon",
+   "langs": 3,
+   "why": "doublon de Primatiale Saint-Jean de Lyon"
+  },
+  {
+   "qid": "Q3360954",
+   "name": "Palais d'Hiver",
+   "langs": 3,
+   "why": "relu à la main : salle disparue : Palais d'Hiver (Lyon)"
+  },
+  {
+   "qid": "Q15726574",
+   "name": "Statue équestre de Louis XIV",
+   "langs": 3,
+   "why": "doublon de Place Bellecour"
+  },
+  {
+   "qid": "Q85810295",
+   "name": "Tour To-Lyon",
+   "langs": 3,
+   "why": "relu à la main : tour de bureaux : Tour To-Lyon (Lyon)"
+  },
+  {
+   "qid": "Q3551055",
+   "name": "Unité urbaine de Lyon",
+   "langs": 2,
+   "why": "type non retenu (unité urbaine française | unité urbaine de lyon)"
+  },
+  {
+   "qid": "Q48750019",
+   "name": "Camp de Vénissieux",
+   "langs": 2,
+   "why": "type non retenu (camp d'internement de la seconde guerre mondiale | camp de v)"
+  },
+  {
+   "qid": "Q7891422",
+   "name": "Gerland",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | gerland)"
+  },
+  {
+   "qid": "Q3152279",
+   "name": "Institut français de l'éducation",
+   "langs": 2,
+   "why": "type non retenu (institut de recherche | institut français de l'éducation)"
+  },
+  {
+   "qid": "Q8297",
+   "name": "Les Brotteaux",
+   "langs": 2,
+   "why": "type non retenu (quartier lyonnais | les brotteaux)"
+  },
+  {
+   "qid": "Q3208393",
+   "name": "La Duchère",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | la duchère)"
+  },
+  {
+   "qid": "Q3208343",
+   "name": "La Doua",
+   "langs": 2,
+   "why": "type non retenu (campus universitaire | la doua)"
+  },
+  {
+   "qid": "Q3531166",
+   "name": "Tombeau de Turpio",
+   "langs": 2,
+   "why": "type non retenu (tombeau | tombeau de turpio)"
+  },
+  {
+   "qid": "Q2860539",
+   "name": "Archives municipales de Lyon",
+   "langs": 2,
+   "why": "type non retenu (service d'archives de la ville de lyon | archives municipale)"
+  },
+  {
+   "qid": "Q3296",
+   "name": "Tunnel de Fourvière",
+   "langs": 2,
+   "why": "type non retenu (tunnel routier | tunnel de fourvière)"
+  },
+  {
+   "qid": "Q16507094",
+   "name": "Barrage de Pierre-Bénite",
+   "langs": 2,
+   "why": "type non retenu (barrage de pierre-bénite)"
+  },
+  {
+   "qid": "Q2373934",
+   "name": "Monplaisir",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | monplaisir)"
+  },
+  {
+   "qid": "Q21253979",
+   "name": "Église Saint-Joseph des Brotteaux",
+   "langs": 2,
+   "why": "type non retenu (église du 6e arrondissement de lyon | église saint-joseph de)"
+  },
+  {
+   "qid": "Q48751369",
+   "name": "Bellecour",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | bellecour)"
+  },
+  {
+   "qid": "Q3556601",
+   "name": "Viaduc de Perrache",
+   "langs": 2,
+   "why": "type non retenu (pont ferroviaire de lyon | viaduc de perrache)"
+  },
+  {
+   "qid": "Q3404020",
+   "name": "Prisons Saint-Paul et Saint-Joseph",
+   "langs": 2,
+   "why": "type non retenu (anciennes prisons | prisons saint-paul et saint-joseph)"
+  },
+  {
+   "qid": "Q2966778",
+   "name": "Chronique sociale",
+   "langs": 2,
+   "why": "type non retenu (maison d'édition française | chronique sociale)"
+  },
+  {
+   "qid": "Q3542151",
+   "name": "Tunnel de Saint-Irénée",
+   "langs": 2,
+   "why": "type non retenu (tunnel ferroviaire | tunnel de saint-irénée)"
+  },
+  {
+   "qid": "Q2940963",
+   "name": "Casernes de la Part-Dieu",
+   "langs": 2,
+   "why": "type non retenu (casernes de la part-dieu)"
+  },
+  {
+   "qid": "Q2383181",
+   "name": "Tunnel routier de Caluire",
+   "langs": 2,
+   "why": "type non retenu (tunnel routier de la partie nord du périphérique de lyon | t)"
+  },
+  {
+   "qid": "Q3398692",
+   "name": "Port Édouard-Herriot",
+   "langs": 2,
+   "why": "type non retenu (port de lyon | port édouard-herriot)"
+  },
+  {
+   "qid": "Q9511",
+   "name": "Patinoire Charlemagne",
+   "langs": 2,
+   "why": "type non retenu (patinoire municipale lyonnaise | patinoire charlemagne)"
+  },
+  {
+   "qid": "Q3412744",
+   "name": "Quais du polar",
+   "langs": 2,
+   "why": "type non retenu (festival littéraire et culturel visant | quais du polar)"
+  },
+  {
+   "qid": "Q16652999",
+   "name": "Laboratoire de recherche historique Rhône-Alpes",
+   "langs": 2,
+   "why": "type non retenu (unité mixte de recherche | laboratoire de recherche historiq)"
+  },
+  {
+   "qid": "Q20509650",
+   "name": "École Markarian-Papazian",
+   "langs": 2,
+   "why": "type non retenu (école franco-arménienne | école markarian-papazian)"
+  },
+  {
+   "qid": "Q2945675",
+   "name": "Hôpital Lyon Sud",
+   "langs": 2,
+   "why": "type non retenu (centre hospitalier français | hôpital lyon sud)"
+  },
+  {
+   "qid": "Q3346171",
+   "name": "Nuits sonores",
+   "langs": 2,
+   "why": "type non retenu (festival de musique électronique | nuits sonores)"
+  },
+  {
+   "qid": "Q3462453",
+   "name": "Saint-Irénée",
+   "langs": 2,
+   "why": "type non retenu (quartier lyonnais | saint-irénée)"
+  },
+  {
+   "qid": "Q10165",
+   "name": "Rue Garibaldi",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue garibaldi)"
+  },
+  {
+   "qid": "Q8422",
+   "name": "Rue Saint-Jean",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue saint-jean)"
+  },
+  {
+   "qid": "Q19775758",
+   "name": "Pagode Thiện Minh",
+   "langs": 2,
+   "why": "type non retenu (pagode | pagode thiện minh)"
+  },
+  {
+   "qid": "Q115726823",
+   "name": "Incendie de Vaulx-en-Velin",
+   "langs": 2,
+   "why": "type non retenu (incendie | incendie de vaulx-en-velin)"
+  },
+  {
+   "qid": "Q15154668",
+   "name": "Bellecombe",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | bellecombe)"
+  },
+  {
+   "qid": "Q3447730",
+   "name": "Rue Duguesclin",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue duguesclin)"
+  },
+  {
+   "qid": "Q3450699",
+   "name": "Rue de Créqui",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue de créqui)"
+  },
+  {
+   "qid": "Q3001323",
+   "name": "Cours Albert-Thomas",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | cours albert-thomas)"
+  },
+  {
+   "qid": "Q3448750",
+   "name": "Rue Lanterne",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue lanterne)"
+  },
+  {
+   "qid": "Q3096930",
+   "name": "Gare de Lyon-Guillotière",
+   "langs": 2,
+   "why": "type non retenu (gare ferroviaire française | gare de lyon-guillotière)"
+  },
+  {
+   "qid": "Q17127191",
+   "name": "Vélodrome Georges-Préveral",
+   "langs": 2,
+   "why": "type non retenu (vélodrome français | vélodrome georges-préveral)"
+  },
+  {
+   "qid": "Q3152418",
+   "name": "Institut national de police scientifique",
+   "langs": 2,
+   "why": "type non retenu (institut national de police scientifique)"
+  },
+  {
+   "qid": "Q51390082",
+   "name": "Montée Saint-Clair-Duport",
+   "langs": 2,
+   "why": "type non retenu (ancienne voie lyonnaise | montée saint-clair-duport)"
+  },
+  {
+   "qid": "Q3220186",
+   "name": "Le Bachut",
+   "langs": 2,
+   "why": "type non retenu (établissement humain | le bachut)"
+  },
+  {
+   "qid": "Q3146211",
+   "name": "Hôtel de ville de Villeurbanne",
+   "langs": 2,
+   "why": "type non retenu (mairie | hôtel de ville de villeurbanne)"
+  },
+  {
+   "qid": "Q8430",
+   "name": "Rue de Gadagne",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue de gadagne)"
+  },
+  {
+   "qid": "Q10167",
+   "name": "Rue de l'Arbre-Sec",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue de l'arbre-sec)"
+  },
+  {
+   "qid": "Q3452588",
+   "name": "Rue du Sergent-Blandan",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue du sergent-blandan)"
+  },
+  {
+   "qid": "Q19407045",
+   "name": "Institut des sciences analytiques",
+   "langs": 2,
+   "why": "type non retenu (institut de recherche | institut des sciences analytiques)"
+  },
+  {
+   "qid": "Q10172",
+   "name": "Rue de l'Université",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue de l'université)"
+  },
+  {
+   "qid": "Q8431",
+   "name": "Rue Lainerie",
+   "langs": 2,
+   "why": "type non retenu (rue de lyon | rue lainerie)"
+  },
+  {
+   "qid": "Q18415359",
+   "name": "Siège de Lyon",
+   "langs": 2,
+   "why": "type non retenu (siège de lyon)"
+  },
+  {
+   "qid": "Q3452137",
+   "name": "Rue du Bât-d'Argent",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue du bât-d'argent)"
+  },
+  {
+   "qid": "Q3408865",
+   "name": "Préfecture",
+   "langs": 2,
+   "why": "type non retenu (quartier de lyon | préfecture)"
+  },
+  {
+   "qid": "Q3447737",
+   "name": "Rue Dumenge",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue dumenge)"
+  },
+  {
+   "qid": "Q3220089",
+   "name": "Laënnec",
+   "langs": 2,
+   "why": "type non retenu (quartier du 8e arrondissement de lyon | laënnec)"
+  },
+  {
+   "qid": "Q2390484",
+   "name": "Cuire-la-Croix-Rousse",
+   "langs": 2,
+   "why": "type non retenu (ancienne commune française | cuire-la-croix-rousse)"
+  },
+  {
+   "qid": "Q4165365",
+   "name": "Maison de Lorette",
+   "langs": 2,
+   "why": "type non retenu (structure architecturale | maison de lorette)"
+  },
+  {
+   "qid": "Q19956091",
+   "name": "La Gryffe",
+   "langs": 2,
+   "why": "type non retenu (librairie libertaire | la gryffe)"
+  },
+  {
+   "qid": "Q30739779",
+   "name": "Grands magasins des Cordeliers",
+   "langs": 2,
+   "why": "type non retenu (grands magasins des cordeliers)"
+  },
+  {
+   "qid": "Q47520031",
+   "name": "Carmel de Lyon",
+   "langs": 2,
+   "why": "type non retenu (établissement monastique français | carmel de lyon)"
+  },
+  {
+   "qid": "Q3450212",
+   "name": "Rue Tronchet",
+   "langs": 2,
+   "why": "type non retenu (voie de lyon | rue tronchet)"
+  },
+  {
+   "qid": "Q16507618",
+   "name": "Consulat général de Tunisie à Lyon",
+   "langs": 2,
+   "why": "type non retenu (consulat de tunisie | consulat général de tunisie à lyon)"
+  },
+  {
+   "qid": "Q16507611",
+   "name": "Consulat général de Pologne à Lyon",
+   "langs": 2,
+   "why": "type non retenu (consulat | consulat général de pologne à lyon)"
+  },
+  {
+   "qid": "Q105384286",
+   "name": "Gare de Port-Édouard-Herriot",
+   "langs": 2,
+   "why": "type non retenu (gare ferroviaire française | gare de port-édouard-herriot)"
+  },
+  {
+   "qid": "Q16507541",
+   "name": "Consulat général de Chine à Lyon",
+   "langs": 2,
+   "why": "type non retenu (consulat | consulat général de chine à lyon)"
+  },
+  {
+   "qid": "Q100594747",
+   "name": "Bibliothèque Diderot de Lyon",
+   "langs": 2,
+   "why": "type non retenu (bibliothèque | bibliothèque diderot de lyon)"
+  },
+  {
+   "qid": "Q137734875",
+   "name": "Attentat de l'Assommoir",
+   "langs": 2,
+   "why": "type non retenu (attentat de l'assommoir)"
+  },
+  {
+   "qid": "Q117788408",
+   "name": "Concours international de musique de chambre de Lyon",
+   "langs": 2,
+   "why": "type non retenu (concours de musique classique | concours international de mu)"
+  },
+  {
+   "qid": "Q119297136",
+   "name": "Hôtel de ville d'Oullins",
+   "langs": 2,
+   "why": "type non retenu (siège municipal d'oullins | hôtel de ville d'oullins)"
+  },
+  {
+   "qid": "Q138452273",
+   "name": "La Plume noire",
+   "langs": 2,
+   "why": "type non retenu (librairie et maison d'édition anarchiste | la plume noire)"
+  },
+  {
+   "qid": "Q55595657",
+   "name": "Avenue Adolphe-Max",
+   "langs": 2,
+   "why": "relu à la main : simple voie, pas une visite : Avenue Adolphe-Max (Lyon)"
+  },
+  {
+   "qid": "Q8443",
+   "name": "Avenue Berthelot",
+   "langs": 2,
+   "why": "relu à la main : simple voie, pas une visite : Avenue Berthelot (Lyon)"
+  },
+  {
+   "qid": "Q2887009",
+   "name": "Basilique Saint-Just de Lyon",
+   "langs": 2,
+   "why": "doublon de Église Saint-Just de Lyon"
+  },
+  {
+   "qid": "Q2957011",
+   "name": "Chapelle Saint-Thomas de Lyon",
+   "langs": 2,
+   "why": "doublon de Basilique Notre-Dame de Fourvière"
+  },
+  {
+   "qid": "Q21600625",
+   "name": "Chapelle de l'Hôtel-Dieu",
+   "langs": 2,
+   "why": "doublon de Hôtel-Dieu de Lyon"
+  },
+  {
+   "qid": "Q2248518",
+   "name": "Château du Petit Perron",
+   "langs": 2,
+   "why": "doublon de Château du Grand Perron"
+  },
+  {
+   "qid": "Q3078033",
+   "name": "Fort Saint-Irénée",
+   "langs": 2,
+   "why": "doublon de Église Saint-Irénée de Lyon"
+  },
+  {
+   "qid": "Q3110962",
+   "name": "Gorge de Loup",
+   "langs": 2,
+   "why": "relu à la main : quartier et station, pas une visite : Gorge de Loup (Lyon)"
+  },
+  {
+   "qid": "Q19901008",
+   "name": "Grand Bazar de Lyon",
+   "langs": 2,
+   "why": "doublon de Basilique Saint-Bonaventure de Lyon"
+  },
+  {
+   "qid": "Q17156468",
+   "name": "Lac de la Tête-d'Or",
+   "langs": 2,
+   "why": "doublon de Parc de la Tête-d'Or"
+  },
+  {
+   "qid": "Q3320192",
+   "name": "Monastère Notre-Dame de la Déserte",
+   "langs": 2,
+   "why": "relu à la main : disparu : Monastère Notre-Dame de la Déserte (Lyon)"
+  },
+  {
+   "qid": "Q3368319",
+   "name": "Passerelle du Palais-de-Justice",
+   "langs": 2,
+   "why": "doublon de Palais de justice historique de Lyon"
   }
  ]
 }

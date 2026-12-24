@@ -85,6 +85,46 @@ SUBS = {'stade': ['stade', 'stadium'], 'cimetière': ['cimetière', 'cemetery'],
 
 # Relu à la main : trouvé par le programme, mais ce n'est pas un lieu que l'on visite (ou plus du tout un lieu).
 REJECTED_NAMES = {
+    'Q115864966': 'détruit : jubé de la cathédrale (Strasbourg)',
+    'Q27703150': 'villa privée : Villa Knopf (Strasbourg)',
+    'Q14627754': 'villa privée : Villa Stempel (Strasbourg)',
+    # Lyon et Strasbourg, relevé approfondi du 24 décembre 2026 (par fiche Wikidata)
+    'Q59647120': 'attentat, pas un lieu (Strasbourg)',
+    'Q20980965': 'pont du tramway (Strasbourg)',
+    'Q832802': 'pont ferroviaire (Strasbourg)',
+    'Q1375288': 'pont routier (Strasbourg)',
+    'Q15950919': 'immeuble privé (Strasbourg)',
+    'Q15953457': 'villa privée (Strasbourg)',
+    'Q969029': 'pas un lieu à visiter (Strasbourg)',
+    'Q8647': 'tour de bureaux : Tour Incity (Lyon)',
+    'Q8530': 'tour de bureaux : Tour Oxygène (Lyon)',
+    'Q3533185': 'tour de bureaux : Tour Silex 2 (Lyon)',
+    'Q9523': 'tour de bureaux : Tour Swiss Life (Lyon)',
+    'Q8592': 'rasé : Château de Pierre Scize (Lyon)',
+    'Q8299': 'simple voie, pas une visite : Boulevard des Belges (Lyon)',
+    'Q1880610': 'restaurant : L\'Auberge du Pont de Collonges (Lyon)',
+    'Q8491': 'salle de sport : Palais des sports de Lyon (Lyon)',
+    'Q2873951': 'simple voie, pas une visite : Avenue du Maréchal-de-Saxe (Lyon)',
+    'Q2922021': 'simple voie, pas une visite : Boulevard de la Croix-Rousse (Lyon)',
+    'Q3361106': 'centre de congrès : Centre de congrès de Lyon (Lyon)',
+    'Q3078147': 'fortification disparue : Fort de Caluire (Lyon)',
+    'Q97772227': 'pas un lieu à visiter : Lyon 25 (Lyon)',
+    'Q3360954': 'salle disparue : Palais d\'Hiver (Lyon)',
+    'Q85810295': 'tour de bureaux : Tour To-Lyon (Lyon)',
+    'Q55595657': 'simple voie, pas une visite : Avenue Adolphe-Max (Lyon)',
+    'Q8443': 'simple voie, pas une visite : Avenue Berthelot (Lyon)',
+    'Q3110962': 'quartier et station, pas une visite : Gorge de Loup (Lyon)',
+    'Q3320192': 'disparu : Monastère Notre-Dame de la Déserte (Lyon)',
+    'Q16855033': 'simple voie, pas une visite : Avenue Félix-Faure (Lyon)',
+    'Q60605565': 'simple voie, pas une visite : Avenue Georges-Pompidou (Lyon)',
+    'Q2873679': 'simple voie, pas une visite : Avenue Henri-Barbusse (Lyon)',
+    'Q2873705': 'simple voie, pas une visite : Avenue Jean-Jaurès (Lyon)',
+    'Q60812941': 'simple voie, pas une visite : Avenue Joannès-Masset (Lyon)',
+    'Q2873737': 'simple voie, pas une visite : Avenue Lacassagne (Lyon)',
+    'Q61781526': 'simple voie, pas une visite : Avenue Leclerc (Lyon)',
+    'Q20946964': 'simple voie, pas une visite : Avenue de la Marseillaise (Strasbourg)',
+    'Q20723179': 'simple voie, pas une visite : Boulevard de Metz (Strasbourg)',
+    'Q20899777': 'simple voie, pas une visite : Boulevard du Président-Wilson (Strasbourg)',
     'Observatoire européen de l\'audiovisuel': 'organisation, pas un lieu',
     'Suaire de Turin': 'objet, pas un lieu',
     'Observatoire San Vittore': 'petit observatoire, pas un lieu à visiter',
@@ -207,6 +247,55 @@ KIND_FIXES = {'Skansen': 'museum'}  # musée de plein air d'abord, avec un zoo
 # le nom, le point, la notoriété et le texte viennent toujours de Wikipédia, et les autres règles
 # (rayon, notoriété minimale, doublons) s'appliquent comme pour les autres.
 FORCED_KINDS = {
+    'Q8399': 'neighborhood',  # Vieux Lyon
+    'Q764519': 'viewpoint',  # Fourvière (Lyon)
+    'Q8291': 'neighborhood',  # Presqu'île (Lyon)
+    'Q516': 'monument',  # Hôtel de ville de Lyon
+    'Q4013': 'monument',  # Hôtel-Dieu de Lyon
+    'Q3151766': 'museum',  # Institut Lumière (Lyon)
+    'Q3175': 'monument',  # Odéon antique de Lyon
+    'Q8417': 'park',  # Île Barbe (Lyon)
+    'Q8220': 'neighborhood',  # Rue de la République (Lyon)
+    'Q8030': 'neighborhood',  # La Confluence (Lyon)
+    'Q8426': 'monument',  # Palais de justice historique de Lyon
+    'Q9480': 'monument',  # Les Subsistances (Lyon)
+    'Q8696': 'neighborhood',  # Montée de la Grande-Côte (Lyon)
+    'Q3502860': 'monument',  # La Sucrière (Lyon)
+    'Q2897101': 'park',  # Berges du Rhône (Lyon)
+    'Q3374933': 'neighborhood',  # Pentes de la Croix-Rousse (Lyon)
+    'Q11029': 'neighborhood',  # Rue Mercière (Lyon)
+    'Q9507': 'shopping',  # Passage Thiaffait (Lyon)
+    'Q8324': 'shopping',  # Passage de l'Argue (Lyon)
+    'Q16303800': 'monument',  # Gros Caillou (Lyon)
+    'Q9485': 'monument',  # Manécanterie (Lyon)
+    'Q8419': 'neighborhood',  # Rue du Bœuf (Lyon)
+    'Q8584': 'neighborhood',  # Montée du Gourguillon (Lyon)
+    'Q1506': 'monument',  # Place des Terreaux (Lyon)
+    'Q10141': 'monument',  # Cour des Voraces (Lyon)
+    'Q3279987': 'monument',  # Maison du Chamarier (Lyon)
+    'Q3145777': 'monument',  # Hôtel Bullioud (Lyon)
+    'Q2944976': 'shopping',  # Confluence, centre commercial (Lyon)
+    'Q9478': 'shopping',  # La Part-Dieu, centre commercial (Lyon)
+    'Q3433528': 'neighborhood',  # Rives de Saône (Lyon)
+    'Q3259169': 'monument',  # Longue Traboule (Lyon)
+    'Q5273': 'neighborhood',  # Cité internationale (Lyon)
+    'Q1895943': 'neighborhood',  # Grande Île de Strasbourg
+    'Q3338708': 'neighborhood',  # Neustadt (Strasbourg)
+    'Q661723': 'monument',  # Maison Kammerzell (Strasbourg)
+    'Q2423937': 'monument',  # Bâtiment Louise-Weiss, Parlement européen (Strasbourg)
+    'Q758467': 'monument',  # Aubette (Strasbourg)
+    'Q3361224': 'monument',  # Palais universitaire de Strasbourg
+    'Q2845867': 'monument',  # Ancienne douane de Strasbourg
+    'Q630461': 'monument',  # Bibliothèque nationale et universitaire (Strasbourg)
+    'Q3397780': 'monument',  # Ponts couverts (Strasbourg)
+    'Q739957': 'experience',  # Le Vaisseau (Strasbourg)
+    'Q14628592': 'monument',  # Maison des Tanneurs (Strasbourg)
+    'Q2943268': 'monument',  # Cave historique des hospices de Strasbourg
+    'Q14627731': 'monument',  # Bains municipaux de Strasbourg
+    'Q2716513': 'monument',  # Horloge astronomique de Strasbourg
+    'Q771407': 'park',  # Lac du Baggersee (Strasbourg)
+    'Q3389735': 'monument',  # Hôtel de Hanau, hôtel de ville (Strasbourg)
+    'Q14627749': 'monument',  # Neue Bau (Strasbourg)
     'Q1258998': 'monument',  # Salone (Split) : ruines de la ville romaine
     'Q1789113': 'park',  # Marjan (Split) : colline boisée
     'Q153430': 'neighborhood',  # Bryggen (Bergen) : quai de la Hanse
@@ -402,7 +491,14 @@ def search_page(search, offset):
     return data.get('query', {}).get('pages', [])
 
 
-def candidates(center, radius_km):
+# Relevé approfondi (`"deep": true` dans top100.json) : plus de mots, plus de pages.
+DEEP_WORDS = ['fontaine', 'hôtel', 'maison', 'halle', 'halles', 'marché', 'passage', 'quai', 'mur', 'fresque', 'colline',
+              'amphithéâtre', 'opéra', 'zoo', 'aquarium', 'planétarium', 'abbaye', 'chapelle', 'temple', 'synagogue', 'fort',
+              'porte', 'statue', 'monument', 'mémorial', 'cimetière', 'traboule', 'rue', 'île', 'barrage', 'serre', 'galerie',
+              'cour', 'ponts', 'thermes', 'aqueduc', 'bibliothèque', 'institut', 'quartier', 'montée', 'esplanade', 'grande']
+
+
+def candidates(center, radius_km, deep=False):
     """
     Articles Wikipédia (fr) autour du centre, les plus cités d'abord : 300 tous sujets, puis, mot par mot, les 50
     premiers dont le TITRE dit que c'est un lieu à voir (« musée », « pont »…).
@@ -417,13 +513,17 @@ def candidates(center, radius_km):
             if qid and qid not in found:
                 found[qid] = page
 
-    for offset in range(0, 300, 50):
+    for offset in range(0, 1500 if deep else 300, 50):
         pages = search_page(near, offset)
         keep(pages)
         if len(pages) < 50:
             break
-    for word in TITLE_WORDS['fr']:
-        keep(search_page(f'{near} intitle:{word}', 0))
+    for word in TITLE_WORDS['fr'] + (DEEP_WORDS if deep else []):
+        for offset in range(0, 150 if deep else 50, 50):
+            pages = search_page(f'{near} intitle:{word}', offset)
+            keep(pages)
+            if len(pages) < 50:
+                break
     return found
 
 
@@ -444,7 +544,7 @@ def inside(bounds, point):
 def build_city_fr(dest):
     """Relevé d'une ville avec Wikipédia en français seulement (peu de demandes : Wikipédia les limite)."""
     center, city_qid = city_center(dest['wiki'])
-    pages = candidates(center, dest['radiusKm'])
+    pages = candidates(center, dest['radiusKm'], bool(dest.get('deep')))
     pages.pop(city_qid, None)
     hand = hand_written(dest['key'])
     min_langs = dest.get('minLangs', MIN_LANGS)
@@ -464,7 +564,7 @@ def build_city_fr(dest):
             reason = f'type non retenu ({type_text[:60]})'
         elif not coords:
             reason = 'pas de coordonnées'
-        elif langs < min_langs:
+        elif langs < min_langs and qid not in KEEP_ANYWAY:
             reason = f'peu connu ({langs} langues)'
         if not reason:
             point = (round(coords['lat'], 5), round(coords['lon'], 5))
@@ -607,8 +707,63 @@ def city_words(dest):
     return frozenset().union(*(words(text) for text in [dest['name'], dest['wiki'], *dest['aliases']]))
 
 
+# Relu à la main : lieu à visiter que peu de langues de Wikipédia décrivent (relevé approfondi) : gardé malgré `minLangs`.
+KEEP_ANYWAY = {
+    'Q3330257',  # Musée Miniature et Cinéma (Lyon)
+    'Q3279836',  # Maison des Canuts (Lyon)
+    'Q36076778',  # Musée d'art religieux de Fourvière (Lyon)
+    'Q3259169',  # Longue Traboule (Lyon)
+    'Q3433528',  # Rives de Saône (Lyon)
+    'Q3390643',  # Place du Marché-Gayot (Strasbourg)
+    'Q3390305',  # Place de l'Homme-de-Fer (Strasbourg)
+    'Q16510049',  # Parc du Heyritz (Strasbourg)
+    'Q3390204',  # Place d'Austerlitz (Strasbourg)
+    'Q16670302',  # Place des Bateliers (Strasbourg)
+    'Q15712293',  # Place du Corbeau (Strasbourg)
+    'Q14627758',  # Enceinte de Strasbourg
+    'Q26904321',  # Cité-jardin Ungemach (Strasbourg)
+    'Q16303725',  # Musée Adolf-Michaelis (Strasbourg)
+    'Q3389724',  # Place Benjamin-Zix (Strasbourg)
+    'Q16964737',  # Passerelle de l'Abreuvoir (Strasbourg)
+    'Q3364199',  # Parc de la Citadelle (Strasbourg)
+    'Q14627731',  # Bains municipaux de Strasbourg
+}
+
 # Relu à la main : deux lieux bien distincts à moins de 60 m l'un de l'autre (fiche Wikidata de celui à garder).
 DISTINCT = {
+    'Q764519',  # Fourvière (Lyon)
+    'Q8291',  # Presqu'île (Lyon)
+    'Q10144',  # Fontaine Bartholdi (Lyon)
+    'Q3175',  # Odéon antique de Lyon
+    'Q9507',  # Passage Thiaffait (Lyon)
+    'Q3390431',  # Place de la République (Lyon)
+    'Q8419',  # Rue du Bœuf (Lyon)
+    'Q9485',  # Manécanterie (Lyon)
+    'Q3259169',  # Longue Traboule (Lyon)
+    'Q3330257',  # Musée Miniature et Cinéma (Lyon)
+    'Q36076778',  # Musée d'art religieux de Fourvière (Lyon)
+    'Q9478',  # La Part-Dieu, centre commercial (Lyon)
+    'Q2944976',  # Confluence, centre commercial (Lyon)
+    'Q847007',  # Musée de l'Œuvre Notre-Dame (Strasbourg)
+    'Q584771',  # Église du Temple-Neuf (Strasbourg)
+    'Q3390435',  # Place de la République (Strasbourg)
+    'Q21295403',  # Place Broglie (Strasbourg)
+    'Q3389724',  # Place Benjamin-Zix (Strasbourg)
+    'Q16303725',  # Musée Adolf-Michaelis (Strasbourg)
+    'Q625',  # Tour métallique de Fourvière (Lyon)
+    'Q8654',  # Temple du Change (Lyon)
+    'Q9516',  # Place Saint-Jean (Lyon)
+    'Q3126137',  # Halles de Lyon-Paul Bocuse
+    'Q28495272',  # Jardin des plantes de Lyon
+    'Q1561438',  # Palais Rohan (Strasbourg)
+    'Q1955722',  # Musée des Arts décoratifs de Strasbourg
+    'Q782003',  # Musée archéologique de Strasbourg
+    'Q663612',  # Opéra national du Rhin (Strasbourg)
+    'Q3162543',  # Jardin des Deux-Rives (Strasbourg)
+    'Q3391658',  # Planétarium de Strasbourg
+    'Q2212718',  # Église catholique Saint-Pierre-le-Jeune (Strasbourg)
+    'Q3390470',  # Place de la Cathédrale (Strasbourg)
+    'Q3390585',  # Place du Château (Strasbourg)
     'Q1586390',  # Musée de l'occupation de la Lettonie, à côté de la maison des Têtes noires (Riga)
     'Q2089605',  # Fortifications de Tallinn (le point de l'article tombe près de la cathédrale Sainte-Marie)
     'Q1581154',  # Musée national historique (Tirana) : doublon de Place Skanderbeg, à tort
@@ -720,7 +875,7 @@ def finish_city(dest, center, city_qid, hand, rows, rejected):
         if rejected_by_hand(row):
             rejected.append({'qid': row['qid'], 'name': row['name'], 'langs': row['langs'], 'why': f"relu à la main : {rejected_by_hand(row)}"})
             continue
-        if counts.get(row['kind'], 0) >= CAPS[row['kind']]:
+        if counts.get(row['kind'], 0) >= CAPS[row['kind']] * dest.get('capScale', 1):
             continue
         sub = next((name for name, keys in SUBS.items() if has_word(row['type'], keys)), None)
         if sub and counts.get(sub, 0) >= SUBCAPS[sub]:
@@ -759,7 +914,7 @@ def finish_city(dest, center, city_qid, hand, rows, rejected):
     rejected.sort(key=lambda item: -item['langs'])
     return {'key': dest['key'], 'name': dest['name'], 'aliases': dest['aliases'], 'tz': dest['tz'], 'center': center,
             'wikidata': city_qid, 'radiusKm': dest['radiusKm'], 'handWritten': len(hand), 'places': final,
-            'rejected': rejected[:80]}
+            'rejected': rejected[:400 if dest.get('deep') else 80]}
 
 
 def ts_string(text):
@@ -830,7 +985,8 @@ def main():
         if 'key' not in dest:
             continue
         releve = RELEVES / f"{dest['key']}.json"
-        if dest['batch'] in wanted or (not wanted and not releve.exists()):
+        only = os.environ.get('DEST_ONLY')  # DEST_ONLY=lyon,strasbourg : ne relève que ces villes
+        if (dest['key'] in only.split(',')) if only else (dest['batch'] in wanted or (not wanted and not releve.exists())):
             print(f"… {dest['name']}", flush=True)
             try:
                 city = build_city(dest)

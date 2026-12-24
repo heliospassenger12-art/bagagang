@@ -345,6 +345,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   photo = fichier Commons de la fiche Wikidata, lue en ligne avec son crédit. JAMAIS de prix, d'horaires, d'adresse
   ni de durée pour ces lieux (les sources ne les donnent pas) ; pas de restaurants. Les lieux écrits à la main passent
   d'abord, sans doublon. Un faux lieu se retire dans `REJECTED_NAMES` de `gen.py`, jamais dans le fichier généré.
+  Relevé approfondi d'une ville (`"deep": true`, `perCity`, `capScale`, `minLangs` dans `top100.json`, `DEST_ONLY=clé,clé`) :
+  Lyon et Strasbourg ; `KEEP_ANYWAY` garde un lieu relu à la main malgré `minLangs`.
 
 - **Parcs de loisirs** (`FUN_PARK_KINDS`, `FUN_PARK_THEMES` dans `src/domain/places.ts`) : genres `themePark`
   (parc d'attractions), `waterPark` (parc aquatique), `zoo`, `aquarium`, tous avec le goût `funParks` (« Parcs de

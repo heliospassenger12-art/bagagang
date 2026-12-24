@@ -1,6 +1,6 @@
 /**
  * FICHIER GÉNÉRÉ par `docs/destinations/events.py` depuis `events.json` — ne pas l'éditer à la main.
- * Rendez-vous éphémères : 68 fêtes, festivals et marchés dans 38 villes. Texte : début de l'article
+ * Rendez-vous éphémères : 92 fêtes, festivals et marchés dans 38 villes. Texte : début de l'article
  * Wikipédia (fr), CC BY-SA 4.0. Période : relevée dans le même article, citation vérifiée mot pour mot.
  */
 import type { SeasonalEvent } from '@/domain/seasonalEvents';
@@ -720,6 +720,68 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Lucca Comics and Games"
  },
  {
+  "id": "lyon-festival-cinema-telerama",
+  "city": "lyon",
+  "name": "Festival Cinéma Télérama",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 1
+   }
+  },
+  "description": "Le Festival Cinéma Télérama a été créé en 1998.",
+  "wikipedia": "Festival Cinéma Télérama"
+ },
+ {
+  "id": "lyon-festival-lumiere",
+  "city": "lyon",
+  "name": "Festival Lumière",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 10
+   }
+  },
+  "description": "Le Festival Lumière, également appelé Grand Lyon Film Festival, est un festival de cinéma organisé par l'Institut Lumière et la métropole de Lyon (anciennement le Grand Lyon). Il a lieu chaque année au mois d'octobre, depuis l'année de sa création en 2009.",
+  "wikipedia": "Festival Lumière"
+ },
+ {
+  "id": "lyon-foire-de-lyon",
+  "city": "lyon",
+  "name": "Foire de Lyon",
+  "kind": "market",
+  "themes": [
+   "shopping",
+   "markets"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 3
+   },
+   "until": {
+    "month": 3
+   }
+  },
+  "description": "La foire de Lyon ou foire internationale de Lyon est une manifestation annuelle se déroulant traditionnellement au mois de mars. Aujourd'hui, elle est une exposition commerciale sur l'univers de la maison et du shopping.",
+  "wikipedia": "Foire de Lyon"
+ },
+ {
   "id": "lyon-fete-de-la-musique",
   "city": "lyon",
   "name": "Fête de la musique",
@@ -760,6 +822,109 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Fête des Lumières (Lyon)"
  },
  {
+  "id": "lyon-hallucinations-collectives",
+  "city": "lyon",
+  "name": "Hallucinations collectives",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "easter",
+   "from": -6,
+   "until": 1
+  },
+  "description": "Le festival Hallucinations collectives, dont la première édition date de 2008, est un festival de cinéma français créé par l'association lyonnaise ZoneBis. Il se déroule chaque année lors de la semaine du week-end de Pâques au Comœdia à Lyon.",
+  "wikipedia": "Hallucinations collectives"
+ },
+ {
+  "id": "lyon-journees-europeennes-du-patrimoine",
+  "city": "lyon",
+  "name": "Journées européennes du patrimoine",
+  "kind": "celebration",
+  "themes": [
+   "monuments",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "mid"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Les Journées européennes du patrimoine (JEP) sont des manifestations nationales et internationales annuelles qui permettent au public la découverte de nombreux édifices et autres lieux qui ne sont souvent qu'exceptionnellement ouverts au public, ou de musées qui vont alors modifier leur offre…",
+  "wikipedia": "Journées européennes du patrimoine"
+ },
+ {
+  "id": "lyon-lyon-bd-festival",
+  "city": "lyon",
+  "name": "Lyon BD Festival",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Le Lyon BD Festival est un festival de bande dessinée créé à Lyon en 2006. Depuis 2008, le festival se tient chaque année durant deux jours en juin à l'Hôtel de Ville de Lyon.",
+  "wikipedia": "Lyon BD festival"
+ },
+ {
+  "id": "lyon-mois-des-fiertes",
+  "city": "lyon",
+  "name": "Mois des fiertés",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6
+   },
+   "until": {
+    "month": 6
+   }
+  },
+  "description": "Le mois des fiertés ou mois des fiertés LGBTQIA+, en français québécois mois de la Fierté, est une célébration internationale qui a lieu en juin de chaque année afin de rappeler le combat pour les droits LGBT+.",
+  "wikipedia": "Mois des fiertés"
+ },
+ {
+  "id": "lyon-nuit-europeenne-des-musees",
+  "city": "lyon",
+  "name": "Nuit européenne des musées",
+  "kind": "celebration",
+  "themes": [
+   "museums"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5,
+    "part": "mid"
+   },
+   "until": {
+    "month": 5,
+    "part": "mid"
+   }
+  },
+  "description": "La Nuit européenne des musées est l'ouverture exceptionnelle, simultanée et le plus souvent gratuite de musées européens durant une soirée afin d’inciter de nouveaux publics, notamment les familles, les jeunes et les plus défavorisés, à se rendre dans les musées.",
+  "wikipedia": "Nuit européenne des musées"
+ },
+ {
   "id": "lyon-nuits-de-fourviere",
   "city": "lyon",
   "name": "Nuits de Fourvière",
@@ -779,6 +944,89 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Les Nuits de Fourvière sont un festival culturel pluridisciplinaire (théâtre, musique, danse, cinéma, cirque) se déroulant chaque été (en juin, juillet et août) depuis 1946 au Théâtre antique de Fourvière (de 2 600 à 4 500 places), dans le 5e arrondissement de Lyon…",
   "wikipedia": "Nuits de Fourvière"
+ },
+ {
+  "id": "lyon-nuits-sonores",
+  "city": "lyon",
+  "name": "Nuits sonores",
+  "kind": "festival",
+  "themes": [
+   "nightlife",
+   "art"
+  ],
+  "window": {
+   "type": "easter",
+   "from": 39,
+   "until": 42
+  },
+  "description": "Nuits sonores est un festival annuel de musique électronique et musiques indépendantes se déroulant sur cinq jours à Lyon en France. Il est organisé par l'association Arty Farty depuis 2003.",
+  "wikipedia": "Nuits sonores"
+ },
+ {
+  "id": "lyon-saintelyon",
+  "city": "lyon",
+  "name": "SaintéLyon",
+  "kind": "sport",
+  "themes": [
+   "sport",
+   "fitness"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 12,
+    "part": "early"
+   },
+   "until": {
+    "month": 12,
+    "part": "early"
+   }
+  },
+  "description": "La SaintéLyon est un « running raid nocturne » entre les villes de Saint-Étienne et de Lyon. C'est une course à pied très populaire, en individuel ou en relais par équipes de 2, 3 ou 4 personnes. Il est également possible de la faire en randonnée.",
+  "wikipedia": "SaintéLyon",
+  "join": true
+ },
+ {
+  "id": "lyon-soldes-d-hiver",
+  "city": "lyon",
+  "name": "Soldes d'hiver",
+  "kind": "season",
+  "themes": [
+   "shopping"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 1
+   }
+  },
+  "description": "Les soldes sont une pratique commerciale consistant à vendre avec une réduction de prix des produits invendus et proposés à la vente depuis plus d'un mois, notamment dans le cas de vêtements.",
+  "wikipedia": "Soldes"
+ },
+ {
+  "id": "lyon-vogue-des-marrons-croix-rousse",
+  "city": "lyon",
+  "name": "Vogue des marrons (Croix-Rousse)",
+  "kind": "celebration",
+  "themes": [
+   "funParks",
+   "family",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 10
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Une vogue est l'appellation utilisée dans l'aire francoprovençale (correspondant en France à la majeure partie de la région Rhône-Alpes), dans le Velay et en Suisse dans le canton de Genève pour désigner les fêtes votives (ou fêtes patronales) annuelles de chaque commune.",
+  "wikipedia": "Vogue (fête)"
  },
  {
   "id": "madrid-fete-de-san-isidro",
@@ -1169,6 +1417,154 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   "wikipedia": "Palio de Sienne"
  },
  {
+  "id": "strasbourg-festival-augenblick",
+  "city": "strasbourg",
+  "name": "Festival Augenblick",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Le Festival Augenblick est un festival de cinéma français basé à Strasbourg, qui se déroule chaque année depuis 2005 dans la région Grand Est et présente des films en langue allemande.",
+  "wikipedia": "Festival Augenblick"
+ },
+ {
+  "id": "strasbourg-festival-cinema-telerama",
+  "city": "strasbourg",
+  "name": "Festival Cinéma Télérama",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 1
+   }
+  },
+  "description": "Le Festival Cinéma Télérama a été créé en 1998.",
+  "wikipedia": "Festival Cinéma Télérama"
+ },
+ {
+  "id": "strasbourg-festival-jazzdor",
+  "city": "strasbourg",
+  "name": "Festival Jazzdor",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "nightlife"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 11
+   },
+   "until": {
+    "month": 11
+   }
+  },
+  "description": "Jazzdor est une scène de musiques actuelles jazz. Elle est labellisée en janvier 2013 par le Ministère de la Culture. Dirigée jusqu'en septembre 2025 par Philippe Ochem, elle est aujourd'hui dirigée par Vincent Bessières.",
+  "wikipedia": "Jazzdor"
+ },
+ {
+  "id": "strasbourg-festival-musica",
+  "city": "strasbourg",
+  "name": "Festival Musica",
+  "kind": "festival",
+  "themes": [
+   "art",
+   "localCulture"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "late"
+   },
+   "until": {
+    "month": 12,
+    "part": "mid"
+   }
+  },
+  "description": "Musica (Festival international des musiques d'aujourd'hui) est un festival de musique contemporaine et de musique expérimentale organisé chaque automne depuis 1982 à Strasbourg, Bas-Rhin, à l'initiative de Maurice Fleuret et Jack Lang.",
+  "wikipedia": "Festival Musica"
+ },
+ {
+  "id": "strasbourg-festival-europeen-du-film-fantastique",
+  "city": "strasbourg",
+  "name": "Festival européen du film fantastique",
+  "kind": "festival",
+  "themes": [
+   "art"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 9
+   }
+  },
+  "description": "Le Festival européen du film fantastique de Strasbourg (FEFFS), dont la première édition date de 2008, est un événement annuel consacré au cinéma fantastique créé par l'association les Films du Spectre. Il se déroule chaque année au mois de septembre à Strasbourg dans plusieurs cinémas de la ville.",
+  "wikipedia": "Festival européen du film fantastique de Strasbourg"
+ },
+ {
+  "id": "strasbourg-foire-saint-jean",
+  "city": "strasbourg",
+  "name": "Foire Saint-Jean",
+  "kind": "celebration",
+  "themes": [
+   "funParks",
+   "family"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 6,
+    "part": "late"
+   },
+   "until": {
+    "month": 7,
+    "part": "mid"
+   }
+  },
+  "description": "La foire Saint-Jean est une fête foraine qui se déroule chaque année à Strasbourg depuis le XVe siècle et qui débute toujours le samedi de la Saint-Jean, entre la fin juin et la mi-juillet.",
+  "wikipedia": "Foire Saint-Jean"
+ },
+ {
+  "id": "strasbourg-foire-europeenne",
+  "city": "strasbourg",
+  "name": "Foire européenne",
+  "kind": "market",
+  "themes": [
+   "shopping",
+   "markets"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9
+   },
+   "until": {
+    "month": 9
+   }
+  },
+  "description": "La Foire européenne est une manifestation commerciale qui se tient chaque année en septembre au Parc des expositions de Strasbourg en France et qui offre aux visiteurs une grande variété de produits de consommation, ainsi que des animations tout au long de la journée.",
+  "wikipedia": "Foire européenne"
+ },
+ {
   "id": "strasbourg-fete-de-la-musique",
   "city": "strasbourg",
   "name": "Fête de la musique",
@@ -1184,6 +1580,49 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "La Fête de la musique a lieu à travers le monde le 21 juin (date qui coïncide le plus souvent avec le solstice d'été dans l'hémisphère nord et le jour le plus long), principalement le soir et la nuit jusqu'au lendemain matin.",
   "wikipedia": "Fête de la musique"
+ },
+ {
+  "id": "strasbourg-internationaux-de-strasbourg",
+  "city": "strasbourg",
+  "name": "Internationaux de Strasbourg",
+  "kind": "sport",
+  "themes": [
+   "sport"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5
+   },
+   "until": {
+    "month": 5
+   }
+  },
+  "description": "Les Internationaux de Strasbourg (Bas-Rhin, France) sont un tournoi de tennis féminin du circuit professionnel WTA, faisant partie des tournois WTA 500 depuis l'édition 2024, et précédemment des tournois WTA 250.",
+  "wikipedia": "Tournoi de tennis de Strasbourg"
+ },
+ {
+  "id": "strasbourg-journees-europeennes-du-patrimoine",
+  "city": "strasbourg",
+  "name": "Journées européennes du patrimoine",
+  "kind": "celebration",
+  "themes": [
+   "monuments",
+   "history"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 9,
+    "part": "mid"
+   },
+   "until": {
+    "month": 9,
+    "part": "mid"
+   }
+  },
+  "description": "Les Journées européennes du patrimoine (JEP) sont des manifestations nationales et internationales annuelles qui permettent au public la découverte de nombreux édifices et autres lieux qui ne sont souvent qu'exceptionnellement ouverts au public, ou de musées qui vont alors modifier leur offre…",
+  "wikipedia": "Journées européennes du patrimoine"
  },
  {
   "id": "strasbourg-marche-de-noel-christkindelsmarik",
@@ -1208,6 +1647,69 @@ export const SEASONAL_EVENTS: readonly SeasonalEvent[] = [
   },
   "description": "Le Christkindelsmärik, ou « marché de l’enfant Jésus », est le nom donné en dialecte alsacien au traditionnel marché de Noël qui se tient depuis 1570 à Strasbourg, en Alsace, et a été longtemps le seul en France. Il débute le premier samedi de l’Avent pour s’achever le 24 décembre au soir.",
   "wikipedia": "Christkindelsmärik"
+ },
+ {
+  "id": "strasbourg-nuit-europeenne-des-musees",
+  "city": "strasbourg",
+  "name": "Nuit européenne des musées",
+  "kind": "celebration",
+  "themes": [
+   "museums"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 5,
+    "part": "mid"
+   },
+   "until": {
+    "month": 5,
+    "part": "mid"
+   }
+  },
+  "description": "La Nuit européenne des musées est l'ouverture exceptionnelle, simultanée et le plus souvent gratuite de musées européens durant une soirée afin d’inciter de nouveaux publics, notamment les familles, les jeunes et les plus défavorisés, à se rendre dans les musées.",
+  "wikipedia": "Nuit européenne des musées"
+ },
+ {
+  "id": "strasbourg-soldes-d-hiver",
+  "city": "strasbourg",
+  "name": "Soldes d'hiver",
+  "kind": "season",
+  "themes": [
+   "shopping"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 1
+   },
+   "until": {
+    "month": 1
+   }
+  },
+  "description": "Les soldes sont une pratique commerciale consistant à vendre avec une réduction de prix des produits invendus et proposés à la vente depuis plus d'un mois, notamment dans le cas de vêtements.",
+  "wikipedia": "Soldes"
+ },
+ {
+  "id": "strasbourg-strasbourg-mon-amour",
+  "city": "strasbourg",
+  "name": "Strasbourg mon amour",
+  "kind": "celebration",
+  "themes": [
+   "localCulture",
+   "photo"
+  ],
+  "window": {
+   "type": "usual",
+   "from": {
+    "month": 2
+   },
+   "until": {
+    "month": 2
+   }
+  },
+  "description": "Strasbourg mon amour est un événement qui se déroule à Strasbourg chaque année depuis 2013. Pour fêter la Saint-Valentin et mettre l'amour à l'honneur, des événements sont organisés dans toute la ville durant une dizaine de jours au mois de février.",
+  "wikipedia": "Strasbourg mon amour"
  },
  {
   "id": "toulouse-fete-de-la-musique",
