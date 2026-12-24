@@ -4,14 +4,16 @@ import { Platform } from 'react-native';
 let decision: boolean | null = null;
 
 /**
- * `true` si l'animation d'ouverture doit se jouer : toujours sur téléphone.
- * Dans un navigateur (version de test), seulement si l'adresse contient `?launch=1` :
- * les parcours automatiques ne l'attendent pas, mais on peut toujours la regarder.
+ * `true` si l'ouverture doit se jouer : toujours sur téléphone, et à chaque ouverture du site.
+ * Sur le site, `?launch=0` la saute ; un navigateur piloté par un programme (parcours automatiques)
+ * ne la joue que si l'adresse contient `?launch=1`.
  */
 export function shouldPlayLaunch(): boolean {
   if (decision === null) {
-    const search = (globalThis as { location?: { search?: string } }).location?.search ?? '';
-    decision = Platform.OS !== 'web' || search.includes('launch=1');
+    const web = globalThis as { location?: { search?: string }; navigator?: { webdriver?: boolean } };
+    const search = web.location?.search ?? '';
+    if (Platform.OS !== 'web' || search.includes('launch=1')) decision = true;
+    else decision = !search.includes('launch=0') && web.navigator?.webdriver !== true;
   }
   return decision;
 }
