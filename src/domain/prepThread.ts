@@ -64,11 +64,10 @@ export interface PrepInput {
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
 const isTrip = (event: PlanEvent) => TRIP_TYPES.includes(event.type);
 
-/** Ce qu'il manque à un hébergement pour être complet. */
+/** Ce qu'il manque à un hébergement pour être complet : son adresse et son dernier jour (le point sur la carte n'est plus demandé, 24/12). */
 export function lodgingMissing(event: PlanEvent): LodgingPart[] {
   const parts: LodgingPart[] = [];
   if (event.location.trim() === '') parts.push('place');
-  if (typeof event.latitude !== 'number' || typeof event.longitude !== 'number') parts.push('point');
   if (!event.endsAt) parts.push('end');
   return parts;
 }
@@ -128,7 +127,7 @@ export function prepMissing(input: PrepInput): PrepMissing {
   if (counts.lodging === 0) {
     const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a).length - lodgingMissing(b).length)[0];
     if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best) };
-    else if (seen.hotelTickets.length > 0) missing.lodging = { eventId: null, parts: ['place', 'point'] };
+    else if (seen.hotelTickets.length > 0) missing.lodging = { eventId: null, parts: ['place'] };
   }
   const themes = (seen.mine?.themes.length ?? 0) + (input.eventTastes ?? 0);
   if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };

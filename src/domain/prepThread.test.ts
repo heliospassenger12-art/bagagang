@@ -65,17 +65,18 @@ describe('prepCounts : ce qui compte pour chaque étape', () => {
     expect(look(rows)).toMatchObject({ tickets: 'todo', program: 'done' });
   });
 
-  it('logement : complet avec un lieu, un point ET un dernier jour ; sinon commencé, et on sait ce qu’il manque', () => {
+  it('logement : complet avec un lieu ET un dernier jour (sans point sur la carte) ; sinon commencé, et on sait ce qu’il manque', () => {
     expect(prepCounts(input({ events: [stay()] }))).toEqual({ ...NONE, lodging: 1 });
-    // Le cas signalé par le propriétaire : une adresse écrite, aucun point sur la carte.
-    const noPoint = { events: [stay({ latitude: null, longitude: null })] };
-    expect(look(noPoint).lodging).toBe('started');
-    expect(prepMissing(input(noPoint)).lodging).toEqual({ eventId: 'essai-toit', parts: ['point'] });
-    expect(prepMissing(input({ events: [stay({ location: ' ', latitude: null, longitude: null, endsAt: null })] })).lodging?.parts).toEqual(['place', 'point', 'end']);
+    // Le point sur la carte n'est plus demandé (24/12) : une adresse écrite suffit.
+    expect(look({ events: [stay({ latitude: null, longitude: null })] }).lodging).toBe('done');
+    const noPlace = { events: [stay({ location: ' ' })] };
+    expect(look(noPlace).lodging).toBe('started');
+    expect(prepMissing(input(noPlace)).lodging).toEqual({ eventId: 'essai-toit', parts: ['place'] });
+    expect(prepMissing(input({ events: [stay({ location: ' ', latitude: null, longitude: null, endsAt: null })] })).lodging?.parts).toEqual(['place', 'end']);
     // Un bon d'hôtel seul ne dit pas où c'est.
     expect(look({ tickets: [ticket({ type: 'hotel' })] })).toMatchObject({ lodging: 'started', tickets: 'todo' });
     // On me renvoie vers MON hébergement, pas vers celui d'un autre.
-    const duo = { trip: { ...trip, memberIds: [ME, LEA] }, events: [stay({ id: 'essai-lea', ownerId: LEA, visibility: 'group', latitude: null, longitude: null }), stay({ location: '', latitude: null, longitude: null })] };
+    const duo = { trip: { ...trip, memberIds: [ME, LEA] }, events: [stay({ id: 'essai-lea', ownerId: LEA, visibility: 'group', location: '' }), stay({ location: '', latitude: null, longitude: null })] };
     expect(prepMissing(input(duo)).lodging?.eventId).toBe('essai-toit');
   });
 

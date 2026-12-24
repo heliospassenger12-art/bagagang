@@ -454,9 +454,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
   notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
 - **« Où dormez-vous ? »** (`StayHomeCard`, Explorer › Pratique) : tout le monde ne réserve pas (amis, famille). Sans
-  logement PLACÉ visible, la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `PlanEventForm stayMode`) : PAS de
-  type d'événement, mais la sorte de logement (proches, location, hôtel, chez moi, camping-car, tente, autre ; `STAY_KINDS`), qui
-  donne seulement le TITRE (aucune colonne en base) ; arrivée, départ, lieu, point ; tout le séjour, privé. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
+  logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
+  DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
+  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer ». Location : « Ajouter ma réservation »
+  (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
+  date demandée (tout le séjour) ; road trip : arrivée et départ. Étape privée. Le point GPS n'est plus demandé nulle part pour un
+  logement (ni ici, ni dans le fil : `lodgingMissing` = lieu et fin, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
+  ensuite sans attendre (`placeImportedEvent`) ; sur le site, pas de recherche d'adresse : sans point, « Sur place » part du centre. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
   recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
 - **Plans des lignes (mise à jour du 23/12)** : tous les réseaux fixes (métro, train léger, tram, funiculaire,
@@ -589,7 +593,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
   le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
-  TRANSPORT, ou un trajet avec sa référence. Logement : un lieu, un point sur la carte ET une date de fin. Envies : une envie à moi
+  TRANSPORT, ou un trajet avec sa référence. Logement : un lieu ET une date de fin (plus de point exigé, 24/12). Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
   (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous

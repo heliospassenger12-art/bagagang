@@ -3,10 +3,10 @@ import { useState } from 'react';
 
 import { useTripContext } from '@/data/hooks';
 import { TripUnavailable } from '@/features/trip';
-import { t } from '@/i18n';
 
 import { ExcursionForm } from './ExcursionForm';
 import { PlanEventForm } from './PlanEventForm';
+import { StayForm } from './StayForm';
 
 /**
  * Création d'un événement du planning (privé par défaut).
@@ -20,12 +20,5 @@ export default function NewPlanEventScreen() {
   const stay = (Array.isArray(params.stay) ? params.stay[0] : params.stay) === '1';
   if (!ctx) return <TripUnavailable />;
   if (asExcursion) return <ExcursionForm ctx={ctx} onOther={() => setAsExcursion(false)} />;
-  if (!stay) return <PlanEventForm ctx={ctx} />;
-  return (
-    <PlanEventForm
-      ctx={ctx}
-      stayMode
-      preset={{ type: 'lodging', title: t('stay.home.presetTitle'), day: ctx.trip.startDate, endDay: ctx.trip.endDate }}
-    />
-  );
+  return stay ? <StayForm ctx={ctx} /> : <PlanEventForm ctx={ctx} />;
 }

@@ -249,7 +249,8 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         <ArrivalCard key={me.id} tripId={tripId} event={event} />
 
         {/* --- Point GPS : aperçu, coordonnées, « Y aller » ---------------- */}
-        <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />
+        {/* Un logement sans point : on ne réclame pas de point GPS (l'adresse suffit, 24/12). */}
+        {event.type === 'lodging' && typeof event.latitude !== 'number' ? null : <PlacePreview ctx={ctx} event={event} mine={mine} ownerName={ownerName} />}
 
         {/* --- Où manger ensuite ? (activité placée sur la carte) ---------------- */}
         <NextMealCard key={me.id} ctx={ctx} event={event} />

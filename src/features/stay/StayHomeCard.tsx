@@ -18,7 +18,7 @@ export function StayHomeCard({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
   const events = useRows('planEvents', (event) => event.tripId === tripId && event.type === 'lodging', [tripId]);
   const placed = useMemo(
-    () => events.some((event) => canView(event, me.id, trip) && isValidLatitude(event.latitude) && isValidLongitude(event.longitude)),
+    () => events.some((event) => canView(event, me.id, trip) && (event.location.trim() !== '' || (isValidLatitude(event.latitude) && isValidLongitude(event.longitude)))),
     [events, me.id, trip],
   );
   if (placed) return null;
