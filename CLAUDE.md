@@ -673,6 +673,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'écran, l'adresse est cherchée par le téléphone (`placeImportedEvent`, comme « Placer sur la carte ») pour poser
   l'étape sur la carte ; introuvable ou sans réseau : rien ne change. Même import dans un voyage existant : carte
   « Importer une réservation » en tête de Billets (`saveImport`).
+  Écran de démarrage de l'app (`expo-splash-screen` dans `app.json`) : fond crème `#FEF3E7`, comme la vidéo (l'icône reste lagon).
   Ouverture (24/12) : VIDÉO de 3 s jouée en 2 s (`LaunchVideo`, `assets/videos/ouverture.mp4`, dessin animé fait par IA depuis l'illustration
   d'accueil, consignes dans `docs/kling-ouverture/`), muette, un toucher la passe ; « Réduire les animations », vidéo qui ne démarre pas en 3 s
   ou en erreur : l'animation dessinée (`LaunchAnimation`) reprend. Jamais plus de 6 s. Sur le site : seulement avec `?launch=1`.
