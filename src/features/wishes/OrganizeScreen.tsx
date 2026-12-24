@@ -32,7 +32,7 @@ import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
 import { planEventWhen } from '@/features/planning/excursionDisplay';
 import { capitalize, planEventPath } from '@/features/planning/planDisplay';
-import { TripUnavailable } from '@/features/trip';
+import { TripUnavailable, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
 import { haptics } from '@/services/haptics';
@@ -122,6 +122,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
   // Road trip : météo et événements de l'étape regardée.
   const focus = useFocusDestination(trip);
+  const fromThread = usePrepReturn()?.step === 'program';
+  const goNext = useNextPrepStep(ctx, 'program');
   const { spacing } = useTheme();
   const toast = useToast();
   const { profiles, places, center } = useDiscoverData(ctx);
@@ -346,7 +348,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       await addDraftToPlanning(tripId, items, forGroup ? GROUP : PRIVATE, me.id);
       haptics.success();
       toast.show(tn('wishes.organizeScreen.addedToast', items.length), { tone: 'success' });
-      router.dismissTo(`/trip/${tripId}/planning`);
+      // Venu du fil « Préparer le voyage » : l'étape est faite, on enchaîne (après la dernière : la page du voyage).
+      if (fromThread) goNext();
+      else router.dismissTo(`/trip/${tripId}/planning`);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {

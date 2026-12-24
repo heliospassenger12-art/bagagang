@@ -10,7 +10,7 @@ import type { RankedPlace } from '@/domain/places';
 import { tripDurationDays } from '@/domain/dates';
 import { mustQuota, mustsLeft, swipeCenter, swipeDeck, swipeKey, swipePool, type SwipeAction } from '@/domain/swipe';
 import { eventPlaceKinds, featuredThemes, FEW_IDEAS, fittingEvents, fittingThemes, isWildStyle, tripStyle } from '@/domain/themeGroups';
-import { TripUnavailable } from '@/features/trip';
+import { PrepNextButton, TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } from '@/services/discover';
 import { useEventTastes } from '@/services/eventTastes';
@@ -193,11 +193,14 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
       subtitle={current ? t('discover.swipe.progress', { current: index + 1, total: deck.length }) : undefined}
       back
       right={
+        <>
+        <PrepNextButton />
         <InfoButton
           title={t('discover.swipe.title')}
           lines={[t('discover.swipe.helpLike'), tn('discover.swipe.helpMust', mustQuota(tripDays)), t('discover.swipe.helpMaybe'), t('discover.swipe.helpSkip'), t('discover.swipe.privacy')]}
           testID="swipe-info"
         />
+        </>
       }
     />
   );

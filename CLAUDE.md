@@ -598,7 +598,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :
   retenu en mémoire seulement) : elle passe DIRECTEMENT à l'étape suivante qui reste à faire (`useNextPrepStep` ; après la dernière, la page
-  du voyage) ; cachée sur les onglets et les formulaires « Nouveau… » ; « Où dormez-vous ? » enchaîne de lui-même après « Enregistrer ».
+  du voyage) ; cachée sur les onglets et sur les écrans qui ont déjà leur bouton (`OWN_BUTTON` : formulaires « Nouveau… », thèmes, proposition de séjour) ;
+  « Où dormez-vous ? » et « Ajouter au programme » enchaînent d'eux-mêmes ; dans « Ça vous tente ? » la coche est dans l'en-tête (`PrepNextButton`).
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
   (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
   tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire

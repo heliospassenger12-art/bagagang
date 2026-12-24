@@ -13,6 +13,12 @@ import { usePrepProgress } from './usePrepProgress';
 /** Au-dessus des boutons de bas d'écran (« + », « Enregistrer »). */
 const ABOVE_FOOTER = 84;
 
+/**
+ * Écrans qui ont déjà leur bouton en bas : les formulaires « Nouveau… », les thèmes (« Voir les idées »), « Ça vous tente ? »
+ * (la coche y est dans l'en-tête, `PrepNextButton`) et la proposition de séjour (« Ajouter au programme » enchaîne).
+ */
+const OWN_BUTTON = /\/new$|\/discover\/interests$|\/discover\/swipe$|\/wishes\/organize$/;
+
 /** L'étape suivante du fil qui reste à faire (ni faite ni passée), dans l'ordre du fil ; `null` après la dernière. */
 export function useNextPrepStep(ctx: TripContext, from: PrepStep) {
   const { progress, missing } = usePrepProgress(ctx);
@@ -66,6 +72,6 @@ export function PrepReturnFab() {
     else if (left.current === from) setPrepReturn(null);
   }, [from, onTabs, pathname]);
 
-  if (!from || !ctx || ctx.tripId !== from.tripId || onTabs || /\/new$/.test(pathname)) return null;
+  if (!from || !ctx || ctx.tripId !== from.tripId || onTabs || OWN_BUTTON.test(pathname)) return null;
   return <NextFab ctx={ctx} from={from.step} />;
 }
