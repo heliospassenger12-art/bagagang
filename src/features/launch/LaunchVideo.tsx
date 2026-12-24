@@ -15,9 +15,9 @@ const SOURCE = require('@/assets/videos/ouverture.mp4') as number;
 /** 3 s de vidéo jouées en 2 s. */
 const RATE = 1.5;
 /** La vidéo n'a pas démarré à temps : on passe à l'animation dessinée. */
-const START_LIMIT = 1500;
+const START_LIMIT = 3000;
 /** Quoi qu'il arrive, l'ouverture ne retient jamais l'app plus longtemps. */
-const HARD_LIMIT = 4000;
+const HARD_LIMIT = 6000;
 const EXIT_MS = 260;
 
 export interface LaunchVideoProps {
