@@ -12,7 +12,7 @@ import { useSession } from '@/data/session';
 import { AppLockGate } from '@/features/common/AppLockGate';
 import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
-import { LaunchAnimation } from '@/features/launch/LaunchAnimation';
+import { LaunchVideo } from '@/features/launch/LaunchVideo';
 import { shouldPlayLaunch } from '@/features/launch/shouldPlayLaunch';
 import { StartVeil } from '@/features/start/StartVeil';
 import { AppThemeProvider, navigationTheme, ToastProvider, useTheme } from '@/ui';
@@ -82,7 +82,7 @@ function RootNavigator() {
           <Stack.Screen name="dev/ui" />
         </Stack>
         <StartVeil />
-        {launching ? <LaunchAnimation onDone={() => setLaunching(false)} /> : null}
+        {launching ? <LaunchVideo onDone={() => setLaunching(false)} /> : null}
         {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
         <AppLockGate />
       </ToastProvider>
