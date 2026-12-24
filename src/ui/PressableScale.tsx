@@ -6,7 +6,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
 import { haptics, type HapticKind } from '@/services/haptics';
 
@@ -49,7 +49,8 @@ export function PressableScale({
     onPressIn?.(event);
   };
   const handlePressOut = (event: GestureResponderEvent) => {
-    scale.set(withTiming(1, { duration: motion.base, easing: motion.easeOut }));
+    // Au relâcher : un petit rebond (l'élément dépasse à peine sa taille puis se pose).
+    scale.set(withSpring(1, { damping: 11, stiffness: 320, mass: 0.6 }));
     onPressOut?.(event);
   };
   const handlePress = (event: GestureResponderEvent) => {

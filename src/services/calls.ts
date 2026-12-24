@@ -28,6 +28,7 @@ import {
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
+import { sounds } from './sounds';
 
 export type CallMethod = 'facetime-video' | 'facetime-audio' | 'phone' | 'whatsapp' | 'sms';
 
@@ -146,5 +147,6 @@ export async function callTraveler(targetId: ID, method: CallMethod, actorId: ID
     throw new ServiceError('forbidden', 'no trip in common');
   }
   if (!isStoredPhone(target.phone)) throw new ServiceError('invalid', 'no phone number');
+  sounds.play('call');
   return STARTERS[method](target.phone);
 }

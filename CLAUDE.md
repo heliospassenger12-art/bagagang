@@ -17,6 +17,9 @@ perdre les voyages déjà enregistrés sur le téléphone.
 ## Stack
 
 - **Expo SDK 58** (React Native 0.88, React 19, TypeScript strict), **Expo Router** (routes dans `src/app/`).
+- **Sons et vibrations** : tout passe par `services/haptics.ts` (vibration + son assorti) et `services/sounds.ts`. Les sons sont
+  fabriqués par `scripts/sons/fabriquer.py` (un instrument, un motif « Ba-ga-Gang » décliné ; rien ne vient d'ailleurs), jamais
+  ajoutés à la main ; réglages `session.sounds` / `session.vibrations` ; ils suivent le bouton silencieux de l'iPhone.
 - Testée dans **Expo Go** : n'utiliser QUE des modules inclus dans Expo Go (liste = `node_modules/expo/bundledNativeModules.json`).
   Tout module natif hors de cette liste est interdit tant qu'on n'a pas de « development build ».
 - État local : **Zustand** enregistré dans AsyncStorage. Backend prévu : **Supabase** (Postgres + RLS + Realtime + Storage), voir `supabase/schema.sql`.

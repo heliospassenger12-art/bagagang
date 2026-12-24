@@ -18,6 +18,13 @@ export const settings = {
     unlockPrompt: 'Ouvrir BagaGang',
     unlock: 'Déverrouiller',
   },
+  feel: {
+    section: 'Sons et vibrations',
+    sounds: 'Sons BagaGang',
+    soundsHint: 'Toucher, message reçu, étape validée. Coupés en mode silencieux.',
+    vibrations: 'Petites vibrations',
+    vibrationsHint: 'Sur iPhone, sous le doigt.',
+  },
   demo: {
     section: 'Démonstration',
     simulateReplies: 'Réponses simulées dans le chat',

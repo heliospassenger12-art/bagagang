@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { brand } from '@/ui/brand';
+import { sounds } from '@/services/sounds';
 
 import { LaunchAnimation } from './LaunchAnimation';
 
@@ -47,6 +48,7 @@ function Video({ onDone, onFail }: LaunchVideoProps & { onFail: () => void }) {
   }, [onDone, opacity]);
 
   useEventListener(player, 'playingChange', ({ isPlaying }) => {
+    if (isPlaying && !started.current) sounds.play('bagagang'); // la signature sonore, avec les valises
     if (isPlaying) started.current = true;
   });
   useEventListener(player, 'playToEnd', finish);

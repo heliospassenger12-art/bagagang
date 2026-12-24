@@ -1,5 +1,6 @@
 /**
- * Retour haptique (petites vibrations de l'iPhone).
+ * Retour sous le doigt : petites vibrations de l'iPhone ET son BagaGang assorti (`sounds`).
+ * Chacun a son réglage (`session.vibrations`, `session.sounds`).
  *
  * Toute l'app passe par ce fichier : sur le web il n'y a pas de moteur de
  * vibration, donc chaque fonction ne fait rien, et aucune ne peut faire
@@ -8,8 +9,12 @@
 import * as Haptics from 'expo-haptics';
 import { Platform } from 'react-native';
 
+import { session } from '@/data/session';
+
+import { sounds } from './sounds';
+
 function run(effect: () => Promise<void>): void {
-  if (Platform.OS === 'web') return;
+  if (Platform.OS === 'web' || session.get().vibrations === false) return;
   try {
     // La promesse est volontairement ignorée : une vibration ratée n'est jamais grave.
     effect().catch(() => undefined);
@@ -21,18 +26,22 @@ function run(effect: () => Promise<void>): void {
 export const haptics = {
   /** Petit « tic » : changement d'onglet, de segment, d'option. */
   selection(): void {
+    sounds.play('tick');
     run(() => Haptics.selectionAsync());
   },
   /** Impact léger : un réglage vient de changer, une case est décochée. */
   light(): void {
+    sounds.play('tap');
     run(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
   },
   /** Impact moyen : action importante (suppression confirmée, envoi). */
   medium(): void {
+    sounds.play('tap');
     run(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium));
   },
   /** Réussite : case cochée, élément enregistré. */
   success(): void {
+    sounds.play('done');
     run(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
   },
   /** Attention : action à confirmer. */
@@ -41,6 +50,7 @@ export const haptics = {
   },
   /** Échec d'une action. */
   error(): void {
+    sounds.play('oops');
     run(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error));
   },
 };

@@ -33,6 +33,10 @@ export interface SessionState {
   hideDoneByChecklist: Record<ID, boolean>;
   /** Les faux voyageurs répondent dans le chat (démonstration). */
   simulateReplies: boolean;
+  /** Sons de l'app (toucher, message, étape validée). Activés par défaut. */
+  sounds: boolean;
+  /** Petites vibrations de l'iPhone. Activées par défaut. */
+  vibrations: boolean;
   /** Démonstration de l'envoi différé : les messages restent « en attente » tant que c'est activé. */
   simulateOffline: boolean;
   /** « Découvrir » : rayon des suggestions autour d'un lieu, en km (3 par défaut). */
@@ -106,6 +110,8 @@ const initialState: SessionState = {
   themePreference: 'system',
   hideDoneByChecklist: {},
   simulateReplies: true,
+  sounds: true,
+  vibrations: true,
   simulateOffline: false,
   discoverRadiusKm: 3,
   capcutSelectionByMontage: {},

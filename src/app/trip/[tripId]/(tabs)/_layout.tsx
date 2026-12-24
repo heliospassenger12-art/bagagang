@@ -2,7 +2,7 @@ import { Tabs } from "expo-router/js-tabs";
 import type { ColorValue } from "react-native";
 
 import { TripIdProvider, useTripIdParam } from "@/data/hooks";
-import { useUnreadCount } from "@/features/chat/useUnreadCount";
+import { useMessageSound, useUnreadCount } from "@/features/chat/useUnreadCount";
 import { t } from "@/i18n";
 import { hairline, Icon, useSafeInsets, useTheme, type IconName } from "@/ui";
 
@@ -39,6 +39,7 @@ export default function TripTabsLayout() {
 
   // Pastille de messages non lus sur l'onglet Groupe.
   const unread = useUnreadCount(tripId);
+  useMessageSound(unread);
 
   return (
     // Un onglet ouvert depuis la barre ne reçoit pas le `tripId` du routeur : on le lui transmet ici.

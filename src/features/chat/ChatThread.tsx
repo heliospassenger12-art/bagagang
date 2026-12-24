@@ -21,6 +21,7 @@ import {
   toggleMessageReaction,
 } from '@/services/chat';
 import { haptics } from '@/services/haptics';
+import { sounds } from '@/services/sounds';
 import { blockUser, canReportInTrip, REPORT_REASONS, reportMessage, unblockUser, type ReportReason } from '@/services/moderation';
 import { captureWithCamera, deleteImportedMedia, pickFromLibrary } from '@/services/media';
 import {
@@ -149,6 +150,7 @@ export function ChatThread({ tripId, trip, me, members, usersById }: TripContext
     // On vide le champ tout de suite (le message apparaît aussitôt « en attente ») ; on le rend en cas d'échec.
     setDraft('');
     setReplyToId(null);
+    sounds.play('send');
     haptics.light();
     try {
       await sendTextMessage(tripId, me.id, text, { replyToId: replyId });

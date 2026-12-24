@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay
 import type { PrepCounts, PrepMoment, PrepProgress, PrepStep } from '@/domain/prepThread';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { sounds } from '@/services/sounds';
 import { brand, BrandTitle, Button, motion, PressableScale, Text, useSafeInsets, useTheme } from '@/ui';
 
 import { joinSteps } from './prepDisplay';
@@ -50,7 +51,11 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext, onInvi
   useEffect(() => {
     if (moving) appear.set(withDelay(STICKER_LANDS_AT - 240, withTiming(1, { duration: motion.slow, easing: motion.easeOut })));
     if (fresh.length === 0) return;
-    const timer = setTimeout(() => haptics.success(), moving ? STICKER_LANDS_AT : 0);
+    const timer = setTimeout(() => {
+      // Le motif entier, « Ba-ga-Gang » : une étape du voyage est faite.
+      sounds.play('bagagang');
+      haptics.success();
+    }, moving ? STICKER_LANDS_AT : 0);
     return () => clearTimeout(timer);
   }, [appear, fresh, moving]);
   const phraseStyle = useAnimatedStyle(() => ({ opacity: appear.get(), transform: [{ translateY: (1 - appear.get()) * 12 }] }));

@@ -15,6 +15,7 @@ import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
 import { haptics } from '@/services/haptics';
 import { resetApp, resetToDeviceUser } from '@/services/users';
+import { sounds } from '@/services/sounds';
 import {
   Avatar,
   Card,
@@ -48,6 +49,8 @@ export function SettingsScreen() {
   const toast = useToast();
   const themePreference = useSession((state) => state.themePreference);
   const simulateReplies = useSession((state) => state.simulateReplies);
+  const soundsOn = useSession((state) => state.sounds !== false);
+  const vibrationsOn = useSession((state) => state.vibrations !== false);
   const deviceUserId = useSession((state) => state.deviceUserId);
   const impersonating = useIsImpersonating();
   const me = useCurrentUser();
@@ -112,6 +115,30 @@ export function SettingsScreen() {
             {t('settings.theme.hint')}
           </Text>
         </View>
+      </Card>
+
+      <SectionHeader title={t('settings.feel.section')} />
+      <Card padding="none">
+        <SwitchRow
+          label={t('settings.feel.sounds')}
+          description={t('settings.feel.soundsHint')}
+          value={soundsOn}
+          onValueChange={(value) => {
+            session.set({ sounds: value });
+            if (value) sounds.play('bagagang');
+          }}
+          icon="musical-notes-outline"
+          testID="settings-sounds"
+        />
+        <Divider inset={spacing.lg} />
+        <SwitchRow
+          label={t('settings.feel.vibrations')}
+          description={t('settings.feel.vibrationsHint')}
+          value={vibrationsOn}
+          onValueChange={(value) => session.set({ vibrations: value })}
+          icon="phone-portrait-outline"
+          testID="settings-vibrations"
+        />
       </Card>
 
       {me ? (
