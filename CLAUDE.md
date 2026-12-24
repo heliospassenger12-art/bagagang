@@ -364,6 +364,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   univers connu (`THEMED_BRANDS`, mots entiers) : la liste ne fait que TRIER ce qu'OpenStreetMap contient.
   Aucune enseigne ne paie pour apparaître (dit dans `/suggestions`).
 
+- **« Plats typiques »** (24/12) : un restaurant d'OpenStreetMap n'a le goût `localFood` que si son étiquette `cuisine` dit
+  la cuisine du coin (`isRegionalCuisine`, `REGIONAL_CUISINES` : regional, local, une région nommée ; « french » ou « italian »
+  ne suffisent pas ; jamais d'après le nom). Les autres restaurants n'ont aucun goût et restent sous « Tous ». Le catalogue du
+  séjour les demande À PART (`regionalFood`, 80 au plus) pour qu'ils ne cèdent pas leur place. Limite : à l'étranger, une
+  trattoria étiquetée « italian » n'y entre pas.
+
 - **Thèmes rangés et adaptés au voyage** (23/12) : `src/domain/themeGroups.ts` range les goûts en sept catégories
   repliables (`ThemePicker`) et met devant celles du style du voyage (`tripStyle`, déduit du type et du nom ; « Pour votre
   bivouac », bouton « Changer ») ; les autres sous « Autres envies ». Rien n'est coché d'avance. En pleine nature (`isWildStyle` : rando, bivouac), AUCUNE
@@ -448,8 +454,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   écrits. « Pharmacie de garde » = recherche web neutre (l'app ne connaît pas les gardes). Ce n'est PAS une
   notification : une alerte à l'approche demanderait la position en arrière-plan (hors Expo Go).
 - **« Où dormez-vous ? »** (`StayHomeCard`, Explorer › Pratique) : tout le monde ne réserve pas (amis, famille). Sans
-  logement PLACÉ visible, la carte ouvre « Nouvel événement » prérempli (`/planning/new?stay=1` : Hébergement,
-  « Chez des proches », tout le séjour, privé). Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
+  logement PLACÉ visible, la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `PlanEventForm stayMode`) : PAS de
+  type d'événement, mais la sorte de logement (proches, location, hôtel, chez moi, camping-car, tente, autre ; `STAY_KINDS`), qui
+  donne seulement le TITRE (aucune colonne en base) ; arrivée, départ, lieu, point ; tout le séjour, privé. Ce logement sert ensuite à « Sur place » (15 km), aux transports et à
   « Je suis arrivé ». L'adresse exacte ne part jamais : dans un navigateur, on place le point sur la carte (pas de
   recherche d'adresse en ligne tant que la propriétaire n'a pas choisi un service).
 - **Plans des lignes (mise à jour du 23/12)** : tous les réseaux fixes (métro, train léger, tram, funiculaire,

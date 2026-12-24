@@ -721,6 +721,22 @@ export function buildOverpassQuery(center: GeoPoint, radiusKm: number, limit = 1
 }
 
 /**
+ * Cuisine « du coin », d'après l'étiquette `cuisine` d'OpenStreetMap seulement (jamais d'après le nom) : `regional`,
+ * `local`, ou une cuisine de région nommée. « french », « italian »… ne suffisent pas : trop larges.
+ */
+const REGIONAL_CUISINES = ['regional', 'local', 'traditional', 'lyonnaise', 'bouchon', 'alsatian', 'tarte_flambee', 'flammkuchen', 'savoyard', 'breton', 'basque', 'provencal', 'corsican', 'auvergnat', 'occitan', 'bavarian', 'swabian', 'tuscan', 'sicilian', 'neapolitan', 'andalusian', 'galician', 'catalan'] as const;
+/** Pour la demande Overpass : restaurants à la cuisine du coin. */
+export const REGIONAL_FOOD_FILTER = `["amenity"="restaurant"]["cuisine"~"(^|;) *(${REGIONAL_CUISINES.join('|')}) *(;|$)"]`;
+
+export function isRegionalCuisine(cuisine: string | undefined): boolean {
+  if (!cuisine) return false;
+  return cuisine
+    .toLowerCase()
+    .split(';')
+    .some((one) => (REGIONAL_CUISINES as readonly string[]).includes(one.trim()));
+}
+
+/**
  * Familles de lieux du « catalogue du séjour » (`src/domain/tripCatalog.ts`) : les mêmes étiquettes
  * que les recherches à la main, rangées par famille pour que chacune ait sa place dans la réponse.
  * Mémoriaux et lieux de culte : seulement ceux qui ont une fiche Wikidata (sinon chaque plaque et
@@ -745,6 +761,7 @@ export const CATALOG_FILTERS = {
   ],
   funParks: ['["tourism"~"^(theme_park|zoo|aquarium)$"]', '["leisure"="water_park"]'],
   food: ['["amenity"~"^(restaurant|cafe|bar|pub|ice_cream|fast_food)$"]'],
+  regionalFood: [REGIONAL_FOOD_FILTER],
   gyms: ['["leisure"="fitness_centre"]'],
   leisure: [
     `["leisure"~"^(${Object.keys(LEISURE_TAGS)
@@ -932,9 +949,9 @@ function osmKind(tags: Record<string, string>): { kind: PlaceKind; themes: Inter
   const fun = leisureKind(tags);
   if (fun) return { kind: fun, themes: [...LEISURE_THEMES[fun]] };
   if (amenity === 'restaurant') {
-    return cuisine && /pizza/.test(cuisine)
-      ? { kind: 'pizzeria', themes: ['localFood'] }
-      : { kind: 'restaurant', themes: ['localFood'] };
+    // « Plats typiques » = cuisine du coin écrite dans OpenStreetMap ; les autres restaurants n'ont pas de goût (visibles sous « Tous »).
+    const themes: InterestTheme[] = isRegionalCuisine(cuisine) ? ['localFood'] : [];
+    return cuisine && /pizza/.test(cuisine) ? { kind: 'pizzeria', themes } : { kind: 'restaurant', themes };
   }
   if (amenity === 'fast_food') return { kind: 'streetFood', themes: ['streetFood'] };
   if (amenity === 'ice_cream') return { kind: 'gelateria', themes: ['streetFood', 'cafes'] };

@@ -27,7 +27,7 @@ import { haptics } from '@/services/haptics';
 import { reverseGeocode } from '@/services/places';
 import { createPlanEvent, updatePlanEvent } from '@/services/planning';
 import { setPlanEventAttendance } from '@/services/planningGroups';
-import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
+import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
 import { ExcursionForm } from './ExcursionForm';
@@ -50,6 +50,8 @@ export interface PlanEventFormProps {
   preset?: PlanEventPreset;
   /** D'où vient la création : `itinerary` adapte les titres et ramène à l'itinéraire une fois l'étape créée. */
   origin?: 'planning' | 'itinerary';
+  /** « Où dormez-vous ? » : pas de type d'événement, on choisit seulement la sorte de logement. */
+  stayMode?: boolean;
 }
 
 export interface PlanEventPreset {
@@ -63,6 +65,19 @@ export interface PlanEventPreset {
   /** Dernier jour proposé (un logement dure tout le séjour). */
   endDay?: ISODate | null;
 }
+
+/** Sortes de logement de « Où dormez-vous ? ». Rien n'est enregistré à part : la sorte choisie donne le TITRE. */
+const STAY_KINDS = ['friends', 'rental', 'hotel', 'home', 'camper', 'tent', 'other'] as const;
+type StayKind = (typeof STAY_KINDS)[number];
+const STAY_ICONS: Record<StayKind, IconName> = {
+  friends: 'people-outline',
+  rental: 'key-outline',
+  hotel: 'bed-outline',
+  home: 'home-outline',
+  camper: 'car-outline',
+  tent: 'bonfire-outline',
+  other: 'ellipsis-horizontal',
+};
 
 /** Fin proposée : le jour demandé, en fin de matinée. */
 function presetEnd(day?: ISODate | null): Date | null {
@@ -81,7 +96,7 @@ function presetEnd(day?: ISODate | null): Date | null {
  * (`pickerDateToUtc`) avec le fuseau choisi juste en dessous.
  * Un nouvel événement est PRIVÉ par défaut.
  */
-export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' }: PlanEventFormProps) {
+export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning', stayMode = false }: PlanEventFormProps) {
   const { tripId, trip, me, members, usersById } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
@@ -93,6 +108,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const [type, setType] = useState<PlanEventType>(initialType);
   const [title, setTitle] = useState(event?.title ?? preset?.title ?? '');
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
+  const [stayKind, setStayKind] = useState<StayKind>('friends');
   const [startTz, setStartTz] = useState<TimeZone>(event?.startTimezone ?? trip.timezone);
   const myProgram = useMyProgram(ctx);
   const [start, setStart] = useState<Date | null>(() =>
@@ -277,7 +293,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
   const endField = (
     <View style={{ gap: spacing.md }}>
       <DateField
-        label={stay ? t('planning.form.stayEndLabel') : t('planning.form.endLabel')}
+        label={stayMode ? t('stay.home.departure') : stay ? t('planning.form.stayEndLabel') : t('planning.form.endLabel')}
         mode="datetime"
         value={end}
         onChange={(date) => {
@@ -288,7 +304,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
         error={endError}
         testID="plan-form-end"
       />
-      {end ? (
+      {end && !stayMode ? (
         <>
           <TimeZoneField
             label={t('planning.form.endZoneLabel')}
@@ -349,7 +365,9 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       header={
         <ScreenHeader
           title={
-            editing
+            stayMode
+              ? t('stay.home.title')
+              : editing
               ? t('planning.form.editTitle')
               : fromItinerary
                 ? t('itinerary.add.formTitle')
@@ -360,7 +378,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       }
       footer={
         <Button
-          title={editing ? t('planning.form.save') : fromItinerary ? t('itinerary.add.submit') : t('planning.form.create')}
+          title={stayMode || editing ? t('planning.form.save') : fromItinerary ? t('itinerary.add.submit') : t('planning.form.create')}
           onPress={submit}
           loading={saving}
           fullWidth
@@ -370,36 +388,57 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
       }
       testID="plan-form-screen">
       <View style={{ gap: spacing.xl, paddingTop: spacing.sm }}>
-        <View style={{ gap: spacing.sm }}>
-          <Text variant="subhead" weight="medium" tone="secondary">
-            {t('planning.form.typeLabel')}
-          </Text>
+        {stayMode ? (
           <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
-            {PLAN_TYPES.map((option) => (
+            {STAY_KINDS.map((kind) => (
               <Chip
-                key={option}
-                label={planTypeLabel(option)}
-                icon={PLAN_TYPE_ICONS[option]}
-                selected={option === type}
-                onPress={() => chooseType(option)}
-                testID={`plan-form-type-${option}`}
+                key={kind}
+                label={t(`stay.home.kinds.${kind}`)}
+                icon={STAY_ICONS[kind]}
+                selected={kind === stayKind}
+                onPress={() => {
+                  haptics.selection();
+                  setStayKind(kind);
+                  setTitle(kind === 'other' ? '' : t(`stay.home.kinds.${kind}`));
+                  setTitleError(undefined);
+                }}
+                testID={`stay-kind-${kind}`}
               />
             ))}
-            <Chip
-              label={t('planning.excursion.label')}
-              icon="compass-outline"
-              onPress={() => {
-                haptics.selection();
-                setExcursion(true);
-              }}
-              testID="plan-form-type-excursion"
-            />
           </View>
-        </View>
+        ) : (
+          <View style={{ gap: spacing.sm }}>
+            <Text variant="subhead" weight="medium" tone="secondary">
+              {t('planning.form.typeLabel')}
+            </Text>
+            <View style={[styles.chips, { gap: spacing.sm }]} accessibilityRole="radiogroup">
+              {PLAN_TYPES.map((option) => (
+                <Chip
+                  key={option}
+                  label={planTypeLabel(option)}
+                  icon={PLAN_TYPE_ICONS[option]}
+                  selected={option === type}
+                  onPress={() => chooseType(option)}
+                  testID={`plan-form-type-${option}`}
+                />
+              ))}
+              <Chip
+                label={t('planning.excursion.label')}
+                icon="compass-outline"
+                onPress={() => {
+                  haptics.selection();
+                  setExcursion(true);
+                }}
+                testID="plan-form-type-excursion"
+              />
+            </View>
+          </View>
+        )}
 
+        {stayMode && stayKind !== 'other' ? null : (
         <TextField
-          label={t('planning.form.titleLabel')}
-          placeholder={t('planning.form.titlePlaceholder')}
+          label={stayMode ? t('stay.home.otherLabel') : t('planning.form.titleLabel')}
+          placeholder={stayMode ? t('stay.home.otherPlaceholder') : t('planning.form.titlePlaceholder')}
           value={title}
           onChangeText={(text) => {
             setTitle(text);
@@ -410,9 +449,10 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           returnKeyType="done"
           testID="plan-form-title"
         />
+        )}
 
         <DateField
-          label={t('planning.form.startLabel')}
+          label={stayMode ? t('stay.home.arrival') : t('planning.form.startLabel')}
           mode="datetime"
           value={start}
           onChange={(date) => {

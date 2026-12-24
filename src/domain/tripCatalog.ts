@@ -87,7 +87,11 @@ export function catalogBlocks(job: CatalogJob, round: number, found: readonly Pl
     }
     case 'eat':
       if (round >= EAT_RINGS_KM.length || (round >= 2 && found.length >= EAT_ENOUGH)) return null;
-      return [{ filters: CATALOG_FILTERS.food, radiusKm: EAT_RINGS_KM[round], limit: round === 0 ? 120 : 200 }];
+      return [
+        { filters: CATALOG_FILTERS.food, radiusKm: EAT_RINGS_KM[round], limit: round === 0 ? 120 : 200 },
+        // La cuisine du coin en plus, à part : la réponse est limitée et OpenStreetMap ne trie pas, elle ne doit pas céder sa place.
+        { filters: CATALOG_FILTERS.regionalFood, radiusKm: Math.max(2, EAT_RINGS_KM[round]), limit: 80 },
+      ];
     case 'fun':
       return round > 0
         ? null

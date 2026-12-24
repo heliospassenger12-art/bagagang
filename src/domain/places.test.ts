@@ -217,16 +217,19 @@ describe('OpenStreetMap', () => {
     const places = placesFromOverpass({
       elements: [
         { type: 'node', id: 1, lat: 45.76, lon: 4.83, tags: { name: 'Musée des Confluences', tourism: 'museum' } },
-        { type: 'way', id: 2, center: { lat: 45.77, lon: 4.84 }, tags: { name: 'Bouchon Lyonnais', amenity: 'restaurant' } },
+        { type: 'way', id: 2, center: { lat: 45.77, lon: 4.84 }, tags: { name: 'Bouchon Lyonnais', amenity: 'restaurant', cuisine: 'french;regional' } },
+        { type: 'node', id: 7, lat: 45.78, lon: 4.85, tags: { name: 'Sushi du coin', amenity: 'restaurant', cuisine: 'sushi;japanese' } },
         { type: 'node', id: 3, lat: 45.77, lon: 4.84, tags: { amenity: 'restaurant' } },
         { type: 'node', id: 4, lat: 45.77, lon: 4.84, tags: { name: 'Banque', amenity: 'bank' } },
         { type: 'node', id: 5, lat: 45.77, lon: 4.84, tags: { name: 'Bouchon Lyonnais', amenity: 'restaurant' } },
         { type: 'node', id: 6, tags: { name: 'Sans point', tourism: 'museum' } },
       ],
     });
-    expect(places.map((place) => place.id)).toEqual(['osm:node/1', 'osm:way/2']);
+    expect(places.map((place) => place.id)).toEqual(['osm:node/1', 'osm:way/2', 'osm:node/7']);
     expect(places[0]).toMatchObject({ kind: 'museum', escaleStars: null, source: 'osm', city: null });
+    // « Plats typiques » : seulement la cuisine du coin écrite dans OpenStreetMap, jamais devinée d'après le nom.
     expect(places[1]).toMatchObject({ kind: 'restaurant', themes: ['localFood'] });
+    expect(places[2]).toMatchObject({ kind: 'restaurant', themes: [] });
   });
 
   it('range les parcs de loisirs par genre : attractions, aquatique, zoo, aquarium', () => {

@@ -10,7 +10,7 @@ import { PlanEventForm } from './PlanEventForm';
 
 /**
  * Création d'un événement du planning (privé par défaut).
- * `?stay=1` : « Où dormez-vous ? » — un logement sans réservation (chez des proches), proposé pour tout le séjour.
+ * `?stay=1` : « Où dormez-vous ? » — le logement, proposé pour tout le séjour : on choisit sa sorte (proches, location, tente…), pas un type d'événement.
  * `?excursion=1` : une excursion guidée (rendez-vous, retour).
  */
 export default function NewPlanEventScreen() {
@@ -24,6 +24,7 @@ export default function NewPlanEventScreen() {
   return (
     <PlanEventForm
       ctx={ctx}
+      stayMode
       preset={{ type: 'lodging', title: t('stay.home.presetTitle'), day: ctx.trip.startDate, endDay: ctx.trip.endDate }}
     />
   );

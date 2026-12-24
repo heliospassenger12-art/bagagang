@@ -191,7 +191,7 @@ export const planning = {
   gps: {
     section: 'Point GPS',
     hint: 'Facultatif : pour la carte et « Y aller ».',
-    hintStay: 'Sert à proposer des idées autour de chez vous.',
+    hintStay: 'Sert à proposer des idées autour de votre logement.',
     hintTransport:
       'Facultatif. Placez le départ et l’arrivée : le trajet se dessine sur la carte du programme.',
     point: 'Point du lieu',

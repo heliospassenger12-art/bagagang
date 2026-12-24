@@ -6,9 +6,22 @@ export const stay = {
   /** Logement sans réservation (chez des amis, de la famille). */
   home: {
     title: 'Où dormez-vous ?',
-    hint: 'Chez des proches ? Donnez l’adresse : commerces et transports autour.',
+    hint: 'Hôtel, proches, tente… Placez-le : commerces et transports autour.',
     a11y: 'Où dormez-vous ? Ajouter l’adresse de votre logement, même sans réservation',
     presetTitle: 'Chez des proches',
+    kinds: {
+      friends: 'Chez des proches',
+      rental: 'Location',
+      hotel: 'Hôtel',
+      home: 'Chez moi',
+      camper: 'Camping-car, van',
+      tent: 'Tente, camping',
+      other: 'Autre',
+    },
+    otherLabel: 'Lequel ?',
+    otherPlaceholder: 'Ex. bateau, refuge, auberge',
+    arrival: 'Arrivée',
+    departure: 'Départ',
   },
   catalog: {
     title: 'Catalogue du séjour',
