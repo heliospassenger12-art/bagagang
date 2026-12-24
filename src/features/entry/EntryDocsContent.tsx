@@ -9,7 +9,7 @@ import { Button, Icon, PressableScale, Text, useTheme, useToast } from '@/ui';
 
 export interface EntryDocsContentProps {
   info: EntryInfo;
-  /** `page` : écran « Documents légaux », écrit en grand pour être montré au guichet. */
+  /** `page` : écran « Papiers », écrit en grand pour être montré au guichet. */
   size?: 'sheet' | 'page';
 }
 

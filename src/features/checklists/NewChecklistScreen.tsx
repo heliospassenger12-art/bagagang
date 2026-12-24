@@ -98,6 +98,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [shareOpen, setShareOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [allShown, setAllShown] = useState(false);
 
   const titleFor = (nextKind: ChecklistKind, key: TemplateChoice): string =>
     templatesFor(nextKind, trip.type, companions).find((template) => template.key === key)?.title ?? defaultBlankTitle(nextKind);
@@ -106,6 +107,7 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     if (next === kind) return;
     const first = templatesFor(next, trip.type)[0]?.key ?? null;
     setKind(next);
+    setAllShown(false);
     setTemplateKey(first);
     if (!titleEdited) setTitle(titleFor(next, first));
   };
@@ -144,6 +146,11 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
     packing && selectedTemplate && (kind === 'packing' || selectedTemplate.key === 'todo-preparation')
       ? packingReasons(packing, selectedTemplate, countOf(selectedTemplate))
       : '';
+
+  // Peu de choix d'abord : le modèle du voyage, ceux de « Avec vous », le matériel commun à plusieurs, et celui qu'on a choisi ; les autres repliés.
+  const isFront = (template: ChecklistTemplate) => template === templates[0] || Boolean(template.companion) || (template.audience === 'group' && (packing?.people ?? 1) > 1) || template.key === templateKey;
+  const hiddenCount = templates.filter((template) => !isFront(template)).length;
+  const foldable = !allShown && hiddenCount > 1;
 
   const shareHint =
     share.visibility === 'private'
@@ -247,14 +254,14 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('checklists.create.templateSection')}</Text>
           <View accessibilityRole="radiogroup" style={{ gap: spacing.sm, marginTop: spacing.xs }}>
-            {templates.map((template, index) =>
+            {(foldable ? templates.filter(isFront) : templates).map((template) =>
               renderChoice(
                 template.key,
                 kind === 'packing' ? 'briefcase-outline' : 'checkbox-outline',
                 template.title,
                 template.description,
                 adaptTemplateItems(template, packing, countOf(template)).length,
-                index === 0 && template.tripType !== null && template.tripType === trip.type,
+                template === templates[0] && template.tripType !== null && template.tripType === trip.type,
               ),
             )}
             {renderChoice(
@@ -266,6 +273,15 @@ function NewChecklistForm({ ctx }: { ctx: TripContext }) {
               false,
             )}
           </View>
+          {foldable ? (
+            <Button
+              title={tn('checklists.create.moreTemplates', hiddenCount)}
+              variant="ghost"
+              size="sm"
+              onPress={() => setAllShown(true)}
+              testID="list-more-templates"
+            />
+          ) : null}
           {reasons.length > 0 ? (
             <View
               accessible

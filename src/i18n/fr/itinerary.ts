@@ -86,7 +86,7 @@ export const itinerary = {
     hereTitle: 'Point choisi sur la carte',
     formTitle: 'Nouvelle étape',
     submit: 'Ajouter l’étape',
-    created: 'Étape ajoutée à l’itinéraire',
+    created: 'Étape ajoutée au programme',
     createdOn: 'Étape ajoutée · {date}',
   },
   empty: {

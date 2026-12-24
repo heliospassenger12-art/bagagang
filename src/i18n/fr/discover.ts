@@ -457,7 +457,7 @@ export const discover = {
     private: 'Juste moi',
     group: 'Tout le groupe',
     privateHint: 'Privé : vous seul voyez cette étape. Vous pourrez la partager ensuite.',
-    groupHint: 'Partagé : tout le groupe voit cette étape dans le planning et l’itinéraire.',
+    groupHint: 'Partagé : tout le groupe voit cette étape dans le programme.',
     confirm: 'Ajouter le {day} à {time}',
     added: '« {name} » ajouté au programme',
     seeItinerary: 'Voir',

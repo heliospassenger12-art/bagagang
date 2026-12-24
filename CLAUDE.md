@@ -557,6 +557,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `Wordmark`), voyageurs illustrés, avion en papier (`PlaneTrail`). Réservée aux moments de marque : ouverture,
   bienvenue, haut de l'accueil, les trois questions de la création (« Où allez-vous ? »…). Ailleurs, le thème.
 - Textes : toujours via `t()` ; jamais de chaîne française en dur dans un composant.
+- Un seul mot par chose à l'écran : « Programme » (jamais « planning » ; « itinéraire » = seulement le chemin à suivre dans
+  Plans), « Envies », « Papiers ». « Nouvelle liste » ne montre d'abord que le modèle du voyage, ceux de « Avec vous » et
+  « Liste vide » ; les autres se déplient.
 - Peu de texte à l'écran : titres de 1 à 3 mots, au plus une ligne d'aide courte, boutons = verbe. Une explication
   longue va derrière un « i » (`InfoButton` de `@/ui`) ou dans un bloc dépliable ; elle reste dans `accessibilityLabel`
   pour VoiceOver. Le voyage a CINQ onglets : Voyage, Programme, Explorer, Dépenses, Groupe (le chat). Tout le
@@ -604,7 +607,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Papiers d'entrée (`src/domain/entryRules.ts`, `src/data/entryRules.ts`, `src/features/entry/`) : pour un voyageur
   FRANÇAIS, relevés sur diplomatie.gouv.fr / service-public.gouv.fr (date affichée, « à vérifier avant de partir »,
   source officielle) ; liens de demande (ETA, ESTA, AVE, TDAC) = sites officiels seulement, jamais d'intermédiaire.
-  Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Documents légaux » (`/trip/<id>/documents`,
+  Rien ne surgit pendant la création (fenêtre retirée le 23/12 : la pastille rouge suffit) ; page « Papiers » (`/trip/<id>/documents`,
   écrite en grand, « Voir un autre pays » pour vérifier n'importe quel pays connu) ouverte par la carte « Papiers » de
   « Billets et papiers » (`EntryDocsCard`, toujours là ; l'ancien bouton rose sur la photo est retiré, accord
   du propriétaire le 23/12). « Mes papiers » (`src/domain/papers.ts`,

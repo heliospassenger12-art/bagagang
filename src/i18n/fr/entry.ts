@@ -1,4 +1,4 @@
-/** Textes « Papiers d'entrée » : carte dans Billets, page « Documents légaux ». */
+/** Textes « Papiers d'entrée » : carte dans Billets, page « Papiers ». */
 export const entry = {
   title: 'Papiers d’entrée',
   forCountry: '{country} · voyageur français',
@@ -12,7 +12,7 @@ export const entry = {
   checked: 'Relevé de {month} · à vérifier avant de partir',
   source: 'Source officielle',
   sourceA11y: 'Ouvrir la source officielle',
-  screenTitle: 'Documents légaux',
+  screenTitle: 'Papiers',
   unknownCountry: 'Pays non reconnu',
   pickHint: 'Choisissez le pays pour voir les papiers demandés.',
   pending: 'Pas encore de relevé pour ce pays. Vérifiez les papiers demandés sur le site officiel avant de partir.',

@@ -94,6 +94,6 @@ export const memories = {
     albums: 'Ouvrir les albums',
     albumsHint: 'Ajouter des photos et des vidéos',
     trip: 'Ouvrir le voyage',
-    tripHint: 'Planning, listes, dépenses, chat',
+    tripHint: 'Programme, listes, dépenses, chat',
   },
 } as const;

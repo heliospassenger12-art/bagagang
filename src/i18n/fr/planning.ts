@@ -1,6 +1,6 @@
 /** Textes de la section « planning ». Ajouter ici les clés utilisées par cette fonctionnalité. */
 export const planning = {
-  title: 'Planning',
+  title: 'Programme',
   types: {
     flight: 'Vol',
     train: 'Train',
@@ -156,7 +156,7 @@ export const planning = {
     titleRequired: 'Donnez un titre à l’événement.',
     startLabel: 'Début (date et heure)',
     startRequired: 'Choisissez la date et l’heure de début.',
-    startPresetHelper: 'Jour repris de l’itinéraire : réglez l’heure.',
+    startPresetHelper: 'Jour repris du programme : réglez l’heure.',
     startZoneLabel: 'Fuseau horaire du lieu de départ',
     endLabel: 'Fin (facultatif)',
     stayEndLabel: 'Fin du séjour ici',
@@ -183,7 +183,7 @@ export const planning = {
     customHint: 'Les personnes choisies le voient et reçoivent ses rappels.',
     create: 'Créer l’événement',
     save: 'Enregistrer',
-    created: 'Événement ajouté au planning',
+    created: 'Événement ajouté au programme',
     saved: 'Événement modifié',
     forbidden: 'Seule la personne qui a créé cet événement peut le modifier.',
     invalid: 'Vérifiez le titre et les dates.',
@@ -193,7 +193,7 @@ export const planning = {
     hint: 'Facultatif : pour la carte et « Y aller ».',
     hintStay: 'Sert à proposer des idées autour de chez vous.',
     hintTransport:
-      'Facultatif. Placez le départ et l’arrivée : le trajet se dessine sur la carte de l’itinéraire.',
+      'Facultatif. Placez le départ et l’arrivée : le trajet se dessine sur la carte du programme.',
     point: 'Point du lieu',
     start: 'Point de départ',
     end: 'Point d’arrivée',
@@ -262,8 +262,8 @@ export const planning = {
     gpsEnd: 'Point d’arrivée',
     gpsMissing: 'Pas encore placé',
     goThere: 'Y aller',
-    seeItinerary: 'Voir dans l’itinéraire',
-    noPointOwner: 'Pas encore de point GPS. Ajoutez-en un : l’événement apparaîtra sur la carte de l’itinéraire.',
+    seeItinerary: 'Voir sur la carte',
+    noPointOwner: 'Pas encore de point GPS. Ajoutez-en un : l’événement apparaîtra sur la carte du programme.',
     noPointOther: '{name} n’a pas encore placé cet événement sur la carte.',
     placePoint: 'Placer sur la carte',
     placeStart: 'Placer le départ',
@@ -345,6 +345,6 @@ export const planning = {
     title: 'Événement indisponible',
     message:
       'Cet événement a été supprimé ou n’est plus partagé avec vous (il a pu repasser en privé, ou vous avez changé d’identité).',
-    back: 'Retour au planning',
+    back: 'Retour au programme',
   },
 } as const;

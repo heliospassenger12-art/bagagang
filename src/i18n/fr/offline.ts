@@ -59,7 +59,7 @@ export const offline = {
     title: 'Détail par rubrique',
     checklists: 'Listes',
     expenses: 'Dépenses',
-    planning: 'Planning et itinéraire',
+    planning: 'Programme et carte',
     tickets: 'Billets',
     albums: 'Albums',
     chat: 'Chat',
@@ -135,7 +135,7 @@ export const offline = {
       customTag: 'Partagé avec certains',
       program: {
         title: 'Programme jour par jour',
-        empty: 'Aucune étape dans le planning pour l’instant.',
+        empty: 'Aucune étape dans le programme pour l’instant.',
         dayNumber: 'Jour {number}',
         before: 'Avant le départ',
         after: 'Après le retour',

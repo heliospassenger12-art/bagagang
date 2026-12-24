@@ -177,7 +177,7 @@ export const common = {
     checkSunscreen: 'Crème solaire',
     rowTickets: 'Billets',
     rowTicketsSubtitle: '3 billets importés',
-    rowPlanning: 'Planning',
+    rowPlanning: 'Programme',
     rowPlanningSubtitle: 'Prochain : vol TP441, demain à 08:30',
     rowChat: 'Chat du groupe',
     rowChatUnread: '3 messages non lus',

@@ -50,6 +50,7 @@ export const checklists = {
   create: {
     title: 'Nouvelle liste',
     templateSection: 'Partir d’un modèle',
+    moreTemplates: { one: 'Voir {count} autre modèle', other: 'Voir les {count} autres modèles' },
     blankTitle: 'Liste vide',
     blankDescription: 'Vos propres éléments.',
     recommended: 'Conseillé',

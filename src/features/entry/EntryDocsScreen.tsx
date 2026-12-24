@@ -15,7 +15,7 @@ import { Button, Card, Icon, Screen, ScreenHeader, Text, useTheme, useToast } fr
 import { EntryDocsContent } from './EntryDocsContent';
 import { PapersCard } from './PapersCard';
 
-/** « Documents légaux » : les papiers à montrer pour entrer dans le pays du voyage (ou un autre pays). */
+/** « Papiers » : les papiers à montrer pour entrer dans le pays du voyage (ou un autre pays). */
 export default function EntryDocsScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;

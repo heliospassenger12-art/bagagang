@@ -48,7 +48,7 @@ export const wishes = {
   shared: 'Envies partagées avec le groupe',
   organizeScreen: {
     title: 'Proposition de séjour',
-    info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au planning (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au planning.',
+    info: 'BagaGang place les envies les plus demandées en premier : dehors les jours de beau temps, à l’abri les jours de pluie, les lieux proches le même jour. Déjeuner et dîner sont réservés mais pas cochés tant qu’ils sont vides : cochez-les si vous voulez les voir au programme (sans rappel). Météo : prévisions à 15 jours, sinon le temps de l’an dernier aux mêmes dates (une simple indication). Décochez ce qui ne vous va pas, puis ajoutez au programme.',
     agenda: 'Agenda',
     list: 'Liste',
     viewA11y: 'Façon d’afficher la proposition',
@@ -92,12 +92,12 @@ export const wishes = {
     forGroupHint: 'Sinon, les événements restent privés.',
     forGroupNarrow: 'Certaines envies cochées ne sont pas partagées avec tout le groupe.',
     addToPlanning: {
-      one: 'Ajouter {count} créneau au planning',
-      other: 'Ajouter {count} créneaux au planning',
+      one: 'Ajouter {count} créneau au programme',
+      other: 'Ajouter {count} créneaux au programme',
     },
     addedToast: {
-      one: '{count} créneau ajouté au planning',
-      other: '{count} créneaux ajoutés au planning',
+      one: '{count} créneau ajouté au programme',
+      other: '{count} créneaux ajoutés au programme',
     },
     nothingChecked: 'Cochez au moins un créneau.',
     ai: 'Affiner avec l’IA',
