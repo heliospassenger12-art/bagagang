@@ -257,9 +257,9 @@ export function scorePlace(
     .map((profile) => profile.userId);
 
   const matchPart = people.length > 0 ? likedBy.length / people.length : 0.5;
-  // Un lieu d'OpenStreetMap n'a pas de note : on le place « au milieu », jamais devant un coup de cœur.
-  // 5 étoiles = 1 ; 1 étoile = 0.
-  const starPart = place.escaleStars ? (place.escaleStars - 1) / 4 : 0.3;
+  // Un lieu d'OpenStreetMap n'a pas de note : il passe APRÈS tout lieu noté à distance comparable (une statue sans nom
+  // au pied du centre ne doit pas devancer un lieu célèbre à dix minutes). 5 étoiles = 1 ; 1 étoile = 0,35 ; sans note = 0,15.
+  const starPart = place.escaleStars ? 0.35 + (0.65 * (place.escaleStars - 1)) / 4 : 0.15;
   const distancePart = distanceMeters === null ? 0.5 : Math.max(0, 1 - distanceMeters / (radiusKm * 1000));
   const score = Math.round(55 * matchPart + 20 * starPart + 15 * distancePart + (wishedBy.length > 0 ? 10 : 0) + (mustBy.length > 0 ? 5 : 0));
   return { score: Math.min(100, Math.max(0, score)), likedBy, matchedThemes, wishedBy, mustBy, maybeBy };
