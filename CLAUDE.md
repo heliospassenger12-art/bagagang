@@ -401,6 +401,10 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   150 km À VOL D'OISEAU du point choisi, les plus connus d'abord, jamais un lieu déjà proposé pour la ville.
   « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
   de `gen.py` (jamais à la main dans le fichier généré). Ni prix, ni horaires, ni durée de trajet.
+- **Illustrations des destinations** (`docs/couvertures/`, `src/data/destinationArt.ts` GÉNÉRÉ par `installer.py` depuis
+  `liste.json`, images dans `assets/images/destinations/`) : dessins faits par IA à la charte BagaGang, jamais présentés
+  comme des photos. `tripCover()` choisit à l'affichage : une illustration choisie à la main est toujours respectée ; un
+  lieu non dessiné reçoit une image sans lieu reconnaissable, jamais une autre ville.
 - **Stations de ski** (`docs/ski/`, `src/data/ski/resorts.ts` GÉNÉRÉ par `gen.py`, `src/domain/skiResorts.ts`,
   `src/data/ski/index.ts`) : stations d'Europe lues sur Wikidata (fiches « station de sports d'hiver ») et dans les
   catégories de Wikipédia (villages-stations, montagnes où l'on skie ; règles dans `docs/ski/README.md`). Faits STABLES seulement : nom, pays,
@@ -457,6 +461,19 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   patinoire seulement avec au moins 1 000 places écrites), du plus grand au plus petit, avec le site officiel s'il
   y est écrit. « Avec billets » = événements Ticketmaster de catégorie sport, par la fonction `evenements` (mêmes
   conditions que les événements locaux : compte, voyage en ligne, clé posée par la propriétaire).
+- **Excursions guidées** (23/12 ; `src/domain/excursion.ts`, `ExcursionForm`, `ExcursionSummary`, `ExcursionsScreen`) : bateau, safari,
+  randonnée guidée, motoneige, traîneau, visite à la journée. RANGEMENT : la base n'a ni type « excursion » (enum fermé) ni colonne
+  pour le prestataire, donc c'est un `planEvents` de type `activity` : `startsAt` / `location` / point GPS = le RENDEZ-VOUS, `endsAt` =
+  le retour, `reference` ; le reste est un bloc lisible en tête de `notes` (« [Excursion · Safari] », « Prestataire : … », « Départ : … »,
+  « À emporter : … »), écrit et relu UNIQUEMENT par `writeExcursionNotes` / `readExcursion` (ne jamais changer ces mots : les excursions
+  déjà enregistrées ne seraient plus reconnues). Une ancienne version affiche ce texte en notes. Ne jamais montrer `event.notes` brut.
+  Heure du rendez-vous jamais inventée : inconnue = 0 h sans rappel, affichée « Heure à préciser » (`meetingTimeKnown`, `planEventWhen`).
+  Rendez-vous → retour est toujours réservé (jamais « en fond », même au-delà de 12 h ; plusieurs jours : chaque jour). Billet relié par
+  `attachTicketToEvent` (`/tickets/new?event=<id>`) : il garde son propre partage. « À emporter » → sa valise (`addToPackingList`, sans
+  doublon). Prix : `/expense/new?event=<id>`. Itinéraire : ouvert seulement au toucher. « Trouver une excursion »
+  (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › Agenda, thèmes « Dehors » et « Sensations ») : recherches web
+  neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
+  Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

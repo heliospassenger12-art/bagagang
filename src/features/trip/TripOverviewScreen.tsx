@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Image, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -12,7 +13,6 @@ import { t, tn } from '@/i18n';
 import {
   Badge,
   Card,
-  COVERS,
   Icon,
   IconButton,
   InfoButton,
@@ -30,6 +30,7 @@ import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
 import { SimulationBanner } from './SimulationBanner';
 import { PrepCard } from './PrepCard';
+import { tripCover } from './tripCover';
 import { TripMenu } from './TripMenu';
 import { TripUnavailable } from './TripUnavailable';
 import { routeLabel } from '@/domain/roadTrip';
@@ -81,13 +82,13 @@ export function TripOverviewScreen() {
         <View style={[styles.cover, { height: COVER_HEIGHT + insets.top, backgroundColor: colors.surfaceAlt }]}>
           {/* Largeur et hauteur explicites : sans elles, l'image garde sa taille d'origine et déborde. */}
           <Image
-            source={COVERS[trip.coverKey]}
+            source={tripCover(trip)}
             resizeMode="cover"
             accessibilityLabel={t('trip.overview.coverLabel')}
             style={styles.coverImage}
           />
           {/* Voile sombre : le texte blanc reste lisible quelle que soit l'illustration. */}
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]} />
+          <LinearGradient colors={['transparent', colors.overlay, colors.overlay]} locations={[0, 0.42, 1]} style={StyleSheet.absoluteFill} />
           <View style={[styles.coverBar, { paddingTop: insets.top + spacing.xs, paddingHorizontal: spacing.md }]}>
             <IconButton
               icon="chevron-back"

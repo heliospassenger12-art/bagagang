@@ -4,8 +4,9 @@ import { Image, StyleSheet, View } from 'react-native';
 import { countdownLabel, formatDateRange } from '@/domain/dates';
 import type { MemoryCounts, TripCover } from '@/domain/memories';
 import type { Trip } from '@/domain/types';
+import { tripCover } from '@/features/trip/tripCover';
 import { t } from '@/i18n';
-import { Badge, COVERS, Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
+import { Badge, Icon, PressableScale, Text, useTheme, type IconName } from '@/ui';
 
 import { countsLine } from './memoriesText';
 import { useCoverUri } from './useCoverUri';
@@ -72,7 +73,7 @@ export function TripFolder({ trip, finished, counts, cover, width, onOpen }: Tri
             />
           ) : (
             <Image
-              source={COVERS[trip.coverKey]}
+              source={tripCover(trip)}
               resizeMode="cover"
               accessibilityIgnoresInvertColors
               style={styles.fill}

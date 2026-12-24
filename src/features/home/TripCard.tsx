@@ -1,10 +1,12 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Image, StyleSheet, View } from 'react-native';
 
 import { countdownLabel, formatDateRange, tripStatus } from '@/domain/dates';
 import { routeLabel } from '@/domain/roadTrip';
 import type { Trip, User } from '@/domain/types';
+import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
-import { AvatarStack, Badge, COVERS, PressableScale, Text, useTheme } from '@/ui';
+import { AvatarStack, Badge, PressableScale, Text, useTheme } from '@/ui';
 
 export interface TripCardProps {
   trip: Trip;
@@ -32,11 +34,13 @@ export function TripCard({ trip, members, onPress, testID }: TripCardProps) {
       style={[shadow.md, { borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
       <View style={[styles.cover, { borderRadius: radius.xl }]}>
-        <Image source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.image} />
+        <Image source={tripCover(trip)} resizeMode="cover" style={styles.image} />
+        {/* Fondu, pas de bandeau : le dessin reste entier et le texte blanc se lit. */}
+        <LinearGradient colors={['transparent', colors.overlay, colors.overlay]} locations={[0, 0.62, 1]} style={styles.shade} />
         <View style={{ padding: spacing.md, alignItems: 'flex-start' }}>
           <Badge text={countdown} tone={status === 'past' ? 'neutral' : status === 'ongoing' ? 'success' : 'accent'} />
         </View>
-        <View style={[styles.caption, { backgroundColor: colors.overlay, paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.sm }]}>
+        <View style={[styles.caption, { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.sm }]}>
           <View style={styles.flex}>
             <Text variant="title2" numberOfLines={1} style={{ color: colors.onMedia }}>
               {trip.name}
@@ -55,6 +59,7 @@ export function TripCard({ trip, members, onPress, testID }: TripCardProps) {
 const styles = StyleSheet.create({
   cover: { height: 196, overflow: 'hidden', justifyContent: 'space-between' },
   image: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+  shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 124 },
   caption: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
 });

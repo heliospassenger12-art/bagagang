@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 
 import type { CoverKey } from '@/domain/types';
 import { t } from '@/i18n';
@@ -7,12 +7,14 @@ import { a11yState, COVER_KEYS, COVERS, Icon, PressableScale, Text, useTheme } f
 export interface CoverPickerProps {
   value: CoverKey;
   onChange: (cover: CoverKey) => void;
+  /** Image à montrer pour chaque choix (celle de la destination, pour un voyage). */
+  art?: (cover: CoverKey) => ImageSourcePropType;
 }
 
 const SIZE = 76;
 
 /** Choix de l'illustration du voyage parmi celles embarquées dans l'app. */
-export function CoverPicker({ value, onChange }: CoverPickerProps) {
+export function CoverPicker({ value, onChange, art }: CoverPickerProps) {
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
 
@@ -47,7 +49,7 @@ export function CoverPicker({ value, onChange }: CoverPickerProps) {
                   backgroundColor: colors.surfaceAlt,
                 },
               ]}>
-              <Image source={COVERS[key]} resizeMode="cover" style={[styles.image, { borderRadius: radius.md - 3 }]} />
+              <Image source={art ? art(key) : COVERS[key]} resizeMode="cover" style={[styles.image, { borderRadius: radius.md - 3 }]} />
               {selected ? (
                 <View style={[styles.check, { backgroundColor: colors.primary }]}>
                   <Icon name="checkmark" size={14} color={colors.onPrimary} />

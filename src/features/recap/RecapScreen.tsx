@@ -9,11 +9,12 @@ import { recapPhotoChoices, tripRecap } from '@/domain/recap';
 import type { MediaItem } from '@/domain/types';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { TripUnavailable } from '@/features/trip';
+import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
 import { canCaptureViews, captureView } from '@/services/capture';
 import { haptics } from '@/services/haptics';
 import { shareFile } from '@/services/share';
-import { Button, COVERS, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { routeLabel } from '@/domain/roadTrip';
 
 /** Format de l'image : portrait 4:5, celui qui passe le mieux dans Messages et sur les réseaux. */
@@ -99,7 +100,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
           {photoUri ? (
             <Image source={{ uri: photoUri }} style={StyleSheet.absoluteFill} contentFit="cover" />
           ) : (
-            <RNImage source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.fill} />
+            <RNImage source={tripCover(trip)} resizeMode="cover" style={styles.fill} />
           )}
           <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]} />
           <View style={[styles.brand, { padding: spacing.lg }]}>
@@ -136,7 +137,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
             </Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
               <Choice selected={photo === null} label={t('recap.illustration')} onPress={() => setPhotoId(null)} testID="recap-bg-cover">
-                <RNImage source={COVERS[trip.coverKey]} resizeMode="cover" style={styles.fill} />
+                <RNImage source={tripCover(trip)} resizeMode="cover" style={styles.fill} />
               </Choice>
               {choices.map((item) => (
                 <PhotoChoice key={item.id} media={item} selected={photo?.id === item.id} onPress={() => setPhotoId(item.id)} />

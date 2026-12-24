@@ -30,6 +30,7 @@ import { ParticipantsEditor } from './ParticipantsEditor';
 import { PickerField } from './PickerField';
 import { TripDatesCard } from './TripDatesCard';
 import { WhereField } from './WhereField';
+import { coverChoice } from './tripCover';
 import {
   hasErrors,
   TRIP_TYPES,
@@ -210,7 +211,7 @@ export function TripForm({
         </View>
       </View>
 
-      <CoverPicker value={values.coverKey} onChange={setCover} />
+      <CoverPicker value={values.coverKey} onChange={setCover} art={(key) => coverChoice(key, values)} />
     </>
   );
 

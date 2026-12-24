@@ -4,8 +4,9 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { countdownLabel, formatDateRange } from '@/domain/dates';
 import type { MemoryCounts, TripCover } from '@/domain/memories';
 import type { Trip } from '@/domain/types';
+import { tripCover } from '@/features/trip/tripCover';
 import { t } from '@/i18n';
-import { Badge, Button, Card, COVERS, Divider, Icon, Text, useTheme } from '@/ui';
+import { Badge, Button, Card, Divider, Icon, Text, useTheme } from '@/ui';
 
 import { countsLine } from './memoriesText';
 import { useCoverUri } from './useCoverUri';
@@ -52,7 +53,7 @@ export function TripFolderHero({ trip, finished, counts, cover, onOpenTrip, onOp
             style={StyleSheet.absoluteFill}
           />
         ) : (
-          <Image source={COVERS[trip.coverKey]} resizeMode="cover" accessibilityIgnoresInvertColors style={styles.fill} />
+          <Image source={tripCover(trip)} resizeMode="cover" accessibilityIgnoresInvertColors style={styles.fill} />
         )}
         {/* Voile sombre : le texte blanc reste lisible sur n'importe quelle photo. */}
         <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]} />

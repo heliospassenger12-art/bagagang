@@ -1,0 +1,406 @@
+{
+ "villes": {
+  "paris": [
+   "paris"
+  ],
+  "marseille": [
+   "marseille"
+  ],
+  "nice": [
+   "nice"
+  ],
+  "montpellier": [
+   "montpellier"
+  ],
+  "lyon": [
+   "lyon"
+  ],
+  "bordeaux": [
+   "bordeaux"
+  ],
+  "toulouse": [
+   "toulouse"
+  ],
+  "nantes": [
+   "nantes"
+  ],
+  "lille": [
+   "lille"
+  ],
+  "strasbourg": [
+   "strasbourg"
+  ],
+  "ajaccio": [
+   "ajaccio",
+   "bastia"
+  ],
+  "brussels": [
+   "bruxelles"
+  ],
+  "luxembourg": [
+   "luxembourg"
+  ],
+  "amsterdam": [
+   "amsterdam"
+  ],
+  "geneva": [
+   "geneve"
+  ],
+  "zurich": [
+   "zurich"
+  ],
+  "bern": [
+   "berne"
+  ],
+  "basel": [
+   "bale"
+  ],
+  "berlin": [
+   "berlin"
+  ],
+  "munich": [
+   "munich"
+  ],
+  "hamburg": [
+   "hambourg"
+  ],
+  "frankfurt": [
+   "francfort"
+  ],
+  "cologne": [
+   "cologne"
+  ],
+  "dusseldorf": [
+   "dusseldorf"
+  ],
+  "stuttgart": [
+   "stuttgart"
+  ],
+  "vienna": [
+   "vienne"
+  ],
+  "rome": [
+   "rome"
+  ],
+  "milan": [
+   "milan"
+  ],
+  "venice": [
+   "venise"
+  ],
+  "naples": [
+   "naples"
+  ],
+  "bologna": [
+   "bologne"
+  ],
+  "florence": [
+   "florence"
+  ],
+  "pisa": [
+   "pise"
+  ],
+  "catania": [
+   "catane"
+  ],
+  "malta": [
+   "malte"
+  ],
+  "barcelona": [
+   "barcelone"
+  ],
+  "madrid": [
+   "madrid"
+  ],
+  "seville": [
+   "seville"
+  ],
+  "valencia": [
+   "valence"
+  ],
+  "malaga": [
+   "malaga"
+  ],
+  "alicante": [
+   "alicante"
+  ],
+  "bilbao": [
+   "bilbao"
+  ],
+  "palma": [
+   "palma"
+  ],
+  "lisbon": [
+   "lisbonne"
+  ],
+  "porto": [
+   "porto"
+  ],
+  "algarve": [
+   "faro"
+  ],
+  "london": [
+   "londres"
+  ],
+  "manchester": [
+   "manchester"
+  ],
+  "edinburgh": [
+   "edimbourg"
+  ],
+  "dublin": [
+   "dublin"
+  ],
+  "copenhagen": [
+   "copenhague"
+  ],
+  "oslo": [
+   "oslo"
+  ],
+  "stockholm": [
+   "stockholm"
+  ],
+  "gothenburg": [
+   "goteborg"
+  ],
+  "helsinki": [
+   "helsinki"
+  ],
+  "reykjavik": [
+   "reykjavik"
+  ],
+  "tallinn": [
+   "tallinn"
+  ],
+  "riga": [
+   "riga"
+  ],
+  "vilnius": [
+   "vilnius"
+  ],
+  "warsaw": [
+   "varsovie"
+  ],
+  "krakow": [
+   "cracovie"
+  ],
+  "gdansk": [
+   "gdansk"
+  ],
+  "prague": [
+   "prague"
+  ],
+  "bratislava": [
+   "bratislava"
+  ],
+  "budapest": [
+   "budapest"
+  ],
+  "ljubljana": [
+   "ljubljana"
+  ],
+  "zagreb": [
+   "zagreb"
+  ],
+  "split": [
+   "split"
+  ],
+  "dubrovnik": [
+   "dubrovnik"
+  ],
+  "sarajevo": [
+   "sarajevo"
+  ],
+  "belgrade": [
+   "belgrade"
+  ],
+  "kotor": [
+   "kotor"
+  ],
+  "tirana": [
+   "tirana"
+  ],
+  "sofia": [
+   "sofia"
+  ],
+  "bucharest": [
+   "bucarest"
+  ],
+  "athens": [
+   "athenes"
+  ],
+  "thessaloniki": [
+   "thessalonique"
+  ],
+  "larnaca": [
+   "larnaca"
+  ],
+  "paphos": [
+   "paphos"
+  ],
+  "istanbul": [
+   "istanbul"
+  ],
+  "antalya": [
+   "antalya"
+  ],
+  "bodrum": [
+   "bodrum"
+  ],
+  "marrakech": [
+   "marrakech"
+  ],
+  "tunis": [
+   "tunis"
+  ],
+  "dubai": [
+   "dubai"
+  ],
+  "bangkok": [
+   "bangkok"
+  ],
+  "tokyo": [
+   "tokyo"
+  ],
+  "new-york": [
+   "new-york"
+  ],
+  "los-angeles": [
+   "los-angeles"
+  ],
+  "montreal": [
+   "montreal"
+  ],
+  "santorini": [
+   "santorini"
+  ],
+  "mykonos": [
+   "mykonos"
+  ],
+  "ibiza": [
+   "ibiza"
+  ],
+  "tenerife": [
+   "tenerife"
+  ],
+  "gran-canaria": [
+   "gran-canaria"
+  ],
+  "crete": [
+   "crete"
+  ],
+  "rhodes": [
+   "rhodes"
+  ],
+  "corfu": [
+   "corfu"
+  ],
+  "madeira": [
+   "madeira"
+  ],
+  "turin": [
+   "turin"
+  ],
+  "verona": [
+   "verona"
+  ],
+  "amalfi-coast": [
+   "amalfi-coast"
+  ],
+  "cinque-terre": [
+   "cinque-terre"
+  ],
+  "palermo": [
+   "palermo"
+  ],
+  "granada": [
+   "granada"
+  ],
+  "cordoba": [
+   "cordoba"
+  ],
+  "san-sebastian": [
+   "san-sebastian"
+  ],
+  "lanzarote": [
+   "lanzarote"
+  ],
+  "fuerteventura": [
+   "fuerteventura"
+  ],
+  "menorca": [
+   "menorca"
+  ],
+  "sardinia": [
+   "sardinia"
+  ],
+  "dresden": [
+   "dresden"
+  ],
+  "salzburg": [
+   "salzburg"
+  ],
+  "innsbruck": [
+   "innsbruck"
+  ],
+  "bruges": [
+   "bruges"
+  ],
+  "antwerp": [
+   "antwerp"
+  ],
+  "rotterdam": [
+   "rotterdam"
+  ],
+  "lucerne": [
+   "lucerne"
+  ],
+  "bergen": [
+   "bergen"
+  ],
+  "siena": [
+   "siena"
+  ],
+  "lucca": [
+   "lucca"
+  ],
+  "san-gimignano": [
+   "san-gimignano"
+  ],
+  "volterra": [
+   "volterra"
+  ],
+  "val-dorcia": [
+   "val-dorcia"
+  ],
+  "chianti": [
+   "chianti"
+  ],
+  "livorno": [
+   "livorno"
+  ],
+  "elba": [
+   "elba"
+  ],
+  "maremma": [
+   "maremma"
+  ],
+  "carrara": [
+   "carrara"
+  ],
+  "tuscany": [
+   "arezzo",
+   "cortona",
+   "montepulciano",
+   "pistoia",
+   "prato",
+   "tuscany"
+  ]
+ },
+ "generiques": {
+  "type-bivouac": "bivouac",
+  "type-boat": "boat",
+  "type-roadtrip": "roadTrip",
+  "type-village": "village"
+ }
+}

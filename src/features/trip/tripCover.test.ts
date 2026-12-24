@@ -1,0 +1,34 @@
+import { DESTINATIONS } from '@/data/destinations';
+import { AMBIENCE_ART, destinationArt } from '@/data/destinationArt';
+import { COVERS } from '@/ui/covers';
+
+import { coverChoice, tripCover } from './tripCover';
+
+const city = { type: 'city', coverKey: 'city' } as const;
+
+describe('illustration du voyage', () => {
+  it('montre la ville du voyage quand elle est dessinée', () => {
+    expect(tripCover({ ...city, destination: 'Strasbourg, France' })).toBe(destinationArt('strasbourg'));
+    expect(tripCover({ type: 'weekend', coverKey: 'nature', destination: 'Lisbonne' })).toBe(destinationArt('lisbonne'));
+  });
+
+  it('respecte une illustration choisie à la main', () => {
+    expect(tripCover({ ...city, coverKey: 'food', destination: 'Strasbourg' })).toBe(COVERS.food);
+    expect(coverChoice('party', { type: 'city', destination: 'Strasbourg' })).toBe(COVERS.party);
+  });
+
+  it('ne montre jamais une autre ville pour un lieu inconnu', () => {
+    expect(tripCover({ ...city, destination: 'Essai-sur-Mer' })).toBe(AMBIENCE_ART.village);
+  });
+
+  it('raconte la route, le bivouac, le bateau et le ski avant la ville', () => {
+    expect(tripCover({ ...city, destination: 'Lisbonne (2 nuits) → Porto' })).toBe(AMBIENCE_ART.roadTrip);
+    expect(tripCover({ type: 'trek', coverKey: 'nature', destination: 'Annecy' })).toBe(AMBIENCE_ART.bivouac);
+    expect(tripCover({ type: 'boat', coverKey: 'beach', destination: 'Split' })).toBe(AMBIENCE_ART.boat);
+    expect(tripCover({ type: 'ski', coverKey: 'mountain', destination: 'Innsbruck' })).toBe(COVERS.mountain);
+  });
+
+  it('dessine presque toutes les villes connues', () => {
+    expect(DESTINATIONS.filter((destination) => destinationArt(destination.key) === null).length).toBeLessThan(20);
+  });
+});
