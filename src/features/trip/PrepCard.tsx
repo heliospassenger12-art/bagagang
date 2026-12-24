@@ -16,6 +16,7 @@ import { bagLabel, prepActionPath, prepDonePath, prepFinishPath, prepMissingLine
 import { PrepMomentModal } from './PrepMomentModal';
 import { PrepSuitcase, PrepSuitcaseMini } from './PrepSuitcase';
 import { PrepThread } from './PrepThread';
+import { setPrepReturn } from './prepReturn';
 import { usePrepProgress } from './usePrepProgress';
 
 const RECAP: PrepMoment = { fresh: [], ready: false };
@@ -57,8 +58,11 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
     return () => clearTimeout(timer);
   }, [focused, memory, open, progress, tripId, me.id]);
 
-  const go = (step: PrepStep) =>
+  const go = (step: PrepStep) => {
+    // La coche « Valider » (PrepReturnFab) ramènera ici.
+    setPrepReturn(tripId);
     router.push(progress.states[step] === 'started' ? prepFinishPath(step, tripId, missing) : prepActionPath(step, tripId));
+  };
   const see = (step: PrepStep) => (step === 'program' || step === 'lodging' ? router.navigate(prepDonePath(step, tripId)) : router.push(prepDonePath(step, tripId)));
   const skip = (step: PrepStep, on: boolean) => {
     session.setPrepSkipped(tripId, me.id, step, on);

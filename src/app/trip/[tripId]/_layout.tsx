@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router/stack';
 
 import { TripIdProvider } from '@/data/hooks';
+import { PrepReturnFab } from '@/features/trip';
 import { useTheme } from '@/ui';
 
 /**
@@ -21,6 +22,8 @@ export default function TripLayout() {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       />
+      {/* Étape ouverte depuis « Préparer le voyage » : coche de retour, en bas à droite. */}
+      <PrepReturnFab />
     </TripIdProvider>
   );
 }

@@ -595,6 +595,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
   TRANSPORT, ou un trajet avec sa référence. Logement : un lieu ET une date de fin (plus de point exigé, 24/12). Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
+  Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :
+  retenu en mémoire seulement) : elle ramène à la page du voyage sans « retour » répétés ; cachée sur les onglets et les formulaires « Nouveau… ».
   La progression se CALCULE ; seuls « Pas besoin » et les moments déjà fêtés sont gardés, sur le téléphone
   (`session.prepByKey`, clé `voyage:personne`). Envies = thèmes (`/discover/interests?then=ideas`) puis « Ça vous
   tente ? » ; Programme = « Proposition de séjour » ou « Le faire moi-même » (calculée dans l'app : ne jamais écrire
