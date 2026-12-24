@@ -30,24 +30,28 @@ export interface AgendaBlock {
 const GUTTER = 44;
 const HOURS = Array.from({ length: AGENDA_END_HOUR - AGENDA_START_HOUR + 1 }, (_, index) => AGENDA_START_HOUR + index);
 
-/** Une journée en agenda, de 6 h à minuit : les heures à gauche, chaque bloc à son heure et à sa durée. */
+/** Une journée en agenda, jusqu'à minuit, à partir de l'heure qui précède le premier bloc (au plus tôt 6 h) : les heures à gauche, chaque bloc à son heure et à sa durée. */
 export function DayAgenda({ day, today, timezone, blocks, testID }: { day: ISODate; today: ISODate; timezone: TimeZone; blocks: readonly AgendaBlock[]; testID?: string }) {
   const { colors } = useTheme();
   const [now] = useState(() => new Date());
   const boxes = useMemo(() => new Map(layoutAgenda(blocks, day, timezone).map((box) => [box.key, box])), [blocks, day, timezone]);
   const nowAt = nowOffset(now, day, today, timezone);
+  // Les heures vides du matin ne sont pas montrées : la grille commence une heure avant le premier bloc (8 h si la journée est vide).
+  const firstTop = Math.min(...[...boxes.values()].map((box) => box.top), nowAt ?? Infinity);
+  const skipped = Number.isFinite(firstTop) ? Math.max(0, Math.floor(firstTop / AGENDA_HOUR_HEIGHT) - 1) : 2;
+  const cut = skipped * AGENDA_HOUR_HEIGHT;
 
   return (
-    <View style={styles.grid} testID={testID}>
-      {HOURS.map((hour) => (
-        <View key={hour} style={[styles.hour, { top: (hour - AGENDA_START_HOUR) * AGENDA_HOUR_HEIGHT }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View style={[styles.grid, { height: AGENDA_HEIGHT + 20 - cut }]} testID={testID}>
+      {HOURS.filter((hour) => hour >= AGENDA_START_HOUR + skipped).map((hour) => (
+        <View key={hour} style={[styles.hour, { top: (hour - AGENDA_START_HOUR) * AGENDA_HOUR_HEIGHT - cut }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <Text variant="caption" tone="secondary" maxFontSizeMultiplier={1.2} style={styles.hourText}>
             {`${hour % 24} h`}
           </Text>
           <View style={[styles.line, { backgroundColor: colors.border }]} />
         </View>
       ))}
-      <View style={styles.blocks}>
+      <View style={[styles.blocks, { top: 10 - cut }]}>
         {blocks.map((block) => {
           const box = boxes.get(block.key);
           return box ? <Block key={block.key} block={block} box={box} /> : null;
