@@ -111,7 +111,9 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       toast.show(t('stay.where.saved'), { tone: 'success' });
       // Sur le téléphone, l'adresse est cherchée pour proposer les commerces autour (rien ne change si elle est introuvable).
       void placeImportedEvent(created.id, address, me.id);
-      router.replace(planEventPath(tripId, created.id));
+      // Chez soi : rien à relire, on revient d'où l'on vient. Une location saisie à la main : sa fiche (dates, rappel).
+      if (who === 'own') leave();
+      else router.replace(planEventPath(tripId, created.id));
     } catch (failure) {
       setSaving(false);
       toast.show(errorMessage(failure), { tone: 'danger' });

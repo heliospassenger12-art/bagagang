@@ -36,7 +36,7 @@ import {
 
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
-import { planEventIcon, planEventLabel } from './excursionDisplay';
+import { isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
 import { ExcursionSummary } from './ExcursionSummary';
 import { goBackOr, planningPath, ticketPath } from './planDisplay';
 import { dateTimeWithZone, isTransport, reminderLine } from './planModel';
@@ -65,6 +65,8 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const ticketVisible = !!linkedTicket && canView(linkedTicket, me.id, trip);
   const transport = isTransport(event.type);
   const excursion = readExcursion(event);
+  // Chez soi ou chez des proches (créé sans rappel ni billet) : ni dates ni rappels à l'écran, seulement l'adresse.
+  const homeStay = isHomeStay(event);
   const back = () => goBackOr(planningPath(tripId));
   const subgroups = useSubgroups(tripId);
   const going = isAttending(event, me.id, trip, subgroups);
@@ -169,14 +171,16 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         {excursion ? <ExcursionSummary ctx={ctx} event={event} details={excursion} mine={mine} /> : (
         /* --- Horaires et lieux ------------------------------------------ */
         <Card elevated={false} padding="md">
-          <DetailRow
-            icon="time-outline"
-            label={t('planning.detail.start')}
-            value={dateTimeWithZone(event.startsAt, event.startTimezone, deviceTz)}
-            hint={phoneHint(event.startsAt, event.startTimezone)}
-            testID="plan-event-start"
-          />
-          {event.endsAt ? (
+          {homeStay ? null : (
+            <DetailRow
+              icon="time-outline"
+              label={t('planning.detail.start')}
+              value={dateTimeWithZone(event.startsAt, event.startTimezone, deviceTz)}
+              hint={phoneHint(event.startsAt, event.startTimezone)}
+              testID="plan-event-start"
+            />
+          )}
+          {event.endsAt && !homeStay ? (
             <>
               <Divider />
               <DetailRow
@@ -190,7 +194,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           ) : null}
           {event.location ? (
             <>
-              <Divider />
+              {homeStay ? null : <Divider />}
               <DetailRow
                 icon="location-outline"
                 label={transport ? t('planning.detail.from') : t('planning.detail.location')}
@@ -256,6 +260,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         <NextMealCard key={me.id} ctx={ctx} event={event} />
 
         {/* --- Rappels ---------------------------------------------------- */}
+        {homeStay ? null : (
         <View style={{ gap: spacing.sm }}>
           <Text variant="headline">{t('planning.reminders.section')}</Text>
           <Card elevated={false} padding="md">
@@ -286,6 +291,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             {event.visibility === 'private' ? t('planning.reminders.hint') : t('planning.detail.sharedHint')}
           </Text>
         </View>
+        )}
 
         {/* --- Actions ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>

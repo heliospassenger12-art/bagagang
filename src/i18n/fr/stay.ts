@@ -41,6 +41,7 @@ export const stay = {
     noDocument: 'Pas de document ? Écrire l’adresse',
     save: 'Enregistrer',
     saved: 'Logement enregistré',
+    allStay: 'Tout le séjour',
   },
   catalog: {
     title: 'Catalogue du séjour',

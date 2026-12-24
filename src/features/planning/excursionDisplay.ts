@@ -40,7 +40,13 @@ export function excursionsPath(tripId: ID): string {
   return `/trip/${tripId}/discover/excursions`;
 }
 
-/** Heure d'une carte ; « Heure à préciser » pour une excursion dont le rendez-vous n'est pas encore connu (jamais « 00:00 »). */
+/** Chez soi ou chez des proches : un logement créé sans rappel ni billet. Ni heures ni rappels à l'écran, seulement l'adresse. */
+export function isHomeStay(event: PlanEvent): boolean {
+  return event.type === 'lodging' && event.reminders.length === 0 && !event.ticketId;
+}
+
+/** Heure d'une carte ; « Heure à préciser » pour une excursion dont le rendez-vous n'est pas encore connu (jamais « 00:00 ») ; « Tout le séjour » chez soi. */
 export function planEventWhen(event: PlanEvent, time: string): string {
+  if (isHomeStay(event)) return t('stay.where.allStay');
   return isExcursion(event) && !meetingTimeKnown(event) ? t('planning.excursion.detail.timeMissing') : time;
 }
