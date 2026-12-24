@@ -8,7 +8,7 @@ import { formatTime, todayISO } from '@/domain/dates';
 import { applyBudget } from '@/domain/budget';
 import { featuredPartnerPlace } from '@/domain/partners';
 import { companionFilters, isCompanionFilter, isCompanionOnly, matchesCompanion, withoutDog, type CompanionFilter } from '@/domain/companions';
-import { balancedPicks, brandsOf, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, THRILL_RADIUS_KM, type Place } from '@/domain/places';
+import { balancedPicks, brandsOf, DEFAULT_RADIUS_KM, hasBrand, normalizeSearch, osmCacheKey, rankPlaces, THRILL_RADIUS_KM, type Place } from '@/domain/places';
 import { farParksNear } from '@/domain/farParks';
 import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
@@ -37,9 +37,9 @@ import {
   Icon,
   IconButton,
   ListRow,
-  MoreOptions,
   Screen,
   ScreenHeader,
+  Sheet,
   SubTabs,
   Text,
   useTheme,
@@ -47,10 +47,11 @@ import {
   type SubTabOption,
 } from '@/ui';
 
-import { FarParksBlock } from './FarParksBlock';
+import { FarParksSheet } from './FarParksSheet';
 import { findPlace, placePath, swipePath, THEME_ICONS, THEME_TONES, themeLabel } from './discoverDisplay';
 import { DiscoverMap } from './DiscoverMap';
 import { GroupSummaryCard } from './GroupSummaryCard';
+import { IdeasActions } from './IdeasActions';
 import { LiveSearchCard } from './LiveSearchCard';
 import { OsmCard } from './OsmCard';
 import { PlaceCard } from './PlaceCard';
@@ -158,6 +159,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
   const [limit, setLimit] = useState(PAGE);
+  // Feuille ouverte depuis la rangée d'actions d'« Idées ».
+  const [sheet, setSheet] = useState<'filters' | 'farParks' | null>(null);
 
   // --- Points de départ possibles : centre de la ville, étapes du programme, envies ----------
   const anchors = useMemo(() => {
@@ -291,11 +294,12 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       <GroupSummaryCard tripId={tripId} agreement={agreement} myRow={myRow} usersById={usersById} />
     </>
   );
-  // « Ça vous tente ? » : les idées une par une.
+  // « Ça vous tente ? » : les idées une par une (carte dans Envies, pastille dans Idées).
+  const openSwipe = () => router.push(swipePath(tripId));
   const swipeCard =
     places.length > 0 ? (
       <Card
-        onPress={() => router.push(swipePath(tripId))}
+        onPress={openSwipe}
         accessibilityLabel={`${t('discover.swipe.entryTitle')}. ${t('discover.swipe.entryHint')}`}
         testID="discover-swipe">
         <View style={[styles.budgetRow, { gap: spacing.md }]}>
@@ -311,9 +315,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       </Card>
     ) : null;
   const shown = ranked.slice(0, view === 'map' ? 20 : limit);
-  const filterSummary = anchor
-    ? [anchor.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ')
-    : undefined;
+  const filterSummary = [anchor?.label, `${reachKm} km`, activeBrand].filter(Boolean).join(' · ');
+  // Filtres qui ne sont pas à leur valeur de départ : point de départ, rayon, enseigne, prix.
+  const activeFilters = [anchor?.key !== anchors[0]?.key, radiusKm !== DEFAULT_RADIUS_KM, activeBrand !== null, showAllPrices].filter(Boolean).length;
   // Ce qui va avec ce voyage, le plus parlant devant : pas de sortie en ville pour un bivouac, ni de thème sans aucun lieu
   // autour du séjour. Les goûts du groupe et le filtre en cours restent toujours là.
   const nearby = useNearby(ctx, places);
@@ -377,21 +381,16 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </Text>
             ) : null}
             {view === 'list' && isGuidedTheme(filter) ? excursionsRow : null}
-            {view === 'list' ? swipeCard : null}
-            {/* Des rendez-vous tombent pendant le séjour : une ligne qui mène à l'Agenda. */}
-            {view === 'list' && city && seasonal.during.length > 0 ? (
-              <Card padding="none">
-                <ListRow
-                  title={tn('discover.panels.during', seasonal.during.length)}
-                  left={<Icon name="sparkles-outline" tone="accent" />}
-                  onPress={() => setPanel('agenda')}
-                  chevron
-                  testID="discover-to-agenda"
-                />
-              </Card>
-            ) : null}
-            {/* --- Filtres rangés : les idées passent d'abord ------------------------------ */}
-            <MoreOptions title={t('discover.screen.filters')} summary={filterSummary} testID="discover-filters">
+            {/* --- Une seule rangée d'actions : les idées passent d'abord -------------------- */}
+            <IdeasActions
+              onSwipe={view === 'list' && places.length > 0 ? openSwipe : undefined}
+              onFilters={() => setSheet('filters')}
+              activeFilters={activeFilters}
+              summary={filterSummary}
+              onFarParks={farParks.length > 0 ? () => setSheet('farParks') : undefined}
+            />
+            <FarParksSheet visible={sheet === 'farParks'} onClose={() => setSheet(null)} items={farParks} onOpen={open} />
+            <Sheet visible={sheet === 'filters'} onClose={() => setSheet(null)} title={t('discover.screen.filters')} scroll testID="discover-filters-sheet">
               <View style={{ gap: spacing.lg }}>
                 {/* --- Autour de… et rayon ------------------------------------------------ */}
               <View style={{ gap: spacing.sm }}>
@@ -460,7 +459,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 </View>
               ) : null}
               </View>
-            </MoreOptions>
+            </Sheet>
 
             {/* --- Un peu pour chacun ----------------------------------------------------- */}
             {picks.length > 0 ? (
@@ -500,8 +499,6 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 />
               </View>
             ) : null}
-
-            <FarParksBlock items={farParks} onOpen={open} />
 
             {/* --- Suggestions ------------------------------------------------------------ */}
             <View style={{ gap: spacing.sm }}>
@@ -610,6 +607,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     </>
   );
 
+  // Des rendez-vous tombent pendant le séjour : leur nombre sur l'onglet Agenda.
+  const panels = PANELS.map((option) => (option.value === 'agenda' && city ? { ...option, badge: seasonal.during.length } : option));
+
   return (
     <Screen
       scroll
@@ -634,7 +634,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </>
             }
           />
-          <SubTabs options={PANELS} value={panel} onChange={setPanel} accessibilityLabel={t('discover.panels.label')} testID="discover-panels" />
+          <SubTabs options={panels} value={panel} onChange={setPanel} accessibilityLabel={t('discover.panels.label')} testID="discover-panels" />
         </View>
       }
       testID="discover-screen">

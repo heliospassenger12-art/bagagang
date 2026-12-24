@@ -182,6 +182,8 @@ export const discover = {
   },
   farParks: {
     title: 'À une journée d’ici',
+    short: 'À une journée',
+    hint: 'Grands parcs, 25 à 150 km',
     line: '{kind} · ≈ {km} km à vol d’oiseau',
     a11y: '{name}, {kind}, à environ {km} kilomètres à vol d’oiseau',
     info: 'Grands parcs de loisirs entre 25 et 150 km, les plus connus d’abord (Wikidata et Wikipédia). Distance à vol d’oiseau : la route est plus longue. Ni prix ni horaires : voyez le site du parc.',
@@ -210,6 +212,11 @@ export const discover = {
     allBrands: 'Toutes',
     brandA11y: 'Ne montrer que {brand} ({count})',
     filters: 'Filtres',
+    filtersActive: {
+      one: '{count} actif',
+      other: '{count} actifs',
+    },
+    actions: 'Actions',
     allThemes: 'Tous',
     // « Avec… » : des idées regroupées par genre de lieu, jamais un label « adapté ».
     withBaby: 'Avec un bébé',

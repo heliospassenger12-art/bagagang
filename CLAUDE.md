@@ -306,8 +306,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
 - **Explorer, en quatre volets** (`DiscoverScreen` ; « Activités » / « Découvrir » dans ce document = cet onglet) :
-  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; filtres rangés dans
-  `MoreOptions` ; liste / carte par l'icône en haut), « Agenda » (rendez-vous éphémères, matchs, recherches du moment),
+  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; sous les thèmes, UNE
+  rangée de pastilles, `IdeasActions` : « Ça vous tente ? », « Filtres » et « À une journée » en feuilles, rien d'autre avant les
+  suggestions ; liste / carte par l'icône en haut), « Agenda » (nombre sur l'onglet ; rendez-vous éphémères, matchs, recherches du moment),
   « Pratique » (station de ski, « Sur place », transports, catalogue du séjour en détail), « Envies » (les miennes,
   celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
 
@@ -411,7 +412,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   recherches web neutres (sujet, lieu, mois ; rien sur la personne), jamais une boutique ou un match inventé.
 
 - **Parcs à une journée** (`docs/parcs/`, `src/data/catalog/farParks.ts` GÉNÉRÉ par `gen.py`, `src/domain/farParks.ts`,
-  `FarParksBlock`) : 151 grands parcs d'Europe (attractions, aquatiques, zoos, aquariums) connus d'au moins
+  `FarParksSheet`) : 151 grands parcs d'Europe (attractions, aquatiques, zoos, aquariums) connus d'au moins
   8 Wikipédia, avec article français. Explorer › Idées montre « À une journée d'ici » : au plus 6 parcs entre 25 et
   150 km À VOL D'OISEAU du point choisi, les plus connus d'abord, jamais un lieu déjà proposé pour la ville.
   « Ouvert » = aucun signe de fermeture sur Wikidata le jour du relevé. Un parc douteux s'écarte dans `REJECTED`
