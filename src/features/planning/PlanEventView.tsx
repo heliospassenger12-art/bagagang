@@ -36,6 +36,7 @@ import {
 
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
+import { isRoadTrip } from '@/domain/roadTrip';
 import { isHomeStay, planEventIcon, planEventLabel } from './excursionDisplay';
 import { ExcursionSummary } from './ExcursionSummary';
 import { goBackOr, planningPath, ticketPath } from './planDisplay';
@@ -66,7 +67,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const transport = isTransport(event.type);
   const excursion = readExcursion(event);
   // Chez soi ou chez des proches (créé sans rappel ni billet) : ni dates ni rappels à l'écran, seulement l'adresse.
-  const homeStay = isHomeStay(event);
+  const homeStay = isHomeStay(event, isRoadTrip(trip.destination));
   const back = () => goBackOr(planningPath(tripId));
   const subgroups = useSubgroups(tripId);
   const going = isAttending(event, me.id, trip, subgroups);

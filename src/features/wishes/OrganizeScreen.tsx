@@ -63,6 +63,7 @@ import {
 
 import { DayAgenda, type AgendaBlock } from './DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
+import { isRoadTrip } from '@/domain/roadTrip';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
 const WEATHER_ICONS: Record<WeatherKind, IconName> = {
@@ -138,7 +139,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const plannedTime = (item: PlannedItem) => {
     const event = eventById.get(item.id);
     const time = `${formatTime(item.startsAt, trip.timezone)} – ${formatTime(item.endsAt, trip.timezone)}`;
-    return event ? planEventWhen(event, time) : time;
+    return event ? planEventWhen(event, time, isRoadTrip(trip.destination)) : time;
   };
   // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
   useEffect(() => clearSlotTarget(), []);

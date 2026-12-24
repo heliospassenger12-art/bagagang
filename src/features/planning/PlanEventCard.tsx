@@ -8,6 +8,7 @@ import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { planEventIcon, planEventLabel, planEventWhen } from './excursionDisplay';
 import { eventTimeRange, routeLabel } from './planModel';
+import { useIsRoadTrip } from './useIsRoadTrip';
 
 export interface PlanEventCardProps {
   event: PlanEvent;
@@ -31,7 +32,8 @@ export interface PlanEventCardProps {
  */
 export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, onPress }: PlanEventCardProps) {
   const { colors, radius, spacing } = useTheme();
-  const when = planEventWhen(event, eventTimeRange(event, deviceTz));
+  const road = useIsRoadTrip();
+  const when = planEventWhen(event, eventTimeRange(event, deviceTz), road);
   const route = routeLabel(event);
   const reminderCount = event.reminders.length;
 
@@ -53,7 +55,7 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, attend
           <View style={[styles.metaItem, { gap: spacing.xs }]}>
             <Icon name={planEventIcon(event)} size={15} tone="primary" />
             <Text variant="footnote" weight="semibold" tone="primary" numberOfLines={2} style={styles.owner} testID={`plan-event-time-${event.id}`}>
-              {planEventWhen(event, shortWhen)}
+              {planEventWhen(event, shortWhen, road)}
             </Text>
           </View>
           <Text variant="subhead" weight="semibold" numberOfLines={3}>

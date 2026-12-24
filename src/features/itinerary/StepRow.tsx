@@ -9,6 +9,7 @@ import { t, tn } from '@/i18n';
 import { Button, Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
 import { MapBubble } from './MapBubble';
+import { useIsRoadTrip } from '@/features/planning/useIsRoadTrip';
 
 export interface StepRowProps {
   step: ItineraryStep;
@@ -55,7 +56,8 @@ export function StepRow({
 }: StepRowProps) {
   const { colors, spacing } = useTheme();
   const { event } = step;
-  const when = planEventWhen(event, eventTimeRange(event, deviceTz));
+  const road = useIsRoadTrip();
+  const when = planEventWhen(event, eventTimeRange(event, deviceTz), road);
   const place = routeLabel(event);
   const missing = missingPoints(event);
   const transport = isTransport(event.type);
