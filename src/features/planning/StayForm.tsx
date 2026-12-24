@@ -102,6 +102,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
           endsAt: to ? pickerDateToUtc(to, trip.timezone) : null,
           endTimezone: to ? trip.timezone : null,
           location: address.trim(),
+          // Chez soi ou chez des proches : pas de « check-in », donc aucun rappel. Une location garde les rappels conseillés.
+          ...(who === 'own' ? { reminders: [] } : {}),
         },
         me.id,
       );

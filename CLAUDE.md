@@ -456,7 +456,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **« Où dormez-vous ? »** (`StayHomeCard`, Explorer › Pratique) : tout le monde ne réserve pas (amis, famille). Sans
   logement visible (adresse écrite ou point), la carte ouvre l'écran « Où dormez-vous ? » (`/planning/new?stay=1`, `StayForm`, refait le 24/12) :
   DEUX choix (« Chez moi, chez des proches » / « Location »), puis un menu de la sorte de logement (`KINDS` : elle ne donne que le
-  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer ». Location : « Ajouter ma réservation »
+  TITRE, aucune colonne en base). Chez soi ou des proches : l'ADRESSE, « Enregistrer », AUCUN rappel (le « check-in » ne vaut que pour une location). Location : « Ajouter ma réservation »
   (capture, PDF, mail : le même import que les billets, `ImportBookingSheet`), ou l'adresse à la main. Voyage à UN endroit : AUCUNE
   date demandée (tout le séjour) ; road trip : arrivée et départ. Étape privée. Le point GPS n'est plus demandé nulle part pour un
   logement (ni ici, ni dans le fil : `lodgingMissing` = lieu et fin, ni sur sa fiche) ; sur le téléphone, l'adresse est cherchée
