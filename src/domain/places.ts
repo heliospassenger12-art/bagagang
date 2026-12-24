@@ -82,7 +82,9 @@ export type PlaceKind =
   | 'bakery'
   | 'pharmacy'
   | 'vet'
-  | 'petShop';
+  | 'petShop'
+  | 'guide'
+  | 'travelAgency';
 
 /** 0 = gratuit, 1 = € (petit prix), 2 = €€, 3 = €€€. */
 export type PriceLevel = 0 | 1 | 2 | 3;
@@ -1035,19 +1037,34 @@ export const DEFAULT_DURATION_BY_KIND: Record<PlaceKind, number> = {
   pharmacy: 15,
   vet: 30,
   petShop: 20,
+  guide: 30,
+  travelAgency: 30,
 };
+
+/** Guides et agences (« Excursions ») : l'étiquette le dit (`office=guide`, `shop=travel_agency`), jamais le nom. */
+export const GUIDE_FILTERS = { guides: ['["office"="guide"]'], agencies: ['["shop"="travel_agency"]'] } as const;
+
+function guideKind(tags: Record<string, string>): PlaceKind | null {
+  if (tags.office === 'guide') return 'guide';
+  return tags.shop === 'travel_agency' ? 'travelAgency' : null;
+}
 
 /**
  * Façon de lire une réponse : `places` (lieux à visiter, restaurants, loisirs), `daily` (commerces
- * utiles : supermarché, épicerie, boulangerie, pharmacie) ou `venues` (stades et salles de match).
+ * utiles : supermarché, épicerie, boulangerie, pharmacie), `venues` (stades et salles de match) ou
+ * `guides` (guides et agences de voyages : aucun goût, jamais mélangés aux idées de sortie).
  * Le même élément n'a pas le même rôle selon la demande : une boulangerie-café est un café dans les
  * idées de sortie, une boulangerie dans « Sur place ».
  */
-export type OsmMode = 'places' | 'daily' | 'venues';
+export type OsmMode = 'places' | 'daily' | 'venues' | 'guides';
 
 function kindFor(tags: Record<string, string>, mode: OsmMode): { kind: PlaceKind; themes: InterestTheme[] } | null {
   if (mode === 'daily') {
     const kind = dailyKind(tags);
+    return kind ? { kind, themes: [] } : null;
+  }
+  if (mode === 'guides') {
+    const kind = guideKind(tags);
     return kind ? { kind, themes: [] } : null;
   }
   if (mode === 'venues') return isVenue(tags) ? { kind: 'stadium', themes: ['sport'] } : null;

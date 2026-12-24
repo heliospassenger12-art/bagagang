@@ -14,9 +14,10 @@ import { areaPlaces } from '@/domain/tripCatalog';
 import { FAR_PARKS } from '@/data/catalog';
 import type { InterestTheme } from '@/domain/types';
 import { INTEREST_THEMES } from '@/domain/interests';
-import { featuredThemes, tripStyle } from '@/domain/themeGroups';
+import { featuredThemes, isGuidedTheme, tripStyle } from '@/domain/themeGroups';
 import { PartnerMention } from '@/features/partners';
 import { CatalogStatus } from '@/features/stay/CatalogStatus';
+import { excursionsPath } from '@/features/planning/excursionDisplay';
 import { matchesPath } from '@/features/stay/stayDisplay';
 import { StayShortcuts } from '@/features/stay/StayShortcuts';
 import { useStayCatalog } from '@/features/stay/useStayCatalog';
@@ -343,6 +344,19 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
     />
   );
 
+  const excursionsRow = (
+    <Card padding="none">
+      <ListRow
+        title={t('planning.excursion.find.open')}
+        subtitle={t('planning.excursion.find.openHint')}
+        left={<Icon name="compass-outline" tone="warning" />}
+        onPress={() => router.push(excursionsPath(tripId))}
+        chevron
+        testID="discover-excursions"
+      />
+    </Card>
+  );
+
   // --- Idées : les lieux, et rien d'autre ------------------------------------------------------
   const ideas = anchor ? (
           <>
@@ -359,6 +373,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                 {filterHint}
               </Text>
             ) : null}
+            {view === 'list' && isGuidedTheme(filter) ? excursionsRow : null}
             {view === 'list' ? swipeCard : null}
             {/* Des rendez-vous tombent pendant le séjour : une ligne qui mène à l'Agenda. */}
             {view === 'list' && city && seasonal.during.length > 0 ? (
@@ -557,6 +572,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       {stay && placeName ? (
         <LiveSearchCard placeName={placeName} stayStart={stay.start} onMatches={() => router.push(matchesPath(tripId))} />
       ) : null}
+      {excursionsRow}
       {city ? <SeasonalEventsBlock mode="later" items={seasonal.later} cityName={city.name} tripId={tripId} meId={me.id} /> : null}
     </>
   ) : (

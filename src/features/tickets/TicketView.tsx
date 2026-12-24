@@ -6,6 +6,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone } from '@/domain/dates';
+import { isExcursion } from '@/domain/excursion';
 import { canManage, canView, GROUP } from '@/domain/permissions';
 import type { Ticket } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -228,7 +229,7 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
               )}
             </View>
             {/* Le billet a un événement au planning : on prévient que les deux se partagent ensemble. */}
-            {mine && ticket.planEventId ? (
+            {mine && ticket.planEventId && !(linkedEvent && isExcursion(linkedEvent)) ? (
               <Text variant="footnote" tone="secondary" testID="ticket-share-note">
                 {t('tickets.detail.shareNote')}
               </Text>

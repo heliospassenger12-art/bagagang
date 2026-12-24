@@ -126,6 +126,8 @@ export const KIND_ICONS: Record<PlaceKind, IconName> = {
   pharmacy: 'medkit-outline',
   vet: 'medkit-outline',
   petShop: 'paw-outline',
+  guide: 'compass-outline',
+  travelAgency: 'briefcase-outline',
 };
 
 export const EVENT_TASTE_ICONS: Record<EventTaste, IconName> = {

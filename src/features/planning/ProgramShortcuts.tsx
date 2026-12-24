@@ -4,9 +4,12 @@ import type { ID } from '@/domain/types';
 import { t } from '@/i18n';
 import { Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 
+import { excursionsPath } from './excursionDisplay';
+
 /**
  * En tête de « Programme » : la « Proposition de séjour » (son seul accès avec l'étape du fil) et l'invitation à
- * importer les billets qui ne sont pas des transports (concert, musée, événement) : ils rejoignent le séjour.
+ * importer les billets qui ne sont pas des transports (concert, musée, événement) : ils rejoignent le séjour ; puis les
+ * excursions guidées (en trouver une, ou ranger celle qu'on a réservée).
  */
 export function ProgramShortcuts({ tripId, propose }: { tripId: ID; propose: boolean }) {
   const { spacing } = useTheme();
@@ -32,6 +35,15 @@ export function ProgramShortcuts({ tripId, propose }: { tripId: ID; propose: boo
         onPress={() => router.push(`/trip/${tripId}/tickets/new?for=program`)}
         chevron
         testID="planning-import-tickets"
+      />
+      <Divider inset={spacing.lg} />
+      <ListRow
+        title={t('planning.excursion.shortcut')}
+        subtitle={t('planning.excursion.shortcutHint')}
+        left={<Icon name="compass-outline" tone="warning" />}
+        onPress={() => router.push(excursionsPath(tripId))}
+        chevron
+        testID="planning-excursions"
       />
     </Card>
   );

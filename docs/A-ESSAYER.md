@@ -30,6 +30,16 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] Envies : choisir des thèmes, puis « Ça vous tente ? » autour de votre logement ; « Envies » n'est plus qu'une liste.
 - [ ] Programme → « Proposition de séjour » : agenda de 6 h à minuit, changer de jour, passer en Liste, revenir : votre choix est gardé.
 
+## 0 ter. Excursions et safaris (nouveau)
+- [ ] Programme → « Une excursion, un safari ? » → « J'ai réservé : la ranger » : sorte, jour, heure et lieu de rendez-vous, retour.
+- [ ] La fiche montre le rendez-vous en premier ; « Itinéraire » ouvre Plans ou Google Maps au bon endroit. ★
+- [ ] « Plus d'options » : prestataire, départ, à emporter ; puis « Ajouter à ma valise » (deux fois : pas de doublon).
+- [ ] « Ajouter le billet », puis « Noter le prix » : tout reste relié à la même excursion.
+- [ ] Prévoir autre chose à la même heure : « En même temps » apparaît, et la « Proposition de séjour » ne met rien entre le rendez-vous et le retour.
+- [ ] « Lire ma confirmation » → « Coller un mail » : copier un VRAI mail d'excursion, vérifier le rendez-vous et le retour. ★
+- [ ] Même page : toucher « Safari » ou « Motoneige » ouvre une recherche web avec votre ville et votre mois.
+- [ ] Rappels la veille et une heure avant le rendez-vous. ★
+
 ## 1. Importer une réservation (nouveau)
 - [ ] Nouveau voyage → « Déjà réservé ? Importer » → copier un VRAI mail Airbnb ou Booking, puis « Coller » ★
 - [ ] Vérifier ce qui a été lu : dates, heure d'arrivée, adresse, prix total, référence. Corriger si besoin.

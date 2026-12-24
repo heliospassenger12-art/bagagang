@@ -16,6 +16,7 @@ import {
   DAILY_RADIUS_KM,
   DEFAULT_DURATION_BY_KIND,
   dailyGroupOf,
+  GUIDE_FILTERS,
   mergePlaces,
   safeWebsite,
   THRILL_RADIUS_KM,
@@ -31,8 +32,9 @@ import { normalizeSports } from './sports';
 import type { InterestTheme, PlanEvent } from './types';
 
 /** Parties téléchargées autour du CENTRE d'une étape. */
-/** `extra` (ajoutée après coup) : sensations fortes, aires de jeux, parcs à chiens. Un téléphone qui a déjà le reste ne télécharge qu'elle. */
-export const CATALOG_PARTS = ['visit', 'eat', 'fun', 'sport', 'extra'] as const;
+/** `extra` (ajoutée après coup) : sensations fortes, aires de jeux, parcs à chiens. `guide`, de même : guides et agences
+ * (« Excursions »). Un téléphone qui a déjà le reste ne télécharge que ce qui manque. */
+export const CATALOG_PARTS = ['visit', 'eat', 'fun', 'sport', 'extra', 'guide'] as const;
 export type CatalogPart = (typeof CATALOG_PARTS)[number];
 /** `daily` : commerces utiles, cherchés autour du LOGEMENT quand il est placé. */
 export type CatalogJob = CatalogPart | 'daily';
@@ -44,6 +46,7 @@ export const JOB_MODE: Readonly<Record<CatalogJob, OsmMode>> = {
   fun: 'places',
   sport: 'venues',
   extra: 'places',
+  guide: 'guides',
   daily: 'daily',
 };
 
@@ -111,6 +114,14 @@ export function catalogBlocks(job: CatalogJob, round: number, found: readonly Pl
       ];
       return rounds[round] ?? null;
     }
+    case 'guide':
+      return round > 0
+        ? null
+        : [
+            // Un bureau de guides est souvent hors de la ville ; une agence, dans la ville.
+            { filters: GUIDE_FILTERS.guides, radiusKm: 30, limit: 60 },
+            { filters: GUIDE_FILTERS.agencies, radiusKm: 10, limit: 60 },
+          ];
     case 'daily': {
       if (round >= DAILY_RINGS_KM.length) return null;
       const lacking = round === 0 ? [...DAILY_GROUPS] : lackingDailyGroups(found);
@@ -406,7 +417,7 @@ export function catalogTasks(state: CatalogState, targets: readonly CatalogTarge
 }
 
 export interface CatalogProgress {
-  /** Parties attendues pour ces étapes (5 par étape + les commerces utiles). */
+  /** Parties attendues pour ces étapes (6 par étape + les commerces utiles). */
   total: number;
   /** Parties déjà sur le téléphone (même anciennes). */
   done: number;
@@ -537,6 +548,14 @@ export function areaVenues(area: CatalogArea | undefined): Venue[] {
         Number(!!b.place.wikidata) - Number(!!a.place.wikidata) ||
         a.distanceMeters - b.distanceMeters,
     );
+}
+
+/** Guides d'abord, puis agences de voyages, du plus proche au plus loin du centre de l'étape. */
+export function areaGuides(area: CatalogArea | undefined): Venue[] {
+  if (!area) return [];
+  return decodeRows(area.parts.guide?.rows)
+    .map((place) => ({ place, distanceMeters: haversineMeters(area.center, place) }))
+    .sort((a, b) => Number(b.place.kind === 'guide') - Number(a.place.kind === 'guide') || a.distanceMeters - b.distanceMeters);
 }
 
 export interface DailyPlace {

@@ -6,12 +6,13 @@
  *
  * Logique pure (aucun import React/Expo), testée dans `bookingImport.test.ts`.
  */
-import { isValidISODate, zonedWallTimeToUtc } from './dates';
+import { addDays, isValidISODate, zonedWallTimeToUtc } from './dates';
 import { normalizeDestination, type Destination } from './destinations';
+import { BRING_MAX, PROVIDER_MAX, splitBring, type ExcursionKind } from './excursion';
 import { getCurrency, toMinor } from './money';
 import type { CurrencyCode, ISODate, TicketType } from './types';
 
-export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'activity' | 'other';
+export type BookingKind = 'lodging' | 'flight' | 'train' | 'bus' | 'boat' | 'car' | 'activity' | 'excursion' | 'other';
 
 const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
   lodging: 'hotel',
@@ -21,6 +22,7 @@ const TICKET_TYPE_OF: Record<BookingKind, TicketType | null> = {
   boat: 'boat',
   car: null,
   activity: 'concert',
+  excursion: 'other',
   other: null,
 };
 
@@ -43,6 +45,23 @@ export interface BookingDraft {
   currency: CurrencyCode | null;
   address: string;
   reference: string;
+  /** Excursion guidée seulement : `startTime` et `address` sont alors ceux du RENDEZ-VOUS, `endTime` le retour. */
+  outing?: BookingOuting;
+}
+
+/** Ce qui est écrit sur une excursion, en plus du reste ; vide ou `null` quand le texte ne le dit pas. */
+export interface BookingOuting {
+  kind: ExcursionKind;
+  provider: string;
+  /** Heure de départ de la sortie, si elle est écrite en plus du rendez-vous. */
+  startTime: string | null;
+  bring: string[];
+  /** Adresse écrite sans dire que c'est le rendez-vous : gardée dans les notes. */
+  otherAddress: string;
+}
+
+export function emptyOuting(): BookingOuting {
+  return { kind: 'other', provider: '', startTime: null, bring: [], otherAddress: '' };
 }
 
 export function emptyBooking(): BookingDraft {
@@ -517,6 +536,167 @@ function detectReference(lines: readonly string[]): string {
 }
 
 // ---------------------------------------------------------------------------
+// Excursion guidée : rendez-vous, retour, prestataire, à emporter
+// ---------------------------------------------------------------------------
+
+const EXCURSION_WORDS: readonly [ExcursionKind, RegExp][] = [
+  ['sledDogs', /\b(chiens? de tra[îi]neaux?|dog[- ]?sled(?:ding)?|husky|huskies)\b/i],
+  ['snowmobile', /\b(motoneiges?|snowmobil(?:e|es|ing))\b/i],
+  ['sleigh', /\b(tra[îi]neaux?|sleigh)\b/i],
+  ['safari', /\bsafaris?\b/i],
+  ['hike', /(\brandonn[ée]e (?:guid[ée]e|accompagn[ée]e)|\bguided hik(?:e|ing)\b|\bguided trek\b)/i],
+  ['boat', /\b(sortie (?:en )?(?:bateau|mer)|excursion en (?:bateau|mer)|boat (?:trip|tour)|whale watching)\b/i],
+  ['dayTrip', /(\bexcursion (?:à|d['’]une|de) (?:la )?journ[ée]e|\bday (?:trip|tour)\b|\bvisite d['’]une journ[ée]e)/i],
+  ['other', /\bexcursions?\b/i],
+];
+/** Mots d'un spectacle ou d'un musée : « Safari » dans un titre de concert n'est pas une excursion. */
+const SHOW_WORDS = /\b(concert|festival|spectacle|th[ée][âa]tre|exposition|mus[ée]e|museum)\b/i;
+
+const MEETING_PLACE = /^(?:(?:point|lieu|adresse) (?:de|du) (?:rendez[- ]vous|rdv|rencontre|prise en charge)|meeting (?:point|place|location)|pick[- ]?up (?:point|place|location))\b/i;
+const MEETING_TIME = /^(?:heure (?:de|du) (?:rendez[- ]vous|rdv|rencontre|prise en charge)|meeting time|pick[- ]?up time)\b/i;
+const MEETING = /^(?:rendez[- ]vous|rdv|meeting|pick[- ]?up|prise en charge)\b/i;
+const RETURN = /^(?:heure (?:de|du) (?:retour|fin)|(?:date et heure de )?retour|fin (?:de (?:la |l['’])?(?:sortie|excursion|visite|safari|activit[ée]))|return(?: time)?|end time)\b/i;
+const OUTING_START = /^(?:heure (?:de|du) (?:d[ée]part|d[ée]but)|d[ée]part|d[ée]but|start(?:ing)? time|departure(?: time)?)\b/i;
+const OPERATOR = /^(?:prestataire|organisateur|op[ée]rateur|votre guide|nom du guide|your guide|(?:tour |local |activity )?operator|activity provider)\s*[:：]\s*(.*)$|^(?:organis[ée]e? par|operated by|provided by)\s*[:：]?\s+(.+)$/i;
+const BRING = /^(?:(?:ce qu['’]il faut )?(?:à )?(?:apporter|emporter|pr[ée]voir)|what to bring|(?:please )?bring|to bring)\s*[:：]?\s*(.*)$/i;
+const BULLET = /^[-–•*·]\s*\S/;
+/** « 15 min avant », « environ 1 h » : une durée, pas une heure de rendez-vous. */
+const RELATIVE = /\b(avant|before|prior|apr[èe]s|after|dur[ée]e|duration)\b/i;
+
+function excursionKindOf(text: string): ExcursionKind | null {
+  return EXCURSION_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? null;
+}
+
+const isLabel = (line: string) => /[:：]\s*$/.test(line) || [MEETING_PLACE, MEETING_TIME, MEETING, RETURN, OUTING_START, OPERATOR, BRING].some((label) => label.test(line));
+
+/** Texte écrit après le libellé, ou sur la ligne d'après quand le libellé est seul. */
+function labelValue(lines: readonly string[], index: number, label: RegExp): string {
+  const same = cleanLine(lines[index].replace(label, '').replace(/^\s*[:：]/, ''));
+  if (same) return same;
+  const next = lines[index + 1] ?? '';
+  return next && !isLabel(next) ? cleanLine(next) : '';
+}
+
+const MONTH_WORDS = 'janv|f[ée]v|mars|avr|mai|juin|juil|ao[ûu]t|sept|oct|nov|d[ée]c|jan|feb|mar|apr|may|jun|jul|aug|sep|dec';
+
+/** Une ligne « Rendez-vous : … » moins sa date et son heure : le lieu, s'il en reste un. */
+function placeOf(value: string): string {
+  const rest = value
+    .replace(/\b(?:le |on )?(?:lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun)\p{L}*\.?,?\s+(?=\d)/giu, '')
+    .replace(/\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\b/g, '')
+    .replace(new RegExp(`\\b(?:le )?\\d{1,2}(?:er|st|nd|rd|th)?\\s+(?:${MONTH_WORDS})\\p{L}*\\.?(?:\\s+\\d{4})?`, 'giu'), '')
+    .replace(/(?:(?:^|\s)(?:à|at|vers|from)\s+)?\b\d{1,2}\s*(?::|h)\s*(?:\d{2})?\s*(?:am|pm)?\b|\b\d{1,2}\s*(?:am|pm)\b/gi, '')
+    .replace(/^[\s,;.–·-]+|[\s,;–·-]+$/g, '');
+  return (rest.match(/\p{L}/gu)?.length ?? 0) >= 4 ? cleanLine(rest).slice(0, 120) : '';
+}
+
+interface FoundOuting {
+  meetingPlace: string;
+  meetingTime: string | null;
+  meetingDate: ISODate | null;
+  returnTime: string | null;
+  returnDate: ISODate | null;
+  outing: BookingOuting;
+}
+
+/** Lit les libellés d'une excursion. Un libellé absent laisse le champ vide : rien n'est déduit. */
+function readOuting(lines: readonly string[], today: ISODate): FoundOuting {
+  const found: FoundOuting = { meetingPlace: '', meetingTime: null, meetingDate: null, returnTime: null, returnDate: null, outing: emptyOuting() };
+  const { outing } = found;
+  lines.forEach((line, index) => {
+    const time = (label: RegExp) => {
+      const value = labelValue(lines, index, label);
+      return RELATIVE.test(value) ? null : timeOnLine(value);
+    };
+    const date = (label: RegExp) => datesInLine(labelValue(lines, index, label), today)[0] ?? null;
+    if (MEETING_PLACE.test(line)) {
+      const value = labelValue(lines, index, MEETING_PLACE);
+      found.meetingPlace ||= placeOf(value);
+      found.meetingTime ??= time(MEETING_PLACE);
+    } else if (MEETING_TIME.test(line)) {
+      found.meetingTime ??= time(MEETING_TIME);
+      found.meetingDate ??= date(MEETING_TIME);
+    } else if (MEETING.test(line)) {
+      // « Rendez-vous le 12 juin à 8h30 » donne l'heure ; le lieu n'est repris que derrière un « : ».
+      found.meetingTime ??= time(MEETING);
+      found.meetingDate ??= date(MEETING);
+      if (/^[^:：]{0,20}[:：]/.test(line) && !RELATIVE.test(line)) found.meetingPlace ||= placeOf(labelValue(lines, index, MEETING));
+    } else if (RETURN.test(line)) {
+      if (found.returnTime === null) {
+        found.returnTime = time(RETURN);
+        if (found.returnTime) found.returnDate = date(RETURN);
+      }
+    } else if (OUTING_START.test(line)) {
+      outing.startTime ??= time(OUTING_START);
+      found.meetingDate ??= date(OUTING_START);
+    }
+    const operator = OPERATOR.exec(line);
+    if (operator && !outing.provider) {
+      const next = lines[index + 1] ?? '';
+      outing.provider = cleanLine(operator[1] || operator[2] || (isLabel(next) ? '' : next)).slice(0, PROVIDER_MAX);
+    }
+    const bring = BRING.exec(line);
+    if (bring && outing.bring.length === 0) {
+      let items = bring[1];
+      if (!items) {
+        const below: string[] = [];
+        for (const next of lines.slice(index + 1, index + 13)) {
+          if (!BULLET.test(next)) break;
+          below.push(next);
+        }
+        const [next = ''] = lines.slice(index + 1, index + 2);
+        items = below.length ? below.join('\n') : isLabel(next) ? '' : next;
+      }
+      outing.bring = splitBring(items.slice(0, BRING_MAX));
+    }
+  });
+  return found;
+}
+
+/**
+ * Le texte parle-t-il d'une excursion ? Il faut le mot (« safari », « sortie en bateau »…), et, si autre chose y ressemble
+ * aussi (un hôtel, un vol cités dans le mail), un rendez-vous écrit. Un site de logement ou de transport n'en est jamais une.
+ */
+function outingKind(text: string, base: BookingKind, provider: string, hasMeeting: boolean): ExcursionKind | null {
+  if (provider && PROVIDERS.some((entry) => entry.name === provider && entry.kind !== 'activity' && entry.kind !== 'other')) return null;
+  const kind = excursionKindOf(text);
+  if (kind === null) return hasMeeting && PROVIDERS.some((entry) => entry.name === provider && entry.kind === 'activity') ? 'other' : null;
+  if (hasMeeting) return kind;
+  const alike = base === 'other' || base === 'boat' || (base === 'activity' && !SHOW_WORDS.test(text));
+  return alike ? kind : null;
+}
+
+function asExcursion(draft: BookingDraft, lines: readonly string[], today: ISODate): BookingDraft {
+  const found = readOuting(lines, today);
+  const kind = outingKind(lines.join('\n'), draft.kind, draft.provider, Boolean(found.meetingPlace || found.meetingTime));
+  if (kind === null) return draft;
+  // « Lieu de rendez-vous » ressemble à une adresse : on le retire pour trouver l'autre, s'il y en a une.
+  const other = detectAddress(lines.filter((line) => !MEETING_PLACE.test(line)));
+  const startDate = found.meetingDate ?? draft.startDate;
+  // Plusieurs jours seulement si les deux dates sont écrites ensemble (« du 12 au 14 juin ») ou au retour.
+  const range = lines.some((line) => {
+    const dates = datesInLine(line, today);
+    return draft.endDate !== null && startDate !== null && dates.includes(startDate) && dates.includes(draft.endDate);
+  });
+  // Sans heure de rendez-vous écrite, on reprend l'heure de départ : c'est elle qu'il ne faut pas manquer.
+  const startTime = found.meetingTime ?? found.outing.startTime ?? (startDate === draft.startDate ? draft.startTime : null);
+  const written = found.returnDate ?? (range ? draft.endDate : null);
+  // Rentré après minuit (« 20:00 → 01:00 ») : le lendemain.
+  const sameDay = found.returnTime && startDate ? (startTime && found.returnTime < startTime ? addDays(startDate, 1) : startDate) : null;
+  const endDate = startDate && written && written >= startDate ? written : sameDay;
+  return {
+    ...draft,
+    kind: 'excursion',
+    startDate,
+    startTime,
+    endDate,
+    endTime: found.returnTime,
+    address: found.meetingPlace,
+    outing: { ...found.outing, kind, otherAddress: other === found.meetingPlace ? '' : other },
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Ensemble
 // ---------------------------------------------------------------------------
 
@@ -536,13 +716,14 @@ export function parseBooking(text: string, today: ISODate): BookingDraft {
     .filter(Boolean);
   if (!lines.length) return emptyBooking();
   const found = detectKind(lines.join('\n'));
-  return {
+  const draft: BookingDraft = {
     ...found,
     ...detectDates(lines, today, found.kind),
     ...detectAmount(lines),
     address: detectAddress(lines),
     reference: detectReference(lines),
   };
+  return asExcursion(draft, lines, today);
 }
 
 /**

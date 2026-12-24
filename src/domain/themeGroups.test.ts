@@ -4,6 +4,7 @@ import {
   eventPlaceKinds,
   eventSeasonalKinds,
   featuredThemes,
+  isGuidedTheme,
   normalizeEventTastes,
   THEME_GROUPS,
   themeLayout,
@@ -14,6 +15,11 @@ import {
 const STYLES: TripStyle[] = ['city', 'weekend', 'beach', 'boat', 'ski', 'trek', 'bivouac', 'festival', 'roadTrip', 'any'];
 
 describe('thèmes rangés par catégories', () => {
+  it('« Excursions » est proposé avec « Dehors » et « Sensations », pas avec les musées ni « Tout »', () => {
+    expect(['nature', 'water', 'snow', 'thrills'].every(isGuidedTheme)).toBe(true);
+    expect(['museums', 'localFood', 'wellness', 'all', 'group'].some(isGuidedTheme)).toBe(false);
+  });
+
   it('chaque thème est dans une catégorie, et une seule', () => {
     expect(THEME_GROUPS.flatMap((group) => group.themes).sort()).toEqual([...INTEREST_THEMES].sort());
   });

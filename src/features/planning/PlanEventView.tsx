@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDateTime, tzOffsetMinutes } from '@/domain/dates';
+import { readExcursion } from '@/domain/excursion';
 import { canManage, canView, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
 import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
@@ -35,7 +36,9 @@ import {
 
 import { AttendeesLine } from './AttendeesLine';
 import { DetailRow } from './DetailRow';
-import { goBackOr, PLAN_TYPE_ICONS, planningPath, planTypeLabel, ticketPath } from './planDisplay';
+import { planEventIcon, planEventLabel } from './excursionDisplay';
+import { ExcursionSummary } from './ExcursionSummary';
+import { goBackOr, planningPath, ticketPath } from './planDisplay';
 import { dateTimeWithZone, isTransport, reminderLine } from './planModel';
 import { joinNames, peopleNames, useSubgroups } from './subgroupDisplay';
 
@@ -61,6 +64,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
   const ownerName = usersById[event.ownerId]?.name ?? '?';
   const ticketVisible = !!linkedTicket && canView(linkedTicket, me.id, trip);
   const transport = isTransport(event.type);
+  const excursion = readExcursion(event);
   const back = () => goBackOr(planningPath(tripId));
   const subgroups = useSubgroups(tripId);
   const going = isAttending(event, me.id, trip, subgroups);
@@ -116,7 +120,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
       scroll
       header={
         <ScreenHeader
-          title={planTypeLabel(event.type)}
+          title={planEventLabel(event)}
           back={back}
           right={
             mine ? (
@@ -135,7 +139,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
         {/* --- Titre et partage ------------------------------------------- */}
         <View style={[styles.hero, { gap: spacing.md }]}>
           <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
-            <Icon name={PLAN_TYPE_ICONS[event.type]} size={28} tone="primary" />
+            <Icon name={planEventIcon(event)} size={28} tone="primary" />
           </View>
           <View style={[styles.flex, { gap: spacing.sm }]}>
             <Text variant="title" accessibilityRole="header" testID="plan-event-title">
@@ -161,7 +165,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
           </View>
         </View>
 
-        {/* --- Horaires et lieux ------------------------------------------ */}
+        {/* --- Excursion : rendez-vous, retour, billet, à emporter ---------- */}
+        {excursion ? <ExcursionSummary ctx={ctx} event={event} details={excursion} mine={mine} /> : (
+        /* --- Horaires et lieux ------------------------------------------ */
         <Card elevated={false} padding="md">
           <DetailRow
             icon="time-outline"
@@ -211,6 +217,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             </>
           ) : null}
         </Card>
+        )}
 
         {/* --- Qui y va ? ------------------------------------------------------- */}
         {trip.memberIds.length > 1 ? (
@@ -281,7 +288,7 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
 
         {/* --- Actions ---------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
-          {event.ticketId && ticketVisible ? (
+          {event.ticketId && ticketVisible && !excursion ? (
             <Button
               title={t('planning.detail.seeTicket')}
               icon="ticket-outline"
@@ -291,10 +298,20 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
               testID="plan-event-ticket"
             />
           ) : null}
-          {event.ticketId && !ticketVisible && linkedTicket ? (
+          {event.ticketId && !ticketVisible && linkedTicket && !excursion ? (
             <Text variant="footnote" tone="secondary">
               {t('planning.detail.ticketHidden')}
             </Text>
+          ) : null}
+          {excursion ? (
+            <Button
+              title={t('planning.excursion.detail.price')}
+              icon="wallet-outline"
+              variant="secondary"
+              onPress={() => router.push(`/trip/${tripId}/expense/new?event=${event.id}`)}
+              fullWidth
+              testID="excursion-price"
+            />
           ) : null}
           <Button
             title={t('planning.detail.sendToChat')}

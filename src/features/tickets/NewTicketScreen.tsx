@@ -2,7 +2,9 @@ import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
+import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { canManage } from '@/domain/permissions';
 import { errorMessage } from '@/features/common/errorMessage';
 import { goBackOr, planningPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ImportBookingSheet, saveImport, TripUnavailable } from '@/features/trip';
@@ -33,11 +35,15 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me } = ctx;
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
-  const params = useLocalSearchParams<{ for?: string }>();
+  const params = useLocalSearchParams<{ for?: string; event?: string; mail?: string }>();
+  // Billet d'une excursion déjà au programme : il s'y relie au lieu de créer un second événement.
+  const linked = useRow('planEvents', params.event);
+  const forEvent = linked && linked.tripId === tripId && canManage(linked, me.id) && !linked.ticketId ? linked : null;
   const [scope, setScope] = useState<TicketScope>(params.for === 'program' ? 'program' : 'transport');
   const [importMenu, setImportMenu] = useState(false);
   // « Plusieurs à la fois, ou un mail » : tout est ajouté en privé au voyage (billets, étapes, prix).
-  const [severalOpen, setSeveralOpen] = useState(false);
+  // `?mail=1` (« Lire ma confirmation » d'Excursions) l'ouvre tout de suite.
+  const [severalOpen, setSeveralOpen] = useState(params.mail === '1');
   const [severalKey, setSeveralKey] = useState(0);
   const openSeveral = () => {
     setSeveralKey((key) => key + 1);
@@ -136,7 +142,8 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
         ctx={ctx}
         picked={picked}
         detection={detection}
-        scope={scope}
+        scope={forEvent ? 'program' : scope}
+        forEvent={forEvent}
         onChangeFile={backToSource}
         onSaved={() => {
           pendingFile.current = null;
@@ -163,11 +170,11 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
         <Card style={{ gap: spacing.md }}>
           <View style={[styles.row, { gap: spacing.md }]}>
             <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-              <Icon name={scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={22} tone="primary" />
+              <Icon name={forEvent ? 'ticket-outline' : scope === 'program' ? 'musical-notes-outline' : 'airplane-outline'} size={22} tone="primary" />
             </View>
             <View style={styles.flex}>
               <Text variant="headline" accessibilityRole="header">
-                {t(`tickets.source.${scope}.intro`)}
+                {forEvent ? forEvent.title : t(`tickets.source.${scope}.intro`)}
               </Text>
               <Text variant="footnote" tone="secondary">
                 {t('tickets.source.importHint')}
@@ -191,8 +198,13 @@ function NewTicket({ ctx }: { ctx: TripContext }) {
                 <Divider inset={spacing.lg} />
               </>
             )}
-            <SourceRow title={t('tickets.source.several')} icon="documents-outline" onPress={openSeveral} disabled={busy} testID="import-open" />
-            <Divider inset={spacing.lg} />
+            {/* Relier un billet à une excursion : un seul fichier, sinon l'import créerait un second événement. */}
+            {forEvent ? null : (
+              <>
+                <SourceRow title={t('tickets.source.several')} icon="documents-outline" onPress={openSeveral} disabled={busy} testID="import-open" />
+                <Divider inset={spacing.lg} />
+              </>
+            )}
             <SourceRow title={t('tickets.source.manual')} icon="create-outline" onPress={manual} disabled={busy} testID="ticket-source-manual" />
           </Card>
         </View>

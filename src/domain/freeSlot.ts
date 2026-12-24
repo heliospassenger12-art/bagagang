@@ -7,7 +7,8 @@
  *   sont l'arrivée ; on propose au plus tôt une heure après qu'ils sont arrivés ;
  * - jamais pendant un autre événement du programme (vol, visite…), avec une heure de battement
  *   après un transport (sortir de l'aéroport, de la gare) ;
- * - un hébergement ou un événement très long (location de voiture) ne bloque rien : c'est un « fond » ;
+ * - un hébergement ou un événement très long (location de voiture) ne bloque rien : c'est un « fond » ; une excursion
+ *   bloque toute sa durée, du rendez-vous au retour ;
  * - de 9 h à 22 h, par demi-heure, à l'heure du voyage ; premier jour qui a de la place.
  */
 import { isTransport } from './itinerary';
@@ -27,7 +28,7 @@ export const SLOT_STEP_MINUTES = 30;
 const DEFAULT_EVENT_MINUTES = 60;
 const MINUTE = 60_000;
 
-export type SlotEvent = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'>;
+export type SlotEvent = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'> & { notes?: string };
 
 export interface FreeSlotInput {
   trip: Pick<Trip, 'startDate' | 'endDate' | 'timezone'>;

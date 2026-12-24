@@ -3,8 +3,10 @@
  * a validé (logement ou trajet au planning, dépense, billets). Tout est PRIVÉ, comme ce que l'on crée
  * soi-même : la personne le partagera au groupe quand elle voudra. Rien n'est envoyé hors du téléphone.
  */
-import { bookingInstants, ticketTypeOfBooking, type BookingKind } from '@/domain/bookingImport';
+import { db } from '@/data/db';
+import { bookingInstants, ticketTypeOfBooking, type BookingKind, type BookingOuting } from '@/domain/bookingImport';
 import { zonedDayOf } from '@/domain/dates';
+import { EXCURSION_REMINDERS, isExcursion, writeExcursionNotes } from '@/domain/excursion';
 import type { CurrencyCode, ExpenseCategory, ID, ISODate, PlanEventType } from '@/domain/types';
 
 import { requireTripMember } from './guards';
@@ -12,7 +14,7 @@ import { createExpense } from './expenses';
 import { deleteFile } from './files';
 import { geocodeAddress } from './places';
 import { createPlanEvent, updatePlanEvent } from './planning';
-import { createTicket, type TicketInput } from './tickets';
+import { attachTicketToEvent, createTicket, type TicketInput } from './tickets';
 
 /** Billet de l'import, avec le jour et l'heure LUS dans le document quand il y en a (heure du lieu). */
 export interface ImportTicketInput extends TicketInput {
@@ -38,6 +40,9 @@ export interface BookingImportInput {
      * Il devient alors DEUX événements (aller à la date de début, retour à la date de fin).
      */
     returnTitle?: string;
+    /** Excursion : ce qui se range dans les notes (la base n'a pas de colonnes pour cela), et ses notes libres. */
+    outing?: BookingOuting;
+    notes?: string;
   } | null;
   /** Prix payé : dépense perso (privée), hors comptes du groupe tant qu'on ne la partage pas. */
   expense: { title: string; amountMinor: number; currency: CurrencyCode; date: ISODate; kind?: BookingKind } | null;
@@ -63,14 +68,26 @@ const EVENT_TYPE: Record<BookingKind, PlanEventType> = {
   boat: 'boat',
   car: 'car',
   activity: 'activity',
+  // La base en ligne n'a pas de type « excursion » : une activité, avec ses détails dans les notes.
+  excursion: 'activity',
   other: 'other',
 };
 
 function categoryOf(kind: BookingKind): ExpenseCategory {
   if (kind === 'lodging') return 'lodging';
-  if (kind === 'activity') return 'activities';
+  if (kind === 'activity' || kind === 'excursion') return 'activities';
   if (kind === 'other') return 'other';
   return 'transport';
+}
+
+function excursionNotes({ outing, notes }: NonNullable<BookingImportInput['event']>): string {
+  return writeExcursionNotes({
+    kind: outing?.kind ?? 'other',
+    provider: outing?.provider ?? '',
+    startTime: outing?.startTime ?? null,
+    bring: outing?.bring ?? [],
+    notes: notes ?? '',
+  });
 }
 
 /**
@@ -91,7 +108,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
   };
 
   const event = input.event;
-  const roundTrip = Boolean(event && event.returnTitle && event.kind !== 'lodging' && event.kind !== 'activity' && event.kind !== 'other' && event.endDate);
+  const roundTrip = Boolean(event && event.returnTitle && event.kind !== 'lodging' && event.kind !== 'activity' && event.kind !== 'excursion' && event.kind !== 'other' && event.endDate);
   const addEvent = async (title: string, when: Parameters<typeof bookingInstants>[0]): Promise<ID | null> => {
     const instants = event ? bookingInstants(when, trip.timezone) : null;
     if (!event || !instants) return null;
@@ -107,6 +124,7 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
           endTimezone: instants.endsAt ? trip.timezone : null,
           location: event.address,
           reference: event.reference,
+          ...(event.kind === 'excursion' ? { notes: excursionNotes(event), reminders: EXCURSION_REMINDERS.map((reminder) => ({ ...reminder })) } : {}),
           // Sans heure écrite dans le mail : pas de rappel à une heure qu'on aurait inventée.
           ...(instants.timed ? {} : { reminders: [] }),
         },
@@ -164,6 +182,11 @@ export async function importBooking(tripId: ID, input: BookingImportInput, actor
         ((result.eventId && ticketDay === event.startDate) || (result.returnEventId && ticketDay === event.endDate)),
     );
     const created = await attempt(() => createTicket(tripId, ticket, actorId, { addToPlanning: Boolean(ticket.startsAt) && !covered }));
+    // Excursion : son billet s'ouvre depuis sa fiche (le premier ; un événement n'en porte qu'un).
+    const imported = created && covered && result.eventId ? db.get('planEvents', result.eventId) : undefined;
+    if (created && imported && isExcursion(imported) && !imported.ticketId && !created.planEventId) {
+      await attempt(() => attachTicketToEvent(created.id, imported.id, actorId));
+    }
     if (created) result.ticketIds.push(created.id);
     else if (ticket.file) await deleteFile(ticket.file);
   }

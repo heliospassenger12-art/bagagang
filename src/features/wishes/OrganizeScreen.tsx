@@ -30,6 +30,7 @@ import { discoverPath, themesPath } from '@/features/discover/discoverDisplay';
 import { clearSlotTarget, setSlotTarget } from '@/features/discover/slotTarget';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { levelLabel, useTripBudget } from '@/features/discover/useTripBudget';
+import { planEventWhen } from '@/features/planning/excursionDisplay';
 import { capitalize, planEventPath } from '@/features/planning/planDisplay';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
@@ -132,6 +133,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const events = useMemo(() => allEvents.filter((event) => canView(event, me.id, trip)), [allEvents, me.id, trip]);
 
   const titleById = useMemo(() => new Map(events.map((event) => [event.id, event.title])), [events]);
+  const eventById = useMemo(() => new Map(events.map((event) => [event.id, event])), [events]);
+  /** Heures d'un événement déjà prévu ; « Heure à préciser » pour une excursion sans heure de rendez-vous. */
+  const plannedTime = (item: PlannedItem) => {
+    const event = eventById.get(item.id);
+    const time = `${formatTime(item.startsAt, trip.timezone)} – ${formatTime(item.endsAt, trip.timezone)}`;
+    return event ? planEventWhen(event, time) : time;
+  };
   // Revenu sur la proposition : la case qu'on voulait remplir n'est plus en attente.
   useEffect(() => clearSlotTarget(), []);
 
@@ -373,7 +381,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             {row.free ? (
               <FreeRow day={day.day} free={row.free} timezone={trip.timezone} onChoose={() => chooseFor(day.day, row.free)} />
             ) : row.planned ? (
-              <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} timezone={trip.timezone} />
+              <PlannedRow item={row.planned} title={titleById.get(row.planned.id) ?? ''} time={plannedTime(row.planned)} />
             ) : (
               <SlotRow
                 mealNote={mealNote}
@@ -414,15 +422,17 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
       }
       if (row.planned) {
         const { id } = row.planned;
+        const when = plannedTime(row.planned);
         const title = titleById.get(id) ?? '';
         return {
           ...base,
+          time: when,
           key: `planned-${id}`,
           title,
           icon: 'calendar',
           tone: 'success',
           onPress: () => router.push(planEventPath(tripId, id)),
-          accessibilityLabel: t('wishes.organizeScreen.plannedA11y', { time, title }),
+          accessibilityLabel: t('wishes.organizeScreen.plannedA11y', { time: when, title }),
           testID: `organize-planned-${id}`,
         };
       }
@@ -757,9 +767,8 @@ function SlotRow({
 }
 
 /** Déjà au programme : la case est remplie. Rien à cocher (l'événement existe déjà). */
-function PlannedRow({ item, title, timezone }: { item: PlannedItem; title: string; timezone: string }) {
+function PlannedRow({ item, title, time }: { item: PlannedItem; title: string; time: string }) {
   const { spacing } = useTheme();
-  const time = `${formatTime(item.startsAt, timezone)} – ${formatTime(item.endsAt, timezone)}`;
   return (
     <View
       style={[styles.row, { gap: spacing.md, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }]}

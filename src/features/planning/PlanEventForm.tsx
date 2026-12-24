@@ -9,17 +9,15 @@ import {
   parseISODate,
   pickerDateToUtc,
   pickerDateToUtcKeeping,
-  todayISO,
   utcToPickerDate,
   timeZoneLabel,
   zonedDayOf,
 } from '@/domain/dates';
-import { FIRST_SLOT_MINUTES, firstFreeSlot } from '@/domain/freeSlot';
 import { endPointOf, startPointOf, type GeoPoint } from '@/domain/itinerary';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import { defaultReminders } from '@/domain/reminders';
 import { attendanceOf, type Attendance } from '@/domain/subgroups';
-import type { ISODate, PlanEvent, PlanEventType, TimeZone, Trip } from '@/domain/types';
+import type { ISODate, PlanEvent, PlanEventType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { GpsPointSection } from '@/features/itinerary/GpsPointSection';
 import { itineraryPath } from '@/features/itinerary/itineraryPaths';
@@ -32,6 +30,8 @@ import { setPlanEventAttendance } from '@/services/planningGroups';
 import { Button, Chip, DateField, MoreOptions, Screen, ScreenHeader, Text, TextField, useTheme, useToast } from '@/ui';
 
 import { AttendeesField } from './AttendeesField';
+import { ExcursionForm } from './ExcursionForm';
+import { defaultStart } from './planDefaults';
 import { capitalize, goBackOr, PLAN_TYPE_ICONS, planEventPath, planningPath, planTypeLabel } from './planDisplay';
 import { isTransport, PLAN_TYPES, sortReminders, type ReminderDraft } from './planModel';
 import { RemindersEditor } from './RemindersEditor';
@@ -64,28 +64,12 @@ export interface PlanEventPreset {
   endDay?: ISODate | null;
 }
 
-/**
- * Date proposée à la création : le premier créneau libre du programme (jamais pendant le vol
- * d'arrivée ni avant, voir `firstFreeSlot`), le jour demandé s'il y en a un, sinon dès le premier
- * jour du voyage (rien si le voyage est terminé et qu'aucun jour n'est demandé). L'heure est celle
- * du voyage, posée telle quelle dans le sélecteur (converti à l'enregistrement).
- */
 /** Fin proposée : le jour demandé, en fin de matinée. */
 function presetEnd(day?: ISODate | null): Date | null {
   if (!day) return null;
   const date = parseISODate(day);
   if (Number.isNaN(date.getTime())) return null;
   date.setHours(11, 0, 0, 0);
-  return date;
-}
-
-function defaultStart(trip: Trip, events: readonly PlanEvent[], day?: ISODate | null): Date | null {
-  if (!day && trip.endDate < todayISO()) return null;
-  const slot = firstFreeSlot({ trip, events, day: day || null });
-  const date = parseISODate(slot?.day ?? (day || trip.startDate));
-  if (Number.isNaN(date.getTime())) return null;
-  const minutes = slot?.minutes ?? FIRST_SLOT_MINUTES;
-  date.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
   return date;
 }
 
@@ -159,6 +143,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     setAttendance(next.visibility === 'group' ? { mode: 'all' } : { mode: 'people', userIds: [me.id] });
   };
   const [saving, setSaving] = useState(false);
+  // « Excursion » a son propre formulaire (rendez-vous, retour, à emporter).
+  const [excursion, setExcursion] = useState(false);
 
   const transport = isTransport(type);
   // « Plus d'options » s'ouvre d'office si l'événement en a déjà de remplies (ou si un point vient de la carte).
@@ -352,6 +338,10 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
     />
   );
 
+  if (excursion) {
+    return <ExcursionForm ctx={ctx} event={event} onDone={onDone} preset={preset} origin={origin} onOther={editing ? undefined : () => setExcursion(false)} />;
+  }
+
   return (
     <Screen
       scroll
@@ -395,6 +385,15 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
                 testID={`plan-form-type-${option}`}
               />
             ))}
+            <Chip
+              label={t('planning.excursion.label')}
+              icon="compass-outline"
+              onPress={() => {
+                haptics.selection();
+                setExcursion(true);
+              }}
+              testID="plan-form-type-excursion"
+            />
           </View>
         </View>
 

@@ -21,7 +21,7 @@ const TARGET: CatalogTarget = { center: catalogPoint(ANNECY), daily: spot.search
 const KEY = catalogKey(TARGET.center);
 const DAILY_KEY = catalogKey(TARGET.daily);
 
-type Job = 'visit' | 'eat' | 'fun' | 'sport' | 'extra' | 'daily';
+type Job = 'visit' | 'eat' | 'fun' | 'sport' | 'extra' | 'guide' | 'daily';
 
 /** Reconnaît la partie demandée d'après les étiquettes de la demande. */
 function jobOf(query: string): Job {
@@ -29,6 +29,7 @@ function jobOf(query: string): Job {
   if (query.includes('"leisure"="stadium"')) return 'sport';
   if (query.includes('fitness_centre')) return 'fun';
   if (query.includes('zip_line') || query.includes('playground')) return 'extra';
+  if (query.includes('"office"="guide"')) return 'guide';
   if (query.includes('restaurant|cafe')) return 'eat';
   return 'visit';
 }
@@ -40,6 +41,7 @@ const ELEMENTS: Record<Job, unknown[]> = {
   eat: [node(3, { name: 'Chez Lise', amenity: 'restaurant' })],
   fun: [node(4, { name: 'Bowling du Lac', leisure: 'bowling_alley' })],
   extra: [node(8, { name: 'Essai Via Ferrata du Roc', highway: 'via_ferrata' }), node(9, { name: 'Essai Aire du Pâquier', leisure: 'playground' })],
+  guide: [node(10, { name: 'Essai Guides', office: 'guide' }), node(11, { name: 'Essai Safari Guides', shop: 'gift' })],
   sport: [node(5, { name: 'Parc des Sports', leisure: 'stadium', sport: 'soccer;athletics', capacity: '15 660' })],
   daily: [node(6, { name: 'Pharmacie du Lac', amenity: 'pharmacy' }, 0.01), node(7, { shop: 'bakery' }, 0.012)],
 };
@@ -84,8 +86,8 @@ describe('catalogue du séjour : téléchargement', () => {
     const server = fakeServer();
     expect(await run(server.fetcher)).toBe('idle');
     // Restaurants : à pied, le quartier, puis plus loin (il y en a peu). Commerces : 2, 5 puis 15 km.
-    expect(server.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'extra', 'extra', 'daily', 'daily', 'daily']);
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 6, done: 6 });
+    expect(server.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'extra', 'extra', 'guide', 'daily', 'daily', 'daily']);
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 7, done: 7 });
 
     const area = catalog().areas[KEY];
     expect(areaPlaces(area).map((place) => place.name)).toEqual(['Château d’Annecy', 'Jardins de l’Europe', 'Bowling du Lac', 'Essai Via Ferrata du Roc', 'Essai Aire du Pâquier', 'Chez Lise']);
@@ -127,7 +129,7 @@ describe('catalogue du séjour : téléchargement', () => {
     expect(up.queries).toEqual([]);
     // Demandée par la personne : tout de suite.
     expect(await run(up.fetcher, { manual: true })).toBe('idle');
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 6, done: 6 });
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 7, done: 7 });
   });
 
   it('chaque demande se présente (le serveur refuse les demandes anonymes), et l’échec dit ce que chaque serveur a répondu', async () => {
@@ -158,7 +160,7 @@ describe('catalogue du séjour : téléchargement', () => {
     const flaky = fakeServer({ fail: { fun: 'error' } });
     expect(await run(flaky.fetcher)).toBe('error');
     // Un refus sur une partie ne prive pas des suivantes (stades, commerces).
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 6, done: 5 });
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 7, done: 6 });
     expect(areaPlaces(catalog().areas[KEY]).map((place) => place.name)).toEqual(['Château d’Annecy', 'Jardins de l’Europe', 'Essai Via Ferrata du Roc', 'Essai Aire du Pâquier', 'Chez Lise']);
     expect(catalog().daily[DAILY_KEY].rows).toHaveLength(2);
 
@@ -167,7 +169,7 @@ describe('catalogue du séjour : téléchargement', () => {
     const up = fakeServer();
     expect(await run(up.fetcher)).toBe('idle');
     expect(up.jobs()).toEqual(['fun']);
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 6, done: 6 });
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 7, done: 7 });
   });
 
   it('réponse coupée par le serveur : jamais gardée comme une vraie réponse', async () => {
@@ -183,7 +185,7 @@ describe('catalogue du séjour : téléchargement', () => {
     expect(entry.partial).toBe(true);
     expect(entry.rows).toHaveLength(2);
     // Elle compte comme arrivée (l'écran la montre déjà)…
-    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 6, done: 6 });
+    expect(catalogProgress(catalog(), [TARGET])).toEqual({ total: 7, done: 7 });
     // …et dix minutes plus tard elle est complétée.
     clock += 11 * 60_000;
     const up = fakeServer();
@@ -196,7 +198,7 @@ describe('catalogue du séjour : téléchargement', () => {
     await run(fakeServer().fetcher);
     const forced = fakeServer();
     expect(await run(forced.fetcher, { force: true, manual: true })).toBe('idle');
-    expect(forced.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'extra', 'extra', 'daily', 'daily', 'daily']);
+    expect(forced.jobs()).toEqual(['visit', 'visit', 'visit', 'visit', 'eat', 'eat', 'eat', 'fun', 'sport', 'extra', 'extra', 'guide', 'daily', 'daily', 'daily']);
 
     // 31 jours plus tard, sans réseau : l'ancien catalogue reste, et l'écran ne signale rien.
     clock += 31 * 86_400_000;
@@ -217,7 +219,7 @@ describe('catalogue du séjour : téléchargement', () => {
     const first = run(server.fetcher);
     expect(await run(server.fetcher)).toBe('running');
     expect(await first).toBe('idle');
-    expect(server.queries).toHaveLength(14);
+    expect(server.queries).toHaveLength(15);
   });
 
   it('aucune étape : rien à faire ; réinitialisation : tout est oublié', async () => {

@@ -9,6 +9,7 @@ import { newEntity } from '@/data/ids';
 import { getTemplate } from '@/domain/checklistTemplates';
 import { buildItemsFromTemplate, nextSortIndex, toggleItemPatch } from '@/domain/checklists';
 import { adaptTemplateItems, sanitizePackingContext, type PackingContext } from '@/domain/packingPlan';
+import { normalizeSearch } from '@/domain/places';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import type { Checklist, ChecklistCategory, ChecklistItem, ChecklistKind, ID } from '@/domain/types';
 
@@ -111,6 +112,28 @@ export async function addChecklistItem(checklistId: ID, input: ChecklistItemInpu
     sortIndex: nextSortIndex(siblings),
   };
   return db.insert('checklistItems', item);
+}
+
+/**
+ * « À emporter » d'une excursion → sa valise : ajoute ce qui n'y est pas déjà (sans tenir compte de la casse ni des
+ * accents). `checklistId` absent : une valise privée est créée. Renvoie le nombre de lignes ajoutées.
+ */
+export async function addToPackingList(
+  target: { tripId: ID; checklistId: ID | null; newTitle: string },
+  labels: readonly string[],
+  actorId: ID,
+): Promise<{ checklistId: ID; added: number }> {
+  const checklistId = target.checklistId ?? (await createChecklist({ tripId: target.tripId, title: target.newTitle, kind: 'packing' }, actorId)).id;
+  const known = new Set(db.list('checklistItems', (item) => item.checklistId === checklistId).map((item) => normalizeSearch(item.label)));
+  let added = 0;
+  for (const label of labels) {
+    const key = normalizeSearch(label);
+    if (!label.trim() || known.has(key)) continue;
+    known.add(key);
+    await addChecklistItem(checklistId, { label, category: 'gear' }, actorId);
+    added += 1;
+  }
+  return { checklistId, added };
 }
 
 function requireItemAccess(itemId: ID, actorId: ID): ChecklistItem {

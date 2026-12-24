@@ -8,6 +8,7 @@ import {
   citiesIn,
   destinationIn,
   emptyBooking,
+  emptyOuting,
   isEmptyBooking,
   parseBooking,
   ticketTypeOfBooking,
@@ -19,6 +20,7 @@ import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { formatMoney, parseAmountInput } from '@/domain/money';
 import { formatRoute, MAX_ROUTE_STOPS } from '@/domain/roadTrip';
 import type { CurrencyCode, ISODate, TicketType } from '@/domain/types';
+import { excursionKindLabel } from '@/features/planning/excursionDisplay';
 import type { TicketDetection } from '@/features/tickets/ticketModel';
 import { t, tn } from '@/i18n';
 import type { BookingImportInput, ImportTicketInput } from '@/services/bookingImport';
@@ -104,6 +106,20 @@ function sameBooking(a: BookingDraft, b: BookingDraft): boolean {
   return a.startDate === b.startDate || a.startDate === b.endDate || a.endDate === b.startDate;
 }
 
+/** Ce que les documents disent de l'excursion, réuni ; rien pour une autre réservation. */
+function mergedOuting(a: BookingDraft, b: BookingDraft): Pick<BookingDraft, 'outing'> {
+  if (!a.outing || !b.outing) return a.outing || b.outing ? { outing: a.outing ?? b.outing } : {};
+  return {
+    outing: {
+      kind: a.outing.kind === 'other' ? b.outing.kind : a.outing.kind,
+      provider: a.outing.provider || b.outing.provider,
+      startTime: a.outing.startTime ?? b.outing.startTime,
+      bring: a.outing.bring.length ? a.outing.bring : b.outing.bring,
+      otherAddress: a.outing.otherAddress || b.outing.otherAddress,
+    },
+  };
+}
+
 function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
   // La confirmation complète (deux dates, ou une date tout court) mène ; l'autre comble les trous.
   const score = ({ booking }: PendingItem) => (hasTwoDates(booking) ? 2 : booking.startDate ? 1 : 0);
@@ -126,6 +142,7 @@ function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
       currency: priced.currency,
       address: a.address || b.address,
       reference: a.reference || b.reference,
+      ...mergedOuting(a, b),
     },
     amountText: main.amountText || other.amountText,
     tickets: [...first.tickets, ...second.tickets],
@@ -190,11 +207,13 @@ export function hasImportContent(item: PendingItem, tripCurrency: CurrencyCode):
 }
 
 export function itemTitle(item: PendingItem): string {
-  const { kind, provider } = item.booking;
-  const label = t(`trip.import.kind.${kind}`);
+  const { kind, outing } = item.booking;
+  const provider = (kind === 'excursion' && outing?.provider) || item.booking.provider;
+  // « Safari » en dit plus que « Excursion ».
+  const label = kind === 'excursion' && outing ? excursionKindLabel(outing.kind) : t(`trip.import.kind.${kind}`);
   if (provider) return t('trip.import.eventTitle', { kind: label, provider });
   // Musée, visite, réservation inconnue : le nom du fichier en dit plus que « Réservation ».
-  const named = kind === 'other' || kind === 'activity' ? item.tickets[0]?.detection : undefined;
+  const named = kind === 'other' || kind === 'activity' || (kind === 'excursion' && (outing?.kind ?? 'other') === 'other') ? item.tickets[0]?.detection : undefined;
   return named && named.source !== 'photoText' && named.title.trim() ? named.title.trim() : label;
 }
 
@@ -258,7 +277,7 @@ export function destinationOf(items: readonly PendingItem[]): { name: string; ma
   }
   if (stays.length) return { name: stays[0].city.name, main: stays[0].city };
 
-  for (const item of of(['activity', 'other'])) {
+  for (const item of of(['activity', 'excursion', 'other'])) {
     const city = destinationIn(item.booking.address, item.text, DESTINATIONS);
     if (city) return { name: city.name, main: city };
   }
@@ -299,7 +318,7 @@ export function formPatchFrom(pending: PendingImport, values: TripFormValues): P
 
 /** Trajet avec deux dates : un aller et un retour (un logement, lui, couvre tout le séjour). */
 export function isRoundTrip(booking: BookingDraft): boolean {
-  return !['lodging', 'activity', 'other'].includes(booking.kind) && hasTwoDates(booking);
+  return !['lodging', 'activity', 'excursion', 'other'].includes(booking.kind) && hasTwoDates(booking);
 }
 
 function ticketInput(item: PendingItem, { document, detection }: PendingTicket, planned: boolean): ImportTicketInput {
@@ -322,6 +341,16 @@ function ticketInput(item: PendingItem, { document, detection }: PendingTicket, 
     seat: detection.seat,
     passengerName: detection.passengerName,
     planned,
+  };
+}
+
+/** Détails d'une excursion ; une adresse dont le texte ne dit pas que c'est le rendez-vous va dans les notes. */
+function outingInput({ kind, outing, provider }: BookingDraft) {
+  if (kind !== 'excursion') return {};
+  const details = outing ?? emptyOuting();
+  return {
+    outing: { ...details, provider: details.provider || provider },
+    notes: details.otherAddress ? t('trip.import.otherAddress', { address: details.otherAddress }) : '',
   };
 }
 
@@ -356,6 +385,7 @@ export function toImportInputs(pending: PendingImport, tripCurrency: CurrencyCod
               endTime: booking.endTime,
               address: booking.address.trim(),
               reference: booking.reference.trim(),
+              ...outingInput(booking),
               ...(isRoundTrip(booking)
                 ? { title: t('trip.import.outbound', { title }), returnTitle: t('trip.import.return', { title }) }
                 : {}),

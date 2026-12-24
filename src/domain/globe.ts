@@ -600,6 +600,8 @@ export const FAMILY_OF_KIND: Record<PlaceKind, PlaceFamily> = {
   dogPark: 'nature',
   vet: 'out',
   petShop: 'out',
+  guide: 'out',
+  travelAgency: 'out',
   theatre: 'out',
   opera: 'out',
   golf: 'nature',

@@ -18,6 +18,8 @@
  *   avant tout le reste ; l'envie qu'ils réalisent n'est plus placée ailleurs ; s'ils tombent sur un
  *   événement déjà prévu, ils sont rendus dans `clashes`.
  */
+import { AGENDA_START_HOUR } from './dayAgenda';
+import { isExcursion } from './excursion';
 import { arrivalInstant, busyOf, TRANSPORT_BUFFER_MINUTES, type Busy, type SlotEvent } from './freeSlot';
 import { haversineMeters, isTransport, type GeoPoint } from './itinerary';
 import { slotInstant, slotOf } from './places';
@@ -182,6 +184,8 @@ interface DayState {
 interface PlannedSpan extends PlannedItem {
   start: number;
   end: number;
+  /** Excursion de plusieurs jours : montrée chaque jour qu'elle occupe. */
+  everyDay: boolean;
 }
 
 /** Heures réelles d'un événement du programme, `null` s'il ne bloque rien (hébergement, date illisible). */
@@ -189,7 +193,12 @@ function plannedSpan(event: SlotEvent): PlannedSpan | null {
   const busy = busyOf(event);
   if (!busy) return null;
   const end = isTransport(event.type) ? busy.end - TRANSPORT_BUFFER_MINUTES * MINUTE : busy.end;
-  return { id: event.id, startsAt: new Date(busy.start).toISOString(), endsAt: new Date(end).toISOString(), start: busy.start, end };
+  return { id: event.id, startsAt: new Date(busy.start).toISOString(), endsAt: new Date(end).toISOString(), start: busy.start, end, everyDay: isExcursion(event) };
+}
+
+/** L'événement occupe-t-il une partie de ce jour, entre 6 h et minuit (un retour à 2 h du matin ne compte pas) ? */
+function inWakingHours(item: PlannedSpan, day: ISODate, tz: TimeZone): boolean {
+  return item.start < Date.parse(slotInstant(addDays(day, 1), 0, tz)) && Date.parse(slotInstant(day, AGENDA_START_HOUR * 60, tz)) < item.end;
 }
 
 function departureLimit(day: ISODate, lastDay: ISODate, tz: TimeZone, events: readonly SlotEvent[]): number | null {
@@ -422,7 +431,7 @@ export function draftProgram(input: DraftInput): ProgramDraft {
       weather: state.weather,
       slots: [...state.slots].sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
       planned: planned
-        .filter((item) => slotOf(item.startsAt, tz).day === state.day)
+        .filter((item) => slotOf(item.startsAt, tz).day === state.day || (item.everyDay && inWakingHours(item, state.day, tz)))
         .map(({ id, startsAt, endsAt }) => ({ id, startsAt, endsAt }))
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
       free: freeMoments(state, tz),

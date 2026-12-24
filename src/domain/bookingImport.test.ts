@@ -285,3 +285,83 @@ describe('texte démesuré', () => {
     expect(Date.now() - started).toBeLessThan(3000);
   });
 });
+
+describe('excursion guidée', () => {
+  it('lit rendez-vous, départ, retour, prestataire et ce qu’il faut apporter', () => {
+    const draft = parseBooking(
+      `Votre safari est confirmé
+Prestataire : Essai Savane
+Date : 14 juin 2027
+Point de rendez-vous : Parking Essai, 1 rue Exemple
+Heure de rendez-vous : 08h30
+Départ : 09:00
+Retour : 17h
+À apporter : eau, casquette ; jumelles
+Adresse : 5 avenue Exemple, 75001 Paris
+Référence : ESSAI-123
+Total : 120,00 €`,
+      TODAY,
+    );
+    expect(draft).toMatchObject({
+      kind: 'excursion',
+      startDate: '2027-06-14',
+      startTime: '08:30',
+      endDate: '2027-06-14',
+      endTime: '17:00',
+      address: 'Parking Essai, 1 rue Exemple',
+      reference: 'ESSAI-123',
+      amountMinor: 12000,
+      outing: {
+        kind: 'safari',
+        provider: 'Essai Savane',
+        startTime: '09:00',
+        bring: ['eau', 'casquette', 'jumelles'],
+        otherAddress: '5 avenue Exemple, 75001 Paris',
+      },
+    });
+  });
+
+  it('lit un mail anglais, avec une prise en charge à l’hôtel et une liste à puces', () => {
+    const draft = parseBooking(
+      `Snowmobile tour – booking confirmed
+Operated by Essai Arctic
+Date: 3 February 2027
+Pick-up point
+Hotel Essai lobby
+Pick-up time: 8:15 AM
+Return time: 1 PM
+What to bring:
+- warm gloves
+- driving licence
+Please arrive 10 minutes before`,
+      TODAY,
+    );
+    expect(draft).toMatchObject({ kind: 'excursion', startTime: '08:15', endTime: '13:00', address: 'Hotel Essai lobby' });
+    expect(draft.outing).toMatchObject({ kind: 'snowmobile', provider: 'Essai Arctic', bring: ['warm gloves', 'driving licence'] });
+  });
+
+  it('laisse vide ce qui n’est pas écrit', () => {
+    const draft = parseBooking('Sortie en bateau\nLe 12 juin 2027\nMerci de vous présenter 15 min avant le départ', TODAY);
+    expect(draft).toMatchObject({ kind: 'excursion', startDate: '2027-06-12', startTime: null, endDate: null, endTime: null, address: '' });
+    expect(draft.outing).toEqual({ kind: 'boat', provider: '', startTime: null, bring: [], otherAddress: '' });
+  });
+
+  it('sépare l’heure et le lieu d’une ligne « Rendez-vous : … »', () => {
+    const draft = parseBooking('Randonnée guidée\nRendez-vous : samedi 12 juin 2027 à 8h30, refuge Essai\nRetour vers 16h30', TODAY);
+    expect(draft).toMatchObject({ startDate: '2027-06-12', startTime: '08:30', address: 'refuge Essai', endTime: '16:30' });
+  });
+
+  it('un retour après minuit est le lendemain, une date éloignée n’est pas un retour', () => {
+    const night = parseBooking('Excursion aurores\nRendez-vous : 20:00\nDate : 3 février 2027\nRetour : 01:00\nOffre valable jusqu’au 28 février 2027', TODAY);
+    expect(night).toMatchObject({ startDate: '2027-02-03', endDate: '2027-02-04', endTime: '01:00' });
+    const days = parseBooking('Safari\nDu 12 au 14 juin 2027\nRendez-vous : 07:00', TODAY);
+    expect(days).toMatchObject({ startDate: '2027-06-12', endDate: '2027-06-14', startTime: '07:00' });
+  });
+
+  it('ne prend pas un logement, un vol ou un concert pour une excursion', () => {
+    expect(parseBooking('Airbnb\nSafari Lodge\nArrivée : 12 juin 2027\nPoint de rendez-vous : la loge', TODAY).kind).toBe('lodging');
+    expect(parseBooking('Hôtel Essai\nArrivée 12 juin 2027\nNous proposons des excursions', TODAY).kind).toBe('lodging');
+    expect(parseBooking('Concert Safari Essai\nLe 12 juin 2027 à 20h', TODAY).kind).toBe('activity');
+    expect(parseBooking('Vol Paris → Nairobi\nDépart 12 juin 2027\nPensez aux safaris', TODAY).kind).toBe('flight');
+  });
+});

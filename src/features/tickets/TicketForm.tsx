@@ -2,18 +2,20 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { parseISODate, pickerDateToUtcKeeping, utcToPickerDate } from '@/domain/dates';
+import { isExcursion } from '@/domain/excursion';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
-import type { ISODateTime, Ticket, TicketType, TimeZone } from '@/domain/types';
+import type { ISODateTime, PlanEvent, Ticket, TicketType, TimeZone } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
-import { goBackOr, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
+import { goBackOr, planEventPath, planningPath, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { ShareCard } from '@/features/planning/ShareCard';
 import { TimeZoneField } from '@/features/planning/TimeZoneField';
 import { t } from '@/i18n';
 import type { PickedDocument } from '@/services/documents';
 import { haptics } from '@/services/haptics';
-import { createTicket, updateTicket } from '@/services/tickets';
+import { attachTicketToEvent, createTicket, updateTicket } from '@/services/tickets';
 import {
   Button,
   Card,
@@ -45,6 +47,8 @@ export interface TicketFormProps {
   detection?: TicketDetection;
   /** Création : transport, ou sortie ajoutée depuis Programme. Une modification propose tous les types. */
   scope?: TicketScope;
+  /** Création : excursion déjà au programme à laquelle relier ce billet. */
+  forEvent?: PlanEvent | null;
   /** Création : revient au choix de la source. */
   onChangeFile?: () => void;
   /** Création : le billet est enregistré, son fichier ne doit plus être nettoyé. */
@@ -64,15 +68,15 @@ function splitInstant(iso: ISODateTime, tz: TimeZone): { day: Date; time: Date }
  * si elle est donnée, l'heure l'est aussi (elle est saisie à l'heure DU LIEU,
  * puis convertie avec le fuseau choisi). Un nouveau billet est PRIVÉ par défaut.
  */
-export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'transport', onChangeFile, onSaved, onDone }: TicketFormProps) {
+export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'transport', forEvent = null, onChangeFile, onSaved, onDone }: TicketFormProps) {
   const { tripId, trip, me, members } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
   const editing = !!ticket;
   const detected = detection ?? emptyDetection();
 
-  const initialTz = ticket?.timezone ?? trip.timezone;
-  const initialInstant = ticket ? ticket.startsAt : detected.startsAt;
+  const initialTz = ticket?.timezone ?? forEvent?.startTimezone ?? trip.timezone;
+  const initialInstant = ticket ? ticket.startsAt : (forEvent?.startsAt ?? detected.startsAt);
   const initialParts = initialInstant ? splitInstant(initialInstant, initialTz) : null;
   const detectedDay = !ticket && detected.day ? parseISODate(detected.day) : null;
   // Heure écrite dans le document (texte d'un PDF) : proposée avec le jour, à l'heure du lieu.
@@ -83,9 +87,9 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
 
   // Rien de reconnu : pour un transport, on demande lequel plutôt que de ranger le billet dans « Autre ».
   const types = editing ? TICKET_TYPES : typesOf(scope);
-  const [type, setType] = useState<TicketType | null>(ticket?.type ?? (types.includes(detected.type) ? detected.type : null));
+  const [type, setType] = useState<TicketType | null>(ticket?.type ?? (forEvent ? 'other' : types.includes(detected.type) ? detected.type : null));
   const [typeError, setTypeError] = useState(false);
-  const [title, setTitle] = useState(ticket?.title ?? detected.title);
+  const [title, setTitle] = useState(ticket?.title ?? forEvent?.title ?? detected.title);
   const [titleError, setTitleError] = useState<string | undefined>(undefined);
   const [day, setDay] = useState<Date | null>(
     initialParts?.day ?? (detectedDay && !Number.isNaN(detectedDay.getTime()) ? detectedDay : null),
@@ -93,14 +97,17 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
   const [time, setTime] = useState<Date | null>(initialParts?.time ?? detectedTime);
   const [timeError, setTimeError] = useState<string | undefined>(undefined);
   const [tz, setTz] = useState<TimeZone>(initialTz);
-  const [location, setLocation] = useState(ticket?.location ?? detected.location);
-  const [reference, setReference] = useState(ticket?.reference ?? detected.reference);
+  const [location, setLocation] = useState(ticket?.location ?? (forEvent?.location || detected.location));
+  const [reference, setReference] = useState(ticket?.reference ?? (forEvent?.reference || detected.reference));
   const [seat, setSeat] = useState(ticket?.seat ?? detected.seat);
   const [passengerName, setPassengerName] = useState(ticket?.passengerName ?? detected.passengerName);
   const [notes, setNotes] = useState(ticket?.notes ?? '');
   const [share, setShare] = useState<ShareSettings>(PRIVATE);
   const [addToPlanning, setAddToPlanning] = useState(true);
   const [saving, setSaving] = useState(false);
+  // Une excursion garde son rendez-vous même si son billet perd sa date.
+  const linkedEvent = useRow('planEvents', ticket?.planEventId);
+  const keepsEvent = !!linkedEvent && isExcursion(linkedEvent);
   // Champs facultatifs rangés ; ouverts d'office s'ils sont déjà remplis (billet lu ou modifié).
   const [optionsOpen, setOptionsOpen] = useState(
     () =>
@@ -148,7 +155,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
       return;
     }
     // Sans date, l'événement du planning qui vient de ce billet disparaît : on prévient avant.
-    if (ticket?.planEventId && ticket.startsAt && !startsAt) {
+    if (ticket?.planEventId && ticket.startsAt && !startsAt && !keepsEvent) {
       const confirmed = await confirm({
         title: t('tickets.form.removeDateTitle'),
         message: t('tickets.form.removeDateMessage'),
@@ -176,7 +183,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
         toast.show(t('tickets.form.saved'), { tone: 'success' });
         leave();
       } else {
-        const withEvent = addToPlanning && !!startsAt;
+        const withEvent = addToPlanning && !!startsAt && !forEvent;
         const created = await createTicket(
           tripId,
           {
@@ -190,8 +197,14 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
           me.id,
           { addToPlanning: withEvent },
         );
+        if (forEvent) await attachTicketToEvent(created.id, forEvent.id, me.id);
         onSaved?.();
         haptics.success();
+        if (forEvent) {
+          toast.show(t('tickets.form.created'), { tone: 'success' });
+          goBackOr(planEventPath(tripId, forEvent.id));
+          return;
+        }
         toast.show(withEvent ? t('tickets.form.createdWithEvent') : t(scope === 'program' ? 'tickets.form.createdUndated' : 'tickets.form.created'), { tone: 'success' });
         // `replace` : le bouton retour du billet ramène à la liste, pas à ce formulaire.
         router.replace(ticketPath(tripId, created.id));
@@ -395,6 +408,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
               changeLabel={t('tickets.form.changeVisibility')}
               testID="ticket-form"
             />
+            {forEvent ? null : (
             <Card elevated={false} padding="none">
               <SwitchRow
                 label={t('tickets.form.addToPlanning')}
@@ -406,6 +420,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
                 testID="ticket-form-planning"
               />
             </Card>
+            )}
           </>
         )}
       </View>

@@ -694,6 +694,27 @@ describe('OpenStreetMap : commerces utiles, stades, plusieurs familles dans une 
   });
 });
 
+describe('guides et agences', () => {
+  const element = (id: number, tags: Record<string, string>) => ({ type: 'node', id, lat: 45.9, lon: 6.1 + id / 100, tags });
+  const answer = {
+    elements: [
+      element(1, { name: 'Essai Guides', office: 'guide', website: 'http://exemple.test' }),
+      element(2, { name: 'Essai Voyages', shop: 'travel_agency' }),
+      element(3, { name: 'Essai Safari Tours', office: 'company' }),
+      element(4, { name: 'Essai Agence des excursions', shop: 'gift' }),
+    ],
+  };
+  it('seulement quand l’étiquette le dit, jamais d’après le nom, et sans aucun goût', () => {
+    expect(placesFromOverpass(answer, 'guides').map(({ name, kind, themes }) => [name, kind, themes])).toEqual([
+      ['Essai Guides', 'guide', []],
+      ['Essai Voyages', 'travelAgency', []],
+    ]);
+  });
+  it('n’entrent pas dans les idées de sortie', () => {
+    expect(placesFromOverpass(answer)).toEqual([]);
+  });
+});
+
 describe('ajouter au programme : jours et heures', () => {
   it('liste les jours du voyage', () => {
     expect(tripDayList('2027-05-14', '2027-05-16')).toEqual(['2027-05-14', '2027-05-15', '2027-05-16']);

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { formatDistance, isPlaced, missingPoints, isTransport, type ItineraryStep } from '@/domain/itinerary';
 import type { TimeZone } from '@/domain/types';
-import { PLAN_TYPE_ICONS, planTypeLabel } from '@/features/planning/planDisplay';
+import { planEventIcon, planEventLabel, planEventWhen } from '@/features/planning/excursionDisplay';
 import { eventTimeRange, routeLabel } from '@/features/planning/planModel';
 import { t, tn } from '@/i18n';
 import { Button, Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
@@ -55,7 +55,7 @@ export function StepRow({
 }: StepRowProps) {
   const { colors, spacing } = useTheme();
   const { event } = step;
-  const when = eventTimeRange(event, deviceTz);
+  const when = planEventWhen(event, eventTimeRange(event, deviceTz));
   const place = routeLabel(event);
   const missing = missingPoints(event);
   const transport = isTransport(event.type);
@@ -103,7 +103,7 @@ export function StepRow({
             accessibilityLabel={`${t('itinerary.step.label', {
               number: step.number,
               when,
-              type: planTypeLabel(event.type),
+              type: planEventLabel(event),
               title: event.title,
             })}. ${selected ? t('itinerary.step.openHint') : t('itinerary.step.selectHint')}`}
             style={selected ? { borderColor: colors.accent, borderWidth: 1.5 } : undefined}
@@ -114,9 +114,9 @@ export function StepRow({
                   {when}
                 </Text>
                 <View style={[styles.row, styles.center, { gap: spacing.xs }]}>
-                  <Icon name={PLAN_TYPE_ICONS[event.type]} size={16} tone="secondary" />
+                  <Icon name={planEventIcon(event)} size={16} tone="secondary" />
                   <Text variant="footnote" tone="secondary">
-                    {planTypeLabel(event.type)}
+                    {planEventLabel(event)}
                   </Text>
                 </View>
               </View>

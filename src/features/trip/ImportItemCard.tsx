@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import type { BookingDraft, BookingKind } from '@/domain/bookingImport';
+import { emptyOuting, type BookingDraft, type BookingKind } from '@/domain/bookingImport';
 import { deviceTimeZone, formatDateRange, formatDateTime, formatDayShort, parseISODate, toISODate } from '@/domain/dates';
+import { splitBring } from '@/domain/excursion';
 import type { CurrencyCode } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { Card, Chip, DateField, Icon, IconButton, PressableScale, Text, TextField, a11yState, useTheme, type IconName } from '@/ui';
@@ -17,9 +18,19 @@ const KIND_ICONS: Record<BookingKind, IconName> = {
   boat: 'boat-outline',
   car: 'car-outline',
   activity: 'ticket-outline',
+  excursion: 'compass-outline',
   other: 'document-outline',
 };
 const KINDS = Object.keys(KIND_ICONS) as BookingKind[];
+
+const clockOf = (date: Date) => `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+
+function clockDate(clock: string | null): Date | null {
+  if (!clock) return null;
+  const date = new Date();
+  date.setHours(Number(clock.slice(0, 2)), Number(clock.slice(3)), 0, 0);
+  return date;
+}
 
 function whenText({ booking, tickets }: PendingItem): string {
   const at = (time: string | null) => (time ? ` ${t('trip.import.at', { time })}` : '');
@@ -47,10 +58,22 @@ export interface ImportItemCardProps {
 export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: ImportItemCardProps) {
   const { colors, spacing } = useTheme();
   const [open, setOpen] = useState(false);
+  // Tel que tapé : sinon la virgule que l'on vient d'écrire disparaîtrait.
+  const [bringText, setBringText] = useState<string | null>(null);
   const { booking } = item;
   const edit = (changes: Partial<BookingDraft>) => onChange({ ...item, booking: { ...booking, ...changes } });
   const title = itemTitle(item);
   const help = needsHelp(item);
+  const excursion = booking.kind === 'excursion';
+  const outing = booking.outing ?? emptyOuting();
+  // Excursion : l'heure du rendez-vous est l'essentiel. On le dit si elle manque, ou si c'est celle du départ.
+  const timeNote = !excursion || help
+    ? null
+    : booking.startTime === null
+      ? t('trip.import.meetingMissing')
+      : booking.startTime === outing.startTime
+        ? t('trip.import.departureTaken')
+        : null;
   const details = help
     ? t('trip.import.toComplete')
     : [whenText(item), itemPrice(item, tripCurrency), item.tickets.length > 1 ? tn('trip.import.files', item.tickets.length) : '']
@@ -74,6 +97,11 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
           <Text variant="footnote" tone="secondary" numberOfLines={2} testID="import-item-details">
             {details}
           </Text>
+          {timeNote ? (
+            <Text variant="footnote" tone="warning" testID="import-item-time-note">
+              {timeNote}
+            </Text>
+          ) : null}
         </View>
         <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} tone="secondary" />
       </PressableScale>
@@ -113,7 +141,44 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
               testID="import-end"
             />
           </View>
-          <TextField label={t('trip.import.address')} value={booking.address} onChangeText={(address) => edit({ address })} testID="import-address" />
+          {excursion ? (
+            <>
+              <View style={[styles.row, styles.top, { gap: spacing.md }]}>
+                <DateField
+                  label={t('trip.import.meetingTime')}
+                  mode="time"
+                  value={clockDate(booking.startTime)}
+                  onChange={(date) => edit({ startTime: clockOf(date) })}
+                  style={styles.flex}
+                  testID="import-meeting-time"
+                />
+                <DateField
+                  label={t('trip.import.returnTime')}
+                  mode="time"
+                  value={clockDate(booking.endTime)}
+                  onChange={(date) => edit({ endTime: clockOf(date), endDate: booking.endDate ?? booking.startDate })}
+                  style={styles.flex}
+                  testID="import-return-time"
+                />
+              </View>
+              <TextField
+                label={t('trip.import.provider')}
+                value={outing.provider}
+                onChangeText={(provider) => edit({ outing: { ...outing, provider } })}
+                testID="import-provider"
+              />
+              <TextField
+                label={t('trip.import.bring')}
+                value={bringText ?? outing.bring.join(', ')}
+                onChangeText={(text) => {
+                  setBringText(text);
+                  edit({ outing: { ...outing, bring: splitBring(text) } });
+                }}
+                testID="import-bring"
+              />
+            </>
+          ) : null}
+          <TextField label={t(excursion ? 'trip.import.meetingPlace' : 'trip.import.address')} value={booking.address} onChangeText={(address) => edit({ address })} testID="import-address" />
           <View style={[styles.row, styles.top, { gap: spacing.md }]}>
             <View style={styles.flex}>
               <TextField

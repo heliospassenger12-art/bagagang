@@ -5,7 +5,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import type { TripContext } from '@/data/hooks';
 import { formatRelativeDay, parseISODate, toISODate, todayISO } from '@/domain/dates';
 import { CURRENCY_CODES, formatMoney, getCurrency } from '@/domain/money';
-import type { Expense, ExpenseCategory } from '@/domain/types';
+import type { Expense, ExpenseCategory, ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { OptionSheet } from '@/features/trip/OptionSheet';
@@ -51,10 +51,12 @@ export interface ExpenseFormProps {
   initialPrivate?: boolean;
   /** Nouvelle dépense : catégorie déjà choisie. */
   initialCategory?: ExpenseCategory;
+  /** Nouvelle dépense : titre et jour repris d'un événement du programme. */
+  initial?: { title: string; date: ISODate };
 }
 
 /** Formulaire d'une dépense, utilisé pour l'ajout comme pour la modification. */
-export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCategory }: ExpenseFormProps) {
+export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCategory, initial }: ExpenseFormProps) {
   const { tripId, trip, me, members, usersById } = ctx;
   const theme = useTheme();
   const { colors, spacing, radius } = theme;
@@ -63,14 +65,17 @@ export function ExpenseForm({ ctx, expense, initialPrivate = false, initialCateg
   const [draft, setDraft] = useState<ExpenseDraft>(() =>
     expense
       ? draftFromExpense(expense, trip.baseCurrency, trip.memberIds)
-      : newDraft({
-          baseCurrency: trip.baseCurrency,
-          memberIds: trip.memberIds,
-          meId: me.id,
-          today: todayISO(),
-          isPrivate: initialPrivate,
-          category: initialCategory,
-        }),
+      : {
+          ...newDraft({
+            baseCurrency: trip.baseCurrency,
+            memberIds: trip.memberIds,
+            meId: me.id,
+            today: todayISO(),
+            isPrivate: initialPrivate,
+            category: initialCategory,
+          }),
+          ...initial,
+        },
   );
   // Brouillon tel qu'il était à l'ouverture : sert à savoir si des changements attendent d'être enregistrés.
   const [openedDraft] = useState(() => JSON.stringify(draft));

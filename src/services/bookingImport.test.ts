@@ -4,12 +4,17 @@
  */
 import { db } from '@/data/db';
 import { session } from '@/data/session';
+import { isExcursion, meetingTimeKnown, readExcursion } from '@/domain/excursion';
+import { GROUP } from '@/domain/permissions';
 import { makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 
 import { importBooking, placeImportedEvent } from './bookingImport';
+import { addToPackingList } from './checklists';
 import { deleteFile } from './files';
 import { geocodeAddress } from './places';
+import { createPlanEvent } from './planning';
+import { attachTicketToEvent, createTicket, setTicketShare, updateTicket } from './tickets';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -221,5 +226,98 @@ describe('importer une réservation', () => {
     // Lisbonne en juin : UTC+1.
     expect(db.get('planEvents', result.eventId!)).toMatchObject({ type: 'train', title: 'Train · SNCF (aller)', startsAt: '2027-06-12T06:52:00.000Z', endsAt: null, visibility: 'private' });
     expect(db.get('planEvents', result.returnEventId!)).toMatchObject({ title: 'Train · SNCF (retour)', startsAt: '2027-06-15T17:04:00.000Z', visibility: 'private' });
+  });
+});
+
+describe('importer une excursion', () => {
+  const EXCURSION = {
+    kind: 'excursion' as const,
+    title: 'Safari · Essai Savane',
+    startDate: '2027-03-14',
+    endDate: '2027-03-14',
+    startTime: '08:30',
+    endTime: '17:00',
+    address: 'Parking Essai',
+    reference: 'ESSAI-1',
+    outing: { kind: 'safari' as const, provider: 'Essai Savane', startTime: '09:00', bring: ['eau'], otherAddress: '' },
+    notes: 'Essai',
+  };
+
+  it('devient une activité privée du rendez-vous au retour, reliée à son billet ; prix en « activités »', async () => {
+    const result = await importBooking(
+      'trip-1',
+      {
+        event: EXCURSION,
+        expense: { title: 'Safari', amountMinor: 12000, currency: 'EUR', date: '2027-03-14' },
+        tickets: [{ type: 'other', title: 'Safari', day: '2027-03-14', time: '08:30', planned: true }],
+      },
+      'me',
+    );
+    expect(result.failed).toBe(0);
+    expect(db.list('planEvents')).toHaveLength(1);
+    const event = db.get('planEvents', result.eventId!)!;
+    expect(event).toMatchObject({
+      type: 'activity',
+      visibility: 'private',
+      startsAt: '2027-03-14T08:30:00.000Z',
+      endsAt: '2027-03-14T17:00:00.000Z',
+      location: 'Parking Essai',
+      ticketId: result.ticketIds[0],
+    });
+    expect(readExcursion(event)).toEqual({ kind: 'safari', provider: 'Essai Savane', startTime: '09:00', bring: ['eau'], notes: 'Essai' });
+    expect(event.reminders.map((reminder) => reminder.offsetMinutes).sort((a, b) => a - b)).toEqual([60, 1440]);
+    expect(db.get('tickets', result.ticketIds[0])).toMatchObject({ planEventId: event.id, visibility: 'private' });
+    expect(db.get('expenses', result.expenseId!)?.category).toBe('activities');
+  });
+
+  it('sans heure écrite : aucun rappel, la fiche dira « heure à préciser »', async () => {
+    const { eventId } = await importBooking('trip-1', { event: { ...EXCURSION, startTime: null, endTime: null, endDate: null }, expense: null, tickets: [] }, 'me');
+    const event = db.get('planEvents', eventId!)!;
+    expect(event.reminders).toEqual([]);
+    expect(meetingTimeKnown(event)).toBe(false);
+  });
+});
+
+describe('billet et valise d’une excursion', () => {
+  const excursion = () =>
+    createPlanEvent(
+      'trip-1',
+      { type: 'activity', title: 'Essai', startsAt: '2027-03-14T08:30:00.000Z', startTimezone: 'Europe/Lisbon', notes: '[Excursion · Safari]', share: GROUP },
+      'me',
+    );
+
+  it('le billet se relie à l’excursion sans devenir visible du groupe, et sans la transformer ni la supprimer', async () => {
+    const event = await excursion();
+    const ticket = await createTicket('trip-1', { type: 'other', title: 'Essai billet' }, 'me');
+    await attachTicketToEvent(ticket.id, event.id, 'me');
+    expect(db.get('tickets', ticket.id)).toMatchObject({ planEventId: event.id, visibility: 'private', startsAt: event.startsAt });
+    expect(db.get('planEvents', event.id)?.ticketId).toBe(ticket.id);
+
+    await updateTicket(ticket.id, { type: 'boat' }, 'me');
+    expect(isExcursion(db.get('planEvents', event.id)!)).toBe(true);
+    await setTicketShare(ticket.id, { visibility: 'custom', sharedWith: ['lea'] }, 'me');
+    expect(db.get('planEvents', event.id)?.visibility).toBe('group');
+    // Le billet perd sa date : l'excursion garde son rendez-vous.
+    await updateTicket(ticket.id, { startsAt: null }, 'me');
+    expect(db.get('planEvents', event.id)).toMatchObject({ ticketId: null, startsAt: event.startsAt });
+    expect(db.get('tickets', ticket.id)?.planEventId).toBeNull();
+  });
+
+  it('refuse un second billet et le billet d’un autre', async () => {
+    const event = await excursion();
+    const [first, second] = [await createTicket('trip-1', { type: 'other', title: 'Essai 1' }, 'me'), await createTicket('trip-1', { type: 'other', title: 'Essai 2' }, 'me')];
+    await attachTicketToEvent(first.id, event.id, 'me');
+    await expect(attachTicketToEvent(second.id, event.id, 'me')).rejects.toMatchObject({ code: 'invalid' });
+    const hers = await createTicket('trip-1', { type: 'other', title: 'Essai 3' }, 'lea');
+    await expect(attachTicketToEvent(hers.id, event.id, 'me')).rejects.toMatchObject({ code: 'forbidden' });
+  });
+
+  it('« à emporter » rejoint une valise privée, sans doublon', async () => {
+    const first = await addToPackingList({ tripId: 'trip-1', checklistId: null, newTitle: 'Ma valise' }, ['Crème solaire', 'eau'], 'me');
+    expect(first.added).toBe(2);
+    expect(db.get('checklists', first.checklistId)).toMatchObject({ kind: 'packing', visibility: 'private', ownerId: 'me' });
+    const again = await addToPackingList({ tripId: 'trip-1', checklistId: first.checklistId, newTitle: '' }, ['creme solaire', 'Jumelles', ' '], 'me');
+    expect(again.added).toBe(1);
+    expect(db.list('checklistItems').map((item) => item.label)).toEqual(['Crème solaire', 'eau', 'Jumelles']);
   });
 });

@@ -6,7 +6,7 @@ import type { PlanEvent, TimeZone } from '@/domain/types';
 import { t, tn } from '@/i18n';
 import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
-import { PLAN_TYPE_ICONS, planTypeLabel } from './planDisplay';
+import { planEventIcon, planEventLabel, planEventWhen } from './excursionDisplay';
 import { eventTimeRange, routeLabel } from './planModel';
 
 export interface PlanEventCardProps {
@@ -31,7 +31,7 @@ export interface PlanEventCardProps {
  */
 export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, onPress }: PlanEventCardProps) {
   const { colors, radius, spacing } = useTheme();
-  const when = eventTimeRange(event, deviceTz);
+  const when = planEventWhen(event, eventTimeRange(event, deviceTz));
   const route = routeLabel(event);
   const reminderCount = event.reminders.length;
 
@@ -46,14 +46,14 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, attend
       <Card
         onPress={onPress}
         padding="sm"
-        accessibilityLabel={t('planning.list.cardLabel', { type: planTypeLabel(event.type), title: event.title, when })}
+        accessibilityLabel={t('planning.list.cardLabel', { type: planEventLabel(event), title: event.title, when })}
         style={[styles.compact, past ? styles.past : undefined]}
         testID={`plan-event-card-${event.id}`}>
         <View style={{ gap: spacing.xs }}>
           <View style={[styles.metaItem, { gap: spacing.xs }]}>
-            <Icon name={PLAN_TYPE_ICONS[event.type]} size={15} tone="primary" />
+            <Icon name={planEventIcon(event)} size={15} tone="primary" />
             <Text variant="footnote" weight="semibold" tone="primary" numberOfLines={2} style={styles.owner} testID={`plan-event-time-${event.id}`}>
-              {shortWhen}
+              {planEventWhen(event, shortWhen)}
             </Text>
           </View>
           <Text variant="subhead" weight="semibold" numberOfLines={3}>
@@ -78,12 +78,12 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, attend
   return (
     <Card
       onPress={onPress}
-      accessibilityLabel={t('planning.list.cardLabel', { type: planTypeLabel(event.type), title: event.title, when })}
+      accessibilityLabel={t('planning.list.cardLabel', { type: planEventLabel(event), title: event.title, when })}
       style={past ? styles.past : undefined}
       testID={`plan-event-card-${event.id}`}>
       <View style={[styles.row, { gap: spacing.md }]}>
         <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name={PLAN_TYPE_ICONS[event.type]} size={22} tone="primary" />
+          <Icon name={planEventIcon(event)} size={22} tone="primary" />
         </View>
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline" numberOfLines={2}>

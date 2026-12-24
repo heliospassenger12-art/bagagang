@@ -31,6 +31,11 @@ export const THEME_GROUPS: readonly { key: ThemeGroupKey; themes: readonly Inter
   { key: 'events', themes: [] },
 ];
 
+/** Goûts pour lesquels on part volontiers avec un guide (« Dehors », « Sensations ») : la page « Excursions » est proposée. */
+export function isGuidedTheme(value: string): boolean {
+  return THEME_GROUPS.some(({ key, themes }) => (key === 'outdoors' || key === 'thrill') && (themes as readonly string[]).includes(value));
+}
+
 export const EVENT_TASTES = ['matches', 'concerts', 'festivals', 'shows', 'cinema'] as const;
 export type EventTaste = (typeof EVENT_TASTES)[number];
 

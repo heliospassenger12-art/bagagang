@@ -139,6 +139,8 @@ export const discover = {
     pharmacy: 'Pharmacie',
     vet: 'Vétérinaire',
     petShop: 'Animalerie',
+    guide: 'Guide',
+    travelAgency: 'Agence de voyages',
   },
 
   price: {

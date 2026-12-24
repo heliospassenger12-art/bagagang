@@ -1,6 +1,7 @@
 import type { Place, PlaceKind } from './places';
 import {
   areaPlaces,
+  areaGuides,
   areaVenues,
   catalogBlocks,
   catalogCounts,
@@ -112,11 +113,11 @@ describe('catalogue du séjour : ce qu’on demande', () => {
   it('un téléphone qui a déjà le catalogue ne redemande que ce qui est nouveau (partie « extra », animaux)', () => {
     const targets = [target(ANNECY)];
     const all = catalogTasks(EMPTY_CATALOG, targets, NOW);
-    const old = fill(EMPTY_CATALOG, all.filter((task) => task.job !== 'extra'));
+    const old = fill(EMPTY_CATALOG, all.filter((task) => task.job !== 'extra' && task.job !== 'guide'));
     // Commerces téléchargés avant l'ajout des vétérinaires : sans la marque.
     const before = { ...old, daily: Object.fromEntries(Object.entries(old.daily).map(([key, entry]) => [key, { ...entry, pets: undefined }])) };
     const tasks = catalogTasks(sanitizeCatalog(JSON.parse(JSON.stringify(before))), targets, NOW);
-    expect(tasks.map((task) => [task.job, task.refresh])).toEqual([['extra', false], ['daily', true]]);
+    expect(tasks.map((task) => [task.job, task.refresh])).toEqual([['extra', false], ['guide', false], ['daily', true]]);
     const after = sanitizeCatalog(JSON.parse(JSON.stringify(fill(before, tasks))));
     expect(after.daily[catalogKey(ANNECY)].pets).toBe(true);
     expect(catalogTasks(after, targets, NOW)).toEqual([]);
@@ -239,21 +240,21 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     const targets = [target(ANNECY), target(CHAMONIX, CHAMONIX, true)];
     const tasks = catalogTasks(EMPTY_CATALOG, targets, NOW);
     expect(tasks.map((task) => `${task.job}@${task.key === catalogKey(ANNECY) ? 'A' : 'C'}`)).toEqual([
-      'visit@A', 'eat@A', 'fun@A', 'sport@A', 'extra@A', 'visit@C', 'eat@C', 'fun@C', 'sport@C', 'extra@C', 'daily@A', 'daily@C',
+      'visit@A', 'eat@A', 'fun@A', 'sport@A', 'extra@A', 'guide@A', 'visit@C', 'eat@C', 'fun@C', 'sport@C', 'extra@C', 'guide@C', 'daily@A', 'daily@C',
     ]);
     expect(tasks.every((task) => !task.refresh)).toBe(true);
     expect(tasks.find((task) => task.job === 'fun' && task.key === catalogKey(CHAMONIX))?.snow).toBe(true);
-    expect(catalogProgress(EMPTY_CATALOG, targets)).toEqual({ total: 12, done: 0 });
+    expect(catalogProgress(EMPTY_CATALOG, targets)).toEqual({ total: 14, done: 0 });
 
     // Deux étapes au même endroit : une seule fois.
-    expect(catalogTasks(EMPTY_CATALOG, [target(ANNECY), target(ANNECY)], NOW)).toHaveLength(6);
+    expect(catalogTasks(EMPTY_CATALOG, [target(ANNECY), target(ANNECY)], NOW)).toHaveLength(7);
 
     const half = fill(EMPTY_CATALOG, tasks.slice(0, 3));
-    expect(catalogProgress(half, targets)).toEqual({ total: 12, done: 3 });
-    expect(catalogTasks(half, targets, NOW).map((task) => task.job)).toEqual(['sport', 'extra', 'visit', 'eat', 'fun', 'sport', 'extra', 'daily', 'daily']);
+    expect(catalogProgress(half, targets)).toEqual({ total: 14, done: 3 });
+    expect(catalogTasks(half, targets, NOW).map((task) => task.job)).toEqual(['sport', 'extra', 'guide', 'visit', 'eat', 'fun', 'sport', 'extra', 'guide', 'daily', 'daily']);
 
     const full = fill(EMPTY_CATALOG, tasks);
-    expect(catalogProgress(full, targets)).toEqual({ total: 12, done: 12 });
+    expect(catalogProgress(full, targets)).toEqual({ total: 14, done: 14 });
     expect(catalogTasks(full, targets, NOW)).toEqual([]);
   });
 
@@ -262,9 +263,9 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     const full = fill(EMPTY_CATALOG, catalogTasks(EMPTY_CATALOG, targets, NOW));
     expect(catalogTasks(full, targets, NOW + 29 * 86_400_000)).toEqual([]);
     const stale = catalogTasks(full, targets, NOW + 31 * 86_400_000);
-    expect(stale).toHaveLength(6);
+    expect(stale).toHaveLength(7);
     expect(stale.every((task) => task.refresh)).toBe(true);
-    expect(catalogTasks(full, targets, NOW, true)).toHaveLength(6);
+    expect(catalogTasks(full, targets, NOW, true)).toHaveLength(7);
 
     // Les loisirs avaient été demandés sans la neige.
     const snowy = catalogTasks(full, [target(ANNECY, ANNECY, true)], NOW);
@@ -278,10 +279,10 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     const targets = [target(ANNECY)];
     const tasks = catalogTasks(EMPTY_CATALOG, targets, NOW);
     const daily = tasks[tasks.length - 1];
-    const state = withCatalogResult(fill(EMPTY_CATALOG, tasks.slice(0, 5)), daily, [place(1, 'Pharmacie', 'pharmacy')], ISO, true);
+    const state = withCatalogResult(fill(EMPTY_CATALOG, tasks.slice(0, 6)), daily, [place(1, 'Pharmacie', 'pharmacy')], ISO, true);
     expect(state.daily[daily.key].partial).toBe(true);
     // Elle compte comme arrivée (l'écran la montre)…
-    expect(catalogProgress(state, targets)).toEqual({ total: 6, done: 6 });
+    expect(catalogProgress(state, targets)).toEqual({ total: 7, done: 7 });
     expect(catalogTasks(state, targets, NOW + 60_000)).toEqual([]);
     // …et elle est complétée plus tard.
     const again = catalogTasks(state, targets, NOW + 11 * 60_000);
@@ -303,6 +304,7 @@ describe('catalogue du séjour : ce qui est gardé', () => {
           place(7, 'Stade connu', 'stadium', 0.02, { sports: [], capacity: null, wikidata: 'Q9' }),
         ];
       // Sensations fortes, aires de jeux : avec les idées de sortie, avant les restaurants.
+      if (task.job === 'guide') return [place(13, 'Essai Agence', 'travelAgency', 0.001), place(14, 'Essai Guides', 'guide', 0.1)];
       if (task.job === 'extra') return [place(12, 'Essai Tyrolienne', 'zipLine', 0.1)];
       return [
         place(8, 'Pharmacie loin', 'pharmacy', 0.1),
@@ -314,6 +316,8 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     const area = state.areas[catalogKey(ANNECY)];
     expect(areaPlaces(area).map((item) => item.name)).toEqual(['Château', 'Jardins', 'Bowling', 'Essai Tyrolienne', 'Chez Lise']);
     expect(areaVenues(area).map((item) => item.place.name)).toEqual(['Grand stade', 'Stade connu', 'Petit stade']);
+    // Guides et agences : à part eux aussi, les guides d'abord.
+    expect(areaGuides(area).map((item) => item.place.name)).toEqual(['Essai Guides', 'Essai Agence']);
     const pharmacies = dailyPlaces(state.daily[catalogKey(ANNECY)], 'pharmacy');
     // À plus de 15 km : pas montrée.
     expect(pharmacies.map((item) => item.place.name)).toEqual(['Pharmacie près', 'Pharmacie loin']);
@@ -328,8 +332,8 @@ describe('catalogue du séjour : ce qui est gardé', () => {
     expect(catalogCounts(state, targets)).toEqual({ places: 5, venues: 3, daily: 4 });
     expect(catalogDate(state, targets)).toBe(ISO);
     expect(catalogDate(EMPTY_CATALOG, targets)).toBeNull();
-    // 2 visites + 1 restaurant + 2 loisirs + 3 stades + 1 tyrolienne + 4 commerces (le doublon n'est écarté qu'à la lecture).
-    expect(catalogSize(state)).toBe(13);
+    // 2 visites + 1 restaurant + 2 loisirs + 3 stades + 1 tyrolienne + 2 guides et agences + 4 commerces (le doublon n'est écarté qu'à la lecture).
+    expect(catalogSize(state)).toBe(15);
   });
 
   it('mémoire : les étapes les plus anciennes sont oubliées d’abord, jamais celles du voyage en cours', () => {

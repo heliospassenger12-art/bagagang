@@ -136,4 +136,25 @@ describe('importer plusieurs documents', () => {
     const fixed = { ...item, booking: { ...item.booking, startDate: '2027-06-15' } };
     expect(toImportInputs({ items: [fixed] }, 'EUR')[0].tickets[0].day).toBe('2027-06-15');
   });
+
+  it('excursion : rendez-vous, retour et détails écrits ; une autre adresse va dans les notes', () => {
+    const mail = `Safari\nPrestataire : Essai Savane\nDate : 14 juin 2027\nHeure de rendez-vous : 08:30\nLieu de rendez-vous : Parking Essai\nRetour : 17:00\nÀ emporter : eau, jumelles\nAdresse : 5 rue Exemple, 75001 Paris\nRéférence : ESSAI-77`;
+    const [input] = toImportInputs({ items: [doc(mail)] }, 'EUR');
+    expect(input.event).toMatchObject({
+      kind: 'excursion',
+      title: 'Safari · Essai Savane',
+      startTime: '08:30',
+      endDate: '2027-06-14',
+      endTime: '17:00',
+      address: 'Parking Essai',
+      outing: { kind: 'safari', bring: ['eau', 'jumelles'] },
+      notes: 'Adresse écrite : 5 rue Exemple, 75001 Paris',
+    });
+    expect(input.event).not.toHaveProperty('returnTitle');
+    expect(input.tickets[0]).toMatchObject({ type: 'other', planned: true, time: '08:30' });
+
+    // Un second document de la même réservation comble les trous sans rien effacer.
+    const [merged] = all(doc('Safari\nDate : 14 juin 2027\nRéférence : ESSAI-77\nPrestataire : Essai Savane'), doc(mail));
+    expect(merged.booking).toMatchObject({ kind: 'excursion', outing: { provider: 'Essai Savane', bring: ['eau', 'jumelles'] } });
+  });
 });

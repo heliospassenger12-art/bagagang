@@ -7,6 +7,7 @@
 import { db } from '@/data/db';
 import { newEntity } from '@/data/ids';
 import { utcToZonedParts } from '@/domain/dates';
+import { isExcursion } from '@/domain/excursion';
 import { PRIVATE, normalizeShare, type ShareSettings } from '@/domain/permissions';
 import { ticketTypeToPlanType } from '@/domain/tickets';
 import type {
@@ -115,6 +116,28 @@ export async function addTicketToPlanning(ticketId: ID, actorId: ID): Promise<Pl
   return event;
 }
 
+/**
+ * Relie un billet à un événement DÉJÀ au programme (excursion saisie avant d'avoir le billet, ou importée avec lui).
+ * L'événement garde ses heures ; le billet prend son horaire, mais garde son
+ * partage (un billet privé ne devient jamais visible parce que l'excursion l'est). Refusé si l'événement a déjà un billet.
+ */
+export async function attachTicketToEvent(ticketId: ID, eventId: ID, actorId: ID): Promise<Ticket> {
+  const ticket = requireRow('tickets', ticketId);
+  const event = requireRow('planEvents', eventId);
+  requireCanManage(ticket, actorId);
+  requireCanManage(event, actorId);
+  if (event.ticketId === ticketId) return ticket;
+  if (event.tripId !== ticket.tripId || event.ticketId || ticket.planEventId) throw new ServiceError('invalid', 'ticket');
+  await updatePlanEvent(eventId, { ticketId }, actorId);
+  return (
+    db.update('tickets', ticketId, {
+      planEventId: eventId,
+      startsAt: event.startsAt,
+      timezone: event.startTimezone,
+    }) ?? ticket
+  );
+}
+
 export async function updateTicket(
   ticketId: ID,
   patch: Partial<Omit<TicketInput, 'share'>>,
@@ -148,7 +171,8 @@ export async function updateTicket(
   const event = ticket.planEventId ? db.get('planEvents', ticket.planEventId) : undefined;
   if (event && event.ownerId === actorId && startsAt) {
     const eventPatch: Parameters<typeof updatePlanEvent>[1] = {};
-    if (next.type !== undefined && next.type !== ticket.type) eventPatch.type = ticketTypeToPlanType(next.type);
+    // Une excursion reste une excursion, quel que soit le type de son billet.
+    if (next.type !== undefined && next.type !== ticket.type && !isExcursion(event)) eventPatch.type = ticketTypeToPlanType(next.type);
     if (next.title !== undefined && next.title !== ticket.title) eventPatch.title = next.title;
     if (next.location !== undefined && next.location !== ticket.location) eventPatch.location = next.location;
     if (next.reference !== undefined && next.reference !== ticket.reference) eventPatch.reference = next.reference;
@@ -179,8 +203,13 @@ export async function updateTicket(
   const updated = db.update('tickets', ticketId, next) ?? ticket;
   if (next.file !== undefined) await deleteFile(ticket.file);
 
-  // Plus de date sur le billet : l'événement n'a plus de sens.
-  if (event && event.ownerId === actorId && !updated.startsAt) await deletePlanEvent(event.id, actorId);
+  // Plus de date sur le billet : l'événement n'a plus de sens. Une excursion, si : elle a son propre rendez-vous.
+  if (event && event.ownerId === actorId && !updated.startsAt) {
+    if (isExcursion(event)) {
+      await updatePlanEvent(event.id, { ticketId: null }, actorId);
+      db.update('tickets', ticketId, { planEventId: null });
+    } else await deletePlanEvent(event.id, actorId);
+  }
   return db.get('tickets', ticketId) ?? updated;
 }
 
@@ -199,7 +228,8 @@ function sameWallTime(isoA: ISODateTime, tzA: TimeZone, isoB: ISODateTime, tzB: 
 export async function setTicketShare(ticketId: ID, share: ShareSettings, actorId: ID): Promise<Ticket> {
   const updated = applyShare('tickets', ticketId, share, actorId);
   const event = updated.planEventId ? db.get('planEvents', updated.planEventId) : undefined;
-  if (event && event.ownerId === actorId) {
+  // Une excursion garde son propre partage : elle existait avant son billet.
+  if (event && event.ownerId === actorId && !isExcursion(event)) {
     await setPlanEventShare(event.id, { visibility: updated.visibility, sharedWith: updated.sharedWith }, actorId);
   }
   return updated;

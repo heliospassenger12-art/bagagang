@@ -3,11 +3,15 @@
  * la base (`fakeRemote.ts`). Un seul programme joue les deux téléphones : on enregistre l'état de
  * l'un (données, session, synchro) avant de passer à l'autre.
  */
+import * as fs from 'fs';
+import * as path from 'path';
+
 import { db, useDbStore, type TableState } from '@/data/db';
 import { session, type SessionState } from '@/data/session';
 import { syncState, type SyncState } from '@/data/syncState';
 import { computeBalances } from '@/domain/balances';
 import { makeAlbum, makeEvent, makeExpense, makeItem, makeMessage, makeTrip } from '@/domain/testing';
+import { readExcursion, writeExcursionNotes } from '@/domain/excursion';
 import { DEFAULT_MONTAGE_EDIT } from '@/domain/montageEdit';
 import { createBlankDesign } from '@/domain/postcards';
 import { UNNAMED } from '@/domain/users';
@@ -1392,5 +1396,53 @@ describe('session du compte', () => {
     expect(syncState.get().status).toBe('off');
     // Le changement attend : il partira quand Alice se reconnectera.
     expect(syncState.get().outbox.length).toBe(1);
+  });
+});
+
+describe('excursion guidée, avec la base en ligne ACTUELLE', () => {
+  const EXCURSION = 'e7000000-0000-4000-8000-000000000007';
+  const details = { kind: 'safari' as const, provider: 'Essai Savane', startTime: '09:00', bring: ['eau', 'jumelles'], notes: 'Essai de note' };
+
+  it('n’envoie qu’un type et des colonnes que la base connaît, et revient à l’identique sur l’autre téléphone', async () => {
+    const alice = await aliceSharesTrip();
+    const code = await createInvite(TRIP, ALICE);
+    db.insert(
+      'planEvents',
+      makeEvent({
+        id: EXCURSION,
+        tripId: TRIP,
+        ownerId: ALICE,
+        visibility: 'group',
+        type: 'activity',
+        title: 'Essai safari',
+        startsAt: '2027-05-13T06:30:00.000Z',
+        endsAt: '2027-05-13T15:00:00.000Z',
+        location: 'Parking Essai',
+        notes: writeExcursionNotes(details),
+      }),
+    );
+    await settle();
+    expect(alice).toBeDefined();
+
+    // Le schéma de la base, tel qu'il est dans le dépôt : liste fermée des types, colonnes de `plan_events`.
+    const schema = fs.readFileSync(path.resolve(__dirname, '../../../supabase/schema.sql'), 'utf8');
+    const types = /create type plan_event_type as enum\s*\(([^)]*)\)/.exec(schema)?.[1] ?? '';
+    const table = /create table plan_events \(([\s\S]*?)\n\);/.exec(schema)?.[1] ?? '';
+    const columns = new Set(Array.from(table.matchAll(/^ {2}([a-z_]+)\s/gm), (match) => match[1]));
+    const sent = server.tables.plan_events.get(EXCURSION);
+    expect(types).not.toContain('excursion');
+    expect(types).toContain(`'${sent?.type}'`);
+    expect(columns.size).toBeGreaterThan(15);
+    expect(Object.keys(sent ?? {}).filter((key) => key !== 'synced_at' && !columns.has(key))).toEqual([]);
+
+    newPhone(LOCAL_B, 'Bruno');
+    await signIn(BRUNO);
+    await joinTripWithCode(code, BRUNO);
+    await settle();
+    const received = db.get('planEvents', EXCURSION);
+    expect(received).toMatchObject({ type: 'activity', location: 'Parking Essai', startsAt: '2027-05-13T06:30:00.000Z', endsAt: '2027-05-13T15:00:00.000Z' });
+    expect(received && readExcursion(received)).toEqual(details);
+    // Une ancienne version affiche les notes telles quelles : du texte lisible.
+    expect(received?.notes).toContain('Prestataire : Essai Savane');
   });
 });

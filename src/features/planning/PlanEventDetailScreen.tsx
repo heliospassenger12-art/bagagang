@@ -3,10 +3,12 @@ import { useState } from 'react';
 
 import { useRow } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { isExcursion } from '@/domain/excursion';
 import { canManage, canView } from '@/domain/permissions';
 import { TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 
+import { ExcursionForm } from './ExcursionForm';
 import { ItemUnavailable } from './ItemUnavailable';
 import { goBackOr, planningPath } from './planDisplay';
 import { PlanEventForm } from './PlanEventForm';
@@ -41,6 +43,7 @@ function PlanEventDetail({ ctx }: { ctx: TripContext }) {
   }
 
   if (editing && canManage(event, me.id)) {
+    if (isExcursion(event)) return <ExcursionForm ctx={ctx} event={event} onDone={() => setEditing(false)} />;
     return <PlanEventForm ctx={ctx} event={event} onDone={() => setEditing(false)} />;
   }
   return <PlanEventView ctx={ctx} event={event} onEdit={() => setEditing(true)} />;

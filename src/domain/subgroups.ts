@@ -8,6 +8,7 @@
  * renvoie donc toujours des personnes qui le voient ; un écran ou un service qui veut ajouter
  * quelqu'un qui ne le voit pas doit d'abord élargir le partage (`widenShareFor`), en le disant.
  */
+import { isExcursion } from './excursion';
 import { audienceOf, normalizeShare, type ShareSettings } from './permissions';
 import type { AttendeeMode, ID, PlanEvent, Subgroup, SubgroupColor, Trip } from './types';
 
@@ -247,7 +248,8 @@ export function matchingSubgroup(
 export const BACKGROUND_HOURS = 12;
 const DEFAULT_MINUTES = 60;
 
-type Timed = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'>;
+/** `notes` : dit si l'activité est une excursion (elle réserve toute sa durée, même longue). */
+type Timed = Pick<PlanEvent, 'id' | 'type' | 'startsAt' | 'endsAt'> & { notes?: string };
 
 function span(event: Timed): { start: number; end: number } | null {
   const start = Date.parse(event.startsAt);
@@ -257,10 +259,11 @@ function span(event: Timed): { start: number; end: number } | null {
   return { start, end };
 }
 
-/** Un hébergement ou un événement très long ne compte pas comme « en même temps ». */
+/** Un hébergement ou un événement très long ne compte pas comme « en même temps » ; une excursion, si : on y est vraiment. */
 export function isBackgroundEvent(event: Timed): boolean {
   if (event.type === 'lodging') return true;
   const times = span(event);
+  if (times && isExcursion(event)) return false;
   return !times || times.end - times.start > BACKGROUND_HOURS * 3_600_000;
 }
 
@@ -270,6 +273,11 @@ export function overlaps(a: Timed, b: Timed): boolean {
   const y = span(b);
   if (!x || !y) return false;
   return x.start < y.end && y.start < x.end;
+}
+
+/** Ce qui est prévu en même temps que `event` (les « fonds », comme un hôtel, ne comptent pas). */
+export function sameTimeAs<T extends Timed>(event: Timed, others: readonly T[]): T[] {
+  return others.filter((other) => other.id !== event.id && !isBackgroundEvent(other) && overlaps(event, other));
 }
 
 /**
