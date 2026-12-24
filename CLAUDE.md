@@ -458,7 +458,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   bus échouent, le reste est gardé (`busMissing`). Téléchargés aussi tout seuls avec le catalogue du séjour
   (`downloadMissingTransitLines` dans `useStayCatalog`, une fois les lieux arrivés). 5 villes gardées au plus.
   Pas de trains de grandes lignes, pas de tracé sur carte, pas de plan officiel (droits d'auteur).
-  Serveurs Overpass : trois (`OVERPASS_URLS`) ; jamais testé sur de vraies réponses le 23/12 (serveurs en panne).
+  Serveurs Overpass : trois (`OVERPASS_URLS`). Essai RÉEL du catalogue du séjour le 24/12 depuis le cloud (Lyon, Strasbourg :
+  les 7 parties arrivées, ~25 s par ville, par `overpass.openstreetmap.fr` ; les deux autres serveurs ne répondaient pas d'ici).
+  Les plans des lignes n'ont pas été essayés ce jour-là.
 - **« Lignes de métro et tram »** (`TransitLinesCard` dans Transports, `src/domain/transitLines.ts`,
   `src/services/transitLines.ts`) : téléchargées à la demande depuis OpenStreetMap (relations « route », étiquettes
   seulement) et gardées sur le téléphone (`escale.transit-lines.v1`, 12 villes) : numéro, terminus, couleur officielle.
