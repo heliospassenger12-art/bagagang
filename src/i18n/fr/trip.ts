@@ -332,7 +332,7 @@ export const trip = {
   },
   /** « Le fil » : les six étapes pour préparer le voyage, et la valise qui se couvre d'autocollants. */
   prep: {
-    validate: 'Valider et revenir au voyage',
+    validate: 'Valider et passer à l’étape suivante',
     title: 'Préparer le voyage',
     count: '{done} sur {total}',
     countA11y: '{done} étapes réglées sur {total}',

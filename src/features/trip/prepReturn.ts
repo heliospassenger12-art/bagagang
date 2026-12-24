@@ -1,17 +1,23 @@
 import { useSyncExternalStore } from 'react';
 
+import type { PrepStep } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
 
 /**
- * « Je viens du fil » : retenu le temps d'une étape (jamais enregistré). Tant que c'est vrai, les écrans ouverts
- * par-dessus les onglets montrent le bouton « Valider » qui ramène à la page du voyage.
+ * « Je viens du fil » : l'étape ouverte depuis « Préparer le voyage », retenue le temps de la faire (jamais
+ * enregistrée). Tant qu'elle est là, les écrans ouverts par-dessus les onglets montrent la coche « Valider ».
  */
-let current: ID | null = null;
+export interface PrepReturn {
+  tripId: ID;
+  step: PrepStep;
+}
+
+let current: PrepReturn | null = null;
 const listeners = new Set<() => void>();
 
-export function setPrepReturn(tripId: ID | null): void {
-  if (current === tripId) return;
-  current = tripId;
+export function setPrepReturn(next: PrepReturn | null): void {
+  if (current === next) return;
+  current = next;
   listeners.forEach((listener) => listener());
 }
 
@@ -20,6 +26,6 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-export function usePrepReturn(): ID | null {
+export function usePrepReturn(): PrepReturn | null {
   return useSyncExternalStore(subscribe, () => current, () => null);
 }

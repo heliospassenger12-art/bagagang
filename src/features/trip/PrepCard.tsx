@@ -60,7 +60,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
 
   const go = (step: PrepStep) => {
     // La coche « Valider » (PrepReturnFab) ramènera ici.
-    setPrepReturn(tripId);
+    setPrepReturn({ tripId, step });
     router.push(progress.states[step] === 'started' ? prepFinishPath(step, tripId, missing) : prepActionPath(step, tripId));
   };
   const see = (step: PrepStep) => (step === 'program' || step === 'lodging' ? router.navigate(prepDonePath(step, tripId)) : router.push(prepDonePath(step, tripId)));

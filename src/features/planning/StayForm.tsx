@@ -6,7 +6,7 @@ import type { TripContext } from '@/data/hooks';
 import { parseISODate, pickerDateToUtc } from '@/domain/dates';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { errorMessage } from '@/features/common/errorMessage';
-import { ImportBookingSheet, saveImport } from '@/features/trip';
+import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
 import { t } from '@/i18n';
 import { placeImportedEvent } from '@/services/bookingImport';
 import { haptics } from '@/services/haptics';
@@ -69,6 +69,9 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [saving, setSaving] = useState(false);
 
   const leave = () => goBackOr(planningPath(tripId));
+  // Venu du fil « Préparer le voyage » : une fois enregistré, on enchaîne sur l'étape suivante.
+  const fromThread = usePrepReturn()?.step === 'lodging';
+  const goNext = useNextPrepStep(ctx, 'lodging');
   const chooseWho = (next: StayWho) => {
     haptics.selection();
     setWho(next);
@@ -112,7 +115,7 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       // Sur le téléphone, l'adresse est cherchée pour proposer les commerces autour (rien ne change si elle est introuvable).
       void placeImportedEvent(created.id, address, me.id);
       // Chez soi : rien à relire, on revient d'où l'on vient. Une location saisie à la main : sa fiche (dates, rappel).
-      if (who === 'own') leave();
+      if (who === 'own') (fromThread ? goNext : leave)();
       else router.replace(planEventPath(tripId, created.id));
     } catch (failure) {
       setSaving(false);
