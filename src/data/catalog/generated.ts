@@ -1996,6 +1996,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         // prettier-ignore
         p('Q625', 'Tour métallique de Fourvière', 'monument', ['monuments', 'history', 'photo'], 45.76388, 4.82234, 2, 'La tour métallique de Fourvière est une tour située dans le 5e arrondissement de la ville française de Lyon, à proximité immédiate au nord de la basilique Notre-Dame de Fourvière.', 'Tour métallique (Lyon, 2026, 2).jpg', 'Tour métallique de Fourvière'),
         // prettier-ignore
+        p('Q9496', 'Opéra de Lyon', 'monument', ['localCulture', 'monuments'], 45.76783, 4.83661, 2, 'L’opéra de Lyon, anciennement Grand Théâtre, est une salle d’opéra de la ville de Lyon, en France, situé place de la Comédie, en face de l\'hôtel de ville.', 'Place de la Comédie (Lyon, 2025).jpg', 'Opéra de Lyon'),
+        // prettier-ignore
         p('Q1506', 'Place des Terreaux', 'monument', ['monuments', 'history', 'photo'], 45.76748, 4.83349, 2, 'La place des Terreaux est une place située dans le 1er arrondissement de Lyon, en France.', 'Place des Terreaux (Lyon, 2025).jpg', 'Place des Terreaux'),
         // prettier-ignore
         p('Q9466', 'Grande mosquée de Lyon', 'church', ['monuments', 'history'], 45.73679, 4.89024, 2, 'La grande mosquée de Lyon est un édifice religieux musulman, situé à Lyon, en France. Né de la volonté des édiles tant religieux que civils à la fin des années 1970, ce lieu de culte connaît une genèse mouvementée.', 'Lyon 8e - Grande mosquée de Lyon - Atrium.jpg', 'Grande mosquée de Lyon'),
@@ -2043,6 +2045,8 @@ export const GENERATED_CITIES: readonly GeneratedCity[] = [
         p('Q1531', 'Grande synagogue de Lyon', 'church', ['monuments', 'history'], 45.7571, 4.8277, 2, 'La grande synagogue de Lyon est un édifice cultuel juif situé à Lyon dans la métropole de Lyon, en région Auvergne-Rhône-Alpes. Cette synagogue est édifiée au bords de la Saône par l’architecte Abraham Hirsch.', 'Synagogue Lyon2 fr facade.JPG', 'Grande synagogue de Lyon'),
         // prettier-ignore
         p('Q8220', 'Rue de la République', 'neighborhood', ['photo', 'shopping'], 45.76255, 4.83577, 2, 'La rue de la République est une voie majeure traversant les quartiers de la Presqu\'île des premier et deuxième arrondissements de Lyon, en France.', 'Rue de la République (Lyon, 2025).jpg', 'Rue de la République (Lyon)'),
+        // prettier-ignore
+        p('Q4221', 'Théâtre des Célestins', 'monument', ['localCulture', 'monuments'], 45.75994, 4.83137, 2, 'Le théâtre des Célestins, appelé désormais « Les Célestins, théâtre de Lyon », est un théâtre situé place des Célestins dans le quartier de Bellecour, du 2e arrondissement de Lyon.', 'Lyon 2e - Place des Célestins - Théâtre des Célestins.jpg', 'Théâtre des Célestins'),
         // prettier-ignore
         p('Q9528', 'Église Saint-Paul de Lyon', 'church', ['monuments', 'history'], 45.76693, 4.82695, 2, 'L’église Saint-Paul est l’une des plus anciennes églises de Lyon. C’est un édifice de style roman et gothique située dans le Vieux-Lyon, dans le quartier Saint-Paul.', 'Église Saint-Paul de Lyon.jpg', 'Église Saint-Paul de Lyon'),
         // prettier-ignore

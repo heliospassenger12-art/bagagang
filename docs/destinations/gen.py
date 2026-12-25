@@ -758,6 +758,7 @@ DISTINCT = {
     'Q1561438',  # Palais Rohan (Strasbourg)
     'Q1955722',  # Musée des Arts décoratifs de Strasbourg
     'Q782003',  # Musée archéologique de Strasbourg
+    'Q4221',  # Théâtre des Célestins (Lyon), à côté de la place du même nom
     'Q663612',  # Opéra national du Rhin (Strasbourg)
     'Q3162543',  # Jardin des Deux-Rives (Strasbourg)
     'Q3391658',  # Planétarium de Strasbourg
@@ -917,6 +918,48 @@ def finish_city(dest, center, city_qid, hand, rows, rejected):
             'rejected': rejected[:400 if dest.get('deep') else 80]}
 
 
+def add_places(dest, titles):
+    """
+    Ajoute des lieux demandés par leur titre Wikipédia à une ville déjà relevée, sans refaire tout le relevé.
+    Utile quand l'article n'a pas de position « principale » : la recherche autour du centre ne le voit pas.
+    """
+    path = RELEVES / f"{dest['key']}.json"
+    city = json.loads(path.read_text())
+    known = {row['qid'] for row in city['places']}
+    pages = wiki('fr', titles='|'.join(titles), redirects=1, prop='pageprops|coordinates|description|langlinkscount|pageimages',
+                 ppprop='wikibase_item', colimit='max', coprimary='all', piprop='name')['query']['pages']
+    rows = []
+    for page in pages:
+        qid = page.get('pageprops', {}).get('wikibase_item')
+        coords = (page.get('coordinates') or [None])[0]
+        description = page.get('description', '')
+        name = re.sub(r'\s*\([^()]*\)$', '', page['title'])
+        kind, type_text = classify(([head_of(description)] if description else []) + [name])
+        kind = FORCED_KINDS.get(qid, kind)
+        point = (round(coords['lat'], 5), round(coords['lon'], 5)) if coords else None
+        if not qid or not kind or not point or qid in known or meters(city['center'], point) > dest['radiusKm'] * 1000:
+            print(f"  écarté : {page['title']} ({kind}, {point}, déjà là : {qid in known})", flush=True)
+            continue
+        twin = None if qid in DISTINCT else duplicate(
+            name, point, [(row['name'], row['lat'], row['lon']) for row in city['places']], city_words(dest))
+        if twin:
+            print(f'  écarté : {name}, doublon possible de {twin}', flush=True)
+            continue
+        langs = page.get('langlinkscount', 0) + 1
+        rows.append({
+            'qid': qid, 'name': name[0].upper() + name[1:], 'kind': kind, 'themes': themes_of(kind, type_text),
+            'lat': point[0], 'lon': point[1], 'langs': langs, 'stars': stars_of(langs),
+            'type': type_text[:120], 'wikidataDescription': description, 'frwiki': page['title'],
+            'image': page.get('pageimage', '').replace('_', ' ') or None,
+        })
+    added = finish_city(dest, city['center'], city['wikidata'], [], rows, [])['places']
+    city['places'] = sorted(city['places'] + added, key=lambda row: (-row['langs'], row['name']))
+    gone = {row['qid'] for row in added}
+    city['rejected'] = [row for row in city['rejected'] if row['qid'] not in gone]
+    path.write_text(json.dumps(city, ensure_ascii=False, indent=1) + '\n')
+    print(f"  {dest['name']} : + {', '.join(row['name'] for row in added) or 'rien'}", flush=True)
+
+
 def ts_string(text):
     return "'" + text.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
@@ -985,6 +1028,11 @@ def main():
         if 'key' not in dest:
             continue
         releve = RELEVES / f"{dest['key']}.json"
+        extra = os.environ.get('DEST_ADD')  # DEST_ADD='lyon:Opéra de Lyon|Théâtre des Célestins' : ajoute ces lieux
+        if extra:
+            if extra.split(':', 1)[0] == dest['key']:
+                add_places(dest, extra.split(':', 1)[1].split('|'))
+            continue
         only = os.environ.get('DEST_ONLY')  # DEST_ONLY=lyon,strasbourg : ne relève que ces villes
         if (dest['key'] in only.split(',')) if only else (dest['batch'] in wanted or (not wanted and not releve.exists())):
             print(f"… {dest['name']}", flush=True)

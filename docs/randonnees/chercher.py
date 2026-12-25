@@ -32,7 +32,9 @@ CACHE = Path(os.environ['RANDO_CACHE']) if os.environ.get('RANDO_CACHE') else No
 UA = 'catalog-builder/1.0'
 WD = 'https://www.wikidata.org/w/api.php'
 PAUSE = 3.0
-WAITS = (30, 60, 120, 300)
+# L'adresse d'où part la recherche est partagée : le quota de Wikimedia se vide et se remplit sans cesse.
+# On attend EXACTEMENT ce que le serveur annonce (« Retry-After »), sinon ces délais-ci.
+WAITS = (10, 20, 30, 45, 60, 60, 60, 90, 120, 120, 180, 300)
 
 MAX_PER_COUNTRY = 12  # équilibre : pas plus de 12 randonnées d'un même pays dans les 100
 TOTAL = 100
@@ -65,6 +67,7 @@ def get(url, params):
         raise Network('pas en mémoire (RANDO_OFFLINE)')
     last = ''
     for wait in WAITS + (None,):
+        told = 0
         try:
             request = urllib.request.Request(full, headers={'User-Agent': UA})
             with urllib.request.urlopen(request, timeout=60) as response:
@@ -79,10 +82,13 @@ def get(url, params):
             last = f'HTTP {error.code}'
             if error.code not in (429, 500, 502, 503, 504):
                 raise Network(f'{last} ({full[:110]})')
+            asked = error.headers.get('Retry-After') or ''
+            told = int(asked) + 2 if asked.isdigit() else 0
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             last = f'réseau ({error})'
         if wait is None:
             break
+        wait = told or wait
         print(f'  {last} : attente {wait} s', flush=True)
         time.sleep(wait)
     raise Network(f'{last} après {len(WAITS)} attentes ({full[:110]})')

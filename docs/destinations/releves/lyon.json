@@ -285,6 +285,25 @@
    "textFrom": "wikipedia"
   },
   {
+   "qid": "Q9496",
+   "name": "Opéra de Lyon",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.76783,
+   "lon": 4.83661,
+   "langs": 10,
+   "stars": 2,
+   "type": "bâtiment lyonnais | opéra de lyon",
+   "wikidataDescription": "bâtiment lyonnais",
+   "frwiki": "Opéra de Lyon",
+   "image": "Place de la Comédie (Lyon, 2025).jpg",
+   "description": "L’opéra de Lyon, anciennement Grand Théâtre, est une salle d’opéra de la ville de Lyon, en France, situé place de la Comédie, en face de l'hôtel de ville.",
+   "textFrom": "wikipedia"
+  },
+  {
    "qid": "Q1506",
    "name": "Place des Terreaux",
    "kind": "monument",
@@ -744,6 +763,25 @@
    "frwiki": "Rue de la République (Lyon)",
    "image": "Rue de la République (Lyon, 2025).jpg",
    "description": "La rue de la République est une voie majeure traversant les quartiers de la Presqu'île des premier et deuxième arrondissements de Lyon, en France.",
+   "textFrom": "wikipedia"
+  },
+  {
+   "qid": "Q4221",
+   "name": "Théâtre des Célestins",
+   "kind": "monument",
+   "themes": [
+    "localCulture",
+    "monuments"
+   ],
+   "lat": 45.75994,
+   "lon": 4.83137,
+   "langs": 6,
+   "stars": 2,
+   "type": "théâtre | théâtre des célestins",
+   "wikidataDescription": "théâtre à l'italienne dans le 2e arrondissement de Lyon",
+   "frwiki": "Théâtre des Célestins",
+   "image": "Lyon 2e - Place des Célestins - Théâtre des Célestins.jpg",
+   "description": "Le théâtre des Célestins, appelé désormais « Les Célestins, théâtre de Lyon », est un théâtre situé place des Célestins dans le quartier de Bellecour, du 2e arrondissement de Lyon.",
    "textFrom": "wikipedia"
   },
   {
