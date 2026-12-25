@@ -5,8 +5,8 @@ import type { TripContext } from '@/data/hooks';
 import { formatInviteCode } from '@/domain/sync';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { copyInviteCode, createInvite, inviteLink, shareInviteMessage } from '@/services/onlineTrips';
-import { Button, Card, Text, useTheme, useToast } from '@/ui';
+import { copyInviteCode, createInvite, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
+import { Button, Card, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { useNameGate } from './useNameGate';
 
@@ -38,19 +38,22 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
     }
   };
 
+  const sealed = code !== null && inviteNeedsLink(tripId);
+
   const share = async () => {
     if (!code) return;
-    const message = t('account.invite.shareMessage', {
-      name: trip.name,
-      link: inviteLink(code),
-      code: formatInviteCode(code),
-    });
+    const link = inviteLink(code, tripId);
+    // Voyage chiffré : le code seul ne suffirait pas, on n'envoie que le lien.
+    const message = sealed
+      ? t('account.invite.shareLinkMessage', { name: trip.name, link })
+      : t('account.invite.shareMessage', { name: trip.name, link, code: formatInviteCode(code) });
     if (!(await shareInviteMessage(message))) await copy();
   };
 
   const copy = async () => {
     if (!code) return;
-    if (await copyInviteCode(formatInviteCode(code))) toast.show(t('account.invite.copied'), { tone: 'success' });
+    const text = sealed ? inviteLink(code, tripId) : formatInviteCode(code);
+    if (await copyInviteCode(text)) toast.show(t(sealed ? 'account.invite.linkCopied' : 'account.invite.copied'), { tone: 'success' });
   };
 
   return (
@@ -58,23 +61,35 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
       {code ? (
         <>
           <Card>
-            <View style={{ alignItems: 'center', gap: spacing.xs }}>
-              <Text variant="subhead" tone="secondary">
-                {t('account.invite.codeLabel')}
-              </Text>
-              <Text
-                variant="largeTitle"
-                weight="bold"
-                selectable
-                accessibilityLabel={t('account.invite.codeA11y', { code: code.split('').join(' ') })}
-                testID="invite-code">
-                {formatInviteCode(code)}
-              </Text>
-            </View>
+            {sealed ? (
+              <View style={{ gap: spacing.xs }} testID="invite-sealed">
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                  <Icon name="lock-closed-outline" tone="success" />
+                  <Text variant="headline">{t('account.invite.sealedTitle')}</Text>
+                </View>
+                <Text variant="footnote" tone="secondary">
+                  {t('account.invite.sealedHint')}
+                </Text>
+              </View>
+            ) : (
+              <View style={{ alignItems: 'center', gap: spacing.xs }}>
+                <Text variant="subhead" tone="secondary">
+                  {t('account.invite.codeLabel')}
+                </Text>
+                <Text
+                  variant="largeTitle"
+                  weight="bold"
+                  selectable
+                  accessibilityLabel={t('account.invite.codeA11y', { code: code.split('').join(' ') })}
+                  testID="invite-code">
+                  {formatInviteCode(code)}
+                </Text>
+              </View>
+            )}
           </Card>
           <Button title={t('account.invite.share')} icon="share-outline" onPress={() => void share()} fullWidth testID="invite-share" />
           <Button
-            title={t('account.invite.copy')}
+            title={t(sealed ? 'account.invite.copyLink' : 'account.invite.copy')}
             icon="copy-outline"
             variant="secondary"
             onPress={() => void copy()}

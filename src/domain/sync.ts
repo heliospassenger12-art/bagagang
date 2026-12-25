@@ -413,7 +413,17 @@ export function formatInviteCode(code: string): string {
   return `${code.slice(0, 4)}-${code.slice(4)}`;
 }
 
+/**
+ * Lien d'invitation complet → son code et, pour un voyage chiffré, sa clé (`#k=…` sur le site, `?k=…`
+ * dans l'app). `null` si ce n'est pas un code valable.
+ */
+export function parseInviteLink(input: string): { code: string; key: string | null } | null {
+  const code = parseInviteCode(input);
+  if (!code) return null;
+  return { code, key: /[#?&]k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(input)?.[1] ?? null };
+}
+
 /** Lien d'invitation qui ouvre l'app (schéma `bagagang`). */
-export function inviteAppLink(code: string): string {
-  return `bagagang://rejoindre/${code}`;
+export function inviteAppLink(code: string, key?: string | null): string {
+  return `bagagang://rejoindre/${code}${key ? `?k=${key}` : ''}`;
 }

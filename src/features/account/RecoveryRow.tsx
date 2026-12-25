@@ -1,0 +1,45 @@
+import { useState } from 'react';
+
+import { useSyncState } from '@/data/syncState';
+import { t, tn } from '@/i18n';
+import { Card, Icon, ListRow } from '@/ui';
+
+import { RecoverySheet } from './RecoverySheet';
+
+/**
+ * Ligne « Code de secours ».
+ * - `setting` : toujours là dès que les voyages sont chiffrés (Réglages › Sécurité) ;
+ * - `reminder` : seulement tant que le code n'est pas noté (écran « Inviter ») ;
+ * - `locked` : seulement s'il y a des voyages fermés sur ce téléphone (Voyages).
+ */
+export function RecoveryRow({ kind }: { kind: 'setting' | 'reminder' | 'locked' }) {
+  const signedIn = useSyncState((state) => state.accountUserId !== null);
+  const ready = useSyncState((state) => state.keyringLocked || state.recoveryCode !== null);
+  const keyringLocked = useSyncState((state) => state.keyringLocked);
+  const noted = useSyncState((state) => state.recoveryNoted);
+  const closedTrips = useSyncState((state) => state.lockedTripIds.filter((id) => !state.tripKeys[id]).length);
+  const [open, setOpen] = useState(false);
+
+  if (!signedIn || !ready) return null;
+  if (kind === 'reminder' && (noted || keyringLocked)) return null;
+  if (kind === 'locked' && closedTrips === 0) return null;
+
+  const closed = kind === 'locked' || keyringLocked;
+  // Trousseau ouvert mais voyage fermé : seul le lien d'invitation a sa clé.
+  const needsLink = kind === 'locked' && !keyringLocked;
+  return (
+    <>
+      <Card padding="none">
+        <ListRow
+          title={kind === 'locked' ? tn('account.recovery.lockedTrips', closedTrips) : t('account.recovery.title')}
+          subtitle={t(needsLink ? 'account.recovery.needsLink' : closed ? 'account.recovery.lockedHint' : 'account.recovery.rowHint')}
+          left={<Icon name={closed ? 'lock-closed-outline' : 'key-outline'} tone={closed || !noted ? 'warning' : 'primary'} />}
+          onPress={needsLink ? undefined : () => setOpen(true)}
+          chevron={!needsLink}
+          testID={`recovery-${kind}`}
+        />
+      </Card>
+      <RecoverySheet visible={open} onClose={() => setOpen(false)} />
+    </>
+  );
+}

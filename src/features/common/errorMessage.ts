@@ -23,6 +23,8 @@ export function errorMessage(error: unknown, overrides: ErrorMessages = {}): str
       return t('common.errors.invalid');
     case 'needs-account':
       return t('common.errors.needsAccount');
+    case 'needs-link':
+      return t('account.join.needsLink');
     case 'network':
       return t('common.errors.network');
     default:

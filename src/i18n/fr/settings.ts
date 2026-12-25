@@ -44,6 +44,7 @@ export const settings = {
     resetConfirmTitle: 'Tout effacer ?',
     resetConfirmMessage:
       'Tous les voyages, photos, billets et préférences enregistrés sur ce téléphone seront supprimés. Cette action est définitive.',
+    resetKeepCode: 'Notez d’abord votre code de secours (Sécurité) : sans lui, vos voyages en ligne resteront fermés.',
     resetConfirm: 'Tout effacer',
     resetDone: 'Application réinitialisée',
   },

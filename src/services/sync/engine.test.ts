@@ -19,14 +19,19 @@ import type { Checklist, Expense, ID, MediaItem, Montage, Postcard, Ticket, User
 import { completeLinkSignIn, forgetAccountLocally, linkAccount } from '@/services/account';
 import { ServiceError } from '@/services/errors';
 import { addIdeas, joinIdea, setMyInterestsShare } from '@/services/discover';
-import { createInvite, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+import { createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 import * as filesModule from '@/services/files';
 import { setPlannedGuests } from '@/services/trips';
+
+import { keyFromText, openRow } from '@/domain/sealing';
+import type { RemoteRow } from '@/domain/sync';
+import { enterRecoveryCode } from '@/services/recovery';
 
 import { settleForTests, setRemoteForTests, stopSync, syncNow } from './engine';
 import * as clientModule from './client';
 import { createFakeServer, type FakeServer } from './fakeRemote';
 import { setPendingLinkForTests } from './linkSignIn';
+import { resetVaultForTests } from './vault';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -37,6 +42,8 @@ jest.mock('expo-crypto', () => ({
   // Un seul identifiant, sauf quand un test demande des identifiants tous différents (repli aléatoire).
   randomUUID: () => (mockIds.distinct ? '' : '00000000-0000-4000-8000-000000000000'),
 }));
+/** `engineSealed.test.ts` rejoue tous ces tests avec le chiffrement de bout en bout. */
+const SEALED = (globalThis as { sealedSync?: boolean }).sealedSync === true;
 const mockIds = { distinct: false };
 
 const LOCAL_A = 'a0000000-0000-4000-8000-00000000000a';
@@ -111,8 +118,19 @@ function groupExpense(paidBy: ID, members: ID[], overrides: Partial<Expense> = {
 
 let server: FakeServer;
 
+/** Ligne du serveur, relue avec la clé du voyage (ou de la personne) quand elle est chiffrée. */
+function stored(table: keyof FakeServer['tables'], id: ID): RemoteRow | undefined {
+  const row = server.tables[table].get(id);
+  if (!row?.sealed) return row;
+  const { tripKeys, selfKey } = syncState.get();
+  const key = keyFromText(table === 'profiles' ? selfKey : tripKeys[(table === 'trips' ? row.id : row.trip_id) as ID]);
+  return (key && openRow(table, row, key)) ?? undefined;
+}
+
 beforeEach(() => {
   server = createFakeServer();
+  server.sealing = SEALED;
+  resetVaultForTests();
   setRemoteForTests(null);
 });
 
@@ -209,7 +227,7 @@ describe('mettre un voyage en ligne', () => {
 
   it('envoie le voyage, son créateur et ses dépenses (la perso reste à son auteur)', async () => {
     await aliceSharesTrip();
-    expect(server.tables.trips.get(TRIP)).toMatchObject({ name: 'Lisbonne', created_by: ALICE });
+    expect(stored('trips', TRIP)).toMatchObject({ name: 'Lisbonne', created_by: ALICE });
     expect(server.members).toEqual([expect.objectContaining({ trip_id: TRIP, user_id: ALICE })]);
     expect(server.tables.expenses.size).toBe(2);
     expect(syncState.get().outbox).toEqual([]);
@@ -228,6 +246,7 @@ describe('deux téléphones', () => {
   it('Bruno rejoint avec le code, voit le voyage et la dépense commune, pas la perso d’Alice', async () => {
     const alice = await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     expect(code).toMatch(/^[A-HJ-NP-Z2-9]{8}$/);
     expect(await createInvite(TRIP, ALICE)).toBe(code); // même code pour tout le monde
 
@@ -235,9 +254,9 @@ describe('deux téléphones', () => {
     await expectError(previewInvite(code, LOCAL_B), 'needs-account');
     await signIn(BRUNO);
     await expectError(previewInvite('ZZZZ2345', BRUNO), 'not-found');
-    expect(await previewInvite(code.toLowerCase(), BRUNO)).toMatchObject({ name: 'Lisbonne', member_count: 1 });
+    expect(await previewInvite(link.replace(code, code.toLowerCase()), BRUNO)).toMatchObject({ name: 'Lisbonne', member_count: 1 });
 
-    expect(await joinTripWithCode(`bagagang://rejoindre/${code}`, BRUNO)).toBe(TRIP);
+    expect(await joinTripWithCode(link, BRUNO)).toBe(TRIP);
     expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
     expect(db.get('users', ALICE)?.name).toBe('Alice');
     const titles = db.list('expenses').map((row) => row.title);
@@ -281,20 +300,21 @@ describe('deux téléphones', () => {
     await settle();
     expect((server.tables.trips.get(TRIP)?.planned_guests as unknown[]).length).toBe(2);
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    const preview = await previewInvite(code, BRUNO);
+    const preview = await previewInvite(link, BRUNO);
     const guest = preview?.planned_guests?.find((row) => row.name === 'Bruno B.');
     expect(guest).toBeDefined();
-    expect(await joinTripWithCode(code, BRUNO, guest?.id)).toBe(TRIP);
+    expect(await joinTripWithCode(link, BRUNO, guest?.id)).toBe(TRIP);
     expect(db.get('trips', TRIP)?.plannedGuests?.map((row) => row.name)).toEqual(['Zoé']);
     await expectError(setPlannedGuests(TRIP, [], BRUNO), 'forbidden');
 
     // Même en passant outre l'app, la base garde la liste du créateur.
     db.update('trips', TRIP, { plannedGuests: [], name: 'Lisbonne 2027' });
     await settle();
-    expect(server.tables.trips.get(TRIP)).toMatchObject({ name: 'Lisbonne 2027' });
+    expect(stored('trips', TRIP)).toMatchObject({ name: 'Lisbonne 2027' });
     expect((server.tables.trips.get(TRIP)?.planned_guests as unknown[]).length).toBe(1);
 
     restore(alice);
@@ -367,11 +387,12 @@ describe('deux téléphones', () => {
     // Un message pas encore parti reste sur le téléphone.
     expect(server.tables.messages.size).toBe(1);
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const alice = snapshot();
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     expect(db.list('checklists').map((row) => row.title)).toEqual(['Valise commune']);
     expect(db.get('tickets', TICKET)).toMatchObject({ title: 'Vol aller', planEventId: EVENT, startsAt: ticket.startsAt });
     expect(db.get('planEvents', EVENT)).toMatchObject({ ticketId: TICKET, startsAt: '2027-05-12T06:30:00.000Z' });
@@ -386,7 +407,7 @@ describe('deux téléphones', () => {
         // Le titre de l'événement d'Alice n'est pas à lui : il ne part pas.
     db.update('planEvents', EVENT, { title: 'Bidouillé' });
     await settle();
-    expect(server.tables.plan_events.get(EVENT)?.title).toBe('Vol Paris → Rome');
+    expect(stored('plan_events', EVENT)?.title).toBe('Vol Paris → Rome');
 
     restore(alice);
     await settle();
@@ -412,9 +433,10 @@ describe('deux téléphones', () => {
     try {
       const alice = await aliceSharesTrip();
       const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
       newPhone(LOCAL_B, 'Bruno');
       await signIn(BRUNO);
-      await joinTripWithCode(code, BRUNO);
+      await joinTripWithCode(link, BRUNO);
       const brunoJoined = snapshot();
 
       restore(alice);
@@ -506,10 +528,11 @@ describe('deux téléphones', () => {
     server.files.set(`${TRIP}/tickets/commun.pdf`, ALICE);
     server.files.set(`${TRIP}/tickets/prive.pdf`, ALICE);
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     expect([...(server.phoneFiles[BRUNO] ?? [])].sort()).toEqual(['chat/photo.jpg', 'tickets/commun.pdf']);
   });
@@ -551,12 +574,13 @@ describe('deux téléphones', () => {
     expect(syncState.get().rejectedCount).toBe(0);
     expect(server.tables.albums.get(GROUP_ALBUM)?.cover_media_id).toBe(PHOTO);
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const alice = snapshot();
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
     server.phoneFiles[BRUNO] = new Set(['media/bruno.jpg']);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     expect(db.list('albums').map((row) => row.id)).toEqual([GROUP_ALBUM]);
     expect(db.list('media').map((row) => row.file)).toEqual(['media/plage.jpg']);
@@ -586,11 +610,12 @@ describe('deux téléphones', () => {
   it('Alice renomme le voyage sans réseau pendant que Bruno le rejoint : Bruno reste dedans', async () => {
     await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const alice = snapshot();
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
 
     restore(alice);
     server.offline = true;
@@ -598,7 +623,7 @@ describe('deux téléphones', () => {
     await settle();
     server.offline = false;
     await settle();
-    expect(server.tables.trips.get(TRIP)?.name).toBe('Lisbonne 2027');
+    expect(stored('trips', TRIP)?.name).toBe('Lisbonne 2027');
     expect(server.members.map((m) => m.user_id).sort()).toEqual([ALICE, BRUNO].sort());
     expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, BRUNO]);
   });
@@ -616,15 +641,16 @@ describe('deux téléphones', () => {
     await settle();
     expect(syncState.get().outbox).toEqual([]);
     expect(syncState.get().status).toBe('idle');
-    expect(server.tables.expenses.get('e4000000-0000-4000-8000-000000000004')?.title).toBe('Café');
+    expect(stored('expenses', 'e4000000-0000-4000-8000-000000000004')?.title).toBe('Café');
   });
 
   it('un participant retiré perd le voyage sur son téléphone ; un voyage supprimé disparaît chez tous', async () => {
     const alice = await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     const bruno = snapshot();
 
     restore(alice);
@@ -657,7 +683,7 @@ describe('deux téléphones', () => {
       return {
         ...remote,
         async save(table, row) {
-          if (row.title === 'Refusée') {
+          if (row.id === 'e5000000-0000-4000-8000-000000000005') {
             const { RemoteFailure } = jest.requireActual<typeof import('./remote')>('./remote');
             throw new RemoteFailure('check constraint', '23514', 400);
           }
@@ -671,7 +697,7 @@ describe('deux téléphones', () => {
     await settle();
     expect(syncState.get().outbox).toEqual([]);
     expect(syncState.get().rejectedCount).toBe(1);
-    expect(server.tables.expenses.get('e6000000-0000-4000-8000-000000000006')?.title).toBe('Acceptée');
+    expect(stored('expenses', 'e6000000-0000-4000-8000-000000000006')?.title).toBe('Acceptée');
     expect(warn).toHaveBeenCalledWith('[sync] changement refusé', expect.anything(), expect.anything());
     warn.mockRestore();
   });
@@ -684,10 +710,11 @@ describe('argent : modifications en même temps', () => {
   async function twoPhones(): Promise<{ alice: Device; bruno: Device }> {
     await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const aliceBefore = snapshot();
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     const bruno = snapshot();
     restore(aliceBefore);
@@ -936,11 +963,12 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
     expect(server.tables.montages.get(FILM)?.edit).not.toHaveProperty('clips');
     expect(server.tables.montage_clips.size).toBe(4);
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const alice = snapshot();
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     expect(db.list('postcards').map((row) => row.id)).toEqual([CARD]);
     expect(db.get('postcards', CARD)?.design.front.photos[0].photo?.file).toBe('postcards/copie.jpg');
@@ -987,10 +1015,11 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
     await shareTripOnline(TRIP, ALICE);
     await settle();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     const remote = server.as(BRUNO);
     await expect(remote.save('montages', { ...server.tables.montages.get(FILM)!, title: 'Piraté' })).rejects.toMatchObject({ code: '42501' });
@@ -999,7 +1028,7 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
         { montage_id: FILM, media_id: BEACH, trip_id: TRIP, owner_id: BRUNO, transition: null, caption: 'Moqueur', duration_ms: null },
       ]),
     ).rejects.toMatchObject({ code: '42501' });
-    expect(server.tables.montage_clips.get(`${FILM}/${BEACH}`)?.caption).toBe('Plage');
+    expect(stored('montage_clips', `${FILM}/${BEACH}`)?.caption).toBe('Plage');
   });
 
   it('la fiche privée suit la personne sur son 2e téléphone et reste invisible pour les autres', async () => {
@@ -1024,15 +1053,18 @@ describe('cartes postales, films souvenirs et fiche privée', () => {
     newPhone(LOCAL_A, 'Alice');
     db.insert('profiles', profile(FIRST, LOCAL_A, '2026-12-16T10:00:00.000Z', 'Maison'));
     await signIn(ALICE);
-    expect(server.tables.profiles.get(FIRST)).toMatchObject({ user_id: ALICE, home_label: 'Maison' });
+    expect(stored('profiles', FIRST)).toMatchObject({ user_id: ALICE, home_label: 'Maison' });
+
+    const { recoveryCode } = syncState.get();
 
     // Téléphone 2 : une autre fiche, plus récente, d'un autre identifiant. Le serveur n'en garde qu'une.
     newPhone('a0000000-0000-4000-8000-0000000000aa', 'Alice');
     db.insert('profiles', profile(SECOND, 'a0000000-0000-4000-8000-0000000000aa', '2026-12-16T12:00:00.000Z', 'Bureau'));
     await signIn(ALICE);
+    if (SEALED) await enterRecoveryCode(recoveryCode ?? '');
     await settle();
     expect(server.tables.profiles.size).toBe(1);
-    expect(server.tables.profiles.get(FIRST)).toMatchObject({ home_label: 'Bureau' });
+    expect(stored('profiles', FIRST)).toMatchObject({ home_label: 'Bureau' });
     expect(db.list('profiles').map((row) => [row.id, row.userId, row.homeLabel])).toEqual([[FIRST, ALICE, 'Bureau']]);
     expect(syncState.get().outbox).toEqual([]);
 
@@ -1094,10 +1126,11 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
   async function twoPhones(): Promise<{ alice: Device; bruno: Device; code: string }> {
     await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     const alice = snapshot();
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     return { alice, bruno: snapshot(), code };
   }
@@ -1105,6 +1138,7 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
   it('le code vient du serveur ; un mauvais code ne dit rien, dix de suite font patienter', async () => {
     await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     expect(server.invites).toEqual([expect.objectContaining({ code, trip_id: TRIP, created_by: ALICE })]);
 
     newPhone(LOCAL_B, 'Bruno');
@@ -1112,13 +1146,13 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
     await expectError(joinTripWithCode('ZZZZ2345', BRUNO), 'not-found');
     // Un code expiré répond exactement comme un code inconnu.
     server.invites[0].expired = true;
-    await expectError(previewInvite(code, BRUNO), 'not-found');
-    await expectError(joinTripWithCode(code, BRUNO), 'not-found');
+    await expectError(previewInvite(link, BRUNO), 'not-found');
+    await expectError(joinTripWithCode(link, BRUNO), 'not-found');
     server.invites[0].expired = false;
     for (let attempt = 0; attempt < 7; attempt += 1) await expectError(previewInvite('ZZZZ2345', BRUNO), 'not-found');
     // 10 mauvais codes : même le bon est refusé pendant une heure.
-    await expect(previewInvite(code, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
-    await expect(joinTripWithCode(code, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
+    await expect(previewInvite(link, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
+    await expect(joinTripWithCode(link, BRUNO)).rejects.toMatchObject({ code: 'forbidden', message: expect.stringContaining('too-many') });
     expect(server.members.map((m) => m.user_id)).toEqual([ALICE]);
   });
 
@@ -1143,7 +1177,7 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
     restore(bruno);
     await settle();
     expect(db.get('trips', TRIP)).toBeUndefined();
-    await expectError(joinTripWithCode(code, BRUNO), 'not-found');
+    await expectError(joinTripWithCode(inviteLink(code, TRIP), BRUNO), 'not-found');
     await expectError(createInvite(TRIP, BRUNO), 'not-found');
   });
 
@@ -1264,7 +1298,7 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
       return {
         ...remote,
         async save(table, row) {
-          if (row.title === 'Cassée') throw new TypeError('ligne illisible');
+          if (row.id === 'e7000000-0000-4000-8000-000000000007') throw new TypeError('ligne illisible');
           return remote.save(table, row);
         },
       };
@@ -1278,7 +1312,7 @@ describe('sécurité : invitations, partage retiré, fichiers', () => {
     await syncNow();
     await syncNow();
     expect(syncState.get().outbox).toEqual([]);
-    expect(server.tables.expenses.get('e8000000-0000-4000-8000-000000000008')?.title).toBe('Suivante');
+    expect(stored('expenses', 'e8000000-0000-4000-8000-000000000008')?.title).toBe('Suivante');
     warn.mockRestore();
   });
 });
@@ -1406,6 +1440,7 @@ describe('excursion guidée, avec la base en ligne ACTUELLE', () => {
   it('n’envoie qu’un type et des colonnes que la base connaît, et revient à l’identique sur l’autre téléphone', async () => {
     const alice = await aliceSharesTrip();
     const code = await createInvite(TRIP, ALICE);
+    const link = inviteLink(code, TRIP);
     db.insert(
       'planEvents',
       makeEvent({
@@ -1429,7 +1464,7 @@ describe('excursion guidée, avec la base en ligne ACTUELLE', () => {
     const types = /create type plan_event_type as enum\s*\(([^)]*)\)/.exec(schema)?.[1] ?? '';
     const table = /create table plan_events \(([\s\S]*?)\n\);/.exec(schema)?.[1] ?? '';
     const columns = new Set(Array.from(table.matchAll(/^ {2}([a-z_]+)\s/gm), (match) => match[1]));
-    const sent = server.tables.plan_events.get(EXCURSION);
+    const sent = stored('plan_events', EXCURSION);
     expect(types).not.toContain('excursion');
     expect(types).toContain(`'${sent?.type}'`);
     expect(columns.size).toBeGreaterThan(15);
@@ -1437,7 +1472,7 @@ describe('excursion guidée, avec la base en ligne ACTUELLE', () => {
 
     newPhone(LOCAL_B, 'Bruno');
     await signIn(BRUNO);
-    await joinTripWithCode(code, BRUNO);
+    await joinTripWithCode(link, BRUNO);
     await settle();
     const received = db.get('planEvents', EXCURSION);
     expect(received).toMatchObject({ type: 'activity', location: 'Parking Essai', startsAt: '2027-05-13T06:30:00.000Z', endsAt: '2027-05-13T15:00:00.000Z' });

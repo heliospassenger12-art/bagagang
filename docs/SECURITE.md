@@ -89,9 +89,9 @@ plafonné) ; le plafond commun de l'IA peut encore être vidé par une cinquanta
 
 ## Ce qui reste (limites honnêtes)
 
-- Les données en ligne sont chiffrées pendant le transport et sur les disques de l'hébergeur, mais
-  **pas « de bout en bout »** : l'hébergeur (Supabase) et le titulaire du projet peuvent
-  techniquement les lire. C'est le cas de la plupart des apps ; il faut le savoir.
+- Le chiffrement **de bout en bout** est prêt dans l'app mais attend la mise à jour de la base en ligne
+  (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`). D'ici là, et pour les voyages mis en ligne avant, l'hébergeur
+  (Supabase) et le titulaire du projet peuvent techniquement lire les données.
 - Sur le web, la session est gardée par le navigateur (chiffrée, mais sans vrai coffre). Sur un
   ordinateur partagé : se déconnecter. Tant que le site est sur `github.io`, ne publier AUCUN autre
   site sur le même compte GitHub : il partagerait le même stockage.

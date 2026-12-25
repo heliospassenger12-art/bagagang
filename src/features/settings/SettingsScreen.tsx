@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { fullNameOf } from '@/domain/profile';
 import { session, useSession, type ThemePreference } from '@/data/session';
+import { useSyncState } from '@/data/syncState';
 import { MyPaypalRow } from '@/features/payments';
 import { AccountRow } from '@/features/account/AccountRow';
 import { DiscoverRadiusSetting } from '@/features/discover/DiscoverRadiusSetting';
@@ -34,7 +35,7 @@ import {
   type SegmentedOption,
 } from '@/ui';
 
-import { AppLockSetting } from './AppLockSetting';
+import { SecuritySettings } from './SecuritySettings';
 import { OfflineDemoSetting } from './OfflineDemoSetting';
 
 const THEME_OPTIONS: SegmentedOption<ThemePreference>[] = [
@@ -53,6 +54,7 @@ export function SettingsScreen() {
   const vibrationsOn = useSession((state) => state.vibrations !== false);
   const deviceUserId = useSession((state) => state.deviceUserId);
   const impersonating = useIsImpersonating();
+  const codeToNote = useSyncState((state) => !state.recoveryNoted && Object.keys(state.tripKeys).length > 0);
   const me = useCurrentUser();
   const [busy, setBusy] = useState(false);
   const { spacing } = theme;
@@ -86,7 +88,7 @@ export function SettingsScreen() {
   const reset = async () => {
     const confirmed = await confirm({
       title: t('settings.data.resetConfirmTitle'),
-      message: t('settings.data.resetConfirmMessage'),
+      message: [t('settings.data.resetConfirmMessage'), codeToNote ? t('settings.data.resetKeepCode') : null].filter(Boolean).join('\n\n'),
       confirmLabel: t('settings.data.resetConfirm'),
       destructive: true,
     });
@@ -165,7 +167,7 @@ export function SettingsScreen() {
 
       <DiscoverRadiusSetting />
       <CatalogSetting />
-      <AppLockSetting />
+      <SecuritySettings />
 
       <SectionHeader title={t('settings.demo.section')} />
       <Card padding="none">

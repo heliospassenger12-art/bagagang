@@ -5,6 +5,7 @@
  *
  * Ce fichier ne sert qu'aux tests (jamais importé par l'app).
  */
+import { unsealedWritable } from '@/domain/sealing';
 import { isSharedFilePath, makeInviteCode, type RemoteRow } from '@/domain/sync';
 
 import { RemoteFailure, type InvitePreview, type Remote, type RemoteDeletion } from './remote';
@@ -28,6 +29,12 @@ export interface FakeServer {
   inviteMisses: Record<string, number>;
   deletions: Deletion[];
   offline: boolean;
+  /** La base sait garder des voyages chiffrés (`mise-a-jour-2026-12-25.sql`). */
+  sealing: boolean;
+  cards: Map<string, RemoteRow>;
+  keyrings: Map<string, { sealed: string; version: number }>;
+  /** Chemins des fichiers déposés avec une clé. */
+  sealedFiles: Map<string, string>;
   /** Stockage en ligne : chemin → auteur du dépôt. */
   files: Map<string, string>;
   /** Fichiers effacés du stockage en ligne (pour les tests). */
@@ -69,6 +76,10 @@ export function createFakeServer(): FakeServer {
     inviteMisses: {},
     deletions: [],
     offline: false,
+    sealing: false,
+    cards: new Map(),
+    keyrings: new Map(),
+    sealedFiles: new Map(),
     files: new Map(),
     removedFiles: [],
     phoneFiles: {},
@@ -291,6 +302,31 @@ export function createFakeServer(): FakeServer {
     ].filter((file) => typeof file === 'string');
   }
 
+  /** Déclencheur `require_sealed`, et colonne inconnue tant que la base n'est pas à jour. */
+  function requireSealed(table: string, row: RemoteRow, current?: RemoteRow): void {
+    if (row.sealed !== undefined && !server.sealing) throw new RemoteFailure('column "sealed" does not exist', 'PGRST204', 400);
+    if (!server.sealing || table === 'users' || table === 'profiles') return;
+    const refuse = (reason: string) => new RemoteFailure(reason, '42501', 403);
+    // Une écriture qui n'apporte pas de nouveau contenu scellé garde l'ancien : elle ne peut toucher qu'aux accès.
+    const next = { ...current, ...row };
+    // `keep_trip_currency` : la devise d'un voyage chiffré ne change plus dès qu'il a une dépense.
+    if (table === 'trips' && current && next.sealed && next.base_currency !== current.base_currency) {
+      if ([...server.tables.expenses.values()].some((item) => item.trip_id === next.id)) throw refuse('currency-locked');
+    }
+    if (current?.sealed && next.sealed === current.sealed) {
+      const allowed = unsealedWritable(table);
+      const touched = Object.keys(row).filter((column) => !allowed.includes(column) && JSON.stringify(row[column] ?? null) !== JSON.stringify(current[column] ?? null));
+      if (touched.length > 0) throw refuse('sealed-required');
+      return;
+    }
+    if (table === 'trips') {
+      if (current && !current.sealed !== !next.sealed) throw refuse('sealed-required');
+      return;
+    }
+    const trip = server.tables.trips.get(next.trip_id as string);
+    if (trip && !trip.sealed !== !next.sealed) throw refuse('sealed-required');
+  }
+
   const denied = () => new RemoteFailure('new row violates row-level security policy', '42501', 403);
 
   function remoteFor(me: string): Remote {
@@ -300,6 +336,7 @@ export function createFakeServer(): FakeServer {
       },
       async save(name, row) {
         guard();
+        requireSealed(name, row, tableOf(name).get(row.id as string));
         const table = tableOf(name);
         const id = row.id as string;
         const current = table.get(id);
@@ -373,8 +410,33 @@ export function createFakeServer(): FakeServer {
           .sort((a, b) => ((a.synced_at as string) < (b.synced_at as string) ? -1 : 1))
           .slice(0, limit);
       },
+      async sealingVersion() {
+        guard();
+        return server.sealing ? 1 : 0;
+      },
+      async loadKeyring() {
+        guard();
+        const found = server.keyrings.get(me);
+        return found ? { ...found } : null;
+      },
+      async storeKeyring(sealed, version) {
+        guard();
+        if ((server.keyrings.get(me)?.version ?? 0) !== version) return false;
+        server.keyrings.set(me, { sealed, version: version + 1 });
+        return true;
+      },
+      async saveCard(tripId, userId, sealed) {
+        guard();
+        if (userId !== me || !isMember(tripId, me)) throw denied();
+        server.cards.set(`${tripId}/${userId}`, { trip_id: tripId, user_id: userId, sealed, updated_at: now() });
+      },
       async selectWhere(name, column, values) {
         guard();
+        if (name === 'trip_cards') {
+          return [...server.cards.values()]
+            .filter((card) => isMember(card.trip_id, me) && isMember(card.trip_id, card.user_id as string) && values.includes(String(card[column])))
+            .map((card) => ({ ...card }));
+        }
         if (name === 'trip_members') {
           return server.members
             .filter((m) => isMember(m.trip_id, me) && values.includes(String(m[column as keyof Member])))
@@ -434,6 +496,7 @@ export function createFakeServer(): FakeServer {
           end_date: trip.end_date as string,
           member_count: membersOf(trip.id as string).length,
           planned_guests: (trip.planned_guests as InvitePreview['planned_guests'] | undefined) ?? [],
+          sealed: (trip.sealed as string | undefined) ?? null,
         };
       },
       async joinTrip(code, guestId) {
@@ -467,6 +530,7 @@ export function createFakeServer(): FakeServer {
         const keep = new Set(rows.map((row) => row.media_id as string));
         dropClips((clip) => clip.montage_id === montageId && clip.owner_id === me && !keep.has(clip.media_id as string));
         for (const row of rows) {
+          requireSealed('montage_clips', row);
           const key = `${row.montage_id as string}/${row.media_id as string}`;
           const current = server.tables.montage_clips.get(key);
           if (current && current.owner_id !== me) throw denied();
@@ -501,7 +565,7 @@ export function createFakeServer(): FakeServer {
           synced_at: now(),
         });
       },
-      async uploadFile(storagePath, relativePath) {
+      async uploadFile(storagePath, relativePath, _mimeType, key) {
         guard();
         if (!server.phoneFiles[me]?.has(relativePath)) return false;
         // Participant du voyage, dossier et nom autorisés, et jamais par-dessus le fichier d'un autre.
@@ -511,6 +575,7 @@ export function createFakeServer(): FakeServer {
           throw new RemoteFailure('new row violates row-level security policy', null, 403);
         }
         server.files.set(storagePath, me);
+        if (key) server.sealedFiles.set(storagePath, [...key].join());
         return true;
       },
       async myFiles() {
@@ -530,7 +595,7 @@ export function createFakeServer(): FakeServer {
           server.removedFiles.push(path);
         }
       },
-      async downloadFile(storagePath, relativePath) {
+      async downloadFile(storagePath, relativePath, key) {
         guard();
         const phone = (server.phoneFiles[me] ??= new Set());
         if (phone.has(relativePath)) return false;
@@ -546,6 +611,7 @@ export function createFakeServer(): FakeServer {
           );
         if (!cited && server.files.get(storagePath) !== me) throw new RemoteFailure('Object not found', null, 400);
         if (!server.files.has(storagePath)) throw new RemoteFailure('Object not found', null, 404);
+        if ((key ? [...key].join() : undefined) !== server.sealedFiles.get(storagePath)) throw new RemoteFailure('unreadable file', null, 422);
         phone.add(relativePath);
         return true;
       },

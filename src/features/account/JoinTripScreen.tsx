@@ -77,7 +77,7 @@ export function JoinTripScreen() {
     setBusy(true);
     try {
       const tripId = await joinTripWithCode(input, me, guestId);
-      syncState.set({ pendingInviteCode: null });
+      syncState.set({ pendingInviteCode: null, pendingInviteKey: null });
       toast.show(t('account.join.joined'), { tone: 'success' });
       router.replace(`/trip/${tripId}`);
     } catch (failure) {

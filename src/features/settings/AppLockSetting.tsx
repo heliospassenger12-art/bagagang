@@ -5,9 +5,9 @@ import { useSession } from '@/data/session';
 import { t } from '@/i18n';
 import { setAppLock } from '@/services/appLock';
 import { deviceLockAvailable } from '@/services/deviceLock';
-import { Card, SectionHeader, SwitchRow, useToast } from '@/ui';
+import { Card, SwitchRow, useToast } from '@/ui';
 
-/** Réglages › Sécurité : demander Face ID ou le code à chaque ouverture de l'app (téléphone seulement). */
+/** Dans Réglages › Sécurité : demander Face ID ou le code à chaque ouverture de l'app (téléphone seulement). */
 export function AppLockSetting() {
   const toast = useToast();
   const on = useSession((state) => state.appLock === true);
@@ -32,18 +32,15 @@ export function AppLockSetting() {
   };
 
   return (
-    <>
-      <SectionHeader title={t('settings.security.section')} />
-      <Card padding="none">
-        <SwitchRow
-          label={t('settings.security.appLock')}
-          description={available || on ? t('settings.security.appLockHint') : t('settings.security.needsDeviceLock')}
-          icon="lock-closed-outline"
-          value={on}
-          onValueChange={(value) => void change(value)}
-          testID="settings-app-lock"
-        />
-      </Card>
-    </>
+    <Card padding="none">
+      <SwitchRow
+        label={t('settings.security.appLock')}
+        description={available || on ? t('settings.security.appLockHint') : t('settings.security.needsDeviceLock')}
+        icon="lock-closed-outline"
+        value={on}
+        onValueChange={(value) => void change(value)}
+        testID="settings-app-lock"
+      />
+    </Card>
   );
 }

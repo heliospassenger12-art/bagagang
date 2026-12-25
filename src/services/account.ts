@@ -13,7 +13,7 @@ import { Platform } from 'react-native';
 import { db, useDbStore } from '@/data/db';
 import { session } from '@/data/session';
 import { flushStorage } from '@/data/storage';
-import { syncState } from '@/data/syncState';
+import { NO_KEYS, syncState } from '@/data/syncState';
 import { checkEmail } from '@/domain/profile';
 import { replaceIdEverywhere } from '@/domain/sync';
 import type { ID } from '@/domain/types';
@@ -295,6 +295,7 @@ export function forgetAccountLocally(): void {
     appliedDeletions: [],
     lastFileSweepAt: null,
     pendingLogin: null,
+    ...NO_KEYS,
     status: 'off',
     lastSyncAt: null,
     lastError: null,

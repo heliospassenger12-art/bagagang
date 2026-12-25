@@ -39,6 +39,42 @@ export interface SyncState {
   pendingLogin: { email: string; at: ISODateTime } | null;
   /** Code d'invitation reçu par lien, gardé pendant l'accueil et la connexion. */
   pendingInviteCode: string | null;
+  /** Clé reçue avec ce code (fin du lien d'invitation, `#k=…`) : elle ouvre le voyage chiffré. */
+  pendingInviteKey: string | null;
+  /** La base sait garder des voyages chiffrés (vu au moins une fois) : on ne met plus rien de neuf en clair. */
+  sealing: boolean;
+  /** Clé de chaque voyage chiffré. Un voyage présent ici n'est JAMAIS relu ni envoyé en clair. */
+  tripKeys: Record<ID, string>;
+  /** Voyages vus chiffrés un jour. Sans leur clé, on attend : rien n'en part et rien n'y est lu en clair. */
+  sealedTripIds: ID[];
+  /** Voyages chiffrés déjà relus en entier avec leur clé sur cet appareil (ou créés ici). */
+  openedTripIds: ID[];
+  /** Voyages en clair d'avant le chiffrement (ou rejoints par un code) : eux seuls reçoivent mes coordonnées en clair. */
+  clearTripIds: ID[];
+  /** Tout ce qui est en ligne a été lu au moins une fois ici : on connaît tous ses voyages. */
+  pulledOnce: boolean;
+  /** Clé de la personne (fiche privée, ses coordonnées). */
+  selfKey: string | null;
+  /** Clé personnelle toute neuve ici : relire ses coordonnées en ligne avant d'envoyer les siennes. */
+  selfPending: boolean;
+  /** Ce téléphone vient de créer le trousseau : une fiche d'avant le chiffrement est encore acceptée. */
+  selfFirst: boolean;
+  /** Code de secours : ouvre le trousseau en ligne depuis un autre appareil. */
+  recoveryCode: string | null;
+  /** Nouveau code en cours d'envoi : gardé ici AVANT de partir, pour ne jamais être seul à l'ignorer. */
+  pendingRecoveryCode: string | null;
+  /** « Je l'ai noté ». */
+  recoveryNoted: boolean;
+  /** Mes coordonnées quand le trousseau s'est fermé ici : on sait ainsi lesquelles ont été changées depuis. */
+  contactsWhenLocked: Partial<Record<string, string | null>> | null;
+  /** Le trousseau en ligne existe mais ce téléphone n'a pas (ou plus) le bon code de secours. */
+  keyringLocked: boolean;
+  /** Voyages dont la clé est bien dans le trousseau en ligne. */
+  savedKeyTrips: ID[];
+  /** Voyages chiffrés dont on fait partie sans en avoir la clé. */
+  lockedTripIds: ID[];
+  /** Coordonnées déjà envoyées à chaque voyage chiffré (pour ne les renvoyer que si elles changent). */
+  sentCards: Record<ID, string>;
   /** Avis écrits sans réseau, envoyés dès que possible. */
   pendingFeedback: FeedbackDraft[];
   /** Signalements de messages faits sans réseau, envoyés dès que possible. */
@@ -74,6 +110,10 @@ export interface FeedbackDraft {
 export interface ReportDraft {
   messageId: ID;
   reason: 'abuse' | 'illegal' | 'spam' | 'other';
+  /** Voyage chiffré : la base ne peut pas lire le message, la personne qui signale joint le texte… */
+  text?: string;
+  /** … et la clé de la seule photo ou vidéo de ce message. */
+  mediaKey?: string | null;
 }
 
 const initialState: SyncState = {
@@ -86,6 +126,24 @@ const initialState: SyncState = {
   filesVersion: 0,
   pendingLogin: null,
   pendingInviteCode: null,
+  pendingInviteKey: null,
+  sealing: false,
+  tripKeys: {},
+  selfKey: null,
+  selfPending: false,
+  selfFirst: false,
+  sealedTripIds: [],
+  openedTripIds: [],
+  clearTripIds: [],
+  pulledOnce: false,
+  recoveryCode: null,
+  pendingRecoveryCode: null,
+  recoveryNoted: false,
+  contactsWhenLocked: null,
+  keyringLocked: false,
+  savedKeyTrips: [],
+  lockedTripIds: [],
+  sentCards: {},
   pendingFeedback: [],
   pendingReports: [],
   outbox: [],
@@ -128,7 +186,16 @@ export const syncState = {
     useSyncStore.setState((state) => {
       const knownMembers = { ...state.knownMembers };
       delete knownMembers[tripId];
-      return { onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId), knownMembers };
+      const sentCards = { ...state.sentCards };
+      delete sentCards[tripId];
+      return {
+        onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId),
+        lockedTripIds: state.lockedTripIds.filter((id) => id !== tripId),
+        openedTripIds: state.openedTripIds.filter((id) => id !== tripId),
+        clearTripIds: state.clearTripIds.filter((id) => id !== tripId),
+        knownMembers,
+        sentCards,
+      };
     });
   },
   reset(): void {
@@ -139,6 +206,26 @@ export const syncState = {
 export function useSyncState<T>(selector: (state: SyncState) => T): T {
   return useSyncStore(selector);
 }
+
+/** Ce qui touche aux clés, remis à zéro quand le compte est oublié. */
+export const NO_KEYS = {
+  tripKeys: {},
+  selfKey: null,
+  selfPending: false,
+  selfFirst: false,
+  sealedTripIds: [],
+  openedTripIds: [],
+  clearTripIds: [],
+  pulledOnce: false,
+  recoveryCode: null,
+  pendingRecoveryCode: null,
+  recoveryNoted: false,
+  contactsWhenLocked: null,
+  keyringLocked: false,
+  savedKeyTrips: [],
+  lockedTripIds: [],
+  sentCards: {},
+} satisfies Partial<SyncState>;
 
 /** Vrai si ce voyage est partagé en ligne. */
 export function useIsTripOnline(tripId: ID | null | undefined): boolean {

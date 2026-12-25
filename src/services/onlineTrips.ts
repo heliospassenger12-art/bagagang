@@ -12,12 +12,15 @@ import { Share } from 'react-native';
 
 import { db } from '@/data/db';
 import { syncState } from '@/data/syncState';
-import { canPushRow, inviteAppLink, parseInviteCode, TRIP_TABLES } from '@/domain/sync';
+import { keyFromText, openRow } from '@/domain/sealing';
+import { canPushRow, inviteAppLink, parseInviteCode, parseInviteLink, TRIP_TABLES } from '@/domain/sync';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { currentRemote, fetchTripFully, noteChange, syncNow } from './sync/engine';
+import { capturedInviteKey, forgetCapturedKey } from './sync/inviteKey';
 import { RemoteFailure, type InvitePreview, type Remote } from './sync/remote';
+import { checkSealing, createTripKey, isTripSealed, keepTripKey, noteClearTrip } from './sync/vault';
 
 function requireAccount(actorId: ID): { me: ID; remote: Remote } {
   const me = syncState.get().accountUserId;
@@ -49,13 +52,22 @@ export function simulatedMembersOf(tripId: ID): ID[] {
 
 /** Met un voyage en ligne. Sans effet s'il l'est déjà. */
 export async function shareTripOnline(tripId: ID, actorId: ID): Promise<void> {
-  const { me } = requireAccount(actorId);
+  const { me, remote } = requireAccount(actorId);
   const trip = db.get('trips', tripId);
   if (!trip) throw new ServiceError('not-found', `trips/${tripId}`);
   if (!trip.memberIds.includes(me)) throw new ServiceError('forbidden', 'not a member');
   if (syncState.isTripOnline(tripId)) return;
   if (simulatedMembersOf(tripId).length > 0) throw new ServiceError('invalid', 'simulated members');
 
+  // Tout nouveau voyage en ligne est chiffré : sa clé existe et est enregistrée AVANT le premier envoi.
+  // Sans réponse du serveur, on ne met rien en ligne (sinon il partirait peut-être en clair).
+  let sealed: boolean;
+  try {
+    sealed = await checkSealing(remote, true);
+  } catch (error) {
+    throw fromRemote(error);
+  }
+  if (sealed) await createTripKey(tripId);
   syncState.addOnlineTrip(tripId);
   noteChange({ table: 'users', id: me, op: 'upsert' });
   noteChange({ table: 'trips', id: tripId, op: 'upsert' });
@@ -102,24 +114,58 @@ export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
  * Lien d'invitation à envoyer : la version web quand elle est en ligne (il marche pour tout le
  * monde, iPhone ou Android, app installée ou non), sinon le lien qui ouvre l'app BagaGang.
  */
-export function inviteLink(code: string): string {
+export function inviteLink(code: string, tripId: ID): string {
   const web = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
-  return web && /^https:\/\//.test(web) ? `${web}/rejoindre/${code}` : inviteAppLink(code);
+  // Voyage chiffré : sa clé est à la fin du lien, là où les navigateurs ne l'envoient à personne.
+  const key = syncState.get().tripKeys[tripId] ?? null;
+  return web && /^https:\/\//.test(web) ? `${web}/rejoindre/${code}${key ? `#k=${key}` : ''}` : inviteAppLink(code, key);
+}
+
+/** Vrai si le code seul ne suffit pas pour ce voyage : il faut envoyer le lien entier. */
+export function inviteNeedsLink(tripId: ID): boolean {
+  return isTripSealed(tripId);
+}
+
+/** La clé qui va avec ce code : dans le texte collé, dans le lien ouvert, ou gardée depuis. */
+function keyFor(input: string, code: string): string | null {
+  const state = syncState.get();
+  return parseInviteLink(input)?.key ?? capturedInviteKey(code) ?? (state.pendingInviteCode === code ? state.pendingInviteKey : null);
+}
+
+/**
+ * Aperçu d'un voyage chiffré, relu avec la clé du lien. `needs-link` : le code est bon mais il manque la
+ * clé (code dicté, lien coupé). Un lien AVEC clé pour un voyage en clair est refusé : ce serait un piège.
+ */
+function openPreview(preview: InvitePreview, keyText: string | null): InvitePreview {
+  const known = syncState.get().tripKeys[preview.trip_id] ?? null;
+  if (!preview.sealed) {
+    if (keyText || known) throw new ServiceError('invalid', 'not sealed');
+    return preview;
+  }
+  const key = keyFromText(known ?? keyText);
+  const row = key && openRow('trips', { ...preview, id: preview.trip_id }, key);
+  if (!row) throw new ServiceError('needs-link', 'trip key');
+  return { ...preview, ...(row as Partial<InvitePreview>), sealed: null };
+}
+
+async function readPreview(remote: Remote, input: string): Promise<{ code: string; preview: InvitePreview; key: string | null }> {
+  const code = parseInviteCode(input);
+  if (!code) throw new ServiceError('invalid', 'code');
+  let raw: InvitePreview | null;
+  try {
+    raw = await remote.invitePreview(code);
+  } catch (error) {
+    throw fromRemote(error);
+  }
+  if (!raw) throw new ServiceError('not-found', 'invite');
+  const key = keyFor(input, code);
+  return { code, preview: openPreview(raw, key), key: raw.sealed ? key : null };
 }
 
 /** Voyage proposé par un code (nom, destination, dates, nombre de participants). */
 export async function previewInvite(input: string, actorId: ID): Promise<InvitePreview> {
   const { remote } = requireAccount(actorId);
-  const code = parseInviteCode(input);
-  if (!code) throw new ServiceError('invalid', 'code');
-  let preview: InvitePreview | null;
-  try {
-    preview = await remote.invitePreview(code);
-  } catch (error) {
-    throw fromRemote(error);
-  }
-  if (!preview) throw new ServiceError('not-found', 'invite');
-  return preview;
+  return (await readPreview(remote, input)).preview;
 }
 
 /**
@@ -128,15 +174,22 @@ export async function previewInvite(input: string, actorId: ID): Promise<InviteP
  */
 export async function joinTripWithCode(input: string, actorId: ID, guestId?: string | null): Promise<ID> {
   const { me, remote } = requireAccount(actorId);
-  const code = parseInviteCode(input);
-  if (!code) throw new ServiceError('invalid', 'code');
+  // La clé est vérifiée AVANT de rejoindre : jamais dans un voyage qu'on ne pourrait pas lire.
+  const { code, preview, key } = await readPreview(remote, input);
   // Ma fiche doit être sur le serveur avant de rejoindre (les autres participants la verront).
   if (syncState.get().outbox.some((entry) => entry.table === 'users' && entry.id === me)) await syncNow();
   try {
     const tripId = await remote.joinTrip(code, guestId ?? null);
     // Code inconnu, expiré ou annulé : le serveur répond « rien » (sans dire lequel des trois).
-    if (!tripId) throw new ServiceError('not-found', 'invite');
+    if (!tripId || tripId !== preview.trip_id) throw new ServiceError('not-found', 'invite');
+    if (key) await keepTripKey(tripId, key);
+    else noteClearTrip(tripId);
     if (!(await fetchTripFully(remote, tripId, me))) throw new ServiceError('not-found', 'trip');
+    forgetCapturedKey();
+    // Ses participants lisent mes coordonnées comme avant : elles avaient pu être retirées de ma fiche.
+    if (!key && syncState.get().sealing) noteChange({ table: 'users', id: me, op: 'upsert' });
+    // Dépose mes coordonnées chiffrées et range la clé dans mon trousseau (sans faire attendre).
+    if (key) void syncNow();
     return tripId;
   } catch (error) {
     throw fromRemote(error);

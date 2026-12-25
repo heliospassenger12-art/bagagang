@@ -10,6 +10,7 @@ import { Card, EmptyState, Icon, Screen, ScreenHeader, Text, useTheme } from '@/
 import { PlannedGuestsCard } from '@/features/trip/PlannedGuestsCard';
 
 import { InvitePanel } from './InvitePanel';
+import { RecoveryRow } from './RecoveryRow';
 import { SyncStatusLine } from './SyncStatusLine';
 
 /** « Inviter » : un code et un lien à envoyer à ses amis pour qu'ils rejoignent le voyage. */
@@ -74,6 +75,7 @@ export default function InviteScreen() {
         ) : null}
 
         <InvitePanel ctx={ctx} />
+        {online ? <RecoveryRow kind="reminder" /> : null}
         <PlannedGuestsCard ctx={ctx} />
       </View>
     </Screen>

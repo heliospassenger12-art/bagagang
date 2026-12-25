@@ -10,7 +10,9 @@
 import { db } from '@/data/db';
 import { session } from '@/data/session';
 import { syncState, type ReportDraft } from '@/data/syncState';
-import type { ID } from '@/domain/types';
+import { fileKey, keyFromText, keyToText } from '@/domain/sealing';
+import { storagePathOf } from '@/domain/sync';
+import type { ChatMessage, ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
 import { supabaseClient } from './sync/client';
@@ -25,10 +27,16 @@ const supabaseSender: Sender = async (draft) => {
   const client = supabaseClient();
   if (!client) return 'retry';
   try {
-    const { error, status } = await client.rpc('report_message', {
-      p_message_id: draft.messageId,
-      p_reason: draft.reason,
-    });
+    // Voyage chiffré : la base ne peut pas copier le message, on joint ce que la personne a sous les yeux.
+    const { error, status } =
+      draft.text === undefined
+        ? await client.rpc('report_message', { p_message_id: draft.messageId, p_reason: draft.reason })
+        : await client.rpc('report_sealed_message', {
+            p_message_id: draft.messageId,
+            p_reason: draft.reason,
+            p_text: draft.text,
+            p_media_key: draft.mediaKey ?? null,
+          });
     if (!error) return 'sent';
     if (error.code || (status >= 400 && status < 500)) return 'sent';
     return 'retry';
@@ -42,6 +50,14 @@ let sender: Sender = supabaseSender;
 /** Tests : remplace l'envoi vers Supabase. */
 export function setReportSenderForTests(next: Sender | null): void {
   sender = next ?? supabaseSender;
+}
+
+/** Voyage chiffré : le texte signalé et la clé de SON fichier (elle n'ouvre rien d'autre). */
+function sealedProof(message: ChatMessage): Pick<ReportDraft, 'text' | 'mediaKey'> {
+  const key = keyFromText(syncState.get().tripKeys[message.tripId]);
+  if (!key) return {};
+  const file = message.mediaFile;
+  return { text: message.text, mediaKey: file ? keyToText(fileKey(key, storagePathOf(message.tripId, file))) : null };
 }
 
 /** Vrai si l'identité affichée peut signaler les messages de ce voyage (voyage en ligne, compte connecté). */
@@ -66,7 +82,7 @@ export async function reportMessage(messageId: ID, actorId: ID, reason: ReportRe
 
   const pending = syncState.get().pendingReports;
   if (!pending.some((item) => item.messageId === messageId)) {
-    syncState.set({ pendingReports: [...pending, { messageId, reason }] });
+    syncState.set({ pendingReports: [...pending, { messageId, reason, ...sealedProof(message) }] });
   }
   await flushReports();
   return syncState.get().pendingReports.some((item) => item.messageId === messageId) ? 'queued' : 'sent';

@@ -8,6 +8,9 @@
  */
 import { Platform } from 'react-native';
 
+// Au même moment, et pour la même raison : la clé d'un lien d'invitation est lue puis effacée de l'adresse.
+import './inviteKey';
+
 export type LinkParams = { kind: 'session'; accessToken: string; refreshToken: string } | { kind: 'error'; code: string };
 
 /** Lit la fin d'une adresse (`#…`) ; `null` si elle ne vient pas d'un lien de connexion. */

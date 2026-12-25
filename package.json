@@ -13,6 +13,8 @@
     "@expo-google-fonts/special-elite": "^0.4.1",
     "@expo/ui": "~58.1.2",
     "@expo/vector-icons": "^15.1.1",
+    "@noble/ciphers": "2.5.0",
+    "@noble/hashes": "2.5.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "@supabase/supabase-js": "^2.120.1",
@@ -112,6 +114,11 @@
       "/node_modules/",
       "/dist/",
       "/.expo/"
+    ],
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(.pnpm|react-native|@react-native|@react-native-community|expo|@expo|@expo-google-fonts|react-navigation|@react-navigation|@sentry/react-native|native-base|standard-navigation|@noble))",
+      "/node_modules/react-native-reanimated/plugin/",
+      "/node_modules/@react-native/babel-preset/"
     ]
   },
   "overrides": {

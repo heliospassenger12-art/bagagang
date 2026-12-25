@@ -1,99 +1,81 @@
-# Chiffrement de bout en bout : le plan
+# Chiffrement de bout en bout
 
-Préparé le 22 décembre 2026. **Rien de ce document n'est en service.** C'est un plan à valider
-avant d'écrire le code et de toucher à la base en ligne.
+Construit la nuit du 24 au 25 décembre 2026. **Le code est dans l'app, mais il dort** : il ne s'active
+que lorsque la base en ligne reçoit `supabase/mise-a-jour-2026-12-25.sql` (avec l'accord de la titulaire).
+Sans cette mise à jour, tout marche comme avant.
 
 ## En deux mots
 
-Aujourd'hui, ce qui part en ligne est protégé pendant le transport et par les règles de la base,
-mais l'hébergeur (Supabase) et la titulaire du projet peuvent techniquement le lire.
-« De bout en bout » veut dire : **le contenu est chiffré sur le téléphone avant de partir**, et seuls
-les téléphones des participants ont la clé. Le serveur ne garde que du texte illisible.
+Le contenu d'un voyage est chiffré sur le téléphone avant de partir. Seuls les téléphones des
+participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne voient que du texte illisible.
 
-## Ce que ça change pour les utilisateurs
+## Ce que ça change pour les voyageurs
 
-- Rien à faire au quotidien : l'app chiffre et déchiffre seule.
-- **Une clé perdue = des données perdues.** Personne ne peut les rendre, pas même nous. Il faut donc
-  un **code de secours** (une phrase à noter) proposé à la création du compte.
-- Rejoindre un voyage se fait par le **lien** d'invitation (il transporte la clé) ; un simple code
-  tapé à la main ne suffit plus, sauf si un participant déjà présent « ouvre la porte ».
+- On rejoint un voyage chiffré avec le **lien**, plus avec le code seul : le lien contient la clé.
+- Un **code de secours** (24 caractères) rouvre ses voyages sur un autre téléphone. À noter : personne
+  d'autre ne l'a. Code perdu : « Je ne l'ai plus », puis redemander le lien à un ami du voyage.
+- Seuls les **nouveaux** voyages mis en ligne sont chiffrés. Les anciens restent comme ils sont.
+
+## Ce qui est chiffré, ce qui se voit encore
+
+| Donnée | Chiffrée ? |
+|---|---|
+| Voyage (nom, destination, dates, logement, budget), dépenses et montants, programme, listes, billets, envies, messages | Oui |
+| Photos, vidéos, billets, cartes postales (les fichiers) | Oui |
+| Nom de famille, téléphone, e-mail affiché, PayPal, fiche personnelle | Oui |
+| Prénom et couleur | Non |
+| Qui participe, qui a le droit de voir quoi, réactions et « lu », heures d'écriture | Non : la base en a besoin pour appliquer les droits |
+| Devise et type de déplacement du voyage, taille des fichiers | Non |
+| E-mail du compte | Non : il sert à la connexion |
 
 ## Comment ça marche
 
-1. **Une clé par voyage** (AES-256, la même famille que le chiffrement posé cette nuit sur
-   l'appareil : `src/data/cipherTypes.ts`, format `bg1:`). Elle est créée sur le téléphone de la
-   personne qui crée le voyage et ne part jamais en clair.
-2. **Chaque participant a une paire de clés** (X25519) créée sur son téléphone : la partie publique
-   est en ligne, la partie privée reste dans le coffre du téléphone.
-3. **Donner la clé du voyage à quelqu'un** = la chiffrer pour sa clé publique (une petite ligne par
-   participant dans une nouvelle table `trip_keys`). Deux chemins :
-   - le lien d'invitation porte la clé dans sa partie finale (`#…`), que les navigateurs n'envoient
-     jamais au serveur ;
-   - ou un participant déjà présent la transmet au nouveau, automatiquement, à sa prochaine ouverture.
-4. **Retirer quelqu'un** = nouvelle clé pour la suite (il garde ce qu'il avait déjà vu, comme
-   aujourd'hui).
-5. **Code de secours** : la clé privée de la personne, chiffrée par une phrase qu'elle seule connaît
-   (dérivation lente, type scrypt), rangée en ligne. Nouveau téléphone = compte + phrase.
+1. **Une clé par voyage** (256 bits), tirée au hasard sur le téléphone qui met le voyage en ligne.
+2. **Le lien d'invitation** la transporte après le `#` : un navigateur n'envoie jamais cette partie au
+   serveur. L'app l'efface aussitôt de la barre d'adresse (`inviteKey.ts`).
+3. **Chaque ligne** est chiffrée (XChaCha20-Poly1305, colonne `sealed`, texte `bg2:…`) et liée à sa table,
+   à son identifiant et à son voyage : le serveur ne peut ni la modifier, ni l'échanger avec une autre.
+   L'auteur d'un message, la devise et les fichiers restent lisibles par la base, mais une copie scellée
+   empêche de les changer.
+   Les colonnes d'origine reçoivent une valeur neutre (« Voyage protégé »).
+4. **Chaque fichier** a sa propre clé, tirée de celle du voyage et de son chemin (AES-256-GCM).
+5. **Les coordonnées** partent dans une carte chiffrée par voyage (`trip_cards`).
+6. **Le trousseau** (toutes mes clés) est en ligne, chiffré par le code de secours (`keyrings`).
+7. **À la réception**, le contenu ouvert est encore vérifié (`sealedShape.ts`) : la base ne peut plus
+   refuser une dépense aux parts fausses, c'est donc le téléphone qui le fait.
+8. **Signaler un message** : le texte part avec le signalement, sans la clé du voyage.
 
-## Ce qui serait chiffré, et ce qui ne peut pas l'être
+## Limites, à connaître
 
-| Donnée | Chiffrée ? | Pourquoi |
-|---|---|---|
-| Messages, titres et notes (dépenses, programme, listes, billets), adresses, envies | Oui | Contenu personnel |
-| Photos, vidéos, billets, cartes postales (fichiers) | Oui | Chiffrés avant l'envoi, par morceaux pour les vidéos |
-| Montants des dépenses | Oui | Les comptes sont faits sur le téléphone |
-| Qui participe à quel voyage, qui voit quoi (`owner_id`, `visibility`, `shared_with`) | Non | La base en a besoin pour appliquer les règles d'accès |
-| Dates techniques (`synced_at`), tailles | Non | Nécessaires à la synchronisation |
-| Prénom, e-mail du compte | Non | Connexion et invitations |
+- « Affiner avec l'IA » et les événements locaux envoient, quand on les demande, la ville, le mois et les
+  titres d'envies à notre serveur : ce sont les seules données d'un voyage chiffré qui sortent en clair.
+- Le propriétaire d'une dépense ou d'un billet (qui peut le modifier) reste géré par la base.
+- Ancien voyage en clair : ses participants lisent mes coordonnées en clair, comme avant.
+- Une personne retirée du voyage a gardé la clé : ce sont les règles de la base qui l'empêchent de lire la suite.
+- Les éléments privés utilisent la clé du voyage : un participant ne les reçoit pas, mais un serveur
+  malhonnête ET un participant complice pourraient les lire.
+- Le serveur pourrait resservir une ancienne version d'une ligne, ou ne rien envoyer.
+- Safari peut vider un site inutilisé pendant 7 jours : d'où le code de secours.
+- Plus d'assistance possible sur le contenu d'un voyage. Téléphone ET code perdus, sans ami : perdu pour de bon.
+- Sur le site, la protection dépend aussi de la page servie, et l'adresse `github.io` est partagée :
+  passer sur `bagagang.com`.
+- L'app native n'a été vérifiée que par des tests simulés.
+- Un **audit humain externe** reste recommandé avant l'ouverture au public.
 
-## Ce qu'il faut adapter
+## Mise en service
 
-- **Signalement d'un message** (exigé par Apple) : le serveur ne pourra plus copier le texte
-  lui-même. Le téléphone de la personne qui signale envoie le texte en clair AVEC le signalement
-  (c'est la pratique des messageries chiffrées).
-- **Fonctions serveur** (`organiser`, `evenements`) : elles reçoivent déjà seulement ce que le
-  téléphone leur envoie (ville, mois, titres d'envies) ; rien à changer, mais c'est à dire dans la
-  politique de confidentialité.
-- **Transfert des éléments au départ d'un participant** : il ne touche que les colonnes d'accès,
-  qui restent en clair. Rien à changer.
-- **Limites de taille des lignes** : le texte chiffré est un tiers plus long ; plafonds à relever.
-- **Recherche** : elle se fait déjà sur le téléphone. Rien à changer.
-- **Version web** : même fonctionnement, clé privée gardée comme la clé posée cette nuit (non
-  exportable). Tant que le site partage son adresse `github.io`, la protection y est plus faible :
-  passer sur `bagagang.com` AVANT.
+1. Accord de la titulaire, puis `supabase/mise-a-jour-2026-12-25.sql` sur la base en ligne (rejouable sans risque).
+2. Essai : un voyage neuf, un deuxième téléphone, un code de secours.
+3. Passer `SEALING_REQUIRED` à `true` (`src/services/sync/vault.ts`) : l'app refusera alors de mettre un
+   nouveau voyage en ligne sans chiffrement, même si le serveur prétend ne pas savoir faire.
 
-## Les briques techniques
+## Vérifié
 
-- AES-256-GCM : déjà dans l'app et testé (`expo-crypto` sur téléphone, WebCrypto sur le site).
-- X25519 et la dérivation du code de secours : **absents d'Expo Go**. Il faut une bibliothèque en
-  pur JavaScript, sans module natif, connue et auditée (famille « noble »). À lire en entier avant de
-  l'ajouter, comme tout nouveau paquet. Plus lent sur un vieux téléphone pour le code de secours
-  (une à deux secondes, une seule fois).
-- Colonnes : une colonne `sealed` (texte `bg1:…`) à côté des colonnes actuelles, puis retrait des
-  anciennes une fois tous les téléphones à jour. Bascule voyage par voyage (`trips.sealed_at`),
-  jamais tout d'un coup.
-
-## Étapes proposées
-
-1. Paires de clés + table `trip_keys` + clé dans le lien d'invitation (rien n'est encore chiffré).
-2. Messages du chat chiffrés (le plus sensible, le plus simple), avec le nouveau signalement.
-3. Dépenses, programme, listes, billets, envies.
-4. Fichiers (photos, vidéos, billets).
-5. Code de secours, puis bascule des anciens voyages.
-
-Chaque étape : tests sur une copie locale de la base, puis accord de la propriétaire avant la base
-en ligne.
-
-## Risques à accepter en connaissance de cause
-
-- **Perte définitive** si la personne perd son téléphone ET sa phrase de secours.
-- **Assistance impossible** : on ne pourra plus regarder un voyage pour aider quelqu'un.
-- Plus de code, donc plus de défauts possibles : un **audit humain externe** de cette partie est
-  recommandé avant l'ouverture au public.
-- Cela ne protège pas d'un téléphone déverrouillé entre de mauvaises mains (d'où le verrou de
-  l'app) ni d'un participant qui recopie ce qu'il voit.
-
-## Avis
-
-À faire, mais **après** le test à deux téléphones et le passage du site sur `bagagang.com`. Commencer
-par l'étape 1 et 2 (le chat) donne déjà l'essentiel de la protection pour un risque limité.
+- `src/domain/sealing.test.ts`, `sealedShape.test.ts` : les briques et les contenus refusés.
+- `engineSealed.test.ts` : tous les tests de synchronisation rejoués avec le chiffrement.
+- `sealedSync.test.ts` : serveur malhonnête, mauvais lien, deuxième téléphone, code perdu.
+- Relecture indépendante par une autre IA (25 décembre) : 1 défaut critique et 6 graves trouvés AVANT toute mise en
+  service, corrigés, chacun avec son test. Une deuxième relecture des corrections en a trouvé 8 autres (2 graves), corrigés aussi. Cela ne remplace pas un audit humain.
+- `supabase/tests/securite/07` et `08` : la base, sur une copie locale.
+- Deux navigateurs contre une base locale : inviter, rejoindre, rouvrir avec le code ; ni le nom du
+  voyage, ni la clé, ni le code de secours n'apparaissent dans les demandes envoyées.

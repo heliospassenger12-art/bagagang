@@ -8,6 +8,7 @@ import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
+import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
 import { SimulationBanner } from '@/features/trip/SimulationBanner';
@@ -91,6 +92,7 @@ export function HomeScreen() {
             <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
               <OfflineBanner />
               <SimulationBanner />
+              <RecoveryRow kind="locked" />
             </View>
           </View>
         }

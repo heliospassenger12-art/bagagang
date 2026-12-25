@@ -1,16 +1,13 @@
-// Lien d'invitation « …/rejoindre/CODE » : garde le code (accueil et connexion peuvent passer avant),
-// puis ouvre « Rejoindre un voyage ».
+// Lien d'invitation « …/rejoindre/CODE » : garde le code et, pour un voyage chiffré, la clé (accueil et
+// connexion peuvent passer avant), puis ouvre « Rejoindre un voyage ».
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 
-import { syncState } from '@/data/syncState';
-import { parseInviteCode } from '@/domain/sync';
+import { rememberInvite } from '@/features/account/rememberInvite';
 
 export default function InviteLink() {
-  const { code } = useLocalSearchParams<{ code?: string }>();
-  const parsed = typeof code === 'string' ? parseInviteCode(code) : null;
-  useEffect(() => {
-    if (parsed) syncState.set({ pendingInviteCode: parsed });
-  }, [parsed]);
-  return <Redirect href={{ pathname: '/join', params: { code: parsed ?? '' } }} />;
+  const { code, k } = useLocalSearchParams<{ code?: string; k?: string }>();
+  const input = typeof code === 'string' ? `rejoindre/${code}${typeof k === 'string' ? `?k=${k}` : ''}` : '';
+  useEffect(() => rememberInvite(input), [input]);
+  return <Redirect href={{ pathname: '/join', params: { code: typeof code === 'string' ? code : '' } }} />;
 }

@@ -19,6 +19,7 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
+import { pickCard, PRIVATE_USER_COLUMNS, sealCard } from '@/domain/sealing';
 import {
   MARK_TABLES,
   myReactions,
@@ -56,6 +57,11 @@ import { deleteFile } from '@/services/files';
 
 import { supabaseClient } from './client';
 import { RemoteFailure, supabaseRemote, type Remote } from './remote';
+import { isShut, MissingKey, sealedRemote } from './sealedRemote';
+import { checkSealing, isTripSealed, noteCompanions, syncKeyring, vault } from './vault';
+
+/** Coordonnées privées d'une personne (champs de l'app ; voir `PRIVATE_USER_COLUMNS`). */
+const PRIVATE_USER_FIELDS = ['lastName', 'phone', 'email', 'paypalMe'] as const;
 
 const PAGE_SIZE = 500;
 const PUSH_DELAY_MS = 800;
@@ -75,10 +81,11 @@ export function setRemoteForTests(remote: Remote | null | undefined): void {
 }
 
 export function currentRemote(): Remote | null {
-  if (remoteOverride !== undefined) return remoteOverride;
+  if (remoteOverride !== undefined) return remoteOverride ? sealedRemote(remoteOverride, vault) : null;
   if (cachedRemote) return cachedRemote;
   const client = supabaseClient();
-  cachedRemote = client ? supabaseRemote(client) : null;
+  // Tout passe par le chiffrement : aucun autre endroit de l'app ne parle à la base des voyages.
+  cachedRemote = client ? sealedRemote(supabaseRemote(client), vault) : null;
   return cachedRemote;
 }
 
@@ -195,7 +202,7 @@ async function sendOne(remote: Remote, entry: OutboxEntry): Promise<boolean> {
   if (entry.table === 'users' && isUnnamed(row as User)) {
     const [known] = await remote.selectWhere('users', 'id', [entry.id]);
     if (known && !isUnnamed({ name: String(known.name) })) {
-      applyRow('users', fromRemoteRow('users', known));
+      applyUser(known);
       return true;
     }
   }
@@ -268,13 +275,17 @@ async function uploadFilesOf(remote: Remote, table: SyncedTable, row: Record<str
         syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
       }
     } catch (error) {
+      if (error instanceof MissingKey) throw error;
       const failure = error instanceof RemoteFailure ? error : null;
+      // Chiffrement impossible sur le moment (mémoire, place…) : on réessaie, puis la ligne part sans le fichier.
+      if (!failure && noteLocalFailure(`fichier/${path}`) < MAX_LOCAL_FAILURES) throw new RemoteFailure(describe(error));
       // Fichier trop lourd (413), mal formé (400)… : il ne passera jamais, la ligne part sans lui.
       const refused =
         !!failure?.status && failure.status >= 400 && failure.status < 500 && failure.status !== 408 && failure.status !== 429;
-      if (!refused && remoteErrorAction(failure) === 'retry') throw error;
+      if (failure && !refused && remoteErrorAction(failure) === 'retry') throw error;
       console.warn('[sync] fichier refusé', path, error);
-      syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
+      // Refusé par le serveur : inutile d'insister. Problème d'ici : il repartira avec la prochaine version de la ligne.
+      if (failure) syncState.set({ uploadedFiles: [...syncState.get().uploadedFiles, path] });
     }
   }
 }
@@ -332,6 +343,8 @@ async function push(remote: Remote): Promise<boolean> {
         continue;
       }
     } catch (error) {
+      // Voyage chiffré dont la clé manque encore ici : ce changement attend, les autres passent.
+      if (error instanceof MissingKey) continue;
       const failure = error instanceof RemoteFailure ? error : null;
       // Erreur de l'app elle-même (ligne illisible…) : 3 essais, puis on retire ce changement pour
       // qu'il ne bloque pas tous les suivants.
@@ -366,7 +379,8 @@ async function readSince(remote: Remote, table: string): Promise<RemoteRow[]> {
   let cursor: string | null = syncState.get().cursors[table] ?? null;
   for (;;) {
     const page = await remote.selectSince(table, since, PAGE_SIZE);
-    all.push(...page);
+    // Les lignes illisibles (voyage dont on n'a pas la clé…) comptent pour avancer, mais ne sont pas gardées.
+    all.push(...page.filter((row) => !isShut(row)));
     page.forEach((row) => {
       cursor = laterOf(cursor, syncedAtOf(row));
     });
@@ -377,9 +391,36 @@ async function readSince(remote: Remote, table: string): Promise<RemoteRow[]> {
   return all;
 }
 
+/** Fiche d'une personne. Coordonnées absentes de la ligne reçue (illisibles ici) : on garde celles connues. */
+function applyUser(raw: RemoteRow): void {
+  const row = fromRemoteRow('users', raw);
+  const known = db.get('users', row.id);
+  const kept: Partial<User> = {};
+  if (known) for (const field of PRIVATE_USER_FIELDS) if (!(camelToSnake(field) in raw)) kept[field] = known[field];
+  applyRow('users', { ...row, ...kept });
+}
+
+function forgetContacts(userId: ID): void {
+  const user = db.get('users', userId);
+  if (!user) return;
+  const row: User = { ...user, lastName: null, phone: null, email: null, paypalMe: null };
+  db.applyRemote({ table: 'users', op: 'upsert', id: userId, row, at: user.updatedAt }, { serverWins: true });
+}
+
 function applyRow<K extends SyncedTable>(table: K, row: Tables[K]): void {
   // Un changement fait sur ce téléphone et pas encore envoyé passe avant la version du serveur.
   if (waitingInOutbox(table, row.id)) return;
+  // Une ligne ne change jamais de voyage, et son album ou sa liste est du même voyage : sinon, un voyage en
+  // clair servirait à remplacer le contenu d'un voyage chiffré.
+  const { tripId, albumId, checklistId } = row as { tripId?: ID; albumId?: ID; checklistId?: ID };
+  if (tripId) {
+    const others = [
+      db.get(table, row.id) as { tripId?: ID } | undefined,
+      albumId ? db.get('albums', albumId) : undefined,
+      checklistId ? db.get('checklists', checklistId) : undefined,
+    ];
+    if (others.some((other) => other?.tripId && other.tripId !== tripId)) return;
+  }
   // Sinon, le serveur fait foi : il date lui-même chaque écriture (l'heure du téléphone peut être fausse).
   db.applyRemote({ table, op: 'upsert', id: row.id, row, at: row.updatedAt }, { serverWins: true });
 }
@@ -436,11 +477,11 @@ async function fetchMissingUsers(remote: Remote, ids: ID[]): Promise<void> {
   const missing = [...new Set(ids)].filter((id) => !db.get('users', id));
   if (missing.length === 0) return;
   const rows = await remote.selectWhere('users', 'id', missing);
-  rows.forEach((raw) => applyRow('users', fromRemoteRow('users', raw)));
+  rows.forEach(applyUser);
 }
 
 /** Relit la liste complète des participants d'un voyage. Renvoie `false` si l'on n'en fait plus partie. */
-async function refreshMembers(remote: Remote, tripId: ID, me: ID): Promise<boolean> {
+async function refreshMembers(remote: Remote, tripId: ID, me: ID, everyone = false): Promise<boolean> {
   const rows = await remote.selectWhere('trip_members', 'trip_id', [tripId]);
   const memberIds = rows
     .slice()
@@ -450,9 +491,20 @@ async function refreshMembers(remote: Remote, tripId: ID, me: ID): Promise<boole
     removeTripLocally(tripId);
     return false;
   }
+  noteCompanions(tripId, memberIds);
   await fetchMissingUsers(remote, memberIds);
   const trip = db.get('trips', tripId);
   const known = syncState.get().knownMembers[tripId];
+  if (isTripSealed(tripId)) {
+    // Nouveau dans un voyage chiffré : ses coordonnées ne viennent plus que de sa carte chiffrée.
+    const recheck = memberIds.filter((id) => id !== me && (everyone || !known?.includes(id)));
+    if (recheck.length > 0) {
+      const found = await remote.selectWhere('users', 'id', recheck);
+      found.forEach(applyUser);
+      // Fiche non renvoyée : ce qu'on avait de cette personne était en clair, donc peut-être faux (PayPal…).
+      recheck.filter((id) => !found.some((row) => row.id === id)).forEach(forgetContacts);
+    }
+  }
   let merged = memberIds;
   if (trip && known && waitingInOutbox('trips', tripId)) {
     // Changement des participants pas encore envoyé : on garde les ajouts et retraits faits ici.
@@ -473,9 +525,11 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
   const [raw] = await remote.selectWhere('trips', 'id', [tripId]);
   if (!raw) return false;
   const current = db.get('trips', tripId);
+  // Voyage chiffré lu ici pour la première fois : rien n'y part avant la fin de cette lecture (`MissingKey`).
+  const opening = isTripSealed(tripId) && !syncState.get().openedTripIds.includes(tripId);
   applyRow('trips', fromRemoteRow('trips', raw, { memberIds: current?.memberIds ?? [raw.created_by as ID] }));
   syncState.addOnlineTrip(tripId);
-  if (!(await refreshMembers(remote, tripId, me))) return false;
+  if (!(await refreshMembers(remote, tripId, me, opening))) return false;
   const authors: ID[] = [];
   for (const table of TRIP_TABLES) {
     const rows = await remote.selectWhere(remoteTableName(table), 'trip_id', [tripId]);
@@ -485,8 +539,125 @@ export async function fetchTripFully(remote: Remote, tripId: ID, me: ID): Promis
   }
   // Anciens participants cités (payeur d'une vieille dépense, auteur d'un message…).
   await fetchMissingUsers(remote, authors);
+  const { lockedTripIds, openedTripIds } = syncState.get();
+  syncState.set({
+    lockedTripIds: lockedTripIds.filter((id) => id !== tripId),
+    ...(opening ? { openedTripIds: [...openedTripIds, tripId] } : {}),
+  });
   return true;
 }
+
+// ---------------------------------------------------------------------------
+// Chiffrement : clés, coordonnées, voyages à rouvrir (voir `vault.ts`)
+// ---------------------------------------------------------------------------
+
+/**
+ * La clé personnelle vient d'arriver sur cet appareil : ses propres coordonnées en ligne redeviennent
+ * lisibles. On réunit les deux (ce téléphone passe devant), puis tout repart chiffré.
+ */
+async function adoptMyself(remote: Remote, me: ID): Promise<void> {
+  const [raw] = await remote.selectWhere('users', 'id', [me]);
+  const local = db.get('users', me);
+  if (raw && local) {
+    const server = fromRemoteRow('users', raw);
+    const found: Partial<User> = {};
+    const before = syncState.get().contactsWhenLocked;
+    for (const field of PRIVATE_USER_FIELDS) {
+      if (!(camelToSnake(field) in raw)) continue;
+      // Pas touché ici pendant que le trousseau était fermé : la version en ligne est la plus récente.
+      const untouched = before ? (local[field] ?? null) === (before[field] ?? null) : !local[field] && !!server[field];
+      if (untouched) found[field] = server[field];
+    }
+    if (Object.keys(found).length > 0) {
+      db.applyRemote({ table: 'users', op: 'upsert', id: me, row: { ...local, ...found }, at: local.updatedAt }, { serverWins: true });
+    }
+  }
+  const mine = db.list('profiles', (row) => row.userId === me);
+  if (mine.length === 0) {
+    const [profile] = await remote.selectWhere('profiles', 'user_id', [me]);
+    if (profile) adoptProfile(fromRemoteRow('profiles', profile));
+  }
+  syncState.set({ selfPending: false, selfFirst: false, contactsWhenLocked: null });
+  noteChange({ table: 'users', id: me, op: 'upsert' });
+  mine.forEach((row) => noteChange({ table: 'profiles', id: row.id, op: 'upsert' }));
+}
+
+/** Voyages chiffrés dont la clé vient d'arriver : on les relit en entier AVANT d'y envoyer quoi que ce soit. */
+async function openLockedTrips(remote: Remote, me: ID): Promise<void> {
+  const { lockedTripIds, openedTripIds, onlineTripIds, tripKeys } = syncState.get();
+  const closed = onlineTripIds.filter((id) => !openedTripIds.includes(id));
+  for (const tripId of new Set([...lockedTripIds, ...closed])) {
+    if (tripKeys[tripId] && !(await fetchTripFully(remote, tripId, me))) {
+      // On n'en fait plus partie, ou il a été supprimé.
+      syncState.set({ lockedTripIds: syncState.get().lockedTripIds.filter((id) => id !== tripId) });
+    }
+  }
+}
+
+/**
+ * Une ancienne version de l'app a pu ranger ici un voyage chiffré sans le comprendre (« Voyage protégé »,
+ * dépenses « · »). On retire cette copie vide : la supprimer ou la modifier toucherait le vrai voyage.
+ * Il revient en entier avec sa clé.
+ */
+function hideUnreadableTrips(): void {
+  const { onlineTripIds, openedTripIds, tripKeys } = syncState.get();
+  for (const tripId of onlineTripIds) {
+    if (tripKeys[tripId] || openedTripIds.includes(tripId) || !isTripSealed(tripId)) continue;
+    removeTripLocally(tripId);
+    vault.onLocked('trips', tripId);
+  }
+}
+
+/** Prépare les clés avant tout envoi. Une base pas encore à jour : rien ne change. */
+async function prepareKeys(remote: Remote, me: ID): Promise<void> {
+  if (!(await checkSealing(remote))) return;
+  hideUnreadableTrips();
+  try {
+    await syncKeyring(remote, me);
+  } catch (error) {
+    // Un refus durable (et non une coupure) ne doit pas bloquer tous les envois ; les clés restent ici.
+    if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
+    console.warn('[sync] trousseau refusé', error);
+  }
+  if (syncState.get().selfPending && syncState.get().selfKey) await adoptMyself(remote, me);
+  await openLockedTrips(remote, me);
+}
+
+/**
+ * Dépose mes coordonnées, chiffrées, dans chaque voyage chiffré où elles ont changé ; ma fiche est
+ * ensuite renvoyée, pour que les autres téléphones voient qu'il y a du nouveau.
+ */
+async function sendCards(remote: Remote, me: ID): Promise<void> {
+  const user = db.get('users', me);
+  // Trousseau fermé, fiche pas encore relue : ce téléphone ne connaît peut-être pas ses vraies coordonnées.
+  if (!user || isUnnamed(user) || !vault.active() || !vault.selfReady()) return;
+  const card = pickCard(toRemoteRow('users', user));
+  const print = JSON.stringify(card);
+  const empty = PRIVATE_USER_COLUMNS.every((column) => !card[column]);
+  let sent = false;
+  for (const tripId of syncState.get().onlineTripIds) {
+    const key = vault.tripKey(tripId);
+    if (!key || syncState.get().sentCards[tripId] === print || waitingInOutbox('trips', tripId)) continue;
+    // Rien à dire et rien envoyé d'ici : ne pas effacer une carte déposée par un autre de mes téléphones.
+    if (empty && !syncState.get().sentCards[tripId]) continue;
+    if (refusedCards.get(tripId) === print) continue;
+    try {
+      await remote.saveCard(tripId, me, sealCard(card, tripId, me, key, vault.random));
+      syncState.set({ sentCards: { ...syncState.get().sentCards, [tripId]: print } });
+      // Notée dans la file : même si l'app se ferme ici, les autres seront prévenus.
+      noteChange({ table: 'users', id: me, op: 'upsert' });
+      sent = true;
+    } catch (error) {
+      if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
+      console.warn('[sync] coordonnées refusées', error);
+      refusedCards.set(tripId, print);
+    }
+  }
+  if (sent) await push(remote);
+}
+
+/** Cartes refusées par la base depuis l'ouverture de l'app : on n'insiste pas à chaque passage. */
+const refusedCards = new Map<ID, string>();
 
 /** Au plus ce nombre de traces retenues comme « déjà appliquées » (elles ne couvrent qu'une minute). */
 const MAX_APPLIED_TRACES = 2000;
@@ -583,11 +754,13 @@ async function pull(remote: Remote, me: ID): Promise<void> {
   }
   for (const raw of await readSince(remote, 'trip_members')) {
     const tripId = raw.trip_id as ID;
+    // Avant de lire les fiches : celles de ces personnes ne valent plus en clair.
+    noteCompanions(tripId, [raw.user_id as ID]);
     if (db.get('trips', tripId) && syncState.isTripOnline(tripId)) touchedTrips.add(tripId);
     else newTrips.add(tripId);
   }
   for (const raw of await readSince(remote, 'users')) {
-    applyRow('users', fromRemoteRow('users', raw));
+    applyUser(raw);
   }
   // Ma fiche privée (le serveur ne renvoie que la sienne). Si une fiche locale attend l'envoi, même
   // sous un autre identifiant (2e téléphone), c'est l'envoi qui choisira la plus récente des deux.
@@ -615,6 +788,14 @@ async function pull(remote: Remote, me: ID): Promise<void> {
 
   for (const tripId of newTrips) await fetchTripFully(remote, tripId, me);
   for (const tripId of touchedTrips) if (!newTrips.has(tripId)) await refreshMembers(remote, tripId, me);
+
+  if (!syncState.get().pulledOnce) {
+    syncState.set({ pulledOnce: true });
+    // On connaît maintenant tous ses voyages : si aucun n'est en clair, les coordonnées en clair s'effacent.
+    if (vault.active() && vault.selfReady() && vault.clearContacts() === 'erase' && db.get('users', me)) {
+      noteChange({ table: 'users', id: me, op: 'upsert' });
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -670,9 +851,11 @@ export async function syncNow(): Promise<void> {
       }
       syncState.set({ status: 'syncing' });
       try {
+        await prepareKeys(remote, me);
         const pushed = await push(remote);
         // Le serveur ne répond pas : inutile d'essayer de lire, on réessaiera plus tard.
         if (pushed) {
+          await sendCards(remote, me);
           await pull(remote, me);
           await downloadMissingFiles(remote);
           await sweepOrphanFiles(remote);
@@ -734,6 +917,7 @@ export function stopSync(): void {
 export async function settleForTests(): Promise<void> {
   failedDownloads.clear();
   localFailures.clear();
+  refusedCards.clear();
   if (timer) clearTimeout(timer);
   timer = null;
   if (running) await running;

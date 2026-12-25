@@ -8,6 +8,8 @@ import { File, UploadType } from 'expo-file-system';
 import type { RemoteRow } from '@/domain/sync';
 import { localFileAt } from '@/services/files';
 
+import { openDownloadedFile, sealedCopyOf } from './fileSeal';
+
 /** Échec d'un appel au serveur, avec le code Postgres ou HTTP quand il existe. */
 export class RemoteFailure extends Error {
   code: string | null;
@@ -37,6 +39,8 @@ export interface InvitePreview {
   member_count: number;
   /** Personnes prévues par le créateur, pour dire « C'est moi » en rejoignant. */
   planned_guests: { id: string; name: string }[] | null;
+  /** Voyage chiffré : le vrai nom, les dates… lisibles avec la clé du lien. */
+  sealed?: string | null;
 }
 
 export interface Remote {
@@ -78,10 +82,21 @@ export interface Remote {
   setMediaFavorite(mediaId: string, on: boolean): Promise<void>;
   /** Mes réactions (liste complète) et mon « lu » sur le message d'un autre. */
   setMessageMarks(messageId: string, emojis: string[], read: boolean): Promise<void>;
-  /** Dépose un fichier du téléphone dans le stockage en ligne. `false` s'il n'est pas sur le téléphone. */
-  uploadFile(storagePath: string, relativePath: string, mimeType: string): Promise<boolean>;
-  /** Copie un fichier du stockage en ligne sur le téléphone ; `false` s'il y était déjà. */
-  downloadFile(storagePath: string, relativePath: string): Promise<boolean>;
+  /**
+   * Dépose un fichier du téléphone dans le stockage en ligne, chiffré avec `key` si elle est donnée.
+   * `false` s'il n'est pas sur le téléphone.
+   */
+  uploadFile(storagePath: string, relativePath: string, mimeType: string, key?: Uint8Array | null): Promise<boolean>;
+  /** Copie un fichier du stockage en ligne sur le téléphone (déchiffré avec `key`) ; `false` s'il y était déjà. */
+  downloadFile(storagePath: string, relativePath: string, key?: Uint8Array | null): Promise<boolean>;
+  /** Version du chiffrement que la base sait garder ; 0 si elle n'est pas encore à jour. */
+  sealingVersion(): Promise<number>;
+  /** Mon trousseau en ligne (illisible sans mon code de secours). */
+  loadKeyring(): Promise<{ sealed: string; version: number } | null>;
+  /** Enregistre le trousseau, si personne ne l'a changé depuis `version` (0 : il n'y en avait pas). */
+  storeKeyring(sealed: string, version: number): Promise<boolean>;
+  /** Dépose mes coordonnées chiffrées pour un voyage. */
+  saveCard(tripId: string, userId: string, sealed: string): Promise<void>;
   /** Chemins (dans le stockage en ligne) de tous les fichiers que J'AI déposés. */
   myFiles(): Promise<string[]>;
   /** Parmi mes fichiers, ceux que plus aucune ligne ne cite depuis au moins un jour. */
@@ -219,11 +234,15 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       });
       fail(error, status);
     },
-    async uploadFile(storagePath, relativePath, mimeType) {
-      const file = localFileAt(relativePath);
-      if (!file?.exists) return false;
+    async uploadFile(storagePath, relativePath, mimeType, key) {
+      const source = localFileAt(relativePath);
+      if (!source?.exists) return false;
+      const file = key ? await sealedCopyOf(source, key) : source;
       const { data, error } = await client.storage.from(BUCKET).createSignedUploadUrl(storagePath, { upsert: true });
-      if (error) throw new RemoteFailure(error.message, null, statusOf(error));
+      if (error) {
+        if (key) file.delete();
+        throw new RemoteFailure(error.message, null, statusOf(error));
+      }
       let result;
       try {
         result = await file.upload(data.signedUrl, {
@@ -233,21 +252,52 @@ export function supabaseRemote(client: SupabaseClient): Remote {
         });
       } catch (failure) {
         throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
+      } finally {
+        if (key && file.exists) file.delete();
       }
       if (result.status >= 300) throw new RemoteFailure(`upload ${result.status}`, null, result.status);
       return true;
     },
-    async downloadFile(storagePath, relativePath) {
+    async downloadFile(storagePath, relativePath, key) {
       const file = localFileAt(relativePath);
       if (!file || file.exists) return false;
       const { data, error } = await client.storage.from(BUCKET).createSignedUrl(storagePath, 300);
       if (error) throw new RemoteFailure(error.message, null, statusOf(error));
+      if (key) {
+        // Fichier abîmé ou pas chiffré avec cette clé : il n'est pas rangé, on réessaiera plus tard.
+        if (!(await openDownloadedFile(data.signedUrl, file, key))) throw new RemoteFailure('unreadable file', null, 422);
+        return true;
+      }
       try {
         await File.downloadFileAsync(data.signedUrl, file);
       } catch (failure) {
         throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
       }
       return true;
+    },
+    async sealingVersion() {
+      const { data, error, status } = await client.rpc('sealing_version');
+      // Fonction absente : base pas encore à jour, tout marche comme avant.
+      if (error?.code === 'PGRST202') return 0;
+      fail(error, status);
+      return Number(data) || 0;
+    },
+    async loadKeyring() {
+      const { data, error, status } = await client.from('keyrings').select('sealed, version');
+      fail(error, status);
+      const [row] = (data ?? []) as { sealed: string; version: number }[];
+      return row ?? null;
+    },
+    async storeKeyring(sealed, version) {
+      const { data, error, status } = await client.rpc('store_keyring', { p_sealed: sealed, p_version: version });
+      fail(error, status);
+      return data === true;
+    },
+    async saveCard(tripId, userId, sealed) {
+      const { error, status } = await client
+        .from('trip_cards')
+        .upsert({ trip_id: tripId, user_id: userId, sealed }, { onConflict: 'trip_id,user_id' });
+      fail(error, status);
     },
     async myFiles() {
       const { data, error, status } = await client.rpc('my_files');
