@@ -92,6 +92,8 @@ export interface SessionState {
   prepByKey: Record<string, PrepMemory>;
   /** « Proposition de séjour » : vue choisie sur ce téléphone (absente : l'agenda). */
   organizeView?: OrganizeView;
+  /** « Programme » : jour par jour en liste (par défaut) ou en agenda. */
+  planningView?: OrganizeView;
   /** Road trip : étape choisie à la main pour Activités, Transports et météo (par voyage, sur ce téléphone). */
   routeStopByTrip: Record<ID, string>;
   /**

@@ -1,24 +1,30 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { FlatList, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Linking, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
-import { deviceTimeZone, formatRelativeDay, todayISO } from '@/domain/dates';
-import { canView } from '@/domain/permissions';
+import { session, useSession } from '@/data/session';
+import { addDays, deviceTimeZone, diffDays, formatRelativeDay, todayISO } from '@/domain/dates';
+import { canManage, canView } from '@/domain/permissions';
 import { draftDays } from '@/domain/programDraft';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
+import { AgendaBoard, type AgendaEntry } from '@/features/common/AgendaBoard';
 import { CurrentUserChip, ProgramSwitch, TripUnavailable } from '@/features/trip';
 import type { ProgramView } from '@/features/trip/ProgramSwitch';
 import { t, tn } from '@/i18n';
+import { errorMessage } from '@/features/common/errorMessage';
 import { haptics } from '@/services/haptics';
+import { orientation } from '@/services/orientation';
+import { updatePlanEvent } from '@/services/planning';
 import { requestNotificationPermission, scheduleTestNotification } from '@/services/notifications';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
-import { ActionSheet, type ActionSheetAction, EmptyState, Fab, Icon, IconButton, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { ActionSheet, type ActionSheetAction, EmptyState, Fab, Icon, IconButton, Screen, ScreenHeader, SegmentedControl, Text, useTheme, useToast } from '@/ui';
 
 import { AttendeesLine } from './AttendeesLine';
 import { NotificationCard } from './NotificationCard';
+import { planEventIcon } from './excursionDisplay';
 import { capitalize, planEventPath, planningPath } from './planDisplay';
 import { PlanEventCard } from './PlanEventCard';
 import { buildTimeline, timelineRows, type TimelineRow } from './planModel';
@@ -189,6 +195,68 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
   };
 
   // Il reste des jours à organiser (même règle que la proposition).
+  // --- Vue Agenda : les mêmes événements sur une grille, déplaçables par leur auteur ---------------------
+  const view = useSession((state) => state.planningView ?? 'list');
+  useFocusEffect(
+    useCallback(() => {
+      if (view !== 'agenda') return undefined;
+      orientation.allowLandscape();
+      return () => orientation.lockPortrait();
+    }, [view]),
+  );
+  const tripDays = useMemo(
+    () => Array.from({ length: Math.min(60, Math.max(1, diffDays(trip.startDate, trip.endDate) + 1)) }, (_, index) => addDays(trip.startDate, index)),
+    [trip.startDate, trip.endDate],
+  );
+  const entries = useMemo(
+    () =>
+      shown
+        // Un hébergement dure des jours : il ne se lit pas sur une grille d'heures (il reste dans la liste).
+        .filter((event) => event.type !== 'lodging')
+        .map((event): AgendaEntry => {
+          const endsAt = event.endsAt ?? new Date(Date.parse(event.startsAt) + 3_600_000).toISOString();
+          // Se déplace : ce que j'ai créé, sauf ce qui vient d'un billet (son horaire est celui du billet).
+          const movable = canManage(event, me.id) && !event.ticketId;
+          return {
+            key: event.id,
+            startsAt: event.startsAt,
+            endsAt,
+            title: event.title,
+            icon: planEventIcon(event),
+            tone: event.visibility === 'private' ? 'neutral' : 'primary',
+            onPress: () => router.push(planEventPath(tripId, event.id)),
+            testID: `planning-agenda-event-${event.id}`,
+            onMove: movable
+              ? (span) => {
+                  updatePlanEvent(event.id, { startsAt: span.startsAt, endsAt: event.endsAt ? span.endsAt : null }, me.id)
+                    .then(() => toast.show(t('planning.list.moved'), { tone: 'success' }))
+                    .catch((error: unknown) => toast.show(errorMessage(error), { tone: 'danger' }));
+                }
+              : undefined,
+          };
+        }),
+    [shown, me.id, tripId, toast],
+  );
+  const today = todayISO(now, trip.timezone);
+  // Téléphone tourné : la hauteur manque, l'agenda prend la place des bascules (elles reviennent en portrait).
+  const window = useWindowDimensions();
+  const wide = view === 'agenda' && visible.length > 0 && window.width > window.height && window.height < 500;
+  const viewSwitch =
+    visible.length > 0 && !wide ? (
+      <View style={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.sm }}>
+        <SegmentedControl
+          options={[
+            { value: 'list', label: t('planning.list.viewList'), icon: 'list-outline' },
+            { value: 'agenda', label: t('planning.list.viewAgenda'), icon: 'calendar-outline' },
+          ]}
+          value={view}
+          onChange={(next) => session.set({ planningView: next })}
+          accessibilityLabel={t('planning.list.viewA11y')}
+          testID="planning-view"
+        />
+      </View>
+    ) : null;
+
   const canPropose = draftDays(trip.startDate, trip.endDate, todayISO(now, trip.timezone)).length > 0;
   const openNew = () => router.push(`${planningPath(tripId)}/new`);
 
@@ -218,8 +286,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         <Fab icon="add" onPress={openNew} accessibilityLabel={t('planning.list.add')} safeArea={false} testID="planning-add" />
       ) : null}
       testID="planning-screen">
-      <ProgramSwitch value="days" onChange={onView} />
-      {showPrograms ? (
+      {wide ? null : <ProgramSwitch value="days" onChange={onView} />}
+      {showPrograms && !wide ? (
         <ProgramFilterBar
           value={program}
           onChange={setProgram}
@@ -228,6 +296,12 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
           testID="planning-program"
         />
       ) : null}
+      {viewSwitch}
+      {view === 'agenda' && visible.length > 0 ? (
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: 96 }} testID="planning-agenda-scroll">
+          <AgendaBoard days={tripDays} today={today} timezone={trip.timezone} entries={entries} initialDay={today} testID="planning-agenda" />
+        </ScrollView>
+      ) : (
       <FlatList
         data={rows}
         keyExtractor={(row) => row.key}
@@ -275,6 +349,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
           )
         }
       />
+      )}
       {showPrograms ? (
         <SubgroupsSheet ctx={ctx} subgroups={subgroups} visible={groupsOpen} onClose={() => setGroupsOpen(false)} />
       ) : null}

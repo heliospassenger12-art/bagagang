@@ -12,6 +12,10 @@ export const planning = {
     other: 'Autre',
   },
   list: {
+    viewList: 'Liste',
+    viewAgenda: 'Agenda',
+    viewA11y: 'Affichage du jour par jour',
+    moved: 'Horaire modifié.',
     add: 'Ajouter un événement',
     emptyTitle: 'Rien de prévu pour l’instant',
     propose: 'Proposition de séjour',

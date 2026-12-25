@@ -91,6 +91,9 @@ export const common = {
     sharedWithTitle: 'Visible par',
   },
   // Textes des composants réutilisables (src/ui).
+  agenda: {
+    hint: 'Touchez pour ouvrir. Appui long pour déplacer.',
+  },
   ui: {
     increase: 'Augmenter',
     decrease: 'Diminuer',

@@ -55,6 +55,7 @@ export function DayAgenda({
   blocks,
   skip,
   compact = false,
+  hourHeight = AGENDA_HOUR_HEIGHT,
   testID,
 }: {
   day: ISODate;
@@ -65,6 +66,8 @@ export function DayAgenda({
   skip?: number;
   /** Colonne sans les heures à gauche (elles sont sur la première). */
   compact?: boolean;
+  /** Hauteur d'une heure en points (60 par défaut) ; plus petite téléphone tourné, pour voir la journée entière. */
+  hourHeight?: number;
   testID?: string;
 }) {
   const { colors } = useTheme();
@@ -74,12 +77,13 @@ export function DayAgenda({
   // Les heures vides du matin ne sont pas montrées : la grille commence une heure avant le premier bloc (8 h si la journée est vide).
   const firstTop = Math.min(...[...boxes.values()].map((box) => box.top), nowAt ?? Infinity);
   const skipped = skip ?? (Number.isFinite(firstTop) ? Math.max(0, Math.floor(firstTop / AGENDA_HOUR_HEIGHT) - 1) : 2);
-  const cut = skipped * AGENDA_HOUR_HEIGHT;
+  const zoom = hourHeight / AGENDA_HOUR_HEIGHT;
+  const cut = skipped * hourHeight;
 
   return (
-    <View style={[styles.grid, { height: AGENDA_HEIGHT + 20 - cut }]} testID={testID}>
+    <View style={[styles.grid, { height: AGENDA_HEIGHT * zoom + 20 - cut }]} testID={testID}>
       {HOURS.filter((hour) => hour >= AGENDA_START_HOUR + skipped).map((hour) => (
-        <View key={hour} style={[styles.hour, { top: (hour - AGENDA_START_HOUR) * AGENDA_HOUR_HEIGHT - cut }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View key={hour} style={[styles.hour, { top: (hour - AGENDA_START_HOUR) * hourHeight - cut }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {compact ? null : (
             <Text variant="caption" tone="secondary" maxFontSizeMultiplier={1.2} style={styles.hourText}>
               {`${hour % 24} h`}
@@ -91,10 +95,10 @@ export function DayAgenda({
       <View style={[styles.blocks, { top: 10 - cut, left: compact ? 4 : GUTTER }]}>
         {blocks.map((block) => {
           const box = boxes.get(block.key);
-          return box ? <Block key={block.key} block={block} box={box} /> : null;
+          return box ? <Block key={block.key} block={block} box={zoom === 1 ? box : { ...box, top: box.top * zoom, height: Math.max(30, box.height * zoom) }} zoom={zoom} /> : null;
         })}
         {nowAt === null ? null : (
-          <View style={[styles.now, { top: nowAt - 1, backgroundColor: colors.danger }]} testID="agenda-now">
+          <View style={[styles.now, { top: nowAt * zoom - 1, backgroundColor: colors.danger }]} testID="agenda-now">
             <View style={[styles.nowDot, { backgroundColor: colors.danger }]} />
           </View>
         )}
@@ -103,7 +107,7 @@ export function DayAgenda({
   );
 }
 
-function Block({ block, box }: { block: AgendaBlock; box: AgendaBox }) {
+function Block({ block, box, zoom }: { block: AgendaBlock; box: AgendaBox; zoom: number }) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const palette = tonePalette(theme, block.tone);
@@ -135,14 +139,14 @@ function Block({ block, box }: { block: AgendaBlock; box: AgendaBox }) {
     onDeactivate: (event) => {
       droppedAt.current = Date.now();
       setMove(null);
-      drag?.onDrop({ dx: event.translationX, dy: event.translationY, x: event.absoluteX, y: event.absoluteY });
+      drag?.onDrop({ dx: event.translationX, dy: event.translationY / zoom, x: event.absoluteX, y: event.absoluteY });
     },
     onFinalize: () => setMove(null),
   });
   const press = () => {
     if (Date.now() - droppedAt.current > 400) block.onPress();
   };
-  const time = move && drag ? drag.timeAt(move.dy) : block.time;
+  const time = move && drag ? drag.timeAt(move.dy / zoom) : block.time;
 
   const main: ReactNode = (
     <PressableScale
@@ -150,7 +154,7 @@ function Block({ block, box }: { block: AgendaBlock; box: AgendaBox }) {
       accessibilityRole={block.checked === undefined ? 'button' : 'checkbox'}
       accessibilityLabel={block.accessibilityLabel}
       {...(block.checked === undefined ? {} : a11yState({ checked: block.checked }))}
-      style={[styles.main, { paddingHorizontal: spacing.sm, gap: spacing.xs + 2 }, box.height > 100 && !withExtra ? styles.mainTop : null]}
+      style={[styles.main, zoom < 1 ? styles.mainSmall : null, { paddingHorizontal: spacing.sm, gap: spacing.xs + 2 }, box.height > 100 && !withExtra ? styles.mainTop : null]}
       testID={block.testID}>
       <View style={styles.flex}>
         <Text variant="subhead" weight={block.empty ? 'regular' : 'semibold'} tone={block.empty || off ? 'secondary' : 'default'} numberOfLines={low || withExtra ? 1 : 2}>
@@ -217,6 +221,7 @@ const styles = StyleSheet.create({
   block: { position: 'absolute', borderWidth: 1, borderLeftWidth: 4, overflow: 'hidden' },
   narrow: { borderLeftWidth: 3 },
   moving: { zIndex: 10, opacity: 0.92, shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 8 },
+  mainSmall: { minHeight: 28 },
   main: { flex: 1, minHeight: 42, flexDirection: 'row', alignItems: 'center' },
   mainTop: { alignItems: 'flex-start', paddingTop: 10 },
   flex: { flex: 1, minWidth: 0 },

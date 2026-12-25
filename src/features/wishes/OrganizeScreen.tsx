@@ -63,7 +63,8 @@ import {
   type IconName,
 } from '@/ui';
 
-import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from './DayAgenda';
+import { WIDE_HOUR } from '@/features/common/AgendaBoard';
+import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from '@/features/common/DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
@@ -331,7 +332,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const [saving, setSaving] = useState(false);
   const view = useSession((state) => state.organizeView ?? 'agenda');
   // Téléphone tourné : toujours l'agenda, sans le choix Agenda / Liste (la place manque en hauteur).
-  const asAgenda = view === 'agenda' || sideBySide;
+  const low = sideBySide && window.height < 500;
+  const asAgenda = view === 'agenda' || low;
   const [pickedDay, setPickedDay] = useState<string | null>(null);
 
   const isChecked = (slot: DraftSlot) => (isEmptyMeal(slot) ? checkedMeals.has(slotId(slot)) : !unchecked.has(slotId(slot)));
@@ -565,16 +567,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const commonSkip = firstTops.length > 0 ? Math.max(0, Math.floor(Math.max(0, Math.min(...firstTops)) / AGENDA_HOUR_HEIGHT) - 1) : 2;
   const week = draft ? (
     <View style={{ gap: spacing.sm }} testID="organize-week">
-      <Text variant="footnote" tone="secondary">
-        {t('wishes.organizeScreen.agendaHint')}
-      </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ paddingHorizontal: spacing.lg }}>
         {draft.days.map((day, index) => (
           <View key={day.day} style={{ width: columnWidth + (index === 0 ? AGENDA_GUTTER : 0), zIndex: dragDay === day.day ? 10 : 0 }} testID={`organize-day-${day.day}`}>
             <Text variant="subhead" weight="semibold" numberOfLines={1} accessibilityRole="header" style={{ marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
               {capitalize(formatDayShort(day.day))}
             </Text>
-            <DayAgenda day={day.day} today={today} timezone={trip.timezone} blocks={blocksOf(day)} skip={commonSkip} compact={index > 0} testID={`organize-agenda-${day.day}`} />
+            <DayAgenda day={day.day} today={today} timezone={trip.timezone} blocks={blocksOf(day)} skip={commonSkip} compact={index > 0} hourHeight={WIDE_HOUR} testID={`organize-agenda-${day.day}`} />
           </View>
         ))}
       </ScrollView>
@@ -700,13 +699,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 </View>
               </Card>
             ) : null}
-            {weather && weather.status !== 'ok' && !sideBySide ? (
+            {weather && weather.status !== 'ok' && !low ? (
               <Text variant="footnote" tone="secondary" testID="organize-weather-note">
                 {weather.status === 'unavailable' ? t('wishes.organizeScreen.noWeather') : t('wishes.organizeScreen.offlineWeather')}
               </Text>
             ) : null}
 
-            {sideBySide ? null : (
+            {low ? null : (
             <SegmentedControl
               options={[
                 { value: 'agenda', label: t('wishes.organizeScreen.agenda'), icon: 'calendar-outline' },
