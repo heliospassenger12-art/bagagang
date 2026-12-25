@@ -47,7 +47,7 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 
 ## Quand quelqu'un part : une nouvelle clé
 
-Demande `supabase/mise-a-jour-2026-12-26.sql`. Tant qu'elle n'est pas appliquée, l'app marche comme avant.
+`supabase/mise-a-jour-2026-12-26.sql` : appliquée à la base en ligne le 25 décembre 2026. Sur une base qui ne l'a pas, l'app marche comme avant.
 
 1. Dès le départ, la base ferme la porte : plus de lecture, liens d'invitation annulés, clé marquée « à changer ».
 2. Le téléphone du **créateur** tire une nouvelle clé à sa prochaine synchronisation. Il l'envoie dans une

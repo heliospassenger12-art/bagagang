@@ -15,9 +15,9 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 | Sujet | Protection |
 |---|---|
 | Lire le voyage d'un autre | Impossible sans en être participant (règles de la base, testées). |
-| Entrer dans un voyage | Seulement avec un code d'invitation fait par le serveur : 30 jours de validité (7 jours après la mise à jour du 26 décembre), 10 essais ratés par heure au plus, annulé dès qu'une personne quitte le voyage, ou à la main (« Annuler le lien »). |
-| Repérer un intrus | « Léa a rejoint le voyage » s'affiche chez chaque participant. Après la mise à jour du 26 décembre : « Nouvel appareil connecté », liste des appareils et « Déconnecter les autres » (Réglages › Sécurité). |
-| Quelqu'un part | La base lui ferme la porte aussitôt. Après la mise à jour du 26 décembre, la suite est en plus fermée avec une nouvelle clé (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`). |
+| Entrer dans un voyage | Seulement avec un code d'invitation fait par le serveur : 7 jours de validité, 10 essais ratés par heure au plus, annulé dès qu'une personne quitte le voyage, ou à la main (« Annuler le lien »). |
+| Repérer un intrus | « Léa a rejoint le voyage » s'affiche chez chaque participant. « Nouvel appareil connecté », liste des appareils et « Déconnecter les autres » (Réglages › Sécurité). |
+| Quelqu'un part | La base lui ferme la porte aussitôt. La suite est en plus fermée avec une nouvelle clé (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`). |
 | Élément privé | Lu par son auteur seul ; un élément « pour certains » par ces personnes seulement. Retirer un partage le fait disparaître des autres téléphones. |
 | Photos, billets, vidéos en ligne | Dossier privé. Un fichier n'est lisible que par qui voit l'élément qui le cite. On ne peut ni écraser ni s'approprier le fichier d'un autre. Les fichiers devenus inutiles sont effacés automatiquement. |
 | Compte | Connexion par e-mail, sans mot de passe à voler. Session rangée dans le coffre chiffré du téléphone (Trousseau iOS / Keystore Android), jamais dans une sauvegarde. |

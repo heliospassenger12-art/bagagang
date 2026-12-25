@@ -586,8 +586,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   lien (`#k=`) ne va ni dans un journal, ni dans une adresse affichée, ni dans une demande au serveur.
 - **Nouvelle clé au départ de quelqu'un** (`src/domain/keyBoxes.ts`, `services/sync/tripKeys.ts`) : seul le créateur la
   change. ÉCRIRE avec `vault.tripKey` (la dernière), LIRE avec `vault.readingKeys` (toutes). On ne change jamais la clé
-  tant qu'un participant n'a pas d'adresse de boîte. SQL : `supabase/mise-a-jour-2026-12-26.sql`, à appliquer avec
-  l'accord de la titulaire ; sans elle, `keyStates`/`keyChain`/`myDevices` renvoient `null` et rien ne change.
+  tant qu'un participant n'a pas d'adresse de boîte. SQL : `supabase/mise-a-jour-2026-12-26.sql`, APPLIQUÉE en ligne le 25/12 ; toute nouvelle modification de la base demande l'accord du
+  propriétaire.
 - **Alertes** : `ArrivalsCard` (quelqu'un a rejoint, sans base), `NewDeviceCard` et `DevicesRow` (`my_devices()`, sans adresse IP).
 - **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
