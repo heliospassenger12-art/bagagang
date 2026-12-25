@@ -12,4 +12,5 @@ export { MemoriesSwitch, type MemoriesView } from './MemoriesSwitch';
 export { ProgramSwitch, type ProgramView } from './ProgramSwitch';
 export { PrepReturnFab, useNextPrepStep } from './PrepReturnFab';
 export { usePrepReturn } from './prepReturn';
+export { OwnWayPicker } from './OwnWayPicker';
 export { PrepNextButton } from './PrepNextButton';

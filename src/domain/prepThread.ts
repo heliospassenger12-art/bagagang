@@ -16,7 +16,7 @@
  * - Valises : commencée dès que la liste existe, faite quand toutes ses lignes sont cochées. Ce sont MES listes de
  *   type « valise » qui comptent ; si je n'en ai pas, celles qu'on partage avec moi ;
  * - Billets : un billet de TRANSPORT, ou un trajet au programme avec son numéro de réservation. Un vol ou un train
- *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas. « On y va en voiture » (dit par la
+ *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas. « On se débrouille » (dit par la
  *   personne) : il n'y a pas de billet, l'étape est faite ;
  * - Logement : un hébergement avec un dernier jour, ou son bon de réservation. L'adresse aide, mais n'est pas exigée
  *   (retour d'une testeuse, 25/12 : l'étape restait incomplète après l'import de sa réservation) ;
@@ -27,6 +27,7 @@
 import { canView } from './permissions';
 import { tripHeadcount } from './plannedGuests';
 import { isTransportTicket } from './tickets';
+import type { OwnWay } from './ownWay';
 import type { Checklist, ChecklistItem, ID, PlanEvent, PlanEventType, Ticket, Trip, TripInterests } from './types';
 
 export const PREP_STEPS = ['gang', 'tickets', 'lodging', 'wishes', 'program', 'bags'] as const;
@@ -157,8 +158,10 @@ export interface PrepMemory {
   celebrated: PrepStep[];
   /** Le moment final (« Le gang est prêt ! ») a déjà eu lieu. */
   readySeen: boolean;
-  /** « On y va en voiture » : l'étape Billets est faite sans billet. */
+  /** « On se débrouille » : l'étape Billets est faite sans billet. */
   byCar?: boolean;
+  /** Comment on y va alors (facultatif). */
+  ownWay?: OwnWay;
 }
 
 /** Clé de rangement : par voyage ET par personne. */

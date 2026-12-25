@@ -12,7 +12,7 @@ import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { EntryDocsCard } from '@/features/entry';
-import { CurrentUserChip, TripUnavailable } from '@/features/trip';
+import { CurrentUserChip, OwnWayPicker, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { Button, Card, Icon, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
@@ -55,7 +55,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
     />
   );
   const transport = visible.filter(isTransportTicket);
-  // « On y va en voiture » : l'étape Billets du fil est alors faite sans billet.
+  // « On se débrouille » : l'étape Billets du fil est alors faite sans billet.
   const byCar = useSession((state) => state.prepByKey?.[prepKey(tripId, me.id)]?.byCar === true);
   const others = visible.filter((ticket) => !isTransportTicket(ticket));
 
@@ -95,7 +95,8 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
                 )}
               </View>
             </View>
-            <Button title={t('tickets.list.add')} variant={byCar ? 'tonal' : 'accent'} size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+            {/* Pas besoin de billet : on ne propose plus d'en ajouter. */}
+            {byCar ? <OwnWayPicker tripId={tripId} userId={me.id} /> : <Button title={t('tickets.list.add')} variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />}
             <Button
               title={t(byCar ? 'trip.prep.byCar.undo' : 'trip.prep.byCar.action')}
               variant={byCar ? 'ghost' : 'tonal'}

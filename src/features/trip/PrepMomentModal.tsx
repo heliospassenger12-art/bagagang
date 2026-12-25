@@ -65,7 +65,7 @@ function MomentContent({ moment, progress, counts, when, onClose, onNext, onInvi
     : fresh.length > 1
       ? t('trip.prep.several', { steps: joinSteps(fresh) })
       : fresh.length === 1
-        ? t(`trip.prep.steps.${fresh[0]}.done`)
+        ? t(fresh[0] === 'tickets' && counts.byCar ? 'trip.prep.byCar.done' : `trip.prep.steps.${fresh[0]}.done`)
         : t('trip.prep.recapTitle');
   const next = progress.current;
   const inviting = !next && onInvite !== undefined;

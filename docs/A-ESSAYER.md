@@ -13,7 +13,7 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] Envies : les thèmes sont rangés par catégories ; un voyage « Bivouac… » n'ouvre pas les mêmes qu'une ville.
 
 ## Retours de la testeuse (25 décembre)
-- [ ] Fil : gang, billets, logement, envies, programme, valises. Billets : aller, puis « Ajouter le billet retour », ou « On y va par nos propres moyens ».
+- [ ] Fil : gang, billets, logement, envies, programme, valises. Billets : aller, puis « Ajouter le billet retour », ou « On se débrouille » → Covoiturage → Péages : la dépense commune s'ouvre, déjà nommée.
 - [ ] Logement importé sans adresse : l'étape est faite, et les envies s'ouvrent.
 - [ ] Calendriers d'un voyage en 2028 : ils s'ouvrent aux dates du voyage ; la fin, au lendemain ★.
 - [ ] Billet de concert avec deux dates : « Laquelle est la bonne ? ».

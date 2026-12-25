@@ -434,9 +434,15 @@ export const trip = {
     },
     /** Étape Billets quand on part par ses propres moyens (voiture, moto, covoiturage…) : rien à ranger, donc faite. */
     byCar: {
-      action: 'On y va par nos propres moyens',
-      done: 'Par nos propres moyens : pas de billet.',
-      open: 'Ajouter un billet quand même',
+      action: 'On se débrouille',
+      done: 'On se débrouille !',
+      how: 'Comment y allez-vous ? (facultatif)',
+      ways: { carpool: 'Covoiturage', car: 'En voiture', apart: 'Chacun de son côté' },
+      share: 'Des frais à partager ?',
+      costs: { carpool: 'Covoiturage', fuel: 'Essence', tolls: 'Péages', parking: 'Parking' },
+      addA11y: 'Ajouter une dépense commune : {cost}',
+      addedA11y: '{cost} : déjà dans les dépenses communes. En ajouter une autre',
+      next: 'Continuer',
       sticker: 'En route !',
       undo: 'Finalement, il y a des billets',
     },

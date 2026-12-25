@@ -644,7 +644,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
   le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
-  TRANSPORT, un trajet avec sa référence, ou « On y va par nos propres moyens » (`setPrepByCar`, sur le téléphone). Logement : une date de
+  TRANSPORT, un trajet avec sa référence, ou « On se débrouille » (`setPrepByCar`, sur le
+  téléphone) : plus aucun bouton « Ajouter un billet », et `OwnWayPicker` demande le moyen (facultatif, `ownWay.ts`) puis ouvre une dépense
+  commune déjà nommée (péages, essence…), montant à écrire. Logement : une date de
   fin suffit (un document sans adresse compte ; illisible, il prend les dates du voyage, `asStay`), puis on enchaîne sur les ENVIES. Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :

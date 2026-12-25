@@ -8,6 +8,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import type { CompanionCounts } from '@/domain/companions';
 import type { TravelPaper } from '@/domain/papers';
+import type { OwnWay } from '@/domain/ownWay';
 import { firstPrepMemory, prepKey, type PrepMemory, type PrepProgress, type PrepStep } from '@/domain/prepThread';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID } from '@/domain/types';
@@ -222,9 +223,13 @@ export const session = {
       skipped: skip ? [...memory.skipped.filter((one) => one !== step), step] : memory.skipped.filter((one) => one !== step),
     }));
   },
-  /** « On y va en voiture » : l'étape Billets est faite sans billet (`false` : on revient dessus). */
+  /** « On se débrouille » : l'étape Billets est faite sans billet (`false` : on revient dessus). */
   setPrepByCar(tripId: ID, userId: ID, byCar: boolean): void {
     patchPrep(tripId, userId, (memory) => ({ ...memory, byCar }));
+  },
+  /** « On se débrouille » : par quel moyen (`undefined` : pas de réponse). */
+  setPrepOwnWay(tripId: ID, userId: ID, ownWay: OwnWay | undefined): void {
+    patchPrep(tripId, userId, (memory) => ({ ...memory, ownWay }));
   },
   /** Le moment « étape finie » vient d'être montré : il ne reviendra pas. */
   markPrepCelebrated(tripId: ID, userId: ID, steps: readonly PrepStep[], ready: boolean): void {

@@ -14,6 +14,7 @@ import { t } from '@/i18n';
 import { useParty } from '@/services/companions';
 import { Badge, brand, BrandTitle, Button, Card, PressableScale, Text, useTheme } from '@/ui';
 
+import { OwnWayPicker } from './OwnWayPicker';
 import { bagLabel, prepActionPath, prepDonePath, prepFinishPath, prepMissingLine, stepName } from './prepDisplay';
 import { PrepMomentModal } from './PrepMomentModal';
 import { PrepSuitcase, PrepSuitcaseMini } from './PrepSuitcase';
@@ -48,7 +49,8 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
 
   // Une étape vient d'être finie : son moment, une seule fois, et seulement quand cette page est à l'écran.
   useEffect(() => {
-    if (!memory || !focused || open) return;
+    // « On se débrouille » : la question du moyen d'abord ; la fête vient avec « Continuer ».
+    if (!memory || !focused || open || (picked === 'tickets' && counts.byCar)) return;
     const next = prepMoment(progress, memory);
     if (!next) return;
     const timer = setTimeout(() => {
@@ -58,7 +60,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
       session.markPrepCelebrated(tripId, me.id, next.fresh, next.ready);
     }, MOMENT_DELAY);
     return () => clearTimeout(timer);
-  }, [focused, memory, open, progress, tripId, me.id]);
+  }, [focused, memory, open, progress, tripId, me.id, picked, counts.byCar]);
 
   const go = (step: PrepStep) => {
     // La coche « Valider » (PrepReturnFab) ramènera ici.
@@ -72,7 +74,8 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
   };
   const sayByCar = () => {
     session.setPrepByCar(tripId, me.id, true);
-    setPicked(null);
+    // On reste sur l'étape : elle demande par quel moyen, sans l'exiger.
+    setPicked('tickets');
   };
   const showBag = () => {
     setMoment({ fresh: [], ready: progress.current === null });
@@ -158,11 +161,17 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
               </View>
             ) : state === 'skipped' ? (
               <Button title={t('trip.prep.resume')} variant="tonal" fullWidth onPress={() => skip(selected, false)} testID="prep-resume" />
+            ) : selected === 'tickets' && counts.byCar ? (
+              <>
+                <OwnWayPicker tripId={tripId} userId={me.id} />
+                <Button title={t('trip.prep.byCar.next')} variant="accent" fullWidth onPress={() => setPicked(null)} testID="prep-by-car-next" />
+                <Button title={t('trip.prep.byCar.undo')} variant="ghost" size="sm" onPress={() => session.setPrepByCar(tripId, me.id, false)} style={styles.skip} testID="prep-by-car-undo" />
+              </>
             ) : (
               <>
                 {/* Les idées ne sont jamais « finies » : on y retourne d'ici, sans chercher. */}
                 {selected === 'wishes' ? <Button title={t('trip.prep.moreIdeas')} icon="heart-outline" variant="accent" fullWidth onPress={() => router.push(swipePath(tripId))} testID="prep-more-ideas" /> : null}
-                <Button title={selected === 'tickets' && counts.byCar ? t('trip.prep.byCar.open') : t(`trip.prep.steps.${selected}.open`)} variant="tonal" fullWidth onPress={() => see(selected)} testID="prep-open" />
+                <Button title={t(`trip.prep.steps.${selected}.open`)} variant="tonal" fullWidth onPress={() => see(selected)} testID="prep-open" />
               </>
             )}
           </View>
