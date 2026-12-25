@@ -34,7 +34,7 @@ import { useShareFlow, type CarouselResult } from './useShareFlow';
 
 export interface ShareComposerProps {
   trip: Trip;
-  /** Identité affichée (« Je suis… »). */
+  /** Identité affichée. */
   me: User;
   usersById: Record<ID, User>;
   /** Sélection déjà passée par les règles de diffusion (jamais vide ici). */

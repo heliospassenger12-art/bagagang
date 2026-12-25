@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
-import { useIsImpersonating, type TripContext } from '@/data/hooks';
+import { type TripContext } from '@/data/hooks';
 import { goBackOr } from '@/features/planning/planDisplay';
-import { CurrentUserChip, SimulationBanner } from '@/features/trip';
+import { CurrentUserChip } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { Card, Divider, MoreOptions, Screen, ScreenHeader, SectionHeader, useTheme, useToast } from '@/ui';
@@ -31,7 +31,6 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
   const { tripId, trip, me } = ctx;
   const { spacing } = useTheme();
   const toast = useToast();
-  const impersonating = useIsImpersonating();
   const { check, busy, failed, run } = useOfflineCheck(tripId, me.id);
 
   const checkNow = async () => {
@@ -62,13 +61,12 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
       contentContainerStyle={{ paddingBottom: spacing.xxl }}
       testID="offline-screen">
       <View style={{ gap: spacing.md, paddingTop: spacing.sm }}>
-        <SimulationBanner />
         <NetworkStatusRow />
         <OfflineHeroCard
           check={check}
           busy={busy}
           failed={failed}
-          viewerNote={impersonating ? t('offline.hero.viewer', { name: me.name }) : t('offline.hero.viewerMe')}
+          viewerNote={t('offline.hero.viewerMe')}
           onCheck={() => void checkNow()}
         />
         {check ? <MissingFilesCard files={check.missing} /> : null}
@@ -89,7 +87,7 @@ export function OfflineContent({ ctx }: OfflineContentProps) {
       ) : null}
 
       <View style={{ marginTop: spacing.xl }}>
-        <BookletCard tripId={tripId} viewerId={me.id} viewerNameIfOther={impersonating ? me.name : undefined} />
+        <BookletCard tripId={tripId} viewerId={me.id} />
       </View>
 
       {/* Ce qui demande du réseau : rangé, ouvert seulement si on veut en savoir plus. */}

@@ -162,7 +162,7 @@ describe('clés', () => {
     const code = newRecoveryCode(random);
     const keyring = { self: keyToText(KEY), trips: { [TRIP]: keyToText(newKey(random)) } };
     const sealed = sealKeyring(keyring, code, ALICE, random);
-    expect(openKeyring(sealed, code, ALICE)).toEqual(keyring);
+    expect(openKeyring(sealed, code, ALICE)).toMatchObject(keyring);
     expect(openKeyring(sealed, newRecoveryCode(random), ALICE)).toBeNull();
     expect(openKeyring(sealed, code, TRIP)).toBeNull();
   });

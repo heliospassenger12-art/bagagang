@@ -11,7 +11,7 @@ import { useVisiblePhone } from './useVisiblePhone';
 export interface MyPhoneRowProps {
   /** Identité affichée : chacun règle son propre numéro. */
   user: User;
-  /** Mode simulation (« Je suis… ») : on cite le prénom au lieu de dire « Mon numéro ». */
+  /** Mode simulation : on cite le prénom au lieu de dire « Mon numéro ». */
   asOther?: boolean;
 }
 

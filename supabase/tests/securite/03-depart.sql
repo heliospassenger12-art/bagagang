@@ -49,7 +49,7 @@ insert into t.memo values ('code2', create_invite(:T));
 select t.moi(:C);
 select t.passe('Chloé quitte le voyage', $$delete from trip_members where trip_id = '11111111-0000-4000-8000-000000000001' and user_id = 'cccccccc-0000-4000-8000-000000000003'$$);
 select t.vaut('l''ancien code a été annulé quand Bruno a été retiré', $$select count(*)::text from invite_preview((select v from t.memo where k='code'))$$, '0');
-select t.vaut('le nouveau code reste valable (Chloé est partie d''elle-même)', $$select count(*)::text from invite_preview((select v from t.memo where k='code2'))$$, '1');
+select t.vaut('le code est annulé aussi quand Chloé part d''elle-même', $$select count(*)::text from invite_preview((select v from t.memo where k='code2'))$$, '0');
 select t.moi(:A);
 select t.vaut('Alice garde le voyage', $$select count(*)::text from trips$$, '1');
 reset role;

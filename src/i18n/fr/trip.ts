@@ -1,4 +1,4 @@
-/** Textes du voyage : onglets, aperçu, sélecteur « Je suis… », formulaire de création et de modification. */
+/** Textes du voyage : onglets, aperçu, formulaire de création et de modification. */
 export const trip = {
   sections: {
     programTitle: 'Programme',
@@ -47,16 +47,8 @@ export const trip = {
   },
   nearby: { open: 'Ouvrir le globe' },
   identity: {
-    title: 'Je suis…',
-    hint: 'Touchez un participant pour voir l’app avec ses yeux : ses éléments privés et ce que les autres ont partagé avec lui.',
-    chipLabel: 'Voir l’app comme {name}',
     meSuffix: '{name} (moi)',
-    nowViewingAs: 'Vous voyez le voyage comme {name}',
-    backToMeToast: 'Vous êtes de nouveau vous-même',
-    banner: 'Mode simulation : vous voyez l’app comme {name}',
-    backToMe: 'Revenir à moi',
     openSwitcher: 'Mon compte ({name}) : mes infos, mes goûts, mes papiers.',
-    empty: 'Aucun participant à afficher.',
   },
   overview: {
     back: 'Retour à mes voyages',

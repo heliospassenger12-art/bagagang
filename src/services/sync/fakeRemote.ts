@@ -5,6 +5,7 @@
  *
  * Ce fichier ne sert qu'aux tests (jamais importé par l'app).
  */
+import type { KeyStep } from '@/domain/keyBoxes';
 import { unsealedWritable } from '@/domain/sealing';
 import { isSharedFilePath, makeInviteCode, type RemoteRow } from '@/domain/sync';
 
@@ -32,6 +33,13 @@ export interface FakeServer {
   offline: boolean;
   /** La base sait garder des voyages chiffrés (`mise-a-jour-2026-12-25.sql`). */
   sealing: boolean;
+  /** La base sait changer la clé d'un voyage (`mise-a-jour-2026-12-26.sql`). */
+  rotation: boolean;
+  keyStates: Map<string, { epoch: number; due: boolean }>;
+  keySteps: (KeyStep & { trip_id: string })[];
+  keyBoxes: { trip_id: string; epoch: number; user_id: string; box: string }[];
+  /** Appareils connectés, par compte ; le premier est l'appareil du test. */
+  devices: Record<string, { id: string; since: string; userAgent: string }[]>;
   cards: Map<string, RemoteRow>;
   keyrings: Map<string, { sealed: string; version: number }>;
   /** Chemins des fichiers déposés avec une clé. */
@@ -80,6 +88,11 @@ export function createFakeServer(): FakeServer {
     deletions: [],
     offline: false,
     sealing: false,
+    rotation: false,
+    keyStates: new Map(),
+    keySteps: [],
+    keyBoxes: [],
+    devices: {},
     cards: new Map(),
     keyrings: new Map(),
     sealedFiles: new Map(),
@@ -428,6 +441,43 @@ export function createFakeServer(): FakeServer {
         server.keyrings.set(me, { sealed, version: version + 1 });
         return true;
       },
+      async keyStates(tripIds) {
+        guard();
+        if (!server.rotation) return null;
+        return tripIds.flatMap((id) => {
+          const state = server.keyStates.get(id);
+          return state && isMember(id, me) ? [{ trip_id: id, ...state }] : [];
+        });
+      },
+      async keyChain(tripId) {
+        guard();
+        if (!server.rotation) return null;
+        if (!isMember(tripId, me)) return { steps: [], boxes: [] };
+        return {
+          steps: server.keySteps.filter((step) => step.trip_id === tripId),
+          boxes: server.keyBoxes.filter((box) => box.trip_id === tripId && box.user_id === me),
+        };
+      },
+      async rotateTripKey(tripId, epoch, previous, boxes) {
+        guard();
+        const creator = server.tables.trips.get(tripId)?.created_by as string;
+        if (!isMember(tripId, me) || (creator !== me && isMember(tripId, creator))) throw denied();
+        const state = server.keyStates.get(tripId);
+        if (!state?.due || state.epoch !== epoch) return false;
+        if (Object.keys(boxes).sort().join() !== membersOf(tripId).sort().join()) return false;
+        server.keySteps.push({ trip_id: tripId, epoch: epoch + 1, previous, created_at: now() });
+        Object.entries(boxes).forEach(([user_id, box]) => server.keyBoxes.push({ trip_id: tripId, epoch: epoch + 1, user_id, box }));
+        server.keyStates.set(tripId, { epoch: epoch + 1, due: false });
+        server.invites = server.invites.filter((invite) => invite.trip_id !== tripId);
+        return true;
+      },
+      async myDevices() {
+        guard();
+        return server.devices[me]?.map((device, index) => ({ ...device, current: index === 0 })) ?? null;
+      },
+      async inviteExpiry() {
+        return null;
+      },
       async saveCard(tripId, userId, sealed) {
         guard();
         if (userId !== me || !isMember(tripId, me)) throw denied();
@@ -463,6 +513,12 @@ export function createFakeServer(): FakeServer {
         record('trip_members', userId, tripId, [userId]);
         server.members = server.members.filter((m) => !(m.trip_id === tripId && m.user_id === userId));
         // Quelqu'un est retiré par un autre : les invitations en cours sont annulées (il a pu les lire).
+        if (server.rotation) {
+          server.invites = server.invites.filter((invite) => invite.trip_id !== tripId);
+          server.keyBoxes = server.keyBoxes.filter((box) => !(box.trip_id === tripId && box.user_id === userId));
+          server.cards.delete(`${tripId}/${userId}`);
+          if (trip?.sealed) server.keyStates.set(tripId, { epoch: server.keyStates.get(tripId)?.epoch ?? 0, due: true });
+        }
         if (userId !== me) server.invites = server.invites.filter((invite) => invite.trip_id !== tripId);
       },
       async deletionsSince(since, limit) {

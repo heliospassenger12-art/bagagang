@@ -5,7 +5,7 @@
  *   téléphone (créée à l'accueil).
  * - Les voyageurs « simulés » (Léa, Malik, Chloé…) remplacent les vrais
  *   invités tant que le backend n'existe pas : ils servent à tester les vues
- *   privées et partagées grâce au sélecteur « Je suis… ».
+ *   privées et partagées.
  *
  * Demain, avec le backend : `createDeviceUser` deviendra l'inscription,
  * `createSimulatedUser` une invitation envoyée à un ami.
@@ -194,25 +194,6 @@ export async function ensureSimulatedTravelers(): Promise<User[]> {
     const user: User = { ...newEntity(), name: traveler.name, color: traveler.color, isSimulated: true };
     return db.insert('users', user);
   });
-}
-
-/**
- * Sélecteur « Je suis… » : affiche l'app comme la voit ce participant.
- * Les rappels du téléphone sont recalculés automatiquement à chaque
- * changement d'identité (voir `useBackgroundTasks`), pour ne garder que ce
- * que cette identité a le droit de voir.
- */
-export async function setCurrentUser(userId: ID): Promise<void> {
-  if (!db.get('users', userId)) throw new ServiceError('not-found', `users/${userId}`);
-  if (session.get().currentUserId === userId) return;
-  session.set({ currentUserId: userId });
-}
-
-/** Quitte le mode simulation : on redevient le propriétaire du téléphone. */
-export async function resetToDeviceUser(): Promise<void> {
-  const { deviceUserId, currentUserId } = session.get();
-  if (!deviceUserId || deviceUserId === currentUserId) return;
-  session.set({ currentUserId: deviceUserId });
 }
 
 /**

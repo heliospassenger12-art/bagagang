@@ -5,6 +5,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { File, UploadType } from 'expo-file-system';
 
+import { base64ToBytes, utf8Decode } from '@/domain/bytes';
+import type { AccountDevice } from '@/domain/devices';
+import type { KeyStep } from '@/domain/keyBoxes';
 import type { RemoteRow } from '@/domain/sync';
 import { localFileAt } from '@/services/files';
 
@@ -41,6 +44,13 @@ export interface InvitePreview {
   planned_guests: { id: string; name: string }[] | null;
   /** Voyage chiffré : le vrai nom, les dates… lisibles avec la clé du lien. */
   sealed?: string | null;
+}
+
+/** Où en est la clé d'un voyage : son numéro, et si quelqu'un est parti depuis. */
+export interface KeyState {
+  trip_id: string;
+  epoch: number;
+  due: boolean;
 }
 
 export interface Remote {
@@ -99,6 +109,16 @@ export interface Remote {
   storeKeyring(sealed: string, version: number): Promise<boolean>;
   /** Dépose mes coordonnées chiffrées pour un voyage. */
   saveCard(tripId: string, userId: string, sealed: string): Promise<void>;
+  /** État des clés de ces voyages ; `null` si la base n'est pas encore à jour. */
+  keyStates(tripIds: string[]): Promise<KeyState[] | null>;
+  /** Changements de clé d'un voyage et MES enveloppes ; `null` si la base n'est pas encore à jour. */
+  keyChain(tripId: string): Promise<{ steps: KeyStep[]; boxes: { epoch: number; box: string }[] } | null>;
+  /** Change la clé. `false` : un autre téléphone est passé avant, ou les participants viennent de changer. */
+  rotateTripKey(tripId: string, epoch: number, previous: string, boxes: Record<string, string>): Promise<boolean>;
+  /** Appareils connectés à mon compte ; `null` si la base n'est pas encore à jour. */
+  myDevices(): Promise<(AccountDevice & { current: boolean })[] | null>;
+  /** Fin de validité d'un code d'invitation. */
+  inviteExpiry(code: string): Promise<string | null>;
   /** Chemins (dans le stockage en ligne) de tous les fichiers que J'AI déposés. */
   myFiles(): Promise<string[]>;
   /** Parmi mes fichiers, ceux que plus aucune ligne ne cite depuis au moins un jour. */
@@ -152,6 +172,22 @@ const REALTIME_TABLES = [
 /** Bucket privé du stockage en ligne (`supabase/schema.sql`, « Fichiers partagés »). */
 const BUCKET = 'escale';
 const REMOVE_BATCH = 100;
+
+/** Table ou fonction inconnue de la base : mise à jour pas encore faite. */
+function isAbsent(error: PostgrestLikeError | null): boolean {
+  return !!error && ['PGRST202', 'PGRST205', '42P01', '42883'].includes(error.code ?? '');
+}
+
+/** Le numéro de session écrit dans le jeton de connexion. */
+function sessionIdOf(token: string | undefined): string | null {
+  const bytes = base64ToBytes((token?.split('.')[1] ?? '').replace(/-/g, '+').replace(/_/g, '/'));
+  try {
+    const id = bytes && (JSON.parse(utf8Decode(bytes)) as { session_id?: unknown }).session_id;
+    return typeof id === 'string' ? id : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Le vrai serveur : Supabase (PostgREST + Realtime). */
 export function supabaseRemote(client: SupabaseClient): Remote {
@@ -304,6 +340,47 @@ export function supabaseRemote(client: SupabaseClient): Remote {
         .from('trip_cards')
         .upsert({ trip_id: tripId, user_id: userId, sealed }, { onConflict: 'trip_id,user_id' });
       fail(error, status);
+    },
+    async keyStates(tripIds) {
+      const { data, error, status } = await client.from('trip_key_state').select('trip_id, epoch, due').in('trip_id', tripIds);
+      if (isAbsent(error)) return null;
+      fail(error, status);
+      return (data ?? []) as KeyState[];
+    },
+    async keyChain(tripId) {
+      const steps = await client.from('trip_keys').select('epoch, previous, created_at').eq('trip_id', tripId);
+      if (isAbsent(steps.error)) return null;
+      fail(steps.error, steps.status);
+      const boxes = await client.from('trip_key_boxes').select('epoch, box').eq('trip_id', tripId);
+      fail(boxes.error, boxes.status);
+      return { steps: (steps.data ?? []) as KeyStep[], boxes: (boxes.data ?? []) as { epoch: number; box: string }[] };
+    },
+    async rotateTripKey(tripId, epoch, previous, boxes) {
+      const { data, error, status } = await client.rpc('rotate_trip_key', {
+        p_trip_id: tripId,
+        p_epoch: epoch,
+        p_previous: previous,
+        p_boxes: boxes,
+      });
+      fail(error, status);
+      return data === true;
+    },
+    async myDevices() {
+      const { data, error, status } = await client.rpc('my_devices');
+      if (isAbsent(error)) return null;
+      fail(error, status);
+      const mine = sessionIdOf((await client.auth.getSession()).data.session?.access_token);
+      return ((data ?? []) as { id: string; created_at: string; user_agent: string | null }[]).map((row) => ({
+        id: row.id,
+        since: row.created_at,
+        userAgent: row.user_agent ?? '',
+        current: row.id === mine,
+      }));
+    },
+    async inviteExpiry(code) {
+      const { data, error, status } = await client.from('trip_invites').select('expires_at').eq('code', code).maybeSingle();
+      fail(error, status);
+      return (data as { expires_at: string } | null)?.expires_at ?? null;
     },
     async myFiles() {
       const { data, error, status } = await client.rpc('my_files');

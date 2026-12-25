@@ -52,9 +52,6 @@ export const settings = {
     offlineHint: 'Simule une coupure : vos messages attendent, puis partent tout seuls.',
     loadDemo: 'Charger le voyage de démonstration',
     loadDemoHint: 'Un week-end à Rome déjà rempli, avec trois faux voyageurs.',
-    backToMe: 'Revenir à mon identité',
-    backToMeHint: 'Vous voyez actuellement l’app comme {name}.',
-    backToMeIdle: 'Vous utilisez déjà votre propre identité.',
   },
   data: {
     section: 'Données',

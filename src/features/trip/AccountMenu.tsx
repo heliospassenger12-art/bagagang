@@ -9,27 +9,21 @@ import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { isAccountAvailable } from '@/services/account';
 import { AlertDot, Avatar, Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 
-import { IdentitySwitcher } from './IdentitySwitcher';
-
 export interface AccountMenuProps {
   me: User;
   /** Voyage affiché, s'il y en a un : « Mes goûts » ouvre alors ceux de ce voyage. */
   tripId: string;
-  /** Participants proposés dans « Je suis… ». */
-  members: readonly User[];
   /** Demande d'ouvrir une page (la feuille se ferme d'abord). */
   onOpen: (href: Href) => void;
   /** Demande d'ouvrir le code de secours (la feuille se ferme d'abord). */
   onRecovery: () => void;
-  /** Appelé après un changement d'identité. */
-  onChanged: () => void;
 }
 
 /**
  * « Mon compte » (toucher son avatar en haut à droite) : tout ce qu'on a donné à l'app,
- * au même endroit — infos, goûts, papiers, réglages — puis « Je suis… » pour les essais.
+ * au même endroit — infos, goûts, papiers, réglages.
  */
-export function AccountMenu({ me, tripId, members, onOpen, onRecovery, onChanged }: AccountMenuProps) {
+export function AccountMenu({ me, tripId, onOpen, onRecovery }: AccountMenuProps) {
   const { spacing } = useTheme();
   const paperCount = useSession((state) => state.papersByUser?.[me.id]?.length ?? 0);
   const fullName = [me.name, me.lastName].filter(Boolean).join(' ');
@@ -115,7 +109,6 @@ export function AccountMenu({ me, tripId, members, onOpen, onRecovery, onChanged
           testID="account-settings"
         />
       </Card>
-      <IdentitySwitcher members={members} onChanged={onChanged} testID="identity-switcher-sheet" />
     </View>
   );
 }

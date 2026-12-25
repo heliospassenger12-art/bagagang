@@ -36,7 +36,7 @@ const WALK_MAX_M = 2000;
 export function DailyScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  // `key` : le logement vu dépend de l'identité affichée (« Je suis… »).
+  // `key` : le logement vu dépend de l'identité affichée.
   return <DailyContent key={ctx.me.id} ctx={ctx} />;
 }
 

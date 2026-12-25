@@ -12,7 +12,7 @@ import { t } from '@/i18n';
 
 export interface PendingSlot extends SlotTarget {
   tripId: ID;
-  /** Qui a touché la case : une autre identité (« Je suis… ») ne la reprend pas. */
+  /** Qui a touché la case : une autre identité ne la reprend pas. */
   userId: ID;
   /** Partage choisi dans la proposition (« Pour tout le groupe » ou non). */
   visibility: Extract<Visibility, 'private' | 'group'>;

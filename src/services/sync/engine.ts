@@ -19,7 +19,8 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { db, type Change } from '@/data/db';
 import { syncState } from '@/data/syncState';
-import { pickCard, PRIVATE_USER_COLUMNS, sealCard } from '@/domain/sealing';
+import { boxAddress } from '@/domain/keyBoxes';
+import { openCard, pickCard, PRIVATE_USER_COLUMNS, sealCard } from '@/domain/sealing';
 import {
   MARK_TABLES,
   myReactions,
@@ -56,8 +57,10 @@ import { isUnnamed } from '@/domain/users';
 import { deleteFile } from '@/services/files';
 
 import { supabaseClient } from './client';
+import { checkDevices } from './devices';
 import { RemoteFailure, supabaseRemote, type Remote } from './remote';
 import { isShut, MissingKey, sealedRemote } from './sealedRemote';
+import { followTripKeys, rotateDueKeys } from './tripKeys';
 import { checkSealing, isTripSealed, noteCompanions, syncKeyring, vault } from './vault';
 
 /** Coordonnées privées d'une personne (champs de l'app ; voir `PRIVATE_USER_COLUMNS`). */
@@ -162,7 +165,20 @@ async function pushMembers(remote: Remote, trip: Trip): Promise<void> {
   setKnownMembers(trip.id, [...result]);
 }
 
+/** Quelqu'un que ce téléphone ne connaissait pas dans ce voyage : on le dira (`ArrivalsCard`). */
+function noteArrivals(tripId: ID, memberIds: ID[]): void {
+  const { knownMembers, arrivals, accountUserId } = syncState.get();
+  const known = knownMembers[tripId];
+  const kept = arrivals.filter((one) => one.tripId !== tripId || memberIds.includes(one.userId));
+  // Première lecture du voyage ici : tout le monde est « déjà là ».
+  const fresh = known ? memberIds.filter((id) => id !== accountUserId && !known.includes(id)) : [];
+  if (fresh.length > 0 || kept.length < arrivals.length) {
+    syncState.set({ arrivals: [...kept, ...fresh.map((userId) => ({ tripId, userId }))] });
+  }
+}
+
 function setKnownMembers(tripId: ID, memberIds: ID[]): void {
+  noteArrivals(tripId, memberIds);
   syncState.set({ knownMembers: { ...syncState.get().knownMembers, [tripId]: memberIds } });
 }
 
@@ -637,6 +653,7 @@ async function prepareKeys(remote: Remote, me: ID): Promise<void> {
     if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
     console.warn('[sync] trousseau refusé', error);
   }
+  await followTripKeys(remote, me, (tripId) => fetchTripFully(remote, tripId, me));
   if (syncState.get().selfPending && syncState.get().selfKey) await adoptMyself(remote, me);
   await openLockedTrips(remote, me);
 }
@@ -649,16 +666,24 @@ async function sendCards(remote: Remote, me: ID): Promise<void> {
   const user = db.get('users', me);
   // Trousseau fermé, fiche pas encore relue : ce téléphone ne connaît peut-être pas ses vraies coordonnées.
   if (!user || isUnnamed(user) || !vault.active() || !vault.selfReady()) return;
-  const card = pickCard(toRemoteRow('users', user));
-  const print = JSON.stringify(card);
-  const empty = PRIVATE_USER_COLUMNS.every((column) => !card[column]);
+  const contacts = pickCard(toRemoteRow('users', user));
+  // L'adresse de ma boîte : elle sert à me donner la prochaine clé quand quelqu'un quitte le voyage.
+  const box = boxAddress(vault.selfKey() as Uint8Array);
+  const empty = PRIVATE_USER_COLUMNS.every((column) => !contacts[column]);
   let sent = false;
   for (const tripId of syncState.get().onlineTripIds) {
     const key = vault.tripKey(tripId);
-    if (!key || syncState.get().sentCards[tripId] === print || waitingInOutbox('trips', tripId)) continue;
-    // Rien à dire et rien envoyé d'ici : ne pas effacer une carte déposée par un autre de mes téléphones.
-    if (empty && !syncState.get().sentCards[tripId]) continue;
+    const epoch = syncState.get().tripEpochs[tripId] ?? 0;
+    let card: RemoteRow = { ...contacts, box };
+    const print = JSON.stringify([card, epoch]);
+    if (!key || syncState.get().strandedTripIds.includes(tripId) || syncState.get().sentCards[tripId] === print || waitingInOutbox('trips', tripId)) continue;
     if (refusedCards.get(tripId) === print) continue;
+    if (empty && !syncState.get().sentCards[tripId]) {
+      // Rien à dire et rien envoyé d'ici : on garde ce qu'un autre de mes téléphones a déposé.
+      const mine = (await remote.selectWhere('trip_cards', 'trip_id', [tripId])).find((row) => row.user_id === me);
+      const known = vault.readingKeys(tripId).map((one) => openCard(mine?.sealed, tripId, me, one)).find((one) => one !== null);
+      if (known) card = { ...known, name: contacts.name, color: contacts.color, box };
+    }
     try {
       await remote.saveCard(tripId, me, sealCard(card, tripId, me, key, vault.random));
       syncState.set({ sentCards: { ...syncState.get().sentCards, [tripId]: print } });
@@ -672,6 +697,31 @@ async function sendCards(remote: Remote, me: ID): Promise<void> {
     }
   }
   if (sent) await push(remote);
+}
+
+/** Quelqu'un est parti : nouvelle clé, puis le voyage repart fermé avec elle (le prochain lien la contient). */
+async function changeKeys(remote: Remote, me: ID): Promise<void> {
+  let changed: ID[];
+  try {
+    changed = await rotateDueKeys(remote, me);
+  } catch (error) {
+    if (remoteErrorAction(error instanceof RemoteFailure ? error : null) === 'retry') throw error;
+    console.warn('[sync] clé non changée', error);
+    return;
+  }
+  if (changed.length === 0) return;
+  for (const tripId of changed) await resealTrip(remote, tripId);
+  await push(remote);
+  // La nouvelle clé rejoint le trousseau, et ma carte repart avec elle.
+  again = true;
+}
+
+/** Renvoie la ligne du voyage avec la clé du moment, sans écraser ce qu'un autre vient d'y changer. */
+export async function resealTrip(remote: Remote, tripId: ID): Promise<void> {
+  const [raw] = await remote.selectWhere('trips', 'id', [tripId]);
+  const trip = db.get('trips', tripId);
+  if (raw && trip) applyRow('trips', fromRemoteRow('trips', raw, { memberIds: trip.memberIds }));
+  noteChange({ table: 'trips', id: tripId, op: 'upsert' });
 }
 
 /** Cartes refusées par la base depuis l'ouverture de l'app : on n'insiste pas à chaque passage. */
@@ -874,9 +924,11 @@ export async function syncNow(): Promise<void> {
         // Le serveur ne répond pas : inutile d'essayer de lire, on réessaiera plus tard.
         if (pushed) {
           await sendCards(remote, me);
+          await changeKeys(remote, me);
           await pull(remote, me);
           await downloadMissingFiles(remote);
           await sweepOrphanFiles(remote);
+          await checkDevices(remote).catch((error) => console.warn('[sync] appareils non lus', error));
         }
         syncState.set({
           status: pushed ? 'idle' : 'error',

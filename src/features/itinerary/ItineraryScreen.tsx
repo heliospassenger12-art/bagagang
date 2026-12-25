@@ -11,6 +11,6 @@ import { ItineraryContent } from './ItineraryContent';
 export default function ItineraryScreen({ onView }: { onView?: (view: ProgramView) => void }) {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable edges={onView ? ['top'] : undefined} />;
-  // `key` : changer d'identité (« Je suis… ») remet à zéro le jour choisi et l'étape sélectionnée.
+  // `key` : changer d'identité remet à zéro le jour choisi et l'étape sélectionnée.
   return <ItineraryContent key={ctx.me.id} ctx={ctx} onView={onView} />;
 }

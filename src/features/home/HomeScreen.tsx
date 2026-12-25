@@ -4,14 +4,15 @@ import { useMemo, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import { useRows, useTable } from '@/data/db';
-import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
+import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import type { Trip, User } from '@/domain/types';
 import { isUnnamed } from '@/domain/users';
+import { ArrivalsCard } from '@/features/account/ArrivalsCard';
+import { NewDeviceCard } from '@/features/account/Devices';
 import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
-import { SimulationBanner } from '@/features/trip/SimulationBanner';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
 import { Card, Divider, Icon, ListRow, Screen, SectionHeader, Text, useTheme, useToast } from '@/ui';
@@ -33,7 +34,6 @@ export function HomeScreen() {
   const toast = useToast();
   const focused = useIsFocused();
   const me = useCurrentUser();
-  const impersonating = useIsImpersonating();
   const deviceUserId = useSession((state) => state.deviceUserId);
   const usersById = useTable('users');
   const [loadingDemo, setLoadingDemo] = useState(false);
@@ -55,7 +55,6 @@ export function HomeScreen() {
     trip.memberIds.map((id) => usersById[id]).filter((user): user is User => !!user);
 
   const loadDemo = async () => {
-    // Le voyage de démonstration appartient au propriétaire du téléphone, même en mode simulation.
     const ownerId = deviceUserId ?? myId;
     if (!ownerId || loadingDemo) return;
     setLoadingDemo(true);
@@ -86,22 +85,15 @@ export function HomeScreen() {
             <HomeHero
               name={me && !isUnnamed(me) ? me.name : null}
               first={rows.length === 0}
-              caption={impersonating && me ? t('home.subtitleAs', { name: me.name }) : undefined}
               onNewTrip={() => router.push('/trip/new')}
             />
             <View style={[side, { gap: spacing.sm, marginTop: spacing.sm }]}>
               <OfflineBanner />
-              <SimulationBanner />
+              <NewDeviceCard />
+              <ArrivalsCard />
               <RecoveryRow kind="locked" />
             </View>
           </View>
-        }
-        ListEmptyComponent={
-          impersonating && me ? (
-            <Text variant="callout" tone="secondary" align="center" style={[side, { paddingBottom: spacing.sm }]} testID="home-empty">
-              {t('home.empty.messageAs', { name: me.name })}
-            </Text>
-          ) : undefined
         }
         ListFooterComponent={
           <View style={side}>

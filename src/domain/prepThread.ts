@@ -148,7 +148,7 @@ export interface PrepMemory {
   readySeen: boolean;
 }
 
-/** Clé de rangement : par voyage ET par personne (« Je suis… » ne mélange rien). */
+/** Clé de rangement : par voyage ET par personne. */
 export function prepKey(tripId: ID, userId: ID): string {
   return `${tripId}:${userId}`;
 }

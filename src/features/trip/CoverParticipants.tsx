@@ -13,7 +13,7 @@ import { ActionSheet, Avatar, Icon, PressableScale, Text, useTheme, useToast } f
 export interface CoverParticipantsProps {
   trip: Trip;
   members: readonly User[];
-  /** Identité affichée (« Je suis… »). */
+  /** Identité affichée. */
   me: User;
   /** Personne qui tient le téléphone (« moi »). */
   deviceUserId: string | null;

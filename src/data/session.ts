@@ -1,6 +1,6 @@
 /**
  * Session locale : qui utilise ce téléphone, quelle identité est affichée
- * (sélecteur « Je suis… »), et les préférences d'affichage. Ces données ne
+ * et les préférences d'affichage. Ces données ne
  * seront jamais synchronisées : elles appartiennent à l'appareil.
  */
 import { create } from 'zustand';
@@ -30,9 +30,8 @@ export interface SessionState {
   /** Le vrai propriétaire de ce téléphone (créé à l'accueil). */
   deviceUserId: ID | null;
   /**
-   * Identité affichée. En temps normal = `deviceUserId`. Le sélecteur
-   * « Je suis… » permet de se mettre à la place d'un autre participant pour
-   * tester les vues privées et partagées.
+   * Identité affichée. Toujours = `deviceUserId` dans l'app (forcé à l'ouverture, voir `merge`) :
+   * personne ne voit l'app à la place d'un autre. Seuls les tests en changent.
    */
   currentUserId: ID | null;
   onboardingDone: boolean;
@@ -147,6 +146,11 @@ export const useSessionStore = create<SessionState>()(
     name: 'escale.session.v1',
     version: 1,
     storage: createJSONStorage(() => debouncedStorage),
+    // « Je suis… » a été retiré (tout est privé) : un appareil resté sur l'identité d'un autre redevient le sien.
+    merge: (saved, initial) => {
+      const state = { ...initial, ...(saved as Partial<SessionState> | undefined) };
+      return { ...state, currentUserId: state.deviceUserId ?? state.currentUserId };
+    },
   }),
 );
 

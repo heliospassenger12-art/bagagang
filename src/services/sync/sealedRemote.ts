@@ -34,7 +34,10 @@ export interface Vault {
   me(): ID | null;
   /** La base sait garder du contenu chiffré. */
   active(): boolean;
+  /** La clé du moment : la seule qui sert à ÉCRIRE. */
   tripKey(tripId: ID): Uint8Array | null;
+  /** Toutes les clés du voyage, la plus récente d'abord : le contenu d'avant un changement reste lisible. */
+  readingKeys(tripId: ID): Uint8Array[];
   selfKey(): Uint8Array | null;
   /** Faux tant que cet appareil n'a pas relu ses coordonnées en ligne : il ne les remplace pas encore. */
   selfReady(): boolean;
@@ -81,6 +84,14 @@ const scopeOf = (table: string, row: RemoteRow) => (table === 'trips' ? row.id :
 /** Mes coordonnées chiffrées avec MA clé : un autre de mes appareils les retrouve. */
 const selfContext = (me: ID) => sealContext('users', me, me);
 
+function firstOf<T>(keys: readonly Uint8Array[], open: (key: Uint8Array) => T | null): T | null {
+  for (const key of keys) {
+    const found = open(key);
+    if (found !== null) return found;
+  }
+  return null;
+}
+
 export function sealedRemote(base: Remote, vault: Vault): Remote {
   function openProfile(row: RemoteRow, askedFor: boolean): RemoteRow {
     const key = vault.selfKey();
@@ -98,8 +109,8 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
   function openOne(table: string, row: RemoteRow, askedFor: boolean): RemoteRow {
     if (table === 'profiles') return openProfile(row, askedFor);
     const tripId = scopeOf(table, row);
-    const key = vault.tripKey(tripId);
-    if (key) return openRow(table, row, key) ?? shutRow(row);
+    const keys = vault.readingKeys(tripId);
+    if (keys.length > 0) return firstOf(keys, (key) => openRow(table, row, key)) ?? shutRow(row);
     if (!row.sealed) return vault.isSealedTrip(tripId) ? shutRow(row) : withoutSealed(row);
     vault.onLocked(table, tripId);
     return shutRow(row);
@@ -125,8 +136,7 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
       const raws = await base.selectWhere('trip_cards', 'user_id', others);
       raws.sort((a, b) => String(a.updated_at).localeCompare(String(b.updated_at)));
       for (const raw of raws) {
-        const key = vault.tripKey(raw.trip_id as ID);
-        const card = key ? openCard(raw.sealed, raw.trip_id as ID, raw.user_id as ID, key) : null;
+        const card = firstOf(vault.readingKeys(raw.trip_id as ID), (key) => openCard(raw.sealed, raw.trip_id as ID, raw.user_id as ID, key));
         if (card) cards.set(raw.user_id as ID, card);
       }
     }
@@ -206,8 +216,17 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
     async downloadFile(storagePath, relativePath) {
       const tripId = storagePath.split('/')[0] as ID;
       if (vault.isSealedTrip(tripId) && !vault.tripKey(tripId)) throw new RemoteFailure('clé du voyage absente', null, 422);
-      const key = vault.tripKey(tripId);
-      return base.downloadFile(storagePath, relativePath, key ? fileKey(key, storagePath) : null);
+      const keys = vault.readingKeys(tripId);
+      if (keys.length === 0) return base.downloadFile(storagePath, relativePath, null);
+      for (const [index, key] of keys.entries()) {
+        try {
+          return await base.downloadFile(storagePath, relativePath, fileKey(key, storagePath));
+        } catch (error) {
+          // Pas cette clé-là : le fichier date d'avant un changement de clé.
+          if (index === keys.length - 1 || !(error instanceof RemoteFailure) || error.status !== 422) throw error;
+        }
+      }
+      return false;
     },
   };
 }

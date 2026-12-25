@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
+import { deviceTimeZone, formatDayLong, zonedDayOf } from '@/domain/dates';
 import { formatInviteCode } from '@/domain/sync';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { cancelInvite, copyInviteCode, createInvite, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
+import { cancelInvite, copyInviteCode, createInvite, inviteExpiry, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
 import { Button, Card, confirm, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { useNameGate } from './useNameGate';
@@ -24,13 +25,16 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
   const { spacing } = useTheme();
   const toast = useToast();
   const [code, setCode] = useState<string | null>(null);
+  const [until, setUntil] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const { withName, sheet } = useNameGate(me);
   const make = async () => {
     if (busy) return;
     setBusy(true);
     try {
-      setCode(await createInvite(tripId, me.id));
+      const made = await createInvite(tripId, me.id);
+      setUntil(await inviteExpiry(made));
+      setCode(made);
     } catch (error) {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
@@ -106,6 +110,11 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
                 </Text>
               </View>
             )}
+            {until ? (
+              <Text variant="footnote" tone="secondary" testID="invite-until">
+                {t('account.invite.validUntil', { date: formatDayLong(zonedDayOf(new Date(until).toISOString(), deviceTimeZone())) })}
+              </Text>
+            ) : null}
           </Card>
           <Button title={t('account.invite.share')} icon="share-outline" onPress={() => void share()} fullWidth testID="invite-share" />
           <Button

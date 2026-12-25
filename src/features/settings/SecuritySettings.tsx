@@ -1,5 +1,6 @@
 import { Platform, View } from 'react-native';
 
+import { DevicesRow } from '@/features/account/Devices';
 import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { t } from '@/i18n';
 import { SectionHeader, useTheme } from '@/ui';
@@ -16,6 +17,7 @@ export function SecuritySettings() {
       <View style={{ gap: spacing.sm }}>
         {Platform.OS === 'web' ? <WebLockSetting /> : <AppLockSetting />}
         <RecoveryRow kind="setting" />
+        <DevicesRow />
       </View>
     </>
   );

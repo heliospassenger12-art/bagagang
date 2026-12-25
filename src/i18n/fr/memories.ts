@@ -1,7 +1,6 @@
 /** Textes de l'espace « Souvenirs » (albums, vidéos et cartes postales gardés dans l'app). */
 export const memories = {
   title: 'Souvenirs',
-  subtitleAs: 'Souvenirs de {name}',
   noIdentity: 'Choisissez d’abord qui vous êtes depuis l’accueil.',
   filters: {
     label: 'Filtrer les souvenirs',
@@ -22,7 +21,6 @@ export const memories = {
   },
   summary: {
     intro: 'Tout ce que vous gardez dans BagaGang, voyage après voyage.',
-    introAs: 'Tout ce que {name} garde dans BagaGang, voyage après voyage.',
   },
   folder: {
     empty: 'Rien pour l’instant',
@@ -64,17 +62,13 @@ export const memories = {
     noTripTitle: 'Vos souvenirs arriveront ici',
     noTripMessage:
       'Créez un voyage : ses albums, ses vidéos et ses cartes postales seront gardés ici, même une fois le voyage terminé.',
-    noTripMessageAs: '{name} ne participe à aucun voyage : rien à afficher ici pour l’instant.',
     createTrip: 'Créer un voyage',
-    backHome: 'Retour à mes voyages',
     title: 'Encore aucun souvenir',
     message:
       'Ajoutez des photos à un album, créez une carte postale ou un montage vidéo : tout se retrouvera ici, voyage après voyage.',
-    messageAs: '{name} n’a encore aucun souvenir, et personne n’en a partagé avec {name}.',
     titleInTrip: 'Encore aucun souvenir dans ce voyage',
     messageInTrip:
       'Ajoutez des photos à un album de « {trip} », créez une carte postale ou un montage vidéo : tout se retrouvera ici.',
-    messageInTripAs: 'Dans « {trip} », {name} n’a encore aucun souvenir, et personne n’en a partagé avec {name}.',
     postcardsTitle: 'Aucune carte postale',
     postcardsMessage: 'Composez une carte avec vos photos, puis envoyez-la par message ou imprimez-la. Elle sera gardée ici.',
     videosTitle: 'Aucune vidéo',

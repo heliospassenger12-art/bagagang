@@ -4,7 +4,7 @@
  * l'équipe « shell » ; ils testent bien les services.)
  */
 import { db } from '@/data/db';
-import { session } from '@/data/session';
+import { session, useSessionStore } from '@/data/session';
 import { syncState } from '@/data/syncState';
 import { canView } from '@/domain/permissions';
 import { createBlankDesign } from '@/domain/postcards';
@@ -22,8 +22,6 @@ import {
   ensureSimulatedTravelers,
   renameUser,
   resetApp,
-  resetToDeviceUser,
-  setCurrentUser,
 } from '@/services/users';
 
 import { tripDeleteMessage } from './tripDeleteMessage';
@@ -138,14 +136,11 @@ describe('utilisateurs', () => {
     expect(await renameUser('inconnu', 'X', ines.id)).toBeUndefined();
   });
 
-  it('« Je suis… » change l’identité affichée, puis on redevient soi-même', async () => {
+  it('un appareil resté sur l’identité d’un autre redevient le sien à l’ouverture', async () => {
     const me = await createDeviceUser('Camille');
     const [lea] = await ensureSimulatedTravelers();
-    await setCurrentUser(lea.id);
-    expect(session.get()).toMatchObject({ currentUserId: lea.id, deviceUserId: me.id });
-    await resetToDeviceUser();
-    expect(session.get().currentUserId).toBe(me.id);
-    await expectError(setCurrentUser('inconnu'), 'not-found');
+    const { merge } = useSessionStore.persist.getOptions();
+    expect(merge?.({ deviceUserId: me.id, currentUserId: lea.id }, session.get())).toMatchObject({ currentUserId: me.id });
   });
 
   it('réinitialise toute l’app', async () => {

@@ -61,7 +61,7 @@ describe('signaler un message', () => {
   });
 
   it('seulement en son nom, sur un voyage en ligne', async () => {
-    // « Je suis… » Léa : on n'agit pas en ligne au nom d'un autre.
+    // on n'agit pas en ligne au nom d'un autre.
     expect(canReportInTrip(TRIP, 'lea')).toBe(false);
     await expect(reportMessage('m-me', 'lea', 'spam')).rejects.toMatchObject({ code: 'forbidden' });
     syncState.removeOnlineTrip(TRIP);

@@ -148,6 +148,8 @@ export function recoveryKey(code: string, userId: string): Uint8Array {
 export interface Keyring {
   self: string;
   trips: Record<string, string>;
+  /** Numéro de la clé de chaque voyage (absent : jamais changée) : entre deux clés, la plus récente gagne. */
+  epochs?: Record<string, number>;
 }
 
 export function sealKeyring(keyring: Keyring, code: string, userId: string, random: RandomBytes): string {
@@ -159,7 +161,11 @@ export function openKeyring(sealed: unknown, code: string, userId: string): Keyr
   if (!value || !keyFromText(value.self) || typeof value.trips !== 'object' || value.trips === null) return null;
   const trips: Record<string, string> = {};
   for (const [id, key] of Object.entries(value.trips)) if (keyFromText(key)) trips[id] = key as string;
-  return { self: value.self as string, trips };
+  const epochs: Record<string, number> = {};
+  for (const [id, epoch] of Object.entries((value.epochs as object | null | undefined) ?? {})) {
+    if (trips[id] && Number.isSafeInteger(epoch) && epoch > 0) epochs[id] = epoch;
+  }
+  return { self: value.self as string, trips, epochs };
 }
 
 // ---------------------------------------------------------------------------
@@ -363,6 +369,12 @@ export function withoutPrivateColumns(user: Row): Row {
 
 export function sealCard(card: Row, tripId: string, userId: string, key: Uint8Array, random: RandomBytes): string {
   return sealJson(card, key, sealContext('trip_cards', userId, tripId), random);
+}
+
+/** L'adresse de sa boîte (`keyBoxes.ts`), jointe à sa carte. */
+export function openCardBox(sealed: unknown, tripId: string, userId: string, key: Uint8Array): string | null {
+  const box = openJson(sealed, key, sealContext('trip_cards', userId, tripId))?.box;
+  return keyFromText(box) ? (box as string) : null;
 }
 
 /** La carte d'une personne : seulement les colonnes prévues, et seulement du texte. */

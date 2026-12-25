@@ -71,7 +71,7 @@ export default function PostcardDetailScreen() {
       />
     );
   }
-  // `key` : en changeant de carte ou d'identité (« Je suis… »), feuilles et saisies repartent de zéro.
+  // `key` : en changeant de carte ou d'identité, feuilles et saisies repartent de zéro.
   return <PostcardDetail key={`${postcard.id}-${ctx.me.id}`} ctx={ctx} postcard={postcard} onBack={back} />;
 }
 

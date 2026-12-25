@@ -8,6 +8,7 @@ import { countdownLabel, formatDateRange, timeZoneLabel, todayISO, tripDurationD
 import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
+import { ArrivalsCard } from '@/features/account/ArrivalsCard';
 import { OfflineBanner } from '@/features/offline';
 import { t, tn } from '@/i18n';
 import {
@@ -28,7 +29,6 @@ import { CoverParticipants } from './CoverParticipants';
 import { CurrentUserChip } from './CurrentUserChip';
 import { NewsCard } from './NewsCard';
 import { NextStepCard } from './NextStepCard';
-import { SimulationBanner } from './SimulationBanner';
 import { PrepCard } from './PrepCard';
 import { tripCover } from './tripCover';
 import { TripMenu } from './TripMenu';
@@ -107,7 +107,7 @@ export function TripOverviewScreen() {
               filled
               testID="trip-edit"
             />
-            <CurrentUserChip members={members} />
+            <CurrentUserChip />
           </View>
           <View style={[styles.coverText, { padding: spacing.lg, gap: spacing.xs }]}>
             <Text variant="largeTitle" tone="inverse" numberOfLines={2} accessibilityRole="header">
@@ -136,9 +136,9 @@ export function TripOverviewScreen() {
 
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
-          <SimulationBanner />
           {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
           {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
+          <ArrivalsCard tripId={tripId} />
           <NewsCard key={`news-${me.id}`} ctx={context} fallback={<NextStepCard key={me.id} ctx={context} />} />
           <RouteCard trip={trip} />
           <TripMenu key={`menu-${me.id}`} ctx={context} status={status} />

@@ -15,7 +15,7 @@ export interface TripExpenses {
 }
 
 /**
- * Dépenses du voyage visibles par l'identité affichée (« Je suis… »).
+ * Dépenses du voyage visibles par l'identité affichée.
  * Le filtre `canView` garantit qu'une dépense perso d'un autre participant
  * n'arrive jamais jusqu'à l'écran.
  */

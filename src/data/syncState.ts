@@ -8,6 +8,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { AccountDevice } from '@/domain/devices';
+import type { OldKey } from '@/domain/keyBoxes';
 import type { OutboxEntry } from '@/domain/sync';
 import type { ID, ISODateTime } from '@/domain/types';
 
@@ -45,6 +47,22 @@ export interface SyncState {
   sealing: boolean;
   /** Clé de chaque voyage chiffré. Un voyage présent ici n'est JAMAIS relu ni envoyé en clair. */
   tripKeys: Record<ID, string>;
+  /** Combien de fois la clé d'un voyage a changé (absent : jamais), d'après la clé gardée ici. */
+  tripEpochs: Record<ID, number>;
+  /** Les clés d'avant, de la plus récente à la plus ancienne : elles servent seulement à LIRE. */
+  tripOldKeys: Record<ID, OldKey[]>;
+  /** Voyages dont la clé a changé sans que cet appareil puisse suivre : il faut un nouveau lien. */
+  strandedTripIds: ID[];
+  /** Clé changée ici, voyage pas encore relu en entier avec elle (repris jusqu'à réussite). */
+  rereadTripIds: ID[];
+  /** Nouvelle clé en attente : participants qui doivent d'abord ouvrir BagaGang (vu du créateur). */
+  keyWaitsFor: Record<ID, ID[]>;
+  /** Personnes qui viennent de rejoindre un de mes voyages, à montrer jusqu'à ce qu'on ait dit « Vu ». */
+  arrivals: { tripId: ID; userId: ID }[];
+  /** Appareils déjà vus connectés à mon compte (`null` : première lecture pas encore faite). */
+  knownDeviceIds: string[] | null;
+  /** Appareils connectés depuis, à montrer. */
+  newDevices: AccountDevice[];
   /** Voyages vus chiffrés un jour. Sans leur clé, on attend : rien n'en part et rien n'y est lu en clair. */
   sealedTripIds: ID[];
   /** Voyages chiffrés déjà relus en entier avec leur clé sur cet appareil (ou créés ici). */
@@ -129,6 +147,14 @@ const initialState: SyncState = {
   pendingInviteKey: null,
   sealing: false,
   tripKeys: {},
+  tripEpochs: {},
+  tripOldKeys: {},
+  strandedTripIds: [],
+  rereadTripIds: [],
+  keyWaitsFor: {},
+  arrivals: [],
+  knownDeviceIds: null,
+  newDevices: [],
   selfKey: null,
   selfPending: false,
   selfFirst: false,
@@ -191,6 +217,9 @@ export const syncState = {
       return {
         onlineTripIds: state.onlineTripIds.filter((id) => id !== tripId),
         lockedTripIds: state.lockedTripIds.filter((id) => id !== tripId),
+        strandedTripIds: state.strandedTripIds.filter((id) => id !== tripId),
+        rereadTripIds: state.rereadTripIds.filter((id) => id !== tripId),
+        arrivals: state.arrivals.filter((one) => one.tripId !== tripId),
         openedTripIds: state.openedTripIds.filter((id) => id !== tripId),
         clearTripIds: state.clearTripIds.filter((id) => id !== tripId),
         knownMembers,
@@ -210,6 +239,14 @@ export function useSyncState<T>(selector: (state: SyncState) => T): T {
 /** Ce qui touche aux clés, remis à zéro quand le compte est oublié. */
 export const NO_KEYS = {
   tripKeys: {},
+  tripEpochs: {},
+  tripOldKeys: {},
+  strandedTripIds: [],
+  rereadTripIds: [],
+  keyWaitsFor: {},
+  arrivals: [],
+  knownDeviceIds: null,
+  newDevices: [],
   selfKey: null,
   selfPending: false,
   selfFirst: false,

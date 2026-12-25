@@ -26,7 +26,7 @@ type Step = 'where' | 'who' | 'budget';
 export function TripStartScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  // `key` : changer d'identité (« Je suis… ») repart d'un écran vierge.
+  // `key` : changer d'identité repart d'un écran vierge.
   return (
     <>
       <StartSteps key={ctx.me.id} ctx={ctx} />

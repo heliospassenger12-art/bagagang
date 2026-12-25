@@ -3,7 +3,7 @@
  * racine (`src/app/_layout.tsx`) :
  * - prépare les notifications locales ;
  * - garde les rappels du téléphone alignés sur le planning de l'identité
- *   affichée (au démarrage, au retour dans l'app, au changement « Je suis… ») ;
+ *   affichée (au démarrage, au retour dans l'app) ;
  * - renvoie les messages du chat restés en attente ;
  * - ouvre le bon événement quand on touche une notification de rappel ;
  * - lance la synchronisation entre téléphones (si un compte est connecté) ;

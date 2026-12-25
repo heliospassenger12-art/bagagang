@@ -50,7 +50,7 @@ export default function ShareComposerScreen() {
   const me = ctx?.me;
   const trip = ctx?.trip;
   // La sélection reçue appartient à la personne qui a ouvert l'écran. Si l'on change d'identité ici
-  // (pastille « Je suis… »), l'autre personne ne doit rien en apprendre, pas même le nombre de médias.
+  //, l'autre personne ne doit rien en apprendre, pas même le nombre de médias.
   const [openedBy] = useState<ID | null>(() => ctx?.me.id ?? null);
   const sameIdentity = !!me && me.id === openedBy;
 

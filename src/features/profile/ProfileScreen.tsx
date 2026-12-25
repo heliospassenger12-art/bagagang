@@ -37,7 +37,7 @@ export function ProfileScreen() {
       </Screen>
     );
   }
-  // `key` : le formulaire repart de zéro quand on change d'identité (« Je suis… »).
+  // `key` : le formulaire repart de zéro quand on change d'identité.
   return <ProfileContent key={me.id} me={me} />;
 }
 

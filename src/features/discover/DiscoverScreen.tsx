@@ -118,7 +118,7 @@ const PANELS: SubTabOption<Panel>[] = [
 export function DiscoverScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable edges={['top']} />;
-  // `key` : changer d'identité (« Je suis… ») repart des goûts de la nouvelle personne.
+  // `key` : changer d'identité repart des goûts de la nouvelle personne.
   return <DiscoverContent key={ctx.me.id} ctx={ctx} />;
 }
 

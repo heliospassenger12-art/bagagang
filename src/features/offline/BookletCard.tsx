@@ -19,8 +19,6 @@ export interface BookletCardProps {
   tripId: ID;
   /** Identité affichée : le carnet ne contient que ce qu'elle voit. */
   viewerId: ID;
-  /** Prénom à citer quand on regarde l'app à la place de quelqu'un d'autre ; absent = soi-même. */
-  viewerNameIfOther?: string;
 }
 
 interface Status {
@@ -55,7 +53,7 @@ function statusFor(outcome: BookletOutcome): Status | null {
  * Carte « Carnet de voyage (PDF) » : choix du contenu (tout ce que je vois / seulement le groupe),
  * puis partage ou impression. Le PDF est fabriqué sur le téléphone, sans réseau.
  */
-export function BookletCard({ tripId, viewerId, viewerNameIfOther }: BookletCardProps) {
+export function BookletCard({ tripId, viewerId }: BookletCardProps) {
   const { colors, spacing, radius } = useTheme();
   const [scope, setScope] = useState<BookletScope>('mine');
   const [running, setRunning] = useState<Action | null>(null);
@@ -68,9 +66,7 @@ export function BookletCard({ tripId, viewerId, viewerNameIfOther }: BookletCard
 
   let scopeHint = t('offline.booklet.scopeGroupHint');
   if (scope === 'mine') {
-    scopeHint = viewerNameIfOther
-      ? t('offline.booklet.scopeMineHintAs', { name: viewerNameIfOther })
-      : t('offline.booklet.scopeMineHint');
+    scopeHint = t('offline.booklet.scopeMineHint');
   }
 
   const run = async (action: Action) => {

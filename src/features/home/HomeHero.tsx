@@ -11,8 +11,6 @@ export interface HomeHeroProps {
   name: string | null;
   /** Aucun voyage encore : les voyageurs attendent à côté du bouton. */
   first?: boolean;
-  /** Phrase à la place du bonjour (« Voyages de Léa », quand on regarde l'app comme quelqu'un d'autre). */
-  caption?: string;
   onNewTrip: () => void;
 }
 
@@ -20,7 +18,7 @@ export interface HomeHeroProps {
  * Haut de l'accueil, aux couleurs de la marque : le nom, son avatar (« Mon compte »), et un
  * seul bouton, « Nouveau voyage ». La destination se demande sur l'écran suivant, une seule fois.
  */
-export function HomeHero({ name, first = false, caption, onNewTrip }: HomeHeroProps) {
+export function HomeHero({ name, first = false, onNewTrip }: HomeHeroProps) {
   const { colors, spacing, shadow } = useTheme();
   const insets = useSafeInsets();
   return (
@@ -39,7 +37,7 @@ export function HomeHero({ name, first = false, caption, onNewTrip }: HomeHeroPr
       <View style={first ? styles.first : null}>
         <View style={{ marginTop: spacing.xl, marginBottom: first ? spacing.md : 0, gap: 2, flexShrink: 1 }}>
         <Text variant="callout" weight="medium" style={{ color: brand.colors.sable }}>
-          {caption ?? (name ? t('home.hello', { name }) : t('home.helloAnyone'))}
+          {name ? t('home.hello', { name }) : t('home.helloAnyone')}
         </Text>
         <BrandTitle size={34} color={brand.colors.sable}>
           {t('home.go')}

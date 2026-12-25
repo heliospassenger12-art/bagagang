@@ -19,7 +19,7 @@ export default function NewExpenseScreen() {
   const event = useRow('planEvents', params.event);
   if (!ctx) return <TripUnavailable />;
   const category = Object.keys(CATEGORY_ICONS).find((key) => key === params.category) as ExpenseCategory | undefined;
-  // La clé recrée le formulaire si l'on change d'identité (« Je suis… ») : le payeur par défaut suit.
+  // La clé recrée le formulaire si l'on change d'identité : le payeur par défaut suit.
   // Seulement un événement de CE voyage que la personne voit.
   const known = event && event.tripId === ctx.tripId && canView(event, ctx.me.id, ctx.trip) ? event : null;
   if (known) {

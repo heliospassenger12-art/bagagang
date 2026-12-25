@@ -12,7 +12,7 @@ import { attachmentPath } from './chatModel';
 export interface AttachmentCardProps {
   attachment: ChatAttachment;
   trip: Trip;
-  /** Identité affichée (« Je suis… ») : c'est POUR ELLE qu'on vérifie le droit de voir. */
+  /** Identité affichée : c'est POUR ELLE qu'on vérifie le droit de voir. */
   currentUserId: ID;
   /** Largeur de la carte (la même que celle d'une vignette photo) : le titre a ainsi la place de s'écrire. */
   width: number;

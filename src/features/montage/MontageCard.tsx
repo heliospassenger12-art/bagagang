@@ -14,7 +14,7 @@ export interface MontageCardProps {
   montage: Montage;
   /** Voyage du montage (sert aux règles de visibilité des médias). */
   trip: Trip;
-  /** Identité affichée (« Je suis… »). */
+  /** Identité affichée. */
   me: User;
   /** Nom de l'auteur quand ce n'est pas l'identité affichée (« Montage de Léa »). */
   ownerName?: string;

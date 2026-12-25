@@ -7,7 +7,7 @@ import type { ID } from '@/domain/types';
 import { sounds } from '@/services/sounds';
 
 /**
- * Nombre de messages du voyage que l'identité affichée (« Je suis… ») n'a pas
+ * Nombre de messages du voyage que l'identité affichée n'a pas
  * encore lus : c'est le chiffre de la pastille de l'onglet Chat.
  * Toujours 0 pour quelqu'un qui ne participe pas au voyage (aucun indice sur son contenu).
  */

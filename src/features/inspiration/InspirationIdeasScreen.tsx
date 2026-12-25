@@ -44,7 +44,7 @@ export function newTripPathFor(destinations: readonly InspirationDestination[]):
 /** « Mes idées de voyage » : on coche les destinations qui tentent, puis UN bouton « Créer un voyage ». */
 export function InspirationIdeasScreen() {
   const me = useCurrentUser();
-  // Changer d'identité (« Je suis… ») : les cases cochées repartent de zéro.
+  // Changer d'identité : les cases cochées repartent de zéro.
   return <IdeasList key={me?.id ?? 'none'} meId={me?.id ?? null} />;
 }
 

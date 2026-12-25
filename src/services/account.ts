@@ -16,6 +16,7 @@ import { flushStorage } from '@/data/storage';
 import { NO_KEYS, syncState } from '@/data/syncState';
 import { checkEmail } from '@/domain/profile';
 import { replaceIdEverywhere } from '@/domain/sync';
+import type { AccountDevice } from '@/domain/devices';
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
@@ -132,6 +133,27 @@ export async function completeLinkSignIn(
     console.warn('[account] connexion par lien impossible', failure);
     return 'failed';
   }
+}
+
+/** Appareils connectés à mon compte ; `null` si la base ne sait pas encore le dire. */
+export async function myDevices(): Promise<(AccountDevice & { current: boolean })[] | null> {
+  try {
+    return (await currentRemote()?.myDevices()) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** « C'est moi » : ces appareils ne seront plus signalés. */
+export function trustNewDevices(): void {
+  syncState.set({ newDevices: [] });
+}
+
+/** Déconnecte tous mes AUTRES appareils. Leur accès finit au plus une heure après (durée d'un jeton). */
+export async function signOutOthers(): Promise<void> {
+  const { error } = await requireClient().auth.signOut({ scope: 'others' });
+  if (error) throw new ServiceError('network', error.message);
+  trustNewDevices();
 }
 
 /** Efface la session gardée sur cet appareil (sans dépendre du réseau). */

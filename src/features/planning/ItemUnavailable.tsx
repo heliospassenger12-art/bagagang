@@ -14,7 +14,7 @@ export interface ItemUnavailableProps {
 
 /**
  * État vide affiché quand l'élément ouvert n'existe plus ou n'est plus visible
- * par l'identité affichée (supprimé, repassé en privé, changement de « Je suis… »).
+ * par l'identité affichée (supprimé, repassé en privé).
  * L'écran ne plante pas : il explique et propose de revenir en arrière.
  */
 export function ItemUnavailable({ headerTitle, title, message, backLabel, onBack, testID }: ItemUnavailableProps) {

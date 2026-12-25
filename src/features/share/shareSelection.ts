@@ -46,7 +46,7 @@ export interface ShareSelectionInput {
   media: readonly MediaItem[];
   /** Lignes de la table `albums`. */
   albums: readonly Album[];
-  /** Identité affichée (« Je suis… »), jamais l'utilisateur du téléphone. */
+  /** Identité affichée, jamais l'utilisateur du téléphone. */
   userId: ID;
   trip: Pick<Trip, 'id' | 'memberIds'>;
   /** Médias retirés à la main dans l'écran. */

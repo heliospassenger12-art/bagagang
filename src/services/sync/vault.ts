@@ -35,8 +35,14 @@ export const vault: Vault = {
   me: () => syncState.get().accountUserId,
   active: () => syncState.get().sealing,
   tripKey: (tripId) => keyFromText(syncState.get().tripKeys[tripId]),
+  readingKeys(tripId) {
+    const { tripKeys, tripOldKeys } = syncState.get();
+    const texts = tripKeys[tripId] ? [tripKeys[tripId], ...(tripOldKeys[tripId] ?? []).map((old) => old.key)] : [];
+    return texts.map(keyFromText).filter((key) => key !== null);
+  },
   isSealedTrip: (tripId) => isTripSealed(tripId),
-  isOpenedTrip: (tripId) => syncState.get().openedTripIds.includes(tripId),
+  // Clé dépassée (`strandedTripIds`) : la personne partie la connaît, rien ne part plus avec elle.
+  isOpenedTrip: (tripId) => syncState.get().openedTripIds.includes(tripId) && !syncState.get().strandedTripIds.includes(tripId),
   locked: () => syncState.get().keyringLocked,
   selfKey: () => keyFromText(syncState.get().selfKey),
   selfReady: () => !syncState.get().selfPending && !syncState.get().keyringLocked,
@@ -137,9 +143,22 @@ let lastRead = 0;
 const KEYRING_MS = 5 * 60_000;
 const MAX_TRIES = 4;
 
+/** Les clés d'ici, à ranger dans le trousseau. */
+function mine(self: string): Keyring {
+  const { tripKeys, tripEpochs } = syncState.get();
+  return { self, trips: { ...tripKeys }, epochs: { ...tripEpochs } };
+}
+
 function merge(online: Keyring): Keyring {
-  // Une clé déjà sur ce téléphone garde la main.
-  return { self: online.self, trips: { ...online.trips, ...syncState.get().tripKeys } };
+  // Une clé déjà sur ce téléphone garde la main, sauf si celle du trousseau est plus récente (clé changée depuis).
+  const merged = mine(online.self);
+  for (const [id, key] of Object.entries(online.trips)) {
+    const epoch = online.epochs?.[id] ?? 0;
+    if (merged.trips[id] && (merged.epochs?.[id] ?? 0) >= epoch) continue;
+    merged.trips[id] = key;
+    merged.epochs = { ...merged.epochs, [id]: epoch };
+  }
+  return merged;
 }
 
 /** Trousseau en ligne illisible ici (code changé ailleurs, nouveau téléphone) : il faut le code de secours. */
@@ -161,15 +180,17 @@ function lockKeyring(me: ID): void {
 function adopt(keyring: Keyring, saved: readonly ID[]): void {
   const state = syncState.get();
   // Pendant l'aller-retour, une clé a pu naître ici (voyage mis en ligne, invitation) : elle reste.
-  const tripKeys = { ...keyring.trips, ...state.tripKeys };
+  const { trips: tripKeys, epochs: tripEpochs = {} } = merge(keyring);
   syncState.set({
     // Clé personnelle nouvelle ici : relire sa fiche avant d'envoyer la sienne (`adoptMyself`).
     // Trousseau rouvert : même chose, des changements faits pendant ce temps n'ont pas pu partir.
     ...(state.selfKey === keyring.self && !state.keyringLocked ? {} : { selfKey: keyring.self, selfPending: true }),
     tripKeys,
+    tripEpochs,
     sealedTripIds: plus(state.sealedTripIds, ...Object.keys(tripKeys)),
     keyringLocked: false,
-    savedKeyTrips: [...saved],
+    // Une clé changée pendant l'aller-retour n'est pas encore en ligne.
+    savedKeyTrips: saved.filter((id) => tripKeys[id] === keyring.trips[id]),
   });
 }
 
@@ -205,7 +226,7 @@ export async function syncKeyring(remote: Remote, me: ID): Promise<void> {
       // Premier appareil de la personne : ses clés et son code de secours naissent ici.
       const code = state.recoveryCode ?? newRecoveryCode(secureRandom);
       const fresh = !state.selfKey;
-      const keyring = { self: state.selfKey ?? keyToText(newKey(secureRandom)), trips: state.tripKeys };
+      const keyring = mine(state.selfKey ?? keyToText(newKey(secureRandom)));
       // Le code est enregistré ici AVANT de partir : si l'app se ferme au milieu, il n'est pas perdu.
       syncState.set({ recoveryCode: code, selfKey: keyring.self, ...(fresh ? { selfPending: true, selfFirst: true } : {}) });
       await flushStorage();
@@ -228,7 +249,9 @@ export async function syncKeyring(remote: Remote, me: ID): Promise<void> {
     if (opened.code !== state.recoveryCode) syncState.set({ recoveryCode: opened.code, recoveryNoted: false });
     if (state.pendingRecoveryCode) syncState.set({ pendingRecoveryCode: null });
     const keyring = merge(opened.keyring);
-    const missing = Object.keys(keyring.trips).some((id) => !opened.keyring.trips[id]);
+    const missing = Object.keys(keyring.trips).some(
+        (id) => keyring.trips[id] !== opened.keyring.trips[id] || (keyring.epochs?.[id] ?? 0) !== (opened.keyring.epochs?.[id] ?? 0),
+      );
     if (missing) {
       const stored = await remote.storeKeyring(sealKeyring(keyring, opened.code, me, secureRandom), online.version);
       ensureStill(me);
@@ -248,7 +271,8 @@ export async function unlockKeyring(remote: Remote, me: ID, code: string): Promi
   if (!opened) return false;
   syncState.set({ recoveryCode: code, recoveryNoted: true, pendingRecoveryCode: null, selfFirst: false });
   // Les clés connues d'ici seulement partiront au prochain passage (`savedKeyTrips`).
-  adopt(merge(opened), Object.keys(opened.trips));
+  const saved = Object.keys(opened.trips).filter((id) => merge(opened).trips[id] === opened.trips[id]);
+  adopt(merge(opened), saved);
   await flushStorage();
   return true;
 }
@@ -268,7 +292,7 @@ export async function renewRecoveryCode(remote: Remote, me: ID): Promise<boolean
       lockKeyring(me);
       return false;
     }
-    const keyring = opened ? merge(opened.keyring) : { self: state.selfKey ?? keyToText(newKey(secureRandom)), trips: state.tripKeys };
+    const keyring = opened ? merge(opened.keyring) : mine(state.selfKey ?? keyToText(newKey(secureRandom)));
     if (opened && opened.code !== state.recoveryCode) syncState.set({ recoveryCode: opened.code });
     const code = newRecoveryCode(secureRandom);
     // Gardé ici avant de partir : si la réponse se perd, les deux codes seront essayés.

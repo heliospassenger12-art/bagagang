@@ -17,7 +17,7 @@ export interface AlbumUnavailableProps {
 
 /**
  * État vide affiché quand l'album n'existe plus ou n'est plus visible par
- * l'identité affichée (supprimé, repassé en privé, changement de « Je suis… »).
+ * l'identité affichée (supprimé, repassé en privé).
  */
 export function AlbumUnavailable({ tripId }: AlbumUnavailableProps) {
   const back = () => backToAlbums(tripId);

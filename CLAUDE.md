@@ -104,7 +104,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   téléphone, file d'envoi (outbox) gardée hors ligne, lecture par `synced_at` ; la dernière version arrivée au SERVEUR gagne (il date lui-même les écritures, l'heure du téléphone peut être fausse : `applyRemote(…, { serverWins: true })`), sauf changement local pas encore envoyé. Conflits d'argent testés dans `engine.test.ts` (« argent : modifications en même temps »).
   Tables synchronisées : `SYNCED_TABLES` ; en ajouter une = mêmes colonnes dans `schema.sql` (test de parité dans
   `sync.test.ts`). Seuls les voyages en ligne (`onlineTripIds`) partent ; jamais avec des voyageurs simulés. On n'agit
-  en ligne qu'en son nom (`forbidden` avec « Je suis… »). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
+  en ligne qu'en son nom (sinon `forbidden`). Ce qui arrive du serveur passe par `db.applyRemote` (jamais
   renvoyé). Compte : `src/services/account.ts` (code par e-mail ; sur le web, lien de l’e-mail lu par `sync/linkSignIn.ts`) ; réglages Supabase dans `.env` (clé publishable seulement).
   Ne part que ce que la base accepterait (`canPushRow`, copie des règles RLS) ; favori, réaction et « lu » sur l'élément
   d'un autre partent par des fonctions dédiées (`op: 'mine'`). Fichiers (billets, chat, albums : `FILE_FIELDS`) dans le
@@ -132,7 +132,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `VisibilityPicker` pour le modifier.
 - Diffusion externe (réseaux sociaux) : passer par `canBroadcastMedia`. Rien n'est publié sans action explicite ;
   un média privé d'un autre participant n'est jamais diffusable.
-- Le sélecteur « Je suis… » change `currentUserId` pour tester les vues de chaque participant (participants simulés).
+- **Personne ne voit l'app à la place d'un autre** : le sélecteur « Je suis… » a été RETIRÉ (demande du 25/12), ne pas le remettre.
+  `currentUserId` = `deviceUserId`, forcé à l'ouverture (`merge` de `src/data/session.ts`). Les tests seuls changent d'identité.
 - Médias : **déplacer** = auteur seulement ; **copier** le média d'un autre n'est permis que vers un album vu par les mêmes
   personnes ou moins (sinon `needs-author`). De même, **élargir le partage d'un album** qui contient des médias d'autres
   auteurs est refusé (`needs-author`) : seul l'auteur d'un média décide de le montrer à plus de monde. « Groupe » compte
@@ -148,7 +149,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   et « Bloquer » (`session.blockedByUser`, sur le téléphone seulement : messages remplacés par `BlockedMessage`,
   toucher = débloquer ; citation masquée). Âge minimum 16 ans : case « J'ai 16 ans ou plus » avant l'e-mail de
   connexion (aucune date de naissance demandée).
-- Changement d'identité (« Je suis… ») : tout état d'écran lié à une personne (brouillon de message, case de consentement
+- Changement d'identité (connexion à un compte) : tout état d'écran lié à une personne (brouillon de message, case de consentement
   cochée, sélection) doit être remis à zéro — donner `key={me.id}` au composant qui le porte.
 - Retirer quelqu'un du voyage : le créateur seul (on peut toujours partir soi-même) ; `requireRemovalRight` dans
   `src/services/trips.ts`, règle `trip_members_delete` en SQL.
@@ -286,7 +287,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - « Mon compte » : toucher son avatar en haut à droite (`CurrentUserChip` → `AccountMenu`, `src/features/trip/`) ouvre
   tout ce qu'on a donné à l'app : « Mon profil » (`/profile`), « Mes goûts » (ceux du voyage affiché, sinon `/tastes`,
   goûts de la fiche), « Mes papiers » (`/papers`, `PapersScreen` ; sans pays, les autorisations déjà rangées s'affichent
-  aussi), Réglages, puis « Je suis… ». Le menu ne lit que les données de l'identité affichée.
+  aussi), Réglages. Le menu ne lit que les données de l'identité affichée.
 - « Aller à l'aéroport » / « Aller au port » (`src/domain/airportAccess.ts`, `src/data/airports.ts`, `src/services/airportAccess.ts`,
   `src/features/airport/`, carte sur la fiche d'un vol) : heure de départ conseillée, essence, péages, parking, taxi.
   Ce sont des ESTIMATIONS (distance × 1,3, prix moyens) toujours marquées « ≈ » et expliquées derrière un « i » ;
@@ -543,7 +544,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **Compteur discret** : `private.usage_stats()` (totaux seulement : comptes, voyages, groupes, activité ; aucun
   contenu). Lu par la propriétaire dans Supabase > SQL Editor ; fermé à l'app. Pas d'outil de mesure externe.
   Base déjà installée : `supabase/mise-a-jour-2026-12-20.sql` (appliqué en ligne).
-- **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 10 essais ratés par heure → `too-many`),
+- **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 7 après la mise à jour du 26/12, 10 essais ratés par heure → `too-many`),
   lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
   ni d'invitation elle-même. « Annuler le lien » (`cancelInvite`) efface les codes du voyage.
 - **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
@@ -581,6 +582,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Le moteur passe toujours par `sealedRemote` ; ne jamais appeler `supabaseRemote` directement pour des lignes.
   Jamais de repli « en clair en attendant ». Une ligne illisible est ignorée, jamais effacée du téléphone. La clé du
   lien (`#k=`) ne va ni dans un journal, ni dans une adresse affichée, ni dans une demande au serveur.
+- **Nouvelle clé au départ de quelqu'un** (`src/domain/keyBoxes.ts`, `services/sync/tripKeys.ts`) : seul le créateur la
+  change. ÉCRIRE avec `vault.tripKey` (la dernière), LIRE avec `vault.readingKeys` (toutes). On ne change jamais la clé
+  tant qu'un participant n'a pas d'adresse de boîte. SQL : `supabase/mise-a-jour-2026-12-26.sql`, à appliquer avec
+  l'accord de la titulaire ; sans elle, `keyStates`/`keyChain`/`myDevices` renvoient `null` et rien ne change.
+- **Alertes** : `ArrivalsCard` (quelqu'un a rejoint, sans base), `NewDeviceCard` et `DevicesRow` (`my_devices()`, sans adresse IP).
 - **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
 - **Pastille rouge de l'avatar** (`useProfileAlerts`, `AlertDot`) : code de secours à noter, ou e-mail à ajouter une fois un

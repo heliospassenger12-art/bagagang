@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { FlatList, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 
-import { useCurrentUser, useIsImpersonating, useUsersById } from '@/data/hooks';
+import { useCurrentUser, useUsersById } from '@/data/hooks';
 import {
   applyFilter,
   countForFilter,
@@ -15,7 +15,7 @@ import {
 } from '@/domain/memories';
 import type { Album, ID, User } from '@/domain/types';
 import { firstParam } from '@/features/albums/albumModel';
-import { CurrentUserChip, SimulationBanner } from '@/features/trip';
+import { CurrentUserChip } from '@/features/trip';
 import { t, tn, type TKey } from '@/i18n';
 import { Button, EmptyState, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
 
@@ -55,7 +55,7 @@ export function MemoriesScreen() {
       </Screen>
     );
   }
-  // `key` : en changeant d'identité (« Je suis… »), le filtre choisi repart de zéro.
+  // `key` : en changeant d'identité, le filtre choisi repart de zéro.
   if (tripId) {
     return <TripFolderContent key={me.id} me={me} tripId={tripId} initialFilter={isMemoryFilter(filter) ? filter : 'all'} />;
   }
@@ -63,11 +63,10 @@ export function MemoriesScreen() {
 }
 
 function useHeader(me: User, title: string, subtitle?: string) {
-  const impersonating = useIsImpersonating();
   return (
     <ScreenHeader
       title={title}
-      subtitle={subtitle ?? (impersonating ? t('memories.subtitleAs', { name: me.name }) : undefined)}
+      subtitle={subtitle}
       back
       right={<CurrentUserChip />}
     />
@@ -86,7 +85,6 @@ function useContentWidth() {
 
 function FoldersContent({ me }: { me: User }) {
   const { spacing } = useTheme();
-  const impersonating = useIsImpersonating();
   const groups = useMemories(me.id);
   const counts = useMemo(() => countMemories(groups), [groups]);
   const contentWidth = useContentWidth();
@@ -96,14 +94,13 @@ function FoldersContent({ me }: { me: User }) {
   if (groups.length === 0) {
     return (
       <Screen header={header} scroll testID="memories">
-        <SimulationBanner />
         <View style={styles.center}>
           <EmptyState
             icon="heart-outline"
             title={t('memories.empty.noTripTitle')}
-            message={impersonating ? t('memories.empty.noTripMessageAs', { name: me.name }) : t('memories.empty.noTripMessage')}
-            actionLabel={impersonating ? t('memories.empty.backHome') : t('memories.empty.createTrip')}
-            onAction={() => (impersonating ? router.dismissTo('/') : router.push('/trip/new'))}
+            message={t('memories.empty.noTripMessage')}
+            actionLabel={t('memories.empty.createTrip')}
+            onAction={() => router.push('/trip/new')}
             testID="memories-empty-no-trip"
           />
         </View>
@@ -131,10 +128,9 @@ function FoldersContent({ me }: { me: User }) {
         ItemSeparatorComponent={() => <View style={{ height: spacing.xl }} />}
         ListHeaderComponent={
           <View style={{ gap: spacing.md, paddingBottom: spacing.lg }}>
-            <SimulationBanner />
             <View style={{ gap: spacing.xs }}>
               <Text variant="callout" tone="secondary">
-                {impersonating ? t('memories.summary.introAs', { name: me.name }) : t('memories.summary.intro')}
+                {t('memories.summary.intro')}
               </Text>
               <Text variant="footnote" weight="semibold" tone="secondary" testID="memories-summary">
                 {summary}
@@ -189,7 +185,6 @@ interface TripFolderContentProps {
 
 function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps) {
   const { spacing } = useTheme();
-  const impersonating = useIsImpersonating();
   const usersById = useUsersById();
   const contentWidth = useContentWidth();
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -210,13 +205,12 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
   const header = useHeader(
     me,
     group ? t('trip.sections.memoriesTitle') : t('memories.title'),
-    impersonating ? t('memories.subtitleAs', { name: me.name }) : group?.trip.name,
+    group?.trip.name,
   );
 
   if (!group || !counts || !shown) {
     return (
       <Screen header={header} scroll testID="memories">
-        <SimulationBanner />
         <View style={styles.center}>
           <EmptyState
             icon="folder-open-outline"
@@ -241,9 +235,7 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
 
   let empty: ReactNode = null;
   if (emptyForFilter) {
-    const message = impersonating
-      ? t('memories.empty.messageInTripAs', { trip: trip.name, name: me.name })
-      : t('memories.empty.messageInTrip', { trip: trip.name });
+    const message = t('memories.empty.messageInTrip', { trip: trip.name });
     empty = (
       <View style={{ gap: spacing.lg }}>
         {!hasMemories || filter === 'all' ? (
@@ -274,7 +266,6 @@ function TripFolderContent({ me, tripId, initialFilter }: TripFolderContentProps
         contentContainerStyle={[styles.content, { maxWidth: MAX_WIDTH, paddingTop: spacing.xs, paddingBottom: spacing.xxl * 2, gap: spacing.lg }]}
         testID="memories-folder">
         <View style={{ paddingHorizontal: spacing.lg, gap: spacing.md }}>
-          <SimulationBanner />
           <TripFolderHero
             trip={trip}
             finished={group.finished}

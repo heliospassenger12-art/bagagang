@@ -54,7 +54,10 @@ export function setReportSenderForTests(next: Sender | null): void {
 
 /** Voyage chiffré : le texte signalé et la clé de SON fichier (elle n'ouvre rien d'autre). */
 function sealedProof(message: ChatMessage): Pick<ReportDraft, 'text' | 'mediaKey'> {
-  const key = keyFromText(syncState.get().tripKeys[message.tripId]);
+  const { tripKeys, tripOldKeys } = syncState.get();
+  // Clé changée depuis ce message : son fichier est fermé par celle du moment où il a été écrit.
+  const then = [...(tripOldKeys[message.tripId] ?? [])].reverse().find((old) => Date.parse(message.createdAt) < Date.parse(old.until));
+  const key = keyFromText(then?.key ?? tripKeys[message.tripId]);
   if (!key) return {};
   const file = message.mediaFile;
   return { text: message.text, mediaKey: file ? keyToText(fileKey(key, storagePathOf(message.tripId, file))) : null };

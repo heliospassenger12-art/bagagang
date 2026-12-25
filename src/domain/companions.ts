@@ -143,7 +143,7 @@ export function withoutDog(counts: CompanionCounts): boolean {
   return petCount(counts) > 0 && counts.dog === 0;
 }
 
-/** Clé de rangement : par voyage ET par personne (« Je suis… » ne mélange rien). */
+/** Clé de rangement : par voyage ET par personne. */
 export function companionsKey(tripId: ID, userId: ID): string {
   return `${tripId}:${userId}`;
 }

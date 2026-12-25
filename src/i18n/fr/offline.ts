@@ -21,7 +21,6 @@ export const offline = {
       one: '{count} fichier manquant',
       other: '{count} fichiers manquants',
     },
-    viewer: 'Contrôle fait pour {name} : seuls les éléments que {name} voit sont comptés.',
     viewerMe: 'Contrôle fait pour vous : seuls les éléments que vous voyez sont comptés.',
   },
   total: {
@@ -111,7 +110,6 @@ export const offline = {
     scopeMine: 'Mon carnet',
     scopeGroup: 'Carnet du groupe',
     scopeMineHint: 'Avec vos éléments privés. À garder pour vous.',
-    scopeMineHintAs: 'Avec les éléments privés de {name}.',
     scopeGroupHint: 'Seulement ce qui est partagé avec tout le groupe : à envoyer.',
     share: 'Partager ou enregistrer',
     shareA11y: 'Partager le carnet ou l’enregistrer dans Fichiers',

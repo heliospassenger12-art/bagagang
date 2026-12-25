@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { useCurrentUser, useIsImpersonating } from '@/data/hooks';
+import { useCurrentUser } from '@/data/hooks';
 import { fullNameOf } from '@/domain/profile';
 import { session, useSession, type ThemePreference } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
@@ -15,7 +15,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
 import { haptics } from '@/services/haptics';
-import { resetApp, resetToDeviceUser } from '@/services/users';
+import { resetApp } from '@/services/users';
 import { sounds } from '@/services/sounds';
 import {
   Avatar,
@@ -53,7 +53,6 @@ export function SettingsScreen() {
   const soundsOn = useSession((state) => state.sounds !== false);
   const vibrationsOn = useSession((state) => state.vibrations !== false);
   const deviceUserId = useSession((state) => state.deviceUserId);
-  const impersonating = useIsImpersonating();
   const codeToNote = useSyncState((state) => !state.recoveryNoted && Object.keys(state.tripKeys).length > 0);
   const me = useCurrentUser();
   const [busy, setBusy] = useState(false);
@@ -72,16 +71,6 @@ export function SettingsScreen() {
       toast.show(errorMessage(error), { tone: 'danger' });
     } finally {
       setBusy(false);
-    }
-  };
-
-  const backToMe = async () => {
-    try {
-      await resetToDeviceUser();
-      haptics.selection();
-      toast.show(t('trip.identity.backToMeToast'), { icon: 'person-circle-outline' });
-    } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
     }
   };
 
@@ -157,8 +146,8 @@ export function SettingsScreen() {
               testID="settings-profile"
             />
             <Divider inset={56} />
-            {/* `key` : la feuille repart de zéro quand on change d'identité (« Je suis… »). */}
-            <MyPaypalRow key={`paypal-${me.id}`} user={me} asOther={impersonating} />
+            {/* `key` : la feuille repart de zéro quand on change d'identité. */}
+            <MyPaypalRow key={`paypal-${me.id}`} user={me} asOther={false} />
           </Card>
         </>
       ) : null}
@@ -190,17 +179,6 @@ export function SettingsScreen() {
           disabled={busy}
           chevron
           testID="settings-load-demo"
-        />
-        <Divider inset={spacing.lg} />
-        <ListRow
-          title={t('settings.demo.backToMe')}
-          subtitle={
-            impersonating && me ? t('settings.demo.backToMeHint', { name: me.name }) : t('settings.demo.backToMeIdle')
-          }
-          left={<Icon name="person-circle-outline" tone={impersonating ? 'warning' : 'secondary'} />}
-          onPress={() => void backToMe()}
-          disabled={!impersonating}
-          testID="settings-back-to-me"
         />
       </Card>
 

@@ -10,6 +10,6 @@ import { OfflineContent } from './OfflineContent';
 export default function OfflineScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  // `key` : changer d'identité (« Je suis… ») repart d'un contrôle neuf, fait pour cette personne.
+  // `key` : changer d'identité repart d'un contrôle neuf, fait pour cette personne.
   return <OfflineContent key={ctx.me.id} ctx={ctx} />;
 }

@@ -20,7 +20,7 @@ import { PostcardTile } from './PostcardTile';
 export default function PostcardsScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  // `key` : en changeant d'identité (« Je suis… »), le filtre et le menu ouvert repartent de zéro.
+  // `key` : en changeant d'identité, le filtre et le menu ouvert repartent de zéro.
   return <PostcardsContent key={ctx.me.id} ctx={ctx} />;
 }
 

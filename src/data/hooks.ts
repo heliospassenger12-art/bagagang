@@ -14,14 +14,9 @@ export function useUser(id: ID | null | undefined): User | undefined {
   return useRow('users', id);
 }
 
-/** Identité affichée (celle choisie dans « Je suis… »). */
+/** Le propriétaire de l'appareil : on ne voit jamais l'app à la place d'un autre. */
 export function useCurrentUser(): User | undefined {
   return useUser(useCurrentUserId());
-}
-
-/** `true` quand on regarde l'app à la place d'un autre participant (simulation). */
-export function useIsImpersonating(): boolean {
-  return useSession((state) => !!state.currentUserId && state.currentUserId !== state.deviceUserId);
 }
 
 export function useUsersById(): Record<ID, User> {

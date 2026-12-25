@@ -28,6 +28,7 @@ export function JoinTripScreen() {
     typeof params.code === 'string' && params.code ? params.code : (pendingCode ?? ''),
   );
   const [preview, setPreview] = useState<InvitePreview | null>(null);
+  const stranded = useSyncState((state) => state.strandedTripIds);
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const { withName, sheet } = useNameGate(useCurrentUser());
@@ -89,7 +90,7 @@ export function JoinTripScreen() {
   };
 
   // Son propre lien, ou un voyage déjà rejoint : rien à rejoindre.
-  const already = preview !== null && !!db.get('trips', preview.trip_id)?.memberIds.includes(me);
+  const already = preview !== null && !stranded.includes(preview.trip_id) && !!db.get('trips', preview.trip_id)?.memberIds.includes(me);
 
   const openTrip = () => {
     if (!preview) return;

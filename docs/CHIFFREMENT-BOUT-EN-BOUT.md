@@ -45,13 +45,31 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
    refuser une dépense aux parts fausses, c'est donc le téléphone qui le fait.
 8. **Signaler un message** : le texte part avec le signalement, sans la clé du voyage.
 
+## Quand quelqu'un part : une nouvelle clé
+
+Demande `supabase/mise-a-jour-2026-12-26.sql`. Tant qu'elle n'est pas appliquée, l'app marche comme avant.
+
+1. Dès le départ, la base ferme la porte : plus de lecture, liens d'invitation annulés, clé marquée « à changer ».
+2. Le téléphone du **créateur** tire une nouvelle clé à sa prochaine synchronisation. Il l'envoie dans une
+   enveloppe par participant restant (`src/domain/keyBoxes.ts`), fermée deux fois : par la boîte de la
+   personne (X25519, le partant ne peut pas l'ouvrir) et par la clé d'avant (le serveur ne peut pas en fabriquer).
+3. La clé d'avant est gardée, fermée par la nouvelle : l'ancien contenu reste lisible, y compris pour un nouveau venu.
+4. Les autres téléphones suivent tout seuls (`src/services/sync/tripKeys.ts`), même après plusieurs changements.
+
+Limites : le changement attend que le créateur ouvre BagaGang, et que chaque participant l'ait ouvert au moins
+une fois depuis cette version (sinon il se retrouverait dehors). Tant qu'il attend, le
+créateur voit qui relancer. Un téléphone qui n'a pas pu suivre n'envoie plus rien avec l'ancienne clé : il
+demande un nouveau lien. Un partant complice d'un serveur malhonnête pourrait encore tromper un téléphone resté à
+l'ancienne clé, et les anciennes clés restent acceptées en lecture. Quelqu'un qui entre et ressort entre deux
+ouvertures n'est pas signalé (mais son départ change la clé).
+
 ## Limites, à connaître
 
 - « Affiner avec l'IA » et les événements locaux envoient, quand on les demande, la ville, le mois et les
   titres d'envies à notre serveur : ce sont les seules données d'un voyage chiffré qui sortent en clair.
 - Le propriétaire d'une dépense ou d'un billet (qui peut le modifier) reste géré par la base.
 - Ancien voyage en clair : ses participants lisent mes coordonnées en clair, comme avant.
-- Une personne retirée du voyage a gardé la clé : ce sont les règles de la base qui l'empêchent de lire la suite.
+- Une personne partie garde ce qu'elle a déjà vu. La suite est fermée avec une nouvelle clé (voir plus bas).
 - Les éléments privés utilisent la clé du voyage : un participant ne les reçoit pas, mais un serveur
   malhonnête ET un participant complice pourraient les lire.
 - Le serveur pourrait resservir une ancienne version d'une ligne, ou ne rien envoyer.
@@ -72,6 +90,7 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 ## Vérifié
 
 - `src/domain/sealing.test.ts`, `sealedShape.test.ts` : les briques et les contenus refusés.
+- `keyBoxes.test.ts`, `keyRotation.test.ts` : nouvelle clé, retour, deux départs, réponse perdue, faux lien.
 - `engineSealed.test.ts` : tous les tests de synchronisation rejoués avec le chiffrement.
 - `sealedSync.test.ts` : serveur malhonnête, mauvais lien, deuxième téléphone, code perdu.
 - Relecture indépendante par une autre IA (25 décembre) : 1 défaut critique et 6 graves trouvés AVANT toute mise en

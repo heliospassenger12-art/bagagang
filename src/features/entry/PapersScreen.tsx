@@ -14,7 +14,7 @@ export default function PapersScreen() {
   return (
     <Screen scroll header={<ScreenHeader title={t('entry.papers.title')} back={() => goBackOr('/')} />} testID="papers-screen">
       {me ? (
-        // `key` : repart de zéro quand on change d'identité (« Je suis… »).
+        // `key` : repart de zéro quand on change d'identité.
         <View key={me.id} style={{ paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
           <PapersCard rule={null} userId={me.id} />
         </View>

@@ -2,9 +2,8 @@
  * Voyage de démonstration « Week-end à Rome ».
  *
  * Il remplit l'app avec un exemple réaliste pour montrer d'un coup toutes les
- * fonctionnalités, et surtout la différence privé / partagé : en passant de
- * « moi » à « Léa » avec le sélecteur « Je suis… », on ne voit pas les mêmes
- * listes, dépenses, albums ni événements.
+ * fonctionnalités, et surtout la différence privé / partagé : ce que
+ * « Léa » garde pour elle n'apparaît pas.
  *
  * Les lignes sont écrites directement dans la base (sans passer par les
  * services de chaque fonctionnalité) pour pouvoir choisir les auteurs, les

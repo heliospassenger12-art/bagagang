@@ -17,7 +17,7 @@ export function RecoveryRow({ kind }: { kind: 'setting' | 'reminder' | 'locked' 
   const ready = useSyncState((state) => state.keyringLocked || state.recoveryCode !== null);
   const keyringLocked = useSyncState((state) => state.keyringLocked);
   const noted = useSyncState((state) => state.recoveryNoted);
-  const closedTrips = useSyncState((state) => state.lockedTripIds.filter((id) => !state.tripKeys[id]).length);
+  const closedTrips = useSyncState((state) => state.lockedTripIds.filter((id) => !state.tripKeys[id]).length + state.strandedTripIds.length);
   const hasTrip = useSyncState((state) => state.onlineTripIds.some((id) => !!state.tripKeys[id]));
   const [open, setOpen] = useState(false);
 
