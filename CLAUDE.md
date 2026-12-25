@@ -17,6 +17,9 @@ perdre les voyages déjà enregistrés sur le téléphone.
 ## Stack
 
 - **Expo SDK 58** (React Native 0.88, React 19, TypeScript strict), **Expo Router** (routes dans `src/app/`).
+- **Proposition de séjour, agenda** : un créneau proposé se déplace (appui long puis glisser : autre heure par pas de 15 min, à gauche/droite =
+  veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
+  plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
 - **Sons et vibrations** : tout passe par `services/haptics.ts` (vibration + son assorti) et `services/sounds.ts`. Les sons sont
   fabriqués par `scripts/sons/fabriquer.py` (un instrument, un motif « Ba-ga-Gang » décliné ; rien ne vient d'ailleurs), jamais
   ajoutés à la main ; réglages `session.sounds` / `session.vibrations` ; ils suivent le bouton silencieux de l'iPhone.

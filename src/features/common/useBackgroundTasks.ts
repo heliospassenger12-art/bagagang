@@ -26,6 +26,7 @@ import { addNotificationResponseListener, configureNotifications } from '@/servi
 import { sealStoredPapers } from '@/services/paperVault';
 import { syncRemindersForCurrentUser } from '@/services/reminderSync';
 import { startSync, stopSync } from '@/services/sync/engine';
+import { orientation } from '@/services/orientation';
 
 /**
  * Lien de connexion que ce navigateur n'a pas demandé : on montre l'adresse du compte et on demande
@@ -40,6 +41,9 @@ export function useBackgroundTasks(): void {
   const hydrated = useStoresHydrated();
   const currentUserId = useCurrentUserId();
   const deviceUserId = useSession((state) => state.deviceUserId);
+
+  // L'app se lit en portrait ; seuls quelques écrans libèrent le paysage (agenda de la proposition).
+  useEffect(() => orientation.lockPortrait(), []);
 
   // Préparation des notifications + ouverture de l'événement au toucher d'un rappel.
   useEffect(() => {

@@ -3,7 +3,7 @@
  * dayAgenda.test.ts ; les hauteurs sont en points, pour garantir qu'un bloc court reste touchable (44) et que deux
  * blocs qui se touchent À L'ÉCRAN sont mis côte à côte, même si leurs heures ne se croisent pas.
  */
-import { slotInstant } from './places';
+import { slotInstant, slotOf } from './places';
 import type { ISODate, ISODateTime, TimeZone } from './types';
 
 export const AGENDA_START_HOUR = 6;
@@ -75,4 +75,21 @@ export function nowOffset(now: Date, day: ISODate, today: ISODate, tz: TimeZone)
   if (day !== today) return null;
   const at = agendaOffset(now.toISOString(), day, tz);
   return at >= 0 && at <= AGENDA_HEIGHT ? at : null;
+}
+
+/** Pas d'un déplacement à la main sur l'agenda. */
+export const AGENDA_STEP_MINUTES = 15;
+
+/**
+ * Un bloc déplacé à la main : glissé de `deltaPoints` (vers le bas = plus tard, par pas de 15 min) et posé le jour `day`.
+ * Il garde sa durée et reste dans la grille (pas avant 6 h, fini à minuit au plus tard). `deltaPoints` à 0 : mêmes heures.
+ */
+export function moveSpan(span: { startsAt: ISODateTime; endsAt: ISODateTime }, day: ISODate, deltaPoints: number, tz: TimeZone): { startsAt: ISODateTime; endsAt: ISODateTime } {
+  const duration = Date.parse(span.endsAt) - Date.parse(span.startsAt);
+  const steps = Math.round(((deltaPoints / AGENDA_HOUR_HEIGHT) * 60) / AGENDA_STEP_MINUTES);
+  const wanted = slotOf(span.startsAt, tz).minutes + steps * AGENDA_STEP_MINUTES;
+  const latest = Math.max(AGENDA_START_HOUR * 60, AGENDA_END_HOUR * 60 - Math.round(duration / 60_000));
+  const minutes = Math.min(latest, Math.max(AGENDA_START_HOUR * 60, wanted));
+  const startsAt = slotInstant(day, minutes, tz);
+  return { startsAt, endsAt: new Date(Date.parse(startsAt) + duration).toISOString() };
 }

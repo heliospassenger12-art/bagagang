@@ -1,6 +1,6 @@
-import { router } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useSyncState } from '@/data/syncState';
@@ -12,6 +12,7 @@ import type { GeoPoint } from '@/domain/itinerary';
 import { matchingWish, toFixedEvent, type LocalEvent } from '@/domain/localEvents';
 import { profilesForViewer } from '@/domain/interests';
 import { canView, GROUP, PRIVATE } from '@/domain/permissions';
+import { AGENDA_HOUR_HEIGHT, agendaOffset, moveSpan } from '@/domain/dayAgenda';
 import {
   collectDraftWishes,
   draftDays,
@@ -36,6 +37,7 @@ import { TripUnavailable, useNextPrepStep, usePrepReturn } from '@/features/trip
 import { t, tn } from '@/i18n';
 import { AiHelpError, askWishHints } from '@/services/aiHelp';
 import { haptics } from '@/services/haptics';
+import { orientation } from '@/services/orientation';
 import { eventsSearchUrl, findLocalEvents, LocalEventsError, openEventLink } from '@/services/localEvents';
 import { isBackendConfigured } from '@/services/sync/client';
 import { addDraftToPlanning, type DraftPlanItem } from '@/services/program';
@@ -61,7 +63,7 @@ import {
   type IconName,
 } from '@/ui';
 
-import { DayAgenda, type AgendaBlock } from './DayAgenda';
+import { AGENDA_GUTTER, DayAgenda, type AgendaBlock } from './DayAgenda';
 import { LocalEventsSection } from './LocalEventsSection';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
@@ -77,7 +79,19 @@ const WEATHER_ICONS: Record<WeatherKind, IconName> = {
 };
 
 const slotKey = (slot: DraftSlot) => (slot.kind === 'wish' ? slot.wish.key : slot.kind === 'event' ? slot.event.key : slot.meal);
-const slotId = (slot: DraftSlot) => `${slot.startsAt}|${slotKey(slot)}`;
+interface DayRect {
+  day: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+/** La date sous le doigt (avec un peu de marge au-dessus et en dessous), ou `null`. */
+const dayAt = (rects: readonly DayRect[], x: number, y: number) =>
+  rects.find((rect) => x >= rect.x && x <= rect.x + rect.width && y >= rect.y - 8 && y <= rect.y + rect.height + 8)?.day ?? null;
+
+/** Identité d'un créneau. Déplacé à la main, il garde celle d'origine (`oid`) : ses coches le suivent. */
+const slotId = (slot: DraftSlot & { oid?: string }) => slot.oid ?? `${slot.startsAt}|${slotKey(slot)}`;
 const slotTestID = (slot: DraftSlot) => `organize-slot-${slot.kind === 'meal' ? `${slot.day}-${slot.meal}` : slotKey(slot)}`;
 
 /** « Déjeuner », ou « Dîner : Fruits de mer » quand une envie à table remplit le repas. */
@@ -124,7 +138,7 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const focus = useFocusDestination(trip);
   const fromThread = usePrepReturn()?.step === 'program';
   const goNext = useNextPrepStep(ctx, 'program');
-  const { spacing } = useTheme();
+  const { spacing, colors } = useTheme();
   const toast = useToast();
   const { profiles, places, center } = useDiscoverData(ctx);
   // Budget : les repas « à choisir » rappellent le niveau de prix qui tient dans l'enveloppe (repère).
@@ -266,13 +280,48 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     if (!(await openEventLink(url))) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
   };
 
-  const draft = useMemo(
+  const baseDraft = useMemo(
     () =>
       weather
         ? draftProgram({ days, timezone: trip.timezone, events, weather: weather.days, wishes, fixed, tripStart: trip.startDate })
         : null,
     [weather, days, trip.timezone, trip.startDate, events, wishes, fixed],
   );
+
+  // Créneaux déplacés à la main sur l'agenda (appui long puis glisser) : jour et heures choisis, par identité d'origine.
+  const [moves, setMoves] = useState<Map<string, { day: string; startsAt: string; endsAt: string }>>(new Map());
+  const draft = useMemo(() => {
+    if (!baseDraft || moves.size === 0) return baseDraft;
+    const all = baseDraft.days.flatMap((day) => day.slots).map((slot) => {
+      const oid = slotId(slot);
+      const moved = moves.get(oid);
+      return moved ? { ...slot, ...moved, oid } : slot;
+    });
+    return {
+      ...baseDraft,
+      days: baseDraft.days.map((day) => {
+        const slots = all.filter((slot) => slot.day === day.day).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+        // Une case vide recouverte par un créneau déplacé n'est plus proposée.
+        const free = day.free.filter((moment) => !slots.some((slot) => slot.startsAt < moment.endsAt && slot.endsAt > moment.startsAt));
+        return { ...day, slots, free };
+      }),
+    };
+  }, [baseDraft, moves]);
+  // Téléphone tourné (ou écran large) : plusieurs jours côte à côte, quatre au plus à l'écran.
+  useFocusEffect(
+    useCallback(() => {
+      orientation.allowLandscape();
+      return () => orientation.lockPortrait();
+    }, []),
+  );
+  const window = useWindowDimensions();
+  const sideBySide = days.length > 1 && window.width > window.height && window.width >= 560;
+  const columnWidth = Math.max(150, Math.floor((window.width - spacing.lg * 2 - AGENDA_GUTTER) / Math.min(days.length, 4)));
+  const [hoverDay, setHoverDay] = useState<string | null>(null);
+  // Jour dont un créneau est en train d'être glissé : sa colonne passe au-dessus des autres.
+  const [dragDay, setDragDay] = useState<string | null>(null);
+  const dayTabs = useRef(new Map<string, { measureInWindow: (callback: (x: number, y: number, width: number, height: number) => void) => void } | null>());
+  const dayRects = useRef<DayRect[]>([]);
 
   const [unchecked, setUnchecked] = useState<Set<string>>(new Set());
   // Repas « à choisir » (sans lieu ni envie) : PAS cochés d'office, on les coche si on y tient.
@@ -281,6 +330,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
   const [forGroupChoice, setForGroupChoice] = useState<boolean | null>(null);
   const [saving, setSaving] = useState(false);
   const view = useSession((state) => state.organizeView ?? 'agenda');
+  // Téléphone tourné : toujours l'agenda, sans le choix Agenda / Liste (la place manque en hauteur).
+  const asAgenda = view === 'agenda' || sideBySide;
   const [pickedDay, setPickedDay] = useState<string | null>(null);
 
   const isChecked = (slot: DraftSlot) => (isEmptyMeal(slot) ? checkedMeals.has(slotId(slot)) : !unchecked.has(slotId(slot)));
@@ -457,6 +508,48 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
         },
         accessibilityLabel: t('wishes.organizeScreen.slotA11y', { time, title }),
         testID: slotTestID(slot),
+        // Ces fonctions ne lisent les repères (`dayTabs`, `dayRects`) qu'au moment du geste, jamais pendant l'affichage.
+        /* eslint-disable react-hooks/refs */
+        drag:
+          slot.kind === 'event'
+            ? undefined
+            : {
+                timeAt: (dy) => {
+                  const span = moveSpan(slot, day.day, dy, trip.timezone);
+                  return `${formatTime(span.startsAt, trip.timezone)} – ${formatTime(span.endsAt, trip.timezone)}`;
+                },
+                onStart: () => {
+                  setDragDay(day.day);
+                  // Où sont les dates à l'écran, pour pouvoir lâcher le créneau dessus.
+                  dayRects.current = [];
+                  dayTabs.current.forEach((node, tab) => node?.measureInWindow((x, y, width, height) => dayRects.current.push({ day: tab, x, y, width, height })));
+                },
+                onMove: (x, y) => setHoverDay(dayAt(dayRects.current, x, y)),
+                onDrop: ({ dx, dy, x, y }) => {
+                  setHoverDay(null);
+                  setDragDay(null);
+                  const index = days.indexOf(day.day);
+                  const onTab = dayAt(dayRects.current, x, y);
+                  // Lâché sur une date : ce jour-là, aux mêmes heures. Glissé franchement à gauche ou à droite : la veille ou le
+                  // lendemain, aux mêmes heures. Sinon : une autre heure du même jour.
+                  const sideways = Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy);
+                  // Jours côte à côte : on lâche dans la colonne voulue, à l'heure voulue.
+                  const target = sideBySide ? days[index + Math.round(dx / columnWidth)] : (onTab ?? (sideways ? days[index + (dx < 0 ? -1 : 1)] : day.day));
+                  if (!target) {
+                    haptics.warning();
+                    return;
+                  }
+                  const span = moveSpan(slot, target, target === day.day || sideBySide ? dy : 0, trip.timezone);
+                  if (target === day.day && span.startsAt === slot.startsAt) return;
+                  setMoves((current) => new Map(current).set(slotId(slot), { day: target, ...span }));
+                  haptics.success();
+                  if (target !== day.day && !sideBySide) {
+                    setPickedDay(target);
+                    toast.show(t('wishes.organizeScreen.movedTo', { day: formatDayLong(target) }));
+                  }
+                },
+              },
+        /* eslint-enable react-hooks/refs */
         extra:
           slot.kind === 'event'
             ? { label: t('wishes.events.open'), accessibilityLabel: t('wishes.events.openA11y', { title }), onPress: () => void openLink(slot.event.url), testID: `organize-slot-open-${slot.event.key}` }
@@ -467,25 +560,53 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
     });
 
   const shownDay = draft?.days.find((day) => day.day === pickedDay) ?? draft?.days[0];
-  const agenda = shownDay ? (
+  // Heures du matin masquées : les mêmes pour toutes les colonnes (une heure avant le tout premier bloc).
+  const firstTops = (draft?.days ?? []).flatMap((day) => dayRows(day).map((row) => agendaOffset((row.free ?? row.planned ?? row.slot).startsAt, day.day, trip.timezone)));
+  const commonSkip = firstTops.length > 0 ? Math.max(0, Math.floor(Math.max(0, Math.min(...firstTops)) / AGENDA_HOUR_HEIGHT) - 1) : 2;
+  const week = draft ? (
+    <View style={{ gap: spacing.sm }} testID="organize-week">
+      <Text variant="footnote" tone="secondary">
+        {t('wishes.organizeScreen.agendaHint')}
+      </Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ paddingHorizontal: spacing.lg }}>
+        {draft.days.map((day, index) => (
+          <View key={day.day} style={{ width: columnWidth + (index === 0 ? AGENDA_GUTTER : 0), zIndex: dragDay === day.day ? 10 : 0 }} testID={`organize-day-${day.day}`}>
+            <Text variant="subhead" weight="semibold" numberOfLines={1} accessibilityRole="header" style={{ marginLeft: index === 0 ? AGENDA_GUTTER : 4 }}>
+              {capitalize(formatDayShort(day.day))}
+            </Text>
+            <DayAgenda day={day.day} today={today} timezone={trip.timezone} blocks={blocksOf(day)} skip={commonSkip} compact={index > 0} testID={`organize-agenda-${day.day}`} />
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  ) : null;
+  const agenda = sideBySide ? week : shownDay ? (
     <View style={{ gap: spacing.sm }} testID={`organize-day-${shownDay.day}`}>
       {days.length > 1 ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ gap: spacing.sm, paddingHorizontal: spacing.lg }} accessibilityRole="tablist" testID="organize-days">
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.lg }} contentContainerStyle={{ gap: spacing.xs, paddingHorizontal: spacing.lg - 2 }} accessibilityRole="tablist" testID="organize-days">
           {days.map((day) => (
-            <Chip
+            <View
               key={day}
-              label={capitalize(formatDayShort(day))}
-              selected={day === shownDay.day}
-              onPress={() => setPickedDay(day)}
-              accessibilityLabel={formatDayLong(day)}
-              testID={`organize-tab-${day}`}
-            />
+              ref={(node) => {
+                dayTabs.current.set(day, node);
+              }}
+              collapsable={false}
+              style={[styles.dayTab, { borderColor: hoverDay === day ? colors.primary : 'transparent' }]}>
+              <Chip
+                label={capitalize(formatDayShort(day))}
+                selected={day === shownDay.day}
+                onPress={() => setPickedDay(day)}
+                accessibilityLabel={formatDayLong(day)}
+                testID={`organize-tab-${day}`}
+              />
+            </View>
           ))}
         </ScrollView>
       ) : null}
       <DayHeading day={shownDay} sea={seaDays.get(shownDay.day)} />
       <Text variant="footnote" tone="secondary">
         {t('wishes.organizeScreen.agendaHint')}
+        {days.length > 1 ? ` ${t('wishes.organizeScreen.turnHint')}` : ''}
       </Text>
       <DayAgenda day={shownDay.day} today={today} timezone={trip.timezone} blocks={blocksOf(shownDay)} testID="organize-agenda" />
     </View>
@@ -579,12 +700,13 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
                 </View>
               </Card>
             ) : null}
-            {weather && weather.status !== 'ok' ? (
+            {weather && weather.status !== 'ok' && !sideBySide ? (
               <Text variant="footnote" tone="secondary" testID="organize-weather-note">
                 {weather.status === 'unavailable' ? t('wishes.organizeScreen.noWeather') : t('wishes.organizeScreen.offlineWeather')}
               </Text>
             ) : null}
 
+            {sideBySide ? null : (
             <SegmentedControl
               options={[
                 { value: 'agenda', label: t('wishes.organizeScreen.agenda'), icon: 'calendar-outline' },
@@ -595,8 +717,9 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
               accessibilityLabel={t('wishes.organizeScreen.viewA11y')}
               testID="organize-view"
             />
+            )}
 
-            {view === 'agenda' ? agenda : extras}
+            {asAgenda ? agenda : extras}
 
             {draft.clashes.length > 0 ? (
               <Card testID="organize-clashes">
@@ -609,8 +732,8 @@ function OrganizeContent({ ctx }: { ctx: TripContext }) {
             ) : null}
 
             {/* Agenda : la journée d'abord, les coups de main ensuite. Liste : l'affichage d'origine, dans l'ordre. */}
-            {view === 'agenda' ? null : draft.days.map(listDay)}
-            {view === 'agenda' ? extras : null}
+            {asAgenda ? null : draft.days.map(listDay)}
+            {asAgenda ? extras : null}
 
             {draft.leftOver.length > 0 ? (
               <Card testID="organize-leftover">
@@ -831,6 +954,7 @@ function FreeRow({ day, free, timezone, onChoose }: { day: string; free: FreeMom
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  dayTab: { borderWidth: 2, borderRadius: 999, padding: 1 },
   between: { justifyContent: 'space-between' },
   wrap: { flexWrap: 'wrap' },
   flex: { flex: 1 },

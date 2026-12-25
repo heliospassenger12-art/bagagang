@@ -1,4 +1,4 @@
-import { AGENDA_HEIGHT, AGENDA_HOUR_HEIGHT, AGENDA_MIN_HEIGHT, layoutAgenda, nowOffset } from './dayAgenda';
+import { AGENDA_HEIGHT, AGENDA_HOUR_HEIGHT, AGENDA_MIN_HEIGHT, layoutAgenda, moveSpan, nowOffset } from './dayAgenda';
 import { slotInstant } from './places';
 
 const DAY = '2027-05-14';
@@ -42,4 +42,20 @@ it('ligne « maintenant » : aujourd’hui seulement, et dans la grille', () => 
   expect(nowOffset(noon, DAY, DAY, TZ)).toBe(6 * AGENDA_HOUR_HEIGHT);
   expect(nowOffset(noon, DAY, '2027-05-13', TZ)).toBeNull();
   expect(nowOffset(new Date(slotInstant(DAY, 3 * 60, TZ)), DAY, DAY, TZ)).toBeNull();
+});
+
+describe('moveSpan : un bloc déplacé à la main', () => {
+  const visite = item('visite', 9.5, 11.5);
+  const hours = (span: { startsAt: string; endsAt: string }, day = DAY) => [span.startsAt === slotInstant(day, 0, TZ) ? 0 : (Date.parse(span.startsAt) - Date.parse(slotInstant(day, 0, TZ))) / 3_600_000, (Date.parse(span.endsAt) - Date.parse(slotInstant(day, 0, TZ))) / 3_600_000];
+
+  it('glissé vers le bas : plus tard, par pas de 15 min, même durée', () => {
+    expect(hours(moveSpan(visite, DAY, AGENDA_HOUR_HEIGHT * 1.6, TZ))).toEqual([11, 13]);
+  });
+  it('posé un autre jour sans décalage : mêmes heures', () => {
+    expect(hours(moveSpan(visite, '2027-05-15', 0, TZ), '2027-05-15')).toEqual([9.5, 11.5]);
+  });
+  it('reste dans la grille : pas avant 6 h, fini à minuit au plus tard', () => {
+    expect(hours(moveSpan(visite, DAY, -10_000, TZ))).toEqual([6, 8]);
+    expect(hours(moveSpan(visite, DAY, 10_000, TZ))).toEqual([22, 24]);
+  });
 });
