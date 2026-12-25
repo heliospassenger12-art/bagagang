@@ -140,8 +140,10 @@ function merge(online: Keyring): Keyring {
 /** Trousseau en ligne illisible ici (code changé ailleurs, nouveau téléphone) : il faut le code de secours. */
 function lockKeyring(me: ID): void {
   const user = db.get('users', me);
-  // Nouveau téléphone (pas encore de clé) : rien à comparer, ce qui y est écrit passe devant.
-  const known = user && syncState.get().selfKey;
+  // Nouveau téléphone (pas encore de clé), ou fiche changée ici et pas encore partie : rien à comparer, ce qui
+  // est écrit sur ce téléphone passe devant.
+  const waiting = syncState.get().outbox.some((entry) => entry.table === 'users' && entry.id === me);
+  const known = user && syncState.get().selfKey && !waiting;
   syncState.set({
     keyringLocked: true,
     contactsWhenLocked: known

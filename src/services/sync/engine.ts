@@ -333,6 +333,16 @@ function noteLocalFailure(key: string): number {
   return count;
 }
 
+/** Remet la devise du serveur. `false` : rien à corriger (le refus est alors définitif). */
+async function restoreCurrency(remote: Remote, tripId: ID): Promise<boolean> {
+  const [raw] = await remote.selectWhere('trips', 'id', [tripId]).catch(() => []);
+  const local = db.get('trips', tripId);
+  if (!raw || !local || raw.base_currency === local.baseCurrency) return false;
+  const row: Trip = { ...local, baseCurrency: raw.base_currency as Trip['baseCurrency'] };
+  db.applyRemote({ table: 'trips', op: 'upsert', id: tripId, row, at: local.updatedAt }, { serverWins: true });
+  return true;
+}
+
 /** Envoie la file d'attente. Renvoie `false` si le serveur ne répond pas (on réessaiera). */
 async function push(remote: Remote): Promise<boolean> {
   let resend = false;
@@ -352,6 +362,11 @@ async function push(remote: Remote): Promise<boolean> {
       if (!giveUp && remoteErrorAction(failure) === 'retry') {
         syncState.set({ lastError: describe(error) });
         return false;
+      }
+      // Devise figée (une dépense existe) : on reprend celle du voyage, et les autres changements repartent.
+      if (failure && entry.table === 'trips' && /currency-locked/.test(failure.message) && (await restoreCurrency(remote, entry.id))) {
+        resend = true;
+        continue;
       }
       // Refusé par les règles de la base : ce changement ne passera jamais, on le retire.
       console.warn('[sync] changement refusé', entry, error);
@@ -572,14 +587,15 @@ async function adoptMyself(remote: Remote, me: ID): Promise<void> {
       db.applyRemote({ table: 'users', op: 'upsert', id: me, row: { ...local, ...found }, at: local.updatedAt }, { serverWins: true });
     }
   }
-  const mine = db.list('profiles', (row) => row.userId === me);
-  if (mine.length === 0) {
-    const [profile] = await remote.selectWhere('profiles', 'user_id', [me]);
-    if (profile) adoptProfile(fromRemoteRow('profiles', profile));
-  }
+  // Fiche privée : la plus récente des deux (celle d'ici n'est peut-être qu'une vieille copie, ou une copie vide).
+  const [online] = await remote.selectWhere('profiles', 'user_id', [me]);
+  const [mine] = db.list('profiles', (row) => row.userId === me);
+  const server = online ? fromRemoteRow('profiles', online) : null;
+  if (server && !(mine && mine.updatedAt > server.updatedAt)) adoptProfile(server);
   syncState.set({ selfPending: false, selfFirst: false, contactsWhenLocked: null });
   noteChange({ table: 'users', id: me, op: 'upsert' });
-  mine.forEach((row) => noteChange({ table: 'profiles', id: row.id, op: 'upsert' }));
+  // Renvoyée même inchangée : une fiche d'avant le chiffrement est ainsi remplacée par sa version chiffrée.
+  db.list('profiles', (row) => row.userId === me).forEach((row) => noteChange({ table: 'profiles', id: row.id, op: 'upsert' }));
 }
 
 /** Voyages chiffrés dont la clé vient d'arriver : on les relit en entier AVANT d'y envoyer quoi que ce soit. */
@@ -604,6 +620,8 @@ function hideUnreadableTrips(): void {
   for (const tripId of onlineTripIds) {
     if (tripKeys[tripId] || openedTripIds.includes(tripId) || !isTripSealed(tripId)) continue;
     removeTripLocally(tripId);
+    // Une suppression en attente ne dit pas de quel voyage elle vient : dans le doute, elle n'a pas lieu.
+    syncState.set({ outbox: syncState.get().outbox.filter((entry) => entry.op !== 'delete') });
     vault.onLocked('trips', tripId);
   }
 }

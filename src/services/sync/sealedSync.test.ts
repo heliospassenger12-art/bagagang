@@ -8,7 +8,7 @@ import { syncState, type SyncState } from '@/data/syncState';
 import { keyFromText, openCard, openKeyring, sealContext, sealJson } from '@/domain/sealing';
 import { fromRemoteRow, type RemoteRow } from '@/domain/sync';
 import { makeExpense, makeMessage, makeTrip } from '@/domain/testing';
-import type { ID, User } from '@/domain/types';
+import type { ID, User, UserProfile } from '@/domain/types';
 import { linkAccount } from '@/services/account';
 import type { ServiceErrorCode } from '@/services/errors';
 import { reportMessage, setReportSenderForTests } from '@/services/moderation';
@@ -34,6 +34,7 @@ const ALICE = 'a1111111-1111-4111-8111-111111111111';
 const BRUNO = 'b2222222-2222-4222-8222-222222222222';
 const TRIP = 'd4444444-4444-4444-8444-444444444444';
 const OTHER = 'd5555555-5555-4555-8555-555555555555';
+const PROFILE = 'f1000000-0000-4000-8000-000000000001';
 const DINNER = 'e1000000-0000-4000-8000-000000000001';
 const TAXI = 'e2000000-0000-4000-8000-000000000002';
 
@@ -677,16 +678,20 @@ describe('relecture indépendante', () => {
     expect(server.tables.users.get(ALICE)?.phone).toBe(CONTACT.phone);
   });
 
-  it('devise : un vieux changement hors ligne est refusé, le voyage reste lisible', async () => {
+  it('devise : un changement trop tardif est défait, le reste du changement passe, le voyage reste lisible', async () => {
     await aliceShares();
+    const code = syncState.get().recoveryCode as string;
+    // Voyage écrit il y a longtemps : il ne sera pas relu tout seul.
+    syncState.set({ cursors: { ...syncState.get().cursors, trips: '2099-01-01T00:00:00.000Z' } });
     db.update('trips', TRIP, { baseCurrency: 'USD', name: 'Lisbonne bis' });
     await settle();
-    expect(syncState.get().outbox).toEqual([]);
-    const code = syncState.get().recoveryCode as string;
+    await settle();
+    expect(syncState.get()).toMatchObject({ outbox: [], rejectedCount: 0 });
+    expect(db.get('trips', TRIP)).toMatchObject({ name: 'Lisbonne bis', baseCurrency: 'EUR' });
     await newPhone(ALICE, 'Alice');
     await enterRecoveryCode(code);
     await settle();
-    expect(db.get('trips', TRIP)).toMatchObject({ name: 'Lisbonne', baseCurrency: 'EUR' });
+    expect(db.get('trips', TRIP)).toMatchObject({ name: 'Lisbonne bis', baseCurrency: 'EUR' });
   });
 
   it('connexion coupée en rejoignant : un changement fait entre-temps attend, puis part', async () => {
@@ -710,5 +715,78 @@ describe('relecture indépendante', () => {
     await settle();
     expect(db.get('expenses', DINNER)).toMatchObject({ title: 'Dîner', note: 'à garder' });
     expect(server.tables.expenses.get(DINNER)?.sealed).not.toBe(sealed);
+  });
+
+  /** Alice a une fiche privée (goûts) et deux téléphones ; on est sur le second. Renvoie le premier. */
+  const twoPhones = async () => {
+    await aliceShares();
+    const at = '2026-12-16T10:00:00.000Z';
+    db.insert('profiles', { id: PROFILE, createdAt: at, updatedAt: at, userId: ALICE, currency: null, themes: ['food'] } as unknown as UserProfile);
+    await settle();
+    const first = snapshot();
+    await newPhone(ALICE, 'Alice');
+    await enterRecoveryCode(first.sync.recoveryCode as string);
+    await settle();
+    expect(db.list('profiles')[0]?.themes).toEqual(['food']);
+    return first;
+  };
+
+  it('goûts changés ailleurs : un téléphone qui se rouvre ne remet pas les anciens', async () => {
+    const first = await twoPhones();
+    await newCode();
+    db.update('profiles', PROFILE, { themes: ['nature', 'art'] });
+    await settle();
+    const second = snapshot();
+    await use(first);
+    await settle();
+    expect(syncState.get().keyringLocked).toBe(true);
+    await enterRecoveryCode(second.sync.recoveryCode as string);
+    await settle();
+    expect(db.list('profiles')[0]?.themes).toEqual(['nature', 'art']);
+    await use(second);
+    await settle();
+    expect(db.list('profiles')[0]?.themes).toEqual(['nature', 'art']);
+  });
+
+  it('numéro changé juste avant de découvrir que le code a changé : gardé', async () => {
+    const first = await twoPhones();
+    await newCode();
+    await settle();
+    const latest = syncState.get().recoveryCode as string;
+    await use(first);
+    db.update('users', ALICE, { phone: '+33644444444' });
+    await settle();
+    expect(syncState.get().keyringLocked).toBe(true);
+    await enterRecoveryCode(latest);
+    await settle();
+    expect(db.get('users', ALICE)?.phone).toBe('+33644444444');
+    expect(cardOf(ALICE)?.phone).toBe('+33644444444');
+  });
+
+  it('navigateur passé par l’ancienne version : ses copies vides n’effacent ni ma fiche, ni mes coordonnées', async () => {
+    const first = await twoPhones();
+    await newPhone(ALICE, 'Alice');
+    // L'ancienne version rangeait la ligne chiffrée telle quelle, colonne `sealed` comprise.
+    const profile = fromRemoteRow('profiles', server.tables.profiles.get(PROFILE) as RemoteRow);
+    const user = db.get('users', ALICE) as User;
+    const at = profile.updatedAt;
+    db.applyRemote({ table: 'profiles', op: 'upsert', id: PROFILE, row: { ...profile, sealed: 'bg2:x' } as UserProfile, at }, { serverWins: true });
+    db.applyRemote({ table: 'users', op: 'upsert', id: ALICE, row: { ...user, sealed: null } as User, at }, { serverWins: true });
+    db.update('users', ALICE, { color: '#000000' });
+    await settle();
+    expect(server.tables.users.get(ALICE)?.sealed).toBeTruthy();
+    await enterRecoveryCode(first.sync.recoveryCode as string);
+    await settle();
+    expect(db.list('profiles')[0]?.themes).toEqual(['food']);
+    expect(db.get('users', ALICE)?.phone).toBe(CONTACT.phone);
+  });
+
+  it('suppression en attente dans une copie vide : le vrai contenu n’est pas supprimé', async () => {
+    await aliceShares();
+    await newPhone(ALICE, 'Alice');
+    syncState.set({ onlineTripIds: [TRIP], outbox: [{ table: 'expenses', id: DINNER, op: 'delete', seq: 1 }] });
+    await settle();
+    expect(server.tables.expenses.has(DINNER)).toBe(true);
+    expect(syncState.get().outbox).toEqual([]);
   });
 });

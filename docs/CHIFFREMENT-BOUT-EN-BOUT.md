@@ -75,7 +75,11 @@ participants ont la clé. L'hébergeur (Supabase) et la titulaire du projet ne v
 - `engineSealed.test.ts` : tous les tests de synchronisation rejoués avec le chiffrement.
 - `sealedSync.test.ts` : serveur malhonnête, mauvais lien, deuxième téléphone, code perdu.
 - Relecture indépendante par une autre IA (25 décembre) : 1 défaut critique et 6 graves trouvés AVANT toute mise en
-  service, corrigés, chacun avec son test. Une deuxième relecture des corrections en a trouvé 8 autres (2 graves), corrigés aussi. Cela ne remplace pas un audit humain.
+  service, corrigés, chacun avec son test. Une deuxième relecture des corrections en a trouvé 8 autres (2 graves), corrigés aussi. Une troisième,
+  sur le passage de l'ancienne à la nouvelle version, en a trouvé 4 de plus, corrigés.
+- Ordre de mise en service : le nouveau site D'ABORD (fait), la base ENSUITE. Un onglet resté ouvert sur l'ancienne
+  version ne lit pas un voyage chiffré, peut encore y supprimer un élément partagé et y déposer une photo NON chiffrée :
+  chacun recharge la page avant de rejoindre un voyage chiffré. Cela ne remplace pas un audit humain.
 - `supabase/tests/securite/07` et `08` : la base, sur une copie locale.
 - Deux navigateurs contre une base locale : inviter, rejoindre, rouvrir avec le code ; ni le nom du
   voyage, ni la clé, ni le code de secours n'apparaissent dans les demandes envoyées.

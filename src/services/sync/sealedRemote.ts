@@ -206,7 +206,8 @@ export function sealedRemote(base: Remote, vault: Vault): Remote {
     async downloadFile(storagePath, relativePath) {
       const tripId = storagePath.split('/')[0] as ID;
       if (vault.isSealedTrip(tripId) && !vault.tripKey(tripId)) throw new RemoteFailure('clé du voyage absente', null, 422);
-      return base.downloadFile(storagePath, relativePath, keyOfFile(storagePath));
+      const key = vault.tripKey(tripId);
+      return base.downloadFile(storagePath, relativePath, key ? fileKey(key, storagePath) : null);
     },
   };
 }

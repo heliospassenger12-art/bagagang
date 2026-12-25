@@ -203,7 +203,8 @@ export function toRemoteRow<K extends SyncedTable>(table: K, row: Tables[K]): Re
   const skip: readonly string[] = LOCAL_ONLY_FIELDS[table] ?? [];
   const out: RemoteRow = {};
   for (const [key, value] of Object.entries(row)) {
-    if (skip.includes(key)) continue;
+    // `sealed` : gardé par erreur par une ancienne version de l'app. Seul le chiffrement (`sealedRemote`) l'ajoute.
+    if (skip.includes(key) || key === 'sealed') continue;
     out[camelToSnake(key)] = value === undefined ? null : value;
   }
   if (table === 'trips' && out.mobility == null) out.mobility = 'ideas';
