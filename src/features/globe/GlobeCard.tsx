@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
@@ -8,7 +8,7 @@ import { kindLabel } from '@/features/discover/discoverDisplay';
 import { EscaleStars } from '@/features/discover/EscaleStars';
 import { PlaceThumb } from '@/features/discover/PlaceThumb';
 import { t, tn } from '@/i18n';
-import { Button, Chip, Icon, IconButton, Text, useTheme } from '@/ui';
+import { Button, Chip, Icon, IconButton, RemoteImage, Text, useTheme } from '@/ui';
 
 import { cityOfPlace, familyCounts, FILTER_ICONS, type GlobeFilter, type GlobeMarker } from './globeData';
 
@@ -105,7 +105,7 @@ export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces
             {/* L'icône reste dessous : elle se voit si la photo n'arrive pas. */}
             <Icon name="heart" size={24} color={colors.primary} />
             {idea.photo ? (
-              <Image source={{ uri: idea.photo.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+              <RemoteImage source={{ uri: idea.photo.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
             ) : null}
           </View>
           <View style={styles.flex}>

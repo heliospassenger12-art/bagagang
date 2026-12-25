@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { Image, Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { appleMapsPlaceUrl, googleMapsPlaceUrl } from '@/domain/itinerary';
 import { photoCredit } from '@/domain/placePhotos';
-import { WORLD_SCOPE, type TopKind, type TopPlace } from '@/domain/tops';
-import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
+import { WORLD_SCOPE, type TopPlace } from '@/domain/tops';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
 import { openMapLink } from '@/services/places';
-import { Button, Sheet, Text, useTheme, useToast } from '@/ui';
+import { Button, Sheet, RemoteImage, Text, useTheme, useToast } from '@/ui';
 
 import { placeWhere } from './topNames';
 
 export interface TopPlaceSheetProps {
   place: TopPlace | null;
-  kind: TopKind;
+  /** Ce que l'app ne sait pas de ce genre de lieu. */
+  warning: string;
   visible: boolean;
   onClose: () => void;
   onClosed: () => void;
@@ -22,13 +22,10 @@ export interface TopPlaceSheetProps {
 }
 
 /** Un lieu d'un top : sa photo (créditée), la carte, l'article, et « Créer un voyage ici ». */
-export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreateTrip }: TopPlaceSheetProps) {
+export function TopPlaceSheet({ place, warning, visible, onClose, onClosed, onCreateTrip }: TopPlaceSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
-  // Photo demandée seulement quand la feuille s'ouvre : la liste n'en charge aucune.
-  const photo = usePlacePhoto(
-    place && visible && place.hasPhoto ? { id: `top-${place.id}`, source: 'catalog', wikidata: place.id } : null,
-  );
+  const photo = place?.photo ?? null;
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const openMap = async () => {
@@ -47,7 +44,7 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
           <Text tone="secondary">{placeWhere(place, WORLD_SCOPE)}</Text>
           {photo && failedUrl !== photo.url ? (
             <View style={{ gap: spacing.xs }}>
-              <Image
+              <RemoteImage
                 source={{ uri: photo.url }}
                 style={[styles.photo, { borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
                 resizeMode="cover"
@@ -75,11 +72,9 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
               testID="top-article"
             />
           ) : null}
-          {kind !== 'park' ? (
-            <Text variant="footnote" tone="secondary">
-              {t(kind === 'beach' ? 'tops.infoMissing' : 'tops.infoHike')}
-            </Text>
-          ) : null}
+          <Text variant="footnote" tone="secondary">
+            {warning}
+          </Text>
         </View>
       ) : null}
     </Sheet>

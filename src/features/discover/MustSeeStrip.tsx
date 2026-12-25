@@ -1,13 +1,13 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Image, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
 import { rankPlaces, type RankedPlace } from '@/domain/places';
 import { kindFits, tripStyle } from '@/domain/themeGroups';
 import { t } from '@/i18n';
 import { knownPlacePhoto } from '@/services/placePhotos';
-import { Button, PressableScale, Text, elevation, useTheme } from '@/ui';
+import { Button, PressableScale, RemoteImage, Text, elevation, useTheme } from '@/ui';
 
 import { discoverPath, kindLabel, placePath } from './discoverDisplay';
 import { useDiscoverData } from './useDiscoverData';
@@ -78,7 +78,7 @@ function MustSeePhoto({ entry }: { entry: RankedPlace }) {
   return (
     <View style={[styles.photo, { backgroundColor: colors.primarySoft, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg }]}>
       {photo && !failed ? (
-        <Image source={{ uri: photo.url }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
+        <RemoteImage source={{ uri: photo.url }} style={StyleSheet.absoluteFill} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
       ) : null}
       {photo?.illustration && !failed ? (
         <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>

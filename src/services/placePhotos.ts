@@ -13,10 +13,12 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { CATALOG_PHOTOS } from '@/data/catalog/photoCredits';
 import { PLACE_PHOTOS } from '@/data/placePhotos';
 import { debouncedStorage } from '@/data/storage';
 import {
   commonsInfoUrl,
+  decodeCommonsPhoto,
   imageFileFromWikidata,
   photoFromCommons,
   sanitizePlacePhoto,
@@ -54,10 +56,17 @@ export type PhotoFetcher = (url: string, init: { signal?: AbortSignal; headers?:
   json: () => Promise<unknown>;
 }>;
 
-/** Photo d'un lieu du catalogue (déjà vérifiée), sinon `null`. */
-export function catalogPhoto(placeId: string): PlacePhoto | null {
-  const photo = PLACE_PHOTOS[placeId];
-  return photo ? sanitizePlacePhoto(photo) : null;
+const decodedPhotos = new Map<string, PlacePhoto | null>();
+
+/** Photo déjà relevée (lieu du catalogue, « event-… », « ski-Q… »), sinon `null`. Rien n'est demandé au réseau. */
+export function catalogPhoto(id: string): PlacePhoto | null {
+  const known = decodedPhotos.get(id);
+  if (known !== undefined) return known;
+  const checked = PLACE_PHOTOS[id];
+  const credited = CATALOG_PHOTOS[id];
+  const photo = checked ? sanitizePlacePhoto(checked) : credited ? decodeCommonsPhoto(credited) : null;
+  decodedPhotos.set(id, photo);
+  return photo;
 }
 
 /** Ce que le téléphone sait déjà pour un lieu, sans réseau (`undefined` : jamais demandé). */

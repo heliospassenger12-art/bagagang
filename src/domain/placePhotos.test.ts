@@ -1,4 +1,6 @@
 import {
+  decodeCommonsPhoto,
+  thumbUrl,
   commonsFileOf,
   commonsInfoUrl,
   normalizeImageUrl,
@@ -102,5 +104,20 @@ describe('photos des lieux (Wikimedia Commons)', () => {
     expect(photoFromCommons(json)).toMatchObject({ author: 'Jean Dupont', license: 'CC BY-SA 4.0', width: 640 });
     expect(photoFromCommons({ query: { pages: { '-1': { missing: '' } } } })).toBeNull();
     expect(photoFromCommons('nimporte quoi')).toBeNull();
+  });
+});
+
+describe('photos relevées à l’avance', () => {
+  it('recompose l’adresse, la page et la vignette', () => {
+    const photo = decodeCommonsPhoto(['Fête d’été (Nice).jpg', 'a1', 'Jean', 'CC BY-SA 4.0', 960, 640]);
+    const name = 'F%C3%AAte_d%E2%80%99%C3%A9t%C3%A9_(Nice).jpg';
+    expect(photo?.url).toBe(`https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/${name}/960px-${name}`);
+    expect(photo?.pageUrl).toBe(`https://commons.wikimedia.org/wiki/File:${name}`);
+    expect(photo && thumbUrl(photo)).toBe(`https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/${name}/250px-${name}`);
+  });
+
+  it('refuse une photo sans auteur ou sans licence libre', () => {
+    expect(decodeCommonsPhoto(['A.jpg', 'a1', '', 'CC BY 4.0', 960, 640])).toBeNull();
+    expect(decodeCommonsPhoto(['A.jpg', 'a1', 'Jean', 'Tous droits réservés', 960, 640])).toBeNull();
   });
 });

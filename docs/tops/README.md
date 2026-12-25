@@ -1,15 +1,22 @@
 # Les tops
 
-Écran `/tops` : plages, randonnées, parcs. Les lieux les plus connus, 100 au plus, par région, pays, continent et monde.
+Écran `/tops` : 32 catégories en tuiles photo ; dans chacune, les lieux les plus connus, 100 au plus, par région, pays, continent et monde.
 
 - **Classement** : nombre de Wikipédia qui ont un article sur le lieu, sans celles des robots (cebuano, suédois…).
   Ni note, ni avis. À égalité : photo, puis nom.
-- **`monde.py`** (query.wikidata.org, environ 5 min) : toutes les plages, randonnées et parcs du monde qui ont un vrai
-  article, avec pays, région (plus grande division à code ISO 3166-2), point et photo → `releves/monde.json`.
+- **`monde.py`** (query.wikidata.org, environ 45 min) : les lieux du monde de chaque genre qui ont un vrai article, avec
+  pays, région (plus grande division à code ISO 3166-2), point et photo → `$MONDE_CACHE/monde.json` (trop lourd pour le
+  dépôt ; chaque réponse est gardée dans ce dossier, donc on peut relancer). Les genres très fournis (montagnes, îles, villes…) ne sont lus
+  qu'à partir d'un seuil de notoriété (`GENRES`) : une petite région peut donc en avoir peu.
+- **Beaux villages** : membres d'une association de « plus beaux villages ». **Patrimoine mondial** : protection notée
+  sur la fiche. **Villes d'eaux de l'UNESCO** : les 11 villes de `docs/spas/README.md`, ni plus ni moins.
+- **`photos.py`** (Wikipédia et Commons, environ 30 min) : pour chaque lieu gardé, la photo de sa fiche, sinon l'image
+  libre en tête de son article, avec auteur et licence. Sans auteur ou sans licence libre : pas de photo, une icône.
+- **Ordre** : `monde.py`, `gen.py`, `photos.py`, `gen.py`, avec la même variable `MONDE_CACHE`.
 - **`relever.py <genre> <pays>`** : relevé complet d'un pays, même sans article. Fait pour les plages de France.
 - **`regions_fr.py`** : région des randonnées de France quand la fiche ne la dit pas, lue dans les catégories de l'article
   français (une longue randonnée peut donc manquer dans une des régions qu'elle traverse).
-- **`gen.py`** (sans réseau) : écrit `src/data/catalog/tops.ts` et affiche ce qui est gardé ou écarté, avec la raison.
+- **`gen.py`** (sans réseau) : écrit `src/data/catalog/tops/` (un fichier par genre, lu seulement à son ouverture) et affiche ce qui est gardé ou écarté, avec la raison.
 - **Top d'Europe** : les 100 plages et les 100 randonnées validées à la main (`liste.json` et leurs échanges, `ECHANGES`
   et `ECHANGES_RANDO`). Partout ailleurs, l'ordre de notoriété. Les montagnes, lacs et gorges de la liste des randonnées
   (`picked` = 2) restent hors du top du monde : ce genre de lieu n'a pas été relevé sur les autres continents.

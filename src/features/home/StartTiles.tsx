@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { StartArt } from '@/features/start/StartArt';
 import { START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
-import { PressableScale, Text, useTheme } from '@/ui';
+import { PressableScale, RemoteImage, Text, useTheme } from '@/ui';
 
 const PICTURE = 116;
 
@@ -27,7 +27,7 @@ export function StartTiles() {
         testID="open-inspiration">
         {/* Illustration embarquée dessous : sans réseau, la tuile n'est jamais vide. */}
         <StartArt art="ideas" height={PICTURE} />
-        {cover ? <Image source={{ uri: cover.url }} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
+        {cover ? <RemoteImage source={{ uri: cover.url }} style={styles.image} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
       </Tile>
     </View>
   );

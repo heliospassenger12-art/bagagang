@@ -16,7 +16,7 @@ import { addMaybe, addWish, removeMaybe, removeWish, skipPlace, unskipPlace } fr
 import { useEventTastes } from '@/services/eventTastes';
 import { haptics } from '@/services/haptics';
 import { knownPlacePhoto, loadPlacePhoto } from '@/services/placePhotos';
-import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
+import { Button, Card, EmptyState, Icon, InfoButton, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 
 import { durationLabel, joinNames, KIND_ICONS, kindLabel, placePath, priceLabel, programPath, themesPath } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
@@ -360,7 +360,7 @@ function SwipeContent({ ctx }: { ctx: TripContext }) {
         ]}
         testID={`swipe-card-${place.id}`}>
         {photo ? (
-          <Image
+          <RemoteImage
             source={{ uri: photo.url }}
             style={StyleSheet.absoluteFill}
             resizeMode="cover"

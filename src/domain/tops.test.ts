@@ -1,9 +1,13 @@
-import { TOP_ATLAS, TOP_BEACHES, TOP_HIKES, TOP_PARKS } from '@/data/catalog/tops';
+import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
+import { TOP_COVERS } from '@/data/catalog/tops/covers';
 
+import { decodeCommonsPhoto } from './placePhotos';
 import {
   CONTINENTS,
   decodeTop,
   EUROPE_SCOPE,
+  isTopKind,
+  TOP_KINDS,
   TOP_MAX,
   topChoices,
   topDestination,
@@ -11,6 +15,8 @@ import {
   widenScope,
   WORLD_SCOPE,
   type TopAtlas,
+  type TopKind,
+  type TopPlace,
   type TopRow,
   type TopScope,
 } from './tops';
@@ -19,8 +25,9 @@ const atlas: TopAtlas = {
   countries: { FR: ['France', 'EU'], ES: ['Espagne', 'EU'], JP: ['Japon', 'AS'] },
   regions: { 'FR:Guadeloupe': 'NA' },
 };
+const PHOTO = ['Une plage.jpg', 'ab', 'Jean', 'CC BY 4.0', 960, 640] as const;
 const row = (id: string, name: string, where: string, fame: number, photo: 0 | 1 = 0, picked: 0 | 1 | 2 = 0): TopRow =>
-  [id, name, '', where, 1, 2, fame, photo, '', picked];
+  [id, name, '', where, 1, 2, fame, photo ? PHOTO : 0, '', picked];
 const decode = (rows: readonly TopRow[]) => rows.map((r) => decodeTop(r, atlas));
 const ids = (list: readonly { id: string }[]) => list.map((p) => p.id);
 const country = (code: string, region: string | null = null): TopScope => ({ continent: 'EU', country: code, region });
@@ -91,39 +98,67 @@ describe('tops', () => {
   });
 });
 
+/** Jest ne connaît pas `import()` : on lit les mêmes fichiers directement (`load.ts` est couvert par TypeScript, un genre oublié ne compile pas). */
+const rowsOf = (kind: TopKind) => (jest.requireActual(`../data/catalog/tops/rows/${kind}`) as { ROWS: readonly TopRow[] }).ROWS;
+
 describe('données des tops', () => {
-  const all = (rows: readonly TopRow[]) => rows.map((r) => decodeTop(r, TOP_ATLAS));
-  const beaches = all(TOP_BEACHES);
-  const hikes = all(TOP_HIKES);
-  const parks = all(TOP_PARKS);
+  const lists = {} as Record<TopKind, TopPlace[]>;
+  beforeAll(() => {
+    for (const kind of TOP_KINDS) lists[kind] = rowsOf(kind).map((r) => decodeTop(r, TOP_ATLAS));
+  });
+
+  it('reconnaît les genres de l’adresse', () => {
+    expect(isTopKind('castle')).toBe(true);
+    expect(isTopKind('toString')).toBe(false);
+    expect(new Set(TOP_KINDS).size).toBe(TOP_KINDS.length);
+  });
 
   it('garde les 100 plages validées pour l’Europe', () => {
-    expect(beaches.filter((p) => p.picked)).toHaveLength(100);
-    expect(topOf(beaches, EUROPE_SCOPE)).toHaveLength(100);
+    expect(lists.beach.filter((p) => p.picked)).toHaveLength(100);
+    expect(topOf(lists.beach, EUROPE_SCOPE)).toHaveLength(100);
   });
 
   it('garde les 100 randonnées validées pour l’Europe, avec leurs 4 échanges', () => {
-    const names = topOf(hikes, EUROPE_SCOPE).map((p) => p.name);
+    const names = topOf(lists.hike, EUROPE_SCOPE).map((p) => p.name);
     expect(names).toHaveLength(100);
-    expect(hikes.filter((p) => p.picked)).toHaveLength(100);
+    expect(lists.hike.filter((p) => p.picked)).toHaveLength(100);
     expect(names.filter((n) => /^(GR 34|Sentier Blanc-Martel|Sentiero Azzurro|Chemin de Stevenson)/.test(n))).toHaveLength(4);
     expect(names.filter((n) => /^(Hoverla|Sentier européen E[45]|Nordkalottleden)/.test(n))).toEqual([]);
   });
 
   it('propose des plages dans plusieurs régions de France', () => {
-    expect(topChoices(beaches, country('FR')).map((r) => r.value)).toEqual(expect.arrayContaining(['Bretagne', 'Corse', 'Normandie']));
+    expect(topChoices(lists.beach, country('FR')).map((r) => r.value)).toEqual(expect.arrayContaining(['Bretagne', 'Corse', 'Normandie']));
   });
 
-  it.each([['plages', beaches], ['randonnées', hikes], ['parcs', parks]])('%s : un top du monde, tous les continents, données saines', (_name, list) => {
-    expect(topOf(list, WORLD_SCOPE)).toHaveLength(TOP_MAX);
-    expect(topChoices(list, WORLD_SCOPE).map((c) => c.value).sort()).toEqual([...CONTINENTS].sort());
+  it('garde les 11 villes d’eaux classées ensemble par l’UNESCO, et elles seules', () => {
+    expect(lists.spatown).toHaveLength(11);
+    expect(lists.spatown.map((p) => p.name)).toEqual(expect.arrayContaining(['Vichy', 'Spa', 'Bath', 'Baden-Baden']));
+  });
+
+  it.each([...TOP_KINDS])('%s : un top du monde, des données saines, des photos créditées', (kind) => {
+    const list = lists[kind];
+    if (kind !== 'spatown') expect(topOf(list, WORLD_SCOPE)).toHaveLength(TOP_MAX);
+    if (kind !== 'spatown' && kind !== 'village') {
+      expect(topChoices(list, WORLD_SCOPE).map((c) => c.value).sort()).toEqual([...CONTINENTS].sort());
+    }
     expect(new Set(list.map((p) => p.id)).size).toBe(list.length);
     for (const place of list) {
       for (const area of place.areas) expect([place.id, area.country, area.continent !== null]).toEqual([place.id, area.country, true]);
-      expect(place.name).not.toMatch(/^Q\d+$|^$/);
+      expect([place.id, place.name === '' || place.name === place.id]).toEqual([place.id, false]);
       if (place.point) {
         expect(Math.abs(place.point.latitude)).toBeLessThanOrEqual(90);
         expect(Math.abs(place.point.longitude)).toBeLessThanOrEqual(180);
+      }
+    }
+    const cover = TOP_COVERS[kind].photo;
+    expect(cover ? decodeCommonsPhoto(cover) : null).not.toBeNull();
+  });
+
+  it('ne garde aucune photo sans auteur ni licence libre', async () => {
+    for (const kind of TOP_KINDS) {
+      for (const [id, , , , , , , photo] of rowsOf(kind)) {
+        if (photo && !decodeCommonsPhoto(photo)) throw new Error(`${kind} ${id} : photo refusée`);
+        if (photo && /[\w.+-]+(@|\s*\[at\]\s*)[\w-]+\.(com|net|org|fr|de|ru|eu|uk|ca|it|es|br)\b/i.test(photo[2])) throw new Error(`${kind} ${id} : adresse e-mail`);
       }
     }
   });

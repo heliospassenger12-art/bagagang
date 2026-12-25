@@ -1,15 +1,18 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
 import { SKI_RESORTS_DATE } from '@/data/ski';
 import { webSearchUrl } from '@/data/transport/build';
 import { formatMonthYear } from '@/domain/dates';
+import { photoCredit } from '@/domain/placePhotos';
 import { SKI_SEARCHES, skiSearchQuery, type SkiResort, type SkiSearch } from '@/domain/skiResorts';
 import type { ISODate } from '@/domain/types';
 import { t } from '@/i18n';
 import { openEventLink } from '@/services/localEvents';
 import { openOfficialLink } from '@/services/officialLinks';
-import { Badge, Button, Card, Chip, Icon, InfoButton, Text, useTheme, useToast, type IconName } from '@/ui';
+import { catalogPhoto } from '@/services/placePhotos';
+import { Badge, Button, Card, Chip, Icon, InfoButton, RemoteImage, Text, useTheme, useToast, type IconName } from '@/ui';
 
 import { skiAltitudeLabel } from './skiDisplay';
 
@@ -28,6 +31,8 @@ const ICONS: Record<SkiSearch, IconName> = {
 export function SkiResortCard({ resort, stayStart }: { resort: SkiResort; stayStart: ISODate | null }) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
+  const photo = catalogPhoto(`ski-${resort.id}`);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const facts = [DESTINATION_COUNTRIES[resort.country]?.name, skiAltitudeLabel(resort)].filter(Boolean).join(' · ');
 
   const fail = () => toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
@@ -40,6 +45,22 @@ export function SkiResortCard({ resort, stayStart }: { resort: SkiResort; staySt
 
   return (
     <Card testID="discover-ski">
+      {photo && !photoFailed ? (
+        <View style={{ gap: spacing.xs, marginBottom: spacing.md }}>
+          <RemoteImage
+            source={{ uri: photo.url }}
+            style={[styles.photo, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt }]}
+            resizeMode="cover"
+            onError={() => setPhotoFailed(true)}
+            accessibilityLabel={t('discover.place.photoA11y', { name: resort.name })}
+            accessibilityIgnoresInvertColors
+            testID="discover-ski-photo"
+          />
+          <Text variant="caption" tone="tertiary" numberOfLines={2}>
+            {t('discover.place.photoCredit', { credit: photoCredit(photo) })}
+          </Text>
+        </View>
+      ) : null}
       <View style={[styles.row, { gap: spacing.md }]}>
         <View style={[styles.icon, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
           <Icon name="snow" size={24} tone="primary" />
@@ -96,6 +117,7 @@ export function SkiResortCard({ resort, stayStart }: { resort: SkiResort; staySt
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  photo: { width: '100%', height: 160 },
   row: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexWrap: 'wrap' },
   icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },

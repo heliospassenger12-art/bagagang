@@ -25,6 +25,7 @@ import { useSafeInsets } from '@/ui/useSafeInsets';
 import { HomeHero } from './HomeHero';
 import { sortTrips } from './sortTrips';
 import { StartTiles } from './StartTiles';
+import { TopsThumb } from './TopsThumb';
 import { TripList, type HomeScroller } from './TripList';
 
 /**
@@ -218,7 +219,7 @@ export function HomeScreen() {
             <ListRow
               title={t('tops.entry')}
               subtitle={t('tops.entryHint')}
-              left={<Icon name="trophy-outline" tone="primary" />}
+              left={<TopsThumb />}
               onPress={() => router.push('/tops')}
               chevron
               testID="open-tops"

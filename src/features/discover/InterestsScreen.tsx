@@ -37,7 +37,8 @@ import {
 
 import { BudgetEditor } from './BudgetEditor';
 import { TeamEstimateCard } from './TeamEstimateCard';
-import { KIND_ICONS, kindLabel, placePath, programPath, swipePath } from './discoverDisplay';
+import { kindLabel, placePath, programPath, swipePath } from './discoverDisplay';
+import { PlaceThumb } from './PlaceThumb';
 import { ThemePicker } from './ThemePicker';
 import { TripStyleTitle } from './TripStyleTitle';
 import { useDiscoverData } from './useDiscoverData';
@@ -273,7 +274,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
                       <ListRow
                         title={place.name}
                         subtitle={kindLabel(place.kind)}
-                        left={<Icon name={KIND_ICONS[place.kind]} tone="primary" />}
+                        left={<PlaceThumb place={place} size={44} />}
                         right={<Icon name="add-circle" size={26} tone="primary" />}
                         accessibilityLabel={t('discover.interests.addWish', { name: place.name })}
                         onPress={() =>

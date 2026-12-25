@@ -21,6 +21,7 @@ export { BrandTitle, useBrandFont, Wordmark, type BrandTitleProps } from './Bran
 export { brand } from './brand';
 export { PaperPlane } from './PaperPlane';
 export { PlaneTrail } from './PlaneTrail';
+export { RemoteImage } from './RemoteImage';
 export { Icon, type IconName, type IconProps } from './Icon';
 
 // Structure d'écran

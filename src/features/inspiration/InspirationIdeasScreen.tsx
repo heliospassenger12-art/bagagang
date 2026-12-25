@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { useCurrentUser } from '@/data/hooks';
@@ -32,6 +32,7 @@ import {
   a11yState,
   useTheme,
   useToast,
+  RemoteImage,
 } from '@/ui';
 
 const NONE: readonly string[] = [];
@@ -132,7 +133,7 @@ function IdeasList({ meId }: { meId: ID | null }) {
                     <CheckCircle checked={checked} accessibilityLabel={destination.name} />
                     <View style={[styles.thumb, { backgroundColor: colors.surfaceAlt, borderRadius: radius.md }]}>
                       {destination.photo ? (
-                        <Image
+                        <RemoteImage
                           source={{ uri: destination.photo.url }}
                           style={StyleSheet.absoluteFill}
                           resizeMode="cover"

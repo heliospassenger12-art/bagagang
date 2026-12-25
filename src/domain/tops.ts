@@ -2,9 +2,23 @@
  * « Les tops » : les lieux les plus connus d'un genre, dans une région, un pays, un continent ou le monde (100 au plus).
  * Logique pure. « Connu » = nombre de Wikipédia qui ont un article, jamais une note ni un avis.
  */
+import { decodeCommonsPhoto, type CommonsPhoto, type PlacePhoto } from './placePhotos';
+
 export const TOP_MAX = 100;
 
-export type TopKind = 'beach' | 'hike' | 'park';
+/** Les genres, rangés par famille, dans l'ordre de l'écran. */
+export const TOP_GROUPS = [
+  { key: 'nature', kinds: ['mountain', 'nationalpark', 'volcano', 'canyon', 'cave', 'glacier', 'garden'] },
+  { key: 'water', kinds: ['beach', 'island', 'lake', 'waterfall', 'hotspring'] },
+  { key: 'fun', kinds: ['hike', 'park', 'coaster', 'ski', 'train', 'spa', 'market'] },
+  { key: 'heritage', kinds: ['unesco', 'castle', 'village', 'ruins', 'sacred', 'bridge', 'tower', 'lighthouse', 'spatown'] },
+  { key: 'city', kinds: ['city', 'museum', 'theatre', 'stadium'] },
+] as const;
+export type TopGroup = (typeof TOP_GROUPS)[number]['key'];
+export type TopKind = (typeof TOP_GROUPS)[number]['kinds'][number];
+export const TOP_KINDS: readonly TopKind[] = TOP_GROUPS.flatMap((group): readonly TopKind[] => group.kinds);
+export const isTopKind = (value: unknown): value is TopKind => (TOP_KINDS as readonly unknown[]).includes(value);
+
 export type Continent = 'EU' | 'AF' | 'AS' | 'NA' | 'SA' | 'OC';
 export const CONTINENTS: readonly Continent[] = ['EU', 'AF', 'AS', 'NA', 'SA', 'OC'];
 
@@ -19,8 +33,8 @@ export type TopRow = readonly [
   latitude: number,
   longitude: number,
   fame: number,
-  /** 1 : sa fiche Wikidata a une photo (chargée seulement à l'ouverture). */
-  photo: 0 | 1,
+  /** 0 : pas de photo sûre (sans auteur ou sans licence libre, elle n'est pas montrée). */
+  photo: 0 | CommonsPhoto,
   /** « fr:Titre de l'article », ou vide. */
   article: string,
   /**
@@ -44,7 +58,7 @@ export interface TopPlace {
   areas: readonly TopArea[];
   point: { latitude: number; longitude: number } | null;
   fame: number;
-  hasPhoto: boolean;
+  photo: PlacePhoto | null;
   articleUrl: string | null;
   picked: boolean;
   inWorld: boolean;
@@ -80,7 +94,7 @@ export function decodeTop(row: TopRow, atlas: TopAtlas): TopPlace {
     }),
     point: latitude === 0 && longitude === 0 ? null : { latitude, longitude },
     fame,
-    hasPhoto: photo === 1,
+    photo: photo ? decodeCommonsPhoto(photo) : null,
     articleUrl: lang && title ? `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null,
     picked: picked !== 0,
     inWorld: picked !== 2,
@@ -103,7 +117,7 @@ export function topOf(places: readonly TopPlace[], scope: TopScope): TopPlace[] 
     .filter((place) => (world ? place.inWorld : chosen ? place.picked : place.areas.some((area) => isIn(area, scope))))
     .sort(
       (a, b) =>
-        b.fame - a.fame || Number(b.hasPhoto) - Number(a.hasPhoto) || a.name.localeCompare(b.name, 'fr') || a.id.localeCompare(b.id),
+        b.fame - a.fame || Number(!!b.photo) - Number(!!a.photo) || a.name.localeCompare(b.name, 'fr') || a.id.localeCompare(b.id),
     )
     .slice(0, TOP_MAX);
 }

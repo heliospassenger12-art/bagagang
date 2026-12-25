@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { webSearchUrl } from '@/data/transport/build';
+import { photoCredit } from '@/domain/placePhotos';
 import type { StayEvent } from '@/domain/seasonalEvents';
 import type { ID } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -9,7 +10,8 @@ import { t } from '@/i18n';
 import { addIdeas } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { openEventLink } from '@/services/localEvents';
-import { a11yState, Badge, Button, Card, Icon, PressableScale, Text, useTheme, useToast } from '@/ui';
+import { catalogPhoto } from '@/services/placePhotos';
+import { a11yState, Badge, Button, Card, Icon, PressableScale, RemoteImage, Text, useTheme, useToast } from '@/ui';
 
 import { seasonalSearchQuery, seasonalWhen } from './seasonalDisplay';
 
@@ -32,7 +34,7 @@ export function SeasonalEventCard({
   /** Le rendez-vous croise les dates du séjour. */
   during: boolean;
 }) {
-  const { spacing } = useTheme();
+  const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -59,8 +61,21 @@ export function SeasonalEventCard({
     if (!opened) toast.show(t('wishes.events.cannotOpen'), { tone: 'danger' });
   };
 
+  const photo = catalogPhoto(`event-${event.id}`);
+  const [photoFailed, setPhotoFailed] = useState(false);
+
   return (
     <Card padding="none">
+      {photo && !photoFailed ? (
+        <RemoteImage
+          source={{ uri: photo.url }}
+          style={[styles.photo, { borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
+          resizeMode="cover"
+          onError={() => setPhotoFailed(true)}
+          accessibilityIgnoresInvertColors
+          testID={`seasonal-photo-${event.id}`}
+        />
+      ) : null}
       <PressableScale
         onPress={() => setOpen(!open)}
         scaleTo={0.98}
@@ -125,6 +140,11 @@ export function SeasonalEventCard({
           <Text variant="caption" tone="tertiary">
             {t('discover.place.wikipediaText', { title: event.wikipedia })}
           </Text>
+          {photo && !photoFailed ? (
+            <Text variant="caption" tone="tertiary">
+              {t('discover.place.photoCredit', { credit: photoCredit(photo) })}
+            </Text>
+          ) : null}
         </View>
       ) : null}
     </Card>
@@ -132,6 +152,7 @@ export function SeasonalEventCard({
 }
 
 const styles = StyleSheet.create({
+  photo: { width: '100%', height: 140 },
   row: { flexDirection: 'row', alignItems: 'center' },
   wrap: { flexWrap: 'wrap' },
   flex: { flex: 1 },

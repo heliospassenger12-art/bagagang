@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { thumbUrl } from '@/domain/placePhotos';
 import type { Place } from '@/domain/places';
 import { t } from '@/i18n';
-import { Icon, Text, useTheme } from '@/ui';
+import { Icon, RemoteImage, Text, useTheme } from '@/ui';
 
 import { KIND_ICONS } from './discoverDisplay';
 import { usePlacePhoto } from './usePlacePhoto';
@@ -23,8 +24,8 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
       style={[styles.box, { width: size, height: size, backgroundColor: colors.primarySoft, borderRadius: radius.md }]}
       testID={showPhoto ? 'place-thumb-photo' : 'place-thumb-icon'}>
       {showPhoto ? (
-        <Image
-          source={{ uri: photo.url }}
+        <RemoteImage
+          source={{ uri: size > 100 ? photo.url : thumbUrl(photo) }}
           style={StyleSheet.absoluteFill}
           resizeMode="cover"
           onError={() => setFailedUrl(photo.url)}

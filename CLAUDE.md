@@ -511,9 +511,15 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › Agenda, thèmes « Dehors » et « Sensations ») : recherches web
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
-- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : plages, randonnées
-  et parcs, 100 au plus par région, pays, continent et monde, rangés par notoriété (nombre de Wikipédia, sans ceux des robots) ; sans article, pas de numéro.
-  `src/data/catalog/tops.ts` est GÉNÉRÉ par `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer.
+- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 32 catégories en tuiles
+  photo (`TOP_GROUPS`), puis `/tops/<genre>` : 100 lieux au plus par région, pays, continent et monde, rangés par notoriété (nombre de
+  Wikipédia, sans ceux des robots) ; sans article, pas de numéro. Jamais « meilleurs ». `src/data/catalog/tops/` est GÉNÉRÉ par
+  `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer. Un fichier par genre, chargé à son ouverture (`loadTopRows`) :
+  ne jamais importer `rows/*` directement, l'app deviendrait énorme.
+- **Photos relevées à l'avance** (`CommonsPhoto`, `decodeCommonsPhoto`, `thumbUrl` dans `src/domain/placePhotos.ts`) : tops, lieux générés
+  du catalogue, fêtes et stations de ski (`src/data/catalog/photoCredits.ts`, GÉNÉRÉ par `docs/photos/catalogue.py`). Auteur et licence
+  toujours écrits près de la grande photo ; vignette de liste en 250 px, tuile en 500 px, jamais l'image entière.
+  Photo venue d'Internet : toujours `RemoteImage` (`src/ui`), jamais `Image` seule (il réessaie quand Wikimedia dit « trop de demandes »).
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

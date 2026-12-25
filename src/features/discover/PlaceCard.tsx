@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { formatDistance } from '@/domain/itinerary';
 import { normalizeSearch, type RankedPlace } from '@/domain/places';
 import type { ID, User } from '@/domain/types';
 import { t } from '@/i18n';
-import { AvatarStack, Card, Icon, Text, useTheme } from '@/ui';
+import { AvatarStack, Card, Icon, RemoteImage, Text, useTheme } from '@/ui';
 
 import { durationLabel, joinNames, kindLabel, priceLabel, themeLabel } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
@@ -64,7 +64,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
     <Card onPress={onPress} accessibilityLabel={`${place.name}. ${facts.join(', ')}. ${reason ?? ''}`} testID={testID}>
       {bigPhoto ? (
         <View style={[styles.photo, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt, marginBottom: spacing.md }]} testID="place-card-photo">
-          <Image
+          <RemoteImage
             source={{ uri: bigPhoto.url }}
             style={StyleSheet.absoluteFill}
             resizeMode="cover"

@@ -1,117 +1,173 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
-import { TOP_ATLAS, TOP_BEACHES, TOP_HIKES, TOP_PARKS } from '@/data/catalog/tops';
+import { thumbUrl } from '@/domain/placePhotos';
 import {
-  decodeTop,
   EUROPE_SCOPE,
+  isTopKind,
   topDestination,
   topOf,
   widenScope,
   type TopKind,
   type TopPlace,
-  type TopRow,
   type TopScope,
 } from '@/domain/tops';
 import { t, tn } from '@/i18n';
-import { Button, Card, Divider, Icon, InfoButton, ListRow, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
+import { Button, Divider, EmptyState, Icon, InfoButton, ListRow, PressableScale, RemoteImage, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
 
+import { TOP_ICONS, WILD_KINDS } from './topKinds';
 import { countryName, placeWhere, scopeName } from './topNames';
 import { TopPlaceSheet } from './TopPlaceSheet';
 import { TopScopeSheet } from './TopScopeSheet';
+import { useTopPlaces } from './useTopPlaces';
 
-const ROWS: Record<TopKind, readonly TopRow[]> = { beach: TOP_BEACHES, hike: TOP_HIKES, park: TOP_PARKS };
-const decoded: Partial<Record<TopKind, readonly TopPlace[]>> = {};
-/** Décodé une fois par genre, à sa première ouverture. */
-const placesOf = (kind: TopKind): readonly TopPlace[] => (decoded[kind] ??= ROWS[kind].map((row) => decodeTop(row, TOP_ATLAS)));
+const THUMB = 64;
+/** L'endroit choisi suit d'une catégorie à l'autre, tant que l'app reste ouverte. */
+let lastScope: TopScope = EUROPE_SCOPE;
 
-const INFO: Record<TopKind, string[]> = {
-  beach: [t('tops.info'), t('tops.infoOthers'), t('tops.infoEurope'), t('tops.infoMissing'), t('tops.infoAdvice')],
-  hike: [t('tops.info'), t('tops.infoEurope'), t('tops.infoSites'), t('tops.infoHike'), t('tops.infoAdvice')],
-  park: [t('tops.info'), t('tops.infoAdvice')],
-};
+function infoOf(kind: TopKind): string[] {
+  const chosen = kind === 'beach' || kind === 'hike';
+  return [
+    t('tops.info'),
+    ...(kind === 'beach' ? [t('tops.infoOthers')] : []),
+    ...(chosen ? [t('tops.infoEurope')] : []),
+    ...(kind === 'hike' ? [t('tops.infoSites')] : []),
+    ...(kind === 'spatown' ? [t('tops.infoSpaTown')] : []),
+    ...(kind === 'village' ? [t('tops.infoVillage')] : []),
+    warningOf(kind),
+    t('tops.infoAdvice'),
+    t('tops.infoPhotos'),
+  ];
+}
 
-/** « Les tops » : un genre, un endroit, et la liste numérotée des plus connus. */
+export function warningOf(kind: TopKind): string {
+  if (kind === 'beach') return t('tops.infoMissing');
+  if (kind === 'hike') return t('tops.infoHike');
+  return t(WILD_KINDS.has(kind) ? 'tops.infoWild' : 'tops.infoVisit');
+}
+
+/** Une catégorie : un endroit, et la liste numérotée des lieux les plus connus, avec leur photo. */
 export function TopsScreen() {
-  const { spacing } = useTheme();
-  const [kind, setKind] = useState<TopKind>('beach');
-  const [scope, setScope] = useState<TopScope>(EUROPE_SCOPE);
+  const params = useLocalSearchParams<{ kind?: string }>();
+  const kind = isTopKind(params.kind) ? params.kind : 'beach';
+  const { colors, radius, spacing } = useTheme();
+  const { places, failed, retry } = useTopPlaces(kind);
+  const [wanted, setWanted] = useState<TopScope>(lastScope);
   const [choosing, setChoosing] = useState(false);
   const [opened, setOpened] = useState<TopPlace | null>(null);
   const [showing, setShowing] = useState(false);
   const wantsTrip = useRef<TopPlace | null>(null);
 
-  const places = placesOf(kind);
-  const list = useMemo(() => topOf(places, scope), [places, scope]);
+  // Ce pays ou cette région peut n'avoir aucun lieu de ce genre : on remonte.
+  const scope = useMemo(() => (places ? widenScope(places, wanted) : wanted), [places, wanted]);
+  const list = useMemo(() => (places ? topOf(places, scope) : []), [places, scope]);
   // Sans vrai article, rien ne permet de classer : ces lieux n'ont pas de numéro.
-  const ranked = list.filter((place) => place.fame > 0);
-  const others = list.filter((place) => place.fame === 0);
+  const rankedCount = list.filter((place) => place.fame > 0).length;
   const placeLabel = scopeName(scope);
-
-  const changeKind = (next: TopKind) => {
-    setKind(next);
-    // Ce pays ou cette région peut n'avoir aucun lieu de l'autre genre.
-    setScope(widenScope(placesOf(next), scope));
-  };
+  const hero = rankedCount > 0 && list[0]?.photo ? list[0] : null;
+  const rows = hero ? list.slice(1) : list;
+  const offset = hero ? 1 : 0;
 
   const open = (place: TopPlace) => {
     setOpened(place);
     setShowing(true);
   };
 
-  const subtitleOf = (place: TopPlace) => placeWhere(place, scope);
+  const renderRow = ({ item, index }: { item: TopPlace; index: number }) => {
+    const rank = index + offset + 1;
+    const numbered = rank <= rankedCount;
+    const firstOther = !numbered && rank === rankedCount + 1;
+    const first = index === 0 || firstOther;
+    const last = index === rows.length - 1 || rank === rankedCount;
+    const corner = { top: first ? radius.lg : 0, bottom: last ? radius.lg : 0 };
+    return (
+      <View>
+        {firstOther && rankedCount > 0 ? <SectionHeader title={t('tops.others')} /> : null}
+        <View
+          style={[
+            styles.row,
+            {
+              backgroundColor: colors.surface,
+              borderTopLeftRadius: corner.top,
+              borderTopRightRadius: corner.top,
+              borderBottomLeftRadius: corner.bottom,
+              borderBottomRightRadius: corner.bottom,
+            },
+          ]}>
+          {first ? null : <Divider inset={spacing.lg + THUMB + spacing.md} />}
+          <TopRowItem
+            place={item}
+            kind={kind}
+            rank={numbered ? rank : null}
+            subtitle={placeWhere(item, scope)}
+            placeLabel={placeLabel}
+            onOpen={open}
+            testID={numbered ? `top-${rank}` : `top-other-${rank - rankedCount}`}
+          />
+        </View>
+      </View>
+    );
+  };
 
   return (
     <Screen
-      scroll
+      padded={false}
+      edges={['top']}
       header={
         <ScreenHeader
-          title={t('tops.title')}
-          subtitle={`${placeLabel} · ${tn('tops.count', list.length)}`}
+          title={t(`tops.kinds.${kind}`)}
+          subtitle={places ? `${placeLabel} · ${tn('tops.count', list.length)}` : undefined}
           back
-          right={
-            <InfoButton
-              title={t('tops.title')}
-              lines={INFO[kind]}
-              testID="tops-info"
-            />
-          }
+          right={<InfoButton title={t(`tops.kinds.${kind}`)} lines={infoOf(kind)} testID="tops-info" />}
         />
       }
       testID="tops-screen">
-      <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
-        <SegmentedControl
-          options={[
-            { value: 'beach', label: t('tops.kinds.beach'), icon: 'umbrella-outline' },
-            { value: 'hike', label: t('tops.kinds.hike'), icon: 'walk-outline' },
-            { value: 'park', label: t('tops.kinds.park'), icon: 'balloon-outline' },
-          ]}
-          value={kind}
-          onChange={changeKind}
-          accessibilityLabel={t('tops.kindsA11y')}
-          testID="tops-kind"
+      {!places ? (
+        failed ? (
+          <EmptyState icon="cloud-offline-outline" title={t('tops.offline')} actionLabel={t('tops.retry')} onAction={retry} testID="tops-offline" />
+        ) : (
+          <ActivityIndicator style={{ marginTop: spacing.xl }} color={colors.primary} accessibilityLabel={t('tops.loading')} />
+        )
+      ) : (
+        <FlatList
+          // Un autre endroit : la liste repart du haut.
+          key={placeLabel}
+          data={rows}
+          keyExtractor={(place) => place.id}
+          renderItem={renderRow}
+          initialNumToRender={12}
+          windowSize={7}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl }}
+          ListHeaderComponent={
+            <View style={{ gap: spacing.md, paddingBottom: spacing.md }}>
+              <Button
+                title={placeLabel}
+                icon="location-outline"
+                variant="secondary"
+                onPress={() => setChoosing(true)}
+                accessibilityLabel={t('tops.whereA11y', { place: placeLabel })}
+                testID="tops-where"
+              />
+              {hero ? <TopHero place={hero} subtitle={placeWhere(hero, scope)} placeLabel={placeLabel} onOpen={open} /> : null}
+            </View>
+          }
         />
-        <Button
-          title={placeLabel}
-          icon="location-outline"
-          variant="secondary"
-          onPress={() => setChoosing(true)}
-          accessibilityLabel={t('tops.whereA11y', { place: placeLabel })}
-          testID="tops-where"
-        />
-        {ranked.length > 0 ? <TopCard places={ranked} numbered subtitleOf={subtitleOf} placeLabel={placeLabel} onOpen={open} /> : null}
-        {others.length > 0 ? (
-          <View>
-            <SectionHeader title={t('tops.others')} />
-            <TopCard places={others} subtitleOf={subtitleOf} placeLabel={placeLabel} onOpen={open} />
-          </View>
-        ) : null}
-      </View>
-      <TopScopeSheet visible={choosing} onClose={() => setChoosing(false)} places={places} scope={scope} onChange={setScope} />
+      )}
+      <TopScopeSheet
+        visible={choosing}
+        onClose={() => setChoosing(false)}
+        places={places ?? []}
+        scope={scope}
+        onChange={(next) => {
+          lastScope = next;
+          setWanted(next);
+        }}
+      />
       <TopPlaceSheet
         place={opened}
-        kind={kind}
+        warning={warningOf(kind)}
         visible={showing}
         onClose={() => setShowing(false)}
         // Le nouveau voyage s'ouvre une fois la feuille vraiment fermée : sinon elle resterait par-dessus sur iPhone.
@@ -130,52 +186,101 @@ export function TopsScreen() {
   );
 }
 
-interface TopCardProps {
-  places: readonly TopPlace[];
-  numbered?: boolean;
-  subtitleOf: (place: TopPlace) => string;
+interface TopHeroProps {
+  place: TopPlace;
+  subtitle: string;
   placeLabel: string;
   onOpen: (place: TopPlace) => void;
 }
 
-function TopCard({ places, numbered = false, subtitleOf, placeLabel, onOpen }: TopCardProps) {
-  const { colors } = useTheme();
+/** Le numéro 1, en grande photo. */
+function TopHero({ place, subtitle, placeLabel, onOpen }: TopHeroProps) {
+  const { colors, radius, spacing } = useTheme();
   return (
-    <Card padding="none">
-      {places.map((place, index) => {
-        const subtitle = subtitleOf(place);
-        const podium = numbered && index < 3;
-        return (
-          <View key={place.id}>
-            {index > 0 ? <Divider inset={56} /> : null}
-            <ListRow
-              title={place.name}
-              subtitle={subtitle || undefined}
-              left={
-                <View style={[styles.rank, { backgroundColor: podium ? colors.primary : colors.primarySoft }]}>
-                  {numbered ? (
-                    <Text variant="footnote" weight="bold" style={{ color: podium ? colors.onPrimary : colors.primary }} maxFontSizeMultiplier={1.2}>
-                      {index + 1}
-                    </Text>
-                  ) : (
-                    <Icon name="location-outline" size={16} tone="primary" />
-                  )}
-                </View>
-              }
-              onPress={() => onOpen(place)}
-              accessibilityLabel={
-                numbered ? t('tops.rowA11y', { rank: index + 1, name: place.name, place: subtitle || placeLabel }) : undefined
-              }
-              chevron
-              testID={numbered ? `top-${index + 1}` : `top-other-${index + 1}`}
+    <PressableScale
+      onPress={() => onOpen(place)}
+      accessibilityRole="button"
+      accessibilityLabel={t('tops.rowA11y', { rank: 1, name: place.name, place: subtitle || placeLabel })}
+      style={[styles.hero, { borderRadius: radius.lg, backgroundColor: colors.primary }]}
+      testID="top-1">
+      <RemoteImage source={{ uri: place.photo?.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <View style={[styles.heroCaption, { backgroundColor: colors.overlay, padding: spacing.md, gap: spacing.md }]}>
+        <Rank rank={1} />
+        <View style={styles.flex}>
+          <Text variant="headline" numberOfLines={2} style={{ color: colors.onMedia }}>
+            {place.name}
+          </Text>
+          {subtitle ? (
+            <Text variant="footnote" numberOfLines={1} style={{ color: colors.onMedia }}>
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+      </View>
+    </PressableScale>
+  );
+}
+
+function Rank({ rank }: { rank: number }) {
+  const { colors } = useTheme();
+  const podium = rank <= 3;
+  return (
+    <View style={[styles.rank, { backgroundColor: podium ? colors.primary : colors.surface }]}>
+      <Text variant="caption" weight="bold" style={{ color: podium ? colors.onPrimary : colors.primary }} maxFontSizeMultiplier={1.2}>
+        {rank}
+      </Text>
+    </View>
+  );
+}
+
+interface TopRowItemProps extends TopHeroProps {
+  kind: TopKind;
+  /** `null` : sans article, donc sans numéro. */
+  rank: number | null;
+  testID: string;
+}
+
+function TopRowItem({ place, kind, rank, subtitle, placeLabel, onOpen, testID }: TopRowItemProps) {
+  const { colors, radius } = useTheme();
+  const [failed, setFailed] = useState(false);
+  return (
+    <ListRow
+      title={place.name}
+      subtitle={subtitle || undefined}
+      left={
+        <View style={[styles.thumb, { borderRadius: radius.md, backgroundColor: colors.primarySoft }]}>
+          {place.photo && !failed ? (
+            <RemoteImage
+              source={{ uri: thumbUrl(place.photo) }}
+              style={StyleSheet.absoluteFill}
+              resizeMode="cover"
+              onError={() => setFailed(true)}
+              accessibilityIgnoresInvertColors
             />
-          </View>
-        );
-      })}
-    </Card>
+          ) : (
+            <Icon name={TOP_ICONS[kind]} size={26} tone="primary" />
+          )}
+          {rank === null ? null : (
+            <View style={styles.badge}>
+              <Rank rank={rank} />
+            </View>
+          )}
+        </View>
+      }
+      onPress={() => onOpen(place)}
+      accessibilityLabel={rank === null ? undefined : t('tops.rowA11y', { rank, name: place.name, place: subtitle || placeLabel })}
+      chevron
+      testID={testID}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  rank: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  flex: { flex: 1 },
+  row: { overflow: 'hidden' },
+  thumb: { width: THUMB, height: THUMB, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  badge: { position: 'absolute', left: 4, top: 4 },
+  rank: { minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 5, alignItems: 'center', justifyContent: 'center' },
+  hero: { height: 200, overflow: 'hidden', justifyContent: 'flex-end' },
+  heroCaption: { flexDirection: 'row', alignItems: 'center' },
 });

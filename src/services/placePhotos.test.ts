@@ -81,7 +81,7 @@ describe('photos des lieux', () => {
 
   it('lieu généré (catalogue + photo Commons de sa fiche Wikidata) : la photo est lue en ligne, avec son crédit', async () => {
     const { fetcher, urls } = fakeFetcher();
-    const place = { id: 'madrid-q160112', source: 'catalog' as const, wikidata: 'Q160112', commonsFile: 'Museo del Prado.jpg' };
+    const place = { id: 'madrid-q1', source: 'catalog' as const, wikidata: 'Q1', commonsFile: 'Museo del Prado.jpg' };
     expect(knownPlacePhoto(place)).toBeUndefined();
     await loadPlacePhoto(place, { fetcher });
     expect(urls.length).toBe(1);

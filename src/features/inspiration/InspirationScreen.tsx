@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { likedCount } from '@/domain/inspiration';
 import { t, tn } from '@/i18n';
-import { Badge, Button, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
+import { Badge, Button, Icon, InfoButton, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, type IconName } from '@/ui';
 
 const NONE: readonly string[] = [];
 
@@ -48,7 +48,7 @@ export function InspirationScreen() {
                 style={[styles.tile, { borderRadius: radius.lg, backgroundColor: colors.primary }]}
                 testID={`inspiration-theme-${theme.key}`}>
                 {theme.cover ? (
-                  <Image source={{ uri: theme.cover.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+                  <RemoteImage source={{ uri: theme.cover.url }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
                 ) : null}
                 {mine > 0 ? (
                   <View style={[styles.badge, { top: spacing.sm, right: spacing.sm }]}>

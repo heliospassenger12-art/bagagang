@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { AIRPORTS } from '@/data/airports';
 import { catalogCityFor } from '@/data/catalog';
+import { destinationArt } from '@/data/destinationArt';
 import { DESTINATIONS, DESTINATION_COUNTRIES, knownDestination } from '@/data/destinations';
 import { skiResorts } from '@/data/ski';
 import { TRANSPORT_CITIES } from '@/data/transport';
@@ -10,9 +11,11 @@ import { cityTransitFor } from '@/data/transport/generic';
 import { airportInText } from '@/domain/airportAccess';
 import { destinationLabel, searchDestinations, type Destination } from '@/domain/destinations';
 import { isSkiDestinationKey, searchSkiResorts, skiResortAsDestination } from '@/domain/skiResorts';
+import { thumbUrl } from '@/domain/placePhotos';
 import { cityFromText } from '@/domain/transport';
 import { t } from '@/i18n';
-import { Icon, IconButton, PressableScale, Text, TextField, useTheme } from '@/ui';
+import { catalogPhoto } from '@/services/placePhotos';
+import { Icon, IconButton, PressableScale, RemoteImage, Text, TextField, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
 export interface DestinationFieldProps {
@@ -147,7 +150,7 @@ export function DestinationField({
                 { gap: spacing.sm, paddingHorizontal: spacing.md },
                 index > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border } : null,
               ]}>
-              <Icon name={isSkiDestinationKey(destination.key) ? 'snow-outline' : 'location-outline'} size={18} tone="primary" />
+              <DestinationThumb destinationKey={destination.key} />
               <Text variant="body" weight="semibold" numberOfLines={1} style={styles.flexShrink}>
                 {destination.name}
               </Text>
@@ -183,9 +186,29 @@ export function DestinationField({
   );
 }
 
+/** Vignette d'une proposition : photo de la station de ski, dessin BagaGang de la ville, sinon une icône. */
+function DestinationThumb({ destinationKey }: { destinationKey: string }) {
+  const { colors, radius } = useTheme();
+  const [failed, setFailed] = useState(false);
+  const ski = isSkiDestinationKey(destinationKey);
+  const photo = ski ? catalogPhoto(destinationKey) : null;
+  const source = photo ? { uri: thumbUrl(photo) } : ski ? null : destinationArt(destinationKey);
+  return (
+    <View style={[styles.thumb, { borderRadius: radius.sm, backgroundColor: colors.primarySoft }]}>
+      {source && !failed ? (
+        <RemoteImage source={source} style={styles.thumbImage} resizeMode="cover" onError={() => setFailed(true)} accessibilityIgnoresInvertColors />
+      ) : (
+        <Icon name={ski ? 'snow-outline' : 'location-outline'} size={18} tone="primary" />
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  thumb: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  thumbImage: { width: 40, height: 40 },
   list: { borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+  row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   pill: { flexDirection: 'row', alignItems: 'center', height: 60, borderRadius: 30, borderWidth: 2, paddingRight: 6 },
   pillInput: { flex: 1, minWidth: 0, height: '100%', outlineWidth: 0, outlineStyle: 'solid' },
   recognized: { flexDirection: 'row', alignItems: 'center' },

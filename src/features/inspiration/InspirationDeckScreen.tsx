@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Animated, Image, PanResponder, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, PanResponder, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { INSPIRATION } from '@/data/inspirationThemes';
 import { useCurrentUser } from '@/data/hooks';
@@ -12,7 +12,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
-import { Button, EmptyState, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
+import { Button, EmptyState, Icon, PressableScale, RemoteImage, Screen, ScreenHeader, Text, useTheme, useToast, type IconName } from '@/ui';
 
 const SWIPE_THRESHOLD = 90;
 const NONE: readonly string[] = [];
@@ -157,7 +157,7 @@ function Deck({ theme, me }: { theme: InspirationTheme; me: User }) {
         style={[styles.card, { transform: [{ translateX: pan.x }, { rotate }], margin: spacing.sm, borderRadius: radius.lg, backgroundColor: colors.primary }]}
         testID={`inspiration-card-${current.id}`}>
         {current.photo ? (
-          <Image
+          <RemoteImage
             source={{ uri: current.photo.url }}
             style={StyleSheet.absoluteFill}
             resizeMode="cover"

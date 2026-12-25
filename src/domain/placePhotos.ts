@@ -44,6 +44,8 @@ export const PARTNER_PHOTO_LICENSE = 'photographe partenaire';
 const IMAGE_HOST = 'https://upload.wikimedia.org/';
 const PAGE_HOST = 'https://commons.wikimedia.org/';
 const MAX_TEXT = 80;
+/** Un nom de fichier en grec ou en cyrillique devient très long une fois écrit dans une adresse. */
+const MAX_URL = 1200;
 
 /** Adresse de l'API Commons pour un fichier (image réduite + auteur + licence). */
 export const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
@@ -107,14 +109,34 @@ export function sanitizePlacePhoto(raw: unknown): PlacePhoto | null {
   const height = typeof value.height === 'number' ? Math.round(value.height) : 0;
   const author = shorten(plainText(typeof value.author === 'string' ? value.author : ''));
   const license = shorten(plainText(typeof value.license === 'string' ? value.license : ''));
-  if (!url.startsWith(IMAGE_HOST) || /\s/.test(url) || url.length > 600) return null;
-  if (!pageUrl.startsWith(PAGE_HOST) || /\s/.test(pageUrl) || pageUrl.length > 600) return null;
+  if (!url.startsWith(IMAGE_HOST) || /\s/.test(url) || url.length > MAX_URL) return null;
+  if (!pageUrl.startsWith(PAGE_HOST) || /\s/.test(pageUrl) || pageUrl.length > MAX_URL) return null;
   if (width < 50 || height < 50 || width > 4000 || height > 4000) return null;
   if (!author || !license || !isFreeLicense(license)) return null;
   const illustration = typeof value.illustration === 'string' ? plainText(value.illustration).slice(0, 40).trim() : '';
   return illustration
     ? { url, width, height, author, license, pageUrl, illustration }
     : { url, width, height, author, license, pageUrl };
+}
+
+/** Photo relevée à l'avance, écrite court dans les fichiers générés : l'adresse se recompose à partir du nom du fichier. */
+export type CommonsPhoto = readonly [file: string, folder: string, author: string, license: string, width: number, height: number];
+
+export function decodeCommonsPhoto([file, folder, author, license, width, height]: CommonsPhoto): PlacePhoto | null {
+  const name = encodeURIComponent(file.replace(/ /g, '_'));
+  return sanitizePlacePhoto({
+    url: `${IMAGE_HOST}wikipedia/commons/thumb/${folder[0]}/${folder}/${name}/${width}px-${name}`,
+    width,
+    height,
+    author,
+    license,
+    pageUrl: `${PAGE_HOST}wiki/File:${name}`,
+  });
+}
+
+/** La même image en petit : 250 px pour une vignette de liste, 500 px pour une tuile (tailles toutes prêtes chez Wikimedia). */
+export function thumbUrl(photo: Pick<PlacePhoto, 'url' | 'width'>, width: 250 | 500 = 250): string {
+  return photo.url.startsWith(IMAGE_HOST) && photo.width > width ? photo.url.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`) : photo.url;
 }
 
 /** Identifiant Wikidata (« Q12345 ») lu dans les étiquettes OpenStreetMap, sinon `null`. */

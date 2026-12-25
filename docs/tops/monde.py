@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-Relevé du MONDE pour « Les tops », par le service de requêtes de Wikidata (CC0). Une à deux minutes.
-    python3 -I docs/tops/monde.py          → docs/tops/releves/monde.json
+Relevé du MONDE pour « Les tops », par le service de requêtes de Wikidata (CC0). Une demi-heure.
+    python3 -I docs/tops/monde.py          → $MONDE_CACHE/monde.json (relançable : chaque réponse est gardée)
 Seuls entrent les lieux qui ont au moins un article Wikipédia écrit par des humains (voir ROBOTS). Rien n'est écrit de mémoire.
 """
+import hashlib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -22,7 +24,26 @@ GENRES = {
     'beach': ('wd:Q40080', ''),
     'hike': ('wd:Q2143825', 'wd:Q231685 wd:Q2293148 wd:Q134986972 wd:Q174713 wd:Q132077151 wd:Q11698842'),
     'park': ('wd:Q194195 wd:Q2416723 wd:Q3363974 wd:Q740326 wd:Q43501 wd:Q3363934 wd:Q642682 wd:Q2281788 wd:Q1443808 wd:Q491675', ''),
+    # Ajoutés le 25/12/2026. Troisième valeur : nombre de sites Wikimedia à partir duquel un lieu est lu (robots compris).
+    'mountain': ('wd:Q8502', '', 14), 'volcano': ('wd:Q8072', '', 5), 'lake': ('wd:Q23397', '', 9), 'waterfall': ('wd:Q34038', '', 3),
+    'island': ('wd:Q23442', '', 14), 'cave': ('wd:Q35509', '', 3), 'canyon': ('wd:Q150784', '', 3), 'nationalpark': ('wd:Q46169', '', 5),
+    'glacier': ('wd:Q35666', '', 5), 'hotspring': ('wd:Q177380 wd:Q83471', '', 2),
+    'castle': ('wd:Q23413 wd:Q751876 wd:Q16560', '', 6), 'sacred': ('wd:Q16970 wd:Q32815 wd:Q44539', '', 8),
+    'ruins': ('wd:Q839954', '', 6), 'bridge': ('wd:Q12280', '', 5), 'tower': ('wd:Q11303 wd:Q12518', '', 7), 'lighthouse': ('wd:Q39715', '', 2),
+    'museum': ('wd:Q33506', '', 7), 'garden': ('wd:Q1107656', '', 4), 'theatre': ('wd:Q24354 wd:Q153562', '', 5),
+    'stadium': ('wd:Q483110', '', 9), 'market': ('wd:Q330284', '', 3), 'ski': ('wd:Q130003', '', 2), 'spa': ('wd:Q4946461', '', 2),
+    'train': ('wd:Q142031 wd:Q420962 wd:Q498002', '', 2), 'coaster': ('wd:Q204832', '', 2), 'city': ('wd:Q515', '', 70),
 }
+# Le patrimoine mondial n'est pas une nature mais une protection (P1435).
+UNESCO = 'wd:Q9259'
+# Villages membres d'une association de « plus beaux villages » (P463) : France, Italie, Espagne, Wallonie, Québec, Japon.
+VILLAGES = 'wd:Q1010307 wd:Q127107 wd:Q5576414 wd:Q2670215 wd:Q2310710 wd:Q7752364'
+# Les 11 villes d'eaux classées ensemble par l'UNESCO en 2021 (docs/spas/README.md), par leur article anglais.
+VILLES_DEAUX = ('Baden_bei_Wien', 'Spa,_Belgium', 'Františkovy_Lázně', 'Karlovy_Vary', 'Mariánské_Lázně', 'Vichy', 'Bad_Ems', 'Baden-Baden',
+                'Bad_Kissingen', 'Montecatini_Terme', 'Bath,_Somerset')
+# Les plus connus par genre : au-delà, le relevé n'apporte plus rien aux tops.
+PAR_GENRE = 7000
+CACHE = Path(os.environ.get('MONDE_CACHE', '/tmp/monde-cache'))
 # Codes ISO qui désignent le Royaume-Uni entier ou un groupe de nations : on garde Angleterre, Écosse, Galles, Irlande du Nord.
 PAS_REGIONS = {'GB-UKM', 'GB-GBN', 'GB-EAW'}
 DISPARU = re.compile(r'\b(former|defunct|abandoned|closed|demolished|proposed|planned|unbuilt|cancell?ed|fictional|ancien|ancienne|abandonné|abandonnée|fermé|disparu|fictif|fictive|projet)\b', re.I)
@@ -30,6 +51,16 @@ short = lambda u: u.rsplit('/', 1)[-1]
 
 
 def ask(query):
+    saved = CACHE / (hashlib.sha1(query.encode()).hexdigest() + '.json')
+    if saved.exists():
+        return json.loads(saved.read_text(encoding='utf-8'))
+    rows = download(query)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    saved.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
+    return rows
+
+
+def download(query):
     for wait in (5, 20, 60, None):
         try:
             data = urllib.parse.urlencode({'query': query}).encode()
@@ -54,16 +85,30 @@ def batches(ids, size=400):
 
 def main():
     places = {}
-    for kind, (roots, out) in GENRES.items():
+    for kind, (roots, out, *least) in GENRES.items():
         # Natures d'abord, puis fiches ayant un article, puis compte des articles : en un seul bloc, le service s'arrête.
+        least = least[0] if least else 1
         bad = {q.split(':')[1] for q in out.split()}
         types = {short(r['t']) for r in ask(f'SELECT DISTINCT ?t WHERE {{ VALUES ?root {{ {roots} }} ?t wdt:P279* ?root }}')} - bad
-        ids = set()
+        ids = {}
         for chunk in batches(types, 150):
-            ids |= {short(r['i']) for r in ask(f'SELECT DISTINCT ?i WHERE {{ VALUES ?t {{ {chunk} }} ?i wdt:P31 ?t ; wikibase:sitelinks ?n . FILTER(?n > 0) }}')}
-        for q in ids:
+            for r in ask(f'SELECT DISTINCT ?i ?n WHERE {{ VALUES ?t {{ {chunk} }} ?i wdt:P31 ?t ; wikibase:sitelinks ?n . FILTER(?n >= {least}) }}'):
+                ids[short(r['i'])] = int(r['n'])
+        kept = sorted(ids, key=lambda q: (-ids[q], q))[:PAR_GENRE if least > 1 else None]
+        for q in kept:
             places.setdefault(q, {'genres': [], 'liens': None})['genres'].append(kind)
-        print(kind, len(types), 'natures', len(ids), 'fiches', flush=True)
+        print(kind, len(types), 'natures', len(ids), 'fiches,', len(kept), 'lues', flush=True)
+    for r in ask(f'SELECT DISTINCT ?i WHERE {{ ?i wdt:P1435 {UNESCO} ; wikibase:sitelinks ?n . FILTER(?n > 2) }}'):
+        places.setdefault(short(r['i']), {'genres': [], 'liens': None})['genres'].append('unesco')
+    for r in ask(f'SELECT DISTINCT ?i WHERE {{ VALUES ?o {{ {VILLAGES} }} ?i wdt:P463 ?o }}'):
+        places.setdefault(short(r['i']), {'genres': [], 'liens': None})['genres'].append('village')
+    towns = ' '.join(f'<https://en.wikipedia.org/wiki/{urllib.parse.quote(t, safe=",")}>' for t in VILLES_DEAUX)
+    found = ask(f'SELECT ?i WHERE {{ VALUES ?a {{ {towns} }} ?a schema:about ?i }}')
+    if len(found) != len(VILLES_DEAUX):
+        raise SystemExit(f'villes d\'eaux : {len(found)} fiches trouvées sur {len(VILLES_DEAUX)}')
+    for r in found:
+        places.setdefault(short(r['i']), {'genres': [], 'liens': None})['genres'].append('spatown')
+    print(len(places), 'fiches à lire', flush=True)
 
     # Les plages choisies à la main peuvent avoir une autre nature (baie, cap) : lues aussi.
     for name in ('plages', 'randonnees'):
@@ -97,8 +142,10 @@ def main():
             {{ ?i wdt:P625 ?v . BIND("point" AS ?k) }} UNION {{ ?i wdt:P18 ?v . BIND("image" AS ?k) }}
             UNION {{ ?i wdt:P576 ?v . BIND("fini" AS ?k) }} UNION {{ ?i wdt:P3999 ?v . BIND("fini" AS ?k) }} }}"""):
             place = places[short(row['i'])]
-            if row['k'] != 'point':
-                place[row['k']] = True
+            if row['k'] == 'image':
+                place.setdefault('image', urllib.parse.unquote(row['v'].rsplit('/', 1)[-1]).replace('_', ' '))
+            elif row['k'] == 'fini':
+                place['fini'] = True
             elif row['v'].startswith('Point(') and 'lat' not in place:
                 lon, lat = row['v'][6:-1].split()
                 place['lat'], place['lon'] = round(float(lat), 4), round(float(lon), 4)
@@ -129,7 +176,7 @@ def main():
         for rows in pool.map(described, batches(places)):
             for row in rows:
                 if DISPARU.search(row['d']):
-                    places[short(row['i'])]['fini'] = True
+                    places[short(row['i'])]['ancien'] = True
     # Remonter commune → département → région, étage par étage (« wdt: » ignore déjà les valeurs remplacées).
     parents, regions = {}, {}
     def climb(chunk):
@@ -174,7 +221,7 @@ def main():
         entry = countries.setdefault(row['c'], {'nom': row['l'], 'continents': []})
         if row.get('k') and row['k'] not in entry['continents']:
             entry['continents'].append(row['k'])
-    out = HERE / 'releves' / 'monde.json'
+    out = CACHE / 'monde.json'  # trop lourd pour le dépôt : gen.py n'en garde que les tops
     lines = ',\n'.join(json.dumps(q) + ':' + json.dumps(places[q], ensure_ascii=False, separators=(',', ':'), sort_keys=True) for q in sorted(places))
     out.write_text('{"_":"GÉNÉRÉ par monde.py le %s. Ne pas modifier à la main.",\n"pays":%s,\n"regions":%s,\n"lieux":{\n%s\n}}\n' % (
         f'{date.today():%d/%m/%Y}', json.dumps(countries, ensure_ascii=False, sort_keys=True),

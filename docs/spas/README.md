@@ -1,8 +1,8 @@
 # Spas et escape games d'Europe : quelle source ?
 
-Rien ici n'est dans l'app. « Meilleurs » demande une source sérieuse : aucun classement n'est inventé.
+« Meilleurs » demande une source sérieuse : aucun classement n'est inventé.
 
-## Spas : proposition, à valider
+## Spas : dans « Les tops », catégorie « Villes d'eaux de l'UNESCO » (validé le 25/12/2026)
 
 « Les grandes villes d'eaux d'Europe », bien inscrit au patrimoine mondial de l'UNESCO en 2021 (n° 1613), onze villes :
 Baden bei Wien (Autriche), Spa (Belgique), Františkovy Lázně, Karlovy Vary et Mariánské Lázně (Tchéquie), Vichy

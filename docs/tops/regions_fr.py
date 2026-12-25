@@ -2,6 +2,7 @@
 (« Randonnée dans le Doubs » → Bourgogne-Franche-Comté). Résultat : releves/regions-fr.json {fiche: [codes FR-xxx]}."""
 import importlib.util
 import json
+import os
 import re
 import time
 import urllib.error
@@ -39,7 +40,7 @@ def main():
     names['Corse'] = 'FR-20R'
     # Le plus long d'abord : « Haute-Loire » avant « Loire ».
     find = re.compile(r'(?<![\w-])(' + '|'.join(sorted(map(re.escape, names), key=len, reverse=True)) + r')(?![\w-])')
-    places = json.loads((HERE / 'releves' / 'monde.json').read_text(encoding='utf-8'))['lieux']
+    places = json.loads(Path(os.environ.get('MONDE_CACHE', '/tmp/monde-cache'), 'monde.json').read_text(encoding='utf-8'))['lieux']
     todo = {w['articles']['fr']: q for q, w in places.items() if 'hike' in w['genres'] and 'FR' in w['pays'] and not w['regions'] and w.get('articles', {}).get('fr')}
     found, titles = {}, sorted(todo)
     for start in range(0, len(titles), 40):

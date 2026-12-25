@@ -5,8 +5,9 @@ import type { RankedPlace } from '@/domain/places';
 import { t } from '@/i18n';
 import { Button, Icon, PressableScale, Text, useTheme } from '@/ui';
 
-import { KIND_ICONS, kindLabel, priceLabel } from './discoverDisplay';
+import { kindLabel, priceLabel } from './discoverDisplay';
 import { EscaleStars } from './EscaleStars';
+import { PlaceThumb } from './PlaceThumb';
 
 export interface MealRowProps {
   ranked: RankedPlace;
@@ -22,7 +23,7 @@ export interface MealRowProps {
 
 /** Une adresse proposée pour manger : type, distance à pied, note Escale, ajout en un toucher. */
 export function MealRow({ ranked, onOpen, actionLabel, actionA11y, onAction, done = false, testID }: MealRowProps) {
-  const { colors, radius, spacing } = useTheme();
+  const { spacing } = useTheme();
   const { place, distanceMeters } = ranked;
   const facts = [
     kindLabel(place.kind),
@@ -37,9 +38,7 @@ export function MealRow({ ranked, onOpen, actionLabel, actionA11y, onAction, don
         accessibilityRole="button"
         accessibilityLabel={t('discover.screen.openPlace', { name: place.name })}
         style={[styles.row, styles.flex, { gap: spacing.md, minHeight: 44 }]}>
-        <View style={[styles.icon, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-          <Icon name={KIND_ICONS[place.kind]} size={20} tone="accent" />
-        </View>
+        <PlaceThumb place={place} size={56} />
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="subhead" weight="semibold" numberOfLines={1}>
             {place.name}
@@ -66,5 +65,4 @@ export function MealRow({ ranked, onOpen, actionLabel, actionA11y, onAction, don
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  icon: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
 });

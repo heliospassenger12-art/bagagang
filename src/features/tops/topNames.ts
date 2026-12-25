@@ -1,4 +1,4 @@
-import { TOP_ATLAS } from '@/data/catalog/tops';
+import { TOP_ATLAS } from '@/data/catalog/tops/atlas';
 import type { TopPlace, TopScope } from '@/domain/tops';
 import { t } from '@/i18n';
 

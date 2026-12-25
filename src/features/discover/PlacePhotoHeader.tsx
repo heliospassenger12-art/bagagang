@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { photoCredit } from '@/domain/placePhotos';
 import type { Place } from '@/domain/places';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
-import { PressableScale, Text, useTheme } from '@/ui';
+import { PressableScale, RemoteImage, Text, useTheme } from '@/ui';
 
 import { usePlacePhoto } from './usePlacePhoto';
 
@@ -23,7 +23,7 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
   const credit = photoCredit(photo);
   return (
     <View style={{ gap: spacing.xs }} testID="place-photo">
-      <Image
+      <RemoteImage
         source={{ uri: photo.url }}
         style={[styles.image, { aspectRatio: Math.max(1.2, photo.width / photo.height), borderRadius: radius.lg, backgroundColor: colors.surfaceAlt }]}
         resizeMode="cover"
