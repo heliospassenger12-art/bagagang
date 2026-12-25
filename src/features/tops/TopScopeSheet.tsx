@@ -1,66 +1,82 @@
 import { View } from 'react-native';
 
-import { EUROPE_SCOPE, type TopChoice, type TopScope } from '@/domain/tops';
+import { topChoices, WORLD_SCOPE, type Continent, type TopPlace, type TopScope } from '@/domain/tops';
 import { t, tn } from '@/i18n';
-import { Card, SectionHeader, SelectRow, Sheet } from '@/ui';
+import { Button, Card, SectionHeader, SelectRow, Sheet, useTheme } from '@/ui';
+
+import { countryName, scopeName } from './topNames';
 
 export interface TopScopeSheetProps {
   visible: boolean;
   onClose: () => void;
+  places: readonly TopPlace[];
   scope: TopScope;
-  countries: readonly (TopChoice & { label: string })[];
-  /** Régions du pays choisi ; vide quand on ne les connaît pas. */
-  regions: readonly TopChoice[];
   onChange: (scope: TopScope) => void;
 }
 
-/** « Où ? » : l'Europe, un pays, puis ses régions. Un pays à régions laisse la feuille ouverte pour choisir la suite. */
-export function TopScopeSheet({ visible, onClose, scope, countries, regions, onChange }: TopScopeSheetProps) {
-  const pick = (next: TopScope) => {
-    onChange(next);
-    onClose();
+/**
+ * « Où ? » : on descend du monde à la région. En haut, là où l'on est (toucher pour remonter) ; dessous, le niveau suivant.
+ * La feuille reste ouverte tant qu'il y a plus précis à choisir.
+ */
+export function TopScopeSheet({ visible, onClose, places, scope, onChange }: TopScopeSheetProps) {
+  const { spacing } = useTheme();
+  // Une région choisie : on montre ses voisines, pour en changer d'un geste.
+  const level: TopScope = { ...scope, region: null };
+  const path: TopScope[] = [
+    WORLD_SCOPE,
+    ...(scope.continent ? [{ ...WORLD_SCOPE, continent: scope.continent }] : []),
+    ...(scope.country ? [level] : []),
+  ];
+  const next = topChoices(places, level)
+    .map((choice) => {
+      const target: TopScope = scope.country
+        ? { ...level, region: choice.value }
+        : scope.continent
+          ? { ...level, country: choice.value }
+          : { ...level, continent: choice.value as Continent };
+      return { ...choice, target, label: scope.country ? choice.value : scope.continent ? countryName(choice.value) : scopeName(target) };
+    })
+    .sort((a, b) => a.label.localeCompare(b.label, 'fr'));
+  const section = scope.country ? 'regions' : scope.continent ? 'countries' : 'continents';
+
+  const pick = (target: TopScope) => {
+    onChange(target);
+    if (target.region || topChoices(places, target).length === 0) onClose();
   };
-  const country = countries.find((choice) => choice.value === scope.country);
+
   return (
     <Sheet visible={visible} onClose={onClose} title={t('tops.where')} scroll testID="tops-scope">
-      {country && regions.length > 1 ? (
-        <View>
-          <SectionHeader title={`${country.label} : ${t('tops.regions').toLowerCase()}`} />
-          <Card padding="none" elevated={false}>
+      <View style={{ gap: spacing.md }}>
+        <Card padding="none" elevated={false}>
+          {path.map((step, index) => (
             <SelectRow
-              title={t('tops.wholeCountry')}
-              subtitle={tn('tops.count', country.count)}
-              selected={!scope.region}
-              onPress={() => pick({ country: country.value, region: null })}
-              testID="scope-country-all"
+              key={scopeName(step)}
+              title={scopeName(step)}
+              selected={!scope.region && index === path.length - 1}
+              onPress={() => pick(step)}
+              testID={`scope-up-${index}`}
             />
-            {regions.map((region) => (
-              <SelectRow
-                key={region.value}
-                title={region.value}
-                subtitle={tn('tops.count', region.count)}
-                selected={scope.region === region.value}
-                onPress={() => pick({ country: country.value, region: region.value })}
-                testID={`scope-region-${region.value}`}
-              />
-            ))}
-          </Card>
-        </View>
-      ) : null}
-      <SectionHeader title={t(country ? 'tops.otherPlace' : 'tops.countries')} />
-      <Card padding="none" elevated={false}>
-        <SelectRow title={t('tops.europe')} selected={!scope.country} onPress={() => pick(EUROPE_SCOPE)} testID="scope-europe" />
-        {countries.map((choice) => (
-          <SelectRow
-            key={choice.value}
-            title={choice.label}
-            subtitle={tn('tops.count', choice.count)}
-            selected={scope.country === choice.value}
-            onPress={() => pick({ country: choice.value, region: null })}
-            testID={`scope-${choice.value}`}
-          />
-        ))}
-      </Card>
+          ))}
+        </Card>
+        <Button title={t('tops.see', { place: scopeName(scope) })} onPress={onClose} fullWidth testID="scope-see" />
+        {next.length > 0 ? (
+          <View>
+            <SectionHeader title={t(`tops.sections.${section}`)} />
+            <Card padding="none" elevated={false}>
+              {next.map((choice) => (
+                <SelectRow
+                  key={choice.value}
+                  title={choice.label}
+                  subtitle={tn('tops.count', choice.count)}
+                  selected={scope.region === choice.value}
+                  onPress={() => pick(choice.target)}
+                  testID={`scope-${choice.value}`}
+                />
+              ))}
+            </Card>
+          </View>
+        ) : null}
+      </View>
     </Sheet>
   );
 }

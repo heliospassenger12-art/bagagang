@@ -3,12 +3,14 @@ import { Image, Platform, StyleSheet, View } from 'react-native';
 
 import { appleMapsPlaceUrl, googleMapsPlaceUrl } from '@/domain/itinerary';
 import { photoCredit } from '@/domain/placePhotos';
-import type { TopKind, TopPlace } from '@/domain/tops';
+import { WORLD_SCOPE, type TopKind, type TopPlace } from '@/domain/tops';
 import { usePlacePhoto } from '@/features/discover/usePlacePhoto';
 import { t } from '@/i18n';
 import { openOfficialLink } from '@/services/officialLinks';
 import { openMapLink } from '@/services/places';
 import { Button, Sheet, Text, useTheme, useToast } from '@/ui';
+
+import { placeWhere } from './topNames';
 
 export interface TopPlaceSheetProps {
   place: TopPlace | null;
@@ -30,8 +32,8 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const openMap = async () => {
-    if (!place) return;
-    const url = Platform.OS === 'ios' ? appleMapsPlaceUrl(place, place.name) : googleMapsPlaceUrl(place);
+    if (!place?.point) return;
+    const url = Platform.OS === 'ios' ? appleMapsPlaceUrl(place.point, place.name) : googleMapsPlaceUrl(place.point);
     if (!(await openMapLink(url))) toast.show(t('tops.cannotOpen'), { tone: 'danger' });
   };
   const openArticle = async (url: string) => {
@@ -42,9 +44,7 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
     <Sheet visible={visible} onClose={onClose} onClosed={onClosed} title={place?.name ?? ''} scroll testID="top-place">
       {place ? (
         <View style={{ gap: spacing.md }}>
-          {place.town || place.region ? (
-            <Text tone="secondary">{[place.town, place.region].filter(Boolean).join(' · ')}</Text>
-          ) : null}
+          <Text tone="secondary">{placeWhere(place, WORLD_SCOPE)}</Text>
           {photo && failedUrl !== photo.url ? (
             <View style={{ gap: spacing.xs }}>
               <Image
@@ -62,7 +62,9 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
             </View>
           ) : null}
           <Button title={t('tops.createTrip')} icon="airplane-outline" onPress={() => onCreateTrip(place)} fullWidth testID="top-create-trip" />
-          <Button title={t('tops.map')} icon="map-outline" variant="secondary" onPress={() => void openMap()} fullWidth testID="top-map" />
+          {place.point ? (
+            <Button title={t('tops.map')} icon="map-outline" variant="secondary" onPress={() => void openMap()} fullWidth testID="top-map" />
+          ) : null}
           {place.articleUrl ? (
             <Button
               title={t('tops.article')}
@@ -73,9 +75,9 @@ export function TopPlaceSheet({ place, kind, visible, onClose, onClosed, onCreat
               testID="top-article"
             />
           ) : null}
-          {kind === 'beach' ? (
+          {kind !== 'park' ? (
             <Text variant="footnote" tone="secondary">
-              {t('tops.infoMissing')}
+              {t(kind === 'beach' ? 'tops.infoMissing' : 'tops.infoHike')}
             </Text>
           ) : null}
         </View>

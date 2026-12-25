@@ -2,30 +2,35 @@ import { router } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { TOP_BEACHES, TOP_PARKS } from '@/data/catalog/tops';
-import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { TOP_ATLAS, TOP_BEACHES, TOP_HIKES, TOP_PARKS } from '@/data/catalog/tops';
 import {
   decodeTop,
   EUROPE_SCOPE,
-  topCountries,
   topDestination,
   topOf,
-  topRegions,
+  widenScope,
   type TopKind,
   type TopPlace,
+  type TopRow,
   type TopScope,
 } from '@/domain/tops';
 import { t, tn } from '@/i18n';
 import { Button, Card, Divider, Icon, InfoButton, ListRow, Screen, ScreenHeader, SectionHeader, SegmentedControl, Text, useTheme } from '@/ui';
 
+import { countryName, placeWhere, scopeName } from './topNames';
 import { TopPlaceSheet } from './TopPlaceSheet';
 import { TopScopeSheet } from './TopScopeSheet';
 
-const PLACES: Record<TopKind, readonly TopPlace[]> = { beach: TOP_BEACHES.map(decodeTop), park: TOP_PARKS.map(decodeTop) };
+const ROWS: Record<TopKind, readonly TopRow[]> = { beach: TOP_BEACHES, hike: TOP_HIKES, park: TOP_PARKS };
+const decoded: Partial<Record<TopKind, readonly TopPlace[]>> = {};
+/** Décodé une fois par genre, à sa première ouverture. */
+const placesOf = (kind: TopKind): readonly TopPlace[] => (decoded[kind] ??= ROWS[kind].map((row) => decodeTop(row, TOP_ATLAS)));
 
-export function countryName(code: string): string {
-  return DESTINATION_COUNTRIES[code]?.name ?? code;
-}
+const INFO: Record<TopKind, string[]> = {
+  beach: [t('tops.info'), t('tops.infoOthers'), t('tops.infoEurope'), t('tops.infoMissing'), t('tops.infoAdvice')],
+  hike: [t('tops.info'), t('tops.infoHike'), t('tops.infoAdvice')],
+  park: [t('tops.info'), t('tops.infoAdvice')],
+};
 
 /** « Les tops » : un genre, un endroit, et la liste numérotée des plus connus. */
 export function TopsScreen() {
@@ -37,24 +42,17 @@ export function TopsScreen() {
   const [showing, setShowing] = useState(false);
   const wantsTrip = useRef<TopPlace | null>(null);
 
-  const places = PLACES[kind];
+  const places = placesOf(kind);
   const list = useMemo(() => topOf(places, scope), [places, scope]);
-  const countries = useMemo(
-    () => topCountries(places).sort((a, b) => countryName(a.value).localeCompare(countryName(b.value), 'fr')),
-    [places],
-  );
-  const regions = useMemo(() => (scope.country ? topRegions(places, scope.country) : []), [places, scope.country]);
   // Sans vrai article, rien ne permet de classer : ces lieux n'ont pas de numéro.
   const ranked = list.filter((place) => place.fame > 0);
   const others = list.filter((place) => place.fame === 0);
-  const placeLabel = scope.region ?? (scope.country ? countryName(scope.country) : t('tops.europe'));
+  const placeLabel = scopeName(scope);
 
   const changeKind = (next: TopKind) => {
     setKind(next);
     // Ce pays ou cette région peut n'avoir aucun lieu de l'autre genre.
-    if (topOf(PLACES[next], scope).length > 0) return;
-    const country = { country: scope.country, region: null };
-    setScope(topOf(PLACES[next], country).length > 0 ? country : EUROPE_SCOPE);
+    setScope(widenScope(placesOf(next), scope));
   };
 
   const open = (place: TopPlace) => {
@@ -62,8 +60,7 @@ export function TopsScreen() {
     setShowing(true);
   };
 
-  const subtitleOf = (place: TopPlace) =>
-    [place.town, scope.region ? null : place.region, scope.country ? null : countryName(place.country)].filter(Boolean).join(' · ');
+  const subtitleOf = (place: TopPlace) => placeWhere(place, scope);
 
   return (
     <Screen
@@ -76,7 +73,7 @@ export function TopsScreen() {
           right={
             <InfoButton
               title={t('tops.title')}
-              lines={kind === 'beach' ? [t('tops.info'), t('tops.infoOthers'), t('tops.infoEurope'), t('tops.infoMissing')] : [t('tops.info')]}
+              lines={INFO[kind]}
               testID="tops-info"
             />
           }
@@ -87,6 +84,7 @@ export function TopsScreen() {
         <SegmentedControl
           options={[
             { value: 'beach', label: t('tops.kinds.beach'), icon: 'umbrella-outline' },
+            { value: 'hike', label: t('tops.kinds.hike'), icon: 'walk-outline' },
             { value: 'park', label: t('tops.kinds.park'), icon: 'balloon-outline' },
           ]}
           value={kind}
@@ -110,14 +108,7 @@ export function TopsScreen() {
           </View>
         ) : null}
       </View>
-      <TopScopeSheet
-        visible={choosing}
-        onClose={() => setChoosing(false)}
-        scope={scope}
-        countries={countries.map((choice) => ({ ...choice, label: countryName(choice.value) }))}
-        regions={regions}
-        onChange={setScope}
-      />
+      <TopScopeSheet visible={choosing} onClose={() => setChoosing(false)} places={places} scope={scope} onChange={setScope} />
       <TopPlaceSheet
         place={opened}
         kind={kind}
@@ -127,7 +118,8 @@ export function TopsScreen() {
         onClosed={() => {
           const place = wantsTrip.current;
           wantsTrip.current = null;
-          if (place) router.push(`/trip/new?destination=${encodeURIComponent(`${topDestination(place)}, ${countryName(place.country)}`)}`);
+          const country = place?.areas[0]?.country;
+          if (place && country) router.push(`/trip/new?destination=${encodeURIComponent(`${topDestination(place)}, ${countryName(country)}`)}`);
         }}
         onCreateTrip={(place) => {
           wantsTrip.current = place;
