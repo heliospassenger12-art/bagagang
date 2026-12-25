@@ -70,12 +70,17 @@ export const account = {
     copied: 'Code copié',
     copyLink: 'Copier le lien',
     linkCopied: 'Lien copié',
+    cancel: 'Annuler le lien',
+    cancelTitle: 'Annuler le lien ?',
+    cancelMessage: 'Plus personne ne pourra entrer avec. Les participants restent.',
+    cancelled: 'Lien annulé',
     sealedTitle: 'Voyage chiffré',
     sealedHint: 'Le lien contient la clé du voyage. Envoyez-le seulement à vos amis.',
     shareLinkMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}',
     shareMessage: 'Rejoins notre voyage « {name} » sur BagaGang : {link}\nOu tape le code {code} dans « Rejoindre un voyage ».',
     online: 'En ligne',
-    onlineHint: 'Dépenses, listes, programme, billets, photos et chat se mettent à jour chez tous.',
+    onlineHint: 'Dépenses, listes, programme et chat se mettent à jour chez tous.',
+    onlineHintWeb: 'Sur le site, les fichiers (photos, PDF) restent sur votre téléphone.',
   },
 
   join: {
@@ -94,6 +99,8 @@ export const account = {
     whoHint: 'L’organisateur a prévu ces prénoms. Vous gardez le nom de votre choix.',
     notListed: 'Pas dans la liste',
     joined: 'Bienvenue dans le voyage !',
+    already: 'Vous êtes déjà dans ce voyage.',
+    open: 'Ouvrir le voyage',
     notFound: 'Ce code ne correspond à aucun voyage.',
     invalidCode: 'Le code a 8 lettres et chiffres.',
     needsLink: 'Ce voyage est chiffré. Ouvrez ou collez le lien complet reçu.',
@@ -101,6 +108,8 @@ export const account = {
 
   recovery: {
     title: 'Code de secours',
+    reminderTitle: 'Notez votre code de secours',
+    reminderHint: 'Sans lui, un téléphone perdu ferme vos voyages.',
     rowHint: 'Il rouvre vos voyages sur un autre téléphone.',
     hint: 'Vos voyages en ligne sont chiffrés. Sur un nouveau téléphone, ou si celui-ci est effacé, ce code les rouvre. Personne d’autre ne l’a : notez-le.',
     copy: 'Copier',

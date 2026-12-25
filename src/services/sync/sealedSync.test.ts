@@ -12,7 +12,7 @@ import type { ID, User, UserProfile } from '@/domain/types';
 import { linkAccount } from '@/services/account';
 import type { ServiceErrorCode } from '@/services/errors';
 import { reportMessage, setReportSenderForTests } from '@/services/moderation';
-import { createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
+import { cancelInvite, createInvite, inviteLink, joinTripWithCode, previewInvite, shareTripOnline } from '@/services/onlineTrips';
 import { enterRecoveryCode, newCode } from '@/services/recovery';
 
 import { setRemoteForTests, settleForTests, stopSync, syncNow } from './engine';
@@ -204,6 +204,22 @@ describe('invitation', () => {
     expect(db.get('trips', TRIP)).toMatchObject({ name: 'Lisbonne', memberIds: [ALICE, BRUNO], plannedGuests: [] });
     expect(titles()).toEqual(['Dîner', 'Taxi']);
     expect(db.list('messages')[0]?.text).toBe('Rendez-vous 8 h');
+  });
+
+  it('un lien annulé ne marche plus, même avec la clé ; le suivant marche', async () => {
+    const link = await aliceShares();
+    await cancelInvite(TRIP, ALICE);
+    const alice = snapshot();
+    await newPhone(BRUNO, 'Bruno');
+    await refused(joinTripWithCode(link, BRUNO), 'not-found');
+    expect(server.members).toHaveLength(1);
+    const bruno = snapshot();
+    await use(alice);
+    const fresh = inviteLink(await createInvite(TRIP, ALICE), TRIP);
+    expect(fresh).not.toBe(link);
+    await use(bruno);
+    await joinTripWithCode(fresh, BRUNO);
+    expect(server.members).toHaveLength(2);
   });
 
   it('refuse une mauvaise clé, et un lien à clé vers un voyage en clair', async () => {

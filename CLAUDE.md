@@ -545,7 +545,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Base déjà installée : `supabase/mise-a-jour-2026-12-20.sql` (appliqué en ligne).
 - **Invitations** : codes faits par le SERVEUR (`create_invite`, 30 jours, 10 essais ratés par heure → `too-many`),
   lus par `invite_preview` / `join_trip` ; retirer quelqu'un annule les codes. L'app n'insère jamais de participant
-  ni d'invitation elle-même.
+  ni d'invitation elle-même. « Annuler le lien » (`cancelInvite`) efface les codes du voyage.
 - **Fichiers en ligne** : chemin `^(media|thumbnails|tickets|chat|postcards|montages)/nom` seulement
   (`isSharedFilePath`, `src/domain/remoteShape.ts`) ; seul l'auteur d'une ligne dépose ses fichiers
   (`FILE_AUTHOR_FIELD`) ; une ligne ne peut citer que le fichier déposé par son auteur (`protect_file_citation`) ;
@@ -572,6 +572,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'app : Réglages › Sécurité (`AppLockGate`, `src/services/appLock.ts`, téléphone seulement). Tout nouveau magasin
   de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
   se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
+  Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
   `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché.
 - **Chiffrement de bout en bout** (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`) : ACTIF en ligne depuis le 25/12

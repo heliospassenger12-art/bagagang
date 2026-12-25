@@ -2,7 +2,7 @@ import { ThemeProvider } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useStorageLocked, useStoresHydrated } from '@/data/hydration';
 import { useSession } from '@/data/session';
 import { AppLockGate } from '@/features/common/AppLockGate';
+import { WebLockGate } from '@/features/common/WebLockGate';
 import { StorageLockedScreen } from '@/features/common/StorageLockedScreen';
 import { useBackgroundTasks } from '@/features/common/useBackgroundTasks';
 import { LaunchVideo } from '@/features/launch/LaunchVideo';
@@ -84,7 +85,7 @@ function RootNavigator() {
         <StartVeil />
         {launching ? <LaunchVideo onDone={() => setLaunching(false)} /> : null}
         {/* Verrou de l'app (Réglages › Sécurité) : par-dessus tout le reste. */}
-        <AppLockGate />
+        {Platform.OS === 'web' ? <WebLockGate /> : <AppLockGate />}
       </ToastProvider>
     </ThemeProvider>
   );

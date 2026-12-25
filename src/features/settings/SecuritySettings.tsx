@@ -1,22 +1,20 @@
 import { Platform, View } from 'react-native';
 
-import { useSyncState } from '@/data/syncState';
 import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { t } from '@/i18n';
 import { SectionHeader, useTheme } from '@/ui';
 
 import { AppLockSetting } from './AppLockSetting';
+import { WebLockSetting } from './WebLockSetting';
 
-/** Réglages › Sécurité : verrou de l'app (téléphone) et code de secours (voyages chiffrés). */
+/** Réglages › Sécurité : verrou de l'app (Face ID sur téléphone, code sur le site) et code de secours (voyages chiffrés). */
 export function SecuritySettings() {
   const { spacing } = useTheme();
-  const hasCode = useSyncState((state) => state.accountUserId !== null && (state.keyringLocked || state.recoveryCode !== null));
-  if (Platform.OS === 'web' && !hasCode) return null;
   return (
     <>
       <SectionHeader title={t('settings.security.section')} />
       <View style={{ gap: spacing.sm }}>
-        <AppLockSetting />
+        {Platform.OS === 'web' ? <WebLockSetting /> : <AppLockSetting />}
         <RecoveryRow kind="setting" />
       </View>
     </>

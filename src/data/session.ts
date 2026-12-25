@@ -18,6 +18,14 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 
 export type OrganizeView = 'agenda' | 'list';
 
+/** Code d'ouverture du site : empreinte du code, erreurs de suite, attente imposée (voir `services/webLock.ts`). */
+export interface WebLock {
+  salt: string;
+  print: string;
+  fails: number;
+  until: number;
+}
+
 export interface SessionState {
   /** Le vrai propriétaire de ce téléphone (créé à l'accueil). */
   deviceUserId: ID | null;
@@ -103,6 +111,8 @@ export interface SessionState {
   catalogAutoOff: boolean;
   /** Verrou de l'app : Face ID ou code du téléphone demandé à chaque ouverture (réglé sur ce téléphone). */
   appLock: boolean;
+  /** Code d'ouverture sur le site (`null` : pas de code). */
+  webLock: WebLock | null;
 }
 
 const initialState: SessionState = {
@@ -129,6 +139,7 @@ const initialState: SessionState = {
   inspirationLikedByUser: {},
   catalogAutoOff: false,
   appLock: false,
+  webLock: null,
 };
 
 export const useSessionStore = create<SessionState>()(

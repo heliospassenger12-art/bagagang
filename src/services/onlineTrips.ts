@@ -110,6 +110,17 @@ export async function createInvite(tripId: ID, actorId: ID): Promise<string> {
   }
 }
 
+/** Annule le lien d'invitation : plus personne n'entre avec. « Créer le lien » en donne ensuite un nouveau. */
+export async function cancelInvite(tripId: ID, actorId: ID): Promise<void> {
+  const { me, remote } = requireAccount(actorId);
+  if (!db.get('trips', tripId)?.memberIds.includes(me)) throw new ServiceError('forbidden', 'not a member');
+  try {
+    await remote.cancelInvites(tripId);
+  } catch (error) {
+    throw fromRemote(error);
+  }
+}
+
 /**
  * Lien d'invitation à envoyer : la version web quand elle est en ligne (il marche pour tout le
  * monde, iPhone ou Android, app installée ou non), sinon le lien qui ouvre l'app BagaGang.

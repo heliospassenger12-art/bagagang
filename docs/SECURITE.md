@@ -15,7 +15,7 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 | Sujet | Protection |
 |---|---|
 | Lire le voyage d'un autre | Impossible sans en être participant (règles de la base, testées). |
-| Entrer dans un voyage | Seulement avec un code d'invitation fait par le serveur : 30 jours de validité, 10 essais ratés par heure au plus, annulé dès qu'une personne est retirée du voyage. |
+| Entrer dans un voyage | Seulement avec un code d'invitation fait par le serveur : 30 jours de validité, 10 essais ratés par heure au plus, annulé dès qu'une personne est retirée du voyage, ou à la main (« Annuler le lien »). |
 | Élément privé | Lu par son auteur seul ; un élément « pour certains » par ces personnes seulement. Retirer un partage le fait disparaître des autres téléphones. |
 | Photos, billets, vidéos en ligne | Dossier privé. Un fichier n'est lisible que par qui voit l'élément qui le cite. On ne peut ni écraser ni s'approprier le fichier d'un autre. Les fichiers devenus inutiles sont effacés automatiquement. |
 | Compte | Connexion par e-mail, sans mot de passe à voler. Session rangée dans le coffre chiffré du téléphone (Trousseau iOS / Keystore Android), jamais dans une sauvegarde. |
@@ -47,6 +47,9 @@ corrections qui ont suivi. Écrit pour être lu sans être développeur.
 - **« Mes papiers »** : la photo du passeport est un fichier chiffré. La clé ne quitte pas CE
   téléphone (ni sauvegarde, ni transfert). Plus de vignette ; l'image n'existe en clair que le temps
   de la regarder.
+- **Code d'ouverture du site** : Réglages › Sécurité. 6 chiffres à l'ouverture et après une minute d'absence. Seule une
+  empreinte lente du code est gardée, sur ce navigateur ; attente de plus en plus longue après 5 erreurs. Il protège d'un
+  téléphone prêté ou trouvé, pas d'un spécialiste qui a l'appareil déverrouillé. Code oublié : tout effacer ici, puis se reconnecter.
 - **Verrou de l'app** : Réglages › Sécurité. Face ID ou le code à chaque ouverture ; le contenu
   est caché dans le sélecteur d'apps.
 - **« Réinitialiser »** change la clé : les anciennes données deviennent illisibles pour toujours.

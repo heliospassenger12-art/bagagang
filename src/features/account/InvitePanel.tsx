@@ -5,8 +5,8 @@ import type { TripContext } from '@/data/hooks';
 import { formatInviteCode } from '@/domain/sync';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
-import { copyInviteCode, createInvite, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
-import { Button, Card, Icon, Text, useTheme, useToast } from '@/ui';
+import { cancelInvite, copyInviteCode, createInvite, inviteLink, inviteNeedsLink, shareInviteMessage } from '@/services/onlineTrips';
+import { Button, Card, confirm, Icon, Text, useTheme, useToast } from '@/ui';
 
 import { useNameGate } from './useNameGate';
 
@@ -56,6 +56,26 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
     if (await copyInviteCode(text)) toast.show(t(sealed ? 'account.invite.linkCopied' : 'account.invite.copied'), { tone: 'success' });
   };
 
+  const cancel = async () => {
+    const sure = await confirm({
+      title: t('account.invite.cancelTitle'),
+      message: t('account.invite.cancelMessage'),
+      confirmLabel: t('account.invite.cancel'),
+      destructive: true,
+    });
+    if (!sure || busy) return;
+    setBusy(true);
+    try {
+      await cancelInvite(tripId, me.id);
+      setCode(null);
+      toast.show(t('account.invite.cancelled'), { tone: 'success' });
+    } catch (error) {
+      toast.show(errorMessage(error), { tone: 'danger' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <View style={{ gap: spacing.lg }}>
       {code ? (
@@ -96,6 +116,7 @@ export function InvitePanel({ ctx }: InvitePanelProps) {
             fullWidth
             testID="invite-copy"
           />
+          <Button title={t('account.invite.cancel')} variant="ghost" onPress={() => void cancel()} loading={busy} fullWidth testID="invite-cancel" />
         </>
       ) : (
         <Button

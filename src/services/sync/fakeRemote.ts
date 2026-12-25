@@ -482,6 +482,11 @@ export function createFakeServer(): FakeServer {
         server.invites.push({ code, trip_id: tripId, created_by: me });
         return code;
       },
+      async cancelInvites(tripId) {
+        guard();
+        // Comme la règle du serveur : quelqu'un d'extérieur n'efface rien, sans erreur.
+        if (isMember(tripId, me)) server.invites = server.invites.filter((invite) => invite.trip_id !== tripId);
+      },
       async invitePreview(code): Promise<InvitePreview | null> {
         guard();
         inviteGuard(me);

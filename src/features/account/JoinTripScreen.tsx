@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { useCurrentUser } from '@/data/hooks';
 import { useSession } from '@/data/session';
 import { syncState, useSyncState } from '@/data/syncState';
+import { db } from '@/data/db';
 import { formatDateRange } from '@/domain/dates';
 import type { ISODate } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -87,6 +88,15 @@ export function JoinTripScreen() {
     }
   };
 
+  // Son propre lien, ou un voyage déjà rejoint : rien à rejoindre.
+  const already = preview !== null && !!db.get('trips', preview.trip_id)?.memberIds.includes(me);
+
+  const openTrip = () => {
+    if (!preview) return;
+    syncState.set({ pendingInviteCode: null, pendingInviteKey: null });
+    router.replace(`/trip/${preview.trip_id}`);
+  };
+
   return (
     <Screen scroll keyboardAvoiding header={header} testID="join">
       <View style={{ gap: spacing.lg, marginTop: spacing.md }}>
@@ -120,7 +130,7 @@ export function JoinTripScreen() {
                 </Text>
               </View>
             </Card>
-            {(preview.planned_guests ?? []).length > 0 ? (
+            {!already && (preview.planned_guests ?? []).length > 0 ? (
               <View style={{ gap: spacing.sm }} testID="join-who">
                 <Text variant="headline">{t('account.join.whoTitle')}</Text>
                 <Text variant="footnote" tone="secondary">
@@ -145,10 +155,11 @@ export function JoinTripScreen() {
                 </View>
               </View>
             ) : null}
+            {already ? <Text testID="join-already">{t('account.join.already')}</Text> : null}
             <Button
-              title={t('account.join.join')}
+              title={t(already ? 'account.join.open' : 'account.join.join')}
               icon="enter-outline"
-              onPress={() => withName(() => void join())}
+              onPress={already ? openTrip : () => withName(() => void join())}
               loading={busy}
               fullWidth
               testID="join-confirm"

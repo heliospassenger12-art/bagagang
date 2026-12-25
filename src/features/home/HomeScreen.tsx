@@ -93,6 +93,7 @@ export function HomeScreen() {
               <OfflineBanner />
               <SimulationBanner />
               <RecoveryRow kind="locked" />
+              <RecoveryRow kind="reminder" />
             </View>
           </View>
         }

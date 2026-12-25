@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { useTripContext } from '@/data/hooks';
 import { useIsTripOnline, useSyncState } from '@/data/syncState';
@@ -69,6 +69,11 @@ export default function InviteScreen() {
               <Text variant="footnote" tone="secondary">
                 {t('account.invite.onlineHint')}
               </Text>
+              {Platform.OS === 'web' ? (
+                <Text variant="footnote" tone="secondary">
+                  {t('account.invite.onlineHintWeb')}
+                </Text>
+              ) : null}
               <SyncStatusLine />
             </View>
           </Card>

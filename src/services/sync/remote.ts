@@ -70,6 +70,8 @@ export interface Remote {
    * 3 jours, sinon un nouveau ; il expire au bout de 30 jours). Réservé aux participants.
    */
   createInvite(tripId: string): Promise<string>;
+  /** Annule tous les codes d'invitation du voyage. */
+  cancelInvites(tripId: string): Promise<void>;
   /** Aperçu d'une invitation, ou `null` si le code n'existe pas ou a expiré. */
   invitePreview(code: string): Promise<InvitePreview | null>;
   /**
@@ -210,6 +212,10 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       fail(error, status);
       if (typeof data !== 'string' || data === '') throw new RemoteFailure('no invite code', null, status);
       return data;
+    },
+    async cancelInvites(tripId) {
+      const { error, status } = await client.from('trip_invites').delete().eq('trip_id', tripId);
+      fail(error, status);
     },
     async invitePreview(code) {
       const { data, error, status } = await client.rpc('invite_preview', { p_code: code });
