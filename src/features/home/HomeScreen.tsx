@@ -216,6 +216,15 @@ export function HomeScreen() {
               </>
             ) : null}
             <ListRow
+              title={t('tops.entry')}
+              subtitle={t('tops.entryHint')}
+              left={<Icon name="trophy-outline" tone="primary" />}
+              onPress={() => router.push('/tops')}
+              chevron
+              testID="open-tops"
+            />
+            <Divider inset={56} />
+            <ListRow
               title={t('globe.title')}
               subtitle={t('globe.entryHint')}
               left={<Icon name="earth" tone="primary" />}

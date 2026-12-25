@@ -511,6 +511,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`/trip/<id>/discover/excursions` ; entrées : Programme, Explorer › Agenda, thèmes « Dehors » et « Sensations ») : recherches web
   neutres, et `office=guide` / `shop=travel_agency` d'OpenStreetMap (part `guide` du catalogue du séjour), jamais déduit d'un nom.
   Import : genre `excursion` dans `bookingImport.ts`, seulement ce qui est écrit.
+- **« Les tops »** (`src/features/tops/`, `src/domain/tops.ts`, `/tops`, ligne sur l'accueil) : 100 lieux au plus par
+  région, pays et Europe, rangés par notoriété (nombre de Wikipédia, sans ceux des robots) ; sans article, pas de numéro.
+  `src/data/catalog/tops.ts` est GÉNÉRÉ par `docs/tops/gen.py` (méthode : `docs/tops/README.md`) : ne pas l'éditer.
 - **« Où partir ? »** (`src/features/inspiration/`, `src/domain/inspiration.ts`, `/inspiration`, entrée sur l'accueil) :
   10 envies, 100 destinations d'Europe hors du « top 100 », une par une en plein écran (« Ça me tente » / « Passer »,
   geste ET boutons). `src/data/inspiration.ts` est GÉNÉRÉ par `docs/destinations/inspiration.py` depuis

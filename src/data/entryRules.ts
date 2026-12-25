@@ -13,7 +13,7 @@ export const ENTRY_RULES_CHECKED_ON = '2026-12-16';
  * site officiel. Pour eux l'écran ne dit rien des papiers : il renvoie au site du ministère.
  * Un pays sort de cette liste le jour où sa règle est relevée (jamais écrite de mémoire).
  */
-export const ENTRY_RULES_PENDING: readonly string[] = ['LI', 'AD', 'UA', 'BY', 'RU', 'GE', 'AM', 'AZ'];
+export const ENTRY_RULES_PENDING: readonly string[] = ['FO', 'JE', 'LI', 'AD', 'UA', 'BY', 'RU', 'GE', 'AM', 'AZ'];
 
 /** Site officiel des conseils aux voyageurs (ministère de l'Europe et des Affaires étrangères). */
 export const ENTRY_ADVICE_SITE = 'https://www.diplomatie.gouv.fr/';
