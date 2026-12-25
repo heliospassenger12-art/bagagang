@@ -8,7 +8,7 @@ import { createContext, createElement, useContext, useMemo, type ReactNode } fro
 import type { ID, Trip, User } from '@/domain/types';
 
 import { useRow, useTable } from './db';
-import { useCurrentUserId, useSession } from './session';
+import { useCurrentUserId } from './session';
 
 export function useUser(id: ID | null | undefined): User | undefined {
   return useRow('users', id);

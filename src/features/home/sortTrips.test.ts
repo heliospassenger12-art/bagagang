@@ -44,6 +44,19 @@ describe('sortTrips', () => {
     expect(sortTrips(trips, today).past.map((item) => item.name)).toEqual(['récent', 'ancien']);
   });
 
+  it('l’ordre choisi passe avant les dates, sans mélanger voyages terminés et à venir', () => {
+    const order = ['ancien', 'lointain', 'récent', 'en cours', 'bientôt'];
+    const sorted = sortTrips(trips, today, order);
+    expect(sorted.current.map((item) => item.name)).toEqual(['départ aujourd’hui', 'lointain', 'en cours', 'bientôt']);
+    expect(sorted.past.map((item) => item.name)).toEqual(['ancien', 'récent']);
+  });
+
+  it('garde les voyages épinglés tout en haut, même terminés', () => {
+    const sorted = sortTrips(trips, today, [], ['ancien', 'lointain']);
+    expect(sorted.current.map((item) => item.name)).toEqual(['lointain', 'ancien', 'en cours', 'départ aujourd’hui', 'bientôt']);
+    expect(sorted.past.map((item) => item.name)).toEqual(['récent']);
+  });
+
   it('accepte une liste vide', () => {
     expect(sortTrips([], today)).toEqual({ current: [], past: [] });
   });

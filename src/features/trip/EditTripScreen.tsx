@@ -8,12 +8,12 @@ import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setTripMobility } from '@/services/transport';
 import { deleteTrip, updateTrip } from '@/services/trips';
-import { Button, ScreenHeader, confirm, useToast } from '@/ui';
+import { Button, ScreenHeader, useToast } from '@/ui';
 
 import { CompanionCounters } from './CompanionCounters';
+import { confirmTripDelete } from './confirmTripDelete';
 import { resolveParticipants } from './resolveParticipants';
 import { TripForm } from './TripForm';
-import { tripDeleteMessage } from './tripDeleteMessage';
 import { TripUnavailable } from './TripUnavailable';
 import { tripToValues, type TripFormValues } from './tripFormModel';
 
@@ -39,10 +39,6 @@ export function EditTripScreen() {
     }
     return Array.from(ids);
   }, [expenses]);
-
-  // Cartes postales et montages cités dans la confirmation de suppression.
-  const tripPostcards = useRows('postcards', (row) => row.tripId === tripId, [tripId]);
-  const tripMontages = useRows('montages', (row) => row.tripId === tripId, [tripId]);
 
   if (!context || !initialValues) return <TripUnavailable />;
   const { trip, me } = context;
@@ -80,12 +76,7 @@ export function EditTripScreen() {
 
   // Supprimer : rangé ici, tout en bas, loin des gestes de tous les jours (créateur seulement).
   const removeTrip = async () => {
-    const confirmed = await confirm({
-      title: t('trip.overview.deleteConfirmTitle', { name: trip.name }),
-      message: tripDeleteMessage(trip, me.id, { postcards: tripPostcards, montages: tripMontages }),
-      confirmLabel: t('common.delete'),
-      destructive: true,
-    });
+    const confirmed = await confirmTripDelete(trip, me.id);
     if (!confirmed) return;
     try {
       // On quitte d'abord les écrans du voyage : ils ne doivent pas afficher « voyage introuvable ».

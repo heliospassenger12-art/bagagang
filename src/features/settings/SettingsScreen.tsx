@@ -14,7 +14,6 @@ import { CatalogSetting } from '@/features/stay/CatalogSetting';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
-import { haptics } from '@/services/haptics';
 import { resetApp } from '@/services/users';
 import { sounds } from '@/services/sounds';
 import {

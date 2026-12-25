@@ -1,11 +1,12 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, View, type DimensionValue } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { GestureDetector } from 'react-native-gesture-handler';
 
 import { AGENDA_END_HOUR, AGENDA_HEIGHT, AGENDA_HOUR_HEIGHT, AGENDA_START_HOUR, layoutAgenda, nowOffset, type AgendaBox } from '@/domain/dayAgenda';
 import type { ISODate, TimeZone } from '@/domain/types';
 import { haptics } from '@/services/haptics';
 import { a11yState, Icon, PressableScale, Text, tonePalette, useTheme, type IconName, type Tone } from '@/ui';
+import { useHoldScroll, useLongPressDrag } from '@/ui/useHoldScroll';
 
 export interface AgendaBlock {
   key: string;
@@ -122,13 +123,15 @@ function Block({ block, box, zoom }: { block: AgendaBlock; box: AgendaBox; zoom:
   // Appui long puis glisser : le bloc suit le doigt. Le toucher qui termine un déplacement ne coche rien.
   const [move, setMove] = useState<{ dx: number; dy: number } | null>(null);
   const droppedAt = useRef(0);
+  const holdScroll = useHoldScroll();
   const drag = block.drag;
-  const pan = usePanGesture({
+  const pan = useLongPressDrag({
     disableReanimated: true,
     enabled: !!drag,
     activateAfterLongPress: LONG_PRESS_MS,
     onActivate: () => {
       haptics.medium();
+      holdScroll(true);
       setMove({ dx: 0, dy: 0 });
       drag?.onStart?.();
     },
@@ -141,7 +144,10 @@ function Block({ block, box, zoom }: { block: AgendaBlock; box: AgendaBox; zoom:
       setMove(null);
       drag?.onDrop({ dx: event.translationX, dy: event.translationY / zoom, x: event.absoluteX, y: event.absoluteY });
     },
-    onFinalize: () => setMove(null),
+    onFinalize: () => {
+      holdScroll(false);
+      setMove(null);
+    },
   });
   const press = () => {
     if (Date.now() - droppedAt.current > 400) block.onPress();

@@ -108,6 +108,10 @@ export interface SessionState {
    * autour de ses voyages (Réglages). Il reste possible à la demande.
    */
   catalogAutoOff: boolean;
+  /** « Mes voyages » : l'ordre choisi à la main (vide : par dates). Sur ce téléphone seulement, chacun le sien. */
+  tripOrder: ID[];
+  /** « Mes voyages » : les voyages épinglés, toujours tout en haut. Sur ce téléphone seulement. */
+  pinnedTripIds: ID[];
   /** Verrou de l'app : Face ID ou code du téléphone demandé à chaque ouverture (réglé sur ce téléphone). */
   appLock: boolean;
   /** Code d'ouverture sur le site (`null` : pas de code). */
@@ -137,6 +141,8 @@ const initialState: SessionState = {
   prepByKey: {},
   inspirationLikedByUser: {},
   catalogAutoOff: false,
+  tripOrder: [],
+  pinnedTripIds: [],
   appLock: false,
   webLock: null,
 };

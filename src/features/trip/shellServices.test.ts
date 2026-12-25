@@ -436,10 +436,12 @@ describe('voyages', () => {
     ];
     const montages = [montage('mon-film', me.id), montage('film-lea', lea.id), montage('film-malik', malik.id, 'custom', [lea.id])];
     expect(tripDeleteMessage(trip, me.id, { postcards, montages })).toBe(
-      'Les listes, dépenses, albums, billets, événements, messages, cartes postales et montages vidéo de ce voyage seront ' +
+      'Êtes-vous sûr ? Les listes, dépenses, albums, billets, événements, messages, cartes postales et montages vidéo de ce voyage seront ' +
         'supprimés, avec leurs photos et leurs vidéos. Vous perdrez notamment 3 cartes postales et 1 montage vidéo. ' +
         'Enregistrez d’abord dans Photos ce que vous voulez garder. Cette action est définitive.',
     );
+    expect(plain).not.toContain('autres participants');
+    expect(tripDeleteMessage(trip, me.id, { postcards: [], montages: [], shared: true })).toContain('disparaîtra aussi chez les autres participants');
     // Seulement des montages visibles : pas de « 0 carte postale ».
     expect(tripDeleteMessage(trip, me.id, { postcards: [postcards[3]], montages })).toContain(
       'Vous perdrez notamment 1 montage vidéo.',

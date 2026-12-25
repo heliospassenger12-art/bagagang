@@ -17,6 +17,8 @@ perdre les voyages déjà enregistrés sur le téléphone.
 ## Stack
 
 - **Expo SDK 58** (React Native 0.88, React 19, TypeScript strict), **Expo Router** (routes dans `src/app/`).
+- **Appui long puis glisser sur le site** : toujours `useLongPressDrag` + `useHoldScroll` (`src/ui/useHoldScroll.ts`), sinon la page ne défile
+  plus sous le doigt.
 - **Proposition de séjour, agenda** : un créneau proposé se déplace (appui long puis glisser : autre heure par pas de 15 min, à gauche/droite =
   veille/lendemain, ou lâché sur une date = ce jour aux mêmes heures ; `moveSpan`, `moves` dans `OrganizeScreen`). Téléphone tourné :
   plusieurs jours côte à côte. L'app est verrouillée en portrait au démarrage (`services/orientation.ts`), cet écran seul libère le paysage.
@@ -711,7 +713,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   réveille chaque scène (`Scenes.tsx`) ; au toucher, `StartVeil` (posé à la racine) emmène à l'écran suivant. Une seule
   horloge, transform et opacité seulement, textes immobiles, rien ne bouge au repos, état final direct avec « Réduire les
   animations ». Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
-  mes voyages, deux tuiles (importer, « Où partir ? » : `StartTiles`), puis des lignes (rejoindre, exemple avant le premier
+  mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
+  on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
+  `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), deux tuiles (importer, « Où partir ? » : `StartTiles`), puis des lignes (rejoindre, exemple avant le premier
   voyage, globe, souvenirs, avis) → TROIS QUESTIONS, une
   par écran (`StepScreen` : bandeau Lagon, trois traits, un seul bouton, « Passer » si utile) : 1 « Où et quand ? »
   (`NewTripForm` : destination et dates, RIEN d'autre ; le nom est celui de la destination et se change dans « Modifier le
