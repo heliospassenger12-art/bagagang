@@ -12,6 +12,13 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] « Avec vous » : régler 2 bébés, 1 chien, 1 chat, puis Nouvelle liste → « Valise de bébé » : les quantités doublent.
 - [ ] Envies : les thèmes sont rangés par catégories ; un voyage « Bivouac… » n'ouvre pas les mêmes qu'une ville.
 
+## Améliorations du bilan (25 décembre)
+
+- [ ] Explorer : une seule rangée de boutons. « Goûts du groupe ⌄ » ouvre les thèmes, un choix referme la liste.
+- [ ] Accueil : quand un ami ajoute quelque chose, la carte du voyage dit « 3 nouveautés » ; « Vu » dans le voyage l'efface.
+- [ ] Programme : la visite d'un lieu connu montre sa photo. Transports : la ville est illustrée.
+- [ ] Souvenirs › « Le voyage en une image » : carte du trajet, puis « Partager l'image » (site et app).
+
 ## 0. Créer un voyage en trois questions (nouveau)
 - [ ] Accueil → « Nouveau voyage » : la destination n'est demandée qu'une fois.
 - [ ] Dates : toucher le départ puis le retour, le calendrier ne se ferme qu'après le deuxième.

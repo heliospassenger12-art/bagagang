@@ -10,6 +10,8 @@ import { Icon, PressableScale, Text, useTheme } from '@/ui';
 import { motion } from '@/ui/motion';
 import { useHoldScroll, useLongPressDrag } from '@/ui/useHoldScroll';
 
+import { useTripNews } from '@/features/trip/useTripNews';
+
 import { TRIP_CARD_HEIGHT, TripCard } from './TripCard';
 import { moveItem, shiftedIndex } from './tripOrder';
 
@@ -103,6 +105,7 @@ interface SortableTripProps extends Omit<TripListProps, 'trips' | 'onOrder' | 'p
 }
 
 function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, membersOf, editing, onEdit, onOpen, onDelete, onPin, scroller, onLift, onHover, onDrop, onCancel }: SortableTripProps) {
+  const news = useTripNews(trip, meId);
   const { colors, spacing, shadow } = useTheme();
   const { height: windowHeight } = useWindowDimensions();
   const reduced = useReducedMotion();
@@ -224,6 +227,7 @@ function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, 
             if (name === 'delete') onDelete(trip);
           }}
           pinned={pinned && !editing}
+          news={editing ? 0 : news.total}
           editing={editing && mine}
           testID={`trip-card-${trip.name}`}
         />

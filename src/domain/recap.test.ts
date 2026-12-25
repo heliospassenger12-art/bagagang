@@ -1,4 +1,7 @@
-import { recapPhotoChoices, tripRecap } from './recap';
+import { GLOBE_WORLD } from '@/data/globe/world';
+
+import { buildGlobeLayer } from './globe';
+import { recapDeparture, recapMap, recapPhotoChoices, tripRecap } from './recap';
 import type { Album, MediaItem, PlanEvent } from './types';
 
 const AT = '2026-06-01T10:00:00.000Z';
@@ -28,5 +31,40 @@ describe('résumé du voyage', () => {
   it('fond de l’image : mes photos seulement, jamais celle d’un autre ni une vidéo', () => {
     expect(recapPhotoChoices(all, albums, trip, 'me').map((item) => item.id)).toEqual(['c', 'e']);
     expect(recapPhotoChoices(all, albums, trip, 'stranger')).toEqual([]);
+  });
+});
+
+describe('carte du trajet', () => {
+  const ROME = { latitude: 41.9, longitude: 12.5 };
+  const flight = (id: string, ownerId: string, visibility: 'private' | 'group', extra: Partial<PlanEvent> = {}): PlanEvent =>
+    ({ ...event(id, 'flight', ownerId, visibility), startsAt: AT, latitude: 49.0097, longitude: 2.5479, ...extra }) as PlanEvent;
+  const from = (events: PlanEvent[]) => recapDeparture({ trip, viewerId: 'me', events, subgroups: [], firstStop: ROME });
+
+  it('part du premier trajet où je vais, arrondi à une dizaine de kilomètres', () => {
+    const point = from([flight('retour', 'me', 'group', { startsAt: '2026-06-03T10:00:00.000Z', latitude: 41.8 }), flight('aller', 'lea', 'group')]);
+    expect(point?.latitude).toBeCloseTo(49, 5);
+    expect(point?.longitude).toBeCloseTo(2.5, 5);
+  });
+
+  it('jamais le trajet privé d’un autre, ni celui où je ne vais pas, ni un petit trajet sur place', () => {
+    expect(from([flight('secret', 'lea', 'private')])).toBeNull();
+    expect(from([flight('sans moi', 'lea', 'group', { attendeeMode: 'people', attendeeIds: ['lea'] })])).toBeNull();
+    expect(from([flight('navette', 'me', 'group', { latitude: 41.8, longitude: 12.24 })])).toBeNull();
+    expect(from([flight('pas placé', 'me', 'group', { latitude: null, longitude: null })])).toBeNull();
+  });
+
+  it('dessine les étapes dans le cadre ; un trait seulement s’il y en a plusieurs', () => {
+    const layer = buildGlobeLayer(GLOBE_WORLD.low);
+    const map = recapMap([{ latitude: 49, longitude: 2.5 }, ROME], layer, 160, 150);
+    expect(map?.route).toMatch(/^M/);
+    expect(map?.lands.join('')).not.toBe('');
+    for (const stop of map?.stops ?? []) {
+      expect(stop.x).toBeGreaterThan(8);
+      expect(stop.x).toBeLessThan(152);
+      expect(stop.y).toBeGreaterThan(8);
+      expect(stop.y).toBeLessThan(142);
+    }
+    expect(recapMap([ROME], layer, 160, 150)?.route).toBe('');
+    expect(recapMap([], layer, 160, 150)).toBeNull();
   });
 });

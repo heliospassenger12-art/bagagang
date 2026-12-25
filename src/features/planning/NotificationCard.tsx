@@ -5,8 +5,8 @@ import type { NotificationPermission } from '@/services/notifications';
 import { Button, Card, Icon, Text, useTheme } from '@/ui';
 
 export interface NotificationCardProps {
-  /** Autorisation actuelle (jamais `'granted'` : la carte n'est alors pas affichée). */
-  permission: Exclude<NotificationPermission, 'granted'>;
+  /** Autorisation actuelle (accordée, ou navigateur : la carte n'est pas affichée). */
+  permission: Exclude<NotificationPermission, 'granted' | 'unavailable'>;
   busy: boolean;
   /** Demande l'autorisation au système. */
   onEnable: () => void;
@@ -17,22 +17,10 @@ export interface NotificationCardProps {
 /**
  * Encart en haut du planning tant que les rappels ne peuvent pas sonner :
  * - jamais demandé : explication + « Activer les rappels » ;
- * - refusé : comment les réactiver dans les Réglages de l'iPhone ;
- * - navigateur : simple note discrète.
+ * - refusé : comment les réactiver dans les Réglages de l'iPhone.
  */
 export function NotificationCard({ permission, busy, onEnable, onOpenSettings }: NotificationCardProps) {
   const { colors, radius, spacing } = useTheme();
-
-  if (permission === 'unavailable') {
-    return (
-      <View style={[styles.note, { gap: spacing.sm, paddingVertical: spacing.sm }]} testID="planning-notif-unavailable">
-        <Icon name="information-circle-outline" size={16} tone="secondary" style={styles.noteIcon} />
-        <Text variant="footnote" tone="secondary" style={styles.flex}>
-          {t('planning.notif.webNote')}
-        </Text>
-      </View>
-    );
-  }
 
   const denied = permission === 'denied';
   return (
@@ -70,6 +58,4 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
   bubble: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  note: { flexDirection: 'row', alignItems: 'flex-start' },
-  noteIcon: { marginTop: 1 },
 });

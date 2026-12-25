@@ -2,11 +2,13 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { FlatList, Linking, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { ALL_CATALOG_PLACES } from '@/data/catalog';
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { session, useSession } from '@/data/session';
 import { addDays, deviceTimeZone, diffDays, formatRelativeDay, todayISO } from '@/domain/dates';
 import { canManage, canView } from '@/domain/permissions';
+import { placeOfEvent } from '@/domain/eventPlace';
 import { draftDays } from '@/domain/programDraft';
 import { filterProgram, PROGRAM_ALL, type ProgramFilter } from '@/domain/subgroups';
 import type { PlanEvent } from '@/domain/types';
@@ -69,6 +71,12 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
   const showPrograms = trip.memberIds.length > 1;
   const timeline = useMemo(() => buildTimeline(shown, now), [shown, now]);
   const rows = useMemo(() => timelineRows(timeline, pastOpen), [timeline, pastOpen]);
+
+  // Photo des lieux connus (visites) : le programme donne envie, sans rien demander de plus.
+  const placeOf = useMemo(
+    () => new Map(shown.flatMap((event) => { const place = placeOfEvent(event, ALL_CATALOG_PLACES); return place ? [[event.id, place] as const] : []; })),
+    [shown],
+  );
 
   const enableReminders = async () => {
     if (asking) return;
@@ -157,6 +165,7 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         deviceTz={deviceTz}
         past={item.past}
         compact={compact}
+        place={placeOf.get(event.id)}
         ownerName={event.ownerId === me.id ? undefined : usersById[event.ownerId]?.name}
         attendees={
           showPrograms ? (
@@ -310,7 +319,8 @@ function PlanningContent({ ctx, onView }: { ctx: TripContext; onView: (view: Pro
         contentContainerStyle={[styles.listContent, { paddingHorizontal: spacing.lg, paddingBottom: 96 }]}
         ListHeaderComponent={
           <View>
-            {permission && permission !== 'granted' ? (
+            {/* Sur le site, aucun rappel possible : rien à demander, donc rien à dire ici (« ⋯ » l'explique). */}
+            {permission && permission !== 'granted' && permission !== 'unavailable' ? (
               <NotificationCard
                 permission={permission}
                 busy={asking}

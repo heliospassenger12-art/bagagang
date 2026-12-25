@@ -1,11 +1,12 @@
+import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
-import { useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Image as RNImage, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
 import { formatDateRange } from '@/domain/dates';
-import { recapPhotoChoices, tripRecap } from '@/domain/recap';
+import { recapPhotoChoices, tripRecap, type RecapPicture } from '@/domain/recap';
 import type { MediaItem } from '@/domain/types';
 import { useLocalFileUri } from '@/features/common/useLocalFileUri';
 import { TripUnavailable } from '@/features/trip';
@@ -13,16 +14,21 @@ import { tripCover } from '@/features/trip/tripCover';
 import { t, tn } from '@/i18n';
 import { canCaptureViews, captureView } from '@/services/capture';
 import { haptics } from '@/services/haptics';
+import { downloadRecap, drawRecap, drawsRecap } from '@/services/recapImage';
 import { shareFile } from '@/services/share';
 import { Button, Icon, PressableScale, Screen, ScreenHeader, Text, useTheme, useToast } from '@/ui';
 import { routeLabel } from '@/domain/roadTrip';
 
+import { RecapMap } from './RecapMap';
+import { useRecapMap } from './useRecapMap';
+
 /** Format de l'image : portrait 4:5, celui qui passe le mieux dans Messages et sur les réseaux. */
 const RATIO = 5 / 4;
+const FILE_NAME = 'bagagang-voyage.jpg';
 
 /**
  * « Résumé du voyage » : UNE image à partager (nom, dates, quelques chiffres). Elle ne contient aucun
- * prénom, aucun montant et jamais la photo d'un autre : le fond est l'illustration du voyage ou une de
+ * prénom, aucun montant, aucun logement et jamais la photo d'un autre : le fond est l'illustration du voyage ou une de
  * MES photos. Rien ne part sans « Partager ».
  */
 export function RecapScreen() {
@@ -56,6 +62,43 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
     { value: recap.photos, label: tn('recap.photos', recap.photos) },
   ].filter((stat) => stat.value > 0);
 
+  const map = useRecapMap(ctx, events, Math.round(cardWidth * 0.44), Math.round(cardWidth * 0.4));
+  const subtitle = [routeLabel(trip.destination), formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ');
+
+  // Navigateur : l'image est dessinée d'avance, car Safari n'ouvre le partage que dans l'instant qui suit le toucher.
+  const [drawn, setDrawn] = useState<string | null>(null);
+  const cover = Asset.fromModule(tripCover(trip) as number).uri;
+  const picture = drawsRecap ? JSON.stringify({ width: cardWidth, height: cardHeight, background: photoUri ?? cover, title: trip.name, subtitle, stats, map } satisfies RecapPicture) : null;
+  useEffect(() => {
+    if (!picture) return undefined;
+    let alive = true;
+    let uri: string | null = null;
+    void drawRecap(JSON.parse(picture) as RecapPicture).then((next) => {
+      uri = next;
+      if (alive) setDrawn(next);
+      else if (next) URL.revokeObjectURL(next);
+    });
+    return () => {
+      alive = false;
+      setDrawn(null);
+      if (uri) URL.revokeObjectURL(uri);
+    };
+  }, [picture]);
+
+  const shareDrawn = async () => {
+    if (!drawn || busy) return;
+    setBusy(true);
+    try {
+      const outcome = await shareFile({ uri: drawn, mimeType: 'image/jpeg', fileName: FILE_NAME }, { dialogTitle: t('recap.title') });
+      if (outcome.status === 'shared') return;
+      // Pas de feuille de partage (ordinateur) : l'image va dans les téléchargements.
+      if (downloadRecap(drawn, FILE_NAME)) toast.show(t('recap.downloaded'), { tone: 'success' });
+      else toast.show(t('recap.failed'), { tone: 'danger' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const share = async () => {
     if (busy) return;
     setBusy(true);
@@ -66,7 +109,7 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
         return;
       }
       haptics.success();
-      const outcome = await shareFile({ uri, mimeType: 'image/jpeg', fileName: 'bagagang-voyage.jpg' }, { dialogTitle: t('recap.title') });
+      const outcome = await shareFile({ uri, mimeType: 'image/jpeg', fileName: FILE_NAME }, { dialogTitle: t('recap.title') });
       if (outcome.status === 'error' || outcome.status === 'unavailable') toast.show(t('recap.failed'), { tone: 'danger' });
     } finally {
       setBusy(false);
@@ -78,13 +121,15 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
       scroll
       header={<ScreenHeader title={t('recap.title')} subtitle={trip.name} back />}
       footer={
-        canCaptureViews ? (
-          <Button title={t('recap.share')} icon="share-outline" onPress={() => void share()} loading={busy} fullWidth testID="recap-share" />
-        ) : (
-          <Text variant="footnote" tone="secondary" align="center" testID="recap-phone-only">
-            {t('recap.phoneOnly')}
-          </Text>
-        )
+        <Button
+          title={t('recap.share')}
+          icon="share-outline"
+          onPress={() => void (canCaptureViews ? share() : shareDrawn())}
+          loading={busy}
+          disabled={!canCaptureViews && !drawn}
+          fullWidth
+          testID="recap-share"
+        />
       }
       testID="recap-screen">
       <View style={{ gap: spacing.lg, alignItems: 'center', paddingVertical: spacing.md }}>
@@ -108,12 +153,17 @@ function RecapContent({ ctx }: { ctx: TripContext }) {
               BagaGang
             </Text>
           </View>
+          {map ? (
+            <View style={[styles.map, { top: spacing.lg, right: spacing.lg }]}>
+              <RecapMap map={map} />
+            </View>
+          ) : null}
           <View style={[styles.bottom, { padding: spacing.lg, gap: spacing.sm, backgroundColor: colors.overlay }]}>
             <Text variant="largeTitle" numberOfLines={2} style={{ color: colors.onMedia }}>
               {trip.name}
             </Text>
             <Text variant="callout" numberOfLines={1} style={{ color: colors.onMedia }}>
-              {[routeLabel(trip.destination), formatDateRange(trip.startDate, trip.endDate)].filter(Boolean).join(' · ')}
+              {subtitle}
             </Text>
             <View style={[styles.stats, { marginTop: spacing.sm }]}>
               {stats.map((stat) => (
@@ -187,6 +237,7 @@ const styles = StyleSheet.create({
   fill: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   brand: { position: 'absolute', top: 0, left: 0 },
   bottom: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  map: { position: 'absolute' },
   stats: { flexDirection: 'row', justifyContent: 'space-between' },
   stat: { alignItems: 'flex-start', flexShrink: 1 },
   choice: { width: 64, height: 80, overflow: 'hidden', borderWidth: 3 },

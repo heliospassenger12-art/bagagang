@@ -21,22 +21,25 @@ afterEach(async () => {
 });
 
 async function show(props: Partial<IdeasActionsProps>) {
-  const all = { onFilters: jest.fn(), activeFilters: 0, summary: 'Centre de Lyon · 3 km', ...props };
+  const all = { theme: { label: 'Tous' }, onThemes: jest.fn(), onFilters: jest.fn(), activeFilters: 0, summary: 'Centre de Lyon · 3 km', ...props };
   await act(async () => root.render(createElement(IdeasActions, all)));
   return root.container.queryAll((node) => node.props.accessibilityRole === 'button');
 }
 
 describe('IdeasActions', () => {
-  it('range les trois pastilles dans l’ordre', async () => {
+  it('tient sur une rangée, dans l’ordre, et ouvre les thèmes', async () => {
     const onFarParks = jest.fn();
-    const pills = await show({ onSwipe: jest.fn(), onFarParks });
-    expect(pills.map((pill) => pill.props.testID)).toEqual(['discover-swipe', 'discover-filters', 'far-parks-toggle']);
-    await act(async () => pills[2].props.onPress());
+    const onThemes = jest.fn();
+    const pills = await show({ onSwipe: jest.fn(), onFarParks, onThemes });
+    expect(pills.map((pill) => pill.props.testID)).toEqual(['discover-swipe', 'discover-themes', 'discover-filters', 'far-parks-toggle']);
+    await act(async () => pills[3].props.onPress());
+    await act(async () => pills[1].props.onPress());
+    expect(onThemes).toHaveBeenCalledTimes(1);
     expect(onFarParks).toHaveBeenCalledTimes(1);
   });
 
   it('garde toujours les filtres, et dit combien sont actifs', async () => {
-    expect((await show({})).map((pill) => pill.props.accessibilityLabel)).toEqual(['Filtres. Centre de Lyon · 3 km']);
-    expect((await show({ activeFilters: 2 })).map((pill) => pill.props.accessibilityLabel)).toEqual(['Filtres, 2 actifs. Centre de Lyon · 3 km']);
+    expect((await show({})).map((pill) => pill.props.accessibilityLabel)).toEqual(['Thèmes : Tous', 'Filtres. Centre de Lyon · 3 km']);
+    expect((await show({ activeFilters: 2 })).map((pill) => pill.props.accessibilityLabel)).toEqual(['Thèmes : Tous', 'Filtres, 2 actifs. Centre de Lyon · 3 km']);
   });
 });

@@ -31,5 +31,9 @@ export const home = {
     one: '{count} participant',
     other: '{count} participants',
   },
+  news: {
+    one: '{count} nouveauté',
+    other: '{count} nouveautés',
+  },
   demoLoaded: 'Voyage de démonstration prêt',
 } as const;

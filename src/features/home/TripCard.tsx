@@ -20,6 +20,8 @@ export interface TripCardProps {
   pinned?: boolean;
   /** Pendant le rangement : laisse la place au « − » dans le coin. */
   editing?: boolean;
+  /** Ce que les autres ont ajouté depuis la dernière visite (« 3 nouveautés ») ; rien à zéro. */
+  news?: number;
   testID?: string;
 }
 
@@ -27,7 +29,7 @@ export interface TripCardProps {
 export const TRIP_CARD_HEIGHT = 196;
 
 /** Carte d'un voyage : l'illustration en grand, le nom, la destination et les dates posés dessus. */
-export function TripCard({ trip, members, onPress, accessibilityActions, onAccessibilityAction, pinned = false, editing = false, testID }: TripCardProps) {
+export function TripCard({ trip, members, onPress, accessibilityActions, onAccessibilityAction, pinned = false, editing = false, news = 0, testID }: TripCardProps) {
   const { colors, spacing, radius, shadow } = useTheme();
   const status = tripStatus(trip);
   const dates = formatDateRange(trip.startDate, trip.endDate);
@@ -42,7 +44,7 @@ export function TripCard({ trip, members, onPress, accessibilityActions, onAcces
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={(event) => onAccessibilityAction?.(event.nativeEvent.actionName)}
       accessibilityRole="button"
-      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${place}. ${dates}. ${countdown}. ${pinned ? `${t('home.pinned')}. ` : ''}${tn('home.membersCount', members.length)}`}
+      accessibilityLabel={`${t('home.openTrip', { name: trip.name })}. ${place}. ${dates}. ${countdown}. ${news > 0 ? `${tn('home.news', news)}. ` : ''}${pinned ? `${t('home.pinned')}. ` : ''}${tn('home.membersCount', members.length)}`}
       style={[shadow.md, { borderRadius: radius.xl, backgroundColor: colors.surfaceAlt }]}
       testID={testID}>
       <View style={[styles.cover, { borderRadius: radius.xl }]}>
@@ -55,7 +57,10 @@ export function TripCard({ trip, members, onPress, accessibilityActions, onAcces
               <Icon name="pin" size={16} tone="accent" />
             </View>
           ) : null}
-          <Badge text={countdown} tone={status === 'past' ? 'neutral' : status === 'ongoing' ? 'success' : 'accent'} />
+          <View style={{ flexDirection: 'row', gap: spacing.xs }}>
+            <Badge text={countdown} tone={status === 'past' ? 'neutral' : status === 'ongoing' ? 'success' : 'accent'} />
+            {news > 0 ? <Badge text={tn('home.news', news)} tone="primary" /> : null}
+          </View>
         </View>
         <View style={[styles.caption, { paddingHorizontal: spacing.lg, paddingVertical: spacing.md, gap: spacing.sm }]}>
           <View style={styles.flex}>

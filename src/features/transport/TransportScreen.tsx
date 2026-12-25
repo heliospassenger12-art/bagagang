@@ -29,6 +29,7 @@ import { useIsOffline } from '@/services/network';
 import { openTransportOption } from '@/services/transport';
 import { Card, CategoryTiles, Chip, Icon, PressableScale, Screen, ScreenHeader, SubTabs, Text, tonePalette, useTheme, useToast, type SubTabOption } from '@/ui';
 
+import { CityBanner } from './CityBanner';
 import { OwnVehicleNotice } from './OwnVehicleNotice';
 import { CATEGORY_ICONS, CATEGORY_TONES, KIND_ICONS } from './transportDisplay';
 import { TransitLinesCard } from './TransitLinesCard';
@@ -174,11 +175,7 @@ export default function TransportScreen() {
 
   const place = (
     <>
-      <View style={{ gap: spacing.md }}>
-        <Text variant="title2" accessibilityRole="header" testID="transport-city-title">
-          {city.name}
-        </Text>
-      </View>
+      <CityBanner name={city.name} />
       {/* Un menu : une ligne par famille, repliée. On touche pour dérouler ses options (une seule à la fois). */}
       <View style={{ gap: spacing.sm }} accessibilityLabel={t('transport.filters')}>
         {sections.map((section) => {

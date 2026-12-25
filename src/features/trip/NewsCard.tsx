@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
-import { useMemo, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useRows } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { session, useSession } from '@/data/session';
-import { newsSince, tripNews, type NewsEntry, type NewsKind } from '@/domain/news';
-import { canView, canViewMedia } from '@/domain/permissions';
+import { session } from '@/data/session';
+import type { NewsKind } from '@/domain/news';
 import { t, tn } from '@/i18n';
 import { Avatar, Button, Card, Icon, PressableScale, Text, useTheme } from '@/ui';
+
+import { useTripNews } from './useTripNews';
 
 function newsHref(kind: NewsKind, tripId: string): string {
   switch (kind) {
@@ -33,39 +33,10 @@ function newsHref(kind: NewsKind, tripId: string): string {
 export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affiché quand il n'y a rien de neuf. */ fallback?: ReactNode }) {
   const { trip, tripId, me, members } = ctx;
   const { spacing } = useTheme();
-  const seenAt = useSession((state) => state.newsSeenByKey?.[`${tripId}:${me.id}`]);
-  const interests = useRows('tripInterests', (row) => row.tripId === tripId, [tripId]);
-  const events = useRows('planEvents', (row) => row.tripId === tripId, [tripId]);
-  const expenses = useRows('expenses', (row) => row.tripId === tripId, [tripId]);
-  const tickets = useRows('tickets', (row) => row.tripId === tripId, [tripId]);
-  const albums = useRows('albums', (row) => row.tripId === tripId, [tripId]);
-  const media = useRows('media', (row) => row.tripId === tripId, [tripId]);
-
-  const news = useMemo(() => {
-    const entries: NewsEntry[] = [];
-    for (const row of interests) {
-      if (!canView(row, me.id, trip)) continue;
-      for (const wish of row.wishes) entries.push({ kind: 'wish', authorId: row.ownerId, at: wish.addedAt, title: wish.name });
-      for (const idea of row.ideas ?? []) entries.push({ kind: 'wish', authorId: row.ownerId, at: idea.addedAt, title: idea.title });
-    }
-    for (const event of events) {
-      if (canView(event, me.id, trip)) entries.push({ kind: 'event', authorId: event.ownerId, at: event.createdAt, title: event.title });
-    }
-    for (const expense of expenses) {
-      if (canView(expense, me.id, trip)) entries.push({ kind: 'expense', authorId: expense.ownerId, at: expense.createdAt, title: expense.title });
-    }
-    for (const ticket of tickets) {
-      if (canView(ticket, me.id, trip)) entries.push({ kind: 'ticket', authorId: ticket.ownerId, at: ticket.createdAt, title: ticket.title });
-    }
-    const albumsById = new Map(albums.map((album) => [album.id, album]));
-    for (const item of media) {
-      if (canViewMedia(item, albumsById.get(item.albumId), me.id, trip)) entries.push({ kind: 'photo', authorId: item.authorId, at: item.createdAt });
-    }
-    return tripNews(entries, { me: me.id, since: newsSince(seenAt, new Date()) });
-  }, [interests, events, expenses, tickets, albums, media, me.id, trip, seenAt]);
+  const news = useTripNews(trip, me.id);
 
   const usersById = new Map(members.map((member) => [member.id, member]));
-  const lines = news.lines.filter((line) => usersById.has(line.authorId));
+  const { lines } = news;
   if (lines.length === 0) return <>{fallback}</>;
 
   return (
@@ -85,7 +56,8 @@ export function NewsCard({ ctx, fallback = null }: { ctx: TripContext; /** Affic
         />
       </View>
       {lines.map((line) => {
-        const author = usersById.get(line.authorId)!;
+        const author = usersById.get(line.authorId);
+        if (!author) return null;
         const what = tn(`trip.news.${line.kind}`, line.count, { name: author.name });
         const text = line.title ? `${what} : ${line.title}` : what;
         return (

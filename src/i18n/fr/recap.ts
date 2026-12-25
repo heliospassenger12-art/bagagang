@@ -10,8 +10,8 @@ export const recap = {
   background: 'Fond de l’image',
   illustration: 'Illustration du voyage',
   myPhoto: 'Une de mes photos',
-  privacy: 'Ni prénom, ni montant, ni photo des autres. Rien ne part sans « Partager ».',
-  phoneOnly: 'L’image se crée sur le téléphone, pas dans un navigateur.',
+  privacy: 'Ni prénom, ni montant, ni adresse, ni photo des autres. Rien ne part sans « Partager ».',
+  downloaded: 'Image enregistrée dans vos téléchargements',
   failed: 'L’image n’a pas pu être créée.',
   a11y: 'Image du voyage {trip} : {stats}',
 } as const;

@@ -140,14 +140,18 @@ export function TripOverviewScreen() {
           {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
           <ArrivalsCard tripId={tripId} />
           <NewsCard key={`news-${me.id}`} ctx={context} fallback={<NextStepCard key={me.id} ctx={context} />} />
+        </View>
+
+        {/* --- À ne pas manquer : quelques lieux en photos (avant et pendant le voyage) -- */}
+        {status !== 'past' ? <MustSeeStrip key={me.id} ctx={context} /> : null}
+
+        <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <RouteCard trip={trip} />
           <TripMenu key={`menu-${me.id}`} ctx={context} status={status} />
           {/* --- Catalogue du séjour : tant qu'il se télécharge (« Revenez plus tard… ») -- */}
           <CatalogCard ctx={context} when="pending" compact />
         </View>
 
-        {/* --- À ne pas manquer : quelques lieux en photos (avant et pendant le voyage) -- */}
-        {status !== 'past' ? <MustSeeStrip key={me.id} ctx={context} /> : null}
         {/* --- Voyage terminé : son résumé en une image à partager -------------------- */}
         {status === 'past' ? (
           <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.lg }}>

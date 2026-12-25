@@ -60,6 +60,7 @@ import { SeasonalEventsBlock } from './SeasonalEventsBlock';
 import { SkiResortCard } from './SkiResortCard';
 import { StayHomeCard } from '@/features/stay/StayHomeCard';
 import { clearSlotTarget, slotTargetLabel, useSlotTarget } from './slotTarget';
+import { ThemeFilterSheet } from './ThemeFilterSheet';
 import { useDiscoverData } from './useDiscoverData';
 import { levelLabel, useTripBudget } from './useTripBudget';
 import { StopSwitcher } from '@/features/roadtrip/StopSwitcher';
@@ -160,7 +161,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const [view, setView] = useState<ViewMode>('list');
   const [limit, setLimit] = useState(PAGE);
   // Feuille ouverte depuis la rangée d'actions d'« Idées ».
-  const [sheet, setSheet] = useState<'filters' | 'farParks' | null>(null);
+  const [sheet, setSheet] = useState<'themes' | 'filters' | 'farParks' | null>(null);
 
   // --- Points de départ possibles : centre de la ville, étapes du programme, envies ----------
   const anchors = useMemo(() => {
@@ -367,13 +368,15 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   // --- Idées : les lieux, et rien d'autre ------------------------------------------------------
   const ideas = anchor ? (
           <>
-            {/* --- Thèmes : bien en vue, avant tout le reste ------------------------------- */}
-            <CategoryTiles
-              options={themeTiles}
-              value={filter}
-              onChange={setFilter}
-              accessibilityLabel={t('discover.screen.themesFilter')}
-              testID="discover-themes"
+            {/* --- Une seule rangée d'actions : les photos passent d'abord -------------------- */}
+            <IdeasActions
+              onSwipe={view === 'list' && places.length > 0 ? openSwipe : undefined}
+              theme={themeTiles.find((tile) => tile.value === filter) ?? ALL_TILE}
+              onThemes={() => setSheet('themes')}
+              onFilters={() => setSheet('filters')}
+              activeFilters={activeFilters}
+              summary={filterSummary}
+              onFarParks={farParks.length > 0 ? () => setSheet('farParks') : undefined}
             />
             {filterHint ? (
               <Text variant="footnote" tone="secondary" testID="discover-filter-hint">
@@ -381,13 +384,15 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
               </Text>
             ) : null}
             {view === 'list' && isGuidedTheme(filter) ? excursionsRow : null}
-            {/* --- Une seule rangée d'actions : les idées passent d'abord -------------------- */}
-            <IdeasActions
-              onSwipe={view === 'list' && places.length > 0 ? openSwipe : undefined}
-              onFilters={() => setSheet('filters')}
-              activeFilters={activeFilters}
-              summary={filterSummary}
-              onFarParks={farParks.length > 0 ? () => setSheet('farParks') : undefined}
+            <ThemeFilterSheet
+              visible={sheet === 'themes'}
+              onClose={() => setSheet(null)}
+              options={themeTiles}
+              value={filter}
+              onChange={(next) => {
+                setFilter(next);
+                setLimit(PAGE);
+              }}
             />
             <FarParksSheet visible={sheet === 'farParks'} onClose={() => setSheet(null)} items={farParks} onOpen={open} />
             <Sheet visible={sheet === 'filters'} onClose={() => setSheet(null)} title={t('discover.screen.filters')} scroll testID="discover-filters-sheet">

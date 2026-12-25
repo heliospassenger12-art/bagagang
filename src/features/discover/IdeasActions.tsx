@@ -8,6 +8,9 @@ import { ChipScroller } from './ChipScroller';
 export interface IdeasActionsProps {
   /** « Ça vous tente ? » ; absent en vue carte ou sans lieu à proposer. */
   onSwipe?: () => void;
+  /** Le thème montré (« Goûts du groupe ») : la pastille l'écrit et ouvre la liste. */
+  theme: { label: string; icon?: IconName };
+  onThemes: () => void;
   onFilters: () => void;
   /** Nombre de filtres qui ne sont pas à leur valeur de départ ; rien à zéro. */
   activeFilters: number;
@@ -17,8 +20,8 @@ export interface IdeasActionsProps {
   onFarParks?: () => void;
 }
 
-/** Sous les thèmes d'« Idées » : UNE rangée de pastilles, et d'où part la recherche. Le détail s'ouvre en feuille. */
-export function IdeasActions({ onSwipe, onFilters, activeFilters, summary, onFarParks }: IdeasActionsProps) {
+/** En haut d'« Idées » : UNE seule rangée de pastilles, puis les photos. Thèmes et filtres s'ouvrent en feuille. */
+export function IdeasActions({ onSwipe, theme, onThemes, onFilters, activeFilters, summary, onFarParks }: IdeasActionsProps) {
   const { spacing } = useTheme();
   const filters = activeFilters > 0 ? `${t('discover.screen.filters')}, ${tn('discover.screen.filtersActive', activeFilters)}` : t('discover.screen.filters');
   return (
@@ -35,6 +38,14 @@ export function IdeasActions({ onSwipe, onFilters, activeFilters, summary, onFar
             testID="discover-swipe"
           />
         ) : null}
+        <ActionPill
+          label={theme.label}
+          icon={theme.icon ?? 'apps-outline'}
+          more
+          onPress={onThemes}
+          accessibilityLabel={`${t('discover.screen.themesFilter')} : ${theme.label}`}
+          testID="discover-themes"
+        />
         <ActionPill
           label={t('discover.screen.filters')}
           icon="options-outline"
@@ -53,9 +64,11 @@ export function IdeasActions({ onSwipe, onFilters, activeFilters, summary, onFar
           />
         ) : null}
       </ChipScroller>
-      <Text variant="footnote" tone="secondary" numberOfLines={1} testID="discover-filter-summary">
-        {summary}
-      </Text>
+      {activeFilters > 0 ? (
+        <Text variant="footnote" tone="secondary" numberOfLines={1} testID="discover-filter-summary">
+          {summary}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -66,13 +79,15 @@ interface ActionPillProps {
   tone?: Tone;
   /** Couleur pleine : l'action principale de la rangée. */
   solid?: boolean;
+  /** Petite flèche : la pastille ouvre un choix. */
+  more?: boolean;
   count?: number;
   onPress: () => void;
   accessibilityLabel: string;
   testID: string;
 }
 
-function ActionPill({ label, icon, tone = 'primary', solid = false, count = 0, onPress, accessibilityLabel, testID }: ActionPillProps) {
+function ActionPill({ label, icon, tone = 'primary', solid = false, more = false, count = 0, onPress, accessibilityLabel, testID }: ActionPillProps) {
   const theme = useTheme();
   const { colors, radius, spacing } = theme;
   const palette = tonePalette(theme, tone);
@@ -100,6 +115,7 @@ function ActionPill({ label, icon, tone = 'primary', solid = false, count = 0, o
       <Text variant="subhead" weight={solid ? 'bold' : 'medium'} numberOfLines={1} maxFontSizeMultiplier={1.3} style={solid ? { color: palette.onSolid } : null}>
         {label}
       </Text>
+      {more ? <Icon name="chevron-down" size={14} tone="secondary" /> : null}
       {count > 0 ? <Badge count={count} tone="primary" style={styles.badge} /> : null}
     </PressableScale>
   );

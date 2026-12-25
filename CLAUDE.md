@@ -315,9 +315,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de l'adresse ; c'est `TripIdProvider`, posé dans les mises en page `src/app/trip/[tripId]/`, qui le lui transmet.
 
 - **Explorer, en quatre volets** (`DiscoverScreen` ; « Activités » / « Découvrir » dans ce document = cet onglet) :
-  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; sous les thèmes, UNE
-  rangée de pastilles, `IdeasActions` : « Ça vous tente ? », « Filtres » et « À une journée » en feuilles, rien d'autre avant les
-  suggestions ; liste / carte par l'icône en haut), « Agenda » (nombre sur l'onglet ; rendez-vous éphémères, matchs, recherches du moment),
+  « Idées » (les lieux, photo EN GRAND dans `PlaceCard`, petite vignette sans photo ou en `compact` ; au-dessus, UNE SEULE
+  rangée de pastilles, `IdeasActions` : « Ça vous tente ? », le thème choisi (`ThemeFilterSheet`, rangé par catégories),
+  « Filtres » et « À une journée », tout en feuilles : rien d'autre avant les suggestions ; liste / carte par l'icône en haut), « Agenda » (nombre sur l'onglet ; rendez-vous éphémères, matchs, recherches du moment),
   « Pratique » (station de ski, « Sur place », transports, catalogue du séjour en détail), « Envies » (les miennes,
   celles du groupe, l'accord). Un ajout va dans UN volet, jamais dans tous.
 
@@ -331,11 +331,11 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. « Mes envies » liste aussi ses lieux.
   La photo prend tout l'écran ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
 - **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
-  faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités).
+  faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités). Placé juste après « Quoi de neuf », avant le menu.
 
 - **Supprimer un voyage** : le bouton est en bas de « Modifier le voyage » (créateur seulement), plus sur la page du voyage. `TripForm` accepte une prop `bottom` pour ça.
 
-- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push.
+- **« Quoi de neuf »** (`NewsCard`, `src/domain/news.ts`) : en haut de la page du voyage, ce que les AUTRES ont ajouté depuis ma dernière lecture (envies, programme, dépenses, photos, billets), 3 lignes au plus, seulement ce que j'ai le droit de voir. « Vu » enregistre la date sur le téléphone (`newsSeenByKey`, jamais synchronisé). Ce n'est pas une notification push. Le total est aussi écrit sur la carte du voyage à l'accueil (« 3 nouveautés », `useTripNews`).
 
 - **Incontournable et « Pourquoi pas »** (dans « Ça vous tente ? », `src/domain/swipe.ts`, `addWish(…, { must })`, `addMaybe`) :
   glisser vers le HAUT (ou l'étoile) = incontournable (`WishPlace.must`), UN PAR JOUR DE VOYAGE au plus par personne
@@ -347,7 +347,12 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - **« Résumé du voyage »** (`src/features/recap/`, `src/domain/recap.ts`, `/trip/<id>/recap`, entrée dans Souvenirs et sur
   la page d'un voyage terminé) : UNE image 4:5 à partager. Seulement des NOMBRES (jours, voyageurs, étapes, souvenirs)
   comptés sur ce que la personne voit : jamais de prénom, de montant ni de titre. Fond = illustration du voyage ou une
-  de SES photos (jamais celle d'un autre). Capture par `captureView` : téléphone seulement.
+  de SES photos (jamais celle d'un autre). Petite carte du trajet (`useRecapMap`, `recapMap`) : les étapes de la
+  destination, plus MON point de départ (`recapDeparture` : premier trajet que je vois ET où je vais, arrondi à ~10 km) ;
+  jamais un logement ni une adresse. Téléphone : `captureView` ; site : dessinée d'avance dans un canvas
+  (`recapImage.web.ts`, à garder pareil que `RecapMap`), car Safari n'ouvre le partage que juste après le toucher.
+- **Photos du Programme** (`placeOfEvent`, `src/domain/eventPlace.ts`) : une étape montre la photo d'un lieu du catalogue
+  seulement si le NOM et le POINT concordent. Transports : la ville sur son illustration (`CityBanner`), sinon son nom seul.
 
 - **Destinations générées** (`docs/destinations/`, `src/data/catalog/generated.ts` GÉNÉRÉ par `gen.py`, liste dans
   `top100.json`, lots de 10) : lieux connus lus sur Wikidata et Wikipédia. Étoiles = notoriété (nombre de langues de

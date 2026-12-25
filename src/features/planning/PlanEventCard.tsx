@@ -2,7 +2,9 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { formatTime } from '@/domain/dates';
+import type { Place } from '@/domain/places';
 import type { PlanEvent, TimeZone } from '@/domain/types';
+import { PlaceThumb } from '@/features/discover/PlaceThumb';
 import { t, tn } from '@/i18n';
 import { Card, Icon, Text, useTheme, VisibilityBadge } from '@/ui';
 
@@ -22,6 +24,8 @@ export interface PlanEventCardProps {
   attendees?: ReactNode;
   /** Version étroite, pour deux activités affichées côte à côte. */
   compact?: boolean;
+  /** Lieu connu de l'étape : sa photo remplace l'icône. */
+  place?: Place | null;
   onPress: () => void;
 }
 
@@ -30,7 +34,7 @@ export interface PlanEventCardProps {
  * du lieu, trajet, référence, puis l'état privé / partagé, le nombre de rappels
  * et un petit billet quand l'événement vient d'un billet.
  */
-export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, onPress }: PlanEventCardProps) {
+export function PlanEventCard({ event, deviceTz, ownerName, past = false, attendees, compact = false, place = null, onPress }: PlanEventCardProps) {
   const { colors, radius, spacing } = useTheme();
   const road = useIsRoadTrip();
   const when = planEventWhen(event, eventTimeRange(event, deviceTz), road);
@@ -84,9 +88,13 @@ export function PlanEventCard({ event, deviceTz, ownerName, past = false, attend
       style={past ? styles.past : undefined}
       testID={`plan-event-card-${event.id}`}>
       <View style={[styles.row, { gap: spacing.md }]}>
-        <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
-          <Icon name={planEventIcon(event)} size={22} tone="primary" />
-        </View>
+        {place ? (
+          <PlaceThumb place={place} size={84} />
+        ) : (
+          <View style={[styles.bubble, { backgroundColor: colors.primarySoft, borderRadius: radius.md }]}>
+            <Icon name={planEventIcon(event)} size={22} tone="primary" />
+          </View>
+        )}
         <View style={[styles.flex, { gap: 2 }]}>
           <Text variant="headline" numberOfLines={2}>
             {event.title}
