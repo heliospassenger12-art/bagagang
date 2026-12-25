@@ -1,0 +1,5309 @@
+{
+ "_": "Relevé complet pour relecture (description et natures lues sur Wikidata). GÉNÉRÉ.",
+ "gardees": [
+  {
+   "nom_candidat": "Mont Olympe",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Mont Olympe",
+   "libelle_fr": true,
+   "description": "plus haute montagne de Grèce, parc national",
+   "natures": [
+    "montagne",
+    "parc national",
+    "réserve de biosphère",
+    "site Natura 2000"
+   ],
+   "qid": "Q80344",
+   "trouve_par": "fr:Mont Olympe",
+   "fiche": "site",
+   "pays_liste": [
+    "Grèce"
+   ],
+   "lat": 40.08333,
+   "lon": 22.35,
+   "longueur_km": null,
+   "liens": 104,
+   "article_fr": "Mont Olympe",
+   "article_en": "Mount Olympus",
+   "image": true,
+   "pays": "Grèce",
+   "nom_fiche": "Mont Olympe"
+  },
+  {
+   "nom_candidat": "Teide (Tenerife)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Teide (Tenerife)",
+   "libelle_fr": true,
+   "description": "volcan à Tenerife, îles Canaries, Espagne",
+   "natures": [
+    "volcan",
+    "point de repère",
+    "volcan actif"
+   ],
+   "qid": "Q38954",
+   "trouve_par": "fr:Teide",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 28.27264,
+   "lon": -16.64361,
+   "longueur_km": null,
+   "liens": 103,
+   "article_fr": "Teide",
+   "article_en": "Teide",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Teide"
+  },
+  {
+   "nom_candidat": "Ben Nevis",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Ben Nevis",
+   "libelle_fr": true,
+   "description": "plus haute montagne de Grande-Bretagne",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q104674",
+   "trouve_par": "fr:Ben Nevis",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 56.79689,
+   "lon": -5.00368,
+   "longueur_km": null,
+   "liens": 76,
+   "article_fr": "Ben Nevis",
+   "article_en": "Ben Nevis",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Ben Nevis"
+  },
+  {
+   "nom_candidat": "Stromboli",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Stromboli",
+   "libelle_fr": true,
+   "description": "île volcanique italienne",
+   "natures": [
+    "île"
+   ],
+   "qid": "Q131148",
+   "trouve_par": "fr:Stromboli",
+   "fiche": "site",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 38.804,
+   "lon": 15.2233,
+   "longueur_km": null,
+   "liens": 74,
+   "article_fr": "Stromboli",
+   "article_en": "Stromboli",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Stromboli"
+  },
+  {
+   "nom_candidat": "Zugspitze",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Zugspitze",
+   "libelle_fr": true,
+   "description": "sommet du Wetterstein, point culminant de l'Allemagne",
+   "natures": [
+    "montagne",
+    "point culminant"
+   ],
+   "qid": "Q3375",
+   "trouve_par": "fr:Zugspitze",
+   "fiche": "site",
+   "pays_liste": [
+    "Allemagne",
+    "Autriche"
+   ],
+   "lat": 47.42107,
+   "lon": 10.98536,
+   "longueur_km": null,
+   "liens": 73,
+   "article_fr": "Zugspitze",
+   "article_en": "Zugspitze",
+   "image": true,
+   "pays": "Allemagne, Autriche",
+   "nom_fiche": "Zugspitze"
+  },
+  {
+   "nom_candidat": "Triglav",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Triglav",
+   "libelle_fr": true,
+   "description": "point culminant des Alpes juliennes et plus haut sommet de Slovénie",
+   "natures": [
+    "montagne",
+    "point culminant"
+   ],
+   "qid": "Q1024",
+   "trouve_par": "fr:Triglav",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovénie"
+   ],
+   "lat": 46.37833,
+   "lon": 13.83667,
+   "longueur_km": null,
+   "liens": 62,
+   "article_fr": "Triglav",
+   "article_en": "Triglav",
+   "image": true,
+   "pays": "Slovénie",
+   "nom_fiche": "Triglav"
+  },
+  {
+   "nom_candidat": "Lacs de Plitvice",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Lacs de Plitvice",
+   "libelle_fr": true,
+   "description": "parc national de Croatie",
+   "natures": [
+    "parc national de Croatie"
+   ],
+   "qid": "Q189849",
+   "trouve_par": "fr:Parc national des lacs de Plitvice",
+   "fiche": "site",
+   "pays_liste": [
+    "Croatie"
+   ],
+   "lat": 44.88045,
+   "lon": 15.61604,
+   "longueur_km": null,
+   "liens": 60,
+   "article_fr": "Parc national des lacs de Plitvice",
+   "article_en": "Plitvice Lakes National Park",
+   "image": true,
+   "pays": "Croatie",
+   "nom_fiche": "Parc national des lacs de Plitvice"
+  },
+  {
+   "nom_candidat": "Hoverla (Ukraine)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Hoverla (Ukraine)",
+   "libelle_fr": true,
+   "description": "sommet culminant des Carpates ukrainiennes",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q627508",
+   "trouve_par": "fr:Hoverla",
+   "fiche": "site",
+   "pays_liste": [
+    "Ukraine"
+   ],
+   "lat": 48.16028,
+   "lon": 24.5,
+   "longueur_km": null,
+   "liens": 57,
+   "article_fr": "Hoverla",
+   "article_en": "Hoverla",
+   "image": true,
+   "pays": "Ukraine",
+   "nom_fiche": "Hoverla"
+  },
+  {
+   "nom_candidat": "Sněžka",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Sněžka",
+   "libelle_fr": true,
+   "description": "highest mountain of the Giant Mountains at the border of the Czech Republic and Poland",
+   "natures": [
+    "montagne",
+    "sommet principal",
+    "sommets de plus de mille mètres",
+    "point culminant"
+   ],
+   "qid": "Q617511",
+   "trouve_par": "fr:Sněžka",
+   "fiche": "site",
+   "pays_liste": [
+    "Tchéquie",
+    "Pologne"
+   ],
+   "lat": 50.73611,
+   "lon": 15.74028,
+   "longueur_km": null,
+   "liens": 55,
+   "article_fr": "Sniejka",
+   "article_en": "Sněžka",
+   "image": true,
+   "pays": "Tchéquie, Pologne",
+   "nom_fiche": "Sniejka"
+  },
+  {
+   "nom_candidat": "Kebnekaise",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Kebnekaise",
+   "libelle_fr": true,
+   "description": "Sweden's highest mountain",
+   "natures": [
+    "massif",
+    "montagne",
+    "point culminant"
+   ],
+   "qid": "Q214011",
+   "trouve_par": "fr:Kebnekaise",
+   "fiche": "site",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": 67.90464,
+   "lon": 18.52836,
+   "longueur_km": null,
+   "liens": 54,
+   "article_fr": "Kebnekaise",
+   "article_en": "Kebnekaise",
+   "image": true,
+   "pays": "Suède",
+   "nom_fiche": "Kebnekaise"
+  },
+  {
+   "nom_candidat": "Musala",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Musala",
+   "libelle_fr": true,
+   "description": "montagne bulgare",
+   "natures": [
+    "montagne",
+    "sommet principal",
+    "sommets de plus de deux mille mètres",
+    "point culminant",
+    "sommet ultra-proéminent"
+   ],
+   "qid": "Q209341",
+   "trouve_par": "en:Musala",
+   "fiche": "site",
+   "pays_liste": [
+    "Bulgarie"
+   ],
+   "lat": 42.17917,
+   "lon": 23.58528,
+   "longueur_km": null,
+   "liens": 54,
+   "article_fr": "Moussala (montagne)",
+   "article_en": "Musala",
+   "image": true,
+   "pays": "Bulgarie",
+   "nom_fiche": "Moussala"
+  },
+  {
+   "nom_candidat": "Rysy",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Rysy",
+   "libelle_fr": true,
+   "description": "montagne des Hautes Tatras",
+   "natures": [
+    "montagne",
+    "destination touristique"
+   ],
+   "qid": "Q672936",
+   "trouve_par": "fr:Rysy",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovaquie",
+    "Pologne"
+   ],
+   "lat": 49.17944,
+   "lon": 20.08806,
+   "longueur_km": null,
+   "liens": 54,
+   "article_fr": "Rysy",
+   "article_en": "Rysy",
+   "image": true,
+   "pays": "Slovaquie, Pologne",
+   "nom_fiche": "Rysy"
+  },
+  {
+   "nom_candidat": "Glacier d'Aletsch",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Glacier d'Aletsch",
+   "libelle_fr": true,
+   "description": "plus grand glacier des Alpes, situé dans le canton du Valais, Suisse",
+   "natures": [
+    "glacier de vallée"
+   ],
+   "qid": "Q204658",
+   "trouve_par": "fr:Glacier d'Aletsch",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": 46.44222,
+   "lon": 8.07722,
+   "longueur_km": null,
+   "liens": 53,
+   "article_fr": "Glacier d'Aletsch",
+   "article_en": "Aletsch Glacier",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Glacier d'Aletsch"
+  },
+  {
+   "nom_candidat": "Galdhøpiggen",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Galdhøpiggen",
+   "libelle_fr": true,
+   "description": "montagne norvégienne",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q203942",
+   "trouve_par": "fr:Galdhøpiggen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 61.63333,
+   "lon": 8.3,
+   "longueur_km": null,
+   "liens": 52,
+   "article_fr": "Galdhøpiggen",
+   "article_en": "Galdhøpiggen",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Galdhøpiggen"
+  },
+  {
+   "nom_candidat": "Snowdon",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Snowdon",
+   "libelle_fr": true,
+   "description": "montagne la plus haute du Pays de Galles",
+   "natures": [
+    "montagne",
+    "sommet"
+   ],
+   "qid": "Q217142",
+   "trouve_par": "en:Snowdon",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 53.06886,
+   "lon": -4.07559,
+   "longueur_km": null,
+   "liens": 49,
+   "article_fr": "Mont Snowdon (pays de Galles)",
+   "article_en": "Snowdon",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Mont Snowdon"
+  },
+  {
+   "nom_candidat": "Moldoveanu",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Moldoveanu",
+   "libelle_fr": true,
+   "description": "highest mountain in Romania",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q746524",
+   "trouve_par": "en:Moldoveanu Peak",
+   "fiche": "site",
+   "pays_liste": [
+    "Roumanie"
+   ],
+   "lat": 45.59944,
+   "lon": 24.73621,
+   "longueur_km": null,
+   "liens": 47,
+   "article_fr": "Moldoveanu",
+   "article_en": "Moldoveanu Peak",
+   "image": true,
+   "pays": "Roumanie",
+   "nom_fiche": "Moldoveanu"
+  },
+  {
+   "nom_candidat": "Falaises de Moher",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Falaises de Moher",
+   "libelle_fr": true,
+   "description": "falaises dans le comté de Clare en Irlande",
+   "natures": [
+    "rempart montagneux"
+   ],
+   "qid": "Q239477",
+   "trouve_par": "fr:Falaises de Moher",
+   "fiche": "site",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 52.93611,
+   "lon": -9.47083,
+   "longueur_km": null,
+   "liens": 44,
+   "article_fr": "Falaises de Moher",
+   "article_en": "Cliffs of Moher",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Falaises de Moher"
+  },
+  {
+   "nom_candidat": "Peaks of the Balkans",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Peaks of the Balkans",
+   "libelle_fr": true,
+   "description": "Alpes albanaises",
+   "natures": [
+    "chaîne de montagnes",
+    "zone géographique"
+   ],
+   "qid": "Q615771",
+   "trouve_par": "en:Peaks of the Balkans",
+   "fiche": "site",
+   "pays_liste": [
+    "Serbie",
+    "Monténégro",
+    "Albanie",
+    "Kosovo"
+   ],
+   "lat": 42.44222,
+   "lon": 19.81278,
+   "longueur_km": null,
+   "liens": 43,
+   "article_fr": "Prokletije",
+   "article_en": "Accursed Mountains",
+   "image": true,
+   "pays": "Serbie, Monténégro, Albanie, Kosovo",
+   "nom_fiche": "Prokletije"
+  },
+  {
+   "nom_candidat": "Montagne du Pico (Açores)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Montagne du Pico (Açores)",
+   "libelle_fr": true,
+   "description": "montagne portugaise",
+   "natures": [
+    "montagne",
+    "réserve naturelle",
+    "aire protégée",
+    "volcan"
+   ],
+   "qid": "Q928681",
+   "trouve_par": "fr:Ponta do Pico",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": 38.46861,
+   "lon": -28.39917,
+   "longueur_km": null,
+   "liens": 41,
+   "article_fr": "Pico (volcan)",
+   "article_en": "Mount Pico",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Ponta do Pico"
+  },
+  {
+   "nom_candidat": "Preikestolen",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Preikestolen",
+   "libelle_fr": true,
+   "description": "promontoire et falaise en Norvège",
+   "natures": [
+    "promontoire",
+    "rempart montagneux"
+   ],
+   "qid": "Q746223",
+   "trouve_par": "fr:Preikestolen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 58.98666,
+   "lon": 6.18748,
+   "longueur_km": null,
+   "liens": 37,
+   "article_fr": "Preikestolen",
+   "article_en": "Preikestolen",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Preikestolen"
+  },
+  {
+   "nom_candidat": "Chutes de Krimml",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Chutes de Krimml",
+   "libelle_fr": true,
+   "description": "Cours d'eau d'Autriche",
+   "natures": [
+    "chute d'eau"
+   ],
+   "qid": "Q639731",
+   "trouve_par": "en:Krimml Waterfalls",
+   "fiche": "site",
+   "pays_liste": [
+    "Autriche"
+   ],
+   "lat": 47.19806,
+   "lon": 12.17139,
+   "longueur_km": null,
+   "liens": 36,
+   "article_fr": "Cascades de Krimml",
+   "article_en": "Krimml Waterfalls",
+   "image": true,
+   "pays": "Autriche",
+   "nom_fiche": "Cascades de Krimml"
+  },
+  {
+   "nom_candidat": "Morskie Oko",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Morskie Oko",
+   "libelle_fr": true,
+   "description": "lac d’origine glaciaire des Hautes Tatras, Pologne",
+   "natures": [
+    "ombilic glaciaire",
+    "lac d'eau fraîche",
+    "destination touristique"
+   ],
+   "qid": "Q163246",
+   "trouve_par": "fr:Morskie Oko",
+   "fiche": "site",
+   "pays_liste": [
+    "Pologne"
+   ],
+   "lat": 49.19722,
+   "lon": 20.07083,
+   "longueur_km": null,
+   "liens": 36,
+   "article_fr": "Morskie Oko",
+   "article_en": "Morskie Oko",
+   "image": true,
+   "pays": "Pologne",
+   "nom_fiche": "Morskie Oko"
+  },
+  {
+   "nom_candidat": "Gorges de Samaria (Crète)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Gorges de Samaria (Crète)",
+   "libelle_fr": true,
+   "description": "gorges et parc national en Grèce",
+   "natures": [
+    "gorge"
+   ],
+   "qid": "Q1128366",
+   "trouve_par": "fr:Gorges de Samaria",
+   "fiche": "site",
+   "pays_liste": [
+    "Grèce"
+   ],
+   "lat": 35.27111,
+   "lon": 23.96139,
+   "longueur_km": null,
+   "liens": 34,
+   "article_fr": "Gorges de Samaria",
+   "article_en": "Samaria Gorge",
+   "image": true,
+   "pays": "Grèce",
+   "nom_fiche": "Gorges de Samaria"
+  },
+  {
+   "nom_candidat": "Paradis slovaque",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Paradis slovaque",
+   "libelle_fr": true,
+   "description": "parc national de Slovaquie",
+   "natures": [
+    "parc national",
+    "aire protégée"
+   ],
+   "qid": "Q1507799",
+   "trouve_par": "fr:Parc national du Paradis slovaque",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovaquie"
+   ],
+   "lat": 48.90833,
+   "lon": 20.4,
+   "longueur_km": null,
+   "liens": 34,
+   "article_fr": "Parc national du Paradis slovaque",
+   "article_en": "Slovak Paradise National Park",
+   "image": true,
+   "pays": "Slovaquie",
+   "nom_fiche": "Parc national du Paradis slovaque"
+  },
+  {
+   "nom_candidat": "Slættaratindur (Féroé)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Slættaratindur (Féroé)",
+   "libelle_fr": true,
+   "description": "montagne des îles Féroé",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q738746",
+   "trouve_par": "fr:Slættaratindur",
+   "fiche": "site",
+   "pays_liste": [
+    "îles Féroé"
+   ],
+   "lat": 62.29672,
+   "lon": -7.0132,
+   "longueur_km": null,
+   "liens": 34,
+   "article_fr": "Slættaratindur",
+   "article_en": "Slættaratindur",
+   "image": true,
+   "pays": "îles Féroé",
+   "nom_fiche": "Slættaratindur"
+  },
+  {
+   "nom_candidat": "Kriváň",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Kriváň",
+   "libelle_fr": true,
+   "description": "montagne slovaque",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q845990",
+   "trouve_par": "en:Kriváň (peak)",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovaquie"
+   ],
+   "lat": 49.16283,
+   "lon": 20.00005,
+   "longueur_km": null,
+   "liens": 33,
+   "article_fr": "Kriváň (montagne)",
+   "article_en": "Kriváň (peak)",
+   "image": true,
+   "pays": "Slovaquie",
+   "nom_fiche": "Kriváň"
+  },
+  {
+   "nom_candidat": "Reinebringen (Lofoten)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Reinebringen (Lofoten)",
+   "libelle_fr": true,
+   "description": "port de pêche du sud-ouest de la localité de Moskenes dans les îles Lofoten en Norvège",
+   "natures": [
+    "aire urbaine en Norvège"
+   ],
+   "qid": "Q593597",
+   "trouve_par": "en:Reinebringen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 67.93222,
+   "lon": 13.08944,
+   "longueur_km": null,
+   "liens": 33,
+   "article_fr": "Reine (Norvège)",
+   "article_en": "Reine, Norway",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Reine"
+  },
+  {
+   "nom_candidat": "Glymur",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Glymur",
+   "libelle_fr": true,
+   "description": "waterfall",
+   "natures": [
+    "chute d'eau"
+   ],
+   "qid": "Q38577",
+   "trouve_par": "fr:Glymur",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 64.39583,
+   "lon": -21.24111,
+   "longueur_km": null,
+   "liens": 30,
+   "article_fr": "Glymur",
+   "article_en": "Glymur",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Glymur"
+  },
+  {
+   "nom_candidat": "Paklenica",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Paklenica",
+   "libelle_fr": true,
+   "description": "parc national de Croatie",
+   "natures": [
+    "parc national"
+   ],
+   "qid": "Q732723",
+   "trouve_par": "fr:Parc national de Paklenica",
+   "fiche": "site",
+   "pays_liste": [
+    "Croatie"
+   ],
+   "lat": 44.36667,
+   "lon": 15.43333,
+   "longueur_km": null,
+   "liens": 30,
+   "article_fr": "Parc national de Paklenica",
+   "article_en": "Paklenica",
+   "image": true,
+   "pays": "Croatie",
+   "nom_fiche": "Parc national de Paklenica"
+  },
+  {
+   "nom_candidat": "Sørvágsvatn (Féroé)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Sørvágsvatn (Féroé)",
+   "libelle_fr": true,
+   "description": "le plus grand lac des îles Féroé",
+   "natures": [
+    "lac"
+   ],
+   "qid": "Q932408",
+   "trouve_par": "fr:Sørvágsvatn",
+   "fiche": "site",
+   "pays_liste": [
+    "îles Féroé"
+   ],
+   "lat": 62.05,
+   "lon": -7.23333,
+   "longueur_km": null,
+   "liens": 30,
+   "article_fr": "Sørvágsvatn",
+   "article_en": "Sørvágsvatn",
+   "image": true,
+   "pays": "îles Féroé",
+   "nom_fiche": "Sørvágsvatn"
+  },
+  {
+   "nom_candidat": "Bobotov Kuk (Durmitor)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Bobotov Kuk (Durmitor)",
+   "libelle_fr": true,
+   "description": "montagne du Monténégro",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q671897",
+   "trouve_par": "fr:Bobotov Kuk",
+   "fiche": "site",
+   "pays_liste": [
+    "Monténégro"
+   ],
+   "lat": 43.12778,
+   "lon": 19.03333,
+   "longueur_km": null,
+   "liens": 29,
+   "article_fr": "Bobotov Kuk",
+   "article_en": "Bobotov Kuk",
+   "image": true,
+   "pays": "Monténégro",
+   "nom_fiche": "Bobotov Kuk"
+  },
+  {
+   "nom_candidat": "Pico Ruivo (Madère)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Pico Ruivo (Madère)",
+   "libelle_fr": true,
+   "description": "montagne portugaise",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q473169",
+   "trouve_par": "fr:Pico Ruivo",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": 32.75873,
+   "lon": -16.94226,
+   "longueur_km": null,
+   "liens": 29,
+   "article_fr": "Pico Ruivo",
+   "article_en": "Pico Ruivo",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Pico Ruivo"
+  },
+  {
+   "nom_candidat": "Svartifoss (Skaftafell)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Svartifoss (Skaftafell)",
+   "libelle_fr": true,
+   "description": "chute d'eau en Islande",
+   "natures": [
+    "chute d'eau"
+   ],
+   "qid": "Q1145786",
+   "trouve_par": "fr:Svartifoss",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 64.0277,
+   "lon": -16.97525,
+   "longueur_km": null,
+   "liens": 29,
+   "article_fr": "Svartifoss",
+   "article_en": "Svartifoss",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Svartifoss"
+  },
+  {
+   "nom_candidat": "Tre Cime di Lavaredo",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Tre Cime di Lavaredo",
+   "libelle_fr": true,
+   "description": "montagne des Dolomites",
+   "natures": [
+    "chaîne de montagnes"
+   ],
+   "qid": "Q1257207",
+   "trouve_par": "fr:Tre Cime di Lavaredo",
+   "fiche": "site",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 46.61861,
+   "lon": 12.30556,
+   "longueur_km": null,
+   "liens": 28,
+   "article_fr": "Tre Cime di Lavaredo",
+   "article_en": "Tre Cime di Lavaredo",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Tre Cime di Lavaredo"
+  },
+  {
+   "nom_candidat": "Croagh Patrick",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Croagh Patrick",
+   "libelle_fr": true,
+   "description": "montagne et lieu de pèlerinage de l'ouest de l'Irlande",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q628687",
+   "trouve_par": "fr:Croagh Patrick",
+   "fiche": "site",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 53.7595,
+   "lon": -9.6584,
+   "longueur_km": null,
+   "liens": 27,
+   "article_fr": "Croagh Patrick",
+   "article_en": "Croagh Patrick",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Croagh Patrick"
+  },
+  {
+   "nom_candidat": "Via Francigena",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Via Francigena",
+   "libelle_fr": true,
+   "description": "chemin de pèlerinage reliant Canterbury à Rome",
+   "natures": [
+    "itinéraire",
+    "chemin de pèlerinage"
+   ],
+   "qid": "Q542830",
+   "trouve_par": "fr:Via Francigena",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France",
+    "Italie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 1600.0,
+   "liens": 27,
+   "article_fr": "Via Francigena",
+   "article_en": "Via Francigena",
+   "image": true,
+   "pays": "France, Italie",
+   "nom_fiche": "Via Francigena"
+  },
+  {
+   "nom_candidat": "Lac d'Oeschinen",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Lac d'Oeschinen",
+   "libelle_fr": true,
+   "description": "lac en Suisse",
+   "natures": [
+    "lac"
+   ],
+   "qid": "Q14533",
+   "trouve_par": "fr:Lac d'Oeschinen",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": 46.49833,
+   "lon": 7.72694,
+   "longueur_km": null,
+   "liens": 26,
+   "article_fr": "Lac d'Oeschinen",
+   "article_en": "Oeschinen Lake",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Lac d'Oeschinen"
+  },
+  {
+   "nom_candidat": "Trolltunga",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Trolltunga",
+   "libelle_fr": true,
+   "description": "formation rocheuse en Norvège",
+   "natures": [
+    "rocher"
+   ],
+   "qid": "Q1512593",
+   "trouve_par": "fr:Trolltunga",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 60.13298,
+   "lon": 6.75399,
+   "longueur_km": null,
+   "liens": 26,
+   "article_fr": "Trolltunga",
+   "article_en": "Trolltunga",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Trolltunga"
+  },
+  {
+   "nom_candidat": "Sept lacs de Rila",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Sept lacs de Rila",
+   "libelle_fr": false,
+   "description": "group of lakes in Bulgaria",
+   "natures": [
+    "ensemble de lacs"
+   ],
+   "qid": "Q1661327",
+   "trouve_par": "en:Seven Rila Lakes",
+   "fiche": "site",
+   "pays_liste": [
+    "Bulgarie"
+   ],
+   "lat": 42.2025,
+   "lon": 23.315,
+   "longueur_km": null,
+   "liens": 25,
+   "article_fr": null,
+   "article_en": "Seven Rila Lakes",
+   "image": true,
+   "pays": "Bulgarie",
+   "nom_fiche": "Seven Rila Lakes"
+  },
+  {
+   "nom_candidat": "Vallée de Valbona (Albanie)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Vallée de Valbona (Albanie)",
+   "libelle_fr": true,
+   "description": "parc national d'Albanie",
+   "natures": [
+    "parc national",
+    "aire protégée"
+   ],
+   "qid": "Q1725911",
+   "trouve_par": "en:Valbona Pass",
+   "fiche": "site",
+   "pays_liste": [
+    "Albanie"
+   ],
+   "lat": 42.45333,
+   "lon": 19.88778,
+   "longueur_km": null,
+   "liens": 25,
+   "article_fr": "Parc national de la vallée de Valbona",
+   "article_en": "Valbona Valley",
+   "image": true,
+   "pays": "Albanie",
+   "nom_fiche": "Parc national de la vallée de Valbona"
+  },
+  {
+   "nom_candidat": "Cirque de Gavarnie",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Cirque de Gavarnie",
+   "libelle_fr": true,
+   "description": "cirque glaciaire en France",
+   "natures": [
+    "cirque glaciaire",
+    "site Natura 2000"
+   ],
+   "qid": "Q1093112",
+   "trouve_par": "fr:Cirque de Gavarnie",
+   "fiche": "site",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 42.695,
+   "lon": -0.00889,
+   "longueur_km": null,
+   "liens": 24,
+   "article_fr": "Cirque de Gavarnie",
+   "article_en": "Cirque de Gavarnie",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "Cirque de Gavarnie"
+  },
+  {
+   "nom_candidat": "Gorges de Vikos",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Gorges de Vikos",
+   "libelle_fr": true,
+   "description": "canyon de Grèce",
+   "natures": [
+    "gorge",
+    "défilé"
+   ],
+   "qid": "Q15061872",
+   "trouve_par": "fr:Gorges de Vikos",
+   "fiche": "site",
+   "pays_liste": [
+    "Grèce"
+   ],
+   "lat": 39.92889,
+   "lon": 20.74083,
+   "longueur_km": null,
+   "liens": 24,
+   "article_fr": "Gorges de Vikos",
+   "article_en": "Vikos Gorge",
+   "image": true,
+   "pays": "Grèce",
+   "nom_fiche": "Gorges de Vikos"
+  },
+  {
+   "nom_candidat": "Caldera de Taburiente (La Palma)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Caldera de Taburiente (La Palma)",
+   "libelle_fr": true,
+   "description": "parc national d'Espagne",
+   "natures": [
+    "parc national",
+    "aire protégée",
+    "parc national d'Espagne",
+    "agence publique",
+    "La Palma Biosphere reserve"
+   ],
+   "qid": "Q23988114",
+   "trouve_par": "fr:Parc national de la Caldeira de Taburiente",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 28.75393,
+   "lon": -17.88472,
+   "longueur_km": null,
+   "liens": 23,
+   "article_fr": "Parc national de la Caldeira de Taburiente",
+   "article_en": "Caldera de Taburiente National Park",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Parc national de la Caldeira de Taburiente"
+  },
+  {
+   "nom_candidat": "Caminito del Rey",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Caminito del Rey",
+   "libelle_fr": true,
+   "description": "via ferrata d'Andalousie (Espagne)",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q857763",
+   "trouve_par": "fr:Caminito del Rey",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 36.91583,
+   "lon": -4.77278,
+   "longueur_km": null,
+   "liens": 23,
+   "article_fr": "Caminito del Rey",
+   "article_en": "Caminito del Rey",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Caminito del Rey"
+  },
+  {
+   "nom_candidat": "Gorges de Vintgar",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Gorges de Vintgar",
+   "libelle_fr": true,
+   "description": "canyon en fente en Slovénie",
+   "natures": [
+    "canyon en fente"
+   ],
+   "qid": "Q671860",
+   "trouve_par": "en:Vintgar Gorge",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovénie"
+   ],
+   "lat": 46.39472,
+   "lon": 14.08722,
+   "longueur_km": null,
+   "liens": 23,
+   "article_fr": "Gorge de Vintgar",
+   "article_en": "Vintgar Gorge",
+   "image": true,
+   "pays": "Slovénie",
+   "nom_fiche": "Gorge de Vintgar"
+  },
+  {
+   "nom_candidat": "Fimmvörðuháls",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Fimmvörðuháls",
+   "libelle_fr": true,
+   "description": "col en Islande",
+   "natures": [
+    "col"
+   ],
+   "qid": "Q748270",
+   "trouve_par": "fr:Fimmvörðuháls",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 63.63135,
+   "lon": -19.44725,
+   "longueur_km": null,
+   "liens": 20,
+   "article_fr": "Fimmvörðuháls",
+   "article_en": "Fimmvörðuháls",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Fimmvörðuháls"
+  },
+  {
+   "nom_candidat": "Grand sentier des Beskides",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Grand sentier des Beskides",
+   "libelle_fr": true,
+   "description": "hiking mountain trail in Poland with a length of 496 km",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q11708276",
+   "trouve_par": "en:Main Beskid Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pologne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 496.0,
+   "liens": 20,
+   "article_fr": "Sentier principal des Beskides",
+   "article_en": "Main Beskid Trail",
+   "image": true,
+   "pays": "Pologne",
+   "nom_fiche": "Sentier principal des Beskides"
+  },
+  {
+   "nom_candidat": "Pembrokeshire Coast Path",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Pembrokeshire Coast Path",
+   "libelle_fr": true,
+   "description": "National Trail in Pembrokeshire, Wales",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "National Trails"
+   ],
+   "qid": "Q1347296",
+   "trouve_par": "en:Pembrokeshire Coast Path",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 51.8684,
+   "lon": -5.1805,
+   "longueur_km": 300.0,
+   "liens": 19,
+   "article_fr": "Sentier Pembrokeshire",
+   "article_en": "Pembrokeshire Coast Path",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Sentier Pembrokeshire"
+  },
+  {
+   "nom_candidat": "Lac de Braies",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Lac de Braies",
+   "libelle_fr": true,
+   "description": "lac en Italie du Nord",
+   "natures": [
+    "lac"
+   ],
+   "qid": "Q445369",
+   "trouve_par": "fr:Lac de Braies",
+   "fiche": "site",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 46.69361,
+   "lon": 12.085,
+   "longueur_km": null,
+   "liens": 18,
+   "article_fr": "Lac de Braies",
+   "article_en": "Pragser Wildsee",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Lac de Braies"
+  },
+  {
+   "nom_candidat": "Orla Perć",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Orla Perć",
+   "libelle_fr": true,
+   "description": "hiking path",
+   "natures": [
+    "itinéraire de randonnée",
+    "via ferrata"
+   ],
+   "qid": "Q783074",
+   "trouve_par": "fr:Orla Perć",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pologne"
+   ],
+   "lat": 49.21833,
+   "lon": 20.02861,
+   "longueur_km": 4.5,
+   "liens": 18,
+   "article_fr": "Orla Perć",
+   "article_en": "Orla Perć",
+   "image": true,
+   "pays": "Pologne",
+   "nom_fiche": "Orla Perć"
+  },
+  {
+   "nom_candidat": "Rochers d'Adršpach-Teplice",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Rochers d'Adršpach-Teplice",
+   "libelle_fr": true,
+   "description": "protected area in Czech Republic",
+   "natures": [
+    "réserve naturelle (Tchéquie)",
+    "chaîne de montagnes",
+    "aire protégée"
+   ],
+   "qid": "Q356427",
+   "trouve_par": "fr:Rochers d'Adršpach-Teplice",
+   "fiche": "site",
+   "pays_liste": [
+    "Tchéquie"
+   ],
+   "lat": 50.61139,
+   "lon": 16.115,
+   "longueur_km": null,
+   "liens": 18,
+   "article_fr": "Rochers d'Adršpach-Teplice",
+   "article_en": "Adršpach-Teplice Rocks",
+   "image": true,
+   "pays": "Tchéquie",
+   "nom_fiche": "Rochers d'Adršpach-Teplice"
+  },
+  {
+   "nom_candidat": "Striding Edge (Helvellyn)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Striding Edge (Helvellyn)",
+   "libelle_fr": true,
+   "description": "montagne britannique",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q427283",
+   "trouve_par": "en:Striding Edge",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 54.52723,
+   "lon": -3.01605,
+   "longueur_km": null,
+   "liens": 18,
+   "article_fr": "Helvellyn",
+   "article_en": "Helvellyn",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Helvellyn"
+  },
+  {
+   "nom_candidat": "Creux du Van",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Creux du Van",
+   "libelle_fr": true,
+   "description": "cirque rocheux naturel du Jura suisse",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q387016",
+   "trouve_par": "fr:Creux du Van",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": 46.93667,
+   "lon": 6.7275,
+   "longueur_km": null,
+   "liens": 17,
+   "article_fr": "Creux-du-Van",
+   "article_en": "Creux du Van",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Creux-du-Van"
+  },
+  {
+   "nom_candidat": "Pravčická brána",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Pravčická brána",
+   "libelle_fr": true,
+   "description": "Curiosité géologique de République tchèque",
+   "natures": [
+    "arche naturelle"
+   ],
+   "qid": "Q368560",
+   "trouve_par": "fr:Pravčická brána",
+   "fiche": "site",
+   "pays_liste": [
+    "Tchéquie"
+   ],
+   "lat": 50.88398,
+   "lon": 14.28138,
+   "longueur_km": null,
+   "liens": 17,
+   "article_fr": "Pravčická brána",
+   "article_en": "Pravčická brána",
+   "image": true,
+   "pays": "Tchéquie",
+   "nom_fiche": "Pravčická brána"
+  },
+  {
+   "nom_candidat": "Sentier bleu national (Hongrie)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Sentier bleu national (Hongrie)",
+   "libelle_fr": true,
+   "description": "sentier hongrois de grande randonnée de Írott-kő à Hollóháza sur 1 118 km",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q60088",
+   "trouve_par": "en:National Blue Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Hongrie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 1168.0,
+   "liens": 17,
+   "article_fr": "Sentier bleu de Hongrie",
+   "article_en": "National Blue Trail",
+   "image": true,
+   "pays": "Hongrie",
+   "nom_fiche": "Sentier bleu de Hongrie"
+  },
+  {
+   "nom_candidat": "Camino francés (chemin de Saint-Jacques)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Camino francés (chemin de Saint-Jacques)",
+   "libelle_fr": true,
+   "description": "itinéraire espagnol du pèlerinage de Saint-Jacques-de-Compostelle",
+   "natures": [
+    "chemin de pèlerinage",
+    "Ensemble historique (Espagne)",
+    "long-distance hiking trail"
+   ],
+   "qid": "Q1029584",
+   "trouve_par": "fr:Camino francés",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 42.59944,
+   "lon": -5.56667,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": "Camino francés",
+   "article_en": "French Way",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Camino francés"
+  },
+  {
+   "nom_candidat": "Kungsleden",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Kungsleden",
+   "libelle_fr": true,
+   "description": "sentier suédois",
+   "natures": [
+    "sentier de randonnée estival",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q59780",
+   "trouve_par": "fr:Kungsleden",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 450.0,
+   "liens": 16,
+   "article_fr": "Kungsleden",
+   "article_en": "Kungsleden",
+   "image": true,
+   "pays": "Suède",
+   "nom_fiche": "Kungsleden"
+  },
+  {
+   "nom_candidat": "Levadas de Madère",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Levadas de Madère",
+   "libelle_fr": true,
+   "description": "canal d'irrigation ou aqueduc au Portugal",
+   "natures": [],
+   "qid": "Q607657",
+   "trouve_par": "fr:Levada",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": "Levada",
+   "article_en": "Levada (Madeira)",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Levada"
+  },
+  {
+   "nom_candidat": "Laugavegur",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Laugavegur",
+   "libelle_fr": true,
+   "description": "itinéraire de trek en Islande",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q151268",
+   "trouve_par": "en:Laugavegur",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 63.85,
+   "lon": -19.24,
+   "longueur_km": 76.0,
+   "liens": 15,
+   "article_fr": "Laugavegur (trek)",
+   "article_en": "Laugavegur",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Laugavegur"
+  },
+  {
+   "nom_candidat": "GR 20",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 20",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en Corse",
+   "natures": [
+    "GR (France)"
+   ],
+   "qid": "Q262374",
+   "trouve_par": "fr:Sentier de grande randonnée 20",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 42.12713,
+   "lon": 9.13276,
+   "longueur_km": 179.0,
+   "liens": 14,
+   "article_fr": "Sentier de grande randonnée 20",
+   "article_en": "GR 20",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 20"
+  },
+  {
+   "nom_candidat": "Hornstrandir",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Hornstrandir",
+   "libelle_fr": true,
+   "description": "péninsule et réserve naturelle d'Islande",
+   "natures": [
+    "aire protégée",
+    "position géographique"
+   ],
+   "qid": "Q303543",
+   "trouve_par": "fr:Hornstrandir",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 66.38886,
+   "lon": -22.52881,
+   "longueur_km": null,
+   "liens": 14,
+   "article_fr": "Hornstrandir",
+   "article_en": "Hornstrandir",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Hornstrandir"
+  },
+  {
+   "nom_candidat": "Hærvejen (Danemark)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Hærvejen (Danemark)",
+   "libelle_fr": true,
+   "description": "sentier de randonnée en Allemagne et au Danemark",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q493373",
+   "trouve_par": "en:Hærvejen",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne",
+    "Danemark"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Hærvejen",
+   "article_en": "Hærvejen",
+   "image": true,
+   "pays": "Allemagne, Danemark",
+   "nom_fiche": "Ochsenweg"
+  },
+  {
+   "nom_candidat": "Kjeragbolten",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Kjeragbolten",
+   "libelle_fr": true,
+   "description": "boulder in Norway",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q6419456",
+   "trouve_par": "fr:Kjeragbolten",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 59.03373,
+   "lon": 6.59327,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Kjeragbolten",
+   "article_en": "Kjeragbolten",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Kjeragbolten"
+  },
+  {
+   "nom_candidat": "Quiraing (île de Skye)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Quiraing (île de Skye)",
+   "libelle_fr": false,
+   "description": "montagne britannique",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q2385621",
+   "trouve_par": "fr:Quiraing",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 57.64111,
+   "lon": -6.26726,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Quiraing",
+   "article_en": "Quiraing",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Quiraing"
+  },
+  {
+   "nom_candidat": "Tour du Mont-Blanc",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Tour du Mont-Blanc",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en Europe",
+   "natures": [
+    "GR"
+   ],
+   "qid": "Q24777",
+   "trouve_par": "fr:Tour du Mont-Blanc",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse",
+    "France",
+    "Italie"
+   ],
+   "lat": 45.78333,
+   "lon": 6.96667,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Sentier de grande randonnée Tour du Mont-Blanc",
+   "article_en": "Tour du Mont Blanc",
+   "image": true,
+   "pays": "Suisse, France, Italie",
+   "nom_fiche": "Sentier de grande randonnée Tour du Mont-Blanc"
+  },
+  {
+   "nom_candidat": "West Highland Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "West Highland Way",
+   "libelle_fr": true,
+   "description": "chemin de randonnée en Écosse",
+   "natures": [
+    "itinéraire de randonnée",
+    "Scotland's Great Trails"
+   ],
+   "qid": "Q965998",
+   "trouve_par": "fr:West Highland Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 56.3877,
+   "lon": -4.6344,
+   "longueur_km": 154.5,
+   "liens": 13,
+   "article_fr": "West Highland Way",
+   "article_en": "West Highland Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "West Highland Way"
+  },
+  {
+   "nom_candidat": "Besseggen",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Besseggen",
+   "libelle_fr": true,
+   "description": "montagne norvégienne",
+   "natures": [
+    "montagne",
+    "crête"
+   ],
+   "qid": "Q830100",
+   "trouve_par": "fr:Besseggen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 61.50461,
+   "lon": 8.72685,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Besseggen",
+   "article_en": "Besseggen",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Besseggen"
+  },
+  {
+   "nom_candidat": "Canyon d'Ordesa",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Canyon d'Ordesa",
+   "libelle_fr": true,
+   "description": "Vallée du Río Arzas, Parc National « Ordesa y Monte Perdido », Pyrénées aragonaises, Espagne",
+   "natures": [
+    "vallée"
+   ],
+   "qid": "Q2746878",
+   "trouve_par": "fr:Vallée d'Ordesa",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 42.64861,
+   "lon": -0.05806,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Vallée d'Ordesa",
+   "article_en": "Ordesa Valley",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Vallée d'Ordesa"
+  },
+  {
+   "nom_candidat": "Sentier européen E4",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Sentier européen E4",
+   "libelle_fr": true,
+   "description": "walking path",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q151658",
+   "trouve_par": "fr:Sentier européen E4",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne",
+    "France",
+    "Autriche",
+    "Allemagne",
+    "Hongrie",
+    "Roumanie",
+    "Serbie",
+    "Bulgarie",
+    "Grèce",
+    "Chypre",
+    "Suisse",
+    "Portugal"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 12090.0,
+   "liens": 12,
+   "article_fr": "Sentier européen E4",
+   "article_en": "E4 European long distance path",
+   "image": false,
+   "pays": "Espagne, France, Autriche, Allemagne, Hongrie, Roumanie, Serbie, Bulgarie, Grèce, Chypre, Suisse, Portugal",
+   "nom_fiche": "Sentier européen E4"
+  },
+  {
+   "nom_candidat": "Vallée des lacs de Triglav",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Vallée des lacs de Triglav",
+   "libelle_fr": true,
+   "description": "valley in the Julian Alps, Slovenia",
+   "natures": [
+    "vallée"
+   ],
+   "qid": "Q3040447",
+   "trouve_par": "en:Triglav Lakes Valley",
+   "fiche": "site",
+   "pays_liste": [
+    "Slovénie"
+   ],
+   "lat": 46.33333,
+   "lon": 13.78333,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Vallée des lacs du Triglav",
+   "article_en": "Triglav Lakes Valley",
+   "image": true,
+   "pays": "Slovénie",
+   "nom_fiche": "Vallée des lacs du Triglav"
+  },
+  {
+   "nom_candidat": "Via Alpina",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Via Alpina",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée pédestre reliant Trieste à Monaco",
+   "natures": [
+    "réseau de sentiers",
+    "long-distance hiking trail"
+   ],
+   "qid": "Q460455",
+   "trouve_par": "fr:Via Alpina",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie",
+    "Slovénie",
+    "Autriche",
+    "Allemagne",
+    "Liechtenstein",
+    "Suisse",
+    "France",
+    "Monaco"
+   ],
+   "lat": 46.43786,
+   "lon": 9.71191,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Via Alpina",
+   "article_en": "Via Alpina",
+   "image": true,
+   "pays": "Italie, Slovénie, Autriche, Allemagne, Liechtenstein, Suisse, France, Monaco",
+   "nom_fiche": "Via Alpina"
+  },
+  {
+   "nom_candidat": "Via Podiensis (chemin du Puy, GR 65)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Via Podiensis (chemin du Puy, GR 65)",
+   "libelle_fr": true,
+   "description": "route du pèlerinage de Saint-Jacques-de-Compostelle",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q996686",
+   "trouve_par": "fr:Via Podiensis",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Via Podiensis",
+   "article_en": "Via Podiensis",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "Voie du Puy"
+  },
+  {
+   "nom_candidat": "Camino del Norte",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Camino del Norte",
+   "libelle_fr": true,
+   "description": "itinéraire espagnol du pèlerinage de Saint-Jacques-de-Compostelle",
+   "natures": [
+    "Ensemble historique (Espagne)",
+    "long-distance hiking trail"
+   ],
+   "qid": "Q829469",
+   "trouve_par": "fr:Camino del Norte",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 43.33833,
+   "lon": -1.79,
+   "longueur_km": null,
+   "liens": 11,
+   "article_fr": "Camino del Norte",
+   "article_en": "Northern Way",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Camino del Norte"
+  },
+  {
+   "nom_candidat": "Calanques de Marseille",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Calanques de Marseille",
+   "libelle_fr": true,
+   "description": "massif montagneux en France",
+   "natures": [
+    "chaîne de montagnes",
+    "côte"
+   ],
+   "qid": "Q2933615",
+   "trouve_par": "fr:Massif des Calanques",
+   "fiche": "site",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 43.21667,
+   "lon": 5.43333,
+   "longueur_km": null,
+   "liens": 10,
+   "article_fr": "Calanques",
+   "article_en": "Massif des Calanques",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "Massif des Calanques"
+  },
+  {
+   "nom_candidat": "Nordkalottleden",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Nordkalottleden",
+   "libelle_fr": true,
+   "description": "walking path",
+   "natures": [
+    "itinéraire de randonnée",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q1042834",
+   "trouve_par": "en:Nordkalottruta",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède",
+    "Finlande",
+    "Norvège"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 800.0,
+   "liens": 10,
+   "article_fr": "Nordkalottleden",
+   "article_en": "Nordkalottruta",
+   "image": true,
+   "pays": "Suède, Finlande, Norvège",
+   "nom_fiche": "Nordkalottleden"
+  },
+  {
+   "nom_candidat": "Rennsteig",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Rennsteig",
+   "libelle_fr": true,
+   "description": "hiking trail in Thuringia and Franconia, Germany",
+   "natures": [
+    "Haute Route",
+    "itinéraire de grande randonnée",
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q139056",
+   "trouve_par": "fr:Rennsteig",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 169.0,
+   "liens": 10,
+   "article_fr": "Rennsteig",
+   "article_en": "Rennsteig",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Rennsteig"
+  },
+  {
+   "nom_candidat": "Sentier européen E5",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Sentier européen E5",
+   "libelle_fr": true,
+   "description": "chemin de randonnée",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q151915",
+   "trouve_par": "fr:Sentier européen E5",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France",
+    "Italie",
+    "Autriche",
+    "Suisse",
+    "Allemagne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 10,
+   "article_fr": "Sentier européen E5",
+   "article_en": "E5 European long distance path",
+   "image": false,
+   "pays": "France, Italie, Autriche, Suisse, Allemagne",
+   "nom_fiche": "Chemin de randonnée Européen E5"
+  },
+  {
+   "nom_candidat": "Gorge de la Partnach",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Gorge de la Partnach",
+   "libelle_fr": true,
+   "description": "monument naturel allemand",
+   "natures": [
+    "canyon en fente"
+   ],
+   "qid": "Q453805",
+   "trouve_par": "fr:Gorge de la Partnach",
+   "fiche": "site",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": 47.46281,
+   "lon": 11.12413,
+   "longueur_km": null,
+   "liens": 9,
+   "article_fr": "Gorge de la Partnach",
+   "article_en": "Partnach Gorge",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Gorge de la Partnach"
+  },
+  {
+   "nom_candidat": "Pennine Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Pennine Way",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée britannique",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "National Trails"
+   ],
+   "qid": "Q1478622",
+   "trouve_par": "fr:Pennine Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 53.3706,
+   "lon": -1.8168,
+   "longueur_km": null,
+   "liens": 9,
+   "article_fr": "Pennine Way",
+   "article_en": "Pennine Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Pennine Way"
+  },
+  {
+   "nom_candidat": "Chemin de saint Olaf",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Chemin de saint Olaf",
+   "libelle_fr": true,
+   "description": "itinéraires de pèlerinage en Norvège",
+   "natures": [
+    "réseau de sentiers",
+    "chemin de pèlerinage"
+   ],
+   "qid": "Q2095033",
+   "trouve_par": "en:Pilgrim's Route",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède",
+    "Norvège"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 8,
+   "article_fr": "Pilegrimsleden",
+   "article_en": "Pilgrim's Route",
+   "image": true,
+   "pays": "Suède, Norvège",
+   "nom_fiche": "Pilegrimsleden"
+  },
+  {
+   "nom_candidat": "GR 11 (Pyrénées espagnoles)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 11 (Pyrénées espagnoles)",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée pédestre dans les Pyrénées espagnoles",
+   "natures": [
+    "GR (Espagne)",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q3176636",
+   "trouve_par": "fr:Sentier de grande randonnée 11 (Espagne)",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne",
+    "Andorre"
+   ],
+   "lat": 42.59667,
+   "lon": 0.73694,
+   "longueur_km": 840.0,
+   "liens": 8,
+   "article_fr": "Sentier de grande randonnée 11 (Espagne)",
+   "article_en": "GR 11 (Spain)",
+   "image": true,
+   "pays": "Espagne, Andorre",
+   "nom_fiche": "GR 11 (Espagne)"
+  },
+  {
+   "nom_candidat": "Haute Route Chamonix-Zermatt",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Haute Route Chamonix-Zermatt",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée et d'alpinisme en France et en Suisse",
+   "natures": [
+    "itinéraire"
+   ],
+   "qid": "Q663867",
+   "trouve_par": "fr:Haute Route",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suisse",
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 8,
+   "article_fr": "Haute Route Chamonix-Zermatt",
+   "article_en": "Haute Route",
+   "image": true,
+   "pays": "Suisse, France",
+   "nom_fiche": "Haute Route Chamonix-Zermatt"
+  },
+  {
+   "nom_candidat": "Karhunkierros (Finlande)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Karhunkierros (Finlande)",
+   "libelle_fr": true,
+   "description": "circuit de randonnée en Finlande",
+   "natures": [
+    "itinéraire de randonnée",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q442308",
+   "trouve_par": "en:Karhunkierros",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Finlande"
+   ],
+   "lat": 66.16342,
+   "lon": 29.12355,
+   "longueur_km": null,
+   "liens": 8,
+   "article_fr": "Karhunkierros",
+   "article_en": "Karhunkierros",
+   "image": true,
+   "pays": "Finlande",
+   "nom_fiche": "Karhunkierros"
+  },
+  {
+   "nom_candidat": "Lagoa das Sete Cidades (Açores)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Lagoa das Sete Cidades (Açores)",
+   "libelle_fr": true,
+   "description": "Sete Cidades",
+   "natures": [
+    "lac de cratère"
+   ],
+   "qid": "Q1526881",
+   "trouve_par": "en:Lagoa das Sete Cidades",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": 37.85528,
+   "lon": -25.78639,
+   "longueur_km": null,
+   "liens": 8,
+   "article_fr": null,
+   "article_en": "Lagoa das Sete Cidades",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Lagoa das Sete Cidades"
+  },
+  {
+   "nom_candidat": "Europaweg",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Europaweg",
+   "libelle_fr": false,
+   "description": "mountain hut",
+   "natures": [
+    "refuge de montagne"
+   ],
+   "qid": "Q677583",
+   "trouve_par": "en:Europaweg",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": 46.10361,
+   "lon": 7.80667,
+   "longueur_km": null,
+   "liens": 7,
+   "article_fr": null,
+   "article_en": "Europa Hut",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Europa Hut"
+  },
+  {
+   "nom_candidat": "GR 10",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 10",
+   "libelle_fr": true,
+   "description": "long distance hiking route in France",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "GR (France)"
+   ],
+   "qid": "Q1486783",
+   "trouve_par": "fr:Sentier de grande randonnée 10",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 916.0,
+   "liens": 7,
+   "article_fr": "Sentier de grande randonnée 10",
+   "article_en": "GR 10",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 10 (France)"
+  },
+  {
+   "nom_candidat": "Grande Traversata delle Alpi",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Grande Traversata delle Alpi",
+   "libelle_fr": true,
+   "description": "walking path in Italy",
+   "natures": [
+    "Haute Route",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q942020",
+   "trouve_par": "en:Grande Traversata delle Alpi",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 44.95972,
+   "lon": 7.91944,
+   "longueur_km": null,
+   "liens": 7,
+   "article_fr": "Grande Traversata delle Alpi",
+   "article_en": "Grande Traversata delle Alpi",
+   "image": false,
+   "pays": "Italie",
+   "nom_fiche": "Grande Traversata delle Alpi"
+  },
+  {
+   "nom_candidat": "Padjelantaleden",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Padjelantaleden",
+   "libelle_fr": true,
+   "description": null,
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q356834",
+   "trouve_par": "fr:Padjelantaleden",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 160.0,
+   "liens": 7,
+   "article_fr": "Padjelantaleden",
+   "article_en": null,
+   "image": true,
+   "pays": "Suède",
+   "nom_fiche": "Padjelantaleden"
+  },
+  {
+   "nom_candidat": "Pieterpad (Pays-Bas)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Pieterpad (Pays-Bas)",
+   "libelle_fr": true,
+   "description": "long-distance trail in the Netherlands",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q19727555",
+   "trouve_par": "en:Pieterpad",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pays-Bas"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 492.0,
+   "liens": 7,
+   "article_fr": null,
+   "article_en": "Pieterpad",
+   "image": false,
+   "pays": "Pays-Bas",
+   "nom_fiche": "Pieterpad"
+  },
+  {
+   "nom_candidat": "South West Coast Path",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "South West Coast Path",
+   "libelle_fr": true,
+   "description": "long distance footpath in England",
+   "natures": [
+    "National Trails",
+    "Sentier littoral"
+   ],
+   "qid": "Q1631281",
+   "trouve_par": "en:South West Coast Path",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 51.21368,
+   "lon": -3.47276,
+   "longueur_km": 1014.0,
+   "liens": 7,
+   "article_fr": null,
+   "article_en": "South West Coast Path",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "South West Coast Path"
+  },
+  {
+   "nom_candidat": "Wicklow Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Wicklow Way",
+   "libelle_fr": true,
+   "description": "walking path",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q389539",
+   "trouve_par": "en:Wicklow Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 129.0,
+   "liens": 7,
+   "article_fr": "Wicklow Way",
+   "article_en": "Wicklow Way",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Wicklow Way"
+  },
+  {
+   "nom_candidat": "Alta Via 1 des Dolomites",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Alta Via 1 des Dolomites",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée en Italie",
+   "natures": [
+    "Dolomites High Route"
+   ],
+   "qid": "Q1236280",
+   "trouve_par": "en:Alta Via 1",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 46.69772,
+   "lon": 12.084,
+   "longueur_km": 125.0,
+   "liens": 6,
+   "article_fr": "Alta via no 1",
+   "article_en": "Alta Via 1",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Alta via n° 1"
+  },
+  {
+   "nom_candidat": "Camí de Cavalls (Minorque)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Camí de Cavalls (Minorque)",
+   "libelle_fr": true,
+   "description": "path",
+   "natures": [
+    "chemin",
+    "monument",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q1031801",
+   "trouve_par": "fr:Camí de Cavalls",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 39.89754,
+   "lon": 4.25745,
+   "longueur_km": 186.0,
+   "liens": 6,
+   "article_fr": "Camí de Cavalls",
+   "article_en": "Camí de Cavalls",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Camí de Cavalls"
+  },
+  {
+   "nom_candidat": "Haute randonnée pyrénéenne",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Haute randonnée pyrénéenne",
+   "libelle_fr": true,
+   "description": "Unofficial long-distance hiking trail crossing the Pyrenees",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q924990",
+   "trouve_par": "fr:Haute randonnée pyrénéenne",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne",
+    "France",
+    "Andorre"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 800.0,
+   "liens": 6,
+   "article_fr": "Haute randonnée pyrénéenne",
+   "article_en": "Haute Randonnée Pyrénéenne",
+   "image": true,
+   "pays": "Espagne, France, Andorre",
+   "nom_fiche": "Haute randonnée pyrénéenne"
+  },
+  {
+   "nom_candidat": "Höga Kustenleden",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Höga Kustenleden",
+   "libelle_fr": true,
+   "description": "sentier de randonnée en Suède",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q3146332",
+   "trouve_par": "en:High Coast Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 128.6,
+   "liens": 6,
+   "article_fr": "Höga Kustenleden",
+   "article_en": "High Coast Trail",
+   "image": true,
+   "pays": "Suède",
+   "nom_fiche": "Höga Kustenleden"
+  },
+  {
+   "nom_candidat": "Kom-Emine",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Kom-Emine",
+   "libelle_fr": false,
+   "description": "walking path",
+   "natures": [
+    "sentier de montagne"
+   ],
+   "qid": "Q686741",
+   "trouve_par": "en:Kom–Emine",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Bulgarie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 6,
+   "article_fr": null,
+   "article_en": "Kom–Emine",
+   "image": true,
+   "pays": "Bulgarie",
+   "nom_fiche": "Kom–Emine"
+  },
+  {
+   "nom_candidat": "Route du Cares (pics d'Europe)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Route du Cares (pics d'Europe)",
+   "libelle_fr": true,
+   "description": "trekking path in Picos de Europa",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q6114450",
+   "trouve_par": "fr:Sentier du Cares",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 43.2394,
+   "lon": -4.8903,
+   "longueur_km": null,
+   "liens": 6,
+   "article_fr": "Sentier du Cares",
+   "article_en": "Cares Trail",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Sentier du Cares"
+  },
+  {
+   "nom_candidat": "Via Dinarica",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Via Dinarica",
+   "libelle_fr": false,
+   "description": "hiking trail in the western Balkans",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q23382685",
+   "trouve_par": "en:Via Dinarica",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Slovénie",
+    "Croatie",
+    "Bosnie-Herzégovine",
+    "Monténégro",
+    "Albanie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 6,
+   "article_fr": null,
+   "article_en": "Via Dinarica",
+   "image": false,
+   "pays": "Slovénie, Croatie, Bosnie-Herzégovine, Monténégro, Albanie",
+   "nom_fiche": "Via Dinarica"
+  },
+  {
+   "nom_candidat": "Via Transilvanica",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Via Transilvanica",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en Roumanie",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q98593625",
+   "trouve_par": "en:Via Transilvanica",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Roumanie"
+   ],
+   "lat": 46.126,
+   "lon": 24.587,
+   "longueur_km": 1428.0,
+   "liens": 6,
+   "article_fr": "Via Transilvanica",
+   "article_en": "Via Transilvanica",
+   "image": true,
+   "pays": "Roumanie",
+   "nom_fiche": "Via Transilvanica"
+  },
+  {
+   "nom_candidat": "Aurlandsdalen",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Aurlandsdalen",
+   "libelle_fr": false,
+   "description": "valley in Aurland, Norway",
+   "natures": [
+    "vallée"
+   ],
+   "qid": "Q4582785",
+   "trouve_par": "en:Aurlandsdalen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 60.87417,
+   "lon": 7.38972,
+   "longueur_km": null,
+   "liens": 5,
+   "article_fr": null,
+   "article_en": "Aurlandsdalen",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Aurlandsdalen"
+  }
+ ],
+ "reserve": [
+  {
+   "nom_candidat": "Chemin de Stevenson (GR 70)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Chemin de Stevenson (GR 70)",
+   "libelle_fr": true,
+   "description": "nom donné au sentier de grande randonnée 70",
+   "natures": [
+    "GR (France)"
+   ],
+   "qid": "Q2962322",
+   "trouve_par": "fr:Sentier de grande randonnée 70",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 44.9397,
+   "lon": 3.9961,
+   "longueur_km": 272.0,
+   "liens": 5,
+   "article_fr": "Chemin de Stevenson",
+   "article_en": "GR 70",
+   "image": false,
+   "pays": "France",
+   "nom_fiche": "Chemin de Stevenson",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Coast to Coast Walk",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Coast to Coast Walk",
+   "libelle_fr": true,
+   "description": "a walk from the west coast to the east coast of Britain",
+   "natures": [
+    "National Trails"
+   ],
+   "qid": "Q1104394",
+   "trouve_par": "en:Coast to Coast Walk",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 54.492,
+   "lon": -3.612,
+   "longueur_km": null,
+   "liens": 5,
+   "article_fr": "Coast to Coast Walk",
+   "article_en": "Coast to Coast Walk",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Coast to Coast Walk",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Dingle Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Dingle Way",
+   "libelle_fr": true,
+   "description": "sentier en Irlande",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q5278223",
+   "trouve_par": "en:Dingle Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 52.267,
+   "lon": -9.706,
+   "longueur_km": null,
+   "liens": 5,
+   "article_fr": "Dingle Way",
+   "article_en": "Dingle Way",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Dingle Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Hadrian's Wall Path",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Hadrian's Wall Path",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée dans le nord de l'Angleterre",
+   "natures": [
+    "National Trails",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q1567583",
+   "trouve_par": "en:Hadrian's Wall Path",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 55.0314,
+   "lon": -2.12791,
+   "longueur_km": 143.0,
+   "liens": 5,
+   "article_fr": "Hadrian's Wall Path",
+   "article_en": "Hadrian's Wall Path",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Hadrian's Wall Path",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Kerry Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Kerry Way",
+   "libelle_fr": true,
+   "description": "walking trail in County Kerry, Ireland",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1739608",
+   "trouve_par": "en:Kerry Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 52.05889,
+   "lon": -9.50861,
+   "longueur_km": 214.0,
+   "liens": 5,
+   "article_fr": "Kerry Way",
+   "article_en": "Kerry Way",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Kerry Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Rheinsteig",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Rheinsteig",
+   "libelle_fr": true,
+   "description": "sentier de randonnée en Allemagne",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q459036",
+   "trouve_par": "en:Rheinsteig",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 320.0,
+   "liens": 5,
+   "article_fr": "Rheinsteig",
+   "article_en": "Rheinsteig",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Rheinsteig",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sörmlandsleden",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Sörmlandsleden",
+   "libelle_fr": true,
+   "description": "hiking trail in Södermanland County, Sweden",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q2380046",
+   "trouve_par": "en:Sörmlandsleden",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": 59.29188,
+   "lon": 18.11687,
+   "longueur_km": 1000.0,
+   "liens": 5,
+   "article_fr": null,
+   "article_en": "Sörmlandsleden",
+   "image": true,
+   "pays": "Suède",
+   "nom_fiche": "Sörmlandsleden",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 5",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 5",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée aux Pays-Bas, en Belgique, en France et en Suisse",
+   "natures": [
+    "GR",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q753119",
+   "trouve_par": "fr:Sentier de grande randonnée 5",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pays-Bas",
+    "Belgique",
+    "Luxembourg",
+    "Allemagne",
+    "France",
+    "Suisse"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 2600.0,
+   "liens": 4,
+   "article_fr": "Sentier de grande randonnée 5",
+   "article_en": "GR 5",
+   "image": true,
+   "pays": "Pays-Bas, Belgique, Luxembourg, Allemagne, France, Suisse",
+   "nom_fiche": "GR 5",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Malerweg (Suisse saxonne)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Malerweg (Suisse saxonne)",
+   "libelle_fr": true,
+   "description": "sentier de randonnée en Allemagne",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1411459",
+   "trouve_par": "fr:Malerweg",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": 50.9965,
+   "lon": 13.95829,
+   "longueur_km": 112.0,
+   "liens": 4,
+   "article_fr": "Malerweg",
+   "article_en": null,
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Malerweg",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentiero Azzurro (Cinque Terre)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Sentiero Azzurro (Cinque Terre)",
+   "libelle_fr": true,
+   "description": "sentier dans le parc national des Cinque Terre, en Italie",
+   "natures": [
+    "sentier"
+   ],
+   "qid": "Q3955423",
+   "trouve_par": "en:Sentiero Azzurro",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 44.11948,
+   "lon": 9.71221,
+   "longueur_km": null,
+   "liens": 4,
+   "article_fr": null,
+   "article_en": "Sentiero Azzurro",
+   "image": false,
+   "pays": "Italie",
+   "nom_fiche": "Sentier Azur",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 34 (sentier des douaniers)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 34 (sentier des douaniers)",
+   "libelle_fr": true,
+   "description": "sentier littoral qui part du Mont-Saint-Michel pour se terminer à Saint-Nazaire",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "GR (France)"
+   ],
+   "qid": "Q3478712",
+   "trouve_par": "fr:Sentier de grande randonnée 34",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 48.636,
+   "lon": -1.5114,
+   "longueur_km": 2000.0,
+   "liens": 3,
+   "article_fr": "Sentier de grande randonnée 34",
+   "article_en": "GR 34",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 34 (France)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Old Man of Storr (île de Skye)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Old Man of Storr (île de Skye)",
+   "libelle_fr": true,
+   "description": "rock on the Isle of Skye in Highland, Scotland, UK",
+   "natures": [
+    "rocher"
+   ],
+   "qid": "Q104578769",
+   "trouve_par": "fr:Old Man of Storr",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 57.50683,
+   "lon": -6.17467,
+   "longueur_km": null,
+   "liens": 3,
+   "article_fr": "Old Man of Storr",
+   "article_en": "Old Man of Storr",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Old Man of Storr",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Alta Via 2 des Dolomites",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Alta Via 2 des Dolomites",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en Italie",
+   "natures": [
+    "Haute Route"
+   ],
+   "qid": "Q123376517",
+   "trouve_par": "en:Alta Via 2",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 46.3875,
+   "lon": 11.82,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": null,
+   "article_en": "Alta Via 2",
+   "image": false,
+   "pays": "Italie",
+   "nom_fiche": "Alta via n° 2",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Chemin des crêtes du Jura",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Chemin des crêtes du Jura",
+   "libelle_fr": true,
+   "description": "hiking trail in Switzerland",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1713802",
+   "trouve_par": "en:Jura ridgeway",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 320.0,
+   "liens": 2,
+   "article_fr": null,
+   "article_en": "Jura ridgeway",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Chemin des Crêtes du Jura",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Harzer Hexenstieg",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Harzer Hexenstieg",
+   "libelle_fr": false,
+   "description": "hiking trail in the Harz Mountains in Germany",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1588021",
+   "trouve_par": "en:Harz Witches' Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": 51.723,
+   "lon": 10.246,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": null,
+   "article_en": "Harzer Hexenstieg",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Harzer Hexenstieg",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentier Blanc-Martel (gorges du Verdon)",
+   "type": "à la journée",
+   "priorite": 1,
+   "nom": "Sentier Blanc-Martel (gorges du Verdon)",
+   "libelle_fr": true,
+   "description": "23km hike through the Gorges du Verdon",
+   "natures": [
+    "itinéraire de randonnée",
+    "marked hiking route"
+   ],
+   "qid": "Q3478669",
+   "trouve_par": "fr:Sentier Blanc-Martel",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 43.74646,
+   "lon": 6.34529,
+   "longueur_km": 23.0,
+   "liens": 2,
+   "article_fr": "Sentier Martel",
+   "article_en": null,
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "Sentier Martel",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Westweg (Forêt-Noire)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Westweg (Forêt-Noire)",
+   "libelle_fr": true,
+   "description": "long-distance hiking trail in Germany",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "Prädikatswanderweg"
+   ],
+   "qid": "Q2565728",
+   "trouve_par": "en:Westweg",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 285.0,
+   "liens": 2,
+   "article_fr": null,
+   "article_en": "Westweg",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Westweg",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 221 (Majorque, route de la pierre sèche)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "GR 221 (Majorque, route de la pierre sèche)",
+   "libelle_fr": true,
+   "description": "long distance hiking route in France",
+   "natures": [
+    "GR (France)"
+   ],
+   "qid": "Q3478700",
+   "trouve_par": "fr:GR 221",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 176.0,
+   "liens": 1,
+   "article_fr": "Sentier de grande randonnée 221",
+   "article_en": null,
+   "image": false,
+   "pays": "France",
+   "nom_fiche": "GR 221 (France)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Tour de l'Oisans (GR 54)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "nom": "Tour de l'Oisans (GR 54)",
+   "libelle_fr": true,
+   "description": "long distance hiking route in France",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "GR (France)"
+   ],
+   "qid": "Q16009876",
+   "trouve_par": "fr:Sentier de grande randonnée 54",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 176.0,
+   "liens": 1,
+   "article_fr": "Sentier de grande randonnée 54",
+   "article_en": null,
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 54 (France)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Etna",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Etna",
+   "libelle_fr": true,
+   "description": "stratovolcan en Sicile, Italie",
+   "natures": [
+    "stratovolcan",
+    "decipoint"
+   ],
+   "qid": "Q16990",
+   "trouve_par": "fr:Etna",
+   "fiche": "site",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": 37.75083,
+   "lon": 14.99322,
+   "longueur_km": null,
+   "liens": 115,
+   "article_fr": "Etna",
+   "article_en": "Mount Etna",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Etna",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Chemin de Saint-Jacques-de-Compostelle",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Chemin de Saint-Jacques-de-Compostelle",
+   "libelle_fr": true,
+   "description": "itinéraires de pèlerinage catholique",
+   "natures": [
+    "réseau de sentiers",
+    "Ensemble historique (Espagne)",
+    "monument"
+   ],
+   "qid": "Q41150",
+   "trouve_par": "fr:Pèlerinage de Saint-Jacques-de-Compostelle",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 42.88056,
+   "lon": -8.54389,
+   "longueur_km": null,
+   "liens": 71,
+   "article_fr": "Pèlerinage de Saint-Jacques-de-Compostelle",
+   "article_en": "Camino de Santiago",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Chemins de Saint-Jacques-de-Compostelle",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Grossglockner",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Grossglockner",
+   "libelle_fr": true,
+   "description": "point culminant de l'Autriche",
+   "natures": [
+    "montagne",
+    "point culminant"
+   ],
+   "qid": "Q3388",
+   "trouve_par": "fr:Grossglockner",
+   "fiche": "site",
+   "pays_liste": [
+    "Autriche"
+   ],
+   "lat": 47.07453,
+   "lon": 12.69385,
+   "longueur_km": null,
+   "liens": 60,
+   "article_fr": "Großglockner",
+   "article_en": "Grossglockner",
+   "image": true,
+   "pays": "Autriche",
+   "nom_fiche": "Grossglockner",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Mulhacén",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Mulhacén",
+   "libelle_fr": true,
+   "description": "montagne espagnole",
+   "natures": [
+    "montagne",
+    "sommet principal",
+    "sommets de plus de trois mille mètres",
+    "point culminant"
+   ],
+   "qid": "Q209528",
+   "trouve_par": "fr:Mulhacén",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 37.05333,
+   "lon": -3.31139,
+   "longueur_km": null,
+   "liens": 51,
+   "article_fr": "Mulhacén",
+   "article_en": "Mulhacén",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Mulhacén",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Parc national de Garajonay (La Gomera)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Parc national de Garajonay (La Gomera)",
+   "libelle_fr": true,
+   "description": "parc national situé dans l'île de La Gomera dans les Îles Canaries",
+   "natures": [
+    "parc national",
+    "aire protégée",
+    "parc national d'Espagne"
+   ],
+   "qid": "Q464942",
+   "trouve_par": "fr:Parc national de Garajonay",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 28.12625,
+   "lon": -17.23722,
+   "longueur_km": null,
+   "liens": 51,
+   "article_fr": "Parc national de Garajonay",
+   "article_en": "Garajonay National Park",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Parc national de Garajonay",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Carrauntuohil",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Carrauntuohil",
+   "libelle_fr": true,
+   "description": "montagne en Irlande",
+   "natures": [
+    "montagne",
+    "site d'escalade"
+   ],
+   "qid": "Q503368",
+   "trouve_par": "fr:Carrauntuohil",
+   "fiche": "site",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 51.99889,
+   "lon": -9.74278,
+   "longueur_km": null,
+   "liens": 47,
+   "article_fr": "Carrauntuohil",
+   "article_en": "Carrauntoohil",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Carrauntuohill",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Scafell Pike",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Scafell Pike",
+   "libelle_fr": true,
+   "description": "montagne britannique",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q1146222",
+   "trouve_par": "fr:Scafell Pike",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 54.45417,
+   "lon": -3.21153,
+   "longueur_km": null,
+   "liens": 33,
+   "article_fr": "Scafell Pike",
+   "article_en": "Scafell Pike",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Scafell Pike",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Vihren",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Vihren",
+   "libelle_fr": true,
+   "description": "montagne bulgare",
+   "natures": [
+    "montagne",
+    "sommet principal",
+    "sommets de plus de deux mille mètres",
+    "sommet ultra-proéminent"
+   ],
+   "qid": "Q1140684",
+   "trouve_par": "en:Vihren",
+   "fiche": "site",
+   "pays_liste": [
+    "Bulgarie"
+   ],
+   "lat": 41.76639,
+   "lon": 23.39944,
+   "longueur_km": null,
+   "liens": 32,
+   "article_fr": "Vikhren (pic)",
+   "article_en": "Vihren",
+   "image": true,
+   "pays": "Bulgarie",
+   "nom_fiche": "Vikhren",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Biokovo",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Biokovo",
+   "libelle_fr": true,
+   "description": "mountain range in Croatia",
+   "natures": [
+    "chaîne de montagnes"
+   ],
+   "qid": "Q864456",
+   "trouve_par": "en:Biokovo",
+   "fiche": "site",
+   "pays_liste": [
+    "Croatie"
+   ],
+   "lat": 43.34516,
+   "lon": 17.00477,
+   "longueur_km": null,
+   "liens": 31,
+   "article_fr": "Biokovo (montagne)",
+   "article_en": "Biokovo",
+   "image": true,
+   "pays": "Croatie",
+   "nom_fiche": "Biokovo",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Hautes Fagnes (Belgique)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Hautes Fagnes (Belgique)",
+   "libelle_fr": true,
+   "description": "réserve naturelle dans l'est de la Belgique",
+   "natures": [
+    "région naturelle",
+    "chaîne de montagnes",
+    "plateau",
+    "zone humide"
+   ],
+   "qid": "Q599193",
+   "trouve_par": "fr:Hautes Fagnes",
+   "fiche": "site",
+   "pays_liste": [
+    "Belgique",
+    "Allemagne"
+   ],
+   "lat": 50.52139,
+   "lon": 6.10278,
+   "longueur_km": null,
+   "liens": 29,
+   "article_fr": "Hautes Fagnes",
+   "article_en": "High Fens",
+   "image": true,
+   "pays": "Belgique, Allemagne",
+   "nom_fiche": "Hautes Fagnes",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Seven Sisters (Sussex)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Seven Sisters (Sussex)",
+   "libelle_fr": true,
+   "description": "ensemble de falaises crayeuses du littoral anglais",
+   "natures": [
+    "falaise côtière",
+    "heptade"
+   ],
+   "qid": "Q1754640",
+   "trouve_par": "en:Seven Sisters, Sussex",
+   "fiche": "site",
+   "pays_liste": [
+    "Royaume-Uni",
+    "royaume d'Angleterre",
+    "royaume de Grande-Bretagne"
+   ],
+   "lat": 50.76,
+   "lon": 0.16,
+   "longueur_km": null,
+   "liens": 27,
+   "article_fr": "Seven Sisters (Sussex)",
+   "article_en": "Seven Sisters, East Sussex",
+   "image": true,
+   "pays": "Royaume-Uni, royaume d'Angleterre, royaume de Grande-Bretagne",
+   "nom_fiche": "Seven Sisters",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Canyon de Matka (Macédoine du Nord)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Canyon de Matka (Macédoine du Nord)",
+   "libelle_fr": true,
+   "description": "canyon west of central Skopje, North Macedonia",
+   "natures": [
+    "gorge"
+   ],
+   "qid": "Q2278990",
+   "trouve_par": "fr:Canyon Matka",
+   "fiche": "site",
+   "pays_liste": [
+    "Macédoine du Nord"
+   ],
+   "lat": 41.94,
+   "lon": 21.3,
+   "longueur_km": null,
+   "liens": 26,
+   "article_fr": "Canyon Matka",
+   "article_en": "Matka Canyon",
+   "image": true,
+   "pays": "Macédoine du Nord",
+   "nom_fiche": "Canyon Matka",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Bastei",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Bastei",
+   "libelle_fr": true,
+   "description": "rock formation in the Elbe Sandstone Mountains",
+   "natures": [
+    "formation rocheuse"
+   ],
+   "qid": "Q671486",
+   "trouve_par": "fr:Bastei",
+   "fiche": "site",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": 50.96667,
+   "lon": 14.06667,
+   "longueur_km": null,
+   "liens": 24,
+   "article_fr": "Bastei",
+   "article_en": "Bastei",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Bastei",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Wales Coast Path",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Wales Coast Path",
+   "libelle_fr": true,
+   "description": "chemin côtier au Pays de Galles",
+   "natures": [
+    "Sentier littoral",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q656280",
+   "trouve_par": "en:Wales Coast Path",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 52.39,
+   "lon": -4,
+   "longueur_km": null,
+   "liens": 23,
+   "article_fr": "Sentier des côtes du pays de Galles",
+   "article_en": "Wales Coast Path",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Sentier des côtes du Pays de Galles",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Maglić",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Maglić",
+   "libelle_fr": true,
+   "description": "ville de Serbie",
+   "natures": [
+    "village",
+    "cadastral municipality of Serbia"
+   ],
+   "qid": "Q477285",
+   "trouve_par": "fr:Maglić",
+   "fiche": "site",
+   "pays_liste": [
+    "Serbie"
+   ],
+   "lat": 45.35722,
+   "lon": 19.52556,
+   "longueur_km": null,
+   "liens": 22,
+   "article_fr": "Maglić",
+   "article_en": "Maglić, Serbia",
+   "image": true,
+   "pays": "Serbie",
+   "nom_fiche": "Maglić",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Pico do Arieiro (Madère)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Pico do Arieiro (Madère)",
+   "libelle_fr": true,
+   "description": "montagne portugaise",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q1192102",
+   "trouve_par": "fr:Pico do Arieiro",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": 32.73556,
+   "lon": -16.92889,
+   "longueur_km": null,
+   "liens": 21,
+   "article_fr": "Pico do Areeiro",
+   "article_en": "Pico do Areeiro",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Pico do Arieiro",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Slieve League",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Slieve League",
+   "libelle_fr": true,
+   "description": "mountain in Ireland",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q1120038",
+   "trouve_par": "fr:Slieve League",
+   "fiche": "site",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": 54.63806,
+   "lon": -8.68139,
+   "longueur_km": null,
+   "liens": 21,
+   "article_fr": "Slieve League",
+   "article_en": "Slieve League",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Slieve League",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Landmannalaugar",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Landmannalaugar",
+   "libelle_fr": true,
+   "description": "région naturelle en Islande",
+   "natures": [
+    "région naturelle",
+    "lieu-dit"
+   ],
+   "qid": "Q950447",
+   "trouve_par": "fr:Landmannalaugar",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 63.98861,
+   "lon": -19.06389,
+   "longueur_km": null,
+   "liens": 20,
+   "article_fr": "Landmannalaugar",
+   "article_en": "Landmannalaugar",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Landmannalaugar",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Brèche de Roland",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Brèche de Roland",
+   "libelle_fr": true,
+   "description": "col franco-espagnol dans les Pyrénées",
+   "natures": [
+    "col"
+   ],
+   "qid": "Q2356799",
+   "trouve_par": "fr:Brèche de Roland",
+   "fiche": "site",
+   "pays_liste": [
+    "France",
+    "Espagne"
+   ],
+   "lat": 42.69083,
+   "lon": -0.03361,
+   "longueur_km": null,
+   "liens": 19,
+   "article_fr": "Brèche de Roland",
+   "article_en": "Roland's Breach",
+   "image": true,
+   "pays": "France, Espagne",
+   "nom_fiche": "Brèche de Roland",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Piatra Craiului",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Piatra Craiului",
+   "libelle_fr": true,
+   "description": "mountain range in Romania",
+   "natures": [
+    "chaîne de montagnes"
+   ],
+   "qid": "Q1072058",
+   "trouve_par": "en:Piatra Craiului Mountains",
+   "fiche": "site",
+   "pays_liste": [
+    "Roumanie"
+   ],
+   "lat": 45.53333,
+   "lon": 25.21667,
+   "longueur_km": null,
+   "liens": 18,
+   "article_fr": "Monts Piatra Craiului",
+   "article_en": "Piatra Craiului Mountains",
+   "image": true,
+   "pays": "Roumanie",
+   "nom_fiche": "Monts Piatra Craiului",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Roque Nublo (Grande Canarie)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Roque Nublo (Grande Canarie)",
+   "libelle_fr": true,
+   "description": "monolithe de basalte sur l'île de Grande Canarie, Îles Canaries",
+   "natures": [
+    "montagne",
+    "site d'escalade",
+    "diatrème",
+    "point de repère",
+    "destination touristique",
+    "équipement cultuel",
+    "lieu de découverte",
+    "point de vue panoramique"
+   ],
+   "qid": "Q1424835",
+   "trouve_par": "fr:Roque Nublo",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 27.97083,
+   "lon": -15.6125,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": "Roque Nublo",
+   "article_en": "Roque Nublo",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Roque Nublo",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentier des Nids d'aigles",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Sentier des Nids d'aigles",
+   "libelle_fr": true,
+   "description": "walking path, Poland",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q358390",
+   "trouve_par": "en:Trail of the Eagles' Nests",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pologne"
+   ],
+   "lat": 50.47876,
+   "lon": 19.55328,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": "Chemin des nids d'aigles",
+   "article_en": "Trail of the Eagles' Nests",
+   "image": true,
+   "pays": "Pologne",
+   "nom_fiche": "Chemin des nids d'aigle",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Torghatten",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Torghatten",
+   "libelle_fr": true,
+   "description": "montagne norvégienne",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q1476265",
+   "trouve_par": "fr:Torghatten",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 65.39833,
+   "lon": 12.08972,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": "Torghatten",
+   "article_en": "Torghatten",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Torghatten",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Tourbière de Viru (Estonie)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Tourbière de Viru (Estonie)",
+   "libelle_fr": false,
+   "description": "bog in Estonia",
+   "natures": [
+    "tourbière"
+   ],
+   "qid": "Q12378753",
+   "trouve_par": "en:Viru Bog",
+   "fiche": "site",
+   "pays_liste": [
+    "Estonie"
+   ],
+   "lat": 59.47351,
+   "lon": 25.66174,
+   "longueur_km": null,
+   "liens": 16,
+   "article_fr": null,
+   "article_en": "Viru Bog",
+   "image": true,
+   "pays": "Estonie",
+   "nom_fiche": "Viru Bog",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Gaustatoppen",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Gaustatoppen",
+   "libelle_fr": true,
+   "description": "montagne norvégienne",
+   "natures": [
+    "montagne"
+   ],
+   "qid": "Q1496308",
+   "trouve_par": "fr:Gaustatoppen",
+   "fiche": "site",
+   "pays_liste": [
+    "Norvège"
+   ],
+   "lat": 59.8542,
+   "lon": 8.6492,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Gaustatoppen",
+   "article_en": "Gaustatoppen",
+   "image": true,
+   "pays": "Norvège",
+   "nom_fiche": "Gaustatoppen",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Pointe de São Lourenço (Madère)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Pointe de São Lourenço (Madère)",
+   "libelle_fr": true,
+   "description": "proéminence du littoral au Portugal",
+   "natures": [
+    "péninsule",
+    "partial reserve",
+    "aire protégée",
+    "geosite of Madeira"
+   ],
+   "qid": "Q1296587",
+   "trouve_par": "en:Ponta de São Lourenço",
+   "fiche": "site",
+   "pays_liste": [
+    "Portugal"
+   ],
+   "lat": 32.74551,
+   "lon": -16.69956,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Ponta de São Lourenço",
+   "article_en": "Ponta de São Lourenço",
+   "image": true,
+   "pays": "Portugal",
+   "nom_fiche": "Ponta de São Lourenço",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Ásbyrgi",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Ásbyrgi",
+   "libelle_fr": true,
+   "description": "gorge en Islande",
+   "natures": [
+    "gorge",
+    "Álagablettur"
+   ],
+   "qid": "Q252506",
+   "trouve_par": "fr:Ásbyrgi",
+   "fiche": "site",
+   "pays_liste": [
+    "Islande"
+   ],
+   "lat": 66.01444,
+   "lon": -16.50333,
+   "longueur_km": null,
+   "liens": 13,
+   "article_fr": "Ásbyrgi",
+   "article_en": "Ásbyrgi",
+   "image": true,
+   "pays": "Islande",
+   "nom_fiche": "Ásbyrgi",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Bachalpsee",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Bachalpsee",
+   "libelle_fr": true,
+   "description": "lac suisse",
+   "natures": [
+    "lac"
+   ],
+   "qid": "Q690976",
+   "trouve_par": "en:Bachalpsee",
+   "fiche": "site",
+   "pays_liste": [
+    "Suisse"
+   ],
+   "lat": 46.6695,
+   "lon": 8.02136,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": null,
+   "article_en": "Bachalpsee",
+   "image": true,
+   "pays": "Suisse",
+   "nom_fiche": "Lac de Bachalp",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Lukomir (Bosnie)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Lukomir (Bosnie)",
+   "libelle_fr": true,
+   "description": "village de Bosnie-Herzégovine",
+   "natures": [
+    "établissement humain",
+    "bien culturel"
+   ],
+   "qid": "Q3178918",
+   "trouve_par": "en:Lukomir",
+   "fiche": "site",
+   "pays_liste": [
+    "Bosnie-Herzégovine"
+   ],
+   "lat": 43.6372,
+   "lon": 18.1833,
+   "longueur_km": null,
+   "liens": 12,
+   "article_fr": "Lukomir",
+   "article_en": "Lukomir",
+   "image": true,
+   "pays": "Bosnie-Herzégovine",
+   "nom_fiche": "Lukomir",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentier européen E1",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Sentier européen E1",
+   "libelle_fr": true,
+   "description": "sentier européen de grande randonnée",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q151653",
+   "trouve_par": "fr:Sentier européen E1",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Norvège",
+    "Suède",
+    "Danemark",
+    "Allemagne",
+    "Suisse",
+    "Italie"
+   ],
+   "lat": 53.5457,
+   "lon": 9.967,
+   "longueur_km": 7114.0,
+   "liens": 12,
+   "article_fr": "Sentier européen E1",
+   "article_en": "E1 European long distance path",
+   "image": false,
+   "pays": "Norvège, Suède, Danemark, Allemagne, Suisse, Italie",
+   "nom_fiche": "Sentier européen E1",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentier européen E9 (sentier côtier)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Sentier européen E9 (sentier côtier)",
+   "libelle_fr": true,
+   "description": "sentier de randonnée",
+   "natures": [
+    "long-distance hiking trail"
+   ],
+   "qid": "Q1377728",
+   "trouve_par": "fr:Sentier européen E9",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Belgique",
+    "Pays-Bas",
+    "France",
+    "Espagne",
+    "Portugal",
+    "Lituanie"
+   ],
+   "lat": 37.025,
+   "lon": -8.99444,
+   "longueur_km": 9890.0,
+   "liens": 12,
+   "article_fr": "Sentier européen E9",
+   "article_en": "E9 European long distance path",
+   "image": true,
+   "pays": "Belgique, Pays-Bas, France, Espagne, Portugal, Lituanie",
+   "nom_fiche": "Sentier européen E9",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Chemin portugais de Saint-Jacques",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Chemin portugais de Saint-Jacques",
+   "libelle_fr": true,
+   "description": "chemin de pèlerinage",
+   "natures": [
+    "chemin de pèlerinage"
+   ],
+   "qid": "Q1029533",
+   "trouve_par": "fr:Camino portugués",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Portugal",
+    "Espagne"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 11,
+   "article_fr": "Camino portugués",
+   "article_en": "Portuguese Way",
+   "image": true,
+   "pays": "Portugal, Espagne",
+   "nom_fiche": "Camino portugués",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Lacs de Covadonga",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Lacs de Covadonga",
+   "libelle_fr": true,
+   "description": "lake Enol and Lake Ercina in Spain",
+   "natures": [
+    "col routier",
+    "ensemble de lacs"
+   ],
+   "qid": "Q2477016",
+   "trouve_par": "fr:Lacs de Covadonga",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 43.26829,
+   "lon": -4.98587,
+   "longueur_km": null,
+   "liens": 11,
+   "article_fr": "Lacs de Covadonga",
+   "article_en": "Lakes of Covadonga",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Lacs de Covadonga",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Gorges d'Imbros (Crète)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Gorges d'Imbros (Crète)",
+   "libelle_fr": true,
+   "description": "canyon en Crète",
+   "natures": [
+    "gorge"
+   ],
+   "qid": "Q1415745",
+   "trouve_par": "en:Imbros Gorge",
+   "fiche": "site",
+   "pays_liste": [
+    "Grèce"
+   ],
+   "lat": 35.24667,
+   "lon": 24.16806,
+   "longueur_km": null,
+   "liens": 9,
+   "article_fr": "Gorges d'Imbros",
+   "article_en": "Imbros Gorge",
+   "image": true,
+   "pays": "Grèce",
+   "nom_fiche": "Gorges d'Imbros",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Theth (Albanie)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Theth (Albanie)",
+   "libelle_fr": false,
+   "description": "national park in Albania",
+   "natures": [
+    "parc national"
+   ],
+   "qid": "Q123510408",
+   "trouve_par": "en:Theth National Park",
+   "fiche": "site",
+   "pays_liste": [
+    "Albanie"
+   ],
+   "lat": 42.45549,
+   "lon": 19.63819,
+   "longueur_km": null,
+   "liens": 8,
+   "article_fr": null,
+   "article_en": "Alps of Albania National Park",
+   "image": true,
+   "pays": "Albanie",
+   "nom_fiche": "Albanian Alps National Park",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Skåneleden",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Skåneleden",
+   "libelle_fr": true,
+   "description": "walking path",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1476096",
+   "trouve_par": "en:Skåneleden",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suède"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 1300.0,
+   "liens": 7,
+   "article_fr": "Skåneleden",
+   "article_en": "Skåneleden",
+   "image": false,
+   "pays": "Suède",
+   "nom_fiche": "Skåneleden",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 7 (Espagne)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "GR 7 (Espagne)",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en France, Andorre et Espagne",
+   "natures": [
+    "GR",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q39090",
+   "trouve_par": "en:GR 7 (Spain)",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne",
+    "Andorre",
+    "France"
+   ],
+   "lat": 40.72889,
+   "lon": 0.19417,
+   "longueur_km": 1471.0,
+   "liens": 6,
+   "article_fr": "Sentier de grande randonnée 7",
+   "article_en": "GR 7",
+   "image": true,
+   "pays": "Espagne, Andorre, France",
+   "nom_fiche": "GR 7",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Chemin de l'amitié tchéco-polonaise",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Chemin de l'amitié tchéco-polonaise",
+   "libelle_fr": true,
+   "description": "public walking path in the Giant Mountains",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "marked hiking route"
+   ],
+   "qid": "Q3502406",
+   "trouve_par": "en:Polish–Czech Friendship Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Pologne",
+    "Tchéquie"
+   ],
+   "lat": 50.7372,
+   "lon": 15.7319,
+   "longueur_km": null,
+   "liens": 5,
+   "article_fr": null,
+   "article_en": "Polish–Czech Friendship Trail",
+   "image": true,
+   "pays": "Pologne, Tchéquie",
+   "nom_fiche": "Sentier de l'amitié polono-tchèque",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Great Glen Way",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Great Glen Way",
+   "libelle_fr": true,
+   "description": "Sentier de grande randonnée en Écosse",
+   "natures": [
+    "Scotland's Great Trails"
+   ],
+   "qid": "Q380086",
+   "trouve_par": "en:Great Glen Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 127.0,
+   "liens": 5,
+   "article_fr": "Great Glen Way",
+   "article_en": "Great Glen Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Great Glen Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Offa's Dyke Path",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Offa's Dyke Path",
+   "libelle_fr": false,
+   "description": "UK long-distance path",
+   "natures": [
+    "National Trails"
+   ],
+   "qid": "Q745914",
+   "trouve_par": "en:Offa's Dyke Path",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 52.3458,
+   "lon": -3.0517,
+   "longueur_km": 284.9,
+   "liens": 5,
+   "article_fr": null,
+   "article_en": "Offa's Dyke Path",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Offa's Dyke Path",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Sentiero Italia",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Sentiero Italia",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée traversant l'Italie",
+   "natures": [
+    "itinéraire de randonnée",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q167622",
+   "trouve_par": "en:Sentiero Italia",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 5,
+   "article_fr": "Sentiero Italia",
+   "article_en": "Grand Italian Trail",
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Sentiero Italia",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Alpine Pass Route",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Alpine Pass Route",
+   "libelle_fr": false,
+   "description": "hiking trail",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q2521642",
+   "trouve_par": "en:Alpine Pass Route",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Suisse",
+    "Liechtenstein"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 390.0,
+   "liens": 4,
+   "article_fr": null,
+   "article_en": "Alpine Pass Route",
+   "image": true,
+   "pays": "Suisse, Liechtenstein",
+   "nom_fiche": "Alpine Pass Route",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Cotswold Way",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Cotswold Way",
+   "libelle_fr": false,
+   "description": "long distance footpath in England",
+   "natures": [
+    "National Trails"
+   ],
+   "qid": "Q1136661",
+   "trouve_par": "en:Cotswold Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 164.0,
+   "liens": 4,
+   "article_fr": null,
+   "article_en": "Cotswold Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Cotswold Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 12 (Belgique)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "GR 12 (Belgique)",
+   "libelle_fr": true,
+   "description": "Itinéraire de randonnée pédestre aux Pays-Bas, en Belgique et en France",
+   "natures": [
+    "GR"
+   ],
+   "qid": "Q2364727",
+   "trouve_par": "fr:Sentier de grande randonnée 12",
+   "fiche": "site",
+   "pays_liste": [
+    "France",
+    "Belgique",
+    "Pays-Bas"
+   ],
+   "lat": 49.5203,
+   "lon": 4.0821,
+   "longueur_km": null,
+   "liens": 4,
+   "article_fr": "Sentier de grande randonnée 12",
+   "article_en": "GR 12",
+   "image": true,
+   "pays": "France, Belgique, Pays-Bas",
+   "nom_fiche": "GR 12",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Gendarmstien",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Gendarmstien",
+   "libelle_fr": false,
+   "description": "hiking trail in Denmark",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q1501319",
+   "trouve_par": "en:Gendarmstien",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Danemark"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 84.0,
+   "liens": 4,
+   "article_fr": null,
+   "article_en": "Gendarmstien",
+   "image": true,
+   "pays": "Danemark",
+   "nom_fiche": "Gendarmstien",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Beara Way",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Beara Way",
+   "libelle_fr": false,
+   "description": "long-distance trail in Republic of Ireland",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "véloroute"
+   ],
+   "qid": "Q4876619",
+   "trouve_par": "en:Beara Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Irlande"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Beara Way",
+   "image": true,
+   "pays": "Irlande",
+   "nom_fiche": "Beara Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Canyon des Sept Échelles",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Canyon des Sept Échelles",
+   "libelle_fr": false,
+   "description": "canyon in Romania",
+   "natures": [
+    "gorge"
+   ],
+   "qid": "Q7457313",
+   "trouve_par": "en:Seven Ladders Canyon",
+   "fiche": "site",
+   "pays_liste": [
+    "Roumanie"
+   ],
+   "lat": 45.5675,
+   "lon": 25.64333,
+   "longueur_km": null,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Seven Ladders Canyon",
+   "image": true,
+   "pays": "Roumanie",
+   "nom_fiche": "Seven Ladders Canyon",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Cleveland Way",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Cleveland Way",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée anglais",
+   "natures": [
+    "National Trails"
+   ],
+   "qid": "Q1100806",
+   "trouve_par": "en:Cleveland Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": 177.0,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Cleveland Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Chemin de Cleveland",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Eifelsteig",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Eifelsteig",
+   "libelle_fr": false,
+   "description": "long-distance hiking trail in the Eifel region of Germany",
+   "natures": [
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q1302902",
+   "trouve_par": "en:Eifelsteig",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne",
+    "Belgique"
+   ],
+   "lat": 50.1944,
+   "lon": 6.76083,
+   "longueur_km": 312.0,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Eifelsteig",
+   "image": true,
+   "pays": "Allemagne, Belgique",
+   "nom_fiche": "Eifelsteig",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 92 (chemin de ronde, Costa Brava)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "GR 92 (chemin de ronde, Costa Brava)",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée pédestre en Espagne",
+   "natures": [
+    "GR (Espagne)"
+   ],
+   "qid": "Q14216151",
+   "trouve_par": "en:GR 92",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 41.4379,
+   "lon": 2.13078,
+   "longueur_km": 1122.0,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "GR 92",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "GR 92 (Espagne)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Ravin de Masca (Tenerife)",
+   "type": "à la journée",
+   "priorite": 2,
+   "nom": "Ravin de Masca (Tenerife)",
+   "libelle_fr": false,
+   "description": "valley in Spain",
+   "natures": [
+    "gorge"
+   ],
+   "qid": "Q19605621",
+   "trouve_par": "en:Masca Gorge",
+   "fiche": "site",
+   "pays_liste": [
+    "Espagne"
+   ],
+   "lat": 28.295,
+   "lon": -16.851,
+   "longueur_km": null,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Masca Gorge",
+   "image": true,
+   "pays": "Espagne",
+   "nom_fiche": "Masca Gorge",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Rothaarsteig",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Rothaarsteig",
+   "libelle_fr": true,
+   "description": "hiking trail in Germany",
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q2168583",
+   "trouve_par": "en:Rothaarsteig",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Allemagne"
+   ],
+   "lat": 51.09618,
+   "lon": 8.31306,
+   "longueur_km": null,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "Rothaarsteig",
+   "image": true,
+   "pays": "Allemagne",
+   "nom_fiche": "Rothaarsteig",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "South Downs Way",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "South Downs Way",
+   "libelle_fr": false,
+   "description": "Long-distance footpath in southern England",
+   "natures": [
+    "itinéraire de grande randonnée",
+    "National Trails"
+   ],
+   "qid": "Q1382726",
+   "trouve_par": "en:South Downs Way",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 51.063,
+   "lon": -1.307,
+   "longueur_km": 161.0,
+   "liens": 3,
+   "article_fr": null,
+   "article_en": "South Downs Way",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "South Downs Way",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Cape Wrath Trail",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Cape Wrath Trail",
+   "libelle_fr": true,
+   "description": "hiking trail in Highland, Scotland, UK",
+   "natures": [
+    "itinéraire de randonnée",
+    "itinéraire de grande randonnée"
+   ],
+   "qid": "Q5035168",
+   "trouve_par": "en:Cape Wrath Trail",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Royaume-Uni"
+   ],
+   "lat": 57.6045,
+   "lon": -5.3034,
+   "longueur_km": 329.9,
+   "liens": 2,
+   "article_fr": "Cape Wrath Trail",
+   "article_en": "Cape Wrath Trail",
+   "image": true,
+   "pays": "Royaume-Uni",
+   "nom_fiche": "Cape Wrath Trail",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "GR 21 (côte d'Albâtre)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "GR 21 (côte d'Albâtre)",
+   "libelle_fr": true,
+   "description": "sentier de grande randonnée en Normandie",
+   "natures": [
+    "GR (France)"
+   ],
+   "qid": "Q3478703",
+   "trouve_par": "fr:Sentier de grande randonnée 21",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 49.8351,
+   "lon": 0.5987,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": "Sentier de grande randonnée 21",
+   "article_en": "GR 21",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 21 (France)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Mare e monti (Corse)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Mare e monti (Corse)",
+   "libelle_fr": true,
+   "description": null,
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q3290356",
+   "trouve_par": "fr:Mare e monti",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": "Mare e monti",
+   "article_en": null,
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "Mare e monti",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Tour des Combins",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Tour des Combins",
+   "libelle_fr": true,
+   "description": null,
+   "natures": [
+    "itinéraire de randonnée"
+   ],
+   "qid": "Q2255884",
+   "trouve_par": "fr:Tour des Combins",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie",
+    "Suisse"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": "Tour des Combins",
+   "article_en": null,
+   "image": true,
+   "pays": "Italie, Suisse",
+   "nom_fiche": "Tour des Combins",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Tour du Cervin",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Tour du Cervin",
+   "libelle_fr": true,
+   "description": null,
+   "natures": [],
+   "qid": "Q3533676",
+   "trouve_par": "fr:Tour du Cervin",
+   "fiche": "site",
+   "pays_liste": [],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 2,
+   "article_fr": "Tour du Cervin",
+   "article_en": null,
+   "image": true,
+   "pays": null,
+   "nom_fiche": "Tour du Cervin",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Tour du Queyras (GR 58)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Tour du Queyras (GR 58)",
+   "libelle_fr": true,
+   "description": "long distance hiking route in France",
+   "natures": [
+    "GR (France)"
+   ],
+   "qid": "Q3478741",
+   "trouve_par": "fr:Sentier de grande randonnée 58",
+   "fiche": "sentier",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": 44.6812,
+   "lon": 6.9678,
+   "longueur_km": 130.0,
+   "liens": 2,
+   "article_fr": "Sentier de grande randonnée 58",
+   "article_en": "GR 58",
+   "image": true,
+   "pays": "France",
+   "nom_fiche": "GR 58 (France)",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Alta Via des Géants (Val d'Aoste)",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Alta Via des Géants (Val d'Aoste)",
+   "libelle_fr": true,
+   "description": "itinéraire de randonnée en Italie",
+   "natures": [
+    "itinéraire"
+   ],
+   "qid": "Q113549860",
+   "trouve_par": "fr:Haute Route des Géants",
+   "fiche": "sentier",
+   "pays_liste": [
+    "Italie"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 1,
+   "article_fr": "Haute Route des Géants",
+   "article_en": null,
+   "image": true,
+   "pays": "Italie",
+   "nom_fiche": "Haute Route des Géants",
+   "raison_reserve": "au-delà des 100"
+  },
+  {
+   "nom_candidat": "Chemin de saint François",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "nom": "Chemin de saint François",
+   "libelle_fr": true,
+   "description": "association française dont le but est la mise en place, promotion, développement et maintien d'un itinéraire pédestre de Vézelay à Assise",
+   "natures": [
+    "organisation à but non lucratif"
+   ],
+   "qid": "Q114015117",
+   "trouve_par": "fr:Chemin d'Assise",
+   "fiche": "site",
+   "pays_liste": [
+    "France"
+   ],
+   "lat": null,
+   "lon": null,
+   "longueur_km": null,
+   "liens": 1,
+   "article_fr": "Chemins d'Assise",
+   "article_en": null,
+   "image": false,
+   "pays": "France",
+   "nom_fiche": "Chemins d'Assise",
+   "raison_reserve": "au-delà des 100"
+  }
+ ],
+ "ecartees": [
+  {
+   "nom_candidat": "Lac Blanc (Chamonix)",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Lac Blanc (Haute-Savoie), fr:Lac Blanc (Chamonix-Mont-Blanc)"
+  },
+  {
+   "nom_candidat": "Traversée du massif des Vosges",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Traversée du massif des Vosges"
+  },
+  {
+   "nom_candidat": "Eiger Trail",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Eiger Trail, fr:Eiger Trail"
+  },
+  {
+   "nom_candidat": "Tour du Mont Rose",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Tour of Monte Rosa, fr:Tour du Mont Rose"
+  },
+  {
+   "nom_candidat": "Via Spluga",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Via Spluga, fr:Via Spluga"
+  },
+  {
+   "nom_candidat": "Sentier des Dieux (côte amalfitaine)",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Sentier des Dieux, en:Sentiero degli Dei, en:Path of the Gods"
+  },
+  {
+   "nom_candidat": "Selvaggio Blu (Sardaigne)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Selvaggio Blu, fr:Selvaggio Blu"
+  },
+  {
+   "nom_candidat": "Lac de Sorapis",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Lac de Sorapis, en:Lake Sorapis"
+  },
+  {
+   "nom_candidat": "Via degli Dei (Bologne-Florence)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Via degli Dei, fr:Via degli Dei"
+  },
+  {
+   "nom_candidat": "Sentiero del Viandante (lac de Côme)",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Sentiero del Viandante"
+  },
+  {
+   "nom_candidat": "Seceda",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Seceda, en:Seceda"
+  },
+  {
+   "nom_candidat": "Meraner Höhenweg",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Meran High Mountain Trail, en:Meraner Höhenweg"
+  },
+  {
+   "nom_candidat": "GR 131 (Canaries)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:GR 131, fr:GR 131"
+  },
+  {
+   "nom_candidat": "Carros de Foc",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Carros de Foc, en:Carros de Foc"
+  },
+  {
+   "nom_candidat": "Camino Primitivo",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": "Q829469",
+   "raison": "même fiche que « Camino del Norte »"
+  },
+  {
+   "nom_candidat": "Rota Vicentina",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Rota Vicentina, fr:Rota Vicentina"
+  },
+  {
+   "nom_candidat": "Levada do Caldeirão Verde (Madère)",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Levada do Caldeirão Verde, fr:Levada do Caldeirão Verde"
+  },
+  {
+   "nom_candidat": "Passerelles du Paiva",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Paiva Walkways, fr:Passerelles du Paiva, en:Passadiços do Paiva"
+  },
+  {
+   "nom_candidat": "Sentier des Sept Vallées suspendues (Algarve)",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Seven Hanging Valleys Trail"
+  },
+  {
+   "nom_candidat": "Via Algarviana",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Via Algarviana, fr:Via Algarviana"
+  },
+  {
+   "nom_candidat": "Causeway Coast Way",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Causeway Coast Way"
+  },
+  {
+   "nom_candidat": "Skye Trail",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Skye Trail"
+  },
+  {
+   "nom_candidat": "Romsdalseggen",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Romsdalseggen, fr:Romsdalseggen"
+  },
+  {
+   "nom_candidat": "Segla (Senja)",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Segla, fr:Segla"
+  },
+  {
+   "nom_candidat": "Bohusleden",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Bohusleden"
+  },
+  {
+   "nom_candidat": "Sentier Hetta-Pallas",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Hetta-Pallas Trail, en:Hetta–Pallas Trail"
+  },
+  {
+   "nom_candidat": "Sentier UKK",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:UKK Trail, en:UKK hiking trail"
+  },
+  {
+   "nom_candidat": "Camønoen",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Camønoen"
+  },
+  {
+   "nom_candidat": "Heidschnuckenweg",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Heidschnuckenweg"
+  },
+  {
+   "nom_candidat": "Moselsteig",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Moselsteig"
+  },
+  {
+   "nom_candidat": "Goldsteig",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Goldsteig"
+  },
+  {
+   "nom_candidat": "Adlerweg (Tyrol)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Eagle Walk, en:Adlerweg, fr:Adlerweg"
+  },
+  {
+   "nom_candidat": "Stubaier Höhenweg",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Stubai High Trail, en:Stubaier Höhenweg"
+  },
+  {
+   "nom_candidat": "Berliner Höhenweg",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Berlin High Trail, en:Berliner Höhenweg"
+  },
+  {
+   "nom_candidat": "Lechweg",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Lechweg"
+  },
+  {
+   "nom_candidat": "Liechtensteinklamm",
+   "type": "à la journée",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Liechtenstein Gorge, fr:Liechtensteinklamm"
+  },
+  {
+   "nom_candidat": "Alpe-Adria-Trail",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Alpe-Adria Trail, en:Alpe Adria Trail"
+  },
+  {
+   "nom_candidat": "Nordalpenweg",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Nordalpenweg, en:Austrian Long-Distance Trail 01"
+  },
+  {
+   "nom_candidat": "Salzburger Almenweg",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Salzburger Almenweg"
+  },
+  {
+   "nom_candidat": "Fürstensteig (Liechtenstein)",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Fürstensteig, fr:Fürstensteig"
+  },
+  {
+   "nom_candidat": "Liechtenstein Trail",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Liechtenstein Trail"
+  },
+  {
+   "nom_candidat": "Sentier de montagne slovène",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Slovenian Mountain Trail, fr:Transversale slovène"
+  },
+  {
+   "nom_candidat": "Sentier de la Soča",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Soča Trail"
+  },
+  {
+   "nom_candidat": "Sentier Premužić",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Premužić Trail, fr:Sentier Premužić"
+  },
+  {
+   "nom_candidat": "High Scardus Trail",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:High Scardus Trail"
+  },
+  {
+   "nom_candidat": "Corfu Trail",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Corfu Trail"
+  },
+  {
+   "nom_candidat": "Menalon Trail",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Menalon Trail"
+  },
+  {
+   "nom_candidat": "Gorge d'Avakas (Chypre)",
+   "type": "à la journée",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Avakas Gorge, fr:Gorge d'Avakas"
+  },
+  {
+   "nom_candidat": "Tatranská magistrála",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Tatranská magistrála, fr:Tatranská magistrála"
+  },
+  {
+   "nom_candidat": "Chemin des héros du SNP",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Cesta hrdinov SNP"
+  },
+  {
+   "nom_candidat": "Mullerthal Trail (Luxembourg)",
+   "type": "plusieurs jours",
+   "priorite": 1,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Mullerthal Trail, fr:Mullerthal Trail, fr:Sentier du Mullerthal"
+  },
+  {
+   "nom_candidat": "Sentier côtier de la Baltique",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : en:Baltic Coastal Hiking Route, en:Baltic Coastal Hiking"
+  },
+  {
+   "nom_candidat": "Tour du Mont Viso",
+   "type": "plusieurs jours",
+   "priorite": 2,
+   "qid": null,
+   "raison": "aucun article Wikipédia fr ou en trouvé sous les titres essayés : fr:Tour du Viso, en:Giro di Viso"
+  }
+ ]
+}

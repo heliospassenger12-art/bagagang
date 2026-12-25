@@ -41,7 +41,9 @@ TOTAL = 100
 # Mots (libellés fr / en de la nature P31, lus sur Wikidata) qui disent que la fiche est celle d'un SENTIER.
 # Sinon c'est la fiche du site naturel (sommet, gorge, lac…) où l'on marche : fiche = « site ».
 TRAIL_WORDS = ('sentier', 'chemin', 'randonnée', 'itinéraire', 'trail', 'footpath', 'path', 'hiking', 'pèlerinage',
-               'pilgrim', 'via ferrata', 'promenade', 'walkway', 'passerelle', 'long-distance', 'route')
+               'pilgrim', 'via ferrata', 'promenade', 'walkway', 'passerelle', 'long-distance', 'route', 'gr (')
+# Longueurs manifestement fausses sur la fiche, relues à la main : laissées vides, jamais corrigées.
+FAUSSES_LONGUEURS = {'Chemin de saint Olaf', 'Sentier européen E5'}
 # Natures qui disent que la fiche n'est PAS un lieu où marcher (homonyme) : le candidat est écarté.
 BAD_WORDS = ('homonymie', 'disambiguation', 'être humain', 'human', 'film', 'album', 'rue', 'street', 'entreprise',
              'nom de famille', 'family name', 'course', 'race', 'compétition')
@@ -254,6 +256,12 @@ def main():
 
     # 3. Les 100 : priorité de la rédaction, puis notoriété, avec un plafond par pays (les randonnées sur
     #    plusieurs pays ne comptent pour aucun).
+    for row in verified:
+        # Le nom courant de la randonnée : la fiche dit parfois autre chose (« Reine » = le port, « Europa Hut » = le refuge).
+        row['nom_fiche'], row['nom'] = row['nom'], row['nom_candidat']
+        # Sur la fiche d'un lac ou d'un glacier, la longueur est celle du lac : pas celle de la marche.
+        if row['fiche'] == 'site' or row['nom'] in FAUSSES_LONGUEURS:
+            row['longueur_km'] = None
     verified.sort(key=lambda r: (r['priorite'], -r['liens'], r['nom']))
     kept, reserve, per_country = [], [], {}
     for row in verified:
@@ -346,14 +354,14 @@ def write_markdown(kept, reserve, rejected, today):
         f"{len(kept) + len(reserve) + len(rejected)} randonnées connues : grands itinéraires de plusieurs jours et "
         f"marches à la journée, montagne, côtes et îles, pas plus de {MAX_PER_COUNTRY} par pays.",
         "- **Ce qui est vérifié.** Chaque randonnée gardée a une fiche Wikidata et un article Wikipédia en français "
-        "ou en anglais. Le nom, le pays, le point sur la carte et la longueur (quand la fiche la donne) sont lus "
+        "ou en anglais. Le pays, le point sur la carte et la longueur (quand la fiche la donne) sont lus "
         "sur ces fiches, jamais écrits de mémoire.",
         "- **Ce qui est un choix de rédaction.** La présence dans la liste, et la mention « plusieurs jours » ou "
         "« à la journée ».",
         "- **Ce qui manque exprès.** Durée, difficulté, dénivelé, saison : aucune source libre et sûre ne les donne.",
         "- **« fiche du site »** : Wikidata n'a pas de fiche pour le sentier lui-même, seulement pour le lieu "
         "(sommet, gorge, lac, falaise) où l'on marche.",
-        "- Les noms sont ceux des fiches Wikidata : certains sont à réécrire plus simplement dans l'app.",
+        "- Les noms sont les noms courants, choisis par la rédaction.",
         '',
         f'## Les {len(kept)} randonnées, par pays',
         '',
