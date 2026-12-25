@@ -17,6 +17,7 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] Explorer : une seule rangée de boutons. « Goûts du groupe ⌄ » ouvre les thèmes, un choix referme la liste.
 - [ ] Accueil : quand un ami ajoute quelque chose, la carte du voyage dit « 3 nouveautés » ; « Vu » dans le voyage l'efface.
 - [ ] Programme : la visite d'un lieu connu montre sa photo. Transports : la ville est illustrée.
+- [ ] Voyage rejoint : appui long sur l'accueil, « − », « Quitter ». Il disparaît chez vous, pas chez les autres.
 - [ ] Souvenirs › « Le voyage en une image » : carte du trajet, puis « Partager l'image » (site et app).
 
 ## 0. Créer un voyage en trois questions (nouveau)

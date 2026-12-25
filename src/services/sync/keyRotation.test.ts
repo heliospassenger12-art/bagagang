@@ -6,7 +6,7 @@ import { keyFromText, openRow, sealCard } from '@/domain/sealing';
 import { makeExpense, makeTrip } from '@/domain/testing';
 import type { ID, User } from '@/domain/types';
 import { linkAccount } from '@/services/account';
-import { createInvite, inviteLink, joinTripWithCode, shareTripOnline } from '@/services/onlineTrips';
+import { createInvite, inviteLink, joinTripWithCode, leaveTrip, shareTripOnline } from '@/services/onlineTrips';
 import { enterRecoveryCode } from '@/services/recovery';
 import { removeMember } from '@/services/trips';
 
@@ -399,4 +399,46 @@ it('nouvel appareil : signalé aux autres, jamais à la première lecture', asyn
   server.devices[ALICE].pop();
   await checkDevices(server.as(ALICE), true);
   expect(syncState.get().newDevices).toEqual([]);
+});
+
+it('« Quitter le voyage » : il disparaît chez Bruno, reste entier chez Alice, et la clé change', async () => {
+  const { alice, bruno } = await three();
+  await switchTo(bruno);
+  await settle();
+  const at = '2026-12-20T10:00:00.000Z';
+  db.insert('checklists', { id: row(5), createdAt: at, updatedAt: at, tripId: TRIP, title: 'Courses', type: 'custom', ownerId: BRUNO, visibility: 'group', sharedWith: [] } as never);
+  // Écrit juste avant de partir : le groupe le reçoit quand même.
+  await leaveTrip(TRIP, BRUNO);
+  expect(db.get('trips', TRIP)).toBeUndefined();
+  expect(db.list('expenses')).toEqual([]);
+  await settle();
+  expect(db.get('trips', TRIP)).toBeUndefined();
+  expect(syncState.get().outbox).toEqual([]);
+  await switchTo(alice);
+  await settle();
+  expect(db.get('trips', TRIP)?.memberIds).toEqual([ALICE, CHLOE]);
+  expect(titles()).toEqual(['Dîner']);
+  expect(db.list('checklists').map((one) => (one as unknown as { title: string }).title)).toEqual(['Courses']);
+  expect(server.keyStates.get(TRIP)).toEqual({ epoch: 1, due: false });
+});
+
+it('on ne quitte ni son propre voyage, ni des comptes en cours, ni sans réseau', async () => {
+  const { bruno } = await three();
+  await expect(leaveTrip(TRIP, ALICE)).rejects.toMatchObject({ code: 'forbidden' });
+  // Alice cite Bruno dans une dépense qu'il n'a pas encore reçue : elle arrive avant son départ.
+  db.insert('expenses', makeExpense(ALICE, 2000, { [ALICE]: 1000, [BRUNO]: 1000 }, { id: row(6), title: 'Taxi', tripId: TRIP, ownerId: ALICE, visibility: 'group' }));
+  await settle();
+  const later = snapshot();
+  await switchTo(bruno);
+  await expect(leaveTrip(TRIP, BRUNO)).rejects.toMatchObject({ code: 'invalid' });
+  expect(db.get('trips', TRIP)).toBeDefined();
+  await switchTo(later);
+  db.remove('expenses', row(6));
+  await settle();
+  await switchTo(bruno);
+  await settle();
+  const online = server.as(BRUNO);
+  setRemoteForTests({ ...online, deleteMember: async () => Promise.reject(new Error('hors ligne')) });
+  await expect(leaveTrip(TRIP, BRUNO)).rejects.toMatchObject({ code: 'network' });
+  expect(db.get('trips', TRIP)?.memberIds).toContain(BRUNO);
 });

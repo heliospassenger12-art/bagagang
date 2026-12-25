@@ -24,11 +24,13 @@ export interface ParticipantsEditorProps {
   lockedUserIds: readonly ID[];
   /** Phrase d'explication affichée sous les pastilles (ex. participants liés à des dépenses). */
   hint?: string;
+  /** Voyage de vraies personnes : on invite par un lien, on n'ajoute pas de voyageur simulé (il empêcherait le partage). */
+  onInvite?: () => void;
 }
 
 /**
  * Liste des participants du formulaire : pastilles à retirer d'un geste,
- * champ pour ajouter un voyageur simulé par son prénom.
+ * puis « Inviter le gang », ou (voyage d'exemple) un champ pour ajouter un voyageur simulé par son prénom.
  */
 export function ParticipantsEditor({
   participants,
@@ -37,6 +39,7 @@ export function ParticipantsEditor({
   currentUserId,
   lockedUserIds,
   hint,
+  onInvite,
 }: ParticipantsEditorProps) {
   const theme = useTheme();
   const [name, setName] = useState('');
@@ -65,7 +68,7 @@ export function ParticipantsEditor({
         </Text>
         <InfoButton
           title={t('trip.form.participants')}
-          lines={hint ? [t('trip.form.participantsInfo'), hint] : [t('trip.form.participantsInfo')]}
+          lines={[t(onInvite ? 'trip.form.participantsInfo' : 'trip.form.participantsSimulatedInfo'), ...(hint ? [hint] : [])]}
           testID="participants-info"
         />
       </View>
@@ -96,38 +99,42 @@ export function ParticipantsEditor({
         })}
       </View>
 
-      <View style={[styles.addRow, { gap: spacing.sm }]}>
-        <TextField
-          value={name}
-          onChangeText={(text) => {
-            setName(text);
-            if (error) setError(undefined);
-          }}
-          placeholder={t('trip.form.addParticipantPlaceholder')}
-          accessibilityLabel={t('trip.form.addParticipant')}
-          label={t('trip.form.addParticipant')}
-          error={error}
-          maxLength={MAX_USER_NAME_LENGTH}
-          autoCapitalize="words"
-          autoCorrect={false}
-          returnKeyType="done"
-          // Valider au clavier ajoute le voyageur sans fermer le clavier : pratique pour en saisir plusieurs.
-          submitBehavior="submit"
-          onSubmitEditing={() => add(name)}
-          containerStyle={styles.addField}
-          testID="participant-name"
-        />
-        <Button
-          title={t('trip.form.addParticipantAction')}
-          onPress={() => add(name)}
-          variant="tonal"
-          icon="add"
-          style={styles.addButton}
-          testID="participant-add"
-        />
-      </View>
+      {onInvite ? (
+        <Button title={t('trip.form.inviteGang')} onPress={onInvite} variant="tonal" icon="person-add-outline" fullWidth testID="participants-invite" />
+      ) : (
+        <View style={[styles.addRow, { gap: spacing.sm }]}>
+          <TextField
+            value={name}
+            onChangeText={(text) => {
+              setName(text);
+              if (error) setError(undefined);
+            }}
+            placeholder={t('trip.form.addParticipantPlaceholder')}
+            accessibilityLabel={t('trip.form.addParticipant')}
+            label={t('trip.form.addParticipant')}
+            error={error}
+            maxLength={MAX_USER_NAME_LENGTH}
+            autoCapitalize="words"
+            autoCorrect={false}
+            returnKeyType="done"
+            // Valider au clavier ajoute le voyageur sans fermer le clavier : pratique pour en saisir plusieurs.
+            submitBehavior="submit"
+            onSubmitEditing={() => add(name)}
+            containerStyle={styles.addField}
+            testID="participant-name"
+          />
+          <Button
+            title={t('trip.form.addParticipantAction')}
+            onPress={() => add(name)}
+            variant="tonal"
+            icon="add"
+            style={styles.addButton}
+            testID="participant-add"
+          />
+        </View>
+      )}
 
-      {suggestions.length > 0 ? (
+      {!onInvite && suggestions.length > 0 ? (
         <View style={{ gap: spacing.sm }}>
           <Text variant="footnote" tone="secondary">
             {t('trip.form.suggestions')}
@@ -145,7 +152,6 @@ export function ParticipantsEditor({
           </View>
         </View>
       ) : null}
-
     </View>
   );
 }

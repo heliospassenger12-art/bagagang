@@ -20,6 +20,7 @@ export const home = {
   pastTrips: 'Voyages terminés',
   openTrip: 'Ouvrir le voyage {name}',
   deleteTrip: 'Supprimer le voyage {name}',
+  leaveTrip: 'Quitter le voyage {name}',
   pin: 'Épingler',
   pinned: 'Épinglé',
   pinA11y: 'Épingler {name} en haut de la liste',

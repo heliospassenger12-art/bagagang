@@ -13,10 +13,11 @@ import { NewDeviceCard } from '@/features/account/Devices';
 import { RecoveryRow } from '@/features/account/RecoveryRow';
 import { errorMessage } from '@/features/common/errorMessage';
 import { OfflineBanner } from '@/features/offline';
-import { confirmTripDelete } from '@/features/trip/confirmTripDelete';
+import { confirmTripDelete, confirmTripLeave, tripLeaveError } from '@/features/trip/confirmTripDelete';
 import { t } from '@/i18n';
 import { createDemoTrip } from '@/services/demo';
 import { haptics } from '@/services/haptics';
+import { leaveTrip } from '@/services/onlineTrips';
 import { deleteTrip } from '@/services/trips';
 import { Button, Card, Divider, Icon, ListRow, Screen, SectionHeader, useTheme, useToast } from '@/ui';
 import { useSafeInsets } from '@/ui/useSafeInsets';
@@ -79,13 +80,16 @@ export function HomeScreen() {
   );
 
   const removeTrip = async (trip: Trip) => {
-    if (!myId || !(await confirmTripDelete(trip, myId))) return;
+    if (!myId) return;
+    // Mon voyage : je le supprime. Celui d'un autre : je le quitte.
+    const mine = trip.createdBy === myId;
+    if (!(await (mine ? confirmTripDelete(trip, myId) : confirmTripLeave(trip)))) return;
     try {
-      await deleteTrip(trip.id, myId);
+      await (mine ? deleteTrip(trip.id, myId) : leaveTrip(trip.id, myId));
       haptics.success();
-      toast.show(t('trip.overview.deleted'), { tone: 'success' });
+      toast.show(t(mine ? 'trip.overview.deleted' : 'trip.overview.left'), { tone: 'success' });
     } catch (error) {
-      toast.show(errorMessage(error), { tone: 'danger' });
+      toast.show(mine ? errorMessage(error) : tripLeaveError(error), { tone: 'danger' });
     }
   };
 

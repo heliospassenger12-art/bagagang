@@ -3,6 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
+import { useIsTripOnline } from '@/data/syncState';
 import type { ID, Trip, User } from '@/domain/types';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -205,11 +206,14 @@ function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, 
     if (!editing && Date.now() - move.current.droppedAt > 400) onOpen(trip);
   };
   const mine = trip.createdBy === meId;
+  // « − » : supprimer mon voyage, ou quitter celui d'un autre.
+  const online = useIsTripOnline(trip.id);
+  const removable = mine || online;
   const actions = [
     ...(index > first ? [{ name: 'up', label: t('home.moveUp') }] : []),
     ...(index < last ? [{ name: 'down', label: t('home.moveDown') }] : []),
     { name: 'pin', label: t(pinned ? 'home.unpinA11y' : 'home.pinA11y', { name: trip.name }) },
-    ...(mine ? [{ name: 'delete', label: t('trip.overview.delete') }] : []),
+    ...(removable ? [{ name: 'delete', label: t(mine ? 'trip.overview.delete' : 'trip.overview.leave') }] : []),
   ];
 
   return (
@@ -228,7 +232,7 @@ function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, 
           }}
           pinned={pinned && !editing}
           news={editing ? 0 : news.total}
-          editing={editing && mine}
+          editing={editing && removable}
           testID={`trip-card-${trip.name}`}
         />
         {editing && !dragged ? (
@@ -249,13 +253,13 @@ function SortableTrip({ trip, index, first, last, pinned, dragged, onTop, meId, 
             </Text>
           </PressableScale>
         ) : null}
-        {editing && mine && !dragged ? (
+        {editing && removable && !dragged ? (
           <PressableScale
             onPress={() => onDelete(trip)}
             hitSlop={8}
             scaleTo={0.9}
             accessibilityRole="button"
-            accessibilityLabel={t('home.deleteTrip', { name: trip.name })}
+            accessibilityLabel={t(mine ? 'home.deleteTrip' : 'home.leaveTrip', { name: trip.name })}
             style={[styles.remove, shadow.md, { backgroundColor: colors.surface }]}
             testID={`trip-remove-${trip.name}`}>
             <Icon name="remove" size={22} color={colors.text} />

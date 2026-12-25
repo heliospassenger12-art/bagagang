@@ -1,17 +1,19 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useRows, useTable } from '@/data/db';
 import { useTripContext } from '@/data/hooks';
+import { useIsTripOnline } from '@/data/syncState';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
+import { leaveTrip } from '@/services/onlineTrips';
 import { setTripMobility } from '@/services/transport';
 import { deleteTrip, updateTrip } from '@/services/trips';
 import { Button, ScreenHeader, useToast } from '@/ui';
 
 import { CompanionCounters } from './CompanionCounters';
-import { confirmTripDelete } from './confirmTripDelete';
+import { confirmTripDelete, confirmTripLeave, tripLeaveError } from './confirmTripDelete';
 import { resolveParticipants } from './resolveParticipants';
 import { TripForm } from './TripForm';
 import { TripUnavailable } from './TripUnavailable';
@@ -24,6 +26,8 @@ export function EditTripScreen() {
   const usersById = useTable('users');
   const knownUsers = useMemo(() => Object.values(usersById), [usersById]);
   const tripId = context?.tripId;
+  const online = useIsTripOnline(tripId);
+  const [leaving, setLeaving] = useState(false);
   // Valeurs de départ figées à l'ouverture : la saisie en cours ne doit pas être écrasée.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const initialValues = useMemo(() => (context ? tripToValues(context.trip, context.members) : null), [tripId]);
@@ -89,6 +93,21 @@ export function EditTripScreen() {
     }
   };
 
+  // Voyage rejoint : on ne le supprime pas, on le quitte.
+  const leave = async () => {
+    if (leaving || !(await confirmTripLeave(trip))) return;
+    setLeaving(true);
+    try {
+      await leaveTrip(trip.id, me.id);
+      router.dismissTo('/');
+      haptics.success();
+      toast.show(t('trip.overview.left'), { tone: 'success' });
+    } catch (error) {
+      setLeaving(false);
+      toast.show(tripLeaveError(error), { tone: 'danger' });
+    }
+  };
+
   return (
     <TripForm
       header={<ScreenHeader title={t('trip.form.editTitle')} subtitle={trip.name} back />}
@@ -108,6 +127,7 @@ export function EditTripScreen() {
             ? t('trip.form.participantsExpensesHint')
             : undefined
       }
+      onInvite={context.members.some((user) => user.isSimulated) ? undefined : () => router.push(`/trip/${trip.id}/invite`)}
       mobilityLocked={me.id !== trip.createdBy}
       creatorName={context.usersById[trip.createdBy]?.name}
       bottom={
@@ -115,6 +135,8 @@ export function EditTripScreen() {
           <CompanionCounters trip={trip} meId={me.id} titled testID="edit-companions" />
           {me.id === trip.createdBy ? (
             <Button title={t('trip.overview.delete')} onPress={() => void removeTrip()} variant="ghost" icon="trash-outline" fullWidth testID="trip-delete" />
+          ) : online ? (
+            <Button title={t('trip.overview.leave')} onPress={() => void leave()} loading={leaving} variant="ghost" icon="exit-outline" fullWidth testID="trip-leave" />
           ) : null}
         </>
       }

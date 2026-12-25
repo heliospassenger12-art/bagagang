@@ -17,11 +17,13 @@ import { canPushRow, inviteAppLink, parseInviteCode, parseInviteLink, TRIP_TABLE
 import type { ID } from '@/domain/types';
 
 import { ServiceError } from './errors';
-import { currentRemote, fetchTripFully, noteChange, resealTrip, syncNow } from './sync/engine';
+import { syncRemindersForCurrentUser } from './reminderSync';
+import { currentRemote, fetchTripFully, noteChange, removeTripLocally, resealTrip, syncNow } from './sync/engine';
 import { capturedInviteKey, forgetCapturedKey } from './sync/inviteKey';
 import { RemoteFailure, type InvitePreview, type Remote } from './sync/remote';
 import { replaceTripKey } from './sync/tripKeys';
 import { checkSealing, createTripKey, isTripSealed, noteClearTrip } from './sync/vault';
+import { membersWithExpenses } from './trips';
 
 function requireAccount(actorId: ID): { me: ID; remote: Remote } {
   const me = syncState.get().accountUserId;
@@ -229,6 +231,34 @@ export async function joinTripWithCode(input: string, actorId: ID, guestId?: str
   } catch (error) {
     throw fromRemote(error);
   }
+}
+
+/**
+ * Quitter un voyage en ligne qu'on a rejoint. Il disparaît d'ici ; ce qu'on y a partagé reste aux autres
+ * (la base le confie à quelqu'un, puis le créateur change la clé). Le créateur ne part pas : il supprime.
+ * `invalid` : cité dans une dépense du groupe. `network` : rien n'a changé, on est toujours dedans.
+ */
+export async function leaveTrip(tripId: ID, actorId: ID): Promise<void> {
+  const { me, remote } = requireAccount(actorId);
+  const check = () => {
+    const trip = db.get('trips', tripId);
+    if (!trip) return false;
+    if (trip.createdBy === me || !trip.memberIds.includes(me)) throw new ServiceError('forbidden', 'cannot leave');
+    if (!syncState.isTripOnline(tripId)) throw new ServiceError('forbidden', 'not online');
+    if (membersWithExpenses(tripId).includes(me)) throw new ServiceError('invalid', 'member has expenses');
+    return true;
+  };
+  if (!check()) return;
+  // Ce qu'on a écrit part d'abord, et une dépense ajoutée ailleurs entre-temps arrive ici.
+  await syncNow();
+  if (!check()) return;
+  try {
+    await remote.deleteMember(tripId, me);
+  } catch (error) {
+    throw fromRemote(error);
+  }
+  removeTripLocally(tripId);
+  await syncRemindersForCurrentUser();
 }
 
 /**

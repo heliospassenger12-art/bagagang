@@ -52,6 +52,8 @@ export interface TripFormProps {
   currencyLocked?: boolean;
   /** Phrase affichée sous les participants (ex. pourquoi certains ne peuvent pas être retirés). */
   participantsHint?: string;
+  /** « Inviter le gang » (voir `ParticipantsEditor`). */
+  onInvite?: () => void;
   /** « Comment vous déplacez-vous ? » : verrouillé pour qui n'a pas créé le voyage. */
   mobilityLocked?: boolean;
   /** Prénom du créateur du voyage (explique le verrou du réglage de déplacement). */
@@ -86,6 +88,7 @@ export function TripForm({
   lockedUserIds,
   currencyLocked = false,
   participantsHint,
+  onInvite,
   mobilityLocked = false,
   creatorName,
   submitLabel,
@@ -280,6 +283,7 @@ export function TripForm({
           currentUserId={currentUserId}
           lockedUserIds={lockedUserIds}
           hint={participantsHint}
+          onInvite={onInvite}
         />
 
         {/* Devise, fuseau, déplacement : déjà bien réglés d'office, donc rangés. */}

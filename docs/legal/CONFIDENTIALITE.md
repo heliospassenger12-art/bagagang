@@ -15,13 +15,34 @@ Contact : contact@bagagang.com
 BagaGang est gratuit et **ne vend aucune donnée**. Il n'y a ni publicité ciblée, ni outil de pistage publicitaire.
 Ce que vous créez est **privé par défaut** : vous choisissez ce que vous partagez avec votre groupe.
 
+## Le chiffrement
+
+Le contenu d'un voyage partagé est **chiffré sur votre téléphone avant de partir** : nom du voyage, destination,
+dates, logement, budget, dépenses, programme, listes, billets, envies, messages, photos et vidéos. Seuls les
+participants ont la clé : ni notre hébergeur, ni l'équipe BagaGang ne peuvent lire ce contenu.
+
+Restent lisibles par le serveur, car il en a besoin pour fonctionner : votre prénom et votre couleur, l'adresse
+e-mail du compte, qui participe à quel voyage et qui a le droit de voir quoi, les réactions et les « lu », les heures
+d'envoi, la devise et le type de déplacement du voyage, la taille des fichiers.
+
+- **Le lien d'invitation contient la clé** : envoyez-le seulement à ceux qui partent. Il dure 7 jours et s'annule.
+- **Le code de secours** rouvre vos voyages sur un nouveau téléphone. Nous ne le connaissons pas et ne pouvons pas le
+  retrouver.
+- Quand quelqu'un quitte un voyage, il n'y a plus accès. La clé change ensuite, à la prochaine ouverture de BagaGang
+  par le créateur du voyage. Ce que cette personne avait déjà vu ou copié ne peut pas être repris.
+- Un voyage mis en ligne avant le 25 décembre 2026 n'est pas chiffré de cette façon.
+- La position cachée dans les photos et les vidéos est effacée avant l'envoi au groupe.
+- Sur le site internet, les fichiers (photos, vidéos, PDF) ne sont pas envoyés : ils restent dans votre navigateur.
+
 ## Quelles données, pourquoi
 
 | Données | Pourquoi | Où elles sont |
 | --- | --- | --- |
 | Prénom, participants d'un voyage | Organiser le voyage à plusieurs | Sur votre téléphone. Si vous créez un compte et partagez un voyage : aussi sur notre serveur, visible des seuls participants |
-| Listes, dépenses, planning, messages, billets | Les fonctions de l'app | Idem, selon ce que vous partagez (un élément privé n'est lu que par vous) |
-| Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone seulement |
+| Listes, dépenses, programme, messages, billets | Les fonctions de l'app | Idem, selon ce que vous partagez (un élément privé n'est lu que par vous) |
+| Cartes postales, montages | Les fonctions de l'app | Sur votre téléphone ; ceux d'un voyage partagé aussi sur le serveur, chiffrés, selon ce que vous partagez |
+| Papiers et documents personnels (« Mes papiers ») | Les avoir sous la main | Sur votre téléphone seulement, chiffrés |
+| Appareils connectés à votre compte (type d'appareil, dates de connexion) | Vous prévenir d'un nouvel appareil et vous permettre de le déconnecter | Chez notre hébergeur ; visible de vous seul |
 | Photos et vidéos que vous ajoutez | Albums, chat, cartes postales, films souvenirs | Sur votre téléphone ; celles d'un voyage partagé aussi sur le serveur, lisibles des seules personnes qui voient l'album ou le message |
 | Numéro de téléphone (facultatif) | Appeler un participant ; être remboursé par Wero | Visible seulement des personnes qui partagent un voyage avec vous |
 | Nom de famille (facultatif) | Vous reconnaître dans le groupe | Visible seulement des personnes qui partagent un voyage avec vous |
@@ -30,7 +51,7 @@ Ce que vous créez est **privé par défaut** : vous choisissez ce que vous part
 | Personnes bloquées dans le chat | Masquer leurs messages chez vous | Sur votre téléphone seulement ; la personne n'est pas prévenue |
 | Avis envoyés par « Donner mon avis » | Améliorer l'app | Anonymes : ni nom, ni e-mail, ni identifiant ; seulement le texte, l'humeur, la version de l'app et le type d'appareil |
 | Devise habituelle, goûts (facultatifs) | Proposer votre devise et des idées à votre goût dans chaque nouveau voyage | Rien que pour vous : personne d'autre ne les voit. Dans un voyage, vos goûts restent privés tant que vous ne les partagez pas |
-| Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au planning est privé |
+| Point de départ habituel, consommation de la voiture, prix du litre (facultatifs) | Préparer « Aller à l'aéroport » sans tout redemander | Rien que pour vous : personne d'autre ne les voit. Le trajet ajouté au programme est privé |
 | Identifiant PayPal.Me (facultatif) | Être remboursé par PayPal | Visible seulement des personnes qui partagent un voyage avec vous. BagaGang ne voit ni ne traite aucun paiement : il ouvre PayPal, où le payeur confirme lui-même |
 | Position (seulement si vous l'autorisez) | Placer une étape, trouver des lieux autour de vous | Utilisée sur le moment ; non transmise à des partenaires |
 | Goûts et envies (centres d'intérêt, idées d'activités) | Proposer des lieux et un programme | Privés par défaut ; partagés avec le groupe seulement si vous le choisissez |
@@ -68,11 +89,13 @@ l'iPhone).
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
 - **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés dans l'Union européenne. Il agit pour notre compte et ne se sert pas de vos données.
-- Les rappels du planning sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
+- **GitHub** (hébergeur du site internet) : société américaine. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui ouvre le site. Vos voyages ne passent pas par lui.
+- Les rappels du programme sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
 
 ## Combien de temps
 
-Tant que vous gardez l'app ou le voyage. « Réinitialiser » dans les Réglages efface tout ce qui est sur le
+Tant que vous gardez l'app ou le voyage. « Quitter le voyage » l'efface de votre téléphone ; ce que vous y aviez
+partagé reste au groupe. « Réinitialiser » dans les Réglages efface tout ce qui est sur le
 téléphone. « Supprimer mon compte » (Réglages > Compte) efface aussitôt du serveur votre compte, votre adresse,
 vos photos et vidéos, vos éléments privés et les voyages où vous étiez seul. Les dépenses et messages d'un voyage
 partagé restent pour les autres participants (leurs comptes en dépendent), sous le nom « Compte supprimé ».
@@ -82,4 +105,4 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 Accès, rectification, effacement, portabilité, opposition : écrivez à contact@bagagang.com. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
-Dernière mise à jour : 16 décembre 2026
+Dernière mise à jour : 25 décembre 2026

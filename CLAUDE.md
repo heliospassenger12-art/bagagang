@@ -589,6 +589,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Le moteur passe toujours par `sealedRemote` ; ne jamais appeler `supabaseRemote` directement pour des lignes.
   Jamais de repli « en clair en attendant ». Une ligne illisible est ignorée, jamais effacée du téléphone. La clé du
   lien (`#k=`) ne va ni dans un journal, ni dans une adresse affichée, ni dans une demande au serveur.
+- **Quitter un voyage** (`leaveTrip`, `onlineTrips.ts`) : voyage rejoint et en ligne seulement ; « − » de l'accueil ou bas de
+  « Modifier le voyage ». Refusé si l'on est cité dans une dépense du groupe ; sans réseau, rien ne change. Le créateur supprime.
+  « Modifier le voyage » : « Inviter le gang » (`onInvite`) ; ajouter un voyageur simulé seulement s'il y en a déjà un (voyage d'exemple).
 - **Nouvelle clé au départ de quelqu'un** (`src/domain/keyBoxes.ts`, `services/sync/tripKeys.ts`) : seul le créateur la
   change. ÉCRIRE avec `vault.tripKey` (la dernière), LIRE avec `vault.readingKeys` (toutes). On ne change jamais la clé
   tant qu'un participant n'a pas d'adresse de boîte. SQL : `supabase/mise-a-jour-2026-12-26.sql`, APPLIQUÉE en ligne le 25/12 ; toute nouvelle modification de la base demande l'accord du
