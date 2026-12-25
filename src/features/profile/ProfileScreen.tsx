@@ -11,6 +11,7 @@ import {
   type ProfileInput,
 } from '@/domain/profile';
 import type { User } from '@/domain/types';
+import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { errorMessage } from '@/features/common/errorMessage';
 import { MyPaypalRow } from '@/features/payments';
 import { t } from '@/i18n';
@@ -46,7 +47,9 @@ function ProfileContent({ me }: { me: User }) {
   const profile = useMyProfile(me.id);
   const [values, setValues] = useState<ProfileInput>(() => profileInputOf(me, profile));
   const [errors, setErrors] = useState<ProfileErrorTexts>({});
-  const [optionsOpen, setOptionsOpen] = useState(() => hasProfileExtras(values));
+  const { email: emailMissing } = useProfileAlerts();
+  // E-mail à ajouter (pastille rouge) : le champ est visible tout de suite.
+  const [optionsOpen, setOptionsOpen] = useState(() => emailMissing || hasProfileExtras(values));
   const [saving, setSaving] = useState(false);
 
   const change = (next: ProfileInput) => {
@@ -98,6 +101,7 @@ function ProfileContent({ me }: { me: User }) {
           errors={errors}
           optionsOpen={optionsOpen}
           onOptionsOpenChange={setOptionsOpen}
+          emailMissing={emailMissing}
         />
 
         <Card padding="none">

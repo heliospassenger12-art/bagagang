@@ -5,8 +5,9 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import type { User } from '@/domain/types';
 import { t, tn } from '@/i18n';
+import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { isAccountAvailable } from '@/services/account';
-import { Avatar, Card, Divider, Icon, ListRow, useTheme } from '@/ui';
+import { AlertDot, Avatar, Card, Divider, Icon, ListRow, useTheme } from '@/ui';
 
 import { IdentitySwitcher } from './IdentitySwitcher';
 
@@ -18,6 +19,8 @@ export interface AccountMenuProps {
   members: readonly User[];
   /** Demande d'ouvrir une page (la feuille se ferme d'abord). */
   onOpen: (href: Href) => void;
+  /** Demande d'ouvrir le code de secours (la feuille se ferme d'abord). */
+  onRecovery: () => void;
   /** Appelé après un changement d'identité. */
   onChanged: () => void;
 }
@@ -26,12 +29,14 @@ export interface AccountMenuProps {
  * « Mon compte » (toucher son avatar en haut à droite) : tout ce qu'on a donné à l'app,
  * au même endroit — infos, goûts, papiers, réglages — puis « Je suis… » pour les essais.
  */
-export function AccountMenu({ me, tripId, members, onOpen, onChanged }: AccountMenuProps) {
+export function AccountMenu({ me, tripId, members, onOpen, onRecovery, onChanged }: AccountMenuProps) {
   const { spacing } = useTheme();
   const paperCount = useSession((state) => state.papersByUser?.[me.id]?.length ?? 0);
   const fullName = [me.name, me.lastName].filter(Boolean).join(' ');
   const signedInEmail = useSyncState((state) => (state.accountUserId ? state.accountEmail : null));
   const online = isAccountAvailable();
+  const alerts = useProfileAlerts();
+  const hasCode = useSyncState((state) => state.accountUserId !== null && (state.keyringLocked || state.recoveryCode !== null));
 
   return (
     <View style={{ gap: spacing.lg, paddingBottom: spacing.md }} testID="account-menu">
@@ -52,14 +57,29 @@ export function AccountMenu({ me, tripId, members, onOpen, onChanged }: AccountM
         ) : null}
         <ListRow
           title={fullName}
-          subtitle={t('trip.account.infoHint')}
+          subtitle={t(alerts.email ? 'trip.account.emailTodo' : 'trip.account.infoHint')}
           left={<Avatar name={me.name} color={me.color} size={36} />}
           onPress={() => onOpen('/profile')}
-          accessibilityLabel={`${t('trip.account.info')}, ${fullName}`}
+          right={alerts.email ? <AlertDot testID="alert-email" /> : undefined}
+          accessibilityLabel={`${t('trip.account.info')}, ${fullName}${alerts.email ? `, ${t('trip.account.emailTodo')}` : ''}`}
           chevron
           testID="account-info"
         />
         <Divider inset={56} />
+        {hasCode ? (
+          <>
+            <ListRow
+              title={t('account.recovery.title')}
+              subtitle={t(alerts.recovery ? 'account.recovery.menuTodo' : 'account.recovery.rowHint')}
+              left={<Icon name="key-outline" tone="primary" />}
+              right={alerts.recovery ? <AlertDot testID="alert-recovery" /> : undefined}
+              onPress={onRecovery}
+              chevron
+              testID="account-recovery"
+            />
+            <Divider inset={56} />
+          </>
+        ) : null}
         <ListRow
           title={t('trip.account.tastes')}
           subtitle={tripId ? t('trip.account.tastesTrip') : t('trip.account.tastesAll')}

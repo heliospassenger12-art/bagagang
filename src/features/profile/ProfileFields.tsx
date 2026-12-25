@@ -6,7 +6,7 @@ import type { ProfileInput } from '@/domain/profile';
 import { OptionSheet, type SheetOption } from '@/features/trip/OptionSheet';
 import { PickerField } from '@/features/trip/PickerField';
 import { t } from '@/i18n';
-import { InfoButton, MoreOptions, TextField, useTheme } from '@/ui';
+import { AlertDot, InfoButton, MoreOptions, TextField, useTheme } from '@/ui';
 
 import type { ProfileErrorTexts } from './profileErrors';
 
@@ -17,6 +17,8 @@ export interface ProfileFieldsProps {
   /** Ouvre « Plus d'options » d'entrée (fiche déjà remplie, ou erreur dans un champ rangé). */
   optionsOpen: boolean;
   onOptionsOpenChange: (open: boolean) => void;
+  /** Pastille rouge à côté de l'e-mail. */
+  emailMissing?: boolean;
   /** Valider au clavier depuis le prénom (accueil). */
   onSubmitName?: () => void;
   autoFocus?: boolean;
@@ -34,6 +36,7 @@ export function ProfileFields({
   errors,
   optionsOpen,
   onOptionsOpenChange,
+  emailMissing = false,
   onSubmitName,
   autoFocus = false,
   testIDPrefix = 'profile',
@@ -107,6 +110,8 @@ export function ProfileFields({
           maxLength={24}
           testID={`${testIDPrefix}-phone`}
         />
+        <View>
+          {emailMissing ? <AlertDot size={10} style={{ position: 'absolute', right: 2, top: 5 }} testID={`${testIDPrefix}-email-dot`} /> : null}
         <TextField
           label={t('profile.email')}
           value={value.email}
@@ -121,6 +126,7 @@ export function ProfileFields({
           maxLength={254}
           testID={`${testIDPrefix}-email`}
         />
+        </View>
         <InfoButton
           title={t('profile.info')}
           label={t('profile.info')}

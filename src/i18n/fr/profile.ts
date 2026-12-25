@@ -8,7 +8,7 @@ export const profile = {
   currency: 'Devise habituelle',
   currencyNone: 'Aucune',
   currencyOption: '{code} · {name}',
-  phone: 'Téléphone',
+  phone: 'Téléphone (facultatif)',
   phonePlaceholder: '+33 6 12 34 56 78',
   email: 'E-mail',
   emailPlaceholder: 'camille@exemple.fr',

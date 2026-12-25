@@ -583,6 +583,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   lien (`#k=`) ne va ni dans un journal, ni dans une adresse affichée, ni dans une demande au serveur.
 - **Fichiers importés piégés** : lecteur PDF borné (`MAX_TOTAL_DECODED`, `MAX_SCANNED`, `MAX_FORMS`), carte Wallet
   limitée à 2 Mo décompressés par texte (`readEntry`), mail collé tronqué (`MAX_IMPORT_TEXT`). Garder ces bornes.
+- **Pastille rouge de l'avatar** (`useProfileAlerts`, `AlertDot`) : code de secours à noter, ou e-mail à ajouter une fois un
+  premier voyage créé. Jamais pour le téléphone (facultatif). Pas de rappel du code sur l'accueil (demande du 25/12).
 - Un écran qui plante affiche `AppErrorScreen` (jamais de page blanche).
 - Tests d'attaque de la base : rejoués sur un Postgres local (procédure dans `docs/SECURITE.md`).
 

@@ -32,6 +32,8 @@ export const trip = {
     title: 'Mon compte',
     info: 'Mes infos',
     infoHint: 'Nom, téléphone, e-mail',
+    emailTodo: 'Ajoutez votre adresse e-mail',
+    todoA11y: 'À compléter.',
     signIn: 'Se connecter',
     signInHint: 'Un code par e-mail, pour partager vos voyages',
     online: 'Connecté',

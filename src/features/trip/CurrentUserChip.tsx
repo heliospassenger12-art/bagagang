@@ -5,8 +5,10 @@ import { StyleSheet, View } from 'react-native';
 import { useTable } from '@/data/db';
 import { useCurrentUser, useIsImpersonating, useTripIdParam, useTripMembers } from '@/data/hooks';
 import type { User } from '@/domain/types';
+import { RecoverySheet } from '@/features/account/RecoverySheet';
+import { useProfileAlerts } from '@/features/account/useProfileAlerts';
 import { t } from '@/i18n';
-import { Avatar, Icon, PressableScale, Sheet, useTheme } from '@/ui';
+import { AlertDot, Avatar, Icon, PressableScale, Sheet, useTheme } from '@/ui';
 
 import { AccountMenu } from './AccountMenu';
 
@@ -27,11 +29,15 @@ export interface CurrentUserChipProps {
 
 /**
  * Avatar de l'identité affichée, à droite d'un `ScreenHeader` : le toucher ouvre
- * « Mon compte » (infos, goûts, papiers, réglages, puis le sélecteur « Je suis… »). Un petit œil signale le mode simulation.
+ * « Mon compte » (infos, code de secours, goûts, papiers, réglages, puis le sélecteur « Je suis… »). Un petit œil signale
+ * le mode simulation ; une pastille rouge, un code de secours à noter ou un e-mail à ajouter.
  */
 export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = false, testID = 'current-user-chip' }: CurrentUserChipProps) {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
+  const recoveryPending = useRef(false);
+  const alerts = useProfileAlerts();
   const current = useCurrentUser();
   const impersonating = useIsImpersonating();
   const tripId = useTripIdParam();
@@ -67,7 +73,7 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
         onPress={() => setOpen(true)}
         haptic="light"
         accessibilityRole="button"
-        accessibilityLabel={t('trip.identity.openSwitcher', { name: current.name })}
+        accessibilityLabel={`${t('trip.identity.openSwitcher', { name: current.name })}${alerts.any ? ` ${t('trip.account.todoA11y')}` : ''}`}
         testID={testID}
         style={styles.button}>
         <Avatar
@@ -82,6 +88,7 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
             <Icon name="eye" size={10} color={colors.onWarning} />
           </View>
         ) : null}
+        {alerts.any ? <AlertDot size={15} borderColor={ringColor ?? colors.background} style={styles.dot} testID="profile-alert" /> : null}
       </PressableScale>
       {/* La feuille reste montée et on pilote `visible` : c'est ce qui permet son animation de fermeture. */}
       <Sheet
@@ -93,6 +100,8 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
           const href = pending.current;
           pending.current = null;
           if (href) router.push(href);
+          if (recoveryPending.current) setRecoveryOpen(true);
+          recoveryPending.current = false;
         }}>
         <AccountMenu
           me={current}
@@ -102,9 +111,14 @@ export function CurrentUserChip({ members, size = 36, ringColor, hideNearby = fa
             pending.current = href;
             setOpen(false);
           }}
+          onRecovery={() => {
+            recoveryPending.current = true;
+            setOpen(false);
+          }}
           onChanged={() => setOpen(false)}
         />
       </Sheet>
+      <RecoverySheet visible={recoveryOpen} onClose={() => setRecoveryOpen(false)} />
     </View>
   );
 }
@@ -113,6 +127,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   // Zone tactile d'au moins 44 pt même si l'avatar est plus petit.
   button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  dot: { position: 'absolute', right: 1, top: 1 },
   eye: {
     position: 'absolute',
     right: 0,

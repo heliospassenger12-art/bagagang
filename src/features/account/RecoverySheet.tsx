@@ -65,7 +65,7 @@ export function RecoverySheet({ visible, onClose }: RecoverySheetProps) {
   };
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={t('account.recovery.title')} testID="recovery">
+    <Sheet visible={visible} onClose={onClose} title={t('account.recovery.title')} scroll testID="recovery">
       <View style={{ gap: spacing.md, paddingBottom: spacing.md }}>
         {locked || !code ? (
           <>
@@ -97,7 +97,12 @@ export function RecoverySheet({ visible, onClose }: RecoverySheetProps) {
           </>
         ) : (
           <>
-            <Text tone="secondary">{t('account.recovery.hint')}</Text>
+            {(['why', 'how', 'lose', 'keep'] as const).map((part) => (
+              <View key={part} style={{ gap: spacing.xs }}>
+                <Text variant="headline">{t(`account.recovery.${part}Title`)}</Text>
+                <Text tone="secondary">{t(`account.recovery.${part}`)}</Text>
+              </View>
+            ))}
             <Card>
               <Text variant="title" weight="bold" align="center" selectable testID="recovery-code">
                 {formatRecoveryCode(code)}

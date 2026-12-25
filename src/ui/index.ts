@@ -5,6 +5,7 @@
  */
 
 // Thème
+export { AlertDot } from './AlertDot';
 export * from './theme';
 export * from './tones';
 export * from './tileColors';

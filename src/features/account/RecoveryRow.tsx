@@ -9,7 +9,7 @@ import { RecoverySheet } from './RecoverySheet';
 /**
  * Ligne « Code de secours ».
  * - `setting` : toujours là dès que les voyages sont chiffrés (Réglages › Sécurité) ;
- * - `reminder` : tant que le code n'est pas noté et qu'un voyage chiffré est en ligne (Voyages, « Inviter ») ;
+ * - `reminder` : tant que le code n'est pas noté et qu'un voyage chiffré est en ligne (« Inviter » ; ailleurs, c'est la pastille rouge de l'avatar) ;
  * - `locked` : seulement s'il y a des voyages fermés sur ce téléphone (Voyages).
  */
 export function RecoveryRow({ kind }: { kind: 'setting' | 'reminder' | 'locked' }) {
