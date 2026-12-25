@@ -93,10 +93,15 @@ export function noteClearTrip(tripId: ID): void {
 }
 
 /**
- * À passer à `true` une fois la base en ligne mise à jour (`mise-a-jour-2026-12-25.sql`) : l'app refusera
- * alors de synchroniser avec une base qui prétendrait ne pas savoir chiffrer.
+ * La base en ligne sait chiffrer depuis le 25 décembre 2026 : un serveur qui dit le contraire n'obtient plus
+ * rien (sinon, il lui suffirait de mentir pour recevoir un nouveau voyage en clair).
  */
-const SEALING_REQUIRED = false;
+let sealingRequired = true;
+
+/** Tests : une base d'avant la mise à jour. */
+export function setSealingRequiredForTests(required: boolean): void {
+  sealingRequired = required;
+}
 
 let lastProbe = 0;
 const PROBE_MS = 60 * 60_000;
@@ -107,7 +112,7 @@ const PROBE_MS = 60 * 60_000;
  */
 export async function checkSealing(remote: Remote, force = false): Promise<boolean> {
   if (syncState.get().sealing) return true;
-  if (!force && !SEALING_REQUIRED && Date.now() - lastProbe < PROBE_MS) return false;
+  if (!force && !sealingRequired && Date.now() - lastProbe < PROBE_MS) return false;
   const version = await remote.sealingVersion();
   if (version >= 1) {
     // Une ancienne version a pu ranger des lignes chiffrées sans les comprendre : on demande d'abord lesquels de
@@ -122,7 +127,7 @@ export async function checkSealing(remote: Remote, force = false): Promise<boole
     });
     return true;
   }
-  if (SEALING_REQUIRED) throw new Error('chiffrement indisponible');
+  if (sealingRequired) throw new Error('chiffrement indisponible');
   // Seule une réponse « non » est retenue un moment.
   lastProbe = Date.now();
   return false;

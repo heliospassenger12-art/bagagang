@@ -1,8 +1,8 @@
 # Chiffrement de bout en bout
 
-Construit la nuit du 24 au 25 décembre 2026. **Le code est dans l'app, mais il dort** : il ne s'active
-que lorsque la base en ligne reçoit `supabase/mise-a-jour-2026-12-25.sql` (avec l'accord de la titulaire).
-Sans cette mise à jour, tout marche comme avant.
+Construit la nuit du 24 au 25 décembre 2026. **ACTIF en ligne depuis le 25 décembre 2026**
+(`supabase/mise-a-jour-2026-12-25.sql` appliqué avec l'accord de la titulaire). L'app refuse de mettre un voyage en
+ligne si le serveur dit ne pas savoir chiffrer.
 
 ## En deux mots
 

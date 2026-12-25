@@ -18,7 +18,7 @@ import { enterRecoveryCode, newCode } from '@/services/recovery';
 import { setRemoteForTests, settleForTests, stopSync, syncNow } from './engine';
 import { createFakeServer, type FakeServer } from './fakeRemote';
 import { RemoteFailure, type Remote } from './remote';
-import { resetVaultForTests, secureRandom } from './vault';
+import { resetVaultForTests, secureRandom, setSealingRequiredForTests } from './vault';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- forme imposée par jest.mock
@@ -147,6 +147,18 @@ describe('ce que le serveur voit', () => {
     server.offline = true;
     await refused(shareTripOnline(TRIP, ALICE), 'network');
     expect(syncState.isTripOnline(TRIP)).toBe(false);
+  });
+
+  it('un serveur qui prétend n’avoir jamais su chiffrer ne reçoit rien', async () => {
+    server.sealing = false;
+    setSealingRequiredForTests(true);
+    await newPhone(ALICE, 'Alice', CONTACT);
+    db.insert('trips', makeTrip({ id: TRIP, name: 'Lisbonne', memberIds: [ALICE], createdBy: ALICE }));
+    await refused(shareTripOnline(TRIP, ALICE), 'network');
+    await settle();
+    expect(syncState.isTripOnline(TRIP)).toBe(false);
+    expect(wholeServer()).not.toMatch(/Lisbonne|alicemartin/);
+    expect(server.tables.trips.size).toBe(0);
   });
 
   it('une base qui prétend ne plus savoir chiffrer n’obtient rien en clair', async () => {

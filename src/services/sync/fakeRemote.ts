@@ -9,6 +9,7 @@ import { unsealedWritable } from '@/domain/sealing';
 import { isSharedFilePath, makeInviteCode, type RemoteRow } from '@/domain/sync';
 
 import { RemoteFailure, type InvitePreview, type Remote, type RemoteDeletion } from './remote';
+import { setSealingRequiredForTests } from './vault';
 
 interface Member {
   trip_id: string;
@@ -45,6 +46,8 @@ export interface FakeServer {
 }
 
 export function createFakeServer(): FakeServer {
+  // Les tests jouent aussi la base d'avant le chiffrement ; `sealedSync.test.ts` vérifie le refus.
+  setSealingRequiredForTests(false);
   let clock = Date.parse('2030-01-01T00:00:00.000Z');
   const now = () => {
     clock += 1;
