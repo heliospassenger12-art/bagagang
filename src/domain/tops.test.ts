@@ -19,7 +19,7 @@ const atlas: TopAtlas = {
   countries: { FR: ['France', 'EU'], ES: ['Espagne', 'EU'], JP: ['Japon', 'AS'] },
   regions: { 'FR:Guadeloupe': 'NA' },
 };
-const row = (id: string, name: string, where: string, fame: number, photo: 0 | 1 = 0, picked: 0 | 1 = 0): TopRow =>
+const row = (id: string, name: string, where: string, fame: number, photo: 0 | 1 = 0, picked: 0 | 1 | 2 = 0): TopRow =>
   [id, name, '', where, 1, 2, fame, photo, '', picked];
 const decode = (rows: readonly TopRow[]) => rows.map((r) => decodeTop(r, atlas));
 const ids = (list: readonly { id: string }[]) => list.map((p) => p.id);
@@ -52,6 +52,13 @@ describe('tops', () => {
     const chosen = decode([row('Q1', 'A', 'FR', 1, 0, 1), row('Q2', 'B', 'FR', 9)]);
     expect(ids(topOf(chosen, EUROPE_SCOPE))).toEqual(['Q1']);
     expect(ids(topOf(chosen, WORLD_SCOPE))).toEqual(['Q2', 'Q1']);
+  });
+
+  it('garde hors du monde ce qui n’est relevé qu’en Europe', () => {
+    const mixed = decode([row('Q1', 'Mont', 'FR:Corse', 90, 0, 2), row('Q2', 'Sentier', 'FR:Corse', 3, 0, 1)]);
+    expect(ids(topOf(mixed, WORLD_SCOPE))).toEqual(['Q2']);
+    expect(ids(topOf(mixed, EUROPE_SCOPE))).toEqual(['Q1', 'Q2']);
+    expect(ids(topOf(mixed, country('FR', 'Corse')))).toEqual(['Q1', 'Q2']);
   });
 
   it('propose le niveau du dessous, sans régions d’un autre pays', () => {
@@ -93,6 +100,14 @@ describe('données des tops', () => {
   it('garde les 100 plages validées pour l’Europe', () => {
     expect(beaches.filter((p) => p.picked)).toHaveLength(100);
     expect(topOf(beaches, EUROPE_SCOPE)).toHaveLength(100);
+  });
+
+  it('garde les 100 randonnées validées pour l’Europe, avec leurs 4 échanges', () => {
+    const names = topOf(hikes, EUROPE_SCOPE).map((p) => p.name);
+    expect(names).toHaveLength(100);
+    expect(hikes.filter((p) => p.picked)).toHaveLength(100);
+    expect(names.filter((n) => /^(GR 34|Sentier Blanc-Martel|Sentiero Azzurro|Chemin de Stevenson)/.test(n))).toHaveLength(4);
+    expect(names.filter((n) => /^(Hoverla|Sentier européen E[45]|Nordkalottleden)/.test(n))).toEqual([]);
   });
 
   it('propose des plages dans plusieurs régions de France', () => {

@@ -10,8 +10,9 @@
 - **`regions_fr.py`** : région des randonnées de France quand la fiche ne la dit pas, lue dans les catégories de l'article
   français (une longue randonnée peut donc manquer dans une des régions qu'elle traverse).
 - **`gen.py`** (sans réseau) : écrit `src/data/catalog/tops.ts` et affiche ce qui est gardé ou écarté, avec la raison.
-- **Top d'Europe des plages** : les 100 validées à la main (`docs/plages/liste.json` et ses 3 échanges). Partout ailleurs,
-  l'ordre de notoriété.
+- **Top d'Europe** : les 100 plages et les 100 randonnées validées à la main (`liste.json` et leurs échanges, `ECHANGES`
+  et `ECHANGES_RANDO`). Partout ailleurs, l'ordre de notoriété. Les montagnes, lacs et gorges de la liste des randonnées
+  (`picked` = 2) restent hors du top du monde : ce genre de lieu n'a pas été relevé sur les autres continents.
 - **Écartés** : fermés, détruits ou jamais construits (dates ET description de la fiche), plages naturistes, fêtes
   foraines, circuits de temples en ville, déserts de sel classés « plage », lieux sans nom français, anglais ou latin,
   relecture à la main (`ECARTES`). Doublons : même nom à moins de 3 km.

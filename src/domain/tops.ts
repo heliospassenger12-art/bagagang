@@ -23,8 +23,11 @@ export type TopRow = readonly [
   photo: 0 | 1,
   /** « fr:Titre de l'article », ou vide. */
   article: string,
-  /** 1 : choisi pour le top d'Europe (liste validée à la main). */
-  picked: 0 | 1,
+  /**
+   * 1 : choisi pour le top d'Europe (liste validée à la main).
+   * 2 : pareil, mais absent du top du monde (montagne, lac… : relevés en Europe seulement, la comparaison serait faussée).
+   */
+  picked: 0 | 1 | 2,
 ];
 
 export interface TopArea {
@@ -44,6 +47,7 @@ export interface TopPlace {
   hasPhoto: boolean;
   articleUrl: string | null;
   picked: boolean;
+  inWorld: boolean;
 }
 
 /** Pays (code ISO) → nom français et continent ; `regions` : terres d'outre-mer, sur un autre continent que leur pays. */
@@ -78,7 +82,8 @@ export function decodeTop(row: TopRow, atlas: TopAtlas): TopPlace {
     fame,
     hasPhoto: photo === 1,
     articleUrl: lang && title ? `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}` : null,
-    picked: picked === 1,
+    picked: picked !== 0,
+    inWorld: picked !== 2,
   };
 }
 
@@ -92,9 +97,10 @@ function isIn(area: TopArea, scope: TopScope): boolean {
  * Europe : seulement la liste choisie à la main, quand il y en a une.
  */
 export function topOf(places: readonly TopPlace[], scope: TopScope): TopPlace[] {
+  const world = !scope.continent && !scope.country;
   const chosen = scope.continent === 'EU' && !scope.country && places.some((place) => place.picked);
   return places
-    .filter((place) => (chosen ? place.picked : place.areas.some((area) => isIn(area, scope))))
+    .filter((place) => (world ? place.inWorld : chosen ? place.picked : place.areas.some((area) => isIn(area, scope))))
     .sort(
       (a, b) =>
         b.fame - a.fame || Number(b.hasPhoto) - Number(a.hasPhoto) || a.name.localeCompare(b.name, 'fr') || a.id.localeCompare(b.id),

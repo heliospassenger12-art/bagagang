@@ -2,6 +2,7 @@
 """
 Écrit src/data/catalog/tops.ts (« Les tops ») à partir des relevés déjà faits, SANS réseau :
   - docs/plages/liste.json : les 100 plages validées (picked = 1), avec les 3 échanges d'ECHANGES ;
+  - docs/randonnees/liste.json : les 100 randonnées validées, avec les 4 échanges d'ECHANGES_RANDO ;
   - docs/tops/releves/plage-*.json : toutes les plages d'un pays, avec leur région (relever.py) ;
   - docs/parcs/releve.json : les parcs célèbres d'Europe.
     python3 -I docs/tops/gen.py
@@ -18,6 +19,9 @@ OUT = DOCS.parent / 'src' / 'data' / 'catalog' / 'tops.ts'
 MAX = 100
 # Les 3 échanges validés avec la liste (25/12/2026) : accès interdit, fermée, homonyme moins connue.
 ECHANGES = {'Spiaggia Rosa': 'Ses Illetes', 'Navagio': 'Plage des Lapins', 'Traigh Mhòr': 'Rhossili Bay'}
+# Les 4 échanges de la page des randonnées, validée le 25/12/2026 : pays en guerre, traversées trop longues ou peu parlantes.
+ECHANGES_RANDO = {'Hoverla': 'GR 34', 'Sentier européen E4': 'Sentier Blanc-Martel', 'Sentier européen E5': 'Sentiero Azzurro',
+                  'Nordkalottleden': 'Chemin de Stevenson'}
 
 # Divisions dont la fiche ne remonte plus jusqu'à la région.
 REGIONS = {'Bouches-du-Rhône': "Provence-Alpes-Côte d'Azur", 'Pyrénées-Atlantiques': 'Nouvelle-Aquitaine', 'Lorraine': 'Grand Est',
@@ -82,15 +86,15 @@ def article(row):
     return ''
 
 
-def validated():
-    data = load(DOCS / 'plages' / 'liste.json')
+def validated(folder='plages', swaps=None):
+    data = load(DOCS / folder / 'liste.json')
     def one(rows, name):
         found = [r for r in rows if r['nom'].lower().startswith(name.lower())]
         if len(found) != 1:
             raise SystemExit(f'échange « {name} » : {len(found)} plages trouvées')
         return found[0]
-    rows = list(data['plages'])
-    for old, new in ECHANGES.items():
+    rows = list(data[folder])
+    for old, new in (swaps or ECHANGES).items():
         rows[rows.index(one(rows, old))] = one(data['reserve'], new)
     return rows
 
@@ -204,8 +208,9 @@ def main():
             if 'lat' in place:
                 grid.setdefault((round(place['lat'] * 20), round(place['lon'] * 20)), []).append(place)
         for r in rows:
-            put({'nom': r[1], 'lat': r[4], 'lon': r[5]})
-            per[r[3]] = per.get(r[3], 0) + 1
+            put({'nom': r[1], 'lat': r[4], 'lon': r[5]} if r[4] or r[5] else {})
+            for area in r[3].split('|'):
+                per[area] = per.get(area, 0) + 1
         done = {r[0] for r in rows}
         order = sorted((q for q, w in world.items() if kind in w['genres']), key=lambda q: (-world[q]['liens'], not world[q].get('image'), q))
         for q in order:
@@ -235,9 +240,17 @@ def main():
 
     # Parcs déjà relus et refusés dans docs/parcs/gen.py : même choix ici.
     ECARTES.update(dict.fromkeys(re.findall(r"^    '(Q\d+)': \"", (DOCS / 'parcs' / 'gen.py').read_text(encoding='utf-8'), re.M), 'refusé dans docs/parcs/gen.py'))
+    hikes = []
+    for row in validated('randonnees', ECHANGES_RANDO):
+        place = world[row['qid']]
+        lang = 'fr' if row.get('article_fr') else 'en'
+        # 2 : montagne, gorge, lac… relevés pour l'Europe seulement, donc absents du top du monde (que des itinéraires).
+        hikes.append([row['qid'], row['nom'], '' if place.get('commune') in ('Roumanie', 'Sobrarbe') else place.get('commune') or '', where_of(place),
+                      place.get('lat', 0), place.get('lon', 0), place['liens'], int(bool(place.get('image'))),
+                      f"{lang}:{row['article_' + lang]}", 1 if 'hike' in place['genres'] else 2])
     stats = {}
     start = [[b[0], b[1], b[2], b[3] + (':' + b[4] if b[4] else ''), *b[5:]] for b in beaches]
-    tables = {'TOP_BEACHES': world_rows('beach', start), 'TOP_HIKES': world_rows('hike', []), 'TOP_PARKS': world_rows('park', [])}
+    tables = {'TOP_BEACHES': world_rows('beach', start), 'TOP_HIKES': world_rows('hike', hikes), 'TOP_PARKS': world_rows('park', [])}
     for (kind, reason), n in sorted(stats.items(), key=str):
         print(' ', kind, reason or 'GARDÉS', n)
 

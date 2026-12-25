@@ -28,7 +28,7 @@ const placesOf = (kind: TopKind): readonly TopPlace[] => (decoded[kind] ??= ROWS
 
 const INFO: Record<TopKind, string[]> = {
   beach: [t('tops.info'), t('tops.infoOthers'), t('tops.infoEurope'), t('tops.infoMissing'), t('tops.infoAdvice')],
-  hike: [t('tops.info'), t('tops.infoHike'), t('tops.infoAdvice')],
+  hike: [t('tops.info'), t('tops.infoEurope'), t('tops.infoSites'), t('tops.infoHike'), t('tops.infoAdvice')],
   park: [t('tops.info'), t('tops.infoAdvice')],
 };
 
