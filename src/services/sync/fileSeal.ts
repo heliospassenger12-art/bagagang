@@ -7,6 +7,7 @@ import { AESEncryptionKey, AESSealedData, aesDecryptAsync, aesEncryptAsync } fro
 import { Directory, File, Paths } from 'expo-file-system';
 
 import { newId } from '@/data/ids';
+import { eraseHiddenLocation } from '@/domain/hiddenLocation';
 
 const FOLDER = 'escale-envoi';
 
@@ -16,13 +17,15 @@ function temporaryFile(): File {
   return new File(directory, `${newId()}.bin`);
 }
 
-/** Copie chiffrée, temporaire : à effacer après l'envoi. */
-export async function sealedCopyOf(source: File, key: Uint8Array): Promise<File> {
-  const sealed = await (await aesEncryptAsync(await source.bytes(), await AESEncryptionKey.import(key))).combined();
+/** Copie temporaire à envoyer (à effacer ensuite) : sans la position cachée des photos et vidéos, chiffrée si `key`. */
+export async function outgoingCopyOf(source: File, key?: Uint8Array | null): Promise<File> {
+  const bytes = await source.bytes();
+  eraseHiddenLocation(bytes);
+  const content = key ? await (await aesEncryptAsync(bytes, await AESEncryptionKey.import(key))).combined() : bytes;
   const copy = temporaryFile();
   try {
     copy.create();
-    await copy.write(sealed);
+    await copy.write(content);
     return copy;
   } catch (error) {
     if (copy.exists) copy.delete();

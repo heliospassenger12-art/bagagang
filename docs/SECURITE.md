@@ -89,9 +89,10 @@ plafonné) ; le plafond commun de l'IA peut encore être vidé par une cinquanta
 
 ## Ce qui reste (limites honnêtes)
 
-- Le chiffrement **de bout en bout** est prêt dans l'app mais attend la mise à jour de la base en ligne
-  (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`). D'ici là, et pour les voyages mis en ligne avant, l'hébergeur
-  (Supabase) et le titulaire du projet peuvent techniquement lire les données.
+- Le chiffrement **de bout en bout** est actif depuis le 25 décembre 2026 (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`).
+  Restent visibles du serveur : prénoms, qui participe à quel voyage, dates et heures d'envoi.
+- La position GPS cachée dans les photos et vidéos est effacée avant l'envoi au groupe (25 décembre 2026).
+  Pas encore pour un partage lancé soi-même vers une autre app.
 - Sur le web, la session est gardée par le navigateur (chiffrée, mais sans vrai coffre). Sur un
   ordinateur partagé : se déconnecter. Tant que le site est sur `github.io`, ne publier AUCUN autre
   site sur le même compte GitHub : il partagerait le même stockage.

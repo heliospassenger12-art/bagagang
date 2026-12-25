@@ -572,6 +572,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'app : Réglages › Sécurité (`AppLockGate`, `src/services/appLock.ts`, téléphone seulement). Tout nouveau magasin
   de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
   se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
+- **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
+  `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché.
 - **Chiffrement de bout en bout** (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`) : ACTIF en ligne depuis le 25/12
   (`supabase/mise-a-jour-2026-12-25.sql`) ; l'app exige `sealing_version()`. Toute NOUVELLE colonne synchronisée se classe dans `src/domain/sealing.ts` (en clair, ou chiffrée
   avec sa valeur neutre) ET dans `src/domain/sealedShape.ts` (vérification à la réception), sinon les tests échouent.

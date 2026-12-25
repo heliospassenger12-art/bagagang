@@ -8,7 +8,7 @@ import { File, UploadType } from 'expo-file-system';
 import type { RemoteRow } from '@/domain/sync';
 import { localFileAt } from '@/services/files';
 
-import { openDownloadedFile, sealedCopyOf } from './fileSeal';
+import { openDownloadedFile, outgoingCopyOf } from './fileSeal';
 
 /** Échec d'un appel au serveur, avec le code Postgres ou HTTP quand il existe. */
 export class RemoteFailure extends Error {
@@ -237,10 +237,10 @@ export function supabaseRemote(client: SupabaseClient): Remote {
     async uploadFile(storagePath, relativePath, mimeType, key) {
       const source = localFileAt(relativePath);
       if (!source?.exists) return false;
-      const file = key ? await sealedCopyOf(source, key) : source;
+      const file = await outgoingCopyOf(source, key);
       const { data, error } = await client.storage.from(BUCKET).createSignedUploadUrl(storagePath, { upsert: true });
       if (error) {
-        if (key) file.delete();
+        file.delete();
         throw new RemoteFailure(error.message, null, statusOf(error));
       }
       let result;
@@ -253,7 +253,7 @@ export function supabaseRemote(client: SupabaseClient): Remote {
       } catch (failure) {
         throw new RemoteFailure(failure instanceof Error ? failure.message : String(failure));
       } finally {
-        if (key && file.exists) file.delete();
+        if (file.exists) file.delete();
       }
       if (result.status >= 300) throw new RemoteFailure(`upload ${result.status}`, null, result.status);
       return true;
