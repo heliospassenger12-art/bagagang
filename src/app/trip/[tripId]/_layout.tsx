@@ -1,8 +1,16 @@
 import { Stack } from 'expo-router/stack';
 
-import { TripIdProvider } from '@/data/hooks';
+import { TripIdProvider, useTripContext } from '@/data/hooks';
+import { parseISODate } from '@/domain/dates';
 import { PrepReturnFab } from '@/features/trip';
-import { useTheme } from '@/ui';
+import { useDateScope, useTheme } from '@/ui';
+
+/** Les calendriers de ce voyage repartent de la dernière date choisie, sinon de son premier jour. */
+function TripDateScope() {
+  const ctx = useTripContext();
+  useDateScope(ctx?.tripId ?? null, ctx ? parseISODate(ctx.trip.startDate) : null);
+  return null;
+}
 
 /**
  * Navigation d'un voyage : une pile d'écrans dont le premier est le groupe
@@ -24,6 +32,7 @@ export default function TripLayout() {
       />
       {/* Étape ouverte depuis « Préparer le voyage » : coche de retour, en bas à droite. */}
       <PrepReturnFab />
+      <TripDateScope />
     </TripIdProvider>
   );
 }

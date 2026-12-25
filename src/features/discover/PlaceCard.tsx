@@ -42,7 +42,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
   // Enseigne (« Basic-Fit ») : seulement si le nom ne la dit pas déjà.
   const brand = place.brand && !normalizeSearch(place.name).includes(normalizeSearch(place.brand)) ? place.brand : null;
   const facts = [
-    kindLabel(place.kind),
+    kindLabel(place.kind, place.topKind),
     brand,
     distanceMeters !== null ? formatDistance(distanceMeters) : null,
     durationLabel(place.durationMin) || null,
@@ -77,7 +77,7 @@ export function PlaceCard({ ranked, usersById, meId, peopleWithThemes, eyebrow, 
               accessible
               accessibilityLabel={t('discover.place.illustrationA11y', { dish: bigPhoto.illustration })}
               testID="place-card-illustration">
-              <Text variant="caption" weight="semibold" tone="inverse" numberOfLines={1}>
+              <Text variant="caption" weight="semibold" style={{ color: colors.onInverseSurface }} numberOfLines={1}>
                 {t('discover.place.illustration')}
               </Text>
             </View>

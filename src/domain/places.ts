@@ -12,6 +12,7 @@
  * goûts du groupe (`rankPlaces`), équilibrer les envies de chacun (`balancedPicks`), proposer où manger
  * après une activité (`mealSuggestions`) et lire une réponse d'OpenStreetMap (`placesFromOverpass`).
  */
+import type { TopKind } from './tops';
 import { commonsFileOf, wikidataIdOf } from './placePhotos';
 import { addDays, utcToZonedParts, zonedWallTimeToUtc } from './dates';
 import type { InterestProfile } from './interests';
@@ -128,6 +129,8 @@ export interface Place extends GeoPoint {
   commonsFile?: string | null;
   /** Article Wikipédia (fr) d'où vient la description (CC BY-SA 4.0) : crédité sur la fiche du lieu. */
   wikipedia?: string | null;
+  /** Lieu venu des relevés des « tops » (destination hors catalogue) : son genre précis (« Cascade », « Lac »). */
+  topKind?: TopKind;
   /** Table à langer : seulement si OpenStreetMap l'écrit (`changing_table=yes`). Absent : on ne sait pas. */
   changingTable?: boolean;
   /** Chiens, d'après l'étiquette `dog` d'OpenStreetMap (acceptés, interdits, en laisse). Absent : on ne sait pas. */

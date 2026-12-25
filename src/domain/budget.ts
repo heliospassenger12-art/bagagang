@@ -268,14 +268,19 @@ export function applyBudget<T extends { place: Pick<Place, 'price' | 'kind'> }>(
 }
 
 /**
- * Paliers du curseur, en euros (convertis au taux indicatif) : de 10 en 10 jusqu'à 1 000 €, puis de
- * 50 en 50 jusqu'à 5 000 €, puis de 100 en 100 jusqu'à 30 000 €. Au-delà : « sans limite ».
+ * Paliers du curseur, en euros (convertis au taux indicatif). TOUTE l'échelle est visible d'emblée (un premier essai
+ * s'arrêtait à 1 000 € à l'écran : on croyait que c'était le maximum), donc des pas de plus en plus grands, pour garder
+ * de la finesse sur les petits budgets. Au-delà de 30 000 € : « sans limite ».
  */
 const SLIDER_TIERS_EUR = [
-  { step: 10, upTo: 1_000 },
-  { step: 50, upTo: 5_000 },
-  { step: 100, upTo: 30_000 },
+  { step: 50, upTo: 1_000 },
+  { step: 100, upTo: 3_000 },
+  { step: 200, upTo: 5_000 },
+  { step: 500, upTo: 10_000 },
+  { step: 2_000, upTo: 30_000 },
 ] as const;
+/** Montants écrits sous la barre, en euros. */
+const SLIDER_MARKS_EUR = [1_000, 3_000] as const;
 
 export interface BudgetScale {
   /**
@@ -285,8 +290,8 @@ export interface BudgetScale {
   values: number[];
   /** Nombre de crans (dernier indice de `values`). */
   steps: number;
-  /** Cran du haut du curseur au départ : 1 000 € (garder le doigt à droite fait monter plus haut). */
-  defaultWindow: number;
+  /** Crans dont le montant est écrit sous la barre (les deux bouts en plus). */
+  marks: number[];
 }
 
 /** Montant « rond » le plus proche : 1, 2, 5 × 10ⁿ. */
@@ -297,42 +302,30 @@ function roundNice(value: number): number {
 }
 
 /**
- * Échelle du curseur de budget, dans la devise du voyage : paliers de 10 €, 50 € puis 100 € (montants
- * ronds), jusqu'à 30 000 €, puis « sans limite ». Un budget déjà enregistré qui ne tombe pas sur un
- * cran devient un cran.
+ * Échelle du curseur de budget, dans la devise du voyage (montants ronds), jusqu'à 30 000 €, puis « sans limite ». Un
+ * budget déjà enregistré qui ne tombe pas sur un cran devient un cran.
  */
 export function budgetScale(currency: CurrencyCode, budget?: TripBudget | null): BudgetScale {
   const { rateToEUR, decimals } = getCurrency(currency);
   const factor = 10 ** decimals;
   const values: number[] = [0];
-  let defaultWindow = 0;
   for (const tier of SLIDER_TIERS_EUR) {
     const step = Math.max(1, roundNice(tier.step / rateToEUR));
     const upTo = Math.max(step, Math.round(tier.upTo / rateToEUR / step) * step);
     let major = (Math.floor(values[values.length - 1] / factor / step) + 1) * step;
     for (; major <= upTo; major += step) values.push(Math.round(major * factor));
-    if (tier.upTo === SLIDER_TIERS_EUR[0].upTo) defaultWindow = values.length - 1;
   }
-  const firstTierTop = values[defaultWindow];
   for (const stored of [budget?.minMinor, budget?.maxMinor]) {
     if (typeof stored === 'number' && stored > 0 && !values.includes(stored)) values.push(stored);
   }
   values.sort((a, b) => a - b);
-  defaultWindow = values.indexOf(firstTierTop);
   // Dernier cran : « sans limite ».
   values.push(values[values.length - 1] + 1);
-  return { values, steps: values.length - 1, defaultWindow };
+  const scale = { values, steps: values.length - 1, marks: [] };
+  return { ...scale, marks: SLIDER_MARKS_EUR.map((eur) => nearestStep((eur / rateToEUR) * factor, scale)) };
 }
 
-/**
- * Haut VISIBLE du curseur (son dernier cran affiché) : 1 000 € par défaut, ou assez pour montrer la
- * fourchette réglée. Tout au bout de l'échelle, c'est « sans limite ».
- */
-export function budgetWindow(scale: BudgetScale, range: { low: number; high: number }): number {
-  return Math.min(scale.steps, Math.max(scale.defaultWindow, range.high));
-}
-
-function nearestStep(minor: number, scale: BudgetScale): number {
+function nearestStep(minor: number, scale: Pick<BudgetScale, 'values'>): number {
   let best = 0;
   scale.values.forEach((value, index) => {
     if (Math.abs(value - minor) < Math.abs(scale.values[best] - minor)) best = index;

@@ -3,7 +3,7 @@
  * ce qu'un code-barres, le texte d'un PDF ou un nom de fichier nous apprend).
  * Testées dans ticketModel.test.ts.
  */
-import { parseBooking, ticketTypeOfBooking } from '@/domain/bookingImport';
+import { parseBooking, ticketTypeOfBooking, type BookingDate } from '@/domain/bookingImport';
 import type { PdfTextFailure } from '@/domain/pdfText';
 import { bcbpDate, guessTicketType, OUTING_TICKET_TYPES, parseBCBP, suggestTicketTitle, TRANSPORT_TICKET_TYPES } from '@/domain/tickets';
 import { toISODate } from '@/domain/dates';
@@ -82,6 +82,8 @@ export interface TicketDetection {
   day: ISODate | null;
   /** Heure écrite dans le document (« 08:14 », à l'heure du lieu), avec `day`. */
   time: string | null;
+  /** Plusieurs dates lues, sans savoir laquelle est la bonne : on demande. */
+  dateChoices?: BookingDate[];
   /** Instant complet (carte Wallet). */
   startsAt: ISODateTime | null;
   location: string;
@@ -165,6 +167,7 @@ export function detectFromImage(barcode: TicketBarcode | null, fileName: string,
       title: suggestTicketTitle(type ?? guess.type),
       day: read.startDate,
       time: read.startDate ? read.startTime : null,
+      ...(read.dateChoices ? { dateChoices: read.dateChoices } : {}),
       location: read.address,
       reference: read.reference,
       barcode,
@@ -206,6 +209,7 @@ export function detectFromPdf(fileName: string, read: PdfRead | null = null, tod
     typeGuessed: type ? false : base.typeGuessed,
     day: booking.startDate,
     time: booking.startDate ? booking.startTime : null,
+    ...(booking.dateChoices ? { dateChoices: booking.dateChoices } : {}),
     location: booking.address,
     reference: booking.reference,
   };

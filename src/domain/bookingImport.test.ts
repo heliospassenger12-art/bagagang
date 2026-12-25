@@ -365,3 +365,23 @@ Please arrive 10 minutes before`,
     expect(parseBooking('Vol Paris → Nairobi\nDépart 12 juin 2027\nPensez aux safaris', TODAY).kind).toBe('flight');
   });
 });
+
+describe('billet de spectacle : la date de l’événement, pas celle de l’achat', () => {
+  it('la date d’achat écrite comme telle est ignorée', () => {
+    const draft = parseBooking('Fnac Spectacles\nConcert Essai\nZénith, Strasbourg\nVendredi 14 mai 2027 à 20h00\nAcheté le 02/01/2027\nTotal payé : 59,00 €', TODAY);
+    expect(draft).toMatchObject({ kind: 'activity', startDate: '2027-05-14', startTime: '20:00', endDate: null });
+    expect(draft.dateChoices).toBeUndefined();
+  });
+
+  it('deux dates sans explication : la future avec une heure d’abord, et on demande', () => {
+    const draft = parseBooking('Concert Essai\n02/01/2027\nPlacement libre\n14/05/2027 20:00\nN° 000123', TODAY);
+    expect(draft).toMatchObject({ kind: 'activity', startDate: '2027-05-14', startTime: '20:00', endDate: null });
+    expect(draft.dateChoices).toEqual([{ date: '2027-01-02', time: null }, { date: '2027-05-14', time: '20:00' }]);
+  });
+
+  it('un festival de trois jours reste sur trois jours', () => {
+    const draft = parseBooking('Festival Essai\nDu 11 au 13 juin 2027\nPass 3 jours', TODAY);
+    expect(draft).toMatchObject({ kind: 'activity', startDate: '2027-06-11', endDate: '2027-06-13' });
+    expect(draft.dateChoices).toBeUndefined();
+  });
+});

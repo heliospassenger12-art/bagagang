@@ -47,6 +47,14 @@ export interface BookingDraft {
   reference: string;
   /** Excursion guidée seulement : `startTime` et `address` sont alors ceux du RENDEZ-VOUS, `endTime` le retour. */
   outing?: BookingOuting;
+  /** Plusieurs dates écrites et rien ne dit laquelle est la bonne : on les propose, la plus probable est déjà dans `startDate`. */
+  dateChoices?: BookingDate[];
+}
+
+/** Une date lue, avec l'heure écrite sur sa ligne. */
+export interface BookingDate {
+  date: ISODate;
+  time: string | null;
 }
 
 /** Ce qui est écrit sur une excursion, en plus du reste ; vide ou `null` quand le texte ne le dit pas. */
@@ -114,6 +122,10 @@ const PROVIDERS: readonly { name: string; pattern: RegExp; kind: BookingKind }[]
   { name: 'GetYourGuide', pattern: /\bgetyourguide\b/i, kind: 'activity' },
   { name: 'Tiqets', pattern: /\btiqets\b/i, kind: 'activity' },
   { name: 'Ticketmaster', pattern: /\bticketmaster\b/i, kind: 'activity' },
+  { name: 'Fnac Spectacles', pattern: /\bfnac\s?spectacles?\b/i, kind: 'activity' },
+  { name: 'See Tickets', pattern: /\bsee\s?tickets\b/i, kind: 'activity' },
+  { name: 'Billetweb', pattern: /\bbilletweb\b/i, kind: 'activity' },
+  { name: 'Weezevent', pattern: /\bweezevent\b/i, kind: 'activity' },
 ];
 
 const KIND_WORDS: readonly [BookingKind, RegExp][] = [
@@ -126,15 +138,23 @@ const KIND_WORDS: readonly [BookingKind, RegExp][] = [
   ['activity', /\b(billets? d['’]entr[ée]e|visite|mus[ée]e|museum|concert|festival|spectacle|th[ée][âa]tre|exposition|admission|guided tour)\b/i],
 ];
 
+/** Mots d'un billet de spectacle : ils passent avant « gare », « hôtel » ou « bus », souvent cités dans ses infos d'accès. */
+const SHOW_TICKET = /\b(concert|festival|spectacle|ouverture des portes|doors open|fosse|placement libre)\b/i;
+
 /** « Paris → Lyon », « Paris Orly > Barcelone » : le départ et l'arrivée sur une même ligne. */
 const ROUTE_LINE = /(\p{L}[^→>\n]*?)\s*(?:→|->|>|➔|➜)\s*(\p{L}[^→>\n]*)/u;
+
+/** Aller ET retour écrits : deux dates, un seul billet. */
+const ROUND_TRIP = /\b(retour|return|inbound)\b/i;
+
+const CHECK_IN = /\bcheck[- ]?(in|out)\b/i;
 
 function detectKind(text: string): { kind: BookingKind; provider: string } {
   const provider = PROVIDERS.find((entry) => entry.pattern.test(text));
   if (provider && provider.kind !== 'other') return { kind: provider.kind, provider: provider.name };
   // « Location de voiture » avant le reste : ses mots (« voiture 7 », « aéroport ») se lisent aussi sur un billet.
   const rental = /\b(location de voiture|car rental)\b/i.test(text);
-  const kind = rental ? 'car' : (KIND_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other');
+  const kind = rental ? 'car' : SHOW_TICKET.test(text) && !CHECK_IN.test(text) && !ROUTE_LINE.test(text) ? 'activity' : (KIND_WORDS.find(([, pattern]) => pattern.test(text))?.[0] ?? 'other');
   return { kind, provider: provider?.name ?? '' };
 }
 
@@ -160,7 +180,7 @@ const MONTH_NAMES = Object.keys(MONTHS).sort((a, b) => b.length - a.length).join
 
 /** Lignes où une date n'est PAS celle du séjour (date de réservation, d'annulation, de paiement…). */
 const IGNORED_LINE =
-  /(r[ée]serv[ée]e? le|booked on|date de (la )?r[ée]servation|booking date|[ée]mis le|issued|envoy[ée]|sent on|annul|cancel|rembours|refund|paiement|payment|pay[ée]|paid|factur|invoice|n[ée]e? le|date of birth|expire)/i;
+  /(r[ée]serv[ée]e? le|booked on|date de (la )?r[ée]servation|booking date|[ée]mis le|issued|envoy[ée]|sent on|annul|cancel|rembours|refund|paiement|payment|pay[ée]|paid|factur|invoice|n[ée]e? le|date of birth|expire|achat|achet[ée]|purchase|bought|\bcommand[ée]|\border(ed)?\b|transaction|imprim|printed|[ée]dit[ée] le|t[ée]l[ée]charg|download|cr[ée][ée]e? le)/i;
 
 interface FoundDate {
   date: ISODate;
@@ -267,6 +287,9 @@ function spanDays(from: ISODate, to: ISODate): number {
   return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
 
+/** Au-delà, ce n'est plus un choix mais un calendrier. */
+const MAX_DATE_CHOICES = 6;
+
 /** Date annoncée par un libellé (« Arrivée », « Départ »), avec son heure si elle est écrite. */
 interface LabelledDate {
   date: ISODate;
@@ -359,6 +382,25 @@ function detectDates(lines: readonly string[], today: ISODate, kind: BookingKind
   const startTime = s?.time ?? null;
   if (s && e && sameStay(s.date, e.date)) {
     return { startDate: s.date, endDate: e.date, startTime, endTime: e.time };
+  }
+
+  // Un spectacle, une visite, ou une réservation inconnue : plusieurs dates sans libellé. On n'en fait pas un séjour
+  // (la date d'achat passerait pour le premier jour) : la plus probable d'abord, et la personne choisit.
+  if (!s && kind !== 'lodging' && !(kind !== 'activity' && kind !== 'other' && lines.some((line) => ROUND_TRIP.test(line)))) {
+    const written = all.length ? all : lines.flatMap((line, index) => datesInLine(line, today).map((date) => ({ date, line: index })));
+    // « Du 12 au 14 juin » : une seule ligne, donc une seule réservation sur plusieurs jours.
+    const oneLine = new Set(written.map((entry) => entry.line)).size === 1;
+    const choices = written
+      .map(({ date, line }): BookingDate => ({ date, time: timeOnLine(lines[line]) ?? (/^\D{0,12}\d{1,2}\s*[:h]/i.test(lines[line + 1] ?? '') ? timeOnLine(lines[line + 1]) : null) }))
+      .sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : Number(y.time !== null) - Number(x.time !== null)))
+      .filter((entry, index, list) => index === 0 || list[index - 1].date !== entry.date);
+    if (!oneLine && choices.length > 1) {
+      // Un billet s'achète avant : une date à venir l'emporte, et une date avec son heure aussi.
+      const coming = choices.filter((entry) => entry.date > today);
+      const pool = coming.length ? coming : choices.slice(-1);
+      const best = pool.find((entry) => entry.time !== null) ?? pool[0];
+      return { startDate: best.date, endDate: null, startTime: best.time, endTime: null, dateChoices: choices.slice(0, MAX_DATE_CHOICES) };
+    }
   }
 
   // Sinon : la première date du séjour, et la plus lointaine qui reste dans un même séjour.
@@ -684,8 +726,10 @@ function asExcursion(draft: BookingDraft, lines: readonly string[], today: ISODa
   // Rentré après minuit (« 20:00 → 01:00 ») : le lendemain.
   const sameDay = found.returnTime && startDate ? (startTime && found.returnTime < startTime ? addDays(startDate, 1) : startDate) : null;
   const endDate = startDate && written && written >= startDate ? written : sameDay;
+  const { dateChoices, ...sure } = draft;
   return {
-    ...draft,
+    ...sure,
+    ...(found.meetingDate || !dateChoices ? {} : { dateChoices }),
     kind: 'excursion',
     startDate,
     startTime,

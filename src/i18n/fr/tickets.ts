@@ -16,10 +16,15 @@ export const tickets = {
     image: 'Image',
     pkpass: 'Carte Wallet',
   },
+  dates: {
+    which: 'Plusieurs dates trouvées. Laquelle est la bonne ?',
+  },
   list: {
     add: 'Ajouter un billet',
+    addReturn: 'Ajouter le billet retour',
+    addOther: 'Ajouter un autre billet',
     emptyTitle: 'Vos billets de transport',
-    emptyMessage: 'Avion, train, bateau, bus.',
+    emptyMessage: 'Aller et retour. Avion, train, bateau, bus.',
     papers: 'Papiers',
     others: 'Autres billets',
     othersHint: 'Concerts, musées, hôtels… Les prochains s’ajoutent depuis Programme.',

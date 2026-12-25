@@ -12,6 +12,15 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] « Avec vous » : régler 2 bébés, 1 chien, 1 chat, puis Nouvelle liste → « Valise de bébé » : les quantités doublent.
 - [ ] Envies : les thèmes sont rangés par catégories ; un voyage « Bivouac… » n'ouvre pas les mêmes qu'une ville.
 
+## Retours de la testeuse (25 décembre)
+- [ ] Fil : gang, billets, logement, envies, programme, valises. Billets : aller, puis « Ajouter le billet retour », ou « On y va par nos propres moyens ».
+- [ ] Logement importé sans adresse : l'étape est faite, et les envies s'ouvrent.
+- [ ] Calendriers d'un voyage en 2028 : ils s'ouvrent aux dates du voyage ; la fin, au lendemain ★.
+- [ ] Billet de concert avec deux dates : « Laquelle est la bonne ? ».
+- [ ] Plusieurs thèmes choisis : les idées alternent. « Continuer les idées » dans Envies.
+- [ ] Loupe des thèmes : « chien », « bière », « concert ».
+- [ ] Voyage en Laponie : son dessin, traîneau, rennes et aurores dans « Ça vous tente ? ».
+
 ## Améliorations du bilan (25 décembre)
 
 - [ ] Explorer : une seule rangée de boutons. « Goûts du groupe ⌄ » ouvre les thèmes, un choix referme la liste.
@@ -65,8 +74,8 @@ Cochez au fur et à mesure. ★ = seulement sur l'iPhone (impossible à vérifie
 - [ ] Ouvrir un papier rangé (aperçu plein écran ★).
 
 ## 3. Budget
-- [ ] Découvrir → Goûts → Budget : curseur 0 – 1 000 €.
-- [ ] Garder le doigt sur la poignée de droite, tout au bout : ça monte doucement jusqu'à 30 000 € (sensation du geste ★, petites vibrations ★).
+- [ ] Découvrir → Goûts → Budget : le curseur montre toute l'échelle, jusqu'à « sans limite ».
+- [ ] Glisser la poignée de droite : le montant suit le doigt ★.
 - [ ] « Effacer » remet à zéro ; un budget enregistré filtre les Activités trop chères.
 
 ## 4. Le reste, à refaire de temps en temps sur l'iPhone ★

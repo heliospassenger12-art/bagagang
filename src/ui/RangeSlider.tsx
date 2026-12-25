@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
 
+import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
 
 export interface RangeSliderProps {
@@ -20,23 +21,15 @@ export interface RangeSliderProps {
   /** Nom de chaque poignée pour VoiceOver (ex. « Minimum », « Maximum »). */
   lowLabel: string;
   highLabel: string;
-  /**
-   * Appelé encore et encore (doucement, puis un peu plus vite) tant que la poignée de droite est tenue
-   * tout au bout : l'écran peut alors agrandir le curseur (montrer des montants plus hauts).
-   */
-  onEdgeHold?: () => void;
-  /** Le doigt est levé. */
-  onRelease?: () => void;
+  /** Repères écrits sous la barre, à leur place (« 1 000 € ») : on voit d'un coup d'œil jusqu'où elle va. */
+  marks?: readonly { step: number; label: string }[];
   testID?: string;
 }
 
 /** Taille visible d'une poignée ; la zone de toucher fait 44 pt de haut. */
 const THUMB = 28;
 const TOUCH = 44;
-/** Montée quand on tient la poignée au bout : un cran toutes les 150 ms au début, jusqu'à 25 ms. */
-const HOLD_FIRST_MS = 150;
-const HOLD_FASTEST_MS = 25;
-
+const MARK = 72;
 type Handle = 'low' | 'high';
 
 /**
@@ -51,36 +44,17 @@ export function RangeSlider({
   describe,
   lowLabel,
   highLabel,
-  onEdgeHold,
-  onRelease,
+  marks,
   testID,
 }: RangeSliderProps) {
   const { colors } = useTheme();
   const [width, setWidth] = useState(0);
   const active = useRef<Handle>('high');
   // Valeurs à jour pour les gestes (le PanResponder est créé une seule fois).
-  const latest = useRef({ low, high, steps, width, onChange, onEdgeHold, onRelease });
+  const latest = useRef({ low, high, steps, width, onChange });
   useLayoutEffect(() => {
-    latest.current = { low, high, steps, width, onChange, onEdgeHold, onRelease };
+    latest.current = { low, high, steps, width, onChange };
   });
-
-  // Poignée de droite tenue au bout : on fait monter, lentement d'abord puis de plus en plus vite.
-  const hold = useRef<{ timer: ReturnType<typeof setTimeout> | null; since: number }>({ timer: null, since: 0 });
-  const stopHold = () => {
-    if (hold.current.timer) clearTimeout(hold.current.timer);
-    hold.current.timer = null;
-  };
-  const startHold = () => {
-    if (hold.current.timer || !latest.current.onEdgeHold) return;
-    hold.current.since = Date.now();
-    const tick = () => {
-      latest.current.onEdgeHold?.();
-      const elapsed = Date.now() - hold.current.since;
-      hold.current.timer = setTimeout(tick, Math.max(HOLD_FASTEST_MS, HOLD_FIRST_MS * 0.6 ** (elapsed / 1000)));
-    };
-    hold.current.timer = setTimeout(tick, HOLD_FIRST_MS * 2);
-  };
-  useEffect(() => stopHold, []);
 
   // Les refs ne sont lues que pendant un geste (jamais pendant l'affichage).
   const stepAt = (x: number) => {
@@ -89,9 +63,7 @@ export function RangeSlider({
     return Math.min(count, Math.max(0, Math.round(((x - THUMB / 2) / usableWidth) * count)));
   };
   const moveTo = (step: number) => {
-    const { low: l, high: h, steps: count, onChange: change } = latest.current;
-    if (active.current === 'high' && step >= count) startHold();
-    else stopHold();
+    const { low: l, high: h, onChange: change } = latest.current;
     const next = active.current === 'low' ? { low: Math.min(step, h), high: h } : { low: l, high: Math.max(step, l) };
     if (next.low !== l || next.high !== h) {
       haptics.selection();
@@ -113,10 +85,6 @@ export function RangeSlider({
       moveTo(step);
     },
     onUpdate: (event) => moveTo(stepAt(event.x)),
-    onFinalize: () => {
-      stopHold();
-      latest.current.onRelease?.();
-    },
   });
 
   const usable = Math.max(0, width - THUMB);
@@ -134,12 +102,11 @@ export function RangeSlider({
     onAccessibilityAction: (event: AccessibilityActionEvent) => {
       const delta = event.nativeEvent.actionName === 'increment' ? 1 : -1;
       if (handle === 'low') onChange(Math.min(high, Math.max(0, low + delta)), high);
-      else if (delta > 0 && high >= steps && onEdgeHold) onEdgeHold();
       else onChange(low, Math.max(low, Math.min(steps, high + delta)));
     },
   });
 
-  return (
+  const slider = (
     <GestureDetector gesture={pan}>
       <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)} style={styles.area} testID={testID}>
         <View style={[styles.rail, { backgroundColor: colors.border }]} />
@@ -165,11 +132,33 @@ export function RangeSlider({
       </View>
     </GestureDetector>
   );
+  if (!marks) return slider;
+  return (
+    <View>
+      {slider}
+      {/* Chaque montant est déjà dit par les poignées : inutile de le relire à VoiceOver. */}
+      <View style={styles.marks} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {width > 0
+          ? marks.map(({ step, label }) => {
+              const edge = step <= 0 ? 'left' : step >= steps ? 'right' : null;
+              const place = edge === 'left' ? { left: 0 } : edge === 'right' ? { right: 0 } : { left: xOf(step) + THUMB / 2 - MARK / 2, width: MARK };
+              return (
+                <Text key={step} variant="caption" tone="secondary" numberOfLines={1} align={edge ?? 'center'} style={[styles.mark, place]}>
+                  {label}
+                </Text>
+              );
+            })
+          : null}
+      </View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   area: { height: TOUCH, justifyContent: 'center' },
   rail: { position: 'absolute', left: THUMB / 2, right: THUMB / 2, height: 6, borderRadius: 3 },
+  marks: { height: 18 },
+  mark: { position: 'absolute', top: 0 },
   thumb: {
     position: 'absolute',
     top: (TOUCH - THUMB) / 2,

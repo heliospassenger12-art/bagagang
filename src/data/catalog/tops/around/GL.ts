@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["city","Q226","Nuuk","","GL",64.175,-51.7333,128,["Nuuk - capital of Greenland - panoramio.jpg","8b","patano","CC BY-SA 3.0",960,536],"fr:Nuuk",0],
+  ["nationalpark","Q309276","Parc national du Nord-Est du Groenland","","GL",77.0,-31.0,54,["Franz Josef Fjord, glacier.jpg","6a","Jerzy Strzelecki","CC BY-SA 3.0",960,616],"fr:Parc national du Nord-Est du Groenland",0],
+  ["island","Q826471","Kaffeklubben","parc national du Nord-Est du Groenland","GL",83.6617,-30.61,39,["Kaffeklubben island aerial photo.jpg","64","Not mentioned at the source","CC BY 2.0",960,412],"fr:Île Kaffeklubben",0],
+  ["mountain","Q825709","Gunnbjørn","","GL",68.9195,-29.8985,37,["GunnbjornFromAboveABC.jpg","26","Maxim Bouev","CC0",960,640],"fr:Gunnbjørn",0],
+  ["glacier","Q1542432","Inlandsis du Groenland","","GL",76.7,-41.2,37,["Greenland ice sheet AMSL thickness map-en.png","98","Eric Gaba ( Sting - fr:Sting )","CC BY-SA 3.0",960,1637],"fr:Inlandsis du Groenland",0],
+  ["unesco","Q828071","Fjord glacé d'Ilulissat","","DK:Groenland|GL",69.15,-49.55,36,["Ilulissat Icefjord.jpg","69","Quintin Soloviev","CC BY 4.0",960,686],"fr:Fjord glacé d'Ilulissat",0],
+  ["unesco","Q32904732","Kujataa","","DK|GL",61.1644,-45.5981,28,["Tunulliarfik-qassiarsuk.jpg","d0","Algkalv ( talk )","CC BY 3.0",960,494],"fr:Kujataa",0],
+  ["unesco","Q16324987","Aasivissuit–Nipisat","","DK:Groenland|GL",67.0639,-51.4332,21,["Maligiaq fjord in summer 2010 (2).JPG","18","Chmee2 / Valtameri","CC BY 3.0",960,514],"en:Aasivissuit – Nipisat: Inuit Hunting Ground between Ice and Sea",0],
+  ["glacier","Q770424","Jakobshavn Isbræ","","GL",69.1667,-49.9167,21,["Sermeqkujadtlek.jpg","fc","Michael_Haferkamp","CC BY-SA 3.0",500,312],"fr:Jakobshavn Isbræ",0],
+  ["sacred","Q1355805","Cathédrale de Nuuk","","GL",64.1797,-51.7442,20,["Annaassisitta-Oqaluffia-old-nuuk.jpg","d1","Algkalv ( talk )","CC BY-SA 3.0",960,540],"fr:Cathédrale de Nuuk",0],
+  ["ruins","Q1817250","Qilakitsoq","","GL",70.6086,-52.1819,20,["Qilakitsoq I-1.jpg","44","Choffa","Public domain",960,503],"fr:Qilakitsoq",0],
+  ["island","Q339295","Uunartoq Qeqertoq","","GL",71.4833,-21.85,20,["Uunartoq qeqertoq 2006.JPG","07","Johncollinsrudolf at English Wikipedia","CC BY 3.0",960,720],"fr:Uunartoq Qeqertoq",0],
+  ["island","Q766103","Île Shannon","parc national du Nord-Est du Groenland","GL",75.2167,-18.5,20,["FMIB 43844 Germania on the Northern Coast of Shannon.jpeg","41","Carl Koldewey","Public domain",960,566],"fr:Île Shannon",0],
+  ["museum","Q3117388","Musée national du Groenland","","GL",64.1772,-51.7462,18,["Greenland National Museum.jpg","ba","David Stanley","CC BY 2.0",960,720],"fr:Musée national du Groenland",0],
+  ["island","Q2325431","Saarloq","","GL",60.5376,-46.0269,17,["Saarloq 2.JPG","93","Sorneguer","CC BY-SA 3.0",960,639],"fr:Saarloq",0],
+  ["island","Q2299011","Île Ymer","parc national du Nord-Est du Groenland","GL",73.15,-24.3333,17,["Ymer Island - Landsat TM 230.jpg","bd","USGS/NASA Landsat Program; cropped by Szczureq","Public domain",960,587],"fr:Île Ymer",0],
+  ["ruins","Q2486782","Hvalsey","","GL",60.8282,-45.7815,16,["Hvalsey Church.jpg","97","Number 57 at English Wikipedia","CC0",960,720],"fr:Hvalsey",0],
+  ["sacred","Q1703519","Église de Hvalsey","","GL",60.8281,-45.7804,16,["Church of Hvalsey - Ella Groedem 54 - ilovegreenland.jpg","ac","Visit Greenland","CC BY 2.0",960,720],"fr:Église de Hvalsey",0],
+  ["ruins","Q141430349","Garðar","","GL",60.9871,-45.4229,14,["Vatnahverfi.jpg","19","jtstewart","CC BY-SA 2.0",500,335],"fr:Garðar",0],
+  ["mountain","Q2038090","Sermitsiaq","","GL",64.3,-51.5,14,["Sermitsiaq-aerial.jpg","25","Algkalv ( talk )","CC BY-SA 3.0",960,540],"fr:Sermitsiaq (montagne)",0],
+  ["museum","Q3305271","Musée d'art de Nuuk","","GL",64.1779,-51.7293,11,["Nuuk kunstmuseum.jpg","54","C.rosing.nuuk","CC BY-SA 4.0",960,540],"fr:Musée d'Art de Nuuk",0],
+  ["glacier","Q546312","Glacier Petermann","parc national du Nord-Est du Groenland","GL",80.75,-60.75,9,["Greenland tmo 2003186.jpg","b8","NASA image by Jesse Allen and Robert Simmon","Public domain",500,375],"fr:Glacier Petermann",0],
+  ["sacred","Q3056467","Église Hans Egede","","GL",64.1735,-51.7369,9,["Hans Egede Church (25831675992).jpg","6d","David Stanley from Nanaimo, Canada","CC BY 2.0",960,720],"fr:Église Hans Egede",0],
+  ["glacier","Q24842587","Glacier Hiawatha","","GL",78.8283,-67.0439,7,["Hiawatha Glacier.jpg","81","NASA","Public domain",960,637],"fr:Glacier Hiawatha",0],
+  ["sacred","Q38251739","Cathédrale de Garðar","","GL",60.9873,-45.4232,6,["Igaliku Ruinen.JPG","f4","Svickova","Public domain",960,720],"fr:Cathédrale de Garðar",0],
+  ["museum","Q7530814","Sisimiut Museum","","GL",66.9385,-53.6708,6,["Museum in Sisimiut.JPG","b9","Chmee2 / Valtameri","CC BY 3.0",960,640],"en:Sisimiut Museum",0],
+  ["glacier","Q3108287","Glacier Daugaard-Jensen","parc national du Nord-Est du Groenland","GL",71.7667,-29.25,5,["Greenland-daugaard-j-glacier hg.jpg","47","Hannes Grobe , AWI","CC BY-SA 2.5",960,596],"fr:Glacier Daugaard-Jensen",0],
+  ["ruins","Q3957914","Sermermiut","","GL",69.202,-51.126,5,["Sermermiut.JPG","de","Makemake 09:28, 28. Nov. 2006 (CET)","CC BY-SA 3.0",500,375],"fr:Sermermiut",0],
+  ["beach","Q4928425","Blosseville Coast","","GL",68.75,-26.4167,4,["Blosseville Coast.jpg","70","Qeqertaq","CC BY-SA 4.0",960,541],"en:Blosseville Coast",0],
+  ["canyon","Q14759900","Grand Canyon du Groenland","","GL",79.0,-46.0,21,0,"fr:Grand Canyon du Groenland",0],
+];

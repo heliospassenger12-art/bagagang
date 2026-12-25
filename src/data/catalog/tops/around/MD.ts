@@ -1,0 +1,37 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["city","Q132572","Tiraspol","","MD",46.85,29.6333,95,["Площадь Суворова после парада.jpg","0f","Донор","CC BY-SA 3.0",960,638],"fr:Tiraspol",0],
+  ["museum","Q12736098","Musée national d'histoire de Moldavie","","MD",47.0226,28.8281,12,["Museum of History (AP4L0086 1PS) (28922487610).jpg","28","Alexandru Panoiu from Bucharest, Romania","CC BY 2.0",960,720],"fr:Musée national d'Histoire de Moldavie",0],
+  ["sacred","Q4425965","Cathédrale de la Nativité de Tiraspol","Tiraspol","MD",46.8375,29.6144,9,["SoborTiraspol.jpg","73","Александр Соколов","CC BY 3.0",960,720],"fr:Cathédrale de la Nativité de Tiraspol",0],
+  ["garden","Q1970380","Jardin botanique de Chișinău","","MD",46.9758,28.8833,7,["Gradina botanica Chisinau (02).jpg","b3","Alex Prodan md","CC BY-SA 4.0",960,642],"fr:Jardin botanique de Chișinău",0],
+  ["cave","Q4193722","Grotte Émile Racovitsa","","MD:Briceni",48.277,26.6369,9,["Peștera Zolushka (Emil Racoviță) (2).jpg","9f","club \"Abis\" Chisinau","CC BY-SA 4.0",960,686],"fr:Grotte Émile Racovitsa",0],
+  ["cave","Q24258444","Cave of surprises","","MD:Criuleni",47.2323,29.1545,2,["Pestera surprizelor camera 01.jpg","3c","Crissty90","CC BY-SA 4.0",960,720],"",0],
+  ["sacred","Q8273147","Monastère de Japca","Japca","MD:Florești",47.9881,28.7117,11,0,"fr:Monastère de Japca",0],
+  ["lake","Q2635906","Lac Cahul","","MD:Gagaouzie|UA:Oblast d'Odessa",45.3714,28.3968,12,["Lake Kahul 04.jpg","af","Yuriy Kvach","CC BY-SA 4.0",960,720],"fr:Lac Kahoul",0],
+  ["canyon","Q20430862","Butești Gorge","","MD:Glodeni",47.7967,27.3361,2,["Cheile Buteşti - 05.jpg","20","Denis Polovnicov","CC BY-SA 4.0",960,638],"",0],
+  ["city","Q192176","Bender","","MD:Municipalité de Bender",46.8333,29.4833,62,["Bender Fortress. Northern side 02.JPG","90","Ivo Kruusamägi","CC BY-SA 3.0",960,720],"fr:Bender-Tighina",0],
+  ["city","Q37801","Bălți","","MD:Municipalité de Bălți",47.7617,27.9289,91,["Piața Independenței din Bălți 3.JPG","24","Avereanu","CC BY-SA 3.0",960,669],"fr:Bălți",0],
+  ["theatre","Q2912265","Bălți National Theatre Vasile Alecsandri","Bălți","MD:Municipalité de Bălți",47.7603,27.9254,4,["Национальный театр Василе Александри.jpg","86","RaySys","CC BY-SA 3.0",960,720],"en:Vasile Alecsandri National Theatre (Bălți)",0],
+  ["city","Q21197","Chișinău","","MD:Municipalité de Chișinău",47.0228,28.8353,167,["Arch of Triumph, Chisinau, Republic of Moldova (51160304626 cropped).jpg","52","Photobank MD from Chisinau, Moldova","CC0",960,565],"fr:Chișinău",0],
+  ["sacred","Q5813126","Cathédrale de la Nativité de Chișinău","Chișinău","MD:Municipalité de Chișinău",47.0261,28.8345,19,["Ansamblul Catedralei „Nașterea Domnului” 8.jpg","99","Pelin Oleg","CC BY-SA 4.0",960,719],"fr:Cathédrale de la Nativité de Chișinău",0],
+  ["sacred","Q12723696","Cathédrale de la Divine Providence","Chișinău","MD:Municipalité de Chișinău",47.0291,28.8291,12,["Cathedral of Divine Providence, Chişinău.jpg","ba","Warren's Moldovan","CC BY-SA 4.0",500,403],"fr:Cathédrale de la Divine-Providence de Chişinău",0],
+  ["museum","Q2501338","Chișinău Water Tower","Chișinău","MD:Municipalité de Chișinău",47.0193,28.8222,12,["Moldova-chisineu-city-museum.jpg","2a","andrez1","CC BY-SA 3.0",960,1928],"en:Chișinău Water Tower",0],
+  ["museum","Q6974468","Musée national d’art de Moldavie","","MD:Municipalité de Chișinău",47.0283,28.8256,12,["Hertza House in Chisinau, Moldova (48160397397).jpg","e0","Photobank MD from Chisinau, Moldova","CC0",960,608],"fr:Musée national d'Art de Moldavie",0],
+  ["sacred","Q19315589","Ciuflea","Chișinău","MD:Municipalité de Chișinău",47.0127,28.8467,9,["Monasterio de Ciuflea, Chisináu, Moldavia, 2023-11-03, DD 02.jpg","09","Diego Delso","CC BY-SA 4.0",960,640],"fr:Ciuflea",0],
+  ["castle","Q12724238","Palais présidentiel","Chișinău","MD:Municipalité de Chișinău",47.0284,28.8281,9,["Palacio presidencial, Chisináu, Moldavia, 2023-11-03, DD 43.jpg","ad","Diego Delso","CC BY-SA 4.0",960,1440],"fr:Palais présidentiel (Chișinău)",0],
+  ["museum","Q1968696","Musée national d'ethnographie et d'histoire naturelle","","MD:Municipalité de Chișinău",47.0234,28.8201,8,["Museo nacional de etnografía e historia natural, Chisináu, Moldavia, 2023-11-03, DD 57.jpg","03","Diego Delso","CC BY-SA 4.0",960,591],"fr:Musée national d'ethnographie et d'histoire naturelle",0],
+  ["garden","Q7367970","Parc de la vallée des Roses","","MD:Municipalité de Chișinău",47.0042,28.8522,8,["RoseValley2 Chisinau.JPG","26","User:Serhio","Public domain",960,720],"en:Rose Valley, Chișinău",0],
+  ["sacred","Q2091959","St. Teodora de la Sihla Church","Chișinău","MD:Municipalité de Chișinău",47.0209,28.8304,8,["Kišiněv, chrám sv. Teodory ze Sihly (2019-03-16; 01).jpg","f0","Harold","CC BY-SA 4.0",960,704],"en:St. Teodora de la Sihla Church",0],
+  ["sacred","Q20440432","Wooden church of Hirișeni","Chișinău","MD:Municipalité de Chișinău",46.9725,28.8738,8,["MD.C.Chișinău - Biserica de lemn din Hirișeni (1) - jul 2015.jpg","ad","Gikü","CC0",960,640],"en:Wooden church of Hirișeni",0],
+  ["park","Q4222665","Chișinău Zoo","Chișinău","MD:Municipalité de Chișinău",46.9743,28.8671,6,["Chișinău Zoo June 2016 001.jpg","eb","Mariancik94","CC BY-SA 4.0",960,638],"de:Zoo Chișinău",0],
+  ["museum","Q20430109","Memorial house of Aleksandr Pushkin, Chișinău","","MD:Municipalité de Chișinău",47.0318,28.8367,6,["Stejar puskin IMG 8804.jpg","a9","Criss90kf","CC BY-SA 4.0",960,640],"en:House-Museum of Alexander Pushkin",0],
+  ["theatre","Q118154306","Théâtre national Mihai Eminescu","Chișinău","MD:Municipalité de Chișinău",47.0215,28.836,6,["Theatre M. Eminescu.jpg","4c","Dream ups","CC BY-SA 4.0",960,842],"fr:Théâtre national Mihai Eminescu (Chișinău)",0],
+  ["sacred","Q1465488","Monastère de Hâncu","Bursuc","MD:Nisporeni",47.0791,28.3218,9,["Hancu Monastery.jpg","61","David Stanley","CC BY 2.0",960,720],"fr:Monastère de Hâncu",0],
+  ["ruins","Q2382751","Old Orhei","","MD:Raion d'Orhei",47.3014,28.9725,12,["Orhei Vechi 08.JPG","af","Julian Nyča","CC BY-SA 4.0",960,639],"en:Old Orhei",0],
+  ["sacred","Q675184","Monastère de Saharna","Saharna","MD:Rezina",47.695,28.9656,9,["Biserica mănăstirii Saharna.jpg","d0","Andrei Szocs","CC BY-SA 4.0",960,720],"fr:Monastère de Saharna",0],
+  ["sacred","Q1692322","Căpriana monastery","Căpriana","MD:Strășeni",47.1166,28.5106,14,["Monasterio de Căpriana, Căpriana, Moldavia, 2023-11-02, DD 38.jpg","51","Diego Delso","CC BY-SA 4.0",960,865],"en:Căpriana monastery",0],
+  ["lake","Q2651567","Cuciurgan Reservoir","","MD:Transnistrie|UA:Oblast d'Odessa",46.6,29.9667,9,["Kuchurgany reservoir1.jpg","c1","Yuriy Kvach","CC BY-SA 3.0",960,720],"en:Kuchurhan Reservoir",0],
+];

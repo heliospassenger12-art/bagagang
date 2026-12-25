@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { emptyOuting, type BookingDraft, type BookingKind } from '@/domain/bookingImport';
-import { deviceTimeZone, formatDateRange, formatDateTime, formatDayShort, parseISODate, toISODate } from '@/domain/dates';
+import { addDays, deviceTimeZone, formatDateRange, formatDateTime, formatDayShort, parseISODate, toISODate } from '@/domain/dates';
 import { splitBring } from '@/domain/excursion';
 import type { CurrencyCode } from '@/domain/types';
+import { DateChoices } from '@/features/tickets/DateChoices';
 import { t, tn } from '@/i18n';
 import { Card, Chip, DateField, Icon, IconButton, PressableScale, Text, TextField, a11yState, useTheme, type IconName } from '@/ui';
 
@@ -106,6 +107,15 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
         <Icon name={open ? 'chevron-up' : 'chevron-down'} size={18} tone="secondary" />
       </PressableScale>
 
+      {booking.dateChoices ? (
+        <DateChoices
+          choices={booking.dateChoices}
+          selected={booking.startDate}
+          onChoose={({ date, time }) =>
+            edit({ startDate: date, startTime: time, ...(booking.kind === 'lodging' ? { endDate: booking.endDate && booking.endDate > date ? booking.endDate : addDays(date, 1) } : { endDate: null, endTime: null }) })
+          }
+        />
+      ) : null}
       {open ? (
         <View style={{ gap: spacing.md, paddingTop: spacing.md }}>
           <View style={[styles.row, styles.wrap, { gap: spacing.sm }]}>
@@ -125,7 +135,13 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
               value={booking.startDate ? parseISODate(booking.startDate) : null}
               onChange={(date) => {
                 const startDate = toISODate(date);
-                edit({ startDate, ...(booking.endDate && booking.endDate < startDate ? { endDate: null, endTime: null } : {}) });
+                const late = !booking.endDate || booking.endDate <= startDate;
+                // Une nuit au moins : la fin d'un logement suit l'arrivée, le lendemain.
+                edit({
+                  startDate,
+                  dateChoices: undefined,
+                  ...(late && booking.kind === 'lodging' ? { endDate: addDays(startDate, 1) } : booking.endDate && booking.endDate < startDate ? { endDate: null, endTime: null } : {}),
+                });
               }}
               style={styles.flex}
               short
@@ -134,6 +150,7 @@ export function ImportItemCard({ item, tripCurrency, onChange, onRemove }: Impor
             <DateField
               label={t('trip.import.end')}
               value={booking.endDate ? parseISODate(booking.endDate) : null}
+              openAt={booking.startDate ? parseISODate(booking.kind === 'lodging' ? addDays(booking.startDate, 1) : booking.startDate) : null}
               onChange={(date) => edit({ endDate: toISODate(date) })}
               minimumDate={booking.startDate ? parseISODate(booking.startDate) : undefined}
               style={styles.flex}

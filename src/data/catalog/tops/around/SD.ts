@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["lake","Q182796","Lac Nasser","","EG:Assouan|SD",22.5,31.86,55,["Abu Simbel, Nefertari Temple, Lake Nasser, Egypt, Oct 2004.jpg","04","Przemyslaw \" Blueshade \" Idzkiewicz","CC BY-SA 2.0",960,588],"fr:Lac Nasser",0],
+  ["ruins","Q584387","Faras","Soudan","EG|SD",22.2,31.46,19,["Excavations at Faras 056.jpg","ec","Tadeusz Biniewski","CC BY-SA 3.0 pl",960,958],"fr:Faras (Soudan)",0],
+  ["nationalpark","Q1226290","Parc national du Dinder","","SD",12.0,35.2333,18,["نهر الدندر من الطائرة.JPG","1e","محسن الفكي","CC BY-SA 3.0",500,375],"fr:Parc national du Dinder",0],
+  ["ruins","Q286426","Musawwarat es-Sofra","","SD",16.4158,33.3236,14,["Musawwarat.jpg","04","erdbeernaut","CC BY-SA 2.0",960,679],"fr:Musawwarat es-Sofra",0],
+  ["ruins","Q1457914","Temple d'Amon","Nubie","SD",20.4333,30.3333,13,["Soleb1.jpg","28","Clemens Schmillen","CC BY-SA 4.0",960,656],"fr:Soleb",0],
+  ["lake","Q1412494","Lac Ptolémée","","SD",19.5,26.0,11,["Journal.pone.0076514.g004.png","54","Juan C. Larrasoaña, Andrew P. Roberts, Eelco J. Rohling","CC BY 4.0",960,912],"fr:Lac Ptolémée",0],
+  ["sacred","Q1227931","Cathédrale de Faras","Faras","SD",22.1817,31.4969,9,["MNW-Faras Gallery model of the cathedral.jpg","53","Zbigniew Doliński (model) and Piotr Ligier (photo)","CC BY-SA 3.0 pl",960,761],"fr:Cathédrale de Faras",0],
+  ["ruins","Q20170884","Jebel Dosha","","SD",20.5,30.3,9,["JebelDosha1.jpg","4d","Clemens Schmillen","CC BY-SA 4.0",960,640],"fr:Djebel Dosha",0],
+  ["ruins","Q926195","Kouma","Soudan","SD",21.4667,30.9667,9,["Semna-kouma.jpg","3c","MONNIER Franck","Public domain",960,1034],"fr:Forteresse de Kouma",0],
+  ["nationalpark","Q2975328","Parc national de Radom","","SD",9.3667,24.1167,13,0,"fr:Parc national de Radom",0],
+  ["museum","Q57980405","Kerma Museum","Nubie","SD",19.6008,30.4119,6,0,"en:Kerma Museum",0],
+  ["unesco","Q65937857","Parc national marin de Sanganeb et Parc national marin de la baie de Dungonab – île de Mukkawar","","SD",19.7361,37.4431,4,0,"it:Parco nazionale marino di Sanganeb e Parco nazionale marino della baia di Dungonab - isola di Mukkawar",0],
+  ["ruins","Q55640121","Jebel Moya","","SD:Al Jazirah",13.5,33.3333,6,0,"en:Jebel Moya",0],
+  ["city","Q1963","Khartoum","","SD:Khartoum",15.6031,32.5265,160,["Elmek Nimir Bridge.jpg","df","Arwa51o","CC BY-SA 4.0",960,640],"fr:Khartoum",0],
+  ["city","Q180921","Omdourman","","SD:Khartoum",15.6835,32.4629,65,["Omdurman Market.JPG","f6","عاصم الرشيد التوم","CC BY-SA 3.0",960,540],"fr:Omdourman",0],
+  ["museum","Q643453","Musée national du Soudan","Khartoum","SD:Khartoum",15.606,32.508,17,["Statue, claimed to depict Natakamani found in Tabo on the isle of Argo.jpg","4a","Steve Evans from Bangalore, India","CC BY 2.0",500,755],"fr:Musée national du Soudan",0],
+  ["museum","Q16878222","Khalifa House Museum","Omdourman","SD:Khartoum",15.383,32.29,10,["KhalifaHouseMuseum1.jpg","c0","Clemens Schmillen","CC BY-SA 4.0",960,640],"en:Khalifa House Museum",0],
+  ["sacred","Q4022362","Al-Nilin Mosque","Omdourman","SD:Khartoum",15.6176,32.4877,9,["Masjed Alnileen.JPG","64","Asim","CC BY-SA 4.0",960,510],"en:Al-Nilin Mosque",0],
+  ["sacred","Q1411286","Cathédrale Saint-Matthieu de Khartoum","Khartoum","SD:Khartoum",15.6105,32.5339,8,["St. Matthew's Catholic Cathedral (Khartoum) 001.jpg","df","Petr Adam Dohnálek","CC BY-SA 3.0 cz",960,1280],"fr:Cathédrale Saint-Matthieu de Khartoum",0],
+  ["castle","Q1267370","Presidential Palace in Khartoum","Khartoum","SD:Khartoum",15.61,32.5272,5,["Presidential Palace in Khartoum, Sudan.jpg","11","Andrew H. C.","CC0",960,399],"en:Republican Palace, Khartoum",0],
+  ["ruins","Q5780","Méroé","","SD:Nil",16.9351,33.7507,60,["Sudan Meroe Pyramids 2001.JPG","53","Photographer: B N Chagny","CC BY-SA 1.0",500,341],"fr:Méroé",0],
+  ["ruins","Q1760360","Naqa","","SD:Nil",16.2694,33.275,13,["Sudan tempels of naqa 1.jpg","7c","photo by: C Roner","CC BY-SA 1.0",500,334],"fr:Naqa",0],
+  ["mountain","Q499019","Gebel Barkal","","SD:État du Nord",18.5368,31.8276,43,["Gebel Barkal.jpg","4e","LassiHU","CC BY-SA 4.0",960,720],"fr:Gebel Barkal",0],
+  ["ruins","Q743282","Napata","","SD:État du Nord",18.5333,31.8167,43,["Amun in Barkal.jpg","a2","LassiHU","CC BY-SA 4.0",960,958],"fr:Napata",0],
+  ["ruins","Q1002656","Bouhen","","SD:État du Nord",21.9167,31.2833,25,["Buhen3.jpg","b3","Franck Monnier ( Bakha )","CC BY 2.5",960,711],"fr:Bouhen",0],
+  ["ruins","Q1107569","Kerma","","SD:État du Nord",19.6008,30.4097,23,["Kerma city.JPG","33","Lassi","CC BY-SA 4.0",960,720],"fr:Kerma",0],
+  ["ruins","Q2119834","El-Kourrou","","SD:État du Nord",18.4092,31.771,22,["Al-Kurru,main pyramid.jpg","50","Bertramz","CC BY 3.0",960,643],"fr:El-Kourrou",0],
+  ["ruins","Q2119839","Nouri","Napata","SD:État du Nord",18.5667,31.9167,21,["Pyramids of Nuri.jpg","a2","Vit Hassan","CC BY-SA 2.0",500,371],"fr:Nouri",0],
+  ["mountain","Q1441442","Jebel Uweinat","","EG:La Nouvelle-Vallée|LY:Al-Koufrah|SD:État du Nord",21.9194,24.9222,17,["Africa Mt Uwaynat-20080330.jpg","23","NASA","Public domain",960,636],"fr:Djebel Uweinat",0],
+  ["island","Q1380487","Île de Saï","","SD:État du Nord",20.7083,30.325,10,["Ottoman fort, Sai Island, Sudan (24846849815).jpg","3d","Valerian Guillot from Cambridge, United Kingdom","CC BY 2.0",960,640],"fr:Île de Saï",0],
+];

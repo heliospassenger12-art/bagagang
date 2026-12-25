@@ -1,0 +1,37 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["island","Q25277","Hispaniola","","DO|HT",19.0,-71.0,111,["ISS-20 Caribbean island of Hispaniola from the ISS.jpg","b0","NASA/Expedition 20 crew","Public domain",960,639],"fr:Hispaniola",0],
+  ["museum","Q668772","Alcázar de Colón","","DO",18.4775,-69.8828,18,["Santo Domingo - Alcazar de Colon 02.JPG","8f","Martin Falbisoner","CC BY-SA 4.0",960,617],"en:Alcázar de Colón",0],
+  ["lake","Q2722327","Étang Saumâtre","","DO|HT",18.5975,-72.0147,18,["07-05-11HaitiÉtang Saumâtre.jpg","63","Tim Ross","Public domain",960,504],"fr:Étang Saumâtre",0],
+  ["nationalpark","Q6904743","Parc national Monte Cristi","","DO",19.777,-71.7023,7,["Unnamed Road, Dominican Republic - panoramio (9).jpg","5d","Joel Diplan","CC BY 3.0",960,720],"en:Monte Cristi National Park",0],
+  ["beach","Q23775715","Playa Dorada","","DO",19.7686,-70.6386,1,["Playa Dorada, Provincia Puerto Plata - panoramio.jpg","b6","Juan Espaillat","CC BY 3.0",960,720],"es:Playa Dorada (Puerto Plata)",0],
+  ["beach","Q23763428","Playa Rincón","","DO",19.2883,-69.2483,1,["Playa Rincón December 2020 2.jpg","ba","Danu Widjajanto","CC BY-SA 4.0",960,640],"es:Playa Rincón",0],
+  ["park","Q5657019","Acuario Nacional (República Dominicana)","","DO",18.4687,-69.8502,1,0,"es:Acuario Nacional (República Dominicana)",0],
+  ["cave","Q23778356","Cueva de Berna","","DO",18.3742,-68.62,1,0,"de:Cueva de Berna",0],
+  ["beach","Q136026980","Playa Bayahíbe","","DO",18.373,-68.8426,1,0,"es:Playa Bayahíbe",0],
+  ["city","Q34820","Saint-Domingue","","DO:Distrito Nacional",18.4625,-69.9361,131,["Santo Domingo (Dominican Republic) taken atop Novocentro tower viewing the city to the southwest 2010.jpg","9d","Jjc09","Public domain",960,720],"fr:Saint-Domingue (ville)",0],
+  ["unesco","Q2470834","Ville coloniale de Saint-Domingue","Saint-Domingue","DO:Distrito Nacional",18.473,-69.883,19,["Aerial view Ciudad Colonial Santo Domingo 09 2019 0067.jpg","35","Mariordo (Mario Durán & German Valverde)","CC BY-SA 4.0",960,640],"fr:Ville coloniale de Saint-Domingue",0],
+  ["sacred","Q4868419","Cathédrale Notre-Dame-de-l'Incarnation de Saint-Domingue","Saint-Domingue","DO:Distrito Nacional",18.473,-69.8839,15,["Dominikanische Republik Santo Domingo Basilica Catedral Menor de Santa Maria 02.jpg","25","Georg Karl Ell","CC BY-SA 4.0",960,540],"fr:Cathédrale Notre-Dame-de-l'Incarnation de Saint-Domingue",0],
+  ["sacred","Q3844709","Temple mormon de Saint-Domingue","Saint-Domingue","DO:Distrito Nacional",18.4666,-69.9171,6,["Santo Domingo Dominican Republic Temple, street entrance.jpg","83","Manuelborrell","CC BY-SA 3.0",960,801],"fr:Temple mormon de Saint-Domingue",0],
+  ["cave","Q6683320","Los Tres Ojos National Park","Saint-Domingue","DO:Distrito Nacional",18.4814,-69.8436,4,["LosTresOjos.JPG","a7","Swatigsood","Public domain",960,638],"en:Los Tres Ojos National Park",0],
+  ["garden","Q5304337","Dr. Rafael Ma. Moscoso National Botanical Garden","Saint-Domingue","DO:Distrito Nacional",18.4906,-69.9586,3,["Coccothrinax argentea.jpg","d1","Scott Zona","CC BY 2.0",960,1280],"en:Dr. Rafael Ma. Moscoso National Botanical Garden",0],
+  ["nationalpark","Q6062999","José Armando Bermúdez National Park","","DO:Elías Piña",19.2883,-71.4628,5,["Foggy scenic view of Dominican Mountains, Cordillera Central.jpg","9d","siri bl","CC BY 2.0",960,643],"en:José Armando Bermúdez National Park",0],
+  ["nationalpark","Q42090","Parc national Los Haitises","","DO:Hato Mayor|DO:Samaná",19.0258,-69.63,11,["Los Haitises Park.jpeg","0f","Anton Bielousov","CC BY-SA 3.0",960,640],"fr:Parc national Los Haitises",0],
+  ["lake","Q1464758","Lac Enriquillo","","DO:Independencia",18.4856,-71.6153,30,["Lago Enriquillo.jpg","6c","Juan Alberto Silver","CC BY-SA 4.0",960,720],"fr:Lac Enriquillo",0],
+  ["island","Q1339113","Île Saona","","DO:La Altagracia",18.1556,-68.6994,29,["Saona-playa.JPG","eb","Mihai mad","CC BY-SA 3.0",960,720],"fr:Île Saona",0],
+  ["sacred","Q4868422","Basilique Notre-Dame-de-la-Altagracia","Higüey","DO:La Altagracia",18.6161,-68.7169,9,["BasílicaHigüey.jpg","e3","Celiovmota","CC BY-SA 3.0",960,968],"fr:Basilique-cathédrale Notre-Dame-de-la-Altagracia d'Higüey",0],
+  ["nationalpark","Q585251","Cotubanamá National Park","","DO:La Altagracia",18.2283,-68.683,6,["Isla Saona III.jpg","c6","Melodygar","CC BY-SA 4.0",960,576],"en:Cotubanamá National Park",0],
+  ["beach","Q24663964","Macao playa turística","","DO:La Altagracia",18.7739,-68.5371,2,["Playa Macao Dominican Republic.jpg","7c","https://www.flickr.com/photos/bogdix/","CC BY 2.0",960,709],"en:Macao Beach",0],
+  ["beach","Q125131988","Bavaro Beach","Higüey","DO:La Altagracia",18.6684,-68.3985,1,["Bavaro Beach 045.jpg","ca","Hans Buch","Public domain",960,720],"es:Playa Bávaro",0],
+  ["beach","Q141368562","Playa Juanillo","cap cana","DO:La Altagracia",18.497,-68.3894,1,0,"es:Playa Juanillo",0],
+  ["island","Q477915","Île Catalina","","DO:La Romana",18.36,-69.0047,15,["Dominicana-Isla Catalina2.jpg","e9","Original uploader was Niedźwiadek78 (Michał Sulczyński) at…","CC BY-SA 3.0",960,640],"fr:Île Catalina",0],
+  ["nationalpark","Q9055961","Jaragua National Park","","DO:Pedernales",17.7892,-71.499,10,["CaribFlamingosLOviedo2.jpg","dd","Tim Ross","Public domain",960,409],"en:Jaragua National Park",0],
+  ["island","Q34765","Île Beata","","DO:Pedernales",17.5783,-71.5117,20,0,"fr:Île Beata",0],
+  ["museum","Q5472510","Fortaleza San Felipe","Puerto Plata","DO:Puerto Plata",19.8039,-70.6958,6,["Форт Сан-Фелипе.jpg","80","Akonev66","CC BY-SA 4.0",960,636],"en:Fortaleza San Felipe",0],
+  ["beach","Q1321816","Encuentro Beach, Dominican Republic","Cabarete","DO:Puerto Plata",19.7831,-70.4514,2,["Encuentro Eingangsschild.jpg","1b","Christoph S.","CC BY-SA 3.0",960,638],"en:Encuentro Beach",0],
+  ["mountain","Q783742","Pico Duarte","","DO:San Juan|DO:Santiago",19.0331,-71.0053,24,["Pico Duarte.jpg","92","Adrian Michael","CC BY-SA 3.0",960,664],"fr:Pico Duarte",0],
+  ["cave","Q6062972","Park nacional cueva de las maravillas","","DO:San Pedro de Macorís",18.4528,-69.1591,6,["Cuevas de las Maravillas.jpg","ae","Danu Widjajanto","CC BY-SA 4.0",960,720],"en:Cueva de las Maravillas National Park",0],
+];

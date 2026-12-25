@@ -6,7 +6,7 @@ import type { ID, Trip, TripType } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { t } from '@/i18n';
 import { updateTrip } from '@/services/trips';
-import { ActionSheet, Button, COVER_BY_TRIP_TYPE, Text, useTheme, useToast, type IconName } from '@/ui';
+import { ActionSheet, Button, COVER_BY_TRIP_TYPE, IconButton, Text, useTheme, useToast, type IconName } from '@/ui';
 
 const CHOICES: readonly { type: TripType; icon: IconName }[] = [
   { type: 'city', icon: 'business-outline' },
@@ -23,7 +23,7 @@ const CHOICES: readonly { type: TripType; icon: IconName }[] = [
  * questions, pas plus) : « Changer » le règle ici, en un toucher. C'est le TYPE du voyage, celui de « Modifier le
  * voyage » : la valise suit aussi. L'illustration ne change que si c'était celle du type.
  */
-export function TripStyleTitle({ trip, meId }: { trip: Trip; meId: ID }) {
+export function TripStyleTitle({ trip, meId, searching, onToggleSearch }: { trip: Trip; meId: ID; searching: boolean; onToggleSearch: () => void }) {
   const { spacing } = useTheme();
   const toast = useToast();
   const [open, setOpen] = useState(false);
@@ -39,7 +39,8 @@ export function TripStyleTitle({ trip, meId }: { trip: Trip; meId: ID }) {
       <Text variant="title2" accessibilityRole="header" style={styles.flex} testID="interests-style">
         {t(`discover.tripStyles.${tripStyle(trip)}`)}
       </Text>
-      <Button title={t('discover.tripStyles.change')} variant="ghost" size="sm" icon="swap-horizontal-outline" onPress={() => setOpen(true)} accessibilityLabel={t('discover.tripStyles.changeA11y')} testID="interests-style-change" />
+      <Button title={t('discover.tripStyles.change')} variant="ghost" size="sm" onPress={() => setOpen(true)} accessibilityLabel={t('discover.tripStyles.changeA11y')} testID="interests-style-change" />
+      <IconButton icon={searching ? 'close' : 'search'} onPress={onToggleSearch} accessibilityLabel={t(searching ? 'discover.themeSearch.close' : 'discover.themeSearch.open')} testID="theme-search-toggle" />
       <ActionSheet
         visible={open}
         onClose={() => setOpen(false)}

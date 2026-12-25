@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { searchThemes } from '@/domain/themeSearch';
 import { themeLayout, type EventTaste, type ThemeGroupKey, type Nearby, type ThemeSection, type TripStyle } from '@/domain/themeGroups';
 import type { InterestTheme } from '@/domain/types';
 import { t, tn } from '@/i18n';
@@ -44,6 +45,8 @@ export interface ThemePickerProps {
   style?: TripStyle;
   /** Ce qu'il y a vraiment autour du séjour (`null` : pas encore su). */
   nearby?: Nearby | null;
+  /** Mot tapé dans la loupe : les thèmes trouvés remplacent les catégories. */
+  query?: string;
   testID?: string;
 }
 
@@ -51,7 +54,7 @@ export interface ThemePickerProps {
  * Thèmes rangés par catégories à déplier. Fermée, une catégorie dit ce qu'on y a choisi (ou ce qu'on y trouve).
  * Ce qui va avec le voyage est ouvert ; si l'on a déjà choisi, tout est fermé : on relit d'un coup d'œil.
  */
-export function ThemePicker({ themes, onToggle, events, style = 'any', nearby = null, testID = 'theme-picker' }: ThemePickerProps) {
+export function ThemePicker({ themes, onToggle, events, style = 'any', nearby = null, query = '', testID = 'theme-picker' }: ThemePickerProps) {
   const { spacing } = useTheme();
   const toGroup = (section: ThemeSection): Group => ({
     key: section.key,
@@ -86,6 +89,26 @@ export function ThemePicker({ themes, onToggle, events, style = 'any', nearby = 
   const card = (group: Group, part: 'featured' | 'others') => (
     <GroupCard key={`${part}-${group.key}`} group={group} part={part} open={open.includes(`${part}-${group.key}`)} onToggleOpen={() => toggle(`${part}-${group.key}`)} />
   );
+
+  if (query.trim().length >= 2) {
+    const all = [...featured, ...others].flatMap((group) => group.options).map((option) => ({ ...option, words: t(`discover.themeSearch.words.${option.key}` as 'discover.themeSearch.words.museums') }));
+    const found = searchThemes(all, query);
+    return (
+      <View testID="theme-search-results">
+        {found.length === 0 ? (
+          <Text tone="secondary" accessibilityLiveRegion="polite" testID="theme-search-none">
+            {t('discover.themeSearch.none', { query: query.trim() })}
+          </Text>
+        ) : (
+          <View style={[styles.options, { gap: spacing.sm }]}>
+            {found.map((option) => (
+              <ThemeTile key={option.key} label={option.label} icon={option.icon} selected={option.selected} onToggle={option.onToggle} testID={option.testID} />
+            ))}
+          </View>
+        )}
+      </View>
+    );
+  }
 
   // Genre inconnu, ou goûts de la fiche : toutes les catégories, à égalité.
   if (featured.length === 0) {

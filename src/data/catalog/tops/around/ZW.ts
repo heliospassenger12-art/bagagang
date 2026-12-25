@@ -1,0 +1,38 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["lake","Q1047206","Lac Kariba","","ZM|ZW",-16.9,28.0,43,["Lake Kariba.jpg","a1","ISS Expedition 4 Crew","Public domain",960,636],"fr:Lac Kariba",0],
+  ["nationalpark","Q1571380","Parc national Hwange","","ZW",-18.735,26.955,25,["Down the water hole.jpg","80","JackyR","CC BY-SA 3.0",960,644],"fr:Parc national Hwange",0],
+  ["unesco","Q917429","Monts Matobo","Zimbabwe","ZW",-20.5833,28.6667,23,["Balancing Rocks in Matopos National Park.jpg","e2","Susan Adams","CC BY-SA 2.0",960,754],"fr:Monts Matobo",0],
+  ["nationalpark","Q1778838","Parc national de Matobo","","ZW",-20.55,28.508,22,["Sunrise Matobo Zimbabwe.jpg","5e","Macvivo at English Wikipedia ( Original text: Samwise Gamge…","CC BY-SA 3.0",500,375],"fr:Parc national de Matobo",0],
+  ["nationalpark","Q1323548","Parc national de Mosi-oa-Tunya","","ZW",-17.8667,25.8333,20,["White rhino Livingstone.jpg","33","Hans Hillewaert","CC BY-SA 4.0",500,370],"fr:Parc national de Mosi-oa-Tunya",0],
+  ["cave","Q5101060","Chinhoyi Caves","","ZW",-17.35,30.125,14,["Chinhoyi caves, Zimbabwe.JPG","b0","Suesen","CC BY-SA 3.0",960,720],"en:Chinhoyi Caves",0],
+  ["nationalpark","Q478677","Parc national de Nyanga","","ZW",-18.2167,32.75,13,["Central nyanga np.jpg","96","Babakathy","Public domain",500,319],"en:Nyanga National Park",0],
+  ["nationalpark","Q1075091","Parc national de Chizarira","","ZW",-17.75,28.1667,12,["Chizarira National Park, Zimbabwe.jpg","de","Dissoxciate","CC BY-SA 4.0",960,539],"en:Chizarira National Park",0],
+  ["lake","Q4864496","Lake Chivero","","ZW",-17.9003,30.7911,10,["Lake Chivero.JPG","c8","Gyron","Public domain",960,727],"en:Lake Chivero",0],
+  ["lake","Q712540","Lake Mutirikwe","","ZW",-20.2489,31.0333,8,["Lake Kyle00.jpg","e5","Arthur Murray Harmsworth","CC BY-SA 3.0",500,333],"en:Lake Mutirikwe",0],
+  ["market","Q6799631","Mbare Musika","","ZW",-17.8578,31.0386,3,["2010 market Harare Zimbabwe 5866074969.jpg","01","Shack Dwellers International","CC BY 2.0",960,720],"en:Mbare Musika",0],
+  ["hotspring","Q25106077","Hot Springs, Manicaland","","ZW",-19.6503,32.4669,3,0,"en:Hot Springs, Manicaland",0],
+  ["city","Q3921","Harare","","ZW:Harare Province",-17.8292,31.0522,152,["Harare skyline.jpg","8c","Radozw at Serbian Wikipedia","CC BY-SA 3.0",500,276],"fr:Harare",0],
+  ["museum","Q4113712","Galerie nationale du Zimbabwe","Harare","ZW:Harare Province",-17.8253,31.0489,11,["National Gallery Zimbabwe.jpg","f5","Awinda","CC BY-SA 3.0",960,720],"en:National Gallery of Zimbabwe",0],
+  ["garden","Q6971101","National Botanic Garden","Harare","ZW:Harare Province",-17.8017,31.0508,4,["Euphorbia cooperi, Harare.jpg","1c","Steven Haw","CC BY 2.0",960,720],"en:National Botanic Garden (Zimbabwe)",0],
+  ["garden","Q507403","Parc de sculptures Chapungu","Harare","ZW:Harare Province",-17.8437,31.1208,6,0,"en:Chapungu Sculpture Park",0],
+  ["mountain","Q152294","Inyangani","","ZW:Manicaland",-18.3111,32.8506,25,["Nyangani from nyamuziwa source.jpg","10","Babakathy at English Wikipedia","Public domain",500,333],"fr:Inyangani",0],
+  ["waterfall","Q3123675","Chutes Mutarazi","","ZW:Manicaland",-18.4842,32.7925,18,["Mutarazi Falls00.jpg","de","Bart Wursten","CC BY-SA 3.0",500,330],"fr:Chutes Mutarazi",0],
+  ["waterfall","Q31999904","Pungwe Falls","","ZW:Manicaland",-18.4139,32.7778,2,0,"de:Pungwe-Fälle",0],
+  ["unesco","Q15728398","Parc national de Mana Pools, aires de safari Sapi et Chewore","","ZW:Mashonaland occidental",-15.8194,29.4081,3,0,"es:Parque nacional de Mana Pools y áreas de safari de Sapi y de Chewore",0],
+  ["unesco","Q209217","Monument national du Grand Zimbabwe","","ZW:Masvingo",-20.27,30.933,70,["Great-Zimbabwe.jpg","18","Image taken by Jan Derk in 1997 in Zimbabwe .","Public domain",960,646],"fr:Grand Zimbabwe",0],
+  ["nationalpark","Q595121","Parc national de Gonarezhou","","ZW:Masvingo",-21.6667,31.6667,16,["Zimbabwe Gonarezhou Landscape Chilojo Cliffs.jpg","6a","Ralf Ellerich","CC BY-SA 3.0",960,640],"fr:Parc national Gonarezhou",0],
+  ["ruins","Q1193888","Naletale","","ZW:Matabeleland méridional",-19.8811,29.5306,6,["Naletale Ruins (5).jpg","ee","Fanny Schertzer","CC BY 3.0",960,640],"fr:Naletale",0],
+  ["cave","Q31999072","Pomongwe Cave","","ZW:Matabeleland méridional",-20.5464,28.5153,2,["Pomongwe cave.jpg","84","Sindiept","CC BY-SA 4.0",960,720],"en:Pomongwe Cave",0],
+  ["waterfall","Q43278","Chutes Victoria","","ZM:Province Méridionale|ZW:Matabeleland septentrional",-17.9248,25.8581,100,["Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg","2d","Diego Delso","CC BY-SA 4.0",960,548],"fr:Chutes Victoria",0],
+  ["nationalpark","Q1640800","Parc national des chutes Victoria","district de Hwange","ZW:Matabeleland septentrional",-17.951,25.8407,24,["Victoria Falls 2012 05 24 1715 (7421915682).jpg","e1","Harvey Barrison from Massapequa, NY, USA","CC BY-SA 2.0",960,460],"fr:Parc national des chutes Victoria",0],
+  ["nationalpark","Q24235830","Parc national du Zambèze","","ZW:Matabeleland septentrional",-17.9265,25.6344,14,["Victoria Falls 2012 05 24 1629 (7421900826).jpg","d2","Harvey Barrison from Massapequa, NY, USA","CC BY-SA 2.0",960,643],"fr:Parc national du Zambèze",0],
+  ["cave","Q24235837","Mabura Caves","","ZW:Midlands",-18.2878,29.4072,2,0,"en:Mabura Caves",0],
+  ["ruins","Q938685","Khami","","ZW:Province de Bulawayo",-20.1433,28.4234,36,["Khami.jpg","cb","David Randall-MacIver","Public domain",500,286],"fr:Khami",0],
+  ["sacred","Q23754354","Cathédrale-basilique de l'Immaculée-Conception de Bulawayo","Bulawayo","ZW:Province de Bulawayo",-20.1551,28.5781,7,["The nave of St. Mary's Cathedral Basilica (1).jpg","2e","BigSugarDaddy","CC BY-SA 4.0",500,337],"en:Cathedral Basilica of the Immaculate Conception (Bulawayo)",0],
+  ["museum","Q203414","Bulawayo Railway Museum","","ZW:Province de Bulawayo",-20.1639,28.5737,6,["HGG-ZimbabweNationalRailwayMuseum.jpg","f6","H.G.Graser","CC BY-SA 3.0",960,640],"en:Bulawayo Railway Museum",0],
+  ["city","Q193250","Bulawayo","","ZW:Province de Bulawayo",-20.1667,28.5667,72,0,"fr:Bulawayo",0],
+];

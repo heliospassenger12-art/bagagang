@@ -3,7 +3,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { isEmptyBooking } from '@/domain/bookingImport';
 import { todayISO } from '@/domain/dates';
-import type { CurrencyCode } from '@/domain/types';
+import type { CurrencyCode, ISODate } from '@/domain/types';
 import { analyseTicketFile } from '@/features/tickets/analyseTicket';
 import { emptyDetection } from '@/features/tickets/ticketModel';
 import { t, tn } from '@/i18n';
@@ -17,6 +17,7 @@ import { Button, Icon, InfoButton, PressableScale, ProgressBar, Sheet, Text, Tex
 import { ImportItemCard } from './ImportItemCard';
 import {
   addItem,
+  asStay,
   hasImportContent,
   itemFromDocument,
   itemFromText,
@@ -31,6 +32,8 @@ export interface ImportBookingSheetProps {
   /** Import déjà validé (on le rouvre pour le retoucher), sinon `null`. */
   initial: PendingImport | null;
   tripCurrency: CurrencyCode;
+  /** Ouvert depuis « Où dormez-vous ? » : ce qu'on ne reconnaît pas est le logement, à ces dates. */
+  stay?: { start: ISODate; end: ISODate };
   onClose: () => void;
   onUse: (pending: PendingImport) => void;
 }
@@ -40,7 +43,7 @@ export interface ImportBookingSheetProps {
  * colle un mail ; l'app les lit un par un et range chaque réservation. Tout est lu sur le téléphone,
  * rien n'est envoyé. Chaque réservation reste modifiable avant « Ajouter ».
  */
-export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, onUse }: ImportBookingSheetProps) {
+export function ImportBookingSheet({ visible, initial, tripCurrency, stay, onClose, onUse }: ImportBookingSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const toast = useToast();
   // Ouverte avec `key` neuve à chaque fois (voir ImportBookingBlock) : on repart de ce qui a été validé.
@@ -77,7 +80,7 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
         item = itemFromDocument(newId(), { document, detection: emptyDetection() }, '', todayISO());
       }
       if (closed.current) return;
-      setItems((current) => sortItems(addItem(current, item)));
+      setItems((current) => sortItems(addItem(current, stay ? asStay(item, stay) : item)));
     }
     haptics.success();
   };
@@ -110,7 +113,7 @@ export function ImportBookingSheet({ visible, initial, tripCurrency, onClose, on
       toast.show(t('trip.import.nothing'));
       return false;
     }
-    setItems((current) => sortItems(addItem(current, item)));
+    setItems((current) => sortItems(addItem(current, stay ? asStay(item, stay) : item)));
     setMail(null);
     haptics.light();
     return true;

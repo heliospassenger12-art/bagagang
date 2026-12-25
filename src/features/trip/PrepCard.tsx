@@ -8,6 +8,8 @@ import { hasGuestsToInvite } from '@/domain/companions';
 import { countdownLabel } from '@/domain/dates';
 import { PREP_STEPS, prepMoment, type PrepMoment, type PrepStep } from '@/domain/prepThread';
 import { routeLabel } from '@/domain/roadTrip';
+import { swipePath } from '@/features/discover/discoverDisplay';
+import { planEventPath } from '@/features/planning/planDisplay';
 import { t } from '@/i18n';
 import { useParty } from '@/services/companions';
 import { Badge, brand, BrandTitle, Button, Card, PressableScale, Text, useTheme } from '@/ui';
@@ -32,7 +34,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
   const { trip, tripId, me } = ctx;
   const { colors, spacing, dark } = useTheme();
   const focused = useIsFocused();
-  const { counts, missing, progress, memory } = usePrepProgress(ctx);
+  const { counts, missing, progress, memory, stayId } = usePrepProgress(ctx);
 
   const [picked, setPicked] = useState<PrepStep | null>(null);
   const selected = picked ?? progress.current;
@@ -63,9 +65,13 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
     setPrepReturn({ tripId, step });
     router.push(progress.states[step] === 'started' ? prepFinishPath(step, tripId, missing) : prepActionPath(step, tripId));
   };
-  const see = (step: PrepStep) => (step === 'program' || step === 'lodging' ? router.navigate(prepDonePath(step, tripId)) : router.push(prepDonePath(step, tripId)));
+  const see = (step: PrepStep) => (step === 'program' ? router.navigate(prepDonePath(step, tripId)) : router.push(step === 'lodging' && stayId ? planEventPath(tripId, stayId) : prepDonePath(step, tripId)));
   const skip = (step: PrepStep, on: boolean) => {
     session.setPrepSkipped(tripId, me.id, step, on);
+    setPicked(null);
+  };
+  const sayByCar = () => {
+    session.setPrepByCar(tripId, me.id, true);
     setPicked(null);
   };
   const showBag = () => {
@@ -117,7 +123,7 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
           <View style={{ gap: spacing.md, marginTop: spacing.sm }} testID={`prep-panel-${selected}-${state}`}>
             <View style={{ gap: 2 }}>
               <BrandTitle size={21} color={colors.text} style={styles.centered}>
-                {state === 'done' ? t(`trip.prep.steps.${selected}.done`) : state === 'skipped' ? t('trip.prep.skippedTitle') : t(`trip.prep.steps.${selected}.question`)}
+                {state === 'done' && selected === 'tickets' && counts.byCar ? t('trip.prep.byCar.done') : state === 'done' ? t(`trip.prep.steps.${selected}.done`) : state === 'skipped' ? t('trip.prep.skippedTitle') : t(`trip.prep.steps.${selected}.question`)}
               </BrandTitle>
               {state === 'todo' ? (
                 <Text variant="subhead" tone="secondary" align="center">
@@ -136,6 +142,10 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
                 {selected === 'program' ? (
                   <Button title={t('trip.prep.myself')} variant="tonal" fullWidth onPress={() => see('program')} style={{ marginTop: spacing.sm }} testID="prep-myself" />
                 ) : null}
+                {/* Sans billet à ranger, l'étape est FAITE, pas « passée ». */}
+                {selected === 'tickets' ? (
+                  <Button title={t('trip.prep.byCar.action')} variant="tonal" fullWidth onPress={sayByCar} style={{ marginTop: spacing.sm }} testID="prep-by-car" />
+                ) : null}
                 <Button
                   title={t('trip.prep.skip')}
                   variant="ghost"
@@ -149,7 +159,11 @@ export function PrepCard({ ctx }: { ctx: TripContext }) {
             ) : state === 'skipped' ? (
               <Button title={t('trip.prep.resume')} variant="tonal" fullWidth onPress={() => skip(selected, false)} testID="prep-resume" />
             ) : (
-              <Button title={t(`trip.prep.steps.${selected}.open`)} variant="tonal" fullWidth onPress={() => see(selected)} testID="prep-open" />
+              <>
+                {/* Les idées ne sont jamais « finies » : on y retourne d'ici, sans chercher. */}
+                {selected === 'wishes' ? <Button title={t('trip.prep.moreIdeas')} icon="heart-outline" variant="accent" fullWidth onPress={() => router.push(swipePath(tripId))} testID="prep-more-ideas" /> : null}
+                <Button title={selected === 'tickets' && counts.byCar ? t('trip.prep.byCar.open') : t(`trip.prep.steps.${selected}.open`)} variant="tonal" fullWidth onPress={() => see(selected)} testID="prep-open" />
+              </>
             )}
           </View>
         ) : null}

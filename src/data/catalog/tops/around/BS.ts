@@ -1,0 +1,35 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["island","Q845540","San Salvador","Bahamas","BS",24.035,-74.4975,37,["Grahams Harbour 1.JPG","02","Jstuby at en.wikipedia","CC0",500,327],"fr:San Salvador (Bahamas)",0],
+  ["island","Q1050154","Cat Island","Bahamas","BS",24.3114,-75.4231,31,["Cat Island, Bahamas.JPG","04","ISS Expedition 26 crew","Public domain",960,639],"fr:Cat Island (Bahamas)",0],
+  ["island","Q1141700","Eleuthera","Bahamas","BS",25.1347,-76.1442,31,["Beach scene at Current, Eleuthera (8222670396).jpg","ab","Trish Hartmann from Tampa, Florida, USA","CC BY 2.0",960,677],"fr:Eleuthera",0],
+  ["island","Q866345","Grand Bahama","Bahamas","BS",26.65,-78.3167,30,["Grand bahama.jpg","35","NASA Original uploader was Darwinek at en.wikipedia","Public domain",500,500],"fr:Grand Bahama",0],
+  ["island","Q1353668","Inagua","Bahamas","BS",21.0768,-73.287,28,["NorthShoreGreatInagua.jpg","2c","Wilson44691 at English Wikipedia","Public domain",960,720],"fr:Inagua",0],
+  ["nationalpark","Q6013390","Parc national d'Inagua","","BS",21.082,-73.372,5,["NorthShoreGreatInagua.jpg","2c","Wilson44691 at English Wikipedia","Public domain",960,720],"en:Inagua National Park",0],
+  ["nationalpark","Q5422508","Parc national terrestre et marin des Îles Exumas","","BS",24.42,-76.69,5,["Exuma Cays Land and Sea Park.jpg","5f","Craig Stanfill","CC BY-SA 2.0",960,720],"fr:Parc national terrestre et marin des Îles Exumas",0],
+  ["nationalpark","Q60767742","Abaco National Park","","BS",25.966,-77.203,6,0,"en:Abaco National Park",0],
+  ["beach","Q21713590","Adelaide","Bahamas","BS",24.9833,-77.4833,1,0,"en:Adelaide, Bahamas",0],
+  ["park","Q5289620","Dolphin Encounters","","BS",25.099,-77.2674,1,0,"en:Dolphin Encounters",0],
+  ["lighthouse","Q28376335","Phare d'Abaco","Great Abaco","BS",25.8617,-77.1836,1,0,"fr:Phare d'Abaco",0],
+  ["island","Q341919","Acklins","","BS:Acklins (district)",22.45,-73.95,28,["Acklins Island (iss071e365062).jpg","c3","NASA Johnson Space Center","Public domain",960,640],"fr:Acklins",0],
+  ["mountain","Q746274","Mont Alvernia","","BS:Cat Island",24.2942,-75.4083,18,["The Hermitage, Cat Island, Bahamas.jpg","b1","Shane.torgerson","CC BY 3.0",960,640],"fr:Mont Alvernia",0],
+  ["lighthouse","Q28375049","Phare d'Elbow Cay","","BS:Hope Town",26.5397,-76.9621,5,["Lighthouse Elbow cay.jpg","e1","Colombiano","CC BY 2.0",500,755],"fr:Phare d'Elbow Cay",0],
+  ["island","Q2702345","Moore's Island","","BS:Moore's Island District",26.2928,-77.5494,15,0,"fr:Moore's Island",0],
+  ["city","Q2467","Nassau","","BS:New Providence",25.0781,-77.3386,124,["BHA Nassau, Paradise Island, Atlantis Bridge 001.jpg","a1","Der-wuppertaler","CC BY-SA 3.0",960,720],"fr:Nassau (Bahamas)",0],
+  ["island","Q858513","New Providence","","BS:New Providence",25.03,-77.405,37,["Newprovidencenasa.jpg","bf","NASA","Public domain",960,447],"fr:New Providence",0],
+  ["island","Q3181503","Paradise Island","","BS:New Providence",25.0833,-77.3333,16,["Paradise island.jpg","30","Joachim Greiner","CC BY-SA 3.0",960,433],"fr:Paradise Island",0],
+  ["park","Q4025978","Ardastra Gardens, Zoo and Conservation Centre","Nassau","BS:New Providence",25.0759,-77.3617,4,["Flamingos -Ardastra Gardens-8k.jpg","41","Charles Pluta from Augusta, USA","CC BY-SA 2.0",960,643],"en:Ardastra Gardens, Zoo and Conservation Centre",0],
+  ["lighthouse","Q28038699","Phare de Paradise Island","Nassau","BS:New Providence",25.0868,-77.3516,2,["Paradise Island Light 2, Bahamas.jpg","c0","Beyond My Ken","CC BY-SA 4.0",960,1054],"fr:Phare de Paradise Island",0],
+  ["beach","Q21713748","Cable Beach","","BS:New Providence",25.0779,-77.4117,1,["Bahamas 1988 (059) New Providence Cable Beach (22762816374).jpg","51","Rüdiger Stehn from Kiel, Deutschland","CC BY-SA 2.0",960,630],"en:Cable Beach, Bahamas",0],
+  ["lighthouse","Q59138728","Phare de Dixon Hill","","BS:San Salvador",24.0978,-74.4514,1,["Bahamas 1989 (692) San Salvador Dixon Hill Lighthouse (25838128021).jpg","68","Rüdiger Stehn from Kiel, Deutschland","CC BY-SA 2.0",960,1440],"fr:Phare de Dixon Hill",0],
+  ["lighthouse","Q28376333","Phare de Cay Lobos","","BS:South Andros",22.3798,-77.5862,1,["Cay lobos-1001.jpg","29","Grahampurse","CC BY-SA 4.0",960,674],"fr:Phare de Cay Lobos",0],
+  ["lighthouse","Q58956395","Phare d'Egg Island","Spanish Wells","BS:Spanish Wells",25.4983,-76.8819,3,["Egg Island, Bahamas ESA391953.jpg","0e","European Space Agency","CC BY-SA 3.0 igo",960,762],"fr:Phare d'Egg Island (Bahamas)",0],
+  ["lighthouse","Q28376331","Phare de Great Stirrup Cay","Great Stirrup Cay","BS:Îles Berry",25.8235,-77.9009,1,["GreatStirrupCayLighthouse.jpg","55","User516","Public domain",960,720],"fr:Phare de Great Stirrup Cay",0],
+  ["lighthouse","Q28376329","Phare de Great Isaac","","BS:Îles Bimini",26.0283,-79.0894,4,["Great Isaac Cay, Bahamas.jpg","2b","Michael S. King","CC BY-SA 4.0",960,540],"fr:Phare de Great Isaac",0],
+  ["lighthouse","Q28376338","Phare de Cay Sal Bank","Elbow Cays","BS:Îles Bimini",23.95,-80.45,1,0,"fr:Phare de Cay Sal Bank",0],
+  ["lighthouse","Q28376340","Phare de Gun Cay","","BS:Îles Bimini",25.5733,-79.2967,1,0,"fr:Phare de Gun Cay",0],
+  ["island","Q7193206","Pig Beach","","BS:Îles Exumas",24.1836,-76.4564,15,["Pig swimming.jpg","2e","cdorobek","CC BY 2.0",960,1282],"fr:Pig Beach",0],
+];

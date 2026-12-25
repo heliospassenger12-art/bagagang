@@ -41,7 +41,7 @@ export function PlacePhotoHeader({ place }: { place: Place }) {
           importantForAccessibility="no-hide-descendants"
           accessibilityElementsHidden
           testID="place-photo-illustration">
-          <Text variant="footnote" weight="semibold" tone="inverse" numberOfLines={1}>
+          <Text variant="footnote" weight="semibold" style={{ color: colors.onInverseSurface }} numberOfLines={1}>
             {t('discover.place.illustrationOf', { dish: photo.illustration })}
           </Text>
         </View>

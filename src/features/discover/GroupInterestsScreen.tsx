@@ -45,7 +45,7 @@ export function GroupInterestsScreen() {
 function GroupInterests({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, members, usersById } = ctx;
   const { colors, radius, spacing } = useTheme();
-  const { agreement, myRow, rows, places, profiles, center, radiusKm } = useDiscoverData(ctx);
+  const { agreement, myRow, rows, places, profiles, center, radiusKm, reachKm } = useDiscoverData(ctx);
   const contributors = agreement.contributors.length;
   const nameOf = (id: string) => (id === me.id ? t('discover.group.you') : (usersById[id]?.name ?? '?'));
   const usersOf = (ids: readonly string[]) => ids.map((id) => usersById[id]).filter((user): user is User => !!user);
@@ -55,9 +55,9 @@ function GroupInterests({ ctx }: { ctx: TripContext }) {
   const style = tripStyle(trip);
   const picks = useMemo(() => {
     if (sharedProfiles.filter((profile) => profile.themes.length > 0).length < 2) return [];
-    const ranked = rankPlaces(places.filter((place) => kindFits(place.kind, style)), { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, 5) });
+    const ranked = rankPlaces(places.filter((place) => kindFits(place.kind, style)), { profiles: sharedProfiles, anchor: center, radiusKm: Math.max(radiusKm, reachKm ?? 5) });
     return balancedPicks(ranked, sharedProfiles, 4);
-  }, [places, sharedProfiles, center, radiusKm, style]);
+  }, [places, sharedProfiles, center, radiusKm, reachKm, style]);
 
   return (
     <Screen scroll header={<ScreenHeader title={t('discover.group.title')} back />} testID="group-interests-screen">

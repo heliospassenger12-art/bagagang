@@ -12,7 +12,7 @@ import Animated, {
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import type { PrepCounts, PrepProgress, PrepStep } from '@/domain/prepThread';
-import { tn } from '@/i18n';
+import { t, tn } from '@/i18n';
 import { brand, Icon, motion } from '@/ui';
 
 import { bagLabel, prepIcon, STICKER_COLORS } from './prepDisplay';
@@ -89,6 +89,7 @@ export function PrepSuitcase({ progress, counts, width, fresh = [], ink = brand.
           step={step}
           passed={progress.states[step] === 'skipped'}
           count={counts[step]}
+          byCar={step === 'tickets' && counts.byCar === true}
           bag={width}
           delay={fresh.includes(step) && !reduced ? LAND_DELAY + fresh.indexOf(step) * LAND_STEP : null}
         />
@@ -98,7 +99,7 @@ export function PrepSuitcase({ progress, counts, width, fresh = [], ink = brand.
 }
 
 /** Un autocollant rond, bord blanc. `delay` : il arrive de plus haut, en grand, et se colle ; `null` : déjà posé. */
-function Sticker({ step, passed, count, bag, delay }: { step: PrepStep; passed: boolean; count: number; bag: number; delay: number | null }) {
+function Sticker({ step, passed, count, byCar, bag, delay }: { step: PrepStep; passed: boolean; count: number; byCar: boolean; bag: number; delay: number | null }) {
   const progress = useSharedValue(delay === null ? 1 : 0);
   useEffect(() => {
     if (delay !== null) progress.set(withDelay(delay, withTiming(1, { duration: LAND_MS, easing: motion.easeSheet })));
@@ -131,10 +132,10 @@ function Sticker({ step, passed, count, bag, delay }: { step: PrepStep; passed: 
         },
         style,
       ]}>
-      {big ? <Icon name={prepIcon(step, !passed)} size={size * 0.4} color={passed ? brand.colors.sable : palette.icon} /> : null}
+      {big ? <Icon name={byCar ? 'car' : prepIcon(step, !passed)} size={size * 0.4} color={passed ? brand.colors.sable : palette.icon} /> : null}
       {big && !passed && size >= 60 ? (
         <RNText allowFontScaling={false} numberOfLines={1} style={[styles.text, { fontSize: size * 0.145, color: palette.text }]}>
-          {tn(`trip.prep.sticker.${step}`, count)}
+          {byCar ? t('trip.prep.byCar.sticker') : tn(`trip.prep.sticker.${step}`, count)}
         </RNText>
       ) : null}
     </Animated.View>

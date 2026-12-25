@@ -17,6 +17,7 @@
 - **`regions_fr.py`** : région des randonnées de France quand la fiche ne la dit pas, lue dans les catégories de l'article
   français (une longue randonnée peut donc manquer dans une des régions qu'elle traverse).
 - **`gen.py`** (sans réseau) : écrit `src/data/catalog/tops/` (un fichier par genre, lu seulement à son ouverture) et affiche ce qui est gardé ou écarté, avec la raison.
+- **`autour.py`** (sans réseau, après `gen.py`) : écrit `tops/around/`, les lieux connus par région, pour les destinations hors catalogue (Laponie, Islande…).
 - **Top d'Europe** : les 100 plages et les 100 randonnées validées à la main (`liste.json` et leurs échanges, `ECHANGES`
   et `ECHANGES_RANDO`). Partout ailleurs, l'ordre de notoriété. Les montagnes, lacs et gorges de la liste des randonnées
   (`picked` = 2) restent hors du top du monde : ce genre de lieu n'a pas été relevé sur les autres continents.

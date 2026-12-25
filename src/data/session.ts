@@ -222,6 +222,10 @@ export const session = {
       skipped: skip ? [...memory.skipped.filter((one) => one !== step), step] : memory.skipped.filter((one) => one !== step),
     }));
   },
+  /** « On y va en voiture » : l'étape Billets est faite sans billet (`false` : on revient dessus). */
+  setPrepByCar(tripId: ID, userId: ID, byCar: boolean): void {
+    patchPrep(tripId, userId, (memory) => ({ ...memory, byCar }));
+  },
   /** Le moment « étape finie » vient d'être montré : il ne reviendra pas. */
   markPrepCelebrated(tripId: ID, userId: ID, steps: readonly PrepStep[], ready: boolean): void {
     patchPrep(tripId, userId, (memory) => ({

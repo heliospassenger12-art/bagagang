@@ -141,7 +141,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   const data = useDiscoverData(ctx);
   // Case de la « Proposition de séjour » à remplir : rappel discret en haut (« Pour mardi matin »).
   const slotTarget = useSlotTarget(tripId, me.id);
-  const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown } = data;
+  const { city, places, profiles, agreement, myRow, steps, center, radiusKm, seasonal, stay, placeName, resort, centerKnown, reachKm: aroundKm } = data;
 
   const peopleWithThemes = profiles.filter((profile) => profile.themes.length > 0).length;
   const style = tripStyle(ctx.trip);
@@ -236,7 +236,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
 
   const themes: InterestTheme[] = filter === 'all' || withFilter ? [] : filter === 'group' ? groupThemes : [filter as InterestTheme];
   // Sensations fortes : souvent hors des villes, on regarde jusqu'à 25 km quel que soit le rayon réglé.
-  const reachKm = filter === 'thrills' ? Math.max(radiusKm, THRILL_RADIUS_KM) : radiusKm;
+  // Destination hors catalogue (Laponie) : les lieux connus sont loin les uns des autres, on les montre tous depuis le centre.
+  const wideKm = anchor?.key === 'city' ? Math.max(radiusKm, aroundKm ?? 0) : radiusKm;
+  const reachKm = filter === 'thrills' ? Math.max(wideKm, THRILL_RADIUS_KM) : wideKm;
   // Budget : ce qui dépasse est mis de côté (même repère pour tous les lieux, partenaires compris).
   const budget = useTripBudget(ctx);
   const [showAllPrices, setShowAllPrices] = useState(false);

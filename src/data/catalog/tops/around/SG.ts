@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["island","Q334","Singapour","","SG",1.3,103.8,268,["Raffles Place.jpg","11","Ramir Borja .","CC BY-SA 3.0",960,640],"fr:Singapour",0],
+  ["garden","Q3046409","Jardin botanique de Singapour","Tanglin","SG",1.3151,103.8162,43,["Singapore Botanic Gardens Palm Valley.jpg","e2","Calvin teo","CC BY-SA 3.0",960,720],"fr:Jardin botanique de Singapour",0],
+  ["island","Q870844","Sentosa","Southern Islands","SG",1.248,103.83,39,["Sentosa viewed from the Carlsberg Sky Tower, Singapore - 20060716-03.jpg","10","Terence Ong at the English Wikipedia .","CC BY 2.5",960,720],"fr:Sentosa",0],
+  ["garden","Q630135","Gardens by the Bay","Downtown Core","SG",1.2833,103.8653,36,["Supertree Grove, Gardens by the Bay, Singapore - 20120712-02.jpg","5d","Shiny Things .","CC BY 2.0",960,640],"fr:Gardens by the Bay",0],
+  ["island","Q1054746","Pulau Ujong","Singapour","SG",1.3833,103.8,30,["Singapore 1994 CIA map.jpg","64","CIA","Public domain",960,706],"fr:Pulau Ujong",0],
+  ["park","Q2709506","Zoo de Singapour","région du nord","SG",1.4047,103.791,25,["Singapore Zoo.JPG","cb","No machine-readable author provided. Terence assumed (based…","CC BY 2.5",960,720],"fr:Zoo de Singapour",0],
+  ["island","Q1928550","Pulau Ubin","région du nord-est","SG",1.4094,103.96,24,["House near the northern coast of Pulau Ubin, Singapore - 20050803.jpg","bb","BertholdD .","CC BY-SA 3.0",960,720],"fr:Pulau Ubin",0],
+  ["tower","Q333305","Overseas Union Bank Centre","Raffles Place","SG",1.2843,103.8511,23,["OUB Centre Skyward.JPG","d2","SpLoT","CC BY 2.5",960,1280],"fr:One Raffles Place",0],
+  ["island","Q1190558","Pedra Branca","","SG",1.3304,104.4059,20,["Pedra Branca and Horsburgh Lighthouse.jpg","33","Seloloving","CC BY-SA 4.0",500,334],"fr:Pedra Branca (mer de Chine méridionale)",0],
+  ["sacred","Q1907146","Masjid Sultan","Kampong Glam","SG",1.3021,103.859,19,["Masjid Sultan, Singapore (2023 June) - img 02.jpg","6e","Chainwit.","CC BY-SA 4.0",960,720],"en:Sultan Mosque",0],
+  ["theatre","Q559113","Esplanade – Theatres on the Bay","","SG",1.2897,103.8553,18,["Theatre and Concert Hall, Esplanade – Theatres on the Bay, Singapore - 20110528.jpg","61","Donaldytong .","CC BY-SA 3.0",960,409],"en:Esplanade – Theatres on the Bay",0],
+  ["park","Q1186714","Universal Studios Singapore","Sentosa","SG",1.255,103.8217,18,["Universal Studios lake (6952709373).jpg","47","Ivan Bandura","CC BY 2.0",960,643],"fr:Universal Studios Singapore",0],
+  ["tower","Q587586","Republic Plaza","Raffles Place","SG",1.2828,103.851,17,["Republic Plaza 20250903.jpg","a5","DvTor8303","CC0",960,1858],"fr:Republic Plaza",0],
+  ["museum","Q2744014","ArtScience Museum","Downtown Core","SG",1.2861,103.859,16,["Singapore ArtScience Museum 1.jpg","81","William Cho","CC BY-SA 2.0",960,960],"fr:ArtScience Museum",0],
+  ["sacred","Q168806","Cathédrale Saint-André","Downtown Core","SG",1.2922,103.8522,16,["St Andrew's Cathedral, Singapore 2012.JPG","a2","Flaming Ferrari .","CC BY-SA 3.0",960,640],"fr:Cathédrale Saint-André de Singapour",0],
+  ["museum","Q6970475","Galerie nationale de Singapour","Downtown Core","SG",1.2905,103.8519,16,["Padang Atrium, National Gallery Singapore - 20151127-03.jpg","d3","Jacklee","CC BY-SA 4.0",960,1280],"fr:Galerie nationale de Singapour",0],
+  ["sacred","Q2428845","Sri Mariamman Temple, Singapore","Chinatown","SG",1.2826,103.845,16,["00 1545 Sri Mariamman temple in Singapore.jpg","21","W. Bulach","CC BY-SA 4.0",960,1440],"en:Sri Mariamman Temple, Singapore",0],
+  ["museum","Q2032637","Musée d'art de Singapour","","SG",1.2969,103.8506,15,["Singapore Art Museum - 20131211.jpg","33","ProjectManhattan .","CC BY-SA 3.0",960,580],"fr:Musée d'art de Singapour",0],
+  ["museum","Q633033","Musée des civilisations asiatiques","Downtown Core","SG",1.2875,103.8514,15,["Asian Civilisations Museum, Empress Place 2.JPG","56","Terence Ong","CC BY 2.5",960,720],"fr:Musée des civilisations asiatiques (Singapour)",0],
+  ["sacred","Q2660779","Église Saint-Grégoire-l'Illuminateur de Singapour","","SG",1.2931,103.8493,13,["Armenian Church of Saint Gregory the Illuminator Սուրբ Գրիգոր Լուսավորիչ եկեղեցի (Սինգապուր) 01.jpg","24","Chainwit.","CC BY-SA 4.0",960,823],"fr:Église Saint-Grégoire-l'Illuminateur de Singapour",0],
+  ["castle","Q843531","Istana","","SG",1.3069,103.8431,12,["Istana (Singapore).jpg","5e","Elisa.rolle","CC BY-SA 4.0",960,643],"fr:Istana",0],
+  ["tower","Q1343055","Swissôtel The Stamford","","SG",1.2935,103.853,12,["Swissôtel The Stamford, Singapur, 2023-08-18, DD 18.jpg","d5","Diego Delso","CC BY-SA 4.0",960,803],"fr:Swissôtel The Stamford",0],
+  ["sacred","Q2477287","Masjid Abdul Gaffoor","Little India","SG",1.3044,103.854,11,["Street view of Abdul Gaffoor Mosque.jpg","6b","M. Adrian Jurhami","CC BY 4.0",960,539],"en:Masjid Abdul Gaffoor",0],
+  ["museum","Q4419293","Fort Siloso","Sentosa","SG",1.2589,103.8081,10,["Fort Siloso entrance.jpg","d6","Apetrov09703","CC BY-SA 4.0",960,720],"en:Fort Siloso",0],
+  ["garden","Q5965853","Japanese Garden","","SG",1.336,103.731,10,["ChineseGardenSingapore-bridge-pagoda-20080501.jpg","45","DaronDierkes .","Public domain",960,720],"fr:Japanese Garden",0],
+  ["tower","Q28873239","Tanjong Pagar Centre","Tanjong Pagar","SG",1.2771,103.8461,10,["Cropped to Guoco Tower, SG (2025) - img 02.jpg","28","Chainwit.","CC BY 4.0",960,1707],"fr:Guoco Tower",0],
+  ["tower","Q888058","Millenia Tower","","SG",1.2928,103.86,9,["Millenia tower.jpg","c2","Someformofhuman","CC BY-SA 4.0",960,1906],"fr:Millenia Tower",0],
+  ["park","Q2234723","Night Safari","","SG",1.404,103.7892,9,["Night Safari entrance 2016.jpg","a4","Orderinchaos","CC BY-SA 4.0",960,720],"fr:Night Safari",0],
+  ["park","Q1018484","Villa Haw Par","","SG",1.2842,103.7822,9,["A walk in Haw Par Villa Singapore (2025) - img 15.jpg","e3","Chainwit.","CC BY 4.0",960,720],"fr:Haw Par Villa",0],
+  ["garden","Q5100456","Chinese Garden","","SG",1.3386,103.73,8,["Chinese Gardens (8058580441).jpg","b8","Erwin Soo from Singapore, Singapore","CC BY 2.0",960,614],"fr:Chinese Garden",0],
+];

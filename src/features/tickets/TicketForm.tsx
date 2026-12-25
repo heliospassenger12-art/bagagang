@@ -4,7 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
-import { parseISODate, pickerDateToUtcKeeping, utcToPickerDate } from '@/domain/dates';
+import type { BookingDate } from '@/domain/bookingImport';
+import { parseISODate, pickerDateToUtcKeeping, toISODate, utcToPickerDate } from '@/domain/dates';
 import { isExcursion } from '@/domain/excursion';
 import { PRIVATE, type ShareSettings } from '@/domain/permissions';
 import type { ISODateTime, PlanEvent, Ticket, TicketType, TimeZone } from '@/domain/types';
@@ -33,6 +34,7 @@ import {
   useToast,
 } from '@/ui';
 
+import { DateChoices } from './DateChoices';
 import { DetectionCard } from './DetectionCard';
 import { TICKET_TYPE_ICONS, ticketTypeLabel } from './ticketDisplay';
 import { emptyDetection, TICKET_TYPES, typesOf, type TicketDetection, type TicketScope } from './ticketModel';
@@ -95,6 +97,12 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
     initialParts?.day ?? (detectedDay && !Number.isNaN(detectedDay.getTime()) ? detectedDay : null),
   );
   const [time, setTime] = useState<Date | null>(initialParts?.time ?? detectedTime);
+  const chooseDate = ({ date, time: clock }: BookingDate) => {
+    const at = parseISODate(date);
+    setDay(at);
+    setTime(clock ? new Date(at.getFullYear(), at.getMonth(), at.getDate(), Number(clock.slice(0, 2)), Number(clock.slice(3)), 0, 0) : null);
+    setTimeError(undefined);
+  };
   const [timeError, setTimeError] = useState<string | undefined>(undefined);
   const [tz, setTz] = useState<TimeZone>(initialTz);
   const [location, setLocation] = useState(ticket?.location ?? (forEvent?.location || detected.location));
@@ -206,6 +214,11 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
           return;
         }
         toast.show(withEvent ? t('tickets.form.createdWithEvent') : t(scope === 'program' ? 'tickets.form.createdUndated' : 'tickets.form.created'), { tone: 'success' });
+        // Transport : retour à la liste, où l'on ajoute le billet suivant (le retour) sans chercher.
+        if (scope === 'transport') {
+          router.dismissTo(ticketsPath(tripId));
+          return;
+        }
         // `replace` : le bouton retour du billet ramène à la liste, pas à ce formulaire.
         router.replace(ticketPath(tripId, created.id));
       }
@@ -284,6 +297,8 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
           returnKeyType="done"
           testID="ticket-form-title"
         />
+
+        {!editing && !forEvent && detected.dateChoices ? <DateChoices choices={detected.dateChoices} selected={day ? toISODate(day) : null} onChoose={chooseDate} /> : null}
 
         <View style={{ gap: spacing.md }}>
           <DateField

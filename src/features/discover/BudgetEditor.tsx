@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { budgetGuide, budgetScale, budgetToSlider, budgetWindow, isEmptyBudget, sliderToBudget } from '@/domain/budget';
+import { budgetGuide, budgetScale, budgetToSlider, isEmptyBudget, sliderToBudget } from '@/domain/budget';
 import { formatMoney } from '@/domain/money';
 import type { TripBudget } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
@@ -23,15 +23,12 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
   const { spacing } = useTheme();
   const toast = useToast();
   const { mine, currency, days } = useTripBudget(ctx);
-  // Échelle fixée à l'ouverture. On ne voit d'abord que 0 – 1 000 € (`visibleTop`) ; garder le doigt
-  // sur la poignée de droite, tout au bout, fait monter doucement jusqu'à 30 000 €, puis « sans limite ».
+  // Échelle fixée à l'ouverture, visible en entier : de 0 à « sans limite ». Rien de réglé : les poignées sont aux deux bouts.
   const [scale] = useState(() => budgetScale(currency, mine));
   const empty = isEmptyBudget(mine);
-  const [range, setRange] = useState(() => (empty ? { low: 0, high: scale.defaultWindow } : budgetToSlider(mine, scale)));
-  const [visibleTop, setVisibleTop] = useState(() => budgetWindow(scale, range));
+  const [range, setRange] = useState(() => (budgetToSlider(mine, scale)));
   // Sans budget enregistré, rien n'est fixé tant qu'on n'a pas touché au curseur.
   const [touched, setTouched] = useState(!empty);
-  const topRef = useRef(visibleTop);
 
   const budget = touched ? sliderToBudget(range.low, range.high, scale) : { minMinor: null, maxMinor: null };
   const { minMinor, maxMinor } = budget;
@@ -61,26 +58,9 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
     setTouched(true);
     setRange({ low, high });
   };
-  // Poignée tenue au bout : un cran de plus, et le curseur s'agrandit d'autant.
-  const grow = () => {
-    const next = Math.min(scale.steps, topRef.current + 1);
-    if (next === topRef.current) return;
-    topRef.current = next;
-    setVisibleTop(next);
-    setTouched(true);
-    setRange((current) => ({ low: current.low, high: next }));
-  };
-  // Revenu sous 1 000 € : le curseur reprend sa taille de départ.
-  const release = () => {
-    if (range.high > scale.defaultWindow || visibleTop === scale.defaultWindow) return;
-    topRef.current = scale.defaultWindow;
-    setVisibleTop(scale.defaultWindow);
-  };
   const reset = () => {
     setTouched(false);
-    setRange({ low: 0, high: scale.defaultWindow });
-    topRef.current = scale.defaultWindow;
-    setVisibleTop(scale.defaultWindow);
+    setRange({ low: 0, high: scale.steps });
   };
 
   const save = async () => {
@@ -117,30 +97,16 @@ export function BudgetEditor({ ctx, onDraft }: { ctx: TripContext; onDraft?: (bu
         </Text>
         {onDraft ? null : value}
         <RangeSlider
-          steps={visibleTop}
+          steps={scale.steps}
           low={range.low}
           high={range.high}
           onChange={change}
-          onEdgeHold={grow}
-          onRelease={release}
           describe={describe}
+          marks={[{ step: 0, label: money(0) }, ...scale.marks.map((step) => ({ step, label: money(scale.values[step]) })), { step: scale.steps, label: t('budget.range.top') }]}
           lowLabel={t('budget.min')}
           highLabel={t('budget.max')}
           testID="budget-slider"
         />
-        <View style={styles.between}>
-          <Text variant="caption" tone="tertiary">
-            {money(0)}
-          </Text>
-          <Text variant="caption" tone="tertiary" testID="budget-top">
-            {visibleTop >= scale.steps ? t('budget.range.noLimit') : money(scale.values[visibleTop])}
-          </Text>
-        </View>
-        {visibleTop < scale.steps && (touched || !onDraft) ? (
-          <Text variant="caption" tone="secondary" testID="budget-hold-hint">
-            {t('budget.range.holdHint')}
-          </Text>
-        ) : null}
         {guide ? (
           <Text variant="footnote" tone="secondary" testID="budget-guide">
             {t('budget.guide', {

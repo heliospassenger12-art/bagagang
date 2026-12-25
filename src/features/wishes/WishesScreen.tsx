@@ -9,11 +9,12 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { useDiscoverData } from '@/features/discover/useDiscoverData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
-import { joinNames, themesPath } from '@/features/discover/discoverDisplay';
+import { joinNames, swipePath, themesPath } from '@/features/discover/discoverDisplay';
 import { addIdeas, joinIdea, removeIdea, removeMaybe, removeWish, setIdeaOutdoor, setMyInterestsShare, setWishMust } from '@/services/discover';
 import { haptics } from '@/services/haptics';
 import { ServiceError } from '@/services/errors';
 import {
+  ActionSheet,
   Button,
   Card,
   Chip,
@@ -63,7 +64,8 @@ export function WishesScreen() {
   return <WishesContent key={ctx.me.id} ctx={ctx} />;
 }
 
-const OUTDOOR_NEXT = (value: boolean | null): boolean | null => (value === null ? true : value ? false : null);
+/** Dehors, à l'abri, ou peu importe : sert à la « Proposition de séjour » (météo). */
+const OUTDOOR_ICONS = { yes: 'sunny-outline', no: 'umbrella-outline', any: 'partly-sunny-outline' } as const;
 
 function WishesContent({ ctx }: { ctx: TripContext }) {
   const { tripId, me } = ctx;
@@ -223,6 +225,9 @@ function WishesContent({ ctx }: { ctx: TripContext }) {
           </Card>
         ) : null}
 
+        {/* Toujours là, même la liste remplie : une testeuse ne retrouvait plus « Ça vous tente ? ». */}
+        {myRows.length > 0 ? <Button title={t('wishes.continue')} icon="heart-outline" variant="accent" fullWidth onPress={() => router.push(swipePath(tripId))} testID="wishes-continue" /> : null}
+
         <View style={{ gap: spacing.sm }}>
           <SubTabs
             options={[
@@ -293,17 +298,34 @@ function RowActions({
 }) {
   const { spacing } = useTheme();
   const toast = useToast();
+  const [menu, setMenu] = useState(false);
   if (row.mine) {
     const idea = row.mine;
-    const outdoorIcon = idea.outdoor === null ? 'help-circle-outline' : idea.outdoor ? 'sunny-outline' : 'umbrella-outline';
-    const outdoorLabel = idea.outdoor === null ? t('wishes.outdoor.unknown') : idea.outdoor ? t('wishes.outdoor.yes') : t('wishes.outdoor.no');
+    const weather = idea.outdoor === null ? 'any' : idea.outdoor ? 'yes' : 'no';
+    // Un choix écrit en toutes lettres : une icône « ? » qui changeait sans rien dire semblait cassée.
+    const choose = (value: boolean | null, said: string) =>
+      void run(async () => {
+        await setIdeaOutdoor(tripId, idea.key, value, me);
+        haptics.selection();
+        toast.show(said, { tone: 'success' });
+      });
     return (
       <View style={[styles.row, { gap: spacing.xs }]}>
         <IconButton
-          icon={outdoorIcon}
-          onPress={() => void run(() => setIdeaOutdoor(tripId, idea.key, OUTDOOR_NEXT(idea.outdoor), me))}
-          accessibilityLabel={`${idea.title} : ${outdoorLabel}`}
+          icon={OUTDOOR_ICONS[weather]}
+          onPress={() => setMenu(true)}
+          accessibilityLabel={`${idea.title} : ${t(`wishes.outdoor.${weather}`)}. ${t('wishes.outdoor.change')}`}
           testID={`wish-outdoor-${idea.key}`}
+        />
+        <ActionSheet
+          visible={menu}
+          onClose={() => setMenu(false)}
+          title={t('wishes.outdoor.title', { title: idea.title })}
+          actions={[
+            { key: 'yes', label: t('wishes.outdoor.yes'), icon: OUTDOOR_ICONS.yes, onPress: () => choose(true, t('wishes.outdoor.saidYes')) },
+            { key: 'no', label: t('wishes.outdoor.no'), icon: OUTDOOR_ICONS.no, onPress: () => choose(false, t('wishes.outdoor.saidNo')) },
+            { key: 'any', label: t('wishes.outdoor.any'), icon: OUTDOOR_ICONS.any, onPress: () => choose(null, t('wishes.outdoor.saidAny')) },
+          ]}
         />
         <IconButton
           icon="close-circle-outline"

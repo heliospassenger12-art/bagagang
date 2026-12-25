@@ -3,6 +3,7 @@ import { detectFromImage, detectFromPdf, emptyDetection, type TicketDetection } 
 
 import {
   addItem,
+  asStay,
   destinationOf,
   formPatchFrom,
   itemFromDocument,
@@ -156,5 +157,19 @@ describe('importer plusieurs documents', () => {
     // Un second document de la même réservation comble les trous sans rien effacer.
     const [merged] = all(doc('Safari\nDate : 14 juin 2027\nRéférence : ESSAI-77\nPrestataire : Essai Savane'), doc(mail));
     expect(merged.booking).toMatchObject({ kind: 'excursion', outing: { provider: 'Essai Savane', bring: ['eau', 'jumelles'] } });
+  });
+});
+
+describe('logement ajouté depuis « On dort où ? »', () => {
+  const stay = { start: '2028-05-03', end: '2028-05-06' };
+
+  it('document illisible : un logement quand même, aux dates du voyage', () => {
+    expect(asStay(doc('photo floue'), stay).booking).toMatchObject({ kind: 'lodging', startDate: '2028-05-03', endDate: '2028-05-06' });
+  });
+
+  it('les dates lues passent avant celles du voyage ; un billet de train reste un billet de train', () => {
+    expect(asStay(doc(HOTEL), stay).booking).toMatchObject({ startDate: '2027-06-12', endDate: '2027-06-19' });
+    const ticket = doc(train('Paris', 'Lyon', '12 juin 2027', '07:20'));
+    expect(asStay(ticket, stay)).toBe(ticket);
   });
 });

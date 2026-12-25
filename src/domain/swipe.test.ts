@@ -1,11 +1,11 @@
 import type { Place, RankedPlace } from './places';
-import { swipeCenter, swipeDeck, swipeKey, swipePool } from './swipe';
+import { swipeCenter, swipeDeck, swipeKey, swipePool, themesWithoutIdeas } from './swipe';
 
-const entry = (id: string): RankedPlace =>
-  ({ place: { id, name: id }, distanceMeters: null, score: 50, likedBy: [], matchedThemes: [], wishedBy: [] }) as unknown as RankedPlace;
+const entry = (id: string, themes: string[] = [], kind = 'monument'): RankedPlace =>
+  ({ place: { id, name: id, themes, kind }, distanceMeters: null, score: 50, likedBy: [], matchedThemes: [], wishedBy: [] }) as unknown as RankedPlace;
 
 describe('swipeDeck', () => {
-  const ranked = ['a', 'b', 'c', 'd', 'e'].map(entry);
+  const ranked = ['a', 'b', 'c', 'd', 'e'].map((id) => entry(id));
 
   it('garde l’ordre et écarte les lieux aimés, passés ou sans photo', () => {
     const deck = swipeDeck(ranked, { wishedIds: ['a'], skippedIds: ['c'], hasPhoto: (item) => item.place.id !== 'e' });
@@ -25,6 +25,26 @@ describe('swipeDeck', () => {
   it('ne propose pas deux fois le même lieu', () => {
     const deck = swipeDeck([entry('a'), entry('a')], { wishedIds: [], skippedIds: [], hasPhoto: () => true });
     expect(deck).toHaveLength(1);
+  });
+
+  it('chaque thème choisi a ses cartes, même si un autre domine le classement', () => {
+    const parks = Array.from({ length: 30 }, (_, index) => entry(`parc${index}`, ['nature', 'photo', 'family'], 'park'));
+    const list = [...parks, entry('musee', ['museums'], 'museum'), entry('marche', ['markets'], 'market'), entry('bar', ['nightlife'], 'bar'), entry('scene', ['art'], 'theatre')];
+    const deck = swipeDeck(list, { wishedIds: [], skippedIds: [], hasPhoto: () => true, max: 6, themes: ['nature', 'museums', 'markets', 'nightlife'], kinds: ['theatre'] });
+    expect(deck.map((item) => item.place.id)).toEqual(['parc0', 'musee', 'marche', 'bar', 'scene', 'parc1']);
+  });
+
+  it('un thème sans photo passe quand même, avec l’icône du lieu', () => {
+    const list = [entry('parc0', ['nature'], 'park'), entry('parc1', ['nature'], 'park'), entry('bar', ['nightlife'], 'bar')];
+    const deck = swipeDeck(list, { wishedIds: [], skippedIds: [], hasPhoto: (item) => item.place.id !== 'bar', canShow: () => true, themes: ['nature', 'nightlife'] });
+    expect(deck.map((item) => item.place.id)).toEqual(['parc0', 'bar', 'parc1']);
+  });
+
+  it('sans aucune photo, un thème choisi montre ses lieux avec leur icône ; les autres gardent leurs photos', () => {
+    const list = [entry('sansPhoto', ['nature'], 'park'), entry('parc', ['nature'], 'park'), entry('bar1', ['nightlife'], 'bar'), entry('bar2', ['nightlife'], 'bar')];
+    const deck = swipeDeck(list, { wishedIds: [], skippedIds: [], hasPhoto: (item) => item.place.id === 'parc', canShow: () => false, iconOnly: () => true, themes: ['nature', 'nightlife'], max: 3 });
+    expect(deck.map((item) => item.place.id)).toEqual(['parc', 'bar1', 'sansPhoto']);
+    expect(themesWithoutIdeas(list, ['nature', 'wellness'])).toEqual(['wellness']);
   });
 
   it('sépare les personnes et les voyages', () => {

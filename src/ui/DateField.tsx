@@ -6,6 +6,7 @@ import { LOCALE, t } from '@/i18n';
 
 import { a11yState } from './a11y';
 import { Button } from './Button';
+import { rememberDate, useAnchorTime } from './dateAnchor';
 import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import { Text } from './Text';
@@ -23,6 +24,8 @@ export interface DateFieldProps {
   mode?: DateFieldMode;
   minimumDate?: Date;
   maximumDate?: Date;
+  /** Où ouvrir le calendrier quand rien n'est choisi (ex. arrivée + 1 jour). Sinon : dernière date choisie, puis début du voyage. */
+  openAt?: Date | null;
   /** Texte affiché tant que rien n'est choisi (par défaut « Choisir une date »…). */
   placeholder?: string;
   error?: string;
@@ -121,6 +124,7 @@ export function DateField({
   mode = 'date',
   minimumDate,
   maximumDate,
+  openAt = null,
   placeholder,
   error,
   helper,
@@ -140,8 +144,13 @@ export function DateField({
   const shownPlaceholder = placeholder ?? defaultPlaceholder;
   const display = value ? formatDateFieldValue(value, mode) : shownPlaceholder;
   const shown = value && short && mode === 'date' ? shortDate(value) : display;
-  const startingDate = () => clamp(value ?? new Date(), minimumDate, maximumDate);
-  const emit = (date: Date) => onChange(normalize(date, mode));
+  const anchor = useAnchorTime();
+  const startingDate = () => clamp(value ?? (mode === 'time' ? null : (openAt ?? (anchor === null ? null : new Date(anchor)))) ?? new Date(), minimumDate, maximumDate);
+  const emit = (date: Date) => {
+    const next = normalize(date, mode);
+    if (mode !== 'time') rememberDate(next);
+    onChange(next);
+  };
 
   const openAndroid = () => {
     const base = startingDate();
@@ -204,7 +213,8 @@ export function DateField({
     Platform.OS === 'web'
       ? createElement('input', {
           type: mode === 'date' ? 'date' : mode === 'time' ? 'time' : 'datetime-local',
-          value: value ? toInputValue(value, mode) : '',
+          // Vide, le navigateur ouvrirait aujourd'hui : on lui donne la date d'où repartir (rien n'est choisi pour autant).
+          value: value ? toInputValue(value, mode) : mode === 'time' ? '' : toInputValue(startingDate(), mode),
           min: minimumDate && mode !== 'time' ? toInputValue(minimumDate, mode) : undefined,
           max: maximumDate && mode !== 'time' ? toInputValue(maximumDate, mode) : undefined,
           disabled,
@@ -220,6 +230,9 @@ export function DateField({
             } catch {
               // navigateur ancien : le champ reste utilisable au clavier
             }
+            // Comme le fait Safari avec aujourd'hui : la date sur laquelle le calendrier s'ouvre est prise tout de suite
+            // (« OK » sans rien changer n'envoie aucun événement).
+            if (!value && mode !== 'time') emit(startingDate());
           },
           style: WEB_INPUT_STYLE,
         })

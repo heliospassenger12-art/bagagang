@@ -15,7 +15,7 @@ import {
   type BookingDraft,
   type BookingKind,
 } from '@/domain/bookingImport';
-import { diffDays, formatDateRange, todayISO } from '@/domain/dates';
+import { addDays, diffDays, formatDateRange, todayISO } from '@/domain/dates';
 import { destinationDefaults, type Destination } from '@/domain/destinations';
 import { formatMoney, parseAmountInput } from '@/domain/money';
 import { formatRoute, MAX_ROUTE_STOPS } from '@/domain/roadTrip';
@@ -87,6 +87,7 @@ export function itemFromDocument(id: string, ticket: PendingTicket, text: string
     booking.startTime = detection.time;
     booking.endDate = null;
     booking.endTime = null;
+    delete booking.dateChoices;
   }
   // Référence sûre d'une carte d'embarquement ou d'une carte Wallet.
   if ((detection.source === 'boardingPass' || detection.source === 'pkpass') && detection.reference) booking.reference = detection.reference;
@@ -143,6 +144,8 @@ function mergeItems(first: PendingItem, second: PendingItem): PendingItem {
       address: a.address || b.address,
       reference: a.reference || b.reference,
       ...mergedOuting(a, b),
+      // L'autre document donne un jour sûr : plus rien à demander.
+      ...(a.dateChoices && (b.dateChoices || !b.startDate) ? { dateChoices: a.dateChoices } : {}),
     },
     amountText: main.amountText || other.amountText,
     tickets: [...first.tickets, ...second.tickets],
@@ -180,6 +183,22 @@ export function sortItems(items: readonly PendingItem[]): PendingItem[] {
 /** Rien n'a pu être lu : le document sera gardé dans Billets, mais ne va pas tout seul au programme. */
 export function needsHelp(item: PendingItem): boolean {
   return itemDays(item) === null;
+}
+
+/**
+ * Ouvert depuis « Où dormez-vous ? » : un document illisible (capture, scan) est quand même le logement. On le range
+ * comme tel, avec les dates du voyage ; tout reste modifiable. Un trajet ou une visite reconnus ne changent pas.
+ */
+export function asStay(item: PendingItem, stay: { start: ISODate; end: ISODate }): PendingItem {
+  const { booking } = item;
+  if (booking.kind !== 'lodging' && booking.kind !== 'other') return item;
+  const { dateChoices, ...sure } = booking;
+  // Photo illisible : un nombre lu tout seul (« 4 ») n'est pas un prix.
+  const blurry = !booking.startDate && !booking.provider && !booking.reference && !booking.address;
+  const startDate = booking.startDate ?? stay.start;
+  const endDate = booking.endDate ?? (stay.end > startDate ? stay.end : addDays(startDate, 1));
+  const asked = dateChoices ? { dateChoices } : {};
+  return { ...item, ...(blurry ? { amountText: '' } : {}), booking: { ...sure, ...asked, kind: 'lodging', startDate, endDate } };
 }
 
 // ---------------------------------------------------------------------------

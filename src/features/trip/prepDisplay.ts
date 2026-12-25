@@ -39,7 +39,8 @@ export function prepActionPath(step: PrepStep, tripId: ID): string {
     case 'program':
       return `${base}/wishes/organize`;
     case 'lodging':
-      return `${base}/planning/new?stay=1`;
+      // `thread` : après un rechargement de la page (Safari), on sait encore qu'on vient du fil.
+      return `${base}/planning/new?stay=1&thread=1`;
     case 'tickets':
       return `${base}/tickets`;
     case 'bags':
@@ -53,7 +54,7 @@ export function prepFinishPath(step: PrepStep, tripId: ID, missing: PrepMissing)
   if (step === 'bags') return `${base}/lists`;
   if (step === 'tickets') return `${base}/tickets/new`;
   if (step === 'wishes') return swipePath(tripId);
-  if (step === 'lodging' && missing.lodging?.eventId) return planEventPath(tripId, missing.lodging.eventId);
+  if (step === 'lodging' && missing.lodging) return planEventPath(tripId, missing.lodging.eventId);
   return prepActionPath(step, tripId);
 }
 
@@ -78,8 +79,9 @@ export function prepDonePath(step: PrepStep, tripId: ID): string {
     case 'wishes':
       return `${base}/wishes?show=mine`;
     case 'program':
-    case 'lodging':
       return `${base}/planning`;
+    // Sans fiche de logement : seulement un bon de réservation, rangé avec les billets.
+    case 'lodging':
     case 'tickets':
       return `${base}/tickets`;
     case 'bags':

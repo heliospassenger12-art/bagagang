@@ -222,9 +222,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Budget du séjour (`TripInterests.budget`, `src/domain/budget.ts`, `setMyBudget`, `src/features/discover/BudgetEditor.tsx`) :
   min et max PAR PERSONNE pour tout le séjour sur place, en devise du voyage, réglés par un curseur à deux poignées
   (`RangeSlider` de `@/ui`, crans de `budgetScale` dans la devise du voyage : de 10 en 10 € jusqu'à 1 000 €, de 50 en 50
-  jusqu'à 5 000 €, de 100 en 100 jusqu'à 30 000 €, puis « sans limite » ; cran 0 = pas de minimum). Le curseur ne montre
-  d'abord que 0 – 1 000 € (`budgetWindow`) ; tenir la poignée de droite au bout (`onEdgeHold`) le fait monter doucement, puis
-  plus vite ; revenu sous 1 000 €, il reprend sa taille. Sans budget enregistré, rien n'est fixé avant d'y toucher ; même partage que les goûts (privé par
+  jusqu'à 5 000 €, de 100 en 100 jusqu'à 30 000 €, puis « sans limite » ; cran 0 = pas de minimum). Le curseur montre
+  TOUTE l'échelle d'un coup, avec ses repères (une testeuse croyait qu'il s'arrêtait à 1 000 €). Sans budget enregistré, rien n'est fixé avant d'y toucher ; même partage que les goûts (privé par
   défaut, seuls les budgets PARTAGÉS comptent pour le groupe : fourchette commune = plus haut des minimums, plus bas des
   maximums ; enveloppe = sommes). Il écarte des Activités et de « Où manger ensuite ? » les lieux plus chers que le
   niveau visé (« Tout voir » les remontre ; même règle pour tous les lieux, partenaires compris) et donne le niveau
@@ -328,8 +327,17 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   autres idées » élargit. « J'aime » (glisser à droite ou cœur) = `addWish`
   (même partage que les goûts) ; « Passer » = `skipPlace`, gardé sur CE téléphone (`session.skippedPlacesByKey`),
   jamais synchronisé : personne ne voit ce qu'un autre a refusé. Toujours deux boutons en plus du geste (web,
-  accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. « Mes envies » liste aussi ses lieux.
+  accessibilité) et « Revenir ». Crédit de la photo affiché sur la carte. Le paquet sert CHAQUE thème choisi à son
+  tour (`swipeDeck`), le genre le moins vu d'abord ; un thème sans photo (bars…) montre l'icône du lieu (`iconOnly`), un thème sans aucun
+  lieu est dit à la fin (`themesWithoutIdeas`). On y revient par « Continuer les idées » (Envies). Grand Nord : `polarIdeas.ts` (activités,
+  jamais un lieu ni une agence), photos `polarPhotos.ts` marquées « Illustration ». Hors catalogue (Laponie, Islande…) : lieux de
+  `catalog/tops/around/`, GÉNÉRÉ par `docs/tops/autour.py`. « Mes envies » liste aussi ses lieux.
   La photo prend tout l'écran ; nom, infos et crédit posés dessus (`colors.overlay`, texte `colors.onMedia`).
+- **La loupe des thèmes** (`src/domain/themeSearch.ts`, « Pour votre séjour ») : un mot du quotidien (« chien », « bière ») mène au
+  thème. Mots dans `discover.themeSearch.words` ; tout nouveau thème doit avoir les siens (test).
+- **Dates : on repart toujours de la dernière date vue** (`src/ui/dateAnchor.ts`, `DateField`) : valeur, sinon `openAt`, sinon la dernière
+  choisie dans CE voyage, sinon son début ; jamais aujourd'hui. Une fin s'ouvre au lendemain du début. Billet importé avec plusieurs
+  dates sans libellé : `dateChoices`, on demande « Laquelle est la bonne ? » (`DateChoices`) ; les dates d'achat sont écartées.
 - **« À ne pas manquer »** (`MustSeeStrip`, page du voyage, avant et pendant le séjour) : 5 lieux en grandes photos à
   faire défiler, les mieux classés pour le groupe parmi ceux qui ont une photo (même classement qu'Activités). Placé juste après « Quoi de neuf », avant le menu.
 
@@ -631,12 +639,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   reste s'ouvre depuis la page Voyage, dans cet ordre : couverture, « Préparer le voyage » (avant le départ), « Quoi de
   neuf » s'il y en a (`NewsCard` ; pendant et après, sinon UNE suggestion, `NextStepCard`), puis le menu en lignes.
   « Préparer le voyage » = LE FIL (`PrepCard`, `PrepThread`, règles dans `src/domain/prepThread.ts`) : SIX étapes dans
-  l'ordre choisi par le propriétaire (gang, valises, billets, logement, envies, programme ; ne pas le changer), l'avion
+  l'ordre choisi par le propriétaire (gang, billets, logement, envies, programme, valises : 25/12 ; ne pas le changer), l'avion
   sur l'étape en cours, UNE question et un bouton vers un écran EXISTANT, « Pas besoin » pour passer (rien n'est bloqué).
   Une étape n'est FAITE que COMPLÈTE (`prepMissing`) ; sinon elle est « commencée » (trois points, ni autocollant ni fête) et
   le fil écrit ce qu'il manque, sans alarme. Gang : 2 personnes, dites dans « Qui vient ? » (`/trip/<id>/who`), sans inviter ;
   l'INVITATION vient à la fin, quand tout est réglé (« Inviter le gang », `hasGuestsToInvite`), ou par le « + » de la couverture. Valises : tout coché. Billets : un billet de
-  TRANSPORT, ou un trajet avec sa référence. Logement : un lieu ET une date de fin (plus de point exigé, 24/12). Envies : une envie à moi
+  TRANSPORT, un trajet avec sa référence, ou « On y va par nos propres moyens » (`setPrepByCar`, sur le téléphone). Logement : une date de
+  fin suffit (un document sans adresse compte ; illisible, il prend les dates du voyage, `asStay`), puis on enchaîne sur les ENVIES. Envies : une envie à moi
   (thèmes seuls = commencée). Programme : une chose prévue hors transport et logement. Ajouter une étape = donner son critère.
   Une étape ouverte depuis le fil montre une COCHE en bas à droite (`PrepReturnFab`, posée dans la mise en page du voyage, `prepReturn.ts` :
   retenu en mémoire seulement) : elle passe DIRECTEMENT à l'étape suivante qui reste à faire (`useNextPrepStep` ; après la dernière, la page

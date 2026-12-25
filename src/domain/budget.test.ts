@@ -6,7 +6,6 @@ import {
   budgetLevels,
   budgetScale,
   budgetToSlider,
-  budgetWindow,
   effectiveBudget,
   groupBudget,
   isEmptyBudget,
@@ -109,33 +108,25 @@ describe('suggestions orientées par le budget', () => {
 });
 
 describe('curseur de budget', () => {
-  it('monte de 10 en 10 jusqu’à 1 000 €, de 50 en 50 jusqu’à 5 000 €, de 100 en 100 jusqu’à 30 000 €', () => {
+  it('montre toute l’échelle, jusqu’à 30 000 € puis « sans limite », avec des pas qui grandissent', () => {
     const scale = budgetScale('EUR');
     const v = scale.values.map((minor) => minor / 100);
-    expect(v.slice(0, 4)).toEqual([0, 10, 20, 30]);
-    expect(v[scale.defaultWindow]).toBe(1000);
-    expect(v.slice(scale.defaultWindow, scale.defaultWindow + 3)).toEqual([1000, 1050, 1100]);
-    const at5000 = v.indexOf(5000);
-    expect(v.slice(at5000, at5000 + 3)).toEqual([5000, 5100, 5200]);
+    expect(v.slice(0, 4)).toEqual([0, 50, 100, 150]);
+    for (const [from, next] of [[1000, 1100], [3000, 3200], [5000, 5500], [10000, 12000]]) expect(v[v.indexOf(from) + 1]).toBe(next);
     expect(v[scale.steps - 1]).toBe(30000);
+    // Assez peu de crans pour viser au doigt sur un petit écran.
+    expect(scale.steps).toBeLessThanOrEqual(80);
+    expect(scale.marks.map((step) => v[step])).toEqual([1000, 3000]);
     // Dernier cran : « sans limite ».
     expect(sliderToBudget(0, scale.steps, scale)).toEqual({ minMinor: null, maxMinor: null });
   });
 
   it('suit la devise du voyage avec des montants ronds', () => {
     const yen = budgetScale('JPY');
-    expect(yen.values[1]).toBe(2000);
+    expect(yen.values[1]).toBe(10000);
     expect(yen.values.slice(0, -1).every((v) => v % 1000 === 0)).toBe(true);
     const usd = budgetScale('USD');
-    expect(usd.values[1]).toBe(1000);
-  });
-
-  it('montre 1 000 € au départ, plus haut si la fourchette réglée le demande', () => {
-    const scale = budgetScale('EUR');
-    expect(budgetWindow(scale, { low: 0, high: 10 })).toBe(scale.defaultWindow);
-    const high = scale.values.indexOf(2_500_000);
-    expect(budgetWindow(scale, { low: 0, high })).toBe(high);
-    expect(budgetWindow(scale, { low: 5, high: scale.steps })).toBe(scale.steps);
+    expect(usd.values[1]).toBe(5000);
   });
 
   it('garde un budget enregistré, même hors des crans ou au-dessus du curseur', () => {
@@ -147,7 +138,6 @@ describe('curseur de budget', () => {
       const scale = budgetScale('EUR', budget);
       const { low, high } = budgetToSlider(budget, scale);
       expect(sliderToBudget(low, high, scale)).toEqual(budget);
-      expect(scale.values[scale.defaultWindow]).toBe(100000);
     }
   });
 

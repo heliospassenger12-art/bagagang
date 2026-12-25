@@ -6,8 +6,8 @@
  * Seuls « Pas besoin » et « ce moment a déjà été fêté » sont mémorisés (`PrepMemory`), sur le téléphone, par
  * voyage et par personne (`session.prepByKey`) : rien n'est synchronisé.
  *
- * L'ORDRE est celui choisi par le propriétaire (23/12) : gang, valises, billets, logement, envies, programme. Le
- * programme vient en dernier parce qu'il se construit à partir des envies.
+ * L'ORDRE est celui choisi par le propriétaire (25/12, après un essai) : gang, billets, logement, envies, programme,
+ * valises. Le programme se construit à partir des envies, et on fait ses valises quand on sait ce qu'on va faire.
  *
  * Une étape est FAITE seulement quand elle est complète (retour du propriétaire, 23/12) ; entre les deux elle est
  * COMMENCÉE, et le fil dit ce qu'il manque (`prepMissing`) :
@@ -16,8 +16,10 @@
  * - Valises : commencée dès que la liste existe, faite quand toutes ses lignes sont cochées. Ce sont MES listes de
  *   type « valise » qui comptent ; si je n'en ai pas, celles qu'on partage avec moi ;
  * - Billets : un billet de TRANSPORT, ou un trajet au programme avec son numéro de réservation. Un vol ou un train
- *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas ;
- * - Logement : un hébergement avec un lieu, un point sur la carte ET un dernier jour. Un bon d'hôtel seul : commencée ;
+ *   au programme sans billet ni numéro : commencée. Un concert n'y compte pas. « On y va en voiture » (dit par la
+ *   personne) : il n'y a pas de billet, l'étape est faite ;
+ * - Logement : un hébergement avec un dernier jour, ou son bon de réservation. L'adresse aide, mais n'est pas exigée
+ *   (retour d'une testeuse, 25/12 : l'étape restait incomplète après l'import de sa réservation) ;
  * - Envies : ELLE a noté une envie (lieu aimé ou idée écrite). Ses thèmes seuls : commencée. Ni ses « pourquoi
  *   pas », ni les envies des autres ne comptent ;
  * - Programme : au moins une activité placée, hors logement et trajets (pas d'état « commencé »).
@@ -27,14 +29,17 @@ import { tripHeadcount } from './plannedGuests';
 import { isTransportTicket } from './tickets';
 import type { Checklist, ChecklistItem, ID, PlanEvent, PlanEventType, Ticket, Trip, TripInterests } from './types';
 
-export const PREP_STEPS = ['gang', 'bags', 'tickets', 'lodging', 'wishes', 'program'] as const;
+export const PREP_STEPS = ['gang', 'tickets', 'lodging', 'wishes', 'program', 'bags'] as const;
 export type PrepStep = (typeof PREP_STEPS)[number];
 export type PrepState = 'done' | 'skipped' | 'started' | 'todo';
 
 /** Ce qui est COMPLET pour chaque étape (sert aussi au petit texte des autocollants). */
-export type PrepCounts = Record<PrepStep, number>;
+export type PrepCounts = Record<PrepStep, number> & {
+  /** L'étape Billets est faite parce qu'on y va en voiture, sans aucun billet. */
+  byCar?: true;
+};
 
-export type LodgingPart = 'place' | 'point' | 'end';
+export type LodgingPart = 'end';
 
 /** Ce qu'il manque aux étapes commencées. Une étape absente n'est pas commencée. */
 export interface PrepMissing {
@@ -42,8 +47,7 @@ export interface PrepMissing {
   bags?: { left: number };
   /** Trajet au programme sans billet ni numéro. */
   tickets?: { eventId: ID; title: string };
-  /** `eventId` null : on n'a que le bon de réservation (billet de type hôtel). */
-  lodging?: { eventId: ID | null; parts: LodgingPart[] };
+  lodging?: { eventId: ID; parts: LodgingPart[] };
   wishes?: { themes: number };
 }
 
@@ -59,17 +63,16 @@ export interface PrepInput {
   eventTastes?: number;
   /** Combien on est d'après « Qui vient ? » (gardé sur le téléphone). Compte si c'est plus que les personnes déjà nommées. */
   people?: number;
+  /** « On y va en voiture » (gardé sur le téléphone) : aucun billet à ranger. */
+  byCar?: boolean;
 }
 
 const TRIP_TYPES: readonly PlanEventType[] = ['flight', 'train', 'bus', 'boat', 'car'];
 const isTrip = (event: PlanEvent) => TRIP_TYPES.includes(event.type);
 
-/** Ce qu'il manque à un hébergement pour être complet : son adresse et son dernier jour (le point sur la carte n'est plus demandé, 24/12). */
+/** Ce qu'il manque à un hébergement : son dernier jour. Ni le point sur la carte (24/12) ni l'adresse (25/12) ne sont exigés. */
 export function lodgingMissing(event: PlanEvent): LodgingPart[] {
-  const parts: LodgingPart[] = [];
-  if (event.location.trim() === '') parts.push('place');
-  if (!event.endsAt) parts.push('end');
-  return parts;
+  return event.endsAt ? [] : ['end'];
 }
 
 /** Ce que la personne voit dans CE voyage, rangé par étape. */
@@ -101,12 +104,15 @@ function gather({ trip, userId, interests, events, tickets, checklists, checklis
 /** Éléments complets pour chaque étape. `gang` = personnes du voyage, soi compris. */
 export function prepCounts(input: PrepInput): PrepCounts {
   const seen = gather(input);
+  // Un billet et l'événement créé avec lui ne comptent qu'une fois.
+  const booked = seen.tickets.length + seen.trips.filter((event) => event.reference.trim() !== '' && !seen.hasTicket(event)).length;
+  const byCar = booked === 0 && input.byCar === true;
   return {
+    ...(byCar ? { byCar } : {}),
     gang: Math.max(tripHeadcount(input.trip), input.people ?? 0),
     bags: seen.bagItems.length > 0 && seen.bagsLeft === 0 ? seen.bags.length : 0,
-    // Un billet et l'événement créé avec lui ne comptent qu'une fois.
-    tickets: seen.tickets.length + seen.trips.filter((event) => event.reference.trim() !== '' && !seen.hasTicket(event)).length,
-    lodging: seen.stays.filter((stay) => lodgingMissing(stay).length === 0).length,
+    tickets: byCar ? 1 : booked,
+    lodging: seen.stays.filter((stay) => lodgingMissing(stay).length === 0).length || (seen.stays.length === 0 ? seen.hotelTickets.length : 0),
     wishes: seen.mine ? seen.mine.wishes.length + (seen.mine.ideas ?? []).length : 0,
     program: seen.outings.length,
   };
@@ -127,11 +133,16 @@ export function prepMissing(input: PrepInput): PrepMissing {
   if (counts.lodging === 0) {
     const best = [...seen.stays].sort((a, b) => mineFirst(a, b) || lodgingMissing(a).length - lodgingMissing(b).length)[0];
     if (best) missing.lodging = { eventId: best.id, parts: lodgingMissing(best) };
-    else if (seen.hotelTickets.length > 0) missing.lodging = { eventId: null, parts: ['place'] };
   }
   const themes = (seen.mine?.themes.length ?? 0) + (input.eventTastes ?? 0);
   if (counts.wishes === 0 && themes > 0) missing.wishes = { themes };
   return missing;
+}
+
+/** Le logement à montrer quand l'étape est faite : le mien d'abord. */
+export function mainStay(input: PrepInput): ID | null {
+  const { stays } = gather(input);
+  return (stays.find((stay) => stay.ownerId === input.userId) ?? stays[0])?.id ?? null;
 }
 
 export function isPrepDone(step: PrepStep, counts: PrepCounts): boolean {
@@ -146,6 +157,8 @@ export interface PrepMemory {
   celebrated: PrepStep[];
   /** Le moment final (« Le gang est prêt ! ») a déjà eu lieu. */
   readySeen: boolean;
+  /** « On y va en voiture » : l'étape Billets est faite sans billet. */
+  byCar?: boolean;
 }
 
 /** Clé de rangement : par voyage ET par personne. */
@@ -160,10 +173,7 @@ export interface PrepProgress {
   skipped: PrepStep[];
   /** Étapes réglées (faites ou passées) : le « 1 sur 6 ». */
   settled: number;
-  /**
-   * Première étape qui reste ; `null` quand tout est réglé. Une valise commencée passe après les autres : elle se
-   * finit la veille du départ, elle ne doit pas retenir l'avion sur place.
-   */
+  /** Première étape qui reste ; `null` quand tout est réglé. */
   current: PrepStep | null;
 }
 
@@ -183,7 +193,7 @@ export function prepProgress(counts: PrepCounts, skipped: readonly PrepStep[], m
     done,
     skipped: passed,
     settled: done.length + passed.length,
-    current: left.find((step) => step !== 'bags' || states[step] === 'todo') ?? left[0] ?? null,
+    current: left[0] ?? null,
   };
 }
 

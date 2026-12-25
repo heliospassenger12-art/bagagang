@@ -1,4 +1,4 @@
-import type { InterestProfile } from './interests';
+import { INTEREST_THEMES, type InterestProfile } from './interests';
 import { haversineMeters, type GeoPoint } from './itinerary';
 import { rankPlaces, type Place, type PlaceKind, type RankedPlace } from './places';
 import type { ID, InterestTheme } from './types';
@@ -18,8 +18,9 @@ export interface SwipeCenter {
  * D'où l'on mesure les distances de « Ça vous tente ? » : le logement placé sur la carte (le mien d'abord), sinon
  * le centre de la destination. Le calcul se fait sur le téléphone : le point du logement n'est envoyé nulle part.
  */
-export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[], center: GeoPoint | null, userId: ID): SwipeCenter | null {
-  const near = lodgings.filter((one) => !center || haversineMeters(one.point, center) <= LODGING_MAX_KM * 1000);
+export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[], center: GeoPoint | null, userId: ID, reachKm: number | null = null): SwipeCenter | null {
+  const maxKm = Math.max(LODGING_MAX_KM, reachKm ?? 0);
+  const near = lodgings.filter((one) => !center || haversineMeters(one.point, center) <= maxKm * 1000);
   const lodging = near.find((one) => one.ownerId === userId) ?? near[0];
   if (lodging) return { point: lodging.point, kind: 'lodging' };
   return center ? { point: center, kind: 'center' } : null;
@@ -30,12 +31,13 @@ export function swipeCenter(lodgings: readonly { ownerId: ID; point: GeoPoint }[
  * intérêt égal. Les goûts des autres et les coups de cœur continuent de jouer dans la note.
  * `kinds` : genres voulus par une envie d'événement (stade, théâtre, cinéma), même hors de mes thèmes ; ils comptent
  * alors comme un goût à moi, sinon les thèmes les repousseraient tout au bout du paquet.
+ * `reachKm` : destination hors catalogue (une région entière), où l'on va plus loin que 15 km.
  */
 export function swipePool(
   places: readonly Place[],
-  { themes, profiles, center, wide = false, kinds = [] }: { themes: readonly InterestTheme[]; kinds?: readonly PlaceKind[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean },
+  { themes, profiles, center, wide = false, kinds = [], reachKm = null }: { themes: readonly InterestTheme[]; kinds?: readonly PlaceKind[]; profiles: readonly InterestProfile[]; center: SwipeCenter | null; wide?: boolean; reachKm?: number | null },
 ): RankedPlace[] {
-  const options = { profiles, anchor: center?.point ?? null, radiusKm: wide ? 500 : SWIPE_RADIUS_KM };
+  const options = { profiles, anchor: center?.point ?? null, radiusKm: Math.max(wide ? 500 : SWIPE_RADIUS_KM, reachKm ?? 0) };
   if (wide || kinds.length === 0) return rankPlaces(places, { ...options, themes: wide ? [] : themes });
   const people = profiles.filter((profile) => profile.themes.length > 0).length;
   const mine = (place: Place) => place.themes.some((theme) => themes.includes(theme));
@@ -57,26 +59,67 @@ export interface SwipeDeckOptions {
   hasPhoto: (entry: RankedPlace) => boolean;
   /** Pour compléter un paquet trop mince (petite ville) : photo encore à demander, ou carte avec l'icône du lieu. */
   canShow?: (entry: RankedPlace) => boolean;
+  /** En dernier recours, un thème CHOISI qui n'a plus rien d'autre (bars, restaurants…) : l'icône du lieu, sans photo. */
+  iconOnly?: (entry: RankedPlace) => boolean;
   max?: number;
+  /** MES thèmes et genres d'événements : chacun a ses cartes, à tour de rôle. Absent : tous les thèmes. */
+  themes?: readonly InterestTheme[];
+  kinds?: readonly PlaceKind[];
 }
 
+/** On ne descend pas plus bas dans un thème pour varier les genres : une adresse moyenne ne passe pas devant. */
+const VARIETY_WINDOW = 40;
+
 /**
- * Paquet de « Ça vous tente ? » : les lieux les mieux classés, ni déjà aimés ni déjà passés, ceux qui ont une photo
- * d'abord. L'ordre du classement est gardé.
+ * Paquet de « Ça vous tente ? » : ni déjà aimés ni déjà passés, UN THÈME APRÈS L'AUTRE. Un parc va avec la nature, les
+ * photos et la famille à la fois : au seul classement, les parcs prenaient tout le paquet (retour d'une testeuse, 25/12).
+ * Dans un thème, le genre le moins vu passe devant, puis le classement ; une photo d'abord, sinon ce qu'on peut montrer.
  */
 export function swipeDeck(ranked: readonly RankedPlace[], options: SwipeDeckOptions): RankedPlace[] {
   const seen = new Set([...options.wishedIds, ...options.skippedIds]);
   const max = options.max ?? SWIPE_DECK_SIZE;
+  const kinds = options.kinds ?? [];
+  const themes = options.themes && options.themes.length + kinds.length > 0 ? options.themes : INTEREST_THEMES;
+  const fresh = ranked.filter((entry) => !seen.has(entry.place.id));
+  const withPhoto = fresh.filter(options.hasPhoto);
+  const others = options.canShow ? fresh.filter((entry) => !options.hasPhoto(entry) && options.canShow!(entry)) : [];
+  const belongs = [...themes.map((theme) => ({ place }: RankedPlace) => place.themes.includes(theme)), ...kinds.map((kind) => ({ place }: RankedPlace) => place.kind === kind)];
+  const icons = options.iconOnly ? fresh.filter((entry) => !options.hasPhoto(entry) && !options.canShow?.(entry) && options.iconOnly!(entry)) : [];
+  const lanes = belongs.map((mine) => [withPhoto, others, icons].map((list) => list.filter(mine)));
+  // Un lieu sans aucun de ces thèmes (élargissement) garde sa place, en dernier.
+  lanes.push([withPhoto, others].map((list) => list.filter((entry) => !belongs.some((mine) => mine(entry)))));
+
   const deck: RankedPlace[] = [];
-  for (const accept of [options.hasPhoto, options.canShow ?? (() => false)]) {
-    for (const entry of ranked) {
+  const shown = new Map<PlaceKind, number>();
+  const next = (list: readonly RankedPlace[]): RankedPlace | undefined => {
+    let best: RankedPlace | undefined;
+    let looked = 0;
+    for (const entry of list) {
+      if (seen.has(entry.place.id)) continue;
+      if (!best || (shown.get(entry.place.kind) ?? 0) < (shown.get(best.place.kind) ?? 0)) best = entry;
+      looked += 1;
+      if (looked >= VARIETY_WINDOW) break;
+    }
+    return best;
+  };
+  for (let found = true; found && deck.length < max; ) {
+    found = false;
+    for (const tiers of lanes) {
       if (deck.length >= max) break;
-      if (seen.has(entry.place.id) || !accept(entry)) continue;
+      const entry = tiers.reduce<RankedPlace | undefined>((found, list) => found ?? next(list), undefined);
+      if (!entry) continue;
       seen.add(entry.place.id);
+      shown.set(entry.place.kind, (shown.get(entry.place.kind) ?? 0) + 1);
       deck.push(entry);
+      found = true;
     }
   }
   return deck;
+}
+
+/** Thèmes choisis pour lesquels aucun lieu n'est connu ici : on le dit à la fin, au lieu de laisser croire à un oubli. */
+export function themesWithoutIdeas(ranked: readonly RankedPlace[], themes: readonly InterestTheme[]): InterestTheme[] {
+  return themes.filter((theme) => !ranked.some(({ place }) => place.themes.includes(theme)));
 }
 
 /** Clé « ce voyage, cette personne » des lieux passés (gardés sur le téléphone). */

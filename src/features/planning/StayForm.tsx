@@ -1,9 +1,9 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { TripContext } from '@/data/hooks';
-import { parseISODate, pickerDateToUtc } from '@/domain/dates';
+import { addDays, parseISODate, pickerDateToUtc, toISODate, utcToPickerDate } from '@/domain/dates';
 import { isRoadTrip } from '@/domain/roadTrip';
 import { errorMessage } from '@/features/common/errorMessage';
 import { ImportBookingSheet, saveImport, useNextPrepStep, usePrepReturn } from '@/features/trip';
@@ -13,7 +13,9 @@ import { haptics } from '@/services/haptics';
 import { createPlanEvent } from '@/services/planning';
 import { ActionSheet, Button, DateField, Icon, Screen, ScreenHeader, SelectRow, Text, TextField, useTheme, useToast, type IconName } from '@/ui';
 
-import { goBackOr, planEventPath, planningPath } from './planDisplay';
+import { useMyProgram } from './useMyProgram';
+import { morningAfter } from './PlanEventForm';
+import { goBackOr, planEventPath } from './planDisplay';
 
 /** À qui est le logement : rien à réserver (chez soi, chez des proches) ou une location. */
 type StayWho = 'own' | 'rental';
@@ -60,17 +62,26 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
   const [menu, setMenu] = useState(false);
   const [other, setOther] = useState('');
   const [address, setAddress] = useState('');
-  const [start, setStart] = useState<Date | null>(() => dayAt(trip.startDate, 15));
-  const [end, setEnd] = useState<Date | null>(() => dayAt(trip.endDate, 11));
+  // Road trip : le logement suivant commence quand le dernier finit, et dure au moins une nuit.
+  const program = useMyProgram(ctx);
+  const [start, setStart] = useState<Date | null>(() => {
+    const ends = program.filter((event) => event.type === 'lodging' && event.endsAt).map((event) => toISODate(utcToPickerDate(event.endsAt!, event.endTimezone ?? event.startTimezone)));
+    const last = ends.sort().at(-1);
+    return dayAt(last && last < trip.endDate ? last : trip.startDate, 15);
+  });
+  const [end, setEnd] = useState<Date | null>(() => (start ? morningAfter(start) : null));
   const [importOpen, setImportOpen] = useState(false);
   const [importKey, setImportKey] = useState(0);
   const [manual, setManual] = useState(false);
   const [error, setError] = useState<string | undefined>(undefined);
   const [saving, setSaving] = useState(false);
 
-  const leave = () => goBackOr(planningPath(tripId));
+  const leave = () => goBackOr(`/trip/${tripId}`);
   // Venu du fil « Préparer le voyage » : une fois enregistré, on enchaîne sur l'étape suivante.
-  const fromThread = usePrepReturn()?.step === 'lodging';
+  // `thread=1` : le même renseignement, qui survit à un rechargement de la page.
+  const { thread } = useLocalSearchParams<{ thread?: string }>();
+  const fromThread = usePrepReturn()?.step === 'lodging' || thread === '1';
+  const nights = road && start ? { start: toISODate(start), end: end && end > start ? toISODate(end) : addDays(toISODate(start), 1) } : { start: trip.startDate, end: trip.endDate };
   const goNext = useNextPrepStep(ctx, 'lodging');
   const chooseWho = (next: StayWho) => {
     haptics.selection();
@@ -114,8 +125,10 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
       toast.show(t('stay.where.saved'), { tone: 'success' });
       // Sur le téléphone, l'adresse est cherchée pour proposer les commerces autour (rien ne change si elle est introuvable).
       void placeImportedEvent(created.id, address, me.id);
-      // Chez soi : rien à relire, on revient d'où l'on vient. Une location saisie à la main : sa fiche (dates, rappel).
-      if (who === 'own') (fromThread ? goNext : leave)();
+      // Depuis le fil : l'étape est finie, on passe à la suivante (les envies). Sinon chez soi : rien à relire, on revient
+      // d'où l'on vient ; une location saisie à la main : sa fiche (dates, rappel).
+      if (fromThread) goNext();
+      else if (who === 'own') leave();
       else router.replace(planEventPath(tripId, created.id));
     } catch (failure) {
       setSaving(false);
@@ -197,8 +210,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
 
         {road ? (
           <View style={{ gap: spacing.md }}>
-            <DateField label={t('stay.where.arrival')} mode="datetime" value={start} onChange={(date) => { setStart(date); setError(undefined); }} testID="stay-start" />
-            <DateField label={t('stay.where.departure')} mode="datetime" value={end} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
+            <DateField label={t('stay.where.arrival')} mode="datetime" value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
+            <DateField label={t('stay.where.departure')} mode="datetime" value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
           </View>
         ) : null}
 
@@ -247,13 +260,15 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
         visible={importOpen}
         initial={null}
         tripCurrency={trip.baseCurrency}
+        stay={nights}
         onClose={() => setImportOpen(false)}
         onUse={(pending) => {
           setImportOpen(false);
           void saveImport(tripId, pending, trip.baseCurrency, me.id)
             .then(({ failed }) => {
               toast.show(t(failed ? 'trip.import.failed' : 'trip.import.added'), { tone: failed ? 'danger' : 'success' });
-              leave();
+              const housed = pending.items.some((item) => item.booking.kind === 'lodging');
+              (fromThread && housed && !failed ? goNext : leave)();
             })
             .catch((failure: unknown) => toast.show(errorMessage(failure), { tone: 'danger' }));
         }}

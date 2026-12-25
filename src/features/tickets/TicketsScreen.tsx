@@ -4,15 +4,18 @@ import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
 import { useTripContext, type TripContext } from '@/data/hooks';
+import { session, useSession } from '@/data/session';
 import { deviceTimeZone } from '@/domain/dates';
 import { canView } from '@/domain/permissions';
+import { prepKey } from '@/domain/prepThread';
 import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { EntryDocsCard } from '@/features/entry';
 import { CurrentUserChip, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
-import { Button, Card, Fab, Icon, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
+import { haptics } from '@/services/haptics';
+import { Button, Card, Icon, Screen, ScreenHeader, SectionHeader, Text, useTheme } from '@/ui';
 
 import { TicketCard } from './TicketCard';
 import { sortTickets } from './ticketModel';
@@ -52,6 +55,8 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
     />
   );
   const transport = visible.filter(isTransportTicket);
+  // « On y va en voiture » : l'étape Billets du fil est alors faite sans billet.
+  const byCar = useSession((state) => state.prepByKey?.[prepKey(tripId, me.id)]?.byCar === true);
   const others = visible.filter((ticket) => !isTransportTicket(ticket));
 
   return (
@@ -65,28 +70,42 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           right={<CurrentUserChip />}
         />
       }
-      // Sans billet, le bouton de la carte suffit : jamais deux « ajouter » à l'écran.
-      floating={transport.length > 0 ? <Fab icon="add" onPress={openNew} accessibilityLabel={t('tickets.list.add')} testID="tickets-add" /> : null}
       testID="tickets-screen">
       <View style={{ gap: spacing.md, paddingTop: spacing.sm, paddingBottom: 96 }}>
         {transport.length > 0 ? (
-          transport.map(card)
+          <>
+            {transport.map(card)}
+            {/* En toutes lettres, sous le dernier billet : un « + » seul n'était pas vu, et on repartait sans son retour. */}
+            <Button title={t(transport.length === 1 ? 'tickets.list.addReturn' : 'tickets.list.addOther')} icon="add" variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+          </>
         ) : (
           <Card style={{ gap: spacing.md }} testID="tickets-empty">
             <View style={[styles.row, { gap: spacing.md }]}>
               <View style={[styles.bubble, { backgroundColor: colors.accentSoft, borderRadius: radius.md }]}>
-                <Icon name="ticket-outline" size={26} tone="accent" />
+                <Icon name={byCar ? 'car-outline' : 'ticket-outline'} size={26} tone="accent" />
               </View>
               <View style={styles.flex}>
                 <Text variant="title2" accessibilityRole="header">
-                  {t('tickets.list.emptyTitle')}
+                  {t(byCar ? 'trip.prep.byCar.done' : 'tickets.list.emptyTitle')}
                 </Text>
-                <Text variant="subhead" tone="secondary">
-                  {t('tickets.list.emptyMessage')}
-                </Text>
+                {byCar ? null : (
+                  <Text variant="subhead" tone="secondary">
+                    {t('tickets.list.emptyMessage')}
+                  </Text>
+                )}
               </View>
             </View>
-            <Button title={t('tickets.list.add')} variant="accent" size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+            <Button title={t('tickets.list.add')} variant={byCar ? 'tonal' : 'accent'} size="lg" fullWidth onPress={openNew} testID="tickets-add" />
+            <Button
+              title={t(byCar ? 'trip.prep.byCar.undo' : 'trip.prep.byCar.action')}
+              variant={byCar ? 'ghost' : 'tonal'}
+              fullWidth
+              onPress={() => {
+                haptics.selection();
+                session.setPrepByCar(tripId, me.id, !byCar);
+              }}
+              testID="tickets-by-car"
+            />
           </Card>
         )}
 

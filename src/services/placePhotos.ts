@@ -23,6 +23,7 @@ import {
   photoFromCommons,
   sanitizePlacePhoto,
   wikidataImageUrl,
+  type CommonsPhoto,
   type PlacePhoto,
 } from '@/domain/placePhotos';
 import type { Place } from '@/domain/places';
@@ -56,6 +57,16 @@ export type PhotoFetcher = (url: string, init: { signal?: AbortSignal; headers?:
   json: () => Promise<unknown>;
 }>;
 
+/** Photos créditées arrivées avec un fichier chargé à la demande (idées d'une destination hors catalogue). */
+const laterPhotos = new Map<string, readonly [photo: CommonsPhoto, illustration?: string]>();
+
+export function addCatalogPhotos(entries: Iterable<readonly [id: string, photo: CommonsPhoto, illustration?: string]>): void {
+  for (const [id, photo, illustration] of entries) {
+    laterPhotos.set(id, [photo, illustration]);
+    decodedPhotos.delete(id);
+  }
+}
+
 const decodedPhotos = new Map<string, PlacePhoto | null>();
 
 /** Photo déjà relevée (lieu du catalogue, « event-… », « ski-Q… »), sinon `null`. Rien n'est demandé au réseau. */
@@ -63,8 +74,10 @@ export function catalogPhoto(id: string): PlacePhoto | null {
   const known = decodedPhotos.get(id);
   if (known !== undefined) return known;
   const checked = PLACE_PHOTOS[id];
-  const credited = CATALOG_PHOTOS[id];
-  const photo = checked ? sanitizePlacePhoto(checked) : credited ? decodeCommonsPhoto(credited) : null;
+  const later = laterPhotos.get(id);
+  const credited = CATALOG_PHOTOS[id] ?? later?.[0];
+  const decoded = checked ? sanitizePlacePhoto(checked) : credited ? decodeCommonsPhoto(credited) : null;
+  const photo = decoded && later?.[1] ? { ...decoded, illustration: later[1] } : decoded;
   decodedPhotos.set(id, photo);
   return photo;
 }

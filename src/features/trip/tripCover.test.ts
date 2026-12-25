@@ -28,6 +28,12 @@ describe('illustration du voyage', () => {
     expect(tripCover({ type: 'ski', coverKey: 'mountain', destination: 'Innsbruck' })).toBe(COVERS.mountain);
   });
 
+  it('la Laponie a son dessin, pas un village au soleil', () => {
+    expect(destinationArt('laponie')).not.toBeNull();
+    expect(tripCover({ ...city, destination: 'Laponie' })).toBe(destinationArt('laponie'));
+    expect(tripCover({ ...city, destination: 'Rovaniemi, Finlande' })).toBe(destinationArt('laponie'));
+  });
+
   it('dessine presque toutes les villes connues', () => {
     expect(DESTINATIONS.filter((destination) => destinationArt(destination.key) === null).length).toBeLessThan(20);
   });

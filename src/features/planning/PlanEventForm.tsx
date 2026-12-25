@@ -73,6 +73,11 @@ function presetEnd(day?: ISODate | null): Date | null {
   return date;
 }
 
+/** Fin d'un séjour qui commence ce jour-là : le lendemain, en fin de matinée. */
+export function morningAfter(start: Date): Date {
+  return new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1, 11, 0, 0, 0);
+}
+
 /**
  * Formulaire d'un événement du planning (création et modification).
  *
@@ -280,6 +285,7 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
         label={stay ? t('planning.form.stayEndLabel') : t('planning.form.endLabel')}
         mode="datetime"
         value={end}
+        openAt={start ? (stay ? morningAfter(start) : start) : null}
         onChange={(date) => {
           setEnd(date);
           setEndError(undefined);
@@ -417,6 +423,8 @@ export function PlanEventForm({ ctx, event, onDone, preset, origin = 'planning' 
           value={start}
           onChange={(date) => {
             setStart(date);
+            // Un séjour finit au plus tôt le lendemain : une fin devenue impossible suit l'arrivée.
+            if (end && end.getTime() <= date.getTime()) setEnd(stay ? morningAfter(date) : null);
             setStartTouched(true);
             setStartError(undefined);
             setEndError(undefined);

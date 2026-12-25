@@ -376,6 +376,7 @@ export function ExcursionForm({ ctx, event, onDone, preset, origin = 'planning',
           <DateField
             label={t('planning.excursion.form.lastDay')}
             value={lastDay}
+            openAt={day ? new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1) : null}
             onChange={(date) => {
               setLastDay(date);
               setBackError(undefined);

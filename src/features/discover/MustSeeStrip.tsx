@@ -52,7 +52,7 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
             key={entry.place.id}
             onPress={() => router.push(placePath(tripId, entry.place.id))}
             accessibilityRole="button"
-            accessibilityLabel={`${entry.place.name}. ${kindLabel(entry.place.kind)}`}
+            accessibilityLabel={`${entry.place.name}. ${kindLabel(entry.place.kind, entry.place.topKind)}`}
             style={[styles.card, { backgroundColor: colors.surface, borderRadius: radius.lg }, elevation(theme, 'md')]}
             testID={`must-see-${entry.place.id}`}>
             <MustSeePhoto entry={entry} />
@@ -61,7 +61,7 @@ export function MustSeeStrip({ ctx }: { ctx: TripContext }) {
                 {entry.place.name}
               </Text>
               <Text variant="caption" tone="secondary" numberOfLines={1}>
-                {kindLabel(entry.place.kind)}
+                {kindLabel(entry.place.kind, entry.place.topKind)}
               </Text>
             </View>
           </PressableScale>
@@ -82,7 +82,7 @@ function MustSeePhoto({ entry }: { entry: RankedPlace }) {
       ) : null}
       {photo?.illustration && !failed ? (
         <View style={[styles.badge, { backgroundColor: colors.inverseSurface, borderRadius: radius.pill, paddingHorizontal: spacing.sm }]}>
-          <Text variant="caption" weight="semibold" tone="inverse">
+          <Text variant="caption" weight="semibold" style={{ color: colors.onInverseSurface }}>
             {t('discover.place.illustration')}
           </Text>
         </View>

@@ -66,7 +66,13 @@ export function PlaceDetailScreen() {
   const placeId = decodeURIComponent((Array.isArray(params.placeId) ? params.placeId[0] : params.placeId) ?? '');
   const from = Array.isArray(params.from) ? params.from[0] : params.from;
   if (!ctx) return <TripUnavailable />;
-  const place = findPlace(placeId);
+  // Hors catalogue : le fichier du pays peut arriver juste après l'ouverture de la fiche.
+  return <PlaceLookup ctx={ctx} placeId={placeId} from={from} />;
+}
+
+function PlaceLookup({ ctx, placeId, from }: { ctx: TripContext; placeId: string; from?: string }) {
+  const { places } = useDiscoverData(ctx);
+  const place = findPlace(placeId) ?? places.find((item) => item.id === placeId);
   if (!place) {
     return (
       <Screen header={<ScreenHeader title={t('discover.title')} back />} testID="place-unavailable">
@@ -184,7 +190,7 @@ function PlaceDetail({ ctx, place, from }: { ctx: TripContext; place: Place; fro
   ].filter((row): row is { icon: 'time-outline'; label: string; value: string } => row !== null);
 
   return (
-    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind)} back />} testID="place-screen">
+    <Screen scroll header={<ScreenHeader title={kindLabel(place.kind, place.topKind)} back />} testID="place-screen">
       <View style={{ gap: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xl }}>
         <PlacePhotoHeader place={place} />
         {/* --- En-tête ----------------------------------------------------------------- */}

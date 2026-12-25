@@ -39,6 +39,7 @@ export { Fab, FAB_CLEARANCE, type FabProps } from './Fab';
 
 // Saisie et choix
 export { TextField, type TextFieldProps, type TextFieldRef } from './TextField';
+export { lastPickedDate, useDateScope } from './dateAnchor';
 export { DateField, formatDateFieldValue, type DateFieldMode, type DateFieldProps } from './DateField';
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from './SegmentedControl';
 export { CategoryTile, CategoryTiles, type CategoryTileOption, type CategoryTileProps, type CategoryTilesProps } from './CategoryTiles';

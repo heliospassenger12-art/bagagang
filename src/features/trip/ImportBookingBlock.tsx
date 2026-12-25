@@ -1,5 +1,8 @@
 import { useState } from 'react';
 
+import { parseISODate } from '@/domain/dates';
+import { useDateScope } from '@/ui';
+
 import { ImportBookingCard } from './ImportBookingCard';
 import { ImportBookingSheet } from './ImportBookingSheet';
 import { formPatchFrom, type PendingImport } from './importBookingModel';
@@ -17,6 +20,8 @@ export interface ImportBookingBlockProps {
 /** « Déjà réservé ? Importer » dans « Nouveau voyage » : le bouton (ou le résumé) et sa fenêtre. */
 export function ImportBookingBlock({ values, fill, pending, onChange, autoOpen = false }: ImportBookingBlockProps) {
   const [open, setOpen] = useState(autoOpen);
+  // Les calendriers de la fenêtre repartent des dates du voyage en cours de création.
+  useDateScope('new-trip', values.startDate ? parseISODate(values.startDate) : null);
   // Nouvelle `key` à chaque ouverture : la fenêtre repart de l'import déjà validé.
   const [opening, setOpening] = useState(0);
   const show = () => {

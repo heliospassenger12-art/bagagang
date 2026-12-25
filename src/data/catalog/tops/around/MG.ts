@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["island","Q1019","Madagascar","","MG",-20.0,47.0,263,["Satellite image of Madagascar in September 2003.jpg","e2","Unknown author Unknown author","Public domain",960,1841],"fr:Madagascar",0],
+  ["city","Q3915","Antananarivo","district d'Antananarivo Renivohitra","MG",-18.91,47.525,147,["Lake Anosy, Central Antananarivo, Capital of Madagascar, Photo by Sascha Grabow.jpg","b5","Sascha Grabow www.saschagrabow.com","CC BY-SA 3.0",500,335],"fr:Antananarivo",0],
+  ["ruins","Q458167","Ambohimanga Rova","Ambohimanga Rova","MG",-18.7592,47.5628,42,["Ambohimanga 14.jpg","61","Olivier Lejade","CC BY-SA 2.0",960,720],"fr:Ambohimanga",0],
+  ["unesco","Q1405154","Réserve naturelle intégrale du Tsingy de Bemaraha","Mahajanga","MG",-18.6667,44.75,42,["Tsingy de Bemaraha.jpg","ec","My father (who approves of its use)","CC BY-SA 3.0",500,683],"fr:Réserve naturelle intégrale du Tsingy de Bemaraha",0],
+  ["lake","Q575679","Lac Alaotra","","MG",-17.5,48.5,38,["Lake Alaotra NASA.jpg","ae","NASA","Public domain",960,658],"fr:Lac Alaotra",0],
+  ["mountain","Q1147144","Maromokotro","Région Diana","MG",-14.0228,48.9658,35,["Maromokotro.jpg","4c","Yann Mayette","CC BY-SA 4.0",960,720],"fr:Maromokotro",0],
+  ["island","Q1330558","Nosy Be","Région Diana","MG",-13.315,48.2675,33,["Nosy Be beach (3186856441).jpg","00","mwanasimba from La Réunion","CC BY-SA 2.0",960,640],"fr:Nosy Be",0],
+  ["island","Q1321311","Île Sainte-Marie","Analanjirofo","MG",-16.9,49.9,32,["Beache of La Crique Sainte Marie.jpg","8e","M worm","Public domain",960,644],"fr:Île Sainte-Marie",0],
+  ["nationalpark","Q2485097","Parc national de Marojejy","Sava","MG",-14.435,49.706,29,["Massif Marojejy 01.jpg","52","Eric Mathieu","CC BY-SA 3.0",960,643],"fr:Parc national de Marojejy",0],
+  ["nationalpark","Q964116","Parc national de Masoala","","MG",-15.65,50.1833,25,["Masoala, Madagascar.jpg","4b","Cactus0625","CC BY-SA 4.0",500,889],"fr:Parc national de Masoala",0],
+  ["nationalpark","Q120414","Parc national de l'Isalo","","MG",-22.4351,45.2884,23,["IsaloRock.jpg","b6","Zigomar","CC BY-SA 3.0",960,720],"fr:Parc national de l'Isalo",0],
+  ["nationalpark","Q1498242","Parc national de Ranomafana","","MG",-21.22,47.43,21,["Ranomafana - Andriamamovoka falls.jpg","3e","User:Hardscarf","CC BY-SA 3.0",960,1280],"fr:Parc national de Ranomafana",0],
+  ["nationalpark","Q1968934","Parc national de la Montagne d'Ambre","","MG",-12.595,49.155,20,["Entrée du parc national Montagne d'Ambre.jpg","02","Chirocca77","CC BY-SA 4.0",960,1501],"fr:Parc national de la Montagne d'Ambre",0],
+  ["lake","Q1250102","Lac Tritriva","","MG",-19.929,46.9247,18,["Lake Tritriva 02.jpg","dd","Bernard Gagnon","CC BY-SA 3.0",960,640],"fr:Lac Tritriva",0],
+  ["island","Q7463928","Madagascar","","MG",-19.3333,47.0667,18,["Satellite image of Madagascar in September 2003.jpg","e2","Unknown author Unknown author","Public domain",960,1841],"fr:Île de Madagascar",0],
+  ["castle","Q1290337","Rova d'Antananarivo","Antananarivo","MG",-18.9236,47.5322,18,["Palais royal Rova Manjakamiadana 2.jpg","03","Dalbergiaada","CC BY-SA 4.0",960,720],"fr:Rova d'Antananarivo",0],
+  ["volcano","Q556594","Ankaratra","","MG",-19.3498,47.2433,17,["Ankaratra.jpg","5b","NASA Landsat7 image (worldwind.arc.nasa.gov)","Public domain",500,330],"fr:Ankaratra",0],
+  ["island","Q2355776","Nosy Komba","","MG",-13.4661,48.3503,14,["View of Nosy Komba, Madagascar.jpg","df","Jean-Louis Vandevivère from Paris, France","CC BY-SA 2.0",960,616],"fr:Nosy Komba",0],
+  ["lake","Q15278794","Lac Anosy","Antananarivo","MG",-18.9152,47.5216,11,["Lake Anosy, Central Antananarivo, Capital of Madagascar, Photo by Sascha Grabow.jpg","b5","Sascha Grabow www.saschagrabow.com","CC BY-SA 3.0",500,335],"fr:Lac Anosy",0],
+  ["lighthouse","Q3378451","Phare de l'Île aux Prunes","","MG",-18.0487,49.46,11,["Phare de l'Ile aux Prunes.jpg","91","maxsnet","CC BY 2.0",500,667],"fr:Phare de l'Île aux Prunes",0],
+  ["castle","Q181663","Palais d'Andafiavaratra","Antananarivo","MG",-18.9208,47.533,9,["Palais d'Andafiavaratra 01.jpg","ae","Maky (Alex Dunkel)","CC BY-SA 3.0",960,540],"fr:Palais d'Andafiavaratra",0],
+  ["castle","Q13107038","Palais d'Iavoloha","","MG",-19.0034,47.5286,8,["Iavoloha palace 2023.jpg","bd","CrabeXBug","CC0",960,720],"fr:Palais d'Iavoloha",0],
+  ["park","Q7849674","Parc Botanique et Zoologique de Tsimbazaza","Antananarivo","MG",-18.93,47.5261,7,["Taro - Tsimbazaza Zoo.jpg","6c","Woodlouse from Brighton, UK","CC BY-SA 2.0",960,720],"fr:Parc botanique et zoologique de Tsimbazaza",0],
+  ["waterfall","Q4759277","Andriamamovoka Falls","Ranomafana","MG",-21.2541,47.4215,6,["Ranomafana - Andriamamovoka falls.jpg","3e","User:Hardscarf","CC BY-SA 3.0",960,1280],"en:Andriamamovoka Falls",0],
+  ["garden","Q1976080","Arboretum d'Antsokay","Atsimo-Andrefana","MG",-23.4132,43.7554,6,["Entrée arboretum d'Antsokay.jpg","e3","Andry Petignat","CC BY-SA 3.0",500,375],"fr:Arboretum d'Antsokay",0],
+  ["waterfall","Q2940848","Cascade de Riandahy","Ihorombe","MG",-22.1472,46.8914,6,["Andringitra route ver Chute de Riandahy 1.jpg","3c","Ptiidavid","CC BY-SA 4.0",960,1280],"fr:Cascade de Riandahy",0],
+  ["sacred","Q20725766","Cathédrale de l'Immaculée-Conception d'Antananarivo","Antananarivo","MG",-18.9179,47.5307,6,["Cathédrale Andohalo.jpg","bd","HoneyGaLe","CC BY-SA 3.0",960,1280],"fr:Cathédrale de l'Immaculée-Conception d'Antananarivo",0],
+  ["volcano","Q4176881","Champ volcanique de l'Itasy","Itasy","MG",-19.0306,46.6444,6,["Itasy Volcanic Field.jpg","42","NASA Landsat7 image (worldwind.arc.nasa.gov)","Public domain",500,330],"fr:Champ volcanique de l'Itasy",0],
+  ["waterfall","Q15226777","Humbert Falls","Andapa","MG",-14.4167,49.75,6,["CascadeHumbert.jpg","43","Paul Atkinson","CC BY-SA 1.0",960,1280],"en:Humbert Falls",0],
+  ["garden","Q16654688","Lemurs park","","MG",-18.9524,47.3575,6,["Entrée du parc.JPG","65","Fanja37","CC BY-SA 3.0",960,540],"fr:Lemurs park",0],
+];

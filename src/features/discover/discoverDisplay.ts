@@ -3,7 +3,9 @@ import { catalogPlace } from '@/data/catalog';
 import type { PlaceKind, Place, PriceLevel } from '@/domain/places';
 import type { EventTaste } from '@/domain/themeGroups';
 import type { ID, InterestTheme } from '@/domain/types';
+import type { TopKind } from '@/domain/tops';
 import { t, type TKey } from '@/i18n';
+import { findAroundPlace } from '@/services/aroundPlaces';
 import { useOsmCache } from '@/services/discoverOsm';
 import { tripCatalogPlace } from '@/services/tripCatalog';
 import type { IconName, Tone } from '@/ui';
@@ -146,7 +148,9 @@ export function themeLabel(theme: InterestTheme): string {
   return t(`discover.themes.${theme}` as TKey);
 }
 
-export function kindLabel(kind: PlaceKind): string {
+/** Genre d'un lieu ; `topKind` (destination hors catalogue) est plus précis : « Cascade », pas « Point de vue ». */
+export function kindLabel(kind: PlaceKind, topKind?: TopKind): string {
+  if (topKind) return t(`discover.topKinds.${topKind}` as TKey);
   return t(`discover.kinds.${kind}` as TKey);
 }
 
@@ -219,6 +223,8 @@ export function groupPath(tripId: ID): string {
 export function findPlace(id: string): Place | undefined {
   const fromCatalog = catalogPlace(id);
   if (fromCatalog) return fromCatalog;
+  const fromAround = findAroundPlace(id);
+  if (fromAround) return fromAround;
   const fromStay = tripCatalogPlace(id);
   if (fromStay) return fromStay;
   for (const entry of Object.values(useOsmCache.getState().entries)) {

@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["city","Q25270","Pristina","municipalité de Pristina","XK",42.6667,21.1667,135,["PRISHTINA 2013 (13).jpg","d7","Arben Llapashtica","CC BY-SA 3.0",960,639],"fr:Pristina",0],
+  ["city","Q200061","Prizren","","XK",42.23,20.74,63,["2011 Prizren, Meczet Sinana Paszy 04.JPG","8b","Marcin Konsek","CC BY-SA 4.0",960,640],"fr:Prizren",0],
+  ["ruins","Q1137661","Monastère de Gračanica","Gračanica","RS:Kosovo-et-Métochie|XK",42.5983,21.1933,37,["Манастир Грачаница 2.jpg","fe","DarkouPH","CC BY-SA 4.0",960,640],"fr:Monastère de Gračanica",0],
+  ["mountain","Q341983","Djeravica","Dečani","XK",42.5328,20.1408,35,["Đeravica.jpg","53","Tamnavac","Public domain",960,720],"fr:Djeravica",0],
+  ["sacred","Q1115637","Cathédrale Sainte-Mère-Teresa de Pristina","Pristina","XK",42.6564,21.1593,29,["Catedral de la Madre Teresa, Pristina, Kosovo, 2014-04-16, DD 11.JPG","a7","Diego Delso","CC BY-SA 3.0",960,767],"fr:Cathédrale Sainte-Mère-Teresa de Pristina",0],
+  ["nationalpark","Q1412844","Parc national des monts Šar","","XK",42.2025,20.9246,23,["Brod Dragash.jpg","a1","Arben Llapashtica","CC BY-SA 4.0",960,540],"fr:Parc national des monts Šar",0],
+  ["cave","Q1662138","Marble Cave","","XK",42.4778,21.2075,22,["Shpella e gadimes foto Arben Llapashtica.jpg","a6","Arben Llapashtica","CC BY-SA 4.0",960,639],"en:Marble Cave, Kosovo",0],
+  ["sacred","Q2097655","Mosquée de Sinan Pacha à Prizren","Prizren","XK",42.2089,20.7414,22,["Sinan Paşa Camii - Prizren 01.jpg","51","Photo Balkan","CC BY-SA 3.0",960,1280],"fr:Mosquée de Sinan Pacha à Prizren",0],
+  ["sacred","Q513756","Mosquée impériale de Pristina","Pristina","XK",42.667,21.167,22,["Xhamia e Madhe DSCN4659.JPG","dd","IsmailGagica","CC BY-SA 4.0",960,891],"fr:Mosquée impériale de Pristina",0],
+  ["lake","Q1479905","Lac de Gazivode","Kosovo","RS|XK",42.9617,20.5669,21,["Gazivode Lake.JPG","df","Julian Nyča","CC BY-SA 3.0",960,640],"fr:Lac de Gazivode",0],
+  ["ruins","Q1512876","Ulpiana","Gračanica","XK",42.5919,21.186,21,["Ulpiana1.JPG","b5","KoljaHub at German Wikipedia","CC BY-SA 2.0 de",960,720],"fr:Ulpiana",0],
+  ["mountain","Q1164619","Koritnik","","AL:Kukës|XK",42.0798,20.5569,20,["Koritnik from Pashtrik.jpg","1d","Snownjeri","CC BY-SA 3.0",960,640],"en:Koritnik",0],
+  ["theatre","Q16955257","Théâtre national du Kosovo","Pristina","XK",42.6632,21.1645,19,["PRISHTINE KOSOVE (4).jpg","8a","Fitore Syla","CC BY-SA 4.0",960,720],"en:National Theatre of Kosovo",0],
+  ["mountain","Q2346964","Skopska Crna Gora","Macédoine du Nord","MK|RS|XK",42.1669,21.4174,18,["Skopska Crna Gora-MKD.JPG","bf","Македонец","CC BY-SA 3.0",960,720],"fr:Skopska Crna Gora",0],
+  ["museum","Q16854755","National Museum of Kosovo","Pristina","XK",42.6657,21.1663,17,["Muzeu i Kosovës.JPG","ca","IsmailGagica","CC BY-SA 4.0",960,652],"en:Kosovo Museum",0],
+  ["mountain","Q2194967","Hajla","","ME|XK",42.7847,20.1385,16,["Panorama Hajle 2000pix.jpg","e2","Original uploader was Alpinista88 at sr.wikipedia","CC BY-SA 3.0 rs",960,292],"en:Hajla",0],
+  ["castle","Q3078443","Forteresse de Prizren","Prizren","XK",42.2094,20.7456,15,["Kalaja e Prizreniit.jpg","c5","Bleart kabashi","CC BY-SA 4.0",960,640],"fr:Forteresse de Prizren",0],
+  ["museum","Q16334463","Galerie nationale du Kosovo","Pristina","XK",42.6571,21.164,15,["Pristina - The Kosova Art Gallery.JPG","19","Bdx","CC0",960,720],"en:National Gallery of Kosovo",0],
+  ["mountain","Q2133217","Goljak","","RS|XK",42.6917,21.6892,15,["Kosovo.jpg","01","Edciech","CC BY-SA 3.0",500,375],"fr:Goljak (montagne)",0],
+  ["lake","Q15062919","Lac de Fierza","","AL|XK",42.12,20.302,14,["Old Kukes Bridge.jpg","f3","John Ely","CC BY-SA 3.0",500,400],"fr:Lac de Fierza",0],
+  ["sacred","Q3324861","Mosquée Hadum","Gjakova","RS:Kosovo-et-Métochie|XK",42.3754,20.4208,13,["Kompleksi Xhamija e Hadumit 03.jpg","51","ShkelzenRexha","CC BY-SA 4.0",960,897],"fr:Mosquée Hadum",0],
+  ["lake","Q1520663","Radoniq Lake","","RS:Kosovo-et-Métochie|XK",42.4906,20.4167,13,["Liqeni i Radoniqit - panoramic.jpg","b3","Shkumbin Saneja","CC BY 2.0",960,629],"en:Radoniq lake",0],
+  ["ruins","Q279689","Monastère de Banjska","","RS:Kosovo-et-Métochie|XK",42.9714,20.7825,12,["Манастир Бањска 18.jpg","19","Ivan25","CC BY-SA 4.0",960,720],"fr:Monastère de Banjska",0],
+  ["ruins","Q1365953","Monastère des Saints-Archanges à Prizren","Prizren","XK",42.2003,20.7625,12,["Erzengelkloster1.jpg","26","Sonaz","CC BY-SA 3.0",500,235],"fr:Monastère des Saints-Archanges à Prizren",0],
+  ["nationalpark","Q26928875","Parc national Bjeshkët e Nemuna","Pejë","XK",42.6667,20.1667,12,["Parku Kombëtar Bjeshkët Nemuna, Liqeni i madh ne Liqenat, Rugove.jpg","98","Gashi Bujar","CC BY-SA 4.0",960,621],"fr:Parc national Bjeshkët e Nemuna",0],
+  ["sacred","Q4451245","Cathédrale Notre-Dame-du-Perpétuel-Secours de Prizren","Prizren","XK",42.2077,20.7383,11,["Prizren Catholic Cathedral August 2025 front 2.jpg","ce","Bdx","CC0",960,720],"fr:Cathédrale Notre-Dame-du-Perpétuel-Secours de Prizren",0],
+  ["lake","Q6978342","Gjeravica Lake","","XK",42.5308,20.1351,10,["GjeravicaLakeKosovoFatos Katallozi.JPG","eb","Fatos_Katallozi","CC BY-SA 3.0",960,611],"en:Gjeravica Lake",0],
+  ["waterfall","Q3299918","Miruša Waterfalls","","XK",42.5239,20.583,10,["KosovoMirusha.jpg","d5","Flutur Gërbeshi","CC BY 3.0",960,720],"en:Mirusha waterfalls",0],
+  ["ski","Q16953614","Brezovica Ski Resort","","XK",42.2219,21.0047,9,["Brezovica Ski Resort - Sharri Mountains.jpg","f6","Bujar Imer Gashi","CC BY-SA 3.0",960,636],"en:Brezovica ski resort",0],
+  ["castle","Q3403669","Forteresse de Višegrad","Prizren","XK",42.2003,20.7625,9,["Erzengelkloster1.jpg","26","Sonaz","CC BY-SA 3.0",500,235],"fr:Forteresse de Višegrad",0],
+];

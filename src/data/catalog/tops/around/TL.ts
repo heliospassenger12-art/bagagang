@@ -1,0 +1,35 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["island","Q753794","Atauro","","TL",-8.24,125.58,34,["Atauro.jpg","b5","Yu Hui","CC BY-SA 2.0",960,725],"fr:Atauro",0],
+  ["nationalpark","Q1534693","Parc national Nino Konis Santana","","TL",-8.4452,127.2217,14,["Tutuala F-33.jpg","59","J. Patrick Fischer","CC BY 3.0",500,338],"fr:Parc national Nino Konis Santana",0],
+  ["waterfall","Q15107354","Bandeira Waterfall","","TL",-8.9192,125.4289,5,["Atsabe--Mota Bandeira.jpg","e6","Norberto Benigno","Public domain",500,335],"en:Bandeira Waterfall",0],
+  ["cave","Q13403774","Lene Hara cave","","TL",-8.4084,127.2965,4,["Lene Hara 6.jpg","63","David Palazón, Tatoli ba Kultura","CC BY-SA 3.0",500,335],"en:Lene Hara Cave",0],
+  ["beach","Q116295523","Bubble Beach","","TL",-8.5764,125.3686,1,["Inur Pilila, 2018 (01).jpg","e5","Bahnfrend","CC BY-SA 4.0",960,630],"de:Bubble Beach",0],
+  ["island","Q83067","Timor","Indonésie","ID|TL",-9.7122,124.3546,96,0,"fr:Timor",0],
+  ["cave","Q47519911","Laili","","TL",-8.5409,126.1632,6,0,"en:Laili (cave)",0],
+  ["beach","Q37517968","Tasi Tibalau","Gugleur","TL",-8.6292,125.1529,2,0,"de:Tasi Tibalau",0],
+  ["waterfall","Q23308529","Berloi Waterfall","Aileu","TL:Aileu",-8.6453,125.525,3,["Waterfalls berloi 15.jpg","58","Isabel Nolasco","CC BY-SA 4.0",960,640],"en:Berloi Waterfall",0],
+  ["market","Q15987305","Municipal Market of Baucau","","TL:Baucau (municipalité",-8.463,126.4529,4,["Mercado Baucau 2014.jpg","3c","Janina M Pawelz","CC BY 2.0",960,640],"en:Municipal Market of Baucau",0],
+  ["hotspring","Q18028439","Marobo hot springs","","TL:Bobonaro",-8.9867,125.3138,2,["Explore the beauty of Timor Leste Marobo Hot Spring. (51732390206).jpg","16","Bro. Jeffrey Pioquinto, SJ from Dublin, Ireland, Philippines","CC BY 2.0",960,540],"de:Termas do Marobo",0],
+  ["mountain","Q1539961","Mont Ramelau","","TL:Ermera",-8.9067,125.4933,30,["View to Mt Tatamailau, Ainaro on a clear day.jpg","a0","Colin Trainor","CC BY-SA 3.0",960,720],"fr:Mont Ramelau",0],
+  ["island","Q960906","Jaco","","TL:Lautém",-8.425,127.325,24,["Jaco Island.jpg","a6","Andidut","CC BY-SA 3.0",960,541],"fr:Jaco (Timor oriental)",0],
+  ["beach","Q15849384","Plage de Valu","Tutuala","TL:Lautém",-8.4123,127.3002,3,["Valu beach 2015.jpg","be","Isabel Nolasco","CC BY-SA 4.0",960,640],"en:Valu Beach",0],
+  ["beach","Q22813784","One Dollar Beach","","TL:Manatuto",-8.4773,125.8476,2,["One Dollar Beach 2015.jpg","22","Isabel Nolasco","CC BY-SA 4.0",500,333],"en:One Dollar Beach",0],
+  ["city","Q9310","Dili","","TL:Municipalité de Dili",-8.5536,125.5783,142,["Aussenministerium und Avenida de Portugal.jpg","aa","Jose Fernando Real","CC BY-SA 4.0",500,375],"fr:Dili",0],
+  ["sacred","Q15051400","An-Nur Mosque","Dili","TL:Municipalité de Dili",-8.5498,125.5602,11,["DSCI2698 Moschee Dili.JPG","1e","Ludwig Müller","CC BY-SA 4.0",960,720],"en:An-Nur Mosque (Dili)",0],
+  ["sacred","Q1736176","Cathédrale de l'Immaculée-Conception de Dili","Dili","TL:Municipalité de Dili",-8.5584,125.5676,11,["Immaculate Conception Cathedral (Dili), 2023 (01).jpg","a4","Bahnfrend","CC BY-SA 4.0",960,640],"fr:Cathédrale de l'Immaculée-Conception de Dili",0],
+  ["museum","Q16493993","Timorese Resistance Archive and Museum","","TL:Municipalité de Dili",-8.5556,125.5775,9,["Rampa entrada AMRT1.jpg","f2","Isabel Nolasco Timor","CC BY-SA 4.0",500,333],"en:Timorese Resistance Archive and Museum",0],
+  ["sacred","Q21540492","Hindu temple in Dili","","TL:Municipalité de Dili",-8.5651,125.596,8,["01 Hindutempel 2016-07-05.jpg","95","José Fernando Real","CC BY-SA 4.0",960,720],"en:Pura Girinatha",0],
+  ["castle","Q4245248","Palais Nicolau Lobato","Dili","TL:Municipalité de Dili",-8.5553,125.5631,8,["Palácio Presidente Nicolau Lobato, 2023 (01).jpg","9b","Bahnfrend","CC BY-SA 4.0",960,540],"fr:Palais Nicolau Lobato",0],
+  ["lake","Q2395022","Tasitolu","Dom Aleixo","TL:Municipalité de Dili",-8.5667,125.5,8,["Tasitolu, Dili, East Timor (310333712).jpg","dd","yeowatzup","CC BY 2.0",960,720],"en:Tasi Tolu",0],
+  ["sacred","Q4120850","Église Motael","","TL:Municipalité de Dili",-8.551,125.5706,7,["Motael Church (6395937749).jpg","8d","David Stanley from Nanaimo, Canada","CC BY 2.0",960,720],"fr:Église Motael",0],
+  ["lighthouse","Q10280196","Dili Harbor Lighthouse","","TL:Municipalité de Dili",-8.5483,125.5688,6,["Dili Harbor Lighthouse, 2023 (03).jpg","d4","Bahnfrend","CC BY-SA 4.0",960,768],"en:Dili Harbor Lighthouse",0],
+  ["castle","Q15841963","Government Palace","Dili","TL:Municipalité de Dili",-8.5543,125.5786,5,["Gouverneurspalast klein 2002.jpg","af","J. Patrick Fischer","CC BY 2.5",500,341],"en:Government Palace, Dili",0],
+  ["market","Q15834851","Municipal Market of Dili","Dili","TL:Municipalité de Dili",-8.5601,125.5791,4,["Municipal Market of Dili, 2023 (03).jpg","e7","Bahnfrend","CC BY-SA 4.0",960,639],"en:Municipal Market of Dili",0],
+  ["beach","Q640950","Areia Branca beach and hinterland","Dili","TL:Municipalité de Dili",-8.532,125.615,3,["Baía de Díli, 2018 (03).jpg","5b","Bahnfrend","CC BY-SA 4.0",960,641],"en:Areia Branca no Dolok Oan",0],
+  ["beach","Q105623153","Cristo Rei beach","","TL:Municipalité de Dili",-8.5231,125.6093,2,["Cristo Rei beach, Dili, 2018 (01).jpg","00","Bahnfrend","CC BY-SA 4.0",960,641],"en:Cristo Rei Beach",0],
+  ["beach","Q22813569","Dolok Oan Beach","Dili","TL:Municipalité de Dili",-8.522,125.614,2,["Deserted Beach (6395938771).jpg","f2","David Stanley from Nanaimo, Canada","CC BY 2.0",960,720],"en:Dolok Oan",0],
+];

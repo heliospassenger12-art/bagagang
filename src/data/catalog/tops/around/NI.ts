@@ -1,0 +1,36 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["volcano","Q4180329","Las Lajas","","NI:Boaco",12.3,-85.73,5,["Las lajas 2009-2.jpg","84","Pmoracho","CC BY-SA 4.0",960,642],"fr:Las Lajas (volcan)",0],
+  ["volcano","Q607196","Volcán San Cristóbal","","NI:Département de Chinandega",12.7035,-87.0062,24,["VolcanSanCristobal1.jpg","ac","Ryan Ballantyne -- ryos 01:28, 18 June 2006 (UTC)","CC BY-SA 2.5",960,631],"fr:San Cristóbal (volcan)",0],
+  ["mountain","Q528654","Cosigüina","","NI:Département de Chinandega",12.971,-87.5765,20,["Nicaragua volcan Cosigüina 5.jpg","78","Claude Humbert","CC BY 3.0",960,1280],"fr:Cosigüina",0],
+  ["volcano","Q2941145","Volcán Casita","","NI:Département de Chinandega",12.6892,-86.9576,4,["Mitch- Casita Mudslide.JPG","1b","United States Geological Survey","Public domain",500,367],"fr:Casita",0],
+  ["volcano","Q2964415","Chonco","","NI:Département de Chinandega",12.7034,-87.0436,3,["Volcan San Cristobal y Chonco.JPG","27","Charlie29","Public domain",960,720],"fr:Chonco",0],
+  ["mountain","Q1537774","Mombacho","","NI:Département de Granada",11.8273,-85.9599,22,["Mombacho1.jpg","03","Mr. Luigi","CC BY 2.0",500,277],"fr:Mombacho",0],
+  ["volcano","Q147245","Volcán Zapatera","","NI:Département de Granada",11.73,-85.82,19,["Ometepemap.png","30","No machine-readable author provided. TCY assumed (based on…","CC BY-SA 3.0",500,455],"fr:Zapatera",0],
+  ["lake","Q3017786","Lago de Apanás","","NI:Département de Jinotega",13.1945,-85.9764,11,["Apanaslake.jpg","98","Serenityweb1","CC BY 3.0",960,277],"fr:Lac Apanás",0],
+  ["lake","Q272380","Lac Managua","","NI:Département de León|NI:Département de Managua",12.3333,-86.4167,46,["LakeManagua Tipitapa1.jpg","59","Ryan Ballantyne -- ryos 21:39, 17 June 2006 (UTC)","CC BY-SA 2.5",960,640],"fr:Lac de Managua",0],
+  ["unesco","Q48605","Cathédrale de León","","NI:Département de León",12.435,-86.8781,32,["Nicaragua 2017-03-13 (32976253324).jpg","75","Guillaume Baviere from Uppsala, Sweden","CC BY-SA 2.0",960,598],"fr:Cathédrale de León (Nicaragua)",0],
+  ["unesco","Q1422898","Ruínas de León Viejo","","NI:Département de León",12.4005,-86.6178,27,["Leon Viejo - panoramio.jpg","97","pr47","CC BY-SA 3.0",960,720],"fr:Ruines de León Viejo",0],
+  ["volcano","Q1345487","Telica","","NI:Département de León",12.6019,-86.845,19,["Telica.jpg","b6","Lee Siebert (Smithsonian Institution)","Public domain",500,336],"fr:Telica",0],
+  ["volcano","Q607078","Volcan Cerro Negro","","NI:Département de León",12.5078,-86.7033,19,["Cerro Negro Volcano Crater Nicaragua August 2011.jpg","32","NicaPlease","CC BY-SA 3.0",960,717],"fr:Cerro Negro (volcan)",0],
+  ["volcano","Q919287","Cerro Rota","","NI:Département de León",12.5518,-86.7384,8,["Rota volcano.jpg","09","Lee Siebert, Smithsonian Institution","Public domain",500,334],"fr:Rota (volcan)",0],
+  ["volcano","Q2091580","Volcán Las Pilas","","NI:Département de León",12.4922,-86.6786,8,["Las Pilas volcanic complex.jpg","36","Lee Siebert (Smithsonian Institution)","Public domain",500,337],"fr:Las Pilas",0],
+  ["volcano","Q6021154","Volcan Momotombito","","NI:Département de León",12.3511,-86.4739,5,["Isla Momotombito in Lake Managua, and Momotombo Volcano, with San Cristobal Volcano in the distance.jpg","10","Pi3.124","CC BY-SA 4.0",960,540],"es:Momotombito",0],
+  ["hotspring","Q21528844","Hervideros de San Jacinto","","NI:Département de León",12.5818,-86.7793,2,["Hervideros de San Jacinto (1).jpg","af","Hardscarf","CC BY-SA 4.0",960,640],"es:Hervideros de San Jacinto",0],
+  ["sacred","Q1542099","Old Cathedral of Managua","","NI:Département de Managua",12.1563,-86.2713,11,["Antigua catedral de Managua (cropped).jpg","2c","OswaldoFlores88","CC BY-SA 4.0",960,1177],"en:Old Cathedral of Managua",0],
+  ["volcano","Q620603","Volcán Apoyeque","","NI:Département de Managua",12.2417,-86.3417,9,["Apoyeque nicaragua location map.jpg","7c","Nicaragua_location_map.svg : Alexrk2 derivative work: Chris…","CC BY-SA 3.0",960,817],"fr:Apoyeque",0],
+  ["ruins","Q3268269","Ancient footprints of Acahualinca","","NI:Département de Managua",12.1601,-86.2944,8,["HuellasdeAcahualinca.jpg","e2","Dr d12 at English Wikipedia ( Original text: Dr d12 )","CC BY-SA 3.0",960,685],"en:Ancient footprints of Acahualinca",0],
+  ["sacred","Q6825038","Immaculate Conception Cathedral, Managua","","NI:Département de Managua",12.1326,-86.266,7,["Managua Cathedral 2017.jpg","c4","Byralaal","CC BY-SA 4.0",960,576],"en:Immaculate Conception Cathedral, Managua",0],
+  ["theatre","Q4315115","Rubén Darío National Theatre","","NI:Département de Managua",12.1583,-86.2727,5,["Palodemayo.jpg","1f","Jorge Mejía Peralta","CC BY 2.0",960,640],"en:Rubén Darío National Theatre",0],
+  ["beach","Q6905106","Playa Montelimar","","NI:Département de Managua",11.8152,-86.5278,3,0,"en:Montelimar Beach",0],
+  ["park","Q12011264","Zoológico Nacional de Nicaragua","","NI:Département de Managua",12.0408,-86.1929,1,0,"",0],
+  ["mountain","Q613424","Volcán Masaya","","NI:Département de Masaya",11.9822,-86.1621,22,["Volcan Masaya2.jpg","40","No machine-readable author provided. Tabla assumed (based o…","CC BY-SA 3.0",500,320],"fr:Masaya (volcan)",0],
+  ["island","Q950875","Ometepe","","NI:Département de Rivas",11.4984,-85.6255,37,["ISS006-E-33030 - View of Nicaragua.jpg","89","Earth Science and Remote Sensing Unit , Lyndon B. Johnson S…","Public domain",960,654],"fr:Ometepe",0],
+  ["volcano","Q1067452","Concepción","","NI:Département de Rivas",11.5333,-85.6167,27,["Moyogalpa Puerto.jpg","6f","Martin Kulldorff","CC BY-SA 4.0",960,720],"fr:Concepción (Nicaragua)",0],
+  ["volcano","Q1156943","Maderas","","NI:Département de Rivas",11.4458,-85.515,25,["Maderas seen from the South by ET.JPG","67","Wikiwanito","Public domain",500,375],"fr:Maderas",0],
+  ["island","Q1169008","Banc de Serranilla","","CO:Archipel de San Andrés, Providencia et Santa Catalina|NI:Département de la région autonome de la Côte caraïbe Nord|US",15.8333,-79.8333,32,["Serranilla Bank ISS008-E-14980.jpg","35","ISS Expedition 8 crew","Public domain",960,960],"fr:Banc de Serranilla",0],
+  ["volcano","Q2530709","Volcán Azul","","NI:Région autonome de la Côte caraïbe Sud",12.5535,-83.9589,6,["Вулкан Азул.jpg","8f","NASA Landsat7 image (worldwind.arc.nasa.gov)","Public domain",500,341],"fr:Volcán Azul",0],
+];

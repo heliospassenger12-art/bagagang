@@ -1,0 +1,35 @@
+// GÉNÉRÉ par docs/tops/autour.py depuis les fichiers rows/ (Wikidata CC0, Wikimedia Commons) : ne pas modifier à la main.
+import type { AroundRow } from '@/domain/aroundPlaces';
+
+// prettier-ignore
+export const ROWS: readonly AroundRow[] = [
+  ["city","Q3703","Bamako","Bamako","ML",12.6458,-7.9922,157,["Bamako ACI 2000 Aeriel.jpg","e5","Mark Fischer","CC BY-SA 4.0",960,539],"fr:Bamako",0],
+  ["mountain","Q116675","Tenakourou","","BF:Tannounyan|ML",10.75,-5.4167,22,["Mt Tenakourou MS 1954.JPG","71","Marco Schmidt [1]","CC BY-SA 2.5",960,640],"fr:Tenakourou",0],
+  ["lake","Q1270436","Lac Débo","","ML",15.3444,-4.1958,20,["Niger River Center Island.jpg","7c","Jialiang Gao www.peace-on-earth.org","CC BY-SA 3.0",500,328],"fr:Lac Débo",0],
+  ["sacred","Q2477311","Grande Mosquée de Bamako","Bamako","ML",12.6469,-7.9931,14,["Mosque-maison-guide.jpg","81","FADI-BUREAU-FRANCE","CC BY-SA 4.0",500,333],"fr:Grande Mosquée de Bamako",0],
+  ["lake","Q3111939","Lac Figuibine","","ML",16.75,-4.0,14,["Faguibine mali.jpg","79","NASA","Public domain",500,490],"fr:Lac Figuibine",0],
+  ["nationalpark","Q894983","Parc national de la Boucle du Baoulé","","ML",14.0833,-8.8833,14,["Un-mali Kayes Region.png","4c","T L Miles","Public domain",500,429],"fr:Parc national de la Boucle du Baoulé",0],
+  ["lake","Q3658491","Lac Manantali","","ML",13.158,-10.344,11,["10.34748W 13.10430N.png","9b","Photograph: NASA","Public domain",960,658],"fr:Lac Manantali",0],
+  ["sacred","Q2942903","Cathédrale du Sacré-Cœur-de-Jésus de Bamako","Bamako","ML",12.6435,-7.9996,6,["Bamako Cathedral.jpg","17","Upyernoz","CC BY 2.0",960,618],"fr:Cathédrale du Sacré-Cœur-de-Jésus de Bamako",0],
+  ["canyon","Q4786032","Gorges de Talari","","ML",13.7833,-10.9667,4,["FleuveSénégal1889.jpg","f0","Unknown author Unknown author","Public domain",960,509],"fr:Gorges de Talari",0],
+  ["museum","Q1867505","Musée national du Mali","Bamako","ML",12.6586,-7.9993,11,0,"fr:Musée national du Mali",0],
+  ["nationalpark","Q4841344","Parc national du Bafing","","ML",13.8,-10.8167,8,0,"en:Bafing National Park",0],
+  ["nationalpark","Q3364460","Parc national de Kouroufing","","ML",12.8333,-10.4167,7,0,"fr:Parc national de Kouroufing",0],
+  ["nationalpark","Q3364486","Parc national de Wango","","ML",12.897,-10.76,7,0,"fr:Parc national de Wango",0],
+  ["tower","Q39087","Tour de la BCEAO","Bamako","ML",12.6325,-7.9984,6,0,"fr:Tour de la BCEAO (Bamako)",0],
+  ["museum","Q105706883","Musée de la Femme Muso Kunda","","ML:Bamako",12.669,-7.9529,7,["Ecole Bahaben Santara de Bamako (3).jpg","e3","KAG1LP2MDIAKITE","CC BY-SA 4.0",500,890],"fr:Musée de la Femme Muso Kunda",0],
+  ["unesco","Q503823","Tombeau des Askia","Gao","ML:Gao",16.2897,-0.0444,53,["Askia.jpg","ab","Taguelmoust","CC BY-SA 3.0",500,375],"fr:Tombeau des Askia",0],
+  ["waterfall","Q606130","Chutes de Gouina","","ML:Kayes",14.015,-11.1025,12,["Chutes Gouina3.jpg","8e","Jacques Taberlet","CC BY-SA 3.0",960,540],"fr:Chutes de Gouina",0],
+  ["waterfall","Q604144","Chutes du Félou","","ML:Kayes",14.3564,-11.3453,8,["Chutes Felou4.jpg","5b","Jacques Taberlet","CC BY 3.0",960,540],"fr:Chutes du Félou",0],
+  ["sacred","Q683632","Grande Mosquée de Djenné","Djenné","ML:Mopti",13.9053,-4.5556,55,["Great Mosque of Djenné 1.jpg","ce","Andy Gilham","CC BY-SA 3.0",960,720],"fr:Grande mosquée de Djenné",0],
+  ["unesco","Q650546","Falaise de Bandiagara","Pays Dogon","ML:Mopti",14.4167,-3.3167,42,["Bandiagara escarpment 1.jpg","9f","Ferdinand Reus from Arnhem, the Netherlands","CC BY-SA 2.0",960,1440],"fr:Falaise de Bandiagara",0],
+  ["unesco","Q15278644","Villes anciennes de Djenné","Djenné","ML:Mopti",13.9064,-4.555,17,["Djenné.jpg","d7","Devriese","CC BY 3.0",960,640],"fr:Villes anciennes de Djenné",0],
+  ["ruins","Q607668","Djenné-Djeno","Cercle de Djenné","ML:Mopti",13.89,-4.5403,13,["Djenné Moschee.jpg","4d","The original uploader was Euronaut at German Wikipedia . La…","CC BY-SA 3.0",500,237],"fr:Djenné-Djeno",0],
+  ["sacred","Q2383511","Grande mosquée de Mopti","Mopti","ML:Mopti",14.4939,-4.1967,10,["Mosque Mopti.jpg","3d","jst","CC BY-SA 1.0",500,331],"fr:Grande Mosquée de Mopti",0],
+  ["lake","Q2723824","Lac de Sélingué","","ML:Région de Sikasso",11.6167,-8.2333,13,["Lac Sélingué2.jpg","e3","Olivier EPRON","CC BY 2.5",500,333],"fr:Lac de Sélingué",0],
+  ["sacred","Q3115100","Grande mosquée du vendredi","Niono","ML:Région de Ségou",14.2507,-5.9999,7,["Grande Mosquée du Vendredi de Niono (Mali).JPG","a5","Alexandre MAGOT","CC BY-SA 3.0",960,641],"fr:Grande Mosquée du Vendredi de Niono",0],
+  ["unesco","Q9427","Tombouctou","","ML:Région de Tombouctou",16.7735,-3.0074,109,["Donkeys, Timbuktu.jpg","67","Flickr user: Emilio Labrador Santiago de Chile https://www.…","CC BY 2.0",960,660],"fr:Tombouctou",0],
+  ["sacred","Q1265294","Médersa Sankore","Tombouctou","ML:Région de Tombouctou",16.7758,-3.0056,24,["Sankore Moske Timboektoe.JPG","77","Baz Lecocq at nl.wikipedia","CC BY 2.5 nl",500,667],"fr:Sankoré",0],
+  ["sacred","Q2480949","Mosquée Djinguereber","Tombouctou","ML:Région de Tombouctou",16.7714,-3.01,21,["Djingareiber cour.jpg","dd","KaTeznik","CC BY-SA 2.0 fr",960,1280],"fr:Mosquée Djingareyber",0],
+  ["sacred","Q2843735","Mausolée de Sidi Yahya Mosquée","Tombouctou","ML:Région de Tombouctou",16.7723,-3.0072,10,["Fortier 361 Timbuktu Sidi-Yabya Mosque.jpg","e4","Edmond Fortier (1862-1928)","Public domain",960,605],"fr:Mosquée de Sidi Yahya",0],
+];

@@ -19,6 +19,8 @@ import { useMyProfile } from '@/features/profile/useMyProfile';
 import { knownStopPoint } from '@/features/roadtrip/routePoints';
 import { useFocusDestination } from '@/features/roadtrip/useFocusDestination';
 
+import { useAround } from './useAround';
+
 export interface PlacedStep {
   event: PlanEvent;
   point: GeoPoint;
@@ -39,11 +41,15 @@ export function useDiscoverData(ctx: TripContext) {
   // Road trip : l'étape regardée (choisie, sinon celle du jour, sinon la première).
   const focus = useFocusDestination(trip);
 
+  const around = useAround(focus);
+
   return useMemo(() => {
     // Sans goûts réglés pour ce voyage, ceux de la fiche personnelle comptent (en privé).
     const rows = withProfileThemes(storedRows, tripId, me.id, profile, profile?.updatedAt ?? trip.createdAt);
     const city = catalogCityFor(focus);
-    const places = catalogPlacesOf(city?.key);
+    // Hors catalogue (Laponie, Islande…) : les lieux les plus connus de la région, jamais un écran vide.
+    const places = city ? catalogPlacesOf(city.key) : (around?.places ?? []);
+    const reachKm = city ? null : (around?.reachKm ?? null);
     const profiles = profilesForViewer(rows, trip, me.id);
     const agreement = groupAgreement(rows, trip, me.id);
     const myRow = interestsOf(rows, tripId, me.id);
@@ -55,14 +61,14 @@ export function useDiscoverData(ctx: TripContext) {
     const resort = city ? null : skiResortFor(focus);
     // Sans ville du catalogue : un lieu que l'app sait placer (station, idée de « Où partir ? »), sinon le milieu des étapes.
     const known = city ? null : knownStopPoint(focus);
-    const center = city?.center ?? known ?? centerOf(steps.map((step) => step.point));
+    const center = city?.center ?? known ?? around?.center ?? centerOf(steps.map((step) => step.point));
     // Road trip : les jours de l'étape regardée quand ils sont connus, sinon tout le voyage.
     const stay = stayAt(trip.destination, trip.startDate, trip.endDate, focus);
     const seasonal = splitByStay(SEASONAL_EVENTS, city?.key, stay, todayISO(new Date(), trip.timezone));
     // Nom du lieu pour les recherches web « sur le moment » : la ville connue, sinon l'étape telle qu'écrite.
     const placeName = city?.name ?? focus;
-    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, resort, centerKnown: known !== null };
-  }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus]);
+    return { city, places, profiles, agreement, myRow, steps, center, radiusKm, rows, seasonal, stay, placeName, resort, centerKnown: known !== null || !!around, reachKm };
+  }, [storedRows, profile, events, trip, tripId, me.id, radiusKm, focus, around]);
 }
 
 export type DiscoverData = ReturnType<typeof useDiscoverData>;

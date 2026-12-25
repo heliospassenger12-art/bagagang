@@ -40,7 +40,7 @@ export function PlaceThumb({ place, size = 48 }: { place: Place; size?: number }
           accessible
           accessibilityLabel={t('discover.place.illustrationA11y', { dish: photo.illustration })}
           testID="place-thumb-illustration">
-          <Text variant="caption" tone="inverse" style={styles.bandText} numberOfLines={1} adjustsFontSizeToFit>
+          <Text variant="caption" style={[styles.bandText, { color: colors.onInverseSurface }]} numberOfLines={1} adjustsFontSizeToFit>
             {t('discover.place.illustration')}
           </Text>
         </View>

@@ -356,13 +356,12 @@ export const trip = {
     /** VoiceOver. */
     stepA11y: '{step}, étape {index} sur {total}, {state}',
     state: { done: 'faite', skipped: 'passée', started: 'commencée', todo: 'à faire' },
+    moreIdeas: 'Continuer les idées',
     missing: {
       bags: { one: 'Il reste {count} chose à mettre dans la valise.', other: 'Il reste {count} choses à mettre dans la valise.' },
       bagsEmpty: 'Votre liste est encore vide.',
       tickets: 'Il manque le billet de « {title} ».',
       lodging: 'Il manque {what}.',
-      place: 'l’adresse',
-      point: 'le point sur la carte',
       end: 'le dernier jour',
       wishes: 'Thèmes choisis. Il reste à dire ce qui vous tente.',
     },
@@ -385,7 +384,7 @@ export const trip = {
       bags: {
         name: 'Valises',
         question: 'On fait les valises ?',
-        hint: 'Une liste adaptée à votre voyage.',
+        hint: 'Une liste adaptée à votre voyage et à votre programme.',
         action: 'Faire ma liste',
         finish: 'Finir ma valise',
         next: 'Faire ma valise',
@@ -395,12 +394,12 @@ export const trip = {
       tickets: {
         name: 'Billets',
         question: 'Déjà des billets ?',
-        hint: 'Avion, train, bateau, bus.',
+        hint: 'Aller et retour. Avion, train, bateau, bus.',
         action: 'Ajouter un billet',
         finish: 'Ajouter le billet',
         next: 'Ajouter mes billets',
         done: 'Billets : c’est rangé.',
-        open: 'Voir mes billets',
+        open: 'Voir ou ajouter un billet',
       },
       lodging: {
         name: 'Logement',
@@ -432,6 +431,14 @@ export const trip = {
         done: 'Programme : c’est lancé.',
         open: 'Voir le programme',
       },
+    },
+    /** Étape Billets quand on part par ses propres moyens (voiture, moto, covoiturage…) : rien à ranger, donc faite. */
+    byCar: {
+      action: 'On y va par nos propres moyens',
+      done: 'Par nos propres moyens : pas de billet.',
+      open: 'Ajouter un billet quand même',
+      sticker: 'En route !',
+      undo: 'Finalement, il y a des billets',
     },
     /** Petit texte des autocollants (très court). */
     sticker: {

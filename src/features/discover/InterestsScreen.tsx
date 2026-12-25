@@ -67,6 +67,8 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const data = useDiscoverData(ctx);
   const { myRow, places } = data;
   const [query, setQuery] = useState('');
+  // La loupe des thèmes : `null` = fermée.
+  const [themeQuery, setThemeQuery] = useState<string | null>(null);
 
   const style = tripStyle(trip);
   // En pleine nature, « Musées » venu de ma fiche ne compte pas (il reste gardé pour les autres voyages).
@@ -82,11 +84,11 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
   const candidates = useSwipeCandidates(ctx, places);
   const known = useMemo(() => {
     const lodgings = data.steps.filter((step) => step.event.type === 'lodging').map((step) => ({ ownerId: step.event.ownerId, point: step.point }));
-    const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id);
+    const center = swipeCenter(lodgings, data.city?.center ?? data.center, me.id, data.reachKm);
     // Des envies à dates (concert, festival) ont leur suite, même sans lieu connu.
     if (eventTastes.some((taste) => eventPlaceKinds([taste]).length === 0)) return FEW_IDEAS;
     const wanted = themes.length + eventTastes.length > 0 ? themes : featuredThemes(style);
-    return swipePool(candidates, { themes: wanted, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center }).length;
+    return swipePool(candidates, { themes: wanted, kinds: eventPlaceKinds(eventTastes), profiles: data.profiles, center, reachKm: data.reachKm }).length;
   }, [candidates, data, eventTastes, me.id, themes, style]);
   const wild = isWildStyle(style);
   const wishes = useMemo(() => myRow?.wishes ?? [], [myRow]);
@@ -171,7 +173,21 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
 
         {/* --- Thèmes ----------------------------------------------------------------- */}
         <View style={{ gap: spacing.sm }}>
-          <TripStyleTitle trip={trip} meId={me.id} />
+          <TripStyleTitle trip={trip} meId={me.id} searching={themeQuery !== null} onToggleSearch={() => setThemeQuery((value) => (value === null ? '' : null))} />
+          {themeQuery === null ? null : (
+            <TextField
+              accessibilityLabel={t('discover.themeSearch.open')}
+              placeholder={t('discover.themeSearch.placeholder')}
+              value={themeQuery}
+              onChangeText={setThemeQuery}
+              left={<Icon name="search-outline" size={18} tone="tertiary" />}
+              autoFocus
+              autoCorrect={false}
+              maxLength={40}
+              returnKeyType="search"
+              testID="theme-search"
+            />
+          )}
           {toIdeas && known < FEW_IDEAS ? (
             <Text variant="callout" tone="secondary" testID="interests-few">
               {t(known > 0 ? (wild ? 'discover.tripStyles.fewWild' : 'discover.tripStyles.few') : wild ? 'discover.tripStyles.noneWild' : 'discover.tripStyles.none')}
@@ -192,6 +208,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
             key={style}
             style={style}
             nearby={nearby}
+            query={themeQuery ?? ''}
             themes={themes}
             onToggle={toggle}
             events={{ chosen: eventTastes, onToggle: (taste) => {
@@ -273,7 +290,7 @@ function InterestsContent({ ctx }: { ctx: TripContext }) {
                       {index > 0 ? <Divider inset={spacing.lg} /> : null}
                       <ListRow
                         title={place.name}
-                        subtitle={kindLabel(place.kind)}
+                        subtitle={kindLabel(place.kind, place.topKind)}
                         left={<PlaceThumb place={place} size={44} />}
                         right={<Icon name="add-circle" size={26} tone="primary" />}
                         accessibilityLabel={t('discover.interests.addWish', { name: place.name })}
