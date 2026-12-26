@@ -22,6 +22,9 @@ import { Governor, LEVELS, type Quality } from './quality';
 import { paintStars } from './stars';
 import { earthStyle, FONT, IGN_BOUNDS } from './style';
 import { TraceLayer } from './trace';
+import { TravellerLayer } from './travellers/layer';
+import { NameBoard } from './travellers/names';
+import { Rides, shotOf } from './travellers/rides';
 import { Fleet, latOf, lonOf } from './vehicles/fleet';
 import { TrafficLayer } from './vehicles/layer';
 import { PlateLayer } from './vehicles/plates';
@@ -50,6 +53,10 @@ const GLIDE_END = 160;
 /** Véhicules : un pas d'image fait au plus ce nombre de points, sans dépasser ces délais entre deux images (ms). */
 const STEP_PX = 0.4;
 const REDRAW = { fast: 33, slow: 240 };
+/** Un voyageur répond au doigt jusqu'à cette distance de son véhicule. */
+const RIDER_TOUCH = 34;
+/** Un ciel vide : celui du voyageur raconté le remplace (`travellers/layer.ts`). */
+const NO_SKY = { 'sky-color': 'rgba(0,0,0,0)', 'horizon-color': 'rgba(0,0,0,0)', 'fog-color': 'rgba(0,0,0,0)', 'atmosphere-blend': 0 } as const;
 /** Image finie : tout doit être arrivé et immobile pendant `quiet` vérifications de suite ; au bout de `most`, on prend ce qu'il y a. */
 const PICTURE = { every: 250, quiet: 5, most: 60 };
 
@@ -82,6 +89,9 @@ export class EarthView {
   private readonly traffic = new TrafficLayer(this.fleet);
   private readonly plates: PlateLayer;
   private readonly tag: VehicleTag;
+  private readonly rides = new Rides();
+  private readonly travellers: TravellerLayer;
+  private readonly names: NameBoard;
   private readonly projector: Projector;
   private readonly pins: PinBoard;
   private readonly puffs: Puffs;
@@ -181,6 +191,8 @@ export class EarthView {
       size: () => this.size(),
       onTag: (place) => (place ? this.tag.place(place, this.size()) : this.tag.hide()),
     });
+    this.travellers = new TravellerLayer(this.rides, assets, version ? `?v=${version}` : '');
+    this.names = new NameBoard(map.getCanvasContainer(), this.rides, this.projector, (id) => onEvent({ type: 'traveller', id }));
     this.puffs = new Puffs(this.root, assets);
     this.credits = new Credits(this.root, options);
     this.motion = new Motion(map, {
@@ -195,7 +207,12 @@ export class EarthView {
         const mover = this.fleet.find(id);
         return mover ? { lon: lonOf(mover.x), lat: latOf(mover.y) } : null;
       },
+      shot: (id, clock) => {
+        const ride = this.rides.find(id);
+        return ride ? shotOf(ride, this.rides.now(), clock) : null;
+      },
     });
+    this.applyTravellers(options);
     this.fleet.update(options.vehicles, performance.now());
     this.choose(options.vehicleId);
     this.applyQuality(this.governor.quality);
@@ -221,6 +238,7 @@ export class EarthView {
     else if (command.type === 'tilt') this.tilt(command.pitch);
     else if (command.type === 'fit') this.fit(command.points, command.maxZoom, command.ms, command.pitch);
     else if (command.type === 'follow') this.follow(command);
+    else if (command.type === 'ride') this.ride(command.id);
     else if (command.type === 'snapshot') this.snapshot(command);
   }
 
@@ -257,6 +275,7 @@ export class EarthView {
 
   private styleFor(options: EarthOptions): StyleSpecification {
     const style = earthStyle({ theme: options.theme, look: this.look, labels: options.labels, assets: this.setup.assets });
+    if (options.sceneId !== null) style.sky = NO_SKY;
     const at = style.layers.findIndex((layer) => layer.id.startsWith('name-'));
     style.sources['over-lines'] = { type: 'geojson', data: lineFeatures(options.lines) as never };
     style.sources['over-circles'] = { type: 'geojson', data: circleFeatures(options.circles) as never };
@@ -286,6 +305,7 @@ export class EarthView {
     if (next.stops !== before.stops) (map.getSource('over-stops') as GeoJSONSource | undefined)?.setData(stopFeatures(next.stops) as never);
     if (next.vehicles !== before.vehicles) this.fleet.update(next.vehicles, performance.now(), next.calm);
     if (next.vehicleId !== before.vehicleId) this.choose(next.vehicleId);
+    if (next.travellers !== before.travellers || next.clock !== before.clock || next.sceneId !== before.sceneId) this.applyTravellers(next);
     if (next.pins !== before.pins) (map.getSource('over-pins') as GeoJSONSource | undefined)?.setData(pinFeatures(next.pins) as never);
     if (JSON.stringify(next.padding) !== JSON.stringify(before.padding)) {
       // En plein vol, la nouvelle place se prend en glissant ; sinon tout de suite.
@@ -303,6 +323,18 @@ export class EarthView {
   private choose(id: string | null) {
     this.traffic.selectedId = this.plates.selectedId = id;
     if (id === null) this.tag.hide();
+  }
+
+  private applyTravellers({ travellers, clock, sceneId, theme, look, labels }: EarthOptions) {
+    const { rides } = this;
+    if (rides.sceneId !== sceneId && this.loaded) {
+      const { sky } = sceneId === null ? earthStyle({ theme, look, labels, assets: '' }) : { sky: NO_SKY };
+      if (sky) this.map.setSky(sky);
+    }
+    rides.clock = clock;
+    rides.sceneId = sceneId;
+    rides.update(travellers);
+    this.haze.enabled = sceneId === null;
   }
 
   private lookAt({ lon, lat, zoom }: EarthCamera): EarthLook {
@@ -329,6 +361,7 @@ export class EarthView {
     this.trace.setTheme(theme);
     this.traffic.setTheme(theme);
     this.plates.setTheme(theme);
+    this.travellers.setTheme(theme);
     if (this.map.hasImage(STOP_PILL)) this.map.updateImage(STOP_PILL, stopPill(theme).data);
     this.paintSky();
   }
@@ -341,6 +374,7 @@ export class EarthView {
     this.city.calm = calm;
     this.traffic.calm = calm;
     this.plates.calm = calm;
+    this.travellers.calm = calm;
     // Sur les vraies photos, des immeubles dessinés seraient de trop.
     this.city.enabled = this.trace.enabled = buildings && this.look === 'drawn';
     this.clouds.drift = !calm;
@@ -397,7 +431,7 @@ export class EarthView {
     const { map } = this;
     const names = this.style.layers.find((layer) => layer.id.startsWith('name-'))?.id;
     for (const layer of [this.haze, this.city, this.trace, this.traffic, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
-    for (const layer of [this.letters, this.projector, this.plates]) {
+    for (const layer of [this.travellers, this.letters, this.projector, this.plates]) {
       if (!map.getLayer(layer.id)) map.addLayer(layer);
       // Un habillage changé ajoute ses noms à la fin : nos dessins repassent devant.
       else map.moveLayer(layer.id);
@@ -445,7 +479,14 @@ export class EarthView {
   private full(camera: EarthCamera, size: { width: number; height: number }): FullCamera {
     const frame = { ...size, padding: this.options.padding };
     const zoom = camera.zoom === WORLD ? worldZoom(frame, camera.lat) : camera.zoom;
-    return { lon: camera.lon, lat: camera.lat, zoom, pitch: Math.min(camera.pitch ?? 0, pitchLimit(zoom)), bearing: camera.bearing ?? 0 };
+    return { lon: camera.lon, lat: camera.lat, zoom, pitch: Math.min(camera.pitch ?? 0, this.pitchLimit(zoom)), bearing: camera.bearing ?? 0 };
+  }
+
+  /** Autour des voyageurs, on se penche même vu de haut : on voit mieux les véhicules, et l'horizon de celui que l'on raconte. */
+  private pitchLimit(zoom: number): number {
+    const { sceneId, travellers } = this.options;
+    if (sceneId !== null) return pitchLimit(zoom + 6);
+    return travellers.some((traveller) => !traveller.small) ? Math.max(pitchLimit(zoom), Math.min(46, pitchLimit(zoom + 3.5))) : pitchLimit(zoom);
   }
 
   private fly({ camera, ms, voyage, name }: Omit<Extract<EarthCommand, { type: 'fly' }>, 'type'>, aim = () => this.full(camera, this.size())) {
@@ -491,6 +532,17 @@ export class EarthView {
     else this.motion.follow(id);
   }
 
+  /** Accompagne un voyageur. Tant que la carte n'est pas montrée, elle s'ouvre directement sur lui. */
+  private ride(id: string) {
+    this.opening = this.glide = null;
+    this.letters.hide();
+    this.pins.hush(null);
+    this.byUser = false;
+    this.leaning = true;
+    if (this.rides.find(id)) this.motion.ride(id, !this.shown);
+    if (!this.loaded) this.opening = this.camera();
+  }
+
   /**
    * Glisse vers un but. Il est recalculé si la place change en route : dans l'app, toucher une ligne fait partir la carte
    * ET ouvre sa fiche juste après, qui prend de la place en bas.
@@ -522,7 +574,7 @@ export class EarthView {
   }
 
   private tilt(asked?: number) {
-    const pitch = Math.min(asked ?? (this.map.getPitch() > 25 ? 0 : 62), pitchLimit(this.map.getZoom()));
+    const pitch = Math.min(asked ?? (this.map.getPitch() > 25 ? 0 : 62), this.pitchLimit(this.map.getZoom()));
     this.leaning = true;
     this.ease(() => ({ pitch }), 600);
   }
@@ -546,9 +598,10 @@ export class EarthView {
     const change = Math.abs(zoom - this.lastZoom);
     this.lastZoom = zoom;
     let next = pitch;
-    if (zoom < 9) this.leaning = false;
-    if (this.options.lean && !this.leaning && change > 0) next += (naturalPitch(zoom) - pitch) * Math.min(1, change * 1.6);
-    next = Math.min(next, pitchLimit(zoom));
+    const scene = this.options.sceneId !== null;
+    if (zoom < 9 && !scene) this.leaning = false;
+    if (this.options.lean && !this.leaning && !scene && change > 0) next += (naturalPitch(zoom) - pitch) * Math.min(1, change * 1.6);
+    next = Math.min(next, this.pitchLimit(zoom));
     return Math.abs(next - pitch) > 0.01 ? { pitch: next } : {};
   }
 
@@ -678,12 +731,25 @@ export class EarthView {
 
   private press({ point, lngLat }: MapMouseEvent) {
     if (this.held) return;
+    const rider = this.riderAt(point.x, point.y);
+    if (rider) return this.onEvent({ type: 'traveller', id: rider });
     const vehicle = this.plates.hit(point.x, point.y);
     // Une plaque passe avant tout ; le nom écrit d'un arrêt, avant un véhicule qui est seulement à côté.
     const stop = vehicle?.onPlate ? null : (this.stopNamedAt(point.x, point.y) ?? (vehicle ? null : this.stopAt(point.x, point.y)));
     if (stop) return this.onEvent({ type: 'stop', id: stop });
     if (vehicle) return this.onEvent({ type: 'vehicle', id: vehicle.id });
     this.onEvent({ type: 'press', lon: lngLat.lng, lat: lngLat.lat, zoom: this.map.getZoom() });
+  }
+
+  /** Le voyageur dont on touche le véhicule. */
+  private riderAt(x: number, y: number): string | null {
+    let best: { id: string; away: number } | null = null;
+    for (const { traveller, lon, lat, lift } of this.rides.list) {
+      const spot = this.projector.project(lon, lat, lift);
+      const away = spot ? Math.hypot(spot.x - x, spot.y - y) : Infinity;
+      if (away < RIDER_TOUCH && (!best || away < best.away)) best = { id: traveller.id, away };
+    }
+    return best?.id ?? null;
   }
 
   /** L'arrêt dont on touche le nom. */
@@ -715,6 +781,7 @@ export class EarthView {
     this.projector.setView(width, height, fov, map.getCenter().lng);
     const moving = map.isMoving() || this.motion.running;
     this.pins.frame({ zoom, pitch: map.getPitch(), width, height, moving });
+    if (this.rides.size || this.names.any) this.names.frame(width, height, this.perPixel(zoom));
     if (this.motion.travelling) this.puffs.frame(zoom, width, height, earthColors[this.options.theme].haze);
     else this.puffs.hide();
     // Suivre un bus se fait exprès au ralenti : ce n'est pas un téléphone qui peine.
@@ -724,17 +791,26 @@ export class EarthView {
 
   /** Les véhicules avancent sans qu'on y touche : l'image suivante attend qu'ils aient bougé assez pour que ça se voie. */
   private keepMoving(zoom: number) {
-    if (this.redrawTimer || !this.fleet.size) return;
+    if (this.redrawTimer) return;
     const { calm, vehicleId } = this.options;
     const beating = vehicleId !== null && !calm;
-    if (!this.fleet.moving && !beating) return;
-    const perPixel = (EARTH_KM * 1000 * Math.cos((this.map.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** zoom);
-    const speed = this.fleet.topSpeed(performance.now()) / perPixel;
-    const wait = Math.max(REDRAW.fast, Math.min(beating ? 60 : REDRAW.slow, (1000 * STEP_PX) / Math.max(0.01, speed)));
+    const waits: number[] = [];
+    const riders = this.rides.wait(calm);
+    if (riders !== null) waits.push(riders);
+    if (this.fleet.size && (this.fleet.moving || beating)) {
+      const speed = this.fleet.topSpeed(performance.now()) / this.perPixel(zoom);
+      waits.push(Math.max(REDRAW.fast, Math.min(beating ? 60 : REDRAW.slow, (1000 * STEP_PX) / Math.max(0.01, speed))));
+    }
+    if (!waits.length) return;
     this.redrawTimer = window.setTimeout(() => {
       this.redrawTimer = 0;
       if (this.alive && !document.hidden) this.map.triggerRepaint();
-    }, wait);
+    }, Math.min(...waits));
+  }
+
+  /** Mètres dans un point de l'écran, au centre. */
+  private perPixel(zoom: number): number {
+    return (EARTH_KM * 1000 * Math.cos((this.map.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** zoom);
   }
 
   private groundAt(lon: number, lat: number): number {
@@ -747,6 +823,7 @@ export class EarthView {
     this.city.groundChanged();
     this.trace.setGround(ground);
     this.fleet.setGround(ground);
+    this.travellers.ground = ground;
   }
 
   private tell(settled: boolean) {

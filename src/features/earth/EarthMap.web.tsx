@@ -7,7 +7,7 @@ import type { EarthCamera, EarthCommand, EarthEvent } from '@/earth/protocol';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
-import { followAfter } from './followAfter';
+import { followAfter, openingOrders } from './followAfter';
 import { EARTH_VERSION, earthFolder, earthWorks, loadEarth } from './loadEarth';
 import { useEarthLife } from './useEarthLife';
 
@@ -19,7 +19,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   const camera = useRef<Required<EarthCamera> | null>(null);
   /** Ordres donnés avant que la carte soit ouverte. */
   const waiting = useRef<EarthCommand[]>([]);
-  /** Le véhicule suivi, à reprendre si la carte est rouverte. */
+  /** Le véhicule ou le voyageur suivi, à reprendre si la carte est rouverte. */
   const follow = useRef<EarthCommand | null>(null);
   const settings = useEarthSettings(props);
   const latest = useRef({ props, settings });
@@ -44,6 +44,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       zoomBy: (factor) => send({ type: 'zoomBy', factor }),
       tilt: (pitch) => send({ type: 'tilt', pitch }),
       follow: (id, view) => send({ type: 'follow', id, ...view }),
+      ride: (id) => send({ type: 'ride', id }),
       camera: () => camera.current,
     }),
     [send],
@@ -61,7 +62,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       }
       if (event.type === 'ready') {
         onReady();
-        if (follow.current) send(follow.current);
+        if (follow.current?.type === 'follow') send(follow.current);
         const order = pictureOrder(latest.current.props);
         if (order) send(order);
       } else if (event.type === 'snapshot' && event.key === STILL) onPicture(event.data);
@@ -84,7 +85,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
           hear,
         );
         earth.current = opened;
-        for (const command of waiting.current) opened.send(command);
+        for (const command of openingOrders(waiting.current, follow.current)) opened.send(command);
         waiting.current = [];
         watcher = new ResizeObserver(() => opened.resize());
         watcher.observe(box);

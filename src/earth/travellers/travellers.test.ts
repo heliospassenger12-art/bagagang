@@ -1,0 +1,153 @@
+import type { EarthTraveller } from '../protocol';
+import { CLEAR, sceneLight, skyAt } from './light';
+import { Pile } from './pile';
+import { aboveClouds, LENGTH, Rides, shotOf } from './rides';
+import { invert } from './space';
+import { distanceBetween, headingBetween, Track, type TrackPoint } from './track';
+
+const HOUR = 3_600_000;
+const T0 = Date.parse('2026-12-26T12:00:00Z');
+/** Ajaccio → au-dessus des Alpes → Luxembourg. */
+const flight: TrackPoint[] = [
+  [8.8, 41.92, 0, T0],
+  [8.4, 43.5, 11000, T0 + 0.4 * HOUR],
+  [6.6, 48.6, 11000, T0 + 1.2 * HOUR],
+  [6.2, 49.62, 0, T0 + 1.6 * HOUR],
+];
+const plane: EarthTraveller = { id: 'ami', kind: 'plane', track: flight, color: '#0A7E8C', label: 'Ami' };
+
+describe('chemin daté', () => {
+  const track = new Track(flight);
+
+  it('attend au départ, s’arrête à l’arrivée, avance entre les deux', () => {
+    expect(track.distanceAt(T0 - HOUR)).toBe(0);
+    expect(track.distanceAt(T0 + 9 * HOUR)).toBe(track.length);
+    const half = track.placeAt(track.distanceAt(T0 + 0.8 * HOUR));
+    expect(half.lon).toBeCloseTo(7.5, 2);
+    expect(half.metres).toBe(11000);
+    expect(track.length / 1000).toBeGreaterThan(850);
+    expect(track.length / 1000).toBeLessThan(900);
+    expect(track.top).toBe(11000);
+  });
+
+  it('bouge seulement pendant le trajet, pas à un arrêt', () => {
+    const stop = new Track([[0, 45, 0, 0], [1, 45, 0, HOUR], [1, 45, 0, 1.2 * HOUR], [2, 45, 0, 2 * HOUR]]);
+    expect([-1000 * 60, 0.5 * HOUR, 1.1 * HOUR, 1.5 * HOUR, 3 * HOUR].map((ms) => stop.movingAt(ms))).toEqual([false, true, false, true, false]);
+    // Deux points au même endroit ne font pas d'erreur de calcul.
+    expect(stop.placeAt(stop.distanceAt(1.1 * HOUR)).lon).toBeCloseTo(1, 9);
+  });
+
+  it('regarde où il va, et prolonge tout droit au-delà des bouts', () => {
+    expect(headingBetween({ lon: 0, lat: 0 }, { lon: 0, lat: 1 })).toBeCloseTo(0);
+    expect(headingBetween({ lon: 0, lat: 0 }, { lon: 1, lat: 0 })).toBeCloseTo(90);
+    expect(track.headingAt(0, 1000)).toBeCloseTo(headingBetween({ lon: 8.8, lat: 41.92 }, { lon: 8.4, lat: 43.5 }), 0);
+    const straight = new Track([[0, 0, 0, 0], [1, 0, 0, HOUR]]);
+    expect(straight.placeAt(-straight.length / 10).lon).toBeCloseTo(-0.1);
+    expect(straight.placeAt(straight.length * 1.1).lon).toBeCloseTo(1.1);
+  });
+
+  it('passe de l’autre côté du Pacifique sans faire le tour du monde', () => {
+    const pacific = new Track([[179, -17, 0, 0], [-179, -17, 0, HOUR]]);
+    expect(pacific.length / 1000).toBeCloseTo(distanceBetween({ lon: 0, lat: -17 }, { lon: 2, lat: -17 }) / 1000, 3);
+    expect(pacific.placeAt(pacific.length / 2).lon).toBeCloseTo(180);
+  });
+
+  it('un seul point, ou aucun : rien ne casse', () => {
+    for (const points of [[], [[5, 45, 0, T0]]] as TrackPoint[][]) {
+      const still = new Track(points);
+      expect(still.length).toBe(0);
+      expect(still.movingAt(T0)).toBe(false);
+      expect(Number.isFinite(still.headingAt(0, 100))).toBe(true);
+    }
+  });
+});
+
+describe('ciel d’un voyageur', () => {
+  const rainy = { at: T0, clouds: 1, rain: 1, snow: 0, fog: 0, storm: 0 };
+
+  it('le temps change en douceur d’une heure à l’autre ; sans relevé, ciel dégagé', () => {
+    expect(skyAt(undefined, T0)).toBe(CLEAR);
+    expect(skyAt([], T0)).toBe(CLEAR);
+    const hours = [{ ...rainy, clouds: 0, rain: 0 }, { ...rainy, at: T0 + HOUR }];
+    expect(skyAt(hours, T0 + HOUR / 2)).toMatchObject({ clouds: 0.5, rain: 0.5 });
+    expect(skyAt(hours, T0 - HOUR).rain).toBe(0);
+    expect(skyAt(hours, T0 + 9 * HOUR).rain).toBe(1);
+  });
+
+  it('nuit : étoiles et phares ; au-dessus des nuages, le ciel reste clair malgré la pluie d’en bas', () => {
+    expect(sceneLight(40, CLEAR, 0)).toMatchObject({ lit: 0, stars: 0, cover: 0 });
+    expect(sceneLight(-20, CLEAR, 0)).toMatchObject({ lit: 1, stars: 1 });
+    expect(sceneLight(40, rainy, 0).cover).toBeGreaterThan(0.9);
+    expect(sceneLight(40, rainy, 0).lit).toBeGreaterThan(0.4);
+    expect(sceneLight(40, rainy, 1)).toMatchObject({ cover: 0, lit: 0 });
+  });
+});
+
+describe('voyageurs en route', () => {
+  const rides = new Rides();
+  rides.clock = { from: T0 + 0.8 * HOUR, at: Date.now(), speed: 0 };
+
+  it('place chacun d’après l’heure jouée, et le garde quand la liste se complète', () => {
+    rides.update([plane]);
+    rides.frame(1000, false);
+    const ride = rides.find('ami')!;
+    expect(ride.lon).toBeCloseTo(7.5, 2);
+    expect(ride.moving).toBe(true);
+    expect(ride.lift).toBeGreaterThan(0);
+    const { track } = ride;
+    ride.alpha = 1;
+    rides.update([{ ...plane, label: 'Autre' }, { id: 'train', kind: 'train', track: [[2.35, 48.85, 0, T0], [7.75, 48.58, 0, T0 + 2 * HOUR]], color: '#F2603F' }, { ...plane, id: 'vide', track: [] }]);
+    // Même chemin : ni recalculé, ni réapparu ; sans chemin : pas dessiné.
+    expect(rides.find('ami')).toMatchObject({ track, alpha: 1 });
+    expect(rides.size).toBe(2);
+    expect(rides.find('vide')).toBeUndefined();
+  });
+
+  it('l’heure jouée avance à la vitesse demandée', () => {
+    const clocked = new Rides();
+    clocked.clock = { from: T0, at: Date.now() - 2000, speed: 60 };
+    expect(clocked.now() - T0).toBeGreaterThanOrEqual(120_000);
+    expect(clocked.now() - T0).toBeLessThan(126_000);
+    clocked.clock = null;
+    expect(Math.abs(clocked.now() - Date.now())).toBeLessThan(50);
+  });
+
+  it('ne redessine que si quelque chose bouge', () => {
+    const quiet = new Rides();
+    expect(quiet.wait(false)).toBeNull();
+    quiet.update([{ ...plane, small: true }]);
+    expect(quiet.wait(false)).toBe(33);
+    quiet.list[0].alpha = 1;
+    expect(quiet.wait(false)).toBe(400);
+    expect(quiet.wait(true)).toBe(1000);
+  });
+
+  it('le voyageur raconté est grand, les autres petits ; l’avion au sol se regarde de près', () => {
+    rides.sceneId = 'ami';
+    rides.frame(1000, true);
+    expect(rides.find('ami')!.size / 1000).toBe(LENGTH.plane[0]);
+    expect(rides.find('train')!.size / 1000).toBe(LENGTH.train[1]);
+    const ride = rides.find('ami')!;
+    expect(shotOf(ride, T0, 0).zoom).toBeGreaterThan(11);
+    expect(shotOf(ride, T0 + 0.8 * HOUR, 0).zoom).toBeCloseTo(6.4);
+    expect(aboveClouds({ ...ride, metres: 11000 })).toBe(1);
+    expect(aboveClouds({ ...ride, metres: 500 })).toBe(0);
+  });
+});
+
+describe('outils', () => {
+  it('l’inverse d’une matrice, et une liste qui grandit', () => {
+    const m = [2, 0, 0, 0, 0, 3, 0, 0, 1, 0, 4, 0, 5, 6, 7, 1];
+    const back = invert(m);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+      const sum = [0, 1, 2, 3].reduce((all, k) => all + m[k * 4 + i] * back[j * 4 + k], 0);
+      expect(sum).toBeCloseTo(i === j ? 1 : 0, 9);
+    }
+    const pile = new Pile(3);
+    for (let i = 0; i < 1000; i++) pile.push(i, i, i);
+    expect(pile.count).toBe(1000);
+    expect(pile.used[2999]).toBe(999);
+    pile.clear();
+    expect(pile.count).toBe(0);
+  });
+});

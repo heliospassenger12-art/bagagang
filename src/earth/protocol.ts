@@ -104,6 +104,41 @@ export interface EarthVehicle {
   live?: boolean;
 }
 
+/**
+ * Quelqu'un en route, dessiné par le véhicule qu'il a pris (jamais par son téléphone). Le moteur calcule où il en est
+ * d'après l'heure : il attend au premier point et s'arrête au dernier.
+ */
+export interface EarthTraveller {
+  id: string;
+  kind: 'plane' | 'train' | 'coach' | 'car' | 'boat';
+  /** Son chemin daté : longitude, latitude, hauteur au-dessus du sol (mètres), instant (ms). */
+  track: readonly (readonly [lon: number, lat: number, metres: number, at: number])[];
+  color: string;
+  /** Prénom écrit à côté de lui. */
+  label?: string;
+  /** Le temps qu'il fait le long du trajet, heure par heure. */
+  weather?: readonly EarthSky[];
+  /** Dessiné en petit et sans son chemin (radar). */
+  small?: boolean;
+}
+
+/** Le temps qu'il fait à un instant ; chaque part va de 0 à 1. */
+export interface EarthSky {
+  at: number;
+  clouds: number;
+  rain: number;
+  snow: number;
+  fog: number;
+  storm: number;
+}
+
+/** L'heure que joue la carte (aperçu accéléré) : `from` à l'instant `at`, puis `speed` fois plus vite. */
+export interface EarthClock {
+  from: number;
+  at: number;
+  speed: number;
+}
+
 /** Un arrêt : petit point blanc sur la carte, son nom de près. */
 export interface EarthStop {
   id: string;
@@ -132,6 +167,11 @@ export interface EarthOptions {
   /** Véhicule choisi : halo au sol et étiquette. */
   vehicleId: string | null;
   stops: readonly EarthStop[];
+  travellers: readonly EarthTraveller[];
+  /** Voyageur raconté : le ciel, la lumière et la météo sont les siens, et la carte peut se pencher de haut. */
+  sceneId: string | null;
+  /** `null` : l'heure qu'il est. */
+  clock: EarthClock | null;
   /** La Terre tourne toute seule tant que personne n'y touche. */
   spin: boolean;
   /** Faux : image fixe, aucun geste. */
@@ -181,6 +221,8 @@ export type EarthCommand =
   | ({ type: 'fit'; ms?: number } & EarthFrame)
   /** Suit un véhicule (`null` : ne suit plus). Avec `zoom` ou `pitch`, la carte vole d'abord jusqu'à lui. */
   | { type: 'follow'; id: string | null; zoom?: number; pitch?: number }
+  /** Accompagne un voyageur comme au cinéma : la carte va le chercher, le suit et tourne lentement autour de lui. */
+  | { type: 'ride'; id: string }
   /**
    * Demande une image de la carte (réponse : `snapshot`), sans les épingles. `whole` : une image finie, on attend que tout
    * soit arrivé. `spots` : des points dont on veut savoir où ils tombent sur l'image.
@@ -197,6 +239,7 @@ export type EarthEvent =
   | { type: 'pin'; id: string }
   | { type: 'vehicle'; id: string }
   | { type: 'stop'; id: string }
+  | { type: 'traveller'; id: string }
   | { type: 'press'; lon: number; lat: number; zoom: number }
   /** Appui long sur la carte. */
   | { type: 'hold'; lon: number; lat: number }
@@ -223,6 +266,9 @@ export const DEFAULT_OPTIONS: EarthOptions = {
   vehicles: [],
   vehicleId: null,
   stops: [],
+  travellers: [],
+  sceneId: null,
+  clock: null,
   spin: false,
   interactive: true,
   gestures: 'full',

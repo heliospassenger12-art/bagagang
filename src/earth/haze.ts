@@ -34,6 +34,8 @@ export class HazeLayer implements CustomLayerInterface {
   readonly id = 'haze';
   readonly type = 'custom' as const;
   readonly renderingMode = '2d' as const;
+  /** Faux autour d'un voyageur raconté : il a son propre ciel. */
+  enabled = true;
   private map: MapLibreMap | null = null;
   private program: WebGLProgram | null = null;
   private buffer: WebGLBuffer | null = null;
@@ -69,7 +71,7 @@ export class HazeLayer implements CustomLayerInterface {
 
   render(context: WebGLRenderingContext | WebGL2RenderingContext, args: CustomRenderMethodInput) {
     const { map, program } = this;
-    if (!map || !program) return;
+    if (!map || !program || !this.enabled) return;
     const strength = Math.min(1, Math.max(0, (map.getZoom() - 12) / 1.4));
     const pitch = (map.getPitch() * Math.PI) / 180;
     if (strength <= 0 || pitch < 0.5) return;

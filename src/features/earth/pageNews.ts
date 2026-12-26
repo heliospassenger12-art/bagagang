@@ -19,6 +19,7 @@ const SHAPES: Record<PageNews['type'], (news: Bag) => boolean> = {
   pin: (news) => all(news, ['id'], text),
   vehicle: (news) => all(news, ['id'], text),
   stop: (news) => all(news, ['id'], text),
+  traveller: (news) => all(news, ['id'], text),
   press: (news) => all(news, ['lon', 'lat', 'zoom'], number),
   hold: (news) => all(news, ['lon', 'lat'], number),
   // Une image de la carte, jamais une adresse à aller chercher.

@@ -12,6 +12,8 @@ export interface EarthMapHandle {
   tilt: (pitch?: number) => void;
   /** Suit un véhicule (`null` : ne suit plus). `view` : s'en approcher d'abord. */
   follow: (vehicleId: string | null, view?: { zoom?: number; pitch?: number }) => void;
+  /** Accompagne un voyageur comme au cinéma, jusqu'à ce qu'on touche la carte. */
+  ride: (travellerId: string) => void;
   /** Où l'on regarde (`null` tant que la carte n'a rien dit). */
   camera: () => Required<EarthCamera> | null;
 }
@@ -42,6 +44,8 @@ export interface EarthMapProps extends EarthMapSettings {
   onVehicle?: (id: string) => void;
   /** Un arrêt de bus, de tram ou de bateau. */
   onStop?: (id: string) => void;
+  /** Un voyageur en route (son véhicule ou son prénom). */
+  onTraveller?: (id: string) => void;
   onPress?: (point: { lon: number; lat: number; zoom: number }) => void;
   /** Appui long. */
   onHold?: (point: { lon: number; lat: number }) => void;

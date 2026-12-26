@@ -34,6 +34,9 @@ const RULES = `
 .bge-tag-note{flex:none;font-size:12px;color:#c4cede}
 .bge-tag-live{color:#6fe39a}
 .bge-tag-live::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#6fe39a;box-shadow:0 0 0 3px rgba(111,227,154,.28);vertical-align:1px}
+.bge-rider{position:absolute;left:0;top:0;z-index:1;height:26px;max-width:150px;padding:0 11px;border:2px solid #fff;border-radius:13px;font:600 13px/22px BagaEarth,Fredoka,-apple-system,sans-serif;white-space:nowrap;overflow:visible;box-shadow:0 2px 8px rgba(8,24,40,.36);pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none;will-change:transform}
+.bge-rider span{display:block;max-width:124px;overflow:hidden;text-overflow:ellipsis}
+.bge-rider::after{content:'';position:absolute;inset:-9px}
 .bge-in{animation:bge-in .26s cubic-bezier(.2,1.5,.5,1) both}
 @keyframes bge-in{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 .bge-calm .bge-in{animation:none}

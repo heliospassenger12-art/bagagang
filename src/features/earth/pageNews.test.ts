@@ -16,6 +16,7 @@ describe('nouvelles de la carte (app iPhone)', () => {
       { type: 'pin', id: 'a' },
       { type: 'vehicle', id: 'b' },
       { type: 'stop', id: 's' },
+      { type: 'traveller', id: 't' },
       { type: 'press', lon: 1, lat: 2, zoom: 12 },
       { type: 'hold', lon: 1, lat: 2 },
       { type: 'snapshot', key: 'still', data: 'data:image/jpeg;base64,AA==', spots: [null], credit: '©' },

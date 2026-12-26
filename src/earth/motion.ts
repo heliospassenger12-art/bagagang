@@ -13,6 +13,8 @@ export const OWN = { own: true } as const;
 const SPIN_PER_SECOND = 5;
 const ORBIT_PER_SECOND = 2.6;
 const ORBIT_SECONDS = 26;
+/** En accompagnant un voyageur, une image toutes les 33 ms suffit : le mouvement est lent. */
+const RIDE_STEP = 33;
 /** En suivant un bus, la carte ne bouge que si le pas se voit (en points d'écran). */
 const FOLLOW_STEP = 0.35;
 
@@ -37,6 +39,8 @@ export interface MotionHost {
   onArrived(): void;
   /** Où est maintenant ce que l'on suit ; `null` : perdu. */
   target(id: string): { lon: number; lat: number } | null;
+  /** Le cadrage d'un voyageur accompagné, après `clock` millisecondes ; `null` : perdu. */
+  shot(id: string, clock: number): FullCamera | null;
 }
 
 interface Trip {
@@ -55,6 +59,7 @@ export class Motion {
   private trip: Trip | null = null;
   private orbit = 0;
   private following: string | null = null;
+  private riding: { id: string; from: FullCamera; ms: number; clock: number } | null = null;
   /** Temps écoulé depuis le dernier pas de suivi. */
   private pending = 0;
   private request = 0;
@@ -68,12 +73,12 @@ export class Motion {
 
   /** Vrai pendant un mouvement que personne n'a fait du doigt. */
   get running(): boolean {
-    return this.trip !== null || this.orbit > 0 || this.following !== null || this.spinning;
+    return this.trip !== null || this.orbit > 0 || this.following !== null || this.riding !== null || this.spinning;
   }
 
   /** Vrai quand on suit un véhicule : la carte ne se redessine alors que de temps en temps, exprès. */
   get pacing(): boolean {
-    return this.following !== null;
+    return this.following !== null || (this.riding !== null && this.riding.clock > this.riding.ms);
   }
 
   private get spinning(): boolean {
@@ -106,11 +111,23 @@ export class Motion {
     this.wake();
   }
 
+  /** Va chercher un voyageur, puis l'accompagne en tournant lentement autour de lui. `now` : tout de suite, sans voler. */
+  ride(id: string, now = false) {
+    this.stop();
+    const to = this.host.shot(id, 0);
+    if (!to) return;
+    const from = this.camera();
+    this.riding = { id, from, ms: now || this.calm ? 0 : voyageLength(from, to), clock: 0 };
+    if (!this.riding.ms) this.place(to);
+    this.wake();
+  }
+
   /** Arrête tout mouvement automatique. */
   stop() {
     this.trip = null;
     this.orbit = 0;
     this.following = null;
+    this.riding = null;
   }
 
   /** Relance la boucle si quelque chose doit bouger. */
@@ -137,8 +154,18 @@ export class Motion {
     // Une image en retard ne fait pas sauter le voyage : il dure juste un peu plus longtemps.
     const step = Math.min(50, Math.max(0, now - this.last));
     this.last = now;
-    const { trip, map } = this;
-    if (trip) {
+    const { trip, riding, map } = this;
+    if (riding) {
+      this.pending += step;
+      const flying = riding.clock < riding.ms;
+      if (flying || this.pending >= RIDE_STEP) {
+        riding.clock += this.pending;
+        this.pending = 0;
+        const to = this.host.shot(riding.id, this.calm ? 0 : riding.clock);
+        if (to) this.place(riding.clock < riding.ms ? voyageAt(riding.from, to, riding.clock / riding.ms) : to);
+        if (flying && riding.clock >= riding.ms) this.host.onArrived();
+      }
+    } else if (trip) {
       trip.clock += step;
       const t = Math.min(1, trip.clock / trip.ms);
       this.place(voyageAt(trip.from, trip.to, t));

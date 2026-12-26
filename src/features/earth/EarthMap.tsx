@@ -9,7 +9,7 @@ import { loadEarthPage } from '@/services/earthPage';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
-import { followAfter } from './followAfter';
+import { followAfter, openingOrders } from './followAfter';
 import { readPageNews } from './pageNews';
 import { useEarthLife } from './useEarthLife';
 
@@ -26,7 +26,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   const alive = useRef(false);
   const camera = useRef<Required<EarthCamera> | null>(null);
   const waiting = useRef<EarthCommand[]>([]);
-  /** Le véhicule suivi, à reprendre si la carte est rouverte. */
+  /** Le véhicule ou le voyageur suivi, à reprendre si la carte est rouverte. */
   const follow = useRef<EarthCommand | null>(null);
   /** Une page fermée par l'iPhone ne se recharge pas (elle vient de l'app, pas d'une adresse) : on en ouvre une neuve. */
   const [turn, setTurn] = useState(0);
@@ -73,6 +73,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       zoomBy: (factor) => send({ type: 'zoomBy', factor }),
       tilt: (pitch) => send({ type: 'tilt', pitch }),
       follow: (id, view) => send({ type: 'follow', id, ...view }),
+      ride: (id) => send({ type: 'ride', id }),
       camera: () => camera.current,
     }),
     [send],
@@ -91,7 +92,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
         const back = camera.current;
         order({ create: { version: build.sources, camera: back ?? now.initial, frame: back ? undefined : now.frame, options } });
         alive.current = true;
-        for (const command of waiting.current) order({ send: command });
+        for (const command of openingOrders(waiting.current, follow.current)) order({ send: command });
         waiting.current = [];
         return;
       }
@@ -101,7 +102,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       }
       if (news.type === 'ready') {
         onReady();
-        if (follow.current) send(follow.current);
+        if (follow.current?.type === 'follow') send(follow.current);
         const next = pictureOrder(latest.current.props);
         if (next) send(next);
       } else if (news.type === 'snapshot' && news.key === STILL) onPicture(news.data);

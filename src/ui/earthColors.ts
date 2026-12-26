@@ -239,3 +239,65 @@ export const earthColors: Record<'day' | 'night', EarthPalette> = {
     vehicle: { glass: '#2A335A', trim: '#8E93C6', dark: '#141A30', front: '#FFDF9A', tail: '#FF4A38', sign: '#FFB43C' },
   },
 };
+
+/** Le ciel et la lumière autour d'un voyageur en route, selon la hauteur du soleil (degrés). */
+export interface SkyMood {
+  height: number;
+  /** Ciel au-dessus de nous, à l'horizon, et lueur du côté du soleil. */
+  zenith: string;
+  /** À mi-hauteur : la partie du ciel qu’on voit le plus. */
+  middle: string;
+  horizon: string;
+  glow: string;
+  /** Lumière reçue : du soleil (ou de la lune), du ciel, du sol. */
+  sun: string;
+  sky: string;
+  ground: string;
+  /** Voile posé sur la carte, et sa force (0 à 1). */
+  veil: string;
+  veiled: number;
+  cloud: string;
+  /** Vitres et phares allumés (0 à 1), étoiles (0 à 1). */
+  lit: number;
+  stars: number;
+}
+
+/** Du plein jour à la nuit : entre deux lignes, on mélange. */
+export const skyMoods: readonly SkyMood[] = [
+  { height: 28, zenith: '#1F7FD0', middle: '#6FC3EE', horizon: '#D6F3F8', glow: '#FFF6DC', sun: '#FFF3DC', sky: '#A9C9DD', ground: '#94897A', veil: '#FFFFFF', veiled: 0, cloud: '#FFFFFF', lit: 0, stars: 0 },
+  { height: 13, zenith: '#2A82CC', middle: '#7FC4E8', horizon: '#E4F2EA', glow: '#FFE9B4', sun: '#FFEBC8', sky: '#A8C4DA', ground: '#98897A', veil: '#FFF3D6', veiled: 0.02, cloud: '#FFFDF8', lit: 0, stars: 0 },
+  { height: 6, zenith: '#3E82C0', middle: '#A6C4D8', horizon: '#FFE3B4', glow: '#FFC76A', sun: '#FFD59A', sky: '#A6B6D0', ground: '#98806A', veil: '#FFB45E', veiled: 0.1, cloud: '#FFEBD2', lit: 0.12, stars: 0 },
+  { height: 0.5, zenith: '#3B5AA0', middle: '#C98AA8', horizon: '#FFA56A', glow: '#FF7A45', sun: '#FFA469', sky: '#8C89B4', ground: '#80604F', veil: '#E8784E', veiled: 0.17, cloud: '#FFC2A4', lit: 0.6, stars: 0 },
+  { height: -4, zenith: '#1F2F6B', middle: '#6E5AA4', horizon: '#E58A86', glow: '#F0607A', sun: '#B98AA8', sky: '#6D74AE', ground: '#4A4066', veil: '#5A3F7E', veiled: 0.24, cloud: '#C08CAC', lit: 1, stars: 0.3 },
+  { height: -9, zenith: '#0B1843', middle: '#1F3272', horizon: '#4A60A6', glow: '#5A5FA6', sun: '#8FA4E0', sky: '#4F62A2', ground: '#27315A', veil: '#1A2358', veiled: 0.16, cloud: '#6F7FB4', lit: 1, stars: 0.85 },
+  { height: -16, zenith: '#050D26', middle: '#101F4E', horizon: '#2A4585', glow: '#2E4585', sun: '#8198DA', sky: '#46589A', ground: '#1D274C', veil: '#0C1540', veiled: 0.1, cloud: '#5C6DA6', lit: 1, stars: 1 },
+];
+
+/** Ciel couvert, de jour puis de nuit ; pluie et neige. */
+export const roughSky = { day: '#B9C6CE', night: '#2B3550', rain: '#DCEBF4', snow: '#FFFFFF' };
+
+/** Feux d'un avion, d'un bateau et des phares ; traînée derrière lui. */
+export const rideLights = { left: '#FF3B3B', right: '#36E27A', white: '#FFFFFF', front: '#FFE9B0', back: '#FF4530', trail: '#FFFFFF', foam: '#F4FCFF' };
+
+/** Le ciel pour une hauteur du soleil donnée (degrés). */
+export function skyMoodAt(height: number): SkyMood {
+  const last = skyMoods.length - 1;
+  if (height >= skyMoods[0].height) return skyMoods[0];
+  if (height <= skyMoods[last].height) return skyMoods[last];
+  const i = skyMoods.findIndex((mood) => mood.height <= height);
+  const [day, dusk] = [skyMoods[i - 1], skyMoods[i]];
+  const t = (day.height - height) / (day.height - dusk.height);
+  const out: Record<string, string | number> = {};
+  for (const [name, from] of Object.entries(day)) {
+    const to = dusk[name as keyof SkyMood];
+    out[name] = typeof from === 'number' ? from + ((to as number) - from) * t : mixHex(from, to as string, t);
+  }
+  return out as unknown as SkyMood;
+}
+
+/** Mélange deux couleurs `#rrggbb` ; `t` de 0 à 1. */
+export function mixHex(from: string, to: string, t: number): string {
+  const [a, b] = [from, to].map((hex) => parseInt(hex.slice(1), 16));
+  const part = (shift: number) => Math.round(((a >> shift) & 255) + (((b >> shift) & 255) - ((a >> shift) & 255)) * t);
+  return `#${((part(16) << 16) | (part(8) << 8) | part(0)).toString(16).padStart(6, '0')}`;
+}

@@ -15,7 +15,7 @@ describe('fichiers fabriqués du moteur', () => {
   it('correspondent aux sources : sinon, relancer « npm run earth »', () => {
     const now = execFileSync('node', [join(root, 'scripts/earth/fingerprint.mjs')], { encoding: 'utf8' }).trim();
     expect(JSON.parse(read('public/earth/version.json'))).toEqual({ sources: now });
-    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp']) {
+    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp', ...['plane', 'train', 'coach', 'car', 'boat'].flatMap((kind) => [`vehicles/${kind}.bin`, `vehicles/${kind}.webp`])]) {
       expect([name, existsSync(join(root, 'public/earth', name))]).toEqual([name, true]);
     }
   });
