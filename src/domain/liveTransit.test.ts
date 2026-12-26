@@ -184,6 +184,14 @@ describe('plan d’une ville sans véhicules', () => {
     expect(branchesOf({ ...metro, ways: [bare, { ...bare, id: 'A/2' }] })).toEqual([bare]);
   });
 
+  it('ne propose qu’une fois l’aller, le retour et le direct', () => {
+    const [metro] = city.lines;
+    const way = (id: string, stops: number[]) => ({ ...metro.ways[0], id, stops });
+    const line = { ...metro, ways: [way('A/0', [0, 1, 2, 3, 4]), way('A/1', [4, 3, 1, 0]), way('A/2', [0, 2, 4]), way('A/3', [2, 3, 5])] };
+    expect(mainWays(line).map(({ id }) => id)).toEqual(['A/0', 'A/1', 'A/2', 'A/3']);
+    expect(branchesOf(line).map(({ id }) => id)).toEqual(['A/0', 'A/3']);
+  });
+
   it('dit toutes les lignes d’une place, même à des quais différents', () => {
     expect(linesHere(city, 2).map(({ id }) => id)).toEqual(['A', 'T6']);
     expect(linesHere(city, 3).map(({ id }) => id)).toEqual(['A', 'T6']);

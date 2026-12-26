@@ -29,9 +29,11 @@ describe('plans des lignes', () => {
     const counted = Object.fromEntries(LIVE_KINDS.flatMap((kind) => { const count = plan.lines.filter((line) => line.kind === kind).length; return count ? [[kind, count]] : []; }));
     expect(lines).toEqual(counted);
     expect(plan.lineById.size).toBe(plan.lines.length);
-    // Une ligne garde ses deux bouts, même loin (le tram-train de Nantes va à 58 km) ; l'essentiel est en ville.
-    const far = plan.stops.filter((stop) => metresBetween([lon, lat], [stop.lon, stop.lat]) > radiusKm * 1000);
-    expect(far.length / Math.max(1, plan.stops.length)).toBeLessThan(0.4);
+    // Une ligne garde ses deux bouts, même loin (le tram-train de Nantes va à 58 km) ; l'essentiel est en ville. Les trains de
+    // banlieue, eux, vont loin par nature : on ne compte que les arrêts des autres lignes.
+    const urban = new Set(plan.lines.flatMap(({ kind, ways }) => (kind === 'train' ? [] : ways.flatMap(({ stops }) => stops))));
+    const far = plan.stops.filter((stop, i) => urban.has(i) && metresBetween([lon, lat], [stop.lon, stop.lat]) > radiusKm * 1000);
+    expect(far.length / Math.max(1, urban.size)).toBeLessThan(0.4);
     for (const line of plan.lines) {
       expect(line.kind).not.toBe('bus');
       expect(line.ways.length).toBeGreaterThan(0);

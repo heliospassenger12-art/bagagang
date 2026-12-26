@@ -66,12 +66,12 @@ le réseau le 26 décembre 2026. Refaites par `node scripts/earth/affiches.cjs d
 
 ## « Plan des lignes » : les villes sans direct
 
-Métros, trams, trains légers, funiculaires, téléphériques et bateaux de ligne d'une ville, avec leurs arrêts, leurs
+Métros, trams, trains de banlieue, funiculaires, téléphériques et bateaux de ligne d'une ville, avec leurs arrêts, leurs
 couleurs et leurs correspondances. Source : OpenStreetMap (relations « route »). Pas de bus : il y en a trop pour un plan
-lisible, leurs lignes sont dans l'écran « Transports ». Pas de trains de banlieue (RER, S-Bahn) : à dire.
+lisible, leurs lignes sont dans l'écran « Transports ». Pas de trains de grandes lignes : à dire.
 
 ```bash
-python3 -I docs/transports/direct/osm.py relever <dossier>          # une ville toutes les 40 s : deux heures pour toutes
+python3 -I docs/transports/direct/osm.py relever <dossier>          # une demande toutes les 40 s : trois heures pour tout
 python3 -I docs/transports/direct/osm.py fabriquer <dossier>        # tous les plans et la liste des villes
 python3 -I docs/transports/direct/osm.py fabriquer <dossier> lyon   # un seul plan, pour regarder
 npx jest src/data/transport src/features/live
@@ -79,6 +79,13 @@ npx jest src/data/transport src/features/live
 
 - `villes.json` : les villes, leur centre (Open-Meteo ou le catalogue de l'app), le rayon, `open` = l'arrêt ou la ligne où
   s'ouvre la carte. Une ville sans aucune ligne fixe n'a pas de fichier et n'est pas dans la liste.
+- **Les trains** : seulement les réseaux urbains nommés dans `trains` (villes.json), relevés à part (`<ville>-trains.json.gz`). Un
+  ensemble = des expressions sur les étiquettes (`network`, `ref`…) et, s'il existe, le mot du coin : `word` (« RER », « S-Bahn »,
+  « Cercanías ») se lit devant le numéro et sert de titre dans « Toutes les lignes ». `by: colour` : pas de numéro connu des
+  voyageurs (Lisbonne, Porto), une couleur = une ligne. `trainsKm` : jusqu'où chercher autour du centre
+  (4 km d'ordinaire). Un train dont les gares se suivent déjà sur un chemin gardé (le retour, un direct) n'est pas une branche. Le
+  RER C est rangé par tronçons dans OpenStreetMap : ses « branches » sont ces tronçons.
+  Un réseau trop mal renseigné n'est pas montré (New York : des tracés en miettes ; Brno : deux gares par ligne).
 - Rien n'est complété : ligne sans numéro, sans couleur ou sans arrêts → elle reste ainsi, l'app le dit. Un tracé troué garde
   son trou (`more`). Funiculaire ou bateau dont on ne connaît que le trajet : dessiné, sans arrêts.
 - **Seulement ce qui roule** : écartés, la ligne écrite en travaux, projetée ou fermée, celle dont la date d'ouverture est à

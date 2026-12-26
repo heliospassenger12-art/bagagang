@@ -49,14 +49,6 @@ export function PlanLineCard({ plan, line, branch, stop, onBranch, onStop, onLin
           </View>
         </>
       }>
-      {line.partial ? (
-        <View style={[styles.row, { gap: spacing.xs }]} testID="plan-line-partial">
-          <Icon name="alert-circle-outline" size={16} tone="secondary" />
-          <Text variant="footnote" tone="secondary" style={styles.flex}>
-            {t('linePlan.partial')}
-          </Text>
-        </View>
-      ) : null}
       {ways.length > 1 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.still, { marginHorizontal: -spacing.md }]} contentContainerStyle={{ gap: spacing.xs, paddingHorizontal: spacing.md }}>
           {ways.map((one, i) => (

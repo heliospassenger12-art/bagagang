@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Prépare les « plans des lignes » des villes sans direct : métros, trams, funiculaires, téléphériques, bateaux.
+Prépare les « plans des lignes » des villes sans direct : métros, trams, trains de banlieue, funiculaires, téléphériques, bateaux.
 
     python3 -I docs/transports/direct/osm.py relever <dossier>        # télécharge, une ville à la fois (long)
     python3 -I docs/transports/direct/osm.py fabriquer <dossier> [ville…]
@@ -8,6 +8,7 @@ Prépare les « plans des lignes » des villes sans direct : métros, trams, fun
 Source : OpenStreetMap (© ses contributeurs, licence ODbL), relations « route » de chaque ville de villes.json.
 Rien n'est inventé : noms, couleurs, tracés et arrêts sont ceux qu'OpenStreetMap contient ; ce qui n'y est pas reste
 vide. Les bus n'y sont pas : il y en a trop pour un plan lisible, et leurs lignes sont dans l'écran « Transports ».
+Les trains : seulement ceux que `trains` (villes.json) nomme (RER, S-Bahn…), jamais les grandes lignes.
 
 Résultats, FABRIQUÉS (ne pas les modifier à la main) :
   public/transit/<ville>.json          le plan, dans la même forme que ceux de gen.py ; à garder sous ODbL
@@ -39,18 +40,27 @@ MODES = 'subway|light_rail|tram|funicular|monorail|ferry|aerialway'
 PAUSE = 38
 
 TOLERANCE = 3.0
+# Un train va loin et droit : son tracé supporte d'être un peu plus simple, le fichier reste léger.
+TRAIN_TOLERANCE = 8.0
 # Deux morceaux d'un tracé plus proches que ça se touchent ; au-delà, c'est un trou et on ne le remplit pas.
 JOIN = 60
 # Le même nom si près : un seul arrêt (les deux quais, ou deux lignes au même endroit).
 SAME_STOP = 60
 SAME_STOP_ON_LINE = 300
+# Le long quai d'une gare : deux points du même nom y sont plus loin l'un de l'autre.
+SAME_STATION = 400
 # Un chemin de plus n'est gardé que s'il passe ailleurs sur au moins cette longueur, ou s'il dessert un arrêt de plus
 # (à plus de NEW_STOP mètres de tous les arrêts déjà connus de la ligne : sinon, c'est le quai d'en face).
 BESIDE = 45
 FRESH = 250
 NEW_STOP = 120
+# Les trains d'une même ligne changent de voie d'une gare à l'autre : ce n'est pas une branche.
+TRAIN_FRESH = 1500
+TRAIN_NEW_STOP = 400
 # Un bateau de ville : tout son trajet reste près du centre.
 BOAT_KM = 25
+# Un train de la ville passe à moins de ça de son centre (`trainsKm` pour une ville où il en part de plus loin).
+TRAINS_KM = 4
 # Le numéro d'une ligne est parfois un nom : « Hammersmith & City ».
 LONGEST = 18
 KINDS = ['metro', 'tram', 'train', 'funicular', 'cable', 'boat']
@@ -76,10 +86,12 @@ REJECTED = {
     19407241: 'Bangkok : trains en renfort sur un bout de la ligne Silom',
     19407242: 'Bangkok : trains en renfort sur un bout de la ligne Silom',
     **{number: 'Helsinki : le tram des ponts, rien ne dit qu’il roule déjà' for number in (23140317, 23140318, 23140682, 23140697)},
+    9069258: 'Tokyo : la ligne Chūō entière, jusqu’à Shiojiri : une grande ligne',
+    9069259: 'Tokyo : la ligne Chūō entière, jusqu’à Shiojiri : une grande ligne',
     # Le tunnel est déjà dessiné avec la vraie ligne de métro.
     **{number: 'Tokyo : train de banlieue ou d’aéroport qui continue dans le métro' for number in (
         3159234, 9434683, 3340253, 11561062, 9393678, 10023807, 10023808, 10025434, 10025435, 12184302, 12184335, 12184336, 12185778, 12185878, 10025510, 10025511,
-        10025573, 10025574, 10032124, 10032126, 10032466, 10032467, 10036862, 10036863, 10036878, 12250869, 12250870, 12250871, 12250873)},
+        10021119, 10021165, 10025573, 10025574, 10032124, 10032126, 10032466, 10032467, 10036862, 10036863, 10036878, 12250869, 12250870, 12250871, 12250873)},
 }
 # Des numéros entiers : ville et numéro → raison.
 REJECTED_LINES = {
@@ -142,7 +154,9 @@ NAMES = ('name:fr', 'name:sr-Latn', 'int_name', 'name:en', 'name:latin', 'name:j
 
 
 # « Lewisham Platform 6 », « Zattere "B" » : le quai n'est pas le nom de l'arrêt.
-QUAY = re.compile(r'\s*[,(-]?\s*\b(?:platforms?|gleis|spoor|perron|quai|voie|nástupiště|peron)\s*\d+\w?(?:\s*(?:&|and|/|,)\s*\d+)?\)?$|\s*"[A-Z]\d?"$|\s*\([A-Z]\)$'
+QUAY = re.compile(r'\s*[,(–-]?\s*\b(?:platforms?|gleis|spoor|perron|quai|voie|vía|nástupiště|peron)\s*\d+\w?(?:\s*(?:&|and|/|,|-)\s*\d+)?\)?$|\s*"[A-Z]\d?"$|\s*\([A-Z]\)$'
+                  # « Mantes-la-Jolie - Voie H », « Am Brill, Bussteig/Gleis B », « Atocha - Vía » (mais « Gran Vía » est un nom), « Pihlajasaari: laituri 2 ».
+                  r'|\s*[,(–-]\s*(?:voie|(?:bussteig/)?gleis)\s*[A-Z]\)?$|(?<!\bgran)\s*-?\s+vía$|:\s*laituri(?:\s*\d+)?$'
                   # Bucarest et Riga : « … - montée », « … - descente ».
                   r'|\s+-\s+(?:urcare|cobor[âa]re|izkāpšana|iekāpšana)$', re.I)
 
@@ -239,9 +253,10 @@ def says(tags, words):
 class Route:
     """Une relation : une ligne, dans un sens (ou une de ses variantes)."""
 
-    def __init__(self, relation, nodes, french):
-        tags = relation['tags']
+    def __init__(self, relation, nodes, city):
+        tags, french = relation['tags'], city.get('french', False)
         self.id, self.tags, self.kind = relation['id'], tags, KIND_FIXES.get(relation['id']) or kind_of(tags)
+        self.group = next((one for one in city.get('trains', ()) if all(re.search(value, tags.get(key) or '') for key, value in asked(one).items())), {}) if self.kind == 'train' else {}
         self.name = name_of(tags, french)
         self.network = ' '.join((tags.get('network') or tags.get('operator') or '').split())
         self.ref = ' '.join((tags.get('ref') or '').split())
@@ -256,10 +271,19 @@ class Route:
         # « 285 Älvsnabben » : un numéro et un nom.
         both = re.fullmatch(r'(\d+[A-Za-z]?) ([^\W\d_]{4,})', self.ref)
         self.ref, self.said = both.groups() if both else (self.ref, '')
+        # « S 1 » à Leipzig, « SFM 1 » et « SFM3 » à Turin, « S-34 » à Anvers : écrits d'un seul tenant, comme sur les quais.
+        # « S63;K82 » : le numéro français du même train ne compte pas.
+        if self.kind == 'train':
+            self.ref = re.sub(r'^([A-Z]{1,3}) (\d+[A-Za-z]?)$', r'\1\2', self.ref)
+            self.ref = re.sub(r'^S-(\d+)$', r'S\1', self.ref.split(';')[0])
         # Le métro léger de Londres : cinq services, un seul nom sur les plans.
         if 'docklands' in self.network.lower():
             self.ref = 'DLR'
         self.color = color_of(tags)
+        # Lisbonne, Porto : « U SIA-LRO » est un code interne. Les voyageurs parlent de couleur et de terminus.
+        self.family = self.color if self.group.get('by') == 'colour' else None
+        if self.family:
+            self.ref = ''
         self.parts = chain([[(p['lat'], p['lon']) for p in m.get('geometry') or [] if p] for m in relation['members'] if m['type'] == 'way' and not (m.get('role') or '').startswith('platform')])
         found, coming = {'stop': [], 'platform': [], '': []}, 0
         for member in relation['members']:
@@ -296,6 +320,8 @@ class Route:
 
     def title(self):
         """« Rhônexpress : Part-Dieu => Aéroport » → « Rhônexpress »."""
+        if self.family:
+            return ''
         if self.said:
             return self.said
         # Aucun arrêt connu, mais ses deux bouts sont écrits : « Kabataş – Kadıköy ».
@@ -469,8 +495,10 @@ def grouped(routes):
         # « Altrincham – Bury », « Adalar Kabataş » : un trajet, pas un numéro ; l'aller et le retour sont la même ligne.
         spoken = not re.search(r'\d', route.ref) and len(route.ref.split()) > 1
         keys = [(route.kind, 'ref', ' '.join(sorted(plain(route.ref).split())) if spoken else plain(route.ref))] if route.ref else [(route.kind, 'nom', plain(route.title()) or route.id)]
+        if route.family:
+            keys = [(route.kind, 'couleur', route.family)]
         # Les quatre cabines d'un funiculaire (Luxembourg) : un seul funiculaire.
-        if not route.ref or route.kind == 'funicular' or re.search(r'\s[-–]\s', route.ref):
+        elif not route.ref or route.kind == 'funicular' or re.search(r'\s[-–]\s', route.ref):
             keys.append(ends(route))
         for key in keys:
             union.join(i, seen.setdefault(key, i))
@@ -485,6 +513,9 @@ def grouped(routes):
                 b = mine[j]
                 # Une ligne coupée par des travaux reste une seule ligne : même réseau, même exploitant.
                 same = a.network and a.network == b.network and a.tags.get('operator') == b.tags.get('operator')
+                # À Naples, la ligne 2 de Trenitalia et celle de la Circumvesuviana se croisent sans être la même.
+                if a.kind == 'train' and not same and a.color and b.color and a.color != b.color:
+                    continue
                 # L'aller et le retour du « Tünel » d'Istanbul, dessinés sans leurs arrêts : les mêmes deux bouts.
                 same = same or not (a.visits and b.visits) and min(metres(p, q) for p in (a.parts[0][0], a.parts[-1][-1]) for q in (b.parts[0][0], b.parts[-1][-1])) <= SAME_STOP_ON_LINE
                 if apart.root(i) != apart.root(j) and (same or any(metres(p[1:], q[1:]) <= SAME_STOP_ON_LINE for p in a.visits for q in b.visits)):
@@ -495,6 +526,12 @@ def grouped(routes):
         for number, part in enumerate(sorted(parts.values(), key=len, reverse=True)):
             out[(mine[0].kind, plain(mine[0].ref or mine[0].title()) or str(mine[0].id), number)] = part
     return out
+
+
+def within(some, way):
+    """Ces arrêts se suivent-ils déjà ainsi sur ce chemin (quitte à en sauter) ?"""
+    left = iter(way)
+    return all(stop in left for stop in some)
 
 
 def in_order(route):
@@ -537,7 +574,7 @@ def make(city, data, today):
     """Le plan d'une ville, et ce qui en a été écarté."""
     nodes = {e['id']: e for e in data['elements'] if e['type'] == 'node'}
     notes = []
-    routes = [Route(e, nodes, city.get('french', False)) for e in data['elements'] if e['type'] == 'relation' and (e['tags'].get('route') or '') in MODES.split('|') + ['train']]
+    routes = [Route(e, nodes, city) for e in data['elements'] if e['type'] == 'relation' and (e['tags'].get('route') or '') in MODES.split('|') + ['train']]
     routes = [route for route in routes if usable(route, city, notes)]
     known_as = readings(nodes, city.get('french', False))
     for route in routes:
@@ -581,8 +618,14 @@ def make(city, data, today):
     for same in by_name.values():
         for x, i in enumerate(same):
             for j in same[x + 1:]:
-                if metres(visits[i][1:], visits[j][1:]) <= (SAME_STOP_ON_LINE if owner[i] == owner[j] else SAME_STOP):
+                if metres(visits[i][1:], visits[j][1:]) <= ((SAME_STATION if owner[i][0] == 'train' else SAME_STOP_ON_LINE) if owner[i] == owner[j] else SAME_STOP):
                     union.join(i, j)
+    # « Bernau » dans un sens, « Bernau (b. Berlin) » dans l'autre : la même gare de la même ligne.
+    for i, (name, _, _) in enumerate(visits):
+        short = re.sub(r'\s*\([^)]*\)$', '', name)
+        for j in by_name.get(plain(short), ()) if short != name and owner[i][0] == 'train' else ():
+            if owner[i] == owner[j] and metres(visits[i][1:], visits[j][1:]) <= SAME_STATION:
+                union.join(i, j)
     by_line = collections.defaultdict(list)
     for i, line in enumerate(owner):
         by_line[line].append(i)
@@ -614,13 +657,19 @@ def make(city, data, today):
     for (kind, key, _), mine in order:
         # Le chemin le plus complet d'abord, puis ceux qui apportent une branche ou un arrêt.
         mine.sort(key=lambda route: (-len(route.visits), len(route.parts), -route.length, route.id))
-        near, known, ways, main = Near(city['lat']), {}, [], None
+        near, known, kept, ways, main = Near(city['lat']), {}, [], [], None
         for route in mine:
+            # Un « train léger » (S-Bahn de Berlin, tram-train de Karlsruhe) a des arrêts aussi serrés qu'un tram.
+            fresh, new_stop, tolerance = (TRAIN_FRESH, TRAIN_NEW_STOP, TRAIN_TOLERANCE) if route.tags['route'] == 'train' else (FRESH, NEW_STOP, TOLERANCE)
             start = first_visit[route.id]
             roots = [union.root(start + i) for i in range(len(route.visits))]
-            if main is not None and near.fresh(route.parts) < FRESH and not any(
-                    root not in known and all(metres(visits[start + i][1:], at) > NEW_STOP for at in known.values()) for i, root in enumerate(roots)):
+            if main is not None and near.fresh(route.parts) < fresh and not any(
+                    root not in known and all(metres(visits[start + i][1:], at) > new_stop for at in known.values()) for i, root in enumerate(roots)):
                 continue
+            # L'aller et le retour d'un train, ou un direct qui saute des gares : aucune branche, même si la voie d'à côté s'écarte un peu.
+            if main is not None and route.tags['route'] == 'train' and any(within(one, way) for one in (roots, roots[::-1]) for way in kept):
+                continue
+            kept.append(roots)
             stops = [place(start + i) for i in range(len(route.visits))]
             stops = [s for i, s in enumerate(stops) if i == 0 or s != stops[i - 1]]
             if len(stops) < 2:
@@ -630,9 +679,9 @@ def make(city, data, today):
             common = [s for s in stops if main and s in main]
             back = len(common) > 1 and main.index(common[0]) > main.index(common[-1])
             main = main or stops
-            way = {'dir': 1 if back else 0, 'to': places[stops[-1]][0] if stops else '', 'shape': encode(simplify(parts[0], TOLERANCE)), 'stops': stops}
+            way = {'dir': 1 if back else 0, 'to': places[stops[-1]][0] if stops else '', 'shape': encode(simplify(parts[0], tolerance)), 'stops': stops}
             if len(parts) > 1:
-                way['more'] = [encode(simplify(part, TOLERANCE)) for part in parts[1:]]
+                way['more'] = [encode(simplify(part, tolerance)) for part in parts[1:]]
             ways.append(way)
             near.add(route.parts)
             known.update((root, visits[start + i][1:]) for i, root in enumerate(roots))
@@ -653,12 +702,17 @@ def make(city, data, today):
         spoken = re.search(r'\s[-–]\s', ref) or beside and len(ref) > 3 and not re.search(r'\d', ref) and set(plain(ref).split()) < set(plain(named).split())
         badge = '' if spoken or len(ref) > LONGEST else ref
         networks = collections.Counter(route.network for route in mine if route.network)
+        title = (named if beside else '') if badge else named or ('' if beside and spoken and main else ref)
+        group = mine[0].group
+        if kind == 'train' and badge:
+            # « RER A » : le mot du coin, puis le numéro. Sans mot : le nom de la ligne si elle en a un (« Elizabeth line »).
+            title = f"{group['word']} {badge}" if group.get('word') else '' if re.search(r'\d', badge) or plain(named) == plain(badge) else named
         lines.append({
             'id': f"{kind[0]}-{re.sub(r'[^a-z0-9]+', '-', plain(key)) or mine[0].id}".strip('-'),
             # Sans numéro (ou trop long pour une pastille) : la pastille montre le dessin du véhicule, le nom est à côté.
             'name': badge,
             # Un funiculaire ou un bateau a souvent un numéro ET un nom : « 24 », « Polybahn ».
-            'title': (named if beside else '') if badge else named or ('' if beside and spoken and main else ref),
+            'title': title,
             'kind': kind,
             'color': colors.most_common(1)[0][0] if colors else None,
             'text': None,
@@ -753,31 +807,50 @@ def answer_path(folder, city):
     return os.path.join(folder, f"{city['id']}.json.gz")
 
 
+def trains_path(folder, city):
+    return os.path.join(folder, f"{city['id']}-trains.json.gz")
+
+
+def asked(one):
+    """Un ensemble de trains (villes.json) : ce qu'il demande aux étiquettes, sans ce qui sert seulement à les écrire."""
+    return {key: value for key, value in one.items() if key not in ('word', 'by')}
+
+
+def around(city, metres):
+    return f"(around:{metres},{city['lat']},{city['lon']})"
+
+
 def query(city):
-    around = f"(around:{city['r']},{city['lat']},{city['lon']})"
-    more = ''.join(f'relation["type"="route"]{extra}{around};' for extra in city.get('more', []))
-    return f'[out:json][timeout:120];(relation["type"="route"]["route"~"^({MODES})$"]{around};{more})->.r;.r out geom;node(r.r);out body;'
+    return f'[out:json][timeout:120];relation["type"="route"]["route"~"^({MODES})$"]{around(city, city["r"])}->.r;.r out geom;node(r.r);out body;'
+
+
+def trains_query(city):
+    here = around(city, city.get('trainsKm', TRAINS_KM) * 1000)
+    sets = ''.join('relation["type"="route"]["route"="train"]' + ''.join(f'["{key}"~"{value}"]' for key, value in asked(one).items()) + here + ';' for one in city['trains'])
+    return f'[out:json][timeout:170];({sets})->.r;.r out geom;node(r.r);out body;'
 
 
 def fetch(folder):
     """Une demande à la fois ; reprend où l'on s'était arrêté ; attend longtemps quand le serveur dit « trop »."""
     os.makedirs(folder, exist_ok=True)
-    for city in cities():
-        if os.path.exists(answer_path(folder, city)):
+    asks = [(answer_path(folder, city), query(city)) for city in cities()] + [(trains_path(folder, city), trains_query(city)) for city in cities() if city.get('trains')]
+    for path, question in asks:
+        if os.path.exists(path):
             continue
+        name = os.path.basename(path).split('.')[0]
         for turn in range(1, 5):
-            request = urllib.request.Request(SERVER, urllib.parse.urlencode({'data': query(city)}).encode(), {'User-Agent': 'catalog-builder/1.0'})
+            request = urllib.request.Request(SERVER, urllib.parse.urlencode({'data': question}).encode(), {'User-Agent': 'catalog-builder/1.0'})
             try:
-                with urllib.request.urlopen(request, timeout=170) as response:
+                with urllib.request.urlopen(request, timeout=200) as response:
                     raw = response.read()
                 if json.loads(raw).get('remark'):
                     raise ValueError('réponse coupée')
-                with gzip.open(answer_path(folder, city), 'wb') as f:
+                with gzip.open(path, 'wb') as f:
                     f.write(raw)
-                print(city['id'], len(raw), flush=True)
+                print(name, len(raw), flush=True)
                 break
             except (urllib.error.URLError, ValueError, TimeoutError) as error:
-                print(city['id'], 'refusé :', error, flush=True)
+                print(name, 'refusé :', error, flush=True)
                 time.sleep(turn * 150)
         time.sleep(PAUSE)
 
@@ -793,6 +866,13 @@ def build(folder, only):
             continue
         with gzip.open(source) as f:
             data = json.load(f)
+        if city.get('trains'):
+            if os.path.exists(trains_path(folder, city)):
+                with gzip.open(trains_path(folder, city)) as f:
+                    seen = {(e['type'], e['id']) for e in data['elements']}
+                    data['elements'] += [e for e in json.load(f)['elements'] if (e['type'], e['id']) not in seen]
+            else:
+                print(f"{city['id']} : trains pas encore relevés")
         plan, lines, notes = make(city, data, today)
         target = os.path.join(OUT, f"{city['id']}.json")
         if not lines:

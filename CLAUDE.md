@@ -547,12 +547,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   carte. Toujours un `fallback` (dessin de l'app) : sans WebGL ou sans réseau, l'écran reste utilisable. La carte ne vit que sur l'écran
   regardé (`useEarthLife`). Petite carte dans une page qui défile : `gestures="shared"`. Sources, licences et ce qui est dessiné (arbres, toits,
   clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `scripts/earth/page.html`
-  ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 800 m de côté) sauf photos du ciel, réservées au globe ;
+  (des images : `img-src` aussi) ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 800 m de côté) sauf photos du ciel, réservées au globe ;
   jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
 - **Mettre une carte dans un écran** (26/12) : toujours `EarthCard` (`src/features/earth/`), jamais une autre carte. Une petite carte dans son
   cadre, « Carte en grand » (même endroit gardé), boutons `MapButtons`, bulle du bas `MapCallout`, cadrages `frames.ts` (de près, la ville est vue de
   biais ; `flat` = du dessus), épingle d'un lieu `placePin` (mêmes icônes et couleurs que le globe). Une NOUVELLE `frame` recadre, la même ne bouge
-  rien : la mémoriser. `shared` si la page défile et que la carte est grande ; `lazy` en bas de page (chargée si l'on descend jusqu'à elle).
+  rien : la mémoriser. `about` = ce que la carte montre (recherche, thème) : tant qu'il ne change pas, une liste qui se complète ne reprend
+  pas une carte que l'on a bougée. `shared` si la page défile et que la carte est grande ; `lazy` en bas de page (chargée si l'on descend jusqu'à elle).
   Obligatoire : un `fallback` dessiné par l'app (`null` seulement si l'écran dit déjà la même chose en liste : le cadre se referme). Branchés :
   fiche d'un lieu (`PlaceMap`), « Sur place » (`DailyMap`, icônes de `dailyLook.ts`), itinéraire
   (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`DiscoverMap`,
@@ -570,7 +571,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   l'arrêt touché (à Brest, rien : un seul fichier pour tout le réseau). Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
   Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Carte d'accès : une image de
   notre carte (`scripts/earth/affiches.cjs`, Bordeaux), sinon le réseau dessiné (`NetworkPicture`).
-- **« Plan des lignes » en 3D** (`PlanScreen`, mêmes adresses et mêmes entrées ; 26/12) : les villes sans direct. Métros, trams, funiculaires,
+- **« Plan des lignes » en 3D** (`PlanScreen`, mêmes adresses et mêmes entrées ; 26/12) : les villes sans direct. Métros, trams, trains de
+  banlieue (réseaux nommés dans `trains`, « RER », « S-Bahn » ; jamais les grandes lignes), funiculaires,
   téléphériques et bateaux sur la Terre en 3D, SANS véhicules et sans bus, et c'est écrit : ne jamais y dessiner un véhicule. Fichiers
   `public/transit/<ville>.json` et `src/data/transport/linePlans.ts` GÉNÉRÉS par `docs/transports/direct/osm.py` depuis OpenStreetMap (villes :
   `villes.json` ; plans dérivés sous ODbL ; ligne fausse → `REJECTED`, on écarte, on ne corrige pas). `cityNetworkOf` / `cityNetworkAt` (`planNetworks.ts`)
