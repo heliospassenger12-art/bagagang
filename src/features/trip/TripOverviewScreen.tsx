@@ -9,6 +9,7 @@ import { getCurrency } from '@/domain/money';
 import type { Visibility } from '@/domain/types';
 import { MustSeeStrip } from '@/features/discover/MustSeeStrip';
 import { ArrivalsCard } from '@/features/account/ArrivalsCard';
+import { JourneyTripCard } from '@/features/journey/JourneyTripCard';
 import { OfflineBanner } from '@/features/offline';
 import { t, tn } from '@/i18n';
 import {
@@ -136,6 +137,8 @@ export function TripOverviewScreen() {
 
         <View style={{ paddingHorizontal: spacing.lg, paddingTop: spacing.lg, gap: spacing.lg }}>
           <OfflineBanner />
+          {/* --- Seulement quand quelqu'un voyage, ou part dans la journée -- */}
+          <JourneyTripCard key={`journey-${me.id}`} ctx={context} />
           {/* --- Avant le départ : le fil « Préparer le voyage ». Ensuite : les nouvelles, sinon UNE suggestion -- */}
           {status === 'upcoming' ? <PrepCard key={`prep-${me.id}`} ctx={context} /> : null}
           <ArrivalsCard tripId={tripId} />

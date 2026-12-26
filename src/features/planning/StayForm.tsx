@@ -210,8 +210,8 @@ export function StayForm({ ctx }: { ctx: TripContext }) {
 
         {road ? (
           <View style={{ gap: spacing.md }}>
-            <DateField label={t('stay.where.arrival')} mode="datetime" value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
-            <DateField label={t('stay.where.departure')} mode="datetime" value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
+            <DateField label={t('stay.where.arrival')} mode="datetime" short value={start} onChange={(date) => { setStart(date); if (!end || end.getTime() <= date.getTime()) setEnd(morningAfter(date)); setError(undefined); }} testID="stay-start" />
+            <DateField label={t('stay.where.departure')} mode="datetime" short value={end} openAt={start ? morningAfter(start) : null} onChange={(date) => { setEnd(date); setError(undefined); }} testID="stay-end" />
           </View>
         ) : null}
 

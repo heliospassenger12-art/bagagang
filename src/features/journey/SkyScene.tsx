@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Image, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 
@@ -10,16 +10,8 @@ import { globeColors } from '@/ui';
 import { sceneColors } from '@/ui/sceneColors';
 
 import { sceneLook, type SceneLook } from './sceneLook';
+import { PORTRAIT, VehiclePortrait } from './VehiclePortrait';
 
-const PORTRAITS: Record<JourneyVehicle, { day: number; night: number }> = {
-  plane: { day: require('@/assets/images/vehicles/plane-jour.webp'), night: require('@/assets/images/vehicles/plane-nuit.webp') },
-  train: { day: require('@/assets/images/vehicles/train-jour.webp'), night: require('@/assets/images/vehicles/train-nuit.webp') },
-  coach: { day: require('@/assets/images/vehicles/coach-jour.webp'), night: require('@/assets/images/vehicles/coach-nuit.webp') },
-  car: { day: require('@/assets/images/vehicles/car-jour.webp'), night: require('@/assets/images/vehicles/car-nuit.webp') },
-  boat: { day: require('@/assets/images/vehicles/boat-jour.webp'), night: require('@/assets/images/vehicles/boat-nuit.webp') },
-};
-/** Portraits de 720 × 405, roues ou quille posées à 379. */
-const PORTRAIT = { ratio: 405 / 720, floor: 379 / 405 };
 /** Largeur du véhicule, en part de la scène. */
 const SIZE: Record<JourneyVehicle, number> = { plane: 0.62, train: 0.68, coach: 0.52, car: 0.46, boat: 0.5 };
 
@@ -196,7 +188,7 @@ function Portrait({ vehicle, look, clock, width, height, rolling, floor }: Stage
   const top = flying ? height * 0.42 - tall * 0.52 : floor + (vehicle === 'boat' ? 6 : 4) - tall * PORTRAIT.floor;
   return (
     <Animated.View style={[styles.layer, { left: (width - wide) / 2, top, width: wide, height: tall }, style]}>
-      <Image source={look.lit ? PORTRAITS[vehicle].night : PORTRAITS[vehicle].day} style={{ width: wide, height: tall }} resizeMode="contain" accessible={false} />
+      <VehiclePortrait vehicle={vehicle} night={look.lit} width={wide} />
     </Animated.View>
   );
 }
@@ -275,17 +267,19 @@ export const SkyScene = memo(function SkyScene({ vehicle, sun, sky = null, rolli
           <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
             {look.stars > 0.05 ? STARS.map(([x, y, r]) => <Circle key={x} cx={x * width} cy={y * height} r={r} fill={globeColors.star} opacity={look.stars * 0.9} />) : null}
             {look.sun === null ? (
-              <Path d={MOON} fill={sceneColors.moon} opacity={1 - look.cover * 0.75} transform={`translate(${width * 0.83} ${height * 0.1}) scale(${height / 170})`} />
+              <Path d={MOON} fill={sceneColors.moon} opacity={1 - look.cover * 0.85} transform={`translate(${width * 0.83} ${height * 0.1}) scale(${height / 170})`} />
             ) : (
               [30, 20, 13].map((r, i) => (
-                <Circle key={r} cx={width * 0.85} cy={height * (0.16 + look.sun! * 0.52)} r={(r * height) / 170} fill={look.glow} opacity={[0.22, 0.35, 1][i] * (1 - look.cover * 0.8)} />
+                <Circle key={r} cx={width * 0.85} cy={height * (0.16 + look.sun! * 0.52)} r={(r * height) / 170} fill={look.glow} opacity={[0.22, 0.35, 1][i] * Math.max(0, 1 - look.cover * 1.1)} />
               ))
             )}
           </Svg>
           <Drift clock={clock} period={LOOP} width={width} height={height * 0.7} top={0}>
-            {CLOUDS.filter(([, , , from]) => look.cover >= from).map(([x, y, size]) => (
-              <Path key={x} d={CLOUD} fill={look.cloud} opacity={0.86} transform={`translate(${Math.min(x * width, width - 64 * size)} ${y * height}) scale(${(size * height) / 190})`} />
-            ))}
+            {CLOUDS.filter(([, , , from]) => look.cover >= from).map(([x, y, size]) => {
+              const scale = size * Math.min(height / 190, width / 260);
+              // La couche est posée deux fois bout à bout : un nuage qui dépasserait serait coupé net.
+              return <Path key={x} d={CLOUD} fill={look.cloud} opacity={0.86} transform={`translate(${Math.max(0, Math.min(x * width, width - 64 * scale))} ${y * height}) scale(${scale})`} />;
+            })}
           </Drift>
           {above ? <Portrait vehicle={vehicle} floor={floor} {...stage} /> : null}
           <Ground vehicle={vehicle} floor={floor} {...stage} />

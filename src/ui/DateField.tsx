@@ -33,7 +33,7 @@ export interface DateFieldProps {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
-  /** Deux dates côte à côte : « ven. 12 févr. », sans l'année ni la flèche. L'annonce VoiceOver reste complète. */
+  /** Peu de place : « ven. 12 févr. » ou « ven. 12 févr. · 08:30 », sans l'année ni la flèche. L'annonce VoiceOver reste complète. */
   short?: boolean;
   /** Sans cadre ni icône, la date en gras : pour une carte qui réunit deux dates. Va avec `short`. */
   bare?: boolean;
@@ -67,13 +67,16 @@ function toInputValue(date: Date, mode: DateFieldMode): string {
   return `${day}T${time}`;
 }
 
-/** « ven. 12 févr. » */
-function shortDate(date: Date): string {
+/** « ven. 12 févr. », « ven. 12 févr. · 08:30 » */
+function shortValue(date: Date, mode: DateFieldMode): string {
+  if (mode === 'time') return formatDateFieldValue(date, mode);
+  let day: string;
   try {
-    return date.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
+    day = date.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' });
   } catch {
-    return formatDateFieldValue(date, 'date');
+    day = formatDateFieldValue(date, 'date');
   }
+  return mode === 'date' ? day : `${day} · ${formatDateFieldValue(date, 'time')}`;
 }
 
 function fromInputValue(text: string, mode: DateFieldMode, base: Date): Date | null {
@@ -143,7 +146,7 @@ export function DateField({
     mode === 'date' ? t('common.ui.chooseDate') : mode === 'time' ? t('common.ui.chooseTime') : t('common.ui.chooseDateTime');
   const shownPlaceholder = placeholder ?? defaultPlaceholder;
   const display = value ? formatDateFieldValue(value, mode) : shownPlaceholder;
-  const shown = value && short && mode === 'date' ? shortDate(value) : display;
+  const shown = value && short ? shortValue(value, mode) : display;
   const anchor = useAnchorTime();
   const startingDate = () => clamp(value ?? (mode === 'time' ? null : (openAt ?? (anchor === null ? null : new Date(anchor)))) ?? new Date(), minimumDate, maximumDate);
   const emit = (date: Date) => {

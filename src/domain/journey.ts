@@ -42,7 +42,7 @@ export interface Journey {
   /** « AF7690 », « 2471 » : seulement si la personne le laisse. */
   number?: string;
   delay?: JourneyDelay;
-  /** « Bien arrivé » : touché par la personne elle-même. */
+  /** « À bon port » : touché par la personne elle-même. */
   arrivedAt?: ISODateTime;
 }
 
@@ -191,10 +191,12 @@ export interface JourneyTimes {
 
 const delayed = ({ delay }: Journey, which: 'departure' | 'arrival') => (delay?.[which] ?? 0) * MINUTE;
 
-/** Départ et arrivée, retard compris. */
+/** Départ et arrivée, retard compris. « À bon port » dit avant l'heure : le véhicule est arrivé à ce moment-là. */
 export function journeyTimes(journey: Journey): JourneyTimes {
   const start = Date.parse(journey.departsAt) + delayed(journey, 'departure');
-  return { start, end: Math.max(start + MINUTE, Date.parse(journey.arrivesAt) + delayed(journey, 'arrival')) };
+  const planned = Date.parse(journey.arrivesAt) + delayed(journey, 'arrival');
+  const said = journey.arrivedAt ? Date.parse(journey.arrivedAt) : planned;
+  return { start, end: Math.max(start + MINUTE, Math.min(planned, said)) };
 }
 
 /** Les moments sûrs du trajet : un retard annoncé en route ne fait pas reculer le véhicule, il le ralentit. */
@@ -228,7 +230,7 @@ export function instantOf(journey: Journey, share: number): number {
 
 /**
  * - `planned` : dans plus d'un jour ; `soon` : dans la journée ; `moving` : en route ;
- * - `due` : l'heure est passée, on dit « devrait être arrivé », jamais « arrivé » ;
+ * - `due` : l'heure est passée, on dit « sans doute à bon port », jamais « à bon port » ;
  * - `arrived` : la personne l'a dit ; `over` : fini, on ne le montre plus.
  */
 export type JourneyPhase = 'planned' | 'soon' | 'moving' | 'due' | 'arrived' | 'over';

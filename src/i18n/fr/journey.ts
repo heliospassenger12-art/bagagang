@@ -19,6 +19,7 @@ export const journey = {
   infoCredit: 'Météo : Open-Meteo. Routes : IGN. Rails : © les contributeurs d’OpenStreetMap et SNCF (ODbL).',
 
   you: 'Vous',
+  more: { one: '+ {count} autre', other: '+ {count} autres' },
   names: { two: '{first} et {last}', others: { one: '{first} et {count} autre', other: '{first} et {count} autres' } },
   vehicle: { plane: 'Avion', train: 'Train', coach: 'Car', car: 'Voiture', boat: 'Bateau' },
 
@@ -26,13 +27,15 @@ export const journey = {
     planned: 'Départ {date}',
     soon: 'Part dans {time}',
     moving: 'Arrive dans {time}',
-    due: 'Devrait être arrivé',
+    due: 'Sans doute à bon port',
     arrived: 'À bon port',
   },
   moments: 'moins d’une minute',
   about: '≈ {time}',
   late: '+{time}',
   calculated: 'Position calculée d’après les horaires',
+  /** À bon port : l'heure est celle que la personne a dite. */
+  told: 'Arrivée annoncée à {time}',
   rideA11y: '{names}, {vehicle}, de {from} à {to}. {status}.',
 
   sky: {
@@ -49,8 +52,12 @@ export const journey = {
   },
 
   none: { title: 'Personne en route', text: 'Quand quelqu’un montre son trajet, son véhicule avance ici.' },
-  example: { action: 'Voir un exemple', badge: 'Exemple', note: 'Trajet et météo inventés, en accéléré', again: 'Revoir' },
-  preview: { action: 'Aperçu en accéléré', badge: 'Aperçu', stop: 'Revenir au direct' },
+  /** `names` : des prénoms inventés, dans l'ordre des véhicules ; ceux du gang sont sautés. */
+  example: { action: 'Voir un exemple', badge: 'Exemple', note: 'Trajets et météo inventés, en accéléré', again: 'Revoir', names: 'Léa, Malik, Chloé, Nino, Zoé, Sacha, Inès, Tom, Jade, Sami' },
+  preview: { action: 'Aperçu en accéléré', badge: 'Aperçu', note: 'Le gang ne voit encore rien', fast: 'En accéléré', stop: 'Revenir au direct' },
+  /** L'heure jouée par le film : « 17:42 ». */
+  playing: '{badge} · {time}',
+  count: { one: '{count} en route', other: '{count} en route' },
 
   mine: {
     title: 'Mes trajets',
@@ -58,13 +65,18 @@ export const journey = {
     none: 'Ajoutez un billet de transport : il apparaîtra ici.',
     addTicket: 'Ajouter un billet',
     byCar: 'Un trajet sans billet',
-    show: 'Montrer au gang',
-    showA11y: 'Montrer au gang : {ride}',
     choose: 'Villes à préciser',
     unknown: 'Trajet',
   },
 
-  map: { all: 'Voir tout le gang', back: 'Recentrer', open: 'Voir en 3D', flat: 'La Terre en 3D ne s’ouvre pas ici. Voici le trajet dessiné.' },
+  /** L'arrivée, cherchée dans Plans ou Google Maps : la ville seule quand on ne connaît pas l'endroit exact. */
+  meet: {
+    action: 'Aller à sa rencontre',
+    place: { plane: 'Aéroport {name}', train: 'Gare {name}', coach: '{name}', car: '{name}', boat: 'Port {name}' },
+    failed: 'Impossible d’ouvrir la carte.',
+  },
+
+  map: { all: 'Voir tout le gang', back: 'Recentrer', next: 'Trajet suivant', previous: 'Trajet précédent', open: 'Voir en 3D', flat: 'La Terre en 3D ne s’ouvre pas ici. Voici le trajet dessiné.' },
 
   own: {
     title: 'Montrer mon trajet au gang',
@@ -77,15 +89,15 @@ export const journey = {
     },
     see: 'Voir',
     late: 'J’ai du retard',
-    arrived: 'Je suis arrivé',
-    arrivedShort: 'Arrivé',
+    arrived: 'Je suis à bon port',
+    arrivedShort: 'À bon port',
     edit: 'Modifier',
     stop: 'Ne plus montrer',
     shared: 'Le gang peut suivre votre trajet',
     stopped: 'Votre trajet n’est plus montré',
     delayed: 'Retard annoncé au gang',
     onTime: 'Retard retiré',
-    welcome: 'Bien arrivé !',
+    welcome: 'À bon port !',
     more: 'Autres actions',
   },
   delay: { title: 'Combien de retard ?', add: '+ {time}', none: 'Finalement à l’heure', hint: 'Le véhicule avancera plus lentement.' },
@@ -102,10 +114,10 @@ export const journey = {
     vehicle: 'En quoi ?',
     from: 'Départ',
     to: 'Arrivée',
-    place: 'Quelle ville ?',
     leaves: 'Part à',
     arrives: 'Arrive à',
     estimated: 'Estimée d’après la distance. Corrigez-la si vous la connaissez.',
+    local: 'À l’heure de {name}',
     number: { plane: 'Montrer le numéro du vol', train: 'Montrer le numéro du train', coach: 'Montrer le numéro du car', car: '', boat: 'Montrer le numéro du bateau' },
     numberHint: 'Avec {number}, vos amis peuvent chercher votre trajet eux-mêmes.',
     seen: 'Ce que le gang verra',
@@ -113,6 +125,7 @@ export const journey = {
     seenNo: 'Jamais votre billet, votre place ni votre téléphone',
     submit: 'Montrer au gang',
     save: 'Enregistrer',
+    saved: 'Trajet corrigé',
     preview: 'Aperçu',
     problem: {
       from: 'D’où partez-vous ?',
@@ -128,8 +141,7 @@ export const journey = {
     label: 'Ville, gare ou aéroport',
     placeholder: 'Ajaccio, Paris Est, LUX…',
     none: 'Rien à ce nom. Essayez la ville la plus proche.',
-    world: 'Ailleurs dans le monde',
     a11y: '{label} : {name}',
-    empty: 'Choisir',
+    clear: 'Effacer',
   },
 };

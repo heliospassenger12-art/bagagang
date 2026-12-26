@@ -51,10 +51,11 @@ export function rideTimes(journey: Journey): { departure: string; arrival: strin
   const { start, end } = journeyTimes(journey);
   const time = (ms: number, zone: string) => formatTime(new Date(ms).toISOString(), zone);
   const arrival = time(end, journey.to.timezone);
-  const late = journey.delay ? Math.max(journey.delay.arrival, journey.delay.departure) : 0;
+  // Une fois à bon port, l'heure est la vraie, et le retard n'intéresse plus personne.
+  const late = journey.delay && !journey.arrivedAt ? Math.max(journey.delay.arrival, journey.delay.departure) : 0;
   return {
     departure: time(start, journey.from.timezone),
-    arrival: journey.estimated ? t('journey.about', { time: arrival }) : arrival,
+    arrival: journey.estimated && !journey.arrivedAt ? t('journey.about', { time: arrival }) : arrival,
     late: late > 0 ? t('journey.late', { time: durationLabel(late) }) : null,
   };
 }

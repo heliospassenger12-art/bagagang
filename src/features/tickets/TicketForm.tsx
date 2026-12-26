@@ -216,7 +216,7 @@ export function TicketForm({ ctx, ticket, picked = null, detection, scope = 'tra
         toast.show(withEvent ? t('tickets.form.createdWithEvent') : t(scope === 'program' ? 'tickets.form.createdUndated' : 'tickets.form.created'), { tone: 'success' });
         // Transport : retour à la liste, où l'on ajoute le billet suivant (le retour) sans chercher.
         if (scope === 'transport') {
-          router.dismissTo(ticketsPath(tripId));
+          router.dismissTo(startsAt ? `${ticketsPath(tripId)}?offer=${created.id}` : ticketsPath(tripId));
           return;
         }
         // `replace` : le bouton retour du billet ramène à la liste, pas à ce formulaire.

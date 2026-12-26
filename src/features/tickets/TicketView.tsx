@@ -7,10 +7,13 @@ import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone } from '@/domain/dates';
 import { isExcursion } from '@/domain/excursion';
+import { sourceOfEvent, sourceOfTicket } from '@/domain/myTransports';
 import { canManage, canView, GROUP } from '@/domain/permissions';
+import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
+import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { DetailRow } from '@/features/planning/DetailRow';
 import { goBackOr, planEventPath, ticketsPath } from '@/features/planning/planDisplay';
 import { dateTimeWithZone } from '@/features/planning/planModel';
@@ -250,6 +253,17 @@ export function TicketView({ ctx, ticket, onEdit }: TicketViewProps) {
               </View>
             ))}
           </Card>
+        ) : null}
+
+        {/* --- Mon trajet : le montrer au gang, si je veux ------------------- */}
+        {mine && isTransportTicket(ticket) ? (
+          <OwnJourneyCard
+            trip={trip}
+            me={me}
+            source={linkedEvent ? sourceOfEvent(linkedEvent, ticket, me.id) : sourceOfTicket(ticket, trip)}
+            eventId={linkedEvent?.id}
+            ticketId={ticket.id}
+          />
         ) : null}
 
         {/* --- Fichier d'origine ------------------------------------------- */}

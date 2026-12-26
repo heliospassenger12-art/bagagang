@@ -6,6 +6,7 @@ import { useRow } from '@/data/db';
 import type { TripContext } from '@/data/hooks';
 import { deviceTimeZone, formatDateTime, tzOffsetMinutes } from '@/domain/dates';
 import { readExcursion } from '@/domain/excursion';
+import { sourceOfEvent } from '@/domain/myTransports';
 import { canManage, canView, GROUP } from '@/domain/permissions';
 import { reminderFireDate } from '@/domain/reminders';
 import { attendanceOf, hiddenAttendees, isAttending } from '@/domain/subgroups';
@@ -16,6 +17,7 @@ import { errorMessage } from '@/features/common/errorMessage';
 import { shareItemToChat } from '@/features/common/shareToChat';
 import { NextMealCard } from '@/features/discover/NextMealCard';
 import { PlacePreview } from '@/features/itinerary/PlacePreview';
+import { OwnJourneyCard } from '@/features/journey/OwnJourneyCard';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { deletePlanEvent, setPlanEventShare } from '@/services/planning';
@@ -246,6 +248,9 @@ export function PlanEventView({ ctx, event, onEdit }: PlanEventViewProps) {
             </Card>
           </View>
         ) : null}
+
+        {/* --- Mon trajet : le montrer au gang, si je veux ------------------- */}
+        {transport && going ? <OwnJourneyCard trip={trip} me={me} source={sourceOfEvent(event, linkedTicket, me.id)} eventId={event.id} ticketId={event.ticketId} /> : null}
 
         {/* --- Vol : comment aller à l'aéroport ---------------------------- */}
         <AirportAccessCard tripId={tripId} event={event} meId={me.id} />

@@ -102,6 +102,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       }
       if (news.type === 'ready') {
         onReady();
+        latest.current.props.onReady?.();
         if (follow.current?.type === 'follow') send(follow.current);
         const next = pictureOrder(latest.current.props);
         if (next) send(next);

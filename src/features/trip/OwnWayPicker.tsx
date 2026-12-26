@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { useRows } from '@/data/db';
@@ -6,9 +6,10 @@ import { session, useSession } from '@/data/session';
 import { OWN_WAYS, roadCosts, type OwnWay } from '@/domain/ownWay';
 import { prepKey } from '@/domain/prepThread';
 import type { ID } from '@/domain/types';
+import { journeySharePath } from '@/features/journey/journeyDisplay';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
-import { Chip, Text, useTheme, type IconName } from '@/ui';
+import { Button, Chip, Text, useTheme, type IconName } from '@/ui';
 
 const ICONS: Readonly<Record<OwnWay, IconName>> = { carpool: 'people-outline', car: 'car-outline', apart: 'walk-outline' };
 
@@ -67,6 +68,8 @@ export function OwnWayPicker({ tripId, userId }: { tripId: ID; userId: ID }) {
           </View>
         </>
       ) : null}
+      {/* Pas de billet : la voiture se montre au gang par un trajet écrit à la main. */}
+      {way ? <Button title={t('journey.own.title')} icon="eye-outline" variant="ghost" onPress={() => router.push(journeySharePath(tripId, {}) as Href)} testID="own-way-journey" /> : null}
     </View>
   );
 }

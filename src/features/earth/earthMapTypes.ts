@@ -52,6 +52,8 @@ export interface EarthMapProps extends EarthMapSettings {
   onCamera?: (camera: Required<EarthCamera>, news: EarthMapNews) => void;
   /** Fin d'un voyage. */
   onArrived?: () => void;
+  /** La carte est à l'écran (redit si elle a été fermée puis rouverte). */
+  onReady?: () => void;
   /** Demande une image finie dès que tout est chargé (`null` : le navigateur l'a refusée). */
   onPicture?: (picture: EarthPicture | null) => void;
   /** Les points à situer sur cette image. */

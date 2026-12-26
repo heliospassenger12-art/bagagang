@@ -30,7 +30,9 @@ const part = (value: number, from: number, to: number) => {
 
 export function sceneLook(height: number, sky: JourneySky | null): SceneLook {
   const mood = skyMoodAt(height);
-  const cover = sky ? Math.max(sky.clouds, sky.rain * 1.1, sky.snow, sky.storm) : 0.15;
+  // Il ne pleut pas d'un ciel bleu : sous la pluie ou la neige, on ne voit plus le soleil.
+  const falling = sky && (sky.rain > 0.05 || sky.snow > 0.05) ? 0.9 : 0;
+  const cover = sky ? Math.max(sky.clouds, sky.rain * 1.1, sky.storm, falling) : 0.15;
   const grey = part(cover, 0.35, 0.95) * 0.85;
   const rough = mixHex(roughSky.night, roughSky.day, part(height, -8, 6));
   const dark = 1 - part(height, -9, 7);

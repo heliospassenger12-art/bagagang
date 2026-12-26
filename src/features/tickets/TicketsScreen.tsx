@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,6 +12,8 @@ import { isTransportTicket } from '@/domain/tickets';
 import type { Ticket } from '@/domain/types';
 import { goBackOr, ticketPath, ticketsPath } from '@/features/planning/planDisplay';
 import { EntryDocsCard } from '@/features/entry';
+import { JourneyEntry } from '@/features/journey/JourneyEntry';
+import { JourneyOfferSheet } from '@/features/journey/JourneyOfferSheet';
 import { CurrentUserChip, OwnWayPicker, TripUnavailable } from '@/features/trip';
 import { t } from '@/i18n';
 import { haptics } from '@/services/haptics';
@@ -28,12 +30,14 @@ import { sortTickets } from './ticketModel';
 export default function TicketsScreen() {
   const ctx = useTripContext();
   if (!ctx) return <TripUnavailable />;
-  return <TicketsContent ctx={ctx} />;
+  return <TicketsContent key={ctx.me.id} ctx={ctx} />;
 }
 
 function TicketsContent({ ctx }: { ctx: TripContext }) {
   const { tripId, trip, me, usersById } = ctx;
   const { colors, radius, spacing } = useTheme();
+  // Billet tout juste enregistré : on propose, une seule fois, de montrer ce trajet au gang.
+  const { offer } = useLocalSearchParams<{ offer?: string }>();
   const deviceTz = useMemo(() => deviceTimeZone(), []);
   const tickets = useRows('tickets', (ticket) => ticket.tripId === tripId, [tripId]);
   // Règle privé / partagé : on ne montre que ce que l'identité affichée a le droit de voir.
@@ -110,6 +114,8 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           </Card>
         )}
 
+        <JourneyEntry ctx={ctx} />
+
         {/* À part : ce ne sont pas des billets. */}
         <SectionHeader title={t('tickets.list.papers')} style={{ marginBottom: 0 }} />
         <EntryDocsCard tripId={tripId} destination={trip.destination} userId={me.id} />
@@ -124,6 +130,7 @@ function TicketsContent({ ctx }: { ctx: TripContext }) {
           </View>
         ) : null}
       </View>
+      {offer ? <JourneyOfferSheet key={offer} ctx={ctx} ticketId={offer} onDone={() => router.setParams({ offer: undefined })} /> : null}
     </Screen>
   );
 }
