@@ -29,7 +29,8 @@ export function PlanLineCard({ plan, line, branch, stop, onBranch, onStop, onLin
   const ways = mainWays(line);
   const way = ways[branch] ?? ways[0];
   const changes = stop ? linesHere(plan, stop.index).filter((one) => one !== line) : [];
-  const count = way.stops.length > 1 ? tn('linePlan.stops', way.stops.length) : t('linePlan.noStops');
+  // Une boucle repasse par son premier arrêt : il ne compte qu'une fois.
+  const count = way.stops.length > 1 ? tn('linePlan.stops', new Set(way.stops).size) : t('linePlan.noStops');
   const ends = endsLabel(plan, way);
   return (
     <LivePanel

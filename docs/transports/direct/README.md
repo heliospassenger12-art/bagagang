@@ -77,10 +77,20 @@ python3 -I docs/transports/direct/osm.py fabriquer <dossier> lyon   # un seul pl
 npx jest src/data/transport src/features/live
 ```
 
-- `villes.json` : les villes, leur centre (Open-Meteo ou le catalogue de l'app), le rayon, `open` = l'arrêt où s'ouvre la carte.
+- `villes.json` : les villes, leur centre (Open-Meteo ou le catalogue de l'app), le rayon, `open` = l'arrêt ou la ligne où
+  s'ouvre la carte. Une ville sans aucune ligne fixe n'a pas de fichier et n'est pas dans la liste.
 - Rien n'est complété : ligne sans numéro, sans couleur ou sans arrêts → elle reste ainsi, l'app le dit. Un tracé troué garde
-  son trou (`more`).
-- Une ligne fausse ou disparue s'écarte dans `REJECTED` avec sa raison. La vraie correction se fait dans OpenStreetMap.
+  son trou (`more`). Funiculaire ou bateau dont on ne connaît que le trajet : dessiné, sans arrêts.
+- **Seulement ce qui roule** : écartés, la ligne écrite en travaux, projetée ou fermée, celle dont la date d'ouverture est à
+  venir, et celle dont la moitié des arrêts est en travaux (la ligne C du Havre, fin 2027). Un arrêt que la ligne ne dessert
+  plus (`stop_inactive`, quai démoli) n'est pas montré.
+- **Le numéro et le nom** : la pastille porte le numéro (`name`). Un bateau, un funiculaire ou un téléphérique a parfois aussi un
+  nom (`title`) : « 24 · Polybahn ». Le mot du genre (« Tram », « Ferry ») n'est ni l'un ni l'autre.
+- **Les noms** : en lettres latines quand OpenStreetMap les donne aussi ainsi (« Σύνταγμα » → « Syntagma ») ; sinon, comme sur
+  place. Jamais traduits ni transcrits par nous.
+- Une ligne fausse, disparue, ou qui ne sert que les soirs de match s'écarte dans `REJECTED` ou `REJECTED_LINES` avec sa raison ;
+  mal rangée (un métro dit « tram »), elle se range dans `KIND_FIXES`. La vraie correction se fait dans OpenStreetMap.
+- Avant de mettre en ligne, regarder ce que le programme écrit : chaque ligne écartée y est, avec sa raison.
 - **Licence** : ces fichiers sont une base dérivée d'OpenStreetMap, donc sous **ODbL 1.0** (écrit dans chaque fichier, dans
   l'aide de l'écran et dans les mentions légales).
 - Quand une ville passe « en direct », l'ajouter à `LIVE_NETWORKS` et la retirer de `villes.json`.
