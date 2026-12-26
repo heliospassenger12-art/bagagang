@@ -39,7 +39,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
       fit: (points, ms) => send({ type: 'fit', ...points, ms }),
       zoomBy: (factor) => send({ type: 'zoomBy', factor }),
       tilt: (pitch) => send({ type: 'tilt', pitch }),
-      follow: (id) => send({ type: 'follow', id }),
+      follow: (id, view) => send({ type: 'follow', id, ...view }),
       camera: () => camera.current,
     }),
     [send],

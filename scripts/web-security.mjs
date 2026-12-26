@@ -55,6 +55,8 @@ const connect = [
   'https://gibs.earthdata.nasa.gov',
   'https://tiles.maps.eox.at',
   'https://data.geopf.fr',
+  // « En direct » : positions et prochains passages, publiés par le réseau lui-même (Bordeaux Métropole, TBM)
+  'https://bdx.mecatran.com',
 ];
 
 export const POLICY = [

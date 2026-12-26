@@ -22,7 +22,7 @@ export const CITY_ZOOM = [13.1, 14.2] as const;
 const NEAR_ZOOM = 14.45;
 
 /** Direction du soleil (est, sud, haut) : fin d'après-midi, au sud-ouest. */
-const SUN: readonly [number, number, number] = [-0.56, 0.6, 0.571];
+export const SUN: readonly [number, number, number] = [-0.56, 0.6, 0.571];
 
 interface Piece {
   id: string;
@@ -382,7 +382,7 @@ export class CityLayer implements CustomLayerInterface {
     const wx = (center.lng + 180) / 360;
     const wy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2;
     const tall = 90 / (EARTH * Math.cos(r));
-    /** Distance à la caméra (1 = le centre de l'écran), ou `null` si hors de l'image. */
+    /** Distance à la caméra du bord le plus proche (1 = le centre de l'écran), ou `null` si hors de l'image. */
     const seen = ({ z, x, y }: TileRef): number | null => {
       const n = 2 ** z;
       let code = 63;
@@ -396,8 +396,9 @@ export class CityLayer implements CustomLayerInterface {
         code &= (cx < -cw ? 1 : 0) | (cx > cw ? 2 : 0) | (cy < -cw ? 4 : 0) | (cy > cw ? 8 : 0) | (cw < 0 ? 16 : 0);
       }
       if (code) return null;
-      const px = (x + 0.5) / n;
-      const py = (y + 0.5) / n;
+      // Pas le milieu du morceau : de près, il est loin devant alors qu'on se tient sur son bord.
+      const px = Math.min((x + 1) / n, Math.max(x / n, wx));
+      const py = Math.min((y + 1) / n, Math.max(y / n, wy));
       return Math.max(0.05, (main[3] * px + main[7] * py + main[15]) / centerDistance);
     };
     const list: Wanted[] = [];
@@ -410,7 +411,7 @@ export class CityLayer implements CustomLayerInterface {
         for (let dx = -4; dx <= 4; dx++) {
           const tile = { z: 15, x: cx + dx, y: cy + dy };
           const away = seen(tile);
-          if (away !== null && away < 2.25) near.push({ id: idOf('near', tile), level: 'near', tile, away });
+          if (away !== null && away < 2.05) near.push({ id: idOf('near', tile), level: 'near', tile, away });
         }
       }
       near.sort((a, b) => a.away - b.away);
@@ -423,7 +424,7 @@ export class CityLayer implements CustomLayerInterface {
       for (let dx = -5; dx <= 5; dx++) {
         const tile = { z: 14, x: cx + dx, y: cy + dy };
         const away = seen(tile);
-        if (away !== null && away < 6.5) far.push({ id: idOf('far', tile), level: 'far', tile, away: away * 0.9 });
+        if (away !== null && away < 6.2) far.push({ id: idOf('far', tile), level: 'far', tile, away: away * 0.9 });
       }
     }
     far.sort((a, b) => a.away - b.away);

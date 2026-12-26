@@ -1,10 +1,10 @@
 /** Traits et cercles posés sur la Terre (route d'un road trip, vols, distances), en GeoJSON pour la carte. */
-import type { LayerSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, LayerSpecification } from 'maplibre-gl';
 
 import { along, angleBetween } from './flight';
-import type { EarthCircle, EarthLine, EarthPin } from './protocol';
+import type { EarthCircle, EarthLine, EarthPin, EarthStop, EarthTheme } from './protocol';
 
-export type Feature = { type: 'Feature'; properties: Record<string, unknown>; geometry: { type: 'LineString' | 'Polygon'; coordinates: unknown } };
+export type Feature = { type: 'Feature'; properties: Record<string, unknown>; geometry: { type: 'LineString' | 'Polygon' | 'Point'; coordinates: unknown } };
 export const collection = (features: Feature[]) => ({ type: 'FeatureCollection' as const, features });
 
 /** Longitudes sans saut de 360° : un trait qui passe la ligne de changement de date reste entier. */
@@ -56,8 +56,81 @@ export function circleRing({ lon, lat, radiusKm }: EarthCircle, sides = 72): [nu
 export const circleFeatures = (circles: readonly EarthCircle[]) =>
   collection(circles.map((circle) => ({ type: 'Feature', properties: { color: circle.color }, geometry: { type: 'Polygon', coordinates: [circleRing(circle)] } })));
 
-/** Calques à poser juste sous les immeubles. */
-export const OVERLAY_LAYERS: LayerSpecification[] = [
+export const stopFeatures = (stops: readonly EarthStop[]) =>
+  collection(
+    stops.map(({ id, lon, lat, name, color, rank = 0 }) => ({
+      type: 'Feature',
+      properties: { id, name, rank, color: color ?? '#5B7480' },
+      geometry: { type: 'Point', coordinates: [lon, lat] },
+    })),
+  );
+
+/** Zoom où apparaissent les arrêts de la ligne montrée, puis tous les autres. */
+export const STOP_ZOOM = [12.6, 15] as const;
+const shownStop: ExpressionSpecification = ['>=', ['zoom'], ['match', ['get', 'rank'], 0, STOP_ZOOM[1], STOP_ZOOM[0]]];
+const byRank = (terminus: number, line: number, other: number): ExpressionSpecification => ['match', ['get', 'rank'], 2, terminus, 1, line, other];
+
+/** Les arrêts, à plat sur la rue. */
+const stopDots = (theme: EarthTheme): LayerSpecification => ({
+  id: 'over-stop',
+  type: 'circle',
+  source: 'over-stops',
+  minzoom: STOP_ZOOM[0],
+  filter: shownStop,
+  paint: {
+    'circle-pitch-alignment': 'map',
+    'circle-pitch-scale': 'viewport',
+    'circle-color': '#FFFFFF',
+    'circle-radius': ['interpolate', ['linear'], ['zoom'], 12.6, byRank(3.6, 2.2, 1.5), 15, byRank(6, 4.2, 3), 17, byRank(9, 7, 5)],
+    'circle-stroke-color': ['get', 'color'],
+    'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12.6, byRank(2, 1.4, 1), 17, byRank(4, 3, 2)],
+    'circle-stroke-opacity': theme === 'night' ? 0.95 : 0.9,
+  },
+});
+
+/** Petite étiquette derrière le nom d'un arrêt ; elle s'étire à la longueur du texte. */
+export const STOP_PILL = 'stop-pill';
+export function stopPill(theme: EarthTheme): { data: ImageData; options: { stretchX: [number, number][]; stretchY: [number, number][]; content: [number, number, number, number]; pixelRatio: number } } {
+  const size = 48;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const pen = canvas.getContext('2d')!;
+  pen.shadowColor = 'rgba(8,24,40,0.35)';
+  pen.shadowBlur = 5;
+  pen.shadowOffsetY = 1.5;
+  pen.fillStyle = theme === 'night' ? '#17213F' : '#FFFFFF';
+  pen.beginPath();
+  pen.roundRect(6, 6, size - 12, size - 12, 11);
+  pen.fill();
+  return { data: pen.getImageData(0, 0, size, size), options: { stretchX: [[20, 28]], stretchY: [[20, 28]], content: [14, 10, 34, 38], pixelRatio: 2 } };
+}
+
+/** Le nom des arrêts : ceux de la ligne d'abord, les autres seulement de tout près. */
+export const stopNames = (theme: EarthTheme, font: string): LayerSpecification => ({
+  id: 'stop-name',
+  type: 'symbol',
+  source: 'over-stops',
+  minzoom: 13.4,
+  // Sans nom, rien : l'étiquette vide ferait un petit carré.
+  filter: ['all', ['!=', ['get', 'name'], ''], ['>=', ['zoom'], ['match', ['get', 'rank'], 2, 13.4, 1, 14.4, 16.1]]],
+  layout: {
+    'text-field': ['get', 'name'],
+    'text-font': [font],
+    'text-size': ['interpolate', ['linear'], ['zoom'], 13.4, 11, 17, 13],
+    'text-max-width': 11,
+    'text-anchor': 'top',
+    'text-offset': [0, 0.95],
+    'text-padding': 5,
+    'icon-image': STOP_PILL,
+    'icon-text-fit': 'both',
+    'icon-text-fit-padding': [1, 2, 1, 2],
+    'symbol-sort-key': ['-', 0, ['get', 'rank']],
+  },
+  paint: { 'text-color': theme === 'night' ? '#F4F8FA' : '#17343D' },
+});
+
+/** Calques à poser juste sous les immeubles. La nuit, un trait lumineux n'a pas de bord blanc : il brille. */
+export const overlayLayers = (theme: EarthTheme): LayerSpecification[] => [
   { id: 'over-circle', type: 'fill', source: 'over-circles', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.1 } },
   { id: 'over-circle-edge', type: 'line', source: 'over-circles', paint: { 'line-color': ['get', 'color'], 'line-width': 2, 'line-dasharray': [2, 1.6], 'line-opacity': 0.8 } },
   {
@@ -66,12 +139,13 @@ export const OVERLAY_LAYERS: LayerSpecification[] = [
     source: 'over-lines',
     filter: ['get', 'glow'],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': ['get', 'color'], 'line-width': ['*', ['get', 'width'], 4], 'line-blur': ['*', ['get', 'width'], 3], 'line-opacity': 0.55 },
+    paint: { 'line-color': ['get', 'color'], 'line-width': ['*', ['get', 'width'], theme === 'night' ? 6 : 4], 'line-blur': ['*', ['get', 'width'], theme === 'night' ? 4.4 : 3], 'line-opacity': theme === 'night' ? 0.8 : 0.5 },
   },
   {
     id: 'over-casing',
     type: 'line',
     source: 'over-lines',
+    ...(theme === 'night' ? { filter: ['!', ['get', 'glow']] as ExpressionSpecification } : {}),
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': '#FFFFFF', 'line-width': ['+', ['get', 'width'], 3.5], 'line-opacity': 0.92 },
   },
@@ -91,6 +165,16 @@ export const OVERLAY_LAYERS: LayerSpecification[] = [
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': ['get', 'color'], 'line-width': ['get', 'width'], 'line-dasharray': [0.1, 2] },
   },
+  {
+    // Le cœur du néon, presque blanc.
+    id: 'over-core',
+    type: 'line',
+    source: 'over-lines',
+    filter: ['get', 'glow'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': '#FFFFFF', 'line-width': ['*', ['get', 'width'], 0.34], 'line-opacity': theme === 'night' ? 0.72 : 0 },
+  },
+  stopDots(theme),
 ];
 
 /** Images vides à la taille d'une épingle et de son nom : elles réservent la place. */

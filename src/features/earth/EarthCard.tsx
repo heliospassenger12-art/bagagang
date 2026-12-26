@@ -68,7 +68,7 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
       },
       zoomBy: (factor) => inner.current?.zoomBy(factor),
       tilt: (pitch) => inner.current?.tilt(pitch),
-      follow: (id) => inner.current?.follow(id),
+      follow: (id, view) => inner.current?.follow(id, view),
       camera: () => inner.current?.camera() ?? null,
     }),
     [],

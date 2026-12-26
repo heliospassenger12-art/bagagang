@@ -92,6 +92,27 @@ export interface EarthVehicle {
   textColor: string;
   /** 1 = position fraîche ; plus bas = position ancienne, le véhicule pâlit. */
   freshness?: number;
+  /**
+   * Le chemin qui mène à cette position, le long des rues ou des rails. Le véhicule y avance depuis l'endroit où il est
+   * dessiné, en `ms` millisecondes ; sans chemin, il va tout droit. Jamais plus loin que `lon`, `lat`.
+   */
+  path?: readonly (readonly [number, number])[] | null;
+  ms?: number;
+  /** Étiquette du véhicule choisi : sa destination, puis son état (« en direct », en vert si `live`). */
+  label?: string;
+  note?: string;
+  live?: boolean;
+}
+
+/** Un arrêt : petit point blanc sur la carte, son nom de près. */
+export interface EarthStop {
+  id: string;
+  lon: number;
+  lat: number;
+  name: string;
+  color?: string;
+  /** 0 : visible de tout près ; 1 : arrêt de la ligne montrée ; 2 : nom écrit d'abord (terminus, arrêt choisi). */
+  rank?: 0 | 1 | 2;
 }
 
 /** Réglages de la carte : tout ce qui n'est pas donné garde sa valeur. */
@@ -108,6 +129,9 @@ export interface EarthOptions {
   lines: readonly EarthLine[];
   circles: readonly EarthCircle[];
   vehicles: readonly EarthVehicle[];
+  /** Véhicule choisi : halo au sol et étiquette. */
+  vehicleId: string | null;
+  stops: readonly EarthStop[];
   /** La Terre tourne toute seule tant que personne n'y touche. */
   spin: boolean;
   /** Faux : image fixe, aucun geste. */
@@ -155,8 +179,8 @@ export type EarthCommand =
   /** Bascule entre vu du dessus et vu de biais. */
   | { type: 'tilt'; pitch?: number }
   | ({ type: 'fit'; ms?: number } & EarthFrame)
-  /** Suit un véhicule (`null` : ne suit plus). */
-  | { type: 'follow'; id: string | null }
+  /** Suit un véhicule (`null` : ne suit plus). Avec `zoom` ou `pitch`, la carte vole d'abord jusqu'à lui. */
+  | { type: 'follow'; id: string | null; zoom?: number; pitch?: number }
   /** Demande une image de la carte (réponse : `snapshot`). */
   | { type: 'snapshot'; key: string };
 
@@ -169,6 +193,7 @@ export type EarthEvent =
   | { type: 'camera'; camera: Required<EarthCamera>; spanKm: number; settled: boolean; byUser: boolean }
   | { type: 'pin'; id: string }
   | { type: 'vehicle'; id: string }
+  | { type: 'stop'; id: string }
   | { type: 'press'; lon: number; lat: number; zoom: number }
   /** Appui long sur la carte. */
   | { type: 'hold'; lon: number; lat: number }
@@ -187,6 +212,8 @@ export const DEFAULT_OPTIONS: EarthOptions = {
   lines: [],
   circles: [],
   vehicles: [],
+  vehicleId: null,
+  stops: [],
   spin: false,
   interactive: true,
   gestures: 'full',

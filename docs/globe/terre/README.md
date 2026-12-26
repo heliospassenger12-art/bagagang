@@ -26,6 +26,7 @@ Une hauteur d'immeuble absente d'OpenStreetMap est estimée d'après les voisins
 - `public/earth/puffs/` : bouffées de nuage du vol (`bouffees.py`).
 - `public/earth/globe/` : la « peau » de la Terre, jour et nuit (`peau/`, dans l'ordre des numéros, depuis un dossier vide ;
   `ne/` = `ne_10m_land`, `ne_10m_minor_islands` et `ne_10m_lakes` de Natural Earth, en GeoJSON).
-- `assets/images/earth/` : la Terre immobile montrée pendant le chargement (`scripts/earth/affiches.cjs`).
+- `assets/images/earth/` : la Terre immobile montrée pendant le chargement, et la vue de Bordeaux de la carte « En direct »
+  (`scripts/earth/affiches.cjs`).
 - `public/earth/*.js`, `version.json` : le moteur (`npm run earth`). Seul `index.html` est écrit à la main : c'est la page que
   l'app iPhone ouvre dans son cadre.

@@ -79,6 +79,11 @@ l'iPhone).
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
   (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. « On va où ? » envoie le mot tapé, et
   rien d'autre, à **Open-Meteo**.
+- **« En direct »** (bus, trams et bateaux d'une ville) : tant que cet écran est ouvert, et seulement alors, votre
+  appareil demande au réseau de transport où sont ses véhicules, toutes les quinze secondes environ. À Bordeaux, c'est le
+  serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si
+  vous touchez un arrêt, le nom de cet arrêt ; jamais votre nom, votre voyage ni la page d'où vient la demande. Si vous
+  touchez « Me situer », votre position sert à centrer la carte sur votre appareil : elle n'est ni envoyée ni gardée.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

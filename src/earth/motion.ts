@@ -13,6 +13,8 @@ export const OWN = { own: true } as const;
 const SPIN_PER_SECOND = 5;
 const ORBIT_PER_SECOND = 2.6;
 const ORBIT_SECONDS = 26;
+/** En suivant un bus, la carte ne bouge que si le pas se voit (en points d'écran). */
+const FOLLOW_STEP = 0.35;
 
 /** Champ de vision : normal de loin, plus large en ville pour voir l'horizon et le ciel. */
 export function fovFor(zoom: number, pitch: number): number {
@@ -53,6 +55,8 @@ export class Motion {
   private trip: Trip | null = null;
   private orbit = 0;
   private following: string | null = null;
+  /** Temps écoulé depuis le dernier pas de suivi. */
+  private pending = 0;
   private request = 0;
   private last = 0;
 
@@ -65,6 +69,11 @@ export class Motion {
   /** Vrai pendant un mouvement que personne n'a fait du doigt. */
   get running(): boolean {
     return this.trip !== null || this.orbit > 0 || this.following !== null || this.spinning;
+  }
+
+  /** Vrai quand on suit un véhicule : la carte ne se redessine alors que de temps en temps, exprès. */
+  get pacing(): boolean {
+    return this.following !== null;
   }
 
   private get spinning(): boolean {
@@ -93,6 +102,7 @@ export class Motion {
   follow(id: string | null) {
     this.stop();
     this.following = id;
+    this.pending = 0;
     this.wake();
   }
 
@@ -146,8 +156,14 @@ export class Motion {
       const target = this.host.target(this.following);
       if (target) {
         const here = map.getCenter();
-        const pull = 1 - Math.exp(-step / 420);
-        map.jumpTo({ center: [here.lng + (target.lon - here.lng) * pull, here.lat + (target.lat - here.lat) * pull] }, OWN);
+        this.pending = Math.min(400, this.pending + step);
+        const pull = this.calm ? 1 : 1 - Math.exp(-this.pending / 420);
+        const pixels = (512 * 2 ** map.getZoom()) / 360;
+        const away = Math.hypot(target.lon - here.lng, (target.lat - here.lat) / Math.cos((here.lat * Math.PI) / 180)) * pixels * pull;
+        if (away > FOLLOW_STEP) {
+          this.pending = 0;
+          map.jumpTo({ center: [here.lng + (target.lon - here.lng) * pull, here.lat + (target.lat - here.lat) * pull] }, OWN);
+        }
       }
     } else if (this.orbit > 0) {
       const speed = ORBIT_PER_SECOND * smooth(0, 5, this.orbit) * smooth(0, 3, ORBIT_SECONDS - this.orbit);

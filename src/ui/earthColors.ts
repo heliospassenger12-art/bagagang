@@ -83,6 +83,16 @@ export interface EarthPalette {
     sun: string;
     ambient: string;
   };
+  /** Bus, trams et bateaux (leur caisse prend la couleur de la ligne). */
+  vehicle: {
+    glass: string;
+    trim: string;
+    dark: string;
+    /** Phares et vitres allumées, feux arrière, girouette. */
+    front: string;
+    tail: string;
+    sign: string;
+  };
 }
 
 export const earthColors: Record<'day' | 'night', EarthPalette> = {
@@ -155,6 +165,7 @@ export const earthColors: Record<'day' | 'night', EarthPalette> = {
       sun: '#FFF3DA',
       ambient: '#DDE4F0',
     },
+    vehicle: { glass: '#27434F', trim: '#FFF8EA', dark: '#2B3338', front: '#FFF1C4', tail: '#E2452F', sign: '#FFB43C' },
   },
   night: {
     space: ['#03060F', '#0A1026', '#1A1740'],
@@ -225,5 +236,6 @@ export const earthColors: Record<'day' | 'night', EarthPalette> = {
       sun: '#A9BCFF',
       ambient: '#939CE0',
     },
+    vehicle: { glass: '#2A335A', trim: '#8E93C6', dark: '#141A30', front: '#FFDF9A', tail: '#FF4A38', sign: '#FFB43C' },
   },
 };

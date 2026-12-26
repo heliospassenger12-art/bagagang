@@ -231,6 +231,7 @@ export function GlobeScreen() {
           onCreateTrip={createTrip}
           onToggleLike={toggleLike}
           onPickFamily={(family: PlaceFamily) => pickFilter(filter === family ? 'all' : family)}
+          onLive={(network) => router.push(`/live/${network}`)}
           onLayout={onCardLayout}
         />
       </View>

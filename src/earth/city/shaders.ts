@@ -61,7 +61,8 @@ void main() {
   v_seed = floor(a_paint.w * 255.0 + 0.5);
 }`;
 
-const LIGHT = `
+/** La même lumière pour tout ce qui est dans la ville. */
+export const LIGHT = `
 uniform vec3 u_sun;
 uniform vec3 u_sunColor;
 uniform vec3 u_sky;

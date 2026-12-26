@@ -12,14 +12,18 @@ import { frameFor, worldZoom, type Frame } from './framing';
 import { HazeLayer } from './haze';
 import { LetterLayer } from './letters/layer';
 import { fovFor, Motion, naturalPitch, OWN, pitchLimit } from './motion';
-import { circleFeatures, lineFeatures, OVERLAY_LAYERS, PIN_BLOCKS, pinBlocks, pinFeatures } from './overlay';
+import { circleFeatures, lineFeatures, overlayLayers, PIN_BLOCKS, pinBlocks, pinFeatures, STOP_PILL, STOP_ZOOM, stopFeatures, stopNames, stopPill } from './overlay';
 import { PinBoard } from './pins';
 import { Projector } from './projector';
 import { WORLD, type EarthCamera, type EarthCommand, type EarthEvent, type EarthFrame, type EarthLook, type EarthOptions } from './protocol';
 import { Puffs } from './puffs';
 import { Governor, LEVELS, type Quality } from './quality';
 import { paintStars } from './stars';
-import { earthStyle, IGN_BOUNDS } from './style';
+import { earthStyle, FONT, IGN_BOUNDS } from './style';
+import { Fleet, latOf, lonOf } from './vehicles/fleet';
+import { TrafficLayer } from './vehicles/layer';
+import { PlateLayer } from './vehicles/plates';
+import { VehicleTag } from './vehicles/tag';
 
 /** Vrai seulement dans la version d'essai (`node scripts/earth/build.mjs <dossier>`), absente du site. */
 declare const BENCH: boolean;
@@ -33,6 +37,11 @@ const FIRST_LOOK = 900;
 /** Appui long : durée, et ce que le doigt a le droit de bouger. */
 const HOLD_MS = 520;
 const HOLD_SLOP = 9;
+/** Un arrêt répond au doigt jusqu'à cette distance. */
+const STOP_TOUCH = 24;
+/** Véhicules : un pas d'image fait au plus ce nombre de points, sans dépasser ces délais entre deux images (ms). */
+const STEP_PX = 0.4;
+const REDRAW = { fast: 33, slow: 240 };
 
 export interface ViewSetup {
   assets: string;
@@ -54,6 +63,10 @@ export class EarthView {
   private readonly haze = new HazeLayer();
   private readonly clouds: CloudLayer;
   private readonly letters = new LetterLayer();
+  private readonly fleet = new Fleet();
+  private readonly traffic = new TrafficLayer(this.fleet);
+  private readonly plates: PlateLayer;
+  private readonly tag: VehicleTag;
   private readonly projector: Projector;
   private readonly pins: PinBoard;
   private readonly puffs: Puffs;
@@ -73,8 +86,11 @@ export class EarthView {
   private byUser = false;
   private groundTimer = 0;
   private holdTimer = 0;
+  private redrawTimer = 0;
   /** L'appui long a déjà répondu : le toucher qui suit ne compte pas. */
   private held = false;
+  /** Véhicule à suivre dès que le vol qui mène à lui est fini. */
+  private landing: string | null = null;
   private watch = 0;
   private firstLook = 0;
   /** Habillage montré : de près, hors de France, il n'y a pas de photo assez fine, on montre le dessin. */
@@ -130,9 +146,15 @@ export class EarthView {
     this.projector = new Projector((fov) => this.frame(fov));
     this.pins = new PinBoard(map.getCanvasContainer(), options, {
       projector: this.projector,
-      ground: (lon, lat) => (map.getTerrain() ? (map.queryTerrainElevation([lon, lat]) ?? 0) : 0),
+      ground: (lon, lat) => this.groundAt(lon, lat),
       onPin: (pin) => onEvent({ type: 'pin', id: pin.id }),
       onGroup: (pins, lead) => this.openGroup(pins.map((pin) => [pin.lon, pin.lat] as const), [lead.lon, lead.lat]),
+    });
+    this.tag = new VehicleTag(this.root);
+    this.plates = new PlateLayer(this.fleet, {
+      projector: this.projector,
+      size: () => this.size(),
+      onTag: (place) => (place ? this.tag.place(place, this.size()) : this.tag.hide()),
     });
     this.puffs = new Puffs(this.root, assets);
     this.credits = new Credits(this.root, options);
@@ -144,8 +166,13 @@ export class EarthView {
         this.checkLook();
         this.tell(true);
       },
-      target: (id) => this.options.vehicles.find((vehicle) => vehicle.id === id) ?? null,
+      target: (id) => {
+        const mover = this.fleet.find(id);
+        return mover ? { lon: lonOf(mover.x), lat: latOf(mover.y) } : null;
+      },
     });
+    this.fleet.update(options.vehicles, performance.now());
+    this.choose(options.vehicleId);
     this.applyQuality(this.governor.quality);
     this.applyTheme();
     this.applyMoves();
@@ -167,7 +194,7 @@ export class EarthView {
     else if (command.type === 'zoomBy') this.ease({ zoom: this.map.getZoom() + Math.log2(command.factor) }, 420);
     else if (command.type === 'tilt') this.tilt(command.pitch);
     else if (command.type === 'fit') this.fit(command.points, command.maxZoom, command.ms, command.pitch);
-    else if (command.type === 'follow') this.motion.follow(command.id);
+    else if (command.type === 'follow') this.follow(command);
     else if (command.type === 'snapshot') this.snapshot(command.key);
   }
 
@@ -185,6 +212,7 @@ export class EarthView {
     clearTimeout(this.firstLook);
     clearTimeout(this.groundTimer);
     clearTimeout(this.holdTimer);
+    clearTimeout(this.redrawTimer);
     document.removeEventListener('visibilitychange', this.wake);
     this.motion.destroy();
     this.pins.destroy();
@@ -202,10 +230,11 @@ export class EarthView {
     const at = style.layers.findIndex((layer) => layer.id.startsWith('name-'));
     style.sources['over-lines'] = { type: 'geojson', data: lineFeatures(options.lines) as never };
     style.sources['over-circles'] = { type: 'geojson', data: circleFeatures(options.circles) as never };
-    style.layers.splice(at < 0 ? style.layers.length : at, 0, ...OVERLAY_LAYERS);
+    style.sources['over-stops'] = { type: 'geojson', data: stopFeatures(options.stops) as never };
+    style.layers.splice(at < 0 ? style.layers.length : at, 0, ...overlayLayers(options.theme));
     // Au-dessus des noms : la place des épingles est prise, le nom de la même ville ne s'écrit pas deux fois.
     style.sources['over-pins'] = { type: 'geojson', data: pinFeatures(options.pins) as never };
-    style.layers.push(...pinBlocks(options.nearZoom));
+    style.layers.push(...pinBlocks(options.nearZoom), stopNames(options.theme, FONT));
     return style;
   }
 
@@ -221,6 +250,9 @@ export class EarthView {
     if (next.theme !== before.theme) this.applyTheme();
     if (next.lines !== before.lines) (map.getSource('over-lines') as GeoJSONSource | undefined)?.setData(lineFeatures(next.lines) as never);
     if (next.circles !== before.circles) (map.getSource('over-circles') as GeoJSONSource | undefined)?.setData(circleFeatures(next.circles) as never);
+    if (next.stops !== before.stops) (map.getSource('over-stops') as GeoJSONSource | undefined)?.setData(stopFeatures(next.stops) as never);
+    if (next.vehicles !== before.vehicles) this.fleet.update(next.vehicles, performance.now(), next.calm);
+    if (next.vehicleId !== before.vehicleId) this.choose(next.vehicleId);
     if (next.pins !== before.pins) (map.getSource('over-pins') as GeoJSONSource | undefined)?.setData(pinFeatures(next.pins) as never);
     if (JSON.stringify(next.padding) !== JSON.stringify(before.padding)) {
       map.setPadding(next.padding, OWN);
@@ -232,6 +264,11 @@ export class EarthView {
     this.pins.update(next);
     this.credits.update(next);
     map.triggerRepaint();
+  }
+
+  private choose(id: string | null) {
+    this.traffic.selectedId = this.plates.selectedId = id;
+    if (id === null) this.tag.hide();
   }
 
   private lookAt({ lon, lat, zoom }: EarthCamera): EarthLook {
@@ -255,6 +292,9 @@ export class EarthView {
     this.haze.setTheme(theme);
     this.clouds.setTheme(theme);
     this.letters.setTheme(theme);
+    this.traffic.setTheme(theme);
+    this.plates.setTheme(theme);
+    if (this.map.hasImage(STOP_PILL)) this.map.updateImage(STOP_PILL, stopPill(theme).data);
     this.paintSky();
   }
 
@@ -264,6 +304,8 @@ export class EarthView {
     this.motion.calm = calm;
     this.letters.calm = calm;
     this.city.calm = calm;
+    this.traffic.calm = calm;
+    this.plates.calm = calm;
     // Sur les vraies photos, des immeubles dessinés seraient de trop.
     this.city.enabled = buildings && this.look === 'drawn';
     this.clouds.drift = !calm;
@@ -319,8 +361,8 @@ export class EarthView {
   private decorate() {
     const { map } = this;
     const names = this.style.layers.find((layer) => layer.id.startsWith('name-'))?.id;
-    for (const layer of [this.haze, this.city, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
-    for (const layer of [this.letters, this.projector]) {
+    for (const layer of [this.haze, this.city, this.traffic, this.clouds]) if (!map.getLayer(layer.id)) map.addLayer(layer, names);
+    for (const layer of [this.letters, this.projector, this.plates]) {
       if (!map.getLayer(layer.id)) map.addLayer(layer);
       // Un habillage changé ajoute ses noms à la fin : nos dessins repassent devant.
       else map.moveLayer(layer.id);
@@ -362,6 +404,7 @@ export class EarthView {
 
   private fly({ camera, ms, voyage, name }: Extract<EarthCommand, { type: 'fly' }>) {
     const to = this.full(camera, this.size());
+    this.landing = null;
     this.letters.hide();
     this.pins.hush(null);
     this.byUser = false;
@@ -379,7 +422,26 @@ export class EarthView {
     } else this.map.easeTo({ center: [to.lon, to.lat], zoom: to.zoom, pitch: to.pitch, bearing: to.bearing, duration: ms ?? 1200, essential: true });
   }
 
+  /** Suit un véhicule. S'il faut s'en approcher, on vole jusqu'à lui et le suivi commence à l'arrivée. */
+  private follow({ id, zoom, pitch }: Extract<EarthCommand, { type: 'follow' }>) {
+    const mover = id === null ? undefined : this.fleet.find(id);
+    if (!mover || (zoom === undefined && pitch === undefined)) {
+      this.landing = null;
+      this.motion.follow(id);
+      return;
+    }
+    const { map } = this;
+    const to = this.full({ lon: lonOf(mover.x), lat: latOf(mover.y), zoom: zoom ?? map.getZoom(), pitch: pitch ?? map.getPitch(), bearing: map.getBearing() }, this.size());
+    const spot = map.project([to.lon, to.lat]);
+    const middle = map.project(map.getCenter());
+    const screens = Math.hypot(spot.x - middle.x, spot.y - middle.y) / this.size().height;
+    this.fly({ type: 'fly', camera: to, ms: Math.min(1900, 700 + screens * 500) });
+    if (this.options.calm) this.motion.follow(id);
+    else this.landing = id;
+  }
+
   private ease(camera: { center?: [number, number]; zoom?: number; pitch?: number; bearing?: number }, ms: number) {
+    this.landing = null;
     this.motion.stop();
     this.motion.touched = true;
     this.map.easeTo({ ...camera, duration: this.options.calm ? 0 : ms, essential: true });
@@ -418,11 +480,16 @@ export class EarthView {
   // Vie de la carte
   // -------------------------------------------------------------------------
 
-  private readonly wake = () => this.motion.wake();
+  private readonly wake = () => {
+    this.motion.wake();
+    // Les véhicules reprennent leur route au retour dans la page.
+    if (!document.hidden) this.map.triggerRepaint();
+  };
 
   private listen() {
     const { map, onEvent } = this;
     const touched = () => {
+      this.landing = null;
       this.motion.stop();
       this.motion.touched = true;
       this.credits.close();
@@ -434,6 +501,8 @@ export class EarthView {
     map.on('style.load', () => {
       this.loaded = true;
       for (const [id, width, height] of PIN_BLOCKS) if (!map.hasImage(id)) map.addImage(id, { width, height, data: new Uint8Array(width * height * 4) });
+      const pill = stopPill(this.options.theme);
+      if (!map.hasImage(STOP_PILL)) map.addImage(STOP_PILL, pill.data, pill.options);
       this.decorate();
       this.shapeGround();
       this.applyMoves();
@@ -455,6 +524,8 @@ export class EarthView {
       this.shapeGround();
       this.checkLook();
       this.tell(true);
+      if (this.landing) this.motion.follow(this.landing);
+      this.landing = null;
     });
     map.on('click', (event) => this.press(event));
     map.on('sourcedata', (event) => {
@@ -463,7 +534,7 @@ export class EarthView {
       if (event.sourceId !== 'slopes' || !map.getTerrain() || this.groundTimer) return;
       this.groundTimer = window.setTimeout(() => {
         this.groundTimer = 0;
-        this.city.groundChanged();
+        this.groundChanged();
       }, 350);
     });
     map.on('error', (event) => {
@@ -513,16 +584,33 @@ export class EarthView {
 
   private press({ point, lngLat }: MapMouseEvent) {
     if (this.held) return;
-    // Un véhicule sous le doigt ?
+    const vehicle = this.plates.hit(point.x, point.y);
+    // Une plaque passe avant tout ; le nom écrit d'un arrêt, avant un véhicule qui est seulement à côté.
+    const stop = vehicle?.onPlate ? null : (this.stopNamedAt(point.x, point.y) ?? (vehicle ? null : this.stopAt(point.x, point.y)));
+    if (stop) return this.onEvent({ type: 'stop', id: stop });
+    if (vehicle) return this.onEvent({ type: 'vehicle', id: vehicle.id });
+    this.onEvent({ type: 'press', lon: lngLat.lng, lat: lngLat.lat, zoom: this.map.getZoom() });
+  }
+
+  /** L'arrêt dont on touche le nom. */
+  private stopNamedAt(x: number, y: number): string | null {
+    if (!this.map.getLayer('stop-name')) return null;
+    const id: unknown = this.map.queryRenderedFeatures([x, y], { layers: ['stop-name'] })[0]?.properties.id;
+    return typeof id === 'string' ? id : null;
+  }
+
+  /** L'arrêt sous le doigt, parmi ceux que l'on voit. */
+  private stopAt(x: number, y: number): string | null {
+    const zoom = this.map.getZoom();
     let best: { id: string; away: number } | null = null;
-    for (const { id, lon, lat } of this.options.vehicles) {
-      const spot = this.projector.project(lon, lat);
+    for (const { id, lon, lat, rank = 0 } of this.options.stops) {
+      if (zoom < STOP_ZOOM[rank ? 0 : 1]) continue;
+      const spot = this.projector.project(lon, lat, this.groundAt(lon, lat));
       if (!spot) continue;
-      const away = Math.hypot(spot.x - point.x, spot.y - 14 - point.y);
-      if (away < 30 && (!best || away < best.away)) best = { id, away };
+      const away = Math.hypot(spot.x - x, spot.y - y) - rank * 3;
+      if (away < STOP_TOUCH && (!best || away < best.away)) best = { id, away };
     }
-    if (best) this.onEvent({ type: 'vehicle', id: best.id });
-    else this.onEvent({ type: 'press', lon: lngLat.lng, lat: lngLat.lat, zoom: this.map.getZoom() });
+    return best?.id ?? null;
   }
 
   /** À chaque image dessinée : tout ce qui est posé sur la carte suit. */
@@ -535,7 +623,34 @@ export class EarthView {
     this.pins.frame({ zoom, pitch: map.getPitch(), width, height, moving });
     if (this.motion.travelling) this.puffs.frame(zoom, width, height, earthColors[this.options.theme].haze);
     else this.puffs.hide();
-    this.governor.frame(performance.now(), moving);
+    // Suivre un bus se fait exprès au ralenti : ce n'est pas un téléphone qui peine.
+    this.governor.frame(performance.now(), moving && !this.motion.pacing);
+    this.keepMoving(zoom);
+  }
+
+  /** Les véhicules avancent sans qu'on y touche : l'image suivante attend qu'ils aient bougé assez pour que ça se voie. */
+  private keepMoving(zoom: number) {
+    if (this.redrawTimer || !this.fleet.size) return;
+    const { calm, vehicleId } = this.options;
+    const beating = vehicleId !== null && !calm;
+    if (!this.fleet.moving && !beating) return;
+    const perPixel = (EARTH_KM * 1000 * Math.cos((this.map.getCenter().lat * Math.PI) / 180)) / (512 * 2 ** zoom);
+    const speed = this.fleet.topSpeed(performance.now()) / perPixel;
+    const wait = Math.max(REDRAW.fast, Math.min(beating ? 60 : REDRAW.slow, (1000 * STEP_PX) / Math.max(0.01, speed)));
+    this.redrawTimer = window.setTimeout(() => {
+      this.redrawTimer = 0;
+      if (this.alive && !document.hidden) this.map.triggerRepaint();
+    }, wait);
+  }
+
+  private groundAt(lon: number, lat: number): number {
+    return this.map.getTerrain() ? (this.map.queryTerrainElevation([lon, lat]) ?? 0) : 0;
+  }
+
+  /** Le relief a changé : immeubles et véhicules se reposent dessus. */
+  private groundChanged() {
+    this.city.groundChanged();
+    this.fleet.setGround(this.map.getTerrain() ? (lon, lat) => this.groundAt(lon, lat) : null);
   }
 
   private tell(settled: boolean) {
@@ -561,7 +676,7 @@ export class EarthView {
     const wanted = LEVELS[this.governor.level].terrain && this.options.relief && map.getZoom() > (on ? 7.6 : 8.4) && map.getPitch() > (on ? 12 : 20);
     if (wanted === on) return;
     map.setTerrain(wanted ? { source: 'slopes', exaggeration: 1.2 } : null);
-    this.city.groundChanged();
+    this.groundChanged();
   }
 
   private snapshot(key: string) {
@@ -581,8 +696,9 @@ export class EarthView {
 
 /** Passe un calque d'une version à l'autre (jour / nuit) sans le recharger. */
 function updateLayer(map: MapLibreMap, old: LayerSpecification, next: LayerSpecification) {
-  const was = old as { paint?: Record<string, unknown>; layout?: Record<string, unknown> };
+  const was = old as { paint?: Record<string, unknown>; layout?: Record<string, unknown>; filter?: unknown };
   const now = next as typeof was;
+  if (JSON.stringify(was.filter) !== JSON.stringify(now.filter)) map.setFilter(next.id, (now.filter ?? null) as never);
   for (const [kind, set] of [['paint', 'setPaintProperty'], ['layout', 'setLayoutProperty']] as const) {
     const names = new Set([...Object.keys(was[kind] ?? {}), ...Object.keys(now[kind] ?? {})]);
     for (const name of names) {

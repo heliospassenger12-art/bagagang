@@ -72,7 +72,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -553,6 +553,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`DiscoverMap`,
   repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
+- **« En direct »** (`src/features/live/`, `/live/<réseau>`, `/trip/<id>/live` ; 26/12) : les bus, trams et bateaux d'une ville sur la Terre en 3D,
+  Bordeaux d'abord. Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
+  directement (aucun relais) ; ajouter une ville : `docs/transports/direct/README.md`. Plan des lignes `public/transit/<réseau>.json` GÉNÉRÉ par
+  `docs/transports/direct/gen.py` (Bordeaux : à refaire avant le 25 mars 2027). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
+  (véhicule recalé sur son tracé, arrêts, places), `stopTimes.ts` (passages). Jamais de position inventée : le véhicule avance entre deux positions
+  REÇUES, jamais au-delà de la dernière ; « en direct » jusqu'à 100 s, puis « vu il y a… », puis il disparaît (10 min) ; chaque départ dit « temps
+  réel » ou « horaire prévu ». Demandes seulement écran regardé, app ouverte et réseau présent (`useWatching`), toutes les 15 s, espacées si le réseau se tait. Ne part que
+  l'arrêt touché. Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
+  Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Images de la carte d'accès :
+  `scripts/earth/affiches.cjs`.
 - **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : ouvre DIRECTEMENT la Terre en 3D, plein
   écran (`GlobeEarth`) ; repli : l'ancien globe dessiné (`GlobeView`, SVG). « On va où ? » (`GlobeSearch`) cherche d'abord dans l'app, puis le monde entier
   (`services/worldPlaces.ts`, Open-Meteo : seul le mot tapé part) ; le vol monte, traverse les nuages et pose le nom en lettres géantes.

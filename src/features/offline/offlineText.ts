@@ -55,6 +55,8 @@ export interface NetworkNeed {
  */
 export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'map', icon: 'map-outline', title: 'offline.needsNetwork.map', hint: 'offline.needsNetwork.mapHint' },
+  // « En direct » : où sont les bus et les trams, à l'instant.
+  { id: 'live-transit', icon: 'bus-outline', title: 'offline.needsNetwork.liveTransit', hint: 'offline.needsNetwork.liveTransitHint' },
   {
     id: 'geocoding',
     icon: 'search-outline',

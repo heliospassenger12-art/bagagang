@@ -24,7 +24,7 @@ export class MapBoundary extends Component<MapBoundaryProps, MapBoundaryState> {
   }
 
   componentDidCatch(error: unknown) {
-    console.warn('[itinerary] carte indisponible, passage au schéma', error);
+    console.warn('[carte] indisponible, passage au dessin', error);
     this.props.onError?.();
   }
 

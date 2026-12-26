@@ -28,6 +28,12 @@ const RULES = `
 .bge-stem{position:absolute;left:-1px;width:2px;bottom:0;border-radius:2px;background:#fff;box-shadow:0 0 3px rgba(8,24,40,.4);transform-origin:bottom}
 .bge-foot{position:absolute;left:-4px;top:-3px;width:8px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(8,24,40,.25)}
 .bge-name{position:absolute;left:0;transform:translateX(-50%);max-width:134px;padding:2px 8px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:12px;line-height:16px;pointer-events:none;box-shadow:0 1px 4px rgba(8,24,40,.22)}
+.bge-tag{position:absolute;left:0;top:0;z-index:1;display:flex;align-items:center;gap:8px;max-width:calc(100% - 16px);padding:4px 12px 4px 4px;border-radius:13px;background:rgba(12,22,42,.93);color:#fff;box-shadow:0 4px 16px rgba(8,24,40,.38);font-weight:600;font-size:14px;line-height:24px;white-space:nowrap;pointer-events:none;will-change:transform}
+.bge-tag b{flex:none;min-width:28px;padding:0 7px;border-radius:9px;text-align:center;font-weight:600}
+.bge-tag-to{overflow:hidden;text-overflow:ellipsis}
+.bge-tag-note{flex:none;font-size:12px;color:#c4cede}
+.bge-tag-live{color:#6fe39a}
+.bge-tag-live::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#6fe39a;box-shadow:0 0 0 3px rgba(111,227,154,.28);vertical-align:1px}
 .bge-in{animation:bge-in .26s cubic-bezier(.2,1.5,.5,1) both}
 @keyframes bge-in{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 .bge-calm .bge-in{animation:none}

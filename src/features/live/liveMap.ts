@@ -1,0 +1,165 @@
+/**
+ * Ce que montre la carte « En direct », calculé à part de l'écran (aucun composant ici, tout est testé) :
+ * quels véhicules, quelles lignes, quels arrêts, et les prochains départs rangés par destination.
+ */
+import {
+  ageOf, destinationOf, freshnessOf, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, trackOf,
+  type LineLook, type LiveFleet, type LiveKind, type LiveLine, type LivePlan, type LiveVehicle, type LiveWay, type LonLat,
+} from '@/domain/liveTransit';
+import { minutesUntil, type StopCall } from '@/domain/stopTimes';
+import type { EarthLine, EarthStop, EarthVehicle } from '@/earth/protocol';
+
+export type LiveFilter = LiveKind | 'all';
+
+/** Ce que la personne regarde de près : une ligne, ou le chemin précis d'un véhicule. */
+export interface LiveFocus {
+  line: LiveLine;
+  way: LiveWay | null;
+}
+
+/** Heure des positions : celle du réseau (secondes) et le temps passé depuis (secondes). */
+export interface FeedClock {
+  at: number | null;
+  since: number;
+}
+
+/** Les véhicules à montrer. `keep`, celui qu'on a choisi, reste là même quand le tri change. */
+export function shownVehicles(fleet: LiveFleet, filter: LiveFilter, line: LiveLine | null, keep: string | null, clock: FeedClock): LiveVehicle[] {
+  return [...fleet.values()].filter((one) => {
+    if (freshnessOf(ageOf(one.report, clock.at, clock.since)) === null) return false;
+    if (one.id === keep) return true;
+    if (line) return one.line === line;
+    return filter === 'all' || lookOf(one.line).kind === filter;
+  });
+}
+
+/** Un véhicule, comme la carte veut le recevoir. `note` : « en direct », ou l'âge de sa position. */
+export function earthVehicle(plan: LivePlan, vehicle: LiveVehicle, clock: FeedClock, note: (age: number | null) => { text: string; live: boolean }): EarthVehicle {
+  const { report, path } = vehicle;
+  const look = lookOf(vehicle.line, report.routeId);
+  const age = ageOf(report, clock.at, clock.since);
+  const [lon, lat] = path ? path[path.length - 1] : [report.lon, report.lat];
+  const { text, live } = note(age);
+  return {
+    id: vehicle.id,
+    lon,
+    lat,
+    heading: vehicle.heading,
+    kind: look.kind,
+    line: look.name,
+    color: look.color,
+    textColor: look.textColor,
+    freshness: freshnessOf(age) ?? 0,
+    path,
+    ms: vehicle.ms,
+    label: destinationOf(plan, vehicle) ?? '',
+    note: text,
+    live,
+  };
+}
+
+/** Sans rien de choisi : trams, métros et bateaux. Des lignes de bus, il y en a trop. */
+const usualLines = (plan: LivePlan, filter: LiveFilter) => plan.lines.filter((line) => line.kind !== 'bus' && (filter === 'all' || line.kind === filter));
+
+/** Les lignes à dessiner. La nuit, tout le réseau s'allume ; le jour, seule la ligne choisie brille. */
+export function drawnLines(plan: LivePlan, filter: LiveFilter, focus: LiveFocus | null, night: boolean): EarthLine[] {
+  const lines = focus ? [focus.line] : usualLines(plan, filter);
+  return lines.flatMap((line) =>
+    (focus?.way ? [focus.way] : mainWays(line)).map((way) => ({ id: way.id, points: trackOf(way).points, color: line.color, width: focus ? 6 : 3.5, glow: night || !!focus })),
+  );
+}
+
+const stopId = (index: number) => String(index);
+const NEAR = { count: 70, metres: 1300 };
+
+/** Les arrêts : ceux des lignes dessinées, puis tous ceux du quartier regardé. `marked` : toujours nommés. */
+export function drawnStops(plan: LivePlan, filter: LiveFilter, focus: LiveFocus | null, near: LonLat, marked: readonly (number | null)[]): EarthStop[] {
+  const out = new Map<number, EarthStop>();
+  const add = (index: number, rank: 0 | 1 | 2, color?: string) => {
+    const known = out.get(index);
+    const { name, lon, lat } = plan.stops[index];
+    // Desservi par deux lignes de couleurs différentes : couleur neutre.
+    if (known) out.set(index, { ...known, rank: Math.max(known.rank ?? 0, rank) as 0 | 1 | 2, color: known.color === color ? color : undefined });
+    else out.set(index, { id: stopId(index), name, lon, lat, rank, color });
+  };
+  for (const line of focus ? [focus.line] : usualLines(plan, filter)) {
+    const ways = focus?.way ? [focus.way] : mainWays(line);
+    // Les terminus d'une ligne choisie s'écrivent en premier.
+    const ends = new Set(focus ? ways.slice(0, 2).flatMap(({ stops }) => [stops[0], stops[stops.length - 1]]) : []);
+    for (const index of new Set(ways.flatMap((way) => way.stops))) add(index, ends.has(index) ? 2 : 1, line.color);
+  }
+  for (const { stop } of stopsNear(plan, near, NEAR.count, NEAR.metres)) if (!out.has(stop.index)) add(stop.index, 0);
+  for (const index of marked) if (index !== null) add(index, 2, out.get(index)?.color);
+  // Le tram et le bus d'une même place : chacun son point, un seul nom écrit (celui qui compte le plus).
+  const named = new Set<number>();
+  return [...out]
+    .sort(([, a], [, b]) => (b.rank ?? 0) - (a.rank ?? 0))
+    .map(([index, stop]) => {
+      const place = samePlace(plan, index);
+      const again = place.some((one) => named.has(one));
+      named.add(index);
+      return again && stop.rank === 0 ? { ...stop, name: '' } : stop;
+    });
+}
+
+const CELL = { lon: 0.0045, lat: 0.0032 };
+/** L'endroit regardé, à ~350 m près : on ne cherche d'autres arrêts qu'en changeant de case. */
+export const cellOf = ([lon, lat]: LonLat): LonLat => [Math.round(lon / CELL.lon) * CELL.lon, Math.round(lat / CELL.lat) * CELL.lat];
+
+export interface DepartureTime {
+  minutes: number;
+  at: number;
+  live: boolean;
+  tripId: string | null;
+}
+
+export interface Departure {
+  key: string;
+  line: LineLook;
+  lineId: string | null;
+  to: string;
+  times: DepartureTime[];
+}
+
+/** Les prochains passages, réunis par ligne et destination, du plus proche au plus lointain. */
+export function departures(plan: LivePlan, calls: readonly StopCall[], now: number, most = 3): Departure[] {
+  const out: Departure[] = [];
+  for (const call of calls) {
+    const line = (call.lineId !== null && plan.lineById.get(call.lineId)) || null;
+    const said = call.destination ?? '';
+    // La destination écrite proprement par le plan, quand c'est la même.
+    const to = line?.ways.find((way) => sameText(way.to, said))?.to ?? plan.spell(said);
+    const key = `${call.lineId}/${to}`;
+    const time = { minutes: minutesUntil(call.at, now), at: call.at, live: call.live, tripId: call.tripId };
+    const known = out.find((one) => one.key === key);
+    if (!known) out.push({ key, line: lookOf(line, call.lineId), lineId: line?.id ?? null, to, times: [time] });
+    else if (known.times.length < most) known.times.push(time);
+  }
+  return out;
+}
+
+/** Le véhicule qui fera ce passage, s'il est sur la carte. */
+export function vehicleOfTrip(fleet: LiveFleet, tripId: string | null): LiveVehicle | null {
+  if (tripId === null) return null;
+  for (const vehicle of fleet.values()) if (vehicle.report.tripId === tripId) return vehicle;
+  return null;
+}
+
+export interface LineTraffic {
+  to: string;
+  vehicles: LiveVehicle[];
+}
+
+/** Les véhicules d'une ligne, réunis par destination ; dans chacune, le plus proche de `from` d'abord. */
+export function lineTraffic(plan: LivePlan, vehicles: readonly LiveVehicle[], line: LiveLine, from: LonLat): LineTraffic[] {
+  const out = new Map<string, LiveVehicle[]>();
+  for (const vehicle of vehicles) {
+    if (vehicle.line !== line) continue;
+    const to = destinationOf(plan, vehicle) ?? '';
+    out.set(to, [...(out.get(to) ?? []), vehicle]);
+  }
+  const away = ({ report }: LiveVehicle) => metresBetween(from, [report.lon, report.lat]);
+  return [...out]
+    .map(([to, mine]) => ({ to, vehicles: mine.sort((a, b) => away(a) - away(b)) }))
+    .sort((a, b) => b.vehicles.length - a.vehicles.length || a.to.localeCompare(b.to, 'fr'));
+}

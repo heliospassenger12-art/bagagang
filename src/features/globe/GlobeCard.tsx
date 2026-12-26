@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-nati
 
 import { catalogPlacesOf } from '@/data/catalog';
 import { DESTINATION_COUNTRIES } from '@/data/destinations';
+import { LIVE_NETWORKS } from '@/data/transport/liveNetworks';
 import { PLACE_FAMILIES, type PlaceFamily } from '@/domain/globe';
 import { skiAltitudeLabel } from '@/features/discover/skiDisplay';
 import { kindLabel } from '@/features/discover/discoverDisplay';
@@ -26,11 +27,13 @@ interface GlobeCardProps {
   onCreateTrip: (destination: string) => void;
   onToggleLike: (marker: GlobeMarker) => void;
   onPickFamily: (family: PlaceFamily) => void;
+  /** Ses bus et ses trams, là où ils roulent. */
+  onLive: (networkId: string) => void;
   onLayout: (event: LayoutChangeEvent) => void;
 }
 
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
-export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLayout }: GlobeCardProps) {
+export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLive, onLayout }: GlobeCardProps) {
   const { colors, spacing, radius } = useTheme();
   const frame = [
     styles.card,
@@ -61,6 +64,7 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
   if (marker.kind === 'city' && marker.city) {
     const city = marker.city;
     const counts = familyCounts(city.key);
+    const network = LIVE_NETWORKS.find((one) => one.cityKey === city.key);
     return (
       <View style={frame} onLayout={onLayout} testID="globe-card-city">
         <View style={[styles.row, { gap: spacing.sm }]}>
@@ -72,6 +76,9 @@ export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSee
               {tn('globe.cityPlaces', catalogPlacesOf(city.key).length)}
             </Text>
           </View>
+          {network ? (
+            <Button title={t('live.entryShort')} icon="bus" size="sm" variant="tonal" onPress={() => onLive(network.id)} accessibilityLabel={t('live.entryA11y', { city: city.name })} testID="globe-live" />
+          ) : null}
           {close}
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.xs }}>
