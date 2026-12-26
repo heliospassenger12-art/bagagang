@@ -607,7 +607,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   PERSONNE choisie, avec sa fin tenue par le serveur ; la position est scellée pour elle seule (`sealLetter` : son adresse, puis la clé du voyage), donc
   seulement dans un voyage chiffré et en ligne. Que la DERNIÈRE position, jamais d'historique ; reçue, elle reste en mémoire. Seul l'appareil où le partage
   a commencé envoie, seulement app ouverte (`PositionSender`, à la racine) : jamais de position en arrière-plan. Toujours montrer l'ÂGE d'une position.
-  Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Tant que la base en ligne n'a pas la mise à jour (`positionsReady`), l'entrée reste cachée.
+  Bloquer, se déconnecter ou réinitialiser arrête le partage, où qu'il ait commencé ; sans réseau, on le DIT avant (`confirmHidden`). Partages et arrêts partent dans l'ordre (`inLine`). Base en ligne à jour depuis le 26/12. Entrées : l'épingle de l'onglet Groupe, et une carte sur la page du voyage quand quelqu'un partage.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
   couleurs). Des dessins : ni livrée ni logo d'une compagnie.
 - **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à

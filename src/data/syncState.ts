@@ -67,8 +67,6 @@ export interface SyncState {
   positionShares: Record<ID, Record<ID, ISODateTime>>;
   /** Partages arrêtés sans réseau : à effacer du serveur dès que possible (`null` : partout, ou avec tous). */
   positionStops: { tripId: ID | null; viewerId: ID | null }[];
-  /** La base en ligne sait partager des positions (vu au moins une fois). */
-  positionsReady: boolean;
   /** Voyages vus chiffrés un jour. Sans leur clé, on attend : rien n'en part et rien n'y est lu en clair. */
   sealedTripIds: ID[];
   /** Voyages chiffrés déjà relus en entier avec leur clé sur cet appareil (ou créés ici). */
@@ -169,7 +167,6 @@ const initialState: SyncState = {
   sealedTripIds: [],
   openedTripIds: [],
   clearTripIds: [],
-  positionsReady: false,
   pulledOnce: false,
   recoveryCode: null,
   pendingRecoveryCode: null,

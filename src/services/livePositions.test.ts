@@ -231,7 +231,6 @@ it('base en ligne pas encore à jour, ou voyage resté sur le téléphone : rien
   await three();
   server.sharing = false;
   expect(await readPositions(TRIP, ALICE)).toBeNull();
-  expect(syncState.get().positionsReady).toBe(false);
   await expect(share([BRUNO], ALICE)).rejects.toMatchObject({ code: 'forbidden' });
   expect(syncState.get().positionShares).toEqual({});
   syncState.removeOnlineTrip(TRIP);

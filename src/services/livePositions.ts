@@ -323,7 +323,6 @@ export async function readPositions(tripId: ID, actorId: ID): Promise<TripPositi
     const rows = await remote.tripPositions(tripId);
     missingSince = rows ? null : Date.now();
     if (!rows) return null;
-    if (!syncState.get().positionsReady) syncState.set({ positionsReady: true });
     const now = Date.now();
     const { memberIds } = requireTripMember(tripId, actorId);
     const blocked = blockedBy(actorId);
