@@ -6,7 +6,7 @@ aucun « hook », aucune permission pré-accordée.
 
 ## Règles suivies avant d'installer
 
-1. Chaque fichier de chaque skill a été lu en entier (audit du 13 décembre 2026).
+1. Chaque fichier copié a été lu en entier (audit du 13 décembre 2026 ; du 26 décembre pour Trail of Bits).
 2. Seuls les fichiers texte `.md` et la licence ont été copiés. Exclus : images, fichiers `agents/openai.yaml`
    (réglages pour un autre outil), scripts.
 3. Contrôle automatique après copie : aucun lien symbolique, aucun caractère invisible, aucun bloc encodé,
@@ -32,6 +32,11 @@ En cas de contradiction, **`CLAUDE.md` l'emporte** sur un skill (ex. : le projet
 | supabase-rls-policies | github.com/github/awesome-copilot | 661f6a79af | MIT |
 | gdpr-compliant | github.com/github/awesome-copilot | 661f6a79af | MIT |
 | expo-security-permissions | github.com/itsoltech/agents | d1832b5b35 | MIT |
+| fp-check (ajouté le 26 décembre 2026) | github.com/trailofbits/skills | c8b882174a | CC BY-SA 4.0 |
+| sharp-edges (ajouté le 26 décembre 2026) | github.com/trailofbits/skills | c8b882174a | CC BY-SA 4.0 |
+
+Les deux skills de Trail of Bits sont raccourcis : agents, déclencheurs automatiques (`hooks.json` de `fp-check`, qui se serait
+lancé à la fin de chaque réponse), `allowed-tools` et guides des autres langages retirés.
 
 Plugins officiels Anthropic activés dans `.claude/settings.json` (Claude Code propose de les installer à
 l'ouverture du projet) : `feature-dev` et `pr-review-toolkit` (marketplace `claude-plugins-official`).

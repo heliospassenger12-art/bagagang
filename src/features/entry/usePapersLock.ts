@@ -22,8 +22,10 @@ export function usePapersLock() {
       if (state === 'background') {
         // Plus aucune copie en clair d'un papier une fois l'app quittée.
         clearOpenedPapers();
+        // Refermé TOUT DE SUITE : le téléphone peut figer l'app avant d'avoir répondu à la question suivante.
+        setUnlocked(false);
         void deviceLockAvailable().then((available) => {
-          if (alive && available) setUnlocked(false);
+          if (alive && !available) setUnlocked(true);
         });
       }
     });

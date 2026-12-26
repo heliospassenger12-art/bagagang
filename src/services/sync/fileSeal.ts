@@ -17,8 +17,12 @@ function temporaryFile(): File {
   return new File(directory, `${newId()}.bin`);
 }
 
-/** Copie temporaire à envoyer (à effacer ensuite) : sans la position cachée des photos et vidéos, chiffrée si `key`. */
-export async function outgoingCopyOf(source: File, key?: Uint8Array | null): Promise<File> {
+/**
+ * Copie temporaire à envoyer (à effacer ensuite) : sans la position cachée des photos et vidéos, chiffrée si `key`.
+ * `null` : voyage en clair. Clé OUBLIÉE (`undefined`) : rien ne part, au lieu d'un fichier lisible par le serveur.
+ */
+export async function outgoingCopyOf(source: File, key: Uint8Array | null | undefined): Promise<File> {
+  if (key === undefined) throw new Error('clé du fichier non précisée');
   const bytes = await source.bytes();
   eraseHiddenLocation(bytes);
   const content = key ? await (await aesEncryptAsync(bytes, await AESEncryptionKey.import(key))).combined() : bytes;

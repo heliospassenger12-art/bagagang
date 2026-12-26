@@ -45,8 +45,12 @@ describe('verrou du téléphone (Mes papiers)', () => {
     expect(await unlockWithDevice('Ouvrir', 'Annuler')).toBe('failed');
   });
 
-  it('erreur en lisant le réglage : considéré sans verrou', async () => {
+  it('erreur en lisant le réglage : fermé, il faut quand même se reconnaître', async () => {
     level.mockRejectedValue(new Error('boom'));
-    expect(await deviceLockAvailable()).toBe(false);
+    expect(await deviceLockAvailable()).toBe(true);
+    auth.mockResolvedValueOnce({ success: false, error: 'unknown' });
+    expect(await unlockWithDevice('Ouvrir', 'Annuler')).toBe('failed');
+    auth.mockResolvedValueOnce({ success: true });
+    expect(await unlockWithDevice('Ouvrir', 'Annuler')).toBe('ok');
   });
 });

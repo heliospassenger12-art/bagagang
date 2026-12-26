@@ -314,11 +314,12 @@ l'environnement de travail) : la sélection repose sur l'éditeur du dépôt et 
 | react-native-best-practices | callstackincubator/agent-skills | Performance React Native |
 | react-native-testing | callstack/react-native-testing-library | Tests de composants |
 | supabase-postgres-best-practices | supabase/agent-skills (officiel Supabase) | Base de données du futur backend |
+| fp-check, sharp-edges | trailofbits/skills (cabinet de sécurité) | Vérifier qu'une faille est réelle ; repérer les réglages et fonctions piégeux |
 | supabase-rls-policies | github/awesome-copilot | Règles d'accès privé / partagé dans la base |
 | gdpr-compliant | github/awesome-copilot | Données personnelles (RGPD) |
 | expo-security-permissions | itsoltech/agents | Autorisations (photos, caméra, notifications) |
 
-Tous sous licence MIT. Seuls les fichiers `.md` et la licence ont été copiés (aucun script). Dans les skills Expo, le
+Tous sous licence MIT, sauf les deux de Trail of Bits (CC BY-SA 4.0). Seuls les fichiers `.md` et la licence ont été copiés (aucun script). Dans les skills Expo, le
 paragraphe qui proposait d'envoyer un retour à Expo avec des détails du projet a été retiré.
 Plugins officiels Anthropic activés : `feature-dev` et `pr-review-toolkit`. Provenance exacte : [`.claude/SKILLS.md`](.claude/SKILLS.md).
 
@@ -347,6 +348,9 @@ Plugins officiels Anthropic activés : `feature-dev` et `pr-review-toolkit`. Pro
 | RubenGlez/mobile-design | Le dépôt contient un fichier chiffré illisible ; les fiches elles-mêmes semblent saines et pourraient être copiées une à une avec votre accord |
 | security-guidance (Anthropic) | Installe des « hooks » qui s'exécutent automatiquement |
 | skill-creator, ui-ux-pro-max, value-objects-money, pdf, powersync / expo-offline-first | Contiennent des scripts exécutables |
+| supply-chain-risk-auditor (trailofbits) | Lit le jeton GitHub de la machine et interroge plusieurs services en ligne. `npm audit` et le contrôle du fichier de verrouillage suffisent |
+| static-analysis (trailofbits) | Télécharge des règles écrites par d'autres et les fait tourner ; efface des dossiers ; demande Semgrep ou CodeQL |
+| insecure-defaults (trailofbits) | Pas un skill mais une chaîne de nombreux agents, coûteuse. Ses critères ont été passés à la main le 26 décembre 2026 |
 | higgsfield-generate | Demande d'installer un outil avec `curl … \| sh` |
 | claude-security | Licence propriétaire, 187 fichiers |
 | remotion-best-practices | Montage vidéo par code : lance des outils et des téléchargements ; à revoir pour la vidéo souvenir |

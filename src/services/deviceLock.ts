@@ -6,14 +6,17 @@ import { Platform } from 'react-native';
  * (« Mes papiers »). Aucune fonction ne lève d'erreur.
  */
 
-/** Le téléphone a-t-il un verrou à vérifier ? Sans code ni Face ID réglés, il n'y a rien à demander. */
+/**
+ * Le téléphone a-t-il un verrou à vérifier ? Sans code ni Face ID réglés, il n'y a rien à demander.
+ * Dans le doute (le téléphone n'a pas su répondre) : oui. Une panne ne doit jamais ouvrir un verrou.
+ */
 export async function deviceLockAvailable(): Promise<boolean> {
   if (Platform.OS === 'web') return false;
   try {
     const level = await LocalAuthentication.getEnrolledLevelAsync();
     return level !== LocalAuthentication.SecurityLevel.NONE;
   } catch {
-    return false;
+    return true;
   }
 }
 
