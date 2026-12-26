@@ -1,8 +1,8 @@
 /** Textes de « En direct » : les bus, trams et bateaux d'une ville, là où ils roulent. */
 export const live = {
   cityTitle: '{city} en direct',
-  entryTitle: 'Bus et trams en direct',
-  entryHint: 'Bus et trams sur la carte',
+  entryTitle: 'Transports en direct',
+  entryHint: 'Les véhicules sur la carte',
   entryShort: 'En direct',
   pictureCredit: '© OpenStreetMap · IGN',
   entryA11y: 'Voir les transports de {city} rouler en direct sur la carte',

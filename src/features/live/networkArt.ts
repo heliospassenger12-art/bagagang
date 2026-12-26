@@ -5,6 +5,8 @@ const DEGREE = 111_320;
 const VIEW = { metres: 7_500, away: 7_000, tilt: (56 * Math.PI) / 180, center: 0.56 };
 /** Plus près de l'œil que ça, un trait sortirait de l'image par le bas. */
 const NEAREST = 0.3;
+/** Une ville qui n'a que des bus se reconnaît aux plus fréquents, et à leurs chemins les plus empruntés : le plan les met devant. */
+const BUSES = { lines: 12, ways: 2 };
 
 export interface ArtLine {
   id: string;
@@ -13,7 +15,7 @@ export interface ArtLine {
   points: string;
 }
 
-/** Le vrai réseau d'une ville en quelques traits, vu de biais comme sur la carte. Sans les bus : il y en a trop. */
+/** Le vrai réseau d'une ville en quelques traits, vu de biais comme sur la carte. Sans les bus, trop nombreux, quand elle a mieux. */
 export function networkArt(plan: LivePlan, [lon, lat]: LonLat, width: number, height: number): ArtLine[] {
   if (width <= 0) return [];
   const east = Math.cos((lat * Math.PI) / 180) * DEGREE;
@@ -25,9 +27,11 @@ export function networkArt(plan: LivePlan, [lon, lat]: LonLat, width: number, he
     return depth < NEAREST ? null : [width / 2 + (x * perMetre) / depth, height * VIEW.center - (y * Math.cos(VIEW.tilt) * perMetre) / depth];
   };
   const out: ArtLine[] = [];
-  for (const line of plan.lines) {
-    if (line.kind === 'bus') continue;
-    for (const way of mainWays(line)) {
+  const rails = plan.lines.filter(({ kind }) => kind !== 'bus');
+  const onlyBuses = rails.length === 0;
+  // La plus fréquente en dernier : elle passe par-dessus les autres.
+  for (const line of onlyBuses ? plan.lines.slice(0, BUSES.lines).reverse() : rails) {
+    for (const way of mainWays(line).slice(0, onlyBuses ? BUSES.ways : undefined)) {
       for (const track of tracksOf(way)) {
         let run: [number, number][] = [];
         const close = () => {

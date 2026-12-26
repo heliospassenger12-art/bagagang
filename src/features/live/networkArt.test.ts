@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { LINE_PLANS } from '@/data/transport/linePlans';
+import { LIVE_NETWORKS } from '@/data/transport/liveNetworks';
 import { readPlan } from '@/domain/liveTransit';
 
 import { networkArt } from './networkArt';
@@ -10,7 +11,8 @@ const planOf = (id: string) => readPlan(JSON.parse(readFileSync(join(__dirname, 
 const SIZE = [361, 178] as const;
 
 describe('le réseau dessiné sur sa carte d’accès', () => {
-  it.each(LINE_PLANS.map(({ id, at }) => [id, at] as const))('%s : au moins une ligne dans le cadre, un dessin léger', (id, [lat, lon]) => {
+  const cities = [...LINE_PLANS.map(({ id, at }) => [id, at] as const), ...LIVE_NETWORKS.map(({ id, center }) => [id, [center.latitude, center.longitude]] as const)];
+  it.each(cities)('%s : au moins une ligne dans le cadre, un dessin léger', (id, [lat, lon]) => {
     const art = networkArt(planOf(id), [lon, lat], ...SIZE);
     expect(art.length).toBeGreaterThan(0);
     expect(new Set(art.map((one) => one.id)).size).toBe(art.length);
@@ -18,11 +20,19 @@ describe('le réseau dessiné sur sa carte d’accès', () => {
     for (const { points } of art) expect(points).toMatch(/^-?[\d.]+,-?[\d.]+( -?[\d.]+,-?[\d.]+)+$/);
   });
 
-  it('ne montre pas les bus et attend de connaître sa largeur', () => {
+  it('ne montre pas les bus d’une ville qui a des trams, et attend de connaître sa largeur', () => {
     const bordeaux = planOf('bordeaux');
     const colors = new Set(networkArt(bordeaux, [-0.5795, 44.8379], ...SIZE).map(({ color }) => color));
     expect(colors.size).toBeLessThanOrEqual(bordeaux.lines.filter(({ kind }) => kind !== 'bus').length);
     expect(networkArt(bordeaux, [-0.5795, 44.8379], 0, 178)).toEqual([]);
+  });
+
+  it('dessine les bus les plus fréquents d’une ville qui n’a qu’eux, le premier par-dessus', () => {
+    const vannes = planOf('vannes');
+    const art = networkArt(vannes, [-2.7582, 47.6586], ...SIZE);
+    const front = vannes.lines.slice(0, 12).map(({ color }) => color);
+    expect(art.every(({ color }) => front.includes(color))).toBe(true);
+    expect(art[art.length - 1].color).toBe(front[0]);
   });
 
   it('le nord est en haut, plus petit que le sud', () => {

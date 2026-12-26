@@ -209,7 +209,7 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
       onHome={goHome}
       hasLodging={lodging !== null}
       onLocate={() => void locate()}
-      status={<LiveStatus title={network.city} status={status} onLines={plan ? () => setLinesOpen(true) : undefined} />}
+      status={<LiveStatus city={network.city} status={status} onLines={plan ? () => setLinesOpen(true) : undefined} />}
       filters={tiles.length > 0 ? <CategoryTiles options={tiles} value={filter} onChange={pickFilter} accessibilityLabel={t('live.filtersLabel')} testID="live-filters" /> : null}
       card={card}
       shown={shown}

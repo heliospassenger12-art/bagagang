@@ -313,7 +313,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
       onHome={goHome}
       hasLodging={lodging !== null}
       onLocate={() => void locate()}
-      status={<LiveStatus title={t('live.cityTitle', { city: network.city })} status={status} live={live} onLines={plan ? () => setLinesOpen(true) : undefined} />}
+      status={<LiveStatus city={network.city} title={t('live.cityTitle', { city: network.city })} status={status} live={live} onLines={plan ? () => setLinesOpen(true) : undefined} />}
       filters={<CategoryTiles options={tiles} value={filter} onChange={pickFilter} accessibilityLabel={t('live.filtersLabel')} testID="live-filters" />}
       card={card}
       shown={shown}
