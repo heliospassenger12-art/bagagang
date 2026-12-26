@@ -62,6 +62,9 @@ const connect = [
   'https://proxy.transport.data.gouv.fr',
   // … et les passages du Mans (Setram), que le portail ne redonne pas
   'https://eur.mecatran.com',
+  // … et ceux qui publient à leur propre adresse : Avignon (Orizo), puis les stations de ski (Zenbus)
+  'https://api.maas-fr.cityway.fr',
+  'https://zenbus.net',
   // Radar des avions : le trajet habituel d'un numéro de vol (les positions, elles, passent par notre relais, chez Supabase)
   'https://vrs-standing-data.adsb.lol',
 ];

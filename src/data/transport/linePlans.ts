@@ -56,7 +56,6 @@ export const LINE_PLANS: readonly LinePlan[] = [
   { id: 'caen', cityKey: null, city: 'Caen', at: [49.1837, -0.3603], radiusKm: 17, lines: { tram: 3 } },
   { id: 'clermont-ferrand', cityKey: null, city: 'Clermont-Ferrand', at: [45.7806, 3.0850], radiusKm: 17, lines: { tram: 1 } },
   { id: 'valenciennes', cityKey: null, city: 'Valenciennes', at: [50.3584, 3.5225], radiusKm: 17, lines: { tram: 2 } },
-  { id: 'avignon', cityKey: null, city: 'Avignon', at: [43.9426, 4.8060], radiusKm: 17, lines: { tram: 1 } },
   { id: 'aubagne', cityKey: null, city: 'Aubagne', at: [43.2958, 5.5658], radiusKm: 17, lines: { tram: 1 } },
   { id: 'new-york', cityKey: 'new-york', city: 'New York', at: [40.7546, -73.9881], radiusKm: 22, lines: { metro: 28, tram: 1, cable: 1, boat: 20 } },
   { id: 'istanbul', cityKey: 'istanbul', city: 'Istanbul', at: [41.0138, 28.9773], radiusKm: 22, lines: { metro: 12, tram: 6, train: 2, funicular: 3, cable: 2, boat: 5 } },

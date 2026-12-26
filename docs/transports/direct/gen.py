@@ -169,6 +169,9 @@ def stop_name(text, network=''):
     pas le nom de l'arrêt, et les quais d'un même nom sont réunis."""
     if network == 'bourg-en-bresse':
         text = untangle(text)
+    # Chaque arrêt de l'Alpe d'Huez commence par le nom de la station : « ALPE D'HUEZ- LES BERGERS ».
+    if network == 'alpe-dhuez':
+        text = re.sub(r"^ALPE D'HUEZ- *", '', text)
     name = re.sub(r' quai( [A-Z0-9])?$', '', ' '.join(text.split()).lstrip('.'))
     name = re.sub(r'( -)? (Quai [A-Z0-9]{1,3}|\((?i:quai) [A-Z0-9]{1,3}\))$', '', name)
     return re.sub(r" \([A-ZÀ-Þ' -]+\)$", '', name) if network in WITH_TOWN else name
@@ -176,8 +179,10 @@ def stop_name(text, network=''):
 
 def heading(text, line, last):
     """Où va une course : ce qu'écrit le réseau, sinon le nom de son dernier arrêt."""
-    said = re.sub(rf'^{re.escape(line)}[A-Z]? (?=\D)', '', text)
-    return last if not said or CODE.fullmatch(said) else said
+    # Tignes, Val d'Isère, Valmorel écrivent le départ et l'arrivée : « Daille n°1 > Téléphériques du Fornet n°12 ».
+    said = re.sub(rf'^{re.escape(line)}[A-Z]? (?=\D)', '', text).split(' > ')[-1]
+    # Avignon écrit parfois « Aller » ou « Retour » : ce n'est pas un endroit.
+    return last if not said or said in ('Aller', 'Retour') or CODE.fullmatch(said) else said
 
 
 def is_list(names):

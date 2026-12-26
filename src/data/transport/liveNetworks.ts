@@ -63,18 +63,32 @@ const BORDEAUX_KEY = 'opendata-bordeaux-metropole-flux-gtfs-rt';
 /** Les passages du Mans : même serveur, autre région ; clé publique, elle aussi écrite dans le catalogue national. */
 const LE_MANS_TIMES = 'https://eur.mecatran.com/utw/ws/gtfsfeed/realtime/lemans?apiKey=73334a124f3a1654141d6979113106450f291d15';
 
-/** Un réseau que redonne le catalogue national : il date ses positions, dit le sens, et numérote ses véhicules. */
-const national = (feed: string, network: Pick<LiveNetwork, 'id' | 'city' | 'brand' | 'center' | 'radiusKm' | 'credit' | 'source'> & Partial<LiveNetwork>): LiveNetwork => ({
+type Named = Pick<LiveNetwork, 'id' | 'city' | 'brand' | 'center' | 'radiusKm' | 'credit' | 'source'> & Partial<LiveNetwork>;
+
+/** Un réseau français ordinaire : il date ses positions et numérote ses véhicules. */
+const direct = (vehicles: string, times: string, network: Named): LiveNetwork => ({
   cityKey: null,
   timezone: 'Europe/Paris',
-  vehicles: `${NATIONAL}/${feed}-gtfs-rt-vehicle-position`,
+  vehicles,
   dated: true,
   headsigns: false,
   board: null,
-  times: `${NATIONAL}/${feed}-gtfs-rt-trip-update`,
+  times,
   licence: 'Licence Ouverte',
   ...network,
 });
+
+/** Un réseau que redonne le catalogue national. */
+const national = (feed: string, network: Named) =>
+  direct(`${NATIONAL}/${feed}-gtfs-rt-vehicle-position`, `${NATIONAL}/${feed}-gtfs-rt-trip-update`, network);
+
+const AVIGNON = 'https://api.maas-fr.cityway.fr/dataflow';
+
+/** Les navettes d'une station de ski, chez Zenbus : positions et passages dans le même fichier. */
+const ski = (dataset: string, network: Named) => {
+  const feed = `https://zenbus.net/gtfs/rt/poll.proto?dataset=${dataset}`;
+  return direct(feed, feed, network);
+};
 
 export const LIVE_NETWORKS: readonly LiveNetwork[] = [
   {
@@ -380,6 +394,60 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     credit: 'CIVIS, Alternéo',
     source: 'https://transport.data.gouv.fr/datasets/donnees-du-reseau-alterneo',
   }),
+  // Publiés par le réseau à sa propre adresse, qu'un site web a le droit de lire. Mêmes habitudes que le relais national.
+  direct(`${AVIGNON}/vehicule-tc-tr/download?provider=ORIZO&dataFormat=gtfs-rt`, `${AVIGNON}/horaire-tc-tr/download?provider=ORIZO&dataFormat=gtfs-rt`, {
+    id: 'avignon',
+    city: 'Avignon',
+    brand: 'Orizo',
+    center: { latitude: 43.9483, longitude: 4.8089 },
+    radiusKm: 18,
+    credit: 'Grand Avignon, Orizo',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-orizo-grand-avignon',
+  }),
+  // Les navettes des stations ne roulent que l'hiver.
+  ski('tignes', {
+    id: 'tignes',
+    cityKey: 'ski-Q330899',
+    city: 'Tignes',
+    brand: 'Navettes de Tignes',
+    center: { latitude: 45.4697, longitude: 6.9094 },
+    radiusKm: 6,
+    credit: 'Haute-Tarentaise, navettes de Tignes',
+    source: 'https://transport.data.gouv.fr/datasets/navettes-tignes',
+  }),
+  ski('valdisere', {
+    id: 'val-disere',
+    cityKey: 'ski-Q207589',
+    city: 'Val-d’Isère',
+    brand: 'Navettes de Val-d’Isère',
+    center: { latitude: 45.4497, longitude: 6.9772 },
+    radiusKm: 7,
+    credit: 'Haute-Tarentaise, navettes de Val-d’Isère',
+    source: 'https://transport.data.gouv.fr/datasets/navettes-val-disere',
+  }),
+  ski('alpe-huez', {
+    id: 'alpe-dhuez',
+    cityKey: 'ski-Q214364',
+    city: 'Alpe d’Huez',
+    also: ['L’Alpe d’Huez', 'Huez'],
+    brand: 'Resalp',
+    center: { latitude: 45.09, longitude: 6.07 },
+    radiusKm: 4,
+    credit: 'Zenbus, Resalp',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-des-navettes-hivernales-de-lalpe-dhuez-gtfs-gtfs-rt',
+  }),
+  ski('valmorel', {
+    id: 'valmorel',
+    cityKey: 'ski-Q2509456',
+    city: 'Valmorel',
+    brand: 'Valmobus',
+    center: { latitude: 45.4617, longitude: 6.4433 },
+    radiusKm: 9,
+    credit: 'Zenbus, Valmobus',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-de-la-station-de-ski-valmorel-gtfs-gtfs-rt',
+  }),
 ];
 
 export const liveNetworkById = (id: string): LiveNetwork | null => LIVE_NETWORKS.find((network) => network.id === id) ?? null;
@@ -396,7 +464,7 @@ export function liveNetworkOfCity(name: string): LiveNetwork | null {
   const said = destinationCityPart(name);
   const whole = normalizeDestination(name);
   const called = ({ city, also = [], onlyIn }: LiveNetwork) => (normalizeDestination(city) === said && (!onlyIn || onlyIn.test(whole))) || also.some((one) => normalizeDestination(one) === said);
-  return (said !== '' && LIVE_NETWORKS.find((network) => network.cityKey === null && called(network))) || null;
+  return (said !== '' && LIVE_NETWORKS.find((network) => (network.cityKey === null || network.also) && called(network))) || null;
 }
 
 /** Le réseau en direct où se trouve ce point, sinon `null`. Deux réseaux se touchent (Montélimar, Valence) : le plus proche. */

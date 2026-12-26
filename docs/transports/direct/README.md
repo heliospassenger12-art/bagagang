@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (vingt-neuf villes de France). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -44,8 +44,13 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 | `fougeres` (SURF) | `https://www.data.gouv.fr/api/1/datasets/r/665d6c43-598d-4d9d-aa98-206072f4dfa0` | `…/surf-fougeres-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL**, « Fougères Agglomération, SURF » | **31 août 2027** |
 | `barentin` (MOCA) | `https://transport.data.gouv.fr/resources/82309/download` | `…/moca-caux-austreberthe-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Caux-Austreberthe, MOCA » | **3 juillet 2027** |
 | `saint-pierre-reunion` (Alternéo) | `https://transport.data.gouv.fr/resources/80676/download` | `…/alterneo-civis-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « CIVIS, Alternéo » | **28 février 2027** |
+| `avignon` (Orizo) | `https://api.maas-fr.cityway.fr/dataflow/offre-tc/download?provider=ORIZO&dataFormat=GTFS&dataProfil=OPENDATA` | `https://api.maas-fr.cityway.fr/dataflow/vehicule-tc-tr/download?provider=ORIZO&dataFormat=gtfs-rt` et `…/horaire-tc-tr/…` | Licence Ouverte, « Grand Avignon, Orizo » | **7 février 2027** |
+| `tignes` (navettes) | `https://zenbus.net/gtfs/static/download.zip?dataset=tignes` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=tignes` (tout en un) | Licence Ouverte, « Haute-Tarentaise, navettes de Tignes » | **11 avril 2027** |
+| `val-disere` (navettes) | `https://zenbus.net/gtfs/static/download.zip?dataset=valdisere` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=valdisere` (tout en un) | Licence Ouverte, « Haute-Tarentaise, navettes de Val-d’Isère » | **2 mai 2027** |
+| `alpe-dhuez` (Resalp) | `https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=alpe-huez` (tout en un) | **ODbL**, « Zenbus, Resalp » | **25 avril 2027** |
+| `valmorel` (Valmobus) | `https://zenbus.net/gtfs/static/download.zip?dataset=valmorel` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=valmorel` (tout en un) | **ODbL**, « Zenbus, Valmobus » | **10 avril 2027** |
 
-Pour les 20 derniers, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
+Pour les 20 réseaux de `metz` à `saint-pierre-reunion`, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
 
 Les clés de Bordeaux et du Mans ne sont pas des secrets : ce sont les clés publiques imprimées dans le catalogue national,
 [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite)
@@ -91,6 +96,25 @@ Les 20 réseaux ajoutés ensuite le même jour viennent tous du relais national.
   (`onDemand`) ;
 - `also` : les autres lieux du réseau que l'on peut écrire (Guérande, La Grande-Motte…).
 
+Les cinq derniers, ajoutés le même soir, publient à leur propre adresse. Leurs pièges :
+
+- **les stations de ski** (Zenbus) ne roulent que l'hiver : au printemps, plus aucun véhicule, puis un plan à refaire en décembre.
+  Elles écrivent « départ > arrivée » à la place de la destination ; l'Alpe d'Huez met son nom devant chaque arrêt (`gen.py`) ;
+- **Avignon** écrit parfois « Aller » ou « Retour » : on met le dernier arrêt.
+
+**À reprendre** (essayés le 26/12/2026, positions fraîches) :
+
+| Réseau | Ce qui manque |
+|---|---|
+| Montpellier, Toulon, Le Havre, Nice, Angers, Valenciennes, Lens, Chamonix | Leur serveur n'autorise pas la lecture par un site web : il faut notre relais (comme pour les avions). À Nice, Angers, Valenciennes et Lens, plus de la moitié des positions dataient de plus d'une heure |
+| Rouen | Lisible, mais le plan officiel n'a pas de vrais tracés (303 sur 354 vont tout droit d'un arrêt à l'autre) : le plan d'OpenStreetMap reste |
+| Orléans, Dunkerque, Agen, Arras, Fréjus | Des passages, mais aucune position ce soir-là |
+| Tours | « Trop de demandes » (429) dès la première |
+| Nîmes | Serveur en panne ce soir-là |
+
+Le Havre, Chartres, Dunkerque et Rouen sont aussi redonnés par Bus Tracker, un site de bénévole : on ne prend que ce que publie le
+réseau lui-même.
+
 **Essayés le 26/12/2026 et laissés de côté** (relevés répétés pendant quatre minutes, un samedi de fêtes) :
 
 | Réseau | Pourquoi |
@@ -116,7 +140,7 @@ python3 -I docs/transports/direct/gen.py amiens chemin/vers/gtfs.zip --traces ch
 npx jest src/data/transport src/domain/liveTransit.test.ts
 ```
 
-Bourg-en-Bresse et Pays de l'Or : `--traces` avec leur second fichier. La Baule, Vienne, Guingamp, Vierzon et Fougères : `--licence "ODbL 1.0"`. Un
+Bourg-en-Bresse et Pays de l'Or : `--traces` avec leur second fichier. La Baule, Vienne, Guingamp, Vierzon, Fougères, Alpe d'Huez et Valmorel : `--licence "ODbL 1.0"`. Un
 hébergeur refusé ? Le catalogue national garde une copie de chaque plan (« historique » en bas de la page du réseau).
 
 ### Ajouter une ville

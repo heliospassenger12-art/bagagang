@@ -91,7 +91,9 @@ l'iPhone).
   (Pays de l'Or), Carcassonne, Bourg-en-Bresse, Vienne (Isère), Vichy, Saint-Omer, Montélimar, Riom, Dole, Vierzon,
   Rumilly, Vesoul, Guingamp, Fougères, Barentin et Saint-Pierre (La Réunion), c'est le portail national des données de
   transport (**transport.data.gouv.fr**, service de l'État), qui redonne ce que publie chaque ville ; au Mans, les
-  passages viennent en plus du serveur de données ouvertes de la Setram, tenu par la société Mecatran. Chacun voit
+  passages viennent en plus du serveur de données ouvertes de la Setram, tenu par la société Mecatran. À Avignon, c'est
+  le serveur de données ouvertes d'**Orizo**, tenu par la société Cityway ; à Tignes, Val-d'Isère, Alpe d'Huez et
+  Valmorel, celui de **Zenbus**, qui équipe les navettes de ces stations. Chacun voit
   votre adresse IP, mais pas l'arrêt que vous touchez : votre appareil reçoit les passages de tout le réseau et y
   cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est

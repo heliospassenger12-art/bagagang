@@ -38,9 +38,10 @@ et Le Met', Saint-Malo Agglomération et MAT, Communauté de la Riviera Françai
 Transp'Or, Carcassonne Agglo et RTCA, Grand Bourg Agglomération et Rubis, Vichy Communauté et Mobivie, Communauté
 d'agglomération du Pays de Saint-Omer et Mouvéo, Montélimar Agglomération et Montélibus, Riom Limagne et Volcans et
 RLV Mobilités, Grand Dole et Grandole Mobilités, Rumilly Terre de Savoie et J'ybus, Communauté d'agglomération de
-Vesoul et moova, Caux-Austreberthe et MOCA, CIVIS et Alternéo (Licence Ouverte), et par Rennes Métropole et STAR, Cap
+Vesoul et moova, Caux-Austreberthe et MOCA, CIVIS et Alternéo, Grand Avignon et Orizo, la Communauté de communes de
+Haute-Tarentaise (navettes de Tignes et de Val-d'Isère) (Licence Ouverte), et par Rennes Métropole et STAR, Cap
 Atlantique et Lila Presqu'île, Vienne Condrieu Agglomération et L'va, Vierzon Mobilités et Le Vib', Armor Argoat
-Mobilité et Guingamp-Paimpol Mobilité, Fougères Agglomération et SURF (licence ODbL 1.0 ; le plan allégé que
+Mobilité et Guingamp-Paimpol Mobilité, Fougères Agglomération et SURF, Zenbus pour Resalp (Alpe d'Huez) et Valmobus (Valmorel) (licence ODbL 1.0 ; le plan allégé que
 l'application en tire est mis à disposition sous la même licence). « Plan des
 lignes » des autres villes : fichiers tirés d'OpenStreetMap (© ses contributeurs), mis à disposition sous la même licence
 ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). « Trains » : horaires et retards publiés par SNCF Voyageurs sur

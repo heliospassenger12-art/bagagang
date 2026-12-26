@@ -40,7 +40,6 @@
   {"id": "clermont-ferrand", "name": "Clermont-Ferrand", "country": "FR", "lat": 45.7797, "lon": 3.0868, "r": 9000},
   {"id": "nancy", "name": "Nancy", "country": "FR", "lat": 48.6844, "lon": 6.185, "r": 9000},
   {"id": "valenciennes", "name": "Valenciennes", "country": "FR", "lat": 50.3591, "lon": 3.5251, "r": 9000},
-  {"id": "avignon", "name": "Avignon", "country": "FR", "lat": 43.9483, "lon": 4.8089, "r": 9000},
   {"id": "aubagne", "name": "Aubagne", "country": "FR", "lat": 43.2928, "lon": 5.5707, "r": 9000},
   {"id": "laon", "name": "Laon", "country": "FR", "lat": 49.5631, "lon": 3.6271, "r": 9000},
   {"id": "pau", "name": "Pau", "country": "FR", "lat": 43.3112, "lon": -0.3558, "r": 9000},
