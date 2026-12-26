@@ -545,7 +545,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   `assets/earth/page.html`, rangée DANS l'app avec tout le code du moteur (`services/earthPage.ts`) : elle reçoit le logement et les étapes, elle ne doit JAMAIS
   exécuter un code venu d'Internet ; ses messages passent par `readPageNews`. Site : `EarthMap.web.tsx` charge `earth.js` à la première
   carte. Toujours un `fallback` (dessin de l'app) : sans WebGL ou sans réseau, l'écran reste utilisable. La carte ne vit que sur l'écran
-  regardé (`useEarthLife`). Petite carte dans une page qui défile : `gestures="shared"`. Sources, licences et ce qui est dessiné (arbres, toits,
+  regardé (`useEarthLife`). MapLibre ne redemande jamais une tuile perdue : `holes.ts` s'en charge (métro, tunnel), de moins en moins souvent. Petite carte dans une page qui défile : `gestures="shared"`. Sources, licences et ce qui est dessiné (arbres, toits,
   clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `scripts/earth/page.html`
   (des images : `img-src` aussi) ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 800 m de côté) sauf photos du ciel, réservées au globe ;
   jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).

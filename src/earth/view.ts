@@ -10,6 +10,7 @@ import { afterSeconds, assetUrl, installStyle, make } from './dom';
 import type { FullCamera } from './flight';
 import { frameFor, worldZoom, type Frame } from './framing';
 import { HazeLayer } from './haze';
+import { HoleMender } from './holes';
 import { LetterLayer } from './letters/layer';
 import { fovFor, Motion, naturalPitch, OWN, pitchLimit } from './motion';
 import { circleFeatures, lineFeatures, overlayLayers, PIN_BLOCKS, pinBlocks, pinFeatures, STOP_PILL, STOP_ZOOM, stopFeatures, stopNames, stopPill } from './overlay';
@@ -87,6 +88,7 @@ export class EarthView {
   private readonly credits: Credits;
   private readonly motion: Motion;
   private readonly governor: Governor;
+  private readonly holes: HoleMender;
   private options: EarthOptions;
   private style: StyleSpecification;
   private loaded = false;
@@ -157,6 +159,7 @@ export class EarthView {
       transformCameraUpdate: (next) => this.steer(next.zoom, next.pitch),
     });
     const { map } = this;
+    this.holes = new HoleMender(map);
     map.setPadding(options.padding, OWN);
     map.setVerticalFieldOfView(fovFor(start.zoom, start.pitch), OWN);
     if (options.gestures !== 'shared') this.root.classList.add('bge-live');
@@ -239,6 +242,8 @@ export class EarthView {
     clearTimeout(this.redrawTimer);
     clearTimeout(this.pictureTimer);
     document.removeEventListener('visibilitychange', this.wake);
+    window.removeEventListener('online', this.holes.now);
+    this.holes.destroy();
     this.motion.destroy();
     this.pins.destroy();
     this.city.destroy();
@@ -508,9 +513,12 @@ export class EarthView {
     this.glideTo(aim, this.options.calm ? 0 : ms);
   }
 
+  /** Deux appuis rapides comptent tous les deux : le second repart de l'arrivée prévue du premier. */
   private zoomBy(factor: number) {
-    const zoom = this.map.getZoom() + Math.log2(factor);
-    this.ease(() => ({ zoom }), 420);
+    const { map, options, glide } = this;
+    const zoom = (glide?.aim().zoom ?? map.getZoom()) + Math.log2(factor);
+    const kept = Math.min(options.maxZoom, Math.max(map.getMinZoom(), zoom));
+    this.ease(() => ({ ...glide?.aim(), zoom: kept }), 420);
   }
 
   private tilt(asked?: number) {
@@ -550,8 +558,10 @@ export class EarthView {
 
   private readonly wake = () => {
     this.motion.wake();
+    if (document.hidden) return;
     // Les véhicules reprennent leur route au retour dans la page.
-    if (!document.hidden) this.map.triggerRepaint();
+    this.map.triggerRepaint();
+    this.holes.now();
   };
 
   private listen() {
@@ -565,6 +575,7 @@ export class EarthView {
     map.getCanvasContainer().addEventListener('pointerdown', touched, { capture: true, passive: true });
     map.getCanvasContainer().addEventListener('wheel', touched, { capture: true, passive: true });
     document.addEventListener('visibilitychange', this.wake);
+    window.addEventListener('online', this.holes.now);
     if (this.options.interactive) this.listenHold(map.getCanvasContainer());
     map.on('style.load', () => {
       this.loaded = true;
@@ -614,6 +625,7 @@ export class EarthView {
     });
     map.on('error', (event) => {
       if (/WebGL/i.test(String(event.error?.message))) onEvent({ type: 'failed', reason: 'webgl' });
+      else this.holes.missed(event as { tile?: object; sourceId?: string });
     });
     map.on('webglcontextlost', () => {
       this.stopLost();
