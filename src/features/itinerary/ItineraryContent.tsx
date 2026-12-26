@@ -41,19 +41,16 @@ import {
   Icon,
   Screen,
   ScreenHeader,
-  SegmentedControl,
   Text,
   useTheme,
-  type SegmentedOption,
 } from '@/ui';
 
 import { dayChipLabel, dayTitle } from './dayLabels';
 import { DaySelector } from './DaySelector';
 import { GoThereSheet, type GoTarget } from './GoThereSheet';
 import { goTargetsOf } from './goTargets';
-import { ItineraryMap, NATIVE_MAP } from './ItineraryMap';
+import { ItineraryMap } from './ItineraryMap';
 import { newStepPath } from './itineraryPaths';
-import type { MapMode } from './mapTypes';
 import { OpenRouteSheet } from './OpenRouteSheet';
 import { routeMarkers, routeSegments, sameRegion, stepRegion } from './routeModel';
 import { StepPointChooser } from './StepPointChooser';
@@ -122,24 +119,10 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
   const selectedStep = focus ? sequence.steps.find((step) => step.event.id === focus.stepId) ?? null : null;
   const region = (selectedStep ? focus?.region : null) ?? dayRegion;
 
-  const [userMode, setUserMode] = useState<MapMode | null>(null);
-  const [mapFailed, setMapFailed] = useState(false);
-  // Hors ligne, le fond de carte ne se charge pas : on propose d'office le schéma (on peut revenir à la carte).
-  const mode: MapMode = !NATIVE_MAP || mapFailed ? 'schema' : userMode ?? (offline ? 'schema' : 'map');
-  // Le plan simplifié a un en-tête et un bas (étape choisie) : son dessin est un peu moins haut que la carte.
-  const mapHeight =
-    mode === 'schema'
-      ? Math.round(Math.min(250, Math.max(170, windowHeight * 0.26)))
-      : Math.round(Math.min(280, Math.max(170, windowHeight * 0.28)));
-  const note = !NATIVE_MAP
-    ? t('itinerary.map.webNote')
-    : mapFailed
-      ? t('itinerary.map.failedNote')
-      : offline
-        ? t('itinerary.map.offlineNote')
-        : mode === 'schema'
-          ? t('itinerary.map.schemaNote')
-          : t('itinerary.map.longPressHint');
+  /** La Terre en 3D n'a pas pu s'afficher : c'est le plan simplifié qu'on voit. */
+  const [plan, setPlan] = useState(false);
+  const mapHeight = Math.round(Math.min(300, Math.max(180, windowHeight * 0.3)));
+  const note = t(!plan ? 'itinerary.map.longPressHint' : offline ? 'itinerary.map.offlineNote' : 'itinerary.map.failedNote');
 
   // --- Liste ---------------------------------------------------------------------------------
   const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -192,10 +175,6 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
   const stepCount = sequence.steps.length;
   const canOpenRoute = routeStops(sequence.path).points.length >= 2;
   const routeTitle = selection === ALL_DAYS ? t('itinerary.links.tripTitle') : t('itinerary.links.dayTitle');
-  const modeOptions: SegmentedOption<MapMode>[] = [
-    { value: 'map', label: t('itinerary.view.map'), icon: 'map-outline' },
-    { value: 'schema', label: t('itinerary.view.schema'), icon: 'git-commit-outline' },
-  ];
   const stepsLabel = tn('itinerary.steps', stepCount);
   // Activités en même temps (deux programmes) : on le signale sur chaque étape.
   const concurrent = useMemo(() => concurrentIds(sequence.steps.map((step) => step.event)), [sequence]);
@@ -246,22 +225,12 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
 
       {/* --- Carte (fixe : elle reste visible pendant qu'on parcourt les étapes) --------------- */}
       <View style={{ paddingHorizontal: spacing.lg, gap: spacing.sm }}>
-        {NATIVE_MAP && !mapFailed ? (
-          <SegmentedControl
-            options={modeOptions}
-            value={mode}
-            onChange={setUserMode}
-            accessibilityLabel={t('itinerary.view.label')}
-            testID="itinerary-view-mode"
-          />
-        ) : null}
         {sequence.placedCount > 0 ? (
           <ItineraryMap
             markers={markers}
             segments={segments}
             region={region}
             height={mapHeight}
-            mode={mode}
             selectedStepId={selectedStep?.event.id ?? null}
             onSelectStep={pressMarker}
             onOpenStep={(stepId) => {
@@ -275,8 +244,8 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
               setHereOpen(true);
             }}
             draft={hereOpen ? here : null}
-            onMapFailed={() => setMapFailed(true)}
-            accessibilityLabel={t(mode === 'map' ? 'itinerary.map.label' : 'itinerary.map.schemaLabel', { steps: stepsLabel })}
+            onPlan={setPlan}
+            accessibilityLabel={t(plan ? 'itinerary.map.schemaLabel' : 'itinerary.map.label', { steps: stepsLabel })}
             testID="itinerary-map"
           />
         ) : stepCount > 0 ? (
@@ -462,7 +431,7 @@ export function ItineraryContent({ ctx, onView }: { ctx: TripContext; onView?: (
         actorId={me.id}
         around={around}
       />
-      {/* Appui long sur la carte du téléphone : créer une étape à cet endroit. */}
+      {/* Appui long sur la carte : créer une étape à cet endroit. */}
       <ActionSheet
         visible={hereOpen}
         onClose={() => setHereOpen(false)}

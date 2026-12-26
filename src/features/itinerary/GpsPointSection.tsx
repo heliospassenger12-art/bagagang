@@ -7,7 +7,7 @@ import { useIsOffline } from '@/services/network';
 import { Card, Divider, Text, useTheme } from '@/ui';
 
 import { GpsPointField } from './GpsPointField';
-import { ItineraryMap, NATIVE_MAP } from './ItineraryMap';
+import { ItineraryMap } from './ItineraryMap';
 import type { PointSource } from './PointChooser';
 import type { RouteMarker, RouteSegment } from './routeModel';
 
@@ -77,9 +77,8 @@ export function GpsPointSection({
     };
   }, [start, shownEnd, location, endLocation]);
 
-  // Aperçu : la carte du téléphone s'il y a du réseau ; sinon le schéma, qui n'a d'intérêt qu'avec deux points.
-  const mapMode = NATIVE_MAP && !offline ? 'map' : 'schema';
-  const showPreview = markers.length > 0 && (mapMode === 'map' || markers.length > 1);
+  // Sans réseau, il ne reste que le plan simplifié : utile seulement avec deux points.
+  const showPreview = markers.length > 0 && (!offline || markers.length > 1);
 
   return (
     <View style={{ gap: spacing.sm }}>
@@ -113,7 +112,7 @@ export function GpsPointSection({
               segments={segments}
               region={region}
               height={140}
-              mode={mapMode}
+              expandable={false}
               interactive={false}
               compact
               accessibilityLabel={t('itinerary.map.previewLabel')}

@@ -74,6 +74,8 @@ l'iPhone).
   d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
   zone affichée ; jamais votre nom, l'adresse que vous avez écrite, votre voyage ni les points posés sur la carte : ils
   sont dessinés sur votre appareil. Dans l'application, la carte est une page de notre site, sans cookie.
+  Si votre appareil ne sait pas afficher la 3D, « Placer sur la carte » utilise à la place une carte simple : celle
+  d'**OpenStreetMap** sur le site, celle du téléphone dans l'application, aux mêmes conditions.
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
   (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. « On va où ? » envoie le mot tapé, et
   rien d'autre, à **Open-Meteo**.
@@ -109,4 +111,4 @@ partagé restent pour les autres participants (leurs comptes en dépendent), sou
 Accès, rectification, effacement, portabilité, opposition : écrivez à contact@bagagang.com. Réponse sous un
 mois. Vous pouvez aussi saisir la CNIL (cnil.fr).
 
-Dernière mise à jour : 25 décembre 2026
+Dernière mise à jour : 26 décembre 2026

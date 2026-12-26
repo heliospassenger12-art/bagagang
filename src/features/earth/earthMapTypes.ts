@@ -33,6 +33,8 @@ export interface EarthMapProps extends EarthMapSettings {
   onPin?: (id: string) => void;
   onVehicle?: (id: string) => void;
   onPress?: (point: { lon: number; lat: number; zoom: number }) => void;
+  /** Appui long. */
+  onHold?: (point: { lon: number; lat: number }) => void;
   onCamera?: (camera: Required<EarthCamera>, news: EarthMapNews) => void;
   /** Fin d'un voyage. */
   onArrived?: () => void;

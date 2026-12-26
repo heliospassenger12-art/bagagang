@@ -22,8 +22,8 @@ const RULES = `
 @media (hover:none),(pointer:coarse){.maplibregl-cooperative-gesture-screen .maplibregl-desktop-message{display:none}.maplibregl-cooperative-gesture-screen .maplibregl-mobile-message{display:block}}
 .bge-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bge-pin{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.bge-dot{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;margin:0;border-radius:50%;border:2.5px solid #fff;color:#fff;box-shadow:0 2px 7px rgba(8,24,40,.34);pointer-events:auto;cursor:pointer;font:600 13px/1 BagaEarth,Fredoka,-apple-system,sans-serif;-webkit-appearance:none;appearance:none;transition:width .18s,height .18s,left .18s,top .18s}
-.bge-dot::after{content:'';position:absolute;inset:-9px;border-radius:50%}
+.bge-dot{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;margin:0;border-radius:99px;border:2.5px solid #fff;color:#fff;box-shadow:0 2px 7px rgba(8,24,40,.34);pointer-events:auto;cursor:pointer;font:600 13px/1 BagaEarth,Fredoka,-apple-system,sans-serif;-webkit-appearance:none;appearance:none;transition:width .18s,height .18s,left .18s,top .18s}
+.bge-dot::after{content:'';position:absolute;inset:-9px;border-radius:99px}
 .bge-dot i{font:normal 17px/1 BagaIcons;display:block}
 .bge-stem{position:absolute;left:-1px;width:2px;bottom:0;border-radius:2px;background:#fff;box-shadow:0 0 3px rgba(8,24,40,.4);transform-origin:bottom}
 .bge-foot{position:absolute;left:-4px;top:-3px;width:8px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(8,24,40,.25)}
@@ -34,7 +34,7 @@ const RULES = `
 .bge-puffs{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
 .bge-puffs img{position:absolute;left:50%;top:50%;width:640px;height:400px;margin:-200px 0 0 -320px;will-change:transform,opacity;opacity:0}
 .bge-puffs div{position:absolute;inset:0;opacity:0}
-.bge-credits{position:absolute;max-width:min(320px,72%);padding:2px 7px;border-radius:8px;font:500 9.5px/13px -apple-system,system-ui,sans-serif;text-align:left;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;opacity:.86}
+.bge-credits{position:absolute;z-index:2;max-width:min(320px,72%);padding:2px 7px;border-radius:8px;font:500 9.5px/13px -apple-system,system-ui,sans-serif;text-align:left;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;opacity:.86}
 .bge-credits a{color:inherit;text-decoration:underline}
 .bge-credits.bge-open{padding:8px 11px;font-size:11.5px;line-height:17px;opacity:1;box-shadow:0 3px 14px rgba(8,24,40,.28)}
 `;

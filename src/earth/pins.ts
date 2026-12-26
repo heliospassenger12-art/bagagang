@@ -2,7 +2,7 @@
  * Les épingles : de vrais boutons posés sur la carte (donc lus par VoiceOver), regroupés quand ils
  * se touchent. Vus de biais, ils s'élèvent sur une tige pour passer au-dessus des immeubles.
  */
-import { byWeight, groupPins, pickLabels, type PinGroup, type PlacedPin } from './grouping';
+import { byWeight, groupPins, groupText, pickLabels, type PinGroup, type PlacedPin } from './grouping';
 import { chipColors, make } from './dom';
 import { ICONS } from './icons';
 import type { Projector } from './projector';
@@ -10,6 +10,12 @@ import type { EarthOptions, EarthPin } from './protocol';
 
 const MAX_PINS = 70;
 const MARGIN = 30;
+
+/** Hauteur de la tige : rien vu du dessus ou de loin, de plus en plus quand on se penche. */
+const liftOf = ({ zoom, pitch }: { zoom: number; pitch: number }) => {
+  const lean = Math.sin((pitch * Math.PI) / 180);
+  return zoom > 12 && lean > 0.35 ? Math.round(34 * lean) : 0;
+};
 
 interface PinNode {
   root: HTMLDivElement;
@@ -21,6 +27,8 @@ interface PinNode {
   /** Ce qui est dessiné en ce moment, pour ne toucher à la page que si ça change. */
   look: string;
   size: number;
+  /** Plus large que haute quand le texte est long (« 12–15 »). */
+  width: number;
   height: number;
 }
 
@@ -67,8 +75,8 @@ export class PinBoard {
     const slid = anchor ? Math.hypot(anchor.x - this.lastX, anchor.y - this.lastY) : 999;
     // Regrouper coûte : seulement quand l'échelle a changé, qu'on a glissé, ou que tout s'arrête.
     if (this.stale || Math.abs(view.zoom - this.groupedZoom) > 0.12 || Math.abs(view.pitch - this.groupedPitch) > 6 || (slid > 26 && now - this.groupedAt > 90)) this.regroup(view, now);
-    const lean = Math.sin((view.pitch * Math.PI) / 180);
-    const high = view.zoom > 12 ? 1 : 0;
+    const high = view.zoom > 12;
+    const lift = liftOf(view);
     for (const node of this.nodes.values()) {
       const { lead } = node.group;
       const spot = projector.project(lead.lon, lead.lat, high ? this.host.ground(lead.lon, lead.lat) : 0);
@@ -79,13 +87,20 @@ export class PinBoard {
       node.root.style.display = '';
       node.root.style.transform = `translate3d(${spot.x.toFixed(1)}px,${spot.y.toFixed(1)}px,0)`;
       node.root.style.zIndex = String(lead.id === this.options.selectedId ? 9999 : Math.max(1, Math.round(spot.y)));
-      const lift = high && lean > 0.35 ? Math.round(34 * lean) : 0;
       if (lift !== node.height) this.raise(node, lift);
     }
   }
 
   private anchorLon = 0;
   private anchorLat = 0;
+  private shouted: string | null = null;
+
+  /** Le nom écrit en lettres géantes n'est pas répété sur l'épingle. */
+  hush(name: string | null) {
+    if (name === this.shouted) return;
+    this.shouted = name;
+    this.stale = true;
+  }
 
   private regroup(view: { zoom: number; pitch: number; width: number; height: number }, now: number) {
     const { projector } = this.host;
@@ -99,7 +114,7 @@ export class PinBoard {
       placed.push({ pin, x: spot.x, y: spot.y });
     }
     const groups = groupPins(placed, clusterRadius, selectedId, MAX_PINS);
-    const names = labels ? pickLabels(groups, Math.max(7, Math.round(view.width / 60)), selectedId, view.width) : new Map<string, string>();
+    const names = labels ? pickLabels(groups, Math.max(7, Math.round(view.width / 60)), selectedId, view.width, liftOf(view)) : new Map<string, string>();
     const kept = new Set<string>();
     for (const group of groups) {
       kept.add(group.lead.id);
@@ -109,7 +124,8 @@ export class PinBoard {
         this.nodes.set(group.lead.id, node);
       }
       node.group = group;
-      this.paint(node, names.get(group.lead.id) ?? null);
+      const name = names.get(group.lead.id) ?? null;
+      this.paint(node, name === this.shouted ? null : name);
     }
     for (const [id, node] of this.nodes) {
       if (kept.has(id)) continue;
@@ -135,7 +151,7 @@ export class PinBoard {
     const foot = make('div', 'bge-foot', inner);
     const dot = make('button', 'bge-dot', inner);
     dot.type = 'button';
-    const node: PinNode = { root, dot, stem, foot, name: null, group, look: '', size: 0, height: -1 };
+    const node: PinNode = { root, dot, stem, foot, name: null, group, look: '', size: 0, width: 0, height: -1 };
     dot.addEventListener('click', (event) => {
       event.stopPropagation();
       const { lead, members } = node.group;
@@ -147,10 +163,10 @@ export class PinBoard {
 
   private raise(node: PinNode, height: number) {
     node.height = height;
-    const { size, dot, stem, foot, name } = node;
+    const { size, width, dot, stem, foot, name } = node;
     const lifted = height > 0;
     const top = lifted ? -height - size : -size / 2;
-    dot.style.left = `${-size / 2}px`;
+    dot.style.left = `${-width / 2}px`;
     dot.style.top = `${top}px`;
     stem.style.display = foot.style.display = lifted ? '' : 'none';
     stem.style.height = `${height}px`;
@@ -164,28 +180,34 @@ export class PinBoard {
     const selected = !many && lead.id === selectedId;
     // Un groupe de genres différents n'a la couleur d'aucun genre.
     const mixed = many && members.some((member) => member.color !== lead.color && member.range === lead.range) && lead.range === 'near';
-    const look = `${many ? members.length : ''}|${selected}|${mixed}|${lead.color}|${lead.icon}|${lead.text}|${label}|${theme}`;
+    const text = many ? groupText(members) : (lead.text ?? '');
+    const hollow = !many && !!lead.hollow;
+    const look = `${many}|${text}|${selected}|${mixed}|${hollow}|${lead.color}|${lead.icon}|${lead.label}|${label}|${theme}`;
     if (look === node.look) return;
     node.look = look;
     const { dot } = node;
     const { ink, paper } = chipColors(theme);
     const size = many ? 34 + Math.min(14, Math.round(4 * Math.log2(members.length))) : selected ? 42 : 32;
     node.size = size;
-    dot.style.width = dot.style.height = `${size}px`;
-    dot.style.background = mixed ? words.mixedColor : lead.color;
-    dot.style.borderColor = selected ? ink : paper === '#FFFBF2' ? '#fff' : '#f3f6fb';
+    node.width = text.length > 2 ? Math.max(size, 14 + text.length * 8) : size;
+    dot.style.width = `${node.width}px`;
+    dot.style.height = `${size}px`;
+    dot.style.background = hollow ? paper : mixed ? words.mixedColor : lead.color;
+    dot.style.color = hollow ? lead.color : '#fff';
+    dot.style.borderColor = selected ? ink : hollow ? lead.color : paper === '#FFFBF2' ? '#fff' : '#f3f6fb';
     dot.style.borderWidth = selected ? '3px' : '2.5px';
     dot.dataset.testid = `${many ? 'earth-cluster' : 'earth-pin'}-${lead.id}`;
-    dot.setAttribute('aria-label', many ? words.cluster.replace('{count}', String(members.length)).replace('{name}', lead.label ?? '') : (lead.label ?? ''));
+    const spoken = many ? words.cluster.replace('{count}', String(members.length)).replace('{name}', lead.label ?? '') : [lead.text, lead.label].filter(Boolean).join(' · ');
+    dot.setAttribute('aria-label', spoken);
     dot.setAttribute('aria-pressed', String(selected));
-    const icon = !many && !lead.text && lead.icon ? ICONS.get(lead.icon) : undefined;
+    const icon = !text && lead.icon ? ICONS.get(lead.icon) : undefined;
     dot.textContent = '';
     if (icon) {
       const i = make('i', '', dot);
       i.textContent = icon;
       i.setAttribute('aria-hidden', 'true');
       i.style.fontSize = selected ? '21px' : '16px';
-    } else dot.textContent = many ? String(members.length) : (lead.text ?? '');
+    } else dot.textContent = text;
     if (label) {
       node.name ??= make('div', 'bge-name', node.dot.parentElement!);
       node.name.textContent = label;

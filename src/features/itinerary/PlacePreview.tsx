@@ -20,7 +20,7 @@ import { Button, Card, Divider, Icon, Text, useTheme } from '@/ui';
 
 import { GoThereSheet } from './GoThereSheet';
 import { goTargetsOf } from './goTargets';
-import { ItineraryMap, NATIVE_MAP } from './ItineraryMap';
+import { ItineraryMap } from './ItineraryMap';
 import { itineraryPath } from './itineraryPaths';
 import { routeMarkers, routeSegments, stepRegion } from './routeModel';
 import { StepPointChooser } from './StepPointChooser';
@@ -60,9 +60,8 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
     };
   }, [event]);
 
-  // La carte du téléphone s'il y a du réseau ; sinon le schéma, utile seulement avec deux points.
-  const mapMode = NATIVE_MAP && !offline ? 'map' : 'schema';
-  const showPreview = placed && (mapMode === 'map' || markers.length > 1);
+  // Sans réseau, il ne reste que le plan simplifié : utile seulement avec deux points.
+  const showPreview = placed && (!offline || markers.length > 1);
   const day = zonedDayOf(event.startsAt, event.startTimezone);
 
   const place = (which: 'start' | 'end') => {
@@ -95,7 +94,6 @@ export function PlacePreview({ ctx, event, mine, ownerName }: PlacePreviewProps)
               segments={segments}
               region={region}
               height={160}
-              mode={mapMode}
               interactive={false}
               compact
               accessibilityLabel={t('planning.detail.previewLabel')}

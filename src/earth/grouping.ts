@@ -15,6 +15,18 @@ export interface PinGroup {
   members: EarthPin[];
 }
 
+/** Ce qu'on écrit sur un groupe : le nombre de lieux, ou les numéros des étapes (« 2–5 », « 1·4 »). */
+export function groupText(members: readonly EarthPin[]): string {
+  const numbers = [...new Set(members.map((pin) => (pin.text && /^\d+$/.test(pin.text) ? Number(pin.text) : NaN)))].sort((a, b) => a - b);
+  if (numbers.some(Number.isNaN)) return String(members.length);
+  const [first] = numbers;
+  const last = numbers[numbers.length - 1];
+  if (first === last) return String(first);
+  if (numbers.length > 2 && last - first === numbers.length - 1) return `${first}–${last}`;
+  const all = numbers.join('·');
+  return all.length < 7 ? all : `${first}…`;
+}
+
 export const byWeight = (a: EarthPin, b: EarthPin) => (b.weight ?? 0) - (a.weight ?? 0) || (a.id < b.id ? -1 : 1);
 
 /** `placed` doit être rangé du plus important au moins important (`byWeight`). */
@@ -58,10 +70,14 @@ export function groupPins(placed: readonly PlacedPin[], radius: number, selected
   return kept;
 }
 
-/** Noms à écrire : les plus importants d'abord, sans recouvrir ni un nom ni une autre épingle. */
-export function pickLabels(groups: readonly PinGroup[], limit: number, selectedId: string | null, width: number): Map<string, string> {
+/**
+ * Noms à écrire : les plus importants d'abord, sans recouvrir ni un nom ni une autre épingle. `lift` : hauteur
+ * de la tige ; le nom passe alors au-dessus de l'épingle.
+ */
+export function pickLabels(groups: readonly PinGroup[], limit: number, selectedId: string | null, width: number, lift = 0): Map<string, string> {
   const out = new Map<string, string>();
-  const taken = groups.map((g) => ({ left: g.x - 19, right: g.x + 19, top: g.y - 19, bottom: g.y + 19 }));
+  const raised = lift > 0 ? lift + 17 : 0;
+  const taken = groups.map((g) => ({ left: g.x - 19, right: g.x + 19, top: g.y - raised - 19, bottom: g.y - raised + 19 }));
   const order = groups.map((group, index) => ({ group, index })).sort((a, b) => Number(b.group.lead.id === selectedId) - Number(a.group.lead.id === selectedId));
   for (const { group, index } of order) {
     if (out.size >= limit) break;
@@ -69,9 +85,11 @@ export function pickLabels(groups: readonly PinGroup[], limit: number, selectedI
     if (!name) continue;
     const text = group.members.length > 1 ? `${name} +${group.members.length - 1}` : name;
     const half = Math.min(66, text.length * 3.5 + 9);
-    const box = { left: group.x - half, right: group.x + half, top: group.y + 18, bottom: group.y + 40 };
+    const top = lift > 0 ? group.y - raised - 42 : group.y + 18;
+    const box = { left: group.x - half, right: group.x + half, top, bottom: top + 22 };
     if (box.left < -20 || box.right > width + 20) continue;
-    if (taken.some((other, at) => at !== index && box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue;
+    // L'épingle choisie a toujours son nom.
+    if (group.lead.id !== selectedId && taken.some((other, at) => at !== index && box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top)) continue;
     taken.push(box);
     out.set(group.lead.id, text);
   }

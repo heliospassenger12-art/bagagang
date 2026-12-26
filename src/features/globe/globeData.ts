@@ -7,6 +7,7 @@ import type { CatalogCity, Place } from '@/domain/places';
 import type { SkiResort } from '@/domain/skiResorts';
 import { normalizeDestination } from '@/domain/destinations';
 import type { WorldPlace } from '@/domain/worldPlaces';
+import { FAMILY_ICONS } from '@/features/earth/placePin';
 import type { GlobePinColor, IconName, Tone } from '@/ui';
 
 /** Ce que le globe montre : tout, les idées de voyage, les stations de ski, ou une seule famille de lieux. */
@@ -23,13 +24,7 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   all: 'earth',
   ideas: 'heart',
   ski: 'snow',
-  sights: 'business',
-  museums: 'library',
-  nature: 'leaf',
-  water: 'umbrella',
-  fun: 'balloon',
-  food: 'restaurant',
-  out: 'wine',
+  ...FAMILY_ICONS,
 };
 
 /** Couleur de l'icône de chaque filtre. */
@@ -158,16 +153,6 @@ export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
   return out;
 }
 
-const PLACE_ICONS: Record<PlaceFamily, IconName> = {
-  sights: 'business',
-  museums: 'library',
-  nature: 'leaf',
-  water: 'umbrella',
-  fun: 'balloon',
-  food: 'restaurant',
-  out: 'wine',
-};
-
 /** Épingles vues de près : les lieux du catalogue (d'une famille, ou tous). */
 export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
   if (filter === 'ideas' || filter === 'ski') return [];
@@ -182,7 +167,7 @@ export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
       weight: place.escaleStars ?? 1,
       kind: 'place',
       label: place.name,
-      icon: PLACE_ICONS[family],
+      icon: FAMILY_ICONS[family],
       color: family,
       count: null,
       city: null,

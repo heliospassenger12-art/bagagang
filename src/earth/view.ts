@@ -30,6 +30,9 @@ const MAX_PITCH = 76;
 const PATIENCE = 14000;
 /** On montre la carte dès qu'elle a de quoi remplir l'écran, sans attendre les derniers détails. */
 const FIRST_LOOK = 900;
+/** Appui long : durée, et ce que le doigt a le droit de bouger. */
+const HOLD_MS = 520;
+const HOLD_SLOP = 9;
 
 export interface ViewSetup {
   assets: string;
@@ -69,6 +72,9 @@ export class EarthView {
   private lastTell = 0;
   private byUser = false;
   private groundTimer = 0;
+  private holdTimer = 0;
+  /** L'appui long a déjà répondu : le toucher qui suit ne compte pas. */
+  private held = false;
   private watch = 0;
   private firstLook = 0;
   /** Habillage montré : de près, hors de France, il n'y a pas de photo assez fine, on montre le dessin. */
@@ -178,6 +184,7 @@ export class EarthView {
     clearTimeout(this.watch);
     clearTimeout(this.firstLook);
     clearTimeout(this.groundTimer);
+    clearTimeout(this.holdTimer);
     document.removeEventListener('visibilitychange', this.wake);
     this.motion.destroy();
     this.pins.destroy();
@@ -356,6 +363,7 @@ export class EarthView {
   private fly({ camera, ms, voyage, name }: Extract<EarthCommand, { type: 'fly' }>) {
     const to = this.full(camera, this.size());
     this.letters.hide();
+    this.pins.hush(null);
     this.byUser = false;
     this.leaning = to.pitch > 5;
     if (to.zoom > 13) this.city.prepare(to.lon, to.lat);
@@ -422,6 +430,7 @@ export class EarthView {
     map.getCanvasContainer().addEventListener('pointerdown', touched, { capture: true, passive: true });
     map.getCanvasContainer().addEventListener('wheel', touched, { capture: true, passive: true });
     document.addEventListener('visibilitychange', this.wake);
+    if (this.options.interactive) this.listenHold(map.getCanvasContainer());
     map.on('style.load', () => {
       this.loaded = true;
       for (const [id, width, height] of PIN_BLOCKS) if (!map.hasImage(id)) map.addImage(id, { width, height, data: new Uint8Array(width * height * 4) });
@@ -466,6 +475,32 @@ export class EarthView {
     }, PATIENCE);
   }
 
+  /** Un doigt posé sans bouger : « ici ». */
+  private listenHold(box: HTMLElement) {
+    let from: { x: number; y: number } | null = null;
+    const drop = () => {
+      from = null;
+      clearTimeout(this.holdTimer);
+    };
+    box.addEventListener('pointerdown', (event) => {
+      drop();
+      this.held = false;
+      if (!event.isPrimary || event.button > 0 || (event.target as Element).closest('button')) return;
+      from = { x: event.clientX, y: event.clientY };
+      this.holdTimer = window.setTimeout(() => {
+        if (!from || !this.alive) return;
+        const edge = box.getBoundingClientRect();
+        const { lng, lat } = this.map.unproject([from.x - edge.left, from.y - edge.top]);
+        this.held = true;
+        this.onEvent({ type: 'hold', lon: lng, lat });
+      }, HOLD_MS);
+    }, { passive: true });
+    box.addEventListener('pointermove', (event) => {
+      if (from && Math.hypot(event.clientX - from.x, event.clientY - from.y) > HOLD_SLOP) drop();
+    }, { passive: true });
+    for (const name of ['pointerup', 'pointercancel', 'pointerleave'] as const) box.addEventListener(name, drop, { passive: true });
+  }
+
   /** La carte a de quoi être montrée. */
   private show() {
     if (this.shown || !this.alive) return;
@@ -477,6 +512,7 @@ export class EarthView {
   }
 
   private press({ point, lngLat }: MapMouseEvent) {
+    if (this.held) return;
     // Un véhicule sous le doigt ?
     let best: { id: string; away: number } | null = null;
     for (const { id, lon, lat } of this.options.vehicles) {
@@ -513,6 +549,7 @@ export class EarthView {
 
   private showName(name: string, camera: FullCamera) {
     const { width, height } = this.size();
+    this.pins.hush(name);
     this.letters.show(name, camera, { width, height, fov: (fovFor(camera.zoom, camera.pitch) * Math.PI) / 180 });
   }
 

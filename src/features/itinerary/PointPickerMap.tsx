@@ -1,58 +1,51 @@
-import { StyleSheet, View } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
+import { useMemo } from 'react';
+import { Platform } from 'react-native';
 
 import { toGeoPoint } from '@/domain/itinerary';
+import { EarthCard } from '@/features/earth/EarthCard';
+import { frameOfRegion } from '@/features/earth/frames';
 import { t } from '@/i18n';
-import { useTheme } from '@/ui';
+import { globeColors } from '@/ui';
 
+import { FlatPointPicker } from './FlatPointPicker';
 import type { PointPickerMapProps } from './mapTypes';
 
-/** Sur téléphone, on peut choisir un point en touchant la carte. */
+/** On choisit un point en touchant la carte. */
 export const POINT_PICKER_MAP = true;
-/** Téléphone : le menu d'abord (il y a aussi la recherche d'adresse). */
-export const MAP_FIRST = false;
+/** Site : la carte s'ouvre d'abord, sans menu. Téléphone : le menu d'abord (il y a aussi la recherche d'adresse). */
+export const MAP_FIRST = Platform.OS === 'web';
 
 /**
- * Carte pour choisir un point : on touche l'endroit voulu, puis on ajuste en faisant glisser
- * l'épingle (appui maintenu dessus). Jumeau navigateur : `PointPickerMap.web.tsx`.
+ * « Placer sur la carte » : la Terre en 3D, vue du dessus pour viser juste. On glisse, on s'approche, on
+ * touche. Les serveurs de cartes ne voient que le quartier affiché, jamais l'adresse ni le point. Si elle
+ * ne peut pas s'afficher, l'ancienne carte à plat (`FlatPointPicker`) prend sa place.
  */
-export function PointPickerMap({ value, onChange, initialRegion, height }: PointPickerMapProps) {
-  const { colors, radius, scheme } = useTheme();
-  const pick = (coordinate: { latitude: number; longitude: number }) => {
-    const point = toGeoPoint(coordinate.latitude, coordinate.longitude);
-    if (point) onChange(point);
-  };
+export function PointPickerMap(props: PointPickerMapProps) {
+  const { value, onChange, initialRegion, height } = props;
+  const { latitude, longitude, latitudeDelta } = initialRegion ?? {};
+  // La zone est recalculée à chaque affichage : seules ses valeurs comptent, sinon la carte se recentrerait à chaque toucher.
+  const frame = useMemo(
+    () => (latitude === undefined || longitude === undefined || latitudeDelta === undefined ? undefined : frameOfRegion({ latitude, longitude, latitudeDelta, longitudeDelta: latitudeDelta }, { flat: true })),
+    [latitude, longitude, latitudeDelta],
+  );
+  const pins = useMemo(() => (value ? [{ id: 'point', lon: value.longitude, lat: value.latitude, color: globeColors.pins.city, icon: 'location' }] : []), [value]);
   return (
-    <View style={[styles.root, { height, borderRadius: radius.lg, borderColor: colors.border, backgroundColor: colors.surfaceAlt }]}>
-      <MapView
-        style={StyleSheet.absoluteFill}
-        initialRegion={initialRegion ?? undefined}
-        onPress={(event) => pick(event.nativeEvent.coordinate)}
-        onLongPress={(event) => pick(event.nativeEvent.coordinate)}
-        userInterfaceStyle={scheme}
-        tintColor={colors.primary}
-        rotateEnabled={false}
-        pitchEnabled={false}
-        toolbarEnabled={false}
-        loadingEnabled
-        loadingBackgroundColor={colors.surfaceAlt}
-        loadingIndicatorColor={colors.primary}
-        accessibilityLabel={t('itinerary.picker.mapLabel')}>
-        {value ? (
-          <Marker
-            coordinate={value}
-            draggable
-            onDragEnd={(event) => pick(event.nativeEvent.coordinate)}
-            pinColor={colors.accent}
-            title={t('itinerary.picker.markerLabel')}
-            stopPropagation
-          />
-        ) : null}
-      </MapView>
-    </View>
+    <EarthCard
+      height={height}
+      frame={frame}
+      pins={pins}
+      selectedId="point"
+      lean={false}
+      relief={false}
+      expandable={false}
+      zoomButtons
+      onPress={({ lat, lon }) => {
+        const point = toGeoPoint(lat, lon);
+        if (point) onChange(point);
+      }}
+      fallback={<FlatPointPicker {...props} />}
+      accessibilityLabel={t('itinerary.picker.mapLabel')}
+      testID="point-picker-map"
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  root: { overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
-});

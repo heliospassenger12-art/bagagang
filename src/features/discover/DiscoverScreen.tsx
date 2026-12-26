@@ -159,6 +159,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
   // Enseigne choisie (« Basic-Fit ») : pour retrouver sa salle de sport ou sa boutique à l'étranger.
   const [brand, setBrand] = useState<string | null>(null);
   const [view, setView] = useState<ViewMode>('list');
+  const [mapPlan, setMapPlan] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   // Feuille ouverte depuis la rangée d'actions d'« Idées ».
   const [sheet, setSheet] = useState<'themes' | 'filters' | 'farParks' | null>(null);
@@ -347,7 +348,8 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
       usersById={usersById}
       meId={me.id}
       peopleWithThemes={peopleWithThemes}
-      eyebrow={view === 'map' ? `${index + 1}` : undefined}
+      // Les numéros ne servent qu'au plan simplifié : la carte montre des icônes.
+      eyebrow={view === 'map' && mapPlan ? `${index + 1}` : undefined}
       compact={view === 'map'}
       onPress={() => open(entry.place.id)}
       testID={`discover-place-${entry.place.id}`}
@@ -530,8 +532,9 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   centerLabel={anchor.label}
                   radiusKm={reachKm}
                   places={ranked}
-                  height={360}
+                  height={400}
                   onOpen={open}
+                  onPlan={setMapPlan}
                   testID="discover-map"
                 />
               ) : null}

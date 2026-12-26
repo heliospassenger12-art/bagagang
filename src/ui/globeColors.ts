@@ -48,6 +48,8 @@ export const globeColors = {
     fun: '#FF9F1C',
     food: '#D6453D',
     out: '#C2409B',
+    /** Étape d'un itinéraire ou d'un road trip : le lagon de la marque. */
+    step: '#0A7E8C',
     /** Stations de ski. */
     ski: '#3AA7D8',
     /** Groupe de lieux de genres différents. */

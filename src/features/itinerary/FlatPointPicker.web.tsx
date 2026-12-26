@@ -9,11 +9,6 @@ import { Button, Icon, IconButton, PressableScale, Text, useTheme } from '@/ui';
 
 import type { PointPickerMapProps } from './mapTypes';
 
-/** Une carte existe aussi dans le navigateur. */
-export const POINT_PICKER_MAP = true;
-/** Site : la carte s'ouvre d'abord, sans menu. */
-export const MAP_FIRST = true;
-
 const TILE_URL = 'https://tile.openstreetmap.org';
 const COPYRIGHT_URL = 'https://www.openstreetmap.org/copyright';
 /** Au-delà de ce déplacement (pixels), un toucher devient un glissement. */
@@ -24,13 +19,13 @@ const SLOW_MS = 12_000;
 const EUROPE: MapView = { center: { latitude: 48, longitude: 8 }, zoom: MIN_MAP_ZOOM + 0.6 };
 
 /**
- * Jumeau « navigateur » de `PointPickerMap.tsx` : une vraie carte (carreaux d'OpenStreetMap), qu'on touche
+ * Secours de « Placer sur la carte » dans un navigateur sans 3D : une carte à plat (carreaux d'OpenStreetMap), qu'on touche
  * pour poser l'épingle, qu'on fait glisser, et qu'on agrandit (boutons, deux doigts, molette). Écrite pour
  * l'app : aucune bibliothèque. Le serveur ne voit que le quartier affiché (≈ 1 km, voir `mapTiles.ts`) :
  * jamais l'adresse, jamais le point. `referrerPolicy` : OpenStreetMap refuse une demande sans site d'origine ;
  * on donne l'adresse du SITE, jamais celle de la page (même règle qu'Overpass).
  */
-export function PointPickerMap({ value, onChange, initialRegion, height }: PointPickerMapProps) {
+export function FlatPointPicker({ value, onChange, initialRegion, height }: PointPickerMapProps) {
   const { colors, dark, radius, spacing } = useTheme();
   const [width, setWidth] = useState(0);
   const [moved, setMoved] = useState<MapView | null>(null);
@@ -106,7 +101,7 @@ export function PointPickerMap({ value, onChange, initialRegion, height }: Point
       ref={frame}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       style={[styles.root, { height, borderRadius: radius.lg, borderColor: colors.border, backgroundColor: colors.surfaceAlt }]}
-      testID="point-picker-map">
+      testID="point-picker-flat">
       <div
         role="application"
         aria-label={t('itinerary.picker.webMapLabel')}

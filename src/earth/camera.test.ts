@@ -37,6 +37,12 @@ describe('cadrage', () => {
     expect(worldZoom({ ...frame, height: 420 }, 38)).toBeLessThan(zoom);
   });
 
+  it('plusieurs points : un peu plus de place en bas (nom de l’épingle, crédits)', () => {
+    const paris = frameFor([[2.2, 48.8], [2.5, 48.9]], frame)!;
+    expect(paris.lat).toBeLessThan(48.85);
+    expect(paris.lat).toBeGreaterThan(48.8);
+  });
+
   it('un seul point : on ne descend pas plus bas que demandé', () => {
     expect(frameFor([[2.35, 48.85]], frame, 14)).toMatchObject({ zoom: 14, lon: expect.closeTo(2.35, 5), lat: expect.closeTo(48.85, 5) });
     expect(frameFor([], frame)).toBeNull();

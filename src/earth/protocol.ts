@@ -50,6 +50,8 @@ export interface EarthPin {
   icon?: string;
   text?: string;
   label?: string;
+  /** Pastille en creux : fond clair, bord et numéro de couleur (arrivée d'un trajet). */
+  hollow?: boolean;
   /** Les plus importantes gagnent quand la place manque. */
   weight?: number;
   /** `far` : vue de loin seulement ; `near` : de près seulement ; `always` : toujours affichée. */
@@ -168,6 +170,8 @@ export type EarthEvent =
   | { type: 'pin'; id: string }
   | { type: 'vehicle'; id: string }
   | { type: 'press'; lon: number; lat: number; zoom: number }
+  /** Appui long sur la carte. */
+  | { type: 'hold'; lon: number; lat: number }
   /** L'arrivée d'un vol. */
   | { type: 'arrived' }
   | { type: 'snapshot'; key: string; data: string | null };

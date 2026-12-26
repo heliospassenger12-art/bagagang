@@ -9,6 +9,7 @@ import { angularDistance, FAMILY_OF_KIND, type PlaceFamily } from '@/domain/glob
 import { viewOfPlace, type WorldPlaceKind } from '@/domain/worldPlaces';
 import type { EarthPadding } from '@/earth/protocol';
 import { errorMessage } from '@/features/common/errorMessage';
+import { MapButtons } from '@/features/earth/MapButtons';
 import { formatCount, t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
@@ -161,7 +162,6 @@ export function GlobeScreen() {
     summary = t('globe.nearCity', { name: nearCity.city.name, places: tn('globe.nearCount', count) });
   } else if (near) summary = t('globe.nearNone');
 
-  const group = [styles.group, elevation(theme, 'md'), { backgroundColor: colors.surface }];
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]} accessibilityLabel={t('globe.title')} testID="globe-screen">
       <GlobeEarth
@@ -181,39 +181,43 @@ export function GlobeScreen() {
         style={StyleSheet.absoluteFill}
       />
       <View style={[styles.tools, { right: spacing.md, top: topHeight + spacing.xs, gap: spacing.sm }]} pointerEvents="box-none">
-        <View style={group}>
-          <IconButton icon="add" onPress={() => globe.current?.zoomBy(2.4)} accessibilityLabel={t('globe.zoomIn')} testID="globe-zoom-in" />
-          <IconButton icon="remove" onPress={() => globe.current?.zoomBy(1 / 2.4)} accessibilityLabel={t('globe.zoomOut')} testID="globe-zoom-out" />
-          <IconButton
-            icon="earth"
-            onPress={() => {
-              setSelected(null);
-              globe.current?.fly(HOME, { ms: 1600 });
-            }}
-            accessibilityLabel={t('globe.reset')}
-            testID="globe-reset"
-          />
-        </View>
-        <View style={group}>
-          <IconButton
-            icon={night ? 'sunny' : 'moon'}
-            onPress={() => {
-              last.night = !night;
-              setNight(!night);
-            }}
-            accessibilityLabel={t(night ? 'globe.toDay' : 'globe.toNight')}
-            testID="globe-night"
-          />
-          <IconButton
-            icon={photo ? 'color-palette' : 'planet'}
-            onPress={() => {
-              last.photo = !photo;
-              setPhoto(!photo);
-            }}
-            accessibilityLabel={t(photo ? 'globe.toDrawing' : 'globe.toPhotos')}
-            testID="globe-photo"
-          />
-        </View>
+        <MapButtons
+          buttons={[
+            { icon: 'add', label: t('globe.zoomIn'), onPress: () => globe.current?.zoomBy(2.4), testID: 'globe-zoom-in' },
+            { icon: 'remove', label: t('globe.zoomOut'), onPress: () => globe.current?.zoomBy(1 / 2.4), testID: 'globe-zoom-out' },
+            {
+              icon: 'earth',
+              label: t('globe.reset'),
+              onPress: () => {
+                setSelected(null);
+                globe.current?.fly(HOME, { ms: 1600 });
+              },
+              testID: 'globe-reset',
+            },
+          ]}
+        />
+        <MapButtons
+          buttons={[
+            {
+              icon: night ? 'sunny' : 'moon',
+              label: t(night ? 'globe.toDay' : 'globe.toNight'),
+              onPress: () => {
+                last.night = !night;
+                setNight(!night);
+              },
+              testID: 'globe-night',
+            },
+            {
+              icon: photo ? 'color-palette' : 'planet',
+              label: t(photo ? 'globe.toDrawing' : 'globe.toPhotos'),
+              onPress: () => {
+                last.photo = !photo;
+                setPhoto(!photo);
+              },
+              testID: 'globe-photo',
+            },
+          ]}
+        />
       </View>
       <View style={[styles.card, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]} pointerEvents="box-none">
         <GlobeCard
@@ -257,6 +261,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', zIndex: 2 },
   filters: { zIndex: 1 },
   tools: { position: 'absolute' },
-  group: { borderRadius: 22, padding: 2 },
   card: { position: 'absolute' },
 });

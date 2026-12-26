@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { formatCoordinates, regionForPoints, type GeoPoint } from '@/domain/itinerary';
+import { regionForPoints, type GeoPoint } from '@/domain/itinerary';
 import { Notice } from '@/features/share/Notice';
 import { t } from '@/i18n';
 import { Button, Sheet, Text, useTheme } from '@/ui';
@@ -16,7 +16,7 @@ export interface PointPickerSheetProps {
   initial: GeoPoint | null;
   /** Sans point choisi : endroit sur lequel ouvrir la carte (un autre lieu du voyage). */
   around: GeoPoint | null;
-  /** Adresse ou nom déjà noté : rappelé au-dessus de la carte du site, où l'on place le point à l'œil. */
+  /** Adresse ou nom déjà noté : rappelé au-dessus de la carte, où l'on place le point à l'œil. */
   placeText?: string;
   onConfirm: (point: GeoPoint) => void;
   /** Navigateur, ou hors ligne : passer à la saisie de coordonnées. */
@@ -30,9 +30,9 @@ export interface PointPickerSheetProps {
 }
 
 /**
- * « Placer sur la carte » : on touche la carte, on ajuste l'épingle en la faisant glisser, puis
- * on valide. Sur le site, la même chose avec une carte OpenStreetMap, l'adresse notée étant rappelée (elle
- * n'est envoyée nulle part), et deux autres moyens sous la carte.
+ * « Placer sur la carte » : on touche la carte (la Terre en 3D), on touche ailleurs pour ajuster, puis on
+ * valide. L'adresse notée est rappelée au-dessus (elle n'est envoyée nulle part) ; sur le site, deux autres
+ * moyens sont proposés sous la carte.
  * Hors ligne, la carte s'ouvre quand même (des rues déjà vues peuvent rester en mémoire), avec une
  * note et deux autres moyens qui marchent sans réseau : la position GPS et la saisie de coordonnées.
  */
@@ -50,7 +50,6 @@ export function PointPickerSheet({
   onClosed,
 }: PointPickerSheetProps) {
   const { spacing } = useTheme();
-  // La note hors ligne ne concerne que la vraie carte (dans un navigateur, il n'y en a pas).
   const offlineMap = POINT_PICKER_MAP && offline;
   const [draft, setDraft] = useState<GeoPoint | null>(initial);
   // À chaque ouverture, l'épingle repart du point enregistré.
@@ -126,18 +125,14 @@ export function PointPickerSheet({
         ) : null}
         {POINT_PICKER_MAP ? (
           <Text variant="footnote" tone="secondary" testID="point-picker-instructions">
-            {MAP_FIRST
-              ? placeText.trim()
-                ? t('itinerary.picker.webInstructionsFor', { place: placeText.trim() })
-                : t('itinerary.picker.webInstructions')
-              : t('itinerary.picker.instructions')}
+            {placeText.trim() ? t('itinerary.picker.instructionsFor', { place: placeText.trim() }) : t('itinerary.picker.instructions')}
           </Text>
         ) : null}
         {/* Hors ligne, la carte rétrécit pour laisser la place à la note et aux deux autres moyens. */}
         <PointPickerMap value={draft} onChange={setDraft} initialRegion={region} height={offlineMap ? 220 : 320} />
         {POINT_PICKER_MAP ? (
-          <Text variant="subhead" tone={draft ? 'default' : 'secondary'} selectable testID="point-picker-value">
-            {draft ? (MAP_FIRST ? t('itinerary.picker.webChosen') : t('itinerary.picker.chosen', { coordinates: formatCoordinates(draft) })) : t('itinerary.picker.none')}
+          <Text variant="subhead" tone={draft ? 'default' : 'secondary'} testID="point-picker-value">
+            {t(draft ? 'itinerary.picker.chosen' : 'itinerary.picker.none')}
           </Text>
         ) : null}
         {MAP_FIRST && !offlineMap ? (
@@ -148,11 +143,9 @@ export function PointPickerSheet({
             <Button title={t('itinerary.picker.typeInstead')} variant="ghost" size="sm" onPress={onTypeInstead} testID="point-picker-type" />
           </View>
         ) : null}
-        {MAP_FIRST ? (
-          <Text variant="caption" tone="tertiary">
-            {t('itinerary.picker.webPrivacy')}
-          </Text>
-        ) : null}
+        <Text variant="caption" tone="tertiary">
+          {t('itinerary.picker.privacy')}
+        </Text>
       </View>
     </Sheet>
   );

@@ -48,6 +48,7 @@ export function passEvent(event: EarthEvent, props: EarthMapProps) {
   if (event.type === 'pin') props.onPin?.(event.id);
   else if (event.type === 'vehicle') props.onVehicle?.(event.id);
   else if (event.type === 'press') props.onPress?.({ lon: event.lon, lat: event.lat, zoom: event.zoom });
+  else if (event.type === 'hold') props.onHold?.({ lon: event.lon, lat: event.lat });
   else if (event.type === 'camera') props.onCamera?.(event.camera, { spanKm: event.spanKm, settled: event.settled, byUser: event.byUser });
   else if (event.type === 'arrived') props.onArrived?.();
 }

@@ -1,70 +1,73 @@
-import { StyleSheet, View } from 'react-native';
-import MapView, { Circle, Marker } from 'react-native-maps';
+import { useMemo, useState } from 'react';
 
-import { MapBoundary } from '@/features/itinerary/MapBoundary';
+import { formatDistance } from '@/domain/itinerary';
+import type { EarthPin } from '@/earth/protocol';
+import { EarthCard } from '@/features/earth/EarthCard';
+import { frameOfPoints } from '@/features/earth/frames';
+import { MapCallout } from '@/features/earth/MapCallout';
+import { placePin } from '@/features/earth/placePin';
 import { t } from '@/i18n';
-import { Text, useTheme } from '@/ui';
+import { globeColors } from '@/ui';
 
-import { MAP_MAX_PLACES, type DiscoverMapProps } from './discoverMapTypes';
+import { kindLabel } from './discoverDisplay';
+import { MAP_MAX_PINS, type DiscoverMapProps } from './discoverMapTypes';
 import { DiscoverSchema } from './DiscoverSchema';
+import { PlaceThumb } from './PlaceThumb';
 
-const DEGREES_PER_KM = 1 / 111;
+const CENTER = 'center';
 
 /**
- * Carte du téléphone (Plans d'Apple sur iPhone, sans clé) : cercle du rayon, point de départ et lieux
- * numérotés comme dans la liste. Si la carte plante, le plan simplifié prend sa place.
- * Jumeau navigateur : `DiscoverMap.web.tsx`.
+ * Les suggestions sur la Terre en 3D : le point de départ, le cercle du rayon, et chaque lieu avec l'icône de
+ * sa famille, comme sur le globe. Toucher une épingle montre le lieu, toucher la bulle ouvre sa fiche.
  */
 export function DiscoverMap(props: DiscoverMapProps) {
+  const { center, centerLabel, radiusKm, places, height, onOpen, onPlan, testID } = props;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const shown = useMemo(() => places.slice(0, MAP_MAX_PINS), [places]);
+  const pins = useMemo<EarthPin[]>(
+    () => [
+      { id: CENTER, lon: center.longitude, lat: center.latitude, color: globeColors.pins.step, icon: 'home', label: centerLabel, weight: 5000 },
+      // Les mieux classés pour le groupe gagnent quand la place manque.
+      ...shown.map((entry, index) => placePin(entry.place, 1000 - index)),
+    ],
+    [center.longitude, center.latitude, centerLabel, shown],
+  );
+  const circles = useMemo(() => [{ lon: center.longitude, lat: center.latitude, radiusKm, color: globeColors.pins.step }], [center.longitude, center.latitude, radiusKm]);
+  // On s'ouvre au cœur de la ville : le haut de la liste, sans le quart le plus éloigné (il reste à un geste).
+  const frame = useMemo(() => {
+    const top = shown.slice(0, 12).sort((a, b) => (a.distanceMeters ?? Infinity) - (b.distanceMeters ?? Infinity));
+    return frameOfPoints([center, ...top.slice(0, Math.max(3, Math.ceil(top.length * 0.75))).map((entry) => entry.place)], { maxZoom: 15.4 });
+  }, [center, shown]);
+  const selected = shown.find((entry) => entry.place.id === selectedId) ?? null;
+
   return (
-    <MapBoundary fallback={<DiscoverSchema {...props} />}>
-      <NativeDiscoverMap {...props} />
-    </MapBoundary>
+    <EarthCard
+      height={height}
+      shared
+      frame={frame}
+      pins={pins}
+      circles={circles}
+      clusterRadius={34}
+      selectedId={selected ? selected.place.id : null}
+      onPin={(id) => setSelectedId(id === CENTER || id === selectedId ? null : id)}
+      onPress={() => setSelectedId(null)}
+      card={
+        selected ? (
+          <MapCallout
+            left={<PlaceThumb place={selected.place} size={52} />}
+            title={selected.place.name}
+            subtitle={[kindLabel(selected.place.kind, selected.place.topKind), selected.distanceMeters === null ? null : formatDistance(selected.distanceMeters)].filter(Boolean).join(' · ')}
+            onPress={() => onOpen(selected.place.id)}
+            onClose={() => setSelectedId(null)}
+            accessibilityLabel={t('discover.screen.openPlace', { name: selected.place.name })}
+            testID="discover-map-place"
+          />
+        ) : null
+      }
+      onFallback={onPlan}
+      fallback={<DiscoverSchema {...props} testID={testID && `${testID}-plan`} />}
+      accessibilityLabel={t('discover.screen.mapA11y')}
+      testID={testID}
+    />
   );
 }
-
-function NativeDiscoverMap({ center, centerLabel, radiusKm, places, height, onOpen, testID }: DiscoverMapProps) {
-  const { colors, radius, scheme } = useTheme();
-  const span = radiusKm * 2.4 * DEGREES_PER_KM;
-  return (
-    <View style={[styles.root, { height, borderRadius: radius.lg, borderColor: colors.border }]} testID={testID}>
-      <MapView
-        style={StyleSheet.absoluteFill}
-        initialRegion={{ ...center, latitudeDelta: span, longitudeDelta: span }}
-        region={{ ...center, latitudeDelta: span, longitudeDelta: span }}
-        userInterfaceStyle={scheme}
-        tintColor={colors.primary}
-        rotateEnabled={false}
-        pitchEnabled={false}
-        toolbarEnabled={false}
-        accessibilityLabel={t('discover.screen.mapA11y')}>
-        <Circle
-          center={center}
-          radius={radiusKm * 1000}
-          strokeColor={colors.primary}
-          strokeWidth={1.5}
-        />
-        <Marker coordinate={center} pinColor={colors.accent} title={centerLabel} />
-        {places.slice(0, MAP_MAX_PLACES).map((entry, index) => (
-          <Marker
-            key={entry.place.id}
-            coordinate={entry.place}
-            anchor={{ x: 0.5, y: 0.5 }}
-            title={entry.place.name}
-            onCalloutPress={() => onOpen(entry.place.id)}>
-            <View style={[styles.dot, { backgroundColor: colors.primary, borderColor: colors.surface }]}>
-              <Text variant="caption" weight="bold" tone="onPrimary">
-                {String(index + 1)}
-              </Text>
-            </View>
-          </Marker>
-        ))}
-      </MapView>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  root: { overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
-  dot: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-});

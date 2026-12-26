@@ -1,0 +1,172 @@
+import { useIsFocused } from 'expo-router';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react';
+import { Modal, StyleSheet, View } from 'react-native';
+
+import type { EarthCamera, EarthPadding } from '@/earth/protocol';
+import { t } from '@/i18n';
+import { useSafeInsets, useTheme } from '@/ui';
+import { earthColors } from '@/ui/earthColors';
+
+import { EarthMap } from './EarthMap';
+import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
+import { cornerTaken, EUROPE } from './frames';
+import { MapBoundary } from './MapBoundary';
+import { MapButtons, type MapButton } from './MapButtons';
+
+/** Le temps que la carte en grand se referme (un téléphone n'ouvre pas une feuille pendant ce temps). */
+const CLOSING_MS = 420;
+
+export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' | 'gestures' | 'initial' | 'poster'> {
+  height: number;
+  /** Où ouvrir la carte sans `frame` (par défaut : l'Europe). */
+  initial?: EarthCamera;
+  /** Dans une page qui défile : un doigt fait défiler, deux doigts bougent la carte. */
+  shared?: boolean;
+  /** Bouton « Carte en grand » (oui par défaut). */
+  expandable?: boolean;
+  /** Boutons + et − même en petit ; en grand, ils y sont toujours. */
+  zoomButtons?: boolean;
+  /** Bulle posée en bas de la carte. `cardWhen="wide"` : seulement en grand. */
+  card?: ReactNode;
+  cardWhen?: 'always' | 'wide';
+  accessibilityLabel?: string;
+}
+
+/**
+ * Une carte dans son cadre, au milieu d'un écran, qui s'ouvre en grand au même endroit. Une nouvelle
+ * `frame` recadre en douceur ; la même ne bouge rien. Une seule carte vit à la fois (mémoire du téléphone).
+ */
+export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function EarthCard(
+  {
+    height, initial = EUROPE, frame, shared = false, expandable = true, zoomButtons = false, card, cardWhen = 'always', accessibilityLabel,
+    interactive = true, onCamera, onFallback, onHold, fallback, testID, ...map
+  },
+  ref,
+) {
+  const { colors, dark, radius, spacing } = useTheme();
+  const insets = useSafeInsets();
+  // Une fiche ouverte depuis la grande carte passe devant ; au retour, on retrouve la carte.
+  const focused = useIsFocused();
+  const inner = useRef<EarthMapHandle>(null);
+  const [wide, setWide] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [cardHeight, setCardHeight] = useState(0);
+  /** L'endroit où la personne a mené la carte : gardé en passant du petit au grand. */
+  const [spot, setSpot] = useState<EarthCamera | null>(null);
+  const moved = useRef(false);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      fly: (camera, how) => {
+        moved.current = true;
+        inner.current?.fly(camera, how);
+      },
+      fit: (points, ms) => {
+        moved.current = false;
+        inner.current?.fit(points, ms);
+      },
+      zoomBy: (factor) => inner.current?.zoomBy(factor),
+      tilt: (pitch) => inner.current?.tilt(pitch),
+      follow: (id) => inner.current?.follow(id),
+      camera: () => inner.current?.camera() ?? null,
+    }),
+    [],
+  );
+
+  const framed = useRef(frame);
+  useEffect(() => {
+    if (framed.current === frame) return;
+    framed.current = frame;
+    moved.current = false;
+    if (frame) inner.current?.fit(frame, 800);
+  }, [frame]);
+
+  const resize = (next: boolean) => {
+    setSpot(moved.current ? (inner.current?.camera() ?? null) : null);
+    setWide(next);
+  };
+
+  const showsCard = !!card && !failed && (wide || cardWhen === 'always');
+  const bottom = showsCard ? cardHeight + spacing.sm : 0;
+  // Un repère tout en haut à droite se cacherait sous le bouton : la carte se décale.
+  const aside = expandable && frame && map.pins && cornerTaken(frame, map.pins, height) ? 40 : 0;
+  const padding: EarthPadding = wide ? { top: insets.top + 52, right: 0, bottom: bottom + insets.bottom, left: 0 } : { top: 0, right: aside, bottom, left: 0 };
+  const zooms: MapButton[] = [
+    { icon: 'add', label: t('earth.zoomIn'), onPress: () => inner.current?.zoomBy(2), testID: testID && `${testID}-zoom-in` },
+    { icon: 'remove', label: t('earth.zoomOut'), onPress: () => inner.current?.zoomBy(0.5), testID: testID && `${testID}-zoom-out` },
+  ];
+
+  const content = (
+    <>
+      <MapBoundary fallback={fallback} onError={() => setFailed(true)}>
+        <EarthMap
+          {...map}
+          ref={inner}
+          initial={spot ?? initial}
+          frame={spot ? undefined : frame}
+          interactive={wide || interactive}
+          gestures={shared && !wide ? 'shared' : 'full'}
+          padding={padding}
+          onCamera={(camera, news) => {
+            if (news.byUser) moved.current = true;
+            onCamera?.(camera, news);
+          }}
+          onHold={
+            onHold &&
+            ((point) => {
+              if (!wide) return onHold(point);
+              resize(false);
+              return void setTimeout(() => onHold(point), CLOSING_MS);
+            })
+          }
+          onFallback={(shown) => {
+            setFailed(shown);
+            onFallback?.(shown);
+          }}
+          fallback={fallback}
+          // Le dessin de secours a son propre cadre et sa propre hauteur.
+          style={failed ? undefined : StyleSheet.absoluteFill}
+          testID={testID && `${testID}-earth`}
+        />
+      </MapBoundary>
+      {failed && !wide ? null : (
+        <View style={[styles.tools, { gap: spacing.sm, right: spacing.sm, top: spacing.sm + (wide ? insets.top : 0) }]} pointerEvents="box-none">
+          {wide ? (
+            <MapButtons buttons={[{ icon: 'close', label: t('earth.shrink'), onPress: () => resize(false), testID: testID && `${testID}-shrink` }]} />
+          ) : expandable ? (
+            <MapButtons buttons={[{ icon: 'expand', label: t('earth.expand'), onPress: () => resize(true), testID: testID && `${testID}-expand` }]} />
+          ) : null}
+          {!failed && (wide || zoomButtons) ? <MapButtons buttons={zooms} /> : null}
+        </View>
+      )}
+      {showsCard ? (
+        <View
+          style={[styles.card, { left: spacing.sm, right: spacing.sm, bottom: spacing.sm + (wide ? insets.bottom : 0) }]}
+          onLayout={(event) => setCardHeight(event.nativeEvent.layout.height)}
+          pointerEvents="box-none">
+          {card}
+        </View>
+      ) : null}
+    </>
+  );
+
+  const box = [styles.box, { height, borderRadius: radius.lg, borderColor: colors.border, backgroundColor: earthColors[dark ? 'night' : 'day'].ground }];
+  return (
+    <View style={failed && !wide ? undefined : box} role="group" accessibilityLabel={accessibilityLabel} testID={testID}>
+      {wide ? null : content}
+      <Modal visible={wide && focused} animationType="fade" statusBarTranslucent navigationBarTranslucent onRequestClose={() => resize(false)}>
+        <View style={[styles.wide, { backgroundColor: colors.background, paddingTop: failed ? insets.top + 60 : 0 }]} testID={testID && `${testID}-wide`}>
+          {wide ? content : null}
+        </View>
+      </Modal>
+    </View>
+  );
+});
+
+const styles = StyleSheet.create({
+  box: { overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
+  wide: { flex: 1 },
+  tools: { position: 'absolute', alignItems: 'flex-end' },
+  card: { position: 'absolute' },
+});

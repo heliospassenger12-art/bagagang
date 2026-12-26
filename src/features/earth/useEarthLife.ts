@@ -19,7 +19,8 @@ export function useEarthLife(askPicture: () => void) {
   const [asleep, setAsleep] = useState(false);
   const [still, setStill] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
-  const [broken, setBroken] = useState<'no' | 'network' | 'forever'>('no');
+  // Pas de réseau à l'ouverture : inutile d'attendre une carte qui ne viendra pas.
+  const [broken, setBroken] = useState<'no' | 'network' | 'forever'>(offline ? 'network' : 'no');
   const ask = useRef(askPicture);
   useEffect(() => {
     ask.current = askPicture;

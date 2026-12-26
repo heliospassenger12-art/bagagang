@@ -18,6 +18,9 @@ const room = ({ width, height, padding }: Frame) => ({
   height: Math.max(60, height - padding.top - padding.bottom),
 });
 
+/** Place gardée autour des points cadrés : une épingle et son nom ne touchent pas le bord. */
+const margin = (size: number, most: number) => Math.min(most, size * 0.15);
+
 /** Zoom où le rayon du globe fait `pixels` à l'écran, quand on regarde la latitude `lat`. */
 export function zoomForRadius(pixels: number, lat: number): number {
   return Math.log2((pixels * 2 * Math.PI * Math.cos(lat * RAD)) / WORLD_SIZE);
@@ -62,8 +65,15 @@ export function frameFor(points: readonly (readonly [number, number])[], frame: 
     north = Math.min(north, py);
     south = Math.max(south, py);
   }
-  const lean = 1 - 0.45 * Math.sin(pitch * RAD);
-  const zoom = Math.min(Math.log2((width * lean) / Math.max(1e-9, (east - west) * WORLD_SIZE)), Math.log2((height * lean) / Math.max(1e-9, (south - north) * WORLD_SIZE * Math.max(0.35, Math.cos(pitch * RAD)))));
-  const cy = (north + south) / 2;
-  return { lon: ((west + east) / 2) * 360 - 180, lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * cy))) / RAD, zoom: Math.min(maxZoom, zoom), pitch };
+  const lean = 1 - 0.32 * Math.sin(pitch * RAD);
+  const wide = width - 2 * margin(width, 40);
+  // En bas, il faut aussi la place du nom sous l'épingle et des crédits.
+  const above = margin(height, 42);
+  const below = margin(height, 66) * 1.25;
+  const tall = height - above - below;
+  const zoom = Math.min(Math.log2((wide * lean) / Math.max(1e-9, (east - west) * WORLD_SIZE)), Math.log2((tall * lean) / Math.max(1e-9, (south - north) * WORLD_SIZE * Math.max(0.35, Math.cos(pitch * RAD)))));
+  const held = Math.min(maxZoom, zoom);
+  // Si la place ne manque pas (un seul point…), tout reste bien au milieu.
+  const cy = (north + south) / 2 + (zoom > maxZoom ? 0 : (below - above) / 2 / (WORLD_SIZE * 2 ** held));
+  return { lon: ((west + east) / 2) * 360 - 180, lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * cy))) / RAD, zoom: held, pitch };
 }

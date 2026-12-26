@@ -47,7 +47,7 @@ l'exécution ; les importer depuis `expo-contacts/legacy` / `expo-media-library/
 Dans Expo Go, `Linking.canOpenURL('capcut://' | 'whatsapp://' | 'facetime://')` répond `false` même si l'app est
 installée : ne JAMAIS conditionner dessus, tenter `Linking.openURL` dans un `try/catch` avec un repli.
 `react-native-maps` et `react-native-view-shot` ne se chargent pas dans un navigateur : jamais importés dans un fichier
-chargé sur le web ; un fichier jumeau `.web.tsx` / `.web.ts` aux mêmes exports (ex. `ItineraryMap.web.tsx`,
+chargé sur le web ; un fichier jumeau `.web.tsx` / `.web.ts` aux mêmes exports (ex. `FlatPointPicker.web.tsx`,
 `src/services/capture.web.ts`). `npx expo export -p web` doit toujours réussir.
 
 ## Commandes
@@ -546,6 +546,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `public/earth/index.html`
   ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 1 km de côté) sauf photos du ciel, réservées au globe ;
   jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
+- **Mettre une carte dans un écran** (26/12) : toujours `EarthCard` (`src/features/earth/`), jamais une autre carte. Une petite carte dans son
+  cadre, « Carte en grand » (même endroit gardé), boutons `MapButtons`, bulle du bas `MapCallout`, cadrages `frames.ts` (de près, la ville est vue de
+  biais ; `flat` = du dessus), épingle d'un lieu `placePin` (mêmes icônes et couleurs que le globe). Une NOUVELLE `frame` recadre, la même ne bouge
+  rien : la mémoriser. `shared` si la page défile et que la carte est grande. Obligatoire : un `fallback` dessiné par l'app. Branchés : itinéraire
+  (`ItineraryMap`, repli `RouteSchema`), aperçus, « Placer sur la carte » (`PointPickerMap`, repli `FlatPointPicker`), Explorer (`DiscoverMap`,
+  repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
+  ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 - **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : ouvre DIRECTEMENT la Terre en 3D, plein
   écran (`GlobeEarth`) ; repli : l'ancien globe dessiné (`GlobeView`, SVG). « On va où ? » (`GlobeSearch`) cherche d'abord dans l'app, puis le monde entier
   (`services/worldPlaces.ts`, Open-Meteo : seul le mot tapé part) ; le vol monte, traverse les nuages et pose le nom en lettres géantes.
@@ -564,7 +571,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   la première) pour Activités, Organiser et la météo ; Transports liste toutes les étapes. Distances TOUJOURS « à vol
   d'oiseau » (`routeLegs`), jamais de temps de route inventé : « Voir la route » ouvre Plans / Google Maps. Point
   d'une étape : ville du catalogue ou idée connue, sinon cherché par son nom (Open-Meteo, comme la météo). La route
-  est tracée sur le globe (`routePath`, étapes numérotées `kind: 'stop'`). Valise : activité `roadTrip` (papiers,
+  est tracée sur la Terre en 3D (`EarthCard`, étapes numérotées ; toucher une étape y vole). Valise : activité `roadTrip` (papiers,
   chargeur… ; les règles d'un pays ne sont jamais affirmées, ce sont des vérifications à faire). Plusieurs idées
   cochées dans « Mes idées » donnent un road trip.
 
@@ -672,8 +679,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   passées en autocollants pointillés.
   « Billets et papiers » = le TRANSPORT (`isTransportTicket`), les papiers à part ; concerts, musées, hôtels s'ajoutent depuis
   Programme (`/tickets/new?for=program`) et restent lisibles sous « Autres billets ». Un seul bouton d'ajout par écran.
-  « Placer sur la carte » (`PointChooser`, le même partout) ouvre une CARTE, sur le site aussi (`PointPickerMap.web.tsx`,
-  carreaux OpenStreetMap, zoom plafonné à 16 et par blocs : seul le quartier affiché part, jamais l'adresse ni le point) ; les
+  « Placer sur la carte » (`PointChooser`, le même partout) ouvre la Terre en 3D vue du dessus (`PointPickerMap` ; seul
+  le quartier affiché part, jamais l'adresse ni le point ; repli à plat `FlatPointPicker`, carreaux OpenStreetMap sur le site, zoom plafonné à 16) ; les
   coordonnées à la main sont en second. Chercher une adresse n'existe que sur le téléphone (`ADDRESS_SEARCH_AVAILABLE`).
   Menu (`TripMenu`, `tripMenu`) : « Billets et papiers » (pastille rouge « ! » s'il manque un papier), « Listes et
   valises », « Transports », « Hors ligne », et « Photos et souvenirs » : une ligne avant le départ, en tête et déplié
@@ -782,7 +789,7 @@ Pas de simulateur iOS dans le cloud. La vérification se fait en cinq temps :
 Dans ces parcours, **toucher** les onglets, cartes et boutons comme un utilisateur : ouvrir chaque écran par son adresse
 ne suffit pas (un défaut des onglets est passé inaperçu ainsi).
 Ce qui ne se vérifie **que sur un vrai téléphone** : haptique, notifications, appareil photo, photothèque,
-feuille de partage, clavier, zones sûres, carte (react-native-maps), position et adresses, répertoire, Messages (SMS),
+feuille de partage, clavier, zones sûres, Terre en 3D dans l'app (WebView) et sa fluidité, position et adresses, répertoire, Messages (SMS),
 impression et PDF, capture d'image des cartes postales, ouverture de FaceTime / WhatsApp / CapCut, gestes à deux doigts.
 Le dire clairement dans tout compte rendu.
 

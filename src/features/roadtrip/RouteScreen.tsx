@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { catalogCityFor } from '@/data/catalog';
@@ -8,18 +8,41 @@ import { session } from '@/data/session';
 import { formatDateRange, formatDayShort, todayISO } from '@/domain/dates';
 import { cameraToFit, type GlobeCamera } from '@/domain/globe';
 import { appleMapsRouteUrl, formatDistance, googleMapsRouteUrl, type GeoPoint } from '@/domain/itinerary';
-import { datedStops, parseRoute, routeLabel, routeLegs, routeTotal, stopOnDay } from '@/domain/roadTrip';
+import { datedStops, parseRoute, routeLabel, routeLegs, routeTotal, stopOnDay, type DatedStop } from '@/domain/roadTrip';
+import type { EarthLine, EarthPin } from '@/earth/protocol';
+import { EarthCard } from '@/features/earth/EarthCard';
+import type { EarthMapHandle } from '@/features/earth/earthMapTypes';
+import { frameOfPoints } from '@/features/earth/frames';
+import { MapCallout } from '@/features/earth/MapCallout';
 import { GlobeView, type GlobeViewHandle } from '@/features/globe/GlobeView';
 import type { GlobeMarker } from '@/features/globe/globeData';
 import { TripUnavailable } from '@/features/trip';
 import { t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { openMapLink } from '@/services/places';
-import { Button, Chip, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
+import { Button, Chip, globeColors, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 import { placedPoints, useRoutePoints } from './routePoints';
 
 const EUROPE: GlobeCamera = { lon: 12, lat: 46, zoom: 2.2 };
+
+/** « 12 – 15 janv. · 3 nuits », ou « À décider ». */
+function whenOf({ arrival, departure, nights }: DatedStop): string {
+  const days = arrival && departure && nights ? formatDateRange(arrival, departure) : arrival ? formatDayShort(arrival) : null;
+  const stay = nights === null ? null : nights === 0 ? t('roadtrip.passing') : tn('roadtrip.nightsCount', nights);
+  return [days, stay].filter(Boolean).join(' · ') || t('roadtrip.undecided');
+}
+
+function StopNumber({ n }: { n: number }) {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.badge, { backgroundColor: colors.primary }]}>
+      <Text variant="subhead" weight="bold" tone="inverse">
+        {n}
+      </Text>
+    </View>
+  );
+}
 
 export function RouteScreen() {
   const ctx = useTripContext();
@@ -27,12 +50,15 @@ export function RouteScreen() {
   return <RouteContent ctx={ctx} />;
 }
 
-/** « Road trip » : la route tracée sur le globe, puis les étapes dans l'ordre avec leurs dates et distances. */
+/** « Road trip » : la route tracée sur la Terre, puis les étapes dans l'ordre avec leurs dates et distances. */
 function RouteContent({ ctx }: { ctx: TripContext }) {
   const { trip, tripId } = ctx;
   const { colors, spacing, radius } = useTheme();
   const { height } = useWindowDimensions();
-  const globe = useRef<GlobeViewHandle>(null);
+  const mapHeight = Math.round(Math.min(400, Math.max(240, height * 0.42)));
+  const map = useRef<EarthMapHandle>(null);
+  /** L'ancien globe dessiné, quand la Terre en 3D ne peut pas s'afficher. */
+  const drawn = useRef<GlobeViewHandle>(null);
   const [selected, setSelected] = useState<number | null>(null);
 
   const stops = useMemo(() => parseRoute(trip.destination), [trip.destination]);
@@ -68,42 +94,52 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
     [stops, points],
   );
   // Le trait ne relie que des étapes qui se suivent ET sont placées : jamais de raccourci par-dessus une inconnue.
-  const line = useMemo(() => points.map((point) => (point ? { lon: point.longitude, lat: point.latitude } : null)), [points]);
-  const drawn = useMemo(() => {
-    const runs: { lon: number; lat: number }[][] = [];
+  const runs = useMemo(() => {
+    const out: { lon: number; lat: number }[][] = [];
     let run: { lon: number; lat: number }[] = [];
-    for (const point of line) {
-      if (point) run.push(point);
+    for (const point of points) {
+      if (point) run.push({ lon: point.longitude, lat: point.latitude });
       else {
-        if (run.length > 1) runs.push(run);
+        out.push(run);
         run = [];
       }
     }
-    if (run.length > 1) runs.push(run);
-    return runs;
-  }, [line]);
-  const longest = useMemo(() => drawn.reduce<{ lon: number; lat: number }[]>((best, run) => (run.length > best.length ? run : best), []), [drawn]);
+    return [...out, run].filter((part) => part.length > 1);
+  }, [points]);
+  const longest = useMemo(() => runs.reduce<{ lon: number; lat: number }[]>((best, run) => (run.length > best.length ? run : best), []), [runs]);
 
-  const fit = useMemo(() => cameraToFit(markers), [markers]);
-  const fitKey = fit ? `${fit.lon.toFixed(2)},${fit.lat.toFixed(2)},${fit.zoom.toFixed(2)}` : '';
-  const first = useRef(true);
-  // Une étape trouvée après coup (nom cherché en ligne) : la caméra se recadre en douceur.
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
+  const pins = useMemo<EarthPin[]>(
+    () =>
+      markers.map((marker, index) => ({
+        id: marker.id,
+        lon: marker.lon,
+        lat: marker.lat,
+        color: marker.id === `stop-${selected}` ? globeColors.pins.city : globeColors.pins.step,
+        text: String(marker.count),
+        label: marker.label,
+        weight: 100 - index,
+      })),
+    [markers, selected],
+  );
+  const lines = useMemo<EarthLine[]>(
+    () => runs.map((run, index) => ({ id: `run-${index}`, points: run.map(({ lon, lat }) => [lon, lat] as const), color: globeColors.pins.step, arc: true })),
+    [runs],
+  );
+  // Une étape trouvée après coup (nom cherché en ligne) : nouvelle zone, la carte se recadre en douceur.
+  const frame = useMemo(() => frameOfPoints(points.filter((point) => point !== null), { maxZoom: 9, flat: true }), [points]);
+
+  /** On s'envole vers l'étape ; la toucher encore montre toute la route. */
+  const showStop = (index: number) => {
+    const point = points[index];
+    const next = selected === index ? null : index;
+    setSelected(next);
+    if (next === null) {
+      if (frame) map.current?.fit(frame, 1200);
       return;
     }
-    if (fit) globe.current?.flyTo(fit, 700);
-    // `fitKey` résume `fit`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fitKey]);
-
-  const showStop = (index: number) => {
-    setSelected(index);
-    const point = points[index];
     if (!point) return;
-    const zoom = Math.max(globe.current?.getCamera().zoom ?? 1, 14);
-    globe.current?.flyTo({ lon: point.longitude, lat: point.latitude, zoom }, 700);
+    if (drawn.current) drawn.current.flyTo({ lon: point.longitude, lat: point.latitude, zoom: 14 }, 700);
+    else map.current?.fly({ lon: point.longitude, lat: point.latitude, zoom: 14.7, pitch: 58 }, { voyage: true, name: stops[index].name });
   };
 
   const allPlaced = points.length >= 2 && points.every((point) => point !== null);
@@ -138,22 +174,41 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
         </View>
       }
       testID="route-screen">
-      <View
-        style={{ height: Math.round(Math.min(380, Math.max(240, height * 0.4))) }}
-        accessible
-        accessibilityLabel={t('roadtrip.mapA11y', { route: routeLabel(trip.destination) })}>
-        <GlobeView
-          ref={globe}
-          initial={fit ?? EUROPE}
-          far={markers}
-          near={[]}
+      <View style={{ paddingHorizontal: spacing.lg }}>
+        <EarthCard
+          ref={map}
+          height={mapHeight}
+          frame={frame}
+          pins={pins}
+          lines={lines}
+          clusterRadius={24}
           selectedId={selected === null ? null : `stop-${selected}`}
-          onPressMarker={(marker) => showStop(Number(marker.id.slice(5)))}
-          onPressBackground={() => setSelected(null)}
-          spin={false}
-          bottomInset={0}
-          route={longest}
-          clusterRadius={0}
+          onPin={(id) => showStop(Number(id.slice(5)))}
+          card={
+            selected === null ? null : (
+              <MapCallout left={<StopNumber n={selected + 1} />} title={dated[selected].name} subtitle={whenOf(dated[selected])} onClose={() => showStop(selected)} testID="route-map-stop" />
+            )
+          }
+          cardWhen="wide"
+          fallback={
+            <View style={{ height: mapHeight }}>
+              <GlobeView
+                ref={drawn}
+                initial={cameraToFit(markers) ?? EUROPE}
+                far={markers}
+                near={[]}
+                selectedId={selected === null ? null : `stop-${selected}`}
+                onPressMarker={(marker) => showStop(Number(marker.id.slice(5)))}
+                onPressBackground={() => setSelected(null)}
+                spin={false}
+                bottomInset={0}
+                route={longest}
+                clusterRadius={0}
+              />
+            </View>
+          }
+          accessibilityLabel={t('roadtrip.mapA11y', { route: routeLabel(trip.destination) })}
+          testID="route-map"
         />
       </View>
       <ScrollView
@@ -182,26 +237,13 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
                   },
                 ]}
                 testID={`route-row-${index}`}>
-                <View style={[styles.badge, { backgroundColor: colors.primary }]}>
-                  <Text variant="subhead" weight="bold" tone="inverse">
-                    {index + 1}
-                  </Text>
-                </View>
+                <StopNumber n={index + 1} />
                 <View style={[styles.flex, { gap: 2 }]}>
                   <Text variant="headline" numberOfLines={1}>
                     {stop.name}
                   </Text>
                   <Text variant="footnote" tone="secondary">
-                    {[
-                      stop.arrival && stop.departure && stop.nights
-                        ? formatDateRange(stop.arrival, stop.departure)
-                        : stop.arrival
-                          ? formatDayShort(stop.arrival)
-                          : null,
-                      stop.nights === null ? null : stop.nights === 0 ? t('roadtrip.passing') : tn('roadtrip.nightsCount', stop.nights),
-                    ]
-                      .filter(Boolean)
-                      .join(' · ') || t('roadtrip.undecided')}
+                    {whenOf(stop)}
                   </Text>
                   {state === 'searching' ? (
                     <Text variant="footnote" tone="secondary">
