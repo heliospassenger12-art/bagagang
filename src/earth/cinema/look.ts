@@ -77,8 +77,8 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
   const dim = 1 - cover * (0.80 - 0.10 * low);
   const sunLight = scale(lin(mood.sun), mix(1.25, 1.45, low) * day * dim);
   const byMoon = moon > 0 && day <= 0;
-  const light = byMoon ? moonWay : heading(sunSide, Math.max(sun, vehicle === 'plane' ? 1.2 : 2.2));
-  const lightColor: Vec3 = byMoon ? scale(lin(cinemaColors.moonlight), 0.34 * moon * (1 - cover * 0.75)) : sunLight;
+  const light = byMoon ? moonWay : heading(sunSide, Math.max(sun, vehicle === 'plane' ? 1.2 : vehicle === 'boat' ? 2.2 : 8));
+  const lightColor: Vec3 = byMoon ? scale(lin(cinemaColors.moonlight), 0.42 * moon * (1 - cover * 0.75)) : sunLight;
 
   const zenith = grey(mood.zenith, 0.86);
   const middle = grey(mood.middle, 0.84);
@@ -86,9 +86,10 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
   const glow = scale(grey(mood.glow, 0.80), 1 + 0.35 * low);
   const wet = Math.max(weather.rain, weather.storm * 0.8);
   const skyLight = grey(mood.sky, 0.45);
-  const high = scale(mix3(skyLight, middle, 0.42), mix(0.84, 0.70, low));
+  const high = scale(mix3(skyLight, middle, 0.42), mix(0.84, 0.66, low) * mix(1, vehicle === 'plane' ? 0.5 : 0.8, dark));
   // Des creux bleus le jour, lavande au couchant : jamais gris.
-  const deep = scale(mix3(mix3(zenith, middle, 0.55), skyLight, 0.4), (mix(0.50, 0.56, low) - 0.16 * wet) * mix(1, 0.8, dark));
+  const night = mix(1, vehicle === 'plane' ? 0.42 : 0.72, dark);
+  const deep = scale(mix3(mix3(zenith, middle, mix(0.40, 0.26, low)), skyLight, 0.3), (mix(0.62, 0.72, low) - 0.16 * wet) * night);
   const visible = (1 - cover * 0.96) * (1 - fog * 0.9);
   const grade = cinemaColors.grade;
   const tint = (name: 'shade' | 'light') => {
@@ -105,7 +106,7 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
     horizon,
     glow,
     air: [low, cover, fog, mood.stars * (1 - cover)],
-    disc: scale(mix3(lin(mood.glow), [1, 1, 1], mix(0.75, 0.45, low)), mix(15, 9, low) * smooth(-3.5, 0, sun)),
+    disc: scale(mix3(lin(cinemaColors.flare.low), [1, 1, 1], mix(0.85, 0.72, low)), 16 * smooth(-3.5, 0, sun)),
     moonWay,
     moon: scale(lin(cinemaColors.moon), 1.5 * moon),
     deep,
@@ -113,14 +114,15 @@ export function lookOf({ sun, sunSide, sky, above, vehicle }: CinemaScene): Look
     cover: weather.clouds,
     thick: 1 + wet * 0.8 + weather.storm * 0.4,
     veil: 0.75 * (1 - cover) * (1 - fog) * smooth(0.02, 0.3, 0.12 + weather.clouds),
-    lit: [Math.max(mood.lit, 0.75 * Math.max(falling, fog) * under), Math.max(mood.lit, 0.35 * cover)],
+    // Au couchant, les vitres reflètent encore le ciel : elles ne brillent vraiment qu'à la nuit.
+    lit: [Math.max(mood.lit, 0.75 * Math.max(falling, fog) * under), mood.lit * mix(0.18, 1, dark * dark)],
     fall: [weather.rain * under, weather.snow * under],
     storm: weather.storm,
-    haze: [mix(26000, 6500, Math.max(cover * 0.7, falling * under)), 0.00004 + fog * 0.011 + falling * under * 0.00035],
-    exposure: mix(mix(1.02, 1.0, low), 1.32, dark),
+    haze: [mix(17000, 5200, Math.max(cover * 0.7, falling * under)), 0.00004 + low * 0.00016 + fog * 0.011 + falling * under * 0.00035],
+    exposure: mix(mix(1.02, 0.96, low), vehicle === 'plane' ? 1.05 : 1.22, dark),
     bloom: mix(0.15, 0.4, dark),
     flare: scale(mix3(lin(cinemaColors.flare.high), lin(cinemaColors.flare.low), low), visible * smooth(-1.5, 2.5, sun)),
-    rays: scale(mix3(lin(cinemaColors.flare.high), lin(mood.glow), low), mix(0.10, 0.20, low) * (1 - fog * 0.6) * (1 - cover * 0.45) * smooth(-4, 1, sun)),
+    rays: scale(mix3(lin(cinemaColors.flare.high), lin(mood.glow), low), mix(0.12, 0.30, low) * (1 - fog * 0.6) * (1 - cover * 0.45) * smooth(-4, 1, sun)),
     shadeTint: tint('shade'),
     lightTint: tint('light'),
     floor: scale(lin(mixHex(cinemaColors.below.day, cinemaColors.below.night, dark)), 0.5),

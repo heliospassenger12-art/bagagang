@@ -20,8 +20,8 @@ export interface Body {
 }
 
 export const BODIES: Record<VehicleKind, Body> = {
-  plane: { size: 38, middle: 0.03, span: 1.02 },
-  train: { size: 24, middle: 0.13, span: 1.2 },
+  plane: { size: 38, middle: 0.03, span: 1.24 },
+  train: { size: 24, middle: 0.13, span: 1.05 },
   coach: { size: 11, middle: 0.27, span: 1.02 },
   car: { size: 4.1, middle: 0.33, span: 1.12 },
   boat: { size: 44, middle: 0.2, span: 1.1 },

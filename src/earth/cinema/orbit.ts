@@ -40,7 +40,7 @@ const FASTEST = 420;
 /** Au bord, la vue résiste puis revient. */
 const GIVE = 9;
 
-const PITCHES: Record<VehicleKind, number> = { plane: 17, train: 11, coach: 11, car: 12, boat: 13 };
+const PITCHES: Record<VehicleKind, number> = { plane: 14, train: 8, coach: 8, car: 9, boat: 12 };
 
 /**
  * La première image : de trois quarts, face à la lumière quand le soleil est bas (contre-jour, reflets), avec la lumière de
@@ -51,12 +51,13 @@ export function openingView(vehicle: VehicleKind, sun: number, sunSide: number):
   // L'œil regarde vers l'opposé de sa place : pour voir le soleil devant soi, il se met de l'autre côté.
   const wanted = against > 0.5 && sun > -5 ? sunSide + 180 : sunSide + 62;
   // Jamais tout à fait de face ni de dos : c'est là que le véhicule est le moins beau.
-  const nice = vehicle === 'plane' || vehicle === 'boat' ? [38, 142, -142, -38] : [32, 48, -48, -32];
+  // Le train se regarde toujours de l'avant : ses voitures filent derrière lui.
+  const nice = vehicle === 'train' ? [34, -34] : [38, 142, -142, -38];
   let best = nice[0];
   for (const yaw of nice) if (Math.abs(turnTo(yaw, wanted)) < Math.abs(turnTo(best, wanted))) best = yaw;
   // On se rapproche du soleil sans perdre le trois quarts.
   const pull = turnTo(best, wanted);
-  return { yaw: best + Math.max(-16, Math.min(16, pull)), pitch: PITCHES[vehicle], zoom: 1 };
+  return { yaw: best + Math.max(-14, Math.min(14, pull)), pitch: PITCHES[vehicle], zoom: 1 };
 }
 
 export class Orbit {

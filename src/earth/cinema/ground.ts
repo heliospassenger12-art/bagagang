@@ -77,7 +77,7 @@ export function groundAt(x: number, d: number): { y: number; water: number } {
 
 /** Combien la forêt est dense ici (0 à 1). */
 export function woodAt(x: number, d: number): number {
-  return smooth(0.5, 0.66, hills(x, d, 512, d < 0 ? 140 : 100, 3)) * smooth(11, 26, Math.abs(d));
+  return smooth(0.44, 0.58, hills(x, d, 512, d < 0 ? 140 : 100, 3)) * smooth(11, 26, Math.abs(d));
 }
 
 /** Hauteur des montagnes : `x` le long de la vallée (boucle de `FAR_ROUND`), `away` la distance à la vallée. */
@@ -96,7 +96,7 @@ export function peakAt(x: number, away: number, side: number): number {
     cell /= 2;
   }
   const lift = smooth(1050, 2600, away);
-  return -40 + lift * (away * 0.055 + Math.min(2600, 120 + away * 0.3) * Math.pow(out / all, 1.25) * 1.5);
+  return -40 + lift * (away * 0.024 + Math.min(1500, 50 + away * 0.17) * Math.pow(out / all, 1.15) * 1.5);
 }
 
 export interface Thing {
@@ -137,9 +137,9 @@ export function scatter(clear: number, rails: boolean): Record<ThingKind, Thing[
       } else if (pick < 0.07 && far > clear + 6) put('round', at, d, 7.5 * (0.8 + 0.5 * chance(i, 8)), i, 0.2);
       else if (pick < 0.16) put('bush', at, d * (far < 90 ? 1 : 0.4), 1.3 + 1.5 * chance(i, 8), i, 0.15);
     }
-    for (let k = 0; k < 26; k++) {
+    for (let k = 0; k < 84; k++) {
       i++;
-      const d = (chance(i, 1) < 0.5 ? -1 : 1) * (clear + 0.6 + Math.pow(chance(i, 2), 1.7) * 22);
+      const d = (chance(i, 1) < 0.5 ? -1 : 1) * (clear + 0.6 + Math.pow(chance(i, 2), 1.5) * 34);
       const at = x + (chance(i, 3) - 0.5) * 5;
       if (at >= 0 && at < ROUND) put('tuft', at, d, 0.45 + 0.55 * chance(i, 8), i, 0.04);
     }
@@ -155,6 +155,8 @@ export function scatter(clear: number, rails: boolean): Record<ThingKind, Thing[
     const every = ROUND / 5120;
     for (let x = 0.3; x < ROUND; x += every) out.sleeper[Math.floor(x / CHUNK)].push({ x, y: wayHeight(x), z: bendAt(x), size: 1, turn: Math.atan(bendSlope(x)), tint: chance(i++, 6) });
   } else for (let x = 12; x < ROUND; x += 32) for (const side of [-1, 1]) put('post', x, side * (clear + 0.45), 1.05, i++, 0.05);
+  // Mélangés : un téléphone à la peine n'en dessine qu'une partie, prise partout.
+  for (const kind of ['fir', 'round', 'bush', 'tuft'] as const) for (const list of out[kind]) list.sort((a, b) => a.tint - b.tint || a.x - b.x).forEach((t, k) => (t.tint = chance(k, 9)));
   // Un arbre ne pousse pas dans une maison.
   for (const kind of ['fir', 'round', 'bush'] as const) out[kind] = out[kind].map((list, c) => list.filter((t) => out.house[c].every((h) => Math.hypot(h.x - t.x, h.z - t.z) > 11)));
   return out;

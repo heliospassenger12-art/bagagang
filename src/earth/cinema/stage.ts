@@ -20,6 +20,8 @@ import { makeTextures } from './textures';
 /** Vitesse du décor (mètres par seconde) : celle que l'œil trouve juste, pas celle du compteur. */
 const PACES: Record<VehicleKind, number> = { plane: 95, train: 38, coach: 19, car: 17, boat: 8 };
 const FOV = 50 * RAD;
+/** Part de la demi-image laissée en plus au-dessus du véhicule. */
+const SKY_ROOM = 0.2;
 /** En mode calme, l'image se pose après quelques passes puis ne bouge plus. */
 const CALM_FRAMES = 26;
 
@@ -80,7 +82,7 @@ export class Stage {
     this.shadows = new ShadowCanvas(gl, this.level.shadows, 2);
     this.orbit = new Orbit(openingView(scene.vehicle, scene.sun, scene.sunSide), LIMITS[scene.vehicle], calm);
     // On entre au milieu du paysage, jamais au même endroit que le point de départ des calculs.
-    this.way = 640;
+    this.way = 1290;
   }
 
   async load() {
@@ -170,7 +172,7 @@ export class Stage {
     if (this.options.scene.vehicle === 'plane') {
       // Dans la couche, les sommets montent au-dessus de l'avion ; au-dessus, il la survole.
       const deep = 1 - this.above;
-      return { sea: true, slab: [mix(-900, -620, deep), mix(-215, -40, deep), mix(0.62, 1, mood.cover), 0.024 * mood.thick], puff: [1050, 1, mix(270, 380, deep)], reach: 15000, meet, shade: this.ride.size * mood.shadow };
+      return { sea: true, slab: [mix(-1050, -620, deep), mix(-310, -40, deep), mix(0.62, 1, mood.cover), 0.05 * mood.thick], puff: [1050, 1, mix(270, 380, deep)], reach: 15000, meet, shade: this.ride.size * mood.shadow };
     }
     return { sea: false, slab: [1150, 3900, mood.cover, 0.0042 * mood.thick], puff: [5200, 1, 0], reach: 34000, meet: 1e6, shade: 0 };
   }
@@ -220,7 +222,9 @@ export class Stage {
     const floor = this.land?.heightAt(place[0], place[2]) ?? (this.sea ? 0 : -Infinity);
     place[1] = Math.max(place[1], floor + body.size * 0.11);
     const eye = lookAt(place, target);
-    const look = eyeMatrix(eye.view, FOV, wide, Math.max(0.1, away * 0.06), 60000, options.bottom);
+    // Le véhicule un peu sous le milieu : la place est au ciel. La fiche du bas le remonte.
+    const lift = options.bottom - SKY_ROOM;
+    const look = eyeMatrix(eye.view, FOV, wide, Math.max(0.1, away * 0.06), 60000, lift);
 
     ride.setPoses(this.poses(at, spot.yaw));
 
@@ -249,7 +253,7 @@ export class Stage {
     const half = tall * wide;
     const flash = calm ? 0 : mood.storm * this.flash();
     const common: Values = {
-      u_ahead: add(eye.ahead, eye.up, -options.bottom * tall),
+      u_ahead: add(eye.ahead, eye.up, -lift * tall),
       u_side: [eye.right[0] * half, eye.right[1] * half, eye.right[2] * half],
       u_over: [eye.up[0] * tall, eye.up[1] * tall, eye.up[2] * tall],
       u_deep: 0,

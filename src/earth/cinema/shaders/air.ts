@@ -51,13 +51,13 @@ void main() {
     float band = exp(-pow(dot(ray, normalize(vec3(0.42, 0.55, -0.72))) * 3.4, 2.0));
     float dust = texture(u_detail, ray.xz * 0.9 + ray.y * 0.4).a * 0.6 + texture(u_detail, ray.zy * 2.3).a * 0.4;
     sky += vec3(0.30, 0.36, 0.62) * band * smoothstep(0.34, 0.86, dust) * 0.16 * night;
-    sky += vec3(0.86, 0.92, 1.0) * (stars(ray, 120.0, 0.90) + stars(ray.zxy, 210.0, mix(0.93, 0.80, band)) * 0.55) * night;
+    sky += vec3(0.90, 0.94, 1.0) * (stars(ray, 95.0, 0.86) * 1.9 + stars(ray.zxy, 190.0, mix(0.92, 0.78, band)) * 0.9) * night;
   }
   vec4 seen = vec4(withVeil(sky, ray), 1.0);
   float near = acos(clamp(dot(ray, u_sunWay), -1.0, 1.0));
   // Un gros soleil de dessin animé, aplati au ras de l'horizon.
-  float disc = 1.0 - smoothstep(0.024, 0.024 + max(u_pixel * 2.0, 0.004), near);
-  seen.rgb += u_disc * (disc + 0.10 * exp(-near * 16.0)) * clear;
+  float disc = 1.0 - smoothstep(0.021, 0.030, near);
+  seen.rgb += u_disc * (disc + 0.09 * exp(-near * 18.0) + 0.016 * exp(-near * 5.0)) * clear;
   if (u_moon.r + u_moon.b > 0.0) {
     float far = acos(clamp(dot(ray, u_moonWay), -1.0, 1.0));
     float round_ = 1.0 - smoothstep(0.040, 0.040 + max(u_pixel * 1.5, 0.002), far);
@@ -78,9 +78,14 @@ out vec4 color;
 uniform sampler2D u_clouds;
 uniform vec2 u_dot;
 void main() {
-  // Quatre lectures croisées : l'image des nuages est petite, ses pixels ne doivent pas se voir.
-  vec2 e = u_dot * 0.5;
-  color = 0.25 * (texture(u_clouds, v_spot + vec2(e.x, e.y * 0.4)) + texture(u_clouds, v_spot + vec2(-e.x * 0.4, e.y)) + texture(u_clouds, v_spot + vec2(-e.x, -e.y * 0.4)) + texture(u_clouds, v_spot + vec2(e.x * 0.4, -e.y)));
+  // Agrandie en gardant les bords nets : l'image des nuages est petite, ses pixels ne doivent pas se voir.
+  vec2 at = v_spot / u_dot - 0.5, i = floor(at), f = at - i;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
+  vec2 w12 = w1 + w2, a = (i - 0.5) * u_dot, b = (i + 0.5 + w2 / w12) * u_dot, c = (i + 2.5) * u_dot;
+  vec4 all_ = texture(u_clouds, b) * w12.x * w12.y + texture(u_clouds, vec2(a.x, b.y)) * w0.x * w12.y + texture(u_clouds, vec2(c.x, b.y)) * w3.x * w12.y
+    + texture(u_clouds, vec2(b.x, a.y)) * w12.x * w0.y + texture(u_clouds, vec2(b.x, c.y)) * w12.x * w3.y;
+  color = max(all_ / (w12.x * w12.y + (w0.x + w3.x) * w12.y + w12.x * (w0.y + w3.y)), 0.0);
+  color.a = min(color.a, 1.0);
 }`;
 
 /** Le ciel tout autour, rangé dans une image : reflets sur la carrosserie, l'eau et la route mouillée. */

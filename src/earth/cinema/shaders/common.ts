@@ -48,7 +48,7 @@ vec3 skyAt(vec3 ray) {
   // La lueur du couchant monte dans le ciel du côté du soleil, et reste au ras de l'horizon à l'opposé.
   vec3 half_ = mix(u_middle, u_glow, warm * u_air.x * 0.16);
   vec3 sky = mix(edge, half_, smoothstep(0.0, 0.17, rise));
-  sky = mix(sky, u_zenith, smoothstep(0.10, 0.56, rise));
+  sky = mix(sky, u_zenith, smoothstep(0.07, 0.46, rise));
   sky += u_glow * (0.16 * pow(mu, 8.0) + 0.50 * pow(mu, 70.0)) * mix(0.55, 1.0, u_air.x) * clear;
   return mix(sky, edge, u_air.z * 0.92);
 }`;

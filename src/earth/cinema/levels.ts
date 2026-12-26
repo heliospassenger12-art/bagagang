@@ -17,10 +17,10 @@ export interface CinemaLevel {
 }
 
 export const CINEMA_LEVELS: readonly CinemaLevel[] = [
-  { ratio: 2, samples: 4, clouds: 0.36, steps: 72, lightSteps: 5, shadows: 1024, crowd: 1, mirror: true },
-  { ratio: 1.6, samples: 4, clouds: 0.36, steps: 60, lightSteps: 4, shadows: 1024, crowd: 0.8, mirror: true },
-  { ratio: 1.3, samples: 2, clouds: 0.34, steps: 48, lightSteps: 4, shadows: 768, crowd: 0.6, mirror: true },
-  { ratio: 1, samples: 0, clouds: 0.34, steps: 38, lightSteps: 3, shadows: 512, crowd: 0.4, mirror: false },
+  { ratio: 2, samples: 4, clouds: 0.46, steps: 76, lightSteps: 5, shadows: 1024, crowd: 1, mirror: true },
+  { ratio: 1.6, samples: 4, clouds: 0.42, steps: 64, lightSteps: 4, shadows: 1024, crowd: 0.8, mirror: true },
+  { ratio: 1.3, samples: 2, clouds: 0.4, steps: 50, lightSteps: 4, shadows: 768, crowd: 0.6, mirror: true },
+  { ratio: 1, samples: 0, clouds: 0.38, steps: 40, lightSteps: 3, shadows: 512, crowd: 0.4, mirror: false },
 ];
 
 /** Une image plus grande que cela n'apporte rien sur un téléphone, et coûte cher sur un grand écran. */

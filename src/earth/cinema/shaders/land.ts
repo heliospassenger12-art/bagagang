@@ -37,7 +37,7 @@ vec3 lampsAt(vec3 p, vec3 n) {
 }
 vec3 lit(vec3 base, vec3 n, float shade, vec3 p) {
   float facing = dot(n, u_light);
-  return base * (u_lightColor * max(0.0, facing * 0.92 + 0.08) * shade + aroundAt(normalize(n + vec3(0.0, 0.35, 0.0)), 5.6) + lampsAt(p, n));
+  return base * (u_lightColor * max(0.0, (facing + 0.14) / 1.14) * shade + aroundAt(normalize(n + vec3(0.0, 0.35, 0.0)), 5.6) + lampsAt(p, n));
 }
 float five(float x) { x = clamp(x, 0.0, 1.0); return x * x * x * x * x; }
 float sq(float x) { return x * x; }
@@ -108,22 +108,23 @@ void main() {
   float dry = smoothstep(0.40, 0.68, d1.a * 0.7 + d2.a * 0.3);
   vec3 base = mix(u_meadow, u_dry, dry * 0.62);
   // Des champs cousus ensemble, chacun sa couleur et ses sillons.
-  vec2 f = vec2(at.x + at.y * 0.4, at.y - 0.0) / vec2(128.0, 92.0) + (d1.a - 0.5) * 0.35, id = vec2(mod(floor(f.x), 32.0), floor(f.y)), in_ = abs(fract(f) - 0.5);
+  vec2 f = vec2(at.x + at.y * 0.4, at.y - 0.0) / vec2(128.0, 92.0) + (d1.a - 0.5) * 0.10, id = vec2(mod(floor(f.x), 32.0), floor(f.y)), in_ = abs(fract(f) - 0.5);
   float pick = hash(id);
-  float patch_ = smoothstep(0.42, 0.50, pick) * smoothstep(u_clear + 14.0, u_clear + 26.0, side + (d2.a - 0.5) * 16.0) * (1.0 - smoothstep(0.10, 0.24, steep)) * (1.0 - smoothstep(620.0, 900.0, side));
+  float patch_ = smoothstep(0.42, 0.50, pick) * smoothstep(u_clear + 30.0, u_clear + 44.0, side + (d2.a - 0.5) * 16.0) * (1.0 - smoothstep(0.10, 0.24, steep)) * (1.0 - smoothstep(620.0, 900.0, side));
   vec3 crop = pick < 0.62 ? u_field : pick < 0.76 ? mix(u_soil, u_field, 0.25) : pick < 0.90 ? u_meadow * vec3(0.72, 0.92, 0.70) : mix(u_field, u_meadow, 0.6);
   float rows = 0.5 + 0.5 * sin((at.x * 0.94 + at.y * 0.34) * (pick < 0.7 ? 2.6 : 1.6));
   crop *= mix(1.0, 0.80 + 0.28 * rows, exp(-far / 190.0));
-  float hedge = smoothstep(0.482, 0.496, max(in_.x, in_.y));
-  base = mix(base, mix(crop, u_forest * 0.8, hedge), patch_);
+  float hedge = smoothstep(0.462, 0.478, max(in_.x, in_.y));
+  base = mix(base, mix(crop, mix(u_meadow, u_forest, 0.55) * (0.6 + 0.8 * d3.a), hedge * 0.8), patch_);
   float wood = v_more.w * (1.0 - patch_ * 0.4);
   float crowns = d2.a * 0.5 + d3.a * 0.5;
   base = mix(base, u_forest * mix(0.45, 1.25, smoothstep(0.30, 0.70, crowns)), wood * mix(0.55, 0.94, smoothstep(120.0, 420.0, side)));
-  base = mix(base, u_verge, 1.0 - smoothstep(u_clear + 0.2, u_clear + 1.6, side + (d3.a - 0.5) * 1.6));
+  base = mix(base, u_verge, 1.0 - smoothstep(u_clear + 0.4, u_clear + 1.3, side + (d4.a - 0.5) * 0.9));
   base = mix(base, u_soil, smoothstep(0.34, 0.62, steep + (d2.a - 0.5) * 0.3) * 0.7);
   float shore = smoothstep(-1.6, -0.35, v_more.z + (d2.a - 0.5) * 1.2);
   base = mix(base, mix(u_verge, u_dry, 0.3), shore);
-  base *= mix(1.0, 0.70 + 0.62 * d3.a, 0.25 + 0.75 * mid) * mix(1.0, 0.62 + 0.76 * d4.a, near);
+  float blade = texture(u_detail, at.yx * vec2(1.5, 1.0)).a;
+  base *= mix(1.0, 0.82 + 0.36 * d3.a, 0.25 + 0.75 * mid) * mix(1.0, 0.72 + 0.56 * d4.a, near) * mix(1.0, 0.66 + 0.68 * blade, exp(-far / 26.0));
 
   // Des fleurs par taches, seulement de près.
   if (far < 90.0 && patch_ < 0.5 && u_fall.y < 0.5) {
@@ -246,6 +247,10 @@ uniform vec3 u_wood;
 uniform vec3 u_wall;
 uniform vec3 u_roof;
 uniform vec3 u_mark;
+uniform vec3 u_meadow;
+uniform vec3 u_dry;
+/** Les herbes prennent la couleur du pré d'où elles sortent. */
+uniform float u_grass;
 /** Fenêtres allumées. */
 uniform float u_home;
 ${LIGHTS}
@@ -260,6 +265,11 @@ void main() {
   if (leaf > 0.5) {
     base = mix(u_leaf, u_leafLight, clamp(v_tint * 0.75 + (open - 0.6) * 0.7, 0.0, 1.0));
     base = mix(base, u_autumn, smoothstep(0.86, 0.96, v_tint) * 0.8);
+    if (u_grass > 0.5) {
+      vec2 at = v_world.xz;
+      base = mix(u_meadow, u_dry, smoothstep(0.40, 0.68, texture(u_detail, at / 204.8).a * 0.7 + texture(u_detail, at.yx / 40.96 + 0.3).a * 0.3) * 0.62) * (0.55 + 0.75 * open) * (0.85 + 0.35 * v_tint);
+      n = normalize(mix(n, vec3(0.0, 1.0, 0.0), 0.7));
+    }
     // Le feuillage est piqueté : ni lisse, ni plastique.
     float speck = texture(u_detail, v_world.xy * 0.33 + v_world.z * 0.21).a * 0.6 + texture(u_detail, v_world.zy * 0.9 + v_world.x * 0.4).a * 0.5;
     base *= mix(1.0, 0.42 + 1.05 * speck, exp(-far / 160.0));

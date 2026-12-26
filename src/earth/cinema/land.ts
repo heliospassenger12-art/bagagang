@@ -32,7 +32,7 @@ const SEEN: Record<ThingKind, { far: number; fine: number; sway: number }> = {
   fir: { far: 9, fine: 0.55, sway: 0.35 },
   round: { far: 9, fine: 0.55, sway: 0.5 },
   bush: { far: 3, fine: 9, sway: 0.6 },
-  tuft: { far: 0.75, fine: 9, sway: 3 },
+  tuft: { far: 0.35, fine: 9, sway: 3 },
   house: { far: 9, fine: 9, sway: 0 },
   post: { far: 2.2, fine: 9, sway: 0 },
   sleeper: { far: 0.8, fine: 9, sway: 0 },
@@ -68,7 +68,7 @@ export class Land {
 
   constructor(private readonly gl: GL, private readonly textures: Textures, private readonly vehicle: VehicleKind) {
     this.rails = vehicle === 'train';
-    this.back = this.rails ? 0.42 : 0;
+    this.back = this.rails ? 0.12 : 0;
     this.lane = this.rails ? 2.6 : LANES[vehicle === 'coach' ? 'coach' : 'car'];
     this.ground = new Pass(gl, GROUND_VERTEX, GROUND_FRAGMENT);
     this.peaks = new Pass(gl, PEAK_VERTEX, PEAK_FRAGMENT);
@@ -373,7 +373,7 @@ export class Land {
       u_passing: [shot.time * 11 % 1900, shot.time * 5 % 1900, 0.72 * cloudy],
       u_fall: [mood.fall[0], mood.snowy],
       u_snowColor: lin(cinemaColors.land.snow),
-      u_snowLine: 640,
+      u_snowLine: 520,
       u_time: shot.time,
       u_look: shot.look,
     };
@@ -399,9 +399,10 @@ export class Land {
     for (const [kind, { shapes, buffer, parts }] of this.crowds) {
       const { far: reach, fine, sway } = SEEN[kind];
       if (dark && (kind === 'tuft' || kind === 'sleeper')) continue;
-      pass.set({ u_sway: sway });
+      pass.set({ u_sway: sway, u_grass: kind === 'tuft' ? 1 : 0 });
       for (const { part, move, far } of this.seen(shot.eye, dark ? 0.6 : reach * (0.4 + 0.6 * shot.level.crowd))) {
-        const [from, count] = parts[part];
+        const [from, all] = parts[part];
+        const count = kind === 'sleeper' || kind === 'house' || kind === 'post' ? all : Math.ceil(all * (0.35 + 0.65 * shot.level.crowd));
         if (count === 0 || (!dark && this.hidden(shot.eye, move + (part + 0.5) * CHUNK, CHUNK / 2, 360))) continue;
         const { shape, count: faces } = shapes[far < fine && !dark ? 0 : 1];
         pass.set({ u_move: move });

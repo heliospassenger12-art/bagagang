@@ -2,6 +2,11 @@
 import { HASH, HEAD, SKY } from './common';
 
 const SHAPE = `
+#ifdef SEA
+#define EDGE 7.0
+#else
+#define EDGE 4.0
+#endif
 uniform sampler3D u_noise;
 /** Où en est le nuage qui défile (mètres). */
 uniform vec3 u_drift;
@@ -11,6 +16,7 @@ uniform vec4 u_slab;
 uniform vec3 u_puff;
 vec4 noise(vec3 p) { return textureLod(u_noise, p, 0.0); }
 
+uniform vec3 u_eye;
 /** Creux entre deux bulles (0) ou sommet d'une bulle (1), au dernier endroit regardé. */
 float g_crest = 1.0;
 
@@ -21,11 +27,14 @@ float bodyAt(vec3 p, bool fine) {
   float wide = noise(vec3(q.xz / 6900.0, 0.31)).r;
   float mid = noise(vec3(q.zx / 2300.0, 0.73)).r;
   float land = wide * 0.6 + mid * 0.4;
-  // Quelques tours dépassent de la mer, là où les bosses s'additionnent.
-  float tower = smoothstep(0.53, 0.74, land);
-  float top = mix(u_slab.x, u_slab.y, clamp(0.72 + (land - 0.5) * 1.6 + (u_slab.z - 0.7) * 0.6, 0.0, 1.0)) + tower * tower * u_puff.z;
-  float s = (top - p.y) / 165.0;
-  if (s < -2.2 || s > 2.6) return s;
+  // Vers l'horizon, la mer s'aplatit : une ligne nette au loin, de gros nuages tout près.
+  float calm = smoothstep(2600.0, 11000.0, distance(p.xz, u_eye.xz));
+  float tower = smoothstep(0.50, 0.72, land) * (1.0 - calm * 0.8);
+  float top = mix(u_slab.x, u_slab.y, clamp(0.66 + (land - 0.5) * mix(2.1, 0.5, calm) + (u_slab.z - 0.7) * 0.6, 0.0, 1.0)) + tower * tower * u_puff.z;
+  // Des masses rondes, séparées par de vrais creux.
+  float mass = noise(vec3(q.x / 3300.0, q.y / 5200.0 + 0.2, q.z / 3300.0)).g;
+  float s = (top - p.y) / 165.0 + (mass - 0.60) * mix(6.0, 1.6, calm);
+  if (s < -2.2 || s > 2.6) { g_crest = 0.6; return s; }
 #else
   float wide = noise(vec3(q.xz / 21000.0, 0.31)).r;
   float cells = noise(vec3(q.xz / 9000.0, 0.62)).g;
@@ -41,15 +50,15 @@ float bodyAt(vec3 p, bool fine) {
   float big = noise(q / r).g;
   s += (big - 0.60) * 3.6 * u_puff.y;
   float small = noise(q.zxy / (r * 0.29) + 0.37).g;
-  s += (small - 0.58) * 1.5 * u_puff.y;
+  s += (small - 0.58) * 2.1 * u_puff.y;
   g_crest = big * 0.55 + small * 0.45;
   if (fine) {
-    s += (noise(q.yzx / (r * 0.095)).b - 0.55) * 0.70 * u_puff.y;
-    s += (noise(q.zxy / (r * 0.036)).b - 0.55) * 0.26 * u_puff.y;
+    s += (noise(q.yzx / (r * 0.095)).b - 0.55) * 0.72 * u_puff.y;
+    s += (noise(q.zxy / (r * 0.036)).b - 0.55) * 0.24 * u_puff.y;
   }
   return s;
 }
-float thickAt(vec3 p, bool fine) { return clamp(bodyAt(p, fine) * 3.0, 0.0, 1.0); }`;
+float thickAt(vec3 p, bool fine) { return clamp(bodyAt(p, fine) * EDGE, 0.0, 1.0); }`;
 
 const LIGHT = `
 /** Vers la lumière (soleil ou lune), et sa couleur. */
@@ -65,20 +74,17 @@ float lobe(float mu, float g) { float k = 1.0 + g * g - 2.0 * g * mu; return (1.
 
 vec3 litAt(vec3 p, float mu) {
   float crest = smoothstep(0.44, 0.74, g_crest);
-  float path = 0.0, step_ = u_puff.x * 0.014, along = 0.0;
+  float path = 0.0, step_ = u_puff.x * 0.011, along = 0.0;
   for (int i = 0; i < LIGHT_STEPS; i++) {
     along += step_;
     path += thickAt(p + u_light * along, i < 2) * step_;
     step_ *= 1.9;
   }
   float deep = path * u_slab.w;
-  // Trois rebonds : la lumière ne s'arrête pas net au bord d'un nuage.
-  float sun = 0.0, a = 1.0, b = 1.0, c = 1.0;
-  for (int i = 0; i < 3; i++) {
-    sun += a * exp(-deep * b) * mix(lobe(mu, 0.46 * c), lobe(mu, -0.20 * c), 0.45);
-    a *= 0.52; b *= 0.28; c *= 0.5;
-  }
+  // Un liseré d'or au bord, là où la lumière traverse ; puis deux rebonds, de plus en plus doux.
+  float sun = exp(-deep) * mix(0.80, min(lobe(mu, 0.56), 3.0), exp(-deep * 1.1)) + 0.27 * exp(-deep * 0.34) + 0.09 * exp(-deep * 0.10);
 #ifdef SEA
+  sun *= mix(1.12, 1.75, smoothstep(0.12, 0.45, u_light.y));
   float high = clamp((p.y - u_slab.x) / (u_slab.y - u_slab.x + u_puff.z * 0.5), 0.0, 1.0);
   if (u_plane > 0.0) {
     float back = dot(p, u_light);
@@ -89,8 +95,8 @@ vec3 litAt(vec3 p, float mu) {
   float high = clamp((p.y - u_slab.x) / (u_slab.y - u_slab.x) * 1.5 + 0.12, 0.0, 1.0);
 #endif
   // Les bords fins laissent passer la lumière, le cœur est plus dense.
-  vec3 ambient = mix(u_deepColor, u_highColor, high * high * (3.0 - 2.0 * high)) * (0.50 + 0.50 * exp(-deep * 0.35)) * mix(0.62, 1.12, crest);
-  return u_lightColor * sun * 0.50 + ambient + vec3(0.72, 0.78, 1.0) * u_flash * exp(-length(p.xz - vec2(900.0, 500.0)) / 1500.0);
+  vec3 ambient = mix(u_deepColor, u_highColor, high * high * (3.0 - 2.0 * high)) * (0.52 + 0.48 * exp(-deep * 0.35)) * mix(0.50, 1.14, crest);
+  return u_lightColor * sun * 0.60 + ambient + vec3(0.72, 0.78, 1.0) * u_flash * exp(-length(p.xz - vec2(900.0, 500.0)) / 1500.0);
 }`;
 
 export const cloudsFragment = (sea: boolean, steps: number, lightSteps: number) => `${HEAD}
@@ -101,7 +107,6 @@ in vec3 v_ray;
 layout(location = 0) out vec4 far_;
 layout(location = 1) out vec4 near_;
 layout(location = 2) out vec4 away_;
-uniform vec3 u_eye;
 uniform float u_frame;
 /** Distance du véhicule : ce qui est devant lui est gardé à part. */
 uniform float u_meet;
@@ -122,7 +127,7 @@ void main() {
   vec3 light = vec3(0.0);
   float clear = 1.0, mean = 0.0, weight = 0.0;
 #ifdef SEA
-  float base = u_puff.x * 0.010, grow = 0.034;
+  float base = u_puff.x * 0.012, grow = 0.028;
 #else
   float base = max((to - from) / float(STEPS), 60.0), grow = 0.0;
 #endif
@@ -136,9 +141,9 @@ void main() {
     float s = bodyAt(p, true);
     d = base + t * grow;
     if (s > 0.0) {
-      float thick = clamp(s * 3.0, 0.0, 1.0) * u_slab.w;
+      float thick = clamp(s * EDGE, 0.0, 1.0) * u_slab.w;
       // L'air du lointain prend la couleur du ciel.
-      vec3 seen = mix(litAt(p, mu), skyAt(normalize(vec3(ray.x, 0.03, ray.z))), 1.0 - exp(-pow(t / u_reach * 1.9, 1.6)));
+      vec3 seen = mix(litAt(p, mu), skyAt(normalize(vec3(ray.x, 0.03, ray.z))), 1.0 - exp(-pow(t / u_reach * 1.65, 1.8)));
       float pass_ = exp(-thick * d);
       light += clear * seen * (1.0 - pass_);
       mean += t * clear * (1.0 - pass_); weight += clear * (1.0 - pass_);
