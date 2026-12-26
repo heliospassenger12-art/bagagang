@@ -33,7 +33,7 @@ export class Lens {
   }
 
   /** `out` : la toile de l'écran. */
-  finish(shot: Shot, image: Picture, out: { width: number; height: number }, shown: number) {
+  finish(shot: Shot, image: Picture, out: { width: number; height: number }) {
     const { gl, chain, beams } = this;
     if (!beams) return;
     const { mood, common, look, eye } = shot;
@@ -91,7 +91,6 @@ export class Lens {
       u_drops: Math.min(1, mood.fall[0] * 1.1),
       u_time: shot.time,
       u_frame: shot.frame % 512,
-      u_shown: shown,
       u_dot: [1 / shot.width, 1 / shot.height],
     });
     draw();

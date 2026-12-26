@@ -33,10 +33,14 @@ export function sizeOf(width: number, height: number, density: number, { ratio }
   return { width: Math.max(16, Math.round(width * k)), height: Math.max(16, Math.round(height * k)) };
 }
 
-const SLOW_MS = 34;
-const SAMPLE = 40;
+/** Au-delà, une image sur deux manque : on s'allège tout de suite. Tout en bas, on accepte 30 images par seconde. */
+const SLOW_MS = [24, 24, 36] as const;
+const SAMPLE = 24;
 /** Les premières images préparent les programmes : elles ne disent rien du téléphone. */
 const SKIP = 12;
+
+/** Un téléphone commence un cran sous le mieux : il vaut mieux être fluide d'emblée que descendre sous les yeux. */
+export const firstLevel = (touch: boolean) => (touch ? 1 : 0);
 
 export class CinemaGovernor {
   private last = 0;
@@ -62,9 +66,9 @@ export class CinemaGovernor {
     if (this.times.length < SAMPLE) return false;
     const typical = [...this.times].sort((a, b) => a - b)[Math.floor(SAMPLE * 0.6)];
     this.times.length = 0;
-    if (typical <= SLOW_MS || this.level >= CINEMA_LEVELS.length - 1) return false;
+    if (this.level >= CINEMA_LEVELS.length - 1 || typical <= SLOW_MS[this.level]) return false;
     // Beaucoup trop lent : on descend de deux marches d'un coup.
-    this.level = Math.min(CINEMA_LEVELS.length - 1, this.level + (typical > SLOW_MS * 2.2 ? 2 : 1));
+    this.level = Math.min(CINEMA_LEVELS.length - 1, this.level + (typical > 60 ? 2 : 1));
     this.skip = SKIP;
     return true;
   }

@@ -12,29 +12,33 @@ export interface EarthEngine {
 export const EARTH_VERSION = build.sources;
 export const earthFolder = () => siteUrl('earth');
 
-let engine: Promise<EarthEngine> | null = null;
-let works: boolean | null = null;
+/** Un moteur du dossier `public/earth/`, chargé une seule fois ; sans réseau, on pourra réessayer. */
+export function engineLoader<Engine>(file: string, name: string): () => Promise<Engine> {
+  let engine: Promise<Engine> | null = null;
+  return () => {
+    engine ??= new Promise<Engine>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = `${earthFolder()}/${file}?v=${EARTH_VERSION}`;
+      script.onload = () => {
+        const loaded = (window as unknown as Record<string, Engine | undefined>)[name];
+        if (loaded) resolve(loaded);
+        else reject(new Error(`${file}: moteur absent`));
+      };
+      script.onerror = () => {
+        engine = null;
+        script.remove();
+        reject(new Error(`${file}: moteur non chargé`));
+      };
+      document.head.appendChild(script);
+    });
+    return engine;
+  };
+}
 
 /** Charge le moteur de la Terre à la première carte affichée (jamais à l'ouverture de l'app). */
-export function loadEarth(): Promise<EarthEngine> {
-  engine ??= new Promise<EarthEngine>((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = `${earthFolder()}/earth.js?v=${EARTH_VERSION}`;
-    script.onload = () => {
-      const loaded = (window as unknown as { BagaEarth?: EarthEngine }).BagaEarth;
-      if (loaded) resolve(loaded);
-      else reject(new Error('earth: moteur absent'));
-    };
-    script.onerror = () => {
-      // Sans réseau : on pourra réessayer.
-      engine = null;
-      script.remove();
-      reject(new Error('earth: moteur non chargé'));
-    };
-    document.head.appendChild(script);
-  });
-  return engine;
-}
+export const loadEarth = engineLoader<EarthEngine>('earth.js', 'BagaEarth');
+
+let works: boolean | null = null;
 
 /** Ce navigateur sait-il dessiner en 3D ? (vérifié une fois) */
 export function earthWorks(loaded: EarthEngine): boolean {

@@ -1,5 +1,5 @@
 /** Lueurs des feux, traînées, fumée, embruns : de petites images toujours face à nous. */
-import { HASH, HEAD } from './common';
+import { HEAD } from './common';
 
 export const PUFF_VERTEX = `${HEAD}
 layout(location = 0) in vec4 a_place;

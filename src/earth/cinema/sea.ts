@@ -5,7 +5,7 @@ import { Canvas, Pass, Shape, type Depths, type GL } from './gfx';
 import { lin } from './look';
 import { mirror, mix, scale, add, type Vec3 } from './math';
 import type { Puffs } from './puffs';
-import type { Pose, Ride } from './ride';
+import type { Ride } from './ride';
 import { SEA_FRAGMENT, SEA_VERTEX, WAVES } from './shaders/sea';
 import type { Shot, Textures } from './shot';
 

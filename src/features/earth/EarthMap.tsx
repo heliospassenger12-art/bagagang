@@ -6,6 +6,7 @@ import { isCreditLink } from '@/earth/creditLinks';
 import type { EarthCamera, EarthCommand } from '@/earth/protocol';
 import { loadEarthPage } from '@/services/earthPage';
 
+import { EARTH_SITE } from './earthSite';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
@@ -14,10 +15,6 @@ import { readPageNews } from './pageNews';
 import { useEarthLife } from './useEarthLife';
 
 import build from '../../../public/earth/version.json';
-
-/** Les images et les polices de la carte viennent du site ; son code, lui, est dans l'app (`loadEarthPage`). */
-const SITE = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
-const FOLDER = SITE?.startsWith('https://') ? `${SITE}/earth/` : null;
 
 /** La Terre en 3D sur le téléphone : une vue web qui n'ouvre QUE la page rangée dans l'app (jumeau : `EarthMap.web.tsx`). */
 export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function EarthMap(props, ref) {
@@ -45,8 +42,8 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     },
     [order],
   );
-  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }));
-  const unavailable = failed || !FOLDER;
+  const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }), props.resting);
+  const unavailable = failed || !EARTH_SITE;
   const [page, setPage] = useState<string | null>(null);
   useEffect(() => {
     if (page !== null || unavailable) return undefined;
@@ -127,7 +124,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     setTurn((n) => n + 1);
   };
 
-  if (unavailable) return <View style={style}>{fallback}</View>;
+  if (unavailable || !EARTH_SITE) return <View style={style}>{fallback}</View>;
   return (
     <View style={[styles.box, style]} testID={testID} aria-busy={!ready}>
       {ready && !still ? null : <EarthPoster kind={poster} theme={settings.theme ?? 'day'} padding={settings.padding} still={still} />}
@@ -135,7 +132,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
         <WebView<object>
           key={turn}
           ref={web}
-          source={{ html: page, baseUrl: FOLDER }}
+          source={{ html: page, baseUrl: EARTH_SITE }}
           style={[StyleSheet.absoluteFill, styles.clear]}
           onMessage={hear}
           scrollEnabled={false}
@@ -150,7 +147,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
           // Rien d'autre ne s'ouvre ici. Un lien des crédits, et lui seul, s'ouvre dans Safari.
           onShouldStartLoadWithRequest={({ url }) => {
             if (isCreditLink(url)) Linking.openURL(url).catch(() => undefined);
-            return url === FOLDER || url === 'about:blank';
+            return url === EARTH_SITE || url === 'about:blank';
           }}
         />
       ) : null}

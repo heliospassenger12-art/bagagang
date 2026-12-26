@@ -109,7 +109,6 @@ uniform float u_drops;
 uniform float u_time;
 uniform float u_frame;
 /** Apparition : 0 = noir, 1 = tout est là. */
-uniform float u_shown;
 uniform vec2 u_dot;
 ${HASH}
 /** Des gouttes posées, et quelques-unes qui glissent. Rend le décalage, et la netteté de la goutte. */
@@ -183,5 +182,5 @@ void main() {
   // Un grain très fin : sans lui, le ciel aurait des marches.
   float grain = hash(gl_FragCoord.xy + fract(u_frame * 0.618) * 61.0) + hash(gl_FragCoord.yx + fract(u_frame * 0.377) * 97.0) - 1.0;
   c += grain * (1.6 / 255.0 + 0.010 * (1.0 - abs(light * 2.0 - 1.0)));
-  color = vec4(c * u_shown, 1.0);
+  color = vec4(c, 1.0);
 }`;

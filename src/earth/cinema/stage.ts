@@ -57,7 +57,6 @@ export class Stage {
   private time = 0;
   private frame = 0;
   private quiet = 0;
-  private shown = 0;
   /** La plongée : on arrive de plus loin et de plus haut (0 à 1). */
   private arrived = 0;
   private yaw = 0;
@@ -318,8 +317,7 @@ export class Stage {
     const ground = scene.vehicle === 'plane' ? null : this.land ? this.land.wetPlace(shot) : { at: [0, 0.1, 0] as Vec3, along: body.size * 2.4, across: body.size * 2.4 };
     this.fall.draw(shot, flow, ground, this.land?.light(shot, ride) ?? null);
     this.image.close();
-    this.shown = Math.min(1, this.shown + (calm ? 1 : dt * 1.8));
-    this.lens.finish(shot, this.image.picture, this.canvas, smooth(0, 1, this.shown));
+    this.lens.finish(shot, this.image.picture, this.canvas);
     if (!calm && this.governor.frame(now)) this.lighten();
     return true;
   }

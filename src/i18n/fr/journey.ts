@@ -76,6 +76,28 @@ export const journey = {
     failed: 'Impossible d’ouvrir la carte.',
   },
 
+  /** « À bord » : le véhicule en grand, dans un paysage dessiné. */
+  aboard: {
+    open: 'À bord',
+    openA11y: 'À bord : voir le véhicule de près et tourner autour',
+    close: 'Revenir à la carte',
+    view: '{vehicle}, vu de près dans son paysage',
+    hint: 'Glissez pour tourner autour',
+    left: 'Tourner vers la gauche',
+    right: 'Tourner vers la droite',
+    closer: 'Se rapprocher',
+    farther: 'S’éloigner',
+    info: 'Le paysage est dessiné : ce n’est pas celui de la vraie route. L’heure et la lumière sont vraies, la météo aussi quand elle est connue ; sinon le ciel est dégagé.',
+    infoExample: 'Le paysage est dessiné. Dans un vrai trajet, l’heure, la lumière et la météo sont celles de l’endroit où se trouve le véhicule : on ne les choisit pas.',
+    sketch: 'La vue en 3D ne s’ouvre pas ici. Voici le trajet dessiné.',
+    change: '{what} : {now}. Changer',
+    vehicleTitle: 'Véhicule',
+    momentTitle: 'Heure',
+    weatherTitle: 'Temps',
+    moment: { sunrise: 'Lever', day: 'Jour', sunset: 'Coucher', night: 'Nuit' },
+    weather: { clear: 'Clair', clouds: 'Nuages', rain: 'Pluie', snow: 'Neige' },
+  },
+
   map: { all: 'Voir tout le gang', back: 'Recentrer', next: 'Trajet suivant', previous: 'Trajet précédent', open: 'Voir en 3D', flat: 'La Terre en 3D ne s’ouvre pas ici. Voici le trajet dessiné.' },
 
   own: {

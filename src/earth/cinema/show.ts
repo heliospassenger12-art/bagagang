@@ -1,5 +1,6 @@
 /** La vue cinéma dans la page : sa toile, ses gestes, son horloge, et ce qu'elle fait quand l'écran disparaît. */
 import { DEFAULT_CINEMA, type CinemaCommand, type CinemaEvent, type CinemaOptions } from './protocol';
+import { firstLevel } from './levels';
 import { Stage } from './stage';
 
 export interface CinemaSetup {
@@ -157,11 +158,21 @@ export function createCinema(box: HTMLElement, setup: CinemaSetup, tell: (event:
       },
       { passive: false },
     );
+    // Au clavier : les flèches tournent, + et − rapprochent.
+    on.tabIndex = 0;
+    on.addEventListener('keydown', (event) => {
+      const step = ({ ArrowLeft: [-20, 1], ArrowRight: [20, 1], '+': [0, 0.8], '=': [0, 0.8], '-': [0, 1.25] } as const)[event.key as '+'];
+      if (!step) return;
+      event.preventDefault();
+      stage?.orbit.turn(step[0], step[1]);
+      touch();
+      wake();
+    });
     on.addEventListener('contextmenu', (event) => event.preventDefault());
   }
 
   document.addEventListener('visibilitychange', wake);
-  void open(0);
+  void open(firstLevel(window.matchMedia('(pointer: coarse)').matches));
 
   return {
     send(command) {

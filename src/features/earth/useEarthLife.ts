@@ -13,10 +13,11 @@ const PICTURE_MS = 500;
  * Vie d'une carte : ouverte seulement quand son écran est affiché. Une carte 3D prend beaucoup de
  * mémoire ; en quittant l'écran, on garde sa dernière image et on la ferme, puis on la rouvre au
  * même endroit. Une panne de réseau n'est pas définitive : on réessaie quand il revient, et chaque fois que la personne
- * revient à l'écran ou dans l'app.
+ * revient à l'écran ou dans l'app. `resting` : une autre vue la cache (« À bord ») : elle se repose comme si on l'avait quittée.
  */
-export function useEarthLife(askPicture: () => void) {
-  const focused = useIsFocused();
+export function useEarthLife(askPicture: () => void, resting = false) {
+  const looked = useIsFocused();
+  const focused = looked && !resting;
   const offline = useIsOffline();
   const [asleep, setAsleep] = useState(false);
   const [still, setStill] = useState<string | null>(null);

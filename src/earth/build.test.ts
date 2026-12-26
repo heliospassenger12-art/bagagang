@@ -15,7 +15,7 @@ describe('fichiers fabriqués du moteur', () => {
   it('correspondent aux sources : sinon, relancer « npm run earth »', () => {
     const now = execFileSync('node', [join(root, 'scripts/earth/fingerprint.mjs')], { encoding: 'utf8' }).trim();
     expect(JSON.parse(read('public/earth/version.json'))).toEqual({ sources: now });
-    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp', ...['plane', 'train', 'coach', 'car', 'boat'].flatMap((kind) => [`vehicles/${kind}.bin`, `vehicles/${kind}.webp`])]) {
+    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'cinema.js', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp', ...['plane', 'train', 'coach', 'car', 'boat'].flatMap((kind) => [`vehicles/${kind}.bin`, `vehicles/${kind}.webp`])]) {
       expect([name, existsSync(join(root, 'public/earth', name))]).toEqual([name, true]);
     }
   });
@@ -27,6 +27,15 @@ describe('fichiers fabriqués du moteur', () => {
     const hash = createHash('sha256').update(read('public/earth/earth.js')).digest('base64');
     expect(policy.split('; ')).toEqual(expect.arrayContaining(["default-src 'none'", `script-src 'sha256-${hash}'`, 'worker-src blob:', "base-uri 'none'", "form-action 'none'"]));
     expect(page.match(/<script[^>]*>/g)).toEqual(['<script type="text/plain" id="map-worker">', '<script type="text/plain" id="city-worker">', '<script>']);
+  });
+
+  it('la page de la vue « À bord » ne contient que son code et ne parle qu’au site', () => {
+    const page = read('assets/earth/cinema.html');
+    expect(page.includes(read('public/earth/cinema.js'))).toBe(true);
+    const policy = /Content-Security-Policy" content="([^"]+)"/.exec(page)![1];
+    const hash = createHash('sha256').update(read('public/earth/cinema.js')).digest('base64');
+    expect(policy.split('; ')).toEqual(["default-src 'none'", `script-src 'sha256-${hash}'`, "style-src 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "base-uri 'none'", "form-action 'none'"]);
+    expect(page.match(/<script[^>]*>/g)).toEqual(['<script>']);
   });
 
   it('la carte sait dessiner toutes les icônes utilisées dans l’app', () => {

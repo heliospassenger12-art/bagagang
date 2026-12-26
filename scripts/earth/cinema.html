@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- La vue « À bord » de l'app iPhone (vue web). Tout son code est ici, donc dans l'app : du site ne viennent que la police et la forme des véhicules. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%EMPREINTE%'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>BagaGang · À bord</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      #cinema-page { position: fixed; inset: 0; touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <div id="cinema-page"></div>
+    <script>%MOTEUR%</script>
+  </body>
+</html>
