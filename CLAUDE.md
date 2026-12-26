@@ -812,10 +812,13 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   façons de commencer (`src/features/start/StartChoice` : organiser, importer, chercher des idées) et, discret,
   « Découvrir l'app en 1 minute » (`/tutorial`, aussi dans « Mon compte »). Une seule fois (`onboardingDone`). Prénom passé :
   « Moi » (`UNNAMED`), redemandé avant d'inviter ou de rejoindre (`useNameGate`), et jamais envoyé par-dessus le prénom du
-  compte. L'écran des choix est UN mouvement (1,65 s de vol, `flightPath.ts`) : l'avion relie les cartes par son fil et
-  réveille chaque scène (`Scenes.tsx`) ; au toucher, `StartVeil` (posé à la racine) emmène à l'écran suivant. Une seule
-  horloge, transform et opacité seulement, textes immobiles, rien ne bouge au repos, état final direct avec « Réduire les
-  animations ». Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
+  compte. L'écran des choix (27/12, demande du propriétaire) = TROIS POCHETTES à ouvrir, comme des paquets de cartes à
+  collectionner, une par une en grand, sur un manège sans fin (`ring.ts` ; glisser, toucher une voisine, « Ouvrir ») ; dessin
+  de la pochette `Pack.tsx`, images et couleurs `packLook.ts` (illustrations IA, consignes dans `docs/pochettes/`), jamais rien de
+  repris d'une marque de cartes. À l'ouverture, `StartVeil` (posé à la racine) : l'avion en papier découpe la pochette, son
+  contenu jaillit, trois cercles emmènent à l'écran suivant (2 s, une seule horloge). Transform et opacité seulement ; avec
+  « Réduire les animations », rien ne tourne tout seul et l'on passe directement. Sur le site, le toucher qui suit un glissement est ignoré
+  (`dragged`). Titres qui arrivent mot à mot : `KineticTitle` (`@/ui`), pour les moments de marque. Accueil : « Nouveau voyage » (`HomeHero` ; la destination n'est demandée qu'une fois, sur l'écran suivant),
   mes voyages (`TripList` ; par dates, du plus proche au plus lointain ; appui long comme sur l'iPhone : les cartes tremblent, on les glisse,
   on les épingle en haut, « − » supprime pour le créateur seul après « Êtes-vous sûr ? » ; ordre et épingles sur ce téléphone seulement :
   `session.tripOrder`, `pinnedTripIds`, règles dans `tripOrder.ts`), deux tuiles (importer, « Où partir ? » : `StartTiles`), puis des lignes (rejoindre, exemple avant le premier

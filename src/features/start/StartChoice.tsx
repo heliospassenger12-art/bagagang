@@ -1,40 +1,35 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type ViewInstance } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useIsFocused } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, useWindowDimensions, View, type ViewInstance } from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import Animated, { cancelAnimation, Easing, useAnimatedReaction, useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
+import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { t } from '@/i18n';
-import { BrandTitle, PressableScale, Text, useSafeInsets, useTheme, Wordmark } from '@/ui';
+import { haptics } from '@/services/haptics';
+import { KineticTitle, PressableScale, Text, useSafeInsets, useTheme } from '@/ui';
 import { brand } from '@/ui/brand';
 
-import { flightEase, flightThread, planFlight, timeAt, type Flight, type Point } from './flightPath';
 import { FlyingPlane } from './FlyingPlane';
-import { Scene, SCENE, SCENE_MS } from './Scenes';
+import { Pack, PACK_RATIO } from './Pack';
+import { PACKS } from './packLook';
+import { Rays } from './Rays';
+import { frontOf, nearest, poseAt, ringOffset, settle } from './ring';
 import { START_WAYS, type StartWay } from './startPaths';
 import { openStartVeil } from './veilStore';
 
 /**
- * Première ouverture, après le prénom : trois grandes cartes pour commencer, et le tutoriel, discret, dessous.
+ * Première ouverture, après le prénom : trois pochettes à ouvrir, en grand, qui tournent sur un manège sans fin. On
+ * glisse, ou on touche une voisine ; toucher la pochette de devant (ou « Ouvrir ») la déchire (`StartVeil`).
  *
- * Un seul mouvement : l'avion en papier quitte le titre et relie les cartes par son fil pointillé, comme un itinéraire.
- * Chaque scène se réveille à son passage, puis il se pose à côté du tutoriel. Les textes ne bougent jamais et tout se
- * touche dès la première image.
- *
- *   Élément            Rôle      Début               Durée     Lien
- *   Avion              principal 0                   1,65 s    mène tout le reste
- *   Fil pointillé      soutien   0                   1,65 s    se découvre à la position de l'avion
- *   Valise, billets,   soutien   passage de l'avion  0,76 s    chacune son geste (`Scenes`), en chevauchement
- *   globe
- *   Avion posé         principal fin du vol          —         à côté du lien du tutoriel, puis plus rien ne bouge
- *   Cartes, textes     fixes     —                   —         on les lit
+ * Deux valeurs mènent tout : `position` (où en est le manège, 0 = première pochette) et `time` (les secondes, pour ce qui
+ * vit au repos : rayons, reflet, avion). Transform et opacité seulement. « Réduire les animations » : rien ne tourne
+ * tout seul, et la pochette s'ouvre directement.
  */
-const FLIGHT_MS = 1650;
-const CARD_HEIGHT = 132;
-const PLANE = 30;
-const TUTORIAL_GAP = 8;
-/** L'avion part du bout du titre, au-dessus des cartes. */
-const TAKEOFF_Y = -78;
-const PARKED_ANGLE = -24;
+const COUNT = START_WAYS.length;
+const SPRING = { damping: 19, stiffness: 170, mass: 0.9 } as const;
 
 export interface StartChoiceProps {
   /** Prénom, s'il a été donné. */
@@ -46,262 +41,293 @@ export interface StartChoiceProps {
 }
 
 export function StartChoice({ name, onChoose, onTutorial, onLater }: StartChoiceProps) {
-  const { colors, spacing } = useTheme();
+  const { spacing, radius } = useTheme();
   const insets = useSafeInsets();
   const reduced = useReducedMotion();
-  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
-  // Petit écran : cartes plus serrées, le lien du tutoriel reste visible sans défiler.
-  const gap = windowHeight < 760 ? 14 : 26;
-  const width = windowWidth - spacing.lg * 2;
-  const edge = Math.min(gap, spacing.lg);
-  // Les cartes grandissent avec la taille du texte : le trajet se recalcule sur leurs vraies hauteurs.
-  const [heights, setHeights] = useState<readonly number[]>([CARD_HEIGHT, CARD_HEIGHT, CARD_HEIGHT]);
-  const [park, setPark] = useState<Point | null>(null);
+  const focused = useIsFocused();
+  const { width } = useWindowDimensions();
+  const [stage, setStage] = useState(0);
+  const [front, setFront] = useState(0);
 
-  const { flight, tops, wakes } = useMemo(() => {
-    const rows = heights.map((_, index) => heights.slice(0, index).reduce((sum, height) => sum + height + gap, 0));
-    const left = SCENE.width / 2;
-    const right = width - left;
-    const middle = (index: number) => (rows[index] as number) + (heights[index] as number) / 2;
-    const gutter = (index: number) => (rows[index] as number) + (heights[index] as number) + gap / 2;
-    const bottom = rows[2] as number;
-    const plan = planFlight([
-      { x: width - 12, y: TAKEOFF_Y },
-      { x: width * 0.62, y: -26 },
-      { x: left, y: middle(0) },
-      { x: width * 0.4, y: gutter(0) },
-      { x: width * 0.62, y: gutter(0) },
-      { x: right, y: middle(1) },
-      { x: width * 0.6, y: gutter(1) },
-      { x: width * 0.38, y: gutter(1) },
-      { x: left, y: middle(2) },
-      { x: left + 26, y: bottom + (heights[2] as number) + 6 },
-      park ?? { x: left, y: bottom + (heights[2] as number) + 38 },
-    ]);
-    return { flight: plan, tops: rows, wakes: [2, 5, 8].map((stop) => timeAt((plan.stops[stop] as number) - 0.02) * FLIGHT_MS) };
-  }, [gap, heights, park, width]);
-
-  const end = Math.max(FLIGHT_MS, (wakes[2] as number) + SCENE_MS);
-  // Une seule horloge pour tout l'écran : rien ne peut se désynchroniser.
-  const clock = useSharedValue(reduced ? 10_000 : 0);
-  const started = useRef(false);
-  const measured = park !== null;
+  // Il arrive en tournant : on voit d'emblée qu'il y a trois pochettes et qu'elles défilent.
+  const position = useSharedValue(reduced ? 0 : -2.4);
+  const from = useSharedValue(0);
+  const time = useSharedValue(0);
+  const settled = useSharedValue(reduced);
+  const ready = stage > 0;
   useEffect(() => {
-    if (!measured || started.current || reduced) return;
-    started.current = true;
-    clock.set(withTiming(end, { duration: end, easing: Easing.linear }));
-  }, [clock, end, measured, reduced]);
+    if (reduced || !ready) return;
+    position.set(
+      withDelay(120, withTiming(0, { duration: 1250, easing: Easing.bezier(0.16, 1, 0.3, 1) }, () => {
+        settled.set(true);
+      })),
+    );
+  }, [position, ready, reduced, settled]);
+  useEffect(() => {
+    if (reduced || !focused) return;
+    const start = time.get();
+    time.set(withTiming(start + 3600, { duration: 3_600_000, easing: Easing.linear }));
+    return () => cancelAnimation(time);
+  }, [focused, reduced, time]);
 
-  const arts = useRef<(ViewInstance | null)[]>([]);
+  const seen = (index: number, byHand: boolean) => {
+    setFront(index);
+    if (byHand) haptics.selection();
+  };
+  useAnimatedReaction(
+    () => frontOf(position.get(), COUNT),
+    (now, before) => {
+      if (before !== null && now !== before) scheduleOnRN(seen, now, settled.get());
+    },
+  );
+
+  const packWidth = Math.max(120, Math.min(width * 0.7, (stage - 36) / PACK_RATIO, 340));
+  const reach = Math.min(width * 0.5 + packWidth * 0.14, packWidth * 1.02);
+  // Sur le site, le doigt qui se lève après avoir glissé « touche » aussi la pochette : on ne l'écoute pas.
+  const dragged = useRef(false);
+  const pan = usePanGesture({
+    disableReanimated: true,
+    activeOffsetX: [-8, 8],
+    failOffsetY: [-24, 24],
+    onActivate: () => {
+      dragged.current = true;
+      cancelAnimation(position);
+      settled.set(true);
+      from.set(position.get());
+    },
+    onUpdate: (event) => {
+      position.set(from.get() - event.translationX / reach);
+    },
+    onDeactivate: (event) => {
+      setTimeout(() => {
+        dragged.current = false;
+      }, 120);
+      const speed = -event.velocityX / reach;
+      position.set(withSpring(settle(from.get(), position.get(), speed), { ...SPRING, velocity: speed }));
+    },
+  });
+
+  const slot = useRef<ViewInstance>(null);
   const chosen = useRef(false);
-  const choose = (way: StartWay, index: number) => {
+  const open = (way: StartWay) => {
     if (chosen.current) return;
     chosen.current = true;
-    const art = arts.current[index];
-    if (reduced || !art) {
+    haptics.light();
+    if (reduced || !slot.current) {
       onChoose(way);
       return;
     }
-    art.measureInWindow((x, y, w, h) => openStartVeil({ way, from: { x, y, width: w, height: h }, onCovered: () => onChoose(way) }));
+    slot.current.measureInWindow((x, y, w, h) => openStartVeil({ way, from: { x, y, width: w, height: h }, onCovered: () => onChoose(way) }));
+  };
+  const touch = (index: number) => {
+    if (dragged.current) return;
+    if (index === front) open(START_WAYS[index] as StartWay);
+    else position.set(withSpring(nearest(index, position.get(), COUNT), SPRING));
   };
 
-  const thread = flightThread(flight);
+  const way = START_WAYS[front] as StartWay;
+  const look = PACKS[way];
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
-      contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, spacing.md) }}
-      showsVerticalScrollIndicator={false}
-      testID="onboarding-choice">
-      <View style={[styles.hero, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.xl, paddingBottom: spacing.lg }]}>
-        <View style={styles.above} />
+    <View style={styles.screen} testID="onboarding-choice">
+      {START_WAYS.map((key, index) => (
+        <Sky key={key} way={key} index={index} position={position} />
+      ))}
+      <Halo position={position} time={time} size={Math.max(width * 1.9, 640)} top={insets.top + 110 + stage / 2} />
+
+      <View style={{ paddingTop: insets.top + spacing.xs, paddingHorizontal: spacing.xl }}>
         <View style={styles.bar}>
-          <Wordmark size={24} onDark />
+          <Text variant="callout" weight="medium" style={{ color: look.ink }}>
+            {name ? t('onboarding.welcomeName', { name }) : t('onboarding.welcome')}
+          </Text>
           <PressableScale onPress={onLater} accessibilityRole="button" style={styles.later} testID="onboarding-later">
-            <Text variant="callout" weight="semibold" style={{ color: brand.colors.sable }}>
+            <Text variant="callout" weight="semibold" style={{ color: look.ink }}>
               {t('onboarding.later')}
             </Text>
           </PressableScale>
         </View>
-        <Text variant="callout" weight="medium" style={{ color: brand.colors.sable, marginTop: spacing.xs }}>
-          {name ? t('onboarding.welcomeName', { name }) : t('onboarding.welcome')}
-        </Text>
-        <BrandTitle size={28} color={brand.colors.sable} style={styles.title}>
+        <KineticTitle size={27} color={look.ink} align="center" delay={250}>
           {t('onboarding.choiceTitle')}
-        </BrandTitle>
+        </KineticTitle>
       </View>
-      <View style={{ marginHorizontal: spacing.lg, marginTop: edge }}>
-        {/* Le fil, sous les cartes : visible dans le bandeau et entre elles, jamais sur un texte. */}
-        <Thread path={thread} flight={flight} clock={clock} width={width} top={-edge - 76} height={76} way="left" color={brand.colors.sable} />
-        <Thread path={thread} flight={flight} clock={clock} width={width} top={(tops[1] as number) - gap} height={gap} way="right" after={wakes[0] as number} color={colors.primary} />
-        <Thread path={thread} flight={flight} clock={clock} width={width} top={(tops[2] as number) - gap} height={gap} way="left" after={wakes[1] as number} color={colors.primary} />
-        <View style={{ gap }}>
-          {START_WAYS.map((way, index) => (
-            <WayCard
-              key={way}
-              way={way}
-              clock={clock}
-              wake={wakes[index] as number}
-              flipped={index === 1}
-              onPress={() => choose(way, index)}
-              artRef={(view) => {
-                arts.current[index] = view;
-              }}
-              onHeight={(height) => setHeights((now) => (Math.abs((now[index] as number) - height) < 1 ? now : now.map((old, i) => (i === index ? height : old))))}
-            />
+
+      <GestureDetector gesture={pan}>
+        <View style={styles.stage} onLayout={({ nativeEvent }) => setStage(nativeEvent.layout.height)}>
+          {ready ? (
+            <>
+              <View ref={slot} collapsable={false} pointerEvents="none" style={{ width: packWidth, height: packWidth * PACK_RATIO }} />
+              {START_WAYS.map((key, index) => (
+                <Turning key={key} index={index} position={position} time={time} width={packWidth} reach={reach} left={(width - packWidth) / 2} top={(stage - packWidth * PACK_RATIO) / 2}>
+                  {(offset) => (
+                    <Pressable
+                      onPress={() => touch(index)}
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        index === front
+                          ? t('onboarding.packA11y', { title: t(`onboarding.ways.${key}.title`), hint: t(`onboarding.ways.${key}.hint`), page: index + 1, total: COUNT })
+                          : t('onboarding.showPackA11y', { title: t(`onboarding.ways.${key}.title`) })
+                      }
+                      testID={`onboarding-${key}`}>
+                      <Pack way={key} width={packWidth} offset={offset} time={time} />
+                    </Pressable>
+                  )}
+                </Turning>
+              ))}
+              {reduced ? null : <Orbit time={time} width={packWidth} center={{ x: width / 2, y: stage / 2 }} />}
+            </>
+          ) : null}
+        </View>
+      </GestureDetector>
+
+      <View style={{ paddingHorizontal: spacing.xl, paddingBottom: Math.max(insets.bottom, spacing.sm) }}>
+        <View style={styles.words} accessibilityLiveRegion="polite">
+          <KineticTitle key={way} size={29} color={look.ink} align="center">
+            {t(`onboarding.ways.${way}.title`)}
+          </KineticTitle>
+          <Text variant="callout" align="center" style={{ color: look.ink, marginTop: spacing.xs }}>
+            {t(`onboarding.ways.${way}.hint`)}
+          </Text>
+        </View>
+        <View style={styles.dots}>
+          {START_WAYS.map((key, index) => (
+            <Dot key={key} index={index} position={position} color={look.ink} />
           ))}
         </View>
-        <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.tutorial} testID="onboarding-tutorial">
-          <View
-            style={styles.tutorialRow}
-            onLayout={({ nativeEvent: { layout } }) => {
-              const spot = { x: layout.x + PLANE / 2, y: (tops[2] as number) + (heights[2] as number) + TUTORIAL_GAP + layout.y + layout.height / 2 };
-              setPark((now) => (now && Math.abs(now.x - spot.x) < 1 && Math.abs(now.y - spot.y) < 1 ? now : spot));
-            }}>
-            <View style={{ width: PLANE + 8 }} />
-            <Text variant="callout" weight="semibold" tone="primary">
-              {t('onboarding.tutorial')}
-            </Text>
-          </View>
+        <PressableScale
+          onPress={() => open(way)}
+          accessibilityRole="button"
+          accessibilityLabel={`${t('onboarding.open')} : ${t(`onboarding.ways.${way}.title`)}`}
+          style={[styles.button, { backgroundColor: look.button.back, borderRadius: radius.pill }]}
+          testID="onboarding-open">
+          <Text variant="headline" style={{ color: look.button.ink }}>
+            {t('onboarding.open')}
+          </Text>
         </PressableScale>
-        <Plane flight={flight} clock={clock} />
+        <PressableScale onPress={onTutorial} accessibilityRole="button" style={styles.tutorial} testID="onboarding-tutorial">
+          <Text variant="footnote" weight="semibold" style={{ color: look.ink }}>
+            {t('onboarding.tutorial')}
+          </Text>
+        </PressableScale>
       </View>
-    </ScrollView>
-  );
-}
-
-function WayCard({ way, clock, wake, flipped, onPress, artRef, onHeight }: {
-  way: StartWay;
-  clock: SharedValue<number>;
-  wake: number;
-  /** Une carte sur deux a son image à droite : le fil passe de l'une à l'autre. */
-  flipped: boolean;
-  onPress: () => void;
-  artRef: (view: ViewInstance | null) => void;
-  onHeight: (height: number) => void;
-}) {
-  const { colors, spacing, radius, shadow } = useTheme();
-  const local = useDerivedValue(() => clock.get() - wake);
-  return (
-    <PressableScale
-      onPress={onPress}
-      onLayout={({ nativeEvent }) => onHeight(nativeEvent.layout.height)}
-      haptic="light"
-      accessibilityRole="button"
-      accessibilityLabel={`${t(`onboarding.ways.${way}.title`)}. ${t(`onboarding.ways.${way}.hint`)}`}
-      style={[styles.card, shadow.md, { flexDirection: flipped ? 'row-reverse' : 'row', borderRadius: radius.xl, backgroundColor: colors.surface }]}
-      testID={`onboarding-${way}`}>
-      <View
-        ref={artRef}
-        collapsable={false}
-        style={[
-          styles.art,
-          { backgroundColor: way === 'organize' ? brand.colors.creme : way === 'import' ? brand.colors.lagon : brand.colors.nuit },
-          flipped ? { borderTopRightRadius: radius.xl, borderBottomRightRadius: radius.xl } : { borderTopLeftRadius: radius.xl, borderBottomLeftRadius: radius.xl },
-        ]}>
-        <Scene way={way} clock={local} />
-      </View>
-      <View style={[styles.text, { padding: spacing.lg, gap: spacing.xs }]}>
-        <Text variant="headline">{t(`onboarding.ways.${way}.title`)}</Text>
-        <Text variant="footnote" tone="secondary">
-          {t(`onboarding.ways.${way}.hint`)}
-        </Text>
-      </View>
-    </PressableScale>
-  );
-}
-
-/** Où en est l'avion à cet instant : rang (à virgule) dans les points du trajet. */
-function rankAt(clock: number, last: number) {
-  'worklet';
-  return flightEase(clock / FLIGHT_MS) * last;
-}
-
-function lerpAt(values: readonly number[], rank: number) {
-  'worklet';
-  const low = Math.floor(rank);
-  const high = Math.min(values.length - 1, low + 1);
-  const a = values[low] as number;
-  return a + ((values[high] as number) - a) * (rank - low);
-}
-
-/**
- * Un tronçon du fil. Il est dessiné en entier et se découvre au rythme de l'avion : un cache glisse d'un côté, le dessin
- * de l'autre (deux déplacements, rien à redessiner).
- */
-function Thread({ path, flight, clock, width, top, height, way, after = 0, color }: {
-  path: string;
-  flight: Flight;
-  clock: SharedValue<number>;
-  width: number;
-  top: number;
-  height: number;
-  way: 'left' | 'right';
-  after?: number;
-  color: string;
-}) {
-  const { xs } = flight;
-  const hidden = useDerivedValue(() => {
-    const now = clock.get();
-    if (now <= after) return 1;
-    if (now >= FLIGHT_MS) return 0;
-    const x = lerpAt(xs, rankAt(now, xs.length - 1)) / width;
-    // Une fois l'avion reparti dans l'autre sens, le tronçon reste découvert.
-    const done = now > after + 560 ? 1 : way === 'right' ? x : 1 - x;
-    return 1 - Math.min(1, Math.max(0, done));
-  });
-  const side = way === 'right' ? -1 : 1;
-  const mask = useAnimatedStyle(() => ({ transform: [{ translateX: side * hidden.get() * width }] }));
-  const inner = useAnimatedStyle(() => ({ transform: [{ translateX: -side * hidden.get() * width }] }));
-  return (
-    <View style={{ position: 'absolute', left: 0, top, width, height, overflow: 'hidden' }} pointerEvents="none">
-      <Animated.View style={[styles.mask, mask]}>
-        <Animated.View style={inner}>
-          <Svg width={width} height={height} viewBox={`0 ${top} ${width} ${height}`} accessible={false}>
-            <Path d={path} stroke={color} strokeOpacity={0.75} strokeWidth={2.4} strokeDasharray="5 6" strokeLinecap="round" fill="none" />
-          </Svg>
-        </Animated.View>
-      </Animated.View>
     </View>
   );
 }
 
-function Plane({ flight, clock }: { flight: Flight; clock: SharedValue<number> }) {
-  const { xs, ys, headings } = flight;
+/** Le ciel d'une pochette. Deux ciels voisins se fondent sans jamais laisser voir le fond. */
+function Sky({ way, index, position }: { way: StartWay; index: number; position: SharedValue<number> }) {
+  const style = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, (1 - Math.abs(ringOffset(index, position.get(), COUNT))) * 2)) }));
+  return (
+    <Animated.View style={[StyleSheet.absoluteFill, style]} pointerEvents="none">
+      <LinearGradient colors={PACKS[way].sky} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
+    </Animated.View>
+  );
+}
+
+/** L'éventail de lumière derrière la pochette : il tourne lentement, et s'emballe quand le manège tourne. */
+function Halo({ position, time, size, top }: { position: SharedValue<number>; time: SharedValue<number>; size: number; top: number }) {
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${time.get() * 3.5 + position.get() * 50}deg` }] }));
+  return (
+    <Animated.View style={[{ position: 'absolute', left: '50%', marginLeft: -size / 2, top: top - size / 2 }, style]} pointerEvents="none">
+      <Rays size={size} color={brand.colors.creme} strength={0.5} />
+    </Animated.View>
+  );
+}
+
+function Turning({ index, position, time, width, reach, left, top, children }: {
+  index: number;
+  position: SharedValue<number>;
+  time: SharedValue<number>;
+  width: number;
+  reach: number;
+  left: number;
+  top: number;
+  children: (offset: SharedValue<number>) => React.ReactNode;
+}) {
+  const offset = useDerivedValue(() => ringOffset(index, position.get(), COUNT));
   const style = useAnimatedStyle(() => {
-    const rank = rankAt(clock.get(), xs.length - 1);
-    const heading = lerpAt(headings, rank);
-    // Il se redresse en se posant ; vers la gauche, il bascule sur l'aile plutôt que de voler sur le dos.
-    const landing = Math.min(1, Math.max(0, (rank / (xs.length - 1) - 0.93) / 0.07));
-    const turns = Math.round(heading / 360) * 360;
-    const angle = heading + (turns + PARKED_ANGLE - heading) * landing;
-    const flip = Math.max(-1, Math.min(1, Math.cos((angle * Math.PI) / 180) * 3));
+    const pose = poseAt(offset.get(), reach);
+    const near = Math.max(0, 1 - Math.abs(offset.get()) * 2);
+    // Devant, elle respire : elle flotte et s'incline à peine.
+    const seconds = time.get();
     return {
+      zIndex: Math.round(20 - Math.abs(offset.get()) * 10),
+      opacity: pose.opacity,
       transform: [
-        { translateX: lerpAt(xs, rank) - PLANE / 2 },
-        { translateY: lerpAt(ys, rank) - PLANE / 2 },
-        { rotate: `${angle}deg` },
-        { scaleY: Math.abs(flip) < 0.25 ? (flip < 0 ? -0.25 : 0.25) : flip },
+        { perspective: 900 },
+        { translateX: pose.x },
+        { translateY: Math.sin(seconds * 1.3) * 5 * near + Math.abs(offset.get()) * 10 },
+        { rotateY: `${pose.turn + Math.sin(seconds * 0.9) * 5 * near}deg` },
+        { rotateZ: `${offset.get() * 3}deg` },
+        { scale: pose.scale },
+      ],
+    };
+  });
+  const shadow = useAnimatedStyle(() => ({ opacity: 0.5 - Math.sin(time.get() * 1.3) * 0.08 }));
+  return (
+    <Animated.View style={[{ position: 'absolute', left, top, width }, style]}>
+      <Animated.View style={[{ position: 'absolute', left: 0, bottom: -width * 0.1 }, shadow]} pointerEvents="none">
+        <Svg width={width} height={width * 0.2} viewBox="0 0 100 20" accessible={false}>
+          <Defs>
+            <RadialGradient id="ground" cx="50%" cy="50%" r="50%">
+              <Stop offset="0" stopColor={brand.colors.nuit} stopOpacity={1} />
+              <Stop offset="1" stopColor={brand.colors.nuit} stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Ellipse cx={50} cy={10} rx={50} ry={10} fill="url(#ground)" />
+        </Svg>
+      </Animated.View>
+      {children(offset)}
+    </Animated.View>
+  );
+}
+
+/** L'avion en papier tourne autour de la pochette : il passe derrière, puis devant. */
+function Orbit({ time, width, center }: { time: SharedValue<number>; width: number; center: { x: number; y: number } }) {
+  const style = useAnimatedStyle(() => {
+    const angle = time.get() * 0.85 - 1.2;
+    const depth = Math.sin(angle);
+    return {
+      zIndex: depth > 0 ? 30 : 5,
+      transform: [
+        { translateX: center.x - 16 + Math.cos(angle) * width * 0.66 },
+        { translateY: center.y - 16 - width * 0.1 + depth * width * 0.2 - Math.cos(angle) * width * 0.16 },
+        // Vers la gauche quand il passe devant, vers la droite derrière.
+        { scaleX: -Math.sin(angle) < 0 ? -1 : 1 },
+        { rotate: `${-10 + Math.cos(angle) * 12}deg` },
+        { scale: 1 + depth * 0.22 },
       ],
     };
   });
   return (
     <Animated.View style={[styles.plane, style]} pointerEvents="none" testID="onboarding-plane">
-      <FlyingPlane size={PLANE} />
+      <FlyingPlane size={32} />
     </Animated.View>
   );
 }
 
+/** Un point ; celui de la pochette de devant s'allonge en trait. */
+function Dot({ index, position, color }: { index: number; position: SharedValue<number>; color: string }) {
+  const near = useDerivedValue(() => Math.max(0, 1 - Math.abs(ringOffset(index, position.get(), COUNT))));
+  const dot = useAnimatedStyle(() => ({ opacity: 0.4 * (1 - near.get()) }));
+  const dash = useAnimatedStyle(() => ({ opacity: near.get() }));
+  return (
+    <View style={styles.dot}>
+      <Animated.View style={[styles.point, { backgroundColor: color }, dot]} />
+      <Animated.View style={[StyleSheet.absoluteFill, styles.point, { width: 22, backgroundColor: color }, dash]} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  hero: { backgroundColor: brand.colors.lagon, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
-  above: { position: 'absolute', left: 0, right: 0, top: -600, height: 600, backgroundColor: brand.colors.lagon },
+  // `clip` sur le site : `hidden` laisserait le navigateur faire glisser l'écran de côté vers une pochette voisine.
+  screen: { flex: 1, overflow: Platform.select({ web: 'clip' as 'hidden', default: 'hidden' }), backgroundColor: brand.colors.nuit },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   later: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
-  title: { marginTop: 2 },
-  card: { minHeight: CARD_HEIGHT },
-  art: { width: SCENE.width, overflow: 'hidden', justifyContent: 'center' },
-  text: { flex: 1, justifyContent: 'center' },
-  mask: { overflow: 'hidden' },
-  tutorial: { minHeight: 52, justifyContent: 'center', marginTop: TUTORIAL_GAP },
-  tutorialRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center' },
+  stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   plane: { position: 'absolute', left: 0, top: 0 },
+  words: { minHeight: 66, justifyContent: 'flex-start' },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, paddingVertical: 12 },
+  dot: { width: 22, height: 7, alignItems: 'center' },
+  point: { width: 7, height: 7, borderRadius: 4 },
+  button: { minHeight: 54, alignItems: 'center', justifyContent: 'center' },
+  tutorial: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

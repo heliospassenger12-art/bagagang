@@ -38,6 +38,20 @@ export const brand = {
     orange: '#E8693F',
     cream: '#FBF3E6',
   },
+  /** Pochettes et ciels du premier choix (`src/features/start/packLook.ts`) : mêmes teintes, plus claires ou plus profondes. */
+  packs: {
+    coralLight: '#FF9A78',
+    coralDeep: '#C9452A',
+    lagoonLight: '#5CC4CC',
+    nightLight: '#4E7BA3',
+    nightDeep: '#0E2034',
+    dawnTop: '#FFD977',
+    dawnMiddle: '#FFC08A',
+    dawnBottom: '#FEE3CB',
+    dayTop: '#2FA3AF',
+    nightMiddle: '#12283D',
+    gloss: '#FFFFFF',
+  },
   /** Police du logo (chargée par `useBrandFont`). */
   fontFamily: 'BagaGangFredoka',
 } as const;

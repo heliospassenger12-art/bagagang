@@ -8,6 +8,7 @@ import { useSession } from '@/data/session';
 import { useSyncState } from '@/data/syncState';
 import { knownCurrency } from '@/domain/profile';
 import { errorMessage } from '@/features/common/errorMessage';
+import { PackPreload } from '@/features/start/Pack';
 import { StartChoice } from '@/features/start/StartChoice';
 import { START_PATHS } from '@/features/start/startPaths';
 import { t } from '@/i18n';
@@ -89,6 +90,7 @@ export function OnboardingScreen() {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined} testID="onboarding-step-welcome">
       <StatusBar style="dark" />
+      {invited ? null : <PackPreload />}
       <ScrollView
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"

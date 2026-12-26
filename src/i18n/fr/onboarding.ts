@@ -9,13 +9,17 @@ export const onboarding = {
   laterLine: 'Le reste se complète plus tard.',
   welcome: 'Bienvenue !',
   welcomeName: 'Bienvenue {name} !',
-  choiceTitle: 'On commence\npar quoi ?',
+  choiceTitle: 'On commence par quoi ?',
   later: 'Plus tard',
   ways: {
-    organize: { title: 'J’organise mon premier voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
-    import: { title: 'J’importe mes réservations', hint: 'et je complète le reste dans BagaGang' },
-    ideas: { title: 'Je cherche des idées de voyage', hint: '100 idées en Europe' },
+    organize: { title: 'Mon voyage de A\u00a0à\u00a0Z', hint: 'Trois questions, et c’est lancé' },
+    import: { title: 'J’importe mon voyage', hint: 'Billets et réservations, l’app range tout' },
+    ideas: { title: 'Je cherche des idées', hint: '100 idées en Europe' },
   },
+  open: 'Ouvrir',
+  /** Pour VoiceOver : la pochette que l'on regarde. */
+  packA11y: '{title}. {hint}. Choix {page} sur {total}',
+  showPackA11y: 'Voir : {title}',
   tutorial: 'Découvrir l’app en 1 minute',
   /** Prénom demandé plus tard, au moment d'inviter ou de rejoindre. */
   askName: {
