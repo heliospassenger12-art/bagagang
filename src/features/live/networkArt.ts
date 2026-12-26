@@ -7,6 +7,8 @@ const VIEW = { metres: 7_500, away: 7_000, tilt: (56 * Math.PI) / 180, center: 0
 const NEAREST = 0.3;
 /** Une ville qui n'a que des bus se reconnaît aux plus fréquents, et à leurs chemins les plus empruntés : le plan les met devant. */
 const BUSES = { lines: 12, ways: 2 };
+/** Un réseau aux centaines de variantes (Prague) : passé ce nombre de chemins, les deux premiers de chaque ligne suffisent à un si petit dessin. */
+const CROWDED = 150;
 
 export interface ArtLine {
   id: string;
@@ -29,9 +31,10 @@ export function networkArt(plan: LivePlan, [lon, lat]: LonLat, width: number, he
   const out: ArtLine[] = [];
   const rails = plan.lines.filter(({ kind }) => kind !== 'bus');
   const onlyBuses = rails.length === 0;
+  const crowded = rails.reduce((sum, line) => sum + mainWays(line).length, 0) > CROWDED;
   // La plus fréquente en dernier : elle passe par-dessus les autres.
   for (const line of onlyBuses ? plan.lines.slice(0, BUSES.lines).reverse() : rails) {
-    for (const way of mainWays(line).slice(0, onlyBuses ? BUSES.ways : undefined)) {
+    for (const way of mainWays(line).slice(0, onlyBuses || crowded ? BUSES.ways : undefined)) {
       for (const track of tracksOf(way)) {
         let run: [number, number][] = [];
         const close = () => {

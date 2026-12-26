@@ -132,6 +132,15 @@ describe('un réseau dont tous les passages sont dans un seul fichier', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://exemple.test/passages', expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer' }));
   });
 
+  it('un fichier qui ne dit que des retards n’annonce aucun départ, mais dit où vont les courses', async () => {
+    const { fetchStopBoards, fetchTripEnds } = service('https://exemple.test');
+    fetchMock.mockResolvedValue(answer(TIMES));
+    const late: LiveNetwork = { ...heavy, delaysOnly: true };
+    expect(await fetchStopBoards(late, readPlanOf(), ['1'])).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect((await fetchTripEnds(late, readPlanOf(), running('t')))?.get('t')?.stop).toBe(1);
+  });
+
   it('un fichier figé depuis longtemps ne donne plus d’horaires', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     fetchMock.mockResolvedValue(answer(TIMES));

@@ -144,7 +144,7 @@ const KEEP_MS = 120_000;
 
 /** Les prochains passages à ces quais (liste à mémoriser). `calls` : `null` tant que le réseau n'a rien dit. */
 export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays: readonly string[] | null, active: boolean, now: number): { calls: readonly StopCall[] | null; now: number; failing: boolean } {
-  const key = plan && quays && (network.board || network.times) ? `${network.id}/${quays.join()}` : null;
+  const key = plan && quays && (network.board || network.times) && !network.delaysOnly ? `${network.id}/${quays.join()}` : null;
   /** Le dernier arrêt demandé, et ce qu'il en est : `null`, le réseau n'a pas répondu. */
   const [answer, setAnswer] = useState<{ key: string; board: LiveBoard | null } | null>(null);
   const turn = useMemo(

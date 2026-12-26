@@ -9,12 +9,15 @@ import { LIVE_NETWORKS, liveNetworkAt, liveNetworkById, liveNetworkOfCity } from
 const root = join(__dirname, '../../..');
 const csp = readFileSync(join(root, 'scripts/web-security.mjs'), 'utf8');
 
+/** Les réseaux hors de France, et leur pays. */
+const ABROAD: Record<string, string> = { prague: 'Tchéquie', sofia: 'Bulgarie' };
+
 describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('réseau en direct : %s', (_, network) => {
   const path = join(root, 'public/transit', `${network.id}.json`);
 
   it('a un plan des lignes complet, au bon endroit et pas trop lourd', () => {
     expect(existsSync(path)).toBe(true);
-    expect(statSync(path).size).toBeLessThan(700_000);
+    expect(statSync(path).size).toBeLessThan(800_000);
     const plan = readPlan(JSON.parse(readFileSync(path, 'utf8')));
     expect(plan.lines.length).toBeGreaterThan(1);
     expect(plan.until).toMatch(/^\d{4}-\d\d-\d\d$/);
@@ -37,7 +40,7 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
   it('est reconnu par sa ville, son adresse et sa position', () => {
     if (network.cityKey) expect(knownDestination(network.city)?.key).toBe(network.cityKey);
     expect(liveNetworkById(network.id)).toBe(network);
-    for (const name of [network.city, ...(network.also ?? [])]) expect([name, liveNetworkOfCity(`${name}, ${network.onlyIn ? 'La Réunion' : 'France'}`)?.id]).toEqual([name, network.id]);
+    for (const name of [network.city, ...(network.also ?? [])]) expect([name, liveNetworkOfCity(`${name}, ${network.onlyIn ? 'La Réunion' : (ABROAD[network.id] ?? 'France')}`)?.id]).toEqual([name, network.id]);
     expect(liveNetworkAt(network.center)).toBe(network);
   });
 

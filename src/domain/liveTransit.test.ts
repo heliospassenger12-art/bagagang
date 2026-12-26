@@ -435,3 +435,15 @@ it('retrouve la ligne d’un véhicule dont le réseau ne dit que la course (Bou
   expect(withLine(known, { routeId: '7', tripId: '1' }).routeId).toBe('7');
   expect(withLine(plan, { routeId: null, tripId: '63992' }).routeId).toBeNull();
 });
+
+it('un plan qui ne garde que la ville : les cars de la région ne sont pas montrés, les noms restent écrits comme sur place', () => {
+  const way = (to: string) => [{ dir: 0, to, shape: encode([at(0), at(4)]), stops: [0, 1] }];
+  const raw = { version: 1, network: 'x', date: '', until: '', stops: [stop('Gare', 0), stop('Plage', 4)], lines: [{ id: '59', name: '5', title: 'Petřín LD', kind: 'tram', ways: way('Ústřední dílny DP') }] };
+  const city = readPlan({ ...raw, partial: 1 });
+  const seen = (one: ReturnType<typeof readPlan>) => [...advanceFleet(one, none, feed(1000, placed(1), placed(1, { id: 'car', routeId: '350' }))).keys()];
+  expect(seen(city)).toEqual(['T1']);
+  expect(seen(readPlan(raw))).toEqual(['T1', 'car']);
+  expect([city.lines[0].title, city.lines[0].ways[0].to]).toEqual(['Petřín LD', 'Ústřední dílny DP']);
+  // Des destinations criées se récrivent quand même.
+  expect(readPlan({ ...raw, partial: 1, lines: [{ ...raw.lines[0], ways: way('NOVA GARE') }] }).lines[0].ways[0].to).toBe('Nova Gare');
+});

@@ -90,6 +90,7 @@ export async function fetchTripEnds(network: LiveNetwork, plan: LivePlan, feed: 
 /** Les prochains passages, quai par quai ; `null` si aucun quai n'a répondu. */
 export async function fetchStopBoards(network: LiveNetwork, plan: LivePlan, quays: readonly string[], signal?: AbortSignal): Promise<StopBoard[] | null> {
   const { board } = network;
+  if (network.delaysOnly) return null;
   if (network.times && quays.length > 0) {
     const times = await readTimes(network, plan, quays, TIMES_MS, signal);
     if (!times || (times.at !== null && Math.abs(times.at * 1000 - Date.now()) > STALE_MS)) return null;

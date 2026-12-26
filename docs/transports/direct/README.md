@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (trente-quatre villes et stations de France, Prague et Sofia). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -49,6 +49,8 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 | `val-disere` (navettes) | `https://zenbus.net/gtfs/static/download.zip?dataset=valdisere` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=valdisere` (tout en un) | Licence Ouverte, « Haute-Tarentaise, navettes de Val-d’Isère » | **2 mai 2027** |
 | `alpe-dhuez` (Resalp) | `https://zenbus.net/gtfs/static/download.zip?dataset=alpe-huez` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=alpe-huez` (tout en un) | **ODbL**, « Zenbus, Resalp » | **25 avril 2027** |
 | `valmorel` (Valmobus) | `https://zenbus.net/gtfs/static/download.zip?dataset=valmorel` | `https://zenbus.net/gtfs/rt/poll.proto?dataset=valmorel` (tout en un) | **ODbL**, « Zenbus, Valmobus » | **10 avril 2027** |
+| `prague` (PID) | `https://data.pid.cz/PID_GTFS.zip` | `https://api.golemio.cz/v2/vehiclepositions/gtfsrt/vehicle_positions.pb` et `…/trip_updates.pb` | CC BY 4.0, « Pražská integrovaná doprava (PID), Golemio » | **8 janvier 2027** (toujours publié deux semaines à l'avance) |
+| `sofia` (Sofia Traffic) | `https://gtfs.sofiatraffic.bg/api/v1/static` | `https://gtfs.sofiatraffic.bg/api/v1/vehicle-positions` et `…/trip-updates` | CC BY 4.0, « Център за градска мобилност, Sofia Traffic » | **26 décembre 2027** |
 
 Pour les 20 réseaux de `metz` à `saint-pierre-reunion`, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
 
@@ -102,11 +104,24 @@ Les cinq derniers, ajoutés le même soir, publient à leur propre adresse. Leur
   Elles écrivent « départ > arrivée » à la place de la destination ; l'Alpe d'Huez met son nom devant chaque arrêt (`gen.py`) ;
 - **Avignon** écrit parfois « Aller » ou « Retour » : on met le dernier arrêt.
 
+Les deux premiers hors de France, ajoutés le 26/12/2026 au soir. Leurs pièges :
+
+- **Prague** publie toute la Bohême centrale : le plan ne garde que la ville (`CITY_ONLY`, `CITY_BUSES`, `COARSER`) et le dit (`partial`) ;
+  un car absent du plan n'est alors pas montré. Le fichier des passages ne dit que des RETARDS, sans une seule heure (`delaysOnly`) : il sert
+  à savoir où va chaque course, et l'écran dit qu'il n'y a pas d'heures ici. Le métro, lui, donne ses positions ;
+- **Sofia** donne lui-même ses noms en lettres latines (`translations.txt`), en capitales pour la plupart, avec quelques lettres cyrilliques
+  mêlées (`LOOKALIKES`). Rien sur le métro (`silent`). Ni sens ni direction : la destination vient des passages ;
+- les quais n'y sont réunis que dans les pôles : les autres arrêts se réunissent par leur nom (`HALF_GROUPED`).
+
 **À reprendre** (essayés le 26/12/2026, positions fraîches) :
 
 | Réseau | Ce qui manque |
 |---|---|
 | Montpellier, Toulon, Le Havre, Nice, Angers, Valenciennes, Lens, Chamonix | Leur serveur n'autorise pas la lecture par un site web : il faut notre relais (comme pour les avions). À Nice, Angers, Valenciennes et Lens, plus de la moitié des positions dataient de plus d'une heure |
+| Rome, Turin, Venise, Cracovie, Helsinki, Vilnius | Positions fraîches (26 à 91 s), mais lecture refusée à un site web : il faut notre relais |
+| Lisbonne | Lisible, mais Carris n'a que ses bus et trams, sans les distinguer, sans destination ni passages : on y perdrait le métro, les trains et les bateaux du plan |
+| Szczecin | Lisible, mais ne dit que la course, pas la ligne ; ville pas encore proposée par l'app |
+| Kaunas | Relevé vide ce soir-là |
 | Rouen | Lisible, mais le plan officiel n'a pas de vrais tracés (303 sur 354 vont tout droit d'un arrêt à l'autre) : le plan d'OpenStreetMap reste |
 | Orléans, Dunkerque, Agen, Arras, Fréjus | Des passages, mais aucune position ce soir-là |
 | Tours | « Trop de demandes » (429) dès la première |
@@ -145,7 +160,7 @@ hébergeur refusé ? Le catalogue national garde une copie de chaque plan (« hi
 
 ### Ajouter une ville
 
-1. Vérifier dans le catalogue national : positions des véhicules publiées, SANS compte, licence qui permet l'usage commercial.
+1. Vérifier dans le catalogue national (hors de France : sur le portail du réseau lui-même) : positions des véhicules publiées, SANS compte, licence qui permet l'usage commercial.
    Un plan sous ODbL oblige à publier le plan allégé sous ODbL : le dire dans le tableau.
 2. Vérifier que le serveur laisse un site web le lire (en-tête `access-control-allow-origin`).
 3. Fabriquer le plan, ajouter le réseau à `LIVE_NETWORKS`, son hôte à `scripts/web-security.mjs`, son nom à la page

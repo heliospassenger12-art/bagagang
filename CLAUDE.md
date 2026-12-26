@@ -560,15 +560,16 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 - **« En direct »** (`src/features/live/`, `/live/<réseau>`, `/trip/<id>/live` ; 26/12) : les bus, trams et bateaux d'une ville sur la Terre en 3D :
-  Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`), Vannes, 20 autres par le relais national (de Metz à Saint-Pierre de La Réunion), et cinq à leur propre adresse (Avignon, Tignes, Val-d'Isère, Alpe d'Huez, Valmorel). Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
+  Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`), Vannes, 20 autres par le relais national (de Metz à Saint-Pierre de La Réunion), et cinq à leur propre adresse (Avignon, Tignes, Val-d'Isère, Alpe d'Huez, Valmorel), puis Prague et Sofia. Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
   directement (aucun relais) ; ajouter une ville : `docs/transports/direct/README.md`. Plan des lignes `public/transit/<réseau>.json` GÉNÉRÉ par
-  `docs/transports/direct/gen.py` (à refaire avant sa date de fin, tableau du README : Carcassonne 3 janvier 2027, Le Mans 10 janvier, Metz 24 janvier, Rennes 31 janvier, Avignon 7 février, Dijon 14 février, Saint-Pierre 28 février, Bordeaux 25 mars). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
+  `docs/transports/direct/gen.py` (à refaire avant sa date de fin, tableau du README : Carcassonne 3 janvier 2027, Prague 8 janvier, Le Mans 10 janvier, Metz 24 janvier, Rennes 31 janvier, Avignon 7 février, Dijon 14 février, Saint-Pierre 28 février, Bordeaux 25 mars). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
   (véhicule recalé sur son tracé, arrêts, places), `stopTimes.ts` (passages). Jamais de position inventée : le véhicule avance entre deux positions
   REÇUES, jamais au-delà de la dernière ; « en direct » jusqu'à 100 s, puis « vu il y a… », puis il disparaît (10 min) ; chaque départ dit « temps
   réel » ou « horaire prévu ». Un réseau peut en dire moins (Brest : ni heure des positions, ni sens, ni destination ; `dated`, `times`, `sure`) : on déduit ce
   qui est sûr, sinon on le dit (« position non datée », « Destination non annoncée »), on ne complète jamais ; le texte joint au véhicule est souvent son numéro (`headsigns`) et un
   bout de course qui contredit le sens est ignoré (`endsThere`) ; un véhicule rentré au dépôt que son
-  réseau cite encore (`parked` : course finie, immobile) n'est ni montré ni compté. Demandes seulement écran regardé, app ouverte et réseau présent (`useWatching`), toutes les 15 s, espacées si le réseau se tait. Ne part que
+  réseau cite encore (`parked` : course finie, immobile) n'est ni montré ni compté. Un plan peut ne garder que la ville d'un réseau régional (`partial`, Prague), et un réseau ne
+  publier que des retards (`delaysOnly`) : pas de départs, et c'est écrit. Demandes seulement écran regardé, app ouverte et réseau présent (`useWatching`), toutes les 15 s, espacées si le réseau se tait. Ne part que
   l'arrêt touché (hors Bordeaux, rien : un seul fichier pour tout le réseau). Moteur : `src/earth/vehicles/` (`EarthOptions.vehicles`, `stops`, commande `follow`). Repli sans 3D : `LiveSketch`. Entrées : `LiveCard` dans
   Transports (à la place du bandeau de la ville), ligne dans Explorer › Pratique, bouton sur la fiche de ville du globe. Carte d'accès : une image de
   notre carte (`scripts/earth/affiches.cjs`, Bordeaux), sinon le réseau dessiné (`NetworkPicture`).

@@ -41,6 +41,8 @@ export interface LiveNetwork extends CityNetwork {
   board: ((quay: string) => string) | null;
   /** Sinon, les passages de tout le réseau en un seul fichier (format GTFS-RT) : il dit aussi où va chaque course. */
   times: string | null;
+  /** Vrai : ce fichier ne dit que des retards, sans aucune heure (Prague). Il sert à savoir où va chaque course, pas à annoncer un départ. */
+  delaysOnly?: boolean;
   /** Genres de lignes dont le réseau ne donne ni les positions ni les passages (le métro de Rennes) : on le dit. */
   silent?: readonly LiveKind[];
   /**
@@ -50,7 +52,7 @@ export interface LiveNetwork extends CityNetwork {
   onDemand?: RegExp;
   /** À citer partout où ces données se voient, avec leur licence. */
   credit: string;
-  licence: 'Licence Ouverte' | 'ODbL';
+  licence: 'Licence Ouverte' | 'ODbL' | 'CC BY 4.0';
   /** La page officielle des données. */
   source: string;
 }
@@ -65,7 +67,7 @@ const LE_MANS_TIMES = 'https://eur.mecatran.com/utw/ws/gtfsfeed/realtime/lemans?
 
 type Named = Pick<LiveNetwork, 'id' | 'city' | 'brand' | 'center' | 'radiusKm' | 'credit' | 'source'> & Partial<LiveNetwork>;
 
-/** Un réseau français ordinaire : il date ses positions et numérote ses véhicules. */
+/** Un réseau ordinaire, français sauf mention contraire : il date ses positions et numérote ses véhicules. */
 const direct = (vehicles: string, times: string, network: Named): LiveNetwork => ({
   cityKey: null,
   timezone: 'Europe/Paris',
@@ -81,6 +83,10 @@ const direct = (vehicles: string, times: string, network: Named): LiveNetwork =>
 /** Un réseau que redonne le catalogue national. */
 const national = (feed: string, network: Named) =>
   direct(`${NATIONAL}/${feed}-gtfs-rt-vehicle-position`, `${NATIONAL}/${feed}-gtfs-rt-trip-update`, network);
+
+/** Le portail ouvert de Prague (Golemio) : ces deux fichiers se lisent sans clé. */
+const PRAGUE = 'https://api.golemio.cz/v2/vehiclepositions/gtfsrt';
+const SOFIA = 'https://gtfs.sofiatraffic.bg/api/v1';
 
 const AVIGNON = 'https://api.maas-fr.cityway.fr/dataflow';
 
@@ -447,6 +453,32 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     credit: 'Zenbus, Valmobus',
     licence: 'ODbL',
     source: 'https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-de-la-station-de-ski-valmorel-gtfs-gtfs-rt',
+  }),
+  direct(`${PRAGUE}/vehicle_positions.pb`, `${PRAGUE}/trip_updates.pb`, {
+    id: 'prague',
+    cityKey: 'prague',
+    city: 'Prague',
+    brand: 'PID',
+    center: { latitude: 50.084, longitude: 14.424 },
+    radiusKm: 25,
+    timezone: 'Europe/Prague',
+    delaysOnly: true,
+    credit: 'Pražská integrovaná doprava (PID), Golemio',
+    licence: 'CC BY 4.0',
+    source: 'https://pid.cz/o-systemu/opendata/',
+  }),
+  direct(`${SOFIA}/vehicle-positions`, `${SOFIA}/trip-updates`, {
+    id: 'sofia',
+    cityKey: 'sofia',
+    city: 'Sofia',
+    brand: 'Sofia Traffic',
+    center: { latitude: 42.6941, longitude: 23.3151 },
+    radiusKm: 20,
+    timezone: 'Europe/Sofia',
+    silent: ['metro'],
+    credit: 'Център за градска мобилност, Sofia Traffic',
+    licence: 'CC BY 4.0',
+    source: 'https://www.sofiatraffic.bg/',
   }),
 ];
 

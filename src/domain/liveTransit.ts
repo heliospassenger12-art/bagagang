@@ -52,6 +52,8 @@ export interface LivePlan {
   /** Jour du relevé, et dernier jour couvert (`YYYY-MM-DD`). */
   date: string;
   until: string | null;
+  /** Vrai : le réseau couvre toute une région, et le plan n'en garde que la ville. */
+  partial: boolean;
   stops: readonly LiveStop[];
   lines: readonly LiveLine[];
   lineById: ReadonlyMap<string, LiveLine>;
@@ -104,7 +106,7 @@ export function speller(names: readonly string[]): (text: string) => string {
 
 /** Lit le fichier d'un plan. Lève une erreur s'il n'a pas la forme prévue. */
 export function readPlan(file: unknown): LivePlan {
-  const raw = file as { version?: unknown; network?: unknown; source?: unknown; date?: unknown; until?: unknown; stops?: unknown; lines?: unknown } | null;
+  const raw = file as { version?: unknown; network?: unknown; source?: unknown; date?: unknown; until?: unknown; partial?: unknown; stops?: unknown; lines?: unknown } | null;
   if (!raw || raw.version !== 1 || !Array.isArray(raw.stops) || !Array.isArray(raw.lines)) throw new Error('plan: fichier inattendu');
   const named = raw.stops as [string, number, number, string[]][];
   // Un réseau qui écrit TOUS ses arrêts en capitales (Valence) n'apprend rien sur l'écriture d'un mot : simples majuscules.
@@ -112,7 +114,9 @@ export function readPlan(file: unknown): LivePlan {
   const spell = speller(shouted ? [] : named.map(([name]) => name));
   const stops = named.map(([name, lat, lon, quays], index) => ({ index, name: shouted ? spell(name) : name, lat: lat / 1e5, lon: lon / 1e5, quays }));
   // Un plan venu d'OpenStreetMap est déjà bien écrit : « RER A » et « TGM » sont des sigles, pas des cris.
-  const written = raw.source ? (text: string) => text : spell;
+  // De même un réseau qui n'écrit aucune destination en capitales (Prague) : « Ústřední dílny DP » reste ainsi.
+  const cried = (raw.lines as { ways: { to: string }[] }[]).some(({ ways }) => ways.some(({ to }) => to.length > 5 && to === to.toUpperCase()));
+  const written = raw.source || (raw.partial && !cried) ? (text: string) => text : spell;
   const lines = (raw.lines as Record<string, unknown>[]).map((line): LiveLine => {
     const id = String(line.id);
     const kind = LIVE_KINDS.find((one) => one === line.kind) ?? 'bus';
@@ -141,6 +145,7 @@ export function readPlan(file: unknown): LivePlan {
     network: String(raw.network),
     date: String(raw.date),
     until,
+    partial: !!raw.partial,
     stops,
     lines,
     lineById: new Map(lines.map((line) => [line.id, line])),
@@ -575,6 +580,8 @@ export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFee
     const said = withLine(plan, raw);
     // Ni ligne ni course : il roule, mais pour personne (retour au dépôt, essai).
     if (said.routeId === null && said.tripId === null) continue;
+    // Un car de la région, sur un plan qui n'a que la ville : on ne sait rien en dire.
+    if (plan.partial && (said.routeId === null || !plan.lineById.has(said.routeId))) continue;
     const known = before.get(said.id);
     const still = !!known && known.report.lat === said.lat && known.report.lon === said.lon;
     const report = dated(said, feed.at, still, known);

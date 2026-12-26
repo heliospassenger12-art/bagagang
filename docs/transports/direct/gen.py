@@ -45,6 +45,14 @@ WORDS = {
 }
 # Le direct n'y dit que la course, pas la ligne : le plan garde la liste des courses de chaque ligne.
 TRIPS_ONLY = {'bourg-en-bresse'}
+# Seuls les pôles y réunissent leurs quais : les autres arrêts se réunissent par leur nom.
+HALF_GROUPED = {'prague', 'sofia'}
+# Un fichier pour toute une région : les lignes de la ville seulement. Prague : les trains « S » de la banlieue proche restent.
+CITY_ONLY = {'prague': lambda route: route['is_regional'] == '0' or re.fullmatch(r'S[1-9]', route['route_short_name'])}
+# Et pas les bus qui s'en éloignent plus que ça (centre, kilomètres) : le fichier compte aussi ceux des villes voisines.
+CITY_BUSES = {'prague': ((50.0875, 14.4213), 20)}
+# Tracés moins fins (mètres) pour un réseau immense : le plan se télécharge sur un téléphone.
+COARSER = {'prague': 6}
 # Chaque arrêt y est suivi de sa commune en capitales : « Campus (LONGUENESSE) ».
 WITH_TOWN = {'saint-omer'}
 # Destination qui n'est qu'un numéro de service : « 107-A », « 303-R - Mercredi », « 2050 », « TAD18 ».
@@ -80,6 +88,16 @@ def rows(archive, name):
         for row in csv.DictReader(io.TextIOWrapper(raw, 'utf-8-sig', newline='')):
             # Bourg-en-Bresse écrit « d&apos;O » pour « d'O ».
             yield {key: html.unescape(value) if isinstance(value, str) and '&' in value else value for key, value in row.items()}
+
+
+# Ces lettres-là sont les mêmes à l'œil, mais pas pour un ordinateur : Sofia les mélange (« Bаkston »).
+LOOKALIKES = str.maketrans('АВЕКМНОРСТХаеорсух', 'ABEKMHOPCTXaeopcyx')
+
+
+def in_latin(archive):
+    """Les noms en lettres latines, quand le réseau les donne lui-même (Sofia) : `traduire(champ, texte)`."""
+    said = {(row['field_name'], row.get('field_value')): row['translation'] for row in rows(archive, 'translations.txt') or [] if row['language'] == 'en' and row.get('field_value')}
+    return lambda field, text: said.get((field, text), text).translate(LOOKALIKES)
 
 
 def away(place, points):
@@ -169,6 +187,9 @@ def stop_name(text, network=''):
     pas le nom de l'arrêt, et les quais d'un même nom sont réunis."""
     if network == 'bourg-en-bresse':
         text = untangle(text)
+    # Sofia nomme chaque quai de métro : « Business Park metro station (4) (B) ».
+    if network == 'sofia':
+        text = re.sub(r'( \([0-9A-D]\))+$', '', text)
     # Chaque arrêt de l'Alpe d'Huez commence par le nom de la station : « ALPE D'HUEZ- LES BERGERS ».
     if network == 'alpe-dhuez':
         text = re.sub(r"^ALPE D'HUEZ- *", '', text)
@@ -195,6 +216,9 @@ def title_of(text, line):
     """« Ligne 1 : Gare <> Campus », « 1- Gare <> Campus » : le numéro est déjà sur la pastille."""
     number = rf'(ligne )?({re.escape(line)}|{re.escape(line.lstrip("L") or line)})'
     title = re.sub(rf'^{number}\s*[-:]\s*', '', ' '.join(text.split()), flags=re.I)
+    # « Vitosha - Sofia Airport - Vitosha » : l'aller et le retour.
+    there = re.fullmatch(r'(.+?) - (.+) - \1', title)
+    title = f'{there[1]} - {there[2]}' if there else title
     return '' if re.fullmatch(rf'(.* )?{number}', title, flags=re.I) and len(title) < 14 else title
 
 
@@ -302,7 +326,9 @@ def main():
     info = next(iter(rows(archive, 'feed_info.txt') or []), {})
     today = datetime.date.today()
     active = services_in_use(archive, today - datetime.timedelta(days=1), today + datetime.timedelta(days=120))
-    routes = {r['route_id']: r for r in rows(archive, 'routes.txt')}
+    latin = in_latin(archive) if network == 'sofia' else lambda field, text: text
+    kept = CITY_ONLY.get(network, lambda route: True)
+    routes = {r['route_id']: {**r, 'route_long_name': latin('route_long_name', r.get('route_long_name') or '')} for r in rows(archive, 'routes.txt') if kept(r)}
     trips = [t for t in rows(archive, 'trips.txt') if t['service_id'] in active and t['route_id'] in routes]
 
     # Chaque « chemin » d'une ligne : un sens et un tracé, avec sa course la plus fréquente.
@@ -327,10 +353,10 @@ def main():
         if row['shape_id'] in wanted:
             shapes[row['shape_id']].append((int(row['shape_pt_sequence']), float(row['shape_pt_lat']), float(row['shape_pt_lon'])))
 
-    stops = {s['stop_id']: s for s in rows(archive, 'stops.txt')}
+    stops = {s['stop_id']: {**s, 'stop_name': latin('stop_name', s['stop_name'])} for s in rows(archive, 'stops.txt')}
     # Un arrêt = son nom et ses quais (un par sens) ; « parent_station » les réunit quand le réseau le donne, sinon leur nom.
     areas, area_of = [], {}
-    alone = not any(stop.get('parent_station') for stop in stops.values())
+    alone = network in HALF_GROUPED or not any(stop.get('parent_station') for stop in stops.values())
     namesakes = collections.defaultdict(list)
 
     def area(stop_id):
@@ -383,11 +409,14 @@ def main():
                 straight.append(route['route_short_name'].strip())
             if len(points) < 2:
                 continue
-            to = collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0]
+            if network in CITY_BUSES and kind_of(route['route_type']) == 'bus' and any(metres(place, CITY_BUSES[network][0]) > CITY_BUSES[network][1] * 1000 for place in places):
+                out = []
+                break
+            to = latin('trip_headsign', collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0])
             calls_at = [at for at, _ in itertools.groupby(area(s) for s in order)]
             last = areas[calls_at[-1]]['name'] if calls_at else ''
             to = last if order and stops[order[-1]].get('stop_code') in spare.stops else heading(stop_name(to, network), route['route_short_name'].strip(), last)
-            way = {'dir': int(direction), 'to': to, 'shape': encode(simplify(points, TOLERANCE)), 'stops': calls_at, **({'straight': 1} if rough else {})}
+            way = {'dir': int(direction), 'to': to, 'shape': encode(simplify(points, COARSER.get(network, TOLERANCE))), 'stops': calls_at, **({'straight': 1} if rough else {})}
             # Saint-Omer redonne un tracé par course, toujours le même : une seule fois suffit.
             if way not in out:
                 out.append(way)
@@ -413,6 +442,7 @@ def main():
         'date': today.isoformat(),
         'until': min(day for day in (info.get('feed_end_date'), last_day(archive)) if day),
         **({'licence': options.licence} if options.licence else {}),
+        **({'partial': 1} if network in CITY_ONLY else {}),
         'stops': [[a['name'], round(a['lat'] * 1e5), round(a['lon'] * 1e5), a['quays']] for a in areas],
         'lines': lines,
     }

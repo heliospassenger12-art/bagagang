@@ -239,7 +239,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
       lines: [
         t(network.dated ? 'live.help' : 'live.helpUndated', { brand: network.brand }),
         ...(network.silent?.includes('metro') ? [t('live.noMetro', { brand: network.brand })] : []),
-        t('live.helpTouch'),
+        t(network.delaysOnly ? 'live.helpTouchOnly' : 'live.helpTouch'),
         t('live.helpPrivate'),
         ...(plan ? [t('live.helpSource', { credit: network.credit, licence: network.licence, date: formatDayLong(plan.date) })] : []),
       ],
@@ -276,6 +276,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
         stop={stop}
         lines={linesHere(plan, stop.index)}
         departures={nextOnes}
+        untold={network.delaysOnly}
         failing={board.failing || offline}
         brand={network.brand}
         silentMetro={!!network.silent?.includes('metro') && linesHere(plan, stop.index).some(({ kind }) => kind === 'metro')}

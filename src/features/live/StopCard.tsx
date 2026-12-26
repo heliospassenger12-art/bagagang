@@ -18,6 +18,8 @@ interface StopCardProps {
   failing: boolean;
   /** Nom du réseau : c'est lui qui annonce les passages. */
   brand: string;
+  /** Vrai : ce réseau ne publie aucune heure de passage. */
+  untold?: boolean;
   /** Vrai : un métro passe ici, et le réseau n'en dit rien. */
   silentMetro?: boolean;
   timezone: string;
@@ -31,7 +33,7 @@ interface StopCardProps {
 }
 
 /** Un arrêt : ses lignes et ses prochains départs. Toucher un départ montre le véhicule qui arrive. */
-export function StopCard({ stop, lines, departures, failing, brand, silentMetro = false, timezone, maxHeight, onMap, onPick, onLine, onClose }: StopCardProps) {
+export function StopCard({ stop, lines, departures, untold = false, failing, brand, silentMetro = false, timezone, maxHeight, onMap, onPick, onLine, onClose }: StopCardProps) {
   const { colors, spacing } = useTheme();
   return (
     <LivePanel
@@ -47,7 +49,7 @@ export function StopCard({ stop, lines, departures, failing, brand, silentMetro 
               {stop.name}
             </Text>
             <Text variant="footnote" tone="secondary">
-              {t('live.departures')}
+              {t(untold ? 'live.linesHere' : 'live.departures')}
             </Text>
           </View>
         </>
@@ -67,9 +69,9 @@ export function StopCard({ stop, lines, departures, failing, brand, silentMetro 
         </ScrollView>
       ) : (
         <View style={[styles.empty, { gap: spacing.sm }]}>
-          {departures || failing ? <Icon name={departures ? 'moon-outline' : 'cloud-offline-outline'} size={18} tone="tertiary" /> : <ActivityIndicator color={colors.primary} />}
+          {departures || failing || untold ? <Icon name={untold ? 'time-outline' : departures ? 'moon-outline' : 'cloud-offline-outline'} size={18} tone="tertiary" /> : <ActivityIndicator color={colors.primary} />}
           <Text variant="subhead" tone="secondary" style={styles.flex} testID="live-stop-empty">
-            {departures ? t(silentMetro ? 'live.noMetro' : 'live.noDepartures', { brand }) : t(failing ? 'live.boardSilent' : 'live.connecting')}
+            {untold ? t('live.untold', { brand }) : departures ? t(silentMetro ? 'live.noMetro' : 'live.noDepartures', { brand }) : t(failing ? 'live.boardSilent' : 'live.connecting')}
           </Text>
         </View>
       )}
