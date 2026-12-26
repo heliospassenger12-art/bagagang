@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Icon, Text, useTheme, type IconName } from '@/ui';
 
-/** Un bout de la ligne : la ville (ou la gare) et l'heure. */
+/** Un bout de la ligne : la ville (ou la gare) et l'heure ; pour un avion du radar, le code de l'aéroport à la place. */
 export interface TripEnd {
   name: string;
   time: string;

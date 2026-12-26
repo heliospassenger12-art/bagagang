@@ -16,23 +16,38 @@ import { haptics } from '@/services/haptics';
 import { journeySkies } from '@/services/journeyWeather';
 
 import type { Radar, RadarKind } from './radar';
+import { usePlaneRadar } from './usePlaneRadar';
 import { useTrainRadar } from './useTrainRadar';
 
-/** Les rails connus s'écartent parfois de quelques dizaines de mètres : plus près, le train roulerait à côté. */
-const CLOSEST = 13.6;
-/** On regardait une rue : le radar s'ouvre d'un peu plus haut. */
-const STREETS = 12.4;
+/** Les hauteurs (zooms) d'où l'on regarde. */
+interface Heights {
+  /** On ne descend pas plus bas. */
+  closest: number;
+  /** On regardait des rues (plus bas que `streets`) : le radar s'ouvre d'un peu plus haut. */
+  streets: number;
+  above: number;
+  /** En descendant du véhicule, assez loin pour revoir les autres autour de lui. */
+  around: number;
+}
+const HEIGHTS: Record<RadarKind, Heights> = {
+  // Plus bas, un avion traverserait l'écran en quelques secondes.
+  planes: { closest: 11.5, streets: 8.5, above: 7, around: 6.4 },
+  // Les rails connus s'écartent parfois de quelques dizaines de mètres : plus près, le train roulerait à côté.
+  trains: { closest: 13.6, streets: 12.4, above: 10, around: 8.6 },
+};
 /** Toucher un véhicule s'en approche au moins jusque-là. */
 const REGION = 6;
-/** Assez loin pour revoir les autres autour de lui. */
-const AROUND = 8.6;
+/** Des avions, une région à la fois ; et si l'on regardait la Terre entière, celle de France et de ses voisins. */
+const SKY = { lon: 5.5, lat: 48, zoom: 5.6 };
 /** À bord, le véhicule se tient un peu sous le milieu : on voit le chemin devant lui, et le ciel. */
 const HEADROOM = 0.14;
 
 const NOBODY: readonly EarthTraveller[] = [];
 
-/** Le relevé couvre la France et les gares voisines : de plus loin, on y vole. */
-const awayFromFrance = ({ lon, lat, zoom }: GlobeSight) => zoom < 3.9 || lon < -6.5 || lon > 11 || lat < 41 || lat > 52;
+/** De plus loin, on ne regardait aucun endroit en particulier. */
+const FAR = 3.9;
+/** Le relevé des trains couvre la France et les gares voisines. */
+const awayFromFrance = ({ lon, lat, zoom }: GlobeSight) => zoom < FAR || lon < -6.5 || lon > 11 || lat < 41 || lat > 52;
 
 export interface GlobeRadar {
   radar: Radar;
@@ -49,9 +64,10 @@ export interface GlobeRadar {
   maxZoom: number | undefined;
   onSight: (sight: GlobeSight, news: EarthMapNews) => void;
   pick: (id: string) => void;
-  start: () => void;
+  /** On vient de choisir ce radar : la carte se place au bon endroit. */
+  start: (kind: RadarKind) => void;
   stop: () => void;
-  /** Revoir tout le pays. */
+  /** Revoir tout le pays, ou toute la région. */
   home: () => void;
   /** S'approcher assez pour tout voir. */
   closer: () => void;
@@ -60,7 +76,7 @@ export interface GlobeRadar {
   recenter: () => void;
 }
 
-/** Le radar du globe : ce qui roule en ce moment, le véhicule touché, et le voyage à son bord. `kind` : `null`, éteint. */
+/** Le radar du globe : ce qui vole ou roule en ce moment, le véhicule touché, et le voyage à son bord. `kind` : `null`, éteint. */
 export function useGlobeRadar(kind: RadarKind | null, globe: RefObject<GlobeEarthHandle | null>, color: string): GlobeRadar {
   const { width, height } = useWindowDimensions();
   const tall = height / width;
@@ -69,33 +85,37 @@ export function useGlobeRadar(kind: RadarKind | null, globe: RefObject<GlobeEart
   const [freed, setFreed] = useState(false);
   const [duskAtStart, setDuskAtStart] = useState(false);
 
-  const radar = useTrainRadar(kind === 'trains', view, width);
+  const planes = usePlaneRadar(kind === 'planes', view);
+  const trains = useTrainRadar(kind === 'trains', view, width);
+  const radar = kind === 'planes' ? planes : trains;
   const { chosen, choose, now, travellers: others } = radar;
   const track = chosen?.track ?? null;
   const [chosenId, chosenKind, paint] = [chosen?.id ?? null, chosen?.kind ?? 'train', chosen?.paint];
   const aboardId = boarded && track ? chosenId : null;
   const aboard = aboardId !== null;
 
-  // --- Le ciel, seulement à bord : des points arrondis à 10 km sur le trajet du train partent au service météo ----------
+  // --- Le ciel, seulement à bord : des points arrondis à 10 km sur le trajet du véhicule partent au service météo --------
   const [skies, setSkies] = useState<{ id: string; list: readonly JourneySky[] } | null>(null);
   const asked = useRef<string | null>(null);
+  const [skyKey, skyTrack] = [chosen?.sky?.key ?? null, chosen?.sky?.track ?? null];
   useEffect(() => {
-    if (!aboardId || !track || asked.current === aboardId) return;
-    asked.current = aboardId;
-    const [first, last] = [track[0], track[track.length - 1]];
+    if (!aboardId || !skyTrack || asked.current === skyKey) return;
+    asked.current = skyKey;
+    const [first, last] = [skyTrack[0], skyTrack[skyTrack.length - 1]];
     const km = kmBetween({ latitude: first[1], longitude: first[0] }, { latitude: last[1], longitude: last[0] });
-    void journeySkies(track, km).then((list) => {
+    void journeySkies(skyTrack, km).then((list) => {
       if (list.length > 0) setSkies({ id: aboardId, list });
-      else if (asked.current === aboardId) asked.current = null;
+      else if (asked.current === skyKey) asked.current = null;
     });
-  }, [aboardId, track]);
+  }, [aboardId, skyKey, skyTrack]);
   const weather = skies?.id === chosenId ? skies?.list : undefined;
 
   const travellers = useMemo<readonly EarthTraveller[]>(() => {
     if (chosenId === null || !track) return others;
     const mine: EarthTraveller = { id: chosenId, kind: chosenKind, track, color, paint };
-    // À bord, on est seul avec lui, dans son ciel.
-    return aboard ? [{ ...mine, weather }] : [...others.filter(({ id }) => id !== chosenId), { ...mine, small: true, picked: true }];
+    // À bord, on est seul avec lui, dans son ciel. Un avion y reste blanc : il ne change pas de couleur en vol.
+    if (aboard) return [{ ...mine, paint: chosenKind === 'plane' ? undefined : paint, weather }];
+    return [...others.filter(({ id }) => id !== chosenId), { ...mine, small: true, picked: true }];
   }, [others, chosenId, chosenKind, track, color, paint, weather, aboard]);
 
   const spot = track ? spotAt(track, now) : null;
@@ -118,14 +138,22 @@ export function useGlobeRadar(kind: RadarKind | null, globe: RefObject<GlobeEart
     [kind, boarded, tall],
   );
 
-  const start = useCallback(() => {
-    const seen = globe.current?.sight() ?? null;
-    setView(seen && { ...seen, tall });
-    const middle = seen && !awayFromFrance(seen) ? seen : { lon: 2.5, lat: 46.6 };
-    setDuskAtStart(sunAt(middle.lon, middle.lat, Date.now()).height < NIGHT_BELOW);
-    if (!seen || awayFromFrance(seen)) globe.current?.fit(FRANCE, 1600);
-    else if (seen.zoom > STREETS) globe.current?.fly({ lon: seen.lon, lat: seen.lat, zoom: 10 }, { ms: 1200 });
-  }, [globe, tall]);
+  const start = useCallback(
+    (next: RadarKind) => {
+      const seen = globe.current?.sight() ?? null;
+      const flying = next === 'planes';
+      // On reste où l'on était ; sinon, on va là où il y en a à voir (et l'on ne demande rien pour l'endroit que l'on quitte).
+      const here = seen && (flying ? seen.zoom >= FAR : !awayFromFrance(seen)) ? seen : null;
+      setView(here && { ...here, tall });
+      const { lon, lat } = here ?? (flying ? SKY : { lon: 2.5, lat: 46.6 });
+      setDuskAtStart(sunAt(lon, lat, Date.now()).height < NIGHT_BELOW);
+      if (!here && !flying) return globe.current?.fit(FRANCE, 1600);
+      const { streets, above } = HEIGHTS[next];
+      const zoom = !here || (flying && here.zoom < SKY.zoom) ? SKY.zoom : here.zoom > streets ? above : null;
+      if (zoom !== null) globe.current?.fly({ lon, lat, zoom, pitch: 0, bearing: 0 }, { ms: 1400 });
+    },
+    [globe, tall],
+  );
 
   const pick = useCallback(
     (id: string) => {
@@ -149,21 +177,26 @@ export function useGlobeRadar(kind: RadarKind | null, globe: RefObject<GlobeEart
   const leave = useCallback(() => {
     haptics.light();
     setBoarded(false);
-    if (spot) globe.current?.fly({ lon: spot.lon, lat: spot.lat, zoom: AROUND, pitch: 0, bearing: 0 }, { ms: 1400 });
-  }, [globe, spot]);
+    if (!track || kind === null) return;
+    const { lon, lat } = spotAt(track, Date.now());
+    globe.current?.fly({ lon, lat, zoom: HEIGHTS[kind].around, pitch: 0, bearing: 0 }, { ms: 1400 });
+  }, [globe, kind, track]);
   const stop = useCallback(() => {
     setBoarded(false);
     choose(null);
   }, [choose]);
   const home = useCallback(() => {
     choose(null);
-    globe.current?.fit(FRANCE, 1600);
-  }, [choose, globe]);
+    const seen = kind === 'planes' ? globe.current?.sight() : null;
+    if (seen) globe.current?.fly({ lon: seen.lon, lat: seen.lat, zoom: SKY.zoom, pitch: 0, bearing: 0 }, { ms: 1400 });
+    else globe.current?.fit(FRANCE, 1600);
+  }, [choose, globe, kind]);
   const closer = useCallback(() => {
     const seen = globe.current?.sight();
     if (seen) globe.current?.fly({ lon: seen.lon, lat: seen.lat, zoom: ALL_TRAINS_ZOOM + 0.4 }, { ms: 1000 });
   }, [globe]);
   const recenter = useCallback(() => setFreed(false), []);
+  const closest = kind === null ? null : HEIGHTS[kind].closest;
 
   return {
     radar,
@@ -175,7 +208,7 @@ export function useGlobeRadar(kind: RadarKind | null, globe: RefObject<GlobeEart
     travellers: kind === null ? NOBODY : travellers,
     aboardId,
     // Venu de tout près, on recule d'abord : la limite ne s'applique qu'une fois plus haut.
-    maxZoom: kind !== null && view && view.zoom < CLOSEST ? CLOSEST : undefined,
+    maxZoom: closest !== null && view && view.zoom < closest ? closest : undefined,
     onSight,
     pick,
     start,

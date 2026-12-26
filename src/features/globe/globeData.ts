@@ -11,12 +11,12 @@ import { FAMILY_ICONS } from '@/features/earth/placePin';
 import { isRadarKind, RADAR_KINDS, type RadarKind } from '@/features/radar/radar';
 import type { GlobePinColor, IconName, Tone } from '@/ui';
 
-/** Ce que le globe montre : tout, les idées de voyage, ce qui roule en ce moment, les stations de ski, ou une seule famille de lieux. */
+/** Ce que le globe montre : tout, les idées de voyage, ce qui vole ou roule en ce moment, les stations de ski, ou une seule famille de lieux. */
 export type GlobeFilter = 'all' | 'ideas' | RadarKind | 'ski' | PlaceFamily;
 
 export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', ...RADAR_KINDS, 'ski', ...PLACE_FAMILIES];
 
-/** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées », « Trains » et « Ski ». */
+/** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées », « Avions », « Trains » et « Ski ». */
 export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
   return (PLACE_FAMILIES as readonly string[]).includes(filter);
 }
@@ -24,6 +24,7 @@ export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
 export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   all: 'earth',
   ideas: 'heart',
+  planes: 'airplane',
   trains: 'train',
   ski: 'snow',
   ...FAMILY_ICONS,
@@ -33,6 +34,7 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
 export const FILTER_TONES: Record<GlobeFilter, Tone> = {
   all: 'primary',
   ideas: 'accent',
+  planes: 'primary',
   trains: 'primary',
   ski: 'primary',
   sights: 'warning',

@@ -16,7 +16,7 @@ const RAD = Math.PI / 180;
 const STEPS = 96;
 
 /** Le plus court chemin autour de la Terre ; `share` : 0 au départ, 1 à l'arrivée. */
-function alongEarth(from: JourneyPlace, to: JourneyPlace, share: number): PathPoint {
+export function alongEarth(from: Pick<JourneyPlace, 'latitude' | 'longitude'>, to: Pick<JourneyPlace, 'latitude' | 'longitude'>, share: number): PathPoint {
   const [x1, y1, x2, y2] = [from.longitude * RAD, from.latitude * RAD, to.longitude * RAD, to.latitude * RAD];
   const angle = Math.max(1e-9, kmBetween(from, to) / 6371);
   const p = Math.sin((1 - share) * angle) / Math.sin(angle);
@@ -41,7 +41,7 @@ const smooth = (value: number) => {
 };
 
 /** Altitude de croisière : un petit saut de puce ne monte pas aussi haut qu'une traversée. */
-const cruise = (km: number) => 4500 + 6700 * smooth((km - 150) / 900);
+export const cruise = (km: number) => 4500 + 6700 * smooth((km - 150) / 900);
 
 /** Le vol minute par minute : il roule, monte, avance, descend, roule encore. */
 function flightTrack(journey: Journey): JourneyPoint[] {

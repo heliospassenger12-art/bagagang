@@ -14,6 +14,7 @@ Rien ici ne demande de clé ni de compte.
 | Contours des côtes et profondeur des mers | Natural Earth ; tuiles d'altitude « terrarium » | Domaine public |
 | Lettres géantes | Fredoka | OFL |
 | Icônes des épingles | Ionicons | MIT |
+| Avion, train, autocar, voiture et bateau en 3D | Dessinés pour BagaGang avec Higgsfield (`docs/vehicules/README.md`) | Conditions de Higgsfield |
 
 Ce qui est DESSINÉ, donc à ne jamais présenter comme vrai : arbres, couleurs des toits et des façades, volets, clochers.
 Une hauteur d'immeuble absente d'OpenStreetMap est estimée d'après les voisins.
@@ -31,6 +32,7 @@ la ville (à moins de 7 km de l'endroit regardé, posé sur le relief).
   `ne/` = `ne_10m_land`, `ne_10m_minor_islands` et `ne_10m_lakes` de Natural Earth, en GeoJSON).
 - `assets/images/earth/` : la Terre immobile montrée pendant le chargement, et la vue de Bordeaux de la carte « En direct »
   (`scripts/earth/affiches.cjs`).
+- `public/earth/vehicles/` : les véhicules en 3D (`docs/vehicules/fabriquer.cjs`).
 - `public/earth/*.js`, `version.json` : le moteur du site (`npm run earth`).
 - `assets/earth/page.html` : la page que l'app iPhone emporte avec elle, avec tout le code du moteur dedans (`npm run earth`,
   depuis `scripts/earth/page.html`, écrite à la main).

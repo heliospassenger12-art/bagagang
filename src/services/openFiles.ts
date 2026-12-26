@@ -16,8 +16,15 @@ export function siteFile(path: string): string | null {
   return SITE ? `${SITE}/${path}` : null;
 }
 
-/** Ne lève jamais d'erreur : `null` = pas de réponse, ou pas la bonne. */
-export async function readOpen<T>(url: string, ms: number, cache: 'default' | 'no-store', take: (response: Response) => Promise<T>, signal?: AbortSignal): Promise<T | null> {
+/** Ne lève jamais d'erreur : `null` = pas de réponse, ou pas la bonne. `absent` : ce que veut dire « ce fichier n'existe pas ». */
+export async function readOpen<T>(
+  url: string,
+  ms: number,
+  cache: 'default' | 'no-store',
+  take: (response: Response) => Promise<T>,
+  signal?: AbortSignal,
+  absent: T | null = null,
+): Promise<T | null> {
   const controller = new AbortController();
   const stop = () => controller.abort();
   const timer = setTimeout(stop, ms);
@@ -26,7 +33,7 @@ export async function readOpen<T>(url: string, ms: number, cache: 'default' | 'n
     const response = await fetch(url, { signal: controller.signal, cache, credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!response.ok || Number(response.headers.get('content-length')) > MAX_DOWNLOAD) {
       stop();
-      return null;
+      return response.status === 404 ? absent : null;
     }
     return await take(response);
   } catch {

@@ -95,6 +95,13 @@ l'iPhone).
   cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
   contacté.
+- **« Avions »** (les avions en direct, sur le globe) : éteint tant que vous ne le choisissez pas. Tant qu'il est allumé
+  et à l'écran, votre appareil demande une fois par minute les avions de ligne qui volent là où vous regardez. Il n'envoie
+  que la case du monde affichée (200 km de côté environ), jamais votre position. Dans l'app, la demande va à **adsb.lol**,
+  un service ouvert de passionnés d'aviation, qui voit donc votre adresse IP ; sur le site, quand les avions y sont
+  proposés, elle passe par notre serveur (Supabase), et adsb.lol ne voit que lui. Si vous touchez un avion, votre
+  appareil demande à adsb.lol le trajet habituel de ce numéro de vol ; si vous montez à bord, la météo de son trajet à
+  **Open-Meteo** (quelques points, arrondis à 10 km environ).
 - **« Trains »** (les trains en direct, sur le globe) : éteint tant que vous ne le choisissez pas. Tant qu'il est
   allumé et à l'écran, votre appareil lit toutes les deux minutes les horaires de tous les trains de la SNCF, d'un seul
   bloc, sur **transport.data.gouv.fr**. Ce service voit votre adresse IP, jamais l'endroit ni le train que vous regardez.

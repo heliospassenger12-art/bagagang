@@ -36,6 +36,7 @@ function Fact({ icon, label, tone = 'secondary' }: { icon: IconName; label: stri
 
 /** Une couleur de la carte ; « + » : à voir de plus près. */
 function Tint({ label, color, closer, onCloser }: RadarTint & { onCloser: () => void }) {
+  const { colors } = useTheme();
   if (closer) {
     return (
       <PressableScale onPress={onCloser} hitSlop={14} style={styles.fact} accessibilityRole="button" accessibilityLabel={t('radar.closer', { name: label })} testID="radar-closer">
@@ -48,7 +49,7 @@ function Tint({ label, color, closer, onCloser }: RadarTint & { onCloser: () => 
   }
   return (
     <View style={styles.fact}>
-      <View style={[styles.tint, { backgroundColor: color }]} />
+      <View style={[styles.tint, { backgroundColor: color, borderColor: colors.border }]} />
       <Text variant="footnote" tone="secondary">
         {label}
       </Text>
@@ -94,15 +95,11 @@ export function RadarCard({ radar, icon, color, aboard, sky, onCloser, onBoard, 
   }
 
   const { kind, track, facts } = radar.chosen;
-  const { title, status, from, to, share, late, note } = facts;
+  const { title, status, line, spoken, note } = facts;
   return (
     <View style={frame} onLayout={onLayout} testID="radar-chosen">
       <View style={[styles.row, { gap: spacing.sm }]}>
-        <View
-          style={styles.flex}
-          accessible
-          accessibilityRole="header"
-          accessibilityLabel={t('radar.a11y', { title, status, from: from.name, departure: from.time, to: to.name, arrival: to.time })}>
+        <View style={styles.flex} accessible accessibilityRole="header" accessibilityLabel={spoken}>
           <Text variant="headline" numberOfLines={1} testID="radar-title">
             {title}
           </Text>
@@ -112,7 +109,7 @@ export function RadarCard({ radar, icon, color, aboard, sky, onCloser, onBoard, 
         </View>
         {aboard ? null : <IconButton icon="close" size="sm" onPress={() => radar.choose(null)} accessibilityLabel={t('radar.close')} testID="radar-close" />}
       </View>
-      <TripLine from={from} to={to} share={share} late={late} icon={VEHICLE_ICONS[kind]} color={color} />
+      {line ? <TripLine {...line} icon={VEHICLE_ICONS[kind]} color={color} /> : null}
       <View style={[styles.row, { gap: spacing.sm }]}>
         <View style={[styles.flex, { gap: 2 }]}>
           <View style={[styles.facts, { columnGap: spacing.lg }]}>
@@ -148,5 +145,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 2 },
   fact: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  tint: { width: 10, height: 10, borderRadius: 5 },
+  // Un liseré : le blanc se voit aussi sur une fiche claire.
+  tint: { width: 10, height: 10, borderRadius: 5, borderWidth: StyleSheet.hairlineWidth },
 });

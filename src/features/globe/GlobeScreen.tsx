@@ -91,7 +91,7 @@ export function GlobeScreen() {
       setFilter(next);
       stopRadar();
       setRadarNight(null);
-      if (isRadarKind(next)) startRadar();
+      if (isRadarKind(next)) startRadar(next);
       // Une fiche ouverte qui ne correspond plus au tri se referme.
       setSelected((current) => {
         if (!current || isRadarKind(next)) return null;

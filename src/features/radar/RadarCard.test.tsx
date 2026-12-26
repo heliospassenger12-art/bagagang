@@ -40,16 +40,23 @@ const train: RadarChoice = {
     [2.37, 48.84, 0, 0],
     [4.86, 45.76, 0, 7_200_000],
   ],
+  sky: null,
   facts: {
     title: 'TGV INOUI 6964',
     status: 'Prochain arrêt : Lyon Part Dieu, 12:04',
-    from: { name: 'Paris Gare de Lyon', time: '10:00' },
-    to: { name: 'Lyon Part Dieu', time: '12:04' },
-    share: 0.4,
-    late: '+10 min',
+    line: { from: { name: 'Paris Gare de Lyon', time: '10:00' }, to: { name: 'Lyon Part Dieu', time: '12:04' }, share: 0.4, late: '+10 min' },
+    spoken: 'TGV INOUI 6964, lu en entier',
     facts: [],
     note: 'Position calculée d’après les horaires de la SNCF',
   },
+};
+/** Un avion dont on ne connaît pas le trajet. */
+const plane: RadarChoice = {
+  id: '4d00dc',
+  kind: 'plane',
+  track: train.track,
+  sky: null,
+  facts: { title: 'Luxair · LGL3783', status: 'En montée à 2 370 m, 510 km/h', line: null, spoken: 'Luxair, lu en entier', facts: [{ icon: 'airplane-outline', label: 'Embraer E195-E2' }], note: 'Position vraie' },
 };
 const rest: Radar = {
   travellers: [],
@@ -103,6 +110,14 @@ describe('la fiche du radar', () => {
     expect(calls.onBoard).toHaveBeenCalledTimes(1);
     await press('radar-close');
     expect(rest.choose).toHaveBeenCalledWith(null);
+  });
+
+  it('un avion au trajet inconnu : on le dit sans rien inventer, et l’on peut monter à bord', async () => {
+    await show({ chosen: plane });
+    for (const words of ['Luxair · LGL3783', 'En montée', 'Embraer E195-E2', 'Position vraie']) expect(allText()).toContain(words);
+    expect(allText()).not.toContain('Paris');
+    expect(root.container.queryAll((node) => node.props.accessibilityLabel === 'Luxair, lu en entier')).not.toHaveLength(0);
+    expect(byTestId('radar-board')).not.toHaveLength(0);
   });
 
   it('un train que l’on ne sait pas placer : pas de « Monter à bord »', async () => {

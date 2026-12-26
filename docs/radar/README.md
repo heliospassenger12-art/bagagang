@@ -1,7 +1,37 @@
-# Le radar : les trains en direct, sur le globe
+# Le radar : les avions et les trains en direct, sur le globe
 
-« Trains », sur le globe (`src/features/radar/`), est **éteint tant qu'on ne le choisit pas**. Il montre les trains que la SNCF
-annonce, tous en même temps, là où ils devraient être.
+« Avions » et « Trains », sur le globe (`src/features/radar/`), sont **éteints tant qu'on ne les choisit pas**. Un seul à la
+fois. Toucher un véhicule ouvre sa fiche ; « Monter à bord » l'accompagne en 3D, sous le ciel de l'heure et la météo du lieu.
+`useGlobeRadar.ts` tient la caméra et la météo, `useTrainRadar.ts` et `usePlaneRadar.ts` savent chacun lire et dire leurs
+véhicules. Un nouveau genre de véhicule = un `RadarKind` de plus.
+
+## Les avions
+
+- **La source** : [adsb.lol](https://www.adsb.lol/docs/open-data/api/) (ODbL, sans compte ni clé). Les avions disent eux-mêmes où
+  ils sont ; des passionnés les écoutent avec une antenne. **500 demandes par jour et par adresse IP** : une demande par minute,
+  et seulement écran regardé. Ce n'est pas un outil de navigation : un avion absent n'a peut-être été écouté par personne.
+- **Une case à la fois** (`CELL_MILES`, `nextCell`) : le monde est coupé en cases de 2° sur 3° ; on demande les avions à moins de
+  463 km de leur milieu. Le service ne connaît que la case.
+- **De vraies positions, 75 secondes plus tard** (`DELAY_MS`) : l'avion va d'une position REÇUE à la suivante, jamais au-delà de la
+  dernière. Sans nouvelles, il y attend, puis disparaît (`isQuiet`).
+- **Avions de ligne seulement** : compagnie ET modèle doivent être dans `public/radar/planes.json`. Ni avion privé, ni
+  hélicoptère, ni militaire, ni avion dont le propriétaire demande la discrétion.
+- **Son trajet** est celui que ce numéro de vol fait d'habitude (`fetchFlightRoute`, CC0), demandé seulement si l'on touche l'avion.
+  `flightLeg` ne l'écrit que s'il colle avec sa position et son cap. Jamais d'heure d'arrivée : personne ne nous la donne.
+- **Sur le site**, adsb.lol ne répond pas aux pages web : il faut le relais `supabase/functions/avions`. Son adresse est dans
+  `EXPO_PUBLIC_PLANE_RELAY`, donnée à la construction du site ; sans elle, la tuile « Avions » n'apparaît pas (`canSeePlanes`).
+  L'app iPhone lit adsb.lol directement.
+- **Mettre le relais en ligne** (accord du propriétaire obligatoire) : fonction `avions`, **sans** vérification de compte
+  (`verify_jwt` désactivé, le globe s'ouvre sans compte), puis `EXPO_PUBLIC_PLANE_RELAY` dans `.github/workflows/web.yml`. Tous les
+  visiteurs du site partagent alors les 500 demandes du jour : au-delà, l'écran dit « Pas de nouvelles des avions ».
+- **Écartés**, car réservés à un usage non commercial ou payants : OpenSky, adsb.fi, airplanes.live, ADS-B Exchange.
+
+`planes.json` (compagnies, modèles) et `airports.json` (6 292 aéroports) sont **FABRIQUÉS** par `avions.py` et `aeroports.py` :
+leurs explications sont en tête de chaque programme. On corrige le programme, jamais le fichier.
+
+## Les trains
+
+Le radar montre les trains que la SNCF annonce, tous en même temps, là où ils devraient être.
 
 - **La source** : les horaires temps réel de la SNCF, sur
   [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/horaires-sncf) (ODbL, sans compte ni clé, lisible depuis un
@@ -20,7 +50,6 @@ voies (`public/radar/rails.json`), et `src/domain/rails.ts` y cherche le chemin 
 train sur ses rails.
 
 **`rails.json` est FABRIQUÉ : on ne le modifie jamais à la main.** On corrige `rails.py`, puis on relance.
-Les aéroports ont leurs explications en tête d'`aeroports.py`.
 
 ## D'où viennent les données
 

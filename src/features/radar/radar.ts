@@ -1,12 +1,14 @@
 import type { JourneyPoint } from '@/domain/journeyPath';
 import type { EarthTraveller } from '@/earth/protocol';
-import type { TripEnd } from '@/features/journey/TripLine';
+import type { TripLineProps } from '@/features/journey/TripLine';
+import { canSeePlanes } from '@/services/planeRadar';
 import type { IconName, TextTone } from '@/ui';
 
 /** Ce que le radar sait suivre sur le globe. Rien ne s'affiche tant qu'on ne l'a pas choisi. */
-export type RadarKind = 'trains';
+export type RadarKind = 'planes' | 'trains';
 
-export const RADAR_KINDS: readonly RadarKind[] = ['trains'];
+/** Ce qu'il peut suivre ICI : sur le site, les avions attendent leur relais. */
+export const RADAR_KINDS: readonly RadarKind[] = canSeePlanes() ? ['planes', 'trains'] : ['trains'];
 
 export function isRadarKind(value: string): value is RadarKind {
   return (RADAR_KINDS as readonly string[]).includes(value);
@@ -17,11 +19,10 @@ export interface RadarFacts {
   title: string;
   /** Où il en est, en une phrase. */
   status: string;
-  from: TripEnd;
-  to: TripEnd;
-  /** Chemin déjà fait, de 0 à 1. */
-  share: number;
-  late: string | null;
+  /** D'où il vient, où il va ; `null` : on ne le sait pas. */
+  line: Pick<TripLineProps, 'from' | 'to' | 'share' | 'late'> | null;
+  /** Lu par VoiceOver à la place de tout ce qui précède. */
+  spoken: string;
   facts: readonly { icon: IconName; label: string; tone?: TextTone }[];
   /** D'où vient sa position. */
   note: string;
@@ -30,9 +31,11 @@ export interface RadarFacts {
 export interface RadarChoice {
   id: string;
   kind: EarthTraveller['kind'];
-  /** Son chemin entier, daté ; `null` : on ne sait pas le placer. */
+  /** Son chemin, daté ; `null` : on ne sait pas le placer. */
   track: readonly JourneyPoint[] | null;
-  /** Couleur de sa carrosserie, la même qu'en petit. */
+  /** Le chemin à montrer au service météo une fois à bord ; une autre `key`, et l'on redemande. */
+  sky: { key: string; track: readonly JourneyPoint[] } | null;
+  /** Sa couleur sur la carte. */
   paint?: string;
   facts: RadarFacts;
 }

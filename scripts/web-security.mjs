@@ -62,6 +62,8 @@ const connect = [
   'https://proxy.transport.data.gouv.fr',
   // … et les passages du Mans (Setram), que le portail ne redonne pas
   'https://eur.mecatran.com',
+  // Radar des avions : le trajet habituel d'un numéro de vol (les positions, elles, passent par notre relais, chez Supabase)
+  'https://vrs-standing-data.adsb.lol',
 ];
 
 export const POLICY = [

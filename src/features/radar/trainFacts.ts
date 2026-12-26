@@ -26,13 +26,18 @@ export function trainFacts(train: RadarTrain, now: number): RadarFacts {
   const [from, to] = [calls[0], calls[calls.length - 1]];
   const news = trainNews(train, now);
   const onTime = news !== null && news.late <= 0 && to.late <= 0;
-  return {
-    title: `${t(`radar.trains.family.${family}`)} ${number}`,
-    status: statusOf(train, now, to),
+  const [title, status] = [`${t(`radar.trains.family.${family}`)} ${number}`, statusOf(train, now, to)];
+  const line = {
     from: { name: stationName(from.name), time: trainTime(from.departs) },
     to: { name: stationName(to.name), time: trainTime(to.arrives) },
     share: news?.share ?? 1,
     late: to.late > 0 ? t('radar.late', { time: durationLabel(to.late) }) : null,
+  };
+  return {
+    title,
+    status,
+    line,
+    spoken: t('radar.trains.a11y', { title, status, from: line.from.name, departure: line.from.time, to: line.to.name, arrival: line.to.time }),
     facts: onTime ? [{ icon: 'checkmark-circle-outline', label: t('radar.onTime'), tone: 'success' }] : [],
     note: t('radar.trains.note'),
   };

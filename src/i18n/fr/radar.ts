@@ -1,4 +1,4 @@
-/** Textes du radar : les trains en route, sur le globe. */
+/** Textes du radar : les avions et les trains en route, sur le globe. */
 export const radar = {
   offline: 'Pas de connexion',
   offlineHint: 'Le radar a besoin d’Internet.',
@@ -10,10 +10,46 @@ export const radar = {
   closer: '{name} : s’approcher pour les voir',
   onTime: 'À l’heure',
   late: '+{time}',
-  /** Lu par VoiceOver : le véhicule touché, où il en est, puis ses deux bouts. */
-  a11y: '{title}. {status}. De {from}, {departure}, à {to}, {arrival}.',
+
+  planes: {
+    home: 'Revoir toute la région',
+    onScreen: { one: '{count} avion · touchez-le', other: '{count} avions · touchez-en un' },
+    many: 'Plus de {count} avions · touchez-en un',
+    around: 'Seulement autour du milieu de l’écran : approchez-vous.',
+    loading: 'Recherche des avions…',
+    silent: 'Pas de nouvelles des avions',
+    none: 'Aucun avion par ici',
+    noneHint: 'Le ciel est vide, ou personne ne les écoute d’ici.',
+    phase: { climb: 'Monte', level: 'Stable', descent: 'Descend' },
+
+    doing: {
+      climb: 'En montée à {metres}\u202fm, {speed}\u202fkm/h',
+      cruise: 'En croisière à {metres}\u202fm, {speed}\u202fkm/h',
+      level: 'En vol à {metres}\u202fm, {speed}\u202fkm/h',
+      descent: 'En descente à {metres}\u202fm, {speed}\u202fkm/h',
+    },
+    last: 'Dernière position à {time}',
+    lastNear: 'Dernière position à {time}, près de {name}',
+    left: 'encore {distance}',
+    note: 'Position vraie, montrée avec une minute de retard.',
+    noteRoute: 'Trajet habituel de ce vol.',
+    /** Lus par VoiceOver : l'avion touché, ce qu'il fait, puis ses deux bouts s'ils sont connus. */
+    a11y: '{title}. {status}. De {from} à {to}.',
+    a11yAlone: '{title}. {status}.',
+
+    infoTitle: 'Les avions en direct',
+    infoTime: 'Dernières positions reçues : {time}.',
+    infoWho: 'Un avion dit lui-même où il est. Des passionnés l’écoutent avec une antenne, et adsb.lol réunit leurs relevés : ces positions sont vraies.',
+    infoDelay: 'Elles arrivent une fois par minute : l’avion est montré avec une minute de retard. Sans nouvelles, il attend à sa dernière position, puis il disparaît.',
+    infoWhich: 'On voit les avions des compagnies aériennes, là où quelqu’un les écoute. Ni avions privés, ni hélicoptères, ni avions militaires.',
+    infoRoute: 'Le trajet est celui que ce numéro de vol fait d’habitude. S’il ne colle pas avec sa position, on ne l’écrit pas. Pour l’heure d’arrivée, demandez à la compagnie.',
+    infoPrivate: 'Ne partent du téléphone que la région regardée (200 km de côté), le numéro de l’avion touché et, une fois à bord, quelques points de son trajet pour la météo. Jamais votre position.',
+    infoCredit: 'Positions : adsb.lol, licence ODbL. Compagnies, avions et trajets : Virtual Radar Server, domaine public (CC0).',
+  },
 
   trains: {
+    /** Lu par VoiceOver : le train touché, où il en est, puis ses deux bouts. */
+    a11y: '{title}. {status}. De {from}, {departure}, à {to}, {arrival}.',
     home: 'Revoir toute la France',
     onScreen: { one: '{count} train · touchez-le', other: '{count} trains · touchez-en un' },
     loading: 'Recherche des trains…',
@@ -45,7 +81,7 @@ export const radar = {
     infoPlace: 'La SNCF donne l’heure de chaque train dans chaque gare, retards compris, mais pas sa position. BagaGang la calcule : elle est proche de la vraie, jamais exacte.',
     infoRails: 'Le train est posé sur les vrais rails, par la ligne la plus probable.',
     infoWhich: 'On voit les trains que la SNCF annonce : TGV, OUIGO, Intercités, TER, une partie de la banlieue. Pas ceux des autres compagnies.',
-    infoPrivate: 'Personne ne sait ce que vous regardez : l’app lit d’un coup tous les trains du pays.',
+    infoPrivate: 'Personne ne sait ce que vous regardez : l’app lit d’un coup tous les trains du pays. À bord, seuls quelques points du trajet partent, pour la météo.',
     infoCredit: 'Horaires : SNCF, par transport.data.gouv.fr. Rails : © les contributeurs d’OpenStreetMap et SNCF. Licence ODbL.',
   },
 } as const;

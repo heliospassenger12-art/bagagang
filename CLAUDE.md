@@ -72,7 +72,7 @@ par des composants simples (modèle : `src/features/itinerary/PointPickerSheet.t
 src/app/         Routes Expo Router. Fichiers FINS : ils importent un écran depuis src/features et l'exportent.
 src/features/    Un dossier par fonctionnalité (écrans, composants, hooks) : home, trip, checklists, expenses,
                  albums, share, chat, planning, tickets, onboarding, settings, itinerary, postcards, montage, discover, transport,
-                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville, et « Plan des lignes » en 3D), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
+                 offline, calls, memories, profile (fiche personnelle, « Mon profil »), airport (« Aller à l'aéroport »), arrival (« Je suis arrivé »), partners (mention « Partenaire », page de transparence), live (« En direct » : bus et trams d'une ville, et « Plan des lignes » en 3D), journey (« Qui est en route ? »), radar (avions et trains en direct, sur le globe), payments (Rembourser : PayPal, Wero), launch (animation d'ouverture BagaGang, couleurs de marque dans `src/ui/brand.ts`).
 src/domain/      Logique métier PURE (aucun import React/Expo) + types. Tout y est testé (fichiers *.test.ts à côté).
 src/data/        Base locale : db.ts (tables + hooks de lecture), session.ts (identité, préférences), ids.ts.
 src/services/    Seul endroit qui ÉCRIT dans la base et qui parle aux API du téléphone (fichiers, médias,
@@ -95,7 +95,7 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 - Les règles privé/partagé sont décrites par des tests : `src/services/dataServices.test.ts` pour les services historiques,
   et le fichier de test de chaque nouveau service (`postcards.test.ts`, `postcardDelivery.test.ts`, `montage.test.ts`,
   `calls.test.ts`, `offline.test.ts`, `tripBooklet.test.ts`, `planningPlaces.test.ts`, `planningGroups.test.ts`,
-  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`, `tripCatalog.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
+  `discover.test.ts`, `transport.test.ts`, `payments.test.ts`, `profile.test.ts`, `airportAccess.test.ts`, `tripCatalog.test.ts`, `journeys.test.ts`). Compléter le bon fichier à chaque nouvelle règle.
 - API du téléphone partagées : `src/services/capture.ts` (seul import autorisé de `react-native-view-shot`),
   `src/services/contacts.ts` (`pickContact()`, répertoire), `src/services/network.ts` (`useIsOffline()`),
   `src/services/places.ts` (position, adresses, ouverture de Plans / Google Maps ; aucune fonction ne lève d'erreur).
@@ -589,6 +589,24 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 
+- **« Qui est en route ? »** (`src/features/journey/`, `/trip/<id>/journey` ; 26/12) : chacun choisit, BILLET PAR BILLET, de montrer un trajet
+  au gang. Rien d'office : on le demande après un billet de transport (`JourneyOfferSheet`), sur sa fiche, ou dans « Mes trajets ». On montre le
+  VÉHICULE en 3D, jamais la personne : sa place est CALCULÉE d'après les horaires (`journeyPath.ts`), jamais lue sur un téléphone, et c'est écrit
+  (« personne ne doit se sentir fliqué »). Tout ce qui part tient dans `Journey` (`src/domain/journey.ts`) : véhicule, deux villes à 1 km près, heures,
+  numéro si la personne le laisse, retard qu'elle dit elle-même ; JAMAIS référence, place, nom, notes ni adresse. RANGEMENT : un message du chat
+  (pièce jointe `journey`), donc chiffré, sans colonne nouvelle ; écrit par `services/journeys.ts` seul (tests `journeys.test.ts`). Un même billet montré
+  deux fois se corrige ; il suit les heures de son événement (`syncJourneysForCurrentUser`) et part avec lui. Il quitte la carte 3 h après l'arrivée ;
+  « Sans doute à bon port » tant que la personne n'a pas touché « À bon port ». Ciel : le soleil vrai de l'heure et du lieu, et la météo
+  d'Open-Meteo (`journeySkies`, points arrondis à 10 km) ; sans réponse, ciel clair sans rien affirmer. Chemin : grand cercle, vrais rails (`rails.json`),
+  route de l'IGN en France, sinon une ligne dessinée. Repli sans 3D : `SkyScene` et les portraits d'`assets/images/vehicles/`.
+- **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
+  couleurs). Des dessins : ni livrée ni logo d'une compagnie.
+- **Le radar** (`src/features/radar/`, filtres « Avions » et « Trains » du globe ; sources et règles : `docs/radar/README.md`) : ÉTEINT par défaut, un seul à
+  la fois ; toucher un véhicule = sa fiche, puis « Monter à bord ». `useGlobeRadar` tient la caméra et la météo ; `useTrainRadar` et `usePlaneRadar`, les
+  véhicules. Trains : horaires en direct de la SNCF, position CALCULÉE, toujours dit. Avions : positions VRAIES d'adsb.lol, 75 s de retard, jamais au-delà
+  de la dernière reçue ; avions de ligne seulement (`planes.json`) ; le trajet est celui que ce numéro fait d'habitude, demandé si l'on touche l'avion,
+  écrit s'il colle avec sa position, sans heure d'arrivée. Ne part que la case regardée (200 km), jamais la position. Sur le SITE, les avions passent par le
+  relais `supabase/functions/avions` (`EXPO_PUBLIC_PLANE_RELAY` dans `web.yml` ; sans lui, pas de tuile). `public/radar/*.json` GÉNÉRÉS par `docs/radar/*.py`.
 - **Road trip** (`src/domain/roadTrip.ts`, `src/features/roadtrip/`, `/trip/<id>/route`) : un voyage à plusieurs étapes.
   Les étapes sont ÉCRITES DANS LA DESTINATION (« Lisbonne (2 nuits) → Porto → Braga ») : aucune colonne en base, rien
   à migrer. Ne jamais afficher `trip.destination` brut : `routeLabel(…)` (sans les nuits). Formulaire : bascule

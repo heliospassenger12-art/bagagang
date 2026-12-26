@@ -117,7 +117,7 @@ export function useTrainRadar(active: boolean, view: RadarView | null, width: nu
     legend: report && (count > 0 || far) ? legend : NO_LEGEND,
     infoTitle: t('radar.trains.infoTitle'),
     info,
-    chosen: active && train ? { id: train.id, kind: 'train', track, paint: tints[trainGroup(train)], facts: trainFacts(train, now) } : null,
+    chosen: active && train ? { id: train.id, kind: 'train', track, sky: track && { key: train.id, track }, paint: tints[trainGroup(train)], facts: trainFacts(train, now) } : null,
     choose,
     now,
   };
