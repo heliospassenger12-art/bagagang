@@ -286,7 +286,8 @@ adresse renvoie vers la nouvelle dès l'étape 3 : mettre AVANT en ligne les voy
 1. **GitHub** (profil → Settings → Pages → Add a domain) : prouver que `bagagang.com` est à vous. GitHub donne une ligne TXT.
 2. **OVH** (Noms de domaine → bagagang.com → Zone DNS). Ne pas toucher aux lignes MX, ni aux TXT de l'e-mail (`contact@`) :
    - ajouter la ligne TXT de l'étape 1, puis finir la vérification dans GitHub ;
-   - enlever les lignes A et AAAA du domaine seul, et la ligne `www`, posées par OVH ;
+   - enlever les cinq lignes posées par OVH (relevées le 26/12) : domaine seul, A `51.91.236.255` et AAAA `2001:41d0:301::29` ;
+     `www`, A `51.91.236.255`, AAAA `2001:41d0:301::29` et TXT `3|welcome` (un CNAME n'accepte aucune autre ligne à côté) ;
    - ajouter quatre lignes A, sous-domaine vide : 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ;
    - ajouter une ligne CNAME : `www` → `<votre-compte>.github.io.` (avec le point final).
 3. **GitHub** (dépôt → Settings → Pages → Custom domain) : `bagagang.com`, Save. Puis, aussitôt, Actions → « Version web » →
