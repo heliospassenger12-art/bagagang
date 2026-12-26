@@ -246,17 +246,17 @@ void main() {
   float toSun = max(0.0, dot(flatRay, flatSun));
   float low = 1.0 - smoothstep(4.0, 26.0, abs(u_sunHeight + 1.0));
   vec3 edge = mix(u_horizon, u_glow, pow(toSun, 3.0) * mix(0.25, 0.95, low) * (1.0 - u_air.y * 0.8));
+  float near = acos(clamp(dot(ray, u_sunWay), -1.0, 1.0));
+  float clear = 1.0 - u_air.y;
+  // La lueur du soleil éclaire le ciel ET la brume : sans cela, l'horizon se verrait comme un trait.
+  vec3 shine = u_sunHeight > -3.0 ? u_glow * exp(-near * 7.0) * 0.55 * clear : vec3(0.0);
   if (u_pass == 0) {
     // Trois couleurs : au ras de l'horizon, à mi-hauteur (c'est elle qu'on voit surtout), puis tout en haut.
     vec3 sky = mix(edge, u_halfway, smoothstep(0.0, 0.17, rise));
     sky = mix(sky, u_zenith, smoothstep(0.1, 0.5, rise));
-    float near = acos(clamp(dot(ray, u_sunWay), -1.0, 1.0));
-    float clear = 1.0 - u_air.y;
-    if (u_sunHeight > -3.0) {
-      // Un gros soleil dessiné, et sa lueur.
-      sky += u_glow * exp(-near * 7.0) * 0.55 * clear;
-      sky = mix(sky, mix(u_glow, vec3(1.0), 0.72), (1.0 - smoothstep(0.052, 0.052 + u_pixel * 1.5, near)) * clear);
-    }
+    // Un gros soleil dessiné, et sa lueur.
+    sky += shine;
+    if (u_sunHeight > -3.0) sky = mix(sky, mix(u_glow, vec3(1.0), 0.72), (1.0 - smoothstep(0.052, 0.052 + u_pixel * 1.5, near)) * clear);
     if (u_stars > 0.0) {
       vec3 cell = ray * 150.0;
       vec3 id = floor(cell);
@@ -264,7 +264,7 @@ void main() {
       float d = length(fract(cell) - 0.5 - (vec3(hash(id + 7.0), hash(id + 13.0), hash(id + 19.0)) - 0.5) * 0.5);
       sky += vec3(0.92, 0.95, 1.0) * smoothstep(0.20, 0.02, d) * step(0.84, pick) * (0.2 + 0.8 * fract(pick * 91.7)) * u_stars * clear * smoothstep(0.015, 0.09, rise);
     }
-    sky = mix(sky, edge, u_air.x * 0.9);
+    sky = mix(sky, edge + shine, u_air.x * 0.9);
     color = vec4(sky, 1.0);
     return;
   }
@@ -273,9 +273,8 @@ void main() {
   float haze = 1.0 - exp(-pow(x / mix(2.9, 1.15, u_air.x), 2.4));
   haze = max(haze * 0.94, pow(clamp(away / limb, 0.0, 1.0), 5.0) * 0.9);
   haze = max(haze, u_air.x * 0.5);
-  // L'horizon ne se coupe pas au couteau.
   float alpha = u_veil.a + haze * (1.0 - u_veil.a);
-  vec3 tint = mix(u_veil.rgb * u_veil.a * (1.0 - haze), edge, 0.0) + edge * haze;
+  vec3 tint = u_veil.rgb * u_veil.a * (1.0 - haze) + (edge + shine) * haze;
   color = vec4(tint, alpha);
 }`;
 
