@@ -166,9 +166,11 @@ describe('le numéro', () => {
   });
 
   it('n’est jamais le numéro du dossier, une date, une heure ou un prix', () => {
-    expect(number('flight', 'Vol Ajaccio → Luxembourg', 'QX4T8P')).toBe('');
-    expect(number('flight', 'Vol Ajaccio → Luxembourg', 'AB1234')).toBe('');
-    expect(number('flight', 'Vol Ajaccio → Luxembourg', 'LG 8312')).toBe('LG8312');
+    for (const reference of ['QX4T8P', 'AB1234', 'LG 8312']) expect(number('flight', 'Vol Ajaccio → Luxembourg', reference)).toBe('');
+    expect(number('train', 'TGV Paris → Lyon', '482915')).toBe('');
+    // Le dossier recopié dans le titre non plus.
+    expect(number('train', 'Train 482915 Paris → Lyon', 'n° 482 915')).toBe('');
+    expect(number('train', 'Train 6612 Paris → Lyon', 'TKRB7W')).toBe('6612');
     expect(number('train', 'Paris → Lyon 26 décembre 2026, 120 €, 14:050', 'TKRB7W')).toBe('');
   });
 });

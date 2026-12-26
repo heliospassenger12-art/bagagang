@@ -16,7 +16,7 @@ const LUXAIR = { hex: '4d00dc', flight: 'LGL3783 ', r: 'LX-LEB', t: 'E295', alt_
 
 /** L'avion suivi, et l'étape que lui donne le trajet habituel de son numéro. */
 function plane(row: object = {}, route: string[] = []) {
-  const [read] = readPlanes({ ac: [{ ...LUXAIR, ...row }] }, names, T)!;
+  const [read] = readPlanes({ ac: [{ ...LUXAIR, ...row }] }, names, T)!.planes;
   return { one: followPlanes(new Map(), [read], T).get(read.id)!, leg: flightLeg(route, airports, read) };
 }
 /** Sans les espaces fines, plus simple à lire ici. */

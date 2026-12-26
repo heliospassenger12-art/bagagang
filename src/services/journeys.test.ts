@@ -131,6 +131,13 @@ describe('en route', () => {
     expect(only().attachment.journey.arrivedAt).toBe(iso(NOW));
   });
 
+  it('effacé de la carte, il n’y revient pas : « à bon port » arrive trop tard', async () => {
+    const id = await start();
+    jest.setSystemTime(Date.parse(flight.arrivesAt) + 3 * HOUR);
+    await expectError(journeys.arriveJourney(id, 'me'), 'invalid');
+    expect(only().attachment.journey.arrivedAt).toBeUndefined();
+  });
+
   it('personne ne le fait à ma place, ni sur un autre message', async () => {
     const id = await start();
     for (const act of [journeys.delayJourney(id, 30, 'lea'), journeys.arriveJourney(id, 'lea'), journeys.stopJourney(id, 'lea'), journeys.editJourney(id, flight, 'lea')]) await expectError(act, 'forbidden');

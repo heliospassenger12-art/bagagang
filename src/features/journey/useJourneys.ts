@@ -34,7 +34,7 @@ export function useJourneys({ trip, tripId, me }: Pick<TripContext, 'trip' | 'tr
   const blocked = useSession((state) => state.blockedByUser[me.id]);
   return useMemo(() => {
     const journeys = sharedJourneys(messages, { trip, me: me.id, blocked, now });
-    return { journeys, rides: ridesOf(journeys), now };
+    return { journeys, rides: ridesOf(journeys, now), now };
   }, [messages, trip, me.id, blocked, now]);
 }
 

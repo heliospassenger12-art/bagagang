@@ -209,20 +209,18 @@ function endsOf(vehicle: JourneyVehicle, source: PlanSource, book: PlaceBook): E
 const FLIGHT_NUMBER = /\b(?:[A-Z]{2}|[A-Z]\d|\d[A-Z])\s?\d{1,4}\b/;
 const TRAIN_NUMBER = /(\b(?:tgv|inoui|ouigo|ter|train|lyria|ice|intercités?|n°)\s*)?(?<![\d:/.,])(\d{3,6})(?![\d:/.,]|\s?€)/gi;
 
+// « 26 décembre 2026 » n'est pas un numéro de train, « TGV 2026 » en est un.
+const trainNumber = (title: string) => [...title.matchAll(TRAIN_NUMBER)].find(([, word, digits]) => word || !/^20[2-4]\d$/.test(digits))?.[2];
+
 /**
- * Le numéro du vol ou du train, JAMAIS celui de la réservation : on le prend dans le code-barres et dans le titre. La case
- * « référence » sert souvent au dossier (six lettres et chiffres) : on n'y lit qu'un numéro qui ne peut pas en être un.
+ * Le numéro du vol ou du train, JAMAIS celui de la réservation : on le prend dans le code-barres ou dans le titre, et l'on
+ * n'en veut pas si la case « référence » le porte aussi (un dossier recopié dans le titre).
  */
-function numberOf(vehicle: JourneyVehicle, { title, reference = '', barcode }: PlanSource): string {
-  if (vehicle === 'plane') {
-    const pass = barcode ? parseBCBP(barcode) : null;
-    const alone = /^(?:[A-Z][A-Z0-9]|\d[A-Z])(?: \d{1,4}|\d{1,3})$/.exec(reference.trim())?.[0];
-    return journeyNumber(pass?.flightNumber ?? FLIGHT_NUMBER.exec(title)?.[0] ?? alone);
-  }
-  if (vehicle !== 'train') return '';
-  // « 26 décembre 2026 » n'est pas un numéro de train, « TGV 2026 » en est un.
-  const written = [...title.matchAll(TRAIN_NUMBER)].find(([, word, digits]) => word || !/^20[2-4]\d$/.test(digits));
-  return journeyNumber(written?.[2] ?? /^\d{3,6}$/.exec(reference.trim())?.[0]);
+function numberOf(vehicle: JourneyVehicle, { title, reference, barcode }: PlanSource): string {
+  const pass = vehicle === 'plane' && barcode ? parseBCBP(barcode) : null;
+  if (pass) return journeyNumber(pass.flightNumber);
+  const number = journeyNumber(vehicle === 'plane' ? FLIGHT_NUMBER.exec(title)?.[0] : vehicle === 'train' ? trainNumber(title) : '');
+  return (reference ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '').includes(number) ? '' : number;
 }
 
 // ---------------------------------------------------------------------------

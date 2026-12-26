@@ -112,7 +112,7 @@ export async function delayJourney(messageId: ID, minutes: number, actorId: ID):
 /** « Je suis bien arrivé ». */
 export async function arriveJourney(messageId: ID, actorId: ID): Promise<ChatMessage> {
   const attachment = requireMyJourney(messageId, actorId);
-  return write(messageId, { ...attachment, journey: withArrival(attachment.journey, Date.now()) });
+  return write(messageId, { ...attachment, journey: withArrival(requireShowable(attachment.journey), Date.now()) });
 }
 
 /** Ne plus le montrer : le message disparaît chez tout le monde. */

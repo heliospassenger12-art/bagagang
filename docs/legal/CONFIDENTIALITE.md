@@ -73,8 +73,8 @@ l'iPhone).
   zone affichée, jamais plus précis qu'environ 800 m de côté, auprès d'**OpenFreeMap** (rues et immeubles
   d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
   zone affichée ; jamais votre nom, l'adresse que vous avez écrite, votre voyage ni les points posés sur la carte : ils
-  sont dessinés sur votre appareil. Dans l'application, la carte est rangée avec l'app : seules ses images et ses
-  polices viennent de notre site, sans cookie.
+  sont dessinés sur votre appareil. Dans l'application, la carte est rangée avec l'app : seuls ses images, ses polices
+  et le dessin de ses véhicules viennent de notre site, sans cookie.
   Si votre appareil ne sait pas afficher la 3D, « Placer sur la carte » utilise à la place une carte simple : celle
   d'**OpenStreetMap** sur le site, celle du téléphone dans l'application, aux mêmes conditions.
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
@@ -96,12 +96,13 @@ l'iPhone).
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
   contacté.
 - **« Avions »** (les avions en direct, sur le globe) : éteint tant que vous ne le choisissez pas. Tant qu'il est allumé
-  et à l'écran, votre appareil demande une fois par minute les avions de ligne qui volent là où vous regardez. Il n'envoie
-  que la case du monde affichée (200 km de côté environ), jamais votre position. Dans l'app, la demande va à **adsb.lol**,
-  un service ouvert de passionnés d'aviation, qui voit donc votre adresse IP ; sur le site, quand les avions y sont
-  proposés, elle passe par notre serveur (Supabase), et adsb.lol ne voit que lui. Si vous touchez un avion, votre
-  appareil demande à adsb.lol le trajet habituel de ce numéro de vol ; si vous montez à bord, la météo de son trajet à
-  **Open-Meteo** (quelques points, arrondis à 10 km environ).
+  et à l'écran, votre appareil demande, environ une fois par minute et quand vous changez de région, les avions de ligne
+  qui volent là où vous regardez. Il n'envoie que la case du monde affichée (200 km de côté environ), jamais votre
+  position. Dans l'app, la demande va à **adsb.lol**, un service ouvert de passionnés d'aviation, qui voit donc votre
+  adresse IP ; sur le site, quand les avions y sont proposés, elle passe par notre serveur (Supabase), et adsb.lol ne voit
+  que lui. Si vous touchez un avion, votre appareil demande lui-même à adsb.lol, dans l'app comme sur le site, le trajet
+  habituel de ce numéro de vol : adsb.lol voit alors votre adresse IP et ce numéro. Si vous montez à bord, la météo de son
+  trajet est demandée à **Open-Meteo** (quelques points, arrondis à 10 km environ).
 - **« Trains »** (les trains en direct, sur le globe) : éteint tant que vous ne le choisissez pas. Tant qu'il est
   allumé et à l'écran, votre appareil lit toutes les deux minutes les horaires de tous les trains de la SNCF, d'un seul
   bloc, sur **transport.data.gouv.fr**. Ce service voit votre adresse IP, jamais l'endroit ni le train que vous regardez.
@@ -132,7 +133,7 @@ l'iPhone).
   le site de réservation sait que vous venez de BagaGang (pour verser une commission) ; ce que vous faites sur son
   site relève de sa propre politique de confidentialité.
 - **Supabase** (hébergeur du compte et des voyages partagés) : serveurs situés dans l'Union européenne. Il agit pour notre compte et ne se sert pas de vos données.
-- **GitHub** (hébergeur du site internet) : société américaine. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui ouvre le site. Vos voyages ne passent pas par lui.
+- **GitHub** (hébergeur du site internet) : société américaine. Comme tout hébergeur, il voit l'adresse IP de l'appareil qui ouvre le site, ou qui y télécharge depuis l'app un fichier public : le plan des lignes d'une ville, les images de la carte, la liste des aéroports, les rails des trains. Vos voyages ne passent pas par lui.
 - Les rappels du programme sont programmés sur votre téléphone : aucun service d'envoi de notifications n'est utilisé.
 
 ## Combien de temps

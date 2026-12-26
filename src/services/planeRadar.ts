@@ -1,6 +1,6 @@
 /**
  * Le radar des avions : les positions que les avions disent eux-mêmes, écoutées par des passionnés et réunies par adsb.lol
- * (licence ODbL). Sans compte ni clé, 500 demandes par jour et par téléphone.
+ * (licence ODbL). Sans compte ni clé ; adsb.lol accepte 500 demandes par jour venant d'une même adresse, puis dit « demain ».
  *
  * Ne partent d'ici que la CASE du monde que l'on regarde (environ 200 km de côté), jamais l'endroit où l'on est, et le numéro
  * de vol d'un avion que l'on touche.
@@ -10,7 +10,7 @@
  */
 import { Platform } from 'react-native';
 
-import { cellCenter, CELL_MILES, readFlightRoute, readPlanes, type PlaneCell, type RadarPlane } from '@/domain/planeRadar';
+import { cellCenter, CELL_MILES, readFlightRoute, readPlanes, type PlaneCell, type PlaneReport } from '@/domain/planeRadar';
 
 import { readOpen } from './openFiles';
 import { loadPlaneNames } from './radarFiles';
@@ -32,11 +32,11 @@ function positionsUrl(cell: PlaneCell): string | null {
 export const canSeePlanes = (): boolean => Platform.OS !== 'web' || !!RELAY;
 
 /** Les avions de ligne en vol autour de cette case. Ne lève jamais d'erreur : `null` = pas de réponse. */
-export async function fetchPlanes(cell: PlaneCell, signal?: AbortSignal): Promise<RadarPlane[] | null> {
+export async function fetchPlanes(cell: PlaneCell, signal?: AbortSignal): Promise<PlaneReport | null> {
   const url = positionsUrl(cell);
   if (!url) return null;
   // L'heure où la réponse commence : son âge se compte à partir de là, quel que soit le temps qu'elle met à arriver.
-  const asked = readOpen(url, POSITIONS_MS, 'no-store', async (response) => ({ received: Date.now(), json: (await response.json()) as unknown }), signal);
+  const asked = readOpen(url, POSITIONS_MS, 'no-store', async (response, received) => ({ received, json: (await response.json()) as unknown }), signal);
   const [names, answer] = await Promise.all([loadPlaneNames(), asked]);
   return names && answer ? readPlanes(answer.json, names, answer.received) : null;
 }

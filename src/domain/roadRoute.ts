@@ -17,6 +17,8 @@ const GAP_SHARE = 0.1;
 /** On garde les virages que l'on voit de loin. */
 const TOLERANCE_KM = 0.06;
 const MOST_POINTS = 900;
+/** Brest → Nice en demande dix fois moins ; au-delà, la réponse est tordue, et le tri occuperait le téléphone une minute. */
+const MOST_STEPS = 8_000_000;
 
 const km = (a: PathPoint, b: PathPoint) => kmBetween({ longitude: a[0], latitude: a[1] }, { longitude: b[0], latitude: b[1] });
 
@@ -43,7 +45,7 @@ export function decodePolyline(text: string): PathPoint[] {
   return points;
 }
 
-/** Garde les points qui comptent : ceux qui s'écartent de la ligne droite (Douglas-Peucker). */
+/** Garde les points qui comptent : ceux qui s'écartent de la ligne droite (Douglas-Peucker). Trop long : on garde ce qu'on a trouvé. */
 export function simplify(points: readonly PathPoint[], toleranceKm: number): PathPoint[] {
   if (points.length < 3) return [...points];
   const wide = Math.cos((points[0][1] * Math.PI) / 180);
@@ -51,8 +53,10 @@ export function simplify(points: readonly PathPoint[], toleranceKm: number): Pat
   const keep = new Uint8Array(points.length);
   keep[0] = keep[points.length - 1] = 1;
   const parts: [number, number][] = [[0, points.length - 1]];
-  while (parts.length > 0) {
+  let steps = 0;
+  while (parts.length > 0 && steps < MOST_STEPS) {
     const [a, b] = parts.pop()!;
+    steps += b - a;
     const [dx, dy] = [flat[b][0] - flat[a][0], flat[b][1] - flat[a][1]];
     const length = dx * dx + dy * dy;
     let [worst, far] = [-1, toleranceKm];

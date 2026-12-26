@@ -105,6 +105,33 @@ Relecture faite à part, par un second lecteur : aucune faille utilisable de l'e
   plausibles). Un fichier abîmé ou trop gros est ignoré.
 - Jamais essayé dans l'app sur un vrai téléphone : seulement dans un navigateur et par des tests.
 
+### Le radar et « Qui est en route ? » : seconde relecture, le même jour
+
+Un second lecteur a cherché à les tromper, avec de faux trajets et de fausses réponses. Aucune fuite, aucun code injecté.
+
+Vérifié et juste :
+
+- **Le gang reçoit** le véhicule, deux noms de lieux et leur point à 1 km près (ville, gare ou aéroport connus), les heures, le numéro
+  si la personne le laisse, le retard et l'arrivée qu'elle dit elle-même. Jamais le billet, la référence, la place ni une position.
+- Seule la personne qui montre un trajet peut le changer ou dire « à bon port », dans l'app comme dans la base. Effacer le
+  billet efface le trajet. Quelqu'un de bloqué, ou parti du voyage, n'apparaît plus.
+- Un trajet mal formé est refusé ; les noms sont écrits comme du texte, jamais comme du code.
+- Le radar est éteint à chaque ouverture, et ne demande rien quand personne ne le regarde.
+
+Corrigé à la suite de cette relecture :
+
+- Une arrivée datée du futur laissait le trajet sur la carte pour toujours, et parlait à la place d'un autre voyageur du même
+  vol. Une heure à venir ne compte plus : le trajet s'efface bien trois heures après l'arrivée.
+- Quelqu'un pouvait remplir la carte du gang de milliers de trajets : douze par personne, soixante en tout.
+- Une réponse tordue pouvait bloquer le téléphone une minute (route) ou remplir sa mémoire (fichier géant) : le travail et la
+  taille sont maintenant bornés (`roadRoute.ts`, `openFiles.ts`).
+- Le numéro du vol ou du train n'est plus jamais lu dans la case « référence » d'un billet : c'est souvent celui du dossier.
+- La page de confidentialité ne disait pas tout de ce que voient adsb.lol et GitHub : elle est complétée.
+
+Limite acceptée : le relais des avions du site (`supabase/functions/avions`) répond à qui se fait passer pour le site. Il ne
+donne que des avions publics, douze demandes par minute au plus ; quelqu'un qui voudrait nuire peut user les 500 demandes du
+jour, et le radar des avions du site se tait jusqu'au lendemain. Un compteur plus sûr demanderait une table dans la base.
+
 ## Ce qui reste (limites honnêtes)
 
 - Le chiffrement **de bout en bout** est actif depuis le 25 décembre 2026 (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`).

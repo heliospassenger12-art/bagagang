@@ -49,9 +49,7 @@ describe('relevé des avions', () => {
     const { canSeePlanes, fetchPlanes } = service('ios');
     world(() => answer(NAMES), () => answer({ now: NOW, ac: [LUXAIR, { ...LUXAIR, hex: '4d00dd', t: 'GLF6' }] }));
     expect(canSeePlanes()).toBe(true);
-    const planes = await fetchPlanes(CELL);
-    expect(planes).toHaveLength(1);
-    expect(planes![0]).toMatchObject({ callsign: 'LGL3783', airline: 'Luxair', at: NOW - 135 });
+    expect(await fetchPlanes(CELL)).toMatchObject({ at: NOW, planes: [{ callsign: 'LGL3783', airline: 'Luxair', at: NOW - 135 }] });
     expect(askedUrls()).toEqual(['https://api.adsb.lol/v2/point/50/6/250']);
     const options = fetchMock.mock.calls.find(([url]) => String(url).includes('adsb.lol'))![1];
     expect(options).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
@@ -61,7 +59,7 @@ describe('relevé des avions', () => {
     const online = service('web', 'https://relais.test/functions/v1/avions/');
     world(() => answer(NAMES), () => answer({ age: 20_000, ac: [LUXAIR] }));
     expect(online.canSeePlanes()).toBe(true);
-    expect((await online.fetchPlanes(CELL))![0].at).toBe(NOW - 20_135);
+    expect(await online.fetchPlanes(CELL)).toMatchObject({ at: NOW - 20_000, planes: [{ at: NOW - 20_135 }] });
     expect(askedUrls()).toEqual(['https://relais.test/functions/v1/avions?cell=25.2']);
 
     fetchMock.mockClear();

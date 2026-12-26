@@ -38,7 +38,7 @@ const CELL_KM = CELL_MILES * 1.852;
 
 const keyOf = ({ row, column }: PlaneCell) => `${row}.${column}`;
 
-/** Quand chaque case a répondu pour la dernière fois. */
+/** De quand date le dernier relevé de chaque case. */
 type Heard = ReadonlyMap<string, number>;
 const kept: { book: PlaneBook; heard: Heard; asked: number } = { book: new Map(), heard: new Map(), asked: 0 };
 
@@ -58,11 +58,12 @@ async function listen(cell: PlaneCell, signal: AbortSignal): Promise<boolean> {
   await pause(Math.max(SETTLE_MS, kept.asked + GAP_MS - Date.now(), (kept.heard.get(key) ?? 0) + EVERY_MS - Date.now()), signal);
   if (signal.aborted) return false;
   kept.asked = Date.now();
-  const planes = await fetchPlanes(cell, signal);
-  if (!planes || signal.aborted) return false;
+  const report = await fetchPlanes(cell, signal);
+  if (!report || signal.aborted) return false;
   const now = Date.now();
-  kept.book = followPlanes(kept.book, planes, now);
-  kept.heard = new Map([...kept.heard].filter(([, at]) => now - at < STALE_MS)).set(key, now);
+  kept.book = followPlanes(kept.book, report.planes, now);
+  // Sur le site, la réponse a déjà un âge : la suivante se demande quand le relais en a une neuve, ni avant, ni bien après.
+  kept.heard = new Map([...kept.heard].filter(([, at]) => now - at < STALE_MS)).set(key, report.at);
   return true;
 }
 
@@ -99,7 +100,8 @@ export function usePlaneRadar(active: boolean, view: RadarView | null): Radar {
     },
     [cell],
   );
-  useTurns(active && watching && cell !== null, EVERY_MS, turn);
+  // `listen` attend elle-même le bon moment.
+  useTurns(active && watching && cell !== null, GAP_MS, turn);
 
   const { planes, count, more } = useMemo(() => (active && view ? planesInView(book, view, now) : NOTHING), [active, book, view, now]);
   // Les mêmes avions, sans rien de neuf : la même liste, pour ne pas tout renvoyer à la carte.

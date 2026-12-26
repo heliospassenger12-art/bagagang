@@ -128,20 +128,26 @@ function planeOf(row: unknown, { airlines, types }: PlaneNames, read: number): R
   };
 }
 
+export interface PlaneReport {
+  /** Quand adsb.lol l'a donné (ms) : le relais du site garde une réponse presque une minute. */
+  at: number;
+  planes: RadarPlane[];
+}
+
 /**
  * Les avions de ligne en vol d'un relevé reçu à `received`. `age` : depuis combien de temps le relais le garde (ms).
  * `null` : ce n'est pas un relevé.
  */
-export function readPlanes(json: unknown, known: PlaneNames, received: number): RadarPlane[] | null {
+export function readPlanes(json: unknown, known: PlaneNames, received: number): PlaneReport | null {
   const { ac, age } = (json ?? {}) as Record<string, unknown>;
   if (!Array.isArray(ac)) return null;
-  const read = received - (isNumber(age) ? Math.max(0, age) : 0);
+  const at = received - (isNumber(age) ? Math.max(0, age) : 0);
   const planes = new Map<string, RadarPlane>();
   for (const row of ac as unknown[]) {
-    const plane = planeOf(row, known, read);
+    const plane = planeOf(row, known, at);
     if (plane && !planes.has(plane.id)) planes.set(plane.id, plane);
   }
-  return [...planes.values()];
+  return { at, planes: [...planes.values()] };
 }
 
 /** Ce qu'il fait : trois couleurs sur la carte. */

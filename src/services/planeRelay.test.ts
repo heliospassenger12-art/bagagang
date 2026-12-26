@@ -65,10 +65,22 @@ describe('le relais des avions', () => {
     clock += 30_000;
     expect(((await (await handler(ask('25.2'))).json()) as { age: number }).age).toBe(30_000);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    clock += 20_000;
+    clock += 29_000;
     await handler(ask('25.2'));
     await handler(ask('26.2'));
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('jamais plus de douze demandes par minute, quoi qu’on lui demande', async () => {
+    const handler = relay();
+    const statuses = [];
+    for (let column = 0; column < 20; column++) statuses.push((await handler(ask(`20.${column}`))).status);
+    expect(statuses).toEqual([...Array(12).fill(200), ...Array(8).fill(503)]);
+    expect(fetchMock).toHaveBeenCalledTimes(12);
+    // Ce qu'il sait déjà, il le redonne.
+    expect((await handler(ask('20.3'))).status).toBe(200);
+    clock += 60_000;
+    expect((await handler(ask('20.19'))).status).toBe(200);
   });
 
   it('refuse un autre site, une autre demande, une case qui n’existe pas', async () => {

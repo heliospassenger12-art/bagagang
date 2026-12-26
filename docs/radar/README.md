@@ -23,7 +23,9 @@ véhicules. Un nouveau genre de véhicule = un `RadarKind` de plus.
   L'app iPhone lit adsb.lol directement.
 - **Mettre le relais en ligne** (accord du propriétaire obligatoire) : fonction `avions`, **sans** vérification de compte
   (`verify_jwt` désactivé, le globe s'ouvre sans compte), puis `EXPO_PUBLIC_PLANE_RELAY` dans `.github/workflows/web.yml`. Tous les
-  visiteurs du site partagent alors les 500 demandes du jour : au-delà, l'écran dit « Pas de nouvelles des avions ».
+  visiteurs du site partagent alors les 500 demandes du jour (une réponse sert une minute à tous ceux qui regardent la même case ;
+  douze demandes par minute au plus) : au-delà, l'écran dit « Pas de nouvelles des avions ». Quelqu'un qui voudrait nuire peut user
+  cette réserve : le radar des avions du site se tairait jusqu'au lendemain, rien d'autre.
 - **Écartés**, car réservés à un usage non commercial ou payants : OpenSky, adsb.fi, airplanes.live, ADS-B Exchange.
 
 `planes.json` (compagnies, modèles) et `airports.json` (6 292 aéroports) sont **FABRIQUÉS** par `avions.py` et `aeroports.py` :

@@ -132,7 +132,8 @@ export function readJourney(value: unknown): Journey | null {
   if (value.estimated === true) journey.estimated = true;
   if (number) journey.number = number;
   if (delay) journey.delay = delay;
-  if (arrivedAt) journey.arrivedAt = arrivedAt;
+  // « À bon port » se dit avant que le trajet s'efface : dit plus tard, il le ferait revenir sur la carte.
+  if (arrivedAt && Date.parse(arrivedAt) < journeyTimes(journey).end + FADE_MS) journey.arrivedAt = arrivedAt;
   return journey;
 }
 
@@ -240,7 +241,9 @@ export const SOON_MS = 24 * HOUR;
 export const FADE_MS = 3 * HOUR;
 
 export function journeyPhase(journey: Journey, now: number): JourneyPhase {
-  if (journey.arrivedAt) return now < Date.parse(journey.arrivedAt) + FADE_MS ? 'arrived' : 'over';
+  // Dit par un téléphone dont l'horloge avance : on attend que son heure soit passée.
+  const said = journey.arrivedAt ? Date.parse(journey.arrivedAt) : Infinity;
+  if (said <= now) return now < said + FADE_MS ? 'arrived' : 'over';
   const { start, end } = journeyTimes(journey);
   if (now < start - SOON_MS) return 'planned';
   if (now < start) return 'soon';

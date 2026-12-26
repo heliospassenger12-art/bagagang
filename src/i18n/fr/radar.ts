@@ -43,7 +43,7 @@ export const radar = {
     infoDelay: 'Elles arrivent une fois par minute : l’avion est montré avec une minute de retard. Sans nouvelles, il attend à sa dernière position, puis il disparaît.',
     infoWhich: 'On voit les avions des compagnies aériennes, là où quelqu’un les écoute. Ni avions privés, ni hélicoptères, ni avions militaires.',
     infoRoute: 'Le trajet est celui que ce numéro de vol fait d’habitude. S’il ne colle pas avec sa position, on ne l’écrit pas. Pour l’heure d’arrivée, demandez à la compagnie.',
-    infoPrivate: 'Ne partent du téléphone que la région regardée (200 km de côté), le numéro de l’avion touché et, une fois à bord, quelques points de son trajet pour la météo. Jamais votre position.',
+    infoPrivate: 'Partent du téléphone : la région regardée (200 km de côté), le numéro de l’avion touché et, une fois à bord, quelques points de son trajet pour la météo. Jamais votre position.',
     infoCredit: 'Positions : adsb.lol, licence ODbL. Compagnies, avions et trajets : Virtual Radar Server, domaine public (CC0).',
   },
 
@@ -81,7 +81,7 @@ export const radar = {
     infoPlace: 'La SNCF donne l’heure de chaque train dans chaque gare, retards compris, mais pas sa position. BagaGang la calcule : elle est proche de la vraie, jamais exacte.',
     infoRails: 'Le train est posé sur les vrais rails, par la ligne la plus probable.',
     infoWhich: 'On voit les trains que la SNCF annonce : TGV, OUIGO, Intercités, TER, une partie de la banlieue. Pas ceux des autres compagnies.',
-    infoPrivate: 'Personne ne sait ce que vous regardez : l’app lit d’un coup tous les trains du pays. À bord, seuls quelques points du trajet partent, pour la météo.',
+    infoPrivate: 'La SNCF ne sait pas quel train vous regardez : l’app lit d’un coup tous ceux du pays. À bord, quelques points du trajet partent, pour la météo.',
     infoCredit: 'Horaires : SNCF, par transport.data.gouv.fr. Rails : © les contributeurs d’OpenStreetMap et SNCF. Licence ODbL.',
   },
 } as const;

@@ -80,6 +80,13 @@ describe('ce qui arrive d’un autre téléphone', () => {
   it('écarte un retard ou une arrivée qui ne tiennent pas debout, sans perdre le trajet', () => {
     expect(readJourney({ ...flight, delay: { departure: -5, arrival: 1e9, at: 'x', done: 4 }, arrivedAt: 'hier' })).toEqual(flight);
   });
+
+  it('« à bon port » dit après que le trajet s’est effacé : il ne revient pas sur la carte', () => {
+    expect(readJourney({ ...flight, arrivedAt: '9999-01-01T00:00:00.000Z' })).toEqual(flight);
+    expect(readJourney({ ...flight, arrivedAt: '2026-12-26T18:00:00.000Z' })).toEqual(flight);
+    const late = withDelay(flight, 60, at('14:00'));
+    expect(readJourney({ ...late, arrivedAt: '2026-12-26T18:30:00.000Z' })?.arrivedAt).toBe('2026-12-26T18:30:00.000Z');
+  });
 });
 
 describe('où il en est', () => {
@@ -95,6 +102,13 @@ describe('où il en est', () => {
     const landed = withArrival(flight, at('14:50'));
     expect(journeyPhase(landed, at('14:51'))).toBe('arrived');
     expect(journeyPhase(landed, at('18:00'))).toBe('over');
+  });
+
+  it('une arrivée dite « dans le futur » attend son heure (l’horloge de l’autre téléphone avance)', () => {
+    const early = withArrival(flight, at('14:50'));
+    expect(journeyPhase(early, at('14:45'))).toBe('moving');
+    const far = { ...flight, arrivedAt: '9999-01-01T00:00:00.000Z' };
+    expect([at('14:00'), at('15:30'), at('18:30')].map((now) => journeyPhase(far, now))).toEqual(['moving', 'due', 'over']);
   });
 
   it('avance régulièrement, et l’inverse retombe sur le même instant', () => {

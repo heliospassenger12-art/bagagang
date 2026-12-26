@@ -66,6 +66,21 @@ describe('qui voit quoi', () => {
   });
 });
 
+describe('quelqu’un qui en montre des centaines', () => {
+  const many = (who: string, count: number) => Array.from({ length: count }, (_, i) => message(`${who}-${i}`, who, i % 2 ? train : flight));
+
+  it('ne remplit pas la carte des autres, et ne cache personne', () => {
+    const shown = sharedJourneys([...many('tom', 500), message('a', 'lea', nextWeek)], viewer);
+    expect(shown.filter(({ userId }) => userId === 'tom')).toHaveLength(12);
+    expect(shown.map(({ id }) => id)).toContain('a');
+  });
+
+  it('un grand groupe : les soixante premiers dans le temps', () => {
+    const memberIds = Array.from({ length: 30 }, (_, i) => `p${i}`);
+    expect(sharedJourneys(memberIds.flatMap((who) => many(who, 5)), { ...viewer, trip: { id: 'trip', memberIds } })).toHaveLength(60);
+  });
+});
+
 describe('mon trajet d’un billet', () => {
   it('se retrouve par l’événement comme par le billet, et seulement le mien', () => {
     const messages = [message('a', 'me', flight, {}, 'event-1'), message('b', 'lea', train, {}, 'ticket-1')];
@@ -84,13 +99,20 @@ describe('mon trajet d’un billet', () => {
 describe('les véhicules', () => {
   it('deux personnes du même vol sont dans le même avion, à la place dite en dernier', () => {
     const late = { ...flight, delay: { departure: 0, arrival: 30, at: '2026-12-26T13:30:00.000Z', done: 0.25 } };
-    const rides = ridesOf(sharedJourneys([message('a', 'lea', flight), message('b', 'tom', late), message('c', 'me', train)], viewer));
+    const rides = ridesOf(sharedJourneys([message('a', 'lea', flight), message('b', 'tom', late), message('c', 'me', train)], viewer), viewer.now);
     expect(rides.map(({ people }) => people.map(({ userId }) => userId))).toEqual([['lea', 'tom'], ['me']]);
     expect(rides[0].lead.id).toBe('b');
   });
 
+  it('une nouvelle datée du futur ne parle pas à la place des autres', () => {
+    const forged = { ...flight, delay: { departure: 2880, arrival: 2880, at: '9999-01-01T00:00:00.000Z', done: 0 }, arrivedAt: '9999-01-01T00:00:00.000Z' };
+    const said = { ...flight, delay: { departure: 0, arrival: 30, at: '2026-12-26T13:30:00.000Z', done: 0.25 } };
+    const lead = (now: number) => ridesOf(sharedJourneys([message('a', 'lea', said), message('b', 'tom', forged)], { ...viewer, now }), now)[0].lead.id;
+    expect(lead(viewer.now)).toBe('a');
+  });
+
   it('page du voyage : pas ceux de la semaine prochaine, et les autres avant moi', () => {
-    const rides = ridesOf(sharedJourneys([message('moi', 'me', flight), message('b', 'tom', { ...flight, number: 'LG1', from: PARIS }), message('c', 'lea', nextWeek)], viewer));
+    const rides = ridesOf(sharedJourneys([message('moi', 'me', flight), message('b', 'tom', { ...flight, number: 'LG1', from: PARIS }), message('c', 'lea', nextWeek)], viewer), viewer.now);
     expect(ridesForToday(rides, 'me').map(({ lead }) => lead.id)).toEqual(['b', 'moi']);
   });
 });

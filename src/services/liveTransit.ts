@@ -8,7 +8,7 @@ import { readCallFeed, readVehicleFeed, type CallFeed, type VehicleFeed } from '
 import { readPlan, tripEnds, withLine, type LivePlan, type TripEnds } from '@/domain/liveTransit';
 import { boardOfCalls, readStopBoard, type StopBoard } from '@/domain/stopTimes';
 
-import { readOpen, siteFile } from './openFiles';
+import { readOpen, siteFile, type OpenAnswer } from './openFiles';
 
 const PLAN_MS = 20_000;
 const FEED_MS = 10_000;
@@ -37,7 +37,7 @@ const withoutBooking = ({ onDemand }: LiveNetwork) => ({ routeId }: { routeId: s
 
 /** Où sont les véhicules, à l'instant. */
 export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): Promise<VehicleFeed | null> {
-  const take = async (response: Response) => {
+  const take = async (response: OpenAnswer) => {
     const feed = readVehicleFeed(new Uint8Array(await response.arrayBuffer()));
     const vehicles = feed.vehicles.filter(withoutBooking(network));
     // Le numéro du véhicule n'est pas sa destination.

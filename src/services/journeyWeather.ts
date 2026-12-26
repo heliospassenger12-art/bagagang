@@ -7,6 +7,8 @@
 import { readSkies, skyRequest, type JourneySky, type SkyRequest } from '@/domain/journeySky';
 import type { JourneyPoint } from '@/domain/journeyPath';
 
+import { readOpen } from './openFiles';
+
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const HOURLY = 'cloud_cover,precipitation,snowfall,weather_code,visibility';
 const TIMEOUT_MS = 12_000;
@@ -33,17 +35,8 @@ function urlOf({ stops, start, end }: SkyRequest): string {
   return `${FORECAST_URL}?latitude=${list('latitude')}&longitude=${list('longitude')}&hourly=${HOURLY}&timeformat=unixtime&start_date=${start}&end_date=${end}`;
 }
 
-async function ask(url: string, request: SkyRequest): Promise<JourneySky[]> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    const response = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-    return response.ok ? readSkies(await response.json(), request.stops) : [];
-  } catch {
-    return [];
-  } finally {
-    clearTimeout(timer);
-  }
+async function ask(url: string, { stops }: SkyRequest): Promise<JourneySky[]> {
+  return (await readOpen(url, TIMEOUT_MS, 'default', async (response) => readSkies(await response.json(), stops))) ?? [];
 }
 
 /** Le ciel que traverse ce trajet, heure par heure ; vide si on ne le sait pas. */

@@ -596,7 +596,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   numéro si la personne le laisse, retard qu'elle dit elle-même ; JAMAIS référence, place, nom, notes ni adresse. RANGEMENT : un message du chat
   (pièce jointe `journey`), donc chiffré, sans colonne nouvelle ; écrit par `services/journeys.ts` seul (tests `journeys.test.ts`). Un même billet montré
   deux fois se corrige ; il suit les heures de son événement (`syncJourneysForCurrentUser`) et part avec lui. Il quitte la carte 3 h après l'arrivée ;
-  « Sans doute à bon port » tant que la personne n'a pas touché « À bon port ». Ciel : le soleil vrai de l'heure et du lieu, et la météo
+  « Sans doute à bon port » tant que la personne n'a pas touché « À bon port ». Ce qui vient d'un autre téléphone est borné (`readJourney`,
+  `sharedJourneys` : 12 trajets par personne, une heure à venir ne dit rien). Ciel : le soleil vrai de l'heure et du lieu, et la météo
   d'Open-Meteo (`journeySkies`, points arrondis à 10 km) ; sans réponse, ciel clair sans rien affirmer. Chemin : grand cercle, vrais rails (`rails.json`),
   route de l'IGN en France, sinon une ligne dessinée. Repli sans 3D : `SkyScene` et les portraits d'`assets/images/vehicles/`.
 - **Les véhicules en 3D** (`src/earth/travellers/` ; formes `public/earth/vehicles/`, portraits) : GÉNÉRÉS par `docs/vehicules/` (Higgsfield, puis nos
@@ -660,6 +661,8 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   de données personnelles s'ajoute à `SEALED_KEYS`. Limite à dire : sur le web, du code tournant DANS la page peut
   se servir de la clé (pas la lire) ; l'app native n'a été vérifiée que par tests simulés.
   Code d'ouverture du SITE : `services/webLock.ts` + `WebLockGate` (dans un `Modal`, au-dessus des feuilles), réglé par `WebLockSetting`.
+- **Fichiers ouverts lus sur Internet** (direct, radar, trajets) : toujours par `readOpen` (`services/openFiles.ts` : ni cookie, ni adresse de
+  page, délai et taille bornés) ; un calcul sur ces données a toujours une limite (`MOST_…`).
 - **Position cachée** des photos et vidéos : effacée avant tout envoi (`src/domain/hiddenLocation.ts`, appelée par
   `outgoingCopyOf`, seul passage des fichiers vers le serveur). L'original du téléphone n'est pas touché.
 - **Chiffrement de bout en bout** (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`) : ACTIF en ligne depuis le 25/12

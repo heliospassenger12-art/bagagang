@@ -30,7 +30,7 @@ const airports = readWorldAirports(open('airports.json'))!;
 const T = Date.parse('2026-12-26T10:09:44.000Z');
 /** Une vraie ligne du relevé (adsb.lol, ODbL) : un vol Luxair qui vient de décoller. */
 const LUXAIR = { hex: '4d00dc', flight: 'LGL3783 ', r: 'LX-LEB', t: 'E295', alt_baro: 7775, gs: 273.1, track: 271.89, baro_rate: 3136, category: 'A3', lat: 49.60099, lon: 5.947018, seen_pos: 0.135 };
-const one = (row: object, received = T, age?: number): RadarPlane | undefined => readPlanes({ ac: [{ ...LUXAIR, ...row }], age }, names, received)![0];
+const one = (row: object, received = T, age?: number): RadarPlane | undefined => readPlanes({ ac: [{ ...LUXAIR, ...row }], age }, names, received)!.planes[0];
 
 /** Le même avion, à un autre endroit et un autre moment. */
 const at = (seconds: number, plus: Partial<RadarPlane> = {}): RadarPlane => ({ id: '4d00dc', callsign: 'LGL3783', airline: 'Luxair', model: 'Embraer E195-E2', lon: 5, lat: 49, metres: 10_000, speed: 230, climb: 0, heading: 90, at: T + seconds * 1000, ...plus });
@@ -80,7 +80,7 @@ describe('lire un relevé d’avions', () => {
 
   it('compte l’âge du relevé, écarte les doublons, et refuse ce qui n’est pas un relevé', () => {
     expect(one({}, T, 20_000)!.at).toBe(T - 20_135);
-    expect(readPlanes({ ac: [LUXAIR, { ...LUXAIR, lat: 10 }, null, 'oups'] }, names, T)).toHaveLength(1);
+    expect(readPlanes({ ac: [LUXAIR, { ...LUXAIR, lat: 10 }, null, 'oups'], age: 20_000 }, names, T)).toMatchObject({ at: T - 20_000, planes: [{ id: '4d00dc' }] });
     for (const other of [null, 'texte', {}, { ac: 'oups' }]) expect(readPlanes(other, names, T)).toBeNull();
   });
 });

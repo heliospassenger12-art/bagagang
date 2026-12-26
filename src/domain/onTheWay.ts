@@ -42,6 +42,10 @@ export interface JourneyViewer {
   now: number;
 }
 
+/** Assez pour un tour du monde ; au-delà, quelqu'un s'amuse, et chaque trajet dessiné donne du travail à tous les téléphones. */
+const MOST_PER_PERSON = 12;
+const MOST_SHOWN = 60;
+
 /** Les trajets que cette personne voit, en route d'abord. Un seul par personne et par billet : le dernier écrit. */
 export function sharedJourneys(messages: readonly JourneyMessage[], { trip, me, blocked = [], now }: JourneyViewer): SharedJourney[] {
   const last = new Map<string, { message: JourneyMessage; attachment: JourneyAttachment }>();
@@ -53,6 +57,7 @@ export function sharedJourneys(messages: readonly JourneyMessage[], { trip, me, 
     const before = last.get(key);
     if (!before || before.message.updatedAt < message.updatedAt) last.set(key, { message, attachment });
   }
+  const counts = new Map<ID, number>();
   return [...last.values()]
     .map(({ message, attachment }) => ({
       id: message.id,
@@ -62,7 +67,13 @@ export function sharedJourneys(messages: readonly JourneyMessage[], { trip, me, 
       phase: journeyPhase(attachment.journey, now),
     }))
     .filter(({ phase }) => phase !== 'over')
-    .sort(byMoment);
+    .sort(byMoment)
+    .filter(({ userId }) => {
+      const count = (counts.get(userId) ?? 0) + 1;
+      counts.set(userId, count);
+      return count <= MOST_PER_PERSON;
+    })
+    .slice(0, MOST_SHOWN);
 }
 
 /** Mon trajet déjà montré pour cet événement ou ce billet : l'un comme l'autre peut en être l'origine. */
@@ -84,17 +95,19 @@ export interface Ride {
   people: SharedJourney[];
 }
 
-const lastWord = ({ journey }: SharedJourney): number => Math.max(Date.parse(journey.delay?.at ?? '') || 0, Date.parse(journey.arrivedAt ?? '') || 0);
+/** Quand il a donné de ses nouvelles. Une heure à venir ne compte pas : elle parlerait toujours à la place des autres. */
+const lastWord = ({ journey }: SharedJourney, now: number): number =>
+  Math.max(0, ...[journey.delay?.at, journey.arrivedAt].map((at) => Date.parse(at ?? '')).filter((at) => at <= now));
 
 /** Même vol, même train : un seul véhicule. L'ordre reçu est gardé. */
-export function ridesOf(journeys: readonly SharedJourney[]): Ride[] {
+export function ridesOf(journeys: readonly SharedJourney[], now: number): Ride[] {
   const rides: Ride[] = [];
   for (const one of journeys) {
     const ride = rides.find(({ lead }) => sameRide(lead.journey, one.journey));
     if (!ride) rides.push({ lead: one, people: [one] });
     else {
       ride.people.push(one);
-      if (lastWord(one) > lastWord(ride.lead)) ride.lead = one;
+      if (lastWord(one, now) > lastWord(ride.lead, now)) ride.lead = one;
     }
   }
   return rides;

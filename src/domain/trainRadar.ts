@@ -16,18 +16,18 @@ import { railRoute, stationByCode, type Rails } from './rails';
 export type TrainFamily = 'inoui' | 'ouigo' | 'lyria' | 'ice' | 'intercites' | 'night' | 'train' | 'ter' | 'tramTrain' | 'shuttle' | 'other';
 
 /** Telles que la SNCF les écrit dans ses arrêts : « StopPoint:OCETGV INOUI-87547000 ». */
-const FAMILIES: Readonly<Record<string, TrainFamily>> = {
-  'TGV INOUI': 'inoui',
-  OUIGO: 'ouigo',
-  Lyria: 'lyria',
-  ICE: 'ice',
-  INTERCITES: 'intercites',
-  'INTERCITES de nuit': 'night',
-  Train: 'train',
-  'Train TER': 'ter',
-  TramTrain: 'tramTrain',
-  Navette: 'shuttle',
-};
+const FAMILIES: ReadonlyMap<string, TrainFamily> = new Map([
+  ['TGV INOUI', 'inoui'],
+  ['OUIGO', 'ouigo'],
+  ['Lyria', 'lyria'],
+  ['ICE', 'ice'],
+  ['INTERCITES', 'intercites'],
+  ['INTERCITES de nuit', 'night'],
+  ['Train', 'train'],
+  ['Train TER', 'ter'],
+  ['TramTrain', 'tramTrain'],
+  ['Navette', 'shuttle'],
+]);
 /** Ils prennent les lignes à grande vitesse. */
 const FAST: ReadonlySet<TrainFamily> = new Set(['inoui', 'ouigo', 'lyria', 'ice']);
 const CLASSIC: ReadonlySet<TrainFamily> = new Set(['intercites', 'night', 'train']);
@@ -69,7 +69,7 @@ const FAMILY = /^StopPoint:OCE(.+)-\d{8}$/;
 
 function familyOf({ stops }: ReportedTrip): TrainFamily {
   for (const { stopId } of stops) {
-    const family = FAMILIES[FAMILY.exec(stopId)?.[1] ?? ''];
+    const family = FAMILIES.get(FAMILY.exec(stopId)?.[1] ?? '');
     if (family) return family;
   }
   return 'other';

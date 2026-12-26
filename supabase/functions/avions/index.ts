@@ -5,10 +5,12 @@
  * relais, qui demande à adsb.lol. L'app iPhone, elle, lit adsb.lol directement.
  *
  * Elle ne reçoit qu'une CASE du monde (2° sur 3°, environ 200 km de côté) : ni compte, ni prénom, ni position de la personne.
- * Elle n'écrit rien nulle part ; la dernière réponse d'une case reste 45 secondes en mémoire, pour que plusieurs personnes qui
+ * Elle n'écrit rien nulle part ; la dernière réponse d'une case reste une minute en mémoire, pour que plusieurs personnes qui
  * regardent le même ciel ne fassent qu'une demande.
  *
- * adsb.lol est gratuit et partagé (500 demandes par jour et par adresse) : s'il dit « trop de demandes », on attend.
+ * adsb.lol est gratuit et partagé (500 demandes par jour et par adresse, la nôtre servant à tout le site) : jamais plus de douze
+ * demandes par minute, et s'il dit « trop de demandes », on attend. Quelqu'un qui voudrait nuire peut user cette réserve : le
+ * radar des avions du site se tairait jusqu'au lendemain, rien d'autre.
  * À mettre en ligne SANS vérification de compte (`verify_jwt` désactivé) : le globe s'ouvre sans compte. Aucun secret ici.
  * Mêmes règles que `src/domain/planeRadar.ts` (qui revérifie tout) ; essais : `src/services/planeRelay.test.ts`.
  */
@@ -19,8 +21,10 @@ const RADIUS = 250;
 /** Seuls ces sites peuvent s'en servir. */
 const SITES = ['https://heliospassenger12-art.github.io', 'https://bagagang.com', 'https://www.bagagang.com'];
 
-const FRESH_MS = 45_000;
+/** Un peu moins que la minute que l'app laisse passer entre deux demandes : elle trouve toujours un relevé neuf. */
+const FRESH_MS = 58_000;
 const MOST_CELLS = 30;
+const MOST_PER_MINUTE = 12;
 /** Aucun relevé n'est aussi gros. */
 const MOST_TEXT = 4_000_000;
 
@@ -49,6 +53,7 @@ interface Report {
 const kept = new Map<string, Report>();
 const asked = new Map<string, Promise<Report | null>>();
 let quietUntil = 0;
+const minute = { at: 0, asked: 0 };
 
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const rounded = (value: number, digits: number) => Math.round(value * 10 ** digits) / 10 ** digits;
@@ -95,7 +100,10 @@ async function reportOf(key: string, lat: number, lon: number): Promise<Report |
   if (known && Date.now() - known.at < FRESH_MS) return known;
   const pending = asked.get(key);
   if (pending) return pending;
-  if (Date.now() < quietUntil) return null;
+  const now = Date.now();
+  if (now - minute.at >= 60_000) Object.assign(minute, { at: now, asked: 0 });
+  if (now < quietUntil || minute.asked >= MOST_PER_MINUTE) return null;
+  minute.asked++;
   const asking = ask(lat, lon);
   asked.set(key, asking);
   const report = await asking;

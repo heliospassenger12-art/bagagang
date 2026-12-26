@@ -63,6 +63,15 @@ describe('la réponse du service', () => {
     expect(readRoad({ geometry: encode(winding.slice(0, 150)) }, LYON, MACON)).toBeNull();
   });
 
+  it('une réponse tordue, tout en zigzags, ne bloque pas le téléphone', () => {
+    // Des dents de plus en plus courtes : le pire cas du tri, une minute sans limite.
+    const saw: PathPoint[] = Array.from({ length: 20_000 }, (_, i) => [2 + i * 1e-5, 45 + (i % 2 ? (20_000 - i) * 2e-5 : 0)]);
+    const before = Date.now();
+    const road = readRoad({ geometry: encode(saw) }, saw[0], saw[saw.length - 1]);
+    expect(Date.now() - before).toBeLessThan(5000);
+    expect(road?.length ?? 0).toBeLessThanOrEqual(900);
+  });
+
   it('refuse ce qui n’est pas une route', () => {
     for (const json of [null, {}, { error: { message: ' No path found ' } }, { geometry: 12 }, { geometry: '' }, { geometry: 'x'.repeat(700_000) }]) {
       expect(readRoad(json, LYON, MACON)).toBeNull();

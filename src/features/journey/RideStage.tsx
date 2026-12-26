@@ -219,10 +219,10 @@ export function RideStage({ kind, rides, skies, realNow, opens, filmFor, onBack,
       height={Math.max(260, height - cardHeight - insets.bottom)}
     />
   );
-  const said = selected?.journey.arrivedAt;
-  const note = said
-    ? t('journey.told', { time: formatTime(said, selected.journey.to.timezone) })
-    : t(flat ? 'journey.map.flat' : kind === 'example' ? 'journey.example.note' : 'journey.calculated');
+  const note =
+    phase === 'arrived' && selected?.journey.arrivedAt
+      ? t('journey.told', { time: formatTime(selected.journey.arrivedAt, selected.journey.to.timezone) })
+      : t(flat ? 'journey.map.flat' : kind === 'example' ? 'journey.example.note' : 'journey.calculated');
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]} testID="journey-stage">

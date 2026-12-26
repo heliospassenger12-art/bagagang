@@ -11,9 +11,14 @@ import { usePlaneRadar } from './usePlaneRadar';
 const mockPlanes = jest.fn();
 const mockRoute = jest.fn();
 let mockWatching = true;
+/** Depuis combien de temps le relais du site garde la réponse. */
+let mockAge = 0;
 jest.mock('@/services/planeRadar', () => ({
   canSeePlanes: () => true,
-  fetchPlanes: (...args: unknown[]) => mockPlanes(...args),
+  fetchPlanes: async (...args: unknown[]) => {
+    const planes = await mockPlanes(...args);
+    return planes && { at: Date.now() - mockAge, planes };
+  },
   fetchFlightRoute: (...args: unknown[]) => mockRoute(...args),
 }));
 jest.mock('@/services/radarFiles', () => ({
@@ -50,6 +55,7 @@ beforeEach(() => {
   // Une heure entre deux essais : plus rien de l'essai d'avant n'est montré.
   jest.setSystemTime((clock += 3_600_000));
   mockWatching = true;
+  mockAge = 0;
   mockPlanes.mockReset().mockImplementation(async () => [plane()]);
   mockRoute.mockReset().mockResolvedValue([]);
   root = createRoot();
@@ -90,6 +96,22 @@ describe('le radar des avions', () => {
     expect(cells()).toHaveLength(2);
     await wait(3000);
     expect(cells()).toEqual(['24.6', '24.6', '24.1']);
+  });
+
+  it('réponse déjà gardée par le relais : la suivante se demande quand il en a une neuve', async () => {
+    mockAge = 40_000;
+    await show(true, view(6, 48));
+    await wait(1000);
+    expect(cells()).toHaveLength(1);
+    mockAge = 0;
+    await wait(18_000);
+    expect(cells()).toHaveLength(1);
+    await wait(3000);
+    expect(cells()).toHaveLength(2);
+    await wait(58_000);
+    expect(cells()).toHaveLength(2);
+    await wait(3000);
+    expect(cells()).toHaveLength(3);
   });
 
   it('montre les avions, leur couleur, et ce qui manque quand on regarde de trop haut', async () => {

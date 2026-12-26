@@ -12,6 +12,7 @@ const track: JourneyPoint[] = [
 const hours = { time: Array.from({ length: 48 }, (_, i) => (NOW - 12 * HOUR) / 1000 + i * 3600) };
 const place = { hourly: { ...hours, cloud_cover: hours.time.map(() => 40), weather_code: hours.time.map(() => 2) } };
 
+const answer = (body: unknown, ok = true) => ({ ok, status: ok ? 200 : 400, headers: new Headers(), json: async () => body });
 const fetcher = jest.fn();
 beforeEach(() => {
   clearJourneyWeather();
@@ -20,7 +21,7 @@ beforeEach(() => {
 });
 
 it('ne donne au service que des points arrondis et des jours, sans dire d’où vient la demande', async () => {
-  fetcher.mockResolvedValue({ ok: true, json: async () => [place, place] });
+  fetcher.mockResolvedValue(answer([place, place]));
   const skies = await journeySkies(track, 200, NOW);
   expect(skies.length).toBeGreaterThan(4);
   const [url, init] = fetcher.mock.calls[0] as [string, RequestInit];
@@ -29,7 +30,7 @@ it('ne donne au service que des points arrondis et des jours, sans dire d’où 
 });
 
 it('ne redemande pas ce qu’il sait, même à deux écrans en même temps', async () => {
-  fetcher.mockResolvedValue({ ok: true, json: async () => [place, place] });
+  fetcher.mockResolvedValue(answer([place, place]));
   await Promise.all([journeySkies(track, 200, NOW), journeySkies(track, 200, NOW)]);
   await journeySkies(track, 200, NOW + HOUR);
   expect(fetcher).toHaveBeenCalledTimes(1);
@@ -38,13 +39,13 @@ it('ne redemande pas ce qu’il sait, même à deux écrans en même temps', asy
 });
 
 it('refus, panne ou réponse étrange : rien, et on attend avant de redemander', async () => {
-  fetcher.mockResolvedValueOnce({ ok: false, json: async () => ({ error: true }) });
+  fetcher.mockResolvedValueOnce(answer({ error: true }, false));
   expect(await journeySkies(track, 200, NOW)).toEqual([]);
   expect(await journeySkies(track, 200, NOW + 60_000)).toEqual([]);
   expect(fetcher).toHaveBeenCalledTimes(1);
   fetcher.mockRejectedValueOnce(new Error('réseau'));
   expect(await journeySkies(track, 200, NOW + 10 * 60_000)).toEqual([]);
-  fetcher.mockResolvedValueOnce({ ok: true, json: async () => 'oups' });
+  fetcher.mockResolvedValueOnce(answer('oups'));
   expect(await journeySkies(track, 200, NOW + 20 * 60_000)).toEqual([]);
 });
 
