@@ -24,6 +24,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       # Outils GitHub épinglés sur un commit précis : une étiquette comme « v4 » peut être déplacée.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -33,15 +36,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # L'adresse du site est celle réglée dans Settings > Pages : `github.io/bagagang` aujourd'hui, `bagagang.com` dès que ce
+      # nom y est inscrit. Rien à changer ici ce jour-là : relancer « Version web » suffit.
+      - id: pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - run: npm ci
       - name: Construire la version web
         env:
-          EXPO_BASE_URL: /${{ github.event.repository.name }}
+          EXPO_BASE_URL: ${{ steps.pages.outputs.base_path }}
           # Valeurs publiques (adresse du projet, clé « publishable » faite pour être dans l'app) ;
           # les variables du dépôt, si elles existent, passent devant.
           EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL || 'https://rbwqwkvjhlbuampsxosh.supabase.co' }}
           EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY || 'sb_publishable_Dh_T36QHkheN3RzExRBkVg_R9XCfgKz' }}
-          EXPO_PUBLIC_WEB_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          EXPO_PUBLIC_WEB_URL: https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}
         run: npx expo export -p web
       # Protections de la page (liste blanche des sites contactés, pas de « Referer », pas de cadre).
       - name: Protéger la page

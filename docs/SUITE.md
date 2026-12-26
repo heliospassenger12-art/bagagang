@@ -275,6 +275,28 @@ sans rien installer. La publication se fait sur GitHub Pages (gratuit), par vous
 
 Dans le navigateur, les fichiers (photos, PDF des billets) des autres ne s'affichent pas encore : seulement dans l'app.
 
+## Passer sur bagagang.com (prêt depuis le 26 décembre 2026, à faire par vous)
+
+Le site prend l'adresse réglée dans GitHub (`actions/configure-pages` dans `web.yml`) : aucun code à changer ce jour-là.
+
+**Attention, avant de commencer.** Sur le site, un voyage est rangé dans le navigateur, pour UNE adresse. Sur
+`bagagang.com`, on repart d'un navigateur vide : seuls reviennent les voyages en ligne (compte + code de secours). L'ancienne
+adresse renvoie vers la nouvelle dès l'étape 3 : mettre AVANT en ligne les voyages à garder, et noter le code de secours.
+
+1. **GitHub** (profil → Settings → Pages → Add a domain) : prouver que `bagagang.com` est à vous. GitHub donne une ligne TXT.
+2. **OVH** (Noms de domaine → bagagang.com → Zone DNS). Ne pas toucher aux lignes MX, ni aux TXT de l'e-mail (`contact@`) :
+   - ajouter la ligne TXT de l'étape 1, puis finir la vérification dans GitHub ;
+   - enlever les lignes A et AAAA du domaine seul, et la ligne `www`, posées par OVH ;
+   - ajouter quatre lignes A, sous-domaine vide : 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 ;
+   - ajouter une ligne CNAME : `www` → `<votre-compte>.github.io.` (avec le point final).
+3. **GitHub** (dépôt → Settings → Pages → Custom domain) : `bagagang.com`, Save. Puis, aussitôt, Actions → « Version web » →
+   Run workflow : entre les deux, le site s'affiche mal.
+4. Quand le certificat est prêt (jusqu'à 24 h) : cocher « Enforce HTTPS ».
+5. **Supabase** (Authentication → URL Configuration) : Site URL `https://bagagang.com/`.
+
+Revenir en arrière : enlever le nom à l'étape 3 et relancer « Version web » ; les voyages de l'ancienne adresse sont encore là,
+si le navigateur ne les a pas effacés entre-temps (Safari le fait pour un site non visité pendant plusieurs jours).
+
 ## Avant l'App Store : compte et confidentialité (prêt dans le code)
 
 - **Supprimer mon compte** (Réglages > Compte) : exigé par Apple. Vos photos, éléments privés, coordonnées et

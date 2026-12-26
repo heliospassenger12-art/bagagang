@@ -182,7 +182,8 @@ jour, et le radar des avions du site se tait jusqu'au lendemain. Un compteur plu
    protéger `master` (Settings → Branches).
 6. ✅ **Adresse de contact publique** `contact@bagagang.com` (boîte OVH, testée le 18/12/2026).
    `bagagang@proton.me` (double validation) reste l'adresse de secours des comptes, jamais publiée.
-7. Nom de domaine `bagagang.com` acheté chez OVH le 18/12/2026. Reste à y installer la version web. Aujourd'hui elle partage son
+7. Nom de domaine `bagagang.com` acheté chez OVH le 18/12/2026. Reste à y installer la version web : tout est prêt, voir
+   `docs/SUITE.md` (« Passer sur bagagang.com »). Aujourd'hui elle partage son
    adresse avec tout autre site du même compte GitHub.
 
 ## Pour qui modifie le code
