@@ -33,9 +33,15 @@ ciel : EOxCloudless (https://cloudless.eox.at), EOX IT Services GmbH, données C
 CC BY 4.0 ; contours et fonds marins : Natural Earth (domaine public). « En direct » : lignes, arrêts, horaires et
 positions des véhicules publiés sur transport.data.gouv.fr par Bordeaux Métropole et TBM, Brest métropole et Bibus,
 Dijon métropole et Divia Mobilités, Le Mans Métropole et Setram, Amiens Métropole et Ametis, Cannes Pays de Lérins et
-Palmbus, Valence Romans Mobilités et Citéa, Golfe du Morbihan - Vannes agglomération et Kicéo (Licence Ouverte), et par
-Rennes Métropole et STAR (licence ODbL 1.0 ; le plan allégé que l'application en tire est mis à disposition sous la même
-licence). « Plan des
+Palmbus, Valence Romans Mobilités et Citéa, Golfe du Morbihan - Vannes agglomération et Kicéo, Eurométropole de Metz
+et Le Met', Saint-Malo Agglomération et MAT, Communauté de la Riviera Française et Zest, Pays de l'Or Agglomération et
+Transp'Or, Carcassonne Agglo et RTCA, Grand Bourg Agglomération et Rubis, Vichy Communauté et Mobivie, Communauté
+d'agglomération du Pays de Saint-Omer et Mouvéo, Montélimar Agglomération et Montélibus, Riom Limagne et Volcans et
+RLV Mobilités, Grand Dole et Grandole Mobilités, Rumilly Terre de Savoie et J'ybus, Communauté d'agglomération de
+Vesoul et moova, Caux-Austreberthe et MOCA, CIVIS et Alternéo (Licence Ouverte), et par Rennes Métropole et STAR, Cap
+Atlantique et Lila Presqu'île, Vienne Condrieu Agglomération et L'va, Vierzon Mobilités et Le Vib', Armor Argoat
+Mobilité et Guingamp-Paimpol Mobilité, Fougères Agglomération et SURF (licence ODbL 1.0 ; le plan allégé que
+l'application en tire est mis à disposition sous la même licence). « Plan des
 lignes » des autres villes : fichiers tirés d'OpenStreetMap (© ses contributeurs), mis à disposition sous la même licence
 ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). Les photos des lieux viennent de Wikimedia Commons ;
 leur auteur et leur licence (Creative Commons ou domaine public) sont affichés sous chaque photo, sur la fiche du lieu.

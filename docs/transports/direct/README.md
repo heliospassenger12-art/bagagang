@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (neuf villes de France). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (vingt-neuf villes de France). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -24,6 +24,28 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 | `cannes` (Palmbus) | `https://www.data.gouv.fr/api/1/datasets/r/47bc8088-6c72-43ad-a959-a5bbdd1aa14f` | `https://proxy.transport.data.gouv.fr/resource/palmbus-cannes-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Cannes Pays de Lérins, Palmbus » | **31 décembre 2027** |
 | `valence-drome` (Citéa) | `https://www.data.gouv.fr/api/1/datasets/r/46bf6b5c-68c1-4198-a982-caeee88540a3` | `https://proxy.transport.data.gouv.fr/resource/citea-valence-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Valence Romans Mobilités, Citéa » | **27 juin 2027** |
 | `vannes` (Kicéo) | `https://www.data.gouv.fr/api/1/datasets/r/565533c0-64ae-44d6-9dfa-169be5b805c6` | `https://proxy.transport.data.gouv.fr/resource/kiceo-vannes-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Golfe du Morbihan - Vannes agglomération, Kicéo » | **2 juillet 2027** |
+| `metz` (Le Met’) | `https://www.data.gouv.fr/api/1/datasets/r/92af6161-1b1a-4e0b-8f60-d97f213d993a` | `…/lemet-metz-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Eurométropole de Metz, Le Met’ » | **24 janvier 2027** |
+| `saint-malo` (MAT) | `https://www.data.gouv.fr/api/1/datasets/r/3bd31fbe-93f4-432d-ade7-ee8d69897880` | `…/mat-st-malo-gtfs-rt` (tout en un) | Licence Ouverte, « Saint-Malo Agglomération, MAT » | **30 juin 2027** |
+| `la-baule` (Lila Presqu’île) | `https://transport.data.gouv.fr/resources/83762/download` | `…/lila-presquile-cap-atlantique-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL**, « Cap Atlantique, Lila Presqu’île » | **2 juillet 2027** |
+| `menton` (Zest) | `https://www.data.gouv.fr/api/1/datasets/r/72609821-2459-47fb-a63b-3dbbc0d96c92` | `…/zest-menton-riviera-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Communauté de la Riviera Française, Zest » | **4 juillet 2027** |
+| `pays-de-l-or` (Transp’Or) | `https://www.data.gouv.fr/api/1/datasets/r/84a0902b-ed56-4a09-8eb7-bb58601ba084` et, pour les tracés, celui de l'été `https://www.data.gouv.fr/api/1/datasets/r/cf277982-b61f-4ba0-b47a-5f6df5394d38` | `…/transpor-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Pays de l’Or Agglomération, Transp’Or » | **31 janvier 2030** |
+| `carcassonne` (RTCA) | `https://www.data.gouv.fr/api/1/datasets/r/941123b0-004e-4f48-81e7-8c62fb4f07aa` | `…/rtca-carcassonne-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Carcassonne Agglo, RTCA » | **3 janvier 2027** |
+| `bourg-en-bresse` (Rubis) | `https://transport.data.gouv.fr/resources/84267/download` et, pour les couleurs et les noms, `https://transport.data.gouv.fr/resources/84244/download` | `…/rubis-bourg-en-bresse-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Grand Bourg Agglomération, Rubis » | **31 décembre 2027** |
+| `vienne-isere` (L’va) | `https://www.data.gouv.fr/api/1/datasets/r/e0831d78-5577-4cae-aa00-de5eeaf3ecb6` | `…/lva-vienne-gtfs-rt` (tout en un) | **ODbL**, « Vienne Condrieu Agglomération, L’va » | **30 juin 2027** |
+| `vichy` (Mobivie) | `https://www.data.gouv.fr/api/1/datasets/r/c087ca61-f4db-44b2-bdc1-ec221c2bf762` | `…/mobivie-vichy-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Vichy Communauté, Mobivie » | **29 août 2027** |
+| `saint-omer` (Mouvéo) | `https://www.data.gouv.fr/api/1/datasets/r/a490d239-942a-4206-bed5-cef5a2007bcd` | `…/mouveo-saint-omer-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Communauté d’agglomération du Pays de Saint-Omer, Mouvéo » | **31 décembre 2030** |
+| `montelimar` (Montélibus) | `https://www.data.gouv.fr/api/1/datasets/r/974cede8-3a14-4c7b-b94d-b2655c31932e` | `…/montelibus-montelimar-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Montélimar Agglomération, Montélibus » | **29 juin 2027** |
+| `riom` (RLV Mobilités) | `https://www.data.gouv.fr/api/1/datasets/r/90846819-b970-48db-967b-8eb7d2da3e2c` | `…/riom-rlv-mobilites-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Riom Limagne et Volcans, RLV Mobilités » | **28 août 2027** |
+| `dole` (Grandole Mobilités) | `https://transport.data.gouv.fr/resources/81254/download` | `…/tgd-dole-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Grand Dole, Grandole Mobilités » | **10 septembre 2027** |
+| `vierzon` (Le Vib’) | `https://www.data.gouv.fr/api/1/datasets/r/87091347-c7fa-4e63-8fb5-005891ece43b` | `…/le-vib-vierzon-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL**, « Vierzon Mobilités, Le Vib’ » | **31 juillet 2027** |
+| `rumilly` (J’ybus) | `https://www.data.gouv.fr/api/1/datasets/r/9ba40024-aa3c-4e5c-b065-47eef0edf4e6` | `…/jybus-rumilly-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Rumilly Terre de Savoie, J’ybus » | **3 juillet 2027** |
+| `vesoul` (moova) | `https://www.data.gouv.fr/api/1/datasets/r/0d6e6c56-8926-49b3-87e2-13c6f57c136b` | `…/moova-vesoul-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Communauté d’agglomération de Vesoul, moova » | **31 août 2027** |
+| `guingamp` (Guingamp-Paimpol Mobilité) | `https://www.data.gouv.fr/api/1/datasets/r/52057eec-3786-444c-8696-8473c4c6888e` | `…/axeo-guingamp-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL**, « Armor Argoat Mobilité, Guingamp-Paimpol Mobilité » | **3 juillet 2028** |
+| `fougeres` (SURF) | `https://www.data.gouv.fr/api/1/datasets/r/665d6c43-598d-4d9d-aa98-206072f4dfa0` | `…/surf-fougeres-gtfs-rt-vehicle-position` et `…-trip-update` | **ODbL**, « Fougères Agglomération, SURF » | **31 août 2027** |
+| `barentin` (MOCA) | `https://transport.data.gouv.fr/resources/82309/download` | `…/moca-caux-austreberthe-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Caux-Austreberthe, MOCA » | **3 juillet 2027** |
+| `saint-pierre-reunion` (Alternéo) | `https://transport.data.gouv.fr/resources/80676/download` | `…/alterneo-civis-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « CIVIS, Alternéo » | **28 février 2027** |
+
+Pour les 20 derniers, « … » remplace `https://proxy.transport.data.gouv.fr/resource`.
 
 Les clés de Bordeaux et du Mans ne sont pas des secrets : ce sont les clés publiques imprimées dans le catalogue national,
 [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite)
@@ -54,6 +76,34 @@ Les sept réseaux ajoutés le 26/12/2026 (positions datées, sens donné) ont le
 - **Rennes** ne donne rien de son métro, ni positions ni passages (`silent`) : l'écran le dit ;
 - **le Mans, Rennes, Dijon** ne publient leurs horaires que quelques semaines à l'avance : plans à refaire souvent.
 
+Les 20 réseaux ajoutés ensuite le même jour viennent tous du relais national. Leurs pièges :
+
+- **Carcassonne et Barentin** : le direct et le plan n'emploient pas les mêmes noms de lignes et de quais (`WORDS` dans `gen.py`) ;
+- **Bourg-en-Bresse** ne dit pas la ligne d'un véhicule, seulement sa course : le plan garde la liste des courses (`TRIPS_ONLY`, `runs`,
+  `withLine`). Ces numéros n'ont pas changé de septembre à décembre 2026 ; s'ils changent, refaire le plan ;
+- **Pays de l'Or** écrit un numéro de service (« 107-A ») à la place de la destination : on met le dernier arrêt (`heading`). Son fichier
+  d'hiver relie des arrêts tout droit : les vrais tracés de l'été servent quand ils passent par les mêmes arrêts (`--traces`) ;
+- **un tracé qui ne fait que relier les arrêts** porte `straight` dans le plan : l'app laisse alors le bus là où il dit être, et n'écrit
+  jamais « Hors de son trajet habituel ». Un tracé loin de ses propres arrêts est écarté (`ASTRAY`) ;
+- **Vienne** est d'abord celle d'Autriche (`vienne-isere`) ; **Saint-Pierre** : il faut avoir écrit « La Réunion » (`onlyIn`) ;
+- **Saint-Omer, Pays de l'Or** : le direct cite des minibus à la demande (`TAD`) avec tous leurs arrêts possibles (455 et 156), par ordre
+  alphabétique et à des heures de façade. On n'y monte qu'après avoir réservé : ni dans le plan (`is_list`), ni montrés, ni annoncés
+  (`onDemand`) ;
+- `also` : les autres lieux du réseau que l'on peut écrire (Guérande, La Grande-Motte…).
+
+**Essayés le 26/12/2026 et laissés de côté** (relevés répétés pendant quatre minutes, un samedi de fêtes) :
+
+| Réseau | Pourquoi |
+|---|---|
+| Évreux, Dieppe, Honfleur, Yvetot | Positions renouvelées toutes les deux à cinq minutes : trop vieilles pour dire « en direct » |
+| Fluo Haut-Rhin, Sel et Vermois | Pareil, et deux ou trois cars seulement |
+| Semo (Val-de-Reuil), Vernon, Lisieux, Granville, Forbach | Aucun véhicule ce jour-là : à revoir un jour d'école |
+| Longwy | Aucun vrai tracé de rue : la moitié est dessinée dans le Sahara, le reste va tout droit d'un arrêt à l'autre ; positions d'une à trois minutes |
+| Beaune | Un seul car à jour, et un plan qui finit le 31 décembre 2026 |
+| Montluçon | Ne dit que la course, et les numéros de course ont tous changé en une semaine |
+| Aléop (Pays de la Loire), Atoumod (Normandie) | Des régions entières, pas une ville. Aléop marche bien : à reprendre avec les cars régionaux |
+| CDG Express | Pas encore ouvert, données provisoires, sans licence |
+
 ### Refaire un plan
 
 À faire quand le réseau change ses lignes, au plus tard à la date de fin ci-dessus. Après cette date, les véhicules restent
@@ -65,6 +115,9 @@ python3 -I docs/transports/direct/gen.py rennes chemin/vers/gtfs.zip --licence "
 python3 -I docs/transports/direct/gen.py amiens chemin/vers/gtfs.zip --traces chemin/vers/second.zip
 npx jest src/data/transport src/domain/liveTransit.test.ts
 ```
+
+Bourg-en-Bresse et Pays de l'Or : `--traces` avec leur second fichier. La Baule, Vienne, Guingamp, Vierzon et Fougères : `--licence "ODbL 1.0"`. Un
+hébergeur refusé ? Le catalogue national garde une copie de chaque plan (« historique » en bas de la page du réseau).
 
 ### Ajouter une ville
 

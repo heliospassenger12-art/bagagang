@@ -16,12 +16,14 @@ import argparse
 import collections
 import csv
 import datetime
+import html
 import io
 import itertools
 import json
 import math
 import os
 import re
+import unicodedata
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,6 +34,21 @@ KINDS = {'0': 'tram', '1': 'metro', '2': 'train', '3': 'bus', '4': 'boat', '5': 
 ORDER = ['metro', 'tram', 'train', 'funicular', 'cable', 'boat', 'bus']
 # Un réseau qui ne réunit pas ses quais : ceux du même nom, si proches, sont un seul arrêt.
 SAME_STOP = 200
+# Au-delà de cette distance (médiane, en mètres) entre un tracé et ses arrêts, le tracé est faux.
+ASTRAY = 400
+# Des réseaux dont le direct ne parle pas la langue du plan. `line`, `quay` : le nom que le direct donne à une ligne, à un quai.
+WORDS = {
+    # Carcassonne : ligne « 7 » (son numéro), quai « 0:PN02 » (son code).
+    'carcassonne': {'line': lambda route: route['route_short_name'].strip(), 'quay': lambda stop: f"0:{stop['stop_code']}"},
+    # Barentin : quai « 30035 », écrit « FR:76057:ZE:30035:ATOUMOD041 » dans le plan.
+    'barentin': {'line': lambda route: route['route_short_name'].strip(), 'quay': lambda stop: stop['stop_id'].split(':')[3]},
+}
+# Le direct n'y dit que la course, pas la ligne : le plan garde la liste des courses de chaque ligne.
+TRIPS_ONLY = {'bourg-en-bresse'}
+# Chaque arrêt y est suivi de sa commune en capitales : « Campus (LONGUENESSE) ».
+WITH_TOWN = {'saint-omer'}
+# Destination qui n'est qu'un numéro de service : « 107-A », « 303-R - Mercredi », « 2050 », « TAD18 ».
+CODE = re.compile(r'(TAD)?\d+[A-Z]?(-[AR]( - .*)?)?')
 
 
 def kind_of(route_type):
@@ -60,7 +77,20 @@ def rows(archive, name):
     if name not in archive.namelist():
         return
     with archive.open(name) as raw:
-        yield from csv.DictReader(io.TextIOWrapper(raw, 'utf-8-sig', newline=''))
+        for row in csv.DictReader(io.TextIOWrapper(raw, 'utf-8-sig', newline='')):
+            # Bourg-en-Bresse écrit « d&apos;O » pour « d'O ».
+            yield {key: html.unescape(value) if isinstance(value, str) and '&' in value else value for key, value in row.items()}
+
+
+def away(place, points):
+    """À combien de mètres d'un tracé se trouve cet endroit."""
+    k, best = math.cos(math.radians(place[0])), math.inf
+    for a, b in zip(points, points[1:]):
+        dx, dy = (b[1] - a[1]) * k, b[0] - a[0]
+        size = dx * dx + dy * dy
+        t = max(0, min(1, ((place[1] - a[1]) * k * dx + (place[0] - a[0]) * dy) / size)) if size else 0
+        best = min(best, metres(place, (a[0] + dy * t, a[1] + (b[1] - a[1]) * t)))
+    return best
 
 
 def simplify(points, tolerance):
@@ -106,9 +136,61 @@ def encode(points):
     return ''.join(out)
 
 
-def stop_name(text):
-    """« Gare du Nord quai C » (Amiens) : le quai n'est pas le nom de l'arrêt, et les quais d'un même nom sont réunis."""
-    return re.sub(r' quai( [A-Z0-9])?$', '', ' '.join(text.split()))
+def flat(text):
+    """Sans accents ni majuscules, lettre pour lettre."""
+    return ''.join(unicodedata.normalize('NFD', letter)[0] for letter in text).lower()
+
+
+def untangle(text):
+    """Bourg-en-Bresse colle commune, arrêt, et arrêt raccourci : « Cormoz-CORMOZ - ECOLE PRIMAIRE-COR-ECOLE PRIMAIRE »."""
+    text = ' '.join(text.split())
+    # « COLLeGE » : une majuscule accentuée perdue en route.
+    text = ' '.join(word.upper() if re.search(r'[A-Z]{2}', word) and re.fullmatch(r"[^a-z]*([aeiou][^a-z]+|[aeiou])+", word) else word for word in text.split(' '))
+    # La commune en minuscules, puis la même (ou la nouvelle) en capitales : c'est là que commence le vrai nom.
+    text = re.sub(r"^.*?[a-zà-ÿ]-(?=[A-ZÀ-Þ'-]{2})", '', text)
+    village, _, place = text.partition(' - ')
+    if place and village.isupper():
+        for cut in re.finditer('-', place):
+            rest = place[cut.end():]
+            if re.match(r'[A-Z]{3}-', rest) or village.startswith(rest[:5]):
+                return f'{village.strip()} - {place[:cut.start()].strip()}'
+        return text
+    plain = flat(text)
+    town = re.fullmatch(r'(.+?)-(.+)-(.+)', plain)
+    while town:
+        if town[2].startswith(town[3]):
+            return text[town.start(2):town.end(2)]
+        town = re.compile(r'(.{%d,}?)-(.+)-(.+)' % (len(town[1]) + 1)).fullmatch(plain)
+    return text
+
+
+def stop_name(text, network=''):
+    """« Gare du Nord quai C » (Amiens), « Gares - Quai I » (Saint-Malo), « .PRIVAS Lycée (Quai 4) » (Montélimar) : le quai n'est
+    pas le nom de l'arrêt, et les quais d'un même nom sont réunis."""
+    if network == 'bourg-en-bresse':
+        text = untangle(text)
+    name = re.sub(r' quai( [A-Z0-9])?$', '', ' '.join(text.split()).lstrip('.'))
+    name = re.sub(r'( -)? (Quai [A-Z0-9]{1,3}|\((?i:quai) [A-Z0-9]{1,3}\))$', '', name)
+    return re.sub(r" \([A-ZÀ-Þ' -]+\)$", '', name) if network in WITH_TOWN else name
+
+
+def heading(text, line, last):
+    """Où va une course : ce qu'écrit le réseau, sinon le nom de son dernier arrêt."""
+    said = re.sub(rf'^{re.escape(line)}[A-Z]? (?=\D)', '', text)
+    return last if not said or CODE.fullmatch(said) else said
+
+
+def is_list(names):
+    """Des dizaines d'arrêts rangés par ordre alphabétique : la liste d'un minibus à la demande, pas son chemin (Pays de l'Or, 156 arrêts)."""
+    names = [flat(name) for name in names]
+    return len(names) >= 30 and sum(a <= b for a, b in zip(names, names[1:])) >= 0.85 * (len(names) - 1)
+
+
+def title_of(text, line):
+    """« Ligne 1 : Gare <> Campus », « 1- Gare <> Campus » : le numéro est déjà sur la pastille."""
+    number = rf'(ligne )?({re.escape(line)}|{re.escape(line.lstrip("L") or line)})'
+    title = re.sub(rf'^{number}\s*[-:]\s*', '', ' '.join(text.split()), flags=re.I)
+    return '' if re.fullmatch(rf'(.* )?{number}', title, flags=re.I) and len(title) < 14 else title
 
 
 def color(value):
@@ -151,12 +233,14 @@ class Spare:
     # Un tracé convient s'il passe à moins de 60 m de chaque arrêt, dans l'ordre.
     NEAR = 60
 
-    def __init__(self, path):
-        self.routes, self.shapes = {}, collections.defaultdict(list)
+    def __init__(self, path, names):
+        self.routes, self.stops, self.shapes = {}, {}, collections.defaultdict(list)
         if not path:
             return
         archive = zipfile.ZipFile(path)
         self.routes = {r['route_short_name'].strip(): r for r in rows(archive, 'routes.txt')}
+        if names:
+            self.stops = {stop['stop_id']: stop for stop in rows(archive, 'stops.txt')}
         number = {r['route_id']: name for name, r in self.routes.items()}
         points = collections.defaultdict(list)
         for row in rows(archive, 'shapes.txt') or []:
@@ -206,8 +290,9 @@ def main():
     parser.add_argument('--licence')
     options = parser.parse_args()
     network = options.network
+    words = WORDS.get(network, {})
     archive = zipfile.ZipFile(options.gtfs)
-    spare = Spare(options.traces)
+    spare = Spare(options.traces, network in TRIPS_ONLY)
     straight = []
     info = next(iter(rows(archive, 'feed_info.txt') or []), {})
     today = datetime.date.today()
@@ -247,11 +332,13 @@ def main():
         if stop_id in area_of:
             return area_of[stop_id]
         stop = stops[stop_id]
+        # Bourg-en-Bresse : noms illisibles dans ce fichier, bien écrits dans l'autre, sous le même code.
+        known = spare.stops.get(stop.get('stop_code') or '')
         parent = stop.get('parent_station') or ''
         home = parent if parent in stops else stop_id
         if home not in area_of or home == stop_id:
             base = stops[home]
-            name, place = stop_name(base['stop_name']), (float(base['stop_lat']), float(base['stop_lon']))
+            name, place = stop_name((known or base)['stop_name'], network), (float(base['stop_lat']), float(base['stop_lon']))
             twin = next((at for at in namesakes[name] if metres((areas[at]['lat'], areas[at]['lon']), place) <= SAME_STOP), None) if alone else None
             if twin is None:
                 twin = len(areas)
@@ -259,7 +346,7 @@ def main():
                 namesakes[name].append(twin)
             area_of[home] = twin
         area_of[stop_id] = area_of[home]
-        areas[area_of[stop_id]]['quays'].append(stop_id)
+        areas[area_of[stop_id]]['quays'].append(words['quay'](stop) if words else stop_id)
         return area_of[stop_id]
 
     lines = []
@@ -274,30 +361,45 @@ def main():
         for (_, direction, shape_id), list_ in mine:
             best = max((calls[t['trip_id']] for t in list_ if t['trip_id'] in calls), key=len, default=[])
             order = [stop_id for _, stop_id in sorted(best) if stop_id in stops]
+            if is_list([stops[s]['stop_name'] for s in order]):
+                continue
             points = [(lat, lon) for _, lat, lon in sorted(shapes.get(shape_id, []))]
-            if len(points) < 2:
-                places = [(float(stops[s]['stop_lat']), float(stops[s]['stop_lon'])) for s in order]
-                points = spare.trace(route['route_short_name'], places)
-                if not points:
-                    straight.append(route['route_short_name'])
-                    points = places
+            places = [(float(stops[s]['stop_lat']), float(stops[s]['stop_lon'])) for s in order]
+            # Un tracé qui ne passe pas par ses propres arrêts est faux (Longwy : un sur deux est dessiné dans le Sahara).
+            some = places[:: max(1, len(places) // 6)]
+            if len(points) > 1 and some and sorted(away(place, points) for place in some)[len(some) // 2] > ASTRAY:
+                points = []
+            # Un tracé qui ne fait que relier les arrêts : on ne sait pas par quelles rues passe le bus, et le plan le dit.
+            rough = bool(places) and all(min(metres(point, place) for place in places) < 30 for point in points)
+            if rough or len(points) < 2:
+                better = spare.trace(route['route_short_name'].strip(), places)
+                points, rough = better or places, not better
+            if rough:
+                straight.append(route['route_short_name'].strip())
             if len(points) < 2:
                 continue
             to = collections.Counter(t.get('trip_headsign') or '' for t in list_).most_common(1)[0][0]
-            out.append({'dir': int(direction), 'to': ' '.join(to.split()), 'shape': encode(simplify(points, TOLERANCE)), 'stops': [at for at, _ in itertools.groupby(area(s) for s in order)]})
+            calls_at = [at for at, _ in itertools.groupby(area(s) for s in order)]
+            last = areas[calls_at[-1]]['name'] if calls_at else ''
+            to = last if order and stops[order[-1]].get('stop_code') in spare.stops else heading(stop_name(to, network), route['route_short_name'].strip(), last)
+            way = {'dir': int(direction), 'to': to, 'shape': encode(simplify(points, TOLERANCE)), 'stops': calls_at, **({'straight': 1} if rough else {})}
+            # Saint-Omer redonne un tracé par course, toujours le même : une seule fois suffit.
+            if way not in out:
+                out.append(way)
         if not out:
             dropped.append(route['route_short_name'])
             continue
-        look = spare.routes.get(route['route_short_name'].strip(), route)
+        look = route if (route.get('route_color') or '').strip() else spare.routes.get(route['route_short_name'].strip(), route)
         lines.append({
-            'id': route_id,
+            'id': words['line'](route) if words else route_id,
             'name': name_of(route, kind_of(route['route_type'])),
-            'title': ' '.join((look.get('route_long_name') or '').split()),
+            'title': title_of(look.get('route_long_name') or '', route['route_short_name'].strip()),
             'kind': kind_of(route['route_type']),
             'color': color(look.get('route_color')),
             'text': color(look.get('route_text_color')),
             'trips': total,
             'ways': out,
+            **({'runs': sorted(t['trip_id'] for t in rows(archive, 'trips.txt') if t['route_id'] == route_id)} if network in TRIPS_ONLY else {}),
         })
     lines.sort(key=lambda line: (ORDER.index(line['kind']), -line['trips']))
     result = {
@@ -316,7 +418,7 @@ def main():
         f.write('\n')
     kinds = collections.Counter(line['kind'] for line in lines)
     print(f"{network} : {len(lines)} lignes {dict(kinds)}, {sum(len(line['ways']) for line in lines)} tracés, {len(areas)} arrêts, {os.path.getsize(target) // 1024} Ko ; sans course prévue : {', '.join(dropped) or 'aucune'} ; jusqu'au {result['until']}"
-          + (f" ; en ligne droite d'arrêt en arrêt : {', '.join(straight)}" if straight else ''))
+          + (f" ; en ligne droite d'arrêt en arrêt : {', '.join(sorted(set(straight)))}" if straight else ''))
 
 
 if __name__ == '__main__':

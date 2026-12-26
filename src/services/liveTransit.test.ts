@@ -4,6 +4,14 @@ const PLAN = { version: 1, network: 'essai', date: '2026-12-26', until: '2027032
 const network: LiveNetwork = { ...LIVE_NETWORKS[0], id: 'essai' };
 /** Un fichier de passages (heure 1000) d'une seule course, « t » sur la ligne A : quai « 1 » à 2000, puis « 9 » à 3000. */
 const TIMES = Array.from(atob('CggKAzIuMBjoBxIhCgFlGhwKBgoBdCoBQRIIEgMQ0A8iATESCBIDELgXIgE5'), (c) => c.charCodeAt(0));
+/** Un relevé (heure 1000) d'un véhicule par ligne citée. */
+const block = (field: number, body: readonly number[]) => [(field << 3) | 2, body.length, ...body];
+const word = (field: number, value: string) => block(field, [...value].map((letter) => letter.charCodeAt(0)));
+const place = (field: number, value: number) => [(field << 3) | 5, ...new Uint8Array(new Float32Array([value]).buffer)];
+const vehiclesOf = (...routes: string[]) => [
+  0x0a, 0x08, 0x0a, 0x03, 0x32, 0x2e, 0x30, 0x18, 0xe8, 0x07,
+  ...routes.flatMap((route) => block(2, [...word(1, route), ...block(4, [...block(1, word(5, route)), ...block(2, [...place(1, 43.6), ...place(2, 4)])])])),
+];
 /** Un plan de deux arrêts : la gare (quai « 1 ») et la plage (quai « 9 »). */
 const readPlanOf = () => jest.requireActual<typeof import('@/domain/liveTransit')>('@/domain/liveTransit').readPlan({ ...PLAN, stops: [['Gare', 0, 0, ['1']], ['Plage', 0, 100, ['9']]] });
 const answer = (body: unknown, ok = true, size?: number) => ({ ok, headers: new Headers(size ? { 'content-length': String(size) } : {}), json: async () => body, arrayBuffer: async () => new Uint8Array(body as number[]).buffer });
@@ -78,6 +86,14 @@ describe('positions et passages', () => {
     expect(await fetchStopBoards({ ...network, board: null }, readPlanOf(), ['1'])).toBeNull();
   });
 
+  it('ne montre pas un minibus qui ne roule que sur réservation', async () => {
+    const { fetchLiveVehicles } = service('https://exemple.test');
+    const routes = async (one: LiveNetwork) => (await fetchLiveVehicles(one))?.vehicles.map(({ routeId }) => routeId);
+    fetchMock.mockImplementation(async () => answer(vehiclesOf('TAD_3', '7')));
+    expect(await routes({ ...network, onDemand: /^TAD/ })).toEqual(['7']);
+    expect(await routes(network)).toEqual(['TAD_3', '7']);
+  });
+
   it('demande dix quais au plus et garde ceux qui répondent', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     const board = { Siri: { ServiceDelivery: { ResponseTimestamp: '2026-12-26T00:34:20Z', StopMonitoringDelivery: [{ MonitoredStopVisit: [] }] } } };
@@ -104,6 +120,8 @@ describe('un réseau dont tous les passages sont dans un seul fichier', () => {
     fetchMock.mockResolvedValue(answer(TIMES));
     // `at: null` : l'âge du fichier ne doit pas passer pour une horloge déréglée.
     expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: null, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', quay: '1', direction: null, at: 2_000_000, live: false }] }]);
+    // Un minibus à la demande : ses heures sont de façade.
+    expect(await fetchStopBoards({ ...heavy, onDemand: /^A/ }, readPlanOf(), ['1'])).toEqual([{ at: null, calls: [] }]);
     // Au bout de la ligne, plus de départ.
     expect(await fetchStopBoards(heavy, readPlanOf(), ['9'])).toEqual([{ at: null, calls: [] }]);
     expect(knownTripEnds(heavy)).toBeUndefined();

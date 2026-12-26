@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { knownDestination } from '@/data/destinations';
-import { metresBetween, readPlan } from '@/domain/liveTransit';
+import { locate, metresBetween, readPlan, trackOf } from '@/domain/liveTransit';
 
 import { LIVE_NETWORKS, liveNetworkAt, liveNetworkById, liveNetworkOfCity } from './liveNetworks';
 
@@ -16,7 +16,7 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
     expect(existsSync(path)).toBe(true);
     expect(statSync(path).size).toBeLessThan(700_000);
     const plan = readPlan(JSON.parse(readFileSync(path, 'utf8')));
-    expect(plan.lines.length).toBeGreaterThan(5);
+    expect(plan.lines.length).toBeGreaterThan(1);
     expect(plan.until).toMatch(/^\d{4}-\d\d-\d\d$/);
     for (const line of plan.lines) {
       expect(line.name).not.toBe('');
@@ -26,12 +26,18 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
     const centre = [network.center.longitude, network.center.latitude] as const;
     const far = plan.stops.filter(({ lon, lat }) => metresBetween(centre, [lon, lat]) > network.radiusKm * 1000);
     expect(far.length / plan.stops.length).toBeLessThan(0.05);
+    // Chaque tracé passe par ses propres arrêts : un fichier officiel peut en dessiner la moitié dans le Sahara (Longwy).
+    const astray = plan.lines.flatMap((line) => line.ways.filter((way) => {
+      const away = way.stops.map((at) => locate(trackOf(way), [plan.stops[at].lon, plan.stops[at].lat]).away).sort((a, b) => a - b);
+      return away.length > 0 && away[Math.floor(away.length / 2)] > 400;
+    }).map((way) => `${line.name} → ${way.to}`));
+    expect(astray).toEqual([]);
   });
 
   it('est reconnu par sa ville, son adresse et sa position', () => {
     if (network.cityKey) expect(knownDestination(network.city)?.key).toBe(network.cityKey);
     expect(liveNetworkById(network.id)).toBe(network);
-    expect(liveNetworkOfCity(`${network.city}, France`)).toBe(network);
+    for (const name of [network.city, ...(network.also ?? [])]) expect([name, liveNetworkOfCity(`${name}, ${network.onlyIn ? 'La Réunion' : 'France'}`)?.id]).toEqual([name, network.id]);
     expect(liveNetworkAt(network.center)).toBe(network);
   });
 
@@ -56,6 +62,12 @@ it('ne se trompe pas de ville', () => {
   expect(['Rennes', 'le mans', 'CANNES, France', 'Vannes'].map((name) => liveNetworkOfCity(name)?.id)).toEqual(['rennes', 'le-mans', 'cannes', 'vannes']);
   // Deux Valence : écrit seul, c'est celle d'Espagne, que l'app propose.
   expect(['Valence', 'Valence, Espagne', 'Valence, France', 'Valence (Drôme)'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'valence-drome', null]);
+  // Écrit seul, un nom suffit, sauf s'il désigne d'abord un autre endroit.
+  const alone = LIVE_NETWORKS.flatMap(({ id, city, also = [] }) => [city, ...also].filter((name) => liveNetworkOfCity(name)?.id !== id));
+  expect(alone).toEqual(['Valence', 'Vienne', 'Saint-Pierre']);
+  // Vienne est d'abord celle d'Autriche ; et l'app ne sait pas de quel Saint-Pierre on parle.
+  expect(['Vienne', 'Vienne, Autriche', 'Vienne, France', 'Vienne, Isère'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'vienne-isere', 'vienne-isere']);
+  expect(['Saint-Pierre', 'Saint-Pierre, Martinique', 'Saint-Pierre, La Réunion', 'La Réunion'].map((name) => liveNetworkOfCity(name)?.id ?? null)).toEqual([null, null, 'saint-pierre-reunion', 'saint-pierre-reunion']);
   expect(liveNetworkOfCity('Lisbonne')).toBeNull();
   expect(liveNetworkOfCity('')).toBeNull();
   expect(liveNetworkById('atlantide')).toBeNull();

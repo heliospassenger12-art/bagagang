@@ -23,6 +23,10 @@ export interface CityNetwork {
 }
 
 export interface LiveNetwork extends CityNetwork {
+  /** Autres lieux qu'il dessert et que l'on pourrait écrire à la place : stations, villages connus. */
+  also?: readonly string[];
+  /** Un nom de ville que d'autres lieux portent aussi : il faut avoir écrit cela avec (sans accents ni majuscules). */
+  onlyIn?: RegExp;
   /** Le nom que le réseau se donne. */
   brand: string;
   /** Fuseau des horaires. */
@@ -39,6 +43,11 @@ export interface LiveNetwork extends CityNetwork {
   times: string | null;
   /** Genres de lignes dont le réseau ne donne ni les positions ni les passages (le métro de Rennes) : on le dit. */
   silent?: readonly LiveKind[];
+  /**
+   * Lignes à la demande (leur identifiant) : on n'y monte qu'après avoir réservé, et le réseau cite tous leurs arrêts possibles
+   * à des heures de façade. Ni montrées, ni annoncées.
+   */
+  onDemand?: RegExp;
   /** À citer partout où ces données se voient, avec leur licence. */
   credit: string;
   licence: 'Licence Ouverte' | 'ODbL';
@@ -170,6 +179,207 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     credit: 'Golfe du Morbihan - Vannes agglomération, Kicéo',
     source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-kiceo',
   }),
+  national('lemet-metz', {
+    id: 'metz',
+    city: 'Metz',
+    brand: 'Le Met’',
+    center: { latitude: 49.11911, longitude: 6.17269 },
+    radiusKm: 13,
+    credit: 'Eurométropole de Metz, Le Met’',
+    source: 'https://transport.data.gouv.fr/datasets/fichiers-gtfs-eurometropole-de-metz',
+  }),
+  national('mat-st-malo', {
+    id: 'saint-malo',
+    city: 'Saint-Malo',
+    also: ['Cancale'],
+    brand: 'MAT',
+    center: { latitude: 48.64738, longitude: -2.00877 },
+    radiusKm: 18,
+    vehicles: `${NATIONAL}/mat-st-malo-gtfs-rt`,
+    times: `${NATIONAL}/mat-st-malo-gtfs-rt`,
+    credit: 'Saint-Malo Agglomération, MAT',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-mat',
+  }),
+  national('lila-presquile-cap-atlantique', {
+    id: 'la-baule',
+    city: 'La Baule',
+    also: ['La Baule-Escoublac', 'Guérande', 'Le Croisic', 'Le Pouliguen', 'Batz-sur-Mer', 'Pornichet', 'La Turballe', 'Piriac-sur-Mer'],
+    brand: 'Lila Presqu’île',
+    center: { latitude: 47.29221, longitude: -2.36395 },
+    radiusKm: 23,
+    credit: 'Cap Atlantique, Lila Presqu’île',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-scolaire-lila',
+  }),
+  national('zest-menton-riviera', {
+    id: 'menton',
+    city: 'Menton',
+    also: ['Roquebrune-Cap-Martin', 'Sospel'],
+    brand: 'Zest',
+    center: { latitude: 43.77649, longitude: 7.50435 },
+    radiusKm: 36,
+    credit: 'Communauté de la Riviera Française, Zest',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-reseau-zest',
+  }),
+  national('transpor', {
+    id: 'pays-de-l-or',
+    city: 'Mauguio',
+    also: ['La Grande-Motte', 'Palavas-les-Flots', 'Carnon'],
+    brand: 'Transp’Or',
+    onDemand: /^TAD/,
+    center: { latitude: 43.61692, longitude: 4.00739 },
+    radiusKm: 13,
+    credit: 'Pays de l’Or Agglomération, Transp’Or',
+    source: 'https://transport.data.gouv.fr/datasets/offre-transport-en-commun-du-reseau-transpor-gtfs',
+  }),
+  national('rtca-carcassonne', {
+    id: 'carcassonne',
+    city: 'Carcassonne',
+    brand: 'RTCA',
+    center: { latitude: 43.21649, longitude: 2.34863 },
+    radiusKm: 23,
+    credit: 'Carcassonne Agglo, RTCA',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-rtca',
+  }),
+  national('rubis-bourg-en-bresse', {
+    id: 'bourg-en-bresse',
+    city: 'Bourg-en-Bresse',
+    brand: 'Rubis',
+    center: { latitude: 46.20574, longitude: 5.2258 },
+    radiusKm: 29,
+    credit: 'Grand Bourg Agglomération, Rubis',
+    source: 'https://transport.data.gouv.fr/datasets/rubis-grand-bourg-mobilites-offre-de-transport-theorique-et-temps-reel',
+  }),
+  // « vienne » est le plan de Vienne en Autriche.
+  national('lva-vienne', {
+    id: 'vienne-isere',
+    city: 'Vienne',
+    brand: 'L’va',
+    center: { latitude: 45.52569, longitude: 4.87484 },
+    radiusKm: 20,
+    vehicles: `${NATIONAL}/lva-vienne-gtfs-rt`,
+    times: `${NATIONAL}/lva-vienne-gtfs-rt`,
+    credit: 'Vienne Condrieu Agglomération, L’va',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-lva',
+  }),
+  national('mobivie-vichy', {
+    id: 'vichy',
+    city: 'Vichy',
+    brand: 'Mobivie',
+    center: { latitude: 46.12709, longitude: 3.42577 },
+    radiusKm: 6,
+    credit: 'Vichy Communauté, Mobivie',
+    source: 'https://transport.data.gouv.fr/datasets/mobivie-reseau-urbain-vichy-communaute',
+  }),
+  national('mouveo-saint-omer', {
+    id: 'saint-omer',
+    city: 'Saint-Omer',
+    brand: 'Mouvéo',
+    onDemand: /^TAD/,
+    center: { latitude: 50.74834, longitude: 2.26091 },
+    radiusKm: 21,
+    credit: 'Communauté d’agglomération du Pays de Saint-Omer, Mouvéo',
+    source: 'https://transport.data.gouv.fr/datasets/transports-en-commun-audomarois-1',
+  }),
+  national('montelibus-montelimar', {
+    id: 'montelimar',
+    city: 'Montélimar',
+    brand: 'Montélibus',
+    center: { latitude: 44.55468, longitude: 4.75469 },
+    radiusKm: 20,
+    credit: 'Montélimar Agglomération, Montélibus',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-montelibus',
+  }),
+  national('riom-rlv-mobilites', {
+    id: 'riom',
+    city: 'Riom',
+    brand: 'RLV Mobilités',
+    center: { latitude: 45.89362, longitude: 3.11264 },
+    radiusKm: 9,
+    credit: 'Riom Limagne et Volcans, RLV Mobilités',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-rlv-mobilites',
+  }),
+  national('tgd-dole', {
+    id: 'dole',
+    city: 'Dole',
+    brand: 'Grandole Mobilités',
+    center: { latitude: 47.09225, longitude: 5.48966 },
+    radiusKm: 15,
+    credit: 'Grand Dole, Grandole Mobilités',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-de-transport-du-grand-dole',
+  }),
+  national('le-vib-vierzon', {
+    id: 'vierzon',
+    city: 'Vierzon',
+    brand: 'Le Vib’',
+    center: { latitude: 47.22186, longitude: 2.0684 },
+    radiusKm: 5,
+    credit: 'Vierzon Mobilités, Le Vib’',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-le-vib',
+  }),
+  national('jybus-rumilly', {
+    id: 'rumilly',
+    city: 'Rumilly',
+    brand: 'J’ybus',
+    center: { latitude: 45.86116, longitude: 5.94513 },
+    radiusKm: 12,
+    credit: 'Rumilly Terre de Savoie, J’ybus',
+    source: 'https://transport.data.gouv.fr/datasets/offre-de-transports-jybus-a-rumilly',
+  }),
+  national('moova-vesoul', {
+    id: 'vesoul',
+    city: 'Vesoul',
+    brand: 'moova',
+    center: { latitude: 47.62604, longitude: 6.14251 },
+    radiusKm: 8,
+    credit: 'Communauté d’agglomération de Vesoul, moova',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-theoriques-du-reseau-moova-communaute-dagglomeration-de-vesoul-gtfs',
+  }),
+  national('axeo-guingamp', {
+    id: 'guingamp',
+    city: 'Guingamp',
+    also: ['Paimpol'],
+    brand: 'Guingamp-Paimpol Mobilité',
+    center: { latitude: 48.56259, longitude: -3.15289 },
+    radiusKm: 28,
+    credit: 'Armor Argoat Mobilité, Guingamp-Paimpol Mobilité',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-scolaire-guingamp-paimpol-mobilite',
+  }),
+  national('surf-fougeres', {
+    id: 'fougeres',
+    city: 'Fougères',
+    brand: 'SURF',
+    center: { latitude: 48.35157, longitude: -1.19961 },
+    radiusKm: 5,
+    credit: 'Fougères Agglomération, SURF',
+    licence: 'ODbL',
+    source: 'https://transport.data.gouv.fr/datasets/reseau-urbain-surf',
+  }),
+  national('moca-caux-austreberthe', {
+    id: 'barentin',
+    city: 'Barentin',
+    brand: 'MOCA',
+    center: { latitude: 49.54533, longitude: 0.95515 },
+    radiusKm: 5,
+    credit: 'Caux-Austreberthe, MOCA',
+    source: 'https://transport.data.gouv.fr/datasets/moca-communaute-de-communes-caux-austreberthe',
+  }),
+  // Le sud de l'île seulement. Il y a d'autres Saint-Pierre : il faut avoir écrit « La Réunion ».
+  national('alterneo-civis', {
+    id: 'saint-pierre-reunion',
+    city: 'Saint-Pierre',
+    also: ['La Réunion', 'Cilaos', 'L’Étang-Salé', 'Petite-Île', 'Les Avirons'],
+    onlyIn: /\breunion\b/,
+    timezone: 'Indian/Reunion',
+    brand: 'Alternéo',
+    center: { latitude: -21.3393, longitude: 55.47811 },
+    radiusKm: 22,
+    credit: 'CIVIS, Alternéo',
+    source: 'https://transport.data.gouv.fr/datasets/donnees-du-reseau-alterneo',
+  }),
 ];
 
 export const liveNetworkById = (id: string): LiveNetwork | null => LIVE_NETWORKS.find((network) => network.id === id) ?? null;
@@ -180,14 +390,17 @@ export function liveNetworkOfCity(name: string): LiveNetwork | null {
   if (key) {
     const known = LIVE_NETWORKS.find((network) => network.cityKey === key);
     if (known) return known;
-    // Deux villes du même nom (Valence) : « Valence » seul est celle que l'app propose, en Espagne ; « Valence, France » non.
-    if (!/\b(france|drome)\b/.test(normalizeDestination(name))) return null;
+    // Deux villes du même nom (Valence, Vienne) : « Valence » seul est celle que l'app propose, en Espagne ; « Valence, France » non.
+    if (!/\b(france|drome|isere|reunion)\b/.test(normalizeDestination(name))) return null;
   }
   const said = destinationCityPart(name);
-  return (said !== '' && LIVE_NETWORKS.find((network) => network.cityKey === null && normalizeDestination(network.city) === said)) || null;
+  const whole = normalizeDestination(name);
+  const called = ({ city, also = [], onlyIn }: LiveNetwork) => (normalizeDestination(city) === said && (!onlyIn || onlyIn.test(whole))) || also.some((one) => normalizeDestination(one) === said);
+  return (said !== '' && LIVE_NETWORKS.find((network) => network.cityKey === null && called(network))) || null;
 }
 
-/** Le réseau en direct où se trouve ce point, sinon `null`. */
+/** Le réseau en direct où se trouve ce point, sinon `null`. Deux réseaux se touchent (Montélimar, Valence) : le plus proche. */
 export function liveNetworkAt(point: GeoPoint): LiveNetwork | null {
-  return LIVE_NETWORKS.find((network) => haversineMeters(network.center, point) <= network.radiusKm * 1000) ?? null;
+  const metres = (network: LiveNetwork) => haversineMeters(network.center, point);
+  return LIVE_NETWORKS.filter((network) => metres(network) <= network.radiusKm * 1000).sort((a, b) => metres(a) - metres(b))[0] ?? null;
 }

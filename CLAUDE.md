@@ -560,9 +560,9 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   repli `DiscoverSchema` et ses numéros), road trip (`RouteScreen`, repli `GlobeView`). Numéros regroupés : « 2–5 », jamais un total qui
   ressemblerait à une étape (`groupText`). Essais : pas de WebGL dans Jest ; parcours Playwright avec le vrai site exporté.
 - **« En direct »** (`src/features/live/`, `/live/<réseau>`, `/trip/<id>/live` ; 26/12) : les bus, trams et bateaux d'une ville sur la Terre en 3D :
-  Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`) et Vannes. Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
+  Bordeaux, Brest, Rennes, Dijon, Le Mans, Amiens, Cannes, Valence (Drôme, `valence-drome`), Vannes, et 20 autres par le relais national (de Metz à Saint-Pierre de La Réunion). Réseaux : `LIVE_NETWORKS` (`src/data/transport/liveNetworks.ts`), données OUVERTES du réseau lui-même, sans compte, lues
   directement (aucun relais) ; ajouter une ville : `docs/transports/direct/README.md`. Plan des lignes `public/transit/<réseau>.json` GÉNÉRÉ par
-  `docs/transports/direct/gen.py` (à refaire avant sa date de fin, tableau du README : Le Mans 10 janvier 2027, Rennes 31 janvier, Dijon 14 février, Bordeaux 25 mars). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
+  `docs/transports/direct/gen.py` (à refaire avant sa date de fin, tableau du README : Carcassonne 3 janvier 2027, Le Mans 10 janvier, Metz 24 janvier, Rennes 31 janvier, Dijon 14 février, Saint-Pierre 28 février, Bordeaux 25 mars). Règles pures : `src/domain/gtfsRealtime.ts` (lecteur), `liveTransit.ts`
   (véhicule recalé sur son tracé, arrêts, places), `stopTimes.ts` (passages). Jamais de position inventée : le véhicule avance entre deux positions
   REÇUES, jamais au-delà de la dernière ; « en direct » jusqu'à 100 s, puis « vu il y a… », puis il disparaît (10 min) ; chaque départ dit « temps
   réel » ou « horaire prévu ». Un réseau peut en dire moins (Brest : ni heure des positions, ni sens, ni destination ; `dated`, `times`, `sure`) : on déduit ce

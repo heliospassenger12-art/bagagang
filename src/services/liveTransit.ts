@@ -7,7 +7,7 @@ import { Platform } from 'react-native';
 
 import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { readCallFeed, readVehicleFeed, type CallFeed, type VehicleFeed } from '@/domain/gtfsRealtime';
-import { readPlan, tripEnds, type LivePlan, type TripEnds } from '@/domain/liveTransit';
+import { readPlan, tripEnds, withLine, type LivePlan, type TripEnds } from '@/domain/liveTransit';
 import { boardOfCalls, readStopBoard, type StopBoard } from '@/domain/stopTimes';
 
 import { siteUrl } from './siteUrl';
@@ -59,12 +59,16 @@ export async function loadLivePlan(network: Pick<CityNetwork, 'id'>, signal?: Ab
   return plan || null;
 }
 
+/** Garde les lignes où l'on monte sans avoir réservé. */
+const withoutBooking = ({ onDemand }: LiveNetwork) => ({ routeId }: { routeId: string | null }) => !onDemand || routeId === null || !onDemand.test(routeId);
+
 /** Où sont les véhicules, à l'instant. */
 export function fetchLiveVehicles(network: LiveNetwork, signal?: AbortSignal): Promise<VehicleFeed | null> {
   const take = async (response: Response) => {
     const feed = readVehicleFeed(new Uint8Array(await response.arrayBuffer()));
+    const vehicles = feed.vehicles.filter(withoutBooking(network));
     // Le numéro du véhicule n'est pas sa destination.
-    return network.headsigns ? feed : { ...feed, vehicles: feed.vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
+    return { ...feed, vehicles: network.headsigns ? vehicles : vehicles.map((vehicle) => ({ ...vehicle, label: null })) };
   };
   return read(network.vehicles, FEED_MS, 'no-store', take, signal);
 }
@@ -117,7 +121,7 @@ export async function fetchStopBoards(network: LiveNetwork, plan: LivePlan, quay
     const times = await readTimes(network, plan, quays, TIMES_MS, signal);
     if (!times || (times.at !== null && Math.abs(times.at * 1000 - Date.now()) > STALE_MS)) return null;
     // L'heure d'un fichier n'est pas celle de maintenant : s'y fier ferait annoncer les départs trop tard.
-    return [{ at: null, calls: boardOfCalls(times).calls }];
+    return [{ at: null, calls: boardOfCalls({ ...times, calls: times.calls.filter(withoutBooking(network)).map((call) => withLine(plan, call)) }).calls }];
   }
   if (!board || quays.length === 0) return null;
   const answers = await Promise.all(quays.slice(0, MOST_QUAYS).map((quay) => read(board(quay), FEED_MS, 'no-store', async (response) => readStopBoard(await response.json()), signal)));

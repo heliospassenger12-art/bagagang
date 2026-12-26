@@ -237,6 +237,8 @@ export interface ReportedCall {
 export interface ReportedEnd {
   quay: string;
   at: number | null;
+  /** Vrai si la course ne cite que ce quai-là : le dernier qui lui reste, ou celui d'où elle va partir. */
+  alone?: boolean;
 }
 
 export interface CallFeed {
@@ -324,7 +326,7 @@ function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: Reported
     } else reader.skip(wire);
   }
   if (gone) return;
-  if (tripId !== null && end !== null) ends.set(tripId, { quay: end, at: timeOf(last) });
+  if (tripId !== null && end !== null) ends.set(tripId, cited === 1 ? { quay: end, at: timeOf(last), alone: true } : { quay: end, at: timeOf(last) });
   // Au bout de la ligne, on descend : ce n'est pas un départ. Mais une course dont on ne cite qu'un arrêt n'est souvent pas
   // encore partie : c'est son sens qui dira si elle y commence ou si elle y finit.
   const alone = cited === 1 && direction !== null;

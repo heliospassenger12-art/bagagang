@@ -31,6 +31,8 @@ export interface LiveWay {
   shape: string;
   /** Les autres morceaux d'un tracé que la source laisse troué : le trou reste un trou. */
   more?: readonly string[];
+  /** La source ne dit pas par quelles rues il passe : son tracé relie les arrêts tout droit. */
+  straight?: boolean;
 }
 
 export interface LiveLine {
@@ -53,6 +55,8 @@ export interface LivePlan {
   stops: readonly LiveStop[];
   lines: readonly LiveLine[];
   lineById: ReadonlyMap<string, LiveLine>;
+  /** La ligne de chaque course, pour un réseau qui ne dit pas celle de ses véhicules. */
+  lineOfTrip: ReadonlyMap<string, string>;
   stopByQuay: ReadonlyMap<string, number>;
   /** Récrit un nom crié en capitales (voir `speller`). */
   spell: (text: string) => string;
@@ -121,13 +125,14 @@ export function readPlan(file: unknown): LivePlan {
       color,
       // Couleur du texte donnée par le réseau : on la garde tant qu'elle se lit. Sinon, blanc si le contraste est franc.
       textColor: line.text ? readable(color, hex(line.text, '#FFFFFF')) : readable(color, '#FFFFFF', 3),
-      ways: (line.ways as { dir: number; to: string; shape: string; stops: number[]; more?: string[] }[]).map(({ dir, to, stops: calls, shape, more }, i) => ({
+      ways: (line.ways as { dir: number; to: string; shape: string; stops: number[]; more?: string[]; straight?: 1 }[]).map(({ dir, to, stops: calls, shape, more, straight }, i) => ({
         id: `${id}/${i}`,
         dir: dir === 1 ? 1 : 0,
         to: written(to),
         stops: calls,
         shape,
         ...(more ? { more } : {}),
+        ...(straight ? { straight: true } : {}),
       })),
     };
   });
@@ -139,6 +144,7 @@ export function readPlan(file: unknown): LivePlan {
     stops,
     lines,
     lineById: new Map(lines.map((line) => [line.id, line])),
+    lineOfTrip: new Map((raw.lines as { id: unknown; runs?: string[] }[]).flatMap(({ id, runs }) => (runs ?? []).map((trip) => [trip, String(id)] as const))),
     stopByQuay: new Map(stops.flatMap((stop) => stop.quays.map((quay) => [quay, stop.index] as const))),
     spell,
   };
@@ -442,6 +448,8 @@ interface Match {
 export interface TripEnd {
   stop: number;
   at: number | null;
+  /** Le réseau n'a cité que cet arrêt : la course y finit, ou elle n'en est pas encore partie. */
+  alone?: boolean;
 }
 export type TripEnds = ReadonlyMap<string, TripEnd>;
 
@@ -482,7 +490,10 @@ export function matchVehicle(plan: LivePlan, line: LiveLine, report: ReportedVeh
   if (found.length === 0) return null;
   const best = found.reduce((a, b) => (b.score < a.score ? b : a));
   // Deux branches possibles d'ici, et rien ne dit laquelle : on ne choisit pas sa destination à la place du réseau.
-  const sure = !!report.label || bound.length > 0 || found.every(({ way, score }) => score > best.score + 40 || sameText(way.to, best.way.to));
+  // Au bout d'un chemin, là où un autre commence, quelques mètres d'écart ne disent rien : il attend peut-être son départ.
+  const { along } = trackOf(best.way);
+  const margin = best.along > along[along.length - 1] - 80 ? Infinity : 40;
+  const sure = !!report.label || bound.length > 0 || found.every(({ way, score }) => score > best.score + margin || sameText(way.to, best.way.to));
   return { way: best.way, along: best.along, sure };
 }
 
@@ -495,8 +506,9 @@ function advance(plan: LivePlan, report: ReportedVehicle, end: number | null, pa
   const track = trackOf(match.way);
   const moved = before ? metresBetween(placeOf(before.report), placeOf(report)) : 0;
   const from = before?.way === match.way ? Math.min(before.along, match.along) : match.along - moved * 1.4;
-  const path = section(track, Math.max(0, from - TRAIL[line!.kind]), match.along);
-  const heading = headingOf(pointAt(track, match.along - 14), pointAt(track, match.along + 6));
+  // Sans vrai tracé, il reste là où il dit être : posé sur un trait droit entre deux arrêts, il roulerait dans les maisons.
+  const path = match.way.straight ? null : section(track, Math.max(0, from - TRAIL[line!.kind]), match.along);
+  const heading = (match.way.straight ? report.bearing : null) ?? headingOf(pointAt(track, match.along - 14), pointAt(track, match.along + 6));
   return { id: report.id, report, line, way: match.way, along: match.along, heading, path, ms, end, sure: match.sure, parked };
 }
 
@@ -546,10 +558,21 @@ function isParked(report: ReportedVehicle, feedAt: number | null, trip: TripEnd 
 const endsThere = (line: LiveLine | null, direction: number | null, end: number) =>
   direction === null || !line?.ways.some(({ dir }) => dir === direction) || line.ways.some(({ dir, stops }) => dir === direction && stops[stops.length - 1] === end);
 
+/** Un chemin de ce sens part de cet arrêt ou y passe : cité seul, il ne dit pas que la course y finit (Saint-Pierre de La Réunion). */
+const goesOn = (line: LiveLine | null, direction: number | null, stop: number) => direction !== null && !!line?.ways.some(({ dir, stops }) => dir === direction && stops.slice(0, -1).includes(stop));
+
+/** Un réseau qui ne dit que la course, ou une ligne d'un numéro à lui (Bourg-en-Bresse) : le plan sait de quelle ligne elle est. */
+export function withLine<T extends { routeId: string | null; tripId: string | null }>(plan: LivePlan, said: T): T {
+  if (said.tripId === null || (said.routeId !== null && plan.lineById.has(said.routeId))) return said;
+  const line = plan.lineOfTrip.get(said.tripId);
+  return line === undefined ? said : { ...said, routeId: line };
+}
+
 /** Range un nouveau relevé. Un véhicule qui n'a pas donné de nouvelle position garde le même objet. */
 export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFeed, ends?: TripEnds): LiveFleet {
   const out = new Map<string, LiveVehicle>();
-  for (const said of feed.vehicles) {
+  for (const raw of feed.vehicles) {
+    const said = withLine(plan, raw);
     // Ni ligne ni course : il roule, mais pour personne (retour au dépôt, essai).
     if (said.routeId === null && said.tripId === null) continue;
     const known = before.get(said.id);
@@ -558,7 +581,7 @@ export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFee
     if (freshnessOf(ageOf(report, feed.at)) === null) continue;
     const trip = report.tripId === null ? undefined : ends?.get(report.tripId);
     const line = (report.routeId !== null && plan.lineById.get(report.routeId)) || null;
-    const end = trip && endsThere(line, report.direction, trip.stop) ? trip.stop : null;
+    const end = trip && endsThere(line, report.direction, trip.stop) && !(trip.alone && goesOn(line, report.direction, trip.stop)) ? trip.stop : null;
     const parked = isParked(report, feed.at, trip, ends);
     const same = still && known.report.at === report.at && known.report.tripId === report.tripId && known.end === end && known.parked === parked;
     // Même position, mais l'arrêt visé a pu changer.
@@ -577,9 +600,9 @@ export function destinationOf(plan: LivePlan, { report, way, end, sure }: LiveVe
 /** Le bout de chaque course, retrouvé dans le plan. */
 export function tripEnds(plan: LivePlan, ends: ReadonlyMap<string, ReportedEnd>): TripEnds {
   const out = new Map<string, TripEnd>();
-  for (const [trip, { quay, at }] of ends) {
+  for (const [trip, { quay, at, alone }] of ends) {
     const stop = plan.stopByQuay.get(quay);
-    if (stop !== undefined) out.set(trip, { stop, at });
+    if (stop !== undefined) out.set(trip, alone ? { stop, at, alone } : { stop, at });
   }
   return out;
 }

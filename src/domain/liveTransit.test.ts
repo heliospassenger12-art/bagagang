@@ -1,7 +1,7 @@
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 import {
   advanceFleet, ageOf, branchesOf, decodeShape, destinationOf, freshnessOf, headingFrom, headingOf, headingTo, isPlanOver, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
-  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, tripEnds, type LiveFleet, type LonLat, type TripEnds,
+  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, tripEnds, withLine, type LiveFleet, type LonLat, type TripEnds,
 } from './liveTransit';
 
 /** Un petit réseau : la ligne A va d'ouest en est sur 4 km, avec un arrêt tous les kilomètres. */
@@ -317,6 +317,35 @@ describe('un réseau qui en dit moins : ni l’heure, ni le sens, ni la destinat
     expect(turn(none, 1000, 1.5, { direction: 0 }, new Map([['t', { stop: 2, at: null }]])).get('T1')!.way!.to).toBe('Port');
   });
 
+  it('ne prend pas pour une arrivée le départ d’une course qui n’a cité que lui', () => {
+    // Deux chemins du même sens se touchent à la gare : l'un en part, l'autre y finit (Saint-Pierre de La Réunion, ligne 4).
+    const touching = readPlan({
+      version: 1, network: 'x', date: '', until: '',
+      stops: [stop('Gare', 0), stop('Parc', 3), stop('Port', -2)],
+      lines: [{
+        id: '59', name: '4', kind: 'bus',
+        ways: [{ dir: 0, to: 'Parc', shape: encode([at(0), at(3)]), stops: [0, 1] }, { dir: 0, to: 'Gare', shape: encode([at(-2), at(0)]), stops: [2, 0] }],
+      }],
+    });
+    const waiting = (end: { alone?: boolean }) => advanceFleet(touching, none, feed(1000, placed(-0.03)), new Map([['t', { stop: 0, at: 1100, ...end }]])).get('T1')!;
+    expect([waiting({ alone: true }).end, destinationOf(touching, waiting({ alone: true }))]).toEqual([null, null]);
+    // D'autres arrêts cités avant elle : la course finit bien à la gare.
+    expect(destinationOf(touching, waiting({}))).toBe('Gare');
+    // Cité seul, mais aucun chemin n'en repart dans ce sens : c'est bien l'arrivée.
+    expect(advanceFleet(touching, none, feed(1000, placed(2.5)), new Map([['t', { stop: 1, at: 1100, alone: true }]])).get('T1')!.end).toBe(1);
+  });
+
+  it('laisse le véhicule là où il dit être quand les rues de son trajet ne sont pas publiées', () => {
+    const way = { dir: 0, to: 'Parc', shape: encode([at(0), at(3)]), stops: [0, 1] };
+    const seen = (more: object) => {
+      const drawn = readPlan({ version: 1, network: 'x', date: '', until: '', stops: [stop('Gare', 0), stop('Parc', 3)], lines: [{ id: '59', name: '4', kind: 'bus', ways: [{ ...way, ...more }] }] });
+      return advanceFleet(drawn, none, feed(1000, placed(1, { lat: at(1, 0.1)[1], bearing: 45 }))).get('T1')!;
+    };
+    expect([seen({ straight: 1 }).way?.to, seen({ straight: 1 }).path, seen({ straight: 1 }).heading]).toEqual(['Parc', null, 45]);
+    // Un vrai tracé : on l'y recale, de 100 m.
+    expect([seen({}).path!.length > 1, Math.round(seen({}).heading!)]).toEqual([true, 90]);
+  });
+
   it('dit où va un départ, ou qu’il hésite, ou que l’on descend', () => {
     const from = (quay: string, direction: number | null, end: string | null = null) => headingFrom(plan, tram, { quay, direction, end });
     expect([from('Gare-aller', 0, 'Port-aller'), from('Parc-aller', 0), from('Port-aller', 0), from('Plage-retour', 1)]).toEqual(['Port', 'Plage', 'Plage', 'Gare']);
@@ -394,4 +423,15 @@ describe('arrêts devant le véhicule', () => {
     expect(destinationOf(plan, { ...vehicle, report: { ...vehicle.report, label: 'DEPOT DU PORT' } })).toBe('Depot du Port');
     expect(trackOf(tram.ways[0])).toBe(trackOf(tram.ways[0]));
   });
+});
+
+it('retrouve la ligne d’un véhicule dont le réseau ne dit que la course (Bourg-en-Bresse)', () => {
+  const raw = { version: 1, network: 'essai', date: '2026-12-26', stops: [['Gare', 0, 0, ['g']]], lines: [{ id: '3', name: '3', title: '', kind: 'bus', ways: [], runs: ['63992'] }] };
+  const known = readPlan(raw);
+  expect(withLine(known, { routeId: null, tripId: '63992' }).routeId).toBe('3');
+  expect(withLine(known, { routeId: '49877', tripId: '63992' }).routeId).toBe('3');
+  // Une course inconnue reste sans ligne, et une ligne que le plan connaît passe avant la course.
+  expect(withLine(known, { routeId: null, tripId: '1' }).routeId).toBeNull();
+  expect(withLine(known, { routeId: '7', tripId: '1' }).routeId).toBe('7');
+  expect(withLine(plan, { routeId: null, tripId: '63992' }).routeId).toBeNull();
 });

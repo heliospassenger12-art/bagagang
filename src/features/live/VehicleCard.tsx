@@ -42,7 +42,9 @@ export function VehicleCard({ plan, vehicle, age, present, mine, time, timezone,
   const left = ahead && mine ? stopsUntil(ahead, mine.index) : null;
   const next = progress && progress.next >= 0 ? progress.stops[progress.next] : null;
 
-  let where = t('live.off');
+  // On ne dit d'un véhicule qu'il sort de son trajet que si l'on connaît ce trajet.
+  const drawn = !!vehicle.line && !vehicle.line.ways.some(({ straight }) => straight);
+  let where = t(drawn ? 'live.off' : 'live.offUnknown');
   if (next) where = t(progress?.atStop ? 'live.at' : 'live.next', { name: next.name });
   else if (progress) where = t('live.ended');
 

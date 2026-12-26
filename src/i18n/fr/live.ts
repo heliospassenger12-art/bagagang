@@ -57,6 +57,7 @@ export const live = {
   at: 'À l’arrêt : {name}',
   ended: 'Terminus',
   off: 'Hors de son trajet habituel',
+  offUnknown: 'Trajet exact non publié',
   lost: 'Ce véhicule ne donne plus sa position.',
   pickStop: 'Touchez votre arrêt',
   yourStop: 'Votre arrêt : {name}',
