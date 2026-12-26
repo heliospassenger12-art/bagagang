@@ -8,6 +8,7 @@ import { clamp01, locator, makeProgram, smooth } from '../gl';
 import type { EarthTheme } from '../protocol';
 import { sunAt } from '../sun';
 import { sceneLight, skyAt, type SceneLight, type Tint } from './light';
+import { LAMPS, TRAIN } from './lamps';
 import { loadModel, loadPicture, STAMP, type VehicleKind, type VehicleModel } from './models';
 import { Pile } from './pile';
 import { aboveClouds, type Ride, type Rides } from './rides';
@@ -35,44 +36,6 @@ const BREEZE = 24;
 /** Un éclair doux, de temps en temps : jamais de clignotement. */
 const STORM = { every: 9700, length: 420 };
 
-/** Les feux de chaque véhicule : place dans le modèle (avant, droite, haut), couleur, taille. */
-export const LAMPS: Record<VehicleKind, readonly { at: Vec3; color: keyof typeof rideLights; size: number; blink?: boolean; low?: boolean }[]> = {
-  plane: [
-    { at: [-0.025, -0.533, 0.04], color: 'left', size: 0.11 },
-    { at: [-0.025, 0.533, 0.04], color: 'right', size: 0.11 },
-    { at: [-0.5, 0, 0.255], color: 'white', size: 0.09 },
-    { at: [0.02, 0, 0.085], color: 'left', size: 0.2, blink: true },
-    { at: [0.17, -0.12, -0.055], color: 'front', size: 0.16, low: true },
-    { at: [0.17, 0.12, -0.055], color: 'front', size: 0.16, low: true },
-  ],
-  train: [
-    { at: [0.44, -0.062, 0.125], color: 'front', size: 0.17 },
-    { at: [0.44, 0.062, 0.125], color: 'front', size: 0.17 },
-  ],
-  coach: [
-    { at: [0.49, -0.15, 0.135], color: 'front', size: 0.19 },
-    { at: [0.49, 0.15, 0.135], color: 'front', size: 0.19 },
-    { at: [-0.5, -0.165, 0.2], color: 'back', size: 0.13 },
-    { at: [-0.5, 0.165, 0.2], color: 'back', size: 0.13 },
-  ],
-  car: [
-    { at: [0.475, -0.17, 0.26], color: 'front', size: 0.24 },
-    { at: [0.475, 0.17, 0.26], color: 'front', size: 0.24 },
-    { at: [-0.47, -0.185, 0.22], color: 'back', size: 0.17 },
-    { at: [-0.47, 0.185, 0.22], color: 'back', size: 0.17 },
-  ],
-  boat: [
-    { at: [-0.062, 0, 0.585], color: 'white', size: 0.13 },
-    { at: [0.16, -0.25, 0.21], color: 'left', size: 0.11 },
-    { at: [0.16, 0.25, 0.21], color: 'right', size: 0.11 },
-  ],
-};
-/** Un train : motrice, voiture, motrice retournée. `back` : distance entre les milieux et la tête. */
-export const TRAIN = [
-  { part: 'body', back: 0, turned: false },
-  { part: 'wagon', back: 0.896, turned: false },
-  { part: 'body', back: 1.792, turned: true },
-] as const;
 const ALONE = [{ part: 'body', back: 0, turned: false }] as const;
 /** Sur le radar : deux motrices dos à dos, d'un seul bloc, élargies pour rester lisibles. */
 const SMALL_TRAIN = [false, true] as const;

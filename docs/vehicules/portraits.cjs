@@ -32,7 +32,7 @@ const SCALE = 3;
 
 const code = `
 import { loadModel, STAMP } from '@/earth/travellers/models';
-import { LAMPS, TRAIN } from '@/earth/travellers/layer';
+import { LAMPS, TRAIN } from '@/earth/travellers/lamps';
 import { CLEAR, sceneLight } from '@/earth/travellers/light';
 import { RIDE_FRAGMENT, RIDE_VERTEX } from '@/earth/travellers/shaders';
 import { rideLights } from '@/ui/earthColors';

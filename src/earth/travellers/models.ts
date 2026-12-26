@@ -26,8 +26,8 @@ interface Header {
   parts: VehicleModel['parts'];
 }
 
-/** `stamps` : la mémoire où l'on range les véhicules à dessiner. */
-export async function loadModel(gl: WebGL2RenderingContext, folder: string, kind: VehicleKind, stamps: WebGLBuffer, version = ''): Promise<VehicleModel | null> {
+/** Une forme lue, rangée dans la carte graphique ; à l'appelant d'y ajouter ce qu'il veut (`vao` reste ouvert). */
+async function readModel(gl: WebGL2RenderingContext, folder: string, kind: string, version: string): Promise<VehicleModel | null> {
   const [data, picture] = await Promise.all([
     fetch(`${folder}/${kind}.bin${version}`).then((answer) => {
       if (!answer.ok) throw new Error(`véhicule ${kind} : ${answer.status}`);
@@ -39,23 +39,6 @@ export async function loadModel(gl: WebGL2RenderingContext, folder: string, kind
   const { points, reach, parts } = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 8, size))) as Header;
   const from = 8 + size;
   if (gl.isContextLost()) return null;
-  const vao = gl.createVertexArray();
-  gl.bindVertexArray(vao);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, from, points * POINT), gl.STATIC_DRAW);
-  for (const [at, count, type, offset] of [[0, 3, gl.SHORT, 0], [1, 1, gl.UNSIGNED_SHORT, 6], [2, 3, gl.BYTE, 8], [3, 2, gl.UNSIGNED_SHORT, 12]]) {
-    gl.enableVertexAttribArray(at);
-    gl.vertexAttribPointer(at, count, type, true, POINT, offset);
-  }
-  gl.bindBuffer(gl.ARRAY_BUFFER, stamps);
-  for (let i = 0; i < STAMP / 4; i++) {
-    gl.enableVertexAttribArray(4 + i);
-    gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, STAMP * 4, i * 16);
-    gl.vertexAttribDivisor(4 + i, 1);
-  }
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, from + points * POINT), gl.STATIC_DRAW);
-  gl.bindVertexArray(null);
   const image = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, image);
@@ -65,7 +48,38 @@ export async function loadModel(gl: WebGL2RenderingContext, folder: string, kind
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(data, from + points * POINT), gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data, from, points * POINT), gl.STATIC_DRAW);
+  for (const [at, count, type, offset] of [[0, 3, gl.SHORT, 0], [1, 1, gl.UNSIGNED_SHORT, 6], [2, 3, gl.BYTE, 8], [3, 2, gl.UNSIGNED_SHORT, 12]]) {
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, count, type, true, POINT, offset);
+  }
   return { vao, image, reach, parts };
+}
+
+/** Un véhicule seul, pour la vue cinéma. */
+export async function loadOne(gl: WebGL2RenderingContext, folder: string, kind: string, version = ''): Promise<VehicleModel | null> {
+  const model = await readModel(gl, folder, kind, version);
+  if (model) gl.bindVertexArray(null);
+  return model;
+}
+
+/** `stamps` : la mémoire où l'on range les véhicules à dessiner. */
+export async function loadModel(gl: WebGL2RenderingContext, folder: string, kind: VehicleKind, stamps: WebGLBuffer, version = ''): Promise<VehicleModel | null> {
+  const model = await readModel(gl, folder, kind, version);
+  if (!model) return null;
+  gl.bindBuffer(gl.ARRAY_BUFFER, stamps);
+  for (let i = 0; i < STAMP / 4; i++) {
+    gl.enableVertexAttribArray(4 + i);
+    gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, STAMP * 4, i * 16);
+    gl.vertexAttribDivisor(4 + i, 1);
+  }
+  gl.bindVertexArray(null);
+  return model;
 }
 
 export function loadPicture(url: string): Promise<HTMLImageElement> {
