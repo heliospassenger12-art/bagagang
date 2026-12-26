@@ -58,7 +58,8 @@ const HEIGHTS: SourceSpecification = {
 export function earthSources({ theme, look, assets }: StyleSettings): Record<string, SourceSpecification> {
   const sources: Record<string, SourceSpecification> = {
     skin: { type: 'raster', tiles: [`${assets}/globe/${theme}/{z}/{x}/{y}.webp`], tileSize: 256, minzoom: 0, maxzoom: 4 },
-    streets: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+    // `maxzoom` écrit ici : la carte ne demande jamais un morceau plus précis (≈ 1 km), quoi que réponde le serveur.
+    streets: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', maxzoom: 14 },
     // Deux fois la même source : une pour l'ombre des montagnes, une pour leur vrai relief.
     hills: HEIGHTS,
     slopes: HEIGHTS,

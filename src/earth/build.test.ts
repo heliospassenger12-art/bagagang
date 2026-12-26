@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,9 +15,18 @@ describe('fichiers fabriqués du moteur', () => {
   it('correspondent aux sources : sinon, relancer « npm run earth »', () => {
     const now = execFileSync('node', [join(root, 'scripts/earth/fingerprint.mjs')], { encoding: 'utf8' }).trim();
     expect(JSON.parse(read('public/earth/version.json'))).toEqual({ sources: now });
-    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'index.html', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp']) {
+    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp']) {
       expect([name, existsSync(join(root, 'public/earth', name))]).toEqual([name, true]);
     }
+  });
+
+  it('la page de l’app iPhone contient tout le code du moteur et n’en accepte aucun autre', () => {
+    const page = read('assets/earth/page.html');
+    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js']) expect([name, page.includes(read(`public/earth/${name}`))]).toEqual([name, true]);
+    const policy = /Content-Security-Policy" content="([^"]+)"/.exec(page)![1];
+    const hash = createHash('sha256').update(read('public/earth/earth.js')).digest('base64');
+    expect(policy.split('; ')).toEqual(expect.arrayContaining(["default-src 'none'", `script-src 'sha256-${hash}'`, 'worker-src blob:', "base-uri 'none'", "form-action 'none'"]));
+    expect(page.match(/<script[^>]*>/g)).toEqual(['<script type="text/plain" id="map-worker">', '<script type="text/plain" id="city-worker">', '<script>']);
   });
 
   it('la carte sait dessiner toutes les icônes utilisées dans l’app', () => {
@@ -42,7 +52,7 @@ describe('sources de la carte', () => {
 
   it('chaque hôte est autorisé sur le site et dans la page de l’iPhone', () => {
     expect(hosts.size).toBeGreaterThanOrEqual(5);
-    for (const file of ['scripts/web-security.mjs', 'public/earth/index.html']) {
+    for (const file of ['scripts/web-security.mjs', 'scripts/earth/page.html']) {
       const text = read(file);
       for (const host of hosts) expect([file, host, text.includes(`https://${host}`)]).toEqual([file, host, true]);
     }

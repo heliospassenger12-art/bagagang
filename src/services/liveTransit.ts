@@ -14,6 +14,8 @@ import { siteUrl } from './siteUrl';
 
 const SITE = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
 const PLAN_MS = 20_000;
+/** Au-delà, ce n'est ni un plan ni un relevé : on ne le télécharge pas (taille annoncée par le serveur). */
+const MAX_DOWNLOAD = 6_000_000;
 const FEED_MS = 10_000;
 /** Un arrêt a un quai par sens ; un pôle d'échange en a beaucoup plus : on demande les premiers. */
 const MOST_QUAYS = 8;
@@ -31,7 +33,11 @@ async function read<T>(url: string, ms: number, cache: 'default' | 'no-store', t
   try {
     // Ni cookie, ni adresse de la page : le réseau de transport ne sait pas d'où vient la demande.
     const response = await fetch(url, { signal: controller.signal, cache, credentials: 'omit', referrerPolicy: 'no-referrer' });
-    return response.ok ? await take(response) : null;
+    if (!response.ok || Number(response.headers.get('content-length')) > MAX_DOWNLOAD) {
+      stop();
+      return null;
+    }
+    return await take(response);
   } catch {
     return null;
   } finally {

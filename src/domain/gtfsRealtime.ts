@@ -58,6 +58,12 @@ class Reader {
     throw new Error('gtfs-rt: nombre illisible');
   }
 
+  /** Une date, en secondes. Après l'an 2100, le fichier est abîmé : pas d'heure, plutôt qu'une heure impossible à écrire. */
+  instant(): number | null {
+    const value = this.varint();
+    return value > 0 && value < 4_102_444_800 ? value : null;
+  }
+
   /** Champ suivant : son numéro et sa forme. */
   field(): { field: number; wire: number } {
     const key = this.varint();
@@ -149,7 +155,7 @@ function readVehicle(reader: Reader, entityId: string): ReportedVehicle | null {
     if (field === 1 && wire === 2) readTrip(reader.inner(), out);
     else if (field === 2 && wire === 2) readPosition(reader.inner(), out);
     else if (field === 4 && wire === 0) out.status = STATUS[reader.varint()] ?? 'moving';
-    else if (field === 5 && wire === 0) out.at = reader.varint() || null;
+    else if (field === 5 && wire === 0) out.at = reader.instant();
     else if (field === 7 && wire === 2) out.stopId = reader.text() || null;
     else if (field === 8 && wire === 2) {
       const about = reader.inner();
@@ -179,7 +185,7 @@ function readFeed(bytes: Uint8Array, take: (entity: Reader) => boolean): number 
       const header = reader.inner();
       while (header.more) {
         const inside = header.field();
-        if (inside.field === 3 && inside.wire === 0) at = header.varint() || null;
+        if (inside.field === 3 && inside.wire === 0) at = header.instant();
         else header.skip(inside.wire);
       }
     } else if (field === 2 && wire === 2) {
@@ -248,7 +254,7 @@ function readTime(reader: Reader): number | null {
   let time: number | null = null;
   while (reader.more) {
     const { field, wire } = reader.field();
-    if (field === 2 && wire === 0) time = reader.varint() || null;
+    if (field === 2 && wire === 0) time = reader.instant();
     else reader.skip(wire);
   }
   return time;

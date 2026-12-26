@@ -44,10 +44,19 @@ export function endsLabel(plan: LivePlan, { stops }: LiveWay): string {
   return from === to ? t('linePlan.loop', { name: from }) : t('linePlan.ends', { from, to });
 }
 
-/** « Métro A », « Funiculaire de Montmartre » : une ligne sans numéro prend son nom, sinon ses deux bouts. */
+/** Le nom que les gens du coin donnent à leurs trains, écrit dans le titre de la ligne : « RER A » → « RER ». */
+const localWord = ({ kind, name, title }: LiveLine) => (kind === 'train' && name && title.endsWith(` ${name}`) ? title.slice(0, -name.length - 1) : '');
+
+/** « Métro A », « RER B », « Funiculaire de Montmartre » : une ligne sans numéro prend son nom, sinon ses deux bouts. */
 export function lineTitle(plan: LivePlan, line: LiveLine): string {
-  const kind = t(`live.kind.${line.kind}`);
+  const kind = localWord(line) || t(`live.kind.${line.kind}`);
   return line.name ? `${kind} ${line.name}` : line.title || endsLabel(plan, line.ways[0]) || kind;
+}
+
+/** « Trams », « Trains »… ou « RER » à Paris, où toutes les lignes de train portent ce nom. */
+export function groupLabel(plan: LivePlan, kind: LiveKind): string {
+  const words = [...new Set(plan.lines.filter((line) => line.kind === kind).map(localWord))];
+  return (words.length === 1 && words[0]) || t(`live.filters.${kind}`);
 }
 
 /** « Métro, tram et funiculaire ». */

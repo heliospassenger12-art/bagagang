@@ -92,6 +92,19 @@ Plafonds posés (par jour) : 2 000 messages ou photos par personne, 50 voyages, 
 10 avis. Limites qui restent : c'est un frein, pas un mur (le poids total des fichiers n'est pas
 plafonné) ; le plafond commun de l'IA peut encore être vidé par une cinquantaine de comptes.
 
+## Ajouts du 26 décembre 2026 : la Terre en 3D et les transports en direct
+
+Relecture faite à part, par un second lecteur : aucune faille utilisable de l'extérieur, quelques points durcis.
+
+- **Ce que voient les autres** : les serveurs de cartes et le réseau de transport voient l'adresse IP et la zone affichée
+  (≈ 800 m au plus précis), jamais un nom, une adresse, un voyage ni un point posé sur la carte.
+- **App iPhone** : la carte y reçoit l'endroit du logement et des étapes. Tout son code est donc rangé DANS l'app
+  (`assets/earth/page.html`, fabriqué par `npm run earth`) ; du site ne viennent que des images et des polices. La page
+  refuse tout autre code, n'ouvre aucune autre page, et seuls les liens des crédits s'ouvrent, dans Safari.
+- **Fichiers des réseaux** (positions, passages, plans) : lus avec des bornes (taille, nombre, longueur des textes, dates
+  plausibles). Un fichier abîmé ou trop gros est ignoré.
+- Jamais essayé dans l'app sur un vrai téléphone : seulement dans un navigateur et par des tests.
+
 ## Ce qui reste (limites honnêtes)
 
 - Le chiffrement **de bout en bout** est actif depuis le 25 décembre 2026 (`docs/CHIFFREMENT-BOUT-EN-BOUT.md`).
@@ -138,5 +151,5 @@ Règles dans `CLAUDE.md`, section « Sécurité ». L'essentiel :
 - nouvelle table : droits explicites, RLS, règles `_members_only` / `_keep_trip`, limite de taille ;
 - nouvelle fonction SQL : fermée par défaut, `grant execute` explicite ;
 - nouveau champ JSON ou fichier synchronisé : l'ajouter à `sanitizeRemoteRow` ;
-- nouvel hôte réseau : l'ajouter à `scripts/web-security.mjs` ;
+- nouvel hôte réseau : l'ajouter à `scripts/web-security.mjs` (et à `scripts/earth/page.html` pour la carte) ;
 - après tout changement de `supabase/schema.sql` : rejouer `supabase/tests/securite/`.

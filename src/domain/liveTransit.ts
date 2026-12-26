@@ -98,10 +98,12 @@ export function speller(names: readonly string[]): (text: string) => string {
 
 /** Lit le fichier d'un plan. Lève une erreur s'il n'a pas la forme prévue. */
 export function readPlan(file: unknown): LivePlan {
-  const raw = file as { version?: unknown; network?: unknown; date?: unknown; until?: unknown; stops?: unknown; lines?: unknown } | null;
+  const raw = file as { version?: unknown; network?: unknown; source?: unknown; date?: unknown; until?: unknown; stops?: unknown; lines?: unknown } | null;
   if (!raw || raw.version !== 1 || !Array.isArray(raw.stops) || !Array.isArray(raw.lines)) throw new Error('plan: fichier inattendu');
   const stops = (raw.stops as [string, number, number, string[]][]).map(([name, lat, lon, quays], index) => ({ index, name, lat: lat / 1e5, lon: lon / 1e5, quays }));
   const spell = speller(stops.map((stop) => stop.name));
+  // Un plan venu d'OpenStreetMap est déjà bien écrit : « RER A » et « TGM » sont des sigles, pas des cris.
+  const written = raw.source ? (text: string) => text : spell;
   const lines = (raw.lines as Record<string, unknown>[]).map((line): LiveLine => {
     const id = String(line.id);
     const kind = LIVE_KINDS.find((one) => one === line.kind) ?? 'bus';
@@ -109,7 +111,7 @@ export function readPlan(file: unknown): LivePlan {
     return {
       id,
       name: String(line.name),
-      title: spell(String(line.title ?? '')),
+      title: written(String(line.title ?? '')),
       kind,
       color,
       // Couleur du texte donnée par le réseau : on la garde tant qu'elle se lit. Sinon, blanc si le contraste est franc.
@@ -117,7 +119,7 @@ export function readPlan(file: unknown): LivePlan {
       ways: (line.ways as { dir: number; to: string; shape: string; stops: number[]; more?: string[] }[]).map(({ dir, to, stops: calls, shape, more }, i) => ({
         id: `${id}/${i}`,
         dir: dir === 1 ? 1 : 0,
-        to: spell(to),
+        to: written(to),
         stops: calls,
         shape,
         ...(more ? { more } : {}),

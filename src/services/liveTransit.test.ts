@@ -6,7 +6,7 @@ const network: LiveNetwork = { ...LIVE_NETWORKS[0], id: 'essai' };
 const TIMES = Array.from(atob('CggKAzIuMBjoBxIhCgFlGhwKBgoBdCoBQRIIEgMQ0A8iATESCBIDELgXIgE5'), (c) => c.charCodeAt(0));
 /** Un plan de deux arrêts : la gare (quai « 1 ») et la plage (quai « 9 »). */
 const readPlanOf = () => jest.requireActual<typeof import('@/domain/liveTransit')>('@/domain/liveTransit').readPlan({ ...PLAN, stops: [['Gare', 0, 0, ['1']], ['Plage', 0, 100, ['9']]] });
-const answer = (body: unknown, ok = true) => ({ ok, json: async () => body, arrayBuffer: async () => new Uint8Array(body as number[]).buffer });
+const answer = (body: unknown, ok = true, size?: number) => ({ ok, headers: new Headers(size ? { 'content-length': String(size) } : {}), json: async () => body, arrayBuffer: async () => new Uint8Array(body as number[]).buffer });
 
 const fetchMock = jest.fn();
 type Service = typeof import('./liveTransit');
@@ -60,6 +60,13 @@ describe('positions et passages', () => {
     fetchMock.mockResolvedValue(answer([0x0a, 0x08, 0x0a, 0x03, 0x32, 0x2e, 0x30, 0x18, 0xe8, 0x07]));
     expect(await fetchLiveVehicles(network)).toEqual({ at: 1000, vehicles: [] });
     expect(fetchMock).toHaveBeenCalledWith(network.vehicles, expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' }));
+  });
+
+  it('un fichier annoncé énorme n’est pas lu', async () => {
+    const { loadLivePlan } = service('https://exemple.test');
+    fetchMock.mockResolvedValueOnce(answer(PLAN, true, 50_000_000)).mockResolvedValueOnce(answer(PLAN, true, 50_000));
+    expect(await loadLivePlan(network)).toBeNull();
+    expect(await loadLivePlan(network)).not.toBeNull();
   });
 
   it('réseau muet : null, sans erreur', async () => {

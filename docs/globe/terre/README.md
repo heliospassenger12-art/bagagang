@@ -31,5 +31,6 @@ la ville (à moins de 7 km de l'endroit regardé, posé sur le relief).
   `ne/` = `ne_10m_land`, `ne_10m_minor_islands` et `ne_10m_lakes` de Natural Earth, en GeoJSON).
 - `assets/images/earth/` : la Terre immobile montrée pendant le chargement, et la vue de Bordeaux de la carte « En direct »
   (`scripts/earth/affiches.cjs`).
-- `public/earth/*.js`, `version.json` : le moteur (`npm run earth`). Seul `index.html` est écrit à la main : c'est la page que
-  l'app iPhone ouvre dans son cadre.
+- `public/earth/*.js`, `version.json` : le moteur du site (`npm run earth`).
+- `assets/earth/page.html` : la page que l'app iPhone emporte avec elle, avec tout le code du moteur dedans (`npm run earth`,
+  depuis `scripts/earth/page.html`, écrite à la main).

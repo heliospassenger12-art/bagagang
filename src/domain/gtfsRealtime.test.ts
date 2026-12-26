@@ -39,6 +39,15 @@ describe('positions en direct (GTFS-Realtime)', () => {
     expect(() => readVehicleFeed(new Uint8Array(4_000_001))).toThrow('trop gros');
   });
 
+  it('une heure impossible (fichier abîmé) reste sans heure', () => {
+    const vehicle = block(2, [...text(1, 'e'), ...block(4, [...block(2, [...float(1, 44.8), ...float(2, -0.5)]), ...number(5, 2 ** 52), ...block(8, text(1, 'A'))])]);
+    const { at, vehicles } = readVehicleFeed(Uint8Array.from([...block(1, [...text(1, '2.0'), ...number(3, 9e12)]), ...vehicle]));
+    expect(at).toBeNull();
+    expect(vehicles.map(({ id, at: when }) => [id, when])).toEqual([['A', null]]);
+    const trip = block(2, [...text(1, 'e'), ...block(3, [...block(1, text(1, 't')), ...block(2, [...text(4, 'Q'), ...block(2, number(2, 9e12))]), ...block(2, text(4, 'Z'))])]);
+    expect(readCallFeed(Uint8Array.from([...HEADER, ...trip]), new Set(['Q']), { has: () => true }).calls).toEqual([]);
+  });
+
   it('écarte un véhicule sans vraie position et garde l’annonce la plus récente', () => {
     const vehicle = (id: string, lat: number, lon: number, at: number) =>
       block(2, [...text(1, `e${id}${at}`), ...block(4, [...block(2, [...float(1, lat), ...float(2, lon)]), ...number(5, at), ...block(8, text(1, id))])]);

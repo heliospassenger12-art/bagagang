@@ -1,23 +1,24 @@
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 
-import type { EarthCamera, EarthCommand, EarthEvent } from '@/earth/protocol';
+import { isCreditLink } from '@/earth/creditLinks';
+import type { EarthCamera, EarthCommand } from '@/earth/protocol';
+import { loadEarthPage } from '@/services/earthPage';
 
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
+import { readPageNews } from './pageNews';
 import { useEarthLife } from './useEarthLife';
 
 import build from '../../../public/earth/version.json';
 
-/** La page de la carte, hébergée avec le site : la même Terre sur iPhone et dans un navigateur. */
+/** Les images et les polices de la carte viennent du site ; son code, lui, est dans l'app (`loadEarthPage`). */
 const SITE = process.env.EXPO_PUBLIC_WEB_URL?.trim().replace(/\/+$/, '');
-const FOLDER = SITE ? `${SITE}/earth/` : null;
+const FOLDER = SITE?.startsWith('https://') ? `${SITE}/earth/` : null;
 
-type PageNews = EarthEvent | { type: 'page'; works: boolean };
-
-/** La Terre en 3D sur le téléphone : une vue web qui n'ouvre QUE cette page (jumeau : `EarthMap.web.tsx`). */
+/** La Terre en 3D sur le téléphone : une vue web qui n'ouvre QUE la page rangée dans l'app (jumeau : `EarthMap.web.tsx`). */
 export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function EarthMap(props, ref) {
   const { initial, frame, fallback, poster = 'plain', onFallback, style, testID } = props;
   const web = useRef<WebView<object>>(null);
@@ -40,6 +41,22 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   );
   const { awake, ready, still, failed, onPicture, onReady, onBroken } = useEarthLife(() => send({ type: 'snapshot', key: STILL }));
   const unavailable = failed || !FOLDER;
+  const [page, setPage] = useState<string | null>(null);
+  useEffect(() => {
+    if (page !== null || unavailable) return undefined;
+    let gone = false;
+    loadEarthPage().then(
+      (html) => {
+        if (!gone) setPage(html);
+      },
+      () => {
+        if (!gone) onBroken('script');
+      },
+    );
+    return () => {
+      gone = true;
+    };
+  }, [page, unavailable, onBroken]);
 
   useSettingsSync(settings, send);
   useImperativeHandle(
@@ -57,12 +74,8 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
 
   const hear = useCallback(
     ({ nativeEvent }: WebViewMessageEvent) => {
-      let news: PageNews;
-      try {
-        news = JSON.parse(nativeEvent.data) as PageNews;
-      } catch {
-        return;
-      }
+      const news = readPageNews(nativeEvent.data);
+      if (!news) return;
       if (news.type === 'page') {
         if (!news.works) {
           onBroken('webgl');
@@ -70,7 +83,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
         }
         const { settings: options, props: now } = latest.current;
         const back = camera.current;
-        order({ create: { camera: back ?? now.initial, frame: back ? undefined : now.frame, options } });
+        order({ create: { version: build.sources, camera: back ?? now.initial, frame: back ? undefined : now.frame, options } });
         alive.current = true;
         for (const command of waiting.current) order({ send: command });
         waiting.current = [];
@@ -100,10 +113,10 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   return (
     <View style={[styles.box, style]} testID={testID} aria-busy={!ready}>
       {ready && !still ? null : <EarthPoster kind={poster} theme={settings.theme ?? 'day'} padding={settings.padding} still={still} />}
-      {awake ? (
+      {awake && page !== null ? (
         <WebView<object>
           ref={web}
-          source={{ uri: `${FOLDER}index.html?v=${build.sources}` }}
+          source={{ html: page, baseUrl: FOLDER }}
           style={[StyleSheet.absoluteFill, styles.clear]}
           onMessage={hear}
           scrollEnabled={false}
@@ -112,18 +125,16 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
           textInteractionEnabled={false}
           allowsLinkPreview={false}
           setSupportMultipleWindows={false}
-          onError={() => onBroken('network')}
-          onHttpError={() => onBroken('network')}
+          onError={() => onBroken('script')}
           // L'iPhone a fermé la page pour reprendre de la mémoire : on la rouvre au même endroit.
           onContentProcessDidTerminate={() => {
             alive.current = false;
             web.current?.reload();
           }}
-          // Un lien des crédits s'ouvre dans Safari, jamais à la place de la carte.
+          // Rien d'autre ne s'ouvre ici. Un lien des crédits, et lui seul, s'ouvre dans Safari.
           onShouldStartLoadWithRequest={({ url }) => {
-            if (FOLDER && url.startsWith(FOLDER)) return true;
-            if (url.startsWith('https://')) Linking.openURL(url).catch(() => undefined);
-            return url === 'about:blank';
+            if (isCreditLink(url)) Linking.openURL(url).catch(() => undefined);
+            return url === FOLDER || url === 'about:blank';
           }}
         />
       ) : null}

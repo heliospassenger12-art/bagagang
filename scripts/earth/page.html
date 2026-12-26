@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <!-- La carte de l'app iPhone (vue web). Tout son code est ici, donc dans l'app : du site ne viennent que des images et des polices. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%EMPREINTE%'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob: https://tiles.openfreemap.org https://tiles.mapterhorn.com https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://data.geopf.fr; worker-src blob:; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>BagaGang · la Terre</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+      #earth-page { position: fixed; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="earth-page"></div>
+    <script type="text/plain" id="map-worker">%CARTE%</script>
+    <script type="text/plain" id="city-worker">%IMMEUBLES%</script>
+    <script>%MOTEUR%</script>
+  </body>
+</html>

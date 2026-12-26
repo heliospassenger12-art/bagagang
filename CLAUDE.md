@@ -540,13 +540,14 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
 
 - **La Terre en 3D** (`src/earth/` = le moteur, `src/features/earth/EarthMap` = le composant ; 26/12) : UNE carte pour toute l'app, de
   l'espace à la rue, sans clé ni compte. Moteur bâti sur MapLibre GL et fabriqué à part : après TOUTE modification de `src/earth/` ou
-  `src/ui/earthColors.ts`, lancer `npm run earth` et committer `public/earth/` (un test le vérifie). Il ne connaît ni l'app ni ses
-  textes : on lui parle par `protocol.ts` (`EarthOptions`, `EarthEvent`), qui doit rester compatible avec les anciennes apps (l'app
-  iPhone ouvre la page `public/earth/index.html` du SITE dans une WebView). Site : `EarthMap.web.tsx` charge `earth.js` à la première
+  `src/ui/earthColors.ts`, lancer `npm run earth` et committer `public/earth/` ET `assets/earth/page.html` (un test le vérifie). Il ne
+  connaît ni l'app ni ses textes : on lui parle par `protocol.ts` (`EarthOptions`, `EarthEvent`). App iPhone : une WebView ouvre
+  `assets/earth/page.html`, rangée DANS l'app avec tout le code du moteur (`services/earthPage.ts`) : elle reçoit le logement et les étapes, elle ne doit JAMAIS
+  exécuter un code venu d'Internet ; ses messages passent par `readPageNews`. Site : `EarthMap.web.tsx` charge `earth.js` à la première
   carte. Toujours un `fallback` (dessin de l'app) : sans WebGL ou sans réseau, l'écran reste utilisable. La carte ne vit que sur l'écran
   regardé (`useEarthLife`). Petite carte dans une page qui défile : `gestures="shared"`. Sources, licences et ce qui est dessiné (arbres, toits,
-  clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `public/earth/index.html`
-  ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 1 km de côté) sauf photos du ciel, réservées au globe ;
+  clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `scripts/earth/page.html`
+  ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 800 m de côté) sauf photos du ciel, réservées au globe ;
   jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
 - **Mettre une carte dans un écran** (26/12) : toujours `EarthCard` (`src/features/earth/`), jamais une autre carte. Une petite carte dans son
   cadre, « Carte en grand » (même endroit gardé), boutons `MapButtons`, bulle du bas `MapCallout`, cadrages `frames.ts` (de près, la ville est vue de

@@ -51,6 +51,7 @@ const PICTURE = { every: 250, quiet: 5, most: 60 };
 export interface ViewSetup {
   assets: string;
   version?: string;
+  workers?: { map: string; city: string };
   camera: EarthCamera;
   frame?: EarthFrame;
   options: EarthOptions;
@@ -107,7 +108,7 @@ export class EarthView {
   private look: EarthLook;
 
   constructor(container: HTMLElement, private readonly setup: ViewSetup, private readonly onEvent: (event: EarthEvent) => void, private readonly onLost: () => void) {
-    const { assets, version, options } = setup;
+    const { assets, version, workers, options } = setup;
     this.options = options;
     installStyle(assets, version);
     this.root = make('div', 'bge', container);
@@ -118,7 +119,7 @@ export class EarthView {
     this.look = this.lookAt(start);
     this.opening = start;
     this.style = this.styleFor(options);
-    setWorkerUrl(assetUrl(assets, 'map-worker.js', version));
+    setWorkerUrl(workers?.map ?? assetUrl(assets, 'map-worker.js', version));
     this.lastZoom = start.zoom;
     this.leaning = start.pitch > 5;
     // Il décide pendant qu'une image se dessine : changer là sa taille ou le relief la ferait planter. Juste après, donc.
@@ -151,7 +152,7 @@ export class EarthView {
     map.setVerticalFieldOfView(fovFor(start.zoom, start.pitch), OWN);
     if (options.gestures !== 'shared') this.root.classList.add('bge-live');
     this.city = new CityLayer({
-      startWorker: () => new Worker(assetUrl(assets, 'city-worker.js', version)),
+      startWorker: () => new Worker(workers?.city ?? assetUrl(assets, 'city-worker.js', version)),
       streets: () => (map.getSource('streets') as unknown as { tiles?: string[] } | undefined)?.tiles?.[0] ?? null,
     });
     this.clouds = new CloudLayer(`${assets}/globe/clouds.webp`);

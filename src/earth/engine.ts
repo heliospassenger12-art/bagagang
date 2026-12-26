@@ -13,6 +13,8 @@ export interface EarthSetup {
   assets: string;
   /** Empreinte du moteur : les fichiers d'une ancienne version ne sont pas réutilisés. */
   version?: string;
+  /** Adresses des tâches de fond, quand leur code est déjà là (app iPhone) ; sinon, il vient du dossier. */
+  workers?: { map: string; city: string };
   camera: EarthCamera;
   /** Points à cadrer à l'ouverture (`camera` sert alors s'il n'y en a aucun). */
   frame?: EarthFrame;
@@ -46,7 +48,7 @@ export function createEarth(container: HTMLElement, setup: EarthSetup, onEvent: 
   let level = 0;
   const open = (camera: EarthCamera | FullCamera, frame?: EarthFrame) => {
     try {
-      view = new EarthView(container, { assets: setup.assets, version: setup.version, camera, frame, options, level }, onEvent, recover);
+      view = new EarthView(container, { assets: setup.assets, version: setup.version, workers: setup.workers, camera, frame, options, level }, onEvent, recover);
     } catch (error) {
       console.warn('Terre en 3D :', error);
       onEvent({ type: 'failed', reason: 'webgl' });

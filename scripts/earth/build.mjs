@@ -4,7 +4,8 @@
  * `src/earth` → `public/earth/earth.js` (moteur), `map-worker.js` (tâche de fond de MapLibre) et
  * `city-worker.js` (tâche de fond des immeubles). Ces fichiers sont gardés dans le dépôt : le site
  * les sert tels quels. `version.json` contient l'empreinte des sources ; un test vérifie qu'ils
- * correspondent (il faut relancer ce script après toute modification de `src/earth`).
+ * correspondent (il faut relancer ce script après toute modification de `src/earth`). Le même code va
+ * dans `assets/earth/page.html`, la page que l'app iPhone emporte avec elle (`page.mjs`).
  *
  * `node scripts/earth/build.mjs <dossier>` : version d'essai, rangée ailleurs, qui laisse voir la
  * carte dans `window.terre`.
@@ -14,6 +15,7 @@ import { copyFileSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { fingerprint, root } from './fingerprint.mjs';
+import { appPage } from './page.mjs';
 
 const bench = process.argv[2];
 const out = bench ?? join(root, 'public/earth');
@@ -35,5 +37,9 @@ await Promise.all([
   build({ ...common, entryPoints: [join(root, 'src/earth/city/worker.ts')], outfile: join(out, 'city-worker.js') }),
 ]);
 copyFileSync(join(root, 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs'), join(out, 'map-worker.js'));
-if (!bench) writeFileSync(join(out, 'version.json'), `${JSON.stringify({ sources: fingerprint() })}\n`);
+if (!bench) {
+  writeFileSync(join(out, 'version.json'), `${JSON.stringify({ sources: fingerprint() })}\n`);
+  mkdirSync(join(root, 'assets/earth'), { recursive: true });
+  writeFileSync(join(root, 'assets/earth/page.html'), appPage(out));
+}
 console.log(['earth.js', 'map-worker.js', 'city-worker.js'].map((name) => `${name} ${Math.round(statSync(join(out, name)).size / 1024)} Ko`).join(' · '));

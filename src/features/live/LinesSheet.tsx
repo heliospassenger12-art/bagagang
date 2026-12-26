@@ -6,7 +6,7 @@ import { t, tn } from '@/i18n';
 import { Icon, PressableScale, Sheet, Text, useTheme } from '@/ui';
 
 import { LineBadge } from './LineBadge';
-import { lineTitle } from './liveDisplay';
+import { groupLabel, lineTitle } from './liveDisplay';
 
 interface LinesSheetProps {
   visible: boolean;
@@ -62,7 +62,7 @@ export function LinesSheet({ visible, plan, fleet, onPick, onClose }: LinesSheet
           return (
             <View key={kind} style={{ gap: spacing.sm }}>
               <Text variant="headline" accessibilityRole="header">
-                {t(`live.filters.${kind}`)}
+                {groupLabel(plan, kind)}
               </Text>
               {badges(lines)}
             </View>

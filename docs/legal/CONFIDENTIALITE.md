@@ -70,10 +70,11 @@ l'iPhone).
   téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ».
 - **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
 - **Cartes en 3D** (le globe, le programme, les activités…) : votre appareil télécharge les morceaux de carte de la
-  zone affichée, jamais plus précis qu'environ 1 km de côté, auprès d'**OpenFreeMap** (rues et immeubles
+  zone affichée, jamais plus précis qu'environ 800 m de côté, auprès d'**OpenFreeMap** (rues et immeubles
   d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
   zone affichée ; jamais votre nom, l'adresse que vous avez écrite, votre voyage ni les points posés sur la carte : ils
-  sont dessinés sur votre appareil. Dans l'application, la carte est une page de notre site, sans cookie.
+  sont dessinés sur votre appareil. Dans l'application, la carte est rangée avec l'app : seules ses images et ses
+  polices viennent de notre site, sans cookie.
   Si votre appareil ne sait pas afficher la 3D, « Placer sur la carte » utilise à la place une carte simple : celle
   d'**OpenStreetMap** sur le site, celle du téléphone dans l'application, aux mêmes conditions.
   Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
@@ -83,7 +84,8 @@ l'iPhone).
   appareil demande au réseau de transport où sont ses véhicules, toutes les quinze secondes environ. À Bordeaux, c'est le
   serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si
   vous touchez un arrêt, le nom de cet arrêt ; jamais votre nom, votre voyage ni la page d'où vient la demande. Si vous
-  touchez « Me situer », votre position sert à centrer la carte sur votre appareil : elle n'est ni envoyée ni gardée.
+  touchez « Me situer », votre position sert à centrer la carte sur votre appareil : elle n'est ni envoyée ni gardée
+  (les serveurs de cartes voient seulement le quartier affiché, comme ci-dessus).
   À Brest, c'est le portail national des données de transport (**transport.data.gouv.fr**, service de l'État), qui redonne
   ce que publie Brest métropole. Il voit votre adresse IP, mais pas l'arrêt que vous touchez : votre appareil reçoit les
   passages de tout le réseau et y cherche lui-même.

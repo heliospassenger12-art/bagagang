@@ -49,7 +49,7 @@ const connect = [
   // Photos des lieux (Wikimedia)
   'https://commons.wikimedia.org',
   'https://www.wikidata.org',
-  // La Terre en 3D : rues et immeubles (OpenStreetMap, IGN), relief, photos du ciel. Même liste dans `public/earth/index.html`.
+  // La Terre en 3D : rues et immeubles (OpenStreetMap, IGN), relief, photos du ciel. Même liste dans `scripts/earth/page.html`.
   'https://tiles.openfreemap.org',
   'https://tiles.mapterhorn.com',
   'https://gibs.earthdata.nasa.gov',

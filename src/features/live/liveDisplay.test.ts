@@ -1,6 +1,6 @@
 import { readPlan } from '@/domain/liveTransit';
 
-import { ageNote, endsLabel, kindsLabel, lineTitle, thenLabel, timeLabel } from './liveDisplay';
+import { ageNote, endsLabel, groupLabel, kindsLabel, lineTitle, thenLabel, timeLabel } from './liveDisplay';
 
 const line = (over: object) => ({ id: 'x', name: '', title: '', kind: 'metro', color: null, text: null, ways: [{ dir: 0, to: '', shape: '??_ibE_ibE', stops: [0, 1] }], ...over });
 const plan = readPlan({
@@ -22,6 +22,16 @@ describe('mots du plan des lignes', () => {
 
   it('dit les deux bouts, ou la boucle ; rien si les arrêts manquent', () => {
     expect(plan.lines.map((one) => endsLabel(plan, one.ways[0]))).toEqual(['Perrache ↔ Vaulx-en-Velin', 'Perrache ↔ Vaulx-en-Velin', 'Perrache ↔ Vaulx-en-Velin', '', 'Boucle · Perrache']);
+  });
+
+  it('dit « RER » à Paris, « Trains » là où chaque ligne a son nom', () => {
+    const rer = { ...plan, lines: readPlan({ version: 1, network: 'essai', source: '© OpenStreetMap contributors', date: '2026-12-26', stops: [['A', 0, 0, []], ['B', 0, 9, []]], lines: [line({ id: 'a', name: 'A', title: 'RER A', kind: 'train' }), line({ id: 'b', name: 'B', title: 'RER B', kind: 'train' })] }).lines };
+    expect(rer.lines.map((one) => lineTitle(rer, one))).toEqual(['RER A', 'RER B']);
+    expect(groupLabel(rer, 'train')).toBe('RER');
+    const mixed = { ...rer, lines: [rer.lines[0], { ...rer.lines[1], name: 'S1', title: '' }] };
+    expect(lineTitle(mixed, mixed.lines[1])).toBe('Train S1');
+    expect(groupLabel(mixed, 'train')).toBe('Trains');
+    expect(groupLabel(plan, 'tram')).toBe('Trams');
   });
 
   it('énumère les genres en une phrase', () => {

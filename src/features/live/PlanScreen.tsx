@@ -15,7 +15,7 @@ import { haptics } from '@/services/haptics';
 import { CategoryTiles, globeColors, type CategoryTileOption } from '@/ui';
 
 import { LinesSheet } from './LinesSheet';
-import { FILTER_ICONS } from './liveDisplay';
+import { FILTER_ICONS, groupLabel } from './liveDisplay';
 import { drawnLines, drawnStops, touchedLine, type LiveFilter } from './liveMap';
 import { LiveSketch } from './LiveSketch';
 import { LiveStatus } from './LiveStatus';
@@ -143,9 +143,9 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
   // --- Mots ---------------------------------------------------------------------
   const status = plan ? tn('linePlan.status', plan.lines.length) : t(offline ? 'linePlan.offline' : failing ? 'linePlan.silent' : 'linePlan.loading');
   const tiles = useMemo<CategoryTileOption<LiveFilter>[]>(() => {
-    const kinds = plan ? kindsOf(plan) : [];
     // Un seul genre de transport : rien à trier.
-    return kinds.length < 2 ? [] : (['all', ...kinds] as const).map((value) => ({ value, label: t(`live.filters.${value}`), icon: FILTER_ICONS[value], testID: `live-filter-${value}` }));
+    if (!plan || kindsOf(plan).length < 2) return [];
+    return (['all', ...kindsOf(plan)] as const).map((value) => ({ value, label: value === 'all' ? t('live.filters.all') : groupLabel(plan, value), icon: FILTER_ICONS[value], testID: `live-filter-${value}` }));
   }, [plan]);
   const near = useMemo(
     () => (plan && base ? { place: t(here ? 'live.nearMe' : 'live.nearLodging'), stops: placesNear(plan, lonLat(base), NEAR_STOPS.count, NEAR_STOPS.metres) } : null),

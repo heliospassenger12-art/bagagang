@@ -10,7 +10,7 @@ export const live = {
   help: 'Chaque véhicule est à sa dernière position connue, donnée par {brand}. Elle a en général moins d’une minute.',
   helpUndated: 'Chaque véhicule est à sa dernière position donnée par {brand}, qui n’en dit pas l’heure. « En direct » veut dire qu’il vient de bouger.',
   helpTouch: 'Touchez un véhicule pour le suivre, puis votre arrêt sur sa ligne : on compte les arrêts pour vous. Touchez un arrêt pour ses prochains départs.',
-  helpPrivate: 'Votre position et votre logement restent sur votre téléphone.',
+  helpPrivate: 'Votre position et votre logement restent sur votre téléphone. Les serveurs de cartes voient seulement le quartier affiché.',
   helpSource: 'Positions, lignes et horaires : {credit} (Licence Ouverte). Plan des lignes du {date}.',
 
   connecting: 'Connexion au réseau…',

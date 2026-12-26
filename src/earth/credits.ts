@@ -1,4 +1,5 @@
 /** D'où viennent les cartes : toujours écrit en bas, le détail quand on touche. */
+import { CREDIT_LINKS } from './creditLinks';
 import { chipColors, make } from './dom';
 import type { EarthOptions } from './protocol';
 
@@ -6,9 +7,9 @@ const LINK = (url: string, name: string) => `<a href="${url}" target="_blank" re
 
 /** Textes écrits en dur : ce sont les mentions demandées par chaque source, mot pour mot. */
 function credits(photo: boolean): { short: string; full: string } {
-  const osm = LINK('https://www.openstreetmap.org/copyright', '© OpenStreetMap');
-  const common = [LINK('https://openfreemap.org', 'OpenFreeMap'), LINK('https://www.openmaptiles.org/', '© OpenMapTiles'), `Data from ${osm}`, LINK('https://mapterhorn.com/attribution', '© Mapterhorn'), `${LINK('https://geoservices.ign.fr', '© IGN')} (Licence Ouverte)`, 'NASA Blue Marble · Black Marble', 'Natural Earth'];
-  if (photo) common.push(`${LINK('https://cloudless.eox.at', 'EOxCloudless')} by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) CC BY 4.0`);
+  const osm = LINK(CREDIT_LINKS.streets, '© OpenStreetMap');
+  const common = [LINK(CREDIT_LINKS.tiles, 'OpenFreeMap'), LINK(CREDIT_LINKS.schema, '© OpenMapTiles'), `Data from ${osm}`, LINK(CREDIT_LINKS.heights, '© Mapterhorn'), `${LINK(CREDIT_LINKS.france, '© IGN')} (Licence Ouverte)`, 'NASA Blue Marble · Black Marble', 'Natural Earth'];
+  if (photo) common.push(`${LINK(CREDIT_LINKS.photos, 'EOxCloudless')} by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016) CC BY 4.0`);
   return { short: photo ? '© OpenStreetMap · IGN · EOX · NASA' : '© OpenStreetMap · OpenFreeMap · IGN', full: common.join(' · ') };
 }
 
