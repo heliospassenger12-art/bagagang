@@ -72,3 +72,17 @@ export function chipColors(theme: EarthTheme): { ink: string; paper: string } {
   const c = earthColors[theme];
   return { ink: c.label, paper: c.labelHalo };
 }
+
+/**
+ * Prévient après `seconds` secondes REGARDÉES : téléphone verrouillé ou page cachée, rien n'arrive et ce n'est pas une
+ * panne. Rend de quoi ne plus attendre.
+ */
+export function afterSeconds(seconds: number, then: () => void): () => void {
+  let left = seconds;
+  const timer = window.setInterval(() => {
+    if (document.hidden || --left > 0) return;
+    clearInterval(timer);
+    then();
+  }, 1000);
+  return () => clearInterval(timer);
+}

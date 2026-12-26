@@ -1,6 +1,6 @@
 import { readPlan } from '@/domain/liveTransit';
 
-import { ageNote, endsLabel, groupLabel, kindsLabel, lineTitle, thenLabel, timeLabel } from './liveDisplay';
+import { ageNote, endsLabel, groupLabel, kindsLabel, lineGroups, lineTitle, thenLabel, timeLabel } from './liveDisplay';
 
 const line = (over: object) => ({ id: 'x', name: '', title: '', kind: 'metro', color: null, text: null, ways: [{ dir: 0, to: '', shape: '??_ibE_ibE', stops: [0, 1] }], ...over });
 const plan = readPlan({
@@ -24,8 +24,10 @@ describe('mots du plan des lignes', () => {
     expect(plan.lines.map((one) => endsLabel(plan, one.ways[0]))).toEqual(['Perrache ↔ Vaulx-en-Velin', 'Perrache ↔ Vaulx-en-Velin', 'Perrache ↔ Vaulx-en-Velin', '', 'Boucle · Perrache']);
   });
 
+  const trains = (...lines: object[]) => readPlan({ version: 1, network: 'essai', source: '© OpenStreetMap contributors', date: '2026-12-26', stops: [['A', 0, 0, []], ['B', 0, 9, []]], lines: lines.map((one, i) => line({ id: String(i), kind: 'train', ...one })) });
+  const rer = trains({ name: 'A', title: 'RER A' }, { name: 'B', title: 'RER B' });
+
   it('dit « RER » à Paris, « Trains » là où chaque ligne a son nom', () => {
-    const rer = { ...plan, lines: readPlan({ version: 1, network: 'essai', source: '© OpenStreetMap contributors', date: '2026-12-26', stops: [['A', 0, 0, []], ['B', 0, 9, []]], lines: [line({ id: 'a', name: 'A', title: 'RER A', kind: 'train' }), line({ id: 'b', name: 'B', title: 'RER B', kind: 'train' })] }).lines };
     expect(rer.lines.map((one) => lineTitle(rer, one))).toEqual(['RER A', 'RER B']);
     expect(groupLabel(rer, 'train')).toBe('RER');
     const mixed = { ...rer, lines: [rer.lines[0], { ...rer.lines[1], name: 'S1', title: '' }] };
@@ -34,10 +36,17 @@ describe('mots du plan des lignes', () => {
     expect(groupLabel(plan, 'tram')).toBe('Trams');
   });
 
+  it('range les trains sous le mot du coin', () => {
+    const paris = trains({ kind: 'tram', name: 'T1' }, { name: 'A', title: 'RER A' }, { name: 'H', title: 'Transilien H' }, { name: 'B', title: 'RER B' }, { name: 'Elizabeth', title: 'Elizabeth line' });
+    expect(lineGroups(paris).map(({ label, lines }) => [label, lines.map(({ name }) => name).join(' ')])).toEqual([['Trams', 'T1'], ['RER', 'A B'], ['Transilien', 'H'], ['Trains', 'Elizabeth']]);
+  });
+
   it('énumère les genres en une phrase', () => {
-    expect(kindsLabel([])).toBe('');
-    expect(kindsLabel(['tram'])).toBe('Tram');
-    expect(kindsLabel(['metro', 'tram', 'funicular'])).toBe('Métro, tram et funiculaire');
+    expect(kindsLabel(trains())).toBe('');
+    expect(kindsLabel(trains({ kind: 'tram', name: '1' }, { kind: 'bus', name: '2' }))).toBe('Tram');
+    expect(kindsLabel(plan)).toBe('Métro, tram et funiculaire');
+    expect(kindsLabel(trains({ kind: 'metro', name: '1' }, { name: 'A', title: 'RER A' }))).toBe('Métro et RER');
+    expect(kindsLabel(trains({ name: 'S1' }))).toBe('Train');
   });
 });
 

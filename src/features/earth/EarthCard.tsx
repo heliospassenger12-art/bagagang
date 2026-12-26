@@ -9,7 +9,7 @@ import { earthColors } from '@/ui/earthColors';
 
 import { EarthMap } from './EarthMap';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
-import { cornerTaken, EUROPE } from './frames';
+import { cornerTaken, EUROPE, holdFrame } from './frames';
 import { MapBoundary } from './MapBoundary';
 import { MapButtons, type MapButton } from './MapButtons';
 
@@ -23,6 +23,11 @@ export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' 
   height: number;
   /** Où ouvrir la carte sans `frame` (par défaut : l'Europe). */
   initial?: EarthCamera;
+  /**
+   * Ce que montre la carte, en un mot (« autour de Lyon, musées »). Tant qu'il ne change pas, une `frame` plus complète ne
+   * reprend pas la carte à quelqu'un qui l'a déjà bougée.
+   */
+  about?: string;
   /** Dans une page qui défile : un doigt fait défiler, deux doigts bougent la carte. */
   shared?: boolean;
   /** Bas de page : la carte ne se charge que si l'on descend jusqu'à elle. */
@@ -43,7 +48,7 @@ export interface EarthCardProps extends Omit<EarthMapProps, 'style' | 'padding' 
  */
 export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function EarthCard(
   {
-    height, initial = EUROPE, frame, shared = false, lazy = false, expandable = true, zoomButtons = false, card, cardWhen = 'always', accessibilityLabel,
+    height, initial = EUROPE, frame: asked, about, shared = false, lazy = false, expandable = true, zoomButtons = false, card, cardWhen = 'always', accessibilityLabel,
     interactive = true, onCamera, onFallback, onHold, fallback, testID, ...map
   },
   ref,
@@ -58,7 +63,15 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
   const [cardHeight, setCardHeight] = useState(0);
   /** L'endroit où la personne a mené la carte : gardé en passant du petit au grand. */
   const [spot, setSpot] = useState<EarthCamera | null>(null);
-  const moved = useRef(false);
+  /** Vrai si la carte n'est plus sur le dernier cadrage demandé. */
+  const [moved, setMoved] = useState(false);
+  const [held, setHeld] = useState({ frame: asked, asked, about });
+  const next = holdFrame(held, asked, about, moved);
+  if (next !== held) {
+    setHeld(next);
+    if (next.frame !== held.frame) setMoved(false);
+  }
+  const { frame } = next;
   const holder = useRef<ComponentRef<typeof View>>(null);
   const [near, setNear] = useState(!lazy);
   useEffect(() => {
@@ -75,11 +88,11 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
     ref,
     () => ({
       fly: (camera, how) => {
-        moved.current = true;
+        setMoved(true);
         inner.current?.fly(camera, how);
       },
       fit: (points, ms) => {
-        moved.current = false;
+        setMoved(false);
         inner.current?.fit(points, ms);
       },
       zoomBy: (factor) => inner.current?.zoomBy(factor),
@@ -94,13 +107,12 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
   useEffect(() => {
     if (framed.current === frame) return;
     framed.current = frame;
-    moved.current = false;
     if (frame) inner.current?.fit(frame, 800);
   }, [frame]);
 
-  const resize = (next: boolean) => {
-    setSpot(moved.current ? (inner.current?.camera() ?? null) : null);
-    setWide(next);
+  const resize = (large: boolean) => {
+    setSpot(moved ? (inner.current?.camera() ?? null) : null);
+    setWide(large);
   };
 
   const showsCard = !!card && !failed && (wide || cardWhen === 'always');
@@ -108,9 +120,13 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
   // Un repère tout en haut à droite se cacherait sous le bouton : la carte se décale.
   const aside = expandable && frame && map.pins && cornerTaken(frame, map.pins, height) ? 40 : 0;
   const padding: EarthPadding = wide ? { top: insets.top + 52, right: 0, bottom: bottom + insets.bottom, left: 0 } : { top: 0, right: aside, bottom, left: 0 };
+  const zoom = (factor: number) => {
+    setMoved(true);
+    inner.current?.zoomBy(factor);
+  };
   const zooms: MapButton[] = [
-    { icon: 'add', label: t('earth.zoomIn'), onPress: () => inner.current?.zoomBy(2), testID: testID && `${testID}-zoom-in` },
-    { icon: 'remove', label: t('earth.zoomOut'), onPress: () => inner.current?.zoomBy(0.5), testID: testID && `${testID}-zoom-out` },
+    { icon: 'add', label: t('earth.zoomIn'), onPress: () => zoom(2), testID: testID && `${testID}-zoom-in` },
+    { icon: 'remove', label: t('earth.zoomOut'), onPress: () => zoom(0.5), testID: testID && `${testID}-zoom-out` },
   ];
 
   const content = (
@@ -125,7 +141,7 @@ export const EarthCard = forwardRef<EarthMapHandle, EarthCardProps>(function Ear
           gestures={shared && !wide ? 'shared' : 'full'}
           padding={padding}
           onCamera={(camera, news) => {
-            if (news.byUser) moved.current = true;
+            if (news.byUser) setMoved(true);
             onCamera?.(camera, news);
           }}
           onHold={

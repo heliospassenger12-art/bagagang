@@ -9,6 +9,7 @@ import { loadEarthPage } from '@/services/earthPage';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
+import { followAfter } from './followAfter';
 import { readPageNews } from './pageNews';
 import { useEarthLife } from './useEarthLife';
 
@@ -25,6 +26,10 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   const alive = useRef(false);
   const camera = useRef<Required<EarthCamera> | null>(null);
   const waiting = useRef<EarthCommand[]>([]);
+  /** Le véhicule suivi, à reprendre si la carte est rouverte. */
+  const follow = useRef<EarthCommand | null>(null);
+  /** Une page fermée par l'iPhone ne se recharge pas (elle vient de l'app, pas d'une adresse) : on en ouvre une neuve. */
+  const [turn, setTurn] = useState(0);
   const settings = useEarthSettings(props);
   const latest = useRef({ props, settings });
   useEffect(() => {
@@ -34,6 +39,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   const order = useCallback((value: object) => web.current?.injectJavaScript(`window.earthPage&&window.earthPage(${JSON.stringify(value)});true;`), []);
   const send = useCallback(
     (command: EarthCommand) => {
+      follow.current = followAfter(follow.current, command);
       if (alive.current) order({ send: command });
       else if (command.type === 'fly' || command.type === 'fit') waiting.current = [command];
     },
@@ -89,9 +95,13 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
         waiting.current = [];
         return;
       }
-      if (news.type === 'camera') camera.current = news.camera;
+      if (news.type === 'camera') {
+        camera.current = news.camera;
+        if (news.byUser) follow.current = null;
+      }
       if (news.type === 'ready') {
         onReady();
+        if (follow.current) send(follow.current);
         const next = pictureOrder(latest.current.props);
         if (next) send(next);
       } else if (news.type === 'snapshot' && news.key === STILL) onPicture(news.data);
@@ -109,12 +119,19 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   }, [initial, frame]);
   useEffect(() => onFallback?.(unavailable), [unavailable, onFallback]);
 
+  // Le téléphone a fermé la page pour reprendre de la mémoire : on la rouvre au même endroit.
+  const reopen = () => {
+    alive.current = false;
+    setTurn((n) => n + 1);
+  };
+
   if (unavailable) return <View style={style}>{fallback}</View>;
   return (
     <View style={[styles.box, style]} testID={testID} aria-busy={!ready}>
       {ready && !still ? null : <EarthPoster kind={poster} theme={settings.theme ?? 'day'} padding={settings.padding} still={still} />}
       {awake && page !== null ? (
         <WebView<object>
+          key={turn}
           ref={web}
           source={{ html: page, baseUrl: FOLDER }}
           style={[StyleSheet.absoluteFill, styles.clear]}
@@ -126,11 +143,8 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
           allowsLinkPreview={false}
           setSupportMultipleWindows={false}
           onError={() => onBroken('script')}
-          // L'iPhone a fermé la page pour reprendre de la mémoire : on la rouvre au même endroit.
-          onContentProcessDidTerminate={() => {
-            alive.current = false;
-            web.current?.reload();
-          }}
+          onContentProcessDidTerminate={reopen}
+          onRenderProcessGone={reopen}
           // Rien d'autre ne s'ouvre ici. Un lien des crédits, et lui seul, s'ouvre dans Safari.
           onShouldStartLoadWithRequest={({ url }) => {
             if (isCreditLink(url)) Linking.openURL(url).catch(() => undefined);

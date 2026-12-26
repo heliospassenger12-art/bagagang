@@ -2,9 +2,9 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 
 import type { LiveNetwork } from '@/data/transport/liveNetworks';
-import { formatDayLong } from '@/domain/dates';
+import { formatDayLong, todayISO } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
-import { ageOf, destinationOf, freshnessOf, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
+import { ageOf, destinationOf, freshnessOf, isPlanOver, kindsOf, linesHere, lookOf, placesNear, progressOf, samePlace, type LiveLine, type LonLat } from '@/domain/liveTransit';
 import type { EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle, EarthMapProps } from '@/features/earth/earthMapTypes';
@@ -17,7 +17,7 @@ import { IdleCard } from './IdleCard';
 import { LineCard } from './LineCard';
 import { LinesSheet } from './LinesSheet';
 import { ageNote, FILTER_ICONS } from './liveDisplay';
-import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, vehicleOfTrip, type Departure, type LiveFilter, type LiveFocus } from './liveMap';
+import { cellOf, departures, drawnLines, drawnStops, earthVehicle, linePoints, lineTraffic, nearestVehicle, shownVehicles, vehicleOfTrip, type Departure, type LiveFilter, type LiveFocus } from './liveMap';
 import { LiveSketch } from './LiveSketch';
 import { LiveStatus } from './LiveStatus';
 import { StopCard } from './StopCard';
@@ -27,8 +27,8 @@ import { useTransitStage } from './useTransitStage';
 import { VehicleCard } from './VehicleCard';
 
 const TICK_MS = 15_000;
-/** Un relevé plus vieux que ça se dit à l'écran. */
-const OLD_SECONDS = 75;
+/** Un relevé plus vieux que ça se dit à l'écran (à Brest, un relevé normal attend jusqu'à une minute et quart). */
+const OLD_SECONDS = 110;
 const CITY = { zoom: 15.3, pitch: 58 };
 const RIDE = { zoom: 16.3, pitch: 60 };
 const NEAR_STOPS = { count: 6, metres: 900 };
@@ -48,9 +48,10 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   const stage = useTransitStage(network);
   const { night, flat, padding, here } = stage;
 
-  const { watching, offline } = useWatching();
+  const { watching, looking, offline } = useWatching();
   const { plan, fleet, gone, feedAt, receivedAt, failing } = useLiveTransit(network, watching);
-  const now = useNow(TICK_MS, watching);
+  // Sans réseau aussi, l'heure tourne : ce qu'on montre vieillit.
+  const now = useNow(TICK_MS, looking);
 
   const [filter, setFilter] = useState<LiveFilter>('all');
   // Du plus général au plus précis : la fiche montrée est la dernière remplie.
@@ -169,12 +170,12 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   };
 
   const pickLine = (picked: LiveLine) => {
+    if (!plan) return;
     leave();
     setLinesOpen(false);
     setStopIndex(null);
     setLineId(picked.id);
-    const points = picked.ways.slice(0, 4).flatMap((way) => way.stops.map((index): [number, number] => [plan!.stops[index].lon, plan!.stops[index].lat]));
-    map.current?.fit({ points, maxZoom: 14.8, pitch: 34 }, 1300);
+    map.current?.fit({ points: linePoints(plan, picked, 4), maxZoom: 14.8, pitch: 34 }, 1300);
   };
   const pickFilter = (next: LiveFilter) => {
     setFilter(next);
@@ -213,10 +214,10 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   }, []);
 
   // --- Mots -------------------------------------------------------------------
-  const live = !offline && feedAt !== null && !failing && waited < OLD_SECONDS;
+  const live = !offline && receivedAt !== null && !failing && waited < OLD_SECONDS;
   let status = t('live.connecting');
-  if (feedAt === null) status = offline ? t('live.offline') : failing ? t('live.silent') : status;
-  else if (!live) status = t('live.since', { time: waited < 90 ? `${Math.round(waited / 15) * 15} s` : t('live.minutes', { count: Math.round(waited / 60) }) });
+  if (receivedAt === null) status = offline ? t('live.offline') : failing ? t('live.silent') : status;
+  else if (!live) status = t('live.since', { time: waited < 90 ? `${Math.max(15, Math.round(waited / 15) * 15)} s` : t('live.minutes', { count: Math.round(waited / 60) }) });
   // Le réseau n'est nommé que quand il parle : sinon, toute la place va à ce qui ne va pas.
   else status = t('live.network', { status: onRoad.length > 0 ? tn('live.running', onRoad.length) : t('live.nothing'), brand: network.brand });
 
@@ -230,6 +231,8 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     () => (['all', ...(plan ? kindsOf(plan) : [])] as const).map((value) => ({ value, label: t(`live.filters.${value}`), icon: FILTER_ICONS[value], testID: `live-filter-${value}` })),
     [plan],
   );
+  // Le plan est rangé avec l'app : passé son dernier jour, des lignes ont pu changer de numéro ou de rue.
+  const notice = plan && isPlanOver(plan, todayISO(new Date(now), network.timezone)) ? t('live.oldPlan', { date: formatDayLong(plan.until!) }) : null;
   const info = useMemo(
     () => ({
       title: t('live.cityTitle', { city: network.city }),
@@ -244,7 +247,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   );
 
   // --- Fiches -----------------------------------------------------------------
-  let card = <IdleCard place={t(here ? 'live.nearMe' : lodging ? 'live.nearLodging' : 'live.nearHere')} near={nearby} ride={closest} info={info} onStop={showStop} onRide={ride} />;
+  let card = <IdleCard place={t(here ? 'live.nearMe' : lodging ? 'live.nearLodging' : 'live.nearHere')} near={nearby} ride={closest} notice={notice} info={info} onStop={showStop} onRide={ride} />;
   let shown = 'idle';
   if (plan && vehicle) {
     shown = `vehicle-${vehicle.id}`;
@@ -338,7 +341,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
           />
         </MapBoundary>
       }>
-      {plan ? <LinesSheet visible={linesOpen} plan={plan} fleet={fleet} onPick={pickLine} onClose={() => setLinesOpen(false)} /> : null}
+      {plan ? <LinesSheet visible={linesOpen} plan={plan} vehicles={onRoad} onPick={pickLine} onClose={() => setLinesOpen(false)} /> : null}
     </TransitFrame>
   );
 }

@@ -14,13 +14,15 @@ interface IdleCardProps {
   near: readonly { stop: LiveStop; metres: number }[];
   /** Le véhicule le plus proche : on peut toujours en voir un rouler, même loin de l'écran. */
   ride: { id: string; line: LineLook; to: string | null; metres: number } | null;
+  /** Ce qu'il faut savoir avant de s'y fier : un plan périmé. */
+  notice: string | null;
   info: { title: string; lines: readonly string[] };
   onStop: (index: number) => void;
   onRide: (vehicleId: string) => void;
 }
 
 /** Rien n'est choisi : quoi toucher, le véhicule et les arrêts les plus proches. */
-export function IdleCard({ place, near, ride, info, onStop, onRide }: IdleCardProps) {
+export function IdleCard({ place, near, ride, notice, info, onStop, onRide }: IdleCardProps) {
   const { colors, radius, spacing } = useTheme();
   const chip = [styles.chip, { gap: spacing.xs, borderRadius: radius.pill, backgroundColor: colors.surfaceAlt, paddingHorizontal: spacing.md }];
   return (
@@ -35,6 +37,14 @@ export function IdleCard({ place, near, ride, info, onStop, onRide }: IdleCardPr
           <InfoButton title={info.title} lines={info.lines} testID="live-info" />
         </>
       }>
+      {notice ? (
+        <View style={[styles.notice, { gap: spacing.xs }]} testID="live-old-plan">
+          <Icon name="alert-circle-outline" size={16} tone="warning" />
+          <Text variant="footnote" tone="secondary" style={styles.flex}>
+            {notice}
+          </Text>
+        </View>
+      ) : null}
       {near.length > 0 || ride ? (
         <View style={{ gap: spacing.xs }}>
           <Text variant="caption" tone="secondary" weight="semibold" accessibilityRole="header">
@@ -88,6 +98,7 @@ export function IdleCard({ place, near, ride, info, onStop, onRide }: IdleCardPr
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   still: { flexGrow: 0 },
+  notice: { flexDirection: 'row', alignItems: 'center' },
   chip: { flexDirection: 'row', alignItems: 'center', height: 44 },
   to: { maxWidth: 150 },
 });

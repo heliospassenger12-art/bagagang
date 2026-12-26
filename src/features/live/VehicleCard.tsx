@@ -84,7 +84,7 @@ export function VehicleCard({ plan, vehicle, age, present, mine, time, timezone,
         </>
       }>
       {ahead ? (
-        <VehicleStrip key={vehicle.id} line={line} progress={ahead} place={placeBetweenStops(ahead, vehicle.along)} ms={vehicle.ms} mine={mine?.index ?? null} onStop={onStop} />
+        <VehicleStrip key={`${vehicle.id} ${ahead.way.id}`} line={line} progress={ahead} place={placeBetweenStops(ahead, vehicle.along)} ms={vehicle.ms} mine={mine?.index ?? null} onStop={onStop} />
       ) : null}
       <View style={[styles.row, { gap: spacing.sm }]}>
         <View style={styles.flex}>

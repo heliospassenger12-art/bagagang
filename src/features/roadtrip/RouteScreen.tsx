@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { catalogCityFor } from '@/data/catalog';
@@ -23,6 +23,7 @@ import { openMapLink } from '@/services/places';
 import { Button, Chip, globeColors, Icon, InfoButton, PressableScale, Screen, ScreenHeader, Text, useTheme } from '@/ui';
 
 import { placedPoints, useRoutePoints } from './routePoints';
+import { usePickedStop } from './usePickedStop';
 
 const EUROPE: GlobeCamera = { lon: 12, lat: 46, zoom: 2.2 };
 
@@ -59,7 +60,7 @@ function RouteContent({ ctx }: { ctx: TripContext }) {
   const map = useRef<EarthMapHandle>(null);
   /** L'ancien globe dessiné, quand la Terre en 3D ne peut pas s'afficher. */
   const drawn = useRef<GlobeViewHandle>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = usePickedStop(trip.destination);
 
   const stops = useMemo(() => parseRoute(trip.destination), [trip.destination]);
   const dated = useMemo(() => datedStops(stops, trip.startDate), [stops, trip.startDate]);

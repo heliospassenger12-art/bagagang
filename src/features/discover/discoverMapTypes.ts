@@ -8,6 +8,8 @@ export interface DiscoverMapProps {
   radiusKm: number;
   /** Lieux dans l'ordre de la liste. */
   places: readonly RankedPlace[];
+  /** Ce que l'on cherche (thème, enseigne) : tant qu'il ne change pas, une carte déjà bougée reste où elle est. */
+  about: string;
   height: number;
   onOpen: (placeId: string) => void;
   /** Vrai : la carte ne peut pas s'afficher, le plan simplifié et ses numéros la remplacent. */

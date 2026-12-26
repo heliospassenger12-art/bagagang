@@ -151,5 +151,6 @@ Règles dans `CLAUDE.md`, section « Sécurité ». L'essentiel :
 - nouvelle table : droits explicites, RLS, règles `_members_only` / `_keep_trip`, limite de taille ;
 - nouvelle fonction SQL : fermée par défaut, `grant execute` explicite ;
 - nouveau champ JSON ou fichier synchronisé : l'ajouter à `sanitizeRemoteRow` ;
-- nouvel hôte réseau : l'ajouter à `scripts/web-security.mjs` (et à `scripts/earth/page.html` pour la carte) ;
+- nouvel hôte réseau : l'ajouter à `scripts/web-security.mjs` (et à `scripts/earth/page.html` pour la carte) ; s'il donne des IMAGES
+  (photos du ciel), aussi à `img-src` dans les deux : MapLibre les charge comme des images, `connect-src` ne suffit pas (un test le vérifie) ;
 - après tout changement de `supabase/schema.sql` : rejouer `supabase/tests/securite/`.

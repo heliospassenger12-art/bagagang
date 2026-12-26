@@ -1,5 +1,6 @@
 import { useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 
 import { useIsOffline } from '@/services/network';
 
@@ -11,7 +12,8 @@ const PICTURE_MS = 500;
 /**
  * Vie d'une carte : ouverte seulement quand son écran est affiché. Une carte 3D prend beaucoup de
  * mémoire ; en quittant l'écran, on garde sa dernière image et on la ferme, puis on la rouvre au
- * même endroit. Une panne de réseau n'est pas définitive : on réessaie quand il revient.
+ * même endroit. Une panne de réseau n'est pas définitive : on réessaie quand il revient, et chaque fois que la personne
+ * revient à l'écran ou dans l'app.
  */
 export function useEarthLife(askPicture: () => void) {
   const focused = useIsFocused();
@@ -43,10 +45,24 @@ export function useEarthLife(askPicture: () => void) {
     };
   }, [focused]);
 
+  const retry = useCallback(() => setBroken((now) => (now === 'network' ? 'no' : now)), []);
+  useEffect(() => (offline ? retry : undefined), [offline, retry]);
+  const cut = useRef(offline);
   useEffect(() => {
-    if (!offline) return undefined;
-    return () => setBroken((now) => (now === 'network' ? 'no' : now));
-  }, [offline]);
+    cut.current = offline;
+  });
+  useEffect(() => {
+    if (focused) return undefined;
+    return () => {
+      if (!cut.current) retry();
+    };
+  }, [focused, retry]);
+  useEffect(() => {
+    const listener = AppState.addEventListener('change', (state) => {
+      if (state === 'active' && !cut.current) retry();
+    });
+    return () => listener.remove();
+  }, [retry]);
 
   const onPicture = useCallback((data: string | null) => setStill(data), []);
   const onReady = useCallback(() => setReady(true), []);

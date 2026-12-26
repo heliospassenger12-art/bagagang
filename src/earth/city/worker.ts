@@ -32,6 +32,8 @@ export interface CityReply {
 }
 
 const IGN = 'https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf';
+/** Au-delà, la tuile est perdue : celle de l'IGN laisse sa place au dessin d'OpenStreetMap, l'autre sera redemandée. */
+const TILE_MS = 20000;
 const running = new Map<string, AbortController>();
 /** Dernières tuiles lues : quatre morceaux de ville partagent la même tuile OpenFreeMap. */
 const recent = new Map<string, Promise<VectorTile | null>>();
@@ -47,7 +49,7 @@ function load(template: string, tile: TileRef): Promise<VectorTile | null> {
     return known;
   }
   const reading = (async () => {
-    const answer = await fetch(url);
+    const answer = await fetch(url, { signal: AbortSignal.timeout?.(TILE_MS) });
     if (answer.status === 404 || answer.status === 204) return null;
     if (!answer.ok) throw new Error(`tuile ${answer.status}`);
     const bytes = await answer.arrayBuffer();

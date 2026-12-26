@@ -1,32 +1,32 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { kindsOf, type LiveFleet, type LiveLine, type LivePlan } from '@/domain/liveTransit';
+import type { LiveLine, LivePlan, LiveVehicle } from '@/domain/liveTransit';
 import { t, tn } from '@/i18n';
 import { Icon, PressableScale, Sheet, Text, useTheme } from '@/ui';
 
 import { LineBadge } from './LineBadge';
-import { groupLabel, lineTitle } from './liveDisplay';
+import { lineGroups, lineTitle } from './liveDisplay';
 
 interface LinesSheetProps {
   visible: boolean;
   plan: LivePlan;
-  /** Ce qui roule en ce moment. Absent : ville sans direct, toutes les lignes se valent. */
-  fleet?: LiveFleet;
+  /** Les véhicules en route, ceux que la carte montre. Absent : ville sans direct, toutes les lignes se valent. */
+  vehicles?: readonly LiveVehicle[];
   onPick: (line: LiveLine) => void;
   onClose: () => void;
 }
 
 /** Les lignes du réseau. En direct : d'abord celles où quelque chose roule ; les autres se déplient. */
-export function LinesSheet({ visible, plan, fleet, onPick, onClose }: LinesSheetProps) {
+export function LinesSheet({ visible, plan, vehicles, onPick, onClose }: LinesSheetProps) {
   const { colors, radius, spacing } = useTheme();
   const [open, setOpen] = useState(false);
   const running = useMemo(() => {
-    if (!fleet) return null;
+    if (!vehicles) return null;
     const out = new Map<LiveLine, number>();
-    for (const { line } of fleet.values()) if (line) out.set(line, (out.get(line) ?? 0) + 1);
+    for (const { line } of vehicles) if (line) out.set(line, (out.get(line) ?? 0) + 1);
     return out;
-  }, [fleet]);
+  }, [vehicles]);
   const idle = running ? plan.lines.filter((line) => !running.has(line)) : [];
   const all = open || running?.size === 0;
 
@@ -56,15 +56,15 @@ export function LinesSheet({ visible, plan, fleet, onPick, onClose }: LinesSheet
   return (
     <Sheet visible={visible} onClose={onClose} title={t('live.linesTitle')} scroll testID="live-lines">
       <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
-        {kindsOf(plan).map((kind) => {
-          const lines = plan.lines.filter((line) => line.kind === kind && (!running || running.has(line)));
-          if (lines.length === 0) return null;
+        {lineGroups(plan).map(({ label, lines }) => {
+          const shown = running ? lines.filter((line) => running.has(line)) : lines;
+          if (shown.length === 0) return null;
           return (
-            <View key={kind} style={{ gap: spacing.sm }}>
+            <View key={label} style={{ gap: spacing.sm }}>
               <Text variant="headline" accessibilityRole="header">
-                {groupLabel(plan, kind)}
+                {label}
               </Text>
-              {badges(lines)}
+              {badges(shown)}
             </View>
           );
         })}

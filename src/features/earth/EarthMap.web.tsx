@@ -7,6 +7,7 @@ import type { EarthCamera, EarthCommand, EarthEvent } from '@/earth/protocol';
 import type { EarthMapHandle, EarthMapProps } from './earthMapTypes';
 import { EarthPoster } from './EarthPoster';
 import { passEvent, pictureOrder, STILL, useEarthSettings, useSettingsSync } from './earthSettings';
+import { followAfter } from './followAfter';
 import { EARTH_VERSION, earthFolder, earthWorks, loadEarth } from './loadEarth';
 import { useEarthLife } from './useEarthLife';
 
@@ -18,6 +19,8 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   const camera = useRef<Required<EarthCamera> | null>(null);
   /** Ordres donnés avant que la carte soit ouverte. */
   const waiting = useRef<EarthCommand[]>([]);
+  /** Le véhicule suivi, à reprendre si la carte est rouverte. */
+  const follow = useRef<EarthCommand | null>(null);
   const settings = useEarthSettings(props);
   const latest = useRef({ props, settings });
   useEffect(() => {
@@ -25,6 +28,7 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
   });
 
   const send = useCallback((command: EarthCommand) => {
+    follow.current = followAfter(follow.current, command);
     if (earth.current) earth.current.send(command);
     else if (command.type === 'fly' || command.type === 'fit') waiting.current = [command];
   }, []);
@@ -51,9 +55,13 @@ export const EarthMap = forwardRef<EarthMapHandle, EarthMapProps>(function Earth
     let watcher: ResizeObserver | null = null;
     const hear = (event: EarthEvent) => {
       if (gone) return;
-      if (event.type === 'camera') camera.current = event.camera;
+      if (event.type === 'camera') {
+        camera.current = event.camera;
+        if (event.byUser) follow.current = null;
+      }
       if (event.type === 'ready') {
         onReady();
+        if (follow.current) send(follow.current);
         const order = pictureOrder(latest.current.props);
         if (order) send(order);
       } else if (event.type === 'snapshot' && event.key === STILL) onPicture(event.data);

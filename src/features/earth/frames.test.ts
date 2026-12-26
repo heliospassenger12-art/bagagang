@@ -1,6 +1,6 @@
 import { regionForPoints } from '@/domain/itinerary';
 
-import { cornerTaken, frameOfPoints, frameOfRegion } from './frames';
+import { cornerTaken, frameOfPoints, frameOfRegion, holdFrame, type HeldFrame } from './frames';
 
 describe('cadrages des cartes de l’app', () => {
   it('aucun point : pas de cadrage', () => {
@@ -19,6 +19,21 @@ describe('cadrages des cartes de l’app', () => {
     const frame = frameOfRegion(regionForPoints([bordeaux, lisbon]))!;
     expect(frame.points[0]).toEqual([expect.closeTo(-9.14, 1), expect.closeTo(38.72, 1)]);
     expect(frame.points[1]).toEqual([expect.closeTo(-0.57, 1), expect.closeTo(44.84, 1)]);
+  });
+
+  it('une liste qui se complète ne reprend pas la carte à qui l’a bougée', () => {
+    const [first, more] = [{ points: [[2, 48]] }, { points: [[2, 48], [3, 49]] }] as const;
+    const held: HeldFrame = { frame: first, asked: first, about: 'Paris, musées' };
+    // La même demande : rien ne change.
+    expect(holdFrame(held, first, 'Paris, musées', false)).toBe(held);
+    // Pas touchée : elle suit la liste. Touchée : elle reste, et la suite ne la reprend pas non plus.
+    expect(holdFrame(held, more, 'Paris, musées', false).frame).toBe(more);
+    const kept = holdFrame(held, more, 'Paris, musées', true);
+    expect(kept.frame).toBe(first);
+    expect(holdFrame(kept, more, 'Paris, musées', true)).toBe(kept);
+    // On cherche autre chose, ou l'écran ne dit pas ce qu'il montre : la carte y va.
+    expect(holdFrame(held, more, 'Paris, plages', true).frame).toBe(more);
+    expect(holdFrame({ ...held, about: undefined }, more, undefined, true).frame).toBe(more);
   });
 
   it('sait si un point se cache sous le bouton en haut à droite', () => {

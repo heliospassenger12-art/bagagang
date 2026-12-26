@@ -78,6 +78,13 @@ export function drawnLines(plan: LivePlan, filter: LiveFilter, focus: LiveFocus 
   return [...around, ...draw(focus.line, focus.way ? [focus.way] : mainWays(focus.line), 6, true)];
 }
 
+/** De quoi cadrer une ligne : ses arrêts ; son tracé quand la source ne les donne pas. */
+export function linePoints(plan: LivePlan, line: LiveLine, most: number): LonLat[] {
+  const ways = mainWays(line).slice(0, most);
+  const stops = ways.flatMap((way) => way.stops.map((index): LonLat => [plan.stops[index].lon, plan.stops[index].lat]));
+  return stops.length > 1 ? stops : ways.flatMap((way) => tracksOf(way).flatMap(({ points }) => points));
+}
+
 /** Sur un écran, un doigt vise à peu près à cette distance (points). */
 const REACH = 18;
 /** Mètres par point d'écran, à ce zoom et cette latitude. */

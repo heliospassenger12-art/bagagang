@@ -28,6 +28,8 @@ export function DailyMap({ groups, start, onGo }: DailyMapProps) {
       shared
       height={260}
       frame={frame}
+      // Les adresses arrivent en plusieurs fois : une carte déjà bougée reste où elle est.
+      about={start ? `${start.point.longitude},${start.point.latitude}` : ''}
       pins={pins}
       clusterRadius={30}
       selectedId={selected ? selectedId : null}

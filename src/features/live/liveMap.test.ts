@@ -1,7 +1,7 @@
 import type { ReportedVehicle } from '@/domain/gtfsRealtime';
 import { advanceFleet, readPlan, type LiveFleet, type LonLat } from '@/domain/liveTransit';
 
-import { cellOf, departures, drawnLines, drawnStops, earthVehicle, lineTraffic, nearestVehicle, shownVehicles, touchedLine, vehicleOfTrip } from './liveMap';
+import { cellOf, departures, drawnLines, drawnStops, earthVehicle, linePoints, lineTraffic, nearestVehicle, shownVehicles, touchedLine, vehicleOfTrip } from './liveMap';
 
 /** Un degré de longitude à l'équateur : les distances du test se lisent en kilomètres. */
 const KM = 1 / 111.32;
@@ -102,6 +102,12 @@ describe('dessin des lignes et des arrêts', () => {
     expect(all[1].width).toBeLessThan(chosen[3].width!);
     // « En direct », les autres lignes s'effacent.
     expect(drawnLines(city, 'all', { line: city.lines[0], way: null }, false).map(({ id }) => id)).toEqual(['T1/0']);
+  });
+
+  it('cadre une ligne sur ses arrêts, ou sur son tracé quand on ne les connaît pas', () => {
+    const kms = (points: readonly LonLat[]) => points.map(([lon]) => Math.round(lon / KM));
+    expect(kms(linePoints(plan, bus, 4))).toEqual([1, 9]);
+    expect(kms(linePoints(city, city.lines[1], 4))).toEqual([5, 6, 8, 9]);
   });
 
   it('trouve la ligne sous le doigt, puis la suivante si l’on touche encore', () => {

@@ -1,5 +1,5 @@
 import { formatTime } from '@/domain/dates';
-import { LIVE_SECONDS, type LiveKind, type LiveLine, type LivePlan, type LiveWay } from '@/domain/liveTransit';
+import { kindsOf, LIVE_SECONDS, type LiveKind, type LiveLine, type LivePlan, type LiveWay } from '@/domain/liveTransit';
 import { t } from '@/i18n';
 import type { IconName } from '@/ui';
 
@@ -59,8 +59,25 @@ export function groupLabel(plan: LivePlan, kind: LiveKind): string {
   return (words.length === 1 && words[0]) || t(`live.filters.${kind}`);
 }
 
-/** « Métro, tram et funiculaire ». */
-export function kindsLabel(kinds: readonly LiveKind[]): string {
-  const names = kinds.map((kind, i) => (i ? t(`live.kind.${kind}`).toLowerCase() : t(`live.kind.${kind}`)));
+/** Les lignes sous leur titre : « Métros », « Trams »… et, pour les trains, le mot du coin (« RER », « Transilien »). */
+export function lineGroups(plan: LivePlan): { label: string; lines: LiveLine[] }[] {
+  return kindsOf(plan).flatMap((kind) => {
+    const groups = new Map<string, LiveLine[]>();
+    for (const line of plan.lines) {
+      if (line.kind !== kind) continue;
+      const word = localWord(line);
+      groups.set(word, [...(groups.get(word) ?? []), line]);
+    }
+    return [...groups].map(([word, lines]) => ({ label: word || t(`live.filters.${kind}`), lines }));
+  });
+}
+
+/** Les trois premiers genres d'une ville, sans les bus : « Métro, tram et funiculaire », « Métro, tram et RER ». */
+export function kindsLabel(plan: LivePlan): string {
+  const kinds = kindsOf(plan).filter((kind) => kind !== 'bus').slice(0, 3);
+  const names = kinds.map((kind, i) => {
+    const word = kind === 'train' ? plan.lines.map(localWord).find(Boolean) : '';
+    return word || (i ? t(`live.kind.${kind}`).toLowerCase() : t(`live.kind.${kind}`));
+  });
   return names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} ${t('linePlan.kindsAnd')} ${names[names.length - 1]}`;
 }

@@ -78,13 +78,13 @@ describe('positions et passages', () => {
     expect(await fetchStopBoards({ ...network, board: null }, readPlanOf(), ['1'])).toBeNull();
   });
 
-  it('demande huit quais au plus et garde ceux qui répondent', async () => {
+  it('demande dix quais au plus et garde ceux qui répondent', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     const board = { Siri: { ServiceDelivery: { ResponseTimestamp: '2026-12-26T00:34:20Z', StopMonitoringDelivery: [{ MonitoredStopVisit: [] }] } } };
     fetchMock.mockResolvedValueOnce(answer({}, false)).mockResolvedValue(answer(board));
     const boards = await fetchStopBoards(network, readPlanOf(), Array.from({ length: 12 }, (_, i) => `q${i}`));
-    expect(fetchMock).toHaveBeenCalledTimes(8);
-    expect(boards).toHaveLength(7);
+    expect(fetchMock).toHaveBeenCalledTimes(10);
+    expect(boards).toHaveLength(9);
     expect(fetchMock.mock.calls[0][0]).toBe(network.board!('q0'));
   });
 });
@@ -92,13 +92,20 @@ describe('positions et passages', () => {
 describe('un réseau dont tous les passages sont dans un seul fichier', () => {
   const heavy: LiveNetwork = { ...network, board: null, times: 'https://exemple.test/passages' };
   const running = (tripId: string) => ({ at: 1000, vehicles: [{ id: 'V', lat: 0, lon: 0, bearing: null, at: null, routeId: 'A', tripId, direction: null, stopId: null, status: 'moving' as const, label: null }] });
+  // Le fichier date de 1000 s : on le lit moins d'une minute après.
+  let clock: jest.SpyInstance;
+  beforeEach(() => {
+    clock = jest.spyOn(Date, 'now').mockReturnValue(1_050_000);
+  });
+  afterEach(() => clock.mockRestore());
 
   it('le même fichier sert à tous les arrêts et aux destinations : une seule demande', async () => {
     const { fetchStopBoards, fetchTripEnds, knownTripEnds } = service('https://exemple.test');
     fetchMock.mockResolvedValue(answer(TIMES));
-    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: 1_000_000, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', at: 2_000_000, live: false }] }]);
+    // `at: null` : l'âge du fichier ne doit pas passer pour une horloge déréglée.
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: null, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', at: 2_000_000, live: false }] }]);
     // Au bout de la ligne, plus de départ.
-    expect(await fetchStopBoards(heavy, readPlanOf(), ['9'])).toEqual([{ at: 1_000_000, calls: [] }]);
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['9'])).toEqual([{ at: null, calls: [] }]);
     expect(knownTripEnds(heavy)).toBeUndefined();
     const ends = await fetchTripEnds(heavy, readPlanOf(), running('t'));
     expect([...ends!]).toEqual([['t', { stop: 1, at: 3000 }]]);
@@ -107,15 +114,13 @@ describe('un réseau dont tous les passages sont dans un seul fichier', () => {
     expect(fetchMock).toHaveBeenCalledWith('https://exemple.test/passages', expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer' }));
   });
 
-  it('l’âge du fichier ne passe pas pour une horloge déréglée', async () => {
+  it('un fichier figé depuis longtemps ne donne plus d’horaires', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     fetchMock.mockResolvedValue(answer(TIMES));
-    const clock = jest.spyOn(Date, 'now');
-    clock.mockReturnValue(1_050_000);
-    expect((await fetchStopBoards(heavy, readPlanOf(), ['1']))![0].at).toBeNull();
-    clock.mockReturnValue(5_000_000);
-    expect((await fetchStopBoards(heavy, readPlanOf(), ['1']))![0].at).toBe(1_000_000);
-    clock.mockRestore();
+    clock.mockReturnValue(1_290_000);
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toHaveLength(1);
+    clock.mockReturnValue(1_310_000);
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toBeNull();
   });
 
   it('ne relit pas les destinations connues, ni sans cesse une course que le fichier ne cite pas', async () => {

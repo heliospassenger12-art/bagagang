@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
 import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
-import { advanceFleet, type LiveFleet, type LivePlan, type LiveVehicle } from '@/domain/liveTransit';
+import { NO_FEED, takeFeed, withTripEnds, type FeedState } from '@/domain/liveFeed';
+import type { LivePlan } from '@/domain/liveTransit';
 import { mergeBoards, type StopBoard, type StopCall } from '@/domain/stopTimes';
 import { fetchLiveVehicles, fetchStopBoards, fetchTripEnds, knownTripEnds, loadLivePlan } from '@/services/liveTransit';
 import { useIsOffline } from '@/services/network';
@@ -12,16 +13,17 @@ import { useIsOffline } from '@/services/network';
 const EVERY_MS = 15_000;
 /** Il ne répond pas : on espace les demandes. */
 const PATIENCE_MS = [15_000, 30_000, 60_000];
-/** Après une si longue absence, les véhicules se posent à leur place au lieu d'y courir. */
-const RESTART_MS = 90_000;
 /** À l'ouverture, on n'attend pas plus longtemps les courses du réseau. */
 const ENDS_WAIT_MS = 6_000;
 /** Passages d'un arrêt ; le fichier de tout un réseau, plus lourd, est relu moins souvent. */
 const BOARD_MS = 30_000;
 const TIMES_MS = 60_000;
 
-/** Vrai quand la personne regarde cet écran, l'app ouverte et du réseau : sinon, on ne demande rien. */
-export function useWatching(): { watching: boolean; offline: boolean } {
+/**
+ * `watching` : la personne regarde cet écran, l'app est ouverte et il y a du réseau ; sinon, on ne demande rien.
+ * `looking` : la même chose sans le réseau. Les positions continuent alors de vieillir à l'écran.
+ */
+export function useWatching(): { watching: boolean; looking: boolean; offline: boolean } {
   const focused = useIsFocused();
   const offline = useIsOffline();
   const [awake, setAwake] = useState(() => AppState.currentState !== 'background');
@@ -29,7 +31,8 @@ export function useWatching(): { watching: boolean; offline: boolean } {
     const listener = AppState.addEventListener('change', (state) => setAwake(state !== 'background'));
     return () => listener.remove();
   }, []);
-  return { watching: focused && awake && !offline, offline };
+  const looking = focused && awake;
+  return { watching: looking && !offline, looking, offline };
 }
 
 /** L'heure du téléphone, rafraîchie de temps en temps. */
@@ -69,32 +72,19 @@ function useTurns(active: boolean, everyMs: number, turn: (signal: AbortSignal) 
   }, [active, everyMs, turn]);
 }
 
-export interface LiveTransit {
+export interface LiveTransit extends FeedState {
   plan: LivePlan | null;
-  fleet: LiveFleet;
-  /** Ceux dont le réseau ne parle plus, tels qu'on les a vus la dernière fois : la fiche ouverte peut le dire. */
-  gone: LiveFleet;
-  /** Heure du dernier relevé, à l'horloge du réseau (secondes). */
-  feedAt: number | null;
-  /** Quand on l'a reçu, à l'horloge du téléphone. */
-  receivedAt: number | null;
   /** La dernière demande est restée sans réponse. */
   failing: boolean;
 }
 
-const NOTHING: LiveTransit = { plan: null, fleet: new Map(), gone: new Map(), feedAt: null, receivedAt: null, failing: false };
+const NOTHING: LiveTransit = { ...NO_FEED, plan: null, failing: false };
 
 /** Attend une réponse, mais pas au-delà de `ms`. */
 async function atMost(answer: Promise<unknown>, ms: number): Promise<void> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   await Promise.race([answer, new Promise((resolve) => (timer = setTimeout(resolve, ms)))]);
   clearTimeout(timer);
-}
-
-function missing(before: LiveTransit, fleet: LiveFleet): LiveFleet {
-  const out = new Map<string, LiveVehicle>();
-  for (const [id, vehicle] of [...before.gone, ...before.fleet]) if (!fleet.has(id)) out.set(id, vehicle);
-  return out;
 }
 
 /** Le plan du réseau et la position de ses véhicules, relue sans arrêt tant que `active`. */
@@ -113,14 +103,9 @@ export function useLiveTransit(network: LiveNetwork, active: boolean): LiveTrans
       if (signal.aborted) return false;
       const now = Date.now();
       const used = knownTripEnds(network);
-      setState((before) => {
-        if (!plan || !feed) return { ...before, failing: true };
-        const known = before.receivedAt !== null && now - before.receivedAt < RESTART_MS ? before.fleet : NOTHING.fleet;
-        const fleet = advanceFleet(plan, known, feed, used);
-        return { plan, fleet, gone: missing(before, fleet), feedAt: feed.at, receivedAt: now, failing: false };
-      });
+      setState((before) => (plan && feed ? { ...takeFeed(plan, before, feed, now, used), plan, failing: false } : { ...before, failing: true }));
       const ends = await asked;
-      if (plan && feed && ends && ends !== used && !signal.aborted) setState((before) => ({ ...before, fleet: advanceFleet(plan, before.fleet, feed, ends) }));
+      if (plan && feed && ends && ends !== used && !signal.aborted) setState((before) => ({ ...withTripEnds(plan, before, feed, ends), plan, failing: before.failing }));
       return !!feed;
     },
     [network],
@@ -148,15 +133,19 @@ export interface LiveBoard {
   boards: readonly StopBoard[];
   /** Horloge du réseau moins celle du téléphone : l'heure du téléphone peut être fausse. */
   shift: number;
+  /** Quand on les a reçus. */
+  at: number;
 }
 
 /** Derniers passages connus de chaque arrêt : on les montre tout de suite en y revenant. */
-const kept = new Map<string, LiveBoard & { at: number }>();
+const kept = new Map<string, LiveBoard>();
+/** Au-delà, ils ne valent plus rien : on dit que le réseau se tait. */
 const KEEP_MS = 120_000;
 
 /** Les prochains passages à ces quais (liste à mémoriser). `calls` : `null` tant que le réseau n'a rien dit. */
 export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays: readonly string[] | null, active: boolean, now: number): { calls: readonly StopCall[] | null; now: number; failing: boolean } {
   const key = plan && quays && (network.board || network.times) ? `${network.id}/${quays.join()}` : null;
+  /** Le dernier arrêt demandé, et ce qu'il en est : `null`, le réseau n'a pas répondu. */
   const [answer, setAnswer] = useState<{ key: string; board: LiveBoard | null } | null>(null);
   const turn = useMemo(
     () => async (signal: AbortSignal) => {
@@ -164,8 +153,8 @@ export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays:
       const boards = await fetchStopBoards(network, plan, quays, signal);
       if (signal.aborted) return false;
       const at = Date.now();
-      const board = boards && { boards, shift: (boards.find((one) => one.at !== null)?.at ?? at) - at };
-      if (board) kept.set(key, { ...board, at });
+      const board = boards && { boards, shift: (boards.find((one) => one.at !== null)?.at ?? at) - at, at };
+      if (board) kept.set(key, board);
       setAnswer((before) => (board || before?.key !== key ? { key, board } : before));
       return !!board;
     },
@@ -174,9 +163,9 @@ export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays:
   useTurns(active && key !== null, network.times ? TIMES_MS : BOARD_MS, turn);
 
   const mine = answer?.key === key ? answer : null;
-  const old = key ? kept.get(key) : undefined;
-  const board = mine?.board ?? (old && now - old.at < KEEP_MS ? old : null);
+  const last = mine?.board ?? (key ? kept.get(key) : undefined);
+  const board = last && now - last.at < KEEP_MS ? last : null;
   const clock = now + (board?.shift ?? 0);
   const calls = useMemo(() => board && mergeBoards(board.boards, clock, 24), [board, clock]);
-  return { calls, now: clock, failing: mine !== null && mine.board === null };
+  return { calls, now: clock, failing: mine !== null && board === null };
 }

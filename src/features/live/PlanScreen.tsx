@@ -4,7 +4,7 @@ import { StyleSheet, useWindowDimensions } from 'react-native';
 import type { PlanNetwork } from '@/data/transport/planNetworks';
 import { formatDayLong } from '@/domain/dates';
 import type { GeoPoint } from '@/domain/itinerary';
-import { kindsOf, mainWays, placesNear, samePlace, type LiveLine, type LiveStop, type LonLat } from '@/domain/liveTransit';
+import { branchesOf, kindsOf, mainWays, placesNear, samePlace, type LiveLine, type LiveStop, type LonLat } from '@/domain/liveTransit';
 import type { EarthPin } from '@/earth/protocol';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle } from '@/features/earth/earthMapTypes';
@@ -16,7 +16,7 @@ import { CategoryTiles, globeColors, type CategoryTileOption } from '@/ui';
 
 import { LinesSheet } from './LinesSheet';
 import { FILTER_ICONS, groupLabel } from './liveDisplay';
-import { drawnLines, drawnStops, touchedLine, type LiveFilter } from './liveMap';
+import { drawnLines, drawnStops, linePoints, touchedLine, type LiveFilter } from './liveMap';
 import { LiveSketch } from './LiveSketch';
 import { LiveStatus } from './LiveStatus';
 import { PlanIdleCard } from './PlanIdleCard';
@@ -88,12 +88,11 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
     setOrigin(from);
     // Venu d'un arrêt : il reste marqué sur la ligne, dans la branche qui y passe.
     const place = from === null ? [] : samePlace(plan, from);
-    const ways = mainWays(picked);
+    const ways = branchesOf(picked);
     const mine = ways.findIndex((way) => place.some((index) => way.stops.includes(index)));
     setBranch(Math.max(0, mine));
     setStopIndex(place.find((index) => ways[mine]?.stops.includes(index)) ?? null);
-    const points = ways.slice(0, 6).flatMap((way) => way.stops.map((index): [number, number] => [plan.stops[index].lon, plan.stops[index].lat]));
-    if (points.length > 0) map.current?.fit({ points, maxZoom: 14.8, pitch: 40 }, 1300);
+    map.current?.fit({ points: linePoints(plan, picked, 6), maxZoom: 14.8, pitch: 40 }, 1300);
   };
   const showStop = (index: number, far: boolean) => {
     if (!plan) return;
@@ -106,7 +105,7 @@ export function PlanScreen({ network, lodging = null }: PlanScreenProps) {
     const index = Number(id);
     haptics.selection();
     const place = samePlace(plan, index);
-    const ways = line ? mainWays(line) : [];
+    const ways = line ? branchesOf(line) : [];
     const mine = [ways[branch], ...ways].find((way) => way?.stops.some((one) => place.includes(one)));
     if (mine) {
       setBranch(ways.indexOf(mine));

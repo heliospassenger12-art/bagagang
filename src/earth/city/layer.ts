@@ -20,6 +20,8 @@ const GRID = 33;
 export const CITY_ZOOM = [13.1, 14.2] as const;
 /** Zoom à partir duquel on charge le détail. */
 const NEAR_ZOOM = 14.45;
+/** Morceau refusé par le réseau : on attend au plus ce temps avant de le redemander (ms). */
+const RETRY_MOST = 60000;
 
 /** Direction du soleil (est, sud, haut) : fin d'après-midi, au sud-ouest. */
 export const SUN: readonly [number, number, number] = [-0.56, 0.6, 0.571];
@@ -257,7 +259,7 @@ export class CityLayer implements CustomLayerInterface {
     for (const { id } of [...list].sort((a, b) => a.away - b.away)) {
       if (running >= 4) break;
       const piece = this.pieces.get(id)!;
-      if (piece.state === 'failed' && piece.tries < 4 && now > piece.retryAt) piece.state = 'waiting';
+      if (piece.state === 'failed' && now >= piece.retryAt) piece.state = 'waiting';
       if (piece.state !== 'waiting') continue;
       piece.state = 'loading';
       running++;
@@ -282,9 +284,12 @@ export class CityLayer implements CustomLayerInterface {
     const { gl } = this;
     if (!piece || !gl) return;
     if (reply.failed) {
+      // On réessaie après 3 s, 6 s, 12 s… puis toutes les minutes : un tunnel ne laisse pas un trou dans la ville. La carte
+      // ne se redessine qu'à ce moment-là, pas en attendant (batterie).
+      const wait = Math.min(RETRY_MOST, 1500 * 2 ** ++piece.tries);
       piece.state = 'failed';
-      piece.tries++;
-      piece.retryAt = performance.now() + 1500 * 2 ** piece.tries;
+      piece.retryAt = performance.now() + wait;
+      setTimeout(() => this.map?.triggerRepaint(), wait + 20);
       return;
     }
     piece.state = reply.empty ? 'empty' : 'ready';
@@ -445,7 +450,7 @@ export class CityLayer implements CustomLayerInterface {
     this.want(wanted);
     const rise = Math.min(1, Math.max(0, (zoom - CITY_ZOOM[0]) / (CITY_ZOOM[1] - CITY_ZOOM[0])));
     const now = performance.now();
-    let moving = wanted.some(({ id }) => this.pieces.get(id)?.state === 'failed');
+    let moving = false;
     const visible = wanted.map(({ id }) => this.pieces.get(id)!).filter((piece) => piece?.state === 'ready');
     if (rise <= 0 || !visible.length) return;
     const covered = new Set(visible.filter((p) => p.level === 'near' && p.mesh).map((p) => `${p.tile.x}/${p.tile.y}`));

@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { linesHere, mainWays, samePlace, type LiveLine, type LivePlan, type LiveStop } from '@/domain/liveTransit';
+import { branchesOf, linesHere, samePlace, type LiveLine, type LivePlan, type LiveStop } from '@/domain/liveTransit';
 import { t, tn } from '@/i18n';
 import { Button, Icon, PressableScale, Text, useTheme } from '@/ui';
 
@@ -45,7 +45,7 @@ export function PlanStopCard({ plan, stop, maxHeight, onLine, onGo, onClose }: P
       }>
       <ScrollView style={{ maxHeight }} contentContainerStyle={{ gap: spacing.xs }} showsVerticalScrollIndicator={false}>
         {lines.map((line) => {
-          const ways = mainWays(line);
+          const ways = branchesOf(line);
           const way = ways.find(({ stops }) => place.some((index) => stops.includes(index))) ?? ways[0];
           return (
             <PressableScale

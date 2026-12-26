@@ -17,13 +17,13 @@ const PLAN_MS = 20_000;
 /** Au-delà, ce n'est ni un plan ni un relevé : on ne le télécharge pas (taille annoncée par le serveur). */
 const MAX_DOWNLOAD = 6_000_000;
 const FEED_MS = 10_000;
-/** Un arrêt a un quai par sens ; un pôle d'échange en a beaucoup plus : on demande les premiers. */
-const MOST_QUAYS = 8;
+/** Un arrêt a un quai par sens ; un pôle d'échange en a beaucoup plus (dix à la gare de Bordeaux). */
+const MOST_QUAYS = 10;
 /** Le fichier des passages vaut pour tous les arrêts, et il est lourd : le même sert pendant ce temps. */
 const TIMES_MS = 45_000;
 const ENDS_MS = 300_000;
-/** Un fichier de cet âge est normal : l'horloge du téléphone n'est pas fausse pour autant. */
-const FILE_AGE_MS = 180_000;
+/** Le fichier est refait chaque minute. Plus vieux que ça, il est figé : ses heures ne valent plus rien. */
+const STALE_MS = 300_000;
 
 async function read<T>(url: string, ms: number, cache: 'default' | 'no-store', take: (response: Response) => Promise<T>, signal?: AbortSignal): Promise<T | null> {
   const controller = new AbortController();
@@ -110,10 +110,9 @@ export async function fetchStopBoards(network: LiveNetwork, plan: LivePlan, quay
   const { board } = network;
   if (network.times && quays.length > 0) {
     const times = await readTimes(network, plan, quays, TIMES_MS, signal);
-    if (!times) return null;
-    const { at, calls } = boardOfCalls(times);
-    // Prendre l'heure du fichier pour celle de maintenant ferait annoncer les départs trop tard.
-    return [{ at: at !== null && Math.abs(at - Date.now()) > FILE_AGE_MS ? at : null, calls }];
+    if (!times || (times.at !== null && Math.abs(times.at * 1000 - Date.now()) > STALE_MS)) return null;
+    // L'heure d'un fichier n'est pas celle de maintenant : s'y fier ferait annoncer les départs trop tard.
+    return [{ at: null, calls: boardOfCalls(times).calls }];
   }
   if (!board || quays.length === 0) return null;
   const answers = await Promise.all(quays.slice(0, MOST_QUAYS).map((quay) => read(board(quay), FEED_MS, 'no-store', async (response) => readStopBoard(await response.json()), signal)));

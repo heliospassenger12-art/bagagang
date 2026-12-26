@@ -14,7 +14,9 @@ export const linePlan = {
 
   hint: 'Touchez une ligne ou un arrêt',
   help: 'Les lignes et les arrêts de {city}. Les véhicules ne sont pas suivis en direct ici.',
-  helpBus: 'Les bus n’y sont pas : leurs lignes sont dans « Transports ».',
+  helpBus: 'Les bus n’y sont pas (leurs lignes sont dans « Transports »), ni les trains de grandes lignes.',
+  /** Le RER C : OpenStreetMap n'en connaît qu'un morceau. */
+  partial: 'Plan incomplet : il manque des gares.',
   helpTouch: 'Plusieurs lignes au même endroit ? Touchez encore pour passer à la suivante.',
   helpSource: 'Lignes : © OpenStreetMap (licence ODbL), relevé du {date}. Un changement récent peut manquer.',
 

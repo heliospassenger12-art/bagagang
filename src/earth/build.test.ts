@@ -38,9 +38,15 @@ describe('fichiers fabriqués du moteur', () => {
 
 describe('sources de la carte', () => {
   const hosts = new Set<string>();
+  /** Les photos du ciel : MapLibre les charge comme des images, pas comme des données. */
+  const pictures = new Set<string>();
   for (const look of ['drawn', 'photo'] as const) {
     const style = earthStyle({ theme: 'day', look, labels: true, assets: 'https://site.test/earth' });
-    for (const [, host] of JSON.stringify({ ...style.sources, glyphs: style.glyphs }).matchAll(/https:\/\/([a-z0-9.-]+)/g)) if (host !== 'site.test') hosts.add(host);
+    const find = (value: unknown, into: Set<string>) => {
+      for (const [, host] of JSON.stringify(value).matchAll(/https:\/\/([a-z0-9.-]+)/g)) if (host !== 'site.test') into.add(host);
+    };
+    find({ ...style.sources, glyphs: style.glyphs }, hosts);
+    find(Object.values(style.sources).filter((source) => source.type === 'raster'), pictures);
   }
 
   it('aucune clé, aucun compte dans les adresses', () => {
@@ -55,7 +61,10 @@ describe('sources de la carte', () => {
     for (const file of ['scripts/web-security.mjs', 'scripts/earth/page.html']) {
       const text = read(file);
       for (const host of hosts) expect([file, host, text.includes(`https://${host}`)]).toEqual([file, host, true]);
+      const images = /img-src ([^;"]*)/.exec(text)![1].split(' ');
+      for (const host of pictures) expect([file, host, images.includes(`https://${host}`)]).toEqual([file, host, true]);
     }
+    expect([...pictures].sort()).toEqual(['data.geopf.fr', 'gibs.earthdata.nasa.gov', 'tiles.maps.eox.at']);
   });
 
   it('les photos Sentinel sont celles de 2016 : les suivantes interdisent l’usage commercial', () => {

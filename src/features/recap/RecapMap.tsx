@@ -26,6 +26,8 @@ export function RecapMap({ map, view, onEarth }: RecapMapProps) {
       {view ? (
         <View style={[styles.live, { width: inner.width * RECAP_SCALE, height: inner.height * RECAP_SCALE }]} pointerEvents="none" aria-hidden>
           <EarthMap
+            // Une étape de plus (son point vient d'être trouvé) : une autre carte, donc une autre image.
+            key={JSON.stringify([view.initial, view.spots])}
             initial={view.initial}
             frame={view.frame}
             lines={view.lines}

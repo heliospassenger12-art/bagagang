@@ -1,6 +1,6 @@
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 import {
-  advanceFleet, ageOf, decodeShape, destinationOf, freshnessOf, headingOf, headingTo, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
+  advanceFleet, ageOf, branchesOf, decodeShape, destinationOf, freshnessOf, headingOf, headingTo, isPlanOver, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
   placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, tripEnds, type LiveFleet, type LonLat, type TripEnds,
 } from './liveTransit';
 
@@ -125,6 +125,13 @@ describe('plan du réseau', () => {
     expect(() => readPlan('<html>')).toThrow('plan');
   });
 
+  it('dit quand le réseau est passé à un autre plan', () => {
+    expect(isPlanOver(plan, '2027-03-25')).toBe(false);
+    expect(isPlanOver(plan, '2027-03-26')).toBe(true);
+    // OpenStreetMap ne donne pas de date de fin.
+    expect(isPlanOver({ ...plan, until: null }, '2040-01-01')).toBe(false);
+  });
+
   it('garde un numéro lisible sur la couleur de la ligne', () => {
     expect(readable('#831F82', '#FFFFFF')).toBe('#FFFFFF');
     expect(readable('#FFE000', '#FFFFFF')).toBe('#17343D');
@@ -165,6 +172,16 @@ describe('plan d’une ville sans véhicules', () => {
   it('garde une ligne dont la source ne donne pas les arrêts', () => {
     expect(mainWays(city.lines[2])).toHaveLength(1);
     expect(mainWays(city.lines[3])).toHaveLength(1);
+    expect(branchesOf(city.lines[3])).toHaveLength(1);
+  });
+
+  it('ne propose pas une direction dont la source ne donne pas les arrêts, sauf s’il n’y en a pas d’autre', () => {
+    const [metro] = city.lines;
+    const bare = { ...metro.ways[0], id: 'A/1', stops: [] };
+    const line = { ...metro, ways: [bare, metro.ways[0]] };
+    expect(mainWays(line)).toHaveLength(2);
+    expect(branchesOf(line)).toEqual([metro.ways[0]]);
+    expect(branchesOf({ ...metro, ways: [bare, { ...bare, id: 'A/2' }] })).toEqual([bare]);
   });
 
   it('dit toutes les lignes d’une place, même à des quais différents', () => {

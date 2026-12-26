@@ -35,6 +35,22 @@ export function frameOfRegion(region: MapRegion | null, options?: { maxZoom?: nu
   );
 }
 
+/** Le cadrage montré par une carte, et le dernier que son écran a demandé. */
+export interface HeldFrame {
+  frame: EarthFrame | undefined;
+  asked: EarthFrame | undefined;
+  about: string | undefined;
+}
+
+/**
+ * Un nouveau cadrage recadre la carte. Sauf si la liste s'est seulement complétée (`about` : ce que la carte montre, pareil
+ * qu'avant) alors que la personne avait déjà mené la carte ailleurs (`moved`) : on la lui laisse.
+ */
+export function holdFrame(held: HeldFrame, asked: EarthFrame | undefined, about: string | undefined, moved: boolean): HeldFrame {
+  if (held.asked === asked) return held;
+  return { frame: moved && about !== undefined && about === held.about ? held.frame : asked, asked, about };
+}
+
 /** Vrai si une épingle tombe dans le coin en haut à droite d'une petite carte ainsi cadrée (largeur d'un téléphone). */
 export function cornerTaken(frame: EarthFrame, pins: readonly { lon: number; lat: number }[], height: number): boolean {
   const lons = frame.points.map(([lon]) => lon);

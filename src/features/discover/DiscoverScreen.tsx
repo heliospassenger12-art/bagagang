@@ -533,6 +533,7 @@ function DiscoverContent({ ctx }: { ctx: TripContext }) {
                   centerLabel={anchor.label}
                   radiusKm={reachKm}
                   places={ranked}
+                  about={`${filter} ${activeBrand ?? ''}`}
                   height={400}
                   onOpen={open}
                   onPlan={setMapPlan}

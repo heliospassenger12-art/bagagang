@@ -21,7 +21,7 @@ const CENTER = 'center';
  * sa famille, comme sur le globe. Toucher une épingle montre le lieu, toucher la bulle ouvre sa fiche.
  */
 export function DiscoverMap(props: DiscoverMapProps) {
-  const { center, centerLabel, radiusKm, places, height, onOpen, onPlan, testID } = props;
+  const { center, centerLabel, radiusKm, places, about, height, onOpen, onPlan, testID } = props;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const shown = useMemo(() => places.slice(0, MAP_MAX_PINS), [places]);
   const pins = useMemo<EarthPin[]>(
@@ -45,6 +45,7 @@ export function DiscoverMap(props: DiscoverMapProps) {
       height={height}
       shared
       frame={frame}
+      about={[center.longitude, center.latitude, radiusKm, about].join()}
       pins={pins}
       circles={circles}
       clusterRadius={34}

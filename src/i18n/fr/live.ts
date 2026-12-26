@@ -12,6 +12,7 @@ export const live = {
   helpTouch: 'Touchez un véhicule pour le suivre, puis votre arrêt sur sa ligne : on compte les arrêts pour vous. Touchez un arrêt pour ses prochains départs.',
   helpPrivate: 'Votre position et votre logement restent sur votre téléphone. Les serveurs de cartes voient seulement le quartier affiché.',
   helpSource: 'Positions, lignes et horaires : {credit} (Licence Ouverte). Plan des lignes du {date}.',
+  oldPlan: 'Plan valable jusqu’au {date} : des lignes ont pu changer.',
 
   connecting: 'Connexion au réseau…',
   running: { one: '{count} en route', other: '{count} en route' },

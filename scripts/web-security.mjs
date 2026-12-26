@@ -49,7 +49,8 @@ const connect = [
   // Photos des lieux (Wikimedia)
   'https://commons.wikimedia.org',
   'https://www.wikidata.org',
-  // La Terre en 3D : rues et immeubles (OpenStreetMap, IGN), relief, photos du ciel. Même liste dans `scripts/earth/page.html`.
+  // La Terre en 3D : rues et immeubles (OpenStreetMap, IGN), relief, photos du ciel. Même liste dans `scripts/earth/page.html` ;
+  // les photos du ciel vont AUSSI dans `img-src` (plus bas), aux deux endroits.
   'https://tiles.openfreemap.org',
   'https://tiles.mapterhorn.com',
   'https://gibs.earthdata.nasa.gov',
@@ -66,7 +67,8 @@ export const POLICY = [
   "script-src 'self'",
   // Les styles de l'app sont posés par le code de la page elle-même.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org",
+  // Photos des lieux, carte de secours, puis photos du ciel : la carte 3D les charge comme de simples images.
+  "img-src 'self' data: blob: https://upload.wikimedia.org https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://data.geopf.fr",
   "media-src 'self' data: blob:",
   "font-src 'self' data:",
   `connect-src ${connect.join(' ')}`,

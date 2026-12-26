@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { linesHere, mainWays, type LiveLine, type LivePlan, type LiveStop } from '@/domain/liveTransit';
+import { branchesOf, linesHere, type LiveLine, type LivePlan, type LiveStop } from '@/domain/liveTransit';
 import { t, tn } from '@/i18n';
 import { Button, Chip, Icon, IconButton, PressableScale, Text, useTheme } from '@/ui';
 
@@ -12,7 +12,7 @@ import { StopStrip } from './StopStrip';
 interface PlanLineCardProps {
   plan: LivePlan;
   line: LiveLine;
-  /** Le chemin montré, quand la ligne a plusieurs branches. */
+  /** La direction montrée, parmi `branchesOf(line)`. */
   branch: number;
   stop: LiveStop | null;
   onBranch: (branch: number) => void;
@@ -26,7 +26,7 @@ interface PlanLineCardProps {
 /** La ligne choisie, d'un bout à l'autre : ses arrêts et leurs correspondances. */
 export function PlanLineCard({ plan, line, branch, stop, onBranch, onStop, onLine, onGo, onClose }: PlanLineCardProps) {
   const { spacing } = useTheme();
-  const ways = mainWays(line);
+  const ways = branchesOf(line);
   const way = ways[branch] ?? ways[0];
   const changes = stop ? linesHere(plan, stop.index).filter((one) => one !== line) : [];
   // Une boucle repasse par son premier arrêt : il ne compte qu'une fois.
@@ -49,6 +49,14 @@ export function PlanLineCard({ plan, line, branch, stop, onBranch, onStop, onLin
           </View>
         </>
       }>
+      {line.partial ? (
+        <View style={[styles.row, { gap: spacing.xs }]} testID="plan-line-partial">
+          <Icon name="alert-circle-outline" size={16} tone="secondary" />
+          <Text variant="footnote" tone="secondary" style={styles.flex}>
+            {t('linePlan.partial')}
+          </Text>
+        </View>
+      ) : null}
       {ways.length > 1 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.still, { marginHorizontal: -spacing.md }]} contentContainerStyle={{ gap: spacing.xs, paddingHorizontal: spacing.md }}>
           {ways.map((one, i) => (

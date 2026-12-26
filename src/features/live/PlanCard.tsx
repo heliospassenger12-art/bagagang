@@ -3,7 +3,6 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { PlanNetwork } from '@/data/transport/planNetworks';
-import { kindsOf } from '@/domain/liveTransit';
 import { t } from '@/i18n';
 import { Icon, PressableScale, Text, useTheme } from '@/ui';
 
@@ -39,7 +38,7 @@ export function PlanCard({ network, fallback, onPress }: { network: PlanNetwork;
             {city}
           </Text>
           <Text variant="footnote" weight="medium" style={{ color: colors.onMedia }} numberOfLines={1}>
-            {t('linePlan.entryHint', { kinds: kindsLabel(kindsOf(plan).filter((kind) => kind !== 'bus').slice(0, 3)) })}
+            {t('linePlan.entryHint', { kinds: kindsLabel(plan) })}
           </Text>
         </View>
         <Icon name="arrow-forward-circle" size={34} color={colors.onMedia} />

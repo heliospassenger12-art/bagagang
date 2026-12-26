@@ -6,7 +6,7 @@ import { earthColors } from '@/ui/earthColors';
 import { CityLayer } from './city/layer';
 import { CloudLayer } from './clouds';
 import { creditLine, Credits } from './credits';
-import { assetUrl, installStyle, make } from './dom';
+import { afterSeconds, assetUrl, installStyle, make } from './dom';
 import type { FullCamera } from './flight';
 import { frameFor, worldZoom, type Frame } from './framing';
 import { HazeLayer } from './haze';
@@ -33,8 +33,10 @@ const EARTH_KM = 40075.017;
 const MAX_PITCH = 76;
 /** La carte naît à plat et ne devient un globe qu'avec son style : d'ici là, pas de limite de recul (celle du globe suit la latitude). */
 const NO_MIN_ZOOM = -2;
-/** Sans une seule tuile après ce délai, on considère qu'il n'y a pas de réseau. */
-const PATIENCE = 14000;
+/** Sans une seule tuile après ces secondes, on considère qu'il n'y a pas de réseau. */
+const PATIENCE = 14;
+/** L'iPhone rend d'habitude la carte graphique dès qu'on revient ; au-delà de ces secondes, il ne la rendra pas. */
+const LOST_PATIENCE = 8;
 /** On montre la carte dès qu'elle a de quoi remplir l'écran, sans attendre les derniers détails. */
 const FIRST_LOOK = 900;
 /** Appui long : durée, et ce que le doigt a le droit de bouger. */
@@ -42,6 +44,8 @@ const HOLD_MS = 520;
 const HOLD_SLOP = 9;
 /** Un arrêt répond au doigt jusqu'à cette distance. */
 const STOP_TOUCH = 24;
+/** Un vol dont la place change tout à la fin prend encore ce temps (ms) pour se poser. */
+const GLIDE_END = 160;
 /** Véhicules : un pas d'image fait au plus ce nombre de points, sans dépasser ces délais entre deux images (ms). */
 const STEP_PX = 0.4;
 const REDRAW = { fast: 33, slow: 240 };
@@ -59,7 +63,9 @@ export interface ViewSetup {
   level: number;
 }
 
-type OwnEvent = { own?: boolean; originalEvent?: unknown };
+type OwnEvent = { own?: boolean; glide?: number; originalEvent?: unknown };
+/** Ce que l'on vise ; ce qui n'est pas dit ne bouge pas. */
+type Aim = { center?: [number, number]; zoom?: number; pitch?: number; bearing?: number };
 type PictureOrder = Extract<EarthCommand, { type: 'snapshot' }>;
 
 export class EarthView {
@@ -100,9 +106,12 @@ export class EarthView {
   private pictureTimer = 0;
   /** L'appui long a déjà répondu : le toucher qui suit ne compte pas. */
   private held = false;
-  /** Véhicule à suivre dès que le vol qui mène à lui est fini. */
-  private landing: string | null = null;
-  private watch = 0;
+  /** Le glissement en cours, et le véhicule à suivre dès qu'il est fini. */
+  private glide: { id: number; aim: () => Aim; until: number; landing: string | null } | null = null;
+  private glides = 0;
+  /** Arrête d'attendre la première tuile, puis la carte graphique reprise par le téléphone. */
+  private stopWatch: () => void = () => undefined;
+  private stopLost: () => void = () => undefined;
   private firstLook = 0;
   /** Habillage montré : de près, hors de France, il n'y a pas de photo assez fine, on montre le dessin. */
   private look: EarthLook;
@@ -205,7 +214,7 @@ export class EarthView {
   send(command: EarthCommand, options: EarthOptions) {
     if (command.type === 'set') this.update(options);
     else if (command.type === 'fly') this.fly(command);
-    else if (command.type === 'zoomBy') this.ease({ zoom: this.map.getZoom() + Math.log2(command.factor) }, 420);
+    else if (command.type === 'zoomBy') this.zoomBy(command.factor);
     else if (command.type === 'tilt') this.tilt(command.pitch);
     else if (command.type === 'fit') this.fit(command.points, command.maxZoom, command.ms, command.pitch);
     else if (command.type === 'follow') this.follow(command);
@@ -215,14 +224,15 @@ export class EarthView {
   resize() {
     if (!this.alive) return;
     this.map.resize();
-    this.fitWorld();
+    this.makeRoom();
     this.paintSky();
   }
 
   destroy() {
     if (!this.alive) return;
     this.alive = false;
-    clearTimeout(this.watch);
+    this.stopWatch();
+    this.stopLost();
     clearTimeout(this.firstLook);
     clearTimeout(this.groundTimer);
     clearTimeout(this.holdTimer);
@@ -273,8 +283,9 @@ export class EarthView {
     if (next.vehicleId !== before.vehicleId) this.choose(next.vehicleId);
     if (next.pins !== before.pins) (map.getSource('over-pins') as GeoJSONSource | undefined)?.setData(pinFeatures(next.pins) as never);
     if (JSON.stringify(next.padding) !== JSON.stringify(before.padding)) {
-      map.setPadding(next.padding, OWN);
-      this.fitWorld(whole);
+      // En plein vol, la nouvelle place se prend en glissant ; sinon tout de suite.
+      if (!this.glide) map.setPadding(next.padding, OWN);
+      this.makeRoom(whole);
     }
     if (next.minZoom !== before.minZoom) this.limitZoom();
     if (next.maxZoom !== before.maxZoom) map.setMaxZoom(next.maxZoom);
@@ -413,10 +424,17 @@ export class EarthView {
     return this.map.getZoom() < worldZoom(this.frameSize(), this.map.getCenter().lat) + 0.25;
   }
 
-  /** La place a changé : la Terre entière reste entière. */
-  private fitWorld(whole = this.wholeWorld()) {
+  /** La place a changé (une fiche s'ouvre, l'écran tourne) : on finit son vol dans la nouvelle place, et la Terre entière reste entière. */
+  private makeRoom(whole = this.wholeWorld()) {
+    const { map, glide } = this;
+    if (glide) {
+      // Le recul permis grandit tout de suite, mais ne se réduit qu'à l'arrivée : la carte ne saute pas en plein vol.
+      if (this.loaded) map.setMinZoom(Math.min(map.getMinZoom(), this.minZoom()));
+      this.slide(Math.max(GLIDE_END, glide.until - performance.now()));
+      return;
+    }
     this.limitZoom();
-    if (whole && !this.motion.travelling) this.map.jumpTo({ zoom: worldZoom(this.frameSize(), this.map.getCenter().lat) }, OWN);
+    if (whole && !this.motion.travelling) map.jumpTo({ zoom: worldZoom(this.frameSize(), map.getCenter().lat) }, OWN);
   }
 
   private full(camera: EarthCamera, size: { width: number; height: number }): FullCamera {
@@ -425,9 +443,9 @@ export class EarthView {
     return { lon: camera.lon, lat: camera.lat, zoom, pitch: Math.min(camera.pitch ?? 0, pitchLimit(zoom)), bearing: camera.bearing ?? 0 };
   }
 
-  private fly({ camera, ms, voyage, name }: Extract<EarthCommand, { type: 'fly' }>) {
-    const to = this.full(camera, this.size());
-    this.opening = this.landing = null;
+  private fly({ camera, ms, voyage, name }: Omit<Extract<EarthCommand, { type: 'fly' }>, 'type'>, aim = () => this.full(camera, this.size())) {
+    const to = aim();
+    this.opening = this.glide = null;
     this.letters.hide();
     this.pins.hush(null);
     this.byUser = false;
@@ -442,14 +460,19 @@ export class EarthView {
     if (ms === 0 || this.options.calm) {
       this.motion.place(to);
       this.tell(true);
-    } else this.map.easeTo({ center: [to.lon, to.lat], zoom: to.zoom, pitch: to.pitch, bearing: to.bearing, duration: ms ?? 1200, essential: true });
+      return;
+    }
+    this.glideTo(() => {
+      const { lon, lat, zoom, pitch, bearing } = aim();
+      return { center: [lon, lat], zoom, pitch, bearing };
+    }, ms ?? 1200);
   }
 
   /** Suit un véhicule. S'il faut s'en approcher, on vole jusqu'à lui et le suivi commence à l'arrivée. */
   private follow({ id, zoom, pitch }: Extract<EarthCommand, { type: 'follow' }>) {
     const mover = id === null ? undefined : this.fleet.find(id);
     if (!mover || (zoom === undefined && pitch === undefined)) {
-      this.landing = null;
+      this.glide = null;
       this.motion.follow(id);
       return;
     }
@@ -458,34 +481,56 @@ export class EarthView {
     const spot = map.project([to.lon, to.lat]);
     const middle = map.project(map.getCenter());
     const screens = Math.hypot(spot.x - middle.x, spot.y - middle.y) / this.size().height;
-    this.fly({ type: 'fly', camera: to, ms: Math.min(1900, 700 + screens * 500) });
-    if (this.options.calm) this.motion.follow(id);
-    else this.landing = id;
+    this.fly({ camera: to, ms: Math.min(1900, 700 + screens * 500) });
+    if (this.glide) this.glide.landing = id;
+    else this.motion.follow(id);
   }
 
-  private ease(camera: { center?: [number, number]; zoom?: number; pitch?: number; bearing?: number }, ms: number) {
-    this.opening = this.landing = null;
+  /**
+   * Glisse vers un but. Il est recalculé si la place change en route : dans l'app, toucher une ligne fait partir la carte
+   * ET ouvre sa fiche juste après, qui prend de la place en bas.
+   */
+  private glideTo(aim: () => Aim, ms: number) {
+    this.glide = { id: ++this.glides, aim, until: performance.now() + ms, landing: null };
+    this.slide(ms);
+  }
+
+  /** Le même `easeId` continue le mouvement au lieu de l'arrêter. */
+  private slide(ms: number) {
+    const { glide } = this;
+    if (glide) this.map.easeTo({ ...glide.aim(), padding: this.options.padding, duration: ms, easeId: `vol-${glide.id}`, essential: true }, { glide: glide.id });
+  }
+
+  private ease(aim: () => Aim, ms: number) {
+    this.opening = null;
     this.motion.stop();
     this.motion.touched = true;
-    this.map.easeTo({ ...camera, duration: this.options.calm ? 0 : ms, essential: true });
+    this.glideTo(aim, this.options.calm ? 0 : ms);
   }
 
-  private tilt(pitch?: number) {
-    const now = this.map.getPitch();
+  private zoomBy(factor: number) {
+    const zoom = this.map.getZoom() + Math.log2(factor);
+    this.ease(() => ({ zoom }), 420);
+  }
+
+  private tilt(asked?: number) {
+    const pitch = Math.min(asked ?? (this.map.getPitch() > 25 ? 0 : 62), pitchLimit(this.map.getZoom()));
     this.leaning = true;
-    this.ease({ pitch: Math.min(pitch ?? (now > 25 ? 0 : 62), pitchLimit(this.map.getZoom())) }, 600);
+    this.ease(() => ({ pitch }), 600);
   }
 
   private fit(points: readonly (readonly [number, number])[], maxZoom?: number, ms?: number, pitch?: number) {
     const camera = frameFor(points, this.frameSize(), maxZoom, pitch);
-    if (camera) this.fly({ type: 'fly', camera, ms });
+    if (camera) this.fly({ camera, ms }, () => this.full(frameFor(points, this.frameSize(), maxZoom, pitch) ?? camera, this.size()));
   }
 
   /** Toucher un groupe d'épingles rapproche toujours. */
   private openGroup(points: readonly (readonly [number, number])[], lead: readonly [number, number]) {
     const zoom = this.map.getZoom();
-    const camera = frameFor(points, this.frameSize(), 17) ?? { lon: lead[0], lat: lead[1], zoom };
-    this.ease({ center: [camera.lon, camera.lat], zoom: Math.min(this.options.maxZoom, Math.max(zoom + 1, camera.zoom)) }, 700);
+    this.ease(() => {
+      const camera = frameFor(points, this.frameSize(), 17) ?? { lon: lead[0], lat: lead[1], zoom };
+      return { center: [camera.lon, camera.lat], zoom: Math.min(this.options.maxZoom, Math.max(zoom + 1, camera.zoom)) };
+    }, 700);
   }
 
   /** Corrige l'inclinaison pendant qu'on zoome du doigt : la ville se redresse, le globe reste droit. */
@@ -512,7 +557,7 @@ export class EarthView {
   private listen() {
     const { map, onEvent } = this;
     const touched = () => {
-      this.landing = null;
+      if (this.glide) this.glide.landing = null;
       this.motion.stop();
       this.motion.touched = true;
       this.credits.close();
@@ -551,8 +596,11 @@ export class EarthView {
       this.shapeGround();
       this.checkLook();
       this.tell(true);
-      if (this.landing) this.motion.follow(this.landing);
-      this.landing = null;
+      const { glide } = this;
+      if (!glide || (event as OwnEvent).glide !== glide.id) return;
+      this.glide = null;
+      this.limitZoom();
+      if (glide.landing) this.motion.follow(glide.landing);
     });
     map.on('click', (event) => this.press(event));
     map.on('sourcedata', (event) => {
@@ -567,10 +615,17 @@ export class EarthView {
     map.on('error', (event) => {
       if (/WebGL/i.test(String(event.error?.message))) onEvent({ type: 'failed', reason: 'webgl' });
     });
-    map.on('webglcontextrestored', () => this.onLost());
-    this.watch = window.setTimeout(() => {
+    map.on('webglcontextlost', () => {
+      this.stopLost();
+      if (this.alive) this.stopLost = afterSeconds(LOST_PATIENCE, () => onEvent({ type: 'failed', reason: 'webgl' }));
+    });
+    map.on('webglcontextrestored', () => {
+      this.stopLost();
+      this.onLost();
+    });
+    this.stopWatch = afterSeconds(PATIENCE, () => {
       if (!this.tiles) onEvent({ type: 'failed', reason: 'network' });
-    }, PATIENCE);
+    });
   }
 
   /** Un doigt posé sans bouger : « ici ». */

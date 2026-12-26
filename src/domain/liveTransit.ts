@@ -43,6 +43,8 @@ export interface LiveLine {
   textColor: string;
   /** Du chemin le plus fréquent au plus rare. */
   ways: readonly LiveWay[];
+  /** La source ne connaît qu'un bout de la ligne : à dire. */
+  partial?: true;
 }
 
 export interface LivePlan {
@@ -124,6 +126,7 @@ export function readPlan(file: unknown): LivePlan {
         shape,
         ...(more ? { more } : {}),
       })),
+      ...(line.partial === true ? { partial: true } : {}),
     };
   });
   const until = typeof raw.until === 'string' && /^\d{8}$/.test(raw.until) ? raw.until.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3') : null;
@@ -183,6 +186,19 @@ export function mainWays(line: LiveLine): readonly LiveWay[] {
   mains.set(line, ways);
   return ways;
 }
+
+/**
+ * Les directions à proposer d'une ligne. Un chemin dont la source ne donne pas les arrêts se dessine, mais il n'y a rien
+ * à en lister : il ne compte que si la ligne n'en a pas d'autre.
+ */
+export function branchesOf(line: LiveLine): readonly LiveWay[] {
+  const ways = mainWays(line);
+  const listed = ways.filter(({ stops }) => stops.length > 1);
+  return listed.length > 0 ? listed : ways.slice(0, 1);
+}
+
+/** Vrai si le réseau a changé de plan depuis (`today` : le jour qu'il est dans cette ville). */
+export const isPlanOver = (plan: LivePlan, today: string) => plan.until !== null && today > plan.until;
 
 // ---------------------------------------------------------------------------
 // Tracés
