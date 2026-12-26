@@ -3,7 +3,7 @@
  * est testé) : quels véhicules, quelles lignes, quels arrêts, et les prochains départs rangés par destination.
  */
 import {
-  ageOf, destinationOf, freshnessOf, locate, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, tracksOf,
+  ageOf, destinationOf, freshnessOf, headingTo, locate, lookOf, mainWays, metresBetween, samePlace, sameText, stopsNear, tracksOf,
   type LineLook, type LiveFleet, type LiveKind, type LiveLine, type LivePlan, type LiveVehicle, type LiveWay, type LonLat,
 } from '@/domain/liveTransit';
 import { minutesUntil, type StopCall } from '@/domain/stopTimes';
@@ -23,10 +23,10 @@ export interface FeedClock {
   since: number;
 }
 
-/** Les véhicules à montrer. `keep`, celui qu'on a choisi, reste là même quand le tri change. */
+/** Les véhicules à montrer : ceux qui sont en route. `keep`, celui qu'on a choisi, reste là même quand le tri change. */
 export function shownVehicles(fleet: LiveFleet, filter: LiveFilter, line: LiveLine | null, keep: string | null, clock: FeedClock): LiveVehicle[] {
   return [...fleet.values()].filter((one) => {
-    if (freshnessOf(ageOf(one.report, clock.at, clock.since)) === null) return false;
+    if (one.parked || freshnessOf(ageOf(one.report, clock.at, clock.since)) === null) return false;
     if (one.id === keep) return true;
     if (line) return one.line === line;
     return filter === 'all' || lookOf(one.line).kind === filter;
@@ -149,16 +149,21 @@ export interface Departure {
   times: DepartureTime[];
 }
 
-/** Les prochains passages, réunis par ligne et destination, du plus proche au plus lointain. */
-export function departures(plan: LivePlan, calls: readonly StopCall[], now: number, most = 3): Departure[] {
+/**
+ * Les prochains passages, réunis par ligne et destination, du plus proche au plus lointain. `running` : pour un réseau qui
+ * ne dit pas quelles heures sont calculées en temps réel, ce sont celles des véhicules que l'on voit rouler.
+ */
+export function departures(plan: LivePlan, calls: readonly StopCall[], now: number, running: LiveFleet | null = null, most = 3): Departure[] {
   const out: Departure[] = [];
   for (const call of calls) {
     const line = (call.lineId !== null && plan.lineById.get(call.lineId)) || null;
-    const said = call.destination ?? '';
+    const end = call.end ? plan.stopByQuay.get(call.end) : undefined;
+    const said = call.destination ?? (end === undefined ? '' : headingTo(plan, line, end));
     // La destination écrite proprement par le plan, quand c'est la même.
     const to = line?.ways.find((way) => sameText(way.to, said))?.to ?? plan.spell(said);
     const key = `${call.lineId}/${to}`;
-    const time = { minutes: minutesUntil(call.at, now), at: call.at, live: call.live, tripId: call.tripId };
+    const live = call.live || (running !== null && vehicleOfTrip(running, call.tripId) !== null);
+    const time = { minutes: minutesUntil(call.at, now), at: call.at, live, tripId: call.tripId };
     const known = out.find((one) => one.key === key);
     if (!known) out.push({ key, line: lookOf(line, call.lineId), lineId: line?.id ?? null, to, times: [time] });
     else if (known.times.length < most) known.times.push(time);

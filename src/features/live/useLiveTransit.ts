@@ -5,7 +5,7 @@ import { AppState } from 'react-native';
 import type { CityNetwork, LiveNetwork } from '@/data/transport/liveNetworks';
 import { advanceFleet, type LiveFleet, type LivePlan, type LiveVehicle } from '@/domain/liveTransit';
 import { mergeBoards, type StopBoard, type StopCall } from '@/domain/stopTimes';
-import { fetchLiveVehicles, fetchStopBoards, loadLivePlan } from '@/services/liveTransit';
+import { fetchLiveVehicles, fetchStopBoards, fetchTripEnds, knownTripEnds, loadLivePlan } from '@/services/liveTransit';
 import { useIsOffline } from '@/services/network';
 
 /** Le réseau renouvelle ses positions deux à quatre fois par minute. */
@@ -14,7 +14,11 @@ const EVERY_MS = 15_000;
 const PATIENCE_MS = [15_000, 30_000, 60_000];
 /** Après une si longue absence, les véhicules se posent à leur place au lieu d'y courir. */
 const RESTART_MS = 90_000;
+/** À l'ouverture, on n'attend pas plus longtemps les courses du réseau. */
+const ENDS_WAIT_MS = 6_000;
+/** Passages d'un arrêt ; le fichier de tout un réseau, plus lourd, est relu moins souvent. */
 const BOARD_MS = 30_000;
+const TIMES_MS = 60_000;
 
 /** Vrai quand la personne regarde cet écran, l'app ouverte et du réseau : sinon, on ne demande rien. */
 export function useWatching(): { watching: boolean; offline: boolean } {
@@ -80,6 +84,13 @@ export interface LiveTransit {
 
 const NOTHING: LiveTransit = { plan: null, fleet: new Map(), gone: new Map(), feedAt: null, receivedAt: null, failing: false };
 
+/** Attend une réponse, mais pas au-delà de `ms`. */
+async function atMost(answer: Promise<unknown>, ms: number): Promise<void> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([answer, new Promise((resolve) => (timer = setTimeout(resolve, ms)))]);
+  clearTimeout(timer);
+}
+
 function missing(before: LiveTransit, fleet: LiveFleet): LiveFleet {
   const out = new Map<string, LiveVehicle>();
   for (const [id, vehicle] of [...before.gone, ...before.fleet]) if (!fleet.has(id)) out.set(id, vehicle);
@@ -95,14 +106,21 @@ export function useLiveTransit(network: LiveNetwork, active: boolean): LiveTrans
       if (signal.aborted) return false;
       if (plan) setState((before) => (before.plan === plan ? before : { ...before, plan }));
       const feed = plan && (await fetchLiveVehicles(network, signal));
+      // Où vont-ils ? Un véhicule nouveau se montre tout de suite, sa destination arrive après. Sauf la première fois : sans
+      // les courses du jour, on prendrait des véhicules rentrés au dépôt pour des véhicules en route.
+      const asked = plan && feed ? fetchTripEnds(network, plan, feed, signal) : null;
+      if (asked && !knownTripEnds(network)) await atMost(asked, ENDS_WAIT_MS);
       if (signal.aborted) return false;
       const now = Date.now();
+      const used = knownTripEnds(network);
       setState((before) => {
         if (!plan || !feed) return { ...before, failing: true };
         const known = before.receivedAt !== null && now - before.receivedAt < RESTART_MS ? before.fleet : NOTHING.fleet;
-        const fleet = advanceFleet(plan, known, feed);
+        const fleet = advanceFleet(plan, known, feed, used);
         return { plan, fleet, gone: missing(before, fleet), feedAt: feed.at, receivedAt: now, failing: false };
       });
+      const ends = await asked;
+      if (plan && feed && ends && ends !== used && !signal.aborted) setState((before) => ({ ...before, fleet: advanceFleet(plan, before.fleet, feed, ends) }));
       return !!feed;
     },
     [network],
@@ -137,13 +155,13 @@ const kept = new Map<string, LiveBoard & { at: number }>();
 const KEEP_MS = 120_000;
 
 /** Les prochains passages à ces quais (liste à mémoriser). `calls` : `null` tant que le réseau n'a rien dit. */
-export function useStopBoard(network: LiveNetwork, quays: readonly string[] | null, active: boolean, now: number): { calls: readonly StopCall[] | null; now: number; failing: boolean } {
-  const key = quays && network.board ? `${network.id}/${quays.join()}` : null;
+export function useStopBoard(network: LiveNetwork, plan: LivePlan | null, quays: readonly string[] | null, active: boolean, now: number): { calls: readonly StopCall[] | null; now: number; failing: boolean } {
+  const key = plan && quays && (network.board || network.times) ? `${network.id}/${quays.join()}` : null;
   const [answer, setAnswer] = useState<{ key: string; board: LiveBoard | null } | null>(null);
   const turn = useMemo(
     () => async (signal: AbortSignal) => {
-      if (!key || !quays) return true;
-      const boards = await fetchStopBoards(network, quays, signal);
+      if (!key || !plan || !quays) return true;
+      const boards = await fetchStopBoards(network, plan, quays, signal);
       if (signal.aborted) return false;
       const at = Date.now();
       const board = boards && { boards, shift: (boards.find((one) => one.at !== null)?.at ?? at) - at };
@@ -151,9 +169,9 @@ export function useStopBoard(network: LiveNetwork, quays: readonly string[] | nu
       setAnswer((before) => (board || before?.key !== key ? { key, board } : before));
       return !!board;
     },
-    [key, network, quays],
+    [key, network, plan, quays],
   );
-  useTurns(active && key !== null, BOARD_MS, turn);
+  useTurns(active && key !== null, network.times ? TIMES_MS : BOARD_MS, turn);
 
   const mine = answer?.key === key ? answer : null;
   const old = key ? kept.get(key) : undefined;

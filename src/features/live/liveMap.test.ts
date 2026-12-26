@@ -148,6 +148,13 @@ describe('prochains départs', () => {
     expect(departures(plan, [call('S9', null, 1)], now)).toEqual([expect.objectContaining({ lineId: null, to: '', line: expect.objectContaining({ name: 'S9' }) })]);
   });
 
+  it('un réseau qui ne dit pas ce qui est en temps réel : seuls les véhicules que l’on voit rouler le sont', () => {
+    const calls = [{ ...call('A', null, 4, false, 't-t1'), end: 'l' }, { ...call('A', null, 19, false, 'plus tard'), end: 'l' }, { ...call('7', null, 5, false, 'z'), end: 'nulle part' }];
+    const list = departures(plan, calls, now, fleet);
+    expect(list.map(({ to, times }) => [to, times.map(({ minutes, live }) => [minutes, live])])).toEqual([['Plage', [[4, true], [19, false]]], ['', [[5, false]]]]);
+    expect(departures(plan, calls, now)[0].times[0].live).toBe(false);
+  });
+
   it('retrouve le véhicule qui fera ce passage', () => {
     expect(vehicleOfTrip(fleet, 't-t1')?.id).toBe('t1');
     expect(vehicleOfTrip(fleet, 'autre')).toBeNull();

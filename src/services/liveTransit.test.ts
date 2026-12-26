@@ -2,6 +2,10 @@ import { LIVE_NETWORKS, type LiveNetwork } from '@/data/transport/liveNetworks';
 
 const PLAN = { version: 1, network: 'essai', date: '2026-12-26', until: '20270325', stops: [['Gare', 0, 0, ['1']]], lines: [{ id: 'A', name: 'A', kind: 'tram', ways: [{ dir: 0, to: 'Gare', shape: '????', stops: [0] }] }] };
 const network: LiveNetwork = { ...LIVE_NETWORKS[0], id: 'essai' };
+/** Un fichier de passages (heure 1000) d'une seule course, « t » sur la ligne A : quai « 1 » à 2000, puis « 9 » à 3000. */
+const TIMES = Array.from(atob('CggKAzIuMBjoBxIhCgFlGhwKBgoBdCoBQRIIEgMQ0A8iATESCBIDELgXIgE5'), (c) => c.charCodeAt(0));
+/** Un plan de deux arrêts : la gare (quai « 1 ») et la plage (quai « 9 »). */
+const readPlanOf = () => jest.requireActual<typeof import('@/domain/liveTransit')>('@/domain/liveTransit').readPlan({ ...PLAN, stops: [['Gare', 0, 0, ['1']], ['Plage', 0, 100, ['9']]] });
 const answer = (body: unknown, ok = true) => ({ ok, json: async () => body, arrayBuffer: async () => new Uint8Array(body as number[]).buffer });
 
 const fetchMock = jest.fn();
@@ -62,18 +66,66 @@ describe('positions et passages', () => {
     const { fetchLiveVehicles, fetchStopBoards } = service('https://exemple.test');
     fetchMock.mockRejectedValue(new Error('coupé'));
     expect(await fetchLiveVehicles(network)).toBeNull();
-    expect(await fetchStopBoards(network, ['1', '2'])).toBeNull();
-    expect(await fetchStopBoards(network, [])).toBeNull();
-    expect(await fetchStopBoards({ ...network, board: null }, ['1'])).toBeNull();
+    expect(await fetchStopBoards(network, readPlanOf(), ['1', '2'])).toBeNull();
+    expect(await fetchStopBoards(network, readPlanOf(), [])).toBeNull();
+    expect(await fetchStopBoards({ ...network, board: null }, readPlanOf(), ['1'])).toBeNull();
   });
 
   it('demande huit quais au plus et garde ceux qui répondent', async () => {
     const { fetchStopBoards } = service('https://exemple.test');
     const board = { Siri: { ServiceDelivery: { ResponseTimestamp: '2026-12-26T00:34:20Z', StopMonitoringDelivery: [{ MonitoredStopVisit: [] }] } } };
     fetchMock.mockResolvedValueOnce(answer({}, false)).mockResolvedValue(answer(board));
-    const boards = await fetchStopBoards(network, Array.from({ length: 12 }, (_, i) => `q${i}`));
+    const boards = await fetchStopBoards(network, readPlanOf(), Array.from({ length: 12 }, (_, i) => `q${i}`));
     expect(fetchMock).toHaveBeenCalledTimes(8);
     expect(boards).toHaveLength(7);
     expect(fetchMock.mock.calls[0][0]).toBe(network.board!('q0'));
+  });
+});
+
+describe('un réseau dont tous les passages sont dans un seul fichier', () => {
+  const heavy: LiveNetwork = { ...network, board: null, times: 'https://exemple.test/passages' };
+  const running = (tripId: string) => ({ at: 1000, vehicles: [{ id: 'V', lat: 0, lon: 0, bearing: null, at: null, routeId: 'A', tripId, direction: null, stopId: null, status: 'moving' as const, label: null }] });
+
+  it('le même fichier sert à tous les arrêts et aux destinations : une seule demande', async () => {
+    const { fetchStopBoards, fetchTripEnds, knownTripEnds } = service('https://exemple.test');
+    fetchMock.mockResolvedValue(answer(TIMES));
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toEqual([{ at: 1_000_000, calls: [{ lineId: 'A', tripId: 't', destination: null, end: '9', at: 2_000_000, live: false }] }]);
+    // Au bout de la ligne, plus de départ.
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['9'])).toEqual([{ at: 1_000_000, calls: [] }]);
+    expect(knownTripEnds(heavy)).toBeUndefined();
+    const ends = await fetchTripEnds(heavy, readPlanOf(), running('t'));
+    expect([...ends!]).toEqual([['t', { stop: 1, at: 3000 }]]);
+    expect(knownTripEnds(heavy)).toBe(ends);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith('https://exemple.test/passages', expect.objectContaining({ credentials: 'omit', referrerPolicy: 'no-referrer' }));
+  });
+
+  it('l’âge du fichier ne passe pas pour une horloge déréglée', async () => {
+    const { fetchStopBoards } = service('https://exemple.test');
+    fetchMock.mockResolvedValue(answer(TIMES));
+    const clock = jest.spyOn(Date, 'now');
+    clock.mockReturnValue(1_050_000);
+    expect((await fetchStopBoards(heavy, readPlanOf(), ['1']))![0].at).toBeNull();
+    clock.mockReturnValue(5_000_000);
+    expect((await fetchStopBoards(heavy, readPlanOf(), ['1']))![0].at).toBe(1_000_000);
+    clock.mockRestore();
+  });
+
+  it('ne relit pas les destinations connues, ni sans cesse une course que le fichier ne cite pas', async () => {
+    const { fetchTripEnds } = service('https://exemple.test');
+    fetchMock.mockResolvedValue(answer(TIMES));
+    const plan = readPlanOf();
+    expect(await fetchTripEnds(heavy, plan, running('t'))).not.toBeNull();
+    expect(await fetchTripEnds(heavy, plan, running('t'))).toBeNull();
+    expect(await fetchTripEnds(heavy, plan, running('inconnue'))).toBeNull();
+    expect(await fetchTripEnds({ ...heavy, times: null }, plan, running('inconnue'))).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('fichier abîmé : rien, et on pourra réessayer', async () => {
+    const { fetchStopBoards } = service('https://exemple.test');
+    fetchMock.mockResolvedValueOnce(answer(TIMES.slice(0, 30))).mockResolvedValueOnce(answer(TIMES));
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toBeNull();
+    expect(await fetchStopBoards(heavy, readPlanOf(), ['1'])).toHaveLength(1);
   });
 });

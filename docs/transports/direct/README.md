@@ -1,6 +1,6 @@
 # Les transports sur la carte en 3D
 
-- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (Bordeaux). Fabriqué par `gen.py`.
+- **« En direct »** : les véhicules d'un réseau qui publie leurs positions (Bordeaux, Brest). Fabriqué par `gen.py`.
 - **« Plan des lignes »** : les lignes et les arrêts des autres villes, sans véhicules. Fabriqué par `osm.py` (plus bas).
 
 ## « En direct » : les bus, trams et bateaux d'une ville
@@ -9,16 +9,30 @@ Deux sources par réseau, toujours publiées par le réseau lui-même en donnée
 
 1. **Le plan** (lignes, couleurs, tracés, arrêts) : son fichier d'horaires officiel (GTFS), allégé par `gen.py` en
    `public/transit/<réseau>.json`. FABRIQUÉ : ne jamais le modifier à la main.
-2. **Ce qui bouge** : la position des véhicules (GTFS-RT) et les prochains passages à un arrêt (SIRI), lus par l'app
-   pendant que l'écran est ouvert. Rien ne passe par notre serveur : le réseau autorise la lecture directe.
+2. **Ce qui bouge** : la position des véhicules (GTFS-RT) et les prochains passages (SIRI, arrêt par arrêt, ou GTFS-RT, tout
+   le réseau en un fichier), lus par l'app pendant que l'écran est ouvert. Rien ne passe par notre serveur : le réseau
+   autorise la lecture directe.
 
 | Réseau | Plan (GTFS) | Direct | Licence, crédit | Valable jusqu'au |
 |---|---|---|---|---|
 | `bordeaux` (TBM) | `https://bdx.mecatran.com/utw/ws/gtfsfeed/static/bordeaux?apiKey=…` | `…/gtfsfeed/vehicles/bordeaux`, `…/siri/2.0/bordeaux/stop-monitoring.json` | Licence Ouverte, « Bordeaux Métropole, TBM » | **25 mars 2027** |
+| `brest` (Bibus) | `https://www.data.gouv.fr/api/1/datasets/r/583d1419-058b-481b-b378-449cab744c82` | `https://proxy.transport.data.gouv.fr/resource/bibus-brest-gtfs-rt-vehicle-position` et `…-trip-update` | Licence Ouverte, « Brest métropole, Bibus » | **4 juillet 2027** |
 
 La clé de Bordeaux n'est pas un secret : c'est la clé publique imprimée dans le catalogue national,
 [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite)
 (`src/data/transport/liveNetworks.ts`).
+
+Tous les réseaux n'en disent pas autant. Brest ne donne ni l'heure d'une position, ni le sens, ni la destination, ni quelles
+heures sont calculées en temps réel. L'app ne complète pas, elle déduit seulement ce qui est sûr :
+
+- **l'heure** : une position date du relevé où l'on a VU le véhicule bouger (`dated: false`) ; jamais vu bouger, ou immobile
+  depuis dix minutes = « position non datée » ;
+- **le sens et la destination** : le dernier quai de sa course, lu dans le fichier des passages ; sinon la direction où il
+  regarde, et rien si deux destinations restent possibles (`sure`) ;
+- **« temps réel »** : seulement le passage d'un véhicule que l'on voit sur la carte ; les autres sont « horaire prévu »
+  (vérifié le 26/12/2026 : les heures d'une course en route bougent de minute en minute, celles des autres suivent l'horaire) ;
+- **en route ou garé** : la nuit, le relevé cite encore des véhicules rentrés au dépôt (treize, une à trois heures après la fin
+  de leur course). Course finie depuis cinq minutes et véhicule immobile : ni montré ni compté (`parked`).
 
 ### Refaire un plan
 

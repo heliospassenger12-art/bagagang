@@ -25,7 +25,6 @@
   {"id": "montpellier", "key": "montpellier", "name": "Montpellier", "country": "FR", "lat": 43.6109, "lon": 3.8763, "r": 9000, "open": "Comédie"},
   {"id": "nantes", "key": "nantes", "name": "Nantes", "country": "FR", "lat": 47.2172, "lon": -1.5534, "r": 9000},
   {"id": "lille", "key": "lille", "name": "Lille", "country": "FR", "lat": 50.6339, "lon": 3.0551, "r": 9000},
-  {"id": "brest", "key": "brest", "name": "Brest", "country": "FR", "lat": 48.3903, "lon": -4.4863, "r": 9000},
   {"id": "perpignan", "key": "perpignan", "name": "Perpignan", "country": "FR", "lat": 42.6976, "lon": 2.8954, "r": 9000},
   {"id": "mulhouse", "key": "mulhouse", "name": "Mulhouse", "country": "FR", "lat": 47.752, "lon": 7.3287, "r": 9000},
   {"id": "grenoble", "name": "Grenoble", "country": "FR", "lat": 45.1787, "lon": 5.7148, "r": 9000, "open": "Alsace - Lorraine"},

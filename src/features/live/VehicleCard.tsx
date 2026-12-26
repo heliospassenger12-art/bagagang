@@ -37,14 +37,16 @@ export function VehicleCard({ plan, vehicle, age, present, mine, time, timezone,
   const line = lookOf(vehicle.line, vehicle.report.routeId);
   const note = ageNote(age);
   const progress = progressOf(plan, vehicle);
-  const left = progress && mine ? stopsUntil(progress, mine.index) : null;
+  // Deux branches possibles : on dit le prochain arrêt, pas la suite.
+  const ahead = vehicle.sure ? progress : null;
+  const left = ahead && mine ? stopsUntil(ahead, mine.index) : null;
   const next = progress && progress.next >= 0 ? progress.stops[progress.next] : null;
 
   let where = t('live.off');
   if (next) where = t(progress?.atStop ? 'live.at' : 'live.next', { name: next.name });
   else if (progress) where = t('live.ended');
 
-  let yours = progress && next ? t('live.pickStop') : '';
+  let yours = ahead && next ? t('live.pickStop') : '';
   if (mine) {
     if (left === 0) yours = t('live.here');
     else if (left === null) yours = t('live.passed');
@@ -81,8 +83,8 @@ export function VehicleCard({ plan, vehicle, age, present, mine, time, timezone,
           ) : null}
         </>
       }>
-      {progress ? (
-        <VehicleStrip key={vehicle.id} line={line} progress={progress} place={placeBetweenStops(progress, vehicle.along)} ms={vehicle.ms} mine={mine?.index ?? null} onStop={onStop} />
+      {ahead ? (
+        <VehicleStrip key={vehicle.id} line={line} progress={ahead} place={placeBetweenStops(ahead, vehicle.along)} ms={vehicle.ms} mine={mine?.index ?? null} onStop={onStop} />
       ) : null}
       <View style={[styles.row, { gap: spacing.sm }]}>
         <View style={styles.flex}>

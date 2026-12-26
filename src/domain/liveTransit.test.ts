@@ -1,7 +1,7 @@
 import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 import {
-  advanceFleet, ageOf, decodeShape, destinationOf, freshnessOf, headingOf, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
-  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, type LiveFleet, type LonLat,
+  advanceFleet, ageOf, decodeShape, destinationOf, freshnessOf, headingOf, headingTo, kindsOf, linesAt, linesHere, locate, lookOf, mainWays, matchVehicle, measure, metresBetween,
+  placeBetweenStops, placesNear, pointAt, progressOf, readable, readPlan, samePlace, section, speller, stopsAlong, stopsNear, stopsUntil, trackOf, tracksOf, tripEnds, type LiveFleet, type LonLat, type TripEnds,
 } from './liveTransit';
 
 /** Un petit réseau : la ligne A va d'ouest en est sur 4 km, avec un arrêt tous les kilomètres. */
@@ -250,6 +250,70 @@ describe('véhicules suivis', () => {
   });
 });
 
+describe('un réseau qui en dit moins : ni l’heure, ni le sens, ni la destination', () => {
+  const silent = { at: null, direction: null };
+  const turn = (before: LiveFleet, when: number, km: number, over: Partial<ReportedVehicle> = {}, ends?: TripEnds) =>
+    advanceFleet(plan, before, feed(when, placed(km, { ...silent, ...over })), ends);
+
+  it('trouve le sens d’après l’endroit où le véhicule regarde', () => {
+    expect(matchVehicle(plan, tram, placed(2.5, { ...silent, bearing: 92 }))!.way.to).toBe('Plage');
+    expect(matchVehicle(plan, tram, placed(2.5, { ...silent, bearing: 268 }))!.way.to).toBe('Gare');
+    // Il a fait demi-tour au terminus : on ne garde pas l'ancien chemin.
+    const going = turn(none, 1000, 3.98, { bearing: 90 });
+    const back = turn(going, 1015, 3.9, { bearing: 271 }).get('T1')!;
+    expect([going.get('T1')!.way!.to, back.way!.to]).toEqual(['Plage', 'Gare']);
+  });
+
+  it('ne choisit pas entre deux destinations possibles', () => {
+    const before = turn(none, 1000, 1.5, { bearing: 90 }).get('T1')!;
+    expect(before.sure).toBe(false);
+    expect(destinationOf(plan, before)).toBeNull();
+    // Passé l'endroit où la ligne se sépare, il n'en reste qu'une.
+    expect(destinationOf(plan, turn(none, 1000, 2.5, { bearing: 90 }).get('T1')!)).toBe('Plage');
+  });
+
+  it('dit où va la course quand un autre fichier le donne', () => {
+    const ends = tripEnds(plan, new Map([['t', { quay: 'Port-aller', at: 1500 }], ['autre', { quay: 'inconnu', at: 1500 }]]));
+    expect([...ends]).toEqual([['t', { stop: 2, at: 1500 }]]);
+    const first = turn(none, 1000, 1.5, { bearing: 90 });
+    const known = turn(first, 1000, 1.5, { bearing: 90 }, ends).get('T1')!;
+    expect([known.sure, destinationOf(plan, known), known.way!.to]).toEqual([true, 'Port', 'Port']);
+    // Rien n'a changé depuis : le même objet.
+    expect(turn(new Map([['T1', known]]), 1015, 1.5, { bearing: 90 }, ends).get('T1')).toBe(known);
+    // Un bout de course absent de cette ligne : son nom, sans l'inventer sur le trajet.
+    expect(destinationOf(plan, turn(none, 1000, 1.5, {}, new Map([['t', { stop: 3, at: null }]])).get('T1')!)).toBe('Parc');
+    expect([headingTo(plan, tram, 2), headingTo(plan, tram, 3), headingTo(plan, null, 0)]).toEqual(['Port', 'Parc', 'Gare']);
+  });
+
+  it('ne prend pas un véhicule rentré au dépôt pour un véhicule en route', () => {
+    const over = (at: number | null) => new Map([['t', { stop: 4, at }]]);
+    const parked = (when: number, ends?: TripEnds, before = none) => turn(before, when, 4, {}, ends).get('T1')!.parked;
+    // Course finie depuis plus de cinq minutes, ou absente de celles du jour.
+    expect([parked(1000, over(600)), parked(1000, new Map())]).toEqual([true, true]);
+    // Elle finit à peine, elle roule encore, son heure n'est pas dite, ou l'on ne sait rien des courses.
+    expect([parked(1000, over(800)), parked(1000, over(2000)), parked(1000, over(null)), parked(1000)]).toEqual([false, false, false, false]);
+    // En retard, mais il bouge : il est bien en route.
+    const late = turn(turn(none, 1000, 3, {}, over(600)), 1015, 3.2, {}, over(600)).get('T1')!;
+    expect([late.parked, ageOf(late.report, 1015)]).toEqual([false, 0]);
+    // Un réseau qui date ses positions n'a pas besoin de cette règle.
+    expect(advanceFleet(plan, none, feed(1010, placed(4)), over(1)).get('T1')!.parked).toBe(false);
+  });
+
+  it('date une position du moment où le véhicule a bougé, jamais avant de l’avoir vu bouger', () => {
+    const first = turn(none, 1000, 1);
+    expect(ageOf(first.get('T1')!.report, 1000)).toBeNull();
+    const still = turn(first, 1015, 1);
+    expect(still.get('T1')).toBe(first.get('T1'));
+    const moved = turn(still, 1030, 1.2);
+    expect(ageOf(moved.get('T1')!.report, 1030)).toBe(0);
+    const waits = turn(moved, 1090, 1.2);
+    expect(waits.get('T1')).toBe(moved.get('T1'));
+    expect(ageOf(waits.get('T1')!.report, 1090)).toBe(60);
+    // Immobile depuis plus de dix minutes : on ne sait plus de quand elle date.
+    expect(ageOf(turn(waits, 1631, 1.2).get('T1')!.report, 1631)).toBeNull();
+  });
+});
+
 describe('arrêts devant le véhicule', () => {
   const follow = (over: Partial<ReportedVehicle>, km = 1.4) => progressOf(plan, advanceFleet(plan, none, feed(1010, placed(km, over))).get('T1')!)!;
 
@@ -274,7 +338,7 @@ describe('arrêts devant le véhicule', () => {
 
   it('trouve les arrêts autour d’un point et la destination', () => {
     expect(stopsNear(plan, at(1.1), 2, 1500).map(({ stop: { name }, metres }) => [name, Math.round(metres / 100)])).toEqual([['Mairie', 1], ['Port', 9]]);
-    const vehicle = advanceFleet(plan, none, feed(1010, placed(1))).get('T1')!;
+    const vehicle = advanceFleet(plan, none, feed(1010, placed(3))).get('T1')!;
     expect(destinationOf(plan, vehicle)).toBe('Plage');
     expect(destinationOf(plan, { ...vehicle, report: { ...vehicle.report, label: 'PLAGE' } })).toBe('Plage');
     expect(destinationOf(plan, { ...vehicle, report: { ...vehicle.report, label: 'DEPOT DU PORT' } })).toBe('Depot du Port');

@@ -1,9 +1,20 @@
-import { readVehicleFeed } from './gtfsRealtime';
+import { readCallFeed, readVehicleFeed } from './gtfsRealtime';
 
 /** Vrai relevé de TBM (Bordeaux), 25/12/2026 à 22 h 58 UTC, réduit à un bus et deux trams (Licence Ouverte). */
 const SAMPLE =
   'Cg0KAzIuMBAAGKDqu9kGEoYBChVSVFZQOlQ6Yl8yNjg0MzYwNTdfMjUibQoWCg5iXzI2ODQzNjA1N18yNSoCMDcwARIdDQCVM0IVmtoCvx0AAIdDIQAAAAAALMRALRzHsUAYHSACKJTqu9kGOgQyMTY4QiQKDWluZW8tYnVzOjE3MjMSE0MuQ0lBTCBCT1JERUFVWCBMQUMStAEKLVJUVlA6VDo1NTk4NDM5NS0yMDI3X0hJVkVSLVRSX0MwMS1EaW1hbmNoZS0xMSKCAQouCiY1NTk4NDM5NS0yMDI3X0hJVkVSLVRSX0MwMS1EaW1hbmNoZS0xMSoCNjAwARIdDXR3M0IVcnUMvx0AAD9DIQAAAAAADJRALVVV1UAYBCABKJ7qu9kGOgQ1NTI5QiEKDmluZW8tdHJhbToxMzA4Eg9GcmFuY2UgQWxvdWV0dGUSswEKLVJUVlA6VDo1NTk4NDA4My0yMDI3X0hJVkVSLVRSX0MwMS1EaW1hbmNoZS0xMSKBAQouCiY1NTk4NDA4My0yMDI3X0hJVkVSLVRSX0MwMS1EaW1hbmNoZS0xMSoCNjEwARIdDZpaM0IVQDkRvx0AABpDIQAAAAAA/rtALXIcl0AYDyACKIrqu9kGOgQzNzczQiAKDmluZW8tdHJhbToyNTE5Eg5MZXMgUHlyw6luw6llcw==';
-const bytes = () => Uint8Array.from(atob(SAMPLE), (c) => c.charCodeAt(0));
+/** Vrai fichier de passages de Bibus (Brest), 26/12/2026 à 3 h 38 UTC, réduit à deux courses du tram B (Licence Ouverte). */
+const CALLS =
+  'Cg0KAzIuMBAAGJ3tvNkGEokDCg10cmlwOjE4MDg3NjgzGvcCCg0KCDE4MDg3NjgzKgFCEhwIARIGEM2CvdkGGgYQzYK92QYiCENIVV9DX1RBEhwIAhIGEOyDvdkGGgYQ7IO92QYiCFJJVkVTX1RBEhwIAxIGENqEvdkGGgYQ2oS92QYiCEJFUkdPX1RBEhwIBBIGENKFvdkGGgYQ0oW92QYiCFBBVElOX1RBEhwIBRIGEMCGvdkGGgYQwIa92QYiCEtFUkdPX1RBEhwIBhIGEMKHvdkGGgYQwoe92QYiCFVOSVZFX1RBEhwIBxIGELqIvdkGGgYQuoi92QYiCENJVEVVX1RBEhwICBIGELyJvdkGGgYQvIm92QYiCEFMQjFFX1RBEhwICRIGEKCKvdkGGgYQoIq92QYiCENIVV9NX1RBEhwIChIGEPKKvdkGGgYQ8oq92QYiCEZJQ19MSUIyEhwICxIGEJiLvdkGGgYQmIu92QYiCExJQlFaX1RBEhwIDBIGELiMvdkGGgYQuIy92QYiCEdBUl9HX1RSEokDCg10cmlwOjE4MDg3NjQ1GvcCCg0KCDE4MDg3NjQ1KgFCEhwIARIGELb8vNkGGgYQiP682QYiCEdBUl9HX1RSEhwIAhIGEID/vNkGGgYQgP+82QYiCExJQlFaX1RSEhwIAxIGEKb/vNkGGgYQpv+82QYiCEZJQ19MSUIyEhwIBBIGEPj/vNkGGgYQ+P+82QYiCENIVV9NX1RSEhwIBRIGENyAvdkGGgYQ3IC92QYiCEFMQjFFX1RSEhwIBhIGEN6BvdkGGgYQ3oG92QYiCENJVEVVX1RSEhwIBxIGENaCvdkGGgYQ1oK92QYiCFVOSVZFX1RSEhwICBIGENiDvdkGGgYQ2IO92QYiCEtFUkdPX1RSEhwICRIGEMaEvdkGGgYQxoS92QYiCFBBVElOX1RSEhwIChIGEL6FvdkGGgYQvoW92QYiCEJFUkdPX1RSEhwICxIGEKyGvdkGGgYQrIa92QYiCFJJVkVTX1RSEhwIDBIGEPSHvdkGGgYQ9Ie92QYiCENIVV9DX1RB';
+const bytes = (sample = SAMPLE) => Uint8Array.from(atob(sample), (c) => c.charCodeAt(0));
+
+// De quoi écrire un petit fichier à la main.
+const varint = (value: number): number[] => (value < 128 ? [value] : [(value % 128) + 128, ...varint(Math.floor(value / 128))]);
+const block = (field: number, inside: number[]) => [field * 8 + 2, ...varint(inside.length), ...inside];
+const text = (field: number, value: string) => block(field, [...value].map((c) => c.charCodeAt(0)));
+const number = (field: number, value: number) => [field * 8, ...varint(value)];
+const float = (field: number, value: number) => [field * 8 + 5, ...new Uint8Array(new Float32Array([value]).buffer)];
+const HEADER = block(1, text(1, '2.0'));
 
 describe('positions en direct (GTFS-Realtime)', () => {
   it('lit un vrai relevé du réseau', () => {
@@ -29,15 +40,59 @@ describe('positions en direct (GTFS-Realtime)', () => {
   });
 
   it('écarte un véhicule sans vraie position et garde l’annonce la plus récente', () => {
-    const text = (field: number, value: string) => [field * 8 + 2, value.length, ...[...value].map((c) => c.charCodeAt(0))];
-    const block = (field: number, inside: number[]) => [field * 8 + 2, inside.length, ...inside];
-    const float = (field: number, value: number) => [field * 8 + 5, ...new Uint8Array(new Float32Array([value]).buffer)];
     const vehicle = (id: string, lat: number, lon: number, at: number) =>
-      block(2, [...text(1, `e${id}${at}`), ...block(4, [...block(2, [...float(1, lat), ...float(2, lon)]), 5 * 8, at, ...block(8, text(1, id))])]);
-    const feed = Uint8Array.from([...block(1, [...text(1, '2.0')]), ...vehicle('A', 0, 0, 1), ...vehicle('B', 44.8, -0.5, 9), ...vehicle('B', 44.9, -0.5, 3)]);
+      block(2, [...text(1, `e${id}${at}`), ...block(4, [...block(2, [...float(1, lat), ...float(2, lon)]), ...number(5, at), ...block(8, text(1, id))])]);
+    const feed = Uint8Array.from([...HEADER, ...vehicle('A', 0, 0, 1), ...vehicle('B', 44.8, -0.5, 9), ...vehicle('B', 44.9, -0.5, 3)]);
     const { at, vehicles } = readVehicleFeed(feed);
     expect(at).toBeNull();
     expect(vehicles.map(({ id, at: when }) => [id, when])).toEqual([['B', 9]]);
     expect(vehicles[0]).toMatchObject({ bearing: null, routeId: null, direction: null, stopId: null, label: null, status: 'moving' });
+  });
+});
+
+describe('passages de tout un réseau (GTFS-Realtime)', () => {
+  const ANY = { has: () => true };
+
+  it('lit un vrai fichier : les heures aux quais demandés, et où va chaque course', () => {
+    const { at, calls, ends } = readCallFeed(bytes(CALLS), new Set(['LIBQZ_TA', 'LIBQZ_TR']), ANY);
+    expect(new Date(at! * 1000).toISOString()).toMatch(/^2026-12-26T03:38/);
+    expect(calls.map(({ tripId, routeId, quay, end, at: when }) => [tripId, routeId, quay, end, new Date(when * 1000).toISOString().slice(11, 16)])).toEqual([
+      ['18087683', 'B', 'LIBQZ_TA', 'GAR_G_TR', '04:42'],
+      ['18087645', 'B', 'LIBQZ_TR', 'CHU_C_TA', '04:16'],
+    ]);
+    // Le bout de chaque course, et l'heure où elle doit y arriver.
+    expect([...ends].map(([trip, { quay, at: when }]) => [trip, quay, new Date(when! * 1000).toISOString().slice(11, 16)])).toEqual([['18087683', 'GAR_G_TR', '04:44'], ['18087645', 'CHU_C_TA', '04:35']]);
+  });
+
+  it('au terminus on descend : ce n’est pas un départ', () => {
+    const { calls } = readCallFeed(bytes(CALLS), new Set(['GAR_G_TR', 'CHU_C_TA']), ANY);
+    expect(calls.map(({ tripId, quay }) => [tripId, quay])).toEqual([['18087683', 'CHU_C_TA'], ['18087645', 'GAR_G_TR']]);
+  });
+
+  it('un bus qui va faire demi-tour plus loin finit au dernier arrêt où l’on descend', () => {
+    const { calls, ends } = readCallFeed(bytes(CALLS), new Set(['LIBQZ_TA']), { has: (quay) => quay !== 'GAR_G_TR' });
+    expect([...ends].map(([trip, { quay }]) => [trip, quay])).toEqual([['18087683', 'LIBQZ_TA'], ['18087645', 'CHU_C_TA']]);
+    // Tout le monde descend à « Liberté Quartz » : pour cette course, ce n'est donc plus un départ.
+    expect(calls).toEqual([]);
+  });
+
+  it('oublie une course supprimée, un arrêt sauté et un retard sans heure', () => {
+    const call = (quay: string, time: number, skipped = false) => block(2, [...block(2, time ? number(2, time) : number(1, 60)), ...text(4, quay), ...(skipped ? number(5, 1) : [])]);
+    const trip = (id: string, calls: number[], relation = 0) => block(2, [...text(1, id), ...block(3, [...block(1, [...text(1, id), ...(relation ? number(4, relation) : [])]), ...calls])]);
+    const feed = Uint8Array.from([
+      ...HEADER,
+      ...trip('bonne', [...call('Q', 5000), ...call('Z', 6000)]),
+      ...trip('supprimée', [...call('Q', 5100), ...call('Z', 6100)], 3),
+      ...trip('saute', [...call('Q', 5200, true), ...call('Z', 6200)]),
+      ...trip('retard', [...call('Q', 0), ...call('Z', 6300)]),
+    ]);
+    const { calls, ends } = readCallFeed(feed, new Set(['Q']), ANY);
+    expect(calls).toEqual([{ tripId: 'bonne', routeId: null, quay: 'Q', at: 5000, end: 'Z' }]);
+    expect([...ends]).toEqual([['bonne', { quay: 'Z', at: 6000 }], ['saute', { quay: 'Z', at: 6200 }], ['retard', { quay: 'Z', at: 6300 }]]);
+  });
+
+  it('refuse un fichier coupé ou inattendu', () => {
+    expect(() => readCallFeed(bytes(CALLS).slice(0, 300), new Set(), ANY)).toThrow('gtfs-rt');
+    expect(() => readCallFeed(new Uint8Array(0), new Set(), ANY)).toThrow('fichier inattendu');
   });
 });

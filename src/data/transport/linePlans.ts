@@ -43,7 +43,6 @@ export const LINE_PLANS: readonly LinePlan[] = [
   { id: 'montpellier', cityKey: 'montpellier', city: 'Montpellier', at: [43.6084, 3.8798], radiusKm: 17, lines: { tram: 6 } },
   { id: 'nantes', cityKey: 'nantes', city: 'Nantes', at: [47.2146, -1.5559], radiusKm: 17, lines: { tram: 5, boat: 4 } },
   { id: 'lille', cityKey: 'lille', city: 'Lille', at: [50.6375, 3.0710], radiusKm: 17, lines: { metro: 2, tram: 3 } },
-  { id: 'brest', cityKey: 'brest', city: 'Brest', at: [48.3903, -4.4852], radiusKm: 17, lines: { tram: 2, cable: 1 } },
   { id: 'mulhouse', cityKey: 'mulhouse', city: 'Mulhouse', at: [47.7495, 7.3404], radiusKm: 17, lines: { tram: 4 } },
   { id: 'grenoble', cityKey: null, city: 'Grenoble', at: [45.1889, 5.7194], radiusKm: 17, lines: { tram: 5 } },
   { id: 'rennes', cityKey: null, city: 'Rennes', at: [48.1146, -1.6805], radiusKm: 17, lines: { metro: 2 } },

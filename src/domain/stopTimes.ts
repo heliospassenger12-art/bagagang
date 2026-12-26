@@ -1,12 +1,16 @@
 /**
- * Prochains passages à un arrêt, au format « SIRI » (norme européenne des transports en commun).
+ * Prochains passages à un arrêt : réponse d'un quai au format « SIRI » (norme européenne des transports en commun), ou
+ * fichier de tout le réseau (`gtfsRealtime.ts`).
  * On distingue toujours une heure calculée d'après la position du véhicule d'un simple horaire prévu.
  */
+import type { CallFeed } from './gtfsRealtime';
 
 export interface StopCall {
   lineId: string | null;
   tripId: string | null;
   destination: string | null;
+  /** Le dernier quai de la course, quand le réseau ne dit que ça de sa destination. */
+  end?: string | null;
   /** Heure de passage, en millisecondes. */
   at: number;
   /** Vrai : calculée en temps réel par le réseau ; faux : horaire prévu. */
@@ -55,6 +59,17 @@ export function readStopBoard(json: unknown): StopBoard {
     }
   }
   return { at: time(service.ResponseTimestamp), calls: calls.sort((a, b) => a.at - b.at) };
+}
+
+/**
+ * Les passages lus dans le fichier de tout le réseau. Il mêle les courses en route et celles de la journée : rien n'y dit
+ * qu'une heure est calculée en temps réel, c'est le véhicule vu sur la carte qui le prouvera (`departures`).
+ */
+export function boardOfCalls({ at, calls }: CallFeed): StopBoard {
+  return {
+    at: at === null ? null : at * 1000,
+    calls: calls.map((call) => ({ lineId: call.routeId, tripId: call.tripId, destination: null, end: call.end, at: call.at * 1000, live: false })).sort((a, b) => a.at - b.at),
+  };
 }
 
 /** Réunit les quais d'un arrêt : un passage n'y est qu'une fois, ceux d'il y a plus de 30 s sont partis. */

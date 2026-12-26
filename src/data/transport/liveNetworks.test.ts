@@ -36,7 +36,9 @@ describe.each(LIVE_NETWORKS.map((network) => [network.id, network] as const))('r
   });
 
   it('est lu en sécurité, depuis un site autorisé, avec son crédit', () => {
-    for (const url of [network.vehicles, network.board?.('1 2') ?? network.vehicles]) {
+    // Les prochains passages viennent de l'arrêt demandé, ou d'un fichier de tout le réseau : jamais des deux.
+    expect(network.board !== null && network.times !== null).toBe(false);
+    for (const url of [network.vehicles, network.board?.('1 2'), network.times].filter((one) => typeof one === 'string')) {
       expect(url).toMatch(/^https:\/\//);
       expect(url).not.toContain(' ');
       expect(csp).toContain(`'${new URL(url).origin}'`);

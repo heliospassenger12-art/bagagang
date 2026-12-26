@@ -24,7 +24,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', '..', 'public', 'transit')
 # Un tracé est allégé tant qu'il ne s'écarte pas de plus de 3 mètres du vrai.
 TOLERANCE = 3.0
-KINDS = {'0': 'tram', '1': 'metro', '2': 'train', '3': 'bus', '4': 'boat', '5': 'tram', '7': 'tram', '11': 'bus', '12': 'metro'}
+KINDS = {'0': 'tram', '1': 'metro', '2': 'train', '3': 'bus', '4': 'boat', '5': 'tram', '6': 'cable', '7': 'funicular', '11': 'bus', '12': 'metro'}
+ORDER = ['metro', 'tram', 'train', 'funicular', 'cable', 'boat', 'bus']
+# Un réseau qui ne réunit pas ses quais : ceux du même nom, si proches, sont un seul arrêt.
+SAME_STOP = 200
 
 
 def kind_of(route_type):
@@ -32,7 +35,7 @@ def kind_of(route_type):
     if route_type in KINDS:
         return KINDS[route_type]
     family = int(route_type or 3) // 100
-    return {1: 'train', 2: 'bus', 4: 'metro', 7: 'bus', 8: 'bus', 9: 'tram', 10: 'boat', 12: 'boat', 14: 'tram'}.get(family, 'bus')
+    return {1: 'train', 2: 'bus', 4: 'metro', 7: 'bus', 8: 'bus', 9: 'tram', 10: 'boat', 12: 'boat', 13: 'cable', 14: 'funicular'}.get(family, 'bus')
 
 
 def name_of(route, kind):
@@ -42,6 +45,11 @@ def name_of(route, kind):
     if kind == 'boat' and name.isdigit() and title and len(title) <= 14:
         return re.sub(r'^le ', '', title, flags=re.I).capitalize()
     return name
+
+
+def metres(a, b):
+    """Distance entre deux points (latitude, longitude)."""
+    return math.hypot((a[1] - b[1]) * 111320 * math.cos(math.radians(a[0])), (a[0] - b[0]) * 110574)
 
 
 def rows(archive, name):
@@ -134,7 +142,8 @@ def main():
             sample[trip['trip_id']] = key
     calls = collections.defaultdict(list)
     for row in rows(archive, 'stop_times.txt'):
-        if row['trip_id'] in sample:
+        # Ni montée ni descente : un repère du conducteur (aiguillage, demi-tour), pas un arrêt.
+        if row['trip_id'] in sample and not (row.get('pickup_type') == '1' and row.get('drop_off_type') == '1'):
             calls[row['trip_id']].append((int(row['stop_sequence']), row['stop_id']))
 
     shapes = collections.defaultdict(list)
@@ -144,8 +153,10 @@ def main():
             shapes[row['shape_id']].append((int(row['shape_pt_sequence']), float(row['shape_pt_lat']), float(row['shape_pt_lon'])))
 
     stops = {s['stop_id']: s for s in rows(archive, 'stops.txt')}
-    # Un arrêt = son nom et ses quais (un par sens) ; « parent_station » les réunit quand le réseau le donne.
+    # Un arrêt = son nom et ses quais (un par sens) ; « parent_station » les réunit quand le réseau le donne, sinon leur nom.
     areas, area_of = [], {}
+    alone = not any(stop.get('parent_station') for stop in stops.values())
+    namesakes = collections.defaultdict(list)
 
     def area(stop_id):
         if stop_id in area_of:
@@ -155,8 +166,13 @@ def main():
         home = parent if parent in stops else stop_id
         if home not in area_of or home == stop_id:
             base = stops[home]
-            area_of[home] = len(areas)
-            areas.append({'name': ' '.join(base['stop_name'].split()), 'lat': float(base['stop_lat']), 'lon': float(base['stop_lon']), 'quays': []})
+            name, place = ' '.join(base['stop_name'].split()), (float(base['stop_lat']), float(base['stop_lon']))
+            twin = next((at for at in namesakes[name] if metres((areas[at]['lat'], areas[at]['lon']), place) <= SAME_STOP), None) if alone else None
+            if twin is None:
+                twin = len(areas)
+                areas.append({'name': name, 'lat': place[0], 'lon': place[1], 'quays': []})
+                namesakes[name].append(twin)
+            area_of[home] = twin
         area_of[stop_id] = area_of[home]
         areas[area_of[stop_id]]['quays'].append(stop_id)
         return area_of[stop_id]
@@ -193,7 +209,7 @@ def main():
             'trips': total,
             'ways': out,
         })
-    lines.sort(key=lambda line: ({'metro': 0, 'tram': 1, 'train': 2, 'boat': 3, 'bus': 4}[line['kind']], -line['trips']))
+    lines.sort(key=lambda line: (ORDER.index(line['kind']), -line['trips']))
     result = {
         'version': 1,
         'network': network,

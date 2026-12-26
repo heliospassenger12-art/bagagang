@@ -176,6 +176,13 @@ export default function TransportScreen() {
     </View>
   );
 
+  // Juste au-dessus des solutions qu'elle concerne : sous la carte de la ville, qui, elle, connaît ses lignes.
+  const generic = city.generic ? (
+    <Text variant="callout" tone="secondary">
+      {t('transport.genericNote', { city: city.name })}
+    </Text>
+  ) : null;
+
   // La ville sur la carte en 3D, à la place de son illustration : ses bus en direct si son réseau les donne, sinon ses lignes.
   const network = cityNetworkOf(city.name);
   const banner = <CityBanner name={city.name} />;
@@ -183,6 +190,7 @@ export default function TransportScreen() {
   const place = (
     <>
       {!network ? banner : isLive(network) ? <LiveCard network={network} onPress={seeNetwork} /> : <PlanCard key={network.id} network={network} fallback={banner} onPress={seeNetwork} />}
+      {generic}
       {/* Un menu : une ligne par famille, repliée. On touche pour dérouler ses options (une seule à la fois). */}
       <View style={{ gap: spacing.sm }} accessibilityLabel={t('transport.filters')}>
         {sections.map((section) => {
@@ -342,11 +350,7 @@ export default function TransportScreen() {
             </Text>
           </View>
         ) : null}
-        {city.generic && tab !== 'lines' ? (
-          <Text variant="callout" tone="secondary">
-            {t('transport.genericNote', { city: city.name })}
-          </Text>
-        ) : null}
+        {tab === 'leg' || tab === 'arrival' ? generic : null}
         {tab === 'leg' ? (
           legPanel
         ) : tab === 'arrival' ? (

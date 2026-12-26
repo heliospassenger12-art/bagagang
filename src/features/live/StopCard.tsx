@@ -16,6 +16,8 @@ interface StopCardProps {
   /** `null` : le réseau n'a pas encore répondu. */
   departures: readonly Departure[] | null;
   failing: boolean;
+  /** Nom du réseau : c'est lui qui annonce les passages. */
+  brand: string;
   timezone: string;
   /** Hauteur que la fiche peut prendre avant de défiler. */
   maxHeight: number;
@@ -27,7 +29,7 @@ interface StopCardProps {
 }
 
 /** Un arrêt : ses lignes et ses prochains départs. Toucher un départ montre le véhicule qui arrive. */
-export function StopCard({ stop, lines, departures, failing, timezone, maxHeight, onMap, onPick, onLine, onClose }: StopCardProps) {
+export function StopCard({ stop, lines, departures, failing, brand, timezone, maxHeight, onMap, onPick, onLine, onClose }: StopCardProps) {
   const { colors, spacing } = useTheme();
   return (
     <LivePanel
@@ -65,7 +67,7 @@ export function StopCard({ stop, lines, departures, failing, timezone, maxHeight
         <View style={[styles.empty, { gap: spacing.sm }]}>
           {departures || failing ? <Icon name={departures ? 'moon-outline' : 'cloud-offline-outline'} size={18} tone="tertiary" /> : <ActivityIndicator color={colors.primary} />}
           <Text variant="subhead" tone="secondary" style={styles.flex} testID="live-stop-empty">
-            {t(departures ? 'live.noDepartures' : failing ? 'live.boardSilent' : 'live.connecting')}
+            {departures ? t('live.noDepartures', { brand }) : t(failing ? 'live.boardSilent' : 'live.connecting')}
           </Text>
         </View>
       )}

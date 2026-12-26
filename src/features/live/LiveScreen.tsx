@@ -71,16 +71,17 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   const stop = stopIndex !== null && plan ? plan.stops[stopIndex] : null;
   const present = vehicleId === null ? undefined : fleet.get(vehicleId);
   const vehicle = present ?? (vehicleId === null ? undefined : gone.get(vehicleId)) ?? null;
-  const progress = vehicle && plan ? progressOf(plan, vehicle) : null;
+  // Sa suite, seulement si l'on sait où il va.
+  const progress = vehicle?.sure && plan ? progressOf(plan, vehicle) : null;
   // « Votre arrêt » : cet endroit, même si l'on a touché l'arrêt de bus et que c'est un tram qui vient.
   const place = useMemo(() => (stop && plan ? samePlace(plan, stop.index) : []), [stop, plan]);
   const mineIndex = progress ? [...progress.way.stops.slice(Math.max(0, progress.next)), ...progress.way.stops].find((index) => place.includes(index)) : undefined;
   const mine = plan && mineIndex !== undefined ? plan.stops[mineIndex] : null;
 
   const focusLine = vehicle ? (vehicle.way ? vehicle.line : null) : line;
-  const focusWay = vehicle?.way ?? null;
+  const focusWay = (vehicle?.sure && vehicle.way) || null;
   const focus = useMemo<LiveFocus | null>(() => (focusLine ? { line: focusLine, way: focusWay } : null), [focusLine, focusWay]);
-  const running = useMemo(() => shownVehicles(fleet, 'all', null, null, clock), [fleet, clock]);
+  const onRoad = useMemo(() => shownVehicles(fleet, 'all', null, null, clock), [fleet, clock]);
   const vehicles = useMemo(
     () => (plan ? shownVehicles(fleet, filter, line, vehicleId, clock).map((one) => earthVehicle(plan, one, clock, ageNote)) : []),
     [plan, fleet, filter, line, vehicleId, clock],
@@ -93,8 +94,9 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     if (vehicleId !== null) return mine?.quays ?? null;
     return plan && place.length > 0 ? place.flatMap((index) => plan.stops[index].quays) : null;
   }, [vehicleId, mine, plan, place]);
-  const board = useStopBoard(network, quays, watching, now);
-  const nextOnes = useMemo(() => (plan && board.calls ? departures(plan, board.calls, board.now) : null), [plan, board.calls, board.now]);
+  const board = useStopBoard(network, plan, quays, watching, now);
+  const running = network.times ? fleet : null;
+  const nextOnes = useMemo(() => (plan && board.calls ? departures(plan, board.calls, board.now, running) : null), [plan, board.calls, board.now, running]);
   const passage = useMemo(() => {
     const trip = present?.report.tripId;
     return (trip && nextOnes?.flatMap(({ times }) => times).find((time) => time.tripId === trip)) || null;
@@ -216,7 +218,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
   if (feedAt === null) status = offline ? t('live.offline') : failing ? t('live.silent') : status;
   else if (!live) status = t('live.since', { time: waited < 90 ? `${Math.round(waited / 15) * 15} s` : t('live.minutes', { count: Math.round(waited / 60) }) });
   // Le réseau n'est nommé que quand il parle : sinon, toute la place va à ce qui ne va pas.
-  else status = t('live.network', { status: running.length > 0 ? tn('live.running', running.length) : t('live.nothing'), brand: network.brand });
+  else status = t('live.network', { status: onRoad.length > 0 ? tn('live.running', onRoad.length) : t('live.nothing'), brand: network.brand });
 
   const base = here ?? lodging;
   const nearby = useMemo(() => (plan ? placesNear(plan, base ? lonLat(base) : near, NEAR_STOPS.count, NEAR_STOPS.metres) : []), [plan, base, near]);
@@ -232,7 +234,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     () => ({
       title: t('live.cityTitle', { city: network.city }),
       lines: [
-        t('live.help', { brand: network.brand }),
+        t(network.dated ? 'live.help' : 'live.helpUndated', { brand: network.brand }),
         t('live.helpTouch'),
         t('live.helpPrivate'),
         ...(plan ? [t('live.helpSource', { credit: network.credit, date: formatDayLong(plan.date) })] : []),
@@ -271,6 +273,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
         lines={linesHere(plan, stop.index)}
         departures={nextOnes}
         failing={board.failing || offline}
+        brand={network.brand}
         timezone={network.timezone}
         maxHeight={Math.round(Math.min(300, window.height * 0.32))}
         onMap={(tripId) => vehicleOfTrip(fleet, tripId) !== null}
@@ -281,7 +284,7 @@ export function LiveScreen({ network, lodging = null }: LiveScreenProps) {
     );
   } else if (plan && line) {
     shown = `line-${line.id}`;
-    card = <LineCard line={line} traffic={lineTraffic(plan, running, line, near)} onPick={ride} onClose={() => setLineId(null)} />;
+    card = <LineCard line={line} traffic={lineTraffic(plan, onRoad, line, near)} onPick={ride} onClose={() => setLineId(null)} />;
   }
 
   const sketch = (

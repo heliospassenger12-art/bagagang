@@ -8,13 +8,14 @@ export const live = {
   entryA11y: 'Voir les transports de {city} rouler en direct sur la carte',
 
   help: 'Chaque véhicule est à sa dernière position connue, donnée par {brand}. Elle a en général moins d’une minute.',
+  helpUndated: 'Chaque véhicule est à sa dernière position donnée par {brand}, qui n’en dit pas l’heure. « En direct » veut dire qu’il vient de bouger.',
   helpTouch: 'Touchez un véhicule pour le suivre, puis votre arrêt sur sa ligne : on compte les arrêts pour vous. Touchez un arrêt pour ses prochains départs.',
   helpPrivate: 'Votre position et votre logement restent sur votre téléphone.',
   helpSource: 'Positions, lignes et horaires : {credit} (Licence Ouverte). Plan des lignes du {date}.',
 
   connecting: 'Connexion au réseau…',
   running: { one: '{count} en route', other: '{count} en route' },
-  nothing: 'Rien ne roule en ce moment',
+  nothing: 'Aucun véhicule en vue',
   network: '{status} · {brand}',
   offline: 'Pas de connexion',
   silent: 'Le réseau ne répond pas',
@@ -25,7 +26,7 @@ export const live = {
   kind: { metro: 'Métro', tram: 'Tram', train: 'Train', funicular: 'Funiculaire', cable: 'Téléphérique', bus: 'Bus', boat: 'Bateau' },
   lines: 'Lignes',
   linesTitle: 'Toutes les lignes',
-  linesIdle: { one: '{count} autre ligne, sans véhicule en route', other: '{count} autres lignes, sans véhicule en route' },
+  linesIdle: { one: '{count} autre ligne, sans véhicule en vue', other: '{count} autres lignes, sans véhicule en vue' },
   lineA11y: '{kind} {name}, {count} en route',
 
   zoomIn: 'S’approcher',
@@ -74,7 +75,7 @@ export const live = {
   then: 'puis {list}',
   andThen: 'et',
   departures: 'Prochains départs',
-  noDepartures: 'Aucun passage annoncé pour l’instant.',
+  noDepartures: '{brand} n’annonce aucun passage ici pour l’instant.',
   boardSilent: 'Horaires indisponibles pour l’instant.',
   realTime: 'temps réel',
   planned: 'horaire prévu',
@@ -82,7 +83,7 @@ export const live = {
   seeOnMapA11y: 'Toucher pour le voir sur la carte',
 
   towards: 'Voir un véhicule vers {name}, {count} en route',
-  noneOnLine: 'Aucun véhicule sur cette ligne en ce moment',
+  noneOnLine: 'Aucun véhicule ne donne sa position ici',
 
   notHere: 'Pas encore de plan ici',
   notHereHint: 'BagaGang connaît les lignes de {count} villes, pas encore celle-ci.',

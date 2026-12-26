@@ -84,6 +84,9 @@ l'iPhone).
   serveur de données ouvertes de **Bordeaux Métropole**, tenu par la société Mecatran. Il voit votre adresse IP et, si
   vous touchez un arrêt, le nom de cet arrêt ; jamais votre nom, votre voyage ni la page d'où vient la demande. Si vous
   touchez « Me situer », votre position sert à centrer la carte sur votre appareil : elle n'est ni envoyée ni gardée.
+  À Brest, c'est le portail national des données de transport (**transport.data.gouv.fr**, service de l'État), qui redonne
+  ce que publie Brest métropole. Il voit votre adresse IP, mais pas l'arrêt que vous touchez : votre appareil reçoit les
+  passages de tout le réseau et y cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
   contacté.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.

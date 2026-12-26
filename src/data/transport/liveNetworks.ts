@@ -28,14 +28,20 @@ export interface LiveNetwork extends CityNetwork {
   timezone: string;
   /** Positions des véhicules (format GTFS-RT). */
   vehicles: string;
-  /** Prochains passages à un quai (format SIRI) ; `null` si le réseau ne les donne pas. */
+  /** Faux : le réseau ne dit pas l'heure de ses positions. « En direct » veut alors dire « vient de bouger ». */
+  dated: boolean;
+  /** Prochains passages à un quai (format SIRI) ; `null` si le réseau ne les donne pas ainsi. */
   board: ((quay: string) => string) | null;
+  /** Sinon, les passages de tout le réseau en un seul fichier (format GTFS-RT) : il dit aussi où va chaque course. */
+  times: string | null;
   /** À citer partout où ces données se voient (Licence Ouverte). */
   credit: string;
   /** La page officielle des données. */
   source: string;
 }
 
+/** Le relais officiel du catalogue national : il redonne tel quel ce que publie chaque réseau. */
+const NATIONAL = 'https://proxy.transport.data.gouv.fr/resource';
 const BORDEAUX = 'https://bdx.mecatran.com/utw/ws';
 const BORDEAUX_KEY = 'opendata-bordeaux-metropole-flux-gtfs-rt';
 
@@ -49,10 +55,27 @@ export const LIVE_NETWORKS: readonly LiveNetwork[] = [
     timezone: 'Europe/Paris',
     radiusKm: 22,
     vehicles: `${BORDEAUX}/gtfsfeed/vehicles/bordeaux?apiKey=${BORDEAUX_KEY}`,
+    dated: true,
     board: (quay) =>
       `${BORDEAUX}/siri/2.0/bordeaux/stop-monitoring.json?AccountKey=${BORDEAUX_KEY}&MonitoringRef=bordeaux:StopPoint:BP:${encodeURIComponent(quay)}:LOC&MaximumStopVisits=6`,
+    times: null,
     credit: 'Bordeaux Métropole, TBM',
     source: 'https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite',
+  },
+  {
+    id: 'brest',
+    cityKey: 'brest',
+    city: 'Brest',
+    brand: 'Bibus',
+    center: { latitude: 48.3903, longitude: -4.4863 },
+    timezone: 'Europe/Paris',
+    radiusKm: 17,
+    vehicles: `${NATIONAL}/bibus-brest-gtfs-rt-vehicle-position`,
+    dated: false,
+    board: null,
+    times: `${NATIONAL}/bibus-brest-gtfs-rt-trip-update`,
+    credit: 'Brest métropole, Bibus',
+    source: 'https://transport.data.gouv.fr/datasets/horaires-theoriques-et-temps-reel-des-bus-et-tramways-circulant-sur-le-territoire-de-brest-metropole',
   },
 ];
 

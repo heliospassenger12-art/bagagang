@@ -1,7 +1,7 @@
 /**
  * Lecture du format « GTFS-Realtime », celui des réseaux de transport du monde entier pour dire où
- * sont leurs véhicules. Écrit pour l'app : on ne lit que ce qui sert (les positions), avec des bornes,
- * car le fichier vient d'Internet. Rien n'est deviné : un champ absent reste absent.
+ * sont leurs véhicules, et à quelle heure ils passent. Écrit pour l'app : on ne lit que ce qui sert, avec des
+ * bornes, car le fichier vient d'Internet. Rien n'est deviné : un champ absent reste absent.
  */
 
 /** Au-delà, ce n'est pas un flux de positions. */
@@ -38,11 +38,7 @@ export interface VehicleFeed {
 
 /** Un morceau du fichier, lu de gauche à droite. */
 class Reader {
-  private readonly view: DataView;
-
-  constructor(private readonly bytes: Uint8Array, private at: number, private readonly end: number) {
-    this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  }
+  constructor(private readonly bytes: Uint8Array, private at: number, private readonly end: number) {}
 
   get more(): boolean {
     return this.at < this.end;
@@ -76,7 +72,13 @@ class Reader {
   }
 
   float(): number {
-    return this.view.getFloat32(this.take(4), true);
+    const from = this.take(4);
+    return new DataView(this.bytes.buffer, this.bytes.byteOffset + from, 4).getFloat32(0, true);
+  }
+
+  /** Le même passage, à relire depuis ici. */
+  again(): Reader {
+    return new Reader(this.bytes, this.at, this.end);
   }
 
   inner(): Reader {
@@ -164,14 +166,13 @@ function readVehicle(reader: Reader, entityId: string): ReportedVehicle | null {
   return placed && out.id ? out : null;
 }
 
-/** Les véhicules d'un fichier de positions. Lève une erreur si ce n'en est pas un. */
-export function readVehicleFeed(bytes: Uint8Array): VehicleFeed {
+/** Parcourt un fichier : son heure, puis chaque élément, tant que `take` en veut. Lève une erreur si ce n'en est pas un. */
+function readFeed(bytes: Uint8Array, take: (entity: Reader) => boolean): number | null {
   if (bytes.byteLength > MAX_BYTES) throw new Error('gtfs-rt: fichier trop gros');
   const reader = new Reader(bytes, 0, bytes.byteLength);
-  const vehicles = new Map<string, ReportedVehicle>();
   let at: number | null = null;
   let known = false;
-  while (reader.more && vehicles.size < MAX_VEHICLES) {
+  while (reader.more) {
     const { field, wire } = reader.field();
     if (field === 1 && wire === 2) {
       known = true;
@@ -182,24 +183,159 @@ export function readVehicleFeed(bytes: Uint8Array): VehicleFeed {
         else header.skip(inside.wire);
       }
     } else if (field === 2 && wire === 2) {
-      const entity = reader.inner();
-      let id = '';
-      let gone = false;
-      let found: ReportedVehicle | null = null;
-      while (entity.more) {
-        const inside = entity.field();
-        if (inside.field === 1 && inside.wire === 2) id = entity.text();
-        else if (inside.field === 2 && inside.wire === 0) gone = entity.varint() === 1;
-        else if (inside.field === 4 && inside.wire === 2) found = readVehicle(entity.inner(), id);
-        else entity.skip(inside.wire);
-      }
-      if (found && !gone) {
-        // Deux annonces pour le même véhicule : la plus récente.
-        const twin = vehicles.get(found.id);
-        if (!twin || (found.at ?? 0) >= (twin.at ?? 0)) vehicles.set(found.id, found);
-      }
+      if (!take(reader.inner())) break;
     } else reader.skip(wire);
   }
   if (!known) throw new Error('gtfs-rt: fichier inattendu');
+  return at;
+}
+
+/** Les véhicules d'un fichier de positions. Lève une erreur si ce n'en est pas un. */
+export function readVehicleFeed(bytes: Uint8Array): VehicleFeed {
+  const vehicles = new Map<string, ReportedVehicle>();
+  const at = readFeed(bytes, (entity) => {
+    let id = '';
+    let gone = false;
+    let found: ReportedVehicle | null = null;
+    while (entity.more) {
+      const { field, wire } = entity.field();
+      if (field === 1 && wire === 2) id = entity.text();
+      else if (field === 2 && wire === 0) gone = entity.varint() === 1;
+      else if (field === 4 && wire === 2) found = readVehicle(entity.inner(), id);
+      else entity.skip(wire);
+    }
+    if (found && !gone) {
+      // Deux annonces pour le même véhicule : la plus récente.
+      const twin = vehicles.get(found.id);
+      if (!twin || (found.at ?? 0) >= (twin.at ?? 0)) vehicles.set(found.id, found);
+    }
+    return vehicles.size < MAX_VEHICLES;
+  });
   return { at, vehicles: [...vehicles.values()] };
+}
+
+/** Un passage annoncé à un quai. */
+export interface ReportedCall {
+  tripId: string | null;
+  routeId: string | null;
+  quay: string;
+  /** Heure du passage, en secondes (heure Unix). */
+  at: number;
+  /** Dernier quai de la course : c'est là qu'elle va. */
+  end: string | null;
+}
+
+/** Le bout d'une course : son dernier quai, et l'heure à laquelle elle doit y arriver (secondes). */
+export interface ReportedEnd {
+  quay: string;
+  at: number | null;
+}
+
+export interface CallFeed {
+  /** Heure du fichier, en secondes. */
+  at: number | null;
+  calls: ReportedCall[];
+  /** Où va chaque course du réseau. */
+  ends: ReadonlyMap<string, ReportedEnd>;
+}
+
+/** Course supprimée, arrêt sauté ou sans données : pas de passage. */
+const GONE_TRIPS = new Set([3, 7]);
+const GONE_CALLS = new Set([1, 2]);
+
+/** L'heure d'une arrivée ou d'un départ ; un simple retard, sans heure, ne suffit pas pour en dire une. */
+function readTime(reader: Reader): number | null {
+  let time: number | null = null;
+  while (reader.more) {
+    const { field, wire } = reader.field();
+    if (field === 2 && wire === 0) time = reader.varint() || null;
+    else reader.skip(wire);
+  }
+  return time;
+}
+
+/** L'heure d'un passage : celle de l'arrivée, sinon celle du départ. */
+function timeOf(events: readonly (Reader | null)[]): number | null {
+  for (const event of events) {
+    const time = event && readTime(event.again());
+    if (time) return time;
+  }
+  return null;
+}
+
+/** Un ensemble de quais : seul compte d'en être. */
+interface Quays {
+  has(quay: string): boolean;
+}
+
+/** Une course : ses passages aux quais cherchés, et où elle va. */
+function readTripCalls(reader: Reader, quays: Quays, open: Quays, into: ReportedCall[], ends: Map<string, ReportedEnd>) {
+  let tripId: string | null = null;
+  let routeId: string | null = null;
+  let gone = false;
+  let end: string | null = null;
+  let last: (Reader | null)[] = [];
+  const mine: { quay: string; at: number }[] = [];
+  while (reader.more) {
+    const { field, wire } = reader.field();
+    if (field === 1 && wire === 2) {
+      const trip = reader.inner();
+      while (trip.more) {
+        const inside = trip.field();
+        if (inside.field === 1 && inside.wire === 2) tripId = trip.text() || null;
+        else if (inside.field === 5 && inside.wire === 2) routeId = trip.text() || null;
+        else if (inside.field === 4 && inside.wire === 0) gone = GONE_TRIPS.has(trip.varint());
+        else trip.skip(inside.wire);
+      }
+    } else if (field === 2 && wire === 2) {
+      const call = reader.inner();
+      let quay = '';
+      let skipped = false;
+      let arrival: Reader | null = null;
+      let departure: Reader | null = null;
+      while (call.more) {
+        const inside = call.field();
+        if (inside.field === 4 && inside.wire === 2) quay = call.text();
+        else if (inside.field === 2 && inside.wire === 2) arrival = call.inner();
+        else if (inside.field === 3 && inside.wire === 2) departure = call.inner();
+        else if (inside.field === 5 && inside.wire === 0) skipped = GONE_CALLS.has(call.varint());
+        else call.skip(inside.wire);
+      }
+      if (!skipped && open.has(quay)) {
+        end = quay;
+        last = [arrival, departure];
+      }
+      if (!skipped && quays.has(quay)) {
+        const at = timeOf([arrival, departure]);
+        if (at) mine.push({ quay, at });
+      }
+    } else reader.skip(wire);
+  }
+  if (gone) return;
+  if (tripId !== null && end !== null) ends.set(tripId, { quay: end, at: timeOf(last) });
+  // Au bout de la ligne, on descend : ce n'est pas un départ.
+  for (const { quay, at } of mine) if (quay !== end) into.push({ tripId, routeId, quay, at, end });
+}
+
+/**
+ * Les passages annoncés à ces quais, dans un fichier de passages de tout le réseau. `open` : les quais où l'on monte et
+ * descend ; une course finit au dernier d'entre eux, même si le bus va ensuite faire demi-tour plus loin. Lève une
+ * erreur si ce n'est pas un tel fichier.
+ */
+export function readCallFeed(bytes: Uint8Array, quays: Quays, open: Quays): CallFeed {
+  const calls: ReportedCall[] = [];
+  const ends = new Map<string, ReportedEnd>();
+  const at = readFeed(bytes, (entity) => {
+    let gone = false;
+    let trip: Reader | null = null;
+    while (entity.more) {
+      const { field, wire } = entity.field();
+      if (field === 2 && wire === 0) gone = entity.varint() === 1;
+      else if (field === 3 && wire === 2) trip = entity.inner();
+      else entity.skip(wire);
+    }
+    if (trip && !gone) readTripCalls(trip, quays, open, calls, ends);
+    return true;
+  });
+  return { at, calls, ends };
 }

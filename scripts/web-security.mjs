@@ -57,6 +57,8 @@ const connect = [
   'https://data.geopf.fr',
   // « En direct » : positions et prochains passages, publiés par le réseau lui-même (Bordeaux Métropole, TBM)
   'https://bdx.mecatran.com',
+  // … ou redonnés par le portail national des transports (Brest métropole, Bibus)
+  'https://proxy.transport.data.gouv.fr',
 ];
 
 export const POLICY = [

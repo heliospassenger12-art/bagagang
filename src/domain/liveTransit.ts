@@ -5,7 +5,7 @@
  * `docs/transports/direct/gen.py`, ou OpenStreetMap par `osm.py`) et le flux de POSITIONS. On ne devance jamais un
  * véhicule : entre deux positions reçues, il avance le long de son tracé, puis il attend la suivante.
  */
-import type { ReportedVehicle, VehicleFeed } from './gtfsRealtime';
+import type { ReportedEnd, ReportedVehicle, VehicleFeed } from './gtfsRealtime';
 
 export type LiveKind = 'bus' | 'tram' | 'metro' | 'train' | 'funicular' | 'cable' | 'boat';
 export type LonLat = readonly [number, number];
@@ -389,6 +389,12 @@ export interface LiveVehicle {
   path: readonly LonLat[] | null;
   /** Temps du trajet entre ses deux dernières positions. */
   ms: number;
+  /** Le bout de sa course, quand le réseau le dit : un arrêt du plan. */
+  end: number | null;
+  /** Vrai si ce qu'on sait de lui ne laisse qu'une destination possible. */
+  sure: boolean;
+  /** Vrai s'il n'est plus en route : sa course est finie et il ne bouge pas. */
+  parked: boolean;
 }
 
 export type LiveFleet = ReadonlyMap<string, LiveVehicle>;
@@ -402,44 +408,68 @@ const MOVE_MS = { min: 9000, usual: 15000, max: 26000 };
 interface Match {
   way: LiveWay;
   along: number;
+  sure: boolean;
 }
+/** Le bout d'une course : son dernier arrêt, dans le plan, et l'heure où elle doit y arriver (secondes). */
+export interface TripEnd {
+  stop: number;
+  at: number | null;
+}
+export type TripEnds = ReadonlyMap<string, TripEnd>;
 
 const placeOf = ({ lon, lat }: { lon: number; lat: number }): LonLat => [lon, lat];
 
-/** Le chemin que suit un véhicule, et où il en est. */
-export function matchVehicle(plan: LivePlan, line: LiveLine, report: ReportedVehicle, before?: LiveVehicle): Match | null {
+/** Vrai si le véhicule regarde à l'opposé de ce tracé : il fait le trajet dans l'autre sens. */
+function against(way: LiveWay, along: number, bearing: number): boolean {
+  const track = trackOf(way);
+  const off = headingOf(pointAt(track, along - 20), pointAt(track, along + 20)) - bearing;
+  return Math.abs(((off + 540) % 360) - 180) > 100;
+}
+
+/**
+ * Le chemin que suit un véhicule, et où il en est. Certains réseaux ne disent pas son sens : c'est alors le bout de sa
+ * course (`end`) qui le donne, sinon la direction où il regarde.
+ */
+export function matchVehicle(plan: LivePlan, line: LiveLine, report: ReportedVehicle, before?: LiveVehicle, end: number | null = null): Match | null {
   const point = placeOf(report);
-  const sameTrip = !!before?.way && before.line === line && before.report.tripId === report.tripId && before.report.direction === report.direction;
+  const facing = report.direction === null ? report.bearing : null;
+  const sameTrip = !!before?.way && before.line === line && before.report.tripId === report.tripId && before.report.direction === report.direction && before.end === end;
   if (sameTrip) {
     const found = locate(trackOf(before.way!), point, before.along);
-    if (found.away < 45) return { way: before.way!, along: found.along };
+    if (found.away < 45 && !(end === null && facing !== null && against(before.way!, found.along, facing))) return { way: before.way!, along: found.along, sure: before.sure };
   }
   const stop = report.stopId === null ? undefined : plan.stopByQuay.get(report.stopId);
-  let best: (Match & { score: number }) | null = null;
-  for (const [i, way] of line.ways.entries()) {
+  const bound = end === null ? [] : line.ways.filter(({ stops }) => stops[stops.length - 1] === end);
+  const found: (Match & { score: number })[] = [];
+  for (const way of bound.length > 0 ? bound : line.ways) {
     if (report.direction !== null && way.dir !== report.direction) continue;
     const at = stop === undefined ? -1 : way.stops.indexOf(stop);
     const near = at < 0 ? undefined : Math.max(0, stopsAlong(plan, way)[at] - 60);
     const { along, away } = locate(trackOf(way), point, near);
     if (away > OFF_ROUTE) continue;
-    const score = away + (stop !== undefined && at < 0 ? 160 : 0) + (report.label && sameText(report.label, way.to) ? 0 : 15) + i * 0.5;
-    if (!best || score < best.score) best = { way, along, score };
+    const wrong = bound.length === 0 && facing !== null && against(way, along, facing);
+    const score = away + (stop !== undefined && at < 0 ? 160 : 0) + (wrong ? 200 : 0) + (report.label && sameText(report.label, way.to) ? 0 : 15) + line.ways.indexOf(way) * 0.5;
+    found.push({ way, along, score, sure: true });
   }
-  return best;
+  if (found.length === 0) return null;
+  const best = found.reduce((a, b) => (b.score < a.score ? b : a));
+  // Deux branches possibles d'ici, et rien ne dit laquelle : on ne choisit pas sa destination à la place du réseau.
+  const sure = !!report.label || bound.length > 0 || found.every(({ way, score }) => score > best.score + 40 || sameText(way.to, best.way.to));
+  return { way: best.way, along: best.along, sure };
 }
 
-function advance(plan: LivePlan, report: ReportedVehicle, before?: LiveVehicle): LiveVehicle {
+function advance(plan: LivePlan, report: ReportedVehicle, end: number | null, parked: boolean, before?: LiveVehicle): LiveVehicle {
   const line = (report.routeId !== null && plan.lineById.get(report.routeId)) || null;
-  const match = line && matchVehicle(plan, line, report, before);
+  const match = line && matchVehicle(plan, line, report, before, end);
   const seconds = before?.report.at && report.at ? report.at - before.report.at : 0;
   const ms = seconds > 0 ? Math.min(MOVE_MS.max, Math.max(MOVE_MS.min, seconds * 1000)) : MOVE_MS.usual;
-  if (!match) return { id: report.id, report, line, way: null, along: 0, heading: report.bearing, path: null, ms };
+  if (!match) return { id: report.id, report, line, way: null, along: 0, heading: report.bearing, path: null, ms, end, sure: end !== null, parked };
   const track = trackOf(match.way);
   const moved = before ? metresBetween(placeOf(before.report), placeOf(report)) : 0;
   const from = before?.way === match.way ? Math.min(before.along, match.along) : match.along - moved * 1.4;
   const path = section(track, Math.max(0, from - TRAIL[line!.kind]), match.along);
   const heading = headingOf(pointAt(track, match.along - 14), pointAt(track, match.along + 6));
-  return { id: report.id, report, line, way: match.way, along: match.along, heading, path, ms };
+  return { id: report.id, report, line, way: match.way, along: match.along, heading, path, ms, end, sure: match.sure, parked };
 }
 
 /** Âge d'une position, en secondes. L'heure de référence est celle du réseau, pas celle du téléphone. */
@@ -459,23 +489,66 @@ export function freshnessOf(age: number | null): number | null {
   return age <= LIVE_SECONDS ? 1 : 1 - 0.75 * ((age - LIVE_SECONDS) / (GONE_SECONDS - LIVE_SECONDS));
 }
 
+/**
+ * Un réseau qui ne date pas ses positions (Brest) : la position d'un véhicule qui a bougé date du relevé où il a bougé.
+ * Tant qu'on ne l'a pas vu bouger, ou s'il est là depuis longtemps, elle reste « non datée ».
+ */
+function dated(report: ReportedVehicle, feedAt: number | null, still: boolean, known?: LiveVehicle): ReportedVehicle {
+  if (report.at !== null || !known || feedAt === null) return report;
+  const at = still ? known.report.at : feedAt;
+  return at === null || feedAt - at > GONE_SECONDS ? report : { ...report, at };
+}
+
+/** Une course arrivée depuis ce temps est vraiment finie. */
+const OVER_SECONDS = 300;
+
+/**
+ * Un tel réseau laisse dans son relevé des véhicules rentrés au dépôt (Brest, 26/12/2026 à 1 h 55 : treize, tous arrivés
+ * depuis une à trois heures). Course finie, ou absente de celles du jour, et jamais vu bouger : il n'est plus en route.
+ */
+function isParked(report: ReportedVehicle, feedAt: number | null, trip: TripEnd | undefined, ends?: TripEnds): boolean {
+  if (report.at !== null || !ends) return false;
+  return !trip || (trip.at !== null && feedAt !== null && feedAt - trip.at > OVER_SECONDS);
+}
+
 /** Range un nouveau relevé. Un véhicule qui n'a pas donné de nouvelle position garde le même objet. */
-export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFeed): LiveFleet {
+export function advanceFleet(plan: LivePlan, before: LiveFleet, feed: VehicleFeed, ends?: TripEnds): LiveFleet {
   const out = new Map<string, LiveVehicle>();
-  for (const report of feed.vehicles) {
+  for (const said of feed.vehicles) {
+    const known = before.get(said.id);
+    const still = !!known && known.report.lat === said.lat && known.report.lon === said.lon;
+    const report = dated(said, feed.at, still, known);
     if (freshnessOf(ageOf(report, feed.at)) === null) continue;
-    const known = before.get(report.id);
-    const same = known && known.report.at === report.at && known.report.lat === report.lat && known.report.lon === report.lon;
+    const trip = report.tripId === null ? undefined : ends?.get(report.tripId);
+    const end = trip?.stop ?? null;
+    const parked = isParked(report, feed.at, trip, ends);
+    const same = still && known.report.at === report.at && known.report.tripId === report.tripId && known.end === end && known.parked === parked;
     // Même position, mais l'arrêt visé a pu changer.
-    out.set(report.id, same ? (known.report.stopId === report.stopId && known.report.status === report.status ? known : { ...known, report }) : advance(plan, report, known));
+    out.set(report.id, same ? (known.report.stopId === report.stopId && known.report.status === report.status ? known : { ...known, report }) : advance(plan, report, end, parked, known));
   }
   return out;
 }
 
-/** Où va le véhicule : sa destination annoncée, sinon celle de son chemin. */
-export function destinationOf(plan: LivePlan, { report, way }: LiveVehicle): string | null {
-  if (way?.to && (!report.label || sameText(report.label, way.to))) return way.to;
-  return report.label ? plan.spell(report.label) : null;
+/** Où va le véhicule : sa destination annoncée, sinon celle de son chemin ; `null` si l'on hésite entre deux. */
+export function destinationOf(plan: LivePlan, { report, way, end, sure }: LiveVehicle): string | null {
+  if (sure && way?.to && (!report.label || sameText(report.label, way.to))) return way.to;
+  if (report.label) return plan.spell(report.label);
+  return end === null ? null : plan.stops[end].name;
+}
+
+/** Le bout de chaque course, retrouvé dans le plan. */
+export function tripEnds(plan: LivePlan, ends: ReadonlyMap<string, ReportedEnd>): TripEnds {
+  const out = new Map<string, TripEnd>();
+  for (const [trip, { quay, at }] of ends) {
+    const stop = plan.stopByQuay.get(quay);
+    if (stop !== undefined) out.set(trip, { stop, at });
+  }
+  return out;
+}
+
+/** Où va une course de cette ligne qui finit là : ce que le réseau écrit pour ce bout de ligne, sinon le nom de l'arrêt. */
+export function headingTo(plan: LivePlan, line: LiveLine | null, end: number): string {
+  return line?.ways.find(({ stops }) => stops[stops.length - 1] === end)?.to || plan.stops[end].name;
 }
 
 // ---------------------------------------------------------------------------
