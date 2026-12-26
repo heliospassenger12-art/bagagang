@@ -11,6 +11,7 @@ import { unitsPerMetre, type TileRef } from './build';
 import { STRIDE, UNITS } from './mesh';
 import { cityPalette, rgb } from './palette';
 import { BUILDING_FRAGMENT, BUILDING_VERTEX, SHADOW_FRAGMENT, SHADOW_VERTEX, TREE_FRAGMENT, TREE_VERTEX } from './shaders';
+import { sightOf, type Ground } from './sight';
 import { TREE_STRIDE } from './trees';
 import type { CityOrder, CityReply } from './worker';
 
@@ -123,6 +124,9 @@ export function treeMesh(): Float32Array<ArrayBuffer> {
   return Float32Array.from(out);
 }
 
+const SEA: Ground = [0, 0];
+const GROUND_POINTS = [[0, 0], [1, 0], [0, 1], [1, 1], [0.5, 0.5]] as const;
+
 export class CityLayer implements CustomLayerInterface {
   readonly id = 'city';
   readonly type = 'custom' as const;
@@ -142,6 +146,7 @@ export class CityLayer implements CustomLayerInterface {
   private light = { sun: rgb('#FFFFFF'), sky: rgb('#FFFFFF'), haze: rgb('#FFFFFF'), shadow: rgb('#000000') };
   private night = 0;
   private groundStamp = 1;
+  private heights = { stamp: 0, of: new Map<string, Ground>() };
 
   constructor(private readonly host: CityHost) {}
 
@@ -378,6 +383,24 @@ export class CityLayer implements CustomLayerInterface {
     return true;
   }
 
+  /** Le sol le plus bas et le plus haut sous un morceau (ses coins et son milieu), relu quand le relief change. */
+  private groundUnder({ z, x, y }: TileRef): Ground {
+    const { map } = this;
+    if (!map?.getTerrain()) return SEA;
+    if (this.heights.stamp !== this.groundStamp) this.heights = { stamp: this.groundStamp, of: new Map() };
+    const key = `${z}/${x}/${y}`;
+    let ground = this.heights.of.get(key);
+    if (!ground) {
+      const n = 2 ** z;
+      const all = GROUND_POINTS.map(([dx, dy]) => {
+        const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + dy)) / n))) * 180) / Math.PI;
+        return map.queryTerrainElevation([((x + dx) / n) * 360 - 180, lat]) ?? 0;
+      });
+      this.heights.of.set(key, (ground = [Math.min(...all), Math.max(...all)]));
+    }
+    return ground;
+  }
+
   /** Ce qu'il faut montrer, d'après la caméra. */
   private look(main: ArrayLike<number>, zoom: number, centerDistance: number): Wanted[] {
     const map = this.map!;
@@ -386,25 +409,10 @@ export class CityLayer implements CustomLayerInterface {
     const r = (center.lat * Math.PI) / 180;
     const wx = (center.lng + 180) / 360;
     const wy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2;
-    const tall = 90 / (EARTH * Math.cos(r));
-    /** Distance à la caméra du bord le plus proche (1 = le centre de l'écran), ou `null` si hors de l'image. */
-    const seen = ({ z, x, y }: TileRef): number | null => {
-      const n = 2 ** z;
-      let code = 63;
-      for (let i = 0; i < 8; i++) {
-        const px = (x + (i & 1)) / n;
-        const py = (y + ((i >> 1) & 1)) / n;
-        const pz = i & 4 ? tall : 0;
-        const cx = main[0] * px + main[4] * py + main[8] * pz + main[12];
-        const cy = main[1] * px + main[5] * py + main[9] * pz + main[13];
-        const cw = main[3] * px + main[7] * py + main[11] * pz + main[15];
-        code &= (cx < -cw ? 1 : 0) | (cx > cw ? 2 : 0) | (cy < -cw ? 4 : 0) | (cy > cw ? 8 : 0) | (cw < 0 ? 16 : 0);
-      }
-      if (code) return null;
-      // Pas le milieu du morceau : de près, il est loin devant alors qu'on se tient sur son bord.
-      const px = Math.min((x + 1) / n, Math.max(x / n, wx));
-      const py = Math.min((y + 1) / n, Math.max(y / n, wy));
-      return Math.max(0.05, (main[3] * px + main[7] * py + main[15]) / centerDistance);
+    const metre = 1 / (EARTH * Math.cos(r));
+    const seen = (tile: TileRef): number | null => {
+      const away = sightOf(main, tile, this.groundUnder(tile), wx, wy, metre);
+      return away === null ? null : Math.max(0.05, away / centerDistance);
     };
     const list: Wanted[] = [];
     if (zoom >= NEAR_ZOOM) {
