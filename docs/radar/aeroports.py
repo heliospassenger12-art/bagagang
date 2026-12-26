@@ -16,6 +16,7 @@ import math
 import pathlib
 import re
 import sys
+import unicodedata
 
 from timezonefinder import TimezoneFinder
 
@@ -69,6 +70,10 @@ def km(a, b):
     return 12742 * math.asin(math.sqrt(h))
 
 
+def folded(name):
+    return "".join(c for c in unicodedata.normalize("NFD", name.lower()) if not unicodedata.combining(c))
+
+
 def first_part(row):
     """« Verdun/Le Rozelier » → « Verdun », « Naxos Island » → « Naxos »."""
     return re.sub(r"\s+Island$", "", re.split(r"\s*[/(]\s*", row["Location"].strip())[0])
@@ -103,7 +108,16 @@ def main(path):
             continue
         for code in (row["IATA"], *TWINS.get(row["IATA"], ())):
             out.append((code, row["ICAO"], name(row)[:40], row["CountryISO2"], round(lat * 100), round(lon * 100), zone))
-    out.sort()
+    # Les grands aéroports d'abord : « Montréal » désigne celui d'où l'on part vraiment, pas un ancien terrain à côté.
+    out.sort(key=lambda one: (one[0] not in FRENCH, one[0]))
+    # Une ville s'écrit partout pareil : « Montreal » prend les accents de « Montréal ».
+    same = collections.defaultdict(list)
+    for one in out:
+        same[folded(one[2]), one[3]].append(one)
+    for spelled in same.values():
+        best = max(spelled, key=lambda one: (one[0] in FRENCH, not one[2].isascii()))[2]
+        for one in spelled:
+            out[out.index(one)] = (*one[:2], best, *one[3:])
     countries = sorted({one[3] for one in out})
     zones = sorted({one[6] for one in out})
     data = {
