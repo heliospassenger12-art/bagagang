@@ -95,6 +95,15 @@ l'iPhone).
   cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
   contacté.
+- **« Qui est en route ? »** (les trajets du gang) : rien n'est montré tant que vous ne l'avez pas choisi, billet par
+  billet. Le gang voit alors le moyen de transport, les deux villes, les heures et, si vous l'ajoutez, le numéro du
+  vol ou du train ; jamais votre billet, votre place, votre référence ni la position de votre téléphone : la place du
+  véhicule est calculée d'après les horaires. Ce trajet est un message du groupe, chiffré comme les autres : il quitte
+  la carte trois heures après l'arrivée et reste dans le chat ; « Ne plus montrer » l'efface des deux. Pour le
+  dessiner, l'appareil qui le regarde demande la météo à **Open-Meteo** (quelques points du chemin, arrondis à 10 km
+  environ, et les jours du trajet) et, pour une voiture ou un car en France, la route à l'**IGN** (les deux villes,
+  arrondies à 1 km environ). Quand vous écrivez une ville que l'app ne connaît pas, le mot tapé est envoyé à
+  Open-Meteo. Ces services voient l'adresse IP de l'appareil ; jamais qui voyage, ni avec qui.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

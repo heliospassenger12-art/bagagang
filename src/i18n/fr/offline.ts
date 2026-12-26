@@ -207,6 +207,8 @@ export const offline = {
     mapHint: 'Rues, immeubles et relief se chargent en ligne. Sans réseau, un plan simplifié prend leur place.',
     liveTransit: 'Bus et trams en direct, plan des lignes en 3D',
     liveTransitHint: 'Les positions et les prochains départs arrivent du réseau de transport, à l’instant.',
+    journeys: 'Météo et route de « Qui est en route ? »',
+    journeysHint: 'Sans réseau, le véhicule avance quand même, d’après les horaires déjà reçus.',
     geocoding: 'Recherche d’une adresse',
     geocodingHint:
       'Trouver un lieu par son nom. Sans réseau, utilisez « Ma position actuelle » ou saisissez ses coordonnées : le fond de carte peut manquer pour viser un lieu.',
