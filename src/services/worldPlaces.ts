@@ -1,8 +1,12 @@
+import { knownDestination } from '@/data/destinations';
 import { sanitizeWorldPlaces, type WorldPlace } from '@/domain/worldPlaces';
 
 /** Même service que la météo (Open-Meteo, sans compte) : ne reçoit que le mot tapé. */
 const SEARCH_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const TIMEOUT_MS = 8000;
+
+const LIMIT = 6;
+const isOurs = (name: string, country: string) => knownDestination(name)?.country === country;
 
 const known = new Map<string, WorldPlace[]>();
 
@@ -20,7 +24,7 @@ export async function searchWorldPlaces(text: string, signal?: AbortSignal): Pro
   try {
     const response = await fetch(`${SEARCH_URL}?name=${encodeURIComponent(name)}&count=10&language=fr&format=json`, { signal: controller.signal });
     if (!response.ok) return [];
-    const places = sanitizeWorldPlaces(await response.json());
+    const places = sanitizeWorldPlaces(await response.json(), LIMIT, isOurs);
     if (known.size > 60) known.clear();
     known.set(key, places);
     return places;

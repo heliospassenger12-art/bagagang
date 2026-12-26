@@ -29,11 +29,15 @@ function kindOf(code: string): WorldPlaceKind | null {
 
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
-/** Remet en forme la réponse du service ; une ligne incomplète ou d'un genre inconnu est écartée. */
-export function sanitizeWorldPlaces(json: unknown, limit = 6): WorldPlace[] {
+/**
+ * Remet en forme la réponse du service ; une ligne incomplète ou d'un genre inconnu est écartée. `isOurs` : une ville de
+ * l'app passe devant ses homonymes (Brest en Bretagne avant Brest en Biélorussie, plus peuplée).
+ */
+export function sanitizeWorldPlaces(json: unknown, limit = 6, isOurs: (name: string, country: string) => boolean = () => false): WorldPlace[] {
   const rows = (json as { results?: unknown } | null)?.results;
   if (!Array.isArray(rows)) return [];
   const out: WorldPlace[] = [];
+  const ours: WorldPlace[] = [];
   const seen = new Set<string>();
   for (const row of rows as Record<string, unknown>[]) {
     const name = text(row?.name, 80);
@@ -44,10 +48,11 @@ export function sanitizeWorldPlaces(json: unknown, limit = 6): WorldPlace[] {
     const twin = `${normalizeDestination(name)}|${detail}`;
     if (seen.has(twin)) continue;
     seen.add(twin);
-    out.push({ id: `world:${String(row.id ?? twin)}`, name, detail, lon, lat, kind });
-    if (out.length === limit) break;
+    const place = { id: `world:${String(row.id ?? twin)}`, name, detail, lon, lat, kind };
+    if (kind === 'city' && ours.length === 0 && isOurs(name, text(row.country_code, 2))) ours.push(place);
+    else out.push(place);
   }
-  return out;
+  return [...ours, ...out].slice(0, limit);
 }
 
 /** D'où regarder l'endroit : un pays de haut, une ville au ras des toits. */

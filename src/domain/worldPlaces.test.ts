@@ -22,6 +22,18 @@ describe('endroits du monde', () => {
     expect(sanitizeWorldPlaces({ results: 'non' })).toEqual([]);
   });
 
+  it('la ville de l’app passe avant ses homonymes', () => {
+    const results = [
+      row({ id: 1, name: 'Brest', admin1: 'Brest', country: 'Biélorussie', country_code: 'BY' }),
+      row({ id: 2, name: 'Brest', admin1: 'Bretagne', country_code: 'FR' }),
+      row({ id: 3, name: 'Brest', admin1: 'Une autre région', country_code: 'FR' }),
+    ];
+    const isOurs = (name: string, country: string) => name === 'Brest' && country === 'FR';
+    expect(sanitizeWorldPlaces({ results }, 6, isOurs).map(({ id }) => id)).toEqual(['world:2', 'world:1', 'world:3']);
+    expect(sanitizeWorldPlaces({ results }, 1, isOurs).map(({ detail }) => detail)).toEqual(['Bretagne, France']);
+    expect(sanitizeWorldPlaces({ results }).map(({ id }) => id)).toEqual(['world:1', 'world:2', 'world:3']);
+  });
+
   it('s’arrête au nombre demandé', () => {
     const results = Array.from({ length: 9 }, (_, i) => row({ id: i, name: `Ville ${i}` }));
     expect(sanitizeWorldPlaces({ results }, 4)).toHaveLength(4);
