@@ -53,7 +53,7 @@ export function StepScreen({ step, title, caption, onBack, closing = false, onSk
           {/* Prolonge la couleur au-dessus quand on tire l'écran vers le bas. */}
           <View style={styles.above} />
           <View style={[styles.plane, { top: insets.top + (hero ? 14 : 58) }]} pointerEvents="none">
-            <PlaneTrail width={hero ? 88 : 92} />
+            <PlaneTrail width={hero ? 74 : 92} />
           </View>
           <View style={styles.bar}>
             <PressableScale
