@@ -1,3 +1,18 @@
+# Le radar : les trains en direct, sur le globe
+
+« Trains », sur le globe (`src/features/radar/`), est **éteint tant qu'on ne le choisit pas**. Il montre les trains que la SNCF
+annonce, tous en même temps, là où ils devraient être.
+
+- **La source** : les horaires temps réel de la SNCF, sur
+  [transport.data.gouv.fr](https://transport.data.gouv.fr/datasets/horaires-sncf) (ODbL, sans compte ni clé, lisible depuis un
+  navigateur). Un seul fichier pour tout le pays, refait toutes les deux minutes, 140 Ko comprimé (`src/services/trainRadar.ts`).
+  Rien ne dit à ce service l'endroit que l'on regarde.
+- **La SNCF ne donne pas la position des trains**, seulement leur heure dans chaque gare, retards compris. L'app calcule donc la
+  place de chaque train entre deux gares, sur les rails (`src/domain/trainRadar.ts`), et **le dit** sur chaque fiche. Un relevé de
+  plus de 15 minutes n'est plus montré.
+- **Ce qu'on y voit** : TGV INOUI, OUIGO, Lyria, ICE et Intercités de loin ; les TER et une partie de la banlieue de plus près.
+  Pas les autres compagnies, ni le RER et les Transilien.
+
 # Le réseau ferré du radar
 
 La SNCF publie les gares et les heures de chaque train, **jamais son tracé**. `rails.py` fabrique donc un petit réseau des

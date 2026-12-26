@@ -8,14 +8,15 @@ import type { SkiResort } from '@/domain/skiResorts';
 import { normalizeDestination } from '@/domain/destinations';
 import type { WorldPlace } from '@/domain/worldPlaces';
 import { FAMILY_ICONS } from '@/features/earth/placePin';
+import { isRadarKind, RADAR_KINDS, type RadarKind } from '@/features/radar/radar';
 import type { GlobePinColor, IconName, Tone } from '@/ui';
 
-/** Ce que le globe montre : tout, les idées de voyage, les stations de ski, ou une seule famille de lieux. */
-export type GlobeFilter = 'all' | 'ideas' | 'ski' | PlaceFamily;
+/** Ce que le globe montre : tout, les idées de voyage, ce qui roule en ce moment, les stations de ski, ou une seule famille de lieux. */
+export type GlobeFilter = 'all' | 'ideas' | RadarKind | 'ski' | PlaceFamily;
 
-export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', 'ski', ...PLACE_FAMILIES];
+export const GLOBE_FILTERS: readonly GlobeFilter[] = ['all', 'ideas', ...RADAR_KINDS, 'ski', ...PLACE_FAMILIES];
 
-/** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées » et « Ski ». */
+/** Vrai pour une famille de lieux (monuments, musées…), faux pour « Tout », « Idées », « Trains » et « Ski ». */
 export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
   return (PLACE_FAMILIES as readonly string[]).includes(filter);
 }
@@ -23,6 +24,7 @@ export function isFamilyFilter(filter: GlobeFilter): filter is PlaceFamily {
 export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
   all: 'earth',
   ideas: 'heart',
+  trains: 'train',
   ski: 'snow',
   ...FAMILY_ICONS,
 };
@@ -31,6 +33,7 @@ export const FILTER_ICONS: Record<GlobeFilter, IconName> = {
 export const FILTER_TONES: Record<GlobeFilter, Tone> = {
   all: 'primary',
   ideas: 'accent',
+  trains: 'primary',
   ski: 'primary',
   sights: 'warning',
   museums: 'primary',
@@ -106,6 +109,8 @@ function skiMarkers(): GlobeMarker[] {
 /** Épingles vues de loin : les villes du catalogue et les idées de « Où partir ? », ou les stations de ski. */
 export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
   if (filter === 'ski') return skiMarkers();
+  // Le radar a la carte pour lui seul.
+  if (isRadarKind(filter)) return [];
   const out: GlobeMarker[] = [];
   if (filter !== 'ideas') {
     for (const city of CATALOG_CITIES) {
@@ -155,7 +160,7 @@ export function farMarkers(filter: GlobeFilter): GlobeMarker[] {
 
 /** Épingles vues de près : les lieux du catalogue (d'une famille, ou tous). */
 export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
-  if (filter === 'ideas' || filter === 'ski') return [];
+  if (filter === 'ideas' || filter === 'ski' || isRadarKind(filter)) return [];
   const out: GlobeMarker[] = [];
   for (const place of ALL_CATALOG_PLACES) {
     const family = FAMILY_OF_KIND[place.kind];

@@ -9,7 +9,10 @@ import { angularDistance, FAMILY_OF_KIND, type PlaceFamily } from '@/domain/glob
 import { viewOfPlace, type WorldPlaceKind } from '@/domain/worldPlaces';
 import type { EarthPadding } from '@/earth/protocol';
 import { errorMessage } from '@/features/common/errorMessage';
-import { MapButtons } from '@/features/earth/MapButtons';
+import { MapButtons, type MapButton } from '@/features/earth/MapButtons';
+import { isRadarKind } from '@/features/radar/radar';
+import { RadarCard } from '@/features/radar/RadarCard';
+import { useGlobeRadar } from '@/features/radar/useGlobeRadar';
 import { formatCount, t, tn } from '@/i18n';
 import { haptics } from '@/services/haptics';
 import { setInspirationLiked } from '@/services/inspiration';
@@ -59,30 +62,49 @@ export function GlobeScreen() {
   const [nearCity, setNearCity] = useState<GlobeMarker | null>(null);
   const [night, setNight] = useState(last.night);
   const [photo, setPhoto] = useState(last.photo);
+  /** Jour ou nuit choisi à la main pendant que le radar est ouvert ; sinon, comme là-bas en ce moment. */
+  const [radarNight, setRadarNight] = useState<boolean | null>(null);
+  /** Ici, la Terre en 3D ne s'ouvre pas : sans elle, pas de radar. */
+  const [plain, setPlain] = useState(false);
   const [topHeight, setTopHeight] = useState(insets.top + 116);
   const [cardHeight, setCardHeight] = useState(58);
+
+  const kind = !plain && isRadarKind(filter) ? filter : null;
+  const { radar, aboard, start: startRadar, stop: stopRadar, ...flight } = useGlobeRadar(kind, globe, colors.accent);
+  const dark = kind === null ? night : aboard ? flight.dark : (radarNight ?? flight.dark);
+  const tiles = useMemo(() => (plain ? FILTER_TILES.filter(({ value }) => !isRadarKind(value)) : FILTER_TILES), [plain]);
+  const onPlain = useCallback((shown: boolean) => {
+    setPlain(shown);
+    if (shown) setFilter((current) => (isRadarKind(current) ? 'all' : current));
+  }, []);
 
   const found = selected?.kind === 'spot' ? selected : null;
   const far = useMemo(() => (found ? [found, ...farMarkers(filter)] : farMarkers(filter)), [filter, found]);
   const nearList = useMemo(() => nearMarkers(filter), [filter]);
   const padding = useMemo<EarthPadding>(
-    () => ({ top: topHeight, right: 0, bottom: cardHeight + spacing.lg + insets.bottom, left: 0 }),
-    [topHeight, cardHeight, spacing.lg, insets.bottom],
+    () => ({ top: topHeight + flight.headroom, right: 0, bottom: cardHeight + spacing.lg + insets.bottom, left: 0 }),
+    [topHeight, flight.headroom, cardHeight, spacing.lg, insets.bottom],
   );
 
-  const pickFilter = useCallback((next: GlobeFilter) => {
-    setFilter(next);
-    // Une fiche ouverte qui ne correspond plus au tri se referme.
-    setSelected((current) => {
-      if (!current) return current;
-      // Les stations de ski ne se voient qu'avec la pastille « Ski ».
-      if (current.kind === 'resort') return next === 'ski' ? current : null;
-      if (next === 'all' || current.kind === 'spot') return current;
-      if (current.kind === 'idea') return next === 'ideas' ? current : null;
-      if (current.kind === 'place' && current.place) return FAMILY_OF_KIND[current.place.kind] === next ? current : null;
-      return isFamilyFilter(next) ? current : null;
-    });
-  }, []);
+  const pickFilter = useCallback(
+    (next: GlobeFilter) => {
+      setFilter(next);
+      stopRadar();
+      setRadarNight(null);
+      if (isRadarKind(next)) startRadar();
+      // Une fiche ouverte qui ne correspond plus au tri se referme.
+      setSelected((current) => {
+        if (!current || isRadarKind(next)) return null;
+        // Les stations de ski ne se voient qu'avec la pastille « Ski ».
+        if (current.kind === 'resort') return next === 'ski' ? current : null;
+        if (next === 'all' || current.kind === 'spot') return current;
+        if (current.kind === 'idea') return next === 'ideas' ? current : null;
+        if (current.kind === 'place' && current.place) return FAMILY_OF_KIND[current.place.kind] === next ? current : null;
+        return isFamilyFilter(next) ? current : null;
+      });
+    },
+    [startRadar, stopRadar],
+  );
 
   const pressMarker = useCallback((marker: GlobeMarker) => {
     setSelected(marker);
@@ -124,10 +146,13 @@ export function GlobeScreen() {
     (marker: GlobeMarker, kind: WorldPlaceKind) => {
       if (marker.kind === 'resort') setFilter('ski');
       else if (marker.kind === 'city' || marker.kind === 'idea') setFilter('all');
+      // On cherchait un endroit : le radar se range.
+      else setFilter((current) => (isRadarKind(current) ? 'all' : current));
+      stopRadar();
       setSelected(marker);
       flyTo(marker, viewOfPlace(kind));
     },
-    [flyTo],
+    [flyTo, stopRadar],
   );
 
   const surprise = useCallback(() => {
@@ -162,6 +187,44 @@ export function GlobeScreen() {
     summary = t('globe.nearCity', { name: nearCity.city.name, places: tn('globe.nearCount', count) });
   } else if (near) summary = t('globe.nearNone');
 
+  const recenter: MapButton[] = flight.freed ? [{ icon: 'locate', label: t('journey.map.back'), onPress: flight.recenter, testID: 'radar-recenter' }] : [];
+  const moves: MapButton[] = [
+    { icon: 'add', label: t('globe.zoomIn'), onPress: () => globe.current?.zoomBy(2.4), testID: 'globe-zoom-in' },
+    { icon: 'remove', label: t('globe.zoomOut'), onPress: () => globe.current?.zoomBy(1 / 2.4), testID: 'globe-zoom-out' },
+    {
+      icon: 'earth',
+      label: t(kind === null ? 'globe.reset' : `radar.${kind}.home`),
+      onPress: () => {
+        if (kind !== null) return flight.home();
+        setSelected(null);
+        globe.current?.fly(HOME, { ms: 1600 });
+      },
+      testID: 'globe-reset',
+    },
+  ];
+  const looks: MapButton[] = [
+    {
+      icon: dark ? 'sunny' : 'moon',
+      label: t(dark ? 'globe.toDay' : 'globe.toNight'),
+      onPress: () => {
+        if (kind !== null) return setRadarNight(!dark);
+        last.night = !night;
+        setNight(!night);
+      },
+      testID: 'globe-night',
+    },
+    {
+      icon: photo ? 'color-palette' : 'planet',
+      label: t(photo ? 'globe.toDrawing' : 'globe.toPhotos'),
+      onPress: () => {
+        last.photo = !photo;
+        setPhoto(!photo);
+      },
+      testID: 'globe-photo',
+    },
+  ];
+  const goBack = () => (aboard ? flight.leave() : router.canGoBack() ? router.back() : router.replace('/'));
+
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]} accessibilityLabel={t('globe.title')} testID="globe-screen">
       <GlobeEarth
@@ -169,87 +232,75 @@ export function GlobeScreen() {
         far={far}
         near={nearList}
         selectedId={selected?.id ?? null}
-        theme={night ? 'night' : 'day'}
+        theme={dark ? 'night' : 'day'}
         look={photo ? 'photo' : 'drawn'}
         padding={padding}
         onPressMarker={pressMarker}
-        onPressBackground={() => setSelected(null)}
+        onPressBackground={() => (kind === null ? setSelected(null) : aboard ? undefined : radar.choose(null))}
         onNearChange={setNear}
         onCityChange={setNearCity}
         onArrived={haptics.success}
-        spin={focused}
+        spin={focused && kind === null}
+        travellers={flight.travellers}
+        aboardId={flight.aboardId}
+        maxZoom={flight.maxZoom}
+        onTraveller={flight.pick}
+        onSight={flight.onSight}
+        onPlain={onPlain}
         style={StyleSheet.absoluteFill}
       />
       <View style={[styles.tools, { right: spacing.md, top: topHeight + spacing.xs, gap: spacing.sm }]} pointerEvents="box-none">
-        <MapButtons
-          buttons={[
-            { icon: 'add', label: t('globe.zoomIn'), onPress: () => globe.current?.zoomBy(2.4), testID: 'globe-zoom-in' },
-            { icon: 'remove', label: t('globe.zoomOut'), onPress: () => globe.current?.zoomBy(1 / 2.4), testID: 'globe-zoom-out' },
-            {
-              icon: 'earth',
-              label: t('globe.reset'),
-              onPress: () => {
-                setSelected(null);
-                globe.current?.fly(HOME, { ms: 1600 });
-              },
-              testID: 'globe-reset',
-            },
-          ]}
-        />
-        <MapButtons
-          buttons={[
-            {
-              icon: night ? 'sunny' : 'moon',
-              label: t(night ? 'globe.toDay' : 'globe.toNight'),
-              onPress: () => {
-                last.night = !night;
-                setNight(!night);
-              },
-              testID: 'globe-night',
-            },
-            {
-              icon: photo ? 'color-palette' : 'planet',
-              label: t(photo ? 'globe.toDrawing' : 'globe.toPhotos'),
-              onPress: () => {
-                last.photo = !photo;
-                setPhoto(!photo);
-              },
-              testID: 'globe-photo',
-            },
-          ]}
-        />
+        {/* À bord, la carte se conduit toute seule. */}
+        <MapButtons buttons={aboard ? recenter : moves} />
+        <MapButtons buttons={aboard ? [] : looks} />
       </View>
       <View style={[styles.card, { left: spacing.md, right: spacing.md, bottom: spacing.sm + insets.bottom }]} pointerEvents="box-none">
-        <GlobeCard
-          marker={selected}
-          summary={summary}
-          info={<InfoButton title={t('globe.title')} lines={[t('globe.help'), t('globe.helpSource')]} testID="globe-info" />}
-          filter={filter}
-          liked={selected?.idea ? liked.includes(selected.idea.id) : false}
-          onClose={() => setSelected(null)}
-          onSeePlaces={seePlaces}
-          onCreateTrip={createTrip}
-          onToggleLike={toggleLike}
-          onPickFamily={(family: PlaceFamily) => pickFilter(filter === family ? 'all' : family)}
-          onLive={(network) => router.push(`/live/${network}`)}
-          onLayout={onCardLayout}
-        />
+        {kind === null ? (
+          <GlobeCard
+            marker={selected}
+            summary={summary}
+            info={<InfoButton title={t('globe.title')} lines={[t('globe.help'), t('globe.helpSource')]} testID="globe-info" />}
+            filter={filter}
+            liked={selected?.idea ? liked.includes(selected.idea.id) : false}
+            onClose={() => setSelected(null)}
+            onSeePlaces={seePlaces}
+            onCreateTrip={createTrip}
+            onToggleLike={toggleLike}
+            onPickFamily={(family: PlaceFamily) => pickFilter(filter === family ? 'all' : family)}
+            onLive={(network) => router.push(`/live/${network}`)}
+            onLayout={onCardLayout}
+          />
+        ) : (
+          <RadarCard
+            radar={radar}
+            icon={FILTER_ICONS[kind]}
+            color={colors.accent}
+            aboard={aboard}
+            sky={flight.sky}
+            onCloser={flight.closer}
+            onBoard={flight.board}
+            onLeave={flight.leave}
+            onLayout={onCardLayout}
+          />
+        )}
       </View>
       <View style={[styles.top, { paddingTop: insets.top + spacing.sm, paddingHorizontal: spacing.lg }]} onLayout={onTopLayout} pointerEvents="box-none">
         <View style={[styles.row, { gap: spacing.sm }]} pointerEvents="box-none">
           <IconButton
             icon="chevron-back"
             size="lg"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-            accessibilityLabel={t('common.back')}
+            onPress={goBack}
+            accessibilityLabel={t(aboard ? 'radar.leave' : 'common.back')}
             style={[elevation(theme, 'md'), { backgroundColor: colors.surface }]}
             testID="globe-back"
           />
-          <GlobeSearch onPick={pickPlace} onSurprise={surprise} />
+          {aboard ? null : <GlobeSearch onPick={pickPlace} onSurprise={surprise} />}
         </View>
-        <View style={[styles.filters, { paddingVertical: spacing.sm }]}>
-          <CategoryTiles options={FILTER_TILES} value={filter} onChange={pickFilter} accessibilityLabel={t('globe.filtersLabel')} testID="globe-filters" />
-        </View>
+        {aboard ? null : (
+          <View style={[styles.filters, { paddingVertical: spacing.sm }]}>
+            <CategoryTiles options={tiles} value={filter} onChange={pickFilter} accessibilityLabel={t('globe.filtersLabel')} testID="globe-filters" />
+          </View>
+        )}
       </View>
     </View>
   );

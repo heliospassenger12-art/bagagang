@@ -143,6 +143,25 @@ export class Space {
   }
 }
 
+/**
+ * Le même repère, basculé vers nous de `angle` degrés autour de l'horizontale de l'écran (`bearing` : ce qui est en haut).
+ * Vu pile du dessus, un train ne serait qu'un toit : ainsi, il se montre de trois quarts, sur une carte restée à plat.
+ */
+export function leaned(base: Base, angle: number, bearing: number): Base {
+  const [c, s] = [Math.cos(angle * RAD), Math.sin(angle * RAD)];
+  const [e, n] = [Math.sin(bearing * RAD), Math.cos(bearing * RAD)];
+  const turned: readonly Vec3[] = [
+    [n * n + e * e * c, (c - 1) * e * n, -e * s],
+    [(c - 1) * e * n, e * e + n * n * c, -n * s],
+    [e * s, n * s, c],
+  ];
+  const axes = new Float64Array(base.axes);
+  for (const [column, v] of turned.entries()) {
+    for (let i = 0; i < 4; i++) axes[column * 4 + i] = base.axes[i] * v[0] + base.axes[4 + i] * v[1] + base.axes[8 + i] * v[2];
+  }
+  return { ...base, axes, eye: [dot(turned[0], base.eye), dot(turned[1], base.eye), dot(turned[2], base.eye)] };
+}
+
 /** Ajoute à `axes` le repère vu par une matrice, avec son poids (globe et carte à plat se mélangent pendant le passage). */
 function spread(axes: Float64Array, m: Matrix, east: Vec3, north: Vec3, up: Vec3, place: Vec3, metre: number, weight: number) {
   for (const [column, v] of [east, north, up].entries()) {

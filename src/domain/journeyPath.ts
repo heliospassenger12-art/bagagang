@@ -89,7 +89,7 @@ export function journeyTrack(journey: Journey, path?: readonly PathPoint[] | nul
 
 /** Un départ et une arrivée en douceur : le premier et le dernier vingtième se font deux fois plus lentement. */
 const EASE = 0.05;
-function timeShare(distance: number): number {
+export function timeShare(distance: number): number {
   const slow = 2 * EASE;
   const full = 1 + 2 * EASE;
   if (distance <= EASE) return (distance * 2) / full;

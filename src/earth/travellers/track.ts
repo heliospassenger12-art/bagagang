@@ -91,6 +91,26 @@ export class Track {
     return { lon: a.lon + (b.lon - a.lon) * t, lat: a.lat + (b.lat - a.lat) * t, metres: a.metres + (b.metres - a.metres) * inside };
   }
 
+  /** L'endroit du chemin le plus proche de ce point : à quelle distance du départ, et à combien de mètres il en est. */
+  nearest(spot: { lon: number; lat: number }): { distance: number; away: number } {
+    const { points, far } = this;
+    const flat = Math.cos(spot.lat * RAD);
+    const best = { distance: 0, away: points.length ? distanceBetween(points[0], spot) : Infinity };
+    for (let i = 1; i < points.length; i++) {
+      const [a, b] = [points[i - 1], points[i]];
+      const lon = spot.lon + 360 * Math.round((a.lon - spot.lon) / 360);
+      const [x, y] = [(b.lon - a.lon) * flat, b.lat - a.lat];
+      const long = x * x + y * y;
+      const t = long > 0 ? Math.max(0, Math.min(1, ((lon - a.lon) * flat * x + (spot.lat - a.lat) * y) / long)) : 0;
+      const away = distanceBetween({ lon: a.lon + (b.lon - a.lon) * t, lat: a.lat + (b.lat - a.lat) * t }, { lon, lat: spot.lat });
+      if (away < best.away) {
+        best.away = away;
+        best.distance = far[i - 1] + (far[i] - far[i - 1]) * t;
+      }
+    }
+    return best;
+  }
+
   /** Direction du chemin autour de cette distance, lue sur `span` mètres. */
   headingAt(distance: number, span: number): number {
     const half = Math.max(1, Math.min(span / 2, this.length / 2 || 1));

@@ -57,6 +57,8 @@ export const NETWORK_NEEDS: readonly NetworkNeed[] = [
   { id: 'map', icon: 'map-outline', title: 'offline.needsNetwork.map', hint: 'offline.needsNetwork.mapHint' },
   // « En direct » (où sont les bus et les trams, à l'instant) et le plan des lignes sur la carte en 3D.
   { id: 'live-transit', icon: 'bus-outline', title: 'offline.needsNetwork.liveTransit', hint: 'offline.needsNetwork.liveTransitHint' },
+  // « Trains », sur le globe : tout vient du relevé de la SNCF.
+  { id: 'radar', icon: 'train-outline', title: 'offline.needsNetwork.radar', hint: 'offline.needsNetwork.radarHint' },
   // « Qui est en route ? » : le trajet et l'heure sont dans le téléphone ; la carte, la météo et la route viennent d'Internet.
   { id: 'journeys', icon: 'airplane-outline', title: 'offline.needsNetwork.journeys', hint: 'offline.needsNetwork.journeysHint' },
   {

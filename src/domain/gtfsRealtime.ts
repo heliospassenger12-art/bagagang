@@ -64,6 +64,18 @@ class Reader {
     return value > 0 && value < 4_102_444_800 ? value : null;
   }
 
+  /** Un nombre qui peut être négatif (un retard ; en avance : moins d'une minute). Il tient sur 32 bits. */
+  signed(): number {
+    let low = 0;
+    for (let i = 0; i < 10; i++) {
+      if (this.at >= this.end) throw new Error('gtfs-rt: fichier coupé');
+      const byte = this.bytes[this.at++];
+      if (i < 5) low |= (byte & 127) << (7 * i);
+      if (byte < 128) return low | 0;
+    }
+    throw new Error('gtfs-rt: nombre illisible');
+  }
+
   /** Champ suivant : son numéro et sa forme. */
   field(): { field: number; wire: number } {
     const key = this.varint();
@@ -354,4 +366,101 @@ export function readCallFeed(bytes: Uint8Array, quays: Quays, open: Quays): Call
     return true;
   });
   return { at, calls, ends };
+}
+
+/** Une heure annoncée (secondes, heure Unix) et le retard que dit le réseau (secondes ; négatif : en avance). */
+export interface ReportedTime {
+  at: number;
+  delay: number;
+}
+
+/** Un arrêt d'une course. Au premier, pas d'arrivée ; au dernier, pas de départ. */
+export interface ReportedStop {
+  stopId: string;
+  arrival: ReportedTime | null;
+  departure: ReportedTime | null;
+}
+
+export interface ReportedTrip {
+  id: string;
+  /** Son jour de départ, « 20261226 » : un train de nuit porte le même numéro deux soirs de suite. */
+  day: string | null;
+  /** Les arrêts qu'elle fait vraiment, dans l'ordre. */
+  stops: ReportedStop[];
+}
+
+export interface TripFeed {
+  /** Heure du fichier, en secondes. */
+  at: number | null;
+  trips: ReportedTrip[];
+}
+
+const MAX_TRIPS = 8000;
+const MAX_STOPS = 200;
+
+function readReportedTime(reader: Reader): ReportedTime | null {
+  let at: number | null = null;
+  let delay = 0;
+  while (reader.more) {
+    const { field, wire } = reader.field();
+    if (field === 1 && wire === 0) delay = reader.signed();
+    else if (field === 2 && wire === 0) at = reader.instant();
+    else reader.skip(wire);
+  }
+  return at === null ? null : { at, delay };
+}
+
+function readTripStop(reader: Reader): ReportedStop | null {
+  const stop: ReportedStop = { stopId: '', arrival: null, departure: null };
+  let skipped = false;
+  while (reader.more) {
+    const { field, wire } = reader.field();
+    if (field === 4 && wire === 2) stop.stopId = reader.text();
+    else if (field === 2 && wire === 2) stop.arrival = readReportedTime(reader.inner());
+    else if (field === 3 && wire === 2) stop.departure = readReportedTime(reader.inner());
+    else if (field === 5 && wire === 0) skipped = GONE_CALLS.has(reader.varint());
+    else reader.skip(wire);
+  }
+  return !skipped && stop.stopId && (stop.arrival || stop.departure) ? stop : null;
+}
+
+/** Une course entière ; `null` : supprimée, ou réduite à moins de deux arrêts. */
+function readWholeTrip(reader: Reader): ReportedTrip | null {
+  const trip: ReportedTrip = { id: '', day: null, stops: [] };
+  while (reader.more) {
+    const { field, wire } = reader.field();
+    if (field === 1 && wire === 2) {
+      const about = reader.inner();
+      while (about.more) {
+        const inside = about.field();
+        if (inside.field === 1 && inside.wire === 2) trip.id = about.text();
+        else if (inside.field === 3 && inside.wire === 2) trip.day = about.text() || null;
+        else if (inside.field === 4 && inside.wire === 0) {
+          if (GONE_TRIPS.has(about.varint())) return null;
+        } else about.skip(inside.wire);
+      }
+    } else if (field === 2 && wire === 2 && trip.stops.length < MAX_STOPS) {
+      const stop = readTripStop(reader.inner());
+      if (stop) trip.stops.push(stop);
+    } else reader.skip(wire);
+  }
+  return trip.id && trip.stops.length > 1 ? trip : null;
+}
+
+/** Toutes les courses d'un fichier de passages, arrêt par arrêt. Lève une erreur si ce n'en est pas un. */
+export function readTripFeed(bytes: Uint8Array): TripFeed {
+  const trips: ReportedTrip[] = [];
+  const at = readFeed(bytes, (entity) => {
+    let gone = false;
+    let trip: ReportedTrip | null = null;
+    while (entity.more) {
+      const { field, wire } = entity.field();
+      if (field === 2 && wire === 0) gone = entity.varint() === 1;
+      else if (field === 3 && wire === 2) trip = readWholeTrip(entity.inner());
+      else entity.skip(wire);
+    }
+    if (trip && !gone) trips.push(trip);
+    return trips.length < MAX_TRIPS;
+  });
+  return { at, trips };
 }

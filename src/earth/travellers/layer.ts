@@ -12,7 +12,7 @@ import { loadModel, loadPicture, STAMP, type VehicleKind, type VehicleModel } fr
 import { Pile } from './pile';
 import { aboveClouds, type Ride, type Rides } from './rides';
 import { AIR_FRAGMENT, FALL_FRAGMENT, FULL_VERTEX, RIBBON_FRAGMENT, RIBBON_VERTEX, RIDE_FRAGMENT, RIDE_VERTEX, SPRITE_FRAGMENT, SPRITE_VERTEX } from './shaders';
-import { dot, EARTH_AROUND, Space, unit, type Base, type Vec3 } from './space';
+import { dot, EARTH_AROUND, leaned, Space, unit, type Base, type Vec3 } from './space';
 
 const RAD = Math.PI / 180;
 type Program = { program: WebGLProgram; at: (name: string) => WebGLUniformLocation | null };
@@ -74,16 +74,19 @@ export const TRAIN = [
   { part: 'body', back: 1.792, turned: true },
 ] as const;
 const ALONE = [{ part: 'body', back: 0, turned: false }] as const;
-/** Sur le radar : deux motrices dos à dos, élargies pour rester lisibles. */
-const SMALL_TRAIN = [
-  { part: 'body', back: 0, turned: false },
-  { part: 'body', back: 0.98, turned: true },
-] as const;
+/** Sur le radar : deux motrices dos à dos, d'un seul bloc, élargies pour rester lisibles. */
+const SMALL_TRAIN = [false, true] as const;
 const SMALL_TRAIN_WIDE = 1.9;
+/** Vus du dessus, les petits véhicules se penchent vers nous (degrés, moins ce que la carte penche déjà). */
+const LEAN: Partial<Record<VehicleKind, number>> = { train: 50, plane: 28 };
+
+const UNPAINTED: Tint = [0, 0, 0];
 
 /** Un véhicule placé : ses axes à l'écran, et la lumière et l'œil vus de lui. */
 interface Pose {
   base: Base;
+  /** Le même endroit, posé à plat sur le sol. */
+  ground: Base;
   ahead: Vec3;
   right: Vec3;
   up: Vec3;
@@ -111,6 +114,7 @@ export class TravellerLayer implements CustomLayerInterface {
   private night = false;
   private perPixel = 1;
   private size = { width: 1, height: 1 };
+  private tilt = { pitch: 0, bearing: 0 };
   /** Chemin des nuages, qui passent même quand l'avion semble immobile. */
   private flow = 0;
   private last = 0;
@@ -230,6 +234,7 @@ export class TravellerLayer implements CustomLayerInterface {
     this.size = { width: canvas.clientWidth || 1, height: canvas.clientHeight || 1 };
     const center = map.getCenter();
     this.perPixel = (EARTH_AROUND * Math.cos(center.lat * RAD)) / (512 * 2 ** map.getZoom());
+    this.tilt = { pitch: map.getPitch(), bearing: map.getBearing() };
     rides.frame(this.perPixel, this.calm);
     this.space.set(args, center, this.size.height);
     const clock = performance.now();
@@ -254,7 +259,7 @@ export class TravellerLayer implements CustomLayerInterface {
     this.sprites.clear();
     this.ribbons.clear();
     if (scene) this.air(0, scene, light, sun, weather);
-    for (const ride of rides.list) if (!ride.traveller.small) this.path(ride, ride === scene);
+    for (const ride of rides.list) if (!ride.traveller.small || ride.traveller.picked) this.path(ride, ride === scene);
     this.drawRibbons(false);
     if (scene) this.air(1, scene, light, sun, weather);
     if (scene?.traveller.kind === 'plane') {
@@ -305,19 +310,21 @@ export class TravellerLayer implements CustomLayerInterface {
   /** `distance` : place sur son chemin ; `turned` : il regarde en arrière. */
   private pose(ride: Ride, distance: number, turned = false): Pose {
     const { track, size } = ride;
+    const { kind, small, picked } = ride.traveller;
     const place = track.placeAt(distance);
     const lift = this.rides.liftOf(ride, place.metres, this.perPixel);
     const base = this.space.at(place.lon, place.lat, lift + this.floor(place.lon, place.lat));
+    const lean = small ? (LEAN[kind] ?? 0) - this.tilt.pitch : 0;
     // Plus il est loin, plus il est petit, mais jamais autant qu'en vrai.
-    const drawn = size * Math.max(0.6, base.away) ** (ride.traveller.small ? 1 : 0.45) * (0.4 + 0.6 * ride.alpha);
-    const heading = (track.headingAt(distance, drawn) + (turned ? 180 : 0)) * RAD;
+    const drawn = size * Math.max(0.6, base.away) ** (small ? 1 : 0.45) * (0.4 + 0.6 * ride.alpha);
+    const heading = (track.headingAt(distance, small && kind === 'train' ? drawn * 2 : drawn) + (turned ? 180 : 0)) * RAD;
     let climb = 0;
     let roll = 0;
     if (track.top > 0) {
       const [before, after] = [-1, 1].map((side) => this.rides.liftOf(ride, track.placeAt(distance + side * drawn * 0.5).metres, this.perPixel));
       climb = Math.max(-0.2, Math.min(0.26, ((after - before) / drawn) * 0.4));
-      if (!this.calm && !ride.traveller.small) roll = Math.sin(performance.now() / 2600) * 0.045 + Math.sin(performance.now() / 1130) * 0.016;
-    } else if (ride.traveller.kind === 'boat' && !this.calm) {
+      if (!this.calm && !small) roll = Math.sin(performance.now() / 2600) * 0.045 + Math.sin(performance.now() / 1130) * 0.016;
+    } else if (kind === 'boat' && !this.calm) {
       roll = Math.sin(performance.now() / 1300) * 0.035;
       climb = Math.sin(performance.now() / 1700 + 1) * 0.022;
     }
@@ -326,8 +333,10 @@ export class TravellerLayer implements CustomLayerInterface {
     const ahead: Vec3 = [flat[0] * Math.cos(climb), flat[1] * Math.cos(climb), Math.sin(climb)];
     const top: Vec3 = [-flat[0] * Math.sin(climb), -flat[1] * Math.sin(climb), Math.cos(climb)];
     const [c, s] = [Math.cos(roll), Math.sin(roll)];
+    const drawnAt = lean > 0 ? leaned(base, lean, this.tilt.bearing) : base;
     return {
-      base,
+      base: picked ? closer(drawnAt) : drawnAt,
+      ground: base,
       ahead,
       right: [side[0] * c - top[0] * s, side[1] * c - top[1] * s, side[2] * c - top[2] * s],
       up: [top[0] * c + side[0] * s, top[1] * c + side[1] * s, top[2] * c + side[2] * s],
@@ -567,11 +576,13 @@ export class TravellerLayer implements CustomLayerInterface {
           stamps.clear();
           for (const ride of rides.list) {
             if (ride.traveller.kind !== kind || (ride.size / this.perPixel >= FINE_FROM) !== fine) continue;
-            const cars = kind !== 'train' ? ALONE : ride.traveller.small ? SMALL_TRAIN : TRAIN;
-            for (const car of cars) {
+            const { small } = ride.traveller;
+            for (const car of kind === 'train' && !small ? TRAIN : ALONE) {
               if (car.part !== part) continue;
               const pose = this.pose(ride, ride.distance - car.back * ride.size, car.turned);
-              if (pose.base.front > 0) stamp(ride, pose, car.turned);
+              if (pose.base.front <= 0) continue;
+              if (kind === 'train' && small) for (const turned of SMALL_TRAIN) stamp(ride, half(pose, turned), turned);
+              else stamp(ride, pose, car.turned);
             }
           }
           if (!stamps.size) continue;
@@ -602,10 +613,11 @@ export class TravellerLayer implements CustomLayerInterface {
     gl.uniform2f(at('u_lit'), light.lit, light.lit);
     this.drawKinds((ride, pose, back) => {
       const { base, ahead, right, up, size } = pose;
-      const wide = ride.traveller.small && ride.traveller.kind === 'train' ? size * SMALL_TRAIN_WIDE : size;
+      const wide = size * widthOf(ride);
       this.stamps.push(...column(base, ahead, size), ...column(base, right, wide), ...column(base, up, wide), ...base.axes.subarray(12, 16));
       this.stamps.push(dot(toLamp, ahead), dot(toLamp, right), dot(toLamp, up), back ? 1 : 0);
       this.stamps.push(dot(base.eye, ahead), dot(base.eye, right), dot(base.eye, up), ride.alpha * base.front);
+      this.stamps.push(...(ride.paint ?? UNPAINTED), ride.paint ? 1 : 0);
     });
   }
 
@@ -613,7 +625,7 @@ export class TravellerLayer implements CustomLayerInterface {
   private drawShadows(lamp: { azimuth: number; height: number }, light: SceneLight) {
     const { gl } = this;
     if (!gl) return;
-    const slant = Math.min(2.2, 1 / Math.tan(Math.max(16, lamp.height) * RAD));
+    const slant = Math.min(1.7, 1 / Math.tan(Math.max(16, lamp.height) * RAD));
     const cast: Vec3 = [-Math.sin(lamp.azimuth * RAD) * slant, -Math.cos(lamp.azimuth * RAD) * slant, 0];
     gl.enable(gl.STENCIL_TEST);
     gl.stencilMask(255);
@@ -627,16 +639,17 @@ export class TravellerLayer implements CustomLayerInterface {
     this.drawKinds((ride, pose) => {
       const flying = ride.track.top > 0;
       if (ride.traveller.small && flying) return;
-      const { base, ahead, right, up, size } = pose;
+      const { ahead, right, up, size } = pose;
+      const wide = size * widthOf(ride);
       const far = Math.min(1.1, slant) * ride.lift;
       const spot = shifted(ride, -Math.sin(lamp.azimuth * RAD) * far, -Math.cos(lamp.azimuth * RAD) * far);
-      const ground = flying ? this.space.at(spot.lon, spot.lat, this.floor(spot.lon, spot.lat)) : base;
+      const ground = flying ? this.space.at(spot.lon, spot.lat, this.floor(spot.lon, spot.lat)) : pose.ground;
       // En vol, seulement la silhouette vue du dessus ; au sol, l'ombre s'allonge avec le soleil.
       const lean = flying ? 0.25 : 1;
       const squash = (v: Vec3): Vec3 => [v[0] + cast[0] * v[2] * lean, v[1] + cast[1] * v[2] * lean, 0];
-      this.stamps.push(...column(ground, squash(ahead), size), ...column(ground, squash(right), size), ...column(ground, squash(up), size), ...ground.axes.subarray(12, 16));
+      this.stamps.push(...column(ground, squash(ahead), size), ...column(ground, squash(right), wide), ...column(ground, squash(up), wide), ...ground.axes.subarray(12, 16));
       // Plus il vole haut, plus son ombre est pâle.
-      this.stamps.push(0, 0, 1, 0, 0, 0, 1, ride.alpha * ground.front * (flying ? 0.62 : 1));
+      this.stamps.push(0, 0, 1, 0, 0, 0, 1, ride.alpha * ground.front * (flying || ride.traveller.small ? 0.62 : 1), 0, 0, 0, 0);
     });
     gl.disable(gl.STENCIL_TEST);
   }
@@ -709,6 +722,30 @@ function shifted({ lon, lat }: { lon: number; lat: number }, east: number, north
 /** Une direction du véhicule, longue de `size` mètres, telle que la carte graphique l'attend. */
 function column({ axes }: Base, [east, north, up]: Vec3, size: number): number[] {
   return [0, 1, 2, 3].map((i) => (axes[i] * east + axes[4 + i] * north + axes[8 + i] * up) * size);
+}
+
+/** Le même repère, dessiné devant tous les autres véhicules, sans bouger à l'écran. */
+function closer(base: Base): Base {
+  const axes = new Float64Array(base.axes);
+  for (let i = 0; i < 4; i++) axes[i * 4 + 2] -= 0.02 * axes[i * 4 + 3];
+  return { ...base, axes };
+}
+
+/** Une des deux motrices d'un petit train : dos à dos, de part et d'autre de sa place. */
+function half(pose: Pose, turned: boolean): Pose {
+  const way = turned ? -1 : 1;
+  const facing = (v: Vec3): Vec3 => [v[0] * way, v[1] * way, v[2] * way];
+  const moved = (base: Base): Base => {
+    const axes = new Float64Array(base.axes);
+    for (const [i, v] of column(base, pose.ahead, pose.size * 0.49 * way).entries()) axes[12 + i] += v;
+    return { ...base, axes };
+  };
+  return { ...pose, base: moved(pose.base), ground: moved(pose.ground), ahead: facing(pose.ahead), right: facing(pose.right) };
+}
+
+/** Combien de fois on l'élargit : un train en miniature ne serait qu'un trait. */
+function widthOf({ traveller }: Ride): number {
+  return traveller.small && traveller.kind === 'train' ? SMALL_TRAIN_WIDE : 1;
 }
 
 /** Un point du modèle (avant, droite, haut), à l'écran. */

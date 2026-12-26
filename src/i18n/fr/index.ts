@@ -27,6 +27,7 @@ import { payments } from './payments';
 import { planning } from './planning';
 import { postcards } from './postcards';
 import { profile } from './profile';
+import { radar } from './radar';
 import { settings } from './settings';
 import { share } from './share';
 import { tickets } from './tickets';
@@ -71,6 +72,7 @@ export const fr = {
   partners,
   payments,
   profile,
+  radar,
   airport,
   arrival,
   account,

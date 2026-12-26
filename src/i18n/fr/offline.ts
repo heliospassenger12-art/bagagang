@@ -207,6 +207,8 @@ export const offline = {
     mapHint: 'Rues, immeubles et relief se chargent en ligne. Sans réseau, un plan simplifié prend leur place.',
     liveTransit: 'Bus et trams en direct, plan des lignes en 3D',
     liveTransitHint: 'Les positions et les prochains départs arrivent du réseau de transport, à l’instant.',
+    radar: 'Trains en direct sur le globe',
+    radarHint: 'Les horaires et les retards arrivent de la SNCF, toutes les deux minutes.',
     journeys: 'Météo et route de « Qui est en route ? »',
     journeysHint: 'Sans réseau, le véhicule avance quand même, d’après les horaires déjà reçus.',
     geocoding: 'Recherche d’une adresse',

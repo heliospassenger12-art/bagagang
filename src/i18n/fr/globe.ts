@@ -19,6 +19,7 @@ export const globe = {
   filters: {
     all: 'Tout',
     ideas: 'Idées',
+    trains: 'Trains',
     ski: 'Ski',
     sights: 'Monuments',
     museums: 'Musées',

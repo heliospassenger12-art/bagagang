@@ -1,4 +1,5 @@
-import { readCallFeed, readVehicleFeed } from './gtfsRealtime';
+import { readCallFeed, readTripFeed, readVehicleFeed } from './gtfsRealtime';
+import { TRAINS } from './__fixtures__/trains';
 
 /** Vrai relevé de TBM (Bordeaux), 25/12/2026 à 22 h 58 UTC, réduit à un bus et deux trams (Licence Ouverte). */
 const SAMPLE =
@@ -111,5 +112,50 @@ describe('passages de tout un réseau (GTFS-Realtime)', () => {
   it('refuse un fichier coupé ou inattendu', () => {
     expect(() => readCallFeed(bytes(CALLS).slice(0, 300), new Set(), ANY)).toThrow('gtfs-rt');
     expect(() => readCallFeed(new Uint8Array(0), new Set(), ANY)).toThrow('fichier inattendu');
+  });
+});
+
+describe('courses entières, arrêt par arrêt (GTFS-Realtime)', () => {
+  const clock = (at: number) => new Date(at * 1000).toISOString().slice(11, 16);
+
+  it('lit un vrai fichier de la SNCF', () => {
+    const { at, trips } = readTripFeed(bytes(TRAINS));
+    expect(new Date(at! * 1000).toISOString()).toBe('2026-12-26T10:09:40.000Z');
+    // Le car TER supprimé n'y est plus.
+    expect(trips.map(({ id, day }) => [id.slice(0, 26), day])).toEqual([
+      ['OCESN6964F1187_F:OUI:FR:Li', '20261226'],
+      ['OCESN3634F1187_F:IC:FR:Lin', '20261226'],
+      ['OCESN56262R', '20261226'],
+      ['OCESN136843F', '20261226'],
+    ]);
+    const [tgv, intercites] = trips;
+    expect(tgv.stops.map(({ arrival, departure }) => [arrival && clock(arrival.at), departure && clock(departure.at), (arrival ?? departure)!.delay])).toEqual([
+      [null, '07:29', 0],
+      ['07:55', '07:58', 0],
+      ['08:09', '08:23', 0],
+      ['09:46', '09:49', 600],
+      ['11:25', null, 600],
+    ]);
+    // Onze gares prévues, deux qu'il ne dessert pas ce jour-là.
+    expect(intercites.stops).toHaveLength(9);
+    expect(intercites.stops.some(({ stopId }) => stopId.endsWith('87613141'))).toBe(false);
+  });
+
+  it('comprend un train en avance', () => {
+    const negative = (value: number): number[] => {
+      let left = BigInt.asUintN(64, BigInt(value));
+      const out: number[] = [];
+      for (; left > BigInt(127); left >>= BigInt(7)) out.push(Number(left & BigInt(127)) | 128);
+      return [...out, Number(left)];
+    };
+    const stop = (id: string, time: number, delay: number) => block(2, [...block(2, [8, ...negative(delay), ...number(2, time)]), ...text(4, id)]);
+    const trip = block(2, [...text(1, 'x'), ...block(3, [...block(1, text(1, 'x')), ...stop('A', 5000, -90), ...stop('B', 6000, 2 ** 31 - 1)])]);
+    const [{ stops }] = readTripFeed(Uint8Array.from([...HEADER, ...trip])).trips;
+    expect(stops.map(({ arrival }) => arrival?.delay)).toEqual([-90, 2 ** 31 - 1]);
+  });
+
+  it('refuse un fichier coupé ou inattendu', () => {
+    expect(() => readTripFeed(bytes(TRAINS).slice(0, 300))).toThrow('gtfs-rt');
+    expect(() => readTripFeed(new TextEncoder().encode('<html>Service indisponible</html>'))).toThrow();
   });
 });

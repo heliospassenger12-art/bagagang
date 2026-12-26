@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
-import { WORLD, type EarthCamera, type EarthLook, type EarthPadding, type EarthPin, type EarthTheme } from '@/earth/protocol';
+import { WORLD, type EarthCamera, type EarthFrame, type EarthLook, type EarthPadding, type EarthPin, type EarthTheme, type EarthTraveller } from '@/earth/protocol';
 import { angularDistance, type GlobeCamera } from '@/domain/globe';
 import { EarthMap } from '@/features/earth/EarthMap';
 import type { EarthMapHandle, EarthMapNews } from '@/features/earth/earthMapTypes';
@@ -17,12 +17,28 @@ export const HOME: EarthCamera = { lon: 12, lat: 38, zoom: WORLD };
 /** Autour de ce qu'on regarde : au-delà, les lieux sont trop loin pour être vus. */
 const REACH_DEGREES = 1.1;
 const KM_PER_DEGREE = 111.19;
+/** On descend jusqu'au ras des toits. */
+const CLOSEST = 18.5;
+const NOBODY: readonly EarthTraveller[] = [];
+
+/** Où l'on regarde ; `spanKm` : largeur de l'écran sur la Terre. */
+export interface GlobeSight {
+  lon: number;
+  lat: number;
+  zoom: number;
+  spanKm: number;
+}
 
 export interface GlobeEarthHandle {
   fly: (camera: EarthCamera, how?: { ms?: number; voyage?: boolean; name?: string }) => void;
+  fit: (frame: EarthFrame, ms?: number) => void;
+  /** Accompagne un véhicule, comme au cinéma. */
+  ride: (id: string) => void;
   zoomBy: (factor: number) => void;
   /** Zoom actuel (celui de la Terre entière si la carte n'a encore rien dit). */
   zoom: () => number;
+  /** Où l'on regarde (`null` tant que la carte n'a rien dit). */
+  sight: () => GlobeSight | null;
 }
 
 interface GlobeEarthProps {
@@ -39,6 +55,16 @@ interface GlobeEarthProps {
   onCityChange: (city: GlobeMarker | null) => void;
   onArrived?: () => void;
   spin: boolean;
+  /** Ce qui roule et vole en ce moment (radar). */
+  travellers?: readonly EarthTraveller[];
+  /** Le véhicule que l'on accompagne : la carte prend son ciel et sa lumière. */
+  aboardId?: string | null;
+  /** On ne s'approche pas plus. */
+  maxZoom?: number;
+  onTraveller?: (id: string) => void;
+  onSight?: (sight: GlobeSight, news: EarthMapNews) => void;
+  /** La Terre en 3D ne peut pas s'afficher ici : le globe dessiné la remplace. */
+  onPlain?: (plain: boolean) => void;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -59,7 +85,27 @@ const toOldCamera = ({ lon, lat, zoom }: EarthCamera): GlobeCamera => ({ lon, la
 
 /** « Le globe » sur la Terre en 3D ; l'ancien globe dessiné prend sa place si elle ne peut pas s'afficher. */
 export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function GlobeEarth(
-  { far, near, selectedId, theme, look, padding, onPressMarker, onPressBackground, onNearChange, onCityChange, onArrived, spin, style },
+  {
+    far,
+    near,
+    selectedId,
+    theme,
+    look,
+    padding,
+    onPressMarker,
+    onPressBackground,
+    onNearChange,
+    onCityChange,
+    onArrived,
+    spin,
+    travellers = NOBODY,
+    aboardId = null,
+    maxZoom = CLOSEST,
+    onTraveller,
+    onSight,
+    onPlain,
+    style,
+  },
   ref,
 ) {
   const map = useRef<EarthMapHandle>(null);
@@ -68,6 +114,7 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
   /** Le coin du monde dont on montre les lieux (changé par grands pas, pas à chaque mouvement). */
   const [spot, setSpot] = useState<{ lon: number; lat: number } | null>(null);
   const seen = useRef({ near: false, city: null as GlobeMarker | null });
+  const sight = useRef<GlobeSight | null>(null);
 
   const look3d = useCallback((lon: number, lat: number) => {
     setSpot((now) => (now && angularDistance(now.lon, now.lat, lon, lat) < REACH_DEGREES / 3 ? now : { lon, lat }));
@@ -83,6 +130,9 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
           map.current?.fly(camera, how);
         }
       },
+      fit: (frame, ms) => map.current?.fit(frame, ms),
+      ride: (id) => map.current?.ride(id),
+      sight: () => (plain ? null : sight.current),
       zoomBy: (factor) => (plain ? drawn.current?.zoomBy(factor) : map.current?.zoomBy(factor)),
       zoom: () => (plain ? Math.log2(drawn.current?.getCamera().zoom ?? 1) + 1.1 : (map.current?.camera()?.zoom ?? 1.1)),
     }),
@@ -97,7 +147,10 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
   const byId = useMemo(() => new Map([...far, ...near].map((marker) => [marker.id, marker])), [far, near]);
 
   const onCamera = useCallback(
-    ({ lon, lat, zoom }: EarthCamera, { spanKm }: EarthMapNews) => {
+    ({ lon, lat, zoom }: EarthCamera, news: EarthMapNews) => {
+      const { spanKm } = news;
+      sight.current = { lon, lat, zoom, spanKm };
+      onSight?.(sight.current, news);
       if (zoom > CITY_ZOOM - 2) look3d(lon, lat);
       const close = zoom >= CITY_ZOOM;
       let city: GlobeMarker | null = null;
@@ -116,7 +169,7 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       if (city !== seen.current.city) onCityChange(city);
       seen.current = { near: close, city };
     },
-    [far, look3d, onCityChange, onNearChange],
+    [far, look3d, onCityChange, onNearChange, onSight],
   );
 
   const onPin = useCallback(
@@ -127,12 +180,26 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
     [byId, onPressMarker],
   );
 
+  const showPlain = useCallback(
+    (shown: boolean) => {
+      setPlain(shown);
+      onPlain?.(shown);
+    },
+    [onPlain],
+  );
+  const aboard = aboardId !== null;
+
   return (
     <EarthMap
       ref={map}
       initial={HOME}
       poster="globe"
-      decor
+      decor={!aboard}
+      lean={!aboard}
+      maxZoom={maxZoom}
+      travellers={travellers}
+      sceneId={aboardId}
+      onTraveller={onTraveller}
       spin={spin}
       theme={theme}
       look={look}
@@ -144,7 +211,7 @@ export const GlobeEarth = forwardRef<GlobeEarthHandle, GlobeEarthProps>(function
       onPress={onPressBackground}
       onCamera={onCamera}
       onArrived={onArrived}
-      onFallback={setPlain}
+      onFallback={showPlain}
       style={style}
       testID="globe-earth"
       fallback={

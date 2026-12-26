@@ -16,8 +16,8 @@ export interface VehicleModel {
   parts: Record<string, { fine: Run; rough: Run }>;
 }
 
-/** Nombres par véhicule à dessiner : quatre colonnes, puis la lumière et l'œil vus de lui. */
-export const STAMP = 24;
+/** Nombres par véhicule à dessiner : quatre colonnes, la lumière et l'œil vus de lui, puis sa couleur. */
+export const STAMP = 28;
 const POINT = 16;
 
 interface Header {

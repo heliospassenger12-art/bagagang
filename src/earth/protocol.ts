@@ -118,8 +118,12 @@ export interface EarthTraveller {
   label?: string;
   /** Le temps qu'il fait le long du trajet, heure par heure. */
   weather?: readonly EarthSky[];
-  /** Dessiné en petit et sans son chemin (radar). */
+  /** Radar : dessiné en petit, penché vers nous, sans son chemin. */
   small?: boolean;
+  /** Radar : celui que l'on a touché ; plus grand, devant les autres, avec son chemin. */
+  picked?: boolean;
+  /** Couleur de sa carrosserie ; sans elle, celle du modèle. */
+  paint?: string;
 }
 
 /** Le temps qu'il fait à un instant ; chaque part va de 0 à 1. */

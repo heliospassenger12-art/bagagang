@@ -43,7 +43,9 @@ Atlantique et Lila Presqu'île, Vienne Condrieu Agglomération et L'va, Vierzon 
 Mobilité et Guingamp-Paimpol Mobilité, Fougères Agglomération et SURF (licence ODbL 1.0 ; le plan allégé que
 l'application en tire est mis à disposition sous la même licence). « Plan des
 lignes » des autres villes : fichiers tirés d'OpenStreetMap (© ses contributeurs), mis à disposition sous la même licence
-ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). « Qui est en route ? » : météo Open-Meteo (CC BY 4.0) ; routes © IGN
+ODbL 1.0 (https://opendatacommons.org/licenses/odbl/). « Trains » : horaires et retards publiés par SNCF Voyageurs sur
+transport.data.gouv.fr (licence ODbL 1.0) ; la position des trains est calculée par l'application. « Qui est en route ? » et
+« Trains » : météo Open-Meteo (CC BY 4.0) ; routes © IGN
 (Licence Ouverte) ; réseau ferré tiré d'OpenStreetMap (© ses contributeurs) et des horaires de SNCF Voyageurs, mis à
 disposition sous la même licence ODbL 1.0 ; aéroports : vrs-standing-data, par adsb.lol (domaine public, CC0),
 fuseaux horaires tirés d'OpenStreetMap (© ses contributeurs, ODbL 1.0). Les photos des lieux viennent de Wikimedia Commons ;

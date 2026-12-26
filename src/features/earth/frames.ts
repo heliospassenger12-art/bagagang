@@ -10,6 +10,9 @@ const REGION_MARGIN = 1.4;
 /** Sans aucun point connu : l'Europe. */
 export const EUROPE: EarthCamera = { lon: 8, lat: 47, zoom: 3.4 };
 
+/** Toute la France, d'un coup d'œil. */
+export const FRANCE: EarthFrame = { points: [[-4.8, 42.4], [8.2, 51.1]] };
+
 export const lonLat = (point: GeoPoint): readonly [number, number] => [point.longitude, point.latitude];
 
 /** Cadrer des points ; de près, la ville est vue de biais (`flat` : toujours vue du dessus). */

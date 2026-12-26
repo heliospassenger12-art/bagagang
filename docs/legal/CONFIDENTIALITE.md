@@ -95,6 +95,11 @@ l'iPhone).
   cherche lui-même.
   Dans les autres villes, le « Plan des lignes » est un fichier de notre propre site : aucun réseau de transport n'est
   contacté.
+- **« Trains »** (les trains en direct, sur le globe) : éteint tant que vous ne le choisissez pas. Tant qu'il est
+  allumé et à l'écran, votre appareil lit toutes les deux minutes les horaires de tous les trains de la SNCF, d'un seul
+  bloc, sur **transport.data.gouv.fr**. Ce service voit votre adresse IP, jamais l'endroit ni le train que vous regardez.
+  Si vous montez à bord d'un train, votre appareil demande la météo de son trajet à **Open-Meteo** (quelques points,
+  arrondis à 10 km environ).
 - **« Qui est en route ? »** (les trajets du gang) : rien n'est montré tant que vous ne l'avez pas choisi, billet par
   billet. Le gang voit alors le moyen de transport, les deux villes, les heures et, si vous l'ajoutez, le numéro du
   vol ou du train ; jamais votre billet, votre place, votre référence ni la position de votre téléphone : la place du

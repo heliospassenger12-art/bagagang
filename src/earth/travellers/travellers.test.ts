@@ -1,8 +1,8 @@
 import type { EarthTraveller } from '../protocol';
 import { CLEAR, sceneLight, skyAt } from './light';
 import { Pile } from './pile';
-import { aboveClouds, LENGTH, Rides, shotOf } from './rides';
-import { invert } from './space';
+import { aboveClouds, LENGTH, Rides, shotOf, SMALL } from './rides';
+import { invert, leaned, type Base } from './space';
 import { distanceBetween, headingBetween, Track, type TrackPoint } from './track';
 
 const HOUR = 3_600_000;
@@ -50,6 +50,17 @@ describe('chemin daté', () => {
     const pacific = new Track([[179, -17, 0, 0], [-179, -17, 0, HOUR]]);
     expect(pacific.length / 1000).toBeCloseTo(distanceBetween({ lon: 0, lat: -17 }, { lon: 2, lat: -17 }) / 1000, 3);
     expect(pacific.placeAt(pacific.length / 2).lon).toBeCloseTo(180);
+  });
+
+  it('retrouve l’endroit du chemin le plus proche d’un point', () => {
+    const half = track.placeAt(track.length / 2);
+    const near = track.nearest({ lon: half.lon + 0.05, lat: half.lat });
+    expect(near.away).toBeLessThan(5000);
+    expect(Math.abs(near.distance - track.length / 2)).toBeLessThan(3000);
+    expect(track.nearest({ lon: 9.5, lat: 40 }).distance).toBe(0);
+    const pacific = new Track([[179, -17, 0, 0], [-179, -17, 0, HOUR]]);
+    expect(pacific.nearest({ lon: -179.5, lat: -17 }).distance / pacific.length).toBeCloseTo(0.75, 2);
+    expect(new Track([]).nearest({ lon: 0, lat: 0 }).away).toBe(Infinity);
   });
 
   it('un seul point, ou aucun : rien ne casse', () => {
@@ -103,6 +114,38 @@ describe('voyageurs en route', () => {
     expect(rides.find('vide')).toBeUndefined();
   });
 
+  it('un retard annoncé : il glisse le long de son chemin vers sa nouvelle place', () => {
+    const list = new Rides();
+    const train = (late: number): EarthTraveller => ({ id: 't', kind: 'train', small: true, color: '#F2603F', track: [[2, 48, 0, T0], [3, 48, 0, T0 + HOUR], [3, 47, 0, T0 + 2 * HOUR + late]] });
+    list.clock = { from: T0 + 1.5 * HOUR, at: Date.now(), speed: 0 };
+    const time = jest.spyOn(performance, 'now').mockReturnValue(1000);
+    list.update([train(0)]);
+    list.frame(100, false);
+    expect(list.find('t')!.lat).toBeCloseTo(47.5, 2);
+    const { track } = list.find('t')!;
+    // La même liste, réécrite : rien ne change.
+    list.update([JSON.parse(JSON.stringify(train(0))) as EarthTraveller]);
+    expect(list.find('t')!).toMatchObject({ track, slide: null });
+    list.update([train(0.5 * HOUR)]);
+    list.frame(100, false);
+    expect(list.find('t')!.lat).toBeCloseTo(47.5, 2);
+    expect(list.wait(false)).toBe(33);
+    time.mockReturnValue(1800);
+    list.frame(100, false);
+    const { lon, lat } = list.find('t')!;
+    expect(lon).toBeCloseTo(3, 5);
+    expect(lat).toBeGreaterThan(47.55);
+    expect(lat).toBeLessThan(47.65);
+    time.mockReturnValue(3000);
+    list.frame(100, false);
+    expect(list.find('t')!).toMatchObject({ slide: null });
+    expect(list.find('t')!.lat).toBeCloseTo(47.667, 2);
+    // Un tout autre chemin : rien ne le relie à l'ancien.
+    list.update([{ ...train(0), track: [[-4, 48, 0, T0], [-3, 48, 0, T0 + 3 * HOUR]] }]);
+    expect(list.find('t')!.slide).toBeNull();
+    time.mockRestore();
+  });
+
   it('l’heure jouée avance à la vitesse demandée', () => {
     const clocked = new Rides();
     clocked.clock = { from: T0, at: Date.now() - 2000, speed: 60 };
@@ -133,9 +176,39 @@ describe('voyageurs en route', () => {
     expect(aboveClouds({ ...ride, metres: 11000 })).toBe(1);
     expect(aboveClouds({ ...ride, metres: 500 })).toBe(0);
   });
+
+  it('sur le radar, les petits rapetissent de loin, et plus jamais en dessous des deux tiers', () => {
+    const rides = new Rides();
+    rides.update([{ ...plane, small: true }]);
+    const drawn = (perPixel: number) => {
+      rides.frame(perPixel, true);
+      return rides.list[0].size / perPixel;
+    };
+    expect(drawn(10)).toBeCloseTo(SMALL);
+    expect(drawn(420)).toBeCloseTo(SMALL);
+    expect(drawn(1000)).toBeLessThan(drawn(500));
+    expect(drawn(2600)).toBeCloseTo(SMALL * 0.62);
+    expect(drawn(20000)).toBeCloseTo(SMALL * 0.62);
+  });
 });
 
 describe('outils', () => {
+  it('penche un repère vers nous : ce qui était debout se couche vers le haut de l’écran', () => {
+    // Une matrice « identité » : est, nord et haut se lisent directement.
+    const flat: Base = { axes: new Float64Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 5, 6, 7, 1]), eye: [0, 0, 1], away: 1, front: 1 };
+    const column = ({ axes }: Base, i: number) => [...axes.subarray(i * 4, i * 4 + 3)].map((v) => Math.round(v * 1000) / 1000 + 0);
+    const up = (angle: number, bearing: number) => column(leaned(flat, angle, bearing), 2);
+    expect(up(90, 0)).toEqual([0, 1, 0]);
+    expect(up(90, 90)).toEqual([1, 0, 0]);
+    expect(up(30, 0)).toEqual([0, 0.5, 0.866]);
+    // L'horizontale de l'écran ne bouge pas, ni l'endroit où il est posé.
+    expect(column(leaned(flat, 40, 0), 0)).toEqual([1, 0, 0]);
+    expect(column(leaned(flat, 40, 90), 1)).toEqual([0, 1, 0]);
+    expect([...leaned(flat, 40, 25).axes.subarray(12)]).toEqual([5, 6, 7, 1]);
+    // On le voit alors par le côté du bas de l'écran.
+    expect(leaned(flat, 90, 0).eye.map(Math.round)).toEqual([0, -1, 0]);
+  });
+
   it('l’inverse d’une matrice, et une liste qui grandit', () => {
     const m = [2, 0, 0, 0, 0, 3, 0, 0, 1, 0, 4, 0, 5, 6, 7, 1];
     const back = invert(m);

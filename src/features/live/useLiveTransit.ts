@@ -52,7 +52,7 @@ export function useNow(everyMs: number, active: boolean): number {
 }
 
 /** Recommence `turn` tant que l'écran est regardé ; `turn` dit s'il a eu sa réponse. */
-function useTurns(active: boolean, everyMs: number, turn: (signal: AbortSignal) => Promise<boolean>) {
+export function useTurns(active: boolean, everyMs: number, turn: (signal: AbortSignal) => Promise<boolean>) {
   useEffect(() => {
     if (!active) return undefined;
     const controller = new AbortController();

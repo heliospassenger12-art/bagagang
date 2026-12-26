@@ -19,6 +19,7 @@ layout(location = 6) in vec4 i_up;
 layout(location = 7) in vec4 i_place;
 layout(location = 8) in vec4 i_sun;
 layout(location = 9) in vec4 i_eye;
+layout(location = 10) in vec4 i_tint;
 uniform float u_reach;
 out vec3 v_normal;
 out vec2 v_paint;
@@ -27,6 +28,7 @@ out vec3 v_sun;
 out vec3 v_eye;
 out float v_alpha;
 out float v_back;
+out vec4 v_tint;
 void main() {
   vec3 p = a_place * u_reach;
   v_normal = a_normal;
@@ -36,6 +38,7 @@ void main() {
   v_eye = i_eye.xyz;
   v_alpha = i_eye.w;
   v_back = i_sun.w;
+  v_tint = i_tint;
   gl_Position = i_ahead * p.x + i_right * p.y + i_up * p.z + i_place;
 }`;
 
@@ -48,6 +51,8 @@ in vec3 v_sun;
 in vec3 v_eye;
 in float v_alpha;
 in float v_back;
+/** Couleur de la carrosserie, et sa force (0 : celle du modèle). */
+in vec4 v_tint;
 uniform sampler2D u_image;
 uniform vec3 u_sun;
 uniform vec3 u_sky;
@@ -64,6 +69,10 @@ void main() {
   float glass = is(paint, GLASS);
   float lamp = is(paint, LAMP);
   float tail = is(paint, TAIL);
+  // En couleur, le blanc prend la teinte et la bande devient blanche.
+  float white = smoothstep(0.62, 0.86, min(paint.r, min(paint.g, paint.b)));
+  float stripe = smoothstep(0.30, 0.50, paint.r - paint.b) * (1.0 - lamp) * (1.0 - tail);
+  paint = mix(paint, mix(mix(paint, vec3(0.98), stripe), v_tint.rgb, white), v_tint.a);
   vec3 base = pow(paint, vec3(2.2));
   vec3 n = normalize(v_normal);
   vec3 eye = normalize(v_eye);

@@ -1,7 +1,7 @@
 /** Les voyageurs en route : où est chacun à l'heure que joue la carte. */
 import { rgb } from '../city/palette';
 import type { FullCamera } from '../flight';
-import { smooth } from '../gl';
+import { clamp01, smooth } from '../gl';
 import type { EarthClock, EarthTraveller } from '../protocol';
 import type { VehicleKind } from './models';
 import { Track } from './track';
@@ -14,8 +14,17 @@ export const LENGTH: Record<VehicleKind, readonly [scene: number, other: number]
   car: [84, 42],
   boat: [126, 56],
 };
-/** Radar : des dizaines de véhicules à la fois. */
+/** Radar : des dizaines de véhicules à la fois. De loin (mètres dans un point), ils rapetissent pour moins se recouvrir. */
 export const SMALL = 21;
+const SHRINK = { from: 420, to: 2600, least: 0.62 };
+/** Celui que l'on touche : combien de fois plus grand. */
+const PICKED = 1.6;
+/** Touché ou raconté, il grandit sous nos yeux au lieu de changer d'un coup (ms). */
+const GROW_MS = 170;
+/** Un retard annoncé change l'endroit où il est : il y glisse le long de son chemin, au lieu de sauter. */
+const SLIDE_MS = 1600;
+/** Plus près, l'écart ne se voit pas ; plus loin de son nouveau chemin, il n'est plus dessus. */
+const SLIDE = { least: 40, aside: 3000 };
 /** Hauteur de vol dessinée (points) : à sa vraie hauteur, un avion toucherait presque le sol. */
 const LIFT = { share: 0.16, least: 14, most: 84, small: 7 };
 
@@ -34,8 +43,14 @@ export interface Ride {
   distance: number;
   heading: number;
   moving: boolean;
-  /** Longueur du véhicule dessiné (mètres de la carte). */
+  /** Longueur du véhicule dessiné : points de l'écran, puis mètres de la carte. */
+  points: number;
   size: number;
+  growing: boolean;
+  /** Couleur de sa carrosserie ; `null` : celle du modèle. */
+  paint: [number, number, number] | null;
+  /** Ce qu'il lui reste à rattraper le long de son chemin (mètres), et depuis quand. */
+  slide: { metres: number; since: number } | null;
 }
 
 export class Rides {
@@ -68,8 +83,10 @@ export class Rides {
     for (const traveller of travellers) {
       if (!traveller.track.length) continue;
       const old = before.get(traveller.id);
-      const track = old && old.traveller.track === traveller.track ? old.track : new Track(traveller.track);
-      this.list.push({ lon: 0, lat: 0, lift: 0, metres: 0, distance: 0, heading: 0, moving: false, size: 1, alpha: 0, ...old, traveller, track, color: rgb(traveller.color) });
+      const same = old && sameWay(old.traveller.track, traveller.track);
+      const track = same ? old.track : new Track(traveller.track);
+      const slide = old && !same && old.alpha > 0 ? slideOf(track, old, this.now()) : (old?.slide ?? null);
+      this.list.push({ lon: 0, lat: 0, lift: 0, metres: 0, distance: 0, heading: 0, moving: false, points: 0, size: 1, growing: false, alpha: 0, ...old, traveller, track, slide, color: rgb(traveller.color), paint: traveller.paint ? rgb(traveller.paint) : null });
     }
   }
 
@@ -83,8 +100,12 @@ export class Rides {
       const { track, traveller } = ride;
       const scene = traveller.id === this.sceneId;
       ride.alpha = calm ? 1 : Math.min(1, ride.alpha + step / 420);
-      ride.size = lengthOf(traveller, scene) * perPixel;
-      ride.distance = track.distanceAt(now);
+      const wanted = lengthOf(traveller, scene, perPixel);
+      ride.growing = !calm && ride.points > 0 && Math.abs(wanted - ride.points) > 0.5;
+      ride.points = ride.growing ? ride.points + (wanted - ride.points) * (1 - Math.exp(-step / GROW_MS)) : wanted;
+      ride.size = ride.points * perPixel;
+      if (ride.slide && (calm || clock - ride.slide.since >= SLIDE_MS)) ride.slide = null;
+      ride.distance = distanceOf(ride, now);
       const place = track.placeAt(ride.distance);
       ride.lon = place.lon;
       ride.lat = place.lat;
@@ -106,15 +127,36 @@ export class Rides {
   /** Temps avant la prochaine image utile (ms) ; `null` : rien ne bouge. */
   wait(calm: boolean): number | null {
     if (!this.list.length) return null;
-    if (this.list.some((ride) => ride.alpha < 1)) return 33;
+    if (this.list.some((ride) => ride.alpha < 1 || ride.slide || ride.growing)) return 33;
     if (calm) return 1000;
     if (this.scene) return 33;
     return this.list.every((ride) => ride.traveller.small) ? 400 : 66;
   }
 }
 
-function lengthOf(traveller: EarthTraveller, scene: boolean): number {
-  return traveller.small ? (traveller.kind === 'train' ? SMALL * 0.78 : SMALL) : LENGTH[traveller.kind][scene ? 0 : 1];
+/** Le même chemin aux mêmes heures : dans l'app, la liste entière est réécrite à chaque envoi. */
+function sameWay(a: EarthTraveller['track'], b: EarthTraveller['track']): boolean {
+  return a === b || (a.length === b.length && a.every((point, i) => point.every((value, j) => value === b[i][j])));
+}
+
+/** De l'endroit où on le voit à celui où il devrait être. */
+function slideOf(track: Track, spot: { lon: number; lat: number }, now: number): Ride['slide'] {
+  const { distance, away } = track.nearest(spot);
+  const metres = distance - track.distanceAt(now);
+  return away < SLIDE.aside && Math.abs(metres) > SLIDE.least ? { metres, since: performance.now() } : null;
+}
+
+/** Distance parcourue sur son chemin à l'heure `now`, glissement compris. */
+function distanceOf({ track, slide }: Pick<Ride, 'track' | 'slide'>, now: number): number {
+  return track.distanceAt(now) + (slide ? slide.metres * (1 - smooth(0, SLIDE_MS, performance.now() - slide.since)) : 0);
+}
+
+function lengthOf({ kind, small, picked }: EarthTraveller, scene: boolean, perPixel: number): number {
+  if (!small) return LENGTH[kind][scene ? 0 : 1];
+  const whole = SMALL * (kind === 'train' ? 0.78 : 1);
+  if (picked) return whole * PICKED;
+  const far = clamp01(Math.log2(perPixel / SHRINK.from) / Math.log2(SHRINK.to / SHRINK.from));
+  return whole * (1 - (1 - SHRINK.least) * far);
 }
 
 /** À quel point il vole au-dessus des nuages (0 à 1). */
@@ -132,10 +174,11 @@ const SHOTS: Record<VehicleKind, { zoom: number; pitch: number; ground?: number 
 };
 
 /** On le voit de trois quarts arrière, et la carte se balance lentement d'un côté à l'autre. */
-export function shotOf({ track, traveller, size }: Ride, now: number, clock: number): FullCamera {
+export function shotOf(ride: Ride, now: number, clock: number): FullCamera {
+  const { track, traveller, size } = ride;
   const { zoom, pitch, ground } = SHOTS[traveller.kind];
   // Un train se regarde par son milieu, pas par sa tête.
-  const distance = track.distanceAt(now) - (traveller.kind === 'train' ? size * 0.75 : 0);
+  const distance = distanceOf(ride, now) - (traveller.kind === 'train' ? size * 0.75 : 0);
   const { lon, lat, metres } = track.placeAt(distance);
   const high = ground === undefined || track.top <= 0 ? 1 : smooth(0, 0.7, metres / track.top);
   const near = zoom + ((ground ?? zoom) - zoom) * (1 - high);
