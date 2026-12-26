@@ -69,10 +69,14 @@ l'iPhone).
   vous, sauf l'adresse IP que tout téléchargement révèle. Le catalogue reste sur votre téléphone ; le
   téléchargement automatique se coupe dans Réglages › « Catalogue du séjour ».
 - **Wikimedia Commons et Wikidata** (photos des lieux) : le téléphone télécharge la photo d'un lieu affiché. Pour un lieu trouvé dans OpenStreetMap, seul l'identifiant public du lieu (« Q12345 ») est envoyé. Rien sur vous, sauf l'adresse IP que tout téléchargement révèle.
-- **OpenStreetMap (carte du site)** : sur le site internet seulement, quand vous ouvrez « Placer sur la carte ». Votre
-  navigateur télécharge les images de la carte du quartier affiché (jamais plus précis qu'environ 1 km de côté).
-  L'adresse que vous avez écrite et le point que vous posez ne sont pas envoyés ; OpenStreetMap voit votre adresse IP
-  et l'adresse du site, comme pour tout téléchargement.
+- **Cartes en 3D** (le globe, le programme, les activités…) : votre appareil télécharge les morceaux de carte de la
+  zone affichée, jamais plus précis qu'environ 1 km de côté, auprès d'**OpenFreeMap** (rues et immeubles
+  d'OpenStreetMap), de l'**IGN** (en France) et de **Mapterhorn** (relief). Ces services voient votre adresse IP et la
+  zone affichée ; jamais votre nom, l'adresse que vous avez écrite, votre voyage ni les points posés sur la carte : ils
+  sont dessinés sur votre appareil. Dans l'application, la carte est une page de notre site, sans cookie.
+  Sur le globe seulement, si vous demandez les vraies photos du ciel, les images viennent de la **NASA**, d'**EOX**
+  (Autriche) et de l'IGN, et suivent de plus près l'endroit que vous regardez. « On va où ? » envoie le mot tapé, et
+  rien d'autre, à **Open-Meteo**.
 - **Plans d'Apple / Google Maps** : quand vous demandez un itinéraire.
 - **Anthropic (Claude)**, l'IA de « Affiner avec l'IA » : seulement si vous touchez ce bouton. Partent le nom de la
   destination, le mois du voyage et le titre des envies, jamais votre nom, votre numéro ou votre position. Les

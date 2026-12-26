@@ -1,0 +1,56 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import Ionicons from '@expo/vector-icons/build/vendor/react-native-vector-icons/glyphmaps/Ionicons.json';
+
+import { ICONS } from './icons';
+import { earthStyle } from './style';
+
+const root = join(__dirname, '../..');
+const read = (path: string) => readFileSync(join(root, path), 'utf8');
+
+describe('fichiers fabriqués du moteur', () => {
+  it('correspondent aux sources : sinon, relancer « npm run earth »', () => {
+    const now = execFileSync('node', [join(root, 'scripts/earth/fingerprint.mjs')], { encoding: 'utf8' }).trim();
+    expect(JSON.parse(read('public/earth/version.json'))).toEqual({ sources: now });
+    for (const name of ['earth.js', 'map-worker.js', 'city-worker.js', 'index.html', 'fonts/fredoka.ttf', 'fonts/icones.woff2', 'globe/day/0/0/0.webp', 'globe/night/4/15/15.webp', 'globe/clouds.webp', 'puffs/0.webp']) {
+      expect([name, existsSync(join(root, 'public/earth', name))]).toEqual([name, true]);
+    }
+  });
+
+  it('la carte sait dessiner toutes les icônes utilisées dans l’app', () => {
+    const known = Ionicons as Record<string, number>;
+    for (const [name, char] of ICONS) expect([name, char.codePointAt(0)]).toEqual([name, known[name]]);
+    for (const name of ['business', 'heart', 'snow', 'flag', 'bed', 'restaurant', 'bus', 'airplane', 'home', 'location']) expect(ICONS.has(name)).toBe(true);
+  });
+});
+
+describe('sources de la carte', () => {
+  const hosts = new Set<string>();
+  for (const look of ['drawn', 'photo'] as const) {
+    const style = earthStyle({ theme: 'day', look, labels: true, assets: 'https://site.test/earth' });
+    for (const [, host] of JSON.stringify({ ...style.sources, glyphs: style.glyphs }).matchAll(/https:\/\/([a-z0-9.-]+)/g)) if (host !== 'site.test') hosts.add(host);
+  }
+
+  it('aucune clé, aucun compte dans les adresses', () => {
+    for (const look of ['drawn', 'photo'] as const) {
+      const style = earthStyle({ theme: 'night', look, labels: true, assets: '' });
+      expect(JSON.stringify(style.sources)).not.toMatch(/[?&](key|apikey|token|access_token)=/i);
+    }
+  });
+
+  it('chaque hôte est autorisé sur le site et dans la page de l’iPhone', () => {
+    expect(hosts.size).toBeGreaterThanOrEqual(5);
+    for (const file of ['scripts/web-security.mjs', 'public/earth/index.html']) {
+      const text = read(file);
+      for (const host of hosts) expect([file, host, text.includes(`https://${host}`)]).toEqual([file, host, true]);
+    }
+  });
+
+  it('les photos Sentinel sont celles de 2016 : les suivantes interdisent l’usage commercial', () => {
+    const style = JSON.stringify(earthStyle({ theme: 'day', look: 'photo', labels: true, assets: '' }));
+    expect(style).toContain('/s2cloudless_3857/');
+    expect(style).not.toMatch(/s2cloudless-20(1[89]|2\d)/);
+  });
+});

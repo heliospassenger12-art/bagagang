@@ -5,7 +5,7 @@
  *
  * 1. Liste blanche (« Content-Security-Policy ») : la page ne peut charger des scripts que depuis
  *    elle-même, et ne peut parler qu'aux services dont l'app a besoin (base Supabase, météo,
- *    carte, photos Wikimedia). Un script glissé dans la page ne pourrait ni s'exécuter ni
+ *    cartes, photos Wikimedia). Un script glissé dans la page ne pourrait ni s'exécuter ni
  *    envoyer vos données ailleurs.
  * 2. Aucun « Referer » : un site ouvert depuis l'app ne reçoit jamais l'adresse d'où l'on vient
  *    (elle peut contenir un code d'invitation).
@@ -49,6 +49,12 @@ const connect = [
   // Photos des lieux (Wikimedia)
   'https://commons.wikimedia.org',
   'https://www.wikidata.org',
+  // La Terre en 3D : rues et immeubles (OpenStreetMap, IGN), relief, photos du ciel. Même liste dans `public/earth/index.html`.
+  'https://tiles.openfreemap.org',
+  'https://tiles.mapterhorn.com',
+  'https://gibs.earthdata.nasa.gov',
+  'https://tiles.maps.eox.at',
+  'https://data.geopf.fr',
 ];
 
 export const POLICY = [

@@ -1,0 +1,199 @@
+/**
+ * Le « langage » commun entre l'app et le moteur de la Terre en 3D.
+ *
+ * Le moteur (`src/earth/engine.ts`) tourne à part : dans la page sur le site, dans une vue web sur
+ * le téléphone. L'app lui envoie des ordres (`EarthCommand`) et il répond par des nouvelles
+ * (`EarthEvent`). Tout ce qui passe ici est du JSON : pas de fonction, pas d'objet compliqué.
+ */
+
+/** Jour (thème clair) ou nuit (thème sombre). */
+export type EarthTheme = 'day' | 'night';
+/** Terre dessinée aux couleurs de BagaGang, ou vraies photos prises du ciel. */
+export type EarthLook = 'drawn' | 'photo';
+
+/** Zoom spécial : la Terre entière, juste à la taille de la place libre. */
+export const WORLD = -1;
+
+/** Où l'on regarde. `zoom` : `WORLD` = la Terre entière, 5 = un pays, 12 = une ville, 16 = une rue. */
+export interface EarthCamera {
+  lon: number;
+  lat: number;
+  zoom: number;
+  /** Inclinaison en degrés (0 = vu du dessus). */
+  pitch?: number;
+  /** Direction du haut de l'écran en degrés (0 = nord). */
+  bearing?: number;
+}
+
+/** Cadrer des points plutôt que viser un endroit : la carte s'ouvre avec tout à l'écran. */
+export interface EarthFrame {
+  points: readonly (readonly [number, number])[];
+  maxZoom?: number;
+  pitch?: number;
+}
+
+/** Place prise par les boutons et les fiches autour de la carte, en pixels. */
+export interface EarthPadding {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+export interface EarthPin {
+  id: string;
+  lon: number;
+  lat: number;
+  /** Couleur de l'épingle (`#rrggbb`). */
+  color: string;
+  /** Nom d'icône (Ionicons) ou texte court (numéro d'étape, nombre de lieux). */
+  icon?: string;
+  text?: string;
+  label?: string;
+  /** Les plus importantes gagnent quand la place manque. */
+  weight?: number;
+  /** `far` : vue de loin seulement ; `near` : de près seulement ; `always` : toujours affichée. */
+  range?: 'far' | 'near' | 'always';
+}
+
+/** Un trait posé sur la Terre : trajet, étapes d'un road trip, ligne de bus. */
+export interface EarthLine {
+  id: string;
+  points: readonly (readonly [number, number])[];
+  color: string;
+  width?: number;
+  dashed?: boolean;
+  /** Trait qui suit la courbe de la Terre (avion). */
+  arc?: boolean;
+  /** Halo lumineux autour du trait (lignes de bus et de tram). */
+  glow?: boolean;
+}
+
+export interface EarthCircle {
+  lon: number;
+  lat: number;
+  radiusKm: number;
+  color: string;
+}
+
+/** Un bus, un tram… posé sur la carte. */
+export interface EarthVehicle {
+  id: string;
+  lon: number;
+  lat: number;
+  /** Direction en degrés (0 = nord) ; absente si le réseau ne la donne pas. */
+  heading?: number | null;
+  kind: 'bus' | 'tram' | 'metro' | 'train' | 'boat';
+  /** Nom court de la ligne (« A », « 27 »). */
+  line: string;
+  color: string;
+  textColor: string;
+  /** 1 = position fraîche ; plus bas = position ancienne, le véhicule pâlit. */
+  freshness?: number;
+}
+
+/** Réglages de la carte : tout ce qui n'est pas donné garde sa valeur. */
+export interface EarthOptions {
+  theme: EarthTheme;
+  look: EarthLook;
+  padding: EarthPadding;
+  pins: readonly EarthPin[];
+  /** Distance (pixels) sous laquelle deux épingles se regroupent ; 0 = jamais. */
+  clusterRadius: number;
+  /** Zoom à partir duquel les épingles `near` remplacent les `far`. */
+  nearZoom: number;
+  selectedId: string | null;
+  lines: readonly EarthLine[];
+  circles: readonly EarthCircle[];
+  vehicles: readonly EarthVehicle[];
+  /** La Terre tourne toute seule tant que personne n'y touche. */
+  spin: boolean;
+  /** Faux : image fixe, aucun geste. */
+  interactive: boolean;
+  /** `shared` : petite carte dans une page qui défile (un doigt fait défiler, deux doigts bougent la carte). */
+  gestures: 'full' | 'shared';
+  /** La ville se redresse toute seule quand on s'approche. */
+  lean: boolean;
+  /** Montagnes et collines en vrai relief quand on se penche. */
+  relief: boolean;
+  /** Moins de mouvements (réglage du téléphone). */
+  calm: boolean;
+  /** Nuages, étoiles… : seulement pour le grand globe. */
+  decor: boolean;
+  /** Immeubles en relief. */
+  buildings: boolean;
+  /** Noms des villes et des rues. */
+  labels: boolean;
+  minZoom: number;
+  maxZoom: number;
+  /** Crédits des cartes, toujours lisibles. */
+  credits: boolean;
+  words: EarthWords;
+}
+
+/** Les textes que le moteur écrit lui-même, donnés par l'app (`t()`). */
+export interface EarthWords {
+  /** Groupe d'épingles, pour VoiceOver : `{count}` et `{name}` sont remplacés. */
+  cluster: string;
+  /** Bouton des crédits, pour VoiceOver. */
+  credits: string;
+  /** Nom de la carte, pour VoiceOver. */
+  map: string;
+  /** Aide d'une petite carte : « Deux doigts pour bouger la carte ». */
+  twoFingers: string;
+  /** Couleur d'un groupe de lieux de genres différents. */
+  mixedColor: string;
+}
+
+export type EarthCommand =
+  | { type: 'set'; options: Partial<EarthOptions> }
+  /** `voyage` : on remonte dans l'espace, on traverse les nuages et on arrive ; `name` s'affiche en grand. */
+  | { type: 'fly'; camera: EarthCamera; ms?: number; voyage?: boolean; name?: string }
+  | { type: 'zoomBy'; factor: number }
+  /** Bascule entre vu du dessus et vu de biais. */
+  | { type: 'tilt'; pitch?: number }
+  | ({ type: 'fit'; ms?: number } & EarthFrame)
+  /** Suit un véhicule (`null` : ne suit plus). */
+  | { type: 'follow'; id: string | null }
+  /** Demande une image de la carte (réponse : `snapshot`). */
+  | { type: 'snapshot'; key: string };
+
+export type EarthFailure = 'webgl' | 'script' | 'network';
+
+export type EarthEvent =
+  | { type: 'ready' }
+  | { type: 'failed'; reason: EarthFailure }
+  /** `settled` : le mouvement est fini. `spanKm` : largeur de ce qu'on voit. */
+  | { type: 'camera'; camera: Required<EarthCamera>; spanKm: number; settled: boolean; byUser: boolean }
+  | { type: 'pin'; id: string }
+  | { type: 'vehicle'; id: string }
+  | { type: 'press'; lon: number; lat: number; zoom: number }
+  /** L'arrivée d'un vol. */
+  | { type: 'arrived' }
+  | { type: 'snapshot'; key: string; data: string | null };
+
+export const DEFAULT_OPTIONS: EarthOptions = {
+  theme: 'day',
+  look: 'drawn',
+  padding: { top: 0, right: 0, bottom: 0, left: 0 },
+  pins: [],
+  clusterRadius: 44,
+  nearZoom: 10.5,
+  selectedId: null,
+  lines: [],
+  circles: [],
+  vehicles: [],
+  spin: false,
+  interactive: true,
+  gestures: 'full',
+  lean: true,
+  relief: true,
+  calm: false,
+  decor: false,
+  buildings: true,
+  labels: true,
+  minZoom: WORLD,
+  maxZoom: 18.5,
+  credits: true,
+  words: { cluster: '{count} · {name}', credits: '©', map: '', twoFingers: '', mixedColor: '#3D5A6C' },
+};

@@ -81,7 +81,8 @@ interface GlobeViewProps {
   onCityChange?: (city: GlobeMarker | null) => void;
   /** Le globe tourne tout seul tant qu'on n'y a pas touché (et que l'écran est affiché). */
   spin: boolean;
-  /** Hauteur occupée en bas par la fiche : le globe se centre au-dessus. */
+  /** Hauteur occupée en haut (recherche, filtres) et en bas (fiche) : le globe se centre entre les deux. */
+  topInset?: number;
   bottomInset: number;
   /** Road trip : les étapes à relier d'un trait, dans l'ordre. */
   route?: readonly GlobePoint[];
@@ -119,6 +120,7 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
     onNearChange,
     onCityChange,
     spin,
+    topInset = 0,
     bottomInset,
     route,
     clusterRadius = CLUSTER_RADIUS,
@@ -145,9 +147,9 @@ export const GlobeView = forwardRef<GlobeViewHandle, GlobeViewProps>(function Gl
 
   const viewport = useMemo<GlobeViewport | null>(() => {
     if (!size) return null;
-    const free = Math.max(120, size.height - bottomInset);
-    return { width: size.width, height: size.height, cx: size.width / 2, cy: free / 2, radius: Math.min(size.width, free) * 0.44 };
-  }, [size, bottomInset]);
+    const free = Math.max(120, size.height - topInset - bottomInset);
+    return { width: size.width, height: size.height, cx: size.width / 2, cy: topInset + free / 2, radius: Math.min(size.width, free) * 0.44 };
+  }, [size, topInset, bottomInset]);
   const viewportRef = useRef(viewport);
   viewportRef.current = viewport;
 

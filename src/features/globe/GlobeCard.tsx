@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { catalogPlacesOf } from '@/data/catalog';
@@ -16,6 +17,8 @@ interface GlobeCardProps {
   marker: GlobeMarker | null;
   /** Texte de la fiche quand rien n'est choisi. */
   summary: string;
+  /** Le « i » de la fiche vide : comment ça marche, d'où viennent les cartes. */
+  info?: ReactNode;
   filter: GlobeFilter;
   liked: boolean;
   onClose: () => void;
@@ -27,7 +30,7 @@ interface GlobeCardProps {
 }
 
 /** Fiche du bas : la ville, l'idée ou le lieu choisi sur le globe (ou une simple invitation à toucher). */
-export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLayout }: GlobeCardProps) {
+export function GlobeCard({ marker, summary, info, filter, liked, onClose, onSeePlaces, onCreateTrip, onToggleLike, onPickFamily, onLayout }: GlobeCardProps) {
   const { colors, spacing, radius } = useTheme();
   const frame = [
     styles.card,
@@ -45,11 +48,14 @@ export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces
           <Text variant="footnote" tone="secondary" testID="globe-summary">
             {summary}
           </Text>
+          {info}
         </View>
       </View>
     );
   }
 
+  /** Le grand voyage vers cet endroit : l'espace, les nuages, puis son nom en grand. */
+  const fly = <IconButton icon="airplane" tone="primary" filled onPress={() => onSeePlaces(marker)} accessibilityLabel={t('globe.flyTo', { name: marker.label })} testID="globe-fly" />;
   const close = <IconButton icon="close" size="sm" onPress={onClose} accessibilityLabel={t('globe.close')} testID="globe-card-close" />;
 
   if (marker.kind === 'city' && marker.city) {
@@ -119,6 +125,7 @@ export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces
               {idea.pitch}
             </Text>
           </View>
+          {fly}
           {close}
         </View>
         <View style={[styles.row, { gap: spacing.sm }]}>
@@ -190,9 +197,32 @@ export function GlobeCard({ marker, summary, filter, liked, onClose, onSeePlaces
               </Text>
             ) : null}
           </View>
+          {fly}
           {close}
         </View>
         <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(resort.name)} testID="globe-create-trip" />
+      </View>
+    );
+  }
+
+  if (marker.kind === 'spot') {
+    return (
+      <View style={frame} onLayout={onLayout} testID="globe-card-spot">
+        <View style={[styles.row, { gap: spacing.sm }]}>
+          <View style={styles.flex}>
+            <Text variant="title2" numberOfLines={1}>
+              {marker.label}
+            </Text>
+            {marker.detail ? (
+              <Text variant="footnote" tone="secondary" numberOfLines={1}>
+                {marker.detail}
+              </Text>
+            ) : null}
+          </View>
+          {fly}
+          {close}
+        </View>
+        <Button title={t('globe.createTrip')} size="sm" onPress={() => onCreateTrip(marker.label)} testID="globe-create-trip" />
       </View>
     );
   }

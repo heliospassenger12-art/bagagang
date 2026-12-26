@@ -5,6 +5,8 @@ import { FAMILY_OF_KIND, PLACE_FAMILIES, type GlobePin, type PlaceFamily } from 
 import type { InspirationDestination } from '@/domain/inspiration';
 import type { CatalogCity, Place } from '@/domain/places';
 import type { SkiResort } from '@/domain/skiResorts';
+import { normalizeDestination } from '@/domain/destinations';
+import type { WorldPlace } from '@/domain/worldPlaces';
 import type { GlobePinColor, IconName, Tone } from '@/ui';
 
 /** Ce que le globe montre : tout, les idées de voyage, les stations de ski, ou une seule famille de lieux. */
@@ -46,9 +48,11 @@ export const FILTER_TONES: Record<GlobeFilter, Tone> = {
 
 /** Une épingle prête à dessiner. */
 export interface GlobeMarker extends GlobePin {
-  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. */
-  kind: 'city' | 'idea' | 'place' | 'stop' | 'resort';
+  /** `stop` : étape d'un road trip (son numéro est dans `count`). `resort` : station de ski. `spot` : endroit cherché. */
+  kind: 'city' | 'idea' | 'place' | 'stop' | 'resort' | 'spot';
   label: string;
+  /** `spot` : sa région et son pays. */
+  detail?: string;
   icon: IconName;
   color: GlobePinColor;
   /** Nombre affiché sur l'épingle d'une ville (lieux de la famille choisie). */
@@ -187,6 +191,31 @@ export function nearMarkers(filter: GlobeFilter): GlobeMarker[] {
     });
   }
   return out;
+}
+
+/** Un endroit trouvé par « On va où ? » et que l'app ne connaissait pas. */
+export function spotMarker(place: WorldPlace): GlobeMarker {
+  const { id, lon, lat, name, detail } = place;
+  return { id, lon, lat, weight: 5000, kind: 'spot', label: name, detail, icon: 'flag', color: 'city', count: null, city: null, idea: null, place: null };
+}
+
+/** Destinations de l'app dont le nom commence par ce qui est tapé (villes, idées, stations de ski), les plus connues devant. */
+export function searchMarkers(text: string, limit = 4): GlobeMarker[] {
+  const wanted = normalizeDestination(text);
+  if (wanted.length < 2) return [];
+  const rank = (marker: GlobeMarker): number => {
+    const names = [normalizeDestination(marker.label), ...(marker.city?.aliases ?? [])];
+    if (names.includes(wanted)) return 3;
+    if (names.some((name) => name.startsWith(wanted))) return 2;
+    return wanted.length > 2 && names.some((name) => name.includes(` ${wanted}`)) ? 1 : 0;
+  };
+  const KINDS = { city: 3, idea: 2, resort: 1 } as Partial<Record<GlobeMarker['kind'], number>>;
+  return [...farMarkers('all'), ...skiMarkers()]
+    .map((marker) => ({ marker, rank: rank(marker) }))
+    .filter((hit) => hit.rank > 0)
+    .sort((a, b) => b.rank - a.rank || (KINDS[b.marker.kind] ?? 0) - (KINDS[a.marker.kind] ?? 0) || b.marker.weight - a.marker.weight)
+    .slice(0, limit)
+    .map((hit) => hit.marker);
 }
 
 export function cityOfPlace(place: Place): CatalogCity | null {

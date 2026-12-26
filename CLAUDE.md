@@ -536,12 +536,22 @@ Sens des dépendances : `app → features → (ui, services, data, domain)` ; `s
   UN seul bouton « Créer un voyage » en haut, on COCHE les idées à y mettre (`toggleTripIdea`, 5 au plus,
   une seule idée = cochée d'office) ; il ouvre `/trip/new?destination=…` (noms cochés, modifiables).
 
-- **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : une Terre dessinée
-  (SVG, même code sur iPhone et sur le web) qu'on tourne du doigt ; villes du catalogue et idées de « Où partir ? » de
-  loin, lieux par famille de près (`FAMILY_OF_KIND`, pastilles de tri `GLOBE_FILTERS`). Contours : Natural Earth
-  (domaine public), `src/data/globe/world.ts` GÉNÉRÉ par `docs/globe/gen.py` : ne pas l'éditer à la main. Ni rues ni
-  satellite, et le dire (`globe.helpSource`) ; de très près, les côtes s'effacent (pas assez justes) et des cercles
-  donnent la distance au centre de la ville (`distanceRings`). Couleurs d'illustration dans `src/ui/globeColors.ts`.
+- **La Terre en 3D** (`src/earth/` = le moteur, `src/features/earth/EarthMap` = le composant ; 26/12) : UNE carte pour toute l'app, de
+  l'espace à la rue, sans clé ni compte. Moteur bâti sur MapLibre GL et fabriqué à part : après TOUTE modification de `src/earth/` ou
+  `src/ui/earthColors.ts`, lancer `npm run earth` et committer `public/earth/` (un test le vérifie). Il ne connaît ni l'app ni ses
+  textes : on lui parle par `protocol.ts` (`EarthOptions`, `EarthEvent`), qui doit rester compatible avec les anciennes apps (l'app
+  iPhone ouvre la page `public/earth/index.html` du SITE dans une WebView). Site : `EarthMap.web.tsx` charge `earth.js` à la première
+  carte. Toujours un `fallback` (dessin de l'app) : sans WebGL ou sans réseau, l'écran reste utilisable. La carte ne vit que sur l'écran
+  regardé (`useEarthLife`). Petite carte dans une page qui défile : `gestures="shared"`. Sources, licences et ce qui est dessiné (arbres, toits,
+  clochers) : `docs/globe/terre/README.md` ; crédits toujours visibles. Nouvel hôte : `scripts/web-security.mjs` ET `public/earth/index.html`
+  ET la page confidentialité. Vie privée : tuiles plafonnées (≈ 1 km de côté) sauf photos du ciel, réservées au globe ;
+  jamais une épingle, une adresse ni un nom envoyés. Photos du ciel EOX : 2016 seulement (les suivantes interdisent l'usage commercial).
+- **« Le globe »** (`src/features/globe/`, `src/domain/globe.ts`, `/globe`, entrée sur l'accueil) : ouvre DIRECTEMENT la Terre en 3D, plein
+  écran (`GlobeEarth`) ; repli : l'ancien globe dessiné (`GlobeView`, SVG). « On va où ? » (`GlobeSearch`) cherche d'abord dans l'app, puis le monde entier
+  (`services/worldPlaces.ts`, Open-Meteo : seul le mot tapé part) ; le vol monte, traverse les nuages et pose le nom en lettres géantes.
+  Villes et idées de loin, lieux par famille de près (`FAMILY_OF_KIND`, `GLOBE_FILTERS`). Dire que les hauteurs sont mesurées en France, estimées
+  ailleurs, et le décor dessiné (`globe.helpSource`). Contours de l'ancien globe : Natural Earth, `src/data/globe/world.ts` GÉNÉRÉ par `docs/globe/gen.py`.
+  Couleurs dans `src/ui/globeColors.ts` et `earthColors.ts`.
   Aucune donnée personnelle sur le globe ; « Ça me tente » range l'idée comme « Où partir ? » (sur le téléphone).
   Le point d'une idée vient de sa fiche Wikidata (`point`, ou `pointFrom` dans `inspiration.json`).
 

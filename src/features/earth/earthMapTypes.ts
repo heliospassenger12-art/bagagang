@@ -1,0 +1,47 @@
+import type { ReactNode } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
+
+import type { EarthCamera, EarthFrame, EarthOptions } from '@/earth/protocol';
+
+/** Les ordres qu'un écran donne à la carte. */
+export interface EarthMapHandle {
+  /** `voyage` : on remonte dans l'espace, on traverse les nuages, et `name` s'affiche en grand à l'arrivée. */
+  fly: (camera: EarthCamera, how?: { ms?: number; voyage?: boolean; name?: string }) => void;
+  fit: (frame: EarthFrame, ms?: number) => void;
+  zoomBy: (factor: number) => void;
+  tilt: (pitch?: number) => void;
+  /** Suit un véhicule (`null` : ne suit plus). */
+  follow: (vehicleId: string | null) => void;
+  /** Où l'on regarde (`null` tant que la carte n'a rien dit). */
+  camera: () => Required<EarthCamera> | null;
+}
+
+/** Ce que la carte montre. Le reste (textes, animations réduites) est réglé par le composant. */
+export type EarthMapSettings = Partial<Omit<EarthOptions, 'words' | 'calm'>>;
+
+export interface EarthMapNews {
+  spanKm: number;
+  settled: boolean;
+  byUser: boolean;
+}
+
+export interface EarthMapProps extends EarthMapSettings {
+  /** Où la carte s'ouvre. */
+  initial: EarthCamera;
+  /** Points à cadrer à l'ouverture (`initial` sert s'il n'y en a pas). */
+  frame?: EarthFrame;
+  onPin?: (id: string) => void;
+  onVehicle?: (id: string) => void;
+  onPress?: (point: { lon: number; lat: number; zoom: number }) => void;
+  onCamera?: (camera: Required<EarthCamera>, news: EarthMapNews) => void;
+  /** Fin d'un voyage. */
+  onArrived?: () => void;
+  /** Vrai : la Terre en 3D ne peut pas s'afficher ici, `fallback` la remplace. */
+  onFallback?: (shown: boolean) => void;
+  /** Ce qu'on montre à la place (vieux téléphone, pas de réseau). */
+  fallback: ReactNode;
+  /** Pendant le chargement : la Terre immobile, ou un fond uni. */
+  poster?: 'globe' | 'plain';
+  style?: StyleProp<ViewStyle>;
+  testID?: string;
+}

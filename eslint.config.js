@@ -5,6 +5,6 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'public/ocr/*', 'public/codes/*', '.expo/*', 'node_modules/*', 'supabase/functions/*'],
+    ignores: ['dist/*', 'public/ocr/*', 'public/codes/*', 'public/earth/*', '.expo/*', 'node_modules/*', 'supabase/functions/*'],
   },
 ]);

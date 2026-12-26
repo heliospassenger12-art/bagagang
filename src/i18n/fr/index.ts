@@ -31,6 +31,7 @@ import { transport } from './transport';
 import { trip } from './trip';
 import { recap } from './recap';
 import { wishes } from './wishes';
+import { earth } from './earth';
 import { globe } from './globe';
 import { roadtrip } from './roadtrip';
 import { inspiration } from './inspiration';
@@ -72,6 +73,7 @@ export const fr = {
   feedback,
   entry,
   budget,
+  earth,
   globe,
   roadtrip,
   inspiration,
